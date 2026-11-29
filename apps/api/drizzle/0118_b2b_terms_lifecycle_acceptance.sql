@@ -159,7 +159,7 @@ BEGIN
     SELECT * INTO receipt_row FROM b2b_terms_acceptance_receipts WHERE id = NEW.acceptance_receipt_id FOR UPDATE;
     IF NOT FOUND OR receipt_row.business_id <> NEW.business_id OR receipt_row.actor_user_id <> NEW.accepted_by_user_id
        OR receipt_row.terms_version_id <> NEW.terms_version_id OR receipt_row.terms_digest <> NEW.terms_digest
-       OR receipt_row.accepted_at <> NEW.accepted_at OR receipt_row.expires_at <> receipt_row.accepted_at + interval '24 hours'
+       OR date_trunc('milliseconds', receipt_row.accepted_at) <> date_trunc('milliseconds', NEW.accepted_at) OR receipt_row.expires_at <> receipt_row.accepted_at + interval '24 hours'
        OR receipt_row.expires_at <= now()
        OR receipt_row.consumed_at IS NOT NULL OR receipt_row.consumed_by_user_id IS NOT NULL THEN
       RAISE EXCEPTION 'B2B_PARTICIPATION_REQUIRES_FRESH_ACCEPTANCE_RECEIPT' USING ERRCODE = 'integrity_constraint_violation';
