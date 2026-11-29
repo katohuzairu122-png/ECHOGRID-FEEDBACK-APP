@@ -32009,45 +32009,6 @@
         }
       },
       "foreignKeys": {
-        "b2b_terms_acceptance_business_id_businesses_id_fk": {
-          "name": "b2b_terms_acceptance_business_id_businesses_id_fk",
-          "tableFrom": "b2b_terms_acceptance_receipts",
-          "tableTo": "businesses",
-          "columnsFrom": [
-            "business_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "b2b_terms_acceptance_actor_user_id_users_id_fk": {
-          "name": "b2b_terms_acceptance_actor_user_id_users_id_fk",
-          "tableFrom": "b2b_terms_acceptance_receipts",
-          "tableTo": "users",
-          "columnsFrom": [
-            "actor_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "b2b_terms_acceptance_consumed_by_user_id_users_id_fk": {
-          "name": "b2b_terms_acceptance_consumed_by_user_id_users_id_fk",
-          "tableFrom": "b2b_terms_acceptance_receipts",
-          "tableTo": "users",
-          "columnsFrom": [
-            "consumed_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
         "b2b_terms_acceptance_version_digest_fk": {
           "name": "b2b_terms_acceptance_version_digest_fk",
           "tableFrom": "b2b_terms_acceptance_receipts",
@@ -32059,6 +32020,45 @@
           "columnsTo": [
             "id",
             "terms_digest"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "b2b_terms_acceptance_receipts_business_id_businesses_id_fk": {
+          "name": "b2b_terms_acceptance_receipts_business_id_businesses_id_fk",
+          "tableFrom": "b2b_terms_acceptance_receipts",
+          "tableTo": "businesses",
+          "columnsFrom": [
+            "business_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "b2b_terms_acceptance_receipts_actor_user_id_users_id_fk": {
+          "name": "b2b_terms_acceptance_receipts_actor_user_id_users_id_fk",
+          "tableFrom": "b2b_terms_acceptance_receipts",
+          "tableTo": "users",
+          "columnsFrom": [
+            "actor_user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "b2b_terms_acceptance_receipts_consumed_by_user_id_users_id_fk": {
+          "name": "b2b_terms_acceptance_receipts_consumed_by_user_id_users_id_fk",
+          "tableFrom": "b2b_terms_acceptance_receipts",
+          "tableTo": "users",
+          "columnsFrom": [
+            "consumed_by_user_id"
+          ],
+          "columnsTo": [
+            "id"
           ],
           "onDelete": "restrict",
           "onUpdate": "no action"
