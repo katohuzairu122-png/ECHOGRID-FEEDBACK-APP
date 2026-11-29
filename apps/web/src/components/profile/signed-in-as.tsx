@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import type { CustomerProfileDto } from '@echo-grid-feedback/shared-types';
 import { ProfileAvatar } from './profile-avatar';
 import { identityName } from '@/lib/profile-identity';
@@ -19,7 +18,7 @@ export function SignedInAs({
     return <p className="text-sm font-semibold">{labels.fallback}</p>;
   }
   return (
-    <Link
+    <a
       href="/loyalty/dashboard/profile"
       aria-label={`${labels.signedInAs} ${name}. ${labels.profile}`}
       className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
@@ -32,6 +31,6 @@ export function SignedInAs({
           {profile.maskedLogin ? ` · ${profile.maskedLogin}` : ''}
         </span>
       </span>
-    </Link>
+    </a>
   );
 }

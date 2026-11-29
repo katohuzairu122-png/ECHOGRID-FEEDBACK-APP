@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import type { WalletEntry } from '@/lib/loyalty-wallet';
@@ -29,12 +28,12 @@ export function LoyaltyWalletView({
       <ScanBusinessCard />
 
       <nav aria-label={t('actionsLabel')} className="flex flex-wrap gap-4">
-        <Link href="/loyalty/dashboard/qr" className="text-brand-700 underline">
+        <a href="/loyalty/dashboard/qr" className="text-brand-700 underline">
           {t('showQr')}
-        </Link>
-        <Link href="/loyalty/dashboard/settlements" className="text-brand-700 underline">
+        </a>
+        <a href="/loyalty/dashboard/settlements" className="text-brand-700 underline">
           {t('settlements')}
-        </Link>
+        </a>
       </nav>
 
       {entries.length === 0 ? (
@@ -56,7 +55,7 @@ export function LoyaltyWalletView({
               const unread = unreadByBusiness[account.businessId] ?? 0;
               return (
                 <li key={account.id}>
-                  <Link
+                  <a
                     href={`/loyalty/dashboard/${account.businessId}`}
                     aria-label={t('openBusiness', { name })}
                     className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
@@ -87,7 +86,7 @@ export function LoyaltyWalletView({
                         </p>
                       </CardContent>
                     </Card>
-                  </Link>
+                  </a>
                 </li>
               );
             })}
@@ -108,9 +107,9 @@ export function LoyaltyWalletUnavailable() {
       <div role="status" className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
         <p className="font-medium text-neutral-900">{t('unavailableTitle')}</p>
         <p className="text-sm text-neutral-600">{t('unavailableBody')}</p>
-        <Link href="/loyalty/dashboard" className="text-brand-700 underline">
+        <a href="/loyalty/dashboard" className="text-brand-700 underline">
           {t('retry')}
-        </Link>
+        </a>
       </div>
     </div>
   );
