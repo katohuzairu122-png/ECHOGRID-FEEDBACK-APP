@@ -24954,15 +24954,17 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "b2b_participations_acceptance_receipt_id_b2b_terms_acceptance_receipts_id_fk": {
-          "name": "b2b_participations_acceptance_receipt_id_b2b_terms_acceptance_receipts_id_fk",
+        "b2b_participations_acceptance_receipt_business_fk": {
+          "name": "b2b_participations_acceptance_receipt_business_fk",
           "tableFrom": "b2b_participations",
           "tableTo": "b2b_terms_acceptance_receipts",
           "columnsFrom": [
-            "acceptance_receipt_id"
+            "acceptance_receipt_id",
+            "business_id"
           ],
           "columnsTo": [
-            "id"
+            "id",
+            "business_id"
           ],
           "onDelete": "restrict",
           "onUpdate": "no action"
@@ -32003,6 +32005,27 @@
             }
           ],
           "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "b2b_terms_acceptance_id_business_key": {
+          "name": "b2b_terms_acceptance_id_business_key",
+          "columns": [
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "business_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
           "concurrently": false,
           "method": "btree",
           "with": {}
