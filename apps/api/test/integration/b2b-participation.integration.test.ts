@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import { Client } from 'pg';
 import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
@@ -6,7 +7,8 @@ import { RoleProvisioningService } from '../../src/rbac/role-provisioning.servic
 import { B2bParticipationService } from '../../src/b2b/b2b-participation.service';
 import { appDbOf } from '../helpers/runtime-db';
 
-const DIGEST = 'a'.repeat(64);
+const TERMS_TEXT = 'Synthetic B2B participation terms for isolated integration tests.';
+const DIGEST = createHash('sha256').update(TERMS_TEXT).digest('hex');
 
 /** SPLIT 09 S9-A1 (S9-D1) against REAL Postgres: fail-closed terms, enrollment authority, tenant isolation, guards. */
 describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integration)', () => {
@@ -118,6 +120,11 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
       'INSERT INTO b2b_terms_versions(version,terms_digest,state) VALUES($1,$2,$3)',
       [version, DIGEST, 'draft'],
     );
+    await client.query(
+      `INSERT INTO b2b_terms_documents (terms_version_id, terms_text, authored_by_user_id)
+       SELECT id, $2, $3 FROM b2b_terms_versions WHERE version=$1`,
+      [version, TERMS_TEXT, ids.admin],
+    );
     await sqlFails(
       `UPDATE b2b_terms_versions SET state='retired' WHERE version=$1`,
       [version],
@@ -219,16 +226,19 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
       authenticatedUserId: ids.ownerA,
       termsVersion: version,
     });
-    // Fixture only: audit_log is immutable (migration 0085), so the test connection (the table owner) lifts the guard inside one transaction
-    // to backdate this receipt, then restores it. No production code path does this.
+    // Fixture only: the table owner backdates this disposable receipt to exercise expiry.
     await client.query('BEGIN');
-    await client.query('ALTER TABLE audit_log DISABLE TRIGGER audit_log_immutability_guard_trg');
     await client.query(
-      `UPDATE audit_log SET created_at = now() - interval '25 hours' WHERE id=$1`,
+      'ALTER TABLE b2b_terms_acceptance_receipts DISABLE TRIGGER b2b_terms_acceptance_receipt_guard_trg',
+    );
+    await client.query(
+      `UPDATE b2b_terms_acceptance_receipts
+       SET accepted_at=now()-interval '25 hours', expires_at=now()-interval '1 hour'
+       WHERE id=$1`,
       [acceptanceRef],
     );
     await client.query(
-      'ALTER TABLE audit_log ENABLE ALWAYS TRIGGER audit_log_immutability_guard_trg',
+      'ALTER TABLE b2b_terms_acceptance_receipts ENABLE ALWAYS TRIGGER b2b_terms_acceptance_receipt_guard_trg',
     );
     await client.query('COMMIT');
     await expect(
