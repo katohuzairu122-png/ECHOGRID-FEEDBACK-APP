@@ -366,7 +366,7 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
     await sqlFails(
       `UPDATE b2b_participations SET status='suspended' WHERE business_id=$1`,
       [ids.bizA],
-      /b2b_participations_suspension_check/,
+      /B2B_PARTICIPATION_SUSPENSION_EVIDENCE_REQUIRED/,
     );
     const terms = await client.query<{ id: string }>(
       'SELECT id FROM b2b_terms_versions WHERE version=$1',
