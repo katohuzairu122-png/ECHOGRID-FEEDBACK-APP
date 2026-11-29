@@ -281,7 +281,7 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
         termsVersion: version,
         acceptanceRef,
       }),
-    ).rejects.toMatchObject({ code: 'B2B_PARTICIPATION_ALREADY_EXISTS' });
+    ).rejects.toMatchObject({ code: 'B2B_ENROLLMENT_VALID_ACCEPTANCE_REQUIRED' });
     const audit = await client.query(
       `SELECT 1 FROM audit_log WHERE entity_id=$1 AND action='b2b.participation_enrolled'`,
       [row.id],
@@ -349,8 +349,8 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
       /B2B_TRUNCATE_DENIED|cannot truncate a table referenced/,
     );
     await sqlFails(
-      `UPDATE b2b_participations SET accepted_by_user_id=$2 WHERE business_id=$1`,
-      [ids.bizA, ids.admin],
+      `UPDATE b2b_participations SET enrolled_by_user_id=$2 WHERE business_id=$1`,
+      [ids.bizA, ids.support],
       /B2B_PARTICIPATION_IMMUTABLE/,
     );
     await sqlFails(
