@@ -38,6 +38,7 @@ export const B2B_PARTNERSHIP_EVENT_TYPES = [
   'terminated',
 ] as const;
 export type B2bPartnershipEventType = (typeof B2B_PARTNERSHIP_EVENT_TYPES)[number];
+export type B2bPartnershipActorRole = 'business' | 'platform_admin' | 'system';
 
 export const b2bPartnershipRequests = pgTable(
   'b2b_partnership_requests',
@@ -145,11 +146,19 @@ export const b2bPartnerships = pgTable(
     terminatedByUserId: uuid('terminated_by_user_id').references(() => users.id, {
       onDelete: 'restrict',
     }),
+    terminatedByPlatformAdminId: uuid('terminated_by_platform_admin_id').references(
+      () => users.id,
+      {
+        onDelete: 'restrict',
+      },
+    ),
+    terminationReason: text('termination_reason'),
   },
   (t) => [
     uniqueIndex('b2b_partnerships_one_live_pair_uq')
       .on(t.businessAId, t.businessBId)
       .where(sql`${t.status} IN ('active','suspended')`),
+    uniqueIndex('b2b_partnerships_id_business_a_uq').on(t.id, t.businessAId),
     index('b2b_partnerships_business_a_idx').on(t.businessAId, t.status, t.createdAt),
     index('b2b_partnerships_business_b_idx').on(t.businessBId, t.status, t.createdAt),
     check('b2b_partnerships_pair_ordered', sql`${t.businessAId} < ${t.businessBId}`),
@@ -160,7 +169,11 @@ export const b2bPartnerships = pgTable(
     ),
     check(
       'b2b_partnerships_termination_evidence',
-      sql`(${t.status} = 'terminated') = (${t.terminatedAt} IS NOT NULL AND ${t.terminatedByBusinessId} IS NOT NULL AND ${t.terminatedByUserId} IS NOT NULL)`,
+      sql`(${t.status} = 'terminated') = (${t.terminatedAt} IS NOT NULL AND ${t.terminatedByUserId} IS NOT NULL AND ((${t.terminatedByBusinessId} IS NOT NULL AND ${t.terminatedByPlatformAdminId} IS NULL) OR (${t.terminatedByBusinessId} IS NULL AND ${t.terminatedByPlatformAdminId} IS NOT NULL AND char_length(btrim(${t.terminationReason})) BETWEEN 1 AND 1000)))`,
+    ),
+    check(
+      'b2b_partnerships_termination_reason_length',
+      sql`${t.terminationReason} IS NULL OR char_length(btrim(${t.terminationReason})) BETWEEN 1 AND 1000`,
     ),
     check(
       'b2b_partnerships_suspension_reason_length',
@@ -211,6 +224,7 @@ export const b2bPartnershipEvents = pgTable(
       onDelete: 'restrict',
     }),
     actorUserId: uuid('actor_user_id').references(() => users.id, { onDelete: 'restrict' }),
+    actorRole: text('actor_role').$type<B2bPartnershipActorRole>().notNull().default('business'),
     metadata: jsonb('metadata').$type<Record<string, unknown>>().notNull().default({}),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -221,8 +235,8 @@ export const b2bPartnershipEvents = pgTable(
       sql`${t.eventType} IN ('established','suspended','reinstated','terminated')`,
     ),
     check(
-      'b2b_partnership_events_actor_pair',
-      sql`(${t.actorBusinessId} IS NULL) = (${t.actorUserId} IS NULL)`,
+      'b2b_partnership_events_actor_context',
+      sql`(${t.actorRole} = 'business' AND ${t.actorBusinessId} IS NOT NULL AND ${t.actorUserId} IS NOT NULL) OR (${t.actorRole} = 'platform_admin' AND ${t.actorBusinessId} IS NULL AND ${t.actorUserId} IS NOT NULL) OR (${t.actorRole} = 'system' AND ${t.actorBusinessId} IS NULL AND ${t.actorUserId} IS NULL)`,
     ),
   ],
 );

@@ -1,6 +1,8 @@
 # SPLIT 09 S9-A1: B2B participation foundation
 
-Status: FOUNDATION MERGED; read-only participation API implemented on the B2B development branch. No shared deployment or migration execution is authorized.
+Status: FOUNDATION MERGED; read-only participation API and platform oversight implementation are being completed on the follow-on B2B branch. No shared deployment or migration execution is authorized.
+
+Historical note: the interim assumptions and “not implemented” lists below predate the approved S9-D1–D22 rulings and subsequent PR #645. They are retained as the history of S9-A1 and are superseded by those rulings and the current implementation.
 
 ## Scope
 Implements owner ruling S9-D1 (participation = platform enrollment + business acceptance of B2B terms). The original foundation added storage, DB guards and the server-side service. The B2B completion branch adds read-only HTTP visibility for the calling business and a platform-admin participation list. It does not add enrollment, terms acceptance, moderation writes, or notifications.

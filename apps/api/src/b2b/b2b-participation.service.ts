@@ -21,14 +21,14 @@ import {
  * owner-approved B2B terms. Enrollment remains fail-closed without approved terms.
  *
  * Fail-closed: with no active terms version (none is owner-approved yet) nothing can be accepted or enrolled.
- * INTERIM AUTHORITY (owner to ratify, spec section 7 keys are proposals): accepting B2B terms is a binding commitment, so
- * it requires the same business-wide `billing:manage` authority Split 07 uses for its program terms. No B2B permission
- * key is invented here. Participation never touches loyalty, points, credits, billing or customer data.
+ * The approved B2B permission model uses business-wide `b2b:manage` for terms acceptance. This is independent of
+ * platform terms activation, which is intentionally not exposed here. Participation never touches loyalty, points,
+ * credits, billing or customer data.
  */
 export const B2B_ACCEPTANCE_ACTION = 'b2b.terms_accepted';
 const RECEIPT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const REASON_MAX = 500;
-export const B2B_ACCEPTANCE_AUTHORITY_KEY = 'billing:manage';
+export const B2B_ACCEPTANCE_AUTHORITY_KEY = 'b2b:manage';
 
 const deny = (status: 403 | 404 | 409 | 422, code: string, message: string) =>
   new AppError(message, status, code);

@@ -588,6 +588,7 @@ export class B2bNetworkService {
           eventType: 'established',
           actorBusinessId: input.businessId,
           actorUserId: input.actorUserId,
+          actorRole: 'business',
           metadata: { requestId: row.id },
         });
         await queueNotice(tx, {
@@ -763,6 +764,8 @@ export class B2bNetworkService {
           terminatedAt: now,
           terminatedByBusinessId: input.businessId,
           terminatedByUserId: input.actorUserId,
+          terminatedByPlatformAdminId: null,
+          terminationReason: null,
         })
         .where(
           and(
@@ -781,6 +784,7 @@ export class B2bNetworkService {
         eventType: 'terminated',
         actorBusinessId: input.businessId,
         actorUserId: input.actorUserId,
+        actorRole: 'business',
         metadata: { terminatedAt: now.toISOString() },
       });
       const recipientBusinessId =

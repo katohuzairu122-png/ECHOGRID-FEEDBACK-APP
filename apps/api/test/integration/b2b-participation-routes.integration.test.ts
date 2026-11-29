@@ -9,7 +9,11 @@ import { RoleProvisioningService } from '../../src/rbac/role-provisioning.servic
 import { errorHandler } from '../../src/lib/error-handler';
 import { b2bRoutes } from '../../src/b2b/b2b.routes';
 import { platformB2bRoutes } from '../../src/platform/b2b.routes';
-import { signAccessToken, signCashierAccessToken, signImpersonationToken } from '../../src/auth/jwt';
+import {
+  signAccessToken,
+  signCashierAccessToken,
+  signImpersonationToken,
+} from '../../src/auth/jwt';
 import { pbkdf2Hash } from '../../src/auth/password';
 import { appDbOf } from '../helpers/runtime-db';
 
@@ -20,8 +24,8 @@ app.route('/api/v1/b2b', b2bRoutes);
 app.route('/api/v1/platform/b2b', platformB2bRoutes);
 app.onError(errorHandler);
 
-type Call = { token?: string; businessId?: string; path?: string };
-async function get(path: string, call: Call = {}) {
+type Call = { token?: string; businessId?: string; method?: string; body?: unknown };
+async function request(path: string, call: Call = {}) {
   const pending: Promise<unknown>[] = [];
   const headers = new Headers();
   if (call.token) headers.set('Authorization', `Bearer ${call.token}`);
@@ -34,74 +38,444 @@ async function get(path: string, call: Call = {}) {
     PLATFORM_IMPERSONATION_ENABLED: 'true',
     API_RATE_LIMITER: { limit: async () => ({ success: true }) },
   } as unknown as Bindings;
-  const response = await app.request(`/api/v1${path}`, { headers }, env,
-    { waitUntil: (p: Promise<unknown>) => { pending.push(p); }, passThroughOnException: () => {}, props: {} });
+  if (call.body !== undefined) headers.set('Content-Type', 'application/json');
+  const response = await app.request(
+    `/api/v1${path}`,
+    {
+      method: call.method ?? 'GET',
+      headers,
+      ...(call.body === undefined ? {} : { body: JSON.stringify(call.body) }),
+    },
+    env,
+    {
+      waitUntil: (p: Promise<unknown>) => {
+        pending.push(p);
+      },
+      passThroughOnException: () => {},
+      props: {},
+    },
+  );
   await Promise.all(pending);
-  return { status: response.status, cache: response.headers.get('cache-control'), body: await response.json() as { data?: unknown; error?: { code: string } } };
+  return {
+    status: response.status,
+    cache: response.headers.get('cache-control'),
+    body: (await response.json()) as { data?: unknown; error?: { code: string } },
+  };
 }
+const get = (path: string, call: Call = {}) => request(path, { ...call, method: 'GET' });
+const post = (path: string, call: Call = {}) => request(path, { ...call, method: 'POST' });
 
 describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL)', () => {
   let client: Client;
   const run = randomUUID().slice(0, 8);
-  const ids = {} as { bizA: string; bizB: string; ownerA: string; outsider: string; branchManagerA: string; admin: string; support: string };
+  const ids = {} as {
+    bizA: string;
+    bizB: string;
+    ownerA: string;
+    ownerB: string;
+    outsider: string;
+    branchManagerA: string;
+    admin: string;
+    support: string;
+  };
   const token: Record<string, string> = {};
 
   beforeAll(async () => {
     client = new Client({ connectionString: databaseUrl });
     await client.connect();
     const repos = createRepositories(appDbOf(buildDb(client)));
-    const user = async (label: string, platformRole?: 'admin' | 'support') => (await repos.users.create({
-      email: `b2b-route-${label}-${run}@example.test`, fullName: label,
-      passwordHash: await pbkdf2Hash('unused-password-1', 1000), status: 'active',
-      ...(platformRole ? { platformRole } : {}),
-    })).id;
+    const user = async (label: string, platformRole?: 'admin' | 'support') =>
+      (
+        await repos.users.create({
+          email: `b2b-route-${label}-${run}@example.test`,
+          fullName: label,
+          passwordHash: await pbkdf2Hash('unused-password-1', 1000),
+          status: 'active',
+          ...(platformRole ? { platformRole } : {}),
+        })
+      ).id;
     ids.admin = await user('admin', 'admin');
     ids.support = await user('support', 'support');
     ids.ownerA = await user('owner-a');
+    ids.ownerB = await user('owner-b');
     ids.outsider = await user('outsider');
     ids.branchManagerA = await user('branch-manager-a');
-    ids.bizA = (await repos.businesses.create({ name: 'B2B route A', slug: `b2b-route-a-${run}` })).id;
-    ids.bizB = (await repos.businesses.create({ name: 'B2B route B', slug: `b2b-route-b-${run}` })).id;
-    const branch = (await repos.branches.create({ businessId: ids.bizA, name: 'Branch', slug: `b2b-${run}` })).id;
+    ids.bizA = (
+      await repos.businesses.create({ name: 'B2B route A', slug: `b2b-route-a-${run}` })
+    ).id;
+    ids.bizB = (
+      await repos.businesses.create({ name: 'B2B route B', slug: `b2b-route-b-${run}` })
+    ).id;
+    const branch = (
+      await repos.branches.create({ businessId: ids.bizA, name: 'Branch', slug: `b2b-${run}` })
+    ).id;
     const provision = new RoleProvisioningService(repos);
     const rolesA = await provision.seedDefaultRoles(ids.bizA, ids.ownerA);
-    await repos.userBusinessRoles.grant({ userId: ids.ownerA, businessId: ids.bizA, branchId: null, roleId: rolesA.Owner, createdBy: ids.ownerA });
-    await repos.userBusinessRoles.grant({ userId: ids.branchManagerA, businessId: ids.bizA, branchId: branch, roleId: rolesA.Manager, createdBy: ids.ownerA });
+    await repos.userBusinessRoles.grant({
+      userId: ids.ownerA,
+      businessId: ids.bizA,
+      branchId: null,
+      roleId: rolesA.Owner,
+      createdBy: ids.ownerA,
+    });
+    const rolesB = await provision.seedDefaultRoles(ids.bizB, ids.ownerB);
+    await repos.userBusinessRoles.grant({
+      userId: ids.ownerB,
+      businessId: ids.bizB,
+      branchId: null,
+      roleId: rolesB.Owner,
+      createdBy: ids.ownerB,
+    });
+    await repos.userBusinessRoles.grant({
+      userId: ids.branchManagerA,
+      businessId: ids.bizA,
+      branchId: branch,
+      roleId: rolesA.Manager,
+      createdBy: ids.ownerA,
+    });
     for (const [name, id] of Object.entries(ids)) token[name] = await signAccessToken(id, SECRET);
-    token.cashier = await signCashierAccessToken(ids.ownerA, SECRET, { sessionId: randomUUID(), businessId: ids.bizA, branchId: branch });
+    token.cashier = await signCashierAccessToken(ids.ownerA, SECRET, {
+      sessionId: randomUUID(),
+      businessId: ids.bizA,
+      branchId: branch,
+    });
     token.impersonated = (await signImpersonationToken(ids.ownerA, ids.admin, SECRET)).token;
   });
 
-  afterAll(async () => { await client?.end(); });
+  afterAll(async () => {
+    await client?.end();
+  });
+
+  async function makePartnership() {
+    const requestId = randomUUID();
+    const partnershipId = randomUUID();
+    const now = new Date();
+    await client.query(
+      `INSERT INTO b2b_partnership_requests (id, requester_business_id, target_business_id, created_by_user_id, status, reason, idempotency_key, expires_at, responded_at, responded_by_user_id) VALUES ($1,$2,$3,$4,'accepted','synthetic integration fixture',$5,$6,$7,$8)`,
+      [
+        requestId,
+        ids.bizA,
+        ids.bizB,
+        ids.ownerA,
+        randomUUID().replaceAll('-', ''),
+        new Date(now.getTime() + 86400000),
+        now,
+        ids.ownerB,
+      ],
+    );
+    const [businessAId, businessBId] =
+      ids.bizA < ids.bizB ? [ids.bizA, ids.bizB] : [ids.bizB, ids.bizA];
+    await client.query(
+      `INSERT INTO b2b_partnerships (id, source_request_id, business_a_id, business_b_id, status) VALUES ($1,$2,$3,$4,'active')`,
+      [partnershipId, requestId, businessAId, businessBId],
+    );
+    return { requestId, partnershipId, businessAId, businessBId };
+  }
 
   it('returns only the authenticated business participation state and disables caching', async () => {
     const res = await get('/b2b/participation', { token: token.ownerA!, businessId: ids.bizA });
     expect(res.status).toBe(200);
     expect(res.cache).toBe('no-store');
-    expect(res.body.data).toEqual({ businessId: ids.bizA, status: 'not_enrolled', termsVersionId: null, enrolledAt: null, suspendedAt: null });
+    expect(res.body.data).toEqual({
+      businessId: ids.bizA,
+      status: 'not_enrolled',
+      termsVersionId: null,
+      enrolledAt: null,
+      suspendedAt: null,
+    });
   });
 
   it('denies anonymous, foreign-tenant, and branch-scoped requests', async () => {
     expect((await get('/b2b/participation', { businessId: ids.bizA })).status).toBe(401);
-    expect((await get('/b2b/participation', { token: token.outsider!, businessId: ids.bizA })).status).toBe(403);
-    expect((await get('/b2b/participation', { token: token.branchManagerA!, businessId: ids.bizA })).status).toBe(403);
-    expect((await get('/b2b/participation', { token: token.ownerA!, businessId: ids.bizB })).status).toBe(403);
-    expect((await get('/b2b/participation', { token: token.cashier!, businessId: ids.bizA })).status).toBe(403);
+    expect(
+      (await get('/b2b/participation', { token: token.outsider!, businessId: ids.bizA })).status,
+    ).toBe(403);
+    expect(
+      (await get('/b2b/participation', { token: token.branchManagerA!, businessId: ids.bizA }))
+        .status,
+    ).toBe(403);
+    expect(
+      (await get('/b2b/participation', { token: token.ownerA!, businessId: ids.bizB })).status,
+    ).toBe(403);
+    expect(
+      (await get('/b2b/participation', { token: token.cashier!, businessId: ids.bizA })).status,
+    ).toBe(403);
   });
 
-  it('exposes the bounded read-only participation queue to platform admins only', async () => {
-    const allowed = await get('/platform/b2b/participations?limit=10&offset=0', { token: token.admin! });
+  it('exposes purpose-bound read-only participation oversight to support and admins', async () => {
+    const purpose = '&purpose=participation_oversight&purposeDetails=Routine+eligibility+review';
+    const allowed = await get(`/platform/b2b/participations?limit=10&offset=0${purpose}`, {
+      token: token.admin!,
+    });
     expect(allowed.status).toBe(200);
     expect(allowed.cache).toBe('no-store');
-    const page = allowed.body.data as { data: Array<{ businessId: string; participationStatus: string }>; page: { limit: number; offset: number; hasMore: boolean } };
+    const page = allowed.body.data as {
+      data: Array<{ businessId: string; participationStatus: string }>;
+      page: { limit: number; offset: number; hasMore: boolean };
+    };
     expect(page.page.limit).toBe(10);
     expect(page.page.offset).toBe(0);
     expect(typeof page.page.hasMore).toBe('boolean');
     expect(page.data.length).toBeLessThanOrEqual(10);
-    expect(page.data.every((row) => typeof row.businessId === 'string' && typeof row.participationStatus === 'string')).toBe(true);
-    expect((await get('/platform/b2b/participations', { token: token.support! })).status).toBe(403);
+    expect(
+      page.data.every(
+        (row) => typeof row.businessId === 'string' && typeof row.participationStatus === 'string',
+      ),
+    ).toBe(true);
+    const support = await get(`/platform/b2b/participations?limit=10&offset=0${purpose}`, {
+      token: token.support!,
+    });
+    expect(support.status).toBe(200);
+    expect(support.cache).toBe('no-store');
+    const audit = await client.query(
+      `SELECT actor_user_id, entity_type, metadata, created_at FROM audit_log WHERE actor_user_id=$1 AND action='b2b.oversight_accessed' AND entity_type='b2b_participation_page' ORDER BY created_at DESC LIMIT 1`,
+      [ids.support],
+    );
+    expect(audit.rows[0]).toMatchObject({
+      actor_user_id: ids.support,
+      entity_type: 'b2b_participation_page',
+      metadata: expect.objectContaining({
+        actorRole: 'support',
+        accessPurpose: 'participation_oversight',
+        purposeDetails: 'Routine eligibility review',
+        resourceIdentity: { type: 'b2b_participation_page', id: null, limit: 10, offset: 0 },
+      }),
+    });
+    expect(audit.rows[0].created_at).toBeInstanceOf(Date);
     expect((await get('/platform/b2b/participations', { token: token.ownerA! })).status).toBe(403);
-    expect((await get('/platform/b2b/participations', { token: token.impersonated! })).status).toBe(403);
-    expect((await get('/platform/b2b/participations?limit=101', { token: token.admin! })).status).toBe(400);
+    expect((await get('/platform/b2b/participations', { token: token.impersonated! })).status).toBe(
+      403,
+    );
+    expect(
+      (await get('/platform/b2b/participations?limit=101', { token: token.admin! })).status,
+    ).toBe(400);
+    expect(
+      (
+        await get(
+          '/platform/b2b/participations?purpose=abuse_report_review&purposeDetails=Investigating+reported+content',
+          { token: token.admin! },
+        )
+      ).status,
+    ).toBe(400);
+    expect(
+      (
+        await get('/platform/b2b/participations?purpose=participation_oversight', {
+          token: token.admin!,
+        })
+      ).status,
+    ).toBe(400);
+  });
+
+  it('denies support all B2B writes at the API boundary', async () => {
+    const common = { token: token.support! };
+    expect(
+      (
+        await post(`/platform/b2b/participations/${ids.bizA}/suspend`, {
+          ...common,
+          body: { reason: 'Support is read only' },
+        })
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await post(`/platform/b2b/participations/${ids.bizA}/reinstate`, {
+          ...common,
+          body: { reason: 'Support is read only' },
+        })
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await post('/platform/b2b/reports/11111111-1111-4111-8111-111111111111/review', {
+          ...common,
+          body: { status: 'resolved', reason: 'Support is read only' },
+        })
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await post('/platform/b2b/partnerships/11111111-1111-4111-8111-111111111111/moderate', {
+          ...common,
+          body: { action: 'terminate', reason: 'Support is read only' },
+        })
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await post('/platform/b2b/partnerships/11111111-1111-4111-8111-111111111111/approve', {
+          ...common,
+          body: {},
+        })
+      ).status,
+    ).toBe(404);
+    expect((await post('/platform/b2b/terms/activate', { ...common, body: {} })).status).toBe(404);
+    expect(
+      (
+        await get(
+          '/platform/b2b/reports?purpose=abuse_report_review&purposeDetails=Investigating+reported+content',
+          { token: token.cashier! },
+        )
+      ).status,
+    ).toBe(403);
+  });
+
+  it('records purpose-bound support report and partnership investigations', async () => {
+    const reportId = randomUUID();
+    await client.query(
+      `INSERT INTO b2b_abuse_reports (id, reporter_business_id, reporter_user_id, target_business_id, resource_type, resource_id, reason_code, details) VALUES ($1,$2,$3,$4,'business',$4,'other','synthetic report')`,
+      [reportId, ids.bizA, ids.ownerA, ids.bizB],
+    );
+    const list = await get(
+      '/platform/b2b/reports?purpose=abuse_report_review&purposeDetails=Reviewing+reported+business+content',
+      { token: token.support! },
+    );
+    expect(list.status).toBe(200);
+    expect(list.cache).toBe('no-store');
+    const detail = await get(
+      `/platform/b2b/reports/${reportId}?purpose=abuse_report_review&purposeDetails=Reviewing+reported+business+content`,
+      { token: token.support! },
+    );
+    expect(detail.status).toBe(200);
+    const row = await client.query(
+      `SELECT entity_id, metadata FROM audit_log WHERE actor_user_id=$1 AND entity_type='b2b_abuse_report' AND entity_id=$2 ORDER BY created_at DESC LIMIT 1`,
+      [ids.support, reportId],
+    );
+    expect(row.rows[0]).toMatchObject({
+      entity_id: reportId,
+      metadata: expect.objectContaining({
+        actorRole: 'support',
+        accessPurpose: 'abuse_report_review',
+        purposeDetails: 'Reviewing reported business content',
+        resourceIdentity: { type: 'b2b_abuse_report', id: reportId },
+      }),
+    });
+    expect(
+      (
+        await get(
+          `/platform/b2b/reports/${reportId}?purpose=participation_oversight&purposeDetails=Reviewing+reported+business+content`,
+          { token: token.support! },
+        )
+      ).status,
+    ).toBe(400);
+
+    const partnership = await makePartnership();
+    const history = await get(
+      `/platform/b2b/partnerships/${partnership.partnershipId}/history?purpose=partnership_investigation&purposeDetails=Investigating+reported+partnership+conduct`,
+      { token: token.support! },
+    );
+    expect(history.status).toBe(200);
+    expect(history.cache).toBe('private, no-store');
+    const historyAudit = await client.query(
+      `SELECT entity_id, metadata FROM audit_log WHERE actor_user_id=$1 AND entity_type='b2b_partnership' AND entity_id=$2 ORDER BY created_at DESC LIMIT 1`,
+      [ids.support, partnership.partnershipId],
+    );
+    expect(historyAudit.rows[0]).toMatchObject({
+      entity_id: partnership.partnershipId,
+      metadata: expect.objectContaining({
+        actorRole: 'support',
+        accessPurpose: 'partnership_investigation',
+      }),
+    });
+  });
+
+  it('allows audited administrator partnership restrictions and termination with immediate messaging revocation', async () => {
+    const partnership = await makePartnership();
+    await client.query(
+      `INSERT INTO b2b_messages (partnership_id, sender_business_id, sender_user_id, body) VALUES ($1,$2,$3,'synthetic partnership message')`,
+      [partnership.partnershipId, ids.bizA, ids.ownerA],
+    );
+    const messagesPath = `/b2b/partnerships/${partnership.partnershipId}/messages`;
+    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(
+      200,
+    );
+
+    const suspend = await post(`/platform/b2b/partnerships/${partnership.partnershipId}/moderate`, {
+      token: token.admin!,
+      body: { action: 'suspend', reason: 'Synthetic policy verification' },
+    });
+    expect(suspend.status).toBe(200);
+    expect(
+      (await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status,
+    ).not.toBe(200);
+
+    expect(
+      (
+        await post(`/platform/b2b/partnerships/${partnership.partnershipId}/moderate`, {
+          token: token.admin!,
+          body: { action: 'reinstate', reason: 'Synthetic restriction lifted' },
+        })
+      ).status,
+    ).toBe(200);
+    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(
+      200,
+    );
+
+    const terminate = await post(
+      `/platform/b2b/partnerships/${partnership.partnershipId}/moderate`,
+      {
+        token: token.admin!,
+        body: { action: 'terminate', reason: 'Synthetic relationship termination' },
+      },
+    );
+    expect(terminate.status).toBe(200);
+    expect(
+      (await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status,
+    ).not.toBe(200);
+    const stored = await client.query(
+      `SELECT status, terminated_by_business_id, terminated_by_user_id, terminated_by_platform_admin_id, termination_reason FROM b2b_partnerships WHERE id=$1`,
+      [partnership.partnershipId],
+    );
+    expect(stored.rows[0]).toMatchObject({
+      status: 'terminated',
+      terminated_by_business_id: null,
+      terminated_by_user_id: ids.admin,
+      terminated_by_platform_admin_id: ids.admin,
+      termination_reason: 'Synthetic relationship termination',
+    });
+    const requestHistory = await client.query(
+      `SELECT status, responded_by_user_id FROM b2b_partnership_requests WHERE id=$1`,
+      [partnership.requestId],
+    );
+    expect(requestHistory.rows[0]).toMatchObject({
+      status: 'accepted',
+      responded_by_user_id: ids.ownerB,
+    });
+    const event = await client.query(
+      `SELECT event_type, actor_business_id, actor_user_id, actor_role, metadata FROM b2b_partnership_events WHERE partnership_id=$1 ORDER BY created_at DESC LIMIT 1`,
+      [partnership.partnershipId],
+    );
+    expect(event.rows[0]).toMatchObject({
+      event_type: 'terminated',
+      actor_business_id: null,
+      actor_user_id: ids.admin,
+      actor_role: 'platform_admin',
+      metadata: { reason: 'Synthetic relationship termination' },
+    });
+    const actions = await client.query(
+      `SELECT count(*)::int AS count FROM b2b_moderation_actions WHERE partnership_id=$1`,
+      [partnership.partnershipId],
+    );
+    expect(actions.rows[0].count).toBe(3);
+    const notices = await client.query(
+      `SELECT count(*)::int AS count FROM b2b_notifications WHERE resource_id IN (SELECT id FROM b2b_moderation_actions WHERE partnership_id=$1)`,
+      [partnership.partnershipId],
+    );
+    expect(notices.rows[0].count).toBe(6);
+  });
+
+  it('serializes concurrent partnership moderation and retains a single final transition', async () => {
+    const partnership = await makePartnership();
+    const runModeration = () =>
+      post(`/platform/b2b/partnerships/${partnership.partnershipId}/moderate`, {
+        token: token.admin!,
+        body: { action: 'suspend', reason: 'Concurrent synthetic moderation' },
+      });
+    const results = await Promise.all([runModeration(), runModeration()]);
+    expect(results.map(({ status }) => status).sort()).toEqual([200, 409]);
+    const actions = await client.query(
+      `SELECT count(*)::int AS count FROM b2b_moderation_actions WHERE partnership_id=$1`,
+      [partnership.partnershipId],
+    );
+    expect(actions.rows[0].count).toBe(1);
   });
 });
