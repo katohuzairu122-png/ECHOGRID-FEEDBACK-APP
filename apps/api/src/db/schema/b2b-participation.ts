@@ -134,6 +134,7 @@ export const b2bTermsAcceptanceReceipts = pgTable(
       columns: [t.termsVersionId, t.termsDigest],
       foreignColumns: [b2bTermsVersions.id, b2bTermsVersions.termsDigest],
     }).onDelete('restrict'),
+    uniqueIndex('b2b_terms_acceptance_id_business_key').on(t.id, t.businessId),
     index('b2b_terms_acceptance_business_idx').on(t.businessId, t.acceptedAt),
     check('b2b_terms_acceptance_digest_check', sql`${t.termsDigest} ~ '^[a-f0-9]{64}$'`),
     check('b2b_terms_acceptance_expiry_check', sql`${t.expiresAt} > ${t.acceptedAt}`),
@@ -156,10 +157,7 @@ export const b2bParticipations = pgTable(
       .notNull()
       .references(() => b2bTermsVersions.id, { onDelete: 'restrict' }),
     termsDigest: text('terms_digest').notNull(),
-    acceptanceReceiptId: uuid('acceptance_receipt_id').references(
-      () => b2bTermsAcceptanceReceipts.id,
-      { onDelete: 'restrict' },
-    ),
+    acceptanceReceiptId: uuid('acceptance_receipt_id'),
     acceptedByUserId: uuid('accepted_by_user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'restrict' }),
@@ -182,6 +180,11 @@ export const b2bParticipations = pgTable(
   (t) => [
     uniqueIndex('b2b_participations_business_key').on(t.businessId),
     uniqueIndex('b2b_participations_id_business_key').on(t.id, t.businessId),
+    foreignKey({
+      name: 'b2b_participations_acceptance_receipt_business_fk',
+      columns: [t.acceptanceReceiptId, t.businessId],
+      foreignColumns: [b2bTermsAcceptanceReceipts.id, b2bTermsAcceptanceReceipts.businessId],
+    }).onDelete('restrict'),
     check(
       'b2b_participations_status_check',
       sql`${t.status} IN ('active','suspended','withdrawn')`,
