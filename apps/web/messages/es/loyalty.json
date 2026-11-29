@@ -221,6 +221,10 @@
       },
       "cashierAppLink": "Aplicación de caja: abrirla o instalarla, sesiones de acceso y cuentas de cajero",
       "card": {
+        "add": "Añadir",
+        "redeem": "Canjear",
+        "actionCompleted": "Operación completada. La tarjeta se ha actualizado. Escanea el QR de nuevo antes de otra compra.",
+        "refreshRequired": "Operación completada, pero no se pudo actualizar la tarjeta. Escanea de nuevo para ver el saldo actual.",
         "title": "Tarjeta del miembro",
         "points": "Saldo de puntos",
         "visits": "Visitas",

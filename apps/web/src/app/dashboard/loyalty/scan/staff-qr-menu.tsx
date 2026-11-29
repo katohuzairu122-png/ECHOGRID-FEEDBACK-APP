@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useRef } from 'react';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { QrCameraScanner } from '@/components/qr-camera-scanner';
 import { staffUnifiedQrAction, type StaffQrState } from '@/lib/actions/unified-qr';
@@ -93,6 +93,9 @@ export function StaffQrMenu({
             : state.error}
         </p>
       )}
+      {!pending && state.success && state.refreshRequired && (
+        <p role="status">{t('card.refreshRequired')}</p>
+      )}
       {!pending && state.lookup && state.businessId && (
         <LookupMenu
           key={`${state.lookup.lookupToken}:${state.businessId}:${state.branchId}`}
@@ -124,19 +127,24 @@ function ResolvedMenu({
 }) {
   const result = state.result!;
   const outcome = state;
-  return (
+  const t = useTranslations('loyalty.staff.serve.card');
+  const [mode, setMode] = useState<'add' | 'redeem' | null>(state.transaction ? 'redeem' : null);
+  const canAdd = result.actions.includes('VALIDATE_PURCHASE') && result.actions.includes('GRANT_LOYALTY_PROGRESS');
+  const canRedeem = result.actions.includes('REDEEM_REWARD');
+  const controls = (
     <div className="space-y-4">
-    {result.card ? <CustomerCard card={result.card} /> : null}
-    {result.membershipStatus === 'none' ? <NotAMemberNotice /> : null}
-    {result.actions.includes('REDEEM_REWARD') && result.card?.earnedRewards?.length ? (
-      <EarnedRewards state={state} action={action} pending={pending} />
-    ) : null}
-    <div className="space-y-4 rounded-xl border bg-white p-5">
+      <div className="grid grid-cols-2 gap-3" aria-label={t('title')}>
+        <Button type="button" disabled={!canAdd || pending || state.purchaseCompleted} aria-expanded={mode === 'add'} onClick={() => setMode(mode === 'add' ? null : 'add')}>{t('add')}</Button>
+        <Button type="button" variant="outline" disabled={!canRedeem || pending} aria-expanded={mode === 'redeem'} onClick={() => setMode(mode === 'redeem' ? null : 'redeem')}>{t('redeem')}</Button>
+      </div>
+      {mode === 'redeem' && canRedeem && result.card?.earnedRewards?.length ? (
+        <EarnedRewards state={state} action={action} pending={pending} />
+      ) : null}
       {result.actions.includes('VIEW_ALLOWED_MEMBERSHIP_STATE') && (
         <p>Membership in this business: {result.membershipStatus}</p>
       )}
       {result.actions.length === 0 && <p>No permitted actions for this membership.</p>}
-      {result.actions.includes('VALIDATE_PURCHASE') && (
+      {mode === 'add' && canAdd && (
         <form action={action} className="space-y-3">
           <QrContextFields state={state} />
           <h2 className="font-semibold">Validate purchase and grant loyalty progress</h2>
@@ -158,7 +166,7 @@ function ResolvedMenu({
           <Button disabled={pending || state.purchaseCompleted}>Confirm verified purchase</Button>
         </form>
       )}
-      {result.actions.includes('REDEEM_REWARD') && (
+      {mode === 'redeem' && canRedeem && (
         <form action={action} className="space-y-3">
           <QrContextFields state={state} />
           <h2 className="font-semibold">Redeem an issued loyalty reward</h2>
@@ -199,9 +207,14 @@ function ResolvedMenu({
         </p>
       )}
       {outcome.success && (
-        <p role="status">Action completed. Resolve the QR again before another action.</p>
+        <p role="status">{t('actionCompleted')}</p>
       )}
     </div>
+  );
+  return (
+    <div className="space-y-4">
+      {result.membershipStatus === 'none' ? <NotAMemberNotice /> : null}
+      {result.card ? <CustomerCard card={result.card}>{controls}</CustomerCard> : controls}
     </div>
   );
 }

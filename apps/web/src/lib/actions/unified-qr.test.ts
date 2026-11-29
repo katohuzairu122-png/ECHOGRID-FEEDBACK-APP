@@ -268,8 +268,8 @@ describe('staff QR action authorization', () => {
         idempotencyKey: 'request-123',
       }),
     );
-    expect(mocks.api).toHaveBeenLastCalledWith(
-      '/loyalty/accounts/account/purchase',
+    expect(mocks.api).toHaveBeenNthCalledWith(
+      2, '/loyalty/accounts/account/purchase',
       expect.objectContaining({
         businessId: 'business',
         branchId: 'branch',
@@ -285,10 +285,19 @@ describe('staff QR action authorization', () => {
     const id = '6f0f1c5e-0000-4000-8000-000000000003';
     const state = await staffQrTransactionAction('qr', 'branch', 'business', {}, form({ operation: 'redeem-entitlement', entitlementId: id, accountId: 'foreign' }));
     expect(state.success).toBe(true);
-    expect(mocks.api).toHaveBeenLastCalledWith(
-      `/loyalty/accounts/account/entitlements/${id}/redeem`,
+    expect(mocks.api).toHaveBeenNthCalledWith(
+      2, `/loyalty/accounts/account/entitlements/${id}/redeem`,
       expect.objectContaining({ businessId: 'business', branchId: 'branch', method: 'POST' }),
     );
+  });
+  it('reports a committed purchase even if refreshing the card fails', async () => {
+    mocks.api.mockResolvedValueOnce(result).mockResolvedValueOnce({}).mockRejectedValueOnce(new Error('offline'));
+    const state = await staffQrTransactionAction('qr', 'branch', 'business', {}, form({ operation: 'purchase', purchaseAmount: '12', idempotencyKey: 'key' }));
+    expect(state.success).toBe(true);
+    expect(state.purchaseCompleted).toBe(true);
+    expect(state.refreshRequired).toBe(true);
+    expect(state.result).toBeUndefined();
+    expect(state.error).toBeUndefined();
   });
   it('refuses a reward hand-over without the redeem permission or with a malformed id, and calls nothing', async () => {
     mocks.api.mockResolvedValueOnce({ ...result, actions: ['VALIDATE_PURCHASE'] });
