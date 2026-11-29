@@ -63,6 +63,29 @@ export async function setB2bResearchInvitationPreferenceAction(
   redirect('/dashboard/network?updated=1');
 }
 
+export async function setB2bPartnerMarketingPreferenceAction(
+  partnershipId: string,
+  action: 'opt-in' | 'withdraw',
+  formData: FormData,
+): Promise<void> {
+  const business = await getActiveBusiness();
+  if (!business) redirect('/dashboard');
+  if (action === 'opt-in' && formData.get('consent') !== 'b2b-partner-marketing-nonfinancial-v1') {
+    redirect(`/dashboard/network/${partnershipId}?error=marketing-consent-required`);
+  }
+  try {
+    await post(
+      `/b2b/partnerships/${partnershipId}/marketing-preference/${action}`,
+      business.id,
+      action === 'opt-in' ? { consentVersion: 'b2b-partner-marketing-nonfinancial-v1' } : undefined,
+    );
+  } catch {
+    redirect(`/dashboard/network/${partnershipId}?error=marketing-preference-failed`);
+  }
+  revalidatePath(`/dashboard/network/${partnershipId}`);
+  redirect(`/dashboard/network/${partnershipId}?updated=1`);
+}
+
 export async function b2bRequestAction(
   action: 'accept' | 'reject' | 'cancel',
   requestId: string,

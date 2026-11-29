@@ -17,6 +17,7 @@ import { B2bActivitiesService } from './b2b-activities.service';
 import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
 import { B2bResearchService } from './b2b-research.service';
+import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 
@@ -75,6 +76,81 @@ b2bRoutes.post('/research/preference/withdraw', requirePermission('b2b:manage'),
     c.executionCtx.waitUntil(close());
   }
 });
+
+b2bRoutes.get(
+  '/partnerships/:id/marketing-preference',
+  requirePermission('b2b:view'),
+  async (c) => {
+    const partnershipId = c.req.param('id');
+    if (!z.string().uuid().safeParse(partnershipId).success) {
+      throw new AppError('Partnership not found.', 404, 'B2B_NOT_FOUND');
+    }
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      const result = await new B2bPartnerMarketingService(db).getPreference(
+        partnershipId,
+        c.get('businessId'),
+      );
+      c.header('Cache-Control', 'no-store');
+      return ok(c, result);
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
+
+b2bRoutes.post(
+  '/partnerships/:id/marketing-preference/opt-in',
+  requirePermission('b2b:manage'),
+  async (c) => {
+    const partnershipId = c.req.param('id');
+    if (!z.string().uuid().safeParse(partnershipId).success) {
+      throw new AppError('Partnership not found.', 404, 'B2B_NOT_FOUND');
+    }
+    const body = await parseJsonBody(
+      c.req.raw,
+      z.object({ consentVersion: z.string().min(1).max(80) }),
+    );
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      const result = await new B2bPartnerMarketingService(db).setPreference({
+        partnershipId,
+        businessId: c.get('businessId'),
+        actorUserId: c.get('userId'),
+        optedIn: true,
+        consentVersion: body.consentVersion,
+      });
+      c.header('Cache-Control', 'no-store');
+      return ok(c, result);
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
+
+b2bRoutes.post(
+  '/partnerships/:id/marketing-preference/withdraw',
+  requirePermission('b2b:manage'),
+  async (c) => {
+    const partnershipId = c.req.param('id');
+    if (!z.string().uuid().safeParse(partnershipId).success) {
+      throw new AppError('Partnership not found.', 404, 'B2B_NOT_FOUND');
+    }
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      const result = await new B2bPartnerMarketingService(db).setPreference({
+        partnershipId,
+        businessId: c.get('businessId'),
+        actorUserId: c.get('userId'),
+        optedIn: false,
+      });
+      c.header('Cache-Control', 'no-store');
+      return ok(c, result);
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
 
 b2bRoutes.get('/participation', requirePermission('b2b:view'), async (c) => {
   const businessId = c.get('businessId');
