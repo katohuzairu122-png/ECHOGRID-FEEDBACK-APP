@@ -37,6 +37,7 @@ CREATE TABLE "b2b_terms_acceptance_receipts" (
 CREATE UNIQUE INDEX "b2b_terms_lifecycle_version_event_uq" ON "b2b_terms_lifecycle_events" USING btree ("terms_version_id","event_type");--> statement-breakpoint
 CREATE UNIQUE INDEX "b2b_terms_lifecycle_one_decision_uq" ON "b2b_terms_lifecycle_events" USING btree ("terms_version_id") WHERE "event_type" IN ('approved','rejected');--> statement-breakpoint
 CREATE INDEX "b2b_terms_lifecycle_version_created_idx" ON "b2b_terms_lifecycle_events" USING btree ("terms_version_id","created_at","id");--> statement-breakpoint
+CREATE UNIQUE INDEX "b2b_terms_acceptance_id_business_key" ON "b2b_terms_acceptance_receipts" USING btree ("id","business_id");--> statement-breakpoint
 CREATE INDEX "b2b_terms_acceptance_business_idx" ON "b2b_terms_acceptance_receipts" USING btree ("business_id","accepted_at");--> statement-breakpoint
 ALTER TABLE "b2b_terms_documents" ADD CONSTRAINT "b2b_terms_documents_terms_version_id_b2b_terms_versions_id_fk" FOREIGN KEY ("terms_version_id") REFERENCES "public"."b2b_terms_versions"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "b2b_terms_documents" ADD CONSTRAINT "b2b_terms_documents_authored_by_user_id_users_id_fk" FOREIGN KEY ("authored_by_user_id") REFERENCES "public"."users"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
@@ -47,7 +48,7 @@ ALTER TABLE "b2b_terms_acceptance_receipts" ADD CONSTRAINT "b2b_terms_acceptance
 ALTER TABLE "b2b_terms_acceptance_receipts" ADD CONSTRAINT "b2b_terms_acceptance_receipts_consumed_by_user_id_users_id_fk" FOREIGN KEY ("consumed_by_user_id") REFERENCES "public"."users"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "b2b_terms_acceptance_receipts" ADD CONSTRAINT "b2b_terms_acceptance_version_digest_fk" FOREIGN KEY ("terms_version_id","terms_digest") REFERENCES "public"."b2b_terms_versions"("id","terms_digest") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "b2b_participations" ADD COLUMN "acceptance_receipt_id" uuid;--> statement-breakpoint
-ALTER TABLE "b2b_participations" ADD CONSTRAINT "b2b_participations_acceptance_receipt_id_b2b_terms_acceptance_receipts_id_fk" FOREIGN KEY ("acceptance_receipt_id") REFERENCES "public"."b2b_terms_acceptance_receipts"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "b2b_participations" ADD CONSTRAINT "b2b_participations_acceptance_receipt_business_fk" FOREIGN KEY ("acceptance_receipt_id","business_id") REFERENCES "public"."b2b_terms_acceptance_receipts"("id","business_id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "b2b_participation_events" DROP CONSTRAINT "b2b_participation_events_type_valid";--> statement-breakpoint
 ALTER TABLE "b2b_participation_events" ADD CONSTRAINT "b2b_participation_events_type_valid" CHECK ("event_type" IN ('enrolled','terms_reaccepted','suspended','reinstated','withdrawn'));--> statement-breakpoint
 CREATE OR REPLACE FUNCTION b2b_terms_version_identity_guard() RETURNS trigger LANGUAGE plpgsql AS $$
