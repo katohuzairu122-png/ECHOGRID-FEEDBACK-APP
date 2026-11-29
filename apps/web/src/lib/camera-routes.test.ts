@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import config from '../../next.config';
-import { isCameraPath } from './camera-routes';
+import { crossesCameraBoundary, isCameraPath } from './camera-routes';
 
 async function allowsCamera(path: string): Promise<boolean> {
   const rules = await (config as unknown as { headers: () => Promise<{ source: string; headers: { key: string; value: string }[] }[]> }).headers();
@@ -14,7 +14,7 @@ async function allowsCamera(path: string): Promise<boolean> {
 }
 
 describe('isCameraPath', () => {
-  it.each(['/dashboard/loyalty/scan', '/dashboard/loyalty/scan?x=1', '/cashier', '/cashier/redeem', '/cashier/#a'])(
+  it.each(['/dashboard/loyalty/scan', '/dashboard/loyalty/scan?x=1', '/cashier', '/cashier/redeem', '/cashier/#a', '/loyalty/dashboard', '/loyalty/dashboard?x=1'])(
     'treats %s as a camera page',
     (href) => expect(isCameraPath(href)).toBe(true),
   );
@@ -22,8 +22,13 @@ describe('isCameraPath', () => {
     'does not treat %s as a camera page',
     (href) => expect(isCameraPath(href)).toBe(false),
   );
+  it('requires a new document when entering or leaving the customer wallet', () => {
+    expect(crossesCameraBoundary('/loyalty/dashboard/community', '/loyalty/dashboard')).toBe(true);
+    expect(crossesCameraBoundary('/loyalty/dashboard', '/loyalty/dashboard/profile')).toBe(true);
+    expect(crossesCameraBoundary('/loyalty/dashboard/qr', '/loyalty/dashboard/profile')).toBe(false);
+  });
   it('agrees with the routes next.config.ts actually allows the camera on', async () => {
-    for (const path of ['/dashboard/loyalty/scan', '/cashier', '/cashier/redeem', '/dashboard', '/dashboard/loyalty', '/support', '/loyalty/dashboard/qr']) {
+    for (const path of ['/dashboard/loyalty/scan', '/cashier', '/cashier/redeem', '/dashboard', '/dashboard/loyalty', '/support', '/loyalty/dashboard/qr', '/loyalty/dashboard', '/loyalty/dashboard/community']) {
       expect(isCameraPath(path), path).toBe(await allowsCamera(path));
     }
   });

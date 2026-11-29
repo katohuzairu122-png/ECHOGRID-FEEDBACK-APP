@@ -28,6 +28,19 @@ vi.mock('@/lib/qr-decode', () => ({
 }));
 
 describe('QrCameraScanner', () => {
+  it('requests the customer camera on the first explicit scan action', async () => {
+    const getUserMedia = vi.fn().mockRejectedValue(new DOMException('', 'NotAllowedError'));
+    Object.defineProperty(navigator, 'mediaDevices', {
+      value: { getUserMedia },
+      configurable: true,
+    });
+    render(<QrCameraScanner onDetect={vi.fn()} namespace="loyalty.customer.scanBusiness" />);
+    expect(getUserMedia).not.toHaveBeenCalled();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Scan a business QR code' }));
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/camera could not be opened/i);
+  });
+
   it('falls back to the local decoder when BarcodeDetector is missing but the camera works', async () => {
     const stopTrack = vi.fn();
     const onDetect = vi.fn();

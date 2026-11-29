@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/brand';
 import { LandingIcon, type LandingIconName } from '@/components/landing/landing-icon';
 import type { UnreadSource } from '@/lib/unread-store';
-import { isCameraPath } from '@/lib/camera-routes';
+import { crossesCameraBoundary, isCameraPath } from '@/lib/camera-routes';
 import { NavUnreadBadge, NavUnreadDot } from './nav-unread-badge';
 import styles from './workspace.module.css';
 
@@ -45,7 +45,8 @@ function HomeLink({
   children: ReactNode;
   'aria-label'?: string;
 }) {
-  return isCameraPath(href) ? (
+  const pathname = usePathname();
+  return isCameraPath(href) || crossesCameraBoundary(pathname, href) ? (
     <a href={href} {...(className ? { className } : {})} {...rest}>
       {children}
     </a>
@@ -161,7 +162,7 @@ export function WorkspaceNavigation({
         </>
       );
       const current = active === item.href ? ('page' as const) : undefined;
-      return item.hardNavigation ? (
+      return item.hardNavigation || crossesCameraBoundary(pathname, item.href) ? (
         <a key={item.href} href={item.href} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
           {content}
         </a>
