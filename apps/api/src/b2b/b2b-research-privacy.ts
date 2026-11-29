@@ -38,7 +38,7 @@ export function resolveB2bResearchDisclosurePolicy(
     return { enabled: false, reason: 'policy_invalid' };
   }
   const minGroupSize = Number(rawThreshold);
-  if (!Number.isSafeInteger(minGroupSize) || minGroupSize < 2) {
+  if (!Number.isSafeInteger(minGroupSize) || minGroupSize < 10) {
     return { enabled: false, reason: 'policy_invalid' };
   }
   return { enabled: true, policy: { minGroupSize, disclosurePolicyVersion } };
@@ -58,7 +58,7 @@ export function suppressB2bResearchCohorts(
   policy: Pick<B2bResearchDisclosurePolicy, 'minGroupSize'>,
 ): { totalBusinessCount: number | null; cohorts: B2bSuppressedCohort[] } {
   const { minGroupSize } = policy;
-  if (!Number.isSafeInteger(minGroupSize) || minGroupSize < 2) {
+  if (!Number.isSafeInteger(minGroupSize) || minGroupSize < 10) {
     throw new AppError('Research privacy policy is invalid.', 503, 'B2B_RESEARCH_POLICY_INVALID');
   }
   const keys = new Set<string>();
