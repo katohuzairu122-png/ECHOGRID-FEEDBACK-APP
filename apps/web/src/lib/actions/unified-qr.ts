@@ -208,13 +208,13 @@ export async function staffQrTransactionAction(
       branchId: scope.branchId,
       purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''),
     };
-    const committed = async (purchaseCompleted = verifiedState.purchaseCompleted): Promise<StaffQrState> => {
+    const committed = async (purchaseCompleted = Boolean(verifiedState.purchaseCompleted)): Promise<StaffQrState> => {
       try {
         const fresh = await resolve(token, branchId, businessId);
         return { ...verifiedState, result: fresh.result, success: true, purchaseCompleted };
       } catch {
         // The write has already committed. Do not report it as a failed purchase or redemption.
-        return { ...verifiedState, result: undefined, success: true, purchaseCompleted, refreshRequired: true };
+        return { token, businessId: scope.businessId, branchId: scope.branchId, purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''), success: true, purchaseCompleted, refreshRequired: true };
       }
     };
     const operation = String(form.get('operation') ?? '');
