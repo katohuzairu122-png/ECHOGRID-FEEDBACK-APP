@@ -170,7 +170,6 @@ BEGIN
   END IF;
   IF TG_OP = 'INSERT' THEN
     IF NEW.status <> 'active' THEN RAISE EXCEPTION 'B2B_PARTICIPATION_MUST_START_ACTIVE' USING ERRCODE = 'integrity_constraint_violation'; END IF;
-    IF NEW.accepted_by_user_id = NEW.enrolled_by_user_id THEN RAISE EXCEPTION 'B2B_PARTICIPATION_SEPARATE_ACCEPTOR_REQUIRED' USING ERRCODE = 'integrity_constraint_violation'; END IF;
     IF NEW.suspended_at IS NOT NULL OR NEW.suspended_by_user_id IS NOT NULL OR NEW.withdrawn_at IS NOT NULL OR NEW.withdrawn_by_user_id IS NOT NULL THEN
       RAISE EXCEPTION 'B2B_PARTICIPATION_INVALID_INITIAL_STATE' USING ERRCODE = 'integrity_constraint_violation';
     END IF;
