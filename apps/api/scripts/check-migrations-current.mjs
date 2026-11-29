@@ -213,9 +213,9 @@ process.stderr.write('\n[migration-drift] Schema changes have no migration.\n\n'
 for (const f of added) process.stderr.write(`  would create  drizzle/${f}\n`);
 for (const f of modified) process.stderr.write(`  would modify  drizzle/${f}\n`);
 // Compact schema snapshot diff helps pinpoint drift without printing full metadata.
-const generatedSnapshot = added.filter((f) => /^\\d+_snapshot\\.json$/.test(f)).sort().at(-1);
+const generatedSnapshot = added.filter((f) => /^\d+_snapshot\\.json$/.test(f)).sort().at(-1);
 if (generatedSnapshot) {
-  const priorSnapshot = [...before.keys()].filter((f) => /^\\d+_snapshot\\.json$/.test(f)).sort().at(-1);
+  const priorSnapshot = [...before.keys()].filter((f) => /^\d+_snapshot\\.json$/.test(f)).sort().at(-1);
   if (priorSnapshot) {
     try {
       const prior = JSON.parse(before.get(priorSnapshot).contents.toString('utf8'));
@@ -230,8 +230,8 @@ if (generatedSnapshot) {
         if (JSON.stringify(a) !== JSON.stringify(b)) diffs.push(p + ': ' + (JSON.stringify(a) ?? 'undefined') + ' -> ' + (JSON.stringify(b) ?? 'undefined'));
       };
       walk(prior, current);
-      if (diffs.length) process.stderr.write('\\n[migration-drift] Generated snapshot differences:\\n' + diffs.map(x => '  ' + x.slice(0, 360)).join('\\n') + '\\n');
-    } catch (error) { process.stderr.write('\\n[migration-drift] Snapshot diff unavailable: ' + error.message + '\\n'); }
+      if (diffs.length) process.stderr.write('\n[migration-drift] Generated snapshot differences:\n' + diffs.map(x => '  ' + x.slice(0, 360)).join('\n') + '\n');
+    } catch (error) { process.stderr.write('\n[migration-drift] Snapshot diff unavailable: ' + error.message + '\n'); }
   }
 }
 process.stderr.write(
