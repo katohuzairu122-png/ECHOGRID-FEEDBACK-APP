@@ -44,3 +44,5 @@ END;
 $$;--> statement-breakpoint
 CREATE TRIGGER b2b_partner_marketing_consent_events_append_only BEFORE UPDATE OR DELETE ON b2b_partner_marketing_consent_events FOR EACH ROW EXECUTE FUNCTION b2b_partner_marketing_consent_events_append_only();--> statement-breakpoint
 CREATE TRIGGER b2b_partner_marketing_consent_events_no_truncate BEFORE TRUNCATE ON b2b_partner_marketing_consent_events FOR EACH STATEMENT EXECUTE FUNCTION b2b_partner_marketing_consent_events_append_only();
+--> statement-breakpoint
+ALTER TABLE b2b_partner_marketing_consent_events ENABLE ALWAYS TRIGGER b2b_partner_marketing_consent_events_no_truncate;
