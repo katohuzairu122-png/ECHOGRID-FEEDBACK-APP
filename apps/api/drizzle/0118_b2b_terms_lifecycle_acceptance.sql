@@ -156,6 +156,9 @@ BEGIN
     IF NOT FOUND OR terms_row.state <> 'active' OR terms_row.terms_digest <> NEW.terms_digest THEN
       RAISE EXCEPTION 'B2B_PARTICIPATION_REQUIRES_ACTIVE_TERMS' USING ERRCODE = 'integrity_constraint_violation';
     END IF;
+    IF TG_OP = 'INSERT' AND NEW.accepted_by_user_id = NEW.enrolled_by_user_id THEN
+      RAISE EXCEPTION 'B2B_PARTICIPATION_SEPARATE_ACCEPTOR_REQUIRED' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
     SELECT * INTO receipt_row FROM b2b_terms_acceptance_receipts WHERE id = NEW.acceptance_receipt_id FOR UPDATE;
     IF NOT FOUND OR receipt_row.business_id <> NEW.business_id OR receipt_row.actor_user_id <> NEW.accepted_by_user_id
        OR receipt_row.terms_version_id <> NEW.terms_version_id OR receipt_row.terms_digest <> NEW.terms_digest
