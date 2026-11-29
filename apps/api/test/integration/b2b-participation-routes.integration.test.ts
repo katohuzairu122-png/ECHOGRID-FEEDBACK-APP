@@ -438,6 +438,9 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     await expect(
       client.query(`DELETE FROM b2b_partner_marketing_consent_events WHERE id=$1`, [evidenceId]),
     ).rejects.toThrow(/append-only/);
+    await expect(
+      client.query(`TRUNCATE TABLE b2b_partner_marketing_consent_events`),
+    ).rejects.toThrow(/append-only/);
   });
 
   it('denies anonymous, foreign-tenant, and branch-scoped requests', async () => {
