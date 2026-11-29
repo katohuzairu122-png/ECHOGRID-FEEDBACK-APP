@@ -16,6 +16,7 @@ import { B2bNetworkService } from './b2b-network.service';
 import { B2bActivitiesService } from './b2b-activities.service';
 import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
+import { B2bResearchService } from './b2b-research.service';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 
@@ -28,6 +29,52 @@ type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 export const b2bRoutes = new Hono<Env>();
 
 b2bRoutes.use('*', authenticate, resolveTenantContext, requireBusinessWideAccess);
+
+/** Research invitation preference only. This does not grant access to surveys, responses, or published results. */
+b2bRoutes.get('/research/preference', requirePermission('b2b:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new B2bResearchService(db).getPreference(c.get('businessId')));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+b2bRoutes.post('/research/preference/opt-in', requirePermission('b2b:manage'), async (c) => {
+  const body = await parseJsonBody(
+    c.req.raw,
+    z.object({ consentVersion: z.string().min(1).max(80) }),
+  );
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await new B2bResearchService(db).setPreference({
+      businessId: c.get('businessId'),
+      actorUserId: c.get('userId'),
+      optedIn: true,
+      consentVersion: body.consentVersion,
+    });
+    c.header('Cache-Control', 'no-store');
+    return ok(c, result);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+b2bRoutes.post('/research/preference/withdraw', requirePermission('b2b:manage'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await new B2bResearchService(db).setPreference({
+      businessId: c.get('businessId'),
+      actorUserId: c.get('userId'),
+      optedIn: false,
+    });
+    c.header('Cache-Control', 'no-store');
+    return ok(c, result);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
 
 b2bRoutes.get('/participation', requirePermission('b2b:view'), async (c) => {
   const businessId = c.get('businessId');
