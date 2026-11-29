@@ -213,9 +213,9 @@ process.stderr.write('\n[migration-drift] Schema changes have no migration.\n\n'
 for (const f of added) process.stderr.write(`  would create  drizzle/${f}\n`);
 for (const f of modified) process.stderr.write(`  would modify  drizzle/${f}\n`);
 // Compact schema snapshot diff helps pinpoint drift without printing full metadata.
-const generatedSnapshot = added.filter((f) => /^\d+_snapshot\\.json$/.test(f)).sort().at(-1);
+const generatedSnapshot = added.filter((f) => f.endsWith('_snapshot.json')).sort().at(-1);
 if (generatedSnapshot) {
-  const priorSnapshot = [...before.keys()].filter((f) => /^\d+_snapshot\\.json$/.test(f)).sort().at(-1);
+  const priorSnapshot = [...before.keys()].filter((f) => f.endsWith('_snapshot.json')).sort().at(-1);
   if (priorSnapshot) {
     try {
       const prior = JSON.parse(before.get(priorSnapshot).contents.toString('utf8'));
