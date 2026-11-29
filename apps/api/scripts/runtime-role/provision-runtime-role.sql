@@ -44,6 +44,8 @@ DECLARE
     ['b2b_notifications', 'INSERT, SELECT'],
     ['b2b_participation_events', 'INSERT, SELECT'],
     ['b2b_participations', 'INSERT, SELECT, UPDATE'],
+    ['b2b_partner_marketing_consent_events', 'INSERT, SELECT'],
+    ['b2b_partner_marketing_preferences', 'INSERT, SELECT, UPDATE'],
     ['b2b_partnership_events', 'INSERT, SELECT'],
     ['b2b_partnership_request_events', 'INSERT, SELECT'],
     ['b2b_partnership_requests', 'INSERT, SELECT, UPDATE'],

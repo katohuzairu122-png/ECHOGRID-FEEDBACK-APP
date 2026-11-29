@@ -337,6 +337,109 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(stale.status).toBe(400);
   });
 
+  it('keeps non-financial marketing consent independent per partner and auditable', async () => {
+    const { partnershipId } = await makePartnership();
+    const path = `/b2b/partnerships/${partnershipId}/marketing-preference`;
+    const first = await get(path, { token: token.ownerA!, businessId: ids.bizA });
+    expect(first.status).toBe(200);
+    expect(first.body.data).toMatchObject({ status: 'opted_out', campaignUse: 'disabled' });
+
+    const consentVersion = 'b2b-partner-marketing-nonfinancial-v1';
+    const optedInA = await post(`${path}/opt-in`, {
+      token: token.ownerA!,
+      businessId: ids.bizA,
+      body: { consentVersion },
+    });
+    expect(optedInA.status).toBe(200);
+    expect(optedInA.body.data).toMatchObject({
+      businessId: ids.bizA,
+      status: 'opted_in',
+      consentVersion,
+      campaignUse: 'disabled',
+    });
+
+    const preferenceB = await get(path, { token: token.ownerB!, businessId: ids.bizB });
+    expect(preferenceB.body.data).toMatchObject({ businessId: ids.bizB, status: 'opted_out' });
+    expect(
+      (
+        await post(`${path}/opt-in`, {
+          token: token.ownerB!,
+          businessId: ids.bizB,
+          body: { consentVersion },
+        })
+      ).status,
+    ).toBe(200);
+
+    const withdrawnA = await post(`${path}/withdraw`, {
+      token: token.ownerA!,
+      businessId: ids.bizA,
+    });
+    expect(withdrawnA.status).toBe(200);
+    expect(withdrawnA.body.data).toMatchObject({ status: 'opted_out', campaignUse: 'disabled' });
+
+    expect(
+      (
+        await post(`${path}/opt-in`, {
+          token: token.outsider!,
+          businessId: ids.bizA,
+          body: { consentVersion },
+        })
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await post(`${path}/opt-in`, {
+          token: token.cashier!,
+          businessId: ids.bizA,
+          body: { consentVersion },
+        })
+      ).status,
+    ).toBe(403);
+
+    await post(`/b2b/partnerships/${partnershipId}/terminate`, {
+      token: token.ownerA!,
+      businessId: ids.bizA,
+    });
+    const afterTermination = await post(`${path}/opt-in`, {
+      token: token.ownerB!,
+      businessId: ids.bizB,
+      body: { consentVersion },
+    });
+    expect(afterTermination.status).toBe(409);
+
+    const events = await client.query(
+      `SELECT consenting_business_id, event_type FROM b2b_partner_marketing_consent_events WHERE partnership_id=$1 ORDER BY consenting_business_id, event_type`,
+      [partnershipId],
+    );
+    expect(
+      events.rows.map((row) => `${row.consenting_business_id}:${row.event_type}`).sort(),
+    ).toEqual([`${ids.bizA}:opted_in`, `${ids.bizA}:withdrawn`, `${ids.bizB}:opted_in`].sort());
+    const audit = await client.query(
+      `SELECT action, business_id, entity_id FROM audit_log WHERE entity_type='b2b_partner_marketing_preference' AND entity_id=$1 ORDER BY created_at`,
+      [partnershipId],
+    );
+    expect(audit.rows.map((row) => row.action)).toEqual([
+      'b2b.partner_marketing_opted_in',
+      'b2b.partner_marketing_opted_in',
+      'b2b.partner_marketing_withdrawn',
+    ]);
+    expect(audit.rows.every((row) => row.entity_id === partnershipId)).toBe(true);
+    const evidence = await client.query<{ id: string }>(
+      `SELECT id FROM b2b_partner_marketing_consent_events WHERE partnership_id=$1 LIMIT 1`,
+      [partnershipId],
+    );
+    const evidenceId = evidence.rows[0]!.id;
+    await expect(
+      client.query(
+        `UPDATE b2b_partner_marketing_consent_events SET event_type='withdrawn' WHERE id=$1`,
+        [evidenceId],
+      ),
+    ).rejects.toThrow(/append-only/);
+    await expect(
+      client.query(`DELETE FROM b2b_partner_marketing_consent_events WHERE id=$1`, [evidenceId]),
+    ).rejects.toThrow(/append-only/);
+  });
+
   it('denies anonymous, foreign-tenant, and branch-scoped requests', async () => {
     expect((await get('/b2b/participation', { businessId: ids.bizA })).status).toBe(401);
     expect(

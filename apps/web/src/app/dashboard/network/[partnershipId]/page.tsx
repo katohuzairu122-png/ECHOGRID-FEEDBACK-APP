@@ -9,6 +9,7 @@ import {
   b2bProposalAction,
   createB2bProposalAction,
   sendB2bMessageAction,
+  setB2bPartnerMarketingPreferenceAction,
 } from '@/lib/actions/b2b';
 
 type Message = { id: string; senderBusinessId: string; body: string; createdAt: string };
@@ -20,6 +21,7 @@ type Proposal = {
   status: string;
   createdAt: string;
 };
+type PartnerMarketingPreference = { status: 'opted_in' | 'opted_out'; campaignUse: 'disabled' };
 
 export default async function PartnershipWorkspacePage({
   params,
@@ -32,13 +34,15 @@ export default async function PartnershipWorkspacePage({
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  if (!(await getMyAccess()).permissions.has('b2b:view'))
+  const access = await getMyAccess();
+  if (!access.permissions.has('b2b:view'))
     return <p role="alert">Business Network access is not available for your role.</p>;
   const { partnershipId } = await params;
   const t = await getTranslations('b2b.conversation');
   const filter = await searchParams;
   let messages: Message[] = [];
   let proposals: Proposal[] = [];
+  let marketingPreference: PartnerMarketingPreference | null = null;
   let unavailable = false;
   try {
     const [messageResult, proposalResult] = await Promise.all([
@@ -53,6 +57,16 @@ export default async function PartnershipWorkspacePage({
     proposals = proposalResult.data;
   } catch {
     unavailable = true;
+  }
+  if (!unavailable) {
+    try {
+      marketingPreference = await apiFetch<{ data: PartnerMarketingPreference }>(
+        `/b2b/partnerships/${partnershipId}/marketing-preference`,
+        { businessId: business.id },
+      ).then((result) => result.data);
+    } catch {
+      marketingPreference = null;
+    }
   }
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 md:p-8">
@@ -74,6 +88,48 @@ export default async function PartnershipWorkspacePage({
         </p>
       ) : (
         <>
+          {marketingPreference && (
+            <section className="rounded-xl border p-5" aria-labelledby="partner-marketing-title">
+              <h2 id="partner-marketing-title" className="text-xl font-semibold">
+                {t('partnerMarketingConsent')}
+              </h2>
+              <p className="mt-2 text-neutral-600">{t('partnerMarketingDisclosure')}</p>
+              <p className="mt-2">
+                {marketingPreference.status === 'opted_in'
+                  ? t('partnerMarketingOptedIn')
+                  : t('partnerMarketingOptedOut')}
+              </p>
+              <p className="mt-1 text-sm text-neutral-600">{t('campaignDeliveryDisabled')}</p>
+              {access.permissions.has('b2b:manage') && (
+                <form
+                  action={setB2bPartnerMarketingPreferenceAction.bind(
+                    null,
+                    partnershipId,
+                    marketingPreference.status === 'opted_in' ? 'withdraw' : 'opt-in',
+                  )}
+                  className="mt-3 grid gap-3"
+                >
+                  {marketingPreference.status !== 'opted_in' && (
+                    <label className="flex items-start gap-2 text-sm">
+                      <input
+                        name="consent"
+                        type="checkbox"
+                        value="b2b-partner-marketing-nonfinancial-v1"
+                        required
+                        className="mt-1"
+                      />
+                      <span>{t('partnerMarketingConsentConfirmation')}</span>
+                    </label>
+                  )}
+                  <button className="justify-self-start rounded border px-3 py-2 text-sm">
+                    {marketingPreference.status === 'opted_in'
+                      ? t('withdrawPartnerMarketingConsent')
+                      : t('optInPartnerMarketing')}
+                  </button>
+                </form>
+              )}
+            </section>
+          )}
           <section className="rounded-xl border p-5">
             <h2 className="text-xl font-semibold">{t('messages')}</h2>
             {!messages.length && <p className="mt-3">{t('empty')}</p>}

@@ -820,6 +820,13 @@
       "when": 1795948200703,
       "tag": "0116_b2b_research_invitation_preference",
       "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1795949181553,
+      "tag": "0117_b2b_partner_marketing_consent_foundation",
+      "breakpoints": true
     }
   ]
 }

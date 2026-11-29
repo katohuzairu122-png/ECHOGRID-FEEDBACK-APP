@@ -159,6 +159,7 @@ export const b2bPartnerships = pgTable(
       .on(t.businessAId, t.businessBId)
       .where(sql`${t.status} IN ('active','suspended')`),
     uniqueIndex('b2b_partnerships_id_business_a_uq').on(t.id, t.businessAId),
+    uniqueIndex('b2b_partnerships_id_business_b_uq').on(t.id, t.businessBId),
     index('b2b_partnerships_business_a_idx').on(t.businessAId, t.status, t.createdAt),
     index('b2b_partnerships_business_b_idx').on(t.businessBId, t.status, t.createdAt),
     check('b2b_partnerships_pair_ordered', sql`${t.businessAId} < ${t.businessBId}`),
