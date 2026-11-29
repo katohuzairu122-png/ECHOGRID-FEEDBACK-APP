@@ -9,6 +9,7 @@ import { RoleProvisioningService } from '../../src/rbac/role-provisioning.servic
 import { errorHandler } from '../../src/lib/error-handler';
 import { b2bRoutes } from '../../src/b2b/b2b.routes';
 import { platformB2bRoutes } from '../../src/platform/b2b.routes';
+import { B2bParticipationService } from '../../src/b2b/b2b-participation.service';
 import {
   signAccessToken,
   signCashierAccessToken,
@@ -86,11 +87,14 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     support: string;
   };
   const token: Record<string, string> = {};
+  let participationService: B2bParticipationService;
+  let syntheticTermsVersion: string | undefined;
 
   beforeAll(async () => {
     client = new Client({ connectionString: databaseUrl });
     await client.connect();
     const repos = createRepositories(appDbOf(buildDb(client)));
+    participationService = new B2bParticipationService(appDbOf(buildDb(client)));
     const user = async (label: string, platformRole?: 'admin' | 'support') =>
       (
         await repos.users.create({
@@ -150,10 +154,53 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
   });
 
   afterAll(async () => {
+    if (syntheticTermsVersion) {
+      await client.query(
+        `UPDATE b2b_terms_versions SET state='retired', retired_at=now() WHERE version=$1 AND state='active'`,
+        [syntheticTermsVersion],
+      );
+    }
     await client?.end();
   });
 
   async function makePartnership() {
+    const activeParticipation = await client.query<{ version: string }>(
+      `SELECT version FROM b2b_terms_versions WHERE state='active' ORDER BY effective_at DESC LIMIT 1`,
+    );
+    if (!activeParticipation.rows[0]) {
+      syntheticTermsVersion = `b2b-route-test-${run}`;
+      await client.query(
+        `INSERT INTO b2b_terms_versions (version, terms_digest, state) VALUES ($1,$2,'draft')`,
+        [syntheticTermsVersion, 'd'.repeat(64)],
+      );
+      await client.query(
+        `UPDATE b2b_terms_versions SET state='active', effective_at=now() WHERE version=$1`,
+        [syntheticTermsVersion],
+      );
+    }
+    const termsVersion = activeParticipation.rows[0]?.version ?? syntheticTermsVersion!;
+    for (const [businessId, ownerId] of [
+      [ids.bizA, ids.ownerA],
+      [ids.bizB, ids.ownerB],
+    ] as const) {
+      const existing = await client.query(
+        `SELECT id FROM b2b_participations WHERE business_id=$1 AND status='active'`,
+        [businessId],
+      );
+      if (existing.rowCount) continue;
+      const { acceptanceRef } = await participationService.recordAcceptance({
+        businessId,
+        authenticatedUserId: ownerId,
+        termsVersion,
+      });
+      await participationService.enroll({
+        businessId,
+        consentingUserId: ownerId,
+        platformAdminId: ids.admin,
+        termsVersion,
+        acceptanceRef,
+      });
+    }
     const requestId = randomUUID();
     const partnershipId = randomUUID();
     const now = new Date();
