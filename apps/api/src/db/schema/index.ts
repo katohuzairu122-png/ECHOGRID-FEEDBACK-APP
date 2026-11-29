@@ -87,6 +87,7 @@ export * from './business-profiles';
 export * from './b2b-participation';
 export * from './b2b-network';
 export * from './b2b-activities';
+export * from './b2b-research';
 
 export * from './community-terms';
 export * from './drops';

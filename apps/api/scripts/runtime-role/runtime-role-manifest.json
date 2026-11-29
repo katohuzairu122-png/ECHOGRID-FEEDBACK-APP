@@ -53,6 +53,16 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
+    "b2b_research_consent_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 opt-in research invitation consent evidence; append-only records are not editable by the runtime role"
+    },
+    "b2b_research_participations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 business research invitation preference; guarded by business-wide b2b:view/b2b:manage authorization"
+    },
     "b2b_partnership_events": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],

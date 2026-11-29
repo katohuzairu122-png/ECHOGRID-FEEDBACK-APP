@@ -11,9 +11,11 @@ import {
   terminateB2bPartnershipAction,
   markB2bNotificationReadAction,
   reportB2bItemAction,
+  setB2bResearchInvitationPreferenceAction,
 } from '@/lib/actions/b2b';
 
 type Participation = { status: 'active' | 'suspended' | 'not_enrolled' };
+type ResearchPreference = { status: 'opted_in' | 'opted_out' };
 type Page<T> = { data: T[]; page: { hasMore?: boolean } };
 type Profile = {
   businessId: string;
@@ -85,19 +87,28 @@ export default async function BusinessNetworkPage({
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
   const filters = await searchParams;
-  const [participation, directory, incoming, outgoing, partnerships, notifications, unread] =
-    await Promise.all([
-      maybe<Participation>('/b2b/participation', business.id),
-      maybe<Directory>(
-        `/b2b/directory?limit=20${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
-        business.id,
-      ),
-      maybe<Page<Request>>('/b2b/partnership-requests/incoming?limit=20', business.id),
-      maybe<Page<Request>>('/b2b/partnership-requests/outgoing?limit=20', business.id),
-      maybe<Page<Partnership>>('/b2b/partnerships?limit=50', business.id),
-      maybe<Page<Notice>>('/b2b/notifications?limit=20', business.id),
-      maybe<{ data: Unread[] }>('/b2b/unread', business.id),
-    ]);
+  const [
+    participation,
+    researchPreference,
+    directory,
+    incoming,
+    outgoing,
+    partnerships,
+    notifications,
+    unread,
+  ] = await Promise.all([
+    maybe<Participation>('/b2b/participation', business.id),
+    maybe<ResearchPreference>('/b2b/research/preference', business.id),
+    maybe<Directory>(
+      `/b2b/directory?limit=20${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
+      business.id,
+    ),
+    maybe<Page<Request>>('/b2b/partnership-requests/incoming?limit=20', business.id),
+    maybe<Page<Request>>('/b2b/partnership-requests/outgoing?limit=20', business.id),
+    maybe<Page<Partnership>>('/b2b/partnerships?limit=50', business.id),
+    maybe<Page<Notice>>('/b2b/notifications?limit=20', business.id),
+    maybe<{ data: Unread[] }>('/b2b/unread', business.id),
+  ]);
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 p-4 md:p-8">
       <header>
@@ -122,6 +133,42 @@ export default async function BusinessNetworkPage({
           <p className="mt-2 text-neutral-600">{t('notEnrolled')}</p>
         ) : (
           <p className="mt-2">{participation.status === 'active' ? t('active') : t('suspended')}</p>
+        )}
+      </section>
+      <section aria-labelledby="research-title" className="rounded-xl border p-5">
+        <h2 id="research-title" className="text-xl font-semibold">
+          {t('researchInvitations')}
+        </h2>
+        <p className="mt-2 text-neutral-600">{t('researchInvitationDisclosure')}</p>
+        <p className="mt-2">
+          {researchPreference?.status === 'opted_in' ? t('researchOptedIn') : t('researchOptedOut')}
+        </p>
+        {access.permissions.has('b2b:manage') && researchPreference && (
+          <form
+            action={setB2bResearchInvitationPreferenceAction.bind(
+              null,
+              researchPreference.status === 'opted_in' ? 'withdraw' : 'opt-in',
+            )}
+            className="mt-3 grid gap-3"
+          >
+            {researchPreference.status !== 'opted_in' && (
+              <label className="flex items-start gap-2 text-sm">
+                <input
+                  name="consent"
+                  type="checkbox"
+                  value="b2b-research-invitations-v1"
+                  required
+                  className="mt-1"
+                />
+                <span>{t('researchConsentConfirmation')}</span>
+              </label>
+            )}
+            <button className="rounded border px-3 py-2 text-sm">
+              {researchPreference.status === 'opted_in'
+                ? t('withdrawResearchInvitations')
+                : t('optInResearchInvitations')}
+            </button>
+          </form>
         )}
       </section>
       <section aria-labelledby="directory-title" className="rounded-xl border p-5">

@@ -50,6 +50,8 @@ DECLARE
     ['b2b_partnerships', 'INSERT, SELECT, UPDATE'],
     ['b2b_proposal_events', 'INSERT, SELECT'],
     ['b2b_proposals', 'INSERT, SELECT, UPDATE'],
+    ['b2b_research_consent_events', 'INSERT, SELECT'],
+    ['b2b_research_participations', 'INSERT, SELECT, UPDATE'],
     ['b2b_terms_versions', 'SELECT'],
     ['benefit_application_compensations', 'INSERT, SELECT'],
     ['benefit_application_intents', 'INSERT, SELECT, UPDATE'],

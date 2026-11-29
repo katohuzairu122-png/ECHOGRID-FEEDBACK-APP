@@ -164,6 +164,28 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
   });
 
   async function makePartnership() {
+    const [businessAId, businessBId] =
+      ids.bizA < ids.bizB ? [ids.bizA, ids.bizB] : [ids.bizB, ids.bizA];
+    const existingPartnership = await client.query<{
+      id: string;
+      source_request_id: string;
+      business_a_id: string;
+      business_b_id: string;
+    }>(
+      `SELECT id, source_request_id, business_a_id, business_b_id
+       FROM b2b_partnerships
+       WHERE business_a_id=$1 AND business_b_id=$2 AND status='active'`,
+      [businessAId, businessBId],
+    );
+    if (existingPartnership.rows[0]) {
+      const partnership = existingPartnership.rows[0];
+      return {
+        requestId: partnership.source_request_id,
+        partnershipId: partnership.id,
+        businessAId: partnership.business_a_id,
+        businessBId: partnership.business_b_id,
+      };
+    }
     const activeParticipation = await client.query<{ version: string }>(
       `SELECT version FROM b2b_terms_versions WHERE state='active' ORDER BY effective_at DESC LIMIT 1`,
     );
@@ -217,8 +239,6 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
         ids.ownerB,
       ],
     );
-    const [businessAId, businessBId] =
-      ids.bizA < ids.bizB ? [ids.bizA, ids.bizB] : [ids.bizB, ids.bizA];
     await client.query(
       `INSERT INTO b2b_partnerships (id, source_request_id, business_a_id, business_b_id, status) VALUES ($1,$2,$3,$4,'active')`,
       [partnershipId, requestId, businessAId, businessBId],
@@ -237,6 +257,84 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       enrolledAt: null,
       suspendedAt: null,
     });
+  });
+
+  it('requires current consent and active participation, records opt-in, and permits immediate withdrawal', async () => {
+    const path = '/b2b/research/preference';
+    const initial = await get(`${path}`, { token: token.ownerA!, businessId: ids.bizA });
+    expect(initial.status).toBe(200);
+    expect(initial.body.data).toMatchObject({ businessId: ids.bizA, status: 'opted_out' });
+    expect(
+      (
+        await post(`${path}/opt-in`, {
+          token: token.ownerA!,
+          businessId: ids.bizA,
+          body: { consentVersion: 'b2b-research-invitations-v1' },
+        })
+      ).status,
+    ).toBe(409);
+
+    await makePartnership();
+    const optedIn = await post(`${path}/opt-in`, {
+      token: token.ownerA!,
+      businessId: ids.bizA,
+      body: { consentVersion: 'b2b-research-invitations-v1' },
+    });
+    expect(optedIn.status).toBe(200);
+    expect(optedIn.body.data).toMatchObject({
+      businessId: ids.bizA,
+      status: 'opted_in',
+      consentVersion: 'b2b-research-invitations-v1',
+    });
+    expect((optedIn.body.data as { consentedAt?: string }).consentedAt).toBeTruthy();
+
+    const withdrawn = await post(`${path}/withdraw`, {
+      token: token.ownerA!,
+      businessId: ids.bizA,
+    });
+    expect(withdrawn.status).toBe(200);
+    expect(withdrawn.body.data).toMatchObject({
+      businessId: ids.bizA,
+      status: 'opted_out',
+      consentVersion: null,
+    });
+    expect((withdrawn.body.data as { withdrawnAt?: string }).withdrawnAt).toBeTruthy();
+
+    const events = await client.query(
+      `SELECT event_type, actor_user_id FROM b2b_research_consent_events WHERE business_id=$1 ORDER BY created_at, id`,
+      [ids.bizA],
+    );
+    expect(events.rows.map((row) => row.event_type)).toEqual(['opted_in', 'withdrawn']);
+    expect(events.rows.every((row) => row.actor_user_id === ids.ownerA)).toBe(true);
+    const audits = await client.query(
+      `SELECT action, entity_id FROM audit_log WHERE business_id=$1 AND entity_type='b2b_research_participation' ORDER BY created_at`,
+      [ids.bizA],
+    );
+    expect(audits.rows.map((row) => row.action)).toEqual([
+      'b2b.research_invitation_opted_in',
+      'b2b.research_invitation_withdrawn',
+    ]);
+    expect(audits.rows.every((row) => row.entity_id === ids.bizA)).toBe(true);
+  });
+
+  it('requires b2b:manage and rejects stale invitation-consent versions', async () => {
+    const path = '/b2b/research/preference/opt-in';
+    expect(
+      (
+        await post(path, {
+          token: token.branchManagerA!,
+          businessId: ids.bizA,
+          body: { consentVersion: 'b2b-research-invitations-v1' },
+        })
+      ).status,
+    ).toBe(403);
+    await makePartnership();
+    const stale = await post(path, {
+      token: token.ownerA!,
+      businessId: ids.bizA,
+      body: { consentVersion: 'old-consent-version' },
+    });
+    expect(stale.status).toBe(400);
   });
 
   it('denies anonymous, foreign-tenant, and branch-scoped requests', async () => {

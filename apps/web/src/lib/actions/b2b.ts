@@ -41,6 +41,28 @@ export async function createB2bRequestAction(
   redirect('/dashboard/network?updated=1');
 }
 
+export async function setB2bResearchInvitationPreferenceAction(
+  action: 'opt-in' | 'withdraw',
+  formData: FormData,
+): Promise<void> {
+  const business = await getActiveBusiness();
+  if (!business) redirect('/dashboard');
+  if (action === 'opt-in' && formData.get('consent') !== 'b2b-research-invitations-v1') {
+    redirect('/dashboard/network?error=research-consent-required');
+  }
+  try {
+    await post(
+      `/b2b/research/preference/${action}`,
+      business.id,
+      action === 'opt-in' ? { consentVersion: 'b2b-research-invitations-v1' } : undefined,
+    );
+  } catch {
+    redirect('/dashboard/network?error=research-preference-failed');
+  }
+  revalidatePath('/dashboard/network');
+  redirect('/dashboard/network?updated=1');
+}
+
 export async function b2bRequestAction(
   action: 'accept' | 'reject' | 'cancel',
   requestId: string,

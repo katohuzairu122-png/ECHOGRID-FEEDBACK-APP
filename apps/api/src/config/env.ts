@@ -37,6 +37,13 @@ export interface Bindings {
    * existing behaviour. No value is chosen by the repository: the threshold is an Owner decision. An invalid value makes the route fail closed. */
   ONBOARDING_ANALYTICS_MIN_GROUP_SIZE?: string | undefined;
 
+  /** B2B research release gate. No values are defined in source or Wrangler.
+   * Results require an owner-approved disclosure policy version, a configured
+   * minimum group size, and an explicit publication enablement value. */
+  B2B_RESEARCH_MIN_GROUP_SIZE?: string | undefined;
+  B2B_RESEARCH_DISCLOSURE_POLICY_VERSION?: string | undefined;
+  B2B_RESEARCH_PUBLICATION_ENABLED?: string | undefined;
+
   /**
    * DEV-12 deployment restrictions for the internal Stripe-read administrator API (internal/stripe-read-admin.routes.ts). BOTH must be set for the routes to exist at all; otherwise every
    * request answers 404. Neither value grants any capability: they only decide whether the already-authenticated administrator surface is reachable on this deployment. Intentionally NOT in
