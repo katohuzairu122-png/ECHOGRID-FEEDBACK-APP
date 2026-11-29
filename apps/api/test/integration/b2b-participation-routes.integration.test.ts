@@ -164,6 +164,28 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
   });
 
   async function makePartnership() {
+    const [businessAId, businessBId] =
+      ids.bizA < ids.bizB ? [ids.bizA, ids.bizB] : [ids.bizB, ids.bizA];
+    const existingPartnership = await client.query<{
+      id: string;
+      source_request_id: string;
+      business_a_id: string;
+      business_b_id: string;
+    }>(
+      `SELECT id, source_request_id, business_a_id, business_b_id
+       FROM b2b_partnerships
+       WHERE business_a_id=$1 AND business_b_id=$2 AND status='active'`,
+      [businessAId, businessBId],
+    );
+    if (existingPartnership.rows[0]) {
+      const partnership = existingPartnership.rows[0];
+      return {
+        requestId: partnership.source_request_id,
+        partnershipId: partnership.id,
+        businessAId: partnership.business_a_id,
+        businessBId: partnership.business_b_id,
+      };
+    }
     const activeParticipation = await client.query<{ version: string }>(
       `SELECT version FROM b2b_terms_versions WHERE state='active' ORDER BY effective_at DESC LIMIT 1`,
     );
@@ -217,8 +239,6 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
         ids.ownerB,
       ],
     );
-    const [businessAId, businessBId] =
-      ids.bizA < ids.bizB ? [ids.bizA, ids.bizB] : [ids.bizB, ids.bizA];
     await client.query(
       `INSERT INTO b2b_partnerships (id, source_request_id, business_a_id, business_b_id, status) VALUES ($1,$2,$3,$4,'active')`,
       [partnershipId, requestId, businessAId, businessBId],
