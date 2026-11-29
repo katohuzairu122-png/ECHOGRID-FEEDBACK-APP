@@ -799,6 +799,20 @@
       "when": 1795848556536,
       "tag": "0113_b2b_participation_tenant_composite_fk",
       "breakpoints": true
+    },
+    {
+      "idx": 114,
+      "version": "7",
+      "when": 1795942254260,
+      "tag": "0114_b2b_admin_partnership_moderation",
+      "breakpoints": true
+    },
+    {
+      "idx": 115,
+      "version": "7",
+      "when": 1795943477155,
+      "tag": "0115_nosy_talos",
+      "breakpoints": true
     }
   ]
 }

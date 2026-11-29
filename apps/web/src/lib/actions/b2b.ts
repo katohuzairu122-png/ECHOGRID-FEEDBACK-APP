@@ -170,3 +170,45 @@ export async function reviewB2bReportAction(
   revalidatePath('/platform/business-network');
   redirect('/platform/business-network?updated=1');
 }
+
+export async function moderateB2bParticipationAction(
+  businessId: string,
+  action: 'suspend' | 'reinstate',
+  formData: FormData,
+): Promise<void> {
+  const reason = String(formData.get('reason') ?? '').trim();
+  if (!reason) redirect('/platform/business-network/participations?error=reason-required');
+  try {
+    await apiFetch(`/platform/b2b/participations/${businessId}/${action}`, {
+      method: 'POST',
+      body: JSON.stringify({ reason }),
+    });
+  } catch {
+    redirect('/platform/business-network/participations?error=moderation-failed');
+  }
+  revalidatePath('/platform/business-network/participations');
+  redirect('/platform/business-network/participations?updated=1');
+}
+
+export async function moderateB2bPartnershipAction(
+  partnershipId: string,
+  formData: FormData,
+): Promise<void> {
+  const action = String(formData.get('action') ?? '');
+  const reason = String(formData.get('reason') ?? '').trim();
+  const reportId = String(formData.get('reportId') ?? '').trim();
+  if (!['suspend', 'reinstate', 'terminate'].includes(action) || !reason) {
+    redirect(`/platform/business-network/partnerships/${partnershipId}?error=invalid-moderation`);
+  }
+  try {
+    await apiFetch(`/platform/b2b/partnerships/${partnershipId}/moderate`, {
+      method: 'POST',
+      body: JSON.stringify({ action, reason, ...(reportId ? { relatedReportId: reportId } : {}) }),
+    });
+  } catch {
+    redirect(`/platform/business-network/partnerships/${partnershipId}?error=moderation-failed`);
+  }
+  revalidatePath(`/platform/business-network/partnerships/${partnershipId}`);
+  revalidatePath('/platform/business-network');
+  redirect(`/platform/business-network/partnerships/${partnershipId}?updated=1`);
+}

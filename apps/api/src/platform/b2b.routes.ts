@@ -11,6 +11,7 @@ import {
   b2bMessages,
   b2bModerationActions,
   b2bParticipations,
+  b2bPartnershipEvents,
   b2bPartnerships,
   b2bPartnershipRequests,
   b2bProposals,
@@ -20,14 +21,80 @@ import { AppError } from '../lib/errors';
 import { ok } from '../lib/response';
 import { parseJsonBody } from '../lib/validate';
 import { B2bParticipationService } from '../b2b/b2b-participation.service';
+import {
+  B2bModerationService,
+  type B2bPartnershipModerationAction,
+} from '../b2b/b2b-moderation.service';
+import { requireB2bPlatformPermission } from './b2b-permissions';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables };
 
-/** Read-only platform administration surface; enrollment and moderation writes remain policy-gated. */
+/** Platform oversight reads are purpose-bound; every write remains admin-only. */
 export const platformB2bRoutes = new Hono<Env>();
-platformB2bRoutes.use('*', authenticate, requirePlatformRole(['admin']));
+platformB2bRoutes.use('*', authenticate);
 
-platformB2bRoutes.get('/participations', async (c) => {
+const requireOversightRead = requirePlatformRole(['support', 'admin']);
+const requireB2bAdmin = requirePlatformRole(['admin']);
+type OversightPurpose =
+  | 'abuse_report_review'
+  | 'participation_oversight'
+  | 'partnership_investigation'
+  | 'moderation_audit';
+
+function readPurpose(c: { req: { url: string } }, expected: OversightPurpose) {
+  const params = new URL(c.req.url).searchParams;
+  const purpose = params.get('purpose');
+  const details = params.get('purposeDetails')?.trim() ?? '';
+  if (purpose !== expected || details.length < 10 || details.length > 500) {
+    throw new AppError(
+      'A valid access purpose and explanation are required.',
+      400,
+      'B2B_ACCESS_PURPOSE_INVALID',
+    );
+  }
+  return details;
+}
+
+function oversightRole(role: string | undefined): 'support' | 'admin' {
+  if (role !== 'support' && role !== 'admin') {
+    throw new AppError(
+      'Platform oversight access is not authorized.',
+      403,
+      'PLATFORM_ROLE_FORBIDDEN',
+    );
+  }
+  return role;
+}
+
+async function recordOversightRead(
+  db: Awaited<ReturnType<typeof createDb>>['db'],
+  input: {
+    actorUserId: string;
+    actorRole: 'support' | 'admin';
+    purpose: OversightPurpose;
+    details: string;
+    resourceType: string;
+    resourceId: string | null;
+    scope?: Record<string, unknown>;
+  },
+) {
+  await db.insert(auditLog).values({
+    businessId: null,
+    actorUserId: input.actorUserId,
+    action: 'b2b.oversight_accessed',
+    entityType: input.resourceType,
+    entityId: input.resourceId,
+    metadata: {
+      actorRole: input.actorRole,
+      accessPurpose: input.purpose,
+      purposeDetails: input.details,
+      resourceIdentity: { type: input.resourceType, id: input.resourceId, ...input.scope },
+    },
+  });
+}
+
+platformB2bRoutes.get('/participations', requireOversightRead, async (c) => {
+  const purposeDetails = readPurpose(c, 'participation_oversight');
   const params = new URL(c.req.url).searchParams;
   const rawLimit = params.get('limit');
   const rawOffset = params.get('offset');
@@ -62,6 +129,15 @@ platformB2bRoutes.get('/participations', async (c) => {
       .orderBy(desc(b2bParticipations.enrolledAt), b2bParticipations.businessId)
       .limit(limit + 1)
       .offset(offset);
+    await recordOversightRead(db, {
+      actorUserId: c.get('userId'),
+      actorRole: oversightRole(c.get('platformRole')),
+      purpose: 'participation_oversight',
+      details: purposeDetails,
+      resourceType: 'b2b_participation_page',
+      resourceId: null,
+      scope: { limit, offset },
+    });
     const hasMore = rows.length > limit;
     const data = rows.slice(0, limit).map((row) => ({
       ...row,
@@ -76,7 +152,8 @@ platformB2bRoutes.get('/participations', async (c) => {
   }
 });
 
-platformB2bRoutes.get('/reports', async (c) => {
+platformB2bRoutes.get('/reports', requireOversightRead, async (c) => {
+  const purposeDetails = readPurpose(c, 'abuse_report_review');
   const params = new URL(c.req.url).searchParams;
   const limit = Number(params.get('limit') ?? 50);
   const offset = Number(params.get('offset') ?? 0);
@@ -102,6 +179,15 @@ platformB2bRoutes.get('/reports', async (c) => {
       .orderBy(desc(b2bAbuseReports.createdAt), desc(b2bAbuseReports.id))
       .limit(limit + 1)
       .offset(offset);
+    await recordOversightRead(db, {
+      actorUserId: c.get('userId'),
+      actorRole: oversightRole(c.get('platformRole')),
+      purpose: 'abuse_report_review',
+      details: purposeDetails,
+      resourceType: 'b2b_abuse_report_page',
+      resourceId: null,
+      scope: { status, limit, offset },
+    });
     c.header('Cache-Control', 'no-store');
     return ok(c, {
       data: rows.slice(0, limit),
@@ -112,7 +198,8 @@ platformB2bRoutes.get('/reports', async (c) => {
   }
 });
 
-platformB2bRoutes.get('/reports/:id', async (c) => {
+platformB2bRoutes.get('/reports/:id', requireOversightRead, async (c) => {
+  const purposeDetails = readPurpose(c, 'abuse_report_review');
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const [report] = await db
@@ -152,7 +239,15 @@ platformB2bRoutes.get('/reports/:id', async (c) => {
           createdAt: b2bPartnershipRequests.createdAt,
         })
         .from(b2bPartnershipRequests)
-        .where(eq(b2bPartnershipRequests.id, report.resourceId))
+        .where(
+          and(
+            eq(b2bPartnershipRequests.id, report.resourceId),
+            or(
+              eq(b2bPartnershipRequests.requesterBusinessId, report.targetBusinessId),
+              eq(b2bPartnershipRequests.targetBusinessId, report.targetBusinessId),
+            ),
+          ),
+        )
         .limit(1);
       resource = row ?? null;
     } else if (report.resourceType === 'proposal') {
@@ -167,12 +262,68 @@ platformB2bRoutes.get('/reports/:id', async (c) => {
           createdAt: b2bProposals.createdAt,
         })
         .from(b2bProposals)
-        .where(eq(b2bProposals.id, report.resourceId))
+        .innerJoin(b2bPartnerships, eq(b2bPartnerships.id, b2bProposals.partnershipId))
+        .where(
+          and(
+            eq(b2bProposals.id, report.resourceId),
+            sql`${report.targetBusinessId} IN (${b2bPartnerships.businessAId}, ${b2bPartnerships.businessBId})`,
+          ),
+        )
+        .limit(1);
+      resource = row ?? null;
+    } else if (report.resourceType === 'partnership') {
+      const [row] = await db
+        .select({
+          id: b2bPartnerships.id,
+          businessAId: b2bPartnerships.businessAId,
+          businessBId: b2bPartnerships.businessBId,
+          status: b2bPartnerships.status,
+          createdAt: b2bPartnerships.createdAt,
+        })
+        .from(b2bPartnerships)
+        .where(
+          and(
+            eq(b2bPartnerships.id, report.resourceId),
+            sql`${report.targetBusinessId} IN (${b2bPartnerships.businessAId}, ${b2bPartnerships.businessBId})`,
+          ),
+        )
+        .limit(1);
+      resource = row ?? null;
+    } else if (report.resourceType === 'business') {
+      const [row] = await db
+        .select({ id: businesses.id, name: businesses.name, status: businesses.status })
+        .from(businesses)
+        .where(and(eq(businesses.id, report.targetBusinessId), isNull(businesses.deletedAt)))
         .limit(1);
       resource = row ?? null;
     }
+    const auditTrail = await db
+      .select({
+        actorUserId: auditLog.actorUserId,
+        action: auditLog.action,
+        metadata: auditLog.metadata,
+        createdAt: auditLog.createdAt,
+      })
+      .from(auditLog)
+      .where(
+        and(
+          eq(auditLog.entityType, 'b2b_abuse_report'),
+          eq(auditLog.entityId, report.id),
+          eq(auditLog.action, 'b2b.report_reviewed'),
+        ),
+      )
+      .orderBy(desc(auditLog.createdAt), desc(auditLog.id))
+      .limit(50);
+    await recordOversightRead(db, {
+      actorUserId: c.get('userId'),
+      actorRole: oversightRole(c.get('platformRole')),
+      purpose: 'abuse_report_review',
+      details: purposeDetails,
+      resourceType: 'b2b_abuse_report',
+      resourceId: report.id,
+    });
     c.header('Cache-Control', 'no-store');
-    return ok(c, { report, resource });
+    return ok(c, { report, resource, auditTrail });
   } finally {
     c.executionCtx.waitUntil(close());
   }
@@ -184,56 +335,62 @@ const reportReviewSchema = z
     reason: z.string().trim().min(1).max(1000),
   })
   .strict();
-platformB2bRoutes.post('/reports/:id/review', async (c) => {
-  const body = await parseJsonBody(c.req.raw, reportReviewSchema);
-  const { db, close } = await createDb(c.env.HYPERDRIVE);
-  try {
-    const [report] = await db
-      .select()
-      .from(b2bAbuseReports)
-      .where(eq(b2bAbuseReports.id, c.req.param('id')))
-      .limit(1);
-    if (!report) throw new AppError('Report not found.', 404, 'B2B_REPORT_NOT_FOUND');
-    if (report.status === 'resolved' || report.status === 'dismissed')
-      throw new AppError('This report is already closed.', 409, 'B2B_REPORT_STATE_CONFLICT');
-    const result = await db.transaction(async (tx) => {
-      const [updated] = await tx
-        .update(b2bAbuseReports)
-        .set({ status: body.status })
-        .where(
-          and(
-            eq(b2bAbuseReports.id, report.id),
-            or(eq(b2bAbuseReports.status, 'open'), eq(b2bAbuseReports.status, 'reviewing')),
-          ),
-        )
-        .returning();
-      if (!updated)
-        throw new AppError(
-          'The report changed before review was saved.',
-          409,
-          'B2B_REPORT_STATE_CONFLICT',
-        );
-      await tx.insert(auditLog).values({
-        businessId: report.targetBusinessId,
-        actorUserId: c.get('userId'),
-        action: 'b2b.report_reviewed',
-        entityType: 'b2b_abuse_report',
-        entityId: report.id,
-        metadata: {
-          status: body.status,
-          reason: body.reason,
-          reporterBusinessId: report.reporterBusinessId,
-        },
+platformB2bRoutes.post(
+  '/reports/:id/review',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:moderate'),
+  async (c) => {
+    const body = await parseJsonBody(c.req.raw, reportReviewSchema);
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      const [report] = await db
+        .select()
+        .from(b2bAbuseReports)
+        .where(eq(b2bAbuseReports.id, c.req.param('id')))
+        .limit(1);
+      if (!report) throw new AppError('Report not found.', 404, 'B2B_REPORT_NOT_FOUND');
+      if (report.status === 'resolved' || report.status === 'dismissed')
+        throw new AppError('This report is already closed.', 409, 'B2B_REPORT_STATE_CONFLICT');
+      const result = await db.transaction(async (tx) => {
+        const [updated] = await tx
+          .update(b2bAbuseReports)
+          .set({ status: body.status })
+          .where(
+            and(
+              eq(b2bAbuseReports.id, report.id),
+              or(eq(b2bAbuseReports.status, 'open'), eq(b2bAbuseReports.status, 'reviewing')),
+            ),
+          )
+          .returning();
+        if (!updated)
+          throw new AppError(
+            'The report changed before review was saved.',
+            409,
+            'B2B_REPORT_STATE_CONFLICT',
+          );
+        await tx.insert(auditLog).values({
+          businessId: report.targetBusinessId,
+          actorUserId: c.get('userId'),
+          action: 'b2b.report_reviewed',
+          entityType: 'b2b_abuse_report',
+          entityId: report.id,
+          metadata: {
+            status: body.status,
+            reason: body.reason,
+            reporterBusinessId: report.reporterBusinessId,
+          },
+        });
+        return updated;
       });
-      return updated;
-    });
-    return ok(c, result);
-  } finally {
-    c.executionCtx.waitUntil(close());
-  }
-});
+      return ok(c, result);
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
 
-platformB2bRoutes.get('/moderation/actions', async (c) => {
+platformB2bRoutes.get('/moderation/actions', requireOversightRead, async (c) => {
+  const purposeDetails = readPurpose(c, 'moderation_audit');
   const businessId = c.req.query('businessId');
   if (!businessId || !z.string().uuid().safeParse(businessId).success)
     throw new AppError('A valid businessId is required.', 400, 'B2B_MODERATION_FILTER_INVALID');
@@ -245,6 +402,15 @@ platformB2bRoutes.get('/moderation/actions', async (c) => {
       .where(eq(b2bModerationActions.targetBusinessId, businessId))
       .orderBy(desc(b2bModerationActions.createdAt), desc(b2bModerationActions.id))
       .limit(100);
+    await recordOversightRead(db, {
+      actorUserId: c.get('userId'),
+      actorRole: oversightRole(c.get('platformRole')),
+      purpose: 'moderation_audit',
+      details: purposeDetails,
+      resourceType: 'b2b_moderation_actions',
+      resourceId: null,
+      scope: { businessId, limit: 100 },
+    });
     c.header('Cache-Control', 'no-store');
     return ok(c, { data });
   } finally {
@@ -253,36 +419,123 @@ platformB2bRoutes.get('/moderation/actions', async (c) => {
 });
 
 const moderationReason = z.object({ reason: z.string().trim().min(1).max(1000) }).strict();
-platformB2bRoutes.post('/participations/:businessId/suspend', async (c) => {
-  const body = await parseJsonBody(c.req.raw, moderationReason);
+platformB2bRoutes.get('/partnerships/:id/history', requireOversightRead, async (c) => {
+  const purposeDetails = readPurpose(c, 'partnership_investigation');
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    return ok(
-      c,
-      await new B2bParticipationService(db).suspend({
-        businessId: c.req.param('businessId'),
-        platformAdminId: c.get('userId'),
-        reason: body.reason,
-      }),
-    );
+    const [partnership] = await db
+      .select({
+        id: b2bPartnerships.id,
+        businessAId: b2bPartnerships.businessAId,
+        businessBId: b2bPartnerships.businessBId,
+        status: b2bPartnerships.status,
+        createdAt: b2bPartnerships.createdAt,
+        suspendedAt: b2bPartnerships.suspendedAt,
+        terminatedAt: b2bPartnerships.terminatedAt,
+      })
+      .from(b2bPartnerships)
+      .where(eq(b2bPartnerships.id, c.req.param('id')))
+      .limit(1);
+    if (!partnership)
+      throw new AppError('Partnership not found.', 404, 'B2B_PARTNERSHIP_NOT_FOUND');
+    const [events, actions] = await Promise.all([
+      db
+        .select()
+        .from(b2bPartnershipEvents)
+        .where(eq(b2bPartnershipEvents.partnershipId, partnership.id))
+        .orderBy(desc(b2bPartnershipEvents.createdAt), desc(b2bPartnershipEvents.id)),
+      db
+        .select()
+        .from(b2bModerationActions)
+        .where(eq(b2bModerationActions.partnershipId, partnership.id))
+        .orderBy(desc(b2bModerationActions.createdAt), desc(b2bModerationActions.id)),
+    ]);
+    await recordOversightRead(db, {
+      actorUserId: c.get('userId'),
+      actorRole: oversightRole(c.get('platformRole')),
+      purpose: 'partnership_investigation',
+      details: purposeDetails,
+      resourceType: 'b2b_partnership',
+      resourceId: partnership.id,
+    });
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, { partnership, events, moderationActions: actions });
   } finally {
     c.executionCtx.waitUntil(close());
   }
 });
 
-platformB2bRoutes.post('/participations/:businessId/reinstate', async (c) => {
-  const body = await parseJsonBody(c.req.raw, moderationReason);
-  const { db, close } = await createDb(c.env.HYPERDRIVE);
-  try {
-    return ok(
-      c,
-      await new B2bParticipationService(db).reinstate({
-        businessId: c.req.param('businessId'),
-        platformAdminId: c.get('userId'),
-        reason: body.reason,
-      }),
-    );
-  } finally {
-    c.executionCtx.waitUntil(close());
-  }
-});
+const partnershipModerationSchema = z
+  .object({
+    action: z.enum(['suspend', 'reinstate', 'terminate']),
+    reason: z.string().trim().min(1).max(1000),
+    relatedReportId: z.string().uuid().optional(),
+  })
+  .strict();
+platformB2bRoutes.post(
+  '/partnerships/:id/moderate',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:moderate'),
+  async (c) => {
+    const body = await parseJsonBody(c.req.raw, partnershipModerationSchema);
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      return ok(
+        c,
+        await new B2bModerationService(db).moderatePartnership({
+          partnershipId: c.req.param('id'),
+          platformAdminId: c.get('userId'),
+          action: body.action as B2bPartnershipModerationAction,
+          reason: body.reason,
+          ...(body.relatedReportId ? { relatedReportId: body.relatedReportId } : {}),
+        }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
+
+platformB2bRoutes.post(
+  '/participations/:businessId/suspend',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:moderate'),
+  async (c) => {
+    const body = await parseJsonBody(c.req.raw, moderationReason);
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      return ok(
+        c,
+        await new B2bParticipationService(db).suspend({
+          businessId: c.req.param('businessId'),
+          platformAdminId: c.get('userId'),
+          reason: body.reason,
+        }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
+
+platformB2bRoutes.post(
+  '/participations/:businessId/reinstate',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:moderate'),
+  async (c) => {
+    const body = await parseJsonBody(c.req.raw, moderationReason);
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      return ok(
+        c,
+        await new B2bParticipationService(db).reinstate({
+          businessId: c.req.param('businessId'),
+          platformAdminId: c.get('userId'),
+          reason: body.reason,
+        }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);

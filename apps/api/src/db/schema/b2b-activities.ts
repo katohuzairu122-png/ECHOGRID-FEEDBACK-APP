@@ -7,6 +7,7 @@ import {
   index,
   uniqueIndex,
   check,
+  foreignKey,
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { businesses } from './businesses';
@@ -239,6 +240,7 @@ export const b2bModerationActions = pgTable(
     targetBusinessId: uuid('target_business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'restrict' }),
+    partnershipId: uuid('partnership_id'),
     actorUserId: uuid('actor_user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'restrict' }),
@@ -251,10 +253,16 @@ export const b2bModerationActions = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
+    foreignKey({
+      name: 'b2b_moderation_actions_partnership_business_fk',
+      columns: [t.partnershipId, t.targetBusinessId],
+      foreignColumns: [b2bPartnerships.id, b2bPartnerships.businessAId],
+    }).onDelete('restrict'),
     index('b2b_moderation_actions_business_idx').on(t.targetBusinessId, t.createdAt),
+    index('b2b_moderation_actions_partnership_idx').on(t.partnershipId, t.createdAt),
     check(
       'b2b_moderation_actions_type_valid',
-      sql`${t.actionType} IN ('restrict_participation','restore_participation','suspend_partnership','reinstate_partnership')`,
+      sql`${t.actionType} IN ('restrict_participation','restore_participation','suspend_partnership','reinstate_partnership','terminate_partnership')`,
     ),
     check('b2b_moderation_actions_reason_code_valid', sql`${t.reasonCode} ~ '^[A-Z_]{3,40}$'`),
     check(

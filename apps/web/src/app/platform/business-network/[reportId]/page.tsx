@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { apiFetch } from '@/lib/api-client';
-import { reviewB2bReportAction } from '@/lib/actions/b2b';
+import { getCurrentUser } from '@/lib/platform';
+import { OversightPurposeForm } from '../oversight-purpose-form';
+import { ReportReviewControls } from '../report-review-controls';
 
 type Report = {
   id: string;
@@ -28,27 +30,87 @@ type Detail = {
     targetBusinessId?: string;
     senderBusinessId?: string;
   };
+  auditTrail: Array<{
+    actorUserId: string | null;
+    action: string;
+    metadata: { status?: string; reason?: string } | null;
+    createdAt: string;
+  }>;
 };
 
 export default async function BusinessNetworkReportDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ reportId: string }>;
+  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[] }>;
 }) {
   const { reportId } = await params;
+  const user = await getCurrentUser();
+  if (
+    !user ||
+    !['support', 'admin'].includes(user.platformRole ?? '') ||
+    user.impersonatedBy !== null
+  )
+    notFound();
+  const queryParams = await searchParams;
+  const purposeDetails =
+    typeof queryParams.purposeDetails === 'string' ? queryParams.purposeDetails.trim() : '';
+  const t = await getTranslations('b2b.moderation');
+  if (
+    queryParams.purpose !== 'abuse_report_review' ||
+    purposeDetails.length < 10 ||
+    purposeDetails.length > 500
+  ) {
+    return (
+      <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
+        <Link href="/platform/business-network" className="text-sm underline">
+          ← {t('title')}
+        </Link>
+        <h1 className="text-2xl font-semibold">{t('details')}</h1>
+        {user.platformRole === 'support' && (
+          <p role="status" className="rounded border p-3">
+            {t('supportReadOnly')}
+          </p>
+        )}
+        <OversightPurposeForm
+          purpose="abuse_report_review"
+          label={t('accessPurpose')}
+          hint={t('accessPurposeHint')}
+          submitLabel={t('viewReport')}
+          value={purposeDetails}
+        />
+      </main>
+    );
+  }
   let detail: Detail;
   try {
-    detail = await apiFetch<Detail>(`/platform/b2b/reports/${reportId}`);
+    const query = new URLSearchParams({ purpose: 'abuse_report_review', purposeDetails });
+    detail = await apiFetch<Detail>(`/platform/b2b/reports/${reportId}?${query}`);
   } catch {
     notFound();
   }
-  const t = await getTranslations('b2b.moderation');
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
       <Link href="/platform/business-network" className="text-sm underline">
         ← {t('title')}
       </Link>
       <h1 className="text-2xl font-semibold">{t('details')}</h1>
+      {user.platformRole === 'support' && (
+        <p role="status" className="rounded border p-3">
+          {t('supportReadOnly')}
+        </p>
+      )}
+      <details className="rounded border p-3">
+        <summary className="cursor-pointer font-medium">{t('changeAccessPurpose')}</summary>
+        <OversightPurposeForm
+          purpose="abuse_report_review"
+          label={t('accessPurpose')}
+          hint={t('accessPurposeHint')}
+          submitLabel={t('viewReport')}
+          value={purposeDetails}
+        />
+      </details>
       <section className="rounded-xl border p-5">
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
@@ -83,42 +145,48 @@ export default async function BusinessNetworkReportDetailPage({
             </p>
           </div>
         )}
+        {detail.report.resourceType === 'partnership' && (
+          <Link
+            href={`/platform/business-network/partnerships/${detail.report.resourceId}?reportId=${detail.report.id}`}
+            className="mt-5 inline-flex rounded border px-3 py-2 text-sm underline"
+          >
+            {t('openPartnershipHistory')}
+          </Link>
+        )}
       </section>
-      {detail.report.status !== 'resolved' && detail.report.status !== 'dismissed' && (
-        <section className="rounded-xl border p-5">
-          <form className="grid gap-3">
-            <label htmlFor="reason">{t('reason')}</label>
-            <textarea
-              id="reason"
-              name="reason"
-              required
-              minLength={1}
-              maxLength={1000}
-              className="min-h-24 rounded border p-3"
+      <section className="rounded-xl border p-5">
+        <h2 className="font-semibold">{t('auditHistory')}</h2>
+        {!detail.auditTrail.length ? (
+          <p className="mt-2 text-sm text-neutral-600">{t('noAuditHistory')}</p>
+        ) : (
+          <ul className="mt-3 divide-y">
+            {detail.auditTrail.map((item, index) => (
+              <li key={`${item.action}-${item.createdAt}-${index}`} className="py-3 text-sm">
+                <p>
+                  {item.metadata?.status} · {item.metadata?.reason}
+                </p>
+                <p className="text-neutral-600">
+                  {item.actorUserId} · {new Date(item.createdAt).toLocaleString()}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      {user.platformRole === 'admin' &&
+        detail.report.status !== 'resolved' &&
+        detail.report.status !== 'dismissed' && (
+          <section className="rounded-xl border p-5">
+            <ReportReviewControls
+              reportId={reportId}
+              confirmMessage={t('confirmReview')}
+              reasonLabel={t('reason')}
+              reviewingLabel={t('reviewing')}
+              resolvedLabel={t('resolved')}
+              dismissedLabel={t('dismissed')}
             />
-            <div className="flex flex-wrap gap-2">
-              <button
-                formAction={reviewB2bReportAction.bind(null, reportId, 'reviewing')}
-                className="rounded border px-3 py-2"
-              >
-                {t('reviewing')}
-              </button>
-              <button
-                formAction={reviewB2bReportAction.bind(null, reportId, 'resolved')}
-                className="rounded bg-slate-900 px-3 py-2 text-white"
-              >
-                {t('resolved')}
-              </button>
-              <button
-                formAction={reviewB2bReportAction.bind(null, reportId, 'dismissed')}
-                className="rounded border px-3 py-2"
-              >
-                {t('dismissed')}
-              </button>
-            </div>
-          </form>
-        </section>
-      )}
+          </section>
+        )}
     </main>
   );
 }

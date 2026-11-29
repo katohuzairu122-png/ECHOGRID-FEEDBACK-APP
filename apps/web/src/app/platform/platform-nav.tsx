@@ -22,8 +22,10 @@ export async function PlatformNav({ role }: { role: PlatformRole }) {
           ? []
           : [{ href: '/platform/customers', label: t('customers'), icon: 'users' as const }]),
         ...(role === 'admin'
+          ? [{ href: moderationPath, label: t('networkModeration'), icon: 'shield' as const }]
+          : []),
+        ...(role === 'support' || role === 'admin'
           ? [
-              { href: moderationPath, label: t('networkModeration'), icon: 'shield' as const },
               {
                 href: '/platform/business-network',
                 label: t('businessNetwork'),

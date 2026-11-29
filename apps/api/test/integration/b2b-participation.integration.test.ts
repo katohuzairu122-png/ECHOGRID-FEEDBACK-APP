@@ -144,9 +144,8 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
     );
   });
 
-  it('acceptance needs business-wide authority of THAT business (manager, outsider, support all denied)', async () => {
+  it('acceptance uses business-wide b2b:manage authority and denies outsider/support roles', async () => {
     for (const [biz, userId] of [
-      [ids.bizA, ids.managerA],
       [ids.bizA, ids.ownerB],
       [ids.bizB, ids.ownerA],
       [ids.bizA, ids.support],
@@ -159,6 +158,12 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
         }),
       ).rejects.toMatchObject({ status: 403 });
     }
+    const managerAcceptance = await svc.recordAcceptance({
+      businessId: ids.bizA,
+      authenticatedUserId: ids.managerA,
+      termsVersion: version,
+    });
+    expect(managerAcceptance.acceptanceRef).toMatch(/^[0-9a-f-]{36}$/i);
   });
 
   it('enrollment requires an active platform admin', async () => {
