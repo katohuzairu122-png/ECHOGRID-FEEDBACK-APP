@@ -66,7 +66,6 @@ BEGIN
 END;
 $$;--> statement-breakpoint
 CREATE TRIGGER b2b_terms_version_identity_guard_trg BEFORE INSERT OR UPDATE OR DELETE ON b2b_terms_versions FOR EACH ROW EXECUTE FUNCTION b2b_terms_version_identity_guard();--> statement-breakpoint
-CREATE TRIGGER b2b_terms_versions_no_truncate BEFORE TRUNCATE ON b2b_terms_versions FOR EACH STATEMENT EXECUTE FUNCTION b2b_truncate_denied();--> statement-breakpoint
 ALTER TABLE b2b_terms_versions ENABLE ALWAYS TRIGGER b2b_terms_version_identity_guard_trg;--> statement-breakpoint
 ALTER TABLE b2b_terms_versions ENABLE ALWAYS TRIGGER b2b_terms_versions_no_truncate;--> statement-breakpoint
 CREATE OR REPLACE FUNCTION b2b_terms_documents_append_only() RETURNS trigger LANGUAGE plpgsql AS $$
