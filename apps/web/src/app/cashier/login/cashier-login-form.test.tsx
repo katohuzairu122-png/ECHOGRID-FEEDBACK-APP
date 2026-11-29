@@ -88,7 +88,7 @@ describe('public cashier install', () => {
     try {
       act(() => installStore.set(event));
       renderWithIntl(<CashierLoginForm showInstall />);
-      fireEvent.click(screen.getByRole('button', { name: 'Install', exact: true }));
+      fireEvent.click(screen.getByRole('button', { name: /^Install$/ }));
       await waitFor(() => expect(installStore.get()).toBeNull());
       expect(event.prompt).toHaveBeenCalledOnce();
       expect(m.email).not.toHaveBeenCalled();
