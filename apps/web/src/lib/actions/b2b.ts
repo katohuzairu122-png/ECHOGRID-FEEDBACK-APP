@@ -33,7 +33,7 @@ export async function acceptB2bParticipationTermsAction(
     receipt = await post<{ acceptanceRef: string }>(
       '/b2b/participation/terms/accept',
       business.id,
-      { termsVersion: version },
+      { version },
     );
   } catch {
     redirect('/dashboard/network?error=terms-acceptance-failed');

@@ -207,6 +207,7 @@ b2bRoutes.get('/participation/terms/current', requirePermission('b2b:view'), asy
     const terms = await new B2bParticipationService(db).getCurrentTerms();
     c.header('Cache-Control', 'no-store');
     return ok(c, {
+      id: terms.id,
       version: terms.version,
       digest: terms.termsDigest,
       text: terms.termsText,
@@ -680,3 +681,4 @@ b2bRoutes.post('/reports', requirePermission('b2b:manage'), async (c) => {
     c.executionCtx.waitUntil(close());
   }
 });
+
