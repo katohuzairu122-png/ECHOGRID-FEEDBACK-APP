@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Hono } from 'hono';
 import { Client } from 'pg';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import type { Bindings } from '../../src/config/env';
 import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
@@ -191,9 +191,16 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     );
     if (!activeParticipation.rows[0]) {
       syntheticTermsVersion = `b2b-route-test-${run}`;
+      const termsText = 'Synthetic B2B terms for isolated route integration tests.';
+      const termsDigest = createHash('sha256').update(termsText).digest('hex');
       await client.query(
         `INSERT INTO b2b_terms_versions (version, terms_digest, state) VALUES ($1,$2,'draft')`,
-        [syntheticTermsVersion, 'd'.repeat(64)],
+        [syntheticTermsVersion, termsDigest],
+      );
+      await client.query(
+        `INSERT INTO b2b_terms_documents (terms_version_id, terms_text, authored_by_user_id)
+         SELECT id, $2, $3 FROM b2b_terms_versions WHERE version=$1`,
+        [syntheticTermsVersion, termsText, ids.admin],
       );
       await client.query(
         `UPDATE b2b_terms_versions SET state='active', effective_at=now() WHERE version=$1`,
