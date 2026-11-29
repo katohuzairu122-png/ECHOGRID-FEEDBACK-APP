@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getCashierAccessToken, getCashierRefreshToken } from '@/lib/cashier/session';
+import { canPromoteCashierInstall } from '@/lib/cashier/host';
 import { CashierLoginForm } from './cashier-login-form';
 
 /**
@@ -13,5 +14,5 @@ export default async function CashierLoginPage({ searchParams }: { searchParams:
     if (await getCashierAccessToken()) redirect('/cashier');
     if (await getCashierRefreshToken()) redirect('/cashier/session/refresh');
   }
-  return <CashierLoginForm />;
+  return <CashierLoginForm showInstall={canPromoteCashierInstall()} />;
 }

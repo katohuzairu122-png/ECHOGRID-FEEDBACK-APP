@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import {
   cashierLoginAction, cashierManagedLoginAction, cashierSelectAction, type CashierLoginState,
 } from '@/lib/cashier/actions';
+import { CashierInstall } from '@/components/cashier/cashier-install';
 import { Button, Input, Label } from '@/components/ui';
 
 const initial: CashierLoginState = {};
@@ -14,8 +15,9 @@ const initial: CashierLoginState = {};
  * place) a choice of business and branch. Tokens never reach this component: the server action keeps them in httpOnly
  * cookies scoped to the cashier app.
  */
-export function CashierLoginForm() {
+export function CashierLoginForm({ showInstall = false }: { showInstall?: boolean } = {}) {
   const t = useTranslations('cashier.login');
+  const install = useTranslations('cashier.account.install');
   const [login, loginAction, loginPending] = useActionState(cashierLoginAction, initial);
   const [managed, managedAction, managedPending] = useActionState(cashierManagedLoginAction, initial);
   const [select, selectAction, selectPending] = useActionState(cashierSelectAction, initial);
@@ -31,6 +33,13 @@ export function CashierLoginForm() {
         <h1 className="text-2xl font-bold">{choices ? t('chooseTitle') : t('title')}</h1>
         <p className="text-sm text-neutral-600">{choices ? t('chooseHint') : t('subtitle')}</p>
       </header>
+
+      {showInstall && !choices && (
+        <section aria-labelledby="public-cashier-install" className="space-y-2 rounded-lg border border-neutral-200 bg-white p-4">
+          <h2 id="public-cashier-install" className="font-semibold">{install('title')}</h2>
+          <CashierInstall copy={{ button: install('button'), installed: install('installed'), ios: install('ios'), manual: install('manual') }} />
+        </section>
+      )}
 
       {error && (
         <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">

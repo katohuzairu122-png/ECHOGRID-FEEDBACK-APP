@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cashierAppUrl, configuredCashierHost, isCashierAppAvailable, isCashierHost, isDevAnyHostEnabled, normalizeHost } from './host';
+import { canPromoteCashierInstall, cashierAppUrl, configuredCashierHost, isCashierAppAvailable, isCashierHost, isDevAnyHostEnabled, normalizeHost } from './host';
 
 describe('cashier host rules (fail closed)', () => {
   it('normalises case, whitespace and port', () => {
@@ -61,5 +61,16 @@ describe('cashier host rules (fail closed)', () => {
     expect(cashierAppUrl({ NODE_ENV: 'development' })).toBeNull();
     expect(cashierAppUrl({ NODE_ENV: 'production' })).toBeNull();
     expect(cashierAppUrl({})).toBeNull();
+  });
+});
+
+describe('public cashier installation promotion', () => {
+  it('requires the canonical production host and HTTPS app URL', () => {
+    expect(canPromoteCashierInstall({ NODE_ENV: 'production', CASHIER_HOST: 'cashier.echo-grid.uk', CASHIER_APP_URL: 'https://cashier.echo-grid.uk/' })).toBe(true);
+    expect(canPromoteCashierInstall({ NODE_ENV: 'production', CASHIER_HOST: 'cashier.echo-grid.uk', CASHIER_APP_URL: 'https://staging.example' })).toBe(false);
+    expect(canPromoteCashierInstall({ NODE_ENV: 'production', CASHIER_HOST: 'staging.example', CASHIER_APP_URL: 'https://staging.example' })).toBe(false);
+    expect(canPromoteCashierInstall({ NODE_ENV: 'production', CASHIER_DEV_ANY_HOST: '1' })).toBe(false);
+    expect(canPromoteCashierInstall({ NODE_ENV: 'development', CASHIER_DEV_ANY_HOST: '1' })).toBe(true);
+    expect(canPromoteCashierInstall({})).toBe(false);
   });
 });

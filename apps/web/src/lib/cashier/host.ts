@@ -49,3 +49,11 @@ export function cashierAppUrl(env: Env = process.env): string | null {
   if (configured) return configured.replace(/\/+$/, '') + CASHIER_BASE_PATH;
   return isDevAnyHostEnabled(env) ? CASHIER_BASE_PATH : null;
 }
+
+/** Public installation promotion is limited to the canonical production app. Local opt-in remains testable.
+ * Staging retains the authenticated device installation tool for deliberate testing. */
+export function canPromoteCashierInstall(env: Env = process.env): boolean {
+  if (isDevAnyHostEnabled(env)) return true;
+  return configuredCashierHost(env.CASHIER_HOST) === 'cashier.echo-grid.uk' &&
+    env.CASHIER_APP_URL?.trim().replace(/\/+$/, '') === 'https://cashier.echo-grid.uk';
+}
