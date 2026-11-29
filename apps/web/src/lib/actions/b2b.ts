@@ -5,18 +5,41 @@ import { redirect } from 'next/navigation';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 
-async function post(
+async function post<T = unknown>(
   path: string,
   businessId: string,
   body?: unknown,
   headers?: Record<string, string>,
-) {
-  return apiFetch(path, {
+): Promise<T> {
+  return apiFetch<T>(path, {
     method: 'POST',
     businessId,
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     ...(headers ? { headers } : {}),
   });
+}
+
+export async function acceptB2bParticipationTermsAction(
+  version: string,
+  formData: FormData,
+): Promise<void> {
+  const business = await getActiveBusiness();
+  if (!business) redirect('/dashboard');
+  if (formData.get('consent') !== version) {
+    redirect('/dashboard/network?error=terms-consent-required');
+  }
+  let receipt: { acceptanceRef: string };
+  try {
+    receipt = await post<{ acceptanceRef: string }>(
+      '/b2b/participation/terms/accept',
+      business.id,
+      { termsVersion: version },
+    );
+  } catch {
+    redirect('/dashboard/network?error=terms-acceptance-failed');
+  }
+  revalidatePath('/dashboard/network');
+  redirect(`/dashboard/network?acceptanceRef=${encodeURIComponent(receipt.acceptanceRef)}`);
 }
 
 export async function createB2bRequestAction(
@@ -257,3 +280,4 @@ export async function moderateB2bPartnershipAction(
   revalidatePath('/platform/business-network');
   redirect(`/platform/business-network/partnerships/${partnershipId}?updated=1`);
 }
+

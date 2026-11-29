@@ -79,7 +79,7 @@ const b2bTermsReviewSchema = z
   })
   .strict();
 
-platformB2bRoutes.get('/terms', requireB2bAdmin, async (c) => {
+platformB2bRoutes.get('/terms', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     c.header('Cache-Control', 'no-store');
@@ -89,7 +89,7 @@ platformB2bRoutes.get('/terms', requireB2bAdmin, async (c) => {
   }
 });
 
-platformB2bRoutes.post('/terms/drafts', requireB2bAdmin, async (c) => {
+platformB2bRoutes.post('/terms/drafts', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
   const body = await parseJsonBody(c.req.raw, b2bTermsDraftSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
@@ -106,7 +106,7 @@ platformB2bRoutes.post('/terms/drafts', requireB2bAdmin, async (c) => {
   }
 });
 
-platformB2bRoutes.post('/terms/:version/submit', requireB2bAdmin, async (c) => {
+platformB2bRoutes.post('/terms/:version/submit', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     return ok(
@@ -121,7 +121,7 @@ platformB2bRoutes.post('/terms/:version/submit', requireB2bAdmin, async (c) => {
   }
 });
 
-platformB2bRoutes.post('/terms/:version/review', requireB2bAdmin, async (c) => {
+platformB2bRoutes.post('/terms/:version/review', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
   const body = await parseJsonBody(c.req.raw, b2bTermsReviewSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
@@ -138,6 +138,35 @@ platformB2bRoutes.post('/terms/:version/review', requireB2bAdmin, async (c) => {
     c.executionCtx.waitUntil(close());
   }
 });
+
+const b2bEnrollmentSchema = z
+  .object({
+    termsVersion: z.string().min(1).max(64),
+    acceptanceRef: z.string().uuid(),
+    consentingUserId: z.string().uuid(),
+  })
+  .strict();
+platformB2bRoutes.post(
+  '/participations/:businessId/enroll',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:manage'),
+  async (c) => {
+    const body = await parseJsonBody(c.req.raw, b2bEnrollmentSchema);
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      return ok(
+        c,
+        await new B2bParticipationService(db).enroll({
+          businessId: c.req.param('businessId'),
+          platformAdminId: c.get('userId'),
+          ...body,
+        }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
 
 async function recordOversightRead(
   db: Awaited<ReturnType<typeof createDb>>['db'],
@@ -612,3 +641,4 @@ platformB2bRoutes.post(
     }
   },
 );
+

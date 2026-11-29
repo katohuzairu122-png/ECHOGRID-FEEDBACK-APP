@@ -31767,7 +31767,7 @@
       "checkConstraints": {
         "b2b_terms_documents_text_length": {
           "name": "b2b_terms_documents_text_length",
-          "value": "char_length(btrim(\"terms_text\")) BETWEEN 1 AND 100000"
+          "value": "char_length(btrim(\"b2b_terms_documents\".\"terms_text\")) BETWEEN 1 AND 100000"
         }
       },
       "isRLSEnabled": false
@@ -31915,11 +31915,11 @@
       "checkConstraints": {
         "b2b_terms_lifecycle_event_type_check": {
           "name": "b2b_terms_lifecycle_event_type_check",
-          "value": "\"event_type\" IN ('draft_created','submitted','approved','rejected')"
+          "value": "\"b2b_terms_lifecycle_events\".\"event_type\" IN ('draft_created','submitted','approved','rejected')"
         },
         "b2b_terms_lifecycle_reason_check": {
           "name": "b2b_terms_lifecycle_reason_check",
-          "value": "(\"event_type\" IN ('draft_created','submitted') AND \"reason\" IS NULL) OR (\"event_type\" IN ('approved','rejected') AND char_length(btrim(\"reason\")) BETWEEN 1 AND 1000)"
+          "value": "(\"b2b_terms_lifecycle_events\".\"event_type\" IN ('draft_created','submitted') AND \"b2b_terms_lifecycle_events\".\"reason\" IS NULL) OR (\"b2b_terms_lifecycle_events\".\"event_type\" IN ('approved','rejected') AND char_length(btrim(\"b2b_terms_lifecycle_events\".\"reason\")) BETWEEN 1 AND 1000)"
         }
       },
       "isRLSEnabled": false
@@ -32070,15 +32070,15 @@
       "checkConstraints": {
         "b2b_terms_acceptance_digest_check": {
           "name": "b2b_terms_acceptance_digest_check",
-          "value": "\"terms_digest\" ~ '^[a-f0-9]{64}$'"
+          "value": "\"b2b_terms_acceptance_receipts\".\"terms_digest\" ~ '^[a-f0-9]{64}$'"
         },
         "b2b_terms_acceptance_expiry_check": {
           "name": "b2b_terms_acceptance_expiry_check",
-          "value": "\"expires_at\" > \"accepted_at\""
+          "value": "\"b2b_terms_acceptance_receipts\".\"expires_at\" > \"b2b_terms_acceptance_receipts\".\"accepted_at\""
         },
         "b2b_terms_acceptance_consumed_check": {
           "name": "b2b_terms_acceptance_consumed_check",
-          "value": "(\"consumed_at\" IS NULL) = (\"consumed_by_user_id\" IS NULL)"
+          "value": "(\"b2b_terms_acceptance_receipts\".\"consumed_at\" IS NULL) = (\"b2b_terms_acceptance_receipts\".\"consumed_by_user_id\" IS NULL)"
         }
       },
       "isRLSEnabled": false
