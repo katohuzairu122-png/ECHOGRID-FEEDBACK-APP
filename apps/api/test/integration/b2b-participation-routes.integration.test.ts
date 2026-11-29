@@ -56,10 +56,17 @@ async function request(path: string, call: Call = {}) {
     },
   );
   await Promise.all(pending);
+  const responseText = await response.text();
+  let body: { data?: unknown; error?: { code: string } };
+  try {
+    body = JSON.parse(responseText) as { data?: unknown; error?: { code: string } };
+  } catch {
+    body = { error: { code: 'NON_JSON_RESPONSE' } };
+  }
   return {
     status: response.status,
     cache: response.headers.get('cache-control'),
-    body: (await response.json()) as { data?: unknown; error?: { code: string } },
+    body,
   };
 }
 const get = (path: string, call: Call = {}) => request(path, { ...call, method: 'GET' });
@@ -376,6 +383,14 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
         accessPurpose: 'partnership_investigation',
       }),
     });
+    expect(
+      (
+        await post(`/platform/b2b/partnerships/${partnership.partnershipId}/moderate`, {
+          token: token.admin!,
+          body: { action: 'terminate', reason: 'Close the synthetic investigation fixture' },
+        })
+      ).status,
+    ).toBe(200);
   });
 
   it('allows audited administrator partnership restrictions and termination with immediate messaging revocation', async () => {
