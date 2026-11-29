@@ -110,8 +110,23 @@
     },
     "b2b_terms_versions": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 terms drafts are inserted by authorized platform-admin service code; activation and version updates remain unavailable to the runtime role"
+    },
+    "b2b_terms_acceptance_receipts": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 participation acceptance receipts; actor/business/version binding and single-use 24-hour lifecycle are database-guarded"
+    },
+    "b2b_terms_documents": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 immutable terms text; write-once document history is database-guarded"
+    },
+    "b2b_terms_lifecycle_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 append-only terms draft, submission and independent review evidence"
     },
     "benefit_application_compensations": {
       "class": "RUNTIME",

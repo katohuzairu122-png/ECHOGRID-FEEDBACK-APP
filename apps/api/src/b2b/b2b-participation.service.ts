@@ -7,6 +7,9 @@ import {
   b2bNotifications,
   b2bParticipationEvents,
   b2bParticipations,
+  b2bTermsAcceptanceReceipts,
+  b2bTermsDocuments,
+  b2bTermsLifecycleEvents,
   b2bTermsVersions,
   businesses,
   permissions,
@@ -33,6 +36,12 @@ export const B2B_ACCEPTANCE_AUTHORITY_KEY = 'b2b:manage';
 const deny = (status: 403 | 404 | 409 | 422, code: string, message: string) =>
   new AppError(message, status, code);
 
+async function digestTerms(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 export class B2bParticipationService {
   constructor(private readonly db: Database) {}
 
@@ -54,7 +63,186 @@ export class B2bParticipationService {
     if (!terms || !terms.effectiveAt || terms.effectiveAt > new Date()) {
       throw deny(409, 'B2B_TERMS_NOT_ACTIVE', 'No owner-approved B2B terms version is active.');
     }
-    return terms;
+    const document = await tx.query.b2bTermsDocuments.findFirst({
+      where: eq(b2bTermsDocuments.termsVersionId, terms.id),
+    });
+    if (!document || (await digestTerms(document.termsText)) !== terms.termsDigest) {
+      throw deny(409, 'B2B_TERMS_CONTENT_INVALID', 'The active B2B terms document is unavailable.');
+    }
+    return { ...terms, termsText: document.termsText };
+  }
+
+  async getCurrentTerms() {
+    const terms = await this.db.query.b2bTermsVersions.findFirst({
+      where: eq(b2bTermsVersions.state, 'active'),
+    });
+    if (!terms || !terms.effectiveAt || terms.effectiveAt > new Date()) {
+      throw deny(404, 'B2B_TERMS_NOT_ACTIVE', 'No B2B participation terms are currently active.');
+    }
+    return this.activeTerms(this.db, terms.version);
+  }
+
+  async listTerms(platformAdminId: string) {
+    await this.requireActivePlatformAdmin(this.db, platformAdminId);
+    const versions = await this.db
+      .select({
+        id: b2bTermsVersions.id,
+        version: b2bTermsVersions.version,
+        termsDigest: b2bTermsVersions.termsDigest,
+        state: b2bTermsVersions.state,
+        effectiveAt: b2bTermsVersions.effectiveAt,
+        retiredAt: b2bTermsVersions.retiredAt,
+        createdAt: b2bTermsVersions.createdAt,
+        authoredByUserId: b2bTermsDocuments.authoredByUserId,
+        termsText: b2bTermsDocuments.termsText,
+      })
+      .from(b2bTermsVersions)
+      .leftJoin(b2bTermsDocuments, eq(b2bTermsDocuments.termsVersionId, b2bTermsVersions.id))
+      .orderBy(b2bTermsVersions.createdAt, b2bTermsVersions.version);
+    const events = await this.db
+      .select()
+      .from(b2bTermsLifecycleEvents)
+      .orderBy(b2bTermsLifecycleEvents.createdAt, b2bTermsLifecycleEvents.id);
+    const byVersion = new Map<string, typeof events>();
+    for (const event of events) {
+      const current = byVersion.get(event.termsVersionId) ?? [];
+      current.push(event);
+      byVersion.set(event.termsVersionId, current);
+    }
+    return versions.map((version) => ({ ...version, events: byVersion.get(version.id) ?? [] }));
+  }
+
+  async createDraft(input: { platformAdminId: string; version: string; termsText: string }) {
+    await this.requireActivePlatformAdmin(this.db, input.platformAdminId);
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(input.version)) {
+      throw deny(422, 'B2B_TERMS_VERSION_INVALID', 'The terms version identifier is invalid.');
+    }
+    if (input.termsText.trim().length < 1 || input.termsText.length > 100_000) {
+      throw deny(422, 'B2B_TERMS_TEXT_INVALID', 'Terms text must contain 1 to 100000 characters.');
+    }
+    const termsDigest = await digestTerms(input.termsText);
+    return this.db.transaction(async (tx) => {
+      const [terms] = await tx
+        .insert(b2bTermsVersions)
+        .values({ version: input.version, termsDigest, state: 'draft' })
+        .returning();
+      if (!terms) throw deny(409, 'B2B_TERMS_DRAFT_FAILED', 'Terms draft could not be created.');
+      await tx.insert(b2bTermsDocuments).values({
+        termsVersionId: terms.id,
+        termsText: input.termsText,
+        authoredByUserId: input.platformAdminId,
+      });
+      await tx.insert(b2bTermsLifecycleEvents).values({
+        termsVersionId: terms.id,
+        actorUserId: input.platformAdminId,
+        eventType: 'draft_created',
+      });
+      await tx.insert(auditLog).values({
+        businessId: null,
+        actorUserId: input.platformAdminId,
+        action: 'b2b.terms_draft_created',
+        entityType: 'b2b_terms_version',
+        entityId: terms.id,
+        metadata: { version: terms.version, termsDigest },
+      });
+      return { ...terms, termsText: input.termsText };
+    });
+  }
+
+  async submitForReview(input: { platformAdminId: string; version: string }) {
+    await this.requireActivePlatformAdmin(this.db, input.platformAdminId);
+    return this.db.transaction(async (tx) => {
+      const [terms] = await tx
+        .select()
+        .from(b2bTermsVersions)
+        .where(eq(b2bTermsVersions.version, input.version))
+        .for('update')
+        .limit(1);
+      if (!terms) throw deny(404, 'B2B_TERMS_VERSION_NOT_FOUND', 'Terms version not found.');
+      const document = await tx.query.b2bTermsDocuments.findFirst({
+        where: eq(b2bTermsDocuments.termsVersionId, terms.id),
+      });
+      const events = await tx.query.b2bTermsLifecycleEvents.findMany({
+        where: eq(b2bTermsLifecycleEvents.termsVersionId, terms.id),
+      });
+      if (
+        terms.state !== 'draft' ||
+        !document ||
+        (await digestTerms(document.termsText)) !== terms.termsDigest ||
+        events.some((event) => event.eventType === 'submitted' || event.eventType === 'approved' || event.eventType === 'rejected')
+      ) {
+        throw deny(409, 'B2B_TERMS_STATE_CONFLICT', 'This terms version cannot be submitted.');
+      }
+      await tx.insert(b2bTermsLifecycleEvents).values({
+        termsVersionId: terms.id,
+        actorUserId: input.platformAdminId,
+        eventType: 'submitted',
+      });
+      await tx.insert(auditLog).values({
+        businessId: null,
+        actorUserId: input.platformAdminId,
+        action: 'b2b.terms_submitted_for_review',
+        entityType: 'b2b_terms_version',
+        entityId: terms.id,
+        metadata: { version: terms.version, termsDigest: terms.termsDigest },
+      });
+      return { id: terms.id, version: terms.version, state: 'submitted' as const };
+    });
+  }
+
+  async reviewTerms(input: {
+    platformAdminId: string;
+    version: string;
+    decision: 'approved' | 'rejected';
+    reason: string;
+  }) {
+    await this.requireActivePlatformAdmin(this.db, input.platformAdminId);
+    const reason = input.reason.trim();
+    if (reason.length < 1 || reason.length > REASON_MAX) {
+      throw deny(422, 'B2B_REASON_INVALID', `A reason of 1 to ${REASON_MAX} characters is required.`);
+    }
+    return this.db.transaction(async (tx) => {
+      const [terms] = await tx
+        .select()
+        .from(b2bTermsVersions)
+        .where(eq(b2bTermsVersions.version, input.version))
+        .for('update')
+        .limit(1);
+      if (!terms) throw deny(404, 'B2B_TERMS_VERSION_NOT_FOUND', 'Terms version not found.');
+      const document = await tx.query.b2bTermsDocuments.findFirst({
+        where: eq(b2bTermsDocuments.termsVersionId, terms.id),
+      });
+      const events = await tx.query.b2bTermsLifecycleEvents.findMany({
+        where: eq(b2bTermsLifecycleEvents.termsVersionId, terms.id),
+      });
+      if (
+        terms.state !== 'draft' ||
+        !document ||
+        (await digestTerms(document.termsText)) !== terms.termsDigest ||
+        !events.some((event) => event.eventType === 'submitted') ||
+        events.some((event) => event.eventType === 'approved' || event.eventType === 'rejected')
+      ) {
+        throw deny(409, 'B2B_TERMS_STATE_CONFLICT', 'This terms version is not awaiting review.');
+      }
+      if (document.authoredByUserId === input.platformAdminId) {
+        throw deny(403, 'B2B_TERMS_INDEPENDENT_REVIEW_REQUIRED', 'A different platform admin must review the draft.');
+      }
+      await tx.insert(b2bTermsLifecycleEvents).values({
+        termsVersionId: terms.id,
+        actorUserId: input.platformAdminId,
+        eventType: input.decision,
+        reason,
+      });
+      await tx.insert(auditLog).values({
+        businessId: null,
+        actorUserId: input.platformAdminId,
+        action: `b2b.terms_${input.decision}`,
+        entityType: 'b2b_terms_version',
+        entityId: terms.id,
+        metadata: { version: terms.version, termsDigest: terms.termsDigest, reason },
+      });
+      return { id: terms.id, version: terms.version, decision: input.decision };
+    });
   }
 
   /** Business-side acceptance. Writes an audit receipt bound to the terms version and digest. */
@@ -69,9 +257,12 @@ export class B2bParticipationService {
       });
       if (!actor || actor.status !== 'active')
         throw deny(403, 'B2B_ACCEPTANCE_ACTIVE_USER_REQUIRED', 'An active user is required.');
-      const business = await tx.query.businesses.findFirst({
-        where: eq(businesses.id, input.businessId),
-      });
+      const [business] = await tx
+        .select()
+        .from(businesses)
+        .where(eq(businesses.id, input.businessId))
+        .for('update')
+        .limit(1);
       if (!business || business.status !== 'active' || business.deletedAt) {
         throw deny(
           403,
@@ -104,18 +295,86 @@ export class B2bParticipationService {
           'Business-wide authority is required to accept B2B terms.',
         );
       const terms = await this.activeTerms(tx, input.termsVersion);
-      const [row] = await tx
-        .insert(auditLog)
+      const [existingParticipation] = await tx
+        .select()
+        .from(b2bParticipations)
+        .where(eq(b2bParticipations.businessId, input.businessId))
+        .for('update')
+        .limit(1);
+      if (existingParticipation?.termsVersionId === terms.id && existingParticipation.termsDigest === terms.termsDigest) {
+        throw deny(409, 'B2B_TERMS_ALREADY_ACCEPTED', 'This business has already accepted the current terms.');
+      }
+      if (existingParticipation?.status === 'withdrawn') {
+        throw deny(409, 'B2B_PARTICIPATION_WITHDRAWN', 'A withdrawn participation cannot be renewed.');
+      }
+      const [receipt] = await tx
+        .insert(b2bTermsAcceptanceReceipts)
         .values({
           businessId: input.businessId,
           actorUserId: input.authenticatedUserId,
-          action: B2B_ACCEPTANCE_ACTION,
-          entityType: 'b2b_participation',
-          metadata: { termsVersion: terms.version, termsDigest: terms.termsDigest },
+          termsVersionId: terms.id,
+          termsDigest: terms.termsDigest,
+          expiresAt: sql`now() + interval '24 hours'`,
         })
-        .returning({ id: auditLog.id });
-      if (!row) throw deny(409, 'B2B_ACCEPTANCE_AUDIT_FAILED', 'Acceptance could not be recorded.');
-      return { acceptanceRef: row.id };
+        .returning();
+      if (!receipt) throw deny(409, 'B2B_ACCEPTANCE_RECEIPT_FAILED', 'Acceptance could not be recorded.');
+      await tx.insert(auditLog).values({
+        businessId: input.businessId,
+        actorUserId: input.authenticatedUserId,
+        action: B2B_ACCEPTANCE_ACTION,
+        entityType: 'b2b_participation',
+        entityId: receipt.id,
+        metadata: { termsVersion: terms.version, termsDigest: terms.termsDigest },
+      });
+      if (existingParticipation) {
+        const [renewed] = await tx
+          .update(b2bParticipations)
+          .set({
+            termsVersionId: terms.id,
+            termsDigest: terms.termsDigest,
+            acceptanceReceiptId: receipt.id,
+            acceptedByUserId: input.authenticatedUserId,
+            acceptedAt: receipt.acceptedAt,
+            updatedAt: receipt.acceptedAt,
+          })
+          .where(eq(b2bParticipations.id, existingParticipation.id))
+          .returning({ id: b2bParticipations.id });
+        if (!renewed) throw deny(409, 'B2B_TERMS_RENEWAL_FAILED', 'Terms acceptance could not be applied.');
+        const [consumed] = await tx
+          .update(b2bTermsAcceptanceReceipts)
+          .set({ consumedAt: sql`now()`, consumedByUserId: input.authenticatedUserId })
+          .where(
+            and(
+              eq(b2bTermsAcceptanceReceipts.id, receipt.id),
+              isNull(b2bTermsAcceptanceReceipts.consumedAt),
+              isNull(b2bTermsAcceptanceReceipts.consumedByUserId),
+            ),
+          )
+          .returning({ id: b2bTermsAcceptanceReceipts.id });
+        if (!consumed) throw deny(409, 'B2B_ACCEPTANCE_RECEIPT_REPLAYED', 'Acceptance was already used.');
+        await tx.insert(b2bParticipationEvents).values({
+          participationId: existingParticipation.id,
+          businessId: input.businessId,
+          eventType: 'terms_reaccepted',
+          actorUserId: input.authenticatedUserId,
+          metadata: { termsVersion: terms.version, termsDigest: terms.termsDigest, acceptanceRef: receipt.id },
+        });
+        await tx.insert(auditLog).values({
+          businessId: input.businessId,
+          actorUserId: input.authenticatedUserId,
+          action: 'b2b.participation_terms_reaccepted',
+          entityType: 'b2b_participation',
+          entityId: existingParticipation.id,
+          metadata: { termsVersion: terms.version, termsDigest: terms.termsDigest, acceptanceRef: receipt.id },
+        });
+      }
+      return {
+        acceptanceRef: receipt.id,
+        termsVersion: terms.version,
+        termsDigest: terms.termsDigest,
+        acceptedAt: receipt.acceptedAt,
+        expiresAt: receipt.expiresAt,
+      };
     });
   }
 
@@ -129,31 +388,36 @@ export class B2bParticipationService {
   }) {
     return this.db.transaction(async (tx) => {
       await this.requireActivePlatformAdmin(tx, input.platformAdminId);
-      const business = await tx.query.businesses.findFirst({
-        where: eq(businesses.id, input.businessId),
-      });
+      const [business] = await tx
+        .select()
+        .from(businesses)
+        .where(eq(businesses.id, input.businessId))
+        .for('update')
+        .limit(1);
       if (!business || business.status !== 'active' || business.deletedAt) {
         throw deny(409, 'B2B_ENROLLMENT_BUSINESS_INACTIVE', 'The business is not active.');
       }
       const terms = await this.activeTerms(tx, input.termsVersion);
-      const receipt = await tx.query.auditLog.findFirst({
-        where: and(
-          eq(auditLog.id, input.acceptanceRef),
-          eq(auditLog.businessId, input.businessId),
-          eq(auditLog.actorUserId, input.consentingUserId),
-          eq(auditLog.action, B2B_ACCEPTANCE_ACTION),
-        ),
-      });
-      const meta = receipt?.metadata as Record<string, unknown> | null | undefined;
-      const age = receipt?.createdAt
-        ? Date.now() - receipt.createdAt.getTime()
-        : Number.POSITIVE_INFINITY;
+      const [receipt] = await tx
+        .select()
+        .from(b2bTermsAcceptanceReceipts)
+        .where(
+          and(
+            eq(b2bTermsAcceptanceReceipts.id, input.acceptanceRef),
+            eq(b2bTermsAcceptanceReceipts.businessId, input.businessId),
+            eq(b2bTermsAcceptanceReceipts.actorUserId, input.consentingUserId),
+          ),
+        )
+        .for('update')
+        .limit(1);
       if (
         !receipt ||
-        age < 0 ||
-        age > RECEIPT_MAX_AGE_MS ||
-        meta?.termsVersion !== terms.version ||
-        meta?.termsDigest !== terms.termsDigest
+        receipt.consumedAt ||
+        receipt.acceptedAt.getTime() > Date.now() ||
+        receipt.expiresAt.getTime() <= Date.now() ||
+        receipt.expiresAt.getTime() - receipt.acceptedAt.getTime() !== RECEIPT_MAX_AGE_MS ||
+        receipt.termsVersionId !== terms.id ||
+        receipt.termsDigest !== terms.termsDigest
       ) {
         throw deny(
           409,
@@ -161,9 +425,12 @@ export class B2bParticipationService {
           'A valid, current acceptance receipt is required.',
         );
       }
-      const existing = await tx.query.b2bParticipations.findFirst({
-        where: eq(b2bParticipations.businessId, input.businessId),
-      });
+      const [existing] = await tx
+        .select()
+        .from(b2bParticipations)
+        .where(eq(b2bParticipations.businessId, input.businessId))
+        .for('update')
+        .limit(1);
       if (existing)
         throw deny(
           409,
@@ -177,12 +444,25 @@ export class B2bParticipationService {
           status: 'active',
           termsVersionId: terms.id,
           termsDigest: terms.termsDigest,
+          acceptanceReceiptId: receipt.id,
           acceptedByUserId: input.consentingUserId,
-          acceptedAt: receipt.createdAt!,
+          acceptedAt: receipt.acceptedAt,
           enrolledByUserId: input.platformAdminId,
         })
         .returning();
       if (!row) throw deny(409, 'B2B_ENROLLMENT_INSERT_FAILED', 'Enrollment failed.');
+      const [consumed] = await tx
+        .update(b2bTermsAcceptanceReceipts)
+        .set({ consumedAt: sql`now()`, consumedByUserId: input.platformAdminId })
+        .where(
+          and(
+            eq(b2bTermsAcceptanceReceipts.id, receipt.id),
+            isNull(b2bTermsAcceptanceReceipts.consumedAt),
+            isNull(b2bTermsAcceptanceReceipts.consumedByUserId),
+          ),
+        )
+        .returning({ id: b2bTermsAcceptanceReceipts.id });
+      if (!consumed) throw deny(409, 'B2B_ACCEPTANCE_RECEIPT_REPLAYED', 'Acceptance was already used.');
       await tx.insert(auditLog).values({
         businessId: input.businessId,
         actorUserId: input.platformAdminId,

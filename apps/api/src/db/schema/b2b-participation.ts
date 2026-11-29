@@ -51,6 +51,96 @@ export const b2bTermsVersions = pgTable(
     uniqueIndex('b2b_terms_one_active_idx')
       .on(t.state)
       .where(sql`${t.state} = 'active'`),
+    uniqueIndex('b2b_terms_version_digest_uq').on(t.id, t.termsDigest),
+  ],
+);
+
+/** Immutable, reviewable text belonging to one immutable terms version. */
+export const b2bTermsDocuments = pgTable(
+  'b2b_terms_documents',
+  {
+    termsVersionId: uuid('terms_version_id')
+      .primaryKey()
+      .references(() => b2bTermsVersions.id, { onDelete: 'restrict' }),
+    termsText: text('terms_text').notNull(),
+    authoredByUserId: uuid('authored_by_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    authoredAt: timestamp('authored_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'b2b_terms_documents_text_length',
+      sql`char_length(btrim(${t.termsText})) BETWEEN 1 AND 100000`,
+    ),
+  ],
+);
+
+/** Append-only draft, submission, and independent review evidence. Approval never activates terms. */
+export const b2bTermsLifecycleEvents = pgTable(
+  'b2b_terms_lifecycle_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    termsVersionId: uuid('terms_version_id')
+      .notNull()
+      .references(() => b2bTermsVersions.id, { onDelete: 'restrict' }),
+    actorUserId: uuid('actor_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    eventType: text('event_type').notNull(),
+    reason: text('reason'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('b2b_terms_lifecycle_version_event_uq').on(t.termsVersionId, t.eventType),
+    uniqueIndex('b2b_terms_lifecycle_one_decision_uq')
+      .on(t.termsVersionId)
+      .where(sql`${t.eventType} IN ('approved','rejected')`),
+    index('b2b_terms_lifecycle_version_created_idx').on(t.termsVersionId, t.createdAt, t.id),
+    check(
+      'b2b_terms_lifecycle_event_type_check',
+      sql`${t.eventType} IN ('draft_created','submitted','approved','rejected')`,
+    ),
+    check(
+      'b2b_terms_lifecycle_reason_check',
+      sql`(${t.eventType} IN ('draft_created','submitted') AND ${t.reason} IS NULL) OR (${t.eventType} IN ('approved','rejected') AND char_length(btrim(${t.reason})) BETWEEN 1 AND 1000)`,
+    ),
+  ],
+);
+
+/** Actor, business, exact version and digest bound; consumed once by enrollment and expires after 24 hours. */
+export const b2bTermsAcceptanceReceipts = pgTable(
+  'b2b_terms_acceptance_receipts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    businessId: uuid('business_id')
+      .notNull()
+      .references(() => businesses.id, { onDelete: 'restrict' }),
+    actorUserId: uuid('actor_user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'restrict' }),
+    termsVersionId: uuid('terms_version_id').notNull(),
+    termsDigest: text('terms_digest').notNull(),
+    acceptedAt: timestamp('accepted_at', { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    consumedAt: timestamp('consumed_at', { withTimezone: true }),
+    consumedByUserId: uuid('consumed_by_user_id').references(() => users.id, {
+      onDelete: 'restrict',
+    }),
+  },
+  (t) => [
+    foreignKey({
+      name: 'b2b_terms_acceptance_version_digest_fk',
+      columns: [t.termsVersionId, t.termsDigest],
+      foreignColumns: [b2bTermsVersions.id, b2bTermsVersions.termsDigest],
+    }).onDelete('restrict'),
+    index('b2b_terms_acceptance_business_idx').on(t.businessId, t.acceptedAt),
+    check('b2b_terms_acceptance_digest_check', sql`${t.termsDigest} ~ '^[a-f0-9]{64}$'`),
+    check('b2b_terms_acceptance_expiry_check', sql`${t.expiresAt} > ${t.acceptedAt}`),
+    check(
+      'b2b_terms_acceptance_consumed_check',
+      sql`(${t.consumedAt} IS NULL) = (${t.consumedByUserId} IS NULL)`,
+    ),
   ],
 );
 
@@ -66,6 +156,10 @@ export const b2bParticipations = pgTable(
       .notNull()
       .references(() => b2bTermsVersions.id, { onDelete: 'restrict' }),
     termsDigest: text('terms_digest').notNull(),
+    acceptanceReceiptId: uuid('acceptance_receipt_id').references(
+      () => b2bTermsAcceptanceReceipts.id,
+      { onDelete: 'restrict' },
+    ),
     acceptedByUserId: uuid('accepted_by_user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'restrict' }),
@@ -129,7 +223,7 @@ export const b2bParticipationEvents = pgTable(
     index('b2b_participation_events_business_idx').on(t.businessId, t.createdAt),
     check(
       'b2b_participation_events_type_valid',
-      sql`${t.eventType} IN ('enrolled','suspended','reinstated','withdrawn')`,
+      sql`${t.eventType} IN ('enrolled','terms_reaccepted','suspended','reinstated','withdrawn')`,
     ),
   ],
 );

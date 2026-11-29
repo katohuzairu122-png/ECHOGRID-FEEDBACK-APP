@@ -66,6 +66,79 @@ function oversightRole(role: string | undefined): 'support' | 'admin' {
   return role;
 }
 
+const b2bTermsDraftSchema = z
+  .object({
+    version: z.string().min(1).max(64),
+    termsText: z.string().min(1).max(100_000),
+  })
+  .strict();
+const b2bTermsReviewSchema = z
+  .object({
+    decision: z.enum(['approved', 'rejected']),
+    reason: z.string().trim().min(1).max(1000),
+  })
+  .strict();
+
+platformB2bRoutes.get('/terms', requireB2bAdmin, async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new B2bParticipationService(db).listTerms(c.get('userId')));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+platformB2bRoutes.post('/terms/drafts', requireB2bAdmin, async (c) => {
+  const body = await parseJsonBody(c.req.raw, b2bTermsDraftSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(
+      c,
+      await new B2bParticipationService(db).createDraft({
+        platformAdminId: c.get('userId'),
+        version: body.version,
+        termsText: body.termsText,
+      }),
+    );
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+platformB2bRoutes.post('/terms/:version/submit', requireB2bAdmin, async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(
+      c,
+      await new B2bParticipationService(db).submitForReview({
+        platformAdminId: c.get('userId'),
+        version: c.req.param('version'),
+      }),
+    );
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+platformB2bRoutes.post('/terms/:version/review', requireB2bAdmin, async (c) => {
+  const body = await parseJsonBody(c.req.raw, b2bTermsReviewSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(
+      c,
+      await new B2bParticipationService(db).reviewTerms({
+        platformAdminId: c.get('userId'),
+        version: c.req.param('version'),
+        decision: body.decision,
+        reason: body.reason,
+      }),
+    );
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
 async function recordOversightRead(
   db: Awaited<ReturnType<typeof createDb>>['db'],
   input: {

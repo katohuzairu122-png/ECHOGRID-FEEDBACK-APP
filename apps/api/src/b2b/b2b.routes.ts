@@ -201,6 +201,47 @@ b2bRoutes.post('/participation/withdraw', requirePermission('b2b:manage'), async
   }
 });
 
+b2bRoutes.get('/participation/terms/current', requirePermission('b2b:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const terms = await new B2bParticipationService(db).getCurrentTerms();
+    c.header('Cache-Control', 'no-store');
+    return ok(c, {
+      version: terms.version,
+      digest: terms.termsDigest,
+      text: terms.termsText,
+      effectiveAt: terms.effectiveAt?.toISOString() ?? null,
+    });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+b2bRoutes.post('/participation/terms/accept', requirePermission('b2b:manage'), async (c) => {
+  const body = await parseJsonBody(
+    c.req.raw,
+    z.object({ version: z.string().min(1).max(64) }).strict(),
+  );
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const receipt = await new B2bParticipationService(db).recordAcceptance({
+      businessId: c.get('businessId'),
+      authenticatedUserId: c.get('userId'),
+      termsVersion: body.version,
+    });
+    c.header('Cache-Control', 'no-store');
+    return ok(c, {
+      acceptanceRef: receipt.acceptanceRef,
+      version: receipt.termsVersion,
+      digest: receipt.termsDigest,
+      acceptedAt: receipt.acceptedAt.toISOString(),
+      expiresAt: receipt.expiresAt.toISOString(),
+    });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
 b2bRoutes.get('/directory', requirePermission('b2b:view'), async (c) => {
   const params = new URL(c.req.url).searchParams;
   const pagination = parseListPagination(params, 100);
