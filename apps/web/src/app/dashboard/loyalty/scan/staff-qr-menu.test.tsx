@@ -65,7 +65,10 @@ describe('StaffQrMenu (cashier Serve customers)', () => {
     render(<StaffQrMenu contexts={[{ branchId: null, branchName: null }]} serveAction={serveAction} />);
     await user.type(screen.getByLabelText(/Find customer/i, { selector: 'input[name="token"]' }), 'signed.customer.qr');
     await user.click(screen.getByRole('button', { name: 'Find customer' }));
+    const card = await screen.findByTestId('customer-card');
+    await user.click(screen.getByRole('button', { name: /^Redeem$/ }));
     const section = await screen.findByTestId('earned-rewards');
+    expect(card).toContainElement(section);
     expect(section).toHaveTextContent('Free coffee');
     await user.click(screen.getByTestId('hand-over'));
     const form = serveAction.mock.calls.at(-1)![1];
@@ -85,6 +88,7 @@ describe('StaffQrMenu (cashier Serve customers)', () => {
     await user.type(screen.getByLabelText(/Find customer/i, { selector: 'input[name="token"]' }), 't');
     await user.click(screen.getByRole('button', { name: 'Find customer' }));
     await screen.findByTestId('customer-card');
+    await user.click(screen.getByRole('button', { name: /^Redeem$/ }));
     expect(screen.queryByTestId('earned-rewards')).toBeNull();
   });
 

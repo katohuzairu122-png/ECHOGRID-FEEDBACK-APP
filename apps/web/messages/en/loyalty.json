@@ -221,6 +221,10 @@
       },
       "cashierAppLink": "Cashier app: open or install it, sign-in sessions and cashier accounts",
       "card": {
+        "add": "Add",
+        "redeem": "Redeem",
+        "actionCompleted": "Action completed. The card has been refreshed. Resolve the QR again before another purchase.",
+        "refreshRequired": "Action completed, but the card could not be refreshed. Scan again to see the current balance.",
         "title": "Member card",
         "points": "Points balance",
         "visits": "Visits",

@@ -9,6 +9,7 @@ async function ServeScreen() {
   const ctx = await getCashierContext();
   if (!ctx) return null;
   const t = await getTranslations('loyalty.staff.serve');
+  const cashier = await getTranslations('cashier');
   return (
     <section className="space-y-4">
       <p className="text-sm text-neutral-600">{t('scanHint')}</p>
@@ -19,6 +20,7 @@ async function ServeScreen() {
         contexts={[{ branchId: ctx.branchId, branchName: ctx.branchName }]}
         serveAction={cashierServeAction}
       />
+      <a href="/cashier/redeem" className="inline-flex min-h-11 items-center text-brand-700 underline">{cashier('header.redeem')}</a>
     </section>
   );
 }

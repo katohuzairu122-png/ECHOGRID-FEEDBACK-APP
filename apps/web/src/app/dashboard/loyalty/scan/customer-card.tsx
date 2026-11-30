@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
 
@@ -7,7 +8,7 @@ import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
  * What the cashier sees right after scanning a member: the card at THIS business (name, points, tier, visits) and which of this
  * business's rewards the balance already covers. Read-only; redeeming still goes through the confirmed actions below it.
  */
-export function CustomerCard({ card }: { card: StaffCustomerCardDto }) {
+export function CustomerCard({ card, children }: { card: StaffCustomerCardDto; children?: ReactNode }) {
   const t = useTranslations('loyalty.staff.serve.card');
   const format = useFormatter();
   return (
@@ -66,6 +67,7 @@ export function CustomerCard({ card }: { card: StaffCustomerCardDto }) {
           </ul>
         )}
       </div>
+      {children}
     </section>
   );
 }

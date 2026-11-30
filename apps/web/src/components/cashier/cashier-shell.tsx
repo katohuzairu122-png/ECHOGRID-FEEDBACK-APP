@@ -83,7 +83,6 @@ export async function CashierShell({ children }: { children: React.ReactNode }) 
         label={t('header.nav')}
         tabs={[
           { href: '/cashier', label: t('header.serve') },
-          { href: '/cashier/redeem', label: t('header.redeem') },
           { href: '/cashier/account', label: t('header.account') },
         ]}
       />

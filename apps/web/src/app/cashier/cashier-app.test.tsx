@@ -280,15 +280,15 @@ describe('CASHIER-AUTH-02C: the header offers a branch switch only to an account
   });
 });
 
-describe('CASHIER-FINAL-RECONCILIATION: the cashier navigation is Serve, Redeem and Account only', () => {
+describe('CASHIER-FINAL-RECONCILIATION: the cashier navigation is Serve and Account only', () => {
   const ctx = (over: Record<string, unknown>) => m.ctx.mockResolvedValue({ businessId: 'b', businessName: 'Cafe', branchId: 'b1', branchName: 'Main', deviceLabel: null, canSwitchBranch: false, ...over });
 
   it.each([{}, { branchId: null, branchName: null }])('offers no Invite tab and no other management destination (%o)', async (over) => {
     ctx(over);
     render(await CashierAppLayout({ children: null }));
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(expect.arrayContaining(['/cashier', '/cashier/redeem', '/cashier/account']));
-    expect(hrefs.filter((h) => h?.startsWith('/cashier'))).toEqual(['/cashier', '/cashier/redeem', '/cashier/account']);
+    expect(hrefs).toEqual(expect.arrayContaining(['/cashier', '/cashier/account']));
+    expect(hrefs.filter((h) => h?.startsWith('/cashier'))).toEqual(['/cashier', '/cashier/account']);
     expect(screen.queryByRole('link', { name: 'header.invite' })).not.toBeInTheDocument();
   });
 });

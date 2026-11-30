@@ -37,6 +37,8 @@ export interface StaffQrState {
   token?: string;
   purchaseRequestKey?: string;
   purchaseCompleted?: boolean;
+  /** Mutation committed but the fresh card could not be loaded. Never present stale balances as current. */
+  refreshRequired?: boolean;
   error?: string;
   /** Machine-readable outcome so the UI can show a precise, localized message; never carries token data. */
   errorKind?: StaffQrErrorKind;
@@ -206,6 +208,15 @@ export async function staffQrTransactionAction(
       branchId: scope.branchId,
       purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''),
     };
+    const committed = async (purchaseCompleted = Boolean(verifiedState.purchaseCompleted)): Promise<StaffQrState> => {
+      try {
+        const fresh = await resolve(token, branchId, businessId);
+        return { ...verifiedState, result: fresh.result, success: true, purchaseCompleted };
+      } catch {
+        // The write has already committed. Do not report it as a failed purchase or redemption.
+        return { token, businessId: scope.businessId, branchId: scope.branchId, purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''), success: true, purchaseCompleted, refreshRequired: true };
+      }
+    };
     const operation = String(form.get('operation') ?? '');
     if (!result.loyaltyAccountId) throw new ApiError('No eligible loyalty membership.', 403);
     if (operation === 'purchase') {
@@ -224,7 +235,7 @@ export async function staffQrTransactionAction(
           channel: 'other',
         }),
       });
-      return { ...verifiedState, success: true, purchaseCompleted: true };
+      return await committed(true);
     }
     if (operation === 'redeem-entitlement') {
       // A reward the programme granted: the API re-checks business, account, branch, expiry and single use.
@@ -235,7 +246,7 @@ export async function staffQrTransactionAction(
         ...scope,
         method: 'POST',
       });
-      return { ...verifiedState, success: true };
+      return await committed();
     }
     if (!result.actions.includes('REDEEM_REWARD') || !['lookup', 'confirm'].includes(operation)) {
       throw new ApiError('Reward redemption is not permitted.', 403);
@@ -260,7 +271,7 @@ export async function staffQrTransactionAction(
       throw new ApiError('Review this reward code before confirming the handoff.', 409);
     }
     await apiFetch(`/loyalty/redemptions/${code}/confirm`, { ...scope, method: 'POST' });
-    return { ...verifiedState, success: true };
+    return await committed();
   } catch (err) {
     return { ...verifiedState, ...failure(err) };
   }
