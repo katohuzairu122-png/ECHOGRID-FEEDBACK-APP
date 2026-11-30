@@ -19,13 +19,7 @@ interface LoyaltyCheckinPageProps {
   searchParams: Promise<{ feedback?: string; autocheckin?: string }>;
 }
 
-/**
- * The loyalty counterpart to app/feedback/[token]/page.tsx -- same QR
- * token, same anonymous server-side resolve-or-404 pattern, different
- * destination action (check in for points instead of leaving feedback).
- * This route is always dynamic because its signed-in state comes from the
- * customer cookie written immediately before the OTP redirect.
- */
+/** Validates the business QR and resolves enrollment eligibility without awarding visits or points. */
 export default async function LoyaltyCheckinPage({ params, searchParams }: LoyaltyCheckinPageProps) {
   const { token } = await params;
   void searchParams;

@@ -1,7 +1,7 @@
 /**
  * In-app business QR scanning (customer account). A printed business QR is a link ending in `/feedback/<token>` (or
  * `/loyalty/<token>`), where `<token>` is a signed three-part token. The scanner reports whatever text the code holds; this
- * module turns it into the SAME-SITE path the printed code would have opened, or null when the text is not a business QR.
+ * module turns it into the SAME-SITE loyalty enrollment path, or null when the text is not a business QR.
  *
  * Only the token is taken from the scanned text: the destination is always rebuilt as a relative path on this site, so a
  * scanned code can never send the customer to another site. The token is verified by the API when the page opens; this
@@ -29,5 +29,5 @@ export function businessQrTarget(scanned: string): string | null {
       return null;
     }
   }
-  return TOKEN.test(candidate) ? `/feedback/${encodeURIComponent(candidate)}` : null;
+  return TOKEN.test(candidate) ? `/loyalty/${encodeURIComponent(candidate)}` : null;
 }

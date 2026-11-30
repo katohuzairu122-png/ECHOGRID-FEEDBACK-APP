@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { joinLoyaltyAction } from '@/lib/actions/loyalty-customer';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
 import { Button, buttonVariants, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { PoweredByFooter } from '@/components/brand';
@@ -49,7 +50,8 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
                   try {
                     await joinLoyaltyAction(token, consent);
                     navigateWithCommittedCookies('/loyalty/dashboard/qr');
-                  } catch {
+                  } catch (err) {
+                    rethrowControlFlow(err);
                     setError(true);
                   }
                 });
@@ -58,7 +60,7 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
               {error && <Link href={`/loyalty/dashboard/phone?next=${encodeURIComponent(here)}`}>{t('verifyPhoneLink')}</Link>}
             </>
           ) : <p role="alert">{join('error')}</p>}
-          {signedIn && <Link href="/loyalty/dashboard">Community</Link>}
+          {signedIn && <Link href="/loyalty/dashboard/community">Community</Link>}
         </CardContent>
       </Card>
       <PoweredByFooter />

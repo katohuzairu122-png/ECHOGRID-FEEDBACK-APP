@@ -45,6 +45,8 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   const customerPage = await customerContext.newPage();
   await customerPage.goto(feedbackUrl!);
 
+  await expect(customerPage.getByRole('heading', { name: 'How was your visit?' })).toHaveCount(0);
+  await customerPage.getByRole('link', { name: 'Leave feedback' }).click();
   await expect(customerPage.getByRole('heading', { name: 'How was your visit?' })).toBeVisible();
   // force: true -- StarRating (components/ui/star-rating.tsx) renders each
   // radio input visually-hidden (sr-only) inside a styled <label>; real
@@ -58,6 +60,7 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   await customerPage.getByRole('button', { name: 'Submit feedback' }).click();
 
   await expect(customerPage.getByText('Thank you!')).toBeVisible();
+  await expect(customerPage).toHaveURL(/\/feedback\//);
   await customerContext.close();
 
   // Back in the dashboard: the anonymous submission shows up in the inbox.

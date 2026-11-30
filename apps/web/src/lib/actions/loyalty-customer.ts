@@ -42,7 +42,7 @@ export async function joinLoyaltyAction(qrToken: string, consentAccepted: boolea
   const result = await customerApiFetch<JoinCustomerMembershipResultDto>('/customer-memberships/join', {
     method: 'POST',
     body: JSON.stringify({ qrToken, consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION }),
-  });
+  }, `/loyalty/${encodeURIComponent(qrToken)}`);
   revalidatePath('/loyalty/dashboard');
   return result.loyaltyAccount;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import {
   submitFeedbackAction,
@@ -22,7 +22,6 @@ import {
 } from '@/components/ui';
 import { PoweredByFooter } from '@/components/brand';
 import type { PublicFeedbackForm } from '@echo-grid-feedback/shared-types';
-import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
 
 const followUpInitial: FollowUpQuestionState = {};
 const submitInitial: FeedbackFormState = {};
@@ -71,21 +70,7 @@ export function FeedbackForm({ token, branchName, businessName, submissionKey, f
   // i18n & Multi-Currency Block 5.
   const t = useTranslations('feedback.submit');
 
-  // Feedback and loyalty share the same branch QR token. Continue directly
-  // into the customer check-in flow so an anonymous feedback submission
-  // does not become a dead end: signed-out customers are offered phone OTP,
-  // signed-in customers can collect the visit points, then open rewards.
-  useEffect(() => {
-    if (submitState.success) navigateWithCommittedCookies(`/loyalty/${token}?feedback=received`);
-  }, [submitState.success, token]);
-
-  // The thank-you confirmation belongs on the loyalty destination above
-  // sign-in/check-in. Avoid flashing the former feedback-page card while
-  // the browser starts that full-document navigation.
-  if (submitState.success) {
-    return <main aria-busy="true" className="min-h-screen bg-neutral-50" />;
-  }
-
+  // Feedback is an independent voluntary action; success never initiates loyalty enrollment.
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-neutral-50 p-4 sm:p-8">
       <Card className="w-full max-w-md">

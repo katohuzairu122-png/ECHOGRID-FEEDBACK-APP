@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { resolveOptionalQrActions } from '@/lib/optional-qr-actions';
-import { JoinQrMembership } from './join-qr-membership';
 
 export async function CustomerQrActions({ token }: { token: string }) {
   const next = `/loyalty/${encodeURIComponent(token)}`;
@@ -8,14 +7,14 @@ export async function CustomerQrActions({ token }: { token: string }) {
   if (!result) {
     return (
       <nav aria-label="Branch activities" className="mt-5 flex flex-wrap gap-3">
-        <a href="#feedback-form" className="rounded-lg ws-solid px-5 py-3">
+        <a href={`/feedback/${encodeURIComponent(token)}?feedback=1#feedback-form`} className="rounded-lg ws-solid px-5 py-3">
           Leave feedback
         </a>
         <Link
-          href={`/loyalty/login?next=${encodeURIComponent(next)}`}
+          href={next}
           className="rounded-lg border px-5 py-3"
         >
-          Sign in to your account
+          Enter your loyalty account
         </Link>
       </nav>
     );
@@ -27,11 +26,13 @@ export async function CustomerQrActions({ token }: { token: string }) {
       className="mt-5 flex flex-wrap items-start gap-3"
     >
       {actions.has('LEAVE_FEEDBACK') && (
-        <a href="#feedback-form" className="rounded-lg ws-solid px-5 py-3">
+        <a href={`/feedback/${encodeURIComponent(token)}?feedback=1#feedback-form`} className="rounded-lg ws-solid px-5 py-3">
           Leave feedback
         </a>
       )}
-      {actions.has('JOIN_LOYALTY') && <JoinQrMembership token={token} />}
+      {actions.has('JOIN_LOYALTY') && (
+        <Link href={next} className="rounded-lg ws-solid px-5 py-3">Join loyalty</Link>
+      )}
       {actions.has('TAKE_SURVEY') &&
         result.surveyCampaigns.map((campaign) => (
           <Link
@@ -58,7 +59,7 @@ export async function CustomerQrActions({ token }: { token: string }) {
           View rewards
         </Link>
       )}
-      {actions.has('CHECK_IN') && (
+      {actions.has('OPEN_LOYALTY_CARD') && (
         <Link
           href={`/loyalty/${encodeURIComponent(token)}`}
           className="rounded-lg border px-5 py-3"
