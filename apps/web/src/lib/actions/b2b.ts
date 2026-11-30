@@ -86,6 +86,62 @@ export async function setB2bResearchInvitationPreferenceAction(
   redirect('/dashboard/network?updated=1');
 }
 
+export async function submitB2bResearchResponseAction(
+  requestId: string,
+  formData: FormData,
+): Promise<void> {
+  const business = await getActiveBusiness();
+  if (!business) redirect('/dashboard');
+  if (formData.get('consent') !== 'b2b-research-response-v1') {
+    redirect('/dashboard/network?error=research-response-consent-required');
+  }
+  const answers: Record<string, string | number | boolean> = {};
+  for (const [name, raw] of formData.entries()) {
+    if (typeof raw !== 'string') continue;
+    const separator = name.indexOf(':');
+    if (separator < 1) continue;
+    const kind = name.slice(0, separator);
+    const key = name.slice(separator + 1);
+    if (!key || !raw) continue;
+    if (Object.hasOwn(answers, key)) redirect('/dashboard/network?error=research-response-invalid');
+    if (kind === 'rating') {
+      const rating = Number(raw);
+      if (!Number.isInteger(rating)) redirect('/dashboard/network?error=research-response-invalid');
+      answers[key] = rating;
+    } else if (kind === 'boolean') {
+      if (raw !== 'true' && raw !== 'false')
+        redirect('/dashboard/network?error=research-response-invalid');
+      answers[key] = raw === 'true';
+    } else if (kind === 'choice') {
+      answers[key] = raw;
+    }
+  }
+  try {
+    await post(`/b2b/research/requests/${requestId}/responses`, business.id, {
+      consentVersion: 'b2b-research-response-v1',
+      answers,
+    });
+  } catch (error) {
+    const code = error instanceof ApiError ? (error.code ?? 'failed') : 'failed';
+    redirect(`/dashboard/network?error=${encodeURIComponent(code)}`);
+  }
+  revalidatePath('/dashboard/network');
+  redirect('/dashboard/network?updated=1');
+}
+
+export async function withdrawB2bResearchResponseAction(requestId: string): Promise<void> {
+  const business = await getActiveBusiness();
+  if (!business) redirect('/dashboard');
+  try {
+    await post(`/b2b/research/requests/${requestId}/responses/withdraw`, business.id);
+  } catch (error) {
+    const code = error instanceof ApiError ? (error.code ?? 'failed') : 'failed';
+    redirect(`/dashboard/network?error=${encodeURIComponent(code)}`);
+  }
+  revalidatePath('/dashboard/network');
+  redirect('/dashboard/network?updated=1');
+}
+
 export async function setB2bPartnerMarketingPreferenceAction(
   partnershipId: string,
   action: 'opt-in' | 'withdraw',
@@ -280,4 +336,3 @@ export async function moderateB2bPartnershipAction(
   revalidatePath('/platform/business-network');
   redirect(`/platform/business-network/partnerships/${partnershipId}?updated=1`);
 }
-

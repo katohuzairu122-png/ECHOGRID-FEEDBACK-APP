@@ -47,6 +47,39 @@ describe('shared migration journal module', () => {
     const snaps = new Set(readdirSync(resolve(api, 'drizzle/meta')));
     for (const e of journal.entries.filter((x) => x.idx >= 33)) expect(snaps.has(`${String(e.idx).padStart(4, '0')}_snapshot.json`), e.tag).toBe(true);
   });
+  it('the latest Drizzle snapshot is valid JSON and links to its immediately preceding snapshot', () => {
+    const latest = journal.entries.at(-1)!;
+    const previous = journal.entries.at(-2)!;
+    const meta = resolve(api, 'drizzle/meta');
+    const latestSnapshot = JSON.parse(
+      read(resolve(meta, `${String(latest.idx).padStart(4, '0')}_snapshot.json`)),
+    ) as { id: string; prevId: string; tables: Record<string, unknown> };
+    const previousSnapshot = JSON.parse(
+      read(resolve(meta, `${String(previous.idx).padStart(4, '0')}_snapshot.json`)),
+    ) as { id: string };
+    expect(latestSnapshot.tables).toBeDefined();
+    expect(latestSnapshot.prevId).toBe(previousSnapshot.id);
+  });
+  it('keeps B2B research report releases unique per immutable survey version', () => {
+    const latest = journal.entries.at(-1)!;
+    expect(latest.tag).toBe('0120_b2b_research_single_report_per_survey_version');
+    const snapshot = JSON.parse(
+      read(resolve(api, 'drizzle/meta/0120_snapshot.json')),
+    ) as {
+      tables: Record<string, { indexes: Record<string, { isUnique: boolean; where?: string }> }>;
+    };
+    expect(
+      snapshot.tables['public.b2b_research_requests']?.indexes[
+        'b2b_research_requests_version_report_uq'
+      ],
+    ).toMatchObject({
+      isUnique: true,
+      where: '"b2b_research_requests"."report_json" IS NOT NULL',
+    });
+    expect(
+      read(resolve(api, 'drizzle/0120_b2b_research_single_report_per_survey_version.sql')),
+    ).toContain('CREATE UNIQUE INDEX "b2b_research_requests_version_report_uq"');
+  });
 });
 
 describe('no hard-coded migration pins (the guard itself)', () => {
