@@ -82,7 +82,8 @@
     "declined": "Rechazada",
     "pending": "Esperando respuesta",
     "empty": "Aún no hay mensajes ni propuestas.",
-    "error": "No se pudo completar la acción. Actualiza e inténtalo de nuevo."
+    "error": "No se pudo completar la acción. Actualiza e inténtalo de nuevo.",
+    "loadOlderMessages": "Cargar mensajes anteriores"
   },
   "moderation": {
     "title": "Informes de la Red empresarial",
