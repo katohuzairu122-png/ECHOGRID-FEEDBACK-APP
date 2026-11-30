@@ -19,7 +19,7 @@ interface Copy {
 }
 
 /**
- * The install control for the "This device" screen. It states what is true on THIS device: already installed, an
+ * The shared install control for sign-in and the "This device" screen. It states what is true on THIS device: already installed, an
  * install button when the browser has offered one, the iPhone steps on iOS, and otherwise plain manual steps. It never
  * claims the browser cannot install apps, because a missing prompt does not mean that.
  */
@@ -28,6 +28,7 @@ export function CashierInstall({ copy }: { copy: Copy }) {
   const wasInstalled = useSyncExternalStore(installStore.subscribe, installStore.isInstalled, () => false);
   const [standalone, setStandalone] = useState(false);
   const [ios, setIos] = useState(false);
+  const [prompting, setPrompting] = useState(false);
   useEffect(() => {
     setStandalone(isStandalone());
     setIos(/iPad|iPhone|iPod/.test(navigator.userAgent));
@@ -40,10 +41,19 @@ export function CashierInstall({ copy }: { copy: Copy }) {
         <Button
           type="button"
           className="min-h-12 w-full"
+          disabled={prompting}
           onClick={async () => {
-            await prompt.prompt();
-            await prompt.userChoice;
-            installStore.set(null);
+            if (prompting) return;
+            setPrompting(true);
+            try {
+              await prompt.prompt();
+              await prompt.userChoice;
+            } catch {
+              // A consumed or unavailable browser prompt falls back to the manual instructions.
+            } finally {
+              if (installStore.get() === prompt) installStore.set(null);
+              setPrompting(false);
+            }
           }}
         >
           {copy.button}

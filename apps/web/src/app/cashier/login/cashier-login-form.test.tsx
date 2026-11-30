@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { renderWithIntl } from '@/test-utils';
 
 const m = vi.hoisted(() => ({ email: vi.fn(), managed: vi.fn(), select: vi.fn() }));
@@ -8,6 +8,7 @@ vi.mock('@/lib/cashier/actions', () => ({
 }));
 
 import { CashierLoginForm } from './cashier-login-form';
+import { installStore, type InstallPromptEvent } from '@/components/cashier/install-store';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -68,5 +69,30 @@ describe('cashier sign-in form with business-managed accounts', () => {
     expect(options).toEqual(expect.arrayContaining(['Main', 'Airport']));
     expect(options).not.toContain('Harbour');
     expect(options).not.toContain('All branches');
+  });
+});
+
+describe('public cashier install', () => {
+  it('shows installation instructions before authentication only when enabled', () => {
+    const { unmount } = renderWithIntl(<CashierLoginForm showInstall />);
+    expect(screen.getByRole('heading', { name: 'Install the cashier app' })).toBeInTheDocument();
+    expect(screen.getByText(/browser has not offered one yet/i)).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+    expect(m.email).not.toHaveBeenCalled();
+    unmount();
+    renderWithIntl(<CashierLoginForm />);
+    expect(screen.queryByRole('heading', { name: 'Install the cashier app' })).toBeNull();
+  });
+  it('invokes the browser installation prompt without submitting credentials', async () => {
+    const event = Object.assign(new Event('beforeinstallprompt'), { prompt: vi.fn(async () => undefined), userChoice: Promise.resolve({ outcome: 'dismissed' as const, platform: 'web' }) }) as InstallPromptEvent;
+    try {
+      act(() => installStore.set(event));
+      renderWithIntl(<CashierLoginForm showInstall />);
+      fireEvent.click(screen.getByRole('button', { name: /^Install$/ }));
+      await waitFor(() => expect(installStore.get()).toBeNull());
+      expect(event.prompt).toHaveBeenCalledOnce();
+      expect(m.email).not.toHaveBeenCalled();
+      expect(m.managed).not.toHaveBeenCalled();
+    } finally { act(() => installStore.set(null)); }
   });
 });
