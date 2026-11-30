@@ -82,7 +82,8 @@
     "declined": "Declined",
     "pending": "Awaiting a response",
     "empty": "No messages or proposals yet.",
-    "error": "That action could not be completed. Refresh and try again."
+    "error": "That action could not be completed. Refresh and try again.",
+    "loadOlderMessages": "Load older messages"
   },
   "moderation": {
     "title": "Business Network reports",
