@@ -36,6 +36,7 @@ import { CustomerMembershipService } from '../customer-relationships/customer-me
 import { toCustomerLoyaltyAccountDto } from '../customer-relationships/membership-dto';
 import { signCustomerQrToken, CUSTOMER_QR_TOKEN_TTL_SECONDS } from '../qr/customer-qr-token';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
+import { customerRecentActivity } from './customer-recent-activity.service';
 import { customerProgrammeCard } from './programs/programme-card.service';
 import { CustomerRepository } from '../repositories/customer.repository';
 import { CustomerCredentialRepository } from '../repositories/customer-credential.repository';
@@ -137,6 +138,11 @@ loyaltyCustomerRoutes.post('/actions/resolve-business', async (c) => {
     });
     return ok(c, result);
   });
+});
+
+loyaltyCustomerRoutes.get('/recent-activity', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await customerRecentActivity(db, c.get('customerId'))));
 });
 
 loyaltyCustomerRoutes.get('/accounts', async (c) => {

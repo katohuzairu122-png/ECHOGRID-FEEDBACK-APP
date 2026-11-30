@@ -1,4 +1,5 @@
 import { customerApiFetch } from '@/lib/customer-api-client';
+import { RecentActivityPanel } from './recent-activity';
 import { CustomerQrDisplay } from './customer-qr-display';
 export const dynamic = 'force-dynamic';
 export default async function CustomerQrPage() {
@@ -15,6 +16,7 @@ export default async function CustomerQrPage() {
         actions.
       </p>
       <CustomerQrDisplay {...qr} />
+      <RecentActivityPanel />
     </section>
   );
 }

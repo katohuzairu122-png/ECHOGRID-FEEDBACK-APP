@@ -246,6 +246,25 @@
     }
   },
   "customer": {
+    "qrActivity": {
+      "title": "Actividad de fidelidad reciente",
+      "description": "Cuando termine el cajero, actualiza para ver la actividad registrada. Este historial no prueba el escaneo actual.",
+      "refresh": "Actualizar actividad",
+      "loading": "Comprobando…",
+      "unavailable": "Actividad no disponible. Inténtalo de nuevo.",
+      "empty": "Aún no hay actividad registrada.",
+      "purchaseRecorded": "Compra registrada",
+      "refunded": "Compra reembolsada",
+      "reversed": "Revertido",
+      "points": "+{points} puntos registrados",
+      "stamp": "Sello registrado",
+      "progress": "Progreso registrado",
+      "earned": "Recompensa obtenida",
+      "handedOver": "Entrega de recompensa confirmada",
+      "expired": "Caducado",
+      "loyalties": "Mis fidelidades",
+      "community": "Comunidad"
+    },
     "accountDeletion": {
       "title": "Solicitar la eliminación de mis datos",
       "explanation": "Solicita la eliminación de los datos de tu cuenta. El acceso quedará restringido de inmediato y podrás restaurarla durante 30 días. La eliminación no es automática después de ese plazo: un responsable de privacidad revisará la solicitud y las obligaciones de conservación.",

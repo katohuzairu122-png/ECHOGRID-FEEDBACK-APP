@@ -7,6 +7,7 @@ import { LoyaltyAccountService } from '../../src/loyalty/loyalty-account.service
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
 import { consumeEntitlement } from '../../src/loyalty/programs/stamp.service';
 import { listAvailableEntitlements, redeemAccountEntitlement } from '../../src/loyalty/programs/entitlement.service';
+import { customerRecentActivity } from '../../src/loyalty/customer-recent-activity.service';
 import { customerProgrammeCard } from '../../src/loyalty/programs/programme-card.service';
 import { appDbOf } from '../helpers/runtime-db';
 
@@ -100,6 +101,26 @@ describe.skipIf(!process.env.DATABASE_URL)('LP-01 stamp card (integration)', () 
       { points: 0, program_id: programId, notes: 'Did not qualify (BELOW_MINIMUM).' },
       { points: 0, program_id: programId, notes: null },
     ]);
+  });
+
+  it('customer activity is isolated and distinguishes recorded purchases from earned stamps and handovers', async () => {
+    const db = buildDb(admin);
+    const account = await member();
+    const stranger = await member();
+    const owner = (await admin.query('select customer_id from loyalty_accounts where id=$1', [account])).rows[0].customer_id as string;
+    const other = (await admin.query('select customer_id from loyalty_accounts where id=$1', [stranger])).rows[0].customer_id as string;
+    await expect(customerRecentActivity(db, owner)).resolves.toEqual({ purchases: [], rewards: [], handovers: [] });
+    await buy(loyalty, account, 1.5, `activity-${run}-small`);
+    for (const i of [1, 2, 3]) await buy(loyalty, account, 5, `activity-${run}-${i}`);
+    const result = await customerRecentActivity(db, owner);
+    expect(result.purchases).toHaveLength(4);
+    expect(result.purchases.filter(p => p.stampRecorded)).toHaveLength(3);
+    expect(result.purchases.every(p => p.points === 0)).toBe(true);
+    expect(result.rewards).toEqual([expect.objectContaining({ businessId, status: 'available', rewardName: 'Free coffee' })]);
+    const [reward] = await listAvailableEntitlements(db, { businessId, accountId: account });
+    await redeemAccountEntitlement(db, { businessId, accountId: account, entitlementId: reward!.id, redeemedBy: ownerId });
+    expect((await customerRecentActivity(db, owner)).rewards[0]).toMatchObject({ status: 'redeemed' });
+    await expect(customerRecentActivity(db, other)).resolves.toEqual({ purchases: [], rewards: [], handovers: [] });
   });
 
   it('completing a card creates exactly one single-use entitlement and restarts the card', async () => {

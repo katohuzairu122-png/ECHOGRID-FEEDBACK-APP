@@ -246,6 +246,25 @@
     }
   },
   "customer": {
+    "qrActivity": {
+      "title": "Recent loyalty activity",
+      "description": "After the cashier finishes, refresh to see recorded activity. This history is not proof of the current QR scan.",
+      "refresh": "Refresh activity",
+      "loading": "Checking…",
+      "unavailable": "Activity unavailable. Try again.",
+      "empty": "No recorded activity yet.",
+      "purchaseRecorded": "Purchase recorded",
+      "refunded": "Purchase refunded",
+      "reversed": "Reversed",
+      "points": "+{points} points recorded",
+      "stamp": "Stamp recorded",
+      "progress": "Programme progress recorded",
+      "earned": "Reward earned",
+      "handedOver": "Reward handover confirmed",
+      "expired": "Expired",
+      "loyalties": "My loyalties",
+      "community": "Community"
+    },
     "accountDeletion": {
       "title": "Delete my account data",
       "explanation": "Request account data deletion. Your account will be restricted immediately and you can restore it for 30 days. Deletion is not automatic after 30 days: a privacy operator reviews eligible requests and legal holds.",
