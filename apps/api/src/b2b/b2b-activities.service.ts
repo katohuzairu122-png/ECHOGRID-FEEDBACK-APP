@@ -493,7 +493,7 @@ export class B2bActivitiesService {
     return report;
   }
 
-  async listNotifications(businessId: string, userId: string, limit: number) {
+  async listNotifications(businessId: string, userId: string, limit: number, offset = 0) {
     requireAuthoritativeB2bVerification();
     return this.db
       .select({ notification: b2bNotifications, readAt: b2bNotificationReads.readAt })
@@ -507,7 +507,8 @@ export class B2bActivitiesService {
       )
       .where(eq(b2bNotifications.recipientBusinessId, businessId))
       .orderBy(desc(b2bNotifications.createdAt), desc(b2bNotifications.id))
-      .limit(limit);
+      .limit(limit)
+      .offset(offset);
   }
 
   async markNotificationRead(input: {
