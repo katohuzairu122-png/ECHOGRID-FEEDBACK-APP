@@ -15,6 +15,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { isUniqueViolation } from '../lib/pg-errors';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 import {
   resolveB2bResearchDisclosurePolicy,
   type B2bResearchPolicyEnv,
@@ -29,7 +30,10 @@ export const B2B_RESEARCH_INVITATION_CONSENT_VERSION = 'b2b-research-invitations
 export const B2B_RESEARCH_RESPONSE_CONSENT_VERSION = 'b2b-research-response-v1';
 
 export class B2bResearchService {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly requireBusinessVerification = requireAuthoritativeB2bVerification,
+  ) {}
 
   async getPreference(businessId: string) {
     const row = await this.db.query.b2bResearchParticipations.findFirst({
@@ -57,6 +61,7 @@ export class B2bResearchService {
         'B2B_RESEARCH_CONSENT_REQUIRED',
       );
     }
+    if (input.optedIn) this.requireBusinessVerification();
 
     return this.db.transaction(async (tx) => {
       // Serialize changes for a business even when its preference row does not yet exist.
@@ -174,6 +179,7 @@ export class B2bResearchService {
   }
 
   async listAvailableRequests(input: { businessId: string }) {
+    this.requireBusinessVerification();
     const eligible = await this.db
       .select({ id: b2bResearchParticipations.businessId })
       .from(b2bResearchParticipations)
@@ -264,6 +270,7 @@ export class B2bResearchService {
         'B2B_RESEARCH_RESPONSE_CONSENT_REQUIRED',
       );
     }
+    this.requireBusinessVerification();
     return this.db.transaction(async (tx) => {
       const [request] = await tx
         .select()
@@ -446,6 +453,7 @@ export class B2bResearchService {
   }
 
   async releaseReport(input: {
+    this.requireBusinessVerification();
     requestId: string;
     actorUserId: string;
     env: B2bResearchPolicyEnv;
