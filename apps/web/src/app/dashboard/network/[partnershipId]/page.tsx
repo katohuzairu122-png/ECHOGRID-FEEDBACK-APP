@@ -28,7 +28,7 @@ export default async function PartnershipWorkspacePage({
   searchParams,
 }: {
   params: Promise<{ partnershipId: string }>;
-  searchParams?: Promise<{ error?: string }>;
+  searchParams?: Promise<{ error?: string; before?: string; beforeId?: string }>;
 }) {
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
@@ -41,19 +41,22 @@ export default async function PartnershipWorkspacePage({
   const t = await getTranslations('b2b.conversation');
   const filter = await searchParams;
   let messages: Message[] = [];
+  let nextMessageCursor: { before: string; beforeId: string } | null = null;
   let proposals: Proposal[] = [];
   let marketingPreference: PartnerMarketingPreference | null = null;
   let unavailable = false;
   try {
     const [messageResult, proposalResult] = await Promise.all([
-      apiFetch<{ data: Message[] }>(`/b2b/partnerships/${partnershipId}/messages?limit=100`, {
-        businessId: business.id,
-      }),
+      apiFetch<{ data: Message[]; page: { nextCursor: { before: string; beforeId: string } | null } }>(
+        `/b2b/partnerships/${partnershipId}/messages?${new URLSearchParams({ limit: '100', ...(filter?.before ? { before: filter.before } : {}), ...(filter?.beforeId ? { beforeId: filter.beforeId } : {}) }).toString()}`,
+        { businessId: business.id },
+      ),
       apiFetch<{ data: Proposal[] }>(`/b2b/partnerships/${partnershipId}/proposals`, {
         businessId: business.id,
       }),
     ]);
     messages = messageResult.data;
+    nextMessageCursor = messageResult.page.nextCursor;
     proposals = proposalResult.data;
   } catch {
     unavailable = true;
@@ -133,6 +136,14 @@ export default async function PartnershipWorkspacePage({
           <section className="rounded-xl border p-5">
             <h2 className="text-xl font-semibold">{t('messages')}</h2>
             {!messages.length && <p className="mt-3">{t('empty')}</p>}
+            {nextMessageCursor && (
+              <Link
+                href={`/dashboard/network/${partnershipId}?${new URLSearchParams(nextMessageCursor).toString()}`}
+                className="mt-3 inline-block text-sm underline"
+              >
+                {t('loadOlderMessages')}
+              </Link>
+            )}
             <ol className="mt-3 flex flex-col gap-3">
               {messages.map((message) => (
                 <li key={message.id} className="rounded bg-neutral-50 p-3">
