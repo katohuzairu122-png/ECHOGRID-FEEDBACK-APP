@@ -10,6 +10,7 @@ import {
   b2bNotifications,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
+import { rejectB2bPersonalContact } from './b2b-content-policy';
 
 export const B2B_REQUESTS_PER_LOCAL_DAY = 10;
 export const B2B_REQUEST_EXPIRY_DAYS = 14;
@@ -84,19 +85,6 @@ function localDayStart(now: Date, timezone: string): Date {
     candidate = localMidnightAsUtc - (candidateAsLocalUtc - candidate);
   }
   return new Date(candidate);
-}
-
-function rejectPersonalContact(text: string): void {
-  if (
-    /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(text) ||
-    /(?:\+?\d[\d().\s-]{7,}\d)/.test(text)
-  ) {
-    throw new AppError(
-      'Do not include customer or personal contact details in Business Network content.',
-      422,
-      'B2B_PERSONAL_CONTACT_RESTRICTED',
-    );
-  }
 }
 
 async function lock(tx: Tx, key: string): Promise<void> {
@@ -236,7 +224,7 @@ export class B2bNetworkService {
         'B2B_REQUEST_REASON_INVALID',
       );
     }
-    rejectPersonalContact(reason);
+    rejectB2bPersonalContact(reason);
     if (!/^[A-Za-z0-9._:-]{8,128}$/.test(input.idempotencyKey)) {
       throw new AppError(
         'A valid Idempotency-Key is required.',
@@ -475,7 +463,7 @@ export class B2bNetworkService {
         422,
         'B2B_RESPONSE_NOTE_INVALID',
       );
-    if (note) rejectPersonalContact(note);
+    if (note) rejectB2bPersonalContact(note);
     const result = await this.db.transaction(async (tx) => {
       await requireActiveParticipant(tx, input.businessId);
       const [located] = await tx
