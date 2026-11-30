@@ -114,11 +114,17 @@ export async function middleware(request: NextRequest) {
   // This is only a cookie-presence preflight, NOT a substitute for the
   // authenticated dashboard layout's server-side session check.
   // Staff cookies must never establish a customer session.
+  // Reject structurally impossible access credentials before rendering. This is
+  // not authentication: well-shaped tokens still require API verification.
+  const access = request.cookies.has('__Host-ff_customer_access')
+    ? request.cookies.get('__Host-ff_customer_access')?.value
+    : request.cookies.get(CUSTOMER_TOKEN_COOKIE)?.value;
+  const hasRefresh = request.cookies.has('__Host-ff_customer_refresh');
+  const plausibleAccess = typeof access === 'string' && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(access);
   if (
     (pathname === '/loyalty/dashboard' || pathname.startsWith('/loyalty/dashboard/')) &&
-    !request.cookies.has(CUSTOMER_TOKEN_COOKIE) &&
-    !request.cookies.has('__Host-ff_customer_access') &&
-    !request.cookies.has('__Host-ff_customer_refresh')
+    !plausibleAccess &&
+    !hasRefresh
   ) {
     const original = pathname + request.nextUrl.search;
     const next = safeInternalPath(original, '/loyalty/dashboard');

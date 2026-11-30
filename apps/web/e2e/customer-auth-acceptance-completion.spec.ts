@@ -69,12 +69,14 @@ test('F/G — signed branch QR preserves login context, requires explicit consen
   expect(anonymous?.status()).toBe(200);
   const before = await effects(page);
   expect(before).toMatchObject({ memberships: 0, consents: 0, onboarding: 0, points: 0, transactions: 0, community: 0 });
-  await page.getByRole('link', { name: 'Sign in for eligible loyalty actions', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'How was your visit?' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Enter your loyalty account', exact: true }).click();
+  await page.getByRole('link', { name: 'Sign in', exact: true }).click();
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp('/feedback/'));
-  expect(new URL(page.url()).pathname === '/feedback/' + qr.a.token).toBe(true);
+  await expect(page).toHaveURL(new RegExp('/loyalty/'));
+  expect(new URL(page.url()).pathname === '/loyalty/' + qr.a.token).toBe(true);
   const headers = await bearer(context);
   const join = page.getByRole('button', { name: 'Join loyalty', exact: true });
   await expect(join).toBeDisabled();
@@ -87,7 +89,7 @@ test('F/G — signed branch QR preserves login context, requires explicit consen
   }
   expect(await effects(page)).toEqual(before);
   await page.getByRole('checkbox').check(); await join.click();
-  await expect(page.getByRole('link', { name: 'My loyalty account', exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
   const after = await effects(page);
   expect(after).toMatchObject({ memberships: 1, consents: 1, onboarding: 1, points: 0, transactions: 0, community: 0 });
   const duplicate = await page.request.post(api + '/api/v1/customer-memberships/join', { headers, data: { qrToken: qr.legacy, consentAccepted: true, consentVersion: 'v1' } });

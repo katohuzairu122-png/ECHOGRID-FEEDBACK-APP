@@ -171,11 +171,19 @@ describe('middleware — customer QR deep-link continuity', () => {
 
   it('leaves customer-session authorization to the existing dashboard layout', async () => {
     const req = request('/loyalty/dashboard/qr');
-    req.cookies.set('ff_customer_token', 'legacy-token-present');
+    req.cookies.set('ff_customer_token', 'header.payload.signature');
     expect(redirectTarget(await middleware(req))).toBeNull();
     const rotating = request('/loyalty/dashboard/qr');
     rotating.cookies.set('__Host-ff_customer_refresh', 'refresh-present');
     expect(redirectTarget(await middleware(rotating))).toBeNull();
+  });
+
+  it('rejects a malformed customer credential before rendering a protected page', async () => {
+    const req = request('/loyalty/dashboard/community');
+    req.cookies.set('ff_customer_token', 'not-a-real-token');
+    const response = await middleware(req);
+    expect(redirectTarget(response)).toBe('/loyalty/login');
+    expect(new URL(response.headers.get('location')!).searchParams.get('next')).toBe('/loyalty/dashboard/community');
   });
 
   it('bounds oversized customer deep-link return values before login', async () => {
