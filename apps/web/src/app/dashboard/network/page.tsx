@@ -12,6 +12,8 @@ import {
   markB2bNotificationReadAction,
   reportB2bItemAction,
   setB2bResearchInvitationPreferenceAction,
+  submitB2bResearchResponseAction,
+  withdrawB2bResearchResponseAction,
   acceptB2bParticipationTermsAction,
 } from '@/lib/actions/b2b';
 
@@ -21,6 +23,20 @@ type Participation = {
 };
 type CurrentTerms = { id: string; version: string; text: string; digest: string };
 type ResearchPreference = { status: 'opted_in' | 'opted_out' };
+type ResearchQuestion = {
+  key: string;
+  label: string;
+  type: 'rating' | 'single_choice' | 'boolean';
+  required: boolean;
+  options: string[] | null;
+};
+type ResearchRequest = {
+  id: string;
+  title: string;
+  status: 'open' | 'closed';
+  responseStatus: 'not_submitted' | 'submitted' | 'withdrawn';
+  questions: ResearchQuestion[];
+};
 type Page<T> = { data: T[]; page: { hasMore?: boolean } };
 type Profile = {
   businessId: string;
@@ -96,6 +112,7 @@ export default async function BusinessNetworkPage({
     participation,
     currentTerms,
     researchPreference,
+    researchRequests,
     directory,
     incoming,
     outgoing,
@@ -106,6 +123,7 @@ export default async function BusinessNetworkPage({
     maybe<Participation>('/b2b/participation', business.id),
     maybe<CurrentTerms>('/b2b/participation/terms/current', business.id),
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
+    maybe<ResearchRequest[]>('/b2b/research/requests', business.id),
     maybe<Directory>(
       `/b2b/directory?limit=20${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
       business.id,
@@ -149,7 +167,9 @@ export default async function BusinessNetworkPage({
         )}
         {currentTerms && (
           <div className="mt-4 rounded-lg bg-neutral-50 p-4">
-            <h3 className="font-semibold">{t('termsHeading', { version: currentTerms.version })}</h3>
+            <h3 className="font-semibold">
+              {t('termsHeading', { version: currentTerms.version })}
+            </h3>
             <pre className="mt-3 whitespace-pre-wrap font-sans text-sm">{currentTerms.text}</pre>
             {access.permissions.has('b2b:manage') &&
               participation?.termsVersionId !== currentTerms.id && (
@@ -158,7 +178,13 @@ export default async function BusinessNetworkPage({
                   className="mt-4 grid gap-3"
                 >
                   <label className="flex items-start gap-2 text-sm">
-                    <input name="consent" type="checkbox" value={currentTerms.version} required className="mt-1" />
+                    <input
+                      name="consent"
+                      type="checkbox"
+                      value={currentTerms.version}
+                      required
+                      className="mt-1"
+                    />
                     <span>{t('termsConsent')}</span>
                   </label>
                   <button className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
@@ -205,6 +231,104 @@ export default async function BusinessNetworkPage({
           </form>
         )}
       </section>
+      {researchPreference?.status === 'opted_in' && researchRequests && (
+        <section aria-labelledby="research-requests-title" className="rounded-xl border p-5">
+          <h2 id="research-requests-title" className="text-xl font-semibold">
+            {t('researchStudies')}
+          </h2>
+          {researchRequests.length === 0 ? (
+            <p className="mt-2 text-neutral-600">{t('noResearchStudies')}</p>
+          ) : (
+            <ul className="mt-4 grid gap-4">
+              {researchRequests.map((request) => (
+                <li key={request.id} className="rounded-lg border p-4">
+                  <h3 className="font-semibold">{request.title}</h3>
+                  {request.responseStatus === 'submitted' ? (
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <p className="text-sm text-neutral-600">{t('researchResponseSubmitted')}</p>
+                      <form action={withdrawB2bResearchResponseAction.bind(null, request.id)}>
+                        <button className="rounded border px-3 py-2 text-sm">
+                          {t('withdrawResearchResponse')}
+                        </button>
+                      </form>
+                    </div>
+                  ) : request.responseStatus === 'withdrawn' ? (
+                    <p className="mt-3 text-sm text-neutral-600">
+                      {t('researchResponseWithdrawn')}
+                    </p>
+                  ) : request.status !== 'open' ? (
+                    <p className="mt-3 text-sm text-neutral-600">{t('researchStudyClosed')}</p>
+                  ) : (
+                    <form
+                      action={submitB2bResearchResponseAction.bind(null, request.id)}
+                      className="mt-4 grid gap-4"
+                    >
+                      {request.questions.map((question) => (
+                        <label key={question.key} className="grid gap-2 text-sm">
+                          <span>
+                            {question.label}
+                            {question.required ? ' *' : ''}
+                          </span>
+                          {question.type === 'rating' ? (
+                            <select
+                              name={`rating:${question.key}`}
+                              required={question.required}
+                              className="rounded border px-3 py-2"
+                            >
+                              <option value="">{t('selectResearchAnswer')}</option>
+                              {Array.from({ length: 10 }, (_, index) => index + 1).map((value) => (
+                                <option key={value} value={value}>
+                                  {value}
+                                </option>
+                              ))}
+                            </select>
+                          ) : question.type === 'boolean' ? (
+                            <select
+                              name={`boolean:${question.key}`}
+                              required={question.required}
+                              className="rounded border px-3 py-2"
+                            >
+                              <option value="">{t('selectResearchAnswer')}</option>
+                              <option value="true">{t('yes')}</option>
+                              <option value="false">{t('no')}</option>
+                            </select>
+                          ) : (
+                            <select
+                              name={`choice:${question.key}`}
+                              required={question.required}
+                              className="rounded border px-3 py-2"
+                            >
+                              <option value="">{t('selectResearchAnswer')}</option>
+                              {question.options?.map((option) => (
+                                <option key={option} value={option}>
+                                  {option}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+                        </label>
+                      ))}
+                      <label className="flex items-start gap-2 text-sm">
+                        <input
+                          name="consent"
+                          type="checkbox"
+                          value="b2b-research-response-v1"
+                          required
+                          className="mt-1"
+                        />
+                        <span>{t('researchResponseConsent')}</span>
+                      </label>
+                      <button className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
+                        {t('submitResearchResponse')}
+                      </button>
+                    </form>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       <section aria-labelledby="directory-title" className="rounded-xl border p-5">
         <h2 id="directory-title" className="text-xl font-semibold">
           {t('directory')}
@@ -460,4 +584,3 @@ function RequestList({
     </section>
   );
 }
-

@@ -16,7 +16,7 @@ import { B2bNetworkService } from './b2b-network.service';
 import { B2bActivitiesService } from './b2b-activities.service';
 import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
-import { B2bResearchService } from './b2b-research.service';
+import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
@@ -76,6 +76,70 @@ b2bRoutes.post('/research/preference/withdraw', requirePermission('b2b:manage'),
     c.executionCtx.waitUntil(close());
   }
 });
+
+const researchResponseSchema = z
+  .object({
+    consentVersion: z.literal(B2B_RESEARCH_RESPONSE_CONSENT_VERSION),
+    answers: z.record(z.string(), z.unknown()),
+  })
+  .strict();
+
+b2bRoutes.get('/research/requests', requirePermission('b2b:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(
+      c,
+      await new B2bResearchService(db).listAvailableRequests({ businessId: c.get('businessId') }),
+    );
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+b2bRoutes.post('/research/requests/:id/responses', requirePermission('b2b:manage'), async (c) => {
+  const requestId = c.req.param('id');
+  if (!z.string().uuid().safeParse(requestId).success)
+    throw new AppError('Research request not found.', 404, 'B2B_RESEARCH_REQUEST_NOT_FOUND');
+  const body = await parseJsonBody(c.req.raw, researchResponseSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(
+      c,
+      await new B2bResearchService(db).submitResponse({
+        requestId,
+        businessId: c.get('businessId'),
+        actorUserId: c.get('userId'),
+        ...body,
+      }),
+    );
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+b2bRoutes.post(
+  '/research/requests/:id/responses/withdraw',
+  requirePermission('b2b:manage'),
+  async (c) => {
+    const requestId = c.req.param('id');
+    if (!z.string().uuid().safeParse(requestId).success)
+      throw new AppError('Research response not found.', 404, 'B2B_RESEARCH_RESPONSE_NOT_FOUND');
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      return ok(
+        c,
+        await new B2bResearchService(db).withdrawResponse({
+          requestId,
+          businessId: c.get('businessId'),
+          actorUserId: c.get('userId'),
+        }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
 
 b2bRoutes.get(
   '/partnerships/:id/marketing-preference',

@@ -47,6 +47,19 @@ describe('shared migration journal module', () => {
     const snaps = new Set(readdirSync(resolve(api, 'drizzle/meta')));
     for (const e of journal.entries.filter((x) => x.idx >= 33)) expect(snaps.has(`${String(e.idx).padStart(4, '0')}_snapshot.json`), e.tag).toBe(true);
   });
+  it('the latest Drizzle snapshot is valid JSON and links to its immediately preceding snapshot', () => {
+    const latest = journal.entries.at(-1)!;
+    const previous = journal.entries.at(-2)!;
+    const meta = resolve(api, 'drizzle/meta');
+    const latestSnapshot = JSON.parse(
+      read(resolve(meta, `${String(latest.idx).padStart(4, '0')}_snapshot.json`)),
+    ) as { id: string; prevId: string; tables: Record<string, unknown> };
+    const previousSnapshot = JSON.parse(
+      read(resolve(meta, `${String(previous.idx).padStart(4, '0')}_snapshot.json`)),
+    ) as { id: string };
+    expect(latestSnapshot.tables).toBeDefined();
+    expect(latestSnapshot.prevId).toBe(previousSnapshot.id);
+  });
 });
 
 describe('no hard-coded migration pins (the guard itself)', () => {

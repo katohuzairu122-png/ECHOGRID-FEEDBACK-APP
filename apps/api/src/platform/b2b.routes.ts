@@ -21,6 +21,7 @@ import { AppError } from '../lib/errors';
 import { ok } from '../lib/response';
 import { parseJsonBody } from '../lib/validate';
 import { B2bParticipationService } from '../b2b/b2b-participation.service';
+import { B2bResearchService } from '../b2b/b2b-research.service';
 import {
   B2bModerationService,
   type B2bPartnershipModerationAction,
@@ -138,6 +139,79 @@ platformB2bRoutes.post('/terms/:version/review', requireB2bAdmin, requireB2bPlat
     c.executionCtx.waitUntil(close());
   }
 });
+
+const researchRequestSchema = z
+  .object({ surveyVersionId: z.string().uuid(), title: z.string().trim().min(1).max(160) })
+  .strict();
+
+platformB2bRoutes.post(
+  '/research/requests',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:manage'),
+  async (c) => {
+    const body = await parseJsonBody(c.req.raw, researchRequestSchema);
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      return ok(
+        c,
+        await new B2bResearchService(db).createRequest({ ...body, actorUserId: c.get('userId') }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
+
+for (const action of ['open', 'close'] as const) {
+  platformB2bRoutes.post(
+    `/research/requests/:id/${action}`,
+    requireB2bAdmin,
+    requireB2bPlatformPermission('b2b:manage'),
+    async (c) => {
+      const requestId = c.req.param('id');
+      if (!z.string().uuid().safeParse(requestId).success)
+        throw new AppError('Research request not found.', 404, 'B2B_RESEARCH_REQUEST_NOT_FOUND');
+      const { db, close } = await createDb(c.env.HYPERDRIVE);
+      try {
+        return ok(
+          c,
+          await new B2bResearchService(db).transitionRequest({
+            requestId,
+            actorUserId: c.get('userId'),
+            action,
+          }),
+        );
+      } finally {
+        c.executionCtx.waitUntil(close());
+      }
+    },
+  );
+}
+
+platformB2bRoutes.post(
+  '/research/requests/:id/report',
+  requireB2bAdmin,
+  requireB2bPlatformPermission('b2b:manage'),
+  async (c) => {
+    const requestId = c.req.param('id');
+    if (!z.string().uuid().safeParse(requestId).success)
+      throw new AppError('Research request not found.', 404, 'B2B_RESEARCH_REQUEST_NOT_FOUND');
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      c.header('Cache-Control', 'no-store');
+      return ok(
+        c,
+        await new B2bResearchService(db).releaseReport({
+          requestId,
+          actorUserId: c.get('userId'),
+          env: c.env,
+        }),
+      );
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  },
+);
 
 const b2bEnrollmentSchema = z
   .object({

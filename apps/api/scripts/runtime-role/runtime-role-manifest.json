@@ -977,6 +977,21 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: earned single-use programme rewards; only the status moves, once; never deleted"
+    },
+    "b2b_research_requests": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
+    },
+    "b2b_research_responses": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
+    },
+    "b2b_research_request_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 append-only research request lifecycle and aggregate release evidence; response contents are excluded"
     }
   }
 }

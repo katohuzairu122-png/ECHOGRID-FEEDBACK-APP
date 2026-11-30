@@ -1,9 +1,9 @@
 import { AppError } from '../lib/errors';
 
 export type B2bResearchPolicyEnv = {
-  B2B_RESEARCH_MIN_GROUP_SIZE?: string;
-  B2B_RESEARCH_DISCLOSURE_POLICY_VERSION?: string;
-  B2B_RESEARCH_PUBLICATION_ENABLED?: string;
+  B2B_RESEARCH_MIN_GROUP_SIZE?: string | undefined;
+  B2B_RESEARCH_DISCLOSURE_POLICY_VERSION?: string | undefined;
+  B2B_RESEARCH_PUBLICATION_ENABLED?: string | undefined;
 };
 
 export type B2bResearchDisclosurePolicy = {
