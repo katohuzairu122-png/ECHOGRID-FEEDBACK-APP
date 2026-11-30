@@ -375,7 +375,7 @@ export class B2bActivitiesService {
     });
   }
 
-  async listProposals(businessId: string, partnershipId: string, limit: number, offset: number) {
+  async listProposals(businessId: string, partnershipId: string, limit = 100, offset = 0) {
     return this.db.transaction(async (tx) => {
       await activePartnership(tx, businessId, partnershipId);
       return tx
