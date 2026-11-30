@@ -27,7 +27,7 @@ describe('ScanBusinessCard (customer account)', () => {
   it('opens the same-site business page when a business QR is scanned', () => {
     renderWithIntl(<ScanBusinessCard />);
     act(() => detect(`https://printed.example/feedback/${TOKEN}`));
-    expect(navigate).toHaveBeenCalledWith(`/feedback/${TOKEN}`);
+    expect(navigate).toHaveBeenCalledWith(`/loyalty/${TOKEN}`);
   });
 
   it('refuses a code that is not a business QR and opens nothing', () => {

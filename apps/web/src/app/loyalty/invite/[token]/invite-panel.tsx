@@ -4,6 +4,8 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { AssistedInvitePreviewDto } from '@echo-grid-feedback/shared-types';
+import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { joinAssistedAction } from '@/lib/actions/loyalty-customer';
 import { Button, buttonVariants, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { PoweredByFooter } from '@/components/brand';
@@ -37,9 +39,13 @@ export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelPr
     startTransition(async () => {
       try {
         const result = await joinAssistedAction(token, consentAccepted);
-        if (result.account) setOutcome({ kind: 'joined', businessId: result.account.businessId });
+        if (result.account) {
+          setOutcome({ kind: 'joined', businessId: result.account.businessId });
+          navigateWithCommittedCookies('/loyalty/dashboard/qr');
+        }
         else setOutcome({ kind: 'problem', ...(result.code !== undefined ? { code: result.code } : {}), ...(result.error !== undefined ? { message: result.error } : {}) });
-      } catch {
+      } catch (err) {
+        rethrowControlFlow(err);
         setOutcome({ kind: 'problem' });
       }
     });
@@ -73,7 +79,7 @@ export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelPr
       <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
         <CardTitle>{t('joinedTitle')}</CardTitle>
         <CardDescription>{preview ? t('joinedBody', { businessName: preview.businessName }) : t('joinedBodyGeneric')}</CardDescription>
-        <Link href={`/loyalty/dashboard/${outcome.businessId}`} className="text-sm font-medium text-brand-700 hover:underline">{t('viewRewards')}</Link>
+        <Link href="/loyalty/dashboard/qr" className="text-sm font-medium text-brand-700 hover:underline">{t('openQr')}</Link>
       </CardContent>
     );
   } else if (invalid || !preview) {
@@ -88,7 +94,7 @@ export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelPr
       <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
         <CardTitle>{t('alreadyMemberTitle', { businessName: preview.businessName })}</CardTitle>
         <CardDescription>{t('alreadyMemberBody')}</CardDescription>
-        <Link href={`/loyalty/dashboard/${preview.businessId}`} className="text-sm font-medium text-brand-700 hover:underline">{t('viewRewards')}</Link>
+        <Link href="/loyalty/dashboard/qr" className="text-sm font-medium text-brand-700 hover:underline">{t('openQr')}</Link>
       </CardContent>
     );
   } else if (preview.status === 'used') {

@@ -2,92 +2,46 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl as render } from '@/test-utils';
-import { checkinAction, joinAndCheckinAction } from '@/lib/actions/loyalty-customer';
+import { enrollFromQrAction } from '@/lib/actions/loyalty-customer';
+import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
 import { CheckinPanel } from './checkin-panel';
 
-vi.mock('@/lib/actions/loyalty-customer', () => ({
-  checkinAction: vi.fn(),
-  joinAndCheckinAction: vi.fn(),
-}));
+vi.mock('@/lib/actions/loyalty-customer', () => ({ enrollFromQrAction: vi.fn() }));
+vi.mock('@/lib/browser-navigation', () => ({ navigateWithCommittedCookies: vi.fn() }));
 
-describe('CheckinPanel', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+const props = { token: 'qr-token', branchName: 'Main branch', businessName: 'Demo Cafe' };
+
+describe('loyalty-first enrollment', () => {
+  beforeEach(() => vi.clearAllMocks());
+  it('offers authentication without an automatic check-in', () => {
+    render(<CheckinPanel {...props} signedIn={false} canJoin={false} />);
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/loyalty/login?next=%2Floyalty%2Fqr-token');
+    expect(screen.queryByText('Thank you!')).not.toBeInTheDocument();
+    expect(enrollFromQrAction).not.toHaveBeenCalled();
   });
-
-  it('shows the feedback thank-you above the loyalty sign-in action', () => {
-    render(
-      <CheckinPanel
-        token="qr-token"
-        branchName="Main branch"
-        businessName="Echo Grid Cafe"
-        signedIn={false}
-        feedbackReceived
-      />,
-    );
-
-    const thankYou = screen.getByText('Thank you!');
-    const signIn = screen.getByRole('link', { name: 'Sign in to check in' });
-    expect(thankYou.compareDocumentPosition(signIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('shows the API error returned by the check-in action', async () => {
+  it('requires explicit consent and opens the unified QR after membership succeeds', async () => {
     const user = userEvent.setup();
-    vi.mocked(checkinAction).mockResolvedValue({
-      error: 'This visit has already received loyalty points.',
-    });
-
-    render(
-      <CheckinPanel
-        token="qr-token"
-        branchName="Main branch"
-        businessName="Echo Grid Cafe"
-        signedIn
-      />,
-    );
-
-    await user.click(screen.getByRole('button', { name: 'Check in' }));
-
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'This visit has already received loyalty points.',
-    );
-  });
-
-  it('joining an additional business without a verified phone shows a verify prompt that returns here, not a raw error', async () => {
-    const user = userEvent.setup();
-    vi.mocked(checkinAction).mockResolvedValue({ error: 'Join first.', code: 'MEMBERSHIP_REQUIRED', membershipRequired: true });
-    vi.mocked(joinAndCheckinAction).mockResolvedValue({ error: 'Verify your phone number to continue.', code: 'PHONE_VERIFICATION_REQUIRED' });
-    render(<CheckinPanel token="qr-token" branchName="Main branch" businessName="Echo Grid Cafe" signedIn />);
-    await user.click(screen.getByRole('button', { name: 'Check in' }));
-    const join = await screen.findByRole('button', { name: /Join/ });
+    vi.mocked(enrollFromQrAction).mockResolvedValue({ joined: true });
+    render(<CheckinPanel {...props} signedIn canJoin />);
+    const button = screen.getByRole('button', { name: 'Join loyalty' });
+    expect(button).toBeDisabled();
     await user.click(screen.getByRole('checkbox'));
-    await user.click(join);
-    expect(await screen.findByText('Verify your phone number to join another business.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Verify my phone' })).toHaveAttribute(
-      'href',
-      '/loyalty/dashboard/phone?next=%2Floyalty%2Fqr-token%3Fautocheckin%3D1',
-    );
-    expect(screen.queryByText('Verify your phone number to continue.')).not.toBeInTheDocument();
+    await user.click(button);
+    expect(enrollFromQrAction).toHaveBeenCalledWith('qr-token', true);
+    await vi.waitFor(() => expect(navigateWithCommittedCookies).toHaveBeenCalledWith('/loyalty/dashboard/qr'));
   });
-
-  it('asks for explicit consent to join and sends nothing until the box is ticked', async () => {
+  it('offers phone verification only for the explicit phone-required result', async () => {
     const user = userEvent.setup();
-    vi.mocked(checkinAction).mockResolvedValue({ error: 'Join first.', code: 'MEMBERSHIP_REQUIRED', membershipRequired: true });
-    vi.mocked(joinAndCheckinAction).mockResolvedValue({ error: 'Verify your phone number to continue.', code: 'PHONE_VERIFICATION_REQUIRED' });
-    render(<CheckinPanel token="qr-token" branchName="Main branch" businessName="Echo Grid Cafe" signedIn />);
-    await user.click(screen.getByRole('button', { name: 'Check in' }));
-
-    const join = await screen.findByRole('button', { name: /Join/ });
-    const consent = screen.getByRole('checkbox', { name: /I agree to join this business's loyalty program/ });
-    expect(consent).not.toBeChecked();
-    expect(join).toBeDisabled();
-    await user.click(join);
-    expect(joinAndCheckinAction).not.toHaveBeenCalled();
-
-    await user.click(consent);
-    expect(join).toBeEnabled();
-    await user.click(join);
-    expect(joinAndCheckinAction).toHaveBeenCalledTimes(1);
-    expect(joinAndCheckinAction).toHaveBeenCalledWith('qr-token', true);
+    vi.mocked(enrollFromQrAction).mockResolvedValueOnce({ joined: false, phoneRequired: true });
+    render(<CheckinPanel {...props} signedIn canJoin />);
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Join loyalty' }));
+    expect(await screen.findByRole('link', { name: 'Verify my phone' })).toHaveAttribute('href', '/loyalty/dashboard/phone?next=%2Floyalty%2Fqr-token');
+    expect(navigateWithCommittedCookies).not.toHaveBeenCalled();
+  });
+  it('does not offer enrollment without server eligibility', () => {
+    render(<CheckinPanel {...props} signedIn canJoin={false} />);
+    expect(screen.queryByRole('button', { name: 'Join loyalty' })).not.toBeInTheDocument();
+    expect(enrollFromQrAction).not.toHaveBeenCalled();
   });
 });

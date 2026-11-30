@@ -10,7 +10,7 @@ vi.mock('@/lib/customer-api-client', () => ({
 vi.mock('@/lib/api-client', async () => ({ ApiError: (await import('./api-error')).ApiError }));
 
 import { ApiError } from './api-error';
-import { joinAndCheckinAction, joinLoyaltyAction } from './actions/loyalty-customer';
+import { enrollFromQrAction, joinAndCheckinAction, joinLoyaltyAction } from './actions/loyalty-customer';
 
 const ACCOUNT = { id: 'acc-1', businessId: 'biz-1', points: 10 };
 
@@ -28,6 +28,7 @@ describe('joinLoyaltyAction', () => {
         method: 'POST',
         body: JSON.stringify({ qrToken: 'qr-token', consentAccepted: true, consentVersion: 'v1' }),
       }),
+      '/loyalty/qr-token',
     );
   });
 
@@ -66,6 +67,7 @@ describe('joinAndCheckinAction', () => {
       1,
       '/customer-memberships/join',
       expect.objectContaining({ method: 'POST' }),
+      '/loyalty/qr-token',
     );
     expect(customerApiFetch).toHaveBeenNthCalledWith(
       2,
@@ -87,5 +89,20 @@ describe('joinAndCheckinAction', () => {
       code: 'PHONE_VERIFICATION_REQUIRED',
     });
     expect(customerApiFetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('enrollFromQrAction', () => {
+  beforeEach(() => vi.clearAllMocks());
+  it('joins without invoking check-in', async () => {
+    customerApiFetch.mockResolvedValueOnce({ loyaltyAccount: ACCOUNT });
+    await expect(enrollFromQrAction('qr-token', true)).resolves.toEqual({ joined: true });
+    expect(customerApiFetch).toHaveBeenCalledTimes(1);
+  });
+  it('distinguishes phone verification from other refusals', async () => {
+    customerApiFetch.mockRejectedValueOnce(new ApiError('Verify phone', 403, 'PHONE_VERIFICATION_REQUIRED'));
+    await expect(enrollFromQrAction('qr-token', true)).resolves.toEqual({ joined: false, phoneRequired: true });
+    customerApiFetch.mockRejectedValueOnce(new Error('offline'));
+    await expect(enrollFromQrAction('qr-token', true)).resolves.toEqual({ joined: false, phoneRequired: false });
   });
 });

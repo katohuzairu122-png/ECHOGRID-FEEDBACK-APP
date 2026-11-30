@@ -14,6 +14,7 @@ import { QrScanRecorder } from './qr-scan-recorder';
 
 interface FeedbackLandingPageProps {
   params: Promise<{ token: string }>;
+  searchParams: Promise<{ feedback?: string }>;
 }
 
 /**
@@ -25,8 +26,9 @@ interface FeedbackLandingPageProps {
  * interactive form itself (rating, comment, submit) is a separate Client
  * Component -- see feedback-form.tsx.
  */
-export default async function FeedbackLandingPage({ params }: FeedbackLandingPageProps) {
+export default async function FeedbackLandingPage({ params, searchParams }: FeedbackLandingPageProps) {
   const { token } = await params;
+  const showFeedback = (await searchParams).feedback === '1';
 
   let qr: QrResolveDto;
   try {
@@ -69,7 +71,7 @@ export default async function FeedbackLandingPage({ params }: FeedbackLandingPag
         <CustomerQrActions token={token} />
         <SettlementQrEntry token={token} />
       </section>
-      <div id="feedback-form">
+      {showFeedback && <div id="feedback-form">
         <FeedbackForm
           token={token}
           branchName={qr.branchName}
@@ -77,7 +79,7 @@ export default async function FeedbackLandingPage({ params }: FeedbackLandingPag
           submissionKey={crypto.randomUUID()}
           feedbackForm={qr.feedbackForm ?? null}
         />
-      </div>
+      </div>}
     </NextIntlClientProvider>
   );
 }

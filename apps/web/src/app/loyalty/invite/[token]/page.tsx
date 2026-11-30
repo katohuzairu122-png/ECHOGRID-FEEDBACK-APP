@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { resolveSupportedLocale, type AssistedInvitePreviewDto } from '@echo-grid-feedback/shared-types';
 import { ApiError } from '@/lib/api-client';
@@ -35,6 +35,8 @@ export default async function LoyaltyInvitePage({ params }: { params: Promise<{ 
       else throw err;
     }
   }
+
+  if (preview?.status === 'already_member') redirect('/loyalty/dashboard/qr');
 
   const locale = resolveSupportedLocale(await getLocaleOverride());
   const messages = await loadMessages(locale);

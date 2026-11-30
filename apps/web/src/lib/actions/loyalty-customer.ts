@@ -42,9 +42,20 @@ export async function joinLoyaltyAction(qrToken: string, consentAccepted: boolea
   const result = await customerApiFetch<JoinCustomerMembershipResultDto>('/customer-memberships/join', {
     method: 'POST',
     body: JSON.stringify({ qrToken, consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION }),
-  });
+  }, `/loyalty/${encodeURIComponent(qrToken)}`);
   revalidatePath('/loyalty/dashboard');
   return result.loyaltyAccount;
+}
+
+/** Enrollment-only UI adapter: preserves session redirects and returns a bounded error code. */
+export async function enrollFromQrAction(qrToken: string, consentAccepted: boolean): Promise<{ joined: boolean; phoneRequired?: boolean }> {
+  try {
+    await joinLoyaltyAction(qrToken, consentAccepted);
+    return { joined: true };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return { joined: false, phoneRequired: err instanceof ApiError && err.code === 'PHONE_VERIFICATION_REQUIRED' };
+  }
 }
 
 /**

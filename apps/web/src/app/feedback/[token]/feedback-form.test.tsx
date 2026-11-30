@@ -88,7 +88,7 @@ describe('FeedbackForm', () => {
     expect(screen.queryByRole('button', { name: 'Skip' })).not.toBeInTheDocument();
   });
 
-  it('moves the thank-you message to the loyalty destination after submission', async () => {
+  it('shows feedback confirmation without navigating into loyalty enrollment', async () => {
     const user = userEvent.setup();
     vi.mocked(generateFollowUpQuestionAction).mockResolvedValue({
       ready: true,
@@ -104,8 +104,8 @@ describe('FeedbackForm', () => {
     await user.click(screen.getByRole('button', { name: 'Continue' }));
     await user.click(await screen.findByRole('button', { name: 'Submit feedback' }));
 
-    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith('/loyalty/tok123?feedback=received'));
-    expect(screen.queryByText('Thank you!')).not.toBeInTheDocument();
+    expect(await screen.findByText('Thank you!')).toBeInTheDocument();
+    expect(navigateMock).not.toHaveBeenCalled();
   });
 
   it('requires an explanation for a complaint and offers optional suggestion and advice fields', async () => {

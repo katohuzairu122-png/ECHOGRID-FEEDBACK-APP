@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import type { LoyaltyAccountDto } from '@echo-grid-feedback/shared-types';
-import { checkinAction, joinAndCheckinAction } from '@/lib/actions/loyalty-customer';
+import { enrollFromQrAction } from '@/lib/actions/loyalty-customer';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
 import { Button, buttonVariants, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { PoweredByFooter } from '@/components/brand';
 import { JoinConsentField } from '@/components/join-consent-field';
@@ -14,153 +15,57 @@ interface CheckinPanelProps {
   branchName: string;
   businessName: string;
   signedIn: boolean;
-  feedbackReceived?: boolean;
-  autoCheckin?: boolean;
+  canJoin: boolean;
 }
 
-/**
- * Mirrors feedback-form.tsx's overall shape (Card, inline success state, no
- * redirect) but is a plain useTransition action, not a form -- checking in
- * has no fields to collect, just a single confirmation tap.
- */
-export function CheckinPanel({ token, branchName, businessName, signedIn, feedbackReceived = false, autoCheckin = false }: CheckinPanelProps) {
+/** Legacy URL compatibility: enrollment only, never a visit or purchase award. */
+export function CheckinPanel({ token, branchName, businessName, signedIn, canJoin }: CheckinPanelProps) {
   const [pending, startTransition] = useTransition();
-  const [error, setError] = useState<string>();
-  const [account, setAccount] = useState<LoyaltyAccountDto>();
-  const [membershipRequired, setMembershipRequired] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState(false);
   const [phoneRequired, setPhoneRequired] = useState(false);
-  // JOIN_LOYALTY consent: nothing is sent to the server until the customer ticks the box (the API enforces it too).
-  const [consentAccepted, setConsentAccepted] = useState(false);
-  const automaticCheckinStarted = useRef(false);
-  // i18n & Multi-Currency Block 6.
   const t = useTranslations('loyalty.customer.checkin');
-  const feedbackT = useTranslations('feedback.submit');
-
-  const handleCheckin = useCallback(() => {
-    setError(undefined);
-    setMembershipRequired(false);
-    startTransition(async () => {
-      try {
-        const result = await checkinAction(token);
-        if (result.error) {
-          setError(result.error);
-          setMembershipRequired(Boolean(result.membershipRequired));
-          return;
-        }
-        if (result.account) setAccount(result.account);
-      } catch {
-        setError(t('genericError'));
-      }
-    });
-  }, [t, token]);
-
-  const handleJoinAndCheckin = useCallback(() => {
-    if (!consentAccepted) return;
-    setError(undefined);
-    setPhoneRequired(false);
-    startTransition(async () => {
-      try {
-        const result = await joinAndCheckinAction(token, consentAccepted);
-        if (result.error) {
-          // Joining an ADDITIONAL business needs a verified phone: send the customer to verify it, then bring them back.
-          if (result.code === 'PHONE_VERIFICATION_REQUIRED') {
-            setPhoneRequired(true);
-            return;
-          }
-          setError(result.error);
-          return;
-        }
-        setMembershipRequired(false);
-        if (result.account) setAccount(result.account);
-      } catch {
-        setError(t('genericError'));
-      }
-    });
-  }, [consentAccepted, t, token]);
-
-  useEffect(() => {
-    if (!signedIn || !autoCheckin || automaticCheckinStarted.current) return;
-    automaticCheckinStarted.current = true;
-    handleCheckin();
-  }, [autoCheckin, handleCheckin, signedIn]);
-
+  const join = useTranslations('loyalty.customer.join');
+  const invite = useTranslations('loyalty.customer.invite');
+  const here = `/loyalty/${encodeURIComponent(token)}`;
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-neutral-50 p-4 sm:p-8">
-      {feedbackReceived && (
-        <Card className="w-full max-w-md border-brand-200 bg-brand-50">
-          <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
-            <CardTitle>{feedbackT('thankYouTitle')}</CardTitle>
-            <CardDescription>{feedbackT('thankYouDescription', { branchName })}</CardDescription>
-          </CardContent>
-        </Card>
-      )}
       <Card className="w-full max-w-md">
-        {account ? (
-          <CardContent className="flex flex-col items-center gap-3 py-14 text-center">
-            <CardTitle>{t('checkedInTitle')}</CardTitle>
-            <CardDescription>
-              {branchName} · {businessName}
-            </CardDescription>
-            <p className="text-3xl font-semibold text-brand-700">{t('points', { points: account.points })}</p>
-            <Link
-              href={`/loyalty/dashboard/${account.businessId}`}
-              className="text-sm font-medium text-brand-700 hover:underline"
-            >
-              {t('viewRewards')}
-            </Link>
-          </CardContent>
-        ) : (
-          <>
-            <CardHeader>
-              <CardTitle>{t('welcome', { branchName })}</CardTitle>
-              <CardDescription>{t('subtitle', { businessName })}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-              {signedIn ? (
-                <Button onClick={handleCheckin} disabled={pending} size="lg" className="w-full">
-                  {pending ? t('checkingIn') : t('checkIn')}
-                </Button>
-              ) : (
-                <Link
-                  href={`/loyalty/login?next=${encodeURIComponent(`/loyalty/${token}?autocheckin=1${feedbackReceived ? '&feedback=received' : ''}`)}`}
-                  className={buttonVariants({ size: 'lg', className: 'w-full' })}
-                >
-                  {t('signInToCheckIn')}
-                </Link>
-              )}
-              {membershipRequired && signedIn && (
-                <div className="flex flex-col gap-3 rounded-md border p-3">
-                  <p className="text-sm">{t('joinRequired')}</p>
-                  <JoinConsentField checked={consentAccepted} onChange={setConsentAccepted} disabled={pending} />
-                  <Button
-                    onClick={handleJoinAndCheckin}
-                    disabled={pending || !consentAccepted}
-                    size="lg"
-                    className="w-full"
-                  >
-                    {pending ? t('joining') : t('joinAndCheckIn')}
-                  </Button>
-                </div>
-              )}
-              {phoneRequired && (
-                <div role="alert" className="flex flex-col gap-2 rounded-md border border-amber-300 p-3">
-                  <p className="text-sm">{t('phoneRequired')}</p>
-                  <Link
-                    href={`/loyalty/dashboard/phone?next=${encodeURIComponent(`/loyalty/${token}?autocheckin=1`)}`}
-                    className={buttonVariants({ size: 'lg', className: 'w-full' })}
-                  >
-                    {t('verifyPhoneLink')}
-                  </Link>
-                </div>
-              )}
-              {error && !membershipRequired && (
-                <p role="alert" className="text-sm text-danger">
-                  {error}
-                </p>
-              )}
-            </CardContent>
-          </>
-        )}
+        <CardHeader>
+          <CardTitle>{t('welcome', { branchName })}</CardTitle>
+          <CardDescription>{businessName}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          {!signedIn ? (
+            <>
+              <Link href={`/loyalty/login?next=${encodeURIComponent(here)}`} className={buttonVariants({ size: 'lg' })}>{invite('signIn')}</Link>
+              <Link href={`/loyalty/signup?next=${encodeURIComponent(here)}`} className={buttonVariants({ variant: 'outline', size: 'lg' })}>{invite('createAccount')}</Link>
+            </>
+          ) : canJoin ? (
+            <>
+              <JoinConsentField checked={consent} onChange={setConsent} disabled={pending} />
+              <Button disabled={!consent || pending} onClick={() => {
+                if (!consent) return;
+                setError(false);
+                setPhoneRequired(false);
+                startTransition(async () => {
+                  try {
+                    const result = await enrollFromQrAction(token, consent);
+                    if (result.joined) navigateWithCommittedCookies('/loyalty/dashboard/qr');
+                    else if (result.phoneRequired) setPhoneRequired(true);
+                    else setError(true);
+                  } catch (err) {
+                    rethrowControlFlow(err);
+                    setError(true);
+                  }
+                });
+              }}>{pending ? join('joining') : join('button')}</Button>
+              {error && <p role="alert">{join('error')}</p>}
+              {phoneRequired && <div role="alert"><p>{t('phoneRequired')}</p><Link href={`/loyalty/dashboard/phone?next=${encodeURIComponent(here)}`}>{t('verifyPhoneLink')}</Link></div>}
+            </>
+          ) : <p role="alert">{join('error')}</p>}
+          {signedIn && <Link href="/loyalty/dashboard/community">Community</Link>}
+        </CardContent>
       </Card>
       <PoweredByFooter />
     </main>
