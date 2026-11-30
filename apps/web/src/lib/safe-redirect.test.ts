@@ -58,7 +58,6 @@ describe('safeInternalPath', () => {
   });
 });
 
-
 describe('safeCustomerAuthPath', () => {
   it.each([
     ['/loyalty/dashboard', '/loyalty/dashboard/community'],
@@ -67,7 +66,6 @@ describe('safeCustomerAuthPath', () => {
     ['/loyalty/dashboard?tab=feed', '/loyalty/dashboard/community?tab=feed'],
     ['/loyalty/dashboard/settings', '/loyalty/dashboard/settings'],
     ['/loyalty/qr/branch-token', '/loyalty/qr/branch-token'],
-    ['/loyalty/dashboard/settings', '/loyalty/dashboard/settings'],
     ['https://evil.test', '/loyalty/dashboard/community'],
     [undefined, '/loyalty/dashboard/community'],
   ])('normalizes %s to %s', (value, expected) => {
