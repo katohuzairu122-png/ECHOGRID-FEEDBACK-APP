@@ -16,6 +16,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 const missing = () => new AppError('Business network item not found.', 404, 'B2B_NOT_FOUND');
@@ -28,6 +29,7 @@ const denied = () =>
 const conflict = (code: string, message: string) => new AppError(message, 409, code);
 
 async function activePartnership(tx: Tx, businessId: string, partnershipId: string) {
+  requireAuthoritativeB2bVerification();
   const [row] = await tx
     .select()
     .from(b2bPartnerships)
@@ -183,6 +185,7 @@ export class B2bActivitiesService {
   }
 
   async unreadMessageCounts(businessId: string, userId: string) {
+    requireAuthoritativeB2bVerification();
     await this.db.transaction((tx) => requireActiveBusiness(tx, businessId));
     return this.db
       .select({ partnershipId: b2bMessages.partnershipId, count: sql<number>`count(*)::int` })
@@ -491,6 +494,7 @@ export class B2bActivitiesService {
   }
 
   async listNotifications(businessId: string, userId: string, limit: number) {
+    requireAuthoritativeB2bVerification();
     return this.db
       .select({ notification: b2bNotifications, readAt: b2bNotificationReads.readAt })
       .from(b2bNotifications)

@@ -9,6 +9,7 @@ import {
   businesses,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 export const B2B_PARTNER_MARKETING_CONSENT_VERSION = 'b2b-partner-marketing-nonfinancial-v1';
 
@@ -44,6 +45,7 @@ export class B2bPartnerMarketingService {
     tx: Parameters<Parameters<Database['transaction']>[0]>[0],
     partnership: { businessAId: string; businessBId: string; status: string },
   ) {
+    requireAuthoritativeB2bVerification();
     if (partnership.status !== 'active') {
       throw new AppError('An active partnership is required.', 409, 'B2B_PARTNERSHIP_INACTIVE');
     }

@@ -11,6 +11,7 @@ import {
   businesses,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 export class B2bDiscoveryService {
   constructor(private readonly db: Database) {}
@@ -25,6 +26,7 @@ export class B2bDiscoveryService {
     limit: number;
     offset: number;
   }) {
+    requireAuthoritativeB2bVerification();
     const [caller] = await this.db
       .select({ id: b2bParticipations.id })
       .from(b2bParticipations)
@@ -145,6 +147,7 @@ export class B2bDiscoveryService {
   }
 
   async profile(input: { businessId: string; handle: string }) {
+    requireAuthoritativeB2bVerification();
     const [caller] = await this.db
       .select({ id: b2bParticipations.id })
       .from(b2bParticipations)
