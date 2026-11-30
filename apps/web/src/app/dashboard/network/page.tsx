@@ -598,6 +598,20 @@ export default async function BusinessNetworkPage({
             ))}
           </ul>
         )}
+        {partnerships && (partnershipOffset > 0 || partnerships.page.hasMore) && (
+          <nav aria-label={t('partnerships')} className="mt-4 flex gap-3">
+            {partnershipOffset > 0 && (
+              <Link href={pageHref(filters ?? {}, 'partnershipOffset', Math.max(0, partnershipOffset - 20))}>
+                {t('previousPage')}
+              </Link>
+            )}
+            {partnerships.page.hasMore && (
+              <Link href={pageHref(filters ?? {}, 'partnershipOffset', partnershipOffset + 20)}>
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
+        )}
       </section>
       <section className="rounded-xl border p-5">
         <h2 className="text-xl font-semibold">{t('notifications')}</h2>
