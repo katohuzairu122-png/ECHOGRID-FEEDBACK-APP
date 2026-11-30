@@ -37,7 +37,7 @@ type ResearchRequest = {
   responseStatus: 'not_submitted' | 'submitted' | 'withdrawn';
   questions: ResearchQuestion[];
 };
-type Page<T> = { data: T[]; page: { hasMore?: boolean } };
+type Page<T> = { data: T[]; page: { hasMore?: boolean; limit: number; offset: number } };
 type Profile = {
   businessId: string;
   handle: string;
@@ -82,6 +82,25 @@ type Unread = { partnershipId: string; count: number };
 
 type ReadResult<T> = { data: T | null; unavailable: boolean };
 
+function parseOffset(value?: string): number {
+  const offset = Number(value ?? 0);
+  return Number.isSafeInteger(offset) && offset >= 0 && offset <= 100_000 ? offset : 0;
+}
+
+function pageHref(
+  filters: { q?: string; categoryId?: string; city?: string; countryCode?: string },
+  offsetKey: 'directoryOffset' | 'incomingOffset' | 'outgoingOffset' | 'partnershipOffset',
+  offset: number,
+): string {
+  const params = new URLSearchParams();
+  for (const key of ['q', 'categoryId', 'city', 'countryCode'] as const) {
+    const value = filters[key];
+    if (value) params.set(key, value);
+  }
+  if (offset > 0) params.set(offsetKey, String(offset));
+  return '/dashboard/network?' + params.toString();
+}
+
 async function maybe<T>(
   path: string,
   businessId: string,
@@ -104,6 +123,10 @@ export default async function BusinessNetworkPage({
     categoryId?: string;
     city?: string;
     countryCode?: string;
+    directoryOffset?: string;
+    incomingOffset?: string;
+    outgoingOffset?: string;
+    partnershipOffset?: string;
     error?: string;
   }>;
 }) {
@@ -116,6 +139,10 @@ export default async function BusinessNetworkPage({
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
   const filters = await searchParams;
+  const directoryOffset = parseOffset(filters?.directoryOffset);
+  const incomingOffset = parseOffset(filters?.incomingOffset);
+  const outgoingOffset = parseOffset(filters?.outgoingOffset);
+  const partnershipOffset = parseOffset(filters?.partnershipOffset);
   const [
     participationRead,
     currentTermsRead,
@@ -133,7 +160,7 @@ export default async function BusinessNetworkPage({
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
     maybe<ResearchRequest[]>('/b2b/research/requests', business.id),
     maybe<Directory>(
-      `/b2b/directory?limit=20${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
+      `/b2b/directory?limit=20&offset=${directoryOffset}${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
       business.id,
     ),
     maybe<Page<Request>>('/b2b/partnership-requests/incoming?limit=20', business.id),
