@@ -163,9 +163,9 @@ export default async function BusinessNetworkPage({
       `/b2b/directory?limit=20&offset=${directoryOffset}${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
       business.id,
     ),
-    maybe<Page<Request>>('/b2b/partnership-requests/incoming?limit=20', business.id),
-    maybe<Page<Request>>('/b2b/partnership-requests/outgoing?limit=20', business.id),
-    maybe<Page<Partnership>>('/b2b/partnerships?limit=50', business.id),
+    maybe<Page<Request>>(`/b2b/partnership-requests/incoming?limit=20&offset=${incomingOffset}`, business.id),
+    maybe<Page<Request>>(`/b2b/partnership-requests/outgoing?limit=20&offset=${outgoingOffset}`, business.id),
+    maybe<Page<Partnership>>(`/b2b/partnerships?limit=20&offset=${partnershipOffset}`, business.id),
     maybe<Page<Notice>>('/b2b/notifications?limit=20', business.id),
     maybe<{ data: Unread[] }>('/b2b/unread', business.id),
   ]);
@@ -550,6 +550,10 @@ export default async function BusinessNetworkPage({
           direction="incoming"
           empty={t('empty')}
           actionLabels={t}
+          pageOffset={incomingOffset}
+          hasMore={incoming?.page.hasMore ?? false}
+          previousHref={pageHref(filters ?? {}, 'incomingOffset', Math.max(0, incomingOffset - 20))}
+          nextHref={pageHref(filters ?? {}, 'incomingOffset', incomingOffset + 20)}
         />
         <RequestList
           title={t('outgoing')}
@@ -557,6 +561,10 @@ export default async function BusinessNetworkPage({
           direction="outgoing"
           empty={t('empty')}
           actionLabels={t}
+          pageOffset={outgoingOffset}
+          hasMore={outgoing?.page.hasMore ?? false}
+          previousHref={pageHref(filters ?? {}, 'outgoingOffset', Math.max(0, outgoingOffset - 20))}
+          nextHref={pageHref(filters ?? {}, 'outgoingOffset', outgoingOffset + 20)}
         />
       </div>
       <section className="rounded-xl border p-5">
@@ -623,12 +631,20 @@ function RequestList({
   direction,
   empty,
   actionLabels,
+  pageOffset,
+  hasMore,
+  previousHref,
+  nextHref,
 }: {
   title: string;
   requests: Request[];
   direction: 'incoming' | 'outgoing';
   empty: string;
-  actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty') => string;
+  actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty' | 'previousPage' | 'nextPage') => string;
+  pageOffset: number;
+  hasMore: boolean;
+  previousHref: string;
+  nextHref: string;
 }) {
   return (
     <section className="rounded-xl border p-5">
@@ -660,6 +676,12 @@ function RequestList({
             </li>
           ))}
         </ul>
+      )}
+      {(pageOffset > 0 || hasMore) && (
+        <nav aria-label={title} className="mt-4 flex gap-3">
+          {pageOffset > 0 && <Link href={previousHref}>{actionLabels('previousPage')}</Link>}
+          {hasMore && <Link href={nextHref}>{actionLabels('nextPage')}</Link>}
+        </nav>
       )}
     </section>
   );
