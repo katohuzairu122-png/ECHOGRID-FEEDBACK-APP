@@ -83,7 +83,9 @@
     "pending": "Awaiting a response",
     "empty": "No messages or proposals yet.",
     "error": "That action could not be completed. Refresh and try again.",
-    "loadOlderMessages": "Load older messages"
+    "loadOlderMessages": "Load older messages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
   },
   "moderation": {
     "title": "Business Network reports",
