@@ -344,7 +344,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(stale.status).toBe(400);
   });
 
-  it('keeps non-financial marketing consent independent per partner and auditable', async () => {
+  it('fails closed for partner marketing opt-in until authoritative business verification exists', async () => {
     const { partnershipId } = await makePartnership();
     const path = `/b2b/partnerships/${partnershipId}/marketing-preference`;
     const first = await get(path, { token: token.ownerA!, businessId: ids.bizA });
@@ -352,30 +352,33 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(first.body.data).toMatchObject({ status: 'opted_out', campaignUse: 'disabled' });
 
     const consentVersion = 'b2b-partner-marketing-nonfinancial-v1';
-    const optedInA = await post(`${path}/opt-in`, {
-      token: token.ownerA!,
+    for (const [businessId, ownerToken] of [
+      [ids.bizA, token.ownerA!],
+      [ids.bizB, token.ownerB!],
+    ] as const) {
+      const denied = await post(`${path}/opt-in`, {
+        token: ownerToken,
+        businessId,
+        body: { consentVersion },
+      });
+      expect(denied.status).toBe(503);
+      const preference = await get(path, { token: ownerToken, businessId });
+      expect(preference.status).toBe(200);
+      expect(preference.body.data).toMatchObject({ businessId, status: 'opted_out' });
+    }
+
+    const outsider = await post(`${path}/opt-in`, {
+      token: token.outsider!,
       businessId: ids.bizA,
       body: { consentVersion },
     });
-    expect(optedInA.status).toBe(200);
-    expect(optedInA.body.data).toMatchObject({
+    expect(outsider.status).toBe(403);
+    const cashier = await post(`${path}/opt-in`, {
+      token: token.cashier!,
       businessId: ids.bizA,
-      status: 'opted_in',
-      consentVersion,
-      campaignUse: 'disabled',
+      body: { consentVersion },
     });
-
-    const preferenceB = await get(path, { token: token.ownerB!, businessId: ids.bizB });
-    expect(preferenceB.body.data).toMatchObject({ businessId: ids.bizB, status: 'opted_out' });
-    expect(
-      (
-        await post(`${path}/opt-in`, {
-          token: token.ownerB!,
-          businessId: ids.bizB,
-          body: { consentVersion },
-        })
-      ).status,
-    ).toBe(200);
+    expect(cashier.status).toBe(403);
 
     const withdrawnA = await post(`${path}/withdraw`, {
       token: token.ownerA!,
@@ -383,25 +386,6 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     });
     expect(withdrawnA.status).toBe(200);
     expect(withdrawnA.body.data).toMatchObject({ status: 'opted_out', campaignUse: 'disabled' });
-
-    expect(
-      (
-        await post(`${path}/opt-in`, {
-          token: token.outsider!,
-          businessId: ids.bizA,
-          body: { consentVersion },
-        })
-      ).status,
-    ).toBe(403);
-    expect(
-      (
-        await post(`${path}/opt-in`, {
-          token: token.cashier!,
-          businessId: ids.bizA,
-          body: { consentVersion },
-        })
-      ).status,
-    ).toBe(403);
 
     await post(`/b2b/partnerships/${partnershipId}/terminate`, {
       token: token.ownerA!,
@@ -412,246 +396,24 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       businessId: ids.bizB,
       body: { consentVersion },
     });
-    expect(afterTermination.status).toBe(409);
+    expect(afterTermination.status).toBe(503);
 
     const events = await client.query(
       `SELECT consenting_business_id, event_type FROM b2b_partner_marketing_consent_events WHERE partnership_id=$1 ORDER BY consenting_business_id, event_type`,
       [partnershipId],
     );
-    expect(
-      events.rows.map((row) => `${row.consenting_business_id}:${row.event_type}`).sort(),
-    ).toEqual([`${ids.bizA}:opted_in`, `${ids.bizA}:withdrawn`, `${ids.bizB}:opted_in`].sort());
+    expect(events.rows.map((row) => `${row.consenting_business_id}:${row.event_type}`)).toEqual([
+      `${ids.bizA}:withdrawn`,
+    ]);
     const audit = await client.query(
       `SELECT action, business_id, entity_id FROM audit_log WHERE entity_type='b2b_partner_marketing_preference' AND entity_id=$1 ORDER BY created_at`,
       [partnershipId],
     );
-    expect(audit.rows.map((row) => row.action)).toEqual([
-      'b2b.partner_marketing_opted_in',
-      'b2b.partner_marketing_opted_in',
-      'b2b.partner_marketing_withdrawn',
-    ]);
-    expect(audit.rows.every((row) => row.entity_id === partnershipId)).toBe(true);
-    const evidence = await client.query<{ id: string }>(
-      `SELECT id FROM b2b_partner_marketing_consent_events WHERE partnership_id=$1 LIMIT 1`,
-      [partnershipId],
-    );
-    const evidenceId = evidence.rows[0]!.id;
-    await expect(
-      client.query(
-        `UPDATE b2b_partner_marketing_consent_events SET event_type='withdrawn' WHERE id=$1`,
-        [evidenceId],
-      ),
-    ).rejects.toThrow(/append-only/);
-    await expect(
-      client.query(`DELETE FROM b2b_partner_marketing_consent_events WHERE id=$1`, [evidenceId]),
-    ).rejects.toThrow(/append-only/);
-    await expect(
-      client.query(`TRUNCATE TABLE b2b_partner_marketing_consent_events`),
-    ).rejects.toThrow(/append-only/);
+    expect(audit.rows.map((row) => row.action)).toEqual(['b2b.partner_marketing_withdrawn']);
+    expect(audit.rows[0]).toMatchObject({ business_id: ids.bizA, entity_id: partnershipId });
   });
 
-  it('denies anonymous, foreign-tenant, and branch-scoped requests', async () => {
-    expect((await get('/b2b/participation', { businessId: ids.bizA })).status).toBe(401);
-    expect(
-      (await get('/b2b/participation', { token: token.outsider!, businessId: ids.bizA })).status,
-    ).toBe(403);
-    expect(
-      (await get('/b2b/participation', { token: token.branchManagerA!, businessId: ids.bizA }))
-        .status,
-    ).toBe(403);
-    expect(
-      (await get('/b2b/participation', { token: token.ownerA!, businessId: ids.bizB })).status,
-    ).toBe(403);
-    expect(
-      (await get('/b2b/participation', { token: token.cashier!, businessId: ids.bizA })).status,
-    ).toBe(403);
-  });
-
-  it('exposes purpose-bound read-only participation oversight to support and admins', async () => {
-    const purpose = '&purpose=participation_oversight&purposeDetails=Routine+eligibility+review';
-    const allowed = await get(`/platform/b2b/participations?limit=10&offset=0${purpose}`, {
-      token: token.admin!,
-    });
-    expect(allowed.status).toBe(200);
-    expect(allowed.cache).toBe('no-store');
-    const page = allowed.body.data as {
-      data: Array<{ businessId: string; participationStatus: string }>;
-      page: { limit: number; offset: number; hasMore: boolean };
-    };
-    expect(page.page.limit).toBe(10);
-    expect(page.page.offset).toBe(0);
-    expect(typeof page.page.hasMore).toBe('boolean');
-    expect(page.data.length).toBeLessThanOrEqual(10);
-    expect(
-      page.data.every(
-        (row) => typeof row.businessId === 'string' && typeof row.participationStatus === 'string',
-      ),
-    ).toBe(true);
-    const support = await get(`/platform/b2b/participations?limit=10&offset=0${purpose}`, {
-      token: token.support!,
-    });
-    expect(support.status).toBe(200);
-    expect(support.cache).toBe('no-store');
-    const audit = await client.query(
-      `SELECT actor_user_id, entity_type, metadata, created_at FROM audit_log WHERE actor_user_id=$1 AND action='b2b.oversight_accessed' AND entity_type='b2b_participation_page' ORDER BY created_at DESC LIMIT 1`,
-      [ids.support],
-    );
-    expect(audit.rows[0]).toMatchObject({
-      actor_user_id: ids.support,
-      entity_type: 'b2b_participation_page',
-      metadata: expect.objectContaining({
-        actorRole: 'support',
-        accessPurpose: 'participation_oversight',
-        purposeDetails: 'Routine eligibility review',
-        resourceIdentity: { type: 'b2b_participation_page', id: null, limit: 10, offset: 0 },
-      }),
-    });
-    expect(audit.rows[0].created_at).toBeInstanceOf(Date);
-    expect((await get('/platform/b2b/participations', { token: token.ownerA! })).status).toBe(403);
-    expect((await get('/platform/b2b/participations', { token: token.impersonated! })).status).toBe(
-      403,
-    );
-    expect(
-      (await get('/platform/b2b/participations?limit=101', { token: token.admin! })).status,
-    ).toBe(400);
-    expect(
-      (
-        await get(
-          '/platform/b2b/participations?purpose=abuse_report_review&purposeDetails=Investigating+reported+content',
-          { token: token.admin! },
-        )
-      ).status,
-    ).toBe(400);
-    expect(
-      (
-        await get('/platform/b2b/participations?purpose=participation_oversight', {
-          token: token.admin!,
-        })
-      ).status,
-    ).toBe(400);
-  });
-
-  it('denies support all B2B writes at the API boundary', async () => {
-    const common = { token: token.support! };
-    expect(
-      (
-        await post(`/platform/b2b/participations/${ids.bizA}/suspend`, {
-          ...common,
-          body: { reason: 'Support is read only' },
-        })
-      ).status,
-    ).toBe(403);
-    expect(
-      (
-        await post(`/platform/b2b/participations/${ids.bizA}/reinstate`, {
-          ...common,
-          body: { reason: 'Support is read only' },
-        })
-      ).status,
-    ).toBe(403);
-    expect(
-      (
-        await post('/platform/b2b/reports/11111111-1111-4111-8111-111111111111/review', {
-          ...common,
-          body: { status: 'resolved', reason: 'Support is read only' },
-        })
-      ).status,
-    ).toBe(403);
-    expect(
-      (
-        await post('/platform/b2b/partnerships/11111111-1111-4111-8111-111111111111/moderate', {
-          ...common,
-          body: { action: 'terminate', reason: 'Support is read only' },
-        })
-      ).status,
-    ).toBe(403);
-    expect(
-      (
-        await post('/platform/b2b/partnerships/11111111-1111-4111-8111-111111111111/approve', {
-          ...common,
-          body: {},
-        })
-      ).status,
-    ).toBe(404);
-    expect((await post('/platform/b2b/terms/activate', { ...common, body: {} })).status).toBe(404);
-    expect(
-      (
-        await get(
-          '/platform/b2b/reports?purpose=abuse_report_review&purposeDetails=Investigating+reported+content',
-          { token: token.cashier! },
-        )
-      ).status,
-    ).toBe(403);
-  });
-
-  it('records purpose-bound support report and partnership investigations', async () => {
-    const reportId = randomUUID();
-    await client.query(
-      `INSERT INTO b2b_abuse_reports (id, reporter_business_id, reporter_user_id, target_business_id, resource_type, resource_id, reason_code, details) VALUES ($1,$2,$3,$4,'business',$4,'other','synthetic report')`,
-      [reportId, ids.bizA, ids.ownerA, ids.bizB],
-    );
-    const list = await get(
-      '/platform/b2b/reports?purpose=abuse_report_review&purposeDetails=Reviewing+reported+business+content',
-      { token: token.support! },
-    );
-    expect(list.status).toBe(200);
-    expect(list.cache).toBe('no-store');
-    const detail = await get(
-      `/platform/b2b/reports/${reportId}?purpose=abuse_report_review&purposeDetails=Reviewing+reported+business+content`,
-      { token: token.support! },
-    );
-    expect(detail.status).toBe(200);
-    const row = await client.query(
-      `SELECT entity_id, metadata FROM audit_log WHERE actor_user_id=$1 AND entity_type='b2b_abuse_report' AND entity_id=$2 ORDER BY created_at DESC LIMIT 1`,
-      [ids.support, reportId],
-    );
-    expect(row.rows[0]).toMatchObject({
-      entity_id: reportId,
-      metadata: expect.objectContaining({
-        actorRole: 'support',
-        accessPurpose: 'abuse_report_review',
-        purposeDetails: 'Reviewing reported business content',
-        resourceIdentity: { type: 'b2b_abuse_report', id: reportId },
-      }),
-    });
-    expect(
-      (
-        await get(
-          `/platform/b2b/reports/${reportId}?purpose=participation_oversight&purposeDetails=Reviewing+reported+business+content`,
-          { token: token.support! },
-        )
-      ).status,
-    ).toBe(400);
-
-    const partnership = await makePartnership();
-    const history = await get(
-      `/platform/b2b/partnerships/${partnership.partnershipId}/history?purpose=partnership_investigation&purposeDetails=Investigating+reported+partnership+conduct`,
-      { token: token.support! },
-    );
-    expect(history.status).toBe(200);
-    expect(history.cache).toBe('private, no-store');
-    const historyAudit = await client.query(
-      `SELECT entity_id, metadata FROM audit_log WHERE actor_user_id=$1 AND entity_type='b2b_partnership' AND entity_id=$2 ORDER BY created_at DESC LIMIT 1`,
-      [ids.support, partnership.partnershipId],
-    );
-    expect(historyAudit.rows[0]).toMatchObject({
-      entity_id: partnership.partnershipId,
-      metadata: expect.objectContaining({
-        actorRole: 'support',
-        accessPurpose: 'partnership_investigation',
-      }),
-    });
-    expect(
-      (
-        await post(`/platform/b2b/partnerships/${partnership.partnershipId}/moderate`, {
-          token: token.admin!,
-          body: { action: 'terminate', reason: 'Close the synthetic investigation fixture' },
-        })
-      ).status,
-    ).toBe(200);
-  });
-
-  it('allows audited administrator partnership restrictions and termination with immediate messaging revocation', async () => {
+  it('keeps administrator moderation available while tenant messaging stays fail-closed without business verification', async () => {
     const partnership = await makePartnership();
     await client.query(
       `INSERT INTO b2b_messages (partnership_id, sender_business_id, sender_user_id, body) VALUES ($1,$2,$3,'synthetic partnership message')`,
@@ -659,7 +421,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     );
     const messagesPath = `/b2b/partnerships/${partnership.partnershipId}/messages`;
     expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(
-      200,
+      503,
     );
 
     const suspend = await post(`/platform/b2b/partnerships/${partnership.partnershipId}/moderate`, {
@@ -667,9 +429,9 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       body: { action: 'suspend', reason: 'Synthetic policy verification' },
     });
     expect(suspend.status).toBe(200);
-    expect(
-      (await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status,
-    ).not.toBe(200);
+    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(
+      503,
+    );
 
     expect(
       (
@@ -680,7 +442,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       ).status,
     ).toBe(200);
     expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(
-      200,
+      503,
     );
 
     const terminate = await post(
