@@ -57,6 +57,7 @@ export function safeInternalPath(value: unknown, fallback: string): string {
  */
 export function safeCustomerAuthPath(value: unknown): string {
   const safe = safeInternalPath(value, '/loyalty/dashboard/community');
+  if (!safe.startsWith('/loyalty/')) return '/loyalty/dashboard/community';
   try {
     const parsed = new URL(safe, PLACEHOLDER_ORIGIN);
     if (parsed.pathname === '/loyalty/dashboard') {
