@@ -37,7 +37,7 @@ type ResearchRequest = {
   responseStatus: 'not_submitted' | 'submitted' | 'withdrawn';
   questions: ResearchQuestion[];
 };
-type Page<T> = { data: T[]; page: { hasMore?: boolean } };
+type Page<T> = { data: T[]; page: { hasMore?: boolean; limit: number; offset: number } };
 type Profile = {
   businessId: string;
   handle: string;
@@ -82,6 +82,25 @@ type Unread = { partnershipId: string; count: number };
 
 type ReadResult<T> = { data: T | null; unavailable: boolean };
 
+function parseOffset(value?: string): number {
+  const offset = Number(value ?? 0);
+  return Number.isSafeInteger(offset) && offset >= 0 && offset <= 100_000 ? offset : 0;
+}
+
+function pageHref(
+  filters: { q?: string; categoryId?: string; city?: string; countryCode?: string },
+  offsetKey: 'directoryOffset' | 'incomingOffset' | 'outgoingOffset' | 'partnershipOffset',
+  offset: number,
+): string {
+  const params = new URLSearchParams();
+  for (const key of ['q', 'categoryId', 'city', 'countryCode'] as const) {
+    const value = filters[key];
+    if (value) params.set(key, value);
+  }
+  if (offset > 0) params.set(offsetKey, String(offset));
+  return '/dashboard/network?' + params.toString();
+}
+
 async function maybe<T>(
   path: string,
   businessId: string,
@@ -91,7 +110,7 @@ async function maybe<T>(
     return { data: await apiFetch<T>(path, { businessId }), unavailable: false };
   } catch (error) {
     // A missing current-terms document is an expected pre-activation state.
-    const expectedAbsence = error instanceof ApiError && error.status === 404;
+    const expectedAbsence = options.allowNotFound === true && error instanceof ApiError && error.status === 404;
     return { data: null, unavailable: !expectedAbsence };
   }
 }
@@ -104,6 +123,10 @@ export default async function BusinessNetworkPage({
     categoryId?: string;
     city?: string;
     countryCode?: string;
+    directoryOffset?: string;
+    incomingOffset?: string;
+    outgoingOffset?: string;
+    partnershipOffset?: string;
     error?: string;
   }>;
 }) {
@@ -116,6 +139,10 @@ export default async function BusinessNetworkPage({
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
   const filters = await searchParams;
+  const directoryOffset = parseOffset(filters?.directoryOffset);
+  const incomingOffset = parseOffset(filters?.incomingOffset);
+  const outgoingOffset = parseOffset(filters?.outgoingOffset);
+  const partnershipOffset = parseOffset(filters?.partnershipOffset);
   const [
     participationRead,
     currentTermsRead,
@@ -133,12 +160,12 @@ export default async function BusinessNetworkPage({
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
     maybe<ResearchRequest[]>('/b2b/research/requests', business.id),
     maybe<Directory>(
-      `/b2b/directory?limit=20${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
+      `/b2b/directory?limit=20&offset=${directoryOffset}${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
       business.id,
     ),
-    maybe<Page<Request>>('/b2b/partnership-requests/incoming?limit=20', business.id),
-    maybe<Page<Request>>('/b2b/partnership-requests/outgoing?limit=20', business.id),
-    maybe<Page<Partnership>>('/b2b/partnerships?limit=50', business.id),
+    maybe<Page<Request>>(`/b2b/partnership-requests/incoming?limit=20&offset=${incomingOffset}`, business.id),
+    maybe<Page<Request>>(`/b2b/partnership-requests/outgoing?limit=20&offset=${outgoingOffset}`, business.id),
+    maybe<Page<Partnership>>(`/b2b/partnerships?limit=20&offset=${partnershipOffset}`, business.id),
     maybe<Page<Notice>>('/b2b/notifications?limit=20', business.id),
     maybe<{ data: Unread[] }>('/b2b/unread', business.id),
   ]);
@@ -501,6 +528,20 @@ export default async function BusinessNetworkPage({
             ))}
           </ul>
         )}
+        {directory && (directoryOffset > 0 || directory.page.hasMore) && (
+          <nav aria-label={t('directoryPagination')} className="mt-4 flex gap-3">
+            {directoryOffset > 0 && (
+              <Link href={pageHref(filters ?? {}, 'directoryOffset', Math.max(0, directoryOffset - 20))}>
+                {t('previousPage')}
+              </Link>
+            )}
+            {directory.page.hasMore && (
+              <Link href={pageHref(filters ?? {}, 'directoryOffset', directoryOffset + 20)}>
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
+        )}
       </section>
       <div className="grid gap-6 md:grid-cols-2">
         <RequestList
@@ -509,6 +550,10 @@ export default async function BusinessNetworkPage({
           direction="incoming"
           empty={t('empty')}
           actionLabels={t}
+          pageOffset={incomingOffset}
+          hasMore={incoming?.page.hasMore ?? false}
+          previousHref={pageHref(filters ?? {}, 'incomingOffset', Math.max(0, incomingOffset - 20))}
+          nextHref={pageHref(filters ?? {}, 'incomingOffset', incomingOffset + 20)}
         />
         <RequestList
           title={t('outgoing')}
@@ -516,6 +561,10 @@ export default async function BusinessNetworkPage({
           direction="outgoing"
           empty={t('empty')}
           actionLabels={t}
+          pageOffset={outgoingOffset}
+          hasMore={outgoing?.page.hasMore ?? false}
+          previousHref={pageHref(filters ?? {}, 'outgoingOffset', Math.max(0, outgoingOffset - 20))}
+          nextHref={pageHref(filters ?? {}, 'outgoingOffset', outgoingOffset + 20)}
         />
       </div>
       <section className="rounded-xl border p-5">
@@ -548,6 +597,20 @@ export default async function BusinessNetworkPage({
               </li>
             ))}
           </ul>
+        )}
+        {partnerships && (partnershipOffset > 0 || partnerships.page.hasMore) && (
+          <nav aria-label={t('partnerships')} className="mt-4 flex gap-3">
+            {partnershipOffset > 0 && (
+              <Link href={pageHref(filters ?? {}, 'partnershipOffset', Math.max(0, partnershipOffset - 20))}>
+                {t('previousPage')}
+              </Link>
+            )}
+            {partnerships.page.hasMore && (
+              <Link href={pageHref(filters ?? {}, 'partnershipOffset', partnershipOffset + 20)}>
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
         )}
       </section>
       <section className="rounded-xl border p-5">
@@ -582,12 +645,20 @@ function RequestList({
   direction,
   empty,
   actionLabels,
+  pageOffset,
+  hasMore,
+  previousHref,
+  nextHref,
 }: {
   title: string;
   requests: Request[];
   direction: 'incoming' | 'outgoing';
   empty: string;
-  actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty') => string;
+  actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty' | 'previousPage' | 'nextPage') => string;
+  pageOffset: number;
+  hasMore: boolean;
+  previousHref: string;
+  nextHref: string;
 }) {
   return (
     <section className="rounded-xl border p-5">
@@ -619,6 +690,12 @@ function RequestList({
             </li>
           ))}
         </ul>
+      )}
+      {(pageOffset > 0 || hasMore) && (
+        <nav aria-label={title} className="mt-4 flex gap-3">
+          {pageOffset > 0 && <Link href={previousHref}>{actionLabels('previousPage')}</Link>}
+          {hasMore && <Link href={nextHref}>{actionLabels('nextPage')}</Link>}
+        </nav>
       )}
     </section>
   );

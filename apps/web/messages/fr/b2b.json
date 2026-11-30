@@ -54,7 +54,10 @@
     "acceptTerms": "Accepter les conditions",
     "withdrawn": "Retirée",
     "readUnavailable": "Certaines informations du réseau professionnel sont temporairement indisponibles. Les sections vides peuvent être incomplètes.",
-    "reload": "Actualiser le réseau professionnel"
+    "reload": "Actualiser le réseau professionnel",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante",
+    "directoryPagination": "Pages de l’annuaire des entreprises"
   },
   "conversation": {
     "title": "Espace de partenariat",

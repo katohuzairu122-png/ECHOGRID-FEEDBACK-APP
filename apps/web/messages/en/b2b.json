@@ -54,7 +54,10 @@
     "acceptTerms": "Accept terms",
     "withdrawn": "Withdrawn",
     "readUnavailable": "Some Business Network information is temporarily unavailable. Empty sections may be incomplete.",
-    "reload": "Reload Business Network"
+    "reload": "Reload Business Network",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "directoryPagination": "Business directory pages"
   },
   "conversation": {
     "title": "Partnership workspace",

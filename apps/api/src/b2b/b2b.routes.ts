@@ -416,12 +416,13 @@ for (const direction of ['incoming', 'outgoing'] as const) {
     const offset = pagination.offset ?? 0;
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try {
-      const data = await new B2bNetworkService(db).listRequests(c.get('businessId'), direction, {
-        limit,
+      const rows = await new B2bNetworkService(db).listRequests(c.get('businessId'), direction, {
+        limit: limit + 1,
         offset,
       });
+      const hasMore = rows.length > limit;
       c.header('Cache-Control', 'no-store');
-      return ok(c, { data, page: { limit, offset } });
+      return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore } });
     } finally {
       c.executionCtx.waitUntil(close());
     }
@@ -485,12 +486,13 @@ b2bRoutes.get('/partnerships', requirePermission('b2b:view'), async (c) => {
   const offset = pagination.offset ?? 0;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bNetworkService(db).listPartnerships(c.get('businessId'), {
-      limit,
+    const rows = await new B2bNetworkService(db).listPartnerships(c.get('businessId'), {
+      limit: limit + 1,
       offset,
     });
+    const hasMore = rows.length > limit;
     c.header('Cache-Control', 'no-store');
-    return ok(c, { data, page: { limit, offset } });
+    return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore } });
   } finally {
     c.executionCtx.waitUntil(close());
   }
