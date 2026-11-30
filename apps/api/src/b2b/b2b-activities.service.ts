@@ -4,7 +4,6 @@ import {
   b2bAbuseReports,
   b2bMessages,
   b2bMessageReads,
-  b2bModerationActions,
   b2bNotificationReads,
   b2bNotifications,
   b2bPartnerships,
@@ -16,6 +15,8 @@ import {
   businesses,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
+import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 const missing = () => new AppError('Business network item not found.', 404, 'B2B_NOT_FOUND');
@@ -27,18 +28,8 @@ const denied = () =>
   );
 const conflict = (code: string, message: string) => new AppError(message, 409, code);
 
-function rejectCustomerContact(text: string): void {
-  const email = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(text);
-  const phone = /(?:\+?\d[\d().\s-]{7,}\d)/.test(text);
-  if (email || phone)
-    throw new AppError(
-      'Do not include customer or personal contact details in Business Network content.',
-      422,
-      'B2B_PERSONAL_CONTACT_RESTRICTED',
-    );
-}
-
 async function activePartnership(tx: Tx, businessId: string, partnershipId: string) {
+  requireAuthoritativeB2bVerification();
   const [row] = await tx
     .select()
     .from(b2bPartnerships)
@@ -129,7 +120,7 @@ export class B2bActivitiesService {
     const body = input.body.trim();
     if (!body || [...body].length > 4000)
       throw new AppError('Message must be 1 to 4000 characters.', 422, 'B2B_MESSAGE_INVALID');
-    rejectCustomerContact(body);
+    rejectB2bPersonalContact(body);
     return this.db.transaction(async (tx) => {
       const relationship = await activePartnership(tx, input.businessId, input.partnershipId);
       const [row] = await tx
@@ -194,6 +185,7 @@ export class B2bActivitiesService {
   }
 
   async unreadMessageCounts(businessId: string, userId: string) {
+    requireAuthoritativeB2bVerification();
     await this.db.transaction((tx) => requireActiveBusiness(tx, businessId));
     return this.db
       .select({ partnershipId: b2bMessages.partnershipId, count: sql<number>`count(*)::int` })
@@ -228,7 +220,7 @@ export class B2bActivitiesService {
     const description = input.description.trim();
     if (!title || title.length > 120 || !description || description.length > 2000)
       throw new AppError('Proposal title or description is invalid.', 422, 'B2B_PROPOSAL_INVALID');
-    rejectCustomerContact(`${title}\n${description}`);
+    rejectB2bPersonalContact(`${title}\n${description}`);
     if (/(?:[$€£]|\b(?:USD|KWD|KD|EUR|GBP)\s*\d|\d\s*(?:USD|KWD|KD|EUR|GBP)\b)/i.test(description))
       throw new AppError(
         'Collaboration proposals cannot include prices or financial commitments.',
@@ -396,6 +388,7 @@ export class B2bActivitiesService {
     details?: string | null;
   }) {
     if (input.businessId === input.targetBusinessId) throw denied();
+    if (input.details) rejectB2bPersonalContact(input.details);
     await this.db.transaction(async (tx) => {
       await requireActiveBusiness(tx, input.businessId);
       let exists = false;
@@ -501,6 +494,7 @@ export class B2bActivitiesService {
   }
 
   async listNotifications(businessId: string, userId: string, limit: number) {
+    requireAuthoritativeB2bVerification();
     return this.db
       .select({ notification: b2bNotifications, readAt: b2bNotificationReads.readAt })
       .from(b2bNotifications)
