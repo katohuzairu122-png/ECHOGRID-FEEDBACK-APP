@@ -180,7 +180,7 @@ test('D — refresh rotates credentials; logout revokes the issued session', asy
   expect(oldRefresh).toBeTruthy();
   await context.clearCookies({ name: '__Host-ff_customer_access' });
   await page.goto('/loyalty/session/refresh?next=%2Floyalty%2Fdashboard');
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   const afterRefresh = await context.cookies();
   const rotatedRefresh = afterRefresh.find(
     (cookie) => cookie.name === '__Host-ff_customer_refresh',
@@ -220,8 +220,8 @@ test('F — Settings phone verification uses the protected customer route and a 
   await expect(page.getByText('That code is not correct or has expired.', { exact: true })).toBeVisible();
   await page.getByLabel('Verification code').fill('123456');
   await page.getByRole('button', { name: 'Verify phone' }).click();
-  // Successful verification deliberately returns to the authorized dashboard destination.
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  // Successful verification returns through the legacy dashboard alias; wait for Community.
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
   await page.goto('/loyalty/dashboard/settings');
   await expect(page.getByText('Verified', { exact: true })).toHaveCount(2);
