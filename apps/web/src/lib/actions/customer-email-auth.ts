@@ -121,7 +121,7 @@ export async function loginWithEmailAction(_prev: EmailAuthState, formData: Form
   }
   const email = text(formData, 'email').toLowerCase();
   const password = String(formData.get('password') ?? '');
-  const next = safeInternalPath(String(formData.get('next') ?? '/loyalty/dashboard/community'), '/loyalty/dashboard/community');
+  const next = safeCustomerAuthPath(formData.get('next'));
   if (!EMAIL.test(email) || password.length === 0) return { error: 'invalid_credentials' };
   try {
     const failure = await signIn(email, password, 'login');
