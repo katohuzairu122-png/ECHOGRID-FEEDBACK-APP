@@ -18,6 +18,7 @@ import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 
@@ -371,6 +372,7 @@ const responseSchema = z
   .strict();
 
 b2bRoutes.post('/partnership-requests', requirePermission('b2b:manage'), async (c) => {
+  requireAuthoritativeB2bVerification();
   const body = await parseJsonBody(c.req.raw, requestSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
