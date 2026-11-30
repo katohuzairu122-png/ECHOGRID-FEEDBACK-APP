@@ -375,14 +375,16 @@ export class B2bActivitiesService {
     });
   }
 
-  async listProposals(businessId: string, partnershipId: string) {
+  async listProposals(businessId: string, partnershipId: string, limit: number, offset: number) {
     return this.db.transaction(async (tx) => {
       await activePartnership(tx, businessId, partnershipId);
       return tx
         .select()
         .from(b2bProposals)
         .where(eq(b2bProposals.partnershipId, partnershipId))
-        .orderBy(desc(b2bProposals.createdAt), desc(b2bProposals.id));
+        .orderBy(desc(b2bProposals.createdAt), desc(b2bProposals.id))
+        .limit(limit)
+        .offset(offset);
     });
   }
 
