@@ -52,7 +52,9 @@
     "termsHeading": "Conditions de participation, version {version}",
     "termsConsent": "J’ai lu et j’accepte ces conditions de participation.",
     "acceptTerms": "Accepter les conditions",
-    "withdrawn": "Retirée"
+    "withdrawn": "Retirée",
+    "readUnavailable": "Certaines informations du réseau professionnel sont temporairement indisponibles. Les sections vides peuvent être incomplètes.",
+    "reload": "Actualiser le réseau professionnel"
   },
   "conversation": {
     "title": "Espace de partenariat",
