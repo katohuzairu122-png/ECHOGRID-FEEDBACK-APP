@@ -9,12 +9,12 @@ import { publicApiFetch } from '@/lib/public-api-client';
 import { callCustomerAuthApi, isCustomerEmailAuthWebEnabled } from '@/lib/customer-email-auth-client';
 import { readRefreshResponse } from '@/lib/customer-session-bff';
 import { setRotatingCustomerSession } from '@/lib/customer-session';
-import { safeInternalPath } from '@/lib/safe-redirect';
+import { safeCustomerAuthPath } from '@/lib/safe-redirect';
 
 const CUSTOMER_TOKEN_MAX_AGE = 90 * 24 * 60 * 60;
 
 function safeNext(value: unknown): string {
-  return safeInternalPath(value, '/loyalty/dashboard/community');
+  return safeCustomerAuthPath(value);
 }
 
 function verificationErrorRedirect(
