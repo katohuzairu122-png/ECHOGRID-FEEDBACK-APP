@@ -91,7 +91,7 @@ async function maybe<T>(
     return { data: await apiFetch<T>(path, { businessId }), unavailable: false };
   } catch (error) {
     // A missing current-terms document is an expected pre-activation state.
-    const expectedAbsence = error instanceof ApiError && error.status === 404;
+    const expectedAbsence = options.allowNotFound === true && error instanceof ApiError && error.status === 404;
     return { data: null, unavailable: !expectedAbsence };
   }
 }
