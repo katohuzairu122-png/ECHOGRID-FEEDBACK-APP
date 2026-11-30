@@ -266,34 +266,19 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     });
   });
 
-  it('requires current consent and active participation, records opt-in, and permits immediate withdrawal', async () => {
+  it('fails closed on research opt-in while allowing immediate preference withdrawal', async () => {
     const path = '/b2b/research/preference';
-    const initial = await get(`${path}`, { token: token.ownerA!, businessId: ids.bizA });
+    const initial = await get(path, { token: token.ownerA!, businessId: ids.bizA });
     expect(initial.status).toBe(200);
     expect(initial.body.data).toMatchObject({ businessId: ids.bizA, status: 'opted_out' });
-    expect(
-      (
-        await post(`${path}/opt-in`, {
-          token: token.ownerA!,
-          businessId: ids.bizA,
-          body: { consentVersion: 'b2b-research-invitations-v1' },
-        })
-      ).status,
-    ).toBe(409);
 
-    await makePartnership();
     const optedIn = await post(`${path}/opt-in`, {
       token: token.ownerA!,
       businessId: ids.bizA,
       body: { consentVersion: 'b2b-research-invitations-v1' },
     });
-    expect(optedIn.status).toBe(200);
-    expect(optedIn.body.data).toMatchObject({
-      businessId: ids.bizA,
-      status: 'opted_in',
-      consentVersion: 'b2b-research-invitations-v1',
-    });
-    expect((optedIn.body.data as { consentedAt?: string }).consentedAt).toBeTruthy();
+    expect(optedIn.status).toBe(503);
+    expect(optedIn.body.error?.code).toBe('B2B_VERIFICATION_UNAVAILABLE');
 
     const withdrawn = await post(`${path}/withdraw`, {
       token: token.ownerA!,
@@ -311,16 +296,13 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       `SELECT event_type, actor_user_id FROM b2b_research_consent_events WHERE business_id=$1 ORDER BY created_at, id`,
       [ids.bizA],
     );
-    expect(events.rows.map((row) => row.event_type)).toEqual(['opted_in', 'withdrawn']);
+    expect(events.rows.map((row) => row.event_type)).toEqual(['withdrawn']);
     expect(events.rows.every((row) => row.actor_user_id === ids.ownerA)).toBe(true);
     const audits = await client.query(
       `SELECT action, entity_id FROM audit_log WHERE business_id=$1 AND entity_type='b2b_research_participation' ORDER BY created_at`,
       [ids.bizA],
     );
-    expect(audits.rows.map((row) => row.action)).toEqual([
-      'b2b.research_invitation_opted_in',
-      'b2b.research_invitation_withdrawn',
-    ]);
+    expect(audits.rows.map((row) => row.action)).toEqual(['b2b.research_invitation_withdrawn']);
     expect(audits.rows.every((row) => row.entity_id === ids.bizA)).toBe(true);
   });
 
