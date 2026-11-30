@@ -9,7 +9,7 @@ interface LoyaltyLoginPageProps {
 
 export default async function LoyaltyLoginPage({ searchParams }: LoyaltyLoginPageProps) {
   const { next, phone, error, method } = await searchParams;
-  const safeNext = safeInternalPath(next, '/loyalty/dashboard');
+  const safeNext = safeInternalPath(next, '/loyalty/dashboard/community');
   const emailEnabled = isCustomerEmailAuthWebEnabled();
   if (emailEnabled && method !== 'phone') return <EmailLoginForm next={safeNext} />;
   return (

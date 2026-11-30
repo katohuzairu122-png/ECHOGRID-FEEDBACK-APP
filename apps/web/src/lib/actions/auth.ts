@@ -316,5 +316,5 @@ export async function logoutAction(): Promise<void> {
   }
 
   await clearSession();
-  redirect('/login');
+  redirect('/');
 }

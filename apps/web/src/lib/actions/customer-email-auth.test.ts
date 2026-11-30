@@ -83,7 +83,7 @@ describe('customer email registration first step', () => {
     for (const next of ['/dashboard', '/dashboard/team', '/loyalty']) {
       h.api.mockClear();
       expect(await requestEmailRegistrationAction({}, signup({ next }))).toEqual({ sent: true });
-      expect(h.api.mock.calls[0]![1].body.next).toBe('/loyalty/dashboard');
+      expect(h.api.mock.calls[0]![1].body.next).toBe('/loyalty/dashboard/community');
     }
   });
 
@@ -121,7 +121,7 @@ describe('single-use email proof completion', () => {
   it('preserves a safe QR destination while rejecting an external redirect', async () => {
     h.api.mockResolvedValue({ status: 201, body: session });
     expect(await completeEmailRegistrationAction({}, form({ ...proof, next: 'https://evil.test' })))
-      .toEqual({ success: true, next: '/loyalty/dashboard' });
+      .toEqual({ success: true, next: '/loyalty/dashboard/community' });
   });
 
   it('does not create a browser session from malformed or unsuccessful API responses', async () => {
@@ -164,7 +164,12 @@ describe('returning customer password login', () => {
   });
 
   it('revokes the existing rotating session when signing out', async () => {
-    await expect(endRotatingCustomerSessionAction()).rejects.toThrow('REDIRECT:/loyalty/login');
+    await expect(endRotatingCustomerSessionAction()).rejects.toThrow('REDIRECT:/');
     expect(h.revoke).toHaveBeenCalledTimes(1);
   });
 });
+
+ it('defaults ordinary email login to Community', async () => {
+    h.api.mockResolvedValue({ status: 200, body: session });
+    expect(await loginWithEmailAction({}, form({ email: 'new@example.test', password: 'registered-password' }))).toEqual({ success: true, next: '/loyalty/dashboard/community' });
+  });

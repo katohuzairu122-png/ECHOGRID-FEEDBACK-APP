@@ -17,7 +17,7 @@ export default async function CustomerEmailLoginPage({
   const { next } = await searchParams;
   return (
     <EmailLoginForm
-      next={safeInternalPath(next, '/loyalty/dashboard')}
+      next={safeInternalPath(next, '/loyalty/dashboard/community')}
       recoveryEnabled={isCustomerRecoveryWebEnabled()}
     />
   );

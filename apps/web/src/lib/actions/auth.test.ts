@@ -222,7 +222,7 @@ describe('logoutAction', () => {
     await logoutAction();
 
     expect(clearSessionMock).toHaveBeenCalledOnce();
-    expect(redirectMock).toHaveBeenCalledWith('/login');
+    expect(redirectMock).toHaveBeenCalledWith('/');
   });
 
   it('clears the local session without calling the API when no refresh token exists', async () => {
@@ -232,7 +232,7 @@ describe('logoutAction', () => {
 
     expect(fetch).not.toHaveBeenCalled();
     expect(clearSessionMock).toHaveBeenCalledOnce();
-    expect(redirectMock).toHaveBeenCalledWith('/login');
+    expect(redirectMock).toHaveBeenCalledWith('/');
   });
 
   it('revokes the stashed administrator credential before ending impersonation', async () => {
@@ -248,7 +248,7 @@ describe('logoutAction', () => {
       }),
     );
     expect(clearSessionMock).toHaveBeenCalledOnce();
-    expect(redirectMock).toHaveBeenCalledWith('/login');
+    expect(redirectMock).toHaveBeenCalledWith('/');
   });
 
   it('preserves the impersonation and administrator stash when revocation fails', async () => {

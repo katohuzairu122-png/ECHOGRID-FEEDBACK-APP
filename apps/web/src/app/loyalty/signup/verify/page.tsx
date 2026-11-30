@@ -10,5 +10,5 @@ export const dynamic = 'force-dynamic';
 export default async function CustomerSignupVerifyPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   if (!isCustomerEmailAuthWebEnabled()) notFound();
   const { next } = await searchParams;
-  return <SignupVerifyForm next={safeInternalPath(next, '/loyalty/dashboard')} minLength={getCustomerPasswordMinLength() ?? undefined} />;
+  return <SignupVerifyForm next={safeInternalPath(next, '/loyalty/dashboard/community')} minLength={getCustomerPasswordMinLength() ?? undefined} />;
 }

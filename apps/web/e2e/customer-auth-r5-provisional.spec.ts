@@ -116,7 +116,7 @@ test('B/G — email proof completes once, creates a rotating session, and reject
   await expect(page.getByLabel('Email')).toHaveCount(0);
   await expect(page.getByLabel('Choose a password')).toHaveCount(0);
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
   const issued = await context.cookies();
   const sessions = issued.filter((cookie) => cookie.name.startsWith('__Host-ff_customer_'));
@@ -157,7 +157,7 @@ test('C — password login rejects wrong credentials generically and accepts the
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   expect(
     (await page.context().cookies()).some((cookie) => cookie.name === '__Host-ff_customer_access'),
   ).toBe(true);
@@ -171,7 +171,7 @@ test('D — refresh rotates credentials; logout revokes the issued session', asy
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
   const beforeRefresh = await context.cookies();
   const oldRefresh = beforeRefresh.find(
@@ -190,7 +190,7 @@ test('D — refresh rotates credentials; logout revokes the issued session', asy
 
   const issued = afterRefresh;
   await page.getByRole('button', { name: 'Log out' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/login/);
+  await expect(page).toHaveURL(url => url.pathname === '/');
   await context.clearCookies();
   await context.addCookies(issued);
   await page.goto('/loyalty/session/refresh?next=%2Floyalty%2Fdashboard');
@@ -204,7 +204,7 @@ test('F — Settings phone verification uses the protected customer route and a 
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
   await page.goto('/loyalty/dashboard/settings');
   await expect(page.getByRole('heading', { name: 'Account settings' })).toBeVisible();
@@ -303,7 +303,7 @@ test('F — legacy phone customer upgrades on the original identity with members
   await page.getByLabel('Email').fill(legacyEmail);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   await page.goto('/loyalty/dashboard/settings');
   await expect(page.getByLabel('Name')).toHaveValue('Legacy Customer Restored');
   const after = await readSnapshot();
@@ -338,7 +338,7 @@ test('E — recovery verifies independent email and phone factors, resets passwo
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   const passwordBeforeRecovery = await page.request.post(
     'http://127.0.0.1:8792/__test/password-hash-check',
     {
@@ -481,7 +481,7 @@ test('E — recovery verifies independent email and phone factors, resets passwo
   await page.getByLabel('Password').fill(newPassword);
   await page.getByRole('button', { name: 'Sign in' }).click();
   try {
-    await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+    await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   } catch {
     throw new Error(`Post-reset password login rendered: ${await page.locator('body').innerText()}`);
   }
@@ -503,7 +503,7 @@ test('F/G — QR destination survives sign-in and an external destination is san
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
 
   await page.goto('/loyalty/login/email?next=https%3A%2F%2Fevil.example%2Fsteal');
-  await expect(page.locator('input[name="next"]')).toHaveValue('/loyalty/dashboard');
+  await expect(page.locator('input[name="next"]')).toHaveValue('/loyalty/dashboard/community');
 });
 
 test('G — duplicate and unknown registration requests use the same confirmation response', async ({

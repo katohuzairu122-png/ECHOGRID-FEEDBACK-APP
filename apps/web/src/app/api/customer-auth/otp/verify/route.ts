@@ -14,7 +14,7 @@ import { safeInternalPath } from '@/lib/safe-redirect';
 const CUSTOMER_TOKEN_MAX_AGE = 90 * 24 * 60 * 60;
 
 function safeNext(value: unknown): string {
-  return safeInternalPath(value, '/loyalty/dashboard');
+  return safeInternalPath(value, '/loyalty/dashboard/community');
 }
 
 function verificationErrorRedirect(
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const phone = request.cookies.get(CUSTOMER_PENDING_PHONE_COOKIE)?.value.trim() ?? '';
   let submittedPhone = '';
   let code = '';
-  let next = '/loyalty/dashboard';
+  let next = '/loyalty/dashboard/community';
 
   try {
     if (isFormPost) {
