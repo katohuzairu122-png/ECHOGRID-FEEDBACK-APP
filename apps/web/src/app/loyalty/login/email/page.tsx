@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { EmailLoginForm } from './email-login-form';
-import { safeInternalPath } from '@/lib/safe-redirect';
+import { safeCustomerAuthPath } from '@/lib/safe-redirect';
 import {
   isCustomerEmailAuthWebEnabled,
   isCustomerRecoveryWebEnabled,
@@ -17,7 +17,7 @@ export default async function CustomerEmailLoginPage({
   const { next } = await searchParams;
   return (
     <EmailLoginForm
-      next={safeInternalPath(next, '/loyalty/dashboard/community')}
+      next={safeCustomerAuthPath(next)}
       recoveryEnabled={isCustomerRecoveryWebEnabled()}
     />
   );
