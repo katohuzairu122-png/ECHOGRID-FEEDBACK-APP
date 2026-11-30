@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import type { CustomerAuthResponse } from '@echo-grid-feedback/shared-types';
 import { publicApiFetch } from '@/lib/public-api-client';
 import { ApiError } from '@/lib/api-client';
-import { safeInternalPath } from '@/lib/safe-redirect';
+import { safeCustomerAuthPath } from '@/lib/safe-redirect';
 import {
   setCustomerSession,
   setPendingCustomerPhone,
@@ -65,8 +65,7 @@ export async function verifyOtpAction(
 ): Promise<OtpVerifyState> {
   const phone = (await getPendingCustomerPhone()) ?? '';
   const code = String(formData.get('code') ?? '').trim();
-  const requestedNext = String(formData.get('next') ?? '/loyalty/dashboard/community');
-  const next = safeInternalPath(requestedNext, '/loyalty/dashboard/community');
+  const next = safeCustomerAuthPath(formData.get('next'));
 
   let result: CustomerAuthResponse;
   try {
