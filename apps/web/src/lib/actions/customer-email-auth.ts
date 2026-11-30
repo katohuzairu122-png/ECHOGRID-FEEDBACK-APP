@@ -5,7 +5,7 @@ import { callCustomerAuthApi, isCustomerEmailAuthWebEnabled } from '@/lib/custom
 import { readRefreshResponse } from '@/lib/customer-session-bff';
 import { setRotatingCustomerSession } from '@/lib/customer-session';
 import { revokeRotatingCustomerSession } from '@/lib/customer-session-refresh';
-import { safeInternalPath } from '@/lib/safe-redirect';
+import { safeCustomerAuthPath } from '@/lib/safe-redirect';
 import { getCustomerPasswordMinLength, passwordLength } from '@/lib/customer-password-policy';
 import { logEmailAuthWebUnavailable, type EmailAuthWebAction } from '@/lib/customer-email-auth-diagnostics';
 
@@ -55,8 +55,7 @@ export async function requestEmailRegistrationAction(_prev: EmailAuthState, form
   if (minLength !== null && passwordLength(password) < minLength) return { error: 'password_too_short', minLength };
   // The API only accepts customer destinations (/loyalty/...); a staff destination such as /dashboard (carried over from a business
   // login link) would be rejected with 400 and show a generic "check the details" error, so fall back to the customer home.
-  const requestedNext = safeInternalPath(String(formData.get('next') ?? '/loyalty/dashboard'), '/loyalty/dashboard');
-  const next = requestedNext.startsWith('/loyalty/') ? requestedNext : '/loyalty/dashboard';
+  const next = safeCustomerAuthPath(formData.get('next'));
   try {
     // Transmit signup fields only to the attribution-protected API. The API hashes and
     // encrypts them before emailing the confirmation; no raw password is persisted.
@@ -94,7 +93,7 @@ export async function completeEmailRegistrationAction(_prev: EmailAuthState, for
     return { error: 'unavailable' };
   }
   const [challengeId = '', proof = ''] = text(formData, 'challenge').split('.');
-  const next = safeInternalPath(String(formData.get('next') ?? '/loyalty/dashboard'), '/loyalty/dashboard');
+  const next = safeCustomerAuthPath(formData.get('next'));
   if (!challengeId || !proof) return { error: 'invalid_input' };
   try {
     // The original signup fields are sealed in the challenge. Confirmation never resubmits a password.
@@ -122,7 +121,7 @@ export async function loginWithEmailAction(_prev: EmailAuthState, formData: Form
   }
   const email = text(formData, 'email').toLowerCase();
   const password = String(formData.get('password') ?? '');
-  const next = safeInternalPath(String(formData.get('next') ?? '/loyalty/dashboard'), '/loyalty/dashboard');
+  const next = safeCustomerAuthPath(formData.get('next'));
   if (!EMAIL.test(email) || password.length === 0) return { error: 'invalid_credentials' };
   try {
     const failure = await signIn(email, password, 'login');
@@ -136,5 +135,5 @@ export async function loginWithEmailAction(_prev: EmailAuthState, formData: Form
 /** Revokes a rotating session on the server (best effort) and always clears this device's cookies. */
 export async function endRotatingCustomerSessionAction(): Promise<void> {
   await revokeRotatingCustomerSession();
-  redirect('/loyalty/login');
+  redirect('/');
 }

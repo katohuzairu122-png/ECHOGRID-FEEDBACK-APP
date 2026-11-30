@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { safeInternalPath } from './safe-redirect';
+import { safeCustomerAuthPath, safeInternalPath } from './safe-redirect';
 
 const FALLBACK = '/fallback';
 
@@ -55,5 +55,20 @@ describe('safeInternalPath', () => {
 
   it('uses the caller-supplied fallback', () => {
     expect(safeInternalPath('//evil.test', '/loyalty/dashboard')).toBe('/loyalty/dashboard');
+  });
+});
+
+describe('safeCustomerAuthPath', () => {
+  it.each([
+    ['/loyalty/dashboard', '/loyalty/dashboard/community'],
+    ['/dashboard', '/loyalty/dashboard/community'],
+    ['/loyalty', '/loyalty/dashboard/community'],
+    ['/loyalty/dashboard?tab=feed', '/loyalty/dashboard/community?tab=feed'],
+    ['/loyalty/dashboard/settings', '/loyalty/dashboard/settings'],
+    ['/loyalty/qr/branch-token', '/loyalty/qr/branch-token'],
+    ['https://evil.test', '/loyalty/dashboard/community'],
+    [undefined, '/loyalty/dashboard/community'],
+  ])('normalizes %s to %s', (value, expected) => {
+    expect(safeCustomerAuthPath(value)).toBe(expected);
   });
 });

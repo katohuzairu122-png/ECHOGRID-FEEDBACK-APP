@@ -201,12 +201,12 @@ test('sign-in keeps secure return URLs and never leaves the site; the new defaul
   await signIn('/dashboard/feedback'); // an authorized deep link is honoured
   await expect(page).toHaveURL('/dashboard/feedback');
   await page.getByRole('button', { name: 'Log out' }).click();
-  await expect(page).toHaveURL(/\/login/);
+  await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('//evil.example/phish'); // an open-redirect attempt falls back to the normal home
   await expect(page).toHaveURL('/dashboard/community');
   expect(new URL(page.url()).origin).toBe('http://localhost:3000');
   await page.getByRole('button', { name: 'Log out' }).click();
-  await expect(page).toHaveURL(/\/login/);
+  await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('/dashboard'); // the ordinary destination
   await expect(page).toHaveURL('/dashboard/community');
 });

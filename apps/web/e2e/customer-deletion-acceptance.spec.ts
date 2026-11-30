@@ -38,7 +38,7 @@ test('CUST-DEL-02 — password step-up, request, revocation, restricted dashboar
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
   await page.goto(await registrationLink(page));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
   await page.goto('/loyalty/dashboard/settings');
   await expect(page.getByRole('heading', { name: 'Delete my account data' })).toBeVisible();
@@ -74,7 +74,7 @@ test('CUST-DEL-02 — password step-up, request, revocation, restricted dashboar
   await page.goto('/loyalty/dashboard');
   await expect(page).toHaveURL(/\/loyalty\/deletion\/pending/);
   await page.getByRole('button', { name: 'Restore my account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   await page.goto('/loyalty/dashboard/settings');
   await expect(page.getByRole('heading', { name: 'Delete my account data' })).toBeVisible();
 });

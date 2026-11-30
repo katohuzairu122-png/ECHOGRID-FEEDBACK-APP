@@ -47,7 +47,7 @@ test('email login rejects an external return destination before credentials are 
 
   await page.goto('/loyalty/login/email?next=https%3A%2F%2Fevil.example%2Fsteal');
   const next = await page.locator('input[name="next"]').inputValue();
-  expect(next).toBe('/loyalty/dashboard');
+  expect(next).toBe('/loyalty/dashboard/community');
   expect(new URL(next, origin!).origin).toBe(origin!.origin);
 });
 
@@ -99,7 +99,7 @@ test('email login rejects protocol-relative and encoded backslash return-target 
   ];
   for (const target of unsafeTargets) {
     await page.goto(`/loyalty/login/email?next=${encodeURIComponent(target)}`);
-    await expect(page.locator('input[name="next"]')).toHaveValue('/loyalty/dashboard');
+    await expect(page.locator('input[name="next"]')).toHaveValue('/loyalty/dashboard/community');
   }
 });
 

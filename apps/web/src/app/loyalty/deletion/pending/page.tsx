@@ -10,7 +10,7 @@ import { CustomerDeletionRestoreForm } from './restore-form';
 export const dynamic = 'force-dynamic';
 
 export default async function CustomerDeletionPendingPage() {
-  if (!isCustomerDeletionWebEnabled()) redirect('/loyalty/dashboard');
+  if (!isCustomerDeletionWebEnabled()) redirect('/loyalty/dashboard/community');
   if (!(await hasCustomerSession())) redirect('/loyalty/login?next=%2Floyalty%2Fdeletion%2Fpending');
   const status = await getCustomerDeletionStatus();
   if (status.status !== 'pending') redirect('/loyalty/dashboard');

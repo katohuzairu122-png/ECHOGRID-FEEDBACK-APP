@@ -83,7 +83,7 @@ describe('loyalty OTP verification route', () => {
       vi.mocked(publicApiFetch).mockResolvedValue({ accessToken: 'customer-token' });
       const response = await POST(request({ code: '123456', next: badNext }));
       expect(response.status).toBe(303);
-      expect(response.headers.get('location')).toBe('https://echo-grid.uk/loyalty/dashboard');
+      expect(response.headers.get('location')).toBe('https://echo-grid.uk/loyalty/dashboard/community');
     },
   );
   it('upgrades a fresh phone OTP to a rotating session when email auth is enabled', async () => {

@@ -84,9 +84,10 @@ export async function restoreCustomerDeletionAction(
     const restored = await callCustomerAuthApi('/customer-account/deletion/restore', { bearer: token });
     if (restored.status !== 200) return { error: 'unavailable' };
     revalidatePath('/loyalty/dashboard');
+    revalidatePath('/loyalty/dashboard/community');
   } catch (error) {
     rethrowControlFlow(error);
     return { error: 'unavailable' };
   }
-  redirect('/loyalty/dashboard');
+  redirect('/loyalty/dashboard/community');
 }
