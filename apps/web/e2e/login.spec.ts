@@ -38,6 +38,8 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await expect(page).toHaveURL(/\/dashboard$/);
   await collapseDevelopmentBadge(page);
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === '/');
+  await page.getByRole('link', { name: /^sign in$/i }).click();
   await expect(page).toHaveURL(/\/login$/);
 
   await page.getByLabel('Email', { exact: true }).fill(email);
@@ -65,7 +67,7 @@ test('landing sign in, registration, failed login, session login, logout and pro
   expect(session.every((cookie) => cookie.httpOnly && cookie.sameSite === 'Lax')).toBe(true);
   await collapseDevelopmentBadge(page);
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(page).toHaveURL(url => url.pathname === '/');
   expect((await context.cookies()).filter((cookie) => cookie.name.startsWith('ff_'))).toHaveLength(
     0,
   );
