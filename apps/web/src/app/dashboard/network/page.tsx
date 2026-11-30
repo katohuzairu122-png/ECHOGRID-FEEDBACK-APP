@@ -89,7 +89,7 @@ function parseOffset(value?: string): number {
 
 function pageHref(
   filters: { q?: string; categoryId?: string; city?: string; countryCode?: string },
-  offsetKey: 'directoryOffset' | 'incomingOffset' | 'outgoingOffset' | 'partnershipOffset',
+  offsetKey: 'directoryOffset' | 'incomingOffset' | 'outgoingOffset' | 'partnershipOffset' | 'notificationOffset',
   offset: number,
 ): string {
   const params = new URLSearchParams();
@@ -127,6 +127,7 @@ export default async function BusinessNetworkPage({
     incomingOffset?: string;
     outgoingOffset?: string;
     partnershipOffset?: string;
+    notificationOffset?: string;
     error?: string;
   }>;
 }) {
@@ -143,6 +144,7 @@ export default async function BusinessNetworkPage({
   const incomingOffset = parseOffset(filters?.incomingOffset);
   const outgoingOffset = parseOffset(filters?.outgoingOffset);
   const partnershipOffset = parseOffset(filters?.partnershipOffset);
+  const notificationOffset = parseOffset(filters?.notificationOffset);
   const [
     participationRead,
     currentTermsRead,
@@ -166,7 +168,7 @@ export default async function BusinessNetworkPage({
     maybe<Page<Request>>(`/b2b/partnership-requests/incoming?limit=20&offset=${incomingOffset}`, business.id),
     maybe<Page<Request>>(`/b2b/partnership-requests/outgoing?limit=20&offset=${outgoingOffset}`, business.id),
     maybe<Page<Partnership>>(`/b2b/partnerships?limit=20&offset=${partnershipOffset}`, business.id),
-    maybe<Page<Notice>>('/b2b/notifications?limit=20', business.id),
+    maybe<Page<Notice>>(`/b2b/notifications?limit=20&offset=${notificationOffset}`, business.id),
     maybe<{ data: Unread[] }>('/b2b/unread', business.id),
   ]);
   const reads = [
@@ -633,6 +635,20 @@ export default async function BusinessNetworkPage({
               </li>
             ))}
           </ul>
+          {(notificationOffset > 0 || notifications.page.hasMore) && (
+            <nav aria-label={t('notifications')} className="mt-4 flex gap-3">
+              {notificationOffset > 0 && (
+                <Link href={pageHref(filters ?? {}, 'notificationOffset', Math.max(0, notificationOffset - 20))}>
+                  {t('previousPage')}
+                </Link>
+              )}
+              {notifications.page.hasMore && (
+                <Link href={pageHref(filters ?? {}, 'notificationOffset', notificationOffset + 20)}>
+                  {t('nextPage')}
+                </Link>
+              )}
+            </nav>
+          )}
         )}
       </section>
     </main>
