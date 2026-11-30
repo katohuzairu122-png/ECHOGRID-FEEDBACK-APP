@@ -54,7 +54,10 @@
     "acceptTerms": "Aceptar términos",
     "withdrawn": "Retirada",
     "readUnavailable": "Parte de la información de la Red empresarial no está disponible temporalmente. Las secciones vacías pueden estar incompletas.",
-    "reload": "Recargar la Red empresarial"
+    "reload": "Recargar la Red empresarial",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "directoryPagination": "Páginas del directorio de empresas"
   },
   "conversation": {
     "title": "Espacio de alianza",
