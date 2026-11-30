@@ -574,6 +574,7 @@ export default async function BusinessNetworkPage({
         {!partnerships?.data.length ? (
           <p className="mt-3">{t('empty')}</p>
         ) : (
+          <>
           <ul className="mt-3 divide-y">
             {partnerships.data.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
@@ -649,6 +650,7 @@ export default async function BusinessNetworkPage({
               )}
             </nav>
           )}
+          </>
         )}
       </section>
     </main>
