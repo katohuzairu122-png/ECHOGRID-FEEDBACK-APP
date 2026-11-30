@@ -528,6 +528,20 @@ export default async function BusinessNetworkPage({
             ))}
           </ul>
         )}
+        {directory && (directoryOffset > 0 || directory.page.hasMore) && (
+          <nav aria-label={t('directoryPagination')} className="mt-4 flex gap-3">
+            {directoryOffset > 0 && (
+              <Link href={pageHref(filters ?? {}, 'directoryOffset', Math.max(0, directoryOffset - 20))}>
+                {t('previousPage')}
+              </Link>
+            )}
+            {directory.page.hasMore && (
+              <Link href={pageHref(filters ?? {}, 'directoryOffset', directoryOffset + 20)}>
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
+        )}
       </section>
       <div className="grid gap-6 md:grid-cols-2">
         <RequestList
