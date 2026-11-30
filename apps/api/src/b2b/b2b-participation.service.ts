@@ -1,6 +1,7 @@
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 import {
   auditLog,
   b2bModerationActions,
@@ -43,7 +44,10 @@ async function digestTerms(text: string): Promise<string> {
 }
 
 export class B2bParticipationService {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly requireBusinessVerification = requireAuthoritativeB2bVerification,
+  ) {}
 
   private async requireActivePlatformAdmin(tx: Pick<Database, 'query'>, userId: string) {
     const admin = await tx.query.users.findFirst({ where: eq(users.id, userId) });
@@ -386,6 +390,7 @@ export class B2bParticipationService {
     termsVersion: string;
     acceptanceRef: string;
   }) {
+    this.requireBusinessVerification();
     return this.db.transaction(async (tx) => {
       await this.requireActivePlatformAdmin(tx, input.platformAdminId);
       const [business] = await tx
