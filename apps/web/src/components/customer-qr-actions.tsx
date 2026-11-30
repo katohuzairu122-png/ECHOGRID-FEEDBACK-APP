@@ -3,7 +3,7 @@ import { resolveOptionalQrActions } from '@/lib/optional-qr-actions';
 import { JoinQrMembership } from './join-qr-membership';
 
 export async function CustomerQrActions({ token }: { token: string }) {
-  const next = `/feedback/${encodeURIComponent(token)}`;
+  const next = `/loyalty/${encodeURIComponent(token)}`;
   const result = await resolveOptionalQrActions(token);
   if (!result) {
     return (
@@ -15,7 +15,7 @@ export async function CustomerQrActions({ token }: { token: string }) {
           href={`/loyalty/login?next=${encodeURIComponent(next)}`}
           className="rounded-lg border px-5 py-3"
         >
-          Sign in for eligible loyalty actions
+          Sign in to your account
         </Link>
       </nav>
     );
@@ -63,7 +63,7 @@ export async function CustomerQrActions({ token }: { token: string }) {
           href={`/loyalty/${encodeURIComponent(token)}`}
           className="rounded-lg border px-5 py-3"
         >
-          Check in
+          Open customer QR
         </Link>
       )}
       {actions.has('SETTLE_ORPHAN_REWARD') && (

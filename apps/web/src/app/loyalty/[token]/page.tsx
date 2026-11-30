@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { resolveSupportedLocale, type QrResolveDto } from '@echo-grid-feedback/shared-types';
 import { publicApiFetch } from '@/lib/public-api-client';
@@ -8,6 +8,7 @@ import { loadMessages } from '@/i18n/load-messages';
 import { getLocaleOverride } from '@/lib/customer-language';
 import { LanguageSelector } from '@/components/language-selector';
 import { formats } from '@/i18n/formats';
+import { resolveOptionalQrActions } from '@/lib/optional-qr-actions';
 import { CheckinPanel } from './checkin-panel';
 
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,8 @@ interface LoyaltyCheckinPageProps {
  * customer cookie written immediately before the OTP redirect.
  */
 export default async function LoyaltyCheckinPage({ params, searchParams }: LoyaltyCheckinPageProps) {
-  const [{ token }, query] = await Promise.all([params, searchParams]);
+  const { token } = await params;
+  void searchParams;
 
   let qr: QrResolveDto;
   try {
@@ -37,6 +39,8 @@ export default async function LoyaltyCheckinPage({ params, searchParams }: Loyal
   }
 
   const signedIn = await hasCustomerSession();
+  const resolved = signedIn ? await resolveOptionalQrActions(token) : null;
+  if (resolved?.actions.includes('OPEN_LOYALTY_CARD')) redirect('/loyalty/dashboard/qr');
 
   const locale = resolveSupportedLocale((await getLocaleOverride()) ?? qr.defaultLocale);
   const messages = await loadMessages(locale);
@@ -50,9 +54,8 @@ export default async function LoyaltyCheckinPage({ params, searchParams }: Loyal
         token={token}
         branchName={qr.branchName}
         businessName={qr.businessName}
-        signedIn={signedIn}
-        feedbackReceived={query.feedback === 'received'}
-        autoCheckin={query.autocheckin === '1'}
+        signedIn={Boolean(resolved)}
+        canJoin={Boolean(resolved?.actions.includes('JOIN_LOYALTY'))}
       />
     </NextIntlClientProvider>
   );
