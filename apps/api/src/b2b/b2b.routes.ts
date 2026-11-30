@@ -614,28 +614,43 @@ b2bRoutes.post('/notifications/:id/read', requirePermission('b2b:view'), async (
 });
 
 b2bRoutes.get('/partnerships/:id/messages', requirePermission('b2b:message'), async (c) => {
-  const pagination = parseListPagination(new URL(c.req.url).searchParams, 100);
-  const before = new URL(c.req.url).searchParams.get('before') ?? undefined;
-  if (before && Number.isNaN(Date.parse(before)))
+  const params = new URL(c.req.url).searchParams;
+  const pagination = parseListPagination(params, 100);
+  const before = params.get('before') ?? undefined;
+  const beforeId = params.get('beforeId') ?? undefined;
+  if (
+    (before && Number.isNaN(Date.parse(before))) ||
+    (beforeId && !z.string().uuid().safeParse(beforeId).success) ||
+    (beforeId && !before)
+  )
     throw new AppError('Invalid message cursor.', 400, 'B2B_CURSOR_INVALID');
+  const limit = pagination.limit ?? 50;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const service = new B2bActivitiesService(db);
-    const data = await service.listMessages({
+    const rows = await service.listMessages({
       businessId: c.get('businessId'),
       userId: c.get('userId'),
       partnershipId: c.req.param('id'),
-      limit: pagination.limit ?? 50,
+      limit,
+      probeMore: true,
       ...(before ? { before } : {}),
+      ...(beforeId ? { beforeId } : {}),
     });
+    const hasMore = rows.length > limit;
+    const data = rows.slice(0, limit);
+    const lastMessage = data[data.length - 1];
+    const nextCursor =
+      hasMore && lastMessage
+        ? { before: lastMessage.createdAt.toISOString(), beforeId: lastMessage.id }
+        : null;
     const unread = await service.unreadMessageCounts(c.get('businessId'), c.get('userId'));
     c.header('Cache-Control', 'no-store');
-    return ok(c, { data, unread });
+    return ok(c, { data, unread, page: { limit, hasMore, nextCursor } });
   } finally {
     c.executionCtx.waitUntil(close());
   }
 });
-
 b2bRoutes.post('/partnerships/:id/messages', requirePermission('b2b:message'), async (c) => {
   const body = await parseJsonBody(c.req.raw, messageSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
