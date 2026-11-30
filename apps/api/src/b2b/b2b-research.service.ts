@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import {
   auditLog,
@@ -14,6 +14,7 @@ import {
   surveyVersions,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
+import { isUniqueViolation } from '../lib/pg-errors';
 import {
   resolveB2bResearchDisclosurePolicy,
   type B2bResearchPolicyEnv,
@@ -449,91 +450,119 @@ export class B2bResearchService {
     actorUserId: string;
     env: B2bResearchPolicyEnv;
   }) {
-    return this.db.transaction(async (tx) => {
-      const [request] = await tx
-        .select()
-        .from(b2bResearchRequests)
-        .where(eq(b2bResearchRequests.id, input.requestId))
-        .for('update');
-      if (!request || request.status !== 'closed')
-        throw new AppError(
-          'Only closed research requests can be reported.',
-          409,
-          'B2B_RESEARCH_REQUEST_NOT_CLOSED',
-        );
-      if (request.reportJson) return request.reportJson;
-      const policy = resolveB2bResearchDisclosurePolicy(input.env);
-      if (!policy.enabled)
-        throw new AppError(
-          'Research publication is disabled or its privacy policy is incomplete.',
-          503,
-          'B2B_RESEARCH_PUBLICATION_DISABLED',
-        );
-      const questions = await this.getEligibleQuestions(request.surveyVersionId);
-      const rows = await tx
-        .select({
-          answers: b2bResearchResponses.answers,
-          businessId: b2bResearchResponses.businessId,
-        })
-        .from(b2bResearchResponses)
-        .innerJoin(
-          businesses,
-          and(
-            eq(businesses.id, b2bResearchResponses.businessId),
-            eq(businesses.status, 'active'),
-            isNull(businesses.deletedAt),
-          ),
-        )
-        .innerJoin(
-          b2bParticipations,
-          and(
-            eq(b2bParticipations.businessId, businesses.id),
-            eq(b2bParticipations.status, 'active'),
-          ),
-        )
-        .innerJoin(
-          b2bResearchParticipations,
-          and(
-            eq(b2bResearchParticipations.businessId, businesses.id),
-            eq(b2bResearchParticipations.status, 'opted_in'),
-          ),
-        )
-        .where(
-          and(
-            eq(b2bResearchResponses.requestId, input.requestId),
-            isNull(b2bResearchResponses.withdrawnAt),
-          ),
-        );
-      const report = buildB2bResearchReport({
-        businessCount: new Set(rows.map((row) => row.businessId)).size,
-        responses: rows.map((row) => row.answers as Record<string, string | number | boolean>),
-        questions,
-        minGroupSize: policy.policy.minGroupSize,
-        disclosurePolicyVersion: policy.policy.disclosurePolicyVersion,
-      });
-      await tx
-        .update(b2bResearchRequests)
-        .set({ reportJson: report, reportCreatedAt: sql`now()`, updatedAt: sql`now()` })
-        .where(eq(b2bResearchRequests.id, input.requestId));
-      await tx.insert(b2bResearchRequestEvents).values({
-        requestId: input.requestId,
-        actorUserId: input.actorUserId,
-        eventType: 'report_released',
-      });
-      await tx.insert(auditLog).values({
-        businessId: null,
-        actorUserId: input.actorUserId,
-        action: 'b2b.research_report_released',
-        entityType: 'b2b_research_request',
-        entityId: input.requestId,
-        metadata: {
+    return this.db
+      .transaction(async (tx) => {
+        const [request] = await tx
+          .select()
+          .from(b2bResearchRequests)
+          .where(eq(b2bResearchRequests.id, input.requestId))
+          .for('update');
+        if (!request || request.status !== 'closed')
+          throw new AppError(
+            'Only closed research requests can be reported.',
+            409,
+            'B2B_RESEARCH_REQUEST_NOT_CLOSED',
+          );
+        if (request.reportJson) return request.reportJson;
+        const policy = resolveB2bResearchDisclosurePolicy(input.env);
+        if (!policy.enabled)
+          throw new AppError(
+            'Research publication is disabled or its privacy policy is incomplete.',
+            503,
+            'B2B_RESEARCH_PUBLICATION_DISABLED',
+          );
+        const [priorReport] = await tx
+          .select({ id: b2bResearchRequests.id })
+          .from(b2bResearchRequests)
+          .where(
+            and(
+              eq(b2bResearchRequests.surveyVersionId, request.surveyVersionId),
+              ne(b2bResearchRequests.id, request.id),
+              isNotNull(b2bResearchRequests.reportJson),
+            ),
+          )
+          .limit(1);
+        if (priorReport)
+          throw new AppError(
+            'A report has already been released for this survey version.',
+            409,
+            'B2B_RESEARCH_OVERLAPPING_QUERY',
+          );
+        const questions = await this.getEligibleQuestions(request.surveyVersionId);
+        const rows = await tx
+          .select({
+            answers: b2bResearchResponses.answers,
+            businessId: b2bResearchResponses.businessId,
+          })
+          .from(b2bResearchResponses)
+          .innerJoin(
+            businesses,
+            and(
+              eq(businesses.id, b2bResearchResponses.businessId),
+              eq(businesses.status, 'active'),
+              isNull(businesses.deletedAt),
+            ),
+          )
+          .innerJoin(
+            b2bParticipations,
+            and(
+              eq(b2bParticipations.businessId, businesses.id),
+              eq(b2bParticipations.status, 'active'),
+            ),
+          )
+          .innerJoin(
+            b2bResearchParticipations,
+            and(
+              eq(b2bResearchParticipations.businessId, businesses.id),
+              eq(b2bResearchParticipations.status, 'opted_in'),
+            ),
+          )
+          .where(
+            and(
+              eq(b2bResearchResponses.requestId, input.requestId),
+              isNull(b2bResearchResponses.withdrawnAt),
+            ),
+          );
+        const report = buildB2bResearchReport({
+          businessCount: new Set(rows.map((row) => row.businessId)).size,
+          responses: rows.map((row) => row.answers as Record<string, string | number | boolean>),
+          questions,
+          minGroupSize: policy.policy.minGroupSize,
           disclosurePolicyVersion: policy.policy.disclosurePolicyVersion,
-          reportShape: 'fixed_whole_request',
-          minimumDistinctBusinesses: policy.policy.minGroupSize,
-        },
+        });
+        await tx
+          .update(b2bResearchRequests)
+          .set({ reportJson: report, reportCreatedAt: sql`now()`, updatedAt: sql`now()` })
+          .where(eq(b2bResearchRequests.id, input.requestId));
+        await tx.insert(b2bResearchRequestEvents).values({
+          requestId: input.requestId,
+          actorUserId: input.actorUserId,
+          eventType: 'report_released',
+        });
+        await tx.insert(auditLog).values({
+          businessId: null,
+          actorUserId: input.actorUserId,
+          action: 'b2b.research_report_released',
+          entityType: 'b2b_research_request',
+          entityId: input.requestId,
+          metadata: {
+            disclosurePolicyVersion: policy.policy.disclosurePolicyVersion,
+            reportShape: 'fixed_whole_request',
+            minimumDistinctBusinesses: policy.policy.minGroupSize,
+          },
+        });
+        return report;
+      })
+      .catch((error: unknown) => {
+        if (!isUniqueViolation(error, ['b2b_research_requests_version_report_uq'])) {
+          throw error;
+        }
+        throw new AppError(
+          'A report has already been released for this survey version.',
+          409,
+          'B2B_RESEARCH_OVERLAPPING_QUERY',
+        );
       });
-      return report;
-    });
   }
 
   private async getEligibleQuestions(versionId: string) {

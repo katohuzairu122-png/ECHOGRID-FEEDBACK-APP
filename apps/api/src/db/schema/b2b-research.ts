@@ -96,6 +96,9 @@ export const b2bResearchRequests = pgTable(
   },
   (t) => [
     index('b2b_research_requests_status_idx').on(t.status, t.openedAt),
+    uniqueIndex('b2b_research_requests_version_report_uq')
+      .on(t.surveyVersionId)
+      .where(sql`${t.reportJson} IS NOT NULL`),
     check('b2b_research_requests_status_check', sql`${t.status} IN ('draft','open','closed')`),
     check(
       'b2b_research_requests_title_check',
