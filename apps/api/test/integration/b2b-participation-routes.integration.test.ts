@@ -290,7 +290,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       status: 'opted_out',
       consentVersion: null,
     });
-    expect((withdrawn.body.data as { withdrawnAt?: string }).withdrawnAt).toBeTruthy();
+    expect((withdrawn.body.data as { withdrawnAt?: string | null }).withdrawnAt).toBeNull();
 
     const events = await client.query(
       `SELECT event_type, actor_user_id FROM b2b_research_consent_events WHERE business_id=$1 ORDER BY created_at, id`,
