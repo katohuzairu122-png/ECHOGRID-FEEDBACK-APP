@@ -47,6 +47,17 @@ export async function joinLoyaltyAction(qrToken: string, consentAccepted: boolea
   return result.loyaltyAccount;
 }
 
+/** Enrollment-only UI adapter: preserves session redirects and returns a bounded error code. */
+export async function enrollFromQrAction(qrToken: string, consentAccepted: boolean): Promise<{ joined: boolean; phoneRequired?: boolean }> {
+  try {
+    await joinLoyaltyAction(qrToken, consentAccepted);
+    return { joined: true };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return { joined: false, phoneRequired: err instanceof ApiError && err.code === 'PHONE_VERIFICATION_REQUIRED' };
+  }
+}
+
 /**
  * CASHIER-AUTH-02D: the customer accepts a cashier-issued one-time invitation, signed in as themselves and with explicit consent. The
  * invitation (not this request) decides the business and branch; nothing the browser sends can choose them. Failures become serialisable

@@ -842,6 +842,7 @@
       "joinedBody": "You have joined {businessName}.",
       "joinedBodyGeneric": "You have joined the loyalty program.",
       "viewRewards": "View your rewards",
+        "openQr": "Open my QR",
       "alreadyMemberTitle": "You're already a member of {businessName}",
       "alreadyMemberBody": "Nothing more to do.",
       "invalidTitle": "This invitation is not valid",

@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { joinLoyaltyAction } from '@/lib/actions/loyalty-customer';
+import { enrollFromQrAction } from '@/lib/actions/loyalty-customer';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
 import { Button, buttonVariants, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -23,6 +23,7 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
   const [pending, startTransition] = useTransition();
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState(false);
+  const [phoneRequired, setPhoneRequired] = useState(false);
   const t = useTranslations('loyalty.customer.checkin');
   const join = useTranslations('loyalty.customer.join');
   const invite = useTranslations('loyalty.customer.invite');
@@ -46,10 +47,13 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
               <Button disabled={!consent || pending} onClick={() => {
                 if (!consent) return;
                 setError(false);
+                setPhoneRequired(false);
                 startTransition(async () => {
                   try {
-                    await joinLoyaltyAction(token, consent);
-                    navigateWithCommittedCookies('/loyalty/dashboard/qr');
+                    const result = await enrollFromQrAction(token, consent);
+                    if (result.joined) navigateWithCommittedCookies('/loyalty/dashboard/qr');
+                    else if (result.phoneRequired) setPhoneRequired(true);
+                    else setError(true);
                   } catch (err) {
                     rethrowControlFlow(err);
                     setError(true);
@@ -57,7 +61,7 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
                 });
               }}>{pending ? join('joining') : join('button')}</Button>
               {error && <p role="alert">{join('error')}</p>}
-              {error && <Link href={`/loyalty/dashboard/phone?next=${encodeURIComponent(here)}`}>{t('verifyPhoneLink')}</Link>}
+              {phoneRequired && <div role="alert"><p>{t('phoneRequired')}</p><Link href={`/loyalty/dashboard/phone?next=${encodeURIComponent(here)}`}>{t('verifyPhoneLink')}</Link></div>}
             </>
           ) : <p role="alert">{join('error')}</p>}
           {signedIn && <Link href="/loyalty/dashboard/community">Community</Link>}

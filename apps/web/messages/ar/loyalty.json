@@ -842,6 +842,7 @@
       "joinedBody": "لقد انضممت إلى {businessName}.",
       "joinedBodyGeneric": "لقد انضممت إلى برنامج الولاء.",
       "viewRewards": "عرض مكافآتك",
+        "openQr": "فتح رمز QR الخاص بي",
       "alreadyMemberTitle": "أنت عضو بالفعل في {businessName}",
       "alreadyMemberBody": "لا شيء آخر مطلوب.",
       "invalidTitle": "هذه الدعوة غير صالحة",

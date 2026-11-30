@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { renderWithIntl as render } from '@/test-utils';
 import type { AssistedInvitePreviewDto } from '@echo-grid-feedback/shared-types';
 
-const m = vi.hoisted(() => ({ join: vi.fn() }));
+const m = vi.hoisted(() => ({ join: vi.fn(), navigate: vi.fn() }));
+vi.mock('@/lib/browser-navigation', () => ({ navigateWithCommittedCookies: m.navigate }));
 vi.mock('@/lib/actions/loyalty-customer', () => ({ joinAssistedAction: m.join }));
 
 import { InvitePanel } from './invite-panel';
@@ -49,14 +50,15 @@ describe('customer invitation page (CASHIER-AUTH-02D)', () => {
     await user.click(screen.getByRole('button', { name: 'Join' }));
     await waitFor(() => expect(screen.getByText("You're in")).toBeInTheDocument());
     expect(m.join).toHaveBeenCalledExactlyOnceWith(TOKEN, true);
+    expect(m.navigate).toHaveBeenCalledWith('/loyalty/dashboard/qr');
     expect(screen.getByText('You have joined Echo Cafe.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View your rewards' })).toHaveAttribute('href', '/loyalty/dashboard/biz-1');
+    expect(screen.getByRole('link', { name: 'Open my QR' })).toHaveAttribute('href', '/loyalty/dashboard/qr');
   });
 
   it('an already-enrolled customer is told so and offered the rewards; nothing to accept', () => {
     render(ui({ preview: preview({ status: 'already_member' }) }));
     expect(screen.getByText("You're already a member of Echo Cafe")).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'View your rewards' })).toHaveAttribute('href', '/loyalty/dashboard/biz-1');
+    expect(screen.getByRole('link', { name: 'Open my QR' })).toHaveAttribute('href', '/loyalty/dashboard/qr');
     expect(screen.queryByRole('button', { name: 'Join' })).not.toBeInTheDocument();
   });
 
