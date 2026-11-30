@@ -568,13 +568,17 @@ b2bRoutes.get('/notifications', requirePermission('b2b:view'), async (c) => {
   const pagination = parseListPagination(new URL(c.req.url).searchParams, 100);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bActivitiesService(db).listNotifications(
+    const limit = pagination.limit ?? 50;
+    const offset = pagination.offset ?? 0;
+    const rows = await new B2bActivitiesService(db).listNotifications(
       c.get('businessId'),
       c.get('userId'),
-      pagination.limit ?? 50,
+      limit + 1,
+      offset,
     );
+    const hasMore = rows.length > limit;
     c.header('Cache-Control', 'no-store');
-    return ok(c, { data });
+    return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore } });
   } finally {
     c.executionCtx.waitUntil(close());
   }
