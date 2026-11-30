@@ -669,19 +669,24 @@ b2bRoutes.post('/partnerships/:id/messages', requirePermission('b2b:message'), a
 });
 
 b2bRoutes.get('/partnerships/:id/proposals', requirePermission('b2b:view'), async (c) => {
+  const pagination = parseListPagination(new URL(c.req.url).searchParams, 100);
+  const limit = pagination.limit ?? 20;
+  const offset = pagination.offset ?? 0;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bActivitiesService(db).listProposals(
+    const rows = await new B2bActivitiesService(db).listProposals(
       c.get('businessId'),
       c.req.param('id'),
+      limit + 1,
+      offset,
     );
+    const hasMore = rows.length > limit;
     c.header('Cache-Control', 'no-store');
-    return ok(c, { data });
+    return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore } });
   } finally {
     c.executionCtx.waitUntil(close());
   }
 });
-
 b2bRoutes.post('/partnerships/:id/proposals', requirePermission('b2b:manage'), async (c) => {
   const body = await parseJsonBody(c.req.raw, proposalSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
