@@ -37,7 +37,11 @@
     "reportReason": "Motivo del informe",
     "empty": "No hay nada que mostrar todavía.",
     "error": "No se pudo completar la acción. Actualiza e inténtalo de nuevo.",
-    "updated": "Red empresarial actualizada."
+    "updated": "Red empresarial actualizada.",
+    "termsHeading": "Términos de participación, versión {version}",
+    "termsConsent": "He leído y acepto estos términos de participación.",
+    "acceptTerms": "Aceptar términos",
+    "withdrawn": "Retirada"
   },
   "conversation": {
     "title": "Espacio de alianza",

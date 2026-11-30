@@ -827,6 +827,13 @@
       "when": 1795949181553,
       "tag": "0117_b2b_partner_marketing_consent_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1795977528778,
+      "tag": "0118_b2b_terms_lifecycle_acceptance",
+      "breakpoints": true
     }
   ]
 }

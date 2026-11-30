@@ -37,7 +37,11 @@
     "reportReason": "Motif du signalement",
     "empty": "Rien à afficher pour le moment.",
     "error": "Cette action a échoué. Actualisez la page et réessayez.",
-    "updated": "Réseau professionnel mis à jour."
+    "updated": "Réseau professionnel mis à jour.",
+    "termsHeading": "Conditions de participation, version {version}",
+    "termsConsent": "J’ai lu et j’accepte ces conditions de participation.",
+    "acceptTerms": "Accepter les conditions",
+    "withdrawn": "Retirée"
   },
   "conversation": {
     "title": "Espace de partenariat",

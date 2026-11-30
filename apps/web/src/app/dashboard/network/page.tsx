@@ -12,9 +12,14 @@ import {
   markB2bNotificationReadAction,
   reportB2bItemAction,
   setB2bResearchInvitationPreferenceAction,
+  acceptB2bParticipationTermsAction,
 } from '@/lib/actions/b2b';
 
-type Participation = { status: 'active' | 'suspended' | 'not_enrolled' };
+type Participation = {
+  status: 'active' | 'suspended' | 'withdrawn' | 'not_enrolled';
+  termsVersionId?: string | null;
+};
+type CurrentTerms = { id: string; version: string; text: string; digest: string };
 type ResearchPreference = { status: 'opted_in' | 'opted_out' };
 type Page<T> = { data: T[]; page: { hasMore?: boolean } };
 type Profile = {
@@ -89,6 +94,7 @@ export default async function BusinessNetworkPage({
   const filters = await searchParams;
   const [
     participation,
+    currentTerms,
     researchPreference,
     directory,
     incoming,
@@ -98,6 +104,7 @@ export default async function BusinessNetworkPage({
     unread,
   ] = await Promise.all([
     maybe<Participation>('/b2b/participation', business.id),
+    maybe<CurrentTerms>('/b2b/participation/terms/current', business.id),
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
     maybe<Directory>(
       `/b2b/directory?limit=20${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
@@ -132,7 +139,34 @@ export default async function BusinessNetworkPage({
         {!participation || participation.status === 'not_enrolled' ? (
           <p className="mt-2 text-neutral-600">{t('notEnrolled')}</p>
         ) : (
-          <p className="mt-2">{participation.status === 'active' ? t('active') : t('suspended')}</p>
+          <p className="mt-2">
+            {participation.status === 'active'
+              ? t('active')
+              : participation.status === 'suspended'
+                ? t('suspended')
+                : t('withdrawn')}
+          </p>
+        )}
+        {currentTerms && (
+          <div className="mt-4 rounded-lg bg-neutral-50 p-4">
+            <h3 className="font-semibold">{t('termsHeading', { version: currentTerms.version })}</h3>
+            <pre className="mt-3 whitespace-pre-wrap font-sans text-sm">{currentTerms.text}</pre>
+            {access.permissions.has('b2b:manage') &&
+              participation?.termsVersionId !== currentTerms.id && (
+                <form
+                  action={acceptB2bParticipationTermsAction.bind(null, currentTerms.version)}
+                  className="mt-4 grid gap-3"
+                >
+                  <label className="flex items-start gap-2 text-sm">
+                    <input name="consent" type="checkbox" value={currentTerms.version} required className="mt-1" />
+                    <span>{t('termsConsent')}</span>
+                  </label>
+                  <button className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
+                    {t('acceptTerms')}
+                  </button>
+                </form>
+              )}
+          </div>
         )}
       </section>
       <section aria-labelledby="research-title" className="rounded-xl border p-5">
@@ -192,7 +226,7 @@ export default async function BusinessNetworkPage({
               defaultValue={filters?.categoryId ?? ''}
               className="rounded border px-3 py-2"
             >
-              <option value="">—</option>
+              <option value="">-</option>
               {directory?.categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
@@ -330,9 +364,9 @@ export default async function BusinessNetworkPage({
             {partnerships.data.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <span>
-                  {p.counterpartyBusinessId.slice(0, 8)} · {p.status}
+                  {p.counterpartyBusinessId.slice(0, 8)} � {p.status}
                   {(unread?.data.find((item) => item.partnershipId === p.id)?.count ?? 0) > 0
-                    ? ` · ${unread?.data.find((item) => item.partnershipId === p.id)?.count} unread`
+                    ? ` � ${unread?.data.find((item) => item.partnershipId === p.id)?.count} unread`
                     : ''}
                 </span>
                 <div className="flex gap-2">
@@ -402,7 +436,7 @@ function RequestList({
           {requests.map((request) => (
             <li key={request.id} className="py-3">
               <p className="font-medium">
-                {request.status} · {request.id.slice(0, 8)}
+                {request.status} � {request.id.slice(0, 8)}
               </p>
               <p className="mt-1 text-sm text-neutral-600">{request.reason}</p>
               {request.status === 'pending' && (
@@ -426,3 +460,4 @@ function RequestList({
     </section>
   );
 }
+

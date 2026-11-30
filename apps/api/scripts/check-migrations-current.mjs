@@ -212,6 +212,28 @@ if (added.length === 0 && modified.length === 0) {
 process.stderr.write('\n[migration-drift] Schema changes have no migration.\n\n');
 for (const f of added) process.stderr.write(`  would create  drizzle/${f}\n`);
 for (const f of modified) process.stderr.write(`  would modify  drizzle/${f}\n`);
+// Compact schema snapshot diff helps pinpoint drift without printing full metadata.
+const generatedSnapshot = added.filter((f) => f.endsWith('_snapshot.json')).sort().at(-1);
+if (generatedSnapshot) {
+  const priorSnapshot = [...before.keys()].filter((f) => f.endsWith('_snapshot.json')).sort().at(-1);
+  if (priorSnapshot) {
+    try {
+      const prior = JSON.parse(before.get(priorSnapshot).contents.toString('utf8'));
+      const current = JSON.parse(after.get(generatedSnapshot).contents.toString('utf8'));
+      const diffs = [];
+      const walk = (a, b, p = '') => {
+        if (diffs.length >= 80 || p === '/id' || p === '/prevId') return;
+        if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+          for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { walk(a[k], b[k], p + '/' + k); if (diffs.length >= 80) return; }
+          return;
+        }
+        if (JSON.stringify(a) !== JSON.stringify(b)) diffs.push(p + ': ' + (JSON.stringify(a) ?? 'undefined') + ' -> ' + (JSON.stringify(b) ?? 'undefined'));
+      };
+      walk(prior, current);
+      if (diffs.length) process.stderr.write('\n[migration-drift] Generated snapshot differences:\n' + diffs.map(x => '  ' + x.slice(0, 360)).join('\n') + '\n');
+    } catch (error) { process.stderr.write('\n[migration-drift] Snapshot diff unavailable: ' + error.message + '\n'); }
+  }
+}
 process.stderr.write(
   '\nThe committed schema in src/db/schema/ no longer matches drizzle/. Deploying this\n' +
     'would run application code against columns/constraints the database does not have.\n\n' +

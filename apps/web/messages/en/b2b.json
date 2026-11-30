@@ -37,7 +37,11 @@
     "reportReason": "Report reason",
     "empty": "Nothing to show yet.",
     "error": "That action could not be completed. Refresh and try again.",
-    "updated": "Business Network updated."
+    "updated": "Business Network updated.",
+    "termsHeading": "Participation terms, version {version}",
+    "termsConsent": "I have read and agree to these participation terms.",
+    "acceptTerms": "Accept terms",
+    "withdrawn": "Withdrawn"
   },
   "conversation": {
     "title": "Partnership workspace",

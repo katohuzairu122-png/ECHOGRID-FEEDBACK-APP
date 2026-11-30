@@ -19,7 +19,7 @@ describe('B2B research disclosure gate', () => {
   });
 
   it('rejects unapproved-sized or malformed thresholds', () => {
-    for (const threshold of ['0', '1', '-1', '2.5', '1e2', '9007199254740992']) {
+    for (const threshold of ['0', '1', '5', '9', '-1', '2.5', '1e2', '9007199254740992']) {
       expect(
         resolveB2bResearchDisclosurePolicy({
           B2B_RESEARCH_PUBLICATION_ENABLED: 'true',
@@ -28,6 +28,13 @@ describe('B2B research disclosure gate', () => {
         }).enabled,
       ).toBe(false);
     }
+    expect(
+      resolveB2bResearchDisclosurePolicy({
+        B2B_RESEARCH_PUBLICATION_ENABLED: 'true',
+        B2B_RESEARCH_MIN_GROUP_SIZE: '10',
+        B2B_RESEARCH_DISCLOSURE_POLICY_VERSION: 'owner-policy',
+      }).enabled,
+    ).toBe(true);
   });
 
   it('suppresses small cohorts and prevents subtraction from a small hidden bucket', () => {
@@ -39,20 +46,17 @@ describe('B2B research disclosure gate', () => {
           { key: 'c', businessCount: 2 },
           { key: 'd', businessCount: 1 },
         ],
-        { minGroupSize: 5 },
+        { minGroupSize: 10 },
       ),
     ).toEqual({
       totalBusinessCount: 21,
-      cohorts: [
-        { key: 'a', businessCount: 12 },
-        { key: null, businessCount: 9 },
-      ],
+      cohorts: [{ key: null, businessCount: 21 }],
     });
   });
 
   it('does not publish total counts below the configured threshold', () => {
     expect(
-      suppressB2bResearchCohorts([{ key: 'small', businessCount: 3 }], { minGroupSize: 5 }),
+      suppressB2bResearchCohorts([{ key: 'small', businessCount: 3 }], { minGroupSize: 10 }),
     ).toEqual({ totalBusinessCount: null, cohorts: [{ key: null, businessCount: null }] });
   });
 });
