@@ -82,7 +82,11 @@ type Unread = { partnershipId: string; count: number };
 
 type ReadResult<T> = { data: T | null; unavailable: boolean };
 
-async function maybe<T>(path: string, businessId: string): Promise<ReadResult<T>> {
+async function maybe<T>(
+  path: string,
+  businessId: string,
+  options: { allowNotFound?: boolean } = {},
+): Promise<ReadResult<T>> {
   try {
     return { data: await apiFetch<T>(path, { businessId }), unavailable: false };
   } catch (error) {
@@ -125,7 +129,7 @@ export default async function BusinessNetworkPage({
     unreadRead,
   ] = await Promise.all([
     maybe<Participation>('/b2b/participation', business.id),
-    maybe<CurrentTerms>('/b2b/participation/terms/current', business.id),
+    maybe<CurrentTerms>('/b2b/participation/terms/current', business.id, { allowNotFound: true }),
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
     maybe<ResearchRequest[]>('/b2b/research/requests', business.id),
     maybe<Directory>(
