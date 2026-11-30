@@ -75,8 +75,8 @@ test('F/G — signed branch QR preserves login context, requires explicit consen
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page).toHaveURL(new RegExp('/loyalty/'));
-  expect(new URL(page.url()).pathname === '/loyalty/' + qr.a.token).toBe(true);
+  // Login itself is under /loyalty; wait for the exact signed branch destination.
+  await expect(page).toHaveURL(url => url.pathname === '/loyalty/' + qr.a.token);
   const headers = await bearer(context);
   const join = page.getByRole('button', { name: 'Join loyalty', exact: true });
   await expect(join).toBeDisabled();
