@@ -453,11 +453,11 @@ export class B2bResearchService {
   }
 
   async releaseReport(input: {
-    this.requireBusinessVerification();
     requestId: string;
     actorUserId: string;
     env: B2bResearchPolicyEnv;
   }) {
+    this.requireBusinessVerification();
     return this.db
       .transaction(async (tx) => {
         const [request] = await tx
