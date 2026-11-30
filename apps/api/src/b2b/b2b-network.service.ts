@@ -11,6 +11,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 export const B2B_REQUESTS_PER_LOCAL_DAY = 10;
 export const B2B_REQUEST_EXPIRY_DAYS = 14;
@@ -215,6 +216,7 @@ export class B2bNetworkService {
     reason: string;
     now?: Date;
   }): Promise<RequestRow> {
+    requireAuthoritativeB2bVerification();
     const now = input.now ?? new Date();
     const reason = input.reason.trim();
     if (reason.length < 1 || [...reason].length > REASON_MAX) {
@@ -430,6 +432,7 @@ export class B2bNetworkService {
     page: { limit: number; offset: number },
     now = new Date(),
   ) {
+    requireAuthoritativeB2bVerification();
     return this.db.transaction(async (tx) => {
       await requireActiveParticipant(tx, businessId);
       await expireDue(tx, businessId, now);
@@ -455,6 +458,7 @@ export class B2bNetworkService {
     note?: string | null;
     now?: Date;
   }) {
+    if (input.outcome === 'accepted') requireAuthoritativeB2bVerification();
     const now = input.now ?? new Date();
     const note = input.note?.trim() || null;
     if (note && [...note].length > RESPONSE_NOTE_MAX)
@@ -694,6 +698,7 @@ export class B2bNetworkService {
   }
 
   async listPartnerships(businessId: string, page: { limit: number; offset: number }) {
+    requireAuthoritativeB2bVerification();
     return this.db.transaction(async (tx) => {
       await requireActiveParticipant(tx, businessId);
       const rows = await tx
