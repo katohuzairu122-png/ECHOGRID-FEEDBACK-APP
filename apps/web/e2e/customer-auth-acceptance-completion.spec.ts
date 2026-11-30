@@ -151,7 +151,7 @@ test('D — expired access refreshes through the real BFF; idle, absolute and re
   // A streamed redirect can leave the requested URL visible before the
   // refresh handler commits its cookies. Wait for the actual credential change.
   await expect.poll(async () => (await context.cookies()).find(c => c.name === '__Host-ff_customer_access')?.value !== expired.accessToken).toBe(true);
-  await expect(page).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
   expect((await page.request.get(api + '/api/v1/loyalty/me/profile', { headers: await bearer(context) })).status()).toBe(200);
   for (const kind of ['idle', 'absolute', 'refresh']) {
     await context.clearCookies(); await login(page);
