@@ -110,7 +110,7 @@ describe('single-use email proof completion', () => {
   it('creates a rotating customer session without re-sending name, email or password', async () => {
     h.api.mockResolvedValue({ status: 201, body: session });
     const result = await completeEmailRegistrationAction({}, form(proof));
-    expect(result).toEqual({ success: true, next: '/loyalty/dashboard' });
+    expect(result).toEqual({ success: true, next: '/loyalty/dashboard/community' });
     expect(h.api).toHaveBeenCalledExactlyOnceWith('/customer-auth/email/register/complete', {
       body: { challengeId: 'synthetic-challenge', proof: 'synthetic-proof' },
     });
