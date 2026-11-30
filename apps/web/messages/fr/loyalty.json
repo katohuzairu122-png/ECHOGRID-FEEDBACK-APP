@@ -246,6 +246,25 @@
     }
   },
   "customer": {
+    "qrActivity": {
+      "title": "Activité de fidélité récente",
+      "description": "Après le passage en caisse, actualisez pour voir les opérations enregistrées. Cet historique ne prouve pas le scan actuel.",
+      "refresh": "Actualiser l’activité",
+      "loading": "Vérification…",
+      "unavailable": "Activité indisponible. Réessayez.",
+      "empty": "Aucune activité enregistrée.",
+      "purchaseRecorded": "Achat enregistré",
+      "refunded": "Achat remboursé",
+      "reversed": "Annulé",
+      "points": "+{points} points enregistrés",
+      "stamp": "Tampon enregistré",
+      "progress": "Progression enregistrée",
+      "earned": "Récompense gagnée",
+      "handedOver": "Remise de récompense confirmée",
+      "expired": "Expiré",
+      "loyalties": "Mes fidélités",
+      "community": "Communauté"
+    },
     "accountDeletion": {
       "title": "Demander la suppression de mes données",
       "explanation": "Demandez la suppression des données de votre compte. L'accès sera immédiatement limité et vous pourrez restaurer le compte pendant 30 jours. Après ce délai, la suppression n'est pas automatique : un responsable examine les demandes et les obligations de conservation.",
