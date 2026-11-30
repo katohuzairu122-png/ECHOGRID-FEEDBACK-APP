@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
-import { apiFetch } from '@/lib/api-client';
+import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import {
@@ -80,11 +80,19 @@ type Notice = {
 };
 type Unread = { partnershipId: string; count: number };
 
-async function maybe<T>(path: string, businessId: string): Promise<T | null> {
+type ReadResult<T> = { data: T | null; unavailable: boolean };
+
+async function maybe<T>(
+  path: string,
+  businessId: string,
+  options: { allowNotFound?: boolean } = {},
+): Promise<ReadResult<T>> {
   try {
-    return await apiFetch<T>(path, { businessId });
-  } catch {
-    return null;
+    return { data: await apiFetch<T>(path, { businessId }), unavailable: false };
+  } catch (error) {
+    // A missing current-terms document is an expected pre-activation state.
+    const expectedAbsence = error instanceof ApiError && error.status === 404;
+    return { data: null, unavailable: !expectedAbsence };
   }
 }
 
@@ -109,19 +117,19 @@ export default async function BusinessNetworkPage({
   const t = await getTranslations('b2b.dashboard');
   const filters = await searchParams;
   const [
-    participation,
-    currentTerms,
-    researchPreference,
-    researchRequests,
-    directory,
-    incoming,
-    outgoing,
-    partnerships,
-    notifications,
-    unread,
+    participationRead,
+    currentTermsRead,
+    researchPreferenceRead,
+    researchRequestsRead,
+    directoryRead,
+    incomingRead,
+    outgoingRead,
+    partnershipsRead,
+    notificationsRead,
+    unreadRead,
   ] = await Promise.all([
     maybe<Participation>('/b2b/participation', business.id),
-    maybe<CurrentTerms>('/b2b/participation/terms/current', business.id),
+    maybe<CurrentTerms>('/b2b/participation/terms/current', business.id, { allowNotFound: true }),
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
     maybe<ResearchRequest[]>('/b2b/research/requests', business.id),
     maybe<Directory>(
@@ -134,6 +142,29 @@ export default async function BusinessNetworkPage({
     maybe<Page<Notice>>('/b2b/notifications?limit=20', business.id),
     maybe<{ data: Unread[] }>('/b2b/unread', business.id),
   ]);
+  const reads = [
+    participationRead,
+    currentTermsRead,
+    researchPreferenceRead,
+    researchRequestsRead,
+    directoryRead,
+    incomingRead,
+    outgoingRead,
+    partnershipsRead,
+    notificationsRead,
+    unreadRead,
+  ];
+  const hasUnavailableRead = reads.some((result) => result.unavailable);
+  const participation = participationRead.data;
+  const currentTerms = currentTermsRead.data;
+  const researchPreference = researchPreferenceRead.data;
+  const researchRequests = researchRequestsRead.data;
+  const directory = directoryRead.data;
+  const incoming = incomingRead.data;
+  const outgoing = outgoingRead.data;
+  const partnerships = partnershipsRead.data;
+  const notifications = notificationsRead.data;
+  const unread = unreadRead.data;
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 p-4 md:p-8">
       <header>
@@ -144,6 +175,14 @@ export default async function BusinessNetworkPage({
         <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-3">
           {t('error')}
         </p>
+      )}
+      {hasUnavailableRead && (
+        <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-3">
+          <p>{t('readUnavailable')}</p>
+          <a href="/dashboard/network" className="mt-2 inline-block underline">
+            {t('reload')}
+          </a>
+        </div>
       )}
       {filters?.error === undefined && filters && (
         <p role="status" className="sr-only">

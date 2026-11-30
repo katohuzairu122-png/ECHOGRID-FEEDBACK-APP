@@ -52,7 +52,9 @@
     "termsHeading": "Términos de participación, versión {version}",
     "termsConsent": "He leído y acepto estos términos de participación.",
     "acceptTerms": "Aceptar términos",
-    "withdrawn": "Retirada"
+    "withdrawn": "Retirada",
+    "readUnavailable": "Parte de la información de la Red empresarial no está disponible temporalmente. Las secciones vacías pueden estar incompletas.",
+    "reload": "Recargar la Red empresarial"
   },
   "conversation": {
     "title": "Espacio de alianza",
