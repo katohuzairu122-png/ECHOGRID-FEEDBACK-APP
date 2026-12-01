@@ -45,7 +45,7 @@ it.each(['absent', 'left'] as const)('keeps %s enrollment unavailable without ap
 it('offers an explicit safe verification handoff without enrolling or requesting SMS', () => {
   renderWithIntl(<CommunityMembershipControls status="absent" phone="unverified" />);
   expect(screen.getByRole('link', { name: 'Verify phone in your account' })).toHaveAttribute('href', '/loyalty/dashboard/phone?next=%2Floyalty%2Fdashboard%2Fcommunity');
-  expect(screen.getByRole('link', { name: 'Account Settings' })).toHaveAttribute('href', '/loyalty/dashboard/settings');
+  expect(screen.getByRole('link', { name: 'Account Settings' })).toHaveAttribute('href', '/loyalty/dashboard/profile#account-information');
   expect(h.leave).not.toHaveBeenCalled();
 });
 it('does not expose suspended self-reactivation or leave', () => {

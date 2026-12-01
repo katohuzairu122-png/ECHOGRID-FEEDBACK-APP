@@ -37,7 +37,11 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
       context={
         <SignedInAs
           profile={profile}
-          labels={{ fallback: shell('customer'), signedInAs: t('signedInAs'), profile: t('myProfile') }}
+          labels={{
+            fallback: shell('customer'),
+            signedInAs: t('signedInAs'),
+            profile: t('myProfile'),
+          }}
         />
       }
       navigation={
@@ -48,19 +52,32 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           moreLabel={shell('more')}
           closeLabel={shell('close')}
           primaryCount={3}
+          menuHeader={
+            <SignedInAs
+              profile={profile}
+              labels={{
+                fallback: shell('customer'),
+                signedInAs: t('signedInAs'),
+                profile: t('myProfile'),
+              }}
+            />
+          }
           items={[
             {
-              href: '/loyalty/dashboard',
+              href: '/loyalty/dashboard/community',
+              label: shell('community'),
+              icon: 'users',
+            },
+            { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
+            { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
+            {
+              href: '/loyalty/dashboard/loyalties',
               label: t('brand'),
               icon: 'star',
               badgeSource: 'customer-messages',
             },
-            { href: '/loyalty/dashboard/community', label: shell('community'), icon: 'users' },
             { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
-            { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
             { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
-            { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
-            { href: '/loyalty/dashboard/settings', label: shell('settings'), icon: 'settings' },
             { href: '/support', label: shell('support'), icon: 'chat' },
           ]}
           utilities={

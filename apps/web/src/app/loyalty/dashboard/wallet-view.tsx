@@ -107,7 +107,7 @@ export function LoyaltyWalletUnavailable() {
       <div role="status" className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
         <p className="font-medium text-neutral-900">{t('unavailableTitle')}</p>
         <p className="text-sm text-neutral-600">{t('unavailableBody')}</p>
-        <a href="/loyalty/dashboard" className="text-brand-700 underline">
+        <a href="/loyalty/dashboard/loyalties" className="text-brand-700 underline">
           {t('retry')}
         </a>
       </div>

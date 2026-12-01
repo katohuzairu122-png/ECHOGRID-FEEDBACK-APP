@@ -83,6 +83,23 @@ describe('shared workspace navigation', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(more).toHaveFocus();
   });
+  it('keeps an optional account identity header at the top of the mobile menu', async () => {
+    render(
+      <WorkspaceNavigation
+        items={items}
+        home="/dashboard"
+        label="Business"
+        menuLabel="Menu"
+        moreLabel="More"
+        menuHeader={<a href="/profile">Signed in as Alex · Profile</a>}
+        utilities={null}
+      />,
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: 'More' }));
+    const sheet = screen.getByRole('dialog', { name: 'More' });
+    expect(within(sheet).getAllByRole('link')[0]).toHaveTextContent('Signed in as Alex · Profile');
+    expect(within(sheet).getAllByRole('link')[0]).toHaveAttribute('href', '/profile');
+  });
   it('traps Tab inside the sheet and closes via the close button', async () => {
     renderNav();
     const user = userEvent.setup();

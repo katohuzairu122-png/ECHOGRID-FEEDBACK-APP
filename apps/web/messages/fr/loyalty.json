@@ -670,7 +670,7 @@
     },
     "profile": {
       "title": "Mon profil",
-      "description": "Comment vous apparaissez sur la plateforme. Les détails du compte et la sécurité sont dans Réglages.",
+      "description": "Votre profil sur la plateforme. Les commandes du compte, de sécurité et de confidentialité sont regroupées ci-dessous.",
       "unavailableTitle": "Le profil n’est pas disponible pour le moment",
       "unavailableBody": "Réessayez plus tard. Votre connexion et vos comptes de fidélité ne sont pas affectés.",
       "noName": "Aucun nom",
@@ -707,7 +707,23 @@
         "peak": "Sommet",
         "bloom": "Fleur",
         "orbit": "Orbite"
-      }
+      },
+      "sectionsLabel": "Sections du profil",
+      "accountInformation": "Informations du compte",
+      "passwordSecurity": "Mot de passe et sécurité",
+      "privacyPermissions": "Confidentialité et autorisations",
+      "privacyControlsDescription": "Votre profil reste privé. Gérez séparément chaque adhésion à un commerce et votre adhésion à la communauté.",
+      "manageLoyalties": "Gérer mes programmes de fidélité",
+      "manageCommunity": "Gérer mon adhésion à la communauté",
+      "notifications": "Notifications",
+      "notificationControlsDescription": "Les notifications se règlent séparément pour chaque commerce depuis sa page de fidélité.",
+      "manageNotifications": "Ouvrir mes programmes de fidélité",
+      "languageRegion": "Langue et région",
+      "languageDescription": "Choisissez votre langue. Les dates et montants suivent la langue choisie et les formats régionaux disponibles.",
+      "helpSupport": "Aide et assistance",
+      "openSupport": "Contacter l’assistance",
+      "accountManagement": "Gestion du compte",
+      "accountDeletionUnavailable": "La demande de suppression du compte n’est pas encore disponible pour cette méthode de connexion."
     },
     "scanBusiness": {
       "title": "Rejoindre un commerce",
@@ -724,7 +740,12 @@
       "cameraRequesting": "En attente de l’autorisation de la caméra…",
       "cameraMissing": "Aucune caméra n’a été trouvée sur cet appareil.",
       "cameraUnavailable": "La caméra n’a pas pu démarrer. Fermez les autres applications qui l’utilisent et réessayez.",
-      "viewfinder": "Vue de la caméra pour scanner un code QR de commerce"
+      "viewfinder": "Vue de la caméra pour scanner un code QR de commerce",
+      "imageChoose": "Choisir une image QR",
+      "imageReading": "Lecture de l’image QR…",
+      "imageLocalOnly": "L’image est lue sur cet appareil et n’est pas téléversée.",
+      "imageInvalid": "Choisissez une image de moins de 10 Mo.",
+      "imageUnreadable": "Aucun code QR lisible dans cette image. Essayez une autre image ou utilisez la caméra."
     },
     "wallet": {
       "title": "Mes programmes de fidélité",
@@ -857,7 +878,7 @@
       "upgradeConfirmTitle": "Confirmer l'e-mail et créer un mot de passe",
       "upgradeConfirmDescription": "Ouvrez le lien de confirmation pendant que votre session de vérification téléphonique est valide. Le compte existant sera conservé.",
       "upgradeComplete": "Sécuriser mon compte existant",
-      "upgradeBack": "Retour aux paramètres",
+      "upgradeBack": "Retour au profil",
       "upgradeMissingLink": "Le lien de confirmation est incomplet ou expiré. Demandez-en un nouveau.",
       "upgradeErrors": {
         "invalid": "Le lien, l'e-mail ou le mot de passe n'a pas été accepté. Recommencez après vérification si nécessaire.",
