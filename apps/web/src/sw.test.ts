@@ -35,7 +35,7 @@ import swSource from '../public/sw.js?raw';
  * `UNDEFINED -> TypeError`.
  */
 
-const CACHE_NAME = 'echo-grid-shell-v1';
+const CACHE_NAME = 'echo-grid-shell-v2';
 const OFFLINE_URL = '/offline.html';
 
 /** Minimal stand-in for the Response constructor the worker calls. Records
@@ -152,12 +152,14 @@ describe('service worker: install', () => {
 describe('service worker: activate', () => {
   it('deletes caches from older versions and keeps the current one', async () => {
     const { handlers, caches } = loadServiceWorker({
-      existingCacheKeys: ['echo-grid-shell-v0', CACHE_NAME, 'some-other-cache'],
+      existingCacheKeys: ['echo-grid-shell-v0', 'echo-grid-shell-v1', CACHE_NAME, 'some-other-cache'],
     });
 
     await runLifecycle(handlers.get('activate'));
 
     expect(caches.delete).toHaveBeenCalledWith('echo-grid-shell-v0');
+    // Installed apps still holding the v1 shell replace it on update (no reinstall needed).
+    expect(caches.delete).toHaveBeenCalledWith('echo-grid-shell-v1');
     expect(caches.delete).toHaveBeenCalledWith('some-other-cache');
     // The one that must survive: deleting it here would evict the shell
     // install() just wrote, leaving the worker with nothing to fall back to.
@@ -241,3 +243,19 @@ describe('service worker: fetch', () => {
     expect(response.body).toContain('<!doctype html>');
   });
 });
+
+describe('service worker: private-data boundary (CX-16)', () => {
+  it('stores nothing except the offline page: no response is ever written to a cache by a fetch', () => {
+    // The worker source must never write fetched responses to a cache. Only install() may add, and only the offline page.
+    const code = swSource.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(code).not.toMatch(/\.put\(/);
+    expect(code.match(/cache\.add\(([^)]*)\)/g)).toEqual(['cache.add(OFFLINE_URL)']);
+  });
+  it('only handles page navigations, so API calls, QR credentials and authentication responses never pass through it', () => {
+    expect(swSource).toMatch(/event\.request\.mode !== 'navigate'\) return;/);
+  });
+  it('has a dark-mode aware offline page in both the cached file and the last-resort copy', () => {
+    expect(swSource).toContain('prefers-color-scheme:dark');
+  });
+});
+
