@@ -224,6 +224,27 @@ export class AuthService {
   }
 
   /**
+   * CX-27: verifies an email and password WITHOUT issuing any token or touching last-login. Used only to prove control of this
+   * account when linking it to a customer identity. Same generic answer and the same hashing cost for an unknown email and a
+   * wrong password. Only an ordinary, active, email-identified business user qualifies: managed cashier identities (no email)
+   * and platform administrators are never linkable, so a link can never widen cashier or platform access.
+   */
+  async verifyCredentials(email: string, password: string): Promise<{ userId: string } | null> {
+    const user = await this.repos.users.findByEmail(email);
+    const valid = await this.hasher.verify(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
+    if (!user || !valid) return null;
+    if (user.status !== 'active' || user.managedBusinessId !== null || user.platformRole !== null) return null;
+    return { userId: user.id };
+  }
+
+  /** CX-27: re-checks the SIGNED-IN user's own current password (reauthentication for a sensitive action). No token is issued. */
+  async verifyOwnPassword(userId: string, password: string): Promise<boolean> {
+    const user = await this.repos.users.findById(userId);
+    const valid = await this.hasher.verify(password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
+    return Boolean(user) && valid && user!.status === 'active';
+  }
+
+  /**
    * Verifies + rotates a refresh token: the old DB row is marked revoked
    * (chained via replacedByTokenId) and a new pair is issued. Rejects if the
    * token is unknown, expired, or already revoked -- the last case is what

@@ -61,7 +61,8 @@ describe('shared migration journal module', () => {
     expect(latestSnapshot.prevId).toBe(previousSnapshot.id);
   });
   it('stores staff email verification tokens hashed, expiring and single use', () => {
-    const latest = journal.entries.at(-1)!;
+    // Found by what it creates, not by position: later migrations must not break this check.
+    const latest = journal.entries.find((e) => read(resolve(api, `drizzle/${e.tag}.sql`)).includes('CREATE TABLE "email_verification_tokens"'))!;
     const snapshot = JSON.parse(
       read(resolve(api, `drizzle/meta/${String(latest.idx).padStart(4, '0')}_snapshot.json`)),
     ) as {
