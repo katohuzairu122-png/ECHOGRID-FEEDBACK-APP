@@ -33,7 +33,11 @@ export function ScanBusinessCard() {
         <CardDescription>{t('body')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        <QrCameraScanner onDetect={handleDetect} namespace="loyalty.customer.scanBusiness" />
+        <QrCameraScanner
+          onDetect={handleDetect}
+          namespace="loyalty.customer.scanBusiness"
+          allowImageUpload
+        />
         {rejected ? (
           <p role="alert" className="text-sm text-danger">
             {t('notBusinessQr')}

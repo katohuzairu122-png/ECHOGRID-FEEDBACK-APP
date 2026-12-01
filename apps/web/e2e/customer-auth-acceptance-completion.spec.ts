@@ -275,6 +275,11 @@ test('H — customer routes expose labels, keyboard actions and responsive landm
     for (const route of ['/loyalty/signup', '/loyalty/login/email', '/account/recovery']) {
       await page.setViewportSize({ width: 360, height: 900 });
       expect((await page.goto(route))?.status()).toBe(200);
+      // The legacy Settings route can finish its compatibility redirect after the initial response.
+      if (route === '/loyalty/dashboard/settings') {
+        await expect(page).toHaveURL(/profile#account-information$/);
+        await expect(page.locator('#account-information')).toBeVisible();
+      }
       await expect(page.locator('main')).toHaveCount(1);
       const tree = await page.locator('main').ariaSnapshot();
       expect(tree.includes('heading')).toBe(true); expect(tree.includes('textbox')).toBe(true);
@@ -329,12 +334,26 @@ test('H — Settings, phone verification and invalid proof/cancellation landings
     await context.addCookies([{ name: 'ff_locale', value: locale, url: 'http://localhost:3000' }]);
     for (const route of ['/loyalty/dashboard/settings', '/loyalty/dashboard/phone', '/loyalty/signup/verify#c=forged', '/account/recovery/email#c=forged', '/account/recovery/cancel#c=forged']) {
       expect((await page.goto(route))?.status()).toBe(200);
+      if (route === '/loyalty/dashboard/settings') {
+        await expect(page).toHaveURL(/\/loyalty\/dashboard\/profile#account-information$/);
+        await expect(page.locator('#account-information')).toBeVisible();
+      }
+      if (route.includes('#c=forged')) {
+        await expect.poll(() => new URL(page.url()).hash).toBe('');
+      }
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
+      const stableUrl = page.url();
+      const documentRoot = page.locator('html');
       for (const width of [360, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await expect(page).toHaveURL(stableUrl);
+        await expect(documentRoot).toHaveCount(1);
+        const hasNoHorizontalOverflow = await documentRoot.evaluate(
+          (root) => root.scrollWidth <= window.innerWidth,
+        );
+        expect(hasNoHorizontalOverflow).toBe(true);
       }
       for (const input of await page.locator('input:not([type="hidden"])').all()) {
         expect(await input.evaluate(el => (el as HTMLInputElement).labels?.length ?? 0)).toBeGreaterThan(0);
