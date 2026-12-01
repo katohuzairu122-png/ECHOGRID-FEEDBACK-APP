@@ -126,7 +126,7 @@ describe('refresh route (SEC-CASHIER-R1 F3)', () => {
     return refreshPost(new NextRequest(URL_, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', ...headers },
-      body,
+      body: body.toString(),
     }));
   };
   const same = { origin: 'https://cashier.echo-grid.uk' };
