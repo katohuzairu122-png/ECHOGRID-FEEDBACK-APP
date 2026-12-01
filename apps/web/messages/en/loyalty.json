@@ -670,7 +670,7 @@
     },
     "profile": {
       "title": "My profile",
-      "description": "How you appear on the platform. Your account details and security are under Settings.",
+      "description": "How you appear on the platform. Your account, security and privacy controls are organized below.",
       "unavailableTitle": "Profile is not available right now",
       "unavailableBody": "Please try again later. Your sign-in and loyalty accounts are not affected.",
       "noName": "No name set",
@@ -707,7 +707,23 @@
         "peak": "Peak",
         "bloom": "Bloom",
         "orbit": "Orbit"
-      }
+      },
+      "sectionsLabel": "Profile sections",
+      "accountInformation": "Account information",
+      "passwordSecurity": "Password and security",
+      "privacyPermissions": "Privacy and permissions",
+      "privacyControlsDescription": "Your profile stays private. Manage each business membership and your Community membership separately.",
+      "manageLoyalties": "Manage my loyalties",
+      "manageCommunity": "Manage Community membership",
+      "notifications": "Notifications",
+      "notificationControlsDescription": "Notification choices are managed separately for each business from its loyalty page.",
+      "manageNotifications": "Open My loyalties",
+      "languageRegion": "Language and region",
+      "languageDescription": "Choose your language. Dates and amounts follow the selected language and supported regional formats.",
+      "helpSupport": "Help and support",
+      "openSupport": "Contact support",
+      "accountManagement": "Account management",
+      "accountDeletionUnavailable": "An account deletion request is not available for this sign-in yet."
     },
     "scanBusiness": {
       "title": "Join a business",
@@ -724,7 +740,12 @@
       "cameraRequesting": "Waiting for camera permission…",
       "cameraMissing": "No camera was found on this device.",
       "cameraUnavailable": "The camera could not start. Close other apps using it and try again.",
-      "viewfinder": "Camera view for scanning a business QR code"
+      "viewfinder": "Camera view for scanning a business QR code",
+      "imageChoose": "Choose a QR image",
+      "imageReading": "Reading QR image…",
+      "imageLocalOnly": "The image is read on this device and is not uploaded.",
+      "imageInvalid": "Choose an image under 10 MB.",
+      "imageUnreadable": "No readable QR code was found in that image. Try another image or use the camera."
     },
     "wallet": {
       "title": "My loyalties",
@@ -857,7 +878,7 @@
       "upgradeConfirmTitle": "Confirm email and set password",
       "upgradeConfirmDescription": "Use your new email confirmation link while your fresh phone-verification session is still active. The existing customer account will be preserved.",
       "upgradeComplete": "Secure my existing account",
-      "upgradeBack": "Back to Settings",
+      "upgradeBack": "Back to Profile",
       "upgradeMissingLink": "This email confirmation link is incomplete or expired. Request a fresh link.",
       "upgradeErrors": {
         "invalid": "The proof, email or password was not accepted. Start again with a fresh phone verification if needed.",

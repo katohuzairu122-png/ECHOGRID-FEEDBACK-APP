@@ -89,7 +89,7 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
         <Link
-          href="/loyalty/dashboard"
+          href="/loyalty/dashboard/loyalties"
           className="text-sm font-medium text-brand-700 hover:underline"
         >
           {t('backToWallet')}

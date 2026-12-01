@@ -13,6 +13,8 @@ import { unifiedSignInAction } from '@/lib/actions/unified-auth';
 vi.mock('@/lib/actions/unified-auth', () => ({
   unifiedSignInAction: vi.fn(),
 }));
+// The shared layout includes the language selector, which calls a server action that cannot load in this environment.
+vi.mock('@/components/language-selector', () => ({ LanguageSelector: () => null }));
 
 describe('LoginPage', () => {
   beforeEach(() => {

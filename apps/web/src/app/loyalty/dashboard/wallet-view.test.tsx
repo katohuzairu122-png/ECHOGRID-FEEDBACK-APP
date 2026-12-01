@@ -75,7 +75,9 @@ describe('LoyaltyWalletView', () => {
     expect(screen.getByRole('button', { name: /scan a business qr code/i })).toBeInTheDocument();
     unmount();
     renderWithIntl(
-      <LoyaltyWalletView entries={[{ account: account({ id: 'a1', businessId: 'b1' }), businessName: 'Cafe One' }]} />,
+      <LoyaltyWalletView
+        entries={[{ account: account({ id: 'a1', businessId: 'b1' }), businessName: 'Cafe One' }]}
+      />,
     );
     expect(screen.getByRole('button', { name: /scan a business qr code/i })).toBeInTheDocument();
   });
@@ -109,7 +111,7 @@ describe('LoyaltyWalletView', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/can’t load your loyalties right now/i);
     expect(screen.getByRole('link', { name: 'Try again' })).toHaveAttribute(
       'href',
-      '/loyalty/dashboard',
+      '/loyalty/dashboard/loyalties',
     );
     expect(screen.queryByText(/haven’t joined/i)).not.toBeInTheDocument();
   });
