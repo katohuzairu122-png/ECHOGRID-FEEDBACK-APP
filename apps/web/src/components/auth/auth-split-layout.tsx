@@ -61,7 +61,8 @@ export function AuthSplitLayout({
           </ul>
         </div>
       </aside>
-      <section className={styles.formPanel} aria-labelledby="login-title">
+      {/* Not a labelled region: the h1 inside already names the page, and a region named by "Sign in with email" would also answer label queries for the Email field. */}
+      <section className={styles.formPanel}>
         <div className="flex items-center justify-between gap-4">
           <LanguageSelector className="w-40" />
           <Link href="/" className={styles.backLink}>
