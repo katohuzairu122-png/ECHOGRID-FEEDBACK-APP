@@ -122,7 +122,6 @@
     "restoreParticipation": "Restore participation",
     "confirmRestrictParticipation": "Restrict this business from the B2B network? The reason will be recorded.",
     "confirmRestoreParticipation": "Restore this business's B2B participation? The reason will be recorded.",
-    "paginationLimit": "Showing the first 100 records. Refine the review through a new access request if needed.",
     "partnershipHistory": "Partnership investigation",
     "partnership": "Partnership record",
     "status": "Status",
@@ -138,6 +137,9 @@
     "terminatePartnership": "Terminate partnership",
     "lifecycleHistory": "Partnership lifecycle history",
     "moderationHistory": "Administrative audit history",
-    "systemActor": "System"
+    "systemActor": "System",
+    "reportPagination": "Report review pages",
+    "previousPage": "Previous page",
+    "nextPage": "Next page"
   }
 }

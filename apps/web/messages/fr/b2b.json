@@ -122,7 +122,6 @@
     "restoreParticipation": "Rétablir la participation",
     "confirmRestrictParticipation": "Restreindre cette entreprise du réseau B2B ? Le motif sera enregistré.",
     "confirmRestoreParticipation": "Rétablir la participation B2B de cette entreprise ? Le motif sera enregistré.",
-    "paginationLimit": "Les 100 premiers résultats sont affichés.",
     "partnershipHistory": "Enquête sur le partenariat",
     "partnership": "Dossier du partenariat",
     "status": "État",
@@ -138,6 +137,9 @@
     "terminatePartnership": "Résilier le partenariat",
     "lifecycleHistory": "Historique du partenariat",
     "moderationHistory": "Historique administratif d’audit",
-    "systemActor": "Système"
+    "systemActor": "Système",
+    "reportPagination": "Pages de révision des signalements",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante"
   }
 }

@@ -20,7 +20,11 @@ type Report = {
 export default async function BusinessNetworkReportsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[] }>;
+  searchParams: Promise<{
+    purpose?: string | string[];
+    purposeDetails?: string | string[];
+    offset?: string | string[];
+  }>;
 }) {
   const user = await getCurrentUser();
   if (
@@ -32,6 +36,11 @@ export default async function BusinessNetworkReportsPage({
   const params = await searchParams;
   const purposeDetails =
     typeof params.purposeDetails === 'string' ? params.purposeDetails.trim() : '';
+  const requestedOffset = typeof params.offset === 'string' ? Number(params.offset) : 0;
+  const offset =
+    Number.isSafeInteger(requestedOffset) && requestedOffset >= 0 && requestedOffset <= 10_000
+      ? requestedOffset
+      : 0;
   const t = await getTranslations('b2b.moderation');
   if (
     params.purpose !== 'abuse_report_review' ||
@@ -61,11 +70,15 @@ export default async function BusinessNetworkReportsPage({
   }
   const query = new URLSearchParams({
     status: 'open',
-    limit: '100',
+    limit: '50',
+    offset: String(offset),
     purpose: 'abuse_report_review',
     purposeDetails,
   });
-  const result = await apiFetch<{ data: Report[] }>(`/platform/b2b/reports?${query}`);
+  const result = await apiFetch<{
+    data: Report[];
+    page: { limit: number; offset: number; hasMore: boolean };
+  }>(`/platform/b2b/reports?${query}`);
   return (
     <main className="flex flex-col gap-5 p-4 md:p-8">
       <header>
@@ -119,6 +132,32 @@ export default async function BusinessNetworkReportsPage({
             </li>
           ))}
         </ul>
+      )}
+      {(result.page.offset > 0 || result.page.hasMore) && (
+        <nav aria-label={t('reportPagination')} className="flex gap-3">
+          {result.page.offset > 0 && (
+            <Link
+              href={`/platform/business-network?${new URLSearchParams({
+                purpose: 'abuse_report_review',
+                purposeDetails,
+                offset: String(Math.max(0, result.page.offset - result.page.limit)),
+              })}`}
+            >
+              {t('previousPage')}
+            </Link>
+          )}
+          {result.page.hasMore && result.page.offset < 10_000 && (
+            <Link
+              href={`/platform/business-network?${new URLSearchParams({
+                purpose: 'abuse_report_review',
+                purposeDetails,
+                offset: String(result.page.offset + result.page.limit),
+              })}`}
+            >
+              {t('nextPage')}
+            </Link>
+          )}
+        </nav>
       )}
     </main>
   );
