@@ -334,6 +334,10 @@ test('H — Settings, phone verification and invalid proof/cancellation landings
     await context.addCookies([{ name: 'ff_locale', value: locale, url: 'http://localhost:3000' }]);
     for (const route of ['/loyalty/dashboard/settings', '/loyalty/dashboard/phone', '/loyalty/signup/verify#c=forged', '/account/recovery/email#c=forged', '/account/recovery/cancel#c=forged']) {
       expect((await page.goto(route))?.status()).toBe(200);
+      if (route === '/loyalty/dashboard/settings') {
+        await expect(page).toHaveURL(/\/loyalty\/dashboard\/profile#account-information$/);
+        await expect(page.locator('#account-information')).toBeVisible();
+      }
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
