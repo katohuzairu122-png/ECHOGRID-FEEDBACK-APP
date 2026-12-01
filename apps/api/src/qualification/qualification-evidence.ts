@@ -25,8 +25,17 @@ export async function measureRecordedPurchases(
   const res = await db.execute<{ id: string }>(sql`
     select pe.id
     from loyalty_purchase_events pe
-    join businesses b on b.id = pe.business_id and b.status = 'active'
-    where pe.customer_id = ${input.customerId} and pe.payment_status = 'confirmed' ${amount} ${sinceSql} ${betweenSql} ${windowSql}
+    join businesses b on b.id = pe.business_id and b.status = 'active' and not b.is_deleted and b.deleted_at is null
+    join customers c on c.id = pe.customer_id and c.status = 'active' and not c.is_deleted and c.deleted_at is null
+    join business_customer_memberships m on m.id=pe.membership_id and m.customer_id=pe.customer_id and m.business_id=pe.business_id
+      and not m.is_deleted and m.deleted_at is null
+    join loyalty_accounts a on a.id=pe.loyalty_account_id and a.customer_id=pe.customer_id and a.business_id=pe.business_id and a.membership_id=pe.membership_id
+      and not a.is_deleted and a.deleted_at is null
+    left join branches br on br.id=pe.branch_id and br.business_id=pe.business_id and not br.is_deleted and br.deleted_at is null
+    where pe.customer_id = ${input.customerId} and pe.payment_status = 'confirmed'
+      and (pe.branch_id is null or br.id is not null)
+      and pe.occurred_at <= now()
+      and not exists(select 1 from customer_deletion_requests d where d.customer_id=pe.customer_id and d.status='pending') ${amount} ${sinceSql} ${betweenSql} ${windowSql}
       and not exists (
         select 1 from qualification_evidence_consumptions c
         where c.evidence_kind = 'purchase_event' and c.evidence_id = pe.id and c.rule_version_id = ${input.ruleVersionId} and c.consumer_kind = ${input.consumerKind}
