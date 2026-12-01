@@ -2,8 +2,8 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { auditLog, customerReferralEvents, customerReferrals, qualificationEvidenceConsumptions, qualificationRuleVersions, type ReferralEventType } from '../db/schema';
 import { AppError } from '../lib/errors';
-import { evaluateQualification, parseQualificationSpec, QualificationSpecError, type PathwayMeasure } from './qualification-spec';
-import { measureRecordedPurchases } from './qualification-evidence';
+import { hashSpec, parseQualificationSpec, QualificationSpecError } from './qualification-spec';
+import { evaluateRuleForCustomer } from './qualification-evaluator';
 
 export const CUSTOMER_REFERRAL_RULE_KEY = 'customer_referral_qualification';
 const refErr = (code: string, message: string, status: 400 | 404 | 409 | 422 | 503 = 409) => new AppError(message, status, code);
@@ -63,13 +63,14 @@ export class ReferralService {
   async attributeCustomerReferral(input: { referrerCustomerId: string; referredCustomerId: string; provenanceRef: string }) {
     if (input.referrerCustomerId === input.referredCustomerId) throw refErr('SELF_REFERRAL', 'A customer cannot refer themselves.', 422);
     return this.db.transaction(async (tx) => {
-      const rows = await tx.execute<{ id: string; status: string; verified: boolean }>(sql`
-        select c.id, c.status, (c.phone_verified_at is not null or exists (select 1 from customer_credentials cc where cc.customer_id = c.id and cc.login_email_verified_at is not null)) as verified
+      const rows = await tx.execute<{ id: string; status: string; verified: boolean; eligible: boolean }>(sql`
+        select c.id, c.status, (c.phone_verified_at is not null or exists (select 1 from customer_credentials cc where cc.customer_id = c.id and cc.login_email_verified_at is not null)) as verified,
+               (not c.is_deleted and c.deleted_at is null and not exists(select 1 from customer_deletion_requests d where d.customer_id=c.id and d.status='pending')) as eligible
         from customers c where c.id in (${input.referrerCustomerId}, ${input.referredCustomerId})`);
       const byId = new Map((rows.rows ?? []).map((r) => [r.id, r]));
       const referrer = byId.get(input.referrerCustomerId); const referred = byId.get(input.referredCustomerId);
-      if (!referrer || referrer.status !== 'active' || !referrer.verified) throw refErr('REFERRER_INELIGIBLE', 'The referring customer is not eligible.', 422);
-      if (!referred || referred.status !== 'active') throw refErr('REFERRED_INELIGIBLE', 'The referred customer is not eligible.', 422);
+      if (!referrer || referrer.status !== 'active' || !referrer.eligible || !referrer.verified) throw refErr('REFERRER_INELIGIBLE', 'The referring customer is not eligible.', 422);
+      if (!referred || referred.status !== 'active' || !referred.eligible) throw refErr('REFERRED_INELIGIBLE', 'The referred customer is not eligible.', 422);
       const facts = await acquisitionFacts(tx, input.referredCustomerId, null);
       if (!facts.newToPlatform) throw refErr('REFERRED_NOT_NEW', 'The referred customer already has activity on the platform.', 422);
       const [row] = await tx.insert(customerReferrals).values({
@@ -91,6 +92,13 @@ export class ReferralService {
 
   /** One serialised, validated, auditable step. The database refuses any transition the lifecycle does not allow. */
   async advance(referralId: string, eventType: Exclude<ReferralEventType, 'attributed'>, opts: { reasonCode?: string; evidence?: Record<string, unknown>; actorUserId?: string | null; ruleVersionId?: string | null } = {}) {
+    // Generic lifecycle metadata is not proof. Every verification, including a
+    // direct internal command, must use the same measured qualification path.
+    if (eventType === 'verified') {
+      const result = await this.qualifyMeasured(referralId);
+      if (!result.verified) throw refErr('REFERRAL_VERIFICATION_REQUIRES_EVIDENCE', 'Measured evidence does not qualify this referral.');
+      return { seq: result.seq!, eventType, created: result.created === true };
+    }
     try {
       return await this.db.transaction(async (tx) => {
         const [ref] = await tx.select({ id: customerReferrals.id }).from(customerReferrals).where(eq(customerReferrals.id, referralId)).for('update').limit(1);
@@ -112,13 +120,19 @@ export class ReferralService {
    * `verified`, all in one transaction under a per-referral lock; concurrent callers collapse to one outcome.
    */
   async qualify(referralId: string): Promise<{ verified: boolean; reason?: string }> {
-    const [rule] = await this.db.select().from(qualificationRuleVersions)
-      .where(and(eq(qualificationRuleVersions.ruleKey, CUSTOMER_REFERRAL_RULE_KEY), eq(qualificationRuleVersions.approvalState, 'approved'))).limit(1);
-    if (!rule) throw refErr('QUALIFICATION_NOT_APPROVED', 'No approved referral qualification rule exists.');
-    let spec;
-    try { spec = parseQualificationSpec(rule.spec); } catch (e) { if (e instanceof QualificationSpecError) throw refErr('QUALIFICATION_RULE_INVALID', e.message, 503); throw e; }
+    const result = await this.qualifyMeasured(referralId);
+    return result.reason ? { verified: result.verified, reason: result.reason } : { verified: result.verified };
+  }
+
+  private async qualifyMeasured(referralId: string): Promise<{ verified: boolean; reason?: string; seq?: number; created?: boolean }> {
     try {
       return await this.db.transaction(async (tx) => {
+        const [rule] = await tx.select().from(qualificationRuleVersions)
+          .where(and(eq(qualificationRuleVersions.ruleKey, CUSTOMER_REFERRAL_RULE_KEY), eq(qualificationRuleVersions.approvalState, 'approved'), eq(qualificationRuleVersions.participantType, 'customer'))).limit(1).for('share');
+        if (!rule) throw refErr('QUALIFICATION_NOT_APPROVED', 'No approved referral qualification rule exists.');
+        let spec;
+        try { spec = parseQualificationSpec(rule.spec); } catch (e) { if (e instanceof QualificationSpecError) throw refErr('QUALIFICATION_RULE_INVALID', e.message, 503); throw e; }
+        if (hashSpec(spec) !== rule.specHash) throw refErr('QUALIFICATION_RULE_INVALID', 'The qualification rule digest is invalid.', 503);
         const [ref] = await tx.select().from(customerReferrals).where(eq(customerReferrals.id, referralId)).for('update').limit(1);
         if (!ref) throw refErr('REFERRAL_NOT_FOUND', 'Referral not found.', 404);
         const allowed = spec.referralTypes ?? ['customer_referral'];
@@ -126,32 +140,28 @@ export class ReferralService {
         const [cur] = await tx.select({ seq: customerReferralEvents.seq, eventType: customerReferralEvents.eventType }).from(customerReferralEvents)
           .where(eq(customerReferralEvents.referralId, referralId)).orderBy(desc(customerReferralEvents.seq)).limit(1);
         if (!cur) return { verified: false, reason: 'NO_ATTRIBUTION' };
-        if (cur.eventType === 'verified') return { verified: true };
+        if (cur.eventType === 'verified') return { verified: true, seq: cur.seq, created: false };
         if (!['attributed', 'pending_qualification'].includes(cur.eventType)) return { verified: false, reason: 'STATE_NOT_QUALIFIABLE' };
         const [people] = (await tx.execute<{ referred_ok: boolean; referrer_ok: boolean }>(sql`
           select (select status = 'active' from customers where id = ${ref.referredCustomerId}) as referred_ok,
                  (${ref.referringCustomerId}::uuid is null or (select status = 'active' from customers where id = ${ref.referringCustomerId}::uuid)) as referrer_ok`)).rows ?? [];
         if (!people?.referred_ok || !people.referrer_ok) return { verified: false, reason: 'CUSTOMER_NOT_ELIGIBLE' };
-        const measures: PathwayMeasure[] = [];
-        for (const p of spec.pathways) {
-          measures.push(p.metric === 'recorded_purchases'
-            ? await measureRecordedPurchases(tx as unknown as Db, { customerId: ref.referredCustomerId, pathway: p, ruleVersionId: rule.id, consumerKind: 'referral', since: ref.attributedAt })
-            : { observed: 1, evidenceIds: [ref.id] });
-        }
-        const outcome = evaluateQualification(spec, measures);
+        const evaluated = await evaluateRuleForCustomer(tx, ref.referredCustomerId, rule, { consumerKind: 'referral' });
+        if (!evaluated) return { verified: false, reason: 'CUSTOMER_NOT_ELIGIBLE' };
+        const outcome = evaluated.outcome;
         let seq = cur.seq;
         if (cur.eventType === 'attributed') {
           seq += 1;
           await tx.insert(customerReferralEvents).values({ referralId, seq, eventType: 'pending_qualification', evidence: {}, ruleVersionId: rule.id });
         }
         if (!outcome.qualified) return { verified: false, reason: 'EVIDENCE_NOT_SUFFICIENT' };
-        const purchaseIds = outcome.evidenceIds.filter((id) => id !== ref.id);
+        const purchaseIds = evaluated.purchaseEvidenceIds;
         for (const id of purchaseIds) {
           await tx.insert(qualificationEvidenceConsumptions).values({ evidenceKind: 'purchase_event', evidenceId: id, ruleVersionId: rule.id, consumerKind: 'referral', consumerRef: referralId });
         }
         await tx.insert(customerReferralEvents).values({ referralId, seq: seq + 1, eventType: 'verified', ruleVersionId: rule.id, evidence: { ruleVersionId: rule.id, specHash: rule.specHash, purchaseEvidenceIds: purchaseIds, evidenceLevel: 'recorded' } });
         await tx.insert(auditLog).values({ businessId: null, actorUserId: null, action: 'referral.verified', entityType: 'customer_referral', entityId: referralId, metadata: { outcome: 'success', ruleVersionId: rule.id } });
-        return { verified: true };
+        return { verified: true, seq: seq + 1, created: true };
       });
     } catch (e) { throw translate(e); }
   }
