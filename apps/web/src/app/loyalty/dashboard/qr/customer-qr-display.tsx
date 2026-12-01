@@ -1,6 +1,7 @@
 'use client';
 import QRCode from 'react-qr-code';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import {
   refreshCustomerQrAction,
@@ -15,34 +16,45 @@ import { isQrExpired, msUntilRotation, QR_ROTATE_RETRY_MS } from '@/lib/customer
  * "Replace QR" action revokes every earlier code server-side and shows a fresh one.
  */
 export function CustomerQrDisplay({ token, expiresAt }: CustomerQrCredential) {
+  const t = useTranslations('loyalty.customer.qrPage');
+  const format = useFormatter();
   const [qr, setQr] = useState<CustomerQrCredential>({ token, expiresAt });
   const [now, setNow] = useState(() => Date.now());
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false);
 
-  const run = useCallback(async (action: () => Promise<CustomerQrCredential>) => {
-    if (inFlight.current) return;
-    inFlight.current = true;
-    setBusy(true);
-    try {
-      setQr(await action());
-      setError(null);
-    } catch {
-      setError('Could not renew your QR. Check your connection and try again.');
-    } finally {
-      inFlight.current = false;
-      setBusy(false);
-      setNow(Date.now());
-    }
-  }, []);
+  const run = useCallback(
+    async (action: () => Promise<CustomerQrCredential>) => {
+      if (inFlight.current) return;
+      inFlight.current = true;
+      setBusy(true);
+      try {
+        setQr(await action());
+        setError(null);
+      } catch {
+        setError(t('renewError'));
+      } finally {
+        inFlight.current = false;
+        setBusy(false);
+        setNow(Date.now());
+      }
+    },
+    [t],
+  );
 
   useEffect(() => {
     setNow(Date.now());
     const wait = msUntilRotation(qr.expiresAt, Date.now());
-    const timer = setTimeout(() => void run(refreshCustomerQrAction), wait === 0 ? QR_ROTATE_RETRY_MS : wait);
+    const timer = setTimeout(
+      () => void run(refreshCustomerQrAction),
+      wait === 0 ? QR_ROTATE_RETRY_MS : wait,
+    );
     const onVisible = () => {
-      if (document.visibilityState === 'visible' && msUntilRotation(qr.expiresAt, Date.now()) === 0) {
+      if (
+        document.visibilityState === 'visible' &&
+        msUntilRotation(qr.expiresAt, Date.now()) === 0
+      ) {
         void run(refreshCustomerQrAction);
       }
     };
@@ -56,30 +68,38 @@ export function CustomerQrDisplay({ token, expiresAt }: CustomerQrCredential) {
 
   const expired = isQrExpired(qr.expiresAt, now);
   return (
-    <div className="space-y-4">
+    <div className="w-full space-y-4" aria-busy={busy}>
       {expired ? (
-        <p role="status">{busy ? 'Renewing your QR…' : 'Your QR expired. Renew it to continue.'}</p>
+        <p role="status" aria-live="polite">
+          {busy ? t('renewing') : t('expired')}
+        </p>
       ) : (
         <>
-          <div data-keep-light="" className="w-fit max-w-full bg-white p-4">
-            <QRCode value={qr.token} size={220} title="Customer identity" />
+          <div data-keep-light="" className="w-fit max-w-full bg-white p-3 sm:p-4">
+            <QRCode value={qr.token} size={220} title={t('qrTitle')} />
           </div>
           <details>
-            <summary>Token for staff-assisted entry</summary>
-            <p className="break-all text-xs">{qr.token}</p>
+            <summary>{t('manualEntry')}</summary>
+            <p className="break-all text-xs" dir="ltr">
+              {qr.token}
+            </p>
           </details>
-          <p>
-            Valid until: <time dateTime={qr.expiresAt}>{qr.expiresAt}</time> (renews automatically)
+          <p className="flex flex-wrap gap-x-1 text-sm">
+            <span>{t('validUntil')}</span>
+            <time dateTime={qr.expiresAt}>
+              {format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
+            </time>
+            <span>({t('autoRenew')})</span>
           </p>
         </>
       )}
       {error ? <p role="alert">{error}</p> : null}
       <div className="flex flex-wrap gap-3">
         <Button disabled={busy} onClick={() => void run(refreshCustomerQrAction)}>
-          Renew QR
+          {busy ? t('renewing') : t('renew')}
         </Button>
         <Button disabled={busy} onClick={() => void run(revokeCustomerQrAction)}>
-          Replace QR (revoke old codes)
+          {t('replace')}
         </Button>
       </div>
     </div>

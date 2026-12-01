@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, renderWithIntl as render, screen, waitFor } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 
 const mocks = vi.hoisted(() => ({ refresh: vi.fn(), revoke: vi.fn() }));
@@ -7,7 +7,9 @@ vi.mock('@/lib/actions/loyalty-customer', () => ({
   refreshCustomerQrAction: mocks.refresh,
   revokeCustomerQrAction: mocks.revoke,
 }));
-vi.mock('react-qr-code', () => ({ default: ({ value }: { value: string }) => <div data-testid="qr">{value}</div> }));
+vi.mock('react-qr-code', () => ({
+  default: ({ value }: { value: string }) => <div data-testid="qr">{value}</div>,
+}));
 
 import { CustomerQrDisplay } from './customer-qr-display';
 
@@ -47,5 +49,17 @@ describe('CustomerQrDisplay', () => {
     await userEvent.click(screen.getByRole('button', { name: /renew qr/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not renew/i);
     expect(screen.getByTestId('qr')).toHaveTextContent('tok-1');
+  });
+
+  it('hides an expired credential and gives the customer a renewal path', async () => {
+    mocks.refresh.mockRejectedValue(new Error('offline'));
+    render(<CustomerQrDisplay token="expired-token" expiresAt={inHours(-1)} />);
+    await waitFor(() =>
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Your QR has expired. Renew it to continue.',
+      ),
+    );
+    expect(screen.queryByTestId('qr')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Renew QR' })).toBeEnabled();
   });
 });
