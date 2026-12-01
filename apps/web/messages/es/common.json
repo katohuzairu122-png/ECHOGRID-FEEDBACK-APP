@@ -39,6 +39,35 @@
   "language": {
     "label": "Idioma"
   },
+  "linkedAccounts": {
+    "title": "Cuentas vinculadas",
+    "customerDescription": "Vincula tu cuenta de negocio para cambiar entre tu cuenta de cliente y de negocio sin cerrar sesión.",
+    "businessDescription": "Vincula tu cuenta de cliente para cambiar entre tu cuenta de negocio y de cliente sin cerrar sesión.",
+    "privacy": "Vincular nunca fusiona tus cuentas ni comparte tus datos. Seguirás introduciendo la contraseña de cada cuenta para cambiar.",
+    "businessEmailLabel": "Correo de la cuenta de negocio",
+    "businessPasswordLabel": "Contraseña de la cuenta de negocio",
+    "customerEmailLabel": "Correo de la cuenta de cliente",
+    "customerPasswordLabel": "Contraseña de la cuenta de cliente",
+    "linkButton": "Vincular cuentas",
+    "linking": "Vinculando…",
+    "linked": "Cuentas vinculadas.",
+    "linkedTo": "Vinculada con {email}",
+    "switchTo": {
+      "business": "Cambiar a mi cuenta de negocio",
+      "customer": "Cambiar a mi cuenta de cliente"
+    },
+    "switching": "Cambiando…",
+    "unlinkHint": "Para desvincular, introduce tu contraseña actual. Tus cuentas e historial no se eliminan.",
+    "currentPasswordLabel": "Tu contraseña actual",
+    "unlinkButton": "Desvincular cuentas",
+    "errors": {
+      "invalid": "No se pudieron verificar los datos. Revisa el correo y la contraseña e inténtalo de nuevo.",
+      "conflict": "Una de estas cuentas ya está vinculada.",
+      "rate_limited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "unavailable": "No está disponible ahora. Inténtalo más tarde.",
+      "not_linked": "Estas cuentas no están vinculadas."
+    }
+  },
   "tentashipBadges": {
     "title": "Insignias Tentaship",
     "notCurrency": "Las insignias son logros. No son puntos, no tienen valor en efectivo ni de otro tipo, y no se pueden transferir, canjear ni usar para participar en nada.",

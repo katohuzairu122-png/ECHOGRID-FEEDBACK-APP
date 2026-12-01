@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { loadGlobalProfile } from '@/lib/global-profile-server';
+import { loadCustomerLinkStatus } from '@/lib/identity-link-status';
+import { LinkedAccountsCard } from '@/components/account/linked-accounts-card';
 import { identityName } from '@/lib/profile-identity';
 import { ProfileAvatar } from '@/components/profile/profile-avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -14,7 +16,7 @@ export const dynamic = 'force-dynamic';
  * under Settings. When the profile service is not available the page says so instead of showing an empty form.
  */
 export default async function CustomerProfilePage() {
-  const [t, profile] = await Promise.all([getTranslations('loyalty.customer.profile'), loadGlobalProfile()]);
+  const [t, profile, linkStatus] = await Promise.all([getTranslations('loyalty.customer.profile'), loadGlobalProfile(), loadCustomerLinkStatus()]);
   const name = identityName(profile);
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -54,6 +56,7 @@ export default async function CustomerProfilePage() {
               />
             </CardContent>
           </Card>
+          {linkStatus ? <LinkedAccountsCard side="customer" status={linkStatus} /> : null}
           <p className="text-sm text-neutral-600">
             <Link href="/loyalty/dashboard/settings" className="text-brand-700 underline">{t('settingsLink')}</Link>
           </p>

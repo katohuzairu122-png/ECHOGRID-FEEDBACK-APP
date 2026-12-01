@@ -39,6 +39,35 @@
   "language": {
     "label": "Language"
   },
+  "linkedAccounts": {
+    "title": "Linked accounts",
+    "customerDescription": "Link your business account to switch between your customer and business accounts without signing out.",
+    "businessDescription": "Link your customer account to switch between your business and customer accounts without signing out.",
+    "privacy": "Linking never merges your accounts or shares your data. You will still enter each account’s password to switch.",
+    "businessEmailLabel": "Business account email",
+    "businessPasswordLabel": "Business account password",
+    "customerEmailLabel": "Customer account email",
+    "customerPasswordLabel": "Customer account password",
+    "linkButton": "Link accounts",
+    "linking": "Linking…",
+    "linked": "Accounts linked.",
+    "linkedTo": "Linked to {email}",
+    "switchTo": {
+      "business": "Switch to my business account",
+      "customer": "Switch to my customer account"
+    },
+    "switching": "Switching…",
+    "unlinkHint": "To unlink, enter your current password. Your accounts and history are not deleted.",
+    "currentPasswordLabel": "Your current password",
+    "unlinkButton": "Unlink accounts",
+    "errors": {
+      "invalid": "The details could not be verified. Check the email and password and try again.",
+      "conflict": "One of these accounts is already linked.",
+      "rate_limited": "Too many attempts. Please wait a moment and try again.",
+      "unavailable": "This is not available right now. Please try again later.",
+      "not_linked": "These accounts are not linked."
+    }
+  },
   "tentashipBadges": {
     "title": "Tentaship Badges",
     "notCurrency": "Badges are achievements. They are not points, have no cash or other value, and cannot be transferred, redeemed or used to enter anything.",

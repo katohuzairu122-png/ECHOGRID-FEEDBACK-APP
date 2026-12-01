@@ -39,6 +39,35 @@
   "language": {
     "label": "Langue"
   },
+  "linkedAccounts": {
+    "title": "Comptes liés",
+    "customerDescription": "Liez votre compte commerce pour passer de votre compte client à votre compte commerce sans vous déconnecter.",
+    "businessDescription": "Liez votre compte client pour passer de votre compte commerce à votre compte client sans vous déconnecter.",
+    "privacy": "Lier ne fusionne jamais vos comptes et ne partage pas vos données. Vous saisirez toujours le mot de passe de chaque compte pour basculer.",
+    "businessEmailLabel": "E-mail du compte commerce",
+    "businessPasswordLabel": "Mot de passe du compte commerce",
+    "customerEmailLabel": "E-mail du compte client",
+    "customerPasswordLabel": "Mot de passe du compte client",
+    "linkButton": "Lier les comptes",
+    "linking": "Liaison…",
+    "linked": "Comptes liés.",
+    "linkedTo": "Lié à {email}",
+    "switchTo": {
+      "business": "Passer à mon compte commerce",
+      "customer": "Passer à mon compte client"
+    },
+    "switching": "Changement…",
+    "unlinkHint": "Pour délier, saisissez votre mot de passe actuel. Vos comptes et votre historique ne sont pas supprimés.",
+    "currentPasswordLabel": "Votre mot de passe actuel",
+    "unlinkButton": "Délier les comptes",
+    "errors": {
+      "invalid": "Les informations n’ont pas pu être vérifiées. Vérifiez l’e-mail et le mot de passe puis réessayez.",
+      "conflict": "L’un de ces comptes est déjà lié.",
+      "rate_limited": "Trop de tentatives. Patientez un instant puis réessayez.",
+      "unavailable": "Indisponible pour le moment. Réessayez plus tard.",
+      "not_linked": "Ces comptes ne sont pas liés."
+    }
+  },
   "tentashipBadges": {
     "title": "Badges Tentaship",
     "notCurrency": "Les badges sont des réussites. Ce ne sont pas des points, ils n'ont aucune valeur en argent ou autre, et ne peuvent être ni transférés, ni échangés, ni utilisés pour participer à quoi que ce soit.",
