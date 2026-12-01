@@ -49,11 +49,24 @@ export async function signUpBusinessOwner(page: Page, owner: OwnerSignUp) {
     }
   }
   recordEmailVerified(owner.email);
-  await page.goto('/login');
-  await page.getByLabel('Email', { exact: true }).fill(owner.email);
-  await page.getByLabel('Password', { exact: true }).fill(owner.password);
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
-  await page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: 30_000 });
+  await signInThroughForm(page, owner.email, owner.password);
+}
+
+/** Signs in through the real form. Like sign-up it is rate limited per source address, so a rejected attempt (the page stays on /login) is repeated after a pause. */
+export async function signInThroughForm(page: Page, email: string, password: string) {
+  for (let attempt = 1; ; attempt += 1) {
+    await page.goto('/login');
+    await page.getByLabel('Email', { exact: true }).fill(email);
+    await page.getByLabel('Password', { exact: true }).fill(password);
+    await page.getByRole('button', { name: 'Log in', exact: true }).click();
+    try {
+      await page.waitForURL((url) => !url.pathname.startsWith('/login'), { timeout: SETTLE_MS });
+      return;
+    } catch (error) {
+      if (attempt >= ATTEMPTS) throw error;
+      await page.waitForTimeout(PAUSE_MS);
+    }
+  }
 }
 
 function userExists(email: string): boolean {
