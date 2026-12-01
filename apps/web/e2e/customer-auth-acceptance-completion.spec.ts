@@ -275,6 +275,10 @@ test('H — customer routes expose labels, keyboard actions and responsive landm
     for (const route of ['/loyalty/signup', '/loyalty/login/email', '/account/recovery']) {
       await page.setViewportSize({ width: 360, height: 900 });
       expect((await page.goto(route))?.status()).toBe(200);
+      if (route === '/loyalty/dashboard/settings') {
+        await expect(page).toHaveURL(/\\/loyalty\\/dashboard\\/profile#account-information$/);
+        await expect(page.locator('#account-information')).toBeVisible();
+      }
       await expect(page.locator('main')).toHaveCount(1);
       const tree = await page.locator('main').ariaSnapshot();
       expect(tree.includes('heading')).toBe(true); expect(tree.includes('textbox')).toBe(true);
