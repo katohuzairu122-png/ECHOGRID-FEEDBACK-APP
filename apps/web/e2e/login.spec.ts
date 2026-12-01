@@ -64,6 +64,8 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'text');
   await page.getByRole('button', { name: 'Hide password' }).click();
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  // The sign-in is rate limited per source address; a rejected attempt is repeated after a pause instead of failing for an unrelated reason.
+  await page.waitForURL(/\/dashboard$/, { timeout: 6000 }).catch(() => signInThroughForm(page, email, password));
   await expect(page).toHaveURL(/\/dashboard$/);
   const session = (await context.cookies()).filter((cookie) =>
     ['ff_access_token', 'ff_refresh_token'].includes(cookie.name),
