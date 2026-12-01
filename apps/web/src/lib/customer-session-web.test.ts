@@ -107,6 +107,39 @@ describe('refreshRotatingCustomerSession', () => {
 });
 
 describe('revokeRotatingCustomerSession', () => {
+  it('revokes an expired-but-present access session using one refresh without storing the intermediate pair', async () => {
+    h.values.set(ACCESS, 'expired-access');
+    h.values.set(REFRESH, RT);
+    h.api.mockReset().mockResolvedValueOnce({ status: 401, body: null })
+      .mockResolvedValueOnce({ status: 200, body: fresh })
+      .mockResolvedValueOnce({ status: 204, body: null });
+    await revokeRotatingCustomerSession();
+    expect(h.api).toHaveBeenNthCalledWith(1, '/customer-session/logout', { bearer: 'expired-access' });
+    expect(h.api).toHaveBeenNthCalledWith(2, '/customer-session/refresh', { bearer: RT });
+    expect(h.api).toHaveBeenNthCalledWith(3, '/customer-session/logout', { bearer: 'new-access' });
+    expect(h.api).toHaveBeenCalledTimes(3);
+    expect(h.set).not.toHaveBeenCalledWith(ACCESS, 'new-access', expect.anything());
+    expect(h.values.get(ACCESS)).toBe('');
+    expect(h.values.get(REFRESH)).toBe('');
+  });
+  it.each([401, 409, 503])('does not retry or persist credentials when expired-access refresh returns %s', async status => {
+    h.values.set(ACCESS, 'expired-access');
+    h.values.set(REFRESH, RT);
+    h.api.mockReset().mockResolvedValueOnce({ status: 401, body: null })
+      .mockResolvedValueOnce({ status, body: null });
+    await revokeRotatingCustomerSession();
+    expect(h.api).toHaveBeenNthCalledWith(2, '/customer-session/refresh', { bearer: RT });
+    expect(h.api).toHaveBeenCalledTimes(2);
+    expect(h.values.get(ACCESS)).toBe('');
+    expect(h.values.get(REFRESH)).toBe('');
+  });
+  it('does not refresh on a logout outage or introduce an unbounded retry', async () => {
+    h.values.set(ACCESS, 'access'); h.values.set(REFRESH, RT);
+    h.api.mockReset().mockResolvedValue({ status: 503, body: null });
+    await revokeRotatingCustomerSession();
+    expect(h.api).toHaveBeenCalledTimes(1);
+    expect(h.values.get(REFRESH)).toBe('');
+  });
   it('revokes with the access token, then clears every customer cookie (legacy included)', async () => {
     h.values.set(ACCESS, 'access');
     h.values.set(REFRESH, RT);
