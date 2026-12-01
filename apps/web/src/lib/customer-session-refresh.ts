@@ -47,6 +47,14 @@ export async function revokeRotatingCustomerSession(): Promise<void> {
     const credentials = await getCompatibleCustomerCredentials();
     if (credentials.kind === 'rotating') {
       let access = credentials.accessToken;
+      if (access) {
+        const reply = await callCustomerAuthApi('/customer-session/logout', { bearer: access });
+        // A browser can still send an expired access cookie. Renew only after
+        // an explicit authentication refusal, then revoke the same session.
+        // Never refresh on an outage, and never store this intermediate pair.
+        if (reply.status !== 401) return;
+        access = undefined;
+      }
       if (!access && credentials.refreshCredential) {
         const reply = await callCustomerAuthApi('/customer-session/refresh', { bearer: credentials.refreshCredential });
         access = reply.status === 200 ? (readRefreshResponse(reply.body)?.accessToken) : undefined;

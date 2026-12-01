@@ -193,6 +193,23 @@ test('D — concurrent refresh has one winner, stale replay revokes that session
   } finally { for (const clone of clones) await clone.close(); await independent.close(); }
 });
 
+test('D — logout with an expired but present access cookie revokes the refresh-backed session', async ({ page, context }) => {
+  await login(page);
+  const expired = await (await helper(page, 'acceptance-clock', { recipient: email, kind: 'access' })).json();
+  const original = await context.cookies();
+  const access = original.find(c => c.name === '__Host-ff_customer_access')!;
+  const refresh = original.find(c => c.name === '__Host-ff_customer_refresh')!.value;
+  await context.addCookies([{ ...access, value: expired.accessToken }]);
+  await page.getByRole('button', { name: 'Log out', exact: true }).click();
+  await expect(page).toHaveURL(url => url.pathname === '/');
+  expect((await context.cookies()).some(c => c.name === '__Host-ff_customer_access' || c.name === '__Host-ff_customer_refresh')).toBe(false);
+  const replay = await page.request.post(api + '/api/v1/customer-session/refresh', { headers: { Authorization: `Bearer ${refresh}` } });
+  expect(replay.status()).toBe(401);
+  await context.addCookies(original);
+  await page.goto('/loyalty/session/refresh?next=%2Floyalty%2Fdashboard');
+  await expect(page).toHaveURL(/\/loyalty\/login(?:\?|$)/);
+});
+
 async function startEmailRecovery(page: Page) {
   await page.goto('/account/recovery');
   await page.getByLabel('Account email', { exact: true }).fill(email);
