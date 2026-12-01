@@ -122,7 +122,6 @@
     "restoreParticipation": "Restaurar participación",
     "confirmRestrictParticipation": "¿Restringir este negocio de la Red B2B? El motivo quedará registrado.",
     "confirmRestoreParticipation": "¿Restaurar la participación B2B de este negocio? El motivo quedará registrado.",
-    "paginationLimit": "Se muestran los primeros 100 registros.",
     "partnershipHistory": "Investigación de la asociación",
     "partnership": "Registro de la asociación",
     "status": "Estado",
@@ -138,6 +137,19 @@
     "terminatePartnership": "Terminar asociación",
     "lifecycleHistory": "Historial de la asociación",
     "moderationHistory": "Historial de auditoría administrativa",
-    "systemActor": "Sistema"
+    "systemActor": "Sistema",
+    "reportPagination": "Páginas de revisión de informes",
+    "previousPage": "Página anterior",
+    "nextPage": "Página siguiente",
+    "participationPagination": "Páginas de revisión de participaciones",
+    "lifecycleHistoryPagination": "Páginas del historial de relaciones",
+    "moderationHistoryPagination": "Páginas del historial de moderación",
+    "reportStatusFilter": "Estado del informe",
+    "applyStatusFilter": "Aplicar filtro",
+    "status_open": "Abierto",
+    "status_reviewing": "En revisión",
+    "status_resolved": "Resuelto",
+    "status_dismissed": "Descartado",
+    "status_all": "Todos los estados"
   }
 }

@@ -122,7 +122,6 @@
     "restoreParticipation": "استعادة المشاركة",
     "confirmRestrictParticipation": "هل تريد تقييد هذا النشاط من شبكة الأعمال؟ سيتم تسجيل السبب.",
     "confirmRestoreParticipation": "هل تريد استعادة مشاركة هذا النشاط؟ سيتم تسجيل السبب.",
-    "paginationLimit": "يتم عرض أول 100 سجل.",
     "partnershipHistory": "التحقيق في الشراكة",
     "partnership": "سجل الشراكة",
     "status": "الحالة",
@@ -138,6 +137,19 @@
     "terminatePartnership": "إنهاء الشراكة",
     "lifecycleHistory": "سجل دورة الشراكة",
     "moderationHistory": "سجل التدقيق الإداري",
-    "systemActor": "النظام"
+    "systemActor": "النظام",
+    "reportPagination": "صفحات مراجعة البلاغات",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "participationPagination": "صفحات مراجعة المشاركات",
+    "lifecycleHistoryPagination": "صفحات سجل الشراكة",
+    "moderationHistoryPagination": "صفحات سجل الإشراف على الشراكة",
+    "reportStatusFilter": "حالة البلاغ",
+    "applyStatusFilter": "تطبيق التصفية",
+    "status_open": "مفتوح",
+    "status_reviewing": "قيد المراجعة",
+    "status_resolved": "تم الحل",
+    "status_dismissed": "مرفوض",
+    "status_all": "جميع الحالات"
   }
 }
