@@ -73,7 +73,7 @@ export function RecentActivityPanel() {
           ))}
         </div>
       )}
-      <Link href="/loyalty/dashboard" className="block text-sm underline">{t('loyalties')}</Link>
+      <Link href="/loyalty/dashboard/loyalties" className="block text-sm underline">{t('loyalties')}</Link>
       <Link href="/loyalty/dashboard/community" className="block text-sm underline">{t('community')}</Link>
     </section>
   );

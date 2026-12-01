@@ -74,6 +74,35 @@ describe('QrCameraScanner', () => {
     expect(screen.queryByText(/upload a photo/i)).toBeNull();
   });
 
+  it('decodes an explicitly selected customer QR image locally', async () => {
+    const onDetect = vi.fn();
+    const createObjectURL = vi.fn(() => 'blob:local-qr-image');
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal('URL', { createObjectURL, revokeObjectURL });
+    vi.stubGlobal(
+      'Image',
+      class {
+        src = '';
+        naturalWidth = 640;
+        naturalHeight = 480;
+        decode = vi.fn(async () => undefined);
+      },
+    );
+    render(
+      <QrCameraScanner
+        onDetect={onDetect}
+        namespace="loyalty.customer.scanBusiness"
+        allowImageUpload
+      />,
+    );
+    const file = new File(['synthetic qr image'], 'business.png', { type: 'image/png' });
+    await userEvent.setup().upload(screen.getByLabelText('Choose a QR image'), file);
+    await waitFor(() => expect(onDetect).toHaveBeenCalledExactlyOnceWith('local.token.1'));
+    expect(createObjectURL).toHaveBeenCalledWith(file);
+    expect(revokeObjectURL).toHaveBeenCalledWith('blob:local-qr-image');
+    expect(screen.getByText('The image is read on this device and is not uploaded.')).toBeVisible();
+  });
+
   it('explains the fallback when the browser has no camera API at all', async () => {
     render(<QrCameraScanner onDetect={vi.fn()} />);
     await userEvent.setup().click(screen.getByRole('button', { name: 'Scan customer QR' }));

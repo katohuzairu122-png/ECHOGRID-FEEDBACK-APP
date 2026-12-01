@@ -76,6 +76,7 @@ export function WorkspaceNavigation({
   moreLabel,
   closeLabel = 'Close',
   primaryCount = 4,
+  menuHeader,
   utilities,
 }: {
   items: WorkspaceNavItem[];
@@ -85,6 +86,7 @@ export function WorkspaceNavigation({
   moreLabel?: string;
   closeLabel?: string;
   primaryCount?: number;
+  menuHeader?: ReactNode;
   utilities: ReactNode;
 }) {
   const pathname = usePathname();
@@ -180,6 +182,7 @@ export function WorkspaceNavigation({
           <Logo variant="dark" iconSize={35} />
         </HomeLink>
         <p className={styles.workspaceLabel}>{label}</p>
+        {menuHeader && <div className="mb-4 border-b border-neutral-200 pb-4">{menuHeader}</div>}
         <nav aria-label={menuLabel}>{links(items)}</nav>
         <div className={styles.utilities}>{utilities}</div>
       </aside>
@@ -234,6 +237,9 @@ export function WorkspaceNavigation({
               </button>
             </div>
             <nav aria-label={more} className={styles.sheetNav}>
+              {menuHeader && (
+                <div className="mb-3 border-b border-neutral-200 pb-3">{menuHeader}</div>
+              )}
               {links(overflow, () => setOpen(false))}
             </nav>
             <div className={styles.sheetUtilities}>{utilities}</div>

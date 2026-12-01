@@ -24,10 +24,13 @@ export function QrCameraScanner({
   onDetect,
   large = false,
   namespace = 'loyalty.staff.serve',
+  allowImageUpload = false,
 }: {
   onDetect: (value: string) => void;
   /** Message namespace for the scanner's wording (cashier wording by default; the customer account passes its own). */
   namespace?: 'loyalty.staff.serve' | 'loyalty.customer.scanBusiness';
+  /** Optional local-only QR photo fallback for customer enrollment. Never enabled for cashier transactions. */
+  allowImageUpload?: boolean;
   /** Cashier landing: one very large primary Scan button. */
   large?: boolean;
 }) {
@@ -40,6 +43,7 @@ export function QrCameraScanner({
   const runningRef = useRef(false);
   const [requesting, setRequesting] = useState(false);
   const [active, setActive] = useState(false);
+  const [decodingImage, setDecodingImage] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   const release = useCallback(() => {
@@ -73,6 +77,7 @@ export function QrCameraScanner({
     }
     runningRef.current = true;
     const generation = ++generationRef.current;
+    setDecodingImage(false);
     const isCurrent = () => generationRef.current === generation;
     setRequesting(true);
     try {
@@ -150,6 +155,36 @@ export function QrCameraScanner({
     }
   }
 
+  async function decodeSelectedImage(file: File | undefined) {
+    if (!file) return;
+    if (!file.type.startsWith('image/') || file.size > 10 * 1024 * 1024) {
+      setMessage(t('imageInvalid'));
+      return;
+    }
+    const generation = ++generationRef.current;
+    setMessage(null);
+    setDecodingImage(true);
+    let objectUrl: string | null = null;
+    try {
+      objectUrl = URL.createObjectURL(file);
+      const image = new Image();
+      image.src = objectUrl;
+      await image.decode();
+      if (generationRef.current !== generation) return;
+      if (!canvasRef.current) canvasRef.current = document.createElement('canvas');
+      const pixels = readPixels(image, image.naturalWidth, image.naturalHeight, canvasRef.current);
+      const value = pixels ? await decodeImageData(pixels.data, pixels.width, pixels.height) : null;
+      if (generationRef.current !== generation) return;
+      if (value) onDetect(value);
+      else setMessage(t('imageUnreadable'));
+    } catch {
+      if (generationRef.current === generation) setMessage(t('imageUnreadable'));
+    } finally {
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      if (generationRef.current === generation) setDecodingImage(false);
+    }
+  }
+
   return (
     <div className="space-y-3">
       <video
@@ -176,6 +211,25 @@ export function QrCameraScanner({
         >
           {t(large ? 'scanLarge' : 'scan')}
         </Button>
+      )}
+      {allowImageUpload && !active && !requesting && (
+        <div className="space-y-2">
+          <label className="inline-flex cursor-pointer items-center justify-center rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50">
+            {t(decodingImage ? 'imageReading' : 'imageChoose')}
+            <input
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              aria-label={t('imageChoose')}
+              disabled={decodingImage}
+              onChange={(event) => {
+                void decodeSelectedImage(event.currentTarget.files?.[0]);
+                event.currentTarget.value = '';
+              }}
+            />
+          </label>
+          <p className="text-xs text-neutral-600">{t('imageLocalOnly')}</p>
+        </div>
       )}
       {(active || requesting) && (
         <p role="status" className="text-sm">

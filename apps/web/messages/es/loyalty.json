@@ -1,1317 +1,26 @@
-{
-  "staff": {
-    "title": "Fidelizaci√≥n",
-    "subnav": {
-      "accounts": "Cuentas",
-      "tiers": "Niveles",
-      "rewards": "Recompensas",
-      "redeem": "Confirmar canje",
-      "settings": "Configuraci√≥n",
-      "navigationLabel": "Secciones de fidelizaci√≥n",
-      "customerQr": "QR del cliente",
-      "settlements": "Liquidaci√≥n de recompensas hu√©rfanas",
-      "programme": "Programa",
-      "purchases": "Compras"
-    },
-    "accounts": {
-      "emptyTitle": "A√∫n no hay miembros",
-      "emptyDescription": "Los clientes que se registren mediante el c√≥digo QR de una sucursal aparecer√°n aqu√≠.",
-      "visits": "{count, plural, one {# visita} many {# de visitas} other {# visitas}}",
-      "lastVisit": "√öltima visita {date}",
-      "noVisits": "Sin visitas todav√≠a",
-      "suspended": "Suspendido",
-      "message": "Mensaje",
-      "description": "Gestiona las cuentas de fidelizaci√≥n y los puntos de este negocio.",
-      "sectionLabel": "Cuentas de fidelizaci√≥n",
-      "shownOnPage": "{count, plural, one {# cuenta en esta p√°gina} other {# cuentas en esta p√°gina}}",
-      "pointsLabel": "Puntos de fidelizaci√≥n del negocio"
-    },
-    "accountDialog": {
-      "manageTrigger": "Gestionar",
-      "description": "Registra una compra o realiza un ajuste manual de puntos.",
-      "purchaseTab": "Compra",
-      "adjustTab": "Ajuste",
-      "purchaseAmountLabel": "Monto de la compra",
-      "recording": "Registrando‚Ä¶",
-      "recordPurchase": "Registrar compra",
-      "pointsLabel": "Puntos (negativo para restar)",
-      "reasonLabel": "Motivo (opcional)",
-      "saving": "Guardando‚Ä¶",
-      "saveAdjustment": "Guardar ajuste"
-    },
-    "tiers": {
-      "newButton": "Nuevo nivel",
-      "emptyTitle": "A√∫n no hay niveles",
-      "emptyDescription": "Los niveles premian a los clientes que superan un umbral de puntos -- por ejemplo, Plata a los 100 pts, Oro a los 500.",
-      "minPoints": "{points}+ pts",
-      "editButton": "Editar"
-    },
-    "tierForm": {
-      "titleEdit": "Editar nivel",
-      "titleNew": "Nuevo nivel",
-      "descriptionEdit": "Actualiza {name}.",
-      "descriptionNew": "Agrega un nivel de fidelizaci√≥n que los clientes desbloqueen al ganar puntos.",
-      "nameLabel": "Nombre",
-      "minPointsLabel": "Puntos m√≠nimos",
-      "benefitsLabel": "Beneficios (opcional)",
-      "cancel": "Cancelar",
-      "saving": "Guardando‚Ä¶",
-      "saveChanges": "Guardar cambios",
-      "create": "Crear nivel"
-    },
-    "deleteTier": {
-      "button": "Eliminar",
-      "confirm": "¬øEliminar el nivel \"{name}\"? Esta acci√≥n no se puede deshacer.",
-      "failedAlert": "No se pudo eliminar este nivel. Int√©ntalo de nuevo."
-    },
-    "rewards": {
-      "newButton": "Nueva recompensa",
-      "emptyTitle": "A√∫n no hay recompensas",
-      "emptyDescription": "Agrega recompensas que los clientes puedan canjear con puntos -- un art√≠culo gratis, un descuento, etc.",
-      "active": "Activa",
-      "inactive": "Inactiva",
-      "paused": "Pausada",
-      "pointsCost": "{points} pts",
-      "editButton": "Editar"
-    },
-    "rewardForm": {
-      "titleEdit": "Editar recompensa",
-      "titleNew": "Nueva recompensa",
-      "descriptionEdit": "Actualiza {name}.",
-      "descriptionNew": "Agrega una recompensa que los clientes puedan canjear con puntos.",
-      "nameLabel": "Nombre",
-      "namePlaceholder": "Caf√© gratis",
-      "descriptionLabel": "Descripci√≥n (opcional)",
-      "pointsCostLabel": "Costo en puntos",
-      "branchIdLabel": "Sucursal",
-      "branchIdAllOption": "Todas las sucursales",
-      "typeLabel": "Tipo de recompensa",
-      "typePoints": "Puntos",
-      "typeDiscount": "Descuento",
-      "typeFreeItem": "Art√≠culo gratis",
-      "typeVoucher": "Vale",
-      "rewardValueLabel": "Valor de la recompensa",
-      "startDateLabel": "Fecha de inicio",
-      "expiryDateLabel": "Fecha de vencimiento",
-      "statusLabel": "Estado",
-      "maxRewardsPerDayLabel": "M√°x. de canjes por d√≠a",
-      "maxBudgetLabel": "L√≠mite de presupuesto",
-      "limitPerLabel": "L√≠mite de canje",
-      "limitPerNoneOption": "Sin l√≠mite",
-      "limitPerReceipt": "Una vez por recibo",
-      "limitPerVisit": "Una vez por visita",
-      "limitPerPeriod": "Una vez por per√≠odo",
-      "limitPerEnforcementHint": "Hoy se aplican los l√≠mites por visita y por per√≠odo; el l√≠mite por recibo se guarda pero a√∫n no se aplica.",
-      "limitPeriodDaysLabel": "Duraci√≥n del per√≠odo (d√≠as)",
-      "cooldownSecondsLabel": "Espera entre canjes (segundos)",
-      "minCommentLengthLabel": "Longitud m√≠nima del comentario",
-      "minCommentLengthHint": "Es un incentivo de contenido, no una prueba de autor√≠a -- los comentarios se env√≠an de forma an√≥nima, as√≠ que esto no puede verificar qui√©n los escribi√≥.",
-      "requireVisitVerificationLabel": "Requerir verificaci√≥n de visita",
-      "cancel": "Cancelar",
-      "saving": "Guardando‚Ä¶",
-      "saveChanges": "Guardar cambios",
-      "create": "Crear recompensa"
-    },
-    "rewardActions": {
-      "deactivate": "Desactivar",
-      "activate": "Activar",
-      "resume": "Reanudar",
-      "delete": "Eliminar",
-      "deleteConfirm": "¬øEliminar esta recompensa? Esta acci√≥n no se puede deshacer.",
-      "deleteFailedAlert": "No se pudo eliminar esta recompensa. Int√©ntalo de nuevo."
-    },
-    "campaignDashboard": {
-      "backLink": "‚Üê Volver a recompensas",
-      "viewButton": "Panel",
-      "budgetHeading": "Presupuesto",
-      "budgetUsedOf": "{used} de {total} utilizado",
-      "budgetUsedNoCap": "{used} utilizado (sin l√≠mite de presupuesto)",
-      "budgetNotApplicable": "Este tipo de recompensa no tiene un valor monetario que registrar.",
-      "outstandingLiabilityLabel": "Pasivo pendiente",
-      "activityHeading": "Actividad",
-      "outstanding": "Pendientes",
-      "redeemed": "Canjeadas",
-      "redemptionRateLabel": "Tasa de canje",
-      "redemptionRateNoData": "A√∫n no hay canjes",
-      "scopeHeading": "Alcance",
-      "scopeOneBranch": "Limitado a {branchName}",
-      "scopeAllBranches": "Todas las sucursales",
-      "termsHeading": "T√©rminos",
-      "termsNone": "No hay restricciones configuradas.",
-      "termValidWindow": "V√°lido {start} ‚Äì {end}",
-      "termValidFrom": "V√°lido desde {start}",
-      "termValidUntil": "V√°lido hasta {end}",
-      "termLimitPerReceipt": "L√≠mite de uno por recibo",
-      "termLimitPerVisit": "L√≠mite de uno por visita",
-      "termLimitPerPeriod": "L√≠mite de uno cada {days} d√≠as",
-      "termCooldown": "{seconds}s de espera entre canjes",
-      "termMaxPerDay": "M√°ximo {count} canjes por d√≠a",
-      "previewHeading": "Vista previa del cliente"
-    },
-    "redeem": {
-      "title": "Confirmar un canje",
-      "description": "Ingresa el c√≥digo que te muestra el cliente para entregarle su recompensa."
-    },
-    "redeemForm": {
-      "codeLabel": "C√≥digo de canje",
-      "lookingUp": "Buscando‚Ä¶",
-      "lookUp": "Buscar",
-      "pointsRedeemed": "{points} puntos canjeados",
-      "codePrefix": "C√≥digo {code}",
-      "confirmed": "Confirmado",
-      "confirming": "Confirmando‚Ä¶",
-      "confirmHandoff": "Confirmar entrega",
-      "confirmError": "No se pudo confirmar este canje."
-    },
-    "settings": {
-      "sectionTitle": "Tasas de acumulaci√≥n",
-      "sectionDescription": "C√≥mo ganan puntos los clientes en este negocio. Los cambios se aplican solo a la actividad futura.",
-      "pointsPerCheckinLabel": "Puntos por registro",
-      "pointsPerCurrencyLabel": "Puntos por {currency} gastado",
-      "referralBonusLabel": "Bono por referido",
-      "birthdayBonusLabel": "Bono de cumplea√±os",
-      "saved": "Configuraci√≥n guardada.",
-      "saving": "Guardando‚Ä¶",
-      "save": "Guardar configuraci√≥n"
-    },
-    "serve": {
-      "title": "Atender clientes",
-      "subtitle": "Escanee el c√≥digo QR del cliente y elija qu√© hacer. Escanear por s√≠ solo nunca otorga puntos ni canjea una recompensa.",
-      "scan": "Escanear QR del cliente",
-      "stop": "Detener c√°mara",
-      "scanning": "Apunte la c√°mara al c√≥digo QR del cliente.",
-      "unsupported": "La lectura con c√°mara no est√° disponible en este navegador. Introduzca el token QR a continuaci√≥n.",
-      "cameraDenied": "No se pudo abrir la c√°mara. Permita el acceso a la c√°mara o introduzca el token QR a continuaci√≥n.",
-      "cameraRequesting": "Esperando permiso para usar la c√°mara‚Ä¶",
-      "cameraMissing": "No se encontr√≥ ninguna c√°mara. Use un esc√°ner conectado o el campo de abajo.",
-      "cameraUnavailable": "No se pudo iniciar la c√°mara. Cierre las otras aplicaciones que la usan y vuelva a intentarlo o use el campo de abajo.",
-      "viewfinder": "Vista de c√°mara para escanear el c√≥digo QR del cliente",
-      "scanField": "Buscar cliente: escanear o introducir el tel√©fono",
-      "scanFieldHint": "Use un lector conectado o la c√°mara, o escriba el tel√©fono del cliente con el c√≥digo de pa√≠s (por ejemplo +15551234567) y pulse Intro.",
-      "branchLabel": "Ubicaci√≥n",
-      "businessWide": "Acceso a todo el negocio",
-      "findCustomer": "Buscar cliente",
-      "loggedInAs": "Ha iniciado sesi√≥n como",
-      "scanHint": "Pulse ¬´Escanear¬ª para leer el c√≥digo QR del cliente.",
-      "scanLarge": "Escanear",
-      "insecure": "La c√°mara requiere una conexi√≥n segura (HTTPS). Introduzca el token QR a continuaci√≥n.",
-      "errors": {
-        "session": "Su sesi√≥n ha terminado. Inicie sesi√≥n de nuevo para continuar.",
-        "permission": "Su rol no permite esta acci√≥n. Consulte con un responsable si lo necesita.",
-        "branch": "No est√° autorizado para esta ubicaci√≥n. Elija una ubicaci√≥n en la que trabaje.",
-        "invalidQr": "Este c√≥digo QR ha caducado, fue reemplazado o no se reconoce. Pida al cliente que actualice su c√≥digo QR.",
-        "rateLimited": "Demasiados intentos. Espere un momento e int√©ntelo de nuevo.",
-        "unavailable": "El servicio no est√° disponible en este momento. No se registr√≥ nada. Int√©ntelo de nuevo en breve.",
-        "memberNotFound": "No se encontr√≥ ning√∫n miembro con este n√∫mero. Compruebe el n√∫mero o escanee el c√≥digo QR del cliente.",
-        "lookupExpired": "Esta b√∫squeda ha caducado. Busque de nuevo al cliente.",
-        "lookupThrottled": "Demasiadas b√∫squedas sin resultado. Espere unos minutos o escanee el c√≥digo QR del cliente.",
-        "lookupCap": "Se alcanz√≥ el l√≠mite de compras introducidas por tel√©fono. Escanee en su lugar el c√≥digo QR del cliente.",
-        "phoneCountryCode": "Introduzca el n√∫mero con el c√≥digo de pa√≠s, por ejemplo +15551234567.",
-        "unrecognizedInput": "Escanee un c√≥digo QR o introduzca un n√∫mero de tel√©fono."
-      },
-      "lookup": {
-        "identified": "Identificado por tel√©fono",
-        "phoneUnverifiedNotice": "Tel√©fono no verificado. Confirme el nombre del cliente con √©l antes de continuar.",
-        "purchaseHeading": "Validar la compra y otorgar progreso de fidelidad",
-        "amount": "Importe de la compra",
-        "confirmPurchase": "Confirmar compra verificada",
-        "noPurchase": "Las compras no est√°n disponibles para esta membres√≠a.",
-        "redemptionNote": "La entrega de una recompensa requiere el c√≥digo QR del cliente. Escan√©elo para canjear.",
-        "done": "Acci√≥n completada. Busque de nuevo al cliente antes de otra acci√≥n."
-      },
-      "cashierAppLink": "Aplicaci√≥n de caja: abrirla o instalarla, sesiones de acceso y cuentas de cajero",
-      "card": {
-        "add": "A√±adir",
-        "redeem": "Canjear",
-        "actionCompleted": "Operaci√≥n completada. La tarjeta se ha actualizado. Escanea el QR de nuevo antes de otra compra.",
-        "refreshRequired": "Operaci√≥n completada, pero no se pudo actualizar la tarjeta. Escanea de nuevo para ver el saldo actual.",
-        "title": "Tarjeta del miembro",
-        "points": "Saldo de puntos",
-        "visits": "Visitas",
-        "lastVisit": "√öltima visita: {date}",
-        "rewardsTitle": "Recompensas canjeables",
-        "noRewards": "Este negocio a√∫n no ha configurado recompensas.",
-        "cost": "{count} puntos",
-        "ready": "Listo para canjear",
-        "needMore": "Faltan {count} puntos",
-        "notMemberTitle": "A√∫n no es miembro",
-        "notMemberBody": "Este cliente no se ha unido a este negocio. P√≠dale que escanee el c√≥digo QR del negocio y se una; luego escanee su c√≥digo QR de nuevo."
-      },
-      "earned": {
-        "title": "Recompensas ganadas",
-        "hint": "Recompensas que este cliente ha ganado. Entrega el art√≠culo y pulsa el bot√≥n. Cada recompensa se entrega una sola vez.",
-        "handOver": "Entregar",
-        "expires": "V√°lida hasta {date}"
-      }
-    }
-  },
-  "customer": {
-    "qrActivity": {
-      "title": "Actividad de fidelidad reciente",
-      "description": "Cuando termine el cajero, actualiza para ver la actividad registrada. Este historial no prueba el escaneo actual.",
-      "refresh": "Actualizar actividad",
-      "loading": "Comprobando‚Ä¶",
-      "unavailable": "Actividad no disponible. Int√©ntalo de nuevo.",
-      "empty": "A√∫n no hay actividad registrada.",
-      "purchaseRecorded": "Compra registrada",
-      "refunded": "Compra reembolsada",
-      "reversed": "Revertido",
-      "points": "+{points} puntos registrados",
-      "stamp": "Sello registrado",
-      "progress": "Progreso registrado",
-      "earned": "Recompensa obtenida",
-      "handedOver": "Entrega de recompensa confirmada",
-      "expired": "Caducado",
-      "loyalties": "Mis fidelidades",
-      "community": "Comunidad"
-    },
-    "accountDeletion": {
-      "title": "Solicitar la eliminaci√≥n de mis datos",
-      "explanation": "Solicita la eliminaci√≥n de los datos de tu cuenta. El acceso quedar√° restringido de inmediato y podr√°s restaurarla durante 30 d√≠as. La eliminaci√≥n no es autom√°tica despu√©s de ese plazo: un responsable de privacidad revisar√° la solicitud y las obligaciones de conservaci√≥n.",
-      "retainedData": "Algunos registros financieros, de fidelidad, consentimiento y auditor√≠a pueden conservarse de forma seudonimizada. Las copias de seguridad y los proveedores externos no se eliminan autom√°ticamente.",
-      "operatorNotice": "Esta funci√≥n presenta una solicitud; no borra datos inmediatamente. El procesamiento requiere revisi√≥n y cumplimiento de los requisitos aplicables.",
-      "password": "Confirma tu contrase√±a actual",
-      "confirm": "Entiendo que se cerrar√°n todas las sesiones y que el acceso quedar√° restringido hasta que restaure la cuenta.",
-      "request": "Solicitar eliminaci√≥n",
-      "working": "Procesando‚Ä¶",
-      "pendingTitle": "Tu solicitud de eliminaci√≥n est√° pendiente",
-      "pendingDescription": "Puedes restaurar la cuenta hasta el {date}. Tus membres√≠as y saldos se conservan durante este per√≠odo.",
-      "restore": "Restaurar mi cuenta",
-      "restoreExpired": "El plazo de restauraci√≥n ha terminado. El responsable de privacidad debe revisar la solicitud; no se han eliminado los datos autom√°ticamente.",
-      "signOut": "Cerrar sesi√≥n",
-      "errors": {
-        "invalid": "Confirma la contrase√±a y la casilla de aceptaci√≥n.",
-        "rate_limited": "Demasiados intentos. Int√©ntalo m√°s tarde.",
-        "unavailable": "Esta operaci√≥n no est√° disponible ahora. Int√©ntalo m√°s tarde."
-      }
-    },
-    "shell": {
-      "signedInAs": "Sesi√≥n iniciada como",
-      "myProfile": "Mi perfil",
-      "brand": "Mi fidelidad",
-      "logout": "Cerrar sesi√≥n"
-    },
-    "login": {
-      "title": "Inicio de sesi√≥n de fidelizaci√≥n",
-      "codeSentDescription": "Ingresa el c√≥digo que enviamos a {phone}.",
-      "phoneDescription": "Ingresa tu n√∫mero de tel√©fono para ganar y canjear puntos.",
-      "phoneLabel": "N√∫mero de tel√©fono",
-      "phoneHint": "Incluye tu c√≥digo de pa√≠s, por ejemplo +1 para EE. UU.",
-      "sending": "Enviando‚Ä¶",
-      "sendCode": "Enviar c√≥digo",
-      "codeLabel": "C√≥digo de verificaci√≥n",
-      "verifying": "Verificando‚Ä¶",
-      "verify": "Verificar"
-    },
-    "businessDashboard": {
-      "messages": "Mensajes",
-      "notificationPreferences": "Preferencias de notificaciones ‚Üí",
-      "points": "{points} puntos",
-      "progressToNextTier": "{remaining} puntos para el nivel {tierName}",
-      "topTierReached": "Nivel m√°ximo alcanzado",
-      "rewardsHeading": "Recompensas canjeables",
-      "recentActivityHeading": "Actividad reciente",
-      "backToWallet": "‚Üê Mis programas de fidelidad",
-      "membership": {
-        "leaveButton": "Salir del programa de fidelizaci√≥n",
-        "leavePrompt": "¬øSalir del programa de fidelizaci√≥n de {business}? Dejar√°s de acumular y canjear puntos, y se retirar√° tu consentimiento para unirte. Tus puntos se conservan y vuelven si te unes de nuevo.",
-        "leaveConfirm": "S√≠, salir",
-        "leaveCancel": "Mantener mi membres√≠a",
-        "leaving": "Saliendo‚Ä¶",
-        "leaveError": "No se pudo salir ahora. Int√©ntalo de nuevo.",
-        "leftNotice": "Saliste de este programa de fidelizaci√≥n. Tus puntos se conservan y vuelven si te unes de nuevo escaneando el c√≥digo QR del negocio.",
-        "inactiveNotice": "Tu membres√≠a con este negocio no est√° activa, por lo que las recompensas no est√°n disponibles. Ponte en contacto con el negocio."
-      },
-      "programme": {
-        "title": "Tu programa de recompensas",
-        "aReward": "una recompensa",
-        "stamps": {
-          "expired": "Tu tarjeta ha caducado. La pr√≥xima compra empieza una nueva.",
-          "count": "{stamps} de {threshold} sellos",
-          "reward": "Completa la tarjeta para ganar: {reward}",
-          "expires": "Sellos v√°lidos hasta {date}",
-          "completed": "Tarjetas completadas: {count}"
-        },
-        "milestones": {
-          "current": {
-            "purchases": "{value} compras v√°lidas hasta ahora",
-            "spend": "{value} {currency} gastados hasta ahora",
-            "visits": "{value} visitas hasta ahora"
-          },
-          "step": {
-            "purchases": "Con {value} compras: {reward}",
-            "spend": "Con {value} {currency}: {reward}",
-            "visits": "Con {value} visitas: {reward}"
-          },
-          "achieved": "Ganada",
-          "locked": "A√∫n no"
-        },
-        "streak": {
-          "progress": {
-            "day": "{streak} de {required} d√≠as seguidos",
-            "week": "{streak} de {required} semanas seguidas"
-          },
-          "reward": "Mant√©n la racha para ganar: {reward}",
-          "grace": {
-            "day": "Puedes saltarte hasta {count} d√≠a(s) sin perder la racha.",
-            "week": "Puedes saltarte hasta {count} semana(s) sin perder la racha."
-          }
-        },
-        "missions": {
-          "objective": {
-            "purchases": "{current} de {target} compras",
-            "spend": "{current} de {target} {currency} gastados",
-            "visits": "{current} de {target} visitas"
-          },
-          "reward": "Recompensa: {reward}",
-          "status": {
-            "not_started": "Sin empezar",
-            "active": "En curso",
-            "completed": "Completada",
-            "expired": "Se acab√≥ el tiempo"
-          },
-          "ends": "termina el {date}"
-        },
-        "offpeak": {
-          "intro": "Gana puntos extra en estos horarios:",
-          "multiplier": "{value}√ó puntos",
-          "bonus": "+{points} puntos de bonificaci√≥n",
-          "until": "La oferta dura hasta el {date}"
-        },
-        "days": {
-          "sun": "dom",
-          "mon": "lun",
-          "tue": "mar",
-          "wed": "mi√©",
-          "thu": "jue",
-          "fri": "vie",
-          "sat": "s√°b"
-        },
-        "earned": {
-          "title": "Recompensas que te esperan",
-          "hint": "Muestra esta pantalla al cajero para recibirlas.",
-          "expires": "usar antes del {date}"
-        }
-      }
-    },
-    "rewardCard": {
-      "points": "{points} pts",
-      "showCode": "Muestra este c√≥digo al personal",
-      "redeeming": "Canjeando‚Ä¶",
-      "redeem": "Canjear",
-      "notEnoughPoints": "Puntos insuficientes"
-    },
-    "checkin": {
-      "checkedInTitle": "¬°Registro completado!",
-      "points": "{points} pts",
-      "viewRewards": "Ver mis recompensas ‚Üí",
-      "welcome": "Bienvenido a {branchName}",
-      "subtitle": "{businessName} ¬∑ Reg√≠strate para ganar puntos de fidelizaci√≥n",
-      "checkingIn": "Registrando‚Ä¶",
-      "checkIn": "Registrarme",
-      "signInToCheckIn": "Inicia sesi√≥n para registrarte",
-      "genericError": "Algo sali√≥ mal. Int√©ntalo de nuevo.",
-      "joinRequired": "√önete al programa de fidelizaci√≥n de este negocio antes de registrarte.",
-      "joining": "Uni√©ndome‚Ä¶",
-      "joinAndCheckIn": "Unirme y registrarme",
-      "phoneRequired": "Verifica tu n√∫mero de tel√©fono para unirte a otro negocio.",
-      "verifyPhoneLink": "Verificar mi tel√©fono"
-    },
-    "join": {
-      "consentLabel": "Acepto unirme al programa de fidelizaci√≥n de este negocio y que registre mis visitas, compras y puntos. Puedo retirar este consentimiento en cualquier momento.",
-      "button": "Unirme al programa",
-      "joining": "Uni√©ndome‚Ä¶",
-      "error": "No se pudo completar la uni√≥n. Inicia sesi√≥n de nuevo o vuelve a escanear este QR."
-    },
-    "messages": {
-      "title": "Mensajes",
-      "emptyTitle": "A√∫n no hay mensajes",
-      "emptyDescription": "Cuando el personal te env√≠e un mensaje, aparecer√° aqu√≠.",
-      "replyPlaceholder": "Escribe una respuesta‚Ä¶",
-      "sending": "Enviando‚Ä¶",
-      "send": "Enviar",
-      "loadErrorTitle": "No se pudieron cargar los mensajes",
-      "loadUnavailable": "Los mensajes no est√°n disponibles temporalmente. Vuelve a cargar la conversaci√≥n.",
-      "loadRateLimited": "Demasiadas solicitudes. Espera hasta un minuto antes de volver a intentarlo.",
-      "retry": "Reintentar",
-      "retryPending": "Reintentando‚Ä¶"
-    },
-    "community": {
-      "eyebrow": "Comunidad Echo Grid",
-      "title": "Centro de la Comunidad",
-      "description": "Su membres√≠a de la Comunidad, su saldo de Puntos de la Comunidad y su actividad reciente.",
-      "points": {
-        "title": "Puntos de la Comunidad",
-        "info": "Los Puntos de la Comunidad se llevan en su propio registro, separado de los puntos de fidelidad de cada negocio.",
-        "balanceHint": "Su saldo actual, tal como est√° registrado.",
-        "noAccount": "Todav√≠a no se ha registrado una cuenta de Puntos de la Comunidad para usted.",
-        "unavailable": "No se pudo cargar su saldo en este momento.",
-        "forbidden": "Su saldo no est√° disponible con su acceso actual.",
-        "accountStatus": "Cuenta de puntos: {status}",
-        "accountSuspendedNote": "Esta cuenta de puntos est√° suspendida. El saldo mostrado es el saldo registrado."
-      },
-      "accountStatus": {
-        "active": "Activa",
-        "suspended": "Suspendida",
-        "closed": "Cerrada"
-      },
-      "selfService": {
-        "distinction": "La membres√≠a y los Puntos de la Comunidad son independientes de tu cuenta y de las membres√≠as y puntos de fidelidad de cada negocio.",
-        "suspended": "Esta membres√≠a est√° suspendida. No puedes reactivarla ni abandonarla por tu cuenta.",
-        "leave": "Salir de la Comunidad",
-        "confirmTitle": "¬øSalir de la Comunidad?",
-        "confirmBody": "Tu cuenta de Puntos de la Comunidad se cerrar√°. Se conservar√°n el saldo y el historial contable. Tu cuenta de cliente y las membres√≠as, puntos y recompensas de los negocios no cambiar√°n.",
-        "confirmLabel": "Confirmo que quiero salir de la Comunidad.",
-        "cancel": "Cancelar",
-        "confirmLeave": "Confirmar salida",
-        "leaving": "Saliendo‚Ä¶",
-        "operationUnavailable": "La membres√≠a de la Comunidad no est√° disponible temporalmente. Actualiza tu estado e int√©ntalo m√°s tarde.",
-        "termsUnavailable": "Unirse y volver a unirse no est√° disponible hasta que se publiquen las condiciones aprobadas.",
-        "termsRequired": "Unirse requiere condiciones aprobadas, aceptaci√≥n expl√≠cita y una cuenta elegible. Ver esta p√°gina no crea una membres√≠a.",
-        "join": "Unirse a la Comunidad",
-        "rejoin": "Volver a unirse",
-        "phoneRequired": "Se requiere un tel√©fono verificado para unirse. La verificaci√≥n no te inscribe autom√°ticamente.",
-        "verifyPhone": "Verificar el tel√©fono en tu cuenta",
-        "settings": "Configuraci√≥n de la cuenta",
-        "phoneUnavailable": "No se pudo cargar el estado de verificaci√≥n del tel√©fono. Int√©ntalo de nuevo.",
-        "phoneVerified": "Tu tel√©fono est√° verificado. A√∫n se requieren condiciones aprobadas y una acci√≥n expl√≠cita.",
-        "left": "Has salido de la Comunidad. Se conserva tu historial contable.",
-        "feedRule": "Ver el feed tambi√©n requiere un tel√©fono verificado y cumplir las reglas de acceso.",
-        "retry": "Actualizar estado",
-        "errors": {
-          "confirmation": "Confirma tu elecci√≥n antes de salir.",
-          "suspended": "Esta membres√≠a est√° suspendida y no se puede modificar aqu√≠.",
-          "missing": "No se encontr√≥ una membres√≠a. Actualiza el estado.",
-          "unavailable": "No se pudo confirmar la salida. Int√©ntalo de nuevo o actualiza el estado."
-        },
-        "inactive": "La suspensi√≥n se ha levantado. Tu membres√≠a permanece inactiva hasta que aceptes expl√≠citamente las condiciones actuales para restaurarla.",
-        "termsTitle": "Condiciones de membres√≠a de la Comunidad",
-        "termsVersion": "Versi√≥n {version} ¬∑ Vigentes desde {date}",
-        "acceptTerms": "He le√≠do y acepto expresamente estas condiciones de membres√≠a de la Comunidad.",
-        "joining": "Uni√©ndose‚Ä¶",
-        "joined": "Membres√≠a actualizada. Premios pendientes liberados: {count}.",
-        "joinErrors": {
-          "acceptance": "Lea y acepte expresamente las condiciones mostradas.",
-          "stale": "Las condiciones o la membres√≠a han cambiado. Actualice, revise y vuelva a aceptar.",
-          "phone": "Verifique su tel√©fono antes de unirse.",
-          "suspended": "Esta cuenta o membres√≠a no se puede activar aqu√≠.",
-          "unavailable": "No se pudo confirmar la membres√≠a. Actualice su estado antes de reintentar."
-        },
-        "restore": "Restaurar la membres√≠a de la comunidad",
-        "restoring": "Restaurando‚Ä¶",
-        "restored": "Membres√≠a restaurada. Recompensas pendientes elegibles liberadas: {count}."
-      },
-      "membership": {
-        "title": "Membres√≠a",
-        "status": {
-          "active": "Miembro activo",
-          "left": "Dej√≥ la Comunidad",
-          "suspended": "Membres√≠a suspendida",
-          "absent": "No es miembro",
-          "inactive": "Inactiva ‚Äî se requiere aceptaci√≥n"
-        },
-        "activeOn": "Miembro desde {date}",
-        "leftOn": "Se fue el {date}",
-        "suspendedOn": "Suspendida el {date}",
-        "absentHint": "No te has unido a la Comunidad.",
-        "policyVersion": "Versi√≥n de la pol√≠tica {version}",
-        "unavailable": "No se pudo cargar el estado de su membres√≠a en este momento.",
-        "forbidden": "El estado de su membres√≠a no est√° disponible con su acceso actual."
-      },
-      "activity": {
-        "title": "Actividad reciente",
-        "description": "Sus √∫ltimas entradas del registro de Puntos de la Comunidad, las m√°s recientes primero.",
-        "empty": "Todav√≠a no hay actividad de Puntos de la Comunidad.",
-        "unavailable": "No se pudo cargar su actividad en este momento.",
-        "forbidden": "Su actividad no est√° disponible con su acceso actual.",
-        "at": "En {name}",
-        "reversalNote": "Revierte una entrada anterior",
-        "newer": "‚Üê M√°s reciente",
-        "older": "M√°s antigua ‚Üí",
-        "pageLabel": "P√°ginas de actividad",
-        "type": {
-          "earn": "Ganado",
-          "redeem": "Canjeado",
-          "reverse": "Revertido",
-          "expire": "Vencido",
-          "admin_adjustment": "Ajuste"
-        },
-        "source": {
-          "survey_completion": "Encuesta completada",
-          "redemption": "Canje",
-          "reversal": "Reversi√≥n",
-          "expiration": "Vencimiento",
-          "admin_adjustment": "Ajuste administrativo"
-        },
-        "pointsLabel": "{points} puntos",
-        "showing": "{count, plural, one {# entrada en esta p√°gina} many {# de entradas en esta p√°gina} other {# entradas en esta p√°gina}}"
-      },
-      "about": {
-        "membershipTitle": "Acerca de la membres√≠a de la Comunidad",
-        "membershipBody": "La membres√≠a de la Comunidad es independiente de sus tarjetas de fidelidad en cada negocio. Su estado aqu√≠ se muestra exactamente como est√° registrado.",
-        "pointsTitle": "Acerca de los Puntos de la Comunidad",
-        "pointsBody": "Los Puntos de la Comunidad se llevan en su propio registro. Esta p√°gina solo muestra su saldo e historial; no puede crear, gastar ni cambiar puntos."
-      },
-      "retry": "Reintentar",
-      "sections": {
-        "label": "Secciones de la Comunidad",
-        "points": "Puntos y membres√≠a",
-        "feed": "Novedades"
-      },
-      "feed": {
-        "eyebrow": "Comunidad Echo Grid",
-        "title": "Novedades de la Comunidad",
-        "description": "Novedades compartidas con los clientes de Echo Grid.",
-        "empty": {
-          "title": "Todav√≠a no hay nada que mostrar",
-          "body": "No se han publicado novedades de la Comunidad para ti. Cuando las haya, aparecer√°n aqu√≠."
-        },
-        "error": "No se pudo cargar el contenido en este momento.",
-        "forbidden": "Las novedades no est√°n disponibles con tu acceso actual.",
-        "verificationRequired": "La pol√≠tica actual de la Comunidad requiere un tel√©fono verificado para ver el feed. Puedes verificarlo en tu cuenta o volver a Puntos y membres√≠a.",
-        "verifyPhone": "Verificar el tel√©fono en tu cuenta",
-        "retry": "Reintentar",
-        "loadMore": "Cargar m√°s",
-        "refresh": "Actualizar el feed",
-        "refreshing": "Actualizando‚Ä¶",
-        "latest": "√öltimas publicaciones",
-        "official": "Echo Grid",
-        "business": "Novedad de un negocio",
-        "openLink": "Abrir enlace",
-        "publishedOn": "Publicado el {date}",
-        "listLabel": "Novedades de la Comunidad",
-        "filterLabel": "Vista del feed",
-        "filterAll": "Todas las novedades",
-        "filterFollowing": "Siguiendo",
-        "follow": "Seguir",
-        "following": "Siguiendo",
-        "followLabel": "Seguir a {name}",
-        "unfollowLabel": "Dejar de seguir a {name}",
-        "followingEmpty": {
-          "title": "A√∫n no sigue a ning√∫n negocio con novedades",
-          "body": "Siga un negocio desde una novedad de ¬´Todas las novedades¬ª. Seguir solo le permite ver sus novedades aqu√≠: no lo inscribe en su programa de fidelidad, no comparte sus datos ni le env√≠a mensajes."
-        },
-        "followErrors": {
-          "unavailable": "No se pudo cambiar esto ahora. Int√©ntelo de nuevo.",
-          "limit": "Sigue al m√°ximo de negocios permitido. Deje de seguir a uno primero.",
-          "gone": "Este negocio ya no est√° disponible."
-        }
-      }
-    },
-    "surveys": {
-      "title": "Encuestas",
-      "eyebrow": "Encuestas Echo Grid",
-      "subtitle": "Su historial de encuestas. Responda una encuesta desde el c√≥digo QR de un negocio o un enlace de encuesta.",
-      "historyTitle": "Sus encuestas",
-      "status": {
-        "started": "En curso",
-        "submitted": "Enviada",
-        "completed": "Completada",
-        "invalidated": "No contabilizada"
-      },
-      "startedOn": "Iniciada el {date}",
-      "submittedOn": "Enviada el {date}",
-      "completedOn": "Completada el {date}",
-      "atBusiness": "en {business}",
-      "continue": "Continuar",
-      "open": "Abrir",
-      "emptyTitle": "A√∫n no hay encuestas",
-      "emptyDescription": "Cuando un negocio le invite a una encuesta podr√° responderla aqu√≠. Escanee el c√≥digo QR de un negocio para ver las encuestas disponibles.",
-      "unavailable": "No se pudieron cargar sus encuestas en este momento.",
-      "forbidden": "Las encuestas no est√°n disponibles con su acceso actual.",
-      "retry": "Reintentar",
-      "older": "Anteriores",
-      "newer": "M√°s recientes",
-      "pagination": "P√°ginas de encuestas",
-      "take": {
-        "back": "Volver a encuestas",
-        "notFound": "No se encontr√≥ esta encuesta.",
-        "forbidden": "Esta encuesta no est√° disponible para su cuenta.",
-        "unavailable": "No se pudo cargar esta encuesta en este momento.",
-        "noQuestions": "Esta encuesta no tiene preguntas.",
-        "consent": "Acepto compartir mis respuestas de esta encuesta.",
-        "required": "Obligatoria",
-        "optional": "Opcional",
-        "yes": "S√≠",
-        "no": "No",
-        "submit": "Enviar respuestas",
-        "submitting": "Enviando‚Ä¶",
-        "successTitle": "Gracias",
-        "successBody": "Sus respuestas se enviaron.",
-        "ratingOf": "{value} de {max}",
-        "errors": {
-          "forbidden": "Esta encuesta no est√° disponible para su cuenta.",
-          "closed": "Esta encuesta est√° cerrada o ya la respondi√≥.",
-          "invalid": "Revise sus respuestas e int√©ntelo de nuevo.",
-          "unavailable": "No pudimos enviar sus respuestas. Int√©ntelo de nuevo."
-        }
-      },
-      "surveyFallback": "Encuesta"
-    },
-    "profile": {
-      "title": "Mi perfil",
-      "description": "C√≥mo apareces en la plataforma. Los datos de tu cuenta y la seguridad est√°n en Ajustes.",
-      "unavailableTitle": "El perfil no est√° disponible ahora",
-      "unavailableBody": "Int√©ntalo de nuevo m√°s tarde. Tu inicio de sesi√≥n y tus cuentas de fidelidad no se ven afectados.",
-      "noName": "Sin nombre",
-      "signedInWith": "Sesi√≥n iniciada con {login}",
-      "editTitle": "Edita tu perfil",
-      "privacy": "Tu perfil es privado. Un negocio al que te hayas unido solo ve tu nombre visible y tu avatar.",
-      "avatarLabel": "Avatar",
-      "avatarHint": "Elige un avatar. Si no eliges ninguno, se muestran tus iniciales.",
-      "avatarNone": "Iniciales",
-      "displayNameLabel": "Nombre visible",
-      "displayNameHint": "Solo letras, n√∫meros, espacios y . ' - _. Sin enlaces ni correos.",
-      "bioLabel": "Biograf√≠a",
-      "bioHint": "Una nota breve sobre ti, de hasta 280 caracteres. Solo t√∫ puedes verla.",
-      "save": "Guardar perfil",
-      "saving": "Guardando‚Ä¶",
-      "saved": "Perfil guardado.",
-      "settingsLink": "Los datos de la cuenta y la seguridad est√°n en Ajustes",
-      "errors": {
-        "invalid_name": "Ese nombre visible no est√° permitido. Usa solo letras, n√∫meros, espacios y . ' - _, sin enlaces ni correos.",
-        "invalid_bio": "La biograf√≠a es demasiado larga o contiene caracteres no permitidos.",
-        "invalid": "Revisa tus opciones e int√©ntalo de nuevo.",
-        "unavailable": "No se pudo guardar el perfil. Int√©ntalo m√°s tarde."
-      },
-      "avatars": {
-        "sun": "Sol",
-        "moon": "Luna",
-        "star": "Estrella",
-        "leaf": "Hoja",
-        "wave": "Ola",
-        "flame": "Llama",
-        "bolt": "Rayo",
-        "heart": "Coraz√≥n",
-        "cloud": "Nube",
-        "peak": "Cima",
-        "bloom": "Flor",
-        "orbit": "√ìrbita"
-      }
-    },
-    "scanBusiness": {
-      "title": "√önete a un negocio",
-      "body": "Escanea el c√≥digo QR de un negocio con tu c√°mara para unirte a su programa de fidelidad. Escanear solo abre la p√°gina del negocio; t√∫ decides si te unes.",
-      "start": "Escanear un c√≥digo QR de negocio",
-      "notBusinessQr": "Ese no es un c√≥digo QR de negocio. Apunta la c√°mara al c√≥digo QR que muestra el negocio.",
-      "scan": "Escanear un c√≥digo QR de negocio",
-      "scanLarge": "Escanear un c√≥digo QR de negocio",
-      "stop": "Detener la c√°mara",
-      "scanning": "Apunta la c√°mara al c√≥digo QR del negocio.",
-      "unsupported": "El escaneo con c√°mara no est√° disponible en este navegador. Abre la app de c√°mara de tu tel√©fono y escanea el c√≥digo QR del negocio.",
-      "insecure": "La c√°mara necesita una conexi√≥n segura (HTTPS). Abre la app de c√°mara de tu tel√©fono y escanea el c√≥digo QR del negocio.",
-      "cameraDenied": "No se pudo abrir la c√°mara. Permite el acceso a la c√°mara en los ajustes del navegador e int√©ntalo de nuevo.",
-      "cameraRequesting": "Esperando permiso de la c√°mara‚Ä¶",
-      "cameraMissing": "No se encontr√≥ ninguna c√°mara en este dispositivo.",
-      "cameraUnavailable": "No se pudo iniciar la c√°mara. Cierra otras apps que la usen e int√©ntalo de nuevo.",
-      "viewfinder": "Vista de la c√°mara para escanear un c√≥digo QR de negocio"
-    },
-    "wallet": {
-      "title": "Mis programas de fidelidad",
-      "intro": "Una sola cuenta para todos los programas de fidelidad a los que te has unido. Cada negocio conserva su propia membres√≠a, puntos y recompensas.",
-      "actionsLabel": "Acciones r√°pidas",
-      "showQr": "Mostrar mi QR de cliente",
-      "settlements": "Liquidaciones hu√©rfanas",
-      "count": "{count, plural, one {# negocio} other {# negocios}}",
-      "openBusiness": "Abrir {name}: recompensas y actividad",
-      "businessFallback": "Negocio",
-      "paused": "En pausa",
-      "visits": "{count, plural, one {# visita} other {# visitas}}",
-      "lastVisit": "√öltima visita el {date}",
-      "noVisitsYet": "A√∫n no hay visitas",
-      "viewDetails": "Ver recompensas y actividad",
-      "points": "{points, number} pts",
-      "separateNote": "Los puntos y las recompensas pertenecen a cada negocio y nunca se combinan.",
-      "emptyTitle": "A√∫n no te has unido a ning√∫n programa de fidelidad",
-      "emptyDescription": "Para unirte, escanea el c√≥digo QR que un negocio participante muestra en su mostrador. Tus membres√≠as aparecer√°n aqu√≠.",
-      "unavailableTitle": "No podemos cargar tus programas en este momento",
-      "unavailableBody": "Es algo temporal y tus membres√≠as no han cambiado. Int√©ntalo de nuevo en un momento.",
-      "retry": "Reintentar",
-      "newMessages": "{count, plural, one {# mensaje nuevo} other {# mensajes nuevos}}"
-    },
-    "emailAuth": {
-      "signInTitle": "Iniciar sesi√≥n con correo",
-      "signInDescription": "Usa el correo y la contrase√±a que creaste.",
-      "emailLabel": "Correo electr√≥nico",
-      "passwordLabel": "Contrase√±a",
-      "signInButton": "Iniciar sesi√≥n",
-      "signingIn": "Iniciando sesi√≥n‚Ä¶",
-      "usePhoneInstead": "Iniciar sesi√≥n con el n√∫mero de tel√©fono",
-      "createAccountLink": "¬øEres nuevo? Crea una cuenta con tu correo",
-      "signUpTitle": "Crea tu cuenta",
-      "signUpDescription": "Ingresa tu nombre, correo y contrase√±a. Te enviaremos un enlace para confirmar la direcci√≥n antes de crear la cuenta.",
-      "nameLabel": "Nombre",
-      "confirmPasswordLabel": "Confirma la contrase√±a",
-      "sendLink": "Enviar enlace de confirmaci√≥n",
-      "sending": "Enviando‚Ä¶",
-      "sentTitle": "Revisa tu correo",
-      "sentDescription": "Si esta direcci√≥n puede usarse, hemos enviado un enlace de confirmaci√≥n. Caduca en 15 minutos.",
-      "haveAccountLink": "¬øYa tienes una cuenta? Inicia sesi√≥n",
-      "verifyTitle": "Confirma tu correo",
-      "verifyDescription": "Se ha confirmado tu correo. Termina de activar tu cuenta sin volver a ingresar tu nombre ni tu contrase√±a.",
-      "confirmEmailLabel": "Confirma tu correo",
-      "createPasswordLabel": "Elige una contrase√±a",
-      "createAccountButton": "Crear cuenta",
-      "creating": "Creando‚Ä¶",
-      "missingLink": "Este enlace est√° incompleto. Abre de nuevo el enlace de tu correo o solicita uno nuevo.",
-      "requestNewLink": "Solicitar un enlace nuevo",
-      "errors": {
-        "invalid_input": "Revisa los datos ingresados e int√©ntalo de nuevo.",
-        "invalid_credentials": "El correo o la contrase√±a no son correctos.",
-        "invalid_proof": "Este enlace de confirmaci√≥n no es v√°lido, ha caducado o ya se utiliz√≥. Solicita uno nuevo.",
-        "rate_limited": "Demasiados intentos. Espera unos minutos e int√©ntalo de nuevo.",
-        "unavailable": "No disponible por ahora. Int√©ntalo m√°s tarde.",
-        "password_too_short": "Tu contrase√±a debe tener al menos {min} caracteres.",
-        "password_mismatch": "Las contrase√±as no coinciden."
-      },
-      "passwordHint": "Al menos {min} caracteres.",
-      "phoneOptionalLabel": "N√∫mero de tel√©fono (opcional)",
-      "phoneOptionalHint": "Puedes verificarlo despu√©s. La verificaci√≥n es necesaria para unirte a m√°s de un negocio.",
-      "passwordRecoveryLink": "¬øOlvidaste tu contrase√±a?"
-    },
-    "phoneVerify": {
-      "title": "Verifica tu tel√©fono",
-      "description": "Verificar tu n√∫mero te permite unirte a m√°s de un negocio y participar en la Comunidad. Te enviaremos un c√≥digo por SMS.",
-      "verifiedTitle": "Tu tel√©fono est√° verificado",
-      "verifiedDescription": "{phone} est√° verificado en tu cuenta.",
-      "continue": "Continuar",
-      "phoneLabel": "N√∫mero de tel√©fono",
-      "phoneHint": "Incluye el c√≥digo de pa√≠s, por ejemplo +965 o +1.",
-      "sendCode": "Enviar c√≥digo",
-      "sending": "Enviando‚Ä¶",
-      "codeTitle": "Ingresa el c√≥digo",
-      "codeDescription": "Enviamos un c√≥digo al {phone}. Caduca en 10 minutos.",
-      "codeLabel": "C√≥digo de verificaci√≥n",
-      "verify": "Verificar tel√©fono",
-      "verifying": "Verificando‚Ä¶",
-      "useAnotherNumber": "Usar otro n√∫mero",
-      "onFile": "N√∫mero registrado, a√∫n sin verificar: {phone}",
-      "errors": {
-        "invalid_phone": "Ingresa el n√∫mero con su c√≥digo de pa√≠s, por ejemplo +96566904591.",
-        "invalid_code": "Ese c√≥digo no es correcto o ha caducado.",
-        "locked": "Demasiados intentos incorrectos. Solicita un c√≥digo nuevo.",
-        "cooldown": "Espera un minuto antes de solicitar otro c√≥digo.",
-        "taken": "Este n√∫mero ya est√° verificado en otra cuenta.",
-        "limited": "Demasiados intentos hoy. Int√©ntalo de nuevo ma√±ana.",
-        "already_verified": "Este n√∫mero ya est√° verificado.",
-        "change_unsupported": "Cambiar un n√∫mero verificado a√∫n no est√° disponible.",
-        "unavailable": "No disponible por ahora. Int√©ntalo m√°s tarde."
-      }
-    },
-    "settings": {
-      "title": "Configuraci√≥n de la cuenta",
-      "description": "Administra tu perfil de cliente y el estado de verificaci√≥n.",
-      "profileTitle": "Perfil y seguridad",
-      "profileDescription": "Tu correo se usa para iniciar sesi√≥n. Verificar el tel√©fono es un paso opcional de confianza.",
-      "securityTitle": "Contrase√±a y sesiones",
-      "securityDescription": "Confirma tu contrase√±a actual para cambiarla.",
-      "passwordNotAvailable": "Configura un correo verificado y una contrase√±a para poder cambiarla.",
-      "currentPasswordLabel": "Contrase√±a actual",
-      "newPasswordLabel": "Nueva contrase√±a",
-      "confirmPasswordLabel": "Confirmar nueva contrase√±a",
-      "changePassword": "Cambiar contrase√±a",
-      "logoutEverywhere": "Cerrar sesi√≥n en todos los dispositivos",
-      "nameLabel": "Nombre",
-      "emailLabel": "Correo electr√≥nico",
-      "emailStatusLabel": "Verificaci√≥n del correo",
-      "phoneLabel": "Tel√©fono",
-      "phoneStatusLabel": "Verificaci√≥n del tel√©fono",
-      "notSet": "Sin configurar",
-      "verified": "Verificado",
-      "unverified": "Sin verificar",
-      "phoneAction": "Verificar un n√∫mero de tel√©fono",
-      "phoneChangeNote": "Todav√≠a no se puede cambiar un tel√©fono ya verificado. Contacta con soporte si necesitas ayuda.",
-      "save": "Guardar nombre",
-      "saving": "Guardando‚Ä¶",
-      "saved": "Se actualiz√≥ tu nombre.",
-      "errors": {
-        "invalid_name": "Ingresa un nombre de hasta 120 caracteres.",
-        "invalid": "Comprueba las contrase√±as y vuelve a intentarlo.",
-        "unavailable": "No se pudo guardar el cambio. Int√©ntalo de nuevo."
-      },
-      "upgradeDescription": "Agrega correo y contrase√±a a tu cuenta de tel√©fono actual sin perder membres√≠as ni puntos. Primero vuelve a verificar tu tel√©fono.",
-      "upgradeVerifyPhone": "Verificar el tel√©fono de nuevo",
-      "upgradeEmailLabel": "Correo para vincular",
-      "upgradeRequest": "Enviar confirmaci√≥n por correo",
-      "upgradeSent": "Si la direcci√≥n es apta, se envi√≥ un enlace. √Åbrelo en este mismo dispositivo dentro de 10 minutos.",
-      "upgradeConfirmTitle": "Confirmar correo y establecer contrase√±a",
-      "upgradeConfirmDescription": "Abre el enlace mientras tu sesi√≥n de verificaci√≥n telef√≥nica siga vigente. Conservar√°s tu cuenta actual.",
-      "upgradeComplete": "Proteger mi cuenta actual",
-      "upgradeBack": "Volver a Configuraci√≥n",
-      "upgradeMissingLink": "El enlace de confirmaci√≥n est√° incompleto o caduc√≥. Solicita uno nuevo.",
-      "upgradeErrors": {
-        "invalid": "No se acept√≥ el enlace, correo o contrase√±a. Vuelve a verificar el tel√©fono si es necesario.",
-        "password_mismatch": "Las contrase√±as no coinciden.",
-        "password_too_short": "La contrase√±a debe tener al menos {min} caracteres.",
-        "verify_phone_again": "Se requiere una nueva verificaci√≥n del tel√©fono. Inicia sesi√≥n de nuevo con un c√≥digo.",
-        "unavailable": "No se puede vincular la cuenta ahora. Int√©ntalo de nuevo.",
-        "rate_limited": "Demasiados intentos. Espera antes de reintentar."
-      }
-    },
-    "invite": {
-      "signInTitle": "Inicie sesi√≥n para unirse",
-      "signInBody": "Le invitaron a unirse a un programa de fidelidad. Inicie sesi√≥n o cree una cuenta para continuar.",
-      "signIn": "Iniciar sesi√≥n",
-      "createAccount": "Crear una cuenta",
-      "title": "Unirse a {businessName}",
-      "subtitle": "Le invitaron en {branchName}.",
-      "join": "Unirme",
-      "joining": "Uni√©ndome‚Ä¶",
-      "joinedTitle": "Listo",
-      "joinedBody": "Se ha unido a {businessName}.",
-      "joinedBodyGeneric": "Se ha unido al programa de fidelidad.",
-      "viewRewards": "Ver sus recompensas",
-        "openQr": "Abrir mi QR",
-      "alreadyMemberTitle": "Ya es miembro de {businessName}",
-      "alreadyMemberBody": "No hay nada m√°s que hacer.",
-      "invalidTitle": "Esta invitaci√≥n no es v√°lida",
-      "invalidBody": "Puede que haya caducado. Pida una nueva al cajero.",
-      "usedTitle": "Esta invitaci√≥n ya se us√≥",
-      "used": "Pida una nueva al cajero.",
-      "noLongerValid": "Esta invitaci√≥n ya no es v√°lida. Pida una nueva al cajero.",
-      "consentRequired": "Acepte el consentimiento para unirse.",
-      "genericError": "Algo sali√≥ mal. Int√©ntelo de nuevo.",
-      "phoneRequired": "Para unirse a otro negocio, verifique primero su n√∫mero de tel√©fono.",
-      "verifyPhone": "Verificar mi tel√©fono"
-    },
-    "joinHub": {
-      "title": "√önete como cliente de fidelidad",
-      "description": "Crea tu cuenta de Echo Grid directamente o √∫nete al programa de fidelidad de un negocio escaneando su c√≥digo QR. Las membres√≠as de negocios son independientes.",
-      "scanTitle": "Escanea el c√≥digo QR de un negocio",
-      "scanBody": "Abre la c√°mara de tu tel√©fono y apunta al c√≥digo QR de Echo Grid del negocio. El enlace se abre aqu√≠ y crear√°s o abrir√°s tu cuenta de cliente.",
-      "findTitle": "Buscar un negocio al que unirme",
-      "selectLabel": "Negocios registrados",
-      "selectPlaceholder": "Elige un negocio‚Ä¶",
-      "empty": "A√∫n no hay negocios para elegir. Escanea en su lugar el c√≥digo QR de un negocio.",
-      "loadError": "No pudimos cargar la lista ahora. A√∫n puedes escanear el c√≥digo QR de un negocio.",
-      "chosenTitle": "√önete a {name}",
-      "chosenBody": "Escanea el c√≥digo QR de Echo Grid en {name} o p√≠deselo. Crea o abre tu cuenta de cliente ahora para estar listo.",
-      "accountCta": "Crear o abrir mi cuenta de cliente",
-      "accountNote": "Crear tu cuenta de Echo Grid no te une autom√°ticamente a este negocio.",
-      "back": "Volver a elegir c√≥mo participar",
-      "platformTitle": "Unirme directamente a Echo Grid",
-      "platformBody": "Crea tu cuenta de cliente de la plataforma sin elegir un negocio. M√°s adelante podr√°s unirte a programas de fidelidad escaneando sus c√≥digos QR.",
-      "platformCta": "Crear mi cuenta de Echo Grid",
-      "findBody": "Busca en el directorio de negocios registrados. Solo te unir√°s a un negocio despu√©s de escanear su QR y aceptar la membres√≠a.",
-      "searchLabel": "Buscar negocios",
-      "searchPlaceholder": "Escribe el nombre del negocio",
-      "noMatches": "Ning√∫n negocio registrado coincide con tu b√∫squeda."
-    },
-    "accountRecovery": {
-      "title": "Recupera tu cuenta",
-      "description": "Demuestra el control de dos factores de recuperaci√≥n independientes antes de cambiar tu contrase√±a.",
-      "genericNotice": "Por privacidad, la respuesta ser√° la misma aunque no se pueda recuperar la cuenta.",
-      "identifierChoice": "Elige un identificador de cuenta",
-      "emailChoice": "Correo electr√≥nico",
-      "phoneChoice": "Tel√©fono verificado",
-      "emailLabel": "Correo de la cuenta",
-      "phoneLabel": "N√∫mero de tel√©fono verificado",
-      "working": "Espera‚Ä¶",
-      "start": "Continuar",
-      "backToSignIn": "Volver a iniciar sesi√≥n",
-      "factorInstructions": "Verifica dos factores distintos. Un c√≥digo telef√≥nico o de recuperaci√≥n por s√≠ solo no permite cambiar la contrase√±a.",
-      "emailFactor": "Confirmaci√≥n por correo",
-      "emailFactorDescription": "Enviar una confirmaci√≥n de un solo uso al correo verificado de la cuenta.",
-      "proofSent": "Si se puede continuar, recibir√°s un enlace seguro por correo.",
-      "sendEmailProof": "Enviar confirmaci√≥n",
-      "confirmEmail": "Confirmar este factor de correo",
-      "phoneFactor": "Tel√©fono verificado",
-      "phoneCodeSent": "Si este factor est√° disponible, se envi√≥ un c√≥digo al tel√©fono verificado.",
-      "sendPhoneCode": "Enviar c√≥digo telef√≥nico",
-      "phoneCodeLabel": "C√≥digo de verificaci√≥n telef√≥nica",
-      "verifyPhoneCode": "Verificar c√≥digo",
-      "recoveryCodeFactor": "C√≥digo de recuperaci√≥n",
-      "recoveryCodeLabel": "Un c√≥digo de recuperaci√≥n sin usar",
-      "verifyRecoveryCode": "Verificar c√≥digo de recuperaci√≥n",
-      "oneMoreFactor": "Se necesita otro factor independiente antes de cambiar la contrase√±a.",
-      "holdEnded": "El periodo de seguridad termin√≥. Ya puedes enviar una contrase√±a nueva.",
-      "holdUntil": "Por seguridad, esta recuperaci√≥n est√° en espera hasta {date}.",
-      "resetPassword": "Elige una contrase√±a nueva",
-      "newPassword": "Nueva contrase√±a",
-      "confirmPassword": "Confirma la nueva contrase√±a",
-      "completeReset": "Cambiar contrase√±a",
-      "completed": "Se cambi√≥ la contrase√±a y se revocaron todas las sesiones anteriores.",
-      "signIn": "Iniciar sesi√≥n",
-      "cancelTitle": "Cancelar recuperaci√≥n de cuenta",
-      "cancelDescription": "Cancela esta solicitud si no la iniciaste. La cancelaci√≥n no cambia tu contrase√±a.",
-      "cancelled": "Recuperaci√≥n cancelada. Tu contrase√±a no cambi√≥.",
-      "invalidLink": "Este enlace de recuperaci√≥n no es v√°lido, expir√≥ o ya se us√≥.",
-      "cancelAction": "Cancelar recuperaci√≥n",
-      "errors": {
-        "invalid": "La solicitud no es v√°lida, expir√≥ o ya se us√≥.",
-        "unavailable": "La recuperaci√≥n no est√° disponible temporalmente. Int√©ntalo m√°s tarde.",
-        "password_mismatch": "Las contrase√±as no coinciden.",
-        "invalid_input": "Revisa la informaci√≥n e int√©ntalo de nuevo."
-      },
-      "recoveryCodesTitle": "C√≥digos de recuperaci√≥n",
-      "recoveryCodesDescription": "Crea c√≥digos de respaldo de un solo uso. Confirma tu contrase√±a para crear o revocar c√≥digos.",
-      "reauthPassword": "Confirma tu contrase√±a actual",
-      "issueRecoveryCodes": "Crear nuevos c√≥digos de recuperaci√≥n",
-      "saveCodesDescription": "Guarda estos c√≥digos en un lugar seguro. Solo se muestran una vez; un nuevo conjunto invalida el anterior.",
-      "codesRevoked": "C√≥digos de recuperaci√≥n revocados.",
-      "revokeRecoveryCodes": "Revocar c√≥digos de recuperaci√≥n",
-      "saveCodesTitle": "Guarda tus c√≥digos"
-    }
-  },
-  "programmes": {
-    "title": "Programa de fidelidad",
-    "subtitle": "C√≥mo ganan tus clientes. Elige un programa principal, config√∫ralo y c√°mbialo cuando lo necesites.",
-    "setup": {
-      "title": "Elige tu programa de fidelidad",
-      "intro": "Elige c√≥mo ganan los clientes en tu negocio. Puedes cambiarlo m√°s adelante.",
-      "later": "Configurar m√°s tarde",
-      "laterNote": "Los clientes pueden unirse, pero no ganan nada hasta que actives un programa."
-    },
-    "none": {
-      "title": "No hay ning√∫n programa de fidelidad activo",
-      "body": "Los clientes pueden unirse y ser atendidos, pero no ganan nada hasta que actives un programa abajo."
-    },
-    "choose": {
-      "title": "Elige un programa",
-      "body": "Selecciona un programa para configurarlo. Nada empieza hasta que confirmes la activaci√≥n."
-    },
-    "switch": {
-      "title": "Cambiar de programa",
-      "body": "Elige otro programa para prepararlo. Solo sustituye al actual cuando confirmes su activaci√≥n."
-    },
-    "configure": {
-      "title": "Configurar el programa"
-    },
-    "cards": {
-      "title": "Programas de fidelidad",
-      "current": "Actual",
-      "unavailable": "No disponible",
-      "select": "Seleccionar",
-      "edit": "Editar",
-      "reason": {
-        "IN_DEVELOPMENT": "A√∫n no disponible: este programa todav√≠a se est√° construyendo.",
-        "NEEDS_ITEM_LEVEL_EVIDENCE": "A√∫n no disponible: necesita datos verificados de compra por art√≠culo, que la plataforma todav√≠a no captura.",
-        "NEEDS_OWNER_DECISION": "A√∫n no disponible: necesita antes una decisi√≥n de la plataforma."
-      }
-    },
-    "types": {
-      "LP-01": {
-        "name": "Compra X, lleva Y gratis",
-        "summary": "Los clientes re√∫nen un sello por cada compra v√°lida; una tarjeta completa da un art√≠culo gratis.",
-        "example": "Ejemplo: compra 4 caf√©s y el 5.¬∫ es gratis.",
-        "needs": "Necesita: sellos por tarjeta, una recompensa de art√≠culo gratis y cu√°ndo caducan los sellos."
-      },
-      "LP-02": {
-        "name": "Puntos fijos por compra",
-        "summary": "Cada compra v√°lida da los mismos puntos, cueste lo que cueste.",
-        "example": "Ejemplo: cada compra v√°lida da 10 puntos.",
-        "needs": "Necesita: puntos por compra y un importe m√≠nimo opcional."
-      },
-      "LP-03": {
-        "name": "Gasta y gana",
-        "summary": "Los clientes ganan puntos en proporci√≥n a lo que gastan.",
-        "example": "Ejemplo: cada 1 KWD gastado da 10 puntos.",
-        "needs": "Necesita: puntos por unidad de moneda."
-      },
-      "LP-04": {
-        "name": "Recompensas por hitos",
-        "summary": "Los clientes desbloquean recompensas al alcanzar hitos de compras, visitas o gasto.",
-        "example": "Ejemplo: completa 20 visitas v√°lidas para desbloquear una recompensa.",
-        "needs": "Necesita: un tipo de hito, umbrales ascendentes y una recompensa para cada uno."
-      },
-      "LP-05": {
-        "name": "Recompensas por rachas",
-        "summary": "Los clientes ganan una recompensa por actividad v√°lida en d√≠as o semanas consecutivos.",
-        "example": "Ejemplo: visita cinco d√≠as seguidos.",
-        "needs": "Necesita: el per√≠odo, cu√°ntos seguidos y una recompensa. Usa la zona horaria de tu negocio."
-      },
-      "LP-06": {
-        "name": "Recompensas en horas valle",
-        "summary": "Puntos extra por compras en las horas tranquilas que elijas.",
-        "example": "Ejemplo: puntos extra entre las 14:00 y las 17:00.",
-        "needs": "Necesita: d√≠as de la semana, franjas horarias (hora local del negocio) y un bono."
-      },
-      "LP-07": {
-        "name": "Misiones y retos",
-        "summary": "Retos cortos con fecha l√≠mite y recompensa.",
-        "example": "Ejemplo: completa 3 compras v√°lidas en 7 d√≠as.",
-        "needs": "Necesita: un objetivo, una meta, una fecha l√≠mite y una recompensa."
-      },
-      "LP-08": {
-        "name": "Fidelidad por producto",
-        "summary": "Recompensas por comprar productos concretos.",
-        "example": "Ejemplo: compra cinco productos de panader√≠a para ganar una recompensa.",
-        "needs": "Necesita datos verificados de compra por art√≠culo, que a√∫n no est√°n disponibles."
-      }
-    },
-    "status": {
-      "draft": "Borrador",
-      "validated": "Validado",
-      "active": "Activo",
-      "inactive": "En pausa",
-      "retired": "Retirado"
-    },
-    "active": {
-      "version": "Versi√≥n de configuraci√≥n",
-      "since": "Activo desde",
-      "legacy": "Reglas de ganancia existentes",
-      "legacyNote": "Este programa reproduce la ganancia que tu negocio ya ten√≠a. Cambiarlo crea una versi√≥n nueva que solo se aplica a compras futuras.",
-      "edit": "Editar configuraci√≥n"
-    },
-    "others": {
-      "title": "Otros programas"
-    },
-    "actions": {
-      "preview": "Vista previa",
-      "saveDraft": "Guardar borrador",
-      "activate": "Validar y activar",
-      "working": "Trabajando‚Ä¶",
-      "pause": "Pausar programa",
-      "resume": "Reanudar",
-      "retire": "Retirar"
-    },
-    "confirmLabel": {
-      "pause": "Lo confirmo",
-      "retire": "Lo confirmo",
-      "activate-existing": "Lo confirmo"
-    },
-    "activation": {
-      "title": "Antes de activar",
-      "keeps": "Qu√© se mantiene: el saldo de puntos de cada cliente, las transacciones pasadas, las recompensas ganadas, los niveles y el historial de programas anteriores.",
-      "changes": "Qu√© cambia: las compras y visitas nuevas siguen este programa desde que lo actives. Lo ganado antes nunca se reescribe.",
-      "consent": "El progreso del programa anterior se conserva pero no se convierte (los sellos no se vuelven puntos). Los clientes se incorporan al nuevo programa con su siguiente actividad v√°lida, dentro de su consentimiento actual.",
-      "replaces": "Esto sustituir√° al programa activo: {name}.",
-      "confirm": "Lo entiendo y quiero activar este programa.",
-      "ownerOnly": "Solo el propietario del negocio puede activar, pausar o cambiar el programa."
-    },
-    "preview": {
-      "title": "Lo que ver√°n los clientes",
-      "purchase": "Compra",
-      "earns": "Gana",
-      "points": "{count, plural, one {# punto} other {# puntos}}",
-      "notQualifying": "No cumple los requisitos",
-      "note": "Esta vista previa usa las mismas reglas que la caja.",
-      "lines": {
-        "lp01": "Una tarjeta de {n} sellos da la recompensa.",
-        "lp04_purchases": "Tras {n} compras se desbloquea una recompensa.",
-        "lp04_visits": "Tras {n} visitas se desbloquea una recompensa.",
-        "lp04_spend": "Tras gastar {n} se desbloquea una recompensa.",
-        "lp05_day": "{n} d√≠as seguidos dan la recompensa.",
-        "lp05_week": "{n} semanas seguidas dan la recompensa.",
-        "lp06": "Bono entre las {start} y las {end} en {days} d√≠as seleccionados.",
-        "lp07": "Misi√≥n {name}: alcanza {target} en {days} d√≠as."
-      }
-    },
-    "saved": {
-      "draft": "Borrador guardado.",
-      "activated": "Programa activado.",
-      "paused": "Programa en pausa. Los clientes no ganan nada hasta que haya uno activo.",
-      "retired": "Programa retirado."
-    },
-    "errors": {
-      "NO_BUSINESS": "No hay un negocio activo.",
-      "UNAVAILABLE": "Este programa no est√° disponible.",
-      "INVALID": "Corrige la configuraci√≥n.",
-      "OWNER_REQUIRED": "Solo el propietario del negocio puede hacerlo.",
-      "NOT_ALLOWED": "Este cambio no est√° permitido en el estado actual del programa.",
-      "FAILED": "Algo sali√≥ mal. Int√©ntalo de nuevo.",
-      "CONFIRM_REQUIRED": "Marca la casilla de confirmaci√≥n."
-    },
-    "issues": {
-      "generic": "Revisa este valor.",
-      "invalid_type": "Introduce un valor del tipo correcto.",
-      "too_small": "Este valor es demasiado peque√±o.",
-      "too_big": "Este valor es demasiado grande.",
-      "invalid_value": "Este valor no est√° permitido.",
-      "invalid_format": "Este valor no tiene el formato correcto.",
-      "custom": "Revisa este valor.",
-      "unrecognized_keys": "Campo inesperado.",
-      "TOO_MANY_DECIMALS": "Demasiados decimales para tu moneda.",
-      "INVALID_FORMAT": "Introduce un n√∫mero sencillo.",
-      "NOT_POSITIVE": "Debe ser mayor que cero.",
-      "TOO_LARGE": "Este valor supera el m√°ximo.",
-      "INVALID_RATE": "Introduce una tasa v√°lida.",
-      "NOT_ASCENDING": "Los umbrales deben subir: cada uno mayor que el anterior.",
-      "OVERLAP": "Las franjas horarias no deben solaparse.",
-      "BAD_WINDOW": "Una franja debe terminar despu√©s de empezar el mismo d√≠a.",
-      "BAD_RANGE": "La fecha final no puede ser anterior a la inicial.",
-      "DUPLICATE": "Los nombres deben ser √∫nicos.",
-      "NOT_APPLICABLE": "Este ajuste no se aplica aqu√≠.",
-      "REWARD_NOT_FOUND": "Elige una recompensa activa de tu cat√°logo.",
-      "PROGRAM_UNAVAILABLE": "Este programa no est√° disponible.",
-      "server": "El servidor no acept√≥ esta configuraci√≥n."
-    },
-    "history": {
-      "title": "Historial del programa",
-      "versions": "{count, plural, one {# versi√≥n de configuraci√≥n conservada} other {# versiones de configuraci√≥n conservadas}}",
-      "events": {
-        "created": "Creado",
-        "version_created": "Nueva versi√≥n de configuraci√≥n",
-        "validated": "Validado",
-        "activated": "Activado",
-        "deactivated": "En pausa",
-        "retired": "Retirado",
-        "switched_to": "Activado como nuevo programa",
-        "switched_from": "Sustituido por otro programa",
-        "legacy_backfill": "Creado a partir de tus reglas de ganancia existentes"
-      }
-    },
-    "form": {
-      "chooseReward": "Elige una recompensa",
-      "noRewards": "Crea primero una recompensa activa de art√≠culo gratis, descuento o cup√≥n (Fidelidad, Recompensas); los premios se eligen de tu cat√°logo.",
-      "createRewardLink": "Crear una recompensa",
-      "pointsPerUnit": "Puntos por {currency} gastado",
-      "pointsPerUnitHint": "Entero o decimal, por ejemplo 1,5. Las fracciones de punto se descartan.",
-      "pointsPerCheckin": "Puntos por registro de visita",
-      "pointsPerCheckinHint": "Puntos por cada registro con QR; 0 para ninguno.",
-      "pointsPerPurchase": "Puntos por compra v√°lida",
-      "pointsPerPurchaseHint": "Los mismos para cada compra v√°lida, sea cual sea el importe.",
-      "minimumAmount": "Compra m√≠nima ({currency}, opcional)",
-      "minimumAmountHint": "Las compras por debajo de este importe no ganan nada.",
-      "checkinDistinct": "Puntos por registro de visita (aparte de las compras); 0 para ninguno.",
-      "stampThreshold": "Sellos por tarjeta",
-      "stampThresholdHint": "La tarjeta se completa con esta cantidad de sellos (2 a 50). Un sello por recibo v√°lido.",
-      "freeItemReward": "Recompensa de art√≠culo gratis",
-      "freeItemHint": "Una recompensa activa de art√≠culo gratis de tu cat√°logo.",
-      "stampMinimumHint": "Los recibos por debajo de este importe no dan sello.",
-      "stampExpiry": "Caducidad de los sellos",
-      "stampExpiryHint": "Debes elegir: los sellos nunca caducan o caducan tras un n√∫mero de d√≠as.",
-      "expiryNever": "Nunca caducan",
-      "expiryDays": "Caducan tras un n√∫mero de d√≠as",
-      "expiryDaysLabel": "D√≠as desde el primer sello",
-      "resetOnCompletion": "Al completar una tarjeta, el cliente gana la recompensa y empieza otra desde cero.",
-      "milestoneMetric": "Tipo de hito",
-      "notATier": "Los hitos desbloquean recompensas. No son niveles de membres√≠a y nunca cambian el nivel del cliente.",
-      "metricPurchases": "N√∫mero de compras",
-      "metricVisits": "N√∫mero de visitas (registros)",
-      "metricSpend": "Total gastado ({currency})",
-      "milestones": "Hitos",
-      "threshold": "Hito {n}: umbral",
-      "ascendingHint": "Cada umbral debe ser mayor que el anterior.",
-      "milestoneReward": "Hito {n}: recompensa",
-      "addRow": "A√±adir hito",
-      "removeRow": "Quitar el √∫ltimo",
-      "streakPeriod": "Per√≠odo",
-      "periodDay": "D√≠as",
-      "periodWeek": "Semanas (de lunes a domingo)",
-      "requiredPeriods": "Per√≠odos seguidos",
-      "requiredPeriodsHint": "De 2 a 365.",
-      "gracePeriods": "Per√≠odos perdidos permitidos",
-      "graceHint": "0 significa sin huecos; hasta 3.",
-      "streakEvidence": "Qu√© cuenta",
-      "localTimeNote": "Los d√≠as y las semanas usan la zona horaria de tu negocio.",
-      "evidenceVisit": "Un registro de visita con QR",
-      "evidencePurchase": "Una compra v√°lida",
-      "streakReward": "Recompensa",
-      "effectiveFrom": "Empieza el (opcional)",
-      "effectiveUntil": "Termina el (opcional)",
-      "localDateHint": "Las fechas est√°n en la zona horaria de tu negocio.",
-      "windows": "Franjas de horas valle",
-      "windowsHint": "Las horas son la hora local de tu negocio. Las franjas no deben solaparse; divide una que cruce la medianoche.",
-      "windowDays": "D√≠as de la franja {n}",
-      "day1": "Lun",
-      "day2": "Mar",
-      "day3": "Mi√©",
-      "day4": "Jue",
-      "day5": "Vie",
-      "day6": "S√°b",
-      "day7": "Dom",
-      "windowStart": "Desde",
-      "windowEnd": "Hasta (no incluida)",
-      "bonusType": "Tipo de bono",
-      "bonusMultiplier": "Multiplicador de los puntos base",
-      "bonusFixed": "Puntos de bono fijos",
-      "bonusValue": "Valor del bono",
-      "bonusValueHint": "Un multiplicador de 1 a 10, o un n√∫mero entero de puntos.",
-      "addWindow": "A√±adir franja",
-      "removeWindow": "Quitar la √∫ltima",
-      "currencyNote": "Los importes est√°n en {currency}. El servidor decide la elegibilidad seg√∫n la hora de la compra; un cajero no puede cambiarla.",
-      "missions": "Misiones",
-      "missionsHint": "Cada misi√≥n tiene una meta, una fecha l√≠mite contada desde la primera actividad v√°lida del cliente y una recompensa. Las valoraciones y rese√±as nunca pueden ser una meta.",
-      "missionKey": "Nombre de la misi√≥n",
-      "missionKeyHint": "Min√∫sculas, n√∫meros y guiones, por ejemplo tres-en-siete.",
-      "missionObjective": "Meta",
-      "objectivePurchases": "N√∫mero de compras",
-      "objectiveSpend": "Total gastado ({currency})",
-      "objectiveVisits": "N√∫mero de visitas",
-      "missionTarget": "Objetivo",
-      "missionDays": "D√≠as para completarla",
-      "missionDaysHint": "De 1 a 365.",
-      "missionMinimumHint": "Solo para metas de compras.",
-      "missionReward": "Recompensa",
-      "addMission": "A√±adir misi√≥n",
-      "removeMission": "Quitar la √∫ltima"
-    }
-  },
-  "purchases": {
-    "title": "Compras y reversiones",
-    "subtitle": "Revisa una compra y rev√≥cala si fue reembolsada o registrada por error. Las reversiones nunca borran nada: el historial se conserva.",
-    "empty": "No hay compras que mostrar.",
-    "unnamed": "Cliente",
-    "review": "Revisar",
-    "details": "Detalles",
-    "previous": "Anterior",
-    "next": "Siguiente",
-    "reverseTitle": "Revertir una compra",
-    "back": "Volver a compras",
-    "columns": {
-      "date": "Fecha",
-      "customer": "Cliente",
-      "amount": "Importe",
-      "points": "Puntos ganados",
-      "status": "Estado",
-      "action": "Acci√≥n"
-    },
-    "status": {
-      "confirmed": "Confirmada",
-      "refunded": "Reembolsada",
-      "reversed": "Revertida"
-    },
-    "filters": {
-      "label": "Filtrar compras",
-      "all": "Todas",
-      "confirmed": "Confirmadas",
-      "reversed": "Revertidas (historial)"
-    },
-    "detail": {
-      "title": "Compra original",
-      "channel": "Canal",
-      "pointsEarned": "Puntos ganados"
-    },
-    "impact": {
-      "title": "Qu√© har√° revertir esta compra",
-      "points": "Se retirar√°n {count, plural, one {# punto} other {# puntos}} del saldo del cliente.",
-      "shortfall": "{count, plural, one {# punto} other {# puntos}} no se pueden retirar porque el cliente ya los gast√≥. El saldo se detiene en cero y queda registrado.",
-      "noRewards": "No se ve afectada ninguna recompensa ganada.",
-      "revoked": "Recompensa ganada retirada (a√∫n no recibida): {reward}",
-      "alreadyUsed": "Recompensa ya entregada, por lo que se mantiene: {reward}. Esta reversi√≥n quedar√° marcada para revisi√≥n.",
-      "frozen": "Un programa desactivado conserva su progreso sin cambios.",
-      "rules": "Reglas del propietario: una recompensa ya entregada se mantiene, el saldo de puntos nunca baja de cero y los cajeros no pueden revertir compras.",
-      "unavailable": "No se pudo calcular el impacto, por lo que esta compra no se puede revertir desde aqu√≠ ahora."
-    },
-    "form": {
-      "title": "Revertir esta compra",
-      "reason": "Motivo (obligatorio)",
-      "reasonHint": "De 3 a 200 caracteres. Se guarda con la reversi√≥n.",
-      "confirm": "Entiendo que esto revierte la compra y no se puede deshacer.",
-      "submit": "Revertir compra",
-      "submitting": "Revirtiendo‚Ä¶"
-    },
-    "result": {
-      "title": "Compra revertida",
-      "points": "{count, plural, one {# punto retirado} other {# puntos retirados}}.",
-      "shortfall": "{count, plural, one {# punto no se pudo retirar} other {# puntos no se pudieron retirar}} (ya gastados).",
-      "needsReview": "Requiere revisi√≥n: se entreg√≥ una recompensa o no se pudieron recuperar puntos."
-    },
-    "reversedRecord": {
-      "title": "Esta compra fue revertida",
-      "when": "Revertida el {date}.",
-      "final": "Una reversi√≥n es definitiva y queda en el historial. No se puede repetir."
-    },
-    "errors": {
-      "NO_BUSINESS": "Elige primero un negocio.",
-      "REASON_REQUIRED": "Escribe un motivo de 3 a 200 caracteres.",
-      "CONFIRM_REQUIRED": "Marca la confirmaci√≥n para continuar.",
-      "ALREADY_REVERSED": "Esta compra ya fue revertida.",
-      "NOT_FOUND": "No se encontr√≥ esta compra.",
-      "NOT_ALLOWED": "No tienes permiso para revertir compras.",
-      "CANNOT_REPRODUCE": "El progreso de este cliente no se puede recalcular con seguridad, as√≠ que la compra no se revirti√≥. Ajusta los puntos manualmente.",
-      "FAILED": "No se pudo revertir la compra. No se cambi√≥ nada. Int√©ntalo de nuevo."
-    }
-  }
-}
+Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌ€ç9—:-jZ.∂õ≠ñ)ﬁ≥W∞¢'7Ffb#¢∞¢'FóF∆R#¢$fñFV∆ó¶6ú;6‚"¿¢'7V&Êb#¢∞¢&66˜VÁG2#¢$7VVÁF2"¿¢'FñW'2#¢$ÊófV∆W2"¿¢'&Wv&G2#¢%&V6ˆ◊VÁ62"¿¢'&VFVV“#¢$6ˆÊfó&÷"6Ê¶R"¿¢'6WGFñÊw2#¢$6ˆÊfñwW&6ú;6‚"¿¢&ÊfñvFñˆ‰∆&V¬#¢%6V66ñˆÊW2FRfñFV∆ó¶6ú;6‚"¿¢&7W7Fˆ÷W%"#¢%"FV¬6∆ñVÁFR"¿¢'6WGF∆V÷VÁG2#¢$∆óVñF6ú;6‚FR&V6ˆ◊VÁ62á\:ó&fÊ2"¿¢'&ˆw&÷÷R#¢%&ˆw&÷"¿¢'W&6Ü6W2#¢$6ˆ◊&2 ¢“¿¢&66˜VÁG2#¢∞¢&V◊GïFóF∆R#¢$;¶‚ÊÚÜí÷ñV÷'&˜2"¿¢&V◊GîFW67&óFñˆ‚#¢$∆˜26∆ñVÁFW2VR6R&Vvó7G&V‚÷VFñÁFRV¬<;6FñvÚ"FRVÊ7V7W'6¬&V6W,:‚\:“‚"¿¢'fó6óG2#¢'∂6˜VÁB¬«W&¬¬ˆÊR≤2fó6óF“÷Áí≤2FRfó6óF7“˜FÜW"≤2fó6óF7◊“"¿¢&∆7Efó6óB#¢,9¶«Fñ÷fó6óF∂FFW“"¿¢&Êıfó6óG2#¢%6ñ‚fó6óF2FˆFl:÷"¿¢'7W7VÊFVB#¢%7W7VÊFñFÚ"¿¢&÷W76vR#¢$÷VÁ6¶R"¿¢&FW67&óFñˆ‚#¢$vW7FñˆÊ∆27VVÁF2FRfñFV∆ó¶6ú;6‚í∆˜2VÁF˜2FRW7FRÊVvˆ6ñÚ‚"¿¢'6V7Fñˆ‰∆&V¬#¢$7VVÁF2FRfñFV∆ó¶6ú;6‚"¿¢'6Ü˜v‰ˆÂvR#¢'∂6˜VÁB¬«W&¬¬ˆÊR≤27VVÁFV‚W7F:vñÊ“˜FÜW"≤27VVÁF2V‚W7F:vñÊ◊“"¿¢'ˆñÁG4∆&V¬#¢%VÁF˜2FRfñFV∆ó¶6ú;6‚FV¬ÊVvˆ6ñÚ ¢“¿¢&66˜VÁDFñ∆ˆr#¢∞¢&÷ÊvUG&ñvvW"#¢$vW7FñˆÊ""¿¢&FW67&óFñˆ‚#¢%&Vvó7G&VÊ6ˆ◊&Ú&V∆ó¶V‚ßW7FR÷ÁV¬FRVÁF˜2‚"¿¢'W&6Ü6UF"#¢$6ˆ◊&"¿¢&FßW7EF"#¢$ßW7FR"¿¢'W&6Ü6T÷˜VÁD∆&V¬#¢$÷ˆÁFÚFR∆6ˆ◊&"¿¢'&V6˜&FñÊr#¢%&Vvó7G&ÊF˛(
+b"¿¢'&V6˜&EW&6Ü6R#¢%&Vvó7G&"6ˆ◊&"¿¢'ˆñÁG4∆&V¬#¢%VÁF˜2ÜÊVvFófÚ&&W7F"í"¿¢'&V6ˆ‰∆&V¬#¢$÷˜FófÚÜ˜6ñˆÊ¬í"¿¢'6fñÊr#¢$wV&FÊF˛(
+b"¿¢'6fTFßW7F÷VÁB#¢$wV&F"ßW7FR ¢“¿¢'FñW'2#¢∞¢&ÊWt'WGFˆ‚#¢$ÁVWfÚÊófV¬"¿¢&V◊GïFóF∆R#¢$;¶‚ÊÚÜíÊófV∆W2"¿¢&V◊GîFW67&óFñˆ‚#¢$∆˜2ÊófV∆W2&V÷ñ‚∆˜26∆ñVÁFW2VR7WW&‚V‚V÷'&¬FRVÁF˜2““˜"V¶V◊∆Ú¬∆F∆˜2G2¬˜&Ú∆˜2S‚"¿¢&÷ñÂˆñÁG2#¢'∑ˆñÁG7“≤G2"¿¢&VFóD'WGFˆ‚#¢$VFóF" ¢“¿¢'FñW$f˜&“#¢∞¢'FóF∆TVFóB#¢$VFóF"ÊófV¬"¿¢'FóF∆TÊWr#¢$ÁVWfÚÊófV¬"¿¢&FW67&óFñˆ‰VFóB#¢$7GV∆ó¶∂Ê÷W“‚"¿¢&FW67&óFñˆ‰ÊWr#¢$w&VvV‚ÊófV¬FRfñFV∆ó¶6ú;6‚VR∆˜26∆ñVÁFW2FW6&∆˜VVV‚¬vÊ"VÁF˜2‚"¿¢&Ê÷T∆&V¬#¢$Êˆ÷'&R"¿¢&÷ñÂˆñÁG4∆&V¬#¢%VÁF˜2‹:÷Êñ÷˜2"¿¢&&VÊVfóG4∆&V¬#¢$&VÊVfñ6ñ˜2Ü˜6ñˆÊ¬í"¿¢&6Ê6V¬#¢$6Ê6V∆""¿¢'6fñÊr#¢$wV&FÊF˛(
+b"¿¢'6fT6ÜÊvW2#¢$wV&F"6÷&ñ˜2"¿¢&7&VFR#¢$7&V"ÊófV¬ ¢“¿¢&FV∆WFUFñW"#¢∞¢&'WGFˆ‚#¢$V∆ñ÷ñÊ""¿¢&6ˆÊfó&“#¢,+ÙV∆ñ÷ñÊ"V¬ÊófV¬¬'∂Ê÷W’¬#ÚW7F66ú;6‚ÊÚ6RVVFRFW6Ü6W"‚"¿¢&fñ∆VD∆W'B#¢$ÊÚ6RVFÚV∆ñ÷ñÊ"W7FRÊófV¬‚ñÁL:ñÁF∆ÚFRÁVWfÚ‚ ¢“¿¢'&Wv&G2#¢∞¢&ÊWt'WGFˆ‚#¢$ÁVWf&V6ˆ◊VÁ6"¿¢&V◊GïFóF∆R#¢$;¶‚ÊÚÜí&V6ˆ◊VÁ62"¿¢&V◊GîFW67&óFñˆ‚#¢$w&Vv&V6ˆ◊VÁ62VR∆˜26∆ñVÁFW2VVF‚6Ê¶V"6ˆ‚VÁF˜2““V‚'L:÷7V∆Úw&Fó2¬V‚FW67VVÁFÚ¬WF2‚"¿¢&7FófR#¢$7Fóf"¿¢&ñÊ7FófR#¢$ñÊ7Fóf"¿¢'W6VB#¢%W6F"¿¢'ˆñÁG46˜7B#¢'∑ˆñÁG7“G2"¿¢&VFóD'WGFˆ‚#¢$VFóF" ¢“¿¢'&Wv&Df˜&“#¢∞¢'FóF∆TVFóB#¢$VFóF"&V6ˆ◊VÁ6"¿¢'FóF∆TÊWr#¢$ÁVWf&V6ˆ◊VÁ6"¿¢&FW67&óFñˆ‰VFóB#¢$7GV∆ó¶∂Ê÷W“‚"¿¢&FW67&óFñˆ‰ÊWr#¢$w&VvVÊ&V6ˆ◊VÁ6VR∆˜26∆ñVÁFW2VVF‚6Ê¶V"6ˆ‚VÁF˜2‚"¿¢&Ê÷T∆&V¬#¢$Êˆ÷'&R"¿¢&Ê÷U∆6VÜˆ∆FW"#¢$6l:íw&Fó2"¿¢&FW67&óFñˆ‰∆&V¬#¢$FW67&ó6ú;6‚Ü˜6ñˆÊ¬í"¿¢'ˆñÁG46˜7D∆&V¬#¢$6˜7FÚV‚VÁF˜2"¿¢&'&Ê6ÑñD∆&V¬#¢%7V7W'6¬"¿¢&'&Ê6ÑñD∆ƒ˜Fñˆ‚#¢%FˆF2∆27V7W'6∆W2"¿¢'GóT∆&V¬#¢%FóÚFR&V6ˆ◊VÁ6"¿¢'GóUˆñÁG2#¢%VÁF˜2"¿¢'GóTFó66˜VÁB#¢$FW67VVÁFÚ"¿¢'GóTg&VTóFV“#¢$'L:÷7V∆Úw&Fó2"¿¢'GóUf˜V6ÜW"#¢%f∆R"¿¢'&Wv&Ef«VT∆&V¬#¢%f∆˜"FR∆&V6ˆ◊VÁ6"¿¢'7F'DFFT∆&V¬#¢$fV6ÜFRñÊñ6ñÚ"¿¢&Wáó'îFFT∆&V¬#¢$fV6ÜFRfVÊ6ñ÷ñVÁFÚ"¿¢'7FGW4∆&V¬#¢$W7FFÚ"¿¢&÷Ö&Wv&G5W$Fî∆&V¬#¢$‹:Ç‚FR6Ê¶W2˜"L:÷"¿¢&÷Ñ'VFvWD∆&V¬#¢$Ã:÷÷óFRFR&W7WVW7FÚ"¿¢&∆ñ÷óEW$∆&V¬#¢$Ã:÷÷óFRFR6Ê¶R"¿¢&∆ñ÷óEW$ÊˆÊT˜Fñˆ‚#¢%6ñ‚Ã:÷÷óFR"¿¢&∆ñ÷óEW%&V6VóB#¢%VÊfW¢˜"&V6ñ&Ú"¿¢&∆ñ÷óEW%fó6óB#¢%VÊfW¢˜"fó6óF"¿¢&∆ñ÷óEW%W&ñˆB#¢%VÊfW¢˜"W,:÷ˆFÚ"¿¢&∆ñ÷óEW$VÊf˜&6V÷VÁDÜñÁB#¢$Ü˜í6R∆ñ6‚∆˜2Ã:÷÷óFW2˜"fó6óFí˜"W,:÷ˆFÛ≤V¬Ã:÷÷óFR˜"&V6ñ&Ú6RwV&FW&Ú;¶‚ÊÚ6R∆ñ6‚"¿¢&∆ñ÷óEW&ñˆDFó4∆&V¬#¢$GW&6ú;6‚FV¬W,:÷ˆFÚÜL:÷2í"¿¢&6ˆˆ∆F˜vÂ6V6ˆÊG4∆&V¬#¢$W7W&VÁG&R6Ê¶W2á6VwVÊF˜2í"¿¢&÷ñ‰6ˆ÷÷VÁD∆VÊwFÑ∆&V¬#¢$∆ˆÊvóGVB‹:÷Êñ÷FV¬6ˆ÷VÁF&ñÚ"¿¢&÷ñ‰6ˆ÷÷VÁD∆VÊwFÑÜñÁB#¢$W2V‚ñÊ6VÁFófÚFR6ˆÁFVÊñFÚ¬ÊÚVÊ'VV&FRWF˜,:÷““∆˜26ˆ÷VÁF&ñ˜26RVÁl:÷‚FRf˜&÷Ï;6Êñ÷¬<:“VRW7FÚÊÚVVFRfW&ñfñ6"Vú:ñ‚∆˜2W67&ñ&ú;2‚"¿¢'&WVó&Ufó6óEfW&ñfñ6Fñˆ‰∆&V¬#¢%&WVW&ó"fW&ñfñ66ú;6‚FRfó6óF"¿¢&6Ê6V¬#¢$6Ê6V∆""¿¢'6fñÊr#¢$wV&FÊF˛(
+b"¿¢'6fT6ÜÊvW2#¢$wV&F"6÷&ñ˜2"¿¢&7&VFR#¢$7&V"&V6ˆ◊VÁ6 ¢“¿¢'&Wv&D7FñˆÁ2#¢∞¢&FV7FófFR#¢$FW67Fóf""¿¢&7FófFR#¢$7Fóf""¿¢'&W7V÷R#¢%&VÁVF""¿¢&FV∆WFR#¢$V∆ñ÷ñÊ""¿¢&FV∆WFT6ˆÊfó&“#¢,+ÙV∆ñ÷ñÊ"W7F&V6ˆ◊VÁ6ÚW7F66ú;6‚ÊÚ6RVVFRFW6Ü6W"‚"¿¢&FV∆WFTfñ∆VD∆W'B#¢$ÊÚ6RVFÚV∆ñ÷ñÊ"W7F&V6ˆ◊VÁ6‚ñÁL:ñÁF∆ÚFRÁVWfÚ‚ ¢“¿¢&6◊ñv‰F6Ü&ˆ&B#¢∞¢&&6¥∆ñÊ≤#¢.(ifˆ«fW"&V6ˆ◊VÁ62"¿¢'fñWt'WGFˆ‚#¢%ÊV¬"¿¢&'VFvWDÜVFñÊr#¢%&W7WVW7FÚ"¿¢&'VFvWEW6VDˆb#¢'∑W6VG“FR∑F˜F«“WFñ∆ó¶FÚ"¿¢&'VFvWEW6VDÊÙ6#¢'∑W6VG“WFñ∆ó¶FÚá6ñ‚Ã:÷÷óFRFR&W7WVW7FÚí"¿¢&'VFvWDÊ˜D∆ñ6&∆R#¢$W7FRFóÚFR&V6ˆ◊VÁ6ÊÚFñVÊRV‚f∆˜"÷ˆÊWF&ñÚVR&Vvó7G&"‚"¿¢&˜WG7FÊFñÊt∆ñ&ñ∆óGî∆&V¬#¢%6ófÚVÊFñVÁFR"¿¢&7FófóGîÜVFñÊr#¢$7FófñFB"¿¢&˜WG7FÊFñÊr#¢%VÊFñVÁFW2"¿¢'&VFVV÷VB#¢$6Ê¶VF2"¿¢'&VFV◊FñˆÂ&FT∆&V¬#¢%F6FR6Ê¶R"¿¢'&VFV◊FñˆÂ&FTÊÙFF#¢$;¶‚ÊÚÜí6Ê¶W2"¿¢'66˜TÜVFñÊr#¢$∆6Ê6R"¿¢'66˜TˆÊT'&Ê6Ç#¢$∆ñ÷óFFÚ∂'&Ê6ÑÊ÷W“"¿¢'66˜T∆ƒ'&Ê6ÜW2#¢%FˆF2∆27V7W'6∆W2"¿¢'FW&◊4ÜVFñÊr#¢%L:ó&÷ñÊ˜2"¿¢'FW&◊4ÊˆÊR#¢$ÊÚÜí&W7G&ñ66ñˆÊW26ˆÊfñwW&F2‚"¿¢'FW&’f∆ñEvñÊF˜r#¢%l:∆ñFÚ∑7F'G“(	2∂VÊG“"¿¢'FW&’f∆ñDg&ˆ“#¢%l:∆ñFÚFW6FR∑7F'G“"¿¢'FW&’f∆ñEVÁFñ¬#¢%l:∆ñFÚÜ7F∂VÊG“"¿¢'FW&‘∆ñ÷óEW%&V6VóB#¢$Ã:÷÷óFRFRVÊÚ˜"&V6ñ&Ú"¿¢'FW&‘∆ñ÷óEW%fó6óB#¢$Ã:÷÷óFRFRVÊÚ˜"fó6óF"¿¢'FW&‘∆ñ÷óEW%W&ñˆB#¢$Ã:÷÷óFRFRVÊÚ6F∂Fó7“L:÷2"¿¢'FW&‘6ˆˆ∆F˜v‚#¢'∑6V6ˆÊG7◊2FRW7W&VÁG&R6Ê¶W2"¿¢'FW&‘÷ÖW$Fí#¢$‹:Üñ÷Ú∂6˜VÁG“6Ê¶W2˜"L:÷"¿¢'&WfñWtÜVFñÊr#¢%fó7F&WfñFV¬6∆ñVÁFR ¢“¿¢'&VFVV“#¢∞¢'FóF∆R#¢$6ˆÊfó&÷"V‚6Ê¶R"¿¢&FW67&óFñˆ‚#¢$ñÊw&W6V¬<;6FñvÚVRFR◊VW7G&V¬6∆ñVÁFR&VÁG&Vv&∆R7R&V6ˆ◊VÁ6‚ ¢“¿¢'&VFVV‘f˜&“#¢∞¢&6ˆFT∆&V¬#¢$<;6FñvÚFR6Ê¶R"¿¢&∆ˆˆ∂ñÊuW#¢$'W66ÊF˛(
+b"¿¢&∆ˆˆµW#¢$'W66""¿¢'ˆñÁG5&VFVV÷VB#¢'∑ˆñÁG7“VÁF˜26Ê¶VF˜2"¿¢&6ˆFU&VfóÇ#¢$<;6FñvÚ∂6ˆFW“"¿¢&6ˆÊfó&÷VB#¢$6ˆÊfó&÷FÚ"¿¢&6ˆÊfó&÷ñÊr#¢$6ˆÊfó&÷ÊF˛(
+b"¿¢&6ˆÊfó&‘ÜÊFˆfb#¢$6ˆÊfó&÷"VÁG&Vv"¿¢&6ˆÊfó&‘W'&˜"#¢$ÊÚ6RVFÚ6ˆÊfó&÷"W7FR6Ê¶R‚ ¢“¿¢'6WGFñÊw2#¢∞¢'6V7FñˆÂFóF∆R#¢%F62FR7V◊V∆6ú;6‚"¿¢'6V7Fñˆ‰FW67&óFñˆ‚#¢$<;6÷ÚvÊ‚VÁF˜2∆˜26∆ñVÁFW2V‚W7FRÊVvˆ6ñÚ‚∆˜26÷&ñ˜26R∆ñ6‚6ˆ∆Ú∆7FófñFBgWGW&‚"¿¢'ˆñÁG5W$6ÜV6∂ñ‰∆&V¬#¢%VÁF˜2˜"&Vvó7G&Ú"¿¢'ˆñÁG5W$7W'&VÊ7î∆&V¬#¢%VÁF˜2˜"∂7W'&VÊ7ó“v7FFÚ"¿¢'&VfW'&ƒ&ˆÁW4∆&V¬#¢$&ˆÊÚ˜"&VfW&ñFÚ"¿¢&&ó'FÜFî&ˆÁW4∆&V¬#¢$&ˆÊÚFR7V◊∆V;˜2"¿¢'6fVB#¢$6ˆÊfñwW&6ú;6‚wV&FF‚"¿¢'6fñÊr#¢$wV&FÊF˛(
+b"¿¢'6fR#¢$wV&F"6ˆÊfñwW&6ú;6‚ ¢“¿¢'6W'fR#¢∞¢'FóF∆R#¢$FVÊFW"6∆ñVÁFW2"¿¢'7V'FóF∆R#¢$W66ÊVRV¬<;6FñvÚ"FV¬6∆ñVÁFRíV∆ñ¶\:íÜ6W"‚W66ÊV"˜"<:“6ˆ∆ÚÁVÊ6˜F˜&vVÁF˜2Êí6Ê¶VVÊ&V6ˆ◊VÁ6‚"¿¢'66‚#¢$W66ÊV""FV¬6∆ñVÁFR"¿¢'7F˜#¢$FWFVÊW"<:÷&"¿¢'66ÊÊñÊr#¢$VÁFR∆<:÷&¬<;6FñvÚ"FV¬6∆ñVÁFR‚"¿¢'VÁ7W˜'FVB#¢$∆∆V7GW&6ˆ‚<:÷&ÊÚW7L:Fó7ˆÊñ&∆RV‚W7FRÊfVvF˜"‚ñÁG&ˆGW¶6V¬Fˆ∂V‚"6ˆÁFñÁV6ú;6‚‚"¿¢&6÷W&FVÊñVB#¢$ÊÚ6RVFÚ'&ó"∆<:÷&‚W&÷óFV¬66W6Ú∆<:÷&ÚñÁG&ˆGW¶6V¬Fˆ∂V‚"6ˆÁFñÁV6ú;6‚‚"¿¢&6÷W&&WVW7FñÊr#¢$W7W&ÊFÚW&÷ó6Ú&W6"∆<:÷&(
+b"¿¢&6÷W&÷ó76ñÊr#¢$ÊÚ6RVÊ6ˆÁG,;2ÊñÊwVÊ<:÷&‚W6RV‚W6<:ÊW"6ˆÊV7FFÚÚV¬6◊ÚFR&¶Ú‚"¿¢&6÷W&VÊfñ∆&∆R#¢$ÊÚ6RVFÚñÊñ6ñ"∆<:÷&‚6ñW'&R∆2˜G&2∆ñ66ñˆÊW2VR∆W6‚ígVV«fñÁFVÁF&∆ÚÚW6RV¬6◊ÚFR&¶Ú‚"¿¢'fñWvfñÊFW"#¢%fó7FFR<:÷&&W66ÊV"V¬<;6FñvÚ"FV¬6∆ñVÁFR"¿¢'66‰fñV∆B#¢$'W66"6∆ñVÁFS¢W66ÊV"ÚñÁG&ˆGV6ó"V¬FVÃ:ñfˆÊÚ"¿¢'66‰fñV∆DÜñÁB#¢%W6RV‚∆V7F˜"6ˆÊV7FFÚÚ∆<:÷&¬ÚW67&ñ&V¬FVÃ:ñfˆÊÚFV¬6∆ñVÁFR6ˆ‚V¬<;6FñvÚFR:◊2á˜"V¶V◊∆Ú≥SSS#3CScrííV«6RñÁG&Ú‚"¿¢&'&Ê6Ñ∆&V¬#¢%V&ñ66ú;6‚"¿¢&'W6ñÊW75vñFR#¢$66W6ÚFˆFÚV¬ÊVvˆ6ñÚ"¿¢&fñÊD7W7Fˆ÷W"#¢$'W66"6∆ñVÁFR"¿¢&∆ˆvvVDñ‰2#¢$ÜñÊñ6ñFÚ6W6ú;6‚6ˆ÷Ú"¿¢'66‰ÜñÁB#¢%V«6R*¥W66ÊV,+≤&∆VW"V¬<;6FñvÚ"FV¬6∆ñVÁFR‚"¿¢'66‰∆&vR#¢$W66ÊV""¿¢&ñÁ6V7W&R#¢$∆<:÷&&WVñW&RVÊ6ˆÊWÜú;6‚6VwW&ÑÖEE2í‚ñÁG&ˆGW¶6V¬Fˆ∂V‚"6ˆÁFñÁV6ú;6‚‚"¿¢&W'&˜'2#¢∞¢'6W76ñˆ‚#¢%7R6W6ú;6‚ÜFW&÷ñÊFÚ‚ñÊñ6ñR6W6ú;6‚FRÁVWfÚ&6ˆÁFñÁV"‚"¿¢'W&÷ó76ñˆ‚#¢%7R&ˆ¬ÊÚW&÷óFRW7F66ú;6‚‚6ˆÁ7V«FR6ˆ‚V‚&W7ˆÁ6&∆R6í∆ÚÊV6W6óF‚"¿¢&'&Ê6Ç#¢$ÊÚW7L:WF˜&ó¶FÚ&W7FV&ñ66ú;6‚‚V∆ñ¶VÊV&ñ66ú;6‚V‚∆VRG&&¶R‚"¿¢&ñÁf∆ñE"#¢$W7FR<;6FñvÚ"Ü6GV6FÚ¬gVR&VV◊∆¶FÚÚÊÚ6R&V6ˆÊˆ6R‚ñF¬6∆ñVÁFRVR7GV∆ñ6R7R<;6FñvÚ"‚"¿¢'&FT∆ñ÷óFVB#¢$FV÷6ñF˜2ñÁFVÁF˜2‚W7W&RV‚÷ˆ÷VÁFÚRñÁL:ñÁFV∆ÚFRÁVWfÚ‚"¿¢'VÊfñ∆&∆R#¢$V¬6W'fñ6ñÚÊÚW7L:Fó7ˆÊñ&∆RV‚W7FR÷ˆ÷VÁFÚ‚ÊÚ6R&Vvó7G,;2ÊF‚ñÁL:ñÁFV∆ÚFRÁVWfÚV‚'&WfR‚"¿¢&÷V÷&W$Ê˜Df˜VÊB#¢$ÊÚ6RVÊ6ˆÁG,;2ÊñÊ|;¶‚÷ñV÷'&Ú6ˆ‚W7FRÏ;¶÷W&Ú‚6ˆ◊'VV&RV¬Ï;¶÷W&ÚÚW66ÊVRV¬<;6FñvÚ"FV¬6∆ñVÁFR‚"¿¢&∆ˆˆ∑WWáó&VB#¢$W7F,;ß7VVFÜ6GV6FÚ‚'W7VRFRÁVWfÚ¬6∆ñVÁFR‚"¿¢&∆ˆˆ∑WFá&˜GF∆VB#¢$FV÷6ñF2,;ß7VVF26ñ‚&W7V«FFÚ‚W7W&RVÊ˜2÷ñÁWF˜2ÚW66ÊVRV¬<;6FñvÚ"FV¬6∆ñVÁFR‚"¿¢&∆ˆˆ∑W6#¢%6R∆6Á¨;2V¬Ã:÷÷óFRFR6ˆ◊&2ñÁG&ˆGV6ñF2˜"FVÃ:ñfˆÊÚ‚W66ÊVRV‚7R«Vv"V¬<;6FñvÚ"FV¬6∆ñVÁFR‚"¿¢'ÜˆÊT6˜VÁG'î6ˆFR#¢$ñÁG&ˆGW¶6V¬Ï;¶÷W&Ú6ˆ‚V¬<;6FñvÚFR:◊2¬˜"V¶V◊∆Ú≥SSS#3CScr‚"¿¢'VÁ&V6ˆvÊó¶VDñÁWB#¢$W66ÊVRV‚<;6FñvÚ"ÚñÁG&ˆGW¶6V‚Ï;¶÷W&ÚFRFVÃ:ñfˆÊÚ‚ ¢“¿¢&∆ˆˆ∑W#¢∞¢&ñFVÁFñfñVB#¢$ñFVÁFñfñ6FÚ˜"FVÃ:ñfˆÊÚ"¿¢'ÜˆÊUVÁfW&ñfñVDÊ˜Fñ6R#¢%FVÃ:ñfˆÊÚÊÚfW&ñfñ6FÚ‚6ˆÊfó&÷RV¬Êˆ÷'&RFV¬6∆ñVÁFR6ˆ‚:ñ¬ÁFW2FR6ˆÁFñÁV"‚"¿¢'W&6Ü6TÜVFñÊr#¢%f∆ñF"∆6ˆ◊&í˜F˜&v"&ˆw&W6ÚFRfñFV∆ñFB"¿¢&÷˜VÁB#¢$ñ◊˜'FRFR∆6ˆ◊&"¿¢&6ˆÊfó&’W&6Ü6R#¢$6ˆÊfó&÷"6ˆ◊&fW&ñfñ6F"¿¢&ÊıW&6Ü6R#¢$∆26ˆ◊&2ÊÚW7L:‚Fó7ˆÊñ&∆W2&W7F÷V÷'&W<:÷‚"¿¢'&VFV◊Fñˆ‰Ê˜FR#¢$∆VÁG&VvFRVÊ&V6ˆ◊VÁ6&WVñW&RV¬<;6FñvÚ"FV¬6∆ñVÁFR‚W66Ï:ñV∆Ú&6Ê¶V"‚"¿¢&FˆÊR#¢$66ú;6‚6ˆ◊∆WFF‚'W7VRFRÁVWfÚ¬6∆ñVÁFRÁFW2FR˜G&66ú;6‚‚ ¢“¿¢&66ÜñW$∆ñÊ≤#¢$∆ñ66ú;6‚FR6¶¢'&ó&∆ÚñÁ7F∆&∆¬6W6ñˆÊW2FR66W6Úí7VVÁF2FR6¶W&Ú"¿¢&6&B#¢∞¢&FB#¢$;Fó""¿¢'&VFVV“#¢$6Ê¶V""¿¢&7Fñˆ‰6ˆ◊∆WFVB#¢$˜W&6ú;6‚6ˆ◊∆WFF‚∆F&¶WF6RÜ7GV∆ó¶FÚ‚W66ÊVV¬"FRÁVWfÚÁFW2FR˜G&6ˆ◊&‚"¿¢'&Vg&W6Ö&WVó&VB#¢$˜W&6ú;6‚6ˆ◊∆WFF¬W&ÚÊÚ6RVFÚ7GV∆ó¶"∆F&¶WF‚W66ÊVFRÁVWfÚ&fW"V¬6∆FÚ7GV¬‚"¿¢'FóF∆R#¢%F&¶WFFV¬÷ñV÷'&Ú"¿¢'ˆñÁG2#¢%6∆FÚFRVÁF˜2"¿¢'fó6óG2#¢%fó6óF2"¿¢&∆7Efó6óB#¢,9¶«Fñ÷fó6óF¢∂FFW“"¿¢'&Wv&G5FóF∆R#¢%&V6ˆ◊VÁ626Ê¶V&∆W2"¿¢&Êı&Wv&G2#¢$W7FRÊVvˆ6ñÚ;¶‚ÊÚÜ6ˆÊfñwW&FÚ&V6ˆ◊VÁ62‚"¿¢&6˜7B#¢'∂6˜VÁG“VÁF˜2"¿¢'&VGí#¢$∆ó7FÚ&6Ê¶V""¿¢&ÊVVD÷˜&R#¢$f«F‚∂6˜VÁG“VÁF˜2"¿¢&Ê˜D÷V÷&W%FóF∆R#¢$;¶‚ÊÚW2÷ñV÷'&Ú"¿¢&Ê˜D÷V÷&W$&ˆGí#¢$W7FR6∆ñVÁFRÊÚ6RÜVÊñFÚW7FRÊVvˆ6ñÚ‚:÷F∆RVRW66ÊVRV¬<;6FñvÚ"FV¬ÊVvˆ6ñÚí6RVÊ≤«VVvÚW66ÊVR7R<;6FñvÚ"FRÁVWfÚ‚ ¢“¿¢&V&ÊVB#¢∞¢'FóF∆R#¢%&V6ˆ◊VÁ62vÊF2"¿¢&ÜñÁB#¢%&V6ˆ◊VÁ62VRW7FR6∆ñVÁFRÜvÊFÚ‚VÁG&VvV¬'L:÷7V∆ÚíV«6V¬&˜L;6‚‚6F&V6ˆ◊VÁ66RVÁG&VvVÊ6ˆ∆fW¢‚"¿¢&ÜÊD˜fW"#¢$VÁG&Vv""¿¢&Wáó&W2#¢%l:∆ñFÜ7F∂FFW“ ¢–¢–¢“¿¢&7W7Fˆ÷W"#¢∞¢'$7FófóGí#¢∞¢'FóF∆R#¢$7FófñFBFRfñFV∆ñFB&V6ñVÁFR"¿¢&FW67&óFñˆ‚#¢$7VÊFÚFW&÷ñÊRV¬6¶W&Ú¬7GV∆ó¶&fW"∆7FófñFB&Vvó7G&F‚W7FRÜó7F˜&ñ¬ÊÚ'VV&V¬W66ÊVÚ7GV¬‚"¿¢'&Vg&W6Ç#¢$7GV∆ó¶"7FófñFB"¿¢&∆ˆFñÊr#¢$6ˆ◊&ˆ&ÊF˛(
+b"¿¢'VÊfñ∆&∆R#¢$7FófñFBÊÚFó7ˆÊñ&∆R‚ñÁL:ñÁF∆ÚFRÁVWfÚ‚"¿¢&V◊Gí#¢$;¶‚ÊÚÜí7FófñFB&Vvó7G&F‚"¿¢'W&6Ü6U&V6˜&FVB#¢$6ˆ◊&&Vvó7G&F"¿¢'&VgVÊFVB#¢$6ˆ◊&&VV÷&ˆ«6F"¿¢'&WfW'6VB#¢%&WfW'FñFÚ"¿¢'ˆñÁG2#¢"∑∑ˆñÁG7“VÁF˜2&Vvó7G&F˜2"¿¢'7F◊#¢%6V∆∆Ú&Vvó7G&FÚ"¿¢'&ˆw&W72#¢%&ˆw&W6Ú&Vvó7G&FÚ"¿¢&V&ÊVB#¢%&V6ˆ◊VÁ6ˆ'FVÊñF"¿¢&ÜÊFVD˜fW"#¢$VÁG&VvFR&V6ˆ◊VÁ66ˆÊfó&÷F"¿¢&Wáó&VB#¢$6GV6FÚ"¿¢&∆˜ñ«FñW2#¢$÷ó2fñFV∆ñFFW2"¿¢&6ˆ÷◊VÊóGí#¢$6ˆ◊VÊñFB ¢“¿¢&66˜VÁDFV∆WFñˆ‚#¢∞¢'FóF∆R#¢%6ˆ∆ñ6óF"∆V∆ñ÷ñÊ6ú;6‚FR÷ó2FF˜2"¿¢&Wá∆ÊFñˆ‚#¢%6ˆ∆ñ6óF∆V∆ñ÷ñÊ6ú;6‚FR∆˜2FF˜2FRGR7VVÁF‚V¬66W6ÚVVF,:&W7G&ñÊvñFÚFRñÊ÷VFñFÚíˆG,:2&W7FW&&∆GW&ÁFR3L:÷2‚∆V∆ñ÷ñÊ6ú;6‚ÊÚW2WFˆ‹:Fñ6FW7\:ó2FRW6R∆¶Û¢V‚&W7ˆÁ6&∆RFR&óf6ñFB&Wfó6,:∆6ˆ∆ñ6óGVBí∆2ˆ&∆ñv6ñˆÊW2FR6ˆÁ6W'f6ú;6‚‚"¿¢'&WFñÊVDFF#¢$∆wVÊ˜2&Vvó7G&˜2fñÊÊ6ñW&˜2¬FRfñFV∆ñFB¬6ˆÁ6VÁFñ÷ñVÁFÚíVFóF˜,:÷VVFV‚6ˆÁ6W'f'6RFRf˜&÷6WVFˆÊñ÷ó¶F‚∆26˜ñ2FR6VwW&ñFBí∆˜2&˜fVVF˜&W2WáFW&Ê˜2ÊÚ6RV∆ñ÷ñÊ‚WFˆ‹:Fñ6÷VÁFR‚"¿¢&˜W&F˜$Ê˜Fñ6R#¢$W7FgVÊ6ú;6‚&W6VÁFVÊ6ˆ∆ñ6óGVC≤ÊÚ&˜'&FF˜2ñÊ÷VFñF÷VÁFR‚V¬&ˆ6W6÷ñVÁFÚ&WVñW&R&Wfó6ú;6‚í7V◊∆ñ÷ñVÁFÚFR∆˜2&WVó6óF˜2∆ñ6&∆W2‚"¿¢'77v˜&B#¢$6ˆÊfó&÷GR6ˆÁG&6\;7GV¬"¿¢&6ˆÊfó&“#¢$VÁFñVÊFÚVR6R6W'&,:‚FˆF2∆26W6ñˆÊW2íVRV¬66W6ÚVVF,:&W7G&ñÊvñFÚÜ7FVR&W7FW&R∆7VVÁF‚"¿¢'&WVW7B#¢%6ˆ∆ñ6óF"V∆ñ÷ñÊ6ú;6‚"¿¢'v˜&∂ñÊr#¢%&ˆ6W6ÊF˛(
+b"¿¢'VÊFñÊuFóF∆R#¢%GR6ˆ∆ñ6óGVBFRV∆ñ÷ñÊ6ú;6‚W7L:VÊFñVÁFR"¿¢'VÊFñÊtFW67&óFñˆ‚#¢%VVFW2&W7FW&"∆7VVÁFÜ7FV¬∂FFW“‚GW2÷V÷'&W<:÷2í6∆F˜26R6ˆÁ6W'f‚GW&ÁFRW7FRW,:÷ˆFÚ‚"¿¢'&W7F˜&R#¢%&W7FW&"÷í7VVÁF"¿¢'&W7F˜&TWáó&VB#¢$V¬∆¶ÚFR&W7FW&6ú;6‚ÜFW&÷ñÊFÚ‚V¬&W7ˆÁ6&∆RFR&óf6ñFBFV&R&Wfó6"∆6ˆ∆ñ6óGVC≤ÊÚ6RÜ‚V∆ñ÷ñÊFÚ∆˜2FF˜2WFˆ‹:Fñ6÷VÁFR‚"¿¢'6ñv‰˜WB#¢$6W'&"6W6ú;6‚"¿¢&W'&˜'2#¢∞¢&ñÁf∆ñB#¢$6ˆÊfó&÷∆6ˆÁG&6\;í∆66ñ∆∆FR6WF6ú;6‚‚"¿¢'&FUˆ∆ñ÷óFVB#¢$FV÷6ñF˜2ñÁFVÁF˜2‚ñÁL:ñÁF∆Ú‹:2F&FR‚"¿¢'VÊfñ∆&∆R#¢$W7F˜W&6ú;6‚ÊÚW7L:Fó7ˆÊñ&∆RÜ˜&‚ñÁL:ñÁF∆Ú‹:2F&FR‚ ¢–¢“¿¢'6ÜV∆¬#¢∞¢'6ñvÊVDñ‰2#¢%6W6ú;6‚ñÊñ6ñF6ˆ÷Ú"¿¢&◊ï&ˆfñ∆R#¢$÷íW&fñ¬"¿¢&'&ÊB#¢$÷ífñFV∆ñFB"¿¢&∆ˆv˜WB#¢$6W'&"6W6ú;6‚ ¢“¿¢&∆ˆvñ‚#¢∞¢'FóF∆R#¢$ñÊñ6ñÚFR6W6ú;6‚FRfñFV∆ó¶6ú;6‚"¿¢&6ˆFU6VÁDFW67&óFñˆ‚#¢$ñÊw&W6V¬<;6FñvÚVRVÁfñ÷˜2∑ÜˆÊW“‚"¿¢'ÜˆÊTFW67&óFñˆ‚#¢$ñÊw&W6GRÏ;¶÷W&ÚFRFVÃ:ñfˆÊÚ&vÊ"í6Ê¶V"VÁF˜2‚"¿¢'ÜˆÊT∆&V¬#¢$Ï;¶÷W&ÚFRFVÃ:ñfˆÊÚ"¿¢'ÜˆÊTÜñÁB#¢$ñÊ6«WñRGR<;6FñvÚFR:◊2¬˜"V¶V◊∆Ú≥&TR‚UR‚"¿¢'6VÊFñÊr#¢$VÁfñÊF˛(
+b"¿¢'6VÊD6ˆFR#¢$VÁfñ"<;6FñvÚ"¿¢&6ˆFT∆&V¬#¢$<;6FñvÚFRfW&ñfñ66ú;6‚"¿¢'fW&ñgññÊr#¢%fW&ñfñ6ÊF˛(
+b"¿¢'fW&ñgí#¢%fW&ñfñ6" ¢“¿¢&'W6ñÊW74F6Ü&ˆ&B#¢∞¢&÷W76vW2#¢$÷VÁ6¶W2"¿¢&Ê˜Fñfñ6FñˆÂ&VfW&VÊ6W2#¢%&VfW&VÊ6ñ2FRÊ˜Fñfñ66ñˆÊW2(i""¿¢'ˆñÁG2#¢'∑ˆñÁG7“VÁF˜2"¿¢'&ˆw&W75FÙÊWáEFñW"#¢'∑&V÷ñÊñÊw“VÁF˜2&V¬ÊófV¬∑FñW$Ê÷W“"¿¢'F˜FñW%&V6ÜVB#¢$ÊófV¬‹:Üñ÷Ú∆6Á¶FÚ"¿¢'&Wv&G4ÜVFñÊr#¢%&V6ˆ◊VÁ626Ê¶V&∆W2"¿¢'&V6VÁD7FófóGîÜVFñÊr#¢$7FófñFB&V6ñVÁFR"¿¢&&6µFıv∆∆WB#¢.(i÷ó2&ˆw&÷2FRfñFV∆ñFB"¿¢&÷V÷&W'6Üó#¢∞¢&∆VfT'WGFˆ‚#¢%6∆ó"FV¬&ˆw&÷FRfñFV∆ó¶6ú;6‚"¿¢&∆VfU&ˆ◊B#¢,+ı6∆ó"FV¬&ˆw&÷FRfñFV∆ó¶6ú;6‚FR∂'W6ñÊW77”ÚFV¶,:2FR7V◊V∆"í6Ê¶V"VÁF˜2¬í6R&WFó&,:GR6ˆÁ6VÁFñ÷ñVÁFÚ&VÊó'FR‚GW2VÁF˜26R6ˆÁ6W'f‚ígVV«fV‚6íFRVÊW2FRÁVWfÚ‚"¿¢&∆VfT6ˆÊfó&“#¢%<:“¬6∆ó""¿¢&∆VfT6Ê6V¬#¢$÷ÁFVÊW"÷í÷V÷'&W<:÷"¿¢&∆VfñÊr#¢%6∆ñVÊF˛(
+b"¿¢&∆VfTW'&˜"#¢$ÊÚ6RVFÚ6∆ó"Ü˜&‚ñÁL:ñÁF∆ÚFRÁVWfÚ‚"¿¢&∆VgDÊ˜Fñ6R#¢%6∆ó7FRFRW7FR&ˆw&÷FRfñFV∆ó¶6ú;6‚‚GW2VÁF˜26R6ˆÁ6W'f‚ígVV«fV‚6íFRVÊW2FRÁVWfÚW66ÊVÊFÚV¬<;6FñvÚ"FV¬ÊVvˆ6ñÚ‚"¿¢&ñÊ7FófTÊ˜Fñ6R#¢%GR÷V÷'&W<:÷6ˆ‚W7FRÊVvˆ6ñÚÊÚW7L:7Fóf¬˜"∆ÚVR∆2&V6ˆ◊VÁ62ÊÚW7L:‚Fó7ˆÊñ&∆W2‚ˆÁFRV‚6ˆÁF7FÚ6ˆ‚V¬ÊVvˆ6ñÚ‚ ¢“¿¢'&ˆw&÷÷R#¢∞¢'FóF∆R#¢%GR&ˆw&÷FR&V6ˆ◊VÁ62"¿¢&&Wv&B#¢'VÊ&V6ˆ◊VÁ6"¿¢'7F◊2#¢∞¢&Wáó&VB#¢%GRF&¶WFÜ6GV6FÚ‚∆,;7Üñ÷6ˆ◊&V◊ñW¶VÊÁVWf‚"¿¢&6˜VÁB#¢'∑7F◊7“FR∑Fá&W6Üˆ∆G“6V∆∆˜2"¿¢'&Wv&B#¢$6ˆ◊∆WF∆F&¶WF&vÊ#¢∑&Wv&G“"¿¢&Wáó&W2#¢%6V∆∆˜2l:∆ñF˜2Ü7F∂FFW“"¿¢&6ˆ◊∆WFVB#¢%F&¶WF26ˆ◊∆WFF3¢∂6˜VÁG“ ¢“¿¢&÷ñ∆W7FˆÊW2#¢∞¢&7W'&VÁB#¢∞¢'W&6Ü6W2#¢'∑f«VW“6ˆ◊&2l:∆ñF2Ü7FÜ˜&"¿¢'7VÊB#¢'∑f«VW“∂7W'&VÊ7ó“v7FF˜2Ü7FÜ˜&"¿¢'fó6óG2#¢'∑f«VW“fó6óF2Ü7FÜ˜& ¢“¿¢'7FW#¢∞¢'W&6Ü6W2#¢$6ˆ‚∑f«VW“6ˆ◊&3¢∑&Wv&G“"¿¢'7VÊB#¢$6ˆ‚∑f«VW“∂7W'&VÊ7ó”¢∑&Wv&G“"¿¢'fó6óG2#¢$6ˆ‚∑f«VW“fó6óF3¢∑&Wv&G“ ¢“¿¢&6ÜñWfVB#¢$vÊF"¿¢&∆ˆ6∂VB#¢$;¶‚ÊÚ ¢“¿¢'7G&V≤#¢∞¢'&ˆw&W72#¢∞¢&Fí#¢'∑7G&V∑“FR∑&WVó&VG“L:÷26VwVñF˜2"¿¢'vVV≤#¢'∑7G&V∑“FR∑&WVó&VG“6V÷Ê26VwVñF2 ¢“¿¢'&Wv&B#¢$÷ÁL:ñ‚∆&6Ü&vÊ#¢∑&Wv&G“"¿¢&w&6R#¢∞¢&Fí#¢%VVFW26«F'FRÜ7F∂6˜VÁG“L:÷á2í6ñ‚W&FW"∆&6Ü‚"¿¢'vVV≤#¢%VVFW26«F'FRÜ7F∂6˜VÁG“6V÷Êá2í6ñ‚W&FW"∆&6Ü‚ ¢–¢“¿¢&÷ó76ñˆÁ2#¢∞¢&ˆ&¶V7FófR#¢∞¢'W&6Ü6W2#¢'∂7W'&VÁG“FR∑F&vWG“6ˆ◊&2"¿¢'7VÊB#¢'∂7W'&VÁG“FR∑F&vWG“∂7W'&VÊ7ó“v7FF˜2"¿¢'fó6óG2#¢'∂7W'&VÁG“FR∑F&vWG“fó6óF2 ¢“¿¢'&Wv&B#¢%&V6ˆ◊VÁ6¢∑&Wv&G“"¿¢'7FGW2#¢∞¢&Ê˜E˜7F'FVB#¢%6ñ‚V◊W¶""¿¢&7FófR#¢$V‚7W'6Ú"¿¢&6ˆ◊∆WFVB#¢$6ˆ◊∆WFF"¿¢&Wáó&VB#¢%6R6,;2V¬FñV◊Ú ¢“¿¢&VÊG2#¢'FW&÷ñÊV¬∂FFW“ ¢“¿¢&ˆfgV≤#¢∞¢&ñÁG&Ú#¢$vÊVÁF˜2WáG&V‚W7F˜2Ü˜&&ñ˜3¢"¿¢&◊V«Fó∆ñW"#¢'∑f«VW‹9rVÁF˜2"¿¢&&ˆÁW2#¢"∑∑ˆñÁG7“VÁF˜2FR&ˆÊñfñ66ú;6‚"¿¢'VÁFñ¬#¢$∆ˆfW'FGW&Ü7FV¬∂FFW“ ¢“¿¢&Fó2#¢∞¢'7V‚#¢&Fˆ“"¿¢&÷ˆ‚#¢&«V‚"¿¢'GVR#¢&÷""¿¢'vVB#¢&÷ú:í"¿¢'FáR#¢&ßVR"¿¢&g&í#¢'fñR"¿¢'6B#¢'<:" ¢“¿¢&V&ÊVB#¢∞¢'FóF∆R#¢%&V6ˆ◊VÁ62VRFRW7W&‚"¿¢&ÜñÁB#¢$◊VW7G&W7FÁF∆∆¬6¶W&Ú&&V6ñ&ó&∆2‚"¿¢&Wáó&W2#¢'W6"ÁFW2FV¬∂FFW“ ¢–¢–¢“¿¢'&Wv&D6&B#¢∞¢'ˆñÁG2#¢'∑ˆñÁG7“G2"¿¢'6Ü˜t6ˆFR#¢$◊VW7G&W7FR<;6FñvÚ¬W'6ˆÊ¬"¿¢'&VFVV÷ñÊr#¢$6Ê¶VÊF˛(
+b"¿¢'&VFVV“#¢$6Ê¶V""¿¢&Ê˜DVÊ˜VvÖˆñÁG2#¢%VÁF˜2ñÁ7Vfñ6ñVÁFW2 ¢“¿¢&6ÜV6∂ñ‚#¢∞¢&6ÜV6∂VDñÂFóF∆R#¢,*&Vvó7G&Ú6ˆ◊∆WFFÚ"¿¢'ˆñÁG2#¢'∑ˆñÁG7“G2"¿¢'fñWu&Wv&G2#¢%fW"÷ó2&V6ˆ◊VÁ62(i""¿¢'vV∆6ˆ÷R#¢$&ñVÁfVÊñFÚ∂'&Ê6ÑÊ÷W“"¿¢'7V'FóF∆R#¢'∂'W6ñÊW74Ê÷W“+r&V|:◊7G&FR&vÊ"VÁF˜2FRfñFV∆ó¶6ú;6‚"¿¢&6ÜV6∂ñÊtñ‚#¢%&Vvó7G&ÊF˛(
+b"¿¢&6ÜV6¥ñ‚#¢%&Vvó7G&&÷R"¿¢'6ñv‰ñÂFÙ6ÜV6¥ñ‚#¢$ñÊñ6ñ6W6ú;6‚&&Vvó7G&'FR"¿¢&vVÊW&ñ4W'&˜"#¢$∆vÚ6∆ú;2÷¬‚ñÁL:ñÁF∆ÚFRÁVWfÚ‚"¿¢&¶ˆñÂ&WVó&VB#¢,9¶ÊWFR¬&ˆw&÷FRfñFV∆ó¶6ú;6‚FRW7FRÊVvˆ6ñÚÁFW2FR&Vvó7G&'FR‚"¿¢&¶ˆñÊñÊr#¢%VÊú:ñÊFˆ÷^(
+b"¿¢&¶ˆñ‰ÊD6ÜV6¥ñ‚#¢%VÊó&÷Rí&Vvó7G&&÷R"¿¢'ÜˆÊU&WVó&VB#¢%fW&ñfñ6GRÏ;¶÷W&ÚFRFVÃ:ñfˆÊÚ&VÊó'FR˜G&ÚÊVvˆ6ñÚ‚"¿¢'fW&ñgïÜˆÊT∆ñÊ≤#¢%fW&ñfñ6"÷íFVÃ:ñfˆÊÚ ¢“¿¢&¶ˆñ‚#¢∞¢&6ˆÁ6VÁD∆&V¬#¢$6WFÚVÊó&÷R¬&ˆw&÷FRfñFV∆ó¶6ú;6‚FRW7FRÊVvˆ6ñÚíVR&Vvó7G&R÷ó2fó6óF2¬6ˆ◊&2íVÁF˜2‚VVFÚ&WFó&"W7FR6ˆÁ6VÁFñ÷ñVÁFÚV‚7V«VñW"÷ˆ÷VÁFÚ‚"¿¢&'WGFˆ‚#¢%VÊó&÷R¬&ˆw&÷"¿¢&¶ˆñÊñÊr#¢%VÊú:ñÊFˆ÷^(
+b"¿¢&W'&˜"#¢$ÊÚ6RVFÚ6ˆ◊∆WF"∆VÊú;6‚‚ñÊñ6ñ6W6ú;6‚FRÁVWfÚÚgVV«fRW66ÊV"W7FR"‚ ¢“¿¢&÷W76vW2#¢∞¢'FóF∆R#¢$÷VÁ6¶W2"¿¢&V◊GïFóF∆R#¢$;¶‚ÊÚÜí÷VÁ6¶W2"¿¢&V◊GîFW67&óFñˆ‚#¢$7VÊFÚV¬W'6ˆÊ¬FRVÁl:÷RV‚÷VÁ6¶R¬&V6W,:\:“‚"¿¢'&W«ï∆6VÜˆ∆FW"#¢$W67&ñ&RVÊ&W7VW7F(
+b"¿¢'6VÊFñÊr#¢$VÁfñÊF˛(
+b"¿¢'6VÊB#¢$VÁfñ""¿¢&∆ˆDW'&˜%FóF∆R#¢$ÊÚ6RVFñW&ˆ‚6&v"∆˜2÷VÁ6¶W2"¿¢&∆ˆEVÊfñ∆&∆R#¢$∆˜2÷VÁ6¶W2ÊÚW7L:‚Fó7ˆÊñ&∆W2FV◊˜&∆÷VÁFR‚gVV«fR6&v"∆6ˆÁfW'66ú;6‚‚"¿¢&∆ˆE&FT∆ñ÷óFVB#¢$FV÷6ñF26ˆ∆ñ6óGVFW2‚W7W&Ü7FV‚÷ñÁWFÚÁFW2FRfˆ«fW"ñÁFVÁF&∆Ú‚"¿¢'&WG'í#¢%&VñÁFVÁF""¿¢'&WG'ïVÊFñÊr#¢%&VñÁFVÁFÊF˛(
+b ¢“¿¢&6ˆ÷◊VÊóGí#¢∞¢&WñV'&˜r#¢$6ˆ◊VÊñFBV6ÜÚw&ñB"¿¢'FóF∆R#¢$6VÁG&ÚFR∆6ˆ◊VÊñFB"¿¢&FW67&óFñˆ‚#¢%7R÷V÷'&W<:÷FR∆6ˆ◊VÊñFB¬7R6∆FÚFRVÁF˜2FR∆6ˆ◊VÊñFBí7R7FófñFB&V6ñVÁFR‚"¿¢'ˆñÁG2#¢∞¢'FóF∆R#¢%VÁF˜2FR∆6ˆ◊VÊñFB"¿¢&ñÊfÚ#¢$∆˜2VÁF˜2FR∆6ˆ◊VÊñFB6R∆∆Wf‚V‚7R&˜ñÚ&Vvó7G&Ú¬6W&FÚFR∆˜2VÁF˜2FRfñFV∆ñFBFR6FÊVvˆ6ñÚ‚"¿¢&&∆Ê6TÜñÁB#¢%7R6∆FÚ7GV¬¬F¬6ˆ÷ÚW7L:&Vvó7G&FÚ‚"¿¢&ÊÙ66˜VÁB#¢%FˆFl:÷ÊÚ6RÜ&Vvó7G&FÚVÊ7VVÁFFRVÁF˜2FR∆6ˆ◊VÊñFB&W7FVB‚"¿¢'VÊfñ∆&∆R#¢$ÊÚ6RVFÚ6&v"7R6∆FÚV‚W7FR÷ˆ÷VÁFÚ‚"¿¢&f˜&&ñFFV‚#¢%7R6∆FÚÊÚW7L:Fó7ˆÊñ&∆R6ˆ‚7R66W6Ú7GV¬‚"¿¢&66˜VÁE7FGW2#¢$7VVÁFFRVÁF˜3¢∑7FGW7“"¿¢&66˜VÁE7W7VÊFVDÊ˜FR#¢$W7F7VVÁFFRVÁF˜2W7L:7W7VÊFñF‚V¬6∆FÚ÷˜7G&FÚW2V¬6∆FÚ&Vvó7G&FÚ‚ ¢“¿¢&66˜VÁE7FGW2#¢∞¢&7FófR#¢$7Fóf"¿¢'7W7VÊFVB#¢%7W7VÊFñF"¿¢&6∆˜6VB#¢$6W'&F ¢“¿¢'6V∆e6W'fñ6R#¢∞¢&Fó7FñÊ7Fñˆ‚#¢$∆÷V÷'&W<:÷í∆˜2VÁF˜2FR∆6ˆ◊VÊñFB6ˆ‚ñÊFWVÊFñVÁFW2FRGR7VVÁFíFR∆2÷V÷'&W<:÷2íVÁF˜2FRfñFV∆ñFBFR6FÊVvˆ6ñÚ‚"¿¢'7W7VÊFVB#¢$W7F÷V÷'&W<:÷W7L:7W7VÊFñF‚ÊÚVVFW2&V7Fóf&∆Êí&ÊFˆÊ&∆˜"GR7VVÁF‚"¿¢&∆VfR#¢%6∆ó"FR∆6ˆ◊VÊñFB"¿¢&6ˆÊfó&’FóF∆R#¢,+ı6∆ó"FR∆6ˆ◊VÊñFCÚ"¿¢&6ˆÊfó&‘&ˆGí#¢%GR7VVÁFFRVÁF˜2FR∆6ˆ◊VÊñFB6R6W'&,:‚6R6ˆÁ6W'f,:‚V¬6∆FÚíV¬Üó7F˜&ñ¬6ˆÁF&∆R‚GR7VVÁFFR6∆ñVÁFRí∆2÷V÷'&W<:÷2¬VÁF˜2í&V6ˆ◊VÁ62FR∆˜2ÊVvˆ6ñ˜2ÊÚ6÷&ñ,:‚‚"¿¢&6ˆÊfó&‘∆&V¬#¢$6ˆÊfó&÷ÚVRVñW&Ú6∆ó"FR∆6ˆ◊VÊñFB‚"¿¢&6Ê6V¬#¢$6Ê6V∆""¿¢&6ˆÊfó&‘∆VfR#¢$6ˆÊfó&÷"6∆ñF"¿¢&∆VfñÊr#¢%6∆ñVÊF˛(
+b"¿¢&˜W&FñˆÂVÊfñ∆&∆R#¢$∆÷V÷'&W<:÷FR∆6ˆ◊VÊñFBÊÚW7L:Fó7ˆÊñ&∆RFV◊˜&∆÷VÁFR‚7GV∆ó¶GRW7FFÚRñÁL:ñÁF∆Ú‹:2F&FR‚"¿¢'FW&◊5VÊfñ∆&∆R#¢%VÊó'6Rífˆ«fW"VÊó'6RÊÚW7L:Fó7ˆÊñ&∆RÜ7FVR6RV&∆óVV‚∆26ˆÊFñ6ñˆÊW2&ˆ&F2‚"¿¢'FW&◊5&WVó&VB#¢%VÊó'6R&WVñW&R6ˆÊFñ6ñˆÊW2&ˆ&F2¬6WF6ú;6‚WáÃ:÷6óFíVÊ7VVÁFV∆Vvñ&∆R‚fW"W7F:vñÊÊÚ7&VVÊ÷V÷'&W<:÷‚"¿¢&¶ˆñ‚#¢%VÊó'6R∆6ˆ◊VÊñFB"¿¢'&V¶ˆñ‚#¢%fˆ«fW"VÊó'6R"¿¢'ÜˆÊU&WVó&VB#¢%6R&WVñW&RV‚FVÃ:ñfˆÊÚfW&ñfñ6FÚ&VÊó'6R‚∆fW&ñfñ66ú;6‚ÊÚFRñÁ67&ñ&RWFˆ‹:Fñ6÷VÁFR‚"¿¢'fW&ñgïÜˆÊR#¢%fW&ñfñ6"V¬FVÃ:ñfˆÊÚV‚GR7VVÁF"¿¢'6WGFñÊw2#¢$6ˆÊfñwW&6ú;6‚FR∆7VVÁF"¿¢'ÜˆÊUVÊfñ∆&∆R#¢$ÊÚ6RVFÚ6&v"V¬W7FFÚFRfW&ñfñ66ú;6‚FV¬FVÃ:ñfˆÊÚ‚ñÁL:ñÁF∆ÚFRÁVWfÚ‚"¿¢'ÜˆÊUfW&ñfñVB#¢%GRFVÃ:ñfˆÊÚW7L:fW&ñfñ6FÚ‚;¶‚6R&WVñW&V‚6ˆÊFñ6ñˆÊW2&ˆ&F2íVÊ66ú;6‚WáÃ:÷6óF‚"¿¢&∆VgB#¢$Ü26∆ñFÚFR∆6ˆ◊VÊñFB‚6R6ˆÁ6W'fGRÜó7F˜&ñ¬6ˆÁF&∆R‚"¿¢&fVVE'V∆R#¢%fW"V¬fVVBF÷&ú:ñ‚&WVñW&RV‚FVÃ:ñfˆÊÚfW&ñfñ6FÚí7V◊∆ó"∆2&Vv∆2FR66W6Ú‚"¿¢'&WG'í#¢$7GV∆ó¶"W7FFÚ"¿¢&W'&˜'2#¢∞¢&6ˆÊfó&÷Fñˆ‚#¢$6ˆÊfó&÷GRV∆V66ú;6‚ÁFW2FR6∆ó"‚"¿¢'7W7VÊFVB#¢$W7F÷V÷'&W<:÷W7L:7W7VÊFñFíÊÚ6RVVFR÷ˆFñfñ6"\:“‚"¿¢&÷ó76ñÊr#¢$ÊÚ6RVÊ6ˆÁG,;2VÊ÷V÷'&W<:÷‚7GV∆ó¶V¬W7FFÚ‚"¿¢'VÊfñ∆&∆R#¢$ÊÚ6RVFÚ6ˆÊfó&÷"∆6∆ñF‚ñÁL:ñÁF∆ÚFRÁVWfÚÚ7GV∆ó¶V¬W7FFÚ‚ ¢“¿¢&ñÊ7FófR#¢$∆7W7VÁ6ú;6‚6RÜ∆WfÁFFÚ‚GR÷V÷'&W<:÷W&÷ÊV6RñÊ7FófÜ7FVR6WFW2WáÃ:÷6óF÷VÁFR∆26ˆÊFñ6ñˆÊW27GV∆W2&&W7FW&&∆‚"¿¢'FW&◊5FóF∆R#¢$6ˆÊFñ6ñˆÊW2FR÷V÷'&W<:÷FR∆6ˆ◊VÊñFB"¿¢'FW&◊5fW'6ñˆ‚#¢%fW'6ú;6‚∑fW'6ñˆÁ“+rfñvVÁFW2FW6FR∂FFW“"¿¢&66WEFW&◊2#¢$ÜR∆\:÷FÚí6WFÚWá&W6÷VÁFRW7F26ˆÊFñ6ñˆÊW2FR÷V÷'&W<:÷FR∆6ˆ◊VÊñFB‚"¿¢&¶ˆñÊñÊr#¢%VÊú:ñÊF˜6^(
+b"¿¢&¶ˆñÊVB#¢$÷V÷'&W<:÷7GV∆ó¶F‚&V÷ñ˜2VÊFñVÁFW2∆ñ&W&F˜3¢∂6˜VÁG“‚"¿¢&¶ˆñ‰W'&˜'2#¢∞¢&66WFÊ6R#¢$∆Ví6WFRWá&W6÷VÁFR∆26ˆÊFñ6ñˆÊW2÷˜7G&F2‚"¿¢'7F∆R#¢$∆26ˆÊFñ6ñˆÊW2Ú∆÷V÷'&W<:÷Ü‚6÷&ñFÚ‚7GV∆ñ6R¬&Wfó6RígVV«f6WF"‚"¿¢'ÜˆÊR#¢%fW&ñfóVR7RFVÃ:ñfˆÊÚÁFW2FRVÊó'6R‚"¿¢'7W7VÊFVB#¢$W7F7VVÁFÚ÷V÷'&W<:÷ÊÚ6RVVFR7Fóf"\:“‚"¿¢'VÊfñ∆&∆R#¢$ÊÚ6RVFÚ6ˆÊfó&÷"∆÷V÷'&W<:÷‚7GV∆ñ6R7RW7FFÚÁFW2FR&VñÁFVÁF"‚ ¢“¿¢'&W7F˜&R#¢%&W7FW&"∆÷V÷'&W<:÷FR∆6ˆ◊VÊñFB"¿¢'&W7F˜&ñÊr#¢%&W7FW&ÊF˛(
+b"¿¢'&W7F˜&VB#¢$÷V÷'&W<:÷&W7FW&F‚&V6ˆ◊VÁ62VÊFñVÁFW2V∆Vvñ&∆W2∆ñ&W&F3¢∂6˜VÁG“‚ ¢“¿¢&÷V÷&W'6Üó#¢∞¢'FóF∆R#¢$÷V÷'&W<:÷"¿¢'7FGW2#¢∞¢&7FófR#¢$÷ñV÷'&Ú7FófÚ"¿¢&∆VgB#¢$FV¨;2∆6ˆ◊VÊñFB"¿¢'7W7VÊFVB#¢$÷V÷'&W<:÷7W7VÊFñF"¿¢&'6VÁB#¢$ÊÚW2÷ñV÷'&Ú"¿¢&ñÊ7FófR#¢$ñÊ7Fóf(	B6R&WVñW&R6WF6ú;6‚ ¢“¿¢&7FófTˆ‚#¢$÷ñV÷'&ÚFW6FR∂FFW“"¿¢&∆VgDˆ‚#¢%6RgVRV¬∂FFW“"¿¢'7W7VÊFVDˆ‚#¢%7W7VÊFñFV¬∂FFW“"¿¢&'6VÁDÜñÁB#¢$ÊÚFRÜ2VÊñFÚ∆6ˆ◊VÊñFB‚"¿¢'ˆ∆ñ7ïfW'6ñˆ‚#¢%fW'6ú;6‚FR∆ˆÃ:◊Fñ6∑fW'6ñˆÁ“"¿¢'VÊfñ∆&∆R#¢$ÊÚ6RVFÚ6&v"V¬W7FFÚFR7R÷V÷'&W<:÷V‚W7FR÷ˆ÷VÁFÚ‚"¿¢&f˜&&ñFFV‚#¢$V¬W7FFÚFR7R÷V÷'&W<:÷ÊÚW7L:Fó7ˆÊñ&∆R6ˆ‚7R66W6Ú7GV¬‚ ¢“¿¢&7FófóGí#¢∞¢'FóF∆R#¢$7FófñFB&V6ñVÁFR"¿¢&FW67&óFñˆ‚#¢%7W2;¶«Fñ÷2VÁG&F2FV¬&Vvó7G&ÚFRVÁF˜2FR∆6ˆ◊VÊñFB¬∆2‹:2&V6ñVÁFW2&ñ÷W&Ú‚"¿¢&V◊Gí#¢%FˆFl:÷ÊÚÜí7FófñFBFRVÁF˜2FR∆6ˆ◊VÊñFB‚"¿¢'VÊfñ∆&∆R#¢$ÊÚ6RVFÚ6&v"7R7FófñFBV‚W7FR÷ˆ÷VÁFÚ‚"¿¢&f˜&&ñFFV‚#¢%7R7FófñFBÊÚW7L:Fó7ˆÊñ&∆R6ˆ‚7R66W6Ú7GV¬‚"¿¢&B#¢$V‚∂Ê÷W“"¿¢'&WfW'6ƒÊ˜FR#¢%&WfñW'FRVÊVÁG&FÁFW&ñ˜""¿¢&ÊWvW"#¢.(i‹:2&V6ñVÁFR"¿¢&ˆ∆FW"#¢$‹:2ÁFñwV(i""¿¢'vT∆&V¬#¢%:vñÊ2FR7FófñFB"¿¢'GóR#¢∞¢&V&‚#¢$vÊFÚ"¿¢'&VFVV“#¢$6Ê¶VFÚ"¿¢'&WfW'6R#¢%&WfW'FñFÚ"¿¢&Wáó&R#¢%fVÊ6ñFÚ"¿¢&F÷ñÂˆFßW7F÷VÁB#¢$ßW7FR ¢“¿¢'6˜W&6R#¢∞¢'7W'fWïˆ6ˆ◊∆WFñˆ‚#¢$VÊ7VW7F6ˆ◊∆WFF"¿¢'&VFV◊Fñˆ‚#¢$6Ê¶R"¿¢'&WfW'6¬#¢%&WfW'6ú;6‚"¿¢&Wáó&Fñˆ‚#¢%fVÊ6ñ÷ñVÁFÚ"¿¢&F÷ñÂˆFßW7F÷VÁB#¢$ßW7FRF÷ñÊó7G&FófÚ ¢“¿¢'ˆñÁG4∆&V¬#¢'∑ˆñÁG7“VÁF˜2"¿¢'6Ü˜vñÊr#¢'∂6˜VÁB¬«W&¬¬ˆÊR≤2VÁG&FV‚W7F:vñÊ“÷Áí≤2FRVÁG&F2V‚W7F:vñÊ“˜FÜW"≤2VÁG&F2V‚W7F:vñÊ◊“ ¢“¿¢&&˜WB#¢∞¢&÷V÷&W'6ÜóFóF∆R#¢$6W&6FR∆÷V÷'&W<:÷FR∆6ˆ◊VÊñFB"¿¢&÷V÷&W'6Üó&ˆGí#¢$∆÷V÷'&W<:÷FR∆6ˆ◊VÊñFBW2ñÊFWVÊFñVÁFRFR7W2F&¶WF2FRfñFV∆ñFBV‚6FÊVvˆ6ñÚ‚7RW7FFÚ\:“6R◊VW7G&WÜ7F÷VÁFR6ˆ÷ÚW7L:&Vvó7G&FÚ‚"¿¢'ˆñÁG5FóF∆R#¢$6W&6FR∆˜2VÁF˜2FR∆6ˆ◊VÊñFB"¿¢'ˆñÁG4&ˆGí#¢$∆˜2VÁF˜2FR∆6ˆ◊VÊñFB6R∆∆Wf‚V‚7R&˜ñÚ&Vvó7G&Ú‚W7F:vñÊ6ˆ∆Ú◊VW7G&7R6∆FÚRÜó7F˜&ñ√≤ÊÚVVFR7&V"¬v7F"Êí6÷&ñ"VÁF˜2‚ ¢“¿¢'&WG'í#¢%&VñÁFVÁF""¿¢'6V7FñˆÁ2#¢∞¢&∆&V¬#¢%6V66ñˆÊW2FR∆6ˆ◊VÊñFB"¿¢'ˆñÁG2#¢%VÁF˜2í÷V÷'&W<:÷"¿¢&fVVB#¢$Ê˜fVFFW2 ¢“¿¢&fVVB#¢∞¢&WñV'&˜r#¢$6ˆ◊VÊñFBV6ÜÚw&ñB"¿¢'FóF∆R#¢$Ê˜fVFFW2FR∆6ˆ◊VÊñFB"¿¢&FW67&óFñˆ‚#¢$Ê˜fVFFW26ˆ◊'FñF26ˆ‚∆˜26∆ñVÁFW2FRV6ÜÚw&ñB‚"¿¢&V◊Gí#¢∞¢'FóF∆R#¢%FˆFl:÷ÊÚÜíÊFVR÷˜7G&""¿¢&&ˆGí#¢$ÊÚ6RÜ‚V&∆ñ6FÚÊ˜fVFFW2FR∆6ˆ◊VÊñFB&Fí‚7VÊFÚ∆2Üñ¬&V6W,:‚\:“‚ ¢“¿¢&W'&˜"#¢$ÊÚ6RVFÚ6&v"V¬6ˆÁFVÊñFÚV‚W7FR÷ˆ÷VÁFÚ‚"¿¢&f˜&&ñFFV‚#¢$∆2Ê˜fVFFW2ÊÚW7L:‚Fó7ˆÊñ&∆W26ˆ‚GR66W6Ú7GV¬‚"¿¢'fW&ñfñ6FñˆÂ&WVó&VB#¢$∆ˆÃ:◊Fñ67GV¬FR∆6ˆ◊VÊñFB&WVñW&RV‚FVÃ:ñfˆÊÚfW&ñfñ6FÚ&fW"V¬fVVB‚VVFW2fW&ñfñ6&∆ÚV‚GR7VVÁFÚfˆ«fW"VÁF˜2í÷V÷'&W<:÷‚"¿¢'n4ÁKhëÈÏ∂ªßq´^tÄÄÄÄÄÄâ¡°Ωπï=¡—•ΩπÖ±1Öâï∞àËÄâ;Èµï…ºÅëîÅ—ï≥•ôΩπºÄ°Ω¡ç•ΩπÖ∞§à∞(ÄÄÄÄÄÄâ¡°Ωπï=¡—•ΩπÖ±!•π–àËÄâA’ïëïÃÅŸï…•ô•çÖ…±ºÅëïÕ¡◊•Ã∏Å1ÑÅŸï…•ô•çÖçßÕ∏ÅïÃÅπïçïÕÖ…•ÑÅ¡Ö…ÑÅ’π•…—îÅÑÅ∑ÖÃÅëîÅ’∏ÅπïùΩç•º∏à∞(ÄÄÄÄÄÄâ¡ÖÕÕ›Ω…ëIïçΩŸï…Â1•π¨àËÄã
+˝=±Ÿ•ëÖÕ—îÅ—‘ÅçΩπ—…ÖÕó≈Ñ¸à(ÄÄÄÅÙ∞(ÄÄÄÄâ¡°ΩπïYï…•ô‰àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâYï…•ô•çÑÅ—‘Å—ï≥•ôΩπºà∞(ÄÄÄÄÄÄâëïÕç…•¡—•Ω∏àËÄâYï…•ô•çÖ»Å—‘ÅªÈµï…ºÅ—îÅ¡ï…µ•—îÅ’π•…—îÅÑÅ∑ÖÃÅëîÅ’∏ÅπïùΩç•ºÅ‰Å¡Ö…—•ç•¡Ö»Åï∏Å±ÑÅΩµ’π•ëÖê∏ÅQîÅïπŸ•Ö…ïµΩÃÅ’∏ÅèÕë•ùºÅ¡Ω»ÅM5L∏à∞(ÄÄÄÄÄÄâŸï…•ô•ïëQ•—±îàËÄâQ‘Å—ï≥•ôΩπºÅïÕ”ÑÅŸï…•ô•çÖëºà∞(ÄÄÄÄÄÄâŸï…•ô•ïëïÕç…•¡—•Ω∏àËÄâÌ¡°ΩπïÙÅïÕ”ÑÅŸï…•ô•çÖëºÅï∏Å—‘Åç’ïπ—Ñ∏à∞(ÄÄÄÄÄÄâçΩπ—•π’îàËÄâΩπ—•π’Ö»à∞(ÄÄÄÄÄÄâ¡°Ωπï1Öâï∞àËÄâ;Èµï…ºÅëîÅ—ï≥•ôΩπºà∞(ÄÄÄÄÄÄâ¡°Ωπï!•π–àËÄâ%πç±’ÂîÅï∞ÅèÕë•ùºÅëîÅ¡áµÃ∞Å¡Ω»Åï©ïµ¡±ºÄ¨‰ÿ‘ÅºÄ¨ƒ∏à∞(ÄÄÄÄÄÄâÕïπëΩëîàËÄâπŸ•Ö»ÅèÕë•ùºà∞(ÄÄÄÄÄÄâÕïπë•πúàËÄâπŸ•Öπëøäòà∞(ÄÄÄÄÄÄâçΩëïQ•—±îàËÄâ%πù…ïÕÑÅï∞ÅèÕë•ùºà∞(ÄÄÄÄÄÄâçΩëïïÕç…•¡—•Ω∏àËÄâπŸ•ÖµΩÃÅ’∏ÅèÕë•ùºÅÖ∞ÅÌ¡°ΩπïÙ∏ÅÖë’çÑÅï∏Äƒ¿Åµ•π’—ΩÃ∏à∞(ÄÄÄÄÄÄâçΩëï1Öâï∞àËÄâÕë•ùºÅëîÅŸï…•ô•çÖçßÕ∏à∞(ÄÄÄÄÄÄâŸï…•ô‰àËÄâYï…•ô•çÖ»Å—ï≥•ôΩπºà∞(ÄÄÄÄÄÄâŸï…•ôÂ•πúàËÄâYï…•ô•çÖπëøäòà∞(ÄÄÄÄÄÄâ’ÕïπΩ—°ï…9’µâï»àËÄâUÕÖ»ÅΩ—…ºÅªÈµï…ºà∞(ÄÄÄÄÄÄâΩπ•±îàËÄâ;Èµï…ºÅ…ïù•Õ—…Öëº∞ÅáÈ∏ÅÕ•∏ÅŸï…•ô•çÖ»ËÅÌ¡°ΩπïÙà∞(ÄÄÄÄÄÄâï……Ω…ÃàËÅÏ(ÄÄÄÄÄÄÄÄâ•πŸÖ±•ë}¡°ΩπîàËÄâ%πù…ïÕÑÅï∞ÅªÈµï…ºÅçΩ∏ÅÕ‘ÅèÕë•ùºÅëîÅ¡áµÃ∞Å¡Ω»Åï©ïµ¡±ºÄ¨‰ÿ‘ÿÿ‰¿–‘‰ƒ∏à∞(ÄÄÄÄÄÄÄÄâ•πŸÖ±•ë}çΩëîàËÄâÕîÅèÕë•ùºÅπºÅïÃÅçΩ……ïç—ºÅºÅ°ÑÅçÖë’çÖëº∏à∞(ÄÄÄÄÄÄÄÄâ±Ωç≠ïêàËÄâïµÖÕ•ÖëΩÃÅ•π—ïπ—ΩÃÅ•πçΩ……ïç—ΩÃ∏ÅMΩ±•ç•—ÑÅ’∏ÅèÕë•ùºÅπ’ïŸº∏à∞(ÄÄÄÄÄÄÄÄâçΩΩ±ëΩ›∏àËÄâÕ¡ï…ÑÅ’∏Åµ•π’—ºÅÖπ—ïÃÅëîÅÕΩ±•ç•—Ö»ÅΩ—…ºÅèÕë•ùº∏à∞(ÄÄÄÄÄÄÄÄâ—Ö≠ï∏àËÄâÕ—îÅªÈµï…ºÅÂÑÅïÕ”ÑÅŸï…•ô•çÖëºÅï∏ÅΩ—…ÑÅç’ïπ—Ñ∏à∞(ÄÄÄÄÄÄÄÄâ±•µ•—ïêàËÄâïµÖÕ•ÖëΩÃÅ•π—ïπ—ΩÃÅ°Ω‰∏Å%π”•π—Ö±ºÅëîÅπ’ïŸºÅµá≈ÖπÑ∏à∞(ÄÄÄÄÄÄÄÄâÖ±…ïÖëÂ}Ÿï…•ô•ïêàËÄâÕ—îÅªÈµï…ºÅÂÑÅïÕ”ÑÅŸï…•ô•çÖëº∏à∞(ÄÄÄÄÄÄÄÄâç°Öπùï}’πÕ’¡¡Ω…—ïêàËÄâÖµâ•Ö»Å’∏ÅªÈµï…ºÅŸï…•ô•çÖëºÅáÈ∏ÅπºÅïÕ”ÑÅë•Õ¡Ωπ•â±î∏à∞(ÄÄÄÄÄÄÄÄâ’πÖŸÖ•±Öâ±îàËÄâ9ºÅë•Õ¡Ωπ•â±îÅ¡Ω»ÅÖ°Ω…Ñ∏Å%π”•π—Ö±ºÅ∑ÖÃÅ—Ö…ëî∏à(ÄÄÄÄÄÅÙ(ÄÄÄÅÙ∞(ÄÄÄÄâÕï——•πùÃàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâΩπô•ù’…ÖçßÕ∏ÅëîÅ±ÑÅç’ïπ—Ñà∞(ÄÄÄÄÄÄâëïÕç…•¡—•Ω∏àËÄâëµ•π•Õ—…ÑÅ—‘Å¡ï…ô•∞ÅëîÅç±•ïπ—îÅ‰Åï∞ÅïÕ—ÖëºÅëîÅŸï…•ô•çÖçßÕ∏∏à∞(ÄÄÄÄÄÄâ¡…Ωô•±ïQ•—±îàËÄâAï…ô•∞Å‰ÅÕïù’…•ëÖêà∞(ÄÄÄÄÄÄâ¡…Ωô•±ïïÕç…•¡—•Ω∏àËÄâQ‘ÅçΩ……ïºÅÕîÅ’ÕÑÅ¡Ö…ÑÅ•π•ç•Ö»ÅÕïÕßÕ∏∏ÅYï…•ô•çÖ»Åï∞Å—ï≥•ôΩπºÅïÃÅ’∏Å¡ÖÕºÅΩ¡ç•ΩπÖ∞ÅëîÅçΩπô•ÖπÈÑ∏à∞(ÄÄÄÄÄÄâÕïç’…•—ÂQ•—±îàËÄâΩπ—…ÖÕó≈ÑÅ‰ÅÕïÕ•ΩπïÃà∞(ÄÄÄÄÄÄâÕïç’…•—ÂïÕç…•¡—•Ω∏àËÄâΩπô•…µÑÅ—‘ÅçΩπ—…ÖÕó≈ÑÅÖç—’Ö∞Å¡Ö…ÑÅçÖµâ•Ö…±Ñ∏à∞(ÄÄÄÄÄÄâ¡ÖÕÕ›Ω…ë9Ω—ŸÖ•±Öâ±îàËÄâΩπô•ù’…ÑÅ’∏ÅçΩ……ïºÅŸï…•ô•çÖëºÅ‰Å’πÑÅçΩπ—…ÖÕó≈ÑÅ¡Ö…ÑÅ¡Ωëï»ÅçÖµâ•Ö…±Ñ∏à∞(ÄÄÄÄÄÄâç’……ïπ—AÖÕÕ›Ω…ë1Öâï∞àËÄâΩπ—…ÖÕó≈ÑÅÖç—’Ö∞à∞(ÄÄÄÄÄÄâπï›AÖÕÕ›Ω…ë1Öâï∞àËÄâ9’ïŸÑÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâçΩπô•…µAÖÕÕ›Ω…ë1Öâï∞àËÄâΩπô•…µÖ»Åπ’ïŸÑÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâç°ÖπùïAÖÕÕ›Ω…êàËÄâÖµâ•Ö»ÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâ±ΩùΩ’—Ÿï…Â›°ï…îàËÄâï……Ö»ÅÕïÕßÕ∏Åï∏Å—ΩëΩÃÅ±ΩÃÅë•Õ¡ΩÕ•—•ŸΩÃà∞(ÄÄÄÄÄÄâπÖµï1Öâï∞àËÄâ9Ωµâ…îà∞(ÄÄÄÄÄÄâïµÖ•±1Öâï∞àËÄâΩ……ïºÅï±ïç—ÀÕπ•çºà∞(ÄÄÄÄÄÄâïµÖ•±M—Ö—’Õ1Öâï∞àËÄâYï…•ô•çÖçßÕ∏Åëï∞ÅçΩ……ïºà∞(ÄÄÄÄÄÄâ¡°Ωπï1Öâï∞àËÄâQï≥•ôΩπºà∞(ÄÄÄÄÄÄâ¡°ΩπïM—Ö—’Õ1Öâï∞àËÄâYï…•ô•çÖçßÕ∏Åëï∞Å—ï≥•ôΩπºà∞(ÄÄÄÄÄÄâπΩ—Mï–àËÄâM•∏ÅçΩπô•ù’…Ö»à∞(ÄÄÄÄÄÄâŸï…•ô•ïêàËÄâYï…•ô•çÖëºà∞(ÄÄÄÄÄÄâ’πŸï…•ô•ïêàËÄâM•∏ÅŸï…•ô•çÖ»à∞(ÄÄÄÄÄÄâ¡°Ωπïç—•Ω∏àËÄâYï…•ô•çÖ»Å’∏ÅªÈµï…ºÅëîÅ—ï≥•ôΩπºà∞(ÄÄÄÄÄÄâ¡°Ωπï°Öπùï9Ω—îàËÄâQΩëÖ€µÑÅπºÅÕîÅ¡’ïëîÅçÖµâ•Ö»Å’∏Å—ï≥•ôΩπºÅÂÑÅŸï…•ô•çÖëº∏ÅΩπ—Öç—ÑÅçΩ∏ÅÕΩ¡Ω…—îÅÕ§ÅπïçïÕ•—ÖÃÅÖÂ’ëÑ∏à∞(ÄÄÄÄÄÄâÕÖŸîàËÄâ’Ö…ëÖ»ÅπΩµâ…îà∞(ÄÄÄÄÄÄâÕÖŸ•πúàËÄâ’Ö…ëÖπëøäòà∞(ÄÄÄÄÄÄâÕÖŸïêàËÄâMîÅÖç—’Ö±•ÎÃÅ—‘ÅπΩµâ…î∏à∞(ÄÄÄÄÄÄâï……Ω…ÃàËÅÏ(ÄÄÄÄÄÄÄÄâ•πŸÖ±•ë}πÖµîàËÄâ%πù…ïÕÑÅ’∏ÅπΩµâ…îÅëîÅ°ÖÕ—ÑÄƒ»¿ÅçÖ…Öç—ï…ïÃ∏à∞(ÄÄÄÄÄÄÄÄâ•πŸÖ±•êàËÄâΩµ¡…’ïâÑÅ±ÖÃÅçΩπ—…ÖÕó≈ÖÃÅ‰ÅŸ’ï±ŸîÅÑÅ•π—ïπ—Ö…±º∏à∞(ÄÄÄÄÄÄÄÄâ’πÖŸÖ•±Öâ±îàËÄâ9ºÅÕîÅ¡’ëºÅù’Ö…ëÖ»Åï∞ÅçÖµâ•º∏Å%π”•π—Ö±ºÅëîÅπ’ïŸº∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ’¡ù…ÖëïïÕç…•¡—•Ω∏àËÄâù…ïùÑÅçΩ……ïºÅ‰ÅçΩπ—…ÖÕó≈ÑÅÑÅ—‘Åç’ïπ—ÑÅëîÅ—ï≥•ôΩπºÅÖç—’Ö∞ÅÕ•∏Å¡ï…ëï»Åµïµâ…ïœµÖÃÅπ§Å¡’π—ΩÃ∏ÅA…•µï…ºÅŸ’ï±ŸîÅÑÅŸï…•ô•çÖ»Å—‘Å—ï≥•ôΩπº∏à∞(ÄÄÄÄÄÄâ’¡ù…ÖëïYï…•ôÂA°ΩπîàËÄâYï…•ô•çÖ»Åï∞Å—ï≥•ôΩπºÅëîÅπ’ïŸºà∞(ÄÄÄÄÄÄâ’¡ù…ÖëïµÖ•±1Öâï∞àËÄâΩ……ïºÅ¡Ö…ÑÅŸ•πç’±Ö»à∞(ÄÄÄÄÄÄâ’¡ù…ÖëïIï≈’ïÕ–àËÄâπŸ•Ö»ÅçΩπô•…µÖçßÕ∏Å¡Ω»ÅçΩ……ïºà∞(ÄÄÄÄÄÄâ’¡ù…ÖëïMïπ–àËÄâM§Å±ÑÅë•…ïççßÕ∏ÅïÃÅÖ¡—Ñ∞ÅÕîÅïπŸßÃÅ’∏Åïπ±Öçî∏Éâ…ï±ºÅï∏ÅïÕ—îÅµ•ÕµºÅë•Õ¡ΩÕ•—•ŸºÅëïπ—…ºÅëîÄƒ¿Åµ•π’—ΩÃ∏à∞(ÄÄÄÄÄÄâ’¡ù…ÖëïΩπô•…µQ•—±îàËÄâΩπô•…µÖ»ÅçΩ……ïºÅ‰ÅïÕ—Öâ±ïçï»ÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâ’¡ù…ÖëïΩπô•…µïÕç…•¡—•Ω∏àËÄââ…îÅï∞Åïπ±ÖçîÅµ•ïπ—…ÖÃÅ—‘ÅÕïÕßÕ∏ÅëîÅŸï…•ô•çÖçßÕ∏Å—ï±ïõÕπ•çÑÅÕ•ùÑÅŸ•ùïπ—î∏ÅΩπÕï…ŸÖÀÖÃÅ—‘Åç’ïπ—ÑÅÖç—’Ö∞∏à∞(ÄÄÄÄÄÄâ’¡ù…ÖëïΩµ¡±ï—îàËÄâA…Ω—ïùï»Åµ§Åç’ïπ—ÑÅÖç—’Ö∞à∞(ÄÄÄÄÄÄâ’¡ù…Öëï	Öç¨àËÄâYΩ±Ÿï»ÅÖ∞Å¡ï…ô•∞à∞(ÄÄÄÄÄÄâ’¡ù…Öëï5•ÕÕ•πù1•π¨àËÄâ∞Åïπ±ÖçîÅëîÅçΩπô•…µÖçßÕ∏ÅïÕ”ÑÅ•πçΩµ¡±ï—ºÅºÅçÖë’èÃ∏ÅMΩ±•ç•—ÑÅ’πºÅπ’ïŸº∏à∞(ÄÄÄÄÄÄâ’¡ù…Öëï……Ω…ÃàËÅÏ(ÄÄÄÄÄÄÄÄâ•πŸÖ±•êàËÄâ9ºÅÕîÅÖçï¡”ÃÅï∞Åïπ±Öçî∞ÅçΩ……ïºÅºÅçΩπ—…ÖÕó≈Ñ∏ÅY’ï±ŸîÅÑÅŸï…•ô•çÖ»Åï∞Å—ï≥•ôΩπºÅÕ§ÅïÃÅπïçïÕÖ…•º∏à∞(ÄÄÄÄÄÄÄÄâ¡ÖÕÕ›Ω…ë}µ•ÕµÖ—ç†àËÄâ1ÖÃÅçΩπ—…ÖÕó≈ÖÃÅπºÅçΩ•πç•ëï∏∏à∞(ÄÄÄÄÄÄÄÄâ¡ÖÕÕ›Ω…ë}—ΩΩ}Õ°Ω…–àËÄâ1ÑÅçΩπ—…ÖÕó≈ÑÅëïâîÅ—ïπï»ÅÖ∞ÅµïπΩÃÅÌµ•πÙÅçÖ…Öç—ï…ïÃ∏à∞(ÄÄÄÄÄÄÄÄâŸï…•ôÂ}¡°Ωπï}ÖùÖ•∏àËÄâMîÅ…ï≈’•ï…îÅ’πÑÅπ’ïŸÑÅŸï…•ô•çÖçßÕ∏Åëï∞Å—ï≥•ôΩπº∏Å%π•ç•ÑÅÕïÕßÕ∏ÅëîÅπ’ïŸºÅçΩ∏Å’∏ÅèÕë•ùº∏à∞(ÄÄÄÄÄÄÄÄâ’πÖŸÖ•±Öâ±îàËÄâ9ºÅÕîÅ¡’ïëîÅŸ•πç’±Ö»Å±ÑÅç’ïπ—ÑÅÖ°Ω…Ñ∏Å%π”•π—Ö±ºÅëîÅπ’ïŸº∏à∞(ÄÄÄÄÄÄÄÄâ…Ö—ï}±•µ•—ïêàËÄâïµÖÕ•ÖëΩÃÅ•π—ïπ—ΩÃ∏ÅÕ¡ï…ÑÅÖπ—ïÃÅëîÅ…ï•π—ïπ—Ö»∏à(ÄÄÄÄÄÅÙ(ÄÄÄÅÙ∞(ÄÄÄÄâ•πŸ•—îàËÅÏ(ÄÄÄÄÄÄâÕ•ùπ%πQ•—±îàËÄâ%π•ç•îÅÕïÕßÕ∏Å¡Ö…ÑÅ’π•…Õîà∞(ÄÄÄÄÄÄâÕ•ùπ%π	Ωë‰àËÄâ1îÅ•πŸ•—Ö…Ω∏ÅÑÅ’π•…ÕîÅÑÅ’∏Å¡…Ωù…ÖµÑÅëîÅô•ëï±•ëÖê∏Å%π•ç•îÅÕïÕßÕ∏ÅºÅç…ïîÅ’πÑÅç’ïπ—ÑÅ¡Ö…ÑÅçΩπ—•π’Ö»∏à∞(ÄÄÄÄÄÄâÕ•ùπ%∏àËÄâ%π•ç•Ö»ÅÕïÕßÕ∏à∞(ÄÄÄÄÄÄâç…ïÖ—ïççΩ’π–àËÄâ…ïÖ»Å’πÑÅç’ïπ—Ñà∞(ÄÄÄÄÄÄâ—•—±îàËÄâUπ•…ÕîÅÑÅÌâ’Õ•πïÕÕ9ÖµïÙà∞(ÄÄÄÄÄÄâÕ’â—•—±îàËÄâ1îÅ•πŸ•—Ö…Ω∏Åï∏ÅÌâ…Öπç°9ÖµïÙ∏à∞(ÄÄÄÄÄÄâ©Ω•∏àËÄâUπ•…µîà∞(ÄÄÄÄÄÄâ©Ω•π•πúàËÄâUπß•πëΩµóäòà∞(ÄÄÄÄÄÄâ©Ω•πïëQ•—±îàËÄâ1•Õ—ºà∞(ÄÄÄÄÄÄâ©Ω•πïë	Ωë‰àËÄâMîÅ°ÑÅ’π•ëºÅÑÅÌâ’Õ•πïÕÕ9ÖµïÙ∏à∞(ÄÄÄÄÄÄâ©Ω•πïë	ΩëÂïπï…•åàËÄâMîÅ°ÑÅ’π•ëºÅÖ∞Å¡…Ωù…ÖµÑÅëîÅô•ëï±•ëÖê∏à∞(ÄÄÄÄÄÄâŸ•ï›Iï›Ö…ëÃàËÄâYï»ÅÕ’ÃÅ…ïçΩµ¡ïπÕÖÃà∞(ÄÄÄÄÄÄâΩ¡ïπE»àËÄââ…•»Åµ§ÅEHà∞(ÄÄÄÄÄÄâÖ±…ïÖëÂ5ïµâï…Q•—±îàËÄâeÑÅïÃÅµ•ïµâ…ºÅëîÅÌâ’Õ•πïÕÕ9ÖµïÙà∞(ÄÄÄÄÄÄâÖ±…ïÖëÂ5ïµâï…	Ωë‰àËÄâ9ºÅ°Ö‰ÅπÖëÑÅ∑ÖÃÅ≈’îÅ°Öçï»∏à∞(ÄÄÄÄÄÄâ•πŸÖ±•ëQ•—±îàËÄâÕ—ÑÅ•πŸ•—ÖçßÕ∏ÅπºÅïÃÅ€Ö±•ëÑà∞(ÄÄÄÄÄÄâ•πŸÖ±•ë	Ωë‰àËÄâA’ïëîÅ≈’îÅ°ÖÂÑÅçÖë’çÖëº∏ÅA•ëÑÅ’πÑÅπ’ïŸÑÅÖ∞ÅçÖ©ï…º∏à∞(ÄÄÄÄÄÄâ’ÕïëQ•—±îàËÄâÕ—ÑÅ•πŸ•—ÖçßÕ∏ÅÂÑÅÕîÅ’œÃà∞(ÄÄÄÄÄÄâ’ÕïêàËÄâA•ëÑÅ’πÑÅπ’ïŸÑÅÖ∞ÅçÖ©ï…º∏à∞(ÄÄÄÄÄÄâπΩ1Ωπùï…YÖ±•êàËÄâÕ—ÑÅ•πŸ•—ÖçßÕ∏ÅÂÑÅπºÅïÃÅ€Ö±•ëÑ∏ÅA•ëÑÅ’πÑÅπ’ïŸÑÅÖ∞ÅçÖ©ï…º∏à∞(ÄÄÄÄÄÄâçΩπÕïπ—Iï≈’•…ïêàËÄâçï¡—îÅï∞ÅçΩπÕïπ—•µ•ïπ—ºÅ¡Ö…ÑÅ’π•…Õî∏à∞(ÄÄÄÄÄÄâùïπï…•ç……Ω»àËÄâ±ùºÅÕÖ±ßÃÅµÖ∞∏Å%π”•π—ï±ºÅëîÅπ’ïŸº∏à∞(ÄÄÄÄÄÄâ¡°ΩπïIï≈’•…ïêàËÄâAÖ…ÑÅ’π•…ÕîÅÑÅΩ—…ºÅπïùΩç•º∞ÅŸï…•ô•≈’îÅ¡…•µï…ºÅÕ‘ÅªÈµï…ºÅëîÅ—ï≥•ôΩπº∏à∞(ÄÄÄÄÄÄâŸï…•ôÂA°ΩπîàËÄâYï…•ô•çÖ»Åµ§Å—ï≥•ôΩπºà(ÄÄÄÅÙ∞(ÄÄÄÄâ©Ω•π!’ààËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄãiπï—îÅçΩµºÅç±•ïπ—îÅëîÅô•ëï±•ëÖêà∞(ÄÄÄÄÄÄâëïÕç…•¡—•Ω∏àËÄâ…ïÑÅ—‘Åç’ïπ—ÑÅëîÅç°ºÅ…•êÅë•…ïç—Öµïπ—îÅºÉÈπï—îÅÖ∞Å¡…Ωù…ÖµÑÅëîÅô•ëï±•ëÖêÅëîÅ’∏ÅπïùΩç•ºÅïÕçÖπïÖπëºÅÕ‘ÅèÕë•ùºÅEH∏Å1ÖÃÅµïµâ…ïœµÖÃÅëîÅπïùΩç•ΩÃÅÕΩ∏Å•πëï¡ïπë•ïπ—ïÃ∏à∞(ÄÄÄÄÄÄâÕçÖπQ•—±îàËÄâÕçÖπïÑÅï∞ÅèÕë•ùºÅEHÅëîÅ’∏ÅπïùΩç•ºà∞(ÄÄÄÄÄÄâÕçÖπ	Ωë‰àËÄââ…îÅ±ÑÅèÖµÖ…ÑÅëîÅ—‘Å—ï≥•ôΩπºÅ‰ÅÖ¡’π—ÑÅÖ∞ÅèÕë•ùºÅEHÅëîÅç°ºÅ…•êÅëï∞ÅπïùΩç•º∏Å∞Åïπ±ÖçîÅÕîÅÖâ…îÅÖ≈◊¥Å‰Åç…ïÖÀÖÃÅºÅÖâ…•ÀÖÃÅ—‘Åç’ïπ—ÑÅëîÅç±•ïπ—î∏à∞(ÄÄÄÄÄÄâô•πëQ•—±îàËÄâ	’ÕçÖ»Å’∏ÅπïùΩç•ºÅÖ∞Å≈’îÅ’π•…µîà∞(ÄÄÄÄÄÄâÕï±ïç—1Öâï∞àËÄâ9ïùΩç•ΩÃÅ…ïù•Õ—…ÖëΩÃà∞(ÄÄÄÄÄÄâÕï±ïç—A±Öçï°Ω±ëï»àËÄâ±•ùîÅ’∏ÅπïùΩç•øäòà∞(ÄÄÄÄÄÄâïµ¡—‰àËÄâÈ∏ÅπºÅ°Ö‰ÅπïùΩç•ΩÃÅ¡Ö…ÑÅï±ïù•»∏ÅÕçÖπïÑÅï∏ÅÕ‘Å±’ùÖ»Åï∞ÅèÕë•ùºÅEHÅëîÅ’∏ÅπïùΩç•º∏à∞(ÄÄÄÄÄÄâ±ΩÖë……Ω»àËÄâ9ºÅ¡’ë•µΩÃÅçÖ…ùÖ»Å±ÑÅ±•Õ—ÑÅÖ°Ω…Ñ∏ÅÈ∏Å¡’ïëïÃÅïÕçÖπïÖ»Åï∞ÅèÕë•ùºÅEHÅëîÅ’∏ÅπïùΩç•º∏à∞(ÄÄÄÄÄÄâç°ΩÕïπQ•—±îàËÄãiπï—îÅÑÅÌπÖµïÙà∞(ÄÄÄÄÄÄâç°ΩÕïπ	Ωë‰àËÄâÕçÖπïÑÅï∞ÅèÕë•ùºÅEHÅëîÅç°ºÅ…•êÅï∏ÅÌπÖµïÙÅºÅ√µëïÕï±º∏Å…ïÑÅºÅÖâ…îÅ—‘Åç’ïπ—ÑÅëîÅç±•ïπ—îÅÖ°Ω…ÑÅ¡Ö…ÑÅïÕ—Ö»Å±•Õ—º∏à∞(ÄÄÄÄÄÄâÖççΩ’π——ÑàËÄâ…ïÖ»ÅºÅÖâ…•»Åµ§Åç’ïπ—ÑÅëîÅç±•ïπ—îà∞(ÄÄÄÄÄÄâÖççΩ’π—9Ω—îàËÄâ…ïÖ»Å—‘Åç’ïπ—ÑÅëîÅç°ºÅ…•êÅπºÅ—îÅ’πîÅÖ’—Ω∑Ö—•çÖµïπ—îÅÑÅïÕ—îÅπïùΩç•º∏à∞(ÄÄÄÄÄÄââÖç¨àËÄâYΩ±Ÿï»ÅÑÅï±ïù•»ÅèÕµºÅ¡Ö…—•ç•¡Ö»à∞(ÄÄÄÄÄÄâ¡±Ö—ôΩ…µQ•—±îàËÄâUπ•…µîÅë•…ïç—Öµïπ—îÅÑÅç°ºÅ…•êà∞(ÄÄÄÄÄÄâ¡±Ö—ôΩ…µ	Ωë‰àËÄâ…ïÑÅ—‘Åç’ïπ—ÑÅëîÅç±•ïπ—îÅëîÅ±ÑÅ¡±Ö—ÖôΩ…µÑÅÕ•∏Åï±ïù•»Å’∏ÅπïùΩç•º∏Å7ÖÃÅÖëï±Öπ—îÅ¡ΩëÀÖÃÅ’π•…—îÅÑÅ¡…Ωù…ÖµÖÃÅëîÅô•ëï±•ëÖêÅïÕçÖπïÖπëºÅÕ’ÃÅèÕë•ùΩÃÅEH∏à∞(ÄÄÄÄÄÄâ¡±Ö—ôΩ…µ—ÑàËÄâ…ïÖ»Åµ§Åç’ïπ—ÑÅëîÅç°ºÅ…•êà∞(ÄÄÄÄÄÄâô•πë	Ωë‰àËÄâ	’ÕçÑÅï∏Åï∞Åë•…ïç—Ω…•ºÅëîÅπïùΩç•ΩÃÅ…ïù•Õ—…ÖëΩÃ∏ÅMΩ±ºÅ—îÅ’π•ÀÖÃÅÑÅ’∏ÅπïùΩç•ºÅëïÕ¡◊•ÃÅëîÅïÕçÖπïÖ»ÅÕ‘ÅEHÅ‰ÅÖçï¡—Ö»Å±ÑÅµïµâ…ïœµÑ∏à∞(ÄÄÄÄÄÄâÕïÖ…ç°1Öâï∞àËÄâ	’ÕçÖ»ÅπïùΩç•ΩÃà∞(ÄÄÄÄÄÄâÕïÖ…ç°A±Öçï°Ω±ëï»àËÄâÕç…•âîÅï∞ÅπΩµâ…îÅëï∞ÅπïùΩç•ºà∞(ÄÄÄÄÄÄâπΩ5Ö—ç°ïÃàËÄâ9•πüÈ∏ÅπïùΩç•ºÅ…ïù•Õ—…ÖëºÅçΩ•πç•ëîÅçΩ∏Å—‘ÅãÈÕ≈’ïëÑ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâÖççΩ’π—IïçΩŸï…‰àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâIïç’¡ï…ÑÅ—‘Åç’ïπ—Ñà∞(ÄÄÄÄÄÄâëïÕç…•¡—•Ω∏àËÄâïµ’ïÕ—…ÑÅï∞ÅçΩπ—…Ω∞ÅëîÅëΩÃÅôÖç—Ω…ïÃÅëîÅ…ïç’¡ï…ÖçßÕ∏Å•πëï¡ïπë•ïπ—ïÃÅÖπ—ïÃÅëîÅçÖµâ•Ö»Å—‘ÅçΩπ—…ÖÕó≈Ñ∏à∞(ÄÄÄÄÄÄâùïπï…•ç9Ω—•çîàËÄâAΩ»Å¡…•ŸÖç•ëÖê∞Å±ÑÅ…ïÕ¡’ïÕ—ÑÅÕïÀÑÅ±ÑÅµ•ÕµÑÅÖ’π≈’îÅπºÅÕîÅ¡’ïëÑÅ…ïç’¡ï…Ö»Å±ÑÅç’ïπ—Ñ∏à∞(ÄÄÄÄÄÄâ•ëïπ—•ô•ï…°Ω•çîàËÄâ±•ùîÅ’∏Å•ëïπ—•ô•çÖëΩ»ÅëîÅç’ïπ—Ñà∞(ÄÄÄÄÄÄâïµÖ•±°Ω•çîàËÄâΩ……ïºÅï±ïç—ÀÕπ•çºà∞(ÄÄÄÄÄÄâ¡°Ωπï°Ω•çîàËÄâQï≥•ôΩπºÅŸï…•ô•çÖëºà∞(ÄÄÄÄÄÄâïµÖ•±1Öâï∞àËÄâΩ……ïºÅëîÅ±ÑÅç’ïπ—Ñà∞(ÄÄÄÄÄÄâ¡°Ωπï1Öâï∞àËÄâ;Èµï…ºÅëîÅ—ï≥•ôΩπºÅŸï…•ô•çÖëºà∞(ÄÄÄÄÄÄâ›Ω…≠•πúàËÄâÕ¡ï…áäòà∞(ÄÄÄÄÄÄâÕ—Ö…–àËÄâΩπ—•π’Ö»à∞(ÄÄÄÄÄÄââÖç≠QΩM•ùπ%∏àËÄâYΩ±Ÿï»ÅÑÅ•π•ç•Ö»ÅÕïÕßÕ∏à∞(ÄÄÄÄÄÄâôÖç—Ω…%πÕ—…’ç—•ΩπÃàËÄâYï…•ô•çÑÅëΩÃÅôÖç—Ω…ïÃÅë•Õ—•π—ΩÃ∏ÅU∏ÅèÕë•ùºÅ—ï±ïõÕπ•çºÅºÅëîÅ…ïç’¡ï…ÖçßÕ∏Å¡Ω»Åœ¥ÅÕΩ±ºÅπºÅ¡ï…µ•—îÅçÖµâ•Ö»Å±ÑÅçΩπ—…ÖÕó≈Ñ∏à∞(ÄÄÄÄÄÄâïµÖ•±Öç—Ω»àËÄâΩπô•…µÖçßÕ∏Å¡Ω»ÅçΩ……ïºà∞(ÄÄÄÄÄÄâïµÖ•±Öç—Ω…ïÕç…•¡—•Ω∏àËÄâπŸ•Ö»Å’πÑÅçΩπô•…µÖçßÕ∏ÅëîÅ’∏ÅÕΩ±ºÅ’ÕºÅÖ∞ÅçΩ……ïºÅŸï…•ô•çÖëºÅëîÅ±ÑÅç’ïπ—Ñ∏à∞(ÄÄÄÄÄÄâ¡…ΩΩôMïπ–àËÄâM§ÅÕîÅ¡’ïëîÅçΩπ—•π’Ö»∞Å…ïç•â•ÀÖÃÅ’∏Åïπ±ÖçîÅÕïù’…ºÅ¡Ω»ÅçΩ……ïº∏à∞(ÄÄÄÄÄÄâÕïπëµÖ•±A…ΩΩòàËÄâπŸ•Ö»ÅçΩπô•…µÖçßÕ∏à∞(ÄÄÄÄÄÄâçΩπô•…µµÖ•∞àËÄâΩπô•…µÖ»ÅïÕ—îÅôÖç—Ω»ÅëîÅçΩ……ïºà∞(ÄÄÄÄÄÄâ¡°ΩπïÖç—Ω»àËÄâQï≥•ôΩπºÅŸï…•ô•çÖëºà∞(ÄÄÄÄÄÄâ¡°ΩπïΩëïMïπ–àËÄâM§ÅïÕ—îÅôÖç—Ω»ÅïÕ”ÑÅë•Õ¡Ωπ•â±î∞ÅÕîÅïπŸßÃÅ’∏ÅèÕë•ùºÅÖ∞Å—ï≥•ôΩπºÅŸï…•ô•çÖëº∏à∞(ÄÄÄÄÄÄâÕïπëA°ΩπïΩëîàËÄâπŸ•Ö»ÅèÕë•ùºÅ—ï±ïõÕπ•çºà∞(ÄÄÄÄÄÄâ¡°ΩπïΩëï1Öâï∞àËÄâÕë•ùºÅëîÅŸï…•ô•çÖçßÕ∏Å—ï±ïõÕπ•çÑà∞(ÄÄÄÄÄÄâŸï…•ôÂA°ΩπïΩëîàËÄâYï…•ô•çÖ»ÅèÕë•ùºà∞(ÄÄÄÄÄÄâ…ïçΩŸï…ÂΩëïÖç—Ω»àËÄâÕë•ùºÅëîÅ…ïç’¡ï…ÖçßÕ∏à∞(ÄÄÄÄÄÄâ…ïçΩŸï…ÂΩëï1Öâï∞àËÄâU∏ÅèÕë•ùºÅëîÅ…ïç’¡ï…ÖçßÕ∏ÅÕ•∏Å’ÕÖ»à∞(ÄÄÄÄÄÄâŸï…•ôÂIïçΩŸï…ÂΩëîàËÄâYï…•ô•çÖ»ÅèÕë•ùºÅëîÅ…ïç’¡ï…ÖçßÕ∏à∞(ÄÄÄÄÄÄâΩπï5Ω…ïÖç—Ω»àËÄâMîÅπïçïÕ•—ÑÅΩ—…ºÅôÖç—Ω»Å•πëï¡ïπë•ïπ—îÅÖπ—ïÃÅëîÅçÖµâ•Ö»Å±ÑÅçΩπ—…ÖÕó≈Ñ∏à∞(ÄÄÄÄÄÄâ°Ω±ëπëïêàËÄâ∞Å¡ï…•ΩëºÅëîÅÕïù’…•ëÖêÅ—ï…µ•ªÃ∏ÅeÑÅ¡’ïëïÃÅïπŸ•Ö»Å’πÑÅçΩπ—…ÖÕó≈ÑÅπ’ïŸÑ∏à∞(ÄÄÄÄÄÄâ°Ω±ëUπ—•∞àËÄâAΩ»ÅÕïù’…•ëÖê∞ÅïÕ—ÑÅ…ïç’¡ï…ÖçßÕ∏ÅïÕ”ÑÅï∏ÅïÕ¡ï…ÑÅ°ÖÕ—ÑÅÌëÖ—ïÙ∏à∞(ÄÄÄÄÄÄâ…ïÕï—AÖÕÕ›Ω…êàËÄâ±•ùîÅ’πÑÅçΩπ—…ÖÕó≈ÑÅπ’ïŸÑà∞(ÄÄÄÄÄÄâπï›AÖÕÕ›Ω…êàËÄâ9’ïŸÑÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâçΩπô•…µAÖÕÕ›Ω…êàËÄâΩπô•…µÑÅ±ÑÅπ’ïŸÑÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâçΩµ¡±ï—ïIïÕï–àËÄâÖµâ•Ö»ÅçΩπ—…ÖÕó≈Ñà∞(ÄÄÄÄÄÄâçΩµ¡±ï—ïêàËÄâMîÅçÖµâßÃÅ±ÑÅçΩπ—…ÖÕó≈ÑÅ‰ÅÕîÅ…ïŸΩçÖ…Ω∏Å—ΩëÖÃÅ±ÖÃÅÕïÕ•ΩπïÃÅÖπ—ï…•Ω…ïÃ∏à∞(ÄÄÄÄÄÄâÕ•ùπ%∏àËÄâ%π•ç•Ö»ÅÕïÕßÕ∏à∞(ÄÄÄÄÄÄâçÖπçï±Q•—±îàËÄâÖπçï±Ö»Å…ïç’¡ï…ÖçßÕ∏ÅëîÅç’ïπ—Ñà∞(ÄÄÄÄÄÄâçÖπçï±ïÕç…•¡—•Ω∏àËÄâÖπçï±ÑÅïÕ—ÑÅÕΩ±•ç•—’êÅÕ§ÅπºÅ±ÑÅ•π•ç•ÖÕ—î∏Å1ÑÅçÖπçï±ÖçßÕ∏ÅπºÅçÖµâ•ÑÅ—‘ÅçΩπ—…ÖÕó≈Ñ∏à∞(ÄÄÄÄÄÄâçÖπçï±±ïêàËÄâIïç’¡ï…ÖçßÕ∏ÅçÖπçï±ÖëÑ∏ÅQ‘ÅçΩπ—…ÖÕó≈ÑÅπºÅçÖµâßÃ∏à∞(ÄÄÄÄÄÄâ•πŸÖ±•ë1•π¨àËÄâÕ—îÅïπ±ÖçîÅëîÅ…ïç’¡ï…ÖçßÕ∏ÅπºÅïÃÅ€Ö±•ëº∞Åï·¡•ÀÃÅºÅÂÑÅÕîÅ’œÃ∏à∞(ÄÄÄÄÄÄâçÖπçï±ç—•Ω∏àËÄâÖπçï±Ö»Å…ïç’¡ï…ÖçßÕ∏à∞(ÄÄÄÄÄÄâï……Ω…ÃàËÅÏ(ÄÄÄÄÄÄÄÄâ•πŸÖ±•êàËÄâ1ÑÅÕΩ±•ç•—’êÅπºÅïÃÅ€Ö±•ëÑ∞Åï·¡•ÀÃÅºÅÂÑÅÕîÅ’œÃ∏à∞(ÄÄÄÄÄÄÄÄâ’πÖŸÖ•±Öâ±îàËÄâ1ÑÅ…ïç’¡ï…ÖçßÕ∏ÅπºÅïÕ”ÑÅë•Õ¡Ωπ•â±îÅ—ïµ¡Ω…Ö±µïπ—î∏Å%π”•π—Ö±ºÅ∑ÖÃÅ—Ö…ëî∏à∞(ÄÄÄÄÄÄÄÄâ¡ÖÕÕ›Ω…ë}µ•ÕµÖ—ç†àËÄâ1ÖÃÅçΩπ—…ÖÕó≈ÖÃÅπºÅçΩ•πç•ëï∏∏à∞(ÄÄÄÄÄÄÄÄâ•πŸÖ±•ë}•π¡’–àËÄâIïŸ•ÕÑÅ±ÑÅ•πôΩ…µÖçßÕ∏ÅîÅ•π”•π—Ö±ºÅëîÅπ’ïŸº∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ…ïçΩŸï…ÂΩëïÕQ•—±îàËÄâÕë•ùΩÃÅëîÅ…ïç’¡ï…ÖçßÕ∏à∞(ÄÄÄÄÄÄâ…ïçΩŸï…ÂΩëïÕïÕç…•¡—•Ω∏àËÄâ…ïÑÅèÕë•ùΩÃÅëîÅ…ïÕ¡Ö±ëºÅëîÅ’∏ÅÕΩ±ºÅ’Õº∏ÅΩπô•…µÑÅ—‘ÅçΩπ—…ÖÕó≈ÑÅ¡Ö…ÑÅç…ïÖ»ÅºÅ…ïŸΩçÖ»ÅèÕë•ùΩÃ∏à∞(ÄÄÄÄÄÄâ…ïÖ’—°AÖÕÕ›Ω…êàËÄâΩπô•…µÑÅ—‘ÅçΩπ—…ÖÕó≈ÑÅÖç—’Ö∞à∞(ÄÄÄÄÄÄâ•ÕÕ’ïIïçΩŸï…ÂΩëïÃàËÄâ…ïÖ»Åπ’ïŸΩÃÅèÕë•ùΩÃÅëîÅ…ïç’¡ï…ÖçßÕ∏à∞(ÄÄÄÄÄÄâÕÖŸïΩëïÕïÕç…•¡—•Ω∏àËÄâ’Ö…ëÑÅïÕ—ΩÃÅèÕë•ùΩÃÅï∏Å’∏Å±’ùÖ»ÅÕïù’…º∏ÅMΩ±ºÅÕîÅµ’ïÕ—…Ö∏Å’πÑÅŸïËÏÅ’∏Åπ’ïŸºÅçΩπ©’π—ºÅ•πŸÖ±•ëÑÅï∞ÅÖπ—ï…•Ω»∏à∞(ÄÄÄÄÄÄâçΩëïÕIïŸΩ≠ïêàËÄâÕë•ùΩÃÅëîÅ…ïç’¡ï…ÖçßÕ∏Å…ïŸΩçÖëΩÃ∏à∞(ÄÄÄÄÄÄâ…ïŸΩ≠ïIïçΩŸï…ÂΩëïÃàËÄâIïŸΩçÖ»ÅèÕë•ùΩÃÅëîÅ…ïç’¡ï…ÖçßÕ∏à∞(ÄÄÄÄÄÄâÕÖŸïΩëïÕQ•—±îàËÄâ’Ö…ëÑÅ—’ÃÅèÕë•ùΩÃà(ÄÄÄÅÙ(ÄÅÙ∞(ÄÄâ¡…Ωù…ÖµµïÃàËÅÏ(ÄÄÄÄâ—•—±îàËÄâA…Ωù…ÖµÑÅëîÅô•ëï±•ëÖêà∞(ÄÄÄÄâÕ’â—•—±îàËÄâÕµºÅùÖπÖ∏Å—’ÃÅç±•ïπ—ïÃ∏Å±•ùîÅ’∏Å¡…Ωù…ÖµÑÅ¡…•πç•¡Ö∞∞ÅçΩπô•üÈ…Ö±ºÅ‰ÅèÖµâ•Ö±ºÅç’ÖπëºÅ±ºÅπïçïÕ•—ïÃ∏à∞(ÄÄÄÄâÕï—’¿àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâ±•ùîÅ—‘Å¡…Ωù…ÖµÑÅëîÅô•ëï±•ëÖêà∞(ÄÄÄÄÄÄâ•π—…ºàËÄâ±•ùîÅèÕµºÅùÖπÖ∏Å±ΩÃÅç±•ïπ—ïÃÅï∏Å—‘ÅπïùΩç•º∏ÅA’ïëïÃÅçÖµâ•Ö…±ºÅ∑ÖÃÅÖëï±Öπ—î∏à∞(ÄÄÄÄÄÄâ±Ö—ï»àËÄâΩπô•ù’…Ö»Å∑ÖÃÅ—Ö…ëîà∞(ÄÄÄÄÄÄâ±Ö—ï…9Ω—îàËÄâ1ΩÃÅç±•ïπ—ïÃÅ¡’ïëï∏Å’π•…Õî∞Å¡ï…ºÅπºÅùÖπÖ∏ÅπÖëÑÅ°ÖÕ—ÑÅ≈’îÅÖç—•ŸïÃÅ’∏Å¡…Ωù…ÖµÑ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâπΩπîàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâ9ºÅ°Ö‰Åπ•πüÈ∏Å¡…Ωù…ÖµÑÅëîÅô•ëï±•ëÖêÅÖç—•Ÿºà∞(ÄÄÄÄÄÄââΩë‰àËÄâ1ΩÃÅç±•ïπ—ïÃÅ¡’ïëï∏Å’π•…ÕîÅ‰ÅÕï»ÅÖ—ïπë•ëΩÃ∞Å¡ï…ºÅπºÅùÖπÖ∏ÅπÖëÑÅ°ÖÕ—ÑÅ≈’îÅÖç—•ŸïÃÅ’∏Å¡…Ωù…ÖµÑÅÖâÖ©º∏à(ÄÄÄÅÙ∞(ÄÄÄÄâç°ΩΩÕîàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâ±•ùîÅ’∏Å¡…Ωù…ÖµÑà∞(ÄÄÄÄÄÄââΩë‰àËÄâMï±ïçç•ΩπÑÅ’∏Å¡…Ωù…ÖµÑÅ¡Ö…ÑÅçΩπô•ù’…Ö…±º∏Å9ÖëÑÅïµ¡•ïÈÑÅ°ÖÕ—ÑÅ≈’îÅçΩπô•…µïÃÅ±ÑÅÖç—•ŸÖçßÕ∏∏à(ÄÄÄÅÙ∞(ÄÄÄÄâÕ›•—ç†àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâÖµâ•Ö»ÅëîÅ¡…Ωù…ÖµÑà∞(ÄÄÄÄÄÄââΩë‰àËÄâ±•ùîÅΩ—…ºÅ¡…Ωù…ÖµÑÅ¡Ö…ÑÅ¡…ï¡Ö…Ö…±º∏ÅMΩ±ºÅÕ’Õ—•—’ÂîÅÖ∞ÅÖç—’Ö∞Åç’ÖπëºÅçΩπô•…µïÃÅÕ‘ÅÖç—•ŸÖçßÕ∏∏à(ÄÄÄÅÙ∞(ÄÄÄÄâçΩπô•ù’…îàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâΩπô•ù’…Ö»Åï∞Å¡…Ωù…ÖµÑà(ÄÄÄÅÙ∞(ÄÄÄÄâçÖ…ëÃàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâA…Ωù…ÖµÖÃÅëîÅô•ëï±•ëÖêà∞(ÄÄÄÄÄÄâç’……ïπ–àËÄâç—’Ö∞à∞(ÄÄÄÄÄÄâ’πÖŸÖ•±Öâ±îàËÄâ9ºÅë•Õ¡Ωπ•â±îà∞(ÄÄÄÄÄÄâÕï±ïç–àËÄâMï±ïçç•ΩπÖ»à∞(ÄÄÄÄÄÄâïë•–àËÄâë•—Ö»à∞(ÄÄÄÄÄÄâ…ïÖÕΩ∏àËÅÏ(ÄÄÄÄÄÄÄÄâ%9}Y1=A59PàËÄâÈ∏ÅπºÅë•Õ¡Ωπ•â±îËÅïÕ—îÅ¡…Ωù…ÖµÑÅ—ΩëÖ€µÑÅÕîÅïÕ”ÑÅçΩπÕ—…’Âïπëº∏à∞(ÄÄÄÄÄÄÄÄâ9M}%Q5}1Y1}Y%9àËÄâÈ∏ÅπºÅë•Õ¡Ωπ•â±îËÅπïçïÕ•—ÑÅëÖ—ΩÃÅŸï…•ô•çÖëΩÃÅëîÅçΩµ¡…ÑÅ¡Ω»ÅÖ…”µç’±º∞Å≈’îÅ±ÑÅ¡±Ö—ÖôΩ…µÑÅ—ΩëÖ€µÑÅπºÅçÖ¡—’…Ñ∏à∞(ÄÄÄÄÄÄÄÄâ9M}=]9I}%M%=8àËÄâÈ∏ÅπºÅë•Õ¡Ωπ•â±îËÅπïçïÕ•—ÑÅÖπ—ïÃÅ’πÑÅëïç•ÕßÕ∏ÅëîÅ±ÑÅ¡±Ö—ÖôΩ…µÑ∏à(ÄÄÄÄÄÅÙ(ÄÄÄÅÙ∞(ÄÄÄÄâ—Â¡ïÃàËÅÏ(ÄÄÄÄÄÄâ1@¥¿ƒàËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâΩµ¡…ÑÅ`∞Å±±ïŸÑÅdÅù…Ö—•Ãà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâ1ΩÃÅç±•ïπ—ïÃÅ…óÈπï∏Å’∏ÅÕï±±ºÅ¡Ω»ÅçÖëÑÅçΩµ¡…ÑÅ€Ö±•ëÑÏÅ’πÑÅ—Ö…©ï—ÑÅçΩµ¡±ï—ÑÅëÑÅ’∏ÅÖ…”µç’±ºÅù…Ö—•Ã∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅçΩµ¡…ÑÄ–ÅçÖõ•ÃÅ‰Åï∞Ä‘ª
+ËÅïÃÅù…Ö—•Ã∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅÕï±±ΩÃÅ¡Ω»Å—Ö…©ï—Ñ∞Å’πÑÅ…ïçΩµ¡ïπÕÑÅëîÅÖ…”µç’±ºÅù…Ö—•ÃÅ‰Åç◊ÖπëºÅçÖë’çÖ∏Å±ΩÃÅÕï±±ΩÃ∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿»àËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâA’π—ΩÃÅô•©ΩÃÅ¡Ω»ÅçΩµ¡…Ñà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâÖëÑÅçΩµ¡…ÑÅ€Ö±•ëÑÅëÑÅ±ΩÃÅµ•ÕµΩÃÅ¡’π—ΩÃ∞Åç’ïÕ—îÅ±ºÅ≈’îÅç’ïÕ—î∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅçÖëÑÅçΩµ¡…ÑÅ€Ö±•ëÑÅëÑÄƒ¿Å¡’π—ΩÃ∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅ¡’π—ΩÃÅ¡Ω»ÅçΩµ¡…ÑÅ‰Å’∏Å•µ¡Ω…—îÅ∑µπ•µºÅΩ¡ç•ΩπÖ∞∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿ÃàËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâÖÕ—ÑÅ‰ÅùÖπÑà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâ1ΩÃÅç±•ïπ—ïÃÅùÖπÖ∏Å¡’π—ΩÃÅï∏Å¡…Ω¡Ω…çßÕ∏ÅÑÅ±ºÅ≈’îÅùÖÕ—Ö∏∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅçÖëÑÄƒÅ-]ÅùÖÕ—ÖëºÅëÑÄƒ¿Å¡’π—ΩÃ∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅ¡’π—ΩÃÅ¡Ω»Å’π•ëÖêÅëîÅµΩπïëÑ∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿–àËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâIïçΩµ¡ïπÕÖÃÅ¡Ω»Å°•—ΩÃà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâ1ΩÃÅç±•ïπ—ïÃÅëïÕâ±Ω≈’ïÖ∏Å…ïçΩµ¡ïπÕÖÃÅÖ∞ÅÖ±çÖπÈÖ»Å°•—ΩÃÅëîÅçΩµ¡…ÖÃ∞ÅŸ•Õ•—ÖÃÅºÅùÖÕ—º∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅçΩµ¡±ï—ÑÄ»¿ÅŸ•Õ•—ÖÃÅ€Ö±•ëÖÃÅ¡Ö…ÑÅëïÕâ±Ω≈’ïÖ»Å’πÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅ’∏Å—•¡ºÅëîÅ°•—º∞Å’µâ…Ö±ïÃÅÖÕçïπëïπ—ïÃÅ‰Å’πÑÅ…ïçΩµ¡ïπÕÑÅ¡Ö…ÑÅçÖëÑÅ’πº∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿‘àËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâIïçΩµ¡ïπÕÖÃÅ¡Ω»Å…Öç°ÖÃà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâ1ΩÃÅç±•ïπ—ïÃÅùÖπÖ∏Å’πÑÅ…ïçΩµ¡ïπÕÑÅ¡Ω»ÅÖç—•Ÿ•ëÖêÅ€Ö±•ëÑÅï∏ÅìµÖÃÅºÅÕïµÖπÖÃÅçΩπÕïç’—•ŸΩÃ∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅŸ•Õ•—ÑÅç•πçºÅìµÖÃÅÕïù’•ëΩÃ∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅï∞Å¡ïÀµΩëº∞Åç◊Öπ—ΩÃÅÕïù’•ëΩÃÅ‰Å’πÑÅ…ïçΩµ¡ïπÕÑ∏ÅUÕÑÅ±ÑÅÈΩπÑÅ°Ω…Ö…•ÑÅëîÅ—‘ÅπïùΩç•º∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿ÿàËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâIïçΩµ¡ïπÕÖÃÅï∏Å°Ω…ÖÃÅŸÖ±±îà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâA’π—ΩÃÅï·—…ÑÅ¡Ω»ÅçΩµ¡…ÖÃÅï∏Å±ÖÃÅ°Ω…ÖÃÅ—…Öπ≈’•±ÖÃÅ≈’îÅï±•©ÖÃ∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅ¡’π—ΩÃÅï·—…ÑÅïπ—…îÅ±ÖÃÄƒ–Ë¿¿Å‰Å±ÖÃÄƒ‹Ë¿¿∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅìµÖÃÅëîÅ±ÑÅÕïµÖπÑ∞Åô…Öπ©ÖÃÅ°Ω…Ö…•ÖÃÄ°°Ω…ÑÅ±ΩçÖ∞Åëï∞ÅπïùΩç•º§Å‰Å’∏ÅâΩπº∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿‹àËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâ5•Õ•ΩπïÃÅ‰Å…ï—ΩÃà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâIï—ΩÃÅçΩ…—ΩÃÅçΩ∏Åôïç°ÑÅ≥µµ•—îÅ‰Å…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅçΩµ¡±ï—ÑÄÃÅçΩµ¡…ÖÃÅ€Ö±•ëÖÃÅï∏Ä‹ÅìµÖÃ∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑËÅ’∏ÅΩâ©ï—•Ÿº∞Å’πÑÅµï—Ñ∞Å’πÑÅôïç°ÑÅ≥µµ•—îÅ‰Å’πÑÅ…ïçΩµ¡ïπÕÑ∏à(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÄâ1@¥¿‡àËÅÏ(ÄÄÄÄÄÄÄÄâπÖµîàËÄâ•ëï±•ëÖêÅ¡Ω»Å¡…Ωë’ç—ºà∞(ÄÄÄÄÄÄÄÄâÕ’µµÖ…‰àËÄâIïçΩµ¡ïπÕÖÃÅ¡Ω»ÅçΩµ¡…Ö»Å¡…Ωë’ç—ΩÃÅçΩπç…ï—ΩÃ∏à∞(ÄÄÄÄÄÄÄÄâï·Öµ¡±îàËÄâ©ïµ¡±ºËÅçΩµ¡…ÑÅç•πçºÅ¡…Ωë’ç—ΩÃÅëîÅ¡ÖπÖëïÀµÑÅ¡Ö…ÑÅùÖπÖ»Å’πÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâπïïëÃàËÄâ9ïçïÕ•—ÑÅëÖ—ΩÃÅŸï…•ô•çÖëΩÃÅëîÅçΩµ¡…ÑÅ¡Ω»ÅÖ…”µç’±º∞Å≈’îÅáÈ∏ÅπºÅïÕ”Ö∏Åë•Õ¡Ωπ•â±ïÃ∏à(ÄÄÄÄÄÅÙ(ÄÄÄÅÙ∞(ÄÄÄÄâÕ—Ö—’ÃàËÅÏ(ÄÄÄÄÄÄâë…Öô–àËÄâ	Ω……ÖëΩ»à∞(ÄÄÄÄÄÄâŸÖ±•ëÖ—ïêàËÄâYÖ±•ëÖëºà∞(ÄÄÄÄÄÄâÖç—•ŸîàËÄâç—•Ÿºà∞(ÄÄÄÄÄÄâ•πÖç—•ŸîàËÄâ∏Å¡Ö’ÕÑà∞(ÄÄÄÄÄÄâ…ï—•…ïêàËÄâIï—•…Öëºà(ÄÄÄÅÙ∞(ÄÄÄÄâÖç—•ŸîàËÅÏ(ÄÄÄÄÄÄâŸï…Õ•Ω∏àËÄâYï…ÕßÕ∏ÅëîÅçΩπô•ù’…ÖçßÕ∏à∞(ÄÄÄÄÄÄâÕ•πçîàËÄâç—•ŸºÅëïÕëîà∞(ÄÄÄÄÄÄâ±ïùÖç‰àËÄâIïù±ÖÃÅëîÅùÖπÖπç•ÑÅï·•Õ—ïπ—ïÃà∞(ÄÄÄÄÄÄâ±ïùÖçÂ9Ω—îàËÄâÕ—îÅ¡…Ωù…ÖµÑÅ…ï¡…Ωë’çîÅ±ÑÅùÖπÖπç•ÑÅ≈’îÅ—‘ÅπïùΩç•ºÅÂÑÅ—ïªµÑ∏ÅÖµâ•Ö…±ºÅç…ïÑÅ’πÑÅŸï…ÕßÕ∏Åπ’ïŸÑÅ≈’îÅÕΩ±ºÅÕîÅÖ¡±•çÑÅÑÅçΩµ¡…ÖÃÅô’—’…ÖÃ∏à∞(ÄÄÄÄÄÄâïë•–àËÄâë•—Ö»ÅçΩπô•ù’…ÖçßÕ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâΩ—°ï…ÃàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâ=—…ΩÃÅ¡…Ωù…ÖµÖÃà(ÄÄÄÅÙ∞(ÄÄÄÄâÖç—•ΩπÃàËÅÏ(ÄÄÄÄÄÄâ¡…ïŸ•ï‹àËÄâY•Õ—ÑÅ¡…ïŸ•Ñà∞(ÄÄÄÄÄÄâÕÖŸï…Öô–àËÄâ’Ö…ëÖ»ÅâΩ……ÖëΩ»à∞(ÄÄÄÄÄÄâÖç—•ŸÖ—îàËÄâYÖ±•ëÖ»Å‰ÅÖç—•ŸÖ»à∞(ÄÄÄÄÄÄâ›Ω…≠•πúàËÄâQ…ÖâÖ©Öπëøäòà∞(ÄÄÄÄÄÄâ¡Ö’ÕîàËÄâAÖ’ÕÖ»Å¡…Ωù…ÖµÑà∞(ÄÄÄÄÄÄâ…ïÕ’µîàËÄâIïÖπ’ëÖ»à∞(ÄÄÄÄÄÄâ…ï—•…îàËÄâIï—•…Ö»à(ÄÄÄÅÙ∞(ÄÄÄÄâçΩπô•…µ1Öâï∞àËÅÏ(ÄÄÄÄÄÄâ¡Ö’ÕîàËÄâ1ºÅçΩπô•…µºà∞(ÄÄÄÄÄÄâ…ï—•…îàËÄâ1ºÅçΩπô•…µºà∞(ÄÄÄÄÄÄâÖç—•ŸÖ—îµï·•Õ—•πúàËÄâ1ºÅçΩπô•…µºà(ÄÄÄÅÙ∞(ÄÄÄÄâÖç—•ŸÖ—•Ω∏àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâπ—ïÃÅëîÅÖç—•ŸÖ»à∞(ÄÄÄÄÄÄâ≠ïï¡ÃàËÄâE◊§ÅÕîÅµÖπ—•ïπîËÅï∞ÅÕÖ±ëºÅëîÅ¡’π—ΩÃÅëîÅçÖëÑÅç±•ïπ—î∞Å±ÖÃÅ—…ÖπÕÖçç•ΩπïÃÅ¡ÖÕÖëÖÃ∞Å±ÖÃÅ…ïçΩµ¡ïπÕÖÃÅùÖπÖëÖÃ∞Å±ΩÃÅπ•Ÿï±ïÃÅ‰Åï∞Å°•Õ—Ω…•Ö∞ÅëîÅ¡…Ωù…ÖµÖÃÅÖπ—ï…•Ω…ïÃ∏à∞(ÄÄÄÄÄÄâç°ÖπùïÃàËÄâE◊§ÅçÖµâ•ÑËÅ±ÖÃÅçΩµ¡…ÖÃÅ‰ÅŸ•Õ•—ÖÃÅπ’ïŸÖÃÅÕ•ù’ï∏ÅïÕ—îÅ¡…Ωù…ÖµÑÅëïÕëîÅ≈’îÅ±ºÅÖç—•ŸïÃ∏Å1ºÅùÖπÖëºÅÖπ—ïÃÅπ’πçÑÅÕîÅ…ïïÕç…•âî∏à∞(ÄÄÄÄÄÄâçΩπÕïπ–àËÄâ∞Å¡…Ωù…ïÕºÅëï∞Å¡…Ωù…ÖµÑÅÖπ—ï…•Ω»ÅÕîÅçΩπÕï…ŸÑÅ¡ï…ºÅπºÅÕîÅçΩπŸ•ï…—îÄ°±ΩÃÅÕï±±ΩÃÅπºÅÕîÅŸ’ï±Ÿï∏Å¡’π—ΩÃ§∏Å1ΩÃÅç±•ïπ—ïÃÅÕîÅ•πçΩ…¡Ω…Ö∏ÅÖ∞Åπ’ïŸºÅ¡…Ωù…ÖµÑÅçΩ∏ÅÕ‘ÅÕ•ù’•ïπ—îÅÖç—•Ÿ•ëÖêÅ€Ö±•ëÑ∞Åëïπ—…ºÅëîÅÕ‘ÅçΩπÕïπ—•µ•ïπ—ºÅÖç—’Ö∞∏à∞(ÄÄÄÄÄÄâ…ï¡±ÖçïÃàËÄâÕ—ºÅÕ’Õ—•—’•ÀÑÅÖ∞Å¡…Ωù…ÖµÑÅÖç—•ŸºËÅÌπÖµïÙ∏à∞(ÄÄÄÄÄÄâçΩπô•…¥àËÄâ1ºÅïπ—•ïπëºÅ‰Å≈’•ï…ºÅÖç—•ŸÖ»ÅïÕ—îÅ¡…Ωù…ÖµÑ∏à∞(ÄÄÄÄÄÄâΩ›πï…=π±‰àËÄâMΩ±ºÅï∞Å¡…Ω¡•ï—Ö…•ºÅëï∞ÅπïùΩç•ºÅ¡’ïëîÅÖç—•ŸÖ»∞Å¡Ö’ÕÖ»ÅºÅçÖµâ•Ö»Åï∞Å¡…Ωù…ÖµÑ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâ¡…ïŸ•ï‹àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâ1ºÅ≈’îÅŸïÀÖ∏Å±ΩÃÅç±•ïπ—ïÃà∞(ÄÄÄÄÄÄâ¡’…ç°ÖÕîàËÄâΩµ¡…Ñà∞(ÄÄÄÄÄÄâïÖ…πÃàËÄâÖπÑà∞(ÄÄÄÄÄÄâ¡Ω•π—ÃàËÄâÌçΩ’π–∞Å¡±’…Ö∞∞ÅΩπîÅÏåÅ¡’π—ΩÙÅΩ—°ï»ÅÏåÅ¡’π—ΩÕıÙà∞(ÄÄÄÄÄÄâπΩ—E’Ö±•ôÂ•πúàËÄâ9ºÅç’µ¡±îÅ±ΩÃÅ…ï≈’•Õ•—ΩÃà∞(ÄÄÄÄÄÄâπΩ—îàËÄâÕ—ÑÅŸ•Õ—ÑÅ¡…ïŸ•ÑÅ’ÕÑÅ±ÖÃÅµ•ÕµÖÃÅ…ïù±ÖÃÅ≈’îÅ±ÑÅçÖ©Ñ∏à∞(ÄÄÄÄÄÄâ±•πïÃàËÅÏ(ÄÄÄÄÄÄÄÄâ±¿¿ƒàËÄâUπÑÅ—Ö…©ï—ÑÅëîÅÌπÙÅÕï±±ΩÃÅëÑÅ±ÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿—}¡’…ç°ÖÕïÃàËÄâQ…ÖÃÅÌπÙÅçΩµ¡…ÖÃÅÕîÅëïÕâ±Ω≈’ïÑÅ’πÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿—}Ÿ•Õ•—ÃàËÄâQ…ÖÃÅÌπÙÅŸ•Õ•—ÖÃÅÕîÅëïÕâ±Ω≈’ïÑÅ’πÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿—}Õ¡ïπêàËÄâQ…ÖÃÅùÖÕ—Ö»ÅÌπÙÅÕîÅëïÕâ±Ω≈’ïÑÅ’πÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿’}ëÖ‰àËÄâÌπÙÅìµÖÃÅÕïù’•ëΩÃÅëÖ∏Å±ÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿’}›ïï¨àËÄâÌπÙÅÕïµÖπÖÃÅÕïù’•ëÖÃÅëÖ∏Å±ÑÅ…ïçΩµ¡ïπÕÑ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿ÿàËÄâ	ΩπºÅïπ—…îÅ±ÖÃÅÌÕ—Ö…—ÙÅ‰Å±ÖÃÅÌïπëÙÅï∏ÅÌëÖÂÕÙÅìµÖÃÅÕï±ïçç•ΩπÖëΩÃ∏à∞(ÄÄÄÄÄÄÄÄâ±¿¿‹àËÄâ5•ÕßÕ∏ÅÌπÖµïÙËÅÖ±çÖπÈÑÅÌ—Ö…ùï—ÙÅï∏ÅÌëÖÂÕÙÅìµÖÃ∏à(ÄÄÄÄÄÅÙ(ÄÄÄÅÙ∞(ÄÄÄÄâÕÖŸïêàËÅÏ(ÄÄÄÄÄÄâë…Öô–àËÄâ	Ω……ÖëΩ»Åù’Ö…ëÖëº∏à∞(ÄÄÄÄÄÄâÖç—•ŸÖ—ïêàËÄâA…Ωù…ÖµÑÅÖç—•ŸÖëº∏à∞(ÄÄÄÄÄÄâ¡Ö’ÕïêàËÄâA…Ωù…ÖµÑÅï∏Å¡Ö’ÕÑ∏Å1ΩÃÅç±•ïπ—ïÃÅπºÅùÖπÖ∏ÅπÖëÑÅ°ÖÕ—ÑÅ≈’îÅ°ÖÂÑÅ’πºÅÖç—•Ÿº∏à∞(ÄÄÄÄÄÄâ…ï—•…ïêàËÄâA…Ωù…ÖµÑÅ…ï—•…Öëº∏à(ÄÄÄÅÙ∞(ÄÄÄÄâï……Ω…ÃàËÅÏ(ÄÄÄÄÄÄâ9=}	UM%9MLàËÄâ9ºÅ°Ö‰Å’∏ÅπïùΩç•ºÅÖç—•Ÿº∏à∞(ÄÄÄÄÄÄâU9Y%1	1àËÄâÕ—îÅ¡…Ωù…ÖµÑÅπºÅïÕ”ÑÅë•Õ¡Ωπ•â±î∏à∞(ÄÄÄÄÄÄâ%9Y1%àËÄâΩ……•ùîÅ±ÑÅçΩπô•ù’…ÖçßÕ∏∏à∞(ÄÄÄÄÄÄâ=]9I}IEU%IàËÄâMΩ±ºÅï∞Å¡…Ω¡•ï—Ö…•ºÅëï∞ÅπïùΩç•ºÅ¡’ïëîÅ°Öçï…±º∏à∞(ÄÄÄÄÄÄâ9=Q}11=]àËÄâÕ—îÅçÖµâ•ºÅπºÅïÕ”ÑÅ¡ï…µ•—•ëºÅï∏Åï∞ÅïÕ—ÖëºÅÖç—’Ö∞Åëï∞Å¡…Ωù…ÖµÑ∏à∞(ÄÄÄÄÄÄâ%1àËÄâ±ùºÅÕÖ±ßÃÅµÖ∞∏Å%π”•π—Ö±ºÅëîÅπ’ïŸº∏à∞(ÄÄÄÄÄÄâ=9%I5}IEU%IàËÄâ5Ö…çÑÅ±ÑÅçÖÕ•±±ÑÅëîÅçΩπô•…µÖçßÕ∏∏à(ÄÄÄÅÙ∞(ÄÄÄÄâ•ÕÕ’ïÃàËÅÏ(ÄÄÄÄÄÄâùïπï…•åàËÄâIïŸ•ÕÑÅïÕ—îÅŸÖ±Ω»∏à∞(ÄÄÄÄÄÄâ•πŸÖ±•ë}—Â¡îàËÄâ%π—…Ωë’çîÅ’∏ÅŸÖ±Ω»Åëï∞Å—•¡ºÅçΩ……ïç—º∏à∞(ÄÄÄÄÄÄâ—ΩΩ}ÕµÖ±∞àËÄâÕ—îÅŸÖ±Ω»ÅïÃÅëïµÖÕ•ÖëºÅ¡ï≈’ó≈º∏à∞(ÄÄÄÄÄÄâ—ΩΩ}â•úàËÄâÕ—îÅŸÖ±Ω»ÅïÃÅëïµÖÕ•ÖëºÅù…Öπëî∏à∞(ÄÄÄÄÄÄâ•πŸÖ±•ë}ŸÖ±’îàËÄâÕ—îÅŸÖ±Ω»ÅπºÅïÕ”ÑÅ¡ï…µ•—•ëº∏à∞(ÄÄÄÄÄÄâ•πŸÖ±•ë}ôΩ…µÖ–àËÄâÕ—îÅŸÖ±Ω»ÅπºÅ—•ïπîÅï∞ÅôΩ…µÖ—ºÅçΩ……ïç—º∏à∞(ÄÄÄÄÄÄâç’Õ—Ω¥àËÄâIïŸ•ÕÑÅïÕ—îÅŸÖ±Ω»∏à∞(ÄÄÄÄÄÄâ’π…ïçΩùπ•Èïë}≠ïÂÃàËÄâÖµ¡ºÅ•πïÕ¡ï…Öëº∏à∞(ÄÄÄÄÄÄâQ==}59e}%51LàËÄâïµÖÕ•ÖëΩÃÅëïç•µÖ±ïÃÅ¡Ö…ÑÅ—‘ÅµΩπïëÑ∏à∞(ÄÄÄÄÄÄâ%9Y1%}=I5PàËÄâ%π—…Ωë’çîÅ’∏ÅªÈµï…ºÅÕïπç•±±º∏à∞(ÄÄÄÄÄÄâ9=Q}A=M%Q%YàËÄâïâîÅÕï»ÅµÖÂΩ»Å≈’îÅçï…º∏à∞(ÄÄÄÄÄÄâQ==}1IàËÄâÕ—îÅŸÖ±Ω»ÅÕ’¡ï…ÑÅï∞Å∑Ö·•µº∏à∞(ÄÄÄÄÄÄâ%9Y1%}IQàËÄâ%π—…Ωë’çîÅ’πÑÅ—ÖÕÑÅ€Ö±•ëÑ∏à∞(ÄÄÄÄÄÄâ9=Q}M9%9àËÄâ1ΩÃÅ’µâ…Ö±ïÃÅëïâï∏ÅÕ’â•»ËÅçÖëÑÅ’πºÅµÖÂΩ»Å≈’îÅï∞ÅÖπ—ï…•Ω»∏à∞(ÄÄÄÄÄÄâ=YI1@àËÄâ1ÖÃÅô…Öπ©ÖÃÅ°Ω…Ö…•ÖÃÅπºÅëïâï∏ÅÕΩ±Ö¡Ö…Õî∏à∞(ÄÄÄÄÄÄâ	}]%9=\àËÄâUπÑÅô…Öπ©ÑÅëïâîÅ—ï…µ•πÖ»ÅëïÕ¡◊•ÃÅëîÅïµ¡ïÈÖ»Åï∞Åµ•ÕµºÅìµÑ∏à∞(ÄÄÄÄÄÄâ	}I9àËÄâ1ÑÅôïç°ÑÅô•πÖ∞ÅπºÅ¡’ïëîÅÕï»ÅÖπ—ï…•Ω»ÅÑÅ±ÑÅ•π•ç•Ö∞∏à∞(ÄÄÄÄÄÄâUA1%QàËÄâ1ΩÃÅπΩµâ…ïÃÅëïâï∏ÅÕï»ÉÈπ•çΩÃ∏à∞(ÄÄÄÄÄÄâ9=Q}AA1%	1àËÄâÕ—îÅÖ©’Õ—îÅπºÅÕîÅÖ¡±•çÑÅÖ≈◊¥∏à∞(ÄÄÄÄÄÄâI]I}9=Q}=U9àËÄâ±•ùîÅ’πÑÅ…ïçΩµ¡ïπÕÑÅÖç—•ŸÑÅëîÅ—‘ÅçÖ”Ö±Ωùº∏à∞(ÄÄÄÄÄÄâAI=I5}U9Y%1	1àËÄâÕ—îÅ¡…Ωù…ÖµÑÅπºÅïÕ”ÑÅë•Õ¡Ωπ•â±î∏à∞(ÄÄÄÄÄÄâÕï…Ÿï»àËÄâ∞ÅÕï…Ÿ•ëΩ»ÅπºÅÖçï¡”ÃÅïÕ—ÑÅçΩπô•ù’…ÖçßÕ∏∏à(ÄÄÄÅÙ∞(ÄÄÄÄâ°•Õ—Ω…‰àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâ!•Õ—Ω…•Ö∞Åëï∞Å¡…Ωù…ÖµÑà∞(ÄÄÄÄÄÄâŸï…Õ•ΩπÃàËÄâÌçΩ’π–∞Å¡±’…Ö∞∞ÅΩπîÅÏåÅŸï…ÕßÕ∏ÅëîÅçΩπô•ù’…ÖçßÕ∏ÅçΩπÕï…ŸÖëÖÙÅΩ—°ï»ÅÏåÅŸï…Õ•ΩπïÃÅëîÅçΩπô•ù’…ÖçßÕ∏ÅçΩπÕï…ŸÖëÖÕıÙà∞(ÄÄÄÄÄÄâïŸïπ—ÃàËÅÏ(ÄÄÄÄÄÄÄÄâç…ïÖ—ïêàËÄâ…ïÖëºà∞(ÄÄÄÄÄÄÄÄâŸï…Õ•Ωπ}ç…ïÖ—ïêàËÄâ9’ïŸÑÅŸï…ÕßÕ∏ÅëîÅçΩπô•ù’…ÖçßÕ∏à∞(ÄÄÄÄÄÄÄÄâŸÖ±•ëÖ—ïêàËÄâYÖ±•ëÖëºà∞(ÄÄÄÄÄÄÄÄâÖç—•ŸÖ—ïêàËÄâç—•ŸÖëºà∞(ÄÄÄÄÄÄÄÄâëïÖç—•ŸÖ—ïêàËÄâ∏Å¡Ö’ÕÑà∞(ÄÄÄÄÄÄÄÄâ…ï—•…ïêàËÄâIï—•…Öëºà∞(ÄÄÄÄÄÄÄÄâÕ›•—ç°ïë}—ºàËÄâç—•ŸÖëºÅçΩµºÅπ’ïŸºÅ¡…Ωù…ÖµÑà∞(ÄÄÄÄÄÄÄÄâÕ›•—ç°ïë}ô…Ω¥àËÄâM’Õ—•—’•ëºÅ¡Ω»ÅΩ—…ºÅ¡…Ωù…ÖµÑà∞(ÄÄÄÄÄÄÄÄâ±ïùÖçÂ}âÖç≠ô•±∞àËÄâ…ïÖëºÅÑÅ¡Ö…—•»ÅëîÅ—’ÃÅ…ïù±ÖÃÅëîÅùÖπÖπç•ÑÅï·•Õ—ïπ—ïÃà(ÄÄÄÄÄÅÙ(ÄÄÄÅÙ∞(ÄÄÄÄâôΩ…¥àËÅÏ(ÄÄÄÄÄÄâç°ΩΩÕïIï›Ö…êàËÄâ±•ùîÅ’πÑÅ…ïçΩµ¡ïπÕÑà∞(ÄÄÄÄÄÄâπΩIï›Ö…ëÃàËÄâ…ïÑÅ¡…•µï…ºÅ’πÑÅ…ïçΩµ¡ïπÕÑÅÖç—•ŸÑÅëîÅÖ…”µç’±ºÅù…Ö—•Ã∞ÅëïÕç’ïπ—ºÅºÅç’√Õ∏Ä°•ëï±•ëÖê∞ÅIïçΩµ¡ïπÕÖÃ§ÏÅ±ΩÃÅ¡…ïµ•ΩÃÅÕîÅï±•ùï∏ÅëîÅ—‘ÅçÖ”Ö±Ωùº∏à∞(ÄÄÄÄÄÄâç…ïÖ—ïIï›Ö…ë1•π¨àËÄâ…ïÖ»Å’πÑÅ…ïçΩµ¡ïπÕÑà∞(ÄÄÄÄÄÄâ¡Ω•π—ÕAï…Uπ•–àËÄâA’π—ΩÃÅ¡Ω»ÅÌç’……ïπçÂÙÅùÖÕ—Öëºà∞(ÄÄÄÄÄÄâ¡Ω•π—ÕAï…Uπ•—!•π–àËÄâπ—ï…ºÅºÅëïç•µÖ∞∞Å¡Ω»Åï©ïµ¡±ºÄƒ∞‘∏Å1ÖÃÅô…Öçç•ΩπïÃÅëîÅ¡’π—ºÅÕîÅëïÕçÖ…—Ö∏∏à∞(ÄÄÄÄÄÄâ¡Ω•π—ÕAï…°ïç≠•∏àËÄâA’π—ΩÃÅ¡Ω»Å…ïù•Õ—…ºÅëîÅŸ•Õ•—Ñà∞(ÄÄÄÄÄÄâ¡Ω•π—ÕAï…°ïç≠•π!•π–àËÄâA’π—ΩÃÅ¡Ω»ÅçÖëÑÅ…ïù•Õ—…ºÅçΩ∏ÅEHÏÄ¿Å¡Ö…ÑÅπ•πù’πº∏à∞(ÄÄÄÄÄÄâ¡Ω•π—ÕAï…A’…ç°ÖÕîàËÄâA’π—ΩÃÅ¡Ω»ÅçΩµ¡…ÑÅ€Ö±•ëÑà∞(ÄÄÄÄÄÄâ¡Ω•π—ÕAï…A’…ç°ÖÕï!•π–àËÄâ1ΩÃÅµ•ÕµΩÃÅ¡Ö…ÑÅçÖëÑÅçΩµ¡…ÑÅ€Ö±•ëÑ∞ÅÕïÑÅç’Ö∞ÅÕïÑÅï∞Å•µ¡Ω…—î∏à∞(ÄÄÄÄÄÄâµ•π•µ’µµΩ’π–àËÄâΩµ¡…ÑÅ∑µπ•µÑÄ°Ìç’……ïπçÂÙ∞ÅΩ¡ç•ΩπÖ∞§à∞(ÄÄÄÄÄÄâµ•π•µ’µµΩ’π—!•π–àËÄâ1ÖÃÅçΩµ¡…ÖÃÅ¡Ω»ÅëïâÖ©ºÅëîÅïÕ—îÅ•µ¡Ω…—îÅπºÅùÖπÖ∏ÅπÖëÑ∏à∞(ÄÄÄÄÄÄâç°ïç≠•π•Õ—•πç–àËÄâA’π—ΩÃÅ¡Ω»Å…ïù•Õ—…ºÅëîÅŸ•Õ•—ÑÄ°Ö¡Ö…—îÅëîÅ±ÖÃÅçΩµ¡…ÖÃ§ÏÄ¿Å¡Ö…ÑÅπ•πù’πº∏à∞(ÄÄÄÄÄÄâÕ—Öµ¡Q°…ïÕ°Ω±êàËÄâMï±±ΩÃÅ¡Ω»Å—Ö…©ï—Ñà∞(ÄÄÄÄÄÄâÕ—Öµ¡Q°…ïÕ°Ω±ë!•π–àËÄâ1ÑÅ—Ö…©ï—ÑÅÕîÅçΩµ¡±ï—ÑÅçΩ∏ÅïÕ—ÑÅçÖπ—•ëÖêÅëîÅÕï±±ΩÃÄ†»ÅÑÄ‘¿§∏ÅU∏ÅÕï±±ºÅ¡Ω»Å…ïç•âºÅ€Ö±•ëº∏à∞(ÄÄÄÄÄÄâô…ïï%—ïµIï›Ö…êàËÄâIïçΩµ¡ïπÕÑÅëîÅÖ…”µç’±ºÅù…Ö—•Ãà∞(ÄÄÄÄÄÄâô…ïï%—ïµ!•π–àËÄâUπÑÅ…ïçΩµ¡ïπÕÑÅÖç—•ŸÑÅëîÅÖ…”µç’±ºÅù…Ö—•ÃÅëîÅ—‘ÅçÖ”Ö±Ωùº∏à∞(ÄÄÄÄÄÄâÕ—Öµ¡5•π•µ’µ!•π–àËÄâ1ΩÃÅ…ïç•âΩÃÅ¡Ω»ÅëïâÖ©ºÅëîÅïÕ—îÅ•µ¡Ω…—îÅπºÅëÖ∏ÅÕï±±º∏à∞(ÄÄÄÄÄÄâÕ—Öµ¡·¡•…‰àËÄâÖë’ç•ëÖêÅëîÅ±ΩÃÅÕï±±ΩÃà∞(ÄÄÄÄÄÄâÕ—Öµ¡·¡•…Â!•π–àËÄâïâïÃÅï±ïù•»ËÅ±ΩÃÅÕï±±ΩÃÅπ’πçÑÅçÖë’çÖ∏ÅºÅçÖë’çÖ∏Å—…ÖÃÅ’∏ÅªÈµï…ºÅëîÅìµÖÃ∏à∞(ÄÄÄÄÄÄâï·¡•…Â9ïŸï»àËÄâ9’πçÑÅçÖë’çÖ∏à∞(ÄÄÄÄÄÄâï·¡•…ÂÖÂÃàËÄâÖë’çÖ∏Å—…ÖÃÅ’∏ÅªÈµï…ºÅëîÅìµÖÃà∞(ÄÄÄÄÄÄâï·¡•…ÂÖÂÕ1Öâï∞àËÄâµÖÃÅëïÕëîÅï∞Å¡…•µï»ÅÕï±±ºà∞(ÄÄÄÄÄÄâ…ïÕï—=πΩµ¡±ï—•Ω∏àËÄâ∞ÅçΩµ¡±ï—Ö»Å’πÑÅ—Ö…©ï—Ñ∞Åï∞Åç±•ïπ—îÅùÖπÑÅ±ÑÅ…ïçΩµ¡ïπÕÑÅ‰Åïµ¡•ïÈÑÅΩ—…ÑÅëïÕëîÅçï…º∏à∞(ÄÄÄÄÄÄâµ•±ïÕ—Ωπï5ï—…•åàËÄâQ•¡ºÅëîÅ°•—ºà∞(ÄÄÄÄÄÄâπΩ—Q•ï»àËÄâ1ΩÃÅ°•—ΩÃÅëïÕâ±Ω≈’ïÖ∏Å…ïçΩµ¡ïπÕÖÃ∏Å9ºÅÕΩ∏Åπ•Ÿï±ïÃÅëîÅµïµâ…ïœµÑÅ‰Åπ’πçÑÅçÖµâ•Ö∏Åï∞Åπ•Ÿï∞Åëï∞Åç±•ïπ—î∏à∞(ÄÄÄÄÄÄâµï—…•çA’…ç°ÖÕïÃàËÄâ;Èµï…ºÅëîÅçΩµ¡…ÖÃà∞(ÄÄÄÄÄÄâµï—…•çY•Õ•—ÃàËÄâ;Èµï…ºÅëîÅŸ•Õ•—ÖÃÄ°…ïù•Õ—…ΩÃ§à∞(ÄÄÄÄÄÄâµï—…•çM¡ïπêàËÄâQΩ—Ö∞ÅùÖÕ—ÖëºÄ°Ìç’……ïπçÂÙ§à∞(ÄÄÄÄÄÄâµ•±ïÕ—ΩπïÃàËÄâ!•—ΩÃà∞(ÄÄÄÄÄÄâ—°…ïÕ°Ω±êàËÄâ!•—ºÅÌπÙËÅ’µâ…Ö∞à∞(ÄÄÄÄÄÄâÖÕçïπë•πù!•π–àËÄâÖëÑÅ’µâ…Ö∞ÅëïâîÅÕï»ÅµÖÂΩ»Å≈’îÅï∞ÅÖπ—ï…•Ω»∏à∞(ÄÄÄÄÄÄâµ•±ïÕ—ΩπïIï›Ö…êàËÄâ!•—ºÅÌπÙËÅ…ïçΩµ¡ïπÕÑà∞(ÄÄÄÄÄÄâÖëëIΩ‹àËÄâ≈Öë•»Å°•—ºà∞(ÄÄÄÄÄÄâ…ïµΩŸïIΩ‹àËÄâE’•—Ö»Åï∞ÉÈ±—•µºà∞(ÄÄÄÄÄÄâÕ—…ïÖ≠Aï…•ΩêàËÄâAïÀµΩëºà∞(ÄÄÄÄÄÄâ¡ï…•ΩëÖ‰àËÄâµÖÃà∞(ÄÄÄÄÄÄâ¡ï…•Ωë]ïï¨àËÄâMïµÖπÖÃÄ°ëîÅ±’πïÃÅÑÅëΩµ•πùº§à∞(ÄÄÄÄÄÄâ…ï≈’•…ïëAï…•ΩëÃàËÄâAïÀµΩëΩÃÅÕïù’•ëΩÃà∞(ÄÄÄÄÄÄâ…ï≈’•…ïëAï…•ΩëÕ!•π–àËÄâîÄ»ÅÑÄÃÿ‘∏à∞(ÄÄÄÄÄÄâù…ÖçïAï…•ΩëÃàËÄâAïÀµΩëΩÃÅ¡ï…ë•ëΩÃÅ¡ï…µ•—•ëΩÃà∞(ÄÄÄÄÄÄâù…Öçï!•π–àËÄà¿ÅÕ•ùπ•ô•çÑÅÕ•∏Å°’ïçΩÃÏÅ°ÖÕ—ÑÄÃ∏à∞(ÄÄÄÄÄÄâÕ—…ïÖ≠Ÿ•ëïπçîàËÄâE◊§Åç’ïπ—Ñà∞(ÄÄÄÄÄÄâ±ΩçÖ±Q•µï9Ω—îàËÄâ1ΩÃÅìµÖÃÅ‰Å±ÖÃÅÕïµÖπÖÃÅ’ÕÖ∏Å±ÑÅÈΩπÑÅ°Ω…Ö…•ÑÅëîÅ—‘ÅπïùΩç•º∏à∞(ÄÄÄÄÄÄâïŸ•ëïπçïY•Õ•–àËÄâU∏Å…ïù•Õ—…ºÅëîÅŸ•Õ•—ÑÅçΩ∏ÅEHà∞(ÄÄÄÄÄÄâïŸ•ëïπçïA’…ç°ÖÕîàËÄâUπÑÅçΩµ¡…ÑÅ€Ö±•ëÑà∞(ÄÄÄÄÄÄâÕ—…ïÖ≠Iï›Ö…êàËÄâIïçΩµ¡ïπÕÑà∞(ÄÄÄÄÄÄâïôôïç—•Ÿï…Ω¥àËÄâµ¡•ïÈÑÅï∞Ä°Ω¡ç•ΩπÖ∞§à∞(ÄÄÄÄÄÄâïôôïç—•ŸïUπ—•∞àËÄâQï…µ•πÑÅï∞Ä°Ω¡ç•ΩπÖ∞§à∞(ÄÄÄÄÄÄâ±ΩçÖ±Ö—ï!•π–àËÄâ1ÖÃÅôïç°ÖÃÅïÕ”Ö∏Åï∏Å±ÑÅÈΩπÑÅ°Ω…Ö…•ÑÅëîÅ—‘ÅπïùΩç•º∏à∞(ÄÄÄÄÄÄâ›•πëΩ›ÃàËÄâ…Öπ©ÖÃÅëîÅ°Ω…ÖÃÅŸÖ±±îà∞(ÄÄÄÄÄÄâ›•πëΩ›Õ!•π–àËÄâ1ÖÃÅ°Ω…ÖÃÅÕΩ∏Å±ÑÅ°Ω…ÑÅ±ΩçÖ∞ÅëîÅ—‘ÅπïùΩç•º∏Å1ÖÃÅô…Öπ©ÖÃÅπºÅëïâï∏ÅÕΩ±Ö¡Ö…ÕîÏÅë•Ÿ•ëîÅ’πÑÅ≈’îÅç…’çîÅ±ÑÅµïë•ÖπΩç°î∏à∞(ÄÄÄÄÄÄâ›•πëΩ›ÖÂÃàËÄâµÖÃÅëîÅ±ÑÅô…Öπ©ÑÅÌπÙà∞(ÄÄÄÄÄÄâëÖ‰ƒàËÄâ1’∏à∞(ÄÄÄÄÄÄâëÖ‰»àËÄâ5Ö»à∞(ÄÄÄÄÄÄâëÖ‰ÃàËÄâ5ß§à∞(ÄÄÄÄÄÄâëÖ‰–àËÄâ)’îà∞(ÄÄÄÄÄÄâëÖ‰‘àËÄâY•îà∞(ÄÄÄÄÄÄâëÖ‰ÿàËÄâOÖàà∞(ÄÄÄÄÄÄâëÖ‰‹àËÄâΩ¥à∞(ÄÄÄÄÄÄâ›•πëΩ›M—Ö…–àËÄâïÕëîà∞(ÄÄÄÄÄÄâ›•πëΩ›πêàËÄâ!ÖÕ—ÑÄ°πºÅ•πç±’•ëÑ§à∞(ÄÄÄÄÄÄââΩπ’ÕQÂ¡îàËÄâQ•¡ºÅëîÅâΩπºà∞(ÄÄÄÄÄÄââΩπ’Õ5’±—•¡±•ï»àËÄâ5’±—•¡±•çÖëΩ»ÅëîÅ±ΩÃÅ¡’π—ΩÃÅâÖÕîà∞(ÄÄÄÄÄÄââΩπ’Õ•·ïêàËÄâA’π—ΩÃÅëîÅâΩπºÅô•©ΩÃà∞(ÄÄÄÄÄÄââΩπ’ÕYÖ±’îàËÄâYÖ±Ω»Åëï∞ÅâΩπºà∞(ÄÄÄÄÄÄââΩπ’ÕYÖ±’ï!•π–àËÄâU∏Åµ’±—•¡±•çÖëΩ»ÅëîÄƒÅÑÄƒ¿∞ÅºÅ’∏ÅªÈµï…ºÅïπ—ï…ºÅëîÅ¡’π—ΩÃ∏à∞(ÄÄÄÄÄÄâÖëë]•πëΩ‹àËÄâ≈Öë•»Åô…Öπ©Ñà∞(ÄÄÄÄÄÄâ…ïµΩŸï]•πëΩ‹àËÄâE’•—Ö»Å±ÑÉÈ±—•µÑà∞(ÄÄÄÄÄÄâç’……ïπçÂ9Ω—îàËÄâ1ΩÃÅ•µ¡Ω…—ïÃÅïÕ”Ö∏Åï∏ÅÌç’……ïπçÂÙ∏Å∞ÅÕï…Ÿ•ëΩ»Åëïç•ëîÅ±ÑÅï±ïù•â•±•ëÖêÅÕïüÈ∏Å±ÑÅ°Ω…ÑÅëîÅ±ÑÅçΩµ¡…ÑÏÅ’∏ÅçÖ©ï…ºÅπºÅ¡’ïëîÅçÖµâ•Ö…±Ñ∏à∞(ÄÄÄÄÄÄâµ•ÕÕ•ΩπÃàËÄâ5•Õ•ΩπïÃà∞(ÄÄÄÄÄÄâµ•ÕÕ•ΩπÕ!•π–àËÄâÖëÑÅµ•ÕßÕ∏Å—•ïπîÅ’πÑÅµï—Ñ∞Å’πÑÅôïç°ÑÅ≥µµ•—îÅçΩπ—ÖëÑÅëïÕëîÅ±ÑÅ¡…•µï…ÑÅÖç—•Ÿ•ëÖêÅ€Ö±•ëÑÅëï∞Åç±•ïπ—îÅ‰Å’πÑÅ…ïçΩµ¡ïπÕÑ∏Å1ÖÃÅŸÖ±Ω…Öç•ΩπïÃÅ‰Å…ïÕó≈ÖÃÅπ’πçÑÅ¡’ïëï∏ÅÕï»Å’πÑÅµï—Ñ∏à∞(ÄÄÄÄÄÄâµ•ÕÕ•Ωπ-ï‰àËÄâ9Ωµâ…îÅëîÅ±ÑÅµ•ÕßÕ∏à∞(ÄÄÄÄÄÄâµ•ÕÕ•Ωπ-ïÂ!•π–àËÄâ5•ªÈÕç’±ÖÃ∞ÅªÈµï…ΩÃÅ‰Åù’•ΩπïÃ∞Å¡Ω»Åï©ïµ¡±ºÅ—…ïÃµï∏µÕ•ï—î∏à∞(ÄÄÄÄÄÄâµ•ÕÕ•Ωπ=â©ïç—•ŸîàËÄâ5ï—Ñà∞(ÄÄÄÄÄÄâΩâ©ïç—•ŸïA’…ç°ÖÕïÃàËÄâ;Èµï…ºÅëîÅçΩµ¡…ÖÃà∞(ÄÄÄÄÄÄâΩâ©ïç—•ŸïM¡ïπêàËÄâQΩ—Ö∞ÅùÖÕ—ÖëºÄ°Ìç’……ïπçÂÙ§à∞(ÄÄÄÄÄÄâΩâ©ïç—•ŸïY•Õ•—ÃàËÄâ;Èµï…ºÅëîÅŸ•Õ•—ÖÃà∞(ÄÄÄÄÄÄâµ•ÕÕ•ΩπQÖ…ùï–àËÄâ=â©ï—•Ÿºà∞(ÄÄÄÄÄÄâµ•ÕÕ•ΩπÖÂÃàËÄâµÖÃÅ¡Ö…ÑÅçΩµ¡±ï—Ö…±Ñà∞(ÄÄÄÄÄÄâµ•ÕÕ•ΩπÖÂÕ!•π–àËÄâîÄƒÅÑÄÃÿ‘∏à∞(ÄÄÄÄÄÄâµ•ÕÕ•Ωπ5•π•µ’µ!•π–àËÄâMΩ±ºÅ¡Ö…ÑÅµï—ÖÃÅëîÅçΩµ¡…ÖÃ∏à∞(ÄÄÄÄÄÄâµ•ÕÕ•ΩπIï›Ö…êàËÄâIïçΩµ¡ïπÕÑà∞(ÄÄÄÄÄÄâÖëë5•ÕÕ•Ω∏àËÄâ≈Öë•»Åµ•ÕßÕ∏à∞(ÄÄÄÄÄÄâ…ïµΩŸï5•ÕÕ•Ω∏àËÄâE’•—Ö»Å±ÑÉÈ±—•µÑà(ÄÄÄÅÙ(ÄÅÙ∞(ÄÄâ¡’…ç°ÖÕïÃàËÅÏ(ÄÄÄÄâ—•—±îàËÄâΩµ¡…ÖÃÅ‰Å…ïŸï…Õ•ΩπïÃà∞(ÄÄÄÄâÕ’â—•—±îàËÄâIïŸ•ÕÑÅ’πÑÅçΩµ¡…ÑÅ‰Å…ï€ÕçÖ±ÑÅÕ§Åô’îÅ…ïïµâΩ±ÕÖëÑÅºÅ…ïù•Õ—…ÖëÑÅ¡Ω»Åï……Ω»∏Å1ÖÃÅ…ïŸï…Õ•ΩπïÃÅπ’πçÑÅâΩ……Ö∏ÅπÖëÑËÅï∞Å°•Õ—Ω…•Ö∞ÅÕîÅçΩπÕï…ŸÑ∏à∞(ÄÄÄÄâïµ¡—‰àËÄâ9ºÅ°Ö‰ÅçΩµ¡…ÖÃÅ≈’îÅµΩÕ—…Ö»∏à∞(ÄÄÄÄâ’ππÖµïêàËÄâ±•ïπ—îà∞(ÄÄÄÄâ…ïŸ•ï‹àËÄâIïŸ•ÕÖ»à∞(ÄÄÄÄâëï—Ö•±ÃàËÄâï—Ö±±ïÃà∞(ÄÄÄÄâ¡…ïŸ•Ω’ÃàËÄâπ—ï…•Ω»à∞(ÄÄÄÄâπï·–àËÄâM•ù’•ïπ—îà∞(ÄÄÄÄâ…ïŸï…ÕïQ•—±îàËÄâIïŸï…—•»Å’πÑÅçΩµ¡…Ñà∞(ÄÄÄÄââÖç¨àËÄâYΩ±Ÿï»ÅÑÅçΩµ¡…ÖÃà∞(ÄÄÄÄâçΩ±’µπÃàËÅÏ(ÄÄÄÄÄÄâëÖ—îàËÄâïç°Ñà∞(ÄÄÄÄÄÄâç’Õ—Ωµï»àËÄâ±•ïπ—îà∞(ÄÄÄÄÄÄâÖµΩ’π–àËÄâ%µ¡Ω…—îà∞(ÄÄÄÄÄÄâ¡Ω•π—ÃàËÄâA’π—ΩÃÅùÖπÖëΩÃà∞(ÄÄÄÄÄÄâÕ—Ö—’ÃàËÄâÕ—Öëºà∞(ÄÄÄÄÄÄâÖç—•Ω∏àËÄâççßÕ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâÕ—Ö—’ÃàËÅÏ(ÄÄÄÄÄÄâçΩπô•…µïêàËÄâΩπô•…µÖëÑà∞(ÄÄÄÄÄÄâ…ïô’πëïêàËÄâIïïµâΩ±ÕÖëÑà∞(ÄÄÄÄÄÄâ…ïŸï…ÕïêàËÄâIïŸï…—•ëÑà(ÄÄÄÅÙ∞(ÄÄÄÄâô•±—ï…ÃàËÅÏ(ÄÄÄÄÄÄâ±Öâï∞àËÄâ•±—…Ö»ÅçΩµ¡…ÖÃà∞(ÄÄÄÄÄÄâÖ±∞àËÄâQΩëÖÃà∞(ÄÄÄÄÄÄâçΩπô•…µïêàËÄâΩπô•…µÖëÖÃà∞(ÄÄÄÄÄÄâ…ïŸï…ÕïêàËÄâIïŸï…—•ëÖÃÄ°°•Õ—Ω…•Ö∞§à(ÄÄÄÅÙ∞(ÄÄÄÄâëï—Ö•∞àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâΩµ¡…ÑÅΩ…•ù•πÖ∞à∞(ÄÄÄÄÄÄâç°Öππï∞àËÄâÖπÖ∞à∞(ÄÄÄÄÄÄâ¡Ω•π—ÕÖ…πïêàËÄâA’π—ΩÃÅùÖπÖëΩÃà(ÄÄÄÅÙ∞(ÄÄÄÄâ•µ¡Öç–àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâE◊§Å°ÖÀÑÅ…ïŸï…—•»ÅïÕ—ÑÅçΩµ¡…Ñà∞(ÄÄÄÄÄÄâ¡Ω•π—ÃàËÄâMîÅ…ï—•…ÖÀÖ∏ÅÌçΩ’π–∞Å¡±’…Ö∞∞ÅΩπîÅÏåÅ¡’π—ΩÙÅΩ—°ï»ÅÏåÅ¡’π—ΩÕıÙÅëï∞ÅÕÖ±ëºÅëï∞Åç±•ïπ—î∏à∞(ÄÄÄÄÄÄâÕ°Ω…—ôÖ±∞àËÄâÌçΩ’π–∞Å¡±’…Ö∞∞ÅΩπîÅÏåÅ¡’π—ΩÙÅΩ—°ï»ÅÏåÅ¡’π—ΩÕıÙÅπºÅÕîÅ¡’ïëï∏Å…ï—•…Ö»Å¡Ω…≈’îÅï∞Åç±•ïπ—îÅÂÑÅ±ΩÃÅùÖÕ”Ã∏Å∞ÅÕÖ±ëºÅÕîÅëï—•ïπîÅï∏Åçï…ºÅ‰Å≈’ïëÑÅ…ïù•Õ—…Öëº∏à∞(ÄÄÄÄÄÄâπΩIï›Ö…ëÃàËÄâ9ºÅÕîÅŸîÅÖôïç—ÖëÑÅπ•πù’πÑÅ…ïçΩµ¡ïπÕÑÅùÖπÖëÑ∏à∞(ÄÄÄÄÄÄâ…ïŸΩ≠ïêàËÄâIïçΩµ¡ïπÕÑÅùÖπÖëÑÅ…ï—•…ÖëÑÄ°áÈ∏ÅπºÅ…ïç•â•ëÑ§ËÅÌ…ï›Ö…ëÙà∞(ÄÄÄÄÄÄâÖ±…ïÖëÂUÕïêàËÄâIïçΩµ¡ïπÕÑÅÂÑÅïπ—…ïùÖëÑ∞Å¡Ω»Å±ºÅ≈’îÅÕîÅµÖπ—•ïπîËÅÌ…ï›Ö…ëÙ∏ÅÕ—ÑÅ…ïŸï…ÕßÕ∏Å≈’ïëÖÀÑÅµÖ…çÖëÑÅ¡Ö…ÑÅ…ïŸ•ÕßÕ∏∏à∞(ÄÄÄÄÄÄâô…ΩÈï∏àËÄâU∏Å¡…Ωù…ÖµÑÅëïÕÖç—•ŸÖëºÅçΩπÕï…ŸÑÅÕ‘Å¡…Ωù…ïÕºÅÕ•∏ÅçÖµâ•ΩÃ∏à∞(ÄÄÄÄÄÄâ…’±ïÃàËÄâIïù±ÖÃÅëï∞Å¡…Ω¡•ï—Ö…•ºËÅ’πÑÅ…ïçΩµ¡ïπÕÑÅÂÑÅïπ—…ïùÖëÑÅÕîÅµÖπ—•ïπî∞Åï∞ÅÕÖ±ëºÅëîÅ¡’π—ΩÃÅπ’πçÑÅâÖ©ÑÅëîÅçï…ºÅ‰Å±ΩÃÅçÖ©ï…ΩÃÅπºÅ¡’ïëï∏Å…ïŸï…—•»ÅçΩµ¡…ÖÃ∏à∞(ÄÄÄÄÄÄâ’πÖŸÖ•±Öâ±îàËÄâ9ºÅÕîÅ¡’ëºÅçÖ±ç’±Ö»Åï∞Å•µ¡Öç—º∞Å¡Ω»Å±ºÅ≈’îÅïÕ—ÑÅçΩµ¡…ÑÅπºÅÕîÅ¡’ïëîÅ…ïŸï…—•»ÅëïÕëîÅÖ≈◊¥ÅÖ°Ω…Ñ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâôΩ…¥àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâIïŸï…—•»ÅïÕ—ÑÅçΩµ¡…Ñà∞(ÄÄÄÄÄÄâ…ïÖÕΩ∏àËÄâ5Ω—•ŸºÄ°Ωâ±•ùÖ—Ω…•º§à∞(ÄÄÄÄÄÄâ…ïÖÕΩπ!•π–àËÄâîÄÃÅÑÄ»¿¿ÅçÖ…Öç—ï…ïÃ∏ÅMîÅù’Ö…ëÑÅçΩ∏Å±ÑÅ…ïŸï…ÕßÕ∏∏à∞(ÄÄÄÄÄÄâçΩπô•…¥àËÄâπ—•ïπëºÅ≈’îÅïÕ—ºÅ…ïŸ•ï…—îÅ±ÑÅçΩµ¡…ÑÅ‰ÅπºÅÕîÅ¡’ïëîÅëïÕ°Öçï»∏à∞(ÄÄÄÄÄÄâÕ’âµ•–àËÄâIïŸï…—•»ÅçΩµ¡…Ñà∞(ÄÄÄÄÄÄâÕ’âµ•——•πúàËÄâIïŸ•…—•ïπëøäòà(ÄÄÄÅÙ∞(ÄÄÄÄâ…ïÕ’±–àËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâΩµ¡…ÑÅ…ïŸï…—•ëÑà∞(ÄÄÄÄÄÄâ¡Ω•π—ÃàËÄâÌçΩ’π–∞Å¡±’…Ö∞∞ÅΩπîÅÏåÅ¡’π—ºÅ…ï—•…ÖëΩÙÅΩ—°ï»ÅÏåÅ¡’π—ΩÃÅ…ï—•…ÖëΩÕıÙ∏à∞(ÄÄÄÄÄÄâÕ°Ω…—ôÖ±∞àËÄâÌçΩ’π–∞Å¡±’…Ö∞∞ÅΩπîÅÏåÅ¡’π—ºÅπºÅÕîÅ¡’ëºÅ…ï—•…Ö…ÙÅΩ—°ï»ÅÏåÅ¡’π—ΩÃÅπºÅÕîÅ¡’ë•ï…Ω∏Å…ï—•…Ö…ıÙÄ°ÂÑÅùÖÕ—ÖëΩÃ§∏à∞(ÄÄÄÄÄÄâπïïëÕIïŸ•ï‹àËÄâIï≈’•ï…îÅ…ïŸ•ÕßÕ∏ËÅÕîÅïπ—…ïüÃÅ’πÑÅ…ïçΩµ¡ïπÕÑÅºÅπºÅÕîÅ¡’ë•ï…Ω∏Å…ïç’¡ï…Ö»Å¡’π—ΩÃ∏à(ÄÄÄÅÙ∞(ÄÄÄÄâ…ïŸï…ÕïëIïçΩ…êàËÅÏ(ÄÄÄÄÄÄâ—•—±îàËÄâÕ—ÑÅçΩµ¡…ÑÅô’îÅ…ïŸï…—•ëÑà∞(ÄÄÄÄÄÄâ›°ï∏àËÄâIïŸï…—•ëÑÅï∞ÅÌëÖ—ïÙ∏à∞(ÄÄÄÄÄÄâô•πÖ∞àËÄâUπÑÅ…ïŸï…ÕßÕ∏ÅïÃÅëïô•π•—•ŸÑÅ‰Å≈’ïëÑÅï∏Åï∞Å°•Õ—Ω…•Ö∞∏Å9ºÅÕîÅ¡’ïëîÅ…ï¡ï—•»∏à(ÄÄÄÅÙ∞(ÄÄÄÄâï……Ω…ÃàËÅÏ(ÄÄÄÄÄÄâ9=}	UM%9MLàËÄâ±•ùîÅ¡…•µï…ºÅ’∏ÅπïùΩç•º∏à∞(ÄÄÄÄÄÄâIM=9}IEU%IàËÄâÕç…•âîÅ’∏ÅµΩ—•ŸºÅëîÄÃÅÑÄ»¿¿ÅçÖ…Öç—ï…ïÃ∏à∞(ÄÄÄÄÄÄâ=9%I5}IEU%IàËÄâ5Ö…çÑÅ±ÑÅçΩπô•…µÖçßÕ∏Å¡Ö…ÑÅçΩπ—•π’Ö»∏à∞(ÄÄÄÄÄÄâ1Ie}IYIMàËÄâÕ—ÑÅçΩµ¡…ÑÅÂÑÅô’îÅ…ïŸï…—•ëÑ∏à∞(ÄÄÄÄÄÄâ9=Q}=U9àËÄâ9ºÅÕîÅïπçΩπ—ÀÃÅïÕ—ÑÅçΩµ¡…Ñ∏à∞(ÄÄÄÄÄÄâ9=Q}11=]àËÄâ9ºÅ—•ïπïÃÅ¡ï…µ•ÕºÅ¡Ö…ÑÅ…ïŸï…—•»ÅçΩµ¡…ÖÃ∏à∞(ÄÄÄÄÄÄâ99=Q}IAI=UàËÄâ∞Å¡…Ωù…ïÕºÅëîÅïÕ—îÅç±•ïπ—îÅπºÅÕîÅ¡’ïëîÅ…ïçÖ±ç’±Ö»ÅçΩ∏ÅÕïù’…•ëÖê∞ÅÖœ¥Å≈’îÅ±ÑÅçΩµ¡…ÑÅπºÅÕîÅ…ïŸ•…—ßÃ∏Å©’Õ—ÑÅ±ΩÃÅ¡’π—ΩÃÅµÖπ’Ö±µïπ—î∏à∞(ÄÄÄÄÄÄâ%1àËÄâ9ºÅÕîÅ¡’ëºÅ…ïŸï…—•»Å±ÑÅçΩµ¡…Ñ∏Å9ºÅÕîÅçÖµâßÃÅπÖëÑ∏Å%π”•π—Ö±ºÅëîÅπ’ïŸº∏à(ÄÄÄÅÙ(ÄÅÙ)Ù(
