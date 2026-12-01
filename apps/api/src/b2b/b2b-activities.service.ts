@@ -156,23 +156,31 @@ export class B2bActivitiesService {
     partnershipId: string;
     limit: number;
     before?: string;
+    beforeId?: string;
+    probeMore?: boolean;
   }) {
     return this.db.transaction(async (tx) => {
       await activePartnership(tx, input.businessId, input.partnershipId);
       const conditions = [eq(b2bMessages.partnershipId, input.partnershipId)];
-      if (input.before)
+      if (input.before && input.beforeId) {
+        conditions.push(
+          sql`(${b2bMessages.createdAt} < ${input.before}::timestamptz OR (${b2bMessages.createdAt} = ${input.before}::timestamptz AND ${b2bMessages.id} < ${input.beforeId}::uuid))` as never,
+        );
+      } else if (input.before) {
         conditions.push(sql`${b2bMessages.createdAt} < ${input.before}::timestamptz` as never);
+      }
       const rows = await tx
         .select()
         .from(b2bMessages)
         .where(and(...conditions))
         .orderBy(desc(b2bMessages.createdAt), desc(b2bMessages.id))
-        .limit(input.limit);
-      if (rows.length)
+        .limit(input.limit + (input.probeMore ? 1 : 0));
+      const visibleRows = rows.slice(0, input.limit);
+      if (visibleRows.length)
         await tx
           .insert(b2bMessageReads)
           .values(
-            rows.map((row) => ({
+            visibleRows.map((row) => ({
               messageId: row.id,
               partnershipId: row.partnershipId,
               businessId: input.businessId,
@@ -180,7 +188,7 @@ export class B2bActivitiesService {
             })),
           )
           .onConflictDoNothing();
-      return rows;
+      return input.probeMore ? rows : visibleRows;
     });
   }
 
@@ -367,14 +375,16 @@ export class B2bActivitiesService {
     });
   }
 
-  async listProposals(businessId: string, partnershipId: string) {
+  async listProposals(businessId: string, partnershipId: string, limit = 100, offset = 0) {
     return this.db.transaction(async (tx) => {
       await activePartnership(tx, businessId, partnershipId);
       return tx
         .select()
         .from(b2bProposals)
         .where(eq(b2bProposals.partnershipId, partnershipId))
-        .orderBy(desc(b2bProposals.createdAt), desc(b2bProposals.id));
+        .orderBy(desc(b2bProposals.createdAt), desc(b2bProposals.id))
+        .limit(limit)
+        .offset(offset);
     });
   }
 
@@ -493,7 +503,7 @@ export class B2bActivitiesService {
     return report;
   }
 
-  async listNotifications(businessId: string, userId: string, limit: number) {
+  async listNotifications(businessId: string, userId: string, limit: number, offset = 0) {
     requireAuthoritativeB2bVerification();
     return this.db
       .select({ notification: b2bNotifications, readAt: b2bNotificationReads.readAt })
@@ -507,7 +517,8 @@ export class B2bActivitiesService {
       )
       .where(eq(b2bNotifications.recipientBusinessId, businessId))
       .orderBy(desc(b2bNotifications.createdAt), desc(b2bNotifications.id))
-      .limit(limit);
+      .limit(limit)
+      .offset(offset);
   }
 
   async markNotificationRead(input: {

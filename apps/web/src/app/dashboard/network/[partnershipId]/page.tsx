@@ -28,7 +28,7 @@ export default async function PartnershipWorkspacePage({
   searchParams,
 }: {
   params: Promise<{ partnershipId: string }>;
-  searchParams?: Promise<{ error?: string }>;
+  searchParams?: Promise<{ error?: string; before?: string; beforeId?: string; proposalOffset?: string }>;
 }) {
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
@@ -41,20 +41,27 @@ export default async function PartnershipWorkspacePage({
   const t = await getTranslations('b2b.conversation');
   const filter = await searchParams;
   let messages: Message[] = [];
+  let nextMessageCursor: { before: string; beforeId: string } | null = null;
   let proposals: Proposal[] = [];
+  let proposalsHaveMore = false;
+  const proposalOffsetValue = Number(filter?.proposalOffset ?? 0);
+  const proposalOffset = Number.isSafeInteger(proposalOffsetValue) && proposalOffsetValue >= 0 && proposalOffsetValue <= 100_000 ? proposalOffsetValue : 0;
   let marketingPreference: PartnerMarketingPreference | null = null;
   let unavailable = false;
   try {
     const [messageResult, proposalResult] = await Promise.all([
-      apiFetch<{ data: Message[] }>(`/b2b/partnerships/${partnershipId}/messages?limit=100`, {
-        businessId: business.id,
-      }),
-      apiFetch<{ data: Proposal[] }>(`/b2b/partnerships/${partnershipId}/proposals`, {
+      apiFetch<{ data: Message[]; page: { nextCursor: { before: string; beforeId: string } | null } }>(
+        `/b2b/partnerships/${partnershipId}/messages?${new URLSearchParams({ limit: '100', ...(filter?.before ? { before: filter.before } : {}), ...(filter?.beforeId ? { beforeId: filter.beforeId } : {}) }).toString()}`,
+        { businessId: business.id },
+      ),
+      apiFetch<{ data: Proposal[]; page: { hasMore: boolean } }>(`/b2b/partnerships/${partnershipId}/proposals?limit=20&offset=${proposalOffset}`, {
         businessId: business.id,
       }),
     ]);
     messages = messageResult.data;
+    nextMessageCursor = messageResult.page.nextCursor;
     proposals = proposalResult.data;
+    proposalsHaveMore = proposalResult.page.hasMore;
   } catch {
     unavailable = true;
   }
@@ -133,6 +140,14 @@ export default async function PartnershipWorkspacePage({
           <section className="rounded-xl border p-5">
             <h2 className="text-xl font-semibold">{t('messages')}</h2>
             {!messages.length && <p className="mt-3">{t('empty')}</p>}
+            {nextMessageCursor && (
+              <Link
+                href={`/dashboard/network/${partnershipId}?${new URLSearchParams(nextMessageCursor).toString()}`}
+                className="mt-3 inline-block text-sm underline"
+              >
+                {t('loadOlderMessages')}
+              </Link>
+            )}
             <ol className="mt-3 flex flex-col gap-3">
               {messages.map((message) => (
                 <li key={message.id} className="rounded bg-neutral-50 p-3">
@@ -222,6 +237,20 @@ export default async function PartnershipWorkspacePage({
                 </li>
               ))}
             </ul>
+            {(proposalOffset > 0 || proposalsHaveMore) && (
+              <nav aria-label={t('proposals')} className="mt-4 flex gap-3">
+                {proposalOffset > 0 && (
+                  <Link href={`/dashboard/network/${partnershipId}?proposalOffset=${Math.max(0, proposalOffset - 20)}`}>
+                    {t('previousPage')}
+                  </Link>
+                )}
+                {proposalsHaveMore && (
+                  <Link href={`/dashboard/network/${partnershipId}?proposalOffset=${proposalOffset + 20}`}>
+                    {t('nextPage')}
+                  </Link>
+                )}
+              </nav>
+            )}
             <form
               action={createB2bProposalAction.bind(null, partnershipId)}
               className="mt-5 grid gap-2"

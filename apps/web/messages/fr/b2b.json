@@ -82,7 +82,10 @@
     "declined": "Refusée",
     "pending": "En attente d’une réponse",
     "empty": "Aucun message ou proposition pour le moment.",
-    "error": "Cette action a échoué. Actualisez la page et réessayez."
+    "error": "Cette action a échoué. Actualisez la page et réessayez.",
+    "loadOlderMessages": "Charger les messages précédents",
+    "previousPage": "Page précédente",
+    "nextPage": "Page suivante"
   },
   "moderation": {
     "title": "Signalements du réseau professionnel",
