@@ -11,6 +11,7 @@ import { networkFollowRoutes } from '../../src/network/network-follow.routes';
 import { NetworkPostService } from '../../src/network/network-post.service';
 import { NetworkBusinessPostService } from '../../src/network/network-business-post.service';
 import { BusinessProfileService } from '../../src/business-profile/business-profile.service';
+import { NetworkEngagementService } from '../../src/network/network-engagement.service';
 import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
 import { pbkdf2Hash } from '../../src/auth/password';
 
@@ -158,6 +159,38 @@ describe.skipIf(!databaseUrl)('business posts in the Community Feed and follows 
     expect(await visible()).toBe(true);
   });
 
+  it('soft deletion removes active business posts and followed-business reads while preserving unfollow', async () => {
+    const isolated = (await q("insert into customers(phone,phone_verified_at,status) values($1,now(),'active') returning id", ['+447711' + String(Date.now()).slice(-7)]))[0].id as string;
+    const token = await signCustomerAccessToken(isolated, SECRET);
+    const f = await newBusiness('deleted-read', ownerA);
+    const handle = await publishPost(f.biz, ownerA, `Soft deletion visibility ${tag}.`);
+    expect((await call(`/follows/${f.handle}`, { method: 'PUT', token })).status).toBe(200);
+    expect(((await feed()).data as Feed).items.some(i => i.handle === handle)).toBe(true);
+    await q('update businesses set is_deleted=true, deleted_at=now() where id=$1', [f.biz]);
+    expect(((await feed()).data as Feed).items.some(i => i.handle === handle)).toBe(false);
+    expect(((await call('/follows', { token })).data as { businessHandle: string }[]).some(i => i.businessHandle === f.handle)).toBe(false);
+    expect((await call(`/follows/${f.handle}`, { method: 'DELETE', token })).status).toBe(200);
+  });
+
+  it('soft-deleted but still active businesses cannot receive a new follow', async () => {
+    const isolated = (await q("insert into customers(phone,phone_verified_at,status) values($1,now(),'active') returning id", ['+447712' + String(Date.now()).slice(-7)]))[0].id as string;
+    const token = await signCustomerAccessToken(isolated, SECRET);
+    const f = await newBusiness('deleted-follow', ownerA);
+    await q('update businesses set is_deleted=true, deleted_at=now() where id=$1', [f.biz]);
+    expect((await call(`/follows/${f.handle}`, { method: 'PUT', token })).status).toBe(404);
+    expect((await q('select count(*)::int n from network_follows where customer_id=$1 and business_id=$2', [isolated, f.biz]))[0].n).toBe(0);
+  });
+
+  it('soft-deleted business posts cannot create new impressions or link-open evidence', async () => {
+    const f = await newBusiness('deleted-events', ownerA);
+    const handle = await publishPost(f.biz, ownerA, `Soft deletion evidence ${tag}.`);
+    await q('update businesses set is_deleted=true, deleted_at=now() where id=$1', [f.biz]);
+    const service = new NetworkEngagementService(buildDb(client));
+    expect(await service.recordImpressions(cust1, [handle])).toBe(0);
+    await expect(service.recordEngagement(cust1, handle)).rejects.toMatchObject({ status: 404, code: 'NETWORK_NOT_FOUND' });
+    expect((await q('select count(*)::int n from network_engagement_events where business_id=$1', [f.biz]))[0].n).toBe(0);
+  });
+
   it('a post that is suspended, withdrawn, expired or only submitted/rejected is never shown; other businesses\' posts are unaffected', async () => {
     const handle = await publishPost(bizA, ownerA, `Lifecycle probe text ${tag}.`);
     const shown = async () => bodies(await feed()).includes(`Lifecycle probe text ${tag}.`);
@@ -256,7 +289,7 @@ describe.skipIf(!databaseUrl)('business posts in the Community Feed and follows 
     }
     expect(new Set(seen).size).toBe(seen.length);
     const total = Number((await q(`select count(*)::int n from network_posts p join business_public_profiles pr on pr.business_id=p.business_id join businesses b on b.id=p.business_id
-      where p.state='published' and p.expires_at > now() and p.content_class='business' and pr.publication_state='published' and b.status='active'`))[0].n);
+      where p.state='published' and p.expires_at > now() and p.content_class='business' and pr.publication_state='published' and b.status='active' and not b.is_deleted and b.deleted_at is null`))[0].n);
     const official = Number((await q(`select count(*)::int n from network_posts where state='published' and expires_at > now() and content_class='official'`))[0].n);
     expect(seen.length).toBe(total + official);
   });

@@ -76,7 +76,7 @@ export function createNetworkFeedSource(db: Database): FeedSource {
          where p.state = 'published' and p.expires_at > now()
            and ${scope}
            and (p.content_class = 'official'
-                or (${includeBusiness} and pr.publication_state = 'published' and b.status = 'active'))
+                or (${includeBusiness} and pr.publication_state = 'published' and b.status = 'active' and not b.is_deleted and b.deleted_at is null))
            ${followFilter}
            ${keyset}
          order by ${pinnedRank} desc, p.published_at desc, p.id desc

@@ -9,7 +9,7 @@ const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 /** The Feed's business-post visibility predicate, repeated for engagement so an event can never be recorded for a post the customer could not see. */
 const VISIBLE_BUSINESS_POST = sql`
   p.content_class = 'business' and p.state = 'published' and p.expires_at > now() and r.id = p.live_revision_id and r.status = 'approved'
-  and pr.publication_state = 'published' and b.status = 'active'`;
+  and pr.publication_state = 'published' and b.status = 'active' and not b.is_deleted and b.deleted_at is null`;
 
 /**
  * BCOMM-05 engagement events and verified insights. Events are written only here, only for a signed-in customer and only for a business post the

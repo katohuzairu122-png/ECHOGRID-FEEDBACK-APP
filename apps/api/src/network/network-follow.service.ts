@@ -22,7 +22,7 @@ export class NetworkFollowService {
   private async publishedBusinessId(profileHandle: string): Promise<string> {
     const rows = await this.db.execute(sql`
       select p.business_id from business_public_profiles p join businesses b on b.id = p.business_id
-       where p.profile_handle = ${profileHandle} and p.publication_state = 'published' and b.status = 'active'`);
+       where p.profile_handle = ${profileHandle} and p.publication_state = 'published' and b.status = 'active' and not b.is_deleted and b.deleted_at is null`);
     const row = (rows.rows as { business_id: string }[])[0];
     if (!row) throw notFound();
     return row.business_id;
@@ -68,7 +68,7 @@ export class NetworkFollowService {
         join businesses b on b.id = f.business_id
         left join business_profile_revision_translations t on t.revision_id = pr.published_revision_id and t.locale = b.default_locale
         left join business_profile_revision_translations td on td.revision_id = pr.published_revision_id and td.locale = 'en'
-       where f.customer_id = ${customerId}::uuid and pr.publication_state = 'published' and b.status = 'active'
+       where f.customer_id = ${customerId}::uuid and pr.publication_state = 'published' and b.status = 'active' and not b.is_deleted and b.deleted_at is null
        order by f.created_at desc, f.business_id
        limit ${NETWORK_MAX_FOLLOWS}`);
     return (rows.rows as { business_handle: string; business_name: string | null }[])
