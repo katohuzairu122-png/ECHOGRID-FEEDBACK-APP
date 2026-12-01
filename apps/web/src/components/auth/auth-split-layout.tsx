@@ -65,7 +65,10 @@ export function AuthSplitLayout({
         <div className="flex items-center justify-between gap-4">
           <LanguageSelector className="w-40" />
           <Link href="/" className={styles.backLink}>
-            <span aria-hidden="true">←</span> {t('backHome')}
+            <span aria-hidden="true" className="inline-block rtl:rotate-180">
+              ←
+            </span>{' '}
+            {t('backHome')}
           </Link>
         </div>
         <div className={styles.formCard}>
