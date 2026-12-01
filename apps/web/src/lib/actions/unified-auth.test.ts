@@ -10,7 +10,8 @@ vi.mock('@/lib/auth/sign-in-attempts', () => ({ attemptBusinessSignIn: mocks.bus
 vi.mock('@/lib/customer-email-auth-client', () => ({ isCustomerEmailAuthWebEnabled: mocks.customerWebEnabled }));
 vi.mock('@/lib/cashier/host-guard', () => ({ refuseOnCashierHost: mocks.refuse }));
 
-import { combineAttempts, unifiedSignInAction } from './unified-auth';
+import { unifiedSignInAction } from './unified-auth';
+import { combineAttempts } from '@/lib/auth/combine-attempts';
 
 const form = (values: Record<string, string>) => {
   const f = new FormData();

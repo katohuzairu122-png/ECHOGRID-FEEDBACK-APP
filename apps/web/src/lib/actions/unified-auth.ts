@@ -3,6 +3,7 @@
 import { isCustomerEmailAuthWebEnabled } from '@/lib/customer-email-auth-client';
 import { refuseOnCashierHost } from '@/lib/cashier/host-guard';
 import { attemptBusinessSignIn, attemptCustomerEmailSignIn, type AttemptResult } from '@/lib/auth/sign-in-attempts';
+import { combineAttempts, type UnifiedSignInErrorCode } from '@/lib/auth/combine-attempts';
 import { postSignInRoute } from '@/lib/auth/post-sign-in-route';
 
 /**
@@ -10,8 +11,6 @@ import { postSignInRoute } from '@/lib/auth/post-sign-in-route';
  * `invalid_credentials`, whichever domains exist for the email, so the form cannot be used to learn which accounts exist.
  * On success the route is decided on the server from the credentials that actually verified (see postSignInRoute).
  */
-export type UnifiedSignInErrorCode = 'invalid_credentials' | 'rate_limited' | 'unavailable';
-
 export interface UnifiedSignInState {
   error?: UnifiedSignInErrorCode;
   success?: boolean;
@@ -20,12 +19,6 @@ export interface UnifiedSignInState {
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export function combineAttempts(results: readonly AttemptResult[]): UnifiedSignInErrorCode {
-  if (results.includes('rate_limited')) return 'rate_limited';
-  if (results.includes('unavailable')) return 'unavailable';
-  return 'invalid_credentials';
-}
 
 export async function unifiedSignInAction(_prev: UnifiedSignInState, formData: FormData): Promise<UnifiedSignInState> {
   // The cashier-only origin has its own sign-in; this one never runs there.
