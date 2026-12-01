@@ -15,6 +15,7 @@ import {
 } from '@/components/landing/product-previews';
 import styles from '@/components/landing/landing.module.css';
 import { LANDING_PLANS } from '@/components/landing/landing-plans';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 const FEATURE_ICONS = ['qr', 'star', 'chat', 'chart', 'bell', 'shield'] as const;
 const STEP_ICONS = ['settings', 'qr', 'gift', 'chart'] as const;
@@ -93,6 +94,7 @@ export default async function RootPage() {
             {nav}
           </nav>
           <div className={styles.headerActions}>
+            <ThemeToggle className={styles.themeToggle} />
             <Link href="/login" className={styles.signIn}>
               {t('nav.signIn')}
             </Link>
@@ -100,6 +102,7 @@ export default async function RootPage() {
               {t('nav.start')}
             </Link>
           </div>
+          <ThemeToggle className={styles.mobileThemeToggle} />
           <details className={styles.mobileMenu}>
             <summary>
               {t('nav.menu')}

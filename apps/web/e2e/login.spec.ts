@@ -15,7 +15,7 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await page.getByRole('link', { name: /^sign in$/i }).click();
   await expect(page).toHaveURL(/\/login$/);
 
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByLabel('Email', { exact: true })).toBeFocused();
   await page.getByLabel('Email', { exact: true }).fill('invalid-email');
   expect(
@@ -49,7 +49,7 @@ test('landing sign in, registration, failed login, session login, logout and pro
 
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill('wrong-password');
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   const loginError = page.locator('form').getByRole('alert');
   await expect(loginError).toBeVisible();
   await expect(loginError).toBeFocused();
@@ -63,7 +63,7 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await page.getByRole('button', { name: 'Show password' }).click();
   await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'text');
   await page.getByRole('button', { name: 'Hide password' }).click();
-  await page.getByRole('button', { name: 'Log in', exact: true }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   // The sign-in is rate limited per source address; a rejected attempt is repeated after a pause instead of failing for an unrelated reason.
   await page.waitForURL(/\/dashboard$/, { timeout: 6000 }).catch(() => signInThroughForm(page, email, password));
   await expect(page).toHaveURL(/\/dashboard$/);
@@ -98,7 +98,7 @@ test('login and landing sign-in navigation fit mobile, tablet and desktop', asyn
       await page.getByRole('link', { name: /^sign in$/i }).click();
     }
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('heading', { name: 'Log in', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

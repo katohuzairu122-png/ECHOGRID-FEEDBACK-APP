@@ -3,14 +3,14 @@
 import { useActionState, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { loginAction, type AuthActionState } from '@/lib/actions/auth';
+import { unifiedSignInAction, type UnifiedSignInState } from '@/lib/actions/unified-auth';
 import { Button, Input, Label } from '@/components/ui';
 import { Logo } from '@/components/brand';
 import { LandingIcon } from '@/components/landing/landing-icon';
 import { safeInternalPath } from '@/lib/safe-redirect';
 import styles from './login.module.css';
 
-const initialState: AuthActionState = {};
+const initialState: UnifiedSignInState = {};
 
 export default function LoginPage() {
   const [next, setNext] = useState('/dashboard');
@@ -18,14 +18,17 @@ export default function LoginPage() {
     const requested = new URLSearchParams(window.location.search).get('next');
     setNext(safeInternalPath(requested, '/dashboard'));
   }, []);
-  const [state, formAction, pending] = useActionState(loginAction, initialState);
+  const [state, formAction, pending] = useActionState(unifiedSignInAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
   const errorRef = useRef<HTMLParagraphElement>(null);
-  // i18n & Multi-Currency Block 4. state.error itself stays untranslated --
-  // it's the API's raw error message, not a UI string this component owns;
-  // see docs note in i18n & Multi-Currency's Block 4 completion summary.
+  // CX-25: one sign-in for customers and businesses. The server action returns an error CODE (never raw API text), so every
+  // failure reads the same whichever kind of account the email belongs to.
   const t = useTranslations('auth.login');
-  const error = state.errorKey ? t(state.errorKey) : state.error;
+  const error = state.error ? t(`errors.${state.error}`) : undefined;
+  // The action set the HttpOnly cookies; load the server-chosen destination as a fresh document.
+  useEffect(() => {
+    if (state.success && state.next) window.location.assign(state.next);
+  }, [state]);
   useEffect(() => {
     if (error) errorRef.current?.focus();
   }, [state, error]);
@@ -86,7 +89,7 @@ export default function LoginPage() {
                 autoComplete="email"
                 autoCapitalize="none"
                 spellCheck={false}
-                placeholder="you@business.com"
+                placeholder="you@example.com"
                 className={styles.input}
                 disabled={pending}
                 required

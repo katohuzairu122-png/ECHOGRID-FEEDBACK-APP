@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AppFooter } from '@/components/brand';
 import styles from './workspace.module.css';
 import { WorkspaceThemeRoot, type WorkspaceTheme } from './workspace-theme';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 /** Presentation-only boundary. Authorization remains in each existing layout/API. */
 export function WorkspaceShell({
@@ -26,7 +27,10 @@ export function WorkspaceShell({
       </a>
       {navigation}
       <div className={styles.body}>
-        {context && <header className={styles.context}>{context}</header>}
+        <header className={styles.context}>
+          {context}
+          <ThemeToggle className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
+        </header>
         <main id="workspace-content" tabIndex={-1} className={styles.content}>
           {children}
         </main>

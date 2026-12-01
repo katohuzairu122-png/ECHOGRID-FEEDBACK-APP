@@ -25,6 +25,12 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
         ],
       },
+      // CX-16: the service worker script must never be served from a CDN or HTTP cache, or installed apps would keep an
+      // outdated worker (and its old offline page) after a release.
+      {
+        source: '/sw.js',
+        headers: [{ key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' }],
+      },
       // The staff and customer QR scanners share components/qr-camera-scanner.tsx. The site-wide policy above
       // denies the camera everywhere, which made "Scan" fail with "The camera could not be opened" on a phone
       // (found by CASHIER-PWA-DEPLOY-01 device verification). These routes alone allow THIS origin's own pages to
