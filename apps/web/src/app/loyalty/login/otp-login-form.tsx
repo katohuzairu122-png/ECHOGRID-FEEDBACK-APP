@@ -7,9 +7,9 @@ import {
   requestOtpAction,
   type OtpRequestState,
 } from '@/lib/actions/customer-auth';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
-import { Logo } from '@/components/brand';
-import { LanguageSelector } from '@/components/language-selector';
+import { Button, Input, Label } from '@/components/ui';
+import { AuthSplitLayout } from '@/components/auth/auth-split-layout';
+import styles from '@/app/login/login.module.css';
 
 const requestInitial: OtpRequestState = {};
 
@@ -34,29 +34,25 @@ export function OtpLoginForm({ next, emailEnabled, initialPhone, verifyError }: 
   );
   const t = useTranslations('loyalty.customer.login');
   const emailT = useTranslations('loyalty.customer.emailAuth');
+  const loginT = useTranslations('auth.login');
   const verificationPhone = requestState.sent ? requestState.phone : initialPhone;
   const codeSent = Boolean(verificationPhone);
   const currentVerifyError = requestState.sent ? undefined : verifyError;
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
-      <LanguageSelector className="w-40 self-end" />
-      <Logo variant="full" iconSize={40} />
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>
-            {codeSent
-              ? t('codeSentDescription', { phone: verificationPhone ?? '' })
-              : t('phoneDescription')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+    <AuthSplitLayout
+      eyebrow={loginT('formEyebrow')}
+      title={t('title')}
+      description={
+        codeSent ? t('codeSentDescription', { phone: verificationPhone ?? '' }) : t('phoneDescription')
+      }
+    >
           {!codeSent ? (
-            <form action={requestFormAction} className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1.5">
+            <form action={requestFormAction} className={styles.form}>
+              <div className={styles.field}>
                 <Label htmlFor="phone">{t('phoneLabel')}</Label>
                 <Input
+                  className={styles.input}
                   id="phone"
                   name="phone"
                   type="tel"
@@ -65,36 +61,37 @@ export function OtpLoginForm({ next, emailEnabled, initialPhone, verifyError }: 
                   placeholder="+15551234567"
                   required
                 />
-                <p className="text-xs text-neutral-500">{t('phoneHint')}</p>
+                <p className={styles.hint}>{t('phoneHint')}</p>
               </div>
               {(requestState.error || currentVerifyError) && (
-                <p role="alert" className="text-sm text-danger">
+                <p role="alert" className={styles.error}>
                   {requestState.error || currentVerifyError}
                 </p>
               )}
-              <Button type="submit" disabled={requestPending} className="w-full">
+              <Button type="submit" disabled={requestPending} className={styles.submit}>
                 {requestPending ? t('sending') : t('sendCode')}
               </Button>
               {emailEnabled ? (
                 <Link
                   href={`/loyalty/login?next=${encodeURIComponent(next)}`}
-                  className="text-center text-sm font-medium text-brand-700 hover:underline"
+                  className={styles.textLink}
                 >
                   {emailT('signInTitle')}
                 </Link>
               ) : null}
               {emailEnabled ? (
-                <Link href={`/loyalty/signup?next=${encodeURIComponent(next)}`} className="text-center text-sm font-medium text-brand-700 hover:underline">
+                <Link href={`/loyalty/signup?next=${encodeURIComponent(next)}`} className={styles.textLink}>
                   {emailT('createAccountLink')}
                 </Link>
               ) : null}
             </form>
           ) : (
-            <form action="/api/customer-auth/otp/verify" method="post" className="flex flex-col gap-4">
+            <form action="/api/customer-auth/otp/verify" method="post" className={styles.form}>
               <input type="hidden" name="next" value={next} />
-              <div className="flex flex-col gap-1.5">
+              <div className={styles.field}>
                 <Label htmlFor="code">{t('codeLabel')}</Label>
                 <Input
+                  className={styles.input}
                   id="code"
                   name="code"
                   inputMode="numeric"
@@ -104,23 +101,21 @@ export function OtpLoginForm({ next, emailEnabled, initialPhone, verifyError }: 
                 />
               </div>
               {currentVerifyError && (
-                <p role="alert" className="text-sm text-danger">
+                <p role="alert" className={styles.error}>
                   {currentVerifyError}
                 </p>
               )}
-              <Button type="submit" className="w-full">
+              <Button type="submit" className={styles.submit}>
                 {t('verify')}
               </Button>
               <Link
                 href={`/loyalty/login?next=${encodeURIComponent(next)}`}
-                className="text-center text-sm font-medium text-brand-700 hover:underline"
+                className={styles.textLink}
               >
                 {t('sendCode')}
               </Link>
             </form>
           )}
-        </CardContent>
-      </Card>
-    </main>
+            </AuthSplitLayout>
   );
 }

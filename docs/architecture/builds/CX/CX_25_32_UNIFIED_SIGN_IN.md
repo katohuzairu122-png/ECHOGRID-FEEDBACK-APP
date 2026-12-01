@@ -16,3 +16,7 @@ Customer credentials (`customer_credentials`, API `/customer-auth/email/login`) 
 - CX-27 secure account linking, CX-30 account switcher with step-up, CX-32 identity association schema. A safe design needs a verified-association table (migration) and a step-up prompt for the other credential; it is not built here and no migration was prepared. Matching email or phone alone never links accounts in this implementation.
 - Multi-business selection after business sign-in is handled by the existing dashboard business context; not changed.
 - The role-specific entry `/loyalty/login` (OTP and email for customers) is unchanged and remains available for contextual enrolment.
+
+## Visual consistency (CX-11/15/19)
+`AuthSplitLayout` (`components/auth/auth-split-layout.tsx`) is the one public authentication frame, extracted from the accepted business login: brand panel, language selector, form card, support and legal links. `/login`, the customer email sign-in and the customer phone-code sign-in all render inside it. Evidence in `evidence/auth-*.png` (before: the customer phone screen used a separate plain layout).
+Legacy "Echo Grid" labels still present in the shared brand panel and logo (recorded for BRAND-01; not changed). Forgot-password, registration and recovery pages still use their own layouts and are the next candidates for the same frame.

@@ -4,18 +4,9 @@ import { useActionState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { loginWithEmailAction, type EmailAuthState } from '@/lib/actions/customer-email-auth';
-import {
-  Button,
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  Input,
-  Label,
-} from '@/components/ui';
-import { Logo } from '@/components/brand';
-import { LanguageSelector } from '@/components/language-selector';
+import { Button, Input, Label } from '@/components/ui';
+import { AuthSplitLayout } from '@/components/auth/auth-split-layout';
+import styles from '@/app/login/login.module.css';
 
 const initial: EmailAuthState = {};
 
@@ -29,68 +20,72 @@ export function EmailLoginForm({
 }) {
   const [state, formAction, pending] = useActionState(loginWithEmailAction, initial);
   const t = useTranslations('loyalty.customer.emailAuth');
+  const tl = useTranslations('auth.login');
 
   useEffect(() => {
     if (state.success && state.next) window.location.assign(state.next);
   }, [state]);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
-      <LanguageSelector className="w-40 self-end" />
-      <Logo variant="full" iconSize={40} />
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>{t('signInTitle')}</CardTitle>
-          <CardDescription>{t('signInDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form action={formAction} className="flex flex-col gap-4">
-            <input type="hidden" name="next" value={next} />
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="email">{t('emailLabel')}</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" required />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="password">{t('passwordLabel')}</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-              />
-            </div>
-            {recoveryEnabled && (
-              <Link
-                href="/account/recovery"
-                className="text-sm font-medium text-brand-700 hover:underline"
-              >
-                {t('passwordRecoveryLink')}
-              </Link>
-            )}
-            {state.error && (
-              <p role="alert" className="text-sm text-danger">
-                {t(`errors.${state.error}`)}
-              </p>
-            )}
-            <Button type="submit" disabled={pending || state.success === true} className="w-full">
-              {pending ? t('signingIn') : t('signInButton')}
-            </Button>
-            <Link
-              href={`/loyalty/signup?next=${encodeURIComponent(next)}`}
-              className="text-center text-sm font-medium text-brand-700 hover:underline"
-            >
-              {t('createAccountLink')}
-            </Link>
-            <Link
-              href={`/loyalty/login?method=phone&next=${encodeURIComponent(next)}`}
-              className="text-center text-sm font-medium text-brand-700 hover:underline"
-            >
-              {t('usePhoneInstead')}
-            </Link>
-          </form>
-        </CardContent>
-      </Card>
-    </main>
+    <AuthSplitLayout
+      eyebrow={tl('formEyebrow')}
+      title={t('signInTitle')}
+      description={t('signInDescription')}
+    >
+      <form action={formAction} className={styles.form} aria-busy={pending}>
+        <input type="hidden" name="next" value={next} />
+        <div className={styles.field}>
+          <Label htmlFor="email">{t('emailLabel')}</Label>
+          <Input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            className={styles.input}
+            disabled={pending}
+            required
+          />
+        </div>
+        <div className={styles.field}>
+          <Label htmlFor="password">{t('passwordLabel')}</Label>
+          <Input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            className={styles.input}
+            disabled={pending}
+            required
+          />
+        </div>
+        {recoveryEnabled && (
+          <Link href="/account/recovery" className={styles.textLink}>
+            {t('passwordRecoveryLink')}
+          </Link>
+        )}
+        {state.error && (
+          <p role="alert" className={styles.error}>
+            {t(`errors.${state.error}`)}
+          </p>
+        )}
+        <Button
+          type="submit"
+          disabled={pending || state.success === true}
+          className={styles.submit}
+        >
+          {pending ? t('signingIn') : t('signInButton')}
+        </Button>
+      </form>
+      <p className={styles.signup}>
+        <Link href={`/loyalty/signup?next=${encodeURIComponent(next)}`}>
+          {t('createAccountLink')}
+        </Link>
+      </p>
+      <p className={styles.signup}>
+        <Link href={`/loyalty/login?method=phone&next=${encodeURIComponent(next)}`}>
+          {t('usePhoneInstead')}
+        </Link>
+      </p>
+    </AuthSplitLayout>
   );
 }
