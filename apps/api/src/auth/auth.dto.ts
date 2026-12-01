@@ -19,6 +19,7 @@ export const signupSchema = z.object({
   email: z.email().trim().toLowerCase(),
   password: newPasswordSchema,
   fullName: z.string().trim().min(1).max(200),
+  next: z.string().max(2048).optional(),
 });
 
 export const loginSchema = z.object({
@@ -72,6 +73,9 @@ export const refreshSchema = z.object({
 export const requestPasswordResetSchema = z.object({
   email: z.email().trim().toLowerCase(),
 });
+
+export const requestEmailVerificationSchema = z.object({ email: z.email().trim().toLowerCase(), next: z.string().max(2048).optional() });
+export const verifyEmailSchema = z.object({ token: z.string().min(1).max(512) });
 
 export const resetPasswordSchema = z.object({
   // Length-bounded but not format-checked against the 64-char hex tokens

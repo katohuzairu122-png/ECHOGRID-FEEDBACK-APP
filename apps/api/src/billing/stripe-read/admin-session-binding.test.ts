@@ -22,7 +22,7 @@ function world() {
     users: {
       async findByEmail(email: string) { return [...users.values()].find(u => u.email === email); },
       async findById(id: string) { const u = users.get(id); return u && !u.isDeleted ? u : undefined; },
-      async create(i: any): Promise<User> { const u = { id: crypto.randomUUID(), email: i.email, emailVerifiedAt: null, passwordHash: i.passwordHash, fullName: i.fullName, phone: null, platformRole: null, status: i.status ?? 'active', lastLoginAt: null, createdAt: new Date(), createdBy: null, updatedAt: new Date(), updatedBy: null, isDeleted: false, deletedAt: null, deletedBy: null } as User; users.set(u.id, u); return u; },
+      async create(i: any): Promise<User> { const u = { id: crypto.randomUUID(), email: i.email, emailVerifiedAt: null, passwordHash: i.passwordHash, fullName: i.fullName, phone: null, platformRole: i.platformRole ?? null, status: i.status ?? 'active', lastLoginAt: null, createdAt: new Date(), createdBy: null, updatedAt: new Date(), updatedBy: null, isDeleted: false, deletedAt: null, deletedBy: null } as User; users.set(u.id, u); return u; },
       async touchLastLogin() { /* not needed */ },
     },
     refreshTokens: {
@@ -43,9 +43,10 @@ function world() {
   /** A user with a password, a given platform role and status, who logs in (a NEW session each time). */
   async function user(role: string | null = 'admin', status = 'active') {
     const email = `r1-${++n}-${randomUUID()}@example.test`;
-    const t = await auth.signup({ email, password: 'correct horse battery staple', fullName: 'R1' });
-    const u = [...users.values()].find(x => x.email === email)!; u.platformRole = role as any; u.status = status;
-    return { id: u.id, email, signupTokens: t, row: u };
+    const passwordHash = await createDirectPbkdf2Worker().hash('correct horse battery staple', 600_000);
+    const u = await repos.users.create({ email, passwordHash, fullName: 'R1', platformRole: role, status });
+    u.platformRole = role as any;
+    return { id: u.id, email, row: u };
   }
   const login = (email: string) => auth.login({ email, password: 'correct horse battery staple' });
   const sidOf = async (token: string) => (await verifyAccessToken(token, ACCESS)).sid;
@@ -114,7 +115,7 @@ describe('1-14. administrator authority is bound to the exact persisted session'
     expect((await authenticateAdminSession(w.deps(), w.bearer(s2.accessToken))).ok).toBe(true);
     await w.repos.refreshTokens.revoke((await w.jtiRow(s1.refreshToken)).id); // revoke ONLY session 1
     expect(await authenticateAdminSession(w.deps(), w.bearer(s1.accessToken))).toEqual({ ok: false, reason: 'SESSION_REVOKED' }); // 5
-    expect((await w.repos.refreshTokens.listActiveForUser(a.id)).length).toBeGreaterThanOrEqual(2); // the user still has live sessions (signup and s2) ...
+    expect((await w.repos.refreshTokens.listActiveForUser(a.id)).length).toBeGreaterThanOrEqual(1); // session 2 remains live ...
     expect((await authenticateAdminSession(w.deps(), w.bearer(s2.accessToken))).ok).toBe(true); // ... which authorizes only its own token (6)
     expect(await authenticateAdminSession(w.deps(), w.bearer(s1.accessToken))).toEqual({ ok: false, reason: 'SESSION_REVOKED' });
   });

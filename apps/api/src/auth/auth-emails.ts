@@ -115,3 +115,16 @@ export function renderPasswordChangedEmail(fullName: string): RenderedEmail {
     ),
   };
 }
+
+export function renderEmailVerificationEmail(fullName: string, verificationLink: string): RenderedEmail {
+  const safeName = escapeHtml(fullName);
+  return {
+    subject: 'Verify your Echo Grid business account',
+    html: wrap(
+      `<p>Hi ${safeName},</p>` +
+        `<p>Confirm this email address to activate your Echo Grid business account. This link expires in 60 minutes and can only be used once.</p>` +
+        `<p style="margin:24px 0;"><a href="${verificationLink}" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600;">Verify email</a></p>` +
+        `<p style="font-size:12px;color:#64748b;">If you did not create this account, you can ignore this message.</p>`,
+    ),
+  };
+}

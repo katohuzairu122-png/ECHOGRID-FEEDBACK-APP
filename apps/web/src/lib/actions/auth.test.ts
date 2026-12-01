@@ -94,7 +94,7 @@ describe('loginAction', () => {
     await requestPasswordResetAction({}, reqForm);
     expect(new Headers((vi.mocked(fetch).mock.calls[0]![1] as RequestInit).headers).get('x-echo-client')).toBeNull();
   });
-  it('STG-SEC-02B: staff login and signup forward the signed client attribution to the API; nothing extra when there is none', async () => {
+  it('STG-SEC-02B: staff login forwards the signed client attribution; nothing extra when there is none', async () => {
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify({ success: true, data: { accessToken: 'a', refreshToken: 'r' } })));
     attributionMock.mockResolvedValueOnce({ 'x-echo-client': 'v1.signed.value' });
     await loginAction({}, credentials('/dashboard'));
@@ -283,12 +283,12 @@ describe('signupAction', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
-  it('submits signup after terms are accepted', async () => {
+  it('submits signup after terms and waits for email verification without creating a session', async () => {
     vi.mocked(fetch).mockResolvedValue(
       new Response(
         JSON.stringify({
           success: true,
-          data: { accessToken: 'access-token', refreshToken: 'refresh-token' },
+          data: { verificationRequired: true },
         }),
         { status: 201, headers: { 'Content-Type': 'application/json' } },
       ),
@@ -300,7 +300,11 @@ describe('signupAction', () => {
     formData.set('password', 'secure-password-123');
     formData.set('acceptTerms', 'on');
 
-    await signupAction({}, formData);
+    await expect(signupAction({}, formData)).resolves.toMatchObject({
+      verificationSent: true,
+      email: 'user@example.com',
+      next: '/dashboard',
+    });
 
     expect(fetch).toHaveBeenCalledWith(
       'https://api.example.test/api/v1/auth/signup',
@@ -310,10 +314,12 @@ describe('signupAction', () => {
           email: 'user@example.com',
           password: 'secure-password-123',
           fullName: 'Test User',
+          next: '/dashboard',
         }),
       }),
     );
-    expect(redirectMock).toHaveBeenCalledWith('/dashboard');
+    expect(setSessionMock).not.toHaveBeenCalled();
+    expect(redirectMock).not.toHaveBeenCalled();
   });
 });
 

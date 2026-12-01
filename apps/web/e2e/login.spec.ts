@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { collapseDevelopmentBadge } from './helpers/development-chrome';
+import { recordEmailVerified, signInThroughForm } from './helpers/signup';
 
 // Runs with the existing disposable API/database fixture in CI. Never use
 // this account-creating test against production (the remote config rejects it).
@@ -35,6 +36,10 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole('button', { name: 'Create account' }).click();
+  // Sign-up now ends in email verification (#669); the disposable stack has no inbox, so the outcome is recorded for this synthetic account.
+  await expect(page.getByText(/check your email|verification/i).first()).toBeVisible();
+  recordEmailVerified(email);
+  await signInThroughForm(page, email, password);
   await expect(page).toHaveURL(/\/dashboard$/);
   await collapseDevelopmentBadge(page);
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
@@ -59,6 +64,8 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'text');
   await page.getByRole('button', { name: 'Hide password' }).click();
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  // The sign-in is rate limited per source address; a rejected attempt is repeated after a pause instead of failing for an unrelated reason.
+  await page.waitForURL(/\/dashboard$/, { timeout: 6000 }).catch(() => signInThroughForm(page, email, password));
   await expect(page).toHaveURL(/\/dashboard$/);
   const session = (await context.cookies()).filter((cookie) =>
     ['ff_access_token', 'ff_refresh_token'].includes(cookie.name),
