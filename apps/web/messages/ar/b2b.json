@@ -141,6 +141,8 @@
     "reportPagination": "صفحات مراجعة البلاغات",
     "previousPage": "الصفحة السابقة",
     "nextPage": "الصفحة التالية",
-    "participationPagination": "صفحات مراجعة المشاركات"
+    "participationPagination": "صفحات مراجعة المشاركات",
+    "lifecycleHistoryPagination": "صفحات سجل الشراكة",
+    "moderationHistoryPagination": "صفحات سجل الإشراف على الشراكة"
   }
 }

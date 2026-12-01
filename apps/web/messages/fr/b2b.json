@@ -141,6 +141,8 @@
     "reportPagination": "Pages de révision des signalements",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
-    "participationPagination": "Pages de contrôle des participations"
+    "participationPagination": "Pages de contrôle des participations",
+    "lifecycleHistoryPagination": "Pages de l’historique des partenariats",
+    "moderationHistoryPagination": "Pages de l’historique de modération"
   }
 }

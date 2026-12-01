@@ -141,6 +141,8 @@
     "reportPagination": "Páginas de revisión de informes",
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
-    "participationPagination": "Páginas de revisión de participaciones"
+    "participationPagination": "Páginas de revisión de participaciones",
+    "lifecycleHistoryPagination": "Páginas del historial de relaciones",
+    "moderationHistoryPagination": "Páginas del historial de moderación"
   }
 }

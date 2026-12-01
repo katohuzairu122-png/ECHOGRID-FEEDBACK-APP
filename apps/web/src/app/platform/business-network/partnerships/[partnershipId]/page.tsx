@@ -16,23 +16,29 @@ type PartnershipHistory = {
     suspendedAt: string | null;
     terminatedAt: string | null;
   };
-  events: Array<{
-    id: string;
-    eventType: string;
-    actorBusinessId: string | null;
-    actorUserId: string | null;
-    actorRole: string;
-    metadata: Record<string, unknown>;
-    createdAt: string;
-  }>;
-  moderationActions: Array<{
-    id: string;
-    actorUserId: string;
-    actionType: string;
-    reasonCode: string;
-    reason: string;
-    createdAt: string;
-  }>;
+  events: {
+    data: Array<{
+      id: string;
+      eventType: string;
+      actorBusinessId: string | null;
+      actorUserId: string | null;
+      actorRole: string;
+      metadata: Record<string, unknown>;
+      createdAt: string;
+    }>;
+    page: { limit: number; offset: number; hasMore: boolean };
+  };
+  moderationActions: {
+    data: Array<{
+      id: string;
+      actorUserId: string;
+      actionType: string;
+      reasonCode: string;
+      reason: string;
+      createdAt: string;
+    }>;
+    page: { limit: number; offset: number; hasMore: boolean };
+  };
 };
 
 export default async function PlatformPartnershipHistoryPage({
@@ -44,6 +50,8 @@ export default async function PlatformPartnershipHistoryPage({
     purpose?: string | string[];
     purposeDetails?: string | string[];
     reportId?: string | string[];
+    eventOffset?: string | string[];
+    moderationOffset?: string | string[];
   }>;
 }) {
   const { partnershipId } = await params;
@@ -58,6 +66,22 @@ export default async function PlatformPartnershipHistoryPage({
   const purposeDetails =
     typeof queryParams.purposeDetails === 'string' ? queryParams.purposeDetails.trim() : '';
   const reportId = typeof queryParams.reportId === 'string' ? queryParams.reportId : undefined;
+  const requestedEventOffset =
+    typeof queryParams.eventOffset === 'string' ? Number(queryParams.eventOffset) : 0;
+  const requestedModerationOffset =
+    typeof queryParams.moderationOffset === 'string' ? Number(queryParams.moderationOffset) : 0;
+  const eventOffset =
+    Number.isSafeInteger(requestedEventOffset) &&
+    requestedEventOffset >= 0 &&
+    requestedEventOffset <= 10_000
+      ? requestedEventOffset
+      : 0;
+  const moderationOffset =
+    Number.isSafeInteger(requestedModerationOffset) &&
+    requestedModerationOffset >= 0 &&
+    requestedModerationOffset <= 10_000
+      ? requestedModerationOffset
+      : 0;
   const t = await getTranslations('b2b.moderation');
   if (
     queryParams.purpose !== 'partnership_investigation' ||
@@ -86,7 +110,13 @@ export default async function PlatformPartnershipHistoryPage({
     );
   }
 
-  const query = new URLSearchParams({ purpose: 'partnership_investigation', purposeDetails });
+  const query = new URLSearchParams({
+    purpose: 'partnership_investigation',
+    purposeDetails,
+    limit: '50',
+    eventOffset: String(eventOffset),
+    moderationOffset: String(moderationOffset),
+  });
   let history: PartnershipHistory;
   try {
     history = await apiFetch<PartnershipHistory>(
@@ -160,11 +190,11 @@ export default async function PlatformPartnershipHistoryPage({
       )}
       <section className="rounded-xl border p-5">
         <h2 className="font-semibold">{t('lifecycleHistory')}</h2>
-        {!history.events.length ? (
+        {!history.events.data.length ? (
           <p className="mt-2">{t('noAuditHistory')}</p>
         ) : (
           <ol className="mt-3 divide-y">
-            {history.events.map((event) => (
+            {history.events.data.map((event) => (
               <li key={event.id} className="py-3 text-sm">
                 <p className="font-medium">{event.eventType}</p>
                 {typeof event.metadata.reason === 'string' && <p>{event.metadata.reason}</p>}
@@ -176,14 +206,32 @@ export default async function PlatformPartnershipHistoryPage({
             ))}
           </ol>
         )}
+        {(history.events.page.offset > 0 || history.events.page.hasMore) && (
+          <nav aria-label={t('lifecycleHistoryPagination')} className="mt-4 flex gap-3">
+            {history.events.page.offset > 0 && (
+              <Link
+                href={historyHref(partnershipId, purposeDetails, reportId, 'eventOffset', Math.max(0, history.events.page.offset - history.events.page.limit), history.moderationActions.page.offset)}
+              >
+                {t('previousPage')}
+              </Link>
+            )}
+            {history.events.page.hasMore && history.events.page.offset < 10_000 && (
+              <Link
+                href={historyHref(partnershipId, purposeDetails, reportId, 'eventOffset', history.events.page.offset + history.events.page.limit, history.moderationActions.page.offset)}
+              >
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
+        )}
       </section>
       <section className="rounded-xl border p-5">
         <h2 className="font-semibold">{t('moderationHistory')}</h2>
-        {!history.moderationActions.length ? (
+        {!history.moderationActions.data.length ? (
           <p className="mt-2">{t('noAuditHistory')}</p>
         ) : (
           <ol className="mt-3 divide-y">
-            {history.moderationActions.map((action) => (
+            {history.moderationActions.data.map((action) => (
               <li key={action.id} className="py-3 text-sm">
                 <p className="font-medium">
                   {action.actionType} · {action.reasonCode}
@@ -196,7 +244,43 @@ export default async function PlatformPartnershipHistoryPage({
             ))}
           </ol>
         )}
+        {(history.moderationActions.page.offset > 0 || history.moderationActions.page.hasMore) && (
+          <nav aria-label={t('moderationHistoryPagination')} className="mt-4 flex gap-3">
+            {history.moderationActions.page.offset > 0 && (
+              <Link
+                href={historyHref(partnershipId, purposeDetails, reportId, 'moderationOffset', Math.max(0, history.moderationActions.page.offset - history.moderationActions.page.limit), history.events.page.offset)}
+              >
+                {t('previousPage')}
+              </Link>
+            )}
+            {history.moderationActions.page.hasMore && history.moderationActions.page.offset < 10_000 && (
+              <Link
+                href={historyHref(partnershipId, purposeDetails, reportId, 'moderationOffset', history.moderationActions.page.offset + history.moderationActions.page.limit, history.events.page.offset)}
+              >
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
+        )}
       </section>
     </main>
   );
+}
+
+function historyHref(
+  partnershipId: string,
+  purposeDetails: string,
+  reportId: string | undefined,
+  offsetKey: 'eventOffset' | 'moderationOffset',
+  offset: number,
+  otherOffset: number,
+) {
+  const params = new URLSearchParams({
+    purpose: 'partnership_investigation',
+    purposeDetails,
+    [offsetKey]: String(offset),
+    [offsetKey === 'eventOffset' ? 'moderationOffset' : 'eventOffset']: String(otherOffset),
+  });
+  if (reportId) params.set('reportId', reportId);
+  return `/platform/business-network/partnerships/${partnershipId}?${params}`;
 }

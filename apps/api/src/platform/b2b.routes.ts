@@ -597,6 +597,23 @@ platformB2bRoutes.get('/moderation/actions', requireOversightRead, async (c) => 
 const moderationReason = z.object({ reason: z.string().trim().min(1).max(1000) }).strict();
 platformB2bRoutes.get('/partnerships/:id/history', requireOversightRead, async (c) => {
   const purposeDetails = readPurpose(c, 'partnership_investigation');
+  const params = new URL(c.req.url).searchParams;
+  const limit = Number(params.get('limit') ?? 50);
+  const eventOffset = Number(params.get('eventOffset') ?? 0);
+  const moderationOffset = Number(params.get('moderationOffset') ?? 0);
+  if (
+    !Number.isInteger(limit) ||
+    limit < 1 ||
+    limit > 100 ||
+    !Number.isInteger(eventOffset) ||
+    eventOffset < 0 ||
+    eventOffset > 10_000 ||
+    !Number.isInteger(moderationOffset) ||
+    moderationOffset < 0 ||
+    moderationOffset > 10_000
+  ) {
+    throw new AppError('Invalid pagination.', 400, 'B2B_PAGINATION_INVALID');
+  }
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const [partnership] = await db
@@ -619,12 +636,16 @@ platformB2bRoutes.get('/partnerships/:id/history', requireOversightRead, async (
         .select()
         .from(b2bPartnershipEvents)
         .where(eq(b2bPartnershipEvents.partnershipId, partnership.id))
-        .orderBy(desc(b2bPartnershipEvents.createdAt), desc(b2bPartnershipEvents.id)),
+        .orderBy(desc(b2bPartnershipEvents.createdAt), desc(b2bPartnershipEvents.id))
+        .limit(limit + 1)
+        .offset(eventOffset),
       db
         .select()
         .from(b2bModerationActions)
         .where(eq(b2bModerationActions.partnershipId, partnership.id))
-        .orderBy(desc(b2bModerationActions.createdAt), desc(b2bModerationActions.id)),
+        .orderBy(desc(b2bModerationActions.createdAt), desc(b2bModerationActions.id))
+        .limit(limit + 1)
+        .offset(moderationOffset),
     ]);
     await recordOversightRead(db, {
       actorUserId: c.get('userId'),
@@ -633,9 +654,20 @@ platformB2bRoutes.get('/partnerships/:id/history', requireOversightRead, async (
       details: purposeDetails,
       resourceType: 'b2b_partnership',
       resourceId: partnership.id,
+      scope: { limit, eventOffset, moderationOffset },
     });
     c.header('Cache-Control', 'private, no-store');
-    return ok(c, { partnership, events, moderationActions: actions });
+    return ok(c, {
+      partnership,
+      events: {
+        data: events.slice(0, limit),
+        page: { limit, offset: eventOffset, hasMore: events.length > limit },
+      },
+      moderationActions: {
+        data: actions.slice(0, limit),
+        page: { limit, offset: moderationOffset, hasMore: actions.length > limit },
+      },
+    });
   } finally {
     c.executionCtx.waitUntil(close());
   }

@@ -141,6 +141,8 @@
     "reportPagination": "Report review pages",
     "previousPage": "Previous page",
     "nextPage": "Next page",
-    "participationPagination": "Participation review pages"
+    "participationPagination": "Participation review pages",
+    "lifecycleHistoryPagination": "Partnership lifecycle history pages",
+    "moderationHistoryPagination": "Partnership moderation history pages"
   }
 }
