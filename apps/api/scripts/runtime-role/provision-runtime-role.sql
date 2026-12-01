@@ -113,6 +113,7 @@ DECLARE
     ['drop_reservations', 'INSERT, SELECT, UPDATE'],
     ['drop_sponsorship_versions', 'INSERT, SELECT'],
     ['drop_sponsorships', 'INSERT, SELECT, UPDATE'],
+    ['email_verification_tokens', 'INSERT, SELECT, UPDATE'],
     ['feedback', 'INSERT, SELECT, UPDATE'],
     ['feedback_answers', 'INSERT, SELECT'],
     ['feedback_form_versions', 'INSERT, SELECT'],
