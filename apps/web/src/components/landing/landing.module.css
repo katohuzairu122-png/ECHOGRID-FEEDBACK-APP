@@ -69,6 +69,8 @@
 }
 .header {
   position: relative;
+  /* Above the hero preview artwork, which otherwise overlaps the sign-in actions on tablet widths. */
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 28px;
@@ -1277,8 +1279,14 @@
   .headerActions {
     display: none;
   }
-  .mobileMenu {
+  .header .mobileThemeToggle {
+    display: inline-flex;
     margin-inline-start: auto;
+    width: 40px;
+    height: 40px;
+  }
+  .mobileMenu {
+    margin-inline-start: 0;
   }
   .mobileMenu summary {
     font-size: 11px;
@@ -1595,4 +1603,116 @@
   .statsBand dd {
     font-size: 36px;
   }
+}
+
+/* CX-20/24: Night mode for the landing page. The hero, phone preview, QR stand and dashboard preview are product
+   illustrations and keep their own colours; only the surrounding sections follow the theme (approved navy and mint). */
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #ffffff55;
+  cursor: pointer;
+}
+.themeToggle:hover {
+  background: #ffffff15;
+}
+.themeToggle:focus-visible {
+  outline: 2px solid #25e9b0;
+  outline-offset: 2px;
+}
+:global(html[data-theme='dark']) .landing {
+  color: #e6f1f7;
+  background: #031824;
+}
+:global(html[data-theme='dark']) .sectionHeading h2 span,
+:global(html[data-theme='dark']) .sectionCopy h2 span {
+  color: #25e9b0;
+}
+:global(html[data-theme='dark']) .sectionHeading > p,
+:global(html[data-theme='dark']) .sectionCopy > p,
+:global(html[data-theme='dark']) .featureGrid p,
+:global(html[data-theme='dark']) .steps p,
+:global(html[data-theme='dark']) .customerBenefits p,
+:global(html[data-theme='dark']) .industryGrid p,
+:global(html[data-theme='dark']) .planGrid p,
+:global(html[data-theme='dark']) .pricingNote,
+:global(html[data-theme='dark']) .footerBrand p,
+:global(html[data-theme='dark']) .footer nav,
+:global(html[data-theme='dark']) .footer > p {
+  color: #a3bfcd;
+}
+:global(html[data-theme='dark']) .featureGrid > article + article {
+  border-inline-start-color: #123448;
+}
+:global(html[data-theme='dark']) .mint {
+  color: #4ff0c1;
+  background: #0c4a43;
+}
+:global(html[data-theme='dark']) .gold {
+  color: #fbbf24;
+  background: #3a2a05;
+}
+:global(html[data-theme='dark']) .blue {
+  color: #7db6ff;
+  background: #0e2f55;
+}
+:global(html[data-theme='dark']) .purple {
+  color: #b8a4ff;
+  background: #2b2152;
+}
+:global(html[data-theme='dark']) .pink {
+  color: #ff8fb5;
+  background: #4a1630;
+}
+:global(html[data-theme='dark']) .eyebrow {
+  color: #8ff5d8;
+  background: #0c4a43;
+}
+:global(html[data-theme='dark']) .businessSection {
+  background: radial-gradient(ellipse at 85% 30%, #0a3a38, transparent 62%), #04202f;
+}
+:global(html[data-theme='dark']) .customerSection {
+  background: linear-gradient(100deg, #062b34, #031824 60%);
+}
+:global(html[data-theme='dark']) .industries {
+  background: #04202f;
+}
+:global(html[data-theme='dark']) .industryGrid > article,
+:global(html[data-theme='dark']) .planGrid article {
+  background: #071f2e;
+  border-color: #1a4157;
+}
+:global(html[data-theme='dark']) .planGrid strong {
+  color: #eef7fb;
+}
+:global(html[data-theme='dark']) .planGrid a {
+  color: #5ff0c6;
+}
+:global(html[data-theme='dark']) .steps li:not(:last-child)::after {
+  color: #7194a9;
+}
+/* The dashboard preview is a light product illustration: keep its own dark text in Night mode. */
+:global(html[data-theme='dark']) .dashboard {
+  color: #071b29;
+}
+/* The mobile-only header toggle shares the round toggle look; it is hidden until the narrow-screen header needs it. */
+.mobileThemeToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #ffffff55;
+  cursor: pointer;
+}
+.mobileThemeToggle:focus-visible {
+  outline: 2px solid #25e9b0;
+  outline-offset: 2px;
 }
