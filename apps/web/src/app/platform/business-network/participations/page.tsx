@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { apiFetch } from '@/lib/api-client';
@@ -19,7 +20,11 @@ type Participation = {
 export default async function ParticipationOversightPage({
   searchParams,
 }: {
-  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[] }>;
+  searchParams: Promise<{
+    purpose?: string | string[];
+    purposeDetails?: string | string[];
+    offset?: string | string[];
+  }>;
 }) {
   const user = await getCurrentUser();
   if (
@@ -31,6 +36,11 @@ export default async function ParticipationOversightPage({
   const params = await searchParams;
   const purposeDetails =
     typeof params.purposeDetails === 'string' ? params.purposeDetails.trim() : '';
+  const requestedOffset = typeof params.offset === 'string' ? Number(params.offset) : 0;
+  const offset =
+    Number.isSafeInteger(requestedOffset) && requestedOffset >= 0 && requestedOffset <= 10_000
+      ? requestedOffset
+      : 0;
   const t = await getTranslations('b2b.moderation');
   if (
     params.purpose !== 'participation_oversight' ||
@@ -59,14 +69,15 @@ export default async function ParticipationOversightPage({
     );
   }
   const query = new URLSearchParams({
-    limit: '100',
-    offset: '0',
+    limit: '50',
+    offset: String(offset),
     purpose: 'participation_oversight',
     purposeDetails,
   });
-  const result = await apiFetch<{ data: Participation[]; page: { hasMore: boolean } }>(
-    `/platform/b2b/participations?${query}`,
-  );
+  const result = await apiFetch<{
+    data: Participation[];
+    page: { limit: number; offset: number; hasMore: boolean };
+  }>(`/platform/b2b/participations?${query}`);
   return (
     <main className="flex flex-col gap-5 p-4 md:p-8">
       <header>
@@ -137,10 +148,31 @@ export default async function ParticipationOversightPage({
           ))}
         </ul>
       )}
-      {result.page.hasMore && (
-        <p role="status" className="text-sm text-neutral-600">
-          {t('paginationLimit')}
-        </p>
+      {(result.page.offset > 0 || result.page.hasMore) && (
+        <nav aria-label={t('participationPagination')} className="flex gap-3">
+          {result.page.offset > 0 && (
+            <Link
+              href={`/platform/business-network/participations?${new URLSearchParams({
+                purpose: 'participation_oversight',
+                purposeDetails,
+                offset: String(Math.max(0, result.page.offset - result.page.limit)),
+              })}`}
+            >
+              {t('previousPage')}
+            </Link>
+          )}
+          {result.page.hasMore && result.page.offset < 10_000 && (
+            <Link
+              href={`/platform/business-network/participations?${new URLSearchParams({
+                purpose: 'participation_oversight',
+                purposeDetails,
+                offset: String(result.page.offset + result.page.limit),
+              })}`}
+            >
+              {t('nextPage')}
+            </Link>
+          )}
+        </nav>
       )}
     </main>
   );

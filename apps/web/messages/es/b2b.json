@@ -140,6 +140,7 @@
     "systemActor": "Sistema",
     "reportPagination": "Páginas de revisión de informes",
     "previousPage": "Página anterior",
-    "nextPage": "Página siguiente"
+    "nextPage": "Página siguiente",
+    "participationPagination": "Páginas de revisión de participaciones"
   }
 }

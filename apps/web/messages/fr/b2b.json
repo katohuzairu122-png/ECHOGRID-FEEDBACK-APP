@@ -140,6 +140,7 @@
     "systemActor": "Système",
     "reportPagination": "Pages de révision des signalements",
     "previousPage": "Page précédente",
-    "nextPage": "Page suivante"
+    "nextPage": "Page suivante",
+    "participationPagination": "Pages de contrôle des participations"
   }
 }

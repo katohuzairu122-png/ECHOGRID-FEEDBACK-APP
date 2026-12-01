@@ -140,6 +140,7 @@
     "systemActor": "System",
     "reportPagination": "Report review pages",
     "previousPage": "Previous page",
-    "nextPage": "Next page"
+    "nextPage": "Next page",
+    "participationPagination": "Participation review pages"
   }
 }

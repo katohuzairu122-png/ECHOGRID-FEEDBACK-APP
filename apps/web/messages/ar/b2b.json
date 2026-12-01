@@ -140,6 +140,7 @@
     "systemActor": "النظام",
     "reportPagination": "صفحات مراجعة البلاغات",
     "previousPage": "الصفحة السابقة",
-    "nextPage": "الصفحة التالية"
+    "nextPage": "الصفحة التالية",
+    "participationPagination": "صفحات مراجعة المشاركات"
   }
 }
