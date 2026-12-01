@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, type ReactNode } from 'react';
+import { useTheme } from '@/components/theme/theme-provider';
 
 /**
  * Workspace theme scope (UI Phase 1). DARK is the default authenticated presentation; LIGHT is a complete,
@@ -19,7 +20,7 @@ export function useWorkspaceTheme(): WorkspaceTheme | undefined {
 }
 
 export function WorkspaceThemeRoot({
-  theme = DEFAULT_WORKSPACE_THEME,
+  theme: explicitTheme,
   className,
   children,
 }: {
@@ -27,6 +28,9 @@ export function WorkspaceThemeRoot({
   className?: string | undefined;
   children: ReactNode;
 }) {
+  // CX-20: follow the app-wide Day/Night choice unless a theme is passed explicitly.
+  const appTheme = useTheme().resolved;
+  const theme = explicitTheme ?? appTheme ?? DEFAULT_WORKSPACE_THEME;
   return (
     <ThemeContext.Provider value={theme}>
       <div data-ws-root="" data-ws-theme={theme} className={className}>

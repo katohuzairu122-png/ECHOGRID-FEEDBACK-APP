@@ -118,7 +118,8 @@ body {
    data-ws-theme and are unaffected. Contrast of the key pairs is asserted by
    workspace-theme.test.ts, which reads THIS file.
    ========================================================================== */
-[data-ws-theme] {
+[data-ws-theme],
+[data-ws-root] {
   --ws-mint: #25e9b0;
   --ws-cyan: #22d3ee;
   --ws-blue: #5b9bff;
@@ -127,7 +128,8 @@ body {
   color: var(--ws-text);
 }
 
-[data-ws-theme='dark'] {
+[data-ws-theme='dark'],
+html[data-theme='dark'] [data-ws-root] {
   color-scheme: dark;
   --ws-canvas: #031824;
   --ws-chrome: #02121b;
@@ -180,7 +182,8 @@ body {
   --color-info: #7db6ff;
 }
 
-[data-ws-theme='light'] {
+[data-ws-theme='light'],
+html[data-theme='light'] [data-ws-root] {
   color-scheme: light;
   --ws-canvas: #f4f7fb;
   --ws-chrome: #031824;
@@ -207,20 +210,27 @@ body {
    itself can also carry bg-white (a portalled dialog popup re-applies data-ws-theme on
    the popup), so match the element as well as its descendants. */
 [data-ws-theme='dark'].bg-white:not([data-keep-light]),
-[data-ws-theme='dark'] .bg-white:not([data-keep-light]) {
+[data-ws-theme='dark'] .bg-white:not([data-keep-light]),
+html[data-theme='dark'] [data-ws-root] .bg-white:not([data-keep-light]) {
   background-color: var(--ws-surface-2);
 }
-[data-ws-theme='dark'] ::placeholder {
+[data-ws-theme='dark'] ::placeholder,
+html[data-theme='dark'] [data-ws-root] ::placeholder {
   color: var(--color-neutral-400);
 }
-[data-ws-theme='dark'] option {
+[data-ws-theme='dark'] option,
+html[data-theme='dark'] [data-ws-root] option {
   background-color: var(--ws-surface-2);
   color: var(--ws-text);
 }
 
 /* The page behind a dark workspace must not flash light on overscroll. */
+html[data-theme='dark'] body:has([data-ws-root]),
 body:has([data-ws-root][data-ws-theme='dark']) {
   background-color: #031824;
+}
+html[data-theme='light'] body:has([data-ws-root]) {
+  background-color: #f4f7fb;
 }
 
 /* Solid accent control (theme-aware): mint with navy text in dark, deep emerald

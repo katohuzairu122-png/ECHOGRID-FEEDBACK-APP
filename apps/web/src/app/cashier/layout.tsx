@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { isCashierAppAvailable } from '@/lib/cashier/host';
 import { InstallCapture } from '@/components/cashier/install-capture';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 export const metadata: Metadata = {
   title: 'Echo Grid Cashier',
@@ -24,8 +25,13 @@ export default async function CashierLayout({ children }: { children: React.Reac
   const host = (await headers()).get('host');
   if (!isCashierAppAvailable(host)) notFound();
   return (
-    <div className="min-h-dvh bg-neutral-50 text-neutral-900">
+    // data-ws-root puts the cashier app on the shared Day/Night tokens (CX-20); the toggle changes presentation only and never
+    // touches a scan, a session or a transaction.
+    <div data-ws-root="" className="min-h-dvh bg-neutral-50 text-neutral-900">
       <InstallCapture />
+      <div className="flex justify-end px-3 pt-2">
+        <ThemeToggle />
+      </div>
       {children}
     </div>
   );

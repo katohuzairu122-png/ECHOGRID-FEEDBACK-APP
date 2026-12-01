@@ -1,4 +1,6 @@
-const CACHE_NAME = 'echo-grid-shell-v1';
+// v2 (CX-16/24): the offline page gained a dark variant; the activate step deletes every other cache name, so installed apps
+// replace the old page on their next update without reinstalling. Only the offline page is ever cached here.
+const CACHE_NAME = 'echo-grid-shell-v2';
 // Cloudflare's static-asset serving 307-redirects this to the extension-
 // less /offline in production (its default html_handling behavior) -- kept
 // as /offline.html anyway since that's the one path that resolves in both
@@ -43,7 +45,8 @@ const LAST_RESORT_HTML = `<!doctype html>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;
 font:16px/1.5 system-ui,sans-serif;color:#1f2937;background:#f9fafb;padding:24px}
 main{text-align:center;max-width:32rem}h1{font-size:1.25rem;margin:0 0 .5rem}
-p{margin:0;color:#6b7280}</style></head>
+p{margin:0;color:#6b7280}
+@media (prefers-color-scheme:dark){body{color:#eef7fb;background:#031824}p{color:#a3bfcd}}</style></head>
 <body><main><h1>You're offline</h1>
 <p>Check your connection and try again.</p></main></body></html>`;
 

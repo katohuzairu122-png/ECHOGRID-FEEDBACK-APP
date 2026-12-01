@@ -6,6 +6,9 @@ import { APP_URL } from '@/lib/app-url';
 import { PwaServiceWorkerRegistration } from '@/components/pwa-service-worker-registration';
 import { formats } from '@/i18n/formats';
 import './globals.css';
+import { cookies } from 'next/headers';
+import { ThemeProvider } from '@/components/theme/theme-provider';
+import { THEME_CHROME_COLOR, THEME_COOKIE, THEME_INIT_SCRIPT, initialResolvedTheme, parseThemePreference } from '@/lib/theme';
 
 // Poppins is not a variable font on Google Fonts, so specific weights must
 // be listed. Exposed as --font-poppins (applied to <html> below), which
@@ -47,7 +50,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#10b981',
+  // Default (dark) browser chrome; the theme provider updates it when the person switches Day/Night (CX-23).
+  themeColor: THEME_CHROME_COLOR.dark,
 };
 
 /**
@@ -64,18 +68,31 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
+  const themePreference = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'} className={poppins.variable}>
+    <html
+      lang={locale}
+      dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      className={poppins.variable}
+      data-theme={initialResolvedTheme(themePreference)}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Sets data-theme before first paint (no flash). Reads only the non-sensitive theme cookie and the device preference. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body>
         {/* `formats` passed explicitly rather than relied on being inherited
             from i18n/request.ts through the server context. Same reasoning as
             wrangler.toml's explicit NODE_ENV: inheritance here probably works,
             but "probably" is not worth a silent fallback to String(date)
             across 18 call sites, and the prop costs nothing. */}
-        <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
-          {children}
-        </NextIntlClientProvider>
+        <ThemeProvider initialPreference={themePreference}>
+          <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
+            {children}
+          </NextIntlClientProvider>
+        </ThemeProvider>
         <PwaServiceWorkerRegistration />
       </body>
     </html>
