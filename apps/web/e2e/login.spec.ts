@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { collapseDevelopmentBadge } from './helpers/development-chrome';
+import { recordEmailVerified } from './helpers/signup';
 
 // Runs with the existing disposable API/database fixture in CI. Never use
 // this account-creating test against production (the remote config rejects it).
@@ -35,6 +36,13 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole('button', { name: 'Create account' }).click();
+  // Sign-up now ends in email verification (#669); the disposable stack has no inbox, so the outcome is recorded for this synthetic account.
+  await expect(page.getByText(/check your email|verification/i).first()).toBeVisible();
+  recordEmailVerified(email);
+  await page.goto('/login');
+  await page.getByLabel('Email', { exact: true }).fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await expect(page).toHaveURL(/\/dashboard$/);
   await collapseDevelopmentBadge(page);
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
