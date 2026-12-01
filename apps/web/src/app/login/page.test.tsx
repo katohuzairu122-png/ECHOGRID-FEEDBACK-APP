@@ -3,15 +3,15 @@ import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl } from '@/test-utils';
 import LoginPage from './page';
-import { loginAction } from '@/lib/actions/auth';
+import { unifiedSignInAction } from '@/lib/actions/unified-auth';
 
 // Only the error path is unit-tested here -- a successful login calls
 // Next.js's redirect(), which throws a framework-internal signal that
 // needs a real Next.js request context to resolve correctly. Verifying an
 // actual signup/login/redirect round trip is e2e/branch-management.spec.ts's
 // job, not this layer's.
-vi.mock('@/lib/actions/auth', () => ({
-  loginAction: vi.fn(),
+vi.mock('@/lib/actions/unified-auth', () => ({
+  unifiedSignInAction: vi.fn(),
 }));
 
 describe('LoginPage', () => {
@@ -20,16 +20,16 @@ describe('LoginPage', () => {
     window.history.replaceState({}, '', '/login');
   });
 
-  it('shows the error returned by loginAction instead of silently doing nothing', async () => {
+  it('shows the generic translated failure returned by unifiedSignInAction instead of silently doing nothing', async () => {
     const user = userEvent.setup();
-    vi.mocked(loginAction).mockResolvedValue({ error: 'Invalid email or password.' });
+    vi.mocked(unifiedSignInAction).mockResolvedValue({ error: 'invalid_credentials' });
 
     renderWithIntl(<LoginPage />);
     await user.type(screen.getByLabelText('Email'), 'user@example.com');
     await user.type(screen.getByLabelText('Password'), 'wrong-password');
-    await user.click(screen.getByRole('button', { name: 'Log in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Invalid email or password.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('The email or password is not correct.');
   });
 
   it('marks email and password as required so the browser blocks an empty submit', () => {
@@ -62,22 +62,22 @@ describe('LoginPage', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Hide password' }));
     expect(password).toHaveAttribute('type', 'password');
-    expect(loginAction).not.toHaveBeenCalled();
+    expect(unifiedSignInAction).not.toHaveBeenCalled();
   });
 
   it('blocks an invalid email and an empty password before submitting', async () => {
     const user = userEvent.setup();
     renderWithIntl(<LoginPage />);
     await user.type(screen.getByLabelText('Email'), 'not-an-email');
-    await user.click(screen.getByRole('button', { name: 'Log in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(screen.getByLabelText('Email')).toBeInvalid();
     expect(screen.getByLabelText('Password')).toBeInvalid();
-    expect(loginAction).not.toHaveBeenCalled();
+    expect(unifiedSignInAction).not.toHaveBeenCalled();
   });
 
   it('prevents duplicate submissions and editing while authentication is pending', async () => {
-    let finish!: (value: { error: string }) => void;
-    vi.mocked(loginAction).mockImplementation(
+    let finish!: (value: { error: 'invalid_credentials' }) => void;
+    vi.mocked(unifiedSignInAction).mockImplementation(
       () =>
         new Promise((resolve) => {
           finish = resolve;
@@ -87,26 +87,48 @@ describe('LoginPage', () => {
     renderWithIntl(<LoginPage />);
     await user.type(screen.getByLabelText('Email'), 'user@example.com');
     await user.type(screen.getByLabelText('Password'), 'password');
-    await user.click(screen.getByRole('button', { name: 'Log in' }));
-    expect(screen.getByRole('button', { name: 'Logging in…' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(screen.getByRole('button', { name: 'Signing in…' })).toBeDisabled();
     expect(screen.getByLabelText('Email')).toBeDisabled();
     expect(screen.getByLabelText('Password')).toBeDisabled();
-    await act(async () => finish({ error: 'Invalid email or password.' }));
+    await act(async () => finish({ error: 'invalid_credentials' }));
     expect(await screen.findByRole('alert')).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Log in' })).toBeEnabled();
-    expect(loginAction).toHaveBeenCalledOnce();
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+    expect(unifiedSignInAction).toHaveBeenCalledOnce();
   });
 
   it('shows the localized service-unavailable fallback', async () => {
-    vi.mocked(loginAction).mockResolvedValue({ errorKey: 'unavailable' });
+    vi.mocked(unifiedSignInAction).mockResolvedValue({ error: 'unavailable' });
     const user = userEvent.setup();
     renderWithIntl(<LoginPage />);
     await user.type(screen.getByLabelText('Email'), 'user@example.com');
     await user.type(screen.getByLabelText('Password'), 'password');
-    await user.click(screen.getByRole('button', { name: 'Log in' }));
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Unable to sign in right now. Please try again.',
     );
+  });
+
+  it('is neutral about account type: no business-only wording, one email-and-password form', () => {
+    renderWithIntl(<LoginPage />);
+    expect(screen.queryByText(/business sign in/i)).toBeNull();
+    expect(screen.queryByPlaceholderText(/business/i)).toBeNull();
+    expect(screen.getByText('SIGN IN')).toBeInTheDocument();
+    expect(screen.getAllByLabelText(/email|password/i).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('loads the server-chosen destination after a successful sign-in, never a client-chosen one', async () => {
+    const assign = vi.fn();
+    const original = window.location;
+    Object.defineProperty(window, 'location', { configurable: true, value: { ...original, search: '', assign } });
+    vi.mocked(unifiedSignInAction).mockResolvedValue({ success: true, next: '/loyalty/dashboard/community' });
+    const user = userEvent.setup();
+    renderWithIntl(<LoginPage />);
+    await user.type(screen.getByLabelText('Email'), 'user@example.com');
+    await user.type(screen.getByLabelText('Password'), 'password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/loyalty/dashboard/community'));
+    Object.defineProperty(window, 'location', { configurable: true, value: original });
   });
 
   it('sends non-invitation sign-ups to the account-type chooser', async () => {
