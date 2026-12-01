@@ -14,6 +14,8 @@ import {
   cashierSessionSchema,
   refreshSchema,
   requestPasswordResetSchema,
+  requestEmailVerificationSchema,
+  verifyEmailSchema,
   resetPasswordSchema,
   changePasswordSchema,
   updateProfileSchema,
@@ -65,6 +67,13 @@ async function withAuthService<T>(
       }),
       webBaseUrl: c.env.WEB_BASE_URL,
     },
+    {
+      email: createAccountSecurityEmailService(c.env.ENVIRONMENT, {
+        apiKey: c.env.RESEND_API_KEY,
+        fromAddress: c.env.RESEND_FROM_ADDRESS,
+      }),
+      webBaseUrl: c.env.WEB_BASE_URL,
+    },
   );
   try {
     return await fn(service);
@@ -102,8 +111,20 @@ async function withCashierService<T>(
 
 authRoutes.post('/signup', signupRateLimit(), async (c) => {
   const body = await parseJsonBody(c.req.raw, signupSchema);
-  const tokens = await withAuthService(c, (service) => service.signup(body));
-  return ok(c, tokens, 201);
+  await withAuthService(c, (service) => service.signup(body));
+  return ok(c, { verificationRequired: true }, 201);
+});
+
+authRoutes.post('/email-verification/request', passwordResetRequestRateLimit(), async (c) => {
+  const body = await parseJsonBody(c.req.raw, requestEmailVerificationSchema);
+  await withAuthService(c, (service) => service.requestEmailVerification(body.email, body.next));
+  return c.body(null, 202);
+});
+
+authRoutes.post('/email-verification/confirm', passwordResetConfirmRateLimit(), async (c) => {
+  const body = await parseJsonBody(c.req.raw, verifyEmailSchema);
+  await withAuthService(c, (service) => service.verifyEmail(body.token));
+  return c.body(null, 204);
 });
 
 authRoutes.post('/login', staffLoginRateLimit(), async (c) => {

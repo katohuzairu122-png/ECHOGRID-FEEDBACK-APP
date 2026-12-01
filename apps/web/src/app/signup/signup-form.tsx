@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { signupAction, type AuthActionState } from '@/lib/actions/auth';
+import { signupAction, requestEmailVerificationAction, type AuthActionState } from '@/lib/actions/auth';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
 import { Logo, LogoMark } from '@/components/brand';
 import { safeInternalPath } from '@/lib/safe-redirect';
@@ -17,6 +17,7 @@ export function SignupForm() {
     setNext(safeInternalPath(requested, '/dashboard'));
   }, []);
   const [state, formAction, pending] = useActionState(signupAction, initialState);
+  const [resendState, resendAction, resendPending] = useActionState(requestEmailVerificationAction, initialState);
   // i18n & Multi-Currency Block 4 -- see login/page.tsx's identical note on
   // state.error staying untranslated.
   const t = useTranslations('auth.signup');
@@ -34,6 +35,26 @@ export function SignupForm() {
           <CardDescription>{t('description')}</CardDescription>
         </CardHeader>
         <CardContent>
+          {state.verificationSent ? (
+            <div className="flex flex-col gap-4">
+              <p role="status" className="text-sm text-neutral-700">
+                Check <strong>{state.email}</strong> for a verification link. It expires in 60 minutes. Your business account becomes active after you verify your email.
+              </p>
+              {resendState.verificationSent ? (
+                <p role="status" className="text-sm text-neutral-600">If this address has a pending account, a new link will be sent.</p>
+              ) : (
+                <form action={resendAction} className="flex flex-col gap-3">
+                  <input type="hidden" name="email" value={state.email ?? ''} />
+                  <input type="hidden" name="next" value={state.next ?? '/dashboard'} />
+                  {resendState.error && <p role="alert" className="text-sm text-danger">{resendState.error}</p>}
+                  <Button type="submit" variant="outline" disabled={resendPending} className="w-full">
+                    {resendPending ? 'Requesting…' : 'Send another verification link'}
+                  </Button>
+                </form>
+              )}
+              <Link href={`/login?next=${encodeURIComponent(state.next ?? '/dashboard')}`} className="text-center text-sm font-medium text-brand-700 hover:underline">Return to login</Link>
+            </div>
+          ) : (
           <form action={formAction} className="flex flex-col gap-4">
             <input type="hidden" name="next" value={next} />
             <div className="flex flex-col gap-1.5">
@@ -85,6 +106,7 @@ export function SignupForm() {
               {pending ? t('submitPending') : t('submit')}
             </Button>
           </form>
+          )}
           <p className="mt-4 text-center text-sm text-neutral-500">
             {t('customerPrompt')}{' '}
             <Link href="/loyalty/join" className="font-medium text-brand-700 hover:underline">

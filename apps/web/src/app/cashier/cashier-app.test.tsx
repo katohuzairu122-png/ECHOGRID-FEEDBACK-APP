@@ -121,9 +121,13 @@ describe('refresh route (SEC-CASHIER-R1 F3)', () => {
   const get = (next?: string, headers: Record<string, string> = {}) =>
     refreshGet(new NextRequest(`${URL_}${next ? `?next=${encodeURIComponent(next)}` : ''}`, { headers }));
   const post = (headers: Record<string, string> = {}, next?: string) => {
-    const body = new FormData();
+    const body = new URLSearchParams();
     if (next !== undefined) body.set('next', next);
-    return refreshPost(new NextRequest(URL_, { method: 'POST', headers, body }));
+    return refreshPost(new NextRequest(URL_, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded', ...headers },
+      body,
+    }));
   };
   const same = { origin: 'https://cashier.echo-grid.uk' };
 

@@ -19,6 +19,7 @@ function createFakeRepos() {
   const users = new Map<string, User>();
   const refreshTokens = new Map<string, RefreshToken>();
   const passwordResetTokens = new Map<string, PasswordResetToken>();
+  const emailVerificationTokens = new Map<string, { id: string; userId: string; tokenHash: string; expiresAt: Date; consumedAt: Date | null; invalidatedAt: Date | null; createdAt: Date }>();
 
   return {
     users: {
@@ -196,6 +197,25 @@ function createFakeRepos() {
         }
       },
     },
+    emailVerificationTokens: {
+      async findByTokenHash(tokenHash: string) { return [...emailVerificationTokens.values()].find((token) => token.tokenHash === tokenHash); },
+      async issueUnlessRecent(input: { userId: string; tokenHash: string; expiresAt: Date }, windowSeconds: number) {
+        const now = Date.now();
+        const outstanding = [...emailVerificationTokens.values()].filter((row) => row.userId === input.userId && !row.consumedAt && !row.invalidatedAt);
+        if (outstanding.some((row) => row.expiresAt.getTime() > now && now - row.createdAt.getTime() < windowSeconds * 1000)) return null;
+        outstanding.forEach((row) => { row.invalidatedAt = new Date(); });
+        const row = { ...input, id: crypto.randomUUID(), consumedAt: null, invalidatedAt: null, createdAt: new Date() };
+        emailVerificationTokens.set(row.id, row);
+        return row;
+      },
+      async consume(id: string) {
+        const row = emailVerificationTokens.get(id);
+        if (!row || row.consumedAt || row.invalidatedAt || row.expiresAt <= new Date()) return false;
+        row.consumedAt = new Date();
+        return true;
+      },
+      async invalidateById(id: string) { const row = emailVerificationTokens.get(id); if (row && !row.consumedAt && !row.invalidatedAt) row.invalidatedAt = new Date(); },
+    },
     // Exposed so tests can assert on issued tokens without reaching through
     // the repository fakes' public surface.
     _rawRefreshTokens: refreshTokens,
@@ -237,31 +257,42 @@ describe('AuthService', () => {
       SECRETS,
       createDirectPbkdf2Worker(),
       { email: email.service, webBaseUrl: WEB_BASE_URL },
+      { email: email.service, webBaseUrl: WEB_BASE_URL },
     );
   });
 
-  it('signup creates a user (with a hashed, not raw, password) and returns tokens', async () => {
-    const tokens = await service.signup({
-      email: 'new@example.com',
-      password: 'a-strong-password',
-      fullName: 'New User',
-    });
-    expect(tokens.accessToken).toBeTruthy();
-    expect(tokens.refreshToken).toBeTruthy();
+  async function signupActive(input: { email: string; password: string; fullName: string }) {
+    await service.signup(input);
+    const message = email.sent.at(-1);
+    const token = message?.html.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
+    if (!token) throw new Error('Signup verification email did not contain a token.');
+    await service.verifyEmail(token);
+    return service.login({ email: input.email, password: input.password });
+  }
 
+  it('signup creates a pending user and sends a one-use verification link', async () => {
+    await service.signup({ email: 'new@example.com', password: 'a-strong-password', fullName: 'New User' });
     const stored = await repos.users.findByEmail('new@example.com');
+    expect(stored?.status).toBe('invited');
+    expect(stored?.emailVerifiedAt).toBeNull();
     expect(stored?.passwordHash).not.toBe('a-strong-password');
+    expect(email.sent.at(-1)?.subject).toContain('Verify');
+    const token = email.sent.at(-1)?.html.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
+    expect(token).toBeTruthy();
+    await service.verifyEmail(token!);
+    expect((await repos.users.findByEmail('new@example.com'))?.status).toBe('active');
+    await expect(service.verifyEmail(token!)).rejects.toMatchObject({ code: 'INVALID_RESET_TOKEN' });
   });
 
   it('signup rejects a duplicate email', async () => {
-    await service.signup({ email: 'dup@example.com', password: 'password-one', fullName: 'A' });
+    await signupActive({ email: 'dup@example.com', password: 'password-one', fullName: 'A' });
     await expect(
-      service.signup({ email: 'dup@example.com', password: 'password-two', fullName: 'B' }),
+      signupActive({ email: 'dup@example.com', password: 'password-two', fullName: 'B' }),
     ).rejects.toMatchObject({ code: 'EMAIL_TAKEN' });
   });
 
   it('login succeeds with the right password and fails with the wrong one', async () => {
-    await service.signup({
+    await signupActive({
       email: 'user@example.com',
       password: 'correct-password',
       fullName: 'U',
@@ -277,7 +308,7 @@ describe('AuthService', () => {
   });
 
   it('login gives the same error for a missing account and a wrong password (no user enumeration)', async () => {
-    await service.signup({ email: 'real@example.com', password: 'real-password', fullName: 'R' });
+    await signupActive({ email: 'real@example.com', password: 'real-password', fullName: 'R' });
 
     const missingAccount = (await service
       .login({ email: 'nobody@example.com', password: 'anything' })
@@ -317,7 +348,7 @@ describe('AuthService', () => {
   });
 
   it('refresh rotates the token: the old one stops working, the new one works', async () => {
-    const first = await service.signup({
+    const first = await signupActive({
       email: 'rotate@example.com',
       password: 'password-123',
       fullName: 'R',
@@ -338,7 +369,7 @@ describe('AuthService', () => {
   });
 
   it('allows only one concurrent rotation of the same refresh token', async () => {
-    const first = await service.signup({
+    const first = await signupActive({
       email: 'concurrent-refresh@example.com',
       password: 'password-123',
       fullName: 'C',
@@ -369,7 +400,7 @@ describe('AuthService', () => {
   });
 
   it('revokes every live session when a rotated token is replayed after the concurrency grace window', async () => {
-    const first = await service.signup({
+    const first = await signupActive({
       email: 'stale-replay@example.com',
       password: 'password-123',
       fullName: 'S',
@@ -391,7 +422,7 @@ describe('AuthService', () => {
   });
 
   it('refresh rejects a valid token once the account is deactivated -- a suspended user cannot keep renewing an existing session', async () => {
-    const tokens = await service.signup({
+    const tokens = await signupActive({
       email: 'deactivated@example.com',
       password: 'password-123',
       fullName: 'D',
@@ -405,7 +436,7 @@ describe('AuthService', () => {
   });
 
   it('logout revokes the refresh token so it can no longer be used', async () => {
-    const tokens = await service.signup({
+    const tokens = await signupActive({
       email: 'logout@example.com',
       password: 'password-123',
       fullName: 'L',
@@ -419,7 +450,7 @@ describe('AuthService', () => {
   });
 
   it('logout is idempotent -- logging out twice does not throw', async () => {
-    const tokens = await service.signup({
+    const tokens = await signupActive({
       email: 'idempotent@example.com',
       password: 'password-123',
       fullName: 'I',
@@ -434,7 +465,7 @@ describe('AuthService', () => {
    * user. Parsed out of the link rather than read from the DB fake, so the
    * test exercises the same path a user actually takes. */
   async function signupAndRequestReset(email_: string, password = 'original-password-1') {
-    await service.signup({ email: email_, password, fullName: 'Reset User' });
+    await signupActive({ email: email_, password, fullName: 'Reset User' });
     email.sent.length = 0;
     await service.requestPasswordReset({ email: email_ });
     const last = email.sent.at(-1);
@@ -467,7 +498,7 @@ describe('AuthService', () => {
   });
 
   it('requestPasswordReset stays silent for a deactivated account', async () => {
-    await service.signup({
+    await signupActive({
       email: 'inactive@example.com',
       password: 'original-password-1',
       fullName: 'X',
@@ -522,14 +553,14 @@ describe('AuthService', () => {
   });
 
   it('H3-5: concurrent requests for one account send exactly one email', async () => {
-    await service.signup({ email: 'race@example.com', password: 'original-password-1', fullName: 'R' });
+    await signupActive({ email: 'race@example.com', password: 'original-password-1', fullName: 'R' });
     email.sent.length = 0;
     await Promise.all(Array.from({ length: 8 }, () => service.requestPasswordReset({ email: 'race@example.com' })));
     expect(email.sent).toHaveLength(1);
   });
 
   it('H3-5: a failed email send cancels the new token so an immediate retry is NOT suppressed', async () => {
-    await service.signup({ email: 'fail@example.com', password: 'original-password-1', fullName: 'F' });
+    await signupActive({ email: 'fail@example.com', password: 'original-password-1', fullName: 'F' });
     email.sent.length = 0;
     const realSend = email.service.send;
     email.service.send = async () => { throw new Error('provider down'); };
@@ -540,7 +571,7 @@ describe('AuthService', () => {
   });
 
   it('H3-5: the suppressed and the sent outcomes are indistinguishable to the caller (returns undefined either way)', async () => {
-    const sent = await service.signup({ email: 'same@example.com', password: 'original-password-1', fullName: 'S' }).then(() => service.requestPasswordReset({ email: 'same@example.com' }));
+    const sent = await signupActive({ email: 'same@example.com', password: 'original-password-1', fullName: 'S' }).then(() => service.requestPasswordReset({ email: 'same@example.com' }));
     const suppressed = await service.requestPasswordReset({ email: 'same@example.com' });
     expect(sent).toBeUndefined();
     expect(suppressed).toBeUndefined();
@@ -647,7 +678,7 @@ describe('AuthService', () => {
   });
 
   it('resetPassword revokes every existing session', async () => {
-    await service.signup({
+    await signupActive({
       email: 'sessions@example.com',
       password: 'original-password-1',
       fullName: 'S',
@@ -678,7 +709,7 @@ describe('AuthService', () => {
   });
 
   it('changePassword requires the current password', async () => {
-    await service.signup({
+    await signupActive({
       email: 'change@example.com',
       password: 'original-password-1',
       fullName: 'C',
@@ -695,7 +726,7 @@ describe('AuthService', () => {
   });
 
   it('changePassword updates the password and revokes every session', async () => {
-    await service.signup({
+    await signupActive({
       email: 'changeok@example.com',
       password: 'original-password-1',
       fullName: 'C',
@@ -721,7 +752,7 @@ describe('AuthService', () => {
   });
 
   it('allows only one concurrent change authorized by the same current password', async () => {
-    await service.signup({
+    await signupActive({
       email: 'concurrent-change@example.com',
       password: 'original-password-1',
       fullName: 'C',
@@ -792,7 +823,7 @@ describe('AuthService', () => {
    * untouched), reproduced here without a database.
    */
   it('still revokes every session even when password-reset-token invalidation fails', async () => {
-    await service.signup({
+    await signupActive({
       email: 'resetfail@example.com',
       password: 'original-password-1',
       fullName: 'C',
@@ -827,7 +858,7 @@ describe('AuthService', () => {
    * that would leave the caller believing sessions were revoked when they
    * were not. */
   it('surfaces a failure in refresh-token revocation rather than reporting false success', async () => {
-    await service.signup({
+    await signupActive({
       email: 'revokefail@example.com',
       password: 'original-password-1',
       fullName: 'C',

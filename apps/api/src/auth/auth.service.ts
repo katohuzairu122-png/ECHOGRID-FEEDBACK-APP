@@ -6,7 +6,7 @@ import type { Pbkdf2Worker } from './pbkdf2-worker';
 import { hashToken } from './token-hash';
 import { constantTimeEqualHex } from './crypto-utils';
 import type { EmailService } from '../notifications/email.service';
-import { renderPasswordResetEmail, renderPasswordChangedEmail } from './auth-emails';
+import { renderPasswordResetEmail, renderPasswordChangedEmail, renderEmailVerificationEmail } from './auth-emails';
 import {
   generateResetToken,
   resetTokenExpiresAt,
@@ -76,6 +76,12 @@ export interface SignupInput {
   email: string;
   password: string;
   fullName: string;
+  next?: string | undefined;
+}
+
+export interface EmailVerificationDeps {
+  email: EmailService;
+  webBaseUrl: string;
 }
 
 export interface LoginInput {
@@ -126,13 +132,14 @@ export interface PasswordResetDeps {
  */
 export class AuthService {
   constructor(
-    private readonly repos: Pick<Repositories, 'users' | 'refreshTokens' | 'passwordResetTokens'>,
+    private readonly repos: Pick<Repositories, 'users' | 'refreshTokens' | 'passwordResetTokens' | 'emailVerificationTokens'>,
     private readonly secrets: Pick<Bindings, 'JWT_ACCESS_SECRET' | 'JWT_REFRESH_SECRET'>,
     private readonly hasher: Pbkdf2Worker,
     private readonly passwordReset?: PasswordResetDeps,
+    private readonly emailVerification?: EmailVerificationDeps,
   ) {}
 
-  async signup(input: SignupInput): Promise<AuthTokens> {
+  async signup(input: SignupInput): Promise<void> {
     const existing = await this.repos.users.findByEmail(input.email);
     if (existing) {
       throw new AuthError('An account with this email already exists.', 'EMAIL_TAKEN');
@@ -143,10 +150,52 @@ export class AuthService {
       email: input.email,
       passwordHash,
       fullName: input.fullName,
-      status: 'active',
+      status: 'invited',
     });
+    await this.sendVerificationEmail(user.id, user.fullName, input.email, input.next);
+  }
 
-    return this.issueTokens(user.id);
+  async requestEmailVerification(email: string, next?: string): Promise<void> {
+    const user = await this.repos.users.findByEmail(email);
+    if (!user || user.status !== 'invited' || user.emailVerifiedAt || user.managedBusinessId !== null || !user.email) return;
+    await this.sendVerificationEmail(user.id, user.fullName, user.email, next);
+  }
+
+  async verifyEmail(rawToken: string): Promise<void> {
+    const stored = await this.repos.emailVerificationTokens.findByTokenHash(await hashToken(rawToken));
+    if (!stored || stored.consumedAt || stored.invalidatedAt || stored.expiresAt < new Date()) {
+      throw new AuthError('This verification link is invalid or has expired.', 'INVALID_RESET_TOKEN');
+    }
+    const user = await this.repos.users.findById(stored.userId);
+    if (!user || user.status !== 'invited' || !user.email || user.managedBusinessId !== null) {
+      throw new AuthError('This verification link is invalid or has expired.', 'INVALID_RESET_TOKEN');
+    }
+    if (!(await this.repos.emailVerificationTokens.consume(stored.id))) {
+      throw new AuthError('This verification link is invalid or has expired.', 'INVALID_RESET_TOKEN');
+    }
+    await this.repos.users.update(user.id, { emailVerifiedAt: new Date(), status: 'active' }, user.id);
+  }
+
+  private async sendVerificationEmail(userId: string, fullName: string, email: string, next?: string): Promise<void> {
+    const deps = this.emailVerification;
+    if (!deps) throw new Error('AuthService was constructed without email-verification dependencies.');
+    const rawToken = generateResetToken();
+    const issued = await this.repos.emailVerificationTokens.issueUnlessRecent({
+      userId,
+      tokenHash: await hashToken(rawToken),
+      expiresAt: new Date(Date.now() + 60 * 60_000),
+    }, 120);
+    if (!issued) return;
+    const query = new URLSearchParams({ token: rawToken });
+    if (next) query.set('next', next);
+    const link = `${deps.webBaseUrl.replace(/\/+$/, '')}/verify-email?${query.toString()}`;
+    const { subject, html } = renderEmailVerificationEmail(fullName, link);
+    try {
+      await deps.email.send({ to: email, subject, html });
+    } catch (error) {
+      await this.repos.emailVerificationTokens.invalidateById(issued.id).catch(() => undefined);
+      throw error;
+    }
   }
 
   async login(input: LoginInput): Promise<AuthTokens> {

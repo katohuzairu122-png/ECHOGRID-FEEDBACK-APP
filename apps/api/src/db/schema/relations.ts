@@ -10,6 +10,7 @@ import { userBusinessRoles } from './user-business-roles';
 import { auditLog } from './audit-log';
 import { refreshTokens } from './refresh-tokens';
 import { passwordResetTokens } from './password-reset-tokens';
+import { emailVerificationTokens } from './email-verification-tokens';
 import { qrCodes } from './qr-codes';
 import { feedback } from './feedback';
 import { feedbackSummaries } from './feedback-summaries';
@@ -100,6 +101,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   auditLogs: many(auditLog),
   refreshTokens: many(refreshTokens),
   passwordResetTokens: many(passwordResetTokens),
+  emailVerificationTokens: many(emailVerificationTokens),
   notificationPreferences: many(notificationPreferences),
   notifications: many(notifications),
   teamInvitationsSent: many(teamInvitations),
@@ -152,6 +154,9 @@ export const refreshTokensRelations = relations(refreshTokens, ({ one }) => ({
 
 export const passwordResetTokensRelations = relations(passwordResetTokens, ({ one }) => ({
   user: one(users, { fields: [passwordResetTokens.userId], references: [users.id] }),
+}));
+export const emailVerificationTokensRelations = relations(emailVerificationTokens, ({ one }) => ({
+  user: one(users, { fields: [emailVerificationTokens.userId], references: [users.id] }),
 }));
 
 export const qrCodesRelations = relations(qrCodes, ({ one, many }) => ({

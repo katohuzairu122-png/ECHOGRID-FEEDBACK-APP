@@ -11,6 +11,9 @@ export interface AuthActionState {
   error?: string;
   /** Localized UI fallback when login cannot complete its API/session request. */
   errorKey?: 'unavailable';
+  verificationSent?: boolean;
+  email?: string;
+  next?: string;
 }
 
 /**
@@ -28,6 +31,7 @@ export interface PasswordResetActionState {
   submitted?: boolean;
   /** Set once a password has actually been changed. */
   success?: boolean;
+  next?: string;
 }
 
 /**
@@ -91,20 +95,22 @@ export async function signupAction(
   const email = String(formData.get('email') ?? '');
   const password = String(formData.get('password') ?? '');
   const fullName = String(formData.get('fullName') ?? '');
+  const next = safeInternalPath(String(formData.get('next') ?? '/dashboard'), '/dashboard');
   const acceptTerms = formData.get('acceptTerms') === 'on';
-  const requestedNext = String(formData.get('next') ?? '/dashboard');
-  const next = safeInternalPath(requestedNext, '/dashboard');
-
   // Server Actions are public HTTP endpoints, so the browser's required
   // checkbox is reinforced here before an account can be created.
   if (!acceptTerms) {
     return { error: 'You must accept the Terms of Service and Privacy Policy.' };
   }
 
-  const result = await callAuthEndpoint('signup', { email, password, fullName });
-  if (result.error) return result;
-
-  redirect(next);
+  const response = await fetch(`${API_BASE_URL}/api/v1/auth/signup`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(await clientAttributionHeaders()) },
+    body: JSON.stringify({ email, password, fullName, next }),
+  });
+  const result = (await response.json().catch(() => null)) as { success?: boolean; error?: { message?: string } } | null;
+  if (!response.ok || !result?.success) return { error: result?.error?.message ?? 'Something went wrong. Please try again.' };
+  return { verificationSent: true, email, next };
 }
 
 /**
@@ -139,6 +145,30 @@ async function callEmptyBodyAuthEndpoint(
   return {
     error: result?.error?.message ?? 'Something went wrong. Please try again.',
   };
+}
+
+export async function requestEmailVerificationAction(
+  _prevState: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  await refuseOnCashierHost();
+  const email = String(formData.get('email') ?? '');
+  const next = safeInternalPath(String(formData.get('next') ?? '/dashboard'), '/dashboard');
+  const result = await callEmptyBodyAuthEndpoint('email-verification/request', { email, next });
+  if (result.error) return { error: result.error, email, next };
+  return { verificationSent: true, email, next };
+}
+
+export async function verifyEmailAction(
+  _prevState: PasswordResetActionState,
+  formData: FormData,
+): Promise<PasswordResetActionState> {
+  await refuseOnCashierHost();
+  const token = String(formData.get('token') ?? '');
+  const next = safeInternalPath(String(formData.get('next') ?? '/dashboard'), '/dashboard');
+  const result = await callEmptyBodyAuthEndpoint('email-verification/confirm', { token });
+  if (result.error) return { error: result.error, next };
+  return { success: true, next };
 }
 
 /**

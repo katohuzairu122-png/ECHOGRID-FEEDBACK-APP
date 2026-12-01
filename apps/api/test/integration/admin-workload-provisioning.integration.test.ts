@@ -191,9 +191,15 @@ describe.skipIf(!process.env.DATABASE_URL)('D1/D3-DEV-11 administrator authority
   describe('R1. session-specific revocation over PostgreSQL', () => {
     it('the real AuthService issues session-bound tokens: login creates a session, refresh keeps it, logout and revocation end it, and the persisted refresh_tokens rows say so', async () => {
       const repos = await appRepos();
-      const auth = new AuthService(repos, { JWT_ACCESS_SECRET: SECRET, JWT_REFRESH_SECRET: 'r1-refresh-secret-0123456789abcdef-cccc' }, createDirectPbkdf2Worker());
+      const mailed: { html: string }[] = [];
+      const auth = new AuthService(repos, { JWT_ACCESS_SECRET: SECRET, JWT_REFRESH_SECRET: 'r1-refresh-secret-0123456789abcdef-cccc' }, createDirectPbkdf2Worker(), undefined, {
+        email: { async send(message) { mailed.push(message); } }, webBaseUrl: 'https://app.test',
+      });
       const email = `r1-${randomUUID()}@example.test`;
-      const signed = await auth.signup({ email, password: 'correct horse battery staple', fullName: 'R1 Admin' });
+      await auth.signup({ email, password: 'correct horse battery staple', fullName: 'R1 Admin' });
+      const signupToken = mailed.at(-1)?.html.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
+      expect(signupToken).toBeTruthy(); await auth.verifyEmail(signupToken!);
+      const signed = await auth.login({ email, password: 'correct horse battery staple' });
       const uid = (await q<{ id: string }>('select id from users where email = $1', [email]))[0]!.id;
       await q("update users set platform_role = 'admin' where id = $1", [uid]);
       const t1 = await auth.login({ email, password: 'correct horse battery staple' });
@@ -221,7 +227,10 @@ describe.skipIf(!process.env.DATABASE_URL)('D1/D3-DEV-11 administrator authority
       expect(await authenticateAdminSession(await depsFor(), `Bearer ${signed.accessToken}`)).toEqual({ ok: false, reason: 'SESSION_REVOKED' });
       // a legacy row (no session id) is not an administrative session, and gets one only at its next refresh
       const legacyEmail = `r1-${randomUUID()}@example.test`;
-      const lt = await auth.signup({ email: legacyEmail, password: 'correct horse battery staple', fullName: 'Legacy' });
+      await auth.signup({ email: legacyEmail, password: 'correct horse battery staple', fullName: 'Legacy' });
+      const legacyToken = mailed.at(-1)?.html.match(/verify-email\?token=([a-f0-9]+)/)?.[1];
+      expect(legacyToken).toBeTruthy(); await auth.verifyEmail(legacyToken!);
+      const lt = await auth.login({ email: legacyEmail, password: 'correct horse battery staple' });
       const luid = (await q<{ id: string }>('select id from users where email = $1', [legacyEmail]))[0]!.id; await q("update users set platform_role = 'admin' where id = $1", [luid]);
       await q('update refresh_tokens set session_id = null where user_id = $1', [luid]);
       expect(await authenticateAdminSession(await depsFor(), `Bearer ${lt.accessToken}`)).toEqual({ ok: false, reason: 'SESSION_REVOKED' });

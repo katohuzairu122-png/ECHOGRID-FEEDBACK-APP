@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/test-utils';
 import { SignupForm as SignupPage } from './signup-form';
 
-vi.mock('@/lib/actions/auth', () => ({ signupAction: vi.fn() }));
+vi.mock('@/lib/actions/auth', () => ({ signupAction: vi.fn(), requestEmailVerificationAction: vi.fn() }));
 
 it('keeps the signup inputs available and hides the decorative watermark from assistive technology', () => {
   const { container } = renderWithIntl(<SignupPage />);

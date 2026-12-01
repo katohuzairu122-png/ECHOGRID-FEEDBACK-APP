@@ -9,7 +9,7 @@ import ar from '../../../messages/ar/auth.json';
 import SignupPage from './page';
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/actions/auth', () => ({ signupAction: vi.fn() }));
+vi.mock('@/lib/actions/auth', () => ({ signupAction: vi.fn(), requestEmailVerificationAction: vi.fn() }));
 vi.mock('@/lib/cashier/host-guard', () => ({ keepStaffSurfacesOffCashierHost: async () => undefined }));
 vi.mock('next-intl/server', () => ({
   getTranslations: async (namespace: string) => createTranslator({ locale: 'en', messages: { auth: en }, namespace: namespace as never }),
