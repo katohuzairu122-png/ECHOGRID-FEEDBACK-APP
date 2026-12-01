@@ -24,6 +24,7 @@ export default async function BusinessNetworkReportsPage({
     purpose?: string | string[];
     purposeDetails?: string | string[];
     offset?: string | string[];
+    status?: string | string[];
   }>;
 }) {
   const user = await getCurrentUser();
@@ -36,6 +37,9 @@ export default async function BusinessNetworkReportsPage({
   const params = await searchParams;
   const purposeDetails =
     typeof params.purposeDetails === 'string' ? params.purposeDetails.trim() : '';
+  const statusValues = ['open', 'reviewing', 'resolved', 'dismissed', 'all'] as const;
+  const requestedStatus = typeof params.status === 'string' ? params.status : 'open';
+  const status = statusValues.includes(requestedStatus as (typeof statusValues)[number]) ? requestedStatus : 'open';
   const requestedOffset = typeof params.offset === 'string' ? Number(params.offset) : 0;
   const offset =
     Number.isSafeInteger(requestedOffset) && requestedOffset >= 0 && requestedOffset <= 10_000
@@ -69,7 +73,7 @@ export default async function BusinessNetworkReportsPage({
     );
   }
   const query = new URLSearchParams({
-    status: 'open',
+    status,
     limit: '50',
     offset: String(offset),
     purpose: 'abuse_report_review',
@@ -98,6 +102,17 @@ export default async function BusinessNetworkReportsPage({
           {t('supportReadOnly')}
         </p>
       )}
+      <form method="get" className="flex flex-wrap items-end gap-3 rounded border p-3">
+        <input type="hidden" name="purpose" value="abuse_report_review" />
+        <input type="hidden" name="purposeDetails" value={purposeDetails} />
+        <label className="flex flex-col gap-1 text-sm">
+          {t('reportStatusFilter')}
+          <select name="status" defaultValue={status} className="rounded border px-3 py-2">
+            {statusValues.map((value) => <option key={value} value={value}>{t(`status_${value}`)}</option>)}
+          </select>
+        </label>
+        <button type="submit" className="rounded border px-3 py-2 text-sm">{t('applyStatusFilter')}</button>
+      </form>
       <details className="rounded border p-3">
         <summary className="cursor-pointer font-medium">{t('changeAccessPurpose')}</summary>
         <OversightPurposeForm
@@ -124,7 +139,7 @@ export default async function BusinessNetworkReportsPage({
                 </p>
               </div>
               <Link
-                href={`/platform/business-network/${report.id}`}
+                href={`/platform/business-network/${report.id}?${new URLSearchParams({ purpose: 'abuse_report_review', purposeDetails, status, offset: String(result.page.offset) })}`}
                 className="rounded border px-3 py-2 text-sm"
               >
                 {t('details')}
@@ -140,6 +155,7 @@ export default async function BusinessNetworkReportsPage({
               href={`/platform/business-network?${new URLSearchParams({
                 purpose: 'abuse_report_review',
                 purposeDetails,
+                status,
                 offset: String(Math.max(0, result.page.offset - result.page.limit)),
               })}`}
             >
@@ -151,6 +167,7 @@ export default async function BusinessNetworkReportsPage({
               href={`/platform/business-network?${new URLSearchParams({
                 purpose: 'abuse_report_review',
                 purposeDetails,
+                status,
                 offset: String(result.page.offset + result.page.limit),
               })}`}
             >

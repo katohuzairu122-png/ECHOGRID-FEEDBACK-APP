@@ -144,6 +144,12 @@
     "participationPagination": "Páginas de revisión de participaciones",
     "lifecycleHistoryPagination": "Páginas del historial de relaciones",
     "moderationHistoryPagination": "Páginas del historial de moderación",
-    "auditHistoryPagination": "Paginación del historial de auditoría del informe"
+    "reportStatusFilter": "Estado del informe",
+    "applyStatusFilter": "Aplicar filtro",
+    "status_open": "Abierto",
+    "status_reviewing": "En revisión",
+    "status_resolved": "Resuelto",
+    "status_dismissed": "Descartado",
+    "status_all": "Todos los estados"
   }
 }

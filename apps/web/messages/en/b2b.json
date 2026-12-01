@@ -144,6 +144,12 @@
     "participationPagination": "Participation review pages",
     "lifecycleHistoryPagination": "Partnership lifecycle history pages",
     "moderationHistoryPagination": "Partnership moderation history pages",
-    "auditHistoryPagination": "Report audit history pagination"
+    "reportStatusFilter": "Report status",
+    "applyStatusFilter": "Apply filter",
+    "status_open": "Open",
+    "status_reviewing": "Reviewing",
+    "status_resolved": "Resolved",
+    "status_dismissed": "Dismissed",
+    "status_all": "All statuses"
   }
 }

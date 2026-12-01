@@ -46,7 +46,7 @@ export default async function BusinessNetworkReportDetailPage({
   searchParams,
 }: {
   params: Promise<{ reportId: string }>;
-  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[]; auditOffset?: string | string[] }>;
+  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[]; auditOffset?: string | string[]; status?: string | string[]; offset?: string | string[] }>;
 }) {
   const { reportId } = await params;
   const user = await getCurrentUser();
@@ -59,6 +59,10 @@ export default async function BusinessNetworkReportDetailPage({
   const queryParams = await searchParams;
   const purposeDetails =
     typeof queryParams.purposeDetails === 'string' ? queryParams.purposeDetails.trim() : '';
+  const statusParam = typeof queryParams.status === 'string' ? queryParams.status : 'open';
+  const reportStatus = ['open', 'reviewing', 'resolved', 'dismissed', 'all'].includes(statusParam) ? statusParam : 'open';
+  const requestedQueueOffset = typeof queryParams.offset === 'string' ? Number(queryParams.offset) : 0;
+  const queueOffset = Number.isSafeInteger(requestedQueueOffset) && requestedQueueOffset >= 0 && requestedQueueOffset <= 10_000 ? requestedQueueOffset : 0;
   const requestedAuditOffset = typeof queryParams.auditOffset === 'string' ? Number(queryParams.auditOffset) : 0;
   const auditOffset = Number.isSafeInteger(requestedAuditOffset) && requestedAuditOffset >= 0 && requestedAuditOffset <= 10_000 ? requestedAuditOffset : 0;
   const t = await getTranslations('b2b.moderation');
@@ -69,7 +73,7 @@ export default async function BusinessNetworkReportDetailPage({
   ) {
     return (
       <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
-        <Link href="/platform/business-network" className="text-sm underline">
+        <Link href={reportQueueHref(purposeDetails, reportStatus, queueOffset)} className="text-sm underline">
           ← {t('title')}
         </Link>
         <h1 className="text-2xl font-semibold">{t('details')}</h1>
@@ -152,7 +156,7 @@ export default async function BusinessNetworkReportDetailPage({
         )}
         {detail.report.resourceType === 'partnership' && (
           <Link
-            href={`/platform/business-network/partnerships/${detail.report.resourceId}?reportId=${detail.report.id}`}
+            href={`/platform/business-network/partnerships/${detail.report.resourceId}?${new URLSearchParams({ purpose: 'partnership_investigation', purposeDetails, reportId: detail.report.id })}`}
             className="mt-5 inline-flex rounded border px-3 py-2 text-sm underline"
           >
             {t('openPartnershipHistory')}
@@ -217,4 +221,13 @@ function reportAuditHref(reportId: string, purposeDetails: string, offset: numbe
     auditOffset: String(offset),
   });
   return `/platform/business-network/${reportId}?${query}`;
+}
+
+function reportQueueHref(purposeDetails: string, status: string, offset: number) {
+  return `/platform/business-network?${new URLSearchParams({
+    purpose: 'abuse_report_review',
+    purposeDetails,
+    status,
+    offset: String(offset),
+  })}`;
 }

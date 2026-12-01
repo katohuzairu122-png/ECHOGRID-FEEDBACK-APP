@@ -144,6 +144,12 @@
     "participationPagination": "Pages de contrôle des participations",
     "lifecycleHistoryPagination": "Pages de l’historique des partenariats",
     "moderationHistoryPagination": "Pages de l’historique de modération",
-    "auditHistoryPagination": "Pagination de l’historique d’audit du signalement"
+    "reportStatusFilter": "État du signalement",
+    "applyStatusFilter": "Appliquer le filtre",
+    "status_open": "Ouvert",
+    "status_reviewing": "En cours d’examen",
+    "status_resolved": "Résolu",
+    "status_dismissed": "Rejeté",
+    "status_all": "Tous les états"
   }
 }

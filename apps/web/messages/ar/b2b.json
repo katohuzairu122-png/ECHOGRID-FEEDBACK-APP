@@ -144,6 +144,12 @@
     "participationPagination": "صفحات مراجعة المشاركات",
     "lifecycleHistoryPagination": "صفحات سجل الشراكة",
     "moderationHistoryPagination": "صفحات سجل الإشراف على الشراكة",
-    "auditHistoryPagination": "ترقيم صفحات سجل تدقيق البلاغ"
+    "reportStatusFilter": "حالة البلاغ",
+    "applyStatusFilter": "تطبيق التصفية",
+    "status_open": "مفتوح",
+    "status_reviewing": "قيد المراجعة",
+    "status_resolved": "تم الحل",
+    "status_dismissed": "مرفوض",
+    "status_all": "جميع الحالات"
   }
 }
