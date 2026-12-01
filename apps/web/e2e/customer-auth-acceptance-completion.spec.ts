@@ -332,9 +332,16 @@ test('H — Settings, phone verification and invalid proof/cancellation landings
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
+      const stableUrl = page.url();
+      const documentRoot = page.locator('html');
       for (const width of [360, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await expect(page).toHaveURL(stableUrl);
+        await expect(documentRoot).toHaveCount(1);
+        const hasNoHorizontalOverflow = await documentRoot.evaluate(
+          (root) => root.scrollWidth <= window.innerWidth,
+        );
+        expect(hasNoHorizontalOverflow).toBe(true);
       }
       for (const input of await page.locator('input:not([type="hidden"])').all()) {
         expect(await input.evaluate(el => (el as HTMLInputElement).labels?.length ?? 0)).toBeGreaterThan(0);
