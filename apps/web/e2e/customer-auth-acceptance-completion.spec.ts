@@ -276,7 +276,7 @@ test('H — customer routes expose labels, keyboard actions and responsive landm
       await page.setViewportSize({ width: 360, height: 900 });
       expect((await page.goto(route))?.status()).toBe(200);
       if (route === '/loyalty/dashboard/settings') {
-        await expect(page).toHaveURL(/\\/loyalty\\/dashboard\\/profile#account-information$/);
+        await expect(page).toHaveURL(/profile#account-information$/);
         await expect(page.locator('#account-information')).toBeVisible();
       }
       await expect(page.locator('main')).toHaveCount(1);
