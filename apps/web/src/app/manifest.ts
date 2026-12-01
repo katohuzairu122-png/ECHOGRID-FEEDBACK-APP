@@ -13,8 +13,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: 'One account. All your loyalties.',
     start_url: '/',
     scope: '/',
-    theme_color: '#10b981',
-    background_color: '#ffffff',
+    theme_color: '#031824', // approved navy; the live browser chrome follows the Day/Night choice (ThemeProvider)
+    background_color: '#031824', // splash background matches the default dark presentation
     display: 'standalone',
     icons: [
       { src: '/icon', sizes: '32x32', type: 'image/png' },

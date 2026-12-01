@@ -36,6 +36,10 @@
     "surveys": "Encuestas",
     "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}"
   },
+  "theme": {
+    "switchToDay": "Cambiar al modo día",
+    "switchToNight": "Cambiar al modo noche"
+  },
   "language": {
     "label": "Idioma"
   },
