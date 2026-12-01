@@ -275,6 +275,7 @@ test('H — customer routes expose labels, keyboard actions and responsive landm
     for (const route of ['/loyalty/signup', '/loyalty/login/email', '/account/recovery']) {
       await page.setViewportSize({ width: 360, height: 900 });
       expect((await page.goto(route))?.status()).toBe(200);
+      // The legacy Settings route can finish its compatibility redirect after the initial response.
       if (route === '/loyalty/dashboard/settings') {
         await expect(page).toHaveURL(/profile#account-information$/);
         await expect(page.locator('#account-information')).toBeVisible();
