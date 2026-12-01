@@ -7,7 +7,8 @@ import { DEFAULT_WORKSPACE_THEME, WorkspaceThemeRoot, useWorkspaceTheme } from '
 const css = readFileSync(join(process.cwd(), 'src/app/globals.css'), 'utf8');
 
 function tokens(theme: 'dark' | 'light') {
-  const start = css.indexOf(`[data-ws-theme='${theme}'] {`);
+  // The rule's selector may be a list (it also answers to the app-wide html[data-theme], CX-20), so find it by its first selector.
+  const start = css.search(new RegExp(`\\[data-ws-theme='${theme}'\\][^{]*\\{`));
   const block = css.slice(start, css.indexOf('\n}', start));
   const out: Record<string, string> = {};
   for (const m of block.matchAll(/--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) out[m[1]!] = m[2]!;
@@ -29,6 +30,9 @@ function contrast(a: string, b: string) {
 }
 
 describe('workspace theme tokens', () => {
+  it.each(['dark', 'light'] as const)('the %s token set also follows the app-wide html[data-theme] (Day/Night switch, no flash)', (theme) => {
+    expect(css).toContain(`html[data-theme='${theme}'] [data-ws-root]`);
+  });
   it('defaults to the dark navy canvas from the approved identity', () => {
     expect(DEFAULT_WORKSPACE_THEME).toBe('dark');
     const dark = tokens('dark');
