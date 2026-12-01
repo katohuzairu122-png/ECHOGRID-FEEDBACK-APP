@@ -355,3 +355,10 @@
     font-size: 11px;
   }
 }
+
+/* Small helper text under a field (used by the customer phone-code screen inside the shared layout). */
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: #5b6b80;
+}
