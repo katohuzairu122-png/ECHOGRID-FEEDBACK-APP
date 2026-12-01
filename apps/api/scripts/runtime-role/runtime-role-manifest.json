@@ -538,6 +538,11 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "email_verification_tokens": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Business signup email verification: issue, look up, invalidate and consume hashed one-time tokens; no DELETE"
+    },
     "password_reset_tokens": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
