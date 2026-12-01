@@ -338,6 +338,9 @@ test('H — Settings, phone verification and invalid proof/cancellation landings
         await expect(page).toHaveURL(/\/loyalty\/dashboard\/profile#account-information$/);
         await expect(page.locator('#account-information')).toBeVisible();
       }
+      if (route.includes('#c=forged')) {
+        await expect.poll(() => new URL(page.url()).hash).toBe('');
+      }
       await expect(page.locator('main')).toHaveCount(1);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
