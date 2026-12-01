@@ -143,6 +143,7 @@
     "nextPage": "Página siguiente",
     "participationPagination": "Páginas de revisión de participaciones",
     "lifecycleHistoryPagination": "Páginas del historial de relaciones",
-    "moderationHistoryPagination": "Páginas del historial de moderación"
+    "moderationHistoryPagination": "Páginas del historial de moderación",
+    "auditHistoryPagination": "Paginación del historial de auditoría del informe"
   }
 }

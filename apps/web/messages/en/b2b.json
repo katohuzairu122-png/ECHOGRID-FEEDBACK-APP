@@ -143,6 +143,7 @@
     "nextPage": "Next page",
     "participationPagination": "Participation review pages",
     "lifecycleHistoryPagination": "Partnership lifecycle history pages",
-    "moderationHistoryPagination": "Partnership moderation history pages"
+    "moderationHistoryPagination": "Partnership moderation history pages",
+    "auditHistoryPagination": "Report audit history pagination"
   }
 }

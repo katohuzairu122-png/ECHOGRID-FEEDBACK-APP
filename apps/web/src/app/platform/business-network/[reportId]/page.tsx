@@ -30,12 +30,15 @@ type Detail = {
     targetBusinessId?: string;
     senderBusinessId?: string;
   };
-  auditTrail: Array<{
-    actorUserId: string | null;
-    action: string;
-    metadata: { status?: string; reason?: string } | null;
-    createdAt: string;
-  }>;
+  auditTrail: {
+    data: Array<{
+      actorUserId: string | null;
+      action: string;
+      metadata: { status?: string; reason?: string } | null;
+      createdAt: string;
+    }>;
+    page: { limit: number; offset: number; hasMore: boolean };
+  };
 };
 
 export default async function BusinessNetworkReportDetailPage({
@@ -43,7 +46,7 @@ export default async function BusinessNetworkReportDetailPage({
   searchParams,
 }: {
   params: Promise<{ reportId: string }>;
-  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[] }>;
+  searchParams: Promise<{ purpose?: string | string[]; purposeDetails?: string | string[]; auditOffset?: string | string[] }>;
 }) {
   const { reportId } = await params;
   const user = await getCurrentUser();
@@ -56,6 +59,8 @@ export default async function BusinessNetworkReportDetailPage({
   const queryParams = await searchParams;
   const purposeDetails =
     typeof queryParams.purposeDetails === 'string' ? queryParams.purposeDetails.trim() : '';
+  const requestedAuditOffset = typeof queryParams.auditOffset === 'string' ? Number(queryParams.auditOffset) : 0;
+  const auditOffset = Number.isSafeInteger(requestedAuditOffset) && requestedAuditOffset >= 0 && requestedAuditOffset <= 10_000 ? requestedAuditOffset : 0;
   const t = await getTranslations('b2b.moderation');
   if (
     queryParams.purpose !== 'abuse_report_review' ||
@@ -85,7 +90,7 @@ export default async function BusinessNetworkReportDetailPage({
   }
   let detail: Detail;
   try {
-    const query = new URLSearchParams({ purpose: 'abuse_report_review', purposeDetails });
+    const query = new URLSearchParams({ purpose: 'abuse_report_review', purposeDetails, limit: '50', auditOffset: String(auditOffset) });
     detail = await apiFetch<Detail>(`/platform/b2b/reports/${reportId}?${query}`);
   } catch {
     notFound();
@@ -156,11 +161,11 @@ export default async function BusinessNetworkReportDetailPage({
       </section>
       <section className="rounded-xl border p-5">
         <h2 className="font-semibold">{t('auditHistory')}</h2>
-        {!detail.auditTrail.length ? (
+        {!detail.auditTrail.data.length ? (
           <p className="mt-2 text-sm text-neutral-600">{t('noAuditHistory')}</p>
         ) : (
           <ul className="mt-3 divide-y">
-            {detail.auditTrail.map((item, index) => (
+            {detail.auditTrail.data.map((item, index) => (
               <li key={`${item.action}-${item.createdAt}-${index}`} className="py-3 text-sm">
                 <p>
                   {item.metadata?.status} · {item.metadata?.reason}
@@ -171,6 +176,20 @@ export default async function BusinessNetworkReportDetailPage({
               </li>
             ))}
           </ul>
+        )}
+        {(detail.auditTrail.page.offset > 0 || detail.auditTrail.page.hasMore) && (
+          <nav aria-label={t('auditHistoryPagination')} className="mt-4 flex gap-3">
+            {detail.auditTrail.page.offset > 0 && (
+              <Link href={reportAuditHref(reportId, purposeDetails, Math.max(0, detail.auditTrail.page.offset - detail.auditTrail.page.limit))}>
+                {t('previousPage')}
+              </Link>
+            )}
+            {detail.auditTrail.page.hasMore && detail.auditTrail.page.offset < 10_000 && (
+              <Link href={reportAuditHref(reportId, purposeDetails, detail.auditTrail.page.offset + detail.auditTrail.page.limit)}>
+                {t('nextPage')}
+              </Link>
+            )}
+          </nav>
         )}
       </section>
       {user.platformRole === 'admin' &&
@@ -189,4 +208,13 @@ export default async function BusinessNetworkReportDetailPage({
         )}
     </main>
   );
+}
+
+function reportAuditHref(reportId: string, purposeDetails: string, offset: number) {
+  const query = new URLSearchParams({
+    purpose: 'abuse_report_review',
+    purposeDetails,
+    auditOffset: String(offset),
+  });
+  return `/platform/business-network/${reportId}?${query}`;
 }

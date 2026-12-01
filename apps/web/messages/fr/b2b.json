@@ -143,6 +143,7 @@
     "nextPage": "Page suivante",
     "participationPagination": "Pages de contrôle des participations",
     "lifecycleHistoryPagination": "Pages de l’historique des partenariats",
-    "moderationHistoryPagination": "Pages de l’historique de modération"
+    "moderationHistoryPagination": "Pages de l’historique de modération",
+    "auditHistoryPagination": "Pagination de l’historique d’audit du signalement"
   }
 }

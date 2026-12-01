@@ -376,6 +376,11 @@ platformB2bRoutes.get('/reports', requireOversightRead, async (c) => {
 
 platformB2bRoutes.get('/reports/:id', requireOversightRead, async (c) => {
   const purposeDetails = readPurpose(c, 'abuse_report_review');
+  const params = new URL(c.req.url).searchParams;
+  const limit = Number(params.get('limit') ?? 50);
+  const offset = Number(params.get('auditOffset') ?? 0);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100 || !Number.isInteger(offset) || offset < 0 || offset > 10_000)
+    throw new AppError('Invalid pagination.', 400, 'B2B_PAGINATION_INVALID');
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const [report] = await db
@@ -489,7 +494,8 @@ platformB2bRoutes.get('/reports/:id', requireOversightRead, async (c) => {
         ),
       )
       .orderBy(desc(auditLog.createdAt), desc(auditLog.id))
-      .limit(50);
+      .limit(limit + 1)
+      .offset(offset);
     await recordOversightRead(db, {
       actorUserId: c.get('userId'),
       actorRole: oversightRole(c.get('platformRole')),
@@ -497,9 +503,10 @@ platformB2bRoutes.get('/reports/:id', requireOversightRead, async (c) => {
       details: purposeDetails,
       resourceType: 'b2b_abuse_report',
       resourceId: report.id,
+      scope: { limit, auditOffset: offset },
     });
     c.header('Cache-Control', 'no-store');
-    return ok(c, { report, resource, auditTrail });
+    return ok(c, { report, resource, auditTrail: { data: auditTrail.slice(0, limit), page: { limit, offset, hasMore: auditTrail.length > limit } } });
   } finally {
     c.executionCtx.waitUntil(close());
   }
