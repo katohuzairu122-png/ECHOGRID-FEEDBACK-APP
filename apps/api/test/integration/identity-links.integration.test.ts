@@ -94,7 +94,8 @@ describe.skipIf(!process.env.DATABASE_URL)('identity links (integration)', () =>
     const { rows } = await client.query(`select id, status from identity_links where customer_id = $1 order by linked_at`, [customerId]);
     const [revoked, active] = rows;
     await expect(client.query('update identity_links set customer_id = $1 where id = $2', [crypto.randomUUID(), active.id])).rejects.toThrow(/immutable|foreign key/);
-    await expect(client.query('delete from identity_links where id = $1', [active.id])).rejects.toThrow(/never deleted/);
+    await expect(client.query('delete from identity_links where id = $1', [active.id])).rejects.toThrow(/never deleted or truncated/);
+    await expect(client.query('truncate identity_links')).rejects.toThrow(/never deleted or truncated/);
     await expect(client.query(`update identity_links set status = 'active', revoked_at = null, revoked_via = null where id = $1`, [revoked.id])).rejects.toThrow(/cannot be changed or revived/);
     await expect(client.query(`insert into identity_links (customer_id, user_id, linked_via) values ($1, $2, 'staff_session')`, [customerId, userId])).rejects.toThrow(/identity_links_active_/);
     await expect(client.query(`insert into identity_links (customer_id, user_id, linked_via, status) values ($1, $2, 'staff_session', 'revoked')`, [customerId, userId])).rejects.toThrow(/identity_links_revoked_consistent/);
