@@ -15,7 +15,7 @@ export interface StoredMeta { checksum: string; size: number; contentType: strin
 export interface StoredObject extends StoredMeta { bytes: Uint8Array }
 
 export class AssetStoreError extends Error {
-  constructor(public readonly code: 'INVALID_KEY' | 'EMPTY' | 'TOO_LARGE' | 'INTEGRITY') { super(code); }
+  constructor(public readonly code: 'INVALID_KEY' | 'EMPTY' | 'TOO_LARGE' | 'INTEGRITY' | 'PROVIDER') { super(code); }
 }
 
 export interface AssetStore {
@@ -39,7 +39,7 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function check(key: AssetKey, bytes: Uint8Array, contentType: string): string {
+export function checkPut(key: AssetKey, bytes: Uint8Array, contentType: string): string {
   const path = objectPath(key);
   if (bytes.byteLength === 0) throw new AssetStoreError('EMPTY');
   if (bytes.byteLength > MAX_ASSET_BYTES) throw new AssetStoreError('TOO_LARGE');
@@ -52,7 +52,7 @@ export class InMemoryAssetStore implements AssetStore {
   private readonly objects = new Map<string, StoredObject>();
 
   async put(key: AssetKey, bytes: Uint8Array, contentType: string): Promise<StoredMeta> {
-    const path = check(key, bytes, contentType);
+    const path = checkPut(key, bytes, contentType);
     const copy = bytes.slice();
     const meta: StoredMeta = { checksum: await sha256Hex(copy), size: copy.byteLength, contentType };
     this.objects.set(path, { ...meta, bytes: copy });

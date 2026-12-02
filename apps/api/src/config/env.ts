@@ -309,6 +309,10 @@ export interface Bindings {
   LOYALTY_PROMOTIONS_ENABLED?: string | undefined;
   /** CONT-07: automation workflows and runs (synthetic executor only). Exact "true" enables; default off. Needs migration 0126. */
   AUTOMATION_ENABLED?: string | undefined;
+  /** CONT-20: business image upload/retrieval routes. Exact "true" enables; default off. Needs an ASSET_BUCKET binding to accept writes (none provisioned). */
+  BUSINESS_ASSETS_ENABLED?: string | undefined;
+  /** CONT-20: R2 bucket for business images. Intentionally NOT declared in wrangler.toml: no live bucket is provisioned without separate infrastructure authorisation. */
+  ASSET_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   /** CONT-12: B2C campaigns and customer marketing consent (synthetic delivery only). Exact "true" enables; default off. Needs migration 0127. */
   COMMUNICATIONS_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
