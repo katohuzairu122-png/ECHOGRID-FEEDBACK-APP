@@ -44,6 +44,7 @@ import { customerMembershipRoutes } from './customer-relationships/customer-memb
 import { customerLanguageRoutes } from './customer-language/customer-language.routes';
 import { customerProfileRoutes } from './customer-profile/customer-profile.routes';
 import { businessAppearanceRoutes } from './business-appearance/business-appearance.routes';
+import { customerIdentityLinkRoutes, staffIdentityLinkRoutes } from './identity-links/identity-link.routes';
 import { consentRoutes } from './consent/consent.routes';
 import { loyaltyRoutes } from './loyalty/loyalty.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
@@ -217,6 +218,8 @@ api.route('/customer-memberships', customerMembershipRoutes);
 api.route('/customer-language', customerLanguageRoutes);
 api.route('/customer-profile', customerProfileRoutes);
 api.route('/business-appearance', businessAppearanceRoutes);
+api.route('/customer-identity-links', customerIdentityLinkRoutes);
+api.route('/identity-links', staffIdentityLinkRoutes);
 api.route('/consents', consentRoutes);
 // Customer subtrees must precede staff wildcard middleware at the parent.
 // Hono runs matching middleware in registration order; /loyalty/* also

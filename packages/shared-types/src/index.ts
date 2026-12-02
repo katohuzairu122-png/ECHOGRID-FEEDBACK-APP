@@ -13,6 +13,7 @@ export * from './business-community';
 export * from './slug';
 export * from './i18n';
 export * from './profile';
+export * from './identity-links';
 export * from './branches';
 export * from './business-categories';
 export * from './businesses';

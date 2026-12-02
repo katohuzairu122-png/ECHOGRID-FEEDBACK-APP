@@ -55,6 +55,7 @@ export * from './notification-preferences';
 export * from './notifications';
 export * from './business-notification-settings';
 export * from './business-appearance';
+export * from './identity-links';
 export * from './subscription-plans';
 export * from './business-subscriptions';
 export * from './team-invitations';

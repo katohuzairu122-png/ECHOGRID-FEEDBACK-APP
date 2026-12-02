@@ -895,5 +895,40 @@ describe('AuthService', () => {
       service.login({ email: 'mailfail@example.com', password: 'brand-new-password-1' }),
     ).resolves.toMatchObject({ accessToken: expect.any(String) });
   });
-});
 
+  // CX-27: credential-only verification used when linking accounts. It must prove control without creating a session.
+  it('verifyCredentials proves control of an active business account without issuing tokens or touching last login', async () => {
+    await signupActive({ email: 'link@example.com', password: 'correct-password', fullName: 'L' });
+    const before = (await repos.users.findByEmail('link@example.com'))?.lastLoginAt ?? null;
+    const result = await service.verifyCredentials('link@example.com', 'correct-password');
+    expect(result).toEqual({ userId: (await repos.users.findByEmail('link@example.com'))!.id });
+    expect(result).not.toHaveProperty('accessToken');
+    expect((await repos.users.findByEmail('link@example.com'))?.lastLoginAt ?? null).toEqual(before);
+  });
+
+  it('verifyCredentials gives one generic null for a wrong password, an unknown email and an account that is not active', async () => {
+    await signupActive({ email: 'link2@example.com', password: 'correct-password', fullName: 'L' });
+    expect(await service.verifyCredentials('link2@example.com', 'wrong-password')).toBeNull();
+    expect(await service.verifyCredentials('nobody@example.com', 'correct-password')).toBeNull();
+    await service.signup({ email: 'pending@example.com', password: 'another-password', fullName: 'P' });
+    expect(await service.verifyCredentials('pending@example.com', 'another-password')).toBeNull();
+  });
+
+  it('verifyCredentials never qualifies a managed cashier identity or a platform administrator for linking', async () => {
+    await signupActive({ email: 'admin@example.com', password: 'correct-password', fullName: 'A' });
+    const admin = await repos.users.findByEmail('admin@example.com');
+    (admin as { platformRole: string | null }).platformRole = 'platform_admin';
+    expect(await service.verifyCredentials('admin@example.com', 'correct-password')).toBeNull();
+    (admin as { platformRole: string | null }).platformRole = null;
+    (admin as { managedBusinessId: string | null }).managedBusinessId = '00000000-0000-4000-8000-000000000001';
+    expect(await service.verifyCredentials('admin@example.com', 'correct-password')).toBeNull();
+  });
+
+  it('verifyOwnPassword re-checks the signed-in user only, and refuses a wrong password or an unknown user', async () => {
+    await signupActive({ email: 'own@example.com', password: 'correct-password', fullName: 'O' });
+    const id = (await repos.users.findByEmail('own@example.com'))!.id;
+    expect(await service.verifyOwnPassword(id, 'correct-password')).toBe(true);
+    expect(await service.verifyOwnPassword(id, 'wrong-password')).toBe(false);
+    expect(await service.verifyOwnPassword('00000000-0000-4000-8000-0000000000ff', 'correct-password')).toBe(false);
+  });
+});

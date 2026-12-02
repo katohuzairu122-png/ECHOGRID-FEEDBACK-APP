@@ -29,6 +29,7 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('drop_reservations', 'customer_id', 'tentaship_synthetic'),
   e('legal_holds', 'customer_id', 'governance_hold'), e('privacy_requests', 'customer_id', 'governance_hold'), e('customer_deletion_requests', 'customer_id', 'governance_hold'),
   e('notifications', 'customer_id', 'communications_log', true),
+  e('identity_links', 'customer_id', 'identity_authentication', true), // CX-27: verified customer-to-business-user link; rows are never deleted (revoked instead), so append-only evidence; treatment stays an Owner/legal decision
 ];
 
 export const DELETION_EXECUTION_BLOCKERS = ['RETENTION_POLICY_NOT_APPROVED', 'LEGAL_HOLD_POLICY_NOT_APPROVED', 'ANONYMISATION_POLICY_NOT_APPROVED', 'NAMED_PRIVACY_OPERATOR_REQUIRED', 'NAMED_APPROVER_REQUIRED', 'MIGRATION_NOT_REVIEWED'] as const;

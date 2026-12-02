@@ -42,6 +42,7 @@ import { NotificationPreferenceRepository } from './notification-preference.repo
 import { NotificationRepository } from './notification.repository';
 import { BusinessNotificationSettingsRepository } from './business-notification-settings.repository';
 import { BusinessAppearanceRepository } from './business-appearance.repository';
+import { IdentityLinkRepository } from './identity-link.repository';
 import { SubscriptionPlanRepository } from './subscription-plan.repository';
 import { BusinessSubscriptionRepository } from './business-subscription.repository';
 import { TeamInvitationRepository } from './team-invitation.repository';
@@ -162,6 +163,7 @@ export function createRepositories(db: Db) {
     notifications: new NotificationRepository(db),
     businessNotificationSettings: new BusinessNotificationSettingsRepository(db),
     businessAppearance: new BusinessAppearanceRepository(db),
+    identityLinks: new IdentityLinkRepository(db),
     subscriptionPlans: new SubscriptionPlanRepository(db),
     businessSubscriptions: new BusinessSubscriptionRepository(db),
     teamInvitations: new TeamInvitationRepository(db),
