@@ -305,6 +305,8 @@ export interface Bindings {
   CRM_DIRECTORY_ENABLED?: string | undefined;
   /** CONT-04: RFM customer intelligence. Exact "true" enables; default off. Needs migration 0125. */
   CUSTOMER_INTELLIGENCE_ENABLED?: string | undefined;
+  /** CONT-05: promotion preview routes (calculation only, no storage). Exact "true" enables; default off. */
+  LOYALTY_PROMOTIONS_ENABLED?: string | undefined;
   /** CONT-07: automation workflows and runs (synthetic executor only). Exact "true" enables; default off. Needs migration 0126. */
   AUTOMATION_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
