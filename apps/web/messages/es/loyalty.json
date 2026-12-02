@@ -1278,6 +1278,42 @@
       "missionReward": "Recompensa",
       "addMission": "Añadir misión",
       "removeMission": "Quitar la última"
+    },
+    "templates": {
+      "title": "Empezar con una plantilla",
+      "body": "Una plantilla propone una configuración inicial razonable. Solo crea un borrador: tú lo revisas y lo activas.",
+      "required": "obligatorio",
+      "chooseReward": "Elige una recompensa",
+      "create": "Crear borrador",
+      "items": {
+        "stamp_card": {
+          "name": "Tarjeta de sellos",
+          "summary": "Los clientes reúnen un sello por compra y ganan una recompensa al completar la tarjeta."
+        },
+        "fixed_points_per_purchase": {
+          "name": "Puntos por compra",
+          "summary": "Los clientes ganan un número fijo de puntos por cada compra confirmada."
+        },
+        "spend_and_earn": {
+          "name": "Gasta y gana",
+          "summary": "Los clientes ganan puntos en proporción a lo que gastan."
+        }
+      },
+      "fields": {
+        "rewardId": "Recompensa",
+        "stampExpiryDays": "Los sellos caducan tras (días)",
+        "stampThreshold": "Sellos necesarios",
+        "minimumPurchaseAmount": "Importe mínimo de compra",
+        "pointsPerPurchase": "Puntos por compra",
+        "pointsPerCheckin": "Puntos por registro",
+        "pointsPerCurrencyUnit": "Puntos por unidad de moneda"
+      },
+      "errors": {
+        "NO_BUSINESS": "Selecciona primero un negocio.",
+        "INVALID": "Algunos valores no son válidos. Revísalos e inténtalo de nuevo.",
+        "NOT_ALLOWED": "No puedes crear un programa.",
+        "FAILED": "Algo salió mal. Inténtalo de nuevo."
+      }
     }
   },
   "purchases": {

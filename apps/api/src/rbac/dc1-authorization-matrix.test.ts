@@ -674,6 +674,8 @@ describe('no customer-directory or enumeration route exists', () => {
         '/programmes',
         '/programmes/:id',
         '/programmes/:id/history',
+        // CCP-03 (CONT-02, Owner ruling CCP-D01): the static programme-template catalogue (suggested values only; no customer data). Reviewed: loyalty:view plus business-wide access.
+        '/programme-templates',
         // LPC-10: the Owner's purchase history for reversals. Reviewed: loyalty:adjust plus business-wide access (never a cashier), always scoped to the
         // caller's business, paged (max 50), and showing customer names only as the existing account directory already does.
         '/purchases',
