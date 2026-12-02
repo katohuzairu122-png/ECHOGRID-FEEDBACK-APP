@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import app from '../index';
+
+/**
+ * CONT-10 security acceptance: every CCP feature router is dark by default. With an EMPTY environment each path answers a generic 404 BEFORE any
+ * authentication or database access, so nothing about the feature (or its existence) is observable. A flag set to anything but 'true' stays dark.
+ * Drives the real composed app (no mocks).
+ */
+const PATHS: { flag: string; method: string; path: string }[] = [
+  { flag: 'CARD_DESIGNS_ENABLED', method: 'GET', path: '/api/v1/loyalty-card-designs' },
+  { flag: 'CARD_DESIGNS_ENABLED', method: 'POST', path: '/api/v1/loyalty-card-designs' },
+  { flag: 'CRM_DIRECTORY_ENABLED', method: 'GET', path: '/api/v1/crm/customers' },
+  { flag: 'CUSTOMER_INTELLIGENCE_ENABLED', method: 'GET', path: '/api/v1/customer-intelligence/config' },
+  { flag: 'AUTOMATION_ENABLED', method: 'GET', path: '/api/v1/automation/workflows' },
+  { flag: 'AUTOMATION_ENABLED', method: 'POST', path: '/api/v1/automation/workflows' },
+];
+
+/** The only binding the shared middleware needs before routing; a permissive stub so the flag gate is what is under test. */
+const RATE = { limit: async () => ({ success: true }) };
+
+async function call(method: string, path: string, env: Record<string, string>) {
+  const init: RequestInit = { method, headers: { 'content-type': 'application/json' } };
+  if (method !== 'GET') init.body = '{}';
+  return app.fetch(new Request(`https://api.test${path}`, init), { API_RATE_LIMITER: RATE, ...env } as never, { waitUntil() {}, passThroughOnException() {} } as never);
+}
+
+describe('CCP feature flags are dark by default', () => {
+  for (const { flag, method, path } of PATHS) {
+    it(`${method} ${path} is a generic 404 with an empty env`, async () => {
+      const res = await call(method, path, {});
+      expect(res.status).toBe(404);
+    });
+    it(`${method} ${path} stays dark when ${flag} is not exactly "true"`, async () => {
+      for (const v of ['false', 'TRUE', '1', 'yes', '']) {
+        const res = await call(method, path, { [flag]: v });
+        expect(res.status).toBe(404);
+      }
+    });
+  }
+  it('the dark response is identical across features (no feature fingerprint)', async () => {
+    const bodies = new Set<string>();
+    for (const { method, path } of PATHS) bodies.add(JSON.stringify((await (await call(method, path, {})).json() as { error?: { message?: string } }).error?.message));
+    expect(bodies.size).toBe(1);
+  });
+});

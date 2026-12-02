@@ -14,6 +14,7 @@
       "purchases": "Compras",
       "card": "Tarjeta",
       "customers": "Clientes",
+      "automation": "Automatización",
       "segments": "Segmentos"
     },
     "accounts": {
@@ -1490,6 +1491,121 @@
       "closed": "Cerrada"
     },
     "unavailable": "El directorio de clientes aún no está disponible para tu negocio."
+  },
+  "automationBuilder": {
+    "title": "Automatización",
+    "subtitle": "Cree automatizaciones sencillas: un disparador, luego condiciones, esperas y acciones. Nada aquí envía un mensaje a un cliente.",
+    "formLabel": "Constructor de automatizaciones",
+    "fields": {
+      "name": "Nombre del flujo",
+      "trigger": "Cuando ocurre esto",
+      "maxRuns": "Máximo de ejecuciones por cliente"
+    },
+    "stepsLabel": "Pasos",
+    "addStep": "Añadir un paso",
+    "add": "Añadir",
+    "stepCount": "{count} de {max} pasos",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "remove": "Quitar paso",
+    "saveDraft": "Guardar como borrador",
+    "created": "Guardado como borrador. Revíselo abajo y luego actívelo.",
+    "messagesNotSent": "Los pasos de mensaje se registran, pero en esta versión no se envía ningún mensaje.",
+    "unavailable": "La automatización aún no está disponible para este negocio.",
+    "listTitle": "Sus automatizaciones",
+    "empty": "Aún no hay automatizaciones.",
+    "newTitle": "Nueva automatización",
+    "runsTitle": "Ejecuciones recientes",
+    "noRuns": "Aún no hay ejecuciones.",
+    "stepNumber": "paso {n}",
+    "confirm": "Confirmo",
+    "groups": {
+      "condition": "Condición",
+      "delay": "Espera",
+      "action": "Acción"
+    },
+    "kinds": {
+      "segment_is": "El segmento del cliente es",
+      "tier_is": "El nivel es",
+      "branch_is": "La sucursal es",
+      "programme_is": "El programa es",
+      "purchase_amount_at_least": "Compra de al menos",
+      "days_since_last_purchase_at_least": "Días desde la última compra al menos",
+      "consent_granted": "Consentimiento concedido para el canal",
+      "delay": "Esperar",
+      "send_message": "Enviar mensaje",
+      "grant_bonus_points": "Dar puntos extra",
+      "grant_bonus_stamps": "Dar sellos extra",
+      "issue_reward": "Emitir recompensa",
+      "add_tag": "Añadir etiqueta",
+      "remove_tag": "Quitar etiqueta"
+    },
+    "params": {
+      "segment_is": "Segmento",
+      "tier_is": "Referencia del nivel",
+      "branch_is": "Referencia de la sucursal",
+      "programme_is": "Referencia del programa",
+      "purchase_amount_at_least": "Importe",
+      "days_since_last_purchase_at_least": "Días",
+      "consent_granted": "Canal",
+      "delay": "Minutos",
+      "send_message": "Canal",
+      "grant_bonus_points": "Puntos",
+      "grant_bonus_stamps": "Sellos",
+      "issue_reward": "Referencia de la recompensa",
+      "add_tag": "Etiqueta",
+      "remove_tag": "Etiqueta",
+      "templateId": "Referencia de la plantilla"
+    },
+    "channels": {
+      "in_app": "En la app",
+      "push": "Push",
+      "email": "Correo",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "triggers": {
+      "customer_enrolled": "Un cliente se une",
+      "first_purchase": "Primera compra",
+      "qualifying_purchase": "Una compra válida",
+      "reward_earned": "Se gana una recompensa",
+      "reward_redeemed": "Se canjea una recompensa",
+      "tier_changed": "Un cliente cambia de nivel",
+      "birthday_approaching": "Se acerca un cumpleaños",
+      "customer_inactive": "Un cliente queda inactivo",
+      "segment_changed": "Un cliente cambia de segmento",
+      "feedback_submitted": "Se envía una opinión",
+      "referral_qualified": "Una recomendación califica",
+      "scheduled_event": "Una fecha programada"
+    },
+    "status": {
+      "draft": "Borrador",
+      "enabled": "Activa",
+      "paused": "En pausa",
+      "archived": "Archivada"
+    },
+    "runStatus": {
+      "waiting": "En espera",
+      "completed": "Completada",
+      "stopped": "Detenida",
+      "failed": "Fallida",
+      "cancelled": "Cancelada"
+    },
+    "intents": {
+      "enable": "Activar",
+      "pause": "Pausar",
+      "archive": "Archivar",
+      "cancel": "Cancelar ejecución"
+    },
+    "errors": {
+      "NO_BUSINESS": "Elija primero un negocio.",
+      "UNAVAILABLE": "La automatización no está disponible.",
+      "INVALID": "Esta automatización no es válida.",
+      "NOT_ALLOWED": "No tiene permiso para hacerlo.",
+      "LOOP": "Esto crearía un bucle de automatización.",
+      "CONFIRM_REQUIRED": "Marque primero la confirmación.",
+      "FAILED": "Algo salió mal. Inténtelo de nuevo."
+    }
   },
   "rfmSegments": {
     "title": "Segmentos de clientes",
