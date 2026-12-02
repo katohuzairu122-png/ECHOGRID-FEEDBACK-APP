@@ -43,7 +43,14 @@ export class CardDesignError extends Error {}
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const ASSET = /^[A-Za-z0-9_-]{8,64}$/;
-const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F‪-‮⁦-⁩]/; // control and bidi-override characters
+/** Control characters and the bidirectional override/isolate controls, which can disguise text. */
+function hasControlOrBidi(text: string): boolean {
+  for (const ch of text) {
+    const code = ch.codePointAt(0)!;
+    if ((code <= 0x1f && code !== 0x09 && code !== 0x0a && code !== 0x0d) || code === 0x7f || (code >= 0x202a && code <= 0x202e) || (code >= 0x2066 && code <= 0x2069)) return true;
+  }
+  return false;
+}
 
 function luminance(hex: string): number {
   const channel = (i: number) => {
@@ -63,7 +70,7 @@ function plainText(value: unknown, label: string, max: number, min = 0): string 
   if (typeof value !== 'string') throw new CardDesignError(`${label} must be text`);
   const text = value.trim();
   if (text.length < min || text.length > max) throw new CardDesignError(`${label} must be ${min} to ${max} characters`);
-  if (CONTROL.test(text)) throw new CardDesignError(`${label} contains control or direction-override characters`);
+  if (hasControlOrBidi(text)) throw new CardDesignError(`${label} contains control or direction-override characters`);
   if (/<[^>]*>/.test(text) || /\bhttps?:\/\//i.test(text) || /^\s*data:/i.test(text)) throw new CardDesignError(`${label} must be plain text without markup or links`);
   return text;
 }
