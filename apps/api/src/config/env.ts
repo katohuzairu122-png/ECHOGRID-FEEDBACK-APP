@@ -301,6 +301,8 @@ export interface Bindings {
   TENTASHIP_SHUFFLE_ENABLED?: string | undefined;
   /** CCP-04: loyalty card-design routes. Disabled unless exactly "true" (independent of every other control). Needs migration 0123. Not set in wrangler.toml. */
   CARD_DESIGNS_ENABLED?: string | undefined;
+  /** CCP-03: CRM customer directory. Exact "true" enables; default off. */
+  CRM_DIRECTORY_ENABLED?: string | undefined;
   /** CONT-04: RFM customer intelligence. Exact "true" enables; default off. Needs migration 0125. */
   CUSTOMER_INTELLIGENCE_ENABLED?: string | undefined;
   /** CONT-07: automation workflows and runs (synthetic executor only). Exact "true" enables; default off. Needs migration 0126. */
