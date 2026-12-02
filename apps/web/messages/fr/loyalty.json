@@ -11,7 +11,8 @@
       "customerQr": "QR client",
       "settlements": "Règlement des récompenses orphelines",
       "programme": "Programme",
-      "purchases": "Achats"
+      "purchases": "Achats",
+      "card": "Carte"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1353,6 +1354,70 @@
       "NOT_ALLOWED": "Vous n'avez pas l'autorisation d'annuler des achats.",
       "CANNOT_REPRODUCE": "La progression de ce client ne peut pas être recalculée en toute sécurité : l'achat n'a pas été annulé. Ajustez les points manuellement.",
       "FAILED": "L'achat n'a pas pu être annulé. Rien n'a été modifié. Réessayez."
+    }
+  },
+  "cardDesigner": {
+    "title": "Design de la carte",
+    "subtitle": "Concevez l'apparence de votre carte de fidélité. Cela ne modifie que l'aspect, jamais les points, récompenses ou règles.",
+    "formLabel": "Formulaire de design de carte",
+    "previewLabel": "Aperçu de la carte",
+    "fields": {
+      "name": "Nom du programme",
+      "backgroundColor": "Arrière-plan",
+      "textColor": "Texte",
+      "accentColor": "Accent",
+      "stampIcon": "Icône du tampon",
+      "progressStyle": "Style de progression",
+      "show": "Afficher sur la carte",
+      "showTier": "Niveau",
+      "showRewardAvailability": "Récompense disponible",
+      "showQr": "Code QR",
+      "terms": "Conditions du programme"
+    },
+    "actions": {
+      "check": "Vérifier le design",
+      "save": "Enregistrer le brouillon",
+      "publish": "Publier",
+      "archive": "Archiver le design publié"
+    },
+    "confirm": "Je confirme cette modification de la carte visible par les clients.",
+    "contrast": "Lisibilité correcte. Contraste du texte {text}:1, contraste de l'accent {accent}:1.",
+    "previewName": "Votre programme",
+    "previewTier": "Niveau : Argent",
+    "previewReward": "Récompense disponible",
+    "previewQr": "Code QR",
+    "previewNote": "Aperçu uniquement. La carte est revérifiée à l'enregistrement et à la publication.",
+    "noProgramme": "Créez d'abord un programme de fidélité, puis concevez sa carte.",
+    "unavailable": "Le design de carte n'est pas encore disponible pour votre entreprise.",
+    "errors": {
+      "NO_BUSINESS": "Sélectionnez d'abord une entreprise.",
+      "UNAVAILABLE": "Le design de carte n'est pas encore disponible.",
+      "INVALID": "Le design n'est pas valide.",
+      "NOT_ALLOWED": "Vous ne pouvez pas effectuer cette modification.",
+      "CONFIRM_REQUIRED": "Cochez la confirmation pour continuer.",
+      "FAILED": "Une erreur s'est produite. Réessayez."
+    },
+    "saved": {
+      "draft": "Brouillon enregistré.",
+      "published": "Design publié.",
+      "archived": "Design archivé."
+    },
+    "styles": {
+      "stamps_grid": "Grille de tampons",
+      "progress_bar": "Barre de progression",
+      "ring": "Anneau"
+    },
+    "icons": {
+      "star": "Étoile",
+      "heart": "Cœur",
+      "coffee": "Café",
+      "scissors": "Ciseaux",
+      "dumbbell": "Haltère",
+      "cutlery": "Couverts",
+      "bag": "Sac",
+      "gift": "Cadeau",
+      "check": "Coche",
+      "crown": "Couronne"
     }
   }
 }
