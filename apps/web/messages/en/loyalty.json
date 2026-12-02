@@ -12,7 +12,8 @@
       "settlements": "Orphan settlement",
       "programme": "Programme",
       "purchases": "Purchases",
-      "card": "Card"
+      "card": "Card",
+      "customers": "Customers"
     },
     "accounts": {
       "emptyTitle": "No loyalty members yet",
@@ -1455,5 +1456,38 @@
       "check": "Check",
       "crown": "Crown"
     }
+  },
+  "directory": {
+    "title": "Customers",
+    "subtitle": "The members of your business, with their loyalty balance and confirmed purchases.",
+    "searchLabel": "Search customers",
+    "search": "Name",
+    "statusLabel": "Membership",
+    "apply": "Apply",
+    "empty": "No customers match.",
+    "never": "Never",
+    "unnamed": "Unnamed customer",
+    "paging": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "note": "Spend counts confirmed purchases only. Refunded and reversed purchases are excluded. Contact details are not shown here.",
+    "columns": {
+      "name": "Customer",
+      "status": "Membership",
+      "joined": "Joined",
+      "points": "Points",
+      "purchases": "Purchases",
+      "spend": "Spend",
+      "lastPurchase": "Last purchase"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Pending",
+      "suspended": "Suspended",
+      "left": "Left",
+      "business_exited": "Removed by business",
+      "closed": "Closed"
+    },
+    "unavailable": "The customer directory is not available for your business yet."
   }
 }
