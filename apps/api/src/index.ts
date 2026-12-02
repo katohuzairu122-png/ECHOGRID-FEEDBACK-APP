@@ -53,6 +53,7 @@ import { rfmRoutes } from './customer-intelligence/rfm.routes';
 import { promotionRoutes } from './loyalty/promotions/promotion.routes';
 import { automationRoutes } from './automation/automation.routes';
 import { businessAssetRoutes } from './assets/business-asset.routes';
+import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -244,6 +245,9 @@ api.route('/loyalty-promotions', promotionRoutes);
 api.route('/automation', automationRoutes);
 // CONT-20: business image upload/retrieval. Generic 404 unless BUSINESS_ASSETS_ENABLED === 'true'; writes need an ASSET_BUCKET binding (none provisioned).
 api.route('/business-assets', businessAssetRoutes);
+// CONT-12: business campaigns and customer marketing consent (synthetic delivery only). Generic 404 unless COMMUNICATIONS_ENABLED === 'true'; needs migration 0127.
+api.route('/communications', communicationRoutes);
+api.route('/customer-communications', customerCommunicationRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/messaging/me', messagingCustomerRoutes);

@@ -20,7 +20,7 @@ const REQUIRED = [
   'money/money-display.ts',
   'sandbox/sandbox-guard.ts',
 ];
-const OPTIONAL = ['automation/automation-runner.ts', 'loyalty/promotions/promotion.ts', 'cashier-scan/scan-flow.ts', 'integrations-centre/integration-registry.ts', 'analytics-aggregate/privacy-aggregate.ts'];
+const OPTIONAL = ['communications/campaign.ts', 'automation/automation-runner.ts', 'loyalty/promotions/promotion.ts', 'cashier-scan/scan-flow.ts', 'integrations-centre/integration-registry.ts', 'analytics-aggregate/privacy-aggregate.ts'];
 
 const FORBIDDEN: ReadonlyArray<readonly [string, RegExp]> = [
   ['floating-point money parsing', /\bparseFloat\s*\(/],

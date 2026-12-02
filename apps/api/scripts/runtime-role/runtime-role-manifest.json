@@ -193,6 +193,26 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "CONT-07 per-step record, append-only (trigger): one row per (run, step) makes each action happen at most once; no UPDATE or DELETE is granted"
     },
+    "communication_policies": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-12 per-business frequency limit and enabled channels: inserted once, updated in place; ownership immutable and rows never deleted (trigger) so DELETE is not granted"
+    },
+    "communication_suppressions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CONT-12 opt-outs and bounces, append-only (trigger): no UPDATE or DELETE is granted"
+    },
+    "communication_campaigns": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-12 campaigns: drafts inserted, status advances by update; content immutable after draft, finished campaigns immutable and rows never deleted (trigger) so DELETE is not granted"
+    },
+    "communication_deliveries": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-12 per-recipient delivery audit history: queued then finished once (identity immutable, finished rows immutable, never deleted by trigger) so DELETE is not granted"
+    },
     "business_assets": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
