@@ -55,6 +55,7 @@ import { automationRoutes } from './automation/automation.routes';
 import { businessAssetRoutes } from './assets/business-asset.routes';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
+import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -250,6 +251,9 @@ api.route('/business-assets', businessAssetRoutes);
 api.route('/loyalty-analytics', loyaltyAnalyticsRoutes);
 api.route('/communications', communicationRoutes);
 api.route('/customer-communications', customerCommunicationRoutes);
+// CONT-16: kiosk terminals (staff) and the terminal's own /kiosk/checkin. Generic 404 unless KIOSK_ENABLED === 'true'; needs migration 0128.
+api.route('/kiosk-terminals', kioskTerminalRoutes);
+api.route('/kiosk', kioskRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/messaging/me', messagingCustomerRoutes);

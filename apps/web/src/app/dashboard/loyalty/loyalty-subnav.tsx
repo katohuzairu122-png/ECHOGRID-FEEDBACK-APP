@@ -13,7 +13,7 @@ export async function LoyaltySubnav() {
   const reverse = canReversePurchase(access);
   const items = [
     { href: '/dashboard/loyalty', label: t('accounts') },
-    ...(configure ? [{ href: '/dashboard/loyalty/customers', label: t('customers') }] : []),
+    ...(configure ? [{ href: '/dashboard/loyalty/customers', label: t('customers') }, { href: '/dashboard/loyalty/segments', label: t('segments') }] : []),
     ...(configure
       ? [
           { href: '/dashboard/loyalty/programme', label: t('programme') },

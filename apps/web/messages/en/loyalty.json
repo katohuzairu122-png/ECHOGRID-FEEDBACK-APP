@@ -15,7 +15,8 @@
       "card": "Card",
       "customers": "Customers",
       "automation": "Automation",
-      "kiosks": "Kiosks"
+      "kiosks": "Kiosks",
+      "segments": "Segments"
     },
     "accounts": {
       "emptyTitle": "No loyalty members yet",
@@ -1647,6 +1648,92 @@
         "UNAVAILABLE": "Kiosk terminals are not available yet.",
         "INVALID": "Invalid request.",
         "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    }
+  },
+  "rfmSegments": {
+    "title": "Customer segments",
+    "subtitle": "Segments are calculated from confirmed purchases only. A QR scan is not a purchase. There are no default thresholds: you set them.",
+    "unavailable": "Customer segments are not available yet.",
+    "notConfigured": "No active segmentation. Create and activate a configuration below. Segments are never assumed.",
+    "tooLarge": "Too many purchases to evaluate at once. Add a look-back window to your configuration.",
+    "distribution": "Segment counts",
+    "asOf": "Measured as of {date}",
+    "measured": "Verified from confirmed purchases",
+    "members": "Customers in {segment}",
+    "noMembers": "No customers in this segment.",
+    "col": {
+      "customer": "Customer",
+      "recency": "Last purchase",
+      "frequency": "Purchases",
+      "spend": "Spend"
+    },
+    "days": "{n} days ago",
+    "versions": "Configuration versions",
+    "noVersions": "No configurations yet.",
+    "version": "Version {n}",
+    "created": "created {date}",
+    "activated": "activated {date}",
+    "archivedOn": "archived {date}",
+    "status": {
+      "draft": "Draft",
+      "active": "Active",
+      "archived": "Archived"
+    },
+    "segment": {
+      "champions": "Champions",
+      "loyal": "Loyal",
+      "growing": "Growing",
+      "new": "New",
+      "needs_attention": "Needs attention",
+      "at_risk": "At risk",
+      "inactive": "Inactive",
+      "lost": "Lost",
+      "unclassified": "Unclassified"
+    },
+    "form": {
+      "title": "New configuration",
+      "help": "Enter your own thresholds. Preview shows counts without saving. A saved draft does nothing until you activate it.",
+      "recencyBounds": "Recency bounds (days, ascending)",
+      "frequencyBounds": "Frequency bounds (purchases, ascending)",
+      "monetaryBounds": "Spend bounds (ascending, up to 3 decimals)",
+      "lookback": "Look-back window (days, optional)",
+      "rules": "Segment rules",
+      "rulesHelp": "The first matching rule decides the segment. Scores run from 1 (lowest) upward. Leave unused rows empty.",
+      "ruleSegment": "Rule {n} segment",
+      "ruleNone": "(unused)",
+      "range": {
+        "RecencyMin": "Recency min {n}",
+        "RecencyMax": "Recency max {n}",
+        "FrequencyMin": "Frequency min {n}",
+        "FrequencyMax": "Frequency max {n}",
+        "MonetaryMin": "Spend min {n}",
+        "MonetaryMax": "Spend max {n}"
+      },
+      "firstPurchase": "First purchase within days {n}",
+      "preview": "Preview counts",
+      "saveDraft": "Save as draft",
+      "savedDraft": "Draft saved.",
+      "error": {
+        "NO_BUSINESS": "Select a business first.",
+        "UNAVAILABLE": "Customer segments are not available.",
+        "INVALID": "The configuration is not valid",
+        "NOT_ALLOWED": "This change is not allowed right now",
+        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    },
+    "lifecycle": {
+      "confirm": "I confirm",
+      "activate": "Activate",
+      "archive": "Archive",
+      "error": {
+        "NO_BUSINESS": "Select a business first.",
+        "UNAVAILABLE": "Customer segments are not available.",
+        "INVALID": "The configuration is not valid",
+        "NOT_ALLOWED": "This change is not allowed right now",
         "CONFIRM_REQUIRED": "Tick the confirmation box first.",
         "FAILED": "Something went wrong. Try again."
       }

@@ -18,6 +18,9 @@ export const SPEC = [
   ['ai_usage_log', 'branches', 'branch_id', 'STRAIGHT'],
   ['automation_runs', 'automation_workflows', 'workflow_id', 'GUARDED_BY_TRIGGER'], // CONT-07: automation_runs_tenant_check_trg rejects a run whose workflow belongs to another business
   ['communication_deliveries', 'communication_campaigns', 'campaign_id', 'GUARDED_BY_TRIGGER'], // CONT-12: communication_deliveries_tenant_check_trg rejects a delivery whose campaign belongs to another business
+  ['kiosk_terminals', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // CONT-16: kiosk_terminals_tenant_check_trg rejects a terminal bound to a branch of another business
+  ['kiosk_checkins', 'kiosk_terminals', 'terminal_id', 'GUARDED_BY_TRIGGER'], // CONT-16: kiosk_checkins_tenant_check_trg rejects a check-in whose terminal is another business/branch or not active
+  ['kiosk_checkins', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // CONT-16: same trigger pins the check-in branch to the terminal's branch
   ['community_point_transactions', 'branches', 'branch_id', 'NULLABLE_TENANT_DECISION'],
   ['community_point_transactions', 'community_point_transactions', 'reversal_of', 'SELF_REFERENCE'],
   ['critical_incidents', 'branches', 'branch_id', 'STRAIGHT'],

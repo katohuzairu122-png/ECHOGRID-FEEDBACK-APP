@@ -15,7 +15,8 @@
       "card": "Tarjeta",
       "customers": "Clientes",
       "automation": "Automatización",
-      "kiosks": "Quioscos"
+      "kiosks": "Quioscos",
+      "segments": "Segmentos"
     },
     "accounts": {
       "emptyTitle": "Aún no hay miembros",
@@ -1649,6 +1650,92 @@
         "NOT_ALLOWED": "You are not allowed to do this.",
         "CONFIRM_REQUIRED": "Tick the confirmation box first.",
         "FAILED": "Something went wrong. Try again."
+      }
+    }
+  },
+  "rfmSegments": {
+    "title": "Segmentos de clientes",
+    "subtitle": "Los segmentos se calculan solo con compras confirmadas. Un escaneo QR no es una compra. No hay umbrales por defecto: los defines tú.",
+    "unavailable": "Los segmentos de clientes aún no están disponibles.",
+    "notConfigured": "No hay segmentación activa. Crea y activa una configuración abajo. Los segmentos nunca se suponen.",
+    "tooLarge": "Demasiadas compras para evaluar a la vez. Añade una ventana de revisión a tu configuración.",
+    "distribution": "Recuento por segmento",
+    "asOf": "Medido a {date}",
+    "measured": "Verificado con compras confirmadas",
+    "members": "Clientes en {segment}",
+    "noMembers": "No hay clientes en este segmento.",
+    "col": {
+      "customer": "Cliente",
+      "recency": "Última compra",
+      "frequency": "Compras",
+      "spend": "Gasto"
+    },
+    "days": "hace {n} días",
+    "versions": "Versiones de configuración",
+    "noVersions": "Aún no hay configuraciones.",
+    "version": "Versión {n}",
+    "created": "creada {date}",
+    "activated": "activada {date}",
+    "archivedOn": "archivada {date}",
+    "status": {
+      "draft": "Borrador",
+      "active": "Activa",
+      "archived": "Archivada"
+    },
+    "segment": {
+      "champions": "Campeones",
+      "loyal": "Leales",
+      "growing": "En crecimiento",
+      "new": "Nuevos",
+      "needs_attention": "Necesitan atención",
+      "at_risk": "En riesgo",
+      "inactive": "Inactivos",
+      "lost": "Perdidos",
+      "unclassified": "Sin clasificar"
+    },
+    "form": {
+      "title": "Nueva configuración",
+      "help": "Introduce tus propios umbrales. La vista previa muestra recuentos sin guardar. Un borrador guardado no hace nada hasta que lo actives.",
+      "recencyBounds": "Límites de recencia (días, ascendente)",
+      "frequencyBounds": "Límites de frecuencia (compras, ascendente)",
+      "monetaryBounds": "Límites de gasto (ascendente, hasta 3 decimales)",
+      "lookback": "Ventana de revisión (días, opcional)",
+      "rules": "Reglas de segmento",
+      "rulesHelp": "La primera regla que coincide decide el segmento. Las puntuaciones van de 1 (la más baja) hacia arriba. Deja vacías las filas sin usar.",
+      "ruleSegment": "Segmento de la regla {n}",
+      "ruleNone": "(sin usar)",
+      "range": {
+        "RecencyMin": "Recencia mín. {n}",
+        "RecencyMax": "Recencia máx. {n}",
+        "FrequencyMin": "Frecuencia mín. {n}",
+        "FrequencyMax": "Frecuencia máx. {n}",
+        "MonetaryMin": "Gasto mín. {n}",
+        "MonetaryMax": "Gasto máx. {n}"
+      },
+      "firstPurchase": "Primera compra en días {n}",
+      "preview": "Vista previa de recuentos",
+      "saveDraft": "Guardar borrador",
+      "savedDraft": "Borrador guardado.",
+      "error": {
+        "NO_BUSINESS": "Selecciona primero un negocio.",
+        "UNAVAILABLE": "Los segmentos de clientes no están disponibles.",
+        "INVALID": "La configuración no es válida",
+        "NOT_ALLOWED": "Este cambio no está permitido ahora",
+        "CONFIRM_REQUIRED": "Marca primero la casilla de confirmación.",
+        "FAILED": "Algo salió mal. Inténtalo de nuevo."
+      }
+    },
+    "lifecycle": {
+      "confirm": "Confirmo",
+      "activate": "Activar",
+      "archive": "Archivar",
+      "error": {
+        "NO_BUSINESS": "Selecciona primero un negocio.",
+        "UNAVAILABLE": "Los segmentos de clientes no están disponibles.",
+        "INVALID": "La configuración no es válida",
+        "NOT_ALLOWED": "Este cambio no está permitido ahora",
+        "CONFIRM_REQUIRED": "Marca primero la casilla de confirmación.",
+        "FAILED": "Algo salió mal. Inténtalo de nuevo."
       }
     }
   }
