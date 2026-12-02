@@ -30,6 +30,8 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('legal_holds', 'customer_id', 'governance_hold'), e('privacy_requests', 'customer_id', 'governance_hold'), e('customer_deletion_requests', 'customer_id', 'governance_hold'),
   e('notifications', 'customer_id', 'communications_log', true),
   e('automation_runs', 'customer_id', 'evidence_reference', true), // CONT-07: record of what an automation did for a customer; rows are never deleted (DB guard) so append-only evidence; facts hold only allowlisted non-identifying values; treatment stays an Owner/legal decision
+  e('communication_suppressions', 'customer_id', 'evidence_reference', true), // CONT-12: opt-out/bounce record that must survive so a withdrawn customer is never messaged again; append-only (trigger); no contact details stored
+  e('communication_deliveries', 'customer_id', 'evidence_reference', true), // CONT-12: audit of what was (or was not) sent to a customer and why; rows never deleted (trigger); message content stays on the campaign, not the row; treatment remains an Owner/legal decision
   e('identity_links', 'customer_id', 'identity_authentication', true), // CX-27: verified customer-to-business-user link; rows are never deleted (revoked instead), so append-only evidence; treatment stays an Owner/legal decision
 ];
 

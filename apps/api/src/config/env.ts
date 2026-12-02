@@ -309,6 +309,8 @@ export interface Bindings {
   LOYALTY_PROMOTIONS_ENABLED?: string | undefined;
   /** CONT-07: automation workflows and runs (synthetic executor only). Exact "true" enables; default off. Needs migration 0126. */
   AUTOMATION_ENABLED?: string | undefined;
+  /** CONT-12: B2C campaigns and customer marketing consent (synthetic delivery only). Exact "true" enables; default off. Needs migration 0127. */
+  COMMUNICATIONS_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
   /** TB-02: Tentaship Badges control. Disabled unless exactly "true" (independent of every Community control). Not set in wrangler.toml. */
   TENTASHIP_BADGES_ENABLED?: string | undefined;
