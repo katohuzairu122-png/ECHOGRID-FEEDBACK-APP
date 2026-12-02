@@ -13,6 +13,7 @@ import { ok } from '../../lib/response';
 import { AppError } from '../../lib/errors';
 import { isCardDesignsEnabled } from './card-design-flag';
 import { LoyaltyCardDesignService } from './card-design.service';
+import { previewCardDesign } from './card-design-preview';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables };
 
@@ -41,6 +42,13 @@ async function withService<T>(c: Context<Env>, fn: (s: LoyaltyCardDesignService)
 }
 const audit = (c: Context<Env>, action: string, entityId: string) => c.set('auditMetadata', { action, entityType: 'loyalty_card_design', entityId });
 
+cardDesignRoutes.post('/preview', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const body = await parseJsonBody(c.req.raw, bodySchema);
+  const result = previewCardDesign(body.design);
+  if (!result.ok) throw new AppError(result.message, 422, 'CARD_DESIGN_INVALID');
+  c.header('Cache-Control', 'no-store');
+  return ok(c, result);
+});
 cardDesignRoutes.get('/programmes/:programId', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   const programId = idParam(c, 'programId');
   return withService(c, async (s) => ok(c, await s.list(c.get('businessId'), programId)));
