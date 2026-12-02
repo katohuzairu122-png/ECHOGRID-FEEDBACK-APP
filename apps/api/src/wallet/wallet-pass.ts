@@ -13,7 +13,7 @@ const HEX = /^#[0-9a-f]{6}$/;
 const TOKEN = /^[A-Za-z0-9_.~-]{16,512}$/;
 const SERIAL = /^[A-Za-z0-9_-]{8,64}$/;
 const DECIMAL = /^\d{1,12}(\.\d{1,3})?$/;
-const BAD_TEXT = /[\u0000-\u001f\u007f<>]/;
+const hasBadChar = (t: string): boolean => [...t].some((ch) => { const c = ch.codePointAt(0)!; return c < 0x20 || c === 0x7f || ch === '<' || ch === '>'; });
 
 export interface WalletPassInput {
   /** Opaque, stable reference of the loyalty account (never a phone, email or name). */
@@ -51,7 +51,7 @@ export class WalletPassError extends Error {
 
 const text = (field: string, v: string, max: number): string => {
   const t = v.trim();
-  if (t.length === 0 || t.length > max || BAD_TEXT.test(t)) throw new WalletPassError(field);
+  if (t.length === 0 || t.length > max || hasBadChar(t)) throw new WalletPassError(field);
   return t;
 };
 
