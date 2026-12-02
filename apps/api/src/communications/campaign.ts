@@ -18,7 +18,8 @@ export interface CampaignInput { name: string; channel: CampaignChannel; subject
 export class CampaignInputError extends Error {}
 
 const SEGMENTS = ['champions', 'loyal', 'growing', 'new', 'needs_attention', 'at_risk', 'inactive', 'lost'];
-const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+/** Control characters other than tab, line feed and carriage return are refused. */
+const hasControl = (t: string): boolean => [...t].some((ch) => { const c = ch.codePointAt(0)!; return (c < 0x20 && c !== 0x09 && c !== 0x0a && c !== 0x0d) || c === 0x7f; });
 
 export function parseAudience(raw: unknown): Audience {
   if (!raw || typeof raw !== 'object') throw new CampaignInputError('audience is required');
@@ -32,7 +33,7 @@ export function validateCampaign(input: { name: unknown; channel: unknown; subje
   const text = (v: unknown, field: string, min: number, max: number): string => {
     if (typeof v !== 'string') throw new CampaignInputError(`${field} must be text`);
     const t = v.trim();
-    if (t.length < min || t.length > max || CONTROL.test(t)) throw new CampaignInputError(`${field} must be ${min} to ${max} characters without control characters`);
+    if (t.length < min || t.length > max || hasControl(t)) throw new CampaignInputError(`${field} must be ${min} to ${max} characters without control characters`);
     return t;
   };
   if (!(CAMPAIGN_CHANNELS as readonly unknown[]).includes(input.channel)) throw new CampaignInputError('channel must be email, sms or whatsapp');
