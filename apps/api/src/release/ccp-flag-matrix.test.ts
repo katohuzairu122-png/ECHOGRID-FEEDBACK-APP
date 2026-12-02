@@ -13,6 +13,8 @@ const PATHS: { flag: string; method: string; path: string }[] = [
   { flag: 'CUSTOMER_INTELLIGENCE_ENABLED', method: 'GET', path: '/api/v1/customer-intelligence/config' },
   { flag: 'AUTOMATION_ENABLED', method: 'GET', path: '/api/v1/automation/workflows' },
   { flag: 'AUTOMATION_ENABLED', method: 'POST', path: '/api/v1/automation/workflows' },
+  { flag: 'BUSINESS_ASSETS_ENABLED', method: 'GET', path: '/api/v1/business-assets' },
+  { flag: 'BUSINESS_ASSETS_ENABLED', method: 'POST', path: '/api/v1/business-assets?kind=card_logo' },
 ];
 
 /** The only binding the shared middleware needs before routing; a permissive stub so the flag gate is what is under test. */
