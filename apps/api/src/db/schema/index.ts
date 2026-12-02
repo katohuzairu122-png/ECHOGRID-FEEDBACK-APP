@@ -100,3 +100,4 @@ export * from './sponsors';
 export * from './loyalty-programs';
 export * from './loyalty-card-designs';
 export * from './business-assets';
+export * from './business-rfm-configs';

@@ -173,6 +173,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_rfm_configs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-07 RFM configuration versions: drafts are inserted, activation and archiving are status updates; content is immutable and rows are never deleted (trigger) so DELETE is not granted"
+    },
     "business_assets": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
