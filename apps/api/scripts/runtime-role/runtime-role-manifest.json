@@ -373,6 +373,11 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "loyalty_card_designs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-04 card design versions: drafts are written and updated, publish and archive are updates; rows are never deleted (trigger) so DELETE is not granted"
+    },
     "identity_links": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

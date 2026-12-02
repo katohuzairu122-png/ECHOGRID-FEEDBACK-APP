@@ -133,6 +133,7 @@ DECLARE
     ['heta_record_revisions', 'INSERT, SELECT'],
     ['identity_links', 'INSERT, SELECT, UPDATE'],
     ['loyalty_accounts', 'INSERT, SELECT, UPDATE'],
+    ['loyalty_card_designs', 'INSERT, SELECT, UPDATE'],
     ['loyalty_program_entitlements', 'INSERT, SELECT, UPDATE'],
     ['loyalty_program_events', 'INSERT, SELECT'],
     ['loyalty_program_progress', 'INSERT, SELECT, UPDATE'],
