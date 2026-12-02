@@ -14,7 +14,8 @@
       "purchases": "Compras",
       "card": "Tarjeta",
       "customers": "Clientes",
-      "automation": "Automatización"
+      "automation": "Automatización",
+      "kiosks": "Quioscos"
     },
     "accounts": {
       "emptyTitle": "Aún no hay miembros",
@@ -1604,6 +1605,51 @@
       "LOOP": "Esto crearía un bucle de automatización.",
       "CONFIRM_REQUIRED": "Marque primero la confirmación.",
       "FAILED": "Algo salió mal. Inténtelo de nuevo."
+    }
+  },
+  "kioskTerminals": {
+    "title": "Terminales de quiosco",
+    "subtitle": "Un quiosco solo registra una visita. Escanear un QR no es una compra y no otorga nada; las compras se hacen en el mostrador.",
+    "unavailable": "Las terminales de quiosco aún no están disponibles.",
+    "registerTitle": "Registrar una terminal",
+    "listTitle": "Terminales registradas",
+    "none": "No hay terminales registradas.",
+    "unknownBranch": "Sucursal desconocida",
+    "registeredOn": "registrada {date}",
+    "revokedOn": "revocada {date}",
+    "status": {
+      "active": "Activa",
+      "revoked": "Revocada"
+    },
+    "register": {
+      "label": "Terminal name",
+      "branch": "Branch",
+      "choose": "Choose a branch",
+      "submit": "Register terminal",
+      "credentialTitle": "Terminal credential (shown once)",
+      "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+      "error": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "Kiosk terminals are not available yet.",
+        "INVALID": "Enter a name and choose a branch.",
+        "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Confirm first.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    },
+    "revoke": {
+      "one": "Revoke",
+      "all": "Revoke all terminals",
+      "confirmOne": "Confirm: revoke this terminal now",
+      "confirmAll": "Confirm: revoke every terminal now",
+      "error": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "Kiosk terminals are not available yet.",
+        "INVALID": "Invalid request.",
+        "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+        "FAILED": "Something went wrong. Try again."
+      }
     }
   }
 }
