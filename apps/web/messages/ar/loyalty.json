@@ -15,6 +15,7 @@
       "card": "البطاقة",
       "customers": "العملاء",
       "automation": "الأتمتة",
+      "kiosks": "الأكشاك",
       "segments": "الشرائح"
     },
     "accounts": {
@@ -1605,6 +1606,51 @@
       "LOOP": "سيؤدي هذا إلى حلقة أتمتة.",
       "CONFIRM_REQUIRED": "ضع علامة التأكيد أولًا.",
       "FAILED": "حدث خطأ. حاول مرة أخرى."
+    }
+  },
+  "kioskTerminals": {
+    "title": "أجهزة الكشك",
+    "subtitle": "يسجّل الكشك زيارة فقط. مسح رمز QR ليس عملية شراء ولا يمنح شيئًا؛ تتم المشتريات عبر المنضدة.",
+    "unavailable": "أجهزة الكشك غير متاحة بعد.",
+    "registerTitle": "تسجيل جهاز",
+    "listTitle": "الأجهزة المسجلة",
+    "none": "لا توجد أجهزة مسجلة.",
+    "unknownBranch": "فرع غير معروف",
+    "registeredOn": "سُجّل {date}",
+    "revokedOn": "أُلغي {date}",
+    "status": {
+      "active": "نشط",
+      "revoked": "ملغى"
+    },
+    "register": {
+      "label": "Terminal name",
+      "branch": "Branch",
+      "choose": "Choose a branch",
+      "submit": "Register terminal",
+      "credentialTitle": "Terminal credential (shown once)",
+      "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+      "error": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "Kiosk terminals are not available yet.",
+        "INVALID": "Enter a name and choose a branch.",
+        "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Confirm first.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    },
+    "revoke": {
+      "one": "Revoke",
+      "all": "Revoke all terminals",
+      "confirmOne": "Confirm: revoke this terminal now",
+      "confirmAll": "Confirm: revoke every terminal now",
+      "error": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "Kiosk terminals are not available yet.",
+        "INVALID": "Invalid request.",
+        "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+        "FAILED": "Something went wrong. Try again."
+      }
     }
   },
   "rfmSegments": {

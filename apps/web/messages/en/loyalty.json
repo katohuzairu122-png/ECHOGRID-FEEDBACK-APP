@@ -15,6 +15,7 @@
       "card": "Card",
       "customers": "Customers",
       "automation": "Automation",
+      "kiosks": "Kiosks",
       "segments": "Segments"
     },
     "accounts": {
@@ -1605,6 +1606,51 @@
       "LOOP": "This would create an automation loop.",
       "CONFIRM_REQUIRED": "Tick the confirmation first.",
       "FAILED": "Something went wrong. Try again."
+    }
+  },
+  "kioskTerminals": {
+    "title": "Kiosk terminals",
+    "subtitle": "A kiosk records a visit only. A QR scan is not a purchase and awards nothing; purchases still go through the counter.",
+    "unavailable": "Kiosk terminals are not available yet.",
+    "registerTitle": "Register a terminal",
+    "listTitle": "Registered terminals",
+    "none": "No terminals registered.",
+    "unknownBranch": "Unknown branch",
+    "registeredOn": "registered {date}",
+    "revokedOn": "revoked {date}",
+    "status": {
+      "active": "Active",
+      "revoked": "Revoked"
+    },
+    "register": {
+      "label": "Terminal name",
+      "branch": "Branch",
+      "choose": "Choose a branch",
+      "submit": "Register terminal",
+      "credentialTitle": "Terminal credential (shown once)",
+      "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+      "error": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "Kiosk terminals are not available yet.",
+        "INVALID": "Enter a name and choose a branch.",
+        "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Confirm first.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    },
+    "revoke": {
+      "one": "Revoke",
+      "all": "Revoke all terminals",
+      "confirmOne": "Confirm: revoke this terminal now",
+      "confirmAll": "Confirm: revoke every terminal now",
+      "error": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "Kiosk terminals are not available yet.",
+        "INVALID": "Invalid request.",
+        "NOT_ALLOWED": "You are not allowed to do this.",
+        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+        "FAILED": "Something went wrong. Try again."
+      }
     }
   },
   "rfmSegments": {

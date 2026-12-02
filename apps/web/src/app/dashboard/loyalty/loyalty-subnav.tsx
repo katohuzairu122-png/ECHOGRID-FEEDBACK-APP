@@ -19,6 +19,7 @@ export async function LoyaltySubnav() {
           { href: '/dashboard/loyalty/programme', label: t('programme') },
           { href: '/dashboard/loyalty/card', label: t('card') },
           { href: '/dashboard/loyalty/automation', label: t('automation') },
+          { href: '/dashboard/loyalty/kiosks', label: t('kiosks') },
           { href: '/dashboard/loyalty/tiers', label: t('tiers') },
           { href: '/dashboard/loyalty/rewards', label: t('rewards') },
         ]
