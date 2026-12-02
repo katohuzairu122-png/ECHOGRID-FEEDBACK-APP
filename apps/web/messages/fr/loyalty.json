@@ -11,7 +11,8 @@
       "customerQr": "QR client",
       "settlements": "Règlement des récompenses orphelines",
       "programme": "Programme",
-      "purchases": "Achats"
+      "purchases": "Achats",
+      "customers": "Clients"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1354,5 +1355,38 @@
       "CANNOT_REPRODUCE": "La progression de ce client ne peut pas être recalculée en toute sécurité : l'achat n'a pas été annulé. Ajustez les points manuellement.",
       "FAILED": "L'achat n'a pas pu être annulé. Rien n'a été modifié. Réessayez."
     }
+  },
+  "directory": {
+    "title": "Clients",
+    "subtitle": "Les membres de votre entreprise, avec leur solde de fidélité et leurs achats confirmés.",
+    "searchLabel": "Rechercher des clients",
+    "search": "Nom",
+    "statusLabel": "Adhésion",
+    "apply": "Appliquer",
+    "empty": "Aucun client ne correspond.",
+    "never": "Jamais",
+    "unnamed": "Client sans nom",
+    "paging": "Pages",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "note": "Les dépenses ne comptent que les achats confirmés. Les achats remboursés et annulés sont exclus. Les coordonnées ne sont pas affichées ici.",
+    "columns": {
+      "name": "Client",
+      "status": "Adhésion",
+      "joined": "Inscrit le",
+      "points": "Points",
+      "purchases": "Achats",
+      "spend": "Dépenses",
+      "lastPurchase": "Dernier achat"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "En attente",
+      "suspended": "Suspendue",
+      "left": "Quittée",
+      "business_exited": "Retirée par l'entreprise",
+      "closed": "Fermée"
+    },
+    "unavailable": "L'annuaire des clients n'est pas encore disponible pour votre entreprise."
   }
 }

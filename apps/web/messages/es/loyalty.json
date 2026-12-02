@@ -11,7 +11,8 @@
       "customerQr": "QR del cliente",
       "settlements": "Liquidación de recompensas huérfanas",
       "programme": "Programa",
-      "purchases": "Compras"
+      "purchases": "Compras",
+      "customers": "Clientes"
     },
     "accounts": {
       "emptyTitle": "Aún no hay miembros",
@@ -1354,5 +1355,38 @@
       "CANNOT_REPRODUCE": "El progreso de este cliente no se puede recalcular con seguridad, así que la compra no se revirtió. Ajusta los puntos manualmente.",
       "FAILED": "No se pudo revertir la compra. No se cambió nada. Inténtalo de nuevo."
     }
+  },
+  "directory": {
+    "title": "Clientes",
+    "subtitle": "Los miembros de tu negocio, con su saldo de fidelización y sus compras confirmadas.",
+    "searchLabel": "Buscar clientes",
+    "search": "Nombre",
+    "statusLabel": "Membresía",
+    "apply": "Aplicar",
+    "empty": "Ningún cliente coincide.",
+    "never": "Nunca",
+    "unnamed": "Cliente sin nombre",
+    "paging": "Páginas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "note": "El gasto cuenta solo compras confirmadas. Se excluyen las compras reembolsadas y revertidas. Aquí no se muestran datos de contacto.",
+    "columns": {
+      "name": "Cliente",
+      "status": "Membresía",
+      "joined": "Alta",
+      "points": "Puntos",
+      "purchases": "Compras",
+      "spend": "Gasto",
+      "lastPurchase": "Última compra"
+    },
+    "status": {
+      "active": "Activa",
+      "pending": "Pendiente",
+      "suspended": "Suspendida",
+      "left": "Baja voluntaria",
+      "business_exited": "Retirada por el negocio",
+      "closed": "Cerrada"
+    },
+    "unavailable": "El directorio de clientes aún no está disponible para tu negocio."
   }
 }

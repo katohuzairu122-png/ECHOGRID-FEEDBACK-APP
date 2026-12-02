@@ -48,6 +48,7 @@ import { customerIdentityLinkRoutes, staffIdentityLinkRoutes } from './identity-
 import { consentRoutes } from './consent/consent.routes';
 import { loyaltyRoutes } from './loyalty/loyalty.routes';
 import { cardDesignRoutes } from './loyalty/card-design/card-design.routes';
+import { crmDirectoryRoutes } from './customer-relationships/crm-directory.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -229,6 +230,8 @@ api.route('/loyalty/me', loyaltyCustomerRoutes);
 api.route('/loyalty', loyaltyRoutes);
 // CCP-04: card-design management (visual only). Generic 404 unless CARD_DESIGNS_ENABLED === 'true'; needs migration 0123.
 api.route('/loyalty-card-designs', cardDesignRoutes);
+// CCP-03: CRM customer directory (read model, no contact details). Generic 404 unless CRM_DIRECTORY_ENABLED === 'true'; no migration.
+api.route('/crm', crmDirectoryRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/messaging/me', messagingCustomerRoutes);
