@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { loadGlobalProfile } from '@/lib/global-profile-server';
+import { loadCustomerLinkStatus } from '@/lib/identity-link-status';
+import { LinkedAccountsCard } from '@/components/account/linked-accounts-card';
 import { identityName } from '@/lib/profile-identity';
 import { ProfileAvatar } from '@/components/profile/profile-avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -16,9 +18,10 @@ export const dynamic = 'force-dynamic';
  * instead of showing an empty form.
  */
 export default async function CustomerProfilePage() {
-  const [t, profile] = await Promise.all([
+  const [t, profile, linkStatus] = await Promise.all([
     getTranslations('loyalty.customer.profile'),
     loadGlobalProfile(),
+    loadCustomerLinkStatus(),
   ]);
   const name = identityName(profile);
   return (
@@ -88,6 +91,7 @@ export default async function CustomerProfilePage() {
               </CardContent>
             </Card>
           </section>
+          {linkStatus ? <LinkedAccountsCard side="customer" status={linkStatus} /> : null}
         </>
       )}
       <CustomerAccountSections />

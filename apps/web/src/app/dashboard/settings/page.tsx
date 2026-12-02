@@ -9,6 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { SettingsForm } from './settings-form';
 import { ChangePasswordForm } from './change-password-form';
 import { ProfileForm } from './profile-form';
+import { loadBusinessLinkStatus } from '@/lib/identity-link-status';
+import { LinkedAccountsCard } from '@/components/account/linked-accounts-card';
 
 /**
  * Business settings -- name and locale/currency/timezone defaults (i18n &
@@ -19,10 +21,11 @@ import { ProfileForm } from './profile-form';
  * updateBusinessSettingsAction for the write path and its permission note.
  */
 export default async function BusinessSettingsPage() {
-  const [business, user, access] = await Promise.all([
+  const [business, user, access, linkStatus] = await Promise.all([
     getActiveBusiness(),
     apiFetch<CurrentUserDto>('/auth/me'),
     getMyAccess(),
+    loadBusinessLinkStatus(),
   ]);
   if (!business) redirect('/dashboard');
 
@@ -64,6 +67,8 @@ export default async function BusinessSettingsPage() {
           <ChangePasswordForm />
         </CardContent>
       </Card>
+
+      {linkStatus ? <LinkedAccountsCard side="business" status={linkStatus} /> : null}
 
       {access.known && access.permissions.has('business:delete') && (
         <Card>
