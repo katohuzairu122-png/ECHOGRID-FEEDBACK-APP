@@ -213,6 +213,16 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CONT-12 per-recipient delivery audit history: queued then finished once (identity immutable, finished rows immutable, never deleted by trigger) so DELETE is not granted"
     },
+    "kiosk_terminals": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "kiosk_checkins": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CONT-16 kiosk visit records, append-only (trigger): the (terminal, nonce) unique index is the replay protection; no UPDATE or DELETE is granted"
+    },
     "business_assets": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

@@ -103,3 +103,4 @@ export * from './business-assets';
 export * from './business-rfm-configs';
 export * from './automation';
 export * from './communications';
+export * from './kiosk';
