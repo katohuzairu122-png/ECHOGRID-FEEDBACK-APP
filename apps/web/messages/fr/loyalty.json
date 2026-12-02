@@ -13,7 +13,8 @@
       "programme": "Programme",
       "purchases": "Achats",
       "card": "Carte",
-      "customers": "Clients"
+      "customers": "Clients",
+      "segments": "Segments"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1489,5 +1490,91 @@
       "closed": "Fermée"
     },
     "unavailable": "L'annuaire des clients n'est pas encore disponible pour votre entreprise."
+  },
+  "rfmSegments": {
+    "title": "Segments de clients",
+    "subtitle": "Les segments sont calculés uniquement à partir des achats confirmés. Un scan QR n’est pas un achat. Aucun seuil par défaut : vous les définissez.",
+    "unavailable": "Les segments de clients ne sont pas encore disponibles.",
+    "notConfigured": "Aucune segmentation active. Créez et activez une configuration ci-dessous. Les segments ne sont jamais supposés.",
+    "tooLarge": "Trop d’achats à évaluer en une fois. Ajoutez une fenêtre de rétrospective à votre configuration.",
+    "distribution": "Effectifs par segment",
+    "asOf": "Mesuré au {date}",
+    "measured": "Vérifié à partir des achats confirmés",
+    "members": "Clients dans {segment}",
+    "noMembers": "Aucun client dans ce segment.",
+    "col": {
+      "customer": "Client",
+      "recency": "Dernier achat",
+      "frequency": "Achats",
+      "spend": "Dépenses"
+    },
+    "days": "il y a {n} jours",
+    "versions": "Versions de configuration",
+    "noVersions": "Aucune configuration pour le moment.",
+    "version": "Version {n}",
+    "created": "créée le {date}",
+    "activated": "activée le {date}",
+    "archivedOn": "archivée le {date}",
+    "status": {
+      "draft": "Brouillon",
+      "active": "Active",
+      "archived": "Archivée"
+    },
+    "segment": {
+      "champions": "Champions",
+      "loyal": "Fidèles",
+      "growing": "En croissance",
+      "new": "Nouveaux",
+      "needs_attention": "À surveiller",
+      "at_risk": "À risque",
+      "inactive": "Inactifs",
+      "lost": "Perdus",
+      "unclassified": "Non classés"
+    },
+    "form": {
+      "title": "Nouvelle configuration",
+      "help": "Saisissez vos propres seuils. L’aperçu affiche les effectifs sans enregistrer. Un brouillon enregistré ne fait rien tant que vous ne l’activez pas.",
+      "recencyBounds": "Bornes de récence (jours, croissantes)",
+      "frequencyBounds": "Bornes de fréquence (achats, croissantes)",
+      "monetaryBounds": "Bornes de dépenses (croissantes, jusqu’à 3 décimales)",
+      "lookback": "Fenêtre de rétrospective (jours, facultatif)",
+      "rules": "Règles de segment",
+      "rulesHelp": "La première règle qui correspond décide du segment. Les scores vont de 1 (le plus bas) vers le haut. Laissez vides les lignes inutilisées.",
+      "ruleSegment": "Segment de la règle {n}",
+      "ruleNone": "(inutilisée)",
+      "range": {
+        "RecencyMin": "Récence min. {n}",
+        "RecencyMax": "Récence max. {n}",
+        "FrequencyMin": "Fréquence min. {n}",
+        "FrequencyMax": "Fréquence max. {n}",
+        "MonetaryMin": "Dépenses min. {n}",
+        "MonetaryMax": "Dépenses max. {n}"
+      },
+      "firstPurchase": "Premier achat sous jours {n}",
+      "preview": "Aperçu des effectifs",
+      "saveDraft": "Enregistrer le brouillon",
+      "savedDraft": "Brouillon enregistré.",
+      "error": {
+        "NO_BUSINESS": "Sélectionnez d’abord une entreprise.",
+        "UNAVAILABLE": "Les segments de clients ne sont pas disponibles.",
+        "INVALID": "La configuration n’est pas valide",
+        "NOT_ALLOWED": "Ce changement n’est pas autorisé pour le moment",
+        "CONFIRM_REQUIRED": "Cochez d’abord la case de confirmation.",
+        "FAILED": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "lifecycle": {
+      "confirm": "Je confirme",
+      "activate": "Activer",
+      "archive": "Archiver",
+      "error": {
+        "NO_BUSINESS": "Sélectionnez d’abord une entreprise.",
+        "UNAVAILABLE": "Les segments de clients ne sont pas disponibles.",
+        "INVALID": "La configuration n’est pas valide",
+        "NOT_ALLOWED": "Ce changement n’est pas autorisé pour le moment",
+        "CONFIRM_REQUIRED": "Cochez d’abord la case de confirmation.",
+        "FAILED": "Une erreur est survenue. Réessayez."
+      }
+    }
   }
 }
