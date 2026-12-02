@@ -457,7 +457,9 @@ loyaltyRoutes.get('/programme-templates', requirePermission('loyalty:view'), req
 });
 
 loyaltyRoutes.post('/programme-templates/:templateId/draft', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
-  const templateId = templateParam.parse(c.req.param('templateId'));
+  const parsedTemplate = templateParam.safeParse(c.req.param('templateId'));
+  if (!parsedTemplate.success) throw new AppError('Template not found.', 404, 'NOT_FOUND');
+  const templateId = parsedTemplate.data;
   const body = await parseJsonBody(c.req.raw, instantiateTemplateSchema);
   return withDb(c, async (db) => {
     const programme = await new LoyaltyProgramService(db).createDraftFromTemplate(c.get('businessId'), c.get('userId'), templateId, body.input);
