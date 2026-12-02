@@ -1,6 +1,6 @@
 # CX-25/26/28/29: unified sign-in and account recognition (2026-12-01)
 
-Status: IMPLEMENTED and locally verified (unit/component tests, typecheck, lint). Not exercised end to end against a live API in this session; hosted CI and real-device acceptance still to run. CX-27, CX-30 and CX-32 (account linking, switcher, migration) are NOT built; see the end.
+Status: IMPLEMENTED and locally verified (unit/component tests, typecheck, lint). Not exercised end to end against a live API in this session; hosted CI and real-device acceptance still to run. CX-27, CX-30 and CX-32 (account linking, switcher, migration) were built afterwards: see `CX_27_30_32_ACCOUNT_LINKING.md`.
 
 ## Architecture findings
 Customer credentials (`customer_credentials`, API `/customer-auth/email/login`) and business credentials (`users`, API `/auth/login`) are separate stores, even for the same email. They issue separate HttpOnly sessions (customer rotating cookies, staff `ff_access_token`/`ff_refresh_token`). Neither service has account lockout counters (only per-source and per-identifier rate limiters), so trying both on one submission cannot lock an account; it spends one attempt in each limiter. Logout already returns to `/` for business (`logoutAction`) and customer (`customerLogoutAction`); the cashier host is separate and refused by `refuseOnCashierHost`.
@@ -13,7 +13,7 @@ Customer credentials (`customer_credentials`, API `/customer-auth/email/login`) 
 - PWA (CX-16): `sw.js` is served `no-cache`, registered with `updateViaCache: 'none'`, and an installed app checks for a new version whenever it returns to the foreground; cache name bumped to v2 (old shells deleted on activate); offline pages follow the device dark preference. The worker still caches only the offline page and handles only navigations (asserted by tests).
 
 ## Not done (needs a decision or a migration)
-- CX-27 secure account linking, CX-30 account switcher with step-up, CX-32 identity association schema. A safe design needs a verified-association table (migration) and a step-up prompt for the other credential; it is not built here and no migration was prepared. Matching email or phone alone never links accounts in this implementation.
+- CX-27, CX-30 and CX-32: built in #675 and #676, see `CX_27_30_32_ACCOUNT_LINKING.md` (migration 0122 is not applied anywhere yet).
 - Multi-business selection after business sign-in is handled by the existing dashboard business context; not changed.
 - The role-specific entry `/loyalty/login` (OTP and email for customers) is unchanged and remains available for contextual enrolment.
 
