@@ -1277,6 +1277,42 @@
       "missionReward": "Reward",
       "addMission": "Add mission",
       "removeMission": "Remove last"
+    },
+    "templates": {
+      "title": "Start from a template",
+      "body": "A template fills in a sensible starting configuration. It creates a draft only: you review it and activate it yourself.",
+      "required": "required",
+      "chooseReward": "Choose a reward",
+      "create": "Create draft",
+      "items": {
+        "stamp_card": {
+          "name": "Stamp card",
+          "summary": "Customers collect a stamp per purchase and earn a reward when the card is full."
+        },
+        "fixed_points_per_purchase": {
+          "name": "Points per purchase",
+          "summary": "Customers earn a fixed number of points for each confirmed purchase."
+        },
+        "spend_and_earn": {
+          "name": "Spend and earn",
+          "summary": "Customers earn points in proportion to what they spend."
+        }
+      },
+      "fields": {
+        "rewardId": "Reward",
+        "stampExpiryDays": "Stamps expire after (days)",
+        "stampThreshold": "Stamps needed",
+        "minimumPurchaseAmount": "Minimum purchase amount",
+        "pointsPerPurchase": "Points per purchase",
+        "pointsPerCheckin": "Points per check-in",
+        "pointsPerCurrencyUnit": "Points per currency unit"
+      },
+      "errors": {
+        "NO_BUSINESS": "Select a business first.",
+        "INVALID": "Some values are not valid. Check them and try again.",
+        "NOT_ALLOWED": "You cannot create a programme.",
+        "FAILED": "Something went wrong. Try again."
+      }
     }
   },
   "purchases": {

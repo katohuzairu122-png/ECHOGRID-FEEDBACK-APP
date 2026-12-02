@@ -1277,6 +1277,42 @@
       "missionReward": "Récompense",
       "addMission": "Ajouter une mission",
       "removeMission": "Retirer la dernière"
+    },
+    "templates": {
+      "title": "Partir d'un modèle",
+      "body": "Un modèle propose une configuration de départ raisonnable. Il crée uniquement un brouillon : vous le vérifiez et l'activez vous-même.",
+      "required": "obligatoire",
+      "chooseReward": "Choisir une récompense",
+      "create": "Créer le brouillon",
+      "items": {
+        "stamp_card": {
+          "name": "Carte à tampons",
+          "summary": "Les clients cumulent un tampon par achat et gagnent une récompense lorsque la carte est complète."
+        },
+        "fixed_points_per_purchase": {
+          "name": "Points par achat",
+          "summary": "Les clients gagnent un nombre fixe de points pour chaque achat confirmé."
+        },
+        "spend_and_earn": {
+          "name": "Dépensez et gagnez",
+          "summary": "Les clients gagnent des points en proportion de leurs dépenses."
+        }
+      },
+      "fields": {
+        "rewardId": "Récompense",
+        "stampExpiryDays": "Les tampons expirent après (jours)",
+        "stampThreshold": "Tampons nécessaires",
+        "minimumPurchaseAmount": "Montant d'achat minimum",
+        "pointsPerPurchase": "Points par achat",
+        "pointsPerCheckin": "Points par enregistrement",
+        "pointsPerCurrencyUnit": "Points par unité monétaire"
+      },
+      "errors": {
+        "NO_BUSINESS": "Sélectionnez d'abord une entreprise.",
+        "INVALID": "Certaines valeurs ne sont pas valides. Vérifiez-les et réessayez.",
+        "NOT_ALLOWED": "Vous ne pouvez pas créer de programme.",
+        "FAILED": "Une erreur s'est produite. Réessayez."
+      }
     }
   },
   "purchases": {
