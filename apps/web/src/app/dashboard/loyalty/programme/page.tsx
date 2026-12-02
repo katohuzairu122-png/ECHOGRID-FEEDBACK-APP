@@ -6,6 +6,8 @@ import { isProgramAvailable, type LoyaltyProgramType } from '@echo-grid-feedback
 import { getActiveBusiness } from '@/lib/business';
 import { programmeGate } from '@/lib/workspace-guard';
 import { apiFetch } from '@/lib/api-client';
+import type { ProgrammeTemplateDto } from '@/lib/programme-templates';
+import { TemplateStarter } from '@/components/loyalty-programmes/template-starter';
 import { eligiblePrizeRewards, type ProgrammeHistoryDto, type ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
 import { LoyaltySubnav } from '../loyalty-subnav';
 import { ProgrammeCards } from '@/components/loyalty-programmes/programme-cards';
@@ -24,9 +26,10 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
   if (blocked) return blocked;
 
   const { type: typeParam, edit, setup } = await searchParams;
-  const [overview, rewards] = await Promise.all([
+  const [overview, rewards, templates] = await Promise.all([
     apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id }),
     apiFetch<LoyaltyRewardDto[]>('/loyalty/rewards', { businessId: business.id }),
+    apiFetch<ProgrammeTemplateDto[]>('/loyalty/programme-templates', { businessId: business.id }),
   ]);
   const t = await getTranslations('loyalty.programmes');
   const active = overview.programmes.find((p) => p.status === 'active');
@@ -52,6 +55,8 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
         <p className="text-sm text-neutral-600">{active ? t('switch.body') : t('choose.body')}</p>
         <ProgrammeCards registry={overview.registry} activeType={active?.type} setup={isSetup} />
       </section>
+
+      {formType ? null : <TemplateStarter templates={templates} rewards={eligiblePrizeRewards(rewards, 'LP-01').map((r) => ({ id: r.id, name: r.name }))} />}
 
       {formType ? (
         <section id="configure" aria-label={t('configure.title')} className="rounded-xl border bg-white p-5">

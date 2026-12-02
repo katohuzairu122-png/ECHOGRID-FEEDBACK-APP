@@ -12,6 +12,7 @@
       "settlements": "Liquidación de recompensas huérfanas",
       "programme": "Programa",
       "purchases": "Compras",
+      "card": "Tarjeta",
       "customers": "Clientes"
     },
     "accounts": {
@@ -1278,6 +1279,42 @@
       "missionReward": "Recompensa",
       "addMission": "Añadir misión",
       "removeMission": "Quitar la última"
+    },
+    "templates": {
+      "title": "Empezar con una plantilla",
+      "body": "Una plantilla propone una configuración inicial razonable. Solo crea un borrador: tú lo revisas y lo activas.",
+      "required": "obligatorio",
+      "chooseReward": "Elige una recompensa",
+      "create": "Crear borrador",
+      "items": {
+        "stamp_card": {
+          "name": "Tarjeta de sellos",
+          "summary": "Los clientes reúnen un sello por compra y ganan una recompensa al completar la tarjeta."
+        },
+        "fixed_points_per_purchase": {
+          "name": "Puntos por compra",
+          "summary": "Los clientes ganan un número fijo de puntos por cada compra confirmada."
+        },
+        "spend_and_earn": {
+          "name": "Gasta y gana",
+          "summary": "Los clientes ganan puntos en proporción a lo que gastan."
+        }
+      },
+      "fields": {
+        "rewardId": "Recompensa",
+        "stampExpiryDays": "Los sellos caducan tras (días)",
+        "stampThreshold": "Sellos necesarios",
+        "minimumPurchaseAmount": "Importe mínimo de compra",
+        "pointsPerPurchase": "Puntos por compra",
+        "pointsPerCheckin": "Puntos por registro",
+        "pointsPerCurrencyUnit": "Puntos por unidad de moneda"
+      },
+      "errors": {
+        "NO_BUSINESS": "Selecciona primero un negocio.",
+        "INVALID": "Algunos valores no son válidos. Revísalos e inténtalo de nuevo.",
+        "NOT_ALLOWED": "No puedes crear un programa.",
+        "FAILED": "Algo salió mal. Inténtalo de nuevo."
+      }
     }
   },
   "purchases": {
@@ -1354,6 +1391,70 @@
       "NOT_ALLOWED": "No tienes permiso para revertir compras.",
       "CANNOT_REPRODUCE": "El progreso de este cliente no se puede recalcular con seguridad, así que la compra no se revirtió. Ajusta los puntos manualmente.",
       "FAILED": "No se pudo revertir la compra. No se cambió nada. Inténtalo de nuevo."
+    }
+  },
+  "cardDesigner": {
+    "title": "Diseño de tarjeta",
+    "subtitle": "Diseña el aspecto de tu tarjeta de fidelización. Solo cambia la apariencia, nunca los puntos, recompensas ni reglas.",
+    "formLabel": "Formulario de diseño de tarjeta",
+    "previewLabel": "Vista previa de la tarjeta",
+    "fields": {
+      "name": "Nombre del programa",
+      "backgroundColor": "Fondo",
+      "textColor": "Texto",
+      "accentColor": "Acento",
+      "stampIcon": "Icono del sello",
+      "progressStyle": "Estilo de progreso",
+      "show": "Mostrar en la tarjeta",
+      "showTier": "Nivel",
+      "showRewardAvailability": "Recompensa disponible",
+      "showQr": "Código QR",
+      "terms": "Condiciones del programa"
+    },
+    "actions": {
+      "check": "Comprobar diseño",
+      "save": "Guardar borrador",
+      "publish": "Publicar",
+      "archive": "Archivar diseño publicado"
+    },
+    "confirm": "Confirmo este cambio en la tarjeta visible para los clientes.",
+    "contrast": "Legibilidad correcta. Contraste del texto {text}:1, contraste del acento {accent}:1.",
+    "previewName": "Tu programa",
+    "previewTier": "Nivel: Plata",
+    "previewReward": "Recompensa disponible",
+    "previewQr": "Código QR",
+    "previewNote": "Solo vista previa. La tarjeta se vuelve a comprobar al guardar y publicar.",
+    "noProgramme": "Primero crea un programa de fidelización y luego diseña su tarjeta.",
+    "unavailable": "El diseño de tarjeta aún no está disponible para tu negocio.",
+    "errors": {
+      "NO_BUSINESS": "Selecciona primero un negocio.",
+      "UNAVAILABLE": "El diseño de tarjeta aún no está disponible.",
+      "INVALID": "El diseño no es válido.",
+      "NOT_ALLOWED": "No puedes hacer este cambio.",
+      "CONFIRM_REQUIRED": "Marca la confirmación para continuar.",
+      "FAILED": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "saved": {
+      "draft": "Borrador guardado.",
+      "published": "Diseño publicado.",
+      "archived": "Diseño archivado."
+    },
+    "styles": {
+      "stamps_grid": "Cuadrícula de sellos",
+      "progress_bar": "Barra de progreso",
+      "ring": "Anillo"
+    },
+    "icons": {
+      "star": "Estrella",
+      "heart": "Corazón",
+      "coffee": "Café",
+      "scissors": "Tijeras",
+      "dumbbell": "Mancuerna",
+      "cutlery": "Cubiertos",
+      "bag": "Bolsa",
+      "gift": "Regalo",
+      "check": "Visto",
+      "crown": "Corona"
     }
   },
   "directory": {

@@ -22,6 +22,7 @@ import {
 } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 import { loadRewardsForValidation } from './progress.service';
+import { instantiateTemplate } from '../templates/programme-templates';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 type Executor = Database | Tx;
@@ -123,6 +124,17 @@ export class LoyaltyProgramService {
       await this.recordEvent(tx, program, { eventType: 'created', toStatus: 'draft', version: 1, actorUserId });
       return { ...program, config: checked };
     });
+  }
+
+  /**
+   * CONT-02: creates a draft programme from a template. The template only builds a candidate configuration; the draft goes through the same
+   * createDraft path (full validation, reference checks, version 1, event) as any other programme, so a template can never bypass a rule.
+   */
+  async createDraftFromTemplate(businessId: string, actorUserId: string, templateId: string, input: Record<string, unknown>): Promise<ProgrammeView> {
+    const currency = await this.currencyOf(this.db, businessId);
+    const built = instantiateTemplate(templateId, input, { currency });
+    if (!built.ok) throw new ProgramConfigError(built.errors);
+    return this.createDraft(businessId, actorUserId, { type: built.programType, config: built.config });
   }
 
   /** Saves a configuration as a NEW immutable version. A validated programme returns to draft; an active one keeps running, with the new
