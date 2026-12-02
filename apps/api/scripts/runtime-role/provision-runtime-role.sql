@@ -36,6 +36,9 @@ DECLARE
   grants text[][] := ARRAY[
     ['ai_usage_log', 'INSERT, SELECT, UPDATE'],
     ['audit_log', 'INSERT, SELECT'],
+    ['automation_run_steps', 'INSERT, SELECT'],
+    ['automation_runs', 'INSERT, SELECT, UPDATE'],
+    ['automation_workflows', 'INSERT, SELECT, UPDATE'],
     ['b2b_abuse_reports', 'INSERT, SELECT, UPDATE'],
     ['b2b_message_reads', 'INSERT, SELECT'],
     ['b2b_messages', 'INSERT, SELECT'],
