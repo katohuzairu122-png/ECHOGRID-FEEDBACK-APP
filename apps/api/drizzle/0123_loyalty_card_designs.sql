@@ -20,7 +20,7 @@ CREATE UNIQUE INDEX "loyalty_card_designs_programme_version_uq" ON "loyalty_card
 CREATE UNIQUE INDEX "loyalty_card_designs_one_published_uq" ON "loyalty_card_designs" USING btree ("program_id") WHERE "loyalty_card_designs"."status" = 'published';--> statement-breakpoint
 CREATE INDEX "loyalty_card_designs_business_idx" ON "loyalty_card_designs" USING btree ("business_id");
 --> statement-breakpoint
-CREATE FUNCTION loyalty_card_designs_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE FUNCTION loyalty_card_versions_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_OP IN ('DELETE', 'TRUNCATE') THEN
     RAISE EXCEPTION 'loyalty_card_designs rows are never deleted or truncated (archive instead)';
@@ -41,10 +41,10 @@ BEGIN
 END
 $$;
 --> statement-breakpoint
-CREATE TRIGGER loyalty_card_designs_guard_trg BEFORE UPDATE OR DELETE ON loyalty_card_designs FOR EACH ROW EXECUTE FUNCTION loyalty_card_designs_guard();
+CREATE TRIGGER loyalty_card_versions_guard_trg BEFORE UPDATE OR DELETE ON loyalty_card_designs FOR EACH ROW EXECUTE FUNCTION loyalty_card_versions_guard();
 --> statement-breakpoint
-ALTER TABLE loyalty_card_designs ENABLE ALWAYS TRIGGER loyalty_card_designs_guard_trg;
+ALTER TABLE loyalty_card_designs ENABLE ALWAYS TRIGGER loyalty_card_versions_guard_trg;
 --> statement-breakpoint
-CREATE TRIGGER loyalty_card_designs_no_truncate BEFORE TRUNCATE ON loyalty_card_designs FOR EACH STATEMENT EXECUTE FUNCTION loyalty_card_designs_guard();
+CREATE TRIGGER loyalty_card_versions_no_truncate BEFORE TRUNCATE ON loyalty_card_designs FOR EACH STATEMENT EXECUTE FUNCTION loyalty_card_versions_guard();
 --> statement-breakpoint
-ALTER TABLE loyalty_card_designs ENABLE ALWAYS TRIGGER loyalty_card_designs_no_truncate;
+ALTER TABLE loyalty_card_designs ENABLE ALWAYS TRIGGER loyalty_card_versions_no_truncate;

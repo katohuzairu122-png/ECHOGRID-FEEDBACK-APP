@@ -9,8 +9,8 @@ BEGIN
   END IF;
 END
 $$;
-DROP TRIGGER loyalty_card_designs_no_truncate ON loyalty_card_designs;
-DROP TRIGGER loyalty_card_designs_guard_trg ON loyalty_card_designs;
-DROP FUNCTION loyalty_card_designs_guard();
+DROP TRIGGER loyalty_card_versions_no_truncate ON loyalty_card_designs;
+DROP TRIGGER loyalty_card_versions_guard_trg ON loyalty_card_designs;
+DROP FUNCTION loyalty_card_versions_guard();
 DROP TABLE loyalty_card_designs;
 COMMIT;
