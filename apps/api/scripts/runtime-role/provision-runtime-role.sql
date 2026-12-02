@@ -79,6 +79,7 @@ DECLARE
     ['business_profile_revision_translations', 'DELETE, INSERT, SELECT'],
     ['business_profile_revisions', 'INSERT, SELECT, UPDATE'],
     ['business_public_profiles', 'INSERT, SELECT, UPDATE'],
+    ['business_rfm_configs', 'INSERT, SELECT, UPDATE'],
     ['business_subscriptions', 'INSERT, SELECT, UPDATE'],
     ['businesses', 'INSERT, SELECT, UPDATE'],
     ['community_memberships', 'INSERT, SELECT, UPDATE'],

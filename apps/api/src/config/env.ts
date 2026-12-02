@@ -301,6 +301,8 @@ export interface Bindings {
   TENTASHIP_SHUFFLE_ENABLED?: string | undefined;
   /** CCP-04: loyalty card-design routes. Disabled unless exactly "true" (independent of every other control). Needs migration 0123. Not set in wrangler.toml. */
   CARD_DESIGNS_ENABLED?: string | undefined;
+  /** CONT-04: RFM customer intelligence. Exact "true" enables; default off. Needs migration 0125. */
+  CUSTOMER_INTELLIGENCE_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
   /** TB-02: Tentaship Badges control. Disabled unless exactly "true" (independent of every Community control). Not set in wrangler.toml. */
   TENTASHIP_BADGES_ENABLED?: string | undefined;
