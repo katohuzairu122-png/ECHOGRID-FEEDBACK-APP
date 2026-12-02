@@ -12,7 +12,8 @@
       "settlements": "Règlement des récompenses orphelines",
       "programme": "Programme",
       "purchases": "Achats",
-      "card": "Carte"
+      "card": "Carte",
+      "automation": "Automatisation"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1454,6 +1455,121 @@
       "gift": "Cadeau",
       "check": "Coche",
       "crown": "Couronne"
+    }
+  },
+  "automationBuilder": {
+    "title": "Automatisation",
+    "subtitle": "Créez des automatisations simples : un déclencheur, puis des conditions, des attentes et des actions. Rien ici n’envoie de message à un client.",
+    "formLabel": "Constructeur d’automatisations",
+    "fields": {
+      "name": "Nom du scénario",
+      "trigger": "Quand cela se produit",
+      "maxRuns": "Nombre maximal d’exécutions par client"
+    },
+    "stepsLabel": "Étapes",
+    "addStep": "Ajouter une étape",
+    "add": "Ajouter",
+    "stepCount": "{count} sur {max} étapes",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "remove": "Supprimer l’étape",
+    "saveDraft": "Enregistrer comme brouillon",
+    "created": "Enregistré comme brouillon. Vérifiez-le ci-dessous, puis activez-le.",
+    "messagesNotSent": "Les étapes de message sont enregistrées, mais aucun message n’est envoyé dans cette version.",
+    "unavailable": "L’automatisation n’est pas encore disponible pour cette entreprise.",
+    "listTitle": "Vos automatisations",
+    "empty": "Aucune automatisation pour l’instant.",
+    "newTitle": "Nouvelle automatisation",
+    "runsTitle": "Exécutions récentes",
+    "noRuns": "Aucune exécution pour l’instant.",
+    "stepNumber": "étape {n}",
+    "confirm": "Je confirme",
+    "groups": {
+      "condition": "Condition",
+      "delay": "Attente",
+      "action": "Action"
+    },
+    "kinds": {
+      "segment_is": "Le segment du client est",
+      "tier_is": "Le niveau est",
+      "branch_is": "La succursale est",
+      "programme_is": "Le programme est",
+      "purchase_amount_at_least": "Achat d’au moins",
+      "days_since_last_purchase_at_least": "Jours depuis le dernier achat au moins",
+      "consent_granted": "Consentement accordé pour le canal",
+      "delay": "Attendre",
+      "send_message": "Envoyer un message",
+      "grant_bonus_points": "Donner des points bonus",
+      "grant_bonus_stamps": "Donner des tampons bonus",
+      "issue_reward": "Émettre une récompense",
+      "add_tag": "Ajouter une étiquette",
+      "remove_tag": "Retirer une étiquette"
+    },
+    "params": {
+      "segment_is": "Segment",
+      "tier_is": "Référence du niveau",
+      "branch_is": "Référence de la succursale",
+      "programme_is": "Référence du programme",
+      "purchase_amount_at_least": "Montant",
+      "days_since_last_purchase_at_least": "Jours",
+      "consent_granted": "Canal",
+      "delay": "Minutes",
+      "send_message": "Canal",
+      "grant_bonus_points": "Points",
+      "grant_bonus_stamps": "Tampons",
+      "issue_reward": "Référence de la récompense",
+      "add_tag": "Étiquette",
+      "remove_tag": "Étiquette",
+      "templateId": "Référence du modèle"
+    },
+    "channels": {
+      "in_app": "Dans l’app",
+      "push": "Push",
+      "email": "E-mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "triggers": {
+      "customer_enrolled": "Un client rejoint",
+      "first_purchase": "Premier achat",
+      "qualifying_purchase": "Un achat éligible",
+      "reward_earned": "Une récompense est obtenue",
+      "reward_redeemed": "Une récompense est utilisée",
+      "tier_changed": "Un client change de niveau",
+      "birthday_approaching": "Un anniversaire approche",
+      "customer_inactive": "Un client devient inactif",
+      "segment_changed": "Un client change de segment",
+      "feedback_submitted": "Un avis est envoyé",
+      "referral_qualified": "Un parrainage est validé",
+      "scheduled_event": "Une date programmée"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "enabled": "Activée",
+      "paused": "En pause",
+      "archived": "Archivée"
+    },
+    "runStatus": {
+      "waiting": "En attente",
+      "completed": "Terminée",
+      "stopped": "Arrêtée",
+      "failed": "Échec",
+      "cancelled": "Annulée"
+    },
+    "intents": {
+      "enable": "Activer",
+      "pause": "Mettre en pause",
+      "archive": "Archiver",
+      "cancel": "Annuler l’exécution"
+    },
+    "errors": {
+      "NO_BUSINESS": "Choisissez d’abord une entreprise.",
+      "UNAVAILABLE": "L’automatisation n’est pas disponible.",
+      "INVALID": "Cette automatisation n’est pas valide.",
+      "NOT_ALLOWED": "Vous n’avez pas l’autorisation.",
+      "LOOP": "Cela créerait une boucle d’automatisation.",
+      "CONFIRM_REQUIRED": "Cochez d’abord la confirmation.",
+      "FAILED": "Une erreur s’est produite. Réessayez."
     }
   }
 }
