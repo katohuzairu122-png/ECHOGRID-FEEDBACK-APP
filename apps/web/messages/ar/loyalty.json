@@ -13,7 +13,8 @@
       "programme": "البرنامج",
       "purchases": "المشتريات",
       "card": "البطاقة",
-      "customers": "العملاء"
+      "customers": "العملاء",
+      "automation": "الأتمتة"
     },
     "accounts": {
       "emptyTitle": "لا يوجد أعضاء في برنامج الولاء بعد",
@@ -1489,5 +1490,120 @@
       "closed": "مغلقة"
     },
     "unavailable": "دليل العملاء غير متاح لنشاطك التجاري بعد."
+  },
+  "automationBuilder": {
+    "title": "الأتمتة",
+    "subtitle": "أنشئ أتمتة بسيطة: محفّز ثم شروط وانتظار وإجراءات. لا شيء هنا يرسل رسالة إلى عميل.",
+    "formLabel": "منشئ الأتمتة",
+    "fields": {
+      "name": "اسم سير العمل",
+      "trigger": "عندما يحدث هذا",
+      "maxRuns": "أقصى عدد من مرات التشغيل لكل عميل"
+    },
+    "stepsLabel": "الخطوات",
+    "addStep": "أضف خطوة",
+    "add": "إضافة",
+    "stepCount": "{count} من {max} خطوات",
+    "moveUp": "نقل لأعلى",
+    "moveDown": "نقل لأسفل",
+    "remove": "إزالة الخطوة",
+    "saveDraft": "حفظ كمسودة",
+    "created": "تم الحفظ كمسودة. راجعها أدناه ثم فعّلها.",
+    "messagesNotSent": "خطوات الرسائل تُسجَّل لكن لا يُرسل أي رسالة في هذا الإصدار.",
+    "unavailable": "الأتمتة غير متاحة لهذا النشاط بعد.",
+    "listTitle": "أتمتتك",
+    "empty": "لا توجد أتمتة بعد.",
+    "newTitle": "أتمتة جديدة",
+    "runsTitle": "أحدث عمليات التشغيل",
+    "noRuns": "لا توجد عمليات تشغيل بعد.",
+    "stepNumber": "الخطوة {n}",
+    "confirm": "أؤكد",
+    "groups": {
+      "condition": "شرط",
+      "delay": "انتظار",
+      "action": "إجراء"
+    },
+    "kinds": {
+      "segment_is": "شريحة العميل هي",
+      "tier_is": "المستوى هو",
+      "branch_is": "الفرع هو",
+      "programme_is": "البرنامج هو",
+      "purchase_amount_at_least": "مشتريات لا تقل عن",
+      "days_since_last_purchase_at_least": "أيام منذ آخر عملية شراء لا تقل عن",
+      "consent_granted": "تم منح الموافقة للقناة",
+      "delay": "انتظر",
+      "send_message": "إرسال رسالة",
+      "grant_bonus_points": "منح نقاط إضافية",
+      "grant_bonus_stamps": "منح أختام إضافية",
+      "issue_reward": "إصدار مكافأة",
+      "add_tag": "إضافة وسم",
+      "remove_tag": "إزالة وسم"
+    },
+    "params": {
+      "segment_is": "الشريحة",
+      "tier_is": "مرجع المستوى",
+      "branch_is": "مرجع الفرع",
+      "programme_is": "مرجع البرنامج",
+      "purchase_amount_at_least": "المبلغ",
+      "days_since_last_purchase_at_least": "الأيام",
+      "consent_granted": "القناة",
+      "delay": "دقائق",
+      "send_message": "القناة",
+      "grant_bonus_points": "النقاط",
+      "grant_bonus_stamps": "الأختام",
+      "issue_reward": "مرجع المكافأة",
+      "add_tag": "الوسم",
+      "remove_tag": "الوسم",
+      "templateId": "مرجع القالب"
+    },
+    "channels": {
+      "in_app": "داخل التطبيق",
+      "push": "إشعار فوري",
+      "email": "البريد الإلكتروني",
+      "sms": "رسالة نصية",
+      "whatsapp": "واتساب"
+    },
+    "triggers": {
+      "customer_enrolled": "ينضم عميل",
+      "first_purchase": "أول عملية شراء",
+      "qualifying_purchase": "عملية شراء مؤهلة",
+      "reward_earned": "يتم كسب مكافأة",
+      "reward_redeemed": "يتم استبدال مكافأة",
+      "tier_changed": "يتغير مستوى عميل",
+      "birthday_approaching": "يقترب عيد ميلاد",
+      "customer_inactive": "يصبح عميل غير نشط",
+      "segment_changed": "تتغير شريحة عميل",
+      "feedback_submitted": "يتم إرسال تقييم",
+      "referral_qualified": "تتأهل إحالة",
+      "scheduled_event": "تاريخ مجدول"
+    },
+    "status": {
+      "draft": "مسودة",
+      "enabled": "مفعّلة",
+      "paused": "متوقفة مؤقتًا",
+      "archived": "مؤرشفة"
+    },
+    "runStatus": {
+      "waiting": "قيد الانتظار",
+      "completed": "مكتملة",
+      "stopped": "متوقفة",
+      "failed": "فشلت",
+      "cancelled": "ملغاة"
+    },
+    "intents": {
+      "enable": "تفعيل",
+      "pause": "إيقاف مؤقت",
+      "archive": "أرشفة",
+      "cancel": "إلغاء التشغيل"
+    },
+    "errors": {
+      "NO_BUSINESS": "اختر نشاطًا أولًا.",
+      "UNAVAILABLE": "الأتمتة غير متاحة.",
+      "INVALID": "هذه الأتمتة غير صالحة.",
+      "NOT_ALLOWED": "ليس لديك إذن للقيام بذلك.",
+      "LOOP": "سيؤدي هذا إلى حلقة أتمتة.",
+      "CONFIRM_REQUIRED": "ضع علامة التأكيد أولًا.",
+      "FAILED": "حدث خطأ. حاول مرة أخرى."
+    }
   }
 }
