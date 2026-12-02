@@ -93,6 +93,15 @@ BEGIN
 END
 $$;
 --> statement-breakpoint
+CREATE FUNCTION automation_runs_tenant_check() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM automation_workflows w WHERE w.id = NEW.workflow_id AND w.business_id = NEW.business_id) THEN
+    RAISE EXCEPTION 'an automation run must belong to the same business as its workflow';
+  END IF;
+  RETURN NEW;
+END
+$$;
+--> statement-breakpoint
 CREATE FUNCTION automation_run_steps_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   RAISE EXCEPTION 'automation_run_steps is append-only';
@@ -122,3 +131,7 @@ ALTER TABLE automation_run_steps ENABLE ALWAYS TRIGGER automation_run_steps_guar
 CREATE TRIGGER automation_run_steps_no_truncate BEFORE TRUNCATE ON automation_run_steps FOR EACH STATEMENT EXECUTE FUNCTION automation_run_steps_guard();
 --> statement-breakpoint
 ALTER TABLE automation_run_steps ENABLE ALWAYS TRIGGER automation_run_steps_no_truncate;
+--> statement-breakpoint
+CREATE TRIGGER automation_runs_tenant_check_trg BEFORE INSERT ON automation_runs FOR EACH ROW EXECUTE FUNCTION automation_runs_tenant_check();
+--> statement-breakpoint
+ALTER TABLE automation_runs ENABLE ALWAYS TRIGGER automation_runs_tenant_check_trg;

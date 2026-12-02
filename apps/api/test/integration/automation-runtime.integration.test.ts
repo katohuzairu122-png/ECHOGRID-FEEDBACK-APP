@@ -208,4 +208,10 @@ describe.skipIf(!process.env.DATABASE_URL)('automation runtime (integration)', (
     await expect(admin.query(`truncate automation_run_steps`)).rejects.toThrow(/append-only/);
     await svc.pause(bizA, w.id);
   });
+
+  it('database tenant check: a run cannot be inserted for another business\'s workflow', async () => {
+    const w = await newEnabled(wf({ trigger: 'referral_qualified', steps: [bonus('a1')] }), bizA, 'tenant-check');
+    await expect(admin.query(`insert into automation_runs (business_id, workflow_id, customer_id, source_event_id, idempotency_key) values ($1,$2,$3,$4,$5)`, [bizB, w.id, cust.c1, `x-${run}`, `k-${run}`])).rejects.toThrow(/same business as its workflow/);
+    await svc.pause(bizA, w.id);
+  });
 });

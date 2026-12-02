@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 /** child, parent, FK column, class. Every uncovered single-column tenant-to-tenant FK must appear here (the coverage check fails otherwise). */
 export const SPEC = [
   ['ai_usage_log', 'branches', 'branch_id', 'STRAIGHT'],
+  ['automation_runs', 'automation_workflows', 'workflow_id', 'GUARDED_BY_TRIGGER'], // CONT-07: automation_runs_tenant_check_trg rejects a run whose workflow belongs to another business
   ['community_point_transactions', 'branches', 'branch_id', 'NULLABLE_TENANT_DECISION'],
   ['community_point_transactions', 'community_point_transactions', 'reversal_of', 'SELF_REFERENCE'],
   ['critical_incidents', 'branches', 'branch_id', 'STRAIGHT'],
