@@ -8,41 +8,43 @@ No production or staging deployment; no shared-database migration execution; no 
 
 ## Classification
 
-Status vocabulary: NOT STARTED, PARTIALLY IMPLEMENTED, IMPLEMENTED, LOCALLY VERIFIED, HOSTED CI VERIFIED, MERGED.
+Identifiers follow the Owner's continuation directive (CCP-02 Guided Loyalty Programme Creation; CCP-03 Programme Types and Template Library; CCP-09 Business-to-Customer Communications; CCP-10 Marketing Automation Engine; CCP-11 Visual Automation Builder). An earlier version of this record mislabelled CCP-09, CCP-10 and CCP-11; it is corrected here. A development block is not redefined by whichever partial implementation exists.
+
+Status vocabulary: NOT STARTED, PARTIALLY IMPLEMENTED, IMPLEMENTED, LOCALLY VERIFIED, HOSTED CI VERIFIED, MERGE-READY, MERGED, DEPLOYED, ACTIVATED. Last refreshed after PR #695 merged; open PRs are listed with their exact heads in the final report.
 
 | ID | Capability | What exists | Status | PR |
 |---|---|---|---|---|
 | CCP-01 | Programme reconciliation | this record | PARTIALLY IMPLEMENTED (instruction file not found) | this PR |
-| CCP-02 | Loyalty programme models | existing LPC foundation (tables, engines) | pre-existing, not changed | n/a |
-| CCP-03 | Templates | none | NOT STARTED | n/a |
-| CCP-04 | Card design | pure model: allowlisted visual keys, contrast, assets, publish gate. No persistence, API or UI | MERGED (logic only) | #680 |
+| CCP-02 | Guided Loyalty Programme Creation | existing LPC programme UI (cards, form, preview, versioning, explicit activation); template starter cards and template-to-draft API | LOCALLY VERIFIED (templates part open) | #697 |
+| CCP-03 | Programme Types and Template Library | pure template library (3 templates on existing engines), draft-from-template API and UI | MERGED (logic) / LOCALLY VERIFIED (API, UI) | #691, #697 |
+| CCP-04 | Card design | pure model, table (0123), service and gated routes, asset registry (0124) and publish gate, preview endpoint, web designer; no image upload (no storage bound) | MERGED (model, service, routes, asset gate); designer UI open | #680, #686, #693, #694, #695, #696 |
 | CCP-05 | Wallet | none | NOT STARTED | n/a |
-| CCP-06 | CRM directory | none | NOT STARTED | n/a |
-| CCP-07 | RFM engine | pure, configurable, exact money. No persistence, API or UI | MERGED (logic only) | #678 |
-| CCP-08 | Promotions | none | NOT STARTED | n/a |
-| CCP-09 | Delivery gate | consent, suppression, frequency cap, entitlement, volume. No sender | MERGED (logic only) | #681 |
-| CCP-10 | Marketing messages | gate only (CCP-09); no templates, no campaigns | PARTIALLY IMPLEMENTED | #681 |
-| CCP-11 | Automation | workflow definitions, loop detection, synthetic preview. No runner | MERGED (logic only) | #679 |
-| CCP-12 | Cashier scanner | none | NOT STARTED | n/a |
-| CCP-13 | Kiosk | none | NOT STARTED | n/a |
-| CCP-14 | Integrations centre | none | NOT STARTED | n/a |
-| CCP-15 | Analytics | none | NOT STARTED | n/a |
+| CCP-06 | CRM directory | tenant-scoped read model, own flag, web page | LOCALLY VERIFIED (open) | #698 |
+| CCP-07 | RFM engine | pure engine merged; configuration persistence (0125), evaluation service, gated routes | MERGED (logic) / LOCALLY VERIFIED (persistence, API; no UI) | #678, #699 |
+| CCP-08 | Promotions | none beyond the existing overlay engine (to be extended, not duplicated) | NOT STARTED | n/a |
+| CCP-09 | Business-to-Customer Communications | pure delivery gate only; no templates, campaigns, audience, scheduling, provider or UI | PARTIALLY IMPLEMENTED (logic only) | #681 |
+| CCP-10 | Marketing Automation Engine | pure workflow definition, loop detection, synthetic preview; no runner | PARTIALLY IMPLEMENTED (logic only) | #679 |
+| CCP-11 | Visual Automation Builder | none | NOT STARTED | n/a |
+| CCP-12 | Cashier scanner | pure scan-flow state machine; no integration | MERGED (logic only) | #687 |
+| CCP-13 | Kiosk | pure kiosk-flow state machine; no integration | MERGED (logic only) | #692 |
+| CCP-14 | Integrations centre | pure registry | MERGED (logic only) | #688 |
+| CCP-15 | Analytics | pure privacy aggregate | MERGED (logic only) | #689 |
 | CCP-16 | Entitlements | pure plan gate, B2B participation ungated, no pricing | MERGED (logic only) | #682 |
 | CCP-17 | Sandbox | service-boundary guard only; database-boundary isolation NOT built | PARTIALLY IMPLEMENTED (merged) | #684 |
 | CCP-18 | KWD precision and formatting | exact display on top of existing exact-decimal helpers | MERGED (logic only) | #683 |
-| CCP-19 | Security acceptance | none | NOT STARTED | n/a |
-| CCP-20 | Integration | none | NOT STARTED | n/a |
+| CCP-19 | Security acceptance | purity guardrail test merged (#690); full acceptance not done | PARTIALLY IMPLEMENTED | #690 |
+| CCP-20 | Integration | in progress (this continuation) | PARTIALLY IMPLEMENTED | n/a |
 
 "MERGED (logic only)" means the pure module and its unit tests are on `main`; it has no route, table, migration or screen, and is not reachable by any user.
 
 ## Hosted CI evidence
 
-Each PR passed the required `Typecheck & Test` check on its final head before the Owner merged it: #678 6008048, #679 cf59860, #680 b4624cd, #681 c186157, #682 d5cbd46, #683 d07952d, #684 658a0c3.
+Each merged PR passed the required `Typecheck & Test` check on its final head before the Owner merged it: #678 6008048, #679 cf59860, #680 b4624cd, #681 c186157, #682 d5cbd46, #683 d07952d, #684 658a0c3. Later merges (#686 to #695) are recorded in their own PRs.
 
 ## Release and migration prerequisites (unchanged)
 
-- Migration journal on `main` ends at 0122. Production and staging ledgers are at 0109; 0110 to 0122 are applied nowhere.
-- No CCP migration exists. Every remaining capability that needs a table needs a migration numbered after 0122, the runtime-role manifest and customer-data inventory entries, and a governance update, and requires the Owner's instruction before any execution.
+- Migration journal on `main` ends at 0124 (CCP: 0123 `loyalty_card_designs`, 0124 `business_assets`; 0125 `business_rfm_configs` is authored on open PR #699). Production and staging ledgers are at 0109; 0110 to 0124 are applied nowhere.
+- Every remaining capability that needs a table needs a migration numbered after the last one, the runtime-role manifest and customer-data inventory entries, and a governance update, and requires the Owner's instruction before any execution.
 - Feature flags for new randomized-reward, badge and sponsored-drop functionality stay disabled by default.
 
 ## Owner decisions still open

@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { Client } from 'pg';
 import { buildDb } from '../../src/db/client';
 import { LoyaltyCardDesignService } from '../../src/loyalty/card-design/card-design.service';
+import { BusinessAssetService } from '../../src/assets/business-asset.service';
 
 /** CCP-04 service over the real table (migration 0123): tenant scoping, versioning, publish/archive rules. Needs DATABASE_URL; skipped otherwise. */
 describe.skipIf(!process.env.DATABASE_URL)('loyalty card design service (integration)', () => {
@@ -54,9 +55,35 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty card design service (integra
     expect(published).toHaveLength(1);
   });
 
-  it('refuses to publish a design that references an unowned asset (no asset registry yet: fail closed)', async () => {
-    const withAsset = await service.createDraft(bizA, bizA, programme, { ...design, logoAssetId: crypto.randomUUID() });
-    await expect(service.publish(bizA, withAsset.id)).rejects.toMatchObject({ code: 'CARD_DESIGN_NOT_PUBLISHABLE', status: 422 });
+  it('publishes a design whose images are ready assets of this business with matching kinds', async () => {
+    const assets = new BusinessAssetService(buildDb(client));
+    const verdict = { ok: true as const, contentType: 'image/png' as const, byteSize: 900, width: 128, height: 128 };
+    const make = async (kind: string, n: number) => {
+      const row = await assets.registerPending(bizA, bizA, { kind, sha256: `${n}`.padStart(64, 'a'), verdict });
+      return (await assets.markReady(bizA, row.id)).id;
+    };
+    const logo = await make('card_logo', 1);
+    const stamp = await make('card_stamp', 2);
+    const draft = await service.createDraft(bizA, bizA, programme, { ...design, logoAssetId: logo, earnedStampAssetId: stamp, unearnedStampAssetId: stamp });
+    expect((await service.publish(bizA, draft.id)).status).toBe('published');
+  });
+
+  it('refuses to publish a design that references an unowned, pending, removed, wrong-kind or unknown asset', async () => {
+    const assets = new BusinessAssetService(buildDb(client));
+    const verdict = { ok: true as const, contentType: 'image/png' as const, byteSize: 900, width: 128, height: 128 };
+    const register = (business: string, kind: string, n: number) => assets.registerPending(business, business, { kind, sha256: `${n}`.padStart(64, 'b'), verdict });
+    const otherBusinessAsset = await register(bizB, 'card_logo', 10);
+    await assets.markReady(bizB, otherBusinessAsset.id);
+    const pending = await register(bizA, 'card_logo', 11);
+    const removed = await register(bizA, 'card_logo', 12);
+    await assets.markReady(bizA, removed.id);
+    await assets.remove(bizA, removed.id);
+    const wrongKind = await register(bizA, 'card_stamp', 13);
+    await assets.markReady(bizA, wrongKind.id);
+    for (const id of [otherBusinessAsset.id, pending.id, removed.id, wrongKind.id, crypto.randomUUID()]) {
+      const draft = await service.createDraft(bizA, bizA, programme, { ...design, logoAssetId: id });
+      await expect(service.publish(bizA, draft.id), id).rejects.toMatchObject({ code: 'CARD_DESIGN_NOT_PUBLISHABLE', status: 422 });
+    }
   });
 
   it('refuses to publish for an inactive or retired programme', async () => {

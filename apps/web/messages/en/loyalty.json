@@ -11,7 +11,8 @@
       "customerQr": "Customer QR",
       "settlements": "Orphan settlement",
       "programme": "Programme",
-      "purchases": "Purchases"
+      "purchases": "Purchases",
+      "card": "Card"
     },
     "accounts": {
       "emptyTitle": "No loyalty members yet",
@@ -1277,6 +1278,42 @@
       "missionReward": "Reward",
       "addMission": "Add mission",
       "removeMission": "Remove last"
+    },
+    "templates": {
+      "title": "Start from a template",
+      "body": "A template fills in a sensible starting configuration. It creates a draft only: you review it and activate it yourself.",
+      "required": "required",
+      "chooseReward": "Choose a reward",
+      "create": "Create draft",
+      "items": {
+        "stamp_card": {
+          "name": "Stamp card",
+          "summary": "Customers collect a stamp per purchase and earn a reward when the card is full."
+        },
+        "fixed_points_per_purchase": {
+          "name": "Points per purchase",
+          "summary": "Customers earn a fixed number of points for each confirmed purchase."
+        },
+        "spend_and_earn": {
+          "name": "Spend and earn",
+          "summary": "Customers earn points in proportion to what they spend."
+        }
+      },
+      "fields": {
+        "rewardId": "Reward",
+        "stampExpiryDays": "Stamps expire after (days)",
+        "stampThreshold": "Stamps needed",
+        "minimumPurchaseAmount": "Minimum purchase amount",
+        "pointsPerPurchase": "Points per purchase",
+        "pointsPerCheckin": "Points per check-in",
+        "pointsPerCurrencyUnit": "Points per currency unit"
+      },
+      "errors": {
+        "NO_BUSINESS": "Select a business first.",
+        "INVALID": "Some values are not valid. Check them and try again.",
+        "NOT_ALLOWED": "You cannot create a programme.",
+        "FAILED": "Something went wrong. Try again."
+      }
     }
   },
   "purchases": {
@@ -1353,6 +1390,70 @@
       "NOT_ALLOWED": "You do not have permission to reverse purchases.",
       "CANNOT_REPRODUCE": "This customer's progress cannot be recalculated safely, so the purchase was not reversed. Adjust points manually instead.",
       "FAILED": "The purchase could not be reversed. Nothing was changed. Try again."
+    }
+  },
+  "cardDesigner": {
+    "title": "Card design",
+    "subtitle": "Design how your loyalty card looks. This changes appearance only, never points, rewards or rules.",
+    "formLabel": "Card design form",
+    "previewLabel": "Card preview",
+    "fields": {
+      "name": "Programme name",
+      "backgroundColor": "Background",
+      "textColor": "Text",
+      "accentColor": "Accent",
+      "stampIcon": "Stamp icon",
+      "progressStyle": "Progress style",
+      "show": "Show on card",
+      "showTier": "Tier",
+      "showRewardAvailability": "Reward availability",
+      "showQr": "QR code",
+      "terms": "Programme terms"
+    },
+    "actions": {
+      "check": "Check design",
+      "save": "Save draft",
+      "publish": "Publish",
+      "archive": "Archive published design"
+    },
+    "confirm": "I confirm this change to the customer-facing card.",
+    "contrast": "Readability OK. Text contrast {text}:1, accent contrast {accent}:1.",
+    "previewName": "Your programme",
+    "previewTier": "Tier: Silver",
+    "previewReward": "Reward available",
+    "previewQr": "QR code",
+    "previewNote": "Preview only. The card is checked again when you save and publish.",
+    "noProgramme": "Create a loyalty programme first, then design its card.",
+    "unavailable": "Card design is not available for your business yet.",
+    "errors": {
+      "NO_BUSINESS": "Select a business first.",
+      "UNAVAILABLE": "Card design is not available yet.",
+      "INVALID": "The design is not valid.",
+      "NOT_ALLOWED": "You cannot make this change.",
+      "CONFIRM_REQUIRED": "Tick the confirmation to continue.",
+      "FAILED": "Something went wrong. Try again."
+    },
+    "saved": {
+      "draft": "Draft saved.",
+      "published": "Design published.",
+      "archived": "Design archived."
+    },
+    "styles": {
+      "stamps_grid": "Stamp grid",
+      "progress_bar": "Progress bar",
+      "ring": "Ring"
+    },
+    "icons": {
+      "star": "Star",
+      "heart": "Heart",
+      "coffee": "Coffee",
+      "scissors": "Scissors",
+      "dumbbell": "Dumbbell",
+      "cutlery": "Cutlery",
+      "bag": "Bag",
+      "gift": "Gift",
+      "check": "Check",
+      "crown": "Crown"
     }
   }
 }

@@ -25,6 +25,7 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { runInBackground } from '../lib/background-db';
 import { LoyaltyAccountService } from './loyalty-account.service';
+import { listTemplates } from './templates/programme-templates';
 import { LoyaltyTierService } from './loyalty-tier.service';
 import { LoyaltyRewardService } from './loyalty-reward.service';
 import { LoyaltyRedemptionService } from './loyalty-redemption.service';
@@ -444,6 +445,26 @@ loyaltyRoutes.get('/programmes', requirePermission('loyalty:view'), requireBusin
     const service = new LoyaltyProgramService(db);
     const [programmes, setupState] = await Promise.all([service.list(c.get('businessId')), service.setupState(c.get('businessId'))]);
     return ok(c, { registry: service.registry(), setupState, programmes });
+  });
+});
+
+// CONT-02: programme templates (a starting point for a draft; the draft is created and validated by the existing programme service).
+const templateParam = z.string().regex(/^[a-z_]{1,40}$/);
+const instantiateTemplateSchema = z.strictObject({ input: z.record(z.string(), z.unknown()).default({}) });
+
+loyaltyRoutes.get('/programme-templates', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
+  return ok(c, listTemplates().map((t) => ({ id: t.id, programType: t.programType, suggested: t.suggested, requiredInputs: t.requiredInputs, overridable: t.overridable })));
+});
+
+loyaltyRoutes.post('/programme-templates/:templateId/draft', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const parsedTemplate = templateParam.safeParse(c.req.param('templateId'));
+  if (!parsedTemplate.success) throw new AppError('Template not found.', 404, 'NOT_FOUND');
+  const templateId = parsedTemplate.data;
+  const body = await parseJsonBody(c.req.raw, instantiateTemplateSchema);
+  return withDb(c, async (db) => {
+    const programme = await new LoyaltyProgramService(db).createDraftFromTemplate(c.get('businessId'), c.get('userId'), templateId, body.input);
+    c.set('auditMetadata', { action: 'loyalty.programme_created_from_template', entityType: 'loyalty_program', entityId: programme.id });
+    return ok(c, programme, 201);
   });
 });
 
