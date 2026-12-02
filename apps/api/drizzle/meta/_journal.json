@@ -897,6 +897,13 @@
       "when": 1796229884962,
       "tag": "0127_communications_runtime",
       "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1796230736326,
+      "tag": "0128_kiosk_terminals",
+      "breakpoints": true
     }
   ]
 }

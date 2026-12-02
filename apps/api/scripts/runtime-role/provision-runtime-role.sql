@@ -141,6 +141,8 @@ DECLARE
     ['heta_reconciliation_work', 'INSERT, SELECT, UPDATE'],
     ['heta_record_revisions', 'INSERT, SELECT'],
     ['identity_links', 'INSERT, SELECT, UPDATE'],
+    ['kiosk_checkins', 'INSERT, SELECT'],
+    ['kiosk_terminals', 'INSERT, SELECT, UPDATE'],
     ['loyalty_accounts', 'INSERT, SELECT, UPDATE'],
     ['loyalty_card_designs', 'INSERT, SELECT, UPDATE'],
     ['loyalty_program_entitlements', 'INSERT, SELECT, UPDATE'],
