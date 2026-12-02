@@ -178,6 +178,21 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CCP-07 RFM configuration versions: drafts are inserted, activation and archiving are status updates; content is immutable and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "automation_workflows": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-07 automation workflows: drafts are inserted, enable/pause/archive are status updates; the definition is immutable after draft and rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "automation_runs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-07 automation runs: inserted on a trigger event (idempotent), advanced by status/step updates until finished; finished runs and identity are immutable and rows are never deleted (trigger)"
+    },
+    "automation_run_steps": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CONT-07 per-step record, append-only (trigger): one row per (run, step) makes each action happen at most once; no UPDATE or DELETE is granted"
+    },
     "business_assets": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
