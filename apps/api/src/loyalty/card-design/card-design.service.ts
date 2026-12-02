@@ -2,6 +2,7 @@ import { and, desc, eq } from 'drizzle-orm';
 import type { Database } from '../../db/client';
 import { loyaltyCardDesigns, loyaltyPrograms } from '../../db/schema';
 import { AppError } from '../../lib/errors';
+import { BusinessAssetService, ownedAssetIdsForDesign, SLOT_KIND } from '../../assets/business-asset.service';
 import { CardDesignError, checkPublishable, validateCardDesign, type CardDesign } from './card-design';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -21,8 +22,9 @@ const validate = (input: Record<string, unknown>): CardDesign => {
 
 /**
  * CCP-04: card-design versions over `loyalty_card_designs`. Every query is scoped by the caller's business; the body is validated by the pure
- * visual-only module before storage. Assets: no business asset registry exists yet, so the set of assets a business owns is EMPTY and a design that
- * references any asset cannot be published (fail closed) until that registry is built. Nothing here touches points, stamps, rewards or money.
+ * visual-only module before storage. Assets: the publish gate asks the asset registry which of the design's images are `ready` assets of THIS business
+ * with the right kind for their slot; any other reference (another business's, pending, removed, wrong kind, unknown) blocks publication.
+ * Nothing here touches points, stamps, rewards or money.
  */
 export class LoyaltyCardDesignService {
   constructor(private readonly db: Database) {}
@@ -80,7 +82,10 @@ export class LoyaltyCardDesignService {
       const current = await this.load(tx, businessId, id);
       if (current.status !== 'draft') throw new AppError('Only a draft card design can be published.', 409, 'CARD_DESIGN_NOT_DRAFT');
       // Re-validate the stored body: the gate never trusts what is in the row.
-      const check = checkPublishable(validate(current.design as Record<string, unknown>), new Set<string>(), GATE_STATUS[programme.status] ?? 'ended');
+      const body = current.design as Record<string, unknown>;
+      const referenced = Object.keys(SLOT_KIND).map((slot) => body[slot]).filter((v): v is string => typeof v === 'string');
+      const owned = ownedAssetIdsForDesign(body, await BusinessAssetService.readyAmong(tx, businessId, referenced));
+      const check = checkPublishable(validate(body), owned, GATE_STATUS[programme.status] ?? 'ended');
       if (!check.ok) throw new AppError('This card design cannot be published.', 422, 'CARD_DESIGN_NOT_PUBLISHABLE', { problems: check.problems });
       const now = new Date();
       await tx.update(loyaltyCardDesigns).set({ status: 'archived', archivedAt: now })
