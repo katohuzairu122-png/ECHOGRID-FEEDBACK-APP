@@ -166,7 +166,7 @@ function amountMinor(a: string): bigint {
   return BigInt(w!) * 1000n + BigInt(f.padEnd(3, '0'));
 }
 
-function conditionHolds(c: ConditionStep, ctx: PreviewContext): boolean {
+export function conditionHolds(c: ConditionStep, ctx: PreviewContext): boolean {
   switch (c.check) {
     case 'segment_is': return ctx.segment === c.segment;
     case 'tier_is': return ctx.tierId === c.tierId;

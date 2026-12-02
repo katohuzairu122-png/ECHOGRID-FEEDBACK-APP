@@ -49,6 +49,7 @@ import { consentRoutes } from './consent/consent.routes';
 import { loyaltyRoutes } from './loyalty/loyalty.routes';
 import { cardDesignRoutes } from './loyalty/card-design/card-design.routes';
 import { rfmRoutes } from './customer-intelligence/rfm.routes';
+import { automationRoutes } from './automation/automation.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -232,6 +233,8 @@ api.route('/loyalty', loyaltyRoutes);
 api.route('/loyalty-card-designs', cardDesignRoutes);
 // CONT-04: RFM configuration and segments. Generic 404 unless CUSTOMER_INTELLIGENCE_ENABLED === 'true'; needs migration 0125.
 api.route('/customer-intelligence', rfmRoutes);
+// CONT-07: automation workflows and runs (no event-injection route). Generic 404 unless AUTOMATION_ENABLED === 'true'; needs migration 0126.
+api.route('/automation', automationRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/messaging/me', messagingCustomerRoutes);
