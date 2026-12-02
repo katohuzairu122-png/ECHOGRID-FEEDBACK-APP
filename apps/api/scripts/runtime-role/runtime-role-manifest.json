@@ -173,6 +173,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_assets": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-04 asset registry metadata: pending rows are inserted, validation marks them ready or removed (updates); rows are never deleted (trigger) so DELETE is not granted"
+    },
     "business_categories": {
       "class": "RUNTIME",
       "verbs": ["SELECT"],

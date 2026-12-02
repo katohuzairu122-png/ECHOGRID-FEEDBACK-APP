@@ -99,3 +99,4 @@ export * from './shuffle-drops-link';
 export * from './sponsors';
 export * from './loyalty-programs';
 export * from './loyalty-card-designs';
+export * from './business-assets';

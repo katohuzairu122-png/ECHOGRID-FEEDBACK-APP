@@ -869,6 +869,13 @@
       "when": 1796198611290,
       "tag": "0123_loyalty_card_designs",
       "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1796210244237,
+      "tag": "0124_business_assets",
+      "breakpoints": true
     }
   ]
 }
