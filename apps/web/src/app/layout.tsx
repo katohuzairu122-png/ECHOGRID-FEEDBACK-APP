@@ -23,21 +23,21 @@ const poppins = Poppins({
 });
 
 const TAGLINE = 'One account. All your loyalties.';
-const DESCRIPTION = `Echo Grid — ${TAGLINE} The loyalty network: one customer account for the loyalty programs of participating businesses, with feedback, rewards and customer insights for businesses. An INFINICUS company.`;
+const DESCRIPTION = `Tentaship — ${TAGLINE} The loyalty network: one customer account for the loyalty programs of participating businesses, with feedback, rewards and customer insights for businesses. An INFINICUS company.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: { default: 'Echo Grid', template: '%s · Echo Grid' },
+  title: { default: 'Tentaship', template: '%s · Tentaship' },
   description: DESCRIPTION,
   openGraph: {
-    title: 'Echo Grid',
+    title: 'Tentaship',
     description: DESCRIPTION,
-    siteName: 'Echo Grid',
+    siteName: 'Tentaship',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Echo Grid',
+    title: 'Tentaship',
     description: DESCRIPTION,
   },
   // iOS ignores manifest.ts's display/theme_color for "Add to Home Screen";
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Echo Grid',
+    title: 'Tentaship',
   },
 };
 
