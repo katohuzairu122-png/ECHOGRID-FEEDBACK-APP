@@ -14,6 +14,10 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await page.goto('/');
   await page.getByRole('link', { name: /^sign in$/i }).click();
   await expect(page).toHaveURL(/\/login$/);
+  // LOGIN-CHOOSER-01: the sign-in entry asks first which kind of account; business continues to the existing form.
+  await expect(page.getByRole('heading', { name: 'Choose how to sign in' })).toBeVisible();
+  await page.getByRole('link', { name: 'Business sign in' }).click();
+  await expect(page).toHaveURL(/\/login\?role=business$/);
 
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByLabel('Email', { exact: true })).toBeFocused();
@@ -25,7 +29,7 @@ test('landing sign in, registration, failed login, session login, logout and pro
   ).toBe(true);
   await page.getByRole('link', { name: 'Forgot password?' }).click();
   await expect(page).toHaveURL(/\/forgot-password$/);
-  await page.goto('/login');
+  await page.goto('/login?role=business');
   await page.getByRole('link', { name: 'Sign up', exact: true }).click();
   // Registration now asks first which kind of account is wanted (a customer must not land on the owner form by accident).
   await expect(page.getByRole('heading', { name: 'Choose how to participate on Tentaship' })).toBeVisible();
@@ -46,6 +50,10 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await expect(page).toHaveURL(url => url.pathname === '/');
   await page.getByRole('link', { name: /^sign in$/i }).click();
   await expect(page).toHaveURL(/\/login$/);
+  // LOGIN-CHOOSER-01: the sign-in entry asks first which kind of account; business continues to the existing form.
+  await expect(page.getByRole('heading', { name: 'Choose how to sign in' })).toBeVisible();
+  await page.getByRole('link', { name: 'Business sign in' }).click();
+  await expect(page).toHaveURL(/\/login\?role=business$/);
 
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill('wrong-password');
@@ -98,6 +106,12 @@ test('login and landing sign-in navigation fit mobile, tablet and desktop', asyn
       await page.getByRole('link', { name: /^sign in$/i }).click();
     }
     await expect(page).toHaveURL(/\/login$/);
+    // LOGIN-CHOOSER-01: the chooser must also fit every width before the form.
+    await expect(page.getByRole('heading', { name: 'Choose how to sign in' })).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await page.getByRole('link', { name: 'Business sign in' }).click();
     await expect(page.getByRole('heading', { name: 'Sign in', exact: true })).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),

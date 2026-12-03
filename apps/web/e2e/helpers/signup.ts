@@ -55,7 +55,7 @@ export async function signUpBusinessOwner(page: Page, owner: OwnerSignUp) {
 /** Signs in through the real form. Like sign-up it is rate limited per source address, so a rejected attempt (the page stays on /login) is repeated after a pause. */
 export async function signInThroughForm(page: Page, email: string, password: string) {
   for (let attempt = 1; ; attempt += 1) {
-    await page.goto('/login');
+    await page.goto('/login?role=business');
     await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();

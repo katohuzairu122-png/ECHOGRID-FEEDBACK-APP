@@ -90,7 +90,7 @@ for (const locale of ['en', 'ar'] as const) {
       // verification outcome is recorded directly for this synthetic account, then the owner signs in normally.
       await expect.poll(() => sql(`SELECT status FROM users WHERE email = '${slug}@example.test'`)).toBe('invited');
       sql(`UPDATE users SET status = 'active', email_verified_at = now() WHERE email = '${slug}@example.test'`);
-      await page.goto('/login');
+      await page.goto('/login?role=business');
       await page.getByLabel(authLogin.emailLabel, { exact: true }).fill(`${slug}@example.test`);
       await page.getByLabel(authLogin.passwordLabel, { exact: true }).fill('a-strong-test-password');
       await page.getByRole('button', { name: authLogin.submit, exact: true }).click();

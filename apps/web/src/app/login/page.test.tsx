@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl } from '@/test-utils';
-import LoginPage from './page';
+import { LoginForm as LoginPage } from './login-form';
 import { unifiedSignInAction } from '@/lib/actions/unified-auth';
 
 // Only the error path is unit-tested here -- a successful login calls
