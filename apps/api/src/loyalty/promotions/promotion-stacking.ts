@@ -1,14 +1,14 @@
-import { checkCompatibility, type OverlayCandidate, type OverlayPolicy } from '../overlays/overlay-guard';
+import type { OverlayPolicy } from '../overlays/overlay-guard';
+import { selectPromotions } from './promotion-selection';
 import { simulatePromotion, type PromotionDefinition, type PromotionSample } from './promotion';
 
 /**
  * CONT-13: explicit promotion stacking and deterministic conflict detection (PURE: no clock, database, environment or randomness).
  *
- * The stacking configuration is EXPLICIT per pair of promotion ids: 'stack' (both may award) or 'exclusive' (never together). A pair with no
- * entry is UNDEFINED. There is no precedence, ranking, "best wins" or default: when promotions that are each eligible cannot all award together
- * (exclusive or undefined), NOTHING from the conflicting set is awarded and the conflict is reported, so no winner is ever chosen silently.
- * Benefits are non-negative whole points only (non-financial); anything else is refused. The overlay engine still owns every per-promotion
- * boundary (`checkOverlay` through `simulatePromotion`) and the pair compatibility check (`checkCompatibility`); nothing is duplicated here.
+ * CCP-OD-02: promotions do not stack by default. The configuration is EXPLICIT per pair: 'stack' (both may award) or 'exclusive'. Any eligible pair that is not
+ * explicitly 'stack' (exclusive or undefined) is resolved by `selectPromotions`: the highest comparable benefit wins, ties break on the lowest id, and the
+ * suppressed lower benefit is reported in `conflicts`/`refused`, never silently dropped. Benefits are non-negative whole points only (non-financial).
+ * The overlay engine still owns every per-promotion boundary (`checkOverlay` through `simulatePromotion`); nothing is duplicated here.
  */
 export type StackRelation = 'stack' | 'exclusive';
 export interface StackRule { a: string; b: string; relation: StackRelation }
@@ -74,11 +74,11 @@ export interface StackSample extends Omit<PromotionSample, 'customerAwardsInPeri
 }
 
 export interface StackEvaluation {
-  /** Promotions that may award together, each with its bonus. Empty whenever a conflict exists among the eligible set. */
+  /** Promotions that award together, each with its bonus: the highest comparable benefit among non-stackable ones, plus any explicitly configured stacks. */
   awards: { id: string; points: number }[];
   /** Individually ineligible promotions and why (the overlay engine's reason, or a calculation note). */
   refused: { id: string; reason: string }[];
-  /** Eligible promotions that cannot all award together; when non-empty, `awards` is empty and no winner is chosen. */
+  /** Pairs that could not both award; the lower benefit was suppressed (reported, not silent). */
   conflicts: PromotionConflict[];
   totalPoints: number;
   policyVersion: number;
@@ -95,7 +95,7 @@ export function evaluateStack(promotions: readonly PromotionEntry[], config: Sta
   if (validateStackingConfig(config).length > 0) return { ...base, refused: promotions.map((p) => ({ id: p.id, reason: 'INVALID_STACKING_CONFIG' })) };
 
   const sorted = [...promotions].sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));
-  const eligible: { entry: PromotionEntry; points: number; candidate: OverlayCandidate }[] = [];
+  const eligible: { entry: PromotionEntry; points: number }[] = [];
   const refused = base.refused;
   for (const entry of sorted) {
     const per = sample.perPromotion[entry.id];
@@ -103,23 +103,17 @@ export function evaluateStack(promotions: readonly PromotionEntry[], config: Sta
     const sim = simulatePromotion(entry.definition, { ...sample, customerAwardsInPeriod: per.customerAwardsInPeriod, spentPoints: per.spentPoints, awardKey: per.awardKey }, policy);
     if (!sim.live.ok) { refused.push({ id: entry.id, reason: sim.live.reason }); continue; }
     if (sim.wouldAward <= 0) { refused.push({ id: entry.id, reason: sim.notes[0] ?? 'NO_BONUS' }); continue; }
-    const startsAt = new Date(entry.definition.startsAt);
-    // The compatibility check matches on `kind`, so the promotion id is used as the kind: the pair rules are per promotion, not per type.
-    const candidate: OverlayCandidate = { id: entry.id, kind: entry.id, businessId: sample.businessId, startsAt, endsAt: entry.definition.endsAt === null ? null : new Date(entry.definition.endsAt), customerCap: null, budget: null, spent: '0', awardValue: String(sim.wouldAward), awardKey: per.awardKey };
-    eligible.push({ entry, points: sim.wouldAward, candidate });
+    eligible.push({ entry, points: sim.wouldAward });
   }
 
-  const compat: OverlayPolicy = { ...policy, compatibility: config.rules.filter((r) => r.relation === 'stack').map((r) => [r.a, r.b] as const) };
-  const conflicts: PromotionConflict[] = [];
-  for (let i = 0; i < eligible.length; i += 1) {
-    for (let j = i + 1; j < eligible.length; j += 1) {
-      const p = eligible[i]!; const q = eligible[j]!;
-      if (checkCompatibility(compat, p.candidate, q.candidate).ok) continue;
-      conflicts.push({ a: p.entry.id, b: q.entry.id, reason: relationOf(config, p.entry.id, q.entry.id) === 'exclusive' ? 'EXCLUSIVE' : 'STACKING_UNDEFINED' });
-    }
-  }
-  if (conflicts.length > 0) return { ...base, refused, conflicts };
-  const awards = eligible.map((e) => ({ id: e.entry.id, points: e.points }));
-  return { ...base, refused, awards, totalPoints: awards.reduce((s, a) => s + a.points, 0) };
+  // CCP-OD-02: non-stacking by default; an explicit 'stack' rule is the only way two promotions award together. Otherwise the highest benefit wins.
+  const stackable = new Set(config.rules.filter((r) => r.relation === 'stack').map((r) => pairKey(r.a, r.b)));
+  const sel = selectPromotions(eligible.map((e) => ({ id: e.entry.id, points: e.points })), (x, y) => stackable.has(pairKey(x, y)));
+  const conflicts: PromotionConflict[] = sel.suppressed.map((s) => {
+    const [a, b] = s.id < s.beatenBy ? [s.id, s.beatenBy] : [s.beatenBy, s.id];
+    return { a, b, reason: relationOf(config, a, b) === 'exclusive' ? 'EXCLUSIVE' as const : 'STACKING_UNDEFINED' as const };
+  });
+  for (const s of sel.suppressed) refused.push({ id: s.id, reason: s.reason });
+  const awards = sel.selected.map((e) => ({ id: e.id, points: e.points }));
+  return { ...base, refused, conflicts, awards, totalPoints: awards.reduce((t, a) => t + a.points, 0) };
 }
-
