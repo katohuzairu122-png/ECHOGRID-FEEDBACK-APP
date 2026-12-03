@@ -1,0 +1,20 @@
+{
+  "staff": {
+    "title": "Messages",
+    "emptyTitle": "No conversations yet",
+    "emptyDescription": "Start a conversation with a loyalty member from the Loyalty accounts list.",
+    "unreadCount": "{count} unread",
+    "thread": {
+      "backToList": "← Back to Messages",
+      "emptyThread": "No messages yet -- say hello.",
+      "replyPlaceholder": "Type a message…",
+      "sending": "Sending…",
+      "send": "Send"
+    },
+    "unavailableTitle": "Messages could not be loaded",
+    "unavailableDescription": "Something went wrong while loading your conversations. Nothing was changed. Try again.",
+    "forbiddenTitle": "Messages are not available with your current access",
+    "forbiddenDescription": "Ask a business owner to review your role or branch access.",
+    "retry": "Try again"
+  }
+}

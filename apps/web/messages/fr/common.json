@@ -1,0 +1,232 @@
+{
+  "appName": "Echo Grid",
+  "tagline": "Un seul compte. Tous vos programmes de fidélité.",
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "close": "Fermer",
+    "loading": "Chargement...",
+    "retry": "Réessayer"
+  },
+  "error": {
+    "title": "Une erreur est survenue",
+    "description": "Cette page n'a pas pu se charger. Le problème est peut-être temporaire : réessayez, ou revenez dans un moment.",
+    "reference": "Référence {digest} — mentionnez-la si vous contactez le support."
+  },
+  "status": {
+    "error": "Une erreur s'est produite.",
+    "success": "Enregistré avec succès."
+  },
+  "workspace": {
+    "skip": "Aller au contenu",
+    "business": "Espace entreprise",
+    "customer": "Compte client",
+    "settings": "Paramètres",
+    "platform": "Administration",
+    "menu": "Toute la navigation",
+    "more": "Plus",
+    "close": "Fermer",
+    "qr": "Mon QR client",
+    "settlements": "Récompenses orphelines",
+    "support": "Assistance",
+    "loading": "Chargement de votre espace…",
+    "community": "Communauté",
+    "surveys": "Enquêtes",
+    "unreadMessages": "{count, plural, one {# message non lu} other {# messages non lus}}"
+  },
+  "theme": {
+    "switchToDay": "Passer au mode jour",
+    "switchToNight": "Passer au mode nuit"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "linkedAccounts": {
+    "title": "Comptes liés",
+    "customerDescription": "Liez votre compte commerce pour passer de votre compte client à votre compte commerce sans vous déconnecter.",
+    "businessDescription": "Liez votre compte client pour passer de votre compte commerce à votre compte client sans vous déconnecter.",
+    "privacy": "Lier ne fusionne jamais vos comptes et ne partage pas vos données. Vous saisirez toujours le mot de passe de chaque compte pour basculer.",
+    "businessEmailLabel": "E-mail du compte commerce",
+    "businessPasswordLabel": "Mot de passe du compte commerce",
+    "customerEmailLabel": "E-mail du compte client",
+    "customerPasswordLabel": "Mot de passe du compte client",
+    "linkButton": "Lier les comptes",
+    "linking": "Liaison…",
+    "linked": "Comptes liés.",
+    "linkedTo": "Lié à {email}",
+    "switchTo": {
+      "business": "Passer à mon compte commerce",
+      "customer": "Passer à mon compte client"
+    },
+    "switching": "Changement…",
+    "unlinkHint": "Pour délier, saisissez votre mot de passe actuel. Vos comptes et votre historique ne sont pas supprimés.",
+    "currentPasswordLabel": "Votre mot de passe actuel",
+    "unlinkButton": "Délier les comptes",
+    "errors": {
+      "invalid": "Les informations n’ont pas pu être vérifiées. Vérifiez l’e-mail et le mot de passe puis réessayez.",
+      "conflict": "L’un de ces comptes est déjà lié.",
+      "rate_limited": "Trop de tentatives. Patientez un instant puis réessayez.",
+      "unavailable": "Indisponible pour le moment. Réessayez plus tard.",
+      "not_linked": "Ces comptes ne sont pas liés."
+    }
+  },
+  "tentashipBadges": {
+    "title": "Badges Tentaship",
+    "notCurrency": "Les badges sont des réussites. Ce ne sont pas des points, ils n'ont aucune valeur en argent ou autre, et ne peuvent être ni transférés, ni échangés, ni utilisés pour participer à quoi que ce soit.",
+    "empty": "Aucun badge pour le moment.",
+    "earnedOn": "Obtenu le {date}",
+    "check": "Rechercher de nouveaux badges",
+    "newBadges": "{count, plural, one {Vous avez obtenu un nouveau badge.} other {Vous avez obtenu # nouveaux badges.}}",
+    "noneNew": "Aucun nouveau badge pour le moment.",
+    "failed": "Vérification impossible pour le moment. Rien n'a été modifié. Veuillez réessayer."
+  },
+  "tentashipCampaign": {
+    "title": "Tentaship Shuffle",
+    "unavailable": "Cette fonctionnalité n'est pas disponible pour le moment.",
+    "statusLabel": "Statut de la campagne",
+    "status": {
+      "draft": "Active",
+      "suspended": "En pause",
+      "cancelled": "Annulée"
+    },
+    "eligibility": {
+      "title": "Votre éligibilité",
+      "met": "Les preuves enregistrées répondent aux exigences de cette campagne.",
+      "notMet": "Les preuves enregistrées ne répondent pas encore aux exigences de cette campagne.",
+      "notEvaluated": "Votre éligibilité n'a pas été vérifiée pour cette campagne.",
+      "note": "Le serveur vérifie l'éligibilité à partir des preuves enregistrées. Ce n'est ni une invitation ni une participation."
+    },
+    "termsVersion": "Version des conditions {version}",
+    "disclosureTitle": "Comment le résultat est déterminé",
+    "disclosureRef": "Référence de la divulgation {hash}",
+    "participation": {
+      "title": "Votre participation",
+      "none": "Aucune participation enregistrée.",
+      "invited": "Invité",
+      "accepted": "Acceptée",
+      "admitted": "Participation enregistrée",
+      "declined": "Refusée",
+      "expired": "Expirée",
+      "withdrawn": "Retirée",
+      "cancelled": "Annulée"
+    },
+    "outcomeNotice": "Les résultats sont enregistrés par le serveur. Rien sur cet écran ne décide ni ne modifie un résultat.",
+    "allocation": {
+      "title": "Résultat et retrait",
+      "notRecorded": "Aucun résultat n'a été enregistré."
+    },
+    "history": {
+      "title": "Historique",
+      "empty": "Aucun historique pour le moment."
+    }
+  },
+  "tentashipDropsReport": {
+    "title": "Rapport de parrainage Tentaship Drops",
+    "unavailable": "Ce rapport n'est pas disponible pour le moment.",
+    "noInventory": "L'inventaire n'existe qu'une fois le parrainage approuvé.",
+    "notice": "Chiffres agrégés uniquement. Aucun client n'est identifié et rien ici n'est une mesure de revenu, de retour ou d'acquisition.",
+    "overview": {
+      "title": "Aperçu du parrainage",
+      "statusLabel": "Statut",
+      "status": {
+        "draft": "Brouillon",
+        "submitted": "Soumis",
+        "under_review": "En cours d'examen",
+        "approved": "Approuvé",
+        "scheduled": "Planifié",
+        "available": "Disponible",
+        "suspended": "En pause",
+        "cancelled": "Annulé",
+        "expired": "Expiré"
+      }
+    },
+    "inventory": {
+      "title": "Inventaire actuel",
+      "total": "Unités parrainées",
+      "available": "Disponibles",
+      "reserved": "Retenues (réservées)",
+      "allocated": "Attribuées",
+      "collected": "Retirées",
+      "expiredUnreturned": "Expirées non retirées",
+      "note": "Les unités dont le délai de retrait est passé sans retrait ne retournent pas dans l'inventaire disponible."
+    },
+    "activity": {
+      "title": "Activité des réservations (historique)",
+      "created": "Réservations créées",
+      "released": "Retenues libérées",
+      "expired": "Retenues expirées",
+      "note": "L'historique est une activité dans le temps. Ce n'est pas un solde d'inventaire supplémentaire."
+    },
+    "collection": {
+      "title": "Attribution et retrait",
+      "outstanding": "En attente de retrait",
+      "completionRate": "Retraits effectués"
+    },
+    "reconciliation": {
+      "title": "Rapprochement de l'inventaire",
+      "ok": "L'inventaire concorde avec les réservations et les preuves enregistrées.",
+      "review": "L'inventaire ne concorde pas. Aucune correction automatique n'est faite ; un examen est requis."
+    },
+    "unavailableMetric": "Non disponible",
+    "reason": {
+      "NO_ALLOCATION_YET": "Aucune unité n'a encore été attribuée.",
+      "SUPPRESSED_SMALL_GROUP": "Masqué pour protéger la vie privée : le groupe est trop petit pour être affiché.",
+      "NOT_SUPPORTED_BY_EVIDENCE": "Les preuves enregistrées ne permettent pas ce chiffre.",
+      "other": "Ce chiffre n'est pas disponible."
+    }
+  },
+  "tentashipSponsorApplication": {
+    "title": "Demande de sponsor",
+    "unavailable": "Cette information n'est pas disponible pour le moment.",
+    "statusLabel": "Statut de la demande",
+    "status": {
+      "submitted": "Soumise",
+      "under_review": "En cours d'examen",
+      "approved": "Approuvée",
+      "rejected": "Non approuvée",
+      "withdrawn": "Retirée",
+      "suspended": "Suspendue",
+      "revoked": "Révoquée"
+    },
+    "reasonLabel": "Motif enregistré",
+    "changedLabel": "Dernier changement de statut",
+    "note": "Un sponsor doit être approuvé avant qu'un parrainage puisse être proposé. Cette page ne crée aucun parrainage et n'accorde aucun accès."
+  },
+  "tentashipGovernance": {
+    "title": "Résumé du dossier",
+    "unavailable": "Cette information n'est pas disponible pour le moment.",
+    "kindLabel": "Type de dossier",
+    "kind": {
+      "fraud": "Examen de fraude",
+      "dispute": "Litige"
+    },
+    "statusLabel": "Statut du dossier",
+    "status": {
+      "open": "Ouvert",
+      "escalated": "Escaladé",
+      "under_review": "En cours d'examen",
+      "decided": "Tranché",
+      "closed": "Clos"
+    },
+    "decisionLabel": "Décision",
+    "decision": {
+      "upheld": "Confirmée",
+      "overturned": "Annulée",
+      "no_action": "Aucune action"
+    },
+    "decisionNone": "Aucune décision enregistrée.",
+    "evidenceLabel": "Éléments de preuve",
+    "policyLabel": "Politique de décision",
+    "policyNone": "Aucune politique enregistrée.",
+    "policyVersion": "Version {version}",
+    "chainLabel": "Journal des preuves",
+    "chain": {
+      "ok": "Vérifié",
+      "broken": "Échec de la vérification",
+      "unknown": "Non vérifié"
+    },
+    "note": "Les décisions sont prises par des examinateurs désignés selon une politique approuvée. Cette page ne peut ni décider, ni passer outre, ni modifier un dossier."
+  }
+}

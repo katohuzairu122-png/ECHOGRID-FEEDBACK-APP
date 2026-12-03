@@ -1,0 +1,144 @@
+name = "echo-grid-feedback-web"
+main = ".open-next/worker.js"
+compatibility_date = "2026-07-08"
+# global_fetch_strictly_public: without it, Server Actions here calling
+# apps/api (a separate *.workers.dev subdomain) throw Cloudflare error 1042
+# -- workers.dev subdomains are treated as "private" for Worker-to-Worker
+# fetches by default. Needed on both this Worker and apps/api's until a
+# custom domain replaces workers.dev for both.
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+# OpenNext's Cloudflare adapter maps [vars] into process.env at runtime, same
+# as apps/api's own [vars] block -- api-client.ts reads this via
+# `process.env.API_BASE_URL`. Without it the deployed Worker silently falls
+# back to api-client.ts's `http://localhost:8787` default, which is
+# unreachable from Cloudflare's edge and breaks every Server Action. Point
+# this at the deployed apps/api Worker's URL (or custom domain) before
+# deploying -- there is no working default for a real environment.
+[vars]
+# Still pointed at the workers.dev URL, not the new api.echo-grid.uk custom
+# domain, on purpose -- this is the live inter-service call every Server
+# Action depends on, and workers.dev is the already-confirmed-working path.
+# Switch to https://api.echo-grid.uk once that custom domain is verified
+# reachable end-to-end (DNS propagation, cert issuance).
+API_BASE_URL = "https://echo-grid-feedback-api.katohuzairu122.workers.dev"
+# This Worker's own public URL -- used by metadataBase/robots.ts/sitemap.ts
+# for absolute URLs (lib/app-url.ts). The real domain turned out to be
+# echo-grid.uk (WITH a hyphen) -- the account's actual registered domain,
+# confirmed against the Cloudflare dashboard, overriding an earlier
+# "echogrid.uk, no hyphen" assumption made before the domain was purchased.
+# Bound as a Workers Custom Domain (root -> this Worker) on 2026-07-29.
+APP_URL = "https://echo-grid.uk"
+# Defensive, not a confirmed fix for anything: lib/session.ts and
+# lib/customer-session.ts set the `Secure` cookie flag based on
+# `process.env.NODE_ENV === 'production'`. Next.js's own build almost
+# certainly inlines NODE_ENV at build time regardless of this, but Workers
+# doesn't populate it automatically the way a traditional Node host does --
+# making it explicit here removes that as a variable entirely rather than
+# relying on inlining behavior nobody's verified against this exact
+# OpenNext-Cloudflare build pipeline.
+NODE_ENV = "production"
+# PROD-AUTH-04: enable customer email registration alongside the production API.
+CUSTOMER_EMAIL_AUTH_ENABLED = "true"
+CUSTOMER_PASSWORD_MIN_LENGTH = "8"
+# TEMPORARY WORKAROUND for a confirmed open upstream bug: Next.js's
+# getMiddlewareManifest() dynamic-requires middleware-manifest.json, which
+# Workers' runtime doesn't support -- every route 500'd until this was set.
+# https://github.com/opennextjs/opennextjs-cloudflare/issues/1232 (open as of
+# 2026-07-23). This forces Next.js into minimal mode, which skips src/
+# middleware.ts entirely. Verified safe: every protected layout
+# (dashboard/platform/loyalty) already does its own independent
+# hasSession()/redirect() check server-side, and the API's own auth/RBAC is
+# unaffected -- the only loss is middleware's instant edge-redirect (a UX
+# nicety that avoided one render before redirecting), not a security
+# boundary. Remove this once the upstream issue is fixed and middleware.ts's
+# behavior (esp. the /login-when-already-authenticated redirect) is
+# confirmed still working without it.
+NEXT_PRIVATE_MINIMAL_MODE = "1"
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+# =============================================================================
+# STAGING (finish roadmap F1). Deploy with `pnpm run deploy:staging`.
+#
+# Everything above this line is production and is unchanged by adding
+# staging. [vars] are not inherited into an environment, so all four are
+# redeclared below with the same meaning as production's.
+# =============================================================================
+[env.staging]
+name = "echo-grid-feedback-web-staging"
+workers_dev = true
+routes = []
+
+[env.staging.vars]
+API_BASE_URL = "https://echo-grid-feedback-api-staging.katohuzairu122.workers.dev"
+APP_URL = "https://echo-grid-feedback-web-staging.katohuzairu122.workers.dev"
+NODE_ENV = "production"
+NEXT_PRIVATE_MINIMAL_MODE = "1"
+# CASHIER-PWA-01: where the dashboard's "Open Cashier App" points (the staging cashier Worker below).
+CASHIER_APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
+# CUSTOMER EMAIL SIGN-UP (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01): ACTIVATED in STAGING only (owner-authorized 2026-11-16). The
+# screens are a 404 unless this is exactly "true" here AND on the API Worker; production stays off. The minimum only drives the sign-up hint and an early check; the API enforces it.
+CUSTOMER_EMAIL_AUTH_ENABLED = "true"
+CUSTOMER_PASSWORD_MIN_LENGTH = "8"
+
+[env.staging.assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# =============================================================================
+# CASHIER PWA, STAGING (CASHIER-PWA-DEPLOY-01). A dedicated Worker deployed from the SAME OpenNext build as the staging
+# web Worker; only its runtime configuration differs. CASHIER_HOST makes /cashier/* available on this host (everywhere
+# else it is a 404) and redirects staff surfaces on this host into the cashier app. It reuses the staging API. Staging
+# only, on a temporary workers.dev hostname: the production hostname cashier.echo-grid.uk is NOT bound here, and no
+# production Worker, domain or database is touched.
+# =============================================================================
+[env.cashier-staging]
+name = "echo-grid-feedback-cashier-staging"
+workers_dev = true
+routes = []
+
+[env.cashier-staging.vars]
+API_BASE_URL = "https://echo-grid-feedback-api-staging.katohuzairu122.workers.dev"
+APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
+NODE_ENV = "production"
+NEXT_PRIVATE_MINIMAL_MODE = "1"
+CASHIER_HOST = "echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
+CASHIER_APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
+
+[env.cashier-staging.assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# =============================================================================
+# CASHIER PWA, PRODUCTION (CASHIER-PWA-DEPLOY-01, release PR). A dedicated Worker built from the SAME OpenNext build as
+# the production web Worker; only runtime configuration differs. Deployed ONLY by .github/workflows/
+# deploy-cashier-production.yml (protected `production` environment).
+#
+# DOMAIN BINDING IS DELIBERATELY NOT HERE. `routes` stays empty and `workers_dev` is false, so this Worker is not
+# reachable anywhere until the OWNER attaches cashier.echo-grid.uk (Cloudflare dashboard -> Worker -> Settings ->
+# Domains & Routes -> Add -> Custom domain). Until then CASHIER_HOST would not match any request host, so /cashier is a
+# 404 even if the Worker were reached. Attaching the domain is the owner's explicit DNS action, never a deploy side
+# effect. The production WEB Worker above has no CASHIER_HOST and no CASHIER_APP_URL: the dashboard's "Open Cashier App"
+# link is switched on afterwards by a separate one-line change, once the cashier Worker has been verified.
+# =============================================================================
+[env.cashier]
+name = "echo-grid-feedback-cashier"
+workers_dev = false
+routes = []
+
+[env.cashier.vars]
+API_BASE_URL = "https://echo-grid-feedback-api.katohuzairu122.workers.dev"
+APP_URL = "https://cashier.echo-grid.uk"
+NODE_ENV = "production"
+NEXT_PRIVATE_MINIMAL_MODE = "1"
+CASHIER_HOST = "cashier.echo-grid.uk"
+CASHIER_APP_URL = "https://cashier.echo-grid.uk"
+
+[env.cashier.assets]
+directory = ".open-next/assets"
+binding = "ASSETS"

@@ -1,0 +1,217 @@
+{
+  "title": "Communauté",
+  "hubLabel": "Espace Communauté",
+  "tagline": "Un seul compte. Toutes vos fidélités.",
+  "intro": "Entrez en contact avec vos clients, développez votre audience et bâtissez des relations durables grâce à la Communauté Echo Grid.",
+  "workspace": "Espace de travail",
+  "tabs": {
+    "label": "Sections de la Communauté",
+    "home": "Accueil",
+    "participation": "Participation",
+    "posts": "Mes publications",
+    "insights": "Statistiques"
+  },
+  "status": {
+    "title": "État du déploiement",
+    "description": "Ce qui est ouvert en ce moment. Cela reflète les réglages réels de la plateforme et ne change que lorsqu'Echo Grid ouvre une fonctionnalité.",
+    "capabilities": {
+      "enrollment": "Adhésion des clients",
+      "feed": "Activité de la Communauté",
+      "publishing": "Publication par les commerces"
+    },
+    "state": {
+      "open": "Ouvert",
+      "closed": "Pas encore disponible",
+      "unknown": "État indisponible"
+    },
+    "closedNote": "La Communauté n'est pas encore disponible. Consulter cette page n'inscrit ni vous ni aucun client, et rien n'est publié.",
+    "openNote": "Les clients peuvent désormais choisir de rejoindre la Communauté. La participation est toujours volontaire et chaque client décide pour lui-même.",
+    "unknownNote": "Nous n'avons pas pu lire l'état du déploiement ; rien n'est donc supposé disponible. Réessayez plus tard."
+  },
+  "summary": {
+    "title": "Résumé de la participation",
+    "eligible": "Clients fidélité",
+    "participants": "Participants à la Communauté",
+    "rate": "Taux de participation",
+    "unavailable": "Pas encore disponible",
+    "hint": "Affiché ici seulement lorsqu'un total approuvé et protégeant la vie privée existera.",
+    "link": "Ouvrir Participation"
+  },
+  "feed": {
+    "title": "Activité de la Communauté",
+    "empty": "L'activité de la Communauté apparaîtra ici lorsque la Communauté sera disponible.",
+    "openNotice": "Le fil de la Communauté pour les clients est ouvert, mais l'activité destinée aux commerces n'est pas encore disponible."
+  },
+  "about": {
+    "title": "À propos de la Communauté Echo Grid",
+    "what": {
+      "title": "De quoi s'agit-il",
+      "body": "La Communauté Echo Grid est un espace partagé qui relie les clients et les commerces du réseau Echo Grid."
+    },
+    "differs": {
+      "title": "En quoi elle diffère de votre programme de fidélité",
+      "body": "Votre programme de fidélité appartient à votre commerce. La Communauté est distincte : rejoindre votre programme de fidélité ne fait jamais d'un client un membre de la Communauté."
+    },
+    "benefit": {
+      "title": "Comment votre commerce peut en profiter",
+      "body": "À terme, la Communauté vise à aider les clients à découvrir des commerces et les commerces à toucher des personnes qui ont choisi de participer. Ce n'est pas encore disponible."
+    },
+    "voluntary": {
+      "title": "La participation est volontaire",
+      "body": "Un client ne rejoint la Communauté que s'il le choisit, avec son propre accord explicite. Lire cette page n'inscrit jamais personne."
+    },
+    "publishing": {
+      "title": "La publication, plus tard",
+      "body": "À l'avenir, des commerces approuvés pourraient partager des actualités. La publication n'est pas encore disponible et chaque publication serait modérée."
+    },
+    "privacy": {
+      "title": "Vie privée des clients",
+      "body": "Vous ne verrez jamais que des totaux concernant vos propres clients, jamais qui a adhéré ni ce qu'un client fait ailleurs."
+    },
+    "rollout": {
+      "title": "Disponibilité actuelle",
+      "body": "Consultez l'état du déploiement ci-dessus pour savoir ce qui est ouvert aujourd'hui."
+    }
+  },
+  "participation": {
+    "title": "Participation",
+    "description": "Combien de vos clients fidélité participent à la Communauté.",
+    "unavailableTitle": "Les totaux de participation n'ont pas pu être chargés",
+    "unavailable": "Les totaux de participation n'ont pas pu être chargés pour le moment. Rien n'est affiché plutôt qu'une estimation ; réessayez dans un instant.",
+    "privacy": "Vous ne verrez jamais quels clients ont adhéré, leurs points, ni rien sur les clients d'autres commerces. Les petits groupes sont masqués afin que personne ne puisse être identifié.",
+    "metrics": {
+      "eligible": "Clients fidélité",
+      "participants": "Participants à la Communauté",
+      "rate": "Taux de participation"
+    },
+    "unavailableShort": "Pas encore disponible",
+    "suppressedShort": "Masqué : petit groupe",
+    "suppressed": "Masqué pour protéger la vie privée : les groupes de moins de {min} ne sont jamais affichés.",
+    "about": "Il s'agit uniquement de totaux. Les petits groupes sont masqués, et un chiffre l'est aussi lorsque le groupe restant serait petit.",
+    "hints": {
+      "eligible": "Vos clients fidélité actifs.",
+      "participants": "Parmi eux, les clients qui participent actuellement à la Communauté.",
+      "rate": "Les participants en proportion de vos clients fidélité."
+    }
+  },
+  "posts": {
+    "title": "Mes publications",
+    "description": "Rédigez des actualités pour vos clients. Chaque publication est examinée par Tentaship avant de pouvoir apparaître dans la Communauté.",
+    "unavailableTitle": "Vos publications n'ont pas pu être chargées pour le moment. Réessayez dans un instant.",
+    "closed": "La publication n'est pas encore ouverte. Vous pouvez relire vos publications précédentes, mais rien ne peut être créé ni modifié tant qu'elle n'est pas ouverte.",
+    "statusUnknown": "Nous n'avons pas pu savoir si la publication est ouverte ; rien ne peut être modifié pour le moment.",
+    "forbidden": "Vous voyez la Communauté, mais votre rôle ne permet pas de gérer les publications. Demandez au propriétaire ou à un administrateur de publier pour vous.",
+    "moderationNote": "Une publication n'est visible des clients qu'après approbation par la plateforme, tant que votre profil public est publié et que votre commerce est actif.",
+    "empty": "Vous n'avez pas encore de publication.",
+    "awaitingNote": "En attente de l'examen de la plateforme. Vous pourrez la modifier de nouveau une fois la décision rendue.",
+    "rejectedBecause": "Non approuvée : {reason}. Modifiez la publication puis soumettez-la de nouveau.",
+    "composer": {
+      "new": "Nouvelle publication",
+      "newTitle": "Nouvelle publication",
+      "editTitle": "Modifier la publication",
+      "body": "Texte de la publication",
+      "bodyHelp": "Texte brut, jusqu'à {max} caractères.",
+      "link": "Lien (facultatif, https uniquement)",
+      "language": "Langue de la publication",
+      "rules": "Pas de mise en forme, de mentions, de hashtags, d'adresses e-mail ni de numéros de téléphone. Les offres et promotions suivent le même examen que toute autre publication.",
+      "save": "Enregistrer le brouillon",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler"
+    },
+    "languages": {
+      "en": "Anglais",
+      "fr": "Français",
+      "es": "Espagnol",
+      "ar": "Arabe"
+    },
+    "groups": {
+      "drafts": "Brouillons",
+      "review": "En attente d'examen",
+      "live": "En ligne",
+      "rejected": "À modifier",
+      "suspended": "Suspendues par la plateforme",
+      "archived": "Archivées"
+    },
+    "stages": {
+      "draft": "Brouillon",
+      "awaiting_review": "En attente d'examen",
+      "rejected": "À modifier",
+      "live": "En ligne",
+      "suspended": "Suspendue",
+      "archived": "Archivée"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "submit": "Soumettre pour examen",
+      "archive": "Archiver"
+    },
+    "errors": {
+      "closed": "La publication n'est pas ouverte.",
+      "forbidden": "Votre rôle ne permet pas de gérer les publications.",
+      "invalid": "La publication n'a pas pu être enregistrée. Vérifiez le texte et le lien au regard des règles ci-dessus.",
+      "conflict": "Cette publication ne peut pas être modifiée dans son état actuel.",
+      "cap": "La limite quotidienne de publications de votre commerce est atteinte. Réessayez demain.",
+      "profile": "Publiez d'abord votre profil public ; les publications exigent un profil publié et un commerce actif.",
+      "failed": "Une erreur s'est produite. Réessayez.",
+      "link": "Un lien doit pointer vers le site web de votre commerce (celui de votre profil publié)."
+    },
+    "reasons": {
+      "hate_or_harassment": "contenu haineux ou harcelant",
+      "threats": "menaces",
+      "sexual_content": "contenu sexuel",
+      "illegal_goods_services": "biens ou services illégaux",
+      "fraud_or_scam": "fraude ou escroquerie",
+      "impersonation": "usurpation d'identité",
+      "personal_data": "données personnelles",
+      "misleading_claim": "allégation trompeuse",
+      "competitor_disparagement": "dénigrement d'un concurrent",
+      "unsafe_link": "lien dangereux",
+      "spam_or_duplicate": "spam ou doublon"
+    }
+  },
+  "insights": {
+    "title": "Statistiques",
+    "description": "Les résultats de vos publications dans la Communauté, à partir d'événements enregistrés par la plateforme elle-même.",
+    "unavailableTitle": "Les statistiques n'ont pas pu être chargées pour le moment. Réessayez dans un instant.",
+    "forbidden": "Vous voyez la Communauté, mais votre rôle ne permet pas de consulter les statistiques.",
+    "rangeLabel": "Période",
+    "range": "{days} derniers jours",
+    "period": "Du {from} au {to} (jours UTC)",
+    "suppressedShort": "Masqué : petit groupe",
+    "suppressed": "Masqué pour protéger la vie privée : les chiffres issus de moins de {min} clients ne sont jamais affichés.",
+    "metrics": {
+      "impressions": {
+        "label": "Affichages des publications",
+        "hint": "Nombre de fois où vos publications ont été montrées à des clients connectés (une fois par client, publication et jour)."
+      },
+      "reach": {
+        "label": "Portée unique",
+        "hint": "Nombre de clients différents à qui vos publications ont été montrées."
+      },
+      "engagements": {
+        "label": "Ouvertures de lien",
+        "hint": "Nombre de fois où des clients ont ouvert un lien de vos publications (une fois par client, publication et jour)."
+      },
+      "newFollowers": {
+        "label": "Nouveaux abonnés",
+        "hint": "Clients ayant choisi de suivre votre commerce sur cette période."
+      },
+      "followers": {
+        "label": "Abonnés actuels",
+        "hint": "Clients qui suivent actuellement votre commerce."
+      }
+    },
+    "postsTitle": "Vos publications récentes",
+    "postsEmpty": "Aucune publication publiée pour l'instant.",
+    "notMeasuredTitle": "Pas encore mesuré",
+    "notMeasured": {
+      "visits": "Visites du profil : les clients n'ont pas encore de page de profil à visiter, aucune n'est donc comptée.",
+      "attribution": "Attribution des inscriptions fidélité et de l'acquisition : aucun modèle d'attribution n'est approuvé, aucun chiffre de conversion n'est donc affiché."
+    },
+    "privacy": "Vous ne voyez jamais quels clients ont été touchés, ont suivi ou ont ouvert un lien. Les chiffres ne couvrent que les publications affichées dans le fil de la Communauté."
+  },
+  "states": {
+    "loading": "Chargement de la Communauté…",
+    "error": "Cette section n'a pas pu être chargée. Réessayez plus tard."
+  }
+}
