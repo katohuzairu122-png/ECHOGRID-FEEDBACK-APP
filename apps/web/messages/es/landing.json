@@ -37,7 +37,7 @@
     },
     "hero": {
       "title": "Una cuenta.",
-      "accent": "Todos tus programas de fidelidad.",
+      "accent": "Cada programa de fidelidad.",
       "description": "Tentaship reúne tu fidelidad con los negocios participantes en una sola experiencia: accede a tus membresías, sigue tus recompensas disponibles y opina con una sola cuenta de cliente.",
       "watch": "Descubre cómo funciona",
       "proof0": "Una sola cuenta de cliente",
@@ -203,7 +203,8 @@
       "terms": "Condiciones",
       "refunds": "Reembolsos",
       "cookies": "Cookies",
-      "copyright": "© Tentaship · INFINICUS LLC. Todos los derechos reservados."
+      "copyright": "© Tentaship · INFINICUS LLC. Todos los derechos reservados.",
+      "channels": "Chatea y síguenos"
     },
     "preview": {
       "example": "Vista ilustrativa · datos de ejemplo",
@@ -231,6 +232,107 @@
       "qr": "Código QR por sucursal",
       "plans": "Planes, desde gratis",
       "industries": "Tipos de negocio atendidos"
+    }
+  },
+  "lp": {
+    "entry": {
+      "customers": "Para clientes",
+      "businesses": "Para negocios",
+      "customerSignup": "Crear cuenta de cliente",
+      "customerLogin": "Acceso de clientes",
+      "businessSignup": "Registra tu negocio",
+      "businessLogin": "Acceso de negocios"
+    },
+    "showcase": {
+      "title": "Negocios en Tentaship",
+      "subtitle": "Negocios participantes que ofrecen actualmente un código QR de fidelidad. Elige uno para saber cómo unirte.",
+      "categories": "Categorías de negocios",
+      "region": "Negocios participantes",
+      "previous": "Negocios anteriores",
+      "next": "Negocios siguientes",
+      "view": "Cómo unirse",
+      "empty": "Aún no hay negocios participantes publicados. Vuelve pronto.",
+      "error": "La lista de negocios no está disponible ahora. Inténtalo más tarde.",
+      "note": "Unirte siempre empieza con el código QR del propio negocio y tu consentimiento. Solo se muestran nombres y categorías públicos."
+    },
+    "journey": {
+      "title": "Cómo funciona para los clientes",
+      "steps": [
+        {
+          "title": "Crea una cuenta",
+          "body": "Crea una cuenta de cliente de Tentaship con tu correo. Es gratis y por sí sola no te une a ningún negocio."
+        },
+        {
+          "title": "Descubre negocios participantes",
+          "body": "Explora negocios y categorías para ver dónde hay programas de fidelidad."
+        },
+        {
+          "title": "Únete a programas elegibles",
+          "body": "Únete al programa de un negocio con su propio código QR y tu consentimiento explícito. Cada negocio mantiene su propia membresía."
+        },
+        {
+          "title": "Identifícate al comprar",
+          "body": "En una compra autorizada, muestra tu código QR de cliente para que el negocio identifique tu membresía.",
+          "caveat": "Mostrar o escanear un QR no genera nada por sí solo. Los beneficios dependen de la compra autorizada y de las reglas del programa."
+        },
+        {
+          "title": "Obtén beneficios elegibles",
+          "body": "Las compras elegibles pueden sumar los puntos o sellos definidos por el programa del negocio.",
+          "caveat": "Los saldos pertenecen a cada negocio y nunca se combinan en una sola moneda."
+        },
+        {
+          "title": "Canjea recompensas disponibles",
+          "body": "Cuando alcances una recompensa de un negocio, canjéala con ese negocio según sus reglas."
+        }
+      ]
+    },
+    "wallet": {
+      "title": "Una cuenta, membresías separadas",
+      "subtitle": "Mira cómo tu cuenta puede reunir varias membresías independientes. Son datos de demostración, no clientes ni negocios reales.",
+      "cards": "Tarjetas de membresía de demostración",
+      "points": "{count} puntos",
+      "progress": "{points} de {goal} puntos para la próxima recompensa",
+      "progressLabel": "Progreso de la recompensa",
+      "stamps": "{count} de {goal} sellos",
+      "rewardReady": "Recompensa disponible para canjear",
+      "rewardNotYet": "Sigue así: aún no alcanzas la recompensa",
+      "qr": "Tu QR de cliente (demostración)",
+      "qrLabel": "Código QR de cliente de demostración",
+      "demoBadge": "Demostración",
+      "separate": "Datos de demostración. Cada negocio mantiene su propio saldo; los puntos y sellos nunca se combinan entre negocios.",
+      "demo": {
+        "cafe": "Café de ejemplo",
+        "salon": "Salón de ejemplo",
+        "gym": "Gimnasio de ejemplo"
+      }
+    },
+    "community": {
+      "title": "Comunidad Tentaship",
+      "subtitle": "Lo que existe hoy y lo que está previsto. Solo describimos una función como disponible cuando lo está.",
+      "available": "Disponible para negocios participantes",
+      "planned": "Previsto, aún no disponible",
+      "items": {
+        "points": {
+          "title": "Puntos y membresía",
+          "body": "Puntos y membresías propios de cada negocio, obtenidos con compras autorizadas."
+        },
+        "feed": {
+          "title": "Feed de la comunidad",
+          "body": "Un feed compartido con novedades de los negocios que sigues."
+        },
+        "badges": {
+          "title": "Insignias Tentaship",
+          "body": "Reconocimiento por hitos de fidelidad."
+        },
+        "shuffle": {
+          "title": "Tentaship Shuffle",
+          "body": "Sorteos de recompensas de participación gratuita, con reglas visibles."
+        },
+        "drops": {
+          "title": "Tentaship Drops",
+          "body": "Lanzamientos de recompensas patrocinados por negocios participantes."
+        }
+      }
     }
   }
 }

@@ -24,10 +24,10 @@ export interface BusinessFinderLabels {
  * CUSTOMER-JOIN-HUB-02: client-side search over publicly listed business names (API currently caps the list at 100). Choosing one explains how to
  * join THAT business (scan its QR code) plus a link to open the customer account now. It creates no membership: the QR flow does.
  */
-export function BusinessFinder({ names, loadFailed, labels }: { names: string[]; loadFailed: boolean; labels: BusinessFinderLabels }) {
+export function BusinessFinder({ names, loadFailed, labels, initialQuery = '' }: { names: string[]; loadFailed: boolean; labels: BusinessFinderLabels; initialQuery?: string }) {
   const selectId = useId();
   const [chosen, setChosen] = useState('');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const filtered = names.filter((name) => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
 
   if (loadFailed) return <p role="status" className="text-sm text-neutral-600">{labels.loadError}</p>;

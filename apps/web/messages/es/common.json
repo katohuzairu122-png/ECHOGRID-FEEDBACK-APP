@@ -1,6 +1,6 @@
 {
   "appName": "Echo Grid",
-  "tagline": "Una cuenta. Todos tus programas de fidelidad.",
+  "tagline": "Una cuenta. Cada programa de fidelidad.",
   "actions": {
     "save": "Guardar",
     "cancel": "Cancelar",

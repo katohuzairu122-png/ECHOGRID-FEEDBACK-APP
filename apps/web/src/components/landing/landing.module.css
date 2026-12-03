@@ -1716,3 +1716,16 @@
   outline: 2px solid #25e9b0;
   outline-offset: 2px;
 }
+
+.footerChannels {
+  grid-column: 1 / -1;
+}
+.footerChannels h2 {
+  font-size: 0.875rem;
+  margin: 0;
+}
+.footerChannels ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}

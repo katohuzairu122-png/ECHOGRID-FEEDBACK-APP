@@ -8,15 +8,15 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service">
       <section>
         <h2>Agreement</h2>
-        <p>These terms govern access to Echo Grid, a service operated by INFINICUS LLC. By creating an account or using the service, you agree to these terms and confirm that you can enter into this agreement for yourself or the business you represent.</p>
+        <p>These terms govern access to Tentaship, a service operated by INFINICUS LLC. By creating an account or using the service, you agree to these terms and confirm that you can enter into this agreement for yourself or the business you represent.</p>
       </section>
       <section>
         <h2>Accounts and acceptable use</h2>
-        <p>You must provide accurate account information, protect credentials, and promptly report suspected unauthorised access. You may not use Echo Grid unlawfully, interfere with the service, probe or bypass security controls, submit malicious content, impersonate others, or use the service to send spam or abusive communications.</p>
+        <p>You must provide accurate account information, protect credentials, and promptly report suspected unauthorised access. You may not use Tentaship unlawfully, interfere with the service, probe or bypass security controls, submit malicious content, impersonate others, or use the service to send spam or abusive communications.</p>
       </section>
       <section>
         <h2>Customer data</h2>
-        <p>You retain ownership of information you submit. You grant us the limited rights needed to host, process, transmit, and analyse that information to provide and secure Echo Grid. You are responsible for having a lawful basis to collect customer information and for giving any notices or obtaining any consents your use requires.</p>
+        <p>You retain ownership of information you submit. You grant us the limited rights needed to host, process, transmit, and analyse that information to provide and secure Tentaship. You are responsible for having a lawful basis to collect customer information and for giving any notices or obtaining any consents your use requires.</p>
       </section>
       <section>
         <h2>Plans and service changes</h2>
@@ -24,7 +24,7 @@ export default function TermsPage() {
       </section>
       <section>
         <h2>Availability and warranties</h2>
-        <p>We work to keep Echo Grid reliable and secure, but the service is provided on an “as available” basis to the extent permitted by law. Scheduled maintenance, provider failures, emergencies, or events outside our reasonable control may interrupt access.</p>
+        <p>We work to keep Tentaship reliable and secure, but the service is provided on an “as available” basis to the extent permitted by law. Scheduled maintenance, provider failures, emergencies, or events outside our reasonable control may interrupt access.</p>
       </section>
       <section>
         <h2>Suspension and termination</h2>

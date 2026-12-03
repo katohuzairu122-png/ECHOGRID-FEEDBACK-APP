@@ -56,7 +56,7 @@ describe.each(LOCALES)('public positioning copy (%s)', (locale) => {
 describe('english positioning', () => {
   it('states the one-account headline', () => {
     const hero = read('en', 'landing.json').marketing.hero;
-    expect(`${hero.title} ${hero.accent}`).toBe('One account. All your loyalties.');
-    expect(read('en', 'common.json').tagline).toBe('One account. All your loyalties.');
+    expect(`${hero.title} ${hero.accent}`).toBe('One account. Every loyalty.');
+    expect(read('en', 'common.json').tagline).toBe('One account. Every loyalty.');
   });
 });

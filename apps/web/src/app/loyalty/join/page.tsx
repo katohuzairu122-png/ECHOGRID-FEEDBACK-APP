@@ -13,12 +13,20 @@ export const dynamic = 'force-dynamic';
  * and searching public business names. Creating a platform account never creates a business membership.
  * A business membership requires its separately verified QR and explicit join consent.
  */
-export default async function LoyaltyJoinPage() {
+export default async function LoyaltyJoinPage({
+  searchParams,
+}: { searchParams?: Promise<{ q?: string; category?: string }> } = {}) {
+  // LP-04: a category chip on the landing page lands here filtered by the SAME public taxonomy key; ?q= preselects a business name.
+  const { q, category } = (await searchParams) ?? {};
+  const categoryKey = typeof category === 'string' && /^[a-z0-9_]{2,80}$/.test(category) ? category : undefined;
+  const initialQuery = typeof q === 'string' ? q.slice(0, 80) : '';
   const t = await getTranslations('loyalty.customer.joinHub');
   let names: string[] = [];
   let loadFailed = false;
   try {
-    const data = await publicApiFetch<{ businesses: { name: string }[] }>('/public/businesses');
+    const data = await publicApiFetch<{ businesses: { name: string }[] }>(
+      categoryKey ? `/public/businesses?category=${encodeURIComponent(categoryKey)}` : '/public/businesses',
+    );
     names = data.businesses.map((b) => b.name);
   } catch {
     loadFailed = true;
@@ -55,6 +63,7 @@ export default async function LoyaltyJoinPage() {
           <CardContent>
             <BusinessFinder
               names={names}
+              initialQuery={initialQuery}
               loadFailed={loadFailed}
               labels={{
                 searchLabel: t('searchLabel'),

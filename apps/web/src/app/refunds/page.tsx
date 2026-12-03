@@ -12,11 +12,11 @@ export default function RefundsPage() {
       </section>
       <section>
         <h2>Refunds</h2>
-        <p>Charges are non-refundable after a billing period begins, except where required by law or when Echo Grid confirms a duplicate or erroneous charge. Cancelling stops future renewals but does not automatically refund the current period.</p>
+        <p>Charges are non-refundable after a billing period begins, except where required by law or when Tentaship confirms a duplicate or erroneous charge. Cancelling stops future renewals but does not automatically refund the current period.</p>
       </section>
       <section>
         <h2>Failed payments and access</h2>
-        <p>If a renewal fails, the account may remain operational during the stated grace period while payment is retried. Continued failure may reduce or suspend paid functionality. Echo Grid does not delete customer data solely because a payment fails.</p>
+        <p>If a renewal fails, the account may remain operational during the stated grace period while payment is retried. Continued failure may reduce or suspend paid functionality. Tentaship does not delete customer data solely because a payment fails.</p>
       </section>
       <section>
         <h2>Requesting help</h2>
