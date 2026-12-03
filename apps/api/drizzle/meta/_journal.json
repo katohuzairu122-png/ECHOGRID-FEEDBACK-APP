@@ -918,6 +918,13 @@
       "when": 1796272089719,
       "tag": "0130_automation_ingest_checkpoints",
       "breakpoints": true
+    },
+    {
+      "idx": 131,
+      "version": "7",
+      "when": 1796272468019,
+      "tag": "0131_promotions_runtime",
+      "breakpoints": true
     }
   ]
 }

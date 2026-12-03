@@ -223,6 +223,16 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CCP-FINAL-01 durable per-business automation ingest cursor, lease and failure evidence: no customer data; the cursor never moves backwards and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "promotions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-FINAL-02 promotion definitions: immutable once out of draft, status moves by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "promotion_award_records": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-FINAL-02 promotion award attribution: unique per award key and per (promotion, purchase); UPDATE only reverses a record (trigger), rows are never deleted so DELETE is not granted"
+    },
     "integration_connections": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

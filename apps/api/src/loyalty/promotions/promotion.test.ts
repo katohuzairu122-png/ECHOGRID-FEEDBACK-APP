@@ -80,9 +80,11 @@ describe('flag and routes', () => {
     const res = await app.request('/p/preview', { method: 'POST', headers: { Authorization: 'Bearer x' }, body: '{}' }, {});
     expect(res.status).toBe(404);
   });
-  it('exposes only the preview path', () => {
+  it('exposes the preview and the lifecycle/read paths, and no path that awards or evaluates a purchase', () => {
     const paths = (promotionRoutes as unknown as { routes: { method: string; path: string }[] }).routes.filter((r) => r.method !== 'ALL');
-    expect([...new Set(paths.map((r) => `${r.method} ${r.path}`))]).toEqual(['POST /preview']);
+    expect([...new Set(paths.map((r) => `${r.method} ${r.path}`))]).toEqual([
+      'POST /preview', 'POST /', 'GET /', 'GET /:id', 'POST /:id/activate', 'POST /:id/pause', 'POST /:id/end', 'GET /:id/awards',
+    ]);
   });
 });
 void (undefined as unknown as PromotionDefinition);
