@@ -18,7 +18,8 @@
       "kiosks": "الأكشاك",
       "segments": "الشرائح",
       "analytics": "التحليلات",
-      "communications": "الاتصالات"
+      "communications": "الاتصالات",
+      "integrations": "التكاملات"
     },
     "accounts": {
       "emptyTitle": "لا يوجد أعضاء في برنامج الولاء بعد",
@@ -1919,6 +1920,74 @@
       "error": {
         "title": "حدث خطأ",
         "body": "حاول مجددًا أو راجع أحد الموظفين."
+      }
+    }
+  },
+  "integrationsCentre": {
+    "title": "التكاملات",
+    "subtitle": "اربط الخدمات ببرنامج الولاء. الاتصالات هنا تجريبية أو معلّقة فقط؛ ولا شيء يتصل بمزوّد حقيقي.",
+    "unavailable": "التكاملات غير متاحة حاليًا.",
+    "realProvidersOff": "المزوّدون الحقيقيون متوقفون. الاتصالات التجريبية والاختبارات الاصطناعية لا تتصل بأي مزوّد أبدًا؛ ولا يستطيع تفعيل مزوّد مدفوع إلا مالك المنصة.",
+    "paid": "مزوّد مدفوع",
+    "free": "بلا رسوم مزوّد",
+    "sendsMessages": "يرسل رسائل",
+    "blockedMoney": "ينقل الأموال",
+    "none": "لا يوجد",
+    "credentialRef": "مرجع بيانات الاعتماد",
+    "health": "الحالة",
+    "recentFailures": "حالات الفشل في آخر 30 يومًا",
+    "moneyBlocked": "هذا التكامل غير متاح.",
+    "historyTitle": "السجل الأخير",
+    "state": {
+      "not_connected": "غير متصل",
+      "sandbox": "تجريبي (sandbox)",
+      "pending_owner_activation": "بانتظار تفعيل المالك",
+      "active": "مفعّل",
+      "disabled": "معطّل"
+    },
+    "healthStatus": {
+      "unknown": "لم يُختبر",
+      "healthy": "سليم",
+      "degraded": "يحتاج إلى انتباه"
+    },
+    "event": {
+      "state_change": "تغيير",
+      "synthetic_test": "اختبار اصطناعي",
+      "refused": "مرفوض"
+    },
+    "outcome": {
+      "ok": "ناجح",
+      "failed": "فاشل"
+    },
+    "controls": {
+      "noActions": "لا توجد إجراءات متاحة.",
+      "credentialRefLabel": "اسم مرجع بيانات الاعتماد",
+      "credentialRefPlaceholder": "مثال: twilio_prod_account",
+      "credentialRefHelp": "أدخل اسم بيانات اعتماد محفوظة بأمان، وليس السر نفسه أبدًا.",
+      "connectSandbox": "ربط البيئة التجريبية",
+      "requestActivation": "طلب التفعيل",
+      "test": "تشغيل اختبار اصطناعي",
+      "disable": "تعطيل",
+      "disconnect": "فصل",
+      "confirm": "أؤكد",
+      "saved": "تم الحفظ.",
+      "testPassed": "نجح الاختبار الاصطناعي.",
+      "testFailed": "فشل الاختبار الاصطناعي: {reason}.",
+      "error": {
+        "NO_BUSINESS": "اختر نشاطًا تجاريًا أولًا.",
+        "UNAVAILABLE": "التكاملات غير متاحة حاليًا.",
+        "INVALID": "تحقق من القيم وحاول مجددًا.",
+        "SECRET_SHAPED": "يبدو هذا سرًا. أدخل اسم بيانات اعتماد محفوظة فقط.",
+        "NOT_ALLOWED": "هذا التغيير غير مسموح به من الحالة الحالية.",
+        "CONFIRM_REQUIRED": "ضع علامة التأكيد أولًا.",
+        "FAILED": "حدث خطأ. حاول مجددًا."
+      },
+      "reason": {
+        "SANDBOX_OK": "البيئة التجريبية تعمل",
+        "NOT_CONNECTED": "غير متصل",
+        "REAL_PROVIDER_TEST_DISABLED": "اختبار المزوّد الحقيقي معطّل",
+        "SANDBOX_NOT_SUPPORTED": "لا توجد بيئة تجريبية لهذا المزوّد",
+        "UNKNOWN": "غير معروف"
       }
     }
   }

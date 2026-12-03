@@ -20,6 +20,7 @@ export async function LoyaltySubnav() {
           { href: '/dashboard/loyalty/card', label: t('card') },
           { href: '/dashboard/loyalty/automation', label: t('automation') },
           { href: '/dashboard/loyalty/kiosks', label: t('kiosks') },
+          { href: '/dashboard/loyalty/integrations', label: t('integrations') },
           { href: '/dashboard/loyalty/communications', label: t('communications') },
           { href: '/dashboard/loyalty/analytics', label: t('analytics') },
           { href: '/dashboard/loyalty/tiers', label: t('tiers') },
