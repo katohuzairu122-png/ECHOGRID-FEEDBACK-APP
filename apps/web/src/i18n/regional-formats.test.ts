@@ -40,9 +40,9 @@ describe('dates in the business timezone', () => {
 });
 
 describe('Arabic layout direction', () => {
-  it('the root layout sets dir=rtl for Arabic only', () => {
+  it('the root layout derives dir from the shared RTL list (Arabic now, Urdu when published)', () => {
     const layout = readFileSync(join(__dirname, '../app/layout.tsx'), 'utf8');
-    expect(layout).toContain("dir={locale === 'ar' ? 'rtl' : 'ltr'}");
+    expect(layout).toContain('dir={textDirection(locale)}');
     expect(layout).toContain('lang={locale}');
   });
 });

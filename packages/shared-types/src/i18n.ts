@@ -13,6 +13,43 @@ import { z } from 'zod';
  */
 export const SUPPORTED_LOCALES = ['en', 'es', 'fr', 'ar'] as const;
 
+/**
+ * I18N-D01: the Owner-approved additional languages. These are a ROADMAP, deliberately NOT part of SUPPORTED_LOCALES:
+ * a language joins SUPPORTED_LOCALES only together with (1) a complete messages/<locale> set that passes the parity
+ * test, (2) the widened locale CHECK constraints (separately authorised migration), and (3) any legal text it
+ * carries being approved. Until then it is not selectable and the API rejects it, so no half-translated experience
+ * can reach a user. See docs/architecture/builds/TENTASHIP/I18N_D01_LOCALE_PUBLICATION_RUNBOOK.md.
+ */
+export const APPROVED_ADDITIONAL_LOCALES = ['sw', 'lg', 'pt', 'de', 'it', 'hi', 'ur', 'tl', 'tr', 'zh', 'ha', 'yo'] as const;
+export type ApprovedAdditionalLocale = (typeof APPROVED_ADDITIONAL_LOCALES)[number];
+
+/** Right-to-left languages (published and approved). The document direction comes from here, never from a single-locale check. */
+export const RTL_LOCALES: readonly string[] = ['ar', 'ur'];
+
+export function isRtlLocale(locale: string | null | undefined): boolean {
+  return !!locale && RTL_LOCALES.includes(locale);
+}
+
+export function textDirection(locale: string | null | undefined): 'rtl' | 'ltr' {
+  return isRtlLocale(locale) ? 'rtl' : 'ltr';
+}
+
+/** Names in their own script, for the future switcher entries. Not shown until the language is published. */
+export const APPROVED_ADDITIONAL_LOCALE_LABELS: Record<ApprovedAdditionalLocale, string> = {
+  sw: 'Kiswahili',
+  lg: 'Luganda',
+  pt: 'Português',
+  de: 'Deutsch',
+  it: 'Italiano',
+  hi: 'हिन्दी',
+  ur: 'اردو',
+  tl: 'Tagalog',
+  tr: 'Türkçe',
+  zh: '中文（普通话）',
+  ha: 'Hausa',
+  yo: 'Yorùbá',
+};
+
 export const DEFAULT_LOCALE: (typeof SUPPORTED_LOCALES)[number] = 'en';
 
 /**

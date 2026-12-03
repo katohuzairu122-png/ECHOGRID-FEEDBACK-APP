@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Poppins } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
+import { textDirection } from '@echo-grid-feedback/shared-types';
 import { APP_URL } from '@/lib/app-url';
 import { PwaServiceWorkerRegistration } from '@/components/pwa-service-worker-registration';
 import { formats } from '@/i18n/formats';
@@ -73,7 +74,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      dir={textDirection(locale)}
       className={poppins.variable}
       data-theme={initialResolvedTheme(themePreference)}
       suppressHydrationWarning
