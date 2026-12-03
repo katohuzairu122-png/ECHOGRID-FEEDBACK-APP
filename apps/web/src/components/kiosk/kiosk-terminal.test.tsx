@@ -53,8 +53,12 @@ describe('KioskTerminal (CCP-FINAL-04)', () => {
     expect(Object.keys(sent).sort()).toEqual(['customerQrToken', 'nonce']);
     expect(sent.nonce).toMatch(/^[0-9a-f]{32}$/);
     expect(screen.getByText('abcdef0123456789')).toBeInTheDocument();
-    await act(async () => { vi.advanceTimersByTime(KIOSK_RESULT_VISIBLE_MS + 10); });
-    await screen.findByTestId('kiosk-ready');
+    // STG-FIX-01: the result screen's auto-clear timer is registered in a passive effect that React may not have flushed yet when the DOM first shows the result.
+    // Flush it, assert it exists, and only then advance the fake clock (otherwise the advance can run before the timer is registered and the result never clears).
+    await act(async () => {});
+    expect(vi.getTimerCount()).toBeGreaterThan(0);
+    await act(async () => { await vi.advanceTimersByTimeAsync(KIOSK_RESULT_VISIBLE_MS + 10); });
+    expect(screen.getByTestId('kiosk-ready')).toBeInTheDocument();
     expect(screen.queryByText('abcdef0123456789')).toBeNull();
   });
 
