@@ -187,4 +187,31 @@ describe.skipIf(!process.env.DATABASE_URL)('communications runtime (integration)
     await expect(svc.setPolicy(bizA, ownerId, { frequencyMax: 0, frequencyWindowHours: 24, enabledChannels: [] })).rejects.toMatchObject({ code: 'POLICY_INVALID' });
     await expect(svc.setPolicy(bizA, ownerId, { frequencyMax: 1, frequencyWindowHours: 24, enabledChannels: ['push'] })).rejects.toMatchObject({ code: 'POLICY_INVALID' });
   });
+  it('CCP-FINAL-03: estimate runs the delivery gate, is tenant-scoped, reads only and sends nothing', async () => {
+    const before = (await admin.query('SELECT count(*)::int AS n FROM communication_deliveries WHERE business_id = $1', [bizA])).rows[0].n;
+    await svc.setPolicy(bizA, ownerId, { frequencyMax: 50, frequencyWindowHours: 1, enabledChannels: ['email'] });
+    const est = await svc.estimate(bizA, { channel: 'email', audience: { kind: 'all_members' } }, T0);
+    expect(est.audienceSize).toBe(5); // yes, none, withdrawn, suppressed, later (the 'left' member and the other business are excluded)
+    expect(est.sampled).toBe(false);
+    expect(est.deliveryAuthorized).toBe(true);
+    expect(est.estimate.total).toBe(5);
+    expect(est.estimate.eligible).toBeGreaterThanOrEqual(1);
+    expect(est.estimate.eligible + Object.values(est.estimate.blocked).reduce((a, b) => a + (b ?? 0), 0)).toBe(5);
+    // With no approved plans the same audience is not deliverable and the estimate says so.
+    const none = await svcNoPlans.estimate(bizA, { channel: 'email', audience: { kind: 'all_members' } }, T0);
+    expect(none.deliveryAuthorized).toBe(false);
+    expect(none.estimate.eligible).toBe(0);
+    // Another business sees only its own members.
+    const b = await svcB.estimate(bizB, { channel: 'email', audience: { kind: 'all_members' } }, T0);
+    expect(b.audienceSize).toBe(1);
+    // Reading an estimate never writes deliveries.
+    expect((await admin.query('SELECT count(*)::int AS n FROM communication_deliveries WHERE business_id = $1', [bizA])).rows[0].n).toBe(before);
+  });
+
+  it('CCP-FINAL-03: previewDraft validates exactly as creation does and stores nothing', async () => {
+    const before = (await admin.query('SELECT count(*)::int AS n FROM communication_campaigns WHERE business_id = $1', [bizA])).rows[0].n;
+    expect(svc.previewDraft({ name: 'n', channel: 'sms', body: 'hello', audience: { kind: 'all_members' } })).toMatchObject({ channel: 'sms', smsSegments: 1, synthetic: true });
+    expect(() => svc.previewDraft({ name: 'n', channel: 'push', body: 'b', audience: { kind: 'all_members' } })).toThrow(/channel/);
+    expect((await admin.query('SELECT count(*)::int AS n FROM communication_campaigns WHERE business_id = $1', [bizA])).rows[0].n).toBe(before);
+  });
 });
