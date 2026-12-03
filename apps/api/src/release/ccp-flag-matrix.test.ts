@@ -50,3 +50,34 @@ describe('CCP feature flags are dark by default', () => {
     expect(bodies.size).toBe(1);
   });
 });
+
+/**
+ * CONT-23 adversarial acceptance: switching a flag ON must not open anything. With the exact flag value but NO credentials, or a forged one, every CCP route
+ * answers a clean 4xx (never 200, never a 5xx that could leak internals) and the body carries no stack trace or secret-looking detail.
+ */
+const ON_PATHS = PATHS;
+describe('CCP routes fail closed when the flag is on but the caller is unauthenticated', () => {
+  const FORGED = [{}, { authorization: 'Bearer not-a-real-token' }, { authorization: 'Bearer ' }, { cookie: 'session=forged' }, { 'x-business-id': '00000000-0000-4000-8000-000000000000' }];
+  for (const { flag, method, path } of ON_PATHS) {
+    it(`${method} ${path} refuses anonymous and forged callers with the flag on`, async () => {
+      for (const headers of FORGED) {
+        const init: RequestInit = { method, headers: { 'content-type': 'application/json', ...headers } };
+        if (method !== 'GET') init.body = '{}';
+        const res = await app.fetch(new Request(`https://api.test${path}`, init), { API_RATE_LIMITER: RATE, [flag]: 'true' } as never, { waitUntil() {}, passThroughOnException() {} } as never);
+        expect([401, 403]).toContain(res.status);
+        const text = await res.text();
+        expect(text).not.toMatch(/\bat \S+ \(|node_modules|stack|ECONN|password|secret/i);
+      }
+    });
+  }
+});
+
+describe('the kiosk check-in refuses forged terminal credentials even when fully configured', () => {
+  it('answers 401 for missing and forged credentials and never reaches the database', async () => {
+    const env = { API_RATE_LIMITER: RATE, KIOSK_ENABLED: 'true', KIOSK_CREDENTIAL_PEPPER: 'p'.repeat(40) } as never;
+    for (const headers of [{}, { authorization: 'Bearer forged' }, { 'x-kiosk-credential': 'forged' }]) {
+      const res = await app.fetch(new Request('https://api.test/api/v1/kiosk/checkin', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{"customerQr":"x"}' }), env, { waitUntil() {}, passThroughOnException() {} } as never);
+      expect(res.status).toBe(401);
+    }
+  });
+});

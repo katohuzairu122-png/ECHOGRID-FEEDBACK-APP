@@ -4,11 +4,13 @@
  * `maxRunsPerCustomer` per customer; due runs are advanced one at a time under a row lock (SKIP LOCKED), so concurrent workers never double-run a step and a
  * cancellation always wins over an in-flight advance. Executors are injected: only the synthetic one ships, so nothing here reaches a customer.
  */
-import { and, asc, count, eq, lte, sql } from 'drizzle-orm';
+import { and, asc, count, eq, gte, lt, lte, sql } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { automationRuns, automationRunSteps, automationWorkflows } from '../db/schema/automation';
 import { businessCustomerMemberships } from '../db/schema/business-customer-memberships';
+import { loyaltyPurchaseEvents } from '../db/schema/loyalty-purchase-events';
 import { AppError } from '../lib/errors';
+import { purchaseToEvents } from './automation-events';
 import { advanceRun, type ActionExecutor } from './automation-runner';
 import {
   MESSAGE_CHANNELS, WORKFLOW_TRIGGERS, WorkflowDefinitionError, findAutomationLoops, runIdempotencyKey, validateWorkflow,
@@ -130,6 +132,32 @@ export class AutomationService {
       if (inserted.length > 0) result.started += 1; else result.duplicates += 1;
     }
     return result;
+  }
+
+  /**
+   * CONT-14: derives trigger events from recorded confirmed purchases in the window [since, now) and records them. Idempotent: a purchase's source id is fixed, so a
+   * re-read (an overlapping window, a retry, two workers) starts nothing twice. Bounded by `limit` (oldest first), so a backlog drains over successive sweeps.
+   */
+  async ingestPurchases(businessId: string, since: Date, now: Date, limit = 200): Promise<{ purchases: number; started: number; duplicates: number }> {
+    const e = loyaltyPurchaseEvents;
+    const rows = await this.db.select({ id: e.id, customerId: e.customerId, branchId: e.branchId, paymentStatus: e.paymentStatus, amount: e.qualifyingAmount, occurredAt: e.occurredAt })
+      .from(e).where(and(eq(e.businessId, businessId), gte(e.occurredAt, since), lt(e.occurredAt, now), eq(e.paymentStatus, 'confirmed'))).orderBy(asc(e.occurredAt), asc(e.id)).limit(limit);
+    const out = { purchases: rows.length, started: 0, duplicates: 0 };
+    for (const r of rows) {
+      const [earlier] = await this.db.select({ id: e.id }).from(e)
+        .where(and(eq(e.businessId, businessId), eq(e.customerId, r.customerId), eq(e.paymentStatus, 'confirmed'), lt(e.occurredAt, r.occurredAt))).limit(1);
+      for (const ev of purchaseToEvents({ id: r.id, customerId: r.customerId, branchId: r.branchId, paymentStatus: 'confirmed', qualifyingAmount: String(r.amount), isFirstConfirmedPurchase: !earlier })) {
+        const res = await this.recordEvent(businessId, ev, now);
+        out.started += res.started; out.duplicates += res.duplicates;
+      }
+    }
+    return out;
+  }
+
+  /** Businesses that currently have at least one enabled workflow (the only ones whose events are worth deriving). */
+  async businessesWithEnabledWorkflows(): Promise<string[]> {
+    const rows = await this.db.selectDistinct({ businessId: automationWorkflows.businessId }).from(automationWorkflows).where(eq(automationWorkflows.status, 'enabled'));
+    return rows.map((r) => r.businessId);
   }
 
   /** Cancels a waiting run. A finished run cannot be cancelled. */
