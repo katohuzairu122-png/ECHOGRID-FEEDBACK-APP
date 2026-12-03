@@ -7,8 +7,8 @@ import { campaignActions, type CampaignStatus } from '@/lib/communications';
 
 /** Row controls: schedule (business-local time), synthetic run and cancel. Run and cancel need an explicit confirmation. The run uses the SYNTHETIC provider: it records what would be sent and contacts nobody. */
 export function CampaignControls({ id, status, timezone }: { id: string; status: CampaignStatus; timezone: string }) {
-  const t = useTranslations('communicationsCentre.controls');
-  const tc = useTranslations('communicationsCentre');
+  const t = useTranslations('loyalty.communicationsCentre.controls');
+  const tc = useTranslations('loyalty.communicationsCentre');
   const [state, action, pending] = useActionState<CommunicationActionState, FormData>(communicationAction, {});
   const actions = campaignActions(status);
   if (actions.length === 0) return null;

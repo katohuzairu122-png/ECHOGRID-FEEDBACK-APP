@@ -21,8 +21,8 @@ export default async function LoyaltyCommunicationsPage() {
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  const t = await getTranslations('communicationsCentre');
-  const ts = await getTranslations('rfmSegments.segment');
+  const t = await getTranslations('loyalty.communicationsCentre');
+  const ts = await getTranslations('loyalty.rfmSegments.segment');
   const format = await getFormatter();
 
   const shell = (body: React.ReactNode) => (

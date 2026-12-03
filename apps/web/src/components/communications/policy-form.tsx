@@ -7,8 +7,8 @@ import { CAMPAIGN_CHANNELS, type PolicyDto } from '@/lib/communications';
 
 /** Frequency limit and enabled channels. There are no defaults: until a policy is saved, marketing delivery is refused. */
 export function PolicyForm({ policy }: { policy: PolicyDto | null }) {
-  const t = useTranslations('communicationsCentre.policy');
-  const tc = useTranslations('communicationsCentre');
+  const t = useTranslations('loyalty.communicationsCentre.policy');
+  const tc = useTranslations('loyalty.communicationsCentre');
   const [state, action, pending] = useActionState<CommunicationActionState, FormData>(communicationAction, {});
   const input = 'h-9 w-full rounded-md border px-2 text-sm';
   return (

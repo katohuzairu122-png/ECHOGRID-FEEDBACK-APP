@@ -10,9 +10,9 @@ import { CAMPAIGN_CHANNELS, CAMPAIGN_SEGMENTS } from '@/lib/communications';
  * Delivery itself is decided later per recipient (consent, suppression, frequency, plan, volume); the estimate shows how many would pass today.
  */
 export function CampaignComposer() {
-  const t = useTranslations('communicationsCentre.composer');
-  const tc = useTranslations('communicationsCentre');
-  const ts = useTranslations('rfmSegments.segment');
+  const t = useTranslations('loyalty.communicationsCentre.composer');
+  const tc = useTranslations('loyalty.communicationsCentre');
+  const ts = useTranslations('loyalty.rfmSegments.segment');
   const [state, action, pending] = useActionState<CommunicationActionState, FormData>(communicationAction, {});
   const [channel, setChannel] = useState<string>('email');
   const [audience, setAudience] = useState<string>('all_members');
