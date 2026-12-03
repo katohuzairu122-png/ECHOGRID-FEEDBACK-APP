@@ -10,7 +10,6 @@ import { appDbOf } from '../helpers/runtime-db';
 
 const NOW = new Date('2026-12-03T12:00:00Z');
 const APPROVED_TEST_POLICY: OverlayPolicy = { version: 7, status: 'approved' }; // test-only: no policy is approved anywhere in production
-const STACKING_POLICY = (a: string, b: string): OverlayPolicy => ({ version: 8, status: 'approved', compatibility: [[a, b]] });
 const def = (over: Record<string, unknown> = {}) => {
   const d: Record<string, unknown> = { name: 'p', kind: 'fixed_bonus', bonusPoints: 5, startsAt: '2026-01-01T00:00:00Z', endsAt: null, minPurchase: null, customerCap: null, budgetPoints: null, ...over };
   if (d.kind === 'points_multiplier') delete d.bonusPoints;
@@ -132,16 +131,38 @@ describe.skipIf(!process.env.DATABASE_URL)('CCP-FINAL-02 promotions runtime (int
     await expect(admin.query("UPDATE promotion_award_records SET status='active', reversed_at=NULL WHERE source_purchase_id=$1", [first])).rejects.toThrow(/final/);
   });
 
-  it('several eligible promotions are never ranked: none is recorded unless the policy lists every pair as compatible', async () => {
+  it('CCP-OD-02: promotions do not stack by default; the highest comparable benefit wins; explicit stacking awards both', async () => {
     await resetPromotions();
     const a = await activate({ bonusPoints: 5 });
-    const b = await activate({ kind: 'points_multiplier', multiplier: '2.000' });
+    const b = await activate({ kind: 'points_multiplier', multiplier: '2.000' }); // 10 base -> +10, beats +5
     const pid = await purchase(0);
-    const none = await svc.evaluatePurchase(bizA, pid, 10, APPROVED_TEST_POLICY, NOW);
-    expect(none.recorded).toEqual([]);
-    expect(none.refused.map((r) => r.reason)).toEqual(['SELECTION_UNDECIDED', 'SELECTION_UNDECIDED']);
-    const both = await svc.evaluatePurchase(bizA, pid, 10, STACKING_POLICY('fixed_bonus', 'points_multiplier'), NOW);
-    expect(both.recorded.map((r) => r.promotionId).sort()).toEqual([a.id, b.id].sort());
+    const one = await svc.evaluatePurchase(bizA, pid, 10, APPROVED_TEST_POLICY, NOW);
+    expect(one.recorded.map((r) => [r.promotionId, r.points])).toEqual([[b.id, 10]]);
+    expect(one.refused).toEqual([{ promotionId: a.id, reason: 'NOT_STACKABLE_LOWER_BENEFIT' }]);
+    // a different purchase is deduplicated per promotion, and re-evaluating the same purchase never double-awards
+    const again = await svc.evaluatePurchase(bizA, pid, 10, APPROVED_TEST_POLICY, NOW);
+    expect(again.recorded).toEqual([]);
+    expect(await records(b.id)).toHaveLength(1);
+    expect(await records(a.id)).toHaveLength(0);
+    // a purchase reversal frees the winner so the next purchase is evaluated afresh
+    expect(await svc.reversePurchase(bizA, pid, NOW)).toBe(1);
+    // explicit stacking, configured by a manager on the newer promotion
+    const c = await activate({ bonusPoints: 3, stacksWith: [b.id] });
+    const p2 = await purchase(1);
+    const both = await svc.evaluatePurchase(bizA, p2, 10, APPROVED_TEST_POLICY, NOW);
+    expect(both.recorded.map((r) => r.promotionId).sort()).toEqual([b.id, c.id].sort());
+    expect(both.refused.map((r) => r.promotionId)).toEqual([a.id]); // a still loses to the highest benefit, and was never configured to stack
+  });
+
+  it('CCP-OD-02: an exhausted budget on the winner falls back to the next eligible benefit, never over-awards', async () => {
+    await resetPromotions();
+    const small = await activate({ bonusPoints: 5 });
+    const big = await activate({ bonusPoints: 9, budgetPoints: 9 });
+    const r1 = await svc.evaluatePurchase(bizA, await purchase(0), 0, APPROVED_TEST_POLICY, NOW);
+    expect(r1.recorded.map((r) => r.promotionId)).toEqual([big.id]);
+    const r2 = await svc.evaluatePurchase(bizA, await purchase(1), 0, APPROVED_TEST_POLICY, NOW);
+    expect(r2.recorded.map((r) => r.promotionId)).toEqual([small.id]);
+    expect(r2.refused).toContainEqual({ promotionId: big.id, reason: 'BUDGET_EXHAUSTED' });
   });
 
   it('lifecycle: a definition is immutable once active, an ended promotion is final, and nothing is deleted', async () => {

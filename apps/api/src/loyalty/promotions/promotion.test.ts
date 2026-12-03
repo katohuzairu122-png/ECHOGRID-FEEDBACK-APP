@@ -88,3 +88,14 @@ describe('flag and routes', () => {
   });
 });
 void (undefined as unknown as PromotionDefinition);
+
+describe('CCP-OD-02 stacksWith', () => {
+  const base = { name: 'p', kind: 'fixed_bonus', bonusPoints: 5, startsAt: '2026-12-01T00:00:00Z', endsAt: null, minPurchase: null, customerCap: null, budgetPoints: null };
+  it('defaults to no stacking and accepts only uuids, at most 20', () => {
+    const ok = parsePromotion(base);
+    expect(ok.ok && ok.definition.stacksWith).toEqual([]);
+    expect(parsePromotion({ ...base, stacksWith: ['00000000-0000-4000-8000-000000000001'] }).ok).toBe(true);
+    expect(parsePromotion({ ...base, stacksWith: ['not-a-uuid'] }).ok).toBe(false);
+    expect(parsePromotion({ ...base, stacksWith: Array.from({ length: 21 }, (_, i) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`) }).ok).toBe(false);
+  });
+});

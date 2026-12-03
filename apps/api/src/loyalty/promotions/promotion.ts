@@ -31,6 +31,8 @@ const base = {
   customerCap: z.number().int().min(1).max(1000).nullable(),
   /** Total points this promotion may award across all customers; null = none stated. */
   budgetPoints: z.number().int().min(1).max(1_000_000_000).nullable(),
+  /** CCP-OD-02: ids of promotions this one may stack with. Default none (non-stacking); stacking applies when either promotion names the other (a definition is immutable once active). */
+  stacksWith: z.array(z.string().uuid()).max(20).default([]),
 };
 const definitionSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...base, kind: z.literal('points_multiplier'), multiplier: decimal }),

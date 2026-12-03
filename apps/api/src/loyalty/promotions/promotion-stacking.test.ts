@@ -60,20 +60,22 @@ describe('deterministic evaluation', () => {
   it('input order never changes the result', () => {
     expect(evaluateStack([A, B], stackAB, approved, sample(['a', 'b']))).toEqual(evaluateStack([B, A], stackAB, approved, sample(['a', 'b'])));
   });
-  it('an exclusive pair awards NOTHING and picks no winner', () => {
+  it('an exclusive pair awards only the highest benefit and reports the suppressed one', () => {
     const r = evaluateStack([A, B], cfg([{ a: 'a', b: 'b', relation: 'exclusive' }]), approved, sample(['a', 'b']));
-    expect(r.awards).toEqual([]);
-    expect(r.totalPoints).toBe(0);
+    expect(r.awards).toEqual([{ id: 'b', points: 20 }]);
+    expect(r.totalPoints).toBe(20);
     expect(r.conflicts).toEqual([{ a: 'a', b: 'b', reason: 'EXCLUSIVE' }]);
+    expect(r.refused).toEqual([{ id: 'a', reason: 'NOT_STACKABLE_LOWER_BENEFIT' }]);
   });
-  it('an undefined pair awards nothing; one undefined pair blocks the whole eligible set', () => {
+  it('an undefined pair is non-stacking by default: the highest benefit wins, and only an explicit stack rule adds another', () => {
     const r = evaluateStack([A, B, C], cfg([{ a: 'a', b: 'b', relation: 'stack' }]), approved, sample(['a', 'b', 'c']));
-    expect(r.awards).toEqual([]);
-    expect(r.conflicts.map((c) => `${c.a}-${c.b}:${c.reason}`)).toEqual(['a-c:STACKING_UNDEFINED', 'b-c:STACKING_UNDEFINED']);
+    // c (multiplier 2 on 10 base = +10) ties a (+10) but loses to b (+20); b is selected, a stacks with b, c is not stackable with b
+    expect(r.awards).toEqual([{ id: 'a', points: 10 }, { id: 'b', points: 20 }]);
+    expect(r.conflicts.map((c) => `${c.a}-${c.b}:${c.reason}`)).toEqual(['b-c:STACKING_UNDEFINED']);
   });
   it('a single eligible promotion needs no rule; an ineligible one cannot conflict', () => {
     const r = evaluateStack([A, B], cfg([]), approved, sample(['a', 'b']));
-    expect(r.conflicts).toHaveLength(1);
+    expect(r.awards).toEqual([{ id: 'b', points: 20 }]);
     const capped = evaluateStack([{ id: 'a', definition: def({ customerCap: 1 }) }, B], cfg([]), approved, { ...sample(['a', 'b']), perPromotion: { a: { customerAwardsInPeriod: 1, spentPoints: 0, awardKey: 'k-a' }, b: { customerAwardsInPeriod: 0, spentPoints: 0, awardKey: 'k-b' } } });
     expect(capped.refused).toEqual([{ id: 'a', reason: 'CUSTOMER_CAP_REACHED' }]);
     expect(evaluateStack([A], cfg([]), approved, sample(['a'])).awards).toEqual([{ id: 'a', points: 10 }]);

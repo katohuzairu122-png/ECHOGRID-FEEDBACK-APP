@@ -4,8 +4,9 @@
  * Every eligibility boundary (activity window, expiry, duplicate award, per-customer cap, budget) is decided by the overlay engine's `checkOverlay` via
  * `simulatePromotion`; this service only supplies it the persisted facts and records the result. Fail-closed rules that are NOT invented here:
  *  - the policy is a parameter and every production caller passes `UNAPPROVED_POLICY`, which refuses every award, so nothing is recorded until the Owner approves one;
- *  - when more than one promotion is eligible for a purchase, they are recorded together only if the policy lists EVERY pair as compatible; otherwise none is recorded
- *    (`SELECTION_UNDECIDED`): this module never ranks, picks a winner or stacks by default;
+ *  - CCP-OD-02: promotions do not stack by default. When several are eligible, the highest comparable benefit (whole points) wins, ties on the lowest id; a lower
+ *    benefit is recorded only when one explicitly names the other in `stacksWith` (set by an authorised business manager). The loser is refused as
+ *    `NOT_STACKABLE_LOWER_BENEFIT`, never dropped silently;
  *  - recording an attribution does not credit the loyalty ledger (whether an overlay adds to or replaces programme earning is an Owner decision).
  * Concurrency: promotions are locked FOR UPDATE in id order inside one transaction, so caps and budgets are checked and consumed atomically; the database also enforces
  * uniqueness per award key and per (promotion, purchase).
@@ -15,7 +16,8 @@ import type { Db } from '../../db/client';
 import { loyaltyPurchaseEvents } from '../../db/schema/loyalty-purchase-events';
 import { promotionAwardRecords, promotions } from '../../db/schema/promotions';
 import { AppError } from '../../lib/errors';
-import { checkCompatibility, type OverlayCandidate, type OverlayPolicy, type OverlayRefusal } from '../overlays/overlay-guard';
+import type { OverlayCandidate, OverlayPolicy, OverlayRefusal } from '../overlays/overlay-guard';
+import { explicitStacking, selectPromotions } from './promotion-selection';
 import { parsePromotion, simulatePromotion, type PromotionDefinition } from './promotion';
 
 export type PromotionRow = typeof promotions.$inferSelect;
@@ -28,7 +30,7 @@ const NEXT: Record<string, readonly string[]> = { draft: ['active', 'ended'], ac
 export interface EvaluationOutcome {
   purchaseId: string;
   recorded: { promotionId: string; points: number; recordId: string }[];
-  refused: { promotionId: string; reason: OverlayRefusal | 'BELOW_MINIMUM_OR_NO_BONUS' | 'SELECTION_UNDECIDED' }[];
+  refused: { promotionId: string; reason: OverlayRefusal | 'BELOW_MINIMUM_OR_NO_BONUS' | 'NOT_STACKABLE_LOWER_BENEFIT' }[];
 }
 
 export class PromotionService {
@@ -106,16 +108,15 @@ export class PromotionService {
         } });
       }
 
-      // Several eligible promotions: only an approved compatibility for EVERY pair allows them together. Otherwise nothing is recorded; no winner is ever chosen.
-      if (eligible.length > 1) {
-        for (let i = 0; i < eligible.length; i += 1) for (let j = i + 1; j < eligible.length; j += 1) {
-          if (!checkCompatibility(policy, eligible[i]!.candidate, eligible[j]!.candidate).ok) {
-            for (const e of eligible) out.refused.push({ promotionId: e.row.id, reason: 'SELECTION_UNDECIDED' });
-            return out;
-          }
-        }
-      }
-      for (const e of eligible) {
+      // Non-stacking by default; the highest comparable benefit wins unless one explicitly lists the other.
+      const stacks = new Map(eligible.map((e) => [e.row.id, new Set<string>(e.def.stacksWith)] as const));
+      const prior = await tx.select({ id: promotionAwardRecords.promotionId, points: promotionAwardRecords.points }).from(promotionAwardRecords)
+        .where(and(eq(promotionAwardRecords.businessId, businessId), eq(promotionAwardRecords.sourcePurchaseId, purchase.id), eq(promotionAwardRecords.status, 'active')));
+      for (const r of prior) if (!stacks.has(r.id)) { const row = active.find((a) => a.id === r.id); const pd = row ? parsePromotion(row.definition) : null; stacks.set(r.id, new Set(pd?.ok ? pd.definition.stacksWith : [])); }
+      const sel = selectPromotions(eligible.map((e) => ({ id: e.row.id, points: e.points })), explicitStacking(stacks), prior.map((r) => ({ id: r.id, points: r.points })));
+      for (const x of sel.suppressed) out.refused.push({ promotionId: x.id, reason: x.reason });
+      const chosen = new Set(sel.selected.map((x) => x.id));
+      for (const e of eligible.filter((x) => chosen.has(x.row.id))) {
         const inserted = await tx.insert(promotionAwardRecords).values({
           businessId, promotionId: e.row.id, customerId: purchase.customerId, sourcePurchaseId: purchase.id, awardKey: e.candidate.awardKey, points: e.points, policyVersion: policy.version,
         }).onConflictDoNothing().returning({ id: promotionAwardRecords.id });
