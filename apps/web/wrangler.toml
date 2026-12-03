@@ -85,6 +85,8 @@ CASHIER_APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.wor
 # screens are a 404 unless this is exactly "true" here AND on the API Worker; production stays off. The minimum only drives the sign-up hint and an early check; the API enforces it.
 CUSTOMER_EMAIL_AUTH_ENABLED = "true"
 CUSTOMER_PASSWORD_MIN_LENGTH = "8"
+# OD-26 (STAGING ONLY): customer password recovery screens; must match the API Worker.
+CUSTOMER_RECOVERY_ENABLED = "true"
 
 [env.staging.assets]
 directory = ".open-next/assets"

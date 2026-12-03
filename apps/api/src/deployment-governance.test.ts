@@ -26,7 +26,9 @@ const onBlock = (n: string) => /^on:\n((?:[ ].*\n|\n)*)/m.exec(code(n))![1]!;
 const RELEASE = 'deploy-production.yml';
 const WEB_ONLY = 'deploy-web-only.yml';
 const CASHIER_PROD = 'deploy-cashier-production.yml';
+const SECRETS_OPS = 'staging-customer-auth-secrets.yml'; // OD-25/OD-26: staging-only Worker secret names check/provision; never deploys
 const DEPLOYERS = [RELEASE, 'deploy-staging.yml', WEB_ONLY, CASHIER_PROD];
+const CLOUDFLARE_HOLDERS = [...DEPLOYERS, SECRETS_OPS];
 
 describe('B3 production deployment governance (static workflow checks)', () => {
   it('1-2. pull-request and main-push CI contains no deploy step, no Cloudflare credential and no secret reference', () => {
@@ -38,9 +40,21 @@ describe('B3 production deployment governance (static workflow checks)', () => {
   });
 
   it('only the explicitly listed manual deploy workflows contain any deployment command', () => {
-    for (const f of files.filter(x => !DEPLOYERS.includes(x))) {
+    for (const f of files.filter(x => !CLOUDFLARE_HOLDERS.includes(x))) {
       expect(code(f), f).not.toMatch(/wrangler-action|wrangler deploy|pnpm run deploy|opennextjs-cloudflare deploy|secrets\.CLOUDFLARE/);
     }
+  });
+
+  it('the staging secrets workflow is manual-only, main-only, staging-only, never deploys and never prints a value', () => {
+    const f = SECRETS_OPS;
+    expect(onBlock(f)).toMatch(/^ {2}workflow_dispatch:/m);
+    expect(onBlock(f)).not.toMatch(/push:|pull_request|schedule:/);
+    expect(code(f)).toMatch(/if: github\.ref == 'refs\/heads\/main'/);
+    expect(code(f)).toMatch(/environment: staging/);
+    expect(code(f)).not.toMatch(/environment: production|PRODUCTION|wrangler-action|wrangler deploy|opennextjs-cloudflare deploy|db:migrate|drizzle-kit/);
+    expect(code(f)).not.toMatch(/--env production|--env prod\b/);
+    expect(code(f)).toContain('::add-mask::');
+    expect(code(f)).not.toMatch(/echo "?\$v|echo "?\$\{v|set -x/);
   });
 
   it('no workflow can be triggered by pull_request_target, workflow_run or repository_dispatch (no bypass path)', () => {
@@ -220,7 +234,7 @@ describe('B3 production deployment governance (static workflow checks)', () => {
 
   it('Cloudflare credentials are referenced only by the listed protected deploy workflows; staging and production use separate environments', () => {
     const holders = files.filter(f => /secrets\.CLOUDFLARE/.test(code(f))).sort();
-    expect(holders).toEqual([...DEPLOYERS].sort());
+    expect(holders).toEqual([...CLOUDFLARE_HOLDERS].sort());
     expect(code('deploy-staging.yml')).toMatch(/environment: staging/);
     expect(code('deploy-staging.yml')).not.toMatch(/environment: production/);
     for (const j of jobNames(RELEASE).filter(x => /secrets\./.test(job(RELEASE, x)))) expect(job(RELEASE, j)).toMatch(/^ {4}environment: production$/m);
