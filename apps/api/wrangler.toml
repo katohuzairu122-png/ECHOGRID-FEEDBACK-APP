@@ -366,6 +366,9 @@ CUSTOMER_SESSION_ABSOLUTE_TTL_SECONDS = "2592000"
 # Owner decisions CA-02 (approved 2026-11-16): idle limit 30 minutes (must stay <= the absolute lifetime), step-up window 5 minutes.
 CUSTOMER_SESSION_IDLE_TTL_SECONDS = "1800"
 CUSTOMER_STEP_UP_WINDOW_SECONDS = "300"
+# OD-26 (owner-authorized 2026-12-03, STAGING ONLY): customer password recovery. Needs the dedicated CUSTOMER_RECOVERY_HMAC_SECRET secret
+# (provisioned by the staging-customer-auth-secrets workflow). Must be "true" on BOTH staging Workers. Production stays off.
+CUSTOMER_RECOVERY_ENABLED = "true"
 
 [env.staging.secrets]
 required = [
