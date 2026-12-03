@@ -17,6 +17,7 @@
       "automation": "Automatización",
       "kiosks": "Quioscos",
       "segments": "Segmentos",
+      "analytics": "Analítica",
       "integrations": "Integraciones"
     },
     "accounts": {
@@ -1739,6 +1740,42 @@
         "FAILED": "Algo salió mal. Inténtalo de nuevo."
       }
     }
+  },
+  "loyaltyAnalytics": {
+    "title": "Analítica",
+    "subtitle": "Las cifras verificadas provienen solo de compras confirmadas. Las estimaciones son proyecciones etiquetadas. Los escaneos y registros son interés, nunca ventas.",
+    "unavailable": "La analítica aún no está disponible.",
+    "from": "Desde",
+    "to": "Hasta",
+    "apply": "Aplicar",
+    "periodNote": "Los días se cuentan en UTC; se incluye el día final.",
+    "verifiedTitle": "Ventas verificadas",
+    "verifiedBadge": "Verificado",
+    "verifiedHelp": "Solo compras confirmadas y registradas. Las compras reembolsadas y revertidas se excluyen y se listan aparte.",
+    "confirmedTotal": "Total confirmado",
+    "confirmedPurchases": "Compras confirmadas",
+    "confirmedCustomers": "Clientes",
+    "excluded": "Excluido",
+    "excludedLine": "{refunded} reembolsadas, {reversed} revertidas",
+    "byBranch": "Por sucursal",
+    "byChannel": "Por canal",
+    "withheld": "Oculto para proteger a grupos pequeños de clientes.",
+    "noData": "No hay compras confirmadas en este periodo.",
+    "cell": "{customers, plural, one {# cliente} other {# clientes}} · {total}",
+    "estimateTitle": "Estimaciones",
+    "estimateBadge": "Estimación",
+    "estimateHelp": "Son proyecciones o valores derivados, no ventas registradas. Cada una indica cómo se calculó.",
+    "estimate": {
+      "averageConfirmedPerCustomer": "Gasto confirmado medio por cliente",
+      "projectedPeriodConfirmedTotal": "Total proyectado del periodo completo"
+    },
+    "notEnoughData": "datos insuficientes",
+    "engagementTitle": "Interacción",
+    "engagementBadge": "No es una venta",
+    "engagementHelp": "Un escaneo QR o registro indica interés o una visita. Nunca prueba una compra ni se suma a las ventas.",
+    "qrScans": "Escaneos QR",
+    "checkIns": "Registros",
+    "engagementNone": "Las cifras de interacción aún no están conectadas."
   },
   "integrationsCentre": {
     "title": "Integraciones",

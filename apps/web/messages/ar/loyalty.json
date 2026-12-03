@@ -17,6 +17,7 @@
       "automation": "الأتمتة",
       "kiosks": "الأكشاك",
       "segments": "الشرائح",
+      "analytics": "التحليلات",
       "integrations": "التكاملات"
     },
     "accounts": {
@@ -1739,6 +1740,42 @@
         "FAILED": "حدث خطأ. حاول مرة أخرى."
       }
     }
+  },
+  "loyaltyAnalytics": {
+    "title": "التحليلات",
+    "subtitle": "الأرقام الموثّقة تأتي من المشتريات المؤكدة فقط. التقديرات توقعات موسومة. المسح وتسجيل الحضور اهتمام وليس مبيعات.",
+    "unavailable": "التحليلات غير متاحة بعد.",
+    "from": "من",
+    "to": "إلى",
+    "apply": "تطبيق",
+    "periodNote": "تُحتسب الأيام بالتوقيت العالمي؛ ويشمل اليوم الأخير.",
+    "verifiedTitle": "المبيعات الموثّقة",
+    "verifiedBadge": "موثّق",
+    "verifiedHelp": "المشتريات المؤكدة المسجّلة فقط. المشتريات المستردّة والمعكوسة مستبعدة وتُعرض منفصلة.",
+    "confirmedTotal": "الإجمالي المؤكد",
+    "confirmedPurchases": "المشتريات المؤكدة",
+    "confirmedCustomers": "العملاء",
+    "excluded": "المستبعد",
+    "excludedLine": "{refunded} مستردّة، {reversed} معكوسة",
+    "byBranch": "حسب الفرع",
+    "byChannel": "حسب القناة",
+    "withheld": "محجوب لحماية المجموعات الصغيرة من العملاء.",
+    "noData": "لا مشتريات مؤكدة في هذه الفترة.",
+    "cell": "{customers, plural, one {عميل #} other {# عملاء}} · {total}",
+    "estimateTitle": "التقديرات",
+    "estimateBadge": "تقدير",
+    "estimateHelp": "هذه توقعات أو قيم مشتقة وليست مبيعات مسجّلة. يوضّح كل منها طريقة حسابه.",
+    "estimate": {
+      "averageConfirmedPerCustomer": "متوسط الإنفاق المؤكد لكل عميل",
+      "projectedPeriodConfirmedTotal": "الإجمالي المتوقع للفترة كاملة"
+    },
+    "notEnoughData": "لا توجد بيانات كافية",
+    "engagementTitle": "التفاعل",
+    "engagementBadge": "ليس بيعاً",
+    "engagementHelp": "مسح رمز QR أو تسجيل الحضور يدل على الاهتمام أو الزيارة. لا يثبت شراءً ولا يُضاف إلى المبيعات أبداً.",
+    "qrScans": "عمليات مسح QR",
+    "checkIns": "تسجيلات الحضور",
+    "engagementNone": "أرقام التفاعل غير موصولة بعد."
   },
   "integrationsCentre": {
     "title": "التكاملات",
