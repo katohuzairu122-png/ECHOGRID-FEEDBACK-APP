@@ -20,7 +20,7 @@ export default async function LoyaltyAnalyticsPage({ searchParams }: { searchPar
   const t = await getTranslations('loyalty.loyaltyAnalytics');
   const format = await getFormatter();
   const sp = await searchParams;
-  const period = resolvePeriod(sp.from, sp.to, new Date());
+  const period = resolvePeriod(sp.from, sp.to, new Date(), business.defaultTimezone);
   const money = (text: string) => format.number(Number(text), { style: 'currency', currency: business.defaultCurrency });
 
   const shell = (body: React.ReactNode) => (
@@ -37,7 +37,7 @@ export default async function LoyaltyAnalyticsPage({ searchParams }: { searchPar
 
   let data: LoyaltyAnalyticsDto;
   try {
-    const q = new URLSearchParams({ from: period.from.toISOString(), to: period.to.toISOString() });
+    const q = new URLSearchParams({ fromDate: period.fromDay, toDate: period.toDay });
     data = await apiFetch<LoyaltyAnalyticsDto>(`/loyalty-analytics/summary?${q.toString()}`, { businessId: business.id });
   } catch (error) {
     if (error instanceof ApiError && error.status === 403) return <RestrictedPanel variant="forbidden" />;
@@ -67,7 +67,7 @@ export default async function LoyaltyAnalyticsPage({ searchParams }: { searchPar
         <label className="flex flex-col text-sm">{t('from')}<input type="date" name="from" defaultValue={period.fromDay} className="rounded-md border p-2" /></label>
         <label className="flex flex-col text-sm">{t('to')}<input type="date" name="to" defaultValue={period.toDay} className="rounded-md border p-2" /></label>
         <button type="submit" className="rounded-md border px-3 py-2 text-sm font-medium">{t('apply')}</button>
-        <p className="w-full text-xs text-neutral-500">{t('periodNote')}</p>
+        <p className="w-full text-xs text-neutral-500">{t('periodNote', { timezone: data.period.timezone })}</p>
       </form>
 
       <section aria-labelledby="an-verified" className="flex flex-col gap-3 rounded-lg border p-4" data-testid="analytics-verified">
@@ -94,7 +94,7 @@ export default async function LoyaltyAnalyticsPage({ searchParams }: { searchPar
         <h2 id="an-engagement" className="text-lg font-semibold">{t('engagementTitle')} <span className="ms-2 rounded bg-sky-100 px-2 py-0.5 text-xs font-medium">{t('engagementBadge')}</span></h2>
         <p className="text-sm text-neutral-600">{t('engagementHelp')}</p>
         {data.engagement ? (
-          <dl className="grid grid-cols-2 gap-3 text-sm"><div><dt className="text-neutral-500">{t('qrScans')}</dt><dd className="text-lg font-semibold">{format.number(data.engagement.qrScans)}</dd></div><div><dt className="text-neutral-500">{t('checkIns')}</dt><dd className="text-lg font-semibold">{format.number(data.engagement.checkIns)}</dd></div></dl>
+          <dl className="grid grid-cols-2 gap-3 text-sm"><div><dt className="text-neutral-500">{t('qrScans')}</dt><dd className="text-lg font-semibold">{data.engagement.qrScans === null ? <span className="text-sm font-normal text-neutral-500" data-testid="engagement-unavailable-qr">{t('metricUnavailable')}</span> : format.number(data.engagement.qrScans)}</dd></div><div><dt className="text-neutral-500">{t('checkIns')}</dt><dd className="text-lg font-semibold">{data.engagement.checkIns === null ? <span className="text-sm font-normal text-neutral-500">{t('metricUnavailable')}</span> : format.number(data.engagement.checkIns)}</dd></div></dl>
         ) : <p className="text-sm text-neutral-500" data-testid="analytics-no-engagement">{t('engagementNone')}</p>}
       </section>
     </>,

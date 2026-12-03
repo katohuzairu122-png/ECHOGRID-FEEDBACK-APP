@@ -1777,7 +1777,8 @@
     "engagementHelp": "مسح رمز QR أو تسجيل الحضور يدل على الاهتمام أو الزيارة. لا يثبت شراءً ولا يُضاف إلى المبيعات أبداً.",
     "qrScans": "عمليات مسح QR",
     "checkIns": "تسجيلات الحضور",
-    "engagementNone": "أرقام التفاعل غير موصولة بعد."
+    "engagementNone": "أرقام التفاعل غير موصولة بعد.",
+    "metricUnavailable": "غير مسجَّل"
   },
   "communicationsCentre": {
     "title": "الاتصالات",

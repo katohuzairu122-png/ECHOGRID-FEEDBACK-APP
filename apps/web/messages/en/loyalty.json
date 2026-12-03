@@ -1777,7 +1777,8 @@
     "engagementHelp": "A QR scan or check-in shows interest or a visit. It never proves a purchase and is never added to sales.",
     "qrScans": "QR scans",
     "checkIns": "Check-ins",
-    "engagementNone": "Engagement figures are not connected yet."
+    "engagementNone": "Engagement figures are not connected yet.",
+    "metricUnavailable": "Not recorded"
   },
   "communicationsCentre": {
     "title": "Communications",

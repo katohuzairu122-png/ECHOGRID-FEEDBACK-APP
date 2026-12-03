@@ -23,7 +23,8 @@ export interface PurchaseFact {
   readonly amount: string;
 }
 
-export interface EngagementCounts { readonly qrScans: number; readonly checkIns: number }
+/** A count the platform does not record is passed as null: it is reported as unavailable, never as zero. */
+export interface EngagementCounts { readonly qrScans: number | null; readonly checkIns: number | null }
 
 export interface PeriodContext {
   /** Whole days of the reporting period that have already elapsed, and the period's total whole days. Both caller-supplied (this module has no clock). */
@@ -42,7 +43,7 @@ export interface VerifiedFigures {
 
 export interface EstimateFigure { readonly basis: 'estimate'; readonly valueMilli: bigint; readonly assumption: string }
 
-export interface EngagementFigures { readonly basis: 'engagement'; readonly countsAsSale: false; readonly qrScans: number; readonly checkIns: number; readonly note: string }
+export interface EngagementFigures { readonly basis: 'engagement'; readonly countsAsSale: false; readonly qrScans: number | null; readonly checkIns: number | null; readonly unavailable: readonly ('qrScans' | 'checkIns')[]; readonly note: string }
 
 export interface Breakdown { readonly basis: 'verified'; readonly withheld: boolean; readonly cells: readonly AggregateCell[] }
 
@@ -102,9 +103,14 @@ export function summariseLoyaltyAnalytics(
   }
 
   const e = options.engagement;
-  if (e && (!Number.isInteger(e.qrScans) || !Number.isInteger(e.checkIns) || e.qrScans < 0 || e.checkIns < 0)) throw new LoyaltyAnalyticsInputError('Engagement counts must be non-negative integers.');
+  const bad = (n: number | null) => n !== null && (!Number.isInteger(n) || n < 0);
+  if (e && (bad(e.qrScans) || bad(e.checkIns))) throw new LoyaltyAnalyticsInputError('Engagement counts must be non-negative integers or null (unavailable).');
   const engagement: EngagementFigures | null = e
-    ? { basis: 'engagement', countsAsSale: false, qrScans: e.qrScans, checkIns: e.checkIns, note: 'Scans and check-ins show interest or a visit. They are not purchases and are never included in sales figures.' }
+    ? {
+      basis: 'engagement', countsAsSale: false, qrScans: e.qrScans, checkIns: e.checkIns,
+      unavailable: [...(e.qrScans === null ? (['qrScans'] as const) : []), ...(e.checkIns === null ? (['checkIns'] as const) : [])],
+      note: 'Scans and check-ins show interest or a visit. They are not purchases and are never included in sales figures. A figure marked unavailable is not recorded by the platform, not zero.',
+    }
     : null;
 
   return {
