@@ -7,6 +7,11 @@
  *  - if 'other' is still below the threshold, the smallest visible cell is folded into it until it meets the threshold;
  *  - if the whole result cannot reach the threshold it is withheld entirely.
  * `minCellSize` has no default: the caller (an approved privacy policy) must supply it, and it must be at least 2.
+ *
+ * CCP-OD-07 inference protection (optional `maxTopSharePercent`): a cell whose single largest contributor supplies more than that share of the cell's money is treated
+ * exactly like a too-small cell (folded into 'other'), because publishing it would reveal that one customer's spend. The 'other' bucket must pass the same test, and
+ * the whole result is withheld when it cannot. Both rules are applied to the SAME cell set, so suppression is complementary: no suppressed cell can be recovered by
+ * subtracting the published ones from anything this module returns.
  */
 import { toMilli } from '../loyalty/money-storage';
 
@@ -20,36 +25,54 @@ export class AnalyticsPolicyError extends Error {}
 
 export const OTHER_KEY = 'other';
 
-export function aggregate(facts: readonly AnalyticsFact[], minCellSize: number): AggregateResult {
-  if (!Number.isInteger(minCellSize) || minCellSize < 2) throw new AnalyticsPolicyError('minCellSize must be an integer of at least 2 and is required');
+export interface AggregateOptions {
+  /** Largest share (whole percent, 1-99) of a cell's money one customer may supply before the cell is suppressed. Absent = no dominance rule. */
+  readonly maxTopSharePercent?: number | undefined;
+}
 
-  const groups = new Map<string, { customers: Set<string>; total: bigint }>();
+type Spend = Map<string, bigint>;
+const addSpend = (into: Spend, from: Spend): void => { for (const [c, v] of from) into.set(c, (into.get(c) ?? 0n) + v); };
+const sumSpend = (m: Spend): bigint => { let t = 0n; for (const v of m.values()) t += v; return t; };
+
+/** A cell is publishable when it has enough distinct customers and (if a dominance rule applies) no customer supplies more than the allowed share of its money. */
+function publishable(spend: Spend, total: bigint, minCellSize: number, maxTopSharePercent: number | undefined): boolean {
+  if (spend.size < minCellSize) return false;
+  if (maxTopSharePercent === undefined || total <= 0n) return true;
+  let top = 0n;
+  for (const v of spend.values()) if (v > top) top = v;
+  return top * 100n <= total * BigInt(maxTopSharePercent);
+}
+
+export function aggregate(facts: readonly AnalyticsFact[], minCellSize: number, options: AggregateOptions = {}): AggregateResult {
+  if (!Number.isInteger(minCellSize) || minCellSize < 2) throw new AnalyticsPolicyError('minCellSize must be an integer of at least 2 and is required');
+  const share = options.maxTopSharePercent;
+  if (share !== undefined && (!Number.isInteger(share) || share < 1 || share > 99)) throw new AnalyticsPolicyError('maxTopSharePercent must be a whole number from 1 to 99');
+
+  const groups = new Map<string, Spend>();
   for (const f of facts) {
     if (f.dimension === OTHER_KEY) throw new AnalyticsPolicyError(`dimension value '${OTHER_KEY}' is reserved`);
-    const g = groups.get(f.dimension) ?? { customers: new Set<string>(), total: 0n };
-    g.customers.add(f.customerId);
-    g.total += toMilli(f.amount);
+    const g = groups.get(f.dimension) ?? new Map<string, bigint>();
+    g.set(f.customerId, (g.get(f.customerId) ?? 0n) + toMilli(f.amount));
     groups.set(f.dimension, g);
   }
 
-  let visible: { key: string; customerSet: Set<string>; total: bigint }[] = [];
-  const other = { customerSet: new Set<string>(), total: 0n, used: false };
-  for (const [key, g] of groups) {
-    if (g.customers.size >= minCellSize) visible.push({ key, customerSet: g.customers, total: g.total });
-    else { g.customers.forEach((c) => other.customerSet.add(c)); other.total += g.total; other.used = true; }
+  const visible: { key: string; spend: Spend; total: bigint }[] = [];
+  const other: { spend: Spend; used: boolean } = { spend: new Map(), used: false };
+  for (const [key, spend] of groups) {
+    const total = sumSpend(spend);
+    if (publishable(spend, total, minCellSize, share)) visible.push({ key, spend, total });
+    else { addSpend(other.spend, spend); other.used = true; }
   }
   // Fold the smallest visible cell into 'other' until 'other' is safe (or nothing is left to fold).
-  visible.sort((a, b) => a.customerSet.size - b.customerSet.size || a.key.localeCompare(b.key));
-  while (other.used && other.customerSet.size < minCellSize && visible.length > 0) {
-    const smallest = visible.shift()!;
-    smallest.customerSet.forEach((c) => other.customerSet.add(c));
-    other.total += smallest.total;
+  visible.sort((a, b) => a.spend.size - b.spend.size || a.key.localeCompare(b.key));
+  while (other.used && !publishable(other.spend, sumSpend(other.spend), minCellSize, share) && visible.length > 0) {
+    addSpend(other.spend, visible.shift()!.spend);
   }
-  if (other.used && other.customerSet.size < minCellSize) return { cells: [], withheld: true };
+  if (other.used && !publishable(other.spend, sumSpend(other.spend), minCellSize, share)) return { cells: [], withheld: true };
 
   const cells: AggregateCell[] = visible
     .sort((a, b) => a.key.localeCompare(b.key))
-    .map((v) => ({ key: v.key, customers: v.customerSet.size, totalMilli: v.total }));
-  if (other.used) cells.push({ key: OTHER_KEY, customers: other.customerSet.size, totalMilli: other.total });
+    .map((v) => ({ key: v.key, customers: v.spend.size, totalMilli: v.total }));
+  if (other.used) cells.push({ key: OTHER_KEY, customers: other.spend.size, totalMilli: sumSpend(other.spend) });
   return { cells, withheld: false };
 }
