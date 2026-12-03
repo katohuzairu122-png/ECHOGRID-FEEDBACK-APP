@@ -20,6 +20,9 @@ const PATHS: { flag: string; method: string; path: string }[] = [
   { flag: 'INTEGRATIONS_ENABLED', method: 'GET', path: '/api/v1/integrations' },
   { flag: 'INTEGRATIONS_ENABLED', method: 'POST', path: '/api/v1/integrations/email_resend/connect-sandbox' },
   { flag: 'LOYALTY_ANALYTICS_ENABLED', method: 'GET', path: '/api/v1/loyalty-analytics/summary' },
+  { flag: 'LOYALTY_PROMOTIONS_ENABLED', method: 'GET', path: '/api/v1/loyalty-promotions' },
+  { flag: 'LOYALTY_PROMOTIONS_ENABLED', method: 'POST', path: '/api/v1/loyalty-promotions' },
+  { flag: 'LOYALTY_PROMOTIONS_ENABLED', method: 'POST', path: '/api/v1/loyalty-promotions/00000000-0000-4000-8000-000000000000/activate' },
   { flag: 'COMMUNICATIONS_ENABLED', method: 'GET', path: '/api/v1/communications/campaigns' },
   { flag: 'COMMUNICATIONS_ENABLED', method: 'GET', path: '/api/v1/customer-communications/consent' },
 ];

@@ -185,6 +185,8 @@ DECLARE
     ['partner_program_enrollments', 'INSERT, SELECT'],
     ['password_reset_tokens', 'INSERT, SELECT, UPDATE'],
     ['permissions', 'INSERT, SELECT'],
+    ['promotion_award_records', 'INSERT, SELECT, UPDATE'],
+    ['promotions', 'INSERT, SELECT, UPDATE'],
     ['qr_codes', 'INSERT, SELECT, UPDATE'],
     ['qr_scan_events', 'INSERT, SELECT'],
     ['qualification_evidence_consumptions', 'INSERT, SELECT'],
