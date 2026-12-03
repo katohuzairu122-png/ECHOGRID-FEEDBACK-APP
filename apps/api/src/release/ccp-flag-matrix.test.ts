@@ -21,6 +21,8 @@ const PATHS: { flag: string; method: string; path: string }[] = [
   { flag: 'INTEGRATIONS_ENABLED', method: 'POST', path: '/api/v1/integrations/email_resend/connect-sandbox' },
   { flag: 'LOYALTY_ANALYTICS_ENABLED', method: 'GET', path: '/api/v1/loyalty-analytics/summary' },
   { flag: 'COMMUNICATIONS_ENABLED', method: 'GET', path: '/api/v1/communications/campaigns' },
+  { flag: 'COMMUNICATIONS_ENABLED', method: 'POST', path: '/api/v1/communications/campaigns/preview' },
+  { flag: 'COMMUNICATIONS_ENABLED', method: 'POST', path: '/api/v1/communications/campaigns/estimate' },
   { flag: 'COMMUNICATIONS_ENABLED', method: 'GET', path: '/api/v1/customer-communications/consent' },
 ];
 
