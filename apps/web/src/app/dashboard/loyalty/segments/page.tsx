@@ -20,7 +20,7 @@ export default async function LoyaltySegmentsPage({ searchParams }: { searchPara
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  const t = await getTranslations('rfmSegments');
+  const t = await getTranslations('loyalty.rfmSegments');
   const format = await getFormatter();
   const { segment: rawSegment } = await searchParams;
   const segment = isSegment(rawSegment) ? rawSegment : undefined;
