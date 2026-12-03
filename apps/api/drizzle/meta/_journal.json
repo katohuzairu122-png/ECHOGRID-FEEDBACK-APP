@@ -911,6 +911,13 @@
       "when": 1796270716532,
       "tag": "0129_integration_connections",
       "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1796272089719,
+      "tag": "0130_automation_ingest_checkpoints",
+      "breakpoints": true
     }
   ]
 }
