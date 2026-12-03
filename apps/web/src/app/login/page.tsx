@@ -1,124 +1,60 @@
-'use client';
-
-import { useActionState, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import { unifiedSignInAction, type UnifiedSignInState } from '@/lib/actions/unified-auth';
-import { Button, Input, Label } from '@/components/ui';
-import { LandingIcon } from '@/components/landing/landing-icon';
-import { AuthSplitLayout } from '@/components/auth/auth-split-layout';
+import { getTranslations } from 'next-intl/server';
+import { Logo } from '@/components/brand';
+import { buttonVariants } from '@/components/ui';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
+import { cn } from '@/lib/utils';
 import { safeInternalPath } from '@/lib/safe-redirect';
-import styles from './login.module.css';
+import { LoginForm } from './login-form';
 
-const initialState: UnifiedSignInState = {};
+/**
+ * LOGIN-CHOOSER-01: signing in asks FIRST which kind of account the person has. A business account continues to the existing sign-in form
+ * (unchanged, at /login?role=business); a customer goes to the customer sign-in at /loyalty/login. Redirect and deep-link entries that
+ * carry ?next= (an expired session, a team invitation) go straight to the form so they are never interrupted, as does ?role=business.
+ * The landing-page entry chooser (/signup) is a different surface and is untouched.
+ */
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ role?: string; next?: string }> }) {
+  const { role, next } = await searchParams;
+  if (role === 'business' || (typeof next === 'string' && safeInternalPath(next, '') !== '')) return <LoginForm />;
 
-export default function LoginPage() {
-  const [next, setNext] = useState('/dashboard');
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('next');
-    setNext(safeInternalPath(requested, '/dashboard'));
-  }, []);
-  const [state, formAction, pending] = useActionState(unifiedSignInAction, initialState);
-  const [showPassword, setShowPassword] = useState(false);
-  const errorRef = useRef<HTMLParagraphElement>(null);
-  // CX-25: one sign-in for customers and businesses. The server action returns an error CODE (never raw API text), so every
-  // failure reads the same whichever kind of account the email belongs to.
-  const t = useTranslations('auth.login');
-  const error = state.error ? t(`errors.${state.error}`) : undefined;
-  // The action set the HttpOnly cookies; load the server-chosen destination as a fresh document.
-  useEffect(() => {
-    if (state.success && state.next) window.location.assign(state.next);
-  }, [state]);
-  useEffect(() => {
-    if (error) errorRef.current?.focus();
-  }, [state, error]);
-
+  const t = await getTranslations('auth.loginChooser');
   return (
-    <AuthSplitLayout eyebrow={t('formEyebrow')} title={t('title')} description={t('description')}>
-      <form action={formAction} className={styles.form} aria-busy={pending}>
-        <input type="hidden" name="next" value={next} />
-        <div className={styles.field}>
-          <Label htmlFor="email">{t('emailLabel')}</Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            placeholder="you@example.com"
-            className={styles.input}
-            disabled={pending}
-            required
-          />
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 px-4 py-8 sm:px-8">
+      <Logo variant="full" iconSize={40} />
+      <div className="w-full max-w-3xl">
+        <h1 className="text-center text-2xl font-semibold text-neutral-900">{t('title')}</h1>
+        <p className="mt-2 text-center text-sm text-neutral-600">{t('description')}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <Card className="flex flex-col">
+            <CardHeader>
+              <CardTitle>{t('businessTitle')}</CardTitle>
+              <CardDescription>{t('businessBody')}</CardDescription>
+            </CardHeader>
+            <CardContent className="mt-auto flex flex-col gap-2">
+              <Link href="/login?role=business" className={cn(buttonVariants(), 'w-full')}>
+                {t('businessCta')}
+              </Link>
+            </CardContent>
+          </Card>
+          <Card className="flex flex-col">
+            <CardHeader>
+              <CardTitle>{t('customerTitle')}</CardTitle>
+              <CardDescription>{t('customerBody')}</CardDescription>
+            </CardHeader>
+            <CardContent className="mt-auto flex flex-col gap-2">
+              <Link href="/loyalty/login" className={cn(buttonVariants(), 'w-full')}>
+                {t('customerCta')}
+              </Link>
+            </CardContent>
+          </Card>
         </div>
-        <div className={styles.field}>
-          <div className={styles.passwordLabel}>
-            <Label htmlFor="password">{t('passwordLabel')}</Label>
-            <Link href="/forgot-password" className={styles.textLink}>
-              {t('forgotPasswordLink')}
-            </Link>
-          </div>
-          <div className={styles.passwordInput}>
-            <Input
-              id="password"
-              name="password"
-              type={showPassword ? 'text' : 'password'}
-              autoComplete="current-password"
-              className={styles.input}
-              disabled={pending}
-              required
-            />
-            <Button
-              type="button"
-              variant="ghost"
-              className={styles.visibilityToggle}
-              aria-label={t(showPassword ? 'hidePassword' : 'showPassword')}
-              aria-controls="password"
-              aria-pressed={showPassword}
-              disabled={pending}
-              onClick={() => setShowPassword(!showPassword)}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                <circle cx="12" cy="12" r="3" />
-                {showPassword && <path d="m3 3 18 18" />}
-              </svg>
-            </Button>
-          </div>
-        </div>
-        {error && (
-          <p ref={errorRef} role="alert" tabIndex={-1} className={styles.error}>
-            {error}
-          </p>
-        )}
-        <Button type="submit" disabled={pending} className={styles.submit}>
-          {pending && <span className={styles.spinner} aria-hidden="true" />}
-          {pending ? t('submitPending') : t('submit')}
-          {!pending && <LandingIcon name="arrow" width={20} height={20} />}
-        </Button>
-      </form>
-      <p className={styles.signup}>
-        {t('noAccount')}{' '}
-        <Link
-          href={
-            next.startsWith('/invite/') ? `/signup?next=${encodeURIComponent(next)}` : '/signup'
-          }
-          className={styles.textLink}
-        >
-          {t('signupLink')}
-        </Link>
-      </p>
-    </AuthSplitLayout>
+        <p className="mt-6 text-center text-sm text-neutral-500">
+          {t('noAccount')}{' '}
+          <Link href="/signup" className="font-medium text-brand-700 hover:underline">
+            {t('createAccount')}
+          </Link>
+        </p>
+      </div>
+    </main>
   );
 }
