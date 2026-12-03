@@ -362,3 +362,51 @@
   font-size: 13px;
   color: #5b6b80;
 }
+
+/* STG-REPAIR-02 (OD-23): Night mode for the sign-in form panel. The brand panel was already dark; the form panel stayed white in Night mode.
+   Colours are the approved workspace Night tokens in globals.css ([data-ws-theme='dark']); Day mode is unchanged. The contrast pairs are
+   asserted by login-night-theme.test.ts, which reads THIS block. */
+:global(html[data-theme='dark']) .page {
+  color: #eef7fb;
+  background: #031824;
+}
+:global(html[data-theme='dark']) .backLink,
+:global(html[data-theme='dark']) .formHeader > p:last-child,
+:global(html[data-theme='dark']) .signup,
+:global(html[data-theme='dark']) .footer,
+:global(html[data-theme='dark']) .visibilityToggle {
+  color: #a3bfcd;
+}
+:global(html[data-theme='dark']) .formEyebrow,
+:global(html[data-theme='dark']) .textLink,
+:global(html[data-theme='dark']) .backLink:hover,
+:global(html[data-theme='dark']) .footer a:hover {
+  color: #25e9b0;
+}
+:global(html[data-theme='dark']) .page .input {
+  color: #eef7fb;
+  background: #071f2e;
+  border-color: #1a4157;
+}
+:global(html[data-theme='dark']) .page .input::placeholder {
+  color: #86a6b8;
+}
+:global(html[data-theme='dark']) .error {
+  color: #fecaca;
+  background: #3b1219;
+  border-color: #7f1d1d;
+}
+:global(html[data-theme='dark']) .error:focus {
+  outline-color: #fecaca;
+}
+:global(html[data-theme='dark']) .page a:focus-visible {
+  outline-color: #25e9b0;
+}
+:global(html[data-theme='dark']) .page label {
+  color: #eef7fb;
+}
+:global(html[data-theme='dark']) .page select {
+  color: #eef7fb;
+  background: #071f2e;
+  border-color: #1a4157;
+}
