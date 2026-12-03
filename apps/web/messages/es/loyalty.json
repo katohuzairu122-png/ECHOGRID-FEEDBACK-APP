@@ -1776,7 +1776,8 @@
     "engagementHelp": "Un escaneo QR o registro indica interés o una visita. Nunca prueba una compra ni se suma a las ventas.",
     "qrScans": "Escaneos QR",
     "checkIns": "Registros",
-    "engagementNone": "Las cifras de interacción aún no están conectadas."
+    "engagementNone": "Las cifras de interacción aún no están conectadas.",
+    "metricUnavailable": "No registrado"
   },
   "communicationsCentre": {
     "title": "Comunicaciones",

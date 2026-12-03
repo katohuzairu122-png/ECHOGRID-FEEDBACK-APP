@@ -1776,7 +1776,8 @@
     "engagementHelp": "Un scan QR ou un pointage montre de l'intérêt ou une visite. Il ne prouve jamais un achat et n'est jamais ajouté aux ventes.",
     "qrScans": "Scans QR",
     "checkIns": "Pointages",
-    "engagementNone": "Les chiffres d'engagement ne sont pas encore connectés."
+    "engagementNone": "Les chiffres d'engagement ne sont pas encore connectés.",
+    "metricUnavailable": "Non enregistré"
   },
   "communicationsCentre": {
     "title": "Communications",
