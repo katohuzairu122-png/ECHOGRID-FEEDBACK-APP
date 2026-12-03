@@ -369,6 +369,9 @@ CUSTOMER_STEP_UP_WINDOW_SECONDS = "300"
 # OD-26 (owner-authorized 2026-12-03, STAGING ONLY): customer password recovery. Needs the dedicated CUSTOMER_RECOVERY_HMAC_SECRET secret
 # (provisioned by the staging-customer-auth-secrets workflow). Must be "true" on BOTH staging Workers. Production stays off.
 CUSTOMER_RECOVERY_ENABLED = "true"
+# OD-29 (owner-authorized 2026-12-03, STAGING ONLY): kiosk terminals. Needs the dedicated KIOSK_CREDENTIAL_PEPPER secret (provisioned by the
+# staging-customer-auth-secrets workflow) and migration 0128 (applied on staging). Production stays off.
+KIOSK_ENABLED = "true"
 
 [env.staging.secrets]
 required = [
