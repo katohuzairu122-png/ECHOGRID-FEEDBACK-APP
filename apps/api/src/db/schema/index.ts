@@ -105,3 +105,4 @@ export * from './automation';
 export * from './communications';
 export * from './kiosk';
 export * from './integration-connections';
+export * from './automation-ingest-checkpoints';
