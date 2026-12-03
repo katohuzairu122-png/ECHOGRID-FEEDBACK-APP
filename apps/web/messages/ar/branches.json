@@ -33,7 +33,13 @@
     },
     "slugFixedHint": "يتم إنشاء عنوان الويب تلقائياً ولا يتغير.",
     "timezoneSearchLabel": "البحث في المناطق الزمنية",
-    "timezoneSearchPlaceholder": "اكتب اسم مدينة أو منطقة"
+    "timezoneSearchPlaceholder": "اكتب اسم مدينة أو منطقة",
+    "nextStep": {
+      "title": "تم إنشاء الفرع",
+      "description": "{name} جاهز. أنشئ الآن حساب أمين صندوق لهذا الفرع ليتمكن من تسجيل الدخول واستخدام رمز QR الخاص بالفرع لخدمة العملاء.",
+      "createCashier": "إنشاء أمين صندوق",
+      "notNow": "ليس الآن"
+    }
   },
   "delete": {
     "button": "حذف",

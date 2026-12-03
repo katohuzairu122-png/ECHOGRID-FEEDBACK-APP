@@ -19,7 +19,8 @@
       "segments": "الشرائح",
       "analytics": "التحليلات",
       "communications": "الاتصالات",
-      "integrations": "التكاملات"
+      "integrations": "التكاملات",
+      "cashiers": "أمناء الصندوق"
     },
     "accounts": {
       "emptyTitle": "لا يوجد أعضاء في برنامج الولاء بعد",

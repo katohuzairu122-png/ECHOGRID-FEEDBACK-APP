@@ -33,7 +33,13 @@
     },
     "slugFixedHint": "L’adresse web est créée automatiquement et ne change pas.",
     "timezoneSearchLabel": "Rechercher un fuseau horaire",
-    "timezoneSearchPlaceholder": "Saisissez une ville ou une région"
+    "timezoneSearchPlaceholder": "Saisissez une ville ou une région",
+    "nextStep": {
+      "title": "Établissement créé",
+      "description": "{name} est prêt. Créez maintenant un compte caissier pour cet établissement afin qu’il puisse se connecter et utiliser le code QR de l’établissement pour servir les clients.",
+      "createCashier": "Créer un caissier",
+      "notNow": "Plus tard"
+    }
   },
   "delete": {
     "button": "Supprimer",

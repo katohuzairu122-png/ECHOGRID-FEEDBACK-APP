@@ -13,7 +13,12 @@ import { CashierAccountsView } from './cashier-accounts-view';
  * (Owner and Admin by default; a Manager only if the Owner granted it). Presentation only: every call below and every action
  * is authorised again by the API, which also demands a fresh administrator password for each change.
  */
-export default async function CashierAccountsPage() {
+export default async function CashierAccountsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ branch?: string }>;
+} = {}) {
+  const initialBranchId = (await searchParams)?.branch;
   const t = await getTranslations('cashier.dashboard.accounts');
   const access = await getMyAccess();
   if (!access.known) return <RestrictedPanel variant="unavailable" />;
@@ -38,6 +43,7 @@ export default async function CashierAccountsPage() {
         accounts={accounts}
         code={code}
         branches={branches.map((b) => ({ id: b.id, name: b.name }))}
+        {...(initialBranchId ? { initialBranchId } : {})}
       />
     );
   } catch (error) {

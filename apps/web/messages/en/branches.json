@@ -33,7 +33,13 @@
     },
     "slugFixedHint": "The web address is created automatically and does not change.",
     "timezoneSearchLabel": "Search time zones",
-    "timezoneSearchPlaceholder": "Type a city or region"
+    "timezoneSearchPlaceholder": "Type a city or region",
+    "nextStep": {
+      "title": "Branch created",
+      "description": "{name} is ready. Next, create a cashier account for this branch so the cashier can sign in and use the branch QR code to serve customers.",
+      "createCashier": "Create cashier",
+      "notNow": "Not now"
+    }
   },
   "delete": {
     "button": "Delete",

@@ -2,11 +2,13 @@
 
 import { useActionState, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { BranchDto } from '@echo-grid-feedback/shared-types';
 import { createBranchAction, updateBranchAction, type BranchFormState } from '@/lib/actions/branches';
 import {
   Button,
+  buttonVariants,
   Dialog,
   DialogClose,
   DialogContent,
@@ -23,6 +25,8 @@ const initialState: BranchFormState = {};
 interface BranchFormDialogProps {
   /** Present = edit mode (pre-fills the form, PATCHes on submit); absent = create mode. */
   branch?: BranchDto;
+  /** CASH-D01: offer "create a cashier" after a new branch is created (needs cashier:manage). */
+  canManageCashiers?: boolean;
   /**
    * A single element, not arbitrary ReactNode -- Base UI's Dialog.Trigger
    * uses a `render` prop (not Radix's asChild) that clones this element and
@@ -33,7 +37,7 @@ interface BranchFormDialogProps {
   trigger: React.ReactElement<Record<string, unknown>>;
 }
 
-export function BranchFormDialog({ branch, trigger }: BranchFormDialogProps) {
+export function BranchFormDialog({ branch, trigger, canManageCashiers = false }: BranchFormDialogProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const action = branch ? updateBranchAction.bind(null, branch.id) : createBranchAction;
@@ -62,17 +66,47 @@ export function BranchFormDialog({ branch, trigger }: BranchFormDialogProps) {
   // `state` starts as `{}` (no `success` key) both before any submission
   // and would stay indistinguishable from "just succeeded" without this
   // explicit flag -- see BranchFormState in lib/actions/branches.ts.
+  // CASH-D01: a newly created branch keeps the dialog open on a "next step" panel when the user can manage cashiers.
+  const [dismissed, setDismissed] = useState<BranchFormState | null>(null);
+  const nextStep = !branch && canManageCashiers && state.success && state.createdBranchId && dismissed !== state;
   useEffect(() => {
     if (state.success) {
-      setOpen(false);
+      if (!nextStep) setOpen(false);
       router.refresh();
     }
-  }, [router, state.success]);
+  }, [router, state.success, nextStep]);
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) setDismissed(state);
+        setOpen(next);
+      }}
+    >
       <DialogTrigger render={trigger} />
       <DialogContent>
+        {nextStep ? (
+          <div className="flex flex-col gap-4" data-testid="branch-next-step">
+            <DialogTitle>{t('nextStep.title')}</DialogTitle>
+            <DialogDescription>{t('nextStep.description', { name: state.createdBranchName ?? '' })}</DialogDescription>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/dashboard/loyalty/cashiers?branch=${encodeURIComponent(state.createdBranchId as string)}`}
+                className={buttonVariants({ variant: 'primary' })}
+              >
+                {t('nextStep.createCashier')}
+              </Link>
+              <Button type="button" variant="outline" onClick={() => {
+                  setDismissed(state);
+                  setOpen(false);
+                }}>
+                {t('nextStep.notNow')}
+              </Button>
+            </div>
+          </div>
+        ) : (
+        <>
         <DialogTitle>{branch ? t('titleEdit') : t('titleNew')}</DialogTitle>
         <DialogDescription>
           {branch ? t('descriptionEdit', { name: branch.name }) : t('descriptionNew')}
@@ -148,6 +182,8 @@ export function BranchFormDialog({ branch, trigger }: BranchFormDialogProps) {
             </Button>
           </div>
         </form>
+        </>
+        )}
       </DialogContent>
     </Dialog>
   );

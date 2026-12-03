@@ -33,7 +33,13 @@
     },
     "slugFixedHint": "La dirección web se crea automáticamente y no cambia.",
     "timezoneSearchLabel": "Buscar zonas horarias",
-    "timezoneSearchPlaceholder": "Escribe una ciudad o región"
+    "timezoneSearchPlaceholder": "Escribe una ciudad o región",
+    "nextStep": {
+      "title": "Sucursal creada",
+      "description": "{name} está lista. A continuación, crea una cuenta de cajero para esta sucursal para que pueda iniciar sesión y usar el código QR de la sucursal para atender a los clientes.",
+      "createCashier": "Crear cajero",
+      "notNow": "Ahora no"
+    }
   },
   "delete": {
     "button": "Eliminar",
