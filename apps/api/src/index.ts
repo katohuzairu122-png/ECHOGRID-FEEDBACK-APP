@@ -54,6 +54,7 @@ import { promotionRoutes } from './loyalty/promotions/promotion.routes';
 import { automationRoutes } from './automation/automation.routes';
 import { businessAssetRoutes } from './assets/business-asset.routes';
 import { sweepAutomation } from './automation/automation-sweep';
+import { integrationRoutes } from './integrations-centre/integration.routes';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
@@ -250,6 +251,7 @@ api.route('/automation', automationRoutes);
 api.route('/business-assets', businessAssetRoutes);
 // CONT-12: business campaigns and customer marketing consent (synthetic delivery only). Generic 404 unless COMMUNICATIONS_ENABLED === 'true'; needs migration 0127.
 api.route('/loyalty-analytics', loyaltyAnalyticsRoutes);
+api.route('/integrations', integrationRoutes);
 api.route('/communications', communicationRoutes);
 api.route('/customer-communications', customerCommunicationRoutes);
 // CONT-16: kiosk terminals (staff) and the terminal's own /kiosk/checkin. Generic 404 unless KIOSK_ENABLED === 'true'; needs migration 0128.

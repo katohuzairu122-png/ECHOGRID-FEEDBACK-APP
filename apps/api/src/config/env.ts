@@ -321,6 +321,8 @@ export interface Bindings {
   KIOSK_ENABLED?: string | undefined;
   /** CONT-16: secret pepper (at least 32 characters) for the keyed hash of kiosk terminal credentials. Not in wrangler.toml; without it kiosk routes answer 503. */
   KIOSK_CREDENTIAL_PEPPER?: string | undefined;
+  /** CONT-17: integrations management (connection state + credential reference names; no provider is contacted). Exact "true" enables; default off. Needs migration 0129. */
+  INTEGRATIONS_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
   /** TB-02: Tentaship Badges control. Disabled unless exactly "true" (independent of every Community control). Not set in wrangler.toml. */
   TENTASHIP_BADGES_ENABLED?: string | undefined;
