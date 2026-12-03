@@ -66,7 +66,7 @@ Staging-only cutover plan (NOT executed, needs your approval):
 4. Rotation: reset the login password in Neon, update the Hyperdrive origin, redeploy nothing (Hyperdrive reads the origin). Recovery: re-point the binding to the owner config.
 5. Only after a clean staging week consider production, under a separate approval.
 
-## 8. Camera acceptance preparation (OD-24)
+## 5. Camera acceptance preparation (OD-24)
 Staging URLs: cashier `https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev/cashier/login`; web `https://echo-grid-feedback-web-staging.katohuzairu122.workers.dev`; customer QR page after customer sign-in.
 Accounts: cashier A (`stgcashiera`, Business A, Branch A1) and cashier B; credentials are held by the engineer and are shared out of band, not in this repository.
 Kiosk: **not testable**, `KIOSK_ENABLED` is off on staging; enabling needs your approval and a pepper secret.
