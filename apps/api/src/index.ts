@@ -54,6 +54,7 @@ import { promotionRoutes } from './loyalty/promotions/promotion.routes';
 import { automationRoutes } from './automation/automation.routes';
 import { businessAssetRoutes } from './assets/business-asset.routes';
 import { integrationRoutes } from './integrations-centre/integration.routes';
+import { sweepAutomation } from './automation/automation-sweep';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
@@ -637,6 +638,14 @@ async function scheduled(event: ScheduledController, env: Bindings, ctx: Executi
           detail: { cron: event.cron },
         },
         () => sweepExpiredOrphanSettlements(env),
+      ),
+    );
+    // CONT-14: a no-op unless AUTOMATION_ENABLED is exactly "true"; synthetic executor only. Its own waitUntil so it can never stop the sweeps above.
+    ctx.waitUntil(
+      alertOnFailure(
+        env,
+        { event: 'cron.automation_sweep_failed', severity: 'warning', message: 'The automation sweep failed.', detail: { cron: event.cron } },
+        async () => { await sweepAutomation(env); },
       ),
     );
     return;
