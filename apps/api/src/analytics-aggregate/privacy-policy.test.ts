@@ -58,9 +58,11 @@ describe('CCP-OD-07 inference protection', () => {
     expect(keys(r)).toEqual(['OK', 'other']);
     expect(r.cells.find((c) => c.key === 'other')?.customers).toBe(10);
   });
-  it('publishes a cell exactly at the dominance limit and suppresses one just above it', () => {
-    const at = [f('a', 'E', '80.000'), ...Array.from({ length: 4 }, (_, i) => f(`b${i}`, 'E', '5.000'))]; // 80 of 100 = 80%
-    expect(keys(aggregate(at, 5, { maxTopSharePercent: 80 }))).toEqual(['E']);
+  it('OD-08: suppresses a cell AT the 80% threshold and publishes one just below it', () => {
+    const at = [f('a', 'E', '80.000'), ...Array.from({ length: 4 }, (_, i) => f(`b${i}`, 'E', '5.000'))]; // 80 of 100 = exactly 80%
+    expect(aggregate(at, 5, { maxTopSharePercent: 80 })).toEqual({ cells: [], withheld: true });
+    const below = [f('a', 'E', '79.999'), ...Array.from({ length: 4 }, (_, i) => f(`b${i}`, 'E', '5.000'))];
+    expect(keys(aggregate(below, 5, { maxTopSharePercent: 80 }))).toEqual(['E']);
     const above = [f('a', 'E', '80.001'), ...Array.from({ length: 4 }, (_, i) => f(`b${i}`, 'E', '5.000'))];
     expect(aggregate(above, 5, { maxTopSharePercent: 80 })).toEqual({ cells: [], withheld: true });
   });

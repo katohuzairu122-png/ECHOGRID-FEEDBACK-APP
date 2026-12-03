@@ -23,8 +23,8 @@ test('the real repository journal reconciles with rollback evidence for 0110 onw
   const r = reconcile();
   assert.deepEqual(r.problems, []);
   assert.equal(r.ok, true);
-  // Known, reported gap: 0110..0121 have no rollback evidence file. No NEW gap may appear.
-  for (const t of r.rollbackGaps) { const n = Number.parseInt(t.slice(0, 4), 10); assert.ok(n >= 110 && n <= 121, `unexpected rollback gap ${t}`); }
+  // CCP-OD-15: rollback evidence now exists for every migration from 0110 onward. No gap is tolerated.
+  assert.deepEqual(r.rollbackGaps, []);
   assert.ok(r.count >= 133);
   assert.equal(r.staged[0].slice(0, 4), '0110');
 });

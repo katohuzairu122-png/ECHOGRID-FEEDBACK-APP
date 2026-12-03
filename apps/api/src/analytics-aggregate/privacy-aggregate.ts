@@ -8,7 +8,7 @@
  *  - if the whole result cannot reach the threshold it is withheld entirely.
  * `minCellSize` has no default: the caller (an approved privacy policy) must supply it, and it must be at least 2.
  *
- * CCP-OD-07 inference protection (optional `maxTopSharePercent`): a cell whose single largest contributor supplies more than that share of the cell's money is treated
+ * CCP-OD-07 inference protection (optional `maxTopSharePercent`): a cell whose single largest contributor supplies that share or more of the cell's money (OD-08: suppression AT or above the threshold) is treated
  * exactly like a too-small cell (folded into 'other'), because publishing it would reveal that one customer's spend. The 'other' bucket must pass the same test, and
  * the whole result is withheld when it cannot. Both rules are applied to the SAME cell set, so suppression is complementary: no suppressed cell can be recovered by
  * subtracting the published ones from anything this module returns.
@@ -26,7 +26,7 @@ export class AnalyticsPolicyError extends Error {}
 export const OTHER_KEY = 'other';
 
 export interface AggregateOptions {
-  /** Largest share (whole percent, 1-99) of a cell's money one customer may supply before the cell is suppressed. Absent = no dominance rule. */
+  /** Dominance threshold (whole percent, 1-99): a cell is suppressed when one customer supplies this share of its money or more. Absent = no dominance rule. */
   readonly maxTopSharePercent?: number | undefined;
 }
 
@@ -34,13 +34,13 @@ type Spend = Map<string, bigint>;
 const addSpend = (into: Spend, from: Spend): void => { for (const [c, v] of from) into.set(c, (into.get(c) ?? 0n) + v); };
 const sumSpend = (m: Spend): bigint => { let t = 0n; for (const v of m.values()) t += v; return t; };
 
-/** A cell is publishable when it has enough distinct customers and (if a dominance rule applies) no customer supplies more than the allowed share of its money. */
+/** A cell is publishable when it has enough distinct customers and (if a dominance rule applies) no customer supplies the threshold share or more of its money (strictly below the limit). */
 function publishable(spend: Spend, total: bigint, minCellSize: number, maxTopSharePercent: number | undefined): boolean {
   if (spend.size < minCellSize) return false;
   if (maxTopSharePercent === undefined || total <= 0n) return true;
   let top = 0n;
   for (const v of spend.values()) if (v > top) top = v;
-  return top * 100n <= total * BigInt(maxTopSharePercent);
+  return top * 100n < total * BigInt(maxTopSharePercent);
 }
 
 export function aggregate(facts: readonly AnalyticsFact[], minCellSize: number, options: AggregateOptions = {}): AggregateResult {
