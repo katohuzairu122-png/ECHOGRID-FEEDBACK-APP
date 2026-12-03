@@ -36,7 +36,7 @@ Not yet created: customers (3), managers (2), second cashiers, kiosk terminals (
 | Request without a token | PASS (refused) | 401 |
 | Kiosk list and check-in | LIMITATION | 404 `NOT_FOUND`; `KIOSK_ENABLED` is off on staging. Not activated. |
 | Password recovery, resend verification, link expiry timing | NOT EXECUTED | |
-| Customer registration, login, discovery, enrollment, consent, QR, accrual, redemption, history, community, profile, logout | NOT EXECUTED | no customer was created yet |
+| Customer registration, login, discovery, enrollment, consent, QR, accrual, redemption, history, community, profile, logout | BLOCKED | Staging customer email auth answers 503 `Service unavailable` on `POST /customer-auth/email/register/request` (email-auth composition not configured/enabled; activation is an Owner decision). The only other customer path is phone OTP, which needs a real SMS delivery and a code that cannot be read from a synthetic address. No customer was created. A single OTP request to the Twilio magic test number +15005550006 returned 204 (no real delivery). Unblock: Owner decision to configure `CUSTOMER_EMAIL_AUTH_ENABLED` on staging, or provide a test phone. |
 | Programme configuration, rewards, manager invitation, analytics, Network participation | NOT EXECUTED | |
 | Cashier customer lookup, purchase recording, duplicate protection, session expiry | NOT EXECUTED | needs a customer and an active programme |
 | Session revocation, consent withdrawal, branch isolation (two cashiers on one business) | NOT EXECUTED | |
