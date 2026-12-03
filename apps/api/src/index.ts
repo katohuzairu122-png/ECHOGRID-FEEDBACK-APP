@@ -55,7 +55,6 @@ import { automationRoutes } from './automation/automation.routes';
 import { businessAssetRoutes } from './assets/business-asset.routes';
 import { integrationRoutes } from './integrations-centre/integration.routes';
 import { sweepAutomation } from './automation/automation-sweep';
-import { integrationRoutes } from './integrations-centre/integration.routes';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
