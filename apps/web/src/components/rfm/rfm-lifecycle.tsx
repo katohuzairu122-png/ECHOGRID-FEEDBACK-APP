@@ -6,7 +6,7 @@ import { rfmAction, type RfmState } from '@/lib/actions/rfm';
 
 /** Activate or archive one configuration version. Both change which segmentation is live, so each needs an explicit confirmation. */
 export function RfmLifecycle({ configId, status }: { configId: string; status: 'draft' | 'active' | 'archived' }) {
-  const t = useTranslations('rfmSegments.lifecycle');
+  const t = useTranslations('loyalty.rfmSegments.lifecycle');
   const [state, action, pending] = useActionState<RfmState, FormData>(rfmAction, {});
   if (status === 'archived') return null;
   return (

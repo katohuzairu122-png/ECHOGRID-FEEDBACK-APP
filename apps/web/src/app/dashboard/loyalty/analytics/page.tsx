@@ -17,7 +17,7 @@ export default async function LoyaltyAnalyticsPage({ searchParams }: { searchPar
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  const t = await getTranslations('loyaltyAnalytics');
+  const t = await getTranslations('loyalty.loyaltyAnalytics');
   const format = await getFormatter();
   const sp = await searchParams;
   const period = resolvePeriod(sp.from, sp.to, new Date(), business.defaultTimezone);
