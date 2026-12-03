@@ -24,7 +24,9 @@ const STAFF_AUTH_PATHS = ['/login', '/signup'];
 // password is compromised* is very often still signed in on the device
 // reading the email; bouncing them to the dashboard would leave them unable
 // to finish the one thing they came to do.
-const RECOVERY_PATHS = ['/forgot-password', '/reset-password', '/account/recovery'];
+// STG-REPAIR-01: /verify-email is the target of the business verification email. The recipient has no session yet (they are verifying the address they
+// registered with), so it must be reachable signed out; it used to redirect to /login, so the emailed link could never be completed.
+const RECOVERY_PATHS = ['/forgot-password', '/reset-password', '/account/recovery', '/verify-email'];
 // Everything with its own, separate auth story -- never gated on the staff
 // refresh-token cookie at all. /feedback (anonymous QR feedback) and
 // /loyalty (anonymous QR check-in + SMS-OTP customer identity, a completely

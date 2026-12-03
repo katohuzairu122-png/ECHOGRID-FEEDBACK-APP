@@ -199,3 +199,20 @@ describe('middleware — customer QR deep-link continuity', () => {
     }
   });
 });
+
+describe('middleware — STG-REPAIR-01 business email verification link', () => {
+  it('serves /verify-email to a signed-out visitor (the emailed link carries no session)', async () => {
+    const response = await middleware(request('/verify-email?token=abc&next=%2Fdashboard'));
+    expect(redirectTarget(response)).toBeNull();
+  });
+
+  it('does not bounce a signed-in visitor away from /verify-email', async () => {
+    const response = await middleware(request('/verify-email?token=abc', { signedIn: true }));
+    expect(redirectTarget(response)).toBeNull();
+  });
+
+  it('still redirects an unrelated protected path when signed out', async () => {
+    const response = await middleware(request('/dashboard'));
+    expect(redirectTarget(response)).toBe('/login');
+  });
+});
