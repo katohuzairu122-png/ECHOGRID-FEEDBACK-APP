@@ -63,6 +63,18 @@ describe('readChallengeFromHash', () => {
 });
 
 describe('EmailLoginForm', () => {
+  it('lets the customer reveal and re-mask the password', async () => {
+    render(<EmailLoginForm next="/loyalty/dashboard" />);
+    const password = screen.getByLabelText('Password');
+    expect(password).toHaveAttribute('type', 'password');
+    const reveal = screen.getByRole('button', { name: 'Show password' });
+    await userEvent.click(reveal);
+    expect(password).toHaveAttribute('type', 'text');
+    expect(screen.getByRole('button', { name: 'Hide password' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Hide password' }));
+    expect(password).toHaveAttribute('type', 'password');
+  });
+
   it('shows a translated, non-revealing error and keeps the form', async () => {
     h.login.mockResolvedValue({ error: 'invalid_credentials' });
     render(<EmailLoginForm next="/loyalty/dashboard" />);
@@ -96,6 +108,22 @@ describe('EmailLoginForm', () => {
 });
 
 describe('SignupRequestForm', () => {
+  it('offers independent password visibility controls and legal links before registration', async () => {
+    render(<SignupRequestForm next="/loyalty/dashboard" />);
+    const password = screen.getByLabelText('Choose a password');
+    const confirmation = screen.getByLabelText('Confirm password');
+    expect(password).toHaveAttribute('type', 'password');
+    expect(confirmation).toHaveAttribute('type', 'password');
+    await userEvent.click(screen.getByRole('button', { name: 'Show password' }));
+    expect(password).toHaveAttribute('type', 'text');
+    expect(confirmation).toHaveAttribute('type', 'password');
+    await userEvent.click(screen.getByRole('button', { name: 'Show confirmation password' }));
+    expect(confirmation).toHaveAttribute('type', 'text');
+    expect(screen.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms');
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
+    expect(screen.getByText(/create your account after you confirm your email/i)).toBeInTheDocument();
+  });
+
   it('shows the same "check your email" confirmation whatever the address', async () => {
     h.request.mockResolvedValue({ sent: true });
     render(<SignupRequestForm next="/loyalty/dashboard" />);

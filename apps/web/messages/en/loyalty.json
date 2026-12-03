@@ -464,7 +464,7 @@
       "retryPending": "Retrying…"
     },
     "community": {
-      "eyebrow": "Echo Grid Community",
+      "eyebrow": "Tentaship Community",
       "title": "Community hub",
       "description": "Your Community membership, Community Points balance and recent Community activity.",
       "points": {
@@ -586,9 +586,9 @@
         "feed": "Feed"
       },
       "feed": {
-        "eyebrow": "Echo Grid Community",
+        "eyebrow": "Tentaship Community",
         "title": "Community feed",
-        "description": "Updates shared with Echo Grid customers.",
+        "description": "Updates shared with Tentaship customers.",
         "empty": {
           "title": "Nothing to show yet",
           "body": "No Community updates have been published for you. When updates are available, they will appear here."
@@ -602,7 +602,7 @@
         "refresh": "Refresh feed",
         "refreshing": "Refreshing…",
         "latest": "Latest updates",
-        "official": "Echo Grid",
+        "official": "Tentaship",
         "business": "Business update",
         "openLink": "Open link",
         "publishedOn": "Published {date}",
@@ -627,7 +627,7 @@
     },
     "surveys": {
       "title": "Surveys",
-      "eyebrow": "Echo Grid Surveys",
+      "eyebrow": "Tentaship Surveys",
       "subtitle": "Your survey history. Take a survey from a business’s QR code or a survey link.",
       "historyTitle": "Your surveys",
       "status": {
@@ -813,6 +813,7 @@
         "password_mismatch": "The passwords do not match."
       },
       "passwordHint": "At least {min} characters.",
+      "registrationLegalNotice": "Please review the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>. We create your account after you confirm your email.",
       "phoneOptionalLabel": "Phone number (optional)",
       "phoneOptionalHint": "You can verify it later. Verification is needed to join more than one business.",
       "passwordRecoveryLink": "Forgot your password?"
@@ -924,22 +925,22 @@
     },
     "joinHub": {
       "title": "Join as a loyalty customer",
-      "description": "Create your Echo Grid account directly, or join a business loyalty program by scanning its QR code. Business memberships are separate.",
+      "description": "Create your Tentaship account directly, or join a business loyalty program by scanning its QR code. Business memberships are separate.",
       "scanTitle": "Scan a business QR code",
-      "scanBody": "Open your phone's camera and point it at the business's Echo Grid QR code. The link opens here and you'll create or open your customer account.",
+      "scanBody": "Open your phone's camera and point it at the business's Tentaship QR code. The link opens here and you'll create or open your customer account.",
       "findTitle": "Search for a business to join",
       "selectLabel": "Registered businesses",
       "selectPlaceholder": "Choose a business…",
       "empty": "No businesses are available to choose yet. Scan a business's QR code instead.",
       "loadError": "We couldn't load the list right now. You can still scan a business's QR code.",
       "chosenTitle": "Join {name}",
-      "chosenBody": "Scan the Echo Grid QR code at {name}, or ask them for it. Create or open your customer account now so you're ready.",
+      "chosenBody": "Scan the Tentaship QR code at {name}, or ask them for it. Create or open your customer account now so you're ready.",
       "accountCta": "Create or open my customer account",
-      "accountNote": "Creating your Echo Grid account does not automatically join this business.",
+      "accountNote": "Creating your Tentaship account does not automatically join this business.",
       "back": "Back to choose how to participate",
-      "platformTitle": "Join Echo Grid directly",
-      "platformBody": "Create your platform customer account without choosing a business. You can explore Echo Grid and join business loyalty programs later with their QR codes.",
-      "platformCta": "Create my Echo Grid account",
+      "platformTitle": "Join Tentaship directly",
+      "platformBody": "Create your platform customer account without choosing a business. You can explore Tentaship and join business loyalty programs later with their QR codes.",
+      "platformCta": "Create my Tentaship account",
       "findBody": "Search the registered business directory. A business membership is activated only after you scan its QR code and consent to joining.",
       "searchLabel": "Search businesses",
       "searchPlaceholder": "Enter a business name",
@@ -1867,6 +1868,57 @@
       "confirm": "I confirm",
       "saved": "Saved.",
       "runResult": "Synthetic run: {sent} recorded, {blocked} blocked, {failed} failed. Nobody was contacted."
+    }
+  },
+  "kioskOperational": {
+    "title": "Welcome",
+    "pairTitle": "Pair this kiosk",
+    "pairHelp": "A manager registers this kiosk under Loyalty > Kiosks and gives you its one-time credential. It is kept for this browser tab only.",
+    "credential": "Kiosk credential",
+    "pair": "Pair kiosk",
+    "notice": {
+      "expired": "This kiosk session has expired. Pair it again.",
+      "ended": "This kiosk is no longer authorised. Ask a manager.",
+      "bad": "That is not a valid kiosk credential."
+    },
+    "visitOnly": "Scanning records your visit only. It does not record a purchase or award anything.",
+    "scanPrompt": "Show your loyalty QR code to the camera.",
+    "processing": "Checking in…",
+    "next": "Next customer",
+    "unpair": "Unpair this kiosk",
+    "result": {
+      "recorded": {
+        "title": "You are checked in",
+        "body": "Thank you for visiting."
+      },
+      "refused": {
+        "title": "We couldn't check you in",
+        "body": "Please see a member of staff."
+      },
+      "duplicate": {
+        "title": "Already checked in",
+        "body": "You were checked in a moment ago."
+      },
+      "replay": {
+        "title": "Already used",
+        "body": "This scan was already submitted. Please try again."
+      },
+      "session_ended": {
+        "title": "Kiosk not authorised",
+        "body": "Please see a member of staff."
+      },
+      "rate_limited": {
+        "title": "Please wait a moment",
+        "body": "Too many scans. Try again shortly."
+      },
+      "unavailable": {
+        "title": "Check-in is not available",
+        "body": "Please see a member of staff."
+      },
+      "error": {
+        "title": "Something went wrong",
+        "body": "Please try again or see a member of staff."
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { loginWithEmailAction, type EmailAuthState } from '@/lib/actions/customer-email-auth';
@@ -19,6 +19,7 @@ export function EmailLoginForm({
   recoveryEnabled?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(loginWithEmailAction, initial);
+  const [showPassword, setShowPassword] = useState(false);
   const t = useTranslations('loyalty.customer.emailAuth');
   const tl = useTranslations('auth.login');
 
@@ -51,12 +52,20 @@ export function EmailLoginForm({
           <Input
             id="password"
             name="password"
-            type="password"
+            type={showPassword ? 'text' : 'password'}
             autoComplete="current-password"
             className={styles.input}
             disabled={pending}
             required
           />
+          <button
+            type="button"
+            className={styles.textLink}
+            aria-pressed={showPassword}
+            onClick={() => setShowPassword((visible) => !visible)}
+          >
+            {showPassword ? tl('hidePassword') : tl('showPassword')}
+          </button>
         </div>
         {recoveryEnabled && (
           <Link href="/account/recovery" className={styles.textLink}>
