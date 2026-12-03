@@ -80,3 +80,23 @@ CONT-14 re-reads a 30-minute window per sweep (a backlog above 500 per business 
 ## Activation and deployment
 
 Nothing in this programme is deployed, migrated on a shared database or activated. Every new flag (`LOYALTY_ANALYTICS_ENABLED`, `INTEGRATIONS_ENABLED`, `ENTITLEMENT_ENFORCEMENT_ENABLED`, the communications, automation, kiosk, CRM, RFM and card flags) is unset and fails closed. `TENTASHIP_BADGES_ENABLED`, `TENTASHIP_SHUFFLE_ENABLED`, `TENTASHIP_DROPS_ENABLED` and `NETWORK_FEED_ENABLED` are untouched.
+
+## CCP-FINAL addendum (2026-12-03, development only)
+
+Status vocabulary: NOT STARTED / PARTIALLY IMPLEMENTED / IMPLEMENTED / LOCALLY VERIFIED / HOSTED CI VERIFIED / MERGE-READY / MERGED. No PR below is merged, deployed or activated; no shared database was touched. New migrations 0130 to 0132 are authored and unexecuted.
+
+| Block | What now exists | Status | PR (head at last check) |
+|---|---|---|---|
+| FINAL-01 automation ingest reliability | durable per-business checkpoint (0130), stable cursor, bounded batches, backlog continuation, lease and backoff, idempotent capture, stalled-state evidence; integration-tested over 500 events, interruption, duplicates, late events, concurrent sweeps | HOSTED CI VERIFIED (6771cd68) | #725 |
+| FINAL-02 promotions runtime | promotions and award tables (0131), create/activate/pause/end/list/awards routes, deduplicated award key, budget and per-customer limits, expiry, reversal compatibility | HOSTED CI VERIFIED (28608424). Award attribution refuses under the production policy (no approved overlay policy), does not credit the ledger and is not yet hooked into the live purchase and reversal flows | #726 |
+| FINAL-03 communications business UI | draft, audience (all members or RFM segment), preview, gate-based recipient estimate, frequency policy, schedule in business timezone, synthetic run, cancel, delivery and block-reason history | LOCALLY VERIFIED, hosted CI pending (5eff6581). Programme filter not built (needs a schema change). Real delivery still refused: no approved plan mapping | #729 |
+| FINAL-04 kiosk terminal screen | `/kiosk` pairing, scanning, processing, success and rejection, 12 h session expiry, revocation (401) handling, same-origin relay; records a visit only | LOCALLY VERIFIED incl. Chromium acceptance (pairing, expiry, reload, Arabic RTL, 390 px, no raw keys); hosted CI pending (e84ff540). Camera scan end to end on a real device NOT run | #730 |
+| FINAL-05 integrations management | catalogue, state, credential reference name only, health, append-only history (0132), synthetic test, disable and disconnect with confirmation | LOCALLY VERIFIED, hosted CI pending (9d9ac6cc) | #728 |
+| FINAL-06 analytics windows | business-timezone day windows (DST-safe), engagement counts reported unavailable rather than invented | LOCALLY VERIFIED, hosted CI pending (d170ea23; earlier head a352d118 passed) | #727 |
+| FINAL-07 internationalization | parity of keys and ICU arguments across en/ar/es/fr for every message file; KWD three decimals; business-timezone dates; RTL | LOCALLY VERIFIED (tests only, nothing needed fixing), hosted CI pending (a809e5a1) | #731 |
+| FINAL-08 acceptance | found by running the app: Kiosks, Segments and Analytics showed raw message keys (namespaces missing the `loyalty.` prefix). Fixed, with a guard that resolves every namespace against the real loaded messages. Disposable-PostgreSQL integration suites exist per block (tenant isolation, dedupe, backlog, consent, kiosk, credential isolation) | LOCALLY VERIFIED, hosted CI pending (a75f4f8f) | #733 |
+| FINAL-09 integration | this record | updated after real implementation and validation only | this PR |
+
+Remaining operational gaps: promotion award attribution under an approved policy and its hook into purchase and reversal; communications programme filter; kiosk camera acceptance on a real device; full HTTP session fixtures for the new routes (coverage is service and database level); QR scan counts (not recorded, shown as unavailable). Merging the open UI PRs in sequence will conflict on the shared sub-navigation and `loyalty.json` (each adds a link and a namespace); keep both sides.
+
+Decisions that remain the Owner's: plan-to-feature mapping and message limits, promotion overlay and stacking policy, live storage and wallet providers, cashier Worker deploy-or-skip, paid-provider activation, staging release of migrations 0110 to 0132, privacy minimum cell size.
