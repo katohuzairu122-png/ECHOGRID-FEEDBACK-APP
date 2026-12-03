@@ -16,7 +16,8 @@
       "customers": "Customers",
       "automation": "Automation",
       "kiosks": "Kiosks",
-      "segments": "Segments"
+      "segments": "Segments",
+      "analytics": "Analytics"
     },
     "accounts": {
       "emptyTitle": "No loyalty members yet",
@@ -1738,5 +1739,41 @@
         "FAILED": "Something went wrong. Try again."
       }
     }
+  },
+  "loyaltyAnalytics": {
+    "title": "Analytics",
+    "subtitle": "Verified figures come only from confirmed purchases. Estimates are labelled projections. Scans and check-ins are interest, never sales.",
+    "unavailable": "Analytics are not available yet.",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "periodNote": "Days are counted in UTC; the end day is included.",
+    "verifiedTitle": "Verified sales",
+    "verifiedBadge": "Verified",
+    "verifiedHelp": "Recorded, confirmed purchases only. Refunded and reversed purchases are excluded and listed separately.",
+    "confirmedTotal": "Confirmed total",
+    "confirmedPurchases": "Confirmed purchases",
+    "confirmedCustomers": "Customers",
+    "excluded": "Excluded",
+    "excludedLine": "{refunded} refunded, {reversed} reversed",
+    "byBranch": "By branch",
+    "byChannel": "By channel",
+    "withheld": "Withheld to protect small groups of customers.",
+    "noData": "No confirmed purchases in this period.",
+    "cell": "{customers, plural, one {# customer} other {# customers}} · {total}",
+    "estimateTitle": "Estimates",
+    "estimateBadge": "Estimate",
+    "estimateHelp": "These are projections or derived values, not recorded sales. Each shows how it was calculated.",
+    "estimate": {
+      "averageConfirmedPerCustomer": "Average confirmed spend per customer",
+      "projectedPeriodConfirmedTotal": "Projected total for the full period"
+    },
+    "notEnoughData": "not enough data",
+    "engagementTitle": "Engagement",
+    "engagementBadge": "Not a sale",
+    "engagementHelp": "A QR scan or check-in shows interest or a visit. It never proves a purchase and is never added to sales.",
+    "qrScans": "QR scans",
+    "checkIns": "Check-ins",
+    "engagementNone": "Engagement figures are not connected yet."
   }
 }

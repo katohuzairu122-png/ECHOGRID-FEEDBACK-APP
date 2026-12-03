@@ -16,7 +16,8 @@
       "customers": "Clients",
       "automation": "Automatisation",
       "kiosks": "Bornes",
-      "segments": "Segments"
+      "segments": "Segments",
+      "analytics": "Analytique"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1738,5 +1739,41 @@
         "FAILED": "Une erreur est survenue. Réessayez."
       }
     }
+  },
+  "loyaltyAnalytics": {
+    "title": "Analytique",
+    "subtitle": "Les chiffres vérifiés proviennent uniquement d'achats confirmés. Les estimations sont des projections étiquetées. Les scans et pointages sont de l'intérêt, jamais des ventes.",
+    "unavailable": "L'analytique n'est pas encore disponible.",
+    "from": "Du",
+    "to": "Au",
+    "apply": "Appliquer",
+    "periodNote": "Les jours sont comptés en UTC ; le dernier jour est inclus.",
+    "verifiedTitle": "Ventes vérifiées",
+    "verifiedBadge": "Vérifié",
+    "verifiedHelp": "Uniquement les achats confirmés et enregistrés. Les achats remboursés et annulés sont exclus et listés à part.",
+    "confirmedTotal": "Total confirmé",
+    "confirmedPurchases": "Achats confirmés",
+    "confirmedCustomers": "Clients",
+    "excluded": "Exclus",
+    "excludedLine": "{refunded} remboursés, {reversed} annulés",
+    "byBranch": "Par succursale",
+    "byChannel": "Par canal",
+    "withheld": "Masqué pour protéger les petits groupes de clients.",
+    "noData": "Aucun achat confirmé sur cette période.",
+    "cell": "{customers, plural, one {# client} other {# clients}} · {total}",
+    "estimateTitle": "Estimations",
+    "estimateBadge": "Estimation",
+    "estimateHelp": "Ce sont des projections ou valeurs dérivées, pas des ventes enregistrées. Chacune indique son calcul.",
+    "estimate": {
+      "averageConfirmedPerCustomer": "Dépense confirmée moyenne par client",
+      "projectedPeriodConfirmedTotal": "Total projeté pour la période entière"
+    },
+    "notEnoughData": "données insuffisantes",
+    "engagementTitle": "Engagement",
+    "engagementBadge": "Pas une vente",
+    "engagementHelp": "Un scan QR ou un pointage montre de l'intérêt ou une visite. Il ne prouve jamais un achat et n'est jamais ajouté aux ventes.",
+    "qrScans": "Scans QR",
+    "checkIns": "Pointages",
+    "engagementNone": "Les chiffres d'engagement ne sont pas encore connectés."
   }
 }
