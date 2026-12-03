@@ -7,6 +7,7 @@ import { createDb, type Database } from '../db/client';
 import { loyaltyPurchaseEvents } from '../db/schema/loyalty-purchase-events';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
 import { resolveTenantContext, type TenantVariables } from '../middleware/tenant-context';
+import { requireEntitlement } from '../entitlements/entitlement-enforcement';
 import { requirePermission } from '../middleware/require-permission';
 import { authorizedBranchId } from '../rbac/branch-access';
 import { AppError } from '../lib/errors';
@@ -54,7 +55,7 @@ function render(a: LoyaltyAnalytics, scale: number) {
  * is never counted as a sale. No customer identifier is returned; responses are not cacheable.
  */
 export const loyaltyAnalyticsRoutes = new Hono<Env>();
-loyaltyAnalyticsRoutes.use('*', gate, authenticate, resolveTenantContext);
+loyaltyAnalyticsRoutes.use('*', gate, authenticate, resolveTenantContext, requireEntitlement('analytics_advanced'));
 
 loyaltyAnalyticsRoutes.get('/summary', requirePermission('analytics:view'), async (c) => {
   const parsed = query.safeParse(c.req.query());
