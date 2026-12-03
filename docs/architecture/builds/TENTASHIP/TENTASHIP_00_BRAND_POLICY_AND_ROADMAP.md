@@ -70,3 +70,21 @@ Still unresolved (not marked complete): legal L-1 permitted jurisdictions; L-2 p
 ## 5. Brand-name hygiene check for this block
 
 New content in this block (this document, TB-01 doc, CLAUDE.md) uses Tentaship terminology; no existing source, asset, token, route, schema or config file is modified.
+
+## 6. Incremental product enhancement rulings (Owner, 2026-12-03)
+
+Registered workstreams (source: nine-item reconnaissance report of 2026-12-03). All are separate from BRAND-01; none renames an identifier.
+
+| Ruling | Scope | Status (see completion report) |
+|---|---|---|
+| NAV-D01 | Dedicated Business Profile outside Settings (`/dashboard/profile`), reusing the existing business record, profile form and settings write path | Implemented, locally verified |
+| NAV-D02 | Dedicated Menu destination replacing "More"; Messages pinned to the mobile bar when permitted | Implemented, locally verified |
+| NAV-D03 | Persistent Console button (header) plus Menu entry; platform admins to `/platform`, business staff to the business console; cashiers get neither | Implemented, locally verified |
+| NAV-D04 | Reusable top-of-page back navigation, parent-route fallback, RTL arrow mirroring (dashboard and platform workspaces) | Implemented, locally verified |
+| TZ-D01 | Reusable searchable IANA time-zone selector (business settings, branches) | Implemented, locally verified |
+| BILL-D01 | Feedback-response metering removed from billing presentation; loyalty-oriented plan copy; prices, credits and catalogue unchanged; `/billing/usage` API retained for compatibility | Implemented (presentation); API contract retirement needs a later decision |
+| MSG-D01 | Business-initiated conversations with eligible loyal customers: contact policy (membership, `join_loyalty` consent, status), per-staff rate limit, audit, picker | Implemented, locally verified |
+| CASH-D01 | Cashier creation inside Loyalty (`/dashboard/loyalty/cashiers`, same engine) and a next-step prompt after branch creation | Implemented, locally verified |
+| I18N-D01 | Twelve approved additional languages (sw, lg, pt, de, it, hi, ur, tl, tr, zh, ha, yo) | Partially implemented: roadmap, RTL list and publication gate only; no language published. Runbook: `I18N_D01_LOCALE_PUBLICATION_RUNBOOK.md` |
+
+Unselected decisions remain unapproved. Not authorised and not done: merge, deployment, shared-database migration, feature activation, pricing change, new paid provider, BRAND-01.
