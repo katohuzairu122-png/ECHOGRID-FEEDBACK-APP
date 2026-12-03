@@ -6,7 +6,7 @@ import { kioskTerminalAction, type KioskTerminalState } from '@/lib/actions/kios
 
 /** Revokes one terminal (terminalId) or every terminal of the business (no terminalId). Revocation is final and takes effect on the terminal's next request, so it needs explicit confirmation. */
 export function KioskRevoke({ terminalId }: { terminalId?: string }) {
-  const t = useTranslations('kioskTerminals.revoke');
+  const t = useTranslations('loyalty.kioskTerminals.revoke');
   const [state, action, pending] = useActionState<KioskTerminalState, FormData>(kioskTerminalAction, {});
   return (
     <form action={action} className="flex flex-wrap items-center gap-2">
