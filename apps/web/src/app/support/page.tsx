@@ -11,10 +11,10 @@ export default function SupportPage() {
   return (
     <main className="min-h-screen bg-neutral-50 px-6 py-12 text-neutral-800">
       <section className="mx-auto max-w-2xl rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-10">
-        <Link href="/" aria-label="Echo Grid home" className="inline-flex">
+        <Link href="/" aria-label="Tentaship home" className="inline-flex">
           <Logo variant="full" iconSize={36} />
         </Link>
-        <h1 className="mt-8 text-3xl font-bold text-neutral-950">Echo Grid Support</h1>
+        <h1 className="mt-8 text-3xl font-bold text-neutral-950">Tentaship Support</h1>
         <p className="mt-3 leading-7 text-neutral-600">
           Contact us for account access, feedback collection, billing, privacy, or technical help.
         </p>
@@ -22,7 +22,7 @@ export default function SupportPage() {
           <h2 className="font-semibold text-neutral-950">Email support</h2>
           <p className="mt-1 text-sm text-neutral-600">Describe the issue and include your business name. Never send passwords or complete payment-card details.</p>
           <a
-            href={`mailto:${SUPPORT_EMAIL}?subject=Echo%20Grid%20support%20request`}
+            href={`mailto:${SUPPORT_EMAIL}?subject=Tentaship%20support%20request`}
             className={buttonVariants({ className: 'mt-5' })}
           >
             Email {SUPPORT_EMAIL}

@@ -59,7 +59,7 @@ export default async function FeedbackLandingPage({ params, searchParams }: Feed
       </div>
       <section aria-label="Branch QR actions" className="mx-auto w-full max-w-2xl px-4 pt-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">
-          Echo Grid · Branch engagement
+          Tentaship · Branch engagement
         </p>
         <h1 className="mt-2 text-2xl font-bold">{qr.businessName}</h1>
         <p className="mt-1 text-sm text-neutral-600">{qr.branchName}</p>

@@ -21,7 +21,7 @@
   },
   "marketing": {
     "skip": "Skip to content",
-    "home": "Echo Grid home",
+    "home": "Tentaship home",
     "mainNav": "Main navigation",
     "startFree": "Get Started for Free",
     "nav": {
@@ -38,7 +38,7 @@
     "hero": {
       "title": "One account.",
       "accent": "All your loyalties.",
-      "description": "Echo Grid brings your loyalty with participating businesses into one connected experience: access your memberships, track eligible rewards and share feedback with one customer account.",
+      "description": "Tentaship brings your loyalty with participating businesses into one connected experience: access your memberships, track eligible rewards and share feedback with one customer account.",
       "watch": "See How It Works",
       "proof0": "One customer account",
       "proof1": "Business-specific loyalty and rewards",
@@ -89,7 +89,7 @@
     },
     "process": {
       "eyebrow": "Simple process",
-      "title": "How Echo Grid",
+      "title": "How Tentaship",
       "accent": "Works",
       "subtitle": "Bring your business and customer experience together in four steps.",
       "items": {
@@ -203,7 +203,7 @@
       "terms": "Terms",
       "refunds": "Refunds",
       "cookies": "Cookies",
-      "copyright": "© Echo Grid · INFINICUS LLC. All rights reserved."
+      "copyright": "© Tentaship · INFINICUS LLC. All rights reserved."
     },
     "preview": {
       "example": "Illustrative preview · example data",
@@ -226,7 +226,7 @@
       "qrCaption": "Illustrative QR · opens this website"
     },
     "stats": {
-      "label": "Echo Grid at a glance",
+      "label": "Tentaship at a glance",
       "languages": "Languages supported",
       "qr": "Branch QR code per location",
       "plans": "Plans, starting free",
