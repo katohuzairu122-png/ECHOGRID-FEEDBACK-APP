@@ -5,6 +5,7 @@ import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
 import { resolveTenantContext, type TenantVariables } from '../middleware/tenant-context';
+import { requireEntitlement } from '../entitlements/entitlement-enforcement';
 import { requirePermission } from '../middleware/require-permission';
 import { requireBusinessWideAccess } from '../middleware/require-business-wide-access';
 import type { AuditVariables } from '../middleware/audit';
@@ -26,7 +27,7 @@ const gate = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   if (!isAutomationEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   await next();
 });
-automationRoutes.use('*', gate, authenticate, resolveTenantContext);
+automationRoutes.use('*', gate, authenticate, resolveTenantContext, requireEntitlement('automation_workflows'));
 
 const createBody = z.strictObject({ name: z.string().min(1).max(80), definition: z.record(z.string(), z.unknown()) });
 const confirmBody = z.strictObject({ confirm: z.literal(true) });

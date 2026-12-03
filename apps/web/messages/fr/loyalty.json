@@ -17,7 +17,8 @@
       "automation": "Automatisation",
       "kiosks": "Bornes",
       "segments": "Segments",
-      "analytics": "Analytique"
+      "analytics": "Analytique",
+      "communications": "Communications"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1747,7 +1748,7 @@
     "from": "Du",
     "to": "Au",
     "apply": "Appliquer",
-    "periodNote": "Les jours sont des jours locaux de l'entreprise ({timezone}) ; le dernier jour est inclus.",
+    "periodNote": "Les jours sont comptés en UTC ; le dernier jour est inclus.",
     "verifiedTitle": "Ventes vérifiées",
     "verifiedBadge": "Vérifié",
     "verifiedHelp": "Uniquement les achats confirmés et enregistrés. Les achats remboursés et annulés sont exclus et listés à part.",
@@ -1776,5 +1777,97 @@
     "checkIns": "Pointages",
     "engagementNone": "Les chiffres d'engagement ne sont pas encore connectés.",
     "metricUnavailable": "Non enregistré"
+  },
+  "communicationsCentre": {
+    "title": "Communications",
+    "subtitle": "Rédigez, prévisualisez et planifiez des messages à vos clients fidèles. L'envoi respecte le consentement de chaque client.",
+    "unavailable": "Les communications ne sont pas disponibles pour le moment.",
+    "syntheticOnly": "L'envoi est simulé : une exécution synthétique enregistre ce qui serait envoyé sans contacter personne. Un fournisseur réel exige une autorisation distincte du propriétaire, et un client n'est contacté que si les contrôles de consentement, de suppression, de fréquence, de forfait et de volume sont tous réussis.",
+    "campaigns": "Campagnes",
+    "empty": "Aucune campagne pour le moment.",
+    "noDeliveries": "Aucun envoi pour le moment",
+    "channel": {
+      "email": "E-mail",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "scheduled": "Planifiée",
+      "sending": "En cours d'envoi",
+      "completed": "Terminée",
+      "cancelled": "Annulée"
+    },
+    "deliveryStatus": {
+      "queued": "En file",
+      "sent": "Envoyé",
+      "blocked": "Bloqué",
+      "failed": "Échoué",
+      "cancelled": "Annulé"
+    },
+    "blockReason": {
+      "membership_not_active": "Adhésion inactive",
+      "no_consent": "Aucun consentement",
+      "consent_withdrawn": "Consentement retiré",
+      "suppressed": "Supprimé",
+      "frequency_cap_reached": "Limite de fréquence atteinte",
+      "subscription_inactive": "Abonnement inactif",
+      "channel_not_in_plan": "Canal absent du forfait",
+      "volume_exhausted": "Volume de messages épuisé",
+      "invalid_configuration": "Non configuré"
+    },
+    "error": {
+      "NO_BUSINESS": "Choisissez d'abord une entreprise.",
+      "UNAVAILABLE": "Les communications ne sont pas disponibles pour le moment.",
+      "INVALID": "Vérifiez les valeurs et réessayez.",
+      "NOT_ALLOWED": "Cela n'est pas autorisé dans l'état actuel.",
+      "CONFIRM_REQUIRED": "Cochez d'abord la confirmation.",
+      "BAD_TIME": "Choisissez une heure future.",
+      "FAILED": "Une erreur est survenue. Réessayez."
+    },
+    "composer": {
+      "title": "Nouvelle campagne",
+      "name": "Nom",
+      "channel": "Canal",
+      "audience": "Audience",
+      "allMembers": "Tous les membres",
+      "bySegment": "Un segment de clients",
+      "segment": "Segment",
+      "subject": "Objet",
+      "body": "Message",
+      "preview": "Prévisualiser",
+      "estimate": "Estimer les destinataires",
+      "saveDraft": "Enregistrer le brouillon",
+      "saved": "Brouillon enregistré.",
+      "previewTitle": "Aperçu",
+      "previewNote": "Aperçu simulé. Rien n'est envoyé.",
+      "characters": "{n} caractères",
+      "smsSegments": "{n, plural, one {# segment SMS} other {# segments SMS}}",
+      "estimateTitle": "Estimation des destinataires",
+      "audienceSize": "Audience : {n, plural, one {# client} other {# clients}}",
+      "eligible": "{n, plural, one {# serait éligible aujourd'hui} other {# seraient éligibles aujourd'hui}}",
+      "noneEligible": "Aucun client ne serait éligible aujourd'hui.",
+      "sampled": "(d'après les {n} premiers)",
+      "notAuthorized": "L'envoi n'est pas encore autorisé pour cette entreprise : aucun message ne serait envoyé."
+    },
+    "policy": {
+      "title": "Fréquence et canaux",
+      "current": "Une politique est enregistrée.",
+      "none": "Pas encore de politique. Le marketing est refusé tant qu'aucune n'est enregistrée.",
+      "max": "Nombre maximal de messages par client",
+      "window": "Fenêtre (heures)",
+      "channels": "Canaux activés",
+      "save": "Enregistrer la politique",
+      "saved": "Politique enregistrée."
+    },
+    "controls": {
+      "sendAt": "Envoyer à ({timezone})",
+      "schedule": "Planifier",
+      "syntheticRun": "Lancer un envoi synthétique",
+      "cancel": "Annuler la campagne",
+      "confirm": "Je confirme",
+      "saved": "Enregistré.",
+      "runResult": "Exécution synthétique : {sent} enregistrés, {blocked} bloqués, {failed} échoués. Personne n'a été contacté."
+    }
   }
 }
