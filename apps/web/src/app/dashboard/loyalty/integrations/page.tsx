@@ -18,7 +18,7 @@ export default async function LoyaltyIntegrationsPage() {
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  const t = await getTranslations('integrationsCentre');
+  const t = await getTranslations('loyalty.integrationsCentre');
   const format = await getFormatter();
 
   const shell = (body: React.ReactNode) => (

@@ -11,7 +11,7 @@ import { availableActions } from '@/lib/integrations';
  * secret-shaped values. Disable and disconnect need an explicit confirmation. A synthetic test never contacts the provider.
  */
 export function IntegrationControls({ integration }: { integration: Pick<IntegrationDto, 'providerId' | 'state' | 'sandboxCapable' | 'movesMoney'> }) {
-  const t = useTranslations('integrationsCentre.controls');
+  const t = useTranslations('loyalty.integrationsCentre.controls');
   const [state, action, pending] = useActionState<IntegrationActionState, FormData>(integrationAction, {});
   const actions = availableActions(integration);
   if (actions.length === 0) return <p className="text-xs text-neutral-500" data-testid="integration-no-actions">{t('noActions')}</p>;
