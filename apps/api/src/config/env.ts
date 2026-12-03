@@ -323,6 +323,8 @@ export interface Bindings {
   KIOSK_CREDENTIAL_PEPPER?: string | undefined;
   /** CONT-17: integrations management (connection state + credential reference names; no provider is contacted). Exact "true" enables; default off. Needs migration 0129. */
   INTEGRATIONS_ENABLED?: string | undefined;
+  /** CONT-19: route-level plan entitlement enforcement for gated CCP features. Exact "true" enforces (fail closed until the Owner approves a plan mapping); default off = no change. */
+  ENTITLEMENT_ENFORCEMENT_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
   /** TB-02: Tentaship Badges control. Disabled unless exactly "true" (independent of every Community control). Not set in wrangler.toml. */
   TENTASHIP_BADGES_ENABLED?: string | undefined;
