@@ -11,7 +11,7 @@ import { KioskTerminal } from './kiosk-terminal';
 const cred = `kt_${'a'.repeat(32)}.${'B'.repeat(43)}`;
 const KEY = 'tentaship.kiosk.session';
 const msgs = { en, ar } as const;
-const show = (locale: keyof typeof msgs = 'en') => render(<div dir={locale === 'ar' ? 'rtl' : 'ltr'}><NextIntlClientProvider locale={locale} timeZone="UTC" messages={{ kioskOperational: msgs[locale].kioskOperational }}><KioskTerminal /></NextIntlClientProvider></div>);
+const show = (locale: keyof typeof msgs = 'en') => render(<div dir={locale === 'ar' ? 'rtl' : 'ltr'}><NextIntlClientProvider locale={locale} timeZone="UTC" messages={{ loyalty: { kioskOperational: msgs[locale].kioskOperational } }}><KioskTerminal /></NextIntlClientProvider></div>);
 const respond = (status: number, code?: string, displayRef?: string) => vi.fn(async () => new Response(JSON.stringify({ status, ...(code ? { code } : {}), ...(displayRef ? { displayRef } : {}) }), { status: 200 }));
 async function pair() {
   show();

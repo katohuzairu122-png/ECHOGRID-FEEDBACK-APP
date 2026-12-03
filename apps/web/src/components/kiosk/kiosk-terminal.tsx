@@ -17,7 +17,7 @@ const write = (s: KioskSession | null) => { try { if (s) sessionStorage.setItem(
  * ends the moment the API reports the terminal revoked (401). After each result the screen returns to scanning on its own.
  */
 export function KioskTerminal() {
-  const t = useTranslations('kioskOperational');
+  const t = useTranslations('loyalty.kioskOperational');
   const [phase, setPhase] = useState<Phase>({ name: 'pairing' });
   const [value, setValue] = useState('');
   const sessionRef = useRef<KioskSession | null>(null);
