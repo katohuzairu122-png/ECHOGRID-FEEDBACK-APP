@@ -45,3 +45,53 @@ R2 is not enabled on the INFINICUS LLC account (API error 10042). Costs: storage
 - Google Wallet: Google Wallet issuer account approval and a service account with Wallet Objects API access (confirm current terms with Google).
 - Any other paid provider: an approval record with cost, credentials, limits and demand in `activation-approval.ts`, credentials stored as secrets only, a staging trial before production.
 None of these is in place; no credentials were requested.
+
+## 7. Decisions presented separately (D1 to D7)
+Cost evidence is only what section 3 to 5 cite; missing inputs are named, not estimated.
+
+### D1. Catalogue numbers: display values or enforcement limits?
+- Existing approved policy: catalogue seeds billing display (`maxBranches`, `maxUsers`, `monthlyResponses`); `ENTITLEMENT_ENFORCEMENT_ENABLED` is off.
+- Proposed: keep them display/seed only until you approve enforcement. Numerical limits: none enforced.
+- Cost evidence: none needed. Missing inputs: none.
+- Consequence if you rule "enforcement": customers above a number would be blocked at once; each number then needs a migration-safe rollout.
+- Recommended ruling: display only for now.
+
+### D2. Capability map (Free, Starter, Growth, Business, Enterprise)
+- Existing: Starter and Growth grants only; Free, Business and Enterprise are denied (fail closed).
+- Proposed: the table in section 2.
+- Limits: none. Cost evidence: none beyond section 3. Missing: Business and Enterprise support cost.
+- Consequence: nothing changes until a frozen `approved-plans.ts` entry is approved per plan; without it Business and Enterprise buyers get no gated feature.
+- Recommended ruling: approve the table as the target, activate nothing yet.
+
+### D3. Numeric limits (branches, cashiers, messages per month, active automations)
+- Existing: absent for every plan; absent limit means zero remaining volume.
+- Proposed: none until you supply numbers.
+- Cost evidence: per-email cost only (section 3). Missing: Neon/Workers cost per tenant, SMS and WhatsApp cost.
+- Consequence: marketing volume stays zero for every plan until limits exist.
+- Recommended ruling: approve numbers for Starter and Growth after you confirm the cost inputs.
+
+### D4. Marketing allowances
+- Existing: no allowance; frequency cap required by the delivery gate.
+- Proposed (arithmetic, not approved): about 937 emails per month Starter, about 3,095 Growth at a 10% messaging share and the Resend overage rate; 1 marketing message per customer per rolling 7 days; 5 transactional messages per recipient per hour.
+- Cost evidence: Resend 0.0009 per email overage, 0.0004 on the Pro plan. Missing: SMS and WhatsApp per-message cost, the real messaging share.
+- Consequence: email only; SMS and WhatsApp stay blocked.
+- Recommended ruling: approve the 7-day frequency cap and the transactional limit now; hold the volume numbers until the share is chosen.
+
+### D5. Cloudflare R2 for staging
+- Existing: no bucket; R2 not enabled on the INFINICUS account (error 10042).
+- Proposed: enable for staging only, private bucket, staging binding only, spend ceiling 5 USD per month.
+- Cost evidence: free tier 10 GB, 1M writes, 10M reads; about 1.35 USD per month at 100 GB. Missing: expected real usage.
+- Consequence: without it, business logos and card images have no object store.
+- Recommended ruling: approve with the ceiling; I will not enable it without your instruction.
+
+### D6. Apple and Google Wallet
+- Existing: synthetic adapters only; native Tentaship wallet first.
+- Proposed: keep deferred. Cost: Apple developer membership fee and Google issuer terms to be confirmed with each vendor.
+- Consequence: no external wallet passes.
+- Recommended ruling: defer.
+
+### D7. Other paid providers
+- Existing: Resend (email) and the current transactional services only; no approval records in `activation-approval.ts`.
+- Proposed: one approval record per provider with cost, credentials, limits and demand.
+- Cost evidence: none collected. Consequence: no new provider can go live.
+- Recommended ruling: defer; approve individually when a business case exists.
