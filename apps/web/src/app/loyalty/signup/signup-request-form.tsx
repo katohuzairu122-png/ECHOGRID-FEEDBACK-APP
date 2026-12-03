@@ -61,7 +61,7 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
                 <button
                   type="button"
                   className="self-start text-sm font-medium text-brand-700 hover:underline"
-                  aria-label={`${showPassword ? tAuth('hidePassword') : tAuth('showPassword')}: ${t('createPasswordLabel')}`}
+                  aria-label={showPassword ? tAuth('hidePassword') : tAuth('showPassword')}
                   aria-controls="password"
                   aria-pressed={showPassword}
                   onClick={() => setShowPassword((visible) => !visible)}
@@ -76,7 +76,7 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
                 <button
                   type="button"
                   className="self-start text-sm font-medium text-brand-700 hover:underline"
-                  aria-label={`${showPasswordConfirmation ? tAuth('hidePassword') : tAuth('showPassword')}: ${t('confirmPasswordLabel')}`}
+                  aria-label={showPasswordConfirmation ? tAuth('hideConfirmPassword') : tAuth('showConfirmPassword')}
                   aria-controls="passwordConfirmation"
                   aria-pressed={showPasswordConfirmation}
                   onClick={() => setShowPasswordConfirmation((visible) => !visible)}

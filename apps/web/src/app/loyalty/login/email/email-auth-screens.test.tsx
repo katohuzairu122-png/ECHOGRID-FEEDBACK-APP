@@ -114,10 +114,10 @@ describe('SignupRequestForm', () => {
     const confirmation = screen.getByLabelText('Confirm password');
     expect(password).toHaveAttribute('type', 'password');
     expect(confirmation).toHaveAttribute('type', 'password');
-    await userEvent.click(screen.getByRole('button', { name: 'Show password: Choose a password' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Show password' }));
     expect(password).toHaveAttribute('type', 'text');
     expect(confirmation).toHaveAttribute('type', 'password');
-    await userEvent.click(screen.getByRole('button', { name: 'Show password: Confirm password' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Show confirmation password' }));
     expect(confirmation).toHaveAttribute('type', 'text');
     expect(screen.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms');
     expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
