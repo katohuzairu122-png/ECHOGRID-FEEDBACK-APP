@@ -18,8 +18,7 @@ export function availableWalletProviders(approvedLive: { apple?: boolean; google
 }
 
 /** Fields a pass update can change. Everything else (serial, barcode token, organisation) is identity and may not change. */
-const UPDATABLE = ['points', 'tier', 'balance', 'holder', 'terms', 'colors'] as const;
-export type UpdatableField = (typeof UPDATABLE)[number];
+export type UpdatableField = 'points' | 'tier' | 'balance' | 'holder' | 'terms' | 'colors';
 
 export function changedFields(prev: WalletPassDescriptor, next: WalletPassDescriptor): UpdatableField[] {
   if (prev.serial !== next.serial) throw new WalletConfigError('serial');
@@ -83,7 +82,7 @@ export async function prepareAppleManifest(files: Readonly<Record<string, Uint8A
   if (!names.includes('pass.json')) throw new WalletConfigError('pass.json');
   const out: Record<string, string> = {};
   for (const name of names.sort()) {
-    if (name.startsWith('/') || name.split('/').includes('..') || name === 'manifest.json' || name === 'signature' || /[\\\u0000-\u001f]/.test(name)) throw new WalletConfigError('path');
+    if (name.startsWith('/') || name.split('/').includes('..') || name === 'manifest.json' || name === 'signature' || name.includes('\\') || [...name].some((ch) => ch.codePointAt(0)! < 0x20)) throw new WalletConfigError('path');
     const digest = await crypto.subtle.digest('SHA-1', files[name]! as unknown as ArrayBuffer);
     out[name] = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
   }
