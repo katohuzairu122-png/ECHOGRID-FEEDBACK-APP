@@ -17,7 +17,8 @@
       "automation": "Automation",
       "kiosks": "Kiosks",
       "segments": "Segments",
-      "analytics": "Analytics"
+      "analytics": "Analytics",
+      "communications": "Communications"
     },
     "accounts": {
       "emptyTitle": "No loyalty members yet",
@@ -1775,5 +1776,97 @@
     "qrScans": "QR scans",
     "checkIns": "Check-ins",
     "engagementNone": "Engagement figures are not connected yet."
+  },
+  "communicationsCentre": {
+    "title": "Communications",
+    "subtitle": "Draft, preview and schedule messages to your loyalty customers. Delivery follows each customer's consent.",
+    "unavailable": "Communications are not available right now.",
+    "syntheticOnly": "Delivery is simulated: a synthetic run records what would be sent and contacts nobody. A real provider needs separate Owner authorisation, and a customer is only addressed when consent, suppression, frequency, plan and volume checks all pass.",
+    "campaigns": "Campaigns",
+    "empty": "No campaigns yet.",
+    "noDeliveries": "No deliveries yet",
+    "channel": {
+      "email": "Email",
+      "sms": "SMS",
+      "whatsapp": "WhatsApp"
+    },
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "sending": "Sending",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "deliveryStatus": {
+      "queued": "Queued",
+      "sent": "Sent",
+      "blocked": "Blocked",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "blockReason": {
+      "membership_not_active": "Membership not active",
+      "no_consent": "No consent",
+      "consent_withdrawn": "Consent withdrawn",
+      "suppressed": "Suppressed",
+      "frequency_cap_reached": "Frequency limit reached",
+      "subscription_inactive": "Subscription inactive",
+      "channel_not_in_plan": "Channel not in plan",
+      "volume_exhausted": "Message volume used up",
+      "invalid_configuration": "Not configured"
+    },
+    "error": {
+      "NO_BUSINESS": "Choose a business first.",
+      "UNAVAILABLE": "Communications are not available right now.",
+      "INVALID": "Check the values and try again.",
+      "NOT_ALLOWED": "That is not allowed in the current state.",
+      "CONFIRM_REQUIRED": "Tick the confirmation first.",
+      "BAD_TIME": "Choose a future time.",
+      "FAILED": "Something went wrong. Try again."
+    },
+    "composer": {
+      "title": "New campaign",
+      "name": "Name",
+      "channel": "Channel",
+      "audience": "Audience",
+      "allMembers": "All members",
+      "bySegment": "A customer segment",
+      "segment": "Segment",
+      "subject": "Subject",
+      "body": "Message",
+      "preview": "Preview",
+      "estimate": "Estimate recipients",
+      "saveDraft": "Save draft",
+      "saved": "Draft saved.",
+      "previewTitle": "Preview",
+      "previewNote": "Simulated preview. Nothing is sent.",
+      "characters": "{n} characters",
+      "smsSegments": "{n, plural, one {# SMS segment} other {# SMS segments}}",
+      "estimateTitle": "Recipient estimate",
+      "audienceSize": "Audience: {n, plural, one {# customer} other {# customers}}",
+      "eligible": "{n, plural, one {# would be eligible today} other {# would be eligible today}}",
+      "noneEligible": "No customer would be eligible today.",
+      "sampled": "(based on the first {n})",
+      "notAuthorized": "Delivery is not authorised for this business yet, so no message would be sent."
+    },
+    "policy": {
+      "title": "Frequency and channels",
+      "current": "A policy is saved.",
+      "none": "No policy yet. Marketing is refused until you save one.",
+      "max": "Most messages per customer",
+      "window": "Window (hours)",
+      "channels": "Enabled channels",
+      "save": "Save policy",
+      "saved": "Policy saved."
+    },
+    "controls": {
+      "sendAt": "Send at ({timezone})",
+      "schedule": "Schedule",
+      "syntheticRun": "Run synthetic send",
+      "cancel": "Cancel campaign",
+      "confirm": "I confirm",
+      "saved": "Saved.",
+      "runResult": "Synthetic run: {sent} recorded, {blocked} blocked, {failed} failed. Nobody was contacted."
+    }
   }
 }
