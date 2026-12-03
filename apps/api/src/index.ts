@@ -53,6 +53,7 @@ import { rfmRoutes } from './customer-intelligence/rfm.routes';
 import { promotionRoutes } from './loyalty/promotions/promotion.routes';
 import { automationRoutes } from './automation/automation.routes';
 import { businessAssetRoutes } from './assets/business-asset.routes';
+import { integrationRoutes } from './integrations-centre/integration.routes';
 import { sweepAutomation } from './automation/automation-sweep';
 import { integrationRoutes } from './integrations-centre/integration.routes';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';

@@ -15,7 +15,7 @@ export function PoweredByFooter({ className }: { className?: string | undefined 
       Powered by
       <span className="inline-flex items-center gap-1 font-medium text-neutral-500">
         <LogoMark size={14} monochrome />
-        Echo Grid
+        Tentaship
       </span>
     </p>
   );

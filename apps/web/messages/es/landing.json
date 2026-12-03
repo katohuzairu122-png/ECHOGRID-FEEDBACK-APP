@@ -21,7 +21,7 @@
   },
   "marketing": {
     "skip": "Ir al contenido",
-    "home": "Inicio de Echo Grid",
+    "home": "Inicio de Tentaship",
     "mainNav": "Navegación principal",
     "startFree": "Empieza gratis",
     "nav": {
@@ -38,7 +38,7 @@
     "hero": {
       "title": "Una cuenta.",
       "accent": "Todos tus programas de fidelidad.",
-      "description": "Echo Grid reúne tu fidelidad con los negocios participantes en una sola experiencia: accede a tus membresías, sigue tus recompensas disponibles y opina con una sola cuenta de cliente.",
+      "description": "Tentaship reúne tu fidelidad con los negocios participantes en una sola experiencia: accede a tus membresías, sigue tus recompensas disponibles y opina con una sola cuenta de cliente.",
       "watch": "Descubre cómo funciona",
       "proof0": "Una sola cuenta de cliente",
       "proof1": "Fidelidad y recompensas propias de cada negocio",
@@ -90,7 +90,7 @@
     "process": {
       "eyebrow": "Proceso sencillo",
       "title": "Cómo",
-      "accent": "funciona Echo Grid",
+      "accent": "funciona Tentaship",
       "subtitle": "Une tu negocio y la experiencia del cliente en cuatro pasos.",
       "items": {
         "0": {
@@ -203,7 +203,7 @@
       "terms": "Condiciones",
       "refunds": "Reembolsos",
       "cookies": "Cookies",
-      "copyright": "© Echo Grid · INFINICUS LLC. Todos los derechos reservados."
+      "copyright": "© Tentaship · INFINICUS LLC. Todos los derechos reservados."
     },
     "preview": {
       "example": "Vista ilustrativa · datos de ejemplo",
@@ -226,7 +226,7 @@
       "qrCaption": "QR ilustrativo · abre esta web"
     },
     "stats": {
-      "label": "Echo Grid de un vistazo",
+      "label": "Tentaship de un vistazo",
       "languages": "Idiomas compatibles",
       "qr": "Código QR por sucursal",
       "plans": "Planes, desde gratis",
