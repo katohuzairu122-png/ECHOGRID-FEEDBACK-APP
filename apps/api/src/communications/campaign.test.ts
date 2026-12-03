@@ -39,9 +39,10 @@ describe('buildBusinessFacts + gate (fail closed)', () => {
   it('allows only when policy, plan, feature, limit, consent and membership all hold', () => {
     expect(decide(buildBusinessFacts('email', policy, sub, plans, 0))).toEqual({ allowed: true, reasons: [] });
   });
-  it('with NO approved plans (the shipped state) nothing is deliverable', () => {
-    expect(APPROVED_PLAN_ENTITLEMENTS).toEqual([]);
-    expect(decide(buildBusinessFacts('email', policy, sub, APPROVED_PLAN_ENTITLEMENTS, 0)).allowed).toBe(false);
+  it('with the CCP-OD-01 baseline plans (no approved numeric limit) nothing is deliverable', () => {
+    for (const planId of ['starter', 'growth']) {
+      for (const channel of ['email', 'sms', 'whatsapp'] as const) expect(decide(buildBusinessFacts(channel, policy, { status: 'active', planId }, APPROVED_PLAN_ENTITLEMENTS, 0)).allowed).toBe(false);
+    }
   });
   it('with no policy there is no frequency cap, so marketing is refused', () => {
     expect(decide(buildBusinessFacts('email', null, sub, plans, 0)).reasons).toContain('invalid_configuration');
