@@ -15,6 +15,7 @@ import {
   DialogTrigger,
   Input,
   Label,
+  TimezoneSelect,
 } from '@/components/ui';
 
 const initialState: BranchFormState = {};
@@ -125,12 +126,13 @@ export function BranchFormDialog({ branch, trigger }: BranchFormDialogProps) {
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="timezone">{t('timezoneLabel')}</Label>
-              <Input
+              <TimezoneSelect
                 id="timezone"
                 name="timezone"
                 value={values.timezone}
-                onChange={setField('timezone')}
-                placeholder="America/New_York"
+                onValueChange={(zone) => setValues((v) => ({ ...v, timezone: zone }))}
+                searchLabel={t('timezoneSearchLabel')}
+                searchPlaceholder={t('timezoneSearchPlaceholder')}
               />
             </div>
           </div>

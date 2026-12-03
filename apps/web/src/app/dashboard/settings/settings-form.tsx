@@ -12,7 +12,7 @@ import {
   type BusinessSettingsFormState,
 } from '@/lib/actions/business';
 import { getCurrencyOptions } from '@/lib/currencies';
-import { Button, Input, Label, Select } from '@/components/ui';
+import { Button, Input, Label, Select, TimezoneSelect } from '@/components/ui';
 
 const initialState: BusinessSettingsFormState = {};
 
@@ -69,11 +69,12 @@ export function SettingsForm({ business }: { business: BusinessDto }) {
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="defaultTimezone">{t('timezoneLabel')}</Label>
-          <Input
+          <TimezoneSelect
             id="defaultTimezone"
             name="defaultTimezone"
             defaultValue={business.defaultTimezone}
-            placeholder="America/New_York"
+            searchLabel={t('timezoneSearchLabel')}
+            searchPlaceholder={t('timezoneSearchPlaceholder')}
             required
           />
           <p className="text-xs text-neutral-500">{t('timezoneHint')}</p>

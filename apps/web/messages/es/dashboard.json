@@ -81,7 +81,9 @@
     "profileSuccess": "Perfil guardado.",
     "closureTitle": "Cerrar este negocio",
     "closureDescription": "Solicita el cierre de este negocio. Una solicitud no elimina ni cambia nada.",
-    "closureLink": "Revisar y solicitar el cierre"
+    "closureLink": "Revisar y solicitar el cierre",
+    "timezoneSearchLabel": "Buscar zonas horarias",
+    "timezoneSearchPlaceholder": "Escribe una ciudad o región"
   },
   "impersonationBanner": {
     "label": "Suplantación activa —",

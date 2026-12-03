@@ -31,7 +31,9 @@
       "forbidden": "Vous n’avez pas l’autorisation de gérer les sites.",
       "generic": "Nous n’avons pas pu enregistrer ce site : rien n’a été modifié. Veuillez réessayer."
     },
-    "slugFixedHint": "L’adresse web est créée automatiquement et ne change pas."
+    "slugFixedHint": "L’adresse web est créée automatiquement et ne change pas.",
+    "timezoneSearchLabel": "Rechercher un fuseau horaire",
+    "timezoneSearchPlaceholder": "Saisissez une ville ou une région"
   },
   "delete": {
     "button": "Supprimer",

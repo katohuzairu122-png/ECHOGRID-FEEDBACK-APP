@@ -81,7 +81,9 @@
     "profileSuccess": "Profil enregistré.",
     "closureTitle": "Fermer cette entreprise",
     "closureDescription": "Demandez la fermeture de cette entreprise. Une demande ne supprime ni ne modifie rien.",
-    "closureLink": "Examiner et demander la fermeture"
+    "closureLink": "Examiner et demander la fermeture",
+    "timezoneSearchLabel": "Rechercher un fuseau horaire",
+    "timezoneSearchPlaceholder": "Saisissez une ville ou une région"
   },
   "impersonationBanner": {
     "label": "Emprunt d'identité —",

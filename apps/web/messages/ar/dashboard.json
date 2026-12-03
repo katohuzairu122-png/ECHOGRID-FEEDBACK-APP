@@ -81,7 +81,9 @@
     "profileSuccess": "تم حفظ الملف الشخصي.",
     "closureTitle": "إغلاق هذا النشاط",
     "closureDescription": "اطلب إغلاق هذا النشاط التجاري. لا يحذف الطلب شيئًا ولا يغيّر أي شيء.",
-    "closureLink": "مراجعة طلب الإغلاق وتقديمه"
+    "closureLink": "مراجعة طلب الإغلاق وتقديمه",
+    "timezoneSearchLabel": "البحث في المناطق الزمنية",
+    "timezoneSearchPlaceholder": "اكتب اسم مدينة أو منطقة"
   },
   "impersonationBanner": {
     "label": "انتحال الهوية —",

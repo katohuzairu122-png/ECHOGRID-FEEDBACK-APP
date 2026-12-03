@@ -81,7 +81,9 @@
     "profileSuccess": "Profile saved.",
     "closureTitle": "Close this business",
     "closureDescription": "Request that this business be closed. Nothing is deleted or changed by a request.",
-    "closureLink": "Review and request closure"
+    "closureLink": "Review and request closure",
+    "timezoneSearchLabel": "Search time zones",
+    "timezoneSearchPlaceholder": "Type a city or region"
   },
   "impersonationBanner": {
     "label": "Impersonating —",
