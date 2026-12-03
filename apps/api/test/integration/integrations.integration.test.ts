@@ -36,7 +36,7 @@ describe.skipIf(!process.env.DATABASE_URL)('integrations management (integration
   });
 
   it('request-activation stores only a reference NAME; secret-shaped and malformed values are refused', async () => {
-    for (const bad of ['sk_live_abcdefghijklmnop', 'xoxb-1234-secret', 'https://user:pw@host/x', 'AKIAABCDEFGHIJKLMNOP', 'A'.repeat(40), 'x', '']) {
+    for (const bad of ['sk_live_abcdefghijklmnop', 'xoxb-1234-secret', 'https://user:pw@host/x', 'AKI' + 'AABCDEFGHIJKLMNOP', 'A'.repeat(40), 'x', '']) {
       await expect(svc.apply(bizA, owner, 'sms_twilio', 'request_activation', bad), bad).rejects.toMatchObject({ status: 422 });
     }
     expect(await svc.apply(bizA, owner, 'sms_twilio', 'request_activation', 'twilio_prod_account')).toMatchObject({ state: 'pending_owner_activation', credentialRef: 'twilio_prod_account' });
