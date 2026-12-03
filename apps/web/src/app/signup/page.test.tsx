@@ -22,7 +22,7 @@ async function renderPage(searchParams: { role?: string; next?: string }) {
 describe('registration entry: choose how to participate (LANDING-ROLE-01)', () => {
   it('asks first, offering a business-owner path and a loyalty-customer path', async () => {
     await renderPage({});
-    expect(screen.getByRole('heading', { name: 'Choose how to participate on Echo Grid' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Choose how to participate on Tentaship' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Create a business account' })).toHaveAttribute('href', '/signup?role=business');
     expect(screen.getByRole('link', { name: 'Join as a customer' })).toHaveAttribute('href', '/loyalty/join');
     expect(screen.getByRole('link', { name: 'Business log in' })).toHaveAttribute('href', '/login');
@@ -41,18 +41,18 @@ describe('registration entry: choose how to participate (LANDING-ROLE-01)', () =
     expect(screen.getByLabelText('Password')).toBeRequired();
     expect(screen.getByText('Business owner account')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Join as a customer instead' })).toHaveAttribute('href', '/loyalty/join');
-    expect(screen.queryByText('Choose how to participate on Echo Grid')).not.toBeInTheDocument();
+    expect(screen.queryByText('Choose how to participate on Tentaship')).not.toBeInTheDocument();
   });
 
   it('still asks which account type for any other destination (a customer must not land on the owner form by accident)', async () => {
     await renderPage({ next: '/dashboard/team' });
-    expect(screen.getByRole('heading', { name: 'Choose how to participate on Echo Grid' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Choose how to participate on Tentaship' })).toBeInTheDocument();
     expect(screen.queryByLabelText('Password')).not.toBeInTheDocument();
   });
 
   it('ignores any other role value and an empty next (falls back to the chooser)', async () => {
     await renderPage({ role: 'admin', next: '' });
-    expect(screen.getByRole('heading', { name: 'Choose how to participate on Echo Grid' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Choose how to participate on Tentaship' })).toBeInTheDocument();
   });
 
   it('has every chooser string in all four languages', () => {

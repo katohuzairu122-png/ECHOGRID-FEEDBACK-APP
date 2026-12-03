@@ -463,7 +463,7 @@
       "retryPending": "Nouvelle tentative…"
     },
     "community": {
-      "eyebrow": "Communauté Echo Grid",
+      "eyebrow": "Communauté Tentaship",
       "title": "Espace Communauté",
       "description": "Votre adhésion à la Communauté, votre solde de points Communauté et votre activité récente.",
       "points": {
@@ -585,9 +585,9 @@
         "feed": "Fil d’actualité"
       },
       "feed": {
-        "eyebrow": "Communauté Echo Grid",
+        "eyebrow": "Communauté Tentaship",
         "title": "Fil de la Communauté",
-        "description": "Actualités partagées avec les clients Echo Grid.",
+        "description": "Actualités partagées avec les clients Tentaship.",
         "empty": {
           "title": "Rien à afficher pour le moment",
           "body": "Aucune actualité de la Communauté n’a été publiée pour vous. Dès qu’il y en aura, elles apparaîtront ici."
@@ -601,7 +601,7 @@
         "refresh": "Actualiser le fil",
         "refreshing": "Actualisation…",
         "latest": "Dernières publications",
-        "official": "Echo Grid",
+        "official": "Tentaship",
         "business": "Actualité d’un commerce",
         "openLink": "Ouvrir le lien",
         "publishedOn": "Publié le {date}",
@@ -626,7 +626,7 @@
     },
     "surveys": {
       "title": "Enquêtes",
-      "eyebrow": "Enquêtes Echo Grid",
+      "eyebrow": "Enquêtes Tentaship",
       "subtitle": "Votre historique d’enquêtes. Répondez à une enquête depuis le code QR d’un commerce ou un lien d’enquête.",
       "historyTitle": "Vos enquêtes",
       "status": {
@@ -812,6 +812,7 @@
         "password_mismatch": "Les mots de passe ne correspondent pas."
       },
       "passwordHint": "Au moins {min} caractères.",
+      "registrationLegalNotice": "Veuillez consulter les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>. Nous créerons votre compte après la confirmation de votre adresse e-mail.",
       "phoneOptionalLabel": "Numéro de téléphone (facultatif)",
       "phoneOptionalHint": "Vous pourrez le vérifier plus tard. La vérification est nécessaire pour rejoindre plusieurs commerces.",
       "passwordRecoveryLink": "Mot de passe oublié ?"
@@ -923,22 +924,22 @@
     },
     "joinHub": {
       "title": "Rejoindre en tant que client fidélité",
-      "description": "Créez directement votre compte Echo Grid ou rejoignez le programme de fidélité d'un commerce en scannant son code QR. Les adhésions sont distinctes.",
+      "description": "Créez directement votre compte Tentaship ou rejoignez le programme de fidélité d'un commerce en scannant son code QR. Les adhésions sont distinctes.",
       "scanTitle": "Scannez le code QR d'une entreprise",
-      "scanBody": "Ouvrez l'appareil photo de votre téléphone et pointez-le vers le code QR Echo Grid de l'entreprise. Le lien s'ouvre ici et vous créerez ou ouvrirez votre compte client.",
+      "scanBody": "Ouvrez l'appareil photo de votre téléphone et pointez-le vers le code QR Tentaship de l'entreprise. Le lien s'ouvre ici et vous créerez ou ouvrirez votre compte client.",
       "findTitle": "Rechercher un commerce à rejoindre",
       "selectLabel": "Entreprises inscrites",
       "selectPlaceholder": "Choisissez une entreprise…",
       "empty": "Aucune entreprise à choisir pour le moment. Scannez plutôt le code QR d'une entreprise.",
       "loadError": "Nous n'avons pas pu charger la liste pour le moment. Vous pouvez toujours scanner le code QR d'une entreprise.",
       "chosenTitle": "Rejoindre {name}",
-      "chosenBody": "Scannez le code QR Echo Grid chez {name} ou demandez-le. Créez ou ouvrez votre compte client dès maintenant pour être prêt.",
+      "chosenBody": "Scannez le code QR Tentaship chez {name} ou demandez-le. Créez ou ouvrez votre compte client dès maintenant pour être prêt.",
       "accountCta": "Créer ou ouvrir mon compte client",
-      "accountNote": "Créer un compte Echo Grid ne vous inscrit pas automatiquement à ce commerce.",
+      "accountNote": "Créer un compte Tentaship ne vous inscrit pas automatiquement à ce commerce.",
       "back": "Retour au choix de participation",
-      "platformTitle": "Rejoindre Echo Grid directement",
+      "platformTitle": "Rejoindre Tentaship directement",
       "platformBody": "Créez votre compte client sur la plateforme sans choisir de commerce. Vous pourrez rejoindre les programmes de fidélité plus tard en scannant leurs codes QR.",
-      "platformCta": "Créer mon compte Echo Grid",
+      "platformCta": "Créer mon compte Tentaship",
       "findBody": "Recherchez parmi les commerces inscrits. L'adhésion nécessite ensuite le scan du code QR du commerce et votre consentement.",
       "searchLabel": "Rechercher des commerces",
       "searchPlaceholder": "Saisissez un nom de commerce",

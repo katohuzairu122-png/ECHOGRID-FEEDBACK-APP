@@ -17,7 +17,10 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirmation, setShowPasswordConfirmation] = useState(false);
   const t = useTranslations('loyalty.customer.emailAuth');
+  const tAuth = useTranslations('auth.login');
 
   useEffect(() => {
     if (!state.sent) return;
@@ -54,13 +57,39 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="password">{t('createPasswordLabel')}</Label>
-                <Input id="password" name="password" type="password" autoComplete="new-password" required value={password} onChange={(event) => setPassword(event.target.value)} {...(minLength ? { minLength } : {})} />
+                <Input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required value={password} onChange={(event) => setPassword(event.target.value)} {...(minLength ? { minLength } : {})} />
+                <button
+                  type="button"
+                  className="self-start text-sm font-medium text-brand-700 hover:underline"
+                  aria-label={`${showPassword ? tAuth('hidePassword') : tAuth('showPassword')}: ${t('createPasswordLabel')}`}
+                  aria-controls="password"
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((visible) => !visible)}
+                >
+                  {showPassword ? tAuth('hidePassword') : tAuth('showPassword')}
+                </button>
                 {minLength ? <p className="text-xs text-neutral-500">{t('passwordHint', { min: minLength })}</p> : null}
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="passwordConfirmation">{t('confirmPasswordLabel')}</Label>
-                <Input id="passwordConfirmation" name="passwordConfirmation" type="password" autoComplete="new-password" required value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} {...(minLength ? { minLength } : {})} />
+                <Input id="passwordConfirmation" name="passwordConfirmation" type={showPasswordConfirmation ? 'text' : 'password'} autoComplete="new-password" required value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} {...(minLength ? { minLength } : {})} />
+                <button
+                  type="button"
+                  className="self-start text-sm font-medium text-brand-700 hover:underline"
+                  aria-label={`${showPasswordConfirmation ? tAuth('hidePassword') : tAuth('showPassword')}: ${t('confirmPasswordLabel')}`}
+                  aria-controls="passwordConfirmation"
+                  aria-pressed={showPasswordConfirmation}
+                  onClick={() => setShowPasswordConfirmation((visible) => !visible)}
+                >
+                  {showPasswordConfirmation ? tAuth('hidePassword') : tAuth('showPassword')}
+                </button>
               </div>
+              <p className="text-xs leading-5 text-neutral-600">
+                {t.rich('registrationLegalNotice', {
+                  terms: (chunks) => <Link href="/terms" className="font-medium text-brand-700 underline">{chunks}</Link>,
+                  privacy: (chunks) => <Link href="/privacy" className="font-medium text-brand-700 underline">{chunks}</Link>,
+                })}
+              </p>
               {state.error && (
                 <p role="alert" className="text-sm text-danger">
                   {t(`errors.${state.error}`)}

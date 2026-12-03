@@ -55,7 +55,7 @@ export default function GlobalError({
         <main style={{ maxWidth: '32rem', textAlign: 'center' }}>
           <h1 style={{ fontSize: '1.25rem', margin: '0 0 0.5rem' }}>Something went wrong</h1>
           <p style={{ margin: '0 0 1.5rem', color: '#6b7280' }}>
-            Echo Grid could not load this page. Try again, or come back in a moment.
+            Tentaship could not load this page. Try again, or come back in a moment.
           </p>
           <button
             type="button"
