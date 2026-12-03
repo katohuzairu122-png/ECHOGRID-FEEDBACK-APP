@@ -57,6 +57,6 @@ Direction: deploy, do not abandon. This section is a plan only.
 - Confirm or amend the Starter/Growth capability split and the 80% dominance limit.
 - Numeric message allowances and feature limits (after cost analysis); Free/Business/Enterprise capability mapping.
 - Any per-provider approval of cost, credentials, usage limits and live activation (OD-05 record), including Apple/Google Wallet and the live R2 bucket.
-- Rollback evidence for 0110-0121: author it or accept snapshot-only recovery.
+- Rollback evidence for 0110-0121: AUTHORED AND VERIFIED in Phase II (OD-15), see OWNER_RULINGS_CCP_PHASE2_2026-12-03.md.
 - The environment-named instructions for the staging snapshot, migration, deployment and cashier Worker (staging cashier domain and secrets).
 - Decisions not listed in the 2026-12-03 ruling remain pending as before.

@@ -17,7 +17,7 @@ export type PrivacyAudience = (typeof PRIVACY_AUDIENCES)[number];
 
 export const MIN_CELL_SIZE_BY_AUDIENCE: Readonly<Record<PrivacyAudience, number>> = Object.freeze({ internal: 5, cross_business_research: 10, public: 20 });
 
-/** No single customer may supply more than this share of a published cell's money. */
+/** OD-08: a cell is suppressed when one customer supplies this share (80%) of its money or more; only strictly lower shares publish. */
 export const MAX_TOP_CONTRIBUTOR_SHARE_PERCENT = 80;
 
 const isAudience = (a: unknown): a is PrivacyAudience => typeof a === 'string' && (PRIVACY_AUDIENCES as readonly string[]).includes(a);
