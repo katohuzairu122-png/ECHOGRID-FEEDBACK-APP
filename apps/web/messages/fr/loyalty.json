@@ -1869,5 +1869,56 @@
       "saved": "Enregistré.",
       "runResult": "Exécution synthétique : {sent} enregistrés, {blocked} bloqués, {failed} échoués. Personne n'a été contacté."
     }
+  },
+  "kioskOperational": {
+    "title": "Bienvenue",
+    "pairTitle": "Associer cette borne",
+    "pairHelp": "Un responsable enregistre cette borne dans Fidélité > Bornes et vous remet son identifiant à usage unique. Il n'est conservé que pour cet onglet du navigateur.",
+    "credential": "Identifiant de la borne",
+    "pair": "Associer la borne",
+    "notice": {
+      "expired": "La session de cette borne a expiré. Associez-la de nouveau.",
+      "ended": "Cette borne n'est plus autorisée. Voyez un responsable.",
+      "bad": "Ce n'est pas un identifiant de borne valide."
+    },
+    "visitOnly": "Le scan n'enregistre que votre visite. Il n'enregistre aucun achat et n'accorde rien.",
+    "scanPrompt": "Présentez votre code QR de fidélité à la caméra.",
+    "processing": "Enregistrement…",
+    "next": "Client suivant",
+    "unpair": "Dissocier cette borne",
+    "result": {
+      "recorded": {
+        "title": "Visite enregistrée",
+        "body": "Merci de votre visite."
+      },
+      "refused": {
+        "title": "Nous n'avons pas pu enregistrer votre visite",
+        "body": "Veuillez voir un membre du personnel."
+      },
+      "duplicate": {
+        "title": "Déjà enregistré",
+        "body": "Votre visite a été enregistrée il y a un instant."
+      },
+      "replay": {
+        "title": "Déjà utilisé",
+        "body": "Ce scan a déjà été envoyé. Réessayez."
+      },
+      "session_ended": {
+        "title": "Borne non autorisée",
+        "body": "Veuillez voir un membre du personnel."
+      },
+      "rate_limited": {
+        "title": "Un instant",
+        "body": "Trop de scans. Réessayez bientôt."
+      },
+      "unavailable": {
+        "title": "L'enregistrement n'est pas disponible",
+        "body": "Veuillez voir un membre du personnel."
+      },
+      "error": {
+        "title": "Une erreur est survenue",
+        "body": "Réessayez ou voyez un membre du personnel."
+      }
+    }
   }
 }

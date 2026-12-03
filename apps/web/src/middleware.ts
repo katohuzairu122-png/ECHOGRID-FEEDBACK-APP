@@ -68,6 +68,8 @@ const PUBLIC_PATHS = [
   '/feedback',
   '/loyalty',
   '/invite',
+  // CCP-FINAL-04: the kiosk terminal screen authenticates with its own terminal credential, not a staff session.
+  '/kiosk',
   ...STAFF_AUTH_PATHS,
   ...RECOVERY_PATHS,
   ...METADATA_ASSET_PATHS,
