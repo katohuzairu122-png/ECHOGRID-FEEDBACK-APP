@@ -15,6 +15,21 @@
     "unavailableDescription": "Un problème est survenu lors du chargement de vos conversations. Rien n’a été modifié. Réessayez.",
     "forbiddenTitle": "Les messages ne sont pas disponibles avec votre accès actuel",
     "forbiddenDescription": "Demandez à un propriétaire de vérifier votre rôle ou votre accès aux succursales.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "newTitle": "Démarrer une conversation",
+    "newDescription": "Écrivez à un client fidèle de votre entreprise. Seuls les clients joignables sont listés.",
+    "searchLabel": "Rechercher des clients fidèles",
+    "searchPlaceholder": "Nom ou téléphone",
+    "searchSubmit": "Rechercher",
+    "startCta": "Démarrer la conversation",
+    "openCta": "Ouvrir la conversation",
+    "noContactable": "Aucun client fidèle joignable.",
+    "newUnavailable": "Impossible de charger les clients pour le moment.",
+    "unnamedCustomer": "Client",
+    "startError": {
+      "notContactable": "Ce client ne peut pas être contacté pour le moment.",
+      "rateLimited": "Trop de nouvelles conversations démarrées. Réessayez plus tard.",
+      "failed": "Impossible de démarrer la conversation. Réessayez."
+    }
   }
 }

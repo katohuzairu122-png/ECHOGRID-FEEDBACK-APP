@@ -1,8 +1,9 @@
-import { eq, and, sql, desc } from 'drizzle-orm';
+import { eq, and, sql, desc, gte } from 'drizzle-orm';
 import { conversations, messages } from '../db/schema';
 import type { Customer } from './customer.repository';
 import type { Business } from './business.repository';
 import { BaseRepository } from './base.repository';
+import type { ContactFacts } from '../messaging/contact-policy';
 
 export type Conversation = typeof conversations.$inferSelect;
 export type NewConversation = typeof conversations.$inferInsert;
@@ -110,6 +111,75 @@ export class ConversationRepository extends BaseRepository {
       .offset(options.offset ?? 0);
 
     return rows.map((r) => ({ ...r.conversation, business: r.business, unreadCount: r.unreadCount }));
+  }
+
+  /** MSG-D01: the current facts the contact policy needs for one (business, customer) pair. */
+  async getContactFacts(businessId: string, customerId: string): Promise<ContactFacts> {
+    const result = await this.db.execute(sql`
+      SELECT
+        la.id IS NOT NULL AS enrolled,
+        la.status AS loyalty_status,
+        (SELECT m.status FROM business_customer_memberships m
+          WHERE m.business_id = ${businessId} AND m.customer_id = ${customerId} LIMIT 1) AS membership_status,
+        CASE
+          WHEN EXISTS (SELECT 1 FROM consent_grants g WHERE g.business_id = ${businessId} AND g.customer_id = ${customerId}
+            AND g.purpose = 'join_loyalty' AND g.status = 'active' AND (g.expires_at IS NULL OR g.expires_at > now())) THEN 'granted'
+          WHEN EXISTS (SELECT 1 FROM consent_grants g WHERE g.business_id = ${businessId} AND g.customer_id = ${customerId}
+            AND g.purpose = 'join_loyalty') THEN 'withdrawn'
+          ELSE 'none'
+        END AS consent,
+        c.status AS customer_status
+      FROM customers c
+      LEFT JOIN loyalty_accounts la
+        ON la.customer_id = c.id AND la.business_id = ${businessId} AND la.is_deleted = false
+      WHERE c.id = ${customerId}
+      LIMIT 1`);
+    const row = (result.rows as Record<string, unknown>[])[0];
+    if (!row) {
+      return { enrolled: false, loyaltyStatus: null, membershipStatus: null, consent: 'none', customerStatus: null };
+    }
+    return {
+      enrolled: row['enrolled'] === true,
+      loyaltyStatus: (row['loyalty_status'] as ContactFacts['loyaltyStatus']) ?? null,
+      membershipStatus: (row['membership_status'] as string | null) ?? null,
+      consent: row['consent'] as ContactFacts['consent'],
+      customerStatus: (row['customer_status'] as string | null) ?? null,
+    };
+  }
+
+  async countStartedBy(businessId: string, createdBy: string, since: Date): Promise<number> {
+    const [row] = await this.db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(conversations)
+      .where(and(eq(conversations.businessId, businessId), eq(conversations.createdBy, createdBy), gte(conversations.createdAt, since)));
+    return row?.n ?? 0;
+  }
+
+  /** MSG-D01: loyal customers this business may start a conversation with (the same policy, in SQL), for the picker. */
+  async listContactable(
+    businessId: string,
+    options: { search?: string | undefined; limit: number },
+  ): Promise<{ customerId: string; fullName: string | null; phone: string | null; hasConversation: boolean }[]> {
+    const like = options.search ? `%${options.search.replace(/[%_\\]/g, (m) => '\\' + m)}%` : null;
+    const result = await this.db.execute(sql`
+      SELECT c.id AS customer_id, c.full_name, c.phone,
+             EXISTS (SELECT 1 FROM conversations v WHERE v.business_id = ${businessId} AND v.customer_id = c.id AND v.is_deleted = false) AS has_conversation
+      FROM loyalty_accounts la
+      JOIN customers c ON c.id = la.customer_id
+      WHERE la.business_id = ${businessId} AND la.is_deleted = false AND la.status = 'active'
+        AND c.status = 'active'
+        AND EXISTS (SELECT 1 FROM business_customer_memberships m WHERE m.business_id = ${businessId} AND m.customer_id = c.id AND m.status = 'active')
+        AND EXISTS (SELECT 1 FROM consent_grants g WHERE g.business_id = ${businessId} AND g.customer_id = c.id AND g.purpose = 'join_loyalty'
+                    AND g.status = 'active' AND (g.expires_at IS NULL OR g.expires_at > now()))
+        AND (${like}::text IS NULL OR c.full_name ILIKE ${like} OR c.phone ILIKE ${like})
+      ORDER BY c.full_name NULLS LAST, c.id
+      LIMIT ${options.limit}`);
+    return (result.rows as Record<string, unknown>[]).map((r) => ({
+      customerId: r['customer_id'] as string,
+      fullName: (r['full_name'] as string | null) ?? null,
+      phone: (r['phone'] as string | null) ?? null,
+      hasConversation: r['has_conversation'] === true,
+    }));
   }
 
   async create(input: NewConversation): Promise<Conversation> {

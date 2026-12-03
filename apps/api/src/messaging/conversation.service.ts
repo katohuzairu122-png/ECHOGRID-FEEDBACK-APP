@@ -1,6 +1,11 @@
 import type { Database } from '../db/client';
 import { createRepositories, type Repositories, type Conversation, type Message } from '../repositories';
 import { AppError } from '../lib/errors';
+import {
+  evaluateStaffContact,
+  MAX_NEW_CONVERSATIONS_PER_STAFF_PER_HOUR,
+  NEW_CONVERSATION_WINDOW_MS,
+} from './contact-policy';
 
 /**
  * Handles both the staff and customer sides of one conversation, mirroring
@@ -52,9 +57,31 @@ export class ConversationService {
         throw new AppError('Customer is not enrolled at this business.', 404, 'CUSTOMER_NOT_ENROLLED');
       }
       const existing = await repos.conversations.findByCustomerAndBusiness(customerId, businessId);
+      // MSG-D01: opening a thread (or reopening an existing one) needs the customer to be contactable right now.
+      await this.assertContactable(repos, businessId, customerId);
       if (existing) return existing;
+      const started = await repos.conversations.countStartedBy(
+        businessId,
+        createdBy,
+        new Date(Date.now() - NEW_CONVERSATION_WINDOW_MS),
+      );
+      if (started >= MAX_NEW_CONVERSATIONS_PER_STAFF_PER_HOUR) {
+        throw new AppError('Too many new conversations started. Please try again later.', 429, 'CONVERSATION_START_RATE_LIMITED');
+      }
       return repos.conversations.create({ businessId, customerId, createdBy });
     });
+  }
+
+  /** Contactable customers for the "start a conversation" picker (same policy as starting one). */
+  async listContactable(businessId: string, options: { search?: string | undefined; limit: number }) {
+    return createRepositories(this.db).conversations.listContactable(businessId, options);
+  }
+
+  private async assertContactable(repos: Repositories, businessId: string, customerId: string): Promise<void> {
+    const decision = evaluateStaffContact(await repos.conversations.getContactFacts(businessId, customerId));
+    if (!decision.allowed) {
+      throw new AppError('This customer cannot be contacted.', 403, 'CUSTOMER_NOT_CONTACTABLE', { reasons: decision.reasons });
+    }
   }
 
   async getMessagesForStaff(businessId: string, conversationId: string): Promise<Message[]> {
@@ -77,6 +104,8 @@ export class ConversationService {
   ): Promise<Message> {
     const repos = createRepositories(this.db);
     const conversation = await this.requireConversation(repos, conversationId, businessId);
+    // MSG-D01: consent withdrawn, a suspended account or an ended membership stops further staff messages too.
+    await this.assertContactable(repos, businessId, conversation.customerId);
     const message = await repos.messages.create({
       conversationId: conversation.id,
       senderType: 'staff',

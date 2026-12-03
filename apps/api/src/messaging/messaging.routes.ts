@@ -46,6 +46,14 @@ messagingRoutes.get('/unread-count', requirePermission('messages:view'), async (
   });
 });
 
+/** MSG-D01: loyal customers this business may start a conversation with (consent, membership and status enforced). */
+messagingRoutes.get('/contactable-customers', requirePermission('messages:send'), async (c) => {
+  const url = new URL(c.req.url);
+  const search = (url.searchParams.get('q') ?? '').trim().slice(0, 100) || undefined;
+  const { limit } = parseListPagination(url.searchParams, 50);
+  return withDb(c, async (db) => ok(c, await new ConversationService(db).listContactable(c.get('businessId'), { search, limit: limit ?? 50 })));
+});
+
 messagingRoutes.get('/conversations', requirePermission('messages:view'), async (c) => {
   const url = new URL(c.req.url);
   const { limit, offset } = parseListPagination(url.searchParams, 1000);
@@ -68,6 +76,7 @@ messagingRoutes.post('/conversations', requirePermission('messages:send'), async
       body.customerId,
       c.get('userId'),
     );
+    c.set('auditMetadata', { action: 'messaging.conversation_started', entityType: 'conversation', entityId: conversation.id });
     return ok(c, conversation, 201);
   });
 });

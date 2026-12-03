@@ -15,6 +15,21 @@
     "unavailableDescription": "Algo salió mal al cargar sus conversaciones. No se cambió nada. Inténtelo de nuevo.",
     "forbiddenTitle": "Los mensajes no están disponibles con su acceso actual",
     "forbiddenDescription": "Pida a un propietario que revise su rol o su acceso a sucursales.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "newTitle": "Iniciar una conversación",
+    "newDescription": "Escribe a un cliente fiel de tu negocio. Solo aparecen los clientes a los que se puede contactar.",
+    "searchLabel": "Buscar clientes fieles",
+    "searchPlaceholder": "Nombre o teléfono",
+    "searchSubmit": "Buscar",
+    "startCta": "Iniciar conversación",
+    "openCta": "Abrir conversación",
+    "noContactable": "No hay clientes fieles contactables.",
+    "newUnavailable": "No se pudieron cargar los clientes en este momento.",
+    "unnamedCustomer": "Cliente",
+    "startError": {
+      "notContactable": "Este cliente no puede ser contactado ahora.",
+      "rateLimited": "Se iniciaron demasiadas conversaciones nuevas. Inténtalo más tarde.",
+      "failed": "No se pudo iniciar la conversación. Inténtalo de nuevo."
+    }
   }
 }

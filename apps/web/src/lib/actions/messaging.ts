@@ -17,11 +17,23 @@ export async function startConversationAction(customerId: string): Promise<void>
   const business = await getActiveBusiness();
   if (!business) return;
 
-  const conversation = await apiFetch<ConversationDto>('/messaging/conversations', {
-    method: 'POST',
-    businessId: business.id,
-    body: JSON.stringify({ customerId }),
-  });
+  let conversation: ConversationDto;
+  try {
+    conversation = await apiFetch<ConversationDto>('/messaging/conversations', {
+      method: 'POST',
+      businessId: business.id,
+      body: JSON.stringify({ customerId }),
+    });
+  } catch (err) {
+    // MSG-D01: the API refuses a customer who cannot be contacted (consent, membership, status) or a start-rate
+    // limit; show that on the Messages page instead of an unhandled error.
+    if (err instanceof ApiError) {
+      const reason =
+        err.status === 429 ? 'rateLimited' : err.status === 403 || err.status === 404 ? 'notContactable' : 'failed';
+      redirect(`/dashboard/messages?startError=${reason}`);
+    }
+    throw err;
+  }
 
   redirect(`/dashboard/messages/${conversation.id}`);
 }
