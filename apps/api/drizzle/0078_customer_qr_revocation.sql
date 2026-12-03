@@ -1,1 +1,0 @@
-ALTER TABLE "customers" ADD COLUMN "qr_revocation_epoch" integer DEFAULT 0 NOT NULL;
