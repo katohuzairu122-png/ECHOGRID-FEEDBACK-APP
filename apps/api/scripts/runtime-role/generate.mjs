@@ -16,6 +16,11 @@ const ident = (s) => { if (!/^[a-z_][a-z0-9_]*$/.test(s)) throw new Error(`IDENT
 
 const runtime = Object.entries(manifest.tables).filter(([, m]) => m.class === 'RUNTIME').sort(([a], [b]) => a.localeCompare(b));
 const noAccess = Object.entries(manifest.tables).filter(([, m]) => m.class === 'NO_ACCESS').map(([t]) => ident(t)).sort();
+const columnGrants = runtime.filter(([, m]) => Array.isArray(m.updateColumns) && m.updateColumns.length > 0);
+for (const [t, m] of columnGrants) {
+  m.updateColumns.forEach(ident);
+  if (m.verbs.includes('UPDATE')) throw new Error(`UPDATE_COLUMNS_WITH_TABLE_UPDATE:${t}`);
+}
 const VERBS = new Set(['SELECT', 'INSERT', 'UPDATE', 'DELETE']);
 for (const [t, m] of runtime) {
   ident(t);
@@ -68,6 +73,22 @@ BEGIN
     IF to_regclass('public.' || grants[i][1]) IS NOT NULL THEN
       EXECUTE format('REVOKE ALL ON TABLE public.%I FROM ${ROLE}', grants[i][1]);
       EXECUTE format('GRANT %s ON TABLE public.%I TO ${ROLE}', grants[i][2], grants[i][1]);
+    END IF;
+  END LOOP;
+END
+$$;
+
+-- Column-level UPDATE (STG-DB-02): only the listed columns of the listed tables, never table-wide UPDATE.
+DO $$
+DECLARE
+  cols text[][] := ARRAY[
+${columnGrants.map(([t, m]) => `    ['${t}', '${m.updateColumns.join(', ')}']`).join(',\n') || "    ['', '']"}
+  ];
+  i int;
+BEGIN
+  FOR i IN 1 .. array_length(cols, 1) LOOP
+    IF cols[i][1] <> '' AND to_regclass('public.' || cols[i][1]) IS NOT NULL THEN
+      EXECUTE format('GRANT UPDATE (%s) ON TABLE public.%I TO ${ROLE}', cols[i][2], cols[i][1]);
     END IF;
   END LOOP;
 END
@@ -135,6 +156,15 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
    AND NOT EXISTS (SELECT 1 FROM (VALUES
 ${runtime.flatMap(([t, m]) => m.verbs.map((v) => `       ('${t}', '${v}')`)).join(',\n')}
      ) allowed(tbl, verb) WHERE allowed.tbl = c.relname AND allowed.verb = v.verb);
+
+-- V5b column privileges: UPDATE/INSERT on a column only where the manifest allows the verb table-wide or lists that column.
+SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_OUTSIDE_MANIFEST' AS violation
+  FROM pg_class c JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
+  CROSS JOIN (VALUES ('UPDATE'), ('INSERT')) v(verb)
+ WHERE c.relkind IN ('r', 'p') AND c.relnamespace = 'public'::regnamespace AND has_column_privilege(:'runtime_login', c.oid, a.attnum, v.verb)
+   AND NOT EXISTS (SELECT 1 FROM (VALUES
+${runtime.flatMap(([t, m]) => m.verbs.filter((v) => v === 'INSERT' || v === 'UPDATE').map((v) => `       ('${t}', '${v}', '')`)).concat(columnGrants.flatMap(([t, m]) => m.updateColumns.map((c) => `       ('${t}', 'UPDATE', '${c}')`))).join(',\n')}
+     ) allowed(tbl, verb, col) WHERE allowed.tbl = c.relname AND allowed.verb = v.verb AND (allowed.col = '' OR allowed.col = a.attname));
 
 -- V6 no privileged definer function is executable by the runtime (EXECUTE via PUBLIC counts).
 SELECT p.proname AS name, 'DEFINER_FUNCTION_EXECUTABLE' AS violation FROM pg_proc p

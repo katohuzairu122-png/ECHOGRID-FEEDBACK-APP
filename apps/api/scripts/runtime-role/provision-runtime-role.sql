@@ -244,6 +244,23 @@ BEGIN
 END
 $$;
 
+-- Column-level UPDATE (STG-DB-02): only the listed columns of the listed tables, never table-wide UPDATE.
+DO $$
+DECLARE
+  cols text[][] := ARRAY[
+    ['customer_referrals', 'attributed_at'],
+    ['loyalty_purchase_events', 'payment_status']
+  ];
+  i int;
+BEGIN
+  FOR i IN 1 .. array_length(cols, 1) LOOP
+    IF cols[i][1] <> '' AND to_regclass('public.' || cols[i][1]) IS NOT NULL THEN
+      EXECUTE format('GRANT UPDATE (%s) ON TABLE public.%I TO echogrid_app_runtime', cols[i][2], cols[i][1]);
+    END IF;
+  END LOOP;
+END
+$$;
+
 -- Tables the runtime must NOT touch (dedicated-role families, operator-only tables, dormant tables): explicitly revoked.
 DO $$
 DECLARE t text;
