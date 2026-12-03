@@ -476,7 +476,8 @@
     "loyalty_purchase_events": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
-      "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+      "updateColumns": ["payment_status"],
+      "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it). STG-DB-02: purchase reversal flips payment_status (loyalty-account.service.ts reversePurchaseIn), so UPDATE is granted on that ONE column only"
     },
     "loyalty_rewards": {
       "class": "RUNTIME",
@@ -881,7 +882,8 @@
     "customer_referrals": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-02: immutable referral attribution, one per referred customer; no UPDATE/DELETE/TRUNCATE"
+      "updateColumns": ["attributed_at"],
+      "reason": "TSH-02: immutable referral attribution, one per referred customer; no UPDATE/DELETE/TRUNCATE. STG-DB-02: the drops service takes SELECT ... FOR SHARE, which PostgreSQL authorizes only with UPDATE on at least one column. The column grant is a LOCK grant: the customer_referrals_append_only_trigger still rejects every actual UPDATE"
     },
     "customer_referral_events": {
       "class": "RUNTIME",
