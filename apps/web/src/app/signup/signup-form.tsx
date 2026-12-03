@@ -23,7 +23,7 @@ export function SignupForm() {
   const t = useTranslations('auth.signup');
 
   return (
-    <main className="relative isolate flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden bg-neutral-50 px-4 py-8 sm:px-8">
+    <main data-ws-root="" className="relative isolate flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden bg-neutral-50 px-4 py-8 sm:px-8">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 grid place-items-center overflow-hidden text-brand-700 opacity-[0.06] forced-colors:hidden print:hidden">
         <LogoMark monochrome size={720} className="h-auto w-[115vw] max-w-[45rem]" />
       </div>
