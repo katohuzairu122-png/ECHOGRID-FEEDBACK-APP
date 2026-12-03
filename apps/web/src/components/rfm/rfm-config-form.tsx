@@ -9,8 +9,8 @@ const input = 'h-10 w-full rounded-md border border-neutral-300 px-3 text-sm';
 
 /** New RFM configuration: thresholds and rules are entered by the business; nothing is pre-filled or assumed. Preview shows counts without storing. */
 export function RfmConfigForm() {
-  const t = useTranslations('rfmSegments.form');
-  const s = useTranslations('rfmSegments.segment');
+  const t = useTranslations('loyalty.rfmSegments.form');
+  const s = useTranslations('loyalty.rfmSegments.segment');
   const [state, action, pending] = useActionState<RfmState, FormData>(rfmAction, {});
   return (
     <form action={action} className="flex flex-col gap-4" aria-label={t('title')}>

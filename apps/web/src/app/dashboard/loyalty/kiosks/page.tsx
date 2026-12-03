@@ -21,7 +21,7 @@ export default async function LoyaltyKiosksPage() {
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  const t = await getTranslations('kioskTerminals');
+  const t = await getTranslations('loyalty.kioskTerminals');
   const format = await getFormatter();
 
   const shell = (body: React.ReactNode) => (
