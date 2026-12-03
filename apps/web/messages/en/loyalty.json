@@ -1775,5 +1775,56 @@
     "qrScans": "QR scans",
     "checkIns": "Check-ins",
     "engagementNone": "Engagement figures are not connected yet."
+  },
+  "kioskOperational": {
+    "title": "Welcome",
+    "pairTitle": "Pair this kiosk",
+    "pairHelp": "A manager registers this kiosk under Loyalty > Kiosks and gives you its one-time credential. It is kept for this browser tab only.",
+    "credential": "Kiosk credential",
+    "pair": "Pair kiosk",
+    "notice": {
+      "expired": "This kiosk session has expired. Pair it again.",
+      "ended": "This kiosk is no longer authorised. Ask a manager.",
+      "bad": "That is not a valid kiosk credential."
+    },
+    "visitOnly": "Scanning records your visit only. It does not record a purchase or award anything.",
+    "scanPrompt": "Show your loyalty QR code to the camera.",
+    "processing": "Checking in…",
+    "next": "Next customer",
+    "unpair": "Unpair this kiosk",
+    "result": {
+      "recorded": {
+        "title": "You are checked in",
+        "body": "Thank you for visiting."
+      },
+      "refused": {
+        "title": "We couldn't check you in",
+        "body": "Please see a member of staff."
+      },
+      "duplicate": {
+        "title": "Already checked in",
+        "body": "You were checked in a moment ago."
+      },
+      "replay": {
+        "title": "Already used",
+        "body": "This scan was already submitted. Please try again."
+      },
+      "session_ended": {
+        "title": "Kiosk not authorised",
+        "body": "Please see a member of staff."
+      },
+      "rate_limited": {
+        "title": "Please wait a moment",
+        "body": "Too many scans. Try again shortly."
+      },
+      "unavailable": {
+        "title": "Check-in is not available",
+        "body": "Please see a member of staff."
+      },
+      "error": {
+        "title": "Something went wrong",
+        "body": "Please try again or see a member of staff."
+      }
+    }
   }
 }

@@ -1775,5 +1775,56 @@
     "qrScans": "Escaneos QR",
     "checkIns": "Registros",
     "engagementNone": "Las cifras de interacción aún no están conectadas."
+  },
+  "kioskOperational": {
+    "title": "Bienvenido",
+    "pairTitle": "Vincular este quiosco",
+    "pairHelp": "Un gerente registra este quiosco en Fidelidad > Quioscos y le da su credencial de un solo uso. Solo se conserva en esta pestaña del navegador.",
+    "credential": "Credencial del quiosco",
+    "pair": "Vincular quiosco",
+    "notice": {
+      "expired": "La sesión de este quiosco ha caducado. Vincúlelo de nuevo.",
+      "ended": "Este quiosco ya no está autorizado. Consulte a un gerente.",
+      "bad": "Esa no es una credencial de quiosco válida."
+    },
+    "visitOnly": "El escaneo solo registra su visita. No registra una compra ni otorga nada.",
+    "scanPrompt": "Muestre su código QR de fidelidad a la cámara.",
+    "processing": "Registrando…",
+    "next": "Siguiente cliente",
+    "unpair": "Desvincular este quiosco",
+    "result": {
+      "recorded": {
+        "title": "Visita registrada",
+        "body": "Gracias por visitarnos."
+      },
+      "refused": {
+        "title": "No pudimos registrar su visita",
+        "body": "Consulte a un miembro del personal."
+      },
+      "duplicate": {
+        "title": "Ya registrado",
+        "body": "Se registró su visita hace un momento."
+      },
+      "replay": {
+        "title": "Ya utilizado",
+        "body": "Este escaneo ya se envió. Inténtelo de nuevo."
+      },
+      "session_ended": {
+        "title": "Quiosco no autorizado",
+        "body": "Consulte a un miembro del personal."
+      },
+      "rate_limited": {
+        "title": "Espere un momento",
+        "body": "Demasiados escaneos. Inténtelo en breve."
+      },
+      "unavailable": {
+        "title": "El registro no está disponible",
+        "body": "Consulte a un miembro del personal."
+      },
+      "error": {
+        "title": "Algo salió mal",
+        "body": "Inténtelo de nuevo o consulte al personal."
+      }
+    }
   }
 }
