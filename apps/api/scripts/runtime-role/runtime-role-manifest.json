@@ -233,6 +233,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CCP-FINAL-02 promotion award attribution: unique per award key and per (promotion, purchase); UPDATE only reverses a record (trigger), rows are never deleted so DELETE is not granted"
     },
+    "integration_connection_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CCP-FINAL-05 append-only integration connection history (state changes, synthetic tests, refusals); the detail column is a reason code only (check) so no credential or provider response is stored; no UPDATE or DELETE is granted"
+    },
     "integration_connections": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

@@ -16,7 +16,8 @@
       "customers": "Clients",
       "automation": "Automatisation",
       "kiosks": "Bornes",
-      "segments": "Segments"
+      "segments": "Segments",
+      "integrations": "Intégrations"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",
@@ -1736,6 +1737,74 @@
         "NOT_ALLOWED": "Ce changement n’est pas autorisé pour le moment",
         "CONFIRM_REQUIRED": "Cochez d’abord la case de confirmation.",
         "FAILED": "Une erreur est survenue. Réessayez."
+      }
+    }
+  },
+  "integrationsCentre": {
+    "title": "Intégrations",
+    "subtitle": "Connectez des services à votre programme de fidélité. Seules des connexions de test ou en attente existent ici ; rien ne contacte un fournisseur réel.",
+    "unavailable": "Les intégrations ne sont pas disponibles pour le moment.",
+    "realProvidersOff": "Les fournisseurs réels sont désactivés. Les connexions de test et les tests synthétiques ne contactent jamais un fournisseur ; seul le propriétaire de la plateforme peut activer un fournisseur payant.",
+    "paid": "Fournisseur payant",
+    "free": "Sans frais de fournisseur",
+    "sendsMessages": "Envoie des messages",
+    "blockedMoney": "Déplace de l'argent",
+    "none": "Aucune",
+    "credentialRef": "Référence d'identifiant",
+    "health": "État",
+    "recentFailures": "Échecs des 30 derniers jours",
+    "moneyBlocked": "Cette intégration n'est pas disponible.",
+    "historyTitle": "Historique récent",
+    "state": {
+      "not_connected": "Non connectée",
+      "sandbox": "Test (sandbox)",
+      "pending_owner_activation": "En attente d'activation par le propriétaire",
+      "active": "Active",
+      "disabled": "Désactivée"
+    },
+    "healthStatus": {
+      "unknown": "Non testée",
+      "healthy": "Saine",
+      "degraded": "À examiner"
+    },
+    "event": {
+      "state_change": "Changement",
+      "synthetic_test": "Test synthétique",
+      "refused": "Refusé"
+    },
+    "outcome": {
+      "ok": "OK",
+      "failed": "Échec"
+    },
+    "controls": {
+      "noActions": "Aucune action disponible.",
+      "credentialRefLabel": "Nom de la référence d'identifiant",
+      "credentialRefPlaceholder": "p. ex. twilio_prod_account",
+      "credentialRefHelp": "Saisissez le NOM d'un identifiant stocké en sécurité, jamais le secret lui-même.",
+      "connectSandbox": "Connecter le sandbox",
+      "requestActivation": "Demander l'activation",
+      "test": "Lancer un test synthétique",
+      "disable": "Désactiver",
+      "disconnect": "Déconnecter",
+      "confirm": "Je confirme",
+      "saved": "Enregistré.",
+      "testPassed": "Le test synthétique a réussi.",
+      "testFailed": "Le test synthétique a échoué : {reason}.",
+      "error": {
+        "NO_BUSINESS": "Choisissez d'abord une entreprise.",
+        "UNAVAILABLE": "Les intégrations ne sont pas disponibles pour le moment.",
+        "INVALID": "Vérifiez les valeurs et réessayez.",
+        "SECRET_SHAPED": "Cela ressemble à un secret. Saisissez uniquement le nom d'un identifiant stocké.",
+        "NOT_ALLOWED": "Ce changement n'est pas autorisé depuis l'état actuel.",
+        "CONFIRM_REQUIRED": "Cochez d'abord la confirmation.",
+        "FAILED": "Une erreur est survenue. Réessayez."
+      },
+      "reason": {
+        "SANDBOX_OK": "le sandbox fonctionne",
+        "NOT_CONNECTED": "non connectée",
+        "REAL_PROVIDER_TEST_DISABLED": "le test d'un fournisseur réel est désactivé",
+        "SANDBOX_NOT_SUPPORTED": "pas de sandbox pour ce fournisseur",
+        "UNKNOWN": "inconnu"
       }
     }
   }

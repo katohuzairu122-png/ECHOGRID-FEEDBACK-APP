@@ -19,6 +19,8 @@ const PATHS: { flag: string; method: string; path: string }[] = [
   { flag: 'BUSINESS_ASSETS_ENABLED', method: 'POST', path: '/api/v1/business-assets?kind=card_logo' },
   { flag: 'INTEGRATIONS_ENABLED', method: 'GET', path: '/api/v1/integrations' },
   { flag: 'INTEGRATIONS_ENABLED', method: 'POST', path: '/api/v1/integrations/email_resend/connect-sandbox' },
+  { flag: 'INTEGRATIONS_ENABLED', method: 'POST', path: '/api/v1/integrations/email_resend/test' },
+  { flag: 'INTEGRATIONS_ENABLED', method: 'GET', path: '/api/v1/integrations/email_resend/history' },
   { flag: 'LOYALTY_ANALYTICS_ENABLED', method: 'GET', path: '/api/v1/loyalty-analytics/summary' },
   { flag: 'LOYALTY_PROMOTIONS_ENABLED', method: 'GET', path: '/api/v1/loyalty-promotions' },
   { flag: 'LOYALTY_PROMOTIONS_ENABLED', method: 'POST', path: '/api/v1/loyalty-promotions' },

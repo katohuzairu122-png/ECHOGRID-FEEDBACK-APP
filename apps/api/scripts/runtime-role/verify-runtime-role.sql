@@ -304,6 +304,8 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
        ('identity_links', 'INSERT'),
        ('identity_links', 'SELECT'),
        ('identity_links', 'UPDATE'),
+       ('integration_connection_events', 'INSERT'),
+       ('integration_connection_events', 'SELECT'),
        ('integration_connections', 'INSERT'),
        ('integration_connections', 'SELECT'),
        ('integration_connections', 'UPDATE'),

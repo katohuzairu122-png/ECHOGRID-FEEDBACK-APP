@@ -925,6 +925,13 @@
       "when": 1796272468019,
       "tag": "0131_promotions_runtime",
       "breakpoints": true
+    },
+    {
+      "idx": 132,
+      "version": "7",
+      "when": 1796273161960,
+      "tag": "0132_integration_connection_events",
+      "breakpoints": true
     }
   ]
 }

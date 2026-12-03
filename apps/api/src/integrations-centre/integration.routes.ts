@@ -43,6 +43,25 @@ integrationRoutes.get('/', requirePermission('loyalty:accounts:view'), requireBu
   return withService(c, async (s) => ok(c, await s.list(c.get('businessId'))));
 });
 
+const providerParam = z.string().regex(/^[a-z][a-z0-9_]{1,39}$/);
+integrationRoutes.get('/:providerId/history', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const providerId = providerParam.safeParse(c.req.param('providerId'));
+  if (!providerId.success) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withService(c, async (s) => ok(c, await s.history(c.get('businessId'), providerId.data)));
+});
+/** Synthetic connection test: never contacts a provider; the outcome is recorded as history. */
+integrationRoutes.post('/:providerId/test', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const providerId = providerParam.safeParse(c.req.param('providerId'));
+  if (!providerId.success) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withService(c, async (s) => {
+    const out = await s.testConnection(c.get('businessId'), c.get('userId'), providerId.data);
+    c.set('auditMetadata', { action: 'integrations.synthetic_test', entityType: 'integration_connection', entityId: `${c.get('businessId')}:${providerId.data}` });
+    return ok(c, out);
+  });
+});
+
 integrationRoutes.post('/:providerId/:action', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   const action = ACTIONS[c.req.param('action')];
   const providerId = z.string().regex(/^[a-z][a-z0-9_]{1,39}$/).safeParse(c.req.param('providerId'));

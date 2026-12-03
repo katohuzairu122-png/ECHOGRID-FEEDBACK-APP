@@ -142,6 +142,7 @@ DECLARE
     ['heta_reconciliation_work', 'INSERT, SELECT, UPDATE'],
     ['heta_record_revisions', 'INSERT, SELECT'],
     ['identity_links', 'INSERT, SELECT, UPDATE'],
+    ['integration_connection_events', 'INSERT, SELECT'],
     ['integration_connections', 'INSERT, SELECT, UPDATE'],
     ['kiosk_checkins', 'INSERT, SELECT'],
     ['kiosk_terminals', 'INSERT, SELECT, UPDATE'],

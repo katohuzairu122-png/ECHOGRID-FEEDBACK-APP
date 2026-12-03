@@ -60,4 +60,51 @@ describe.skipIf(!process.env.DATABASE_URL)('integrations management (integration
     await expect(admin.query('UPDATE integration_connections SET state=$2 WHERE business_id=$1 AND provider_id=$3', [bizA, 'active', 'sms_twilio'])).resolves.toBeDefined(); // state value allowed by constraint (service never sets it)
     await expect(admin.query("UPDATE integration_connections SET credential_ref='sk_live_x' WHERE business_id=$1", [bizA])).rejects.toThrow();
   });
+
+  describe('CCP-FINAL-05 history, health and synthetic testing', () => {
+    it('records state changes and refused attempts as history, with reason codes only (never the submitted reference)', async () => {
+      await svc.apply(bizA, owner, 'wallet_apple', 'connect_sandbox');
+      await expect(svc.apply(bizA, owner, 'wallet_apple', 'connect_sandbox')).rejects.toMatchObject({ status: 409 });
+      await expect(svc.apply(bizA, owner, 'whatsapp_business', 'request_activation', 'sk_live_abcdefghijklmnop')).rejects.toMatchObject({ status: 422 });
+      expect((await svc.history(bizA, 'whatsapp_business')).map((e) => e.detail)).toEqual(['INTEGRATION_CREDENTIAL_REF_INVALID']);
+      const apple = await svc.history(bizA, 'wallet_apple');
+      expect(apple.map((e) => `${e.kind}:${e.outcome}:${e.detail}`)).toEqual(['refused:failed:INTEGRATION_ILLEGAL_TRANSITION', 'state_change:ok:CONNECT_SANDBOX']);
+      expect(apple[1]).toMatchObject({ fromState: 'not_connected', toState: 'sandbox' });
+      const dump = JSON.stringify((await admin.query('SELECT * FROM integration_connection_events WHERE business_id=$1', [bizA])).rows);
+      expect(dump).not.toContain('sk_live');
+    });
+
+    it('the synthetic test passes for a sandbox connection, fails honestly otherwise, and never contacts a provider', async () => {
+      const ok = await svc.testConnection(bizA, owner, 'wallet_apple');
+      expect(ok).toMatchObject({ ok: true, mode: 'synthetic', detail: 'SANDBOX_OK', health: { status: 'healthy', lastTestOk: true } });
+      const pending = await svc.testConnection(bizA, owner, 'sms_twilio'); // pending_owner_activation: a real provider test is disabled
+      expect(pending).toMatchObject({ ok: false, detail: 'REAL_PROVIDER_TEST_DISABLED', health: { status: 'degraded' } });
+      const none = await svc.testConnection(bizA, owner, 'whatsapp_business');
+      expect(none).toMatchObject({ ok: false, detail: 'NOT_CONNECTED', health: { recentFailures: 2 } }); // the refused attempt and the failed test
+      const list = await svc.list(bizA);
+      expect(list.find((i) => i.providerId === 'wallet_apple')?.health.status).toBe('healthy');
+      expect(list.find((i) => i.providerId === 'sms_twilio')?.health.recentFailures).toBeGreaterThanOrEqual(1); // the failed synthetic test
+      expect(list.find((i) => i.providerId === 'email_resend')?.health.status).toBe('unknown');
+    });
+
+    it('revocation controls: disable and disconnect are recorded, and a disabled connection fails the test', async () => {
+      await svc.apply(bizA, owner, 'wallet_google', 'connect_sandbox');
+      await svc.apply(bizA, owner, 'wallet_google', 'disconnect');
+      expect((await svc.history(bizA, 'wallet_google')).map((e) => e.detail)).toEqual(['DISCONNECT', 'CONNECT_SANDBOX']);
+      expect((await svc.testConnection(bizA, owner, 'wallet_google')).detail).toBe('NOT_CONNECTED');
+    });
+
+    it('history and health are per business and per provider; unknown providers are 404', async () => {
+      expect(await svc.history(bizB, 'wallet_apple')).toEqual([]);
+      expect((await svc.list(bizB)).find((i) => i.providerId === 'wallet_apple')?.health.status).toBe('unknown');
+      await expect(svc.history(bizA, 'no_such_provider')).rejects.toMatchObject({ status: 404 });
+      await expect(svc.testConnection(bizA, owner, 'no_such_provider')).rejects.toMatchObject({ status: 404 });
+    });
+
+    it('the database makes the history append-only and code-only', async () => {
+      await expect(admin.query('UPDATE integration_connection_events SET outcome=$2 WHERE business_id=$1', [bizA, 'ok'])).rejects.toThrow(/append-only/);
+      await expect(admin.query('DELETE FROM integration_connection_events WHERE business_id=$1', [bizA])).rejects.toThrow(/append-only/);
+      await expect(admin.query("INSERT INTO integration_connection_events (business_id, provider_id, kind, outcome, detail) VALUES ($1,'wallet_apple','refused','failed','free text with secret sk_live_x')", [bizA])).rejects.toThrow();
+    });
+  });
 });
