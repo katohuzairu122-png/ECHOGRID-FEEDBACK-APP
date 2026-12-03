@@ -218,6 +218,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "automation_ingest_checkpoints": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-FINAL-01 durable per-business automation ingest cursor, lease and failure evidence: no customer data; the cursor never moves backwards and rows are never deleted (trigger) so DELETE is not granted"
+    },
     "integration_connections": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
