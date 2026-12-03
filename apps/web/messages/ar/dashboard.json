@@ -96,8 +96,6 @@
     "openingPortal": "جارٍ الفتح…",
     "plansTitle": "الخطط",
     "plansDescription": "يمكنك تغيير الخطة في أي وقت — وتدخل خطتك الجديدة حيز التنفيذ فورًا.",
-    "responsesUsed": "تم استخدام {used} من أصل {limit} ردًا هذا الشهر",
-    "responsesQueued": "{count} ردًا في الانتظار — قم بالترقية خلال 7 أيام لفتحها",
     "unlimited": "غير محدود",
     "status": {
       "trialing": "فترة تجريبية",
@@ -115,19 +113,19 @@
       "catalog": {
         "free": {
           "name": "مجاني",
-          "description": "استكشف Echo Grid مع عدد محدود من الملاحظات شهريًا."
+          "description": "استكشف ولاء العملاء في Tentaship في موقع واحد."
         },
         "starter": {
           "name": "الانطلاق",
-          "description": "لموقع واحد جاهز لجمع ملاحظات العملاء يوميًا."
+          "description": "لموقع واحد جاهز لتشغيل برنامج ولاء كل يوم."
         },
         "growth": {
           "name": "النمو",
-          "description": "للفرق النامية التي تدير الملاحظات عبر عدة مواقع."
+          "description": "للفرق النامية التي تدير الولاء عبر عدة مواقع."
         },
         "business": {
           "name": "الأعمال",
-          "description": "للفرق متعددة المواقع التي تحتاج إلى حدود أعلى ورؤى بالذكاء الاصطناعي."
+          "description": "للفرق متعددة المواقع التي تحتاج إلى حدود أعلى وتحليلات متقدمة."
         },
         "enterprise": {
           "name": "المؤسسات",
@@ -143,8 +141,6 @@
       "subscribeMonthly": "اشتراك شهري",
       "subscribeYearly": "اشتراك سنوي",
       "starting": "جارٍ البدء…",
-      "limitedResponses": "{count} استجابة شهريًا",
-      "unlimitedResponses": "حد استجابات مخصص",
       "customPrice": "سعر مخصص",
       "contactSales": "تواصل مع المبيعات",
       "freePrice": "مجاني"
@@ -164,7 +160,8 @@
       "linkTitle": "برنامج الشركاء",
       "linkDescription": "اعرض الشروط الحالية لبرنامج الشركاء (للقراءة فقط).",
       "linkCta": "عرض الشروط"
-    }
+    },
+    "planAllowances": "حدود الخطة"
   },
   "overview": {
     "title": "نظرة عامة على الأعمال",

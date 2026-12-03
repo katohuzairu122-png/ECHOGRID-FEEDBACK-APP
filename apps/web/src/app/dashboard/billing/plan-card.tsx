@@ -113,8 +113,6 @@ export function PlanCard({ plan, isCurrent }: PlanCardProps) {
       currency: plan.currency.toUpperCase(),
       currencyDisplay: locale === 'ar' ? 'code' : 'symbol',
     }).format(cents / 100);
-  const responseLimit = plan.features?.monthlyResponses;
-  const hasResponseLimit = typeof responseLimit === 'number';
 
   return (
     <Card className={isCurrent ? 'border-brand-500 ring-1 ring-brand-500' : undefined}>
@@ -141,11 +139,6 @@ export function PlanCard({ plan, isCurrent }: PlanCardProps) {
           )}
         </p>
         <ul className="flex flex-col gap-1 text-sm text-neutral-600">
-          <li>
-            {hasResponseLimit
-              ? t('limitedResponses', { count: responseLimit })
-              : t('unlimitedResponses')}
-          </li>
           <li>
             {plan.maxBranches === null
               ? t('unlimitedBranches')

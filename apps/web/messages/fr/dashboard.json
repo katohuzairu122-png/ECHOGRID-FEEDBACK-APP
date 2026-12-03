@@ -96,8 +96,6 @@
     "openingPortal": "Ouverture…",
     "plansTitle": "Forfaits",
     "plansDescription": "Changez de forfait à tout moment -- votre nouveau forfait prend effet immédiatement.",
-    "responsesUsed": "{used} réponses utilisées sur {limit} ce mois-ci",
-    "responsesQueued": "{count} réponses en attente — passez à un forfait supérieur sous 7 jours pour les débloquer",
     "unlimited": "Illimité",
     "status": {
       "trialing": "Essai",
@@ -115,19 +113,19 @@
       "catalog": {
         "free": {
           "name": "Gratuit",
-          "description": "Découvrez Echo Grid avec un petit quota mensuel d’avis."
+          "description": "Découvrez la fidélisation Tentaship dans un seul établissement."
         },
         "starter": {
           "name": "Démarrage",
-          "description": "Pour un établissement prêt à recueillir des avis chaque jour."
+          "description": "Pour un établissement prêt à gérer un programme de fidélité chaque jour."
         },
         "growth": {
           "name": "Croissance",
-          "description": "Pour les équipes en croissance gérant plusieurs établissements."
+          "description": "Pour les équipes en croissance gérant la fidélité dans plusieurs établissements."
         },
         "business": {
           "name": "Business",
-          "description": "Pour les équipes multisites établies ayant besoin de limites supérieures et d’analyses IA."
+          "description": "Pour les équipes multisites établies ayant besoin de limites supérieures et d’analyses avancées."
         },
         "enterprise": {
           "name": "Entreprise",
@@ -143,8 +141,6 @@
       "subscribeMonthly": "S'abonner mensuellement",
       "subscribeYearly": "S'abonner annuellement",
       "starting": "Démarrage…",
-      "limitedResponses": "{count} réponses par mois",
-      "unlimitedResponses": "Quota de réponses personnalisé",
       "customPrice": "Tarification personnalisée",
       "contactSales": "Contacter les ventes",
       "freePrice": "Gratuit"
@@ -164,7 +160,8 @@
       "linkTitle": "Programme partenaire",
       "linkDescription": "Consultez les conditions actuelles du programme partenaire (lecture seule).",
       "linkCta": "Voir les conditions"
-    }
+    },
+    "planAllowances": "Limites du forfait"
   },
   "overview": {
     "title": "Vue d’ensemble",

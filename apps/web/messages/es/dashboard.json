@@ -96,8 +96,6 @@
     "openingPortal": "Abriendo…",
     "plansTitle": "Planes",
     "plansDescription": "Cambia de plan cuando quieras -- tu nuevo plan se aplica de inmediato.",
-    "responsesUsed": "{used} de {limit} respuestas usadas este mes",
-    "responsesQueued": "{count} respuestas en espera — mejora el plan en 7 días para desbloquearlas",
     "unlimited": "Ilimitadas",
     "status": {
       "trialing": "Prueba",
@@ -115,19 +113,19 @@
       "catalog": {
         "free": {
           "name": "Gratis",
-          "description": "Explora Echo Grid con una pequeña cantidad mensual de respuestas."
+          "description": "Explora la fidelización de Tentaship en un solo local."
         },
         "starter": {
           "name": "Inicio",
-          "description": "Para un local preparado para recoger opiniones cada día."
+          "description": "Para un local listo para gestionar un programa de fidelización cada día."
         },
         "growth": {
           "name": "Crecimiento",
-          "description": "Para equipos en crecimiento que gestionan opiniones en varios locales."
+          "description": "Para equipos en crecimiento que gestionan la fidelización en varios locales."
         },
         "business": {
           "name": "Negocio",
-          "description": "Para equipos multisede consolidados que necesitan límites mayores y análisis con IA."
+          "description": "Para equipos multisede consolidados que necesitan límites mayores y análisis avanzados."
         },
         "enterprise": {
           "name": "Empresa",
@@ -143,8 +141,6 @@
       "subscribeMonthly": "Suscribirse mensualmente",
       "subscribeYearly": "Suscribirse anualmente",
       "starting": "Iniciando…",
-      "limitedResponses": "{count} respuestas al mes",
-      "unlimitedResponses": "Límite de respuestas personalizado",
       "customPrice": "Precio personalizado",
       "contactSales": "Contactar con ventas",
       "freePrice": "Gratis"
@@ -164,7 +160,8 @@
       "linkTitle": "Programa de Socios",
       "linkDescription": "Consulte los términos actuales del Programa de Socios (solo lectura).",
       "linkCta": "Ver términos"
-    }
+    },
+    "planAllowances": "Límites del plan"
   },
   "overview": {
     "title": "Resumen del negocio",

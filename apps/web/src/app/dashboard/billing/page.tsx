@@ -3,7 +3,6 @@ import { redirect } from 'next/navigation';
 import { getTranslations, getFormatter } from 'next-intl/server';
 import type {
   BusinessSubscriptionWithPlanDto,
-  ResponseUsageDto,
   SubscriptionPlanDto,
 } from '@echo-grid-feedback/shared-types';
 import { getActiveBusiness } from '@/lib/business';
@@ -30,16 +29,15 @@ export default async function BillingPage() {
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
 
-  const [t, format, subscription, plans, usage] = await Promise.all([
+  const [t, plansT, format, subscription, plans] = await Promise.all([
     getTranslations('dashboard.billing'),
+    getTranslations('dashboard.billing.plans'),
     getFormatter(),
     apiFetch<BusinessSubscriptionWithPlanDto | null>('/billing/subscription', {
       businessId: business.id,
     }),
     apiFetch<SubscriptionPlanDto[]>('/billing/plans', { businessId: business.id }),
-    apiFetch<ResponseUsageDto>('/billing/usage', { businessId: business.id }),
   ]);
-  const responseLimit = subscription?.plan.features?.monthlyResponses;
 
   return (
     <div className="flex flex-col gap-8">
@@ -81,17 +79,18 @@ export default async function BillingPage() {
             </CardContent>
           )}
           <CardContent className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-600">
+            {/* BILL-D01: plan allowances are the existing display values; feedback-response metering is no longer shown. */}
+            <span className="font-medium text-neutral-800">{t('planAllowances')}:</span>
             <span>
-              {t('responsesUsed', {
-                used: usage.included,
-                limit: typeof responseLimit === 'number' ? responseLimit : t('unlimited'),
-              })}
+              {subscription.plan.maxBranches === null
+                ? plansT('unlimitedBranches')
+                : plansT('limitedBranches', { count: subscription.plan.maxBranches })}
             </span>
-            {usage.queued > 0 && (
-              <span className="font-medium text-amber-700">
-                {t('responsesQueued', { count: usage.queued })}
-              </span>
-            )}
+            <span>
+              {subscription.plan.maxUsers === null
+                ? plansT('unlimitedUsers')
+                : plansT('limitedUsers', { count: subscription.plan.maxUsers })}
+            </span>
           </CardContent>
         </Card>
       )}
