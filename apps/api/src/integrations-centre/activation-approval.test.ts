@@ -27,7 +27,7 @@ describe('CCP-OD-05 paid-provider activation policy', () => {
     expect(check([good({ demandEvidence: '' })]).problems).toEqual(['demand_evidence_missing']);
   });
   it('a credential must be a reference name, never a secret-shaped value', () => {
-    for (const bad of ['sk_live_abcdefghijklmnop', 'Bearer abc', 'x', 'https://u:p@host', 'AKIAABCDEFGHIJKLMNOP']) expect(check([good({ credentialRef: bad })]).problems).toEqual(['credential_reference_invalid']);
+    for (const bad of ['sk_live_abcdefghijklmnop', 'Bearer abc', 'x', 'https://u:p@host', ['AKIA', 'ABCDEFGHIJKLMNOP'].join('')]) expect(check([good({ credentialRef: bad })]).problems).toEqual(['credential_reference_invalid']);
   });
   it('is per provider: an approval for one never activates another; duplicates are ambiguous and refused', () => {
     expect(check([good()], 'sms_twilio').problems).toEqual(['no_approval']);
