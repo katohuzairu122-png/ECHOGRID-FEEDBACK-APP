@@ -12,7 +12,7 @@ import { RfmLifecycle } from './rfm-lifecycle';
 
 const msgs = { en, ar, es, fr } as const;
 const show = (ui: React.ReactNode, locale: keyof typeof msgs = 'en') =>
-  render(<div dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}><NextIntlClientProvider locale={locale} timeZone="UTC" messages={{ rfmSegments: msgs[locale].rfmSegments }}>{ui}</NextIntlClientProvider></div>);
+  render(<div dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}><NextIntlClientProvider locale={locale} timeZone="UTC" messages={{ loyalty: { rfmSegments: msgs[locale].rfmSegments } }}>{ui}</NextIntlClientProvider></div>);
 
 describe('RfmConfigForm (CONT-11)', () => {
   it('starts empty: no threshold or rule is pre-filled', () => {
@@ -47,10 +47,10 @@ describe('RfmLifecycle', () => {
     const { container, rerender } = show(<RfmLifecycle configId="c1" status="draft" />);
     expect(screen.getByRole('checkbox', { name: 'I confirm' })).not.toBeChecked();
     expect(screen.getByRole('button', { name: 'Activate' })).toBeInTheDocument();
-    rerender(<div><NextIntlClientProvider locale="en" timeZone="UTC" messages={{ rfmSegments: en.rfmSegments }}><RfmLifecycle configId="c1" status="active" /></NextIntlClientProvider></div>);
+    rerender(<div><NextIntlClientProvider locale="en" timeZone="UTC" messages={{ loyalty: { rfmSegments: en.rfmSegments } }}><RfmLifecycle configId="c1" status="active" /></NextIntlClientProvider></div>);
     expect(screen.queryByRole('button', { name: 'Activate' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Archive' })).toBeInTheDocument();
-    rerender(<div><NextIntlClientProvider locale="en" timeZone="UTC" messages={{ rfmSegments: en.rfmSegments }}><RfmLifecycle configId="c1" status="archived" /></NextIntlClientProvider></div>);
+    rerender(<div><NextIntlClientProvider locale="en" timeZone="UTC" messages={{ loyalty: { rfmSegments: en.rfmSegments } }}><RfmLifecycle configId="c1" status="archived" /></NextIntlClientProvider></div>);
     expect(container.querySelector('form')).toBeNull();
   });
 });
