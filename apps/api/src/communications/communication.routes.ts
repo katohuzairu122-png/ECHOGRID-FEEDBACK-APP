@@ -16,7 +16,7 @@ import { AppError } from '../lib/errors';
 import { isCommunicationsEnabled } from './communication-flag';
 import { CommunicationService } from './communication.service';
 import { APPROVED_PLAN_ENTITLEMENTS } from './approved-plans';
-import { CAMPAIGN_CHANNELS } from './campaign';
+import { CAMPAIGN_CHANNELS, CampaignInputError, parseAudience } from './campaign';
 import { SyntheticMessageProvider } from './message-provider';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables };
@@ -74,6 +74,21 @@ communicationRoutes.post('/campaigns', requirePermission('rewards:manage'), requ
     const row = await s.createCampaign(c.get('businessId'), c.get('userId'), body);
     audit(c, 'communications.campaign_created', row.id);
     return ok(c, row, 201);
+  });
+});
+/** Draft helpers (read-only, nothing stored or sent): a synthetic preview and a gate-based recipient estimate. Declared before `/campaigns/:id` so they are never read as ids. */
+communicationRoutes.post('/campaigns/preview', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const body = await parseJsonBody(c.req.raw, campaignBody);
+  c.header('Cache-Control', 'no-store');
+  return withService(c, async (s) => ok(c, s.previewDraft(body)));
+});
+communicationRoutes.post('/campaigns/estimate', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const body = await parseJsonBody(c.req.raw, z.strictObject({ channel: z.enum(CAMPAIGN_CHANNELS), audience: z.unknown() }));
+  c.header('Cache-Control', 'no-store');
+  return withService(c, async (s) => {
+    let audience;
+    try { audience = parseAudience(body.audience); } catch (e) { if (e instanceof CampaignInputError) throw new AppError(e.message, 422, 'CAMPAIGN_INVALID'); throw e; }
+    return ok(c, await s.estimate(c.get('businessId'), { channel: body.channel, audience }, new Date()));
   });
 });
 communicationRoutes.get('/campaigns/:id', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {

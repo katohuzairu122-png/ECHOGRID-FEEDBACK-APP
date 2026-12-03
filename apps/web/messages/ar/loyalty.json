@@ -17,7 +17,8 @@
       "automation": "الأتمتة",
       "kiosks": "الأكشاك",
       "segments": "الشرائح",
-      "analytics": "التحليلات"
+      "analytics": "التحليلات",
+      "communications": "الاتصالات"
     },
     "accounts": {
       "emptyTitle": "لا يوجد أعضاء في برنامج الولاء بعد",
@@ -1775,6 +1776,98 @@
     "qrScans": "عمليات مسح QR",
     "checkIns": "تسجيلات الحضور",
     "engagementNone": "أرقام التفاعل غير موصولة بعد."
+  },
+  "communicationsCentre": {
+    "title": "الاتصالات",
+    "subtitle": "حرّر رسائل لعملاء الولاء وعاينها وجدولها. يلتزم الإرسال بموافقة كل عميل.",
+    "unavailable": "الاتصالات غير متاحة حاليًا.",
+    "syntheticOnly": "الإرسال محاكى: التشغيل الاصطناعي يسجّل ما كان سيُرسل ولا يتصل بأحد. المزوّد الحقيقي يتطلب تفويضًا منفصلًا من المالك، ولا يُراسَل العميل إلا إذا نجحت فحوص الموافقة والحظر والتكرار والباقة والحجم.",
+    "campaigns": "الحملات",
+    "empty": "لا توجد حملات بعد.",
+    "noDeliveries": "لا توجد عمليات إرسال بعد",
+    "channel": {
+      "email": "البريد الإلكتروني",
+      "sms": "رسالة نصية",
+      "whatsapp": "واتساب"
+    },
+    "status": {
+      "draft": "مسودة",
+      "scheduled": "مجدولة",
+      "sending": "قيد الإرسال",
+      "completed": "مكتملة",
+      "cancelled": "ملغاة"
+    },
+    "deliveryStatus": {
+      "queued": "في الانتظار",
+      "sent": "أُرسلت",
+      "blocked": "محجوبة",
+      "failed": "فشلت",
+      "cancelled": "ملغاة"
+    },
+    "blockReason": {
+      "membership_not_active": "العضوية غير نشطة",
+      "no_consent": "لا توجد موافقة",
+      "consent_withdrawn": "تم سحب الموافقة",
+      "suppressed": "محظور",
+      "frequency_cap_reached": "تم بلوغ حد التكرار",
+      "subscription_inactive": "الاشتراك غير نشط",
+      "channel_not_in_plan": "القناة غير مضمّنة في الباقة",
+      "volume_exhausted": "نفد حجم الرسائل",
+      "invalid_configuration": "غير مهيأ"
+    },
+    "error": {
+      "NO_BUSINESS": "اختر نشاطًا تجاريًا أولًا.",
+      "UNAVAILABLE": "الاتصالات غير متاحة حاليًا.",
+      "INVALID": "تحقق من القيم وحاول مجددًا.",
+      "NOT_ALLOWED": "هذا غير مسموح به في الحالة الحالية.",
+      "CONFIRM_REQUIRED": "ضع علامة التأكيد أولًا.",
+      "BAD_TIME": "اختر وقتًا في المستقبل.",
+      "FAILED": "حدث خطأ. حاول مجددًا."
+    },
+    "composer": {
+      "title": "حملة جديدة",
+      "name": "الاسم",
+      "channel": "القناة",
+      "audience": "الجمهور",
+      "allMembers": "جميع الأعضاء",
+      "bySegment": "شريحة من العملاء",
+      "segment": "الشريحة",
+      "subject": "الموضوع",
+      "body": "الرسالة",
+      "preview": "معاينة",
+      "estimate": "تقدير المستلمين",
+      "saveDraft": "حفظ المسودة",
+      "saved": "تم حفظ المسودة.",
+      "previewTitle": "المعاينة",
+      "previewNote": "معاينة محاكاة. لا يُرسل شيء.",
+      "characters": "{n} حرفًا",
+      "smsSegments": "{n, plural, one {# جزء رسالة} two {# جزآن} few {# أجزاء} many {# جزءًا} other {# جزء}}",
+      "estimateTitle": "تقدير المستلمين",
+      "audienceSize": "الجمهور: {n, plural, one {# عميل} two {# عميلان} few {# عملاء} many {# عميلًا} other {# عميل}}",
+      "eligible": "{n, plural, one {# مؤهل اليوم} two {# مؤهلان اليوم} few {# مؤهلون اليوم} many {# مؤهلًا اليوم} other {# مؤهل اليوم}}",
+      "noneEligible": "لا يوجد عميل مؤهل اليوم.",
+      "sampled": "(استنادًا إلى أول {n})",
+      "notAuthorized": "الإرسال غير مفوَّض لهذا النشاط بعد، لذلك لن تُرسل أي رسالة."
+    },
+    "policy": {
+      "title": "التكرار والقنوات",
+      "current": "تم حفظ السياسة.",
+      "none": "لا توجد سياسة بعد. يُرفض التسويق حتى تحفظ واحدة.",
+      "max": "أقصى عدد رسائل لكل عميل",
+      "window": "النافذة (ساعات)",
+      "channels": "القنوات المفعّلة",
+      "save": "حفظ السياسة",
+      "saved": "تم حفظ السياسة."
+    },
+    "controls": {
+      "sendAt": "الإرسال في ({timezone})",
+      "schedule": "جدولة",
+      "syntheticRun": "تشغيل إرسال اصطناعي",
+      "cancel": "إلغاء الحملة",
+      "confirm": "أؤكد",
+      "saved": "تم الحفظ.",
+      "runResult": "تشغيل اصطناعي: سُجّلت {sent}، حُجبت {blocked}، فشلت {failed}. لم يُتصل بأحد."
+    }
   },
   "kioskOperational": {
     "title": "أهلًا بك",
