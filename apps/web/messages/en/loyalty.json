@@ -1747,7 +1747,7 @@
     "from": "From",
     "to": "To",
     "apply": "Apply",
-    "periodNote": "Days are counted in UTC; the end day is included.",
+    "periodNote": "Days are business-local days in {timezone}; the end day is included.",
     "verifiedTitle": "Verified sales",
     "verifiedBadge": "Verified",
     "verifiedHelp": "Recorded, confirmed purchases only. Refunded and reversed purchases are excluded and listed separately.",
@@ -1774,6 +1774,7 @@
     "engagementHelp": "A QR scan or check-in shows interest or a visit. It never proves a purchase and is never added to sales.",
     "qrScans": "QR scans",
     "checkIns": "Check-ins",
-    "engagementNone": "Engagement figures are not connected yet."
+    "engagementNone": "Engagement figures are not connected yet.",
+    "metricUnavailable": "Not recorded"
   }
 }

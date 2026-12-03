@@ -47,5 +47,15 @@ describe('CONT-18 loyalty analytics', () => {
     expect(() => summariseLoyaltyAnalytics(facts, { minCellSize: 1 })).toThrow();
     expect(() => summariseLoyaltyAnalytics(facts, { minCellSize: 2, period: { elapsedDays: 0, periodDays: 30 } })).toThrow(LoyaltyAnalyticsInputError);
     expect(() => summariseLoyaltyAnalytics(facts, { minCellSize: 2, engagement: { qrScans: -1, checkIns: 0 } })).toThrow(LoyaltyAnalyticsInputError);
+    expect(() => summariseLoyaltyAnalytics(facts, { minCellSize: 2, engagement: { qrScans: 1.5, checkIns: 0 } })).toThrow(LoyaltyAnalyticsInputError);
+  });
+});
+
+describe('CCP-FINAL-06 unmeasured engagement is unavailable, not zero', () => {
+  it('reports a null count as unavailable and keeps measured counts', () => {
+    const r = summariseLoyaltyAnalytics([], { minCellSize: 2, engagement: { qrScans: null, checkIns: 12 } });
+    expect(r.engagement).toMatchObject({ qrScans: null, checkIns: 12, unavailable: ['qrScans'], countsAsSale: false });
+    const none = summariseLoyaltyAnalytics([], { minCellSize: 2, engagement: { qrScans: null, checkIns: null } });
+    expect(none.engagement?.unavailable).toEqual(['qrScans', 'checkIns']);
   });
 });

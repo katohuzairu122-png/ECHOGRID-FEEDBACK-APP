@@ -1747,7 +1747,7 @@
     "from": "Desde",
     "to": "Hasta",
     "apply": "Aplicar",
-    "periodNote": "Los días se cuentan en UTC; se incluye el día final.",
+    "periodNote": "Los días son días locales del negocio en {timezone}; se incluye el día final.",
     "verifiedTitle": "Ventas verificadas",
     "verifiedBadge": "Verificado",
     "verifiedHelp": "Solo compras confirmadas y registradas. Las compras reembolsadas y revertidas se excluyen y se listan aparte.",
@@ -1774,6 +1774,7 @@
     "engagementHelp": "Un escaneo QR o registro indica interés o una visita. Nunca prueba una compra ni se suma a las ventas.",
     "qrScans": "Escaneos QR",
     "checkIns": "Registros",
-    "engagementNone": "Las cifras de interacción aún no están conectadas."
+    "engagementNone": "Las cifras de interacción aún no están conectadas.",
+    "metricUnavailable": "No registrado"
   }
 }

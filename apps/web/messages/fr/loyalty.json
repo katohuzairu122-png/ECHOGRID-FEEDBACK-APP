@@ -1747,7 +1747,7 @@
     "from": "Du",
     "to": "Au",
     "apply": "Appliquer",
-    "periodNote": "Les jours sont comptés en UTC ; le dernier jour est inclus.",
+    "periodNote": "Les jours sont des jours locaux de l'entreprise ({timezone}) ; le dernier jour est inclus.",
     "verifiedTitle": "Ventes vérifiées",
     "verifiedBadge": "Vérifié",
     "verifiedHelp": "Uniquement les achats confirmés et enregistrés. Les achats remboursés et annulés sont exclus et listés à part.",
@@ -1774,6 +1774,7 @@
     "engagementHelp": "Un scan QR ou un pointage montre de l'intérêt ou une visite. Il ne prouve jamais un achat et n'est jamais ajouté aux ventes.",
     "qrScans": "Scans QR",
     "checkIns": "Pointages",
-    "engagementNone": "Les chiffres d'engagement ne sont pas encore connectés."
+    "engagementNone": "Les chiffres d'engagement ne sont pas encore connectés.",
+    "metricUnavailable": "Non enregistré"
   }
 }
