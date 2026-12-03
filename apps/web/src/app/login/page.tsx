@@ -4,18 +4,17 @@ import { Logo } from '@/components/brand';
 import { buttonVariants } from '@/components/ui';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { cn } from '@/lib/utils';
-import { safeInternalPath } from '@/lib/safe-redirect';
 import { LoginForm } from './login-form';
 
 /**
  * LOGIN-CHOOSER-01: signing in asks FIRST which kind of account the person has. A business account continues to the existing sign-in form
  * (unchanged, at /login?role=business); a customer goes to the customer sign-in at /loyalty/login. Redirect and deep-link entries that
- * carry ?next= (an expired session, a team invitation) go straight to the form so they are never interrupted, as does ?role=business.
+ * carry ?next= (an expired session, a team invitation, an unsafe value the form then ignores) go straight to the form so they are never interrupted, as does ?role=business.
  * The landing-page entry chooser (/signup) is a different surface and is untouched.
  */
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ role?: string; next?: string }> }) {
   const { role, next } = await searchParams;
-  if (role === 'business' || (typeof next === 'string' && safeInternalPath(next, '') !== '')) return <LoginForm />;
+  if (role === 'business' || typeof next === 'string') return <LoginForm />;
 
   const t = await getTranslations('auth.loginChooser');
   return (
