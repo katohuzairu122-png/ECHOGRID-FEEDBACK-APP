@@ -315,6 +315,8 @@ export interface Bindings {
   ASSET_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   /** CONT-12: B2C campaigns and customer marketing consent (synthetic delivery only). Exact "true" enables; default off. Needs migration 0127. */
   COMMUNICATIONS_ENABLED?: string | undefined;
+  /** CONT-18: read-only loyalty analytics (verified vs estimate vs engagement). Exact "true" enables; default off. Needs no migration. */
+  LOYALTY_ANALYTICS_ENABLED?: string | undefined;
   /** CONT-16: kiosk terminals and /kiosk check-in. Exact "true" enables; default off. Needs migration 0128 and KIOSK_CREDENTIAL_PEPPER. */
   KIOSK_ENABLED?: string | undefined;
   /** CONT-16: secret pepper (at least 32 characters) for the keyed hash of kiosk terminal credentials. Not in wrangler.toml; without it kiosk routes answer 503. */
