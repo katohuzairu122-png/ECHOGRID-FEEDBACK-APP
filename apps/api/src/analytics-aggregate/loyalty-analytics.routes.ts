@@ -14,11 +14,12 @@ import { fromMilli, moneyScaleFor } from '../loyalty/money-storage';
 import { isLoyaltyAnalyticsEnabled } from './loyalty-analytics-flag';
 import { summariseLoyaltyAnalytics, type LoyaltyAnalytics } from './loyalty-analytics';
 import { MAX_PERIOD_DAYS, loadInputs, resolveWindow } from './loyalty-analytics.data';
+import { MAX_TOP_CONTRIBUTOR_SHARE_PERCENT, minCellSizeFor } from './privacy-policy';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 
-/** Privacy policy minimum for any breakdown cell (distinct customers). Fixed server-side; never client-supplied. */
-const MIN_CELL_SIZE = 5;
+/** Privacy policy for these internal aggregates (CCP-OD-07): minimum distinct customers per cell and the single-customer dominance limit. Fixed server-side; never client-supplied. */
+const MIN_CELL_SIZE = minCellSizeFor('internal');
 const DAY_MS = 86_400_000;
 
 const gate = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
@@ -77,7 +78,7 @@ loyaltyAnalyticsRoutes.get('/summary', requirePermission('analytics:view'), asyn
     const elapsedDays = Math.min(periodDays, Math.floor((nowMs - from.getTime()) / DAY_MS));
     const inProgress = nowMs < to.getTime() && elapsedDays >= 1;
     const scale = await moneyScaleFor(db as Database, businessId);
-    const result = summariseLoyaltyAnalytics(facts, { minCellSize: MIN_CELL_SIZE, engagement: { qrScans: null, checkIns }, ...(inProgress ? { period: { elapsedDays, periodDays } } : {}) });
+    const result = summariseLoyaltyAnalytics(facts, { minCellSize: MIN_CELL_SIZE, maxTopSharePercent: MAX_TOP_CONTRIBUTOR_SHARE_PERCENT, engagement: { qrScans: null, checkIns }, ...(inProgress ? { period: { elapsedDays, periodDays } } : {}) });
     return ok(c, { period: { from: from.toISOString(), to: to.toISOString(), inProgress, timezone, localDays: days }, scope: branchId ? 'branch' : 'business', ...render(result, scale) });
   } finally { c.executionCtx.waitUntil(close()); }
 });

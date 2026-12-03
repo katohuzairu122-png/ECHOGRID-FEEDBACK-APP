@@ -59,14 +59,14 @@ export class LoyaltyAnalyticsInputError extends Error {}
 
 const NO_BRANCH = 'unassigned';
 
-function breakdown(facts: readonly PurchaseFact[], dimension: (f: PurchaseFact) => string, minCellSize: number): Breakdown {
-  const result = aggregate(facts.map((f) => ({ customerId: f.customerId, dimension: dimension(f), amount: f.amount })), minCellSize);
+function breakdown(facts: readonly PurchaseFact[], dimension: (f: PurchaseFact) => string, minCellSize: number, maxTopSharePercent: number | undefined): Breakdown {
+  const result = aggregate(facts.map((f) => ({ customerId: f.customerId, dimension: dimension(f), amount: f.amount })), minCellSize, { maxTopSharePercent });
   return { basis: 'verified', withheld: result.withheld, cells: result.cells };
 }
 
 export function summariseLoyaltyAnalytics(
   facts: readonly PurchaseFact[],
-  options: { readonly minCellSize: number; readonly engagement?: EngagementCounts | undefined; readonly period?: PeriodContext | undefined },
+  options: { readonly minCellSize: number; readonly maxTopSharePercent?: number | undefined; readonly engagement?: EngagementCounts | undefined; readonly period?: PeriodContext | undefined },
 ): LoyaltyAnalytics {
   const confirmed: PurchaseFact[] = [];
   const refunded = { purchases: 0, totalMilli: 0n };
@@ -117,7 +117,7 @@ export function summariseLoyaltyAnalytics(
     verified,
     estimates: { averageConfirmedPerCustomer: average, projectedPeriodConfirmedTotal: projected },
     engagement,
-    byBranch: breakdown(confirmed, (f) => f.branchId ?? NO_BRANCH, options.minCellSize),
-    byChannel: breakdown(confirmed, (f) => f.channel, options.minCellSize),
+    byBranch: breakdown(confirmed, (f) => f.branchId ?? NO_BRANCH, options.minCellSize, options.maxTopSharePercent),
+    byChannel: breakdown(confirmed, (f) => f.channel, options.minCellSize, options.maxTopSharePercent),
   };
 }
