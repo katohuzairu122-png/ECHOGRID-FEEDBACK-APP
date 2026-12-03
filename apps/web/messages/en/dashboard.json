@@ -22,7 +22,10 @@
     "serve": "Serve customers",
     "cashierApp": "Cashier app",
     "surveys": "Surveys",
-    "community": "Community"
+    "community": "Community",
+    "menuTitle": "Menu",
+    "profile": "Profile",
+    "platformConsole": "Platform console"
   },
   "home": {
     "branchesTitle": "Branches",
@@ -303,5 +306,18 @@
       "PERMISSION_DENIED": "Only the business owner can do this.",
       "generic": "We could not complete that. Nothing was changed. Please try again."
     }
+  },
+  "profile": {
+    "title": "Business profile",
+    "subtitle": "Your business details and your own account.",
+    "businessTitle": "Business details",
+    "businessDescription": "Name, language, currency and time zone used across your workspace.",
+    "name": "Business name",
+    "language": "Language",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "accountTitle": "Your account",
+    "accountDescription": "Your name and contact number. Your sign-in email cannot be changed here.",
+    "moreSettings": "More business settings"
   }
 }

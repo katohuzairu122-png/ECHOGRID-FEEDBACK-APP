@@ -34,7 +34,10 @@
     "loading": "Loading your workspace…",
     "community": "Community",
     "surveys": "Surveys",
-    "unreadMessages": "{count, plural, one {# unread message} other {# unread messages}}"
+    "unreadMessages": "{count, plural, one {# unread message} other {# unread messages}}",
+    "back": "Back",
+    "platformConsole": "Platform console",
+    "businessConsole": "Business console"
   },
   "theme": {
     "switchToDay": "Switch to Day mode",

@@ -22,7 +22,10 @@
     "serve": "Atender clientes",
     "cashierApp": "App de cajero",
     "surveys": "Encuestas",
-    "community": "Comunidad"
+    "community": "Comunidad",
+    "menuTitle": "Menú",
+    "profile": "Perfil",
+    "platformConsole": "Consola de plataforma"
   },
   "home": {
     "branchesTitle": "Sucursales",
@@ -303,5 +306,18 @@
       "PERMISSION_DENIED": "Solo el propietario del negocio puede hacer esto.",
       "generic": "No pudimos completarlo. No se cambió nada. Inténtalo de nuevo."
     }
+  },
+  "profile": {
+    "title": "Perfil del negocio",
+    "subtitle": "Los datos de tu negocio y tu propia cuenta.",
+    "businessTitle": "Datos del negocio",
+    "businessDescription": "Nombre, idioma, moneda y zona horaria usados en tu espacio de trabajo.",
+    "name": "Nombre del negocio",
+    "language": "Idioma",
+    "currency": "Moneda",
+    "timezone": "Zona horaria",
+    "accountTitle": "Tu cuenta",
+    "accountDescription": "Tu nombre y número de contacto. El correo de inicio de sesión no se puede cambiar aquí.",
+    "moreSettings": "Más ajustes del negocio"
   }
 }

@@ -76,6 +76,7 @@ export function WorkspaceNavigation({
   moreLabel,
   closeLabel = 'Close',
   primaryCount = 4,
+  primaryHrefs,
   menuHeader,
   utilities,
 }: {
@@ -86,14 +87,19 @@ export function WorkspaceNavigation({
   moreLabel?: string;
   closeLabel?: string;
   primaryCount?: number;
+  /** Pins specific destinations to the mobile bar (in this order); the rest go to the Menu sheet. */
+  primaryHrefs?: string[];
   menuHeader?: ReactNode;
   utilities: ReactNode;
 }) {
   const pathname = usePathname();
   const active = activeWorkspaceHref(pathname, items);
   const more = moreLabel ?? menuLabel;
-  const primary = items.slice(0, primaryCount);
-  const overflow = items.slice(primaryCount);
+  const pinned = primaryHrefs
+    ? primaryHrefs.flatMap((href) => items.filter((item) => item.href === href))
+    : null;
+  const primary = pinned ?? items.slice(0, primaryCount);
+  const overflow = pinned ? items.filter((item) => !pinned.includes(item)) : items.slice(primaryCount);
   const moreActive = overflow.some((item) => item.href === active);
   const overflowSources = overflow.flatMap((item) => (item.badgeSource ? [item.badgeSource] : []));
 

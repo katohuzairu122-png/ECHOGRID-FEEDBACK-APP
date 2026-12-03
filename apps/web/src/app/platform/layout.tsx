@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { WorkspaceThemeRoot } from '@/components/workspace/workspace-theme';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
 import { PlatformNav } from './platform-nav';
+import { ConsoleButton } from '@/components/workspace/console-button';
 
 /**
  * Three layers of gating, same defense-in-depth reasoning as
@@ -52,7 +53,13 @@ export default async function PlatformLayout({ children }: { children: React.Rea
     <WorkspaceShell
       navigation={<PlatformNav role={user.platformRole} />}
       skipLabel={shell('skip')}
-      context={<p className="text-sm font-semibold">{shell('platform')}</p>}
+      back={{ home: '/platform', label: shell('back') }}
+      context={
+        <>
+          <p className="text-sm font-semibold">{shell('platform')}</p>
+          <ConsoleButton href="/dashboard" label={shell('businessConsole')} />
+        </>
+      }
     >
       {children}
     </WorkspaceShell>

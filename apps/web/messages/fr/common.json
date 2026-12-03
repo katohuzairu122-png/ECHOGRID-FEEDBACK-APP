@@ -34,7 +34,10 @@
     "loading": "Chargement de votre espace…",
     "community": "Communauté",
     "surveys": "Enquêtes",
-    "unreadMessages": "{count, plural, one {# message non lu} other {# messages non lus}}"
+    "unreadMessages": "{count, plural, one {# message non lu} other {# messages non lus}}",
+    "back": "Retour",
+    "platformConsole": "Console de la plateforme",
+    "businessConsole": "Console de l’entreprise"
   },
   "theme": {
     "switchToDay": "Passer au mode jour",

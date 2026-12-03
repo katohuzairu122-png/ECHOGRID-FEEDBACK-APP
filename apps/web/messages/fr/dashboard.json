@@ -22,7 +22,10 @@
     "serve": "Servir les clients",
     "cashierApp": "Application de caisse",
     "surveys": "Enquêtes",
-    "community": "Communauté"
+    "community": "Communauté",
+    "menuTitle": "Menu",
+    "profile": "Profil",
+    "platformConsole": "Console de la plateforme"
   },
   "home": {
     "branchesTitle": "Succursales",
@@ -303,5 +306,18 @@
       "PERMISSION_DENIED": "Seul le propriétaire de l'entreprise peut faire cela.",
       "generic": "Impossible de terminer. Rien n'a été modifié. Veuillez réessayer."
     }
+  },
+  "profile": {
+    "title": "Profil de l’entreprise",
+    "subtitle": "Les informations de votre entreprise et votre propre compte.",
+    "businessTitle": "Informations de l’entreprise",
+    "businessDescription": "Nom, langue, devise et fuseau horaire utilisés dans votre espace de travail.",
+    "name": "Nom de l’entreprise",
+    "language": "Langue",
+    "currency": "Devise",
+    "timezone": "Fuseau horaire",
+    "accountTitle": "Votre compte",
+    "accountDescription": "Votre nom et votre numéro de contact. L’e-mail de connexion ne peut pas être modifié ici.",
+    "moreSettings": "Plus de paramètres de l’entreprise"
   }
 }

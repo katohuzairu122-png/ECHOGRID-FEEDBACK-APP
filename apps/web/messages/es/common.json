@@ -34,7 +34,10 @@
     "loading": "Cargando tu espacio…",
     "community": "Comunidad",
     "surveys": "Encuestas",
-    "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}"
+    "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}",
+    "back": "Atrás",
+    "platformConsole": "Consola de plataforma",
+    "businessConsole": "Consola del negocio"
   },
   "theme": {
     "switchToDay": "Cambiar al modo día",
