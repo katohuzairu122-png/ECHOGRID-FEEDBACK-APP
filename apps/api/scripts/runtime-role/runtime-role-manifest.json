@@ -218,6 +218,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "integration_connections": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-17 integration connection state per business and provider: a credential REFERENCE NAME only (never a secret); state changes by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
+    },
     "kiosk_checkins": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
