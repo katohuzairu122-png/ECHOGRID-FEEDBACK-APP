@@ -6,7 +6,7 @@ import { kioskTerminalAction, type KioskTerminalState } from '@/lib/actions/kios
 
 /** Registers a terminal for one branch. The credential is shown once, here, and is never stored by this screen. */
 export function KioskRegisterForm({ branches }: { branches: { id: string; name: string }[] }) {
-  const t = useTranslations('kioskTerminals.register');
+  const t = useTranslations('loyalty.kioskTerminals.register');
   const [state, action, pending] = useActionState<KioskTerminalState, FormData>(kioskTerminalAction, {});
   return (
     <div className="flex flex-col gap-3">

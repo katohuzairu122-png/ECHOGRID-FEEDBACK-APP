@@ -16,13 +16,16 @@ import { RfmConfigService } from '../customer-intelligence/rfm-config.service';
 import { AppError } from '../lib/errors';
 import type { PlanEntitlements } from '../entitlements/entitlement-gate';
 import { BATCH_SIZE, afterFailure, buildBusinessFacts, dedupeRecipients, monthStartUtc, validateCampaign, CampaignInputError, CAMPAIGN_CHANNELS, type Audience, type CampaignChannel, type PolicyFacts } from './campaign';
-import { evaluateDelivery, type DeliveryChannel, type RecipientFacts } from './delivery-gate';
+import { estimateRecipients, evaluateDelivery, type DeliveryChannel, type RecipientEstimate, type RecipientFacts } from './delivery-gate';
+import { previewMessage, type MessagePreview } from './campaign-preview';
 import type { MessageProvider } from './message-provider';
 
 export type CampaignRow = typeof communicationCampaigns.$inferSelect;
 export type DeliveryRow = typeof communicationDeliveries.$inferSelect;
 const HOUR_MS = 3_600_000;
 
+/** Upper bound on customers whose facts are read for one estimate (keeps the request bounded). */
+export const ESTIMATE_LIMIT = 1000;
 export interface DispatchSummary { campaignId: string; considered: number; sent: number; blocked: number; failed: number; retrying: number; completed: boolean }
 
 export class CommunicationService {
@@ -143,6 +146,32 @@ export class CommunicationService {
     const [{ n } = { n: 0 }] = await this.db.select({ n: sql<number>`count(*)::int` }).from(communicationDeliveries).where(and(eq(communicationDeliveries.businessId, businessId), eq(communicationDeliveries.status, 'sent'), gte(communicationDeliveries.finishedAt, monthStartUtc(now))));
     // The approved entitlement list is keyed by the stable plan KEY (subscription_plans.key), never by price or display name.
     return buildBusinessFacts(channel, policy, { status: sub?.status ?? null, planId: sub?.planKey ?? null }, this.plans, n);
+  }
+
+  /**
+   * CCP-FINAL-03: audience size and deliverability for a DRAFT, using the same gate delivery uses. Reads only; sends nothing. Recipient facts are read for at most
+   * ESTIMATE_LIMIT customers; a larger audience is reported with `sampled: true` and the eligible count is extrapolated by the caller as "at least" (never promised).
+   * `deliveryAuthorized` is false while the plan has no approved communications entitlement, in which case every recipient is blocked and the UI shows why.
+   */
+  async estimate(businessId: string, input: { channel: CampaignChannel; audience: Audience }, now: Date): Promise<{ audienceSize: number; considered: number; sampled: boolean; estimate: RecipientEstimate; deliveryAuthorized: boolean }> {
+    const ids = await this.audienceIds(businessId, input.audience, now);
+    const slice = ids.slice(0, ESTIMATE_LIMIT);
+    const policyRow = await this.getPolicy(businessId);
+    const policy: PolicyFacts | null = policyRow ? { frequencyMax: policyRow.frequencyMax, frequencyWindowHours: policyRow.frequencyWindowHours, enabledChannels: policyRow.enabledChannels } : null;
+    const business = await this.businessFacts(businessId, input.channel, policy, now);
+    const recipients: RecipientFacts[] = [];
+    for (const id of slice) recipients.push(await this.recipientFacts(businessId, id, input.channel, policy?.frequencyWindowHours ?? null, now));
+    return { audienceSize: ids.length, considered: slice.length, sampled: ids.length > slice.length, estimate: estimateRecipients({ channel: input.channel, kind: 'marketing' }, recipients, business, now), deliveryAuthorized: business.channelsInPlan.has(input.channel) && business.subscriptionActive };
+  }
+
+  /** Validates a draft exactly as creation does and returns its synthetic preview. Stores nothing. */
+  previewDraft(raw: unknown): MessagePreview {
+    let input;
+    try { input = validateCampaign(raw as Parameters<typeof validateCampaign>[0]); } catch (e) {
+      if (e instanceof CampaignInputError) throw new AppError(e.message, 422, 'CAMPAIGN_INVALID');
+      throw e;
+    }
+    return previewMessage(input.channel, input.subject, input.body);
   }
 
   /** Runs one batch of a due or in-progress campaign. Safe to call repeatedly: it resumes, never resends, and never exceeds BATCH_SIZE per call. */
