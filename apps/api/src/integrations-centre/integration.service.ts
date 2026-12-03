@@ -61,7 +61,8 @@ export class IntegrationService {
     const state = (row?.state ?? 'not_connected') as ConnectionState;
     const result = syntheticConnectionTest(provider, state);
     await this.record(businessId, providerId, actor, { kind: 'synthetic_test', outcome: result.ok ? 'ok' : 'failed', fromState: state, toState: state, detail: result.detail });
-    const view = (await this.list(businessId, now)).find((v) => v.providerId === providerId)!;
+    // The event just recorded carries the database clock, which is after `now` as captured on entry; health is read as of the later instant so the test just run is counted.
+    const view = (await this.list(businessId, new Date(Math.max(now.getTime(), Date.now())))).find((v) => v.providerId === providerId)!;
     return { ok: result.ok, mode: 'synthetic', detail: result.detail, health: view.health };
   }
 
