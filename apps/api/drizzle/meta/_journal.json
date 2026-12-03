@@ -904,6 +904,13 @@
       "when": 1796230736326,
       "tag": "0128_kiosk_terminals",
       "breakpoints": true
+    },
+    {
+      "idx": 129,
+      "version": "7",
+      "when": 1796270716532,
+      "tag": "0129_integration_connections",
+      "breakpoints": true
     }
   ]
 }

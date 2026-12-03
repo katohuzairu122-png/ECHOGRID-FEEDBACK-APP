@@ -56,7 +56,7 @@ describe('CommunityFeedView', () => {
     const list = screen.getByRole('list', { name: 'Community feed updates' });
     const cards = within(list).getAllByRole('article');
     expect(cards).toHaveLength(2);
-    expect(within(cards[0]!).getByText('Echo Grid')).toBeInTheDocument();
+    expect(within(cards[0]!).getByText('Tentaship')).toBeInTheDocument();
     expect(within(cards[0]!).getByRole('link', { name: 'Open link' })).toHaveAttribute(
       'href',
       'https://echogrid.example/news',

@@ -464,7 +464,7 @@
       "retryPending": "Reintentando…"
     },
     "community": {
-      "eyebrow": "Comunidad Echo Grid",
+      "eyebrow": "Comunidad Tentaship",
       "title": "Centro de la Comunidad",
       "description": "Su membresía de la Comunidad, su saldo de Puntos de la Comunidad y su actividad reciente.",
       "points": {
@@ -586,9 +586,9 @@
         "feed": "Novedades"
       },
       "feed": {
-        "eyebrow": "Comunidad Echo Grid",
+        "eyebrow": "Comunidad Tentaship",
         "title": "Novedades de la Comunidad",
-        "description": "Novedades compartidas con los clientes de Echo Grid.",
+        "description": "Novedades compartidas con los clientes de Tentaship.",
         "empty": {
           "title": "Todavía no hay nada que mostrar",
           "body": "No se han publicado novedades de la Comunidad para ti. Cuando las haya, aparecerán aquí."
@@ -602,7 +602,7 @@
         "refresh": "Actualizar el feed",
         "refreshing": "Actualizando…",
         "latest": "Últimas publicaciones",
-        "official": "Echo Grid",
+        "official": "Tentaship",
         "business": "Novedad de un negocio",
         "openLink": "Abrir enlace",
         "publishedOn": "Publicado el {date}",
@@ -627,7 +627,7 @@
     },
     "surveys": {
       "title": "Encuestas",
-      "eyebrow": "Encuestas Echo Grid",
+      "eyebrow": "Encuestas Tentaship",
       "subtitle": "Su historial de encuestas. Responda una encuesta desde el código QR de un negocio o un enlace de encuesta.",
       "historyTitle": "Sus encuestas",
       "status": {
@@ -813,6 +813,7 @@
         "password_mismatch": "Las contraseñas no coinciden."
       },
       "passwordHint": "Al menos {min} caracteres.",
+      "registrationLegalNotice": "Consulta los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>. Crearemos tu cuenta cuando confirmes tu correo electrónico.",
       "phoneOptionalLabel": "Número de teléfono (opcional)",
       "phoneOptionalHint": "Puedes verificarlo después. La verificación es necesaria para unirte a más de un negocio.",
       "passwordRecoveryLink": "¿Olvidaste tu contraseña?"
@@ -924,22 +925,22 @@
     },
     "joinHub": {
       "title": "Únete como cliente de fidelidad",
-      "description": "Crea tu cuenta de Echo Grid directamente o únete al programa de fidelidad de un negocio escaneando su código QR. Las membresías de negocios son independientes.",
+      "description": "Crea tu cuenta de Tentaship directamente o únete al programa de fidelidad de un negocio escaneando su código QR. Las membresías de negocios son independientes.",
       "scanTitle": "Escanea el código QR de un negocio",
-      "scanBody": "Abre la cámara de tu teléfono y apunta al código QR de Echo Grid del negocio. El enlace se abre aquí y crearás o abrirás tu cuenta de cliente.",
+      "scanBody": "Abre la cámara de tu teléfono y apunta al código QR de Tentaship del negocio. El enlace se abre aquí y crearás o abrirás tu cuenta de cliente.",
       "findTitle": "Buscar un negocio al que unirme",
       "selectLabel": "Negocios registrados",
       "selectPlaceholder": "Elige un negocio…",
       "empty": "Aún no hay negocios para elegir. Escanea en su lugar el código QR de un negocio.",
       "loadError": "No pudimos cargar la lista ahora. Aún puedes escanear el código QR de un negocio.",
       "chosenTitle": "Únete a {name}",
-      "chosenBody": "Escanea el código QR de Echo Grid en {name} o pídeselo. Crea o abre tu cuenta de cliente ahora para estar listo.",
+      "chosenBody": "Escanea el código QR de Tentaship en {name} o pídeselo. Crea o abre tu cuenta de cliente ahora para estar listo.",
       "accountCta": "Crear o abrir mi cuenta de cliente",
-      "accountNote": "Crear tu cuenta de Echo Grid no te une automáticamente a este negocio.",
+      "accountNote": "Crear tu cuenta de Tentaship no te une automáticamente a este negocio.",
       "back": "Volver a elegir cómo participar",
-      "platformTitle": "Unirme directamente a Echo Grid",
+      "platformTitle": "Unirme directamente a Tentaship",
       "platformBody": "Crea tu cuenta de cliente de la plataforma sin elegir un negocio. Más adelante podrás unirte a programas de fidelidad escaneando sus códigos QR.",
-      "platformCta": "Crear mi cuenta de Echo Grid",
+      "platformCta": "Crear mi cuenta de Tentaship",
       "findBody": "Busca en el directorio de negocios registrados. Solo te unirás a un negocio después de escanear su QR y aceptar la membresía.",
       "searchLabel": "Buscar negocios",
       "searchPlaceholder": "Escribe el nombre del negocio",
@@ -1868,6 +1869,57 @@
       "confirm": "Confirmo",
       "saved": "Guardado.",
       "runResult": "Ejecución sintética: {sent} registrados, {blocked} bloqueados, {failed} fallidos. No se contactó a nadie."
+    }
+  },
+  "kioskOperational": {
+    "title": "Bienvenido",
+    "pairTitle": "Vincular este quiosco",
+    "pairHelp": "Un gerente registra este quiosco en Fidelidad > Quioscos y le da su credencial de un solo uso. Solo se conserva en esta pestaña del navegador.",
+    "credential": "Credencial del quiosco",
+    "pair": "Vincular quiosco",
+    "notice": {
+      "expired": "La sesión de este quiosco ha caducado. Vincúlelo de nuevo.",
+      "ended": "Este quiosco ya no está autorizado. Consulte a un gerente.",
+      "bad": "Esa no es una credencial de quiosco válida."
+    },
+    "visitOnly": "El escaneo solo registra su visita. No registra una compra ni otorga nada.",
+    "scanPrompt": "Muestre su código QR de fidelidad a la cámara.",
+    "processing": "Registrando…",
+    "next": "Siguiente cliente",
+    "unpair": "Desvincular este quiosco",
+    "result": {
+      "recorded": {
+        "title": "Visita registrada",
+        "body": "Gracias por visitarnos."
+      },
+      "refused": {
+        "title": "No pudimos registrar su visita",
+        "body": "Consulte a un miembro del personal."
+      },
+      "duplicate": {
+        "title": "Ya registrado",
+        "body": "Se registró su visita hace un momento."
+      },
+      "replay": {
+        "title": "Ya utilizado",
+        "body": "Este escaneo ya se envió. Inténtelo de nuevo."
+      },
+      "session_ended": {
+        "title": "Quiosco no autorizado",
+        "body": "Consulte a un miembro del personal."
+      },
+      "rate_limited": {
+        "title": "Espere un momento",
+        "body": "Demasiados escaneos. Inténtelo en breve."
+      },
+      "unavailable": {
+        "title": "El registro no está disponible",
+        "body": "Consulte a un miembro del personal."
+      },
+      "error": {
+        "title": "Algo salió mal",
+        "body": "Inténtelo de nuevo o consulte al personal."
+      }
     }
   }
 }

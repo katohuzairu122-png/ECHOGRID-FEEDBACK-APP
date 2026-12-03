@@ -115,8 +115,8 @@ export function Logo({ variant = 'horizontal', className, iconSize = 32 }: LogoP
     // No explicit font-* class needed: --font-sans (globals.css) already
     // resolves to Poppins first, and this inherits the page default.
     <span className={cn('text-xl font-bold leading-none', isDark && 'text-white')}>
-      <span className={isMono ? 'text-current' : isDark ? 'text-white' : 'text-neutral-900'}>Echo</span>{' '}
-      <span className={isMono ? 'text-current' : isDark ? 'text-brand-400' : 'text-brand-600'}>Grid</span>
+      <span className={isMono ? 'text-current' : isDark ? 'text-white' : 'text-neutral-900'}>Tenta</span>
+      <span className={isMono ? 'text-current' : isDark ? 'text-brand-400' : 'text-brand-600'}>ship</span>
     </span>
   );
 

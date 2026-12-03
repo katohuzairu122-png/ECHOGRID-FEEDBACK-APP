@@ -8,8 +8,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   // URL (which every page links to) answers with the cashier manifest there. Anywhere else it is unchanged.
   if (isCashierHost((await headers()).get('host'))) return cashierManifest();
   return {
-    name: 'Echo Grid',
-    short_name: 'Echo Grid',
+    name: 'Tentaship',
+    short_name: 'Tentaship',
     description: 'One account. All your loyalties.',
     start_url: '/',
     scope: '/',
