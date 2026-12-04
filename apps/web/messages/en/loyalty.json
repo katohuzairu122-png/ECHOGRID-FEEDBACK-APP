@@ -732,7 +732,16 @@
       "helpSupport": "Help and support",
       "openSupport": "Contact support",
       "accountManagement": "Account management",
-      "accountDeletionUnavailable": "An account deletion request is not available for this sign-in yet."
+      "accountDeletionUnavailable": "An account deletion request is not available for this sign-in yet.",
+      "completenessTitle": "Account strength",
+      "completenessProgress": "{done} of {total} steps complete",
+      "completenessAllDone": "Your account is fully set up.",
+      "stepDisplayName": "Add a display name",
+      "stepAvatar": "Choose an avatar",
+      "stepEmail": "Verify your email",
+      "stepPhone": "Verify your phone",
+      "stepDone": "Done",
+      "stepTodo": "Complete"
     },
     "scanBusiness": {
       "title": "Join a business",

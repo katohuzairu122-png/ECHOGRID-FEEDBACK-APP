@@ -732,7 +732,16 @@
       "helpSupport": "Aide et assistance",
       "openSupport": "Contacter l’assistance",
       "accountManagement": "Gestion du compte",
-      "accountDeletionUnavailable": "La demande de suppression du compte n’est pas encore disponible pour cette méthode de connexion."
+      "accountDeletionUnavailable": "La demande de suppression du compte n’est pas encore disponible pour cette méthode de connexion.",
+      "completenessTitle": "Solidité du compte",
+      "completenessProgress": "{done} étapes sur {total} terminées",
+      "completenessAllDone": "Votre compte est entièrement configuré.",
+      "stepDisplayName": "Ajoutez un nom affiché",
+      "stepAvatar": "Choisissez un avatar",
+      "stepEmail": "Vérifiez votre e-mail",
+      "stepPhone": "Vérifiez votre téléphone",
+      "stepDone": "Terminé",
+      "stepTodo": "Compléter"
     },
     "scanBusiness": {
       "title": "Rejoindre un commerce",
