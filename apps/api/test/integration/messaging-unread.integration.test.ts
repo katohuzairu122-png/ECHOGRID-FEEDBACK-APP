@@ -11,6 +11,7 @@ import {
   loyaltyAccounts,
   messages,
 } from '../../src/db/schema';
+import { enrolContactable } from './helpers/messaging-fixtures';
 import { appDbOf } from '../helpers/runtime-db';
 
 /**
@@ -49,7 +50,7 @@ describe.skipIf(!process.env.DATABASE_URL)('messaging unread summaries (integrat
       [ana, bizB],
       [ben, bizA],
     ] as const) {
-      await repos.loyaltyAccounts.create({ customerId: c, businessId: b });
+      await enrolContactable(repos, db, c, b);
     }
 
     convAnaA = (await service.getOrCreateForCustomer(bizA, ana, staff)).id;

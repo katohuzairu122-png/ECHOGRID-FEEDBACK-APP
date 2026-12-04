@@ -12,6 +12,7 @@ import {
   businesses,
 } from '../../src/db/schema';
 import { AppError } from '../../src/lib/errors';
+import { enrolContactable } from './helpers/messaging-fixtures';
 import { appDbOf } from '../helpers/runtime-db';
 
 /**
@@ -60,7 +61,7 @@ describe.skipIf(!process.env.DATABASE_URL)('customer messaging thread (integrati
     });
     customerId = customer.id;
     strangerId = stranger.id;
-    await repos.loyaltyAccounts.create({ customerId, businessId });
+    await enrolContactable(repos, db, customerId, businessId);
 
     const conversation = await service.getOrCreateForCustomer(businessId, customerId, staffUserId);
     conversationId = conversation.id;
@@ -201,7 +202,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
         fullName: 'Amina Okafor',
       });
       customerId = customer.id;
-      await repos.loyaltyAccounts.create({ customerId, businessId });
+      await enrolContactable(repos, db, customerId, businessId);
       const service = new ConversationService(appDbOf(db));
       const conversation = await service.getOrCreateForCustomer(
         businessId,
