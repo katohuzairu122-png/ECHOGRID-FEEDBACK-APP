@@ -358,7 +358,39 @@
       },
       "register": "Inscrire votre entreprise",
       "login": "Connexion entreprise",
-      "note": "Les services d’acquisition ne sont proposés que lorsqu’ils sont approuvés et activés pour votre entreprise. Les fonctions de communauté et de réseau n’apparaissent que là où elles sont disponibles."
+      "note": "Les services d’acquisition ne sont proposés que lorsqu’ils sont approuvés et activés pour votre entreprise. Les fonctions de communauté et de réseau n’apparaissent que là où elles sont disponibles.",
+      "visual": {
+        "demo": "Exemple illustratif · données synthétiques",
+        "nearby": "Commerces à proximité",
+        "join": "Rejoindre",
+        "cafe": "Café exemple",
+        "salon": "Salon exemple",
+        "gym": "Salle de sport exemple",
+        "progress": "Progression de la récompense",
+        "tabPoints": "Points",
+        "tabStamps": "Tampons",
+        "tabTiers": "Niveaux",
+        "bronze": "Bronze",
+        "silver": "Argent",
+        "gold": "Or",
+        "consent": "A accepté les messages",
+        "msgOut": "Merci de votre visite ! Une récompense vous attend.",
+        "msgIn": "À cette semaine.",
+        "reward": "Récompense d’exemple",
+        "step1": "Choisir",
+        "step2": "Montrez votre QR",
+        "step3": "Le caissier confirme",
+        "scan": "Scanner le QR du client",
+        "identified": "Client identifié",
+        "noPurchase": "L’identification seule n’enregistre pas un achat.",
+        "you": "Votre commerce",
+        "netA": "Commerce",
+        "netNote": "Réseau illustratif. Ce ne sont pas de vrais partenaires.",
+        "visits": "Visites",
+        "returning": "Clients fidèles",
+        "members": "Nouveaux membres",
+        "fresh": "Aperçu récent"
+      }
     }
   }
 }

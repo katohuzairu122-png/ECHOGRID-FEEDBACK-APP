@@ -145,3 +145,9 @@ Commercial direction: Echo Grid / Tentaship is a connected loyalty network; the 
 
 Cross-references: CCP entitlement architecture (`OWNER_RULINGS_CCP_PHASE2_2026-12-03.md`, `OWNER_DECISIONS_COMMERCIAL_2026-12-03.md`), BILL-D01 (section 6), LP directive (`TENTASHIP_LP_OWNER_DIRECTIVE_2026-12-03.md`), localisation runbook (`I18N_D01_LOCALE_PUBLICATION_RUNBOOK.md`).
 
+
+### 8.1 LP-VISUAL-01 (Owner visual correction)
+
+Registered: existing landing page visual enhancement (presentation layer only). Status: IMPLEMENTED, validation pending Owner visual review.
+Fidelity to the approved mockup is NOT claimed because the mockup and reference screenshots are unavailable to the session. Evidence and
+asset register: `LP-VISUAL-01_EVIDENCE.md` and `evidence/LP-VISUAL-01/`. Public-pricing supersession (COM-ACQ-01) is unchanged.

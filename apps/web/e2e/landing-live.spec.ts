@@ -52,14 +52,14 @@ test.describe('public landing page', () => {
 
   test('journey tabs: six steps, keyboard and click selection', async ({ page }) => {
     await page.goto('/');
-    const tabs = page.getByRole('tab');
+    const tabs = page.locator('#journey').getByRole('tab');
     await expect(tabs).toHaveCount(6);
     await tabs.nth(0).focus();
     await page.keyboard.press('ArrowDown');
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
     await tabs.nth(3).click();
     await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('tabpanel')).toBeVisible();
+    await expect(page.locator('#journey').getByRole('tabpanel')).toBeVisible();
   });
 
   test('wallet demonstration is labelled as demonstration data and never pools balances', async ({ page }) => {
@@ -77,9 +77,40 @@ test.describe('public landing page', () => {
   test('business acquisition section: value cards and existing-route calls to action', async ({ page }) => {
     await page.goto('/');
     const section = page.getByTestId('business-acquisition');
-    await expect(section.locator('li')).toHaveCount(8);
+    await expect(section.locator('li[data-testid^="acq-"]')).toHaveCount(8);
     await expect(section.getByRole('link', { name: 'Register your business' })).toHaveAttribute('href', '/signup?role=business');
     await expect(section.getByRole('link', { name: 'Business sign in' })).toHaveAttribute('href', '/login?role=business');
+  });
+
+  test('LP-VISUAL-01: every acquisition feature has its own visual, no broken images, interactive programme preview', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('/');
+    const section = page.getByTestId('business-acquisition');
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.locator('figure')).toHaveCount(8);
+    // scroll through so lazy images load and reveals fire
+    for (let y = 0; y < 6000; y += 500) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(40); }
+    const broken = await page.evaluate(() => [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src));
+    expect(broken).toEqual([]);
+    const tab = section.getByRole('tab', { name: 'Stamps' });
+    await tab.scrollIntoViewIfNeeded();
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    await tab.press('ArrowRight');
+    await expect(section.getByRole('tab', { name: 'Tiers' })).toHaveAttribute('aria-selected', 'true');
+    expect(errors).toEqual([]);
+  });
+
+  test('LP-VISUAL-01: skip link is hidden until keyboard focus, then visible and functional', async ({ page }) => {
+    await page.goto('/');
+    const skip = page.locator('a[href="#main-content"]').first();
+    const hidden = await skip.boundingBox();
+    expect((hidden?.width ?? 0) <= 2).toBe(true);
+    await page.keyboard.press('Tab');
+    await expect(skip).toBeFocused();
+    expect((await skip.boundingBox())!.width).toBeGreaterThan(40);
   });
 
   for (const [name, width, height] of [['mobile', 360, 800], ['tablet', 768, 1024], ['desktop', 1440, 900]] as const) {

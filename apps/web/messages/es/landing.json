@@ -358,7 +358,39 @@
       },
       "register": "Registra tu negocio",
       "login": "Acceso para negocios",
-      "note": "Los servicios de captación solo se ofrecen donde estén aprobados y habilitados para tu negocio. Las funciones de comunidad y red solo aparecen donde estén disponibles."
+      "note": "Los servicios de captación solo se ofrecen donde estén aprobados y habilitados para tu negocio. Las funciones de comunidad y red solo aparecen donde estén disponibles.",
+      "visual": {
+        "demo": "Ejemplo ilustrativo · datos sintéticos",
+        "nearby": "Negocios cercanos",
+        "join": "Unirme",
+        "cafe": "Café de ejemplo",
+        "salon": "Salón de ejemplo",
+        "gym": "Gimnasio de ejemplo",
+        "progress": "Progreso de la recompensa",
+        "tabPoints": "Puntos",
+        "tabStamps": "Sellos",
+        "tabTiers": "Niveles",
+        "bronze": "Bronce",
+        "silver": "Plata",
+        "gold": "Oro",
+        "consent": "Aceptó mensajes",
+        "msgOut": "¡Gracias por tu visita! Te espera una recompensa.",
+        "msgIn": "Nos vemos esta semana.",
+        "reward": "Recompensa de ejemplo",
+        "step1": "Elegir",
+        "step2": "Muestra tu QR",
+        "step3": "El cajero confirma",
+        "scan": "Escanear QR del cliente",
+        "identified": "Cliente identificado",
+        "noPurchase": "La identificación por sí sola no registra una compra.",
+        "you": "Tu negocio",
+        "netA": "Negocio",
+        "netNote": "Red ilustrativa. No son socios reales.",
+        "visits": "Visitas",
+        "returning": "Clientes recurrentes",
+        "members": "Nuevos miembros",
+        "fresh": "Información reciente"
+      }
     }
   }
 }

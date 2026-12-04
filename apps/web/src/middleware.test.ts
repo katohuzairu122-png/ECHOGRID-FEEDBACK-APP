@@ -32,6 +32,13 @@ describe('middleware — public landing information', () => {
     '/cookies',
     '/landing/cafe-hero.webp',
     '/landing/industries.webp',
+    '/landing/photo-cafe.webp',
+    '/landing/photo-retail.webp',
+    '/landing/photo-fitness.webp',
+    '/landing/photo-hotel.webp',
+    '/landing/photo-salon.webp',
+    '/landing/photo-clinic.webp',
+    '/landing/photo-counter.webp',
   ])('serves the exact public path %s without a staff session', async (path) => {
     expect(redirectTarget(await middleware(request(path)))).toBeNull();
   });

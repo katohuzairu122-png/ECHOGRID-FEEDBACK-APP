@@ -358,7 +358,39 @@
       },
       "register": "Register your business",
       "login": "Business sign in",
-      "note": "Acquisition services are offered only where approved and enabled for your business. Community and network features appear only where they are available."
+      "note": "Acquisition services are offered only where approved and enabled for your business. Community and network features appear only where they are available.",
+      "visual": {
+        "demo": "Illustrative example · synthetic data",
+        "nearby": "Nearby businesses",
+        "join": "Join",
+        "cafe": "Sample café",
+        "salon": "Sample salon",
+        "gym": "Sample gym",
+        "progress": "Reward progress",
+        "tabPoints": "Points",
+        "tabStamps": "Stamps",
+        "tabTiers": "Tiers",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "consent": "Agreed to messages",
+        "msgOut": "Thanks for visiting! A reward is waiting for you.",
+        "msgIn": "See you this week.",
+        "reward": "Example reward",
+        "step1": "Choose",
+        "step2": "Show your QR",
+        "step3": "Cashier confirms",
+        "scan": "Scan customer QR",
+        "identified": "Customer identified",
+        "noPurchase": "Identification alone does not record a purchase.",
+        "you": "Your business",
+        "netA": "Business",
+        "netNote": "Illustrative network. These are not actual partners.",
+        "visits": "Visits",
+        "returning": "Returning customers",
+        "members": "New members",
+        "fresh": "Fresh insight"
+      }
     }
   }
 }
