@@ -52,7 +52,7 @@ export function PlanFormDialog({ plan, trigger }: PlanFormDialogProps) {
       <DialogContent>
         <DialogTitle>{plan ? t('titleEdit') : t('titleNew')}</DialogTitle>
         <DialogDescription>{plan ? t('descriptionEdit', { name: plan.name }) : t('descriptionNew')}</DialogDescription>
-        <form action={formAction} className="mt-4 flex max-h-[70vh] flex-col gap-4 overflow-y-auto pr-1">
+        <form action={formAction} className="mt-4 flex max-h-[70vh] flex-col gap-4 overflow-y-auto pe-1">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="key">{t('keyLabel')}</Label>
             <Input id="key" name="key" defaultValue={plan?.key} placeholder="growth" disabled={!!plan} required />

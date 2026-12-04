@@ -129,7 +129,7 @@ export default async function CashierActivityPage({
         <p className="rounded-md border border-neutral-200 bg-white p-4 text-sm text-neutral-600">{t('empty')}</p>
       ) : (
         <div className="overflow-x-auto rounded-md border border-neutral-200 bg-white">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-start text-sm">
             <thead className="border-b border-neutral-200 text-neutral-500">
               <tr>
                 {(['when', 'what', 'who', 'branch', 'outcome', 'reference'] as const).map((k) => (

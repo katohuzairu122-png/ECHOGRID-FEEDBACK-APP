@@ -65,7 +65,7 @@ export function NotificationPreferencesForm({
       <table className="w-full text-sm">
         <thead>
           <tr>
-            <th className="pb-2 text-left font-medium text-neutral-500">{t('preferences.eventColumn')}</th>
+            <th className="pb-2 text-start font-medium text-neutral-500">{t('preferences.eventColumn')}</th>
             {channels.map((channel) => (
               <th key={channel} className="pb-2 text-center font-medium text-neutral-500">
                 {t(`channels.${channel}`)}
