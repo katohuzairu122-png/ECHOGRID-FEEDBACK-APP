@@ -5,6 +5,8 @@ import Link from 'next/link';
 import styles from './landing-lp.module.css';
 
 export interface ShowcaseBusiness {
+  /** Opaque public profile handle: unique per business, so it (not the name, which two businesses may share) is the list key. */
+  handle?: string;
   name: string;
   category: { key: string; name: string } | null;
 }
@@ -28,8 +30,8 @@ export function ShowcaseCarousel({
   return (
     <div className={styles.carouselWrap} role="region" aria-roledescription="carousel" aria-label={labels.region}>
       <ul ref={track} className={styles.track} style={{ listStyle: 'none', margin: 0 }} tabIndex={0}>
-        {businesses.map((b) => (
-          <li key={b.name} className={styles.card}>
+        {businesses.map((b, index) => (
+          <li key={b.handle ?? `${b.name}-${index}`} className={styles.card}>
             <span className={styles.initial} aria-hidden="true">
               {Array.from(b.name.trim())[0]?.toUpperCase() ?? '•'}
             </span>

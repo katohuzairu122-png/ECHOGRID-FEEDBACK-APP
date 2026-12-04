@@ -51,8 +51,8 @@ export function BusinessFinder({ names, loadFailed, labels, initialQuery = '' }:
         <Label htmlFor={selectId}>{labels.selectLabel}</Label>
         <Select id={selectId} value={chosen} onChange={(e) => setChosen(e.target.value)}>
           <option value="">{labels.selectPlaceholder}</option>
-          {filtered.map((name) => (
-            <option key={name} value={name}>{name}</option>
+          {filtered.map((name, index) => (
+            <option key={`${name}-${index}`} value={name}>{name}</option>
           ))}
         </Select>
       </div>

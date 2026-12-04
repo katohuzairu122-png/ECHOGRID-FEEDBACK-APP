@@ -10,8 +10,8 @@ interface Directory {
 }
 
 /**
- * LP-03 + LP-04: participating businesses from the EXISTING public directory (/public/businesses: active businesses with an active
- * loyalty QR; name and taxonomy category only) and category chips from the SAME taxonomy (only categories that actually appear).
+ * LP-03 + LP-04: participating businesses from the EXISTING public directory (/public/businesses: active businesses that opted in with an
+ * approved public profile; handle, name, category and city only) and category chips from the SAME taxonomy (only categories that actually appear).
  * Nothing is invented: an empty directory shows an empty state, an unavailable API an error state, and no counts are claimed.
  */
 export async function BusinessShowcase() {
