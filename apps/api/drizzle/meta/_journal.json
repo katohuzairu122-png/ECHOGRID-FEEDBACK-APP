@@ -932,6 +932,13 @@
       "when": 1796273161960,
       "tag": "0132_integration_connection_events",
       "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1796365819399,
+      "tag": "0133_platform_messaging_policy",
+      "breakpoints": true
     }
   ]
 }

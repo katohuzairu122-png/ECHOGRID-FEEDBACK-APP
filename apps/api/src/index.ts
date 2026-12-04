@@ -72,6 +72,7 @@ import { platformCommunityPointLedgerRoutes } from './platform/community-point-l
 import { platformCommunityPointAdjustmentRoutes } from './platform/community-point-adjustments.routes';
 import { platformCommunityPilotRoutes } from './platform/community-pilot.routes';
 import { platformOpsRoutes } from './platform/ops.routes';
+import { platformMessagingPolicyRoutes } from './platform/messaging-policy.routes';
 import { internalStripeReadAdminRoutes } from './internal/stripe-read-admin.routes';
 import { platformOrphanSettlementRoutes } from './platform/orphan-settlement.routes';
 import { billingRoutes } from './billing/billing.routes';
@@ -295,6 +296,8 @@ api.route('/platform/businesses', platformBusinessRoutes);
 api.route('/platform/b2b', platformB2bRoutes);
 api.route('/platform/customers', platformCustomerRoutes);
 api.route('/platform/audit-log', platformAuditLogRoutes);
+// MSG-A8: platform-admin control of the new-conversation limit.
+api.route('/platform/messaging-policy', platformMessagingPolicyRoutes);
 // Billing Block 10 -- two files, one prefix each, same split precedent as
 // businesses/audit-log above.
 api.route('/platform/billing/plans', platformBillingPlansRoutes);

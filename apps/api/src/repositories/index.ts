@@ -47,6 +47,7 @@ import { SubscriptionPlanRepository } from './subscription-plan.repository';
 import { BusinessSubscriptionRepository } from './business-subscription.repository';
 import { TeamInvitationRepository } from './team-invitation.repository';
 import { ConversationRepository } from './conversation.repository';
+import { MessagingPolicyRepository } from './messaging-policy.repository';
 import { MessageRepository } from './message.repository';
 import { VisitSessionRepository } from './visit-session.repository';
 import { SurveyRepository } from './survey.repository';
@@ -168,6 +169,7 @@ export function createRepositories(db: Db) {
     businessSubscriptions: new BusinessSubscriptionRepository(db),
     teamInvitations: new TeamInvitationRepository(db),
     conversations: new ConversationRepository(db),
+    messagingPolicy: new MessagingPolicyRepository(db),
     messages: new MessageRepository(db),
     visitSessions: new VisitSessionRepository(db),
     surveys: new SurveyRepository(db),

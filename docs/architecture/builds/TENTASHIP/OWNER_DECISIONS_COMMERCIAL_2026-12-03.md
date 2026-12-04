@@ -109,9 +109,9 @@ Registered as **unresolved**. Nothing below is invented, priced, activated or en
 | A5 | Credit conversion rates (existing credits stay as purchased) | UNRESOLVED |
 | A6 | Campaign fees | UNRESOLVED |
 | A7 | Refund policy for acquisition services | UNRESOLVED |
-| A8 | Commercial usage limits (including the 30 new conversations per staff member per hour in MSG-D01, which was an engineering default, not an Owner-approved figure) | UNRESOLVED |
+| A8 | Messaging limit: 30 new customer conversations per staff member per hour | **RULED (Owner, 2026-12-04): retained at 30; applies to new initiation only; centrally configurable by platform administration; no multiplying through several staff identities; no messaging charges.** Other commercial usage limits remain UNRESOLVED |
 | A9 | New subscription prices or replacement subscription agreements | UNRESOLVED |
 | A10 | Whether general functionality stays gated by the existing plan entitlements (D1 to D3 above) | UNRESOLVED |
-| A11 | Which public fields a business may publish in the directory (logo, description, profile page) and the opt-in control | UNRESOLVED |
-| A12 | Real support-channel destinations (WhatsApp, Telegram, social, help centre) | UNRESOLVED (Owner to supply) |
+| A11 | Public business directory fields and opt-in | **RULED (Owner, 2026-12-04): extend BDPN; fields: name, logo, cover image, category, description, country/city, published branches, hours, approved website, approved social links, explicitly published contact, published loyalty programmes, profile link, Join action, genuine verification status; explicit opt-in; owners/managers publish, update, withdraw; suspended/deleted/unpublished never appear; independent of B2B and paid acquisition; no new directory; LP-07 not activated.** Implementation staged: see roadmap §9 |
+| A12 | Real support-channel destinations (WhatsApp, Telegram, social, help centre) | **RULED (Owner, 2026-12-04): URLs supplied separately; configuration-driven visibility; hide unconfigured; no placeholders.** Destinations still to be supplied |
 

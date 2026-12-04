@@ -1,11 +1,8 @@
 import type { Database } from '../db/client';
 import { createRepositories, type Repositories, type Conversation, type Message } from '../repositories';
 import { AppError } from '../lib/errors';
-import {
-  evaluateStaffContact,
-  MAX_NEW_CONVERSATIONS_PER_STAFF_PER_HOUR,
-  NEW_CONVERSATION_WINDOW_MS,
-} from './contact-policy';
+import { evaluateStaffContact, NEW_CONVERSATION_WINDOW_MS } from './contact-policy';
+import { evaluateNewConversationLimit } from './messaging-policy';
 
 /**
  * Handles both the staff and customer sides of one conversation, mirroring
@@ -60,13 +57,19 @@ export class ConversationService {
       // MSG-D01: opening a thread (or reopening an existing one) needs the customer to be contactable right now.
       await this.assertContactable(repos, businessId, customerId);
       if (existing) return existing;
-      const started = await repos.conversations.countStartedBy(
-        businessId,
-        createdBy,
-        new Date(Date.now() - NEW_CONVERSATION_WINDOW_MS),
-      );
-      if (started >= MAX_NEW_CONVERSATIONS_PER_STAFF_PER_HOUR) {
-        throw new AppError('Too many new conversations started. Please try again later.', 429, 'CONVERSATION_START_RATE_LIMITED');
+      // MSG-A8: only NEW conversations are limited (an existing thread was returned above). The limit is platform-administered; the staff identity is
+      // counted across every business, and an optional business ceiling stops several staff identities multiplying it.
+      const since = new Date(Date.now() - NEW_CONVERSATION_WINDOW_MS);
+      const policy = await repos.messagingPolicy.get();
+      const decision = evaluateNewConversationLimit(policy, {
+        staffIdentityInWindow: await repos.conversations.countStartedByUser(createdBy, since),
+        businessInWindow:
+          policy.newConversationsPerBusinessPerHour === null ? 0 : await repos.conversations.countStartedInBusiness(businessId, since),
+      });
+      if (!decision.allowed) {
+        throw new AppError('Too many new conversations started. Please try again later.', 429, 'CONVERSATION_START_RATE_LIMITED', {
+          scope: decision.scope,
+        });
       }
       return repos.conversations.create({ businessId, customerId, createdBy });
     });
