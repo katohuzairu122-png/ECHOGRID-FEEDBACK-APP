@@ -359,7 +359,13 @@
           "count": "{stamps} de {threshold} sellos",
           "reward": "Completa la tarjeta para ganar: {reward}",
           "expires": "Sellos válidos hasta {date}",
-          "completed": "Tarjetas completadas: {count}"
+          "completed": "Tarjetas completadas: {count}",
+          "state": {
+            "new": "Empieza a reunir sellos",
+            "in_progress": "Reuniendo sellos",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa recibida"
+          }
         },
         "milestones": {
           "current": {
@@ -420,6 +426,19 @@
           "title": "Recompensas que te esperan",
           "hint": "Muestra esta pantalla al cajero para recibirlas.",
           "expires": "usar antes del {date}"
+        },
+        "poweredBy": "Con tecnología de Tentaship",
+        "points": {
+          "count": "{points} de {target} puntos",
+          "reward": "Próxima recompensa: {reward}",
+          "rewardAll": "Recompensas desbloqueadas: {reward}",
+          "state": {
+            "new": "Empieza a ganar puntos",
+            "in_progress": "Ganando puntos",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa recibida"
+          },
+          "figure": "{points} puntos"
         }
       }
     },
@@ -1426,7 +1445,10 @@
       "showTier": "Nivel",
       "showRewardAvailability": "Recompensa disponible",
       "showQr": "Código QR",
-      "terms": "Condiciones del programa"
+      "terms": "Condiciones del programa",
+      "layout": "Diseño",
+      "typography": "Tipografía",
+      "previewState": "Estado de la vista previa"
     },
     "actions": {
       "check": "Comprobar diseño",
@@ -1484,7 +1506,35 @@
         "fresh": "Fresca",
         "minimal": "Minimalista"
       }
-    }
+    },
+    "layouts": {
+      "classic": "Clásico",
+      "banner": "Banner",
+      "centered": "Centrado",
+      "split": "Dividido",
+      "compact": "Compacto"
+    },
+    "typography": {
+      "sans": "Sans limpia",
+      "serif": "Serif clásica",
+      "rounded": "Redondeada amigable",
+      "display": "Display en negrita"
+    },
+    "previewStates": {
+      "new": "Tarjeta nueva",
+      "in_progress": "En curso",
+      "reward_ready": "Recompensa lista",
+      "redeemed": "Canjeada"
+    },
+    "previewCount": "{stamps} de {threshold} sellos",
+    "poweredBy": "Con tecnología de Tentaship",
+    "stateLabels": {
+      "new": "Empieza a reunir sellos",
+      "in_progress": "Reuniendo sellos",
+      "reward_ready": "Recompensa lista",
+      "redeemed": "Recompensa recibida"
+    },
+    "previewRewardSample": "Recompensa de ejemplo"
   },
   "directory": {
     "title": "Clientes",

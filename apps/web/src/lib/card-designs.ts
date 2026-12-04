@@ -1,6 +1,8 @@
 /** CONT-01: web-side types and form handling for the loyalty card designer. Validation authority is the API (/loyalty-card-designs); this only shapes input. */
 export const STAMP_ICONS = ['star', 'heart', 'coffee', 'scissors', 'dumbbell', 'cutlery', 'bag', 'gift', 'check', 'crown'] as const;
 export const PROGRESS_STYLES = ['stamps_grid', 'progress_bar', 'ring'] as const;
+export const CARD_LAYOUTS = ['classic', 'banner', 'centered', 'split', 'compact'] as const;
+export const CARD_TYPOGRAPHY = ['sans', 'serif', 'rounded', 'display'] as const;
 
 export interface CardDesignValues {
   programmeName: string;
@@ -9,6 +11,8 @@ export interface CardDesignValues {
   accentColor: string;
   stampIcon: (typeof STAMP_ICONS)[number];
   progressStyle: (typeof PROGRESS_STYLES)[number];
+  layout: (typeof CARD_LAYOUTS)[number];
+  typography: (typeof CARD_TYPOGRAPHY)[number];
   showTier: boolean;
   showRewardAvailability: boolean;
   showQr: boolean;
@@ -31,6 +35,8 @@ export const DEFAULT_DESIGN: CardDesignValues = {
   accentColor: '#1d4ed8',
   stampIcon: 'star',
   progressStyle: 'stamps_grid',
+  layout: 'classic',
+  typography: 'sans',
   showTier: true,
   showRewardAvailability: true,
   showQr: true,
@@ -51,6 +57,8 @@ export function buildDesignFromForm(form: FormLike): CardDesignValues {
     accentColor: str(form, 'accentColor').toLowerCase(),
     stampIcon: oneOf(str(form, 'stampIcon'), STAMP_ICONS, DEFAULT_DESIGN.stampIcon),
     progressStyle: oneOf(str(form, 'progressStyle'), PROGRESS_STYLES, DEFAULT_DESIGN.progressStyle),
+    layout: oneOf(str(form, 'layout'), CARD_LAYOUTS, DEFAULT_DESIGN.layout),
+    typography: oneOf(str(form, 'typography'), CARD_TYPOGRAPHY, DEFAULT_DESIGN.typography),
     showTier: form.get('showTier') === 'on',
     showRewardAvailability: form.get('showRewardAvailability') === 'on',
     showQr: form.get('showQr') === 'on',
@@ -70,6 +78,8 @@ export function valuesFromDesign(design: Record<string, unknown> | undefined): C
     accentColor: s('accentColor', DEFAULT_DESIGN.accentColor),
     stampIcon: oneOf(s('stampIcon', ''), STAMP_ICONS, DEFAULT_DESIGN.stampIcon),
     progressStyle: oneOf(s('progressStyle', ''), PROGRESS_STYLES, DEFAULT_DESIGN.progressStyle),
+    layout: oneOf(s('layout', ''), CARD_LAYOUTS, DEFAULT_DESIGN.layout),
+    typography: oneOf(s('typography', ''), CARD_TYPOGRAPHY, DEFAULT_DESIGN.typography),
     showTier: b('showTier', true),
     showRewardAvailability: b('showRewardAvailability', true),
     showQr: b('showQr', true),

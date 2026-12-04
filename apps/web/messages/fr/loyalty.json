@@ -359,7 +359,13 @@
           "count": "{stamps} tampons sur {threshold}",
           "reward": "Complétez la carte pour gagner : {reward}",
           "expires": "Tampons valables jusqu'au {date}",
-          "completed": "Cartes complétées : {count}"
+          "completed": "Cartes complétées : {count}",
+          "state": {
+            "new": "Commencez à collecter des tampons",
+            "in_progress": "Collecte en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense reçue"
+          }
         },
         "milestones": {
           "current": {
@@ -420,6 +426,19 @@
           "title": "Récompenses qui vous attendent",
           "hint": "Montrez cet écran au caissier pour les recevoir.",
           "expires": "à utiliser avant le {date}"
+        },
+        "poweredBy": "Propulsé par Tentaship",
+        "points": {
+          "count": "{points} sur {target} points",
+          "reward": "Prochaine récompense : {reward}",
+          "rewardAll": "Toutes les récompenses débloquées : {reward}",
+          "state": {
+            "new": "Commencez à gagner des points",
+            "in_progress": "Points en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense reçue"
+          },
+          "figure": "{points} points"
         }
       }
     },
@@ -1426,7 +1445,10 @@
       "showTier": "Niveau",
       "showRewardAvailability": "Récompense disponible",
       "showQr": "Code QR",
-      "terms": "Conditions du programme"
+      "terms": "Conditions du programme",
+      "layout": "Disposition",
+      "typography": "Typographie",
+      "previewState": "État de l’aperçu"
     },
     "actions": {
       "check": "Vérifier le design",
@@ -1484,7 +1506,35 @@
         "fresh": "Frais",
         "minimal": "Minimal"
       }
-    }
+    },
+    "layouts": {
+      "classic": "Classique",
+      "banner": "Bandeau",
+      "centered": "Centré",
+      "split": "Scindé",
+      "compact": "Compact"
+    },
+    "typography": {
+      "sans": "Sans-serif épurée",
+      "serif": "Serif classique",
+      "rounded": "Arrondie conviviale",
+      "display": "Titrage gras"
+    },
+    "previewStates": {
+      "new": "Nouvelle carte",
+      "in_progress": "En cours",
+      "reward_ready": "Récompense prête",
+      "redeemed": "Utilisée"
+    },
+    "previewCount": "{stamps} tampons sur {threshold}",
+    "poweredBy": "Propulsé par Tentaship",
+    "stateLabels": {
+      "new": "Commencez à collecter des tampons",
+      "in_progress": "Collecte en cours",
+      "reward_ready": "Récompense prête",
+      "redeemed": "Récompense reçue"
+    },
+    "previewRewardSample": "Récompense d’exemple"
   },
   "directory": {
     "title": "Clients",

@@ -15,7 +15,11 @@ describe('card designer form (CONT-01)', () => {
   });
   it('never emits asset references or extra keys (the screen has no upload)', () => {
     const d = buildDesignFromForm(form({ programmeName: 'x', logoAssetId: 'abcdefgh12', backgroundAssetId: 'abcdefgh12', evil: '1' }));
-    expect(Object.keys(d).sort()).toEqual(['accentColor', 'backgroundColor', 'progressStyle', 'programmeName', 'showQr', 'showRewardAvailability', 'showTier', 'stampIcon', 'termsText', 'textColor'].sort());
+    expect(Object.keys(d).sort()).toEqual(['accentColor', 'backgroundColor', 'layout', 'progressStyle', 'programmeName', 'showQr', 'showRewardAvailability', 'showTier', 'stampIcon', 'termsText', 'textColor', 'typography'].sort());
+  });
+  it('OD-37: layout and typography come from the form and fall back to defaults when unknown', () => {
+    expect(buildDesignFromForm(form({ layout: 'split', typography: 'serif' }))).toMatchObject({ layout: 'split', typography: 'serif' });
+    expect(buildDesignFromForm(form({ layout: 'free', typography: 'comic' }))).toMatchObject({ layout: 'classic', typography: 'sans' });
   });
   it('falls back to a default for an unknown icon or style (the API still validates)', () => {
     const d = buildDesignFromForm(form({ stampIcon: 'skull', progressStyle: 'x' }));

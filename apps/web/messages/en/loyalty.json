@@ -359,7 +359,13 @@
           "count": "{stamps} of {threshold} stamps",
           "reward": "Complete the card to earn: {reward}",
           "expires": "Stamps valid until {date}",
-          "completed": "Cards completed: {count}"
+          "completed": "Cards completed: {count}",
+          "state": {
+            "new": "Start collecting stamps",
+            "in_progress": "Collecting",
+            "reward_ready": "Reward ready",
+            "redeemed": "Reward received"
+          }
         },
         "milestones": {
           "current": {
@@ -420,6 +426,19 @@
           "title": "Rewards waiting for you",
           "hint": "Show this screen to the cashier to receive them.",
           "expires": "use by {date}"
+        },
+        "poweredBy": "Powered by Tentaship",
+        "points": {
+          "count": "{points} of {target} points",
+          "reward": "Next reward: {reward}",
+          "rewardAll": "All rewards unlocked: {reward}",
+          "state": {
+            "new": "Start earning points",
+            "in_progress": "Earning points",
+            "reward_ready": "Reward ready",
+            "redeemed": "Reward received"
+          },
+          "figure": "{points} points"
         }
       }
     },
@@ -1426,7 +1445,10 @@
       "showTier": "Tier",
       "showRewardAvailability": "Reward availability",
       "showQr": "QR code",
-      "terms": "Programme terms"
+      "terms": "Programme terms",
+      "layout": "Layout",
+      "typography": "Typography",
+      "previewState": "Preview state"
     },
     "actions": {
       "check": "Check design",
@@ -1484,7 +1506,35 @@
         "fresh": "Fresh",
         "minimal": "Minimal"
       }
-    }
+    },
+    "layouts": {
+      "classic": "Classic",
+      "banner": "Banner",
+      "centered": "Centered",
+      "split": "Split",
+      "compact": "Compact"
+    },
+    "typography": {
+      "sans": "Clean sans",
+      "serif": "Classic serif",
+      "rounded": "Friendly rounded",
+      "display": "Bold display"
+    },
+    "previewStates": {
+      "new": "New card",
+      "in_progress": "In progress",
+      "reward_ready": "Reward ready",
+      "redeemed": "Redeemed"
+    },
+    "previewCount": "{stamps} of {threshold} stamps",
+    "poweredBy": "Powered by Tentaship",
+    "stateLabels": {
+      "new": "Start collecting stamps",
+      "in_progress": "Collecting",
+      "reward_ready": "Reward ready",
+      "redeemed": "Reward received"
+    },
+    "previewRewardSample": "Sample reward"
   },
   "directory": {
     "title": "Customers",

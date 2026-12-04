@@ -77,3 +77,22 @@ describe('controlled publication', () => {
     expect(checkPublishable(d, new Set(['earned12345']), 'active').problems).toEqual(['an earned stamp image needs a matching unearned stamp image']);
   });
 });
+
+describe('OD-37 layout, typography and product image', () => {
+  it('normalizes a legacy design without layout or typography', () => {
+    expect(validateCardDesign(base)).toMatchObject({ layout: 'classic', typography: 'sans' });
+  });
+  it('accepts allowlisted layout, typography and a stored product image reference', () => {
+    expect(validateCardDesign({ ...base, layout: 'split', typography: 'serif', productAssetId: 'abcdefgh12345678' })).toMatchObject({ layout: 'split', typography: 'serif', productAssetId: 'abcdefgh12345678' });
+  });
+  it('refuses unknown layouts, unknown typography and product images that are links or inline data', () => {
+    expect(() => validateCardDesign({ ...base, layout: 'free' })).toThrow(CardDesignError);
+    expect(() => validateCardDesign({ ...base, typography: 'comic' })).toThrow(CardDesignError);
+    expect(() => validateCardDesign({ ...base, productAssetId: 'https://x.test/a.png' })).toThrow(/stored asset reference/);
+  });
+  it('a product image of another business cannot be published', () => {
+    const d = validateCardDesign({ ...base, productAssetId: 'abcdefgh12345678' });
+    expect(checkPublishable(d, new Set(), 'active').ok).toBe(false);
+    expect(checkPublishable(d, new Set(['abcdefgh12345678']), 'active').ok).toBe(true);
+  });
+});

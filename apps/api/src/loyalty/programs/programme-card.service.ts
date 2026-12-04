@@ -1,7 +1,7 @@
 import { and, eq, inArray } from 'drizzle-orm';
-import { programmeCardView, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { programmeCardView, type CardFaceDesign, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
 import type { Database } from '../../db/client';
-import { businesses, loyaltyAccounts, loyaltyProgramProgress, loyaltyRewards } from '../../db/schema';
+import { businesses, loyaltyAccounts, loyaltyCardDesigns, loyaltyProgramProgress, loyaltyRewards } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 import { listAvailableEntitlements } from './entitlement.service';
 import { resolveActiveProgramme } from './program.service';
@@ -10,6 +10,8 @@ export interface CustomerProgrammeCard {
   currency: string;
   /** null when the business earns under its original points settings, or has no active programme. */
   programme: { type: string; view: ProgrammeCardView; rewardNames: Record<string, string> } | null;
+  /** The published visual design (visual keys only, no asset ids), or null. */
+  design: CardFaceDesign | null;
   /** Rewards this customer has earned and not yet received: names and expiry only, never an entitlement id. */
   earnedRewards: { rewardName: string; expiresAt: Date | null }[];
 }
@@ -32,7 +34,7 @@ export async function customerProgrammeCard(db: Database, input: { customerId: s
   const earnedRewards = earned.map((e) => ({ rewardName: e.rewardName, expiresAt: e.expiresAt }));
 
   const resolved = await resolveActiveProgramme(db, input.businessId);
-  if (resolved.kind !== 'programme') return { currency, programme: null, earnedRewards };
+  if (resolved.kind !== 'programme') return { currency, programme: null, design: null, earnedRewards };
 
   const [progress] = await db
     .select({ counters: loyaltyProgramProgress.counters, frozenAt: loyaltyProgramProgress.frozenAt })
@@ -40,13 +42,14 @@ export async function customerProgrammeCard(db: Database, input: { customerId: s
     .where(and(eq(loyaltyProgramProgress.programId, resolved.programId), eq(loyaltyProgramProgress.loyaltyAccountId, account.id)))
     .limit(1);
   const view = programmeCardView(resolved.type, resolved.config, progress?.frozenAt ? {} : progress?.counters, currency, input.now ?? new Date());
-  if (!view) return { currency, programme: null, earnedRewards };
+  if (!view) return { currency, programme: null, design: null, earnedRewards };
 
   const ids = rewardIdsOf(view);
   const rows = ids.length
     ? await db.select({ id: loyaltyRewards.id, name: loyaltyRewards.name }).from(loyaltyRewards).where(and(eq(loyaltyRewards.businessId, input.businessId), inArray(loyaltyRewards.id, ids)))
     : [];
-  return { currency, programme: { type: resolved.type, view, rewardNames: Object.fromEntries(rows.map((r) => [r.id, r.name])) }, earnedRewards };
+  const design = await publishedFace(db, input.businessId, resolved.programId);
+  return { currency, programme: { type: resolved.type, view, rewardNames: Object.fromEntries(rows.map((r) => [r.id, r.name])) }, design, earnedRewards };
 }
 
 function rewardIdsOf(view: ProgrammeCardView): string[] {
@@ -61,4 +64,17 @@ function rewardIdsOf(view: ProgrammeCardView): string[] {
     default:
       return [];
   }
+}
+
+const FACE_KEYS = ['programmeName', 'backgroundColor', 'textColor', 'accentColor', 'stampIcon', 'progressStyle', 'layout', 'typography', 'showRewardAvailability', 'showQr', 'termsText'] as const;
+
+/** The programme's published design reduced to the allowlisted visual keys the customer card needs. Asset references are never exposed here. */
+async function publishedFace(db: Database, businessId: string, programId: string): Promise<CardFaceDesign | null> {
+  const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
+    .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
+  if (!row) return null;
+  const d = row.design as Record<string, unknown>;
+  const face: Record<string, unknown> = { layout: 'classic', typography: 'sans' };
+  for (const k of FACE_KEYS) if (d[k] !== undefined) face[k] = d[k];
+  return face as unknown as CardFaceDesign;
 }

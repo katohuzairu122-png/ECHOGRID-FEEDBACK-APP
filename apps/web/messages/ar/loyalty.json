@@ -359,7 +359,13 @@
           "count": "{stamps} من {threshold} أختام",
           "reward": "أكمل البطاقة لتحصل على: {reward}",
           "expires": "الأختام صالحة حتى {date}",
-          "completed": "البطاقات المكتملة: {count}"
+          "completed": "البطاقات المكتملة: {count}",
+          "state": {
+            "new": "ابدأ بجمع الأختام",
+            "in_progress": "جارٍ الجمع",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم استلام المكافأة"
+          }
         },
         "milestones": {
           "current": {
@@ -420,6 +426,19 @@
           "title": "مكافآت بانتظارك",
           "hint": "أرِ هذه الشاشة للكاشير لتستلمها.",
           "expires": "استخدمها قبل {date}"
+        },
+        "poweredBy": "بدعم من Tentaship",
+        "points": {
+          "count": "{points} من {target} نقطة",
+          "reward": "المكافأة التالية: {reward}",
+          "rewardAll": "تم فتح جميع المكافآت: {reward}",
+          "state": {
+            "new": "ابدأ بجمع النقاط",
+            "in_progress": "جارٍ جمع النقاط",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم استلام المكافأة"
+          },
+          "figure": "{points} نقطة"
         }
       }
     },
@@ -1426,7 +1445,10 @@
       "showTier": "المستوى",
       "showRewardAvailability": "توفر المكافأة",
       "showQr": "رمز QR",
-      "terms": "شروط البرنامج"
+      "terms": "شروط البرنامج",
+      "layout": "التخطيط",
+      "typography": "الخط",
+      "previewState": "حالة المعاينة"
     },
     "actions": {
       "check": "فحص التصميم",
@@ -1484,7 +1506,35 @@
         "fresh": "منعش",
         "minimal": "بسيط"
       }
-    }
+    },
+    "layouts": {
+      "classic": "كلاسيكي",
+      "banner": "شريط علوي",
+      "centered": "متمركز",
+      "split": "مقسّم",
+      "compact": "مدمج"
+    },
+    "typography": {
+      "sans": "خط بسيط",
+      "serif": "خط كلاسيكي",
+      "rounded": "خط مستدير ودود",
+      "display": "خط عناوين عريض"
+    },
+    "previewStates": {
+      "new": "بطاقة جديدة",
+      "in_progress": "قيد التقدم",
+      "reward_ready": "المكافأة جاهزة",
+      "redeemed": "تم الاستبدال"
+    },
+    "previewCount": "{stamps} من {threshold} أختام",
+    "poweredBy": "بدعم من Tentaship",
+    "stateLabels": {
+      "new": "ابدأ بجمع الأختام",
+      "in_progress": "جارٍ الجمع",
+      "reward_ready": "المكافأة جاهزة",
+      "redeemed": "تم استلام المكافأة"
+    },
+    "previewRewardSample": "مكافأة تجريبية"
   },
   "directory": {
     "title": "العملاء",

@@ -28,4 +28,11 @@ describe('A11 starter card designs', () => {
     const looks = listStarterCardDesigns('LP-01').map((s) => `${s.design.backgroundColor}/${s.design.accentColor}/${s.design.stampIcon}`);
     expect(new Set(looks).size).toBe(5);
   });
+  it('OD-37: the five starters of every type differ in layout, not only colour', () => {
+    for (const type of LOYALTY_PROGRAM_TYPES) {
+      const list = listStarterCardDesigns(type);
+      expect(new Set(list.map((s) => s.design.layout)).size).toBe(5);
+      expect(new Set(list.map((s) => `${s.design.layout}/${s.design.typography}`)).size).toBe(5);
+    }
+  });
 });

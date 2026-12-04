@@ -1,5 +1,5 @@
-import { LOYALTY_PROGRAM_TYPES, isProgramAvailable, type LoyaltyProgramType } from '@echo-grid-feedback/shared-types';
-import { validateCardDesign, type CardDesign, type ProgressStyle, type StampIcon } from './card-design';
+import { LOYALTY_PROGRAM_TYPES, STARTER_LOOKS, STARTER_STYLES, isProgramAvailable, type LoyaltyProgramType, type StarterStyle } from '@echo-grid-feedback/shared-types';
+import { validateCardDesign, type CardDesign, type ProgressStyle } from './card-design';
 
 /**
  * A11 starter card templates: five editable starting looks for each of the eight canonical programme types (LP-01..LP-08, the SAME registry the
@@ -7,16 +7,8 @@ import { validateCardDesign, type CardDesign, type ProgressStyle, type StampIcon
  * validated by the existing card-design module (allowlisted keys, contrast, no rules, balances or links). Applying one writes an ordinary draft design
  * through the existing service, and every visual property stays editable. Nothing here knows an earning rule or a customer.
  */
-export const STARTER_STYLES = ['classic', 'bold', 'soft', 'fresh', 'minimal'] as const;
-export type StarterStyle = (typeof STARTER_STYLES)[number];
-
-const PALETTES: Record<StarterStyle, { backgroundColor: string; textColor: string; accentColor: string; icon: StampIcon }> = {
-  classic: { backgroundColor: '#1f3d36', textColor: '#ffffff', accentColor: '#f5c542', icon: 'coffee' },
-  bold: { backgroundColor: '#111827', textColor: '#ffffff', accentColor: '#f97316', icon: 'star' },
-  soft: { backgroundColor: '#fdf2f8', textColor: '#4a044e', accentColor: '#be185d', icon: 'heart' },
-  fresh: { backgroundColor: '#ecfdf5', textColor: '#064e3b', accentColor: '#047857', icon: 'check' },
-  minimal: { backgroundColor: '#ffffff', textColor: '#111827', accentColor: '#2563eb', icon: 'gift' },
-};
+export { STARTER_STYLES, type StarterStyle };
+const PALETTES = STARTER_LOOKS;
 
 const TYPES: Record<LoyaltyProgramType, { name: string; progress: ProgressStyle; terms: string }> = {
   'LP-01': { name: 'Stamp card', progress: 'stamps_grid', terms: 'Show this card when you pay. Programme terms apply.' },
@@ -43,7 +35,7 @@ function build(type: LoyaltyProgramType, style: StarterStyle): StarterCardDesign
   const p = PALETTES[style];
   const t = TYPES[type];
   const design = validateCardDesign({
-    programmeName: t.name, backgroundColor: p.backgroundColor, textColor: p.textColor, accentColor: p.accentColor, stampIcon: p.icon,
+    programmeName: t.name, backgroundColor: p.backgroundColor, textColor: p.textColor, accentColor: p.accentColor, stampIcon: p.icon, layout: p.layout, typography: p.typography,
     progressStyle: t.progress, showTier: false, showRewardAvailability: true, showQr: true, termsText: t.terms,
   });
   return { id: `${type}.${style}`, programmeType: type, style, programmeAvailable: isProgramAvailable(type), design };
