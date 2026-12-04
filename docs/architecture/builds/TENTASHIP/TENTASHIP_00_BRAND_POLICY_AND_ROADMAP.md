@@ -125,21 +125,22 @@ Commercial direction: Echo Grid / Tentaship is a connected loyalty network; the 
 |---|---|---|---|
 | LP-01 | Reconciliation matrix | ALREADY COMPLETE (this section and the completion report) | Done |
 | LP-02, LP-04..LP-06, LP-08 | Hero, categories, journey, demo wallet, Community presentation | ALREADY COMPLETE (merged PR #756) | Retained |
-| LP-03 | Showcase: name and category | RETAIN | Logos, profiles and descriptions need an explicit public-field approval (see section 8 of the commercial register) |
+| LP-03 | Showcase: name and category | RETAIN | Logos, public profiles and descriptions are BLOCKED BY APPROVED DEPENDENCY: `BusinessProfileService` (BDPN) has no routes or UI, the profile schema stores no media, and the public-field decision is open (commercial register A11). Nothing is exposed beyond name and category |
 | LP-07 | Rewards discovery | BLOCKED BY OWNER DEFERRAL | Not implemented |
-| LP-09..LP-12 | Business acquisition page, interactive presentation, responsive and accessibility, browser acceptance | EXTEND | Tracked in the completion report |
-| COM-ACQ-01 | Remove public subscription pricing, plan comparison, credit pricing, allowances | ADJUST | Landing page done; regression test added |
-| COM-ACQ-02 | Reposition private billing around acquisition activity, credits, invoices, payments | ADJUST | Tracked in the completion report |
-| COM-ACQ-03 | General functionality versus paid acquisition services | RETAIN (no entitlement change) | Conflicts recorded, nothing changed |
+| LP-09 | Business acquisition section (`#for-businesses`) | EXTEND | Implemented (PR #757): operational value cards, existing-route CTAs, no pricing |
+| LP-10, LP-11, LP-12 | Interactive presentation, responsive and accessibility, browser acceptance | VALIDATE | `e2e/landing-live.spec.ts` (15 checks: widths 360/768/1440, light and dark, RTL, language, reduced motion, touch targets, no-pricing, showcase states) |
+| COM-ACQ-01 | Remove public subscription pricing, plan comparison, credit pricing, allowances | ADJUST | Done (PR #757): landing pricing section, pricing link, plan-count figure, plan wording in feature copy; regression tests. Legal pages (terms, refunds) keep their disclosures |
+| COM-ACQ-02 | Reposition private billing around acquisition activity, credits, invoices, payments | ADJUST | Done (PR #757): Commercial activity card states plainly that no acquisition or credit data is shown (no such API exists); subscription, plans and portal unchanged |
+| COM-ACQ-03 | General functionality versus paid acquisition services | RETAIN (no entitlement change) | Conflict recorded as commercial decisions A10 and D1-D3; entitlement middleware and subscriptions untouched |
 | COM-ACQ-04 | Reuse existing acquisition, referral, campaign and attribution mechanisms | REUSE | Reconciliation only; no new engine |
-| COM-ACQ-05 | Billing access control | RETAIN and TEST | API permission tests |
-| COM-ACQ-06 | Commercial acceptance | VALIDATE | Regression tests |
-| SUPPORT-01 | Support channels | ADJUST | Unconfigured channels hidden |
+| COM-ACQ-05 | Billing access control | RETAIN and TEST | API gates verified (authenticate, tenant, business-wide access, billing:view/manage); structural regression test added; existing cashier-scope and D-C1 matrices already deny cashiers |
+| COM-ACQ-06 | Commercial acceptance | VALIDATE | Landing no-pricing tests, billing access test; no charge, credit or record is created or changed by this work |
+| SUPPORT-01 | Support channels | ADJUST | Done (PR #757): unconfigured channels hidden; destinations remain Owner-supplied (A12) |
 | LEGAL-01 | Legal document consistency | ADJUST (brand names only; INFINICUS LLC and consent evidence preserved) | Done in PR #756 |
-| TZ-02 | Timezone selector expansion | EXTEND | Tracked in the completion report |
-| BILL-02 | Billing contract reconciliation | RETAIN | Tracked in the completion report |
-| MSG-02 | Messaging governance | EXTEND (tests) | 30 per hour recorded as an unresolved decision |
-| CASH-02 | Cashier onboarding acceptance | VALIDATE | Tracked in the completion report |
+| TZ-02 | Timezone selector expansion | ALREADY COMPLETE | The only timezone inputs are business settings and branches (both use the searchable selector). Campaigns, communications, analytics, automation and integrations consume the business timezone and have no input of their own; adding one would change scheduling semantics. DST scheduling test added |
+| BILL-02 | Billing contract reconciliation | RETAIN | `/billing/usage` API and catalogue values retained; presentation no longer shows response metering; no limits invented |
+| MSG-02 | Messaging governance | EXTEND (tests) | Start-conversation and picker routes added to the D-C1 authorization matrix (cashier and no-permission denial); policy, consent withdrawal, rate limit and duplicate reuse already unit-tested; 30 per hour recorded as unresolved (A8) |
+| CASH-02 | Cashier onboarding acceptance | VALIDATE | Existing component tests for the next-step prompt; hosted browser specs create branches through the dialog. Branch QR, cashier credentials and customer QR remain separate; a QR scan never proves purchase |
 | I18N-02 | Language expansion | BLOCKED BY APPROVED DEPENDENCY (translations, constraint migration, legal approval) | No language published |
 
 Cross-references: CCP entitlement architecture (`OWNER_RULINGS_CCP_PHASE2_2026-12-03.md`, `OWNER_DECISIONS_COMMERCIAL_2026-12-03.md`), BILL-D01 (section 6), LP directive (`TENTASHIP_LP_OWNER_DIRECTIVE_2026-12-03.md`), localisation runbook (`I18N_D01_LOCALE_PUBLICATION_RUNBOOK.md`).
