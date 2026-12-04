@@ -53,6 +53,13 @@ describe('middleware — public landing information', () => {
   });
 });
 
+describe('middleware — public business profile (A11)', () => {
+  it('serves /b/<handle> to a signed-out visitor, and does not make other /b... paths public', async () => {
+    expect(redirectTarget(await middleware(request('/b/AbCdEfGhIjKlMnOpQrStUv')))).toBeNull();
+    expect(redirectTarget(await middleware(request('/billing')))).toBe('/login');
+  });
+});
+
 describe('middleware — account recovery paths', () => {
   it.each([
     '/forgot-password',

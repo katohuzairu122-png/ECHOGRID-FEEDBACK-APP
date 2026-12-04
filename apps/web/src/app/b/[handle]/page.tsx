@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { HomeLogoLink } from '@/components/brand';
+import { HomeLogoLink, Logo } from '@/components/brand';
 import { HoursList } from '@/components/public-profile/hours-list';
 import { PublicProgrammeCard } from '@/components/public-profile/programme-card';
 import styles from '@/components/public-profile/profile.module.css';
@@ -97,9 +97,9 @@ export default async function PublicBusinessProfilePage({ params }: Params) {
             </svg>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
-          <div className="absolute start-4 top-4 rounded-full bg-white/90 px-3 py-1 backdrop-blur"><HomeLogoLink iconSize={26} /></div>
+          <Link href="/" aria-label="Tentaship home" className="absolute start-4 top-4 rounded-full bg-white/90 px-3 py-1.5 backdrop-blur"><Logo variant="horizontal" iconSize={24} /></Link>
         </div>
-        <div className="mx-auto -mt-14 flex w-full max-w-4xl flex-col gap-4 px-4 sm:-mt-16 sm:flex-row sm:items-end sm:px-8">
+        <div className="mx-auto -mt-14 flex w-full max-w-4xl flex-col gap-4 px-4 sm:-mt-16 sm:flex-row sm:items-start sm:px-8">
           <div className={`${styles.logo} flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-3xl border-4 border-white bg-white text-4xl font-bold text-white shadow-lg sm:h-32 sm:w-32`}
             style={{ background: logoUrl ? '#fff' : `linear-gradient(135deg, hsl(${hue} 60% 38%), hsl(${(hue + 40) % 360} 65% 52%))` }} data-testid="profile-logo">
             {logoUrl ? (
@@ -109,7 +109,7 @@ export default async function PublicBusinessProfilePage({ params }: Params) {
               <span aria-hidden="true">{initial}</span>
             )}
           </div>
-          <div className="flex-1 pb-1">
+          <div className="flex-1 pb-1 sm:pt-[4.75rem]">
             <h1 dir="auto" className={`${styles.rise} text-3xl font-bold text-neutral-900 sm:text-4xl`} style={rise()}>{profile.name}</h1>
             <div className={`${styles.rise} mt-2 flex flex-wrap items-center gap-2 text-sm text-neutral-600`} style={rise()}>
               {profile.category ? <span className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-800">{profile.category.name}</span> : null}
@@ -117,7 +117,7 @@ export default async function PublicBusinessProfilePage({ params }: Params) {
             </div>
           </div>
           {profile.joinable ? (
-            <div className={`${styles.rise} hidden sm:block`} style={rise()}>
+            <div className={`${styles.rise} hidden sm:block sm:pt-[4.75rem]`} style={rise()}>
               <Link href={joinHref} className={joinClass}>{t('joinCta')}</Link>
             </div>
           ) : null}
