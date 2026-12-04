@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface LogoMarkProps {
@@ -28,9 +29,14 @@ export function LogoMark({
   size = 32,
   monochrome = false,
   inverted = false,
-  gradientId = 'echo-grid-logo-gradient',
+  gradientId,
 }: LogoMarkProps) {
-  const strokeColor = monochrome ? 'currentColor' : `url(#${gradientId})`;
+  // A fixed shared id breaks when a page holds several marks: if the copy that owns the id is hidden (a desktop-only sidebar, a collapsed
+  // menu) browsers stop resolving url(#id) for the visible ones and the outline stroke disappears. Each mark gets its own id; the fallback
+  // colour keeps the outline visible even if the reference ever fails.
+  const autoId = `echo-grid-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const id = gradientId ?? autoId;
+  const strokeColor = monochrome ? 'currentColor' : `url(#${id}) #10b981`;
   const nodeFill = inverted ? '#ffffff' : monochrome ? 'currentColor' : undefined;
 
   return (
@@ -44,7 +50,7 @@ export function LogoMark({
     >
       {!monochrome && (
         <defs>
-          <linearGradient id={gradientId} x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+          <linearGradient id={id} x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#06b6d4" />
             <stop offset="1" stopColor="#10b981" />
           </linearGradient>
