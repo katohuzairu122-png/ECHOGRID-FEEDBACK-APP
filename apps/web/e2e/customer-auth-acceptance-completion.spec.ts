@@ -222,7 +222,7 @@ async function startEmailRecovery(page: Page) {
 }
 
 test('E — Settings reauthentication, one-time codes, cancellation and consumed-code replay use the real recovery routes', async ({ page, context }) => {
-  await login(page); await page.goto('/loyalty/dashboard/settings');
+  await login(page); await page.goto('/loyalty/dashboard/profile/security');
   const issue = page.locator('form').filter({ has: page.getByRole('button', { name: 'Create a new recovery-code set', exact: true }) });
   await issue.getByLabel('Confirm your current password', { exact: true }).fill('not-the-password');
   await issue.getByRole('button', { name: 'Create a new recovery-code set', exact: true }).click();
@@ -261,7 +261,7 @@ test('E — Settings reauthentication, one-time codes, cancellation and consumed
   await page.goto(await mailLink(page, email, '/account/recovery/cancel#c='));
   await page.getByRole('button', { name: 'Cancel recovery', exact: true }).click();
   await expect(page.getByRole('status')).toBeVisible();
-  await login(page); await page.goto('/loyalty/dashboard/settings');
+  await login(page); await page.goto('/loyalty/dashboard/profile/security');
   const revoke = page.locator('form').filter({ has: page.getByRole('button', { name: 'Revoke recovery codes', exact: true }) });
   await revoke.getByLabel('Confirm your current password', { exact: true }).fill(password);
   await revoke.getByRole('button', { name: 'Revoke recovery codes', exact: true }).click();
@@ -277,8 +277,8 @@ test('H — customer routes expose labels, keyboard actions and responsive landm
       expect((await page.goto(route))?.status()).toBe(200);
       // The legacy Settings route can finish its compatibility redirect after the initial response.
       if (route === '/loyalty/dashboard/settings') {
-        await expect(page).toHaveURL(/profile#account-information$/);
-        await expect(page.locator('#account-information')).toBeVisible();
+        await expect(page).toHaveURL(/profile\/account$/);
+        await expect(page.locator('#account-information-title')).toBeVisible();
       }
       await expect(page.locator('main')).toHaveCount(1);
       const tree = await page.locator('main').ariaSnapshot();
@@ -303,7 +303,7 @@ test('E — lost-email recovery requires both verified phone and an unused code 
   await login(page);
   const phone = (await (await helper(page, 'mark-phone-verified', { recipient: email })).json()).phone as string;
   expect(/^\+[1-9][0-9]+$/.test(phone)).toBe(true);
-  await page.goto('/loyalty/dashboard/settings');
+  await page.goto('/loyalty/dashboard/profile/security');
   const issue = page.locator('form').filter({ has: page.getByRole('button', { name: 'Create a new recovery-code set', exact: true }) });
   await issue.getByLabel('Confirm your current password', { exact: true }).fill(password);
   await issue.getByRole('button', { name: 'Create a new recovery-code set', exact: true }).click();
@@ -335,8 +335,8 @@ test('H — Settings, phone verification and invalid proof/cancellation landings
     for (const route of ['/loyalty/dashboard/settings', '/loyalty/dashboard/phone', '/loyalty/signup/verify#c=forged', '/account/recovery/email#c=forged', '/account/recovery/cancel#c=forged']) {
       expect((await page.goto(route))?.status()).toBe(200);
       if (route === '/loyalty/dashboard/settings') {
-        await expect(page).toHaveURL(/\/loyalty\/dashboard\/profile#account-information$/);
-        await expect(page.locator('#account-information')).toBeVisible();
+        await expect(page).toHaveURL(/\/loyalty\/dashboard\/profile\/account$/);
+        await expect(page.locator('#account-information-title')).toBeVisible();
       }
       if (route.includes('#c=forged')) {
         await expect.poll(() => new URL(page.url()).hash).toBe('');

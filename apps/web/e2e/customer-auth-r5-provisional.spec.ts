@@ -268,7 +268,7 @@ test('F — legacy phone customer upgrades on the original identity with members
   await page.getByLabel('Verification code').fill('123456');
   await page.getByRole('button', { name: 'Verify' }).click();
   try {
-    await expect(page).toHaveURL(/\/loyalty\/dashboard\/settings(?:\?|$)/);
+    await expect(page).toHaveURL(/\/loyalty\/dashboard\/(?:settings|profile\/account)(?:\?|$)/);
   } catch {
     const diagnostic = await page.request.get('http://127.0.0.1:8792/__test/legacy-otp-diagnostics', {
       headers: { Authorization: `Bearer ${mailboxToken}` },
@@ -276,6 +276,8 @@ test('F — legacy phone customer upgrades on the original identity with members
     const failureUrl = new URL(page.url());
     throw new Error(`Legacy OTP acceptance failed; reason: ${failureUrl.searchParams.get('error')}; synthetic stages: ${JSON.stringify(await diagnostic.json())}; auth responses: ${JSON.stringify(legacyAuthResponses)}`);
   }
+  // The email-link form lives on the Password and security tab (PROF-03); the legacy Settings route lands on Account information.
+  await page.goto('/loyalty/dashboard/profile/security');
   await expect(page.getByLabel('Email to link')).toBeVisible();
   await page.getByLabel('Email to link').fill(legacyEmail);
   await page.getByRole('button', { name: 'Send email confirmation' }).click();
