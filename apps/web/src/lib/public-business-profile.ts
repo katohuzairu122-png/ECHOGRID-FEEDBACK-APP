@@ -20,8 +20,8 @@ export type PublicBusinessProfile = {
   social?: { platform: string; url: string }[];
   contact?: { email: string | null; phone: string | null };
   programme?: PublicProgramme | null;
-  /** Always null today: no authoritative business-verification source exists (B2B_VERIFICATION_UNAVAILABLE). Never shown as "verified". */
-  verification?: null;
+  /** OD-33: present only while the platform currently lists the business as verified (the same source as B2B eligibility). Never inferred or self-declared. */
+  verification?: { status: 'verified'; verifiedAt: string } | null;
   locations: { kind: string; label: string; countryCode: string | null; city: string | null; region: string | null; streetAddress: string | null }[];
 };
 

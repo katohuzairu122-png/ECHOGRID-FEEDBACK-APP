@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 /**
  * A11 public profile: the business's cover, logo and identity, a prominent Join action, its published loyalty programme card, about, hours,
  * locations and approved contact and social links. Reads only the existing public directory (`GET /public/businesses/:handle`); shows nothing
- * private and never says "verified" (no authoritative verification source exists). Joining is never created here: it starts from the business's
+ * private. The verified badge appears only when the API reports a current platform verification (OD-33) and is gone the moment it is lost. Joining is never created here: it starts from the business's
  * own QR code and the customer's consent (existing /loyalty/join and /loyalty/:token flows). Missing images fall back to a generated cover and an
  * initial badge.
  */
@@ -110,6 +110,12 @@ export default async function PublicBusinessProfilePage({ params }: Params) {
           <div className="flex-1 pb-1 sm:pt-[4.75rem]">
             <h1 dir="auto" className={`${styles.rise} text-3xl font-bold text-neutral-900 sm:text-4xl`} style={rise()}>{profile.name}</h1>
             <div className={`${styles.rise} mt-2 flex flex-wrap items-center gap-2 text-sm text-neutral-600`} style={rise()}>
+              {profile.verification?.status === 'verified' ? (
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 font-medium text-emerald-800" data-testid="verified-badge" title={t('verifiedHint')}>
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor"><path fillRule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clipRule="evenodd" /></svg>
+                  {t('verifiedBadge')}
+                </span>
+              ) : null}
               {profile.category ? <span className="rounded-full bg-brand-50 px-3 py-1 font-medium text-brand-800">{profile.category.name}</span> : null}
               {place ? <span>{place}</span> : null}
             </div>
