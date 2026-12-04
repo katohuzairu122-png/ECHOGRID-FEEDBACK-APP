@@ -31,21 +31,21 @@ export const PROFILE_LIMITS = {
 
 export type ProfileFieldError = { field: string; rule: string };
 
-export type ProfileTranslationInput = { locale: string; displayName: string; summary?: string | null; description?: string | null };
+export type ProfileTranslationInput = { locale: string; displayName: string; summary?: string | null | undefined; description?: string | null | undefined };
 export type ProfileLocationInput = {
   kind: string;
   label: string;
-  countryCode?: string | null;
-  city?: string | null;
-  region?: string | null;
-  streetAddress?: string | null;
+  countryCode?: string | null | undefined;
+  city?: string | null | undefined;
+  region?: string | null | undefined;
+  streetAddress?: string | null | undefined;
 };
 export type ProfileContentInput = {
-  websiteUrl?: string | null;
+  websiteUrl?: string | null | undefined;
   translations: ProfileTranslationInput[];
   locations: ProfileLocationInput[];
   /** The business ticked the "show my street address" opt-in. Without it a street address is refused. */
-  streetAddressOptIn?: boolean;
+  streetAddressOptIn?: boolean | undefined;
 };
 
 export type NormalizedProfileTranslation = {

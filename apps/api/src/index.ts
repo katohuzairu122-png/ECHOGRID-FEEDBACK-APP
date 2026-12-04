@@ -73,6 +73,8 @@ import { platformCommunityPointAdjustmentRoutes } from './platform/community-poi
 import { platformCommunityPilotRoutes } from './platform/community-pilot.routes';
 import { platformOpsRoutes } from './platform/ops.routes';
 import { platformMessagingPolicyRoutes } from './platform/messaging-policy.routes';
+import { platformBusinessProfileModerationRoutes } from './platform/business-profile-moderation.routes';
+import { businessProfileRoutes } from './business-profile/business-profile.routes';
 import { internalStripeReadAdminRoutes } from './internal/stripe-read-admin.routes';
 import { platformOrphanSettlementRoutes } from './platform/orphan-settlement.routes';
 import { billingRoutes } from './billing/billing.routes';
@@ -230,6 +232,8 @@ api.route('/customer-memberships', customerMembershipRoutes);
 api.route('/customer-language', customerLanguageRoutes);
 api.route('/customer-profile', customerProfileRoutes);
 api.route('/business-appearance', businessAppearanceRoutes);
+// A11: business side of the BDPN public profile workflow (draft, submit, withdraw, republish).
+api.route('/business-profile', businessProfileRoutes);
 api.route('/customer-identity-links', customerIdentityLinkRoutes);
 api.route('/identity-links', staffIdentityLinkRoutes);
 api.route('/consents', consentRoutes);
@@ -298,6 +302,8 @@ api.route('/platform/customers', platformCustomerRoutes);
 api.route('/platform/audit-log', platformAuditLogRoutes);
 // MSG-A8: platform-admin control of the new-conversation limit.
 api.route('/platform/messaging-policy', platformMessagingPolicyRoutes);
+// A11: platform review of submitted public profiles.
+api.route('/platform/business-profiles', platformBusinessProfileModerationRoutes);
 // Billing Block 10 -- two files, one prefix each, same split precedent as
 // businesses/audit-log above.
 api.route('/platform/billing/plans', platformBillingPlansRoutes);

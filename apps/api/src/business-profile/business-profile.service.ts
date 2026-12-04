@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import {
   businessProfileRevisionLocations, businessProfileRevisions, businessProfileRevisionTranslations,
@@ -274,6 +274,49 @@ export class BusinessProfileService {
       }).where(eq(businessPublicProfiles.businessId, businessId));
       await this.audit(tx, reviewer, businessId, 'suspension_lifted', businessId, {});
       return { businessId, version, publicationState: 'unpublished' };
+    });
+  }
+
+  // ---- reads for the business console and the platform review queue (A11) ----------------------------------------------
+
+  /** The caller's own publication state plus the open draft (or latest submitted) content. Tenancy comes from the business id the route resolved. */
+  async getForBusiness(businessId: string) {
+    return run(this.db, async (tx) => {
+      const [profile] = await tx.select().from(businessPublicProfiles).where(eq(businessPublicProfiles.businessId, businessId));
+      const [open] = await tx.select().from(businessProfileRevisions)
+        .where(and(eq(businessProfileRevisions.businessId, businessId), inArray(businessProfileRevisions.status, ['draft', 'submitted'])))
+        .orderBy(desc(businessProfileRevisions.revisionNo)).limit(1);
+      const [latestRejected] = await tx.select({ id: businessProfileRevisions.id, code: businessProfileRevisions.reviewReasonCode })
+        .from(businessProfileRevisions)
+        .where(and(eq(businessProfileRevisions.businessId, businessId), eq(businessProfileRevisions.status, 'rejected')))
+        .orderBy(desc(businessProfileRevisions.revisionNo)).limit(1);
+      return {
+        publicationState: profile?.publicationState ?? 'unpublished',
+        version: profile?.version ?? 0,
+        profileHandle: profile?.profileHandle ?? null,
+        suspended: profile?.publicationState === 'suspended',
+        open: open ? { revisionId: open.id, revisionNo: open.revisionNo, status: open.status, ...(await this.loadContent(tx, open)) } : null,
+        lastRejection: latestRejected && !open ? { revisionId: latestRejected.id, reasonCode: latestRejected.code } : null,
+      };
+    });
+  }
+
+  /** Submitted revisions awaiting review, oldest first. Business name and revision number only; content is read per revision. */
+  async reviewQueue(limit = 50) {
+    return run(this.db, async (tx) => tx
+      .select({ revisionId: businessProfileRevisions.id, businessId: businessProfileRevisions.businessId, businessName: businesses.name, revisionNo: businessProfileRevisions.revisionNo, submittedAt: businessProfileRevisions.submittedAt })
+      .from(businessProfileRevisions)
+      .innerJoin(businesses, eq(businesses.id, businessProfileRevisions.businessId))
+      .where(eq(businessProfileRevisions.status, 'submitted'))
+      .orderBy(asc(businessProfileRevisions.submittedAt)).limit(Math.min(Math.max(limit, 1), 100)));
+  }
+
+  /** The content a moderator reviews, with the digest that approval must echo back (threat T-04). */
+  async getRevisionForReview(revisionId: string) {
+    return run(this.db, async (tx) => {
+      const [revision] = await tx.select().from(businessProfileRevisions).where(eq(businessProfileRevisions.id, revisionId));
+      if (!revision) throw notFound();
+      return { revisionId: revision.id, businessId: revision.businessId, revisionNo: revision.revisionNo, status: revision.status, digest: revision.contentDigest, ...(await this.loadContent(tx, revision)) };
     });
   }
 
