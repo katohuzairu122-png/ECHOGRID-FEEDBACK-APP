@@ -27,7 +27,8 @@ export default async function LoyaltyJoinPage({
     const data = await publicApiFetch<{ businesses: { name: string }[] }>(
       categoryKey ? `/public/businesses?category=${encodeURIComponent(categoryKey)}` : '/public/businesses',
     );
-    names = data.businesses.map((b) => b.name);
+    // Two businesses may share a name; the picker lists each name once.
+    names = [...new Set(data.businesses.map((b) => b.name))];
   } catch {
     loadFailed = true;
   }

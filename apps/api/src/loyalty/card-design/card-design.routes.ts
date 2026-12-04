@@ -13,6 +13,7 @@ import { ok } from '../../lib/response';
 import { AppError } from '../../lib/errors';
 import { isCardDesignsEnabled } from './card-design-flag';
 import { LoyaltyCardDesignService } from './card-design.service';
+import { listStarterCardDesigns } from './card-design-starters';
 import { previewCardDesign } from './card-design-preview';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables };
@@ -48,6 +49,20 @@ cardDesignRoutes.post('/preview', requirePermission('rewards:manage'), requireBu
   if (!result.ok) throw new AppError(result.message, 422, 'CARD_DESIGN_INVALID');
   c.header('Cache-Control', 'no-store');
   return ok(c, result);
+});
+cardDesignRoutes.get('/starters', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
+  const type = c.req.query('type');
+  c.header('Cache-Control', 'private, max-age=300');
+  return ok(c, { starters: listStarterCardDesigns(type && /^LP-0[1-8]$/.test(type) ? type : undefined) });
+});
+cardDesignRoutes.post('/programmes/:programId/from-starter', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const programId = idParam(c, 'programId');
+  const body = await parseJsonBody(c.req.raw, z.object({ starterId: z.string().max(20), overrides: z.record(z.string(), z.unknown()).optional() }).strict());
+  return withService(c, async (s) => {
+    const row = await s.createDraftFromStarter(c.get('businessId'), c.get('userId'), programId, body.starterId, body.overrides ?? {});
+    audit(c, 'loyalty.card_design_created', row.id);
+    return ok(c, row, 201);
+  });
 });
 cardDesignRoutes.get('/programmes/:programId', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   const programId = idParam(c, 'programId');

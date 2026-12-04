@@ -4,10 +4,10 @@ import { getActiveBusiness } from '@/lib/business';
 import { programmeGate } from '@/lib/workspace-guard';
 import { apiFetch } from '@/lib/api-client';
 import { ApiError } from '@/lib/api-error';
-import { currentDesign, valuesFromDesign, DEFAULT_DESIGN, type CardDesignDto } from '@/lib/card-designs';
+import { currentDesign, valuesFromDesign, DEFAULT_DESIGN, type CardDesignDto, type CardDesignValues } from '@/lib/card-designs';
 import type { ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
 import { LoyaltySubnav } from '../loyalty-subnav';
-import { CardDesigner } from '@/components/card-designer/card-designer';
+import { CardDesigner, type StarterOption } from '@/components/card-designer/card-designer';
 
 /** CONT-01: Loyalty > Card design. The API flag CARD_DESIGNS_ENABLED gates the whole feature; a 404 from it renders the "not available" state (fail closed). */
 export default async function LoyaltyCardPage() {
@@ -21,9 +21,12 @@ export default async function LoyaltyCardPage() {
   const programme = overview.programmes.find((p) => p.status !== 'retired' && p.status !== 'inactive');
 
   let designs: CardDesignDto[] | null = null;
+  let starters: StarterOption[] = [];
   if (programme) {
     try {
       designs = await apiFetch<CardDesignDto[]>(`/loyalty-card-designs/programmes/${programme.id}`, { businessId: business.id });
+      const found = await apiFetch<{ starters: { id: string; style: string; design: Partial<CardDesignValues> }[] }>(`/loyalty-card-designs/starters?type=${programme.type}`, { businessId: business.id });
+      starters = found.starters;
     } catch (error) {
       if (!(error instanceof ApiError && error.status === 404)) throw error;
     }
@@ -46,7 +49,7 @@ export default async function LoyaltyCardPage() {
       ) : designs === null ? (
         <p role="status" className="rounded-md border p-4 text-sm">{t('unavailable')}</p>
       ) : (
-        <CardDesigner key={draft?.id ?? 'new'} programmeId={programme.id} designId={draft?.id} publishedId={published?.id} initial={initial} />
+        <CardDesigner key={draft?.id ?? 'new'} programmeId={programme.id} designId={draft?.id} publishedId={published?.id} initial={initial} starters={starters} />
       )}
     </div>
   );

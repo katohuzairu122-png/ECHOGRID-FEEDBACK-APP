@@ -1,4 +1,5 @@
 import type { NormalizedProfileContent } from './profile-content';
+import { canonicalPresentation, isEmptyPresentation } from './profile-presentation';
 
 /**
  * BDPN-01B part 1: the content digest that binds an approval to exactly what the moderator saw (threat T-04).
@@ -10,6 +11,8 @@ import type { NormalizedProfileContent } from './profile-content';
  *  3. `translations` are sorted by `locale` ascending and `locations` by `position` ascending.
  *  4. JSON with object keys sorted lexicographically at every level, no whitespace, absent optional values as `null`,
  *     non-ASCII characters written as themselves, encoded as UTF-8.
+ *  4a. (A11) `presentation` is added to the content object ONLY when the revision has at least one presentation field, so every digest
+ *      computed before A11 (and the two published test vectors) is unchanged.
  *  5. The digest is the lowercase hexadecimal SHA-256 of those bytes.
  */
 function canonicalize(value: unknown): string {
@@ -38,7 +41,8 @@ export function canonicalProfileJson(content: NormalizedProfileContent): string 
       region: l.region,
       street_address: l.streetAddress,
     }));
-  return canonicalize({ website_url: content.websiteUrl, translations, locations });
+  const base = { website_url: content.websiteUrl, translations, locations };
+  return canonicalize(content.presentation && !isEmptyPresentation(content.presentation) ? { ...base, presentation: canonicalPresentation(content.presentation) } : base);
 }
 
 export async function computeProfileDigest(content: NormalizedProfileContent): Promise<string> {

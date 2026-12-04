@@ -107,3 +107,4 @@ export * from './kiosk';
 export * from './integration-connections';
 export * from './automation-ingest-checkpoints';
 export * from './promotions';
+export * from './platform-messaging-policy';

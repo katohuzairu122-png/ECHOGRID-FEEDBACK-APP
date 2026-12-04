@@ -13,6 +13,17 @@ describe('postSignInRoute (CX-28)', () => {
     expect(postSignInRoute(only.both, undefined)).toBe(ACCOUNT_CHOOSER_PATH);
     expect(postSignInRoute(only.both, '/dashboard/loyalty')).toBe(`${ACCOUNT_CHOOSER_PATH}?next=${encodeURIComponent('/dashboard/loyalty')}`);
   });
+  it('a dual identity that already chose an entry on the sign-in chooser is not asked to choose again', () => {
+    expect(postSignInRoute(only.both, undefined, 'business')).toBe(BUSINESS_HOME);
+    expect(postSignInRoute(only.both, '/dashboard/team', 'business')).toBe('/dashboard/team');
+    expect(postSignInRoute(only.both, '/loyalty/dashboard/qr', 'business')).toBe(BUSINESS_HOME); // a customer path never carries into the business area
+    expect(postSignInRoute(only.both, undefined, 'customer')).toBe(CUSTOMER_HOME);
+  });
+  it('a chosen entry never grants a workspace whose credential did not verify', () => {
+    expect(postSignInRoute(only.customer, undefined, 'business')).toBe(CUSTOMER_HOME);
+    expect(postSignInRoute(only.business, undefined, 'customer')).toBe(BUSINESS_HOME);
+    expect(postSignInRoute(only.none, undefined, 'business')).toBeNull();
+  });
   it('keeps a contextual business-QR enrolment destination for a customer, and ignores it for a business user', () => {
     const qr = '/loyalty/eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJxciJ9.c2lnbmF0dXJl';
     expect(postSignInRoute(only.customer, qr)).toBe(qr);

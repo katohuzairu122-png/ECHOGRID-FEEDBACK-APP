@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface LogoMarkProps {
@@ -28,9 +29,14 @@ export function LogoMark({
   size = 32,
   monochrome = false,
   inverted = false,
-  gradientId = 'echo-grid-logo-gradient',
+  gradientId,
 }: LogoMarkProps) {
-  const strokeColor = monochrome ? 'currentColor' : `url(#${gradientId})`;
+  // A fixed shared id breaks when a page holds several marks: if the copy that owns the id is hidden (a desktop-only sidebar, a collapsed
+  // menu) browsers stop resolving url(#id) for the visible ones and the outline stroke disappears. Each mark gets its own id; the fallback
+  // colour keeps the outline visible even if the reference ever fails.
+  const autoId = `echo-grid-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const id = gradientId ?? autoId;
+  const strokeColor = monochrome ? 'currentColor' : `url(#${id}) #10b981`;
   const nodeFill = inverted ? '#ffffff' : monochrome ? 'currentColor' : undefined;
 
   return (
@@ -44,7 +50,7 @@ export function LogoMark({
     >
       {!monochrome && (
         <defs>
-          <linearGradient id={gradientId} x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+          <linearGradient id={id} x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#06b6d4" />
             <stop offset="1" stopColor="#10b981" />
           </linearGradient>
@@ -92,11 +98,12 @@ export interface LogoProps {
    * mono: single-color (currentColor) icon + wordmark, for contexts that
    *   can't/shouldn't render the gradient or brand colors (print, some
    *   email clients, favicon source).
+   * horizontal-dark: the single-row lockup with light text, for dark backgrounds (landing footer).
    * dark: full lockup with light text/mono-light mark, for dark
    *   backgrounds (OG image, dark marketing sections) -- a color variant,
    *   not an app-wide dark theme.
    */
-  variant?: 'full' | 'horizontal' | 'icon' | 'mono' | 'dark';
+  variant?: 'full' | 'horizontal' | 'horizontal-dark' | 'icon' | 'mono' | 'dark';
   className?: string | undefined;
   iconSize?: number | undefined;
 }
@@ -108,7 +115,7 @@ export function Logo({ variant = 'horizontal', className, iconSize = 32 }: LogoP
     return <LogoMark size={iconSize} className={className} />;
   }
 
-  const isDark = variant === 'dark';
+  const isDark = variant === 'dark' || variant === 'horizontal-dark';
   const isMono = variant === 'mono';
 
   const wordmark = (
@@ -120,7 +127,7 @@ export function Logo({ variant = 'horizontal', className, iconSize = 32 }: LogoP
     </span>
   );
 
-  if (variant === 'horizontal' || isMono) {
+  if (variant === 'horizontal' || variant === 'horizontal-dark' || isMono) {
     return (
       <span className={cn('inline-flex items-center gap-2', className)}>
         <LogoMark size={iconSize} monochrome={isMono} />

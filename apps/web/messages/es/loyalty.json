@@ -732,7 +732,16 @@
       "helpSupport": "Ayuda y asistencia",
       "openSupport": "Contactar con soporte",
       "accountManagement": "Gestión de la cuenta",
-      "accountDeletionUnavailable": "La solicitud de eliminación de la cuenta aún no está disponible para este método de inicio de sesión."
+      "accountDeletionUnavailable": "La solicitud de eliminación de la cuenta aún no está disponible para este método de inicio de sesión.",
+      "completenessTitle": "Fortaleza de la cuenta",
+      "completenessProgress": "{done} de {total} pasos completados",
+      "completenessAllDone": "Tu cuenta está totalmente configurada.",
+      "stepDisplayName": "Añade un nombre visible",
+      "stepAvatar": "Elige un avatar",
+      "stepEmail": "Verifica tu correo electrónico",
+      "stepPhone": "Verifica tu teléfono",
+      "stepDone": "Hecho",
+      "stepTodo": "Completar"
     },
     "scanBusiness": {
       "title": "Únete a un negocio",
@@ -1463,6 +1472,18 @@
       "gift": "Regalo",
       "check": "Visto",
       "crown": "Corona"
+    },
+    "starters": {
+      "title": "Empieza con una plantilla",
+      "hint": "Cinco diseños editables para tu tipo de programa. Elige uno y cambia colores, icono, diseño y texto. No se guarda nada hasta que pulses Guardar.",
+      "use": "Usar la plantilla {style}",
+      "styles": {
+        "classic": "Clásica",
+        "bold": "Atrevida",
+        "soft": "Suave",
+        "fresh": "Fresca",
+        "minimal": "Minimalista"
+      }
     }
   },
   "directory": {

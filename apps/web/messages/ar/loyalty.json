@@ -732,7 +732,16 @@
       "helpSupport": "المساعدة والدعم",
       "openSupport": "التواصل مع الدعم",
       "accountManagement": "إدارة الحساب",
-      "accountDeletionUnavailable": "طلب حذف الحساب غير متاح بعد لطريقة تسجيل الدخول هذه."
+      "accountDeletionUnavailable": "طلب حذف الحساب غير متاح بعد لطريقة تسجيل الدخول هذه.",
+      "completenessTitle": "قوة الحساب",
+      "completenessProgress": "اكتملت {done} من {total} خطوات",
+      "completenessAllDone": "حسابك مُعدّ بالكامل.",
+      "stepDisplayName": "أضف اسم عرض",
+      "stepAvatar": "اختر صورة رمزية",
+      "stepEmail": "تحقق من بريدك الإلكتروني",
+      "stepPhone": "تحقق من هاتفك",
+      "stepDone": "تم",
+      "stepTodo": "أكمل"
     },
     "scanBusiness": {
       "title": "انضم إلى نشاط تجاري",
@@ -1463,6 +1472,18 @@
       "gift": "هدية",
       "check": "علامة صح",
       "crown": "تاج"
+    },
+    "starters": {
+      "title": "ابدأ من قالب",
+      "hint": "خمسة أشكال قابلة للتعديل لنوع برنامجك. اختر واحدًا ثم غيّر الألوان والأيقونة والتخطيط والنص. لا يُحفظ شيء حتى تضغط حفظ.",
+      "use": "استخدم القالب {style}",
+      "styles": {
+        "classic": "كلاسيكي",
+        "bold": "جريء",
+        "soft": "ناعم",
+        "fresh": "منعش",
+        "minimal": "بسيط"
+      }
     }
   },
   "directory": {

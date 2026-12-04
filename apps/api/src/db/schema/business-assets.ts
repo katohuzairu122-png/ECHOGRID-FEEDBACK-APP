@@ -8,7 +8,7 @@ import { businesses } from './businesses';
  * its own business owns and that is `ready`. Content columns are immutable (trigger): an asset never changes, it is removed and re-uploaded.
  * A removed asset is never revived; rows are never deleted or truncated. No byte content and no public URL is stored here.
  */
-export const BUSINESS_ASSET_KINDS = ['card_logo', 'card_stamp', 'card_background'] as const;
+export const BUSINESS_ASSET_KINDS = ['card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover'] as const;
 export const BUSINESS_ASSET_STATUSES = ['pending', 'ready', 'removed'] as const;
 
 export const businessAssets = pgTable(
@@ -33,7 +33,7 @@ export const businessAssets = pgTable(
     uniqueIndex('business_assets_storage_key_uq').on(t.storageKey),
     uniqueIndex('business_assets_business_hash_kind_uq').on(t.businessId, t.sha256, t.kind).where(sql`${t.status} <> 'removed'`),
     index('business_assets_business_idx').on(t.businessId),
-    check('business_assets_kind_check', sql`${t.kind} IN ('card_logo', 'card_stamp', 'card_background')`),
+    check('business_assets_kind_check', sql`${t.kind} IN ('card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover')`),
     check('business_assets_status_check', sql`${t.status} IN ('pending', 'ready', 'removed')`),
     check('business_assets_type_check', sql`${t.contentType} IN ('image/png', 'image/jpeg', 'image/webp')`),
     check('business_assets_size_check', sql`${t.byteSize} BETWEEN 1 AND 2097152`),

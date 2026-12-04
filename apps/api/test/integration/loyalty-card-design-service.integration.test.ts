@@ -101,4 +101,14 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty card design service (integra
     await expect(service.archive(bizA, draft.id)).rejects.toMatchObject({ code: 'CARD_DESIGN_ARCHIVED' });
     await expect(service.publish(bizA, draft.id)).rejects.toMatchObject({ code: 'CARD_DESIGN_NOT_DRAFT' });
   });
+  it('starts a draft from a starter of the programme\'s own type, with the business\'s visual overrides, and refuses anything else', async () => {
+    const row = await service.createDraftFromStarter(bizA, bizA, programme, 'LP-01.bold', { programmeName: 'Our stamps', accentColor: '#ff8800' });
+    expect(row.status).toBe('draft');
+    expect(row.design).toMatchObject({ programmeName: 'Our stamps', accentColor: '#ff8800', backgroundColor: '#111827', progressStyle: 'stamps_grid' });
+    await expect(service.createDraftFromStarter(bizA, bizA, programme, 'LP-05.bold', {})).rejects.toMatchObject({ code: 'CARD_STARTER_TYPE_MISMATCH' });
+    await expect(service.createDraftFromStarter(bizA, bizA, programme, 'LP-01.nope', {})).rejects.toMatchObject({ code: 'CARD_STARTER_NOT_FOUND' });
+    await expect(service.createDraftFromStarter(bizB, bizB, programme, 'LP-01.bold', {})).rejects.toMatchObject({ code: 'PROGRAM_NOT_FOUND' });
+    await expect(service.createDraftFromStarter(bizA, bizA, programme, 'LP-01.bold', { points: 5 })).rejects.toMatchObject({ code: 'CARD_DESIGN_INVALID' });
+    await expect(service.createDraftFromStarter(bizA, bizA, programme, 'LP-01.bold', { textColor: '#222222' })).rejects.toMatchObject({ code: 'CARD_DESIGN_INVALID' });
+  });
 });

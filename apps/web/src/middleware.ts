@@ -70,6 +70,8 @@ const PUBLIC_PATHS = [
   '/feedback',
   '/loyalty',
   '/invite',
+  // A11: a business's public profile page (/b/<handle>) is for anonymous visitors. The trailing slash keeps this from matching other /b... paths.
+  '/b/',
   // CCP-FINAL-04: the kiosk terminal screen authenticates with its own terminal credential, not a staff session.
   '/kiosk',
   ...STAFF_AUTH_PATHS,

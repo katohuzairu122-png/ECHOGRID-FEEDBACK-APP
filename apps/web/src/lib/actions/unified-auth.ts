@@ -33,7 +33,9 @@ export async function unifiedSignInAction(_prev: UnifiedSignInState, formData: F
     isCustomerEmailAuthWebEnabled() ? attemptCustomerEmailSignIn(email, password) : Promise.resolve<AttemptResult>('invalid'),
   ]);
 
-  const next = postSignInRoute({ business: business === 'ok', customer: customer === 'ok' }, formData.get('next'));
+  // The entry already picked on the sign-in chooser (only the business form carries one); it never widens access, see postSignInRoute.
+  const chosenRole = formData.get('role') === 'business' ? 'business' : null;
+  const next = postSignInRoute({ business: business === 'ok', customer: customer === 'ok' }, formData.get('next'), chosenRole);
   if (next) return { success: true, next };
   return { error: combineAttempts([business, customer]) };
 }

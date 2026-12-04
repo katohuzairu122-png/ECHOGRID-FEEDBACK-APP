@@ -1,3 +1,4 @@
+import { findStarterCardDesign } from './card-design-starters';
 import { and, desc, eq } from 'drizzle-orm';
 import type { Database } from '../../db/client';
 import { loyaltyCardDesigns, loyaltyPrograms } from '../../db/schema';
@@ -45,6 +46,20 @@ export class LoyaltyCardDesignService {
   async list(businessId: string, programId: string): Promise<CardDesignRow[]> {
     return this.db.select().from(loyaltyCardDesigns)
       .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId))).orderBy(desc(loyaltyCardDesigns.version));
+  }
+
+  /**
+   * Applies a starter: the starter's design plus the business's own visual overrides, validated by the same module as any other draft. The starter must
+   * belong to the programme's own type, so a card is never started from another programme type's look.
+   */
+  async createDraftFromStarter(businessId: string, actorUserId: string, programId: string, starterId: string, overrides: Record<string, unknown>): Promise<CardDesignRow> {
+    const starter = findStarterCardDesign(starterId);
+    if (!starter) throw new AppError('Starter not found.', 404, 'CARD_STARTER_NOT_FOUND');
+    const [programme] = await this.db.select({ type: loyaltyPrograms.type }).from(loyaltyPrograms)
+      .where(and(eq(loyaltyPrograms.id, programId), eq(loyaltyPrograms.businessId, businessId))).limit(1);
+    if (!programme) throw new AppError('Programme not found.', 404, 'PROGRAM_NOT_FOUND');
+    if (programme.type !== starter.programmeType) throw new AppError('This starter is for a different programme type.', 422, 'CARD_STARTER_TYPE_MISMATCH');
+    return this.createDraft(businessId, actorUserId, programId, { ...starter.design, ...overrides });
   }
 
   get(businessId: string, id: string) { return this.load(this.db, businessId, id); }

@@ -51,3 +51,15 @@ describe('ShowcaseCarousel (LP-03)', () => {
     expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
   });
 });
+
+describe('ShowcaseCarousel profile links (A11-WEB-2)', () => {
+  it('opens the public profile page when the card has a handle', () => {
+    render(
+      <ShowcaseCarousel
+        businesses={[{ handle: 'AbCdEfGhIjKlMnOpQrStUv', name: 'Alpha Café', category: null }]}
+        labels={{ region: 'Businesses', previous: 'Prev', next: 'Next', view: 'View profile' }}
+      />,
+    );
+    expect(screen.getByRole('link', { name: 'View profile: Alpha Café' })).toHaveAttribute('href', '/b/AbCdEfGhIjKlMnOpQrStUv');
+  });
+});

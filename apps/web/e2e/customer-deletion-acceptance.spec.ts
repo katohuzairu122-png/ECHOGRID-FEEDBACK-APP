@@ -40,7 +40,7 @@ test('CUST-DEL-02 — password step-up, request, revocation, restricted dashboar
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
-  await page.goto('/loyalty/dashboard/settings');
+  await page.goto('/loyalty/dashboard/profile/manage');
   await expect(page.getByRole('heading', { name: 'Delete my account data' })).toBeVisible();
   await page.locator('#deletion-password').fill('incorrect-current-password');
   await page.getByRole('checkbox', { name: /I understand that all sessions/ }).check();
@@ -75,6 +75,6 @@ test('CUST-DEL-02 — password step-up, request, revocation, restricted dashboar
   await expect(page).toHaveURL(/\/loyalty\/deletion\/pending/);
   await page.getByRole('button', { name: 'Restore my account' }).click();
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
-  await page.goto('/loyalty/dashboard/settings');
+  await page.goto('/loyalty/dashboard/profile/manage');
   await expect(page.getByRole('heading', { name: 'Delete my account data' })).toBeVisible();
 });

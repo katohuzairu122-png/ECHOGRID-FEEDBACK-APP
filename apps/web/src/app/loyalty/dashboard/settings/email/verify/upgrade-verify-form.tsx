@@ -7,7 +7,7 @@ import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Inpu
 import { completeCustomerEmailUpgradeAction, type CustomerEmailUpgradeState } from '@/lib/actions/customer-email-upgrade';
 
 const initial: CustomerEmailUpgradeState = {};
-const settings = '/loyalty/dashboard/profile#account-information';
+const settings = '/loyalty/dashboard/profile/account';
 
 function parseEmailLinkProof(fragment: string): string | null {
   const match = /^#c=([^&]+)$/.exec(fragment);

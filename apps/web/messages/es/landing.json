@@ -235,7 +235,7 @@
       "region": "Negocios participantes",
       "previous": "Negocios anteriores",
       "next": "Negocios siguientes",
-      "view": "Cómo unirse",
+      "view": "Ver perfil",
       "empty": "Aún no hay negocios participantes publicados. Vuelve pronto.",
       "error": "La lista de negocios no está disponible ahora. Inténtalo más tarde.",
       "note": "Unirte siempre empieza con el código QR del propio negocio y tu consentimiento. Solo se muestran nombres y categorías públicos."
@@ -416,6 +416,38 @@
       "plusOne": "+1 sello",
       "step": "Paso",
       "of": "de"
+    },
+    "profilePage": {
+      "back": "← Volver a los negocios",
+      "about": "Acerca de",
+      "locations": "Ubicaciones",
+      "website": "Visitar el sitio web",
+      "joinTitle": "Únete a este negocio",
+      "joinBody": "Unirte siempre empieza con el código QR de Tentaship del propio negocio y tu consentimiento. Crea o abre tu cuenta de cliente para estar listo.",
+      "joinUnavailable": "Este negocio no acepta miembros de lealtad a través de Tentaship por ahora.",
+      "joinCta": "Únete a este negocio",
+      "unavailable": "Este perfil no está disponible ahora. Inténtalo de nuevo más tarde.",
+      "programmeTitle": "Programa de lealtad",
+      "afterJoin": "Tu progreso aparecerá cuando te unas.",
+      "hours": "Horario",
+      "closed": "Cerrado",
+      "today": "Hoy",
+      "contact": "Contacto y enlaces",
+      "call": "Llamar",
+      "email": "Correo",
+      "logoAlt": "Logotipo de {name}",
+      "privacyNote": "Solo se muestra la información que este negocio decidió publicar. Unirte siempre empieza con el código QR del propio negocio y tu consentimiento.",
+      "programme": {
+        "aReward": "una recompensa",
+        "stamps": "Reúne {threshold} sellos para ganar {reward}.",
+        "points": "Gana puntos con cada compra elegible.",
+        "milestones": "Alcanza {count} hitos para desbloquear recompensas.",
+        "streakDay": "Visítanos {required} días seguidos para ganar {reward}.",
+        "streakWeek": "Visítanos {required} semanas seguidas para ganar {reward}.",
+        "missions": "Completa {count} misiones para ganar recompensas.",
+        "offpeak": "Gana recompensas extra al visitarnos en horas tranquilas.",
+        "afterJoin": "Tu progreso aparecerá cuando te unas."
+      }
     }
   }
 }

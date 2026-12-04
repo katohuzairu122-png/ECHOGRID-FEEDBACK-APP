@@ -6,52 +6,30 @@ import { identityName } from '@/lib/profile-identity';
 import { ProfileAvatar } from '@/components/profile/profile-avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { GlobalProfileForm } from './profile-form';
-import { CustomerAccountSections } from './customer-account-sections';
-import { isCustomerDeletionWebEnabled } from '@/lib/customer-deletion-config';
+import { ProfileCompleteness } from './profile-completeness';
+import { LegacyHashRedirect } from './legacy-hash-redirect';
+import { customerApiFetch } from '@/lib/customer-api-client';
+import type { CustomerProfileDto } from '@/lib/customer-profile';
 
 export const dynamic = 'force-dynamic';
 
 /**
- * PROF-02: "My profile": how the customer appears on the platform (display name, short bio, avatar). The profile is private to
- * the customer; a business sees only the display name and avatar of its own members. The same destination also groups
- * the customer's account, security and privacy controls. When the profile service is not available the page says so
- * instead of showing an empty form.
+ * PROF-03: first "My profile" tab. How the customer appears on the platform (display name, short bio, avatar), private to the customer;
+ * a business sees only the display name and avatar of its own members. Account, security, privacy, notifications, language, help and
+ * account management are separate tabs (see layout.tsx). When the profile service is not available the page says so instead of
+ * showing an empty form.
  */
 export default async function CustomerProfilePage() {
-  const [t, profile, linkStatus] = await Promise.all([
+  const [t, profile, linkStatus, account] = await Promise.all([
     getTranslations('loyalty.customer.profile'),
     loadGlobalProfile(),
     loadCustomerLinkStatus(),
+    customerApiFetch<CustomerProfileDto>('/loyalty/me/profile'),
   ]);
   const name = identityName(profile);
   return (
-    <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="mt-1 text-sm text-neutral-600">{t('description')}</p>
-      </div>
-      <nav aria-label={t('sectionsLabel')} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {[
-          ['#edit-profile', t('editTitle')],
-          ['#account-information', t('accountInformation')],
-          ['#password-security', t('passwordSecurity')],
-          ['#privacy-permissions', t('privacyPermissions')],
-          ['#notification-preferences', t('notifications')],
-          ['#language-region', t('languageRegion')],
-          ['#help-support', t('helpSupport')],
-          ...(isCustomerDeletionWebEnabled()
-            ? [['#account-management', t('accountManagement')]]
-            : []),
-        ].map(([href, label]) => (
-          <a
-            key={href}
-            href={href}
-            className="rounded-md border border-neutral-200 px-3 py-2 text-sm text-brand-700 hover:bg-neutral-50"
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+    <div className="flex flex-col gap-6">
+      <LegacyHashRedirect />
       {profile === null ? (
         <Card>
           <div id="edit-profile" />
@@ -94,7 +72,14 @@ export default async function CustomerProfilePage() {
           {linkStatus ? <LinkedAccountsCard side="customer" status={linkStatus} /> : null}
         </>
       )}
-      <CustomerAccountSections />
-    </section>
+      <ProfileCompleteness
+        input={{
+          hasDisplayName: Boolean(profile?.displayName),
+          hasAvatar: Boolean(profile?.avatarKey),
+          emailVerified: account.emailVerified,
+          phoneVerified: account.phoneVerified,
+        }}
+      />
+    </div>
   );
 }

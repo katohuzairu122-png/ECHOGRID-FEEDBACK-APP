@@ -5,11 +5,13 @@ import Link from 'next/link';
 import styles from './landing-lp.module.css';
 
 export interface ShowcaseBusiness {
+  /** Opaque public profile handle: unique per business, so it (not the name, which two businesses may share) is the list key. */
+  handle?: string;
   name: string;
   category: { key: string; name: string } | null;
 }
 
-/** LP-03: horizontally scrolling business cards with previous/next controls. Names and categories only (public directory). */
+/** LP-03: horizontally scrolling business cards with previous/next controls. Names and categories only (public directory); a card with a handle opens its public profile page (/b/:handle). */
 export function ShowcaseCarousel({
   businesses,
   labels,
@@ -28,14 +30,14 @@ export function ShowcaseCarousel({
   return (
     <div className={styles.carouselWrap} role="region" aria-roledescription="carousel" aria-label={labels.region}>
       <ul ref={track} className={styles.track} style={{ listStyle: 'none', margin: 0 }} tabIndex={0}>
-        {businesses.map((b) => (
-          <li key={b.name} className={styles.card}>
+        {businesses.map((b, index) => (
+          <li key={b.handle ?? `${b.name}-${index}`} className={styles.card}>
             <span className={styles.initial} aria-hidden="true">
               {Array.from(b.name.trim())[0]?.toUpperCase() ?? '•'}
             </span>
             <h3 dir="auto">{b.name}</h3>
             {b.category && <span className={styles.tag}>{b.category.name}</span>}
-            <Link href={`/loyalty/join?q=${encodeURIComponent(b.name)}`} aria-label={`${labels.view}: ${b.name}`}>
+            <Link href={b.handle ? `/b/${encodeURIComponent(b.handle)}` : `/loyalty/join?q=${encodeURIComponent(b.name)}`} aria-label={`${labels.view}: ${b.name}`}>
               {labels.view}
             </Link>
           </li>

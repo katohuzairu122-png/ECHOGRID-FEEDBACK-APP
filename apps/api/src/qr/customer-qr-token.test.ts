@@ -59,6 +59,29 @@ describe('customer QR token', () => {
     }
   });
 
+  it('a page refresh issues a different-looking code, but the earlier code stays valid for the same customer until expiry or Replace QR', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-04T08:00:00Z'));
+    const earlier = await signCustomerQrToken(CUSTOMER_ID, SECRET, 2);
+    vi.setSystemTime(new Date('2026-12-04T09:00:00Z'));
+    const refreshed = await signCustomerQrToken(CUSTOMER_ID, SECRET, 2);
+    expect(refreshed).not.toBe(earlier); // the new nonce makes every fetch look different
+    const [a, b] = await Promise.all([verifyCustomerQrToken(earlier, SECRET), verifyCustomerQrToken(refreshed, SECRET)]);
+    expect([a.sub, b.sub]).toEqual([CUSTOMER_ID, CUSTOMER_ID]); // both name the same customer
+    expect(isCustomerQrRevoked(a, 2)).toBe(false);
+    expect(isCustomerQrRevoked(b, 2)).toBe(false);
+    // "Replace QR" bumps the epoch: both stop working, only a code issued afterwards works
+    const replaced = await verifyCustomerQrToken(await signCustomerQrToken(CUSTOMER_ID, SECRET, 3), SECRET);
+    expect(isCustomerQrRevoked(a, 3)).toBe(true);
+    expect(isCustomerQrRevoked(b, 3)).toBe(true);
+    expect(isCustomerQrRevoked(replaced, 3)).toBe(false);
+  });
+
+  it('names only the customer: it carries no business or enrolment claim, so enrolment is looked up at scan time and older accounts are unaffected', async () => {
+    const claims = Object.keys(await verifyCustomerQrToken(await signCustomerQrToken(CUSTOMER_ID, SECRET), SECRET)).sort();
+    expect(claims).toEqual(['exp', 'iat', 'nonce', 'rev', 'sigVer', 'sub', 'type']);
+  });
+
   it('binds the revocation epoch and treats a missing epoch as zero', async () => {
     const issued = await verifyCustomerQrToken(await signCustomerQrToken(CUSTOMER_ID, SECRET, 3), SECRET);
     expect(issued.rev).toBe(3);

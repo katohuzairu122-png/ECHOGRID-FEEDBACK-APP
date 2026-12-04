@@ -33,7 +33,7 @@ export function CommunityEnrollmentControls({ rejoin, restore = false, phone, of
     <p id="community-terms-note">{t('termsRequired')}</p>
     {phone === 'unverified' ? <><p>{t('phoneRequired')}</p>
       <Link className={styles.action} href="/loyalty/dashboard/phone?next=%2Floyalty%2Fdashboard%2Fcommunity">{t('verifyPhone')}</Link>
-      <Link className={styles.action} href="/loyalty/dashboard/profile#account-information">{t('settings')}</Link></>
+      <Link className={styles.action} href="/loyalty/dashboard/profile/account">{t('settings')}</Link></>
       : phone === 'unavailable' ? <><p role="status">{t('phoneUnavailable')}</p><button className={styles.action} type="button" onClick={() => router.refresh()}>{t('retry')}</button></> : <p>{t('phoneVerified')}</p>}
   </div>;
 }

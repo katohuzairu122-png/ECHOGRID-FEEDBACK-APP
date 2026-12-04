@@ -29,6 +29,23 @@ describe('CardDesigner (CONT-01)', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'QR code' }));
     expect(screen.queryByRole('group', { name: 'Card preview' })?.querySelector('div[aria-label="QR code"]')).toBeNull();
   });
+  it('starts from one of five editable templates: it fills the form and the preview, and stays editable', () => {
+    const styles = ['classic', 'bold', 'soft', 'fresh', 'minimal'];
+    const starters = styles.map((style, i) => ({ id: `LP-01.${style}`, style, design: { programmeName: `Stamp ${i}`, backgroundColor: '#111827', textColor: '#ffffff', accentColor: '#f97316', stampIcon: 'star' as const, progressStyle: 'stamps_grid' as const } }));
+    show({ starters });
+    expect(screen.getAllByRole('button', { name: /^Use the .* template$/ })).toHaveLength(5);
+    fireEvent.click(screen.getByRole('button', { name: 'Use the Bold template' }));
+    expect(screen.getByTestId('card-preview').style.backgroundColor).toBe('rgb(17, 24, 39)');
+    expect(screen.getByTestId('card-preview')).toHaveTextContent('Stamp 1');
+    fireEvent.change(screen.getByLabelText('Programme name'), { target: { value: 'My club' } });
+    expect(screen.getByTestId('card-preview')).toHaveTextContent('My club');
+  });
+
+  it('shows no template section when none are offered', () => {
+    show();
+    expect(screen.queryByText('Start from a template')).toBeNull();
+  });
+
   it('offers check and save, and no publish control until a draft exists', () => {
     show();
     expect(screen.getByRole('button', { name: 'Check design' })).toBeInTheDocument();

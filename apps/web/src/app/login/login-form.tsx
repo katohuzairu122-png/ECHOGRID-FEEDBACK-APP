@@ -14,9 +14,12 @@ const initialState: UnifiedSignInState = {};
 
 export function LoginForm() {
   const [next, setNext] = useState('/dashboard');
+  const [role, setRole] = useState('');
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('next');
-    setNext(safeInternalPath(requested, '/dashboard'));
+    const params = new URLSearchParams(window.location.search);
+    setNext(safeInternalPath(params.get('next'), '/dashboard'));
+    // The business entry of the sign-in chooser: carried so a person who already chose is not asked to choose again after signing in.
+    setRole(params.get('role') === 'business' ? 'business' : '');
   }, []);
   const [state, formAction, pending] = useActionState(unifiedSignInAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
@@ -37,6 +40,7 @@ export function LoginForm() {
     <AuthSplitLayout eyebrow={t('formEyebrow')} title={t('title')} description={t('description')}>
       <form action={formAction} className={styles.form} aria-busy={pending}>
         <input type="hidden" name="next" value={next} />
+        <input type="hidden" name="role" value={role} />
         <div className={styles.field}>
           <Label htmlFor="email">{t('emailLabel')}</Label>
           <Input
