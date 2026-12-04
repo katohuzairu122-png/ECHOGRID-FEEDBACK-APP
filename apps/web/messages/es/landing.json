@@ -29,7 +29,6 @@
       "features": "Funciones",
       "businesses": "Para empresas",
       "customers": "Para clientes",
-      "pricing": "Precios",
       "resources": "Recursos",
       "signIn": "Iniciar sesión",
       "start": "Empezar",
@@ -62,7 +61,7 @@
         },
         "3": {
           "title": "Análisis e información",
-          "description": "Consulta tendencias y resúmenes de IA en planes compatibles."
+          "description": "Consulta tendencias y resúmenes con IA cuando estén disponibles."
         },
         "4": {
           "title": "Notificaciones",
@@ -82,7 +81,7 @@
       "points": {
         "0": "Opiniones e interacción mediante QR de sucursal",
         "1": "Fidelidad y recompensas configurables por negocio",
-        "2": "Análisis y resúmenes de IA en planes compatibles",
+        "2": "Análisis y resúmenes con IA cuando estén disponibles",
         "3": "Acceso a varias sucursales con permisos"
       },
       "cta": "Empieza con tu negocio"
@@ -176,19 +175,6 @@
         }
       }
     },
-    "pricing": {
-      "title": "Un plan para tu negocio",
-      "subtitle": "Precios mensuales aprobados en USD.",
-      "free": "Gratis",
-      "starter": "Starter",
-      "growth": "Growth",
-      "business": "Business",
-      "enterprise": "Enterprise",
-      "custom": "A medida",
-      "month": "/ mes",
-      "contact": "Contáctanos",
-      "note": "El plan gratuito incluye 25 respuestas al mes. Los planes de pago tienen distintos límites de sucursales, equipos y funciones. Revisa los detalles vigentes en facturación antes de comprar; Enterprise requiere un acuerdo personalizado."
-    },
     "final": {
       "title": "¿Listo para construir",
       "accent": "relaciones más fuertes?",
@@ -230,7 +216,6 @@
       "label": "Tentaship de un vistazo",
       "languages": "Idiomas compatibles",
       "qr": "Código QR por sucursal",
-      "plans": "Planes, desde gratis",
       "industries": "Tipos de negocio atendidos"
     }
   },

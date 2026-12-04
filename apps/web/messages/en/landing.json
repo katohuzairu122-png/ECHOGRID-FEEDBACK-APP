@@ -29,7 +29,6 @@
       "features": "Features",
       "businesses": "For Businesses",
       "customers": "For Customers",
-      "pricing": "Pricing",
       "resources": "Resources",
       "signIn": "Sign In",
       "start": "Get Started",
@@ -62,7 +61,7 @@
         },
         "3": {
           "title": "Analytics & Insights",
-          "description": "Review feedback trends, with AI summaries on eligible plans."
+          "description": "Review feedback trends and AI-assisted summaries where available."
         },
         "4": {
           "title": "Notifications",
@@ -82,7 +81,7 @@
       "points": {
         "0": "Branch QR feedback and customer engagement",
         "1": "Configurable business loyalty and rewards",
-        "2": "Feedback analytics and eligible-plan AI summaries",
+        "2": "Feedback analytics and AI-assisted summaries where available",
         "3": "Multi-branch access with permission controls"
       },
       "cta": "Get Started for Your Business"
@@ -176,19 +175,6 @@
         }
       }
     },
-    "pricing": {
-      "title": "A Plan for Your Business",
-      "subtitle": "Approved monthly subscription prices in USD.",
-      "free": "Free",
-      "starter": "Starter",
-      "growth": "Growth",
-      "business": "Business",
-      "enterprise": "Enterprise",
-      "custom": "Custom",
-      "month": "/ month",
-      "contact": "Contact us",
-      "note": "Free includes 25 monthly feedback responses. Paid plans have different branch, team and feature limits. Review the current plan details in billing before purchase; Enterprise requires a custom agreement."
-    },
     "final": {
       "title": "Ready to Build",
       "accent": "Stronger Customer Relationships?",
@@ -230,7 +216,6 @@
       "label": "Tentaship at a glance",
       "languages": "Languages supported",
       "qr": "Branch QR code per location",
-      "plans": "Plans, starting free",
       "industries": "Business types served"
     }
   },

@@ -29,7 +29,6 @@
       "features": "Fonctionnalités",
       "businesses": "Entreprises",
       "customers": "Clients",
-      "pricing": "Tarifs",
       "resources": "Ressources",
       "signIn": "Connexion",
       "start": "Commencer",
@@ -176,19 +175,6 @@
         }
       }
     },
-    "pricing": {
-      "title": "Une offre pour votre entreprise",
-      "subtitle": "Tarifs mensuels approuvés en USD.",
-      "free": "Gratuit",
-      "starter": "Starter",
-      "growth": "Growth",
-      "business": "Business",
-      "enterprise": "Enterprise",
-      "custom": "Sur mesure",
-      "month": "/ mois",
-      "contact": "Nous contacter",
-      "note": "L’offre gratuite inclut 25 réponses mensuelles. Les offres payantes ont des limites différentes pour les établissements, équipes et fonctionnalités. Consultez les détails dans la facturation avant tout achat ; Enterprise nécessite un accord personnalisé."
-    },
     "final": {
       "title": "Prêt à créer",
       "accent": "des relations clients plus fortes ?",
@@ -230,7 +216,6 @@
       "label": "Tentaship en un coup d’œil",
       "languages": "Langues prises en charge",
       "qr": "Code QR par site",
-      "plans": "Formules, à partir de gratuit",
       "industries": "Types d’entreprise servis"
     }
   },

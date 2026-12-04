@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 import { loadMessages } from '@/i18n/load-messages';
-import { LANDING_PLANS } from './landing-plans';
 
 function messageKeys(value: unknown, prefix = ''): string[] {
   if (typeof value === 'string') return [prefix];
@@ -14,23 +13,15 @@ function messageKeys(value: unknown, prefix = ''): string[] {
 }
 
 describe('public landing content', () => {
-  it('advertises only approved USD monthly prices, with Enterprise explicitly custom', () => {
-    // Read the independently owned catalog without importing API types into the web program.
-    const source = readFileSync(
-      resolve(process.cwd(), '../api/src/billing/subscription-catalog.ts'),
-      'utf8',
-    );
-    const catalog = [
-      ...source.matchAll(
-        /key:\s*'(\w+)'[\s\S]*?priceMonthlyCents:\s*(\d+)[\s\S]*?currency:\s*'(\w+)'[\s\S]*?isActive:\s*(true|false)/g,
-      ),
-    ];
-    for (const plan of LANDING_PLANS) {
-      const approved = catalog.find((candidate) => candidate[1] === plan.key);
-      expect(approved?.[4]).toBe('true');
-      expect(approved?.[3]).toBe('usd');
-      if (plan.key === 'enterprise') expect(plan.monthlyCents).toBeNull();
-      else expect(plan.monthlyCents).toBe(Number(approved?.[2]));
+  it('COM-ACQ-01: the public landing page shows no subscription pricing, plan comparison or billing allowances', async () => {
+    const page = readFileSync(resolve(process.cwd(), 'src/app/page.tsx'), 'utf8');
+    expect(page).not.toMatch(/id="pricing"|LANDING_PLANS|#pricing|pricing\./);
+    for (const locale of SUPPORTED_LOCALES) {
+      const marketing = (((await loadMessages(locale)).landing as { marketing: Record<string, unknown> }).marketing);
+      expect(marketing).not.toHaveProperty('pricing');
+      expect(marketing.nav).not.toHaveProperty('pricing');
+      expect(marketing.stats).not.toHaveProperty('plans');
+      expect(JSON.stringify(marketing)).not.toMatch(/eligible plans|\$\d|\/ month|monthly subscription/i);
     }
   });
 

@@ -14,7 +14,6 @@ import {
   type PreviewCopy,
 } from '@/components/landing/product-previews';
 import styles from '@/components/landing/landing.module.css';
-import { LANDING_PLANS } from '@/components/landing/landing-plans';
 import { SupportChannels } from '@/components/legal/support-channels';
 import { HeroEntry } from '@/components/landing/hero-entry';
 import { BusinessShowcase } from '@/components/landing/business-showcase';
@@ -61,7 +60,6 @@ export default async function RootPage() {
       <a href="#features">{t('nav.features')}</a>
       <a href="#businesses">{t('nav.businesses')}</a>
       <a href="#customers">{t('nav.customers')}</a>
-      <a href="#pricing">{t('nav.pricing')}</a>
       <Link href="/support">{t('nav.resources')}</Link>
     </>
   );
@@ -248,7 +246,6 @@ export default async function RootPage() {
             [
               [SUPPORTED_LOCALES.length, 'languages'],
               [1, 'qr'],
-              [LANDING_PLANS.length, 'plans'],
               [INDUSTRY_ICONS.length, 'industries'],
             ] as const
           ).map(([value, key]) => (
@@ -320,34 +317,6 @@ export default async function RootPage() {
             </article>
           ))}
         </div>
-      </section>
-      <section
-        id="pricing"
-        className={`${styles.section} ${styles.pricing}`}
-        aria-labelledby="pricing-title"
-      >
-        <div className={styles.sectionHeading}>
-          <h2 id="pricing-title">{t('pricing.title')}</h2>
-          <p>{t('pricing.subtitle')}</p>
-        </div>
-        <div className={styles.planGrid}>
-          {LANDING_PLANS.map(({ key, monthlyCents }) => (
-            <article key={key}>
-              <h3>{t(`pricing.${key}`)}</h3>
-              <p>
-                <strong>
-                  {monthlyCents === null ? t('pricing.custom') : `$${monthlyCents / 100}`}
-                </strong>
-                {monthlyCents !== null && <span> {t('pricing.month')}</span>}
-              </p>
-              <Link href={key === 'enterprise' ? '/support' : '/signup'}>
-                {key === 'enterprise' ? t('pricing.contact') : t('nav.start')}
-                <LandingIcon name="arrow" />
-              </Link>
-            </article>
-          ))}
-        </div>
-        <p className={styles.pricingNote}>{t('pricing.note')}</p>
       </section>
       <section className={styles.finalCta} aria-labelledby="final-title">
         <div>
