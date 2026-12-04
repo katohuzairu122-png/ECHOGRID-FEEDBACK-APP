@@ -94,8 +94,8 @@
     "title": "Facturación",
     "manageBilling": "Gestionar facturación",
     "openingPortal": "Abriendo…",
-    "plansTitle": "Planes",
-    "plansDescription": "Cambia de plan cuando quieras -- tu nuevo plan se aplica de inmediato.",
+    "plansTitle": "Planes de suscripción",
+    "plansDescription": "Tu suscripción actual y los planes disponibles. El cambio de plan se aplica de inmediato.",
     "unlimited": "Ilimitadas",
     "status": {
       "trialing": "Prueba",
@@ -161,7 +161,13 @@
       "linkDescription": "Consulte los términos actuales del Programa de Socios (solo lectura).",
       "linkCta": "Ver términos"
     },
-    "planAllowances": "Límites del plan"
+    "planAllowances": "Límites del plan",
+    "subtitle": "Pagos, facturas y actividad comercial",
+    "activity": {
+      "title": "Actividad comercial",
+      "description": "Gasto en captación de clientes, créditos comprados y campañas patrocinadas.",
+      "body": "No se muestra nada aquí hasta que se habilite para tu negocio un servicio de captación aprobado. El historial de pagos y las facturas están disponibles en Administrar facturación."
+    }
   },
   "overview": {
     "title": "Resumen del negocio",

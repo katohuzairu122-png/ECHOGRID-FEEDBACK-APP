@@ -94,8 +94,8 @@
     "title": "Facturation",
     "manageBilling": "Gérer la facturation",
     "openingPortal": "Ouverture…",
-    "plansTitle": "Forfaits",
-    "plansDescription": "Changez de forfait à tout moment -- votre nouveau forfait prend effet immédiatement.",
+    "plansTitle": "Formules d’abonnement",
+    "plansDescription": "Votre abonnement actuel et les formules disponibles. Le changement de formule s’applique immédiatement.",
     "unlimited": "Illimité",
     "status": {
       "trialing": "Essai",
@@ -161,7 +161,13 @@
       "linkDescription": "Consultez les conditions actuelles du programme partenaire (lecture seule).",
       "linkCta": "Voir les conditions"
     },
-    "planAllowances": "Limites du forfait"
+    "planAllowances": "Limites du forfait",
+    "subtitle": "Paiements, factures et activité commerciale",
+    "activity": {
+      "title": "Activité commerciale",
+      "description": "Dépenses d’acquisition de clients, crédits achetés et campagnes sponsorisées.",
+      "body": "Rien n’est affiché ici tant qu’un service d’acquisition approuvé n’est pas activé pour votre entreprise. L’historique des paiements et les factures sont disponibles via Gérer la facturation."
+    }
   },
   "overview": {
     "title": "Vue d’ensemble",
