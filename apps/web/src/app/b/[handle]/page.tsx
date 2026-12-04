@@ -89,7 +89,6 @@ export default async function PublicBusinessProfilePage({ params }: Params) {
           data-testid="profile-cover"
         >
           {coverUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={coverUrl} alt="" className={`${styles.cover} h-full w-full object-cover`} />
           ) : (
             <svg aria-hidden="true" className={`${styles.cover} absolute inset-0 h-full w-full opacity-20`} viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
@@ -103,7 +102,6 @@ export default async function PublicBusinessProfilePage({ params }: Params) {
           <div className={`${styles.logo} flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-3xl border-4 border-white bg-white text-4xl font-bold text-white shadow-lg sm:h-32 sm:w-32`}
             style={{ background: logoUrl ? '#fff' : `linear-gradient(135deg, hsl(${hue} 60% 38%), hsl(${(hue + 40) % 360} 65% 52%))` }} data-testid="profile-logo">
             {logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={logoUrl} alt={t('logoAlt', { name: profile.name })} className="h-full w-full object-contain p-2" />
             ) : (
               <span aria-hidden="true">{initial}</span>

@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 export const SPEC = [
   ['ai_usage_log', 'branches', 'branch_id', 'STRAIGHT'],
   ['automation_runs', 'automation_workflows', 'workflow_id', 'GUARDED_BY_TRIGGER'], // CONT-07: automation_runs_tenant_check_trg rejects a run whose workflow belongs to another business
+  ['business_profile_revision_presentation', 'business_assets', 'cover_asset_id', 'STRAIGHT'], // A11 (0134): nullable asset reference, ON DELETE RESTRICT; assertPresentationAssets requires the asset to belong to the same business and have the right kind before it is stored
+  ['business_profile_revision_presentation', 'business_assets', 'logo_asset_id', 'STRAIGHT'], // A11 (0134): same
   ['communication_deliveries', 'communication_campaigns', 'campaign_id', 'GUARDED_BY_TRIGGER'], // CONT-12: communication_deliveries_tenant_check_trg rejects a delivery whose campaign belongs to another business
   ['kiosk_terminals', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // CONT-16: kiosk_terminals_tenant_check_trg rejects a terminal bound to a branch of another business
   ['promotion_award_records', 'promotions', 'promotion_id', 'GUARDED_BY_TRIGGER'], // CCP-FINAL-02: promotion_award_records_tenant_check_trg rejects an award whose promotion belongs to another business
