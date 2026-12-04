@@ -26,20 +26,25 @@ export function isBusinessDestination(path: string): boolean {
   return path === '/dashboard' || path.startsWith('/dashboard/') || path.startsWith('/dashboard?');
 }
 
-/** Null when nobody authenticated (the caller shows the generic failure instead of routing). */
-export function postSignInRoute(outcome: SignInOutcome, requestedNext: unknown): string | null {
+/**
+ * Null when nobody authenticated (the caller shows the generic failure instead of routing).
+ * `chosenRole` is the entry the person already picked on the sign-in chooser (LOGIN-CHOOSER-01). It only decides between workspaces whose
+ * credentials BOTH verified, so a person who chose "business" and then proved a business credential is not asked to choose again.
+ * It never grants anything: a workspace is reachable only when its own credential verified.
+ */
+export function postSignInRoute(outcome: SignInOutcome, requestedNext: unknown, chosenRole: 'business' | 'customer' | null = null): string | null {
   const next = safeInternalPath(requestedNext, '');
+  const customerRoute = () => (next && isCustomerDestination(next) ? safeCustomerAuthPath(next) : CUSTOMER_HOME);
+  const businessRoute = () => (next && isBusinessDestination(next) ? next : BUSINESS_HOME);
   if (outcome.business && outcome.customer) {
-    // Both workspaces were verified: let the person choose, keeping a safe return path for whichever they pick.
+    if (chosenRole === 'business') return businessRoute();
+    if (chosenRole === 'customer') return customerRoute();
+    // Both workspaces were verified and no entry was chosen: let the person choose, keeping a safe return path for whichever they pick.
     return next ? `${ACCOUNT_CHOOSER_PATH}?next=${encodeURIComponent(next)}` : ACCOUNT_CHOOSER_PATH;
   }
-  if (outcome.customer) {
-    // A contextual enrolment destination (business QR) is kept; anything else opens the Community homepage.
-    return next && isCustomerDestination(next) ? safeCustomerAuthPath(next) : CUSTOMER_HOME;
-  }
-  if (outcome.business) {
-    return next && isBusinessDestination(next) ? next : BUSINESS_HOME;
-  }
+  // A contextual enrolment destination (business QR) is kept for a customer; anything else opens the Community homepage.
+  if (outcome.customer) return customerRoute();
+  if (outcome.business) return businessRoute();
   return null;
 }
 

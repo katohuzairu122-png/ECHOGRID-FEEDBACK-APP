@@ -41,6 +41,18 @@ describe('unifiedSignInAction (CX-25/26)', () => {
     mocks.customer.mockResolvedValue('ok');
     expect(await submit({ next: '/dashboard/team' })).toEqual({ success: true, next: `/account/choose?next=${encodeURIComponent('/dashboard/team')}` });
   });
+  it('a dual identity that already chose "business" on the sign-in chooser goes straight to the dashboard (no second prompt)', async () => {
+    mocks.business.mockResolvedValue('ok');
+    mocks.customer.mockResolvedValue('ok');
+    expect(await submit({ role: 'business' })).toEqual({ success: true, next: '/dashboard' });
+    expect(await submit({ role: 'business', next: '/dashboard/team' })).toEqual({ success: true, next: '/dashboard/team' });
+    expect(await submit({ role: 'anything-else' })).toEqual({ success: true, next: '/account/choose' }); // only the business entry is honoured
+  });
+  it('the chosen entry never opens a workspace whose credential did not verify', async () => {
+    mocks.business.mockResolvedValue('invalid');
+    mocks.customer.mockResolvedValue('ok');
+    expect(await submit({ role: 'business' })).toEqual({ success: true, next: '/loyalty/dashboard/community' });
+  });
   it('asks each domain with the normalised email and the password, independently', async () => {
     mocks.business.mockResolvedValue('invalid');
     mocks.customer.mockResolvedValue('invalid');
