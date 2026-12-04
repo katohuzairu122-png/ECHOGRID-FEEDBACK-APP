@@ -22,6 +22,7 @@ import frLoyalty from '../../messages/fr/loyalty.json';
 import { ProgrammeCards } from '../../src/components/loyalty-programmes/programme-cards';
 import { ProgrammeForm } from '../../src/components/loyalty-programmes/programme-form';
 import { ActiveProgrammePanel } from '../../src/components/loyalty-programmes/programme-panels';
+import { PointsProgrammeCard } from '../../src/components/loyalty-programme-card/points-programme-card';
 import { CustomerProgrammeCard } from '../../src/components/loyalty-programme-card/customer-programme-card';
 import { CardDesigner } from '../../src/components/card-designer/card-designer';
 import { STARTER_LOOKS, STARTER_STYLES, type CardFaceDesign, type CustomerProgrammeCardDto } from '@echo-grid-feedback/shared-types';
@@ -53,6 +54,10 @@ const lp01Card = (design: CardFaceDesign, stamps: number, completedCards: number
   programme: { type: 'LP-01', rewardNames: { r1: 'Free coffee' }, view: { kind: 'stamps', stamps, threshold: 5, rewardId: 'r1', completedCards, expiresAt: null, expired: false, fraction: stamps / 5 } },
   earnedRewards: waiting ? [{ rewardName: 'Free coffee', expiresAt: null }] : [],
 });
+// OD-37 LP-02/LP-03 points cards. Synthetic balances and rewards only.
+const ptsRewards = [{ name: 'Free coffee', pointsCost: 100, status: 'active' }, { name: 'Free pastry', pointsCost: 250, status: 'active' }] as never;
+const ptsCard = (style: (typeof STARTER_STYLES)[number], points: number, waiting = false, redeemedBefore = false) =>
+  createElement(PointsProgrammeCard, { design: lp01Design(style, { progressStyle: 'progress_bar', showQr: false }), points, rewards: ptsRewards, rewardWaiting: waiting, redeemedBefore });
 const sponsorApp = { status: 'suspended', reason: 'Recorded synthetic reason for the suspension.', changedAt: '2026-11-26T08:00:00.000Z' };
 const govCase = { kind: 'fraud', status: 'decided', decision: 'upheld', evidenceCount: 2, policyVersion: 3, chain: 'ok' };
 const govBroken = { kind: 'dispute', status: 'open', decision: null, evidenceCount: 0, policyVersion: null, chain: 'broken' };
@@ -81,6 +86,8 @@ describe('render static fixtures for the real-browser spec', () => {
       const grid = (cards: React.ReactElement[]) => createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, ...cards.map((c, i) => createElement('div', { key: i, 'data-testid': 'lp01-cell' }, c)));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: lp01Card(lp01Design(st), 3, 0, false) })))));
       const classic = lp01Design('classic');
+      writeFileSync(path.join(FIXTURE_DIR, `points-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => ptsCard(st, 60)))));
+      writeFileSync(path.join(FIXTURE_DIR, `points-states-${locale}.html`), page(locale, grid([ptsCard('bold', 0), ptsCard('bold', 60), ptsCard('bold', 120), ptsCard('bold', 0, false, true)])));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-states-${locale}.html`), page(locale, grid([lp01Card(classic, 0, 0, false), lp01Card(classic, 3, 0, false), lp01Card(classic, 5, 0, true), lp01Card(classic, 0, 1, false)].map((card) => createElement(CustomerProgrammeCard, { card })))));
       const fresh = STARTER_LOOKS.fresh;
       const starters = STARTER_STYLES.map((st) => ({ id: `LP-01.${st}`, style: st, design: { programmeName: 'Stamp card', backgroundColor: STARTER_LOOKS[st].backgroundColor, textColor: STARTER_LOOKS[st].textColor, accentColor: STARTER_LOOKS[st].accentColor, stampIcon: STARTER_LOOKS[st].icon, layout: STARTER_LOOKS[st].layout, typography: STARTER_LOOKS[st].typography } }));

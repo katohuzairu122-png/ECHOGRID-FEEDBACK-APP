@@ -427,7 +427,19 @@
           "hint": "أرِ هذه الشاشة للكاشير لتستلمها.",
           "expires": "استخدمها قبل {date}"
         },
-        "poweredBy": "بدعم من Tentaship"
+        "poweredBy": "بدعم من Tentaship",
+        "points": {
+          "count": "{points} من {target} نقطة",
+          "reward": "المكافأة التالية: {reward}",
+          "rewardAll": "تم فتح جميع المكافآت: {reward}",
+          "state": {
+            "new": "ابدأ بجمع النقاط",
+            "in_progress": "جارٍ جمع النقاط",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم استلام المكافأة"
+          },
+          "figure": "{points} نقطة"
+        }
       }
     },
     "rewardCard": {

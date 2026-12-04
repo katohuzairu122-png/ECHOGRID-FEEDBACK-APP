@@ -427,7 +427,19 @@
           "hint": "Show this screen to the cashier to receive them.",
           "expires": "use by {date}"
         },
-        "poweredBy": "Powered by Tentaship"
+        "poweredBy": "Powered by Tentaship",
+        "points": {
+          "count": "{points} of {target} points",
+          "reward": "Next reward: {reward}",
+          "rewardAll": "All rewards unlocked: {reward}",
+          "state": {
+            "new": "Start earning points",
+            "in_progress": "Earning points",
+            "reward_ready": "Reward ready",
+            "redeemed": "Reward received"
+          },
+          "figure": "{points} points"
+        }
       }
     },
     "rewardCard": {

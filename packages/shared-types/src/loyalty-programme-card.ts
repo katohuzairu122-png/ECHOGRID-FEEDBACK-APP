@@ -123,6 +123,23 @@ export function stampCardState(v: { stamps: number; threshold: number; completed
   return v.completedCards > 0 ? 'redeemed' : 'new';
 }
 
+/**
+ * OD-37 (LP-02 / LP-03): the next reward a points balance is working toward, from the authoritative reward list: the cheapest reward the customer cannot yet
+ * afford, else (everything affordable) the cheapest reward. Null when no reward has a points cost.
+ */
+export function pointsTarget(rewards: { name: string; pointsCost: number | null; status?: string }[], points: number): { name: string; target: number; cheapest: number } | null {
+  const costed = rewards.filter((r) => r.pointsCost != null && r.pointsCost > 0 && (r.status === undefined || r.status === 'active')).sort((a, b) => a.pointsCost! - b.pointsCost!);
+  const next = costed.find((r) => r.pointsCost! > points) ?? costed[0];
+  return next ? { name: next.name, target: next.pointsCost!, cheapest: costed[0]!.pointsCost! } : null;
+}
+
+/** The state of a points card from authoritative data only: balance, the cheapest reward's cost, whether an earned entitlement waits, and whether a reward was redeemed before. */
+export function pointsCardState(v: { points: number; cheapest: number | null; rewardWaiting: boolean; redeemedBefore: boolean }): StampCardState {
+  if (v.rewardWaiting || (v.cheapest != null && v.cheapest > 0 && v.points >= v.cheapest)) return 'reward_ready';
+  if (v.points > 0) return 'in_progress';
+  return v.redeemedBefore ? 'redeemed' : 'new';
+}
+
 /** The JSON a customer's browser receives (dates as ISO strings). */
 export interface CustomerProgrammeCardDto {
   /** The business currency, for formatting spend thresholds. */

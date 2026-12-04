@@ -427,7 +427,19 @@
           "hint": "Muestra esta pantalla al cajero para recibirlas.",
           "expires": "usar antes del {date}"
         },
-        "poweredBy": "Con tecnología de Tentaship"
+        "poweredBy": "Con tecnología de Tentaship",
+        "points": {
+          "count": "{points} de {target} puntos",
+          "reward": "Próxima recompensa: {reward}",
+          "rewardAll": "Recompensas desbloqueadas: {reward}",
+          "state": {
+            "new": "Empieza a ganar puntos",
+            "in_progress": "Ganando puntos",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa recibida"
+          },
+          "figure": "{points} puntos"
+        }
       }
     },
     "rewardCard": {

@@ -57,3 +57,27 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
     });
   });
 }
+
+// OD-37 block 2: LP-02 Fixed points per purchase and LP-03 Spend and earn share ONE points card (appearance only differs from the rules, which are not on the card).
+for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
+  test.describe(`LP-02/LP-03 points card ${locale}`, () => {
+    test(`five distinct points templates, no editing controls (${locale})`, async ({ page }, info) => {
+      await open(page, 'points-templates', locale);
+      expect(await direction(page)).toBe(locale === 'ar' ? 'rtl' : 'ltr');
+      expect(await noOverflow(page)).toBe(true);
+      const faces = page.getByTestId('loyalty-card-face');
+      await expect(faces).toHaveCount(5);
+      expect(new Set(await faces.evaluateAll((els) => els.map((e) => e.getAttribute('data-layout')))).size).toBe(5);
+      await expect(page.getByTestId('card-figure')).toHaveCount(5);
+      await expect(page.getByTestId('card-bar')).toHaveCount(5);
+      await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `points-templates-${locale}-${info.project.name}.png`), fullPage: true });
+    });
+    test(`new, earning, reward-ready and redeemed states (${locale})`, async ({ page }, info) => {
+      await open(page, 'points-states', locale);
+      expect(await noOverflow(page)).toBe(true);
+      expect(await page.getByTestId('loyalty-card-face').evaluateAll((els) => els.map((e) => e.getAttribute('data-state')))).toEqual(['new', 'in_progress', 'reward_ready', 'redeemed']);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `points-states-${locale}-${info.project.name}.png`), fullPage: true });
+    });
+  });
+}

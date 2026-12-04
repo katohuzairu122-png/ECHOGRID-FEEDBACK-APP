@@ -94,11 +94,13 @@ export interface LoyaltyCardFaceProps {
   images?: CardFaceImages | undefined;
   /** An authoritative QR credential supplied by the caller. Never generated here. */
   qr?: ReactNode;
+  /** A large figure shown on the card (a points balance), already formatted by the caller from the authoritative service. */
+  figure?: string | undefined;
   /** True when this is a sample (the business preview). */
   sample?: boolean | undefined;
 }
 
-export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, sample }: LoyaltyCardFaceProps) {
+export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, figure, sample }: LoyaltyCardFaceProps) {
   const fraction = threshold > 0 ? Math.min(1, stamps / threshold) : 0;
   const ready = state === 'reward_ready';
   const redeemed = state === 'redeemed';
@@ -114,6 +116,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
     </div>
   );
   const product = images?.product ? <img src={images.product} alt="" className="h-20 w-20 rounded-lg object-cover" data-testid="card-product" /> : null;
+  const figureEl = figure ? <p className={`${layout === 'split' ? 'text-2xl' : 'text-4xl'} font-bold leading-none`} data-testid="card-figure" dir="auto">{figure}</p> : null;
   const status = (
     <p className="w-fit rounded-full px-3 py-1 text-xs font-semibold" style={{ backgroundColor: ready ? design.accentColor : `${design.accentColor}33`, color: ready ? design.backgroundColor : design.textColor }} data-testid="card-state">{labels.state}</p>
   );
@@ -133,22 +136,22 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
     layout === 'banner' ? (
       <>
         <div className="-mx-5 -mt-5 mb-1 px-5 py-3" style={{ backgroundColor: design.accentColor, color: design.backgroundColor }}>{header}</div>
-        {progress}{rewardLine}{status}{foot}
+        {figureEl}{progress}{rewardLine}{status}{foot}
       </>
     ) : layout === 'split' ? (
       <>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="flex flex-col gap-2">{header}{rewardLine}{status}{product}</div>
+          <div className="flex flex-col gap-2">{header}{figureEl}{rewardLine}{status}{product}</div>
           <div className="flex items-center justify-center">{progress}</div>
         </div>
         {foot}
       </>
     ) : layout === 'centered' ? (
-      <><div className="flex flex-col items-center gap-3 text-center">{header}{progress}{rewardLine}{status}{product}</div>{foot}</>
+      <><div className="flex flex-col items-center gap-3 text-center">{header}{figureEl}{progress}{rewardLine}{status}{product}</div>{foot}</>
     ) : layout === 'compact' ? (
-      <><div className="flex items-center justify-between gap-3">{header}{status}</div>{progress}{rewardLine}{foot}</>
+      <><div className="flex items-center justify-between gap-3">{header}{status}</div>{figureEl}{progress}{rewardLine}{foot}</>
     ) : (
-      <>{header}<div className="flex items-center gap-4">{progress}{product}</div>{rewardLine}{status}{foot}</>
+      <>{header}{figureEl}<div className="flex items-center gap-4">{progress}{product}</div>{rewardLine}{status}{foot}</>
     );
   return (
     <div

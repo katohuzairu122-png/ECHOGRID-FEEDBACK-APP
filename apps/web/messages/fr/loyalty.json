@@ -427,7 +427,19 @@
           "hint": "Montrez cet écran au caissier pour les recevoir.",
           "expires": "à utiliser avant le {date}"
         },
-        "poweredBy": "Propulsé par Tentaship"
+        "poweredBy": "Propulsé par Tentaship",
+        "points": {
+          "count": "{points} sur {target} points",
+          "reward": "Prochaine récompense : {reward}",
+          "rewardAll": "Toutes les récompenses débloquées : {reward}",
+          "state": {
+            "new": "Commencez à gagner des points",
+            "in_progress": "Points en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense reçue"
+          },
+          "figure": "{points} points"
+        }
       }
     },
     "rewardCard": {
