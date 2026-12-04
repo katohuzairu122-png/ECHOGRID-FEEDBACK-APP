@@ -6,6 +6,8 @@ import { Button, Input, Label, Textarea } from '@/components/ui';
 import { businessPublicProfileAction, type PublicProfileFormState } from '@/lib/actions/business-public-profile';
 import {
   PROFILE_LOCALES,
+  SOCIAL_PLATFORMS,
+  WEEKDAYS,
   type PublicProfileContent,
   type PublicProfileLocation,
   type PublicationState,
@@ -44,6 +46,18 @@ export function PublicProfileForm({
       }),
     ),
   );
+  const pres = content.presentation ?? null;
+  type DayRow = { closed: boolean; open: string; close: string };
+  const [days, setDays] = useState<Record<string, DayRow>>(() =>
+    Object.fromEntries(WEEKDAYS.map((d) => {
+      const found = pres?.hours?.find((h) => h.day === d);
+      return [d, { closed: found?.closed === true, open: found?.intervals?.[0]?.open ?? '', close: found?.intervals?.[0]?.close ?? '' }];
+    })),
+  );
+  const [social, setSocial] = useState<Record<string, string>>(() => Object.fromEntries(SOCIAL_PLATFORMS.map((p) => [p, pres?.social?.find((s) => s.platform === p)?.url ?? ''])));
+  const [email, setEmail] = useState(pres?.contact?.email ?? '');
+  const [phone, setPhone] = useState(pres?.contact?.phone ?? '');
+  const [publishProgramme, setPublishProgramme] = useState(pres?.publishProgramme === true);
   const [locations, setLocations] = useState<PublicProfileLocation[]>(content.locations.length > 0 ? content.locations : [emptyLocation()]);
 
   const payload = useMemo(() => {
@@ -61,14 +75,24 @@ export function PublicProfileForm({
         region: l.region ?? null,
         streetAddress: l.streetAddress ?? null,
       }));
+    const hours = WEEKDAYS.flatMap((d): { day: string; closed?: boolean; intervals?: { open: string; close: string }[] }[] => {
+      const r = days[d]!;
+      if (r.closed) return [{ day: d, closed: true }];
+      return r.open && r.close ? [{ day: d, intervals: [{ open: r.open, close: r.close }] }] : [];
+    });
+    const links = SOCIAL_PLATFORMS.filter((p) => social[p]!.trim() !== '').map((p) => ({ platform: p, url: social[p]!.trim() }));
+    const presentation = hours.length > 0 || links.length > 0 || email.trim() || phone.trim() || publishProgramme
+      ? { hours, social: links, contact: { email: email.trim() || null, phone: phone.trim() || null }, publishProgramme }
+      : null;
     const body: PublicProfileContent = {
+      presentation,
       websiteUrl: website.trim() || null,
       translations,
       locations: cleaned,
       streetAddressOptIn: cleaned.some((l) => l.streetAddress),
     };
     return JSON.stringify(body);
-  }, [rows, website, locations]);
+  }, [rows, website, locations, days, social, email, phone, publishProgramme]);
 
   const setRow = (locale: string, patch: Partial<TextRow>) => setRows((current) => ({ ...current, [locale]: { ...current[locale]!, ...patch } }));
   const setLocation = (index: number, patch: Partial<PublicProfileLocation>) =>
@@ -136,6 +160,59 @@ export function PublicProfileForm({
             </Button>
           </div>
         ) : null}
+      </div>
+
+      <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
+        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('hoursTitle')}</legend>
+        <p className="text-xs text-neutral-500">{t('hoursHint')}</p>
+        {WEEKDAYS.map((d) => (
+          <div key={d} className="grid grid-cols-[5rem_1fr_1fr_auto] items-center gap-2 text-sm">
+            <span>{t(`days.${d}`)}</span>
+            <Input type="time" aria-label={`${t(`days.${d}`)} ${t('opens')}`} disabled={days[d]!.closed} value={days[d]!.open} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, open: e.target.value } }))} />
+            <Input type="time" aria-label={`${t(`days.${d}`)} ${t('closes')}`} disabled={days[d]!.closed} value={days[d]!.close} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, close: e.target.value } }))} />
+            <label className="flex items-center gap-1 text-xs">
+              <input type="checkbox" checked={days[d]!.closed} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, closed: e.target.checked } }))} />
+              {t('closedLabel')}
+            </label>
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
+        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('contactTitle')}</legend>
+        <p className="text-xs text-neutral-500">{t('contactHint')}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="pp-email">{t('contactEmail')}</Label>
+            <Input id="pp-email" type="email" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="pp-phone">{t('contactPhone')}</Label>
+            <Input id="pp-phone" type="tel" inputMode="tel" placeholder="+441134960000" value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value)} />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
+        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('socialTitle')}</legend>
+        <p className="text-xs text-neutral-500">{t('socialHint')}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {SOCIAL_PLATFORMS.map((p) => (
+            <div key={p} className="flex flex-col gap-1">
+              <Label htmlFor={`pp-social-${p}`}>{t(`platforms.${p}`)}</Label>
+              <Input id={`pp-social-${p}`} type="url" inputMode="url" placeholder="https://" value={social[p]!} onChange={(e) => setSocial((c) => ({ ...c, [p]: e.target.value }))} />
+            </div>
+          ))}
+        </div>
+      </fieldset>
+
+      <div className="flex flex-col gap-1 rounded-lg border border-neutral-200 p-4">
+        <label className="flex items-start gap-2 text-sm font-medium text-neutral-800">
+          <input type="checkbox" className="mt-1" checked={publishProgramme} onChange={(e) => setPublishProgramme(e.target.checked)} />
+          <span>{t('publishProgramme')}</span>
+        </label>
+        <p className="text-xs text-neutral-500">{t('publishProgrammeHint')}</p>
+        <p className="mt-2 text-xs text-neutral-500">{t('mediaNote')}</p>
       </div>
 
       <div role="status" aria-live="polite" className="min-h-5 text-sm">

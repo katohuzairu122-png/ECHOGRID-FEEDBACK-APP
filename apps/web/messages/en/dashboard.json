@@ -385,6 +385,37 @@
       "CONFLICT": "The listing changed in the meantime. Reload the page and try again.",
       "UNAVAILABLE": "The public listing is not available right now.",
       "FAILED": "Something went wrong. Please try again."
-    }
+    },
+    "hoursTitle": "Opening hours",
+    "hoursHint": "Leave a day empty to leave it out. Overnight hours: enter the closing time on the day it starts and the rest on the next day.",
+    "opens": "opens",
+    "closes": "closes",
+    "closedLabel": "Closed",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "contactTitle": "Public contact",
+    "contactHint": "Shown on your public page only if you fill it in. Use a business address, not a personal one.",
+    "contactEmail": "Contact email",
+    "contactPhone": "Contact phone (international format)",
+    "socialTitle": "Social links",
+    "socialHint": "Only links on each platform's own site are accepted.",
+    "platforms": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "linkedin": "LinkedIn"
+    },
+    "publishProgramme": "Show my active loyalty programme on my public page",
+    "publishProgrammeHint": "Shows the programme's terms and card look. Never any customer's balance or details.",
+    "mediaNote": "Logo and cover images will be available here once media storage is enabled. Until then your page uses a generated look."
   }
 }

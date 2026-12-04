@@ -385,6 +385,37 @@
       "CONFLICT": "La fiche a changé entre-temps. Rechargez la page et réessayez.",
       "UNAVAILABLE": "La fiche publique n’est pas disponible pour le moment.",
       "FAILED": "Une erreur s’est produite. Veuillez réessayer."
-    }
+    },
+    "hoursTitle": "Horaires",
+    "hoursHint": "Laissez un jour vide pour l'omettre. Horaires de nuit : indiquez l'heure de fermeture le jour où ils commencent et la suite le lendemain.",
+    "opens": "ouvre",
+    "closes": "ferme",
+    "closedLabel": "Fermé",
+    "days": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mer",
+      "thu": "Jeu",
+      "fri": "Ven",
+      "sat": "Sam",
+      "sun": "Dim"
+    },
+    "contactTitle": "Contact public",
+    "contactHint": "Affiché sur votre page publique uniquement si vous le renseignez. Utilisez des coordonnées professionnelles.",
+    "contactEmail": "E-mail de contact",
+    "contactPhone": "Téléphone de contact (format international)",
+    "socialTitle": "Réseaux sociaux",
+    "socialHint": "Seuls les liens du site propre à chaque plateforme sont acceptés.",
+    "platforms": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "linkedin": "LinkedIn"
+    },
+    "publishProgramme": "Afficher mon programme de fidélité actif sur ma page publique",
+    "publishProgrammeHint": "Affiche les conditions du programme et l'aspect de la carte. Jamais le solde ni les données d'un client.",
+    "mediaNote": "Le logo et l'image de couverture seront disponibles une fois le stockage des médias activé. D'ici là, votre page utilise un aspect généré."
   }
 }

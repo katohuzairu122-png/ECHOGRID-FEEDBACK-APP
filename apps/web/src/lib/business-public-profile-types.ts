@@ -18,7 +18,20 @@ export interface PublicProfileLocation {
   streetAddress?: string | null;
 }
 
+/** Optional presentation fields (hours, social links, published contact, show-my-programme). Images are registry references and need media storage. */
+export interface PublicProfilePresentation {
+  logoAssetId?: string | null;
+  coverAssetId?: string | null;
+  hours?: { day: string; closed?: boolean; intervals?: { open: string; close: string }[] }[] | null;
+  social?: { platform: string; url: string }[] | null;
+  contact?: { email?: string | null; phone?: string | null } | null;
+  publishProgramme?: boolean;
+}
+export const SOCIAL_PLATFORMS = ['instagram', 'facebook', 'x', 'tiktok', 'youtube', 'linkedin'] as const;
+export const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
+
 export interface PublicProfileContent {
+  presentation?: PublicProfilePresentation | null;
   websiteUrl?: string | null;
   translations: PublicProfileTranslation[];
   locations: PublicProfileLocation[];

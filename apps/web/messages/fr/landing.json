@@ -425,8 +425,29 @@
       "joinTitle": "Rejoindre ce commerce",
       "joinBody": "L'adhésion commence toujours par le code QR Tentaship du commerce et votre consentement. Créez ou ouvrez votre compte client pour être prêt.",
       "joinUnavailable": "Ce commerce n'accepte pas de membres de fidélité via Tentaship pour le moment.",
-      "joinCta": "Comment adhérer",
-      "unavailable": "Ce profil est indisponible pour le moment. Veuillez réessayer plus tard."
+      "joinCta": "Rejoindre ce commerce",
+      "unavailable": "Ce profil est indisponible pour le moment. Veuillez réessayer plus tard.",
+      "programmeTitle": "Programme de fidélité",
+      "afterJoin": "Votre progression apparaît après votre adhésion.",
+      "hours": "Horaires",
+      "closed": "Fermé",
+      "today": "Aujourd'hui",
+      "contact": "Contact et liens",
+      "call": "Appeler",
+      "email": "E-mail",
+      "logoAlt": "Logo de {name}",
+      "privacyNote": "Seules les informations que ce commerce a choisi de publier sont affichées. L'adhésion commence toujours par le code QR du commerce et votre consentement.",
+      "programme": {
+        "aReward": "une récompense",
+        "stamps": "Cumulez {threshold} tampons pour gagner {reward}.",
+        "points": "Gagnez des points à chaque achat éligible.",
+        "milestones": "Atteignez {count} paliers pour débloquer des récompenses.",
+        "streakDay": "Venez {required} jours de suite pour gagner {reward}.",
+        "streakWeek": "Venez {required} semaines de suite pour gagner {reward}.",
+        "missions": "Terminez {count} missions pour gagner des récompenses.",
+        "offpeak": "Gagnez des bonus en venant aux heures creuses.",
+        "afterJoin": "Votre progression apparaît après votre adhésion."
+      }
     }
   }
 }

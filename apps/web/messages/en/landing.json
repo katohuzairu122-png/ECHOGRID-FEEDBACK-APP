@@ -425,8 +425,29 @@
       "joinTitle": "Join this business",
       "joinBody": "Joining starts from the business's own Tentaship QR code and your consent. Create or open your customer account to be ready.",
       "joinUnavailable": "This business isn't accepting loyalty members through Tentaship right now.",
-      "joinCta": "How to join",
-      "unavailable": "This profile is unavailable right now. Please try again later."
+      "joinCta": "Join this business",
+      "unavailable": "This profile is unavailable right now. Please try again later.",
+      "programmeTitle": "Loyalty programme",
+      "afterJoin": "Your own progress appears after you join.",
+      "hours": "Opening hours",
+      "closed": "Closed",
+      "today": "Today",
+      "contact": "Contact and links",
+      "call": "Call",
+      "email": "Email",
+      "logoAlt": "{name} logo",
+      "privacyNote": "Only information this business chose to publish is shown here. Joining always starts from the business's own QR code and your consent.",
+      "programme": {
+        "aReward": "a reward",
+        "stamps": "Collect {threshold} stamps to earn {reward}.",
+        "points": "Earn points with every qualifying purchase.",
+        "milestones": "Reach {count} milestones to unlock rewards.",
+        "streakDay": "Visit {required} days in a row to earn {reward}.",
+        "streakWeek": "Visit {required} weeks in a row to earn {reward}.",
+        "missions": "Complete {count} missions to earn rewards.",
+        "offpeak": "Earn bonus rewards when you visit at quieter times.",
+        "afterJoin": "Your own progress appears after you join."
+      }
     }
   }
 }

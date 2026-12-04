@@ -385,6 +385,37 @@
       "CONFLICT": "La ficha cambió mientras tanto. Recarga la página e inténtalo de nuevo.",
       "UNAVAILABLE": "La ficha pública no está disponible ahora.",
       "FAILED": "Algo salió mal. Inténtalo de nuevo."
-    }
+    },
+    "hoursTitle": "Horario",
+    "hoursHint": "Deja un día vacío para omitirlo. Horario nocturno: indica la hora de cierre el día en que empieza y el resto al día siguiente.",
+    "opens": "abre",
+    "closes": "cierra",
+    "closedLabel": "Cerrado",
+    "days": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "contactTitle": "Contacto público",
+    "contactHint": "Solo se muestra en tu página pública si lo completas. Usa datos del negocio, no personales.",
+    "contactEmail": "Correo de contacto",
+    "contactPhone": "Teléfono de contacto (formato internacional)",
+    "socialTitle": "Redes sociales",
+    "socialHint": "Solo se aceptan enlaces del propio sitio de cada plataforma.",
+    "platforms": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "linkedin": "LinkedIn"
+    },
+    "publishProgramme": "Mostrar mi programa de lealtad activo en mi página pública",
+    "publishProgrammeHint": "Muestra las condiciones del programa y el aspecto de la tarjeta. Nunca el saldo ni los datos de un cliente.",
+    "mediaNote": "El logotipo y la imagen de portada estarán disponibles cuando se active el almacenamiento de medios. Mientras tanto tu página usa un aspecto generado."
   }
 }

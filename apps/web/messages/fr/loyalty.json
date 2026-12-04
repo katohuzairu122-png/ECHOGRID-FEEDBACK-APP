@@ -1472,6 +1472,18 @@
       "gift": "Cadeau",
       "check": "Coche",
       "crown": "Couronne"
+    },
+    "starters": {
+      "title": "Partir d'un modèle",
+      "hint": "Cinq styles modifiables pour votre type de programme. Choisissez-en un, puis changez couleurs, icône, mise en page et texte. Rien n'est enregistré avant d'appuyer sur Enregistrer.",
+      "use": "Utiliser le modèle {style}",
+      "styles": {
+        "classic": "Classique",
+        "bold": "Audacieux",
+        "soft": "Doux",
+        "fresh": "Frais",
+        "minimal": "Minimal"
+      }
     }
   },
   "directory": {

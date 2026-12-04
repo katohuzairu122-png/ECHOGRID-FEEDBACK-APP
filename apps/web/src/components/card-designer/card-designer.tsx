@@ -10,7 +10,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { cardDesignAction, type CardDesignState } from '@/lib/actions/card-designs';
 import { PROGRESS_STYLES, STAMP_ICONS, type CardDesignValues } from '@/lib/card-designs';
 
+export interface StarterOption { id: string; style: string; design: Partial<CardDesignValues> }
+
 interface Props {
+  /** Five editable starting looks for this programme's type (GET /loyalty-card-designs/starters). Picking one only fills the form; nothing is saved until Save. */
+  starters?: StarterOption[] | undefined;
   programmeId: string;
   designId?: string | undefined;
   publishedId?: string | undefined;
@@ -18,7 +22,7 @@ interface Props {
 }
 
 /** Live preview is presentation only (colours, layout). Whether a design is allowed is decided by the API on save, preview-check and publish. */
-export function CardDesigner({ programmeId, designId, publishedId, initial }: Props) {
+export function CardDesigner({ programmeId, designId, publishedId, initial, starters = [] }: Props) {
   const t = useTranslations('loyalty.cardDesigner');
   const [values, setValues] = useState<CardDesignValues>(initial);
   const [state, action, pending] = useActionState<CardDesignState, FormData>(cardDesignAction, {});
@@ -27,6 +31,30 @@ export function CardDesigner({ programmeId, designId, publishedId, initial }: Pr
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
+      {starters.length > 0 ? (
+        <section className="flex flex-col gap-2 lg:col-span-2" aria-labelledby="starters-title">
+          <h2 id="starters-title" className="text-sm font-semibold text-neutral-800">{t('starters.title')}</h2>
+          <p className="text-xs text-neutral-500">{t('starters.hint')}</p>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {starters.map((st) => (
+              <li key={st.id}>
+                <button
+                  type="button"
+                  onClick={() => setValues((v) => ({ ...v, ...st.design }))}
+                  className="flex w-full flex-col gap-2 rounded-xl border border-neutral-200 p-2 text-start transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2"
+                  aria-label={t('starters.use', { style: t(`starters.styles.${st.style}`) })}
+                >
+                  <span className="block h-14 rounded-lg p-2 text-xs font-semibold" style={{ backgroundColor: st.design.backgroundColor, color: st.design.textColor }} aria-hidden="true">
+                    {st.design.programmeName}
+                    <span className="mt-1 block h-2 rounded-full" style={{ backgroundColor: st.design.accentColor }} />
+                  </span>
+                  <span className="text-xs text-neutral-700">{t(`starters.styles.${st.style}`)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <form action={action} className="flex flex-col gap-4" aria-label={t('formLabel')}>
         <input type="hidden" name="programmeId" value={programmeId} />
         <input type="hidden" name="designId" value={activeId ?? ''} />

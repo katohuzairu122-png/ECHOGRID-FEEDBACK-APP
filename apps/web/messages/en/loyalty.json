@@ -1472,6 +1472,18 @@
       "gift": "Gift",
       "check": "Check",
       "crown": "Crown"
+    },
+    "starters": {
+      "title": "Start from a template",
+      "hint": "Five editable starting looks for your programme type. Pick one, then change colours, icon, layout and wording. Nothing is saved until you press Save.",
+      "use": "Use the {style} template",
+      "styles": {
+        "classic": "Classic",
+        "bold": "Bold",
+        "soft": "Soft",
+        "fresh": "Fresh",
+        "minimal": "Minimal"
+      }
     }
   },
   "directory": {
