@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { stampCardState, type CardFaceDesign } from '@echo-grid-feedback/shared-types';
 import { renderWithIntl as render } from '@/test-utils';
@@ -52,5 +52,39 @@ describe('LoyaltyCardFace (OD-37)', () => {
     expect(screen.getByTestId('card-ring')).toBeInTheDocument();
     rerender(<LoyaltyCardFace design={{ ...design, progressStyle: 'progress_bar' }} state="in_progress" stamps={3} threshold={5} labels={labels} />);
     expect(screen.getByTestId('card-bar')).toBeInTheDocument();
+  });
+
+  describe('custom stamp images (presentational only)', () => {
+    const images = { earnedStamp: '/s/earned', unearnedStamp: '/s/unearned' };
+    it('draws the earned picture for earned stamps and the unearned picture for the rest, without changing which are earned', () => {
+      render(<LoyaltyCardFace design={design} state="in_progress" stamps={2} threshold={5} labels={labels} images={images} />);
+      const items = [...screen.getByTestId('card-stamps').querySelectorAll('li')];
+      expect(items).toHaveLength(5);
+      expect(items.map((li) => li.getAttribute('data-filled'))).toEqual(['true', 'true', 'false', 'false', 'false']);
+      expect(items.map((li) => li.querySelector('img')?.getAttribute('src'))).toEqual(['/s/earned', '/s/earned', '/s/unearned', '/s/unearned', '/s/unearned']);
+      expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '40');
+    });
+    it('keeps the icon rendering when only one stamp image is available (pair or nothing)', () => {
+      render(<LoyaltyCardFace design={design} state="in_progress" stamps={2} threshold={5} labels={labels} images={{ earnedStamp: '/s/earned' }} />);
+      expect(screen.getByTestId('card-stamps').querySelector('img')).toBeNull();
+      expect(screen.getByTestId('card-stamps').querySelectorAll('li[data-filled="true"]')).toHaveLength(2);
+    });
+    it('falls back to the icon and colour stamp when an image fails to load', () => {
+      render(<LoyaltyCardFace design={design} state="in_progress" stamps={1} threshold={3} labels={labels} images={images} />);
+      for (const img of screen.getAllByTestId('stamp-image')) fireEvent.error(img);
+      expect(screen.queryByTestId('stamp-image')).toBeNull();
+      expect(screen.getByTestId('card-stamps').querySelectorAll('li[data-filled="true"]')).toHaveLength(1);
+      expect(screen.getByTestId('card-stamps').querySelectorAll('li svg').length).toBeGreaterThan(0);
+    });
+    it('uses the bar instead of stamp pictures above 20 stamps', () => {
+      render(<LoyaltyCardFace design={design} state="in_progress" stamps={3} threshold={25} labels={labels} images={images} />);
+      expect(screen.queryByTestId('card-stamps')).toBeNull();
+    });
+  });
+
+  it('places the QR action beside the card, outside the progressbar, so it stays operable', () => {
+    render(<LoyaltyCardFace design={design} state="new" stamps={0} threshold={5} labels={labels} qrAction={<button type="button">Show QR</button>} />);
+    expect(screen.getByRole('button', { name: 'Show QR' })).toBeInTheDocument();
+    expect(screen.getByRole('progressbar').contains(screen.getByRole('button', { name: 'Show QR' }))).toBe(false);
   });
 });

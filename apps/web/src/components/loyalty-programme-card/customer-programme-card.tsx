@@ -8,8 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components
 /** URLs of the published design's images for this customer's card (same-origin proxy), only for slots the API says are ready. */
 export function programmeImages(card: Pick<CustomerProgrammeCardDto, 'imageSlots'>, businessId: string | undefined) {
   if (!businessId || !card.imageSlots?.length) return undefined;
-  const url = (slot: 'logo' | 'background' | 'product') => (card.imageSlots!.includes(slot) ? `/loyalty/dashboard/${businessId}/programme-media/${slot}` : undefined);
-  return { logo: url('logo'), background: url('background'), product: url('product') };
+  const url = (slot: NonNullable<CustomerProgrammeCardDto['imageSlots']>[number]) => (card.imageSlots!.includes(slot) ? `/loyalty/dashboard/${businessId}/programme-media/${slot}` : undefined);
+  return { logo: url('logo'), background: url('background'), product: url('product'), earnedStamp: url('earned_stamp'), unearnedStamp: url('unearned_stamp') };
 }
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;

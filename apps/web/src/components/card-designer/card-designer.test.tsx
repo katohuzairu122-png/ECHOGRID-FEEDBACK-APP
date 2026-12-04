@@ -84,4 +84,19 @@ describe('CardDesigner (CONT-01)', () => {
     expect(screen.getByTestId('assets-unavailable')).toBeInTheDocument();
     expect(screen.queryByTestId('asset-pickers')).toBeNull();
   });
+
+  it('OD-37 stamps: offers earned/unearned stamp pickers from card_stamp images only, and previews the pair on the card', () => {
+    const e = '6f0f1c5e-0000-4000-8000-0000000000b1'; const u = '6f0f1c5e-0000-4000-8000-0000000000b2'; const logo = '6f0f1c5e-0000-4000-8000-0000000000a1';
+    show({ assets: [{ id: e, kind: 'card_stamp', width: 64, height: 64, status: 'ready' }, { id: u, kind: 'card_stamp', width: 64, height: 64, status: 'ready' }, { id: logo, kind: 'card_logo', width: 200, height: 100, status: 'ready' }] });
+    const earned = screen.getByLabelText('Stamp (earned)') as HTMLSelectElement;
+    const unearned = screen.getByLabelText('Stamp (not yet earned)') as HTMLSelectElement;
+    expect([...earned.options].map((o) => o.value)).toEqual(['', e, u]); // a logo is never offered as a stamp
+    expect(screen.getByTestId('stamp-hint')).toBeInTheDocument();
+    fireEvent.change(earned, { target: { value: e } });
+    expect(screen.getByTestId('card-preview').querySelector('[data-custom-stamp]')).toBeNull(); // pair or nothing
+    fireEvent.change(unearned, { target: { value: u } });
+    const srcs = [...screen.getByTestId('card-preview').querySelectorAll('[data-custom-stamp] img')].map((i) => i.getAttribute('src'));
+    expect(srcs).toContain(`/dashboard/loyalty/card/asset/${e}`);
+    expect(srcs).toContain(`/dashboard/loyalty/card/asset/${u}`);
+  });
 });

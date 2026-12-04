@@ -1581,12 +1581,15 @@
       "slots": {
         "logoAssetId": "Logo",
         "backgroundAssetId": "Background",
-        "productAssetId": "Product picture"
+        "productAssetId": "Product picture",
+        "earnedStampAssetId": "Stamp (earned)",
+        "unearnedStampAssetId": "Stamp (not yet earned)"
       },
       "kinds": {
         "card_logo": "Logo",
         "card_background": "Background",
-        "reward_image": "Product picture"
+        "reward_image": "Product picture",
+        "card_stamp": "Stamp image"
       },
       "uploadKind": "Image type",
       "uploadFile": "Choose an image",
@@ -1600,7 +1603,8 @@
         "TOO_LARGE": "This image is too large for this type.",
         "NO_FILE": "Choose an image first.",
         "FAILED": "The upload failed. Please try again."
-      }
+      },
+      "stampHint": "A custom stamp needs both pictures: earned and not yet earned. If either is missing, your icon is used."
     }
   },
   "directory": {

@@ -5,7 +5,7 @@ export const CARD_LAYOUTS = ['classic', 'banner', 'centered', 'split', 'compact'
 export const CARD_TYPOGRAPHY = ['sans', 'serif', 'rounded', 'display'] as const;
 
 /** The image slots a business may fill, and the asset kind each accepts (matches the API's SLOT_KIND). Asset ids only; never a link. */
-export const ASSET_SLOTS = { logoAssetId: 'card_logo', backgroundAssetId: 'card_background', productAssetId: 'reward_image' } as const;
+export const ASSET_SLOTS = { logoAssetId: 'card_logo', backgroundAssetId: 'card_background', productAssetId: 'reward_image', earnedStampAssetId: 'card_stamp', unearnedStampAssetId: 'card_stamp' } as const;
 export type AssetSlot = keyof typeof ASSET_SLOTS;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -26,6 +26,9 @@ export interface CardDesignValues {
   logoAssetId?: string | undefined;
   backgroundAssetId?: string | undefined;
   productAssetId?: string | undefined;
+  /** Custom stamp art. Both or neither: the API rejects a design with only an earned image. Purely presentational. */
+  earnedStampAssetId?: string | undefined;
+  unearnedStampAssetId?: string | undefined;
 }
 
 export interface CardDesignDto {

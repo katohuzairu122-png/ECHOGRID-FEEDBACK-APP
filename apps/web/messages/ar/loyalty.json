@@ -1581,12 +1581,15 @@
       "slots": {
         "logoAssetId": "الشعار",
         "backgroundAssetId": "الخلفية",
-        "productAssetId": "صورة المنتج"
+        "productAssetId": "صورة المنتج",
+        "earnedStampAssetId": "الطابع (مكتسب)",
+        "unearnedStampAssetId": "الطابع (غير مكتسب بعد)"
       },
       "kinds": {
         "card_logo": "الشعار",
         "card_background": "الخلفية",
-        "reward_image": "صورة المنتج"
+        "reward_image": "صورة المنتج",
+        "card_stamp": "صورة الطابع"
       },
       "uploadKind": "نوع الصورة",
       "uploadFile": "اختر صورة",
@@ -1600,7 +1603,8 @@
         "TOO_LARGE": "هذه الصورة كبيرة جدًا لهذا النوع.",
         "NO_FILE": "اختر صورة أولًا.",
         "FAILED": "فشل الرفع. حاول مرة أخرى."
-      }
+      },
+      "stampHint": "يحتاج الطابع المخصص إلى الصورتين: المكتسب وغير المكتسب بعد. إذا غابت إحداهما تُستخدم أيقونتك."
     }
   },
   "directory": {

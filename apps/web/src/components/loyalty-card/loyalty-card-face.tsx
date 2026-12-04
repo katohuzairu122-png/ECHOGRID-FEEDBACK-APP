@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { CardFaceDesign, StampCardState } from '@echo-grid-feedback/shared-types';
 import { LogoMark } from '@/components/brand/logo';
+import { StampImage } from './stamp-image';
 
 /**
  * OD-37: the ONE presentational card face, shared by the customer's card and the business's customization preview. It renders appearance only (a visual
@@ -17,7 +18,7 @@ export interface CardFaceLabels {
   poweredBy: string;
   qr?: string | undefined;
 }
-export interface CardFaceImages { logo?: string | undefined; background?: string | undefined; product?: string | undefined }
+export interface CardFaceImages { logo?: string | undefined; background?: string | undefined; product?: string | undefined; earnedStamp?: string | undefined; unearnedStamp?: string | undefined }
 
 const FONT: Record<CardFaceDesign['typography'], CSSProperties> = {
   sans: { fontFamily: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
@@ -48,7 +49,8 @@ function Glyph({ name, colour }: { name: string; colour: string }) {
   );
 }
 
-function Stamps({ design, stamps, threshold, redeemed }: { design: CardFaceDesign; stamps: number; threshold: number; redeemed: boolean }) {
+function Stamps({ design, stamps, threshold, redeemed, images }: { design: CardFaceDesign; stamps: number; threshold: number; redeemed: boolean; images?: CardFaceImages | undefined }) {
+  const art = images?.earnedStamp && images.unearnedStamp ? { earned: images.earnedStamp, unearned: images.unearnedStamp } : null;
   const total = Math.max(1, Math.min(20, threshold));
   const filled = Math.min(total, stamps);
   const per = total <= 6 ? total : total <= 10 ? Math.ceil(total / 2) : Math.ceil(total / 3);
@@ -56,9 +58,15 @@ function Stamps({ design, stamps, threshold, redeemed }: { design: CardFaceDesig
     <ol className="grid w-full min-w-0 gap-1.5" style={{ gridTemplateColumns: `repeat(${per}, minmax(0, 1fr))` }} data-testid="card-stamps" aria-hidden="true">
       {Array.from({ length: total }, (_, i) => {
         const on = i < filled;
-        return (
+        const icon = (
           <li key={i} data-filled={on} className="flex aspect-square items-center justify-center rounded-full border-2" style={{ borderColor: design.accentColor, backgroundColor: on ? design.accentColor : 'transparent', opacity: redeemed ? 0.55 : 1 }}>
             {on ? <Glyph name={design.stampIcon} colour={design.backgroundColor} /> : null}
+          </li>
+        );
+        if (!art) return icon;
+        return (
+          <li key={i} data-filled={on} data-custom-stamp="" className="flex aspect-square items-center justify-center overflow-hidden rounded-full" style={{ opacity: redeemed ? 0.55 : 1 }}>
+            <StampImage src={on ? art.earned : art.unearned} fallback={<span className="flex h-full w-full items-center justify-center rounded-full border-2" style={{ borderColor: design.accentColor, backgroundColor: on ? design.accentColor : 'transparent' }}>{on ? <Glyph name={design.stampIcon} colour={design.backgroundColor} /> : null}</span>} />
           </li>
         );
       })}
@@ -113,7 +121,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
     design.progressStyle === 'ring' ? <Ring design={design} fraction={fraction} label={`${Math.min(stamps, threshold)}/${threshold}`} />
     : design.progressStyle === 'progress_bar' ? <Bar design={design} fraction={fraction} />
     : threshold > 20 ? <Bar design={design} fraction={fraction} />
-    : <Stamps design={design} stamps={stamps} threshold={threshold} redeemed={redeemed} />;
+    : <Stamps design={design} stamps={stamps} threshold={threshold} redeemed={redeemed} images={images} />;
   const header = (
     <div className={layout === 'centered' ? 'flex flex-col items-center gap-2 text-center' : 'flex items-center gap-3'}>
       {images?.logo ? <img src={images.logo} alt="" className="h-9 w-9 rounded-md object-contain" /> : null}

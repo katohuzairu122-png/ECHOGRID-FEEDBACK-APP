@@ -179,6 +179,6 @@ export interface CustomerProgrammeCardDto {
   /** The published visual design of this programme's card, or null (the app then uses its default look). */
   design?: CardFaceDesign | null;
   /** Which image slots of the published design have a ready image to show (fetched via the programme media route; never an asset id). */
-  imageSlots?: ('logo' | 'background' | 'product')[];
+  imageSlots?: ('logo' | 'background' | 'product' | 'earned_stamp' | 'unearned_stamp')[];
   earnedRewards: { rewardName: string; expiresAt: string | null }[];
 }

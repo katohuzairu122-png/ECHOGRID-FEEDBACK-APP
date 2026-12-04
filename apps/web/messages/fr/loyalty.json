@@ -1581,12 +1581,15 @@
       "slots": {
         "logoAssetId": "Logo",
         "backgroundAssetId": "Arrière-plan",
-        "productAssetId": "Photo de produit"
+        "productAssetId": "Photo de produit",
+        "earnedStampAssetId": "Tampon (obtenu)",
+        "unearnedStampAssetId": "Tampon (pas encore obtenu)"
       },
       "kinds": {
         "card_logo": "Logo",
         "card_background": "Arrière-plan",
-        "reward_image": "Photo de produit"
+        "reward_image": "Photo de produit",
+        "card_stamp": "Image de tampon"
       },
       "uploadKind": "Type d'image",
       "uploadFile": "Choisir une image",
@@ -1600,7 +1603,8 @@
         "TOO_LARGE": "Cette image est trop volumineuse pour ce type.",
         "NO_FILE": "Choisissez d'abord une image.",
         "FAILED": "Le téléversement a échoué. Veuillez réessayer."
-      }
+      },
+      "stampHint": "Un tampon personnalisé nécessite les deux images : obtenu et pas encore obtenu. Si l'une manque, votre icône est utilisée."
     }
   },
   "directory": {

@@ -16,7 +16,7 @@ describe('card designer form (CONT-01)', () => {
   it('emits only well-formed asset ids for the three image slots, and never extra keys or links', () => {
     const ID = '6f0f1c5e-0000-4000-8000-0000000000a1';
     const d = buildDesignFromForm(form({ programmeName: 'x', logoAssetId: ID, backgroundAssetId: 'https://evil.example/x.png', productAssetId: 'abcdefgh12', earnedStampAssetId: ID, evil: '1' }));
-    expect(Object.keys(d).sort()).toEqual(['accentColor', 'backgroundColor', 'layout', 'logoAssetId', 'progressStyle', 'programmeName', 'showQr', 'showRewardAvailability', 'showTier', 'stampIcon', 'termsText', 'textColor', 'typography'].sort());
+    expect(Object.keys(d).sort()).toEqual(['accentColor', 'backgroundColor', 'earnedStampAssetId', 'layout', 'logoAssetId', 'progressStyle', 'programmeName', 'showQr', 'showRewardAvailability', 'showTier', 'stampIcon', 'termsText', 'textColor', 'typography'].sort());
     expect(d.logoAssetId).toBe(ID);
     expect(JSON.stringify(d)).not.toContain('evil');
   });

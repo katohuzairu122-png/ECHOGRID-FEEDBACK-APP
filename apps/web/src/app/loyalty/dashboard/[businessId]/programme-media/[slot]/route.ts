@@ -4,11 +4,11 @@ import { getCustomerToken } from '@/lib/customer-session';
 
 /**
  * OD-37: same-origin delivery of one image of the business's PUBLISHED card design to the signed-in customer's own browser. The browser cannot carry the
- * customer's bearer token to the API, so this handler does, for exactly one API path (the programme media route). Only three slot names and a UUID
+ * customer's bearer token to the API, so this handler does, for exactly one API path (the programme media route). Only five slot names and a UUID
  * business id are accepted, nothing else is forwarded, and only an image comes back, private and nosniff. Any failure is a plain 404 so a customer's card
  * simply shows without the image.
  */
-const SLOTS = new Set(['logo', 'background', 'product']);
+const SLOTS = new Set(['logo', 'background', 'product', 'earned_stamp', 'unearned_stamp']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const notFound = () => new NextResponse(null, { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
 

@@ -1581,12 +1581,15 @@
       "slots": {
         "logoAssetId": "Logotipo",
         "backgroundAssetId": "Fondo",
-        "productAssetId": "Imagen de producto"
+        "productAssetId": "Imagen de producto",
+        "earnedStampAssetId": "Sello (obtenido)",
+        "unearnedStampAssetId": "Sello (aún no obtenido)"
       },
       "kinds": {
         "card_logo": "Logotipo",
         "card_background": "Fondo",
-        "reward_image": "Imagen de producto"
+        "reward_image": "Imagen de producto",
+        "card_stamp": "Imagen de sello"
       },
       "uploadKind": "Tipo de imagen",
       "uploadFile": "Elige una imagen",
@@ -1600,7 +1603,8 @@
         "TOO_LARGE": "Esta imagen es demasiado grande para este tipo.",
         "NO_FILE": "Elige primero una imagen.",
         "FAILED": "La subida falló. Inténtalo de nuevo."
-      }
+      },
+      "stampHint": "Un sello personalizado necesita ambas imágenes: obtenido y aún no obtenido. Si falta alguna, se usa tu icono."
     }
   },
   "directory": {

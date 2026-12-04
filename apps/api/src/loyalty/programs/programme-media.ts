@@ -2,9 +2,9 @@
  * OD-37: the image slots of a published card design that a CUSTOMER's card may show, and the design key each one reads. The customer never names an asset:
  * they ask for a slot, and the server resolves it from the business's own published design (tenant-scoped, ready assets only).
  */
-export const MEDIA_SLOTS = ['logo', 'background', 'product'] as const;
+export const MEDIA_SLOTS = ['logo', 'background', 'product', 'earned_stamp', 'unearned_stamp'] as const;
 export type MediaSlot = (typeof MEDIA_SLOTS)[number];
-const DESIGN_KEY: Record<MediaSlot, string> = { logo: 'logoAssetId', background: 'backgroundAssetId', product: 'productAssetId' };
+const DESIGN_KEY: Record<MediaSlot, string> = { logo: 'logoAssetId', background: 'backgroundAssetId', product: 'productAssetId', earned_stamp: 'earnedStampAssetId', unearned_stamp: 'unearnedStampAssetId' };
 
 export const isMediaSlot = (v: string): v is MediaSlot => (MEDIA_SLOTS as readonly string[]).includes(v);
 

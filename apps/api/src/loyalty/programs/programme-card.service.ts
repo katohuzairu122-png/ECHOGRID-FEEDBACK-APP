@@ -94,7 +94,9 @@ async function readyImageSlots(db: Database, businessId: string, programId: stri
   if (ids.length === 0) return [];
   const ready = await db.select({ id: businessAssets.id }).from(businessAssets).where(and(eq(businessAssets.businessId, businessId), eq(businessAssets.status, 'ready'), inArray(businessAssets.id, ids)));
   const readyIds = new Set(ready.map((r) => r.id));
-  return MEDIA_SLOTS.filter((slot) => { const id = mediaAssetIdFor(design, slot); return id !== null && readyIds.has(id); });
+  const slots = MEDIA_SLOTS.filter((slot) => { const id = mediaAssetIdFor(design, slot); return id !== null && readyIds.has(id); });
+  // Custom stamp art is all-or-nothing: if either image is missing or removed, neither is offered and the card falls back to its stamp icon.
+  return slots.includes('earned_stamp') && slots.includes('unearned_stamp') ? slots : slots.filter((s) => s !== 'earned_stamp' && s !== 'unearned_stamp');
 }
 
 /** The ready asset behind one image slot of the business's published design for its active programme, or null. Used only by the customer media route. */

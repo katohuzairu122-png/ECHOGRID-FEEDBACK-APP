@@ -44,8 +44,12 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
     const a = upload.asset;
     if (!a) return;
     setLibrary((l) => (l.some((x) => x.id === a.id) ? l : [a, ...l]));
-    const slot = (Object.keys(ASSET_SLOTS) as AssetSlot[]).find((k) => ASSET_SLOTS[k] === a.kind);
-    if (slot) setValues((v) => ({ ...v, [slot]: a.id }));
+    const slots = (Object.keys(ASSET_SLOTS) as AssetSlot[]).filter((k) => ASSET_SLOTS[k] === a.kind);
+    // A stamp image fills the earned slot first, then the unearned one.
+    setValues((v) => {
+      const slot = slots.find((k) => !v[k]) ?? slots[0];
+      return slot ? { ...v, [slot]: a.id } : v;
+    });
   }, [upload.asset]);
   const preview = (slot: AssetSlot) => (values[slot] ? `/dashboard/loyalty/card/asset/${values[slot]}` : undefined);
 
@@ -140,6 +144,7 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
                 </Select>
               </div>
             ))}
+            <p className="text-xs text-neutral-500" data-testid="stamp-hint">{t('assets.stampHint')}</p>
           </fieldset>
         ) : (
           <p className="text-xs text-neutral-500" data-testid="assets-unavailable">{t('assets.unavailable')}</p>
@@ -184,7 +189,7 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
         <div data-testid="card-preview" style={{ backgroundColor: values.backgroundColor }} className="rounded-2xl">
           <LoyaltyCardFace
             sample
-            images={{ logo: preview('logoAssetId'), background: preview('backgroundAssetId'), product: preview('productAssetId') }}
+            images={{ logo: preview('logoAssetId'), background: preview('backgroundAssetId'), product: preview('productAssetId'), earnedStamp: preview('earnedStampAssetId'), unearnedStamp: preview('unearnedStampAssetId') }}
             design={{ ...values, programmeName: values.programmeName || t('previewName') }}
             state={previewState}
             stamps={sampleStamps(previewState)}
