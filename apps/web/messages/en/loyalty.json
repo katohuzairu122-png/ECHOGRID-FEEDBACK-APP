@@ -359,7 +359,13 @@
           "count": "{stamps} of {threshold} stamps",
           "reward": "Complete the card to earn: {reward}",
           "expires": "Stamps valid until {date}",
-          "completed": "Cards completed: {count}"
+          "completed": "Cards completed: {count}",
+          "state": {
+            "new": "Start collecting stamps",
+            "in_progress": "Collecting",
+            "reward_ready": "Reward ready",
+            "redeemed": "Reward received"
+          }
         },
         "milestones": {
           "current": {
@@ -373,7 +379,15 @@
             "visits": "At {value} visits: {reward}"
           },
           "achieved": "Earned",
-          "locked": "Not yet"
+          "locked": "Not yet",
+          "count": "{earned} of {total} milestones earned",
+          "next": "Next milestone reward: {reward}",
+          "state": {
+            "new": "Start earning milestones",
+            "in_progress": "Working toward a milestone",
+            "reward_ready": "Reward ready",
+            "redeemed": "All milestones earned"
+          }
         },
         "streak": {
           "progress": {
@@ -384,6 +398,12 @@
           "grace": {
             "day": "You can miss up to {count} day(s) without losing your streak.",
             "week": "You can miss up to {count} week(s) without losing your streak."
+          },
+          "state": {
+            "new": "Start your streak",
+            "in_progress": "Streak going",
+            "reward_ready": "Reward ready",
+            "redeemed": "Streak reward received"
           }
         },
         "missions": {
@@ -399,13 +419,26 @@
             "completed": "Completed",
             "expired": "Time ran out"
           },
-          "ends": "ends {date}"
+          "ends": "ends {date}",
+          "count": "{completed} of {total} missions complete",
+          "state": {
+            "new": "Start your first mission",
+            "in_progress": "Missions under way",
+            "reward_ready": "Reward ready",
+            "redeemed": "All missions complete"
+          }
         },
         "offpeak": {
           "intro": "Earn extra points at these times:",
           "multiplier": "{value}× points",
           "bonus": "+{points} bonus points",
-          "until": "Offer runs until {date}"
+          "until": "Offer runs until {date}",
+          "state": {
+            "in_progress": "Off-peak bonus active",
+            "reward_ready": "Reward ready"
+          },
+          "headline": "Earn extra at these times",
+          "badge": "Offer on"
         },
         "days": {
           "sun": "Sun",
@@ -420,6 +453,19 @@
           "title": "Rewards waiting for you",
           "hint": "Show this screen to the cashier to receive them.",
           "expires": "use by {date}"
+        },
+        "poweredBy": "Powered by Tentaship",
+        "points": {
+          "count": "{points} of {target} points",
+          "reward": "Next reward: {reward}",
+          "rewardAll": "All rewards unlocked: {reward}",
+          "state": {
+            "new": "Start earning points",
+            "in_progress": "Earning points",
+            "reward_ready": "Reward ready",
+            "redeemed": "Reward received"
+          },
+          "figure": "{points} points"
         }
       }
     },
@@ -1011,6 +1057,17 @@
       "codesRevoked": "Recovery codes revoked.",
       "revokeRecoveryCodes": "Revoke recovery codes",
       "saveCodesTitle": "Save your recovery codes"
+    },
+    "cardQr": {
+      "show": "Show QR",
+      "title": "Your customer QR",
+      "description": "Show this code to the cashier so the business can find your account.",
+      "note": "This QR only identifies you. A scan alone is not proof of purchase and never issues points, stamps or rewards; the business must record the activity.",
+      "loading": "Loading your QR…",
+      "unavailable": "Your QR is unavailable right now. Check your connection and try again.",
+      "unauthorized": "Please sign in again to show your QR.",
+      "retry": "Try again",
+      "close": "Close"
     }
   },
   "programmes": {
@@ -1426,7 +1483,10 @@
       "showTier": "Tier",
       "showRewardAvailability": "Reward availability",
       "showQr": "QR code",
-      "terms": "Programme terms"
+      "terms": "Programme terms",
+      "layout": "Layout",
+      "typography": "Typography",
+      "previewState": "Preview state"
     },
     "actions": {
       "check": "Check design",
@@ -1484,6 +1544,67 @@
         "fresh": "Fresh",
         "minimal": "Minimal"
       }
+    },
+    "layouts": {
+      "classic": "Classic",
+      "banner": "Banner",
+      "centered": "Centered",
+      "split": "Split",
+      "compact": "Compact"
+    },
+    "typography": {
+      "sans": "Clean sans",
+      "serif": "Classic serif",
+      "rounded": "Friendly rounded",
+      "display": "Bold display"
+    },
+    "previewStates": {
+      "new": "New card",
+      "in_progress": "In progress",
+      "reward_ready": "Reward ready",
+      "redeemed": "Redeemed"
+    },
+    "previewCount": "{stamps} of {threshold} stamps",
+    "poweredBy": "Powered by Tentaship",
+    "stateLabels": {
+      "new": "Start collecting stamps",
+      "in_progress": "Collecting",
+      "reward_ready": "Reward ready",
+      "redeemed": "Reward received"
+    },
+    "previewRewardSample": "Sample reward",
+    "assets": {
+      "title": "Images",
+      "hint": "Add your logo, a background and a product picture. Pick from images you have uploaded, or upload a new one (PNG, JPEG or WebP). Images appear on your customers' cards only after you publish.",
+      "none": "None",
+      "unavailable": "Image upload is not available yet. Colours, layout and text still work.",
+      "slots": {
+        "logoAssetId": "Logo",
+        "backgroundAssetId": "Background",
+        "productAssetId": "Product picture",
+        "earnedStampAssetId": "Stamp (earned)",
+        "unearnedStampAssetId": "Stamp (not yet earned)"
+      },
+      "kinds": {
+        "card_logo": "Logo",
+        "card_background": "Background",
+        "reward_image": "Product picture",
+        "card_stamp": "Stamp image"
+      },
+      "uploadKind": "Image type",
+      "uploadFile": "Choose an image",
+      "upload": "Upload",
+      "uploaded": "Image uploaded. Select it above.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "Choose a business first.",
+        "UNAVAILABLE": "Image upload is not available yet.",
+        "INVALID": "This image cannot be accepted.",
+        "TOO_LARGE": "This image is too large for this type.",
+        "NO_FILE": "Choose an image first.",
+        "FAILED": "The upload failed. Please try again."
+      },
+      "stampHint": "A custom stamp needs both pictures: earned and not yet earned. If either is missing, your icon is used."
     }
   },
   "directory": {

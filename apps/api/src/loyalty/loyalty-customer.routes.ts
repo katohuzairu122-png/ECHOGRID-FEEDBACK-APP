@@ -37,7 +37,10 @@ import { toCustomerLoyaltyAccountDto } from '../customer-relationships/membershi
 import { signCustomerQrToken, CUSTOMER_QR_TOKEN_TTL_SECONDS } from '../qr/customer-qr-token';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
 import { customerRecentActivity } from './customer-recent-activity.service';
-import { customerProgrammeCard } from './programs/programme-card.service';
+import { customerProgrammeCard, programmeMediaAsset } from './programs/programme-card.service';
+import { isMediaSlot } from './programs/programme-media';
+import { isBusinessAssetsEnabled } from '../assets/business-asset-flag';
+import { R2AssetStore } from '../assets/r2-asset-store';
 import { CustomerRepository } from '../repositories/customer.repository';
 import { CustomerCredentialRepository } from '../repositories/customer-credential.repository';
 import { maskPhone } from './customer-lookup.service';
@@ -166,6 +169,26 @@ loyaltyCustomerRoutes.get('/accounts/:businessId', async (c) => {
 loyaltyCustomerRoutes.get('/accounts/:businessId/programme', async (c) => {
   const businessId = z.uuid().parse(c.req.param('businessId'));
   return withDb(c, async (db) => ok(c, await customerProgrammeCard(db, { customerId: c.get('customerId'), businessId })));
+});
+
+/**
+ * OD-37: one image of the business's PUBLISHED card design (logo, background or product), for the customer's own card. The customer names a slot, never an
+ * asset: the server resolves it from the active programme's published design, tenant-scoped, ready assets only, checksum re-verified. Same switch as the
+ * business image routes (a generic 404 when off); private and nosniff.
+ */
+loyaltyCustomerRoutes.get('/accounts/:businessId/programme/media/:slot', async (c) => {
+  if (!isBusinessAssetsEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const businessId = z.uuid().safeParse(c.req.param('businessId'));
+  const slot = c.req.param('slot');
+  if (!businessId.success || !isMediaSlot(slot)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  if (!c.env.ASSET_BUCKET) throw new AppError('Image storage is not configured.', 503, 'STORAGE_NOT_CONFIGURED');
+  const store = new R2AssetStore(c.env.ASSET_BUCKET);
+  const asset = await withDb(c, (db) => programmeMediaAsset(db, { customerId: c.get('customerId'), businessId: businessId.data, slot }));
+  if (!asset) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const object = await store.get({ businessId: asset.businessId, assetId: asset.id }).catch(() => { throw new AppError('Image storage failed.', 503, 'STORAGE_FAILED'); });
+  if (!object) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  if (object.checksum !== asset.sha256) throw new AppError('Image storage failed.', 500, 'STORAGE_FAILED');
+  return c.body(object.bytes as unknown as ArrayBuffer, 200, { 'Content-Type': asset.contentType, 'Cache-Control': 'private, max-age=300', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; sandbox" });
 });
 
 // Second entry point to the same join as POST /customer-memberships/join, which

@@ -93,10 +93,92 @@ export function programmeCardView(
   }
 }
 
+/**
+ * OD-37: the visual-only part of a published card design that a customer's card may use. No asset references (business images are delivered
+ * separately once public media delivery exists), no rule, balance or threshold. Appearance is separate from programme rules.
+ */
+export interface CardFaceDesign {
+  programmeName: string;
+  backgroundColor: string;
+  textColor: string;
+  accentColor: string;
+  stampIcon: string;
+  progressStyle: 'stamps_grid' | 'progress_bar' | 'ring';
+  layout: 'classic' | 'banner' | 'centered' | 'split' | 'compact';
+  typography: 'sans' | 'serif' | 'rounded' | 'display';
+  showRewardAvailability: boolean;
+  showQr: boolean;
+  termsText: string;
+}
+
+export type StampCardState = 'new' | 'in_progress' | 'reward_ready' | 'redeemed';
+
+/**
+ * The state of a stamp card, derived ONLY from authoritative service data: stamps held, the threshold, completed cards, and whether an earned reward is
+ * waiting for this customer. `redeemed`: a card was completed before, the new card has no stamps yet and nothing is waiting, so the last reward was received.
+ */
+export function stampCardState(v: { stamps: number; threshold: number; completedCards: number }, rewardWaiting: boolean): StampCardState {
+  if (rewardWaiting || (v.threshold > 0 && v.stamps >= v.threshold)) return 'reward_ready';
+  if (v.stamps > 0) return 'in_progress';
+  return v.completedCards > 0 ? 'redeemed' : 'new';
+}
+
+/**
+ * OD-37 (LP-07): missions card state. `reward_ready` = an earned reward waits; `redeemed` = every mission completed and nothing waits;
+ * `in_progress` = a mission is under way or one was completed; `new` = nothing started (expired missions do not count as progress).
+ */
+export function missionsCardState(v: { missions: { status: 'not_started' | 'active' | 'completed' | 'expired' }[] }, rewardWaiting: boolean): StampCardState {
+  if (rewardWaiting) return 'reward_ready';
+  const done = v.missions.filter((m) => m.status === 'completed').length;
+  if (v.missions.length > 0 && done === v.missions.length) return 'redeemed';
+  return done > 0 || v.missions.some((m) => m.status === 'active') ? 'in_progress' : 'new';
+}
+
+/** OD-37 (LP-06): off-peak card state. Off-peak earning has no per-customer progress: `reward_ready` when an earned reward waits, otherwise the offer is `in_progress` (active). */
+export function offpeakCardState(rewardWaiting: boolean): StampCardState {
+  return rewardWaiting ? 'reward_ready' : 'in_progress';
+}
+
+/** OD-37 (LP-04): milestone card state. `redeemed` = every milestone earned and nothing waiting; `new` = nothing counted yet. */
+export function milestoneCardState(v: { current: string; ladder: { achieved: boolean }[] }, rewardWaiting: boolean): StampCardState {
+  const earned = v.ladder.filter((m) => m.achieved).length;
+  if (rewardWaiting) return 'reward_ready';
+  if (v.ladder.length > 0 && earned === v.ladder.length) return 'redeemed';
+  return earned > 0 || Number.parseFloat(v.current.replace(/[^0-9.]/g, '')) > 0 ? 'in_progress' : 'new';
+}
+
+/** OD-37 (LP-05): streak card state. `redeemed` = a streak was completed before, the new streak has not started and nothing waits. */
+export function streakCardState(v: { streak: number; required: number; completedStreaks: number }, rewardWaiting: boolean): StampCardState {
+  if (rewardWaiting || (v.required > 0 && v.streak >= v.required)) return 'reward_ready';
+  if (v.streak > 0) return 'in_progress';
+  return v.completedStreaks > 0 ? 'redeemed' : 'new';
+}
+
+/**
+ * OD-37 (LP-02 / LP-03): the next reward a points balance is working toward, from the authoritative reward list: the cheapest reward the customer cannot yet
+ * afford, else (everything affordable) the cheapest reward. Null when no reward has a points cost.
+ */
+export function pointsTarget(rewards: { name: string; pointsCost: number | null; status?: string }[], points: number): { name: string; target: number; cheapest: number } | null {
+  const costed = rewards.filter((r) => r.pointsCost != null && r.pointsCost > 0 && (r.status === undefined || r.status === 'active')).sort((a, b) => a.pointsCost! - b.pointsCost!);
+  const next = costed.find((r) => r.pointsCost! > points) ?? costed[0];
+  return next ? { name: next.name, target: next.pointsCost!, cheapest: costed[0]!.pointsCost! } : null;
+}
+
+/** The state of a points card from authoritative data only: balance, the cheapest reward's cost, whether an earned entitlement waits, and whether a reward was redeemed before. */
+export function pointsCardState(v: { points: number; cheapest: number | null; rewardWaiting: boolean; redeemedBefore: boolean }): StampCardState {
+  if (v.rewardWaiting || (v.cheapest != null && v.cheapest > 0 && v.points >= v.cheapest)) return 'reward_ready';
+  if (v.points > 0) return 'in_progress';
+  return v.redeemedBefore ? 'redeemed' : 'new';
+}
+
 /** The JSON a customer's browser receives (dates as ISO strings). */
 export interface CustomerProgrammeCardDto {
   /** The business currency, for formatting spend thresholds. */
   currency: string;
   programme: { type: string; view: ProgrammeCardView; rewardNames: Record<string, string> } | null;
+  /** The published visual design of this programme's card, or null (the app then uses its default look). */
+  design?: CardFaceDesign | null;
+  /** Which image slots of the published design have a ready image to show (fetched via the programme media route; never an asset id). */
+  imageSlots?: ('logo' | 'background' | 'product' | 'earned_stamp' | 'unearned_stamp')[];
   earnedRewards: { rewardName: string; expiresAt: string | null }[];
 }

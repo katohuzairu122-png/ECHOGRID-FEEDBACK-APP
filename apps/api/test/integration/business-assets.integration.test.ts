@@ -36,7 +36,7 @@ describe.skipIf(!process.env.DATABASE_URL)('business assets (integration)', () =
 
   it('refuses a malformed hash and a duplicate live upload of the same content', async () => {
     await expect(service.registerPending(bizA, bizA, { kind: 'card_logo', sha256: 'XYZ', verdict })).rejects.toMatchObject({ cause: { constraint: 'business_assets_sha256_check' } });
-    await expect(service.registerPending(bizA, bizA, { kind: 'card_logo', sha256: hash(1), verdict })).rejects.toMatchObject({ cause: { constraint: 'business_assets_business_hash_kind_uq' } });
+    await expect(service.registerPending(bizA, bizA, { kind: 'card_logo', sha256: hash(1), verdict })).rejects.toMatchObject({ code: 'ASSET_DUPLICATE', status: 409 }); // the unique index still guards; the caller gets a clear conflict, not a 500
     expect(await service.registerPending(bizB, bizB, { kind: 'card_logo', sha256: hash(1), verdict })).toMatchObject({ status: 'pending' });
   });
 

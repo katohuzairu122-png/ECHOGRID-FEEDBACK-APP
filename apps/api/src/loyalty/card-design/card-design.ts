@@ -13,7 +13,18 @@ export type StampIcon = (typeof STAMP_ICONS)[number];
 export const PROGRESS_STYLES = ['stamps_grid', 'progress_bar', 'ring'] as const;
 export type ProgressStyle = (typeof PROGRESS_STYLES)[number];
 
+/** OD-37: layout and typography choices. Presentation only; no rule, balance or threshold lives here. */
+export const CARD_LAYOUTS = ['classic', 'banner', 'centered', 'split', 'compact'] as const;
+export type CardLayout = (typeof CARD_LAYOUTS)[number];
+export const CARD_TYPOGRAPHY = ['sans', 'serif', 'rounded', 'display'] as const;
+export type CardTypography = (typeof CARD_TYPOGRAPHY)[number];
+
 export interface CardDesign {
+  /** Optional in stored/legacy designs; normalized to `classic` and `sans`. */
+  layout: CardLayout;
+  typography: CardTypography;
+  /** Optional business-owned product/reward image (a `reward_image` asset). */
+  productAssetId?: string;
   programmeName: string;
   logoAssetId?: string;
   backgroundColor: string;
@@ -34,7 +45,7 @@ export interface CardDesign {
 
 export const CARD_DESIGN_KEYS = [
   'programmeName', 'logoAssetId', 'backgroundColor', 'textColor', 'accentColor', 'stampIcon', 'earnedStampAssetId', 'unearnedStampAssetId',
-  'backgroundAssetId', 'progressStyle', 'showTier', 'showRewardAvailability', 'showQr', 'termsText',
+  'backgroundAssetId', 'productAssetId', 'layout', 'typography', 'progressStyle', 'showTier', 'showRewardAvailability', 'showQr', 'termsText',
 ] as const;
 
 export const CARD_LIMITS = { nameMax: 40, termsMax: 600, minTextContrast: 4.5, minAccentContrast: 3 } as const;
@@ -96,12 +107,15 @@ export function validateCardDesign(input: Record<string, unknown>): CardDesign {
     if (typeof v !== 'string' || !(allowed as readonly string[]).includes(v)) throw new CardDesignError(`${key} is not an allowed choice`);
     return v as T;
   };
+  const pickOr = <T extends string>(key: string, allowed: readonly T[], fallback: T): T => (input[key] === undefined ? fallback : pick(key, allowed));
   const flag = (key: string): boolean => {
     if (typeof input[key] !== 'boolean') throw new CardDesignError(`${key} must be true or false`);
     return input[key] as boolean;
   };
 
   const design: CardDesign = {
+    layout: pickOr('layout', CARD_LAYOUTS, 'classic'),
+    typography: pickOr('typography', CARD_TYPOGRAPHY, 'sans'),
     programmeName: plainText(input.programmeName, 'programmeName', CARD_LIMITS.nameMax, 1),
     backgroundColor: colour('backgroundColor'),
     textColor: colour('textColor'),
@@ -113,7 +127,7 @@ export function validateCardDesign(input: Record<string, unknown>): CardDesign {
     showQr: flag('showQr'),
     termsText: plainText(input.termsText, 'termsText', CARD_LIMITS.termsMax),
   };
-  for (const key of ['logoAssetId', 'earnedStampAssetId', 'unearnedStampAssetId', 'backgroundAssetId'] as const) {
+  for (const key of ['logoAssetId', 'earnedStampAssetId', 'unearnedStampAssetId', 'backgroundAssetId', 'productAssetId'] as const) {
     const v = asset(key);
     if (v !== undefined) design[key] = v;
   }
@@ -134,7 +148,7 @@ export interface PublishCheck { ok: boolean; problems: string[] }
  */
 export function checkPublishable(design: CardDesign, ownedAssetIds: ReadonlySet<string>, programmeStatus: 'draft' | 'active' | 'suspended' | 'ended'): PublishCheck {
   const problems: string[] = [];
-  for (const id of [design.logoAssetId, design.earnedStampAssetId, design.unearnedStampAssetId, design.backgroundAssetId]) {
+  for (const id of [design.logoAssetId, design.earnedStampAssetId, design.unearnedStampAssetId, design.backgroundAssetId, design.productAssetId]) {
     if (id !== undefined && !ownedAssetIds.has(id)) problems.push(`asset ${id} does not belong to this business or is unavailable`);
   }
   if (programmeStatus === 'suspended' || programmeStatus === 'ended') problems.push(`a ${programmeStatus} programme cannot publish a card`);

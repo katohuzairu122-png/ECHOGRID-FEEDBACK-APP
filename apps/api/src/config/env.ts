@@ -313,6 +313,10 @@ export interface Bindings {
   BUSINESS_ASSETS_ENABLED?: string | undefined;
   /** CONT-20: R2 bucket for business images. Intentionally NOT declared in wrangler.toml: no live bucket is provisioned without separate infrastructure authorisation. */
   ASSET_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
+  /** OD-34: confidential business-verification documents. Exact "true" enables the evidence routes; default off. */
+  VERIFICATION_EVIDENCE_ENABLED?: string | undefined;
+  /** OD-34: a SEPARATE private R2 bucket for verification documents (never the public/marketing ASSET_BUCKET). None provisioned by this change. */
+  EVIDENCE_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   /** CONT-12: B2C campaigns and customer marketing consent (synthetic delivery only). Exact "true" enables; default off. Needs migration 0127. */
   COMMUNICATIONS_ENABLED?: string | undefined;
   /** CONT-18: read-only loyalty analytics (verified vs estimate vs engagement). Exact "true" enables; default off. Needs no migration. */

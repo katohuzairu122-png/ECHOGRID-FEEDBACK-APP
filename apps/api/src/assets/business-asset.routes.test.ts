@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => {
       rows.set(id, row);
       return row;
     }
+    async findLive(businessId: string, kind: string, sha256: string) { return [...rows.values()].find((r) => r.businessId === businessId && r.kind === kind && r.sha256 === sha256 && r.status !== 'removed') ?? null; }
     async markReady(businessId: string, id: string) { const r = rows.get(id)!; if (r.businessId !== businessId) throw new Error('x'); r.status = 'ready'; return r; }
     async get(businessId: string, id: string) {
       const r = rows.get(id);
@@ -47,9 +48,11 @@ app.onError(errorHandler);
 const ctx = { waitUntil() {}, passThroughOnException() {} } as never;
 
 function png(w: number, h: number): Uint8Array {
-  const b = new Uint8Array(33);
+  const b = new Uint8Array(33 + 12 + 12); // IHDR, an IDAT and an IEND chunk (CRCs are not checked: the stripper copies chunks unchanged)
   b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
   new DataView(b.buffer).setUint32(16, w); new DataView(b.buffer).setUint32(20, h);
+  b.set([0, 0, 0, 0, 0x49, 0x44, 0x41, 0x54, 0, 0, 0, 0], 33);
+  b.set([0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x44, 0, 0, 0, 0], 45);
   return b;
 }
 const post = (env: Partial<Bindings>, body: Uint8Array, kind = 'card_logo', type = 'image/png') =>
@@ -64,6 +67,14 @@ describe('business asset routes', () => {
       const res = await app.fetch(new Request('https://x.test/assets'), { BUSINESS_ASSETS_ENABLED: v, ASSET_BUCKET: bucket } as never, ctx);
       expect(res.status).toBe(404);
     }
+  });
+  it('OD-37: uploading the same picture again for the same purpose returns the existing library item (no second object, no error)', async () => {
+    const first = await post({ ASSET_BUCKET: bucket }, png(64, 64), 'card_stamp');
+    const second = await post({ ASSET_BUCKET: bucket }, png(64, 64), 'card_stamp');
+    expect(first.status).toBe(201);
+    expect(second.status).toBe(200);
+    expect(((await second.json()) as { data: { id: string } }).data.id).toBe(((await first.json()) as { data: { id: string } }).data.id);
+    expect(bucket.objects.size).toBe(1);
   });
   it('refuses writes with 503 when no bucket is bound, and stores nothing', async () => {
     const res = await post({}, png(64, 64));

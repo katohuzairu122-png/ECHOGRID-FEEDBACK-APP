@@ -18,7 +18,8 @@ import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { Badge, Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
 import { LeaveMembership } from './leave-membership';
 import { RewardCard } from './reward-card';
-import { CustomerProgrammeCard } from '@/components/loyalty-programme-card/customer-programme-card';
+import { PointsProgrammeCard } from '@/components/loyalty-programme-card/points-programme-card';
+import { CustomerProgrammeCard, programmeImages } from '@/components/loyalty-programme-card/customer-programme-card';
 
 interface LoyaltyAccountSummary {
   account: LoyaltyAccountDto;
@@ -85,6 +86,8 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
       100
     : 100;
 
+  const pointsProgramme = programmeCard?.programme?.view.kind === 'points';
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
@@ -119,7 +122,7 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
           </div>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <p className="text-4xl font-semibold text-brand-700">{t('points', { points: account.points })}</p>
+          {pointsProgramme ? null : <p className="text-4xl font-semibold text-brand-700">{t('points', { points: account.points })}</p>}
           {sortedTiers.length > 0 && (
             <Progress
               value={progress}
@@ -136,7 +139,18 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
         </CardContent>
       </Card>
 
-      {programmeCard ? <CustomerProgrammeCard card={programmeCard} /> : null}
+      {pointsProgramme && programmeCard ? (
+        <PointsProgrammeCard
+          design={programmeCard.design}
+          images={programmeImages(programmeCard, businessId)}
+          points={account.points}
+          rewards={rewards}
+          rewardWaiting={programmeCard.earnedRewards.length > 0}
+          redeemedBefore={recentTransactions.some((tx) => tx.type === 'redemption')}
+        />
+      ) : null}
+
+      {programmeCard ? <CustomerProgrammeCard card={programmeCard} businessId={businessId} /> : null}
 
       {!canRedeem && (
         <Card>

@@ -359,7 +359,13 @@
           "count": "{stamps} de {threshold} sellos",
           "reward": "Completa la tarjeta para ganar: {reward}",
           "expires": "Sellos válidos hasta {date}",
-          "completed": "Tarjetas completadas: {count}"
+          "completed": "Tarjetas completadas: {count}",
+          "state": {
+            "new": "Empieza a reunir sellos",
+            "in_progress": "Reuniendo sellos",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa recibida"
+          }
         },
         "milestones": {
           "current": {
@@ -373,7 +379,15 @@
             "visits": "Con {value} visitas: {reward}"
           },
           "achieved": "Ganada",
-          "locked": "Aún no"
+          "locked": "Aún no",
+          "count": "{earned} de {total} hitos logrados",
+          "next": "Recompensa del próximo hito: {reward}",
+          "state": {
+            "new": "Empieza a lograr hitos",
+            "in_progress": "Avanzando hacia un hito",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Todos los hitos logrados"
+          }
         },
         "streak": {
           "progress": {
@@ -384,6 +398,12 @@
           "grace": {
             "day": "Puedes saltarte hasta {count} día(s) sin perder la racha.",
             "week": "Puedes saltarte hasta {count} semana(s) sin perder la racha."
+          },
+          "state": {
+            "new": "Empieza tu racha",
+            "in_progress": "Racha en marcha",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa de racha recibida"
           }
         },
         "missions": {
@@ -399,13 +419,26 @@
             "completed": "Completada",
             "expired": "Se acabó el tiempo"
           },
-          "ends": "termina el {date}"
+          "ends": "termina el {date}",
+          "count": "{completed} de {total} misiones completadas",
+          "state": {
+            "new": "Empieza tu primera misión",
+            "in_progress": "Misiones en curso",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Todas las misiones completadas"
+          }
         },
         "offpeak": {
           "intro": "Gana puntos extra en estos horarios:",
           "multiplier": "{value}× puntos",
           "bonus": "+{points} puntos de bonificación",
-          "until": "La oferta dura hasta el {date}"
+          "until": "La oferta dura hasta el {date}",
+          "state": {
+            "in_progress": "Bonificación en horas valle activa",
+            "reward_ready": "Recompensa lista"
+          },
+          "headline": "Gana extra en estos horarios",
+          "badge": "Oferta activa"
         },
         "days": {
           "sun": "dom",
@@ -420,6 +453,19 @@
           "title": "Recompensas que te esperan",
           "hint": "Muestra esta pantalla al cajero para recibirlas.",
           "expires": "usar antes del {date}"
+        },
+        "poweredBy": "Con tecnología de Tentaship",
+        "points": {
+          "count": "{points} de {target} puntos",
+          "reward": "Próxima recompensa: {reward}",
+          "rewardAll": "Recompensas desbloqueadas: {reward}",
+          "state": {
+            "new": "Empieza a ganar puntos",
+            "in_progress": "Ganando puntos",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa recibida"
+          },
+          "figure": "{points} puntos"
         }
       }
     },
@@ -1011,6 +1057,17 @@
       "codesRevoked": "Códigos de recuperación revocados.",
       "revokeRecoveryCodes": "Revocar códigos de recuperación",
       "saveCodesTitle": "Guarda tus códigos"
+    },
+    "cardQr": {
+      "show": "Mostrar QR",
+      "title": "Tu QR de cliente",
+      "description": "Muestra este código al cajero para que el negocio encuentre tu cuenta.",
+      "note": "Este QR solo te identifica. Un escaneo por sí solo no prueba una compra ni otorga puntos, sellos o recompensas; el negocio debe registrar la actividad.",
+      "loading": "Cargando tu QR…",
+      "unavailable": "Tu QR no está disponible ahora. Revisa tu conexión e inténtalo de nuevo.",
+      "unauthorized": "Inicia sesión de nuevo para mostrar tu QR.",
+      "retry": "Reintentar",
+      "close": "Cerrar"
     }
   },
   "programmes": {
@@ -1426,7 +1483,10 @@
       "showTier": "Nivel",
       "showRewardAvailability": "Recompensa disponible",
       "showQr": "Código QR",
-      "terms": "Condiciones del programa"
+      "terms": "Condiciones del programa",
+      "layout": "Diseño",
+      "typography": "Tipografía",
+      "previewState": "Estado de la vista previa"
     },
     "actions": {
       "check": "Comprobar diseño",
@@ -1484,6 +1544,67 @@
         "fresh": "Fresca",
         "minimal": "Minimalista"
       }
+    },
+    "layouts": {
+      "classic": "Clásico",
+      "banner": "Banner",
+      "centered": "Centrado",
+      "split": "Dividido",
+      "compact": "Compacto"
+    },
+    "typography": {
+      "sans": "Sans limpia",
+      "serif": "Serif clásica",
+      "rounded": "Redondeada amigable",
+      "display": "Display en negrita"
+    },
+    "previewStates": {
+      "new": "Tarjeta nueva",
+      "in_progress": "En curso",
+      "reward_ready": "Recompensa lista",
+      "redeemed": "Canjeada"
+    },
+    "previewCount": "{stamps} de {threshold} sellos",
+    "poweredBy": "Con tecnología de Tentaship",
+    "stateLabels": {
+      "new": "Empieza a reunir sellos",
+      "in_progress": "Reuniendo sellos",
+      "reward_ready": "Recompensa lista",
+      "redeemed": "Recompensa recibida"
+    },
+    "previewRewardSample": "Recompensa de ejemplo",
+    "assets": {
+      "title": "Imágenes",
+      "hint": "Añade tu logotipo, un fondo y una imagen de producto. Elige entre las imágenes que ya subiste o sube una nueva (PNG, JPEG o WebP). Las imágenes aparecen en las tarjetas de tus clientes solo después de publicar.",
+      "none": "Ninguna",
+      "unavailable": "La subida de imágenes aún no está disponible. Los colores, el diseño y el texto siguen funcionando.",
+      "slots": {
+        "logoAssetId": "Logotipo",
+        "backgroundAssetId": "Fondo",
+        "productAssetId": "Imagen de producto",
+        "earnedStampAssetId": "Sello (obtenido)",
+        "unearnedStampAssetId": "Sello (aún no obtenido)"
+      },
+      "kinds": {
+        "card_logo": "Logotipo",
+        "card_background": "Fondo",
+        "reward_image": "Imagen de producto",
+        "card_stamp": "Imagen de sello"
+      },
+      "uploadKind": "Tipo de imagen",
+      "uploadFile": "Elige una imagen",
+      "upload": "Subir",
+      "uploaded": "Imagen subida. Selecciónala arriba.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "Elige primero un negocio.",
+        "UNAVAILABLE": "La subida de imágenes aún no está disponible.",
+        "INVALID": "No se puede aceptar esta imagen.",
+        "TOO_LARGE": "Esta imagen es demasiado grande para este tipo.",
+        "NO_FILE": "Elige primero una imagen.",
+        "FAILED": "La subida falló. Inténtalo de nuevo."
+      },
+      "stampHint": "Un sello personalizado necesita ambas imágenes: obtenido y aún no obtenido. Si falta alguna, se usa tu icono."
     }
   },
   "directory": {

@@ -359,7 +359,13 @@
           "count": "{stamps} من {threshold} أختام",
           "reward": "أكمل البطاقة لتحصل على: {reward}",
           "expires": "الأختام صالحة حتى {date}",
-          "completed": "البطاقات المكتملة: {count}"
+          "completed": "البطاقات المكتملة: {count}",
+          "state": {
+            "new": "ابدأ بجمع الأختام",
+            "in_progress": "جارٍ الجمع",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم استلام المكافأة"
+          }
         },
         "milestones": {
           "current": {
@@ -373,7 +379,15 @@
             "visits": "عند {value} زيارات: {reward}"
           },
           "achieved": "تم الحصول عليها",
-          "locked": "ليس بعد"
+          "locked": "ليس بعد",
+          "count": "تم تحقيق {earned} من {total} مراحل",
+          "next": "مكافأة المرحلة التالية: {reward}",
+          "state": {
+            "new": "ابدأ بتحقيق المراحل",
+            "in_progress": "في الطريق إلى مرحلة",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم تحقيق جميع المراحل"
+          }
         },
         "streak": {
           "progress": {
@@ -384,6 +398,12 @@
           "grace": {
             "day": "يمكنك تفويت حتى {count} يوم دون فقدان سلسلتك.",
             "week": "يمكنك تفويت حتى {count} أسبوع دون فقدان سلسلتك."
+          },
+          "state": {
+            "new": "ابدأ سلسلتك",
+            "in_progress": "السلسلة مستمرة",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم استلام مكافأة السلسلة"
           }
         },
         "missions": {
@@ -399,13 +419,26 @@
             "completed": "مكتملة",
             "expired": "انتهى الوقت"
           },
-          "ends": "تنتهي في {date}"
+          "ends": "تنتهي في {date}",
+          "count": "اكتملت {completed} من {total} مهام",
+          "state": {
+            "new": "ابدأ مهمتك الأولى",
+            "in_progress": "مهام قيد التنفيذ",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "اكتملت جميع المهام"
+          }
         },
         "offpeak": {
           "intro": "اكسب نقاطًا إضافية في هذه الأوقات:",
           "multiplier": "نقاط ×{value}",
           "bonus": "+{points} نقاط إضافية",
-          "until": "العرض ساري حتى {date}"
+          "until": "العرض ساري حتى {date}",
+          "state": {
+            "in_progress": "مكافأة أوقات الهدوء نشطة",
+            "reward_ready": "المكافأة جاهزة"
+          },
+          "headline": "اكسب أكثر في هذه الأوقات",
+          "badge": "العرض نشط"
         },
         "days": {
           "sun": "الأحد",
@@ -420,6 +453,19 @@
           "title": "مكافآت بانتظارك",
           "hint": "أرِ هذه الشاشة للكاشير لتستلمها.",
           "expires": "استخدمها قبل {date}"
+        },
+        "poweredBy": "بدعم من Tentaship",
+        "points": {
+          "count": "{points} من {target} نقطة",
+          "reward": "المكافأة التالية: {reward}",
+          "rewardAll": "تم فتح جميع المكافآت: {reward}",
+          "state": {
+            "new": "ابدأ بجمع النقاط",
+            "in_progress": "جارٍ جمع النقاط",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "تم استلام المكافأة"
+          },
+          "figure": "{points} نقطة"
         }
       }
     },
@@ -1011,6 +1057,17 @@
       "codesRevoked": "أُبطلت رموز الاستعادة.",
       "revokeRecoveryCodes": "إبطال رموز الاستعادة",
       "saveCodesTitle": "احفظ رموزك"
+    },
+    "cardQr": {
+      "show": "عرض رمز QR",
+      "title": "رمز QR الخاص بك",
+      "description": "اعرض هذا الرمز على الكاشير ليتمكن النشاط التجاري من العثور على حسابك.",
+      "note": "يُعرّف هذا الرمز بك فقط. المسح وحده ليس دليلاً على الشراء ولا يمنح نقاطاً أو طوابع أو مكافآت؛ يجب على النشاط التجاري تسجيل النشاط.",
+      "loading": "جارٍ تحميل رمز QR…",
+      "unavailable": "رمز QR غير متاح حالياً. تحقق من اتصالك وحاول مجدداً.",
+      "unauthorized": "يرجى تسجيل الدخول مجدداً لعرض رمز QR.",
+      "retry": "حاول مرة أخرى",
+      "close": "إغلاق"
     }
   },
   "programmes": {
@@ -1426,7 +1483,10 @@
       "showTier": "المستوى",
       "showRewardAvailability": "توفر المكافأة",
       "showQr": "رمز QR",
-      "terms": "شروط البرنامج"
+      "terms": "شروط البرنامج",
+      "layout": "التخطيط",
+      "typography": "الخط",
+      "previewState": "حالة المعاينة"
     },
     "actions": {
       "check": "فحص التصميم",
@@ -1484,6 +1544,67 @@
         "fresh": "منعش",
         "minimal": "بسيط"
       }
+    },
+    "layouts": {
+      "classic": "كلاسيكي",
+      "banner": "شريط علوي",
+      "centered": "متمركز",
+      "split": "مقسّم",
+      "compact": "مدمج"
+    },
+    "typography": {
+      "sans": "خط بسيط",
+      "serif": "خط كلاسيكي",
+      "rounded": "خط مستدير ودود",
+      "display": "خط عناوين عريض"
+    },
+    "previewStates": {
+      "new": "بطاقة جديدة",
+      "in_progress": "قيد التقدم",
+      "reward_ready": "المكافأة جاهزة",
+      "redeemed": "تم الاستبدال"
+    },
+    "previewCount": "{stamps} من {threshold} أختام",
+    "poweredBy": "بدعم من Tentaship",
+    "stateLabels": {
+      "new": "ابدأ بجمع الأختام",
+      "in_progress": "جارٍ الجمع",
+      "reward_ready": "المكافأة جاهزة",
+      "redeemed": "تم استلام المكافأة"
+    },
+    "previewRewardSample": "مكافأة تجريبية",
+    "assets": {
+      "title": "الصور",
+      "hint": "أضف شعارك وخلفية وصورة منتج. اختر من الصور التي رفعتها أو ارفع صورة جديدة (PNG أو JPEG أو WebP). تظهر الصور على بطاقات عملائك بعد النشر فقط.",
+      "none": "بلا",
+      "unavailable": "رفع الصور غير متاح بعد. تعمل الألوان والتخطيط والنص كالمعتاد.",
+      "slots": {
+        "logoAssetId": "الشعار",
+        "backgroundAssetId": "الخلفية",
+        "productAssetId": "صورة المنتج",
+        "earnedStampAssetId": "الطابع (مكتسب)",
+        "unearnedStampAssetId": "الطابع (غير مكتسب بعد)"
+      },
+      "kinds": {
+        "card_logo": "الشعار",
+        "card_background": "الخلفية",
+        "reward_image": "صورة المنتج",
+        "card_stamp": "صورة الطابع"
+      },
+      "uploadKind": "نوع الصورة",
+      "uploadFile": "اختر صورة",
+      "upload": "رفع",
+      "uploaded": "تم رفع الصورة. اخترها أعلاه.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "اختر نشاطًا تجاريًا أولًا.",
+        "UNAVAILABLE": "رفع الصور غير متاح بعد.",
+        "INVALID": "لا يمكن قبول هذه الصورة.",
+        "TOO_LARGE": "هذه الصورة كبيرة جدًا لهذا النوع.",
+        "NO_FILE": "اختر صورة أولًا.",
+        "FAILED": "فشل الرفع. حاول مرة أخرى."
+      },
+      "stampHint": "يحتاج الطابع المخصص إلى الصورتين: المكتسب وغير المكتسب بعد. إذا غابت إحداهما تُستخدم أيقونتك."
     }
   },
   "directory": {

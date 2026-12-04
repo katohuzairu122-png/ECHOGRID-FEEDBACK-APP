@@ -25,6 +25,23 @@ export async function refreshCustomerQrAction(): Promise<CustomerQrCredential> {
   return customerApiFetch<CustomerQrCredential>('/loyalty/me/customer-qr', { cache: 'no-store' });
 }
 
+export type CardQrResult =
+  | ({ status: 'ok' } & CustomerQrCredential)
+  | { status: 'unavailable' | 'unauthorized' };
+
+/**
+ * Loads the identity QR for the card's "Show QR" view. Reuses the existing customer-qr endpoint (no second credential
+ * system) and returns a bounded status instead of throwing, so a failure shows a clear state. Session redirects pass through.
+ */
+export async function loadCardQrAction(): Promise<CardQrResult> {
+  try {
+    return { status: 'ok', ...(await refreshCustomerQrAction()) };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return { status: err instanceof ApiError && (err.status === 401 || err.status === 403) ? 'unauthorized' : 'unavailable' };
+  }
+}
+
 /** Revokes every customer QR issued so far (lost phone / shared screenshot) and returns a fresh one. */
 export async function revokeCustomerQrAction(): Promise<CustomerQrCredential> {
   return customerApiFetch<CustomerQrCredential>('/loyalty/me/customer-qr/revoke', { method: 'POST', cache: 'no-store' });

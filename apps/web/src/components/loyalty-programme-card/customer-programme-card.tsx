@@ -1,6 +1,16 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import type { CustomerProgrammeCardDto, ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { milestoneCardState, missionsCardState, offpeakCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
+import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
+import { CardQrAction } from '@/components/loyalty-card/card-qr-action';
 import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
+
+/** URLs of the published design's images for this customer's card (same-origin proxy), only for slots the API says are ready. */
+export function programmeImages(card: Pick<CustomerProgrammeCardDto, 'imageSlots'>, businessId: string | undefined) {
+  if (!businessId || !card.imageSlots?.length) return undefined;
+  const url = (slot: NonNullable<CustomerProgrammeCardDto['imageSlots']>[number]) => (card.imageSlots!.includes(slot) ? `/loyalty/dashboard/${businessId}/programme-media/${slot}` : undefined);
+  return { logo: url('logo'), background: url('background'), product: url('product'), earnedStamp: url('earned_stamp'), unearnedStamp: url('unearned_stamp') };
+}
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
@@ -8,7 +18,10 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
  * LPC-07: the customer's card for the business's active programme: their own progress and the programme's public terms, plus rewards they have
  * earned and not yet received. Presentational: all data comes from GET /loyalty/me/accounts/:businessId/programme.
  */
-export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto }) {
+export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProgrammeCardDto; businessId?: string | undefined }) {
+  const images = programmeImages(card, businessId);
+  // Identity QR for the customer's own card; never a credential in markup, never a reward trigger.
+  const qrAction = <CardQrAction />;
   const currency = card.currency;
   const t = useTranslations('loyalty.customer.businessDashboard.programme');
   const format = useFormatter();
@@ -26,16 +39,36 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
       case 'stamps':
         return (
           <>
-            <Progress value={v.fraction * 100} label={v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold })} />
-            <p className="text-sm text-neutral-700">{t('stamps.reward', { reward: name(v.rewardId) })}</p>
+            <LoyaltyCardFace
+              images={images}
+              qrAction={qrAction}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
+              state={stampCardState(v, card.earnedRewards.length > 0)}
+              stamps={v.stamps}
+              threshold={v.threshold}
+              labels={{ count: v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold }), reward: t('stamps.reward', { reward: name(v.rewardId) }), state: t(`stamps.state.${stampCardState(v, card.earnedRewards.length > 0)}`), poweredBy: t('poweredBy') }}
+            />
             {v.expiresAt ? <p className="text-xs text-neutral-500">{t('stamps.expires', { date: date(v.expiresAt) })}</p> : null}
             {v.completedCards > 0 ? <p className="text-xs text-neutral-500">{t('stamps.completed', { count: v.completedCards })}</p> : null}
           </>
         );
-      case 'milestones':
+      case 'milestones': {
+        const waiting = card.earnedRewards.length > 0;
+        const state = milestoneCardState(v, waiting);
+        const earned = v.ladder.filter((m) => m.achieved).length;
+        const nextStep = v.ladder.find((m) => !m.achieved);
         return (
           <>
-            <Progress value={v.fraction * 100} label={t(`milestones.current.${v.metric}`, { value: v.current, currency })} />
+            <LoyaltyCardFace
+              images={images}
+              qrAction={qrAction}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              state={state}
+              stamps={earned}
+              threshold={Math.max(1, v.ladder.length)}
+              figure={t(`milestones.current.${v.metric}`, { value: v.current, currency })}
+              labels={{ count: t('milestones.count', { earned, total: v.ladder.length }), reward: nextStep ? t('milestones.next', { reward: name(nextStep.rewardId) }) : '', state: t(`milestones.state.${state}`), poweredBy: t('poweredBy') }}
+            />
             <ul className="space-y-1 text-sm">
               {v.ladder.map((m) => (
                 <li key={m.threshold} className="flex items-center justify-between gap-3">
@@ -46,35 +79,67 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
             </ul>
           </>
         );
-      case 'streak':
+      }
+      case 'streak': {
+        const state = streakCardState(v, card.earnedRewards.length > 0);
         return (
           <>
-            <Progress value={v.fraction * 100} label={t(`streak.progress.${v.period}`, { streak: v.streak, required: v.required })} />
-            <p className="text-sm text-neutral-700">{t('streak.reward', { reward: name(v.rewardId) })}</p>
+            <LoyaltyCardFace
+              images={images}
+              qrAction={qrAction}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
+              state={state}
+              stamps={v.streak}
+              threshold={v.required}
+              labels={{ count: t(`streak.progress.${v.period}`, { streak: v.streak, required: v.required }), reward: t('streak.reward', { reward: name(v.rewardId) }), state: t(`streak.state.${state}`), poweredBy: t('poweredBy') }}
+            />
             {v.gracePeriods > 0 ? <p className="text-xs text-neutral-500">{t(`streak.grace.${v.period}`, { count: v.gracePeriods })}</p> : null}
           </>
         );
-      case 'missions':
-        return (
-          <ul className="space-y-3">
-            {v.missions.map((m) => (
-              <li key={m.key} className="space-y-1">
-                <Progress
-                  value={m.fraction * 100}
-                  label={t(`missions.objective.${m.objective}`, { current: m.current, target: m.target, currency })}
-                />
-                <p className="text-xs text-neutral-600">
-                  {t('missions.reward', { reward: name(m.rewardId) })} · {t(`missions.status.${m.status}`)}
-                  {m.endsAt ? ` · ${t('missions.ends', { date: date(m.endsAt) })}` : ''}
-                </p>
-              </li>
-            ))}
-          </ul>
-        );
-      case 'offpeak':
+      }
+      case 'missions': {
+        const state = missionsCardState(v, card.earnedRewards.length > 0);
+        const completed = v.missions.filter((m) => m.status === 'completed').length;
         return (
           <>
-            <p className="text-sm text-neutral-700">{t('offpeak.intro')}</p>
+            <LoyaltyCardFace
+              images={images}
+              qrAction={qrAction}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              state={state}
+              stamps={completed}
+              threshold={Math.max(1, v.missions.length)}
+              labels={{ count: t('missions.count', { completed, total: v.missions.length }), reward: '', state: t(`missions.state.${state}`), poweredBy: t('poweredBy') }}
+            />
+            <ul className="space-y-3">
+              {v.missions.map((m) => (
+                <li key={m.key} className="space-y-1">
+                  <Progress value={m.fraction * 100} label={t(`missions.objective.${m.objective}`, { current: m.current, target: m.target, currency })} />
+                  <p className="text-xs text-neutral-600">
+                    {t('missions.reward', { reward: name(m.rewardId) })} · {t(`missions.status.${m.status}`)}
+                    {m.endsAt ? ` · ${t('missions.ends', { date: date(m.endsAt) })}` : ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        );
+      }
+      case 'offpeak': {
+        const state = offpeakCardState(card.earnedRewards.length > 0);
+        return (
+          <>
+            <LoyaltyCardFace
+              images={images}
+              qrAction={qrAction}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              state={state}
+              stamps={0}
+              threshold={1}
+              hideProgress
+              figure={t('offpeak.headline')}
+              labels={{ count: t('offpeak.intro'), reward: '', state: t(`offpeak.state.${state}`), poweredBy: t('poweredBy') }}
+            />
             <ul className="space-y-1 text-sm">
               {v.windows.map((w, i) => (
                 <li key={i}>
@@ -86,6 +151,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
             {v.effectiveUntil ? <p className="text-xs text-neutral-500">{t('offpeak.until', { date: date(v.effectiveUntil) })}</p> : null}
           </>
         );
+      }
     }
   }
 

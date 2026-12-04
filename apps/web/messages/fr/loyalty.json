@@ -359,7 +359,13 @@
           "count": "{stamps} tampons sur {threshold}",
           "reward": "Complétez la carte pour gagner : {reward}",
           "expires": "Tampons valables jusqu'au {date}",
-          "completed": "Cartes complétées : {count}"
+          "completed": "Cartes complétées : {count}",
+          "state": {
+            "new": "Commencez à collecter des tampons",
+            "in_progress": "Collecte en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense reçue"
+          }
         },
         "milestones": {
           "current": {
@@ -373,7 +379,15 @@
             "visits": "À {value} visites : {reward}"
           },
           "achieved": "Gagnée",
-          "locked": "Pas encore"
+          "locked": "Pas encore",
+          "count": "{earned} jalons sur {total} atteints",
+          "next": "Récompense du prochain jalon : {reward}",
+          "state": {
+            "new": "Commencez à atteindre des jalons",
+            "in_progress": "En route vers un jalon",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Tous les jalons atteints"
+          }
         },
         "streak": {
           "progress": {
@@ -384,6 +398,12 @@
           "grace": {
             "day": "Vous pouvez manquer jusqu'à {count} jour(s) sans perdre votre série.",
             "week": "Vous pouvez manquer jusqu'à {count} semaine(s) sans perdre votre série."
+          },
+          "state": {
+            "new": "Lancez votre série",
+            "in_progress": "Série en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense de série reçue"
           }
         },
         "missions": {
@@ -399,13 +419,26 @@
             "completed": "Terminée",
             "expired": "Temps écoulé"
           },
-          "ends": "se termine le {date}"
+          "ends": "se termine le {date}",
+          "count": "{completed} missions sur {total} terminées",
+          "state": {
+            "new": "Commencez votre première mission",
+            "in_progress": "Missions en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Toutes les missions terminées"
+          }
         },
         "offpeak": {
           "intro": "Gagnez des points en plus à ces horaires :",
           "multiplier": "{value}× points",
           "bonus": "+{points} points bonus",
-          "until": "Offre valable jusqu'au {date}"
+          "until": "Offre valable jusqu'au {date}",
+          "state": {
+            "in_progress": "Bonus heures creuses actif",
+            "reward_ready": "Récompense prête"
+          },
+          "headline": "Gagnez plus à ces horaires",
+          "badge": "Offre active"
         },
         "days": {
           "sun": "dim",
@@ -420,6 +453,19 @@
           "title": "Récompenses qui vous attendent",
           "hint": "Montrez cet écran au caissier pour les recevoir.",
           "expires": "à utiliser avant le {date}"
+        },
+        "poweredBy": "Propulsé par Tentaship",
+        "points": {
+          "count": "{points} sur {target} points",
+          "reward": "Prochaine récompense : {reward}",
+          "rewardAll": "Toutes les récompenses débloquées : {reward}",
+          "state": {
+            "new": "Commencez à gagner des points",
+            "in_progress": "Points en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense reçue"
+          },
+          "figure": "{points} points"
         }
       }
     },
@@ -1011,6 +1057,17 @@
       "codesRevoked": "Codes de récupération révoqués.",
       "revokeRecoveryCodes": "Révoquer les codes de récupération",
       "saveCodesTitle": "Enregistrez vos codes"
+    },
+    "cardQr": {
+      "show": "Afficher le QR",
+      "title": "Votre QR client",
+      "description": "Montrez ce code au caissier pour que l'établissement retrouve votre compte.",
+      "note": "Ce QR sert uniquement à vous identifier. Un scan seul ne prouve pas un achat et n'attribue jamais de points, de tampons ni de récompenses ; l'établissement doit enregistrer l'activité.",
+      "loading": "Chargement de votre QR…",
+      "unavailable": "Votre QR est indisponible pour le moment. Vérifiez votre connexion et réessayez.",
+      "unauthorized": "Veuillez vous reconnecter pour afficher votre QR.",
+      "retry": "Réessayer",
+      "close": "Fermer"
     }
   },
   "programmes": {
@@ -1426,7 +1483,10 @@
       "showTier": "Niveau",
       "showRewardAvailability": "Récompense disponible",
       "showQr": "Code QR",
-      "terms": "Conditions du programme"
+      "terms": "Conditions du programme",
+      "layout": "Disposition",
+      "typography": "Typographie",
+      "previewState": "État de l’aperçu"
     },
     "actions": {
       "check": "Vérifier le design",
@@ -1484,6 +1544,67 @@
         "fresh": "Frais",
         "minimal": "Minimal"
       }
+    },
+    "layouts": {
+      "classic": "Classique",
+      "banner": "Bandeau",
+      "centered": "Centré",
+      "split": "Scindé",
+      "compact": "Compact"
+    },
+    "typography": {
+      "sans": "Sans-serif épurée",
+      "serif": "Serif classique",
+      "rounded": "Arrondie conviviale",
+      "display": "Titrage gras"
+    },
+    "previewStates": {
+      "new": "Nouvelle carte",
+      "in_progress": "En cours",
+      "reward_ready": "Récompense prête",
+      "redeemed": "Utilisée"
+    },
+    "previewCount": "{stamps} tampons sur {threshold}",
+    "poweredBy": "Propulsé par Tentaship",
+    "stateLabels": {
+      "new": "Commencez à collecter des tampons",
+      "in_progress": "Collecte en cours",
+      "reward_ready": "Récompense prête",
+      "redeemed": "Récompense reçue"
+    },
+    "previewRewardSample": "Récompense d’exemple",
+    "assets": {
+      "title": "Images",
+      "hint": "Ajoutez votre logo, un arrière-plan et une photo de produit. Choisissez parmi les images déjà téléversées ou téléversez-en une nouvelle (PNG, JPEG ou WebP). Les images n'apparaissent sur les cartes de vos clients qu'après publication.",
+      "none": "Aucune",
+      "unavailable": "Le téléversement d'images n'est pas encore disponible. Les couleurs, la mise en page et le texte fonctionnent toujours.",
+      "slots": {
+        "logoAssetId": "Logo",
+        "backgroundAssetId": "Arrière-plan",
+        "productAssetId": "Photo de produit",
+        "earnedStampAssetId": "Tampon (obtenu)",
+        "unearnedStampAssetId": "Tampon (pas encore obtenu)"
+      },
+      "kinds": {
+        "card_logo": "Logo",
+        "card_background": "Arrière-plan",
+        "reward_image": "Photo de produit",
+        "card_stamp": "Image de tampon"
+      },
+      "uploadKind": "Type d'image",
+      "uploadFile": "Choisir une image",
+      "upload": "Téléverser",
+      "uploaded": "Image téléversée. Sélectionnez-la ci-dessus.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "Choisissez d'abord une entreprise.",
+        "UNAVAILABLE": "Le téléversement d'images n'est pas encore disponible.",
+        "INVALID": "Cette image ne peut pas être acceptée.",
+        "TOO_LARGE": "Cette image est trop volumineuse pour ce type.",
+        "NO_FILE": "Choisissez d'abord une image.",
+        "FAILED": "Le téléversement a échoué. Veuillez réessayer."
+      },
+      "stampHint": "Un tampon personnalisé nécessite les deux images : obtenu et pas encore obtenu. Si l'une manque, votre icône est utilisée."
     }
   },
   "directory": {
