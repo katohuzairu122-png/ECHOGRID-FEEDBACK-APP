@@ -360,6 +360,32 @@ BUSINESS_ASSETS_ENABLED = "true"
 # Without it the designer answers a generic 404 and the page shows "Card design is not available for your business yet", so business images cannot be reached.
 # Production stays off. Rollback: remove this line and redeploy.
 CARD_DESIGNS_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, STAGING ONLY, explicit "activate all features, complete and incomplete"): every remaining feature control is ON in staging.
+# Each is fail-closed (a missing migration, secret or binding answers 404/503 for that feature only). Communications and integrations stay synthetic-delivery-only
+# (real providers remain off). CUSTOMER_LEGACY_UPGRADE and CUSTOMER_DELETION are also set on the staging web Worker. Production is NOT changed here.
+# Rollback: remove a line (or set it to "false") and redeploy.
+AUTOMATION_ENABLED = "true"
+COMMUNICATIONS_ENABLED = "true"
+CRM_DIRECTORY_ENABLED = "true"
+CUSTOMER_INTELLIGENCE_ENABLED = "true"
+INTEGRATIONS_ENABLED = "true"
+LOYALTY_ANALYTICS_ENABLED = "true"
+LOYALTY_PROMOTIONS_ENABLED = "true"
+NETWORK_BUSINESS_PUBLISHING_ENABLED = "true"
+NETWORK_BUSINESS_DISTRIBUTION_ENABLED = "true"
+NETWORK_FEED_ENABLED = "true"
+VERIFICATION_EVIDENCE_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_JOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_REJOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_RESTORE_ENABLED = "true"
+CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
+CUSTOMER_DELETION_ENABLED = "true"
+ENTITLEMENT_ENFORCEMENT_ENABLED = "true"
+B2B_RESEARCH_PUBLICATION_ENABLED = "true"
+TENTASHIP_BADGES_ENABLED = "true"
+TENTASHIP_SHUFFLE_ENABLED = "true"
+TENTASHIP_DROPS_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the
@@ -418,13 +444,13 @@ new_sqlite_classes = ["CustomerEmailRateLimit"]
 
 # OD-34 / OD-38: staging object storage. ASSET_BUCKET is PROVISIONED (private bucket created 2026-12-04 in the staging Cloudflare account) and bound here.
 # Image routes stay off until BUSINESS_ASSETS_ENABLED=true is set on the staging API (a separate Owner-approved step).
-# EVIDENCE_BUCKET (verification documents) is NOT provisioned and not needed for card images; it stays a separate bucket when approved.
+# EVIDENCE_BUCKET (confidential verification documents) is PROVISIONED (private bucket tentaship-staging-verification-evidence, created 2026-12-04) and bound; it stays separate from public media.
 [[env.staging.r2_buckets]]
 binding = "ASSET_BUCKET"
 bucket_name = "tentaship-staging-media"
-# [[env.staging.r2_buckets]]
-# binding = "EVIDENCE_BUCKET"
-# bucket_name = "tentaship-staging-verification-evidence"
+[[env.staging.r2_buckets]]
+binding = "EVIDENCE_BUCKET"
+bucket_name = "tentaship-staging-verification-evidence"
 
 [[env.staging.hyperdrive]]
 binding = "HYPERDRIVE"

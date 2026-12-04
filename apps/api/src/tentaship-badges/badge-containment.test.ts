@@ -35,9 +35,13 @@ describe('TB-03 structural containment', () => {
     expect(schema).not.toMatch(/\b(balance|amount|price|currency|value|transfer|cash|wager|entry)\w*\s*:\s*(integer|numeric|text|uuid)\(/i);
   });
 
-  it('no wrangler configuration sets the control: it is activated only by an authorised operation', () => {
+  it('no wrangler configuration sets the control outside the staging vars: activation elsewhere needs a separate authorised operation (staging activation owner-authorized 2026-12-04)', () => {
     for (const f of ['wrangler.toml', 'wrangler.jsonc']) {
-      try { expect(readFileSync(resolve(SRC, '..', f), 'utf8')).not.toMatch(/TENTASHIP_BADGES_ENABLED/); } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
+      try {
+        const text = readFileSync(resolve(SRC, '..', f), 'utf8');
+        const outsideStaging = text.replace(/\[env\.staging\.vars\][\s\S]*?(?=\n\[)/, '');
+        expect(outsideStaging).not.toMatch(/TENTASHIP_BADGES_ENABLED/);
+      } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
     }
   });
 });

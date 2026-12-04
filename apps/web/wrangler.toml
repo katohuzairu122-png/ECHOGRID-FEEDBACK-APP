@@ -87,6 +87,9 @@ CUSTOMER_EMAIL_AUTH_ENABLED = "true"
 CUSTOMER_PASSWORD_MIN_LENGTH = "8"
 # OD-26 (STAGING ONLY): customer password recovery screens; must match the API Worker.
 CUSTOMER_RECOVERY_ENABLED = "true"
+# OD-38 (STAGING ONLY, owner-authorized 2026-12-04): the two flags the web app reads itself; each must match the API Worker.
+CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
+CUSTOMER_DELETION_ENABLED = "true"
 
 [env.staging.assets]
 directory = ".open-next/assets"
