@@ -409,11 +409,12 @@ new_sqlite_classes = ["PasswordHasherDurableObject"]
 tag = "v2"
 new_sqlite_classes = ["CustomerEmailRateLimit"]
 
-# OD-34 (NOT ACTIVE, NOT PROVISIONED): staging object storage. Uncomment ONLY after the Owner approves creating the two buckets in the staging Cloudflare
-# account (see docs/releases/OD-34-R2-MEDIA-STORAGE.md). Two SEPARATE buckets keep public marketing media and confidential verification documents apart.
-# [[env.staging.r2_buckets]]
-# binding = "ASSET_BUCKET"
-# bucket_name = "tentaship-staging-media"
+# OD-34 / OD-38: staging object storage. ASSET_BUCKET is PROVISIONED (private bucket created 2026-12-04 in the staging Cloudflare account) and bound here.
+# Image routes stay off until BUSINESS_ASSETS_ENABLED=true is set on the staging API (a separate Owner-approved step).
+# EVIDENCE_BUCKET (verification documents) is NOT provisioned and not needed for card images; it stays a separate bucket when approved.
+[[env.staging.r2_buckets]]
+binding = "ASSET_BUCKET"
+bucket_name = "tentaship-staging-media"
 # [[env.staging.r2_buckets]]
 # binding = "EVIDENCE_BUCKET"
 # bucket_name = "tentaship-staging-verification-evidence"
