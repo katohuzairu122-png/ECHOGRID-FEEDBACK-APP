@@ -1649,33 +1649,33 @@
       "revoked": "ملغى"
     },
     "register": {
-      "label": "Terminal name",
-      "branch": "Branch",
-      "choose": "Choose a branch",
-      "submit": "Register terminal",
-      "credentialTitle": "Terminal credential (shown once)",
-      "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+      "label": "اسم الجهاز",
+      "branch": "الفرع",
+      "choose": "اختر فرعًا",
+      "submit": "تسجيل الجهاز",
+      "credentialTitle": "بيانات اعتماد الجهاز (تظهر مرة واحدة)",
+      "credentialWarning": "انسخها إلى الجهاز الآن. لا يمكن عرضها مرة أخرى. لاستبدالها، ألغِ هذا الجهاز وسجّل جهازًا جديدًا.",
       "error": {
-        "NO_BUSINESS": "No active business.",
-        "UNAVAILABLE": "Kiosk terminals are not available yet.",
-        "INVALID": "Enter a name and choose a branch.",
-        "NOT_ALLOWED": "You are not allowed to do this.",
-        "CONFIRM_REQUIRED": "Confirm first.",
-        "FAILED": "Something went wrong. Try again."
+        "NO_BUSINESS": "لا يوجد نشاط تجاري نشط.",
+        "UNAVAILABLE": "أجهزة الكشك غير متاحة بعد.",
+        "INVALID": "أدخل اسمًا واختر فرعًا.",
+        "NOT_ALLOWED": "غير مسموح لك بتنفيذ هذا الإجراء.",
+        "CONFIRM_REQUIRED": "أكّد أولًا.",
+        "FAILED": "حدث خطأ ما. حاول مرة أخرى."
       }
     },
     "revoke": {
-      "one": "Revoke",
-      "all": "Revoke all terminals",
-      "confirmOne": "Confirm: revoke this terminal now",
-      "confirmAll": "Confirm: revoke every terminal now",
+      "one": "إلغاء",
+      "all": "إلغاء جميع الأجهزة",
+      "confirmOne": "تأكيد: إلغاء هذا الجهاز الآن",
+      "confirmAll": "تأكيد: إلغاء جميع الأجهزة الآن",
       "error": {
-        "NO_BUSINESS": "No active business.",
-        "UNAVAILABLE": "Kiosk terminals are not available yet.",
-        "INVALID": "Invalid request.",
-        "NOT_ALLOWED": "You are not allowed to do this.",
-        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
-        "FAILED": "Something went wrong. Try again."
+        "NO_BUSINESS": "لا يوجد نشاط تجاري نشط.",
+        "UNAVAILABLE": "أجهزة الكشك غير متاحة بعد.",
+        "INVALID": "طلب غير صالح.",
+        "NOT_ALLOWED": "غير مسموح لك بتنفيذ هذا الإجراء.",
+        "CONFIRM_REQUIRED": "ضع علامة في خانة التأكيد أولًا.",
+        "FAILED": "حدث خطأ ما. حاول مرة أخرى."
       }
     }
   },

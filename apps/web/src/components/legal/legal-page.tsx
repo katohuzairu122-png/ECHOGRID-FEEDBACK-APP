@@ -17,7 +17,7 @@ export function LegalPage({
         </Link>
         <h1 className="mt-8 text-3xl font-bold text-neutral-950">{title}</h1>
         <p className="mt-2 text-sm text-neutral-500">Effective {LEGAL_EFFECTIVE_DATE}</p>
-        <div className="mt-8 space-y-7 leading-7 [&_a]:text-brand-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-neutral-950 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
+        <div className="mt-8 space-y-7 leading-7 [&_a]:text-brand-700 [&_a]:underline [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-neutral-950 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:ps-6">
           {children}
         </div>
         <SupportChannels heading="Chat and follow us" className="mt-10 border-t border-neutral-200 pt-6" />

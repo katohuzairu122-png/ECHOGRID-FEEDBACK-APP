@@ -60,7 +60,7 @@ export default async function CashierAppPage() {
           <div className="space-y-2">
             <h2 className="text-lg font-semibold">{t('installTitle')}</h2>
             <p className="text-sm text-neutral-600">{t('installIntro')}</p>
-            <ul className="list-disc space-y-1 pl-5 text-sm">
+            <ul className="list-disc space-y-1 ps-5 text-sm">
               <li>{t('steps.android')}</li>
               <li>{t('steps.ios')}</li>
               <li>{t('steps.desktop')}</li>
