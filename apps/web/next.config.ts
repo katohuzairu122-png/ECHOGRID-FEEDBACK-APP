@@ -1,6 +1,13 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+// LP-VISUAL-01: `next dev` needs script evaluation (React debug stacks, HMR) and a websocket. The strict policy blocked both, which surfaced
+// as the Next.js dev issue indicator (a Content-Security-Policy "unsafe-eval" violation). Relaxed ONLY outside production; the
+// production policy string is unchanged.
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const DEV_ONLY_EVAL = IS_PRODUCTION ? '' : " 'unsafe-eval'";
+const DEV_ONLY_WS = IS_PRODUCTION ? '' : ' ws://localhost:* ws://127.0.0.1:*';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // @echo-grid-feedback/shared-types ships raw .ts source (no build step -- see
@@ -15,8 +22,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Content-Security-Policy',
-            value:
-              "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'",
+            value: `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'${DEV_ONLY_EVAL}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'${DEV_ONLY_WS}`,
           },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
@@ -38,15 +44,21 @@ const nextConfig: NextConfig = {
       // already forbidden), microphone and geolocation stay denied. A later matching header overrides an earlier one.
       {
         source: '/cashier/:path*',
-        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }],
+        headers: [
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
+        ],
       },
       {
         source: '/loyalty/dashboard',
-        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }],
+        headers: [
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
+        ],
       },
       {
         source: '/dashboard/loyalty/scan',
-        headers: [{ key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' }],
+        headers: [
+          { key: 'Permissions-Policy', value: 'camera=(self), microphone=(), geolocation=()' },
+        ],
       },
     ];
   },
@@ -60,4 +72,3 @@ const nextConfig: NextConfig = {
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 export default withNextIntl(nextConfig);
-

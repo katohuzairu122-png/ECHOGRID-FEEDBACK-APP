@@ -43,7 +43,9 @@ export default async function BillingPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{business.name}</p>
+        <p className="text-sm text-neutral-500">
+          {business.name} · {t('subtitle')}
+        </p>
       </div>
 
       {subscription && (
@@ -94,6 +96,16 @@ export default async function BillingPage() {
           </CardContent>
         </Card>
       )}
+
+      {/* COM-ACQ-02: commercial activity is shown only from authoritative data. No acquisition-spend or credit API exists yet,
+          so this card states that plainly rather than presenting invented or relabelled figures. */}
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('activity.title')}</CardTitle>
+          <CardDescription>{t('activity.description')}</CardDescription>
+        </CardHeader>
+        <CardContent className="text-sm text-neutral-600">{t('activity.body')}</CardContent>
+      </Card>
 
       <div className="flex flex-col gap-4">
         <div>

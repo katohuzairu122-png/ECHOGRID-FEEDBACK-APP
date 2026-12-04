@@ -14,11 +14,13 @@ import {
   type PreviewCopy,
 } from '@/components/landing/product-previews';
 import styles from '@/components/landing/landing.module.css';
-import { LANDING_PLANS } from '@/components/landing/landing-plans';
 import { SupportChannels } from '@/components/legal/support-channels';
 import { HeroEntry } from '@/components/landing/hero-entry';
+import { BusinessAcquisition } from '@/components/landing/business-acquisition';
 import { BusinessShowcase } from '@/components/landing/business-showcase';
 import { Journey } from '@/components/landing/journey';
+import { LiveDemo } from '@/components/landing/live-demo';
+import { CountUp } from '@/components/landing/count-up';
 import { WalletDemo } from '@/components/landing/wallet-demo';
 import { CommunityPresentation } from '@/components/landing/community-presentation';
 import lp from '@/components/landing/landing-lp.module.css';
@@ -61,7 +63,6 @@ export default async function RootPage() {
       <a href="#features">{t('nav.features')}</a>
       <a href="#businesses">{t('nav.businesses')}</a>
       <a href="#customers">{t('nav.customers')}</a>
-      <a href="#pricing">{t('nav.pricing')}</a>
       <Link href="/support">{t('nav.resources')}</Link>
     </>
   );
@@ -157,6 +158,13 @@ export default async function RootPage() {
       <div className={lp.lp}>
         <BusinessShowcase />
       </div>
+      <section id="live-demo" className={`${lp.lp} ${lp.section}`} aria-labelledby="lp-live-title">
+        <div className={lp.heading}>
+          <h2 id="lp-live-title">{lp_t('live.title')}</h2>
+          <p>{lp_t('live.subtitle')}</p>
+        </div>
+        <LiveDemo />
+      </section>
       <section
         id="features"
         className={`${styles.section} ${styles.features}`}
@@ -217,6 +225,7 @@ export default async function RootPage() {
         </div>
       </section>
       <div className={lp.lp}><CommunityPresentation /></div>
+      <BusinessAcquisition />
       <section
         id="how-it-works"
         className={`${styles.section} ${styles.process}`}
@@ -248,13 +257,12 @@ export default async function RootPage() {
             [
               [SUPPORTED_LOCALES.length, 'languages'],
               [1, 'qr'],
-              [LANDING_PLANS.length, 'plans'],
               [INDUSTRY_ICONS.length, 'industries'],
             ] as const
           ).map(([value, key]) => (
             <div key={key}>
               <dt>{t(`stats.${key}`)}</dt>
-              <dd>{value}</dd>
+              <dd><CountUp value={value} /></dd>
             </div>
           ))}
         </dl>
@@ -320,34 +328,6 @@ export default async function RootPage() {
             </article>
           ))}
         </div>
-      </section>
-      <section
-        id="pricing"
-        className={`${styles.section} ${styles.pricing}`}
-        aria-labelledby="pricing-title"
-      >
-        <div className={styles.sectionHeading}>
-          <h2 id="pricing-title">{t('pricing.title')}</h2>
-          <p>{t('pricing.subtitle')}</p>
-        </div>
-        <div className={styles.planGrid}>
-          {LANDING_PLANS.map(({ key, monthlyCents }) => (
-            <article key={key}>
-              <h3>{t(`pricing.${key}`)}</h3>
-              <p>
-                <strong>
-                  {monthlyCents === null ? t('pricing.custom') : `$${monthlyCents / 100}`}
-                </strong>
-                {monthlyCents !== null && <span> {t('pricing.month')}</span>}
-              </p>
-              <Link href={key === 'enterprise' ? '/support' : '/signup'}>
-                {key === 'enterprise' ? t('pricing.contact') : t('nav.start')}
-                <LandingIcon name="arrow" />
-              </Link>
-            </article>
-          ))}
-        </div>
-        <p className={styles.pricingNote}>{t('pricing.note')}</p>
       </section>
       <section className={styles.finalCta} aria-labelledby="final-title">
         <div>

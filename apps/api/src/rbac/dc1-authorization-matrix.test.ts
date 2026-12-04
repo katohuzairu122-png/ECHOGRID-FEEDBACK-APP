@@ -401,6 +401,20 @@ const ROUTES: Route[] = [
     body: { body: 'hi' },
     allowedFor: 'messagesSend',
   },
+  // MSG-02: business-initiated conversations are gated by messages:send at the API, so a direct call without it is refused.
+  {
+    label: 'contactable customers (start-conversation picker)',
+    method: 'GET',
+    path: '/messaging/contactable-customers',
+    allowedFor: 'messagesSend',
+  },
+  {
+    label: 'start conversation',
+    method: 'POST',
+    path: '/messaging/conversations',
+    body: { customerId: '11111111-1111-4111-8111-111111111111' },
+    allowedFor: 'messagesSend',
+  },
 ];
 
 const REQUIRED: Record<Route['allowedFor'], string> = {

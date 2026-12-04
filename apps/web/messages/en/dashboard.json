@@ -94,8 +94,8 @@
     "title": "Billing",
     "manageBilling": "Manage billing",
     "openingPortal": "Opening…",
-    "plansTitle": "Plans",
-    "plansDescription": "Change plan any time -- your new plan takes effect immediately.",
+    "plansTitle": "Subscription plans",
+    "plansDescription": "Your existing subscription and its available plans. Changing plan takes effect immediately.",
     "unlimited": "Unlimited",
     "status": {
       "trialing": "Trial",
@@ -161,7 +161,13 @@
       "linkDescription": "View the current Partner Program terms (read-only).",
       "linkCta": "View terms"
     },
-    "planAllowances": "Plan allowances"
+    "planAllowances": "Plan allowances",
+    "subtitle": "Payments, invoices and commercial activity",
+    "activity": {
+      "title": "Commercial activity",
+      "description": "Customer acquisition spend, purchased credits and sponsored campaigns.",
+      "body": "Nothing is shown here until an approved acquisition service is enabled for your business. Payment history and invoices are available through Manage billing."
+    }
   },
   "overview": {
     "title": "Business Overview",

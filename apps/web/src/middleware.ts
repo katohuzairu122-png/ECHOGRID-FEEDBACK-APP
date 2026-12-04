@@ -99,6 +99,13 @@ const PUBLIC_INFORMATION_PATHS = new Set([
   '/cookies',
   '/landing/cafe-hero.webp',
   '/landing/industries.webp',
+  '/landing/photo-cafe.webp',
+  '/landing/photo-retail.webp',
+  '/landing/photo-fitness.webp',
+  '/landing/photo-hotel.webp',
+  '/landing/photo-salon.webp',
+  '/landing/photo-clinic.webp',
+  '/landing/photo-counter.webp',
 ]);
 
 /**

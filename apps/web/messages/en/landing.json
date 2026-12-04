@@ -29,7 +29,6 @@
       "features": "Features",
       "businesses": "For Businesses",
       "customers": "For Customers",
-      "pricing": "Pricing",
       "resources": "Resources",
       "signIn": "Sign In",
       "start": "Get Started",
@@ -62,7 +61,7 @@
         },
         "3": {
           "title": "Analytics & Insights",
-          "description": "Review feedback trends, with AI summaries on eligible plans."
+          "description": "Review feedback trends and AI-assisted summaries where available."
         },
         "4": {
           "title": "Notifications",
@@ -82,7 +81,7 @@
       "points": {
         "0": "Branch QR feedback and customer engagement",
         "1": "Configurable business loyalty and rewards",
-        "2": "Feedback analytics and eligible-plan AI summaries",
+        "2": "Feedback analytics and AI-assisted summaries where available",
         "3": "Multi-branch access with permission controls"
       },
       "cta": "Get Started for Your Business"
@@ -176,19 +175,6 @@
         }
       }
     },
-    "pricing": {
-      "title": "A Plan for Your Business",
-      "subtitle": "Approved monthly subscription prices in USD.",
-      "free": "Free",
-      "starter": "Starter",
-      "growth": "Growth",
-      "business": "Business",
-      "enterprise": "Enterprise",
-      "custom": "Custom",
-      "month": "/ month",
-      "contact": "Contact us",
-      "note": "Free includes 25 monthly feedback responses. Paid plans have different branch, team and feature limits. Review the current plan details in billing before purchase; Enterprise requires a custom agreement."
-    },
     "final": {
       "title": "Ready to Build",
       "accent": "Stronger Customer Relationships?",
@@ -230,7 +216,6 @@
       "label": "Tentaship at a glance",
       "languages": "Languages supported",
       "qr": "Branch QR code per location",
-      "plans": "Plans, starting free",
       "industries": "Business types served"
     }
   },
@@ -333,6 +318,104 @@
           "body": "Sponsored reward drops from participating businesses."
         }
       }
+    },
+    "acquisition": {
+      "title": "Grow loyal customers with one connected network",
+      "subtitle": "Everything a business needs to attract, retain and understand its customers.",
+      "items": {
+        "attract": {
+          "title": "Attract customers",
+          "body": "Be found by customers who already carry a Tentaship account."
+        },
+        "retain": {
+          "title": "Retain customers",
+          "body": "Give people a reason to come back with rewards they can see and understand."
+        },
+        "programmes": {
+          "title": "Run a loyalty programme",
+          "body": "Set up points, stamps or tiers for your business in your own way."
+        },
+        "relationships": {
+          "title": "Manage relationships",
+          "body": "Know your customers and keep in touch with those who have agreed to hear from you."
+        },
+        "rewards": {
+          "title": "Offer rewards",
+          "body": "Create rewards and let your team redeem them at the counter."
+        },
+        "cashier": {
+          "title": "Serve at the counter",
+          "body": "Give each branch cashier their own sign-in and a simple way to serve customers."
+        },
+        "network": {
+          "title": "Take part in the network",
+          "body": "Join the business network and community features where they are available."
+        },
+        "insight": {
+          "title": "Understand engagement",
+          "body": "See how customers engage with your programme and feedback."
+        }
+      },
+      "register": "Register your business",
+      "login": "Business sign in",
+      "note": "Acquisition services are offered only where approved and enabled for your business. Community and network features appear only where they are available.",
+      "visual": {
+        "demo": "Illustrative example · synthetic data",
+        "nearby": "Nearby businesses",
+        "join": "Join",
+        "cafe": "Sample café",
+        "salon": "Sample salon",
+        "gym": "Sample gym",
+        "progress": "Reward progress",
+        "tabPoints": "Points",
+        "tabStamps": "Stamps",
+        "tabTiers": "Tiers",
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "consent": "Agreed to messages",
+        "msgOut": "Thanks for visiting! A reward is waiting for you.",
+        "msgIn": "See you this week.",
+        "reward": "Example reward",
+        "step1": "Choose",
+        "step2": "Show your QR",
+        "step3": "Cashier confirms",
+        "scan": "Scan customer QR",
+        "identified": "Customer identified",
+        "noPurchase": "Identification alone does not record a purchase.",
+        "you": "Your business",
+        "netA": "Business",
+        "netNote": "Illustrative network. These are not actual partners.",
+        "visits": "Visits",
+        "returning": "Returning customers",
+        "members": "New members",
+        "fresh": "Fresh insight"
+      }
+    },
+    "live": {
+      "title": "See it in motion",
+      "subtitle": "One visit, from card to reward — an illustrative walk-through using synthetic data.",
+      "s0t": "Customer opens their card",
+      "s0b": "Their membership card and QR are ready on their phone.",
+      "s1t": "Cashier scans the QR",
+      "s1b": "The cashier scans the customer’s QR code at the counter.",
+      "s2t": "Customer identified",
+      "s2b": "Identification shows who the customer is. It does not record a purchase.",
+      "s3t": "Business records the purchase",
+      "s3b": "Only the business records the purchase, through its own process.",
+      "s4t": "Progress updates",
+      "s4b": "Eligible progress is added to that business’s own card.",
+      "play": "Play animation",
+      "pause": "Pause animation",
+      "demo": "Illustrative example · synthetic data",
+      "card": "Sample café card",
+      "stamps": "Stamps",
+      "scan": "Scan customer QR",
+      "identified": "Customer identified",
+      "recorded": "Purchase recorded",
+      "plusOne": "+1 stamp",
+      "step": "Step",
+      "of": "of"
     }
   }
 }

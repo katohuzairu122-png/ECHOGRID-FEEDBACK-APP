@@ -29,7 +29,6 @@
       "features": "Funciones",
       "businesses": "Para empresas",
       "customers": "Para clientes",
-      "pricing": "Precios",
       "resources": "Recursos",
       "signIn": "Iniciar sesión",
       "start": "Empezar",
@@ -62,7 +61,7 @@
         },
         "3": {
           "title": "Análisis e información",
-          "description": "Consulta tendencias y resúmenes de IA en planes compatibles."
+          "description": "Consulta tendencias y resúmenes con IA cuando estén disponibles."
         },
         "4": {
           "title": "Notificaciones",
@@ -82,7 +81,7 @@
       "points": {
         "0": "Opiniones e interacción mediante QR de sucursal",
         "1": "Fidelidad y recompensas configurables por negocio",
-        "2": "Análisis y resúmenes de IA en planes compatibles",
+        "2": "Análisis y resúmenes con IA cuando estén disponibles",
         "3": "Acceso a varias sucursales con permisos"
       },
       "cta": "Empieza con tu negocio"
@@ -176,19 +175,6 @@
         }
       }
     },
-    "pricing": {
-      "title": "Un plan para tu negocio",
-      "subtitle": "Precios mensuales aprobados en USD.",
-      "free": "Gratis",
-      "starter": "Starter",
-      "growth": "Growth",
-      "business": "Business",
-      "enterprise": "Enterprise",
-      "custom": "A medida",
-      "month": "/ mes",
-      "contact": "Contáctanos",
-      "note": "El plan gratuito incluye 25 respuestas al mes. Los planes de pago tienen distintos límites de sucursales, equipos y funciones. Revisa los detalles vigentes en facturación antes de comprar; Enterprise requiere un acuerdo personalizado."
-    },
     "final": {
       "title": "¿Listo para construir",
       "accent": "relaciones más fuertes?",
@@ -230,7 +216,6 @@
       "label": "Tentaship de un vistazo",
       "languages": "Idiomas compatibles",
       "qr": "Código QR por sucursal",
-      "plans": "Planes, desde gratis",
       "industries": "Tipos de negocio atendidos"
     }
   },
@@ -333,6 +318,104 @@
           "body": "Lanzamientos de recompensas patrocinados por negocios participantes."
         }
       }
+    },
+    "acquisition": {
+      "title": "Haz crecer clientes leales con una red conectada",
+      "subtitle": "Todo lo que un negocio necesita para atraer, retener y conocer a sus clientes.",
+      "items": {
+        "attract": {
+          "title": "Atrae clientes",
+          "body": "Que te encuentren clientes que ya tienen una cuenta de Tentaship."
+        },
+        "retain": {
+          "title": "Retén clientes",
+          "body": "Da motivos para volver con recompensas claras y visibles."
+        },
+        "programmes": {
+          "title": "Gestiona un programa de lealtad",
+          "body": "Configura puntos, sellos o niveles a tu manera."
+        },
+        "relationships": {
+          "title": "Gestiona relaciones",
+          "body": "Conoce a tus clientes y mantén el contacto con quienes aceptaron recibir tus mensajes."
+        },
+        "rewards": {
+          "title": "Ofrece recompensas",
+          "body": "Crea recompensas y deja que tu equipo las canjee en el mostrador."
+        },
+        "cashier": {
+          "title": "Atiende en el mostrador",
+          "body": "Da a cada cajero de sucursal su propio acceso y una forma sencilla de atender."
+        },
+        "network": {
+          "title": "Participa en la red",
+          "body": "Únete a la red de negocios y a las funciones de comunidad donde estén disponibles."
+        },
+        "insight": {
+          "title": "Entiende la participación",
+          "body": "Consulta cómo interactúan los clientes con tu programa y tus comentarios."
+        }
+      },
+      "register": "Registra tu negocio",
+      "login": "Acceso para negocios",
+      "note": "Los servicios de captación solo se ofrecen donde estén aprobados y habilitados para tu negocio. Las funciones de comunidad y red solo aparecen donde estén disponibles.",
+      "visual": {
+        "demo": "Ejemplo ilustrativo · datos sintéticos",
+        "nearby": "Negocios cercanos",
+        "join": "Unirme",
+        "cafe": "Café de ejemplo",
+        "salon": "Salón de ejemplo",
+        "gym": "Gimnasio de ejemplo",
+        "progress": "Progreso de la recompensa",
+        "tabPoints": "Puntos",
+        "tabStamps": "Sellos",
+        "tabTiers": "Niveles",
+        "bronze": "Bronce",
+        "silver": "Plata",
+        "gold": "Oro",
+        "consent": "Aceptó mensajes",
+        "msgOut": "¡Gracias por tu visita! Te espera una recompensa.",
+        "msgIn": "Nos vemos esta semana.",
+        "reward": "Recompensa de ejemplo",
+        "step1": "Elegir",
+        "step2": "Muestra tu QR",
+        "step3": "El cajero confirma",
+        "scan": "Escanear QR del cliente",
+        "identified": "Cliente identificado",
+        "noPurchase": "La identificación por sí sola no registra una compra.",
+        "you": "Tu negocio",
+        "netA": "Negocio",
+        "netNote": "Red ilustrativa. No son socios reales.",
+        "visits": "Visitas",
+        "returning": "Clientes recurrentes",
+        "members": "Nuevos miembros",
+        "fresh": "Información reciente"
+      }
+    },
+    "live": {
+      "title": "Míralo en movimiento",
+      "subtitle": "Una visita, de la tarjeta a la recompensa: un recorrido ilustrativo con datos sintéticos.",
+      "s0t": "El cliente abre su tarjeta",
+      "s0b": "Su tarjeta de membresía y su QR están listos en el teléfono.",
+      "s1t": "El cajero escanea el QR",
+      "s1b": "El cajero escanea el código QR del cliente en el mostrador.",
+      "s2t": "Cliente identificado",
+      "s2b": "La identificación muestra quién es el cliente. No registra una compra.",
+      "s3t": "El negocio registra la compra",
+      "s3b": "Solo el negocio registra la compra, mediante su propio proceso.",
+      "s4t": "El progreso se actualiza",
+      "s4b": "El progreso elegible se suma a la tarjeta propia de ese negocio.",
+      "play": "Reproducir animación",
+      "pause": "Pausar animación",
+      "demo": "Ejemplo ilustrativo · datos sintéticos",
+      "card": "Tarjeta del café de ejemplo",
+      "stamps": "Sellos",
+      "scan": "Escanear QR del cliente",
+      "identified": "Cliente identificado",
+      "recorded": "Compra registrada",
+      "plusOne": "+1 sello",
+      "step": "Paso",
+      "of": "de"
     }
   }
 }
