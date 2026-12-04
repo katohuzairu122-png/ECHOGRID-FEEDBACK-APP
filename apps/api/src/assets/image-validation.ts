@@ -5,16 +5,27 @@
  * are accepted. SVG, GIF and every other type are refused (SVG can carry script; animation is out of scope). Dimensions are read from the file header
  * and checked against per-purpose limits. Pure and deterministic: bytes in, verdict out. No decoding, no I/O, no storage.
  */
-export const ASSET_KINDS = ['card_logo', 'card_stamp', 'card_background'] as const;
+export const ASSET_KINDS = ['card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover', 'reward_image', 'illustration'] as const;
 export type AssetKind = (typeof ASSET_KINDS)[number];
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 export type ImageType = (typeof IMAGE_TYPES)[number];
 
-export const MAX_ASSET_BYTES = 2 * 1024 * 1024;
+const MB = 1024 * 1024;
+/** OD-34 initial technical upload limits per purpose. Verification documents (10 MB) are NOT images and live in their own private registry. */
+export const MAX_BYTES_BY_KIND: Readonly<Record<AssetKind, number>> = {
+  card_logo: 2 * MB, card_stamp: 2 * MB, card_background: 3 * MB, profile_logo: 2 * MB, profile_cover: 5 * MB, reward_image: 3 * MB, illustration: 3 * MB,
+};
+/** The largest any image may be: the object-store ceiling, so no store accepts more than the biggest approved purpose. */
+export const MAX_ASSET_BYTES = 5 * MB;
+export const maxBytesFor = (kind: string): number => MAX_BYTES_BY_KIND[kind as AssetKind] ?? 0;
 export const KIND_LIMITS: Readonly<Record<AssetKind, { minSide: number; maxSide: number; square: boolean }>> = {
   card_logo: { minSide: 32, maxSide: 1024, square: false },
   card_stamp: { minSide: 32, maxSide: 512, square: true },
   card_background: { minSide: 200, maxSide: 2048, square: false },
+  profile_logo: { minSide: 32, maxSide: 1024, square: false },
+  profile_cover: { minSide: 400, maxSide: 3200, square: false },
+  reward_image: { minSide: 64, maxSide: 2048, square: false },
+  illustration: { minSide: 64, maxSide: 2400, square: false },
 };
 
 export type ImageProblem = 'empty' | 'too_large' | 'unsupported_type' | 'type_mismatch' | 'corrupt' | 'unknown_kind' | 'too_small' | 'too_big_dimensions' | 'must_be_square';
@@ -70,7 +81,7 @@ function webpSize(b: Uint8Array): [number, number] | null {
 export function validateImageUpload(bytes: Uint8Array, declaredType: string, kind: string): ImageVerdict {
   if (!(ASSET_KINDS as readonly string[]).includes(kind)) return fail('unknown_kind');
   if (!(bytes instanceof Uint8Array) || bytes.length === 0) return fail('empty');
-  if (bytes.length > MAX_ASSET_BYTES) return fail('too_large');
+  if (bytes.length > maxBytesFor(kind)) return fail('too_large');
   const sniffed = sniff(bytes);
   if (sniffed === null) return fail('unsupported_type');
   if (declaredType !== sniffed) return fail('type_mismatch');

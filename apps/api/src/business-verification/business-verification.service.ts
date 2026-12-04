@@ -66,6 +66,24 @@ export class BusinessVerificationService {
     return row!;
   }
 
+  /** Marks an evidence row ready (bytes stored) or removed (bytes deleted / store failed). Business-scoped: another business's row is never touched. */
+  async setEvidenceStatus(businessId: string, evidenceId: string, status: 'ready' | 'removed') {
+    const [row] = await this.db.update(businessVerificationEvidence)
+      .set(status === 'ready' ? { status, readyAt: new Date() } : { status, removedAt: new Date() })
+      .where(and(eq(businessVerificationEvidence.id, evidenceId), eq(businessVerificationEvidence.businessId, businessId)))
+      .returning({ id: businessVerificationEvidence.id });
+    if (!row) throw new AppError('Document not found.', 404, 'VERIFICATION_EVIDENCE_NOT_FOUND');
+    return row;
+  }
+
+  /** A ready document for platform review, addressed by BOTH business and document id. */
+  async readyEvidence(businessId: string, evidenceId: string) {
+    const [row] = await this.db.select().from(businessVerificationEvidence)
+      .where(and(eq(businessVerificationEvidence.id, evidenceId), eq(businessVerificationEvidence.businessId, businessId), eq(businessVerificationEvidence.status, 'ready'))).limit(1);
+    if (!row) throw new AppError('Document not found.', 404, 'VERIFICATION_EVIDENCE_NOT_FOUND');
+    return row;
+  }
+
   /** The business asks for verification. Needs: a verified account email for the requester, the evidence its entity type and country require, and a state that allows submitting. */
   async submit(businessId: string, actor: VerificationActor, input: { entityType: string; countryCode: string; evidenceIds: string[]; expectedVersion?: number | undefined }, now = new Date()) {
     if (!(ENTITY_TYPES as readonly string[]).includes(input.entityType)) throw new AppError('Unsupported entity type.', 422, 'VERIFICATION_ENTITY_INVALID');

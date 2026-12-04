@@ -13,7 +13,8 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { isBusinessAssetsEnabled } from './business-asset-flag';
 import { BusinessAssetService } from './business-asset.service';
-import { ASSET_KINDS, MAX_ASSET_BYTES, validateImageUpload } from './image-validation';
+import { ASSET_KINDS, maxBytesFor } from './image-validation';
+import { prepareImageUpload } from './image-prepare';
 import { AssetStoreError, sha256Hex, type AssetStore } from './asset-store';
 import { R2AssetStore } from './r2-asset-store';
 
@@ -67,10 +68,12 @@ businessAssetRoutes.post('/', requirePermission('rewards:manage'), requireBusine
   const declared = (c.req.header('content-type') ?? '').split(';')[0]!.trim().toLowerCase();
   const length = Number(c.req.header('content-length'));
   if (!Number.isFinite(length) || length < 1) throw new AppError('A Content-Length is required.', 422, 'LENGTH_REQUIRED');
-  if (length > MAX_ASSET_BYTES) throw new AppError('This image is too large.', 422, 'ASSET_TOO_LARGE');
-  const bytes = new Uint8Array(await c.req.raw.arrayBuffer());
-  const verdict = validateImageUpload(bytes, declared, kind);
-  if (!verdict.ok) throw new AppError('This image cannot be accepted.', 422, 'ASSET_INVALID', { problem: verdict.problem });
+  if (!(ASSET_KINDS as readonly string[]).includes(kind)) throw new AppError('Unknown asset kind.', 422, 'ASSET_KIND_INVALID');
+  if (length > maxBytesFor(kind)) throw new AppError('This image is too large.', 422, 'ASSET_TOO_LARGE');
+  const rawBytes = new Uint8Array(await c.req.raw.arrayBuffer());
+  const prepared = prepareImageUpload(rawBytes, declared, kind); // validate, strip metadata, re-validate: what is hashed and stored is the cleaned image
+  if (!prepared.ok) throw new AppError('This image cannot be accepted.', 422, 'ASSET_INVALID', { problem: prepared.problem });
+  const { bytes, verdict } = prepared;
   const sha256 = await sha256Hex(bytes);
   return withService(c, async (s) => {
     const row = await s.registerPending(c.get('businessId'), c.get('userId'), { kind, sha256, verdict });

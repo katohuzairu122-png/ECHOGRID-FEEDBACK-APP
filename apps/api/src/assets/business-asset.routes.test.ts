@@ -47,9 +47,11 @@ app.onError(errorHandler);
 const ctx = { waitUntil() {}, passThroughOnException() {} } as never;
 
 function png(w: number, h: number): Uint8Array {
-  const b = new Uint8Array(33);
+  const b = new Uint8Array(33 + 12 + 12); // IHDR, an IDAT and an IEND chunk (CRCs are not checked: the stripper copies chunks unchanged)
   b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
   new DataView(b.buffer).setUint32(16, w); new DataView(b.buffer).setUint32(20, h);
+  b.set([0, 0, 0, 0, 0x49, 0x44, 0x41, 0x54, 0, 0, 0, 0], 33);
+  b.set([0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x44, 0, 0, 0, 0], 45);
   return b;
 }
 const post = (env: Partial<Bindings>, body: Uint8Array, kind = 'card_logo', type = 'image/png') =>

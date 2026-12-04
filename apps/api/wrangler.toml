@@ -409,6 +409,15 @@ new_sqlite_classes = ["PasswordHasherDurableObject"]
 tag = "v2"
 new_sqlite_classes = ["CustomerEmailRateLimit"]
 
+# OD-34 (NOT ACTIVE, NOT PROVISIONED): staging object storage. Uncomment ONLY after the Owner approves creating the two buckets in the staging Cloudflare
+# account (see docs/releases/OD-34-R2-MEDIA-STORAGE.md). Two SEPARATE buckets keep public marketing media and confidential verification documents apart.
+# [[env.staging.r2_buckets]]
+# binding = "ASSET_BUCKET"
+# bucket_name = "tentaship-staging-media"
+# [[env.staging.r2_buckets]]
+# binding = "EVIDENCE_BUCKET"
+# bucket_name = "tentaship-staging-verification-evidence"
+
 [[env.staging.hyperdrive]]
 binding = "HYPERDRIVE"
 id = "fdf777957ac54455aca7ecaa1f12f5bf"
