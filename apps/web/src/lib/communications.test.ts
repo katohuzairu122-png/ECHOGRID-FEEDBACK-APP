@@ -11,6 +11,10 @@ describe('campaignActions', () => {
 });
 
 describe('localDateTimeToIso', () => {
+  it('TZ-02: follows the business-local daylight saving offset (New York is UTC-4 in July and UTC-5 in December)', () => {
+    expect(localDateTimeToIso('2026-07-01T09:00', 'America/New_York')).toBe('2026-07-01T13:00:00.000Z');
+    expect(localDateTimeToIso('2026-12-10T09:00', 'America/New_York')).toBe('2026-12-10T14:00:00.000Z');
+  });
   it('converts the business wall clock to UTC', () => {
     expect(localDateTimeToIso('2026-12-10T09:00', 'Asia/Kuwait')).toBe('2026-12-10T06:00:00.000Z');
     expect(localDateTimeToIso('2026-12-10T09:00', 'UTC')).toBe('2026-12-10T09:00:00.000Z');
