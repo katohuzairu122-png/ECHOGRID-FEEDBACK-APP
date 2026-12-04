@@ -391,6 +391,31 @@
         "members": "New members",
         "fresh": "Fresh insight"
       }
+    },
+    "live": {
+      "title": "See it in motion",
+      "subtitle": "One visit, from card to reward — an illustrative walk-through using synthetic data.",
+      "s0t": "Customer opens their card",
+      "s0b": "Their membership card and QR are ready on their phone.",
+      "s1t": "Cashier scans the QR",
+      "s1b": "The cashier scans the customer’s QR code at the counter.",
+      "s2t": "Customer identified",
+      "s2b": "Identification shows who the customer is. It does not record a purchase.",
+      "s3t": "Business records the purchase",
+      "s3b": "Only the business records the purchase, through its own process.",
+      "s4t": "Progress updates",
+      "s4b": "Eligible progress is added to that business’s own card.",
+      "play": "Play animation",
+      "pause": "Pause animation",
+      "demo": "Illustrative example · synthetic data",
+      "card": "Sample café card",
+      "stamps": "Stamps",
+      "scan": "Scan customer QR",
+      "identified": "Customer identified",
+      "recorded": "Purchase recorded",
+      "plusOne": "+1 stamp",
+      "step": "Step",
+      "of": "of"
     }
   }
 }

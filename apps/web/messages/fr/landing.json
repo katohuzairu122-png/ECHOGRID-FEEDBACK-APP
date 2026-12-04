@@ -391,6 +391,31 @@
         "members": "Nouveaux membres",
         "fresh": "Aperçu récent"
       }
+    },
+    "live": {
+      "title": "Voyez-le en mouvement",
+      "subtitle": "Une visite, de la carte à la récompense : un parcours illustratif avec des données synthétiques.",
+      "s0t": "Le client ouvre sa carte",
+      "s0b": "Sa carte de membre et son QR sont prêts sur son téléphone.",
+      "s1t": "Le caissier scanne le QR",
+      "s1b": "Le caissier scanne le code QR du client au comptoir.",
+      "s2t": "Client identifié",
+      "s2b": "L’identification montre qui est le client. Elle n’enregistre pas un achat.",
+      "s3t": "Le commerce enregistre l’achat",
+      "s3b": "Seul le commerce enregistre l’achat, selon son propre processus.",
+      "s4t": "La progression est mise à jour",
+      "s4b": "La progression éligible est ajoutée à la carte propre à ce commerce.",
+      "play": "Lancer l’animation",
+      "pause": "Mettre l’animation en pause",
+      "demo": "Exemple illustratif · données synthétiques",
+      "card": "Carte du café exemple",
+      "stamps": "Tampons",
+      "scan": "Scanner le QR du client",
+      "identified": "Client identifié",
+      "recorded": "Achat enregistré",
+      "plusOne": "+1 tampon",
+      "step": "Étape",
+      "of": "sur"
     }
   }
 }

@@ -19,6 +19,8 @@ import { HeroEntry } from '@/components/landing/hero-entry';
 import { BusinessAcquisition } from '@/components/landing/business-acquisition';
 import { BusinessShowcase } from '@/components/landing/business-showcase';
 import { Journey } from '@/components/landing/journey';
+import { LiveDemo } from '@/components/landing/live-demo';
+import { CountUp } from '@/components/landing/count-up';
 import { WalletDemo } from '@/components/landing/wallet-demo';
 import { CommunityPresentation } from '@/components/landing/community-presentation';
 import lp from '@/components/landing/landing-lp.module.css';
@@ -156,6 +158,13 @@ export default async function RootPage() {
       <div className={lp.lp}>
         <BusinessShowcase />
       </div>
+      <section id="live-demo" className={`${lp.lp} ${lp.section}`} aria-labelledby="lp-live-title">
+        <div className={lp.heading}>
+          <h2 id="lp-live-title">{lp_t('live.title')}</h2>
+          <p>{lp_t('live.subtitle')}</p>
+        </div>
+        <LiveDemo />
+      </section>
       <section
         id="features"
         className={`${styles.section} ${styles.features}`}
@@ -253,7 +262,7 @@ export default async function RootPage() {
           ).map(([value, key]) => (
             <div key={key}>
               <dt>{t(`stats.${key}`)}</dt>
-              <dd>{value}</dd>
+              <dd><CountUp value={value} /></dd>
             </div>
           ))}
         </dl>

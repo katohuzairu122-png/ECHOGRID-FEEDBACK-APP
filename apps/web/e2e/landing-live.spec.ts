@@ -103,6 +103,22 @@ test.describe('public landing page', () => {
     expect(errors).toEqual([]);
   });
 
+  test('LP-VISUAL-02: live walk-through autoplays through all steps, pauses, and can be stepped manually', async ({ page }) => {
+    await page.goto('/');
+    const demo = page.getByTestId('live-demo');
+    await demo.scrollIntoViewIfNeeded();
+    const seen = new Set<string | null>();
+    await expect
+      .poll(async () => { seen.add(await demo.getAttribute('data-step')); return seen.size; }, { timeout: 20_000, intervals: [400] })
+      .toBe(5);
+    await demo.getByRole('button', { name: /Pause animation|Play animation/ }).click();
+    await demo.getByRole('button', { name: /^3/ }).click();
+    await expect(demo).toHaveAttribute('data-step', '2');
+    await expect(demo.getByText('Identification shows who the customer is. It does not record a purchase.')).toBeVisible();
+    await page.waitForTimeout(3000);
+    await expect(demo).toHaveAttribute('data-step', '2'); // paused: does not advance
+  });
+
   test('LP-VISUAL-01: skip link is hidden until keyboard focus, then visible and functional', async ({ page }) => {
     await page.goto('/');
     const skip = page.locator('a[href="#main-content"]').first();

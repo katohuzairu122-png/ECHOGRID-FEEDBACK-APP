@@ -50,3 +50,11 @@ web `tsc --noEmit` clean; eslint clean on touched files; vitest landing, lib and
 (overflow at 360/768/1440 light+dark, RTL, reduced motion, touch targets, no broken images, no console errors, skip link, programme tabs).
 Known dev-only console notice: Next warns that a lazily loaded image "was detected as LCP" during scripted full-page scrolling; those images are
 below the fold and the notice is an artefact of programmatic scrolling.
+
+## LP-VISUAL-02 — animated walk-through (Owner request: animated visuals)
+`live-demo.tsx` ("See it in motion", `#live-demo`): a looping five-step animation — card, QR scan, customer identified, purchase recorded **by the
+business**, progress updated. Identification is shown as separate from the purchase (CASH-02). Synthetic, no API or data. Plays only while on
+screen, has a Pause/Play control (WCAG 2.2.2), clickable steps, starts paused on the final state for `prefers-reduced-motion`, works in RTL.
+`count-up.tsx` animates the at-a-glance figures on scroll (final value for server render and reduced motion).
+Evidence: `evidence/LP-VISUAL-01/live-demo-steps-1440-dark.jpg`, `live-390-light-s2.jpg`, `live-1440-dark-rtl-s4.jpg`.
+Tests: `live-demo.test.tsx` (3), `landing-live.spec.ts` autoplay/pause/step check.

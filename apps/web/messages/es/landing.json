@@ -391,6 +391,31 @@
         "members": "Nuevos miembros",
         "fresh": "Información reciente"
       }
+    },
+    "live": {
+      "title": "Míralo en movimiento",
+      "subtitle": "Una visita, de la tarjeta a la recompensa: un recorrido ilustrativo con datos sintéticos.",
+      "s0t": "El cliente abre su tarjeta",
+      "s0b": "Su tarjeta de membresía y su QR están listos en el teléfono.",
+      "s1t": "El cajero escanea el QR",
+      "s1b": "El cajero escanea el código QR del cliente en el mostrador.",
+      "s2t": "Cliente identificado",
+      "s2b": "La identificación muestra quién es el cliente. No registra una compra.",
+      "s3t": "El negocio registra la compra",
+      "s3b": "Solo el negocio registra la compra, mediante su propio proceso.",
+      "s4t": "El progreso se actualiza",
+      "s4b": "El progreso elegible se suma a la tarjeta propia de ese negocio.",
+      "play": "Reproducir animación",
+      "pause": "Pausar animación",
+      "demo": "Ejemplo ilustrativo · datos sintéticos",
+      "card": "Tarjeta del café de ejemplo",
+      "stamps": "Sellos",
+      "scan": "Escanear QR del cliente",
+      "identified": "Cliente identificado",
+      "recorded": "Compra registrada",
+      "plusOne": "+1 sello",
+      "step": "Paso",
+      "of": "de"
     }
   }
 }
