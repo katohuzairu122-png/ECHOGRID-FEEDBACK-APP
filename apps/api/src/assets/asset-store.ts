@@ -39,10 +39,10 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export function checkPut(key: AssetKey, bytes: Uint8Array, contentType: string): string {
+export function checkPut(key: AssetKey, bytes: Uint8Array, contentType: string, maxBytes: number = MAX_ASSET_BYTES): string {
   const path = objectPath(key);
   if (bytes.byteLength === 0) throw new AssetStoreError('EMPTY');
-  if (bytes.byteLength > MAX_ASSET_BYTES) throw new AssetStoreError('TOO_LARGE');
+  if (bytes.byteLength > maxBytes) throw new AssetStoreError('TOO_LARGE');
   if (!CONTENT_TYPE.test(contentType)) throw new AssetStoreError('INVALID_KEY');
   return path;
 }

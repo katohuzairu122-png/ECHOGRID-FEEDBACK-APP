@@ -26,10 +26,11 @@ const provider = async <T>(op: () => Promise<T>): Promise<T> => {
 };
 
 export class R2AssetStore implements AssetStore {
-  constructor(private readonly bucket: R2BucketLike) {}
+  /** `maxBytes` defaults to the public-image ceiling; the private evidence store passes its own (10 MB). */
+  constructor(private readonly bucket: R2BucketLike, private readonly maxBytes?: number) {}
 
   async put(key: AssetKey, bytes: Uint8Array, contentType: string): Promise<StoredMeta> {
-    const path = checkPut(key, bytes, contentType);
+    const path = checkPut(key, bytes, contentType, this.maxBytes);
     const checksum = await sha256Hex(bytes);
     await provider(() => this.bucket.put(path, bytes, { httpMetadata: { contentType }, customMetadata: { sha256: checksum, businessId: key.businessId } }));
     return { checksum, size: bytes.byteLength, contentType };
