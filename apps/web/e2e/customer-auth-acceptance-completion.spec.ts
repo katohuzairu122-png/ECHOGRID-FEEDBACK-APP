@@ -230,7 +230,7 @@ test('E — Settings reauthentication, one-time codes, cancellation and consumed
   await issue.getByLabel('Confirm your current password', { exact: true }).fill(password);
   await issue.getByRole('button', { name: 'Create a new recovery-code set', exact: true }).click();
   // The section is an aria-live announcement, not an extra named region.
-  const codes = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Save your recovery codes', exact: true }) }).locator('li');
+  const codes = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Save your recovery codes', exact: true }) }).last().locator('li') // innermost: the profile tab bar (a list of links) shares the outer section;
   await expect(codes).toHaveCount(8); const first = await codes.first().innerText();
   expect(/^(?:[0-9A-Z]{4}-){6}[0-9A-Z]{4}$/.test(first)).toBe(true);
   await context.clearCookies();
@@ -307,7 +307,7 @@ test('E — lost-email recovery requires both verified phone and an unused code 
   const issue = page.locator('form').filter({ has: page.getByRole('button', { name: 'Create a new recovery-code set', exact: true }) });
   await issue.getByLabel('Confirm your current password', { exact: true }).fill(password);
   await issue.getByRole('button', { name: 'Create a new recovery-code set', exact: true }).click();
-  const codes = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Save your recovery codes', exact: true }) }).locator('li');
+  const codes = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Save your recovery codes', exact: true }) }).last().locator('li') // innermost: the profile tab bar (a list of links) shares the outer section;
   await expect(codes).toHaveCount(8); const code = await codes.first().innerText();
   await context.clearCookies(); await page.goto('/account/recovery');
   await page.getByRole('button', { name: 'Verified phone', exact: true }).click();

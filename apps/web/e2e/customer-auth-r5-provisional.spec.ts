@@ -277,6 +277,7 @@ test('F — legacy phone customer upgrades on the original identity with members
     throw new Error(`Legacy OTP acceptance failed; reason: ${failureUrl.searchParams.get('error')}; synthetic stages: ${JSON.stringify(await diagnostic.json())}; auth responses: ${JSON.stringify(legacyAuthResponses)}`);
   }
   // The email-link form lives on the Password and security tab (PROF-03); the legacy Settings route lands on Account information.
+  await page.waitForURL(/\/loyalty\/dashboard\/profile\/account(?:\?|$)/); // let the legacy Settings redirect finish before navigating on
   await page.goto('/loyalty/dashboard/profile/security');
   await expect(page.getByLabel('Email to link')).toBeVisible();
   await page.getByLabel('Email to link').fill(legacyEmail);
