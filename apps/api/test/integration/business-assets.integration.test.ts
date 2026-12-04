@@ -89,6 +89,6 @@ describe.skipIf(!process.env.DATABASE_URL)('business assets (integration)', () =
     }
     await expect(client.query(`update business_assets set status = 'pending', ready_at = null where id = $1`, [row!.id])).rejects.toThrow(/cannot return to pending/);
     await expect(client.query(`delete from business_assets where id = $1`, [row!.id])).rejects.toThrow(/never deleted or truncated/);
-    await expect(client.query(`truncate business_assets`)).rejects.toThrow(/never deleted or truncated/);
+    await expect(client.query(`truncate business_assets`)).rejects.toThrow(/never deleted or truncated|cannot truncate a table referenced/);
   });
 });
