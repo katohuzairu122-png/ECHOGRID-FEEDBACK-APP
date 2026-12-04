@@ -87,4 +87,39 @@ describe('LoyaltyCardFace (OD-37)', () => {
     expect(screen.getByRole('button', { name: 'Show QR' })).toBeInTheDocument();
     expect(screen.getByRole('progressbar').contains(screen.getByRole('button', { name: 'Show QR' }))).toBe(false);
   });
+
+  describe('logo visibility (never alters the logo)', () => {
+    const images = { logo: '/s/logo' };
+    it('banner: the logo sits on the card colour, never on the accent banner it could blend into', () => {
+      render(<LoyaltyCardFace design={{ ...design, layout: 'banner' }} state="new" stamps={0} threshold={5} labels={labels} images={images} />);
+      const plate = screen.getByTestId('card-logo') as HTMLElement;
+      expect(plate.style.backgroundColor).not.toBe('');
+      expect(plate.style.backgroundColor).not.toBe(hexToRgb(design.accentColor));
+      expect(plate.style.backgroundColor).toBe(hexToRgb(design.backgroundColor));
+      expect(plate.querySelector('img')).toHaveAttribute('src', '/s/logo'); // the picture itself is untouched
+    });
+    it.each(['classic', 'centered', 'split', 'compact'] as const)('%s: the logo has its own tinted plate, so it does not vanish on a matching card colour', (layout) => {
+      render(<LoyaltyCardFace design={{ ...design, layout }} state="new" stamps={0} threshold={5} labels={labels} images={images} />);
+      expect(screen.getByTestId('card-logo')).toHaveAttribute('data-logo-plate');
+    });
+    it('omits the logo (keeping the name) when the image fails, and renders no logo when there is none', () => {
+      const { unmount } = render(<LoyaltyCardFace design={design} state="new" stamps={0} threshold={5} labels={labels} images={images} />);
+      fireEvent.error(screen.getByTestId('card-logo').querySelector('img')!);
+      expect(screen.queryByTestId('card-logo')).toBeNull();
+      expect(screen.getByTestId('card-name')).toHaveTextContent('Morning Brew');
+      unmount();
+      render(<LoyaltyCardFace design={design} state="new" stamps={0} threshold={5} labels={labels} />);
+      expect(screen.queryByTestId('card-logo')).toBeNull();
+    });
+    it('a very long programme name wraps instead of pushing the logo or the card wider', () => {
+      render(<LoyaltyCardFace design={{ ...design, programmeName: 'Supercalifragilisticexpialidocious-Neighbourhood-Coffee-Roasters-and-Bakery' }} state="new" stamps={0} threshold={5} labels={labels} images={images} />);
+      expect(screen.getByTestId('card-name').className).toContain('break-words');
+      expect(screen.getByTestId('card-name').className).toContain('min-w-0');
+    });
+  });
 });
+
+function hexToRgb(hex: string): string {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
+}

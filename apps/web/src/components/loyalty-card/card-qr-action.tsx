@@ -39,7 +39,7 @@ export function CardQrAction() {
         {t('show')}
       </Button>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent>
+        <DialogContent className="w-[calc(100%-1.5rem)]">
           <DialogTitle>{t('title')}</DialogTitle>
           <DialogDescription>{t('description')}</DialogDescription>
           <div className="mt-4 space-y-4" aria-busy={loading}>

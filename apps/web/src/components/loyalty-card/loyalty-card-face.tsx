@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { CardFaceDesign, StampCardState } from '@echo-grid-feedback/shared-types';
 import { LogoMark } from '@/components/brand/logo';
 import { StampImage } from './stamp-image';
+import { LogoImage } from './logo-image';
 
 /**
  * OD-37: the ONE presentational card face, shared by the customer's card and the business's customization preview. It renders appearance only (a visual
@@ -122,10 +123,13 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
     : design.progressStyle === 'progress_bar' ? <Bar design={design} fraction={fraction} />
     : threshold > 20 ? <Bar design={design} fraction={fraction} />
     : <Stamps design={design} stamps={stamps} threshold={threshold} redeemed={redeemed} images={images} />;
+  // The logo's plate is the colour the logo is NOT sitting on: the card colour on the (accent) banner, a soft accent tint elsewhere.
+  const logoPlate = layout === 'banner' ? design.backgroundColor : `${design.accentColor}33`;
+  const logoEl = images?.logo ? <LogoImage src={images.logo} plate={logoPlate} border={layout === 'banner' ? `${design.backgroundColor}` : `${design.accentColor}66`} /> : null;
   const header = (
-    <div className={layout === 'centered' ? 'flex flex-col items-center gap-2 text-center' : 'flex items-center gap-3'}>
-      {images?.logo ? <img src={images.logo} alt="" className="h-9 w-9 rounded-md object-contain" /> : null}
-      <p className={layout === 'compact' ? 'text-base' : 'text-lg'} style={{ fontWeight: 700 }} data-testid="card-name" dir="auto">{design.programmeName}</p>
+    <div className={layout === 'centered' ? 'flex min-w-0 flex-col items-center gap-2 text-center' : 'flex min-w-0 items-center gap-3'}>
+      {logoEl}
+      <p className={`${layout === 'compact' ? 'text-base' : 'text-lg'} min-w-0 break-words`} style={{ fontWeight: 700 }} data-testid="card-name" dir="auto">{design.programmeName}</p>
     </div>
   );
   const product = images?.product ? <img src={images.product} alt="" className="h-20 w-20 rounded-lg object-cover" data-testid="card-product" /> : null;

@@ -128,6 +128,8 @@ describe('render static fixtures for the real-browser spec', () => {
       const fresh = STARTER_LOOKS.fresh;
       const starters = STARTER_STYLES.map((st) => ({ id: `LP-01.${st}`, style: st, design: { programmeName: 'Stamp card', backgroundColor: STARTER_LOOKS[st].backgroundColor, textColor: STARTER_LOOKS[st].textColor, accentColor: STARTER_LOOKS[st].accentColor, stampIcon: STARTER_LOOKS[st].icon, layout: STARTER_LOOKS[st].layout, typography: STARTER_LOOKS[st].typography } }));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-designer-${locale}.html`), page(locale, createElement(CardDesigner, { programmeId: 'p1', initial: { programmeName: 'Morning Brew', backgroundColor: fresh.backgroundColor, textColor: fresh.textColor, accentColor: fresh.accentColor, stampIcon: fresh.icon, progressStyle: 'stamps_grid', layout: fresh.layout, typography: fresh.typography, showTier: false, showRewardAvailability: true, showQr: true, termsText: 'Programme terms apply.' }, starters: starters as never })));
+      // Interactive (hydrated) page for the real-browser Show QR test: the bundle is built by e2e/components/interactive/build.mts.
+      writeFileSync(path.join(FIXTURE_DIR, `qr-interactive-${locale}.html`), `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script src="./qr-entry.js"></script></body></html>`);
       writeFileSync(path.join(FIXTURE_DIR, `governance-broken-${locale}.html`), page(locale, createElement(GovernanceCaseSummary, { result: parseGovernanceCase(govBroken) })));
     }
   });
