@@ -1,5 +1,7 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import type { CustomerProgrammeCardDto, ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { stampCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
+import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
@@ -26,8 +28,13 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
       case 'stamps':
         return (
           <>
-            <Progress value={v.fraction * 100} label={v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold })} />
-            <p className="text-sm text-neutral-700">{t('stamps.reward', { reward: name(v.rewardId) })}</p>
+            <LoyaltyCardFace
+              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
+              state={stampCardState(v, card.earnedRewards.length > 0)}
+              stamps={v.stamps}
+              threshold={v.threshold}
+              labels={{ count: v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold }), reward: t('stamps.reward', { reward: name(v.rewardId) }), state: t(`stamps.state.${stampCardState(v, card.earnedRewards.length > 0)}`), poweredBy: t('poweredBy') }}
+            />
             {v.expiresAt ? <p className="text-xs text-neutral-500">{t('stamps.expires', { date: date(v.expiresAt) })}</p> : null}
             {v.completedCards > 0 ? <p className="text-xs text-neutral-500">{t('stamps.completed', { count: v.completedCards })}</p> : null}
           </>

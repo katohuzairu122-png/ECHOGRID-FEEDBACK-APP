@@ -93,10 +93,42 @@ export function programmeCardView(
   }
 }
 
+/**
+ * OD-37: the visual-only part of a published card design that a customer's card may use. No asset references (business images are delivered
+ * separately once public media delivery exists), no rule, balance or threshold. Appearance is separate from programme rules.
+ */
+export interface CardFaceDesign {
+  programmeName: string;
+  backgroundColor: string;
+  textColor: string;
+  accentColor: string;
+  stampIcon: string;
+  progressStyle: 'stamps_grid' | 'progress_bar' | 'ring';
+  layout: 'classic' | 'banner' | 'centered' | 'split' | 'compact';
+  typography: 'sans' | 'serif' | 'rounded' | 'display';
+  showRewardAvailability: boolean;
+  showQr: boolean;
+  termsText: string;
+}
+
+export type StampCardState = 'new' | 'in_progress' | 'reward_ready' | 'redeemed';
+
+/**
+ * The state of a stamp card, derived ONLY from authoritative service data: stamps held, the threshold, completed cards, and whether an earned reward is
+ * waiting for this customer. `redeemed`: a card was completed before, the new card has no stamps yet and nothing is waiting, so the last reward was received.
+ */
+export function stampCardState(v: { stamps: number; threshold: number; completedCards: number }, rewardWaiting: boolean): StampCardState {
+  if (rewardWaiting || (v.threshold > 0 && v.stamps >= v.threshold)) return 'reward_ready';
+  if (v.stamps > 0) return 'in_progress';
+  return v.completedCards > 0 ? 'redeemed' : 'new';
+}
+
 /** The JSON a customer's browser receives (dates as ISO strings). */
 export interface CustomerProgrammeCardDto {
   /** The business currency, for formatting spend thresholds. */
   currency: string;
   programme: { type: string; view: ProgrammeCardView; rewardNames: Record<string, string> } | null;
+  /** The published visual design of this programme's card, or null (the app then uses its default look). */
+  design?: CardFaceDesign | null;
   earnedRewards: { rewardName: string; expiresAt: string | null }[];
 }

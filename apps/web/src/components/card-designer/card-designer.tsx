@@ -8,7 +8,12 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { cardDesignAction, type CardDesignState } from '@/lib/actions/card-designs';
-import { PROGRESS_STYLES, STAMP_ICONS, type CardDesignValues } from '@/lib/card-designs';
+import { CARD_LAYOUTS, CARD_TYPOGRAPHY, PROGRESS_STYLES, STAMP_ICONS, type CardDesignValues } from '@/lib/card-designs';
+import { type StampCardState } from '@echo-grid-feedback/shared-types';
+import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
+
+const SAMPLE_THRESHOLD = 8;
+const sampleStamps = (state: StampCardState) => (state === 'new' || state === 'redeemed' ? 0 : state === 'reward_ready' ? SAMPLE_THRESHOLD : 5);
 
 export interface StarterOption { id: string; style: string; design: Partial<CardDesignValues> }
 
@@ -26,6 +31,7 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
   const t = useTranslations('loyalty.cardDesigner');
   const [values, setValues] = useState<CardDesignValues>(initial);
   const [state, action, pending] = useActionState<CardDesignState, FormData>(cardDesignAction, {});
+  const [previewState, setPreviewState] = useState<StampCardState>('in_progress');
   const set = <K extends keyof CardDesignValues>(key: K, value: CardDesignValues[K]) => setValues((v) => ({ ...v, [key]: value }));
   const activeId = state.designId ?? designId;
 
@@ -84,6 +90,20 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
             </Select>
           </div>
         </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="layout">{t('fields.layout')}</Label>
+            <Select id="layout" name="layout" value={values.layout} onChange={(e) => set('layout', e.target.value as CardDesignValues['layout'])}>
+              {CARD_LAYOUTS.map((l) => <option key={l} value={l}>{t(`layouts.${l}`)}</option>)}
+            </Select>
+          </div>
+          <div className="flex flex-col gap-1">
+            <Label htmlFor="typography">{t('fields.typography')}</Label>
+            <Select id="typography" name="typography" value={values.typography} onChange={(e) => set('typography', e.target.value as CardDesignValues['typography'])}>
+              {CARD_TYPOGRAPHY.map((f) => <option key={f} value={f}>{t(`typography.${f}`)}</option>)}
+            </Select>
+          </div>
+        </div>
         <fieldset className="flex flex-col gap-2">
           <legend className="text-sm font-medium">{t('fields.show')}</legend>
           {(['showTier', 'showRewardAvailability', 'showQr'] as const).map((key) => (
@@ -124,27 +144,21 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
       </form>
 
       <div aria-label={t('previewLabel')} role="group" className="flex flex-col gap-2">
-        <div
-          className="rounded-2xl p-5 shadow-sm"
-          style={{ backgroundColor: values.backgroundColor, color: values.textColor }}
-          data-testid="card-preview"
-        >
-          <p className="text-lg font-semibold">{values.programmeName || t('previewName')}</p>
-          <div className="my-4" aria-hidden="true" data-style={values.progressStyle} data-icon={values.stampIcon}>
-            {values.progressStyle === 'progress_bar' ? (
-              <div className="h-2 w-full rounded-full" style={{ backgroundColor: `${values.accentColor}33` }}><div className="h-2 w-1/2 rounded-full" style={{ backgroundColor: values.accentColor }} /></div>
-            ) : (
-              <div className="flex gap-2">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <span key={i} className="h-6 w-6 rounded-full border-2" style={{ borderColor: values.accentColor, backgroundColor: i < 3 ? values.accentColor : 'transparent' }} />
-                ))}
-              </div>
-            )}
-          </div>
-          {values.showTier ? <p className="text-sm">{t('previewTier')}</p> : null}
-          {values.showRewardAvailability ? <p className="text-sm">{t('previewReward')}</p> : null}
-          {values.showQr ? <div className="mt-3 h-16 w-16 rounded border" style={{ borderColor: values.textColor }} aria-label={t('previewQr')} /> : null}
-          {values.termsText ? <p className="mt-3 text-xs opacity-80">{values.termsText}</p> : null}
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="previewState">{t('fields.previewState')}</Label>
+          <Select id="previewState" value={previewState} onChange={(e) => setPreviewState(e.target.value as StampCardState)}>
+            {(['new', 'in_progress', 'reward_ready', 'redeemed'] as const).map((st) => <option key={st} value={st}>{t(`previewStates.${st}`)}</option>)}
+          </Select>
+        </div>
+        <div data-testid="card-preview" style={{ backgroundColor: values.backgroundColor }} className="rounded-2xl">
+          <LoyaltyCardFace
+            sample
+            design={{ ...values, programmeName: values.programmeName || t('previewName') }}
+            state={previewState}
+            stamps={sampleStamps(previewState)}
+            threshold={SAMPLE_THRESHOLD}
+            labels={{ count: t('previewCount', { stamps: sampleStamps(previewState), threshold: SAMPLE_THRESHOLD }), reward: t('previewRewardSample'), state: t(`stateLabels.${previewState}`), poweredBy: t('poweredBy'), qr: t('previewQr') }}
+          />
         </div>
         <p className="text-xs text-neutral-500">{t('previewNote')}</p>
       </div>

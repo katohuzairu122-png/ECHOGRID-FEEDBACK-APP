@@ -13,6 +13,7 @@ export const SLOT_KIND: Readonly<Record<string, AssetKind>> = {
   earnedStampAssetId: 'card_stamp',
   unearnedStampAssetId: 'card_stamp',
   backgroundAssetId: 'card_background',
+  productAssetId: 'reward_image',
 };
 
 /**

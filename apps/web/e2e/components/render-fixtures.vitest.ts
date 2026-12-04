@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 // The programme form imports a server action; the static fixture renders the form only, so the action is a stub here.
+vi.mock('../../src/lib/actions/card-designs', () => ({ cardDesignAction: async () => ({}) }));
 vi.mock('../../src/lib/actions/loyalty-programmes', () => ({ programmeAction: async () => ({}) }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: unknown }) => createElement('a', { href, ...rest }, children as never) }));
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,6 +22,9 @@ import frLoyalty from '../../messages/fr/loyalty.json';
 import { ProgrammeCards } from '../../src/components/loyalty-programmes/programme-cards';
 import { ProgrammeForm } from '../../src/components/loyalty-programmes/programme-form';
 import { ActiveProgrammePanel } from '../../src/components/loyalty-programmes/programme-panels';
+import { CustomerProgrammeCard } from '../../src/components/loyalty-programme-card/customer-programme-card';
+import { CardDesigner } from '../../src/components/card-designer/card-designer';
+import { STARTER_LOOKS, STARTER_STYLES, type CardFaceDesign, type CustomerProgrammeCardDto } from '@echo-grid-feedback/shared-types';
 import { SponsorshipReport } from '../../src/components/tentaship-drops-report/sponsorship-report';
 import { CampaignStatusCard } from '../../src/components/tentaship-campaign/campaign-status-card';
 import { parseSponsorshipReport } from '../../src/lib/tentaship-drops-report-types';
@@ -39,6 +43,16 @@ const report = { sponsorshipId: 's1', status: 'available', metrics: { total: 120
 const hiddenReport = { ...report, metrics: { ...report.metrics, reserved: { available: false, reason: 'SUPPRESSED_SMALL_GROUP' }, collectionCompletionRate: { available: false, reason: 'NO_ALLOCATION_YET' }, reconciled: false } };
 const campaign = { campaignId: 'c1', status: 'draft', termsVersion: 'draft-1', disclosure: { en: 'The outcome is determined by the server after the entry deadline.', ar: 'يحدد الخادم النتيجة بعد الموعد النهائي للدخول.' }, disclosureHash: 'a'.repeat(64), eligibility: 'met', participation: 'admitted', outcomeRecorded: false };
 
+// OD-37: synthetic LP-01 (Buy X, get reward) customer cards built from the shared starter looks. Synthetic names and balances only.
+const lp01Design = (style: (typeof STARTER_STYLES)[number], extra: Partial<CardFaceDesign> = {}): CardFaceDesign => {
+  const l = STARTER_LOOKS[style];
+  return { programmeName: 'Morning Brew', backgroundColor: l.backgroundColor, textColor: l.textColor, accentColor: l.accentColor, stampIcon: l.icon, progressStyle: 'stamps_grid', layout: l.layout, typography: l.typography, showRewardAvailability: true, showQr: false, termsText: 'Valid at all branches. Programme terms apply.', ...extra };
+};
+const lp01Card = (design: CardFaceDesign, stamps: number, completedCards: number, waiting: boolean): CustomerProgrammeCardDto => ({
+  currency: 'USD', design,
+  programme: { type: 'LP-01', rewardNames: { r1: 'Free coffee' }, view: { kind: 'stamps', stamps, threshold: 5, rewardId: 'r1', completedCards, expiresAt: null, expired: false, fraction: stamps / 5 } },
+  earnedRewards: waiting ? [{ rewardName: 'Free coffee', expiresAt: null }] : [],
+});
 const sponsorApp = { status: 'suspended', reason: 'Recorded synthetic reason for the suspension.', changedAt: '2026-11-26T08:00:00.000Z' };
 const govCase = { kind: 'fraud', status: 'decided', decision: 'upheld', evidenceCount: 2, policyVersion: 3, chain: 'ok' };
 const govBroken = { kind: 'dispute', status: 'open', decision: null, evidenceCount: 0, policyVersion: null, chain: 'broken' };
@@ -64,6 +78,13 @@ describe('render static fixtures for the real-browser spec', () => {
       writeFileSync(path.join(FIXTURE_DIR, `programme-cards-${locale}.html`), page(locale, createElement('div', { className: 'space-y-4' }, createElement(ActiveProgrammePanel, { active: undefined }), createElement(ProgrammeCards, { registry: REGISTRY, activeType: 'LP-03' }))));
       writeFileSync(path.join(FIXTURE_DIR, `programme-lp06-${locale}.html`), page(locale, createElement(ProgrammeForm, { type: 'LP-06', config: {}, rewards: PRIZES, currency: 'KWD', replaces: 'LP-03' })));
       writeFileSync(path.join(FIXTURE_DIR, `programme-lp04-${locale}.html`), page(locale, createElement(ProgrammeForm, { type: 'LP-04', config: {}, rewards: PRIZES, currency: 'KWD' })));
+      const grid = (cards: React.ReactElement[]) => createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, ...cards.map((c, i) => createElement('div', { key: i, 'data-testid': 'lp01-cell' }, c)));
+      writeFileSync(path.join(FIXTURE_DIR, `lp01-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: lp01Card(lp01Design(st), 3, 0, false) })))));
+      const classic = lp01Design('classic');
+      writeFileSync(path.join(FIXTURE_DIR, `lp01-states-${locale}.html`), page(locale, grid([lp01Card(classic, 0, 0, false), lp01Card(classic, 3, 0, false), lp01Card(classic, 5, 0, true), lp01Card(classic, 0, 1, false)].map((card) => createElement(CustomerProgrammeCard, { card })))));
+      const fresh = STARTER_LOOKS.fresh;
+      const starters = STARTER_STYLES.map((st) => ({ id: `LP-01.${st}`, style: st, design: { programmeName: 'Stamp card', backgroundColor: STARTER_LOOKS[st].backgroundColor, textColor: STARTER_LOOKS[st].textColor, accentColor: STARTER_LOOKS[st].accentColor, stampIcon: STARTER_LOOKS[st].icon, layout: STARTER_LOOKS[st].layout, typography: STARTER_LOOKS[st].typography } }));
+      writeFileSync(path.join(FIXTURE_DIR, `lp01-designer-${locale}.html`), page(locale, createElement(CardDesigner, { programmeId: 'p1', initial: { programmeName: 'Morning Brew', backgroundColor: fresh.backgroundColor, textColor: fresh.textColor, accentColor: fresh.accentColor, stampIcon: fresh.icon, progressStyle: 'stamps_grid', layout: fresh.layout, typography: fresh.typography, showTier: false, showRewardAvailability: true, showQr: true, termsText: 'Programme terms apply.' }, starters: starters as never })));
       writeFileSync(path.join(FIXTURE_DIR, `governance-broken-${locale}.html`), page(locale, createElement(GovernanceCaseSummary, { result: parseGovernanceCase(govBroken) })));
     }
   });
