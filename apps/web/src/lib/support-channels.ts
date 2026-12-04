@@ -39,3 +39,15 @@ export function getSupportChannels(env: Record<string, string | undefined> = pro
     return href ? [{ key: c.key, label: c.label, href }] : [];
   });
 }
+
+export interface SupportChannelSlot {
+  key: SupportChannelKey;
+  label: string;
+  /** Validated https URL, or null while the Owner has not supplied this handle yet (rendered as a non-link placeholder). */
+  href: string | null;
+}
+
+/** Every channel in a fixed order: configured ones carry a link, the rest are placeholders (never a fake or guessed URL). */
+export function listSupportChannelSlots(env: Record<string, string | undefined> = process.env): SupportChannelSlot[] {
+  return CHANNELS.map((c) => ({ key: c.key, label: c.label, href: allowed(env[c.env], c.hosts) }));
+}
