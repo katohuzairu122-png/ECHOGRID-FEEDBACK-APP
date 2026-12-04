@@ -123,6 +123,21 @@ export function stampCardState(v: { stamps: number; threshold: number; completed
   return v.completedCards > 0 ? 'redeemed' : 'new';
 }
 
+/** OD-37 (LP-04): milestone card state. `redeemed` = every milestone earned and nothing waiting; `new` = nothing counted yet. */
+export function milestoneCardState(v: { current: string; ladder: { achieved: boolean }[] }, rewardWaiting: boolean): StampCardState {
+  const earned = v.ladder.filter((m) => m.achieved).length;
+  if (rewardWaiting) return 'reward_ready';
+  if (v.ladder.length > 0 && earned === v.ladder.length) return 'redeemed';
+  return earned > 0 || Number.parseFloat(v.current.replace(/[^0-9.]/g, '')) > 0 ? 'in_progress' : 'new';
+}
+
+/** OD-37 (LP-05): streak card state. `redeemed` = a streak was completed before, the new streak has not started and nothing waits. */
+export function streakCardState(v: { streak: number; required: number; completedStreaks: number }, rewardWaiting: boolean): StampCardState {
+  if (rewardWaiting || (v.required > 0 && v.streak >= v.required)) return 'reward_ready';
+  if (v.streak > 0) return 'in_progress';
+  return v.completedStreaks > 0 ? 'redeemed' : 'new';
+}
+
 /**
  * OD-37 (LP-02 / LP-03): the next reward a points balance is working toward, from the authoritative reward list: the cheapest reward the customer cannot yet
  * afford, else (everything affordable) the cheapest reward. Null when no reward has a points cost.

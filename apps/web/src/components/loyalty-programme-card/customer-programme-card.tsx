@@ -1,5 +1,5 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import { stampCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { milestoneCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
 import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
@@ -39,10 +39,21 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
             {v.completedCards > 0 ? <p className="text-xs text-neutral-500">{t('stamps.completed', { count: v.completedCards })}</p> : null}
           </>
         );
-      case 'milestones':
+      case 'milestones': {
+        const waiting = card.earnedRewards.length > 0;
+        const state = milestoneCardState(v, waiting);
+        const earned = v.ladder.filter((m) => m.achieved).length;
+        const nextStep = v.ladder.find((m) => !m.achieved);
         return (
           <>
-            <Progress value={v.fraction * 100} label={t(`milestones.current.${v.metric}`, { value: v.current, currency })} />
+            <LoyaltyCardFace
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              state={state}
+              stamps={earned}
+              threshold={Math.max(1, v.ladder.length)}
+              figure={t(`milestones.current.${v.metric}`, { value: v.current, currency })}
+              labels={{ count: t('milestones.count', { earned, total: v.ladder.length }), reward: nextStep ? t('milestones.next', { reward: name(nextStep.rewardId) }) : '', state: t(`milestones.state.${state}`), poweredBy: t('poweredBy') }}
+            />
             <ul className="space-y-1 text-sm">
               {v.ladder.map((m) => (
                 <li key={m.threshold} className="flex items-center justify-between gap-3">
@@ -53,14 +64,22 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
             </ul>
           </>
         );
-      case 'streak':
+      }
+      case 'streak': {
+        const state = streakCardState(v, card.earnedRewards.length > 0);
         return (
           <>
-            <Progress value={v.fraction * 100} label={t(`streak.progress.${v.period}`, { streak: v.streak, required: v.required })} />
-            <p className="text-sm text-neutral-700">{t('streak.reward', { reward: name(v.rewardId) })}</p>
+            <LoyaltyCardFace
+              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
+              state={state}
+              stamps={v.streak}
+              threshold={v.required}
+              labels={{ count: t(`streak.progress.${v.period}`, { streak: v.streak, required: v.required }), reward: t('streak.reward', { reward: name(v.rewardId) }), state: t(`streak.state.${state}`), poweredBy: t('poweredBy') }}
+            />
             {v.gracePeriods > 0 ? <p className="text-xs text-neutral-500">{t(`streak.grace.${v.period}`, { count: v.gracePeriods })}</p> : null}
           </>
         );
+      }
       case 'missions':
         return (
           <ul className="space-y-3">
