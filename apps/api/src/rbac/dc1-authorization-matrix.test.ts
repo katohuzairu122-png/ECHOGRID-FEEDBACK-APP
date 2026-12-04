@@ -88,6 +88,13 @@ vi.mock('../loyalty/loyalty-action-resolver', () => ({
     }
   },
 }));
+vi.mock('../business-profile/business-profile.service', () => ({
+  BusinessProfileService: class {
+    constructor() {
+      return reached();
+    }
+  },
+}));
 vi.mock('../messaging/conversation.service', () => ({
   ConversationService: class {
     constructor() {
@@ -99,6 +106,7 @@ vi.mock('../messaging/conversation.service', () => ({
 import { loyaltyRoutes } from '../loyalty/loyalty.routes';
 import { feedbackRoutes } from '../feedback/feedback.routes';
 import { messagingRoutes } from '../messaging/messaging.routes';
+import { businessProfileRoutes } from '../business-profile/business-profile.routes';
 import { errorHandler } from '../lib/error-handler';
 import { RoleProvisioningService } from './role-provisioning.service';
 import {
@@ -115,6 +123,7 @@ app.onError(errorHandler);
 app.route('/loyalty', loyaltyRoutes);
 app.route('/feedback', feedbackRoutes);
 app.route('/messaging', messagingRoutes);
+app.route('/business-profile', businessProfileRoutes);
 
 // ---- Role personas from the real provisioning service -----------------------------------------
 async function defaultRoleGrants(): Promise<Record<string, string[]>> {
@@ -193,7 +202,9 @@ type Route = {
     | 'programmeWrite'
     | 'feedback'
     | 'messagesView'
-    | 'messagesSend';
+    | 'messagesSend'
+    | 'profileEdit'
+    | 'profileSubmit';
 };
 const ROUTES: Route[] = [
   {
@@ -415,6 +426,12 @@ const ROUTES: Route[] = [
     body: { customerId: '11111111-1111-4111-8111-111111111111' },
     allowedFor: 'messagesSend',
   },
+  // A11: the business side of the public profile workflow. Cashiers (Staff) are denied; the keys are held by Owner and Admin by default.
+  { label: 'profile read', method: 'GET', path: '/business-profile', allowedFor: 'profileEdit' },
+  { label: 'profile draft save', method: 'PUT', path: '/business-profile/draft', body: { translations: [], locations: [] }, allowedFor: 'profileEdit' },
+  { label: 'profile submit', method: 'POST', path: '/business-profile/submit', body: { revisionId: '11111111-1111-4111-8111-111111111111' }, allowedFor: 'profileSubmit' },
+  { label: 'profile withdraw', method: 'POST', path: '/business-profile/withdraw', body: {}, allowedFor: 'profileSubmit' },
+  { label: 'profile republish', method: 'POST', path: '/business-profile/republish', body: {}, allowedFor: 'profileSubmit' },
 ];
 
 const REQUIRED: Record<Route['allowedFor'], string> = {
@@ -426,6 +443,8 @@ const REQUIRED: Record<Route['allowedFor'], string> = {
   feedback: 'feedback:view',
   messagesView: 'messages:view',
   messagesSend: 'messages:send',
+  profileEdit: 'profile:edit',
+  profileSubmit: 'profile:submit',
 };
 
 function call(
