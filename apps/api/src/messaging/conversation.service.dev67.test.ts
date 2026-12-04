@@ -9,6 +9,8 @@ const mocks = vi.hoisted(() => ({
   create: vi.fn(),
   facts: vi.fn(),
   started: vi.fn(),
+  inBusiness: vi.fn(),
+  policy: vi.fn(),
   transaction: vi.fn(),
 }));
 
@@ -19,8 +21,10 @@ vi.mock('../repositories', () => ({
       findByCustomerAndBusiness: mocks.conversation,
       create: mocks.create,
       getContactFacts: mocks.facts,
-      countStartedBy: mocks.started,
+      countStartedByUser: mocks.started,
+      countStartedInBusiness: mocks.inBusiness,
     },
+    messagingPolicy: { get: mocks.policy },
   })),
 }));
 
@@ -37,6 +41,8 @@ describe('DEV-67 staff conversation enrollment boundary', () => {
     mocks.conversation.mockResolvedValue(undefined);
     mocks.facts.mockResolvedValue({ enrolled: true, loyaltyStatus: 'active', membershipStatus: 'active', consent: 'granted', customerStatus: 'active' });
     mocks.started.mockResolvedValue(0);
+    mocks.inBusiness.mockResolvedValue(0);
+    mocks.policy.mockResolvedValue({ newConversationsPerStaffPerHour: 30, newConversationsPerBusinessPerHour: null });
     mocks.create.mockImplementation(async (input) => ({ id: 'conversation-a', ...input }));
   });
 
@@ -113,6 +119,37 @@ describe('DEV-67 staff conversation enrollment boundary', () => {
     const { conversationService } = service();
     await expect(conversationService.getOrCreateForCustomer('business-a', 'customer-a', 'staff-a'))
       .rejects.toMatchObject({ status: 429, code: 'CONVERSATION_START_RATE_LIMITED' } satisfies Partial<AppError>);
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it('MSG-A8: honours a platform-configured lower limit, and counts the staff identity across businesses', async () => {
+    mocks.policy.mockResolvedValue({ newConversationsPerStaffPerHour: 5, newConversationsPerBusinessPerHour: null });
+    mocks.started.mockResolvedValueOnce(5);
+    const { conversationService } = service();
+    await expect(conversationService.getOrCreateForCustomer('business-a', 'customer-a', 'staff-a')).rejects.toMatchObject({
+      status: 429,
+      code: 'CONVERSATION_START_RATE_LIMITED',
+    });
+    expect(mocks.started).toHaveBeenCalledWith('staff-a', expect.any(Date)); // user id only: not scoped to one business
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it('MSG-A8: the optional business ceiling blocks several staff identities in one business', async () => {
+    mocks.policy.mockResolvedValue({ newConversationsPerStaffPerHour: 30, newConversationsPerBusinessPerHour: 40 });
+    mocks.inBusiness.mockResolvedValueOnce(40);
+    const { conversationService } = service();
+    await expect(conversationService.getOrCreateForCustomer('business-a', 'customer-a', 'staff-z')).rejects.toMatchObject({
+      status: 429,
+      details: { scope: 'business' },
+    });
+  });
+
+  it('MSG-A8: an existing conversation is returned without consulting the limit (replies and reopening are not new initiations)', async () => {
+    mocks.conversation.mockResolvedValueOnce({ id: 'existing', businessId: 'business-a', customerId: 'customer-a' });
+    mocks.started.mockResolvedValue(9999);
+    const { conversationService } = service();
+    await expect(conversationService.getOrCreateForCustomer('business-a', 'customer-a', 'staff-a')).resolves.toMatchObject({ id: 'existing' });
+    expect(mocks.policy).not.toHaveBeenCalled();
     expect(mocks.create).not.toHaveBeenCalled();
   });
 });

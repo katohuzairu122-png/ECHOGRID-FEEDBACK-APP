@@ -151,3 +151,21 @@ Cross-references: CCP entitlement architecture (`OWNER_RULINGS_CCP_PHASE2_2026-1
 Registered: existing landing page visual enhancement (presentation layer only). Status: IMPLEMENTED, validation pending Owner visual review.
 Fidelity to the approved mockup is NOT claimed because the mockup and reference screenshots are unavailable to the session. Evidence and
 asset register: `LP-VISUAL-01_EVIDENCE.md` and `evidence/LP-VISUAL-01/`. Public-pricing supersession (COM-ACQ-01) is unchanged.
+
+## 9. Owner rulings of 2026-12-04 (A8, A11, A12, visual acceptance, commercial positioning)
+
+Recorded on the Owner's instruction. Previous outstanding requirements are not discarded; this section only resolves A8, A11, A12.
+
+| Ruling | Status | Notes |
+|---|---|---|
+| A8 messaging limit | **IMPLEMENTED (PR #757)** | 30 new conversations per staff identity per rolling hour retained as the default. New initiation only (an existing thread and replies are never counted). Platform-admin console route `GET/PUT /platform/messaging-policy` (admin only, reason required, audited with previous and new values; bounds 1-200). Staff identity counted by user id across every business; optional per-business aggregate ceiling (unset, no number invented) covers several staff identities. Consent, blocking, tenant isolation, staff authorisation and duplicate prevention unchanged. No charge. Migration `0133_platform_messaging_policy` authored, **NOT applied anywhere** (Owner instruction required); until applied the code default of 30 is used and nothing fails. |
+| A11 public directory | **STAGED** | Extend BDPN (no second directory). See §9.1. |
+| A12 support channels | **IMPLEMENTED earlier (SUPPORT-01)**; destinations awaited | Configuration-driven; unconfigured channels hidden; no placeholders. Supply the real URLs through the existing configuration; no code change needed. |
+| Visual design acceptance | IMPLEMENTED (LP-VISUAL-01/02), fidelity NOT claimed | The approved mockup and the Nectar / PAYBACK / Blue Rewards / Scene+ / Flybuy / yuu screenshots have not been available to the session; side-by-side comparison happens when supplied. Visual acceptance is independent of CI. |
+| Commercial positioning | RETAINED | No public billing, subscription, credit-price or general-feature payment marketing; private billing and financial architecture unchanged. |
+
+### 9.1 A11 staging (reconciled against the repository)
+Existing and reused: `BusinessProfileService` (draft, submit, platform review, publish, withdraw, republish, suspend), `business_public_profiles` and revisions
+(translated name, summary, description; locations with country/city/region; website), the category taxonomy, the public directory route. Missing and therefore staged:
+business-side and platform-review routes (no routes existed), public read model for published profiles, operating hours, social links, published contact,
+logo and cover image (needs an authorised media store: the CONT-20 R2 asset store is deliberately unprovisioned), published loyalty programmes, verification status (needs a defined source of truth).

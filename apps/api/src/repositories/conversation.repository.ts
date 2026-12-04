@@ -147,11 +147,21 @@ export class ConversationRepository extends BaseRepository {
     };
   }
 
-  async countStartedBy(businessId: string, createdBy: string, since: Date): Promise<number> {
+  /** MSG-A8: new conversations this STAFF IDENTITY (user id) started in the window across ALL businesses. Soft-deleted rows still count, so delete-and-recreate does not reset it. */
+  async countStartedByUser(createdBy: string, since: Date): Promise<number> {
     const [row] = await this.db
       .select({ n: sql<number>`count(*)::int` })
       .from(conversations)
-      .where(and(eq(conversations.businessId, businessId), eq(conversations.createdBy, createdBy), gte(conversations.createdAt, since)));
+      .where(and(eq(conversations.createdBy, createdBy), gte(conversations.createdAt, since)));
+    return row?.n ?? 0;
+  }
+
+  /** MSG-A8: new conversations started by anyone in this business in the window (for the optional aggregate ceiling). */
+  async countStartedInBusiness(businessId: string, since: Date): Promise<number> {
+    const [row] = await this.db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(conversations)
+      .where(and(eq(conversations.businessId, businessId), gte(conversations.createdAt, since)));
     return row?.n ?? 0;
   }
 
