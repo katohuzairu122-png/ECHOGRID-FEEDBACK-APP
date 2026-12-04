@@ -69,6 +69,10 @@ const IMG = {
   background: svg('<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><rect width="600" height="360" fill="url(#g)"/><circle cx="520" cy="60" r="140" fill="#ffffff" fill-opacity="0.07"/><circle cx="80" cy="330" r="110" fill="#ffffff" fill-opacity="0.06"/>', 600, 360),
   product: svg('<rect width="120" height="120" rx="16" fill="#fde68a"/><path d="M30 50h50v30a18 18 0 01-18 18H48a18 18 0 01-18-18zM80 56h8a8 8 0 010 18h-8" fill="none" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>', 120, 120),
 };
+const STAMP_IMG = {
+  earnedStamp: svg('<circle cx="32" cy="32" r="29" fill="#f5c542"/><path d="M20 26h20v14a8 8 0 01-8 8h-4a8 8 0 01-8-8zM40 29h4a4 4 0 010 9h-4" fill="none" stroke="#1f3d36" stroke-width="4" stroke-linecap="round"/>', 64, 64),
+  unearnedStamp: svg('<circle cx="32" cy="32" r="29" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="5 5"/><path d="M20 26h20v14a8 8 0 01-8 8h-4a8 8 0 01-8-8z" fill="none" stroke="#9ca3af" stroke-width="3"/>', 64, 64),
+};
 const imgFace = (state: 'in_progress' | 'reward_ready', layout: CardFaceDesign['layout']) => createElement(LoyaltyCardFace, {
   design: lp01Design('classic', { layout, showQr: false }), state, stamps: state === 'reward_ready' ? 5 : 3, threshold: 5, images: IMG,
   labels: { count: '3 of 5', reward: 'Free coffee', state: state === 'reward_ready' ? 'Reward ready' : 'Collecting', poweredBy: 'Powered by Tentaship' },
@@ -94,9 +98,9 @@ describe('render static fixtures for the real-browser spec', () => {
     const css = (await postcss([tailwind({ base: path.resolve(__dirname, '../..') })]).process(readFileSync(from, 'utf8'), { from })).css;
     expect(css.length).toBeGreaterThan(1000);
     mkdirSync(FIXTURE_DIR, { recursive: true });
-    const page = (locale: keyof typeof LOCALES, body: React.ReactElement) => {
+    const page = (locale: keyof typeof LOCALES, body: React.ReactElement, theme?: 'light' | 'dark') => {
       const markup = renderToStaticMarkup(createElement(NextIntlClientProvider as never, { locale, timeZone: 'UTC', messages: { common: LOCALES[locale], loyalty: LOYALTY[locale] } } as never, body));
-      return `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body class="bg-neutral-50 p-4"><main class="mx-auto max-w-xl space-y-4">${markup}</main></body></html>`;
+      return `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head>${theme ? `<body style="margin:0"><div data-ws-root="" data-ws-theme="${theme}" style="min-height:100vh;background:var(--ws-canvas);padding:16px"><main class="mx-auto max-w-xl space-y-4">${markup}</main></div></body>` : `<body class="bg-neutral-50 p-4"><main class="mx-auto max-w-xl space-y-4">${markup}</main></body>`}</html>`;
     };
     for (const locale of Object.keys(LOCALES) as (keyof typeof LOCALES)[]) {
       writeFileSync(path.join(FIXTURE_DIR, `report-${locale}.html`), page(locale, createElement(SponsorshipReport, { result: parseSponsorshipReport(report) })));
@@ -128,6 +132,22 @@ describe('render static fixtures for the real-browser spec', () => {
       const fresh = STARTER_LOOKS.fresh;
       const starters = STARTER_STYLES.map((st) => ({ id: `LP-01.${st}`, style: st, design: { programmeName: 'Stamp card', backgroundColor: STARTER_LOOKS[st].backgroundColor, textColor: STARTER_LOOKS[st].textColor, accentColor: STARTER_LOOKS[st].accentColor, stampIcon: STARTER_LOOKS[st].icon, layout: STARTER_LOOKS[st].layout, typography: STARTER_LOOKS[st].typography } }));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-designer-${locale}.html`), page(locale, createElement(CardDesigner, { programmeId: 'p1', initial: { programmeName: 'Morning Brew', backgroundColor: fresh.backgroundColor, textColor: fresh.textColor, accentColor: fresh.accentColor, stampIcon: fresh.icon, progressStyle: 'stamps_grid', layout: fresh.layout, typography: fresh.typography, showTier: false, showRewardAvailability: true, showQr: true, termsText: 'Programme terms apply.' }, starters: starters as never })));
+      // OD-37 consolidated acceptance: the eight authoritative programme interfaces (LP-01..LP-08), Day and Night. Synthetic data only.
+      for (const theme of ['light', 'dark'] as const) {
+        const T = (name: string, body: React.ReactElement) => writeFileSync(path.join(FIXTURE_DIR, `accept-${name}-${locale}-${theme}.html`), page(locale, body, theme));
+        const g2 = (a: React.ReactElement, b: React.ReactElement) => createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, createElement('div', { key: 'a', 'data-testid': 'accept-cell' }, a), createElement('div', { key: 'b', 'data-testid': 'accept-cell' }, b));
+        const banner = (extra: Partial<CardFaceDesign> = {}) => lp01Design('classic', { layout: 'banner', ...extra });
+        const labelsFor = (st: 'in_progress' | 'reward_ready') => ({ count: '3 of 5 stamps', reward: 'Free coffee', state: st === 'reward_ready' ? 'Reward ready' : 'Collecting', poweredBy: 'Powered by Tentaship' });
+        T('lp01', g2(createElement(CustomerProgrammeCard, { card: lp01Card(banner(), 3, 0, false) }), createElement(LoyaltyCardFace, { design: banner(), state: 'reward_ready', stamps: 5, threshold: 5, images: { ...IMG, ...STAMP_IMG }, labels: labelsFor('reward_ready') })));
+        T('lp02', g2(ptsCard('bold', 60), ptsCard('bold', 120, true)));
+        T('lp03', g2(ptsCard('fresh', 0), ptsCard('fresh', 60, false, true)));
+        T('lp04', g2(createElement(CustomerProgrammeCard, { card: mile(lp01Design('bold', { progressStyle: 'progress_bar' }), 1, '7') }), createElement(CustomerProgrammeCard, { card: mile(lp01Design('bold', { progressStyle: 'progress_bar' }), 1, '7', true) })));
+        T('lp05', g2(createElement(CustomerProgrammeCard, { card: strk(lp01Design('classic', { progressStyle: 'progress_bar' }), 3) }), createElement(CustomerProgrammeCard, { card: strk(lp01Design('classic', { progressStyle: 'progress_bar' }), 6, 0, true) })));
+        T('lp06', g2(createElement(CustomerProgrammeCard, { card: offp(lp01Design('fresh', { progressStyle: 'progress_bar' })) }), createElement(CustomerProgrammeCard, { card: offp(lp01Design('fresh', { progressStyle: 'progress_bar' }), true) })));
+        T('lp07', g2(createElement(CustomerProgrammeCard, { card: mis(lp01Design('bold', { progressStyle: 'progress_bar' }), ['completed', 'active']) }), createElement(CustomerProgrammeCard, { card: mis(lp01Design('bold', { progressStyle: 'progress_bar' }), ['completed', 'completed'], true) })));
+        T('lp08', createElement(ProgrammeCards, { registry: REGISTRY, activeType: 'LP-03' }));
+        T('logos', createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, ...(['classic', 'banner', 'centered', 'split', 'compact'] as const).map((l) => createElement('div', { key: l, 'data-testid': 'accept-cell' }, createElement(LoyaltyCardFace, { design: lp01Design('classic', { layout: l, accentColor: '#f5c542', programmeName: 'Supercalifragilistic Neighbourhood Coffee Roasters' }), state: 'in_progress', stamps: 3, threshold: 5, images: { logo: svg('<circle cx="40" cy="40" r="38" fill="#f5c542"/>', 80, 80) }, labels: labelsFor('in_progress') })))));
+      }
       // Interactive (hydrated) page for the real-browser Show QR test: the bundle is built by e2e/components/interactive/build.mts.
       writeFileSync(path.join(FIXTURE_DIR, `qr-interactive-${locale}.html`), `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script src="./qr-entry.js"></script></body></html>`);
       writeFileSync(path.join(FIXTURE_DIR, `governance-broken-${locale}.html`), page(locale, createElement(GovernanceCaseSummary, { result: parseGovernanceCase(govBroken) })));

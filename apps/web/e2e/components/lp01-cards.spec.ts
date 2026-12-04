@@ -28,7 +28,7 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
       const fonts = await faces.evaluateAll((els) => els.map((e) => `${getComputedStyle(e).fontFamily}`));
       expect(new Set(fonts).size).toBeGreaterThanOrEqual(4);
       // the ordinary customer interface never carries business customization controls
-      await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+      await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea, [contenteditable]')).toHaveCount(0);
       for (const face of await faces.all()) await expect(face.getByTestId('card-stamps').locator('li')).toHaveCount(5);
       await expect(page.getByText(/Tentaship/).first()).toBeVisible();
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `lp01-templates-${locale}-${info.project.name}.png`), fullPage: true });
@@ -41,7 +41,7 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
       expect(states).toEqual(['new', 'in_progress', 'reward_ready', 'redeemed']);
       const filled = await page.getByTestId('loyalty-card-face').evaluateAll((els) => els.map((e) => e.querySelectorAll('li[data-filled="true"]').length));
       expect(filled).toEqual([0, 3, 5, 0]);
-      await expect(page.locator('button, input, select, textarea')).toHaveCount(0);
+      await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea')).toHaveCount(0);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `lp01-states-${locale}-${info.project.name}.png`), fullPage: true });
     });
 
@@ -70,7 +70,7 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
       expect(new Set(await faces.evaluateAll((els) => els.map((e) => e.getAttribute('data-layout')))).size).toBe(5);
       await expect(page.getByTestId('card-figure')).toHaveCount(5);
       await expect(page.getByTestId('card-bar')).toHaveCount(5);
-      await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+      await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea, [contenteditable]')).toHaveCount(0);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `points-templates-${locale}-${info.project.name}.png`), fullPage: true });
     });
     test(`new, earning, reward-ready and redeemed states (${locale})`, async ({ page }, info) => {
@@ -93,7 +93,7 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
         const faces = page.getByTestId('loyalty-card-face');
         await expect(faces).toHaveCount(5);
         expect(new Set(await faces.evaluateAll((els) => els.map((e) => e.getAttribute('data-layout')))).size).toBe(5);
-        await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+        await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea, [contenteditable]')).toHaveCount(0);
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${kind}-templates-${locale}-${info.project.name}.png`), fullPage: true });
       });
       test(`new, in-progress, reward-ready and redeemed states (${locale})`, async ({ page }, info) => {
@@ -117,7 +117,7 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
         const faces = page.getByTestId('loyalty-card-face');
         await expect(faces).toHaveCount(5);
         expect(new Set(await faces.evaluateAll((els) => els.map((e) => e.getAttribute('data-layout')))).size).toBe(5);
-        await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+        await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea, [contenteditable]')).toHaveCount(0);
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${kind}-templates-${locale}-${info.project.name}.png`), fullPage: true });
       });
       test(`states (${locale})`, async ({ page }, info) => {
@@ -144,7 +144,7 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
       // every image really decoded in the browser
       expect(await page.locator('[data-testid="loyalty-card-face"] img').evaluateAll((els) => els.every((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
       expect(await faces.first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('url(');
-      await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+      await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea, [contenteditable]')).toHaveCount(0);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `images-customer-${locale}-${info.project.name}.png`), fullPage: true });
     });
     test(`designer: image pickers, upload control and live preview (${locale})`, async ({ page }, info) => {
