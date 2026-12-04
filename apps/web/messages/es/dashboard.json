@@ -323,6 +323,68 @@
     "timezone": "Zona horaria",
     "accountTitle": "Tu cuenta",
     "accountDescription": "Tu nombre y número de contacto. El correo de inicio de sesión no se puede cambiar aquí.",
-    "moreSettings": "Más ajustes del negocio"
+    "moreSettings": "Más ajustes del negocio",
+    "publicListingTitle": "Ficha pública",
+    "publicListingDescription": "Permite que los clientes encuentren tu negocio. Tú eliges qué se muestra y es público solo tras la revisión.",
+    "publicListingLink": "Gestionar ficha pública"
+  },
+  "publicProfile": {
+    "title": "Ficha pública",
+    "subtitle": "Elige si los clientes pueden encontrar tu negocio y qué ven. Nada es público hasta que lo envíes a revisión y se apruebe.",
+    "back": "Volver al perfil del negocio",
+    "notAllowed": "Solo los propietarios y administradores pueden gestionar la ficha pública.",
+    "unavailable": "La ficha pública no está disponible ahora. Inténtalo más tarde.",
+    "statusTitle": "Estado",
+    "pendingReview": "En espera de revisión",
+    "state": {
+      "unpublished": "No listado",
+      "published": "Listado públicamente",
+      "suspended": "Suspendido",
+      "withdrawn": "Retirado"
+    },
+    "stateHelp": {
+      "unpublished": "Tu negocio no aparece en el descubrimiento público. Completa los datos y envíalos a revisión para participar.",
+      "published": "Los clientes pueden encontrar tu negocio y ver solo los datos de abajo. Puedes retirarlo en cualquier momento.",
+      "suspended": "La plataforma suspendió tu ficha. Contacta con soporte para que se revise.",
+      "withdrawn": "Retiraste tu ficha. Puedes volver a listarla sin una nueva revisión."
+    },
+    "rejected": "Tu último envío no fue aprobado. Actualiza los datos y envíalos de nuevo.",
+    "privacyNote": "Solo los datos de esta página son públicos. Nunca se muestran registros de clientes, personal, finanzas, ajustes privados ni analíticas.",
+    "withdraw": "Retirar de la lista pública",
+    "republish": "Listar de nuevo",
+    "editTitle": "Datos de la ficha",
+    "editHelp": "Añade tu nombre y una descripción breve en los idiomas que atiendes. Para enviar a revisión se requiere un nombre en el idioma de tu negocio.",
+    "editWhilePending": "Tu envío está en espera de revisión. Guardar cambios inicia un nuevo borrador.",
+    "locales": {
+      "en": "English",
+      "es": "Español",
+      "fr": "Français",
+      "ar": "العربية"
+    },
+    "displayName": "Nombre del negocio",
+    "summary": "Resumen breve",
+    "description": "Descripción",
+    "website": "Sitio web",
+    "websiteHint": "Una dirección https. Solo se muestra si la indicas.",
+    "locationsTitle": "Ubicaciones",
+    "locationsHint": "Cada lugar requiere ciudad y país. No se publican las direcciones postales.",
+    "locationLabel": "Nombre de la ubicación",
+    "city": "Ciudad",
+    "country": "Código de país",
+    "addLocation": "Añadir una ubicación",
+    "removeLocation": "Quitar esta ubicación",
+    "saveDraft": "Guardar borrador",
+    "sendForReview": "Enviar a revisión",
+    "sendUpdateForReview": "Enviar actualización a revisión",
+    "savedDraft": "Borrador guardado.",
+    "submittedForReview": "Enviado a revisión. Será público solo cuando se apruebe.",
+    "errors": {
+      "NO_BUSINESS": "Selecciona primero un negocio.",
+      "INVALID": "Algunos datos no son válidos. Los nombres y textos no pueden contener enlaces, correos ni teléfonos, el sitio web debe empezar por https:// y cada lugar necesita ciudad y un código de país de dos letras.",
+      "NOT_ALLOWED": "No tienes permiso para hacer esto.",
+      "CONFLICT": "La ficha cambió mientras tanto. Recarga la página e inténtalo de nuevo.",
+      "UNAVAILABLE": "La ficha pública no está disponible ahora.",
+      "FAILED": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }

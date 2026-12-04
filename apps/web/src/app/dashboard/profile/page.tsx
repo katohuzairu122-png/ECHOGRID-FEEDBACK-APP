@@ -61,6 +61,20 @@ export default async function BusinessProfilePage() {
         </CardContent>
       </Card>
 
+      {access.permissions.has('profile:edit') ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('publicListingTitle')}</CardTitle>
+            <CardDescription>{t('publicListingDescription')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/dashboard/profile/public" className="text-sm font-medium underline underline-offset-4">
+              {t('publicListingLink')}
+            </Link>
+          </CardContent>
+        </Card>
+      ) : null}
+
       <p className="text-sm">
         <Link href="/dashboard/settings" className="underline underline-offset-4">
           {t('moreSettings')}

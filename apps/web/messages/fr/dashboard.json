@@ -323,6 +323,68 @@
     "timezone": "Fuseau horaire",
     "accountTitle": "Votre compte",
     "accountDescription": "Votre nom et votre numéro de contact. L’e-mail de connexion ne peut pas être modifié ici.",
-    "moreSettings": "Plus de paramètres de l’entreprise"
+    "moreSettings": "Plus de paramètres de l’entreprise",
+    "publicListingTitle": "Fiche publique",
+    "publicListingDescription": "Laissez les clients trouver votre entreprise. Vous choisissez ce qui est affiché, et c’est public seulement après vérification.",
+    "publicListingLink": "Gérer la fiche publique"
+  },
+  "publicProfile": {
+    "title": "Fiche publique",
+    "subtitle": "Choisissez si les clients peuvent trouver votre entreprise et ce qu’ils voient. Rien n’est public tant que vous ne l’avez pas envoyé en vérification et qu’il n’est pas approuvé.",
+    "back": "Retour au profil de l’entreprise",
+    "notAllowed": "Seuls les propriétaires et administrateurs peuvent gérer la fiche publique.",
+    "unavailable": "La fiche publique n’est pas disponible pour le moment. Réessayez plus tard.",
+    "statusTitle": "Statut",
+    "pendingReview": "En attente de vérification",
+    "state": {
+      "unpublished": "Non listée",
+      "published": "Listée publiquement",
+      "suspended": "Suspendue",
+      "withdrawn": "Retirée"
+    },
+    "stateHelp": {
+      "unpublished": "Votre entreprise n’apparaît pas dans la découverte publique. Complétez les informations ci-dessous et envoyez-les en vérification pour participer.",
+      "published": "Les clients peuvent trouver votre entreprise et voir uniquement les informations ci-dessous. Vous pouvez la retirer à tout moment.",
+      "suspended": "Votre fiche a été suspendue par la plateforme. Contactez le support pour la faire réexaminer.",
+      "withdrawn": "Vous avez retiré votre fiche. Vous pouvez la lister de nouveau sans nouvelle vérification."
+    },
+    "rejected": "Votre dernier envoi n’a pas été approuvé. Mettez à jour les informations et renvoyez-les.",
+    "privacyNote": "Seules les informations de cette page sont publiques. Les dossiers clients, le personnel, les finances, les paramètres privés et les analyses ne sont jamais affichés.",
+    "withdraw": "Retirer de la liste publique",
+    "republish": "Lister à nouveau",
+    "editTitle": "Détails de la fiche",
+    "editHelp": "Ajoutez votre nom et une courte description dans les langues que vous servez. Un nom dans la langue de votre entreprise est requis pour l’envoi en vérification.",
+    "editWhilePending": "Votre envoi est en attente de vérification. Enregistrer des modifications crée un nouveau brouillon.",
+    "locales": {
+      "en": "English",
+      "es": "Español",
+      "fr": "Français",
+      "ar": "العربية"
+    },
+    "displayName": "Nom de l’entreprise",
+    "summary": "Court résumé",
+    "description": "Description",
+    "website": "Site web",
+    "websiteHint": "Une adresse https. Elle n’est affichée que si vous la fournissez.",
+    "locationsTitle": "Lieux",
+    "locationsHint": "Chaque lieu nécessite une ville et un pays. Les adresses postales ne sont pas publiées.",
+    "locationLabel": "Nom du lieu",
+    "city": "Ville",
+    "country": "Code pays",
+    "addLocation": "Ajouter un lieu",
+    "removeLocation": "Retirer ce lieu",
+    "saveDraft": "Enregistrer le brouillon",
+    "sendForReview": "Envoyer en vérification",
+    "sendUpdateForReview": "Envoyer la mise à jour en vérification",
+    "savedDraft": "Brouillon enregistré.",
+    "submittedForReview": "Envoyé en vérification. Il ne devient public qu’après approbation.",
+    "errors": {
+      "NO_BUSINESS": "Sélectionnez d’abord une entreprise.",
+      "INVALID": "Certaines informations ne sont pas valides. Les noms et textes ne peuvent contenir ni liens, ni e-mails, ni numéros de téléphone, le site web doit commencer par https:// et chaque lieu nécessite une ville et un code pays à deux lettres.",
+      "NOT_ALLOWED": "Vous n’avez pas l’autorisation de faire cela.",
+      "CONFLICT": "La fiche a changé entre-temps. Rechargez la page et réessayez.",
+      "UNAVAILABLE": "La fiche publique n’est pas disponible pour le moment.",
+      "FAILED": "Une erreur s’est produite. Veuillez réessayer."
+    }
   }
 }
