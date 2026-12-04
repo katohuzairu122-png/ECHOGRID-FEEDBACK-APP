@@ -231,5 +231,6 @@
       "unknown": "No verificado"
     },
     "note": "Las decisiones las toman revisores asignados conforme a una política aprobada. Esta página no puede decidir, anular ni modificar un caso."
-  }
+  },
+  "homeLink": "Inicio de Tentaship"
 }

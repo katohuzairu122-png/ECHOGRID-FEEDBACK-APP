@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { Logo } from '@/components/brand';
+import { HomeLogoLink } from '@/components/brand';
 import { buttonVariants } from '@/components/ui';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -19,7 +19,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const t = await getTranslations('auth.loginChooser');
   return (
     <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 px-4 py-8 sm:px-8">
-      <Logo variant="full" iconSize={40} />
+      <HomeLogoLink iconSize={40} />
       <div className="w-full max-w-3xl">
         <h1 className="text-center text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="mt-2 text-center text-sm text-neutral-600">{t('description')}</p>

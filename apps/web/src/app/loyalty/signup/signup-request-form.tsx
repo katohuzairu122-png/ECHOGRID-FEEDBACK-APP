@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { requestEmailRegistrationAction, type EmailAuthState } from '@/lib/actions/customer-email-auth';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
-import { Logo } from '@/components/brand';
+import { HomeLogoLink } from '@/components/brand';
 import { LanguageSelector } from '@/components/language-selector';
 
 const initial: EmailAuthState = {};
@@ -33,7 +33,7 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
       <LanguageSelector className="w-40 self-end" />
-      <Logo variant="full" iconSize={40} />
+      <HomeLogoLink iconSize={40} />
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>{state.sent ? t('sentTitle') : t('signUpTitle')}</CardTitle>

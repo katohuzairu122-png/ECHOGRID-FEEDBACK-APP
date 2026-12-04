@@ -231,5 +231,6 @@
       "unknown": "Not verified"
     },
     "note": "Decisions are made by assigned reviewers under an approved policy. This page cannot decide, override or change a case."
-  }
+  },
+  "homeLink": "Tentaship home"
 }

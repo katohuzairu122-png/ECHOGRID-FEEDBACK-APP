@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { signupAction, requestEmailVerificationAction, type AuthActionState } from '@/lib/actions/auth';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
-import { Logo, LogoMark } from '@/components/brand';
+import { LogoMark, HomeLogoLink } from '@/components/brand';
 import { safeInternalPath } from '@/lib/safe-redirect';
 
 const initialState: AuthActionState = {};
@@ -27,7 +27,7 @@ export function SignupForm() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 grid place-items-center overflow-hidden text-brand-700 opacity-[0.06] forced-colors:hidden print:hidden">
         <LogoMark monochrome size={720} className="h-auto w-[115vw] max-w-[45rem]" />
       </div>
-      <Logo variant="full" iconSize={40} />
+      <HomeLogoLink iconSize={40} />
       <Card className="w-full max-w-sm">
         <CardHeader>
           <p className="w-fit rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">{t('businessBadge')}</p>
