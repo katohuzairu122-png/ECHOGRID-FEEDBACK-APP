@@ -326,7 +326,10 @@
     "moreSettings": "Más ajustes del negocio",
     "publicListingTitle": "Ficha pública",
     "publicListingDescription": "Permite que los clientes encuentren tu negocio. Tú eliges qué se muestra y es público solo tras la revisión.",
-    "publicListingLink": "Gestionar ficha pública"
+    "publicListingLink": "Gestionar ficha pública",
+    "verificationTitle": "Verificación del negocio",
+    "verificationDescription": "Consulta tu estado de verificación y lo que se necesita. Un administrador de Tentaship revisa cada solicitud.",
+    "verificationLink": "Ver verificación"
   },
   "publicProfile": {
     "title": "Ficha pública",
@@ -417,5 +420,45 @@
     "publishProgramme": "Mostrar mi programa de lealtad activo en mi página pública",
     "publishProgrammeHint": "Muestra las condiciones del programa y el aspecto de la tarjeta. Nunca el saldo ni los datos de un cliente.",
     "mediaNote": "El logotipo y la imagen de portada estarán disponibles cuando se active el almacenamiento de medios. Mientras tanto tu página usa un aspecto generado."
+  },
+  "verification": {
+    "back": "Volver al perfil",
+    "title": "Verificación del negocio",
+    "subtitle": "La verificación confirma la identidad de tu negocio. La revisa un administrador de Tentaship.",
+    "notAllowed": "Solo los propietarios y administradores pueden ver la verificación del negocio.",
+    "unavailable": "El estado de verificación no está disponible ahora.",
+    "statusTitle": "Tu estado",
+    "validUntil": "Válida hasta {date}",
+    "requirementsTitle": "Qué se comprueba",
+    "requirementsBody": "El registro de tu negocio, la prueba de dónde operas y la autorización para actuar en su nombre. Un correo confirmado no es suficiente.",
+    "uploadPending": "Estamos preparando la carga segura de documentos. Podrás enviarlos aquí.",
+    "lossTitle": "Si se pierde la verificación",
+    "lossBody": "La insignia de verificado se retira de inmediato y se detienen las nuevas inscripciones y actividades de alianza en la Red de Negocios. Tus conversaciones y registros, los saldos de lealtad de los clientes, las herramientas de lealtad cotidianas y tu perfil público no se ven afectados.",
+    "historyTitle": "Historial",
+    "state": {
+      "unverified": "Sin verificar",
+      "pending": "Verificación pendiente",
+      "under_review": "En revisión",
+      "verified": "Verificado",
+      "restricted": "Restringido",
+      "rejected": "Rechazado",
+      "revoked": "Revocado"
+    },
+    "stateHelp": {
+      "unverified": "Aún no has solicitado la verificación.",
+      "pending": "Tu solicitud espera a un administrador.",
+      "under_review": "Un administrador está revisando tus documentos.",
+      "verified": "Tu negocio está verificado y muestra la insignia.",
+      "restricted": "La verificación está restringida mientras se revisa. La insignia está oculta y la nueva actividad en la Red de Negocios está en pausa.",
+      "rejected": "Tu solicitud no fue aprobada. Puedes enviarla de nuevo con documentos actualizados.",
+      "revoked": "Se retiró la verificación. Puedes enviar una nueva solicitud."
+    },
+    "document": {
+      "registration_certificate": "Certificado de registro",
+      "operating_location_proof": "Prueba de ubicación operativa",
+      "representative_authorisation": "Autorización para representar al negocio",
+      "identity_document": "Documento de identidad",
+      "other": "Otro documento"
+    }
   }
 }

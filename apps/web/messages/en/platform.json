@@ -16,7 +16,8 @@
     "menu": "Admin navigation",
     "more": "More",
     "close": "Close",
-    "customers": "Customers"
+    "customers": "Customers",
+    "verification": "Business verification"
   },
   "accessDenied": {
     "title": "Platform admin access required",
@@ -236,6 +237,77 @@
         "limit": "Limit some features for a period"
       },
       "limitedUntil": "Limited until {date}"
+    }
+  },
+  "verification": {
+    "queueTitle": "Business verification",
+    "queueSubtitle": "Requests waiting for administrative review.",
+    "queueEmpty": "No verification requests are waiting.",
+    "review": "Review",
+    "back": "Back to the queue",
+    "currentState": "Current state",
+    "expires": "expires",
+    "updated": "Decision recorded.",
+    "failed": "The decision could not be recorded. Check the state, the reason and your authority, then try again.",
+    "evidenceTitle": "Evidence",
+    "evidenceNote": "Documents are private. Only their type and size are shown here.",
+    "required": "Required documents",
+    "noSubmission": "No submission has been declared yet.",
+    "decideTitle": "Decision",
+    "decisionLabel": "Decision",
+    "reasonLabel": "Reason",
+    "reasonNone": "Choose a reason",
+    "noteLabel": "Internal note (optional)",
+    "submit": "Record decision",
+    "confirm": "Record this verification decision? It is added to the permanent history.",
+    "noDecisions": "No decision is available from this state.",
+    "historyTitle": "History",
+    "state": {
+      "unverified": "Unverified",
+      "pending": "Pending verification",
+      "under_review": "Under review",
+      "verified": "Verified",
+      "restricted": "Restricted",
+      "rejected": "Rejected",
+      "revoked": "Revoked"
+    },
+    "decision": {
+      "start_review": "Start review",
+      "request_more_information": "Request more information",
+      "verify": "Verify",
+      "reject": "Reject",
+      "restrict": "Restrict",
+      "revoke": "Revoke",
+      "reopen": "Reopen for review",
+      "expire": "Expired",
+      "submit": "Submitted"
+    },
+    "reason": {
+      "evidence_accepted": "Evidence accepted",
+      "evidence_incomplete": "Evidence incomplete",
+      "evidence_unreadable": "Evidence unreadable",
+      "identity_mismatch": "Identity does not match",
+      "representation_not_established": "Representation not established",
+      "location_not_established": "Operating location not established",
+      "registration_not_established": "Registration not established",
+      "fraud_or_misrepresentation": "Fraud or misrepresentation",
+      "policy_violation": "Policy violation",
+      "owner_request": "Requested by the owner",
+      "verification_expired": "Verification expired",
+      "periodic_review": "Periodic review",
+      "other": "Other"
+    },
+    "document": {
+      "registration_certificate": "Registration certificate",
+      "operating_location_proof": "Proof of operating location",
+      "representative_authorisation": "Authorisation to represent the business",
+      "identity_document": "Identity document",
+      "other": "Other document"
+    },
+    "entity": {
+      "registered_company": "Registered company",
+      "sole_trader": "Sole trader",
+      "nonprofit": "Non-profit"
     }
   }
 }

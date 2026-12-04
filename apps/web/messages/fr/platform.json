@@ -16,7 +16,8 @@
     "menu": "Navigation d’administration",
     "more": "Plus",
     "close": "Fermer",
-    "customers": "Clients"
+    "customers": "Clients",
+    "verification": "Vérification des entreprises"
   },
   "accessDenied": {
     "title": "Accès administrateur de la plateforme requis",
@@ -236,6 +237,77 @@
         "limit": "Limiter certaines fonctions pour une durée"
       },
       "limitedUntil": "Limité jusqu'au {date}"
+    }
+  },
+  "verification": {
+    "queueTitle": "Vérification des entreprises",
+    "queueSubtitle": "Demandes en attente d'examen administratif.",
+    "queueEmpty": "Aucune demande de vérification en attente.",
+    "review": "Examiner",
+    "back": "Retour à la file",
+    "currentState": "État actuel",
+    "expires": "expire le",
+    "updated": "Décision enregistrée.",
+    "failed": "La décision n'a pas pu être enregistrée. Vérifiez l'état, le motif et vos droits, puis réessayez.",
+    "evidenceTitle": "Justificatifs",
+    "evidenceNote": "Les documents sont privés. Seuls leur type et leur taille sont affichés ici.",
+    "required": "Documents requis",
+    "noSubmission": "Aucune demande n'a encore été déclarée.",
+    "decideTitle": "Décision",
+    "decisionLabel": "Décision",
+    "reasonLabel": "Motif",
+    "reasonNone": "Choisir un motif",
+    "noteLabel": "Note interne (facultative)",
+    "submit": "Enregistrer la décision",
+    "confirm": "Enregistrer cette décision de vérification ? Elle est ajoutée à l'historique permanent.",
+    "noDecisions": "Aucune décision n'est disponible depuis cet état.",
+    "historyTitle": "Historique",
+    "state": {
+      "unverified": "Non vérifiée",
+      "pending": "Vérification en attente",
+      "under_review": "En cours d'examen",
+      "verified": "Vérifiée",
+      "restricted": "Restreinte",
+      "rejected": "Refusée",
+      "revoked": "Révoquée"
+    },
+    "decision": {
+      "start_review": "Démarrer l'examen",
+      "request_more_information": "Demander des informations",
+      "verify": "Vérifier",
+      "reject": "Refuser",
+      "restrict": "Restreindre",
+      "revoke": "Révoquer",
+      "reopen": "Rouvrir pour examen",
+      "expire": "Expirée",
+      "submit": "Soumise"
+    },
+    "reason": {
+      "evidence_accepted": "Justificatifs acceptés",
+      "evidence_incomplete": "Justificatifs incomplets",
+      "evidence_unreadable": "Justificatifs illisibles",
+      "identity_mismatch": "Identité non concordante",
+      "representation_not_established": "Représentation non établie",
+      "location_not_established": "Lieu d'exploitation non établi",
+      "registration_not_established": "Immatriculation non établie",
+      "fraud_or_misrepresentation": "Fraude ou fausse déclaration",
+      "policy_violation": "Violation des règles",
+      "owner_request": "Demandé par le titulaire",
+      "verification_expired": "Vérification expirée",
+      "periodic_review": "Examen périodique",
+      "other": "Autre"
+    },
+    "document": {
+      "registration_certificate": "Certificat d'immatriculation",
+      "operating_location_proof": "Justificatif du lieu d'exploitation",
+      "representative_authorisation": "Autorisation de représenter l'entreprise",
+      "identity_document": "Pièce d'identité",
+      "other": "Autre document"
+    },
+    "entity": {
+      "registered_company": "Société immatriculée",
+      "sole_trader": "Entrepreneur individuel",
+      "nonprofit": "Organisation à but non lucratif"
     }
   }
 }

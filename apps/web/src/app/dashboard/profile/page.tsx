@@ -75,6 +75,20 @@ export default async function BusinessProfilePage() {
         </Card>
       ) : null}
 
+      {access.permissions.has('profile:submit') ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('verificationTitle')}</CardTitle>
+            <CardDescription>{t('verificationDescription')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Link href="/dashboard/profile/verification" className="text-sm font-medium underline underline-offset-4">
+              {t('verificationLink')}
+            </Link>
+          </CardContent>
+        </Card>
+      ) : null}
+
       <p className="text-sm">
         <Link href="/dashboard/settings" className="underline underline-offset-4">
           {t('moreSettings')}

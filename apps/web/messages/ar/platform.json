@@ -16,7 +16,8 @@
     "menu": "التنقل في إدارة المنصة",
     "more": "المزيد",
     "close": "إغلاق",
-    "customers": "العملاء"
+    "customers": "العملاء",
+    "verification": "توثيق الأنشطة التجارية"
   },
   "accessDenied": {
     "title": "يلزم الوصول كمسؤول للمنصة",
@@ -236,6 +237,77 @@
         "limit": "تقييد بعض الميزات لفترة"
       },
       "limitedUntil": "مقيَّد حتى {date}"
+    }
+  },
+  "verification": {
+    "queueTitle": "توثيق الأنشطة التجارية",
+    "queueSubtitle": "الطلبات التي تنتظر المراجعة الإدارية.",
+    "queueEmpty": "لا توجد طلبات توثيق قيد الانتظار.",
+    "review": "مراجعة",
+    "back": "العودة إلى القائمة",
+    "currentState": "الحالة الحالية",
+    "expires": "ينتهي في",
+    "updated": "تم تسجيل القرار.",
+    "failed": "تعذّر تسجيل القرار. تحقق من الحالة والسبب وصلاحياتك ثم حاول مجددًا.",
+    "evidenceTitle": "الأدلة",
+    "evidenceNote": "المستندات خاصة. يُعرض هنا نوعها وحجمها فقط.",
+    "required": "المستندات المطلوبة",
+    "noSubmission": "لم يتم تقديم طلب بعد.",
+    "decideTitle": "القرار",
+    "decisionLabel": "القرار",
+    "reasonLabel": "السبب",
+    "reasonNone": "اختر سببًا",
+    "noteLabel": "ملاحظة داخلية (اختياري)",
+    "submit": "تسجيل القرار",
+    "confirm": "هل تريد تسجيل قرار التوثيق هذا؟ سيُضاف إلى السجل الدائم.",
+    "noDecisions": "لا يتوفر أي قرار من هذه الحالة.",
+    "historyTitle": "السجل",
+    "state": {
+      "unverified": "غير موثّق",
+      "pending": "التوثيق قيد الانتظار",
+      "under_review": "قيد المراجعة",
+      "verified": "موثّق",
+      "restricted": "مقيَّد",
+      "rejected": "مرفوض",
+      "revoked": "ملغى"
+    },
+    "decision": {
+      "start_review": "بدء المراجعة",
+      "request_more_information": "طلب مزيد من المعلومات",
+      "verify": "توثيق",
+      "reject": "رفض",
+      "restrict": "تقييد",
+      "revoke": "إلغاء",
+      "reopen": "إعادة الفتح للمراجعة",
+      "expire": "منتهي",
+      "submit": "تم التقديم"
+    },
+    "reason": {
+      "evidence_accepted": "تم قبول الأدلة",
+      "evidence_incomplete": "الأدلة غير مكتملة",
+      "evidence_unreadable": "الأدلة غير مقروءة",
+      "identity_mismatch": "الهوية غير مطابقة",
+      "representation_not_established": "لم تثبت صفة التمثيل",
+      "location_not_established": "لم يثبت موقع النشاط",
+      "registration_not_established": "لم يثبت التسجيل",
+      "fraud_or_misrepresentation": "احتيال أو تضليل",
+      "policy_violation": "مخالفة السياسات",
+      "owner_request": "بطلب من المالك",
+      "verification_expired": "انتهت صلاحية التوثيق",
+      "periodic_review": "مراجعة دورية",
+      "other": "أخرى"
+    },
+    "document": {
+      "registration_certificate": "شهادة التسجيل",
+      "operating_location_proof": "إثبات موقع النشاط",
+      "representative_authorisation": "تفويض بتمثيل النشاط التجاري",
+      "identity_document": "وثيقة هوية",
+      "other": "مستند آخر"
+    },
+    "entity": {
+      "registered_company": "شركة مسجلة",
+      "sole_trader": "تاجر فردي",
+      "nonprofit": "منظمة غير ربحية"
     }
   }
 }

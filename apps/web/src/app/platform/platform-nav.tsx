@@ -33,6 +33,9 @@ export async function PlatformNav({ role }: { role: PlatformRole }) {
               },
             ]
           : []),
+        ...(role === 'admin'
+          ? [{ href: '/platform/business-verifications', label: t('verification'), icon: 'shield' as const }]
+          : []),
         { href: '/platform/audit-log', label: t('auditLog'), icon: 'chart' },
         { href: '/platform/billing', label: t('billing'), icon: 'settings' },
         { href: '/dashboard', label: t('backToDashboard'), icon: 'arrow' },

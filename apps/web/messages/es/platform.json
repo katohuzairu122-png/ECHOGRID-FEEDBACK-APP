@@ -16,7 +16,8 @@
     "menu": "Navegación de administración",
     "more": "Más",
     "close": "Cerrar",
-    "customers": "Clientes"
+    "customers": "Clientes",
+    "verification": "Verificación de negocios"
   },
   "accessDenied": {
     "title": "Se requiere acceso de administrador de plataforma",
@@ -236,6 +237,77 @@
         "limit": "Limitar algunas funciones por un periodo"
       },
       "limitedUntil": "Limitado hasta {date}"
+    }
+  },
+  "verification": {
+    "queueTitle": "Verificación de negocios",
+    "queueSubtitle": "Solicitudes pendientes de revisión administrativa.",
+    "queueEmpty": "No hay solicitudes de verificación pendientes.",
+    "review": "Revisar",
+    "back": "Volver a la cola",
+    "currentState": "Estado actual",
+    "expires": "vence",
+    "updated": "Decisión registrada.",
+    "failed": "No se pudo registrar la decisión. Revisa el estado, el motivo y tu autorización e inténtalo de nuevo.",
+    "evidenceTitle": "Evidencia",
+    "evidenceNote": "Los documentos son privados. Aquí solo se muestran su tipo y tamaño.",
+    "required": "Documentos requeridos",
+    "noSubmission": "Aún no se ha declarado ninguna solicitud.",
+    "decideTitle": "Decisión",
+    "decisionLabel": "Decisión",
+    "reasonLabel": "Motivo",
+    "reasonNone": "Elige un motivo",
+    "noteLabel": "Nota interna (opcional)",
+    "submit": "Registrar decisión",
+    "confirm": "¿Registrar esta decisión de verificación? Se añade al historial permanente.",
+    "noDecisions": "No hay ninguna decisión disponible desde este estado.",
+    "historyTitle": "Historial",
+    "state": {
+      "unverified": "Sin verificar",
+      "pending": "Verificación pendiente",
+      "under_review": "En revisión",
+      "verified": "Verificado",
+      "restricted": "Restringido",
+      "rejected": "Rechazado",
+      "revoked": "Revocado"
+    },
+    "decision": {
+      "start_review": "Iniciar revisión",
+      "request_more_information": "Solicitar más información",
+      "verify": "Verificar",
+      "reject": "Rechazar",
+      "restrict": "Restringir",
+      "revoke": "Revocar",
+      "reopen": "Reabrir para revisión",
+      "expire": "Vencida",
+      "submit": "Enviada"
+    },
+    "reason": {
+      "evidence_accepted": "Evidencia aceptada",
+      "evidence_incomplete": "Evidencia incompleta",
+      "evidence_unreadable": "Evidencia ilegible",
+      "identity_mismatch": "La identidad no coincide",
+      "representation_not_established": "Representación no acreditada",
+      "location_not_established": "Ubicación operativa no acreditada",
+      "registration_not_established": "Registro no acreditado",
+      "fraud_or_misrepresentation": "Fraude o falsedad",
+      "policy_violation": "Incumplimiento de políticas",
+      "owner_request": "Solicitado por el titular",
+      "verification_expired": "Verificación vencida",
+      "periodic_review": "Revisión periódica",
+      "other": "Otro"
+    },
+    "document": {
+      "registration_certificate": "Certificado de registro",
+      "operating_location_proof": "Prueba de ubicación operativa",
+      "representative_authorisation": "Autorización para representar al negocio",
+      "identity_document": "Documento de identidad",
+      "other": "Otro documento"
+    },
+    "entity": {
+      "registered_company": "Empresa registrada",
+      "sole_trader": "Autónomo",
+      "nonprofit": "Organización sin ánimo de lucro"
     }
   }
 }

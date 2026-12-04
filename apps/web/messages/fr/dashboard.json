@@ -326,7 +326,10 @@
     "moreSettings": "Plus de paramètres de l’entreprise",
     "publicListingTitle": "Fiche publique",
     "publicListingDescription": "Laissez les clients trouver votre entreprise. Vous choisissez ce qui est affiché, et c’est public seulement après vérification.",
-    "publicListingLink": "Gérer la fiche publique"
+    "publicListingLink": "Gérer la fiche publique",
+    "verificationTitle": "Vérification de l'entreprise",
+    "verificationDescription": "Consultez votre statut de vérification et ce qui est requis. Un administrateur Tentaship examine chaque demande.",
+    "verificationLink": "Voir la vérification"
   },
   "publicProfile": {
     "title": "Fiche publique",
@@ -417,5 +420,45 @@
     "publishProgramme": "Afficher mon programme de fidélité actif sur ma page publique",
     "publishProgrammeHint": "Affiche les conditions du programme et l'aspect de la carte. Jamais le solde ni les données d'un client.",
     "mediaNote": "Le logo et l'image de couverture seront disponibles une fois le stockage des médias activé. D'ici là, votre page utilise un aspect généré."
+  },
+  "verification": {
+    "back": "Retour au profil",
+    "title": "Vérification de l'entreprise",
+    "subtitle": "La vérification confirme l'identité de votre entreprise. Elle est examinée par un administrateur Tentaship.",
+    "notAllowed": "Seuls les propriétaires et les administrateurs peuvent consulter la vérification.",
+    "unavailable": "Le statut de vérification n'est pas disponible pour le moment.",
+    "statusTitle": "Votre statut",
+    "validUntil": "Valable jusqu'au {date}",
+    "requirementsTitle": "Ce qui est contrôlé",
+    "requirementsBody": "L'immatriculation de votre entreprise, un justificatif du lieu d'exploitation et le pouvoir d'agir pour elle. Une adresse e-mail confirmée ne suffit pas.",
+    "uploadPending": "Le dépôt sécurisé de documents est en préparation. Vous pourrez les envoyer ici.",
+    "lossTitle": "En cas de perte de la vérification",
+    "lossBody": "Le badge de vérification est retiré immédiatement et les nouvelles inscriptions et activités de partenariat du Réseau d'entreprises s'arrêtent. Vos conversations et dossiers, les soldes de fidélité des clients, les outils de fidélité quotidiens et votre profil public ne sont pas affectés.",
+    "historyTitle": "Historique",
+    "state": {
+      "unverified": "Non vérifiée",
+      "pending": "Vérification en attente",
+      "under_review": "En cours d'examen",
+      "verified": "Vérifiée",
+      "restricted": "Restreinte",
+      "rejected": "Refusée",
+      "revoked": "Révoquée"
+    },
+    "stateHelp": {
+      "unverified": "Vous n'avez pas encore demandé la vérification.",
+      "pending": "Votre demande attend un administrateur.",
+      "under_review": "Un administrateur examine vos documents.",
+      "verified": "Votre entreprise est vérifiée et affiche le badge.",
+      "restricted": "La vérification est restreinte pendant l'examen. Le badge est masqué et les nouvelles activités du Réseau d'entreprises sont suspendues.",
+      "rejected": "Votre demande n'a pas été approuvée. Vous pouvez la soumettre de nouveau avec des documents à jour.",
+      "revoked": "La vérification a été retirée. Vous pouvez soumettre une nouvelle demande."
+    },
+    "document": {
+      "registration_certificate": "Certificat d'immatriculation",
+      "operating_location_proof": "Justificatif du lieu d'exploitation",
+      "representative_authorisation": "Autorisation de représenter l'entreprise",
+      "identity_document": "Pièce d'identité",
+      "other": "Autre document"
+    }
   }
 }

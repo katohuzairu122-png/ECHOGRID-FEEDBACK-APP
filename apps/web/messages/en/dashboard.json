@@ -326,7 +326,10 @@
     "moreSettings": "More business settings",
     "publicListingTitle": "Public listing",
     "publicListingDescription": "Let customers find your business. You choose what is shown, and it is public only after review.",
-    "publicListingLink": "Manage public listing"
+    "publicListingLink": "Manage public listing",
+    "verificationTitle": "Business verification",
+    "verificationDescription": "See your verification status and what is needed. A Tentaship administrator reviews every request.",
+    "verificationLink": "View verification"
   },
   "publicProfile": {
     "title": "Public listing",
@@ -417,5 +420,45 @@
     "publishProgramme": "Show my active loyalty programme on my public page",
     "publishProgrammeHint": "Shows the programme's terms and card look. Never any customer's balance or details.",
     "mediaNote": "Logo and cover images will be available here once media storage is enabled. Until then your page uses a generated look."
+  },
+  "verification": {
+    "back": "Back to profile",
+    "title": "Business verification",
+    "subtitle": "Verification confirms your business identity. It is reviewed by a Tentaship administrator.",
+    "notAllowed": "Only owners and admins can view business verification.",
+    "unavailable": "Verification status is not available right now.",
+    "statusTitle": "Your status",
+    "validUntil": "Valid until {date}",
+    "requirementsTitle": "What is checked",
+    "requirementsBody": "Your business registration, proof of where you operate, and authority to act for the business. A confirmed email address alone is not enough.",
+    "uploadPending": "Secure document upload is being prepared. You will be able to submit your documents here.",
+    "lossTitle": "If verification is lost",
+    "lossBody": "The verified badge is removed immediately and new Business Network enrollment and partnership activity stops. Your conversations and records, customer loyalty balances, everyday loyalty tools and public profile are not affected.",
+    "historyTitle": "History",
+    "state": {
+      "unverified": "Not verified",
+      "pending": "Verification pending",
+      "under_review": "Under review",
+      "verified": "Verified",
+      "restricted": "Restricted",
+      "rejected": "Rejected",
+      "revoked": "Revoked"
+    },
+    "stateHelp": {
+      "unverified": "You have not requested verification yet.",
+      "pending": "Your request is waiting for an administrator.",
+      "under_review": "An administrator is reviewing your documents.",
+      "verified": "Your business is verified and shows the verified badge.",
+      "restricted": "Verification is restricted while it is reviewed. The badge is hidden and new Business Network activity is paused.",
+      "rejected": "Your request was not approved. You can submit again with updated documents.",
+      "revoked": "Verification was withdrawn. You can submit a new request."
+    },
+    "document": {
+      "registration_certificate": "Registration certificate",
+      "operating_location_proof": "Proof of operating location",
+      "representative_authorisation": "Authorisation to represent the business",
+      "identity_document": "Identity document",
+      "other": "Other document"
+    }
   }
 }
