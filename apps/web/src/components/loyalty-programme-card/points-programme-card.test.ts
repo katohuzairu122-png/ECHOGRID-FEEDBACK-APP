@@ -93,3 +93,21 @@ describe('OD-37 missions and off-peak card states', () => {
     }
   });
 });
+
+import { programmeImages } from './customer-programme-card';
+describe('OD-37 customer card image URLs', () => {
+  it('builds same-origin proxy URLs only for ready slots', () => {
+    expect(programmeImages({ imageSlots: ['logo', 'product'] }, 'b1')).toEqual({ logo: '/loyalty/dashboard/b1/programme-media/logo', background: undefined, product: '/loyalty/dashboard/b1/programme-media/product' });
+    expect(programmeImages({}, 'b1')).toBeUndefined();
+    expect(programmeImages({ imageSlots: [] }, 'b1')).toBeUndefined();
+    expect(programmeImages({ imageSlots: ['logo'] }, undefined)).toBeUndefined();
+  });
+  it('has the asset-picker messages in every language', () => {
+    for (const [loc, m] of Object.entries({ en, es, fr, ar }) as [string, { cardDesigner: { assets: Record<string, unknown> } }][]) {
+      const a = m.cardDesigner.assets as { slots: Record<string, string>; kinds: Record<string, string>; errors: Record<string, string> };
+      for (const k of ['logoAssetId', 'backgroundAssetId', 'productAssetId']) expect(a.slots[k], `${loc}:${k}`).toBeTruthy();
+      for (const k of ['card_logo', 'card_background', 'reward_image']) expect(a.kinds[k], `${loc}:${k}`).toBeTruthy();
+      for (const k of ['NO_BUSINESS', 'UNAVAILABLE', 'INVALID', 'TOO_LARGE', 'NO_FILE', 'FAILED']) expect(a.errors[k], `${loc}:${k}`).toBeTruthy();
+    }
+  });
+});

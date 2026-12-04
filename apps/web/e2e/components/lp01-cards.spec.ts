@@ -130,3 +130,43 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
     });
   }
 }
+
+// OD-37 block 5: business images on the customer's card, and the designer's image pickers.
+for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
+  test.describe(`business images ${locale}`, () => {
+    test(`logo, background and product render on every layout, no editing controls (${locale})`, async ({ page }, info) => {
+      await open(page, 'images-customer', locale);
+      expect(await noOverflow(page)).toBe(true);
+      const faces = page.getByTestId('loyalty-card-face');
+      await expect(faces).toHaveCount(5);
+      await expect(page.locator('[data-testid="loyalty-card-face"] img')).not.toHaveCount(0);
+      await expect(page.getByTestId('card-product')).not.toHaveCount(0);
+      // every image really decoded in the browser
+      expect(await page.locator('[data-testid="loyalty-card-face"] img').evaluateAll((els) => els.every((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
+      expect(await faces.first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('url(');
+      await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `images-customer-${locale}-${info.project.name}.png`), fullPage: true });
+    });
+    test(`designer: image pickers, upload control and live preview (${locale})`, async ({ page }, info) => {
+      await open(page, 'images-designer', locale);
+      expect(await direction(page)).toBe(locale === 'ar' ? 'rtl' : 'ltr');
+      expect(await noOverflow(page)).toBe(true);
+      await expect(page.locator('select[name="logoAssetId"] option')).toHaveCount(2);
+      await expect(page.locator('select[name="backgroundAssetId"] option')).toHaveCount(2);
+      await expect(page.locator('select[name="productAssetId"] option')).toHaveCount(2);
+      await expect(page.getByTestId('asset-upload').locator('input[type="file"]')).toHaveAttribute('accept', 'image/png,image/jpeg,image/webp');
+      // The preview points at the staff proxy route (not served by a static file): the preview URLs are asserted, then swapped for the synthetic images so the screenshot shows the real layout.
+      const srcs = await page.locator('[data-testid="card-preview"] img').evaluateAll((els) => els.map((e) => e.getAttribute('src')));
+      expect(srcs.every((u) => /^\/dashboard\/loyalty\/card\/asset\/[0-9a-f-]{36}$/.test(u ?? ''))).toBe(true);
+      const art = (w: number, h: number, body: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`)}`;
+      await page.locator('[data-testid="card-preview"] img').evaluateAll((els, imgs) => els.forEach((e) => { const u = e.getAttribute('src') ?? ''; e.setAttribute('src', u.endsWith('a1') ? imgs[0]! : imgs[1]!); }), [art(80, 80, '<circle cx="40" cy="40" r="38" fill="#f5c542"/><text x="40" y="49" font-size="26" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#1f3d36">MB</text>'), art(120, 120, '<rect width="120" height="120" rx="16" fill="#fde68a"/><path d="M30 50h50v30a18 18 0 01-18 18H48a18 18 0 01-18-18zM80 56h8a8 8 0 010 18h-8" fill="none" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>')]);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `images-designer-${locale}-${info.project.name}.png`), fullPage: true });
+    });
+    test(`designer: honest note and no pickers when image upload is unavailable (${locale})`, async ({ page }) => {
+      await open(page, 'images-designer-off', locale);
+      await expect(page.getByTestId('assets-unavailable')).toBeVisible();
+      await expect(page.getByTestId('asset-pickers')).toHaveCount(0);
+      await expect(page.getByTestId('asset-upload')).toHaveCount(0);
+    });
+  });
+}

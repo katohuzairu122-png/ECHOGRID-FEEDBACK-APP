@@ -1561,7 +1561,36 @@
       "reward_ready": "Recompensa lista",
       "redeemed": "Recompensa recibida"
     },
-    "previewRewardSample": "Recompensa de ejemplo"
+    "previewRewardSample": "Recompensa de ejemplo",
+    "assets": {
+      "title": "Imágenes",
+      "hint": "Añade tu logotipo, un fondo y una imagen de producto. Elige entre las imágenes que ya subiste o sube una nueva (PNG, JPEG o WebP). Las imágenes aparecen en las tarjetas de tus clientes solo después de publicar.",
+      "none": "Ninguna",
+      "unavailable": "La subida de imágenes aún no está disponible. Los colores, el diseño y el texto siguen funcionando.",
+      "slots": {
+        "logoAssetId": "Logotipo",
+        "backgroundAssetId": "Fondo",
+        "productAssetId": "Imagen de producto"
+      },
+      "kinds": {
+        "card_logo": "Logotipo",
+        "card_background": "Fondo",
+        "reward_image": "Imagen de producto"
+      },
+      "uploadKind": "Tipo de imagen",
+      "uploadFile": "Elige una imagen",
+      "upload": "Subir",
+      "uploaded": "Imagen subida. Selecciónala arriba.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "Elige primero un negocio.",
+        "UNAVAILABLE": "La subida de imágenes aún no está disponible.",
+        "INVALID": "No se puede aceptar esta imagen.",
+        "TOO_LARGE": "Esta imagen es demasiado grande para este tipo.",
+        "NO_FILE": "Elige primero una imagen.",
+        "FAILED": "La subida falló. Inténtalo de nuevo."
+      }
+    }
   },
   "directory": {
     "title": "Clientes",

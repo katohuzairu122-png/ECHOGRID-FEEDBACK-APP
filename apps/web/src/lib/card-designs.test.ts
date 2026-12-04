@@ -13,9 +13,18 @@ describe('card designer form (CONT-01)', () => {
     const d = buildDesignFromForm(form({ programmeName: '  Cafe  ', backgroundColor: '#FFFFFF', textColor: '#000000', accentColor: '#1D4ED8', stampIcon: 'coffee', progressStyle: 'ring', showQr: 'on', termsText: ' t ' }));
     expect(d).toMatchObject({ programmeName: 'Cafe', backgroundColor: '#ffffff', accentColor: '#1d4ed8', stampIcon: 'coffee', progressStyle: 'ring', showQr: true, showTier: false, showRewardAvailability: false, termsText: 't' });
   });
-  it('never emits asset references or extra keys (the screen has no upload)', () => {
-    const d = buildDesignFromForm(form({ programmeName: 'x', logoAssetId: 'abcdefgh12', backgroundAssetId: 'abcdefgh12', evil: '1' }));
-    expect(Object.keys(d).sort()).toEqual(['accentColor', 'backgroundColor', 'layout', 'progressStyle', 'programmeName', 'showQr', 'showRewardAvailability', 'showTier', 'stampIcon', 'termsText', 'textColor', 'typography'].sort());
+  it('emits only well-formed asset ids for the three image slots, and never extra keys or links', () => {
+    const ID = '6f0f1c5e-0000-4000-8000-0000000000a1';
+    const d = buildDesignFromForm(form({ programmeName: 'x', logoAssetId: ID, backgroundAssetId: 'https://evil.example/x.png', productAssetId: 'abcdefgh12', earnedStampAssetId: ID, evil: '1' }));
+    expect(Object.keys(d).sort()).toEqual(['accentColor', 'backgroundColor', 'layout', 'logoAssetId', 'progressStyle', 'programmeName', 'showQr', 'showRewardAvailability', 'showTier', 'stampIcon', 'termsText', 'textColor', 'typography'].sort());
+    expect(d.logoAssetId).toBe(ID);
+    expect(JSON.stringify(d)).not.toContain('evil');
+  });
+  it('emits no asset keys when none is chosen, and reads stored ids back defensively', () => {
+    const ID = '6f0f1c5e-0000-4000-8000-0000000000a1';
+    expect(Object.keys(buildDesignFromForm(form({ programmeName: 'x' })))).not.toContain('logoAssetId');
+    expect(valuesFromDesign({ logoAssetId: ID, productAssetId: 7, backgroundAssetId: 'nope' })).toMatchObject({ logoAssetId: ID });
+    expect(valuesFromDesign({ logoAssetId: ID }).productAssetId).toBeUndefined();
   });
   it('OD-37: layout and typography come from the form and fall back to defaults when unknown', () => {
     expect(buildDesignFromForm(form({ layout: 'split', typography: 'serif' }))).toMatchObject({ layout: 'split', typography: 'serif' });

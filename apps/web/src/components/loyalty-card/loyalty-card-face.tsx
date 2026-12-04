@@ -159,7 +159,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
   return (
     <div
       className="relative flex w-full max-w-md flex-col gap-3 overflow-hidden rounded-2xl p-5 shadow-sm"
-      style={{ backgroundColor: design.backgroundColor, color: design.textColor, ...FONT[design.typography], ...(images?.background ? { backgroundImage: `url(${images.background})`, backgroundSize: 'cover' } : {}), ...(ready ? { boxShadow: `0 0 0 3px ${design.accentColor}` } : {}) }}
+      style={{ backgroundColor: design.backgroundColor, color: design.textColor, ...FONT[design.typography], ...(images?.background ? { backgroundImage: `url("${images.background.replace(/"/g, '%22')}")`, backgroundSize: 'cover' } : {}), ...(ready ? { boxShadow: `0 0 0 3px ${design.accentColor}` } : {}) }}
       data-testid="loyalty-card-face" data-layout={layout} data-state={state} data-typography={design.typography}
       role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(fraction * 100)} aria-valuetext={`${labels.count}. ${labels.state}`} aria-label={design.programmeName}
     >

@@ -1561,7 +1561,36 @@
       "reward_ready": "المكافأة جاهزة",
       "redeemed": "تم استلام المكافأة"
     },
-    "previewRewardSample": "مكافأة تجريبية"
+    "previewRewardSample": "مكافأة تجريبية",
+    "assets": {
+      "title": "الصور",
+      "hint": "أضف شعارك وخلفية وصورة منتج. اختر من الصور التي رفعتها أو ارفع صورة جديدة (PNG أو JPEG أو WebP). تظهر الصور على بطاقات عملائك بعد النشر فقط.",
+      "none": "بلا",
+      "unavailable": "رفع الصور غير متاح بعد. تعمل الألوان والتخطيط والنص كالمعتاد.",
+      "slots": {
+        "logoAssetId": "الشعار",
+        "backgroundAssetId": "الخلفية",
+        "productAssetId": "صورة المنتج"
+      },
+      "kinds": {
+        "card_logo": "الشعار",
+        "card_background": "الخلفية",
+        "reward_image": "صورة المنتج"
+      },
+      "uploadKind": "نوع الصورة",
+      "uploadFile": "اختر صورة",
+      "upload": "رفع",
+      "uploaded": "تم رفع الصورة. اخترها أعلاه.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "اختر نشاطًا تجاريًا أولًا.",
+        "UNAVAILABLE": "رفع الصور غير متاح بعد.",
+        "INVALID": "لا يمكن قبول هذه الصورة.",
+        "TOO_LARGE": "هذه الصورة كبيرة جدًا لهذا النوع.",
+        "NO_FILE": "اختر صورة أولًا.",
+        "FAILED": "فشل الرفع. حاول مرة أخرى."
+      }
+    }
   },
   "directory": {
     "title": "العملاء",

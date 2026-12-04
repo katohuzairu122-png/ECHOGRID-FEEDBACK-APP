@@ -1561,7 +1561,36 @@
       "reward_ready": "Reward ready",
       "redeemed": "Reward received"
     },
-    "previewRewardSample": "Sample reward"
+    "previewRewardSample": "Sample reward",
+    "assets": {
+      "title": "Images",
+      "hint": "Add your logo, a background and a product picture. Pick from images you have uploaded, or upload a new one (PNG, JPEG or WebP). Images appear on your customers' cards only after you publish.",
+      "none": "None",
+      "unavailable": "Image upload is not available yet. Colours, layout and text still work.",
+      "slots": {
+        "logoAssetId": "Logo",
+        "backgroundAssetId": "Background",
+        "productAssetId": "Product picture"
+      },
+      "kinds": {
+        "card_logo": "Logo",
+        "card_background": "Background",
+        "reward_image": "Product picture"
+      },
+      "uploadKind": "Image type",
+      "uploadFile": "Choose an image",
+      "upload": "Upload",
+      "uploaded": "Image uploaded. Select it above.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "Choose a business first.",
+        "UNAVAILABLE": "Image upload is not available yet.",
+        "INVALID": "This image cannot be accepted.",
+        "TOO_LARGE": "This image is too large for this type.",
+        "NO_FILE": "Choose an image first.",
+        "FAILED": "The upload failed. Please try again."
+      }
+    }
   },
   "directory": {
     "title": "Customers",

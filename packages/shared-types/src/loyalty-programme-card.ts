@@ -178,5 +178,7 @@ export interface CustomerProgrammeCardDto {
   programme: { type: string; view: ProgrammeCardView; rewardNames: Record<string, string> } | null;
   /** The published visual design of this programme's card, or null (the app then uses its default look). */
   design?: CardFaceDesign | null;
+  /** Which image slots of the published design have a ready image to show (fetched via the programme media route; never an asset id). */
+  imageSlots?: ('logo' | 'background' | 'product')[];
   earnedRewards: { rewardName: string; expiresAt: string | null }[];
 }
