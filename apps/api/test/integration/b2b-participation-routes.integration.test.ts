@@ -94,7 +94,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     client = new Client({ connectionString: databaseUrl });
     await client.connect();
     const repos = createRepositories(appDbOf(buildDb(client)));
-    participationService = new B2bParticipationService(appDbOf(buildDb(client)), () => undefined);
+    participationService = new B2bParticipationService(appDbOf(buildDb(client)), async () => undefined);
     const user = async (label: string, platformRole?: 'admin' | 'support') =>
       (
         await repos.users.create({

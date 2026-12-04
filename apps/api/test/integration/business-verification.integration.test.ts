@@ -3,6 +3,7 @@ import { Client } from 'pg';
 import { buildDb } from '../../src/db/client';
 import { BusinessVerificationService } from '../../src/business-verification/business-verification.service';
 import { requireAuthoritativeB2bVerification } from '../../src/b2b/b2b-verification';
+import type { DocumentType } from '../../src/business-verification/verification-lifecycle';
 
 /** OD-33 (migration 0135): the verification lifecycle, loss rules, separation of duties and DB guards on the real tables. Needs DATABASE_URL; skipped otherwise. SYNTHETIC data only. */
 describe.skipIf(!process.env.DATABASE_URL)('business verification (integration)', () => {
@@ -24,7 +25,7 @@ describe.skipIf(!process.env.DATABASE_URL)('business verification (integration)'
     (await q<{ id: string }>('insert into users(email,email_verified_at,password_hash,full_name,status,platform_role) values($1,$2,$3,$4,$5,$6) returning id',
       [`od33-${crypto.randomUUID()}@example.test`, verified ? new Date() : null, 'x', 'OD33', 'active', role]))[0]!.id;
   const mkBiz = async (name: string) => (await q<{ id: string }>(`insert into businesses (name, slug) values ($1, $2) returning id`, [name, `${name.toLowerCase().replace(/\W/g, '-')}-${tag}`]))[0]!.id;
-  const docs = async (businessId: string, by: string, types = ['registration_certificate', 'operating_location_proof', 'representative_authorisation'] as const, ready = true) => {
+  const docs = async (businessId: string, by: string, types: readonly DocumentType[] = ['registration_certificate', 'operating_location_proof', 'representative_authorisation'], ready = true) => {
     const ids: string[] = [];
     for (const t of types) ids.push((await service.registerEvidence({ businessId, createdBy: by, documentType: t, countryCode: 'GB', storageKey: `verification/${businessId}/${crypto.randomUUID()}`, contentType: 'application/pdf', byteSize: 5000, sha256: hash(n++), ready })).id);
     return ids;

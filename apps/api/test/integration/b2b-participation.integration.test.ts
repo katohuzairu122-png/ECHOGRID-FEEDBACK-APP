@@ -55,7 +55,7 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B participation foundation (integr
     await client.connect();
     const db = buildDb(client);
     repos = createRepositories(db);
-    svc = new B2bParticipationService(appDbOf(db), () => undefined);
+    svc = new B2bParticipationService(appDbOf(db), async () => undefined);
     ids.admin = await user('admin', 'admin');
     ids.support = await user('support', 'support');
     ids.bizA = await business('a');
