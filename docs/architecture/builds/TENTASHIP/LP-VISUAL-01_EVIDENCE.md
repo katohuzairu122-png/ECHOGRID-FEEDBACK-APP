@@ -36,7 +36,7 @@ Hero entrance and float (phone, QR stand), Ken Burns on photographs, floating ca
 All disabled under `prefers-reduced-motion`. No new dependency.
 
 ## Screenshot defects
-- Next.js dev issue indicator: cause was the strict CSP applied in `next dev` (blocked React's `eval()` and the HMR websocket). `next.config.ts` now
+- Next.js dev issue indicator: cause was the strict CSP applied in `next dev` (blocked React script evaluation and the HMR websocket). `next.config.ts` now
   adds `'unsafe-eval'` and local `ws:` only when `NODE_ENV !== 'production'`; the production policy string is unchanged. Console now reports no errors.
 - Skip link: visually hidden (clip, 1px) until keyboard focus, then visible with outline; still the first focusable control and functional.
 - New photographs added to the middleware public-asset allow-list (exact paths), with its test; without this they redirected to /login.

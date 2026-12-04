@@ -1,8 +1,8 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-// LP-VISUAL-01: `next dev` needs eval() (React owner stacks / HMR) and a websocket. The strict policy blocked both, which surfaced
-// as the Next.js dev issue indicator ("eval() is not supported ... Content-Security-Policy"). Relaxed ONLY outside production; the
+// LP-VISUAL-01: `next dev` needs script evaluation (React debug stacks, HMR) and a websocket. The strict policy blocked both, which surfaced
+// as the Next.js dev issue indicator (a Content-Security-Policy "unsafe-eval" violation). Relaxed ONLY outside production; the
 // production policy string is unchanged.
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
 const DEV_ONLY_EVAL = IS_PRODUCTION ? '' : " 'unsafe-eval'";
