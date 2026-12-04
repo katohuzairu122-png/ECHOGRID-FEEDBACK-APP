@@ -32,7 +32,7 @@ export const B2B_RESEARCH_RESPONSE_CONSENT_VERSION = 'b2b-research-response-v1';
 export class B2bResearchService {
   constructor(
     private readonly db: Database,
-    private readonly requireBusinessVerification = requireAuthoritativeB2bVerification,
+    private readonly requireBusinessVerification: (businessId: string) => Promise<void> = (businessId) => requireAuthoritativeB2bVerification(db, businessId),
   ) {}
 
   async getPreference(businessId: string) {
@@ -61,7 +61,7 @@ export class B2bResearchService {
         'B2B_RESEARCH_CONSENT_REQUIRED',
       );
     }
-    if (input.optedIn) this.requireBusinessVerification();
+    if (input.optedIn) await this.requireBusinessVerification(input.businessId);
 
     return this.db.transaction(async (tx) => {
       // Serialize changes for a business even when its preference row does not yet exist.
@@ -179,7 +179,7 @@ export class B2bResearchService {
   }
 
   async listAvailableRequests(input: { businessId: string }) {
-    this.requireBusinessVerification();
+    await this.requireBusinessVerification(input.businessId);
     const eligible = await this.db
       .select({ id: b2bResearchParticipations.businessId })
       .from(b2bResearchParticipations)
@@ -270,7 +270,7 @@ export class B2bResearchService {
         'B2B_RESEARCH_RESPONSE_CONSENT_REQUIRED',
       );
     }
-    this.requireBusinessVerification();
+    await this.requireBusinessVerification(input.businessId);
     return this.db.transaction(async (tx) => {
       const [request] = await tx
         .select()
@@ -457,7 +457,7 @@ export class B2bResearchService {
     actorUserId: string;
     env: B2bResearchPolicyEnv;
   }) {
-    this.requireBusinessVerification();
+    // Platform-side release of an aggregate: eligibility was enforced per business when each response was submitted.
     return this.db
       .transaction(async (tx) => {
         const [request] = await tx

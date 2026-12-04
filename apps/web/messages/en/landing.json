@@ -447,7 +447,9 @@
         "missions": "Complete {count} missions to earn rewards.",
         "offpeak": "Earn bonus rewards when you visit at quieter times.",
         "afterJoin": "Your own progress appears after you join."
-      }
+      },
+      "verifiedBadge": "Verified business",
+      "verifiedHint": "Identity and registration checked by Tentaship."
     }
   }
 }

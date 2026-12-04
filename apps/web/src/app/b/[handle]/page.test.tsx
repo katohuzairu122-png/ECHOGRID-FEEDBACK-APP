@@ -76,6 +76,12 @@ describe('/b/[handle] (A11-WEB-2)', () => {
     expect(screen.queryByText(/verified/i)).toBeNull();
   });
 
+  it('shows the verified badge only while the API reports a current verification', async () => {
+    vi.mocked(publicApiFetch).mockResolvedValue({ ...profile, verification: { status: 'verified', verifiedAt: '2026-12-01T00:00:00.000Z' } });
+    await render();
+    expect(screen.getByTestId('verified-badge')).toHaveTextContent('Verified business');
+  });
+
   it('offers no join link when the business has no active QR code', async () => {
     vi.mocked(publicApiFetch).mockResolvedValue({ ...profile, joinable: false });
     await render();

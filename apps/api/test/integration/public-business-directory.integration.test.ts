@@ -18,7 +18,7 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.route('/api/v1/public/businesses', publicBusinessDirectoryRoutes);
 app.onError(errorHandler);
 
-type Card = { handle: string; name: string; summary: string | null; category: { key: string; name: string } | null; logoKey: string | null; city: string | null; countryCode: string | null; joinable: boolean };
+type Card = { handle: string; name: string; summary: string | null; category: { key: string; name: string } | null; logoKey: string | null; city: string | null; countryCode: string | null; joinable: boolean; verified: boolean };
 type Resp<T> = { status: number; body: { data?: T; error?: { code: string } }; cache: string | null };
 
 async function request<T>(path: string, limited = false): Promise<Resp<T>> {
@@ -106,13 +106,35 @@ describe.skipIf(!databaseUrl)('public business directory (integration)', () => {
   it('a card carries the public fields only; the join action reflects an active QR code; nothing private or internal leaks', async () => {
     const r = await list(`?q=${encodeURIComponent(name('listed'))}`);
     const card = r.body.data!.businesses[0]!;
-    expect(Object.keys(card).sort()).toEqual(['category', 'city', 'countryCode', 'handle', 'joinable', 'logoKey', 'name', 'summary']);
+    expect(Object.keys(card).sort()).toEqual(['category', 'city', 'countryCode', 'handle', 'joinable', 'logoKey', 'name', 'summary', 'verified']);
     expect(card).toMatchObject({ city: 'London', countryCode: 'GB', summary: 'Short summary', joinable: true, handle: handles.listed });
     expect(card.category).not.toBeNull();
     expect((await list(`?q=${encodeURIComponent(name('noqr'))}`)).body.data!.businesses[0]!.joinable).toBe(false);
     const text = JSON.stringify(r.body);
     for (const id of Object.values(ids)) expect(text).not.toContain(id);
     expect(text).not.toContain(`dir-${tag}`); // no slug
+  });
+
+  it('OD-33: the verified badge follows the platform verification state exactly, and disappears the moment verification is lost', async () => {
+    const find = async () => (await list(`?q=${encodeURIComponent(name('listed'))}`)).body.data!.businesses[0]!;
+    const detail = async () => (await request<{ verification: { status: string } | null }>(`/${handles.listed}`)).body.data!.verification;
+    expect((await find()).verified).toBe(false);
+    expect(await detail()).toBeNull(); // nothing verifies itself and nothing is inferred
+    await q('INSERT INTO business_verifications(business_id) VALUES ($1) ON CONFLICT DO NOTHING', [ids.listed]);
+    for (const st of ['pending', 'under_review', 'verified']) {
+      await q(`UPDATE business_verifications SET state=$2, version=version+1, verified_at = CASE WHEN $2='verified' THEN now() END, expires_at = CASE WHEN $2='verified' THEN now() + interval '300 days' END WHERE business_id=$1`, [ids.listed, st]);
+    }
+    expect((await find()).verified).toBe(true);
+    expect(await detail()).toMatchObject({ status: 'verified' });
+    await q(`UPDATE business_verifications SET expires_at = now() - interval '1 day' WHERE business_id=$1`, [ids.listed]);
+    expect((await find()).verified).toBe(false); // an expired verification is not shown even before the sweep records it
+    await q(`UPDATE business_verifications SET expires_at = now() + interval '30 days' WHERE business_id=$1`, [ids.listed]);
+    expect((await find()).verified).toBe(true);
+    await q(`UPDATE business_verifications SET state='restricted', version=version+1, verified_at=NULL, expires_at=NULL WHERE business_id=$1`, [ids.listed]);
+    expect((await find()).verified).toBe(false);
+    expect(await detail()).toBeNull();
+    const r = await list(`?q=${encodeURIComponent(name('listed'))}`);
+    expect(r.body.data!.businesses).toHaveLength(1); // a restricted business stays in the directory: visibility is independent of verification
   });
 
   it('the detail route returns the published profile by its opaque handle and 404s for everything not published', async () => {

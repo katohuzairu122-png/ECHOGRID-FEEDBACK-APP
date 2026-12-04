@@ -1,69 +1,46 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Database } from '../db/client';
 import { B2bDiscoveryService } from './b2b-discovery.service';
-import { B2bActivitiesService } from './b2b-activities.service';
 import { B2bNetworkService } from './b2b-network.service';
+import { verificationDb } from './b2b-verification.test';
 
-describe('B2B directory verification boundary', () => {
-  it('blocks directory search before reading profiles when verification is unavailable', async () => {
-    const select = vi.fn();
-    const service = new B2bDiscoveryService({ select } as unknown as Database);
+const REFUSED = { status: 403, code: 'B2B_VERIFICATION_REQUIRED' };
 
-    await expect(
-      service.search({ businessId: 'business-a', limit: 25, offset: 0 }),
-    ).rejects.toMatchObject({ status: 503, code: 'B2B_VERIFICATION_UNAVAILABLE' });
-    expect(select).not.toHaveBeenCalled();
+describe('B2B directory verification boundary (new activity needs verification)', () => {
+  it('blocks directory search for an unverified caller before reading any profile', async () => {
+    const db = verificationDb('pending');
+    await expect(new B2bDiscoveryService(db).search({ businessId: 'business-a', limit: 25, offset: 0 })).rejects.toMatchObject(REFUSED);
+    expect(db.select).toHaveBeenCalledTimes(1);
   });
 
-  it('blocks profile reads before resolving a handle when verification is unavailable', async () => {
-    const select = vi.fn();
-    const service = new B2bDiscoveryService({ select } as unknown as Database);
-
-    await expect(
-      service.profile({ businessId: 'business-a', handle: 'target-business' }),
-    ).rejects.toMatchObject({ status: 503, code: 'B2B_VERIFICATION_UNAVAILABLE' });
-    expect(select).not.toHaveBeenCalled();
+  it('blocks profile reads for an unverified caller before resolving a handle', async () => {
+    const db = verificationDb('rejected');
+    await expect(new B2bDiscoveryService(db).profile({ businessId: 'business-a', handle: 'target-business' })).rejects.toMatchObject(REFUSED);
+    expect(db.select).toHaveBeenCalledTimes(1);
   });
 
-  it('blocks request-list reads before opening a transaction when verification is unavailable', async () => {
-    const transaction = vi.fn();
-    const service = new B2bNetworkService({ transaction } as unknown as Database);
-
-    await expect(
-      service.listRequests('business-a', 'incoming', { limit: 25, offset: 0 }),
-    ).rejects.toMatchObject({ status: 503, code: 'B2B_VERIFICATION_UNAVAILABLE' });
-    expect(transaction).not.toHaveBeenCalled();
+  it('blocks a new partnership request when either side is not verified', async () => {
+    const requester = verificationDb('revoked');
+    await expect(new B2bNetworkService(requester).createRequest({ requesterBusinessId: 'a', targetBusinessId: 'b', actorUserId: 'u', idempotencyKey: 'k', reason: 'hello' })).rejects.toMatchObject(REFUSED);
+    expect(requester.transaction).not.toHaveBeenCalled();
   });
 
-  it('blocks partnership-list reads before opening a transaction when verification is unavailable', async () => {
-    const transaction = vi.fn();
-    const service = new B2bNetworkService({ transaction } as unknown as Database);
-
-    await expect(
-      service.listPartnerships('business-a', { limit: 25, offset: 0 }),
-    ).rejects.toMatchObject({ status: 503, code: 'B2B_VERIFICATION_UNAVAILABLE' });
-    expect(transaction).not.toHaveBeenCalled();
+  it('blocks accepting a partnership request for an unverified business, but not rejecting it', async () => {
+    const db = verificationDb('restricted');
+    await expect(new B2bNetworkService(db).respond({ businessId: 'a', actorUserId: 'u', requestId: 'r', outcome: 'accepted' })).rejects.toMatchObject(REFUSED);
+    vi.mocked(db.transaction).mockResolvedValue({ request: { id: 'r' }, notify: [] } as never);
+    await new B2bNetworkService(db).respond({ businessId: 'a', actorUserId: 'u', requestId: 'r', outcome: 'rejected' }).catch(() => undefined);
+    expect(db.transaction).toHaveBeenCalled(); // the reject path reached the database: it is not gated
   });
+});
 
-  it('blocks unread partnership activity counts before opening a transaction', async () => {
-    const transaction = vi.fn();
-    const service = new B2bActivitiesService({ transaction } as unknown as Database);
-
-    await expect(service.unreadMessageCounts('business-a', 'user-a')).rejects.toMatchObject({
-      status: 503,
-      code: 'B2B_VERIFICATION_UNAVAILABLE',
-    });
-    expect(transaction).not.toHaveBeenCalled();
-  });
-
-  it('blocks partnership notifications before querying business activity', async () => {
-    const select = vi.fn();
-    const service = new B2bActivitiesService({ select } as unknown as Database);
-
-    await expect(service.listNotifications('business-a', 'user-a', 25)).rejects.toMatchObject({
-      status: 503,
-      code: 'B2B_VERIFICATION_UNAVAILABLE',
-    });
-    expect(select).not.toHaveBeenCalled();
+describe('historical records stay readable after verification is lost', () => {
+  it('does not consult verification for request and partnership lists', async () => {
+    const db = verificationDb('revoked');
+    vi.mocked(db.transaction).mockResolvedValue([] as never);
+    const net = new B2bNetworkService(db);
+    await net.listRequests('business-a', 'incoming', { limit: 25, offset: 0 });
+    await net.listPartnerships('business-a', { limit: 25, offset: 0 });
+    expect(db.select).not.toHaveBeenCalled(); // no verification lookup happened
+    expect(db.transaction).toHaveBeenCalledTimes(2);
   });
 });

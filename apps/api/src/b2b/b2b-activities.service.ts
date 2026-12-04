@@ -28,8 +28,8 @@ const denied = () =>
   );
 const conflict = (code: string, message: string) => new AppError(message, 409, code);
 
-async function activePartnership(tx: Tx, businessId: string, partnershipId: string) {
-  requireAuthoritativeB2bVerification();
+/** `write` (new messages, proposals, responses) also needs BOTH partners currently verified (OD-33 loss rule); `read` keeps history available without it. */
+async function activePartnership(tx: Tx, businessId: string, partnershipId: string, mode: 'read' | 'write' = 'write') {
   const [row] = await tx
     .select()
     .from(b2bPartnerships)
@@ -62,6 +62,10 @@ async function activePartnership(tx: Tx, businessId: string, partnershipId: stri
       ),
     );
   if (eligible.length !== 2) throw denied();
+  if (mode === 'write') {
+    await requireAuthoritativeB2bVerification(tx, row.businessAId);
+    await requireAuthoritativeB2bVerification(tx, row.businessBId);
+  }
   return row;
 }
 
@@ -160,7 +164,7 @@ export class B2bActivitiesService {
     probeMore?: boolean;
   }) {
     return this.db.transaction(async (tx) => {
-      await activePartnership(tx, input.businessId, input.partnershipId);
+      await activePartnership(tx, input.businessId, input.partnershipId, 'read');
       const conditions = [eq(b2bMessages.partnershipId, input.partnershipId)];
       if (input.before && input.beforeId) {
         conditions.push(
@@ -193,7 +197,6 @@ export class B2bActivitiesService {
   }
 
   async unreadMessageCounts(businessId: string, userId: string) {
-    requireAuthoritativeB2bVerification();
     await this.db.transaction((tx) => requireActiveBusiness(tx, businessId));
     return this.db
       .select({ partnershipId: b2bMessages.partnershipId, count: sql<number>`count(*)::int` })
@@ -377,7 +380,7 @@ export class B2bActivitiesService {
 
   async listProposals(businessId: string, partnershipId: string, limit = 100, offset = 0) {
     return this.db.transaction(async (tx) => {
-      await activePartnership(tx, businessId, partnershipId);
+      await activePartnership(tx, businessId, partnershipId, 'read');
       return tx
         .select()
         .from(b2bProposals)
@@ -504,7 +507,6 @@ export class B2bActivitiesService {
   }
 
   async listNotifications(businessId: string, userId: string, limit: number, offset = 0) {
-    requireAuthoritativeB2bVerification();
     return this.db
       .select({ notification: b2bNotifications, readAt: b2bNotificationReads.readAt })
       .from(b2bNotifications)

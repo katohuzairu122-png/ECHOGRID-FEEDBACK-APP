@@ -216,7 +216,8 @@ export class B2bNetworkService {
     reason: string;
     now?: Date;
   }): Promise<RequestRow> {
-    requireAuthoritativeB2bVerification();
+    await requireAuthoritativeB2bVerification(this.db, input.requesterBusinessId);
+    await requireAuthoritativeB2bVerification(this.db, input.targetBusinessId);
     const now = input.now ?? new Date();
     const reason = input.reason.trim();
     if (reason.length < 1 || [...reason].length > REASON_MAX) {
@@ -432,7 +433,6 @@ export class B2bNetworkService {
     page: { limit: number; offset: number },
     now = new Date(),
   ) {
-    requireAuthoritativeB2bVerification();
     return this.db.transaction(async (tx) => {
       await requireActiveParticipant(tx, businessId);
       await expireDue(tx, businessId, now);
@@ -458,7 +458,7 @@ export class B2bNetworkService {
     note?: string | null;
     now?: Date;
   }) {
-    if (input.outcome === 'accepted') requireAuthoritativeB2bVerification();
+    if (input.outcome === 'accepted') await requireAuthoritativeB2bVerification(this.db, input.businessId);
     const now = input.now ?? new Date();
     const note = input.note?.trim() || null;
     if (note && [...note].length > RESPONSE_NOTE_MAX)
@@ -698,7 +698,6 @@ export class B2bNetworkService {
   }
 
   async listPartnerships(businessId: string, page: { limit: number; offset: number }) {
-    requireAuthoritativeB2bVerification();
     return this.db.transaction(async (tx) => {
       await requireActiveParticipant(tx, businessId);
       const rows = await tx
