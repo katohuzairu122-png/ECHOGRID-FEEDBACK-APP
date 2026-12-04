@@ -235,7 +235,7 @@
       "region": "Entreprises participantes",
       "previous": "Entreprises précédentes",
       "next": "Entreprises suivantes",
-      "view": "Comment rejoindre",
+      "view": "Voir le profil",
       "empty": "Aucune entreprise participante n’est encore listée. Revenez bientôt.",
       "error": "La liste des entreprises est indisponible pour le moment. Réessayez plus tard.",
       "note": "Rejoindre commence toujours par le code QR de l’entreprise et votre consentement. Seuls les noms et catégories publics sont affichés."
@@ -416,6 +416,17 @@
       "plusOne": "+1 tampon",
       "step": "Étape",
       "of": "sur"
+    },
+    "profilePage": {
+      "back": "← Retour aux commerces",
+      "about": "À propos",
+      "locations": "Adresses",
+      "website": "Visiter le site web",
+      "joinTitle": "Rejoindre ce commerce",
+      "joinBody": "L'adhésion commence toujours par le code QR Tentaship du commerce et votre consentement. Créez ou ouvrez votre compte client pour être prêt.",
+      "joinUnavailable": "Ce commerce n'accepte pas de membres de fidélité via Tentaship pour le moment.",
+      "joinCta": "Comment adhérer",
+      "unavailable": "Ce profil est indisponible pour le moment. Veuillez réessayer plus tard."
     }
   }
 }

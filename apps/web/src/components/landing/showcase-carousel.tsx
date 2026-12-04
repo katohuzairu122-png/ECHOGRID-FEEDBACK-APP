@@ -11,7 +11,7 @@ export interface ShowcaseBusiness {
   category: { key: string; name: string } | null;
 }
 
-/** LP-03: horizontally scrolling business cards with previous/next controls. Names and categories only (public directory). */
+/** LP-03: horizontally scrolling business cards with previous/next controls. Names and categories only (public directory); a card with a handle opens its public profile page (/b/:handle). */
 export function ShowcaseCarousel({
   businesses,
   labels,
@@ -37,7 +37,7 @@ export function ShowcaseCarousel({
             </span>
             <h3 dir="auto">{b.name}</h3>
             {b.category && <span className={styles.tag}>{b.category.name}</span>}
-            <Link href={`/loyalty/join?q=${encodeURIComponent(b.name)}`} aria-label={`${labels.view}: ${b.name}`}>
+            <Link href={b.handle ? `/b/${encodeURIComponent(b.handle)}` : `/loyalty/join?q=${encodeURIComponent(b.name)}`} aria-label={`${labels.view}: ${b.name}`}>
               {labels.view}
             </Link>
           </li>

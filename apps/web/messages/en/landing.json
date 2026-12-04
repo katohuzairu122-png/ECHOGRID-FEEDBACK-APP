@@ -235,7 +235,7 @@
       "region": "Participating businesses",
       "previous": "Previous businesses",
       "next": "Next businesses",
-      "view": "How to join",
+      "view": "View profile",
       "empty": "No participating businesses are listed yet. Check back soon.",
       "error": "The list of businesses is unavailable right now. Please try again later.",
       "note": "Joining always starts from the business’s own QR code and your consent. Only public business names and categories are shown."
@@ -416,6 +416,17 @@
       "plusOne": "+1 stamp",
       "step": "Step",
       "of": "of"
+    },
+    "profilePage": {
+      "back": "← Back to businesses",
+      "about": "About",
+      "locations": "Locations",
+      "website": "Visit website",
+      "joinTitle": "Join this business",
+      "joinBody": "Joining starts from the business's own Tentaship QR code and your consent. Create or open your customer account to be ready.",
+      "joinUnavailable": "This business isn't accepting loyalty members through Tentaship right now.",
+      "joinCta": "How to join",
+      "unavailable": "This profile is unavailable right now. Please try again later."
     }
   }
 }
