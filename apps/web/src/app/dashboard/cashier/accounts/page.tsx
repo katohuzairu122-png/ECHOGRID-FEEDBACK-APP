@@ -16,9 +16,9 @@ import { CashierAccountsView } from './cashier-accounts-view';
 export default async function CashierAccountsPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ branch?: string }>;
-} = {}) {
-  const initialBranchId = (await searchParams)?.branch;
+  searchParams: Promise<{ branch?: string }>;
+}) {
+  const initialBranchId = (await searchParams).branch;
   const t = await getTranslations('cashier.dashboard.accounts');
   const access = await getMyAccess();
   if (!access.known) return <RestrictedPanel variant="unavailable" />;

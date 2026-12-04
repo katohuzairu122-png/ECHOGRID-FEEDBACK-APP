@@ -22,7 +22,7 @@ describe('/loyalty/join (LANDING-ROLE-01)', () => {
 
   it('explains the QR path and offers the registered businesses from the public list', async () => {
     vi.mocked(publicApiFetch).mockResolvedValue({ businesses: [{ name: 'Blue Cafe' }, { name: 'Zed Gym' }] });
-    renderWithIntl(await LoyaltyJoinPage());
+    renderWithIntl(await LoyaltyJoinPage({ searchParams: Promise.resolve({}) }));
     expect(publicApiFetch).toHaveBeenCalledWith('/public/businesses');
     expect(screen.getByRole('heading', { name: 'Join as a loyalty customer' })).toBeInTheDocument();
     expect(screen.getByText('Scan a business QR code')).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe('/loyalty/join (LANDING-ROLE-01)', () => {
 
   it('filters registered business names without creating a membership', async () => {
     vi.mocked(publicApiFetch).mockResolvedValue({ businesses: [{ name: 'Blue Cafe' }, { name: 'Zed Gym' }] });
-    renderWithIntl(await LoyaltyJoinPage());
+    renderWithIntl(await LoyaltyJoinPage({ searchParams: Promise.resolve({}) }));
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search businesses' }), { target: { value: 'gym' } });
     expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Choose a business…', 'Zed Gym']);
     fireEvent.change(screen.getByRole('searchbox', { name: 'Search businesses' }), { target: { value: 'missing' } });
@@ -46,7 +46,7 @@ describe('/loyalty/join (LANDING-ROLE-01)', () => {
 
   it('still shows the QR path when the list cannot be loaded', async () => {
     vi.mocked(publicApiFetch).mockRejectedValue(new Error('down'));
-    renderWithIntl(await LoyaltyJoinPage());
+    renderWithIntl(await LoyaltyJoinPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByText('Scan a business QR code')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Create my Tentaship account' })).toHaveAttribute('href', '/loyalty/signup');
     expect(screen.getByText(/couldn't load the list/i)).toBeInTheDocument();

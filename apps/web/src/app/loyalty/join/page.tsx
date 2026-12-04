@@ -15,9 +15,9 @@ export const dynamic = 'force-dynamic';
  */
 export default async function LoyaltyJoinPage({
   searchParams,
-}: { searchParams?: Promise<{ q?: string; category?: string }> } = {}) {
+}: { searchParams: Promise<{ q?: string; category?: string }> }) {
   // LP-04: a category chip on the landing page lands here filtered by the SAME public taxonomy key; ?q= preselects a business name.
-  const { q, category } = (await searchParams) ?? {};
+  const { q, category } = await searchParams;
   const categoryKey = typeof category === 'string' && /^[a-z0-9_]{2,80}$/.test(category) ? category : undefined;
   const initialQuery = typeof q === 'string' ? q.slice(0, 80) : '';
   const t = await getTranslations('loyalty.customer.joinHub');
