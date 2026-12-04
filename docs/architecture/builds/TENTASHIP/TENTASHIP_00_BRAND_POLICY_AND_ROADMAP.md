@@ -94,3 +94,23 @@ Unselected decisions remain unapproved. Not authorised and not done: merge, depl
 - LP-02..LP-06 and LP-08 implemented additively on the existing landing page (locally verified). Support channels render as non-link placeholders until `SUPPORT_*_URL` values are supplied.
 - **LP-07 (rewards discovery): deferred by Owner ruling (option 1).** No public rewards API exists and none is added; the journey and labelled demo wallet explain rewards. An opt-in public rewards endpoint (per-business publish switch) remains an unapproved option.
 
+## 7. LP — Incremental live landing page enhancement (Owner directive 2026-12-03)
+
+**REGISTERED / OWNER-APPROVED DIRECTION.** See [binding LP owner directive](TENTASHIP_LP_OWNER_DIRECTIVE_2026-12-03.md). Extend the existing public website; no rebuild or parallel application. The recording PR does not implement or authorize release.
+
+| Id | Scope |
+| --- | --- |
+| LP-01 | Existing landing page reconciliation |
+| LP-02 | Interactive hero |
+| LP-03 | Live public business showcase |
+| LP-04 | Business category discovery |
+| LP-05 | Interactive earning and redemption education |
+| LP-06 | Loyalty wallet demonstration |
+| LP-07 | Public rewards discovery |
+| LP-08 | Community presentation respecting flags |
+| LP-09 | Business acquisition |
+| LP-10 | Accessible interactive presentation |
+| LP-11 | Responsive design, accessibility, theme and RTL |
+| LP-12 | Functional browser acceptance and regression |
+
+LP-01 precedes implementation; LP-12 verifies integrated changes. Other blocks may proceed independently where dependencies allow. Existing protected architecture, brand assets, public-data boundaries and release rules remain binding. Mandatory security and staging readiness work retains priority. No feature activation or BRAND-01 is implied.
