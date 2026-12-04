@@ -2,6 +2,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { milestoneCardState, missionsCardState, offpeakCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
 import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
+import { CardQrAction } from '@/components/loyalty-card/card-qr-action';
 import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
 
 /** URLs of the published design's images for this customer's card (same-origin proxy), only for slots the API says are ready. */
@@ -19,6 +20,8 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
  */
 export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProgrammeCardDto; businessId?: string | undefined }) {
   const images = programmeImages(card, businessId);
+  // Identity QR for the customer's own card; never a credential in markup, never a reward trigger.
+  const qrAction = <CardQrAction />;
   const currency = card.currency;
   const t = useTranslations('loyalty.customer.businessDashboard.programme');
   const format = useFormatter();
@@ -38,6 +41,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
           <>
             <LoyaltyCardFace
               images={images}
+              qrAction={qrAction}
               design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
               state={stampCardState(v, card.earnedRewards.length > 0)}
               stamps={v.stamps}
@@ -57,6 +61,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
           <>
             <LoyaltyCardFace
               images={images}
+              qrAction={qrAction}
               design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
               state={state}
               stamps={earned}
@@ -81,6 +86,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
           <>
             <LoyaltyCardFace
               images={images}
+              qrAction={qrAction}
               design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
               state={state}
               stamps={v.streak}
@@ -98,6 +104,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
           <>
             <LoyaltyCardFace
               images={images}
+              qrAction={qrAction}
               design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
               state={state}
               stamps={completed}
@@ -124,6 +131,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
           <>
             <LoyaltyCardFace
               images={images}
+              qrAction={qrAction}
               design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
               state={state}
               stamps={0}

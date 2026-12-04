@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { pointsCardState, pointsTarget } from '@echo-grid-feedback/shared-types';
 import en from '../../../messages/en/loyalty.json';
 import es from '../../../messages/es/loyalty.json';
@@ -95,6 +95,8 @@ describe('OD-37 missions and off-peak card states', () => {
 });
 
 import { programmeImages } from './customer-programme-card';
+
+vi.mock('@/lib/actions/loyalty-customer', () => ({ loadCardQrAction: vi.fn(), refreshCustomerQrAction: vi.fn(), revokeCustomerQrAction: vi.fn() }));
 describe('OD-37 customer card image URLs', () => {
   it('builds same-origin proxy URLs only for ready slots', () => {
     expect(programmeImages({ imageSlots: ['logo', 'product'] }, 'b1')).toEqual({ logo: '/loyalty/dashboard/b1/programme-media/logo', background: undefined, product: '/loyalty/dashboard/b1/programme-media/product' });

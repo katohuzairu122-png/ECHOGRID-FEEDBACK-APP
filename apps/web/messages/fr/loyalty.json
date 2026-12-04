@@ -1057,6 +1057,17 @@
       "codesRevoked": "Codes de récupération révoqués.",
       "revokeRecoveryCodes": "Révoquer les codes de récupération",
       "saveCodesTitle": "Enregistrez vos codes"
+    },
+    "cardQr": {
+      "show": "Afficher le QR",
+      "title": "Votre QR client",
+      "description": "Montrez ce code au caissier pour que l'établissement retrouve votre compte.",
+      "note": "Ce QR sert uniquement à vous identifier. Un scan seul ne prouve pas un achat et n'attribue jamais de points, de tampons ni de récompenses ; l'établissement doit enregistrer l'activité.",
+      "loading": "Chargement de votre QR…",
+      "unavailable": "Votre QR est indisponible pour le moment. Vérifiez votre connexion et réessayez.",
+      "unauthorized": "Veuillez vous reconnecter pour afficher votre QR.",
+      "retry": "Réessayer",
+      "close": "Fermer"
     }
   },
   "programmes": {

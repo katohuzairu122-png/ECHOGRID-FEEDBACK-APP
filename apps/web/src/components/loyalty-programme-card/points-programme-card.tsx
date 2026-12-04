@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { pointsCardState, pointsTarget, type CardFaceDesign, type LoyaltyRewardDto } from '@echo-grid-feedback/shared-types';
 import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
+import { CardQrAction } from '@/components/loyalty-card/card-qr-action';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 
 /**
@@ -25,6 +26,7 @@ export function PointsProgrammeCard({ design, points, rewards, rewardWaiting, re
     <LoyaltyCardFace
       design={face}
       images={images}
+      qrAction={<CardQrAction />}
       state={state}
       stamps={points}
       threshold={target}

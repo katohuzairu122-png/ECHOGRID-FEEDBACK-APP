@@ -94,6 +94,8 @@ export interface LoyaltyCardFaceProps {
   images?: CardFaceImages | undefined;
   /** An authoritative QR credential supplied by the caller. Never generated here. */
   qr?: ReactNode;
+  /** The customer's "Show QR" action (opens the identity QR). Rendered under the card details; never carries a credential itself. */
+  qrAction?: ReactNode;
   /** A large figure shown on the card (a points balance), already formatted by the caller from the authoritative service. */
   figure?: string | undefined;
   /** Programmes with no per-customer progress (off-peak) render no progress indicator. */
@@ -102,7 +104,7 @@ export interface LoyaltyCardFaceProps {
   sample?: boolean | undefined;
 }
 
-export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, figure, hideProgress, sample }: LoyaltyCardFaceProps) {
+export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, qrAction, figure, hideProgress, sample }: LoyaltyCardFaceProps) {
   const fraction = threshold > 0 ? Math.min(1, stamps / threshold) : 0;
   const ready = state === 'reward_ready';
   const redeemed = state === 'redeemed';
@@ -156,7 +158,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
     ) : (
       <>{header}{figureEl}<div className="flex items-center gap-4">{progress}{product}</div>{rewardLine}{status}{foot}</>
     );
-  return (
+  const card = (
     <div
       className="relative flex w-full max-w-md flex-col gap-3 overflow-hidden rounded-2xl p-5 shadow-sm"
       style={{ backgroundColor: design.backgroundColor, color: design.textColor, ...FONT[design.typography], ...(images?.background ? { backgroundImage: `url("${images.background.replace(/"/g, '%22')}")`, backgroundSize: 'cover' } : {}), ...(ready ? { boxShadow: `0 0 0 3px ${design.accentColor}` } : {}) }}
@@ -168,4 +170,8 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
       {design.termsText ? <p className="text-[11px] leading-4" style={{ opacity: 0.75 }} data-testid="card-terms" dir="auto">{design.termsText}</p> : null}
     </div>
   );
+  // The action sits beside the card, not inside it: the card is role=progressbar, whose children are presentational.
+  return qrAction ? (
+    <div className="flex w-full max-w-md flex-col gap-3" data-testid="card-with-qr-action">{card}{qrAction}</div>
+  ) : card;
 }

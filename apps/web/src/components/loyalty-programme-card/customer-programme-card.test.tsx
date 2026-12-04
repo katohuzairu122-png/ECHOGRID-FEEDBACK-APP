@@ -1,8 +1,10 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { CustomerProgrammeCardDto } from '@echo-grid-feedback/shared-types';
 import { renderWithIntl as render } from '@/test-utils';
 import { CustomerProgrammeCard } from './customer-programme-card';
+
+vi.mock('@/lib/actions/loyalty-customer', () => ({ loadCardQrAction: vi.fn(), refreshCustomerQrAction: vi.fn(), revokeCustomerQrAction: vi.fn() }));
 
 const reward = '6f0f1c5e-0000-4000-8000-000000000001';
 const base = { currency: 'USD', earnedRewards: [] as CustomerProgrammeCardDto['earnedRewards'] };
