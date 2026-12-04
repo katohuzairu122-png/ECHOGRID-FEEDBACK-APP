@@ -283,6 +283,11 @@
       "verbs": ["DELETE", "INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_profile_revision_presentation": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "draft presentation rows are replaced on save (same pattern as translations and locations); frozen once submitted by trigger"
+    },
     "business_profile_revision_translations": {
       "class": "RUNTIME",
       "verbs": ["DELETE", "INSERT", "SELECT"],

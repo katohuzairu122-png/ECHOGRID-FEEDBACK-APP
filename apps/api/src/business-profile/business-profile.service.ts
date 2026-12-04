@@ -2,8 +2,9 @@ import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import {
   businessProfileRevisionLocations, businessProfileRevisions, businessProfileRevisionTranslations,
-  businessPublicProfiles,
+  businessProfileRevisionPresentation, businessPublicProfiles,
 } from '../db/schema/business-profiles';
+import { businessAssets } from '../db/schema/business-assets';
 import { businesses } from '../db/schema/businesses';
 import { auditLog } from '../db/schema/audit-log';
 import { AppError } from '../lib/errors';
@@ -103,6 +104,7 @@ export class BusinessProfileService {
         await tx.update(businessProfileRevisions).set({ websiteUrl: content.websiteUrl, updatedAt: new Date(), updatedBy: actor.userId })
           .where(eq(businessProfileRevisions.id, draft.id));
       }
+      await this.assertPresentationAssets(tx, businessId, content);
       await this.replaceContent(tx, draft!.id, businessId, content);
       const version = await this.bump(tx, profile, actor.userId);
       await this.audit(tx, actor, businessId, 'draft_saved', draft!.id, { revisionId: draft!.id, revisionNo: draft!.revisionNo });
@@ -126,6 +128,7 @@ export class BusinessProfileService {
       const missing: ProfileFieldError[] = [];
       if (business.categoryId === null) missing.push({ field: 'category', rule: 'required' });
       const checked = validateProfileContent(stored.input, { requireComplete: true, defaultLocale: business.defaultLocale });
+      await this.assertPresentationAssets(tx, businessId, checked.ok ? checked.content : { websiteUrl: null, translations: [], locations: [] });
       if (!checked.ok) missing.push(...checked.errors);
       if (!checked.ok || missing.length > 0) throw validationFailed(missing);
       const digest = await computeProfileDigest(checked.content);
@@ -374,9 +377,37 @@ export class BusinessProfileService {
     return version;
   }
 
+  /**
+   * A logo or cover must be an asset THIS business owns, of the matching profile kind, that passed validation (`ready`). The registry's bytes
+   * live in object storage that is not bound yet; until it is, no asset can be `ready`, so a presentation with an image is refused rather than
+   * pointing at nothing. Fallback presentation (initial and brand colour) is used for every profile without an image.
+   */
+  private async assertPresentationAssets(tx: Tx, businessId: string, content: NormalizedProfileContent) {
+    const pres = content.presentation;
+    if (!pres) return;
+    const wanted = [
+      ...(pres.logoAssetId ? [{ id: pres.logoAssetId, kind: 'profile_logo', field: 'logo_asset_id' }] : []),
+      ...(pres.coverAssetId ? [{ id: pres.coverAssetId, kind: 'profile_cover', field: 'cover_asset_id' }] : []),
+    ];
+    if (wanted.length === 0) return;
+    const rows = await tx.select({ id: businessAssets.id, kind: businessAssets.kind }).from(businessAssets)
+      .where(and(inArray(businessAssets.id, wanted.map((w) => w.id)), eq(businessAssets.businessId, businessId), eq(businessAssets.status, 'ready')));
+    const errors = wanted.filter((w) => !rows.some((r) => r.id === w.id && r.kind === w.kind)).map((w) => ({ field: `presentation.${w.field}`, rule: 'asset_unavailable' }));
+    if (errors.length > 0) throw validationFailed(errors);
+  }
+
   private async replaceContent(tx: Tx, revisionId: string, businessId: string, content: NormalizedProfileContent) {
     await tx.delete(businessProfileRevisionTranslations).where(eq(businessProfileRevisionTranslations.revisionId, revisionId));
     await tx.delete(businessProfileRevisionLocations).where(eq(businessProfileRevisionLocations.revisionId, revisionId));
+    await tx.delete(businessProfileRevisionPresentation).where(eq(businessProfileRevisionPresentation.revisionId, revisionId));
+    const pres = content.presentation;
+    if (pres) {
+      await tx.insert(businessProfileRevisionPresentation).values({
+        revisionId, businessId, logoAssetId: pres.logoAssetId, coverAssetId: pres.coverAssetId,
+        hours: pres.hours.length > 0 ? pres.hours : null, social: pres.social.length > 0 ? pres.social : null,
+        contactEmail: pres.contact.email, contactPhone: pres.contact.phone, publishProgramme: pres.publishProgramme,
+      });
+    }
     if (content.translations.length > 0) {
       await tx.insert(businessProfileRevisionTranslations).values(content.translations.map((t) => ({
         revisionId, businessId, locale: t.locale, displayName: t.displayName, summary: t.summary, description: t.description,
@@ -394,8 +425,18 @@ export class BusinessProfileService {
     const translations = await tx.select().from(businessProfileRevisionTranslations).where(eq(businessProfileRevisionTranslations.revisionId, revision.id));
     const locations = await tx.select().from(businessProfileRevisionLocations)
       .where(eq(businessProfileRevisionLocations.revisionId, revision.id)).orderBy(asc(businessProfileRevisionLocations.position));
+    const [pres] = await tx.select().from(businessProfileRevisionPresentation).where(eq(businessProfileRevisionPresentation.revisionId, revision.id));
     return {
       input: {
+        presentation: pres
+          ? {
+              logoAssetId: pres.logoAssetId, coverAssetId: pres.coverAssetId,
+              hours: (pres.hours as { day: string; closed: boolean; intervals: { open: string; close: string }[] }[] | null) ?? [],
+              social: (pres.social as { platform: string; url: string }[] | null) ?? [],
+              contact: { email: pres.contactEmail, phone: pres.contactPhone },
+              publishProgramme: pres.publishProgramme,
+            }
+          : null,
         websiteUrl: revision.websiteUrl,
         translations: translations.map((t) => ({ locale: t.locale, displayName: t.displayName, summary: t.summary, description: t.description })),
         locations: locations.map((l) => ({ kind: l.kind, label: l.label, countryCode: l.countryCode, city: l.city, region: l.region, streetAddress: l.streetAddress })),

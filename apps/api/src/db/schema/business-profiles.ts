@@ -1,7 +1,8 @@
 import {
-  pgTable, uuid, text, timestamp, integer, index, uniqueIndex, unique, check, primaryKey, foreignKey,
+  pgTable, uuid, text, timestamp, integer, index, uniqueIndex, unique, check, primaryKey, foreignKey, jsonb, boolean,
 } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+import { businessAssets } from './business-assets';
 import { businesses } from './businesses';
 import { businessCategories } from './business-categories';
 
@@ -174,4 +175,33 @@ export const businessProfileRevisionLocations = pgTable('business_profile_revisi
   check('business_profile_revision_locations_street_length', sql`${t.streetAddress} IS NULL OR char_length(${t.streetAddress}) BETWEEN 1 AND 160`),
   check('business_profile_revision_locations_place_fields', sql`${t.kind} <> 'place' OR (${t.city} IS NOT NULL AND ${t.countryCode} IS NOT NULL)`),
   check('business_profile_revision_locations_area_no_street', sql`${t.kind} <> 'service_area' OR ${t.streetAddress} IS NULL`),
+]);
+
+/**
+ * A11 presentation fields of a revision (migration 0134, NOT applied anywhere): logo and cover references into the existing asset registry,
+ * weekly hours, social links and explicitly published contact. One optional row per revision; it is content of the revision, so it is writable only
+ * while the revision is a draft (same guard as translations and locations) and it is part of the approved, digest-bound content. No bytes, no URLs
+ * to storage: images are registry asset ids that must be business-owned and `ready` (checked by the service).
+ */
+export const businessProfileRevisionPresentation = pgTable('business_profile_revision_presentation', {
+  revisionId: uuid('revision_id').primaryKey(),
+  businessId: uuid('business_id').notNull(),
+  logoAssetId: uuid('logo_asset_id').references(() => businessAssets.id, { onDelete: 'restrict' }),
+  coverAssetId: uuid('cover_asset_id').references(() => businessAssets.id, { onDelete: 'restrict' }),
+  hours: jsonb('hours'),
+  social: jsonb('social'),
+  contactEmail: text('contact_email'),
+  contactPhone: text('contact_phone'),
+  /** The business opts to show its active loyalty programme (terms and card look only) on the public profile. */
+  publishProgramme: boolean('publish_programme').notNull().default(false),
+}, (t) => [
+  foreignKey({
+    name: 'business_profile_revision_presentation_revision_business_fk',
+    columns: [t.revisionId, t.businessId],
+    foreignColumns: [businessProfileRevisions.id, businessProfileRevisions.businessId],
+  }).onDelete('restrict'),
+  check('business_profile_revision_presentation_email', sql`${t.contactEmail} IS NULL OR (char_length(${t.contactEmail}) <= 254 AND ${t.contactEmail} ~ '^[^[:space:]@<>"]+@[^[:space:]@<>"]+[.][^[:space:]@<>"]{2,24}$')`),
+  check('business_profile_revision_presentation_phone', sql`${t.contactPhone} IS NULL OR ${t.contactPhone} ~ '^[+][1-9][0-9]{6,14}$'`),
+  check('business_profile_revision_presentation_hours_array', sql`${t.hours} IS NULL OR jsonb_typeof(${t.hours}) = 'array'`),
+  check('business_profile_revision_presentation_social_array', sql`${t.social} IS NULL OR (jsonb_typeof(${t.social}) = 'array' AND jsonb_array_length(${t.social}) <= 6)`),
 ]);

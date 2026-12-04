@@ -80,6 +80,7 @@ DECLARE
     ['business_customer_memberships', 'INSERT, SELECT, UPDATE'],
     ['business_notification_settings', 'INSERT, SELECT, UPDATE'],
     ['business_profile_revision_locations', 'DELETE, INSERT, SELECT'],
+    ['business_profile_revision_presentation', 'DELETE, INSERT, SELECT'],
     ['business_profile_revision_translations', 'DELETE, INSERT, SELECT'],
     ['business_profile_revisions', 'INSERT, SELECT, UPDATE'],
     ['business_public_profiles', 'INSERT, SELECT, UPDATE'],

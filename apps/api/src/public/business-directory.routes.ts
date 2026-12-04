@@ -5,6 +5,7 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { rateLimit } from '../middleware/rate-limit';
 import { getPublishedProfile, listPublishedProfiles } from '../business-profile/public-profile.read';
+import { isCardDesignsEnabled } from '../loyalty/card-design/card-design-flag';
 import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 
 /**
@@ -41,7 +42,7 @@ publicBusinessDirectoryRoutes.get('/', async (c) => {
 publicBusinessDirectoryRoutes.get('/:handle', async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const profile = await getPublishedProfile(db, c.req.param('handle'), localeOf(c.req.query('locale')));
+    const profile = await getPublishedProfile(db, c.req.param('handle'), localeOf(c.req.query('locale')), { cardDesignsEnabled: isCardDesignsEnabled(c.env) });
     if (!profile) throw new AppError('Not found.', 404, 'PROFILE_NOT_FOUND');
     c.header('Cache-Control', 'public, max-age=60');
     return ok(c, profile);

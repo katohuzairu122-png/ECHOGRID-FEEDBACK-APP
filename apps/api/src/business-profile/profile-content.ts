@@ -11,6 +11,8 @@
  * Workers-safe: no Node-only APIs. The supported locales are repeated here on purpose (the database schema module
  * lands in a separate block); a later block unifies them behind one constant.
  */
+import { isEmptyPresentation, validateProfilePresentation, type NormalizedPresentation, type PresentationInput } from './profile-presentation';
+
 export const PROFILE_CONTENT_LOCALES = ['en', 'es', 'fr', 'ar'] as const;
 export type ProfileContentLocale = (typeof PROFILE_CONTENT_LOCALES)[number];
 export const PROFILE_LOCATION_KINDS = ['place', 'service_area'] as const;
@@ -46,6 +48,8 @@ export type ProfileContentInput = {
   locations: ProfileLocationInput[];
   /** The business ticked the "show my street address" opt-in. Without it a street address is refused. */
   streetAddressOptIn?: boolean | undefined;
+  /** A11 optional presentation fields (logo, cover, hours, social, published contact). See profile-presentation.ts. */
+  presentation?: PresentationInput | null | undefined;
 };
 
 export type NormalizedProfileTranslation = {
@@ -67,6 +71,8 @@ export type NormalizedProfileContent = {
   websiteUrl: string | null;
   translations: NormalizedProfileTranslation[];
   locations: NormalizedProfileLocation[];
+  /** Absent or null when the business published none of the optional presentation fields. */
+  presentation?: NormalizedPresentation | null | undefined;
 };
 
 export type ProfileValidationResult =
@@ -285,5 +291,10 @@ export function validateProfileContent(input: ProfileContentInput, options: Prof
     }
   }
 
-  return errors.length > 0 ? { ok: false, errors } : { ok: true, content: { websiteUrl, translations, locations } };
+  const presentation = validateProfilePresentation(input.presentation);
+  if (!presentation.ok) errors.push(...presentation.errors);
+
+  return errors.length > 0
+    ? { ok: false, errors }
+    : { ok: true, content: { websiteUrl, translations, locations, presentation: presentation.ok && !isEmptyPresentation(presentation.value) ? presentation.value : null } };
 }

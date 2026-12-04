@@ -27,11 +27,20 @@ const place = z.object({
   kind: z.string().max(20), label: z.string().max(300), countryCode: z.string().max(2).nullish(), city: z.string().max(200).nullish(),
   region: z.string().max(200).nullish(), streetAddress: z.string().max(400).nullish(),
 }).strict();
+const presentationSchema = z.object({
+  logoAssetId: z.string().max(40).nullish(),
+  coverAssetId: z.string().max(40).nullish(),
+  hours: z.array(z.object({ day: z.string().max(3), closed: z.boolean().optional(), intervals: z.array(z.object({ open: z.string().max(5), close: z.string().max(5) }).strict()).max(2).optional() }).strict()).max(7).nullish(),
+  social: z.array(z.object({ platform: z.string().max(20), url: z.string().max(2100) }).strict()).max(6).nullish(),
+  contact: z.object({ email: z.string().max(320).nullish(), phone: z.string().max(40).nullish() }).strict().nullish(),
+  publishProgramme: z.boolean().optional(),
+}).strict();
 const draftSchema = z.object({
   websiteUrl: z.string().max(2100).nullish(),
   translations: z.array(text).max(4),
   locations: z.array(place).max(10),
   streetAddressOptIn: z.boolean().optional(),
+  presentation: presentationSchema.nullish(),
   expectedVersion: z.number().int().min(0).optional(),
 }).strict();
 const versionOnly = z.object({ expectedVersion: z.number().int().min(0).optional() }).strict();

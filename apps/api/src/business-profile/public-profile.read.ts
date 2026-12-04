@@ -1,11 +1,17 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
+import { programmeCardView, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
 import type { Database } from '../db/client';
 import {
   businessProfileRevisionLocations,
   businessProfileRevisions,
+  businessProfileRevisionPresentation,
   businessProfileRevisionTranslations,
   businessPublicProfiles,
 } from '../db/schema/business-profiles';
+import { businessAssets } from '../db/schema/business-assets';
+import { loyaltyCardDesigns } from '../db/schema/loyalty-card-designs';
+import { loyaltyRewards } from '../db/schema/loyalty-rewards';
+import { resolveActiveProgramme } from '../loyalty/programs/program.service';
 import { businesses } from '../db/schema/businesses';
 import { businessCategories } from '../db/schema/business-categories';
 import { businessAppearance } from '../db/schema/business-appearance';
@@ -31,7 +37,22 @@ export type PublicProfileCard = {
   joinable: boolean;
 };
 export type PublicProfileLocation = { kind: string; label: string; countryCode: string | null; city: string | null; region: string | null; streetAddress: string | null };
+/** Visual keys of a published card design only: no asset ids, no storage keys, no balances, no customer data (CCP-04 designs carry none). */
+export type PublicCardLook = { backgroundColor: string; textColor: string; accentColor: string; stampIcon: string; progressStyle: string; termsText: string; programmeName: string };
+/** The business's ACTIVE programme as a public terms card: the programme's own configuration at zero progress. Never any customer's balance. */
+export type PublicProgramme = { type: string; view: ProgrammeCardView; rewardNames: Record<string, string>; look: PublicCardLook | null };
+export type PublicHoursDay = { day: string; closed: boolean; intervals: { open: string; close: string }[] };
 export type PublicProfile = PublicProfileCard & {
+  /** Opaque registry ids of a ready, business-owned logo / cover. Bytes are not served until object storage is bound: the web shows the fallback. */
+  logoAssetId: string | null;
+  coverAssetId: string | null;
+  hours: PublicHoursDay[];
+  social: { platform: string; url: string }[];
+  /** Only what the business explicitly published. */
+  contact: { email: string | null; phone: string | null };
+  programme: PublicProgramme | null;
+  /** No authoritative business-verification source exists yet (B2B_VERIFICATION_UNAVAILABLE): always null, never inferred. */
+  verification: null;
   description: string | null;
   websiteUrl: string | null;
   brandColorKey: string | null;
@@ -41,6 +62,7 @@ export type PublicProfile = PublicProfileCard & {
 };
 
 type Row = {
+  businessId: string;
   handle: string;
   revisionId: string;
   websiteUrl: string | null;
@@ -56,6 +78,7 @@ type Row = {
 const publishedBase = (db: Database) =>
   db
     .select({
+      businessId: businessPublicProfiles.businessId,
       handle: businessPublicProfiles.profileHandle,
       revisionId: businessProfileRevisions.id,
       websiteUrl: businessProfileRevisions.websiteUrl,
@@ -87,7 +110,55 @@ function pickText<T extends { locale: string }>(rows: T[], locale: string, fallb
   return rows.find((r) => r.locale === locale) ?? rows.find((r) => r.locale === fallback) ?? rows[0];
 }
 
-async function hydrate(db: Database, rows: Row[], locale: string, withLocations: boolean) {
+async function tableExists(db: Database, name: string): Promise<boolean> {
+  const res = await db.execute(sql`SELECT to_regclass(${`public.${name}`}) IS NOT NULL AS present`);
+  return (res.rows as { present: boolean }[])[0]?.present === true;
+}
+
+/** Presentation rows exist only after migration 0134; until then every profile simply has none. */
+async function loadPresentation(db: Database, row: Row) {
+  if (!(await tableExists(db, 'business_profile_revision_presentation'))) return null;
+  const [p] = await db.select().from(businessProfileRevisionPresentation).where(eq(businessProfileRevisionPresentation.revisionId, row.revisionId));
+  if (!p) return null;
+  const ids = [p.logoAssetId, p.coverAssetId].filter((x): x is string => x !== null);
+  const ready = ids.length === 0 ? [] : await db.select({ id: businessAssets.id }).from(businessAssets)
+    .where(and(inArray(businessAssets.id, ids), eq(businessAssets.businessId, row.businessId), eq(businessAssets.status, 'ready')));
+  const usable = (id: string | null) => (id !== null && ready.some((r) => r.id === id) ? id : null);
+  return {
+    logoAssetId: usable(p.logoAssetId),
+    coverAssetId: usable(p.coverAssetId),
+    hours: (p.hours as PublicHoursDay[] | null) ?? [],
+    social: (p.social as { platform: string; url: string }[] | null) ?? [],
+    contact: { email: p.contactEmail, phone: p.contactPhone },
+    publishProgramme: p.publishProgramme,
+  };
+}
+
+async function loadProgramme(db: Database, businessId: string, currency: string, designsEnabled: boolean): Promise<PublicProgramme | null> {
+  const resolved = await resolveActiveProgramme(db, businessId);
+  if (resolved.kind !== 'programme') return null;
+  const view = programmeCardView(resolved.type, resolved.config, {}, currency, new Date());
+  if (!view) return null;
+  const rewardIds = JSON.stringify(view).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi) ?? [];
+  const rewards = rewardIds.length === 0 ? [] : await db.select({ id: loyaltyRewards.id, name: loyaltyRewards.name }).from(loyaltyRewards)
+    .where(and(eq(loyaltyRewards.businessId, businessId), inArray(loyaltyRewards.id, rewardIds)));
+  let look: PublicCardLook | null = null;
+  // The designs table is migration 0123 and its feature switch is off by default: until both are in place the card simply has no custom look.
+  if (designsEnabled && (await tableExists(db, 'loyalty_card_designs'))) {
+    const [d] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
+      .where(and(eq(loyaltyCardDesigns.programId, resolved.programId), eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
+    const x = d?.design as Record<string, unknown> | undefined;
+    if (x) {
+      look = {
+        backgroundColor: String(x.backgroundColor), textColor: String(x.textColor), accentColor: String(x.accentColor), stampIcon: String(x.stampIcon),
+        progressStyle: String(x.progressStyle), termsText: String(x.termsText ?? ''), programmeName: String(x.programmeName ?? ''),
+      };
+    }
+  }
+  return { type: resolved.type, view, rewardNames: Object.fromEntries(rewards.map((r) => [r.id, r.name])), look };
+}
+
+async function hydrate(db: Database, rows: Row[], locale: string, withLocations: boolean, designsEnabled = false) {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.revisionId);
   const texts = await db.select().from(businessProfileRevisionTranslations).where(inArray(businessProfileRevisionTranslations.revisionId, ids));
@@ -96,7 +167,12 @@ async function hydrate(db: Database, rows: Row[], locale: string, withLocations:
     .from(businessProfileRevisionLocations)
     .where(inArray(businessProfileRevisionLocations.revisionId, ids))
     .orderBy(businessProfileRevisionLocations.position);
-  return rows.flatMap((r) => {
+  const extras = withLocations ? await Promise.all(rows.map(async (r) => {
+    const pres = await loadPresentation(db, r);
+    const [biz] = pres?.publishProgramme ? await db.select({ currency: businesses.defaultCurrency }).from(businesses).where(eq(businesses.id, r.businessId)) : [];
+    return { pres, programme: pres?.publishProgramme ? await loadProgramme(db, r.businessId, biz?.currency ?? 'USD', designsEnabled) : null };
+  })) : [];
+  return rows.flatMap((r, i) => {
     const text = pickText(texts.filter((t) => t.revisionId === r.revisionId), locale, r.defaultLocale);
     if (!text) return [];
     const places = locs.filter((l) => l.revisionId === r.revisionId);
@@ -111,8 +187,16 @@ async function hydrate(db: Database, rows: Row[], locale: string, withLocations:
       countryCode: first?.countryCode ?? null,
       joinable: r.joinable === true,
     };
+    const extra = extras[i];
     const full: PublicProfile = {
       ...card,
+      logoAssetId: extra?.pres?.logoAssetId ?? null,
+      coverAssetId: extra?.pres?.coverAssetId ?? null,
+      hours: extra?.pres?.hours ?? [],
+      social: extra?.pres?.social ?? [],
+      contact: extra?.pres?.contact ?? { email: null, phone: null },
+      programme: extra?.programme ?? null,
+      verification: null,
       description: text.description,
       websiteUrl: r.websiteUrl,
       brandColorKey: r.brandColorKey,
@@ -143,8 +227,8 @@ export async function listPublishedProfiles(
     .map(({ handle, name, summary, category, logoKey, city, countryCode, joinable }) => ({ handle, name, summary, category, logoKey, city, countryCode, joinable }));
 }
 
-export async function getPublishedProfile(db: Database, handle: string, locale: string): Promise<PublicProfile | null> {
+export async function getPublishedProfile(db: Database, handle: string, locale: string, options: { cardDesignsEnabled?: boolean } = {}): Promise<PublicProfile | null> {
   if (!isProfileHandle(handle)) return null;
   const rows = await publishedBase(db).where(and(publishedWhere, eq(businessPublicProfiles.profileHandle, handle))).limit(1);
-  return (await hydrate(db, rows, locale, true))[0] ?? null;
+  return (await hydrate(db, rows, locale, true, options.cardDesignsEnabled === true))[0] ?? null;
 }
