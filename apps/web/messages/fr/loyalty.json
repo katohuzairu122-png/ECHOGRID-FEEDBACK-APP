@@ -419,13 +419,26 @@
             "completed": "Terminée",
             "expired": "Temps écoulé"
           },
-          "ends": "se termine le {date}"
+          "ends": "se termine le {date}",
+          "count": "{completed} missions sur {total} terminées",
+          "state": {
+            "new": "Commencez votre première mission",
+            "in_progress": "Missions en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Toutes les missions terminées"
+          }
         },
         "offpeak": {
           "intro": "Gagnez des points en plus à ces horaires :",
           "multiplier": "{value}× points",
           "bonus": "+{points} points bonus",
-          "until": "Offre valable jusqu'au {date}"
+          "until": "Offre valable jusqu'au {date}",
+          "state": {
+            "in_progress": "Bonus heures creuses actif",
+            "reward_ready": "Récompense prête"
+          },
+          "headline": "Gagnez plus à ces horaires",
+          "badge": "Offre active"
         },
         "days": {
           "sun": "dim",

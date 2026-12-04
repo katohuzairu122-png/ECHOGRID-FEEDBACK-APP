@@ -419,13 +419,26 @@
             "completed": "Completed",
             "expired": "Time ran out"
           },
-          "ends": "ends {date}"
+          "ends": "ends {date}",
+          "count": "{completed} of {total} missions complete",
+          "state": {
+            "new": "Start your first mission",
+            "in_progress": "Missions under way",
+            "reward_ready": "Reward ready",
+            "redeemed": "All missions complete"
+          }
         },
         "offpeak": {
           "intro": "Earn extra points at these times:",
           "multiplier": "{value}× points",
           "bonus": "+{points} bonus points",
-          "until": "Offer runs until {date}"
+          "until": "Offer runs until {date}",
+          "state": {
+            "in_progress": "Off-peak bonus active",
+            "reward_ready": "Reward ready"
+          },
+          "headline": "Earn extra at these times",
+          "badge": "Offer on"
         },
         "days": {
           "sun": "Sun",
