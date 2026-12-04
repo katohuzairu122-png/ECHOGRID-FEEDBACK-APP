@@ -92,11 +92,12 @@ export interface LogoProps {
    * mono: single-color (currentColor) icon + wordmark, for contexts that
    *   can't/shouldn't render the gradient or brand colors (print, some
    *   email clients, favicon source).
+   * horizontal-dark: the single-row lockup with light text, for dark backgrounds (landing footer).
    * dark: full lockup with light text/mono-light mark, for dark
    *   backgrounds (OG image, dark marketing sections) -- a color variant,
    *   not an app-wide dark theme.
    */
-  variant?: 'full' | 'horizontal' | 'icon' | 'mono' | 'dark';
+  variant?: 'full' | 'horizontal' | 'horizontal-dark' | 'icon' | 'mono' | 'dark';
   className?: string | undefined;
   iconSize?: number | undefined;
 }
@@ -108,7 +109,7 @@ export function Logo({ variant = 'horizontal', className, iconSize = 32 }: LogoP
     return <LogoMark size={iconSize} className={className} />;
   }
 
-  const isDark = variant === 'dark';
+  const isDark = variant === 'dark' || variant === 'horizontal-dark';
   const isMono = variant === 'mono';
 
   const wordmark = (
@@ -120,7 +121,7 @@ export function Logo({ variant = 'horizontal', className, iconSize = 32 }: LogoP
     </span>
   );
 
-  if (variant === 'horizontal' || isMono) {
+  if (variant === 'horizontal' || variant === 'horizontal-dark' || isMono) {
     return (
       <span className={cn('inline-flex items-center gap-2', className)}>
         <LogoMark size={iconSize} monochrome={isMono} />

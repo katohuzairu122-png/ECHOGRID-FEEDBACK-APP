@@ -345,7 +345,7 @@ export default async function RootPage() {
       </section>
       <footer className={styles.footer}>
         <div className={styles.footerBrand}>
-          <Logo variant="horizontal" iconSize={29} />
+          <Logo variant="horizontal-dark" iconSize={29} />
           <p>{t('footer.company')}</p>
         </div>
         <nav aria-label={t('footer.legal')}>
