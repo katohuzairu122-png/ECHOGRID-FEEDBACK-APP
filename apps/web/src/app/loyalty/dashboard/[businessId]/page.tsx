@@ -19,7 +19,7 @@ import { Badge, Card, CardContent, CardHeader, CardTitle, Progress } from '@/com
 import { LeaveMembership } from './leave-membership';
 import { RewardCard } from './reward-card';
 import { PointsProgrammeCard } from '@/components/loyalty-programme-card/points-programme-card';
-import { CustomerProgrammeCard } from '@/components/loyalty-programme-card/customer-programme-card';
+import { CustomerProgrammeCard, programmeImages } from '@/components/loyalty-programme-card/customer-programme-card';
 
 interface LoyaltyAccountSummary {
   account: LoyaltyAccountDto;
@@ -142,6 +142,7 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
       {pointsProgramme && programmeCard ? (
         <PointsProgrammeCard
           design={programmeCard.design}
+          images={programmeImages(programmeCard, businessId)}
           points={account.points}
           rewards={rewards}
           rewardWaiting={programmeCard.earnedRewards.length > 0}
@@ -149,7 +150,7 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
         />
       ) : null}
 
-      {programmeCard ? <CustomerProgrammeCard card={programmeCard} /> : null}
+      {programmeCard ? <CustomerProgrammeCard card={programmeCard} businessId={businessId} /> : null}
 
       {!canRedeem && (
         <Card>

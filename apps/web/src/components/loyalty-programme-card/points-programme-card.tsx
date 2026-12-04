@@ -8,12 +8,13 @@ import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
  * is DERIVED from authoritative data passed in; the card carries no editing control and the customer cannot change progress or rules. Appearance is the
  * business's published design, separate from the programme rules.
  */
-export function PointsProgrammeCard({ design, points, rewards, rewardWaiting, redeemedBefore }: {
+export function PointsProgrammeCard({ design, points, rewards, rewardWaiting, redeemedBefore, images }: {
   design: CardFaceDesign | null | undefined;
   points: number;
   rewards: Pick<LoyaltyRewardDto, 'name' | 'pointsCost' | 'status'>[];
   rewardWaiting: boolean;
   redeemedBefore: boolean;
+  images?: { logo?: string | undefined; background?: string | undefined; product?: string | undefined } | undefined;
 }) {
   const t = useTranslations('loyalty.customer.businessDashboard.programme');
   const next = pointsTarget(rewards, points);
@@ -23,6 +24,7 @@ export function PointsProgrammeCard({ design, points, rewards, rewardWaiting, re
   return (
     <LoyaltyCardFace
       design={face}
+      images={images}
       state={state}
       stamps={points}
       threshold={target}

@@ -6,6 +6,7 @@ import ar from '../../../messages/ar/loyalty.json';
 import { DEFAULT_DESIGN } from '@/lib/card-designs';
 
 vi.mock('@/lib/actions/card-designs', () => ({ cardDesignAction: vi.fn() }));
+vi.mock('@/lib/actions/card-assets', () => ({ uploadCardAssetAction: vi.fn() }));
 import { CardDesigner } from './card-designer';
 
 const show = (props: Partial<React.ComponentProps<typeof CardDesigner>> = {}, locale: 'en' | 'ar' = 'en') =>
@@ -67,5 +68,20 @@ describe('CardDesigner (CONT-01)', () => {
     const { container } = show({}, 'ar');
     expect(container.firstElementChild).toHaveAttribute('dir', 'rtl');
     expect(screen.getByRole('button', { name: ar.cardDesigner.actions.save })).toBeInTheDocument();
+  });
+
+  it('OD-37: shows image pickers only for the business\'s own ready images of the right kind, and an honest note when upload is unavailable', () => {
+    const ids = { logo: '6f0f1c5e-0000-4000-8000-0000000000a1', bg: '6f0f1c5e-0000-4000-8000-0000000000a2' };
+    const assets = [{ id: ids.logo, kind: 'card_logo', width: 200, height: 100, status: 'ready' }, { id: ids.bg, kind: 'card_background', width: 800, height: 400, status: 'ready' }];
+    const { unmount } = show({ assets });
+    const logo = screen.getByLabelText('Logo') as HTMLSelectElement;
+    expect([...logo.options].map((o) => o.value)).toEqual(['', ids.logo]); // the background image is not offered for the logo slot
+    fireEvent.change(logo, { target: { value: ids.logo } });
+    expect(screen.getByTestId('card-preview').querySelector('img')?.getAttribute('src')).toBe(`/dashboard/loyalty/card/asset/${ids.logo}`);
+    expect(screen.getByTestId('asset-upload')).toBeInTheDocument();
+    unmount();
+    show({ assets: null });
+    expect(screen.getByTestId('assets-unavailable')).toBeInTheDocument();
+    expect(screen.queryByTestId('asset-pickers')).toBeNull();
   });
 });

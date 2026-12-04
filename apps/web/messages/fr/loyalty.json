@@ -1561,7 +1561,36 @@
       "reward_ready": "Récompense prête",
       "redeemed": "Récompense reçue"
     },
-    "previewRewardSample": "Récompense d’exemple"
+    "previewRewardSample": "Récompense d’exemple",
+    "assets": {
+      "title": "Images",
+      "hint": "Ajoutez votre logo, un arrière-plan et une photo de produit. Choisissez parmi les images déjà téléversées ou téléversez-en une nouvelle (PNG, JPEG ou WebP). Les images n'apparaissent sur les cartes de vos clients qu'après publication.",
+      "none": "Aucune",
+      "unavailable": "Le téléversement d'images n'est pas encore disponible. Les couleurs, la mise en page et le texte fonctionnent toujours.",
+      "slots": {
+        "logoAssetId": "Logo",
+        "backgroundAssetId": "Arrière-plan",
+        "productAssetId": "Photo de produit"
+      },
+      "kinds": {
+        "card_logo": "Logo",
+        "card_background": "Arrière-plan",
+        "reward_image": "Photo de produit"
+      },
+      "uploadKind": "Type d'image",
+      "uploadFile": "Choisir une image",
+      "upload": "Téléverser",
+      "uploaded": "Image téléversée. Sélectionnez-la ci-dessus.",
+      "option": "{kind} · {width}×{height}",
+      "errors": {
+        "NO_BUSINESS": "Choisissez d'abord une entreprise.",
+        "UNAVAILABLE": "Le téléversement d'images n'est pas encore disponible.",
+        "INVALID": "Cette image ne peut pas être acceptée.",
+        "TOO_LARGE": "Cette image est trop volumineuse pour ce type.",
+        "NO_FILE": "Choisissez d'abord une image.",
+        "FAILED": "Le téléversement a échoué. Veuillez réessayer."
+      }
+    }
   },
   "directory": {
     "title": "Clients",

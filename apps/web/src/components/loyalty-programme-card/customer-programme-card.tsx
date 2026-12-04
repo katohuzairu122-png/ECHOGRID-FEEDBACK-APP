@@ -4,13 +4,21 @@ import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
 
+/** URLs of the published design's images for this customer's card (same-origin proxy), only for slots the API says are ready. */
+export function programmeImages(card: Pick<CustomerProgrammeCardDto, 'imageSlots'>, businessId: string | undefined) {
+  if (!businessId || !card.imageSlots?.length) return undefined;
+  const url = (slot: 'logo' | 'background' | 'product') => (card.imageSlots!.includes(slot) ? `/loyalty/dashboard/${businessId}/programme-media/${slot}` : undefined);
+  return { logo: url('logo'), background: url('background'), product: url('product') };
+}
+
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
 /**
  * LPC-07: the customer's card for the business's active programme: their own progress and the programme's public terms, plus rewards they have
  * earned and not yet received. Presentational: all data comes from GET /loyalty/me/accounts/:businessId/programme.
  */
-export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto }) {
+export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProgrammeCardDto; businessId?: string | undefined }) {
+  const images = programmeImages(card, businessId);
   const currency = card.currency;
   const t = useTranslations('loyalty.customer.businessDashboard.programme');
   const format = useFormatter();
@@ -29,6 +37,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
         return (
           <>
             <LoyaltyCardFace
+              images={images}
               design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
               state={stampCardState(v, card.earnedRewards.length > 0)}
               stamps={v.stamps}
@@ -47,6 +56,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
         return (
           <>
             <LoyaltyCardFace
+              images={images}
               design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
               state={state}
               stamps={earned}
@@ -70,6 +80,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
         return (
           <>
             <LoyaltyCardFace
+              images={images}
               design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
               state={state}
               stamps={v.streak}
@@ -86,6 +97,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
         return (
           <>
             <LoyaltyCardFace
+              images={images}
               design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
               state={state}
               stamps={completed}
@@ -111,6 +123,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
         return (
           <>
             <LoyaltyCardFace
+              images={images}
               design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
               state={state}
               stamps={0}

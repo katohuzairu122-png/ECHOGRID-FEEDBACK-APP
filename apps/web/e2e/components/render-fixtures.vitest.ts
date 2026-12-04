@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 
 // The programme form imports a server action; the static fixture renders the form only, so the action is a stub here.
 vi.mock('../../src/lib/actions/card-designs', () => ({ cardDesignAction: async () => ({}) }));
+vi.mock('../../src/lib/actions/card-assets', () => ({ uploadCardAssetAction: async () => ({}) }));
 vi.mock('../../src/lib/actions/loyalty-programmes', () => ({ programmeAction: async () => ({}) }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: unknown }) => createElement('a', { href, ...rest }, children as never) }));
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,6 +25,7 @@ import { ProgrammeForm } from '../../src/components/loyalty-programmes/programme
 import { ActiveProgrammePanel } from '../../src/components/loyalty-programmes/programme-panels';
 import { PointsProgrammeCard } from '../../src/components/loyalty-programme-card/points-programme-card';
 import { CustomerProgrammeCard } from '../../src/components/loyalty-programme-card/customer-programme-card';
+import { LoyaltyCardFace } from '../../src/components/loyalty-card/loyalty-card-face';
 import { CardDesigner } from '../../src/components/card-designer/card-designer';
 import { STARTER_LOOKS, STARTER_STYLES, type CardFaceDesign, type CustomerProgrammeCardDto } from '@echo-grid-feedback/shared-types';
 import { SponsorshipReport } from '../../src/components/tentaship-drops-report/sponsorship-report';
@@ -59,6 +61,18 @@ const lp0x = (design: CardFaceDesign, type: 'LP-04' | 'LP-05' | 'LP-06' | 'LP-07
 const ladder = (n: number) => [{ threshold: '5', rewardId: 'r1', achieved: n >= 1 }, { threshold: '10', rewardId: 'r2', achieved: n >= 2 }, { threshold: '20', rewardId: 'r3', achieved: n >= 3 }];
 const mile = (design: CardFaceDesign, earned: number, current: string, waiting = false) => lp0x(design, 'LP-04', { kind: 'milestones', metric: 'visits', current, ladder: ladder(earned), fraction: 0.5 } as never, waiting);
 const strk = (design: CardFaceDesign, streak: number, completed = 0, waiting = false) => lp0x(design, 'LP-05', { kind: 'streak', period: 'week', streak, required: 6, gracePeriods: 1, rewardId: 'r1', completedStreaks: completed, fraction: streak / 6 } as never, waiting);
+// OD-37 block 5: synthetic business images as data URIs (the real path is the same-origin proxy; static fixtures cannot call it).
+const svg = (body: string, w: number, h: number) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`)}`;
+const IMG = {
+  logo: svg('<circle cx="40" cy="40" r="38" fill="#f5c542"/><text x="40" y="49" font-size="26" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#1f3d36">MB</text>', 80, 80),
+  background: svg('<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs><rect width="600" height="360" fill="url(#g)"/><circle cx="520" cy="60" r="140" fill="#ffffff" fill-opacity="0.07"/><circle cx="80" cy="330" r="110" fill="#ffffff" fill-opacity="0.06"/>', 600, 360),
+  product: svg('<rect width="120" height="120" rx="16" fill="#fde68a"/><path d="M30 50h50v30a18 18 0 01-18 18H48a18 18 0 01-18-18zM80 56h8a8 8 0 010 18h-8" fill="none" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>', 120, 120),
+};
+const imgFace = (state: 'in_progress' | 'reward_ready', layout: CardFaceDesign['layout']) => createElement(LoyaltyCardFace, {
+  design: lp01Design('classic', { layout, showQr: false }), state, stamps: state === 'reward_ready' ? 5 : 3, threshold: 5, images: IMG,
+  labels: { count: '3 of 5', reward: 'Free coffee', state: state === 'reward_ready' ? 'Reward ready' : 'Collecting', poweredBy: 'Powered by Tentaship' },
+});
+const DEFAULT_DESIGN_FIXTURE = { backgroundColor: '#1f3d36', textColor: '#ffffff', accentColor: '#f5c542', stampIcon: 'coffee', progressStyle: 'stamps_grid', layout: 'classic', typography: 'sans', showTier: false, showRewardAvailability: true, showQr: false, termsText: 'Programme terms apply.' };
 // OD-37 LP-06 off-peak / LP-07 missions cards. Synthetic only.
 const offp = (design: CardFaceDesign, waiting = false) => lp0x(design, 'LP-06', { kind: 'offpeak', windows: [{ days: [1, 2, 3, 4], start: '14:00', end: '17:00', multiplier: '2' }, { days: [0, 6], start: '09:00', end: '11:00', bonusPoints: 20 }], effectiveFrom: null, effectiveUntil: '2027-03-31T00:00:00.000Z' } as never, waiting);
 const mis = (design: CardFaceDesign, statuses: ('not_started' | 'active' | 'completed' | 'expired')[], waiting = false) => lp0x(design, 'LP-07', { kind: 'missions', missions: statuses.map((status, i) => ({ key: `m${i}`, objective: (['visits', 'purchases', 'spend'] as const)[i % 3], target: ['3', '4', '50.00'][i % 3], current: status === 'completed' ? ['3', '4', '50.00'][i % 3] : status === 'active' ? ['1', '2', '20.00'][i % 3] : '0', status, endsAt: status === 'active' ? '2027-01-15T00:00:00.000Z' : null, rewardId: 'r1', fraction: status === 'completed' ? 1 : status === 'active' ? 0.4 : 0 })) } as never, waiting);
@@ -99,6 +113,10 @@ describe('render static fixtures for the real-browser spec', () => {
       writeFileSync(path.join(FIXTURE_DIR, `milestone-states-${locale}.html`), page(locale, grid([mile(bar('bold'), 0, '0'), mile(bar('bold'), 1, '7'), mile(bar('bold'), 1, '7', true), mile(bar('bold'), 3, '21')].map((card) => createElement(CustomerProgrammeCard, { card })))));
       writeFileSync(path.join(FIXTURE_DIR, `streak-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: strk(lp01Design(st), 3) })))));
       writeFileSync(path.join(FIXTURE_DIR, `streak-states-${locale}.html`), page(locale, grid([strk(bar('bold'), 0), strk(bar('bold'), 3), strk(bar('bold'), 6, 0, true), strk(bar('bold'), 0, 1)].map((card) => createElement(CustomerProgrammeCard, { card })))));
+      writeFileSync(path.join(FIXTURE_DIR, `images-customer-${locale}.html`), page(locale, grid((['classic', 'banner', 'centered', 'split', 'compact'] as const).map((l, i) => imgFace(i === 2 ? 'reward_ready' : 'in_progress', l)))));
+      const libAssets = [{ id: '6f0f1c5e-0000-4000-8000-0000000000a1', kind: 'card_logo', width: 80, height: 80, status: 'ready' }, { id: '6f0f1c5e-0000-4000-8000-0000000000a2', kind: 'card_background', width: 600, height: 360, status: 'ready' }, { id: '6f0f1c5e-0000-4000-8000-0000000000a3', kind: 'reward_image', width: 120, height: 120, status: 'ready' }];
+      writeFileSync(path.join(FIXTURE_DIR, `images-designer-${locale}.html`), page(locale, createElement(CardDesigner, { programmeId: 'p1', initial: { ...DEFAULT_DESIGN_FIXTURE, programmeName: 'Morning Brew', logoAssetId: libAssets[0]!.id, backgroundAssetId: libAssets[1]!.id, productAssetId: libAssets[2]!.id } as never, starters: [], assets: libAssets as never })));
+      writeFileSync(path.join(FIXTURE_DIR, `images-designer-off-${locale}.html`), page(locale, createElement(CardDesigner, { programmeId: 'p1', initial: { ...DEFAULT_DESIGN_FIXTURE, programmeName: 'Morning Brew' } as never, starters: [], assets: null })));
       writeFileSync(path.join(FIXTURE_DIR, `offpeak-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: offp(lp01Design(st)) })))));
       writeFileSync(path.join(FIXTURE_DIR, `offpeak-states-${locale}.html`), page(locale, grid([offp(bar('bold')), offp(bar('bold'), true)].map((card) => createElement(CustomerProgrammeCard, { card })))));
       writeFileSync(path.join(FIXTURE_DIR, `missions-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: mis(lp01Design(st), ['completed', 'active', 'not_started']) })))));

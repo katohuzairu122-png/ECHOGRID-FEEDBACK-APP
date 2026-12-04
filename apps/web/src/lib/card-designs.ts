@@ -4,6 +4,11 @@ export const PROGRESS_STYLES = ['stamps_grid', 'progress_bar', 'ring'] as const;
 export const CARD_LAYOUTS = ['classic', 'banner', 'centered', 'split', 'compact'] as const;
 export const CARD_TYPOGRAPHY = ['sans', 'serif', 'rounded', 'display'] as const;
 
+/** The image slots a business may fill, and the asset kind each accepts (matches the API's SLOT_KIND). Asset ids only; never a link. */
+export const ASSET_SLOTS = { logoAssetId: 'card_logo', backgroundAssetId: 'card_background', productAssetId: 'reward_image' } as const;
+export type AssetSlot = keyof typeof ASSET_SLOTS;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export interface CardDesignValues {
   programmeName: string;
   backgroundColor: string;
@@ -17,6 +22,10 @@ export interface CardDesignValues {
   showRewardAvailability: boolean;
   showQr: boolean;
   termsText: string;
+  /** Ready image assets of this business chosen for each slot (ids only). The API re-checks ownership, kind and readiness at publish. */
+  logoAssetId?: string | undefined;
+  backgroundAssetId?: string | undefined;
+  productAssetId?: string | undefined;
 }
 
 export interface CardDesignDto {
@@ -48,7 +57,11 @@ type FormLike = { get(name: string): FormDataEntryValue | null };
 const str = (form: FormLike, name: string) => String(form.get(name) ?? '').trim();
 const oneOf = <T extends string>(value: string, allowed: readonly T[], fallback: T): T => ((allowed as readonly string[]).includes(value) ? (value as T) : fallback);
 
-/** Builds the design object from the form. Unknown choices fall back to defaults here; the API still rejects anything invalid. Asset references are not part of this screen. */
+/** Asset ids pass through only when UUID-shaped; the API checks they are this business's ready assets of the right kind. */
+const assetIds = (get: (slot: AssetSlot) => string): Partial<Record<AssetSlot, string>> =>
+  Object.fromEntries((Object.keys(ASSET_SLOTS) as AssetSlot[]).map((slot) => [slot, get(slot)] as const).filter(([, id]) => UUID.test(id)));
+
+/** Builds the design object from the form. Unknown choices fall back to defaults here; the API still rejects anything invalid. */
 export function buildDesignFromForm(form: FormLike): CardDesignValues {
   return {
     programmeName: str(form, 'programmeName'),
@@ -63,6 +76,7 @@ export function buildDesignFromForm(form: FormLike): CardDesignValues {
     showRewardAvailability: form.get('showRewardAvailability') === 'on',
     showQr: form.get('showQr') === 'on',
     termsText: String(form.get('termsText') ?? '').trim(),
+    ...assetIds((slot) => str(form, slot)),
   };
 }
 
@@ -84,6 +98,7 @@ export function valuesFromDesign(design: Record<string, unknown> | undefined): C
     showRewardAvailability: b('showRewardAvailability', true),
     showQr: b('showQr', true),
     termsText: s('termsText', ''),
+    ...assetIds((slot) => s(slot, '')),
   };
 }
 

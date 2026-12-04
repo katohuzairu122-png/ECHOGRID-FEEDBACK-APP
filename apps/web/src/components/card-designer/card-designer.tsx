@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,7 +8,8 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { cardDesignAction, type CardDesignState } from '@/lib/actions/card-designs';
-import { CARD_LAYOUTS, CARD_TYPOGRAPHY, PROGRESS_STYLES, STAMP_ICONS, type CardDesignValues } from '@/lib/card-designs';
+import { uploadCardAssetAction, type CardAssetDto, type CardAssetState } from '@/lib/actions/card-assets';
+import { ASSET_SLOTS, CARD_LAYOUTS, CARD_TYPOGRAPHY, PROGRESS_STYLES, STAMP_ICONS, type AssetSlot, type CardDesignValues } from '@/lib/card-designs';
 import { type StampCardState } from '@echo-grid-feedback/shared-types';
 import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
 
@@ -24,16 +25,29 @@ interface Props {
   designId?: string | undefined;
   publishedId?: string | undefined;
   initial: CardDesignValues;
+  /** The business's ready images, or null when image upload is not available. */
+  assets?: CardAssetDto[] | null | undefined;
 }
 
 /** Live preview is presentation only (colours, layout). Whether a design is allowed is decided by the API on save, preview-check and publish. */
-export function CardDesigner({ programmeId, designId, publishedId, initial, starters = [] }: Props) {
+export function CardDesigner({ programmeId, designId, publishedId, initial, starters = [], assets = null }: Props) {
   const t = useTranslations('loyalty.cardDesigner');
   const [values, setValues] = useState<CardDesignValues>(initial);
   const [state, action, pending] = useActionState<CardDesignState, FormData>(cardDesignAction, {});
   const [previewState, setPreviewState] = useState<StampCardState>('in_progress');
   const set = <K extends keyof CardDesignValues>(key: K, value: CardDesignValues[K]) => setValues((v) => ({ ...v, [key]: value }));
   const activeId = state.designId ?? designId;
+  const [library, setLibrary] = useState<CardAssetDto[]>(assets ?? []);
+  const [upload, uploadAction, uploading] = useActionState<CardAssetState, FormData>(uploadCardAssetAction, {});
+  // A freshly uploaded image joins the library and is selected for the slot that takes its kind.
+  useEffect(() => {
+    const a = upload.asset;
+    if (!a) return;
+    setLibrary((l) => (l.some((x) => x.id === a.id) ? l : [a, ...l]));
+    const slot = (Object.keys(ASSET_SLOTS) as AssetSlot[]).find((k) => ASSET_SLOTS[k] === a.kind);
+    if (slot) setValues((v) => ({ ...v, [slot]: a.id }));
+  }, [upload.asset]);
+  const preview = (slot: AssetSlot) => (values[slot] ? `/dashboard/loyalty/card/asset/${values[slot]}` : undefined);
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
@@ -113,6 +127,23 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
             </label>
           ))}
         </fieldset>
+        {assets !== null ? (
+          <fieldset className="flex flex-col gap-3" data-testid="asset-pickers">
+            <legend className="text-sm font-medium">{t('assets.title')}</legend>
+            <p className="text-xs text-neutral-500">{t('assets.hint')}</p>
+            {(Object.keys(ASSET_SLOTS) as AssetSlot[]).map((slot) => (
+              <div key={slot} className="flex flex-col gap-1">
+                <Label htmlFor={slot}>{t(`assets.slots.${slot}`)}</Label>
+                <Select id={slot} name={slot} value={values[slot] ?? ''} onChange={(e) => set(slot, e.target.value || undefined)}>
+                  <option value="">{t('assets.none')}</option>
+                  {library.filter((a) => a.kind === ASSET_SLOTS[slot]).map((a) => <option key={a.id} value={a.id}>{t('assets.option', { kind: t(`assets.kinds.${a.kind}`), width: a.width, height: a.height })}</option>)}
+                </Select>
+              </div>
+            ))}
+          </fieldset>
+        ) : (
+          <p className="text-xs text-neutral-500" data-testid="assets-unavailable">{t('assets.unavailable')}</p>
+        )}
         <div className="flex flex-col gap-1">
           <Label htmlFor="termsText">{t('fields.terms')}</Label>
           <Textarea id="termsText" name="termsText" maxLength={600} value={values.termsText} onChange={(e) => set('termsText', e.target.value)} />
@@ -153,6 +184,7 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
         <div data-testid="card-preview" style={{ backgroundColor: values.backgroundColor }} className="rounded-2xl">
           <LoyaltyCardFace
             sample
+            images={{ logo: preview('logoAssetId'), background: preview('backgroundAssetId'), product: preview('productAssetId') }}
             design={{ ...values, programmeName: values.programmeName || t('previewName') }}
             state={previewState}
             stamps={sampleStamps(previewState)}
@@ -162,6 +194,27 @@ export function CardDesigner({ programmeId, designId, publishedId, initial, star
         </div>
         <p className="text-xs text-neutral-500">{t('previewNote')}</p>
       </div>
+      {assets !== null ? (
+        <form action={uploadAction} className="flex flex-col gap-2 rounded-md border p-3 lg:col-span-2" aria-label={t('assets.upload')} data-testid="asset-upload">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="uploadKind">{t('assets.uploadKind')}</Label>
+              <Select id="uploadKind" name="kind" defaultValue="card_logo">
+                {Object.values(ASSET_SLOTS).map((k) => <option key={k} value={k}>{t(`assets.kinds.${k}`)}</option>)}
+              </Select>
+            </div>
+            <div className="flex flex-col gap-1">
+              <Label htmlFor="uploadFile">{t('assets.uploadFile')}</Label>
+              <Input id="uploadFile" name="file" type="file" accept="image/png,image/jpeg,image/webp" />
+            </div>
+          </div>
+          <div><Button type="submit" variant="secondary" disabled={uploading}>{t('assets.upload')}</Button></div>
+          <div role="status" aria-live="polite" className="text-sm">
+            {upload.errorCode ? <p className="text-danger">{t(`assets.errors.${upload.errorCode}`)}</p> : null}
+            {upload.asset ? <p>{t('assets.uploaded')}</p> : null}
+          </div>
+        </form>
+      ) : null}
     </div>
   );
 }
