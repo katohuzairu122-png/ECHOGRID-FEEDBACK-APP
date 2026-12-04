@@ -22,6 +22,10 @@ describe('OD-34 limits per purpose', () => {
     expect(maxBytesFor('card_background')).toBe(3 * MB);
     expect(maxBytesFor('reward_image')).toBe(3 * MB);
     expect(maxBytesFor('nope')).toBe(0);
+    // OD-37 size policy: the card kinds are capped at or below the proposed bounds; none was raised above the approved OD-34 value.
+    expect(maxBytesFor('card_logo')).toBe(1 * MB);
+    expect(maxBytesFor('card_stamp')).toBe(512 * 1024);
+    for (const k of ['card_logo', 'card_stamp', 'card_background', 'reward_image', 'profile_logo', 'profile_cover', 'illustration']) expect(maxBytesFor(k)).toBeLessThanOrEqual(5 * MB);
     expect(MAX_ASSET_BYTES).toBe(5 * MB);
   });
 });

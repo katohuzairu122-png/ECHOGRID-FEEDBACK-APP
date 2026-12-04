@@ -19,6 +19,7 @@ const mocks = vi.hoisted(() => {
       rows.set(id, row);
       return row;
     }
+    async findLive(businessId: string, kind: string, sha256: string) { return [...rows.values()].find((r) => r.businessId === businessId && r.kind === kind && r.sha256 === sha256 && r.status !== 'removed') ?? null; }
     async markReady(businessId: string, id: string) { const r = rows.get(id)!; if (r.businessId !== businessId) throw new Error('x'); r.status = 'ready'; return r; }
     async get(businessId: string, id: string) {
       const r = rows.get(id);
@@ -66,6 +67,14 @@ describe('business asset routes', () => {
       const res = await app.fetch(new Request('https://x.test/assets'), { BUSINESS_ASSETS_ENABLED: v, ASSET_BUCKET: bucket } as never, ctx);
       expect(res.status).toBe(404);
     }
+  });
+  it('OD-37: uploading the same picture again for the same purpose returns the existing library item (no second object, no error)', async () => {
+    const first = await post({ ASSET_BUCKET: bucket }, png(64, 64), 'card_stamp');
+    const second = await post({ ASSET_BUCKET: bucket }, png(64, 64), 'card_stamp');
+    expect(first.status).toBe(201);
+    expect(second.status).toBe(200);
+    expect(((await second.json()) as { data: { id: string } }).data.id).toBe(((await first.json()) as { data: { id: string } }).data.id);
+    expect(bucket.objects.size).toBe(1);
   });
   it('refuses writes with 503 when no bucket is bound, and stores nothing', async () => {
     const res = await post({}, png(64, 64));

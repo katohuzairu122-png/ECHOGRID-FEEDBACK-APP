@@ -10,10 +10,11 @@ export type AssetKind = (typeof ASSET_KINDS)[number];
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 export type ImageType = (typeof IMAGE_TYPES)[number];
 
-const MB = 1024 * 1024;
-/** OD-34 initial technical upload limits per purpose. Verification documents (10 MB) are NOT images and live in their own private registry. */
+const KB = 1024;
+const MB = 1024 * KB;
+/** OD-34 technical upload limits per purpose (OD-37 tightened card_logo to 1 MB and card_stamp to 512 KB: per-file safety caps, not commercial allowances; nothing was loosened). Verification documents (10 MB) are NOT images and live in their own private registry. */
 export const MAX_BYTES_BY_KIND: Readonly<Record<AssetKind, number>> = {
-  card_logo: 2 * MB, card_stamp: 2 * MB, card_background: 3 * MB, profile_logo: 2 * MB, profile_cover: 5 * MB, reward_image: 3 * MB, illustration: 3 * MB,
+  card_logo: 1 * MB, card_stamp: 512 * KB, card_background: 3 * MB, profile_logo: 2 * MB, profile_cover: 5 * MB, reward_image: 3 * MB, illustration: 3 * MB,
 };
 /** The largest any image may be: the object-store ceiling, so no store accepts more than the biggest approved purpose. */
 export const MAX_ASSET_BYTES = 5 * MB;

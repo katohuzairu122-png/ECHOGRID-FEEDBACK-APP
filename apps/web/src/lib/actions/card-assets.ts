@@ -12,7 +12,7 @@ export interface CardAssetState {
 }
 
 /** Same per-kind limits as the API (OD-34); the API is the authority and re-checks the bytes. This only avoids sending an obviously oversized file. */
-const MAX_BYTES: Record<string, number> = { card_logo: 2 * 1024 * 1024, card_background: 3 * 1024 * 1024, reward_image: 3 * 1024 * 1024, card_stamp: 512 * 1024 };
+const MAX_BYTES: Record<string, number> = { card_logo: 1024 * 1024, card_background: 3 * 1024 * 1024, reward_image: 3 * 1024 * 1024, card_stamp: 512 * 1024 };
 const KINDS = new Set<string>(Object.values(ASSET_SLOTS));
 const TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 

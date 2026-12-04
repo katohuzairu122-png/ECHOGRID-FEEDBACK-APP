@@ -76,6 +76,9 @@ businessAssetRoutes.post('/', requirePermission('rewards:manage'), requireBusine
   const { bytes, verdict } = prepared;
   const sha256 = await sha256Hex(bytes);
   return withService(c, async (s) => {
+    // The same picture uploaded again for the same purpose is the same library item: return it rather than storing or failing.
+    const existing = await s.findLive(c.get('businessId'), kind, sha256);
+    if (existing?.status === 'ready') return ok(c, existing, 200);
     const row = await s.registerPending(c.get('businessId'), c.get('userId'), { kind, sha256, verdict });
     try {
       await store.put({ businessId: row.businessId, assetId: row.id }, bytes, verdict.contentType);

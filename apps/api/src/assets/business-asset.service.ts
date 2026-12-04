@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, or, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, or, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { businessAssets, loyaltyCardDesigns } from '../db/schema';
 import { AppError } from '../lib/errors';
@@ -46,11 +46,25 @@ export class BusinessAssetService {
     if (!(ASSET_KINDS as readonly string[]).includes(input.kind)) throw new AppError('Unknown asset kind.', 422, 'ASSET_KIND_INVALID');
     if (!input.verdict.ok) throw new AppError('This image cannot be accepted.', 422, 'ASSET_INVALID', { problem: input.verdict.problem });
     const id = crypto.randomUUID();
-    const [row] = await this.db.insert(businessAssets).values({
-      id, businessId, kind: input.kind, storageKey: `business-assets/${businessId}/${id}`, contentType: input.verdict.contentType,
-      byteSize: input.verdict.byteSize, sha256: input.sha256, width: input.verdict.width, height: input.verdict.height, status: 'pending', createdBy: actorUserId,
-    }).returning();
-    return row!;
+    try {
+      const [row] = await this.db.insert(businessAssets).values({
+        id, businessId, kind: input.kind, storageKey: `business-assets/${businessId}/${id}`, contentType: input.verdict.contentType,
+        byteSize: input.verdict.byteSize, sha256: input.sha256, width: input.verdict.width, height: input.verdict.height, status: 'pending', createdBy: actorUserId,
+      }).returning();
+      return row!;
+    } catch (e) {
+      // Two uploads of the same image racing each other: the unique index let one through. A clear conflict, never a 500.
+      const code = (e as { code?: string; cause?: { code?: string } }).code ?? (e as { cause?: { code?: string } }).cause?.code;
+      if (code === '23505') throw new AppError('This image is already in your library.', 409, 'ASSET_DUPLICATE');
+      throw e;
+    }
+  }
+
+  /** An existing, not-removed asset of this business with the same content and kind (the registry allows one), so a repeated upload is idempotent. */
+  async findLive(businessId: string, kind: string, sha256: string): Promise<BusinessAssetRow | null> {
+    const [row] = await this.db.select().from(businessAssets)
+      .where(and(eq(businessAssets.businessId, businessId), eq(businessAssets.kind, kind as AssetKind), eq(businessAssets.sha256, sha256), ne(businessAssets.status, 'removed'))).limit(1);
+    return row ?? null;
   }
 
   async get(businessId: string, id: string): Promise<BusinessAssetRow> {
