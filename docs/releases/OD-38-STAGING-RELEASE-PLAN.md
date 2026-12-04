@@ -14,7 +14,7 @@ OD-33 (merged) · OD-34 R2 media storage (#760) · OD-35 (merged) · OD-36 (merg
 4. Apply pending migrations to **staging only**, in order (this work adds **none**): `0135_od33_business_verification` and `0136_od34_media_kinds` if not already applied. Verify with the migration ledger (`__drizzle_migrations`) before and after; `0136` widens a CHECK (kinds + size 1..5 MiB) and is additive.
 5. Provision the staging R2 bucket `tentaship-staging-media` (private, no public access, no custom domain); add the `ASSET_BUCKET` binding (commented block already present in `apps/api/wrangler.toml`) for the **staging** Worker only. The verification-evidence bucket (`EVIDENCE_BUCKET`) is separate and is not needed for card images.
 6. Deploy API then web to staging (the existing staging deploy workflow, Owner-approved gate).
-7. Only then set `BUSINESS_ASSETS_ENABLED=true` on the staging API. Fail-closed: any other value, or a missing `ASSET_BUCKET`, leaves image routes 404/503.
+7. Only then set `BUSINESS_ASSETS_ENABLED=true` **and `CARD_DESIGNS_ENABLED=true`** on the staging API (both in `[env.staging.vars]`, both Owner-authorized 2026-12-04, staging only). The card designer is gated by `CARD_DESIGNS_ENABLED`: without it the designer answers 404 and shows "Card design is not available for your business yet", so images cannot be reached (found in staging review). Fail-closed: any other value, or a missing `ASSET_BUCKET`, leaves image routes 404/503.
 8. Run the staging smoke tests (section 5).
 9. Owner visual acceptance on staging (checklist in `OD-37-FINAL-CARD-LIBRARY.md`).
 
@@ -23,6 +23,7 @@ OD-33 (merged) · OD-34 R2 media storage (#760) · OD-35 (merged) · OD-36 (merg
 | Item | Requirement |
 |---|---|
 | `ASSET_BUCKET` | R2 binding on the API Worker; absent ⇒ every image write and the customer media route return 503 (never stored elsewhere). |
+| `CARD_DESIGNS_ENABLED` | exact string `true` on the API; default off. Gates the card designer and published card designs (migration 0123, applied on staging). Required for the image test path. |
 | `BUSINESS_ASSETS_ENABLED` | exact string `true` on the API; default off. Controls business upload/retrieval and customer card media. |
 | Web | No new binding. Uses the same-origin proxy `/loyalty/dashboard/[businessId]/programme-media/[slot]` and `/dashboard/loyalty/card/asset/[id]`; CSP stays `img-src 'self' data: blob:`. |
 | Customer QR | No new switch or secret: reuses the existing identity QR (`GET /loyalty/me/customer-qr`, 24 h token, revocation epoch). |

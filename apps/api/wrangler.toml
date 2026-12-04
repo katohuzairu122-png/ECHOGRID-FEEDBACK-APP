@@ -356,6 +356,10 @@ WEB_BASE_URL = "https://echo-grid-feedback-web-staging.katohuzairu122.workers.de
 # OD-38 (owner-authorized 2026-12-04, STAGING ONLY): business images (card logo, background, product, custom stamps). Needs the ASSET_BUCKET binding below
 # (tentaship-staging-media). Fail-closed: any other value, or a missing bucket, leaves image routes 404/503. Production stays off. Rollback: remove this line and redeploy.
 BUSINESS_ASSETS_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, STAGING ONLY): loyalty card designer and published card designs (visual configuration only; migration 0123 is applied).
+# Without it the designer answers a generic 404 and the page shows "Card design is not available for your business yet", so business images cannot be reached.
+# Production stays off. Rollback: remove this line and redeploy.
+CARD_DESIGNS_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the

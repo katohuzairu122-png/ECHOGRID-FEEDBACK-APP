@@ -24,7 +24,7 @@ export function KioskRegisterForm({ branches }: { branches: { id: string; name: 
       </form>
       {state.errorCode ? <p role="alert" className="text-sm text-red-700">{t(`error.${state.errorCode}`)}</p> : null}
       {state.credential ? (
-        <div role="status" className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm" data-testid="kiosk-credential">
+        <div role="status" className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-3 text-sm" data-testid="kiosk-credential">
           <p className="font-medium">{t('credentialTitle')}</p>
           <p>{t('credentialWarning')}</p>
           <code dir="ltr" className="mt-2 block break-all rounded bg-white p-2 text-xs">{state.credential}</code>

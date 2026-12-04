@@ -76,7 +76,7 @@ export function CustomerCard({ card, children }: { card: StaffCustomerCardDto; c
 export function NotAMemberNotice() {
   const t = useTranslations('loyalty.staff.serve.card');
   return (
-    <section className="space-y-1 rounded-xl border border-amber-200 bg-amber-50 p-5" data-testid="not-a-member">
+    <section className="space-y-1 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 p-5" data-testid="not-a-member">
       <p className="font-semibold text-amber-900">{t('notMemberTitle')}</p>
       <p className="text-sm text-amber-900">{t('notMemberBody')}</p>
     </section>

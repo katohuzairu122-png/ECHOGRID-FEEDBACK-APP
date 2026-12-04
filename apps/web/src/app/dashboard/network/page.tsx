@@ -206,7 +206,7 @@ export default async function BusinessNetworkPage({
         </p>
       )}
       {hasUnavailableRead && (
-        <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 p-3">
+        <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-3">
           <p>{t('readUnavailable')}</p>
           <a href="/dashboard/network" className="mt-2 inline-block underline">
             {t('reload')}
