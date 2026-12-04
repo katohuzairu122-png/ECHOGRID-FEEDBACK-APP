@@ -223,6 +223,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CCP-FINAL-01 durable per-business automation ingest cursor, lease and failure evidence: no customer data; the cursor never moves backwards and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "platform_messaging_policy": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "A8 singleton platform messaging policy (id = 1): read on every new-conversation check and upserted by the admin-only route; no customer data; never deleted so DELETE is not granted"
+    },
     "promotions": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
