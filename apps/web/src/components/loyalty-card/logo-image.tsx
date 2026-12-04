@@ -11,7 +11,6 @@ export function LogoImage({ src, plate, border }: { src: string; plate: string; 
   if (failed) return null;
   return (
     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg p-1" style={{ backgroundColor: plate, boxShadow: `inset 0 0 0 1px ${border}` }} data-testid="card-logo" data-logo-plate="">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt="" className="h-full w-full object-contain" loading="lazy" onError={() => setFailed(true)} />
     </span>
   );

@@ -8,6 +8,5 @@ import { useState, type ReactNode } from 'react';
 export function StampImage({ src, fallback }: { src: string; fallback: ReactNode }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <>{fallback}</>;
-  // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="" className="h-full w-full object-contain" loading="lazy" onError={() => setFailed(true)} data-testid="stamp-image" />;
 }
