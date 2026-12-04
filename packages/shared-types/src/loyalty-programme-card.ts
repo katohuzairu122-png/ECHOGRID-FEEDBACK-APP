@@ -123,6 +123,22 @@ export function stampCardState(v: { stamps: number; threshold: number; completed
   return v.completedCards > 0 ? 'redeemed' : 'new';
 }
 
+/**
+ * OD-37 (LP-07): missions card state. `reward_ready` = an earned reward waits; `redeemed` = every mission completed and nothing waits;
+ * `in_progress` = a mission is under way or one was completed; `new` = nothing started (expired missions do not count as progress).
+ */
+export function missionsCardState(v: { missions: { status: 'not_started' | 'active' | 'completed' | 'expired' }[] }, rewardWaiting: boolean): StampCardState {
+  if (rewardWaiting) return 'reward_ready';
+  const done = v.missions.filter((m) => m.status === 'completed').length;
+  if (v.missions.length > 0 && done === v.missions.length) return 'redeemed';
+  return done > 0 || v.missions.some((m) => m.status === 'active') ? 'in_progress' : 'new';
+}
+
+/** OD-37 (LP-06): off-peak card state. Off-peak earning has no per-customer progress: `reward_ready` when an earned reward waits, otherwise the offer is `in_progress` (active). */
+export function offpeakCardState(rewardWaiting: boolean): StampCardState {
+  return rewardWaiting ? 'reward_ready' : 'in_progress';
+}
+
 /** OD-37 (LP-04): milestone card state. `redeemed` = every milestone earned and nothing waiting; `new` = nothing counted yet. */
 export function milestoneCardState(v: { current: string; ladder: { achieved: boolean }[] }, rewardWaiting: boolean): StampCardState {
   const earned = v.ladder.filter((m) => m.achieved).length;

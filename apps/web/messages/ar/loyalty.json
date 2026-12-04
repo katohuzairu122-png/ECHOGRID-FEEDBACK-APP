@@ -419,13 +419,26 @@
             "completed": "مكتملة",
             "expired": "انتهى الوقت"
           },
-          "ends": "تنتهي في {date}"
+          "ends": "تنتهي في {date}",
+          "count": "اكتملت {completed} من {total} مهام",
+          "state": {
+            "new": "ابدأ مهمتك الأولى",
+            "in_progress": "مهام قيد التنفيذ",
+            "reward_ready": "المكافأة جاهزة",
+            "redeemed": "اكتملت جميع المهام"
+          }
         },
         "offpeak": {
           "intro": "اكسب نقاطًا إضافية في هذه الأوقات:",
           "multiplier": "نقاط ×{value}",
           "bonus": "+{points} نقاط إضافية",
-          "until": "العرض ساري حتى {date}"
+          "until": "العرض ساري حتى {date}",
+          "state": {
+            "in_progress": "مكافأة أوقات الهدوء نشطة",
+            "reward_ready": "المكافأة جاهزة"
+          },
+          "headline": "اكسب أكثر في هذه الأوقات",
+          "badge": "العرض نشط"
         },
         "days": {
           "sun": "الأحد",

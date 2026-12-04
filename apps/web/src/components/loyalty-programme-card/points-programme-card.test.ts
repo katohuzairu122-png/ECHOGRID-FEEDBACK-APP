@@ -68,3 +68,28 @@ describe('OD-37 milestone and streak card states', () => {
     }
   });
 });
+
+import { missionsCardState, offpeakCardState } from '@echo-grid-feedback/shared-types';
+describe('OD-37 missions and off-peak card states', () => {
+  const ms = (...s: ('not_started' | 'active' | 'completed' | 'expired')[]) => ({ missions: s.map((status) => ({ status })) });
+  it('missions', () => {
+    expect(missionsCardState(ms('not_started', 'expired'), false)).toBe('new');
+    expect(missionsCardState(ms('active', 'not_started'), false)).toBe('in_progress');
+    expect(missionsCardState(ms('completed', 'not_started'), false)).toBe('in_progress');
+    expect(missionsCardState(ms('completed', 'active'), true)).toBe('reward_ready');
+    expect(missionsCardState(ms('completed', 'completed'), false)).toBe('redeemed');
+  });
+  it('off-peak has no progress: active or reward ready', () => {
+    expect(offpeakCardState(false)).toBe('in_progress');
+    expect(offpeakCardState(true)).toBe('reward_ready');
+  });
+  it('has the new messages in every language', () => {
+    for (const [loc, m] of Object.entries({ en, es, fr, ar }) as [string, { customer: { businessDashboard: { programme: { missions: Record<string, unknown>; offpeak: Record<string, unknown> } } } }][]) {
+      const p = m.customer.businessDashboard.programme;
+      for (const k of ['new', 'in_progress', 'reward_ready', 'redeemed']) expect((p.missions.state as Record<string, string>)[k], `${loc}:${k}`).toBeTruthy();
+      for (const k of ['in_progress', 'reward_ready']) expect((p.offpeak.state as Record<string, string>)[k], `${loc}:${k}`).toBeTruthy();
+      expect(p.missions.count, loc).toBeTruthy();
+      expect(p.offpeak.headline, loc).toBeTruthy();
+    }
+  });
+});

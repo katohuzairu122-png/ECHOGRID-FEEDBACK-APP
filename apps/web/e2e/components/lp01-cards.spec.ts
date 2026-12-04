@@ -105,3 +105,28 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
     });
   }
 }
+
+// OD-37 block 4: LP-06 Off-peak rewards and LP-07 Missions and challenges on the shared card face. Off-peak has no per-customer progress, so it has two states only.
+for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
+  for (const [kind, label, states] of [['offpeak', 'LP-06', ['in_progress', 'reward_ready']], ['missions', 'LP-07', ['new', 'in_progress', 'reward_ready', 'redeemed']]] as const) {
+    test.describe(`${label} ${kind} card ${locale}`, () => {
+      test(`five distinct templates (${locale})`, async ({ page }, info) => {
+        await open(page, `${kind}-templates`, locale);
+        expect(await direction(page)).toBe(locale === 'ar' ? 'rtl' : 'ltr');
+        expect(await noOverflow(page)).toBe(true);
+        const faces = page.getByTestId('loyalty-card-face');
+        await expect(faces).toHaveCount(5);
+        expect(new Set(await faces.evaluateAll((els) => els.map((e) => e.getAttribute('data-layout')))).size).toBe(5);
+        await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${kind}-templates-${locale}-${info.project.name}.png`), fullPage: true });
+      });
+      test(`states (${locale})`, async ({ page }, info) => {
+        await open(page, `${kind}-states`, locale);
+        expect(await noOverflow(page)).toBe(true);
+        expect(await page.getByTestId('loyalty-card-face').evaluateAll((els) => els.map((e) => e.getAttribute('data-state')))).toEqual(states);
+        if (kind === 'offpeak') await expect(page.getByTestId('card-bar')).toHaveCount(0);
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${kind}-states-${locale}-${info.project.name}.png`), fullPage: true });
+      });
+    });
+  }
+}

@@ -1,5 +1,5 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import { milestoneCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { milestoneCardState, missionsCardState, offpeakCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
 import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { Card, CardContent, CardHeader, CardTitle, Progress } from '@/components/ui';
@@ -80,27 +80,45 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
           </>
         );
       }
-      case 'missions':
-        return (
-          <ul className="space-y-3">
-            {v.missions.map((m) => (
-              <li key={m.key} className="space-y-1">
-                <Progress
-                  value={m.fraction * 100}
-                  label={t(`missions.objective.${m.objective}`, { current: m.current, target: m.target, currency })}
-                />
-                <p className="text-xs text-neutral-600">
-                  {t('missions.reward', { reward: name(m.rewardId) })} · {t(`missions.status.${m.status}`)}
-                  {m.endsAt ? ` · ${t('missions.ends', { date: date(m.endsAt) })}` : ''}
-                </p>
-              </li>
-            ))}
-          </ul>
-        );
-      case 'offpeak':
+      case 'missions': {
+        const state = missionsCardState(v, card.earnedRewards.length > 0);
+        const completed = v.missions.filter((m) => m.status === 'completed').length;
         return (
           <>
-            <p className="text-sm text-neutral-700">{t('offpeak.intro')}</p>
+            <LoyaltyCardFace
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              state={state}
+              stamps={completed}
+              threshold={Math.max(1, v.missions.length)}
+              labels={{ count: t('missions.count', { completed, total: v.missions.length }), reward: '', state: t(`missions.state.${state}`), poweredBy: t('poweredBy') }}
+            />
+            <ul className="space-y-3">
+              {v.missions.map((m) => (
+                <li key={m.key} className="space-y-1">
+                  <Progress value={m.fraction * 100} label={t(`missions.objective.${m.objective}`, { current: m.current, target: m.target, currency })} />
+                  <p className="text-xs text-neutral-600">
+                    {t('missions.reward', { reward: name(m.rewardId) })} · {t(`missions.status.${m.status}`)}
+                    {m.endsAt ? ` · ${t('missions.ends', { date: date(m.endsAt) })}` : ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        );
+      }
+      case 'offpeak': {
+        const state = offpeakCardState(card.earnedRewards.length > 0);
+        return (
+          <>
+            <LoyaltyCardFace
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              state={state}
+              stamps={0}
+              threshold={1}
+              hideProgress
+              figure={t('offpeak.headline')}
+              labels={{ count: t('offpeak.intro'), reward: '', state: t(`offpeak.state.${state}`), poweredBy: t('poweredBy') }}
+            />
             <ul className="space-y-1 text-sm">
               {v.windows.map((w, i) => (
                 <li key={i}>
@@ -112,6 +130,7 @@ export function CustomerProgrammeCard({ card }: { card: CustomerProgrammeCardDto
             {v.effectiveUntil ? <p className="text-xs text-neutral-500">{t('offpeak.until', { date: date(v.effectiveUntil) })}</p> : null}
           </>
         );
+      }
     }
   }
 

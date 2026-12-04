@@ -96,16 +96,18 @@ export interface LoyaltyCardFaceProps {
   qr?: ReactNode;
   /** A large figure shown on the card (a points balance), already formatted by the caller from the authoritative service. */
   figure?: string | undefined;
+  /** Programmes with no per-customer progress (off-peak) render no progress indicator. */
+  hideProgress?: boolean | undefined;
   /** True when this is a sample (the business preview). */
   sample?: boolean | undefined;
 }
 
-export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, figure, sample }: LoyaltyCardFaceProps) {
+export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, figure, hideProgress, sample }: LoyaltyCardFaceProps) {
   const fraction = threshold > 0 ? Math.min(1, stamps / threshold) : 0;
   const ready = state === 'reward_ready';
   const redeemed = state === 'redeemed';
   const layout = design.layout;
-  const progress =
+  const progress = hideProgress ? null :
     design.progressStyle === 'ring' ? <Ring design={design} fraction={fraction} label={`${Math.min(stamps, threshold)}/${threshold}`} />
     : design.progressStyle === 'progress_bar' ? <Bar design={design} fraction={fraction} />
     : threshold > 20 ? <Bar design={design} fraction={fraction} />
@@ -117,7 +119,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
     </div>
   );
   const product = images?.product ? <img src={images.product} alt="" className="h-20 w-20 rounded-lg object-cover" data-testid="card-product" /> : null;
-  const figureEl = figure ? <p className={`${layout === 'split' ? 'text-2xl' : 'text-4xl'} font-bold leading-none`} data-testid="card-figure" dir="auto">{figure}</p> : null;
+  const figureEl = figure ? <p className={`${layout === 'split' || figure.length > 14 ? 'text-xl' : 'text-4xl'} font-bold leading-none`} data-testid="card-figure" dir="auto">{figure}</p> : null;
   const status = (
     <p className="w-fit rounded-full px-3 py-1 text-xs font-semibold" style={{ backgroundColor: ready ? design.accentColor : `${design.accentColor}33`, color: ready ? design.backgroundColor : design.textColor }} data-testid="card-state">{labels.state}</p>
   );
