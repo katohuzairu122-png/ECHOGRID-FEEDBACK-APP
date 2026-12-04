@@ -1770,33 +1770,33 @@
       "revoked": "Révoquée"
     },
     "register": {
-      "label": "Terminal name",
-      "branch": "Branch",
-      "choose": "Choose a branch",
-      "submit": "Register terminal",
-      "credentialTitle": "Terminal credential (shown once)",
-      "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+      "label": "Nom de la borne",
+      "branch": "Succursale",
+      "choose": "Choisissez une succursale",
+      "submit": "Enregistrer la borne",
+      "credentialTitle": "Identifiant de la borne (affiché une seule fois)",
+      "credentialWarning": "Copiez-le dans la borne maintenant. Il ne pourra plus être affiché. Pour le remplacer, révoquez cette borne et enregistrez-en une nouvelle.",
       "error": {
-        "NO_BUSINESS": "No active business.",
-        "UNAVAILABLE": "Kiosk terminals are not available yet.",
-        "INVALID": "Enter a name and choose a branch.",
-        "NOT_ALLOWED": "You are not allowed to do this.",
-        "CONFIRM_REQUIRED": "Confirm first.",
-        "FAILED": "Something went wrong. Try again."
+        "NO_BUSINESS": "Aucun commerce actif.",
+        "UNAVAILABLE": "Les bornes ne sont pas encore disponibles.",
+        "INVALID": "Saisissez un nom et choisissez une succursale.",
+        "NOT_ALLOWED": "Vous n’êtes pas autorisé à effectuer cette action.",
+        "CONFIRM_REQUIRED": "Confirmez d’abord.",
+        "FAILED": "Une erreur s’est produite. Veuillez réessayer."
       }
     },
     "revoke": {
-      "one": "Revoke",
-      "all": "Revoke all terminals",
-      "confirmOne": "Confirm: revoke this terminal now",
-      "confirmAll": "Confirm: revoke every terminal now",
+      "one": "Révoquer",
+      "all": "Révoquer toutes les bornes",
+      "confirmOne": "Confirmer : révoquer cette borne maintenant",
+      "confirmAll": "Confirmer : révoquer toutes les bornes maintenant",
       "error": {
-        "NO_BUSINESS": "No active business.",
-        "UNAVAILABLE": "Kiosk terminals are not available yet.",
-        "INVALID": "Invalid request.",
-        "NOT_ALLOWED": "You are not allowed to do this.",
-        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
-        "FAILED": "Something went wrong. Try again."
+        "NO_BUSINESS": "Aucun commerce actif.",
+        "UNAVAILABLE": "Les bornes ne sont pas encore disponibles.",
+        "INVALID": "Requête non valide.",
+        "NOT_ALLOWED": "Vous n’êtes pas autorisé à effectuer cette action.",
+        "CONFIRM_REQUIRED": "Cochez d’abord la case de confirmation.",
+        "FAILED": "Une erreur s’est produite. Veuillez réessayer."
       }
     }
   },

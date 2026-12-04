@@ -12,7 +12,7 @@ async function AccountScreen() {
   const row = (label: string, value: string) => (
     <div className="flex justify-between gap-4 py-2">
       <dt className="text-neutral-500">{label}</dt>
-      <dd className="text-right font-medium">{value}</dd>
+      <dd className="text-end font-medium">{value}</dd>
     </div>
   );
   return (

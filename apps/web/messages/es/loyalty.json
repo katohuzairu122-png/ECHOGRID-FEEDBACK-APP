@@ -1770,33 +1770,33 @@
       "revoked": "Revocada"
     },
     "register": {
-      "label": "Terminal name",
-      "branch": "Branch",
-      "choose": "Choose a branch",
-      "submit": "Register terminal",
-      "credentialTitle": "Terminal credential (shown once)",
-      "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+      "label": "Nombre de la terminal",
+      "branch": "Sucursal",
+      "choose": "Elige una sucursal",
+      "submit": "Registrar terminal",
+      "credentialTitle": "Credencial de la terminal (se muestra una sola vez)",
+      "credentialWarning": "Cópiala ahora en la terminal. No se puede mostrar de nuevo. Para reemplazarla, revoca esta terminal y registra una nueva.",
       "error": {
-        "NO_BUSINESS": "No active business.",
-        "UNAVAILABLE": "Kiosk terminals are not available yet.",
-        "INVALID": "Enter a name and choose a branch.",
-        "NOT_ALLOWED": "You are not allowed to do this.",
-        "CONFIRM_REQUIRED": "Confirm first.",
-        "FAILED": "Something went wrong. Try again."
+        "NO_BUSINESS": "No hay un negocio activo.",
+        "UNAVAILABLE": "Las terminales de quiosco aún no están disponibles.",
+        "INVALID": "Escribe un nombre y elige una sucursal.",
+        "NOT_ALLOWED": "No tienes permiso para hacer esto.",
+        "CONFIRM_REQUIRED": "Confirma primero.",
+        "FAILED": "Algo salió mal. Inténtalo de nuevo."
       }
     },
     "revoke": {
-      "one": "Revoke",
-      "all": "Revoke all terminals",
-      "confirmOne": "Confirm: revoke this terminal now",
-      "confirmAll": "Confirm: revoke every terminal now",
+      "one": "Revocar",
+      "all": "Revocar todas las terminales",
+      "confirmOne": "Confirmar: revocar esta terminal ahora",
+      "confirmAll": "Confirmar: revocar todas las terminales ahora",
       "error": {
-        "NO_BUSINESS": "No active business.",
-        "UNAVAILABLE": "Kiosk terminals are not available yet.",
-        "INVALID": "Invalid request.",
-        "NOT_ALLOWED": "You are not allowed to do this.",
-        "CONFIRM_REQUIRED": "Tick the confirmation box first.",
-        "FAILED": "Something went wrong. Try again."
+        "NO_BUSINESS": "No hay un negocio activo.",
+        "UNAVAILABLE": "Las terminales de quiosco aún no están disponibles.",
+        "INVALID": "Solicitud no válida.",
+        "NOT_ALLOWED": "No tienes permiso para hacer esto.",
+        "CONFIRM_REQUIRED": "Marca primero la casilla de confirmación.",
+        "FAILED": "Algo salió mal. Inténtalo de nuevo."
       }
     }
   },
