@@ -35,11 +35,11 @@ describe('TB-03 structural containment', () => {
     expect(schema).not.toMatch(/\b(balance|amount|price|currency|value|transfer|cash|wager|entry)\w*\s*:\s*(integer|numeric|text|uuid)\(/i);
   });
 
-  it('no wrangler configuration sets the control outside the staging vars: activation elsewhere needs a separate authorised operation (staging activation owner-authorized 2026-12-04)', () => {
+  it('no wrangler configuration sets the control outside the staging and production vars tables: activation elsewhere needs a separate authorised operation (owner-authorized 2026-12-04)', () => {
     for (const f of ['wrangler.toml', 'wrangler.jsonc']) {
       try {
         const text = readFileSync(resolve(SRC, '..', f), 'utf8');
-        const outsideStaging = text.replace(/\[env\.staging\.vars\][\s\S]*?(?=\n\[)/, '');
+        const outsideStaging = text.replace(/\[env\.staging\.vars\][\s\S]*?(?=\n\[)/, '').replace(/^\[vars\][\s\S]*?(?=\n\[)/m, '');
         expect(outsideStaging).not.toMatch(/TENTASHIP_BADGES_ENABLED/);
       } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
     }

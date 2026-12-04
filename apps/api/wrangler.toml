@@ -59,6 +59,36 @@ PLATFORM_IMPERSONATION_ENABLED = "true"
 # Rollback: set to "false" on BOTH production Workers in a protected release.
 # Legacy credential upgrade remains off.
 CUSTOMER_EMAIL_AUTH_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, "activate all for staging and production; no live customers"): every feature control ON in production.
+# Each is fail-closed (a missing migration, secret or binding answers 404/503 for that feature only). Real delivery providers remain off (communications/integrations synthetic).
+# Requires the migrations 0133-0136 to be applied first (migrate-production).
+# Rollback: set a line to "false" (or remove it) and redeploy.
+AUTOMATION_ENABLED = "true"
+B2B_RESEARCH_PUBLICATION_ENABLED = "true"
+BUSINESS_ASSETS_ENABLED = "true"
+CARD_DESIGNS_ENABLED = "true"
+COMMUNICATIONS_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_JOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_REJOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_RESTORE_ENABLED = "true"
+CRM_DIRECTORY_ENABLED = "true"
+CUSTOMER_DELETION_ENABLED = "true"
+CUSTOMER_INTELLIGENCE_ENABLED = "true"
+CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
+CUSTOMER_RECOVERY_ENABLED = "true"
+ENTITLEMENT_ENFORCEMENT_ENABLED = "true"
+INTEGRATIONS_ENABLED = "true"
+KIOSK_ENABLED = "true"
+LOYALTY_ANALYTICS_ENABLED = "true"
+LOYALTY_PROMOTIONS_ENABLED = "true"
+NETWORK_BUSINESS_DISTRIBUTION_ENABLED = "true"
+NETWORK_BUSINESS_PUBLISHING_ENABLED = "true"
+NETWORK_FEED_ENABLED = "true"
+TENTASHIP_BADGES_ENABLED = "true"
+TENTASHIP_DROPS_ENABLED = "true"
+TENTASHIP_SHUFFLE_ENABLED = "true"
+VERIFICATION_EVIDENCE_ENABLED = "true"
 CUSTOMER_PASSWORD_MIN_LENGTH = "8"
 CUSTOMER_SESSION_ACCESS_TTL_SECONDS = "900"
 CUSTOMER_SESSION_REFRESH_TTL_SECONDS = "2592000"
@@ -191,8 +221,14 @@ id = "542dd173d3d14d54ac66c0f1f69e5ff9"
 # through Hyperdrive). It is only used by `wrangler dev` to proxy Hyperdrive
 # locally; if that's ever needed, set it via a local, gitignored mechanism
 # (.dev.vars or a shell env var), never by editing this file.
-# No R2 bucket is bound: nothing in the API stores files. Re-add an
-# [[r2_buckets]] binding (and UPLOADS in env.ts) when a feature needs uploads.
+# Object storage (OD-34/OD-38, provisioned 2026-12-04): ASSET_BUCKET = public business media; EVIDENCE_BUCKET = confidential verification documents (separate, private).
+[[r2_buckets]]
+binding = "ASSET_BUCKET"
+bucket_name = "tentaship-production-media"
+
+[[r2_buckets]]
+binding = "EVIDENCE_BUCKET"
+bucket_name = "tentaship-production-verification-evidence"
 # Cache / session support. Provision with:
 #   npx wrangler kv namespace create CACHE
 [[kv_namespaces]]

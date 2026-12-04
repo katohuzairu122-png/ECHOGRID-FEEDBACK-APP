@@ -40,6 +40,13 @@ APP_URL = "https://echo-grid.uk"
 NODE_ENV = "production"
 # PROD-AUTH-04: enable customer email registration alongside the production API.
 CUSTOMER_EMAIL_AUTH_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, "activate all for staging and production; no live customers"): every feature control ON in production.
+# Each is fail-closed (a missing migration, secret or binding answers 404/503 for that feature only). Real delivery providers remain off (communications/integrations synthetic).
+# Must match the API Worker.
+# Rollback: set a line to "false" (or remove it) and redeploy.
+CUSTOMER_DELETION_ENABLED = "true"
+CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
+CUSTOMER_RECOVERY_ENABLED = "true"
 CUSTOMER_PASSWORD_MIN_LENGTH = "8"
 # TEMPORARY WORKAROUND for a confirmed open upstream bug: Next.js's
 # getMiddlewareManifest() dynamic-requires middleware-manifest.json, which

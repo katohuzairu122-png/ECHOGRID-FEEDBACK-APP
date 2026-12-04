@@ -55,10 +55,10 @@ describe('PROD-AUTH-04 production registration activation and isolated environme
       }
     }
   });
-  it('legacy credential upgrade is disabled in every deployment template except the staging vars (owner-authorized 2026-12-04, staging only)', () => {
+  it('legacy credential upgrade is disabled in every deployment template except the staging and production vars (owner-authorized 2026-12-04)', () => {
     for (const parsed of [api, web]) {
       for (const [section, entries] of parsed) {
-        if (section === 'env.staging.vars') continue; // OD-38: explicit Owner authorization to activate every control in STAGING only
+        if (section === 'env.staging.vars' || section === 'vars') continue; // OD-38: explicit Owner authorization to activate every control in STAGING and PRODUCTION
         for (const entry of entries) {
           expect(entry.CUSTOMER_LEGACY_UPGRADE_ENABLED, section).not.toBe('true');
         }

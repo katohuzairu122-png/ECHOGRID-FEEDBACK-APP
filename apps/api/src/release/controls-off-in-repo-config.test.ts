@@ -14,17 +14,19 @@ const workflows = readdirSync(join(root, '.github/workflows')).filter((f) => /\.
 
 describe('G10 deployment configuration keeps every feature control off and environments isolated', () => {
   it('no control appears in any committed Worker config or workflow (they are set only by the Owner, outside the repository)', () => {
-    // OD-38: the Owner explicitly authorized activating every control in STAGING only (2026-12-04), so the [env.staging.vars] table of the API and web
-    // configs is excluded. Everywhere else (production sections, other Workers, every workflow) the controls must still be absent.
-    const outsideStaging = (text: string) => text.replace(/\[env\.staging\.vars\][\s\S]*?(?=\n\[)/, '');
+    // OD-38: the Owner explicitly authorized activating every control in STAGING and PRODUCTION (2026-12-04, no live customers), so the [env.staging.vars] and
+    // production [vars] tables of the API and web configs are excluded. Everywhere else (cashier/other environments, other Workers, every workflow) they must be absent.
+    const outsideStaging = (text: string) => text.replace(/\[env\.staging\.vars\][\s\S]*?(?=\n\[)/, '').replace(/^\[vars\][\s\S]*?(?=\n\[)/m, '');
     for (const f of [...configs, ...workflows]) { const text = outsideStaging(readFileSync(f, 'utf8')); for (const c of CONTROLS) expect(text.includes(c), `${c} in ${f}`).toBe(false); }
   });
-  it('the staging activation is confined to the staging vars of the API and web configs', () => {
+  it('the activation is confined to the staging and production vars tables of the API and web configs', () => {
     for (const f of [join(root, 'apps/api/wrangler.toml'), join(root, 'apps/web/wrangler.toml')]) {
       const text = readFileSync(f, 'utf8');
       const m = /\[env\.staging\.vars\][\s\S]*?(?=\n\[)/.exec(text);
+      const v = /^\[vars\][\s\S]*?(?=\n\[)/m.exec(text);
       expect(m, f).not.toBeNull();
-      expect(text.replace(m![0], '')).not.toMatch(/TENTASHIP_(BADGES|SHUFFLE|DROPS)_ENABLED|NETWORK_FEED_ENABLED/);
+      expect(v, f).not.toBeNull();
+      expect(text.replace(m![0], '').replace(v![0], '')).not.toMatch(/TENTASHIP_(BADGES|SHUFFLE|DROPS)_ENABLED|NETWORK_FEED_ENABLED/);
     }
   });
   it('staging and production API Workers are isolated: distinct names and distinct Hyperdrive configurations', () => {
