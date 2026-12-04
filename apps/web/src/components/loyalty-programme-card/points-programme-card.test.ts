@@ -37,3 +37,34 @@ describe('points state with several rewards', () => {
     expect(pointsCardState({ points: 120, cheapest: pointsTarget(R, 120)!.cheapest, rewardWaiting: false, redeemedBefore: false })).toBe('reward_ready');
   });
 });
+
+import { milestoneCardState, streakCardState } from '@echo-grid-feedback/shared-types';
+describe('OD-37 milestone and streak card states', () => {
+  const lad = (n: number) => [1, 2, 3].map((i) => ({ achieved: i <= n }));
+  it('milestones', () => {
+    expect(milestoneCardState({ current: '0', ladder: lad(0) }, false)).toBe('new');
+    expect(milestoneCardState({ current: '7', ladder: lad(0) }, false)).toBe('in_progress');
+    expect(milestoneCardState({ current: '7', ladder: lad(1) }, true)).toBe('reward_ready');
+    expect(milestoneCardState({ current: '21', ladder: lad(3) }, false)).toBe('redeemed');
+    expect(milestoneCardState({ current: '12.50 USD', ladder: lad(0) }, false)).toBe('in_progress');
+  });
+  it('streaks', () => {
+    const v = (streak: number, completedStreaks = 0) => ({ streak, required: 6, completedStreaks });
+    expect(streakCardState(v(0), false)).toBe('new');
+    expect(streakCardState(v(3), false)).toBe('in_progress');
+    expect(streakCardState(v(6), false)).toBe('reward_ready');
+    expect(streakCardState(v(0), true)).toBe('reward_ready');
+    expect(streakCardState(v(0, 1), false)).toBe('redeemed');
+  });
+  it('has the new messages in every language', () => {
+    for (const [loc, m] of Object.entries({ en, es, fr, ar }) as [string, { customer: { businessDashboard: { programme: { milestones: Record<string, unknown>; streak: Record<string, unknown> } } } }][]) {
+      const p = m.customer.businessDashboard.programme;
+      for (const k of ['new', 'in_progress', 'reward_ready', 'redeemed']) {
+        expect((p.milestones.state as Record<string, string>)[k], `${loc}:m:${k}`).toBeTruthy();
+        expect((p.streak.state as Record<string, string>)[k], `${loc}:s:${k}`).toBeTruthy();
+      }
+      expect(p.milestones.count, loc).toBeTruthy();
+      expect(p.milestones.next, loc).toBeTruthy();
+    }
+  });
+});

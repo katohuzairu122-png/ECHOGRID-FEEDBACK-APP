@@ -81,3 +81,27 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
     });
   });
 }
+
+// OD-37 block 3: LP-04 Milestone rewards and LP-05 Streak rewards on the same shared card face. No editing controls on the customer card.
+for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
+  for (const [kind, label] of [['milestone', 'LP-04'], ['streak', 'LP-05']] as const) {
+    test.describe(`${label} ${kind} card ${locale}`, () => {
+      test(`five distinct templates (${locale})`, async ({ page }, info) => {
+        await open(page, `${kind}-templates`, locale);
+        expect(await direction(page)).toBe(locale === 'ar' ? 'rtl' : 'ltr');
+        expect(await noOverflow(page)).toBe(true);
+        const faces = page.getByTestId('loyalty-card-face');
+        await expect(faces).toHaveCount(5);
+        expect(new Set(await faces.evaluateAll((els) => els.map((e) => e.getAttribute('data-layout')))).size).toBe(5);
+        await expect(page.locator('button, input, select, textarea, [contenteditable]')).toHaveCount(0);
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${kind}-templates-${locale}-${info.project.name}.png`), fullPage: true });
+      });
+      test(`new, in-progress, reward-ready and redeemed states (${locale})`, async ({ page }, info) => {
+        await open(page, `${kind}-states`, locale);
+        expect(await noOverflow(page)).toBe(true);
+        expect(await page.getByTestId('loyalty-card-face').evaluateAll((els) => els.map((e) => e.getAttribute('data-state')))).toEqual(['new', 'in_progress', 'reward_ready', 'redeemed']);
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${kind}-states-${locale}-${info.project.name}.png`), fullPage: true });
+      });
+    });
+  }
+}

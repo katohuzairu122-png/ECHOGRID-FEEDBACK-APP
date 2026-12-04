@@ -108,6 +108,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
   const progress =
     design.progressStyle === 'ring' ? <Ring design={design} fraction={fraction} label={`${Math.min(stamps, threshold)}/${threshold}`} />
     : design.progressStyle === 'progress_bar' ? <Bar design={design} fraction={fraction} />
+    : threshold > 20 ? <Bar design={design} fraction={fraction} />
     : <Stamps design={design} stamps={stamps} threshold={threshold} redeemed={redeemed} />;
   const header = (
     <div className={layout === 'centered' ? 'flex flex-col items-center gap-2 text-center' : 'flex items-center gap-3'}>

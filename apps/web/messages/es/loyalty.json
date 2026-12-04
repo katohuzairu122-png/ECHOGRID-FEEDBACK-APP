@@ -379,7 +379,15 @@
             "visits": "Con {value} visitas: {reward}"
           },
           "achieved": "Ganada",
-          "locked": "Aún no"
+          "locked": "Aún no",
+          "count": "{earned} de {total} hitos logrados",
+          "next": "Recompensa del próximo hito: {reward}",
+          "state": {
+            "new": "Empieza a lograr hitos",
+            "in_progress": "Avanzando hacia un hito",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Todos los hitos logrados"
+          }
         },
         "streak": {
           "progress": {
@@ -390,6 +398,12 @@
           "grace": {
             "day": "Puedes saltarte hasta {count} día(s) sin perder la racha.",
             "week": "Puedes saltarte hasta {count} semana(s) sin perder la racha."
+          },
+          "state": {
+            "new": "Empieza tu racha",
+            "in_progress": "Racha en marcha",
+            "reward_ready": "Recompensa lista",
+            "redeemed": "Recompensa de racha recibida"
           }
         },
         "missions": {

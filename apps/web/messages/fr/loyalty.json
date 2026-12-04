@@ -379,7 +379,15 @@
             "visits": "À {value} visites : {reward}"
           },
           "achieved": "Gagnée",
-          "locked": "Pas encore"
+          "locked": "Pas encore",
+          "count": "{earned} jalons sur {total} atteints",
+          "next": "Récompense du prochain jalon : {reward}",
+          "state": {
+            "new": "Commencez à atteindre des jalons",
+            "in_progress": "En route vers un jalon",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Tous les jalons atteints"
+          }
         },
         "streak": {
           "progress": {
@@ -390,6 +398,12 @@
           "grace": {
             "day": "Vous pouvez manquer jusqu'à {count} jour(s) sans perdre votre série.",
             "week": "Vous pouvez manquer jusqu'à {count} semaine(s) sans perdre votre série."
+          },
+          "state": {
+            "new": "Lancez votre série",
+            "in_progress": "Série en cours",
+            "reward_ready": "Récompense prête",
+            "redeemed": "Récompense de série reçue"
           }
         },
         "missions": {

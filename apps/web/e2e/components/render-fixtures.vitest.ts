@@ -54,6 +54,11 @@ const lp01Card = (design: CardFaceDesign, stamps: number, completedCards: number
   programme: { type: 'LP-01', rewardNames: { r1: 'Free coffee' }, view: { kind: 'stamps', stamps, threshold: 5, rewardId: 'r1', completedCards, expiresAt: null, expired: false, fraction: stamps / 5 } },
   earnedRewards: waiting ? [{ rewardName: 'Free coffee', expiresAt: null }] : [],
 });
+// OD-37 LP-04 milestone / LP-05 streak cards. Synthetic only.
+const lp0x = (design: CardFaceDesign, type: 'LP-04' | 'LP-05', view: never, waiting = false): CustomerProgrammeCardDto => ({ currency: 'USD', design, programme: { type, rewardNames: { r1: 'Free coffee', r2: 'Free lunch', r3: 'Gift card' }, view }, earnedRewards: waiting ? [{ rewardName: 'Free coffee', expiresAt: null }] : [] });
+const ladder = (n: number) => [{ threshold: '5', rewardId: 'r1', achieved: n >= 1 }, { threshold: '10', rewardId: 'r2', achieved: n >= 2 }, { threshold: '20', rewardId: 'r3', achieved: n >= 3 }];
+const mile = (design: CardFaceDesign, earned: number, current: string, waiting = false) => lp0x(design, 'LP-04', { kind: 'milestones', metric: 'visits', current, ladder: ladder(earned), fraction: 0.5 } as never, waiting);
+const strk = (design: CardFaceDesign, streak: number, completed = 0, waiting = false) => lp0x(design, 'LP-05', { kind: 'streak', period: 'week', streak, required: 6, gracePeriods: 1, rewardId: 'r1', completedStreaks: completed, fraction: streak / 6 } as never, waiting);
 // OD-37 LP-02/LP-03 points cards. Synthetic balances and rewards only.
 const ptsRewards = [{ name: 'Free coffee', pointsCost: 100, status: 'active' }, { name: 'Free pastry', pointsCost: 250, status: 'active' }] as never;
 const ptsCard = (style: (typeof STARTER_STYLES)[number], points: number, waiting = false, redeemedBefore = false) =>
@@ -86,6 +91,11 @@ describe('render static fixtures for the real-browser spec', () => {
       const grid = (cards: React.ReactElement[]) => createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, ...cards.map((c, i) => createElement('div', { key: i, 'data-testid': 'lp01-cell' }, c)));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: lp01Card(lp01Design(st), 3, 0, false) })))));
       const classic = lp01Design('classic');
+      const bar = (st: (typeof STARTER_STYLES)[number]) => lp01Design(st, { progressStyle: 'progress_bar' });
+      writeFileSync(path.join(FIXTURE_DIR, `milestone-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: mile(lp01Design(st), 1, '7') })))));
+      writeFileSync(path.join(FIXTURE_DIR, `milestone-states-${locale}.html`), page(locale, grid([mile(bar('bold'), 0, '0'), mile(bar('bold'), 1, '7'), mile(bar('bold'), 1, '7', true), mile(bar('bold'), 3, '21')].map((card) => createElement(CustomerProgrammeCard, { card })))));
+      writeFileSync(path.join(FIXTURE_DIR, `streak-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: strk(lp01Design(st), 3) })))));
+      writeFileSync(path.join(FIXTURE_DIR, `streak-states-${locale}.html`), page(locale, grid([strk(bar('bold'), 0), strk(bar('bold'), 3), strk(bar('bold'), 6, 0, true), strk(bar('bold'), 0, 1)].map((card) => createElement(CustomerProgrammeCard, { card })))));
       writeFileSync(path.join(FIXTURE_DIR, `points-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => ptsCard(st, 60)))));
       writeFileSync(path.join(FIXTURE_DIR, `points-states-${locale}.html`), page(locale, grid([ptsCard('bold', 0), ptsCard('bold', 60), ptsCard('bold', 120), ptsCard('bold', 0, false, true)])));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-states-${locale}.html`), page(locale, grid([lp01Card(classic, 0, 0, false), lp01Card(classic, 3, 0, false), lp01Card(classic, 5, 0, true), lp01Card(classic, 0, 1, false)].map((card) => createElement(CustomerProgrammeCard, { card })))));
