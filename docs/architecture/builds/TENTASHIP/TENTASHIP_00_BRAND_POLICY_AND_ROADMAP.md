@@ -114,3 +114,33 @@ Unselected decisions remain unapproved. Not authorised and not done: merge, depl
 | LP-12 | Functional browser acceptance and regression |
 
 LP-01 precedes implementation; LP-12 verifies integrated changes. Other blocks may proceed independently where dependencies allow. Existing protected architecture, brand assets, public-data boundaries and release rules remain binding. Mandatory security and staging readiness work retains priority. No feature activation or BRAND-01 is implied.
+
+## 8. Consolidated incremental development and commercial architecture directive (Owner, 2026-12-04)
+
+Consolidates sections 6 and 7 and adds the commercial adjustment. It does not replace them and abandons no authorised requirement. Where it conflicts with earlier commercial positioning, **the public pricing presentation requirements are superseded** (COM-ACQ-01); existing financial contracts, approved prices, purchased credits and subscription obligations are **not** superseded (see `OWNER_DECISIONS_COMMERCIAL_2026-12-03.md` section 8 for the open commercial decisions).
+
+Commercial direction: Echo Grid / Tentaship is a connected loyalty network; the strategic direction is to monetise approved customer acquisition services, not general platform access. Billing does not define the public product identity.
+
+| Id | Scope | Classification | Status |
+|---|---|---|---|
+| LP-01 | Reconciliation matrix | ALREADY COMPLETE (this section and the completion report) | Done |
+| LP-02, LP-04..LP-06, LP-08 | Hero, categories, journey, demo wallet, Community presentation | ALREADY COMPLETE (merged PR #756) | Retained |
+| LP-03 | Showcase: name and category | RETAIN | Logos, profiles and descriptions need an explicit public-field approval (see section 8 of the commercial register) |
+| LP-07 | Rewards discovery | BLOCKED BY OWNER DEFERRAL | Not implemented |
+| LP-09..LP-12 | Business acquisition page, interactive presentation, responsive and accessibility, browser acceptance | EXTEND | Tracked in the completion report |
+| COM-ACQ-01 | Remove public subscription pricing, plan comparison, credit pricing, allowances | ADJUST | Landing page done; regression test added |
+| COM-ACQ-02 | Reposition private billing around acquisition activity, credits, invoices, payments | ADJUST | Tracked in the completion report |
+| COM-ACQ-03 | General functionality versus paid acquisition services | RETAIN (no entitlement change) | Conflicts recorded, nothing changed |
+| COM-ACQ-04 | Reuse existing acquisition, referral, campaign and attribution mechanisms | REUSE | Reconciliation only; no new engine |
+| COM-ACQ-05 | Billing access control | RETAIN and TEST | API permission tests |
+| COM-ACQ-06 | Commercial acceptance | VALIDATE | Regression tests |
+| SUPPORT-01 | Support channels | ADJUST | Unconfigured channels hidden |
+| LEGAL-01 | Legal document consistency | ADJUST (brand names only; INFINICUS LLC and consent evidence preserved) | Done in PR #756 |
+| TZ-02 | Timezone selector expansion | EXTEND | Tracked in the completion report |
+| BILL-02 | Billing contract reconciliation | RETAIN | Tracked in the completion report |
+| MSG-02 | Messaging governance | EXTEND (tests) | 30 per hour recorded as an unresolved decision |
+| CASH-02 | Cashier onboarding acceptance | VALIDATE | Tracked in the completion report |
+| I18N-02 | Language expansion | BLOCKED BY APPROVED DEPENDENCY (translations, constraint migration, legal approval) | No language published |
+
+Cross-references: CCP entitlement architecture (`OWNER_RULINGS_CCP_PHASE2_2026-12-03.md`, `OWNER_DECISIONS_COMMERCIAL_2026-12-03.md`), BILL-D01 (section 6), LP directive (`TENTASHIP_LP_OWNER_DIRECTIVE_2026-12-03.md`), localisation runbook (`I18N_D01_LOCALE_PUBLICATION_RUNBOOK.md`).
+

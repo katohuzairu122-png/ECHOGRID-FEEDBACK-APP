@@ -95,3 +95,23 @@ Cost evidence is only what section 3 to 5 cite; missing inputs are named, not es
 - Proposed: one approval record per provider with cost, credentials, limits and demand.
 - Cost evidence: none collected. Consequence: no new provider can go live.
 - Recommended ruling: defer; approve individually when a business case exists.
+
+## 8. Customer-acquisition commercial decisions (consolidated directive, 2026-12-04)
+
+Registered as **unresolved**. Nothing below is invented, priced, activated or enforced; existing prices, credits and subscription obligations are preserved.
+
+| # | Decision | Status |
+|---|---|---|
+| A1 | Customer acquisition prices | UNRESOLVED |
+| A2 | Chargeable acquisition events (what counts as an acquired customer) | UNRESOLVED |
+| A3 | Attribution windows | UNRESOLVED |
+| A4 | Acquisition verification rules (a QR scan alone never proves a purchase) | UNRESOLVED |
+| A5 | Credit conversion rates (existing credits stay as purchased) | UNRESOLVED |
+| A6 | Campaign fees | UNRESOLVED |
+| A7 | Refund policy for acquisition services | UNRESOLVED |
+| A8 | Commercial usage limits (including the 30 new conversations per staff member per hour in MSG-D01, which was an engineering default, not an Owner-approved figure) | UNRESOLVED |
+| A9 | New subscription prices or replacement subscription agreements | UNRESOLVED |
+| A10 | Whether general functionality stays gated by the existing plan entitlements (D1 to D3 above) | UNRESOLVED |
+| A11 | Which public fields a business may publish in the directory (logo, description, profile page) and the opt-in control | UNRESOLVED |
+| A12 | Real support-channel destinations (WhatsApp, Telegram, social, help centre) | UNRESOLVED (Owner to supply) |
+
