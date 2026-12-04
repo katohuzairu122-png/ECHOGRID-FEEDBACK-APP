@@ -4,9 +4,9 @@ import { createRequire } from 'node:module';
 
 // vite is vitest's own dependency (not a direct one of this app): resolve it from there.
 const viteEntry = createRequire(createRequire(import.meta.url).resolve('vitest/package.json')).resolve('vite');
-const { build } = (await import(viteEntry)) as typeof import('vite');
+const { build } = await import(viteEntry);
 
-/** Bundles the interactive QR fixture for the browser spec: `npx tsx e2e/components/interactive/build.mts`. Output goes to the fixture cache directory only. */
+/** Bundles the interactive QR fixture for the browser spec: `node e2e/components/interactive/build.mjs`. Output goes to the fixture cache directory only. */
 const here = path.dirname(fileURLToPath(import.meta.url));
 const web = path.resolve(here, '../../..');
 await build({

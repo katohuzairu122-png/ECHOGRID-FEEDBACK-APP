@@ -62,7 +62,7 @@ Tick only after viewing; nothing below is marked accepted by engineering.
 
 ```bash
 cd apps/web
-npx tsx e2e/components/interactive/build.mts          # bundles the hydrated Show QR fixture
+node e2e/components/interactive/build.mjs          # bundles the hydrated Show QR fixture
 npx vitest run --config vitest.components.config.ts   # regenerates ALL fixtures (re-run after any face change)
 TENTASHIP_COMMIT=$(git rev-parse HEAD) TENTASHIP_SHOTS_DIR=/tmp/shots npx playwright test --config <local config using /opt/pw-browsers/chromium>
 ```

@@ -148,7 +148,7 @@ describe('render static fixtures for the real-browser spec', () => {
         T('lp08', createElement(ProgrammeCards, { registry: REGISTRY, activeType: 'LP-03' }));
         T('logos', createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, ...(['classic', 'banner', 'centered', 'split', 'compact'] as const).map((l) => createElement('div', { key: l, 'data-testid': 'accept-cell' }, createElement(LoyaltyCardFace, { design: lp01Design('classic', { layout: l, accentColor: '#f5c542', programmeName: 'Supercalifragilistic Neighbourhood Coffee Roasters' }), state: 'in_progress', stamps: 3, threshold: 5, images: { logo: svg('<circle cx="40" cy="40" r="38" fill="#f5c542"/>', 80, 80) }, labels: labelsFor('in_progress') })))));
       }
-      // Interactive (hydrated) page for the real-browser Show QR test: the bundle is built by e2e/components/interactive/build.mts.
+      // Interactive (hydrated) page for the real-browser Show QR test: the bundle is built by e2e/components/interactive/build.mjs.
       writeFileSync(path.join(FIXTURE_DIR, `qr-interactive-${locale}.html`), `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script src="./qr-entry.js"></script></body></html>`);
       writeFileSync(path.join(FIXTURE_DIR, `governance-broken-${locale}.html`), page(locale, createElement(GovernanceCaseSummary, { result: parseGovernanceCase(govBroken) })));
     }
