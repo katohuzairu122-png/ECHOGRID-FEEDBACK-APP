@@ -32,6 +32,8 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   await page.getByRole('button', { name: '+ New branch' }).click();
   await page.getByLabel('Name').fill('Main');
   await page.getByRole('button', { name: 'Create branch' }).click();
+  // CASH-D01: an owner is offered the cashier next step; dismiss it to continue with the branch list.
+  await page.getByRole('button', { name: 'Not now' }).click();
   await expect(page.getByText('Main').first()).toBeVisible();
 
   await page.getByRole('button', { name: 'QR code' }).click();

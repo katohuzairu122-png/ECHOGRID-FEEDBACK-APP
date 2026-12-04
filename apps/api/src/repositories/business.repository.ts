@@ -1,5 +1,5 @@
 import { eq, and, or, ilike, sql } from 'drizzle-orm';
-import { businesses, qrCodes } from '../db/schema';
+import { businesses, businessCategories, qrCodes } from '../db/schema';
 import { BaseRepository } from './base.repository';
 import type { Patch } from '../lib/types';
 
@@ -93,6 +93,39 @@ export class BusinessRepository extends BaseRepository {
       .orderBy(businesses.name)
       .limit(limit);
     return rows.map((row) => row.name);
+  }
+
+  /**
+   * LP-03/LP-04: the same public, QR-backed directory as listNamesForCustomerDirectory, plus each business's category from the
+   * authoritative taxonomy (business_categories: key and name only; inactive categories are reported as none). Still name and category
+   * ONLY: no id, slug, address, owner, contact or logo. Optional exact category-key filter.
+   */
+  async listForCustomerDirectory(
+    options: { search?: string | undefined; category?: string | undefined; limit?: number | undefined } = {},
+  ): Promise<{ name: string; category: { key: string; name: string } | null }[]> {
+    const limit = Math.min(Math.max(options.limit ?? 100, 1), 100);
+    const term = options.search?.trim();
+    const pattern = term ? `%${term.replace(/[\\%_]/g, (ch) => `\\${ch}`)}%` : undefined;
+    const rows = await this.db
+      .selectDistinct({ name: businesses.name, categoryKey: businessCategories.key, categoryName: businessCategories.name })
+      .from(businesses)
+      .innerJoin(qrCodes, eq(qrCodes.businessId, businesses.id))
+      .leftJoin(businessCategories, and(eq(businessCategories.id, businesses.categoryId), eq(businessCategories.isActive, true)))
+      .where(
+        and(
+          eq(businesses.isDeleted, false),
+          eq(businesses.status, 'active'),
+          eq(qrCodes.status, 'active'),
+          pattern ? ilike(businesses.name, pattern) : undefined,
+          options.category ? eq(businessCategories.key, options.category) : undefined,
+        ),
+      )
+      .orderBy(businesses.name)
+      .limit(limit);
+    return rows.map((r) => ({
+      name: r.name,
+      category: r.categoryKey && r.categoryName ? { key: r.categoryKey, name: r.categoryName } : null,
+    }));
   }
 
   /**

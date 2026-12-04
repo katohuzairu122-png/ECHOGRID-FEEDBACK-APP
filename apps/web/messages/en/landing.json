@@ -37,7 +37,7 @@
     },
     "hero": {
       "title": "One account.",
-      "accent": "All your loyalties.",
+      "accent": "Every loyalty.",
       "description": "Tentaship brings your loyalty with participating businesses into one connected experience: access your memberships, track eligible rewards and share feedback with one customer account.",
       "watch": "See How It Works",
       "proof0": "One customer account",
@@ -203,7 +203,8 @@
       "terms": "Terms",
       "refunds": "Refunds",
       "cookies": "Cookies",
-      "copyright": "© Tentaship · INFINICUS LLC. All rights reserved."
+      "copyright": "© Tentaship · INFINICUS LLC. All rights reserved.",
+      "channels": "Chat and follow us"
     },
     "preview": {
       "example": "Illustrative preview · example data",
@@ -231,6 +232,107 @@
       "qr": "Branch QR code per location",
       "plans": "Plans, starting free",
       "industries": "Business types served"
+    }
+  },
+  "lp": {
+    "entry": {
+      "customers": "For customers",
+      "businesses": "For businesses",
+      "customerSignup": "Create customer account",
+      "customerLogin": "Customer sign in",
+      "businessSignup": "Register your business",
+      "businessLogin": "Business sign in"
+    },
+    "showcase": {
+      "title": "Businesses on Tentaship",
+      "subtitle": "Participating businesses that currently offer a loyalty QR code. Pick one to find out how to join.",
+      "categories": "Business categories",
+      "region": "Participating businesses",
+      "previous": "Previous businesses",
+      "next": "Next businesses",
+      "view": "How to join",
+      "empty": "No participating businesses are listed yet. Check back soon.",
+      "error": "The list of businesses is unavailable right now. Please try again later.",
+      "note": "Joining always starts from the business’s own QR code and your consent. Only public business names and categories are shown."
+    },
+    "journey": {
+      "title": "How it works for customers",
+      "steps": [
+        {
+          "title": "Create an account",
+          "body": "Create one Tentaship customer account with your email. It is free and it does not join you to any business by itself."
+        },
+        {
+          "title": "Discover participating businesses",
+          "body": "Browse participating businesses and categories to see where loyalty programmes are available."
+        },
+        {
+          "title": "Join eligible programmes",
+          "body": "Join a business’s programme using that business’s own QR code and your explicit consent. Each business keeps its own separate membership."
+        },
+        {
+          "title": "Identify yourself at purchase",
+          "body": "When you make an authorised purchase, show your customer QR code so the business can identify your membership.",
+          "caveat": "Showing or scanning a QR code does not earn anything on its own. Benefits depend on the business’s authorised purchase and programme rules."
+        },
+        {
+          "title": "Earn eligible benefits",
+          "body": "Eligible purchases can earn the points or stamps defined by that business’s programme.",
+          "caveat": "Balances belong to each business and are never pooled into one currency."
+        },
+        {
+          "title": "Redeem available rewards",
+          "body": "When you reach a reward in a business’s programme, redeem it with that business according to its rules."
+        }
+      ]
+    },
+    "wallet": {
+      "title": "One account, separate memberships",
+      "subtitle": "Preview how your account can hold several independent business memberships. This is demonstration data, not real customers or businesses.",
+      "cards": "Demonstration membership cards",
+      "points": "{count} points",
+      "progress": "{points} of {goal} points toward the next reward",
+      "progressLabel": "Reward progress",
+      "stamps": "{count} of {goal} stamps",
+      "rewardReady": "Reward available to redeem",
+      "rewardNotYet": "Keep going: reward not reached yet",
+      "qr": "Your customer QR (demonstration)",
+      "qrLabel": "Demonstration customer QR code",
+      "demoBadge": "Demonstration",
+      "separate": "Demonstration data. Each business keeps its own balance; points and stamps are never combined across businesses.",
+      "demo": {
+        "cafe": "Sample café",
+        "salon": "Sample salon",
+        "gym": "Sample gym"
+      }
+    },
+    "community": {
+      "title": "Tentaship Community",
+      "subtitle": "What exists today and what is planned. We only describe a feature as available when it is.",
+      "available": "Available to participating businesses",
+      "planned": "Planned, not yet available",
+      "items": {
+        "points": {
+          "title": "Points & Membership",
+          "body": "Business-specific points and memberships earned through authorised purchases."
+        },
+        "feed": {
+          "title": "Community Feed",
+          "body": "A shared feed of updates from businesses you follow."
+        },
+        "badges": {
+          "title": "Tentaship Badges",
+          "body": "Recognition for loyalty milestones."
+        },
+        "shuffle": {
+          "title": "Tentaship Shuffle",
+          "body": "Free-to-enter reward draws, with disclosed rules."
+        },
+        "drops": {
+          "title": "Tentaship Drops",
+          "body": "Sponsored reward drops from participating businesses."
+        }
+      }
     }
   }
 }

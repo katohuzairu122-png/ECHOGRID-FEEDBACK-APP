@@ -73,13 +73,13 @@ describe.skipIf(!databaseUrl)('public business directory (integration)', () => {
     await admin.end();
   });
 
-  it('lists only active, non-deleted businesses that have an active QR code, names only, sorted, with a short cache', async () => {
+  it('lists only active, non-deleted businesses that have an active QR code, name and category only (no ids), sorted, with a short cache', async () => {
     const r = await get(`?q=${encodeURIComponent(`Dir ${tag}`)}`);
     expect(r.status).toBe(200);
     expect(r.cache).toContain('max-age=60');
     const listed = r.body.data!.businesses;
     expect(listed.map((b) => b.name)).toEqual([names.percent, names.listed2, names.listed]);
-    for (const b of listed) expect(Object.keys(b)).toEqual(['name']);
+    for (const b of listed) expect(Object.keys(b)).toEqual(['name', 'category']); // LP-03/04: category is the only addition; no id, slug or logo
     const text = JSON.stringify(r.body);
     for (const id of Object.values(ids)) expect(text).not.toContain(id);
     for (const hidden of [names.noQr, names.revoked, names.suspended, names.deleted]) expect(text).not.toContain(hidden);

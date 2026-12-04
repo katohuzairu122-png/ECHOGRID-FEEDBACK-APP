@@ -27,7 +27,7 @@ const REQUIRED: Record<string, string | undefined> = {
   '/dashboard/network': 'b2b:view',
 };
 
-export async function DashboardNav() {
+export async function DashboardNav({ platformConsole = false }: { platformConsole?: boolean } = {}) {
   const t = await getTranslations('dashboard');
   const access = await getMyAccess();
   const kind = classifyWorkspace(access);
@@ -56,6 +56,12 @@ export async function DashboardNav() {
     { href: '/dashboard/settings', label: t('nav.settings'), icon: 'settings' },
     { href: '/dashboard/settings/team', label: t('nav.team'), icon: 'users' },
     { href: '/dashboard/billing', label: t('nav.billing'), icon: 'shield' },
+    // NAV-D01: the business profile is its own destination (account menu), not a Settings sub-section.
+    { href: '/dashboard/profile', label: t('nav.profile'), icon: 'users' },
+    // NAV-D03: platform admins reach their console from the Menu too. Presentation only: /platform re-checks the role.
+    ...(platformConsole
+      ? [{ href: '/platform', label: t('nav.platformConsole'), icon: 'shield' as const }]
+      : []),
     support,
   ];
 
@@ -71,6 +77,7 @@ export async function DashboardNav() {
         ? [support]
         : all.filter((item) => {
             if (item.href === COMMUNITY_HOME) return canViewCommunityHub(access);
+            if (item.href === '/dashboard/profile' || item.href === '/platform') return true;
             const need = REQUIRED[item.href];
             return !need || access.permissions.has(need);
           });
@@ -87,11 +94,16 @@ export async function DashboardNav() {
       {...(kind === 'cashier'
         ? { primaryCount: 1 }
         : kind === 'management'
-          ? { primaryCount: 3 }
+          ? {
+              // NAV-D02: Messages is pinned to the bar (when permitted) and everything else lives in the Menu.
+              primaryHrefs: [COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages', '/dashboard/feedback']
+                .filter((href) => items.some((item) => item.href === href))
+                .slice(0, 3),
+            }
           : {})}
       label={t('overview.workspace')}
       menuLabel={t('nav.menu')}
-      moreLabel={t('nav.more')}
+      moreLabel={t('nav.menuTitle')}
       closeLabel={t('nav.close')}
       items={items}
       utilities={

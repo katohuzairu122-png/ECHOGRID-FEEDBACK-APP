@@ -7,8 +7,8 @@ export default function CookiesPage() {
   return (
     <LegalPage title="Cookie Policy">
       <section>
-        <h2>How Echo Grid uses cookies</h2>
-        <p>Echo Grid uses cookies and similar browser storage that are necessary to authenticate users, protect sessions, preserve security state, and provide requested application features.</p>
+        <h2>How Tentaship uses cookies</h2>
+        <p>Tentaship uses cookies and similar browser storage that are necessary to authenticate users, protect sessions, preserve security state, and provide requested application features.</p>
       </section>
       <section>
         <h2>Essential storage</h2>
@@ -16,7 +16,7 @@ export default function CookiesPage() {
       </section>
       <section>
         <h2>Analytics and advertising</h2>
-        <p>Echo Grid currently does not set optional advertising cookies or third-party behavioural tracking cookies. If that changes, this policy and any required consent controls will be updated before optional tracking is enabled.</p>
+        <p>Tentaship currently does not set optional advertising cookies or third-party behavioural tracking cookies. If that changes, this policy and any required consent controls will be updated before optional tracking is enabled.</p>
       </section>
       <section>
         <h2>Your controls</h2>

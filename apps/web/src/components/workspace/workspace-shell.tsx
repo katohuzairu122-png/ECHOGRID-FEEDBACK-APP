@@ -3,6 +3,7 @@ import { AppFooter } from '@/components/brand';
 import styles from './workspace.module.css';
 import { WorkspaceThemeRoot, type WorkspaceTheme } from './workspace-theme';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { BackButton } from './back-button';
 
 /** Presentation-only boundary. Authorization remains in each existing layout/API. */
 export function WorkspaceShell({
@@ -12,6 +13,7 @@ export function WorkspaceShell({
   skipLabel,
   footer = <AppFooter />,
   theme,
+  back,
 }: {
   navigation: ReactNode;
   context?: ReactNode;
@@ -19,6 +21,8 @@ export function WorkspaceShell({
   skipLabel: string;
   footer?: ReactNode;
   theme?: WorkspaceTheme;
+  /** Top-of-page back navigation (NAV-D04): `home` is the workspace home, where no back button is shown. */
+  back?: { home: string; label: string };
 }) {
   return (
     <WorkspaceThemeRoot {...(theme ? { theme } : {})} className={styles.workspace}>
@@ -32,6 +36,7 @@ export function WorkspaceShell({
           <ThemeToggle className="ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
         </header>
         <main id="workspace-content" tabIndex={-1} className={styles.content}>
+          {back && <BackButton home={back.home} label={back.label} />}
           {children}
         </main>
         {footer}

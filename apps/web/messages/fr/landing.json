@@ -37,7 +37,7 @@
     },
     "hero": {
       "title": "Un seul compte.",
-      "accent": "Tous vos programmes de fidélité.",
+      "accent": "Chaque programme de fidélité.",
       "description": "Tentaship réunit votre fidélité auprès des entreprises participantes en une seule expérience : accédez à vos adhésions, suivez vos récompenses éligibles et donnez votre avis avec un seul compte client.",
       "watch": "Voir le fonctionnement",
       "proof0": "Un seul compte client",
@@ -203,7 +203,8 @@
       "terms": "Conditions",
       "refunds": "Remboursements",
       "cookies": "Cookies",
-      "copyright": "© Tentaship · INFINICUS LLC. Tous droits réservés."
+      "copyright": "© Tentaship · INFINICUS LLC. Tous droits réservés.",
+      "channels": "Discutez et suivez-nous"
     },
     "preview": {
       "example": "Aperçu illustratif · données fictives",
@@ -231,6 +232,107 @@
       "qr": "Code QR par site",
       "plans": "Formules, à partir de gratuit",
       "industries": "Types d’entreprise servis"
+    }
+  },
+  "lp": {
+    "entry": {
+      "customers": "Pour les clients",
+      "businesses": "Pour les entreprises",
+      "customerSignup": "Créer un compte client",
+      "customerLogin": "Connexion client",
+      "businessSignup": "Inscrivez votre entreprise",
+      "businessLogin": "Connexion entreprise"
+    },
+    "showcase": {
+      "title": "Les entreprises sur Tentaship",
+      "subtitle": "Entreprises participantes proposant actuellement un code QR de fidélité. Choisissez-en une pour savoir comment la rejoindre.",
+      "categories": "Catégories d’entreprises",
+      "region": "Entreprises participantes",
+      "previous": "Entreprises précédentes",
+      "next": "Entreprises suivantes",
+      "view": "Comment rejoindre",
+      "empty": "Aucune entreprise participante n’est encore listée. Revenez bientôt.",
+      "error": "La liste des entreprises est indisponible pour le moment. Réessayez plus tard.",
+      "note": "Rejoindre commence toujours par le code QR de l’entreprise et votre consentement. Seuls les noms et catégories publics sont affichés."
+    },
+    "journey": {
+      "title": "Comment ça marche pour les clients",
+      "steps": [
+        {
+          "title": "Créez un compte",
+          "body": "Créez un compte client Tentaship avec votre e-mail. C’est gratuit et cela ne vous inscrit à aucune entreprise à lui seul."
+        },
+        {
+          "title": "Découvrez les entreprises participantes",
+          "body": "Parcourez les entreprises et catégories pour voir où des programmes de fidélité sont proposés."
+        },
+        {
+          "title": "Rejoignez les programmes éligibles",
+          "body": "Rejoignez le programme d’une entreprise avec son propre code QR et votre consentement explicite. Chaque entreprise garde son adhésion distincte."
+        },
+        {
+          "title": "Identifiez-vous à l’achat",
+          "body": "Lors d’un achat autorisé, présentez votre code QR client pour que l’entreprise identifie votre adhésion.",
+          "caveat": "Présenter ou scanner un QR ne rapporte rien à lui seul. Les avantages dépendent de l’achat autorisé et des règles du programme."
+        },
+        {
+          "title": "Obtenez des avantages éligibles",
+          "body": "Les achats éligibles peuvent rapporter les points ou tampons définis par le programme de l’entreprise.",
+          "caveat": "Les soldes appartiennent à chaque entreprise et ne sont jamais regroupés en une seule monnaie."
+        },
+        {
+          "title": "Utilisez vos récompenses",
+          "body": "Lorsque vous atteignez une récompense, utilisez-la auprès de l’entreprise selon ses règles."
+        }
+      ]
+    },
+    "wallet": {
+      "title": "Un compte, des adhésions distinctes",
+      "subtitle": "Voyez comment votre compte peut réunir plusieurs adhésions indépendantes. Ce sont des données de démonstration, pas de vrais clients ni de vraies entreprises.",
+      "cards": "Cartes d’adhésion de démonstration",
+      "points": "{count} points",
+      "progress": "{points} sur {goal} points avant la prochaine récompense",
+      "progressLabel": "Progression de la récompense",
+      "stamps": "{count} sur {goal} tampons",
+      "rewardReady": "Récompense disponible",
+      "rewardNotYet": "Continuez : récompense pas encore atteinte",
+      "qr": "Votre QR client (démonstration)",
+      "qrLabel": "Code QR client de démonstration",
+      "demoBadge": "Démonstration",
+      "separate": "Données de démonstration. Chaque entreprise garde son propre solde ; points et tampons ne sont jamais cumulés entre entreprises.",
+      "demo": {
+        "cafe": "Café exemple",
+        "salon": "Salon exemple",
+        "gym": "Salle de sport exemple"
+      }
+    },
+    "community": {
+      "title": "Communauté Tentaship",
+      "subtitle": "Ce qui existe aujourd’hui et ce qui est prévu. Nous ne décrivons une fonction comme disponible que si elle l’est.",
+      "available": "Disponible pour les entreprises participantes",
+      "planned": "Prévu, pas encore disponible",
+      "items": {
+        "points": {
+          "title": "Points et adhésion",
+          "body": "Points et adhésions propres à chaque entreprise, obtenus par des achats autorisés."
+        },
+        "feed": {
+          "title": "Fil de la communauté",
+          "body": "Un fil partagé des nouvelles des entreprises que vous suivez."
+        },
+        "badges": {
+          "title": "Badges Tentaship",
+          "body": "Reconnaissance des étapes de fidélité."
+        },
+        "shuffle": {
+          "title": "Tentaship Shuffle",
+          "body": "Tirages de récompenses à participation gratuite, aux règles affichées."
+        },
+        "drops": {
+          "title": "Tentaship Drops",
+          "body": "Récompenses parrainées par des entreprises participantes."
+        }
+      }
     }
   }
 }

@@ -36,6 +36,8 @@ test('signup, create a business, create a branch, see it listed', async ({ page 
   await page.getByRole('button', { name: '+ New branch' }).click();
   await page.getByLabel('Name').fill('Main');
   await page.getByRole('button', { name: 'Create branch' }).click();
+  // CASH-D01: an owner is offered the cashier next step; dismiss it to continue with the branch list.
+  await page.getByRole('button', { name: 'Not now' }).click();
 
   await expect(page.getByText('Main').first()).toBeVisible();
   await expect(page.getByText('/main')).toBeVisible();

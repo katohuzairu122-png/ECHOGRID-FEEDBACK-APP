@@ -15,6 +15,21 @@
     "unavailableDescription": "Something went wrong while loading your conversations. Nothing was changed. Try again.",
     "forbiddenTitle": "Messages are not available with your current access",
     "forbiddenDescription": "Ask a business owner to review your role or branch access.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "newTitle": "Start a conversation",
+    "newDescription": "Message a loyal customer of your business. Only customers who can be contacted are listed.",
+    "searchLabel": "Search loyal customers",
+    "searchPlaceholder": "Name or phone",
+    "searchSubmit": "Search",
+    "startCta": "Start conversation",
+    "openCta": "Open conversation",
+    "noContactable": "No contactable loyal customers found.",
+    "newUnavailable": "Customers could not be loaded right now.",
+    "unnamedCustomer": "Customer",
+    "startError": {
+      "notContactable": "This customer cannot be contacted right now.",
+      "rateLimited": "Too many new conversations started. Please try again later.",
+      "failed": "The conversation could not be started. Please try again."
+    }
   }
 }

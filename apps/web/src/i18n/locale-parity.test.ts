@@ -1,13 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 
 /**
  * CCP-FINAL-07 (CONT-22): every message file exists in all four locales with the same keys, and each message keeps the same ICU arguments ({name}, plural
  * counts) so a translation can never drop a value or invent one. English is the reference.
  */
 const root = join(__dirname, '../../messages');
-const LOCALES = ['en', 'ar', 'es', 'fr'] as const;
+// I18N-D01: derived from the published contract, so a language added to SUPPORTED_LOCALES is held to full parity automatically.
+const LOCALES = SUPPORTED_LOCALES;
 type Tree = { [k: string]: string | Tree };
 
 function leaves(value: unknown, path: string[] = []): Array<[string, string]> {

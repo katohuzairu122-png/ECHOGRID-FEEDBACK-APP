@@ -1,6 +1,6 @@
 {
   "appName": "Echo Grid",
-  "tagline": "One account. All your loyalties.",
+  "tagline": "One account. Every loyalty.",
   "actions": {
     "save": "Save",
     "cancel": "Cancel",
@@ -34,7 +34,10 @@
     "loading": "Loading your workspace…",
     "community": "Community",
     "surveys": "Surveys",
-    "unreadMessages": "{count, plural, one {# unread message} other {# unread messages}}"
+    "unreadMessages": "{count, plural, one {# unread message} other {# unread messages}}",
+    "back": "Back",
+    "platformConsole": "Platform console",
+    "businessConsole": "Business console"
   },
   "theme": {
     "switchToDay": "Switch to Day mode",
@@ -228,5 +231,6 @@
       "unknown": "Not verified"
     },
     "note": "Decisions are made by assigned reviewers under an approved policy. This page cannot decide, override or change a case."
-  }
+  },
+  "homeLink": "Tentaship home"
 }

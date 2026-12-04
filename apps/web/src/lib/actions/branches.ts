@@ -10,6 +10,9 @@ import { readBranchForm } from '@/lib/branch-form';
 export interface BranchFormState {
   error?: string;
   success?: boolean;
+  /** Set by createBranchAction so the dialog can offer the next step (create a cashier for this branch). */
+  createdBranchId?: string;
+  createdBranchName?: string;
 }
 
 export async function createBranchAction(
@@ -19,8 +22,9 @@ export async function createBranchAction(
   const business = await getActiveBusiness();
   if (!business) return { error: 'No active business.' };
 
+  let created: { id?: string; name?: string } | undefined;
   try {
-    await apiFetch('/branches', {
+    created = await apiFetch<{ id?: string; name?: string }>('/branches', {
       method: 'POST',
       businessId: business.id,
       body: JSON.stringify(readBranchForm(formData)),
@@ -33,7 +37,11 @@ export async function createBranchAction(
   // The client refreshes after receiving this success result. Calling
   // revalidatePath here can fail in the Cloudflare runtime after the branch
   // has already been created, which incorrectly sends the user to the error page.
-  return { success: true };
+  return {
+    success: true,
+    ...(created?.id ? { createdBranchId: created.id } : {}),
+    ...(created?.name ? { createdBranchName: created.name } : {}),
+  };
 }
 
 /**

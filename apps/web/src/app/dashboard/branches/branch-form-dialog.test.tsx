@@ -110,4 +110,31 @@ describe('BranchFormDialog', () => {
     // should never silently close the dialog and lose the user's input.
     expect(screen.getByLabelText('Name')).toHaveValue('New Branch');
   });
+
+  it('CASH-D01: after creating a branch it offers "Create cashier" linking to the loyalty cashier page for that branch', async () => {
+    const user = userEvent.setup();
+    vi.mocked(createBranchAction).mockResolvedValue({ success: true, createdBranchId: 'branch-9', createdBranchName: 'Kampala Road' });
+
+    renderWithIntl(<BranchFormDialog canManageCashiers trigger={<button>+ New branch</button>} />);
+    await user.click(screen.getByRole('button', { name: '+ New branch' }));
+    await user.type(screen.getByLabelText('Name'), 'Kampala Road');
+    await user.click(screen.getByRole('button', { name: 'Create branch' }));
+
+    const link = await screen.findByRole('link', { name: 'Create cashier' });
+    expect(link).toHaveAttribute('href', '/dashboard/loyalty/cashiers?branch=branch-9');
+    expect(screen.getByTestId('branch-next-step')).toBeInTheDocument();
+  });
+
+  it('CASH-D01: without cashier:manage the dialog just closes after creation', async () => {
+    const user = userEvent.setup();
+    vi.mocked(createBranchAction).mockResolvedValue({ success: true, createdBranchId: 'branch-9' });
+
+    renderWithIntl(<BranchFormDialog trigger={<button>+ New branch</button>} />);
+    await user.click(screen.getByRole('button', { name: '+ New branch' }));
+    await user.type(screen.getByLabelText('Name'), 'Kampala Road');
+    await user.click(screen.getByRole('button', { name: 'Create branch' }));
+
+    await waitFor(() => expect(refreshMock).toHaveBeenCalled());
+    expect(screen.queryByTestId('branch-next-step')).not.toBeInTheDocument();
+  });
 });

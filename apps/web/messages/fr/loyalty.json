@@ -19,7 +19,8 @@
       "segments": "Segments",
       "analytics": "Analytique",
       "communications": "Communications",
-      "integrations": "Intégrations"
+      "integrations": "Intégrations",
+      "cashiers": "Caissiers"
     },
     "accounts": {
       "emptyTitle": "Aucun membre pour le moment",

@@ -28,6 +28,7 @@ export async function LoyaltySubnav() {
         ]
       : []),
     ...(reverse ? [{ href: '/dashboard/loyalty/purchases', label: t('purchases') }] : []),
+    ...(access.permissions.has('cashier:manage') ? [{ href: '/dashboard/loyalty/cashiers', label: t('cashiers') }] : []),
     { href: '/dashboard/loyalty/redeem', label: t('redeem') },
     { href: '/dashboard/loyalty/scan', label: t('customerQr') },
     { href: '/dashboard/settlements', label: t('settlements') },

@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy">
       <section>
         <h2>Who we are</h2>
-        <p>Echo Grid is a customer feedback, loyalty, messaging, and analytics service operated by INFINICUS LLC. This policy explains how we handle personal information when businesses, their staff, and their customers use Echo Grid.</p>
+        <p>Tentaship is a customer feedback, loyalty, messaging, and analytics service operated by INFINICUS LLC. This policy explains how we handle personal information when businesses, their staff, and their customers use Tentaship.</p>
       </section>
       <section>
         <h2>Information we collect</h2>
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <li>Account and business information, including names, email addresses, roles, branch details, and account settings.</li>
           <li>Customer information supplied through feedback, loyalty, messaging, and notification features, including responses, ratings, contact details, and message content.</li>
           <li>Service data such as authentication events, audit records, QR scans, device or network-derived fraud signals, and technical logs.</li>
-          <li>Subscription and invoice status received from our payment provider. Echo Grid does not store complete card numbers.</li>
+          <li>Subscription and invoice status received from our payment provider. Tentaship does not store complete card numbers.</li>
         </ul>
       </section>
       <section>
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>How information is shared</h2>
-        <p>We share information with service providers only as needed to operate Echo Grid, including hosting, databases, email, SMS, AI processing, monitoring, and payments. We may also disclose information when required by law, to protect users or the service, or as part of a corporate transaction subject to appropriate safeguards.</p>
+        <p>We share information with service providers only as needed to operate Tentaship, including hosting, databases, email, SMS, AI processing, monitoring, and payments. We may also disclose information when required by law, to protect users or the service, or as part of a corporate transaction subject to appropriate safeguards.</p>
       </section>
       <section>
         <h2>Retention and security</h2>
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Your choices and requests</h2>
-        <p>Depending on where you live, you may have rights to access, correct, export, restrict, object to, or delete personal information. A business using Echo Grid may be responsible for responding to requests concerning customer data it controls. Contact us at <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.</p>
+        <p>Depending on where you live, you may have rights to access, correct, export, restrict, object to, or delete personal information. A business using Tentaship may be responsible for responding to requests concerning customer data it controls. Contact us at <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.</p>
       </section>
       <section>
         <h2>International processing and changes</h2>

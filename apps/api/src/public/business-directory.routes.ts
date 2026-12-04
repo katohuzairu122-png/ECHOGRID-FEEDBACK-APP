@@ -21,9 +21,13 @@ publicBusinessDirectoryRoutes.get('/', async (c) => {
   const q = (c.req.query('q') ?? '').slice(0, MAX_SEARCH_LENGTH);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const names = await createRepositories(db).businesses.listNamesForCustomerDirectory({ search: q });
+    const rawCategory = (c.req.query('category') ?? '').trim().toLowerCase();
+    const category = /^[a-z0-9_]{2,80}$/.test(rawCategory) ? rawCategory : undefined;
+    const list = await createRepositories(db).businesses.listForCustomerDirectory({ search: q, category });
+    // Categories present in this result (from the authoritative taxonomy), so the landing page never invents a classification.
+    const categories = [...new Map(list.flatMap((b) => (b.category ? [[b.category.key, b.category] as const] : []))).values()];
     c.header('Cache-Control', 'public, max-age=60');
-    return ok(c, { businesses: names.map((name) => ({ name })) });
+    return ok(c, { businesses: list, categories });
   } finally {
     c.executionCtx.waitUntil(close());
   }

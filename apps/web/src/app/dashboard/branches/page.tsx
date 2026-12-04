@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { BranchDto } from '@echo-grid-feedback/shared-types';
 import { getActiveBusiness } from '@/lib/business';
 import { apiFetch } from '@/lib/api-client';
+import { getMyAccess } from '@/lib/permissions';
 import { BranchFormDialog } from './branch-form-dialog';
 import { DeleteBranchButton } from './delete-branch-button';
 import { QrCodeDialog } from './qr-code-dialog';
@@ -20,6 +21,7 @@ export default async function BranchesPage() {
   const t = await getTranslations('branches');
 
   const branches = await apiFetch<BranchDto[]>('/branches', { businessId: business.id });
+  const canManageCashiers = (await getMyAccess()).permissions.has('cashier:manage');
 
   return (
     <div className="flex flex-col gap-6">
@@ -28,7 +30,10 @@ export default async function BranchesPage() {
           <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
           <p className="text-sm text-neutral-500">{business.name}</p>
         </div>
-        <BranchFormDialog trigger={<Button type="button">{t('newButton')}</Button>} />
+        <BranchFormDialog
+          canManageCashiers={canManageCashiers}
+          trigger={<Button type="button">{t('newButton')}</Button>}
+        />
       </div>
 
       {branches.length === 0 ? (

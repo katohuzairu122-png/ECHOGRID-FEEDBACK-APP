@@ -14,6 +14,7 @@ import enNotifications from '../messages/en/notifications.json';
 import enPlatform from '../messages/en/platform.json';
 import enMessaging from '../messages/en/messaging.json';
 import enCashier from '../messages/en/cashier.json';
+import enLanding from '../messages/en/landing.json';
 
 /**
  * Test-only message bundle (i18n & Multi-Currency Block 4) -- English
@@ -39,6 +40,7 @@ const messages = {
   platform: enPlatform,
   messaging: enMessaging,
   cashier: enCashier,
+  landing: enLanding,
 };
 
 /**

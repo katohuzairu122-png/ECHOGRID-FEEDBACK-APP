@@ -81,7 +81,7 @@ describe('DashboardNav presentation', () => {
     const bar = container.querySelector('nav[class*="bottomNav"]')!;
     expect(hrefs(bar)).toEqual(['/dashboard/loyalty/scan']);
     expect(hrefs(sidebar)).toEqual(['/dashboard/loyalty/scan', '/support']); // one counter tab: the Cashier app is reached from inside Serve customers
-    await userEvent.setup().click(screen.getByRole('button', { name: 'nav.more' }));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'nav.menuTitle' }));
     const sheet = screen.getByRole('dialog');
     // The cashier app entry is a counter tool, not an administrative destination.
     expect(hrefs(sheet)).toEqual(['/support']);
@@ -109,6 +109,23 @@ describe('DashboardNav presentation', () => {
     for (const href of [...ADMIN, '/dashboard/loyalty/scan'])
       expect(nav.querySelector('a[href="' + href + '"]')).not.toBeInTheDocument();
     expect(container.querySelectorAll('aside form')).toHaveLength(1);
+  });
+
+  it('shows the platform console in the Menu only when the account is a platform admin', async () => {
+    vi.mocked(getMyAccess).mockResolvedValue(owner);
+    const plain = render(await DashboardNav());
+    expect(plain.container.querySelector('aside nav a[href="/platform"]')).not.toBeInTheDocument();
+    plain.unmount();
+    const admin = render(await DashboardNav({ platformConsole: true }));
+    expect(admin.container.querySelector('aside nav a[href="/platform"]')).toBeInTheDocument();
+  });
+
+  it('a cashier gets neither profile nor console', async () => {
+    vi.mocked(getMyAccess).mockResolvedValue(cashier);
+    const { container } = render(await DashboardNav({ platformConsole: true }));
+    const nav = container.querySelector('aside nav')!;
+    expect(nav.querySelector('a[href="/dashboard/profile"]')).not.toBeInTheDocument();
+    expect(nav.querySelector('a[href="/platform"]')).not.toBeInTheDocument();
   });
 
   it('Surveys appears only with survey:view', async () => {
@@ -140,13 +157,13 @@ describe('DashboardNav presentation', () => {
     const sidebar = container.querySelector('aside nav')!;
     const user = userEvent.setup();
     const bar = container.querySelector('nav[class*="bottomNav"]')!;
-    // BCOMM-01: the mobile bar reads Community, Loyalty (customers and rewards live inside it), Feedback, then More.
+    // NAV-D02: the mobile bar reads Community, Loyalty, Messages (directly reachable), then the dedicated Menu.
     expect(Array.from(bar.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
       '/dashboard/community',
       '/dashboard/loyalty',
-      '/dashboard/feedback',
+      '/dashboard/messages',
     ]);
-    await user.click(screen.getByRole('button', { name: 'nav.more' }));
+    await user.click(screen.getByRole('button', { name: 'nav.menuTitle' }));
     const sheet = screen.getByRole('dialog');
     for (const href of [
       '/dashboard/community',
@@ -162,6 +179,7 @@ describe('DashboardNav presentation', () => {
       '/dashboard/settings',
       '/dashboard/settings/team',
       '/dashboard/billing',
+      '/dashboard/profile',
       '/support',
     ]) {
       expect(sidebar.querySelector('a[href="' + href + '"]')).toBeInTheDocument();

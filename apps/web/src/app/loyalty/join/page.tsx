@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { Logo } from '@/components/brand';
+import { HomeLogoLink } from '@/components/brand';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { publicApiFetch } from '@/lib/public-api-client';
 import { BusinessFinder } from './business-finder';
@@ -13,12 +13,20 @@ export const dynamic = 'force-dynamic';
  * and searching public business names. Creating a platform account never creates a business membership.
  * A business membership requires its separately verified QR and explicit join consent.
  */
-export default async function LoyaltyJoinPage() {
+export default async function LoyaltyJoinPage({
+  searchParams,
+}: { searchParams: Promise<{ q?: string; category?: string }> }) {
+  // LP-04: a category chip on the landing page lands here filtered by the SAME public taxonomy key; ?q= preselects a business name.
+  const { q, category } = await searchParams;
+  const categoryKey = typeof category === 'string' && /^[a-z0-9_]{2,80}$/.test(category) ? category : undefined;
+  const initialQuery = typeof q === 'string' ? q.slice(0, 80) : '';
   const t = await getTranslations('loyalty.customer.joinHub');
   let names: string[] = [];
   let loadFailed = false;
   try {
-    const data = await publicApiFetch<{ businesses: { name: string }[] }>('/public/businesses');
+    const data = await publicApiFetch<{ businesses: { name: string }[] }>(
+      categoryKey ? `/public/businesses?category=${encodeURIComponent(categoryKey)}` : '/public/businesses',
+    );
     names = data.businesses.map((b) => b.name);
   } catch {
     loadFailed = true;
@@ -26,7 +34,7 @@ export default async function LoyaltyJoinPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-50 px-4 py-8 sm:px-8">
-      <Logo variant="full" iconSize={40} />
+      <HomeLogoLink iconSize={40} />
       <div className="w-full max-w-xl">
         <h1 className="text-center text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="mt-2 text-center text-sm text-neutral-600">{t('description')}</p>
@@ -55,6 +63,7 @@ export default async function LoyaltyJoinPage() {
           <CardContent>
             <BusinessFinder
               names={names}
+              initialQuery={initialQuery}
               loadFailed={loadFailed}
               labels={{
                 searchLabel: t('searchLabel'),

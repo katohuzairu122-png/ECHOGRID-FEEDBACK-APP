@@ -1,0 +1,71 @@
+import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import type { CurrentUserDto } from '@echo-grid-feedback/shared-types';
+import { LOCALE_LABELS } from '@echo-grid-feedback/shared-types';
+import { getTranslations } from 'next-intl/server';
+import { getActiveBusiness } from '@/lib/business';
+import { apiFetch } from '@/lib/api-client';
+import { getMyAccess } from '@/lib/permissions';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
+import { SettingsForm } from '../settings/settings-form';
+import { ProfileForm } from '../settings/profile-form';
+
+/**
+ * NAV-D01: the dedicated Business Profile. It reuses the existing business record, the existing user profile form
+ * and the existing settings write path (updateBusinessSettingsAction, which the API authorizes with
+ * business:manage_settings). Without that permission the business details are shown read-only.
+ */
+export default async function BusinessProfilePage() {
+  const [business, user, access] = await Promise.all([
+    getActiveBusiness(),
+    apiFetch<CurrentUserDto>('/auth/me'),
+    getMyAccess(),
+  ]);
+  if (!business) redirect('/dashboard');
+  const t = await getTranslations('dashboard.profile');
+  const canEdit = access.permissions.has('business:manage_settings');
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
+        <p className="text-sm text-neutral-500">{t('subtitle')}</p>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('businessTitle')}</CardTitle>
+          <CardDescription>{t('businessDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {canEdit ? (
+            <SettingsForm business={business} />
+          ) : (
+            <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+              <div><dt className="text-neutral-500">{t('name')}</dt><dd>{business.name}</dd></div>
+              <div><dt className="text-neutral-500">{t('language')}</dt><dd>{LOCALE_LABELS[business.defaultLocale]}</dd></div>
+              <div><dt className="text-neutral-500">{t('currency')}</dt><dd>{business.defaultCurrency}</dd></div>
+              <div><dt className="text-neutral-500">{t('timezone')}</dt><dd>{business.defaultTimezone}</dd></div>
+            </dl>
+          )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('accountTitle')}</CardTitle>
+          <CardDescription>{t('accountDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ProfileForm user={user} />
+        </CardContent>
+      </Card>
+
+      <p className="text-sm">
+        <Link href="/dashboard/settings" className="underline underline-offset-4">
+          {t('moreSettings')}
+        </Link>
+      </p>
+    </div>
+  );
+}

@@ -12,3 +12,4 @@ export * from './badge';
 export * from './progress';
 export * from './sentiment-trend-chart';
 export * from './switch';
+export * from './timezone-select';

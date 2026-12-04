@@ -22,7 +22,10 @@
     "serve": "Serve customers",
     "cashierApp": "Cashier app",
     "surveys": "Surveys",
-    "community": "Community"
+    "community": "Community",
+    "menuTitle": "Menu",
+    "profile": "Profile",
+    "platformConsole": "Platform console"
   },
   "home": {
     "branchesTitle": "Branches",
@@ -78,7 +81,9 @@
     "profileSuccess": "Profile saved.",
     "closureTitle": "Close this business",
     "closureDescription": "Request that this business be closed. Nothing is deleted or changed by a request.",
-    "closureLink": "Review and request closure"
+    "closureLink": "Review and request closure",
+    "timezoneSearchLabel": "Search time zones",
+    "timezoneSearchPlaceholder": "Type a city or region"
   },
   "impersonationBanner": {
     "label": "Impersonating —",
@@ -91,8 +96,6 @@
     "openingPortal": "Opening…",
     "plansTitle": "Plans",
     "plansDescription": "Change plan any time -- your new plan takes effect immediately.",
-    "responsesUsed": "{used} of {limit} responses used this month",
-    "responsesQueued": "{count} responses queued — upgrade within 7 days to unlock them",
     "unlimited": "Unlimited",
     "status": {
       "trialing": "Trial",
@@ -110,19 +113,19 @@
       "catalog": {
         "free": {
           "name": "Free",
-          "description": "Explore Echo Grid with a small monthly feedback allowance."
+          "description": "Explore Tentaship loyalty for a single location."
         },
         "starter": {
           "name": "Starter",
-          "description": "For one location ready to collect feedback every day."
+          "description": "For one location ready to run a loyalty programme every day."
         },
         "growth": {
           "name": "Growth",
-          "description": "For growing teams managing feedback across several locations."
+          "description": "For growing teams running loyalty across several locations."
         },
         "business": {
           "name": "Business",
-          "description": "For established multi-location teams that need higher limits and AI insights."
+          "description": "For established multi-location teams that need higher limits and advanced insights."
         },
         "enterprise": {
           "name": "Enterprise",
@@ -138,8 +141,6 @@
       "subscribeMonthly": "Subscribe monthly",
       "subscribeYearly": "Subscribe yearly",
       "starting": "Starting…",
-      "limitedResponses": "{count} responses per month",
-      "unlimitedResponses": "Custom response allowance",
       "customPrice": "Custom pricing",
       "contactSales": "Contact sales",
       "freePrice": "Free"
@@ -159,7 +160,8 @@
       "linkTitle": "Partner Program",
       "linkDescription": "View the current Partner Program terms (read-only).",
       "linkCta": "View terms"
-    }
+    },
+    "planAllowances": "Plan allowances"
   },
   "overview": {
     "title": "Business Overview",
@@ -303,5 +305,18 @@
       "PERMISSION_DENIED": "Only the business owner can do this.",
       "generic": "We could not complete that. Nothing was changed. Please try again."
     }
+  },
+  "profile": {
+    "title": "Business profile",
+    "subtitle": "Your business details and your own account.",
+    "businessTitle": "Business details",
+    "businessDescription": "Name, language, currency and time zone used across your workspace.",
+    "name": "Business name",
+    "language": "Language",
+    "currency": "Currency",
+    "timezone": "Time zone",
+    "accountTitle": "Your account",
+    "accountDescription": "Your name and contact number. Your sign-in email cannot be changed here.",
+    "moreSettings": "More business settings"
   }
 }

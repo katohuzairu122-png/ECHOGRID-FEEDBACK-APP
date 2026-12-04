@@ -166,12 +166,15 @@ function CredentialNotice({ credential, onDismiss }: { credential: NonNullable<C
   );
 }
 
-function CreateForm({ branches, onCredential }: { branches: CashierBranchOption[]; onCredential: (c: NonNullable<CashierAccountsActionState['credential']>) => void }) {
+function CreateForm({ branches, onCredential, initialBranchId }: { branches: CashierBranchOption[]; initialBranchId?: string; onCredential: (c: NonNullable<CashierAccountsActionState['credential']>) => void }) {
   const t = useTranslations('cashier.dashboard.accounts.create');
   const errors = useTranslations('cashier.dashboard.accounts.errors');
   const [name, setName] = useState('');
   // Every branch starts ticked: with one branch there is nothing to choose, with several the owner only unticks what does not apply.
-  const [ids, setIds] = useState<string[]>(branches.map((b) => b.id));
+  // CASH-D01: arriving from "create a cashier" after branch creation preselects just that branch.
+  const [ids, setIds] = useState<string[]>(
+    initialBranchId && branches.some((b) => b.id === initialBranchId) ? [initialBranchId] : branches.map((b) => b.id),
+  );
   const [open, setOpen] = useState(false);
   const [problem, setProblem] = useState<'name' | 'branches' | 'password' | null>(null);
   const [cashierPassword, setCashierPassword] = useState('');
@@ -428,8 +431,8 @@ function AccountRow({ account, branches }: {
   );
 }
 
-export function CashierAccountsView({ accounts, code, branches }: {
-  accounts: CashierAccountDto[]; code: CashierBusinessCodeDto; branches: CashierBranchOption[];
+export function CashierAccountsView({ accounts, code, branches, initialBranchId }: {
+  accounts: CashierAccountDto[]; code: CashierBusinessCodeDto; branches: CashierBranchOption[]; initialBranchId?: string;
 }) {
   const t = useTranslations('cashier.dashboard.accounts');
   const [credential, setCredential] = useState<NonNullable<CashierAccountsActionState['credential']> | null>(null);
@@ -450,7 +453,7 @@ export function CashierAccountsView({ accounts, code, branches }: {
         <p className="font-mono text-lg" data-testid="business-code">{code.cashierCode ?? t('code.none')}</p>
       </section>
 
-      <CreateForm branches={branches} onCredential={setCredential} />
+      <CreateForm branches={branches} onCredential={setCredential} {...(initialBranchId ? { initialBranchId } : {})} />
 
       <section aria-labelledby="list-title" className="space-y-3">
         <h2 id="list-title" className="text-lg font-semibold">{t('list.title')}</h2>

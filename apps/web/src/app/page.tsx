@@ -15,6 +15,13 @@ import {
 } from '@/components/landing/product-previews';
 import styles from '@/components/landing/landing.module.css';
 import { LANDING_PLANS } from '@/components/landing/landing-plans';
+import { SupportChannels } from '@/components/legal/support-channels';
+import { HeroEntry } from '@/components/landing/hero-entry';
+import { BusinessShowcase } from '@/components/landing/business-showcase';
+import { Journey } from '@/components/landing/journey';
+import { WalletDemo } from '@/components/landing/wallet-demo';
+import { CommunityPresentation } from '@/components/landing/community-presentation';
+import lp from '@/components/landing/landing-lp.module.css';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 const FEATURE_ICONS = ['qr', 'star', 'chat', 'chart', 'bell', 'shield'] as const;
@@ -27,6 +34,7 @@ export default async function RootPage() {
   await keepStaffSurfacesOffCashierHost();
   if (await hasSession()) redirect('/dashboard');
   const t = await getTranslations('landing.marketing');
+  const lp_t = await getTranslations('landing.lp');
   const copy: PreviewCopy = {
     example: t('preview.example'),
     customer: t('preview.customer'),
@@ -123,6 +131,7 @@ export default async function RootPage() {
               <span>{t('hero.accent')}</span>
             </h1>
             <p>{t('hero.description')}</p>
+            <HeroEntry />
             <div className={styles.ctaRow}>
               {cta(t('startFree'))}
               <a href="#how-it-works" className={styles.outlineCta}>
@@ -145,6 +154,9 @@ export default async function RootPage() {
           </div>
         </section>
       </div>
+      <div className={lp.lp}>
+        <BusinessShowcase />
+      </div>
       <section
         id="features"
         className={`${styles.section} ${styles.features}`}
@@ -163,6 +175,19 @@ export default async function RootPage() {
             </article>
           ))}
         </div>
+      </section>
+      <section id="journey" className={`${lp.lp} ${lp.section}`} aria-labelledby="lp-journey-title">
+        <div className={lp.heading}>
+          <h2 id="lp-journey-title">{lp_t('journey.title')}</h2>
+        </div>
+        <Journey />
+      </section>
+      <section id="wallet" className={`${lp.lp} ${lp.section} ${lp.surface}`} aria-labelledby="lp-wallet-title">
+        <div className={lp.heading}>
+          <h2 id="lp-wallet-title">{lp_t('wallet.title')}</h2>
+          <p>{lp_t('wallet.subtitle')}</p>
+        </div>
+        <WalletDemo />
       </section>
       <section
         id="businesses"
@@ -191,6 +216,7 @@ export default async function RootPage() {
           </div>
         </div>
       </section>
+      <div className={lp.lp}><CommunityPresentation /></div>
       <section
         id="how-it-works"
         className={`${styles.section} ${styles.process}`}
@@ -349,6 +375,7 @@ export default async function RootPage() {
             </Link>
           ))}
         </nav>
+        <SupportChannels heading={t('footer.channels')} className={styles.footerChannels} />
         <p>{t('footer.copyright')}</p>
       </footer>
     </main>

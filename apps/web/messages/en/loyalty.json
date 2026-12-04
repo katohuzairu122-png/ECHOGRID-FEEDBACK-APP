@@ -19,7 +19,8 @@
       "segments": "Segments",
       "analytics": "Analytics",
       "communications": "Communications",
-      "integrations": "Integrations"
+      "integrations": "Integrations",
+      "cashiers": "Cashiers"
     },
     "accounts": {
       "emptyTitle": "No loyalty members yet",

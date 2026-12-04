@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@/components/brand';
 import { buttonVariants } from '@/components/ui';
+import { SupportChannels } from '@/components/legal/support-channels';
 
 const SUPPORT_EMAIL = 'support@echo-grid.uk';
 
@@ -28,6 +29,7 @@ export default function SupportPage() {
             Email {SUPPORT_EMAIL}
           </a>
         </div>
+        <SupportChannels heading="Chat and follow us" className="mt-6 rounded-xl border border-neutral-200 p-5" />
         <nav aria-label="Support links" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <Link href="/privacy" className="text-brand-700 underline">Privacy</Link>
           <Link href="/terms" className="text-brand-700 underline">Terms</Link>

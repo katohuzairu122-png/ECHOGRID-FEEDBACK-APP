@@ -1,6 +1,6 @@
 {
   "appName": "Echo Grid",
-  "tagline": "Una cuenta. Todos tus programas de fidelidad.",
+  "tagline": "Una cuenta. Cada programa de fidelidad.",
   "actions": {
     "save": "Guardar",
     "cancel": "Cancelar",
@@ -34,7 +34,10 @@
     "loading": "Cargando tu espacio…",
     "community": "Comunidad",
     "surveys": "Encuestas",
-    "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}"
+    "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}",
+    "back": "Atrás",
+    "platformConsole": "Consola de plataforma",
+    "businessConsole": "Consola del negocio"
   },
   "theme": {
     "switchToDay": "Cambiar al modo día",
@@ -228,5 +231,6 @@
       "unknown": "No verificado"
     },
     "note": "Las decisiones las toman revisores asignados conforme a una política aprobada. Esta página no puede decidir, anular ni modificar un caso."
-  }
+  },
+  "homeLink": "Inicio de Tentaship"
 }

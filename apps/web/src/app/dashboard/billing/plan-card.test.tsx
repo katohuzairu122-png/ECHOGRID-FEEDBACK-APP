@@ -32,12 +32,12 @@ function renderArabic(plan: SubscriptionPlanDto) {
 }
 
 describe('PlanCard Arabic display', () => {
-  it('translates the affordable catalog and displays its response allowance', () => {
+  it('translates the affordable catalog and no longer shows a feedback response allowance', () => {
     renderArabic(starter);
 
     expect(screen.getByText('الانطلاق')).toBeInTheDocument();
-    expect(screen.getByText('لموقع واحد جاهز لجمع ملاحظات العملاء يوميًا.')).toBeInTheDocument();
-    expect(screen.getByText('1000 استجابة شهريًا')).toBeInTheDocument();
+    expect(screen.getByText('لموقع واحد جاهز لتشغيل برنامج ولاء كل يوم.')).toBeInTheDocument();
+    expect(screen.queryByText(/1000/)).not.toBeInTheDocument();
     expect(screen.getByText(/USD\s*9\.00/)).toHaveAttribute('dir', 'ltr');
     expect(screen.getByRole('button', { name: /USD\s*90\.00/ })).toBeInTheDocument();
   });

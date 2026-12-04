@@ -34,12 +34,12 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
     });
     if (width < 1024) {
       const bottom = page.getByRole('navigation', { name: 'Business workspace', exact: true });
-      // BCOMM-01: the bar shows Community, Loyalty and Feedback (customers and rewards live inside Loyalty); the Overview is in More.
+      // BCOMM-01 + NAV-D02: the bar shows Community, Loyalty and Messages, then the dedicated Menu; the Overview is in the Menu.
       await expect(bottom.getByRole('link')).toHaveCount(3);
       await expect(bottom.getByRole('link', { name: 'Community', exact: true })).toBeVisible();
-      const more = bottom.getByRole('button', { name: 'More', exact: true });
+      const more = bottom.getByRole('button', { name: 'Menu', exact: true });
       await more.click();
-      const sheet = page.getByRole('dialog', { name: 'More' });
+      const sheet = page.getByRole('dialog', { name: 'Menu' });
       await expect(
         sheet.getByRole('link', { name: 'Business Overview', exact: true }),
       ).toHaveAttribute('aria-current', 'page');
@@ -56,8 +56,13 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
   }
   await page.setViewportSize({ width: 360, height: 900 });
   await collapseDevelopmentBadge(page);
+  // NAV-D02: Feedback is reached from the Menu (Messages is the pinned third bar item).
   await page
     .getByRole('navigation', { name: 'Business workspace', exact: true })
+    .getByRole('button', { name: 'Menu', exact: true })
+    .click();
+  await page
+    .getByRole('dialog', { name: 'Menu' })
     .getByRole('link', { name: 'Feedback', exact: true })
     .click();
   await expect(page).toHaveURL(/\/dashboard\/feedback$/);

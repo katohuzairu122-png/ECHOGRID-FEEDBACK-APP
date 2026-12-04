@@ -6,15 +6,26 @@ import { getActiveBusiness } from '@/lib/business';
 import { apiFetch } from '@/lib/api-client';
 import { classifyMessagesError } from './messages-error';
 import { MessagesFailureNotice } from './messages-failure-notice';
+import { NewConversation } from './new-conversation';
+import { getMyAccess } from '@/lib/permissions';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 
 /** Staff landing page for Messages -- the conversation list, same card-list
  * shape as dashboard/loyalty/page.tsx's accounts list. */
-export default async function MessagesPage() {
+export default async function MessagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; startError?: string }>;
+}) {
+  const { q, startError } = await searchParams;
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
 
   const format = await getFormatter();
+  const canStart = (await getMyAccess()).permissions.has('messages:send');
+  const newConversation = canStart ? (
+    <NewConversation businessId={business.id} query={(q ?? '').slice(0, 100)} startError={startError} />
+  ) : null;
   const t = await getTranslations('messaging.staff');
 
   // A failed read is shown as an explicit state, never as an empty list or an unhandled crash.
@@ -49,6 +60,8 @@ export default async function MessagesPage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-500">{business.name}</p>
       </div>
+
+      {newConversation}
 
       {conversations.length === 0 ? (
         <Card>

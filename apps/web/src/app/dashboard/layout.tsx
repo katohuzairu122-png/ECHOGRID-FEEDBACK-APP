@@ -7,6 +7,10 @@ import { BusinessSwitcher } from './business-switcher';
 import { getBusinesses, getActiveBusinessQuiet } from '@/lib/business';
 import { DashboardNav } from './dashboard-nav';
 import { ImpersonationBanner } from './impersonation-banner';
+import { getCurrentUser } from '@/lib/platform';
+import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
+import { COMMUNITY_HOME, OVERVIEW_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
+import { ConsoleButton } from '@/components/workspace/console-button';
 
 /**
  * Defense-in-depth: middleware.ts already redirects unauthenticated
@@ -28,19 +32,33 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const impersonating = await isImpersonating();
   const t = await getTranslations('common.workspace');
-  const [businesses, business] = await Promise.all([
+  const [businesses, business, user, access] = await Promise.all([
     getBusinesses().catch(() => []),
     getActiveBusinessQuiet(),
+    getCurrentUser().catch(() => null),
+    getMyAccess(),
   ]);
+  // NAV-D03: Console routes by authenticated account: platform admins to /platform, business staff to the business console.
+  const kind = classifyWorkspace(access);
+  const platformConsole = Boolean(user?.platformRole);
+  const home =
+    kind === 'cashier' ? CASHIER_HOME : canViewCommunityHub(access) ? COMMUNITY_HOME : OVERVIEW_HOME;
 
   return (
     <WorkspaceShell
-      navigation={<DashboardNav />}
+      navigation={<DashboardNav platformConsole={platformConsole} />}
+      back={{ home, label: t('back') }}
       skipLabel={t('skip')}
       context={
         <>
           <p className="text-sm font-semibold">{business?.name ?? t('business')}</p>
           {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
+          {kind === 'management' && (
+            <ConsoleButton
+              href={platformConsole ? '/platform' : OVERVIEW_HOME}
+              label={platformConsole ? t('platformConsole') : t('businessConsole')}
+            />
+          )}
         </>
       }
     >
