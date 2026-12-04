@@ -62,7 +62,7 @@ for (const locale of ['en', 'ar'] as const) {
   const branches = rtl ? branchesAr : branchesEn;
   const feedback = rtl ? feedbackAr : feedbackEn;
   const messages = (rtl ? loyaltyAr : loyaltyEn).customer.messages;
-  const { more, close } = dashboardMessages.nav;
+  const { menuTitle: more, close } = dashboardMessages.nav; // NAV-D02: the mobile control is the dedicated Menu
 
   test(`${locale} signup, form setup, and Feedback Inbox history`, async ({ page, context }) => {
     const slug = 'w4-' + randomUUID();
