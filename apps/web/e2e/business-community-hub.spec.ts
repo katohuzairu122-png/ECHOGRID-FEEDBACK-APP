@@ -142,7 +142,7 @@ test('an owner lands on the Community hub; it is honest while Community is disab
   expect(errors).toEqual([]);
 });
 
-test('mobile: the bar reads Community, Loyalty, Feedback and More; the Overview is in More; nothing overflows', async ({ page }, testInfo) => {
+test('mobile: the bar reads Community, Loyalty, Messages and Menu; the Overview is in the Menu; nothing overflows', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/dashboard');
   await collapseDevelopmentBadge(page);
@@ -151,11 +151,11 @@ test('mobile: the bar reads Community, Loyalty, Feedback and More; the Overview 
   await expect(bottom.getByRole('link')).toHaveCount(3);
   await expect(bottom.getByRole('link', { name: 'Community', exact: true })).toHaveAttribute('aria-current', 'page');
   await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toBeVisible();
-  await expect(bottom.getByRole('link', { name: 'Feedback', exact: true })).toBeVisible();
+  await expect(bottom.getByRole('link', { name: 'Messages', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('community-home-mobile.png'), fullPage: true });
-  await bottom.getByRole('button', { name: 'More', exact: true }).click();
-  const sheet = page.getByRole('dialog', { name: 'More' });
+  await bottom.getByRole('button', { name: 'Menu', exact: true }).click();
+  const sheet = page.getByRole('dialog', { name: 'Menu' });
   await sheet.getByRole('link', { name: 'Business Overview', exact: true }).click();
   await expect(page).toHaveURL('/dashboard/overview');
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
