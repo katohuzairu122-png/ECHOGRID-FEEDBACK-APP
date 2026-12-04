@@ -9,6 +9,7 @@ import {
   businessPublicProfiles,
 } from '../db/schema/business-profiles';
 import { businessAssets } from '../db/schema/business-assets';
+import { businessVerifications } from '../db/schema/business-verification';
 import { loyaltyCardDesigns } from '../db/schema/loyalty-card-designs';
 import { loyaltyRewards } from '../db/schema/loyalty-rewards';
 import { resolveActiveProgramme } from '../loyalty/programs/program.service';
@@ -35,6 +36,8 @@ export type PublicProfileCard = {
   countryCode: string | null;
   /** The business has an active loyalty QR code: joining still happens through it (existing /loyalty/:token flow). */
   joinable: boolean;
+  /** OD-33: true only while the business is currently `verified` by the platform (the same source as B2B eligibility). Removed the moment verification is lost. */
+  verified: boolean;
 };
 export type PublicProfileLocation = { kind: string; label: string; countryCode: string | null; city: string | null; region: string | null; streetAddress: string | null };
 /** Visual keys of a published card design only: no asset ids, no storage keys, no balances, no customer data (CCP-04 designs carry none). */
@@ -51,8 +54,8 @@ export type PublicProfile = PublicProfileCard & {
   /** Only what the business explicitly published. */
   contact: { email: string | null; phone: string | null };
   programme: PublicProgramme | null;
-  /** No authoritative business-verification source exists yet (B2B_VERIFICATION_UNAVAILABLE): always null, never inferred. */
-  verification: null;
+  /** OD-33: the platform-administered verification, present only while currently verified (never inferred, never self-declared). */
+  verification: { status: 'verified'; verifiedAt: string } | null;
   description: string | null;
   websiteUrl: string | null;
   brandColorKey: string | null;
@@ -115,6 +118,15 @@ async function tableExists(db: Database, name: string): Promise<boolean> {
   return (res.rows as { present: boolean }[])[0]?.present === true;
 }
 
+/** Businesses among `ids` that are verified AND unexpired right now. Absent verification tables (migration 0135 not applied) mean nobody is verified. */
+async function loadVerified(db: Database, ids: string[]): Promise<Map<string, Date>> {
+  if (ids.length === 0 || !(await tableExists(db, 'business_verifications'))) return new Map();
+  const rows = await db.select({ id: businessVerifications.businessId, at: businessVerifications.verifiedAt, exp: businessVerifications.expiresAt }).from(businessVerifications)
+    .where(and(inArray(businessVerifications.businessId, ids), eq(businessVerifications.state, 'verified')));
+  const now = Date.now();
+  return new Map(rows.filter((r) => r.at !== null && (r.exp === null || r.exp.getTime() > now)).map((r) => [r.id, r.at as Date]));
+}
+
 /** Presentation rows exist only after migration 0134; until then every profile simply has none. */
 async function loadPresentation(db: Database, row: Row) {
   if (!(await tableExists(db, 'business_profile_revision_presentation'))) return null;
@@ -161,6 +173,7 @@ async function loadProgramme(db: Database, businessId: string, currency: string,
 async function hydrate(db: Database, rows: Row[], locale: string, withLocations: boolean, designsEnabled = false) {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.revisionId);
+  const verified = await loadVerified(db, rows.map((r) => r.businessId));
   const texts = await db.select().from(businessProfileRevisionTranslations).where(inArray(businessProfileRevisionTranslations.revisionId, ids));
   const locs = await db
     .select()
@@ -186,6 +199,7 @@ async function hydrate(db: Database, rows: Row[], locale: string, withLocations:
       city: first?.city ?? null,
       countryCode: first?.countryCode ?? null,
       joinable: r.joinable === true,
+      verified: verified.has(r.businessId),
     };
     const extra = extras[i];
     const full: PublicProfile = {
@@ -196,7 +210,7 @@ async function hydrate(db: Database, rows: Row[], locale: string, withLocations:
       social: extra?.pres?.social ?? [],
       contact: extra?.pres?.contact ?? { email: null, phone: null },
       programme: extra?.programme ?? null,
-      verification: null,
+      verification: verified.has(r.businessId) ? { status: 'verified' as const, verifiedAt: (verified.get(r.businessId) as Date).toISOString() } : null,
       description: text.description,
       websiteUrl: r.websiteUrl,
       brandColorKey: r.brandColorKey,
@@ -224,7 +238,7 @@ export async function listPublishedProfiles(
   return matched
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, Math.min(Math.max(options.limit ?? 100, 1), 100))
-    .map(({ handle, name, summary, category, logoKey, city, countryCode, joinable }) => ({ handle, name, summary, category, logoKey, city, countryCode, joinable }));
+    .map(({ handle, name, summary, category, logoKey, city, countryCode, joinable, verified }) => ({ handle, name, summary, category, logoKey, city, countryCode, joinable, verified }));
 }
 
 export async function getPublishedProfile(db: Database, handle: string, locale: string, options: { cardDesignsEnabled?: boolean } = {}): Promise<PublicProfile | null> {

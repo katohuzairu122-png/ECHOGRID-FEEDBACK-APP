@@ -308,6 +308,21 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_verification_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "OD-33 append-only decision history: rows are inserted by the verification service and read for review; UPDATE and DELETE are refused by trigger so they are not granted"
+    },
+    "business_verification_evidence": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "OD-33 private document registry metadata: pending rows are inserted, validation marks them ready or removed (updates); rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "business_verifications": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "OD-33 current verification state: created lazily, advanced by the verification service under the transition guard; rows are never deleted (trigger) so DELETE is not granted"
+    },
     "businesses": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

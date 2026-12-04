@@ -45,7 +45,8 @@ export class B2bPartnerMarketingService {
     tx: Parameters<Parameters<Database['transaction']>[0]>[0],
     partnership: { businessAId: string; businessBId: string; status: string },
   ) {
-    requireAuthoritativeB2bVerification();
+    await requireAuthoritativeB2bVerification(tx, partnership.businessAId);
+    await requireAuthoritativeB2bVerification(tx, partnership.businessBId);
     if (partnership.status !== 'active') {
       throw new AppError('An active partnership is required.', 409, 'B2B_PARTNERSHIP_INACTIVE');
     }

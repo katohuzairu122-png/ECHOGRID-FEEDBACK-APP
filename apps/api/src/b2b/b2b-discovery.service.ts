@@ -26,7 +26,7 @@ export class B2bDiscoveryService {
     limit: number;
     offset: number;
   }) {
-    requireAuthoritativeB2bVerification();
+    await requireAuthoritativeB2bVerification(this.db, input.businessId);
     const [caller] = await this.db
       .select({ id: b2bParticipations.id })
       .from(b2bParticipations)
@@ -147,7 +147,7 @@ export class B2bDiscoveryService {
   }
 
   async profile(input: { businessId: string; handle: string }) {
-    requireAuthoritativeB2bVerification();
+    await requireAuthoritativeB2bVerification(this.db, input.businessId);
     const [caller] = await this.db
       .select({ id: b2bParticipations.id })
       .from(b2bParticipations)

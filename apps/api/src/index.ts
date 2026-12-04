@@ -75,6 +75,8 @@ import { platformOpsRoutes } from './platform/ops.routes';
 import { platformMessagingPolicyRoutes } from './platform/messaging-policy.routes';
 import { platformBusinessProfileModerationRoutes } from './platform/business-profile-moderation.routes';
 import { businessProfileRoutes } from './business-profile/business-profile.routes';
+import { businessVerificationRoutes, platformBusinessVerificationRoutes } from './business-verification/business-verification.routes';
+import { sweepExpiredVerifications } from './business-verification/business-verification.service';
 import { internalStripeReadAdminRoutes } from './internal/stripe-read-admin.routes';
 import { platformOrphanSettlementRoutes } from './platform/orphan-settlement.routes';
 import { billingRoutes } from './billing/billing.routes';
@@ -234,6 +236,7 @@ api.route('/customer-profile', customerProfileRoutes);
 api.route('/business-appearance', businessAppearanceRoutes);
 // A11: business side of the BDPN public profile workflow (draft, submit, withdraw, republish).
 api.route('/business-profile', businessProfileRoutes);
+api.route('/business-verification', businessVerificationRoutes);
 api.route('/customer-identity-links', customerIdentityLinkRoutes);
 api.route('/identity-links', staffIdentityLinkRoutes);
 api.route('/consents', consentRoutes);
@@ -304,6 +307,7 @@ api.route('/platform/audit-log', platformAuditLogRoutes);
 api.route('/platform/messaging-policy', platformMessagingPolicyRoutes);
 // A11: platform review of submitted public profiles.
 api.route('/platform/business-profiles', platformBusinessProfileModerationRoutes);
+api.route('/platform/business-verifications', platformBusinessVerificationRoutes);
 // Billing Block 10 -- two files, one prefix each, same split precedent as
 // businesses/audit-log above.
 api.route('/platform/billing/plans', platformBillingPlansRoutes);
@@ -647,6 +651,17 @@ async function scheduled(event: ScheduledController, env: Bindings, ctx: Executi
           detail: { cron: event.cron },
         },
         () => sweepExpiredOrphanSettlements(env),
+      ),
+    );
+    // OD-33: records the `expire` decision for lapsed verifications (a no-op until migration 0135 is applied). Its own waitUntil, alerted by name.
+    ctx.waitUntil(
+      alertOnFailure(
+        env,
+        { event: 'cron.verification_expiry_sweep_failed', severity: 'warning', message: 'The business verification expiry sweep failed.', detail: { cron: event.cron } },
+        async () => {
+          const { db, close } = await createDb(env.HYPERDRIVE);
+          try { await sweepExpiredVerifications(db); } finally { await close(); }
+        },
       ),
     );
     // CONT-14: a no-op unless AUTOMATION_ENABLED is exactly "true"; synthetic executor only. Its own waitUntil so it can never stop the sweeps above.

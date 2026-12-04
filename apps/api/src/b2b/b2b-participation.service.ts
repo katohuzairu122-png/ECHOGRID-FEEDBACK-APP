@@ -46,7 +46,7 @@ async function digestTerms(text: string): Promise<string> {
 export class B2bParticipationService {
   constructor(
     private readonly db: Database,
-    private readonly requireBusinessVerification = requireAuthoritativeB2bVerification,
+    private readonly requireBusinessVerification: (businessId: string) => Promise<void> = (businessId) => requireAuthoritativeB2bVerification(db, businessId),
   ) {}
 
   private async requireActivePlatformAdmin(tx: Pick<Database, 'query'>, userId: string) {
@@ -390,7 +390,7 @@ export class B2bParticipationService {
     termsVersion: string;
     acceptanceRef: string;
   }) {
-    this.requireBusinessVerification();
+    await this.requireBusinessVerification(input.businessId);
     return this.db.transaction(async (tx) => {
       await this.requireActivePlatformAdmin(tx, input.platformAdminId);
       const [business] = await tx

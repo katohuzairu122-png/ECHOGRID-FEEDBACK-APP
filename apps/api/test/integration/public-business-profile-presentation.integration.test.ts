@@ -123,7 +123,7 @@ describe.skipIf(!databaseUrl)('public business profile presentation (integration
     const detail = (await get<Record<string, unknown>>(`/${handle}`)).data!;
     expect(Object.keys(detail).sort()).toEqual([
       'category', 'city', 'contact', 'countryCode', 'coverAssetId', 'description', 'handle', 'hours', 'joinable', 'locale', 'locations', 'logoAssetId', 'logoKey',
-      'name', 'programme', 'publishedAt', 'social', 'summary', 'verification', 'websiteUrl', 'brandColorKey',
+      'name', 'programme', 'publishedAt', 'social', 'summary', 'verification', 'verified', 'websiteUrl', 'brandColorKey',
     ].sort());
     const json = JSON.stringify(detail);
     expect(json).not.toContain(businessId);
