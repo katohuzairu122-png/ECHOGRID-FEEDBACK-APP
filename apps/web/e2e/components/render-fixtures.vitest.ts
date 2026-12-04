@@ -70,8 +70,8 @@ const IMG = {
   product: svg('<rect width="120" height="120" rx="16" fill="#fde68a"/><path d="M30 50h50v30a18 18 0 01-18 18H48a18 18 0 01-18-18zM80 56h8a8 8 0 010 18h-8" fill="none" stroke="#7c2d12" stroke-width="7" stroke-linecap="round"/>', 120, 120),
 };
 const STAMP_IMG = {
-  earnedStamp: svg('<circle cx="32" cy="32" r="29" fill="#f5c542"/><path d="M20 26h20v14a8 8 0 01-8 8h-4a8 8 0 01-8-8zM40 29h4a4 4 0 010 9h-4" fill="none" stroke="#1f3d36" stroke-width="4" stroke-linecap="round"/>', 64, 64),
-  unearnedStamp: svg('<circle cx="32" cy="32" r="29" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="5 5"/><path d="M20 26h20v14a8 8 0 01-8 8h-4a8 8 0 01-8-8z" fill="none" stroke="#9ca3af" stroke-width="3"/>', 64, 64),
+  earnedStamp: svg('<circle cx="32" cy="32" r="29" fill="#f97316"/><path d="M32 14l5.5 11.2 12.3 1.8-8.9 8.7 2.1 12.3L32 42.2 21 48l2.1-12.3-8.9-8.7 12.3-1.8z" fill="#ffffff"/>', 64, 64),
+  unearnedStamp: svg('<circle cx="32" cy="32" r="29" fill="none" stroke="#9ca3af" stroke-width="3" stroke-dasharray="5 5"/><path d="M32 14l5.5 11.2 12.3 1.8-8.9 8.7 2.1 12.3L32 42.2 21 48l2.1-12.3-8.9-8.7 12.3-1.8z" fill="none" stroke="#9ca3af" stroke-width="2.5"/>', 64, 64),
 };
 const imgFace = (state: 'in_progress' | 'reward_ready', layout: CardFaceDesign['layout']) => createElement(LoyaltyCardFace, {
   design: lp01Design('classic', { layout, showQr: false }), state, stamps: state === 'reward_ready' ? 5 : 3, threshold: 5, images: IMG,
@@ -137,7 +137,7 @@ describe('render static fixtures for the real-browser spec', () => {
         const T = (name: string, body: React.ReactElement) => writeFileSync(path.join(FIXTURE_DIR, `accept-${name}-${locale}-${theme}.html`), page(locale, body, theme));
         const g2 = (a: React.ReactElement, b: React.ReactElement) => createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, createElement('div', { key: 'a', 'data-testid': 'accept-cell' }, a), createElement('div', { key: 'b', 'data-testid': 'accept-cell' }, b));
         const banner = (extra: Partial<CardFaceDesign> = {}) => lp01Design('classic', { layout: 'banner', ...extra });
-        const labelsFor = (st: 'in_progress' | 'reward_ready') => ({ count: '3 of 5 stamps', reward: 'Free coffee', state: st === 'reward_ready' ? 'Reward ready' : 'Collecting', poweredBy: 'Powered by Tentaship' });
+        const labelsFor = (st: 'in_progress' | 'reward_ready') => ({ count: st === 'reward_ready' ? '5 of 5 stamps' : '3 of 5 stamps', reward: 'Free coffee', state: st === 'reward_ready' ? 'Reward ready' : 'Collecting', poweredBy: 'Powered by Tentaship' });
         T('lp01', g2(createElement(CustomerProgrammeCard, { card: lp01Card(banner(), 3, 0, false) }), createElement(LoyaltyCardFace, { design: banner(), state: 'reward_ready', stamps: 5, threshold: 5, images: { ...IMG, ...STAMP_IMG }, labels: labelsFor('reward_ready') })));
         T('lp02', g2(ptsCard('bold', 60), ptsCard('bold', 120, true)));
         T('lp03', g2(ptsCard('fresh', 0), ptsCard('fresh', 60, false, true)));
