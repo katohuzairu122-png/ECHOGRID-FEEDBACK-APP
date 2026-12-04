@@ -318,6 +318,47 @@
           "body": "Récompenses parrainées par des entreprises participantes."
         }
       }
+    },
+    "acquisition": {
+      "title": "Fidélisez vos clients avec un réseau connecté",
+      "subtitle": "Tout ce dont une entreprise a besoin pour attirer, fidéliser et comprendre ses clients.",
+      "items": {
+        "attract": {
+          "title": "Attirer des clients",
+          "body": "Soyez trouvé par des clients qui ont déjà un compte Tentaship."
+        },
+        "retain": {
+          "title": "Fidéliser",
+          "body": "Donnez envie de revenir grâce à des récompenses claires et visibles."
+        },
+        "programmes": {
+          "title": "Gérer un programme de fidélité",
+          "body": "Configurez points, tampons ou niveaux à votre façon."
+        },
+        "relationships": {
+          "title": "Gérer la relation client",
+          "body": "Connaissez vos clients et restez en contact avec ceux qui ont accepté de vous lire."
+        },
+        "rewards": {
+          "title": "Proposer des récompenses",
+          "body": "Créez des récompenses et laissez votre équipe les valider en caisse."
+        },
+        "cashier": {
+          "title": "Servir en caisse",
+          "body": "Donnez à chaque caissier de succursale sa propre connexion et un moyen simple de servir."
+        },
+        "network": {
+          "title": "Rejoindre le réseau",
+          "body": "Rejoignez le réseau d’entreprises et les fonctions de communauté là où elles sont disponibles."
+        },
+        "insight": {
+          "title": "Comprendre l’engagement",
+          "body": "Voyez comment les clients interagissent avec votre programme et vos retours."
+        }
+      },
+      "register": "Inscrire votre entreprise",
+      "login": "Connexion entreprise",
+      "note": "Les services d’acquisition ne sont proposés que lorsqu’ils sont approuvés et activés pour votre entreprise. Les fonctions de communauté et de réseau n’apparaissent que là où elles sont disponibles."
     }
   }
 }

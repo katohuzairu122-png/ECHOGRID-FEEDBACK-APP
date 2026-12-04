@@ -365,6 +365,41 @@
   border-color: var(--lp-accent);
   color: var(--lp-accent);
 }
+.acqGrid {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.acqCard {
+  background: var(--lp-card);
+  border: 1px solid var(--lp-border);
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  transition: border-color 0.15s ease;
+}
+.acqCard:hover {
+  border-color: var(--lp-accent);
+}
+.acqCard h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.acqCard p {
+  font-size: 14px;
+  color: var(--lp-muted);
+}
+.acqActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
 @keyframes lpFade {
   from {
     opacity: 0;
@@ -388,6 +423,7 @@
   .panel {
     animation: none;
   }
+  .acqCard,
   .memberCard,
   .bar > span {
     transition: none;

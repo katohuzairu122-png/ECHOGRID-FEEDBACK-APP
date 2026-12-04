@@ -16,6 +16,7 @@ import {
 import styles from '@/components/landing/landing.module.css';
 import { SupportChannels } from '@/components/legal/support-channels';
 import { HeroEntry } from '@/components/landing/hero-entry';
+import { BusinessAcquisition } from '@/components/landing/business-acquisition';
 import { BusinessShowcase } from '@/components/landing/business-showcase';
 import { Journey } from '@/components/landing/journey';
 import { WalletDemo } from '@/components/landing/wallet-demo';
@@ -215,6 +216,7 @@ export default async function RootPage() {
         </div>
       </section>
       <div className={lp.lp}><CommunityPresentation /></div>
+      <BusinessAcquisition />
       <section
         id="how-it-works"
         className={`${styles.section} ${styles.process}`}

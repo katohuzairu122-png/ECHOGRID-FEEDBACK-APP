@@ -4,6 +4,7 @@ import { publicApiFetch } from '@/lib/public-api-client';
 import { BusinessShowcase } from './business-showcase';
 import { HeroEntry } from './hero-entry';
 import { CommunityPresentation } from './community-presentation';
+import { BusinessAcquisition } from './business-acquisition';
 
 vi.mock('server-only', () => ({}));
 vi.mock('next-intl/server', () => ({ getTranslations: vi.fn(async () => (key: string) => key) }));
@@ -51,5 +52,15 @@ describe('CommunityPresentation (LP-08)', () => {
     render(await CommunityPresentation());
     expect(screen.getAllByText('available')).toHaveLength(1);
     expect(screen.getAllByText('planned')).toHaveLength(4);
+  });
+});
+
+describe('BusinessAcquisition (LP-09)', () => {
+  it('presents eight value cards with calls to action on existing business routes and no pricing', async () => {
+    const { container } = render(await BusinessAcquisition());
+    expect(container.querySelectorAll('li')).toHaveLength(8);
+    expect(screen.getByRole('link', { name: 'register' })).toHaveAttribute('href', '/signup?role=business');
+    expect(screen.getByRole('link', { name: 'login' })).toHaveAttribute('href', '/login?role=business');
+    expect(container.textContent).not.toMatch(/\$|price|pricing|plan|subscription/i);
   });
 });

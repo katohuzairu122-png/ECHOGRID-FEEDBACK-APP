@@ -318,6 +318,47 @@
           "body": "Sponsored reward drops from participating businesses."
         }
       }
+    },
+    "acquisition": {
+      "title": "Grow loyal customers with one connected network",
+      "subtitle": "Everything a business needs to attract, retain and understand its customers.",
+      "items": {
+        "attract": {
+          "title": "Attract customers",
+          "body": "Be found by customers who already carry a Tentaship account."
+        },
+        "retain": {
+          "title": "Retain customers",
+          "body": "Give people a reason to come back with rewards they can see and understand."
+        },
+        "programmes": {
+          "title": "Run a loyalty programme",
+          "body": "Set up points, stamps or tiers for your business in your own way."
+        },
+        "relationships": {
+          "title": "Manage relationships",
+          "body": "Know your customers and keep in touch with those who have agreed to hear from you."
+        },
+        "rewards": {
+          "title": "Offer rewards",
+          "body": "Create rewards and let your team redeem them at the counter."
+        },
+        "cashier": {
+          "title": "Serve at the counter",
+          "body": "Give each branch cashier their own sign-in and a simple way to serve customers."
+        },
+        "network": {
+          "title": "Take part in the network",
+          "body": "Join the business network and community features where they are available."
+        },
+        "insight": {
+          "title": "Understand engagement",
+          "body": "See how customers engage with your programme and feedback."
+        }
+      },
+      "register": "Register your business",
+      "login": "Business sign in",
+      "note": "Acquisition services are offered only where approved and enabled for your business. Community and network features appear only where they are available."
     }
   }
 }

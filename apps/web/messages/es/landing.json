@@ -318,6 +318,47 @@
           "body": "Lanzamientos de recompensas patrocinados por negocios participantes."
         }
       }
+    },
+    "acquisition": {
+      "title": "Haz crecer clientes leales con una red conectada",
+      "subtitle": "Todo lo que un negocio necesita para atraer, retener y conocer a sus clientes.",
+      "items": {
+        "attract": {
+          "title": "Atrae clientes",
+          "body": "Que te encuentren clientes que ya tienen una cuenta de Tentaship."
+        },
+        "retain": {
+          "title": "Retén clientes",
+          "body": "Da motivos para volver con recompensas claras y visibles."
+        },
+        "programmes": {
+          "title": "Gestiona un programa de lealtad",
+          "body": "Configura puntos, sellos o niveles a tu manera."
+        },
+        "relationships": {
+          "title": "Gestiona relaciones",
+          "body": "Conoce a tus clientes y mantén el contacto con quienes aceptaron recibir tus mensajes."
+        },
+        "rewards": {
+          "title": "Ofrece recompensas",
+          "body": "Crea recompensas y deja que tu equipo las canjee en el mostrador."
+        },
+        "cashier": {
+          "title": "Atiende en el mostrador",
+          "body": "Da a cada cajero de sucursal su propio acceso y una forma sencilla de atender."
+        },
+        "network": {
+          "title": "Participa en la red",
+          "body": "Únete a la red de negocios y a las funciones de comunidad donde estén disponibles."
+        },
+        "insight": {
+          "title": "Entiende la participación",
+          "body": "Consulta cómo interactúan los clientes con tu programa y tus comentarios."
+        }
+      },
+      "register": "Registra tu negocio",
+      "login": "Acceso para negocios",
+      "note": "Los servicios de captación solo se ofrecen donde estén aprobados y habilitados para tu negocio. Las funciones de comunidad y red solo aparecen donde estén disponibles."
     }
   }
 }
