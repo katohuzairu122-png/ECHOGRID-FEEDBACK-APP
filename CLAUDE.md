@@ -29,3 +29,7 @@ Details, protected identifiers and the registered workstreams: `docs/architectur
 - The Owner merges pull requests. Do not merge.
 - Production or staging deployment, shared-database migration and feature activation require the Owner's explicit instruction.
 - New randomized-reward, badge and sponsored-drop functionality is disabled by default behind its own independent controls (`TENTASHIP_BADGES_ENABLED`, `TENTASHIP_SHUFFLE_ENABLED`, `TENTASHIP_DROPS_ENABLED` as proposed; never `NETWORK_FEED_ENABLED`).
+
+## Design and follow-up register
+
+Record every new design, directive or requirement the Owner gives in `docs/architecture/builds/TENTASHIP/FOLLOW_UP_SCHEDULE.md` (design register and ordered schedule) in the same session, starting from the present state of development. Keep its status words strict: implemented, tested, CI verified, merged, deployed, activated, accepted.

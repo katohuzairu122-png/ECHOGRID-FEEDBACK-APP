@@ -8,7 +8,8 @@ import { join } from 'node:path';
  */
 const root = join(process.cwd(), '../..');
 const CONTROLS = ['TENTASHIP_BADGES_ENABLED', 'TENTASHIP_SHUFFLE_ENABLED', 'TENTASHIP_DROPS_ENABLED', 'NETWORK_FEED_ENABLED', 'NETWORK_BUSINESS_PUBLISHING_ENABLED', 'NETWORK_BUSINESS_DISTRIBUTION_ENABLED',
-  'COMMUNITY_MEMBERSHIP_JOIN_ENABLED', 'COMMUNITY_MEMBERSHIP_REJOIN_ENABLED', 'COMMUNITY_MEMBERSHIP_RESTORE_ENABLED', 'COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED'];
+  'COMMUNITY_MEMBERSHIP_JOIN_ENABLED', 'COMMUNITY_MEMBERSHIP_REJOIN_ENABLED', 'COMMUNITY_MEMBERSHIP_RESTORE_ENABLED', 'COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED',
+  'COMMUNITY_PROFILES_DISCOVERY_ENABLED', 'COMMUNITY_CUSTOMER_FOLLOWING_ENABLED', 'COMMUNITY_CUSTOMER_POSTS_ENABLED', 'COMMUNITY_INTERACTIONS_ENABLED', 'COMMUNITY_REVIEWS_ENABLED', 'COMMUNITY_CUSTOMER_MEDIA_ENABLED', 'COMMUNITY_PLATFORM_FEEDBACK_ENABLED'];
 const configs = [join(root, 'apps/api/wrangler.toml'), join(root, 'apps/api/wrangler.workers-local.toml'), join(root, 'apps/web/wrangler.toml'), join(root, 'apps/mail-receiver/wrangler.toml'), join(root, 'apps/private-stripe-verifier/wrangler.toml')].filter(existsSync);
 const workflows = readdirSync(join(root, '.github/workflows')).filter((f) => /\.ya?ml$/.test(f)).map((f) => join(root, '.github/workflows', f));
 

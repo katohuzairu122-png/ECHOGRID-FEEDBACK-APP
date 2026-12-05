@@ -335,6 +335,14 @@ export interface Bindings {
   /** TB-02: Tentaship Badges control. Disabled unless exactly "true" (independent of every Community control). Not set in wrangler.toml. */
   TENTASHIP_BADGES_ENABLED?: string | undefined;
   /** BCOMM-03: business post authoring/submission control. Disabled unless exactly "true". Not set in wrangler.toml. */
+  /** COM-LIVE-01: independent controls for the controlled social network. Each is disabled unless exactly "true", is never set in a committed config, and none reuses NETWORK_FEED_ENABLED as its sole authorization. See community/community-social-controls.ts. */
+  COMMUNITY_PROFILES_DISCOVERY_ENABLED?: string | undefined;
+  COMMUNITY_CUSTOMER_FOLLOWING_ENABLED?: string | undefined;
+  COMMUNITY_CUSTOMER_POSTS_ENABLED?: string | undefined;
+  COMMUNITY_INTERACTIONS_ENABLED?: string | undefined;
+  COMMUNITY_REVIEWS_ENABLED?: string | undefined;
+  COMMUNITY_CUSTOMER_MEDIA_ENABLED?: string | undefined;
+  COMMUNITY_PLATFORM_FEEDBACK_ENABLED?: string | undefined;
   NETWORK_BUSINESS_PUBLISHING_ENABLED?: string | undefined;
   /** BCOMM-04: show approved business posts to customers. Disabled unless exactly "true". Not set in wrangler.toml. */
   NETWORK_BUSINESS_DISTRIBUTION_ENABLED?: string | undefined;

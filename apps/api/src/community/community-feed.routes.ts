@@ -16,6 +16,7 @@ import { NetworkEngagementService } from '../network/network-engagement.service'
 import { isBusinessDistributionEnabled, isNetworkFeedEnabled } from '../network/network-flag';
 import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
+import { isCommunitySocialEnabled } from './community-social-controls';
 
 type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
 
@@ -43,6 +44,8 @@ export type FeedSourceHandle = { source: FeedSource; release?: () => void };
  */
 export function createCommunityFeedRoutes(options: {
   isEnabled: (env: Bindings) => boolean;
+  /** COM-LIVE-04: customer posts reach the feed only while their own independent control is open (never via NETWORK_FEED_ENABLED alone). */
+  isCustomerPostsEnabled?: (env: Bindings) => boolean;
   openSource: (c: Context<Env>) => Promise<FeedSourceHandle>;
   /** Required: Network is a restricted feature. Throws PHONE_VERIFICATION_REQUIRED unless the session customer's phone is verified. */
   assertVerifiedPhone: (c: Context<Env>, customerId: string) => Promise<void>;
@@ -74,6 +77,7 @@ export function createCommunityFeedRoutes(options: {
         limit,
         // BCOMM-04: business posts reach customers only while the independent distribution control is open; the Feed flag above still gates everything.
         includeBusinessPosts: isBusinessDistributionEnabled(c.env),
+        includeCustomerPosts: options.isCustomerPostsEnabled?.(c.env) === true,
         filter: parsed.data.filter ?? 'all',
       });
       page = networkFeedPageSchema.parse(raw);
@@ -99,6 +103,7 @@ export function createCommunityFeedRoutes(options: {
 /** Mounted instance: flag off by default; a DB-backed source over network_* only, on the existing runtime connection. */
 export const communityFeedRoutes = createCommunityFeedRoutes({
   isEnabled: isNetworkFeedEnabled,
+  isCustomerPostsEnabled: (env) => isCommunitySocialEnabled(env, 'customer_posts'),
   assertVerifiedPhone: async (c, customerId) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try {

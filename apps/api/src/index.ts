@@ -95,6 +95,11 @@ import { networkBusinessPostRoutes } from './network/network-business-post.route
 import { networkFollowRoutes } from './network/network-follow.routes';
 import { networkEngagementRoutes } from './network/network-engagement.routes';
 import { communityPointCustomerRoutes } from './community/community-point-customer.routes';
+import { communitySocialRoutes } from './community/community-social.routes';
+import { communityCustomerPostRoutes } from './community/community-customer-posts.routes';
+import { communityInteractionRoutes } from './community/community-interactions.routes';
+import { communityReviewRoutes } from './community/community-reviews.routes';
+import { platformCommunityCustomerPostRoutes } from './platform/community-customer-post-moderation.routes';
 import { orphanCustomerRoutes } from './orphan-settlement/orphan-customer.routes';
 import { orphanSettlementCustomerRoutes } from './orphan-settlement/orphan-settlement-customer.routes';
 import { settlementBusinessRoutes } from './orphan-settlement/settlement-business.routes';
@@ -279,6 +284,10 @@ api.route('/surveys/me', surveyCustomerRoutes);
 api.route('/community/me', communityCustomerRoutes);
 // BCOMM-01: read-only rollout status for the business Community hub (business-wide managers only; data-free).
 api.route('/community/business', communityBusinessRoutes);
+api.route('/community/social', communitySocialRoutes);
+api.route('/community/posts', communityCustomerPostRoutes);
+api.route('/community/interactions', communityInteractionRoutes);
+api.route('/community/reviews', communityReviewRoutes);
 // BCOMM-03: business-side post authoring. Mounted BEFORE the customer feed so staff authentication (not customer authentication) applies.
 api.route('/network/business-posts', networkBusinessPostRoutes);
 // BCOMM-04: customer follows of published businesses. Mounted before the feed router, which owns the rest of /network.
@@ -314,6 +323,7 @@ api.route('/platform/billing/plans', platformBillingPlansRoutes);
 api.route('/platform/billing/subscriptions', platformBillingSubscriptionsRoutes);
 // NETWORK-01: platform moderation of official posts; every path is a generic 404 unless NETWORK_FEED_ENABLED === 'true'.
 api.route('/platform/network-moderation', platformNetworkModerationRoutes);
+api.route('/platform/community-posts', platformCommunityCustomerPostRoutes);
 api.route('/platform/community-point-rules', platformCommunityPointRulesRoutes);
 api.route('/platform/community-point-ledger', platformCommunityPointLedgerRoutes);
 api.route('/platform/community-points', platformCommunityPointAdjustmentRoutes);
