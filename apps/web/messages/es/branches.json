@@ -56,6 +56,22 @@
     "close": "Cerrar",
     "loadError": "No se pudo cargar este código QR. Inténtalo de nuevo.",
     "regenerateConfirm": "¿Regenerar este código QR? El código actual dejará de funcionar de inmediato; cualquier copia impresa deberá reemplazarse.",
-    "regenerateError": "No se pudo regenerar este código QR. Inténtalo de nuevo."
+    "regenerateError": "No se pudo regenerar este código QR. Inténtalo de nuevo.",
+    "downloadCardButton": "Descargar tarjeta lista para imprimir (A6)",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. Seleccione el enlace y cópielo manualmente.",
+    "joinLinkLabel": "Enlace de unión (programa de fidelidad)",
+    "feedbackLinkLabel": "Enlace de opiniones",
+    "cardError": "No se pudo preparar la tarjeta imprimible. Inténtelo de nuevo.",
+    "card": {
+      "allBranches": "Todas las sucursales",
+      "scanToJoin": "Escanee para unirse",
+      "scan": "Escanee",
+      "join": "Únase",
+      "earn": "Gane",
+      "paymentMethods": "Métodos de pago aceptados",
+      "poweredBy": "Con tecnología de Tentaship"
+    }
   }
 }
