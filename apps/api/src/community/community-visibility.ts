@@ -14,7 +14,7 @@ export function customerPostVisibleTo(viewerId: string, alias = 'cp'): SQL {
     and exists (select 1 from community_customer_post_revisions vr where vr.id = ${a}.live_revision_id and vr.status = 'approved')
     and exists (select 1 from community_customer_profiles vp where vp.customer_id = ${a}.author_customer_id and vp.discoverable)
     and exists (select 1 from customers vc where vc.id = ${a}.author_customer_id
-                 and (vc.status = 'active' or (vc.status = 'suspended' and vc.suspended_until is not null and vc.suspended_until <= now())))
+                 and (vc.anonymized_at is null and (vc.status = 'active' or (vc.status = 'suspended' and vc.suspended_until is not null and vc.suspended_until <= now()))))
     and not exists (select 1 from community_customer_blocks vb
                      where (vb.blocker_id = ${viewerId}::uuid and vb.blocked_id = ${a}.author_customer_id)
                         or (vb.blocker_id = ${a}.author_customer_id and vb.blocked_id = ${viewerId}::uuid))
@@ -32,7 +32,7 @@ export function commentVisibleTo(viewerId: string, alias = 'cm'): SQL {
     ${a}.state = 'published'
     and exists (select 1 from community_customer_profiles cpf where cpf.customer_id = ${a}.author_customer_id)
     and exists (select 1 from customers cc where cc.id = ${a}.author_customer_id
-                 and (cc.status = 'active' or (cc.status = 'suspended' and cc.suspended_until is not null and cc.suspended_until <= now())))
+                 and (cc.anonymized_at is null and (cc.status = 'active' or (cc.status = 'suspended' and cc.suspended_until is not null and cc.suspended_until <= now()))))
     and not exists (select 1 from community_customer_blocks cb
                      where (cb.blocker_id = ${viewerId}::uuid and cb.blocked_id = ${a}.author_customer_id)
                         or (cb.blocker_id = ${a}.author_customer_id and cb.blocked_id = ${viewerId}::uuid))
@@ -52,7 +52,7 @@ export function resharerVisibleTo(viewerId: string, alias = 'rs'): SQL {
     or (
       exists (select 1 from community_customer_profiles rpf where rpf.customer_id = ${a}.sharer_customer_id and rpf.discoverable)
       and exists (select 1 from customers rc where rc.id = ${a}.sharer_customer_id
-                   and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now())))
+                   and (rc.anonymized_at is null and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now()))))
       and not exists (select 1 from community_customer_blocks rb
                        where (rb.blocker_id = ${viewerId}::uuid and rb.blocked_id = ${a}.sharer_customer_id)
                           or (rb.blocker_id = ${a}.sharer_customer_id and rb.blocked_id = ${viewerId}::uuid))

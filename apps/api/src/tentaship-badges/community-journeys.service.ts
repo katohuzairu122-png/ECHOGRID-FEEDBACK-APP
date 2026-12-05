@@ -59,7 +59,7 @@ export class CommunityJourneysService {
       const vis = await this.db.execute(sql`
         select 1 from community_customer_profiles p join customers c on c.id = p.customer_id
          where p.customer_id = ${customerId}::uuid and p.discoverable
-           and (c.status = 'active' or (c.status = 'suspended' and c.suspended_until is not null and c.suspended_until <= now()))
+           and (c.anonymized_at is null and (c.status = 'active' or (c.status = 'suspended' and c.suspended_until is not null and c.suspended_until <= now())))
            and not exists (select 1 from community_customer_blocks bl where (bl.blocker_id = ${viewerId}::uuid and bl.blocked_id = p.customer_id) or (bl.blocker_id = p.customer_id and bl.blocked_id = ${viewerId}::uuid))`);
       if (vis.rows.length === 0) throw NOT_FOUND();
     }

@@ -47,7 +47,7 @@ export class CommunityCustomerPostsService {
     // Posting is public presence: it needs an explicit, discoverable Community profile (opt-in), and an active account.
     const prof = await this.db.execute(sql`
       select 1 from community_customer_profiles pf join customers c on c.id = pf.customer_id
-       where pf.customer_id = ${customerId}::uuid and pf.discoverable and c.status = 'active'`);
+       where pf.customer_id = ${customerId}::uuid and pf.discoverable and c.anonymized_at is null and c.status = 'active'`);
     if (prof.rows.length === 0) throw new AppError('Create a discoverable Community profile first.', 403, 'COMMUNITY_PROFILE_REQUIRED');
     const pending = await this.db.execute(sql`
       select count(*)::int n from community_customer_posts where author_customer_id = ${customerId}::uuid and state = 'pending'`);

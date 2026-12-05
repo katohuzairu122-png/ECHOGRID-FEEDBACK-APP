@@ -28,7 +28,7 @@ export class CommunityResharesService {
     if (!row) throw NOT_FOUND();
     if (row.author_customer_id === customerId) throw new AppError('You cannot reshare your own post.', 400, 'COMMUNITY_SELF_SHARE');
     const me = await this.db.execute(sql`
-      select 1 from community_customer_profiles pf join customers c on c.id = pf.customer_id where pf.customer_id = ${customerId}::uuid and pf.discoverable and c.status = 'active'`);
+      select 1 from community_customer_profiles pf join customers c on c.id = pf.customer_id where pf.customer_id = ${customerId}::uuid and pf.discoverable and c.anonymized_at is null and c.status = 'active'`);
     if (me.rows.length === 0) throw new AppError('Create a discoverable Community profile first.', 403, 'COMMUNITY_PROFILE_REQUIRED');
     await this.db.execute(sql`insert into community_customer_reshares (sharer_customer_id, post_id) values (${customerId}::uuid, ${row.id}::uuid) on conflict do nothing`);
     return { shared: true, shareCount: await this.count(row.id) };

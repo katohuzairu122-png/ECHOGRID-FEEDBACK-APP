@@ -49,7 +49,7 @@ export class CommunityReviewResponsesService {
              case when pf.discoverable then pf.display_name end as reviewer_name,
              rr.handle as resp_handle, rr.body as resp_body, rr.edited_at as resp_edited_at, rr.created_at as resp_created_at
         from community_business_reviews r
-        join customers rc on rc.id = r.reviewer_customer_id and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now()))
+        join customers rc on rc.id = r.reviewer_customer_id and (rc.anonymized_at is null and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now())))
         left join community_customer_profiles pf on pf.customer_id = r.reviewer_customer_id
         left join community_review_responses rr on rr.review_id = r.id and rr.state = 'published'
        where r.business_id = ${businessId}::uuid and r.state = 'published'

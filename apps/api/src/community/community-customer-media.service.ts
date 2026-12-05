@@ -41,7 +41,7 @@ export class CommunityCustomerMediaService {
 
   async upload(customerId: string, postHandle: string, rawBytes: Uint8Array, declaredType: string): Promise<{ handle: string; state: 'pending' }> {
     const post = await this.db.execute(sql`
-      select p.id from community_customer_posts p join customers c on c.id = p.author_customer_id and c.status = 'active'
+      select p.id from community_customer_posts p join customers c on c.id = p.author_customer_id and c.anonymized_at is null and c.status = 'active'
        where p.handle = ${handleOf(postHandle)} and p.author_customer_id = ${customerId}::uuid and p.state in ('pending','published')`);
     const postId = (post.rows[0] as { id: string } | undefined)?.id;
     if (!postId) throw NOT_FOUND();
