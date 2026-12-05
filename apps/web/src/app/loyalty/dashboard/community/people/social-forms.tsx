@@ -1,0 +1,131 @@
+'use client';
+
+import { useActionState, useEffect, useRef, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import {
+  saveProfileAction, followAction, blockAction, createPostAction, likeAction, reshareAction, commentAction, reportAction,
+  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, POST_KINDS, REPORT_REASONS, type SocialState,
+} from '@/lib/actions/community-social';
+import styles from './social.module.css';
+
+const INITIAL: SocialState = {};
+type Act = (prev: SocialState, form: FormData) => Promise<SocialState>;
+
+/** One submit-and-refresh form. Errors are shown as text, never by colour alone, and a failure is never silent. */
+function useAct(action: Act) {
+  const router = useRouter();
+  const [state, run, pending] = useActionState(action, INITIAL);
+  const seen = useRef<SocialState | null>(null);
+  useEffect(() => { if (state.ok && seen.current !== state) { seen.current = state; router.refresh(); } }, [state, router]);
+  return { state, run, pending };
+}
+function ErrorLine({ state }: { state: SocialState }) {
+  const t = useTranslations('loyalty.customer.community.social');
+  return state.error ? <span role="alert" className={styles.err}>{t(`errors.${state.error}`)}</span> : null;
+}
+function Hidden({ values }: { values: Record<string, string> }): ReactNode {
+  return Object.entries(values).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />);
+}
+
+export function ProfileForm({ displayName, bio, discoverable }: { displayName: string; bio: string; discoverable: boolean }) {
+  const t = useTranslations('loyalty.customer.community.social.profile');
+  const { state, run, pending } = useAct(saveProfileAction);
+  return (
+    <form action={run} className={styles.panel}>
+      <h2>{t('title')}</h2>
+      <div className={styles.field}><label htmlFor="sp-name">{t('name')}</label><input id="sp-name" name="displayName" className={styles.input} maxLength={60} required defaultValue={displayName} /></div>
+      <div className={styles.field}><label htmlFor="sp-bio">{t('bio')}</label><textarea id="sp-bio" name="bio" className={styles.textarea} maxLength={300} defaultValue={bio} /></div>
+      <label className={styles.row}><input type="checkbox" name="discoverable" defaultChecked={discoverable} /> <span>{t('discoverable')}</span></label>
+      <p className={styles.muted}>{t('privacy')}</p>
+      <div className={styles.row}><button className={`${styles.button} ${styles.primary}`} disabled={pending}>{t('save')}</button>{state.ok ? <span role="status">{t('saved')}</span> : null}<ErrorLine state={state} /></div>
+    </form>
+  );
+}
+
+export function PersonActions({ id, name, following }: { id: string; name: string; following: boolean }) {
+  const t = useTranslations('loyalty.customer.community.social.people');
+  const f = useAct(followAction); const b = useAct(blockAction);
+  return (
+    <div className={styles.row}>
+      <form action={f.run}><Hidden values={{ id, follow: following ? 'no' : 'yes' }} />
+        <button className={styles.button} disabled={f.pending} aria-pressed={following} aria-label={following ? t('unfollowLabel', { name }) : t('followLabel', { name })}>{following ? t('following') : t('follow')}</button></form>
+      <form action={b.run}><Hidden values={{ id, block: 'yes' }} />
+        <button className={styles.button} disabled={b.pending} aria-label={t('blockLabel', { name })}>{t('block')}</button></form>
+      <ErrorLine state={f.state} /><ErrorLine state={b.state} />
+    </div>
+  );
+}
+
+export function ComposeForm({ locale }: { locale: string }) {
+  const t = useTranslations('loyalty.customer.community.social.compose');
+  const { state, run, pending } = useAct(createPostAction);
+  return (
+    <form action={run} className={styles.panel} encType="multipart/form-data">
+      <h2>{t('title')}</h2>
+      <p className={styles.muted}>{t('review')}</p>
+      <div className={styles.field}><label htmlFor="cp-kind">{t('kind')}</label>
+        <select id="cp-kind" name="kind" className={styles.select} defaultValue="status">{POST_KINDS.map((k) => <option key={k} value={k}>{t(`kinds.${k}`)}</option>)}</select></div>
+      <div className={styles.field}><label htmlFor="cp-body">{t('body')}</label><textarea id="cp-body" name="body" className={styles.textarea} maxLength={2000} required /></div>
+      <div className={styles.field}><label htmlFor="cp-image">{t('image')}</label><input id="cp-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" className={styles.input} /><span className={styles.muted}>{t('imageHelp')}</span></div>
+      <input type="hidden" name="contentLocale" value={locale} />
+      <div className={styles.row}><button className={`${styles.button} ${styles.primary}`} disabled={pending}>{pending ? t('sending') : t('send')}</button>{state.ok ? <span role="status">{t('sent')}</span> : null}<ErrorLine state={state} /></div>
+    </form>
+  );
+}
+
+export function PostActions({ handle, liked, likeCount, commentCount, shareCount, authorId, authorName }: {
+  handle: string; liked: boolean; likeCount: number; commentCount: number; shareCount: number; authorId: string | null; authorName: string;
+}) {
+  const t = useTranslations('loyalty.customer.community.social.post');
+  const like = useAct(likeAction); const share = useAct(reshareAction); const comment = useAct(commentAction); const report = useAct(reportAction); const block = useAct(blockAction);
+  return (
+    <div className={styles.stack}>
+      <div className={styles.row}>
+        <form action={like.run}><Hidden values={{ handle, like: liked ? 'no' : 'yes' }} /><button className={styles.button} aria-pressed={liked} disabled={like.pending}>{liked ? t('unlike') : t('like')} · {likeCount}</button></form>
+        <form action={share.run}><Hidden values={{ handle, share: 'yes' }} /><button className={styles.button} disabled={share.pending}>{t('share')} · {shareCount}</button></form>
+        <span className={styles.muted}>{t('comments', { count: commentCount })}</span>
+        <ErrorLine state={like.state} /><ErrorLine state={share.state} />
+      </div>
+      <form action={comment.run} className={styles.row}>
+        <Hidden values={{ handle }} />
+        <label className="sr-only" htmlFor={`c-${handle}`}>{t('commentLabel')}</label>
+        <input id={`c-${handle}`} name="body" className={styles.input} maxLength={1000} required placeholder={t('commentPlaceholder')} />
+        <button className={styles.button} disabled={comment.pending}>{t('commentSend')}</button><ErrorLine state={comment.state} />
+      </form>
+      <details className={styles.details}>
+        <summary>{t('more')}</summary>
+        <form action={report.run} className={styles.row}>
+          <Hidden values={{ handle }} />
+          <label className="sr-only" htmlFor={`r-${handle}`}>{t('reportReason')}</label>
+          <select id={`r-${handle}`} name="reasonCode" className={styles.select} defaultValue="spam_or_duplicate">{REPORT_REASONS.map((r) => <option key={r} value={r}>{t(`reasons.${r}`)}</option>)}</select>
+          <button className={styles.button} disabled={report.pending}>{t('report')}</button>{report.state.ok ? <span role="status">{t('reported')}</span> : null}<ErrorLine state={report.state} />
+        </form>
+        {authorId ? <form action={block.run} className={styles.row}><Hidden values={{ id: authorId, block: 'yes' }} /><button className={styles.button} disabled={block.pending} aria-label={t('blockLabel', { name: authorName })}>{t('blockAuthor')}</button><ErrorLine state={block.state} /></form> : null}
+      </details>
+    </div>
+  );
+}
+
+export function MarkReadButton({ id }: { id: string }) {
+  const t = useTranslations('loyalty.customer.community.social.notifications');
+  const { run, pending, state } = useAct(markReadAction);
+  return <form action={run}><Hidden values={{ id }} /><button className={styles.button} disabled={pending}>{t('markRead')}</button><ErrorLine state={state} /></form>;
+}
+export function MarkAllReadButton() {
+  const t = useTranslations('loyalty.customer.community.social.notifications');
+  const { run, pending, state } = useAct(markAllReadAction);
+  return <form action={run}><button className={styles.button} disabled={pending}>{t('markAllRead')}</button><ErrorLine state={state} /></form>;
+}
+export function PreferenceToggle({ kind, enabled, locked }: { kind: string; enabled: boolean; locked: boolean }) {
+  const t = useTranslations('loyalty.customer.community.social.notifications');
+  const { run, pending, state } = useAct(setNotificationPreferenceAction);
+  if (locked) return <span className={styles.muted}>{t('alwaysOn')}</span>;
+  return <form action={run}><Hidden values={{ kind, enabled: enabled ? 'no' : 'yes' }} /><button className={styles.button} aria-pressed={enabled} disabled={pending}>{enabled ? t('on') : t('off')}</button><ErrorLine state={state} /></form>;
+}
+export function JourneyToggle({ id, name, shared }: { id: string; name: string; shared: boolean }) {
+  const t = useTranslations('loyalty.customer.community.social.journeys');
+  const { run, pending, state } = useAct(shareJourneyAction);
+  return <form action={run}><Hidden values={{ id, share: shared ? 'no' : 'yes' }} />
+    <button className={styles.button} aria-pressed={shared} disabled={pending} aria-label={shared ? t('hideLabel', { name }) : t('showLabel', { name })}>{shared ? t('shared') : t('share')}</button><ErrorLine state={state} /></form>;
+}

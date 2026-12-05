@@ -1,0 +1,26 @@
+/* Controlled social network UI. Shared workspace tokens only (--ws-*): Day/Night comes from the same tokens; logical properties keep RTL correct. */
+.stack { display: grid; gap: 16px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.panel { border: 1px solid var(--ws-border); border-radius: 16px; background: var(--ws-surface); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.field { display: grid; gap: 6px; }
+.field label, .legend { font-size: 13px; font-weight: 600; color: var(--ws-text-muted); }
+.input, .textarea, .select {
+  width: 100%; min-height: 44px; padding-block: 10px; padding-inline: 12px; box-sizing: border-box;
+  border: 1px solid var(--ws-border); border-radius: 10px; background: var(--ws-surface); color: var(--ws-text); font: inherit;
+}
+.textarea { min-height: 96px; resize: vertical; }
+.input:focus-visible, .textarea:focus-visible, .select:focus-visible, .button:focus-visible { outline: 2px solid var(--ws-c-mint); outline-offset: 2px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding-inline: 18px; border-radius: 999px;
+  border: 1px solid var(--ws-border); background: var(--ws-surface); color: var(--ws-text); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+}
+.button[aria-pressed='true'], .primary { background: color-mix(in srgb, var(--ws-c-mint) 18%, var(--ws-surface)); border-color: color-mix(in srgb, var(--ws-c-mint) 55%, var(--ws-border)); }
+.button:disabled { opacity: 0.6; cursor: progress; }
+.muted { color: var(--ws-text-muted); font-size: 14px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.person { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border: 1px solid var(--ws-border); border-radius: 14px; padding: 14px; }
+.unread { border-inline-start: 4px solid var(--ws-c-mint); }
+.err { color: var(--ws-text); font-size: 14px; border-inline-start: 3px solid currentColor; padding-inline-start: 8px; }
+.media { max-inline-size: 100%; block-size: auto; border-radius: 12px; border: 1px solid var(--ws-border); }
+.details summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+@media (min-width: 720px) { .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } }
