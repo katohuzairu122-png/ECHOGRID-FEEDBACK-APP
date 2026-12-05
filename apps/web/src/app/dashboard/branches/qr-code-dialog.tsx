@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import QRCode from 'react-qr-code';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { QrCodeDto } from '@echo-grid-feedback/shared-types';
 import { getQrCodeAction, regenerateQrCodeAction } from '@/lib/actions/qr-codes';
 import {
@@ -14,10 +14,14 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui';
+import { CompactCopyLink } from '@/components/compact-copy-link';
+import { buildEnrollmentPosterSvg, parseQrSvg, posterFilename } from '@/lib/qr-print-template';
 
 interface QrCodeDialogProps {
   branchId: string;
   branchName: string;
+  /** QR-UX-04: printed on the branded A6 card. */
+  businessName: string;
   /** See BranchFormDialog's identical prop -- Base UI's Trigger clones this element. */
   trigger: React.ReactElement<Record<string, unknown>>;
 }
@@ -36,12 +40,14 @@ interface QrCodeDialogProps {
  * the SAME Next.js deployment, so wherever this page is being served from
  * is, by definition, the correct host for the customer-facing URL too.
  */
-export function QrCodeDialog({ branchId, branchName, trigger }: QrCodeDialogProps) {
+export function QrCodeDialog({ branchId, branchName, businessName, trigger }: QrCodeDialogProps) {
   const [open, setOpen] = useState(false);
   const [qrCode, setQrCode] = useState<QrCodeDto | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const svgContainerRef = useRef<HTMLDivElement>(null);
+  const joinSvgRef = useRef<HTMLDivElement>(null);
+  const locale = useLocale();
   // i18n & Multi-Currency Block 5.
   const t = useTranslations('branches.qr');
 
@@ -60,6 +66,9 @@ export function QrCodeDialog({ branchId, branchName, trigger }: QrCodeDialogProp
   const feedbackUrl =
     qrCode && typeof window !== 'undefined' ? `${window.location.origin}/feedback/${qrCode.token}` : '';
 
+  // QR-UX-02/03/04: the branch enrollment entry (existing /loyalty/[token] route; the signed token already carries business and branch).
+  const joinUrl = qrCode && typeof window !== 'undefined' ? `${window.location.origin}/loyalty/${qrCode.token}` : '';
+
   const handleRegenerate = () => {
     const confirmed = confirm(t('regenerateConfirm'));
     if (!confirmed) return;
@@ -73,19 +82,47 @@ export function QrCodeDialog({ branchId, branchName, trigger }: QrCodeDialogProp
     });
   };
 
-  /** SVG (not PNG/canvas) matches react-qr-code's native output and is the
-   * better format for what businesses actually do with this -- print it. */
-  const handleDownload = () => {
-    const svg = svgContainerRef.current?.querySelector('svg');
-    if (!svg) return;
-
-    const blob = new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' });
+  const saveSvg = (markup: string, filename: string) => {
+    const blob = new Blob([markup], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${branchName.replace(/\s+/g, '-').toLowerCase()}-qr-code.svg`;
+    link.download = filename;
     link.click();
     URL.revokeObjectURL(url);
+  };
+
+  /** Retained for backward compatibility: the plain feedback QR symbol only. */
+  const handleDownload = () => {
+    const svg = svgContainerRef.current?.querySelector('svg');
+    if (!svg) return;
+    saveSvg(new XMLSerializer().serializeToString(svg), `${branchName.replace(/\s+/g, '-').toLowerCase()}-qr-code.svg`);
+  };
+
+  /** QR-UX-07: the primary download is the complete, print-ready A6 card (vector QR, self-contained, no external requests). */
+  const handleDownloadCard = () => {
+    const svg = joinSvgRef.current?.querySelector('svg');
+    const qr = svg ? parseQrSvg(new XMLSerializer().serializeToString(svg)) : null;
+    if (!qr) {
+      setError(t('cardError'));
+      return;
+    }
+    const markup = buildEnrollmentPosterSvg({
+      qr,
+      businessName,
+      branchName,
+      businessWideLabel: t('card.allBranches'),
+      direction: locale === 'ar' ? 'rtl' : 'ltr',
+      labels: {
+        scanToJoin: t('card.scanToJoin'),
+        scan: t('card.scan'),
+        join: t('card.join'),
+        earn: t('card.earn'),
+        paymentMethods: t('card.paymentMethods'),
+        poweredBy: t('card.poweredBy'),
+      },
+    });
+    saveSvg(markup, posterFilename(businessName, branchName));
   };
 
   return (
@@ -109,8 +146,28 @@ export function QrCodeDialog({ branchId, branchName, trigger }: QrCodeDialogProp
               <div ref={svgContainerRef} className="rounded-lg border border-neutral-200 p-4">
                 <QRCode value={feedbackUrl} size={192} />
               </div>
-              <p className="break-all text-center text-xs text-neutral-500">{feedbackUrl}</p>
-              <div className="flex w-full justify-center gap-2">
+              <CompactCopyLink
+                url={joinUrl}
+                label={t('joinLinkLabel')}
+                copyLabel={t('copy')}
+                copiedLabel={t('copied')}
+                copyFailedLabel={t('copyFailed')}
+              />
+              <CompactCopyLink
+                url={feedbackUrl}
+                label={t('feedbackLinkLabel')}
+                copyLabel={t('copy')}
+                copiedLabel={t('copied')}
+                copyFailedLabel={t('copyFailed')}
+              />
+              {/* Off-screen vector source for the printable join card; never shown. */}
+              <div ref={joinSvgRef} aria-hidden="true" className="sr-only">
+                <QRCode value={joinUrl} size={192} />
+              </div>
+              <div className="flex w-full flex-wrap justify-center gap-2">
+                <Button type="button" size="sm" onClick={handleDownloadCard}>
+                  {t('downloadCardButton')}
+                </Button>
                 <Button type="button" variant="outline" size="sm" onClick={handleDownload}>
                   {t('downloadButton')}
                 </Button>

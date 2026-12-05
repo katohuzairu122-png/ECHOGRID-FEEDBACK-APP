@@ -60,6 +60,7 @@ export default async function BranchesPage() {
                   <QrCodeDialog
                     branchId={branch.id}
                     branchName={branch.name}
+                    businessName={business.name}
                     trigger={
                       <Button type="button" variant="outline" size="sm">
                         {t('qrButton')}

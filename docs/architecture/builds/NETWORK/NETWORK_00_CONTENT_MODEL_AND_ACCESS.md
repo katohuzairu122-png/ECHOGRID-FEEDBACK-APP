@@ -152,3 +152,7 @@ Feed items expose only: handle, class and official badge, display name and categ
 | C-3 | May a post link to the business's own website only, or any https URL? | Any https URL on the business's published website domain in v1, to limit phishing |
 | C-4 | Should posts expire automatically?                                    | Optional expiry date set by the business, applied in the visibility predicate     |
 | C-5 | Pinned official post?                                                 | One pinned official item, platform-controlled                                     |
+
+
+## Standing restriction: no customer-to-customer private communication (Owner ruling 2026-12-05)
+The Community is a controlled social engagement network. Customer-to-customer private messaging is prohibited for all time unless the Owner amends this section: no direct messages, private inbox, private conversations, group chats, customer file transfer, private communication requests or customer contact-information discovery. Following never grants messaging access. Authorized channels stay separate: B2B commercial inquiries and partnership messaging, business-to-customer support and loyalty communications, and platform support. Enforced structurally by `apps/api/src/community/customer-private-messaging-prohibition.test.ts` (schema, routes, navigation), not only by hiding interface elements.
