@@ -59,6 +59,36 @@ PLATFORM_IMPERSONATION_ENABLED = "true"
 # Rollback: set to "false" on BOTH production Workers in a protected release.
 # Legacy credential upgrade remains off.
 CUSTOMER_EMAIL_AUTH_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, "activate all for staging and production; no live customers"): every feature control ON in production.
+# Each is fail-closed (a missing migration, secret or binding answers 404/503 for that feature only). Real delivery providers remain off (communications/integrations synthetic).
+# Requires the migrations 0133-0136 to be applied first (migrate-production).
+# Rollback: set a line to "false" (or remove it) and redeploy.
+AUTOMATION_ENABLED = "true"
+B2B_RESEARCH_PUBLICATION_ENABLED = "true"
+BUSINESS_ASSETS_ENABLED = "true"
+CARD_DESIGNS_ENABLED = "true"
+COMMUNICATIONS_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_JOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_REJOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_RESTORE_ENABLED = "true"
+CRM_DIRECTORY_ENABLED = "true"
+CUSTOMER_DELETION_ENABLED = "true"
+CUSTOMER_INTELLIGENCE_ENABLED = "true"
+CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
+CUSTOMER_RECOVERY_ENABLED = "true"
+ENTITLEMENT_ENFORCEMENT_ENABLED = "true"
+INTEGRATIONS_ENABLED = "true"
+KIOSK_ENABLED = "true"
+LOYALTY_ANALYTICS_ENABLED = "true"
+LOYALTY_PROMOTIONS_ENABLED = "true"
+NETWORK_BUSINESS_DISTRIBUTION_ENABLED = "true"
+NETWORK_BUSINESS_PUBLISHING_ENABLED = "true"
+NETWORK_FEED_ENABLED = "true"
+TENTASHIP_BADGES_ENABLED = "true"
+TENTASHIP_DROPS_ENABLED = "true"
+TENTASHIP_SHUFFLE_ENABLED = "true"
+VERIFICATION_EVIDENCE_ENABLED = "true"
 CUSTOMER_PASSWORD_MIN_LENGTH = "8"
 CUSTOMER_SESSION_ACCESS_TTL_SECONDS = "900"
 CUSTOMER_SESSION_REFRESH_TTL_SECONDS = "2592000"
@@ -191,8 +221,14 @@ id = "542dd173d3d14d54ac66c0f1f69e5ff9"
 # through Hyperdrive). It is only used by `wrangler dev` to proxy Hyperdrive
 # locally; if that's ever needed, set it via a local, gitignored mechanism
 # (.dev.vars or a shell env var), never by editing this file.
-# No R2 bucket is bound: nothing in the API stores files. Re-add an
-# [[r2_buckets]] binding (and UPLOADS in env.ts) when a feature needs uploads.
+# Object storage (OD-34/OD-38, provisioned 2026-12-04): ASSET_BUCKET = public business media; EVIDENCE_BUCKET = confidential verification documents (separate, private).
+[[r2_buckets]]
+binding = "ASSET_BUCKET"
+bucket_name = "tentaship-production-media"
+
+[[r2_buckets]]
+binding = "EVIDENCE_BUCKET"
+bucket_name = "tentaship-production-verification-evidence"
 # Cache / session support. Provision with:
 #   npx wrangler kv namespace create CACHE
 [[kv_namespaces]]
@@ -356,6 +392,36 @@ WEB_BASE_URL = "https://echo-grid-feedback-web-staging.katohuzairu122.workers.de
 # OD-38 (owner-authorized 2026-12-04, STAGING ONLY): business images (card logo, background, product, custom stamps). Needs the ASSET_BUCKET binding below
 # (tentaship-staging-media). Fail-closed: any other value, or a missing bucket, leaves image routes 404/503. Production stays off. Rollback: remove this line and redeploy.
 BUSINESS_ASSETS_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, STAGING ONLY): loyalty card designer and published card designs (visual configuration only; migration 0123 is applied).
+# Without it the designer answers a generic 404 and the page shows "Card design is not available for your business yet", so business images cannot be reached.
+# Production stays off. Rollback: remove this line and redeploy.
+CARD_DESIGNS_ENABLED = "true"
+# OD-38 (owner-authorized 2026-12-04, STAGING ONLY, explicit "activate all features, complete and incomplete"): every remaining feature control is ON in staging.
+# Each is fail-closed (a missing migration, secret or binding answers 404/503 for that feature only). Communications and integrations stay synthetic-delivery-only
+# (real providers remain off). CUSTOMER_LEGACY_UPGRADE and CUSTOMER_DELETION are also set on the staging web Worker. Production is NOT changed here.
+# Rollback: remove a line (or set it to "false") and redeploy.
+AUTOMATION_ENABLED = "true"
+COMMUNICATIONS_ENABLED = "true"
+CRM_DIRECTORY_ENABLED = "true"
+CUSTOMER_INTELLIGENCE_ENABLED = "true"
+INTEGRATIONS_ENABLED = "true"
+LOYALTY_ANALYTICS_ENABLED = "true"
+LOYALTY_PROMOTIONS_ENABLED = "true"
+NETWORK_BUSINESS_PUBLISHING_ENABLED = "true"
+NETWORK_BUSINESS_DISTRIBUTION_ENABLED = "true"
+NETWORK_FEED_ENABLED = "true"
+VERIFICATION_EVIDENCE_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_JOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_REJOIN_ENABLED = "true"
+COMMUNITY_MEMBERSHIP_RESTORE_ENABLED = "true"
+CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
+CUSTOMER_DELETION_ENABLED = "true"
+ENTITLEMENT_ENFORCEMENT_ENABLED = "true"
+B2B_RESEARCH_PUBLICATION_ENABLED = "true"
+TENTASHIP_BADGES_ENABLED = "true"
+TENTASHIP_SHUFFLE_ENABLED = "true"
+TENTASHIP_DROPS_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the
@@ -414,13 +480,13 @@ new_sqlite_classes = ["CustomerEmailRateLimit"]
 
 # OD-34 / OD-38: staging object storage. ASSET_BUCKET is PROVISIONED (private bucket created 2026-12-04 in the staging Cloudflare account) and bound here.
 # Image routes stay off until BUSINESS_ASSETS_ENABLED=true is set on the staging API (a separate Owner-approved step).
-# EVIDENCE_BUCKET (verification documents) is NOT provisioned and not needed for card images; it stays a separate bucket when approved.
+# EVIDENCE_BUCKET (confidential verification documents) is PROVISIONED (private bucket tentaship-staging-verification-evidence, created 2026-12-04) and bound; it stays separate from public media.
 [[env.staging.r2_buckets]]
 binding = "ASSET_BUCKET"
 bucket_name = "tentaship-staging-media"
-# [[env.staging.r2_buckets]]
-# binding = "EVIDENCE_BUCKET"
-# bucket_name = "tentaship-staging-verification-evidence"
+[[env.staging.r2_buckets]]
+binding = "EVIDENCE_BUCKET"
+bucket_name = "tentaship-staging-verification-evidence"
 
 [[env.staging.hyperdrive]]
 binding = "HYPERDRIVE"

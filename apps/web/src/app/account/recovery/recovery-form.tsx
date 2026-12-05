@@ -267,7 +267,7 @@ function RecoveryFactors({
         </p>
       )}
       {active === 'security_hold' && holdUntil && (
-        <p role="status" className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm">
+        <p role="status" className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-3 text-sm">
           {holdExpired
             ? t('holdEnded')
             : t('holdUntil', { date: new Date(holdUntil).toLocaleString() })}

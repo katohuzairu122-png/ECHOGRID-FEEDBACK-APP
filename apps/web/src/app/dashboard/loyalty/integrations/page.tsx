@@ -49,7 +49,7 @@ export default async function LoyaltyIntegrationsPage() {
 
   return shell(
     <>
-      <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm" role="note" data-testid="integrations-notice">{t('realProvidersOff')}</p>
+      <p className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-3 text-sm" role="note" data-testid="integrations-notice">{t('realProvidersOff')}</p>
       <ul className="flex flex-col gap-4">
         {items.map((i) => {
           const history = histories.get(i.providerId) ?? [];

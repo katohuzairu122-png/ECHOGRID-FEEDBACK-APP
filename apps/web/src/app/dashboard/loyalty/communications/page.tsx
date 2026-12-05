@@ -57,7 +57,7 @@ export default async function LoyaltyCommunicationsPage() {
 
   return shell(
     <>
-      <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm" role="note" data-testid="communications-notice">{t('syntheticOnly')}</p>
+      <p className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-3 text-sm" role="note" data-testid="communications-notice">{t('syntheticOnly')}</p>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <CampaignComposer />
         <PolicyForm policy={policy} />

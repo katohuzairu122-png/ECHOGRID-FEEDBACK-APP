@@ -38,7 +38,7 @@ export function ClosureView({ businessName, status }: { businessName: string; st
         <p className="text-sm text-neutral-600">{t('intro')}</p>
       </header>
 
-      <section aria-labelledby="closure-blocked" className="space-y-2 rounded-md border border-amber-300 bg-amber-50 p-4">
+      <section aria-labelledby="closure-blocked" className="space-y-2 rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-4">
         <h2 id="closure-blocked" className="text-lg font-semibold">{t('blockedTitle')}</h2>
         <p className="text-sm">{t('blockedBody')}</p>
         <ul className="list-disc space-y-1 ps-5 text-sm">

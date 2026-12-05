@@ -28,9 +28,19 @@ export default defineConfig({
   },
   webServer: [
     {
-      // BCOMM-03: the disposable local API opens business publishing so My Posts can be exercised end to end. This is a local test-stack
-      // variable only; no wrangler.toml, workflow or deployed environment sets it.
-      command: 'pnpm --filter @echo-grid-feedback/api exec wrangler dev --local --var NETWORK_BUSINESS_PUBLISHING_ENABLED:true --var ENVIRONMENT:development',
+      // BCOMM-03: the disposable local API opens business publishing so My Posts can be exercised end to end. This is a local test-stack variable only.
+      // OD-38: the production [vars] now enable every feature control (owner-authorized 2026-12-04), and `wrangler dev` reads them. The e2e suite's baseline is
+      // the pre-activation state (Community, Badges, etc. closed), so each control is pinned to "false" here; deployed environments are unaffected.
+      command: ['pnpm --filter @echo-grid-feedback/api exec wrangler dev --local --var NETWORK_BUSINESS_PUBLISHING_ENABLED:true --var ENVIRONMENT:development',
+        '--var AUTOMATION_ENABLED:false --var B2B_RESEARCH_PUBLICATION_ENABLED:false --var BUSINESS_ASSETS_ENABLED:false '+
+        '--var CARD_DESIGNS_ENABLED:false --var COMMUNICATIONS_ENABLED:false --var COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED:false '+
+        '--var COMMUNITY_MEMBERSHIP_JOIN_ENABLED:false --var COMMUNITY_MEMBERSHIP_REJOIN_ENABLED:false --var COMMUNITY_MEMBERSHIP_RESTORE_ENABLED:false '+
+        '--var CRM_DIRECTORY_ENABLED:false --var CUSTOMER_DELETION_ENABLED:false --var CUSTOMER_INTELLIGENCE_ENABLED:false '+
+        '--var CUSTOMER_LEGACY_UPGRADE_ENABLED:false --var CUSTOMER_RECOVERY_ENABLED:false --var ENTITLEMENT_ENFORCEMENT_ENABLED:false '+
+        '--var INTEGRATIONS_ENABLED:false --var KIOSK_ENABLED:false --var LOYALTY_ANALYTICS_ENABLED:false '+
+        '--var LOYALTY_PROMOTIONS_ENABLED:false --var NETWORK_BUSINESS_DISTRIBUTION_ENABLED:false --var NETWORK_FEED_ENABLED:false '+
+        '--var TENTASHIP_BADGES_ENABLED:false --var TENTASHIP_DROPS_ENABLED:false --var TENTASHIP_SHUFFLE_ENABLED:false '+
+        '--var VERIFICATION_EVIDENCE_ENABLED:false'].join(' '),
       url: 'http://localhost:8787/health',
       reuseExistingServer: true,
       timeout: 30_000,

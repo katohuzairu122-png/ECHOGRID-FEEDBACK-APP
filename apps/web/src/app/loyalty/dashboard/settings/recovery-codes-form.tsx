@@ -41,7 +41,7 @@ export function CustomerRecoveryCodesForm() {
         )}
       </form>
       {issued.codes && (
-        <section aria-live="polite" className="rounded-md border border-amber-300 bg-amber-50 p-4">
+        <section aria-live="polite" className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-4">
           <h3 className="font-semibold">{t('saveCodesTitle')}</h3>
           <p className="mt-1 text-sm">{t('saveCodesDescription')}</p>
           <ol className="mt-3 grid gap-2 font-mono text-sm sm:grid-cols-2">
