@@ -16,10 +16,11 @@ function app(enabled: boolean) {
     create: vi.fn(async () => ({ handle: H })), list: vi.fn(async () => ({ items: [], nextCursor: null })), listReplies: vi.fn(async () => ({ items: [], nextCursor: null })),
     edit: vi.fn(async () => ({ edited: true })), withdraw: vi.fn(async () => ({ withdrawn: true })),
   };
+  const reports = { report: vi.fn(async () => ({ reported: true })) };
   const a = new Hono();
   a.onError((e, c) => (e instanceof AppError ? c.json({ code: e.code }, e.status as 404) : c.json({ code: 'X' }, 500)));
-  a.route('/i', createInteractionRoutes({ isEnabled: () => enabled, assertVerifiedPhone: async () => undefined, open: async () => ({ likes: likes as never, comments: comments as never }) }));
-  return { a, likes, comments };
+  a.route('/i', createInteractionRoutes({ isEnabled: () => enabled, assertVerifiedPhone: async () => undefined, open: async () => ({ likes: likes as never, comments: comments as never, reports: reports as never }) }));
+  return { a, likes, comments, reports };
 }
 const call = (a: Hono, method: string, path: string, body?: unknown) =>
   a.fetch(new Request(`https://t/i${path}`, { method, body: body ? JSON.stringify(body) : null, headers: { 'content-type': 'application/json' } }), {} as never, {} as never);
@@ -62,6 +63,18 @@ describe('community interaction routes', () => {
     expect((await call(a, 'GET', `/posts/${H}/comments?limit=500`)).status).toBe(400);
     expect((await call(a, 'GET', `/posts/${H}/comments?junk=1`)).status).toBe(400);
     expect(comments.create).not.toHaveBeenCalled();
+  });
+  it('reports: 404 while off; on, session-scoped with a strict coded reason', async () => {
+    const off = app(false);
+    expect((await call(off.a, 'POST', '/reports', { kind: 'post', handle: H, reasonCode: 'spam_or_duplicate' })).status).toBe(404);
+    expect(off.reports.report).not.toHaveBeenCalled();
+    const { a, reports } = app(true);
+    expect((await call(a, 'POST', '/reports', { kind: 'comment', handle: H, reasonCode: 'hate_or_harassment', note: 'rude' })).status).toBe(201);
+    expect(reports.report).toHaveBeenCalledWith(ME, { kind: 'comment', handle: H, reasonCode: 'hate_or_harassment', note: 'rude' });
+    for (const bad of [{ kind: 'review', handle: H, reasonCode: 'threats' }, { kind: 'post', handle: H, reasonCode: 'because' }, { kind: 'post', handle: 'short', reasonCode: 'threats' }, { kind: 'post', handle: H, reasonCode: 'threats', reporterId: ME }, { kind: 'post', handle: H, reasonCode: 'threats', note: 'x'.repeat(301) }]) {
+      expect((await call(a, 'POST', '/reports', bad)).status).toBe(400);
+    }
+    expect(reports.report).toHaveBeenCalledTimes(1);
   });
   it('exposes no other path and no message route', async () => {
     const { a } = app(true);

@@ -71,14 +71,14 @@ describe('COM-LIVE-22 customer-to-customer private messaging is structurally imp
   });
 
   it('follow and Community profile schemas carry no private-contact or messaging fields', () => {
-    for (const f of ['db/schema/network-posts.ts', 'db/schema/community-social.ts', 'db/schema/community-customer-posts.ts', 'db/schema/community-likes.ts', 'db/schema/community-comments.ts']) {
+    for (const f of ['db/schema/network-posts.ts', 'db/schema/community-social.ts', 'db/schema/community-customer-posts.ts', 'db/schema/community-likes.ts', 'db/schema/community-comments.ts', 'db/schema/community-reports.ts']) {
       const text = read(join(SRC, f));
       expect(text).not.toMatch(/message_?access|can_?message|allow_?dm|accept_?messages|private_?message/i);
     }
   });
 
   it('COM-LIVE profile, follow, block and post tables hold no contact data and no recipient column', () => {
-    for (const f of ['db/schema/community-social.ts', 'db/schema/community-customer-posts.ts', 'db/schema/community-likes.ts', 'db/schema/community-comments.ts']) {
+    for (const f of ['db/schema/community-social.ts', 'db/schema/community-customer-posts.ts', 'db/schema/community-likes.ts', 'db/schema/community-comments.ts', 'db/schema/community-reports.ts']) {
       const cols = [...read(join(SRC, f)).matchAll(/(?:uuid|text|boolean|timestamp|integer)\('([a-z_]+)'/g)].map((m) => m[1]!);
       expect(cols.length, f).toBeGreaterThan(0);
       for (const c of cols) expect(c, `${f} ${c}`).not.toMatch(/phone|email|birthday|full_name|address|recipient|receiver|thread|conversation/i);

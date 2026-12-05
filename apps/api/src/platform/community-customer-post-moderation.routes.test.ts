@@ -18,6 +18,10 @@ const service = {
   decide: async (...a: unknown[]) => { state.calls.push(`decide:${JSON.stringify(a)}`); return { decided: true }; },
   remove: async (h: string) => { state.calls.push(`remove:${h}`); return { removed: true }; },
 };
+const reports = {
+  queue: async () => { state.calls.push('reports'); return []; },
+  resolve: async (...a: unknown[]) => { state.calls.push(`resolve:${JSON.stringify(a)}`); return { resolved: true }; },
+};
 const env = (flag: string | null) => ({ JWT_ACCESS_SECRET: secret, ...(flag !== null ? { NETWORK_FEED_ENABLED: 'true', COMMUNITY_CUSTOMER_POSTS_ENABLED: flag } : {}) }) as unknown as Bindings;
 const ctx = { waitUntil: vi.fn(), passThroughOnException: vi.fn() } as unknown as ExecutionContext;
 const H = 'A'.repeat(22);
@@ -25,12 +29,14 @@ const ROUTES: Array<[string, string, string | undefined]> = [
   ['GET', '/queue', undefined],
   ['POST', '/revisions/22222222-2222-4222-8222-222222222222/decision', JSON.stringify({ approve: true })],
   ['POST', `/posts/${H}/remove`, undefined],
+  ['GET', '/reports', undefined],
+  ['POST', '/reports/22222222-2222-4222-8222-222222222222/resolution', JSON.stringify({ action: 'remove' })],
 ];
 let token: string;
 async function call(method: string, path: string, body?: string, flag: string | null = 'true') {
   const a = new Hono<{ Bindings: Bindings }>();
   a.onError(errorHandler);
-  a.route(base, createCustomerPostModerationRoutes({ open: async () => ({ service: service as never, release: () => undefined }) }));
+  a.route(base, createCustomerPostModerationRoutes({ open: async () => ({ service: service as never, reports: reports as never, release: () => undefined }) }));
   return a.request(base + path, { method, headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, ...(body ? { body } : {}) }, env(flag), ctx);
 }
 
@@ -52,6 +58,15 @@ describe('platform customer-post moderation routes', () => {
   it.each(ROUTES)('%s %s works for a platform admin', async (m, p, b) => {
     expect((await call(m, p, b)).status).toBe(200);
     expect(state.calls.length).toBe(1);
+  });
+  it('report resolutions use the admin as moderator and accept only remove or dismiss', async () => {
+    await call('POST', '/reports/22222222-2222-4222-8222-222222222222/resolution', JSON.stringify({ action: 'dismiss' }));
+    expect(state.calls[0]).toContain(adminId);
+    state.calls = [];
+    for (const bad of [{ action: 'ban' }, { action: 'remove', moderatorId: 'x' }, {}]) {
+      expect((await call('POST', '/reports/22222222-2222-4222-8222-222222222222/resolution', JSON.stringify(bad))).status).toBe(400);
+    }
+    expect(state.calls).toEqual([]);
   });
   it('uses the authenticated admin as moderator and validates decisions', async () => {
     await call('POST', '/revisions/22222222-2222-4222-8222-222222222222/decision', JSON.stringify({ approve: false, reasonCode: 'spam_or_duplicate' }));

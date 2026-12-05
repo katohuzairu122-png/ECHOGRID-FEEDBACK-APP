@@ -10,6 +10,7 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { NETWORK_REASON_CODES } from '../db/schema/network-posts';
 import { CommunityCustomerPostsService } from '../community/community-customer-posts.service';
+import { CommunityReportsService, resolutionSchema } from '../community/community-reports.service';
 import { isCommunitySocialEnabled } from '../community/community-social-controls';
 import { requireNetworkPlatformPermission } from './network-permissions';
 
@@ -24,11 +25,11 @@ const decisionSchema = z.union([
  * COM-LIVE-02/08 platform moderation of customer posts, at /platform/community-posts. Same authority as official moderation (platform admin
  * with network:moderate, re-resolved per request) and its own generic-404 control. Every decision is audited with actor, action and entity.
  */
-export function createCustomerPostModerationRoutes(options: { open?: (c: Context<Env>) => Promise<{ service: CommunityCustomerPostsService; release: () => void }> } = {}) {
+export function createCustomerPostModerationRoutes(options: { open?: (c: Context<Env>) => Promise<{ service: CommunityCustomerPostsService; reports: CommunityReportsService; release: () => void }> } = {}) {
   const routes = new Hono<Env>();
   const open = options.open ?? (async (c: Context<Env>) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
-    return { service: new CommunityCustomerPostsService(db as never), release: () => c.executionCtx.waitUntil(close()) };
+    return { service: new CommunityCustomerPostsService(db as never), reports: new CommunityReportsService(db as never), release: () => c.executionCtx.waitUntil(close()) };
   });
   routes.use('*', async (c, next) => {
     if (!isCommunitySocialEnabled(c.env, 'customer_posts')) throw new AppError('Not found.', 404, 'NOT_FOUND');
@@ -37,9 +38,9 @@ export function createCustomerPostModerationRoutes(options: { open?: (c: Context
   routes.use('*', authenticate, requirePlatformRole(['support', 'billing', 'admin']), requireNetworkPlatformPermission('network:moderate'));
   const audit = (c: Context<Env>, action: string, entityId: string, details?: unknown) =>
     c.set('auditMetadata', { action, entityType: 'community_customer_post', entityId, ...(details !== undefined ? { details } : {}) });
-  const run = async <T>(c: Context<Env>, work: (s: CommunityCustomerPostsService) => Promise<T>) => {
+  const run = async <T>(c: Context<Env>, work: (s: CommunityCustomerPostsService, r: CommunityReportsService) => Promise<T>) => {
     const h = await open(c);
-    try { return await work(h.service); } finally { h.release(); }
+    try { return await work(h.service, h.reports); } finally { h.release(); }
   };
 
   routes.get('/queue', async (c) => {
@@ -52,6 +53,19 @@ export function createCustomerPostModerationRoutes(options: { open?: (c: Context
     return run(c, async (s) => {
       const result = await s.decide(c.get('userId') as string, id, body);
       audit(c, body.approve ? 'community_post.approved' : 'community_post.rejected', id, body.approve ? undefined : { reasonCode: body.reasonCode });
+      return ok(c, result);
+    });
+  });
+  routes.get('/reports', async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    return run(c, async (_s, r) => ok(c, await r.queue()));
+  });
+  routes.post('/reports/:id/resolution', async (c) => {
+    const body = await parseJsonBody(c.req.raw, resolutionSchema);
+    const id = c.req.param('id');
+    return run(c, async (_s, r) => {
+      const result = await r.resolve(c.get('userId') as string, id, body.action);
+      audit(c, body.action === 'remove' ? 'community_report.content_removed' : 'community_report.dismissed', id);
       return ok(c, result);
     });
   });
