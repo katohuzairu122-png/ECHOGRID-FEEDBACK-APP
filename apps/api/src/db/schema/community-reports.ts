@@ -5,6 +5,7 @@ import { users } from './users';
 import { communityCustomerPosts } from './community-customer-posts';
 import { communityCustomerPostComments } from './community-comments';
 import { communityBusinessReviews } from './community-reviews';
+import { communityReviewResponses } from './community-review-responses';
 import { NETWORK_REASON_CODES } from './network-posts';
 
 export const REPORT_STATUSES = ['open', 'actioned', 'dismissed'] as const;
@@ -24,6 +25,7 @@ export const communityContentReports = pgTable(
     postId: uuid('post_id').references(() => communityCustomerPosts.id, { onDelete: 'cascade' }),
     commentId: uuid('comment_id').references(() => communityCustomerPostComments.id, { onDelete: 'cascade' }),
     reviewId: uuid('review_id').references(() => communityBusinessReviews.id, { onDelete: 'cascade' }),
+    responseId: uuid('response_id').references(() => communityReviewResponses.id, { onDelete: 'cascade' }),
     reasonCode: text('reason_code').notNull(),
     note: text('note'),
     status: text('status').notNull().default('open'),
@@ -37,10 +39,12 @@ export const communityContentReports = pgTable(
     uniqueIndex('community_reports_open_comment_uq').on(t.reporterCustomerId, t.commentId).where(sql`${t.status} = 'open' AND ${t.commentId} IS NOT NULL`),
     uniqueIndex('community_reports_open_review_uq').on(t.reporterCustomerId, t.reviewId).where(sql`${t.status} = 'open' AND ${t.reviewId} IS NOT NULL`),
     index('community_reports_review_idx').on(t.reviewId),
+    uniqueIndex('community_reports_open_response_uq').on(t.reporterCustomerId, t.responseId).where(sql`${t.status} = 'open' AND ${t.responseId} IS NOT NULL`),
+    index('community_reports_response_idx').on(t.responseId),
     index('community_reports_queue_idx').on(t.status, t.createdAt),
     index('community_reports_post_idx').on(t.postId),
     index('community_reports_comment_idx').on(t.commentId),
-    check('community_reports_one_subject', sql`(${t.postId} IS NOT NULL)::int + (${t.commentId} IS NOT NULL)::int + (${t.reviewId} IS NOT NULL)::int = 1`),
+    check('community_reports_one_subject', sql`(${t.postId} IS NOT NULL)::int + (${t.commentId} IS NOT NULL)::int + (${t.reviewId} IS NOT NULL)::int + (${t.responseId} IS NOT NULL)::int = 1`),
     check('community_reports_reason_valid', sql`${t.reasonCode} IN (${list(NETWORK_REASON_CODES)})`),
     check('community_reports_status_valid', sql`${t.status} IN (${list(REPORT_STATUSES)})`),
     check('community_reports_note_length', sql`${t.note} IS NULL OR char_length(${t.note}) <= ${sql.raw(String(REPORT_NOTE_MAX))}`),

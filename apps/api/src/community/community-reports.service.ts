@@ -12,7 +12,7 @@ const NOT_FOUND = () => new AppError('Not found.', 404, 'COMMUNITY_NOT_FOUND');
 
 export const reportSchema = z
   .object({
-    kind: z.enum(['post', 'comment', 'review']),
+    kind: z.enum(['post', 'comment', 'review', 'response']),
     handle: z.string().regex(HANDLE),
     reasonCode: z.enum(NETWORK_REASON_CODES),
     note: z.string().trim().max(REPORT_NOTE_MAX).optional(),
@@ -38,6 +38,22 @@ export class CommunityReportsService {
       if (row.author_customer_id === reporterId) throw new AppError('You cannot report your own content.', 400, 'COMMUNITY_SELF_REPORT');
       await this.db.execute(sql`
         insert into community_content_reports (reporter_customer_id, post_id, reason_code, note)
+        values (${reporterId}::uuid, ${row.id}::uuid, ${p.reasonCode}, ${p.note ?? null}) on conflict do nothing`);
+    } else if (p.kind === 'response') {
+      // A response is reportable by a customer who can currently read it, i.e. its review is published, visible to them and the business is published. Never by the reviewer's blocked party.
+      const r = await this.db.execute(sql`
+        select rr.id from community_review_responses rr
+          join community_business_reviews r on r.id = rr.review_id and r.state = 'published'
+          join businesses b on b.id = rr.business_id and b.status = 'active' and not b.is_deleted and b.deleted_at is null
+          join business_public_profiles bp on bp.business_id = rr.business_id and bp.publication_state = 'published'
+         where rr.handle = ${p.handle} and rr.state = 'published'
+           and not exists (select 1 from community_customer_blocks rb
+                            where (rb.blocker_id = ${reporterId}::uuid and rb.blocked_id = r.reviewer_customer_id)
+                               or (rb.blocker_id = r.reviewer_customer_id and rb.blocked_id = ${reporterId}::uuid))`);
+      const row = r.rows[0] as { id: string } | undefined;
+      if (!row) throw NOT_FOUND();
+      await this.db.execute(sql`
+        insert into community_content_reports (reporter_customer_id, response_id, reason_code, note)
         values (${reporterId}::uuid, ${row.id}::uuid, ${p.reasonCode}, ${p.note ?? null}) on conflict do nothing`);
     } else if (p.kind === 'review') {
       // A review is reportable by any customer who can currently read it (same predicate as the review read path), never by its author.
@@ -74,25 +90,26 @@ export class CommunityReportsService {
   async queue(limit = 25) {
     const r = await this.db.execute(sql`
       select rp.id as report_id, rp.reason_code, rp.note, rp.created_at,
-             case when rp.post_id is not null then 'post' when rp.review_id is not null then 'review' else 'comment' end as kind,
-             coalesce(cp.handle, cm.handle, rv.handle) as handle,
-             coalesce(cr.body, cm.body, rv.body) as body,
-             coalesce(cp.author_customer_id, cm.author_customer_id, rv.reviewer_customer_id) as author_id,
+             case when rp.post_id is not null then 'post' when rp.review_id is not null then 'review' when rp.response_id is not null then 'response' else 'comment' end as kind,
+             coalesce(cp.handle, cm.handle, rv.handle, rs.handle) as handle,
+             coalesce(cr.body, cm.body, rv.body, rs.body) as body,
+             coalesce(cp.author_customer_id, cm.author_customer_id, rv.reviewer_customer_id) as author_id, -- a response has no customer author (author_id null)
              (select count(*)::int from community_content_reports o where o.status = 'open'
-                and ((rp.post_id is not null and o.post_id = rp.post_id) or (rp.comment_id is not null and o.comment_id = rp.comment_id) or (rp.review_id is not null and o.review_id = rp.review_id))) as open_reports
+                and ((rp.post_id is not null and o.post_id = rp.post_id) or (rp.comment_id is not null and o.comment_id = rp.comment_id) or (rp.review_id is not null and o.review_id = rp.review_id) or (rp.response_id is not null and o.response_id = rp.response_id))) as open_reports
         from community_content_reports rp
         left join community_customer_posts cp on cp.id = rp.post_id
         left join community_customer_post_revisions cr on cr.id = cp.live_revision_id
         left join community_customer_post_comments cm on cm.id = rp.comment_id
         left join community_business_reviews rv on rv.id = rp.review_id
+        left join community_review_responses rs on rs.id = rp.response_id
        where rp.status = 'open' order by rp.created_at asc limit ${Math.min(Math.max(limit, 1), 100)}`);
     return r.rows;
   }
 
   async resolve(moderatorUserId: string, reportId: string, action: 'remove' | 'dismiss'): Promise<{ resolved: true; action: 'remove' | 'dismiss' }> {
     if (!z.string().uuid().safeParse(reportId).success) throw NOT_FOUND();
-    const found = await this.db.execute(sql`select id, post_id, comment_id, review_id from community_content_reports where id = ${reportId}::uuid and status = 'open' for update`);
-    const rep = found.rows[0] as { id: string; post_id: string | null; comment_id: string | null; review_id: string | null } | undefined;
+    const found = await this.db.execute(sql`select id, post_id, comment_id, review_id, response_id from community_content_reports where id = ${reportId}::uuid and status = 'open' for update`);
+    const rep = found.rows[0] as { id: string; post_id: string | null; comment_id: string | null; review_id: string | null; response_id: string | null } | undefined;
     if (!rep) throw NOT_FOUND();
     if (action === 'dismiss') {
       await this.db.execute(sql`update community_content_reports set status = 'dismissed', resolution = 'no_action', resolved_by = ${moderatorUserId}::uuid, resolved_at = now() where id = ${rep.id}::uuid`);
@@ -107,6 +124,9 @@ export class CommunityReportsService {
     } else if (rep.review_id) {
       await this.db.execute(sql`update community_business_reviews set state = 'removed', state_changed_at = now() where id = ${rep.review_id}::uuid and state = 'published'`);
       await this.db.execute(sql`update community_content_reports set status = 'actioned', resolution = 'removed', resolved_by = ${moderatorUserId}::uuid, resolved_at = now() where review_id = ${rep.review_id}::uuid and status = 'open'`);
+    } else if (rep.response_id) {
+      await this.db.execute(sql`update community_review_responses set state = 'removed', state_changed_at = now() where id = ${rep.response_id}::uuid and state = 'published'`);
+      await this.db.execute(sql`update community_content_reports set status = 'actioned', resolution = 'removed', resolved_by = ${moderatorUserId}::uuid, resolved_at = now() where response_id = ${rep.response_id}::uuid and status = 'open'`);
     }
     return { resolved: true, action };
   }

@@ -110,6 +110,7 @@ DECLARE
     ['community_point_award_decisions', 'INSERT, SELECT, UPDATE'],
     ['community_point_rules', 'INSERT, SELECT, UPDATE'],
     ['community_point_transactions', 'INSERT, SELECT'],
+    ['community_review_responses', 'INSERT, SELECT, UPDATE'],
     ['community_terms_current', 'SELECT'],
     ['community_terms_publications', 'SELECT'],
     ['consent_grants', 'INSERT, SELECT, UPDATE'],
