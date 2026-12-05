@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { CommunityFeedResult } from '@/lib/community-feed-types';
 import styles from '../community-sections.module.css';
+import social from '../people/social.module.css';
 import { FeedRefreshButton } from './feed-refresh-button';
 import { FollowButton } from './follow-button';
 import { PostLink } from './post-link';
+import { PostActions } from '../people/social-forms';
 
 const FEED_PATH = '/loyalty/dashboard/community/feed';
 
@@ -96,7 +98,9 @@ export function CommunityFeedView({
                       <span className={styles.badge} data-class={item.contentClass}>
                         {item.contentClass === 'official'
                           ? t('feed.official')
-                          : (item.businessName ?? t('feed.business'))}
+                          : item.contentClass === 'customer_post'
+                            ? (item.sharedByName ? t('social.post.sharedBy', { name: item.sharedByName, author: item.authorName ?? t('social.post.someone') }) : (item.authorName ?? t('social.post.someone')))
+                            : (item.businessName ?? t('feed.business'))}
                       </span>
                       <time dateTime={item.publishedAt}>
                         {t('feed.publishedOn', {
@@ -105,6 +109,13 @@ export function CommunityFeedView({
                       </time>
                     </div>
                     <p className={styles.cardBody}>{item.body}</p>
+                    {item.contentClass === 'customer_post' ? (
+                      <>
+                        {item.mediaHandle ? <img src={`/api/community-media/${item.mediaHandle}`} alt={t('social.post.imageAlt', { name: item.authorName ?? t('social.post.someone') })} className={social.media} loading="lazy" /> : null}
+                        <PostActions handle={item.handle} liked={item.viewerLiked === true} likeCount={item.likeCount ?? 0} commentCount={item.commentCount ?? 0} shareCount={item.shareCount ?? 0}
+                          authorId={item.authorId ?? null} authorName={item.authorName ?? t('social.post.someone')} />
+                      </>
+                    ) : null}
                     {item.contentClass === 'business_post' && item.businessHandle && followed ? (
                       <FollowButton handle={item.businessHandle} following={followed.has(item.businessHandle)} name={item.businessName ?? t('feed.business')} />
                     ) : null}

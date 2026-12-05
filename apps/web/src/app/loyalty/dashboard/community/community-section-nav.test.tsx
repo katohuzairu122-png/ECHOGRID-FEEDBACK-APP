@@ -4,12 +4,21 @@ import { renderWithIntl } from '@/test-utils';
 
 const nav = vi.hoisted(() => ({ pathname: '/loyalty/dashboard/community' }));
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }));
+vi.mock('@/lib/community-social', () => ({ getUnreadCount: vi.fn(async () => ({ status: 'off' })) }));
 
 import { CommunitySectionNav } from './community-section-nav';
 
 describe('CommunitySectionNav', () => {
   beforeEach(() => {
     nav.pathname = '/loyalty/dashboard/community';
+  });
+
+  it('adds the social sections only when they exist, as real links, and keeps Points & Membership current only off those pages', () => {
+    nav.pathname = '/loyalty/dashboard/community/people/notifications';
+    renderWithIntl(<CommunitySectionNav showFeed showPeople />);
+    const links = screen.getAllByRole('link');
+    expect(links.map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed', 'People', 'New post', 'Notifications', 'Journeys']);
+    expect(links.filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent)).toEqual(['Notifications']);
   });
 
   it('offers exactly the two sections as real links inside a labelled navigation', () => {
