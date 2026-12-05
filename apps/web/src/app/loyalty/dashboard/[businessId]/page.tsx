@@ -91,12 +91,13 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <Link
+        {/* A full page load: the wallet page hosts the camera scanner, whose permission policy is fixed when the document loads (lib/camera-routes.ts). */}
+        <a
           href="/loyalty/dashboard/loyalties"
           className="text-sm font-medium text-brand-700 hover:underline"
         >
           {t('backToWallet')}
-        </Link>
+        </a>
         <div className="flex items-center gap-4">
           <Link
             href={`/loyalty/dashboard/${businessId}/messages`}

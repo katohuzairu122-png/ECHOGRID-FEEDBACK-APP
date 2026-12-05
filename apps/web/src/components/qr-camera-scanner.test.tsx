@@ -250,4 +250,52 @@ describe('QrCameraScanner', () => {
     expect(onDetect).not.toHaveBeenCalled();
     expect(stop).toHaveBeenCalledTimes(1);
   });
+
+  it('QR-SCAN-REPAIR-02: never asks for the microphone, prefers the rear camera, and starts only from the button', async () => {
+    const getUserMedia = vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }] });
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true });
+    render(<QrCameraScanner onDetect={vi.fn()} />);
+    expect(getUserMedia).not.toHaveBeenCalled();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Scan customer QR' }));
+    expect(getUserMedia).toHaveBeenCalledWith({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+  });
+
+  it('QR-SCAN-REPAIR-02: a page whose Permissions-Policy forbids the camera gets a precise message and no request is made', async () => {
+    const getUserMedia = vi.fn();
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true });
+    Object.defineProperty(document, 'permissionsPolicy', { value: { allowsFeature: () => false }, configurable: true });
+    try {
+      render(<QrCameraScanner onDetect={vi.fn()} namespace="loyalty.customer.scanBusiness" />);
+      await userEvent.setup().click(screen.getByRole('button', { name: 'Scan a business QR code' }));
+      expect(getUserMedia).not.toHaveBeenCalled();
+      expect(await screen.findByRole('alert')).toHaveTextContent(/blocked on this page by the app/i);
+    } finally {
+      Reflect.deleteProperty(document, 'permissionsPolicy');
+    }
+  });
+
+  it('QR-SCAN-REPAIR-02: a camera already in use and a missing camera give distinct messages, and the stream is released when leaving the page', async () => {
+    const stop = vi.fn();
+    const getUserMedia = vi.fn().mockRejectedValueOnce(new DOMException('', 'NotReadableError')).mockRejectedValueOnce(new DOMException('', 'NotFoundError')).mockResolvedValue({ getTracks: () => [{ stop }] });
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true });
+    const user = userEvent.setup();
+    const view = render(<QrCameraScanner onDetect={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: 'Scan customer QR' }));
+    const inUse = (await screen.findByRole('alert')).textContent;
+    await user.click(screen.getByRole('button', { name: 'Scan customer QR' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).not.toBe(inUse));
+    await user.click(screen.getByRole('button', { name: 'Scan customer QR' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: /stop/i })).toBeTruthy());
+    view.unmount();
+    expect(stop).toHaveBeenCalledTimes(1);
+  });
+
+  it('QR-SCAN-REPAIR-02: a BarcodeDetector that exists but cannot decode does not prevent scanning (local decoder takes over)', async () => {
+    vi.stubGlobal('BarcodeDetector', class { detect = vi.fn().mockRejectedValue(new Error('unsupported')); });
+    const onDetect = vi.fn();
+    Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }] }) }, configurable: true });
+    render(<QrCameraScanner onDetect={onDetect} />);
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Scan customer QR' }));
+    await waitFor(() => expect(onDetect).toHaveBeenCalledWith('local.token.1'), { timeout: 2000 });
+  });
 });

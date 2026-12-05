@@ -5,7 +5,9 @@
  * Navigation across the camera policy boundary must therefore be a full page load. Keep in step with next.config.ts
  * (pinned by next-config-headers.test.ts and camera-routes.test.ts).
  */
-const CAMERA_EXACT = ['/dashboard/loyalty/scan', '/loyalty/dashboard'];
+// '/loyalty/dashboard' only redirects to the community hub now; the customer scanner (ScanBusinessCard) renders on '/loyalty/dashboard/loyalties'.
+// QR-SCAN-REPAIR-02: that page was missing here and in next.config.ts, so it carried the site-wide camera=() policy and the camera was refused before any prompt.
+const CAMERA_EXACT = ['/dashboard/loyalty/scan', '/loyalty/dashboard', '/loyalty/dashboard/loyalties'];
 const CAMERA_PREFIX = '/cashier';
 
 function pathOf(href: string): string {
