@@ -8,6 +8,7 @@ import { assertVerifiedPhone } from '../lib/customer-verification';
 import { endActiveMembership, lockCustomerBusinessRelationship } from './membership-lifecycle';
 import { recordBusinessInvitationAttribution } from '../qualification/referral.service';
 import { assertOwnerInvitationUsable } from '../customer-invitations/customer-invitation.service';
+import { assertEnrollmentCapacity } from '../entitlements/customer-capacity';
 import { assertInviteCashierAuthorized, readVerificationState, type JoinAttribution } from './onboarding-attribution';
 
 export interface JoinCustomerMembershipInput {
@@ -68,7 +69,8 @@ function translateJoinError(error: unknown): unknown {
 }
 
 export class CustomerMembershipService {
-  constructor(private readonly db: Database) {}
+  /** `capacityEnforced`: the Starter customer-capacity control (default off). Every join route passes it from its own environment. */
+  constructor(private readonly db: Database, private readonly options: { capacityEnforced?: boolean } = {}) {}
 
   /** Idempotent: joining a business you already belong to returns the existing membership and account. */
   async join(input: JoinCustomerMembershipInput): Promise<JoinCustomerMembershipResult> {
@@ -120,6 +122,8 @@ export class CustomerMembershipService {
         // OWNER-INVITE-01: shared lock on the invitation row BEFORE anything is written, so a concurrent revocation cannot slip between check and use.
         await assertOwnerInvitationUsable(tx, { invitationId: input.attribution.reference, businessId: input.businessId, branchId: input.attribution.branchId });
       }
+      // Owner ruling 2026-12-05: a NEW or returning membership takes a position against the plan's customer capacity (one check for every enrolment route).
+      if (isNewOccurrence && this.options.capacityEnforced === true) await assertEnrollmentCapacity(tx, input.businessId);
       if (!membership) {
         membership = await repos.customerMemberships.create({
           customerId: input.customerId,

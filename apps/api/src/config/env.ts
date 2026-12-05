@@ -329,6 +329,8 @@ export interface Bindings {
   INTEGRATIONS_ENABLED?: string | undefined;
   /** CONT-19: route-level plan entitlement enforcement for gated CCP features. Exact "true" enforces (fail closed until the Owner approves a plan mapping); default off = no change. */
   ENTITLEMENT_ENFORCEMENT_ENABLED?: string | undefined;
+  /** Starter customer capacity (150 unique enrolled customers per business). Exact "true" enforces; default off. Independent of ENTITLEMENT_ENFORCEMENT_ENABLED. Not set in wrangler.toml. */
+  STARTER_CAPACITY_ENFORCEMENT_ENABLED?: string | undefined;
   TENTASHIP_DROPS_ENABLED?: string | undefined;
   /** TB-02: Tentaship Badges control. Disabled unless exactly "true" (independent of every Community control). Not set in wrangler.toml. */
   TENTASHIP_BADGES_ENABLED?: string | undefined;

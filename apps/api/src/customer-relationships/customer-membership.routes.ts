@@ -1,3 +1,4 @@
+import { isStarterCapacityEnforced } from '../entitlements/customer-capacity';
 import { Hono, type Context } from 'hono';
 import { sql } from 'drizzle-orm';
 import { peekTokenType, verifyOwnerInvitation, OWNER_INVITATION_TYPE } from '../customer-invitations/invitation-token';
@@ -67,7 +68,7 @@ customerMembershipRoutes.post('/join', async (c) => {
       QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
     }).resolveToken(body.qrToken);
 
-    const result = await new CustomerMembershipService(db).join({
+    const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
       customerId: c.get('customerId'),
       businessId: qrCode.businessId,
       onboardingSource: 'business_qr',
@@ -91,7 +92,7 @@ customerMembershipRoutes.post('/join-assisted', async (c) => {
   if (peekTokenType(body.inviteToken) === OWNER_INVITATION_TYPE) {
     const owned = await verifyOwnerInvitation(body.inviteToken, c.env.JWT_ACCESS_SECRET);
     return withDb(c, async (db) => {
-      const result = await new CustomerMembershipService(db).join({
+      const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
         customerId: c.get('customerId'),
         businessId: owned.businessId,
         onboardingSource: 'remote_invitation',
@@ -105,7 +106,7 @@ customerMembershipRoutes.post('/join-assisted', async (c) => {
   }
   const invite = await verifyOnboardingInvite(body.inviteToken, c.env.JWT_ACCESS_SECRET);
   return withDb(c, async (db) => {
-    const result = await new CustomerMembershipService(db).join({
+    const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
       customerId: c.get('customerId'),
       businessId: invite.businessId,
       onboardingSource: 'cashier_assisted',
