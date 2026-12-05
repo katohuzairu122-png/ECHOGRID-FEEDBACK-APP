@@ -91,6 +91,7 @@ export * from './community-likes';
 export * from './community-comments';
 export * from './community-reports';
 export * from './community-reshares';
+export * from './community-reviews';
 export * from './business-profiles';
 export * from './b2b-participation';
 export * from './b2b-network';

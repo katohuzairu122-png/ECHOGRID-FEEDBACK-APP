@@ -1,0 +1,6 @@
+ALTER TABLE "community_content_reports" DROP CONSTRAINT "community_reports_one_subject";--> statement-breakpoint
+ALTER TABLE "community_content_reports" ADD COLUMN "review_id" uuid;--> statement-breakpoint
+ALTER TABLE "community_content_reports" ADD CONSTRAINT "community_content_reports_review_id_community_business_reviews_id_fk" FOREIGN KEY ("review_id") REFERENCES "public"."community_business_reviews"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+CREATE UNIQUE INDEX "community_reports_open_review_uq" ON "community_content_reports" USING btree ("reporter_customer_id","review_id") WHERE "community_content_reports"."status" = 'open' AND "community_content_reports"."review_id" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX "community_reports_review_idx" ON "community_content_reports" USING btree ("review_id");--> statement-breakpoint
+ALTER TABLE "community_content_reports" ADD CONSTRAINT "community_reports_one_subject" CHECK (("community_content_reports"."post_id" IS NOT NULL)::int + ("community_content_reports"."comment_id" IS NOT NULL)::int + ("community_content_reports"."review_id" IS NOT NULL)::int = 1);

@@ -72,7 +72,8 @@ describe('community interaction routes', () => {
     const { a, reports } = app(true);
     expect((await call(a, 'POST', '/reports', { kind: 'comment', handle: H, reasonCode: 'hate_or_harassment', note: 'rude' })).status).toBe(201);
     expect(reports.report).toHaveBeenCalledWith(ME, { kind: 'comment', handle: H, reasonCode: 'hate_or_harassment', note: 'rude' });
-    for (const bad of [{ kind: 'review', handle: H, reasonCode: 'threats' }, { kind: 'post', handle: H, reasonCode: 'because' }, { kind: 'post', handle: 'short', reasonCode: 'threats' }, { kind: 'post', handle: H, reasonCode: 'threats', reporterId: ME }, { kind: 'post', handle: H, reasonCode: 'threats', note: 'x'.repeat(301) }]) {
+    expect((await call(a, 'POST', '/reports', { kind: 'review', handle: H, reasonCode: 'threats' })).status).toBe(404); // reviews have their own surface and control
+    for (const bad of [{ kind: 'post', handle: H, reasonCode: 'because' }, { kind: 'post', handle: 'short', reasonCode: 'threats' }, { kind: 'post', handle: H, reasonCode: 'threats', reporterId: ME }, { kind: 'post', handle: H, reasonCode: 'threats', note: 'x'.repeat(301) }]) {
       expect((await call(a, 'POST', '/reports', bad)).status).toBe(400);
     }
     expect(reports.report).toHaveBeenCalledTimes(1);

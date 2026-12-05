@@ -74,6 +74,8 @@ export function createInteractionRoutes(options: InteractionRouteOptions) {
   });
   routes.post('/reports', async (c) => {
     const body = await parseJsonBody(c.req.raw, reportSchema);
+    // Review reports belong to the reviews surface and its own control; this route never reaches them.
+    if (body.kind === 'review') throw new AppError('Not found.', 404, 'NOT_FOUND');
     const h = await options.open(c);
     try { return ok(c, await h.reports.report(c.get('customerId'), body), 201); } finally { h.release?.(); }
   });
