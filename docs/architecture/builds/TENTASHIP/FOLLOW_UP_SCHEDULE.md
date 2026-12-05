@@ -1,0 +1,50 @@
+# Tentaship follow-up schedule and design register
+
+**Standing rule (Owner, 2026-12-05):** every new design, directive or requirement the Owner gives is recorded here the same session, with its date and source, before or as work on it starts. The schedule below is ordered from the present state of development. This file is a register, not a release: nothing here is merged, deployed or activated unless its status says so. Status words are used strictly: **implemented** (code written) · **tested** (local suites pass) · **CI verified** (exact-head hosted CI green) · **merged** · **deployed** · **activated** · **accepted** (operational acceptance).
+
+Last updated: 2026-12-05. Main at last inspection: `cf27ab6`.
+
+## 1. Present development state
+| Item | State | Reference |
+|---|---|---|
+| Pricing ($30/$60/$99.90), trial entitlements, Starter 150-customer capacity (control off) | merged, not deployed | PR #773 |
+| Locked-feature panel, capacity indicator, entitlement matrix, ENT-B2B-01 commercial gate, RBAC-FIX-02 script | merged, not deployed; RBAC-FIX-02 NOT executed in production | PR #774 |
+| CUSTOMER-CAMERA-REPAIR-01 and QR-SCAN-REPAIR-02 (P0) | implemented, tested, CI pending on current head; not merged | PR #775 |
+| B2B-EXT-05A free-preview allowlist, B2B-TERMS-01 draft terms | implemented, tested, CI pending on current head; not merged | PR #776 |
+| COM-LIVE-22 private-messaging structural guard | merged | PR #772 |
+
+## 2. Design register (what the Owner has asked for, in order received)
+| ID | Design / directive | Source date | Status |
+|---|---|---|---|
+| D-01 | Commercial model: Free $0, Starter $30, Growth $60, Business $99.90, Enterprise contractual; no annual prices; Starter capacity 150 unique customers (enforcement behind its own control) | 2026-12-05 | merged (#773), not activated |
+| D-02 | Entitlement matrix and locked-feature / capacity UX | 2026-12-05 | merged (#774) |
+| D-03 | RBAC-FIX-02 narrow repair for `network:post`, `profile:edit`, `profile:submit` | 2026-12-05 | script merged; production run awaits snapshot, dry run and Owner instruction |
+| D-04 | B2B commercial access = Growth+, both parties; discoverability and basic search free; free-preview allowlist | 2026-12-05 | ENT-B2B-01 merged; 05A in #776 |
+| D-05 | B2B participation terms (draft only, never auto-accepted or published) | 2026-12-05 | draft in #776; needs legal review |
+| D-06 | Branded QR: universal and branch QR, attribution, A6 poster (QR-UX-01..09) | earlier | QR-UX-01/04/07 merged; **QR-UX-02/03 not started** |
+| D-07 | CUSTOMER-CAMERA-REPAIR-01 and QR-SCAN-REPAIR-02 (customer scanner, hardware scanner input, bounded loading) | 2026-12-05 | #775 |
+| D-08 | **Complete Community Feed and controlled social network (COM-LIVE-01..23)**: customer profiles and Discover, customer follows, customer posts, likes, comments and replies, in-app sharing, customer media, verified-purchase reviews, business review responses, platform satisfaction, loyalty journeys, blocking, reporting, moderation, social notifications, account-deletion integration; customer private messaging permanently prohibited | 2026-12-05 | in progress (section 4) |
+| D-09 | Commercial deployment safety plan (price transition for existing subscribers, checkout and webhook reconciliation, no live Stripe change) | 2026-12-05 | not started |
+| D-10 | Operational housekeeping (staging kiosk credential revocation, production route verification, R2 acceptance prep, physical QR scan prep, feature activation reconciliation) | 2026-12-05 | not started |
+| D-11 | B2B-EXT-02..10 (discoverability controls, commercial taxonomy, catalogue, contact cards, inquiries, inbox) | 2026-12-05 | not started (needs migrations) |
+
+## 3. Standing restrictions (apply to every item)
+No customer-to-customer private messaging; no merges, deployments, shared-database migrations, live Stripe changes, subscriber repricing or feature activation without the Owner's explicit instruction; new social functionality has its own independent controls, default off; no BRAND-01; protected brand assets unchanged; no duplicate identity, feed, messaging, loyalty or feedback engines.
+
+## 4. Schedule from the present (order of execution)
+Dependencies are in brackets. Blocks that need a migration are written and rehearsed locally only; the shared-database run is a separate Owner approval.
+
+1. **Now**: keep #775 and #776 green; Owner merges in any order (independent).
+2. **COM-LIVE-01** governance and independent controls (no migration) → **COM-LIVE-22** guard expansion as each feature lands.
+3. **COM-LIVE-15/16/17/18** discoverability preference, customer Community profile, customer follows, Following feed (first migration set).
+4. **COM-LIVE-21** customer blocking and privacy predicates (before any customer content is shown).
+5. **COM-LIVE-02/03/04** customer post model, Create Post, feed composition [needs 21].
+6. **COM-LIVE-05/19** likes · **COM-LIVE-06** comments and replies · **COM-LIVE-07/20** edit, delete, reshare [needs 02..04, 21].
+7. **COM-LIVE-08** reporting and moderation queue extensions · **COM-LIVE-09** customer media [needs 08].
+8. **COM-LIVE-10/11** verified purchase reviews and business responses · **COM-LIVE-12** platform satisfaction · **COM-LIVE-13** loyalty journeys.
+9. Social notifications · account-deletion integration (alongside each table, verified as a whole here).
+10. **COM-LIVE-14/23** integrated acceptance (synthetic accounts, adversarial, concurrency, mobile/desktop, Day/Night, en/es/fr/ar).
+11. Then, independently: D-11 B2B-EXT-02..10; D-06 QR-UX-02/03; D-09 deployment safety plan; D-10 housekeeping.
+
+## 5. Open Owner decisions (genuine)
+Customer-post moderation model (pre- or post-moderation) and appeal owner; minimum review text length and image count; retention of posts and reviews on account deletion; customer media size and count allowances (none are invented); capacity warning levels; marketing_email / segments_rfm plan placement; B2B terms legal review and verification standard; annual price; Stripe and subscriber transition; when each control is switched on.
