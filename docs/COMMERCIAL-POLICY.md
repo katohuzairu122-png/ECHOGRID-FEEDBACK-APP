@@ -7,12 +7,12 @@ Prices are stored in integer cents. Matching recurring Stripe Price IDs must be 
 | Plan | Monthly | Annual | Responses/month | Branches | Users | Included |
 |---|---:|---:|---:|---:|---:|---|
 | Free | $0 | — | 25 | 1 | 1 | Basic feedback collection |
-| Starter | $9 | $90 | 1,000 | 1 | 3 | Feedback collection and core reporting |
-| Growth | $29 | $290 | 5,000 | 5 | 10 | Starter plus AI summaries |
-| Business | $59 | $590 | 20,000 | 15 | 30 | Higher limits, AI insights, and custom branding |
+| Starter | $30 | — | 1,000 | 1 | 3 | Feedback collection and core reporting |
+| Growth | $60 | — | 5,000 | 5 | 10 | Starter plus AI summaries |
+| Business | $99.90 | — | 20,000 | 15 | 30 | Higher limits, AI insights, and custom branding |
 | Enterprise | Custom | Custom | Custom | Custom | Custom | Custom onboarding, limits, and support |
 
-Annual paid pricing provides two months at no additional charge compared with twelve monthly payments. Plan keys remain stable if display names change.
+Prices superseded by the Owner master directive of 2026-12-05 (Starter $30, Growth $60, Business $99.90 per month; exact cents 3000, 6000, 9990). No annual price is approved, so annual is unset until the Owner approves one. Live Stripe Prices and existing subscriptions are NOT changed by this document; they need separate execution approval. Plan keys remain stable if display names change.
 
 ## Trial and free access
 

@@ -415,12 +415,12 @@ Run this block only after the Stripe account registration and business verificat
    pnpm --filter @echo-grid-feedback/api billing:stripe:provision -- --live --apply --connect
    ```
 
-The command creates only the paid self-service plans:
+The command creates only the paid self-service plans (prices per the 2026-12-05 Owner master directive; the command must be re-validated against the new catalogue before any live run, and no annual Price is approved):
 
 | Plan | Monthly | Annual |
 |---|---:|---:|
-| Starter | $9 | $90 |
-| Growth | $29 | $290 |
-| Business | $59 | $590 |
+| Starter | $30 | — |
+| Growth | $60 | — |
+| Business | $99.90 | — |
 
 Free has no Stripe Price. Enterprise remains a contact-sales plan. The command refuses to run when the requested mode does not match the key prefix, requires `--apply` before making changes, validates every returned Price, writes a non-secret receipt to `artifacts/stripe-catalog-<mode>.json`, and updates the database only when `--connect` is supplied. Never commit API keys or paste them into chat.

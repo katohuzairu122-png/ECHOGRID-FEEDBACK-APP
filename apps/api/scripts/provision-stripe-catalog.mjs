@@ -4,11 +4,13 @@ import { resolve } from 'node:path';
 import Stripe from 'stripe';
 import pg from 'pg';
 
-const CATALOG_VERSION = 'affordable-v1';
+// Owner master directive 2026-12-05: Starter $30, Growth $60, Business $99.90 (integer cents). No annual price is approved (yearly: null).
+// A new catalogue version means new Stripe Prices; existing Prices and subscriptions are never edited or migrated by this script.
+const CATALOG_VERSION = 'tentaship-2026-12-v1';
 const CATALOG = [
-  { key: 'starter', name: 'Echo Grid Starter', monthly: 900, yearly: 9000 },
-  { key: 'growth', name: 'Echo Grid Growth', monthly: 2900, yearly: 29000 },
-  { key: 'business', name: 'Echo Grid Business', monthly: 5900, yearly: 59000 },
+  { key: 'starter', name: 'Echo Grid Starter', monthly: 3000, yearly: null },
+  { key: 'growth', name: 'Echo Grid Growth', monthly: 6000, yearly: null },
+  { key: 'business', name: 'Echo Grid Business', monthly: 9990, yearly: null },
 ];
 
 function usage() {
@@ -103,12 +105,13 @@ const receipt = { mode, catalogVersion: CATALOG_VERSION, createdAt: new Date().t
 for (const plan of CATALOG) {
   const product = await findOrCreateProduct(plan);
   const monthly = await findOrCreatePrice(product, plan, 'month');
-  const yearly = await findOrCreatePrice(product, plan, 'year');
+  const yearly = plan.yearly === null ? null : await findOrCreatePrice(product, plan, 'year');
 
   for (const [interval, price, expected] of [
     ['month', monthly, plan.monthly],
     ['year', yearly, plan.yearly],
   ]) {
+    if (price === null) continue;
     if (
       price.livemode !== (mode === 'live') ||
       price.currency !== 'usd' ||
@@ -122,7 +125,7 @@ for (const plan of CATALOG) {
   receipt.plans[plan.key] = {
     productId: product.id,
     monthlyPriceId: monthly.id,
-    yearlyPriceId: yearly.id,
+    yearlyPriceId: yearly === null ? null : yearly.id,
   };
 }
 

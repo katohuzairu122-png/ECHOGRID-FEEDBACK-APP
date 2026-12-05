@@ -1,3 +1,4 @@
+import { isStarterCapacityEnforced } from '../entitlements/customer-capacity';
 import { Hono, type Context } from 'hono';
 import {
   joinLoyaltyProgramSchema,
@@ -202,7 +203,7 @@ loyaltyCustomerRoutes.post('/join', async (c) => {
       QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
     }).resolveToken(body.qrToken);
 
-    const result = await new CustomerMembershipService(db).join({
+    const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
       customerId: c.get('customerId'),
       businessId: qrCode.businessId,
       onboardingSource: 'business_qr',
