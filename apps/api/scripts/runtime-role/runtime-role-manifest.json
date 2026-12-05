@@ -12,6 +12,26 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "automation_ingest_checkpoints": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-FINAL-01 durable per-business automation ingest cursor, lease and failure evidence: no customer data; the cursor never moves backwards and rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "automation_run_steps": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CONT-07 per-step record, append-only (trigger): one row per (run, step) makes each action happen at most once; no UPDATE or DELETE is granted"
+    },
+    "automation_runs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-07 automation runs: inserted on a trigger event (idempotent), advanced by status/step updates until finished; finished runs and identity are immutable and rows are never deleted (trigger)"
+    },
+    "automation_workflows": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-07 automation workflows: drafts are inserted, enable/pause/archive are status updates; the definition is immutable after draft and rows are never deleted (trigger) so DELETE is not granted"
+    },
     "b2b_abuse_reports": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -47,6 +67,11 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
+    "b2b_participations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
     "b2b_partner_marketing_consent_events": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
@@ -56,16 +81,6 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "Split 09 partnership-scoped non-financial marketing consent preference; guarded by active partnership and business-wide b2b:manage authorization"
-    },
-    "b2b_research_consent_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "Split 09 opt-in research invitation consent evidence; append-only records are not editable by the runtime role"
-    },
-    "b2b_research_participations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "Split 09 business research invitation preference; guarded by business-wide b2b:view/b2b:manage authorization"
     },
     "b2b_partnership_events": {
       "class": "RUNTIME",
@@ -97,15 +112,30 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
-    "b2b_participations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
-    },
-    "b2b_terms_versions": {
+    "b2b_research_consent_events": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
-      "reason": "Split 09 terms drafts are inserted by authorized platform-admin service code; activation and version updates remain unavailable to the runtime role"
+      "reason": "Split 09 opt-in research invitation consent evidence; append-only records are not editable by the runtime role"
+    },
+    "b2b_research_participations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 business research invitation preference; guarded by business-wide b2b:view/b2b:manage authorization"
+    },
+    "b2b_research_request_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 append-only research request lifecycle and aggregate release evidence; response contents are excluded"
+    },
+    "b2b_research_requests": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
+    },
+    "b2b_research_responses": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
     },
     "b2b_terms_acceptance_receipts": {
       "class": "RUNTIME",
@@ -121,6 +151,11 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
       "reason": "Split 09 append-only terms draft, submission and independent review evidence"
+    },
+    "b2b_terms_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Split 09 terms drafts are inserted by authorized platform-admin service code; activation and version updates remain unavailable to the runtime role"
     },
     "benefit_application_compensations": {
       "class": "RUNTIME",
@@ -167,86 +202,6 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
-    "business_rfm_configs": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CCP-07 RFM configuration versions: drafts are inserted, activation and archiving are status updates; content is immutable and rows are never deleted (trigger) so DELETE is not granted"
-    },
-    "automation_workflows": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-07 automation workflows: drafts are inserted, enable/pause/archive are status updates; the definition is immutable after draft and rows are never deleted (trigger) so DELETE is not granted"
-    },
-    "automation_runs": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-07 automation runs: inserted on a trigger event (idempotent), advanced by status/step updates until finished; finished runs and identity are immutable and rows are never deleted (trigger)"
-    },
-    "automation_run_steps": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "CONT-07 per-step record, append-only (trigger): one row per (run, step) makes each action happen at most once; no UPDATE or DELETE is granted"
-    },
-    "communication_policies": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-12 per-business frequency limit and enabled channels: inserted once, updated in place; ownership immutable and rows never deleted (trigger) so DELETE is not granted"
-    },
-    "communication_suppressions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "CONT-12 opt-outs and bounces, append-only (trigger): no UPDATE or DELETE is granted"
-    },
-    "communication_campaigns": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-12 campaigns: drafts inserted, status advances by update; content immutable after draft, finished campaigns immutable and rows never deleted (trigger) so DELETE is not granted"
-    },
-    "communication_deliveries": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-12 per-recipient delivery audit history: queued then finished once (identity immutable, finished rows immutable, never deleted by trigger) so DELETE is not granted"
-    },
-    "kiosk_terminals": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
-    },
-    "automation_ingest_checkpoints": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CCP-FINAL-01 durable per-business automation ingest cursor, lease and failure evidence: no customer data; the cursor never moves backwards and rows are never deleted (trigger) so DELETE is not granted"
-    },
-    "platform_messaging_policy": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "A8 singleton platform messaging policy (id = 1): read on every new-conversation check and upserted by the admin-only route; no customer data; never deleted so DELETE is not granted"
-    },
-    "promotions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CCP-FINAL-02 promotion definitions: immutable once out of draft, status moves by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
-    },
-    "promotion_award_records": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CCP-FINAL-02 promotion award attribution: unique per award key and per (promotion, purchase); UPDATE only reverses a record (trigger), rows are never deleted so DELETE is not granted"
-    },
-    "integration_connection_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "CCP-FINAL-05 append-only integration connection history (state changes, synthetic tests, refusals); the detail column is a reason code only (check) so no credential or provider response is stored; no UPDATE or DELETE is granted"
-    },
-    "integration_connections": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CONT-17 integration connection state per business and provider: a credential REFERENCE NAME only (never a secret); state changes by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
-    },
-    "kiosk_checkins": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "CONT-16 kiosk visit records, append-only (trigger): the (terminal, nonce) unique index is the replay protection; no UPDATE or DELETE is granted"
-    },
     "business_assets": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -261,6 +216,11 @@
       "class": "NO_ACCESS",
       "verbs": [],
       "reason": "no application code path (seeded by the migrator); revisit if a reader is added"
+    },
+    "business_closure_requests": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "BIZ-CLOSE-01: owner closure requests; UPDATE is pending->cancelled only, enforced by a database guard; no DELETE/TRUNCATE; closure processing is blocked and not implemented"
     },
     "business_customer_memberships": {
       "class": "RUNTIME",
@@ -297,6 +257,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_rfm_configs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-07 RFM configuration versions: drafts are inserted, activation and archiving are status updates; content is immutable and rows are never deleted (trigger) so DELETE is not granted"
+    },
     "business_subscriptions": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -322,10 +287,85 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "communication_campaigns": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-12 campaigns: drafts inserted, status advances by update; content immutable after draft, finished campaigns immutable and rows never deleted (trigger) so DELETE is not granted"
+    },
+    "communication_deliveries": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-12 per-recipient delivery audit history: queued then finished once (identity immutable, finished rows immutable, never deleted by trigger) so DELETE is not granted"
+    },
+    "communication_policies": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-12 per-business frequency limit and enabled channels: inserted once, updated in place; ownership immutable and rows never deleted (trigger) so DELETE is not granted"
+    },
+    "communication_suppressions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CONT-12 opt-outs and bounces, append-only (trigger): no UPDATE or DELETE is granted"
+    },
+    "community_business_reviews": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_content_reports": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_blocks": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_follows": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_post_comments": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_post_likes": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_post_revisions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_posts": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_profiles": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_reshares": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
     "community_memberships": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "community_pilot_eligibility_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "Community pilot allowlist event history: append-only (database guard); the runtime inserts grants/revokes through the platform route and reads eligibility; no UPDATE/DELETE/TRUNCATE"
     },
     "community_point_accounts": {
       "class": "RUNTIME",
@@ -346,6 +386,21 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "community_review_responses": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_terms_current": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "Community-only terms authority reads; runtime cannot approve, publish or mutate terms."
+    },
+    "community_terms_publications": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "Community-only terms authority reads; runtime cannot approve, publish or mutate terms."
     },
     "consent_grants": {
       "class": "RUNTIME",
@@ -382,6 +437,16 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "customer_deletion_requests": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CUST-DEL-01: customer deletion requests; UPDATE is cancel-only, enforced by a database guard; no DELETE/TRUNCATE"
+    },
+    "customer_invitations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "OWNER-INVITE-01: owner-issued customer invitations; UPDATE is the one-time revocation only, enforced by a database guard; no DELETE/TRUNCATE"
+    },
     "customer_onboarding_events": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
@@ -402,6 +467,17 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "customer_referral_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-02: append-only referral lifecycle with database-validated transitions; verified needs an approved rule; no UPDATE/DELETE/TRUNCATE"
+    },
+    "customer_referrals": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "updateColumns": ["attributed_at"],
+      "reason": "TSH-02: immutable referral attribution, one per referred customer; no UPDATE/DELETE/TRUNCATE. STG-DB-02: the drops service takes SELECT ... FOR SHARE, which PostgreSQL authorizes only with UPDATE on at least one column. The column grant is a LOCK grant: the customer_referrals_append_only_trigger still rejects every actual UPDATE"
+    },
     "customer_refresh_tokens": {
       "class": "RUNTIME",
       "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
@@ -421,6 +497,41 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "drop_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TDP-02: hash-chained append-only evidence; linkage enforced by trigger"
+    },
+    "drop_fulfilment_policies": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "G6: Owner-approved fulfilment policy versions (read by the runtime; authored by privileged tooling only)"
+    },
+    "drop_inventory": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TDP-02: single authoritative inventory row; counters change only via the reservation trigger (no runtime UPDATE grant)"
+    },
+    "drop_reservations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TDP-02: allocation state machine; UPDATE is the guarded unit status; atomic inventory via trigger; no DELETE/TRUNCATE"
+    },
+    "drop_sponsorship_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TDP-02: immutable descriptive sponsorship versions (draft only); no price/payment fields"
+    },
+    "drop_sponsorships": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TDP-02: synthetic-only sponsorship; UPDATE is the guarded offer status machine with independent review; no DELETE/TRUNCATE"
+    },
+    "email_verification_tokens": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "Business signup email verification: issue, look up, invalidate and consume hashed one-time tokens; no DELETE"
     },
     "feedback": {
       "class": "RUNTIME",
@@ -457,6 +568,41 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "governance_case_evidence": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-08: append-only case evidence"
+    },
+    "governance_cases": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TSH-08: synthetic-only fraud/dispute cases; UPDATE is the guarded status machine; decisions never rewritten; no DELETE/TRUNCATE"
+    },
+    "governance_decision_policies": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "G5: Owner-approved decision policy versions (read by the runtime; authored and approved by privileged tooling only)"
+    },
+    "governance_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-08: hash-chained append-only case log; linkage enforced by trigger"
+    },
+    "governance_operator_events": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "G5: append-only operator assignment/revocation audit (read by the runtime; written by privileged tooling only)"
+    },
+    "governance_operators": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "TSH-08: operator assignments are an Owner grant; runtime READ only (no INSERT/UPDATE grant); empty by default so review/decision/override stay disabled"
+    },
+    "governance_overrides": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TSH-08: two-person override machine; UPDATE is the guarded status; no DELETE/TRUNCATE"
+    },
     "heta_provenance_comparisons": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
@@ -472,15 +618,30 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
-    "loyalty_card_designs": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CCP-04 card design versions: drafts are written and updated, publish and archive are updates; rows are never deleted (trigger) so DELETE is not granted"
-    },
     "identity_links": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "integration_connection_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CCP-FINAL-05 append-only integration connection history (state changes, synthetic tests, refusals); the detail column is a reason code only (check) so no credential or provider response is stored; no UPDATE or DELETE is granted"
+    },
+    "integration_connections": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-17 integration connection state per business and provider: a credential REFERENCE NAME only (never a secret); state changes by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "kiosk_checkins": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "CONT-16 kiosk visit records, append-only (trigger): the (terminal, nonce) unique index is the replay protection; no UPDATE or DELETE is granted"
+    },
+    "kiosk_terminals": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
     },
     "legal_holds": {
       "class": "NO_ACCESS",
@@ -491,6 +652,46 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "loyalty_card_designs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-04 card design versions: drafts are written and updated, publish and archive are updates; rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "loyalty_program_entitlements": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: earned single-use programme rewards; only the status moves, once; never deleted"
+    },
+    "loyalty_program_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only programme lifecycle and activation history"
+    },
+    "loyalty_program_progress": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: per-account programme counters, updated under a row lock; frozen when the programme is paused; never deleted"
+    },
+    "loyalty_program_progress_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only progress history with a unique source key (duplicate prevention)"
+    },
+    "loyalty_program_setup": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: pending (Configure Later) or configured marker per business"
+    },
+    "loyalty_program_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only immutable configuration versions; earning reads the current version"
+    },
+    "loyalty_programs": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LOYALTY-PROGRAMME-COMPLETION: the business primary programme (one active per business, enforced by the database); a programme is retired, never deleted"
     },
     "loyalty_purchase_events": {
       "class": "RUNTIME",
@@ -522,6 +723,16 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "network_engagement_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "BCOMM-05 append-only engagement evidence: the server inserts impression/engagement/follow/unfollow events for a signed-in customer and reads thresholded aggregates for the owning business; no UPDATE (database guard) and no DELETE except the customer-account cascade"
+    },
+    "network_follows": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "BCOMM-04 voluntary follow: customer-owned rows, created and removed by the customer through the Feed API, read for the Following filter"
     },
     "network_post_revisions": {
       "class": "RUNTIME",
@@ -648,11 +859,6 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
-    "email_verification_tokens": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "Business signup email verification: issue, look up, invalidate and consume hashed one-time tokens; no DELETE"
-    },
     "password_reset_tokens": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -662,6 +868,11 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "platform_messaging_policy": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "A8 singleton platform messaging policy (id = 1): read on every new-conversation check and upserted by the admin-only route; no customer data; never deleted so DELETE is not granted"
     },
     "privacy_request_transitions": {
       "class": "NO_ACCESS",
@@ -673,6 +884,16 @@
       "verbs": [],
       "reason": "privacy-operator only (0086); the application runtime must never read or write the privacy workflow, holds or retention registry"
     },
+    "promotion_award_records": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-FINAL-02 promotion award attribution: unique per award key and per (promotion, purchase); UPDATE only reverses a record (trigger), rows are never deleted so DELETE is not granted"
+    },
+    "promotions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "CCP-FINAL-02 promotion definitions: immutable once out of draft, status moves by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
+    },
     "qr_codes": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -682,6 +903,16 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "qualification_evidence_consumptions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-02: append-only record of evidence consumed by a qualification; no UPDATE/DELETE/TRUNCATE"
+    },
+    "qualification_rule_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
     },
     "refresh_tokens": {
       "class": "RUNTIME",
@@ -723,6 +954,61 @@
       "verbs": [],
       "reason": "forced-RLS settlement family; dedicated settlement_* roles, no code path in the runtime"
     },
+    "shuffle_allocation_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-04/08: hash-chained append-only evidence; chain linkage enforced by trigger"
+    },
+    "shuffle_campaign_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-03: immutable campaign configuration versions; release_state is always not_released; no UPDATE/DELETE/TRUNCATE"
+    },
+    "shuffle_campaigns": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TSH-03: campaign shell; UPDATE is the controlled status move only (database guard); no DELETE/TRUNCATE; no participation or publication exists"
+    },
+    "shuffle_drop_allocations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-04: append-only provenance linking a SELECTED entry to its Drops allocation (synthetic only); the unit state and inventory stay on drop_reservations/drop_inventory"
+    },
+    "shuffle_eligibility_snapshots": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-03: append-only eligibility snapshots; admits nobody; no UPDATE/DELETE/TRUNCATE"
+    },
+    "shuffle_entries": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TSH-05: synthetic-only entries; UPDATE is the guarded status machine with capacity check; no DELETE/TRUNCATE"
+    },
+    "shuffle_invitation_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-05: append-only invitation transition log"
+    },
+    "shuffle_invitations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TSH-05: synthetic-only invitation; UPDATE is the guarded status machine; no DELETE/TRUNCATE"
+    },
+    "shuffle_notification_deliveries": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "G2: append-only synthetic delivery-decision history for held Shuffle notification intents"
+    },
+    "shuffle_notification_intents": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-05: informational in-app intents held (never delivered); append-only"
+    },
+    "shuffle_selection_results": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TSH-04: one append-only synthetic selection record per version with replay-verifiable transcript"
+    },
     "signed_evidence_events": {
       "class": "NO_ACCESS",
       "verbs": [],
@@ -732,6 +1018,16 @@
       "class": "NO_ACCESS",
       "verbs": [],
       "reason": "forced-RLS signed-evidence family; dedicated signed_evidence_* roles"
+    },
+    "sponsor_application_events": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "G6: append-only sponsor application audit (read by the runtime)"
+    },
+    "sponsor_applications": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "G6: synthetic sponsor application state (read by the runtime; written by privileged tooling only; no route)"
     },
     "stripe_evidence_control_events": {
       "class": "RUNTIME",
@@ -833,6 +1129,26 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "tentaship_badge_awards": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TB-03: append-only award ledger with evidence; no UPDATE/DELETE/TRUNCATE"
+    },
+    "tentaship_badge_definition_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "TB-02: immutable versioned content; UPDATE is lifecycle-only (draft->active->retired), enforced by a database guard; no DELETE/TRUNCATE"
+    },
+    "tentaship_badge_definitions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TB-02: canonical badge identity; append-only, no UPDATE/DELETE/TRUNCATE"
+    },
+    "tentaship_badge_revocations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "TB-03: append-only approved revocations; no UPDATE/DELETE/TRUNCATE"
+    },
     "user_business_roles": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -847,317 +1163,6 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
-    },
-    "community_terms_current": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "Community-only terms authority reads; runtime cannot approve, publish or mutate terms."
-    },
-    "community_terms_publications": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "Community-only terms authority reads; runtime cannot approve, publish or mutate terms."
-    },
-    "business_closure_requests": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "BIZ-CLOSE-01: owner closure requests; UPDATE is pending->cancelled only, enforced by a database guard; no DELETE/TRUNCATE; closure processing is blocked and not implemented"
-    },
-    "tentaship_badge_definitions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TB-02: canonical badge identity; append-only, no UPDATE/DELETE/TRUNCATE"
-    },
-    "tentaship_badge_definition_versions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TB-02: immutable versioned content; UPDATE is lifecycle-only (draft->active->retired), enforced by a database guard; no DELETE/TRUNCATE"
-    },
-    "tentaship_badge_awards": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TB-03: append-only award ledger with evidence; no UPDATE/DELETE/TRUNCATE"
-    },
-    "tentaship_badge_revocations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TB-03: append-only approved revocations; no UPDATE/DELETE/TRUNCATE"
-    },
-    "customer_invitations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "OWNER-INVITE-01: owner-issued customer invitations; UPDATE is the one-time revocation only, enforced by a database guard; no DELETE/TRUNCATE"
-    },
-    "qualification_rule_versions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
-    },
-    "qualification_evidence_consumptions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-02: append-only record of evidence consumed by a qualification; no UPDATE/DELETE/TRUNCATE"
-    },
-    "customer_referrals": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "updateColumns": ["attributed_at"],
-      "reason": "TSH-02: immutable referral attribution, one per referred customer; no UPDATE/DELETE/TRUNCATE. STG-DB-02: the drops service takes SELECT ... FOR SHARE, which PostgreSQL authorizes only with UPDATE on at least one column. The column grant is a LOCK grant: the customer_referrals_append_only_trigger still rejects every actual UPDATE"
-    },
-    "customer_referral_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-02: append-only referral lifecycle with database-validated transitions; verified needs an approved rule; no UPDATE/DELETE/TRUNCATE"
-    },
-    "shuffle_campaigns": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TSH-03: campaign shell; UPDATE is the controlled status move only (database guard); no DELETE/TRUNCATE; no participation or publication exists"
-    },
-    "shuffle_campaign_versions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-03: immutable campaign configuration versions; release_state is always not_released; no UPDATE/DELETE/TRUNCATE"
-    },
-    "shuffle_eligibility_snapshots": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-03: append-only eligibility snapshots; admits nobody; no UPDATE/DELETE/TRUNCATE"
-    },
-    "customer_deletion_requests": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "CUST-DEL-01: customer deletion requests; UPDATE is cancel-only, enforced by a database guard; no DELETE/TRUNCATE"
-    },
-    "community_pilot_eligibility_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "Community pilot allowlist event history: append-only (database guard); the runtime inserts grants/revokes through the platform route and reads eligibility; no UPDATE/DELETE/TRUNCATE"
-    },
-    "network_follows": {
-      "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
-      "reason": "BCOMM-04 voluntary follow: customer-owned rows, created and removed by the customer through the Feed API, read for the Following filter"
-    },
-    "network_engagement_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "BCOMM-05 append-only engagement evidence: the server inserts impression/engagement/follow/unfollow events for a signed-in customer and reads thresholded aggregates for the owning business; no UPDATE (database guard) and no DELETE except the customer-account cascade"
-    },
-    "shuffle_invitations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TSH-05: synthetic-only invitation; UPDATE is the guarded status machine; no DELETE/TRUNCATE"
-    },
-    "shuffle_invitation_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-05: append-only invitation transition log"
-    },
-    "shuffle_notification_intents": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-05: informational in-app intents held (never delivered); append-only"
-    },
-    "shuffle_entries": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TSH-05: synthetic-only entries; UPDATE is the guarded status machine with capacity check; no DELETE/TRUNCATE"
-    },
-    "shuffle_allocation_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-04/08: hash-chained append-only evidence; chain linkage enforced by trigger"
-    },
-    "shuffle_selection_results": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-04: one append-only synthetic selection record per version with replay-verifiable transcript"
-    },
-    "drop_sponsorships": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TDP-02: synthetic-only sponsorship; UPDATE is the guarded offer status machine with independent review; no DELETE/TRUNCATE"
-    },
-    "drop_sponsorship_versions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TDP-02: immutable descriptive sponsorship versions (draft only); no price/payment fields"
-    },
-    "drop_inventory": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TDP-02: single authoritative inventory row; counters change only via the reservation trigger (no runtime UPDATE grant)"
-    },
-    "drop_reservations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TDP-02: allocation state machine; UPDATE is the guarded unit status; atomic inventory via trigger; no DELETE/TRUNCATE"
-    },
-    "drop_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TDP-02: hash-chained append-only evidence; linkage enforced by trigger"
-    },
-    "governance_operators": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "TSH-08: operator assignments are an Owner grant; runtime READ only (no INSERT/UPDATE grant); empty by default so review/decision/override stay disabled"
-    },
-    "governance_cases": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TSH-08: synthetic-only fraud/dispute cases; UPDATE is the guarded status machine; decisions never rewritten; no DELETE/TRUNCATE"
-    },
-    "governance_case_evidence": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-08: append-only case evidence"
-    },
-    "governance_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-08: hash-chained append-only case log; linkage enforced by trigger"
-    },
-    "governance_overrides": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "TSH-08: two-person override machine; UPDATE is the guarded status; no DELETE/TRUNCATE"
-    },
-    "shuffle_drop_allocations": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "TSH-04: append-only provenance linking a SELECTED entry to its Drops allocation (synthetic only); the unit state and inventory stay on drop_reservations/drop_inventory"
-    },
-    "governance_decision_policies": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "G5: Owner-approved decision policy versions (read by the runtime; authored and approved by privileged tooling only)"
-    },
-    "governance_operator_events": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "G5: append-only operator assignment/revocation audit (read by the runtime; written by privileged tooling only)"
-    },
-    "sponsor_applications": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "G6: synthetic sponsor application state (read by the runtime; written by privileged tooling only; no route)"
-    },
-    "sponsor_application_events": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "G6: append-only sponsor application audit (read by the runtime)"
-    },
-    "drop_fulfilment_policies": {
-      "class": "RUNTIME",
-      "verbs": ["SELECT"],
-      "reason": "G6: Owner-approved fulfilment policy versions (read by the runtime; authored by privileged tooling only)"
-    },
-    "shuffle_notification_deliveries": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "G2: append-only synthetic delivery-decision history for held Shuffle notification intents"
-    },
-    "loyalty_programs": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: the business primary programme (one active per business, enforced by the database); a programme is retired, never deleted"
-    },
-    "loyalty_program_versions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only immutable configuration versions; earning reads the current version"
-    },
-    "loyalty_program_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only programme lifecycle and activation history"
-    },
-    "loyalty_program_setup": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: pending (Configure Later) or configured marker per business"
-    },
-    "loyalty_program_progress": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: per-account programme counters, updated under a row lock; frozen when the programme is paused; never deleted"
-    },
-    "loyalty_program_progress_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only progress history with a unique source key (duplicate prevention)"
-    },
-    "loyalty_program_entitlements": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "LOYALTY-PROGRAMME-COMPLETION: earned single-use programme rewards; only the status moves, once; never deleted"
-    },
-    "b2b_research_requests": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
-    },
-    "b2b_research_responses": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
-    },
-    "b2b_research_request_events": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "reason": "Split 09 append-only research request lifecycle and aggregate release evidence; response contents are excluded"
-    },
-    "community_business_reviews": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_content_reports": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_blocks": {
-      "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_follows": {
-      "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_post_comments": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_post_likes": {
-      "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_post_revisions": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_posts": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_profiles": {
-      "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
-    },
-    "community_customer_reshares": {
-      "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
-      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     }
   }
 }

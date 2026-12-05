@@ -70,6 +70,11 @@ export function createReviewRoutes(options: ReviewRouteOptions) {
     const handle = c.req.param('handle');
     return ok(c, await withSvc(c, (h, me) => h.reviews.withdraw(me, handle)));
   });
+  routes.post('/responses/:handle/reports', async (c) => {
+    const body = await parseJsonBody(c.req.raw, reportBody);
+    const handle = c.req.param('handle');
+    return ok(c, await withSvc(c, (h, me) => h.reports.report(me, { kind: 'response', handle, ...body })), 201);
+  });
   routes.post('/:handle/reports', async (c) => {
     const body = await parseJsonBody(c.req.raw, reportBody);
     const handle = c.req.param('handle');
