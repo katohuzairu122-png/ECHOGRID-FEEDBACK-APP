@@ -32,7 +32,17 @@ describe.skipIf(!databaseUrl)('Starter customer capacity (disposable PostgreSQL)
     return client;
   };
   const service = async (capacityEnforced: boolean) => new CustomerMembershipService(buildDb(await connect()), { capacityEnforced });
-  const newCustomer = async () => (await repos.customers.create({ phone: `+1587${Math.floor(Math.random() * 9_000_000 + 1_000_000)}`, phoneVerifiedAt: new Date() })).id;
+  // Random numbers collide with rows from other test files or earlier runs (it happened once in CI), so a unique-phone violation is retried with a fresh number.
+  const newCustomer = async () => {
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        return (await repos.customers.create({ phone: `+1587${Math.floor(Math.random() * 9_000_000 + 1_000_000)}`, phoneVerifiedAt: new Date() })).id;
+      } catch (e) {
+        const code = (e as { cause?: { code?: string } }).cause?.code ?? (e as { code?: string }).code;
+        if (code !== '23505' || attempt >= 25) throw e;
+      }
+    }
+  };
   const plan = async (key: string) => {
     const r = await admin.query(`INSERT INTO subscription_plans (key, name, price_monthly_cents) VALUES ($1, $1, 0) ON CONFLICT (key) DO UPDATE SET key = EXCLUDED.key RETURNING id`, [key]);
     return (planIds[key] = r.rows[0].id as string);
