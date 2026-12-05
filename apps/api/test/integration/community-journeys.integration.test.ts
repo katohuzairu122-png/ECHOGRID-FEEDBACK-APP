@@ -3,7 +3,7 @@ import { Client } from 'pg';
 import { randomUUID, createHash } from 'node:crypto';
 import { buildDb } from '../../src/db/client';
 import { CommunityProfilesService } from '../../src/community/community-profiles.service';
-import { CommunityJourneysService } from '../../src/community/community-journeys.service';
+import { CommunityJourneysService } from '../../src/tentaship-badges/community-journeys.service';
 
 /** COM-LIVE-13: a journey item is an existing badge award the customer chose to show; nothing is shared or invented automatically. Synthetic data. */
 describe.skipIf(!process.env.DATABASE_URL)('Loyalty journeys (integration)', () => {

@@ -7,9 +7,9 @@ vi.mock('../middleware/customer-authenticate', () => ({
 }));
 vi.mock('../middleware/rate-limit', () => ({ rateLimitByCustomer: () => async (_c: unknown, next: () => Promise<void>) => { await next(); } }));
 import { createJourneyRoutes } from './community-journeys.routes';
-import { createPlatformFeedbackRoutes } from './community-platform-feedback.routes';
-import { isCommunitySocialEnabled } from './community-social-controls';
-import { isTentashipBadgesEnabled } from '../tentaship-badges/badge-flag';
+import { createPlatformFeedbackRoutes } from '../community/community-platform-feedback.routes';
+import { isCommunitySocialEnabled } from '../community/community-social-controls';
+import { isTentashipBadgesEnabled } from './badge-flag';
 
 const ME = '11111111-1111-4111-8111-111111111111';
 const AW = '22222222-2222-4222-8222-222222222222';

@@ -8,8 +8,8 @@ import { AppError } from '../lib/errors';
 import { createDb } from '../db/client';
 import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
-import { isCommunitySocialEnabled } from './community-social-controls';
-import { isTentashipBadgesEnabled } from '../tentaship-badges/badge-flag';
+import { isCommunitySocialEnabled } from '../community/community-social-controls';
+import { isTentashipBadgesEnabled } from './badge-flag';
 import { CommunityJourneysService } from './community-journeys.service';
 
 type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };

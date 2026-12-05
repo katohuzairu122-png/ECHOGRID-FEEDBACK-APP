@@ -100,7 +100,7 @@ import { communityCustomerPostRoutes } from './community/community-customer-post
 import { communityInteractionRoutes } from './community/community-interactions.routes';
 import { communityReviewRoutes } from './community/community-reviews.routes';
 import { communityCustomerMediaRoutes } from './community/community-customer-media.routes';
-import { communityJourneyRoutes } from './community/community-journeys.routes';
+import { communityJourneyRoutes } from './tentaship-badges/community-journeys.routes';
 import { communityPlatformFeedbackRoutes } from './community/community-platform-feedback.routes';
 import { platformCommunityCustomerMediaRoutes } from './platform/community-customer-media-moderation.routes';
 import { communityReviewResponseRoutes } from './community/community-review-responses.routes';
