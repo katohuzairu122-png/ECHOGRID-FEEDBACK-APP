@@ -34,6 +34,11 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('communication_deliveries', 'customer_id', 'evidence_reference', true), // CONT-12: audit of what was (or was not) sent to a customer and why; rows never deleted (trigger); message content stays on the campaign, not the row; treatment remains an Owner/legal decision
   e('promotion_award_records', 'customer_id', 'evidence_reference', true), // CCP-FINAL-02: attribution of promotional points to a customer and purchase; rows are never deleted (trigger), reversal only; no contact details; treatment remains an Owner/legal decision
   e('kiosk_checkins', 'customer_id', 'evidence_reference', true), // CONT-16: append-only visit record (a check-in is not a purchase and awards nothing); rows are never deleted (trigger); no contact details; treatment remains an Owner/legal decision
+  // COM-LIVE controlled social network (default-off controls): customer-authored or customer-linked Community records. Treatment on account deletion (cascade vs anonymise) stays an Owner decision (AMD-COM-03); no contact details are held.
+  e('community_customer_profiles', 'customer_id', 'relationship_consent'), e('community_customer_follows', 'follower_id', 'relationship_consent'), e('community_customer_follows', 'followee_id', 'relationship_consent'),
+  e('community_customer_blocks', 'blocker_id', 'relationship_consent'), e('community_customer_blocks', 'blocked_id', 'relationship_consent'), e('community_customer_post_likes', 'customer_id', 'relationship_consent'),
+  e('community_customer_reshares', 'sharer_customer_id', 'relationship_consent'), e('community_customer_posts', 'author_customer_id', 'evidence_reference'), e('community_customer_post_comments', 'author_customer_id', 'evidence_reference'),
+  e('community_business_reviews', 'reviewer_customer_id', 'evidence_reference'), e('community_content_reports', 'reporter_customer_id', 'evidence_reference'),
   e('identity_links', 'customer_id', 'identity_authentication', true), // CX-27: verified customer-to-business-user link; rows are never deleted (revoked instead), so append-only evidence; treatment stays an Owner/legal decision
 ];
 

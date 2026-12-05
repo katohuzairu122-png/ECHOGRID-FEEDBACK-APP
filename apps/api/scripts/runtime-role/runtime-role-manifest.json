@@ -1,12 +1,6 @@
 {
   "role": "echogrid_app_runtime",
-  "sequences": [
-    "benefit_application_transitions_seq_seq",
-    "community_pilot_eligibility_events_seq_seq",
-    "partner_credit_dispute_events_seq_seq",
-    "stripe_evidence_control_events_seq_seq",
-    "stripe_provider_event_dispositions_seq_seq"
-  ],
+  "sequences": ["benefit_application_transitions_seq_seq", "community_pilot_eligibility_events_seq_seq", "partner_credit_dispute_events_seq_seq", "stripe_evidence_control_events_seq_seq", "stripe_provider_event_dispositions_seq_seq"],
   "tables": {
     "ai_usage_log": {
       "class": "RUNTIME",
@@ -1114,6 +1108,56 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
       "reason": "Split 09 append-only research request lifecycle and aggregate release evidence; response contents are excluded"
+    },
+    "community_business_reviews": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_content_reports": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_blocks": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_follows": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_post_comments": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_post_likes": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_post_revisions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_posts": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_profiles": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
+    "community_customer_reshares": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     }
   }
 }
