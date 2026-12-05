@@ -17,6 +17,9 @@ export const networkFeedItemSchema = z.object({
   authorId: z.string().uuid().nullable().optional(),
   authorName: z.string().nullable().optional(),
   postKind: z.enum(['status', 'purchase_experience', 'recommendation', 'loyalty_journey']).nullable().optional(),
+  /** COM-LIVE-05: customer posts only. Derived from the authoritative like rows; never from business engagement events. */
+  likeCount: z.number().int().min(0).nullable().optional(),
+  viewerLiked: z.boolean().nullable().optional(),
   body: z.string().min(1).max(2000),
   // Validate without normalizing the already published string.
   linkUrl: z

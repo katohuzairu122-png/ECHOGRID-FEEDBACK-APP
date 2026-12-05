@@ -177,6 +177,10 @@ export class CommunityProfilesService {
     await this.db.execute(sql`insert into community_customer_blocks (blocker_id, blocked_id) values (${blockerId}::uuid, ${targetId}::uuid) on conflict do nothing`);
     await this.db.execute(sql`delete from community_customer_follows
       where (follower_id = ${blockerId}::uuid and followee_id = ${targetId}::uuid) or (follower_id = ${targetId}::uuid and followee_id = ${blockerId}::uuid)`);
+    // A block also retracts likes either party left on the other's posts, so no reaction survives across the block.
+    await this.db.execute(sql`delete from community_customer_post_likes l using community_customer_posts p
+      where l.post_id = p.id and ((l.customer_id = ${blockerId}::uuid and p.author_customer_id = ${targetId}::uuid)
+                               or (l.customer_id = ${targetId}::uuid and p.author_customer_id = ${blockerId}::uuid))`);
     return { blocked: true as const };
   }
 

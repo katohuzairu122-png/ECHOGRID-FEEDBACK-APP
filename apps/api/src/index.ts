@@ -97,6 +97,7 @@ import { networkEngagementRoutes } from './network/network-engagement.routes';
 import { communityPointCustomerRoutes } from './community/community-point-customer.routes';
 import { communitySocialRoutes } from './community/community-social.routes';
 import { communityCustomerPostRoutes } from './community/community-customer-posts.routes';
+import { communityInteractionRoutes } from './community/community-interactions.routes';
 import { platformCommunityCustomerPostRoutes } from './platform/community-customer-post-moderation.routes';
 import { orphanCustomerRoutes } from './orphan-settlement/orphan-customer.routes';
 import { orphanSettlementCustomerRoutes } from './orphan-settlement/orphan-settlement-customer.routes';
@@ -284,6 +285,7 @@ api.route('/community/me', communityCustomerRoutes);
 api.route('/community/business', communityBusinessRoutes);
 api.route('/community/social', communitySocialRoutes);
 api.route('/community/posts', communityCustomerPostRoutes);
+api.route('/community/interactions', communityInteractionRoutes);
 // BCOMM-03: business-side post authoring. Mounted BEFORE the customer feed so staff authentication (not customer authentication) applies.
 api.route('/network/business-posts', networkBusinessPostRoutes);
 // BCOMM-04: customer follows of published businesses. Mounted before the feed router, which owns the rest of /network.
