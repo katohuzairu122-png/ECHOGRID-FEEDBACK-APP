@@ -23,7 +23,7 @@ Last updated: 2026-12-05. Main at last inspection: `cf27ab6`.
 | D-05 | B2B participation terms (draft only, never auto-accepted or published) | 2026-12-05 | draft in #776; needs legal review |
 | D-06 | Branded QR: universal and branch QR, attribution, A6 poster (QR-UX-01..09) | earlier | QR-UX-01/04/07 merged; **QR-UX-02/03 not started** |
 | D-07 | CUSTOMER-CAMERA-REPAIR-01 and QR-SCAN-REPAIR-02 (customer scanner, hardware scanner input, bounded loading) | 2026-12-05 | #775 |
-| D-08 | **Complete Community Feed and controlled social network (COM-LIVE-01..23)**: customer profiles and Discover, customer follows, customer posts, likes, comments and replies, in-app sharing, customer media, verified-purchase reviews, business review responses, platform satisfaction, loyalty journeys, blocking, reporting, moderation, social notifications, account-deletion integration; customer private messaging permanently prohibited | 2026-12-05 | in progress (section 4) |
+| D-08 | **Complete Community Feed and controlled social network (COM-LIVE-01..23)**: customer profiles and Discover, customer follows, customer posts, likes, comments and replies, in-app sharing, customer media, verified-purchase reviews, business review responses, platform satisfaction, loyalty journeys, blocking, reporting, moderation, social notifications, account-deletion integration; customer private messaging permanently prohibited | 2026-12-05 | in progress (section 4); Owner re-issued the full directive 2026-12-05 (no change of scope) |
 | D-09 | Commercial deployment safety plan (price transition for existing subscribers, checkout and webhook reconciliation, no live Stripe change) | 2026-12-05 | not started |
 | D-10 | Operational housekeeping (staging kiosk credential revocation, production route verification, R2 acceptance prep, physical QR scan prep, feature activation reconciliation) | 2026-12-05 | not started |
 | D-11 | B2B-EXT-02..10 (discoverability controls, commercial taxonomy, catalogue, contact cards, inquiries, inbox) | 2026-12-05 | not started (needs migrations) |
@@ -48,3 +48,14 @@ Dependencies are in brackets. Blocks that need a migration are written and rehea
 
 ## 5. Open Owner decisions (genuine)
 Customer-post moderation model (pre- or post-moderation) and appeal owner; minimum review text length and image count; retention of posts and reviews on account deletion; customer media size and count allowances (none are invented); capacity warning levels; marketing_email / segments_rfm plan placement; B2B terms legal review and verification standard; annual price; Stripe and subscriber transition; when each control is switched on.
+
+## 6. COM-LIVE block status (strict words)
+
+| Block | Status | Evidence / gap |
+|---|---|---|
+| COM-LIVE-01 controls | implemented, tested | PR #777; unit tests pass locally; CI pending |
+| COM-LIVE-15/16/17/21 schema (migration 0137) | implemented, tested (local scratch DB only) | not applied to any shared database |
+| Profiles, opt-in discovery, search, suggestions, follow/unfollow, block services | implemented, tested | 6 PG integration tests and 4 route tests pass locally; CI pending |
+| Routes at `/community/social` (default off, generic 404) | implemented, tested | mounted in `src/index.ts` |
+| COM-LIVE-18 Following feed from customer follows, Discover empty state, web Discover tab | not started | next block |
+| COM-LIVE-02..14, 19..20, 23, notifications, deletion integration | not started | per section 4 order |
