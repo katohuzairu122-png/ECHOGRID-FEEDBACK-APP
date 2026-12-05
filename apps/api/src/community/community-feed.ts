@@ -22,7 +22,9 @@ export interface FeedListInput {
   limit: number;
   /** BCOMM-04: include approved business posts (server control NETWORK_BUSINESS_DISTRIBUTION_ENABLED, never client-supplied). */
   includeBusinessPosts?: boolean;
-  /** `following` returns only posts of businesses the session customer follows (an explicit customer choice); default `all`. */
+  /** COM-LIVE-04: include approved customer posts (server control COMMUNITY_CUSTOMER_POSTS_ENABLED, never client-supplied). */
+  includeCustomerPosts?: boolean;
+  /** `following` returns only posts of businesses and customers the session customer follows (an explicit customer choice); default `all`. */
   filter?: 'all' | 'following';
 }
 

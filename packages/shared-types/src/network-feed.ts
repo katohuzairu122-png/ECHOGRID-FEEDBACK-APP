@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { NETWORK_DRAFT_HANDLE } from './network-drafts';
 
-/** Read-only Feed contract. `business_post` items exist only while business distribution is open (BCOMM-04) and the business is published and active. */
-export const NETWORK_FEED_CONTENT_CLASSES = ['official', 'business_post'] as const;
+/** Read-only Feed contract. `customer_post` items (COM-LIVE-04) exist only while the customer-posts control is open and only for approved posts of discoverable, active, unblocked authors. `business_post` items exist only while business distribution is open (BCOMM-04) and the business is published and active. */
+export const NETWORK_FEED_CONTENT_CLASSES = ['official', 'business_post', 'customer_post'] as const;
 export const NETWORK_FEED_MAX_LIMIT = 50;
 export const NETWORK_FEED_CURSOR = /^[A-Za-z0-9_-]{1,200}$/;
 const httpsUrl = z.url({ protocol: /^https$/ });
@@ -13,6 +13,10 @@ export const networkFeedItemSchema = z.object({
   businessName: z.string().nullable(),
   /** BCOMM-04: the published profile's opaque handle for a business post (null for official). Never an internal id. */
   businessHandle: z.string().regex(NETWORK_DRAFT_HANDLE).nullable().optional(),
+  /** COM-LIVE-04: for a customer post only. The author's opaque customer id is used to open the Community profile; never contact data. */
+  authorId: z.string().uuid().nullable().optional(),
+  authorName: z.string().nullable().optional(),
+  postKind: z.enum(['status', 'purchase_experience', 'recommendation', 'loyalty_journey']).nullable().optional(),
   body: z.string().min(1).max(2000),
   // Validate without normalizing the already published string.
   linkUrl: z
