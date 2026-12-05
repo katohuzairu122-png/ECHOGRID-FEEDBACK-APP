@@ -49,3 +49,38 @@ Every item below the line needs new tables, so none starts before the amendments
 
 ## G. Owner decisions required
 Approve or amend A1–A7; moderation model for customer posts (pre- vs post-moderation); minimum review text length and image count; appeal procedure owner; retention of posts and reviews on account deletion; paid-feature list and trial treatment (previous message).
+
+## H. Additional Owner directive 2026-12-05 — controlled social engagement network (COM-LIVE-15..23)
+Identifier check: COM-LIVE-15..23 are unused. The Community is a **controlled social engagement network**: customers may follow customers and businesses, like, comment, reply to public comments and share eligible content. **Customer-to-customer private messaging is prohibited** (standing restriction, COM-LIVE-22).
+
+### Reconciliation (verified)
+| Capability | State |
+|---|---|
+| All updates / Following filter on the Community feed | exists (`community-feed.ts` `filter: 'all' \| 'following'`; web `filterAll` / `following`) |
+| Follow relationships | exists for **customer -> business only** (`network_follows`, PK customer+business, cascade on customer deletion, thresholded counts) |
+| Customer -> customer follow, customer Community profiles, discoverability preferences, discovery search | **missing** |
+| Likes/reactions, comments, replies, sharing, customer blocking | **missing** (see section A) |
+| Messaging | customer messaging is business-to-customer only (`/messaging/me/conversations/:businessId`); B2B partnership messaging (`b2b_messages`) is separate; platform messaging policy exists |
+| Reporting and moderation reason codes, consent, account deletion cascade | exist for business and official posts; to extend to comments and customer content |
+
+### Registered
+| ID | Requirement | Migration |
+|---|---|---|
+| COM-LIVE-15 | Discover destination (customers and businesses), search, pagination, follow suggestions, privacy filters | yes (discoverability preference) |
+| COM-LIVE-16 | Limited customer Community profile (display name, image, short bio, posts, reviews, shared journeys, counts, follow control; no contact data, no Message button) | yes |
+| COM-LIVE-17 | Follow and unfollow (customer->customer added; no self-follow, no duplicates, blocks and suspension respected; following never grants messaging) | yes |
+| COM-LIVE-18 | Following feed driven by authoritative relationships, real empty state with a Discover action, no fabricated content | no (uses 17) |
+| COM-LIVE-19 | Likes and engagement counters (one like per customer per post, server-derived counts) | yes |
+| COM-LIVE-20 | Controlled sharing that preserves the original content's visibility | yes |
+| COM-LIVE-21 | Privacy and customer blocking (blocked pairs invisible to each other in feed, profile, discovery and comments) | yes |
+| COM-LIVE-22 | **Customer private messaging prohibition (standing restriction)** | none |
+| COM-LIVE-23 | Integrated social interaction acceptance | none |
+
+### COM-LIVE-22 — implemented in this change (no migration, no behaviour change)
+`apps/api/src/community/customer-private-messaging-prohibition.test.ts` (7 static guards, fail-closed, files only): a conversation is exactly one business and one customer; no table models customer direct messages, threads, group chats, message requests or friends; customer messaging routes only address `/conversations/:businessId`; no API mount or route path exposes direct messages, a customer inbox or contact discovery; the web app has no customer inbox or direct-message destination under loyalty or Community; follow and post schemas carry no messaging-permission fields; the authorized channels (B2B messaging, business-customer messaging, platform messaging policy) are asserted to still exist. Mutation-checked: adding a second customer participant column or a customer-addressed route makes the guards fail. Enforcement is structural (schema and routes), not interface-level.
+
+### Standing rule for all COM-LIVE work
+Follow, like, comment, reply, share and profile APIs must never return a customer's email, telephone, credentials, purchase records or private loyalty balance; notifications about interactions are in-app and never open a conversation; a comment reply is a public thread entry, never a private conversation.
+
+### Remaining Owner decisions
+Customer discoverability default (recommended: opt-in, hidden by default); whether follows between customers are mutual or one-way (recommended one-way, no approval); biography length and profile image source (asset registry); whether sharing is in-app resharing only; retention of likes, comments and follows on account deletion (recommended: deleted with the account, as `network_follows` already is).
