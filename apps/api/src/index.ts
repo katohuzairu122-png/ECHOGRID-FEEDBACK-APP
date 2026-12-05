@@ -103,6 +103,7 @@ import { communityCustomerMediaRoutes } from './community/community-customer-med
 import { communityJourneyRoutes } from './tentaship-badges/community-journeys.routes';
 import { communityPlatformFeedbackRoutes } from './community/community-platform-feedback.routes';
 import { platformCommunityCustomerMediaRoutes } from './platform/community-customer-media-moderation.routes';
+import { communityNotificationRoutes } from './community/community-notifications.routes';
 import { communityReviewResponseRoutes } from './community/community-review-responses.routes';
 import { platformCommunityCustomerPostRoutes } from './platform/community-customer-post-moderation.routes';
 import { orphanCustomerRoutes } from './orphan-settlement/orphan-customer.routes';
@@ -295,6 +296,7 @@ api.route('/community/interactions', communityInteractionRoutes);
 api.route('/community/reviews', communityReviewRoutes);
 api.route('/community/media', communityCustomerMediaRoutes);
 api.route('/community/journeys', communityJourneyRoutes);
+api.route('/community/notifications', communityNotificationRoutes);
 api.route('/community/platform-feedback', communityPlatformFeedbackRoutes);
 api.route('/community/business-reviews', communityReviewResponseRoutes);
 // BCOMM-03: business-side post authoring. Mounted BEFORE the customer feed so staff authentication (not customer authentication) applies.

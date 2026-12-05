@@ -5,6 +5,7 @@ import { AppError } from '../lib/errors';
 import { newNetworkHandle, isNetworkReasonCode } from '../network/network-post';
 import { CUSTOMER_POST_KINDS, CUSTOMER_POST_MAX_BODY } from '../db/schema/community-customer-posts';
 import { NETWORK_LOCALES, type NetworkReasonCode } from '../db/schema/network-posts';
+import { emitCommunityNotification } from './community-notifications.service';
 
 type Executor = Pick<Database, 'execute'>;
 const NOT_FOUND = () => new AppError('Not found.', 404, 'COMMUNITY_NOT_FOUND');
@@ -126,9 +127,9 @@ export class CommunityCustomerPostsService {
     if (!z.string().uuid().safeParse(revisionId).success) throw NOT_FOUND();
     if (!decision.approve && !isNetworkReasonCode(decision.reasonCode)) throw new AppError('A valid reason is required.', 400, 'VALIDATION_ERROR');
     const rev = await this.db.execute(sql`
-      select r.id, r.post_id, p.state, p.published_at from community_customer_post_revisions r join community_customer_posts p on p.id = r.post_id
+      select r.id, r.post_id, p.state, p.published_at, p.author_customer_id, p.handle from community_customer_post_revisions r join community_customer_posts p on p.id = r.post_id
        where r.id = ${revisionId}::uuid and r.status = 'pending' for update of r`);
-    const row = rev.rows[0] as { id: string; post_id: string; state: string; published_at: Date | null } | undefined;
+    const row = rev.rows[0] as { id: string; post_id: string; state: string; published_at: Date | null; author_customer_id: string; handle: string } | undefined;
     if (!row || !['pending', 'published'].includes(row.state)) throw NOT_FOUND();
     if (decision.approve) {
       await this.db.execute(sql`update community_customer_post_revisions set status = 'superseded' where post_id = ${row.post_id}::uuid and status = 'approved'`);
@@ -142,13 +143,16 @@ export class CommunityCustomerPostsService {
         await this.db.execute(sql`update community_customer_posts set state = 'rejected', state_changed_at = now() where id = ${row.post_id}::uuid`);
       }
     }
+    await emitCommunityNotification(this.db, { recipientId: row.author_customer_id, kind: 'moderation_outcome', subjectKind: 'post', subjectHandle: row.handle, outcome: decision.approve ? 'approved' : 'rejected', dedupeKey: `mod:post:${row.id}:${decision.approve ? 'approved' : 'rejected'}` });
     return { decided: true as const };
   }
 
   /** Platform removal of a published post (takedown after report); author deletion uses withdraw. */
   async remove(handle: string): Promise<{ removed: true }> {
-    const r = await this.db.execute(sql`update community_customer_posts set state = 'removed', state_changed_at = now() where handle = ${handleOf(handle)} and state in ('pending','published') returning id`);
-    if (r.rows.length === 0) throw NOT_FOUND();
+    const r = await this.db.execute(sql`update community_customer_posts set state = 'removed', state_changed_at = now() where handle = ${handleOf(handle)} and state in ('pending','published') returning id, author_customer_id`);
+    const row = r.rows[0] as { id: string; author_customer_id: string } | undefined;
+    if (!row) throw NOT_FOUND();
+    await emitCommunityNotification(this.db, { recipientId: row.author_customer_id, kind: 'moderation_outcome', subjectKind: 'post', subjectHandle: handleOf(handle), outcome: 'removed', dedupeKey: `mod:post:${row.id}:removed` });
     return { removed: true };
   }
 }

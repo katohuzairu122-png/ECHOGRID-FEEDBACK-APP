@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import { customerPostVisibleTo } from './community-visibility';
+import { emitCommunityNotification } from './community-notifications.service';
 
 type Executor = Pick<Database, 'execute'>;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
@@ -31,6 +32,9 @@ export class CommunityLikesService {
   async like(customerId: string, handle: string): Promise<{ liked: true; likeCount: number }> {
     const postId = await this.resolveVisible(customerId, handle);
     await this.db.execute(sql`insert into community_customer_post_likes (customer_id, post_id) values (${customerId}::uuid, ${postId}::uuid) on conflict do nothing`);
+    const a = await this.db.execute(sql`select author_customer_id from community_customer_posts where id = ${postId}::uuid`);
+    const author = (a.rows[0] as { author_customer_id: string } | undefined)?.author_customer_id;
+    if (author) await emitCommunityNotification(this.db, { recipientId: author, actorId: customerId, kind: 'post_like', subjectKind: 'post', subjectHandle: handle, dedupeKey: `like:${postId}:${customerId}` });
     return { liked: true, likeCount: await this.count(postId) };
   }
 
