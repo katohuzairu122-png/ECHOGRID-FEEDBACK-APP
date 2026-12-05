@@ -56,6 +56,22 @@
     "close": "Close",
     "loadError": "Could not load this QR code. Please try again.",
     "regenerateConfirm": "Regenerate this QR code? The current code will stop working immediately -- any printed copies of it will need to be replaced.",
-    "regenerateError": "Could not regenerate this QR code. Please try again."
+    "regenerateError": "Could not regenerate this QR code. Please try again.",
+    "downloadCardButton": "Download print-ready card (A6)",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the link and copy it manually.",
+    "joinLinkLabel": "Join link (loyalty enrolment)",
+    "feedbackLinkLabel": "Feedback link",
+    "cardError": "Could not prepare the printable card. Please try again.",
+    "card": {
+      "allBranches": "All branches",
+      "scanToJoin": "Scan to join",
+      "scan": "Scan",
+      "join": "Join",
+      "earn": "Earn",
+      "paymentMethods": "Accepted payment methods",
+      "poweredBy": "Powered by Tentaship"
+    }
   }
 }
