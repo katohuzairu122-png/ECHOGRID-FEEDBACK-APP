@@ -31,7 +31,7 @@ const PLANS: NewSubscriptionPlan[] = [
     key: 'starter',
     name: 'Starter',
     description: 'For one location ready to collect feedback every day.',
-    priceMonthlyCents: 2000,
+    priceMonthlyCents: 3000,
     priceYearlyCents: null,
     currency: 'usd',
     maxBranches: 1,

@@ -419,7 +419,7 @@ The command creates only the paid self-service plans (prices per the 2026-12-05 
 
 | Plan | Monthly | Annual |
 |---|---:|---:|
-| Starter | $20 | — |
+| Starter | $30 | — |
 | Growth | $60 | — |
 | Business | $99.90 | — |
 

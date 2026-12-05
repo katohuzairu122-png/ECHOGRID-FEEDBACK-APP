@@ -52,7 +52,7 @@ describe('CCP-OD-01 Starter/Growth capability baseline', () => {
   });
   it('pins the Owner-approved catalogue prices in exact integer cents (2026-12-05 master directive)', () => {
     const price = (k: string) => APPROVED_SUBSCRIPTION_CATALOG.find((p) => p.key === k)?.priceMonthlyCents;
-    expect(['free', 'starter', 'growth', 'business'].map(price)).toEqual([0, 2000, 6000, 9990]);
+    expect(['free', 'starter', 'growth', 'business'].map(price)).toEqual([0, 3000, 6000, 9990]);
     for (const k of ['free', 'starter', 'growth', 'business', 'enterprise']) expect(Number.isInteger(price(k))).toBe(true);
   });
   it('has no approved annual price: yearly stays unset until the Owner approves one', () => {

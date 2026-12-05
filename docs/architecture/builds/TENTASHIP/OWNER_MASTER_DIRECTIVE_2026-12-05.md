@@ -6,21 +6,21 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 
 | Ruling | Value |
 |---|---|
-| Monthly prices (integer cents) | Free 0; Starter 2000; Growth 6000; Business 9990; Enterprise contractual |
+| Monthly prices (integer cents) | Free 0; Starter 3000; Growth 6000; Business 9990; Enterprise contractual |
 | Annual prices | None approved (stored as unset) |
-| Starter capacity | 100 unique enrolled customers per business, across branches and programmes |
+| Starter capacity | 150 unique enrolled customers per business, across branches and programmes (Owner follow-up 2026-12-05: "Use 30 and 150") |
 | Higher-plan capacity (prepare, do NOT enforce in production) | Growth 1,000; Business 5,000; Enterprise contractual |
-| Capacity warnings | 80 warning; 90 upgrade recommendation; 95 prominent; 100 reached |
+| Capacity warnings | Directive gave 80/90/95/100 for a cap of 100. For a cap of 150 this is proposed as the same percentages (120/135/143/150); NOT yet confirmed by the Owner |
 | B2B | Discoverability and basic discovery free; full commercial information and private commercial engagement require Growth or higher |
 | Customer private messaging | Permanently prohibited (guard test COM-LIVE-22 in PR #772) |
 | Amendments | AM-01..AM-07 approved (B2B media; pre-partnership inquiries; published commercial contact; S9-D11 entitlement; customer content classes; blocking/reporting; verified purchase reviews) |
 | Community defaults | Customer discoverability hidden until opt-in; one-way follows; bio 160 characters; in-app sharing only |
 
-## 2. Inconsistencies in the directive, and how they were resolved
+## 2. Inconsistencies in the directive: RESOLVED by the Owner
 
-1. **Starter price.** Section C1, N1, Phase 03 and the Final Declaration say $20. Section D2 says "$30.00". Four statements say $20 and the Final Declaration is explicit, so $20 was applied. **Owner: confirm $20.**
-2. **Starter purpose vs limit.** D2 says "establish the first 150 customer relationships" but the approved cap is 100. The approved cap (D6, D7, N2, Final Declaration) is used. **Owner: confirm 100.**
-3. **Annual prices.** The old annual prices ($90/$290/$590) belong to the superseded monthly prices. No new annual price was approved, so annual is unset (no annual offering) rather than invented.
+1. **Starter price:** the directive said $20 in most places and $30 in D2. The Owner ruled **$30** (3000 cents).
+2. **Starter capacity:** the directive said 100 in most places and 150 in D2. The Owner ruled **150**.
+3. **Annual prices:** none approved; stored as unset.
 4. **Production permission repair precondition.** B1 requires that the reviewed repair (PR #771) "has been merged by the Owner". It has not been merged (main is still `93d599e`), so the repair is **BLOCKED on that merge**. No production write has been made.
 
 ## 3. Phase status (honest classification)
@@ -46,7 +46,7 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 
 ## 5. Genuine remaining Owner decisions
 
-- Confirm Starter $20 (not $30) and the 100-customer cap (not 150).
+- Confirm the capacity warning thresholds for a cap of 150 (proposed 120/135/143/150, i.e. 80%/90%/95%/100%).
 - Approve an annual price, or confirm no annual plans.
 - Merge #771 so the production permission repair can proceed; then #770 and #772.
 - Terms: review the B2B participation terms once drafted.

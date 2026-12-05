@@ -4,11 +4,11 @@ import { resolve } from 'node:path';
 import Stripe from 'stripe';
 import pg from 'pg';
 
-// Owner master directive 2026-12-05: Starter $20, Growth $60, Business $99.90 (integer cents). No annual price is approved (yearly: null).
+// Owner master directive 2026-12-05: Starter $30, Growth $60, Business $99.90 (integer cents). No annual price is approved (yearly: null).
 // A new catalogue version means new Stripe Prices; existing Prices and subscriptions are never edited or migrated by this script.
 const CATALOG_VERSION = 'tentaship-2026-12-v1';
 const CATALOG = [
-  { key: 'starter', name: 'Echo Grid Starter', monthly: 2000, yearly: null },
+  { key: 'starter', name: 'Echo Grid Starter', monthly: 3000, yearly: null },
   { key: 'growth', name: 'Echo Grid Growth', monthly: 6000, yearly: null },
   { key: 'business', name: 'Echo Grid Business', monthly: 9990, yearly: null },
 ];
