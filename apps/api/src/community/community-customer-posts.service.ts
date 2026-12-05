@@ -11,7 +11,15 @@ const NOT_FOUND = () => new AppError('Not found.', 404, 'COMMUNITY_NOT_FOUND');
 /** Proposed abuse-prevention safety limit (not an Owner-approved allowance): a customer cannot queue unbounded unreviewed posts. */
 export const MAX_PENDING_POSTS_PER_CUSTOMER = 5;
 
-const body = z.string().trim().min(1).max(CUSTOMER_POST_MAX_BODY).refine((v) => !/[<>]/.test(v) && !/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(v), 'plain text only');
+/** True when the text holds a C0 control character other than tab, line feed or carriage return (or DEL). Checked by code point, not by a regex. */
+const hasControlCharacter = (v: string): boolean => {
+  for (const ch of v) {
+    const n = ch.codePointAt(0) ?? 0;
+    if (n <= 0x08 || n === 0x0b || n === 0x0c || (n >= 0x0e && n <= 0x1f) || n === 0x7f) return true;
+  }
+  return false;
+};
+const body = z.string().trim().min(1).max(CUSTOMER_POST_MAX_BODY).refine((v) => !/[<>]/.test(v) && !hasControlCharacter(v), 'plain text only');
 export const createPostSchema = z
   .object({
     kind: z.enum(CUSTOMER_POST_KINDS),
