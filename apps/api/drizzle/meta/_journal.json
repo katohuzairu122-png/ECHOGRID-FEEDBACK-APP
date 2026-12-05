@@ -967,6 +967,13 @@
       "when": 1796476177166,
       "tag": "0137_com_live_social_profiles_follows_blocks",
       "breakpoints": true
+    },
+    {
+      "idx": 138,
+      "version": "7",
+      "when": 1796476517987,
+      "tag": "0138_com_live_customer_posts",
+      "breakpoints": true
     }
   ]
 }

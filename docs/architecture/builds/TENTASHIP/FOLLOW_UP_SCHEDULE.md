@@ -58,4 +58,14 @@ Customer-post moderation model (pre- or post-moderation) and appeal owner; minim
 | Profiles, opt-in discovery, search, suggestions, follow/unfollow, block services | implemented, tested | 6 PG integration tests and 4 route tests pass locally; CI pending |
 | Routes at `/community/social` (default off, generic 404) | implemented, tested | mounted in `src/index.ts` |
 | COM-LIVE-18 Following feed from customer follows, Discover empty state, web Discover tab | not started | next block |
-| COM-LIVE-02..14, 19..20, 23, notifications, deletion integration | not started | per section 4 order |
+| COM-LIVE-02/03/04 schema (migration 0138, AMD-COM-01..03) | implemented, tested (local DB probe only) | not applied to any shared database; service, moderation decisions, feed composition and Create Post UI not started |
+| COM-LIVE-05..14, 19..20, 23, notifications, deletion integration | not started | per section 4 order |
+
+## 7. Approved architectural amendments (COM-LIVE; recorded before implementation)
+
+| ID | Amendment | Reason |
+|---|---|---|
+| AMD-COM-01 | Customer posts live in `community_customer_posts` and `community_customer_post_revisions` (migration 0138), not in `network_posts`. The Community Feed query composes official, business and customer content in one page and one cursor. | `network_posts` is staff-authored (`author_user_id` NOT NULL, migration 0077 approver triggers). Loosening those frozen guards for customers would weaken official and business publishing. One feed, one endpoint, one visibility discipline are preserved. |
+| AMD-COM-02 | Customer posts are pre-moderated by default: a revision is `pending` until a platform moderator approves it. Nothing a customer writes is visible to others before approval. | Directive: do not activate unrestricted customer publication until moderation is operational. Post-moderation or trusted-author fast paths remain an Owner decision. |
+| AMD-COM-03 | Customer post rows cascade-delete with the customer account for now. | Retention of posts and reviews on account deletion is an open Owner decision; cascade is the privacy-safe default and can be tightened to anonymization later. |
+| AMD-COM-04 | Customer profile identifier in URLs is the customer UUID (no contact data). | Avoids a second handle table; an opaque handle can replace it before activation if the Owner prefers. |
