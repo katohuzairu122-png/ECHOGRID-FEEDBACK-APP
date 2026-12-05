@@ -632,7 +632,11 @@
       "sections": {
         "label": "Sections de la Communauté",
         "points": "Points et adhésion",
-        "feed": "Fil d’actualité"
+        "feed": "Fil d’actualité",
+        "people": "Personnes",
+        "compose": "Nouvelle publication",
+        "notifications": "Notifications",
+        "journeys": "Parcours"
       },
       "feed": {
         "eyebrow": "Communauté Tentaship",
@@ -671,6 +675,135 @@
           "unavailable": "Impossible de modifier cela pour le moment. Réessayez.",
           "limit": "Vous suivez le nombre maximal de commerces. Cessez d'en suivre un d'abord.",
           "gone": "Ce commerce n'est plus disponible."
+        }
+      },
+      "social": {
+        "errors": {
+          "invalid": "Envoi impossible. Vérifiez les informations et réessayez.",
+          "unavailable": "Un problème est survenu. Veuillez réessayer.",
+          "off": "Indisponible pour le moment.",
+          "rate": "Trop de tentatives. Patientez un instant.",
+          "verify": "Vérifiez d’abord votre numéro de téléphone."
+        },
+        "profile": {
+          "title": "Votre profil Communauté",
+          "name": "Nom affiché",
+          "bio": "À propos de vous (facultatif)",
+          "discoverable": "Permettre aux autres clients de me trouver",
+          "privacy": "Seuls votre nom affiché et votre texte sont visibles. Votre téléphone, e-mail et achats ne sont jamais affichés.",
+          "save": "Enregistrer le profil",
+          "saved": "Profil enregistré."
+        },
+        "people": {
+          "title": "Personnes",
+          "description": "Trouvez des clients à suivre. Suivre est à sens unique et n’ouvre jamais de conversation privée.",
+          "needProfile": "Créez votre profil ci-dessus pour trouver et suivre des personnes.",
+          "searchLabel": "Rechercher par nom",
+          "search": "Rechercher",
+          "resultsLabel": "Résultats de la recherche",
+          "suggestions": "Suggestions pour vous",
+          "empty": "Personne à afficher pour l’instant.",
+          "error": "Impossible de charger la liste. Réessayez plus tard.",
+          "follow": "Suivre",
+          "following": "Abonné",
+          "followLabel": "Suivre {name}",
+          "unfollowLabel": "Ne plus suivre {name}",
+          "block": "Bloquer",
+          "blockLabel": "Bloquer {name}"
+        },
+        "compose": {
+          "title": "Écrire une publication",
+          "pageTitle": "Nouvelle publication",
+          "review": "Les publications sont examinées avant d’être visibles par d’autres. L’image est facultative.",
+          "kind": "Type de publication",
+          "body": "Votre publication",
+          "image": "Image (facultative)",
+          "imageHelp": "JPEG, PNG ou WebP, jusqu’à 3 Mo. Elle est vérifiée et affichée seulement après approbation.",
+          "send": "Envoyer pour examen",
+          "sending": "Envoi…",
+          "sent": "Envoyée. Elle apparaîtra une fois approuvée.",
+          "needProfile": "Créez d’abord votre profil Communauté (onglet Personnes).",
+          "kinds": {
+            "status": "Statut",
+            "purchase_experience": "Expérience d’achat",
+            "recommendation": "Recommandation",
+            "loyalty_journey": "Parcours de fidélité"
+          }
+        },
+        "post": {
+          "like": "J’aime",
+          "unlike": "Je n’aime plus",
+          "share": "Partager",
+          "comments": "{count, plural, one {# commentaire} other {# commentaires}}",
+          "commentLabel": "Ajouter un commentaire",
+          "commentPlaceholder": "Écrire un commentaire",
+          "commentSend": "Commenter",
+          "more": "Plus",
+          "reportReason": "Motif du signalement",
+          "report": "Signaler",
+          "reported": "Merci, nous allons l’examiner.",
+          "blockAuthor": "Bloquer l’auteur",
+          "blockLabel": "Bloquer {name}",
+          "imageAlt": "Image partagée par {name}",
+          "someone": "Un client",
+          "sharedBy": "{name} a partagé une publication de {author}",
+          "reasons": {
+            "hate_or_harassment": "Haine ou harcèlement",
+            "threats": "Menaces",
+            "sexual_content": "Contenu sexuel",
+            "illegal_goods_services": "Biens ou services illégaux",
+            "fraud_or_scam": "Fraude ou arnaque",
+            "impersonation": "Usurpation d’identité",
+            "personal_data": "Données personnelles",
+            "misleading_claim": "Affirmation trompeuse",
+            "competitor_disparagement": "Dénigrement d’un concurrent",
+            "unsafe_link": "Lien dangereux",
+            "spam_or_duplicate": "Spam ou doublon"
+          }
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "Ce qui s’est passé autour de vos publications et avis.",
+          "empty": "Aucune notification pour l’instant.",
+          "error": "Impossible de charger les notifications.",
+          "listLabel": "Vos notifications",
+          "markRead": "Marquer comme lue",
+          "markAllRead": "Tout marquer comme lu",
+          "unread": "Non lue",
+          "unknown": "Il s’est passé quelque chose dans votre Communauté.",
+          "someone": "Un client",
+          "preferences": "Choisissez ce dont vous voulez être informé",
+          "preferencesHelp": "Désactivez un type pour ne plus le recevoir ici. Les décisions concernant votre propre contenu sont toujours affichées.",
+          "on": "Activé",
+          "off": "Désactivé",
+          "alwaysOn": "Toujours activé",
+          "kinds": {
+            "new_follower": "{name} a commencé à vous suivre.",
+            "post_like": "{name} a aimé votre publication.",
+            "post_comment": "{name} a commenté votre publication.",
+            "comment_reply": "{name} a répondu à votre commentaire.",
+            "review_response": "Une entreprise a répondu à votre avis.",
+            "moderation_outcome": "{outcome, select, approved {{subject, select, media {Votre image a été approuvée.} comment {Votre commentaire a été approuvé.} other {Votre publication a été approuvée.}}} rejected {{subject, select, media {Votre image n’a pas été approuvée.} comment {Votre commentaire n’a pas été approuvé.} other {Votre publication n’a pas été approuvée.}}} other {{subject, select, media {Votre image a été supprimée.} comment {Votre commentaire a été supprimé.} other {Votre publication a été supprimée.}}}}"
+          },
+          "prefs": {
+            "new_follower": "Nouveaux abonnés",
+            "post_like": "J’aime",
+            "post_comment": "Commentaires sur vos publications",
+            "comment_reply": "Réponses à vos commentaires",
+            "review_response": "Réponses d’entreprises à vos avis",
+            "moderation_outcome": "Décisions sur votre contenu"
+          }
+        },
+        "journeys": {
+          "title": "Parcours",
+          "description": "Choisissez quels badges Tentaship apparaissent sur votre profil Communauté. Rien n’est affiché sans votre choix.",
+          "empty": "Vous n’avez pas encore de badge.",
+          "error": "Impossible de charger vos parcours.",
+          "listLabel": "Vos badges",
+          "share": "Afficher sur mon profil",
+          "shared": "Affiché",
+          "showLabel": "Afficher {name} sur mon profil",
+          "hideLabel": "Masquer {name} de mon profil"
         }
       }
     },

@@ -632,7 +632,11 @@
       "sections": {
         "label": "أقسام المجتمع",
         "points": "النقاط والعضوية",
-        "feed": "التحديثات"
+        "feed": "التحديثات",
+        "people": "الأشخاص",
+        "compose": "منشور جديد",
+        "notifications": "الإشعارات",
+        "journeys": "الرحلات"
       },
       "feed": {
         "eyebrow": "مجتمع Tentaship",
@@ -671,6 +675,135 @@
           "unavailable": "تعذّر تغيير ذلك الآن. حاول مرة أخرى.",
           "limit": "أنت تتابع الحد الأقصى من الأنشطة التجارية. ألغِ متابعة أحدها أولًا.",
           "gone": "هذا النشاط التجاري لم يعد متاحًا."
+        }
+      },
+      "social": {
+        "errors": {
+          "invalid": "تعذّر الإرسال. تحقق من البيانات وحاول مرة أخرى.",
+          "unavailable": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+          "off": "هذه الميزة غير متاحة الآن.",
+          "rate": "محاولات كثيرة. يرجى الانتظار قليلاً.",
+          "verify": "تحقق من رقم هاتفك أولاً."
+        },
+        "profile": {
+          "title": "ملفك في المجتمع",
+          "name": "الاسم المعروض",
+          "bio": "نبذة عنك (اختياري)",
+          "discoverable": "السماح للعملاء الآخرين بالعثور عليّ",
+          "privacy": "يظهر فقط اسمك المعروض ونبذتك. لا يظهر هاتفك ولا بريدك ولا مشترياتك أبداً.",
+          "save": "حفظ الملف",
+          "saved": "تم حفظ الملف."
+        },
+        "people": {
+          "title": "الأشخاص",
+          "description": "ابحث عن عملاء لمتابعتهم. المتابعة باتجاه واحد ولا تفتح محادثة خاصة أبداً.",
+          "needProfile": "أنشئ ملفك أعلاه للعثور على الأشخاص ومتابعتهم.",
+          "searchLabel": "البحث بالاسم",
+          "search": "بحث",
+          "resultsLabel": "نتائج البحث",
+          "suggestions": "مقترحات لك",
+          "empty": "لا يوجد أحد لعرضه بعد.",
+          "error": "تعذّر تحميل القائمة. حاول لاحقاً.",
+          "follow": "متابعة",
+          "following": "تتابعه",
+          "followLabel": "متابعة {name}",
+          "unfollowLabel": "إلغاء متابعة {name}",
+          "block": "حظر",
+          "blockLabel": "حظر {name}"
+        },
+        "compose": {
+          "title": "اكتب منشوراً",
+          "pageTitle": "منشور جديد",
+          "review": "تتم مراجعة المنشورات قبل أن يراها أي شخص آخر. الصورة اختيارية.",
+          "kind": "نوع المنشور",
+          "body": "منشورك",
+          "image": "صورة (اختياري)",
+          "imageHelp": "JPEG أو PNG أو WebP حتى 3 ميغابايت. يتم فحصها وتُعرض بعد الموافقة فقط.",
+          "send": "إرسال للمراجعة",
+          "sending": "جارٍ الإرسال…",
+          "sent": "تم الإرسال. سيظهر بعد الموافقة.",
+          "needProfile": "أنشئ ملفك في المجتمع أولاً (تبويب الأشخاص).",
+          "kinds": {
+            "status": "حالة",
+            "purchase_experience": "تجربة شراء",
+            "recommendation": "توصية",
+            "loyalty_journey": "رحلة ولاء"
+          }
+        },
+        "post": {
+          "like": "أعجبني",
+          "unlike": "إلغاء الإعجاب",
+          "share": "مشاركة",
+          "comments": "{count, plural, one {تعليق واحد} two {تعليقان} other {# تعليقات}}",
+          "commentLabel": "إضافة تعليق",
+          "commentPlaceholder": "اكتب تعليقاً",
+          "commentSend": "تعليق",
+          "more": "المزيد",
+          "reportReason": "سبب الإبلاغ",
+          "report": "إبلاغ",
+          "reported": "شكراً، سنراجعه.",
+          "blockAuthor": "حظر الكاتب",
+          "blockLabel": "حظر {name}",
+          "imageAlt": "صورة شاركها {name}",
+          "someone": "عميل",
+          "sharedBy": "شارك {name} منشوراً لـ {author}",
+          "reasons": {
+            "hate_or_harassment": "كراهية أو مضايقة",
+            "threats": "تهديدات",
+            "sexual_content": "محتوى جنسي",
+            "illegal_goods_services": "سلع أو خدمات غير قانونية",
+            "fraud_or_scam": "احتيال أو خداع",
+            "impersonation": "انتحال هوية",
+            "personal_data": "بيانات شخصية",
+            "misleading_claim": "ادعاء مضلل",
+            "competitor_disparagement": "الإساءة إلى منافس",
+            "unsafe_link": "رابط غير آمن",
+            "spam_or_duplicate": "رسائل مزعجة أو مكررة"
+          }
+        },
+        "notifications": {
+          "title": "الإشعارات",
+          "description": "ما حدث حول منشوراتك وتقييماتك.",
+          "empty": "لا توجد إشعارات بعد.",
+          "error": "تعذّر تحميل الإشعارات.",
+          "listLabel": "إشعاراتك",
+          "markRead": "تحديد كمقروء",
+          "markAllRead": "تحديد الكل كمقروء",
+          "unread": "غير مقروء",
+          "unknown": "حدث شيء في مجتمعك.",
+          "someone": "عميل",
+          "preferences": "اختر ما تريد معرفته",
+          "preferencesHelp": "أوقف نوعاً لتتوقف عن تلقيه هنا. القرارات المتعلقة بمحتواك تظهر دائماً.",
+          "on": "مفعّل",
+          "off": "متوقف",
+          "alwaysOn": "مفعّل دائماً",
+          "kinds": {
+            "new_follower": "بدأ {name} بمتابعتك.",
+            "post_like": "أعجب {name} بمنشورك.",
+            "post_comment": "علّق {name} على منشورك.",
+            "comment_reply": "ردّ {name} على تعليقك.",
+            "review_response": "ردّت منشأة على تقييمك.",
+            "moderation_outcome": "{outcome, select, approved {{subject, select, media {تمت الموافقة على صورتك.} comment {تمت الموافقة على تعليقك.} other {تمت الموافقة على منشورك.}}} rejected {{subject, select, media {لم تتم الموافقة على صورتك.} comment {لم تتم الموافقة على تعليقك.} other {لم تتم الموافقة على منشورك.}}} other {{subject, select, media {تمت إزالة صورتك.} comment {تمت إزالة تعليقك.} other {تمت إزالة منشورك.}}}}"
+          },
+          "prefs": {
+            "new_follower": "متابعون جدد",
+            "post_like": "الإعجابات",
+            "post_comment": "التعليقات على منشوراتك",
+            "comment_reply": "الردود على تعليقاتك",
+            "review_response": "ردود المنشآت على تقييماتك",
+            "moderation_outcome": "القرارات المتعلقة بمحتواك"
+          }
+        },
+        "journeys": {
+          "title": "الرحلات",
+          "description": "اختر شارات Tentaship التي تظهر في ملفك بالمجتمع. لا يظهر شيء ما لم تختره.",
+          "empty": "ليس لديك شارات بعد.",
+          "error": "تعذّر تحميل رحلاتك.",
+          "listLabel": "شاراتك",
+          "share": "إظهار في ملفي",
+          "shared": "معروضة",
+          "showLabel": "إظهار {name} في ملفي",
+          "hideLabel": "إخفاء {name} من ملفي"
         }
       }
     },

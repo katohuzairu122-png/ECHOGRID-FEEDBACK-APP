@@ -8,6 +8,7 @@ const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }));
 const { recordLinkOpen } = vi.hoisted(() => ({ recordLinkOpen: vi.fn() }));
 vi.mock('@/lib/actions/community-follows', () => ({ setFollowAction: vi.fn(), recordLinkOpenAction: recordLinkOpen }));
+vi.mock('@/lib/actions/community-social', () => ({ POST_KINDS: [], REPORT_REASONS: ['spam_or_duplicate'], saveProfileAction: vi.fn(), followAction: vi.fn(), blockAction: vi.fn(), createPostAction: vi.fn(), likeAction: vi.fn(), reshareAction: vi.fn(), commentAction: vi.fn(), reportAction: vi.fn(), markReadAction: vi.fn(), markAllReadAction: vi.fn(), setNotificationPreferenceAction: vi.fn(), shareJourneyAction: vi.fn() }));
 beforeEach(() => refresh.mockClear());
 
 const item = (over: Partial<CommunityFeedItem> = {}): CommunityFeedItem => ({

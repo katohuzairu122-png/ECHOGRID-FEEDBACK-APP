@@ -632,7 +632,11 @@
       "sections": {
         "label": "Community sections",
         "points": "Points & Membership",
-        "feed": "Feed"
+        "feed": "Feed",
+        "people": "People",
+        "compose": "New post",
+        "notifications": "Notifications",
+        "journeys": "Journeys"
       },
       "feed": {
         "eyebrow": "Tentaship Community",
@@ -671,6 +675,135 @@
           "unavailable": "This could not be changed right now. Try again.",
           "limit": "You are following the maximum number of businesses. Stop following one first.",
           "gone": "This business is no longer available."
+        }
+      },
+      "social": {
+        "errors": {
+          "invalid": "That could not be sent. Check the details and try again.",
+          "unavailable": "Something went wrong. Please try again.",
+          "off": "This is not available right now.",
+          "rate": "Too many attempts. Please wait a moment.",
+          "verify": "Verify your phone number first."
+        },
+        "profile": {
+          "title": "Your Community profile",
+          "name": "Display name",
+          "bio": "About you (optional)",
+          "discoverable": "Let other customers find me",
+          "privacy": "Only your display name and about text are shown. Your phone, email and purchases are never shown.",
+          "save": "Save profile",
+          "saved": "Profile saved."
+        },
+        "people": {
+          "title": "People",
+          "description": "Find customers to follow. Following is one-way and never opens a private chat.",
+          "needProfile": "Create your profile above to find and follow people.",
+          "searchLabel": "Search by name",
+          "search": "Search",
+          "resultsLabel": "Search results",
+          "suggestions": "Suggested for you",
+          "empty": "Nobody to show yet.",
+          "error": "People could not be loaded. Please try again later.",
+          "follow": "Follow",
+          "following": "Following",
+          "followLabel": "Follow {name}",
+          "unfollowLabel": "Stop following {name}",
+          "block": "Block",
+          "blockLabel": "Block {name}"
+        },
+        "compose": {
+          "title": "Write a post",
+          "pageTitle": "New post",
+          "review": "Posts are reviewed before anyone else can see them. A picture is optional.",
+          "kind": "Type of post",
+          "body": "Your post",
+          "image": "Picture (optional)",
+          "imageHelp": "JPEG, PNG or WebP, up to 3 MB. It is checked and shown only after approval.",
+          "send": "Send for review",
+          "sending": "Sending…",
+          "sent": "Sent. It will appear once approved.",
+          "needProfile": "Create your Community profile first (People tab).",
+          "kinds": {
+            "status": "Status",
+            "purchase_experience": "Purchase experience",
+            "recommendation": "Recommendation",
+            "loyalty_journey": "Loyalty journey"
+          }
+        },
+        "post": {
+          "like": "Like",
+          "unlike": "Unlike",
+          "share": "Share",
+          "comments": "{count, plural, one {# comment} other {# comments}}",
+          "commentLabel": "Add a comment",
+          "commentPlaceholder": "Write a comment",
+          "commentSend": "Comment",
+          "more": "More",
+          "reportReason": "Reason for reporting",
+          "report": "Report",
+          "reported": "Thanks, we will review it.",
+          "blockAuthor": "Block author",
+          "blockLabel": "Block {name}",
+          "imageAlt": "Picture shared by {name}",
+          "someone": "A customer",
+          "sharedBy": "{name} shared a post by {author}",
+          "reasons": {
+            "hate_or_harassment": "Hate or harassment",
+            "threats": "Threats",
+            "sexual_content": "Sexual content",
+            "illegal_goods_services": "Illegal goods or services",
+            "fraud_or_scam": "Fraud or scam",
+            "impersonation": "Impersonation",
+            "personal_data": "Personal data",
+            "misleading_claim": "Misleading claim",
+            "competitor_disparagement": "Disparaging a competitor",
+            "unsafe_link": "Unsafe link",
+            "spam_or_duplicate": "Spam or duplicate"
+          }
+        },
+        "notifications": {
+          "title": "Notifications",
+          "description": "What happened around your posts and reviews.",
+          "empty": "No notifications yet.",
+          "error": "Notifications could not be loaded.",
+          "listLabel": "Your notifications",
+          "markRead": "Mark as read",
+          "markAllRead": "Mark all as read",
+          "unread": "Unread",
+          "unknown": "Something happened in your Community.",
+          "someone": "A customer",
+          "preferences": "Choose what you hear about",
+          "preferencesHelp": "Turn off a kind to stop receiving it here. Decisions about your own content are always shown.",
+          "on": "On",
+          "off": "Off",
+          "alwaysOn": "Always on",
+          "kinds": {
+            "new_follower": "{name} started following you.",
+            "post_like": "{name} liked your post.",
+            "post_comment": "{name} commented on your post.",
+            "comment_reply": "{name} replied to your comment.",
+            "review_response": "A business replied to your review.",
+            "moderation_outcome": "{outcome, select, approved {Your {subject, select, media {picture was} comment {comment was} other {post was}} approved.} rejected {Your {subject, select, media {picture was} comment {comment was} other {post was}} not approved.} other {Your {subject, select, media {picture was} comment {comment was} other {post was}} removed.}}"
+          },
+          "prefs": {
+            "new_follower": "New followers",
+            "post_like": "Likes",
+            "post_comment": "Comments on your posts",
+            "comment_reply": "Replies to your comments",
+            "review_response": "Business replies to your reviews",
+            "moderation_outcome": "Decisions about your content"
+          }
+        },
+        "journeys": {
+          "title": "Journeys",
+          "description": "Choose which of your Tentaship badges appear on your Community profile. Nothing is shown unless you choose it.",
+          "empty": "You have no badges yet.",
+          "error": "Your journeys could not be loaded.",
+          "listLabel": "Your badges",
+          "share": "Show on my profile",
+          "shared": "Shown",
+          "showLabel": "Show {name} on my profile",
+          "hideLabel": "Hide {name} from my profile"
         }
       }
     },

@@ -632,7 +632,11 @@
       "sections": {
         "label": "Secciones de la Comunidad",
         "points": "Puntos y membresía",
-        "feed": "Novedades"
+        "feed": "Novedades",
+        "people": "Personas",
+        "compose": "Nueva publicación",
+        "notifications": "Notificaciones",
+        "journeys": "Trayectos"
       },
       "feed": {
         "eyebrow": "Comunidad Tentaship",
@@ -671,6 +675,135 @@
           "unavailable": "No se pudo cambiar esto ahora. Inténtelo de nuevo.",
           "limit": "Sigue al máximo de negocios permitido. Deje de seguir a uno primero.",
           "gone": "Este negocio ya no está disponible."
+        }
+      },
+      "social": {
+        "errors": {
+          "invalid": "No se pudo enviar. Revisa los datos e inténtalo de nuevo.",
+          "unavailable": "Algo salió mal. Inténtalo de nuevo.",
+          "off": "Esto no está disponible ahora.",
+          "rate": "Demasiados intentos. Espera un momento.",
+          "verify": "Primero verifica tu número de teléfono."
+        },
+        "profile": {
+          "title": "Tu perfil de Comunidad",
+          "name": "Nombre visible",
+          "bio": "Sobre ti (opcional)",
+          "discoverable": "Permitir que otros clientes me encuentren",
+          "privacy": "Solo se muestran tu nombre visible y tu texto. Tu teléfono, correo y compras nunca se muestran.",
+          "save": "Guardar perfil",
+          "saved": "Perfil guardado."
+        },
+        "people": {
+          "title": "Personas",
+          "description": "Encuentra clientes a quienes seguir. Seguir es unidireccional y nunca abre un chat privado.",
+          "needProfile": "Crea tu perfil arriba para encontrar y seguir a personas.",
+          "searchLabel": "Buscar por nombre",
+          "search": "Buscar",
+          "resultsLabel": "Resultados de la búsqueda",
+          "suggestions": "Sugerencias para ti",
+          "empty": "Aún no hay nadie que mostrar.",
+          "error": "No se pudo cargar la lista. Inténtalo más tarde.",
+          "follow": "Seguir",
+          "following": "Siguiendo",
+          "followLabel": "Seguir a {name}",
+          "unfollowLabel": "Dejar de seguir a {name}",
+          "block": "Bloquear",
+          "blockLabel": "Bloquear a {name}"
+        },
+        "compose": {
+          "title": "Escribe una publicación",
+          "pageTitle": "Nueva publicación",
+          "review": "Las publicaciones se revisan antes de que alguien más las vea. La imagen es opcional.",
+          "kind": "Tipo de publicación",
+          "body": "Tu publicación",
+          "image": "Imagen (opcional)",
+          "imageHelp": "JPEG, PNG o WebP, hasta 3 MB. Se revisa y solo se muestra tras su aprobación.",
+          "send": "Enviar a revisión",
+          "sending": "Enviando…",
+          "sent": "Enviada. Aparecerá cuando se apruebe.",
+          "needProfile": "Primero crea tu perfil de Comunidad (pestaña Personas).",
+          "kinds": {
+            "status": "Estado",
+            "purchase_experience": "Experiencia de compra",
+            "recommendation": "Recomendación",
+            "loyalty_journey": "Trayecto de lealtad"
+          }
+        },
+        "post": {
+          "like": "Me gusta",
+          "unlike": "Quitar me gusta",
+          "share": "Compartir",
+          "comments": "{count, plural, one {# comentario} other {# comentarios}}",
+          "commentLabel": "Añadir un comentario",
+          "commentPlaceholder": "Escribe un comentario",
+          "commentSend": "Comentar",
+          "more": "Más",
+          "reportReason": "Motivo de la denuncia",
+          "report": "Denunciar",
+          "reported": "Gracias, lo revisaremos.",
+          "blockAuthor": "Bloquear al autor",
+          "blockLabel": "Bloquear a {name}",
+          "imageAlt": "Imagen compartida por {name}",
+          "someone": "Un cliente",
+          "sharedBy": "{name} compartió una publicación de {author}",
+          "reasons": {
+            "hate_or_harassment": "Odio o acoso",
+            "threats": "Amenazas",
+            "sexual_content": "Contenido sexual",
+            "illegal_goods_services": "Bienes o servicios ilegales",
+            "fraud_or_scam": "Fraude o estafa",
+            "impersonation": "Suplantación de identidad",
+            "personal_data": "Datos personales",
+            "misleading_claim": "Afirmación engañosa",
+            "competitor_disparagement": "Denigrar a un competidor",
+            "unsafe_link": "Enlace inseguro",
+            "spam_or_duplicate": "Spam o duplicado"
+          }
+        },
+        "notifications": {
+          "title": "Notificaciones",
+          "description": "Lo que pasó con tus publicaciones y reseñas.",
+          "empty": "Aún no tienes notificaciones.",
+          "error": "No se pudieron cargar las notificaciones.",
+          "listLabel": "Tus notificaciones",
+          "markRead": "Marcar como leída",
+          "markAllRead": "Marcar todas como leídas",
+          "unread": "Sin leer",
+          "unknown": "Pasó algo en tu Comunidad.",
+          "someone": "Un cliente",
+          "preferences": "Elige de qué quieres enterarte",
+          "preferencesHelp": "Desactiva un tipo para dejar de recibirlo aquí. Las decisiones sobre tu propio contenido siempre se muestran.",
+          "on": "Activado",
+          "off": "Desactivado",
+          "alwaysOn": "Siempre activado",
+          "kinds": {
+            "new_follower": "{name} empezó a seguirte.",
+            "post_like": "A {name} le gustó tu publicación.",
+            "post_comment": "{name} comentó tu publicación.",
+            "comment_reply": "{name} respondió a tu comentario.",
+            "review_response": "Un negocio respondió a tu reseña.",
+            "moderation_outcome": "{outcome, select, approved {{subject, select, media {Tu imagen fue aprobada.} comment {Tu comentario fue aprobado.} other {Tu publicación fue aprobada.}}} rejected {{subject, select, media {Tu imagen no fue aprobada.} comment {Tu comentario no fue aprobado.} other {Tu publicación no fue aprobada.}}} other {{subject, select, media {Tu imagen fue eliminada.} comment {Tu comentario fue eliminado.} other {Tu publicación fue eliminada.}}}}"
+          },
+          "prefs": {
+            "new_follower": "Nuevos seguidores",
+            "post_like": "Me gusta",
+            "post_comment": "Comentarios en tus publicaciones",
+            "comment_reply": "Respuestas a tus comentarios",
+            "review_response": "Respuestas de negocios a tus reseñas",
+            "moderation_outcome": "Decisiones sobre tu contenido"
+          }
+        },
+        "journeys": {
+          "title": "Trayectos",
+          "description": "Elige cuáles de tus insignias Tentaship aparecen en tu perfil de Comunidad. No se muestra nada a menos que lo elijas.",
+          "empty": "Aún no tienes insignias.",
+          "error": "No se pudieron cargar tus trayectos.",
+          "listLabel": "Tus insignias",
+          "share": "Mostrar en mi perfil",
+          "shared": "Visible",
+          "showLabel": "Mostrar {name} en mi perfil",
+          "hideLabel": "Ocultar {name} de mi perfil"
         }
       }
     },
