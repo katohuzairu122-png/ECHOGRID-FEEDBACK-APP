@@ -85,6 +85,7 @@ export * from './stripe-read-policy-administration';
 export * from './signed-evidence-custody';
 export * from './settlement-custody-authorization-links';
 export * from './network-posts';
+export * from './community-social';
 export * from './business-profiles';
 export * from './b2b-participation';
 export * from './b2b-network';
