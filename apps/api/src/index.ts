@@ -100,6 +100,8 @@ import { communityCustomerPostRoutes } from './community/community-customer-post
 import { communityInteractionRoutes } from './community/community-interactions.routes';
 import { communityReviewRoutes } from './community/community-reviews.routes';
 import { communityCustomerMediaRoutes } from './community/community-customer-media.routes';
+import { communityJourneyRoutes } from './community/community-journeys.routes';
+import { communityPlatformFeedbackRoutes } from './community/community-platform-feedback.routes';
 import { platformCommunityCustomerMediaRoutes } from './platform/community-customer-media-moderation.routes';
 import { communityReviewResponseRoutes } from './community/community-review-responses.routes';
 import { platformCommunityCustomerPostRoutes } from './platform/community-customer-post-moderation.routes';
@@ -292,6 +294,8 @@ api.route('/community/posts', communityCustomerPostRoutes);
 api.route('/community/interactions', communityInteractionRoutes);
 api.route('/community/reviews', communityReviewRoutes);
 api.route('/community/media', communityCustomerMediaRoutes);
+api.route('/community/journeys', communityJourneyRoutes);
+api.route('/community/platform-feedback', communityPlatformFeedbackRoutes);
 api.route('/community/business-reviews', communityReviewResponseRoutes);
 // BCOMM-03: business-side post authoring. Mounted BEFORE the customer feed so staff authentication (not customer authentication) applies.
 api.route('/network/business-posts', networkBusinessPostRoutes);

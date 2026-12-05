@@ -1037,6 +1037,13 @@
       "when": 1796483808772,
       "tag": "0147_com_live_customer_media",
       "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1796484308627,
+      "tag": "0148_com_live_journey_shares",
+      "breakpoints": true
     }
   ]
 }
