@@ -1044,6 +1044,13 @@
       "when": 1796484308627,
       "tag": "0148_com_live_journey_shares",
       "breakpoints": true
+    },
+    {
+      "idx": 149,
+      "version": "7",
+      "when": 1796491147652,
+      "tag": "0149_com_live_social_notifications",
+      "breakpoints": true
     }
   ]
 }

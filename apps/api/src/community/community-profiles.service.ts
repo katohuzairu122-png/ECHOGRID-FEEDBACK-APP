@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
+import { emitCommunityNotification } from './community-notifications.service';
 
 type Executor = Pick<Database, 'execute'>;
 
@@ -160,6 +161,7 @@ export class CommunityProfilesService {
     if (ok.rows.length === 0) throw NOT_FOUND();
     await this.db.execute(sql`
       insert into community_customer_follows (follower_id, followee_id) values (${followerId}::uuid, ${targetId}::uuid) on conflict do nothing`);
+    await emitCommunityNotification(this.db, { recipientId: targetId, actorId: followerId, kind: 'new_follower', dedupeKey: `follow:${followerId}` });
     return { following: true };
   }
 

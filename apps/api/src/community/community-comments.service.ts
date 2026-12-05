@@ -5,6 +5,7 @@ import { AppError } from '../lib/errors';
 import { newNetworkHandle } from '../network/network-post';
 import { COMMENT_MAX_BODY } from '../db/schema/community-comments';
 import { commentVisibleTo, customerPostVisibleTo } from './community-visibility';
+import { emitCommunityNotification } from './community-notifications.service';
 
 type Executor = Pick<Database, 'execute'>;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
@@ -57,18 +58,24 @@ export class CommunityCommentsService {
       select 1 from community_customer_profiles pf join customers c on c.id = pf.customer_id where pf.customer_id = ${customerId}::uuid and c.status = 'active'`);
     if (me.rows.length === 0) throw new AppError('Create a Community profile first.', 403, 'COMMUNITY_PROFILE_REQUIRED');
     let parentId: string | null = null;
+    let parentAuthor: string | null = null;
     if (p.parentHandle) {
       const parent = await this.db.execute(sql`
-        select cm.id from community_customer_post_comments cm
+        select cm.id, cm.author_customer_id from community_customer_post_comments cm
          where cm.handle = ${p.parentHandle} and cm.post_id = ${postId}::uuid and cm.parent_comment_id is null and ${commentVisibleTo(customerId, 'cm')}`);
-      const row = parent.rows[0] as { id: string } | undefined;
+      const row = parent.rows[0] as { id: string; author_customer_id: string } | undefined;
       if (!row) throw NOT_FOUND();
       parentId = row.id;
+      parentAuthor = row.author_customer_id;
     }
     const handle = newNetworkHandle();
     await this.db.execute(sql`
       insert into community_customer_post_comments (handle, post_id, parent_comment_id, author_customer_id, body)
       values (${handle}, ${postId}::uuid, ${parentId}::uuid, ${customerId}::uuid, ${p.body})`);
+    const a = await this.db.execute(sql`select author_customer_id from community_customer_posts where id = ${postId}::uuid`);
+    const postAuthor = (a.rows[0] as { author_customer_id: string } | undefined)?.author_customer_id;
+    if (parentAuthor) await emitCommunityNotification(this.db, { recipientId: parentAuthor, actorId: customerId, kind: 'comment_reply', subjectKind: 'comment', subjectHandle: handle, dedupeKey: `reply:${handle}` });
+    if (postAuthor && postAuthor !== parentAuthor) await emitCommunityNotification(this.db, { recipientId: postAuthor, actorId: customerId, kind: 'post_comment', subjectKind: 'comment', subjectHandle: handle, dedupeKey: `comment:${handle}` });
     return { handle };
   }
 
@@ -143,8 +150,10 @@ export class CommunityCommentsService {
   /** Platform takedown (used by the moderation queue in COM-LIVE-08). */
   async remove(handle: string): Promise<{ removed: true }> {
     const r = await this.db.execute(sql`
-      update community_customer_post_comments set state = 'removed', state_changed_at = now() where handle = ${handleOf(handle)} and state = 'published' returning id`);
-    if (r.rows.length === 0) throw NOT_FOUND();
+      update community_customer_post_comments set state = 'removed', state_changed_at = now() where handle = ${handleOf(handle)} and state = 'published' returning id, author_customer_id`);
+    const row = r.rows[0] as { id: string; author_customer_id: string } | undefined;
+    if (!row) throw NOT_FOUND();
+    await emitCommunityNotification(this.db, { recipientId: row.author_customer_id, kind: 'moderation_outcome', subjectKind: 'comment', subjectHandle: handleOf(handle), outcome: 'removed', dedupeKey: `mod:comment:${row.id}:removed` });
     return { removed: true };
   }
 

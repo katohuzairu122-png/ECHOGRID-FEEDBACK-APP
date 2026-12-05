@@ -4,6 +4,7 @@ import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import { newNetworkHandle } from '../network/network-post';
 import { RESPONSE_MAX_BODY } from '../db/schema/community-review-responses';
+import { emitCommunityNotification } from './community-notifications.service';
 
 type Executor = Pick<Database, 'execute'>;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
@@ -70,8 +71,8 @@ export class CommunityReviewResponsesService {
 
   async respond(businessId: string, userId: string, reviewHandle: string, input: z.infer<typeof respondSchema>): Promise<{ handle: string }> {
     const p = respondSchema.parse(input);
-    const rv = await this.db.execute(sql`select id from community_business_reviews where handle = ${handleOf(reviewHandle)} and business_id = ${businessId}::uuid and state = 'published'`);
-    const review = rv.rows[0] as { id: string } | undefined;
+    const rv = await this.db.execute(sql`select id, reviewer_customer_id from community_business_reviews where handle = ${handleOf(reviewHandle)} and business_id = ${businessId}::uuid and state = 'published'`);
+    const review = rv.rows[0] as { id: string; reviewer_customer_id: string } | undefined;
     if (!review) throw NOT_FOUND();
     const handle = newNetworkHandle();
     try {
@@ -83,6 +84,7 @@ export class CommunityReviewResponsesService {
       if (code === '23505') throw new AppError('This review already has a response.', 409, 'COMMUNITY_RESPONSE_DUPLICATE');
       throw e;
     }
+    await emitCommunityNotification(this.db, { recipientId: review.reviewer_customer_id, kind: 'review_response', subjectKind: 'review', subjectHandle: handleOf(reviewHandle), dedupeKey: `response:${handle}` });
     return { handle };
   }
 
