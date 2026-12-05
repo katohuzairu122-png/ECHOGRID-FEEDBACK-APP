@@ -18,6 +18,7 @@ import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
+import { assertCounterpartyEntitled, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 
@@ -370,7 +371,7 @@ const responseSchema = z
   .object({ note: z.string().trim().max(500).nullable().optional() })
   .strict();
 
-b2bRoutes.post('/partnership-requests', requirePermission('b2b:manage'), async (c) => {
+b2bRoutes.post('/partnership-requests', requirePermission('b2b:manage'), requireCommercialCaller(), async (c) => {
   const body = await parseJsonBody(c.req.raw, requestSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
@@ -392,6 +393,7 @@ b2bRoutes.post('/partnership-requests', requirePermission('b2b:manage'), async (
     if (!target) {
       throw new AppError('Eligible business not found.', 404, 'B2B_NOT_FOUND');
     }
+    await assertCounterpartyEntitled(c.env, db, target.businessId);
     const service = new B2bNetworkService(db);
     const request = await service.createRequest({
       requesterBusinessId: c.get('businessId'),
@@ -427,7 +429,7 @@ for (const direction of ['incoming', 'outgoing'] as const) {
   });
 }
 
-b2bRoutes.post('/partnership-requests/:id/accept', requirePermission('b2b:manage'), async (c) => {
+b2bRoutes.post('/partnership-requests/:id/accept', requirePermission('b2b:manage'), requireCommercialCaller(), async (c) => {
   const body = await parseJsonBody(c.req.raw, responseSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
@@ -649,7 +651,7 @@ b2bRoutes.get('/partnerships/:id/messages', requirePermission('b2b:message'), as
     c.executionCtx.waitUntil(close());
   }
 });
-b2bRoutes.post('/partnerships/:id/messages', requirePermission('b2b:message'), async (c) => {
+b2bRoutes.post('/partnerships/:id/messages', requirePermission('b2b:message'), requireCommercialPartnership(), async (c) => {
   const body = await parseJsonBody(c.req.raw, messageSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
@@ -685,7 +687,7 @@ b2bRoutes.get('/partnerships/:id/proposals', requirePermission('b2b:view'), asyn
     c.executionCtx.waitUntil(close());
   }
 });
-b2bRoutes.post('/partnerships/:id/proposals', requirePermission('b2b:manage'), async (c) => {
+b2bRoutes.post('/partnerships/:id/proposals', requirePermission('b2b:manage'), requireCommercialPartnership(), async (c) => {
   const body = await parseJsonBody(c.req.raw, proposalSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
@@ -703,7 +705,7 @@ b2bRoutes.post('/partnerships/:id/proposals', requirePermission('b2b:manage'), a
   }
 });
 
-b2bRoutes.post('/proposals/:id/accept', requirePermission('b2b:manage'), async (c) => {
+b2bRoutes.post('/proposals/:id/accept', requirePermission('b2b:manage'), requireCommercialCaller(), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     return ok(
