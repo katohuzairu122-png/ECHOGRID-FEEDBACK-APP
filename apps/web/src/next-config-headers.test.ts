@@ -21,16 +21,16 @@ describe('Permissions-Policy per route', () => {
   }
 
   it('allows the camera for this origin on the cashier app, staff scanner and customer wallet', async () => {
-    for (const p of ['/cashier', '/cashier/redeem', '/dashboard/loyalty/scan', '/loyalty/dashboard']) {
+    for (const p of ['/cashier', '/cashier/redeem', '/dashboard/loyalty/scan', '/loyalty/dashboard', '/loyalty/dashboard/loyalties']) {
       expect(await policyFor(p), p).toMatch(/camera=\(self\)/);
     }
   });
 
   it('keeps the camera denied everywhere else, and microphone and geolocation denied everywhere', async () => {
-    for (const p of ['/', '/login', '/dashboard', '/dashboard/billing', '/platform', '/loyalty/abc', '/feedback/x', '/loyalty/dashboard/qr', '/loyalty/dashboard/community', '/loyalty/dashboard/profile']) {
+    for (const p of ['/', '/login', '/dashboard', '/dashboard/billing', '/platform', '/loyalty/abc', '/feedback/x', '/loyalty/dashboard/qr', '/loyalty/dashboard/community', '/loyalty/dashboard/profile', '/loyalty/dashboard/loyalties/x', '/loyalty/dashboard/settlements']) {
       expect(await policyFor(p), p).toMatch(/camera=\(\)/);
     }
-    for (const p of ['/', '/cashier', '/dashboard/loyalty/scan', '/loyalty/dashboard']) {
+    for (const p of ['/', '/cashier', '/dashboard/loyalty/scan', '/loyalty/dashboard', '/loyalty/dashboard/loyalties']) {
       expect(await policyFor(p), p).toMatch(/microphone=\(\)/);
       expect(await policyFor(p), p).toMatch(/geolocation=\(\)/);
     }

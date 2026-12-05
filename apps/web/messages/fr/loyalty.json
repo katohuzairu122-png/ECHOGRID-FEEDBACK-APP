@@ -251,7 +251,8 @@
         "hint": "Récompenses gagnées par ce client. Remettez l'article, puis appuyez sur le bouton. Chaque récompense ne peut être remise qu'une fois.",
         "handOver": "Remettre",
         "expires": "À utiliser avant le {date}"
-      }
+      },
+      "cameraPolicy": "La caméra est bloquée sur cette page par les paramètres de sécurité de l’application. Rechargez la page ou ouvrez le scanner depuis le menu, puis réessayez."
     }
   },
   "customer": {
@@ -809,7 +810,15 @@
       "imageReading": "Lecture de l’image QR…",
       "imageLocalOnly": "L’image est lue sur cet appareil et n’est pas téléversée.",
       "imageInvalid": "Choisissez une image de moins de 10 Mo.",
-      "imageUnreadable": "Aucun code QR lisible dans cette image. Essayez une autre image ou utilisez la caméra."
+      "imageUnreadable": "Aucun code QR lisible dans cette image. Essayez une autre image ou utilisez la caméra.",
+      "scannerInputLabel": "Lecteur matériel ou lien du commerce",
+      "scannerInputHint": "Vous utilisez un lecteur USB ou Bluetooth, ou vous avez un lien ? Cliquez ici, scannez ou collez, puis appuyez sur Entrée.",
+      "scannerInputSubmit": "Ouvrir le commerce",
+      "opening": "Ouverture de la page du commerce…",
+      "openingSlow": "Cela prend plus de temps que prévu. Vérifiez votre connexion, puis réessayez.",
+      "cancel": "Annuler",
+      "retry": "Réessayer",
+      "cameraPolicy": "La caméra est bloquée sur cette page par les paramètres de sécurité de l’application. Revenez à votre portefeuille depuis le menu (pour recharger la page), puis réessayez. Si cela échoue encore, utilisez le champ du lecteur ou collez le lien du commerce ci-dessous."
     },
     "wallet": {
       "title": "Mes programmes de fidélité",
