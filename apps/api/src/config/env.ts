@@ -311,6 +311,8 @@ export interface Bindings {
   AUTOMATION_ENABLED?: string | undefined;
   /** CONT-20: business image upload/retrieval routes. Exact "true" enables; default off. Needs an ASSET_BUCKET binding to accept writes (none provisioned). */
   BUSINESS_ASSETS_ENABLED?: string | undefined;
+  /** COM-LIVE-09: R2 bucket for customer post images. Intentionally NOT declared in wrangler.toml: no live bucket is provisioned without separate infrastructure authorisation. */
+  CUSTOMER_MEDIA_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   /** CONT-20: R2 bucket for business images. Intentionally NOT declared in wrangler.toml: no live bucket is provisioned without separate infrastructure authorisation. */
   ASSET_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   /** OD-34: confidential business-verification documents. Exact "true" enables the evidence routes; default off. */

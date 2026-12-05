@@ -327,6 +327,11 @@
       "verbs": ["DELETE", "INSERT", "SELECT"],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
+    "community_customer_media": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
+    },
     "community_customer_post_comments": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
