@@ -119,3 +119,4 @@ export * from './business-verification';
 export * from './community-review-responses';
 export * from './community-customer-media';
 export * from './community-journey-shares';
+export * from './community-notifications';

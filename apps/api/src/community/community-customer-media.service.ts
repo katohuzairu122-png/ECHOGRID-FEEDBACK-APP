@@ -9,6 +9,7 @@ import { sha256Hex } from '../assets/asset-store';
 import { prepareImageUpload } from '../assets/image-prepare';
 import { maxBytesFor } from '../assets/image-validation';
 import { customerPostVisibleTo } from './community-visibility';
+import { emitCommunityNotification } from './community-notifications.service';
 
 type Executor = Pick<Database, 'execute'>;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
@@ -120,11 +121,12 @@ export class CommunityCustomerMediaService {
     if (!z.string().uuid().safeParse(mediaId).success) throw NOT_FOUND();
     const d = decisionSchema.parse(decision);
     const r = d.approve
-      ? await this.db.execute(sql`update community_customer_media set state = 'approved', decided_by = ${moderatorUserId}::uuid, decided_at = now() where id = ${mediaId}::uuid and state = 'pending' returning id, owner_customer_id`)
-      : await this.db.execute(sql`update community_customer_media set state = 'rejected', reason_code = ${d.reasonCode}, decided_by = ${moderatorUserId}::uuid, decided_at = now() where id = ${mediaId}::uuid and state = 'pending' returning id, owner_customer_id`);
-    const row = r.rows[0] as { id: string; owner_customer_id: string } | undefined;
+      ? await this.db.execute(sql`update community_customer_media set state = 'approved', decided_by = ${moderatorUserId}::uuid, decided_at = now() where id = ${mediaId}::uuid and state = 'pending' returning id, owner_customer_id, handle`)
+      : await this.db.execute(sql`update community_customer_media set state = 'rejected', reason_code = ${d.reasonCode}, decided_by = ${moderatorUserId}::uuid, decided_at = now() where id = ${mediaId}::uuid and state = 'pending' returning id, owner_customer_id, handle`);
+    const row = r.rows[0] as { id: string; owner_customer_id: string; handle: string } | undefined;
     if (!row) throw NOT_FOUND();
     if (!d.approve) await this.dropObject(row.owner_customer_id, row.id);
+    await emitCommunityNotification(this.db, { recipientId: row.owner_customer_id, kind: 'moderation_outcome', subjectKind: 'media', subjectHandle: row.handle, outcome: d.approve ? 'approved' : 'rejected', dedupeKey: `mod:media:${row.id}:${d.approve ? 'approved' : 'rejected'}` });
     return { state: d.approve ? 'approved' : 'rejected' };
   }
 }

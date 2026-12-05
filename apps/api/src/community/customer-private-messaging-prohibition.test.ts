@@ -86,7 +86,7 @@ describe('COM-LIVE-22 customer-to-customer private messaging is structurally imp
   });
 
   it('the new customer social and post routes expose only the permitted interactions', () => {
-    for (const f of ['community/community-social.routes.ts', 'community/community-customer-posts.routes.ts', 'community/community-interactions.routes.ts', 'community/community-reviews.routes.ts', 'community/community-review-responses.routes.ts', 'community/community-customer-media.routes.ts', 'tentaship-badges/community-journeys.routes.ts', 'community/community-platform-feedback.routes.ts', 'platform/community-customer-media-moderation.routes.ts', 'platform/community-customer-post-moderation.routes.ts']) {
+    for (const f of ['community/community-social.routes.ts', 'community/community-customer-posts.routes.ts', 'community/community-interactions.routes.ts', 'community/community-reviews.routes.ts', 'community/community-review-responses.routes.ts', 'community/community-customer-media.routes.ts', 'community/community-notifications.routes.ts', 'tentaship-badges/community-journeys.routes.ts', 'community/community-platform-feedback.routes.ts', 'platform/community-customer-media-moderation.routes.ts', 'platform/community-customer-post-moderation.routes.ts']) {
       const text = read(join(SRC, f));
       expect(text, f).not.toMatch(/['"`]\/?(messages?|inbox|chat|conversations?|contacts?|dm)\b/i);
     }

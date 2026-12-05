@@ -107,6 +107,8 @@ DECLARE
     ['community_customer_reshares', 'DELETE, INSERT, SELECT'],
     ['community_journey_shares', 'INSERT, SELECT, UPDATE'],
     ['community_memberships', 'INSERT, SELECT, UPDATE'],
+    ['community_notification_preferences', 'INSERT, SELECT, UPDATE'],
+    ['community_notifications', 'INSERT, SELECT, UPDATE'],
     ['community_pilot_eligibility_events', 'INSERT, SELECT'],
     ['community_point_accounts', 'INSERT, SELECT, UPDATE'],
     ['community_point_award_decisions', 'INSERT, SELECT, UPDATE'],
