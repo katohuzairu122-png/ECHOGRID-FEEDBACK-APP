@@ -113,3 +113,35 @@ export const billingSessionResultSchema = z.object({
 });
 
 export type BillingSessionResultDto = z.infer<typeof billingSessionResultSchema>;
+
+/**
+ * ENT-UX-01 / CAP-UX-01: read model for locked-feature presentation and the customer-capacity indicator (GET /billing/entitlements).
+ * Presentation only: it carries no price, payment detail or restricted business data, and every capability is still enforced on the server.
+ */
+export type EntitlementFeatureState = 'available' | 'locked_subscription' | 'unavailable' | 'control_inactive' | 'provider_missing';
+export type EntitlementSubscriptionState = 'active' | 'trial' | 'past_due' | 'cancelled' | 'none';
+export type CustomerCapacityLevel = 'ok' | 'warning' | 'upgrade_recommended' | 'prominent_warning' | 'reached';
+
+export interface EntitlementFeatureDto {
+  feature: string;
+  state: EntitlementFeatureState;
+  minimumPlan: string | null;
+}
+
+export interface CustomerCapacityDto {
+  count: number;
+  limit: number | null;
+  remaining: number | null;
+  percentConsumed: number | null;
+  level: CustomerCapacityLevel | null;
+  thresholds: { warning: number; upgrade: number; prominent: number; reached: number } | null;
+  enforced: boolean;
+  upgradeTo: string | null;
+}
+
+export interface EntitlementViewDto {
+  planKey: string | null;
+  subscription: EntitlementSubscriptionState;
+  features: EntitlementFeatureDto[];
+  capacity: CustomerCapacityDto;
+}

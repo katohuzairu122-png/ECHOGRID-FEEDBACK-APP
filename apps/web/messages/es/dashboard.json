@@ -167,6 +167,89 @@
       "title": "Actividad comercial",
       "description": "Gasto en captación de clientes, créditos comprados y campañas patrocinadas.",
       "body": "No se muestra nada aquí hasta que se habilite para tu negocio un servicio de captación aprobado. El historial de pagos y las facturas están disponibles en Administrar facturación."
+    },
+    "entitlements": {
+      "title": "Qué incluye su plan",
+      "currentPlan": "Plan actual: {plan}",
+      "noPlan": "Sin plan activo",
+      "subscription": {
+        "active": "Activa",
+        "trial": "Prueba",
+        "past_due": "Pago atrasado",
+        "cancelled": "Cancelada",
+        "none": "Sin suscripción activa"
+      },
+      "state": {
+        "available": "Incluido",
+        "locked_subscription": "Bloqueado",
+        "unavailable": "No disponible",
+        "control_inactive": "Aún no habilitado",
+        "provider_missing": "Requiere configuración"
+      },
+      "requiresPlan": "Requiere el plan {plan} o superior.",
+      "upgrade": "Ver planes",
+      "features": {
+        "loyalty_programmes": {
+          "name": "Programas de fidelidad",
+          "benefit": "Cree y gestione programas de fidelidad para sus clientes."
+        },
+        "card_design": {
+          "name": "Diseñador de tarjetas de fidelidad",
+          "benefit": "Diseñe tarjetas con su logotipo y sus colores."
+        },
+        "marketing_email": {
+          "name": "Marketing por correo",
+          "benefit": "Envíe campañas a los clientes que aceptaron recibirlas."
+        },
+        "marketing_sms": {
+          "name": "Marketing por SMS",
+          "benefit": "Llegue por SMS a los clientes que dieron su consentimiento."
+        },
+        "marketing_whatsapp": {
+          "name": "Marketing por WhatsApp",
+          "benefit": "Llegue por WhatsApp a los clientes que dieron su consentimiento."
+        },
+        "automation_workflows": {
+          "name": "Automatización de marketing",
+          "benefit": "Automatice mensajes según la actividad de los clientes."
+        },
+        "segments_rfm": {
+          "name": "Segmentación de clientes",
+          "benefit": "Agrupe a los clientes por cuán reciente, frecuente y alta es su compra."
+        },
+        "analytics_advanced": {
+          "name": "Analítica avanzada",
+          "benefit": "Una visión más profunda de la retención y la fidelidad."
+        },
+        "b2b_commercial": {
+          "name": "Acceso comercial B2B",
+          "benefit": "Perfiles detallados de proveedores, datos de contacto, consultas y bandeja privada entre empresas."
+        },
+        "integrations_centre": {
+          "name": "Integraciones avanzadas",
+          "benefit": "Conecte Tentaship con sus otros sistemas."
+        },
+        "sandbox": {
+          "name": "Entorno de pruebas",
+          "benefit": "Pruebe su configuración con seguridad antes de salir en vivo."
+        }
+      }
+    },
+    "capacity": {
+      "title": "Capacidad de clientes",
+      "summary": "{count} de {limit} clientes inscritos",
+      "countOnly": "{count} clientes inscritos",
+      "remaining": "Quedan {remaining} plazas ({percent} % utilizado).",
+      "level": {
+        "ok": "Mucho espacio",
+        "warning": "Llenándose",
+        "upgrade_recommended": "Se recomienda mejorar el plan",
+        "prominent_warning": "Casi lleno",
+        "reached": "Límite alcanzado"
+      },
+      "existingProtected": "Los clientes ya inscritos conservan su membresía, su saldo y sus recompensas.",
+      "upgradeRecommendation": "Pase al plan {plan} para inscribir a más clientes.",
+      "upgrade": "Ver planes"
     }
   },
   "overview": {

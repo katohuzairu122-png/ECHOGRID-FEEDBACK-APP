@@ -52,5 +52,33 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 - Terms: review the B2B participation terms once drafted.
 - Execution approvals still required (not granted by the directive): Stripe price creation, any subscriber transition, shared-database migrations, deployment, feature activation.
 
+## 6. Session 2 progress (2026-12-05)
+
+### Entitlement matrix (D2-D4) applied in `communications/approved-plans.ts`
+| Plan | Gated capabilities |
+|---|---|
+| Free | none (feedback, community, data export, B2B discoverability and basic search are ungated) |
+| Starter | loyalty_programmes, card_design |
+| Growth | Starter + marketing_email, marketing_sms, marketing_whatsapp, automation_workflows, segments_rfm, analytics_advanced, **b2b_commercial** (new) |
+| Business | Growth + integrations_centre, sandbox |
+| Enterprise | contractual: not allocated, so refused until contract entitlements are supplied |
+
+**Behaviour change to note before deployment (enforcement is already on in production):** marketing_email and segments_rfm previously belonged to Starter and now belong to Growth, following the directive's lists (Starter is not granted marketing communications or segmentation; Growth is). Production currently has two Starter trials; after deploy they lose those two capabilities. Starter's basic customer analytics, cashier operations and branded QR enrolment are not separately gated and are unchanged. **Owner: confirm marketing_email and segments_rfm move to Growth** (the directive does not list "marketing communications" under Starter, but its Starter exclusion list names marketing automation, advanced segmentation, advanced analytics, advanced integrations and sandbox only).
+
+### Implemented
+- ENT-UX-01: `GET /billing/entitlements` (billing:view, business-wide access) from the existing gate; web panel `PlanFeaturesPanel` on the billing page. States: available, locked_subscription (the only purchasable state), unavailable, control_inactive, provider_missing. Upgrade is offered only for a subscription lock. No price or payment detail is rendered. Missing user permission stays with role-based navigation (a user without billing:view does not receive the view).
+- CAP-UX-01: `CustomerCapacityCard` (count, limit, remaining, percent, level, Growth upgrade recommendation from 90 percent, existing customers protected) on the billing page. Thresholds for 150: 120 / 135 / 143 / 150 (proposed, awaiting confirmation). Enforcement remains off by default.
+- Capacity self-review: only `CustomerMembershipService.join` can create or reactivate a membership (repository `create`/`reactivate` have no other caller). Defect fixed: a suspended membership at full capacity was answered with a capacity error; the check now applies only to new memberships and returns from `left`.
+- Tests: API 368 files / 5,398; web 252 files / 2,006; PostgreSQL integration (capacity 8/8, existing join and lifecycle suites 32/32).
+
+### Not yet done in this session
+Faint locked navigation items; dashboard-overview capacity widget; RBAC-FIX-02; ENT-B2B-01 data gating and free-preview allowlist; B2B terms; QR-UX-02/03; B2B catalogue; Community blocks (these need migrations and are written and tested locally only).
+
+### RBAC-FIX-02 (prepared, NOT executed)
+`RBAC_FIX_02_PROD_PERMISSION_RECONCILIATION.sql`: one transaction, idempotent, inserts only the catalog rows `profile:edit`, `profile:submit`, `network:post` and grants them to live system Owner and Admin roles of active businesses. Rehearsed on a local PostgreSQL 16 copy with Owner/Admin/Manager/Staff/Cashier, custom, same-named custom, deleted and suspended-business fixtures: first run +3 permissions and the expected grants (Owner and Admin of active businesses only), second run +0/+0, and a pre-seeded Manager grant makes the assertion roll the whole script back. Read-only production dry run (2026-12-05): 0 of the three catalog rows, 6 eligible roles, expected +3 permissions and +18 grants. Production execution requires: exact-head CI, Owner merge, identity check, fresh Neon snapshot, re-run of the dry run, then one transaction and recorded evidence.
+
+### ENT-B2B-01 (implemented, behind the existing entitlement control)
+`b2b/b2b-commercial-entitlement.ts` gates NEW commercial engagement only: sending and accepting a partnership request, sending a private message, creating a proposal, accepting a proposal. Growth or higher (`b2b_commercial`). Both parties must be entitled (a non-entitled counterparty gets a generic `B2B_COUNTERPARTY_NOT_ENTITLED`; the counterparty plan is never disclosed). Never gated: discoverability, basic directory search and profile preview, participation, terms, research, notifications, reading history, and every exit (reject, cancel, withdraw, decline, terminate), so a downgrade keeps historical conversations and never traps a business. A no-op while `ENTITLEMENT_ENFORCEMENT_ENABLED` is not exactly "true". Limits to note: proposal accept checks the caller only (the proposer was entitled when it created the proposal); the field-level free-preview allowlist for directory profiles (B2B-EXT-05A) is the next block. Tests: PostgreSQL integration 7/7, existing B2B suites 18/18.
+
 ## 7. P0 repairs registered (alongside CASHIER-REPAIR-01)
 - CUSTOMER-CAMERA-REPAIR-01 and QR-SCAN-REPAIR-02: see `CUSTOMER_CAMERA_AND_QR_SCAN_REPAIR_2026-12-05.md`. Implemented locally; awaiting hosted CI, Owner merge, deployment and physical-device acceptance.
