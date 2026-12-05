@@ -99,6 +99,8 @@ import { communitySocialRoutes } from './community/community-social.routes';
 import { communityCustomerPostRoutes } from './community/community-customer-posts.routes';
 import { communityInteractionRoutes } from './community/community-interactions.routes';
 import { communityReviewRoutes } from './community/community-reviews.routes';
+import { communityCustomerMediaRoutes } from './community/community-customer-media.routes';
+import { platformCommunityCustomerMediaRoutes } from './platform/community-customer-media-moderation.routes';
 import { communityReviewResponseRoutes } from './community/community-review-responses.routes';
 import { platformCommunityCustomerPostRoutes } from './platform/community-customer-post-moderation.routes';
 import { orphanCustomerRoutes } from './orphan-settlement/orphan-customer.routes';
@@ -289,6 +291,7 @@ api.route('/community/social', communitySocialRoutes);
 api.route('/community/posts', communityCustomerPostRoutes);
 api.route('/community/interactions', communityInteractionRoutes);
 api.route('/community/reviews', communityReviewRoutes);
+api.route('/community/media', communityCustomerMediaRoutes);
 api.route('/community/business-reviews', communityReviewResponseRoutes);
 // BCOMM-03: business-side post authoring. Mounted BEFORE the customer feed so staff authentication (not customer authentication) applies.
 api.route('/network/business-posts', networkBusinessPostRoutes);
@@ -326,6 +329,7 @@ api.route('/platform/billing/subscriptions', platformBillingSubscriptionsRoutes)
 // NETWORK-01: platform moderation of official posts; every path is a generic 404 unless NETWORK_FEED_ENABLED === 'true'.
 api.route('/platform/network-moderation', platformNetworkModerationRoutes);
 api.route('/platform/community-posts', platformCommunityCustomerPostRoutes);
+api.route('/platform/community-media', platformCommunityCustomerMediaRoutes);
 api.route('/platform/community-point-rules', platformCommunityPointRulesRoutes);
 api.route('/platform/community-point-ledger', platformCommunityPointLedgerRoutes);
 api.route('/platform/community-points', platformCommunityPointAdjustmentRoutes);

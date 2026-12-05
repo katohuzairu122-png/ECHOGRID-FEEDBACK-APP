@@ -98,6 +98,7 @@ DECLARE
     ['community_content_reports', 'INSERT, SELECT, UPDATE'],
     ['community_customer_blocks', 'DELETE, INSERT, SELECT'],
     ['community_customer_follows', 'DELETE, INSERT, SELECT'],
+    ['community_customer_media', 'INSERT, SELECT, UPDATE'],
     ['community_customer_post_comments', 'INSERT, SELECT, UPDATE'],
     ['community_customer_post_likes', 'DELETE, INSERT, SELECT'],
     ['community_customer_post_revisions', 'INSERT, SELECT, UPDATE'],
