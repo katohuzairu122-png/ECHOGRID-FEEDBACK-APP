@@ -12,17 +12,20 @@ describe('CCP-OD-01 Starter/Growth capability baseline', () => {
     expect(validatePlans(APPROVED_PLAN_ENTITLEMENTS)).toEqual([]);
     const keys = new Set(APPROVED_SUBSCRIPTION_CATALOG.map((p) => p.key));
     for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(keys.has(p.planId)).toBe(true);
-    expect(APPROVED_PLAN_ENTITLEMENTS.map((p) => p.planId)).toEqual(['starter', 'growth']);
-    expect(planOf('starter').features).toEqual(['loyalty_programmes', 'card_design', 'marketing_email', 'segments_rfm']);
-    expect(planOf('growth').features).toEqual(expect.arrayContaining([...planOf('starter').features, 'marketing_sms', 'marketing_whatsapp', 'automation_workflows', 'integrations_centre', 'analytics_advanced']));
+    expect(APPROVED_PLAN_ENTITLEMENTS.map((p) => p.planId)).toEqual(['starter', 'growth', 'business']);
+    expect(planOf('starter').features).toEqual(['loyalty_programmes', 'card_design']);
+    expect([...planOf('growth').features].sort()).toEqual(['analytics_advanced', 'automation_workflows', 'b2b_commercial', 'card_design', 'loyalty_programmes', 'marketing_email', 'marketing_sms', 'marketing_whatsapp', 'segments_rfm']);
+    expect([...planOf('business').features].sort()).toEqual([...planOf('growth').features, 'integrations_centre', 'sandbox'].sort());
   });
   it('approves NO numeric limit of any kind', () => {
     for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(Object.keys(p.limits)).toEqual([]);
   });
-  it('Growth is a strict superset of Starter and sandbox is granted to no plan', () => {
+  it('each plan is a strict superset of the one below it and only Business holds the sandbox', () => {
     for (const f of planOf('starter').features) expect(planOf('growth').features).toContain(f);
+    for (const f of planOf('growth').features) expect(planOf('business').features).toContain(f);
     expect(planOf('growth').features.length).toBeGreaterThan(planOf('starter').features.length);
-    for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(p.features).not.toContain('sandbox');
+    expect(planOf('business').features.length).toBeGreaterThan(planOf('growth').features.length);
+    for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(p.features.includes('sandbox')).toBe(p.planId === 'business');
   });
   it('is immutable at runtime', () => {
     expect(Object.isFrozen(APPROVED_PLAN_ENTITLEMENTS)).toBe(true);
@@ -30,13 +33,13 @@ describe('CCP-OD-01 Starter/Growth capability baseline', () => {
   });
   it('Starter may use its capabilities and is refused Growth capabilities', () => {
     for (const f of planOf('starter').features) expect(decideEntitlement(f, active('starter'), APPROVED_PLAN_ENTITLEMENTS).allowed).toBe(true);
-    for (const f of ['marketing_sms', 'marketing_whatsapp', 'automation_workflows', 'integrations_centre', 'analytics_advanced'] as GatedFeature[]) {
+    for (const f of ['marketing_email', 'marketing_sms', 'marketing_whatsapp', 'automation_workflows', 'segments_rfm', 'integrations_centre', 'analytics_advanced', 'b2b_commercial', 'sandbox'] as GatedFeature[]) {
       expect(decideEntitlement(f, active('starter'), APPROVED_PLAN_ENTITLEMENTS).reasons).toContain('feature_not_in_plan');
     }
     for (const f of planOf('growth').features) expect(decideEntitlement(f, active('growth'), APPROVED_PLAN_ENTITLEMENTS).allowed).toBe(true);
   });
   it('fails closed for unapproved plans, no plan, inactive subscriptions and the internal sandbox', () => {
-    for (const key of ['free', 'business', 'enterprise', 'unknown', null]) for (const f of GATED_FEATURES) expect(decideEntitlement(f, active(key), APPROVED_PLAN_ENTITLEMENTS).allowed).toBe(false);
+    for (const key of ['free', 'enterprise', 'unknown', null]) for (const f of GATED_FEATURES) expect(decideEntitlement(f, active(key), APPROVED_PLAN_ENTITLEMENTS).allowed).toBe(false);
     for (const status of ['canceled', 'past_due', 'trialing', null]) expect(decideEntitlement('loyalty_programmes', { status, planKey: 'growth' }, APPROVED_PLAN_ENTITLEMENTS).allowed).toBe(false);
     expect(decideEntitlement('sandbox', active('growth'), APPROVED_PLAN_ENTITLEMENTS).allowed).toBe(false);
   });

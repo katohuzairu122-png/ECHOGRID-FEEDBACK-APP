@@ -1,5 +1,5 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
-import type { Transaction } from '../db/client';
+import type { Db, Transaction } from '../db/client';
 import { businessCustomerMemberships } from '../db/schema/business-customer-memberships';
 import { businessSubscriptions } from '../db/schema/business-subscriptions';
 import { subscriptionPlans } from '../db/schema/subscription-plans';
@@ -54,6 +54,13 @@ export function capacityLevel(count: number, limit: number): CapacityLevel {
 /** A new position is allowed only while the current holders are strictly below the limit (150 holders: the 151st is refused). */
 export const canAddCustomer = (count: number, limit: number): boolean => count < limit;
 
+/** Current number of capacity-holding memberships (the same definition the enrolment check uses). */
+export async function countCapacityHolders(db: Db, businessId: string): Promise<number> {
+  const [row] = await db.select({ n: sql<number>`count(*)::int` }).from(businessCustomerMemberships)
+    .where(and(eq(businessCustomerMemberships.businessId, businessId), eq(businessCustomerMemberships.isDeleted, false), inArray(businessCustomerMemberships.status, [...CAPACITY_HOLDING_STATUSES])));
+  return row?.n ?? 0;
+}
+
 /**
  * Call inside the join transaction BEFORE a new or returning membership is written. Serialises on the business (a per-business transaction lock, so two
  * different customers joining at once cannot both take the last position), counts holders, and refuses with 409 `CUSTOMER_CAPACITY_REACHED`.
@@ -64,9 +71,8 @@ export async function assertEnrollmentCapacity(tx: Transaction, businessId: stri
     .innerJoin(subscriptionPlans, eq(subscriptionPlans.id, businessSubscriptions.planId)).where(eq(businessSubscriptions.businessId, businessId)).limit(1);
   const limit = enforcedCapacity(plan?.planKey);
   if (limit === null) return;
-  const [row] = await tx.select({ n: sql<number>`count(*)::int` }).from(businessCustomerMemberships)
-    .where(and(eq(businessCustomerMemberships.businessId, businessId), eq(businessCustomerMemberships.isDeleted, false), inArray(businessCustomerMemberships.status, [...CAPACITY_HOLDING_STATUSES])));
-  if (!canAddCustomer(row?.n ?? 0, limit)) {
+  const holders = await countCapacityHolders(tx, businessId);
+  if (!canAddCustomer(holders, limit)) {
     throw new AppError('This business has reached the customer limit of its current plan and cannot enrol new customers right now. Please try again later.', 409, 'CUSTOMER_CAPACITY_REACHED');
   }
 }
