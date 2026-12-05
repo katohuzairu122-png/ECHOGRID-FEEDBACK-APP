@@ -82,3 +82,4 @@ Faint locked navigation items; dashboard-overview capacity widget; RBAC-FIX-02; 
 
 ### B2B-EXT-05A free-preview allowlist (implemented; stacked on #774)
 `b2b/b2b-preview-allowlist.ts`: callers without `b2b_commercial` (while entitlement enforcement is on) receive only handle, display name, category, a summary capped at 200 characters, publication date, availability and coarse locations (kind, city, region, country). The full description, website, location labels, revision ids and any field added later are withheld, because the projection is an allowlist. Discoverability and basic search are never refused. Entitled callers, and every caller while enforcement is off, get the unchanged response. Adversarial unit tests (hostile keys, nulls, oversized summary, later-added fields) and an integration check of the access decision against the real plan matrix. The web network page already treats description and website as nullable.
+
