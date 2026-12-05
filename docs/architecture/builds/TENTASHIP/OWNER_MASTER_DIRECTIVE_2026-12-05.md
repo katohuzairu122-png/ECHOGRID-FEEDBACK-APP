@@ -51,3 +51,6 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 - Merge #771 so the production permission repair can proceed; then #770 and #772.
 - Terms: review the B2B participation terms once drafted.
 - Execution approvals still required (not granted by the directive): Stripe price creation, any subscriber transition, shared-database migrations, deployment, feature activation.
+
+## 7. P0 repairs registered (alongside CASHIER-REPAIR-01)
+- CUSTOMER-CAMERA-REPAIR-01 and QR-SCAN-REPAIR-02: see `CUSTOMER_CAMERA_AND_QR_SCAN_REPAIR_2026-12-05.md`. Implemented locally; awaiting hosted CI, Owner merge, deployment and physical-device acceptance.

@@ -251,7 +251,8 @@
         "hint": "Rewards this customer has earned. Hand over the item, then tap the button. Each reward can be handed over once.",
         "handOver": "Hand over",
         "expires": "Use by {date}"
-      }
+      },
+      "cameraPolicy": "The camera is blocked on this page by the app’s security settings. Reload the page or open the scanner from the menu, then try again."
     }
   },
   "customer": {
@@ -809,7 +810,15 @@
       "imageReading": "Reading QR image…",
       "imageLocalOnly": "The image is read on this device and is not uploaded.",
       "imageInvalid": "Choose an image under 10 MB.",
-      "imageUnreadable": "No readable QR code was found in that image. Try another image or use the camera."
+      "imageUnreadable": "No readable QR code was found in that image. Try another image or use the camera.",
+      "scannerInputLabel": "Hardware scanner or business link",
+      "scannerInputHint": "Using a USB or Bluetooth scanner, or have a link? Click here, scan or paste, then press Enter.",
+      "scannerInputSubmit": "Open business",
+      "opening": "Opening the business page…",
+      "openingSlow": "This is taking longer than expected. Check your connection, then try again.",
+      "cancel": "Cancel",
+      "retry": "Try again",
+      "cameraPolicy": "The camera is blocked on this page by the app’s security settings. Go back to your wallet from the menu (so the page reloads), then try again. If it still fails, use the scanner field or paste the business link below."
     },
     "wallet": {
       "title": "My loyalties",

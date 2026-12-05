@@ -14,11 +14,14 @@ import { signedAttributionHeadersSafe } from './cashier/client-attribution';
  * Envelope parsing (parseEnvelope, ApiError) is still shared with apiFetch
  * to avoid a second copy of that logic.
  */
+/** Bound on one anonymous API call. Without it a stalled API left /loyalty/<token> (rendered on the server) waiting forever (QR-SCAN-REPAIR-02). */
+export const PUBLIC_API_TIMEOUT_MS = 15_000;
+
 export async function publicApiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   for (const [name, value] of Object.entries(await signedAttributionHeadersSafe())) headers.set(name, value);
   if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
 
-  const response = await fetch(`${API_BASE_URL}/api/v1${path}`, { ...init, headers });
+  const response = await fetch(`${API_BASE_URL}/api/v1${path}`, { ...init, headers, signal: init.signal ?? AbortSignal.timeout(PUBLIC_API_TIMEOUT_MS) });
   return parseEnvelope<T>(response);
 }

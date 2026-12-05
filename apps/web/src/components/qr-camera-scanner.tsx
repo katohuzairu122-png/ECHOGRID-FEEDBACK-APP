@@ -75,6 +75,14 @@ export function QrCameraScanner({
       setMessage(t('unsupported'));
       return;
     }
+    // The document's Permissions-Policy is fixed when it loads. If it forbids the camera here, the browser would refuse before any prompt
+    // and report the same error as a denial, so say so precisely (QR-SCAN-REPAIR-02). Browsers without the API fall through to the normal request.
+    const policy = (document as { permissionsPolicy?: { allowsFeature?: (f: string) => boolean }; featurePolicy?: { allowsFeature?: (f: string) => boolean } });
+    const allows = (policy.permissionsPolicy ?? policy.featurePolicy)?.allowsFeature;
+    if (allows && (policy.permissionsPolicy ?? policy.featurePolicy)?.allowsFeature?.('camera') === false) {
+      setMessage(t('cameraPolicy'));
+      return;
+    }
     runningRef.current = true;
     const generation = ++generationRef.current;
     setDecodingImage(false);
