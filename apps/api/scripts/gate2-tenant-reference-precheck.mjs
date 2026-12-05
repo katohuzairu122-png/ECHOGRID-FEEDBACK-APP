@@ -25,6 +25,7 @@ export const SPEC = [
   ['promotion_award_records', 'loyalty_purchase_events', 'source_purchase_id', 'GUARDED_BY_TRIGGER'], // CCP-FINAL-02: same trigger requires the purchase to belong to the same business and customer
   ['kiosk_checkins', 'kiosk_terminals', 'terminal_id', 'GUARDED_BY_TRIGGER'], // CONT-16: kiosk_checkins_tenant_check_trg rejects a check-in whose terminal is another business/branch or not active
   ['kiosk_checkins', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // CONT-16: same trigger pins the check-in branch to the terminal's branch
+  ['community_review_responses', 'community_business_reviews', 'review_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-11 (0146): community_review_responses_verify_trg requires the review to belong to the same business and be published
   ['community_business_reviews', 'loyalty_purchase_events', 'purchase_event_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-10 (0143): community_business_reviews_verify_purchase_trg requires the purchase to exist, belong to the reviewer and the same business, and be confirmed
   ['community_business_reviews', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-10 (0143): the same trigger overwrites branch_id with the purchase event's own branch, so it can never name another business's branch
   ['community_point_transactions', 'branches', 'branch_id', 'NULLABLE_TENANT_DECISION'],

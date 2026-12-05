@@ -38,6 +38,7 @@ function decodeCursor(cursor?: string | null): [string, string] | null {
 }
 
 export type ReviewDto = {
+  response: { handle: string; body: string; edited: boolean; createdAt: string } | null;
   handle: string; rating: number; body: string | null; recommends: boolean | null; verified: boolean; branchName: string | null;
   businessName: string; businessHandle: string; reviewerId: string | null; reviewerName: string | null; edited: boolean; createdAt: string; mine: boolean;
 };
@@ -52,14 +53,16 @@ const REVIEW_SELECT = (viewerId: string) => sql`
   (pe.payment_status = 'confirmed') as verified,
   br.name as branch_name, b.name as business_name, bp.profile_handle as business_handle,
   case when pf.discoverable then pf.display_name end as reviewer_name,
-  (pf.discoverable or r.reviewer_customer_id = ${viewerId}::uuid) as show_reviewer`;
+  (pf.discoverable or r.reviewer_customer_id = ${viewerId}::uuid) as show_reviewer,
+  rr.handle as resp_handle, rr.body as resp_body, rr.edited_at as resp_edited_at, rr.created_at as resp_created_at`;
 const REVIEW_FROM = sql`
   from community_business_reviews r
   join loyalty_purchase_events pe on pe.id = r.purchase_event_id
   join businesses b on b.id = r.business_id and b.status = 'active' and not b.is_deleted and b.deleted_at is null
   join business_public_profiles bp on bp.business_id = r.business_id and bp.publication_state = 'published'
   left join branches br on br.id = r.branch_id
-  left join community_customer_profiles pf on pf.customer_id = r.reviewer_customer_id`;
+  left join community_customer_profiles pf on pf.customer_id = r.reviewer_customer_id
+  left join community_review_responses rr on rr.review_id = r.id and rr.state = 'published'`;
 const REVIEW_VISIBLE = (viewerId: string) => sql`
   r.state = 'published'
   and exists (select 1 from customers rc where rc.id = r.reviewer_customer_id
@@ -92,6 +95,7 @@ export class CommunityReviewsService {
       edited: row.edited_at !== null && row.edited_at !== undefined,
       createdAt: new Date(row.created_at as string).toISOString(),
       mine: row.reviewer_customer_id === viewerId,
+      response: row.resp_handle ? { handle: row.resp_handle as string, body: row.resp_body as string, edited: row.resp_edited_at != null, createdAt: new Date(row.resp_created_at as string).toISOString() } : null,
     };
   }
 
