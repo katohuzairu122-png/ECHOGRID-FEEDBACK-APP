@@ -55,7 +55,7 @@ export class CommunityCommentsService {
     const p = createCommentSchema.parse(input);
     const postId = await this.visiblePost(customerId, postHandle);
     const me = await this.db.execute(sql`
-      select 1 from community_customer_profiles pf join customers c on c.id = pf.customer_id where pf.customer_id = ${customerId}::uuid and c.status = 'active'`);
+      select 1 from community_customer_profiles pf join customers c on c.id = pf.customer_id where pf.customer_id = ${customerId}::uuid and c.anonymized_at is null and c.status = 'active'`);
     if (me.rows.length === 0) throw new AppError('Create a Community profile first.', 403, 'COMMUNITY_PROFILE_REQUIRED');
     let parentId: string | null = null;
     let parentAuthor: string | null = null;

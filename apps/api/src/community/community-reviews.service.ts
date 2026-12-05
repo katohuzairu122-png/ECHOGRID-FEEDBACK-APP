@@ -66,7 +66,7 @@ const REVIEW_FROM = sql`
 const REVIEW_VISIBLE = (viewerId: string) => sql`
   r.state = 'published'
   and exists (select 1 from customers rc where rc.id = r.reviewer_customer_id
-               and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now())))
+               and (rc.anonymized_at is null and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now()))))
   and not exists (select 1 from community_customer_blocks rb
                    where (rb.blocker_id = ${viewerId}::uuid and rb.blocked_id = r.reviewer_customer_id)
                       or (rb.blocker_id = r.reviewer_customer_id and rb.blocked_id = ${viewerId}::uuid))`;
@@ -123,7 +123,7 @@ export class CommunityReviewsService {
     const p = createReviewSchema.parse(input);
     const ev = await this.db.execute(sql`
       select pe.business_id, pe.payment_status from loyalty_purchase_events pe
-        join customers c on c.id = pe.customer_id and c.status = 'active'
+        join customers c on c.id = pe.customer_id and c.anonymized_at is null and c.status = 'active'
         join businesses b on b.id = pe.business_id and b.status = 'active' and not b.is_deleted and b.deleted_at is null
         join business_public_profiles bp on bp.business_id = pe.business_id and bp.publication_state = 'published'
        where pe.id = ${p.purchaseId}::uuid and pe.customer_id = ${customerId}::uuid`);
@@ -180,7 +180,7 @@ export class CommunityReviewsService {
       const vis = await this.db.execute(sql`
         select 1 from community_customer_profiles p join customers c on c.id = p.customer_id
          where p.customer_id = ${customerId}::uuid and p.discoverable
-           and (c.status = 'active' or (c.status = 'suspended' and c.suspended_until is not null and c.suspended_until <= now()))
+           and (c.anonymized_at is null and (c.status = 'active' or (c.status = 'suspended' and c.suspended_until is not null and c.suspended_until <= now())))
            and not exists (select 1 from community_customer_blocks bl where (bl.blocker_id = ${viewerId}::uuid and bl.blocked_id = p.customer_id) or (bl.blocker_id = p.customer_id and bl.blocked_id = ${viewerId}::uuid))`);
       if (vis.rows.length === 0) throw NOT_FOUND();
     }

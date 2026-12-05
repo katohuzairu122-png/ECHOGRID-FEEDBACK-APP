@@ -34,7 +34,7 @@ export type PublicProfile = {
 
 /** A customer may take part only while active (suspension end honoured, as lib/customer-access does). */
 const ACTIVE = (alias: string) =>
-  sql.raw(`${alias}.status = 'active' or (${alias}.status = 'suspended' and ${alias}.suspended_until is not null and ${alias}.suspended_until <= now())`);
+  sql.raw(`${alias}.anonymized_at is null and (${alias}.status = 'active' or (${alias}.status = 'suspended' and ${alias}.suspended_until is not null and ${alias}.suspended_until <= now()))`);
 /** Neither direction of a block may exist between the viewer and the target. */
 const NOT_BLOCKED = (viewer: string, target: string) => sql`not exists (
   select 1 from community_customer_blocks bl

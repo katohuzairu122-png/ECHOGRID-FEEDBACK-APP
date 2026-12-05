@@ -29,7 +29,7 @@ export async function emitCommunityNotification(db: Executor, s: NotificationSpe
     await db.execute(sql`
       insert into community_notifications (recipient_id, actor_id, kind, subject_kind, subject_handle, outcome, dedupe_key)
       select ${s.recipientId}::uuid, ${s.actorId ?? null}::uuid, ${s.kind}, ${s.subjectKind ?? null}, ${s.subjectHandle ?? null}, ${s.outcome ?? null}, ${s.dedupeKey}
-       where exists (select 1 from customers c where c.id = ${s.recipientId}::uuid and c.status = 'active')
+       where exists (select 1 from customers c where c.id = ${s.recipientId}::uuid and c.anonymized_at is null and c.status = 'active')
          and (${s.actorId ?? null}::uuid is null or (${s.actorId ?? null}::uuid <> ${s.recipientId}::uuid and not exists (
               select 1 from community_customer_blocks b
                where (b.blocker_id = ${s.recipientId}::uuid and b.blocked_id = ${s.actorId ?? null}::uuid) or (b.blocker_id = ${s.actorId ?? null}::uuid and b.blocked_id = ${s.recipientId}::uuid))))
