@@ -9,7 +9,7 @@ import { createNetworkFeedSource } from '../../src/network/network-feed-source';
 describe.skipIf(!process.env.DATABASE_URL)('Customer posts and feed composition (integration)', () => {
   const run = crypto.randomUUID().slice(0, 6);
   let admin: Client; let posts: CommunityCustomerPostsService; let social: CommunityProfilesService; let feed: ReturnType<typeof createNetworkFeedSource>;
-  let moderator: string; const c: Record<string, string> = {};
+  let moderator: string; type K = 'author' | 'reader' | 'other' | 'stranger'; const c = {} as Record<K, string>;
   const list = async (viewer: string, filter: 'all' | 'following' = 'all', customer = true) =>
     (await feed.listVisible({ customerId: viewer, cursor: null, limit: 50, filter, includeBusinessPosts: false, includeCustomerPosts: customer })).items;
   const mine = async (viewer: string, tag: string, filter: 'all' | 'following' = 'all') => (await list(viewer, filter)).filter((i) => i.body.includes(tag));
@@ -19,7 +19,7 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer posts and feed composition 
     const db = buildDb(admin) as never;
     posts = new CommunityCustomerPostsService(db); social = new CommunityProfilesService(db); feed = createNetworkFeedSource(buildDb(admin));
     moderator = (await admin.query("INSERT INTO users (email, full_name, password_hash, status) VALUES ($1,'m','x','active') RETURNING id", [`mod-${run}@example.test`])).rows[0].id;
-    for (const k of ['author', 'reader', 'other', 'stranger']) {
+    for (const k of ['author', 'reader', 'other', 'stranger'] as const) {
       c[k] = (await admin.query("INSERT INTO customers (status) VALUES ('active') RETURNING id")).rows[0].id;
       await social.upsertOwn(c[k], { displayName: `${k} ${run}`, discoverable: k !== 'stranger' });
     }

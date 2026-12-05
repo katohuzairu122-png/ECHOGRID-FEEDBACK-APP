@@ -7,8 +7,9 @@ import { CommunityProfilesService } from '../../src/community/community-profiles
 describe.skipIf(!process.env.DATABASE_URL)('Community profiles, follows and blocks (integration)', () => {
   const run = crypto.randomUUID().slice(0, 6);
   let admin: Client; let svc: CommunityProfilesService;
-  const id: Record<string, string> = {};
-  const mk = async (key: string, status = 'active') => {
+  type K = 'viewer' | 'ana' | 'ben' | 'hidden' | 'banned' | 'blocker';
+  const id = {} as Record<K, string>;
+  const mk = async (key: K, status = 'active') => {
     id[key] = (await admin.query('INSERT INTO customers (status) VALUES ($1) RETURNING id', [status])).rows[0].id;
   };
   const reject = async (p: Promise<unknown>, code: string) => { await expect(p).rejects.toMatchObject({ code }); };
@@ -17,7 +18,7 @@ describe.skipIf(!process.env.DATABASE_URL)('Community profiles, follows and bloc
     admin = new Client({ connectionString: process.env.DATABASE_URL });
     await admin.connect();
     svc = new CommunityProfilesService(buildDb(admin) as never);
-    for (const k of ['viewer', 'ana', 'ben', 'hidden', 'banned', 'blocker']) await mk(k, k === 'banned' ? 'banned' : 'active');
+    for (const k of ['viewer', 'ana', 'ben', 'hidden', 'banned', 'blocker'] as const) await mk(k, k === 'banned' ? 'banned' : 'active');
     await svc.upsertOwn(id.viewer, { displayName: `Viewer ${run}` });
     await svc.upsertOwn(id.ana, { displayName: `Zed Ana ${run}`, bio: 'hi', discoverable: true });
     await svc.upsertOwn(id.ben, { displayName: `Zed Ben ${run}`, discoverable: true });
