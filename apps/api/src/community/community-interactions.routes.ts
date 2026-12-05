@@ -9,6 +9,7 @@ import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
 import { isCommunitySocialEnabled } from './community-social-controls';
 import { CommunityLikesService } from './community-likes.service';
+import { CommunityResharesService } from './community-reshares.service';
 import { CommunityReportsService, reportSchema } from './community-reports.service';
 import { CommunityCommentsService, createCommentSchema, editCommentSchema } from './community-comments.service';
 import { parseJsonBody } from '../lib/validate';
@@ -19,7 +20,7 @@ type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
 export type InteractionRouteOptions = {
   isEnabled: (env: Bindings) => boolean;
   assertVerifiedPhone: (c: Context<Env>, customerId: string) => Promise<void>;
-  open: (c: Context<Env>) => Promise<{ likes: CommunityLikesService; comments: CommunityCommentsService; reports: CommunityReportsService; release?: () => void }>;
+  open: (c: Context<Env>) => Promise<{ likes: CommunityLikesService; comments: CommunityCommentsService; reports: CommunityReportsService; shares: CommunityResharesService; release?: () => void }>;
 };
 
 /**
@@ -76,6 +77,14 @@ export function createInteractionRoutes(options: InteractionRouteOptions) {
     const h = await options.open(c);
     try { return ok(c, await h.reports.report(c.get('customerId'), body), 201); } finally { h.release?.(); }
   });
+  routes.put('/posts/:handle/share', async (c) => {
+    const handle = c.req.param('handle'); const h = await options.open(c);
+    try { return ok(c, await h.shares.share(c.get('customerId'), handle)); } finally { h.release?.(); }
+  });
+  routes.delete('/posts/:handle/share', async (c) => {
+    const handle = c.req.param('handle'); const h = await options.open(c);
+    try { return ok(c, await h.shares.unshare(c.get('customerId'), handle)); } finally { h.release?.(); }
+  });
   routes.put('/posts/:handle/like', async (c) => {
     const handle = c.req.param('handle');
     return ok(c, await withLikes(c, (s, me) => s.like(me, handle)));
@@ -99,6 +108,6 @@ export const communityInteractionRoutes = createInteractionRoutes({
   },
   open: async (c) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
-    return { likes: new CommunityLikesService(db as never), comments: new CommunityCommentsService(db as never), reports: new CommunityReportsService(db as never), release: () => c.executionCtx.waitUntil(close()) };
+    return { likes: new CommunityLikesService(db as never), comments: new CommunityCommentsService(db as never), reports: new CommunityReportsService(db as never), shares: new CommunityResharesService(db as never), release: () => c.executionCtx.waitUntil(close()) };
   },
 });

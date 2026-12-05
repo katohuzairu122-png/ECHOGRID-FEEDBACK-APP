@@ -39,3 +39,23 @@ export function commentVisibleTo(viewerId: string, alias = 'cm'): SQL {
     and (${a}.parent_comment_id is null or exists (select 1 from community_customer_post_comments pc where pc.id = ${a}.parent_comment_id and pc.state = 'published'))
   )`;
 }
+
+/**
+ * A reshare is visible to a viewer only when the ORIGINAL post is visible to them (customerPostVisibleTo, checked by the caller) AND the
+ * sharer is a visible Community member: active, discoverable, and not blocked either way with the viewer. A viewer may always see their
+ * own reshares.
+ */
+export function resharerVisibleTo(viewerId: string, alias = 'rs'): SQL {
+  const a = sql.raw(alias);
+  return sql`(
+    ${a}.sharer_customer_id = ${viewerId}::uuid
+    or (
+      exists (select 1 from community_customer_profiles rpf where rpf.customer_id = ${a}.sharer_customer_id and rpf.discoverable)
+      and exists (select 1 from customers rc where rc.id = ${a}.sharer_customer_id
+                   and (rc.status = 'active' or (rc.status = 'suspended' and rc.suspended_until is not null and rc.suspended_until <= now())))
+      and not exists (select 1 from community_customer_blocks rb
+                       where (rb.blocker_id = ${viewerId}::uuid and rb.blocked_id = ${a}.sharer_customer_id)
+                          or (rb.blocker_id = ${a}.sharer_customer_id and rb.blocked_id = ${viewerId}::uuid))
+    )
+  )`;
+}

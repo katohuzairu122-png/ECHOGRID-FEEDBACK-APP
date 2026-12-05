@@ -181,6 +181,9 @@ export class CommunityProfilesService {
     await this.db.execute(sql`delete from community_customer_post_likes l using community_customer_posts p
       where l.post_id = p.id and ((l.customer_id = ${blockerId}::uuid and p.author_customer_id = ${targetId}::uuid)
                                or (l.customer_id = ${targetId}::uuid and p.author_customer_id = ${blockerId}::uuid))`);
+    await this.db.execute(sql`delete from community_customer_reshares r using community_customer_posts p
+      where r.post_id = p.id and ((r.sharer_customer_id = ${blockerId}::uuid and p.author_customer_id = ${targetId}::uuid)
+                               or (r.sharer_customer_id = ${targetId}::uuid and p.author_customer_id = ${blockerId}::uuid))`);
     return { blocked: true as const };
   }
 

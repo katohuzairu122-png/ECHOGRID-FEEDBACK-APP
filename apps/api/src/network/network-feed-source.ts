@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { commentVisibleTo, customerPostVisibleTo } from '../community/community-visibility';
+import { commentVisibleTo, customerPostVisibleTo, resharerVisibleTo } from '../community/community-visibility';
 import type { Database } from '../db/client';
 import type { FeedItemDto, FeedListInput, FeedPageDto, FeedSource } from '../community/community-feed';
 import { isUuid } from '../lib/uuid';
@@ -71,7 +71,9 @@ export function createNetworkFeedSource(db: Database): FeedSource {
                cp.author_customer_id as author_id, prof.display_name as author_name, cp.kind as post_kind,
                (select count(*)::int from community_customer_post_likes lk where lk.post_id = cp.id) as like_count,
                exists (select 1 from community_customer_post_likes lk where lk.post_id = cp.id and lk.customer_id = ${input.customerId}::uuid) as viewer_liked,
-               (select count(*)::int from community_customer_post_comments fcm where fcm.post_id = cp.id and ${commentVisibleTo(input.customerId, 'fcm')}) as comment_count
+               (select count(*)::int from community_customer_post_comments fcm where fcm.post_id = cp.id and ${commentVisibleTo(input.customerId, 'fcm')}) as comment_count,
+               null::uuid as shared_by_id, null::text as shared_by_name,
+               (select count(*)::int from community_customer_reshares fsh where fsh.post_id = cp.id and ${resharerVisibleTo(input.customerId, 'fsh')}) as share_count
           from community_customer_posts cp
           join community_customer_post_revisions cr on cr.id = cp.live_revision_id and cr.status = 'approved'
           join community_customer_profiles prof on prof.customer_id = cp.author_customer_id and prof.discoverable
@@ -83,6 +85,34 @@ export function createNetworkFeedSource(db: Database): FeedSource {
                         or cp.author_customer_id = ${input.customerId}::uuid)`
              : sql``}`
         : sql``;
+      // COM-LIVE-07/20: reshares of visible customer posts, ordered by when they were shared. Shown only while the ORIGINAL is visible to the
+      // viewer and the sharer is a visible member; Following = the viewer follows the sharer or the original author, or shared it themselves.
+      const reshareBranch = includeCustomer
+        ? sql`
+        union all
+        select rs.id, cp.handle, false as pinned, 'customer'::text as content_class, rs.created_at as published_at,
+               to_char(rs.created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as cursor_time,
+               cr.body, null::text as link_url, cr.content_locale,
+               null::text as business_handle, ab.name as business_name,
+               cp.author_customer_id as author_id, prof.display_name as author_name, cp.kind as post_kind,
+               (select count(*)::int from community_customer_post_likes lk where lk.post_id = cp.id) as like_count,
+               exists (select 1 from community_customer_post_likes lk where lk.post_id = cp.id and lk.customer_id = ${input.customerId}::uuid) as viewer_liked,
+               (select count(*)::int from community_customer_post_comments fcm where fcm.post_id = cp.id and ${commentVisibleTo(input.customerId, 'fcm')}) as comment_count,
+               rs.sharer_customer_id as shared_by_id, sp.display_name as shared_by_name,
+               (select count(*)::int from community_customer_reshares fsh where fsh.post_id = cp.id and ${resharerVisibleTo(input.customerId, 'fsh')}) as share_count
+          from community_customer_reshares rs
+          join community_customer_posts cp on cp.id = rs.post_id
+          join community_customer_post_revisions cr on cr.id = cp.live_revision_id and cr.status = 'approved'
+          join community_customer_profiles prof on prof.customer_id = cp.author_customer_id
+          join community_customer_profiles sp on sp.customer_id = rs.sharer_customer_id
+          left join business_public_profiles apr on apr.business_id = cp.business_id and apr.publication_state = 'published'
+          left join businesses ab on ab.id = apr.business_id and ab.status = 'active' and not ab.is_deleted and ab.deleted_at is null
+         where ${customerPostVisibleTo(input.customerId, 'cp')} and ${resharerVisibleTo(input.customerId, 'rs')}
+           ${following
+             ? sql`and (rs.sharer_customer_id = ${input.customerId}::uuid
+                        or exists (select 1 from community_customer_follows cf where cf.follower_id = ${input.customerId}::uuid and cf.followee_id in (rs.sharer_customer_id, cp.author_customer_id)))`
+             : sql``}`
+        : sql``;
       const businessBranch = !following || includeBusiness
         ? sql`
         select p.id, p.handle, p.pinned, p.content_class, p.published_at,
@@ -90,7 +120,7 @@ export function createNetworkFeedSource(db: Database): FeedSource {
                r.body, r.link_url, r.content_locale,
                pr.profile_handle as business_handle,
                coalesce(t1.display_name, t2.display_name) as business_name,
-               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count
+               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count, null::uuid as shared_by_id, null::text as shared_by_name, null::int as share_count
           from network_posts p
           join network_post_revisions r on r.id = p.live_revision_id and r.status = 'approved'
           left join business_public_profiles pr on pr.business_id = p.business_id
@@ -105,24 +135,24 @@ export function createNetworkFeedSource(db: Database): FeedSource {
         : sql`
         select null::uuid as id, null::text as handle, false as pinned, null::text as content_class, null::timestamptz as published_at, null::text as cursor_time,
                null::text as body, null::text as link_url, null::text as content_locale, null::text as business_handle, null::text as business_name,
-               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count where false`;
-      const unionBranch = customerBranch;
+               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count, null::uuid as shared_by_id, null::text as shared_by_name, null::int as share_count where false`;
+      const unionBranch = sql`${customerBranch} ${reshareBranch}`;
       const result = await db.execute(sql`
-        select * from (${businessBranch} ${unionBranch}) feed(id, handle, pinned, content_class, published_at, cursor_time, body, link_url, content_locale, business_handle, business_name, author_id, author_name, post_kind, like_count, viewer_liked, comment_count)
+        select * from (${businessBranch} ${unionBranch}) feed(id, handle, pinned, content_class, published_at, cursor_time, body, link_url, content_locale, business_handle, business_name, author_id, author_name, post_kind, like_count, viewer_liked, comment_count, shared_by_id, shared_by_name, share_count)
          where ${position ? sql`((case when pinned then 1 else 0 end) < ${position.p} or ((case when pinned then 1 else 0 end) = ${position.p} and (published_at < ${position.t}::timestamptz or (published_at = ${position.t}::timestamptz and id < ${position.i}::uuid))))` : sql`true`}
          order by (case when pinned then 1 else 0 end) desc, published_at desc, id desc
          limit ${input.limit + 1}`);
       const rows = result.rows as Array<{
         id: string; handle: string; pinned: boolean; content_class: 'official' | 'business' | 'customer'; published_at: Date | string; cursor_time: string;
         body: string; link_url: string | null; content_locale: string; business_handle: string | null; business_name: string | null;
-        author_id: string | null; author_name: string | null; post_kind: string | null; like_count: number | null; viewer_liked: boolean | null; comment_count: number | null;
+        author_id: string | null; author_name: string | null; post_kind: string | null; like_count: number | null; viewer_liked: boolean | null; comment_count: number | null; shared_by_id: string | null; shared_by_name: string | null; share_count: number | null;
       }>;
       const page = rows.slice(0, input.limit);
       const items: FeedItemDto[] = page.map((row) => ({
         handle: row.handle,
         contentClass: row.content_class === 'business' ? 'business_post' : row.content_class === 'customer' ? 'customer_post' : 'official',
         businessName: row.content_class === 'official' ? null : row.business_name,
-        ...(row.content_class === 'customer' ? { authorId: row.author_id, authorName: row.author_name, postKind: row.post_kind as never, likeCount: row.like_count, viewerLiked: row.viewer_liked, commentCount: row.comment_count } : {}),
+        ...(row.content_class === 'customer' ? { authorId: row.author_id, authorName: row.author_name, postKind: row.post_kind as never, likeCount: row.like_count, viewerLiked: row.viewer_liked, commentCount: row.comment_count, shareCount: row.share_count, ...(row.shared_by_id ? { sharedById: row.shared_by_id, sharedByName: row.shared_by_name } : {}) } : {}),
         // Only a business post carries a profile handle; an official item keeps exactly the original closed shape.
         ...(row.content_class === 'business' ? { businessHandle: row.business_handle } : {}),
         body: row.body,

@@ -22,6 +22,10 @@ export const networkFeedItemSchema = z.object({
   viewerLiked: z.boolean().nullable().optional(),
   /** COM-LIVE-06: comments and replies this viewer can see on a customer post (derived). */
   commentCount: z.number().int().min(0).nullable().optional(),
+  /** COM-LIVE-07: reshares this viewer can see of the post (derived), and, on a reshare entry, who shared it. Never a private recipient. */
+  shareCount: z.number().int().min(0).nullable().optional(),
+  sharedById: z.string().uuid().nullable().optional(),
+  sharedByName: z.string().nullable().optional(),
   body: z.string().min(1).max(2000),
   // Validate without normalizing the already published string.
   linkUrl: z

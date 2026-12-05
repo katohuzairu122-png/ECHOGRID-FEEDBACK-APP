@@ -17,10 +17,11 @@ function app(enabled: boolean) {
     edit: vi.fn(async () => ({ edited: true })), withdraw: vi.fn(async () => ({ withdrawn: true })),
   };
   const reports = { report: vi.fn(async () => ({ reported: true })) };
+  const shares = { share: vi.fn(async () => ({ shared: true, shareCount: 1 })), unshare: vi.fn(async () => ({ shared: false, shareCount: 0 })) };
   const a = new Hono();
   a.onError((e, c) => (e instanceof AppError ? c.json({ code: e.code }, e.status as 404) : c.json({ code: 'X' }, 500)));
-  a.route('/i', createInteractionRoutes({ isEnabled: () => enabled, assertVerifiedPhone: async () => undefined, open: async () => ({ likes: likes as never, comments: comments as never, reports: reports as never }) }));
-  return { a, likes, comments, reports };
+  a.route('/i', createInteractionRoutes({ isEnabled: () => enabled, assertVerifiedPhone: async () => undefined, open: async () => ({ likes: likes as never, comments: comments as never, reports: reports as never, shares: shares as never }) }));
+  return { a, likes, comments, reports, shares };
 }
 const call = (a: Hono, method: string, path: string, body?: unknown) =>
   a.fetch(new Request(`https://t/i${path}`, { method, body: body ? JSON.stringify(body) : null, headers: { 'content-type': 'application/json' } }), {} as never, {} as never);
@@ -75,6 +76,16 @@ describe('community interaction routes', () => {
       expect((await call(a, 'POST', '/reports', bad)).status).toBe(400);
     }
     expect(reports.report).toHaveBeenCalledTimes(1);
+  });
+  it('reshare: 404 while off; on, session-scoped with no body, so no text or recipient can be supplied', async () => {
+    const off = app(false);
+    expect((await call(off.a, 'PUT', `/posts/${H}/share`)).status).toBe(404);
+    expect(off.shares.share).not.toHaveBeenCalled();
+    const { a, shares } = app(true);
+    expect((await call(a, 'PUT', `/posts/${H}/share`, { recipientId: ME, text: 'hi' })).status).toBe(200);
+    expect(shares.share).toHaveBeenCalledWith(ME, H);
+    expect((await call(a, 'DELETE', `/posts/${H}/share`)).status).toBe(200);
+    expect(shares.unshare).toHaveBeenCalledWith(ME, H);
   });
   it('exposes no other path and no message route', async () => {
     const { a } = app(true);
