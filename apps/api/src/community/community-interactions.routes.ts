@@ -9,18 +9,21 @@ import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
 import { isCommunitySocialEnabled } from './community-social-controls';
 import { CommunityLikesService } from './community-likes.service';
+import { CommunityCommentsService, createCommentSchema, editCommentSchema } from './community-comments.service';
+import { parseJsonBody } from '../lib/validate';
+import { z } from 'zod';
 
 type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
 
 export type InteractionRouteOptions = {
   isEnabled: (env: Bindings) => boolean;
   assertVerifiedPhone: (c: Context<Env>, customerId: string) => Promise<void>;
-  open: (c: Context<Env>) => Promise<{ likes: CommunityLikesService; release?: () => void }>;
+  open: (c: Context<Env>) => Promise<{ likes: CommunityLikesService; comments: CommunityCommentsService; release?: () => void }>;
 };
 
 /**
  * COM-LIVE-05/06/07 customer interactions, mounted at /community/interactions behind COMMUNITY_INTERACTIONS_ENABLED (its own control).
- * Public, post-attached interactions only: like and unlike now; comments and reshares follow. There is no private channel of any kind.
+ * Public, post-attached interactions only: like, unlike, comment, reply, edit and delete own comments; reshares follow. There is no private channel of any kind.
  */
 export function createInteractionRoutes(options: InteractionRouteOptions) {
   const routes = new Hono<Env>();
@@ -35,6 +38,38 @@ export function createInteractionRoutes(options: InteractionRouteOptions) {
     const h = await options.open(c);
     try { return await fn(h.likes, c.get('customerId')); } finally { h.release?.(); }
   };
+  const withComments = async <T>(c: Context<Env>, fn: (s: CommunityCommentsService, me: string) => Promise<T>) => {
+    const h = await options.open(c);
+    try { return await fn(h.comments, c.get('customerId')); } finally { h.release?.(); }
+  };
+  const pageQuery = z.object({ limit: z.coerce.number().int().min(1).max(50).optional(), cursor: z.string().min(1).max(300).regex(/^[A-Za-z0-9_-]+$/).optional() }).strict();
+  const page = (c: Context<Env>) => {
+    const q = pageQuery.safeParse(c.req.query());
+    if (!q.success) throw new AppError('Invalid query.', 400, 'VALIDATION_ERROR');
+    return q.data;
+  };
+  routes.post('/posts/:handle/comments', async (c) => {
+    const body = await parseJsonBody(c.req.raw, createCommentSchema);
+    const handle = c.req.param('handle');
+    return ok(c, await withComments(c, (s, me) => s.create(me, handle, body)), 201);
+  });
+  routes.get('/posts/:handle/comments', async (c) => {
+    const q = page(c); const handle = c.req.param('handle');
+    return ok(c, await withComments(c, (s, me) => s.list(me, handle, q)));
+  });
+  routes.get('/comments/:handle/replies', async (c) => {
+    const q = page(c); const handle = c.req.param('handle');
+    return ok(c, await withComments(c, (s, me) => s.listReplies(me, handle, q)));
+  });
+  routes.patch('/comments/:handle', async (c) => {
+    const body = await parseJsonBody(c.req.raw, editCommentSchema);
+    const handle = c.req.param('handle');
+    return ok(c, await withComments(c, (s, me) => s.edit(me, handle, body)));
+  });
+  routes.delete('/comments/:handle', async (c) => {
+    const handle = c.req.param('handle');
+    return ok(c, await withComments(c, (s, me) => s.withdraw(me, handle)));
+  });
   routes.put('/posts/:handle/like', async (c) => {
     const handle = c.req.param('handle');
     return ok(c, await withLikes(c, (s, me) => s.like(me, handle)));
@@ -58,6 +93,6 @@ export const communityInteractionRoutes = createInteractionRoutes({
   },
   open: async (c) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
-    return { likes: new CommunityLikesService(db as never), release: () => c.executionCtx.waitUntil(close()) };
+    return { likes: new CommunityLikesService(db as never), comments: new CommunityCommentsService(db as never), release: () => c.executionCtx.waitUntil(close()) };
   },
 });

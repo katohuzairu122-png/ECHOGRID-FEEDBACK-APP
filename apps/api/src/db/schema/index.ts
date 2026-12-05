@@ -88,6 +88,7 @@ export * from './network-posts';
 export * from './community-social';
 export * from './community-customer-posts';
 export * from './community-likes';
+export * from './community-comments';
 export * from './business-profiles';
 export * from './b2b-participation';
 export * from './b2b-network';

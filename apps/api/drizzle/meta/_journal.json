@@ -981,6 +981,13 @@
       "when": 1796477743862,
       "tag": "0139_com_live_post_likes",
       "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1796478256670,
+      "tag": "0140_com_live_post_comments",
+      "breakpoints": true
     }
   ]
 }

@@ -20,6 +20,8 @@ export const networkFeedItemSchema = z.object({
   /** COM-LIVE-05: customer posts only. Derived from the authoritative like rows; never from business engagement events. */
   likeCount: z.number().int().min(0).nullable().optional(),
   viewerLiked: z.boolean().nullable().optional(),
+  /** COM-LIVE-06: comments and replies this viewer can see on a customer post (derived). */
+  commentCount: z.number().int().min(0).nullable().optional(),
   body: z.string().min(1).max(2000),
   // Validate without normalizing the already published string.
   linkUrl: z

@@ -12,12 +12,17 @@ const ME = '11111111-1111-4111-8111-111111111111';
 const H = 'A'.repeat(22);
 function app(enabled: boolean) {
   const likes = { like: vi.fn(async () => ({ liked: true, likeCount: 1 })), unlike: vi.fn(async () => ({ liked: false, likeCount: 0 })) };
+  const comments = {
+    create: vi.fn(async () => ({ handle: H })), list: vi.fn(async () => ({ items: [], nextCursor: null })), listReplies: vi.fn(async () => ({ items: [], nextCursor: null })),
+    edit: vi.fn(async () => ({ edited: true })), withdraw: vi.fn(async () => ({ withdrawn: true })),
+  };
   const a = new Hono();
   a.onError((e, c) => (e instanceof AppError ? c.json({ code: e.code }, e.status as 404) : c.json({ code: 'X' }, 500)));
-  a.route('/i', createInteractionRoutes({ isEnabled: () => enabled, assertVerifiedPhone: async () => undefined, open: async () => ({ likes: likes as never }) }));
-  return { a, likes };
+  a.route('/i', createInteractionRoutes({ isEnabled: () => enabled, assertVerifiedPhone: async () => undefined, open: async () => ({ likes: likes as never, comments: comments as never }) }));
+  return { a, likes, comments };
 }
-const call = (a: Hono, method: string, path: string) => a.fetch(new Request(`https://t/i${path}`, { method }), {} as never, {} as never);
+const call = (a: Hono, method: string, path: string, body?: unknown) =>
+  a.fetch(new Request(`https://t/i${path}`, { method, body: body ? JSON.stringify(body) : null, headers: { 'content-type': 'application/json' } }), {} as never, {} as never);
 
 describe('community interaction routes', () => {
   it('is a generic 404 while COMMUNITY_INTERACTIONS_ENABLED is off', async () => {
@@ -32,6 +37,31 @@ describe('community interaction routes', () => {
     expect(likes.like).toHaveBeenCalledWith(ME, H);
     expect((await call(a, 'DELETE', `/posts/${H}/like`)).status).toBe(200);
     expect(likes.unlike).toHaveBeenCalledWith(ME, H);
+  });
+  it('comments: off means 404; on means session-scoped create, list, replies, edit and delete', async () => {
+    const off = app(false);
+    for (const [m, p] of [['POST', `/posts/${H}/comments`], ['GET', `/posts/${H}/comments`], ['GET', `/comments/${H}/replies`], ['PATCH', `/comments/${H}`], ['DELETE', `/comments/${H}`]] as Array<[string, string]>) {
+      expect((await call(off.a, m, p, m === 'POST' || m === 'PATCH' ? { body: 'hi' } : undefined)).status).toBe(404);
+    }
+    expect(off.comments.create).not.toHaveBeenCalled();
+    const { a, comments } = app(true);
+    expect((await call(a, 'POST', `/posts/${H}/comments`, { body: 'hi', parentHandle: H })).status).toBe(201);
+    expect(comments.create).toHaveBeenCalledWith(ME, H, { body: 'hi', parentHandle: H });
+    expect((await call(a, 'GET', `/posts/${H}/comments?limit=5`)).status).toBe(200);
+    expect((await call(a, 'GET', `/comments/${H}/replies`)).status).toBe(200);
+    expect((await call(a, 'PATCH', `/comments/${H}`, { body: 'edited' })).status).toBe(200);
+    expect(comments.edit).toHaveBeenCalledWith(ME, H, { body: 'edited' });
+    expect((await call(a, 'DELETE', `/comments/${H}`)).status).toBe(200);
+    expect(comments.withdraw).toHaveBeenCalledWith(ME, H);
+  });
+  it('comments reject client identity, html, empty text and bad queries', async () => {
+    const { a, comments } = app(true);
+    for (const bad of [{ body: 'x', authorCustomerId: ME }, { body: '<b>x</b>' }, { body: '   ' }, { body: 'x', parentHandle: 'short' }, {}]) {
+      expect((await call(a, 'POST', `/posts/${H}/comments`, bad)).status).toBe(400);
+    }
+    expect((await call(a, 'GET', `/posts/${H}/comments?limit=500`)).status).toBe(400);
+    expect((await call(a, 'GET', `/posts/${H}/comments?junk=1`)).status).toBe(400);
+    expect(comments.create).not.toHaveBeenCalled();
   });
   it('exposes no other path and no message route', async () => {
     const { a } = app(true);
