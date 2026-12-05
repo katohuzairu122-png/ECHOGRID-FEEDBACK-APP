@@ -73,3 +73,6 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 
 ### Not yet done in this session
 Faint locked navigation items; dashboard-overview capacity widget; RBAC-FIX-02; ENT-B2B-01 data gating and free-preview allowlist; B2B terms; QR-UX-02/03; B2B catalogue; Community blocks (these need migrations and are written and tested locally only).
+
+### RBAC-FIX-02 (prepared, NOT executed)
+`RBAC_FIX_02_PROD_PERMISSION_RECONCILIATION.sql`: one transaction, idempotent, inserts only the catalog rows `profile:edit`, `profile:submit`, `network:post` and grants them to live system Owner and Admin roles of active businesses. Rehearsed on a local PostgreSQL 16 copy with Owner/Admin/Manager/Staff/Cashier, custom, same-named custom, deleted and suspended-business fixtures: first run +3 permissions and the expected grants (Owner and Admin of active businesses only), second run +0/+0, and a pre-seeded Manager grant makes the assertion roll the whole script back. Read-only production dry run (2026-12-05): 0 of the three catalog rows, 6 eligible roles, expected +3 permissions and +18 grants. Production execution requires: exact-head CI, Owner merge, identity check, fresh Neon snapshot, re-run of the dry run, then one transaction and recorded evidence.
