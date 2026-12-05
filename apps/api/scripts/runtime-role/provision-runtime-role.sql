@@ -105,6 +105,7 @@ DECLARE
     ['community_customer_posts', 'INSERT, SELECT, UPDATE'],
     ['community_customer_profiles', 'INSERT, SELECT, UPDATE'],
     ['community_customer_reshares', 'DELETE, INSERT, SELECT'],
+    ['community_journey_shares', 'INSERT, SELECT, UPDATE'],
     ['community_memberships', 'INSERT, SELECT, UPDATE'],
     ['community_pilot_eligibility_events', 'INSERT, SELECT'],
     ['community_point_accounts', 'INSERT, SELECT, UPDATE'],
