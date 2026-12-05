@@ -60,6 +60,7 @@ Customer-post moderation model (pre- or post-moderation) and appeal owner; minim
 | COM-LIVE-18 Following feed from customer follows, Discover empty state, web Discover tab | not started | next block |
 | COM-LIVE-02/03/04 schema (migration 0138, AMD-COM-01..03) | implemented, tested (local DB probe only) | not applied to any shared database; service, moderation decisions, feed composition and Create Post UI not started |
 | COM-LIVE-02/03/04 service (create, edit as pending revision, withdraw, moderator queue and decision, takedown) and feed composition (one page, one cursor; Following reads customer follows; blocks, suspension and opt-out hide posts) | implemented, tested | 5 PG integration tests; existing network-posts integration 31/31 and 548 unit tests pass; routes for Create Post, moderation and the web UI not started |
+| Customer post routes `/community/posts` (create, list own, edit, delete) and platform moderator routes `/platform/community-posts` (queue, decision, remove; platform admin `network:moderate`, audited); each generic 404 while its control is off | implemented, tested | 13 route tests; COM-LIVE-22 guard expanded to the new routes and tables (9 tests); web Create Post UI and Discover tab not started |
 | COM-LIVE-05..14, 19..20, 23, notifications, deletion integration | not started | per section 4 order |
 
 ## 7. Approved architectural amendments (COM-LIVE; recorded before implementation)
