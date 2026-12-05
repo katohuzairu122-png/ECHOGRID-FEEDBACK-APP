@@ -29,7 +29,7 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 |---|---|
 | 01 Repository stabilization | Verified: main `93d599e`; #770 head `9d70c2f` (26/26 green), #771 head `9861e65` (25/25 green), #772 head `ee493da` (26/26 green); all draft, none merged. |
 | 02 Production B2B repair | Script prepared and rehearsed; BLOCKED on Owner merge of #771, then fresh Neon snapshot and dry run. |
-| 03 Pricing and entitlements | Pricing source updated (this branch: catalogue, seed, Stripe provisioning script, docs, tests). Trial correction, capacity enforcement, locked-feature display, Growth-level B2B gate NOT STARTED. |
+| 03 Pricing and entitlements | Pricing source updated (this branch: catalogue, seed, Stripe provisioning script, docs, tests). Trial correction implemented (a valid unexpired trial gets its own plan's entitlements; expired, missing, invalid or unapproved-plan trials fail closed). Capacity enforcement, locked-feature display and the Growth-level B2B gate NOT STARTED (capacity and B2B tables need migrations). |
 | 04 Branded QR | First block implemented (#770). Universal QR, branch attribution, capacity enforcement NOT STARTED (need migrations). |
 | 05 B2B commercial | Registered; NOT STARTED. |
 | 06 Live Community | Registered; messaging guard implemented; rest NOT STARTED. |
