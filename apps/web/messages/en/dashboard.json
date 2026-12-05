@@ -167,6 +167,89 @@
       "title": "Commercial activity",
       "description": "Customer acquisition spend, purchased credits and sponsored campaigns.",
       "body": "Nothing is shown here until an approved acquisition service is enabled for your business. Payment history and invoices are available through Manage billing."
+    },
+    "entitlements": {
+      "title": "What your plan includes",
+      "currentPlan": "Current plan: {plan}",
+      "noPlan": "No active plan",
+      "subscription": {
+        "active": "Active",
+        "trial": "Trial",
+        "past_due": "Payment past due",
+        "cancelled": "Cancelled",
+        "none": "No active subscription"
+      },
+      "state": {
+        "available": "Included",
+        "locked_subscription": "Locked",
+        "unavailable": "Not available",
+        "control_inactive": "Not yet enabled",
+        "provider_missing": "Needs setup"
+      },
+      "requiresPlan": "Requires the {plan} plan or higher.",
+      "upgrade": "See plans",
+      "features": {
+        "loyalty_programmes": {
+          "name": "Loyalty programmes",
+          "benefit": "Create and run loyalty programmes for your customers."
+        },
+        "card_design": {
+          "name": "Loyalty card designer",
+          "benefit": "Design branded loyalty cards with your logo and colours."
+        },
+        "marketing_email": {
+          "name": "Email marketing",
+          "benefit": "Send campaigns to customers who agreed to hear from you."
+        },
+        "marketing_sms": {
+          "name": "SMS marketing",
+          "benefit": "Reach consenting customers by text message."
+        },
+        "marketing_whatsapp": {
+          "name": "WhatsApp marketing",
+          "benefit": "Reach consenting customers on WhatsApp."
+        },
+        "automation_workflows": {
+          "name": "Marketing automation",
+          "benefit": "Automate messages around customer activity."
+        },
+        "segments_rfm": {
+          "name": "Customer segmentation",
+          "benefit": "Group customers by how recently, how often and how much they buy."
+        },
+        "analytics_advanced": {
+          "name": "Advanced analytics",
+          "benefit": "Deeper retention and loyalty insight."
+        },
+        "b2b_commercial": {
+          "name": "B2B commercial access",
+          "benefit": "Detailed supplier profiles, contact details, inquiries and a private business inbox."
+        },
+        "integrations_centre": {
+          "name": "Advanced integrations",
+          "benefit": "Connect Tentaship to your other business systems."
+        },
+        "sandbox": {
+          "name": "Sandbox",
+          "benefit": "Test your setup safely before going live."
+        }
+      }
+    },
+    "capacity": {
+      "title": "Customer capacity",
+      "summary": "{count} of {limit} customers enrolled",
+      "countOnly": "{count} customers enrolled",
+      "remaining": "{remaining} places remaining ({percent}% used).",
+      "level": {
+        "ok": "Plenty of room",
+        "warning": "Getting full",
+        "upgrade_recommended": "Upgrade recommended",
+        "prominent_warning": "Almost full",
+        "reached": "Limit reached"
+      },
+      "existingProtected": "Customers who are already enrolled keep their membership, balance and rewards.",
+      "upgradeRecommendation": "Move to the {plan} plan to enrol more customers.",
+      "upgrade": "See plans"
     }
   },
   "overview": {

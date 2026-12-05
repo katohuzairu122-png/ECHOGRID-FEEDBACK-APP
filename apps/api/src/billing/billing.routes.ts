@@ -14,6 +14,10 @@ import { createCheckoutSessionSchema, createPortalSessionSchema } from '@echo-gr
 import { createStripeClient } from './stripe-client';
 import { parseAllowedOrigins } from '../lib/allowed-origins';
 import { BillingService } from './billing.service';
+import { lookupSubscription } from '../entitlements/entitlement-enforcement';
+import { buildEntitlementView, inactiveControlsFromEnv } from '../entitlements/entitlement-view';
+import { countCapacityHolders, isStarterCapacityEnforced } from '../entitlements/customer-capacity';
+import type { Database } from '../db/client';
 
 type Env = {
   Bindings: Bindings;
@@ -34,6 +38,27 @@ billingRoutes.get('/plans', requirePermission('billing:view'), async (c) => {
     const service = new BillingService(createRepositories(db), createStripeClient(c.env.STRIPE_SECRET_KEY));
     const plans = await service.listPlans();
     return ok(c, plans);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
+ * ENT-UX-01 / CAP-UX-01: presentation read model (which capabilities the current plan includes, the lowest approved plan for the rest, and the customer
+ * capacity figures). Requires billing:view and business-wide access; read-only; carries no price, payment detail or other business's data. Every
+ * capability is still enforced server-side on its own routes.
+ */
+billingRoutes.get('/entitlements', requirePermission('billing:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const businessId = c.get('businessId');
+    const subscription = await lookupSubscription(db as Database, businessId);
+    const customerCount = await countCapacityHolders(db as Database, businessId);
+    return ok(c, buildEntitlementView({
+      ...subscription, now: new Date(), customerCount,
+      capacityEnforced: isStarterCapacityEnforced(c.env),
+      inactiveControls: inactiveControlsFromEnv(c.env as unknown as Record<string, unknown>),
+    }));
   } finally {
     c.executionCtx.waitUntil(close());
   }

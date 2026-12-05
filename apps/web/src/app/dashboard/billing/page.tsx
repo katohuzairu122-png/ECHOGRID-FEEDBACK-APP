@@ -3,12 +3,15 @@ import { redirect } from 'next/navigation';
 import { getTranslations, getFormatter } from 'next-intl/server';
 import type {
   BusinessSubscriptionWithPlanDto,
+  EntitlementViewDto,
   SubscriptionPlanDto,
 } from '@echo-grid-feedback/shared-types';
 import { getActiveBusiness } from '@/lib/business';
 import { apiFetch } from '@/lib/api-client';
 import { PlanCard, PlanTitle } from './plan-card';
 import { ManageBillingButton } from './manage-billing-button';
+import { PlanFeaturesPanel } from '@/components/billing/plan-features-panel';
+import { CustomerCapacityCard } from '@/components/billing/customer-capacity-card';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import type { BadgeProps } from '@/components/ui';
 
@@ -29,7 +32,7 @@ export default async function BillingPage() {
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
 
-  const [t, plansT, format, subscription, plans] = await Promise.all([
+  const [t, plansT, format, subscription, plans, entitlements] = await Promise.all([
     getTranslations('dashboard.billing'),
     getTranslations('dashboard.billing.plans'),
     getFormatter(),
@@ -37,6 +40,8 @@ export default async function BillingPage() {
       businessId: business.id,
     }),
     apiFetch<SubscriptionPlanDto[]>('/billing/plans', { businessId: business.id }),
+    // ENT-UX-01 / CAP-UX-01: presentation only. A failure here must never break billing, so the panels are simply omitted.
+    apiFetch<EntitlementViewDto>('/billing/entitlements', { businessId: business.id }).catch(() => null),
   ]);
 
   return (
@@ -97,6 +102,9 @@ export default async function BillingPage() {
         </Card>
       )}
 
+      {entitlements && <CustomerCapacityCard capacity={entitlements.capacity} />}
+      {entitlements && <PlanFeaturesPanel view={entitlements} />}
+
       {/* COM-ACQ-02: commercial activity is shown only from authoritative data. No acquisition-spend or credit API exists yet,
           so this card states that plainly rather than presenting invented or relabelled figures. */}
       <Card>
@@ -107,7 +115,7 @@ export default async function BillingPage() {
         <CardContent className="text-sm text-neutral-600">{t('activity.body')}</CardContent>
       </Card>
 
-      <div className="flex flex-col gap-4">
+      <div id="plans" className="flex scroll-mt-4 flex-col gap-4">
         <div>
           <h2 className="text-lg font-semibold text-neutral-900">{t('plansTitle')}</h2>
           <p className="text-sm text-neutral-500">{t('plansDescription')}</p>

@@ -23,6 +23,8 @@ export const GATED_FEATURES = [
   'integrations_centre',
   'analytics_advanced',
   'sandbox',
+  /** ENT-B2B-01: full B2B commercial access (detailed profiles and catalogues, contact cards, commercial inquiries, private inbox). Growth or higher. B2B discoverability and basic search stay free (UNGATED `b2b_participation`). */
+  'b2b_commercial',
 ] as const;
 export type GatedFeature = (typeof GATED_FEATURES)[number];
 

@@ -123,7 +123,9 @@ export class CustomerMembershipService {
         await assertOwnerInvitationUsable(tx, { invitationId: input.attribution.reference, businessId: input.businessId, branchId: input.attribution.branchId });
       }
       // Owner ruling 2026-12-05: a NEW or returning membership takes a position against the plan's customer capacity (one check for every enrolment route).
-      if (isNewOccurrence && this.options.capacityEnforced === true) await assertEnrollmentCapacity(tx, input.businessId);
+      // Only a NEW membership or a return from `left` takes a position. pending/suspended memberships already hold one (they are refused as not reactivatable below), and
+      // business_exited/closed are refused the same way, so none of those may be answered with a capacity error.
+      if ((!membership || membership.status === 'left') && this.options.capacityEnforced === true) await assertEnrollmentCapacity(tx, input.businessId);
       if (!membership) {
         membership = await repos.customerMemberships.create({
           customerId: input.customerId,
