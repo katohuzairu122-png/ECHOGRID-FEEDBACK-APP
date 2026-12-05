@@ -251,7 +251,8 @@
         "hint": "Recompensas que este cliente ha ganado. Entrega el artículo y pulsa el botón. Cada recompensa se entrega una sola vez.",
         "handOver": "Entregar",
         "expires": "Válida hasta {date}"
-      }
+      },
+      "cameraPolicy": "La cámara está bloqueada en esta página por la configuración de seguridad de la app. Recarga la página o abre el escáner desde el menú e inténtalo de nuevo."
     }
   },
   "customer": {
@@ -809,7 +810,15 @@
       "imageReading": "Leyendo imagen QR…",
       "imageLocalOnly": "La imagen se lee en este dispositivo y no se sube.",
       "imageInvalid": "Elige una imagen de menos de 10 MB.",
-      "imageUnreadable": "No se encontró un código QR legible en esa imagen. Prueba otra imagen o usa la cámara."
+      "imageUnreadable": "No se encontró un código QR legible en esa imagen. Prueba otra imagen o usa la cámara.",
+      "scannerInputLabel": "Escáner de hardware o enlace del negocio",
+      "scannerInputHint": "¿Usas un escáner USB o Bluetooth, o tienes un enlace? Haz clic aquí, escanea o pega y pulsa Intro.",
+      "scannerInputSubmit": "Abrir negocio",
+      "opening": "Abriendo la página del negocio…",
+      "openingSlow": "Esto tarda más de lo esperado. Revisa tu conexión e inténtalo de nuevo.",
+      "cancel": "Cancelar",
+      "retry": "Intentar de nuevo",
+      "cameraPolicy": "La cámara está bloqueada en esta página por la configuración de seguridad de la app. Vuelve a tu cartera desde el menú (para recargar la página) e inténtalo de nuevo. Si sigue fallando, usa el campo del escáner o pega el enlace del negocio abajo."
     },
     "wallet": {
       "title": "Mis programas de fidelidad",

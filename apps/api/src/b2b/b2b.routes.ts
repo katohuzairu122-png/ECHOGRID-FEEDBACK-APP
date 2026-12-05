@@ -18,7 +18,8 @@ import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
-import { assertCounterpartyEntitled, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
+import { assertCounterpartyEntitled, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
+import { previewEntry, previewSearch } from './b2b-preview-allowlist';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 
@@ -338,7 +339,7 @@ b2bRoutes.get('/directory', requirePermission('b2b:view'), async (c) => {
       ...(countryCode ? { countryCode } : {}),
     });
     c.header('Cache-Control', 'no-store');
-    return ok(c, result);
+    return ok(c, (await hasFullDirectoryAccess(c.env, db, c.get('businessId'))) ? result : previewSearch(result));
   } finally {
     c.executionCtx.waitUntil(close());
   }
@@ -355,7 +356,7 @@ b2bRoutes.get('/directory/:handle', requirePermission('b2b:view'), async (c) => 
       handle,
     });
     c.header('Cache-Control', 'no-store');
-    return ok(c, profile);
+    return ok(c, (await hasFullDirectoryAccess(c.env, db, c.get('businessId'))) ? profile : previewEntry(profile));
   } finally {
     c.executionCtx.waitUntil(close());
   }

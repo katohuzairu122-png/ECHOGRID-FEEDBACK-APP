@@ -131,12 +131,12 @@ export async function PrivacySection() {
           <CardDescription>{profileT('privacyControlsDescription')}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-4">
-          <Link
+          <a
             className="text-sm font-medium text-brand-700 underline"
             href="/loyalty/dashboard/loyalties"
           >
             {profileT('manageLoyalties')}
-          </Link>
+          </a>
           <Link
             className="text-sm font-medium text-brand-700 underline"
             href="/loyalty/dashboard/community"
@@ -159,12 +159,12 @@ export async function NotificationsSection() {
           <p className="mb-3 text-sm text-neutral-600">
             {profileT('notificationControlsDescription')}
           </p>
-          <Link
+          <a
             className="text-sm font-medium text-brand-700 underline"
             href="/loyalty/dashboard/loyalties"
           >
             {profileT('manageNotifications')}
-          </Link>
+          </a>
         </CardContent>
       </Card>
     </section>
