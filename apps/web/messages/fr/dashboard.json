@@ -167,6 +167,89 @@
       "title": "Activité commerciale",
       "description": "Dépenses d’acquisition de clients, crédits achetés et campagnes sponsorisées.",
       "body": "Rien n’est affiché ici tant qu’un service d’acquisition approuvé n’est pas activé pour votre entreprise. L’historique des paiements et les factures sont disponibles via Gérer la facturation."
+    },
+    "entitlements": {
+      "title": "Ce que comprend votre offre",
+      "currentPlan": "Offre actuelle : {plan}",
+      "noPlan": "Aucune offre active",
+      "subscription": {
+        "active": "Active",
+        "trial": "Essai",
+        "past_due": "Paiement en retard",
+        "cancelled": "Annulée",
+        "none": "Aucun abonnement actif"
+      },
+      "state": {
+        "available": "Inclus",
+        "locked_subscription": "Verrouillé",
+        "unavailable": "Non disponible",
+        "control_inactive": "Pas encore activé",
+        "provider_missing": "Configuration requise"
+      },
+      "requiresPlan": "Nécessite l'offre {plan} ou supérieure.",
+      "upgrade": "Voir les offres",
+      "features": {
+        "loyalty_programmes": {
+          "name": "Programmes de fidélité",
+          "benefit": "Créez et gérez des programmes de fidélité pour vos clients."
+        },
+        "card_design": {
+          "name": "Éditeur de cartes de fidélité",
+          "benefit": "Concevez des cartes de fidélité à votre image, avec votre logo et vos couleurs."
+        },
+        "marketing_email": {
+          "name": "Marketing par e-mail",
+          "benefit": "Envoyez des campagnes aux clients qui ont accepté de vous lire."
+        },
+        "marketing_sms": {
+          "name": "Marketing par SMS",
+          "benefit": "Contactez par SMS les clients consentants."
+        },
+        "marketing_whatsapp": {
+          "name": "Marketing WhatsApp",
+          "benefit": "Contactez les clients consentants sur WhatsApp."
+        },
+        "automation_workflows": {
+          "name": "Automatisation marketing",
+          "benefit": "Automatisez les messages selon l'activité des clients."
+        },
+        "segments_rfm": {
+          "name": "Segmentation des clients",
+          "benefit": "Regroupez vos clients selon la récence, la fréquence et le montant de leurs achats."
+        },
+        "analytics_advanced": {
+          "name": "Analyses avancées",
+          "benefit": "Une vision plus fine de la fidélisation."
+        },
+        "b2b_commercial": {
+          "name": "Accès commercial B2B",
+          "benefit": "Profils fournisseurs détaillés, coordonnées, demandes et messagerie professionnelle privée."
+        },
+        "integrations_centre": {
+          "name": "Intégrations avancées",
+          "benefit": "Connectez Tentaship à vos autres systèmes."
+        },
+        "sandbox": {
+          "name": "Bac à sable",
+          "benefit": "Testez votre configuration en toute sécurité avant la mise en service."
+        }
+      }
+    },
+    "capacity": {
+      "title": "Capacité clients",
+      "summary": "{count} clients inscrits sur {limit}",
+      "countOnly": "{count} clients inscrits",
+      "remaining": "{remaining} places restantes ({percent} % utilisées).",
+      "level": {
+        "ok": "Beaucoup de place",
+        "warning": "Se remplit",
+        "upgrade_recommended": "Changement d’offre conseillé",
+        "prominent_warning": "Presque plein",
+        "reached": "Limite atteinte"
+      },
+      "existingProtected": "Les clients déjà inscrits conservent leur adhésion, leur solde et leurs récompenses.",
+      "upgradeRecommendation": "Passez à l'offre {plan} pour inscrire davantage de clients.",
+      "upgrade": "Voir les offres"
     }
   },
   "overview": {

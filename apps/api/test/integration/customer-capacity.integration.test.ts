@@ -105,6 +105,30 @@ describe.skipIf(!databaseUrl)('Starter customer capacity (disposable PostgreSQL)
     expect(await holders(b)).toBe(160);
   });
 
+  it('a suspended member at full capacity is answered as not reactivatable, never with a capacity error, and keeps their position', async () => {
+    const b = await business('starter', 149);
+    const member = await newCustomer();
+    await join(await service(true), member, b);
+    await admin.query(`UPDATE business_customer_memberships SET status = 'suspended', suspended_at = now() WHERE customer_id = $1 AND business_id = $2`, [member, b]);
+    expect(await holders(b)).toBe(150);
+    const err = await join(await service(true), member, b).then(() => null, (e: unknown) => e);
+    expect(code(err)).toBe('MEMBERSHIP_NOT_REACTIVATABLE');
+    expect(await holders(b)).toBe(150);
+  });
+
+  it('upgrade and downgrade change the enforced limit immediately: a Growth business is not capped by this check, and returning to Starter caps again', async () => {
+    const b = await business('starter', 150);
+    const err = await join(await service(true), await newCustomer(), b).then(() => null, (e: unknown) => e);
+    expect(code(err)).toBe('CUSTOMER_CAPACITY_REACHED');
+    await admin.query(`UPDATE business_subscriptions SET plan_id = $1 WHERE business_id = $2`, [await plan('growth'), b]);
+    await join(await service(true), await newCustomer(), b);
+    expect(await holders(b)).toBe(151);
+    await admin.query(`UPDATE business_subscriptions SET plan_id = $1 WHERE business_id = $2`, [await plan('starter'), b]);
+    const again = await join(await service(true), await newCustomer(), b).then(() => null, (e: unknown) => e);
+    expect(code(again)).toBe('CUSTOMER_CAPACITY_REACHED');
+    expect(await holders(b)).toBe(151);
+  });
+
   it('is not enforced when the control is off, and not applied to plans without an enforced limit', async () => {
     const starter = await business('starter', 150);
     await join(await service(false), await newCustomer(), starter);

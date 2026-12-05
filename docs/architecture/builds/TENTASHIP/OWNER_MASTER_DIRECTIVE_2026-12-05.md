@@ -51,3 +51,25 @@ Authority: Project Owner. This records the directive's rulings and the engineeri
 - Merge #771 so the production permission repair can proceed; then #770 and #772.
 - Terms: review the B2B participation terms once drafted.
 - Execution approvals still required (not granted by the directive): Stripe price creation, any subscriber transition, shared-database migrations, deployment, feature activation.
+
+## 6. Session 2 progress (2026-12-05)
+
+### Entitlement matrix (D2-D4) applied in `communications/approved-plans.ts`
+| Plan | Gated capabilities |
+|---|---|
+| Free | none (feedback, community, data export, B2B discoverability and basic search are ungated) |
+| Starter | loyalty_programmes, card_design |
+| Growth | Starter + marketing_email, marketing_sms, marketing_whatsapp, automation_workflows, segments_rfm, analytics_advanced, **b2b_commercial** (new) |
+| Business | Growth + integrations_centre, sandbox |
+| Enterprise | contractual: not allocated, so refused until contract entitlements are supplied |
+
+**Behaviour change to note before deployment (enforcement is already on in production):** marketing_email and segments_rfm previously belonged to Starter and now belong to Growth, following the directive's lists (Starter is not granted marketing communications or segmentation; Growth is). Production currently has two Starter trials; after deploy they lose those two capabilities. Starter's basic customer analytics, cashier operations and branded QR enrolment are not separately gated and are unchanged. **Owner: confirm marketing_email and segments_rfm move to Growth** (the directive does not list "marketing communications" under Starter, but its Starter exclusion list names marketing automation, advanced segmentation, advanced analytics, advanced integrations and sandbox only).
+
+### Implemented
+- ENT-UX-01: `GET /billing/entitlements` (billing:view, business-wide access) from the existing gate; web panel `PlanFeaturesPanel` on the billing page. States: available, locked_subscription (the only purchasable state), unavailable, control_inactive, provider_missing. Upgrade is offered only for a subscription lock. No price or payment detail is rendered. Missing user permission stays with role-based navigation (a user without billing:view does not receive the view).
+- CAP-UX-01: `CustomerCapacityCard` (count, limit, remaining, percent, level, Growth upgrade recommendation from 90 percent, existing customers protected) on the billing page. Thresholds for 150: 120 / 135 / 143 / 150 (proposed, awaiting confirmation). Enforcement remains off by default.
+- Capacity self-review: only `CustomerMembershipService.join` can create or reactivate a membership (repository `create`/`reactivate` have no other caller). Defect fixed: a suspended membership at full capacity was answered with a capacity error; the check now applies only to new memberships and returns from `left`.
+- Tests: API 368 files / 5,398; web 252 files / 2,006; PostgreSQL integration (capacity 8/8, existing join and lifecycle suites 32/32).
+
+### Not yet done in this session
+Faint locked navigation items; dashboard-overview capacity widget; RBAC-FIX-02; ENT-B2B-01 data gating and free-preview allowlist; B2B terms; QR-UX-02/03; B2B catalogue; Community blocks (these need migrations and are written and tested locally only).
