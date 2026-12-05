@@ -64,3 +64,12 @@ export async function assertCounterpartyEntitled(env: Bindings, db: Database, ta
   if (!isEntitlementEnforcementOn(env)) return;
   if (!(await isCommercialEntitled(db, targetBusinessId, plans))) throw new AppError('This business cannot take part in private commercial engagement right now.', 409, COUNTERPARTY_NOT_ENTITLED);
 }
+
+/**
+ * B2B-EXT-05A: whether this caller receives FULL commercial directory information. True while enforcement is off (nothing changes) or when the caller's plan includes
+ * `b2b_commercial`; false means the caller gets only the free preview allowlist (b2b-preview-allowlist.ts). Discoverability itself is never refused.
+ */
+export async function hasFullDirectoryAccess(env: Bindings, db: Database, businessId: string, plans: readonly PlanEntitlements[] = APPROVED_PLAN_ENTITLEMENTS): Promise<boolean> {
+  if (!isEntitlementEnforcementOn(env)) return true;
+  return isCommercialEntitled(db, businessId, plans);
+}

@@ -4,7 +4,7 @@ import { Hono } from 'hono';
 import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
 import { BusinessService } from '../../src/businesses/business.service';
-import { assertCounterpartyEntitled, requireCommercialCaller, requireCommercialPartnership } from '../../src/b2b/b2b-commercial-entitlement';
+import { assertCounterpartyEntitled, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from '../../src/b2b/b2b-commercial-entitlement';
 import { APPROVED_PLAN_ENTITLEMENTS } from '../../src/communications/approved-plans';
 import { AppError } from '../../src/lib/errors';
 import { appDbOf } from '../helpers/runtime-db';
@@ -87,5 +87,14 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B commercial entitlement (integrat
   it('matrix sanity: only growth and business carry b2b_commercial', () => {
     const has = (k: string) => APPROVED_PLAN_ENTITLEMENTS.find((p) => p.planId === k)?.features.includes('b2b_commercial');
     expect([has('starter'), has('growth'), has('business')]).toEqual([false, true, true]);
+  });
+
+  it('B2B-EXT-05A: full directory detail only for entitled callers; everyone else gets the free preview; nothing changes while enforcement is off', async () => {
+    const db = buildDb(admin) as never;
+    const on = { ENTITLEMENT_ENFORCEMENT_ENABLED: 'true' } as never;
+    expect(await hasFullDirectoryAccess(on, db, biz.growth)).toBe(true);
+    expect(await hasFullDirectoryAccess(on, db, biz.business)).toBe(true);
+    for (const k of ['starter', 'free', 'expired'] as const) expect(await hasFullDirectoryAccess(on, db, biz[k]), k).toBe(false);
+    expect(await hasFullDirectoryAccess({} as never, db, biz.starter)).toBe(true);
   });
 });
