@@ -14,7 +14,7 @@ export function PoweredByFooter({ className }: { className?: string | undefined 
     <p className={cn('flex items-center justify-center gap-1.5 text-xs text-neutral-400', className)}>
       Powered by
       <span className="inline-flex items-center gap-1 font-medium text-neutral-500">
-        <LogoMark size={14} monochrome />
+        <LogoMark size={14} />
         Tentaship
       </span>
     </p>

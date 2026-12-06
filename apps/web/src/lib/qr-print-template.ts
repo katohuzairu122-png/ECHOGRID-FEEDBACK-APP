@@ -5,6 +5,8 @@
  * ONLY when the caller passes an explicit list; nothing is ever invented. The QR is drawn as vector with a 4-module quiet zone on a white plate.
  * This file draws a PUBLIC enrollment entry; it is not a credential, a payment authorization or proof of purchase.
  */
+import { BRAND_MARK_VIEWBOX, brandMarkSvgBody } from './brand-mark';
+
 export interface QrVector {
   /** Number of modules per side (react-qr-code's viewBox "0 0 n n"). */
   modules: number;
@@ -132,6 +134,7 @@ ${programme ? text(cx, 61, programme.size, programme.text, '#4a5a57') : ''}${des
 ${stepSvg}
 ${paymentSvg}
 <rect y="${H - 8}" width="${W}" height="8" fill="${dark}"/>
+<svg x="6" y="${H - 7}" width="6" height="6" viewBox="${BRAND_MARK_VIEWBOX}" fill="none" aria-hidden="true">${brandMarkSvgBody('tentaship-poster-mark')}</svg>
 ${text(cx, H - 3, 2.8, input.labels.poweredBy, '#ffffff', ' letter-spacing="0.2"')}
 </svg>
 `;
