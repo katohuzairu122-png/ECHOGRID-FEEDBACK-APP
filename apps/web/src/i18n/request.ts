@@ -1,6 +1,6 @@
 import 'server-only';
 import { getRequestConfig } from 'next-intl/server';
-import { DEFAULT_LOCALE, DEFAULT_TIMEZONE, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { DEFAULT_LOCALE, DEFAULT_TIMEZONE, resolveSupportedLocale, type Locale } from '@echo-grid-feedback/shared-types';
 import { getActiveBusinessQuiet } from '@/lib/business';
 import { hasSession } from '@/lib/session';
 import { getLocaleOverride } from '@/lib/customer-language';
@@ -27,7 +27,7 @@ import { formats } from './formats';
  * never break the page it has nothing to do with.
  */
 export default getRequestConfig(async () => {
-  let locale = DEFAULT_LOCALE;
+  let locale: Locale = DEFAULT_LOCALE;
   let timeZone = DEFAULT_TIMEZONE;
 
   // hasSession() is a cookie-presence check only, no network call (see

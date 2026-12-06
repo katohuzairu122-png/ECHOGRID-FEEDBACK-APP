@@ -40,10 +40,17 @@ describe('setLanguageAction', () => {
     }));
   });
 
-  it('persistence failure never blocks the language switch', async () => {
+  it('does not report a switch when account persistence fails', async () => {
     getCustomerToken.mockResolvedValue('tok');
     fetchMock.mockRejectedValue(new Error('network'));
-    expect(await setLanguageAction('es')).toEqual({ ok: true });
-    expect(set).toHaveBeenCalled();
+    expect(await setLanguageAction('es')).toEqual({ ok: false });
+    expect(set).not.toHaveBeenCalled();
+  });
+
+  it('preserves the previous choice when the server rejects the change', async () => {
+    getCustomerToken.mockResolvedValue('tok');
+    fetchMock.mockResolvedValue(new Response(null, { status: 429 }));
+    expect(await setLanguageAction('es')).toEqual({ ok: false });
+    expect(set).not.toHaveBeenCalled();
   });
 });

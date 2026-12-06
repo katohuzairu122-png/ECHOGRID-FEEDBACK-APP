@@ -21,6 +21,22 @@ describe('LanguageSelector', () => {
     }
   });
 
+  it('offers a keyboard-accessible search by native or English name and keeps registered drafts hidden', async () => {
+    const user = userEvent.setup();
+    render(<LanguageSelector />);
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Search languages' })).toHaveFocus();
+    await user.keyboard('{Enter}{Tab}');
+    const search = screen.getByRole('searchbox', { name: 'Search languages' });
+    expect(search).toHaveFocus();
+    await user.type(search, 'espanol');
+    expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['English', 'Español']);
+    await user.clear(search);
+    await user.type(search, 'Urdu');
+    expect(screen.getByRole('status')).toHaveTextContent('No available languages match');
+    expect(screen.queryByRole('option', { name: 'اردو' })).not.toBeInTheDocument();
+  });
+
   it('saves the choice then refreshes the page', async () => {
     vi.mocked(setLanguageAction).mockResolvedValue({ ok: true });
     render(<LanguageSelector />);
@@ -35,5 +51,7 @@ describe('LanguageSelector', () => {
     await userEvent.setup().selectOptions(screen.getByLabelText('Language'), 'es');
     await waitFor(() => expect(setLanguageAction).toHaveBeenCalled());
     expect(refresh).not.toHaveBeenCalled();
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not save the language');
+    expect(screen.getByLabelText('Language')).toHaveValue('en');
   });
 });

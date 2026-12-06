@@ -25,6 +25,7 @@ import { WalletDemo } from '@/components/landing/wallet-demo';
 import { CommunityPresentation } from '@/components/landing/community-presentation';
 import lp from '@/components/landing/landing-lp.module.css';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { LanguageSelector } from '@/components/language-selector';
 
 const FEATURE_ICONS = ['qr', 'star', 'chat', 'chart', 'bell', 'shield'] as const;
 const STEP_ICONS = ['settings', 'qr', 'gift', 'chart'] as const;
@@ -355,6 +356,7 @@ export default async function RootPage() {
             </Link>
           ))}
         </nav>
+        <LanguageSelector className="w-full max-w-44" />
         <SupportChannels heading={t('footer.channels')} className={styles.footerChannels} />
         <p>{t('footer.copyright')}</p>
       </footer>

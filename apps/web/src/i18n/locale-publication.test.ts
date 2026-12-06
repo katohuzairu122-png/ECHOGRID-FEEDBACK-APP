@@ -1,51 +1,68 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  APPROVED_ADDITIONAL_LOCALES,
-  APPROVED_ADDITIONAL_LOCALE_LABELS,
+  HISTORICAL_LOCALE_ALIASES,
+  isRegisteredLocale,
+  LOCALE_REGISTRY,
+  REGISTERED_LOCALES,
   SUPPORTED_LOCALES,
-  isRtlLocale,
   localeSchema,
+  resolveSupportedLocale,
+  searchSupportedLocales,
   textDirection,
 } from '@echo-grid-feedback/shared-types';
 
-/**
- * I18N-D01 publication gate. The twelve approved additional languages are a roadmap, not yet published: none may be
- * accepted by the contract, and none may exist as a partial messages/<locale> directory. A language moves into
- * SUPPORTED_LOCALES only with a complete message set (locale-parity.test.ts then enforces key and ICU-argument parity).
- */
 const root = join(__dirname, '../../messages');
 
-describe('locale publication gate (I18N-D01)', () => {
-  it('lists exactly the twelve Owner-approved languages, each with a native label', () => {
-    expect([...APPROVED_ADDITIONAL_LOCALES].sort()).toEqual(['de', 'ha', 'hi', 'it', 'lg', 'pt', 'sw', 'tl', 'tr', 'ur', 'yo', 'zh']);
-    for (const l of APPROVED_ADDITIONAL_LOCALES) expect(APPROVED_ADDITIONAL_LOCALE_LABELS[l]).toBeTruthy();
-  });
-
-  it('keeps unpublished languages out of the contract (rejected until published)', () => {
-    for (const l of APPROVED_ADDITIONAL_LOCALES) {
-      const published = (SUPPORTED_LOCALES as readonly string[]).includes(l);
-      expect(localeSchema.safeParse(l).success).toBe(published);
+describe('I18N-GLOBAL locale publication gate', () => {
+  it('registers the exact forty canonical Owner-approved languages with script and fallback metadata', () => {
+    expect([...REGISTERED_LOCALES].sort()).toEqual(
+      'en ar fr es de it pt nl pl ro ru uk el sv nb da fi cs hu hi ur bn ta ne si zh-Hans zh-Hant ja ko id ms th vi fil sw lg ha yo am tr'.split(' ').sort(),
+    );
+    for (const tag of REGISTERED_LOCALES) {
+      const entry = LOCALE_REGISTRY[tag];
+      expect(Intl.getCanonicalLocales(tag)).toEqual([tag]);
+      expect(Intl.getCanonicalLocales(entry.formattingLocale)).toHaveLength(1);
+      expect(entry.englishName).toBeTruthy();
+      expect(entry.nativeName).toBeTruthy();
+      expect(entry.script).toMatch(/^[A-Z][a-z]{3}$/);
+      expect(entry.fontRequirement).toBeTruthy();
+      expect(localeSchema.safeParse(entry.fallbackLocale).success).toBe(true);
     }
   });
 
-  it('never ships a partial translation directory for an unpublished language', () => {
-    const dirs = readdirSync(root);
-    for (const l of APPROVED_ADDITIONAL_LOCALES) {
-      if (!(SUPPORTED_LOCALES as readonly string[]).includes(l)) expect(existsSync(join(root, l)) ? dirs : []).not.toContain(l);
+  it('keeps the four existing languages selectable without bundles for inactive locales', () => {
+    expect(SUPPORTED_LOCALES).toEqual(['en', 'es', 'fr', 'ar']);
+    expect(readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort())
+      .toEqual([...SUPPORTED_LOCALES].sort());
+    for (const tag of REGISTERED_LOCALES) {
+      expect(localeSchema.safeParse(tag).success).toBe(LOCALE_REGISTRY[tag].available);
+      expect(LOCALE_REGISTRY[tag].readiness).toBe(LOCALE_REGISTRY[tag].available ? 'existing' : 'registered');
     }
   });
 
-  it('every published language has a message directory', () => {
-    for (const l of SUPPORTED_LOCALES) expect(existsSync(join(root, l))).toBe(true);
+  it('never normalizes historical, unsupported or unsafe values into an available language except the default fallback', () => {
+    expect(HISTORICAL_LOCALE_ALIASES).toEqual({ tl: 'fil', zh: 'zh-Hans' });
+    for (const tag of ['tl', 'zh', 'fil', 'zh-Hans', '../ar', '__proto__', 'constructor', 'AR']) {
+      expect(localeSchema.safeParse(tag).success).toBe(false);
+      expect(resolveSupportedLocale(tag)).toBe('en');
+    }
+    expect(isRegisteredLocale('constructor')).toBe(false);
+    expect(isRegisteredLocale('ur')).toBe(true);
   });
 
-  it('treats Arabic and Urdu as right-to-left and everything else as left-to-right', () => {
-    expect(isRtlLocale('ar')).toBe(true);
-    expect(isRtlLocale('ur')).toBe(true);
-    expect(textDirection('ur')).toBe('rtl');
-    for (const l of ['en', 'es', 'fr', 'sw', 'hi', 'zh']) expect(textDirection(l)).toBe('ltr');
+  it('marks Arabic and Urdu RTL without enabling Urdu', () => {
+    expect(REGISTERED_LOCALES.filter((tag) => textDirection(tag) === 'rtl').sort()).toEqual(['ar', 'ur']);
     expect(textDirection(null)).toBe('ltr');
+    expect(localeSchema.safeParse('ur').success).toBe(false);
+  });
+
+  it('searches native names, English names and codes without offering inactive languages', () => {
+    expect(searchSupportedLocales('espanol')).toEqual(['es']);
+    expect(searchSupportedLocales('French')).toEqual(['fr']);
+    expect(searchSupportedLocales('العربية')).toEqual(['ar']);
+    expect(searchSupportedLocales('zh-Hans')).toEqual([]);
+    expect(searchSupportedLocales('')).toEqual(SUPPORTED_LOCALES);
   });
 });

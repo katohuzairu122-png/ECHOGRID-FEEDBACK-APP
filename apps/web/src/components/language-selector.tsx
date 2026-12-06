@@ -1,10 +1,10 @@
 'use client';
 
-import { useId, useTransition } from 'react';
+import { useId, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { LOCALE_LABELS, SUPPORTED_LOCALES, type Locale } from '@echo-grid-feedback/shared-types';
-import { Select } from '@/components/ui';
+import { LOCALE_LABELS, resolveSupportedLocale, searchSupportedLocales, SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
+import { Input, Select } from '@/components/ui';
 import { setLanguageAction } from '@/lib/actions/language';
 
 /**
@@ -14,16 +14,49 @@ import { setLanguageAction } from '@/lib/actions/language';
  */
 export function LanguageSelector({ className }: { className?: string }) {
   const t = useTranslations('common.language');
-  const locale = useLocale() as Locale;
+  const locale = resolveSupportedLocale(useLocale());
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const id = useId();
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState('');
+  const [failed, setFailed] = useState(false);
+  const matches = searchSupportedLocales(query);
+  // Keep the currently saved choice visible while the user searches.
+  const choices = SUPPORTED_LOCALES.filter((code) => code === locale || matches.includes(code));
 
   return (
     <div className={className}>
       <label htmlFor={id} className="sr-only">
         {t('label')}
       </label>
+      <button
+        type="button"
+        className="mt-1 text-sm underline underline-offset-2 focus-visible:outline-2"
+        aria-expanded={searching}
+        aria-controls={searching ? `${id}-search` : undefined}
+        disabled={pending}
+        onClick={() => {
+          setQuery('');
+          setSearching(!searching);
+        }}
+      >
+        {t(searching ? 'closeSearch' : 'search')}
+      </button>
+      {searching && (
+        <div className="mb-1">
+          <label htmlFor={`${id}-search`} className="sr-only">{t('search')}</label>
+          <Input
+            id={`${id}-search`}
+            type="search"
+            value={query}
+            placeholder={t('search')}
+            onChange={(event) => setQuery(event.target.value)}
+            disabled={pending}
+          />
+          {!matches.length && <p role="status" className="mt-1 text-xs">{t('noMatches')}</p>}
+        </div>
+      )}
       <Select
         id={id}
         value={locale}
@@ -31,18 +64,30 @@ export function LanguageSelector({ className }: { className?: string }) {
         aria-busy={pending}
         onChange={(event) => {
           const next = event.target.value;
+          setFailed(false);
           startTransition(async () => {
-            const result = await setLanguageAction(next);
-            if (result.ok) router.refresh();
+            try {
+              const result = await setLanguageAction(next);
+              if (!result.ok) {
+                setFailed(true);
+                return;
+              }
+              setQuery('');
+              setSearching(false);
+              router.refresh();
+            } catch {
+              setFailed(true);
+            }
           });
         }}
       >
-        {SUPPORTED_LOCALES.map((code) => (
+        {choices.map((code) => (
           <option key={code} value={code} lang={code}>
             {LOCALE_LABELS[code]}
           </option>
         ))}
       </Select>
+      {failed && <p role="alert" className="mt-1 text-xs">{t('saveError')}</p>}
     </div>
   );
 }
