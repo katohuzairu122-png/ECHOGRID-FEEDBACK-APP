@@ -19,6 +19,7 @@ import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
 import { assertCounterpartyEntitled, entitledCommercialBusinesses, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
+import { readB2bOverview } from './b2b-overview.service';
 import { b2bInquiryRoutes } from './b2b-inquiries.routes';
 import { inquiriesEnabled, requireNotCommerciallyBlocked } from './b2b-engagement-policy';
 import { b2bCatalogueRoutes } from './b2b-catalogue.routes';
@@ -41,6 +42,17 @@ b2bRoutes.use('*', async (c, next) => {
 }, authenticate, resolveTenantContext, requireBusinessWideAccess);
 b2bRoutes.route('/catalogue', b2bCatalogueRoutes);
 b2bRoutes.route('/inquiries', b2bInquiryRoutes);
+
+b2bRoutes.get('/overview', requirePermission('b2b:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(c, await readB2bOverview(db, {
+      businessId: c.get('businessId'), userId: c.get('userId'),
+      catalogue: catalogueEnabled(c.env), inquiries: inquiriesEnabled(c.env),
+      canMessage: c.get('permissions').has('b2b:message'),
+    }));
+  } finally { c.executionCtx.waitUntil(close()); }
+});
 
 b2bRoutes.get('/commercial-access', requirePermission('b2b:view'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
