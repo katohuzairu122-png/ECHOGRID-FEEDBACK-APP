@@ -2,7 +2,7 @@ import { and, eq, isNull, or, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database } from '../db/client';
 import {
-  auditLog, b2bCommercialContacts, b2bCommercialProfiles, b2bParticipations,
+  auditLog, b2bCommercialContacts, b2bCommercialProfiles, b2bParticipations, b2bPartnerships,
   businessProfileRevisions, businessPublicProfiles, businesses, businessVerifications,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
@@ -114,6 +114,18 @@ export class B2bCommercialContactsService {
       });
       return { ...data, version: row.version };
     });
+  }
+
+  async readPartner(businessId: string, partnershipId: string) {
+    if (!(await isCommercialEntitled(this.db, businessId))) throw new AppError('Your plan does not include this feature.', 403, 'ENTITLEMENT_REQUIRED');
+    const [row] = await this.db.select({ handle: businessPublicProfiles.profileHandle })
+      .from(b2bPartnerships)
+      .innerJoin(businessPublicProfiles, eq(businessPublicProfiles.businessId, sql<string>`CASE
+        WHEN ${b2bPartnerships.businessAId} = ${businessId} THEN ${b2bPartnerships.businessBId} ELSE ${b2bPartnerships.businessAId} END`))
+      .where(and(eq(b2bPartnerships.id, partnershipId), eq(b2bPartnerships.status, 'active'),
+        or(eq(b2bPartnerships.businessAId, businessId), eq(b2bPartnerships.businessBId, businessId)))).limit(1);
+    if (!row) throw noCard();
+    return this.read(businessId, row.handle);
   }
 
   async read(businessId: string, handle: string) {

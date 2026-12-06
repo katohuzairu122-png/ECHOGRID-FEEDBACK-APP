@@ -129,3 +129,11 @@ b2bCatalogueRoutes.get('/contacts/:handle', requirePermission('b2b:view'), async
     return ok(c, await new B2bCommercialContactsService(db, inquiriesEnabled(c.env)).read(c.get('businessId'), handle));
   } finally { c.executionCtx.waitUntil(close()); }
 });
+
+b2bCatalogueRoutes.get('/partner-contacts/:id', requirePermission('b2b:message'), async (c) => {
+  const id = listingRef(c.req.param('id'));
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(c, await new B2bCommercialContactsService(db, inquiriesEnabled(c.env)).readPartner(c.get('businessId'), id));
+  } finally { c.executionCtx.waitUntil(close()); }
+});

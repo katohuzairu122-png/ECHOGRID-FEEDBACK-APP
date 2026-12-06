@@ -649,6 +649,18 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       body: { title: 'Ineligible proposal', description: 'Transfer $100 for participation' } });
     expect(invalidProposal.body.error?.code).toBe('B2B_PROPOSAL_FINANCIAL_COMMITMENT_RESTRICTED');
 
+    const catalogueB = { token: token.ownerB!, businessId: ids.bizB, catalogue: true };
+    const currentContact = await get('/b2b/catalogue/contacts', catalogueB);
+    const unpublished = { publish: false } as const;
+    const savedContact = await request('/b2b/catalogue/contacts', { ...catalogueB, method: 'PUT', body: {
+      version: (currentContact.body.data as { version: number }).version,
+      telephone: unpublished, email: { publish: true, value: 'partners@example.test' }, whatsapp: unpublished, website: unpublished, address: unpublished,
+    } });
+    expect(savedContact.status).toBe(200);
+    const partnerCard = `/b2b/catalogue/partner-contacts/${partnership.partnershipId}`;
+    expect((await get(partnerCard, { token: token.ownerA!, businessId: ids.bizA, catalogue: true })).body.data).toMatchObject({ email: 'partners@example.test' });
+    expect((await get(partnerCard, { token: token.outsider!, businessId: ids.bizA, catalogue: true })).status).toBe(403);
+
     const readA = () => get(messagesPath, { token: token.ownerA!, businessId: ids.bizA });
     const readB = () => get(messagesPath, { token: token.ownerB!, businessId: ids.bizB });
     expect((await readB()).status).toBe(200);

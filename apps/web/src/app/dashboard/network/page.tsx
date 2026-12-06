@@ -221,7 +221,10 @@ export default async function BusinessNetworkPage({
             <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue/discover?kind=raw_material_supplied">{overviewT('materials')}</Link>
             <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue">{overviewT('manageListings')}</Link>
           </>}
-          {engagement.data && <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries">{engagementT('inbox')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>}
+          {engagement.data && <>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries?direction=incoming">{engagementT('inquiries')}</Link>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries">{engagementT('inbox')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>
+          </>}
           <Link className="rounded border px-3 py-2 text-sm" href="#commercial-partnerships">{t('partnerships')}</Link>
           <Link className="rounded border px-3 py-2 text-sm" href="#research-title">{overviewT('research')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>
           <Link className="rounded border px-3 py-2 text-sm" href="#commercial-notifications">{t('notifications')}</Link>

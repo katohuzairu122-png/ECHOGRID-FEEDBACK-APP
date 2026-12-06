@@ -35,6 +35,7 @@
     }
   },
   "engagement": {
+    "inquiries": "Demandes",
     "inbox": "Messagerie commerciale",
     "error": "Impossible de terminer la demande. Réessayez.",
     "saved": "Enregistré.",
@@ -229,6 +230,9 @@
     "directoryPagination": "Pages de l’annuaire des entreprises"
   },
   "conversation": {
+    "self": "Vous",
+    "partner": "Partenaire",
+    "withdrawnStatus": "Retirée",
     "title": "Espace de partenariat",
     "messages": "Messages",
     "send": "Envoyer le message",

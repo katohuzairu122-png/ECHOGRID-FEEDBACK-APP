@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
+import { CommercialContactCard } from '../commercial-contact';
 import { managementGate } from '@/lib/workspace-guard';
 import {
   b2bProposalAction,
@@ -126,6 +127,7 @@ export default async function PartnershipWorkspacePage({
         </>
       ) : (
         <>
+          <CommercialContactCard businessId={business.id} partnershipId={partnershipId} />
           {marketingPreference && (
             <section className="rounded-xl border p-5" aria-labelledby="partner-marketing-title">
               <h2 id="partner-marketing-title" className="text-xl font-semibold">
@@ -183,7 +185,7 @@ export default async function PartnershipWorkspacePage({
               {messages.map((message) => (
                 <li key={message.id} className="rounded bg-neutral-50 p-3">
                   <p className="text-xs text-neutral-500">
-                    {message.senderBusinessId === business.id ? 'You' : 'Partner'} ·{' '}
+                    {message.senderBusinessId === business.id ? t('self') : t('partner')} ·{' '}
                     {new Date(message.createdAt).toLocaleString()}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap">{message.body}</p>
@@ -220,7 +222,7 @@ export default async function PartnershipWorkspacePage({
                       ? t('accepted')
                       : proposal.status === 'declined'
                         ? t('declined')
-                        : t('pending')}
+                        : proposal.status === 'withdrawn' ? t('withdrawnStatus') : t('pending')}
                   </p>
                   {proposal.status === 'pending' && (
                     <div className="mt-3 flex gap-2">

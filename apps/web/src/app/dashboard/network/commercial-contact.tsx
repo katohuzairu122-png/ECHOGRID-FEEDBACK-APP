@@ -28,9 +28,10 @@ export async function BusinessContactConsent({ businessId }: { businessId: strin
   </section>;
 }
 
-export async function CommercialContactCard({ businessId, handle }: { businessId: string; handle: string }) {
+export async function CommercialContactCard({ businessId, ...peer }: { businessId: string } & ({ handle: string } | { partnershipId: string })) {
   const t = await getTranslations('b2b.engagement');
-  const card = await apiFetch<Values>(`/b2b/catalogue/contacts/${encodeURIComponent(handle)}`, { businessId, cache: 'no-store' }).catch(() => null);
+  const path = 'handle' in peer ? `contacts/${encodeURIComponent(peer.handle)}` : `partner-contacts/${encodeURIComponent(peer.partnershipId)}`;
+  const card = await apiFetch<Values>(`/b2b/catalogue/${path}`, { businessId, cache: 'no-store' }).catch(() => null);
   if (!card) return null;
   const safeSite = card.website && /^https:\/\//i.test(card.website) ? card.website : null;
   return <section className="grid gap-2 rounded-xl border p-4">
