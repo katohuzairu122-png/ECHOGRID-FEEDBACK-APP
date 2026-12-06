@@ -163,7 +163,7 @@ export async function assertSurveyAudienceEligible(
       await repos.communityMemberships.findActiveByCustomerId(customerId);
     if (!membership) {
       throw new AppError(
-        'An active Echo Grid Community membership is required for this survey.',
+        'An active Tentaship Community membership is required for this survey.',
         403,
         'SURVEY_PARTICIPANT_INELIGIBLE',
       );

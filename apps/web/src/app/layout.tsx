@@ -23,8 +23,8 @@ const poppins = Poppins({
   display: 'swap',
 });
 
-const TAGLINE = 'One account. All your loyalties.';
-const DESCRIPTION = `Tentaship — ${TAGLINE} The loyalty network: one customer account for the loyalty programs of participating businesses, with feedback, rewards and customer insights for businesses. An INFINICUS company.`;
+const TAGLINE = 'One account. Every loyalty.';
+const DESCRIPTION = `Tentaship — ${TAGLINE} The loyalty network: one customer account for the loyalty programs of participating businesses, with feedback, rewards and customer insights for businesses. An INFINICUS Company.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),

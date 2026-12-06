@@ -27,6 +27,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   }
 
   const t = await getTranslations('loyalty.customer.shell');
+  const messages = await getTranslations('loyalty.customer.messages');
   const shell = await getTranslations('common.workspace');
   const profile = await loadGlobalProfile();
 
@@ -51,7 +52,13 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           menuLabel={shell('menu')}
           moreLabel={shell('more')}
           closeLabel={shell('close')}
-          primaryCount={3}
+          persistentDarkChrome
+          primaryHrefs={[
+            '/loyalty/dashboard/community',
+            '/loyalty/dashboard/messages',
+            '/loyalty/dashboard/profile',
+            '/loyalty/dashboard/qr',
+          ]}
           menuHeader={
             <SignedInAs
               profile={profile}
@@ -68,13 +75,19 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
               label: shell('community'),
               icon: 'users',
             },
+            {
+              href: '/loyalty/dashboard/messages',
+              label: messages('title'),
+              icon: 'chat',
+              badgeSource: 'customer-messages',
+              activePathPattern: '^/loyalty/dashboard/[^/]+/messages$',
+            },
             { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
             { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
             {
               href: '/loyalty/dashboard/loyalties',
               label: t('brand'),
               icon: 'star',
-              badgeSource: 'customer-messages',
             },
             { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
             { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },

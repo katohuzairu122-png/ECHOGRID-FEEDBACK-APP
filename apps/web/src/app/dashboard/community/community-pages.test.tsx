@@ -73,7 +73,7 @@ describe('Community Home', () => {
   it('shows the Owner-specified identity and introduction', async () => {
     render(await CommunityHomePage());
     expect(screen.getByRole('heading', { name: 'One account. Every loyalty.' })).toBeInTheDocument();
-    expect(screen.getByText('Connect with customers, grow your audience and build lasting relationships through the Echo Grid Community.')).toBeInTheDocument();
+    expect(screen.getByText('Connect with customers, grow your audience and build lasting relationships through the Tentaship Community.')).toBeInTheDocument();
   });
 
   it('while Community is disabled it says so plainly, explains it, and never claims anything is operational', async () => {

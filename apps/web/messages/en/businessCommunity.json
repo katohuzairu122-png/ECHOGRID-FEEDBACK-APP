@@ -2,7 +2,7 @@
   "title": "Community",
   "hubLabel": "Community hub",
   "tagline": "One account. Every loyalty.",
-  "intro": "Connect with customers, grow your audience and build lasting relationships through the Echo Grid Community.",
+  "intro": "Connect with customers, grow your audience and build lasting relationships through the Tentaship Community.",
   "workspace": "Workspace",
   "tabs": {
     "label": "Community sections",
@@ -13,7 +13,7 @@
   },
   "status": {
     "title": "Rollout status",
-    "description": "What is open right now. This reflects the live platform settings and changes only when Echo Grid opens a capability.",
+    "description": "What is open right now. This reflects the live platform settings and changes only when Tentaship opens a capability.",
     "capabilities": {
       "enrollment": "Customer enrollment",
       "feed": "Community activity",
@@ -43,10 +43,10 @@
     "openNotice": "The customer Community Feed is open, but activity for businesses is not available yet."
   },
   "about": {
-    "title": "About Echo Grid Community",
+    "title": "About Tentaship Community",
     "what": {
       "title": "What it is",
-      "body": "Echo Grid Community is a shared space that connects customers and businesses across the Echo Grid network."
+      "body": "Tentaship Community is a shared space that connects customers and businesses across the Tentaship network."
     },
     "differs": {
       "title": "How it differs from your loyalty program",

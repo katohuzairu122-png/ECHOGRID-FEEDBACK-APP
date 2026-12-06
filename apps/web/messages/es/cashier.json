@@ -1,8 +1,8 @@
 {
-  "brand": "Cajero Echo Grid",
+  "brand": "Cajero Tentaship",
   "login": {
     "title": "Inicio de sesión de cajero",
-    "subtitle": "Usa tu cuenta de personal de Echo Grid. Este dispositivo tiene su propia sesión de cajero.",
+    "subtitle": "Usa tu cuenta de personal de Tentaship. Este dispositivo tiene su propia sesión de cajero.",
     "email": "Correo electrónico",
     "password": "Contraseña",
     "deviceLabel": "Nombre del dispositivo (opcional)",

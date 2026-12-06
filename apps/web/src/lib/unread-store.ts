@@ -27,6 +27,7 @@ interface Entry {
   timer: ReturnType<typeof setTimeout> | null;
   failures: number;
   inFlight: boolean;
+  refreshQueued: boolean;
 }
 
 const entries = new Map<UnreadSource, Entry>();
@@ -35,7 +36,7 @@ let globalListenersAttached = false;
 function entry(source: UnreadSource): Entry {
   let found = entries.get(source);
   if (!found) {
-    found = { count: 0, listeners: new Set(), timer: null, failures: 0, inFlight: false };
+    found = { count: 0, listeners: new Set(), timer: null, failures: 0, inFlight: false, refreshQueued: false };
     entries.set(source, found);
   }
   return found;
@@ -92,7 +93,21 @@ async function refresh(source: UnreadSource): Promise<void> {
   } finally {
     e.inFlight = false;
     applyEffects();
+    if (e.refreshQueued) {
+      e.refreshQueued = false;
+      void refresh(source);
+    }
   }
+}
+
+export function refreshUnreadCount(source: UnreadSource): void {
+  const e = entry(source);
+  if (!e.listeners.size) return;
+  // If the poll began before a read receipt, issue one more request after it
+  // completes so a stale result cannot keep the badge until the next interval.
+  if (e.inFlight) e.refreshQueued = true;
+  else void refresh(source);
+  schedule(source);
 }
 
 function schedule(source: UnreadSource): void {
