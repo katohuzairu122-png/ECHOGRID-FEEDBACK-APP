@@ -43,6 +43,7 @@ export interface Bindings {
   B2B_RESEARCH_MIN_GROUP_SIZE?: string | undefined;
   B2B_RESEARCH_DISCLOSURE_POLICY_VERSION?: string | undefined;
   B2B_RESEARCH_PUBLICATION_ENABLED?: string | undefined;
+  B2B_CATALOGUE_ENABLED?: string | undefined;
 
   /**
    * DEV-12 deployment restrictions for the internal Stripe-read administrator API (internal/stripe-read-admin.routes.ts). BOTH must be set for the routes to exist at all; otherwise every

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import type { Bindings } from '../config/env';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
 import { resolveTenantContext, type TenantVariables } from '../middleware/tenant-context';
@@ -19,6 +19,8 @@ import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
 import { assertCounterpartyEntitled, entitledCommercialBusinesses, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
+import { b2bCatalogueRoutes } from './b2b-catalogue.routes';
+import { catalogueEnabled } from './b2b-catalogue.service';
 import { previewEntry, previewSearch } from './b2b-preview-allowlist';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
@@ -35,6 +37,7 @@ b2bRoutes.use('*', async (c, next) => {
   c.header('Cache-Control', 'private, no-store');
   await next();
 }, authenticate, resolveTenantContext, requireBusinessWideAccess);
+b2bRoutes.route('/catalogue', b2bCatalogueRoutes);
 
 b2bRoutes.get('/commercial-access', requirePermission('b2b:view'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -343,6 +346,7 @@ b2bRoutes.get('/directory', requirePermission('b2b:view'), async (c) => {
   try {
     const result = await new B2bDiscoveryService(db).search({
       businessId: c.get('businessId'),
+      requireCommercialOptIn: catalogueEnabled(c.env),
       limit: pagination.limit ?? 50,
       offset: pagination.offset ?? 0,
       ...(query ? { query } : {}),
@@ -367,6 +371,7 @@ b2bRoutes.get('/directory/:handle', requirePermission('b2b:view'), async (c) => 
     const profile = await new B2bDiscoveryService(db).profile({
       businessId: c.get('businessId'),
       handle,
+      requireCommercialOptIn: catalogueEnabled(c.env),
     });
     c.header('Cache-Control', 'no-store');
     return ok(c, (await hasFullDirectoryAccess(c.env, db, c.get('businessId'))) ? profile : previewEntry(profile));
@@ -398,6 +403,7 @@ b2bRoutes.post('/partnership-requests', requirePermission('b2b:manage'), require
         and(
           eq(businessPublicProfiles.profileHandle, body.targetHandle),
           eq(businessPublicProfiles.publicationState, 'published'),
+          catalogueEnabled(c.env) ? sql`EXISTS (SELECT 1 FROM b2b_commercial_profiles cp WHERE cp.business_id = ${businesses.id} AND cp.discoverable)` : undefined,
           eq(b2bParticipations.status, 'active'),
           eq(businesses.status, 'active'),
           isNull(businesses.deletedAt),

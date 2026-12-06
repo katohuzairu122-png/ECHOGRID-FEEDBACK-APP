@@ -13,13 +13,15 @@ Baseline: `a3fabb22ed852ce8818436a38dea282692a77033` (#788); existing B2B repair
 | B2B-08 | Nonfinancial partner marketing preference exists; delivery remains disabled. No credit transfers, custody, billing or settlement approved by this directive. |
 | Extensions | Reconciled state |
 |---|---|
-| B2B-EXT-01 | Explicit commercial discoverability and BDPN extension outstanding. |
-| B2B-EXT-02 | Structured commercial taxonomy outstanding. |
-| B2B-EXT-03 | Catalogue lifecycle and moderation outstanding. |
-| B2B-EXT-04 | Commercial listing search and safe preview outstanding. |
+| B2B-EXT-01 | Explicit commercial discoverability and BDPN settings implemented in #792; no separate business identity. |
+| B2B-EXT-02 | Structured supply and procurement taxonomy implemented in #792. |
+| B2B-EXT-03 | Draft, review, publish, withdraw and archive implemented in #792. |
+| B2B-EXT-04 | Catalogue search, filters and paid/free projections implemented in #792. |
 | B2B-EXT-05 | Commercial contact publication/read boundary outstanding; EXT-05A free projection hardened in Group 1. |
 | B2B-EXT-06 | Pre-partnership inquiry lifecycle outstanding. |
 | B2B-EXT-07 | Consolidated commercial inbox outstanding. |
 | B2B-EXT-08 | Inquiry abuse handling and business blocking outstanding. |
 | B2B-EXT-09 | Group 1 implements fail-closed paid history, both-party access, and Growth upgrade affordance. Local/hosted/operational results are separate. |
 | B2B-EXT-10 | Full journey, security, deletion, device, locale and release acceptance outstanding. |
+
+Group 2: 27 disposable PostgreSQL cases passed after migration replay, 148 B2B/migration tests passed, and 159 web/i18n tests passed. Browser acceptance, hosted CI, merges, deployment and activation are separate. Enable the new catalogue control only after applying the separately authorized migration and validating the explicit opt-in transition.

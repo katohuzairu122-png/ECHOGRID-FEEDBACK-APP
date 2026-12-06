@@ -45,7 +45,11 @@ export default async function BusinessNetworkProfilePage({
     notFound();
   }
   const plan = await apiFetch<{ allowed: boolean }>('/b2b/commercial-access', { businessId: business.id }).catch(() => null);
-  const t = await getTranslations('b2b.dashboard');
+  const [t, catalogueT, catalogue] = await Promise.all([
+    getTranslations('b2b.dashboard'),
+    getTranslations('b2b.catalogue'),
+    apiFetch<{ version: number }>('/b2b/catalogue/profile', { businessId: business.id }).catch(() => null),
+  ]);
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
       <Link href="/dashboard/network" className="text-sm underline">
@@ -53,6 +57,7 @@ export default async function BusinessNetworkProfilePage({
       </Link>
       <article className="rounded-xl border p-6">
         <h1 className="text-3xl font-semibold">{profile.displayName}</h1>
+        {catalogue && <Link className="mt-3 inline-block underline" href={`/dashboard/network/catalogue/discover?handle=${encodeURIComponent(profile.handle)}`}>{catalogueT('discover')}</Link>}
         {profile.category && <p className="mt-2 text-neutral-600">{profile.category}</p>}
         {profile.summary && <p className="mt-4 text-lg">{profile.summary}</p>}
         {profile.description && <p className="mt-4 whitespace-pre-wrap">{profile.description}</p>}

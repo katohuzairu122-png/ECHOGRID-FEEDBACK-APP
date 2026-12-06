@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 export const SPEC = [
   ['ai_usage_log', 'branches', 'branch_id', 'STRAIGHT'],
   ['automation_runs', 'automation_workflows', 'workflow_id', 'GUARDED_BY_TRIGGER'], // CONT-07: automation_runs_tenant_check_trg rejects a run whose workflow belongs to another business
+  ['b2b_commercial_listings', 'business_assets', 'image_asset_id', 'STRAIGHT'], // B2B-EXT-03: optional, same-business reviewed image; catalogue verifies ownership on mutation and again on disclosure
   ['business_profile_revision_presentation', 'business_assets', 'cover_asset_id', 'STRAIGHT'], // A11 (0134): nullable asset reference, ON DELETE RESTRICT; assertPresentationAssets requires the asset to belong to the same business and have the right kind before it is stored
   ['business_profile_revision_presentation', 'business_assets', 'logo_asset_id', 'STRAIGHT'], // A11 (0134): same
   ['communication_deliveries', 'communication_campaigns', 'campaign_id', 'GUARDED_BY_TRIGGER'], // CONT-12: communication_deliveries_tenant_check_trg rejects a delivery whose campaign belongs to another business

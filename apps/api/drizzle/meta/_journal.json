@@ -1051,6 +1051,13 @@
       "when": 1796491147652,
       "tag": "0149_com_live_social_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 150,
+      "version": "7",
+      "when": 1796551180936,
+      "tag": "0150_b2b_commercial_catalogue",
+      "breakpoints": true
     }
   ]
 }
