@@ -1,4 +1,3 @@
-import { BRAND_EMAIL_MARK_HTML } from '../communications/brand-email-mark';
 /**
  * Per-event template data, keyed to eventType via a discriminated union so
  * a caller can never pass 'points_earned' data shaped for 'tier_upgraded'
@@ -49,13 +48,16 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-/** Shared email wordmark. The optional PNG is never needed to read the
- * live text and all presentation remains inline for email compatibility. */
+/** Text-only styled wordmark, not a hosted/embedded logo image -- avoids
+ * cross-client image-blocking and hosting-reliability issues (same
+ * reasoning as the OG image's font-fetch tradeoff, see _social-image.tsx).
+ * Easy to upgrade to a hosted image later once a stable production domain
+ * exists. All styling is inline (no external CSS/Tailwind classes) since
+ * email clients strip <style> blocks and most external stylesheets. */
 function wrap(bodyHtml: string): string {
   return (
     `<div style="font-family:sans-serif;font-size:14px;color:#1a1a1a;line-height:1.5;">` +
     `<div style="padding-bottom:16px;margin-bottom:16px;border-bottom:2px solid #ecfdf5;">` +
-    BRAND_EMAIL_MARK_HTML +
     `<span style="font-size:18px;font-weight:700;color:#0f172a;">Tenta</span>` +
     `<span style="font-size:18px;font-weight:700;color:#059669;">ship</span>` +
     `</div>` +
