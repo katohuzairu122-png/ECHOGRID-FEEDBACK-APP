@@ -1,5 +1,5 @@
 import { useFormatter, useTranslations } from 'next-intl';
-import { milestoneCardState, missionsCardState, offpeakCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import { milestoneCardState, missionsCardState, offpeakCardState, stampCardState, streakCardState, type CustomerProgrammeCardDto, type ProgrammeCardView, type StampCardState } from '@echo-grid-feedback/shared-types';
 import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { CardQrAction } from '@/components/loyalty-card/card-qr-action';
@@ -18,10 +18,19 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
  * LPC-07: the customer's card for the business's active programme: their own progress and the programme's public terms, plus rewards they have
  * earned and not yet received. Presentational: all data comes from GET /loyalty/me/accounts/:businessId/programme.
  */
-export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProgrammeCardDto; businessId?: string | undefined }) {
+export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
+  card: CustomerProgrammeCardDto;
+  businessId?: string | undefined;
+  /** Wallet cards use explicit available records and never infer handover from a completed cycle. */
+  wallet?: boolean;
+  hideQr?: boolean;
+}) {
   const images = programmeImages(card, businessId);
   // Identity QR for the customer's own card; never a credential in markup, never a reward trigger.
-  const qrAction = <CardQrAction />;
+  const qrAction = hideQr ? undefined : <CardQrAction />;
+  const summarizeState = (state: StampCardState): StampCardState =>
+    wallet && (state === 'redeemed' || (state === 'reward_ready' && card.earnedRewards.length === 0))
+      ? 'in_progress' : state;
   const currency = card.currency;
   const t = useTranslations('loyalty.customer.businessDashboard.programme');
   const format = useFormatter();
@@ -36,25 +45,27 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
     switch (v.kind) {
       case 'points':
         return null; // the points balance and tier progress above already are this programme's card
-      case 'stamps':
+      case 'stamps': {
+        const state = summarizeState(stampCardState(v, card.earnedRewards.length > 0));
         return (
           <>
             <LoyaltyCardFace
               images={images}
               qrAction={qrAction}
               design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
-              state={stampCardState(v, card.earnedRewards.length > 0)}
+              state={state}
               stamps={v.stamps}
               threshold={v.threshold}
-              labels={{ count: v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold }), reward: t('stamps.reward', { reward: name(v.rewardId) }), state: t(`stamps.state.${stampCardState(v, card.earnedRewards.length > 0)}`), poweredBy: t('poweredBy') }}
+              labels={{ count: v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold }), reward: t('stamps.reward', { reward: name(v.rewardId) }), state: t(`stamps.state.${state}`), poweredBy: t('poweredBy') }}
             />
             {v.expiresAt ? <p className="text-xs text-neutral-500">{t('stamps.expires', { date: date(v.expiresAt) })}</p> : null}
             {v.completedCards > 0 ? <p className="text-xs text-neutral-500">{t('stamps.completed', { count: v.completedCards })}</p> : null}
           </>
         );
+      }
       case 'milestones': {
         const waiting = card.earnedRewards.length > 0;
-        const state = milestoneCardState(v, waiting);
+        const state = summarizeState(milestoneCardState(v, waiting));
         const earned = v.ladder.filter((m) => m.achieved).length;
         const nextStep = v.ladder.find((m) => !m.achieved);
         return (
@@ -81,7 +92,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
         );
       }
       case 'streak': {
-        const state = streakCardState(v, card.earnedRewards.length > 0);
+        const state = summarizeState(streakCardState(v, card.earnedRewards.length > 0));
         return (
           <>
             <LoyaltyCardFace
@@ -98,7 +109,7 @@ export function CustomerProgrammeCard({ card, businessId }: { card: CustomerProg
         );
       }
       case 'missions': {
-        const state = missionsCardState(v, card.earnedRewards.length > 0);
+        const state = summarizeState(missionsCardState(v, card.earnedRewards.length > 0));
         const completed = v.missions.filter((m) => m.status === 'completed').length;
         return (
           <>

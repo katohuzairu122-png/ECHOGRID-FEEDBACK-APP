@@ -1,6 +1,6 @@
 import { and, eq, inArray } from 'drizzle-orm';
-import { programmeCardView, type CardFaceDesign, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
-import type { Database } from '../../db/client';
+import { programmeCardView, type CardFaceDesign, type LoyaltyProgramType, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
+import type { Database, Db } from '../../db/client';
 import { businesses, loyaltyAccounts, loyaltyCardDesigns, loyaltyProgramProgress, loyaltyRewards } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 import { businessAssets } from '../../db/schema';
@@ -24,7 +24,7 @@ export interface CustomerProgrammeCard {
  * LPC-07: what a customer sees about the business's active programme: their own progress and the programme's public terms. Identity comes from the
  * authenticated session (never a parameter); the account must be this customer's own at this business.
  */
-export async function customerProgrammeCard(db: Database, input: { customerId: string; businessId: string; now?: Date }): Promise<CustomerProgrammeCard> {
+export async function customerProgrammeCard(db: Db, input: { customerId: string; businessId: string; now?: Date; omitEarnedRewards?: boolean }): Promise<CustomerProgrammeCard> {
   const [account] = await db
     .select({ id: loyaltyAccounts.id })
     .from(loyaltyAccounts)
@@ -34,7 +34,7 @@ export async function customerProgrammeCard(db: Database, input: { customerId: s
 
   const [business] = await db.select({ currency: businesses.defaultCurrency }).from(businesses).where(eq(businesses.id, input.businessId)).limit(1);
   const currency = business?.currency ?? 'USD';
-  const earned = await listAvailableEntitlements(db, { businessId: input.businessId, accountId: account.id });
+  const earned = input.omitEarnedRewards ? [] : await listAvailableEntitlements(db, { businessId: input.businessId, accountId: account.id });
   const earnedRewards = earned.map((e) => ({ rewardName: e.rewardName, expiresAt: e.expiresAt }));
 
   const resolved = await resolveActiveProgramme(db, input.businessId);
@@ -45,16 +45,36 @@ export async function customerProgrammeCard(db: Database, input: { customerId: s
     .from(loyaltyProgramProgress)
     .where(and(eq(loyaltyProgramProgress.programId, resolved.programId), eq(loyaltyProgramProgress.loyaltyAccountId, account.id)))
     .limit(1);
-  const view = programmeCardView(resolved.type, resolved.config, progress?.frozenAt ? {} : progress?.counters, currency, input.now ?? new Date());
-  if (!view) return { currency, programme: null, design: null, imageSlots: [], earnedRewards };
+  return {
+    ...await programmeCardForOwnedProgress(db, {
+      businessId: input.businessId, programme: resolved, counters: progress?.frozenAt ? {} : progress?.counters,
+      currency, now: input.now ?? new Date(), includeMedia: true,
+    }),
+    earnedRewards,
+  };
+}
+
+/** One presenter for approved active and historical card shapes. The caller must have already
+ * obtained the programme configuration and counters from the same customer's authorized scope. */
+export async function programmeCardForOwnedProgress(db: Db, input: {
+  businessId: string;
+  programme: { type: LoyaltyProgramType; programId: string; config: Record<string, unknown> };
+  counters: Record<string, unknown> | undefined;
+  currency: string;
+  now: Date;
+  includeMedia: boolean;
+}): Promise<Omit<CustomerProgrammeCard, 'earnedRewards'>> {
+  const { businessId, programme, counters, currency, now, includeMedia } = input;
+  const view = programmeCardView(programme.type, programme.config, counters, currency, now);
+  if (!view) return { currency, programme: null, design: null, imageSlots: [] };
 
   const ids = rewardIdsOf(view);
   const rows = ids.length
-    ? await db.select({ id: loyaltyRewards.id, name: loyaltyRewards.name }).from(loyaltyRewards).where(and(eq(loyaltyRewards.businessId, input.businessId), inArray(loyaltyRewards.id, ids)))
+    ? await db.select({ id: loyaltyRewards.id, name: loyaltyRewards.name }).from(loyaltyRewards).where(and(eq(loyaltyRewards.businessId, businessId), inArray(loyaltyRewards.id, ids)))
     : [];
-  const design = await publishedFace(db, input.businessId, resolved.programId);
-  const imageSlots = design ? await readyImageSlots(db, input.businessId, resolved.programId) : [];
-  return { currency, programme: { type: resolved.type, view, rewardNames: Object.fromEntries(rows.map((r) => [r.id, r.name])) }, design, imageSlots, earnedRewards };
+  const design = await publishedFace(db, businessId, programme.programId);
+  const imageSlots = design && includeMedia ? await readyImageSlots(db, businessId, programme.programId) : [];
+  return { currency, programme: { type: programme.type, view, rewardNames: Object.fromEntries(rows.map((r) => [r.id, r.name])) }, design, imageSlots };
 }
 
 function rewardIdsOf(view: ProgrammeCardView): string[] {
@@ -74,7 +94,7 @@ function rewardIdsOf(view: ProgrammeCardView): string[] {
 const FACE_KEYS = ['programmeName', 'backgroundColor', 'textColor', 'accentColor', 'stampIcon', 'progressStyle', 'layout', 'typography', 'showRewardAvailability', 'showQr', 'termsText'] as const;
 
 /** The programme's published design reduced to the allowlisted visual keys the customer card needs. Asset references are never exposed here. */
-async function publishedFace(db: Database, businessId: string, programId: string): Promise<CardFaceDesign | null> {
+async function publishedFace(db: Db, businessId: string, programId: string): Promise<CardFaceDesign | null> {
   const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
     .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
   if (!row) return null;
@@ -85,7 +105,7 @@ async function publishedFace(db: Database, businessId: string, programId: string
 }
 
 /** The published design's image slots whose asset is a ready asset of THIS business (the same check the publish gate made, repeated at read time so a removed asset disappears). */
-async function readyImageSlots(db: Database, businessId: string, programId: string): Promise<MediaSlot[]> {
+async function readyImageSlots(db: Db, businessId: string, programId: string): Promise<MediaSlot[]> {
   const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
     .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
   if (!row) return [];

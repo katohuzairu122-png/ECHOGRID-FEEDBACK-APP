@@ -1,4 +1,5 @@
-import type { Database } from '../db/client';
+import type { RewardWalletOfferState } from '@echo-grid-feedback/shared-types';
+import type { Db } from '../db/client';
 import { createRepositories } from '../repositories';
 import type { LoyaltyAccount, LoyaltyTransaction, LoyaltyReward } from '../repositories';
 import { AppError } from '../lib/errors';
@@ -57,7 +58,7 @@ const REDEMPTION_CODE_MAX_ATTEMPTS = 5;
  * points engine mutations) even though both write loyalty_transactions.
  */
 export class LoyaltyRedemptionService {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Db) {}
 
   /**
    * Continuing Development Block 6.4 (S5.8 "maximum rewards per day" /
@@ -449,6 +450,34 @@ export class LoyaltyRedemptionService {
       account,
       lockMembership: true,
     })).membership;
+  }
+
+  /** Read-only preflight of the existing points path. A claim still takes the same locks and
+   * repeats all redemption checks; the wallet cannot reserve inventory, points or a proof. */
+  async previewPointsReward(
+    reward: LoyaltyReward, account: Pick<LoyaltyAccount, 'id' | 'points'>, allowed: boolean, now: Date,
+  ): Promise<RewardWalletOfferState> {
+    if (reward.status !== 'active' || reward.isDeleted) return 'unavailable';
+    if (reward.expiryDate && reward.expiryDate <= now) return 'expired';
+    if (!allowed || (reward.startDate && reward.startDate > now)) return 'unavailable';
+    // A non-points definition is not an issued coupon. Proof-conditional rewards cannot be
+    // declared ready on a discovery read; this screen has no verified visit, receipt or feedback.
+    if (reward.type !== 'points') return 'locked';
+    if (!reward.pointsCost || reward.pointsCost < 0) return 'unavailable';
+    if (account.points < reward.pointsCost) return 'locked';
+    if (reward.limitPer === 'receipt') return 'affordable';
+    const repos = createRepositories(this.db);
+    try {
+      await this.checkCooldownAndPeriodLimit(repos, reward, account.id);
+      await this.checkDailyAndBudgetLimits(repos, reward);
+      // Reuse the same checks as the locked write, without retrieving or manufacturing proof.
+      this.checkMinimumFeedbackRequirements(reward, { feedbackId: null, visitSessionId: null, feedbackComment: null });
+      await this.checkVisitLimit(repos, reward, account.id, null);
+      return 'ready';
+    } catch (error) {
+      if (error instanceof AppError && error.status === 422) return 'affordable';
+      throw error;
+    }
   }
 
   async redeem(

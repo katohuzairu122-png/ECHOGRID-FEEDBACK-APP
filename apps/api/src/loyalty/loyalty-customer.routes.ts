@@ -44,6 +44,7 @@ import { isBusinessAssetsEnabled } from '../assets/business-asset-flag';
 import { R2AssetStore } from '../assets/r2-asset-store';
 import { CustomerRepository } from '../repositories/customer.repository';
 import { CustomerCredentialRepository } from '../repositories/customer-credential.repository';
+import { customerRewardWallet, CUSTOMER_REWARD_WALLET_MAX_OFFSET } from './customer-reward-wallet.service';
 import { maskPhone } from './customer-lookup.service';
 
 type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
@@ -147,6 +148,14 @@ loyaltyCustomerRoutes.post('/actions/resolve-business', async (c) => {
 loyaltyCustomerRoutes.get('/recent-activity', async (c) => {
   c.header('Cache-Control', 'private, no-store');
   return withDb(c, async (db) => ok(c, await customerRecentActivity(db, c.get('customerId'))));
+});
+
+loyaltyCustomerRoutes.get('/reward-wallet', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  const offset = z.string().regex(/^\d{1,6}$/).transform(Number)
+    .pipe(z.number().int().min(0).max(CUSTOMER_REWARD_WALLET_MAX_OFFSET)).safeParse(c.req.query('offset') ?? '0');
+  if (!offset.success) throw new AppError('Invalid wallet page.', 400, 'VALIDATION_ERROR');
+  return withDb(c, async (db) => ok(c, await customerRewardWallet(db, c.get('customerId'), offset.data)));
 });
 
 loyaltyCustomerRoutes.get('/accounts', async (c) => {

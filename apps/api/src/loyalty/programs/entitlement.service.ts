@@ -1,5 +1,5 @@
 import { and, asc, eq, sql } from 'drizzle-orm';
-import type { Database } from '../../db/client';
+import type { Database, Db } from '../../db/client';
 import { loyaltyAccounts, loyaltyProgramEntitlements, loyaltyRewards } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 import { consumeEntitlement } from './stamp.service';
@@ -14,7 +14,7 @@ export interface AvailableEntitlement {
 }
 
 /** The account must belong to this business and not be suspended; anything else is a uniform 404 (no cross-tenant probing). */
-async function requireServableAccount(db: Database, businessId: string, accountId: string) {
+async function requireServableAccount(db: Db, businessId: string, accountId: string) {
   const [account] = await db
     .select({ id: loyaltyAccounts.id, status: loyaltyAccounts.status })
     .from(loyaltyAccounts)
@@ -26,7 +26,7 @@ async function requireServableAccount(db: Database, businessId: string, accountI
 
 /** Earned, unused, unexpired programme rewards a cashier can hand over for this account. Branch-limited rewards show only at their branch. */
 export async function listAvailableEntitlements(
-  db: Database,
+  db: Db,
   input: { businessId: string; accountId: string; branchId?: string | undefined },
 ): Promise<AvailableEntitlement[]> {
   await requireServableAccount(db, input.businessId, input.accountId);
