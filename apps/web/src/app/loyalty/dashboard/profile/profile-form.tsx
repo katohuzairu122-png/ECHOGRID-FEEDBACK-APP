@@ -2,10 +2,8 @@
 
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
-import type { CustomerAvatarKey } from '@echo-grid-feedback/shared-types';
 import { BIO_MAX, DISPLAY_NAME_MAX } from '@echo-grid-feedback/shared-types';
 import { updateGlobalProfileAction, type GlobalProfileFormState } from '@/lib/actions/global-profile';
-import { AvatarPicker } from '@/components/profile/avatar-picker';
 import { Button, Input, Label, Textarea } from '@/components/ui';
 
 const initial: GlobalProfileFormState = {};
@@ -13,19 +11,14 @@ const initial: GlobalProfileFormState = {};
 export function GlobalProfileForm({
   displayName,
   bio,
-  avatarKey,
-  fallbackName,
 }: {
   displayName: string | null;
   bio: string | null;
-  avatarKey: CustomerAvatarKey | null;
-  fallbackName: string | null;
 }) {
   const [state, action, pending] = useActionState(updateGlobalProfileAction, initial);
   const t = useTranslations('loyalty.customer.profile');
   return (
     <form action={action} className="flex flex-col gap-5">
-      <AvatarPicker initial={avatarKey} name={displayName ?? fallbackName} />
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="profile-display-name">{t('displayNameLabel')}</Label>
         <Input id="profile-display-name" name="displayName" defaultValue={displayName ?? ''} maxLength={DISPLAY_NAME_MAX} autoComplete="nickname" />
