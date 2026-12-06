@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { updateCustomerProfileSchema } from '@echo-grid-feedback/shared-types';
+import { updateCustomerProfileSchema, type CustomerProfileDto } from '@echo-grid-feedback/shared-types';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 
@@ -17,7 +17,6 @@ export async function updateGlobalProfileAction(
   const parsed = updateCustomerProfileSchema.safeParse({
     displayName: text(formData, 'displayName').trim() === '' ? null : text(formData, 'displayName'),
     bio: text(formData, 'bio').trim() === '' ? null : text(formData, 'bio'),
-    avatarKey: text(formData, 'avatarKey') === '' ? null : text(formData, 'avatarKey'),
   });
   if (!parsed.success) {
     const field = parsed.error.issues[0]?.path[0];
@@ -31,4 +30,29 @@ export async function updateGlobalProfileAction(
   }
   revalidatePath('/loyalty/dashboard', 'layout');
   return { saved: true };
+}
+
+export type GlobalAvatarFormResult =
+  | { avatarKey: CustomerProfileDto['avatarKey'] }
+  | { error: 'invalid' | 'unavailable' };
+
+/** Save just the signed-in customer's avatar; an explicit empty choice means initials. */
+export async function updateGlobalAvatarAction(formData: FormData): Promise<GlobalAvatarFormResult> {
+  const submitted = formData.get('avatarKey');
+  if (typeof submitted !== 'string') return { error: 'invalid' };
+  const parsed = updateCustomerProfileSchema.safeParse({ avatarKey: submitted === '' ? null : submitted });
+  if (!parsed.success) return { error: 'invalid' };
+
+  let profile: CustomerProfileDto;
+  try {
+    profile = await customerApiFetch<CustomerProfileDto>('/customer-profile', {
+      method: 'PUT',
+      body: JSON.stringify(parsed.data),
+    });
+  } catch (error) {
+    rethrowControlFlow(error);
+    return { error: 'unavailable' };
+  }
+  revalidatePath('/loyalty/dashboard', 'layout');
+  return { avatarKey: profile.avatarKey };
 }
