@@ -1,10 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import { decodeImageData, readPixels } from '@/lib/qr-decode';
 import styles from '@/components/cashier/cashier-counter.module.css';
+
+const subscribeHydration = () => () => undefined;
+const browserReady = () => true;
+const serverRendering = () => false;
 
 interface BarcodeDetectorLike {
   detect(source: CanvasImageSource): Promise<{ rawValue: string }[]>;
@@ -41,6 +45,7 @@ export function QrCameraScanner({
   disabled?: boolean;
 }) {
   const t = useTranslations(namespace as 'loyalty.staff.serve');
+  const hydrated = useSyncExternalStore(subscribeHydration, browserReady, serverRendering);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -235,7 +240,7 @@ export function QrCameraScanner({
         <Button
           type="button"
           onClick={start}
-          disabled={disabled}
+          disabled={disabled || (counter && !hydrated)}
           className={counter ? styles.action : large ? 'h-auto min-h-40 w-full text-2xl font-semibold' : undefined}
         >
           {counter && (

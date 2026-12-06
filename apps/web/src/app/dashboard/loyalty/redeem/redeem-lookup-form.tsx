@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useRef, useState, useTransition } from 'react';
+import { useActionState, useRef, useState, useSyncExternalStore, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import styles from '@/components/cashier/cashier-task.module.css';
 import { QrCameraScanner } from '@/components/qr-camera-scanner';
@@ -14,6 +14,12 @@ import { normalizeRedemptionCode, redemptionCodeSegment } from '@/lib/redemption
 import { Badge, Button, Card, CardContent, Input, Label } from '@/components/ui';
 
 const initialState: RedemptionLookupState = {};
+
+// Native lookup is safe before hydration. Confirmation is deliberately a
+// JS-driven, explicit click, so advertise it only once React can handle it.
+const subscribeToHydration = () => () => undefined;
+const clientHydrated = () => true;
+const serverHydrated = () => false;
 
 /**
  * Looking up a code and confirming its handoff are deliberately separate
@@ -36,6 +42,7 @@ export function RedeemLookupForm({
   const [confirmError, setConfirmError] = useState<string>();
   const [scanError, setScanError] = useState(false);
   const [codeEdited, setCodeEdited] = useState(false);
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientHydrated, serverHydrated);
   const codeRef = useRef<HTMLInputElement>(null);
   const confirming = useRef(false);
   const t = useTranslations('loyalty.staff.redeemForm');
@@ -74,7 +81,7 @@ export function RedeemLookupForm({
   };
 
   const handleConfirm = () => {
-    if (!transaction?.redemptionCode || busy || alreadyConfirmed || confirming.current) return;
+    if (!hydrated || !transaction?.redemptionCode || busy || alreadyConfirmed || confirming.current) return;
     const { id, redemptionCode } = transaction;
     confirming.current = true;
     setConfirmError(undefined);
@@ -144,7 +151,7 @@ export function RedeemLookupForm({
         {alreadyConfirmed ? (
           <div role="status"><Badge variant="brand">{t('confirmed')}</Badge></div>
         ) : (
-          <Button type="button" onClick={handleConfirm} disabled={busy} className={isCashier ? styles.taskAction : undefined}>
+          <Button type="button" onClick={handleConfirm} disabled={!hydrated || busy} className={isCashier ? styles.taskAction : undefined}>
             {confirmPending ? t('confirming') : t('confirmHandoff')}
           </Button>
         )}
