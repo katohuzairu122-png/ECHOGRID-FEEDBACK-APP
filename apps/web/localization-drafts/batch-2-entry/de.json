@@ -1,0 +1,67 @@
+{
+  "common": {
+    "language": {
+      "label": "Sprache",
+      "search": "Sprache suchen",
+      "closeSearch": "Sprachsuche schließen",
+      "noMatches": "Keine verfügbare Sprache entspricht Ihrer Suche.",
+      "saveError": "Die Sprache konnte nicht gespeichert werden. Versuchen Sie es erneut."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Anmeldeart auswählen",
+      "description": "Wählen Sie Ihr Konto aus. Geschäfts- und Kundenkonten sind getrennt.",
+      "businessTitle": "Geschäftskonto",
+      "businessBody": "Verwalten Sie Feedback, Treueprogramme und Auswertungen für Ihr Unternehmen und Ihre Filialen.",
+      "businessCta": "Mit Geschäftskonto anmelden",
+      "customerTitle": "Kundenkonto",
+      "customerBody": "Sehen Sie Treuekarten, Punkte und Prämien der Unternehmen, die Sie besuchen.",
+      "customerCta": "Mit Kundenkonto anmelden",
+      "noAccount": "Neu bei Tentaship?",
+      "createAccount": "Konto erstellen"
+    },
+    "accountChooser": {
+      "title": "Wählen Sie, wie Sie fortfahren möchten",
+      "description": "Mit dieser E-Mail-Adresse sind ein Kundenkonto und ein Geschäftskonto verknüpft.",
+      "customer": "Als Kunde fortfahren",
+      "customerHint": "Ihre Treueprogramme, Prämien und Community.",
+      "business": "Als Unternehmen fortfahren",
+      "businessHint": "Der Arbeitsbereich Ihres Unternehmens.",
+      "expired": "Melden Sie sich erneut an, um fortzufahren."
+    },
+    "login": {
+      "title": "Anmelden",
+      "description": "Willkommen zurück bei Tentaship.",
+      "emailLabel": "E-Mail-Adresse",
+      "passwordLabel": "Passwort",
+      "submit": "Anmelden",
+      "submitPending": "Anmeldung läuft…",
+      "noAccount": "Noch kein Konto?",
+      "signupLink": "Konto erstellen",
+      "forgotPasswordLink": "Passwort vergessen?",
+      "brandEyebrow": "Ein Konto. Alle Treueprogramme.",
+      "brandTitle": "Jeden Tag besser verbunden.",
+      "brandDescription": "Melden Sie sich bei Tentaship an, um Ihre Treueprogramme oder Ihren Geschäftsbereich aufzurufen.",
+      "featureFeedback": "Hilfreiches Feedback",
+      "featureLoyalty": "Treueprogramme verschiedener Unternehmen",
+      "featureInsights": "Auswertungen für Unternehmen",
+      "formEyebrow": "ANMELDEN",
+      "backHome": "Zurück zur Startseite",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort ausblenden",
+      "showConfirmPassword": "Passwortbestätigung anzeigen",
+      "hideConfirmPassword": "Passwortbestätigung ausblenden",
+      "supportLink": "Benötigen Sie Hilfe?",
+      "legalLabel": "Rechtliche Informationen",
+      "privacyLink": "Datenschutz",
+      "termsLink": "Bedingungen",
+      "unavailable": "Die Anmeldung ist derzeit nicht möglich. Versuchen Sie es erneut.",
+      "errors": {
+        "invalid_credentials": "Die E-Mail-Adresse oder das Passwort ist nicht korrekt.",
+        "rate_limited": "Zu viele Versuche. Warten Sie kurz und versuchen Sie es erneut.",
+        "unavailable": "Die Anmeldung ist derzeit nicht möglich. Versuchen Sie es erneut."
+      }
+    }
+  }
+}

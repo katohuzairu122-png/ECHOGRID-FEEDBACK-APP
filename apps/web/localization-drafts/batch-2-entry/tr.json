@@ -1,0 +1,67 @@
+{
+  "common": {
+    "language": {
+      "label": "Dil",
+      "search": "Dil ara",
+      "closeSearch": "Dil aramasını kapat",
+      "noMatches": "Aramanızla eşleşen kullanılabilir dil yok.",
+      "saveError": "Dil kaydedilemedi. Tekrar deneyin."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Nasıl giriş yapacağınızı seçin",
+      "description": "Sahip olduğunuz hesabı seçin. İşletme ve müşteri hesapları ayrıdır.",
+      "businessTitle": "İşletme hesabı",
+      "businessBody": "İşletmenizin ve şubelerinizin geri bildirimlerini, sadakat programlarını ve analizlerini yönetin.",
+      "businessCta": "İşletme hesabıyla giriş yapın",
+      "customerTitle": "Müşteri hesabı",
+      "customerBody": "Ziyaret ettiğiniz işletmelerdeki sadakat kartlarınızı, puanlarınızı ve ödüllerinizi görün.",
+      "customerCta": "Müşteri hesabıyla giriş yapın",
+      "noAccount": "Tentaship’te yeni misiniz?",
+      "createAccount": "Hesap oluşturun"
+    },
+    "accountChooser": {
+      "title": "Nasıl devam edeceğinizi seçin",
+      "description": "Bu e-posta adresine hem müşteri hem de işletme hesabı bağlı.",
+      "customer": "Müşteri olarak devam edin",
+      "customerHint": "Sadakat programlarınız, ödülleriniz ve topluluğunuz.",
+      "business": "İşletme olarak devam edin",
+      "businessHint": "İşletmenizin çalışma alanı.",
+      "expired": "Devam etmek için tekrar giriş yapın."
+    },
+    "login": {
+      "title": "Giriş yapın",
+      "description": "Tentaship’e yeniden hoş geldiniz.",
+      "emailLabel": "E-posta",
+      "passwordLabel": "Parola",
+      "submit": "Giriş yapın",
+      "submitPending": "Giriş yapılıyor…",
+      "noAccount": "Hesabınız yok mu?",
+      "signupLink": "Hesap oluşturun",
+      "forgotPasswordLink": "Parolanızı mı unuttunuz?",
+      "brandEyebrow": "Tek hesap. Tüm sadakat programları.",
+      "brandTitle": "Her gün daha iyi bağlantılar.",
+      "brandDescription": "Sadakat programlarınıza veya işletme çalışma alanınıza erişmek için Tentaship’e giriş yapın.",
+      "featureFeedback": "İşe yarayan geri bildirimler",
+      "featureLoyalty": "Farklı işletmelerde sadakat programları",
+      "featureInsights": "İşletmeler için analizler",
+      "formEyebrow": "GİRİŞ YAPIN",
+      "backHome": "Ana sayfaya dön",
+      "showPassword": "Parolayı göster",
+      "hidePassword": "Parolayı gizle",
+      "showConfirmPassword": "Parola doğrulamasını göster",
+      "hideConfirmPassword": "Parola doğrulamasını gizle",
+      "supportLink": "Yardıma mı ihtiyacınız var?",
+      "legalLabel": "Yasal bilgiler",
+      "privacyLink": "Gizlilik",
+      "termsLink": "Koşullar",
+      "unavailable": "Şu anda giriş yapılamıyor. Tekrar deneyin.",
+      "errors": {
+        "invalid_credentials": "E-posta adresi veya parola doğru değil.",
+        "rate_limited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+        "unavailable": "Şu anda giriş yapılamıyor. Tekrar deneyin."
+      }
+    }
+  }
+}

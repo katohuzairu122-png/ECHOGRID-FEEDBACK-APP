@@ -1,0 +1,67 @@
+{
+  "common": {
+    "language": {
+      "label": "Olulimi",
+      "search": "Noonya olulimi",
+      "closeSearch": "Ggalawo okunoonya olulimi",
+      "noMatches": "Tewali lulimi luliwo lukwatagana ne ky’onoonya.",
+      "saveError": "Olulimi teruterekeddwa. Gezaako nate."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Londa engeri gy’oyagala okuyingira",
+      "description": "Londa akawunti gy’olina. Akawunti z’abasuubuzi n’ez’abaguzi za njawulo.",
+      "businessTitle": "Akawunti y’omusuubuzi",
+      "businessBody": "Dukanya endowooza z’abaguzi, enteekateeka z’obwesigwa n’ebikwata ku bizinensi yo n’amatabi gaayo.",
+      "businessCta": "Yingira n’akawunti y’omusuubuzi",
+      "customerTitle": "Akawunti y’omuguzi",
+      "customerBody": "Laba kaadi zo ez’obwesigwa, obubonero n’ebirabo mu bizinensi z’ogendamu.",
+      "customerCta": "Yingira n’akawunti y’omuguzi",
+      "noAccount": "Oli mupya ku Tentaship?",
+      "createAccount": "Tondawo akawunti"
+    },
+    "accountChooser": {
+      "title": "Londa engeri gy’oyagala okweyongerayo",
+      "description": "Endagiriro eno eya imeyiri eriko akawunti y’omuguzi n’ey’omusuubuzi.",
+      "customer": "Weeyongereyo ng’omuguzi",
+      "customerHint": "Enteekateeka zo ez’obwesigwa, ebirabo n’ekibiina.",
+      "business": "Weeyongereyo ng’omusuubuzi",
+      "businessHint": "Ekifo w’odukanyiza bizinensi yo.",
+      "expired": "Yingira nate okweyongerayo."
+    },
+    "login": {
+      "title": "Yingira",
+      "description": "Tukwanirizza nate ku Tentaship.",
+      "emailLabel": "Endagiriro ya imeyiri",
+      "passwordLabel": "Ekigambo ky’ekyama",
+      "submit": "Yingira",
+      "submitPending": "Tuyingiza…",
+      "noAccount": "Tolina akawunti?",
+      "signupLink": "Tondawo akawunti",
+      "forgotPasswordLink": "Weerabidde ekigambo ky’ekyama?",
+      "brandEyebrow": "Akawunti emu. Enteekateeka zonna ez’obwesigwa.",
+      "brandTitle": "Enkolagana ennungi buli lunaku.",
+      "brandDescription": "Yingira mu Tentaship olabe enteekateeka zo ez’obwesigwa oba ekifo w’odukanyiza bizinensi yo.",
+      "featureFeedback": "Endowooza eziyamba",
+      "featureLoyalty": "Enteekateeka z’obwesigwa mu bizinensi ez’enjawulo",
+      "featureInsights": "Amawulire agayamba bizinensi",
+      "formEyebrow": "YINGIRA",
+      "backHome": "Ddayo ku lupapula olusooka",
+      "showPassword": "Laga ekigambo ky’ekyama",
+      "hidePassword": "Kweka ekigambo ky’ekyama",
+      "showConfirmPassword": "Laga ekigambo ky’ekyama eky’okukakasa",
+      "hideConfirmPassword": "Kweka ekigambo ky’ekyama eky’okukakasa",
+      "supportLink": "Oyagala obuyambi?",
+      "legalLabel": "Amawulire ag’amateeka",
+      "privacyLink": "Eby’ekyama",
+      "termsLink": "Obukwakkulizo",
+      "unavailable": "Tosobola kuyingira kati. Gezaako nate.",
+      "errors": {
+        "invalid_credentials": "Imeyiri oba ekigambo ky’ekyama si kituufu.",
+        "rate_limited": "Ogezezzaako emirundi mingi nnyo. Linda katono ogezeeko nate.",
+        "unavailable": "Tosobola kuyingira kati. Gezaako nate."
+      }
+    }
+  }
+}

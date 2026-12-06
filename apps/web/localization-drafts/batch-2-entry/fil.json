@@ -1,0 +1,67 @@
+{
+  "common": {
+    "language": {
+      "label": "Wika",
+      "search": "Maghanap ng wika",
+      "closeSearch": "Isara ang paghahanap ng wika",
+      "noMatches": "Walang tugmang wikang magagamit.",
+      "saveError": "Hindi na-save ang wika. Subukan ulit."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Piliin kung paano mag-sign in",
+      "description": "Piliin ang account na mayroon ka. Hiwalay ang account ng negosyo sa account ng customer.",
+      "businessTitle": "Account ng negosyo",
+      "businessBody": "Pamahalaan ang feedback, mga loyalty program, at mga ulat para sa iyong negosyo at mga sangay.",
+      "businessCta": "Mag-sign in bilang negosyo",
+      "customerTitle": "Account ng customer",
+      "customerBody": "Tingnan ang iyong mga loyalty card, puntos, at reward sa mga negosyong pinupuntahan mo.",
+      "customerCta": "Mag-sign in bilang customer",
+      "noAccount": "Bago ka ba sa Tentaship?",
+      "createAccount": "Gumawa ng account"
+    },
+    "accountChooser": {
+      "title": "Piliin kung paano magpatuloy",
+      "description": "May account ng customer at account ng negosyo na nakaugnay sa email na ito.",
+      "customer": "Magpatuloy bilang customer",
+      "customerHint": "Ang iyong mga loyalty program, reward, at komunidad.",
+      "business": "Magpatuloy bilang negosyo",
+      "businessHint": "Ang workspace ng iyong negosyo.",
+      "expired": "Mag-sign in ulit para magpatuloy."
+    },
+    "login": {
+      "title": "Mag-sign in",
+      "description": "Maligayang pagbabalik sa Tentaship.",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password ng account",
+      "submit": "Mag-sign in",
+      "submitPending": "Nagsa-sign in…",
+      "noAccount": "Wala ka pang account?",
+      "signupLink": "Gumawa ng account",
+      "forgotPasswordLink": "Nakalimutan ang password?",
+      "brandEyebrow": "Iisang account para sa lahat ng loyalty program.",
+      "brandTitle": "Mas magandang ugnayan, araw-araw.",
+      "brandDescription": "Mag-sign in sa Tentaship para makita ang iyong mga loyalty program o ang workspace ng iyong negosyo.",
+      "featureFeedback": "Feedback na nakakatulong",
+      "featureLoyalty": "Mga loyalty program sa iba’t ibang negosyo",
+      "featureInsights": "Mga ulat para sa mga negosyo",
+      "formEyebrow": "PAG-SIGN IN",
+      "backHome": "Bumalik sa pangunahing pahina",
+      "showPassword": "Ipakita ang password",
+      "hidePassword": "Itago ang password",
+      "showConfirmPassword": "Ipakita ang password na pangkumpirma",
+      "hideConfirmPassword": "Itago ang password na pangkumpirma",
+      "supportLink": "Kailangan ng tulong?",
+      "legalLabel": "Legal na impormasyon",
+      "privacyLink": "Pagkapribado",
+      "termsLink": "Mga tuntunin",
+      "unavailable": "Hindi makapag-sign in sa ngayon. Subukan ulit.",
+      "errors": {
+        "invalid_credentials": "Hindi tama ang email address o password.",
+        "rate_limited": "Masyadong maraming pagtatangka. Maghintay sandali at subukan ulit.",
+        "unavailable": "Hindi makapag-sign in sa ngayon. Subukan ulit."
+      }
+    }
+  }
+}

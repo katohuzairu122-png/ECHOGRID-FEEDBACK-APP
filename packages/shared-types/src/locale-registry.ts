@@ -11,13 +11,19 @@ interface LocaleDefinition {
   available: boolean;
 }
 
+/** Owner-approved Batch 2 priority order. Drafting does not change availability. */
+export const BATCH_2_DRAFT_LOCALES = [
+  'hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans',
+] as const;
+const batch2DraftLocales: ReadonlySet<string> = new Set(BATCH_2_DRAFT_LOCALES);
+
 function language<const A extends boolean>(
   tag: string, englishName: string, nativeName: string, script: string, fontRequirement: string, available: A,
   direction: LocaleDefinition['direction'] = 'ltr',
 ): LocaleDefinition & { readonly available: A } {
   return {
     englishName, nativeName, script, fontRequirement, available, direction,
-    formattingLocale: tag, fallbackLocale: 'en', readiness: available ? 'existing' : 'registered',
+    formattingLocale: tag, fallbackLocale: 'en', readiness: available ? 'existing' : batch2DraftLocales.has(tag) ? 'translation-in-development' : 'registered',
   };
 }
 
