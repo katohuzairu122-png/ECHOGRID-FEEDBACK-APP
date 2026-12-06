@@ -1,89 +1,23 @@
 import { useId } from 'react';
 import { cn } from '@/lib/utils';
+import { BrandMarkSvg } from './brand-mark-svg';
 
 export interface LogoMarkProps {
   className?: string | undefined;
   size?: number | undefined;
-  /** No gradient/color -- a single currentColor stroke and fill, for
-   * contexts that can't render (or shouldn't rely on) a gradient: the
-   * favicon/app-icon renders (Phase 4), and anywhere `mono` variant below
-   * is used. */
+  /** Single currentColor stroke and dots for intentional monochrome uses. */
   monochrome?: boolean;
-  /** White-on-transparent, for the app icon's solid-fill treatment and any
-   * other spot needing the mark as a flat cutout rather than outlined. */
+  /** White-on-transparent for a deliberate single-ink treatment. */
   inverted?: boolean;
   gradientId?: string;
 }
 
-/**
- * The Echo Grid mark on its own: a speech-bubble outline (rounded corners,
- * thin stroke, teal-to-emerald gradient on the stroke only -- never a fill
- * gradient, per the brand guide's "flat, no glossy effects" rule) framing a
- * small connected-node graph (feedback -> AI/insight, the product's actual
- * function). `gradientId` must be unique per render when multiple marks
- * appear on one page (e.g. nav + footer) -- SVG gradient defs are ID-scoped
- * to the whole document, not per-element.
- */
-export function LogoMark({
-  className,
-  size = 32,
-  monochrome = false,
-  inverted = false,
-  gradientId,
-}: LogoMarkProps) {
-  // A fixed shared id breaks when a page holds several marks: if the copy that owns the id is hidden (a desktop-only sidebar, a collapsed
-  // menu) browsers stop resolving url(#id) for the visible ones and the outline stroke disappears. Each mark gets its own id; the fallback
-  // colour keeps the outline visible even if the reference ever fails.
+/** Render the approved board-free speech-bubble mark. */
+export function LogoMark({ className, size = 32, monochrome = false, inverted = false, gradientId }: LogoMarkProps) {
+  // Inline gradients are document-scoped; a hidden mark must not own the
+  // gradient referenced by a visible mark elsewhere in the document.
   const autoId = `echo-grid-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const id = gradientId ?? autoId;
-  const strokeColor = monochrome ? 'currentColor' : `url(#${id}) #10b981`;
-  const nodeFill = inverted ? '#ffffff' : monochrome ? 'currentColor' : undefined;
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 40 40"
-      fill="none"
-      className={cn('shrink-0', className)}
-      aria-hidden="true"
-    >
-      {!monochrome && (
-        <defs>
-          <linearGradient id={id} x1="4" y1="4" x2="36" y2="32" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#06b6d4" />
-            <stop offset="1" stopColor="#10b981" />
-          </linearGradient>
-        </defs>
-      )}
-      {/* Speech-bubble outline with a small tail, bottom-left -- rounded
-          corners and a thin (2px at this viewBox scale) stroke, per the
-          brand guide's minimal/flat/hidden-grid geometry. */}
-      <path
-        d="M20 5C11.716 5 5 10.82 5 18c0 4.09 2.176 7.74 5.59 10.128L9 34l6.46-3.23C16.87 30.905 18.404 31 20 31c8.284 0 15-5.82 15-13S28.284 5 20 5Z"
-        stroke={strokeColor}
-        strokeWidth="2"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      {/* Small connected-node graph inside the bubble -- 5 nodes, lines
-          drawn first so they sit behind the node circles. */}
-      <g stroke={monochrome ? 'currentColor' : '#0f172a'} strokeOpacity={monochrome ? 1 : 0.35} strokeWidth="1.25">
-        <line x1="14" y1="15" x2="20" y2="12" />
-        <line x1="20" y1="12" x2="26" y2="15" />
-        <line x1="14" y1="15" x2="16.5" y2="21" />
-        <line x1="26" y1="15" x2="23.5" y2="21" />
-        <line x1="16.5" y1="21" x2="23.5" y2="21" />
-      </g>
-      <g fill={nodeFill}>
-        <circle cx="20" cy="12" r="2.4" fill={nodeFill ?? '#06b6d4'} />
-        <circle cx="14" cy="15" r="2.4" fill={nodeFill ?? '#22d3ee'} />
-        <circle cx="26" cy="15" r="2.4" fill={nodeFill ?? '#34d399'} />
-        <circle cx="16.5" cy="21" r="2.4" fill={nodeFill ?? '#10b981'} />
-        <circle cx="23.5" cy="21" r="2.4" fill={nodeFill ?? '#059669'} />
-      </g>
-    </svg>
-  );
+  return <BrandMarkSvg size={size} gradientId={gradientId ?? autoId} ink={inverted ? '#ffffff' : monochrome ? 'currentColor' : undefined} className={cn('shrink-0', className)} />;
 }
 
 export interface LogoProps {

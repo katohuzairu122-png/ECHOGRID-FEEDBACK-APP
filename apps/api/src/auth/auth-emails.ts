@@ -1,3 +1,4 @@
+import { BRAND_EMAIL_MARK_HTML } from '../communications/brand-email-mark';
 import { PASSWORD_RESET_EXPIRY_MINUTES } from './password-reset';
 
 /**
@@ -42,6 +43,7 @@ function wrap(bodyHtml: string): string {
   return (
     `<div style="font-family:sans-serif;font-size:14px;color:#1a1a1a;line-height:1.5;">` +
     `<div style="padding-bottom:16px;margin-bottom:16px;border-bottom:2px solid #ecfdf5;">` +
+    BRAND_EMAIL_MARK_HTML +
     `<span style="font-size:18px;font-weight:700;color:#0f172a;">Tenta</span>` +
     `<span style="font-size:18px;font-weight:700;color:#059669;">ship</span>` +
     `</div>` +

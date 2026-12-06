@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { BRAND_MARK_OUTLINE } from '@/lib/brand-mark';
 
 const css = readFileSync(resolve(__dirname, 'workspace.module.css'), 'utf8');
-const logo = readFileSync(resolve(__dirname, '../brand/logo.tsx'), 'utf8');
 
 function block(selector: string): string {
   const start = css.indexOf(`${selector} {`);
@@ -49,10 +49,10 @@ describe('workspace brand watermark (CSS layer on the workspace root)', () => {
   });
 
   it('is built from the logo path itself and needs no network request', () => {
-    const logoPath = /<path\s+d="([^"]+)"/.exec(logo)![1]!;
     for (const theme of ['dark', 'light'] as const) {
       const svg = tile(theme);
-      expect(svg).toContain(logoPath);
+      expect(svg).toContain(BRAND_MARK_OUTLINE);
+      expect(svg).not.toContain("<line x1='14' y1='15'");
       expect(svg).not.toMatch(/<(image|script|foreignObject|style)\b/i);
       expect(svg).not.toMatch(/\b(href|src)=/i);
       expect(svg.replace("xmlns='http://www.w3.org/2000/svg'", '')).not.toMatch(/https?:/);

@@ -1,3 +1,4 @@
+import { BRAND_EMAIL_MARK_HTML } from '../communications/brand-email-mark';
 import type { EmailService } from '../notifications/email.service';
 import type { SmsService } from './sms.service';
 import { TwilioVerifyService, type TwilioVerifyCredentials } from './twilio-verify.service';
@@ -60,7 +61,7 @@ export function renderRecoveryNotice(
 ): Rendered {
   const wrap = (heading: string, paragraphs: string[]) =>
     `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#111827;">` +
-    `<p style="font-size:20px;font-weight:700;margin:0 0 16px;">Tentaship</p>` +
+    `<p style="font-size:20px;font-weight:700;margin:0 0 16px;">${BRAND_EMAIL_MARK_HTML}Tentaship</p>` +
     `<h1 style="font-size:18px;margin:0 0 12px;">${escapeHtml(heading)}</h1>` +
     paragraphs
       .map((p) => `<p style="font-size:14px;line-height:1.5;margin:0 0 12px;">${p}</p>`)
@@ -168,6 +169,7 @@ export function createRecoveryEmailChallengeDelivery(config: {
       subject: 'Confirm your email to continue Tentaship account recovery',
       html:
         `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#111827;">` +
+        `<p style="font-size:20px;font-weight:700;margin:0 0 16px;">${BRAND_EMAIL_MARK_HTML}Tentaship</p>` +
         `<p style="font-size:14px;line-height:1.5;">Use this link to confirm your email address and continue recovering your Tentaship account. It expires in 15 minutes.</p>` +
         `<p><a href="${escapeHtml(link)}" style="color:#059669;">Confirm email</a></p>` +
         `<p style="font-size:13px;color:#6b7280;">If you did not ask for this, ignore this email and consider cancelling the recovery from the earlier notice.</p></div>`,

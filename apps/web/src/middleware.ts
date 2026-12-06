@@ -46,6 +46,7 @@ const RECOVERY_PATHS = ['/forgot-password', '/reset-password', '/account/recover
 // directly against the local dev server during Phase 9 verification.
 const METADATA_ASSET_PATHS = [
   '/icon',
+  '/brand/tentaship-mark.svg',
   '/apple-icon',
   '/opengraph-image',
   '/twitter-image',

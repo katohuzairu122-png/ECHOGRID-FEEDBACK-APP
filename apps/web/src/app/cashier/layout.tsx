@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { isCashierAppAvailable } from '@/lib/cashier/host';
 import { InstallCapture } from '@/components/cashier/install-capture';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { Logo } from '@/components/brand';
 
 export const metadata: Metadata = {
   title: 'Tentaship Cashier',
@@ -29,7 +30,8 @@ export default async function CashierLayout({ children }: { children: React.Reac
     // touches a scan, a session or a transaction.
     <div data-ws-root="" className="min-h-dvh bg-neutral-50 text-neutral-900">
       <InstallCapture />
-      <div className="flex justify-end px-3 pt-2">
+      <div className="flex items-center justify-between gap-3 px-3 pt-2">
+        <Logo iconSize={28} />
         <ThemeToggle />
       </div>
       {children}

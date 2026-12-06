@@ -145,7 +145,7 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
   const rewardLine = design.showRewardAvailability ? <p className="text-sm" style={{ opacity: 0.92 }} data-testid="card-reward">{labels.reward}</p> : null;
   const foot = (
     <div className="flex items-end justify-between gap-3">
-      <p className="flex items-center gap-1 text-[10px] opacity-70"><LogoMark size={12} monochrome className="shrink-0" />{labels.poweredBy}</p>
+      <p className="flex items-center gap-1 text-[10px] opacity-70"><LogoMark size={12} className="shrink-0" />{labels.poweredBy}</p>
       {qrTile}
     </div>
   );
