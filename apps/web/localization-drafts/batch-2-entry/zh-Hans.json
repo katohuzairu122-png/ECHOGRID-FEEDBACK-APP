@@ -29,6 +29,39 @@
       "business": "以商家身份继续",
       "businessHint": "您的商家工作台。",
       "expired": "请重新登录后继续。"
+    },
+    "login": {
+      "title": "登录",
+      "description": "欢迎回到 Tentaship。",
+      "emailLabel": "电子邮箱",
+      "passwordLabel": "密码",
+      "submit": "登录",
+      "submitPending": "正在登录…",
+      "noAccount": "还没有账户？",
+      "signupLink": "注册账户",
+      "forgotPasswordLink": "忘记密码？",
+      "brandEyebrow": "一个账户，畅享所有会员计划。",
+      "brandTitle": "每天，与商家联系更紧密。",
+      "brandDescription": "登录 Tentaship，即可查看您的会员计划或进入商家工作台。",
+      "featureFeedback": "有价值的反馈",
+      "featureLoyalty": "跨商家的会员计划",
+      "featureInsights": "面向商家的数据分析",
+      "formEyebrow": "账户登录",
+      "backHome": "返回首页",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码",
+      "showConfirmPassword": "显示确认密码",
+      "hideConfirmPassword": "隐藏确认密码",
+      "supportLink": "需要帮助？",
+      "legalLabel": "法律信息",
+      "privacyLink": "隐私",
+      "termsLink": "条款",
+      "unavailable": "暂时无法登录，请重试。",
+      "errors": {
+        "invalid_credentials": "电子邮箱或密码不正确。",
+        "rate_limited": "尝试次数过多，请稍等片刻后重试。",
+        "unavailable": "暂时无法登录，请重试。"
+      }
     }
   }
 }

@@ -29,6 +29,39 @@
       "business": "Magpatuloy bilang negosyo",
       "businessHint": "Ang workspace ng iyong negosyo.",
       "expired": "Mag-sign in ulit para magpatuloy."
+    },
+    "login": {
+      "title": "Mag-sign in",
+      "description": "Maligayang pagbabalik sa Tentaship.",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password ng account",
+      "submit": "Mag-sign in",
+      "submitPending": "Nagsa-sign in…",
+      "noAccount": "Wala ka pang account?",
+      "signupLink": "Gumawa ng account",
+      "forgotPasswordLink": "Nakalimutan ang password?",
+      "brandEyebrow": "Iisang account para sa lahat ng loyalty program.",
+      "brandTitle": "Mas magandang ugnayan, araw-araw.",
+      "brandDescription": "Mag-sign in sa Tentaship para makita ang iyong mga loyalty program o ang workspace ng iyong negosyo.",
+      "featureFeedback": "Feedback na nakakatulong",
+      "featureLoyalty": "Mga loyalty program sa iba’t ibang negosyo",
+      "featureInsights": "Mga ulat para sa mga negosyo",
+      "formEyebrow": "PAG-SIGN IN",
+      "backHome": "Bumalik sa pangunahing pahina",
+      "showPassword": "Ipakita ang password",
+      "hidePassword": "Itago ang password",
+      "showConfirmPassword": "Ipakita ang password na pangkumpirma",
+      "hideConfirmPassword": "Itago ang password na pangkumpirma",
+      "supportLink": "Kailangan ng tulong?",
+      "legalLabel": "Legal na impormasyon",
+      "privacyLink": "Pagkapribado",
+      "termsLink": "Mga tuntunin",
+      "unavailable": "Hindi makapag-sign in sa ngayon. Subukan ulit.",
+      "errors": {
+        "invalid_credentials": "Hindi tama ang email address o password.",
+        "rate_limited": "Masyadong maraming pagtatangka. Maghintay sandali at subukan ulit.",
+        "unavailable": "Hindi makapag-sign in sa ngayon. Subukan ulit."
+      }
     }
   }
 }

@@ -1,19 +1,19 @@
 # I18N-GLOBAL-01..20: controlled language expansion
 
-Owner authorization: 2026-12-06, global internationalization directive and approval to begin Batch 1 and follow-up to proceed with Batch 2. Batch 2 baseline `d2f6183`. The authoritative shared registry is `packages/shared-types/src/locale-registry.ts`. It contains 40 canonical entries. Active/available interface choices remain English, Spanish, French and Arabic. The other 36 are registered but not available or valid API preference values. Twelve have partial, AI-assisted entry-flow drafts; none of the 36 is fully translated or linguistically approved. Existing locale bundles are not evidence of independent native-language review.
+Owner authorization: 2026-12-06, global internationalization directive and approval to begin Batch 1 and follow-up to proceed with Batch 2. Batch 2 baseline `d2f6183`. The authoritative shared registry is `packages/shared-types/src/locale-registry.ts`. It contains 40 canonical entries. Active/available interface choices remain English, Spanish, French and Arabic. The other 36 are registered but not available or valid API preference values. Twelve have partial, AI-assisted entry and sign-in drafts; none of the 36 is fully translated or linguistically approved. Existing locale bundles are not evidence of independent native-language review.
 
 | Batch | Scope | Status |
 |---|---|---|
 | 1 | Central registry, stabilize English/Spanish/French/Arabic, safe per-locale loading and preference handling, searchable selector on public/customer surfaces | Merged by the Owner in PR #799; no release performed by this work |
-| 2 | Hindi, Urdu, Filipino, Bengali, Swahili, Luganda, Turkish, German, Portuguese, Russian, Indonesian and Simplified Chinese | First slice: 22 entry-flow strings drafted per locale; automated review and isolated render only. Full translation, linguistic review and functional browser acceptance pending. |
+| 2 | Hindi, Urdu, Filipino, Bengali, Swahili, Luganda, Turkish, German, Portuguese, Russian, Indonesian and Simplified Chinese | Two slices: 51 entry and sign-in strings drafted per locale; automated review and isolated render only. Full translation, linguistic review and functional browser acceptance pending. |
 | 3 | 28 languages technically validated | Later batch; no new publication |
 | 4 | Complete initial 40 languages | Later batch; no new publication |
 
 `fil`, `zh-Hans` and `zh-Hant` are catalogue codes. Historical `tl` and `zh` were never accepted persisted choices; they do not become runtime aliases. The existing four API values, locale order, default, staff business defaults, cashier behavior and business timezone/currency remain unchanged. The visitor cookie and authenticated customer preference use existing stores. An authenticated write must succeed before the selector reports success, so a stale account preference cannot silently undo the selection. Work on independent staff, cashier and administrator preferences still needs reconciliation of the existing authoritative preference paths; there is no new store here.
 
-## Batch 2 first slice: offline entry review
+## Batch 2: offline entry and sign-in review
 
-The drafts at `apps/web/localization-drafts/batch-2-entry` cover all current keys in `common.language`, `auth.loginChooser`, and `auth.accountChooser` for each of the twelve languages. That is 22 of 4,290 English source strings per locale as of this baseline (264 draft strings total); this does not cover the sign-in form, recovery, business or cashier surfaces, legal text, communications, or other namespaces. The draft path is deliberately outside the next-intl message loader. The registry marks these twelve `translation-in-development`, not technically validated or available.
+The drafts at `apps/web/localization-drafts/batch-2-entry` cover all current keys in `common.language`, `auth.loginChooser`, `auth.accountChooser`, and `auth.login` for each of the twelve languages. That is 51 of 4,290 English source strings per locale as of this baseline (612 draft strings total). The second slice adds 29 strings per locale for sign-in fields, buttons, accessibility copy, and error states (348 new strings). Draft policy link labels are not legal translations. Registration, password recovery, authenticated screens, communications and actual policy documents are not covered here. The draft path is deliberately outside the next-intl message loader. The registry marks these twelve `translation-in-development`, not technically validated or available.
 
 From the repository root, run:
 

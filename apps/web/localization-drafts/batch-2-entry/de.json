@@ -29,6 +29,39 @@
       "business": "Als Unternehmen fortfahren",
       "businessHint": "Der Arbeitsbereich Ihres Unternehmens.",
       "expired": "Melden Sie sich erneut an, um fortzufahren."
+    },
+    "login": {
+      "title": "Anmelden",
+      "description": "Willkommen zurück bei Tentaship.",
+      "emailLabel": "E-Mail-Adresse",
+      "passwordLabel": "Passwort",
+      "submit": "Anmelden",
+      "submitPending": "Anmeldung läuft…",
+      "noAccount": "Noch kein Konto?",
+      "signupLink": "Konto erstellen",
+      "forgotPasswordLink": "Passwort vergessen?",
+      "brandEyebrow": "Ein Konto. Alle Treueprogramme.",
+      "brandTitle": "Jeden Tag besser verbunden.",
+      "brandDescription": "Melden Sie sich bei Tentaship an, um Ihre Treueprogramme oder Ihren Geschäftsbereich aufzurufen.",
+      "featureFeedback": "Hilfreiches Feedback",
+      "featureLoyalty": "Treueprogramme verschiedener Unternehmen",
+      "featureInsights": "Auswertungen für Unternehmen",
+      "formEyebrow": "ANMELDEN",
+      "backHome": "Zurück zur Startseite",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort ausblenden",
+      "showConfirmPassword": "Passwortbestätigung anzeigen",
+      "hideConfirmPassword": "Passwortbestätigung ausblenden",
+      "supportLink": "Benötigen Sie Hilfe?",
+      "legalLabel": "Rechtliche Informationen",
+      "privacyLink": "Datenschutz",
+      "termsLink": "Bedingungen",
+      "unavailable": "Die Anmeldung ist derzeit nicht möglich. Versuchen Sie es erneut.",
+      "errors": {
+        "invalid_credentials": "Die E-Mail-Adresse oder das Passwort ist nicht korrekt.",
+        "rate_limited": "Zu viele Versuche. Warten Sie kurz und versuchen Sie es erneut.",
+        "unavailable": "Die Anmeldung ist derzeit nicht möglich. Versuchen Sie es erneut."
+      }
     }
   }
 }

@@ -29,6 +29,39 @@
       "business": "Continuar como negócio",
       "businessHint": "A área de trabalho do seu negócio.",
       "expired": "Inicie sessão novamente para continuar."
+    },
+    "login": {
+      "title": "Iniciar sessão",
+      "description": "Bem-vindo de volta ao Tentaship.",
+      "emailLabel": "E-mail",
+      "passwordLabel": "Palavra-passe",
+      "submit": "Iniciar sessão",
+      "submitPending": "A iniciar sessão…",
+      "noAccount": "Ainda não tem conta?",
+      "signupLink": "Criar conta",
+      "forgotPasswordLink": "Esqueceu-se da palavra-passe?",
+      "brandEyebrow": "Uma conta. Todos os programas de fidelização.",
+      "brandTitle": "Melhores ligações, todos os dias.",
+      "brandDescription": "Inicie sessão no Tentaship para aceder aos seus programas de fidelização ou à área de trabalho do seu negócio.",
+      "featureFeedback": "Opiniões úteis",
+      "featureLoyalty": "Programas de fidelização em vários negócios",
+      "featureInsights": "Análises para negócios",
+      "formEyebrow": "INICIAR SESSÃO",
+      "backHome": "Voltar à página inicial",
+      "showPassword": "Mostrar palavra-passe",
+      "hidePassword": "Ocultar palavra-passe",
+      "showConfirmPassword": "Mostrar confirmação da palavra-passe",
+      "hideConfirmPassword": "Ocultar confirmação da palavra-passe",
+      "supportLink": "Precisa de ajuda?",
+      "legalLabel": "Informações legais",
+      "privacyLink": "Privacidade",
+      "termsLink": "Termos",
+      "unavailable": "De momento, não é possível iniciar sessão. Tente novamente.",
+      "errors": {
+        "invalid_credentials": "O e-mail ou a palavra-passe não está correto.",
+        "rate_limited": "Demasiadas tentativas. Aguarde um momento e tente novamente.",
+        "unavailable": "De momento, não é possível iniciar sessão. Tente novamente."
+      }
     }
   }
 }

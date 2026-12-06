@@ -29,6 +29,39 @@
       "business": "Continue as a business",
       "businessHint": "Your business workspace.",
       "expired": "Please sign in again to continue."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Welcome back to Tentaship.",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Sign in",
+      "submitPending": "Signing in…",
+      "noAccount": "No account?",
+      "signupLink": "Sign up",
+      "forgotPasswordLink": "Forgot password?",
+      "brandEyebrow": "ONE ACCOUNT. EVERY LOYALTY.",
+      "brandTitle": "Better connections. Every day.",
+      "brandDescription": "Sign in to reach your loyalties, or your business workspace, in Tentaship.",
+      "featureFeedback": "Feedback that helps",
+      "featureLoyalty": "Loyalty across businesses",
+      "featureInsights": "Insights for businesses",
+      "formEyebrow": "SIGN IN",
+      "backHome": "Back to home",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "showConfirmPassword": "Show confirmation password",
+      "hideConfirmPassword": "Hide confirmation password",
+      "supportLink": "Need help?",
+      "legalLabel": "Legal information",
+      "privacyLink": "Privacy",
+      "termsLink": "Terms",
+      "unavailable": "Unable to sign in right now. Please try again.",
+      "errors": {
+        "invalid_credentials": "The email or password is not correct.",
+        "rate_limited": "Too many attempts. Please wait a moment and try again.",
+        "unavailable": "Unable to sign in right now. Please try again."
+      }
     }
   }
 }

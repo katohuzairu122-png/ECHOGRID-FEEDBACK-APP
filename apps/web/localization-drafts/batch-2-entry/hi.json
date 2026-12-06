@@ -29,6 +29,39 @@
       "business": "व्यवसाय के तौर पर जारी रखें",
       "businessHint": "आपके व्यवसाय का कार्यक्षेत्र।",
       "expired": "जारी रखने के लिए फिर से साइन इन करें।"
+    },
+    "login": {
+      "title": "साइन इन करें",
+      "description": "Tentaship में फिर से स्वागत है।",
+      "emailLabel": "ईमेल",
+      "passwordLabel": "पासवर्ड",
+      "submit": "साइन इन करें",
+      "submitPending": "साइन इन हो रहा है…",
+      "noAccount": "खाता नहीं है?",
+      "signupLink": "खाता बनाएँ",
+      "forgotPasswordLink": "पासवर्ड भूल गए?",
+      "brandEyebrow": "एक खाता। सभी लॉयल्टी कार्यक्रम।",
+      "brandTitle": "हर दिन, बेहतर जुड़ाव।",
+      "brandDescription": "Tentaship में अपने लॉयल्टी कार्यक्रमों या अपने व्यवसाय के कार्यक्षेत्र तक पहुँचने के लिए साइन इन करें।",
+      "featureFeedback": "काम आने वाली प्रतिक्रियाएँ",
+      "featureLoyalty": "अलग-अलग व्यवसायों के लॉयल्टी कार्यक्रम",
+      "featureInsights": "व्यवसायों के लिए उपयोगी जानकारी",
+      "formEyebrow": "साइन इन",
+      "backHome": "मुख्य पृष्ठ पर वापस जाएँ",
+      "showPassword": "पासवर्ड दिखाएँ",
+      "hidePassword": "पासवर्ड छिपाएँ",
+      "showConfirmPassword": "पुष्टि वाला पासवर्ड दिखाएँ",
+      "hideConfirmPassword": "पुष्टि वाला पासवर्ड छिपाएँ",
+      "supportLink": "मदद चाहिए?",
+      "legalLabel": "कानूनी जानकारी",
+      "privacyLink": "गोपनीयता",
+      "termsLink": "शर्तें",
+      "unavailable": "अभी साइन इन नहीं हो सका। फिर से कोशिश करें।",
+      "errors": {
+        "invalid_credentials": "ईमेल या पासवर्ड सही नहीं है।",
+        "rate_limited": "बहुत ज़्यादा कोशिशें हुई हैं। थोड़ी देर रुककर फिर कोशिश करें।",
+        "unavailable": "अभी साइन इन नहीं हो सका। फिर से कोशिश करें।"
+      }
     }
   }
 }

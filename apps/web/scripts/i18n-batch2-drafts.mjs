@@ -65,7 +65,7 @@ export function readEntryReview() {
     name.slice(0, -5), json(new URL(name, sourceRoot)),
   ]));
   const scoped = { common: { language: messages.common.language }, auth: {
-    loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser,
+    loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -88,7 +88,7 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 export function renderEntryPreview(dossiers) {
   const cards = dossiers.map(({ locale, draft }) => {
     const def = LOCALE_REGISTRY[locale];
-    const { loginChooser: signIn, accountChooser: continueAs } = draft.auth;
+    const { loginChooser: signIn, accountChooser: continueAs, login } = draft.auth;
     const language = draft.common.language;
     return `<section data-locale="${locale}" lang="${locale}" dir="${def.direction}">
       <header><bdi>${escape(def.nativeName)}</bdi> · <bdi>${locale}</bdi></header>
@@ -99,12 +99,30 @@ export function renderEntryPreview(dossiers) {
       <hr><h3>${escape(continueAs.title)}</h3><p>${escape(continueAs.description)}</p>
       <div class="options"><article><h4>${escape(continueAs.customer)}</h4><p>${escape(continueAs.customerHint)}</p></article>
       <article><h4>${escape(continueAs.business)}</h4><p>${escape(continueAs.businessHint)}</p></article></div>
-      <p>${escape(continueAs.expired)}</p><hr><h3>${escape(language.label)}</h3>
+      <p>${escape(continueAs.expired)}</p><hr>
+      <div class="options" data-sign-in-copy>
+        <article><p>${escape(login.brandEyebrow)}</p><h3>${escape(login.brandTitle)}</h3>
+          <p>${escape(login.brandDescription)}</p><ul><li>${escape(login.featureFeedback)}</li>
+          <li>${escape(login.featureLoyalty)}</li><li>${escape(login.featureInsights)}</li></ul>
+        </article>
+        <article><p>${escape(login.formEyebrow)}</p><h3>${escape(login.title)}</h3><p>${escape(login.description)}</p>
+          <dl><dt>${escape(login.emailLabel)}</dt><dd><bdi dir="ltr">review@example.test</bdi></dd>
+          <dt>${escape(login.passwordLabel)}</dt><dd aria-hidden="true">••••••••</dd></dl>
+          <p>${escape(login.showPassword)} · ${escape(login.hidePassword)}</p>
+          <p>${escape(login.showConfirmPassword)} · ${escape(login.hideConfirmPassword)}</p>
+          <p class="action">${escape(login.submit)} · ${escape(login.submitPending)}</p>
+          <p>${escape(login.forgotPasswordLink)} · ${escape(login.noAccount)} ${escape(login.signupLink)}</p>
+          <p>${escape(login.backHome)} · ${escape(login.supportLink)}</p>
+          <p>${escape(login.legalLabel)}: ${escape(login.privacyLink)} · ${escape(login.termsLink)}</p>
+          <ul class="errors"><li>${escape(login.errors.invalid_credentials)}</li>
+          <li>${escape(login.errors.rate_limited)}</li><li>${escape(login.errors.unavailable)}</li></ul>
+        </article>
+      </div><hr><h3>${escape(language.label)}</h3>
       <p>${escape(language.search)} · ${escape(language.closeSearch)}</p>
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
     </section>`;
   }).join('');
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tentaship · Batch 2 translation review</title>
 <style>
 :root{color-scheme:light dark;font:16px/1.6 system-ui,sans-serif}
@@ -114,6 +132,7 @@ main{max-width:72rem;margin:auto;padding:clamp(.75rem,3vw,2rem)}
 section{background:#fff;border:1px solid #afc5b9;border-radius:1rem;padding:1rem;margin-block:1rem;overflow-wrap:anywhere}
 .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 article{padding:.75rem;background:#e4f6ec;border-radius:.75rem}
+dl{margin-block:.75rem}dd{margin-inline-start:0}.errors{border-inline-start:3px solid #b04c34;padding-inline-start:1.5rem}
 .action{font-weight:700}h2,h3,h4{line-height:1.4}
 @media(max-width:38rem){.options{grid-template-columns:1fr}}
 @media(prefers-color-scheme:dark){body{background:#12241e;color:#f2fbf6}section{background:#1c3129;border-color:#536c60}article{background:#29483a}}

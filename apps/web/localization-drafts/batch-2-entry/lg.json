@@ -29,6 +29,39 @@
       "business": "Weeyongereyo ng’omusuubuzi",
       "businessHint": "Ekifo w’odukanyiza bizinensi yo.",
       "expired": "Yingira nate okweyongerayo."
+    },
+    "login": {
+      "title": "Yingira",
+      "description": "Tukwanirizza nate ku Tentaship.",
+      "emailLabel": "Endagiriro ya imeyiri",
+      "passwordLabel": "Ekigambo ky’ekyama",
+      "submit": "Yingira",
+      "submitPending": "Tuyingiza…",
+      "noAccount": "Tolina akawunti?",
+      "signupLink": "Tondawo akawunti",
+      "forgotPasswordLink": "Weerabidde ekigambo ky’ekyama?",
+      "brandEyebrow": "Akawunti emu. Enteekateeka zonna ez’obwesigwa.",
+      "brandTitle": "Enkolagana ennungi buli lunaku.",
+      "brandDescription": "Yingira mu Tentaship olabe enteekateeka zo ez’obwesigwa oba ekifo w’odukanyiza bizinensi yo.",
+      "featureFeedback": "Endowooza eziyamba",
+      "featureLoyalty": "Enteekateeka z’obwesigwa mu bizinensi ez’enjawulo",
+      "featureInsights": "Amawulire agayamba bizinensi",
+      "formEyebrow": "YINGIRA",
+      "backHome": "Ddayo ku lupapula olusooka",
+      "showPassword": "Laga ekigambo ky’ekyama",
+      "hidePassword": "Kweka ekigambo ky’ekyama",
+      "showConfirmPassword": "Laga ekigambo ky’ekyama eky’okukakasa",
+      "hideConfirmPassword": "Kweka ekigambo ky’ekyama eky’okukakasa",
+      "supportLink": "Oyagala obuyambi?",
+      "legalLabel": "Amawulire ag’amateeka",
+      "privacyLink": "Eby’ekyama",
+      "termsLink": "Obukwakkulizo",
+      "unavailable": "Tosobola kuyingira kati. Gezaako nate.",
+      "errors": {
+        "invalid_credentials": "Imeyiri oba ekigambo ky’ekyama si kituufu.",
+        "rate_limited": "Ogezezzaako emirundi mingi nnyo. Linda katono ogezeeko nate.",
+        "unavailable": "Tosobola kuyingira kati. Gezaako nate."
+      }
     }
   }
 }

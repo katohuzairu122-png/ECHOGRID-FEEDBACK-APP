@@ -29,6 +29,39 @@
       "business": "بطور کاروبار جاری رکھیں",
       "businessHint": "آپ کے کاروبار کی ورک اسپیس۔",
       "expired": "جاری رکھنے کے لیے دوبارہ سائن اِن کریں۔"
+    },
+    "login": {
+      "title": "سائن اِن کریں",
+      "description": "Tentaship میں دوبارہ خوش آمدید۔",
+      "emailLabel": "ای میل",
+      "passwordLabel": "پاس ورڈ",
+      "submit": "سائن اِن کریں",
+      "submitPending": "سائن اِن ہو رہا ہے…",
+      "noAccount": "اکاؤنٹ نہیں ہے؟",
+      "signupLink": "اکاؤنٹ بنائیں",
+      "forgotPasswordLink": "پاس ورڈ بھول گئے؟",
+      "brandEyebrow": "ایک اکاؤنٹ۔ تمام وفاداری پروگرام۔",
+      "brandTitle": "ہر دن، بہتر تعلقات۔",
+      "brandDescription": "اپنے وفاداری پروگراموں یا کاروبار کی ورک اسپیس تک پہنچنے کے لیے Tentaship میں سائن اِن کریں۔",
+      "featureFeedback": "کارآمد آرا",
+      "featureLoyalty": "مختلف کاروباروں کے وفاداری پروگرام",
+      "featureInsights": "کاروباروں کے لیے مفید تجزیات",
+      "formEyebrow": "سائن اِن",
+      "backHome": "ہوم پیج پر واپس جائیں",
+      "showPassword": "پاس ورڈ دکھائیں",
+      "hidePassword": "پاس ورڈ چھپائیں",
+      "showConfirmPassword": "تصدیقی پاس ورڈ دکھائیں",
+      "hideConfirmPassword": "تصدیقی پاس ورڈ چھپائیں",
+      "supportLink": "مدد چاہیے؟",
+      "legalLabel": "قانونی معلومات",
+      "privacyLink": "رازداری",
+      "termsLink": "شرائط",
+      "unavailable": "اس وقت سائن اِن نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+      "errors": {
+        "invalid_credentials": "ای میل یا پاس ورڈ درست نہیں ہے۔",
+        "rate_limited": "بہت زیادہ کوششیں ہو چکی ہیں۔ تھوڑی دیر انتظار کر کے دوبارہ کوشش کریں۔",
+        "unavailable": "اس وقت سائن اِن نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
+      }
     }
   }
 }

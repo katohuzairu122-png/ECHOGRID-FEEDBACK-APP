@@ -29,6 +29,39 @@
       "business": "Lanjutkan sebagai bisnis",
       "businessHint": "Ruang kerja bisnis Anda.",
       "expired": "Masuk kembali untuk melanjutkan."
+    },
+    "login": {
+      "title": "Masuk",
+      "description": "Selamat datang kembali di Tentaship.",
+      "emailLabel": "Alamat email",
+      "passwordLabel": "Kata sandi",
+      "submit": "Masuk",
+      "submitPending": "Sedang masuk…",
+      "noAccount": "Belum punya akun?",
+      "signupLink": "Buat akun",
+      "forgotPasswordLink": "Lupa kata sandi?",
+      "brandEyebrow": "Satu akun. Semua program loyalitas.",
+      "brandTitle": "Hubungan yang lebih baik setiap hari.",
+      "brandDescription": "Masuk ke Tentaship untuk mengakses program loyalitas atau ruang kerja bisnis Anda.",
+      "featureFeedback": "Masukan yang bermanfaat",
+      "featureLoyalty": "Program loyalitas dari berbagai bisnis",
+      "featureInsights": "Analisis untuk bisnis",
+      "formEyebrow": "MASUK",
+      "backHome": "Kembali ke beranda",
+      "showPassword": "Tampilkan kata sandi",
+      "hidePassword": "Sembunyikan kata sandi",
+      "showConfirmPassword": "Tampilkan konfirmasi kata sandi",
+      "hideConfirmPassword": "Sembunyikan konfirmasi kata sandi",
+      "supportLink": "Butuh bantuan?",
+      "legalLabel": "Informasi hukum",
+      "privacyLink": "Privasi",
+      "termsLink": "Ketentuan",
+      "unavailable": "Tidak dapat masuk saat ini. Coba lagi.",
+      "errors": {
+        "invalid_credentials": "Alamat email atau kata sandi tidak benar.",
+        "rate_limited": "Terlalu banyak percobaan. Tunggu sebentar dan coba lagi.",
+        "unavailable": "Tidak dapat masuk saat ini. Coba lagi."
+      }
     }
   }
 }
