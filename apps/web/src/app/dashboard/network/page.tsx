@@ -64,7 +64,7 @@ type Request = {
   requesterBusinessId: string;
   targetBusinessId: string;
   status: string;
-  reason: string;
+  reason: string | null;
   expiresAt: string;
   createdAt: string;
 };
@@ -139,6 +139,9 @@ export default async function BusinessNetworkPage({
   if (!access.permissions.has('b2b:view'))
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
+  const commercial = await maybe<{ allowed: boolean }>('/b2b/commercial-access', business.id);
+  const hasCommercial = commercial.data?.allowed === true;
+  const canManage = access.permissions.has('b2b:manage');
   const filters = await searchParams;
   const directoryOffset = parseOffset(filters?.directoryOffset);
   const incomingOffset = parseOffset(filters?.incomingOffset);
@@ -160,7 +163,7 @@ export default async function BusinessNetworkPage({
     maybe<Participation>('/b2b/participation', business.id),
     maybe<CurrentTerms>('/b2b/participation/terms/current', business.id, { allowNotFound: true }),
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
-    maybe<ResearchRequest[]>('/b2b/research/requests', business.id),
+    hasCommercial ? maybe<ResearchRequest[]>('/b2b/research/requests', business.id) : { data: null, unavailable: false },
     maybe<Directory>(
       `/b2b/directory?limit=20&offset=${directoryOffset}${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
       business.id,
@@ -169,9 +172,10 @@ export default async function BusinessNetworkPage({
     maybe<Page<Request>>(`/b2b/partnership-requests/outgoing?limit=20&offset=${outgoingOffset}`, business.id),
     maybe<Page<Partnership>>(`/b2b/partnerships?limit=20&offset=${partnershipOffset}`, business.id),
     maybe<Page<Notice>>(`/b2b/notifications?limit=20&offset=${notificationOffset}`, business.id),
-    maybe<{ data: Unread[] }>('/b2b/unread', business.id),
+    hasCommercial && access.permissions.has('b2b:message') ? maybe<{ data: Unread[] }>('/b2b/unread', business.id) : { data: null, unavailable: false },
   ]);
   const reads = [
+    commercial,
     participationRead,
     currentTermsRead,
     researchPreferenceRead,
@@ -200,6 +204,12 @@ export default async function BusinessNetworkPage({
         <h1 className="text-3xl font-semibold">{t('title')}</h1>
         <p className="mt-2 text-neutral-600">{t('description')}</p>
       </header>
+      {commercial.data?.allowed === false && (
+        <aside className="rounded-xl border p-4">
+          <p>{t('commercialLocked')}</p>
+          <Link href="/dashboard/billing" className="underline">{t('upgradeGrowth')}</Link>
+        </aside>
+      )}
       {filters?.error && (
         <p role="alert" className="rounded-md border border-red-300 bg-red-50 p-3">
           {t('error')}
@@ -478,9 +488,9 @@ export default async function BusinessNetworkPage({
                   </p>
                 )}
                 <p className="mt-2 text-sm">
-                  {profile.available ? t('available') : t('alreadyPartnered')}
+                  {hasCommercial && (profile.available ? t('available') : t('alreadyPartnered'))}
                 </p>
-                {profile.available && (
+                {hasCommercial && canManage && profile.available && (
                   <form
                     action={createB2bRequestAction.bind(null, profile.handle)}
                     className="mt-3 grid gap-2"
@@ -552,6 +562,8 @@ export default async function BusinessNetworkPage({
           direction="incoming"
           empty={t('empty')}
           actionLabels={t}
+          canManage={canManage}
+          hasCommercial={hasCommercial}
           pageOffset={incomingOffset}
           hasMore={incoming?.page.hasMore ?? false}
           previousHref={pageHref(filters ?? {}, 'incomingOffset', Math.max(0, incomingOffset - 20))}
@@ -563,6 +575,8 @@ export default async function BusinessNetworkPage({
           direction="outgoing"
           empty={t('empty')}
           actionLabels={t}
+          canManage={canManage}
+          hasCommercial={hasCommercial}
           pageOffset={outgoingOffset}
           hasMore={outgoing?.page.hasMore ?? false}
           previousHref={pageHref(filters ?? {}, 'outgoingOffset', Math.max(0, outgoingOffset - 20))}
@@ -584,17 +598,17 @@ export default async function BusinessNetworkPage({
                     : ''}
                 </span>
                 <div className="flex gap-2">
-                  <Link
+                  {(hasCommercial || canManage) && <Link
                     className="rounded border px-3 py-2 text-sm"
                     href={`/dashboard/network/${p.id}`}
                   >
                     {t('openConversation')}
-                  </Link>
-                  <form action={terminateB2bPartnershipAction.bind(null, p.id)}>
+                  </Link>}
+                  {canManage && <form action={terminateB2bPartnershipAction.bind(null, p.id)}>
                     <button className="rounded border border-red-300 px-3 py-2 text-sm">
                       {t('terminate')}
                     </button>
-                  </form>
+                  </form>}
                 </div>
               </li>
             ))}
@@ -663,6 +677,8 @@ function RequestList({
   direction,
   empty,
   actionLabels,
+  canManage,
+  hasCommercial,
   pageOffset,
   hasMore,
   previousHref,
@@ -673,6 +689,8 @@ function RequestList({
   direction: 'incoming' | 'outgoing';
   empty: string;
   actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty' | 'previousPage' | 'nextPage') => string;
+  canManage: boolean;
+  hasCommercial: boolean;
   pageOffset: number;
   hasMore: boolean;
   previousHref: string;
@@ -691,10 +709,10 @@ function RequestList({
                 {request.status} � {request.id.slice(0, 8)}
               </p>
               <p className="mt-1 text-sm text-neutral-600">{request.reason}</p>
-              {request.status === 'pending' && (
+              {canManage && request.status === 'pending' && (
                 <div className="mt-2 flex gap-2">
                   {(direction === 'incoming'
-                    ? (['accept', 'reject'] as const)
+                    ? (hasCommercial && request.reason !== null ? (['accept', 'reject'] as const) : (['reject'] as const))
                     : (['cancel'] as const)
                   ).map((action) => (
                     <form key={action} action={b2bRequestAction.bind(null, action, request.id)}>
