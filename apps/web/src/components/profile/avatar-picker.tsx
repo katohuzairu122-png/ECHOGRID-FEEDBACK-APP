@@ -7,7 +7,7 @@ import { ProfileAvatar } from './profile-avatar';
 import { AVATAR_KEYS } from './avatar-catalogue';
 
 /** Choose a built-in avatar, or none (initials are shown instead). Submits as the form field `avatarKey` ('' = none). */
-export function AvatarPicker({ initial, name }: { initial: CustomerAvatarKey | null; name: string | null }) {
+export function AvatarPicker({ initial, name, disabled }: { initial: CustomerAvatarKey | null; name: string | null; disabled?: boolean }) {
   const t = useTranslations('loyalty.customer.profile');
   const [value, setValue] = useState<CustomerAvatarKey | ''>(initial ?? '');
   const option = (key: CustomerAvatarKey | '', label: string) => (
@@ -30,7 +30,7 @@ export function AvatarPicker({ initial, name }: { initial: CustomerAvatarKey | n
     </label>
   );
   return (
-    <fieldset className="flex flex-col gap-2">
+    <fieldset disabled={disabled} className="flex flex-col gap-2">
       <legend className="text-sm font-medium text-neutral-900">{t('avatarLabel')}</legend>
       <p className="text-xs text-neutral-600">{t('avatarHint')}</p>
       <div className="flex flex-wrap gap-1.5">

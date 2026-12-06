@@ -3,9 +3,9 @@ import { loadGlobalProfile } from '@/lib/global-profile-server';
 import { loadCustomerLinkStatus } from '@/lib/identity-link-status';
 import { LinkedAccountsCard } from '@/components/account/linked-accounts-card';
 import { identityName } from '@/lib/profile-identity';
-import { ProfileAvatar } from '@/components/profile/profile-avatar';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { GlobalProfileForm } from './profile-form';
+import { GlobalAvatarForm } from './avatar-form';
 import { ProfileCompleteness } from './profile-completeness';
 import { LegacyHashRedirect } from './legacy-hash-redirect';
 import { customerApiFetch } from '@/lib/customer-api-client';
@@ -47,24 +47,10 @@ export default async function CustomerProfilePage() {
                 <CardDescription>{t('privacy')}</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col gap-5">
-                <div className="flex items-center gap-4">
-                  <ProfileAvatar avatarKey={profile.avatarKey} name={name} size={64} />
-                  <div className="min-w-0">
-                    <p className="truncate text-lg font-semibold text-neutral-900">
-                      {name ?? t('noName')}
-                    </p>
-                    {profile.maskedLogin ? (
-                      <p className="truncate text-sm text-neutral-600">
-                        {t('signedInWith', { login: profile.maskedLogin })}
-                      </p>
-                    ) : null}
-                  </div>
-                </div>
+                <GlobalAvatarForm avatarKey={profile.avatarKey} name={name} maskedLogin={profile.maskedLogin} />
                 <GlobalProfileForm
                   displayName={profile.displayName}
                   bio={profile.bio}
-                  avatarKey={profile.avatarKey}
-                  fallbackName={profile.fullName}
                 />
               </CardContent>
             </Card>
