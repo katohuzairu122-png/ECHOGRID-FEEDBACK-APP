@@ -19,6 +19,8 @@ const scripts = {
 };
 const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
+const numericCopy = new Set(['auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody']);
+const numbers = (value) => value.match(/\d+/g) ?? [];
 
 function flatten(value, path = [], rows = new Map()) {
   if (typeof value === 'string') rows.set(path.join('.'), value);
@@ -45,6 +47,7 @@ export function validateDraft(locale, draft, source) {
       if (!plainText.test(value)) errors.push(`${locale}:${key}: invalid plain-text message`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
+      if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if (!script.test(value.replaceAll(brand, ''))) errors.push(`${locale}:${key}: expected script absent`);
     }
     for (const key of translated.keys()) if (!reference.has(key)) errors.push(`${locale}:${key}: unexpected key outside the review scope`);
@@ -66,6 +69,8 @@ export function readEntryReview() {
   ]));
   const scoped = { common: { language: messages.common.language }, auth: {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
+    signup: messages.auth.signup, chooser: messages.auth.chooser,
+    forgotPassword: messages.auth.forgotPassword, resetPassword: messages.auth.resetPassword,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -88,7 +93,7 @@ const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 export function renderEntryPreview(dossiers) {
   const cards = dossiers.map(({ locale, draft }) => {
     const def = LOCALE_REGISTRY[locale];
-    const { loginChooser: signIn, accountChooser: continueAs, login } = draft.auth;
+    const { loginChooser: signIn, accountChooser: continueAs, login, signup, chooser, forgotPassword, resetPassword } = draft.auth;
     const language = draft.common.language;
     return `<section data-locale="${locale}" lang="${locale}" dir="${def.direction}">
       <header><bdi>${escape(def.nativeName)}</bdi> · <bdi>${locale}</bdi></header>
@@ -116,6 +121,40 @@ export function renderEntryPreview(dossiers) {
           <p>${escape(login.legalLabel)}: ${escape(login.privacyLink)} · ${escape(login.termsLink)}</p>
           <ul class="errors"><li>${escape(login.errors.invalid_credentials)}</li>
           <li>${escape(login.errors.rate_limited)}</li><li>${escape(login.errors.unavailable)}</li></ul>
+        </article>
+      </div><hr>
+      <div class="options" data-registration-copy>
+        <article>
+          <h3>${escape(chooser.title)}</h3><p>${escape(chooser.description)}</p>
+          <h4>${escape(chooser.ownerTitle)}</h4><p>${escape(chooser.ownerBody)}</p><p class="action">${escape(chooser.ownerCta)}</p>
+          <h4>${escape(chooser.customerTitle)}</h4><p>${escape(chooser.customerBody)}</p><p class="action">${escape(chooser.customerCta)}</p>
+          <p>${escape(chooser.customerNote)}</p><p>${escape(chooser.haveAccount)} ${escape(chooser.ownerLogin)} · ${escape(chooser.customerLogin)}</p>
+        </article>
+        <article>
+          <p>${escape(signup.businessBadge)}</p><h3>${escape(signup.title)}</h3><p>${escape(signup.description)}</p>
+          <ul><li>${escape(signup.fullNameLabel)}</li><li>${escape(signup.emailLabel)}</li><li>${escape(signup.passwordLabel)}: ${escape(signup.passwordHint)}</li></ul>
+          <p>${escape(signup.acceptTermsPrefix)} ${escape(signup.termsLink)} ${escape(signup.and)} ${escape(signup.privacyLink)}</p>
+          <p class="action">${escape(signup.submit)} · ${escape(signup.submitPending)}</p>
+          <p>${escape(signup.hasAccount)} ${escape(signup.loginLink)}</p>
+          <p>${escape(signup.customerPrompt)} ${escape(signup.customerLink)}</p>
+        </article>
+      </div><hr>
+      <div class="options" data-recovery-copy>
+        <article>
+          <h3>${escape(forgotPassword.title)}</h3><p>${escape(forgotPassword.description)}</p>
+          <dl><dt>${escape(forgotPassword.emailLabel)}</dt><dd><bdi dir="ltr">review@example.test</bdi></dd></dl>
+          <p class="action">${escape(forgotPassword.submit)} · ${escape(forgotPassword.submitPending)}</p>
+          <h4>${escape(forgotPassword.submittedDescription)}</h4><p>${escape(forgotPassword.submittedBody)}</p>
+          <p>${escape(forgotPassword.backToLogin)}</p>
+        </article>
+        <article>
+          <h3>${escape(resetPassword.title)}</h3><p>${escape(resetPassword.description)}</p>
+          <ul><li>${escape(resetPassword.newPasswordLabel)}</li><li>${escape(resetPassword.confirmPasswordLabel)}</li></ul>
+          <p>${escape(resetPassword.passwordHint)}</p>
+          <p class="action">${escape(resetPassword.submit)} · ${escape(resetPassword.submitPending)}</p>
+          <p>${escape(resetPassword.successBody)} ${escape(resetPassword.successLoginLink)}</p>
+          <h4>${escape(resetPassword.missingTokenDescription)}</h4><p>${escape(resetPassword.missingTokenBody)}</p>
+          <p>${escape(resetPassword.requestNewLink)}</p>
         </article>
       </div><hr><h3>${escape(language.label)}</h3>
       <p>${escape(language.search)} · ${escape(language.closeSearch)}</p>

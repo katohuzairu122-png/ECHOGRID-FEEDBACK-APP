@@ -62,6 +62,63 @@
         "rate_limited": "Ogezezzaako emirundi mingi nnyo. Linda katono ogezeeko nate.",
         "unavailable": "Tosobola kuyingira kati. Gezaako nate."
       }
+    },
+    "signup": {
+      "title": "Tonda akawunti ya bizinensi yo",
+      "description": "Tandika okuddukanya endowooza za bakasitoma mu matabi go gonna.",
+      "fullNameLabel": "Erinnya mu bujjuvu",
+      "emailLabel": "Endagiriro ya imeyiro",
+      "passwordLabel": "Ekigambo ky'ekyama",
+      "passwordHint": "Obubonero obutakka wansi wa 12.",
+      "submit": "Tonda akawunti",
+      "submitPending": "Tutonda akawunti…",
+      "hasAccount": "Olina dda akawunti?",
+      "loginLink": "Yingira",
+      "acceptTermsPrefix": "Nzikiriza",
+      "termsLink": "Obukwakkulizo bw'Empeereza",
+      "and": "ne",
+      "privacyLink": "Enkola y'Ebyama",
+      "businessBadge": "Akawunti ya nnannyini bizinensi",
+      "customerPrompt": "Oyagala okwegatta ku bizinensi nga kasitoma?",
+      "customerLink": "Wegatte nga kasitoma mu kifo ky'ekyo"
+    },
+    "chooser": {
+      "title": "Londa engeri gy'oneegatta ku Tentaship",
+      "description": "Londa ekikugwanira. Buli ngeri erina akawunti yaayo.",
+      "ownerTitle": "Nnina bizinensi",
+      "ownerBody": "Kuŋŋaanya endowooza za bakasitoma, ddukanya enteekateeka y'okusiima bakasitoma, era laba ebikwata ku matabi go gonna.",
+      "ownerCta": "Tonda akawunti ya bizinensi",
+      "customerTitle": "Ndi kasitoma mu nteekateeka y'okusiima bakasitoma",
+      "customerBody": "Wegatte ku nteekateeka z'okusiima bakasitoma eza bizinensi z'ogendamu, era kuuma ebirabo byo mu akawunti emu.",
+      "customerCta": "Wegatte nga kasitoma",
+      "customerNote": "Ojja kukakasa endagiriro yo eya imeyiro ng'okozesa akayungiro.",
+      "haveAccount": "Olina dda akawunti?",
+      "ownerLogin": "Yingira mu akawunti ya bizinensi",
+      "customerLogin": "Yingira nga kasitoma"
+    },
+    "forgotPassword": {
+      "title": "Kyusa ekigambo kyo eky'ekyama",
+      "description": "Yingiza endagiriro yo eya imeyiro. Tujja kukuweereza akayungiro okulonda ekigambo ekipya eky'ekyama.",
+      "emailLabel": "Endagiriro ya imeyiro",
+      "submit": "Weereza akayungiro k'okukyusa ekigambo ky'ekyama",
+      "submitPending": "Tuweereza…",
+      "submittedDescription": "Kebera obubaka obuyingidde mu imeyiro yo.",
+      "submittedBody": "Bwe wabaawo akawunti ekwatagana n'endagiriro eyo, tuweerezza akayungiro k'okukyusa ekigambo ky'ekyama. Kaggwaako mu ddakiika 60 era kakozesebwa omulundi gumu gwokka.",
+      "backToLogin": "Ddayo ku lupapula olw'okuyingira"
+    },
+    "resetPassword": {
+      "title": "Londa ekigambo ekipya eky'ekyama",
+      "description": "Yingiza ekigambo ekipya eky'ekyama ekya akawunti yo.",
+      "newPasswordLabel": "Ekigambo ekipya eky'ekyama",
+      "confirmPasswordLabel": "Kakasa ekigambo ekipya eky'ekyama",
+      "passwordHint": "Obubonero obutakka wansi wa 12.",
+      "submit": "Kyusa ekigambo ky'ekyama",
+      "submitPending": "Tukikyusa…",
+      "successBody": "Ekigambo kyo eky'ekyama kikyusiddwa, era ofulumiziddwa ku byuma byo byonna. Yingira n'ekigambo ekipya eky'ekyama okweyongerayo.",
+      "successLoginLink": "Yingira",
+      "missingTokenDescription": "Akayungiro kano tekajjuvu.",
+      "missingTokenBody": "Akayungiro kano ak'okukyusa ekigambo ky'ekyama tekalina koodi ya bukuumi. Pulogulaamu yo eya imeyiro eyinza okuba nga yasazeeko ekitundu kyako. Saba akayungiro akapya okugezaako nate.",
+      "requestNewLink": "Saba akayungiro akapya"
     }
   }
 }

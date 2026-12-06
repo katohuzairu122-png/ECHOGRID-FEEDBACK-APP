@@ -62,6 +62,63 @@
         "rate_limited": "Terlalu banyak percobaan. Tunggu sebentar dan coba lagi.",
         "unavailable": "Tidak dapat masuk saat ini. Coba lagi."
       }
+    },
+    "signup": {
+      "title": "Buat akun bisnis Anda",
+      "description": "Mulai kelola masukan pelanggan dari seluruh cabang Anda.",
+      "fullNameLabel": "Nama lengkap",
+      "emailLabel": "Alamat surel",
+      "passwordLabel": "Kata sandi",
+      "passwordHint": "Minimal 12 karakter.",
+      "submit": "Buat akun",
+      "submitPending": "Membuat akun…",
+      "hasAccount": "Sudah punya akun?",
+      "loginLink": "Masuk",
+      "acceptTermsPrefix": "Saya menyetujui",
+      "termsLink": "Ketentuan Layanan",
+      "and": "dan",
+      "privacyLink": "Kebijakan Privasi",
+      "businessBadge": "Akun pemilik bisnis",
+      "customerPrompt": "Ingin bergabung dengan bisnis sebagai pelanggan?",
+      "customerLink": "Bergabung sebagai pelanggan"
+    },
+    "chooser": {
+      "title": "Pilih cara bergabung di Tentaship",
+      "description": "Pilih opsi yang sesuai dengan Anda. Setiap opsi memiliki akun tersendiri.",
+      "ownerTitle": "Saya pemilik bisnis",
+      "ownerBody": "Kumpulkan masukan pelanggan, jalankan program loyalitas, dan lihat ringkasan kinerja semua cabang.",
+      "ownerCta": "Buat akun bisnis",
+      "customerTitle": "Saya pelanggan program loyalitas",
+      "customerBody": "Ikuti program loyalitas di bisnis yang Anda kunjungi dan simpan hadiah dalam satu akun.",
+      "customerCta": "Bergabung sebagai pelanggan",
+      "customerNote": "Anda akan mengonfirmasi alamat surel melalui tautan.",
+      "haveAccount": "Sudah punya akun?",
+      "ownerLogin": "Masuk sebagai bisnis",
+      "customerLogin": "Masuk sebagai pelanggan"
+    },
+    "forgotPassword": {
+      "title": "Setel ulang kata sandi",
+      "description": "Masukkan alamat surel. Kami akan mengirim tautan untuk memilih kata sandi baru.",
+      "emailLabel": "Alamat surel",
+      "submit": "Kirim tautan setel ulang",
+      "submitPending": "Mengirim…",
+      "submittedDescription": "Periksa kotak masuk Anda.",
+      "submittedBody": "Jika ada akun dengan alamat tersebut, kami telah mengirim tautan untuk menyetel ulang kata sandi. Tautan berlaku 60 menit dan hanya dapat dipakai sekali.",
+      "backToLogin": "Kembali ke halaman masuk"
+    },
+    "resetPassword": {
+      "title": "Pilih kata sandi baru",
+      "description": "Masukkan kata sandi baru untuk akun Anda.",
+      "newPasswordLabel": "Kata sandi baru",
+      "confirmPasswordLabel": "Konfirmasi kata sandi baru",
+      "passwordHint": "Minimal 12 karakter.",
+      "submit": "Perbarui kata sandi",
+      "submitPending": "Memperbarui…",
+      "successBody": "Kata sandi telah diperbarui dan Anda telah keluar dari akun di semua perangkat. Masuk dengan kata sandi baru untuk melanjutkan.",
+      "successLoginLink": "Masuk",
+      "missingTokenDescription": "Tautan ini tidak lengkap.",
+      "missingTokenBody": "Token tidak ada pada tautan setel ulang kata sandi ini. Aplikasi surel Anda mungkin telah memotong tautannya. Minta tautan baru untuk mencoba lagi.",
+      "requestNewLink": "Minta tautan baru"
     }
   }
 }

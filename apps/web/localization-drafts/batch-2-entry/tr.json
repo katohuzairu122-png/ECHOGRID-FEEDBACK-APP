@@ -62,6 +62,63 @@
         "rate_limited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
         "unavailable": "Şu anda giriş yapılamıyor. Tekrar deneyin."
       }
+    },
+    "signup": {
+      "title": "İşletme hesabınızı oluşturun",
+      "description": "Tüm şubelerinizden gelen geri bildirimleri yönetmeye başlayın.",
+      "fullNameLabel": "Ad soyad",
+      "emailLabel": "E-posta adresi",
+      "passwordLabel": "Parola",
+      "passwordHint": "En az 12 karakter.",
+      "submit": "Hesap oluştur",
+      "submitPending": "Hesap oluşturuluyor…",
+      "hasAccount": "Zaten hesabınız var mı?",
+      "loginLink": "Oturum aç",
+      "acceptTermsPrefix": "Şu belgeleri kabul ediyorum:",
+      "termsLink": "Hizmet Koşulları",
+      "and": "ve",
+      "privacyLink": "Gizlilik Politikası",
+      "businessBadge": "İşletme sahibi hesabı",
+      "customerPrompt": "Bir işletmeye müşteri olarak mı katılmak istiyorsunuz?",
+      "customerLink": "Müşteri olarak katıl"
+    },
+    "chooser": {
+      "title": "Tentaship platformuna nasıl katılacağınızı seçin",
+      "description": "Size uygun seçeneği belirleyin. Her seçeneğin ayrı hesabı vardır.",
+      "ownerTitle": "Bir işletmem var",
+      "ownerBody": "Müşteri geri bildirimlerini toplayın, sadakat programı yürütün ve tüm şubelerinize ilişkin verileri inceleyin.",
+      "ownerCta": "İşletme hesabı oluştur",
+      "customerTitle": "Sadakat programı müşterisiyim",
+      "customerBody": "Ziyaret ettiğiniz işletmelerin sadakat programlarına katılın ve ödüllerinizi tek hesapta tutun.",
+      "customerCta": "Müşteri olarak katıl",
+      "customerNote": "E-posta adresinizi bir bağlantıyla doğrulayacaksınız.",
+      "haveAccount": "Zaten hesabınız var mı?",
+      "ownerLogin": "İşletme hesabıyla oturum aç",
+      "customerLogin": "Müşteri hesabıyla oturum aç"
+    },
+    "forgotPassword": {
+      "title": "Parolanızı sıfırlayın",
+      "description": "E-posta adresinizi girin. Yeni parola seçmeniz için bir bağlantı göndereceğiz.",
+      "emailLabel": "E-posta adresi",
+      "submit": "Sıfırlama bağlantısını gönder",
+      "submitPending": "Gönderiliyor…",
+      "submittedDescription": "Gelen kutunuzu kontrol edin.",
+      "submittedBody": "Bu adrese bağlı bir hesap varsa parola sıfırlama bağlantısı gönderdik. Bağlantı 60 dakika geçerlidir ve yalnızca bir kez kullanılabilir.",
+      "backToLogin": "Oturum açma sayfasına dön"
+    },
+    "resetPassword": {
+      "title": "Yeni bir parola seçin",
+      "description": "Hesabınız için yeni bir parola girin.",
+      "newPasswordLabel": "Yeni parola",
+      "confirmPasswordLabel": "Yeni parolayı doğrulayın",
+      "passwordHint": "En az 12 karakter.",
+      "submit": "Parolayı güncelle",
+      "submitPending": "Güncelleniyor…",
+      "successBody": "Parolanız güncellendi ve tüm cihazlardaki oturumlarınız kapatıldı. Devam etmek için yeni parolanızla oturum açın.",
+      "successLoginLink": "Oturum aç",
+      "missingTokenDescription": "Bu bağlantı eksik.",
+      "missingTokenBody": "Bu parola sıfırlama bağlantısında güvenlik belirteci eksik. E-posta uygulamanız bağlantıyı kısaltmış olabilir. Yeniden denemek için yeni bir bağlantı isteyin.",
+      "requestNewLink": "Yeni bağlantı iste"
     }
   }
 }

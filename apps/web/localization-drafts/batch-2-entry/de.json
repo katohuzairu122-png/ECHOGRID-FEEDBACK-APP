@@ -62,6 +62,63 @@
         "rate_limited": "Zu viele Versuche. Warten Sie kurz und versuchen Sie es erneut.",
         "unavailable": "Die Anmeldung ist derzeit nicht möglich. Versuchen Sie es erneut."
       }
+    },
+    "signup": {
+      "title": "Geschäftskonto erstellen",
+      "description": "Verwalten Sie das Feedback für Ihre Filialen.",
+      "fullNameLabel": "Vollständiger Name",
+      "emailLabel": "E-Mail-Adresse",
+      "passwordLabel": "Kennwort",
+      "passwordHint": "Mindestens 12 Zeichen.",
+      "submit": "Konto erstellen",
+      "submitPending": "Konto wird erstellt…",
+      "hasAccount": "Haben Sie bereits ein Konto?",
+      "loginLink": "Anmelden",
+      "acceptTermsPrefix": "Ich stimme folgenden Dokumenten zu:",
+      "termsLink": "Nutzungsbedingungen",
+      "and": "und",
+      "privacyLink": "Datenschutzerklärung",
+      "businessBadge": "Konto für Geschäftsinhaber",
+      "customerPrompt": "Möchten Sie als Kunde einem Unternehmen beitreten?",
+      "customerLink": "Stattdessen als Kunde beitreten"
+    },
+    "chooser": {
+      "title": "Wählen Sie Ihre Rolle bei Tentaship",
+      "description": "Wählen Sie die passende Option. Jede Rolle hat ein eigenes Konto.",
+      "ownerTitle": "Ich habe ein Unternehmen",
+      "ownerBody": "Sammeln Sie Kundenfeedback, betreiben Sie ein Treueprogramm und erhalten Sie Einblicke in Ihre Filialen.",
+      "ownerCta": "Geschäftskonto erstellen",
+      "customerTitle": "Ich nehme als Kunde an Treueprogrammen teil",
+      "customerBody": "Treten Sie den Treueprogrammen der Unternehmen bei, die Sie besuchen, und behalten Sie Ihre Prämien in einem Konto.",
+      "customerCta": "Als Kunde beitreten",
+      "customerNote": "Sie bestätigen Ihre E-Mail-Adresse über einen Link.",
+      "haveAccount": "Haben Sie bereits ein Konto?",
+      "ownerLogin": "Mit Geschäftskonto anmelden",
+      "customerLogin": "Als Kunde anmelden"
+    },
+    "forgotPassword": {
+      "title": "Kennwort zurücksetzen",
+      "description": "Geben Sie Ihre E-Mail-Adresse ein. Wir senden Ihnen einen Link, über den Sie ein neues Kennwort wählen können.",
+      "emailLabel": "E-Mail-Adresse",
+      "submit": "Link zum Zurücksetzen senden",
+      "submitPending": "Wird gesendet…",
+      "submittedDescription": "Prüfen Sie Ihren Posteingang.",
+      "submittedBody": "Falls zu dieser Adresse ein Konto besteht, haben wir einen Link zum Zurücksetzen gesendet. Er ist 60 Minuten gültig und kann nur einmal verwendet werden.",
+      "backToLogin": "Zurück zur Anmeldung"
+    },
+    "resetPassword": {
+      "title": "Neues Kennwort wählen",
+      "description": "Geben Sie ein neues Kennwort für Ihr Konto ein.",
+      "newPasswordLabel": "Neues Kennwort",
+      "confirmPasswordLabel": "Neues Kennwort bestätigen",
+      "passwordHint": "Mindestens 12 Zeichen.",
+      "submit": "Kennwort aktualisieren",
+      "submitPending": "Wird aktualisiert…",
+      "successBody": "Ihr Kennwort wurde aktualisiert. Sie wurden auf allen Geräten abgemeldet. Melden Sie sich mit dem neuen Kennwort an, um fortzufahren.",
+      "successLoginLink": "Anmelden",
+      "missingTokenDescription": "Dieser Link ist unvollständig.",
+      "missingTokenBody": "Im Link zum Zurücksetzen fehlt das Sicherheitstoken. Ihr E-Mail-Programm hat den Link möglicherweise gekürzt. Fordern Sie einen neuen Link an.",
+      "requestNewLink": "Neuen Link anfordern"
     }
   }
 }

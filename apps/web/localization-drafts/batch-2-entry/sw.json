@@ -62,6 +62,63 @@
         "rate_limited": "Umejaribu mara nyingi sana. Subiri kidogo na ujaribu tena.",
         "unavailable": "Huwezi kuingia kwa sasa. Jaribu tena."
       }
+    },
+    "signup": {
+      "title": "Fungua akaunti ya biashara yako",
+      "description": "Anza kusimamia maoni ya wateja katika matawi yako yote.",
+      "fullNameLabel": "Jina kamili",
+      "emailLabel": "Anwani ya barua pepe",
+      "passwordLabel": "Nenosiri",
+      "passwordHint": "Angalau vibambo 12.",
+      "submit": "Fungua akaunti",
+      "submitPending": "Akaunti inafunguliwa…",
+      "hasAccount": "Tayari una akaunti?",
+      "loginLink": "Ingia",
+      "acceptTermsPrefix": "Ninakubali",
+      "termsLink": "Masharti ya Huduma",
+      "and": "na",
+      "privacyLink": "Sera ya Faragha",
+      "businessBadge": "Akaunti ya mmiliki wa biashara",
+      "customerPrompt": "Unajiunga na biashara kama mteja?",
+      "customerLink": "Jiunge kama mteja badala yake"
+    },
+    "chooser": {
+      "title": "Chagua jinsi ya kujiunga na Tentaship",
+      "description": "Chagua chaguo linalokufaa. Kila chaguo lina akaunti yake.",
+      "ownerTitle": "Nina biashara",
+      "ownerBody": "Kusanya maoni ya wateja, endesha mpango wa uaminifu na uangalie taarifa za matawi yako yote.",
+      "ownerCta": "Fungua akaunti ya biashara",
+      "customerTitle": "Mimi ni mteja wa mpango wa uaminifu",
+      "customerBody": "Jiunge na mipango ya uaminifu ya biashara unazotembelea na uweke zawadi zako katika akaunti moja.",
+      "customerCta": "Jiunge kama mteja",
+      "customerNote": "Utathibitisha anwani yako ya barua pepe kwa kutumia kiungo.",
+      "haveAccount": "Tayari una akaunti?",
+      "ownerLogin": "Ingia katika akaunti ya biashara",
+      "customerLogin": "Ingia kama mteja"
+    },
+    "forgotPassword": {
+      "title": "Weka upya nenosiri lako",
+      "description": "Weka anwani yako ya barua pepe. Tutakutumia kiungo cha kuchagua nenosiri jipya.",
+      "emailLabel": "Anwani ya barua pepe",
+      "submit": "Tuma kiungo cha kuweka upya nenosiri",
+      "submitPending": "Inatuma…",
+      "submittedDescription": "Angalia kikasha chako.",
+      "submittedBody": "Ikiwa kuna akaunti iliyounganishwa na anwani hiyo, tumetuma kiungo cha kuweka upya nenosiri. Muda wake unaisha baada ya dakika 60 na kinaweza kutumika mara moja tu.",
+      "backToLogin": "Rudi kwenye ukurasa wa kuingia"
+    },
+    "resetPassword": {
+      "title": "Chagua nenosiri jipya",
+      "description": "Weka nenosiri jipya la akaunti yako.",
+      "newPasswordLabel": "Nenosiri jipya",
+      "confirmPasswordLabel": "Thibitisha nenosiri jipya",
+      "passwordHint": "Angalau vibambo 12.",
+      "submit": "Sasisha nenosiri",
+      "submitPending": "Inasasisha…",
+      "successBody": "Nenosiri lako limesasishwa na umetolewa kwenye akaunti katika vifaa vyote. Ingia kwa nenosiri jipya ili kuendelea.",
+      "successLoginLink": "Ingia",
+      "missingTokenDescription": "Kiungo hiki hakijakamilika.",
+      "missingTokenBody": "Kiungo hiki cha kuweka upya nenosiri hakina msimbo wake wa usalama. Huenda programu ya barua pepe ilikata sehemu yake. Omba kiungo kipya ili ujaribu tena.",
+      "requestNewLink": "Omba kiungo kipya"
     }
   }
 }
