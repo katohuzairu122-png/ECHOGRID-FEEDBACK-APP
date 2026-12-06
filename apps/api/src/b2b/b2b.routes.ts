@@ -19,6 +19,8 @@ import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
 import { assertCounterpartyEntitled, entitledCommercialBusinesses, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
+import { b2bInquiryRoutes } from './b2b-inquiries.routes';
+import { inquiriesEnabled, requireNotCommerciallyBlocked } from './b2b-engagement-policy';
 import { b2bCatalogueRoutes } from './b2b-catalogue.routes';
 import { catalogueEnabled } from './b2b-catalogue.service';
 import { previewEntry, previewSearch } from './b2b-preview-allowlist';
@@ -38,6 +40,7 @@ b2bRoutes.use('*', async (c, next) => {
   await next();
 }, authenticate, resolveTenantContext, requireBusinessWideAccess);
 b2bRoutes.route('/catalogue', b2bCatalogueRoutes);
+b2bRoutes.route('/inquiries', b2bInquiryRoutes);
 
 b2bRoutes.get('/commercial-access', requirePermission('b2b:view'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -414,7 +417,8 @@ b2bRoutes.post('/partnership-requests', requirePermission('b2b:manage'), require
       throw new AppError('Eligible business not found.', 404, 'B2B_NOT_FOUND');
     }
     await assertCounterpartyEntitled(c.env, db, target.businessId);
-    const service = new B2bNetworkService(db);
+    if (inquiriesEnabled(c.env)) await requireNotCommerciallyBlocked(db, c.get('businessId'), target.businessId);
+    const service = new B2bNetworkService(db, inquiriesEnabled(c.env));
     const request = await service.createRequest({
       requesterBusinessId: c.get('businessId'),
       targetBusinessId: target.businessId,
@@ -436,7 +440,7 @@ for (const direction of ['incoming', 'outgoing'] as const) {
     const offset = pagination.offset ?? 0;
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try {
-      const rows = await new B2bNetworkService(db).listRequests(c.get('businessId'), direction, {
+      const rows = await new B2bNetworkService(db, inquiriesEnabled(c.env)).listRequests(c.get('businessId'), direction, {
         limit: limit + 1,
         offset,
       });
@@ -460,7 +464,7 @@ b2bRoutes.post('/partnership-requests/:id/accept', requirePermission('b2b:manage
   const body = await parseJsonBody(c.req.raw, responseSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const result = await new B2bNetworkService(db).respond({
+    const result = await new B2bNetworkService(db, inquiriesEnabled(c.env)).respond({
       businessId: c.get('businessId'),
       actorUserId: c.get('userId'),
       requestId: c.req.param('id'),
@@ -478,7 +482,7 @@ b2bRoutes.post('/partnership-requests/:id/reject', requirePermission('b2b:manage
   const body = await parseJsonBody(c.req.raw, responseSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const result = await new B2bNetworkService(db).respond({
+    const result = await new B2bNetworkService(db, inquiriesEnabled(c.env)).respond({
       businessId: c.get('businessId'),
       actorUserId: c.get('userId'),
       requestId: c.req.param('id'),
@@ -495,7 +499,7 @@ b2bRoutes.post('/partnership-requests/:id/reject', requirePermission('b2b:manage
 b2bRoutes.post('/partnership-requests/:id/cancel', requirePermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const result = await new B2bNetworkService(db).cancel({
+    const result = await new B2bNetworkService(db, inquiriesEnabled(c.env)).cancel({
       businessId: c.get('businessId'),
       actorUserId: c.get('userId'),
       requestId: c.req.param('id'),
@@ -513,7 +517,7 @@ b2bRoutes.get('/partnerships', requirePermission('b2b:view'), async (c) => {
   const offset = pagination.offset ?? 0;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const rows = await new B2bNetworkService(db).listPartnerships(c.get('businessId'), {
+    const rows = await new B2bNetworkService(db, inquiriesEnabled(c.env)).listPartnerships(c.get('businessId'), {
       limit: limit + 1,
       offset,
     });
@@ -528,7 +532,7 @@ b2bRoutes.get('/partnerships', requirePermission('b2b:view'), async (c) => {
 b2bRoutes.get('/partnership-requests/:id/history', requirePermission('b2b:view'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bNetworkService(db).requestHistory(
+    const data = await new B2bNetworkService(db, inquiriesEnabled(c.env)).requestHistory(
       c.get('businessId'),
       c.req.param('id'),
     );
@@ -542,7 +546,7 @@ b2bRoutes.get('/partnership-requests/:id/history', requirePermission('b2b:view')
 b2bRoutes.post('/partnerships/:id/terminate', requirePermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const result = await new B2bNetworkService(db).terminate({
+    const result = await new B2bNetworkService(db, inquiriesEnabled(c.env)).terminate({
       businessId: c.get('businessId'),
       actorUserId: c.get('userId'),
       partnershipId: c.req.param('id'),
@@ -557,7 +561,7 @@ b2bRoutes.post('/partnerships/:id/terminate', requirePermission('b2b:manage'), a
 b2bRoutes.get('/partnerships/:id/history', requirePermission('b2b:view'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bNetworkService(db).partnershipHistory(
+    const data = await new B2bNetworkService(db, inquiriesEnabled(c.env)).partnershipHistory(
       c.get('businessId'),
       c.req.param('id'),
     );
@@ -597,7 +601,7 @@ b2bRoutes.get('/notifications', requirePermission('b2b:view'), async (c) => {
   try {
     const limit = pagination.limit ?? 50;
     const offset = pagination.offset ?? 0;
-    const rows = await new B2bActivitiesService(db).listNotifications(
+    const rows = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).listNotifications(
       c.get('businessId'),
       c.get('userId'),
       limit + 1,
@@ -614,7 +618,7 @@ b2bRoutes.get('/notifications', requirePermission('b2b:view'), async (c) => {
 b2bRoutes.get('/unread', requirePermission('b2b:message'), requireCommercialCaller(), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bActivitiesService(db).unreadMessageCounts(
+    const data = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).unreadMessageCounts(
       c.get('businessId'),
       c.get('userId'),
     );
@@ -628,7 +632,7 @@ b2bRoutes.get('/unread', requirePermission('b2b:message'), requireCommercialCall
 b2bRoutes.post('/notifications/:id/read', requirePermission('b2b:view'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const result = await new B2bActivitiesService(db).markNotificationRead({
+    const result = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).markNotificationRead({
       businessId: c.get('businessId'),
       userId: c.get('userId'),
       notificationId: c.req.param('id'),
@@ -654,7 +658,7 @@ b2bRoutes.get('/partnerships/:id/messages', requirePermission('b2b:message'), re
   const limit = pagination.limit ?? 50;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const service = new B2bActivitiesService(db);
+    const service = new B2bActivitiesService(db, inquiriesEnabled(c.env));
     const rows = await service.listMessages({
       businessId: c.get('businessId'),
       userId: c.get('userId'),
@@ -682,7 +686,7 @@ b2bRoutes.post('/partnerships/:id/messages', requirePermission('b2b:message'), r
   const body = await parseJsonBody(c.req.raw, messageSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bActivitiesService(db).sendMessage({
+    const data = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).sendMessage({
       businessId: c.get('businessId'),
       userId: c.get('userId'),
       partnershipId: c.req.param('id'),
@@ -701,7 +705,7 @@ b2bRoutes.get('/partnerships/:id/proposals', requirePermission('b2b:view'), requ
   const offset = pagination.offset ?? 0;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const rows = await new B2bActivitiesService(db).listProposals(
+    const rows = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).listProposals(
       c.get('businessId'),
       c.req.param('id'),
       limit + 1,
@@ -720,7 +724,7 @@ b2bRoutes.get('/partnerships/:id/proposal-exits', requirePermission('b2b:manage'
   const offset = pagination.offset ?? 0;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const rows = await new B2bActivitiesService(db).listProposalExits(c.get('businessId'), c.req.param('id'), limit + 1, offset);
+    const rows = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).listProposalExits(c.get('businessId'), c.req.param('id'), limit + 1, offset);
     return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore: rows.length > limit } });
   } finally {
     c.executionCtx.waitUntil(close());
@@ -731,7 +735,7 @@ b2bRoutes.post('/partnerships/:id/proposals', requirePermission('b2b:manage'), r
   const body = await parseJsonBody(c.req.raw, proposalSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bActivitiesService(db).createProposal({
+    const data = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).createProposal({
       businessId: c.get('businessId'),
       userId: c.get('userId'),
       partnershipId: c.req.param('id'),
@@ -750,7 +754,7 @@ b2bRoutes.post('/proposals/:id/accept', requirePermission('b2b:manage'), require
   try {
     return ok(
       c,
-      await new B2bActivitiesService(db).respondProposal({
+      await new B2bActivitiesService(db, inquiriesEnabled(c.env)).respondProposal({
         businessId: c.get('businessId'),
         userId: c.get('userId'),
         proposalId: c.req.param('id'),
@@ -765,7 +769,7 @@ b2bRoutes.post('/proposals/:id/accept', requirePermission('b2b:manage'), require
 b2bRoutes.post('/proposals/:id/decline', requirePermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const proposal = await new B2bActivitiesService(db).respondProposal({
+    const proposal = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).respondProposal({
         businessId: c.get('businessId'),
         userId: c.get('userId'),
         proposalId: c.req.param('id'),
@@ -780,7 +784,7 @@ b2bRoutes.post('/proposals/:id/decline', requirePermission('b2b:manage'), async 
 b2bRoutes.post('/proposals/:id/withdraw', requirePermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const proposal = await new B2bActivitiesService(db).withdrawProposal({
+    const proposal = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).withdrawProposal({
         businessId: c.get('businessId'),
         userId: c.get('userId'),
         proposalId: c.req.param('id'),
@@ -795,7 +799,7 @@ b2bRoutes.post('/reports', requirePermission('b2b:manage'), async (c) => {
   const body = await parseJsonBody(c.req.raw, reportSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const data = await new B2bActivitiesService(db).report({
+    const data = await new B2bActivitiesService(db, inquiriesEnabled(c.env)).report({
       businessId: c.get('businessId'),
       userId: c.get('userId'),
       targetBusinessId: body.targetBusinessId,

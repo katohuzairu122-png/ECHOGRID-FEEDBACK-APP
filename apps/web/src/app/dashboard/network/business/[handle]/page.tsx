@@ -6,6 +6,8 @@ import { apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import { createB2bRequestAction, reportB2bItemAction } from '@/lib/actions/b2b';
+import { CommercialContactCard } from '../../commercial-contact';
+import { InquiryForm } from '../../inquiry-form';
 
 type Profile = {
   businessId: string;
@@ -45,10 +47,11 @@ export default async function BusinessNetworkProfilePage({
     notFound();
   }
   const plan = await apiFetch<{ allowed: boolean }>('/b2b/commercial-access', { businessId: business.id }).catch(() => null);
-  const [t, catalogueT, catalogue] = await Promise.all([
+  const [t, catalogueT, catalogue, inquiry] = await Promise.all([
     getTranslations('b2b.dashboard'),
     getTranslations('b2b.catalogue'),
     apiFetch<{ version: number }>('/b2b/catalogue/profile', { businessId: business.id }).catch(() => null),
+    apiFetch('/b2b/inquiries/preference', { businessId: business.id }).catch(() => null),
   ]);
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
@@ -134,6 +137,8 @@ export default async function BusinessNetworkProfilePage({
           <button className="rounded border px-4 py-2">{t('report')}</button>
         </form>
       </article>
+      {plan?.allowed && catalogue && <CommercialContactCard businessId={business.id} handle={handle} />}
+      {plan?.allowed && inquiry != null && access.permissions.has('b2b:message') && <InquiryForm handle={handle} />}
     </main>
   );
 }

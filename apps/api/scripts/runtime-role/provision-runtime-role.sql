@@ -41,8 +41,12 @@ DECLARE
     ['automation_runs', 'INSERT, SELECT, UPDATE'],
     ['automation_workflows', 'INSERT, SELECT, UPDATE'],
     ['b2b_abuse_reports', 'INSERT, SELECT, UPDATE'],
+    ['b2b_commercial_blocks', 'INSERT, SELECT'],
+    ['b2b_commercial_contacts', 'INSERT, SELECT, UPDATE'],
     ['b2b_commercial_listings', 'INSERT, SELECT, UPDATE'],
     ['b2b_commercial_profiles', 'INSERT, SELECT, UPDATE'],
+    ['b2b_inquiries', 'INSERT, SELECT'],
+    ['b2b_inquiry_preferences', 'DELETE, INSERT, SELECT'],
     ['b2b_message_reads', 'INSERT, SELECT'],
     ['b2b_messages', 'INSERT, SELECT'],
     ['b2b_moderation_actions', 'INSERT, SELECT'],
@@ -270,6 +274,8 @@ $$;
 DO $$
 DECLARE
   cols text[][] := ARRAY[
+    ['b2b_inquiries', 'status, closed_by, closed_at'],
+    ['b2b_inquiry_preferences', 'updated_at'],
     ['customer_referrals', 'attributed_at'],
     ['loyalty_purchase_events', 'payment_status']
   ];

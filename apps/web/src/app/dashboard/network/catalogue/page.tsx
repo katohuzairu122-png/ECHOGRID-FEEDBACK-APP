@@ -6,6 +6,7 @@ import { saveCatalogueAction } from '@/lib/actions/b2b-catalogue';
 import { getActiveBusiness } from '@/lib/business';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
+import { BusinessContactConsent } from '../commercial-contact';
 import { availability, classes, kinds, type Listing } from './catalogue-options';
 
 const root = '/dashboard/network/catalogue';
@@ -64,6 +65,7 @@ export default async function CommercialCataloguePage({ searchParams }: { search
         <button className="w-fit rounded border px-4 py-2">{t('save')}</button>
       </form> : <p>{settings.discoverable ? t('visible') : t('hidden')}</p>}
     </section>
+    {canManage && <BusinessContactConsent businessId={business.id} />}
     {canManage && <details className="rounded-xl border p-4">
       <summary className="font-semibold">{t('addListing')}</summary>
       <ListingForm t={t} assets={assets} />

@@ -37,6 +37,16 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
+    "b2b_commercial_blocks": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "B2B commercial blocks are created and checked, not edited or deleted."
+    },
+    "b2b_commercial_contacts": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "B2B per-field publication consent and contact revocation by update; no runtime deletion."
+    },
     "b2b_commercial_listings": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -46,6 +56,18 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "B2B commercial profile settings and discoverability consent; no runtime deletion."
+    },
+    "b2b_inquiries": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "B2B inquiry creation, lookup and row locking; only closure fields may be updated and history is retained.",
+      "updateColumns": ["status", "closed_by", "closed_at"]
+    },
+    "b2b_inquiry_preferences": {
+      "class": "RUNTIME",
+      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "reason": "B2B inquiry opt-in is inserted or withdrawn by deletion; a single timestamp column permits the FOR SHARE consent lock without table-wide UPDATE.",
+      "updateColumns": ["updated_at"]
     },
     "b2b_message_reads": {
       "class": "RUNTIME",

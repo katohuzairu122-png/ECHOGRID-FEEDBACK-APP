@@ -13,6 +13,9 @@ import {
   B2bCatalogueService, classification, listingKind, listingSchema, profileSettingsSchema, requireCatalogueEnabled, versionSchema,
 } from './b2b-catalogue.service';
 
+import { inquiriesEnabled } from './b2b-engagement-policy';
+import { B2bCommercialContactsService, contactSettingsSchema } from './b2b-commercial-contacts';
+
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
 export const b2bCatalogueRoutes = new Hono<Env>();
 // Mounted beneath the existing authenticated, business-wide B2B router.
@@ -102,3 +105,27 @@ for (const action of ['submit', 'withdraw', 'archive'] as const) {
     } finally { c.executionCtx.waitUntil(close()); }
   });
 }
+
+b2bCatalogueRoutes.get('/contacts', requirePermission('b2b:manage'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(c, await new B2bCommercialContactsService(db, inquiriesEnabled(c.env)).own(c.get('businessId')));
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+b2bCatalogueRoutes.put('/contacts', requirePermission('b2b:manage'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, contactSettingsSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(c, await new B2bCommercialContactsService(db, inquiriesEnabled(c.env)).publish(c.get('businessId'), c.get('userId'), body));
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+b2bCatalogueRoutes.get('/contacts/:handle', requirePermission('b2b:view'), async (c) => {
+  const handle = c.req.param('handle');
+  if (!/^[A-Za-z0-9_-]{22}$/.test(handle)) throw new AppError('Commercial contact card not found.', 404, 'B2B_NOT_FOUND');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(c, await new B2bCommercialContactsService(db, inquiriesEnabled(c.env)).read(c.get('businessId'), handle));
+  } finally { c.executionCtx.waitUntil(close()); }
+});

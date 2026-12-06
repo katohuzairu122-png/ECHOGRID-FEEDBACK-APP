@@ -139,10 +139,12 @@ export default async function BusinessNetworkPage({
   if (!access.permissions.has('b2b:view'))
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
-  const [commercial, catalogue, catalogueT] = await Promise.all([
+  const [commercial, catalogue, catalogueT, engagement, engagementT] = await Promise.all([
     maybe<{ allowed: boolean }>('/b2b/commercial-access', business.id),
     maybe<{ version: number }>('/b2b/catalogue/profile', business.id, { allowNotFound: true }),
     getTranslations('b2b.catalogue'),
+    maybe<{ accepting: boolean }>('/b2b/inquiries/preference', business.id, { allowNotFound: true }),
+    getTranslations('b2b.engagement'),
   ]);
   const hasCommercial = commercial.data?.allowed === true;
   const canManage = access.permissions.has('b2b:manage');
@@ -210,6 +212,7 @@ export default async function BusinessNetworkPage({
         {catalogue.data && <nav className="mt-3 flex flex-wrap gap-4">
           <Link className="underline" href="/dashboard/network/catalogue/discover">{catalogueT('discover')}</Link>
           <Link className="underline" href="/dashboard/network/catalogue">{catalogueT('title')}</Link>
+          {engagement.data && <Link className="underline" href="/dashboard/network/inquiries">{engagementT('inbox')}</Link>}
         </nav>}
       </header>
       {commercial.data?.allowed === false && (
