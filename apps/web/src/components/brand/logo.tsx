@@ -108,7 +108,7 @@ export interface LogoProps {
   iconSize?: number | undefined;
 }
 
-const TAGLINE = 'One account. All your loyalties.';
+const TAGLINE = 'One account. Every loyalty.';
 
 export function Logo({ variant = 'horizontal', className, iconSize = 32 }: LogoProps) {
   if (variant === 'icon') {

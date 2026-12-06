@@ -12,7 +12,7 @@ const NONE: CustomerMessagingUnreadSummaryDto = {
 const headers = { 'Cache-Control': 'no-store' };
 
 /**
- * Unread business messages for the signed-in customer, for the My Rewards badge. Any failure, including being signed
+ * Unread business messages for the signed-in customer, for the customer Messages badge. Any failure, including being signed
  * out (customerApiFetch's redirect is swallowed here on purpose), answers "none": a badge must never break a page.
  */
 export async function GET(): Promise<NextResponse> {

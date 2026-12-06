@@ -5,7 +5,7 @@ import { signCustomerAccessToken } from './customer-auth/customer-jwt';
 const mocks = vi.hoisted(() => ({
   listAccounts: vi.fn(async () => []),
   listConversations: vi.fn(async () => []),
-  findConversation: vi.fn(async () => ({ id: 'thread-a' })),
+  findConversation: vi.fn(async (): Promise<{ id: string } | undefined> => ({ id: 'thread-a' })),
   listMessages: vi.fn(async () => []),
   unreadSummaryForCustomer: vi.fn(async () => [] as { businessId: string; unreadMessages: number }[]),
   listParticipations: vi.fn(async () => []),
@@ -170,6 +170,24 @@ describe('mounted customer and staff route boundaries', () => {
       expect(mocks.findConversation).not.toHaveBeenCalled();
       expect(mocks.listMessages).not.toHaveBeenCalled();
     }
+  });
+
+  it.each([
+    ['GET', '/conversations/other-business'],
+    ['GET', '/conversations/other-business/messages'],
+    ['POST', '/conversations/other-business/read'],
+    ['POST', '/conversations/other-business/messages'],
+  ])('does not allow a customer to %s an unowned business thread: %s', async (method, path) => {
+    mocks.findConversation.mockResolvedValueOnce(undefined);
+    const token = await signCustomerAccessToken(customerId, env.CUSTOMER_JWT_SECRET);
+    const response = await worker.fetch(new Request(`https://api.test/api/v1/messaging/me${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      ...(path.endsWith('/messages') && method === 'POST' ? { body: JSON.stringify({ body: 'Reply' }) } : {}),
+    }), env, ctx);
+    expect(response.status).toBe(404);
+    expect(mocks.findConversation).toHaveBeenCalledWith(customerId, 'other-business');
+    expect(mocks.listMessages).not.toHaveBeenCalled();
   });
 
   it('accepts a customer session at /api/v1/community/me without staff authentication', async () => {

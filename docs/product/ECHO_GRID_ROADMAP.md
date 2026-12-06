@@ -185,6 +185,8 @@ Phone/desktop push notifications for new messages (WhatsApp-style), after the in
 
 Step 1, in-app unread indicators, is **done and in production** (#399): count badges on the Messages and My Rewards menu items, a dot on "More" on small screens, the tab title and app-icon badge, and a "new messages" mark on wallet cards. Customer polling relies on the per-customer limiter (#398). Step 2, phone push notifications, is track H and is not built.
 
+**CUSTOMER-MSG-NAV-01:** Direct customer Messages navigation below Community, with a mobile primary tab and the existing business-only inbox, replies and unread count. Development only; no new messaging system, migrations or customer private messages. Recorded in the [Tentaship follow-up register](../architecture/builds/TENTASHIP/FOLLOW_UP_SCHEDULE.md).
+
 ### J. Everyday usability
 
 Done: cashier form cleanup and one-field lookup; watermark; quicker customer feedback form (rating plus optional chips, one comment box) (#401); feedback inbox filters as dropdowns (#402, one choice per category and urgency). Not started: the signup page has no Echo Grid background watermark (owner screenshot, 2026-11-13); simplify the business-side form builder (Form name, Key, Question, Type, Required) for quick setup; the branch dropdown on the feedback inbox still drops the other filters when changed.
