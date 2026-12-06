@@ -217,6 +217,42 @@ export class B2bInquiriesService {
     return { data: rows.slice(0, limit), page: { limit, offset, hasMore: rows.length > limit } };
   }
 
+  /** Counts only currently entitled, unblocked relationships; no preview or contact data. */
+  async totals(me: string, userId: string) {
+    const eligiblePlans = sql.join(paidPlans.map((plan) => sql`${plan}`), sql`, `);
+    const result = await this.db.execute<{ incoming: number; outgoing: number; unread: number }>(sql`
+      WITH conversations AS (
+        SELECT id, 'inquiry' AS kind, status, requester_business_id, recipient_business_id,
+          CASE WHEN requester_business_id=${me} THEN recipient_business_id ELSE requester_business_id END AS peer
+        FROM b2b_inquiries WHERE ${me} IN (requester_business_id,recipient_business_id)
+        UNION ALL
+        SELECT id,'partnership',status,business_a_id,business_b_id, CASE WHEN business_a_id=${me} THEN business_b_id ELSE business_a_id END
+        FROM b2b_partnerships WHERE status='active' AND ${me} IN (business_a_id,business_b_id)
+      ), paid AS (
+        SELECT s.business_id FROM business_subscriptions s JOIN subscription_plans p ON p.id=s.plan_id
+        WHERE p.key IN (${eligiblePlans}) AND ((s.status='active' AND (s.current_period_end IS NULL OR s.current_period_end>now()))
+          OR (s.status='trialing' AND s.trial_ends_at>now()))
+      ), permitted AS (
+        SELECT c.* FROM conversations c
+        JOIN paid ON paid.business_id=c.peer
+        JOIN businesses b ON b.id=c.peer AND b.status='active' AND b.deleted_at IS NULL
+        JOIN b2b_participations p ON p.business_id=c.peer AND p.status='active'
+        JOIN business_verifications v ON v.business_id=c.peer AND v.state='verified' AND v.verified_at IS NOT NULL AND (v.expires_at IS NULL OR v.expires_at>now())
+        WHERE EXISTS (SELECT 1 FROM paid WHERE business_id=${me})
+          AND NOT EXISTS (SELECT 1 FROM b2b_commercial_blocks x WHERE
+            (x.blocker_business_id=${me} AND x.blocked_business_id=c.peer) OR (x.blocker_business_id=c.peer AND x.blocked_business_id=${me}))
+      )
+      SELECT
+        (SELECT count(*)::int FROM permitted WHERE kind='inquiry' AND status='open' AND recipient_business_id=${me}) AS incoming,
+        (SELECT count(*)::int FROM permitted WHERE kind='inquiry' AND status='open' AND requester_business_id=${me}) AS outgoing,
+        (SELECT count(*)::int FROM permitted c JOIN b2b_messages m ON
+          (c.kind='inquiry' AND m.inquiry_id=c.id) OR (c.kind='partnership' AND m.partnership_id=c.id)
+          LEFT JOIN b2b_message_reads r ON r.message_id=m.id AND r.user_id=${userId} AND r.business_id=${me}
+          WHERE m.sender_business_id<>${me} AND r.message_id IS NULL) AS unread
+    `);
+    return result.rows[0] ?? { incoming: 0, outgoing: 0, unread: 0 };
+  }
+
   async inbox(actor: Actor, limit: number, offset: number, direction: 'incoming' | 'outgoing' | 'all') {
     await assertCaller(this.db, actor.businessId);
     await commercialParticipant(this.db, actor.businessId, false);

@@ -1,5 +1,41 @@
 {
+  "overview": {
+    "title": "نظرة عامة",
+    "verification": "التحقق",
+    "access": "صلاحيات الخطة",
+    "commercial": "وصول تجاري",
+    "preview": "معاينة مجانية",
+    "profile": "ملف النشاط التجاري",
+    "published": "منشور",
+    "notPublished": "غير منشور",
+    "commercialProfile": "الملف التجاري",
+    "configured": "مُعدّ",
+    "setupNeeded": "يحتاج إلى إعداد",
+    "discoverability": "الظهور في الدليل",
+    "visible": "ظاهر",
+    "hidden": "مخفي",
+    "listings": "العروض المنشورة",
+    "incoming": "الاستفسارات الواردة",
+    "outgoing": "الاستفسارات الصادرة",
+    "unread": "الرسائل غير المقروءة",
+    "recentActivity": "النشاط التجاري الأخير",
+    "materials": "المواد والمشتريات",
+    "manageListings": "إدارة المنتجات والخدمات",
+    "research": "البحث والتعاون",
+    "settings": "إعدادات الشبكة",
+    "planLocked": "يتطلب Growth",
+    "verificationState": {
+      "unverified": "غير متحقق",
+      "pending": "قيد الانتظار",
+      "under_review": "قيد المراجعة",
+      "verified": "متحقق",
+      "restricted": "مقيّد",
+      "rejected": "مرفوض",
+      "revoked": "ملغى"
+    }
+  },
   "engagement": {
+    "inquiries": "الاستفسارات",
     "inbox": "صندوق الرسائل التجارية",
     "error": "تعذر إكمال الطلب. حاول مرة أخرى.",
     "saved": "تم الحفظ.",
@@ -194,6 +230,9 @@
     "directoryPagination": "صفحات دليل الأعمال"
   },
   "conversation": {
+    "self": "أنت",
+    "partner": "الشريك",
+    "withdrawnStatus": "مسحوب",
     "title": "مساحة الشراكة",
     "messages": "الرسائل",
     "send": "إرسال رسالة",

@@ -5,6 +5,7 @@ import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
+import { CommercialOverview, type Overview } from './commercial-overview';
 import {
   createB2bRequestAction,
   b2bRequestAction,
@@ -139,12 +140,14 @@ export default async function BusinessNetworkPage({
   if (!access.permissions.has('b2b:view'))
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
-  const [commercial, catalogue, catalogueT, engagement, engagementT] = await Promise.all([
+  const [commercial, catalogue, catalogueT, engagement, engagementT, overview, overviewT] = await Promise.all([
     maybe<{ allowed: boolean }>('/b2b/commercial-access', business.id),
     maybe<{ version: number }>('/b2b/catalogue/profile', business.id, { allowNotFound: true }),
     getTranslations('b2b.catalogue'),
     maybe<{ accepting: boolean }>('/b2b/inquiries/preference', business.id, { allowNotFound: true }),
     getTranslations('b2b.engagement'),
+    maybe<Overview>('/b2b/overview', business.id),
+    getTranslations('b2b.overview'),
   ]);
   const hasCommercial = commercial.data?.allowed === true;
   const canManage = access.permissions.has('b2b:manage');
@@ -209,12 +212,26 @@ export default async function BusinessNetworkPage({
       <header>
         <h1 className="text-3xl font-semibold">{t('title')}</h1>
         <p className="mt-2 text-neutral-600">{t('description')}</p>
-        {catalogue.data && <nav className="mt-3 flex flex-wrap gap-4">
-          <Link className="underline" href="/dashboard/network/catalogue/discover">{catalogueT('discover')}</Link>
-          <Link className="underline" href="/dashboard/network/catalogue">{catalogueT('title')}</Link>
-          {engagement.data && <Link className="underline" href="/dashboard/network/inquiries">{engagementT('inbox')}</Link>}
-        </nav>}
+        <nav className="mt-4 flex flex-wrap gap-2" aria-label={t('title')}>
+          {overview.data && <Link className="rounded border px-3 py-2 text-sm" href="#overview">{overviewT('title')}</Link>}
+          <Link className="rounded border px-3 py-2 text-sm" href="#commercial-directory">{t('directory')}</Link>
+          {catalogue.data && <>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue#commercial-profile">{overviewT('commercialProfile')}</Link>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue/discover">{catalogueT('discover')}</Link>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue/discover?kind=raw_material_supplied">{overviewT('materials')}</Link>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue">{overviewT('manageListings')}</Link>
+          </>}
+          {engagement.data && <>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries?direction=incoming">{engagementT('inquiries')}</Link>
+            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries">{engagementT('inbox')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>
+          </>}
+          <Link className="rounded border px-3 py-2 text-sm" href="#commercial-partnerships">{t('partnerships')}</Link>
+          <Link className="rounded border px-3 py-2 text-sm" href="#research-title">{overviewT('research')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>
+          <Link className="rounded border px-3 py-2 text-sm" href="#commercial-notifications">{t('notifications')}</Link>
+          <Link className="rounded border px-3 py-2 text-sm" href="#participation-title">{overviewT('settings')}</Link>
+        </nav>
       </header>
+      {overview.data && <CommercialOverview data={overview.data} />}
       {commercial.data?.allowed === false && (
         <aside className="rounded-xl border p-4">
           <p>{t('commercialLocked')}</p>
@@ -418,7 +435,7 @@ export default async function BusinessNetworkPage({
           )}
         </section>
       )}
-      <section aria-labelledby="directory-title" className="rounded-xl border p-5">
+      <section id="commercial-directory" aria-labelledby="directory-title" className="rounded-xl border p-5">
         <h2 id="directory-title" className="text-xl font-semibold">
           {t('directory')}
         </h2>
@@ -594,7 +611,7 @@ export default async function BusinessNetworkPage({
           nextHref={pageHref(filters ?? {}, 'outgoingOffset', outgoingOffset + 20)}
         />
       </div>
-      <section className="rounded-xl border p-5">
+      <section id="commercial-partnerships" className="rounded-xl border p-5">
         <h2 className="text-xl font-semibold">{t('partnerships')}</h2>
         {!partnerships?.data.length ? (
           <p className="mt-3">{t('empty')}</p>
@@ -640,7 +657,7 @@ export default async function BusinessNetworkPage({
           </nav>
         )}
       </section>
-      <section className="rounded-xl border p-5">
+      <section id="commercial-notifications" className="rounded-xl border p-5">
         <h2 className="text-xl font-semibold">{t('notifications')}</h2>
         {!notifications?.data.length ? (
           <p className="mt-3">{t('empty')}</p>

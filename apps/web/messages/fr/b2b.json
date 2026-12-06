@@ -1,5 +1,41 @@
 {
+  "overview": {
+    "title": "Vue d’ensemble",
+    "verification": "Vérification",
+    "access": "Accès de l’abonnement",
+    "commercial": "Accès commercial",
+    "preview": "Aperçu gratuit",
+    "profile": "Profil de l’entreprise",
+    "published": "Publié",
+    "notPublished": "Non publié",
+    "commercialProfile": "Profil commercial",
+    "configured": "Configuré",
+    "setupNeeded": "Configuration requise",
+    "discoverability": "Visibilité",
+    "visible": "Visible",
+    "hidden": "Masqué",
+    "listings": "Offres publiées",
+    "incoming": "Demandes reçues",
+    "outgoing": "Demandes envoyées",
+    "unread": "Messages non lus",
+    "recentActivity": "Activité commerciale récente",
+    "materials": "Matières et approvisionnement",
+    "manageListings": "Gérer les produits et services",
+    "research": "Recherche et collaboration",
+    "settings": "Paramètres du réseau",
+    "planLocked": "Growth requis",
+    "verificationState": {
+      "unverified": "Non vérifié",
+      "pending": "En attente",
+      "under_review": "En cours d’examen",
+      "verified": "Vérifié",
+      "restricted": "Restreint",
+      "rejected": "Refusé",
+      "revoked": "Révoqué"
+    }
+  },
   "engagement": {
+    "inquiries": "Demandes",
     "inbox": "Messagerie commerciale",
     "error": "Impossible de terminer la demande. Réessayez.",
     "saved": "Enregistré.",
@@ -194,6 +230,9 @@
     "directoryPagination": "Pages de l’annuaire des entreprises"
   },
   "conversation": {
+    "self": "Vous",
+    "partner": "Partenaire",
+    "withdrawnStatus": "Retirée",
     "title": "Espace de partenariat",
     "messages": "Messages",
     "send": "Envoyer le message",

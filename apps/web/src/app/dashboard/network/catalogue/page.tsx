@@ -49,7 +49,7 @@ export default async function CommercialCataloguePage({ searchParams }: { search
     </nav>
     <h1 className="text-3xl font-semibold">{t('title')}</h1>
     {info && <p role={info === 'saved' ? 'status' : 'alert'}>{t(info)}</p>}
-    <section className="grid gap-3 rounded-xl border p-4">
+    <section id="commercial-profile" className="grid gap-3 rounded-xl border p-4">
       <h2 className="text-xl font-semibold">{t('settings')}</h2>
       <p className="text-sm text-neutral-600">{t('settingsHelp')}</p>
       <Link href="/dashboard/profile/public" className="underline">{t('businessProfile')}</Link>

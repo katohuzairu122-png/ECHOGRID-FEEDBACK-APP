@@ -582,6 +582,10 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect((await client.query('SELECT count(*)::int AS n FROM b2b_partnerships')).rows[0]?.n).toEqual(beforePairs);
     const incoming = (options: Call = b) => get('/b2b/inquiries/inbox?direction=incoming', options);
     expect((await incoming()).body.data).toMatchObject({ data: [{ id: inquiry, unread: 1, preview: privateText, listingName: 'Roasted Beans' }] });
+    expect((await get('/b2b/overview', b)).body.data).toMatchObject({
+      verification: 'verified', profileConfigured: true, discoverability: true, publishedListings: 1, fullCommercialAccess: true,
+      communications: { incoming: 1, outgoing: 0, unread: 1 },
+    });
     const reads = await get(threadApi, b);
     expect(reads.body.data).toMatchObject({ data: [{ body: privateText }] });
     const messageId = (reads.body.data as { data: { id: string }[] }).data[0]!.id;
@@ -599,6 +603,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect((await search('&kind=procurement_opportunity')).body.data).toMatchObject({ data: [] });
     expect((await get(`${lead}/contacts/${handle}`, a)).status).toBe(403);
     expect((await get('/b2b/inquiries/inbox', a)).status).toBe(403);
+    expect((await get('/b2b/overview', a)).body.data).toMatchObject({ fullCommercialAccess: false, communications: null });
     expect((await get(threadApi, a)).status).toBe(403);
     expect((await get(threadApi, b)).status).toBe(409);
     expect((await incoming()).body.data).toMatchObject({ data: [] });
@@ -630,6 +635,31 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     const messagesPath = `/b2b/partnerships/${partnership.partnershipId}/messages`;
     const sent = await post(messagesPath, { token: token.ownerA!, businessId: ids.bizA, body: { body: 'synthetic verified message' } });
     expect(sent.status).toBe(201);
+
+    const proposalsPath = `/b2b/partnerships/${partnership.partnershipId}/proposals`;
+    const proposal = await post(proposalsPath, { token: token.ownerA!, businessId: ids.bizA,
+      body: { title: 'Shared supplier study', description: 'Compare anonymized product seasonality without customer records' } });
+    expect(proposal.status).toBe(201);
+    const proposalId = (proposal.body.data as { id: string }).id;
+    expect((await get(proposalsPath, { token: token.ownerB!, businessId: ids.bizB })).body.data).toMatchObject({
+      data: [{ id: proposalId, status: 'pending', title: 'Shared supplier study' }],
+    });
+    expect((await post(`/b2b/proposals/${proposalId}/accept`, { token: token.ownerB!, businessId: ids.bizB })).body.data).toMatchObject({ status: 'accepted' });
+    const invalidProposal = await post(proposalsPath, { token: token.ownerA!, businessId: ids.bizA,
+      body: { title: 'Ineligible proposal', description: 'Transfer $100 for participation' } });
+    expect(invalidProposal.body.error?.code).toBe('B2B_PROPOSAL_FINANCIAL_COMMITMENT_RESTRICTED');
+
+    const catalogueB = { token: token.ownerB!, businessId: ids.bizB, catalogue: true };
+    const currentContact = await get('/b2b/catalogue/contacts', catalogueB);
+    const unpublished = { publish: false } as const;
+    const savedContact = await request('/b2b/catalogue/contacts', { ...catalogueB, method: 'PUT', body: {
+      version: (currentContact.body.data as { version: number }).version,
+      telephone: unpublished, email: { publish: true, value: 'partners@example.test' }, whatsapp: unpublished, website: unpublished, address: unpublished,
+    } });
+    expect(savedContact.status).toBe(200);
+    const partnerCard = `/b2b/catalogue/partner-contacts/${partnership.partnershipId}`;
+    expect((await get(partnerCard, { token: token.ownerA!, businessId: ids.bizA, catalogue: true })).body.data).toMatchObject({ email: 'partners@example.test' });
+    expect((await get(partnerCard, { token: token.outsider!, businessId: ids.bizA, catalogue: true })).status).toBe(403);
 
     const readA = () => get(messagesPath, { token: token.ownerA!, businessId: ids.bizA });
     const readB = () => get(messagesPath, { token: token.ownerB!, businessId: ids.bizB });

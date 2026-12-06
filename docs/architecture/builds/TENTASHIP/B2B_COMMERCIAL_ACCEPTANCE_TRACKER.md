@@ -7,9 +7,9 @@ Baseline: `a3fabb22ed852ce8818436a38dea282692a77033` (#788); existing B2B repair
 | B2B-02 | BDPN published identity and directory exist. Commercial settings, explicit opt-in and structured listings are the extensions below. |
 | B2B-03 | Partnership lifecycle and its 10/day, 14-day expiry and 30-day rejection cooldown exist. Recheck both plans on acceptance in Group 1; preserve exits. |
 | B2B-04 | Business-wide role boundaries and platform moderation exist. Recheck extension-specific reporting and moderation in Group 5. No production grants here. |
-| B2B-05 | Existing Business Network dashboard and links. Commercial workspace acceptance remains. |
+| B2B-05 | Commercial overview and navigation now use authoritative participation, verification, plan, listings, partnerships and inquiry counts. |
 | B2B-06 | Existing partnership messages and generic in-app notifications. Group 1 restricts private history; commercial inquiries/inbox remain. |
-| B2B-07 | Consent-based research preferences and responses, plus non-binding proposals exist. Reconcile end-to-end; no identifiable cross-business data or unapproved aggregates. |
+| B2B-07 | Consent-based research and nonbinding proposals use the existing infrastructure; disposable acceptance verifies proposal acceptance and rejects financial commitments. No identifiable cross-business data or unapproved aggregates. |
 | B2B-08 | Nonfinancial partner marketing preference exists; delivery remains disabled. No credit transfers, custody, billing or settlement approved by this directive. |
 | Extensions | Reconciled state |
 |---|---|
@@ -27,3 +27,5 @@ Baseline: `a3fabb22ed852ce8818436a38dea282692a77033` (#788); existing B2B repair
 Group 2: 27 disposable PostgreSQL cases passed after migration replay, 148 B2B/migration tests passed, and 159 web/i18n tests passed. Browser acceptance, hosted CI, merges, deployment and activation are separate. Enable the new catalogue control only after applying the separately authorized migration and validating the explicit opt-in transition.
 
 Group 3: migration 0151 adds explicitly consented commercial contacts to the BDPN extension. Migration 0152 extends shared B2B message and read-receipt storage to cover one of a partnership or an inquiry; it preserves existing partnership rows and checks scopes in PostgreSQL. New inquiry capabilities stay off unless `B2B_INQUIRIES_ENABLED=true`; the catalogue and commercial contact surfaces need `B2B_CATALOGUE_ENABLED=true`. Neither was activated. Inquiries use the existing ten-new-requests-per-business-local-day ceiling without changing partnership counters; they never create a partnership.
+
+Group 4: original relationship and research services remain in place, with an authoritative workspace overview and explicit catalogue, enquiry, research and settings navigation. No partner-credit or campaign activation. Group 5: see [release sequence and acceptance](B2B_COMMERCIAL_RELEASE_SEQUENCE.md) for verified production permission evidence, genuine prerequisites and separation of states.
