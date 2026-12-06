@@ -289,7 +289,8 @@ for (const locale of ['en', 'ar'] as const) {
     const id = randomUUID();
     const business = randomUUID();
     const thread = randomUUID();
-    const phone = rtl ? '+15550100442' : '+15550100441';
+    // A failed attempt must not reuse the previous synthetic customer's phone.
+    const phone = `+1555${parseInt(id.slice(0, 5), 16).toString().padStart(7, '0')}`;
     sql(`
       INSERT INTO businesses (id, name, slug, default_locale) VALUES ('${business}', 'W4 زيارة', 'w4-${business}', '${locale}');
       INSERT INTO customers (id, phone, phone_verified_at, preferred_locale) VALUES ('${id}', '${phone}', now(), '${locale}');
@@ -312,10 +313,11 @@ for (const locale of ['en', 'ar'] as const) {
     await expect(threadLink).toHaveAttribute('href', url);
     expect(sql(`SELECT count(*) FROM messages WHERE conversation_id = '${thread}' AND read_at IS NULL`)).toBe('1');
     await viewportEvidence(page, 'customer-inbox');
+    await page.bringToFront(); // A background tab must not mark a thread read.
     await threadLink.tap();
     await expect(page.getByText('Synthetic W4 رسالة')).toBeVisible();
-    await expect(navLink.locator('[data-unread-badge]')).toHaveCount(0);
     await expect.poll(() => sql(`SELECT count(*) FROM messages WHERE conversation_id = '${thread}' AND sender_type = 'staff' AND read_at IS NOT NULL`)).toBe('1');
+    await expect(navLink.locator('[data-unread-badge]')).toHaveCount(0);
     await page.getByPlaceholder(messages.replyPlaceholder).fill('Customer reply from W4');
     await page.getByRole('button', { name: messages.send, exact: true }).tap();
     await expect(page.getByText('Customer reply from W4')).toBeVisible();
