@@ -1,6 +1,6 @@
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import { programmeCardView, type ProgrammeCardView } from '@echo-grid-feedback/shared-types';
-import type { Database } from '../db/client';
+import type { Database, Db } from '../db/client';
 import {
   businessProfileRevisionLocations,
   businessProfileRevisions,
@@ -17,6 +17,7 @@ import { businesses } from '../db/schema/businesses';
 import { businessCategories } from '../db/schema/business-categories';
 import { businessAppearance } from '../db/schema/business-appearance';
 import { normalizeDisplayNameForSearch } from './profile-search';
+import { validateProfilePresentation } from './profile-presentation';
 import { isProfileHandle } from './profile-handle';
 
 /**
@@ -113,7 +114,7 @@ function pickText<T extends { locale: string }>(rows: T[], locale: string, fallb
   return rows.find((r) => r.locale === locale) ?? rows.find((r) => r.locale === fallback) ?? rows[0];
 }
 
-async function tableExists(db: Database, name: string): Promise<boolean> {
+async function tableExists(db: Db, name: string): Promise<boolean> {
   const res = await db.execute(sql`SELECT to_regclass(${`public.${name}`}) IS NOT NULL AS present`);
   return (res.rows as { present: boolean }[])[0]?.present === true;
 }
@@ -128,7 +129,7 @@ async function loadVerified(db: Database, ids: string[]): Promise<Map<string, Da
 }
 
 /** Optional inbox decoration from the same published, approved profiles. Never exposes draft or cross-business assets. */
-export async function loadPublishedBusinessLogos(db: Database, ids: string[]): Promise<Map<string, string>> {
+export async function loadPublishedBusinessLogos(db: Db, ids: string[]): Promise<Map<string, string>> {
   if (ids.length === 0 || !(await tableExists(db, 'business_profile_revision_presentation'))) return new Map();
   const rows = await db.select({ businessId: businesses.id, assetId: businessAssets.id })
     .from(businessPublicProfiles)
@@ -149,6 +150,32 @@ export async function loadPublishedBusinessLogos(db: Database, ids: string[]): P
     ))
     .where(and(publishedWhere, inArray(businesses.id, ids)));
   return new Map(rows.map((r) => [r.businessId, r.assetId]));
+}
+
+/**
+ * Business-level hours use only the approved live profile's publishing decision.
+ * They are deliberately not attributed to a particular redemption branch.
+ */
+export async function loadPublishedBusinessHours(db: Db, ids: string[]): Promise<Map<string, PublicHoursDay[]>> {
+  if (ids.length === 0 || !(await tableExists(db, 'business_profile_revision_presentation'))) return new Map();
+  const rows = await db.select({ businessId: businesses.id, hours: businessProfileRevisionPresentation.hours })
+    .from(businessPublicProfiles)
+    .innerJoin(businessProfileRevisions, and(
+      eq(businessProfileRevisions.id, businessPublicProfiles.publishedRevisionId),
+      eq(businessProfileRevisions.businessId, businessPublicProfiles.businessId),
+    ))
+    .innerJoin(businesses, eq(businesses.id, businessPublicProfiles.businessId))
+    .innerJoin(businessProfileRevisionPresentation, and(
+      eq(businessProfileRevisionPresentation.revisionId, businessProfileRevisions.id),
+      eq(businessProfileRevisionPresentation.businessId, businesses.id),
+    ))
+    .where(and(publishedWhere, inArray(businesses.id, ids)));
+  const result = new Map<string, PublicHoursDay[]>();
+  for (const row of rows) {
+    const validation = validateProfilePresentation({ hours: row.hours as PublicHoursDay[] | null });
+    if (validation.ok && validation.value.hours.length) result.set(row.businessId, validation.value.hours);
+  }
+  return result;
 }
 
 /** Presentation rows exist only after migration 0134; until then every profile simply has none. */

@@ -168,7 +168,9 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
           <h2 className="text-lg font-semibold text-neutral-900">{t('rewardsHeading')}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {rewards.map((reward) => (
-              <RewardCard key={reward.id} reward={reward} businessId={businessId} currentPoints={account.points} />
+              <div key={reward.id} id={`loyalty-reward-${encodeURIComponent(reward.id)}`} className="scroll-mt-4">
+                <RewardCard reward={reward} businessId={businessId} currentPoints={account.points} />
+              </div>
             ))}
           </div>
         </div>

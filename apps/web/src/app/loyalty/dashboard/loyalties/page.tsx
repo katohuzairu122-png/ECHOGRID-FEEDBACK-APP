@@ -1,31 +1,33 @@
-import type { BusinessPublicDto, LoyaltyAccountDto } from '@echo-grid-feedback/shared-types';
+import type { CustomerRewardWalletDto } from '@echo-grid-feedback/shared-types';
 import { customerApiFetch } from '@/lib/customer-api-client';
-import { publicApiFetch } from '@/lib/public-api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { classifyWalletFailure, resolveWalletEntries } from '@/lib/loyalty-wallet';
-import { LoyaltyWalletUnavailable, LoyaltyWalletView } from '../wallet-view';
+import { classifyWalletFailure } from '@/lib/loyalty-wallet';
+import { ApiError } from '@/lib/api-error';
+import { LoyaltyWalletUnavailable } from '../wallet-view';
+import { RewardWalletView, walletHref, walletTab } from './reward-wallet-view';
 
 export const dynamic = 'force-dynamic';
 
-/** Customer-owned membership wallet. Each business remains a separate account. */
-export default async function CustomerLoyaltiesPage() {
-  let accounts: LoyaltyAccountDto[];
+export default async function CustomerLoyaltiesPage({
+  searchParams,
+}: { searchParams: Promise<{ filter?: string; offset?: string }> }) {
+  const query = await searchParams;
+  const tab = walletTab(query.filter);
+  const offset = typeof query.offset === 'string' && /^\d{1,6}$/.test(query.offset) && Number(query.offset) <= 100_000
+    ? Number(query.offset)
+    : 0;
+
   try {
-    accounts = await customerApiFetch<LoyaltyAccountDto[]>('/loyalty/me/accounts', {
-      cache: 'no-store',
-    });
+    const wallet = await customerApiFetch<CustomerRewardWalletDto>(
+      `/loyalty/me/reward-wallet?offset=${offset}`, { cache: 'no-store' }, walletHref(tab, offset),
+    );
+    return <RewardWalletView wallet={wallet} tab={tab} offset={offset} />;
   } catch (error) {
     rethrowControlFlow(error);
-    if (classifyWalletFailure(error) === 'unavailable') return <LoyaltyWalletUnavailable />;
+    // A rolling web/API upgrade must show a retry, not pretend the customer has no rewards.
+    if ((error instanceof ApiError && error.status === 404) || classifyWalletFailure(error) === 'unavailable') {
+      return <LoyaltyWalletUnavailable />;
+    }
     throw error;
   }
-
-  const entries = await resolveWalletEntries(accounts, async (businessId) => {
-    const business = await publicApiFetch<BusinessPublicDto>(
-      `/businesses/${encodeURIComponent(businessId)}/public`,
-    );
-    return business.name;
-  });
-
-  return <LoyaltyWalletView entries={entries} />;
 }
