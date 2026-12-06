@@ -1,8 +1,8 @@
 {
-  "brand": "Caissier Echo Grid",
+  "brand": "Caissier Tentaship",
   "login": {
     "title": "Connexion caissier",
-    "subtitle": "Utilisez votre compte employé Echo Grid. Cet appareil obtient sa propre session de caisse.",
+    "subtitle": "Utilisez votre compte employé Tentaship. Cet appareil obtient sa propre session de caisse.",
     "email": "E-mail",
     "password": "Mot de passe",
     "deviceLabel": "Nom de l'appareil (facultatif)",

@@ -42,10 +42,10 @@ export function socialImageContent() {
         </svg>
       </div>
       <div style={{ display: 'flex', fontSize: 76, fontWeight: 700 }}>
-        <span style={{ color: '#ffffff' }}>Echo</span>
-        <span style={{ color: '#34d399', marginLeft: 20 }}>Grid</span>
+        <span style={{ color: '#ffffff' }}>Tenta</span>
+        <span style={{ color: '#34d399' }}>ship</span>
       </div>
-      <div style={{ display: 'flex', fontSize: 28, color: '#cbd5e1' }}>One account. All your loyalties.</div>
+      <div style={{ display: 'flex', fontSize: 28, color: '#cbd5e1' }}>One account. Every loyalty.</div>
       <div style={{ display: 'flex', fontSize: 20, color: '#94a3b8' }}>An INFINICUS Company</div>
     </div>
   );

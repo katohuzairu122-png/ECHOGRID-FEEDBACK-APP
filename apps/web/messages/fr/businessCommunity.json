@@ -2,7 +2,7 @@
   "title": "Communauté",
   "hubLabel": "Espace Communauté",
   "tagline": "Un seul compte. Toutes vos fidélités.",
-  "intro": "Entrez en contact avec vos clients, développez votre audience et bâtissez des relations durables grâce à la Communauté Echo Grid.",
+  "intro": "Entrez en contact avec vos clients, développez votre audience et bâtissez des relations durables grâce à la Communauté Tentaship.",
   "workspace": "Espace de travail",
   "tabs": {
     "label": "Sections de la Communauté",
@@ -13,7 +13,7 @@
   },
   "status": {
     "title": "État du déploiement",
-    "description": "Ce qui est ouvert en ce moment. Cela reflète les réglages réels de la plateforme et ne change que lorsqu'Echo Grid ouvre une fonctionnalité.",
+    "description": "Ce qui est ouvert en ce moment. Cela reflète les réglages réels de la plateforme et ne change que lorsqu'Tentaship ouvre une fonctionnalité.",
     "capabilities": {
       "enrollment": "Adhésion des clients",
       "feed": "Activité de la Communauté",
@@ -43,10 +43,10 @@
     "openNotice": "Le fil de la Communauté pour les clients est ouvert, mais l'activité destinée aux commerces n'est pas encore disponible."
   },
   "about": {
-    "title": "À propos de la Communauté Echo Grid",
+    "title": "À propos de la Communauté Tentaship",
     "what": {
       "title": "De quoi s'agit-il",
-      "body": "La Communauté Echo Grid est un espace partagé qui relie les clients et les commerces du réseau Echo Grid."
+      "body": "La Communauté Tentaship est un espace partagé qui relie les clients et les commerces du réseau Tentaship."
     },
     "differs": {
       "title": "En quoi elle diffère de votre programme de fidélité",

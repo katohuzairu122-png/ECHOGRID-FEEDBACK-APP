@@ -17,7 +17,7 @@ describe('C8 PWA: installability and scope (source level)', () => {
     expect(manifest.start_url!.startsWith(manifest.scope!)).toBe(true);
     const sizes = (manifest.icons ?? []).map((i) => i.sizes);
     expect(sizes).toEqual(expect.arrayContaining(['192x192', '512x512']));
-    expect(manifest.name).not.toBe('Echo Grid'); // distinct from the main app, so it installs separately
+    expect(manifest.name).toBe('Tentaship Cashier');
   });
 });
 

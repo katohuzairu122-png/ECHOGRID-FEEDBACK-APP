@@ -60,7 +60,7 @@ export function renderRecoveryNotice(
 ): Rendered {
   const wrap = (heading: string, paragraphs: string[]) =>
     `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#111827;">` +
-    `<p style="font-size:20px;font-weight:700;margin:0 0 16px;">Echo Grid</p>` +
+    `<p style="font-size:20px;font-weight:700;margin:0 0 16px;">Tentaship</p>` +
     `<h1 style="font-size:18px;margin:0 0 12px;">${escapeHtml(heading)}</h1>` +
     paragraphs
       .map((p) => `<p style="font-size:14px;line-height:1.5;margin:0 0 12px;">${p}</p>`)
@@ -72,43 +72,43 @@ export function renderRecoveryNotice(
   switch (kind) {
     case 'initiated':
       return {
-        subject: 'Account recovery started on your Echo Grid account',
+        subject: 'Account recovery started on your Tentaship account',
         html: wrap('Account recovery started', [
-          'Someone started the process to reset the password of your Echo Grid account.',
+          'Someone started the process to reset the password of your Tentaship account.',
           'If this was you, continue in the app. If it was not you, cancel it now: ' + cancel,
           'We will never ask you for a recovery code or a one-time code by email or text message.',
         ]),
-        sms: 'Echo Grid: account recovery was started on your account. If this was not you, use the cancel link we emailed you.',
+        sms: 'Tentaship: account recovery was started on your account. If this was not you, use the cancel link we emailed you.',
       };
     case 'hold_started': {
       const until = input.holdUntil
         ? input.holdUntil.toISOString().replace('T', ' ').slice(0, 16) + ' UTC'
         : 'in 24 hours';
       return {
-        subject: 'Your Echo Grid account recovery is on a 24-hour security hold',
+        subject: 'Your Tentaship account recovery is on a 24-hour security hold',
         html: wrap('Security hold started', [
           `For your protection this recovery cannot finish before ${escapeHtml(until)}.`,
           'If this was not you, cancel it now: ' + cancel,
         ]),
-        sms: 'Echo Grid: a recovery on your account is on a 24-hour security hold. If this was not you, use the cancel link we emailed you.',
+        sms: 'Tentaship: a recovery on your account is on a 24-hour security hold. If this was not you, use the cancel link we emailed you.',
       };
     }
     case 'cancelled':
       return {
-        subject: 'Your Echo Grid account recovery was cancelled',
+        subject: 'Your Tentaship account recovery was cancelled',
         html: wrap('Recovery cancelled', [
-          'The account recovery on your Echo Grid account was cancelled. Your password was not changed.',
+          'The account recovery on your Tentaship account was cancelled. Your password was not changed.',
         ]),
-        sms: 'Echo Grid: the account recovery on your account was cancelled. Your password was not changed.',
+        sms: 'Tentaship: the account recovery on your account was cancelled. Your password was not changed.',
       };
     case 'completed':
       return {
-        subject: 'Your Echo Grid password was reset',
+        subject: 'Your Tentaship password was reset',
         html: wrap('Password reset', [
-          'The password of your Echo Grid account was reset and every signed-in device was signed out.',
+          'The password of your Tentaship account was reset and every signed-in device was signed out.',
           'If this was not you, contact support immediately.',
         ]),
-        sms: 'Echo Grid: your account password was reset and all devices were signed out. If this was not you, contact support now.',
+        sms: 'Tentaship: your account password was reset and all devices were signed out. If this was not you, contact support now.',
       };
   }
 }
@@ -165,10 +165,10 @@ export function createRecoveryEmailChallengeDelivery(config: {
     const link = buildRecoveryEmailChallengeLink(config.webBaseUrl, attemptId, challengeId, proof);
     await config.email.send({
       to: recipient,
-      subject: 'Confirm your email to continue Echo Grid account recovery',
+      subject: 'Confirm your email to continue Tentaship account recovery',
       html:
         `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#111827;">` +
-        `<p style="font-size:14px;line-height:1.5;">Use this link to confirm your email address and continue recovering your Echo Grid account. It expires in 15 minutes.</p>` +
+        `<p style="font-size:14px;line-height:1.5;">Use this link to confirm your email address and continue recovering your Tentaship account. It expires in 15 minutes.</p>` +
         `<p><a href="${escapeHtml(link)}" style="color:#059669;">Confirm email</a></p>` +
         `<p style="font-size:13px;color:#6b7280;">If you did not ask for this, ignore this email and consider cancelling the recovery from the earlier notice.</p></div>`,
     });
