@@ -35,7 +35,6 @@ Last updated: 2026-12-06. Main at last inspection: `3f229ae`.
 | GLOBAL-LOGO-01..03 | Owner directive and Day/Night reference: preserve the original bubble outline, five dots and colours, without a rectangular background; use the shared transparent mark and appropriate OS icon derivatives. This is graphical presentation only, not BRAND-01. | 2026-12-06 | Owner authorized for development; no release |
 | CUSTOMER-AVATAR-01..02 | Collapse the customer avatar picker after save. Reopen with current selection; cancel preserves it, and a failed save leaves the picker open. Reuse the profile service. | 2026-12-06 | Owner authorized for development; no release |
 | CUSTOMER-WALLET-01..10 | Extend customer Cards with independent programme balances/progress, eligibility-backed offer discovery, coupon state/history, authorized redemption locations and cashier guidance. Preserve OD-37 designs and existing redemption authorization; no LP-08 or new settlement. | 2026-12-06 | Owner authorized for development; no release |
-
 | I18N-GLOBAL-01..20 | Owner-approved global language expansion, 40-language catalogue and four controlled batches. Reuse next-intl and existing preferences; no changes to currency, terms authority or activation. | 2026-12-06 | Batch 1 implementation under review: central registry, searchable current languages, load and persistence guards; no new language activated. |
 
 ## 3. Standing restrictions (apply to every item)
