@@ -1,11 +1,14 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import type { ConversationWithBusinessDto, MessageDto } from '@echo-grid-feedback/shared-types';
+import type { MessageDto } from '@echo-grid-feedback/shared-types';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { ApiError } from '@/lib/api-error';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { MessagesLoadFailure } from './messages-load-failure';
 import { ReplyForm } from './reply-form';
+import { MarkThreadRead } from './mark-thread-read';
+
+const INBOX = '/loyalty/dashboard/messages';
 
 interface CustomerMessagesPageProps {
   params: Promise<{ businessId: string }>;
@@ -42,26 +45,28 @@ export default async function CustomerMessagesPage({
 
   let messages: MessageDto[];
   try {
-    await customerApiFetch<ConversationWithBusinessDto>(threadPath, {}, loginNext);
+    await customerApiFetch(threadPath, { cache: 'no-store' }, loginNext);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       return (
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('emptyTitle')}</CardTitle>
-            <CardDescription>{t('emptyDescription')}</CardDescription>
-          </CardHeader>
-        </Card>
+        <div className="flex flex-col gap-4">
+          <Link href={INBOX} prefetch={false} className="text-sm underline">{t('backToInbox')}</Link>
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('emptyTitle')}</CardTitle>
+              <CardDescription>{t('emptyDescription')}</CardDescription>
+            </CardHeader>
+          </Card>
+        </div>
       );
     }
     return recover(error);
   }
 
   try {
-    await customerApiFetch(`${threadPath}/read`, { method: 'POST' }, loginNext);
     messages = await customerApiFetch<MessageDto[]>(
       `${threadPath}/messages?limit=${pageSize}&offset=${offset}`,
-      {},
+      { cache: 'no-store' },
       loginNext,
     );
   } catch (error) {
@@ -81,8 +86,11 @@ export default async function CustomerMessagesPage({
     throw error;
   }
 
+  const unreadMessageId = offset === 0 ? messages.find((m) => m.senderType === 'staff' && !m.readAt)?.id : undefined;
   return (
     <div className="flex flex-col gap-6">
+      {unreadMessageId && <MarkThreadRead businessId={businessId} unreadMessageId={unreadMessageId} />}
+      <Link href={INBOX} prefetch={false} className="self-start text-sm underline">{t('backToInbox')}</Link>
       <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
 
       <Card>
@@ -108,7 +116,7 @@ export default async function CustomerMessagesPage({
       </Card>
 
       <nav
-        aria-label="Message history pages"
+        aria-label={t('threadPages')}
         className="flex items-center justify-between gap-4 text-sm"
       >
         {offset > 0 ? (
@@ -116,7 +124,7 @@ export default async function CustomerMessagesPage({
             className="text-brand-700 underline"
             href={`${basePath}?offset=${Math.max(0, offset - pageSize)}`}
           >
-            Newer messages
+            {t('newerMessages')}
           </Link>
         ) : (
           <span />
@@ -126,7 +134,7 @@ export default async function CustomerMessagesPage({
             className="text-brand-700 underline"
             href={`${basePath}?offset=${offset + pageSize}`}
           >
-            Older messages
+            {t('olderMessages')}
           </Link>
         ) : (
           <span />

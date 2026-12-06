@@ -16,6 +16,8 @@ export interface WorkspaceNavItem {
   icon: LandingIconName;
   /** Shows an unread-count badge on this item, fed by the shared poller in lib/unread-store. */
   badgeSource?: UnreadSource;
+  /** An additional route owned by this item, for older deep-link URLs outside its subtree. */
+  activePathPattern?: string;
   /**
    * Navigate with a full page load instead of a client-side transition. A document's Permissions-Policy is fixed when
    * it loads, so a client-side transition into a page that needs the camera keeps the previous page's policy (camera
@@ -26,7 +28,11 @@ export interface WorkspaceNavItem {
 
 export function activeWorkspaceHref(pathname: string, items: WorkspaceNavItem[]) {
   return items
-    .filter((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
+    .filter((item) =>
+      pathname === item.href ||
+      pathname.startsWith(item.href + '/') ||
+      (item.activePathPattern !== undefined && new RegExp(item.activePathPattern).test(pathname)),
+    )
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 
@@ -78,6 +84,7 @@ export function WorkspaceNavigation({
   primaryCount = 4,
   primaryHrefs,
   menuHeader,
+  persistentDarkChrome = false,
   utilities,
 }: {
   items: WorkspaceNavItem[];
@@ -90,11 +97,14 @@ export function WorkspaceNavigation({
   /** Pins specific destinations to the mobile bar (in this order); the rest go to the Menu sheet. */
   primaryHrefs?: string[];
   menuHeader?: ReactNode;
+  /** Use the existing dark foreground tokens where the navigation chrome stays dark in Day mode. */
+  persistentDarkChrome?: boolean;
   utilities: ReactNode;
 }) {
   const pathname = usePathname();
   const active = activeWorkspaceHref(pathname, items);
   const more = moreLabel ?? menuLabel;
+  const chromeTheme = persistentDarkChrome ? { 'data-ws-theme': 'dark' } : {};
   const pinned = primaryHrefs
     ? primaryHrefs.flatMap((href) => items.filter((item) => item.href === href))
     : null;
@@ -183,7 +193,7 @@ export function WorkspaceNavigation({
 
   return (
     <>
-      <aside className={styles.sidebar}>
+      <aside className={styles.sidebar} {...chromeTheme}>
         <HomeLink className={styles.brand} href={home}>
           <Logo variant="dark" iconSize={35} />
         </HomeLink>
@@ -192,12 +202,12 @@ export function WorkspaceNavigation({
         <nav aria-label={menuLabel}>{links(items)}</nav>
         <div className={styles.utilities}>{utilities}</div>
       </aside>
-      <header className={styles.mobileHeader}>
+      <header className={styles.mobileHeader} {...chromeTheme}>
         <HomeLink href={home} aria-label={label}>
           <Logo variant="dark" iconSize={30} />
         </HomeLink>
       </header>
-      <nav className={styles.bottomNav} aria-label={label}>
+      <nav className={styles.bottomNav} aria-label={label} {...chromeTheme}>
         {links(primary)}
         <button
           ref={moreButton}

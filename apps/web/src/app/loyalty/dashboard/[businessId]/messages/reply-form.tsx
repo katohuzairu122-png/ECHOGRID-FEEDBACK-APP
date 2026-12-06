@@ -25,7 +25,7 @@ export function ReplyForm({ businessId }: ReplyFormProps) {
 
   return (
     <form ref={formRef} action={formAction} className="flex flex-col gap-2">
-      <Textarea name="body" rows={3} maxLength={5000} placeholder={t('replyPlaceholder')} required />
+      <Textarea name="body" rows={3} maxLength={5000} placeholder={t('replyPlaceholder')} aria-label={t('replyPlaceholder')} required />
       {state.error && (
         <p role="alert" className="text-sm text-danger">
           {state.error}
