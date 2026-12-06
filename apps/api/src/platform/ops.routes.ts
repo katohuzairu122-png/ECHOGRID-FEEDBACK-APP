@@ -36,7 +36,7 @@ platformOpsRoutes.use('*', authenticate, requirePlatformRole(['admin']));
 const DELIVERY_TEST_ALERT = Object.freeze({
   event: 'ops.delivery_test',
   severity: 'warning',
-  message: 'Echo Grid operations alert delivery test.',
+  message: 'Tentaship operations alert delivery test.',
   detail: Object.freeze({ source: 'platform_admin' }),
 } as const);
 

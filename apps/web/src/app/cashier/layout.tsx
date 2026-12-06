@@ -6,11 +6,11 @@ import { InstallCapture } from '@/components/cashier/install-capture';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 export const metadata: Metadata = {
-  title: 'Echo Grid Cashier',
+  title: 'Tentaship Cashier',
   description: 'Serve customers and handle loyalty at the counter.',
   // The cashier app installs as its own app: its own manifest, scope and start URL.
   manifest: '/cashier/manifest.webmanifest',
-  appleWebApp: { capable: true, title: 'Echo Grid Cashier', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Tentaship Cashier', statusBarStyle: 'default' },
   robots: { index: false, follow: false },
 };
 

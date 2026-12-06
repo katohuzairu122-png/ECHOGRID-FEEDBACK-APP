@@ -40,7 +40,8 @@ Status: REGISTERED (documentation only). Baseline: main `1af1d5b` (BCOMM-01 merg
 | TDP-02   | Campaign inventory and sponsorship (atomic allocation)                                      | TDP-01, TSH-03                                      |
 | TDP-03   | Collection and fulfillment verification                                                     | TDP-02                                              |
 | TDP-04   | Sponsor analytics and acceptance                                                            | TDP-03, TSH-07                                      |
-| BRAND-01 | Echo Grid -> Tentaship Controlled Naming Migration                                          | **REGISTERED — EXECUTION NOT AUTHORIZED**           |
+| BRAND-01 | Echo Grid -> Tentaship Controlled Naming Migration | Registered; backend execution remains unauthorized |
+| BRAND-01A | Complete user-facing Tentaship transition (presentation only) | Owner authorized 2026-12-06; see [boundary and audit](BRAND_01A_FRONTEND_PRESENTATION.md) |
 
 ### Proposed order and consolidation (to avoid fragmentation)
 

@@ -1,8 +1,8 @@
 {
-  "brand": "Echo Grid Cashier",
+  "brand": "Tentaship Cashier",
   "login": {
     "title": "Cashier sign-in",
-    "subtitle": "Use your Echo Grid staff account. This device gets its own cashier session.",
+    "subtitle": "Use your Tentaship staff account. This device gets its own cashier session.",
     "email": "Email",
     "password": "Password",
     "deviceLabel": "Device name (optional)",

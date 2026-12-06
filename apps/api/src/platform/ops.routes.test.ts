@@ -209,7 +209,7 @@ describe('POST /platform/ops/test-alert -- the dispatched alert', () => {
     expect(alertArg()).toEqual({
       event: 'ops.delivery_test',
       severity: 'warning',
-      message: 'Echo Grid operations alert delivery test.',
+      message: 'Tentaship operations alert delivery test.',
       detail: { source: 'platform_admin' },
     });
   });
@@ -253,7 +253,7 @@ describe('POST /platform/ops/test-alert -- no injection surface', () => {
     expect(alertArg()).toEqual({
       event: 'ops.delivery_test',
       severity: 'warning',
-      message: 'Echo Grid operations alert delivery test.',
+      message: 'Tentaship operations alert delivery test.',
       detail: { source: 'platform_admin' },
     });
 
@@ -269,7 +269,7 @@ describe('POST /platform/ops/test-alert -- no injection surface', () => {
     });
 
     expect(alertArg().severity).toBe('warning');
-    expect(alertArg().message).toBe('Echo Grid operations alert delivery test.');
+    expect(alertArg().message).toBe('Tentaship operations alert delivery test.');
   });
 
   it('is unaffected by a body that is not JSON at all', async () => {

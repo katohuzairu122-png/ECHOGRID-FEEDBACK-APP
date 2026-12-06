@@ -2,12 +2,12 @@ import type { MetadataRoute } from 'next';
 
 /**
  * The cashier app's web app manifest: its own identity, scope and start URL, so it installs as a separate app from the
- * main Echo Grid PWA and is confined to /cashier/. Icons reuse the existing brand icon routes (same mark, no new asset).
+ * main Tentaship PWA and is confined to /cashier/. Icons reuse the existing brand icon routes (same mark, no new asset).
  */
 export function cashierManifest(): MetadataRoute.Manifest {
   return {
-    name: 'Echo Grid Cashier',
-    short_name: 'Cashier',
+    name: 'Tentaship Cashier',
+    short_name: 'Tentaship',
     description: 'Serve customers and handle loyalty at the counter.',
     id: '/cashier',
     start_url: '/cashier/',

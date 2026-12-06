@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
   const automatic = isUserOwnNavigation(request);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Echo Grid Cashier</title></head>
+<meta name="robots" content="noindex"><title>Tentaship Cashier</title></head>
 <body style="font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;padding:16px;text-align:center">
 <form id="refresh" method="post" action="/cashier/session/refresh">
 <input type="hidden" name="next" value="${next}">
