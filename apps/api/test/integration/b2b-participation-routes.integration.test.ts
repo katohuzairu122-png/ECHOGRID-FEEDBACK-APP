@@ -117,6 +117,13 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     ids.bizB = (
       await repos.businesses.create({ name: 'B2B route B', slug: `b2b-route-b-${run}` })
     ).id;
+    for (const [key, price] of [['growth', 6000], ['starter', 3000]] as const) {
+      await client.query('INSERT INTO subscription_plans (key, name, price_monthly_cents) VALUES ($1,$1,$2) ON CONFLICT (key) DO NOTHING', [key, price]);
+    }
+    await client.query(
+      "INSERT INTO business_subscriptions (business_id, plan_id, status) SELECT unnest($1::uuid[]), id, 'active' FROM subscription_plans WHERE key='growth'",
+      [[ids.bizA, ids.bizB]],
+    );
     const branch = (
       await repos.branches.create({ businessId: ids.bizA, name: 'Branch', slug: `b2b-${run}` })
     ).id;
@@ -395,15 +402,15 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(audit.rows[0]).toMatchObject({ business_id: ids.bizA, entity_id: partnershipId });
   });
 
-  it('keeps administrator moderation available; new tenant messages need verification while history stays readable', async () => {
+  it('keeps administrator moderation available while unverified tenants cannot read private history', async () => {
     const partnership = await makePartnership();
     await client.query(
       `INSERT INTO b2b_messages (partnership_id, sender_business_id, sender_user_id, body) VALUES ($1,$2,$3,'synthetic partnership message')`,
       [partnership.partnershipId, ids.bizA, ids.ownerA],
     );
     const messagesPath = `/b2b/partnerships/${partnership.partnershipId}/messages`;
-    // History is preserved for an unverified business; a NEW message is refused until both partners are verified (OD-33).
-    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(200);
+    // Lifecycle actions and durable records remain; private detail needs current verification.
+    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(403);
     const unverified = await post(messagesPath, { token: token.ownerA!, businessId: ids.bizA, body: { body: 'synthetic new message' } });
     expect(unverified.status).toBe(403);
     expect(unverified.body.error?.code).toBe('B2B_VERIFICATION_REQUIRED');
@@ -423,7 +430,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
         })
       ).status,
     ).toBe(200);
-    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(200);
+    expect((await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA })).status).toBe(403);
 
     const terminate = await post(
       `/platform/b2b/partnerships/${partnership.partnershipId}/moderate`,
@@ -494,7 +501,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(actions.rows[0].count).toBe(1);
   });
 
-  it('OD-33 loss rule over HTTP: verified partners message; losing verification blocks new activity at once and keeps history and the business', async () => {
+  it('paid access over HTTP: downgrade and verification loss hide private content but preserve records', async () => {
     // Earlier cases in this file leave a suspended pair behind; end it so a fresh active partnership can exist.
     await client.query(
       `UPDATE b2b_partnerships SET status='terminated', suspended_at=NULL, suspended_by_user_id=NULL, suspension_reason=NULL,
@@ -514,14 +521,26 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     const sent = await post(messagesPath, { token: token.ownerA!, businessId: ids.bizA, body: { body: 'synthetic verified message' } });
     expect(sent.status).toBe(201);
 
+    const readA = () => get(messagesPath, { token: token.ownerA!, businessId: ids.bizA });
+    const readB = () => get(messagesPath, { token: token.ownerB!, businessId: ids.bizB });
+    expect((await readB()).status).toBe(200);
+    await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='starter') WHERE business_id=$1", [ids.bizB]);
+    expect(await readB()).toMatchObject({ status: 403, body: { error: { code: 'ENTITLEMENT_REQUIRED' } } });
+    expect(await readA()).toMatchObject({ status: 409, body: { error: { code: 'B2B_COUNTERPARTY_NOT_ENTITLED' } } });
+    expect((await get('/b2b/unread', { token: token.ownerB!, businessId: ids.bizB })).status).toBe(403);
+    await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='growth') WHERE business_id=$1", [ids.bizB]);
+    expect(JSON.stringify((await readB()).body.data)).toContain('synthetic verified message');
+
     // Verification is lost by the OTHER partner (revoked): new activity stops for both sides immediately.
     await client.query(`update business_verifications set state='revoked', version=version+1, verified_at=null, expires_at=null where business_id=$1`, [ids.bizB]);
     const blocked = await post(messagesPath, { token: token.ownerA!, businessId: ids.bizA, body: { body: 'synthetic blocked message' } });
     expect(blocked.status).toBe(403);
     expect(blocked.body.error?.code).toBe('B2B_VERIFICATION_REQUIRED');
     const history = await get(messagesPath, { token: token.ownerA!, businessId: ids.bizA });
-    expect(history.status).toBe(200); // the conversation is preserved
-    expect(JSON.stringify(history.body.data)).toContain('synthetic verified message');
+    expect(history.status).toBe(403);
+    expect(JSON.stringify(history.body)).not.toContain('synthetic verified message');
+    const preserved = await client.query('SELECT body FROM b2b_messages WHERE partnership_id=$1', [partnership.partnershipId]);
+    expect(preserved.rows).toEqual([{ body: 'synthetic verified message' }]);
     const [biz] = (await client.query('select status from businesses where id=$1', [ids.bizB])).rows;
     expect(biz.status).toBe('active'); // the account itself is untouched
   });
