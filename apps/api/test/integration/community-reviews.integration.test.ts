@@ -57,7 +57,8 @@ describe.skipIf(!process.env.DATABASE_URL)('Verified-purchase reviews (integrati
   it('lists only confirmed, unreviewed purchases, with no amounts or receipts', async () => {
     const list = await reviews.eligiblePurchases(c.buyer);
     expect(list.map((p) => p.purchaseId)).toEqual([purchases.buyer]);
-    expect(JSON.stringify(list)).not.toMatch(/123|RCPT|amount|reference/i);
+    // Check the projection itself; a legitimate random purchase UUID can contain '123'.
+    expect(Object.keys(list[0]!).sort()).toEqual(['branchName','businessHandle','businessName','occurredAt','purchaseId']);
     expect(await reviews.eligiblePurchases(c.lurker)).toEqual([]);
   });
 
