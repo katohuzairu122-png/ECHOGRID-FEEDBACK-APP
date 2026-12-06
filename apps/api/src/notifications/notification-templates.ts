@@ -58,8 +58,8 @@ function wrap(bodyHtml: string): string {
   return (
     `<div style="font-family:sans-serif;font-size:14px;color:#1a1a1a;line-height:1.5;">` +
     `<div style="padding-bottom:16px;margin-bottom:16px;border-bottom:2px solid #ecfdf5;">` +
-    `<span style="font-size:18px;font-weight:700;color:#0f172a;">Echo</span>` +
-    `<span style="font-size:18px;font-weight:700;color:#059669;">Grid</span>` +
+    `<span style="font-size:18px;font-weight:700;color:#0f172a;">Tenta</span>` +
+    `<span style="font-size:18px;font-weight:700;color:#059669;">ship</span>` +
     `</div>` +
     bodyHtml +
     `<div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;">` +

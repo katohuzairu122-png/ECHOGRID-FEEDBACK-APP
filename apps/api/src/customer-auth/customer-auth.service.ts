@@ -71,7 +71,7 @@ export class CustomerAuthService {
 
       await this.sms.send(
         phone,
-        `Your Echo Grid verification code is ${code}. It expires in 10 minutes.`,
+        `Your Tentaship verification code is ${code}. It expires in 10 minutes.`,
       );
     } catch (err) {
       // A failed database write or SMS delivery must not consume the user's

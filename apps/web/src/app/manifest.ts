@@ -10,7 +10,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   return {
     name: 'Tentaship',
     short_name: 'Tentaship',
-    description: 'One account. All your loyalties.',
+    description: 'One account. Every loyalty.',
     start_url: '/',
     scope: '/',
     theme_color: '#031824', // approved navy; the live browser chrome follows the Day/Night choice (ThemeProvider)

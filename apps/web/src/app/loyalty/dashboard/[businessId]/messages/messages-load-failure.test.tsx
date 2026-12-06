@@ -15,6 +15,7 @@ vi.mock('next-intl/server', async () => {
   };
 });
 vi.mock('@/lib/customer-api-client', () => ({ customerApiFetch: fetchThread }));
+vi.mock('./mark-thread-read', () => ({ MarkThreadRead: () => null }));
 vi.mock('./reply-form', () => ({ ReplyForm: () => <form aria-label="Reply" /> }));
 
 const page = () =>
@@ -88,12 +89,11 @@ describe('customer Messages inline recovery', () => {
   it('does not render stale messages or a reply form when the history load fails', async () => {
     fetchThread
       .mockResolvedValueOnce({})
-      .mockResolvedValueOnce(undefined)
       .mockRejectedValueOnce(new ApiError('unavailable', 500));
     renderWithIntl(await page());
     expect(screen.getByRole('alert')).toBeVisible();
     expect(screen.queryByRole('form', { name: 'Reply' })).not.toBeInTheDocument();
-    expect(fetchThread).toHaveBeenCalledTimes(3);
+    expect(fetchThread).toHaveBeenCalledTimes(2);
     expect(fetchThread.mock.lastCall?.[0]).toContain('offset=100');
   });
 });

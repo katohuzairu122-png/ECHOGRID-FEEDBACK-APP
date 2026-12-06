@@ -127,6 +127,30 @@ async function loadVerified(db: Database, ids: string[]): Promise<Map<string, Da
   return new Map(rows.filter((r) => r.at !== null && (r.exp === null || r.exp.getTime() > now)).map((r) => [r.id, r.at as Date]));
 }
 
+/** Optional inbox decoration from the same published, approved profiles. Never exposes draft or cross-business assets. */
+export async function loadPublishedBusinessLogos(db: Database, ids: string[]): Promise<Map<string, string>> {
+  if (ids.length === 0 || !(await tableExists(db, 'business_profile_revision_presentation'))) return new Map();
+  const rows = await db.select({ businessId: businesses.id, assetId: businessAssets.id })
+    .from(businessPublicProfiles)
+    .innerJoin(businessProfileRevisions, and(
+      eq(businessProfileRevisions.id, businessPublicProfiles.publishedRevisionId),
+      eq(businessProfileRevisions.businessId, businessPublicProfiles.businessId),
+    ))
+    .innerJoin(businesses, eq(businesses.id, businessPublicProfiles.businessId))
+    .innerJoin(businessProfileRevisionPresentation, and(
+      eq(businessProfileRevisionPresentation.revisionId, businessProfileRevisions.id),
+      eq(businessProfileRevisionPresentation.businessId, businesses.id),
+    ))
+    .innerJoin(businessAssets, and(
+      eq(businessAssets.id, businessProfileRevisionPresentation.logoAssetId),
+      eq(businessAssets.businessId, businesses.id),
+      eq(businessAssets.status, 'ready'),
+      eq(businessAssets.kind, 'profile_logo'),
+    ))
+    .where(and(publishedWhere, inArray(businesses.id, ids)));
+  return new Map(rows.map((r) => [r.businessId, r.assetId]));
+}
+
 /** Presentation rows exist only after migration 0134; until then every profile simply has none. */
 async function loadPresentation(db: Database, row: Row) {
   if (!(await tableExists(db, 'business_profile_revision_presentation'))) return null;

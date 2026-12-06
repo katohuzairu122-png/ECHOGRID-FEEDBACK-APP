@@ -32,5 +32,20 @@ export async function sendReplyAction(
   }
 
   revalidatePath(`/loyalty/dashboard/${businessId}/messages`);
+  revalidatePath('/loyalty/dashboard/messages');
   return { success: true };
+}
+
+/** Same authenticated customer/business boundary as the existing thread API. */
+export async function markCustomerConversationReadAction(businessId: string): Promise<boolean> {
+  if (typeof businessId !== 'string' || !/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(businessId)) return false;
+  const thread = `/loyalty/dashboard/${businessId}/messages`;
+  try {
+    await customerApiFetch(`/messaging/me/conversations/${businessId}/read`, { method: 'POST' }, thread);
+    revalidatePath('/loyalty/dashboard/messages');
+    return true;
+  } catch (err) {
+    rethrowControlFlow(err);
+    return false;
+  }
 }
