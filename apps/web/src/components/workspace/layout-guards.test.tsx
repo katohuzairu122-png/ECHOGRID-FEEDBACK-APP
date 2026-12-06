@@ -78,6 +78,8 @@ describe('authenticated workspace layout boundaries', () => {
     const { container } = renderWithIntl(await CustomerLayout({ children: null }));
     const sidebar = container.querySelector('aside nav')!;
     const mobile = screen.getByRole('navigation', { name: 'customer' });
+    expect(sidebar.parentElement).toHaveAttribute('data-ws-theme', 'dark');
+    expect(mobile).toHaveAttribute('data-ws-theme', 'dark');
     const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([

@@ -84,6 +84,7 @@ export function WorkspaceNavigation({
   primaryCount = 4,
   primaryHrefs,
   menuHeader,
+  persistentDarkChrome = false,
   utilities,
 }: {
   items: WorkspaceNavItem[];
@@ -96,11 +97,14 @@ export function WorkspaceNavigation({
   /** Pins specific destinations to the mobile bar (in this order); the rest go to the Menu sheet. */
   primaryHrefs?: string[];
   menuHeader?: ReactNode;
+  /** Use the existing dark foreground tokens where the navigation chrome stays dark in Day mode. */
+  persistentDarkChrome?: boolean;
   utilities: ReactNode;
 }) {
   const pathname = usePathname();
   const active = activeWorkspaceHref(pathname, items);
   const more = moreLabel ?? menuLabel;
+  const chromeTheme = persistentDarkChrome ? { 'data-ws-theme': 'dark' } : {};
   const pinned = primaryHrefs
     ? primaryHrefs.flatMap((href) => items.filter((item) => item.href === href))
     : null;
@@ -189,7 +193,7 @@ export function WorkspaceNavigation({
 
   return (
     <>
-      <aside className={styles.sidebar}>
+      <aside className={styles.sidebar} {...chromeTheme}>
         <HomeLink className={styles.brand} href={home}>
           <Logo variant="dark" iconSize={35} />
         </HomeLink>
@@ -198,12 +202,12 @@ export function WorkspaceNavigation({
         <nav aria-label={menuLabel}>{links(items)}</nav>
         <div className={styles.utilities}>{utilities}</div>
       </aside>
-      <header className={styles.mobileHeader}>
+      <header className={styles.mobileHeader} {...chromeTheme}>
         <HomeLink href={home} aria-label={label}>
           <Logo variant="dark" iconSize={30} />
         </HomeLink>
       </header>
-      <nav className={styles.bottomNav} aria-label={label}>
+      <nav className={styles.bottomNav} aria-label={label} {...chromeTheme}>
         {links(primary)}
         <button
           ref={moreButton}

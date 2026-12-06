@@ -52,6 +52,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           menuLabel={shell('menu')}
           moreLabel={shell('more')}
           closeLabel={shell('close')}
+          persistentDarkChrome
           primaryHrefs={[
             '/loyalty/dashboard/community',
             '/loyalty/dashboard/messages',
