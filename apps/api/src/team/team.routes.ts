@@ -49,8 +49,8 @@ async function sendInvite(c: Context<Env>, invitation: { email: string; id: stri
   const link = `${c.env.WEB_BASE_URL.replace(/\/$/, '')}/invite/${rawToken}`;
   await createEmailService(c.env.ENVIRONMENT, { apiKey: c.env.RESEND_API_KEY, fromAddress: c.env.RESEND_FROM_ADDRESS }).send({
     to: invitation.email,
-    subject: 'You have been invited to Echo Grid',
-    html: `<p>You have been invited to join an Echo Grid team.</p><p><a href="${link}">Accept invitation</a></p><p>This link expires in 7 days.</p>`,
+    subject: 'You have been invited to Tentaship',
+    html: `<p>You have been invited to join an Tentaship team.</p><p><a href="${link}">Accept invitation</a></p><p>This link expires in 7 days.</p>`,
   });
 }
 

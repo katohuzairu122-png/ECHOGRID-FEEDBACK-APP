@@ -42,8 +42,8 @@ function wrap(bodyHtml: string): string {
   return (
     `<div style="font-family:sans-serif;font-size:14px;color:#1a1a1a;line-height:1.5;">` +
     `<div style="padding-bottom:16px;margin-bottom:16px;border-bottom:2px solid #ecfdf5;">` +
-    `<span style="font-size:18px;font-weight:700;color:#0f172a;">Echo</span>` +
-    `<span style="font-size:18px;font-weight:700;color:#059669;">Grid</span>` +
+    `<span style="font-size:18px;font-weight:700;color:#0f172a;">Tenta</span>` +
+    `<span style="font-size:18px;font-weight:700;color:#059669;">ship</span>` +
     `</div>` +
     bodyHtml +
     `<div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;">` +
@@ -74,10 +74,10 @@ export function renderPasswordResetEmail(fullName: string, resetLink: string): R
   // escaping -- but it is still placed only in href/text positions, never
   // interpolated into an attribute that could break out of quoting.
   return {
-    subject: 'Reset your Echo Grid password',
+    subject: 'Reset your Tentaship password',
     html: wrap(
       `<p>Hi ${safeName},</p>` +
-        `<p>We received a request to reset the password for your Echo Grid account. ` +
+        `<p>We received a request to reset the password for your Tentaship account. ` +
         `Click the button below to choose a new one. This link expires in ` +
         `${PASSWORD_RESET_EXPIRY_MINUTES} minutes and can only be used once.</p>` +
         `<p style="margin:24px 0;">` +
@@ -104,13 +104,13 @@ export function renderPasswordResetEmail(fullName: string, resetLink: string): R
 export function renderPasswordChangedEmail(fullName: string): RenderedEmail {
   const safeName = escapeHtml(fullName);
   return {
-    subject: 'Your Echo Grid password was changed',
+    subject: 'Your Tentaship password was changed',
     html: wrap(
       `<p>Hi ${safeName},</p>` +
-        `<p>The password for your Echo Grid account was just changed, and you have been ` +
+        `<p>The password for your Tentaship account was just changed, and you have been ` +
         `signed out on every device.</p>` +
         `<p style="font-size:12px;color:#64748b;">If this was you, no action is needed. ` +
-        `If it wasn't, reset your password immediately from the Echo Grid login page and ` +
+        `If it wasn't, reset your password immediately from the Tentaship login page and ` +
         `contact your administrator.</p>`,
     ),
   };
@@ -119,10 +119,10 @@ export function renderPasswordChangedEmail(fullName: string): RenderedEmail {
 export function renderEmailVerificationEmail(fullName: string, verificationLink: string): RenderedEmail {
   const safeName = escapeHtml(fullName);
   return {
-    subject: 'Verify your Echo Grid business account',
+    subject: 'Verify your Tentaship business account',
     html: wrap(
       `<p>Hi ${safeName},</p>` +
-        `<p>Confirm this email address to activate your Echo Grid business account. This link expires in 60 minutes and can only be used once.</p>` +
+        `<p>Confirm this email address to activate your Tentaship business account. This link expires in 60 minutes and can only be used once.</p>` +
         `<p style="margin:24px 0;"><a href="${verificationLink}" style="display:inline-block;background:#059669;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:600;">Verify email</a></p>` +
         `<p style="font-size:12px;color:#64748b;">If you did not create this account, you can ignore this message.</p>`,
     ),

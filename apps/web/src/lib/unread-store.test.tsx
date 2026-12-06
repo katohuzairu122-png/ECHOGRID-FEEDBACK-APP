@@ -4,6 +4,7 @@ import { useState } from 'react';
 import {
   MAX_BACKOFF_MS,
   POLL_INTERVAL_MS,
+  refreshUnreadCount,
   resetUnreadStoreForTests,
   useUnreadCount,
   type UnreadSource,
@@ -171,6 +172,21 @@ describe('unread store', () => {
     unmount();
     await advance(POLL_INTERVAL_MS * 5);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('refreshes after a read even if a stale customer poll is in flight', async () => {
+    let finishStale!: (response: Response) => void;
+    fetchMock.mockImplementationOnce(() => new Promise<Response>((resolve) => { finishStale = resolve; }));
+    render(<Probe source="customer-messages" id="customer" />);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    fetchMock.mockResolvedValueOnce(json({ unreadMessages: 0 }));
+    refreshUnreadCount('customer-messages');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    finishStale(json({ unreadMessages: 3 }));
+    await flush();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(screen.getByTestId('customer')).toHaveTextContent('0');
+    expect(clearAppBadge).toHaveBeenCalled();
   });
 
   it('keeps the two sources independent', async () => {

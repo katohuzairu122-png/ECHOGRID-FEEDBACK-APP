@@ -290,7 +290,7 @@ test('F — legacy phone customer upgrades on the original identity with members
   );
   expect(message.status()).toBe(200);
   const delivery = (await message.json()).messages?.at(-1) as { subject?: string; html?: string } | undefined;
-  expect(delivery?.subject).toBe('Confirm your email to secure your existing Echo Grid account');
+  expect(delivery?.subject).toBe('Confirm your email to secure your existing Tentaship account');
   const proofLink = delivery?.html?.match(/href="([^"]+)"/)?.[1];
   expect(proofLink).toBeTruthy();
   await page.goto(proofLink!);

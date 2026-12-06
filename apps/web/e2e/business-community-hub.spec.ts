@@ -85,7 +85,7 @@ test('an owner lands on the Community hub; it is honest while Community is disab
   await expect(page.getByRole('heading', { name: 'Community', exact: true, level: 1 })).toBeVisible();
   await expect(page.getByTestId('community-business-name')).toHaveText(businessName);
   await expect(page.getByRole('heading', { name: 'One account. Every loyalty.' })).toBeVisible();
-  await expect(page.getByText('Connect with customers, grow your audience and build lasting relationships through the Echo Grid Community.')).toBeVisible();
+  await expect(page.getByText('Connect with customers, grow your audience and build lasting relationships through the Tentaship Community.')).toBeVisible();
 
   // Real rollout state: enrollment and the Feed are closed; only business publishing is open, because the local test API opens that single
   // control (see playwright.config.ts). Nothing else is shown as open or operational.

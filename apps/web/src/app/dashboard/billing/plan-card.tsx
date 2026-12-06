@@ -32,6 +32,7 @@ function usePlanCopy(plan: SubscriptionPlanDto) {
       return {
         name: plan.name === 'Free' ? t('free.name') : plan.name,
         description:
+          // Historical seed payload is still returned by existing installations.
           plan.description === 'Explore Echo Grid with a small monthly feedback allowance.'
             ? t('free.description')
             : plan.description,

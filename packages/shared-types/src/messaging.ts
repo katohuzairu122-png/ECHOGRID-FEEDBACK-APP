@@ -57,6 +57,7 @@ export const conversationWithBusinessSchema = conversationSchema.extend({
   business: z.object({
     id: z.uuid(),
     name: z.string(),
+    logoAssetId: z.uuid().nullable().optional(),
   }),
   unreadCount: z.number().int(),
 });

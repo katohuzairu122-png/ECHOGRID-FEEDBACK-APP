@@ -83,7 +83,7 @@ describe('manifest', () => {
   it('is an installable, cashier-scoped app identity', async () => {
     prod('cashier.echo-grid.uk');
     const manifest = await (await manifestGet()).json();
-    expect(manifest).toMatchObject({ name: 'Echo Grid Cashier', display: 'standalone', start_url: '/cashier/', scope: '/cashier/', id: '/cashier' });
+    expect(manifest).toMatchObject({ name: 'Tentaship Cashier', display: 'standalone', start_url: '/cashier/', scope: '/cashier/', id: '/cashier' });
     const sizes = manifest.icons.map((i: { sizes: string }) => i.sizes);
     expect(sizes).toEqual(expect.arrayContaining(['192x192', '512x512']));
   });
