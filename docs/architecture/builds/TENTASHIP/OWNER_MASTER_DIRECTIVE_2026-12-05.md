@@ -85,3 +85,8 @@ Faint locked navigation items; dashboard-overview capacity widget; RBAC-FIX-02; 
 
 ## 7. P0 repairs registered (alongside CASHIER-REPAIR-01)
 - CUSTOMER-CAMERA-REPAIR-01 and QR-SCAN-REPAIR-02: see `CUSTOMER_CAMERA_AND_QR_SCAN_REPAIR_2026-12-05.md`. Implemented locally; awaiting hosted CI, Owner merge, deployment and physical-device acceptance.
+
+
+## Supplement: I18N-GLOBAL-01..20 (Owner-approved 2026-12-06)
+
+The Owner approved implementation of the global language catalogue in four batches. Batch 1 centralizes and stabilizes existing availability (`en`, `es`, `fr`, `ar`); registering any other language does not activate it. The directive supersedes the earlier I18N-D01 roadmap names/codes where they differ. Release sequencing and outstanding gates are in [I18N-GLOBAL publication plan](I18N_GLOBAL_PUBLICATION_PLAN.md). No merge, deployment, shared migration, legal publication or additional language activation is authorized by this entry.

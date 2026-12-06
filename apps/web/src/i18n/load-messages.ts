@@ -1,4 +1,4 @@
-import type { Locale } from '@echo-grid-feedback/shared-types';
+import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 
 /**
  * Namespace files to load for every request (i18n & Multi-Currency Block 2).
@@ -37,7 +37,8 @@ type Messages = Record<string, unknown>;
  * a context module (every matching messages/<locale>/<namespace>.json file
  * gets bundled), not an arbitrary runtime path.
  */
-export async function loadMessages(locale: Locale): Promise<Messages> {
+export async function loadMessages(candidate: string): Promise<Messages> {
+  const locale = resolveSupportedLocale(candidate);
   const entries = await Promise.all(
     NAMESPACES.map(async (namespace) => {
       const mod = (await import(`../../messages/${locale}/${namespace}.json`)) as {

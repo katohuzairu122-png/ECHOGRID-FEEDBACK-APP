@@ -44,7 +44,11 @@
     "switchToNight": "Switch to Night mode"
   },
   "language": {
-    "label": "Language"
+    "label": "Language",
+    "search": "Search languages",
+    "closeSearch": "Close language search",
+    "noMatches": "No available languages match.",
+    "saveError": "Could not save the language. Try again."
   },
   "linkedAccounts": {
     "title": "Linked accounts",

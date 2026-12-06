@@ -1,0 +1,19 @@
+# I18N-GLOBAL-01..20: controlled language expansion
+
+Owner authorization: 2026-12-06, global internationalization directive and approval to begin Batch 1. Baseline `3f229ae`. The authoritative shared registry is `packages/shared-types/src/locale-registry.ts`. It contains 40 canonical entries. Active/available interface choices remain English, Spanish, French and Arabic. The other 36 are registered, not translated, not linguistically reviewed, not offered, and not valid API preference values. Existing locale bundles are not evidence of independent native-language review.
+
+| Batch | Scope | Status in this change |
+|---|---|---|
+| 1 | Central registry, stabilize English/Spanish/French/Arabic, safe per-locale loading and preference handling, searchable selector on public/customer surfaces | Implemented in this branch, with publication and regression tests |
+| 2 | Hindi, Urdu, Filipino, Bengali, Swahili, Luganda, Turkish, German, Portuguese, Russian, Indonesian and Simplified Chinese | Registered only; translation, persistence review, multiscript and browser acceptance pending |
+| 3 | 28 languages technically validated | Later batch; no new publication |
+| 4 | Complete initial 40 languages | Later batch; no new publication |
+
+`fil`, `zh-Hans` and `zh-Hant` are catalogue codes. Historical `tl` and `zh` were never accepted persisted choices; they do not become runtime aliases. The existing four API values, locale order, default, staff business defaults, cashier behavior and business timezone/currency remain unchanged. The visitor cookie and authenticated customer preference use existing stores. An authenticated write must succeed before the selector reports success, so a stale account preference cannot silently undo the selection. Work on independent staff, cashier and administrator preferences still needs reconciliation of the existing authoritative preference paths; there is no new store here.
+
+## Future publication checklist
+
+1. Translate every required namespace, verify ICU parsing, arguments, pluralization, link/token preservation and untranslated-value review. Do not place drafts in the runtime messages tree or make them selectable. Keep customer messages, listings, posts and other original content untouched; do not send them to a provider. No binding publication of unapproved legal translations; language choice never changes accepted document versions.
+2. Audit business defaults, customer preferences, users, network revision metadata, profile/category translations, approved legal/notification templates and API validation. Existing four-value constraints include `businesses_default_locale_check`, `customers_preferred_locale_check`, `business_category_translations_locale` and `business_profile_revision_translations_locale`; also inspect the pattern/length on user and network revision locale storage for script tags. Batch 1 needs no migration. Before enabling additional values, author and replay any additive widening separately on disposable PostgreSQL; no shared migration without Owner approval.
+3. Complete independent linguistic review and confirm appropriate licensed font fallback, shaping and contrast. Test localized layouts and tasks on desktop/mobile/tablet in both appearance modes. Verify language doesn't change business country, currency, timezone, subscription, entitlements, or telephone country defaults.
+4. Accept exact-head CI and confirm that the review branch loads only the selected locale's server message namespaces. Verify locale/cookie persistence, RTL, the four existing locale contracts, and targeted functional acceptance for each new language. Separate the readiness decision from Owner approval to activate or deploy. Catalogue metadata alone is not performance measurement, linguistic review or production acceptance.

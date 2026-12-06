@@ -44,7 +44,11 @@
     "switchToNight": "Passer au mode nuit"
   },
   "language": {
-    "label": "Langue"
+    "label": "Langue",
+    "search": "Rechercher une langue",
+    "closeSearch": "Fermer la recherche de langue",
+    "noMatches": "Aucune langue disponible ne correspond.",
+    "saveError": "Impossible d’enregistrer la langue. Réessayez."
   },
   "linkedAccounts": {
     "title": "Comptes liés",

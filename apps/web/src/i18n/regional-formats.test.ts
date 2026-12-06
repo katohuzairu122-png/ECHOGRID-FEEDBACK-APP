@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 
 /**
  * CCP-FINAL-07 (CONT-22): regional number, currency and date behaviour the screens rely on (they format through Intl with the business currency and timezone).
  * Kuwaiti dinar keeps its three decimals in every locale; zero-decimal currencies keep none; a date is shown in the BUSINESS timezone, not the browser's.
  */
-const LOCALES = ['en', 'ar', 'es', 'fr'] as const;
+const LOCALES = SUPPORTED_LOCALES;
 const digits = (s: string) => s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
 
 describe('currency fraction digits', () => {

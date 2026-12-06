@@ -6,7 +6,7 @@ import { AppError } from '../lib/errors';
 import { rateLimit } from '../middleware/rate-limit';
 import { getPublishedProfile, listPublishedProfiles } from '../business-profile/public-profile.read';
 import { isCardDesignsEnabled } from '../loyalty/card-design/card-design-flag';
-import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
+import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 
 /**
  * A11 public business directory (extends LANDING-ROLE-01, no second directory). Anonymous and read-only. Public discovery REQUIRES the business's explicit
@@ -21,7 +21,6 @@ export const publicBusinessDirectoryRoutes = new Hono<{ Bindings: Bindings }>();
 publicBusinessDirectoryRoutes.use('*', rateLimit('PUBLIC_RATE_LIMITER'));
 
 const MAX_SEARCH_LENGTH = 80;
-const localeOf = (raw: string | undefined) => ((SUPPORTED_LOCALES as readonly string[]).includes(raw ?? '') ? (raw as string) : 'en');
 
 publicBusinessDirectoryRoutes.get('/', async (c) => {
   const q = (c.req.query('q') ?? '').slice(0, MAX_SEARCH_LENGTH);
@@ -29,7 +28,7 @@ publicBusinessDirectoryRoutes.get('/', async (c) => {
   const category = /^[a-z0-9_]{2,80}$/.test(rawCategory) ? rawCategory : undefined;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const list = await listPublishedProfiles(db, { locale: localeOf(c.req.query('locale')), search: q, category });
+    const list = await listPublishedProfiles(db, { locale: resolveSupportedLocale(c.req.query('locale')), search: q, category });
     // Categories present in this result (from the authoritative taxonomy), so the landing page never invents a classification.
     const categories = [...new Map(list.flatMap((b) => (b.category ? [[b.category.key, b.category] as const] : []))).values()];
     c.header('Cache-Control', 'public, max-age=60');
@@ -42,7 +41,7 @@ publicBusinessDirectoryRoutes.get('/', async (c) => {
 publicBusinessDirectoryRoutes.get('/:handle', async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const profile = await getPublishedProfile(db, c.req.param('handle'), localeOf(c.req.query('locale')), { cardDesignsEnabled: isCardDesignsEnabled(c.env) });
+    const profile = await getPublishedProfile(db, c.req.param('handle'), resolveSupportedLocale(c.req.query('locale')), { cardDesignsEnabled: isCardDesignsEnabled(c.env) });
     if (!profile) throw new AppError('Not found.', 404, 'PROFILE_NOT_FOUND');
     c.header('Cache-Control', 'public, max-age=60');
     return ok(c, profile);

@@ -44,7 +44,11 @@
     "switchToNight": "Cambiar al modo noche"
   },
   "language": {
-    "label": "Idioma"
+    "label": "Idioma",
+    "search": "Buscar idiomas",
+    "closeSearch": "Cerrar la búsqueda de idiomas",
+    "noMatches": "Ningún idioma disponible coincide.",
+    "saveError": "No se pudo guardar el idioma. Inténtalo de nuevo."
   },
   "linkedAccounts": {
     "title": "Cuentas vinculadas",

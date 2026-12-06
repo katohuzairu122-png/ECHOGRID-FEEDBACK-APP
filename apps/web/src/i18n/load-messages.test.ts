@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 import { loadMessages } from './load-messages';
 
 const EXPECTED_NAMESPACES = [
@@ -54,7 +54,11 @@ describe('loadMessages', () => {
   );
 
   it('returns no namespaces beyond the expected set', async () => {
-    const messages = await loadMessages(SUPPORTED_LOCALES[0]);
+    const messages = await loadMessages(DEFAULT_LOCALE);
     expect(Object.keys(messages).sort()).toEqual([...EXPECTED_NAMESPACES].sort());
   });
+});
+
+it.each(['ur', 'zh-Hans', '../ar', '__proto__'])('loads the English bundle for unavailable or invalid locale %s', async (locale) => {
+  expect(await loadMessages(locale)).toEqual(await loadMessages('en'));
 });

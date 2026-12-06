@@ -1,5 +1,7 @@
 # I18N-D01 — Additional languages: publication runbook
 
+**Historical record.** The 2026-12-06 [I18N-GLOBAL publication plan](I18N_GLOBAL_PUBLICATION_PLAN.md) supersedes this roadmap and its earlier codes. Its descriptions of I18N-D01 represent the state at that time.
+
 Status: **PARTIALLY IMPLEMENTED.** The approved list, direction handling and a publication gate are in code. **No new language is published**, because none has a complete, reviewed translation set. This is deliberate (Owner ruling: do not publish incomplete translations or unapproved legal translations).
 
 Approved additional languages: Swahili `sw`, Luganda `lg`, Portuguese `pt`, German `de`, Italian `it`, Hindi `hi`, Urdu `ur`, Tagalog `tl`, Turkish `tr`, Mandarin Chinese `zh`, Hausa `ha`, Yoruba `yo`. RTL: Arabic (existing) and Urdu.
