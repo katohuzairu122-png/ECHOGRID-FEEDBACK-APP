@@ -195,6 +195,12 @@
       "cameraMissing": "Aucune caméra n’a été détectée. Utilisez un lecteur connecté ou le champ ci-dessous.",
       "cameraUnavailable": "La caméra n’a pas pu démarrer. Fermez les autres applications qui l’utilisent et réessayez, ou utilisez le champ ci-dessous.",
       "viewfinder": "Vue caméra pour scanner le code QR du client",
+      "counter": {
+        "callingCode": "Indicatif téléphonique",
+        "international": "+",
+        "phonePlaceholder": "Saisissez le numéro du client",
+        "finding": "Recherche du client…"
+      },
       "scanField": "Trouver un client : scanner ou saisir le numéro de téléphone",
       "scanFieldHint": "Utilisez un lecteur connecté ou la caméra, ou saisissez le numéro de téléphone du client avec l’indicatif du pays (par exemple +15551234567), puis appuyez sur Entrée.",
       "branchLabel": "Lieu",
@@ -245,6 +251,25 @@
         "needMore": "Encore {count} points nécessaires",
         "notMemberTitle": "Pas encore membre",
         "notMemberBody": "Ce client n’a pas rejoint ce commerce. Demandez-lui de scanner le code QR du commerce et de s’inscrire, puis scannez de nouveau son code QR."
+      },
+      "continuation": {
+        "membership": "Adhésion à ce commerce : {status}",
+        "noActions": "Aucune action n’est autorisée pour cette adhésion.",
+        "purchaseTitle": "Valider l’achat et créditer la progression de fidélité",
+        "purchaseHint": "Confirmez un achat réel. La progression suit les règles de fidélité du commerce.",
+        "amount": "Montant de l’achat",
+        "confirmPurchase": "Confirmer l’achat vérifié",
+        "rewardTitle": "Utiliser une récompense émise",
+        "rewardCode": "Code de récompense du client",
+        "reviewReward": "Vérifier la récompense",
+        "reviewedReward": "Code émis : <machine>{code}</machine>. Points de fidélité utilisés : {points}.",
+        "confirmReward": "Confirmer la remise de la récompense",
+        "orphanNote": "La régularisation des récompenses orphelines demande un consentement distinct. Demandez au client d’autoriser l’accès ; ce scan n’affiche aucune récompense orpheline.",
+        "return": "Revenir au service",
+        "status": {
+          "active": "active",
+          "none": "inactive"
+        }
       },
       "earned": {
         "title": "Récompenses gagnées",

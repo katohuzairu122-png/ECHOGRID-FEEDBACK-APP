@@ -195,6 +195,12 @@
       "cameraMissing": "No camera was found. Scan with a connected scanner or use the field below.",
       "cameraUnavailable": "The camera could not start. Close other apps using it and try again, or use the field below.",
       "viewfinder": "Camera view for scanning the customer QR code",
+      "counter": {
+        "callingCode": "Country calling code",
+        "international": "+",
+        "phonePlaceholder": "Enter customer’s phone number",
+        "finding": "Finding customer…"
+      },
       "scanField": "Find customer: scan, or enter phone number",
       "scanFieldHint": "Use a connected scanner or the camera, or type the customer’s phone number with country code (for example +15551234567), then press Enter.",
       "branchLabel": "Location",
@@ -245,6 +251,25 @@
         "needMore": "{count} more points needed",
         "notMemberTitle": "Not a member yet",
         "notMemberBody": "This customer has not joined this business. Ask them to scan the business QR code and join, then scan their QR code again."
+      },
+      "continuation": {
+        "membership": "Membership in this business: {status}",
+        "noActions": "No permitted actions for this membership.",
+        "purchaseTitle": "Validate purchase and grant loyalty progress",
+        "purchaseHint": "Confirm an actual purchase. Progress is calculated by the existing business loyalty policy.",
+        "amount": "Purchase amount",
+        "confirmPurchase": "Confirm verified purchase",
+        "rewardTitle": "Redeem an issued loyalty reward",
+        "rewardCode": "Customer’s reward code",
+        "reviewReward": "Review reward",
+        "reviewedReward": "Issued reward code: <machine>{code}</machine>. Loyalty points spent: {points}.",
+        "confirmReward": "Confirm reward handoff",
+        "orphanNote": "Orphan settlement is a separate consented workflow. Ask the customer to explicitly authorize access; this scan reveals no orphan rewards.",
+        "return": "Return to service",
+        "status": {
+          "active": "active",
+          "none": "not active"
+        }
       },
       "earned": {
         "title": "Earned rewards",

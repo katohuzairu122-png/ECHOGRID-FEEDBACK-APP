@@ -11,6 +11,7 @@ const m = vi.hoisted(() => ({
   ctx: vi.fn(),
   me: vi.fn(),
   refreshSession: vi.fn(),
+  pathname: '/cashier',
   redirect: vi.fn((to: string) => {
     throw Object.assign(new Error('NEXT_REDIRECT'), { digest: `NEXT_REDIRECT;replace;${to};307;` });
   }),
@@ -21,9 +22,10 @@ vi.mock('next/navigation', () => ({
   notFound: () => {
     throw new Error('NEXT_NOT_FOUND');
   },
-  usePathname: () => '/cashier',
+  usePathname: () => m.pathname,
 }));
-vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }));
+vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string, values?: { name?: string }) => values?.name ? `${k}: ${values.name}` : k }));
+vi.mock('@/components/theme/theme-toggle', () => ({ ThemeToggle: () => <button aria-label="Appearance" /> }));
 vi.mock('@/lib/cashier/session', () => ({
   getCashierRefreshToken: m.hasRefresh,
   getCashierAccessToken: m.hasAccess,
@@ -53,6 +55,7 @@ const redirected = async (p: Promise<unknown>) => p.then(() => null, (e: { diges
 beforeEach(() => {
   vi.clearAllMocks();
   vi.unstubAllEnvs();
+  m.pathname = '/cashier';
   m.hasRefresh.mockResolvedValue('refresh');
   m.hasAccess.mockResolvedValue('access');
   m.ctx.mockResolvedValue({ businessId: 'b', businessName: 'Cafe', branchId: null, branchName: null, deviceLabel: null });
@@ -266,14 +269,14 @@ describe('CASHIER-AUTH-02C: the header offers a branch switch only to an account
   it('a single-branch account sees its assigned branch and NO switch action', async () => {
     ctx({ canSwitchBranch: false });
     render(await CashierAppLayout({ children: null }));
-    expect(screen.getByText('Cafe · Main')).toBeInTheDocument();
+    expect(screen.getByRole('banner')).toHaveTextContent('Cafe · Main');
     expect(screen.queryByTestId('branch-switcher')).not.toBeInTheDocument();
   });
 
   it('a multi-branch account sees its current branch and the switch action, bound to that branch', async () => {
     ctx({ canSwitchBranch: true });
     render(await CashierAppLayout({ children: null }));
-    expect(screen.getByText('Cafe · Main')).toBeInTheDocument();
+    expect(screen.getByRole('banner')).toHaveTextContent('Cafe · Main');
     expect(screen.getByTestId('branch-switcher')).toHaveAttribute('data-current', 'b1');
   });
 
@@ -284,15 +287,34 @@ describe('CASHIER-AUTH-02C: the header offers a branch switch only to an account
   });
 });
 
-describe('CASHIER-FINAL-RECONCILIATION: the cashier navigation is Serve and Account only', () => {
+describe('CASHIER-UI-07: Serve, Redeem and This device are the only primary destinations', () => {
   const ctx = (over: Record<string, unknown>) => m.ctx.mockResolvedValue({ businessId: 'b', businessName: 'Cafe', branchId: 'b1', branchName: 'Main', deviceLabel: null, canSwitchBranch: false, ...over });
 
   it.each([{}, { branchId: null, branchName: null }])('offers no Invite tab and no other management destination (%o)', async (over) => {
     ctx(over);
     render(await CashierAppLayout({ children: null }));
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(expect.arrayContaining(['/cashier', '/cashier/account']));
-    expect(hrefs.filter((h) => h?.startsWith('/cashier'))).toEqual(['/cashier', '/cashier/account']);
+    expect(hrefs).toEqual(['/cashier', '/cashier/redeem', '/cashier/account']);
     expect(screen.queryByRole('link', { name: 'header.invite' })).not.toBeInTheDocument();
   });
+  it.each([
+    ['/cashier', 'header.serve'],
+    ['/cashier/redeem', 'header.redeem'],
+    ['/cashier/account', 'header.account'],
+  ])('exposes one current destination on %s', async (path, label) => {
+    m.pathname = path;
+    render(await CashierAppLayout({ children: null }));
+    expect(screen.getByRole('link', { current: 'page' })).toHaveAccessibleName(label);
+  });
+
+  it('renders the shared five-dot mark and session-derived identity without examples', async () => {
+    ctx({});
+    m.me.mockResolvedValue({ fullName: 'River Test Cashier' });
+    render(await CashierAppLayout({ children: null }));
+    expect(screen.getByRole('img', { name: 'Tentaship' }).querySelectorAll('circle')).toHaveLength(5);
+    expect(screen.getByText('Cafe', { exact: true })).toBeInTheDocument();
+    expect(screen.getByText('Main', { exact: true })).toBeInTheDocument();
+    expect(screen.getByText('header.signedInAs: River Test Cashier')).toBeInTheDocument();
+  });
+
 });

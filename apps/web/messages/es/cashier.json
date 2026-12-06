@@ -42,10 +42,33 @@
   },
   "redeem": {
     "title": "Canjear un código de recompensa",
-    "subtitle": "Escribe el código que muestra el cliente, revisa para qué es y confirma."
+    "subtitle": "Escanea el código de recompensa o introdúcelo manualmente. Revisa la recompensa antes de confirmar la entrega.",
+    "scanTitle": "Escanear un código de recompensa",
+    "entryTitle": "Introducir un código de recompensa",
+    "entryHint": "Usa un escáner conectado o escribe el código tal como aparece y selecciona Buscar.",
+    "reviewTitle": "Recompensa revisada",
+    "reviewPoints": "Puntos utilizados para esta recompensa: {points}.",
+    "invalidScan": "Este no es un código de recompensa. Escanea el código correcto o introdúcelo manualmente.",
+    "camera": {
+      "scanLarge": "Escanear",
+      "stop": "Detener la cámara",
+      "viewfinder": "Vista de la cámara para escanear un código de recompensa",
+      "insecure": "La cámara requiere una conexión segura. Introduce el código manualmente.",
+      "unsupported": "El escaneo con cámara no está disponible. Introduce el código manualmente.",
+      "cameraPolicy": "La cámara está bloqueada en esta página. Vuelve a cargarla o introduce el código manualmente.",
+      "cameraMissing": "No se encontró una cámara. Usa un escáner conectado o introduce el código manualmente.",
+      "cameraUnavailable": "No se pudo iniciar la cámara. Cierra otras aplicaciones que la usen o introduce el código manualmente.",
+      "cameraDenied": "No se pudo abrir la cámara. Permite el acceso o introduce el código manualmente.",
+      "cameraRequesting": "Esperando permiso para usar la cámara…",
+      "scanning": "Apunta la cámara hacia el código de recompensa.",
+      "scan": "Escanear"
+    }
   },
   "account": {
     "title": "Este dispositivo",
+    "sessionHeading": "Sesión de caja",
+    "sessionHint": "Consulta el negocio y la sucursal asignados a este dispositivo o administra su sesión de caja.",
+    "unavailable": "No disponible",
     "business": "Negocio",
     "branch": "Sucursal",
     "branchWide": "Todas las sucursales",

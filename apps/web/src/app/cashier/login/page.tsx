@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation';
 import { getCashierAccessToken, getCashierRefreshToken } from '@/lib/cashier/session';
 import { canPromoteCashierInstall } from '@/lib/cashier/host';
 import { CashierLoginForm } from './cashier-login-form';
+import { Logo } from '@/components/brand';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 /**
  * `reason` is set by the refresh handler when it could not restore a session: the form is then shown unconditionally,
@@ -14,5 +16,13 @@ export default async function CashierLoginPage({ searchParams }: { searchParams:
     if (await getCashierAccessToken()) redirect('/cashier');
     if (await getCashierRefreshToken()) redirect('/cashier/session/refresh');
   }
-  return <CashierLoginForm showInstall={canPromoteCashierInstall()} />;
+  return (
+    <>
+      <div className="flex items-center justify-between gap-3 px-3 pt-2">
+        <Logo iconSize={28} />
+        <ThemeToggle />
+      </div>
+      <CashierLoginForm showInstall={canPromoteCashierInstall()} />
+    </>
+  );
 }

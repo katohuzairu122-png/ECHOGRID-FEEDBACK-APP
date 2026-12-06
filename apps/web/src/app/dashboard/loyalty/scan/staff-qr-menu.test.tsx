@@ -352,3 +352,54 @@ describe('StaffQrMenu (cashier Serve customers)', () => {
     });
   });
 });
+
+describe('Dedicated counter presentation', () => {
+  it('does not assume a country; handles international paste, an explicit local prefix, and keyboard-emulated QR', async () => {
+    const serveAction = vi.fn<typeof staffUnifiedQrAction>().mockResolvedValue({ error: 'Not found', errorKind: 'memberNotFound' });
+    const user = userEvent.setup();
+    render(<StaffQrMenu presentation="cashier" contexts={[{ branchId: 'branch-7', branchName: 'Harbor' }]} serveAction={serveAction} />);
+    const field = screen.getByLabelText(/Find customer/i, { selector: 'input' });
+    const code = screen.getByRole('combobox', { name: 'Country calling code' });
+    expect(code).toHaveValue('');
+    expect(field).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByTestId('cashier-viewfinder')).toHaveAttribute('data-camera-state', 'idle');
+    expect(screen.getByRole('button', { name: 'Scan' })).toBeEnabled();
+    await user.type(field, '+971555123456{Enter}');
+    await screen.findByRole('alert');
+    await user.selectOptions(code, '256');
+    await user.clear(field);
+    await user.type(field, '700123456{Enter}');
+    await user.clear(field);
+    await user.type(field, 'signed.customer.qr{Enter}');
+    expect(serveAction.mock.calls.map(([, form]) => Object.fromEntries(form))).toEqual([
+      { operation: 'resolve', token: '+971555123456', branchId: 'branch-7', callingCode: '', identifierSource: 'manual' },
+      { operation: 'resolve', token: '700123456', branchId: 'branch-7', callingCode: '256', identifierSource: 'manual' },
+      { operation: 'resolve', token: 'signed.customer.qr', branchId: 'branch-7', callingCode: '', identifierSource: 'manual' },
+    ]);
+  });
+
+  it('releases the live counter camera on Stop and does not submit a synthetic value', async () => {
+    const serveAction = vi.fn<typeof staffUnifiedQrAction>();
+    const stopTrack = vi.fn();
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    const media = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices');
+    Object.defineProperty(navigator, 'mediaDevices', {
+      value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: stopTrack }] }) },
+      configurable: true,
+    });
+    try {
+      const user = userEvent.setup();
+      render(<StaffQrMenu presentation="cashier" contexts={[{ branchId: 'branch-7', branchName: 'Harbor' }]} serveAction={serveAction} />);
+      expect(screen.getByTestId('cashier-viewfinder')).toHaveAttribute('data-camera-state', 'idle');
+      await user.click(screen.getByRole('button', { name: 'Scan' }));
+      await user.click(await screen.findByRole('button', { name: 'Stop camera' }));
+      expect(screen.getByTestId('cashier-viewfinder')).toHaveAttribute('data-camera-state', 'idle');
+      expect(stopTrack).toHaveBeenCalledTimes(1);
+      expect(serveAction).not.toHaveBeenCalled();
+    } finally {
+      play.mockRestore();
+      if (media) Object.defineProperty(navigator, 'mediaDevices', media);
+      else Reflect.deleteProperty(navigator, 'mediaDevices');
+    }
+  });
+});

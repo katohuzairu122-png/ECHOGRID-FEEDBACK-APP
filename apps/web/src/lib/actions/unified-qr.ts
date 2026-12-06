@@ -11,8 +11,12 @@ import { getActiveBusiness } from '@/lib/business';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { classifyQrFailure, type StaffQrErrorKind } from '@/lib/qr-failure';
 import { classifyCashierInput } from '@/lib/cashier-identifier';
+import { withCallingCode } from '@/lib/cashier/calling-code';
+import { isCashierSurface } from '@/lib/cashier/surface';
 
 export type { StaffQrErrorKind };
+
+const IDENTIFICATION_TIMEOUT_MS = 12_000;
 
 /** The member's card at the scanning business, as the API returns it to staff who may serve loyalty. First name only; never an id or contact detail. */
 export interface StaffCustomerCardDto {
@@ -53,7 +57,7 @@ export interface StaffQrState {
 
 // Scope selectors are untrusted input. Tenant middleware validates both the
 // active business grant and any branch grant on every API request.
-async function resolve(token: string, branchId: string, expectedBusinessId?: string) {
+async function resolve(token: string, branchId: string, expectedBusinessId?: string, signal?: AbortSignal) {
   const business = await getActiveBusiness();
   if (!business || (expectedBusinessId && business.id !== expectedBusinessId)) {
     throw new ApiError(
@@ -69,6 +73,7 @@ async function resolve(token: string, branchId: string, expectedBusinessId?: str
   };
   const result = await apiFetch<StaffQrResult>('/loyalty/actions/resolve-customer', {
     ...scope,
+    ...(signal ? { signal } : {}),
     method: 'POST',
     body: JSON.stringify({ customerQrToken: token }),
   });
@@ -103,10 +108,18 @@ export async function resolveStaffQrAction(
   _prev: StaffQrState,
   form: FormData,
 ): Promise<StaffQrState> {
+  let deadline: AbortSignal | undefined;
   try {
-    // One field for a scanner, paste or typing. Only a signed QR token or a phone number with its country code
-    // is accepted; nothing else is guessed (see classifyCashierInput).
-    const input = classifyCashierInput(String(form.get('token') ?? ''));
+    // Native form data is authoritative for the typed number and explicitly selected prefix.
+    // Resolve it here under the existing cashier boundary, never by rewriting the input during
+    // browser submit. Camera input stays raw, and the classifier never rewrites signed tokens.
+    const raw = String(form.get('token') ?? '');
+    const prefix = form.get('callingCode');
+    const input = classifyCashierInput(
+      isCashierSurface() && form.get('identifierSource') === 'manual' && typeof prefix === 'string'
+        ? withCallingCode(raw, prefix)
+        : raw,
+    );
     if (input.kind === 'invalid') {
       return {
         error:
@@ -120,8 +133,10 @@ export async function resolveStaffQrAction(
 
     if (input.kind === 'phone') {
       const scope = await businessScope(branchId);
+      deadline = AbortSignal.timeout(IDENTIFICATION_TIMEOUT_MS);
       const lookup = await apiFetch<LookupCustomerResultDto>('/loyalty/actions/lookup-customer', {
         ...scope,
+        signal: deadline,
         method: 'POST',
         body: JSON.stringify({ phone: input.value }),
       });
@@ -134,7 +149,8 @@ export async function resolveStaffQrAction(
     }
 
     const token = input.value;
-    const { result, scope } = await resolve(token, branchId);
+    deadline = AbortSignal.timeout(IDENTIFICATION_TIMEOUT_MS);
+    const { result, scope } = await resolve(token, branchId, undefined, deadline);
     return {
       result,
       token,
@@ -149,6 +165,11 @@ export async function resolveStaffQrAction(
           : crypto.randomUUID(),
     };
   } catch (err) {
+    // Only identification reads use this deadline. Purchase and redemption retain their existing write semantics.
+    if (deadline?.aborted) {
+      rethrowControlFlow(err);
+      return { error: 'Customer identification timed out. Try again.', errorKind: 'unavailable' };
+    }
     return failure(err);
   }
 }

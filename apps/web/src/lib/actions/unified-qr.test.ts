@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const mocks = vi.hoisted(() => ({ api: vi.fn(), business: vi.fn() }));
+const mocks = vi.hoisted(() => ({ api: vi.fn(), business: vi.fn(), cashier: vi.fn() }));
+vi.mock('@/lib/cashier/surface', () => ({ isCashierSurface: mocks.cashier }));
 vi.mock('@/lib/api-client', async () => ({
   apiFetch: mocks.api,
   ...(await import('@/lib/api-error')),
@@ -28,6 +29,7 @@ function form(values: Record<string, string>) {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.business.mockResolvedValue({ id: 'business' });
+  mocks.cashier.mockReturnValue(false);
   mocks.api.mockResolvedValue(result);
 });
 describe('scanner and paste input cleaning', () => {
@@ -76,6 +78,28 @@ describe('phone lookup (D-C2)', () => {
     expect(state.purchaseRequestKey).toBeTruthy();
   });
 
+  it('applies only the explicitly selected cashier prefix from native form data', async () => {
+    mocks.cashier.mockReturnValue(true);
+    await resolveStaffQrAction({}, form({
+      token: '(202) 555-0100', callingCode: '1', identifierSource: 'manual', branchId: 'branch',
+    }));
+    expect(mocks.api).toHaveBeenCalledWith('/loyalty/actions/lookup-customer', expect.objectContaining({
+      body: JSON.stringify({ phone: '+12025550100' }), businessId: 'business', branchId: 'branch',
+    }));
+  });
+
+  it.each([[true, 'camera'], [false, 'manual']] as const)(
+    'does not apply the prefix for cashier=%s source=%s',
+    async (cashier, identifierSource) => {
+      mocks.cashier.mockReturnValue(cashier);
+      const state = await resolveStaffQrAction({}, form({
+        token: '2025550100', callingCode: '1', identifierSource,
+      }));
+      expect(state.errorKind).toBe('phoneCountryCode');
+      expect(mocks.api).not.toHaveBeenCalled();
+    },
+  );
+
   it('does not guess a country code and makes no request', async () => {
     const state = await resolveStaffQrAction({}, form({ operation: 'resolve', token: '5551234567' }));
     expect(state.errorKind).toBe('phoneCountryCode');
@@ -100,6 +124,27 @@ describe('phone lookup (D-C2)', () => {
     );
     expect(state.result).toEqual(result);
     expect(state.lookup).toBeUndefined();
+  });
+
+  it.each([
+    ['+15551234567', '/loyalty/actions/lookup-customer'],
+    ['signed.customer.qr', '/loyalty/actions/resolve-customer'],
+  ])('gives identification requests a bounded timeout for %s', async (input, path) => {
+    const controller = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
+    try {
+      mocks.api.mockImplementationOnce(async (_path: string, init: RequestInit) => {
+        expect(init.signal).toBe(controller.signal);
+        controller.abort(new DOMException('fixture timeout', 'TimeoutError'));
+        init.signal?.throwIfAborted();
+      });
+      const state = await resolveStaffQrAction({}, form({ operation: 'resolve', token: input }));
+      expect(timeout).toHaveBeenCalledExactlyOnceWith(12_000);
+      expect(mocks.api).toHaveBeenCalledWith(path, expect.objectContaining({ signal: controller.signal }));
+      expect(state).toEqual({ error: 'Customer identification timed out. Try again.', errorKind: 'unavailable' });
+    } finally {
+      timeout.mockRestore();
+    }
   });
 
   it('surfaces a miss with its own error kind', async () => {

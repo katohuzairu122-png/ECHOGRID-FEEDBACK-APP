@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { CashierShell } from '@/components/cashier/cashier-shell';
+import styles from '@/components/cashier/cashier-task.module.css';
 import { getCashierContext } from '@/lib/cashier/session';
 import { cashierLogoutAction } from '@/lib/cashier/actions';
 import { CashierInstall } from '@/components/cashier/cashier-install';
@@ -10,36 +11,54 @@ async function AccountScreen() {
   const t = await getTranslations('cashier.account');
   if (!ctx) return null;
   const row = (label: string, value: string) => (
-    <div className="flex justify-between gap-4 py-2">
-      <dt className="text-neutral-500">{label}</dt>
-      <dd className="text-end font-medium">{value}</dd>
+    <div className={styles.detailRow}>
+      <dt>{label}</dt>
+      <dd><bdi>{value}</bdi></dd>
     </div>
   );
   return (
-    <section className="space-y-6">
-      <h1 className="text-xl font-bold">{t('title')}</h1>
-      <dl className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white px-4 text-sm">
-        {row(t('business'), ctx.businessName ?? '')}
-        {row(t('branch'), ctx.branchName ?? t('branchWide'))}
-        {row(t('device'), ctx.deviceLabel ?? t('noDevice'))}
-      </dl>
-      <div className="space-y-2">
-        <h2 className="font-semibold">{t('install.title')}</h2>
-        <CashierInstall
-          copy={{
-            button: t('install.button'),
-            installed: t('install.installed'),
-            ios: t('install.ios'),
-            manual: t('install.manual'),
-          }}
-        />
+    <section className={styles.taskPage}>
+      <header className={styles.pageHeading}>
+        <h1>{t('title')}</h1>
+        <p>{t('sessionHint')}</p>
+      </header>
+      <div className={styles.grid}>
+        <section className={styles.panel} aria-labelledby="cashier-device-session-heading">
+          <h2 className={styles.panelHeading} id="cashier-device-session-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="4" width="18" height="12" rx="2" /><path d="M12 16v4m-4 0h8" />
+            </svg>
+            <span>{t('sessionHeading')}</span>
+          </h2>
+          <dl className={styles.details}>
+            {row(t('business'), ctx.businessName ?? t('unavailable'))}
+            {row(t('branch'), ctx.branchName ?? t(ctx.branchId ? 'unavailable' : 'branchWide'))}
+            {row(t('device'), ctx.deviceLabel ?? t('noDevice'))}
+          </dl>
+          <form action={cashierLogoutAction} className={styles.actions}>
+            <Button type="submit" variant="outline" className={styles.taskAction}>
+              {t('signOut')}
+            </Button>
+            <p className={styles.muted}>{t('signOutHint')}</p>
+          </form>
+        </section>
+        <section className={styles.panel} aria-labelledby="cashier-device-install-heading">
+          <h2 className={styles.panelHeading} id="cashier-device-install-heading">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" />
+            </svg>
+            <span>{t('install.title')}</span>
+          </h2>
+          <CashierInstall
+            copy={{
+              button: t('install.button'),
+              installed: t('install.installed'),
+              ios: t('install.ios'),
+              manual: t('install.manual'),
+            }}
+          />
+        </section>
       </div>
-      <form action={cashierLogoutAction} className="space-y-2">
-        <Button type="submit" variant="secondary" className="min-h-12 w-full">
-          {t('signOut')}
-        </Button>
-        <p className="text-sm text-neutral-600">{t('signOutHint')}</p>
-      </form>
     </section>
   );
 }

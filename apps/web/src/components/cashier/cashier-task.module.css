@@ -1,0 +1,127 @@
+/* Scoped to the dedicated cashier variants. Brand and appearance are inherited
+   from the platform workspace; no independent cashier theme is introduced. */
+.taskPage {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  min-width: 0;
+}
+.pageHeading {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.pageHeading h1 {
+  color: var(--ws-text, #031824);
+  font-size: clamp(1.25rem, 2.35vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pageHeading p,
+.muted {
+  color: var(--ws-text-muted, #475569);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.grid {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(1rem, 2.6vw, 2rem);
+  min-width: 0;
+}
+@media (min-width: 48rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.panel,
+.continuation {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  padding: clamp(1rem, 2.15vw, 1.75rem);
+  border: 1px solid var(--ws-border, #dbe6ec);
+  border-color: color-mix(in srgb, var(--ws-border, #dbe6ec) 80%, var(--ws-mint, #25e9b0));
+  border-radius: var(--ws-radius, 20px);
+  background: var(--ws-surface, white);
+  color: var(--ws-text, #031824);
+  box-shadow: var(--ws-glow, 0 3px 14px #16375305);
+  overflow-wrap: anywhere;
+}
+.continuation { scroll-margin-block: 1rem; }
+.panelHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  font-size: clamp(1rem, 1.6vw, 1.23rem);
+  line-height: 1.35;
+  font-weight: 650;
+}
+.panelHeading svg { color: var(--ws-accent-text, #047857); flex: none; }
+.panelHeading span { min-width: 0; }
+.details {
+  display: grid;
+  min-width: 0;
+  border-block: 1px solid var(--ws-border-soft, #eef2f6);
+}
+.detailRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 0.75rem;
+  padding-block: 0.85rem;
+}
+.detailRow + .detailRow { border-block-start: 1px solid var(--ws-border-soft, #eef2f6); }
+.detailRow dt { color: var(--ws-text-muted, #475569); }
+.detailRow dd { min-width: 0; text-align: end; font-weight: 600; }
+.actions {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.actions > form { min-width: 0; }
+.taskAction {
+  width: 100%;
+  height: auto;
+  min-height: 3.25rem;
+  padding-block: 0.75rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  text-align: center;
+}
+.field {
+  height: auto;
+  min-height: 3.25rem;
+  font-size: 1rem;
+}
+.stepPanel {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  border: 1px solid var(--ws-border, #dbe6ec);
+  border-radius: calc(var(--ws-radius, 20px) * 0.75);
+  padding: clamp(0.8rem, 1.7vw, 1.4rem);
+  background: var(--ws-surface-2, #f8fafc);
+}
+.status {
+  color: var(--ws-accent-text, #047857);
+  font-weight: 600;
+}
+.alert {
+  color: var(--color-danger, #b91c1c);
+  font-size: 0.9rem;
+}
+.returnAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--ws-accent-text, #047857);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
