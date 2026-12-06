@@ -16,6 +16,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { entitledCommercialBusinesses, isCommercialEntitled, requireCommercialPair } from './b2b-commercial-entitlement';
 import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -28,8 +29,8 @@ const denied = () =>
   );
 const conflict = (code: string, message: string) => new AppError(message, 409, code);
 
-/** `write` (new messages, proposals, responses) also needs BOTH partners currently verified (OD-33 loss rule); `read` keeps history available without it. */
-async function activePartnership(tx: Tx, businessId: string, partnershipId: string, mode: 'read' | 'write' = 'write') {
+/** Private detail checks the current pair; a lifecycle exit does not grant private reads. */
+async function activePartnership(tx: Tx, businessId: string, partnershipId: string, mode: 'read' | 'write' | 'exit' = 'write') {
   const [row] = await tx
     .select()
     .from(b2bPartnerships)
@@ -62,7 +63,8 @@ async function activePartnership(tx: Tx, businessId: string, partnershipId: stri
       ),
     );
   if (eligible.length !== 2) throw denied();
-  if (mode === 'write') {
+  if (mode !== 'exit') {
+    await requireCommercialPair(tx, businessId, row.businessAId === businessId ? row.businessBId : row.businessAId);
     await requireAuthoritativeB2bVerification(tx, row.businessAId);
     await requireAuthoritativeB2bVerification(tx, row.businessBId);
   }
@@ -198,8 +200,15 @@ export class B2bActivitiesService {
 
   async unreadMessageCounts(businessId: string, userId: string) {
     await this.db.transaction((tx) => requireActiveBusiness(tx, businessId));
-    return this.db
-      .select({ partnershipId: b2bMessages.partnershipId, count: sql<number>`count(*)::int` })
+    if (!(await isCommercialEntitled(this.db, businessId))) {
+      throw new AppError('Your plan does not include this feature.', 403, 'ENTITLEMENT_REQUIRED');
+    }
+    const rows = await this.db
+      .select({
+        partnershipId: b2bMessages.partnershipId,
+        count: sql<number>`count(*)::int`,
+        counterparty: sql<string>`CASE WHEN ${b2bPartnerships.businessAId} = ${businessId} THEN ${b2bPartnerships.businessBId} ELSE ${b2bPartnerships.businessAId} END`,
+      })
       .from(b2bMessages)
       .innerJoin(b2bPartnerships, eq(b2bPartnerships.id, b2bMessages.partnershipId))
       .leftJoin(
@@ -217,7 +226,10 @@ export class B2bActivitiesService {
           sql`${b2bMessages.senderBusinessId} <> ${businessId}`,
         ),
       )
-      .groupBy(b2bMessages.partnershipId);
+      .groupBy(b2bMessages.partnershipId, b2bPartnerships.businessAId, b2bPartnerships.businessBId);
+    const allowed = await entitledCommercialBusinesses(this.db, [businessId, ...rows.map((row) => row.counterparty)]);
+    if (!allowed.has(businessId)) return [];
+    return rows.filter((row) => allowed.has(row.counterparty)).map(({ partnershipId, count }) => ({ partnershipId, count }));
   }
 
   async createProposal(input: {
@@ -288,7 +300,7 @@ export class B2bActivitiesService {
         .for('update')
         .limit(1);
       if (!proposal) throw missing();
-      const relationship = await activePartnership(tx, input.businessId, proposal.partnershipId);
+      const relationship = await activePartnership(tx, input.businessId, proposal.partnershipId, input.outcome === 'accepted' ? 'write' : 'exit');
       if (proposal.proposerBusinessId === input.businessId) throw denied();
       if (proposal.status !== 'pending')
         throw conflict('B2B_PROPOSAL_STATE_CONFLICT', 'Only a pending proposal can be answered.');
@@ -341,7 +353,7 @@ export class B2bActivitiesService {
         .for('update')
         .limit(1);
       if (!proposal) throw missing();
-      const relationship = await activePartnership(tx, input.businessId, proposal.partnershipId);
+      const relationship = await activePartnership(tx, input.businessId, proposal.partnershipId, 'exit');
       if (proposal.status !== 'pending')
         throw conflict(
           'B2B_PROPOSAL_STATE_CONFLICT',
@@ -388,6 +400,19 @@ export class B2bActivitiesService {
         .orderBy(desc(b2bProposals.createdAt), desc(b2bProposals.id))
         .limit(limit)
         .offset(offset);
+    });
+  }
+
+  /** Minimal management facts kept available so a downgrade never traps a pending proposal. */
+  async listProposalExits(businessId: string, partnershipId: string, limit: number, offset: number) {
+    return this.db.transaction(async (tx) => {
+      await activePartnership(tx, businessId, partnershipId, 'exit');
+      return tx.select({
+        id: b2bProposals.id,
+        canWithdraw: sql<boolean>`${b2bProposals.proposerBusinessId} = ${businessId}`,
+      }).from(b2bProposals)
+        .where(and(eq(b2bProposals.partnershipId, partnershipId), eq(b2bProposals.status, 'pending')))
+        .orderBy(desc(b2bProposals.createdAt), desc(b2bProposals.id)).limit(limit).offset(offset);
     });
   }
 

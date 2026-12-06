@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { previewEntry, previewSearch, PREVIEW_SUMMARY_MAX } from './b2b-preview-allowlist';
+import { previewEntry, previewSearch } from './b2b-preview-allowlist';
 
 const full = {
   businessId: 'b1', handle: 'h'.repeat(22), categoryId: 'c1', category: 'Cafe', revisionId: 'rev-secret', displayName: 'Bad Cafe',
@@ -11,7 +11,7 @@ const full = {
 describe('B2B free preview allowlist (adversarial)', () => {
   const p = previewEntry(full) as Record<string, unknown>;
   it('keeps exactly the approved preview fields', () => {
-    expect(Object.keys(p).sort()).toEqual(['available', 'businessId', 'category', 'categoryId', 'displayName', 'handle', 'locations', 'publishedAt', 'summary']);
+    expect(Object.keys(p).sort()).toEqual(['businessId', 'category', 'categoryId', 'displayName', 'handle', 'locations', 'publishedAt']);
   });
   it('drops every commercial and internal field, including ones the service may add later', () => {
     const json = JSON.stringify(p);
@@ -20,16 +20,19 @@ describe('B2B free preview allowlist (adversarial)', () => {
   it('keeps only coarse location fields', () => {
     expect(p.locations).toEqual([{ kind: 'branch', city: 'Calgary', region: 'AB', countryCode: 'CA' }]);
   });
-  it('a long summary cannot carry the full description in disguise', () => {
-    const q = previewEntry({ ...full, summary: 'x'.repeat(5000) }) as { summary: string };
-    expect(q.summary.length).toBeLessThanOrEqual(PREVIEW_SUMMARY_MAX);
+  it('never exposes free-form summaries or a private-action availability signal', () => {
+    const q = previewEntry({ ...full, summary: 'Contact sales@example.com', available: true });
+    expect(q).not.toHaveProperty('summary');
+    expect(q).not.toHaveProperty('available');
   });
   it('is hostile-input safe: prototype keys, missing locations and null summary', () => {
     expect(previewEntry({ handle: 'h', __proto__: { description: 'x' }, locations: null } as never)).toEqual({ handle: 'h', locations: [] });
     expect(() => previewEntry({ locations: [null as never] })).not.toThrow();
   });
   it('search projects every entry and passes navigation data through', () => {
-    const r = previewSearch({ data: [full, full], categories: [{ id: 'c1' }], page: { limit: 50, offset: 0, hasMore: false } });
+    const raw = { data: [full, full], categories: [{ id: 'c1' }], page: { limit: 50, offset: 0, hasMore: false }, privateMetadata: 'secret' };
+    const r = previewSearch(raw);
+    expect(r).not.toHaveProperty('privateMetadata');
     expect(r.categories).toEqual([{ id: 'c1' }]);
     expect(r.page).toEqual({ limit: 50, offset: 0, hasMore: false });
     expect(r.data.every((e) => !('description' in e) && !('websiteUrl' in e))).toBe(true);

@@ -1,5 +1,8 @@
 {
   "dashboard": {
+    "commercialLocked": "El acceso comercial requiere Growth o Business.",
+    "upgradeGrowth": "Cambiar a Growth",
+    "partnerUnavailable": "Este negocio no está disponible para interacciones privadas en este momento.",
     "title": "Red empresarial",
     "description": "Encuentra empresas elegibles y gestiona tus alianzas.",
     "participation": "Participación",

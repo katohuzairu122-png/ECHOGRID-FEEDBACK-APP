@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
-import { apiFetch } from '@/lib/api-client';
+import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import {
@@ -39,6 +39,8 @@ export default async function PartnershipWorkspacePage({
     return <p role="alert">Business Network access is not available for your role.</p>;
   const { partnershipId } = await params;
   const t = await getTranslations('b2b.conversation');
+  const dashboard = await getTranslations('b2b.dashboard');
+  const canManage = access.permissions.has('b2b:manage');
   const filter = await searchParams;
   let messages: Message[] = [];
   let nextMessageCursor: { before: string; beforeId: string } | null = null;
@@ -48,6 +50,9 @@ export default async function PartnershipWorkspacePage({
   const proposalOffset = Number.isSafeInteger(proposalOffsetValue) && proposalOffsetValue >= 0 && proposalOffsetValue <= 100_000 ? proposalOffsetValue : 0;
   let marketingPreference: PartnerMarketingPreference | null = null;
   let unavailable = false;
+  let commercialError: string | undefined;
+  let exits: { id: string; canWithdraw: boolean }[] = [];
+  let exitsHaveMore = false;
   try {
     const [messageResult, proposalResult] = await Promise.all([
       apiFetch<{ data: Message[]; page: { nextCursor: { before: string; beforeId: string } | null } }>(
@@ -62,8 +67,17 @@ export default async function PartnershipWorkspacePage({
     nextMessageCursor = messageResult.page.nextCursor;
     proposals = proposalResult.data;
     proposalsHaveMore = proposalResult.page.hasMore;
-  } catch {
+  } catch (error) {
     unavailable = true;
+    commercialError = error instanceof ApiError ? error.code : undefined;
+    if (canManage) {
+      const result = await apiFetch<{ data: typeof exits; page: { hasMore: boolean } }>(
+        `/b2b/partnerships/${partnershipId}/proposal-exits?limit=20&offset=${proposalOffset}`,
+        { businessId: business.id },
+      ).catch(() => null);
+      exits = result?.data ?? [];
+      exitsHaveMore = result?.page.hasMore ?? false;
+    }
   }
   if (!unavailable) {
     try {
@@ -89,10 +103,27 @@ export default async function PartnershipWorkspacePage({
         </p>
       )}
       {unavailable ? (
+        <>
         <p role="status">
-          Partnership messaging is unavailable. It requires an active partnership and messaging
-          permission.
+          {commercialError === 'ENTITLEMENT_REQUIRED' ? (
+            <>{dashboard('commercialLocked')} <Link href="/dashboard/billing" className="underline">{dashboard('upgradeGrowth')}</Link></>
+          ) : commercialError === 'B2B_COUNTERPARTY_NOT_ENTITLED' ? dashboard('partnerUnavailable') : dashboard('readUnavailable')}
         </p>
+        {(exits.length > 0 || proposalOffset > 0) && <section className="rounded-xl border p-5">
+          <h2>{t('proposals')}</h2>
+          <ul className="grid gap-2">
+            {exits.map((proposal) => <li key={proposal.id}>
+              <form action={b2bProposalAction.bind(null, proposal.canWithdraw ? 'withdraw' : 'decline', proposal.id, partnershipId)}>
+                <button className="rounded border px-3 py-2">{t(proposal.canWithdraw ? 'withdraw' : 'declined')} · {proposal.id.slice(0, 8)}</button>
+              </form>
+            </li>)}
+          </ul>
+          <nav aria-label={t('proposals')} className="mt-3 flex gap-3">
+            {proposalOffset > 0 && <Link href={`?proposalOffset=${Math.max(0, proposalOffset - 20)}`}>{t('previousPage')}</Link>}
+            {exitsHaveMore && <Link href={`?proposalOffset=${proposalOffset + 20}`}>{t('nextPage')}</Link>}
+          </nav>
+        </section>}
+        </>
       ) : (
         <>
           {marketingPreference && (

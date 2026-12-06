@@ -32,7 +32,8 @@ export default async function BusinessNetworkProfilePage({
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  if (!(await getMyAccess()).permissions.has('b2b:view'))
+  const access = await getMyAccess();
+  if (!access.permissions.has('b2b:view'))
     return <p role="alert">Business Network access is not available for your role.</p>;
   const { handle } = await params;
   let profile: Profile;
@@ -43,6 +44,7 @@ export default async function BusinessNetworkProfilePage({
   } catch {
     notFound();
   }
+  const plan = await apiFetch<{ allowed: boolean }>('/b2b/commercial-access', { businessId: business.id }).catch(() => null);
   const t = await getTranslations('b2b.dashboard');
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
@@ -60,7 +62,7 @@ export default async function BusinessNetworkProfilePage({
             <ul className="mt-2 list-inside list-disc">
               {profile.locations.map((location, index) => (
                 <li key={`${location.label}-${index}`}>
-                  {location.label} ·{' '}
+                  {location.label ? `${location.label} · ` : ''}
                   {[location.city, location.region, location.countryCode]
                     .filter(Boolean)
                     .join(', ')}
@@ -81,7 +83,7 @@ export default async function BusinessNetworkProfilePage({
             </a>
           </p>
         )}
-        <form
+        {plan?.allowed && access.permissions.has('b2b:manage') && <form
           action={createB2bRequestAction.bind(null, profile.handle)}
           className="mt-6 grid gap-2"
         >
@@ -96,7 +98,10 @@ export default async function BusinessNetworkProfilePage({
           <button className="justify-self-start rounded bg-slate-900 px-4 py-2 text-white">
             {t('sendRequest')}
           </button>
-        </form>
+        </form>}
+        {plan?.allowed === false && (
+          <p className="mt-4">{t('commercialLocked')} <Link href="/dashboard/billing" className="underline">{t('upgradeGrowth')}</Link></p>
+        )}
         <form
           action={reportB2bItemAction.bind(
             null,

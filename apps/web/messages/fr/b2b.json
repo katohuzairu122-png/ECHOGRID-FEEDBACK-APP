@@ -1,5 +1,8 @@
 {
   "dashboard": {
+    "commercialLocked": "L’accès commercial nécessite Growth ou Business.",
+    "upgradeGrowth": "Passer à Growth",
+    "partnerUnavailable": "Cette entreprise n’est pas disponible pour les échanges privés actuellement.",
     "title": "Réseau professionnel",
     "description": "Trouvez des entreprises admissibles et gérez vos partenariats.",
     "participation": "Participation",

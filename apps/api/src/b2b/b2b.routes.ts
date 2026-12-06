@@ -18,7 +18,7 @@ import { B2bDiscoveryService } from './b2b-discovery.service';
 import { B2bParticipationService } from './b2b-participation.service';
 import { B2B_RESEARCH_RESPONSE_CONSENT_VERSION, B2bResearchService } from './b2b-research.service';
 import { B2bPartnerMarketingService } from './b2b-partner-marketing.service';
-import { assertCounterpartyEntitled, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
+import { assertCounterpartyEntitled, entitledCommercialBusinesses, hasFullDirectoryAccess, requireCommercialCaller, requireCommercialPartnership } from './b2b-commercial-entitlement';
 import { previewEntry, previewSearch } from './b2b-preview-allowlist';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
@@ -31,7 +31,19 @@ type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
  */
 export const b2bRoutes = new Hono<Env>();
 
-b2bRoutes.use('*', authenticate, resolveTenantContext, requireBusinessWideAccess);
+b2bRoutes.use('*', async (c, next) => {
+  c.header('Cache-Control', 'private, no-store');
+  await next();
+}, authenticate, resolveTenantContext, requireBusinessWideAccess);
+
+b2bRoutes.get('/commercial-access', requirePermission('b2b:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(c, { allowed: await hasFullDirectoryAccess(c.env, db, c.get('businessId')) });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
 
 /** Research invitation preference only. This does not grant access to surveys, responses, or published results. */
 b2bRoutes.get('/research/preference', requirePermission('b2b:view'), async (c) => {
@@ -86,7 +98,7 @@ const researchResponseSchema = z
   })
   .strict();
 
-b2bRoutes.get('/research/requests', requirePermission('b2b:view'), async (c) => {
+b2bRoutes.get('/research/requests', requirePermission('b2b:view'), requireCommercialCaller(), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     c.header('Cache-Control', 'no-store');
@@ -99,7 +111,7 @@ b2bRoutes.get('/research/requests', requirePermission('b2b:view'), async (c) => 
   }
 });
 
-b2bRoutes.post('/research/requests/:id/responses', requirePermission('b2b:manage'), async (c) => {
+b2bRoutes.post('/research/requests/:id/responses', requirePermission('b2b:manage'), requireCommercialCaller(), async (c) => {
   const requestId = c.req.param('id');
   if (!z.string().uuid().safeParse(requestId).success)
     throw new AppError('Research request not found.', 404, 'B2B_RESEARCH_REQUEST_NOT_FOUND');
@@ -168,6 +180,7 @@ b2bRoutes.get(
 b2bRoutes.post(
   '/partnerships/:id/marketing-preference/opt-in',
   requirePermission('b2b:manage'),
+  requireCommercialPartnership(),
   async (c) => {
     const partnershipId = c.req.param('id');
     if (!z.string().uuid().safeParse(partnershipId).success) {
@@ -422,8 +435,15 @@ for (const direction of ['incoming', 'outgoing'] as const) {
         offset,
       });
       const hasMore = rows.length > limit;
+      const me = c.get('businessId');
+      const page = rows.slice(0, limit);
+      const allowed = await entitledCommercialBusinesses(db, [me, ...page.flatMap((request) => [request.requesterBusinessId, request.targetBusinessId])]);
+      // Keep IDs/status and actionability for rejection/cancellation, without private notes.
+      const data = page.map((request) => allowed.has(request.requesterBusinessId) && allowed.has(request.targetBusinessId)
+        ? request
+        : { ...request, reason: null, responseNote: null });
       c.header('Cache-Control', 'no-store');
-      return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore } });
+      return ok(c, { data, page: { limit, offset, hasMore } });
     } finally {
       c.executionCtx.waitUntil(close());
     }
@@ -460,7 +480,7 @@ b2bRoutes.post('/partnership-requests/:id/reject', requirePermission('b2b:manage
       ...(body.note === undefined ? {} : { note: body.note }),
     });
     c.header('Cache-Control', 'no-store');
-    return ok(c, result.request);
+    return ok(c, { id: result.request.id, status: result.request.status });
   } finally {
     c.executionCtx.waitUntil(close());
   }
@@ -475,7 +495,7 @@ b2bRoutes.post('/partnership-requests/:id/cancel', requirePermission('b2b:manage
       requestId: c.req.param('id'),
     });
     c.header('Cache-Control', 'no-store');
-    return ok(c, result);
+    return ok(c, { id: result.id, status: result.status });
   } finally {
     c.executionCtx.waitUntil(close());
   }
@@ -585,7 +605,7 @@ b2bRoutes.get('/notifications', requirePermission('b2b:view'), async (c) => {
   }
 });
 
-b2bRoutes.get('/unread', requirePermission('b2b:message'), async (c) => {
+b2bRoutes.get('/unread', requirePermission('b2b:message'), requireCommercialCaller(), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const data = await new B2bActivitiesService(db).unreadMessageCounts(
@@ -614,7 +634,7 @@ b2bRoutes.post('/notifications/:id/read', requirePermission('b2b:view'), async (
   }
 });
 
-b2bRoutes.get('/partnerships/:id/messages', requirePermission('b2b:message'), async (c) => {
+b2bRoutes.get('/partnerships/:id/messages', requirePermission('b2b:message'), requireCommercialCaller(), async (c) => {
   const params = new URL(c.req.url).searchParams;
   const pagination = parseListPagination(params, 100);
   const before = params.get('before') ?? undefined;
@@ -669,7 +689,7 @@ b2bRoutes.post('/partnerships/:id/messages', requirePermission('b2b:message'), r
   }
 });
 
-b2bRoutes.get('/partnerships/:id/proposals', requirePermission('b2b:view'), async (c) => {
+b2bRoutes.get('/partnerships/:id/proposals', requirePermission('b2b:view'), requireCommercialCaller(), async (c) => {
   const pagination = parseListPagination(new URL(c.req.url).searchParams, 100);
   const limit = pagination.limit ?? 20;
   const offset = pagination.offset ?? 0;
@@ -688,6 +708,19 @@ b2bRoutes.get('/partnerships/:id/proposals', requirePermission('b2b:view'), asyn
     c.executionCtx.waitUntil(close());
   }
 });
+b2bRoutes.get('/partnerships/:id/proposal-exits', requirePermission('b2b:manage'), async (c) => {
+  const pagination = parseListPagination(new URL(c.req.url).searchParams, 100);
+  const limit = pagination.limit ?? 20;
+  const offset = pagination.offset ?? 0;
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const rows = await new B2bActivitiesService(db).listProposalExits(c.get('businessId'), c.req.param('id'), limit + 1, offset);
+    return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore: rows.length > limit } });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
 b2bRoutes.post('/partnerships/:id/proposals', requirePermission('b2b:manage'), requireCommercialPartnership(), async (c) => {
   const body = await parseJsonBody(c.req.raw, proposalSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -726,15 +759,13 @@ b2bRoutes.post('/proposals/:id/accept', requirePermission('b2b:manage'), require
 b2bRoutes.post('/proposals/:id/decline', requirePermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    return ok(
-      c,
-      await new B2bActivitiesService(db).respondProposal({
+    const proposal = await new B2bActivitiesService(db).respondProposal({
         businessId: c.get('businessId'),
         userId: c.get('userId'),
         proposalId: c.req.param('id'),
         outcome: 'declined',
-      }),
-    );
+      });
+    return ok(c, { id: proposal.id, status: proposal.status });
   } finally {
     c.executionCtx.waitUntil(close());
   }
@@ -743,14 +774,12 @@ b2bRoutes.post('/proposals/:id/decline', requirePermission('b2b:manage'), async 
 b2bRoutes.post('/proposals/:id/withdraw', requirePermission('b2b:manage'), async (c) => {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    return ok(
-      c,
-      await new B2bActivitiesService(db).withdrawProposal({
+    const proposal = await new B2bActivitiesService(db).withdrawProposal({
         businessId: c.get('businessId'),
         userId: c.get('userId'),
         proposalId: c.req.param('id'),
-      }),
-    );
+      });
+    return ok(c, { id: proposal.id, status: proposal.status });
   } finally {
     c.executionCtx.waitUntil(close());
   }

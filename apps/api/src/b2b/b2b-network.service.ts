@@ -11,6 +11,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { entitledCommercialBusinesses, requireCommercialPair } from './b2b-commercial-entitlement';
 import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
 export const B2B_REQUESTS_PER_LOCAL_DAY = 10;
@@ -247,6 +248,7 @@ export class B2bNetworkService {
       return await this.db.transaction(async (tx) => {
         const requesterTimezone = await requireActiveParticipant(tx, input.requesterBusinessId);
         await requireActiveParticipant(tx, input.targetBusinessId);
+        await requireCommercialPair(tx, input.requesterBusinessId, input.targetBusinessId);
         const [existingKey] = await tx
           .select()
           .from(b2bPartnershipRequests)
@@ -512,7 +514,11 @@ export class B2bNetworkService {
         });
         return { kind: 'expired' as const };
       }
-      await requireActiveParticipant(tx, located.requesterBusinessId);
+      if (input.outcome === 'accepted') {
+        await requireActiveParticipant(tx, located.requesterBusinessId);
+        await requireAuthoritativeB2bVerification(tx, located.requesterBusinessId);
+        await requireCommercialPair(tx, input.businessId, located.requesterBusinessId);
+      }
       const [a, b] = await lockPair(tx, located.requesterBusinessId, located.targetBusinessId);
       const [row] = await tx
         .update(b2bPartnershipRequests)
@@ -809,11 +815,13 @@ export class B2bNetworkService {
       (request.requesterBusinessId !== businessId && request.targetBusinessId !== businessId)
     )
       throw notFound();
-    return this.db
+    const events = await this.db
       .select()
       .from(b2bPartnershipRequestEvents)
       .where(eq(b2bPartnershipRequestEvents.requestId, requestId))
       .orderBy(b2bPartnershipRequestEvents.createdAt, b2bPartnershipRequestEvents.id);
+    const allowed = await entitledCommercialBusinesses(this.db, [request.requesterBusinessId, request.targetBusinessId]);
+    return allowed.size === 2 ? events : events.map((event) => ({ ...event, metadata: {} }));
   }
 
   async partnershipHistory(businessId: string, partnershipId: string) {

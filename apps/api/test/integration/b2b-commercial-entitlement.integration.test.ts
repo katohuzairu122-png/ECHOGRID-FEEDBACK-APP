@@ -59,8 +59,9 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B commercial entitlement (integrat
     return { status: r.status, body: await r.json() };
   };
 
-  it('flag off: nothing changes for any plan', async () => {
-    for (const k of Object.keys(biz) as (keyof typeof biz)[]) expect((await post(appFor(biz[k], 'caller'), '/x')).status).toBe(200);
+  it('keeps the commercial boundary when general rollout enforcement is off', async () => {
+    for (const k of ['growth', 'business'] as const) expect((await post(appFor(biz[k], 'caller'), '/x')).status).toBe(200);
+    for (const k of ['starter', 'free', 'expired'] as const) expect((await post(appFor(biz[k], 'caller'), '/x')).status).toBe(403);
   });
   it('flag on: Growth and Business pass; Starter, Free and an expired trial get ENTITLEMENT_REQUIRED', async () => {
     for (const k of ['growth', 'business'] as const) expect((await post(appFor(biz[k], 'caller'), '/x', 'true')).status).toBe(200);
@@ -74,11 +75,11 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B commercial entitlement (integrat
   it('the downgraded party is told only that its plan lacks the feature (never the counterparty plan)', async () => {
     expect(await post(appFor(biz.starter, 'partnership'), `/p/${pGrowthStarter}`, 'true')).toEqual({ status: 403, body: { code: 'ENTITLEMENT_REQUIRED' } });
   });
-  it('counterparty assertion for a new request mirrors the same rule and is a no-op while enforcement is off', async () => {
+  it('counterparty assertion for a new request mirrors the same rule even while general enforcement is off', async () => {
     const db = buildDb(admin) as never;
     await expect(assertCounterpartyEntitled({ ENTITLEMENT_ENFORCEMENT_ENABLED: 'true' } as never, db, biz.starter)).rejects.toMatchObject({ code: 'B2B_COUNTERPARTY_NOT_ENTITLED' });
     await expect(assertCounterpartyEntitled({ ENTITLEMENT_ENFORCEMENT_ENABLED: 'true' } as never, db, biz.business)).resolves.toBeUndefined();
-    await expect(assertCounterpartyEntitled({} as never, db, biz.starter)).resolves.toBeUndefined();
+    await expect(assertCounterpartyEntitled({} as never, db, biz.starter)).rejects.toMatchObject({ code: 'B2B_COUNTERPARTY_NOT_ENTITLED' });
   });
   it('unknown or foreign partnership id falls through to the service (no entitlement leak about other businesses)', async () => {
     expect((await post(appFor(biz.growth, 'partnership'), `/p/${crypto.randomUUID()}`, 'true')).status).toBe(200);
@@ -89,12 +90,12 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B commercial entitlement (integrat
     expect([has('starter'), has('growth'), has('business')]).toEqual([false, true, true]);
   });
 
-  it('B2B-EXT-05A: full directory detail only for entitled callers; everyone else gets the free preview; nothing changes while enforcement is off', async () => {
+  it('B2B-EXT-05A: full directory detail only for entitled callers; everyone else gets the free preview; the generic rollout flag does not open detail', async () => {
     const db = buildDb(admin) as never;
     const on = { ENTITLEMENT_ENFORCEMENT_ENABLED: 'true' } as never;
     expect(await hasFullDirectoryAccess(on, db, biz.growth)).toBe(true);
     expect(await hasFullDirectoryAccess(on, db, biz.business)).toBe(true);
     for (const k of ['starter', 'free', 'expired'] as const) expect(await hasFullDirectoryAccess(on, db, biz[k]), k).toBe(false);
-    expect(await hasFullDirectoryAccess({} as never, db, biz.starter)).toBe(true);
+    expect(await hasFullDirectoryAccess({} as never, db, biz.starter)).toBe(false);
   });
 });
