@@ -1058,6 +1058,20 @@
       "when": 1796551180936,
       "tag": "0150_b2b_commercial_catalogue",
       "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1796551632779,
+      "tag": "0151_b2b_commercial_contacts",
+      "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1796551661301,
+      "tag": "0152_b2b_inquiry_threads",
+      "breakpoints": true
     }
   ]
 }

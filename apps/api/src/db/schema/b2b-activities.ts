@@ -13,6 +13,7 @@ import { sql } from 'drizzle-orm';
 import { businesses } from './businesses';
 import { users } from './users';
 import { b2bPartnerships } from './b2b-network';
+import { b2bInquiries } from './b2b-inquiries';
 
 /** Business-scoped in-app inbox. It cannot deliver email, SMS, push, or customer advertising. */
 export const b2bNotifications = pgTable(
@@ -35,11 +36,11 @@ export const b2bNotifications = pgTable(
     index('b2b_notifications_recipient_created_idx').on(t.recipientBusinessId, t.createdAt),
     check(
       'b2b_notifications_event_type_valid',
-      sql`${t.eventType} IN ('request_received','request_accepted','request_rejected','request_cancelled','request_expired','partnership_established','partnership_terminated','message_received','proposal_received','proposal_responded','moderation_action')`,
+      sql`${t.eventType} IN ('request_received','request_accepted','request_rejected','request_cancelled','request_expired','partnership_established','partnership_terminated','message_received','proposal_received','proposal_responded','moderation_action','inquiry_received','inquiry_reply','inquiry_closed')`,
     ),
     check(
       'b2b_notifications_resource_type_valid',
-      sql`${t.resourceType} IN ('request','partnership','message','proposal','moderation')`,
+      sql`${t.resourceType} IN ('request','partnership','message','proposal','moderation','inquiry')`,
     ),
     check(
       'b2b_notifications_subject_length',
@@ -74,9 +75,8 @@ export const b2bMessages = pgTable(
   'b2b_messages',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    partnershipId: uuid('partnership_id')
-      .notNull()
-      .references(() => b2bPartnerships.id, { onDelete: 'restrict' }),
+    partnershipId: uuid('partnership_id').references(() => b2bPartnerships.id, { onDelete: 'restrict' }),
+    inquiryId: uuid('inquiry_id').references(() => b2bInquiries.id, { onDelete: 'restrict' }),
     senderBusinessId: uuid('sender_business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'restrict' }),
@@ -88,6 +88,8 @@ export const b2bMessages = pgTable(
   },
   (t) => [
     index('b2b_messages_conversation_idx').on(t.partnershipId, t.createdAt, t.id),
+    index('b2b_messages_inquiry_idx').on(t.inquiryId, t.createdAt, t.id),
+    check('b2b_messages_conversation_scope', sql`(${t.partnershipId} IS NULL) <> (${t.inquiryId} IS NULL)`),
     check('b2b_messages_body_length', sql`char_length(btrim(${t.body})) BETWEEN 1 AND 4000`),
   ],
 );
@@ -98,9 +100,8 @@ export const b2bMessageReads = pgTable(
     messageId: uuid('message_id')
       .notNull()
       .references(() => b2bMessages.id, { onDelete: 'restrict' }),
-    partnershipId: uuid('partnership_id')
-      .notNull()
-      .references(() => b2bPartnerships.id, { onDelete: 'restrict' }),
+    partnershipId: uuid('partnership_id').references(() => b2bPartnerships.id, { onDelete: 'restrict' }),
+    inquiryId: uuid('inquiry_id').references(() => b2bInquiries.id, { onDelete: 'restrict' }),
     businessId: uuid('business_id')
       .notNull()
       .references(() => businesses.id, { onDelete: 'restrict' }),
@@ -112,6 +113,8 @@ export const b2bMessageReads = pgTable(
   (t) => [
     uniqueIndex('b2b_message_reads_once_uq').on(t.messageId, t.userId),
     index('b2b_message_reads_unread_idx').on(t.partnershipId, t.businessId, t.userId),
+    index('b2b_message_reads_inquiry_idx').on(t.inquiryId, t.businessId, t.userId),
+    check('b2b_message_reads_conversation_scope', sql`(${t.partnershipId} IS NULL) <> (${t.inquiryId} IS NULL)`),
   ],
 );
 
@@ -216,7 +219,7 @@ export const b2bAbuseReports = pgTable(
     check('b2b_abuse_reports_not_self', sql`${t.reporterBusinessId} <> ${t.targetBusinessId}`),
     check(
       'b2b_abuse_reports_resource_valid',
-      sql`${t.resourceType} IN ('business','request','partnership','message','proposal')`,
+      sql`${t.resourceType} IN ('business','request','partnership','message','proposal','inquiry')`,
     ),
     check(
       'b2b_abuse_reports_reason_valid',

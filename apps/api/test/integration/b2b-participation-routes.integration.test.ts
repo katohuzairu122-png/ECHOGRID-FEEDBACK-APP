@@ -26,16 +26,18 @@ app.route('/api/v1/b2b', b2bRoutes);
 app.route('/api/v1/platform/b2b', platformB2bRoutes);
 app.onError(errorHandler);
 
-type Call = { token?: string; businessId?: string; method?: string; body?: unknown; catalogue?: boolean };
+type Call = { token?: string; businessId?: string; method?: string; body?: unknown; catalogue?: boolean; inquiries?: boolean; idempotencyKey?: string };
 async function request(path: string, call: Call = {}) {
   const pending: Promise<unknown>[] = [];
   const headers = new Headers();
   if (call.token) headers.set('Authorization', `Bearer ${call.token}`);
   if (call.businessId) headers.set('X-Business-Id', call.businessId);
+  if (call.idempotencyKey) headers.set('Idempotency-Key', call.idempotencyKey);
   const env = {
     HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl },
     JWT_ACCESS_SECRET: SECRET,
     ...(call.catalogue ? { B2B_CATALOGUE_ENABLED: 'true' } : {}),
+    ...(call.inquiries ? { B2B_INQUIRIES_ENABLED: 'true' } : {}),
     // An impersonation token is only accepted while impersonation is enabled (a disabled flag answers every such token with 401 before routing).
     // The platform route must still refuse it with 403 when it IS accepted, which is the behaviour this test asserts.
     PLATFORM_IMPERSONATION_ENABLED: 'true',
@@ -512,7 +514,7 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       }
     };
 
-  it('publishes only reviewed, discoverable catalogue entries and keeps procurement detail off Free/Starter responses', async () => {
+  it('enforces published catalogue, explicit contacts, inquiry consent, paid access and non-commercial exits', async () => {
     await verify(ids.bizA);
     await verify(ids.bizB);
     const profile = new BusinessProfileService(buildDb(client));
@@ -525,8 +527,8 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     });
     const submitted = await profile.submit(ids.bizB, owner, draft.revisionId!);
     await profile.approve(submitted.revisionId!, admin, submitted.digest);
-    const a = { token: token.ownerA!, businessId: ids.bizA, catalogue: true };
-    const b = { token: token.ownerB!, businessId: ids.bizB, catalogue: true };
+    const a = { token: token.ownerA!, businessId: ids.bizA, catalogue: true, inquiries: true };
+    const b = { token: token.ownerB!, businessId: ids.bizB, catalogue: true, inquiries: true };
     const mod = { token: token.admin!, catalogue: true };
     const lead = '/b2b/catalogue';
     expect((await get(`${lead}/profile`, { ...b, catalogue: false })).status).toBe(404);
@@ -552,6 +554,42 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(paid.status).toBe(200);
     expect(paid.cache).toContain('no-store');
     expect(paid.body.data).toMatchObject({ full: true, data: [{ name: 'Roasted Beans', description: 'Private supply notes', unit: 'Kilogram' }] });
+    const handle = (paid.body.data as { data: { handle: string }[] }).data[0]!.handle;
+    const off = { publish: false } as const;
+    const contacts = { version: 0, telephone: { publish: true, value: '+12025550127' }, email: off, whatsapp: off, website: off, address: off };
+    expect((await get(`${lead}/contacts/${handle}`, a)).status).toBe(404);
+    const contactWrite = await request(`${lead}/contacts`, { ...b, method: 'PUT', body: contacts });
+    expect(contactWrite.status).toBe(200);
+    expect((await get(`${lead}/contacts/${handle}`, a)).body.data).toEqual({
+      telephone: '+12025550127', email: null, whatsapp: null, website: null, address: null,
+    });
+    expect((await request(`${lead}/contacts`, { ...b, method: 'PUT', body: contacts })).status).toBe(409);
+
+    const privateText = 'Request a wholesale sample';
+    const open = (key: string, body = privateText, caller: Call = a) => post('/b2b/inquiries', {
+      ...caller, idempotencyKey: key, body: { handle, listingId: listing.id, body },
+    });
+    expect((await open('synthetic-inquiry')).status).toBe(404);
+    expect((await request('/b2b/inquiries/preference', { ...b, method: 'PUT', body: { accepting: true } })).status).toBe(200);
+    const beforePairs = (await client.query('SELECT count(*)::int AS n FROM b2b_partnerships')).rows[0]?.n;
+    const opened = await open('synthetic-inquiry');
+    expect(opened.status).toBe(201);
+    const inquiry = (opened.body.data as { id: string }).id;
+    const threadApi = `/b2b/inquiries/${inquiry}`;
+    expect((await open('synthetic-inquiry')).body.data).toMatchObject({ id: inquiry, created: false });
+    expect((await open('synthetic-inquiry', 'A different message')).status).toBe(409);
+    expect((await open('synthetic-duplicate')).status).toBe(409);
+    expect((await client.query('SELECT count(*)::int AS n FROM b2b_partnerships')).rows[0]?.n).toEqual(beforePairs);
+    const incoming = (options: Call = b) => get('/b2b/inquiries/inbox?direction=incoming', options);
+    expect((await incoming()).body.data).toMatchObject({ data: [{ id: inquiry, unread: 1, preview: privateText, listingName: 'Roasted Beans' }] });
+    const reads = await get(threadApi, b);
+    expect(reads.body.data).toMatchObject({ data: [{ body: privateText }] });
+    const messageId = (reads.body.data as { data: { id: string }[] }).data[0]!.id;
+    expect((await post(`${threadApi}/read`, { ...b, body: { messageIds: [messageId, randomUUID()] } })).status).toBe(200);
+    expect((await incoming()).body.data).toMatchObject({ data: [{ id: inquiry, unread: 0 }] });
+    expect((await get(threadApi, { ...b, token: token.outsider! })).status).toBe(403);
+    expect((await post(`${threadApi}/reply`, { ...b, body: { body: 'Samples are available' } })).status).toBe(201);
+    expect(JSON.stringify((await get('/b2b/notifications', b)).body)).not.toContain(privateText);
     await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='starter') WHERE business_id=$1", [ids.bizA]);
     const preview = await search();
     expect(preview.status).toBe(200);
@@ -559,6 +597,20 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(JSON.stringify(preview.body)).not.toMatch(/Private supply notes|Kilogram|Greater London|imageAssetId/);
     expect((await search('&q=Private')).body.data).toMatchObject({ data: [] });
     expect((await search('&kind=procurement_opportunity')).body.data).toMatchObject({ data: [] });
+    expect((await get(`${lead}/contacts/${handle}`, a)).status).toBe(403);
+    expect((await get('/b2b/inquiries/inbox', a)).status).toBe(403);
+    expect((await get(threadApi, a)).status).toBe(403);
+    expect((await get(threadApi, b)).status).toBe(409);
+    expect((await incoming()).body.data).toMatchObject({ data: [] });
+    expect((await post(`${threadApi}/reply`, { ...a, body: { body: 'Not permitted on Starter' } })).status).toBe(403);
+    expect((await get('/b2b/inquiries/exits', a)).body.data).toMatchObject({ data: [{ id: inquiry, status: 'open' }] });
+    expect((await post(`${threadApi}/report`, { ...a, body: { reasonCode: 'other' } })).status).toBe(201);
+    expect((await post(`${threadApi}/block`, a)).status).toBe(200);
+    const savedBodies = (await client.query('SELECT body FROM b2b_messages WHERE inquiry_id=$1 ORDER BY created_at', [inquiry])).rows;
+    expect(savedBodies.map((row) => row.body)).toEqual([privateText, 'Samples are available']);
+    await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='starter') WHERE business_id=$1", [ids.bizB]);
+    expect((await request(`${lead}/contacts`, { ...b, method: 'PUT', body: { ...contacts, version: 1, telephone: off } })).body.data).toMatchObject({ telephone: null });
+    await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='growth') WHERE business_id=$1", [ids.bizB]);
     expect((await post(`${thread}/withdraw`, { ...b, body: { version: 3 } })).status).toBe(200);
     expect((await search()).body.data).toMatchObject({ data: [] });
     expect((await post(`${thread}/archive`, { ...b, body: { version: 4 } })).status).toBe(200);

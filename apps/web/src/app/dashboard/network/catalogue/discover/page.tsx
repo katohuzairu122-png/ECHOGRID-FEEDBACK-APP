@@ -6,6 +6,7 @@ import { getActiveBusiness } from '@/lib/business';
 import { getMyAccess } from '@/lib/permissions';
 import { publicMediaUrl } from '@/lib/public-media';
 import { managementGate } from '@/lib/workspace-guard';
+import { InquiryForm } from '../../inquiry-form';
 import { classes, kinds, type Listing } from '../catalogue-options';
 
 const root = '/dashboard/network/catalogue/discover';
@@ -22,7 +23,8 @@ export default async function CommercialDiscoveryPage({ searchParams }: { search
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
   if (blocked) return blocked;
-  if (!(await getMyAccess()).permissions.has('b2b:view')) notFound();
+  const access = await getMyAccess();
+  if (!access.permissions.has('b2b:view')) notFound();
   const [params, t, b] = await Promise.all([searchParams, getTranslations('b2b.catalogue'), getTranslations('b2b.dashboard')]);
   const query = new URLSearchParams();
   for (const k of fields) {
@@ -42,6 +44,7 @@ export default async function CommercialDiscoveryPage({ searchParams }: { search
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) notFound();
   }
+  const engagement = result?.full && access.permissions.has('b2b:message') && await apiFetch('/b2b/inquiries/preference', { businessId: business.id }).then(() => true, () => false);
   const categories = await apiFetch<{ categories: { id: string; name: string }[] }>('/b2b/directory?limit=1', { businessId: business.id })
     .then((response) => response.categories).catch(() => []);
   const allowedKinds = result?.full ? kinds : kinds.filter((kind) => !['material_required', 'product_required', 'procurement_opportunity'].includes(kind));
@@ -83,6 +86,7 @@ export default async function CommercialDiscoveryPage({ searchParams }: { search
             {entry.coverage && <p>{t('coverage')}: <bdi>{entry.coverage}</bdi></p>}
             {entry.availability && <p>{t(`availability.${entry.availability}`)}</p>}
           </>}
+          {engagement && <InquiryForm handle={entry.handle} listingId={entry.id} />}
         </li>;
       })}
     </ul>}

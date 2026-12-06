@@ -121,3 +121,4 @@ export * from './community-customer-media';
 export * from './community-journey-shares';
 export * from './community-notifications';
 export * from './b2b-commercial-catalogue';
+export * from './b2b-inquiries';

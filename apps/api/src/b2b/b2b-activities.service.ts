@@ -16,6 +16,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { requireNotCommerciallyBlocked } from './b2b-engagement-policy';
 import { entitledCommercialBusinesses, isCommercialEntitled, requireCommercialPair } from './b2b-commercial-entitlement';
 import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
@@ -30,7 +31,7 @@ const denied = () =>
 const conflict = (code: string, message: string) => new AppError(message, 409, code);
 
 /** Private detail checks the current pair; a lifecycle exit does not grant private reads. */
-async function activePartnership(tx: Tx, businessId: string, partnershipId: string, mode: 'read' | 'write' | 'exit' = 'write') {
+async function activePartnership(tx: Tx, businessId: string, partnershipId: string, mode: 'read' | 'write' | 'exit' = 'write', respectBlocks = false) {
   const [row] = await tx
     .select()
     .from(b2bPartnerships)
@@ -64,7 +65,9 @@ async function activePartnership(tx: Tx, businessId: string, partnershipId: stri
     );
   if (eligible.length !== 2) throw denied();
   if (mode !== 'exit') {
-    await requireCommercialPair(tx, businessId, row.businessAId === businessId ? row.businessBId : row.businessAId);
+    const peer = row.businessAId === businessId ? row.businessBId : row.businessAId;
+    if (respectBlocks) await requireNotCommerciallyBlocked(tx, businessId, peer);
+    await requireCommercialPair(tx, businessId, peer);
     await requireAuthoritativeB2bVerification(tx, row.businessAId);
     await requireAuthoritativeB2bVerification(tx, row.businessBId);
   }
@@ -115,7 +118,7 @@ async function notify(
 }
 
 export class B2bActivitiesService {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Database, private readonly respectBlocks = false) {}
 
   async sendMessage(input: {
     businessId: string;
@@ -128,7 +131,7 @@ export class B2bActivitiesService {
       throw new AppError('Message must be 1 to 4000 characters.', 422, 'B2B_MESSAGE_INVALID');
     rejectB2bPersonalContact(body);
     return this.db.transaction(async (tx) => {
-      const relationship = await activePartnership(tx, input.businessId, input.partnershipId);
+      const relationship = await activePartnership(tx, input.businessId, input.partnershipId, 'write', this.respectBlocks);
       const [row] = await tx
         .insert(b2bMessages)
         .values({
@@ -166,7 +169,7 @@ export class B2bActivitiesService {
     probeMore?: boolean;
   }) {
     return this.db.transaction(async (tx) => {
-      await activePartnership(tx, input.businessId, input.partnershipId, 'read');
+      await activePartnership(tx, input.businessId, input.partnershipId, 'read', this.respectBlocks);
       const conditions = [eq(b2bMessages.partnershipId, input.partnershipId)];
       if (input.before && input.beforeId) {
         conditions.push(
@@ -188,7 +191,7 @@ export class B2bActivitiesService {
           .values(
             visibleRows.map((row) => ({
               messageId: row.id,
-              partnershipId: row.partnershipId,
+              partnershipId: input.partnershipId,
               businessId: input.businessId,
               userId: input.userId,
             })),
@@ -224,6 +227,9 @@ export class B2bActivitiesService {
           eq(b2bPartnerships.status, 'active'),
           isNull(b2bMessageReads.messageId),
           sql`${b2bMessages.senderBusinessId} <> ${businessId}`,
+          this.respectBlocks ? sql`NOT EXISTS (SELECT 1 FROM b2b_commercial_blocks blk
+            WHERE (blk.blocker_business_id = ${businessId} AND blk.blocked_business_id = ${b2bMessages.senderBusinessId})
+              OR (blk.blocked_business_id = ${businessId} AND blk.blocker_business_id = ${b2bMessages.senderBusinessId}))` : undefined,
         ),
       )
       .groupBy(b2bMessages.partnershipId, b2bPartnerships.businessAId, b2bPartnerships.businessBId);
@@ -251,7 +257,7 @@ export class B2bActivitiesService {
         'B2B_PROPOSAL_FINANCIAL_COMMITMENT_RESTRICTED',
       );
     return this.db.transaction(async (tx) => {
-      const relationship = await activePartnership(tx, input.businessId, input.partnershipId);
+      const relationship = await activePartnership(tx, input.businessId, input.partnershipId, 'write', this.respectBlocks);
       const [row] = await tx
         .insert(b2bProposals)
         .values({
@@ -300,7 +306,7 @@ export class B2bActivitiesService {
         .for('update')
         .limit(1);
       if (!proposal) throw missing();
-      const relationship = await activePartnership(tx, input.businessId, proposal.partnershipId, input.outcome === 'accepted' ? 'write' : 'exit');
+      const relationship = await activePartnership(tx, input.businessId, proposal.partnershipId, input.outcome === 'accepted' ? 'write' : 'exit', this.respectBlocks);
       if (proposal.proposerBusinessId === input.businessId) throw denied();
       if (proposal.status !== 'pending')
         throw conflict('B2B_PROPOSAL_STATE_CONFLICT', 'Only a pending proposal can be answered.');
@@ -392,7 +398,7 @@ export class B2bActivitiesService {
 
   async listProposals(businessId: string, partnershipId: string, limit = 100, offset = 0) {
     return this.db.transaction(async (tx) => {
-      await activePartnership(tx, businessId, partnershipId, 'read');
+      await activePartnership(tx, businessId, partnershipId, 'read', this.respectBlocks);
       return tx
         .select()
         .from(b2bProposals)

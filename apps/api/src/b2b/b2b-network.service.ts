@@ -11,6 +11,7 @@ import {
 } from '../db/schema';
 import { AppError } from '../lib/errors';
 import { rejectB2bPersonalContact } from './b2b-content-policy';
+import { requireNotCommerciallyBlocked } from './b2b-engagement-policy';
 import { entitledCommercialBusinesses, requireCommercialPair } from './b2b-commercial-entitlement';
 import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
@@ -70,7 +71,7 @@ function localDayKey(now: Date, timezone: string): string {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-function localDayStart(now: Date, timezone: string): Date {
+export function localDayStart(now: Date, timezone: string): Date {
   const { year, month, day } = zonedParts(now, timezone);
   const localMidnightAsUtc = Date.UTC(year, month - 1, day);
   let candidate = localMidnightAsUtc;
@@ -206,7 +207,7 @@ async function lockPair(
 }
 
 export class B2bNetworkService {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Database, private readonly respectBlocks = false) {}
 
   /** Create one request at a time for a pair; the sender's daily cap is serialized in the same transaction. */
   async createRequest(input: {
@@ -249,6 +250,7 @@ export class B2bNetworkService {
         const requesterTimezone = await requireActiveParticipant(tx, input.requesterBusinessId);
         await requireActiveParticipant(tx, input.targetBusinessId);
         await requireCommercialPair(tx, input.requesterBusinessId, input.targetBusinessId);
+        if (this.respectBlocks) await requireNotCommerciallyBlocked(tx, input.requesterBusinessId, input.targetBusinessId);
         const [existingKey] = await tx
           .select()
           .from(b2bPartnershipRequests)
@@ -518,6 +520,7 @@ export class B2bNetworkService {
         await requireActiveParticipant(tx, located.requesterBusinessId);
         await requireAuthoritativeB2bVerification(tx, located.requesterBusinessId);
         await requireCommercialPair(tx, input.businessId, located.requesterBusinessId);
+        if (this.respectBlocks) await requireNotCommerciallyBlocked(tx, input.businessId, located.requesterBusinessId);
       }
       const [a, b] = await lockPair(tx, located.requesterBusinessId, located.targetBusinessId);
       const [row] = await tx

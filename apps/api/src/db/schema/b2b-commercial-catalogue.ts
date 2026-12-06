@@ -52,3 +52,23 @@ export const b2bCommercialListings = pgTable('b2b_commercial_listings', {
   check('b2b_commercial_listings_version_check', sql`${t.version} > 0`),
   check('b2b_commercial_listings_publication_check', sql`(${t.status} = 'published') = (${t.publishedAt} IS NOT NULL)`),
 ]);
+
+/** Only explicitly published values are stored here; account contacts are never reused. */
+export const b2bCommercialContacts = pgTable('b2b_commercial_contacts', {
+  businessId: uuid('business_id').primaryKey().references(() => b2bCommercialProfiles.businessId, { onDelete: 'restrict' }),
+  telephone: text('telephone'),
+  email: text('email'),
+  whatsapp: text('whatsapp'),
+  website: text('website'),
+  address: text('address'),
+  version: integer('version').notNull().default(1),
+  publishedBy: uuid('published_by').notNull().references(() => users.id, { onDelete: 'restrict' }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  check('b2b_commercial_contacts_telephone_check', sql`${t.telephone} IS NULL OR ${t.telephone} ~ '^[+][1-9][0-9]{6,14}$'`),
+  check('b2b_commercial_contacts_whatsapp_check', sql`${t.whatsapp} IS NULL OR ${t.whatsapp} ~ '^[+][1-9][0-9]{6,14}$'`),
+  check('b2b_commercial_contacts_email_length', sql`${t.email} IS NULL OR char_length(${t.email}) BETWEEN 3 AND 254`),
+  check('b2b_commercial_contacts_website_check', sql`${t.website} IS NULL OR (char_length(${t.website}) <= 1000 AND ${t.website} LIKE 'https://%')`),
+  check('b2b_commercial_contacts_address_check', sql`${t.address} IS NULL OR char_length(btrim(${t.address})) BETWEEN 1 AND 250`),
+  check('b2b_commercial_contacts_version_check', sql`${t.version} > 0`),
+]);

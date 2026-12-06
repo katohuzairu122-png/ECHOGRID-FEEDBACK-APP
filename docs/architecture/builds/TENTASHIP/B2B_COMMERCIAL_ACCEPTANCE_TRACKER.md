@@ -17,11 +17,13 @@ Baseline: `a3fabb22ed852ce8818436a38dea282692a77033` (#788); existing B2B repair
 | B2B-EXT-02 | Structured supply and procurement taxonomy implemented in #792. |
 | B2B-EXT-03 | Draft, review, publish, withdraw and archive implemented in #792. |
 | B2B-EXT-04 | Catalogue search, filters and paid/free projections implemented in #792. |
-| B2B-EXT-05 | Commercial contact publication/read boundary outstanding; EXT-05A free projection hardened in Group 1. |
-| B2B-EXT-06 | Pre-partnership inquiry lifecycle outstanding. |
-| B2B-EXT-07 | Consolidated commercial inbox outstanding. |
-| B2B-EXT-08 | Inquiry abuse handling and business blocking outstanding. |
+| B2B-EXT-05 | Per-field consent and revocable, paid contact reads implemented in Group 3; EXT-05A landed in Group 1. |
+| B2B-EXT-06 | Pre-partnership inquiries, reply, closure and safe notice events implemented in Group 3. |
+| B2B-EXT-07 | Consolidated inquiry and partnership inbox with read receipts implemented in Group 3. |
+| B2B-EXT-08 | Inquiry reporting and business blocking implemented in Group 3; human appeal procedures and operational review separate. |
 | B2B-EXT-09 | Group 1 implements fail-closed paid history, both-party access, and Growth upgrade affordance. Local/hosted/operational results are separate. |
 | B2B-EXT-10 | Full journey, security, deletion, device, locale and release acceptance outstanding. |
 
 Group 2: 27 disposable PostgreSQL cases passed after migration replay, 148 B2B/migration tests passed, and 159 web/i18n tests passed. Browser acceptance, hosted CI, merges, deployment and activation are separate. Enable the new catalogue control only after applying the separately authorized migration and validating the explicit opt-in transition.
+
+Group 3: migration 0151 adds explicitly consented commercial contacts to the BDPN extension. Migration 0152 extends shared B2B message and read-receipt storage to cover one of a partnership or an inquiry; it preserves existing partnership rows and checks scopes in PostgreSQL. New inquiry capabilities stay off unless `B2B_INQUIRIES_ENABLED=true`; the catalogue and commercial contact surfaces need `B2B_CATALOGUE_ENABLED=true`. Neither was activated. Inquiries use the existing ten-new-requests-per-business-local-day ceiling without changing partnership counters; they never create a partnership.
