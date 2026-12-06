@@ -42,10 +42,33 @@
   },
   "redeem": {
     "title": "Valider un code de récompense",
-    "subtitle": "Saisissez le code présenté par le client, vérifiez à quoi il sert, puis confirmez."
+    "subtitle": "Scannez le code de récompense ou saisissez-le. Vérifiez la récompense avant de confirmer sa remise.",
+    "scanTitle": "Scanner un code de récompense",
+    "entryTitle": "Saisir un code de récompense",
+    "entryHint": "Utilisez un scanner connecté ou saisissez le code tel qu’il apparaît, puis sélectionnez Rechercher.",
+    "reviewTitle": "Récompense vérifiée",
+    "reviewPoints": "Points utilisés pour cette récompense : {points}.",
+    "invalidScan": "Ce code n’est pas un code de récompense. Scannez le bon code ou saisissez-le manuellement.",
+    "camera": {
+      "scanLarge": "Scanner",
+      "stop": "Arrêter la caméra",
+      "viewfinder": "Viseur de la caméra pour scanner un code de récompense",
+      "insecure": "La caméra nécessite une connexion sécurisée. Saisissez le code manuellement.",
+      "unsupported": "Le scan par caméra est indisponible. Saisissez le code manuellement.",
+      "cameraPolicy": "La caméra est bloquée sur cette page. Rechargez-la ou saisissez le code manuellement.",
+      "cameraMissing": "Aucune caméra détectée. Utilisez un scanner connecté ou saisissez le code manuellement.",
+      "cameraUnavailable": "Impossible de démarrer la caméra. Fermez les autres applications qui l’utilisent ou saisissez le code manuellement.",
+      "cameraDenied": "Impossible d’ouvrir la caméra. Autorisez son accès ou saisissez le code manuellement.",
+      "cameraRequesting": "En attente de l’autorisation de la caméra…",
+      "scanning": "Dirigez la caméra vers le code de récompense.",
+      "scan": "Scanner"
+    }
   },
   "account": {
     "title": "Cet appareil",
+    "sessionHeading": "Session de caisse",
+    "sessionHint": "Consultez le commerce et le point de vente affectés à cet appareil, ou gérez sa session de caisse.",
+    "unavailable": "Indisponible",
     "business": "Entreprise",
     "branch": "Succursale",
     "branchWide": "Toutes les succursales",

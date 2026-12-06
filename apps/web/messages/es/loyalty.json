@@ -195,6 +195,12 @@
       "cameraMissing": "No se encontró ninguna cámara. Use un escáner conectado o el campo de abajo.",
       "cameraUnavailable": "No se pudo iniciar la cámara. Cierre las otras aplicaciones que la usan y vuelva a intentarlo o use el campo de abajo.",
       "viewfinder": "Vista de cámara para escanear el código QR del cliente",
+      "counter": {
+        "callingCode": "Prefijo internacional",
+        "international": "+",
+        "phonePlaceholder": "Introduce el teléfono del cliente",
+        "finding": "Buscando cliente…"
+      },
       "scanField": "Buscar cliente: escanear o introducir el teléfono",
       "scanFieldHint": "Use un lector conectado o la cámara, o escriba el teléfono del cliente con el código de país (por ejemplo +15551234567) y pulse Intro.",
       "branchLabel": "Ubicación",
@@ -245,6 +251,25 @@
         "needMore": "Faltan {count} puntos",
         "notMemberTitle": "Aún no es miembro",
         "notMemberBody": "Este cliente no se ha unido a este negocio. Pídale que escanee el código QR del negocio y se una; luego escanee su código QR de nuevo."
+      },
+      "continuation": {
+        "membership": "Membresía en este negocio: {status}",
+        "noActions": "Esta membresía no permite realizar acciones.",
+        "purchaseTitle": "Validar la compra y acreditar el progreso de fidelidad",
+        "purchaseHint": "Confirma una compra real. El progreso se calcula según la política de fidelidad del negocio.",
+        "amount": "Importe de la compra",
+        "confirmPurchase": "Confirmar la compra verificada",
+        "rewardTitle": "Canjear una recompensa de fidelidad emitida",
+        "rewardCode": "Código de recompensa del cliente",
+        "reviewReward": "Revisar recompensa",
+        "reviewedReward": "Código emitido: <machine>{code}</machine>. Puntos de fidelidad utilizados: {points}.",
+        "confirmReward": "Confirmar la entrega de la recompensa",
+        "orphanNote": "La liquidación de recompensas huérfanas requiere un consentimiento aparte. Pide al cliente que autorice el acceso explícitamente; este escaneo no muestra esas recompensas.",
+        "return": "Volver a atender",
+        "status": {
+          "active": "activa",
+          "none": "inactiva"
+        }
       },
       "earned": {
         "title": "Recompensas ganadas",

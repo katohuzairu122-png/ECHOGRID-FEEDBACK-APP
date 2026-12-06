@@ -1,9 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import { decodeImageData, readPixels } from '@/lib/qr-decode';
+import styles from '@/components/cashier/cashier-counter.module.css';
+
+const subscribeHydration = () => () => undefined;
+const browserReady = () => true;
+const serverRendering = () => false;
 
 interface BarcodeDetectorLike {
   detect(source: CanvasImageSource): Promise<{ rawValue: string }[]>;
@@ -25,16 +30,22 @@ export function QrCameraScanner({
   large = false,
   namespace = 'loyalty.staff.serve',
   allowImageUpload = false,
+  counter = false,
+  disabled = false,
 }: {
   onDetect: (value: string) => void;
   /** Message namespace for the scanner's wording (cashier wording by default; the customer account passes its own). */
-  namespace?: 'loyalty.staff.serve' | 'loyalty.customer.scanBusiness';
+  namespace?: 'loyalty.staff.serve' | 'loyalty.customer.scanBusiness' | 'cashier.redeem.camera';
   /** Optional local-only QR photo fallback for customer enrollment. Never enabled for cashier transactions. */
   allowImageUpload?: boolean;
   /** Cashier landing: one very large primary Scan button. */
   large?: boolean;
+  /** Dedicated counter presentation; acquisition and decoding stay shared. */
+  counter?: boolean;
+  disabled?: boolean;
 }) {
   const t = useTranslations(namespace as 'loyalty.staff.serve');
+  const hydrated = useSyncExternalStore(subscribeHydration, browserReady, serverRendering);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -193,21 +204,35 @@ export function QrCameraScanner({
     }
   }
 
+  const video = (
+    <video
+      ref={videoRef}
+      muted
+      playsInline
+      aria-label={t('viewfinder')}
+      className={active ? counter ? styles.liveVideo : 'aspect-square w-full rounded-xl bg-black object-cover' : 'hidden'}
+    />
+  );
+
   return (
-    <div className="space-y-3">
-      <video
-        ref={videoRef}
-        muted
-        playsInline
-        aria-label={t('viewfinder')}
-        className={active ? 'aspect-square w-full rounded-xl bg-black object-cover' : 'hidden'}
-      />
+    <div className={counter ? styles.scanner : 'space-y-3'}>
+      {counter ? (
+        <div className={styles.viewfinder} data-testid="cashier-viewfinder" data-camera-state={active ? 'active' : requesting ? 'requesting' : 'idle'}>
+          {video}
+          <div className={styles.guides} aria-hidden="true">
+            <span className={styles.corner} /><span className={styles.corner} />
+            <span className={styles.corner} /><span className={styles.corner} />
+            <span className={styles.target} />
+            {!active && <span className={styles.guideLine} />}
+          </div>
+        </div>
+      ) : video}
       {active || requesting ? (
         <Button
           type="button"
           variant="outline"
           onClick={stop}
-          className={large ? 'w-full' : undefined}
+          className={counter ? styles.action : large ? 'w-full' : undefined}
         >
           {t('stop')}
         </Button>
@@ -215,9 +240,16 @@ export function QrCameraScanner({
         <Button
           type="button"
           onClick={start}
-          className={large ? 'h-auto min-h-40 w-full text-2xl font-semibold' : undefined}
+          disabled={disabled || (counter && !hydrated)}
+          className={counter ? styles.action : large ? 'h-auto min-h-40 w-full text-2xl font-semibold' : undefined}
         >
-          {t(large ? 'scanLarge' : 'scan')}
+          {counter && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M14.6 4h-5.2L7.7 6.5H4.5A2.5 2.5 0 0 0 2 9v8.5A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5V9a2.5 2.5 0 0 0-2.5-2.5h-3.2L14.6 4Z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+          )}
+          {t(counter || large ? 'scanLarge' : 'scan')}
         </Button>
       )}
       {allowImageUpload && !active && !requesting && (
@@ -240,12 +272,12 @@ export function QrCameraScanner({
         </div>
       )}
       {(active || requesting) && (
-        <p role="status" className="text-sm">
+        <p role="status" className={counter ? styles.status : 'text-sm'}>
           {t(requesting ? 'cameraRequesting' : 'scanning')}
         </p>
       )}
       {message && (
-        <p role="alert" className="text-sm">
+        <p role="alert" className={counter ? styles.error : 'text-sm'}>
           {message}
         </p>
       )}

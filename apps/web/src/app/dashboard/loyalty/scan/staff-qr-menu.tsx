@@ -2,23 +2,30 @@
 
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import taskStyles from '@/components/cashier/cashier-task.module.css';
 import { QrCameraScanner } from '@/components/qr-camera-scanner';
 import { staffUnifiedQrAction, type StaffQrState } from '@/lib/actions/unified-qr';
 import { Button, Input, Label } from '@/components/ui';
+import styles from '@/components/cashier/cashier-counter.module.css';
+import { CALLING_CODES } from '@/lib/cashier/calling-code';
 import { CustomerCard, NotAMemberNotice } from './customer-card';
 
 export function StaffQrMenu({
   contexts,
   serveAction = staffUnifiedQrAction,
+  presentation = 'shared',
 }: {
   contexts: { branchId: string | null; branchName: string | null }[];
   /** The cashier app passes its own wrapper, which runs the same action under the cashier credentials. */
   serveAction?: typeof staffUnifiedQrAction;
+  presentation?: 'shared' | 'cashier';
 }) {
   const [state, action, pending] = useActionState(serveAction, {});
   const t = useTranslations('loyalty.staff.serve');
   const formRef = useRef<HTMLFormElement>(null);
   const tokenRef = useRef<HTMLInputElement>(null);
+  const identifierSource = useRef<HTMLInputElement>(null);
+  const counter = presentation === 'cashier';
   // A hardware scanner types into whichever field has focus, so the field must be ready for the next
   // customer: focused on load, and again after a finished action or an error.
   useEffect(() => {
@@ -27,27 +34,56 @@ export function StaffQrMenu({
       tokenRef.current?.select();
     }
   }, [pending, state.success, state.error]);
-  return (
-    <div className="space-y-5 [&_button]:h-auto [&_button]:min-h-10 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:py-2">
-      <QrCameraScanner
-        large
-        onDetect={(value) => {
-          if (tokenRef.current) tokenRef.current.value = value;
+  const scanner = (
+    <QrCameraScanner
+      large
+      counter={counter}
+      disabled={counter && pending}
+      onDetect={(value) => {
+        if (tokenRef.current) tokenRef.current.value = value;
+        // Preserve the decoded value verbatim. The server remains responsible for interpreting it.
+        const source = identifierSource.current;
+        if (source) source.value = 'camera';
+        try {
           formRef.current?.requestSubmit();
-        }}
-      />
-      {/* One always-ready field: a connected scanner types the customer code and presses Enter, or the cashier
-          pastes it. The camera button above fills the same field. Customer lookup stays in the verified,
-          business-scoped QR service flow; the general loyalty account list is an administrative destination. */}
-      <div id="cashier-scan-field">
-        <form ref={formRef} action={action} className="space-y-3">
-          <input type="hidden" name="operation" value="resolve" />
-          <Label htmlFor="token">{t('scanField')}</Label>
+        } finally {
+          if (source) source.value = 'manual';
+        }
+      }}
+    />
+  );
+  const lookup = (
+    <div id="cashier-scan-field" className={counter ? styles.panel : undefined}>
+      <form
+        ref={formRef}
+        action={action}
+        className={counter ? styles.form : 'space-y-3'}
+        aria-busy={pending}
+      >
+        <input type="hidden" name="operation" value="resolve" />
+        {counter && <input ref={identifierSource} type="hidden" name="identifierSource" defaultValue="manual" />}
+        <Label htmlFor="token" className={counter ? styles.heading : undefined}>{t('scanField')}</Label>
+        <div className={counter ? styles.lookupField : undefined}>
+          {counter && (
+            <select
+              className={styles.country}
+              name="callingCode"
+              aria-label={t('counter.callingCode')}
+              dir="ltr"
+              defaultValue=""
+            >
+              <option value="">{t('counter.international')}</option>
+              {CALLING_CODES.map((code) => <option key={code} value={code}>+{code}</option>)}
+            </select>
+          )}
           <Input
             ref={tokenRef}
             id="token"
             name="token"
             defaultValue={state.token ?? ''}
+            className={counter ? styles.token : undefined}
+            placeholder={counter ? t('counter.phonePlaceholder') : undefined}
+            dir={counter ? 'ltr' : undefined}
             required
             autoFocus
             autoComplete="off"
@@ -57,37 +93,55 @@ export function StaffQrMenu({
             aria-describedby="token-hint"
             onFocus={(event) => event.currentTarget.select()}
           />
-          <p id="token-hint" className="text-sm text-neutral-600">
-            {t('scanFieldHint')}
-          </p>
-          {/* A cashier with a single location has nothing to choose, so the selector is hidden and the one
-              scope is sent as a hidden field. It stays for a cashier who works at several locations. */}
-          {contexts.length > 1 ? (
-            <>
-              <Label htmlFor="branchId">{t('branchLabel')}</Label>
-              <select
-                id="branchId"
-                name="branchId"
-                defaultValue={state.branchId ?? contexts[0]?.branchId ?? ''}
-                className="w-full rounded border p-3"
-              >
-                {contexts.map((context) => (
-                  <option key={context.branchId ?? 'business'} value={context.branchId ?? ''}>
-                    {context.branchName ?? t('businessWide')}
-                  </option>
-                ))}
-              </select>
-            </>
-          ) : (
-            <input type="hidden" name="branchId" value={contexts[0]?.branchId ?? ''} />
+        </div>
+        <p id="token-hint" className={counter ? styles.hint : 'text-sm text-neutral-600'}>
+          {t('scanFieldHint')}
+        </p>
+        {/* A cashier with a single location has nothing to choose; the same authenticated scope is used. */}
+        {contexts.length > 1 ? (
+          <>
+            <Label htmlFor="branchId">{t('branchLabel')}</Label>
+            <select
+              id="branchId"
+              name="branchId"
+              defaultValue={state.branchId ?? contexts[0]?.branchId ?? ''}
+              className="w-full rounded border p-3"
+            >
+              {contexts.map((context) => (
+                <option key={context.branchId ?? 'business'} value={context.branchId ?? ''}>
+                  {context.branchName ?? t('businessWide')}
+                </option>
+              ))}
+            </select>
+          </>
+        ) : (
+          <input type="hidden" name="branchId" value={contexts[0]?.branchId ?? ''} />
+        )}
+        <Button disabled={pending} className={counter ? styles.action : 'w-full'}>
+          {counter && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.3" /><path d="m15.1 15.1 5.2 5.2" />
+            </svg>
           )}
-          <Button disabled={pending} className="w-full">
-            {t('findCustomer')}
-          </Button>
-        </form>
-      </div>
+          {counter && pending ? t('counter.finding') : t('findCustomer')}
+        </Button>
+        {counter && pending && <p role="status" className="sr-only">{t('counter.finding')}</p>}
+      </form>
+    </div>
+  );
+  return (
+    <div className={counter ? 'min-w-0 space-y-5' : 'space-y-5 [&_button]:h-auto [&_button]:min-h-10 [&_button]:max-w-full [&_button]:whitespace-normal [&_button]:py-2'}>
+      {counter ? (
+        <div className={styles.counterGrid}>
+          <section className={styles.panel} aria-labelledby="cashier-scan-heading">
+            <h2 id="cashier-scan-heading" className={`${styles.heading} ${styles.scanHeading}`}>{t('scanHint')}</h2>
+            {scanner}
+          </section>
+          {lookup}
+        </div>
+      ) : <>{scanner}{lookup}</>}
       {state.error && (
-        <p role="alert">
+        <p role="alert" className={counter ? styles.error : undefined}>
           {state.errorKind && state.errorKind !== 'other'
             ? t(`errors.${state.errorKind}`)
             : state.error}
@@ -102,6 +156,7 @@ export function StaffQrMenu({
           state={state}
           action={action}
           pending={pending}
+          cashierPresentation={counter}
         />
       )}
       {!pending && state.result && state.businessId && (
@@ -110,6 +165,7 @@ export function StaffQrMenu({
           state={state}
           action={action}
           pending={pending}
+          cashierPresentation={counter}
         />
       )}
     </div>
@@ -120,57 +176,61 @@ function ResolvedMenu({
   state,
   action,
   pending,
+  cashierPresentation = false,
 }: {
   state: StaffQrState;
   action: (form: FormData) => void;
   pending: boolean;
+  cashierPresentation?: boolean;
 }) {
   const result = state.result!;
   const outcome = state;
   const t = useTranslations('loyalty.staff.serve.card');
+  const copy = useTranslations('loyalty.staff.serve.continuation');
+  const format = useFormatter();
   const [mode, setMode] = useState<'add' | 'redeem' | null>(state.transaction ? 'redeem' : null);
   const canAdd = result.actions.includes('VALIDATE_PURCHASE') && result.actions.includes('GRANT_LOYALTY_PROGRESS');
   const canRedeem = result.actions.includes('REDEEM_REWARD');
+  const actionClass = cashierPresentation ? taskStyles.taskAction : undefined;
   const controls = (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3" aria-label={t('title')}>
-        <Button type="button" disabled={!canAdd || pending || state.purchaseCompleted} aria-expanded={mode === 'add'} onClick={() => setMode(mode === 'add' ? null : 'add')}>{t('add')}</Button>
-        <Button type="button" variant="outline" disabled={!canRedeem || pending} aria-expanded={mode === 'redeem'} onClick={() => setMode(mode === 'redeem' ? null : 'redeem')}>{t('redeem')}</Button>
+      <div className={cashierPresentation ? 'grid gap-3 sm:grid-cols-2' : 'grid grid-cols-2 gap-3'} aria-label={t('title')}>
+        <Button type="button" className={actionClass} disabled={!canAdd || pending || state.purchaseCompleted} aria-expanded={mode === 'add'} onClick={() => setMode(mode === 'add' ? null : 'add')}>{t('add')}</Button>
+        <Button type="button" variant="outline" className={actionClass} disabled={!canRedeem || pending} aria-expanded={mode === 'redeem'} onClick={() => setMode(mode === 'redeem' ? null : 'redeem')}>{t('redeem')}</Button>
       </div>
       {mode === 'redeem' && canRedeem && result.card?.earnedRewards?.length ? (
-        <EarnedRewards state={state} action={action} pending={pending} />
+        <EarnedRewards state={state} action={action} pending={pending} cashierPresentation={cashierPresentation} />
       ) : null}
       {result.actions.includes('VIEW_ALLOWED_MEMBERSHIP_STATE') && (
-        <p>Membership in this business: {result.membershipStatus}</p>
+        <p className={cashierPresentation ? taskStyles.muted : undefined}>{copy('membership', { status: copy(`status.${result.membershipStatus}`) })}</p>
       )}
-      {result.actions.length === 0 && <p>No permitted actions for this membership.</p>}
+      {result.actions.length === 0 && <p>{copy('noActions')}</p>}
       {mode === 'add' && canAdd && (
-        <form action={action} className="space-y-3">
+        <form action={action} className={cashierPresentation ? taskStyles.stepPanel : 'space-y-3'}>
           <QrContextFields state={state} />
-          <h2 className="font-semibold">Validate purchase and grant loyalty progress</h2>
-          <p className="text-sm">
-            Confirm an actual purchase. Progress is calculated by the existing business loyalty
-            policy.
-          </p>
+          <h2 className="font-semibold">{copy('purchaseTitle')}</h2>
+          <p className={cashierPresentation ? taskStyles.muted : 'text-sm'}>{copy('purchaseHint')}</p>
           <input type="hidden" name="operation" value="purchase" />
           <input type="hidden" name="idempotencyKey" value={state.purchaseRequestKey ?? ''} />
-          <Label htmlFor="purchaseAmount">Purchase amount</Label>
+          <Label htmlFor="purchaseAmount">{copy('amount')}</Label>
           <Input
             id="purchaseAmount"
             name="purchaseAmount"
             type="number"
             min="0.001"
             step="0.001"
+            dir="ltr"
+            className={cashierPresentation ? taskStyles.field : undefined}
             required
           />
-          <Button disabled={pending || state.purchaseCompleted}>Confirm verified purchase</Button>
+          <Button className={actionClass} disabled={pending || state.purchaseCompleted}>{copy('confirmPurchase')}</Button>
         </form>
       )}
       {mode === 'redeem' && canRedeem && (
-        <form action={action} className="space-y-3">
+        <form action={action} className={cashierPresentation ? taskStyles.stepPanel : 'space-y-3'}>
           <QrContextFields state={state} />
-          <h2 className="font-semibold">Redeem an issued loyalty reward</h2>
-          <Label htmlFor="code">Customer’s reward code</Label>
+          <h2 className="font-semibold">{copy('rewardTitle')}</h2>
+          <Label htmlFor="code">{copy('rewardCode')}</Label>
           <Input
             id="code"
             name="code"
@@ -178,61 +238,71 @@ function ResolvedMenu({
             required
             maxLength={8}
             autoComplete="off"
+            dir="ltr"
+            className={cashierPresentation ? taskStyles.field : undefined}
           />
-          <Button name="operation" value="lookup" disabled={pending}>
-            Review reward
+          <Button className={actionClass} name="operation" value="lookup" disabled={pending}>
+            {copy('reviewReward')}
           </Button>
           {outcome.transaction && !outcome.transaction.redemptionConfirmedAt && (
             <>
-              <p>
-                Issued reward code: {outcome.transaction.redemptionCode}. Loyalty points spent:{' '}
-                {Math.abs(outcome.transaction.points)}.
+              <p className={cashierPresentation ? taskStyles.muted : undefined}>
+                {copy.rich('reviewedReward', {
+                  code: outcome.transaction.redemptionCode ?? '',
+                  points: format.number(Math.abs(outcome.transaction.points)),
+                  machine: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
+                })}
               </p>
               <input
                 type="hidden"
                 name="reviewedCode"
                 value={outcome.transaction.redemptionCode ?? ''}
               />
-              <Button name="operation" value="confirm" disabled={pending}>
-                Confirm reward handoff
+              <Button className={actionClass} name="operation" value="confirm" disabled={pending}>
+                {copy('confirmReward')}
               </Button>
             </>
           )}
         </form>
       )}
       {result.actions.includes('REQUEST_ORPHAN_SETTLEMENT_ACCESS') && (
-        <p className="text-sm">
-          Orphan settlement is a separate consented workflow. Ask the customer to explicitly
-          authorize access; this scan reveals no orphan rewards.
-        </p>
+        <p className={cashierPresentation ? taskStyles.muted : 'text-sm'}>{copy('orphanNote')}</p>
       )}
       {outcome.success && (
-        <p role="status">{t('actionCompleted')}</p>
+        <p role="status" className={cashierPresentation ? taskStyles.status : undefined}>{t('actionCompleted')}</p>
       )}
+      {cashierPresentation ? <a className={taskStyles.returnAction} href="/cashier">{copy('return')}</a> : null}
     </div>
   );
   return (
     <div className="space-y-4">
       {result.membershipStatus === 'none' ? <NotAMemberNotice /> : null}
-      {result.card ? <CustomerCard card={result.card}>{controls}</CustomerCard> : controls}
+      {result.card ? <CustomerCard card={result.card} cashierPresentation={cashierPresentation}>{controls}</CustomerCard> : (
+        cashierPresentation ? <div className={taskStyles.continuation}>{controls}</div> : controls
+      )}
     </div>
   );
 }
 
 /** Programme rewards the member has earned (stamp card, milestones, streaks, missions...). One tap hands one over; the API refuses a second try. */
-function EarnedRewards({ state, action, pending }: { state: StaffQrState; action: (form: FormData) => void; pending: boolean }) {
+function EarnedRewards({ state, action, pending, cashierPresentation = false }: {
+  state: StaffQrState;
+  action: (form: FormData) => void;
+  pending: boolean;
+  cashierPresentation?: boolean;
+}) {
   const t = useTranslations('loyalty.staff.serve.earned');
   const format = useFormatter();
   const rewards = state.result?.card?.earnedRewards ?? [];
   return (
-    <section aria-label={t('title')} className="space-y-3 rounded-xl border bg-white p-5" data-testid="earned-rewards">
+    <section aria-label={t('title')} className={cashierPresentation ? taskStyles.stepPanel : 'space-y-3 rounded-xl border bg-white p-5'} data-testid="earned-rewards">
       <h2 className="font-semibold">{t('title')}</h2>
       <p className="text-sm text-neutral-600">{t('hint')}</p>
       <ul className="space-y-2">
         {rewards.map((reward) => (
-          <li key={reward.id} className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2">
+          <li key={reward.id} className={cashierPresentation ? 'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 px-3 py-2' : 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2'}>
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-neutral-900">{reward.name}</p>
+              <p className={cashierPresentation ? 'break-words text-sm font-medium text-neutral-900' : 'truncate text-sm font-medium text-neutral-900'}><bdi>{reward.name}</bdi></p>
               {reward.expiresAt ? (
                 <p className="text-xs text-neutral-500">{t('expires', { date: format.dateTime(new Date(reward.expiresAt), { dateStyle: 'medium' }) })}</p>
               ) : null}
@@ -241,7 +311,7 @@ function EarnedRewards({ state, action, pending }: { state: StaffQrState; action
               <QrContextFields state={state} />
               <input type="hidden" name="operation" value="redeem-entitlement" />
               <input type="hidden" name="entitlementId" value={reward.id} />
-              <Button disabled={pending || state.success} data-testid="hand-over">{t('handOver')}</Button>
+              <Button className={cashierPresentation ? taskStyles.taskAction : undefined} disabled={pending || state.success} data-testid="hand-over">{t('handOver')}</Button>
             </form>
           </li>
         ))}
@@ -268,21 +338,24 @@ function LookupMenu({
   state,
   action,
   pending,
+  cashierPresentation = false,
 }: {
   state: StaffQrState;
   action: (form: FormData) => void;
   pending: boolean;
+  cashierPresentation?: boolean;
 }) {
   const t = useTranslations('loyalty.staff.serve.lookup');
+  const copy = useTranslations('loyalty.staff.serve.continuation');
   const lookup = state.lookup!;
   const canRecordPurchase =
     lookup.actions.includes('VALIDATE_PURCHASE') && lookup.actions.includes('GRANT_LOYALTY_PROGRESS');
   return (
-    <div className="space-y-4 rounded-xl border bg-white p-5">
+    <section className={cashierPresentation ? taskStyles.continuation : 'space-y-4 rounded-xl border bg-white p-5'}>
       <div>
-        <p className="text-lg font-semibold">{lookup.displayName}</p>
+        <p className={cashierPresentation ? 'break-words text-lg font-semibold' : 'text-lg font-semibold'}><bdi>{lookup.displayName}</bdi></p>
         <p className="text-sm text-neutral-600">
-          {lookup.phoneMasked} · {t('identified')}
+          <bdi dir="ltr">{lookup.phoneMasked}</bdi> · {t('identified')}
         </p>
         {lookup.phoneVerified ? null : (
           <p role="note" className="mt-1 text-sm font-medium text-amber-700">
@@ -291,7 +364,7 @@ function LookupMenu({
         )}
       </div>
       {canRecordPurchase ? (
-        <form action={action} className="space-y-3">
+        <form action={action} className={cashierPresentation ? taskStyles.stepPanel : 'space-y-3'}>
           <input type="hidden" name="operation" value="lookup-purchase" />
           <input type="hidden" name="lookupToken" value={lookup.lookupToken} />
           <input type="hidden" name="businessId" value={state.businessId ?? ''} />
@@ -305,15 +378,18 @@ function LookupMenu({
             type="number"
             min="0.001"
             step="0.001"
+            dir="ltr"
+            className={cashierPresentation ? taskStyles.field : undefined}
             required
           />
-          <Button disabled={pending || state.purchaseCompleted}>{t('confirmPurchase')}</Button>
+          <Button className={cashierPresentation ? taskStyles.taskAction : undefined} disabled={pending || state.purchaseCompleted}>{t('confirmPurchase')}</Button>
         </form>
       ) : (
         <p className="text-sm">{t('noPurchase')}</p>
       )}
       <p className="text-sm text-neutral-600">{t('redemptionNote')}</p>
-      {state.success && <p role="status">{t('done')}</p>}
-    </div>
+      {state.success && <p role="status" className={cashierPresentation ? taskStyles.status : undefined}>{t('done')}</p>}
+      {cashierPresentation ? <a className={taskStyles.returnAction} href="/cashier">{copy('return')}</a> : null}
+    </section>
   );
 }

@@ -107,3 +107,25 @@ Customer-post moderation model (pre- or post-moderation) and appeal owner; minim
 | AMD-COM-07 | Customer media is attached to a customer post (one image per post, replaceable), validated by the existing image validator under its `illustration` safety profile (an existing technical cap, not a commercial allowance), pre-moderated like posts, stored in a separate customer-scoped bucket binding that is not provisioned by this change. | Reuses the one image pipeline instead of a second engine; keeps customer content out of the business asset namespace. Proposed default needing Owner confirmation (image count per post, quota, retention of bytes on deletion). |
 | AMD-COM-08 | Social notifications are in-app only, one per distinct action (a like, unlike, like never notifies twice), never to the actor, never across a block (hidden at read time too), and each kind except moderation outcomes can be switched off. Moderation outcomes about the customer's own content cannot be switched off. Business review responses notify the reviewer without naming a customer actor. | Keeps the inbox useful and non-spammy and reuses no private channel. Proposed default needing Owner confirmation (whether like notifications should be batched, and a retention period for read notifications). |
 | AMD-COM-04 | Customer profile identifier in URLs is the customer UUID (no contact data). | Avoids a second handle table; an opaque handle can replace it before activation if the Owner prefers. |
+
+## Cashier visual redesign follow-up (Owner directive, 2026-12-06)
+
+Main inspected: `5e912e8`. Identifiers checked against the development register. Independent from unrelated Community and customer-wallet development. The approved mockup is the design reference; no operational service replacement is authorized.
+
+| ID | Scope |
+|---|---|
+| CASHIER-UI-01 | Approved navy/mint point-of-sale design and shared tokens |
+| CASHIER-UI-02 | Reuse the five-dot transparent global mark from GLOBAL-LOGO-01–03; never use the mockup's illustrative three dots |
+| CASHIER-UI-03 | Full-width header with session business, branch and signed-in cashier |
+| CASHIER-UI-04 | Equal desktop Serve panels and stacked mobile layout |
+| CASHIER-UI-05 | Inactive scanner and live camera viewfinder using the existing scanner lifecycle |
+| CASHIER-UI-06 | Country-aware customer lookup, unchanged scanner input and bounded error/loading states |
+| CASHIER-UI-07 | Exactly Serve customers, Redeem code and This device as primary destinations |
+| CASHIER-UI-08 | Redeem code styling with existing confirmation and single-use authorization |
+| CASHIER-UI-09 | This device styling with existing session, install and sign-out controls |
+| CASHIER-UI-10 | Continue the existing customer service and programme-specific flow |
+| CASHIER-UI-11 | Desktop, tablet, mobile and installed-app responsive presentation |
+| CASHIER-UI-12 | Shared Day and Night appearance |
+| CASHIER-UI-13 | Existing English, Spanish, French and Arabic RTL localization |
+
+Execution order: shared shell and Serve; the parallel Redeem, Device and service continuation views; integrated browser and regression verification. Review GLOBAL-LOGO-01–03 before this redesign if the logo is still an open dependency. Real camera/PWA/USB/Bluetooth device acceptance remains separate from synthetic browser and existing integration tests. No merge, deployment, shared migration, activation, role change or BRAND-01 work is authorized here.

@@ -42,10 +42,33 @@
   },
   "redeem": {
     "title": "Redeem a reward code",
-    "subtitle": "Type the code the customer shows, check what it is for, then confirm."
+    "subtitle": "Scan the reward code or enter it manually. Review the reward before confirming the handoff.",
+    "scanTitle": "Scan a reward code",
+    "entryTitle": "Enter a reward code",
+    "entryHint": "Use a connected scanner or type the code exactly as shown, then select Look up.",
+    "reviewTitle": "Reviewed reward",
+    "reviewPoints": "Points used for this reward: {points}.",
+    "invalidScan": "This is not a reward code. Scan the reward code, or enter it manually.",
+    "camera": {
+      "scanLarge": "Scan",
+      "stop": "Stop camera",
+      "viewfinder": "Camera view for scanning a reward code",
+      "insecure": "The camera needs a secure connection. Enter the reward code manually.",
+      "unsupported": "Camera scanning is not available. Enter the reward code manually.",
+      "cameraPolicy": "The camera is blocked on this page. Reload the page or enter the reward code manually.",
+      "cameraMissing": "No camera was found. Use a connected scanner or enter the reward code manually.",
+      "cameraUnavailable": "The camera could not start. Close apps using the camera, or enter the reward code manually.",
+      "cameraDenied": "The camera could not be opened. Allow camera access or enter the reward code manually.",
+      "cameraRequesting": "Waiting for camera permission…",
+      "scanning": "Point the camera at the reward code.",
+      "scan": "Scan"
+    }
   },
   "account": {
     "title": "This device",
+    "sessionHeading": "Cashier session",
+    "sessionHint": "View the business and branch assigned to this device, or manage this device’s cashier session.",
+    "unavailable": "Unavailable",
     "business": "Business",
     "branch": "Branch",
     "branchWide": "All branches",

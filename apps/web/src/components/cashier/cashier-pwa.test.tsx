@@ -36,9 +36,9 @@ describe('C8 PWA: no offline loyalty mutations (service worker)', () => {
 describe('C8 PWA: cashier navigation is separate from staff navigation', () => {
   it('offers exactly the counter destinations, all inside /cashier, none of the management areas', () => {
     const tabs = [
-      { href: '/cashier', label: 'serve' },
-      { href: '/cashier/redeem', label: 'redeem' },
-      { href: '/cashier/account', label: 'device' },
+      { href: '/cashier', label: 'serve', icon: 'serve' as const },
+      { href: '/cashier/redeem', label: 'redeem', icon: 'redeem' as const },
+      { href: '/cashier/account', label: 'device', icon: 'device' as const },
     ];
     const { container } = render(<CashierTabs label="nav" tabs={tabs} />);
     const hrefs = Array.from(container.querySelectorAll('a')).map((a) => a.getAttribute('href'));

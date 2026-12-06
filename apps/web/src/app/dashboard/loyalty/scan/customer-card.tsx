@@ -2,21 +2,30 @@
 
 import type { ReactNode } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import styles from '@/components/cashier/cashier-task.module.css';
 import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
 
 /**
  * What the cashier sees right after scanning a member: the card at THIS business (name, points, tier, visits) and which of this
  * business's rewards the balance already covers. Read-only; redeeming still goes through the confirmed actions below it.
  */
-export function CustomerCard({ card, children }: { card: StaffCustomerCardDto; children?: ReactNode }) {
+export function CustomerCard({
+  card,
+  children,
+  cashierPresentation = false,
+}: {
+  card: StaffCustomerCardDto;
+  children?: ReactNode;
+  cashierPresentation?: boolean;
+}) {
   const t = useTranslations('loyalty.staff.serve.card');
   const format = useFormatter();
   return (
-    <section aria-label={t('title')} className="space-y-4 rounded-xl border bg-white p-5" data-testid="customer-card">
-      <div className="flex items-start justify-between gap-3">
+    <section aria-label={t('title')} className={cashierPresentation ? styles.continuation : 'space-y-4 rounded-xl border bg-white p-5'} data-testid="customer-card">
+      <div className={cashierPresentation ? 'flex flex-wrap items-start justify-between gap-3' : 'flex items-start justify-between gap-3'}>
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">{t('title')}</p>
-          <p className="truncate text-lg font-semibold text-neutral-900">{card.displayName}</p>
+          <p className={cashierPresentation ? 'break-words text-xl font-semibold text-neutral-900' : 'truncate text-lg font-semibold text-neutral-900'}><bdi>{card.displayName}</bdi></p>
         </div>
         {card.tier ? (
           <span className="shrink-0 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800">{card.tier.name}</span>
@@ -46,11 +55,11 @@ export function CustomerCard({ card, children }: { card: StaffCustomerCardDto; c
             {card.rewards.map((reward) => (
               <li
                 key={reward.id}
-                className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2"
+                className={cashierPresentation ? 'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 px-3 py-3' : 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2'}
                 data-testid={`card-reward-${reward.enoughPoints ? 'ready' : 'locked'}`}
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-neutral-900">{reward.name}</p>
+                  <p className={cashierPresentation ? 'break-words text-sm font-medium text-neutral-900' : 'truncate text-sm font-medium text-neutral-900'}><bdi>{reward.name}</bdi></p>
                   <p className="text-xs text-neutral-500">{t('cost', { count: format.number(reward.pointsCost) })}</p>
                 </div>
                 <span
