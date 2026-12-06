@@ -46,6 +46,8 @@ export default async function BusinessNetworkReportsPage({
       ? requestedOffset
       : 0;
   const t = await getTranslations('b2b.moderation');
+  const catalogueT = await getTranslations('b2b.catalogue');
+  const catalogueAvailable = user.platformRole === 'admin' && await apiFetch('/platform/b2b/catalogue/review?limit=1', { cache: 'no-store' }).then(() => true, () => false);
   if (
     params.purpose !== 'abuse_report_review' ||
     purposeDetails.length < 10 ||
@@ -57,6 +59,7 @@ export default async function BusinessNetworkReportsPage({
           <h1 className="text-2xl font-semibold">{t('title')}</h1>
           <p className="mt-2 text-sm text-neutral-600">{t('description')}</p>
         </header>
+        {catalogueAvailable && <Link href="/platform/business-network/catalogue" className="underline">{catalogueT('reviewTitle')}</Link>}
         {user.platformRole === 'support' && (
           <p role="status" className="rounded border p-3">
             {t('supportReadOnly')}

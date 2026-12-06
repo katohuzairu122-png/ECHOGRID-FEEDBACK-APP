@@ -10,6 +10,7 @@ import { errorHandler } from '../../src/lib/error-handler';
 import { b2bRoutes } from '../../src/b2b/b2b.routes';
 import { platformB2bRoutes } from '../../src/platform/b2b.routes';
 import { B2bParticipationService } from '../../src/b2b/b2b-participation.service';
+import { BusinessProfileService } from '../../src/business-profile/business-profile.service';
 import {
   signAccessToken,
   signCashierAccessToken,
@@ -25,7 +26,7 @@ app.route('/api/v1/b2b', b2bRoutes);
 app.route('/api/v1/platform/b2b', platformB2bRoutes);
 app.onError(errorHandler);
 
-type Call = { token?: string; businessId?: string; method?: string; body?: unknown };
+type Call = { token?: string; businessId?: string; method?: string; body?: unknown; catalogue?: boolean };
 async function request(path: string, call: Call = {}) {
   const pending: Promise<unknown>[] = [];
   const headers = new Headers();
@@ -34,6 +35,7 @@ async function request(path: string, call: Call = {}) {
   const env = {
     HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl },
     JWT_ACCESS_SECRET: SECRET,
+    ...(call.catalogue ? { B2B_CATALOGUE_ENABLED: 'true' } : {}),
     // An impersonation token is only accepted while impersonation is enabled (a disabled flag answers every such token with 401 before routing).
     // The platform route must still refuse it with 403 when it IS accepted, which is the behaviour this test asserts.
     PLATFORM_IMPERSONATION_ENABLED: 'true',
@@ -501,6 +503,68 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     expect(actions.rows[0].count).toBe(1);
   });
 
+  const verify = async (id: string) => {
+      await client.query('insert into business_verifications(business_id) values($1) on conflict do nothing', [id]);
+      const current = (await client.query('SELECT state FROM business_verifications WHERE business_id=$1', [id])).rows[0]?.state;
+      if (current === 'verified') return;
+      for (const st of ['pending', 'under_review', 'verified']) {
+        await client.query(`update business_verifications set state=$2, version=version+1, verified_at = case when $2='verified' then now() end, expires_at = case when $2='verified' then now() + interval '300 days' end where business_id=$1 and state <> $2`, [id, st]);
+      }
+    };
+
+  it('publishes only reviewed, discoverable catalogue entries and keeps procurement detail off Free/Starter responses', async () => {
+    await verify(ids.bizA);
+    await verify(ids.bizB);
+    const profile = new BusinessProfileService(buildDb(client));
+    await client.query("UPDATE businesses SET category_id=(SELECT id FROM business_categories ORDER BY id LIMIT 1), default_locale='en' WHERE id=$1", [ids.bizB]);
+    const owner = { userId: ids.ownerB, role: 'business' } as const;
+    const admin = { userId: ids.admin, role: 'platform_admin' } as const;
+    const draft = await profile.saveDraft(ids.bizB, owner, {
+      translations: [{ locale: 'en', displayName: 'Synthetic Wholesale', summary: 'Supply example', description: 'Details for a supplier' }],
+      locations: [{ kind: 'place', label: 'Main showroom', countryCode: 'GB', city: 'London' }],
+    });
+    const submitted = await profile.submit(ids.bizB, owner, draft.revisionId!);
+    await profile.approve(submitted.revisionId!, admin, submitted.digest);
+    const a = { token: token.ownerA!, businessId: ids.bizA, catalogue: true };
+    const b = { token: token.ownerB!, businessId: ids.bizB, catalogue: true };
+    const mod = { token: token.admin!, catalogue: true };
+    const lead = '/b2b/catalogue';
+    expect((await get(`${lead}/profile`, { ...b, catalogue: false })).status).toBe(404);
+    const settings = await request(`${lead}/profile`, { ...b, method: 'PUT', body: {
+      version: 0, discoverable: true, classifications: ['supplier', 'manufacturer'],
+    } });
+    expect(settings.status).toBe(200);
+    const input = { name: 'Roasted Beans', description: 'Private supply notes', kind: 'product_sold', unit: 'Kilogram', availability: 'available', coverage: 'Greater London', imageAssetId: null };
+    const created = await post(`${lead}/listings`, { ...b, body: input });
+    expect(created.status).toBe(201);
+    const listing = created.body.data as { id: string; version: number };
+    const thread = `${lead}/listings/${listing.id}`;
+    expect((await post(`${thread}/submit`, { ...a, body: { version: 1 } })).status).toBe(404);
+    expect((await post(`${thread}/submit`, { ...b, body: { version: 1 } })).status).toBe(200);
+    const search = (filters = '') => get(`${lead}/search?country=GB&city=London&classification=supplier${filters}`, a);
+    expect((await search()).body.data).toMatchObject({ data: [] });
+    const review = (business: Call = mod) => post(`/platform/b2b/catalogue/${listing.id}/review`, {
+      ...business, body: { version: 2, decision: 'approve', reason: 'Reviewed synthetic listing' },
+    });
+    expect((await review(b)).status).toBe(403);
+    expect((await Promise.all([review(), review()])).map((r) => r.status).sort()).toEqual([200, 409]);
+    const paid = await search();
+    expect(paid.status).toBe(200);
+    expect(paid.cache).toContain('no-store');
+    expect(paid.body.data).toMatchObject({ full: true, data: [{ name: 'Roasted Beans', description: 'Private supply notes', unit: 'Kilogram' }] });
+    await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='starter') WHERE business_id=$1", [ids.bizA]);
+    const preview = await search();
+    expect(preview.status).toBe(200);
+    expect(preview.body.data).toMatchObject({ full: false, data: [{ name: 'Roasted Beans', businessName: 'Synthetic Wholesale' }] });
+    expect(JSON.stringify(preview.body)).not.toMatch(/Private supply notes|Kilogram|Greater London|imageAssetId/);
+    expect((await search('&q=Private')).body.data).toMatchObject({ data: [] });
+    expect((await search('&kind=procurement_opportunity')).body.data).toMatchObject({ data: [] });
+    expect((await post(`${thread}/withdraw`, { ...b, body: { version: 3 } })).status).toBe(200);
+    expect((await search()).body.data).toMatchObject({ data: [] });
+    expect((await post(`${thread}/archive`, { ...b, body: { version: 4 } })).status).toBe(200);
+    await client.query("UPDATE business_subscriptions SET plan_id=(SELECT id FROM subscription_plans WHERE key='growth') WHERE business_id=$1", [ids.bizA]);
+  });
+
   it('paid access over HTTP: downgrade and verification loss hide private content but preserve records', async () => {
     // Earlier cases in this file leave a suspended pair behind; end it so a fresh active partnership can exist.
     await client.query(
@@ -509,12 +573,6 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
       [ids.bizA, ids.bizB, ids.ownerA],
     );
     const partnership = await makePartnership();
-    const verify = async (id: string) => {
-      await client.query('insert into business_verifications(business_id) values($1) on conflict do nothing', [id]);
-      for (const st of ['pending', 'under_review', 'verified']) {
-        await client.query(`update business_verifications set state=$2, version=version+1, verified_at = case when $2='verified' then now() end, expires_at = case when $2='verified' then now() + interval '300 days' end where business_id=$1 and state <> $2`, [id, st]);
-      }
-    };
     await verify(ids.bizA);
     await verify(ids.bizB);
     const messagesPath = `/b2b/partnerships/${partnership.partnershipId}/messages`;

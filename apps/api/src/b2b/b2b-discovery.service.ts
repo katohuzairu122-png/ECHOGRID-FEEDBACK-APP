@@ -13,11 +13,18 @@ import {
 import { AppError } from '../lib/errors';
 import { requireAuthoritativeB2bVerification } from './b2b-verification';
 
+function commercialOptIn() {
+  return sql`EXISTS (SELECT 1 FROM b2b_commercial_profiles cp WHERE cp.business_id = ${businesses.id} AND cp.discoverable)
+    AND EXISTS (SELECT 1 FROM business_verifications bv WHERE bv.business_id = ${businesses.id} AND bv.state = 'verified'
+      AND bv.verified_at IS NOT NULL AND (bv.expires_at IS NULL OR bv.expires_at > now()))`;
+}
+
 export class B2bDiscoveryService {
   constructor(private readonly db: Database) {}
 
   async search(input: {
     businessId: string;
+    requireCommercialOptIn?: boolean;
     query?: string;
     categoryId?: string;
     city?: string;
@@ -54,6 +61,7 @@ export class B2bDiscoveryService {
       isNull(businesses.deletedAt),
       sql`${businessPublicProfiles.businessId} <> ${input.businessId}`,
     ];
+    if (input.requireCommercialOptIn) predicates.push(commercialOptIn());
     if (input.query)
       predicates.push(ilike(businessProfileRevisionTranslations.displayName, `%${input.query}%`));
     if (input.categoryId) predicates.push(eq(businesses.categoryId, input.categoryId));
@@ -146,7 +154,7 @@ export class B2bDiscoveryService {
     };
   }
 
-  async profile(input: { businessId: string; handle: string }) {
+  async profile(input: { businessId: string; handle: string; requireCommercialOptIn?: boolean }) {
     await requireAuthoritativeB2bVerification(this.db, input.businessId);
     const [caller] = await this.db
       .select({ id: b2bParticipations.id })
@@ -200,6 +208,7 @@ export class B2bDiscoveryService {
       .where(
         and(
           eq(businessPublicProfiles.profileHandle, input.handle),
+          input.requireCommercialOptIn ? commercialOptIn() : undefined,
           eq(businessPublicProfiles.publicationState, 'published'),
           eq(b2bParticipations.status, 'active'),
           eq(businesses.status, 'active'),

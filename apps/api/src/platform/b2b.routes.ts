@@ -26,6 +26,8 @@ import {
   B2bModerationService,
   type B2bPartnershipModerationAction,
 } from '../b2b/b2b-moderation.service';
+import { B2bCatalogueService, requireCatalogueEnabled, versionSchema } from '../b2b/b2b-catalogue.service';
+import { parseListPagination } from '../lib/list-pagination';
 import { requireB2bPlatformPermission } from './b2b-permissions';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables };
@@ -66,6 +68,34 @@ function oversightRole(role: string | undefined): 'support' | 'admin' {
   }
   return role;
 }
+
+platformB2bRoutes.get('/catalogue/review', requireB2bAdmin, requireB2bPlatformPermission('b2b:moderate'), async (c) => {
+  requireCatalogueEnabled(c.env);
+  const page = parseListPagination(new URL(c.req.url).searchParams, 100);
+  const limit = page.limit ?? 20;
+  const offset = page.offset ?? 0;
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const rows = await new B2bCatalogueService(db).listPending(limit + 1, offset);
+    c.header('Cache-Control', 'no-store');
+    return ok(c, { data: rows.slice(0, limit), page: { limit, offset, hasMore: rows.length > limit } });
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+platformB2bRoutes.post('/catalogue/:id/review', requireB2bAdmin, requireB2bPlatformPermission('b2b:moderate'), async (c) => {
+  requireCatalogueEnabled(c.env);
+  const id = c.req.param('id');
+  if (!z.uuid().safeParse(id).success) throw new AppError('Commercial listing not found.', 404, 'B2B_NOT_FOUND');
+  const body = await parseJsonBody(c.req.raw, z.strictObject({
+    version: versionSchema, decision: z.enum(['approve', 'reject']), reason: z.string().trim().min(1).max(500),
+  }));
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await new B2bCatalogueService(db).moderate(c.get('userId'), id, body.version, body.decision, body.reason);
+    c.header('Cache-Control', 'no-store');
+    return ok(c, result);
+  } finally { c.executionCtx.waitUntil(close()); }
+});
 
 const b2bTermsDraftSchema = z
   .object({
