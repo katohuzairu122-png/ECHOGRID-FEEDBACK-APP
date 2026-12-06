@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Olulimi",
+      "search": "Noonya olulimi",
+      "closeSearch": "Ggalawo okunoonya olulimi",
+      "noMatches": "Tewali lulimi luliwo lukwatagana ne ky’onoonya.",
+      "saveError": "Olulimi teruterekeddwa. Gezaako nate."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Londa engeri gy’oyagala okuyingira",
+      "description": "Londa akawunti gy’olina. Akawunti z’abasuubuzi n’ez’abaguzi za njawulo.",
+      "businessTitle": "Akawunti y’omusuubuzi",
+      "businessBody": "Dukanya endowooza z’abaguzi, enteekateeka z’obwesigwa n’ebikwata ku bizinensi yo n’amatabi gaayo.",
+      "businessCta": "Yingira n’akawunti y’omusuubuzi",
+      "customerTitle": "Akawunti y’omuguzi",
+      "customerBody": "Laba kaadi zo ez’obwesigwa, obubonero n’ebirabo mu bizinensi z’ogendamu.",
+      "customerCta": "Yingira n’akawunti y’omuguzi",
+      "noAccount": "Oli mupya ku Tentaship?",
+      "createAccount": "Tondawo akawunti"
+    },
+    "accountChooser": {
+      "title": "Londa engeri gy’oyagala okweyongerayo",
+      "description": "Endagiriro eno eya imeyiri eriko akawunti y’omuguzi n’ey’omusuubuzi.",
+      "customer": "Weeyongereyo ng’omuguzi",
+      "customerHint": "Enteekateeka zo ez’obwesigwa, ebirabo n’ekibiina.",
+      "business": "Weeyongereyo ng’omusuubuzi",
+      "businessHint": "Ekifo w’odukanyiza bizinensi yo.",
+      "expired": "Yingira nate okweyongerayo."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Bahasa",
+      "search": "Cari bahasa",
+      "closeSearch": "Tutup pencarian bahasa",
+      "noMatches": "Tidak ada bahasa yang tersedia sesuai pencarian.",
+      "saveError": "Bahasa tidak dapat disimpan. Coba lagi."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Pilih cara masuk",
+      "description": "Pilih akun yang Anda miliki. Akun bisnis dan akun pelanggan terpisah.",
+      "businessTitle": "Akun bisnis",
+      "businessBody": "Kelola masukan, program loyalitas, dan analisis untuk bisnis dan cabang Anda.",
+      "businessCta": "Masuk dengan akun bisnis",
+      "customerTitle": "Akun pelanggan",
+      "customerBody": "Lihat kartu loyalitas, poin, dan hadiah Anda dari bisnis yang Anda kunjungi.",
+      "customerCta": "Masuk dengan akun pelanggan",
+      "noAccount": "Baru di Tentaship?",
+      "createAccount": "Buat akun"
+    },
+    "accountChooser": {
+      "title": "Pilih cara melanjutkan",
+      "description": "Alamat email ini terhubung dengan akun pelanggan dan akun bisnis.",
+      "customer": "Lanjutkan sebagai pelanggan",
+      "customerHint": "Program loyalitas, hadiah, dan komunitas Anda.",
+      "business": "Lanjutkan sebagai bisnis",
+      "businessHint": "Ruang kerja bisnis Anda.",
+      "expired": "Masuk kembali untuk melanjutkan."
+    }
+  }
+}

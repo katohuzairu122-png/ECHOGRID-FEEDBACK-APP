@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Idioma",
+      "search": "Pesquisar idioma",
+      "closeSearch": "Fechar a pesquisa de idiomas",
+      "noMatches": "Nenhum idioma disponível corresponde à pesquisa.",
+      "saveError": "Não foi possível guardar o idioma. Tente novamente."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Escolha como iniciar sessão",
+      "description": "Escolha a conta que tem. As contas de negócio e de cliente são distintas.",
+      "businessTitle": "Conta de negócio",
+      "businessBody": "Faça a gestão das opiniões, dos programas de fidelização e das análises do seu negócio e das suas filiais.",
+      "businessCta": "Iniciar sessão como negócio",
+      "customerTitle": "Conta de cliente",
+      "customerBody": "Consulte os cartões de fidelização, pontos e recompensas dos negócios que frequenta.",
+      "customerCta": "Iniciar sessão como cliente",
+      "noAccount": "É a sua primeira vez no Tentaship?",
+      "createAccount": "Criar uma conta"
+    },
+    "accountChooser": {
+      "title": "Escolha como continuar",
+      "description": "Este endereço de e-mail está associado a uma conta de cliente e a uma conta de negócio.",
+      "customer": "Continuar como cliente",
+      "customerHint": "Os seus programas de fidelização, recompensas e comunidade.",
+      "business": "Continuar como negócio",
+      "businessHint": "A área de trabalho do seu negócio.",
+      "expired": "Inicie sessão novamente para continuar."
+    }
+  }
+}

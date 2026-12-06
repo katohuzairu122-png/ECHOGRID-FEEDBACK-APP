@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Language",
+      "search": "Search languages",
+      "closeSearch": "Close language search",
+      "noMatches": "No available languages match.",
+      "saveError": "Could not save the language. Try again."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Choose how to sign in",
+      "description": "Pick the account you have. Business and customer accounts are separate.",
+      "businessTitle": "Business account",
+      "businessBody": "Manage feedback, loyalty programs and insights for your business and branches.",
+      "businessCta": "Business sign in",
+      "customerTitle": "Customer account",
+      "customerBody": "See your loyalty cards, points and rewards across the businesses you visit.",
+      "customerCta": "Customer sign in",
+      "noAccount": "New to Tentaship?",
+      "createAccount": "Create an account"
+    },
+    "accountChooser": {
+      "title": "Choose how to continue",
+      "description": "This email has both a customer account and a business account.",
+      "customer": "Continue as a customer",
+      "customerHint": "Your loyalties, rewards and Community.",
+      "business": "Continue as a business",
+      "businessHint": "Your business workspace.",
+      "expired": "Please sign in again to continue."
+    }
+  }
+}

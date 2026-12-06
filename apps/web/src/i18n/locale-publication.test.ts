@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  BATCH_2_DRAFT_LOCALES,
   HISTORICAL_LOCALE_ALIASES,
   isRegisteredLocale,
   LOCALE_REGISTRY,
@@ -36,9 +37,12 @@ describe('I18N-GLOBAL locale publication gate', () => {
     expect(SUPPORTED_LOCALES).toEqual(['en', 'es', 'fr', 'ar']);
     expect(readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort())
       .toEqual([...SUPPORTED_LOCALES].sort());
+    const drafting: ReadonlySet<string> = new Set(BATCH_2_DRAFT_LOCALES);
     for (const tag of REGISTERED_LOCALES) {
       expect(localeSchema.safeParse(tag).success).toBe(LOCALE_REGISTRY[tag].available);
-      expect(LOCALE_REGISTRY[tag].readiness).toBe(LOCALE_REGISTRY[tag].available ? 'existing' : 'registered');
+      expect(LOCALE_REGISTRY[tag].readiness).toBe(
+        LOCALE_REGISTRY[tag].available ? 'existing' : drafting.has(tag) ? 'translation-in-development' : 'registered',
+      );
     }
   });
 

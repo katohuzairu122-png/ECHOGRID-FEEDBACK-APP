@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Lugha",
+      "search": "Tafuta lugha",
+      "closeSearch": "Funga utafutaji wa lugha",
+      "noMatches": "Hakuna lugha inayopatikana inayolingana na utafutaji wako.",
+      "saveError": "Lugha haikuweza kuhifadhiwa. Jaribu tena."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Chagua jinsi ya kuingia",
+      "description": "Chagua akaunti uliyo nayo. Akaunti za biashara na za wateja zimetenganishwa.",
+      "businessTitle": "Akaunti ya biashara",
+      "businessBody": "Dhibiti maoni ya wateja, mipango ya uaminifu na takwimu za biashara na matawi yako.",
+      "businessCta": "Ingia kwa akaunti ya biashara",
+      "customerTitle": "Akaunti ya mteja",
+      "customerBody": "Angalia kadi za uaminifu, pointi na zawadi katika biashara unazotembelea.",
+      "customerCta": "Ingia kwa akaunti ya mteja",
+      "noAccount": "Wewe ni mgeni kwenye Tentaship?",
+      "createAccount": "Fungua akaunti"
+    },
+    "accountChooser": {
+      "title": "Chagua jinsi ya kuendelea",
+      "description": "Anwani hii ya barua pepe inahusishwa na akaunti ya mteja na pia akaunti ya biashara.",
+      "customer": "Endelea kama mteja",
+      "customerHint": "Mipango yako ya uaminifu, zawadi na jumuiya.",
+      "business": "Endelea kama biashara",
+      "businessHint": "Eneo la kazi la biashara yako.",
+      "expired": "Tafadhali ingia tena ili uendelee."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Dil",
+      "search": "Dil ara",
+      "closeSearch": "Dil aramasını kapat",
+      "noMatches": "Aramanızla eşleşen kullanılabilir dil yok.",
+      "saveError": "Dil kaydedilemedi. Tekrar deneyin."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Nasıl giriş yapacağınızı seçin",
+      "description": "Sahip olduğunuz hesabı seçin. İşletme ve müşteri hesapları ayrıdır.",
+      "businessTitle": "İşletme hesabı",
+      "businessBody": "İşletmenizin ve şubelerinizin geri bildirimlerini, sadakat programlarını ve analizlerini yönetin.",
+      "businessCta": "İşletme hesabıyla giriş yapın",
+      "customerTitle": "Müşteri hesabı",
+      "customerBody": "Ziyaret ettiğiniz işletmelerdeki sadakat kartlarınızı, puanlarınızı ve ödüllerinizi görün.",
+      "customerCta": "Müşteri hesabıyla giriş yapın",
+      "noAccount": "Tentaship’te yeni misiniz?",
+      "createAccount": "Hesap oluşturun"
+    },
+    "accountChooser": {
+      "title": "Nasıl devam edeceğinizi seçin",
+      "description": "Bu e-posta adresine hem müşteri hem de işletme hesabı bağlı.",
+      "customer": "Müşteri olarak devam edin",
+      "customerHint": "Sadakat programlarınız, ödülleriniz ve topluluğunuz.",
+      "business": "İşletme olarak devam edin",
+      "businessHint": "İşletmenizin çalışma alanı.",
+      "expired": "Devam etmek için tekrar giriş yapın."
+    }
+  }
+}

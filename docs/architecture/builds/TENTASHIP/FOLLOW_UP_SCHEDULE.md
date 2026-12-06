@@ -2,7 +2,7 @@
 
 **Standing rule (Owner, 2026-12-05):** every new design, directive or requirement the Owner gives is recorded here the same session, with its date and source, before or as work on it starts. The schedule below is ordered from the present state of development. This file is a register, not a release: nothing here is merged, deployed or activated unless its status says so. Status words are used strictly: **implemented** (code written) · **tested** (local suites pass) · **CI verified** (exact-head hosted CI green) · **merged** · **deployed** · **activated** · **accepted** (operational acceptance).
 
-Last updated: 2026-12-06. Main at last inspection: `3f229ae`.
+Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
 ## 1. Present development state
 | Item | State | Reference |
@@ -35,7 +35,7 @@ Last updated: 2026-12-06. Main at last inspection: `3f229ae`.
 | GLOBAL-LOGO-01..03 | Owner directive and Day/Night reference: preserve the original bubble outline, five dots and colours, without a rectangular background; use the shared transparent mark and appropriate OS icon derivatives. This is graphical presentation only, not BRAND-01. | 2026-12-06 | Owner authorized for development; no release |
 | CUSTOMER-AVATAR-01..02 | Collapse the customer avatar picker after save. Reopen with current selection; cancel preserves it, and a failed save leaves the picker open. Reuse the profile service. | 2026-12-06 | Owner authorized for development; no release |
 | CUSTOMER-WALLET-01..10 | Extend customer Cards with independent programme balances/progress, eligibility-backed offer discovery, coupon state/history, authorized redemption locations and cashier guidance. Preserve OD-37 designs and existing redemption authorization; no LP-08 or new settlement. | 2026-12-06 | Owner authorized for development; no release |
-| I18N-GLOBAL-01..20 | Owner-approved global language expansion, 40-language catalogue and four controlled batches. Reuse next-intl and existing preferences; no changes to currency, terms authority or activation. | 2026-12-06 | Batch 1 implementation under review: central registry, searchable current languages, load and persistence guards; no new language activated. |
+| I18N-GLOBAL-01..20 | Owner-approved global language expansion, 40-language catalogue and four controlled batches. Reuse next-intl and existing preferences; no changes to currency, terms authority or activation. | 2026-12-06 | Batch 1 merged (#799). Batch 2 first slice drafts 264 sign-in choice and language selection messages in 12 offline locales; no new language activated. |
 
 ## 3. Standing restrictions (apply to every item)
 No customer-to-customer private messaging; no merges, deployments, shared-database migrations, live Stripe changes, subscriber repricing or feature activation without the Owner's explicit instruction; new social functionality has its own independent controls, default off; no BRAND-01; protected brand assets unchanged except the explicitly authorized GLOBAL-LOGO presentation change, which retains the original outline, five-dot geometry and protected colours; no duplicate identity, feed, messaging, loyalty or feedback engines.

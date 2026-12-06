@@ -1,0 +1,34 @@
+{
+  "common": {
+    "language": {
+      "label": "Sprache",
+      "search": "Sprache suchen",
+      "closeSearch": "Sprachsuche schließen",
+      "noMatches": "Keine verfügbare Sprache entspricht Ihrer Suche.",
+      "saveError": "Die Sprache konnte nicht gespeichert werden. Versuchen Sie es erneut."
+    }
+  },
+  "auth": {
+    "loginChooser": {
+      "title": "Anmeldeart auswählen",
+      "description": "Wählen Sie Ihr Konto aus. Geschäfts- und Kundenkonten sind getrennt.",
+      "businessTitle": "Geschäftskonto",
+      "businessBody": "Verwalten Sie Feedback, Treueprogramme und Auswertungen für Ihr Unternehmen und Ihre Filialen.",
+      "businessCta": "Mit Geschäftskonto anmelden",
+      "customerTitle": "Kundenkonto",
+      "customerBody": "Sehen Sie Treuekarten, Punkte und Prämien der Unternehmen, die Sie besuchen.",
+      "customerCta": "Mit Kundenkonto anmelden",
+      "noAccount": "Neu bei Tentaship?",
+      "createAccount": "Konto erstellen"
+    },
+    "accountChooser": {
+      "title": "Wählen Sie, wie Sie fortfahren möchten",
+      "description": "Mit dieser E-Mail-Adresse sind ein Kundenkonto und ein Geschäftskonto verknüpft.",
+      "customer": "Als Kunde fortfahren",
+      "customerHint": "Ihre Treueprogramme, Prämien und Community.",
+      "business": "Als Unternehmen fortfahren",
+      "businessHint": "Der Arbeitsbereich Ihres Unternehmens.",
+      "expired": "Melden Sie sich erneut an, um fortzufahren."
+    }
+  }
+}
