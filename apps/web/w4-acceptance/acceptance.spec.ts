@@ -285,7 +285,7 @@ for (const locale of ['en', 'ar'] as const) {
     });
   });
 
-  test(`${locale} customer Messages recovery and keyboard retry`, async ({ page, context }) => {
+  test(`${locale} customer Messages inbox, replies and recovery`, async ({ page, context }) => {
     const id = randomUUID();
     const business = randomUUID();
     const thread = randomUUID();
@@ -294,11 +294,34 @@ for (const locale of ['en', 'ar'] as const) {
       INSERT INTO businesses (id, name, slug, default_locale) VALUES ('${business}', 'W4 زيارة', 'w4-${business}', '${locale}');
       INSERT INTO customers (id, phone, phone_verified_at, preferred_locale) VALUES ('${id}', '${phone}', now(), '${locale}');
       INSERT INTO loyalty_accounts (business_id, customer_id) VALUES ('${business}', '${id}');
-      INSERT INTO conversations (id, business_id, customer_id) VALUES ('${thread}', '${business}', '${id}');
+      INSERT INTO conversations (id, business_id, customer_id, last_message_preview) VALUES ('${thread}', '${business}', '${id}', 'Synthetic W4 رسالة');
       INSERT INTO messages (conversation_id, sender_type, sender_id, body) VALUES ('${thread}', 'staff', gen_random_uuid(), 'Synthetic W4 رسالة');
     `);
     await context.addCookies([{ name: 'ff_customer_token', value: syntheticCustomerToken(id), httpOnly: true, url: origin }]);
+    const inbox = '/loyalty/dashboard/messages';
     const url = `/loyalty/dashboard/${business}/messages`;
+    await context.addCookies([{ name: 'ff_locale', value: locale, url: origin }]);
+    await page.goto(inbox);
+    const sidebar = page.locator('aside nav');
+    expect(await sidebar.locator('a').evaluateAll((links) => links.slice(0, 3).map((a) => a.getAttribute('href')))).toEqual([
+      '/loyalty/dashboard/community', inbox, '/loyalty/dashboard/profile',
+    ]);
+    const navLink = page.locator(`nav a[href="${inbox}"][aria-current="page"]:visible`);
+    await expect(navLink.locator('[data-unread-badge]')).toHaveText('1');
+    const threadLink = page.getByRole('link', { name: /W4 زيارة.*Synthetic W4 رسالة/ });
+    await expect(threadLink).toHaveAttribute('href', url);
+    expect(sql(`SELECT count(*) FROM messages WHERE conversation_id = '${thread}' AND read_at IS NULL`)).toBe('1');
+    await viewportEvidence(page, 'customer-inbox');
+    await threadLink.tap();
+    await expect(page.getByText('Synthetic W4 رسالة')).toBeVisible();
+    await expect(navLink.locator('[data-unread-badge]')).toHaveCount(0);
+    await expect.poll(() => sql(`SELECT count(*) FROM messages WHERE conversation_id = '${thread}' AND sender_type = 'staff' AND read_at IS NOT NULL`)).toBe('1');
+    await page.getByPlaceholder(messages.replyPlaceholder).fill('Customer reply from W4');
+    await page.getByRole('button', { name: messages.send, exact: true }).tap();
+    await expect(page.getByText('Customer reply from W4')).toBeVisible();
+    await page.getByRole('link', { name: messages.backToInbox, exact: true }).tap();
+    await expect(page.getByRole('link', { name: /W4 زيارة.*Customer reply from W4/ })).toBeVisible();
+    await expect(navLink.locator('[data-unread-badge]')).toHaveCount(0);
     mkdirSync('test-results', { recursive: true });
     writeFileSync(faultFile, '');
     try {

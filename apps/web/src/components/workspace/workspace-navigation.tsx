@@ -16,6 +16,8 @@ export interface WorkspaceNavItem {
   icon: LandingIconName;
   /** Shows an unread-count badge on this item, fed by the shared poller in lib/unread-store. */
   badgeSource?: UnreadSource;
+  /** An additional route owned by this item, for older deep-link URLs outside its subtree. */
+  activePathPattern?: string;
   /**
    * Navigate with a full page load instead of a client-side transition. A document's Permissions-Policy is fixed when
    * it loads, so a client-side transition into a page that needs the camera keeps the previous page's policy (camera
@@ -26,7 +28,11 @@ export interface WorkspaceNavItem {
 
 export function activeWorkspaceHref(pathname: string, items: WorkspaceNavItem[]) {
   return items
-    .filter((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
+    .filter((item) =>
+      pathname === item.href ||
+      pathname.startsWith(item.href + '/') ||
+      (item.activePathPattern !== undefined && new RegExp(item.activePathPattern).test(pathname)),
+    )
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }
 

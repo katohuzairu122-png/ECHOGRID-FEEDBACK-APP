@@ -7,14 +7,14 @@ import PlatformLayout from '@/app/platform/layout';
 import { getBusinesses } from '@/lib/business';
 import { getCurrentUser } from '@/lib/platform';
 
-const identity = vi.hoisted(() => ({ staff: false, customer: false, role: null as string | null }));
+const identity = vi.hoisted(() => ({ staff: false, customer: false, path: '/platform', role: null as string | null }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/cashier/host-guard', () => ({ keepStaffSurfacesOffCashierHost: async () => undefined }));
 vi.mock('next/navigation', () => ({
   redirect: (path: string) => {
     throw new Error('redirect:' + path);
   },
-  usePathname: () => '/platform',
+  usePathname: () => identity.path,
 }));
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/lib/session', () => ({
@@ -37,6 +37,7 @@ describe('authenticated workspace layout boundaries', () => {
     identity.staff = false;
     identity.customer = false;
     identity.role = null;
+    identity.path = '/platform';
     vi.clearAllMocks();
   });
   it('does not fetch business context before staff authentication', async () => {
@@ -71,6 +72,24 @@ describe('authenticated workspace layout boundaries', () => {
     // Surveys is a destination now that a functioning Surveys interface exists (H2).
     expect(sidebar.querySelector('a[href="/loyalty/dashboard/surveys"]')).toBeInTheDocument();
   });
+  it('puts Messages between Community and profile on desktop, and pins Messages and QR on mobile', async () => {
+    identity.customer = true;
+    identity.path = '/loyalty/dashboard/example-business/messages';
+    const { container } = renderWithIntl(await CustomerLayout({ children: null }));
+    const sidebar = container.querySelector('aside nav')!;
+    const mobile = screen.getByRole('navigation', { name: 'customer' });
+    const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    const prefix = '/loyalty/dashboard';
+    expect(paths(sidebar)).toEqual([
+      ...['community', 'messages', 'profile', 'qr', 'loyalties', 'surveys', 'settlements'].map((part) => `${prefix}/${part}`),
+      '/support',
+    ]);
+    expect(paths(mobile)).toEqual(['community', 'messages', 'profile', 'qr'].map((part) => `${prefix}/${part}`));
+    for (const nav of [sidebar, mobile]) {
+      expect(nav.querySelector('a[aria-current="page"]')).toHaveAttribute('href', `${prefix}/messages`);
+    }
+  });
+
   it('exposes Community exactly once; Feed, Points and Membership are sections inside it, not top-level entries', async () => {
     identity.customer = true;
     const { container } = renderWithIntl(await CustomerLayout({ children: <p>Customer content</p> }));

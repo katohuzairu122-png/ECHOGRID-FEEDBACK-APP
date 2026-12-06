@@ -3,6 +3,7 @@ import { createRepositories, type Repositories, type Conversation, type Message 
 import { AppError } from '../lib/errors';
 import { evaluateStaffContact, NEW_CONVERSATION_WINDOW_MS } from './contact-policy';
 import { evaluateNewConversationLimit } from './messaging-policy';
+import { loadPublishedBusinessLogos } from '../business-profile/public-profile.read';
 
 /**
  * Handles both the staff and customer sides of one conversation, mirroring
@@ -128,7 +129,12 @@ export class ConversationService {
 
   async listForCustomer(customerId: string, options: { limit?: number; offset?: number } = {}) {
     const repos = createRepositories(this.db);
-    return repos.conversations.listForCustomer(customerId, options);
+    const conversations = await repos.conversations.listForCustomer(customerId, options);
+    const logos = await loadPublishedBusinessLogos(this.db, conversations.map((item) => item.businessId));
+    return conversations.map((item) => ({
+      ...item,
+      business: { ...item.business, logoAssetId: logos.get(item.businessId) ?? null },
+    }));
   }
 
   async getMessagesForCustomer(customerId: string, businessId: string, options: { limit?: number; offset?: number } = {}): Promise<Message[]> {
