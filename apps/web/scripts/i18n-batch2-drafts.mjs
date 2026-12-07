@@ -21,20 +21,69 @@ const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
 const numericCopy = new Set([
+  'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
-  `${customer}.emailAuth.sentDescription`,
+  `${customer}.emailAuth.sentDescription`, `${customer}.login.phoneHint`,
+  `${customer}.phoneVerify.phoneHint`, `${customer}.phoneVerify.codeDescription`,
+  `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
   [`${customer}.emailAuth.passwordHint`, 'min'],
   [`${customer}.emailAuth.errors.password_too_short`, 'min'],
   [`${customer}.accountRecovery.holdUntil`, 'date'],
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
+  ['common.error.reference', 'digest'],
+  ['cashier.header.signedInAs', 'name'],
+  ['cashier.redeem.reviewPoints', 'points'],
+  ['cashier.branchSwitch.success', 'branch'],
+  ['cashier.branchSwitch.noChange', 'branch'],
+  ['cashier.invite.validFor', 'time'],
+  ['common.workspace.unreadMessages', 'countPlural'],
+  ['messaging.staff.unreadCount', 'count'],
+  [`${customer}.messages.unreadCount`, 'countPlural'],
+  [`${customer}.surveys.startedOn`, 'date'],
+  [`${customer}.surveys.submittedOn`, 'date'],
+  [`${customer}.surveys.completedOn`, 'date'],
+  [`${customer}.surveys.atBusiness`, 'business'],
+  [`${customer}.surveys.take.ratingOf`, ['value', 'max']],
+  [`${customer}.login.codeSentDescription`, 'phone'],
+  [`${customer}.phoneVerify.verifiedDescription`, 'phone'],
+  [`${customer}.phoneVerify.codeDescription`, 'phone'],
+  [`${customer}.phoneVerify.onFile`, 'phone'],
+  [`${customer}.joinHub.chosenTitle`, 'name'],
+  [`${customer}.joinHub.chosenBody`, 'name'],
+  [`${customer}.invite.title`, 'businessName'],
+  [`${customer}.invite.subtitle`, 'branchName'],
+  [`${customer}.invite.joinedBody`, 'businessName'],
+  [`${customer}.invite.alreadyMemberTitle`, 'businessName'],
 ]);
 
+// The two unread counts use one cardinal argument; leave other ICU shapes outside this contract.
+function parseCountPlural(value, locale) {
+  const match = value.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
+  if (!match) return null;
+  const body = match[1].trim();
+  const entries = [...body.matchAll(/(zero|one|two|few|many|other)\s*\{([^{}]+)\}/gu)];
+  let cursor = 0;
+  const forms = Object.create(null);
+  for (const entry of entries) {
+    const [full, category, text] = entry;
+    if (body.slice(cursor, entry.index).trim() !== '' || forms[category] || !plainText.test(text)
+      || (text.match(/#/gu) ?? []).length !== 1 || text.includes("'#")) return null;
+    forms[category] = text;
+    cursor = entry.index + full.length;
+  }
+  if (body.slice(cursor).trim() !== '') return null;
+  const rules = new Intl.PluralRules(locale);
+  if (!isDeepStrictEqual(Object.keys(forms).sort(), rules.resolvedOptions().pluralCategories.sort())) return null;
+  return { forms, rules };
+}
+
 // Only these explicit contracts are supported. Do not silently interpret new ICU syntax or arbitrary HTML.
-function validCopy(key, value) {
+function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
+  if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'legalLinks') {
     let text = value;
     for (const tag of ['terms', 'privacy']) {
@@ -45,15 +94,16 @@ function validCopy(key, value) {
     }
     return plainText.test(text);
   }
-  const marker = `{${contract}}`;
-  return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
+  const markers = (Array.isArray(contract) ? contract : [contract]).map((name) => `{${name}}`);
+  if (!markers.every((marker) => value.includes(marker) && !value.includes(`'${marker}`))) return false;
+  return plainText.test(markers.reduce((text, marker) => text.replace(marker, ''), value));
 }
-const numbers = (value) => value.match(/\d+/g) ?? [];
+const numbers = (value) => (value.match(/\+?\d+/g) ?? []).sort();
 
-function flatten(value, path = [], rows = new Map()) {
+function flatten(value, path = [], rows = new Map(), permitArrays = false) {
   if (typeof value === 'string') rows.set(path.join('.'), value);
-  else if (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length) {
-    for (const [key, entry] of Object.entries(value)) flatten(entry, [...path, key], rows);
+  else if (value && typeof value === 'object' && (permitArrays || !Array.isArray(value)) && Object.keys(value).length) {
+    for (const [key, entry] of Object.entries(value)) flatten(entry, [...path, key], rows, permitArrays);
   } else throw new Error(`Expected plain message or namespace at ${path.join('.')}`);
   return rows;
 }
@@ -71,8 +121,8 @@ export function validateDraft(locale, draft, source) {
         errors.push(`${locale}:${key}: missing or blank message`);
         continue;
       }
-      if (!validCopy(key, original)) errors.push(`en:${key}: source does not match the offline message contract`);
-      if (!validCopy(key, value)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
+      if (!validCopy(key, original, 'en')) errors.push(`en:${key}: source does not match the offline message contract`);
+      if (!validCopy(key, value, locale)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
@@ -85,23 +135,31 @@ export function validateDraft(locale, draft, source) {
   return errors;
 }
 
-function countSourceStrings(value) {
-  if (typeof value === 'string') return 1;
-  if (!value || typeof value !== 'object') return 0;
-  return Object.values(value).reduce((total, entry) => total + countSourceStrings(entry), 0);
+function readEnglish() {
+  return Object.fromEntries(readdirSync(sourceRoot).filter((name) => name.endsWith('.json')).map((name) => [
+    name.slice(0, -5), json(new URL(name, sourceRoot)),
+  ]));
 }
 
 export function readEntryReview() {
-  const messages = Object.fromEntries(readdirSync(sourceRoot).filter((name) => name.endsWith('.json')).map((name) => [
-    name.slice(0, -5), json(new URL(name, sourceRoot)),
-  ]));
-  const scoped = { common: { language: messages.common.language }, auth: {
+  const messages = readEnglish();
+  const scoped = { common: {
+    language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
+    status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
+  }, auth: {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
     signup: messages.auth.signup, chooser: messages.auth.chooser,
     forgotPassword: messages.auth.forgotPassword, resetPassword: messages.auth.resetPassword,
   }, loyalty: { customer: {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
-  } } };
+    login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
+    joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
+    messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
+  } }, messaging: { staff: messages.messaging.staff }, cashier: {
+    brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
+    offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
+    redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
+  } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
   if (!isDeepStrictEqual(source, scoped)) errors.push('English source changed; reconcile the reviewed snapshot and all drafts before proceeding.');
@@ -114,25 +172,93 @@ export function readEntryReview() {
   if (!isDeepStrictEqual(actualFiles, ['source.en.json', ...BATCH_2_DRAFT_LOCALES.map((locale) => `${locale}.json`)].sort())) {
     errors.push('Unexpected or missing offline draft files.');
   }
-  return { errors, dossiers, scopedKeys: flatten(scoped).size, totalSourceKeys: countSourceStrings(messages) };
+  return { errors, dossiers, scopedKeys: flatten(scoped).size, totalSourceKeys: flatten(messages, [], new Map(), true).size };
+}
+
+/**
+ * Coverage is about checked draft strings, not approved translations or available locales.
+ * Always derive gaps from the current English tree, not a hand-maintained milestone.
+ */
+export function reportFullCoverage(review = readEntryReview()) {
+  if (review.errors.length) throw new Error(review.errors.join('\n'));
+  const english = flatten(readEnglish(), [], new Map(), true);
+  const counts = Object.fromEntries(BATCH_2_DRAFT_LOCALES.map((locale) => [locale, 0]));
+  const drafts = new Map(review.dossiers.map(({ locale, draft }) => [locale, flatten(draft)]));
+  const domains = new Map();
+  const gapList = [];
+  for (const [key, message] of english) {
+    const domain = key.split('.')[0];
+    const stats = domains.get(domain) ?? { source: 0, draft: 0, remaining: 0, structuredGaps: 0 };
+    stats.source += 1;
+    let hasGap = false;
+    for (const locale of BATCH_2_DRAFT_LOCALES) {
+      if (drafts.get(locale)?.has(key)) {
+        stats.draft += 1;
+        counts[locale] += 1;
+      } else {
+        stats.remaining += 1;
+        hasGap = true;
+      }
+    }
+    if (hasGap) {
+      const structured = /[{}<>]/.test(message);
+      if (structured) stats.structuredGaps += 1;
+      gapList.push({ key, structured });
+    }
+    domains.set(domain, stats);
+  }
+  const translated = Object.values(counts).reduce((sum, n) => sum + n, 0);
+  const expected = BATCH_2_DRAFT_LOCALES.length * english.size;
+  return {
+    sourceKeys: english.size, translated, expected, remaining: expected - translated, counts,
+    domains: Object.fromEntries(domains), gaps: gapList,
+    allDrafted: translated === expected,
+  };
 }
 
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-function renderCustomerCopy(messages, namespace, marker) {
-  const entries = [...flatten(messages)].map(([key, value]) => {
-    const contract = structuredCopy.get(`${customer}.${namespace}.${key}`);
+function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
+  function sampleCopy(key, value) {
+    const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
+    if (contract === 'count') sample = sample.replace('{count}', '<bdi>5</bdi>');
+    if (contract === 'countPlural') {
+      const parsed = parseCountPlural(value, locale);
+      if (parsed) {
+        const fmt = new Intl.NumberFormat(locale);
+        sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
+      }
+    }
+    if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
+    if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
+    if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
+    if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
+    if (Array.isArray(contract)) {
+      const fmt = new Intl.NumberFormat(locale);
+      sample = sample.replace('{value}', `<bdi>${escape(fmt.format(3))}</bdi>`)
+        .replace('{max}', `<bdi>${escape(fmt.format(5))}</bdi>`);
+    }
+    if (prefix === 'cashier' && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
+    } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
+      sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
+    }
+    if (contract === 'branchName') sample = sample.replace('{branchName}', '<bdi>Example Branch</bdi>');
     if (contract === 'legalLinks') {
       for (const tag of ['terms', 'privacy']) {
         sample = sample.replace(`&lt;${tag}&gt;`, '<strong>').replace(`&lt;/${tag}&gt;`, '</strong>');
       }
     }
-    return `<div class="copy-row"><dt><code dir="ltr">${escape(key)}</code></dt><dd>${sample}</dd></div>`;
-  }).join('');
-  return `<article ${marker}><h3>${escape(messages.signUpTitle ?? messages.title)}</h3><dl class="copy-grid">${entries}</dl></article>`;
+    return sample;
+  }
+  const entries = [...flatten(messages)].map(([key, value]) => (
+    `<div class="copy-row"><dt><code dir="ltr">${escape(key)}</code></dt><dd>${sampleCopy(key, value)}</dd></div>`
+  )).join('');
+  return `<article ${marker}><h3>${escape(heading)}</h3><dl class="copy-grid">${entries}</dl></article>`;
 }
 
 /** Review specimen only: no login, cookies, network, runtime routes or persistence. */
@@ -140,7 +266,8 @@ export function renderEntryPreview(dossiers) {
   const cards = dossiers.map(({ locale, draft }) => {
     const def = LOCALE_REGISTRY[locale];
     const { loginChooser: signIn, accountChooser: continueAs, login, signup, chooser, forgotPassword, resetPassword } = draft.auth;
-    const language = draft.common.language;
+    const { language, ...shell } = draft.common;
+    const account = draft.loyalty.customer;
     return `<section data-locale="${locale}" lang="${locale}" dir="${def.direction}">
       <header><bdi>${escape(def.nativeName)}</bdi> · <bdi>${locale}</bdi></header>
       <h2>${escape(signIn.title)}</h2><p>${escape(signIn.description)}</p>
@@ -205,8 +332,25 @@ export function renderEntryPreview(dossiers) {
       </div><hr><h3>${escape(language.label)}</h3>
       <p>${escape(language.search)} · ${escape(language.closeSearch)}</p>
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
-      <hr>${renderCustomerCopy(draft.loyalty.customer.emailAuth, 'emailAuth', 'data-customer-email-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.accountRecovery, 'accountRecovery', 'data-customer-recovery-copy')}
+      <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
+      <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
+      <hr>${renderReviewCopy(
+        { brand: draft.cashier.brand, header: draft.cashier.header, account: draft.cashier.account, offline: draft.cashier.offline, error: draft.cashier.error },
+        'cashier', 'data-cashier-device-copy', draft.cashier.brand, locale,
+      )}
+      <hr>${renderReviewCopy(draft.cashier.login, 'cashier.login', 'data-cashier-login-copy', draft.cashier.login.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.redeem, 'cashier.redeem', 'data-cashier-redeem-copy', draft.cashier.redeem.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
+      <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
+      <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
+      <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}
+      <hr>${renderReviewCopy(account.login, `${customer}.login`, 'data-customer-phone-login-copy', account.login.title)}
+      <hr>${renderReviewCopy(account.phoneVerify, `${customer}.phoneVerify`, 'data-customer-phone-verify-copy', account.phoneVerify.title)}
+      <hr>${renderReviewCopy(account.joinHub, `${customer}.joinHub`, 'data-customer-join-hub-copy', account.joinHub.title)}
+      <hr>${renderReviewCopy(account.invite, `${customer}.invite`, 'data-customer-invite-copy', account.invite.signInTitle)}
+      <hr>${renderReviewCopy(account.join, `${customer}.join`, 'data-customer-consent-copy', account.join.button)}
     </section>`;
   }).join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -228,7 +372,7 @@ dl{margin-block:.75rem}dd{margin-inline-start:0}.errors{border-inline-start:3px 
 @media(max-width:38rem){.options{grid-template-columns:1fr}}
 @media(prefers-color-scheme:dark){body{background:#12241e;color:#f2fbf6}section{background:#1c3129;border-color:#536c60}article{background:#29483a}}
 </style>
-<main><h1>Tentaship · Batch 2 translation review</h1><p>Offline specimens only. Drafts are not published, not available for selection, and not linguistically reviewed. The password length and date shown below are specimens, not runtime values. Terms and privacy labels are drafts, not translated policies.</p>${cards}</main></html>`;
+<main><h1>Tentaship · Batch 2 translation review</h1><p>Offline specimens only. Drafts are not published, not available for selection, and not linguistically reviewed. The substituted password length, date, phone and names below are specimens, not runtime values. Terms, privacy and membership consent copy are unapproved drafts.</p>${cards}</main></html>`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -238,6 +382,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exitCode = 1;
   } else {
     console.log(`${report.dossiers.length} draft locales: ${report.scopedKeys}/${report.totalSourceKeys} source keys each; ${report.dossiers.length * report.scopedKeys} checked strings. No locale activated.`);
-    if (process.argv[2]) writeFileSync(process.argv[2], renderEntryPreview(report.dossiers), { flag: 'wx' });
+    const command = process.argv[2];
+    if (command === '--coverage' || command === '--require-complete') {
+      const coverage = reportFullCoverage(report);
+      console.log(`Full-app draft coverage: ${coverage.translated}/${coverage.expected}; ${coverage.remaining} missing. Drafts are not approved or active.`);
+      if (command === '--coverage') {
+        if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(coverage, null, 2) + '\n', { flag: 'wx' });
+      } else if (!coverage.allDrafted) {
+        process.exitCode = 1;
+      }
+    } else if (command) {
+      writeFileSync(command, renderEntryPreview(report.dossiers), { flag: 'wx' });
+    }
   }
 }
