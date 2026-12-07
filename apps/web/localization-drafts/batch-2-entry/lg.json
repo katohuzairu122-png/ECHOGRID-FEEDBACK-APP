@@ -894,6 +894,81 @@
           "passwordShow": "Laga",
           "passwordHide": "Kweka",
           "passwordNeeds": "Londa ekigambo eky’ekyama ekirimu obubonero 8 oba okusingawo."
+        },
+        "assign": {
+          "mode": "Olukusa okukolera ku matabi",
+          "single": "Ettabi limu",
+          "multiple": "Amatabi agawerako",
+          "singleHint": "Omukozi ku kkeesi akolera ku ttabi limu lyokka.",
+          "multipleHint": "Omukozi ku kkeesi asobola okulonda ku matabi g’otaddeko akabonero gokka.",
+          "branches": "Amatabi",
+          "singleNeeds": "Londa ettabi limu lyokka.",
+          "multipleNeeds": "Londa waakiri amatabi abiri.",
+          "removeNote": "Bw’oggyawo ettabi, omukozi ku kkeesi afuluma amangu okuva mu nkiiko ze zonna eziri ku ttabi eryo."
+        },
+        "list": {
+          "title": "Abakozi bo ku kkeesi",
+          "empty": "Tewali akawunti za bakozi ku kkeesi.",
+          "branches": "Amatabi",
+          "noBranches": "Tewali",
+          "lastLogin": "Lwe yasembayo okuyingira",
+          "never": "Tayingirangamu",
+          "locked": "Eggaddwa okumala akaseera",
+          "status": {
+            "active": "Ekola",
+            "disabled": "Eggyiddwako obusobozi okukola",
+            "revoked": "Olukusa lusaziddwamu"
+          },
+          "mode": {
+            "single": "Ettabi limu",
+            "multiple": "Amatabi agawerako"
+          }
+        },
+        "credential": {
+          "title": "Akawunti y’omukozi ku kkeesi yeetegese",
+          "warning": "Wa omukozi ku kkeesi ebikwata ku kuyingira bino. Ekigambo eky’ekyama kye walonda tekiragibwa wano, era tekisobola kuddizibwa; osobola kukikyusa kyokka.",
+          "code": "Koodi ya bizinensi",
+          "username": "Erinnya ly’okuyingira",
+          "password": "Ekigambo eky’ekyama",
+          "setByYou": "Ekigambo eky’ekyama kye walonda",
+          "dismiss": "Kiwedde",
+          "copy": "Koppa ebikwata ku kuyingira",
+          "copied": "Bikoppeddwa"
+        },
+        "actions": {
+          "editBranches": "Amatabi",
+          "saveBranches": "Tereka amatabi",
+          "cancel": "Sazaamu",
+          "resetCredential": "Kyusa ekigambo eky’ekyama",
+          "disable": "Ggyako obusobozi",
+          "confirmDisable": "Ogye ku akawunti eno obusobozi okukola? Efulumizibwa kati era tesobola kuyingira okutuusa lw’ogizzaako obusobozi.",
+          "enable": "Zzaako obusobozi",
+          "confirmEnable": "Ozze ku akawunti eno obusobozi okukola?",
+          "signOut": "Fulumya ku byuma",
+          "confirmSignOut": "Ofulumye omukozi ono ku kkeesi ku byuma byonna?",
+          "revoke": "Sazaamu olukusa",
+          "confirmRevoke": "Osazeemu olukusa lwa akawunti eno emirembe gyonna? Kino tekisobola kuzzibwayo.",
+          "changePasswordTitle": "Kyusa ekigambo eky’ekyama ekya {name}",
+          "changePasswordHint": "Londa ekigambo ekipya eky’ekyama. Omukozi ku kkeesi afulumizibwa ku byuma byonna.",
+          "newPassword": "Ekigambo ekipya eky’ekyama",
+          "changePasswordSubmit": "Kyusa ekigambo eky’ekyama",
+          "changePasswordDone": "Ekigambo eky’ekyama kikyusiddwa. {name} afulumiziddwa ku byuma byonna. Mubuulire ekigambo ekipya eky’ekyama."
+        },
+        "errors": {
+          "generic": "Ekyo tekisobodde kukolebwa. Gezaako nate.",
+          "REAUTH_REQUIRED": "Kakasa ekigambo kyo eky’ekyama waggulu, oluvannyuma ogezeeko nate.",
+          "CASHIER_USERNAME_TAKEN": "Erinnya eryo ery’okuyingira likozesebwa dda mu bizinensi eno.",
+          "CASHIER_USERNAME_INVALID": "Erinnya ly’okuyingira libeere n’obubonero 3 okutuuka ku 32: ennukuta entono, ennamba, akatonnyeze, akasaze wansi oba akasaze wakati.",
+          "CASHIER_PASSWORD_INVALID": "Kozesa obubonero 8 okutuuka ku 128. Ekigambo eky’ekyama tekifaanana linnya ly’okuyingira.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Londa ettabi limu bw’oba oyagala olukusa ku ttabi limu, oba waakiri amatabi abiri bw’oba oyagala olukusa ku matabi agawerako.",
+          "CASHIER_BRANCH_NOT_FOUND": "Ettabi limu ku ge walonda terizuuliddwa.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Ekyo tekisoboka ng’akawunti eri mu mbeera eno.",
+          "CASHIER_ACCOUNT_REVOKED": "Akawunti gye basazizzaamu olukusa tesobola kukyusibwa.",
+          "CASHIER_ROLE_NAME_CONFLICT": "Waliwo dda ekifo ekyateekebwawo ekiyitibwa Cashier. Sooka okikyuse erinnya.",
+          "CASHIER_ROLE_ALTERED": "Ekifo kya Cashier kikyusiddwa era olukusa lwakyo terukyafaanana n’olwasalibwawo.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Akawunti z’abakola ku kkeesi tezinnaba kubeerawo. Tuukirira ab’obuyambi.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Akawunti eyo tekyaliwo.",
+          "PERMISSION_DENIED": "Tolina lukusa kukola ekyo."
         }
       }
     }

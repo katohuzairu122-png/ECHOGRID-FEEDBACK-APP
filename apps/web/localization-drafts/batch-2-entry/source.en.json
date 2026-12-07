@@ -894,6 +894,81 @@
           "passwordShow": "Show",
           "passwordHide": "Hide",
           "passwordNeeds": "Choose a password of 8 or more characters."
+        },
+        "assign": {
+          "mode": "Branch access",
+          "single": "One branch",
+          "multiple": "Several branches",
+          "singleHint": "The cashier serves at one branch only.",
+          "multipleHint": "The cashier chooses between the branches you tick, and no others.",
+          "branches": "Branches",
+          "singleNeeds": "Tick exactly one branch.",
+          "multipleNeeds": "Tick at least two branches.",
+          "removeNote": "Removing a branch signs out the cashier's sessions on that branch straight away."
+        },
+        "list": {
+          "title": "Your cashiers",
+          "empty": "No cashier accounts yet.",
+          "branches": "Branches",
+          "noBranches": "None",
+          "lastLogin": "Last sign-in",
+          "never": "Never",
+          "locked": "Temporarily locked",
+          "status": {
+            "active": "Active",
+            "disabled": "Disabled",
+            "revoked": "Revoked"
+          },
+          "mode": {
+            "single": "One branch",
+            "multiple": "Several branches"
+          }
+        },
+        "actions": {
+          "editBranches": "Branches",
+          "saveBranches": "Save branches",
+          "cancel": "Cancel",
+          "resetCredential": "Change password",
+          "disable": "Disable",
+          "confirmDisable": "Disable this account? It is signed out now and cannot sign in until you enable it.",
+          "enable": "Enable",
+          "confirmEnable": "Enable this account again?",
+          "signOut": "Sign out devices",
+          "confirmSignOut": "Sign this cashier out of every device?",
+          "revoke": "Revoke access",
+          "confirmRevoke": "Revoke this account permanently? This cannot be undone.",
+          "changePasswordTitle": "Change the password for {name}",
+          "changePasswordHint": "Choose a new password. The cashier is signed out of every device.",
+          "newPassword": "New password",
+          "changePasswordSubmit": "Change password",
+          "changePasswordDone": "Password changed. {name} was signed out of every device. Tell them the new password."
+        },
+        "credential": {
+          "title": "Cashier account ready",
+          "warning": "Give the cashier these details. The password is the one you chose; it is not shown here and cannot be recovered, only changed.",
+          "code": "Business code",
+          "username": "Username",
+          "password": "Password",
+          "setByYou": "The password you chose",
+          "dismiss": "Done",
+          "copy": "Copy sign-in details",
+          "copied": "Copied"
+        },
+        "errors": {
+          "generic": "That could not be done. Try again.",
+          "REAUTH_REQUIRED": "Confirm your password above, then try again.",
+          "CASHIER_USERNAME_TAKEN": "That username is already used in this business.",
+          "CASHIER_USERNAME_INVALID": "Usernames are 3 to 32 characters: lowercase letters, numbers, dot, underscore or hyphen.",
+          "CASHIER_PASSWORD_INVALID": "Use 8 to 128 characters, and not the same as the username.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Choose one branch for single access, or at least two for several.",
+          "CASHIER_BRANCH_NOT_FOUND": "One of the chosen branches was not found.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "That is not possible for the account's current status.",
+          "CASHIER_ACCOUNT_REVOKED": "A revoked account cannot be changed.",
+          "CASHIER_ROLE_NAME_CONFLICT": "A custom role named Cashier already exists. Rename it first.",
+          "CASHIER_ROLE_ALTERED": "The Cashier role was changed and no longer matches its fixed permissions.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Cashier accounts are not available yet. Contact support.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "That account no longer exists.",
+          "PERMISSION_DENIED": "You do not have permission to do that."
         }
       }
     }

@@ -26,6 +26,10 @@ const cashierInstallReferences = new Map([
   ['cashier.dashboard.steps.ios', ['iPhone', 'iPad', 'Safari']],
   ['cashier.dashboard.steps.desktop', ['Chrome', 'Edge']],
 ]);
+const cashierRoleNameCopy = new Set([
+  'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
+  'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
+]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const numericCopy = new Set([
   'cashier.dashboard.invitations.hoursHint',
@@ -34,6 +38,8 @@ const numericCopy = new Set([
   'cashier.dashboard.accounts.create.usernameHint',
   'cashier.dashboard.accounts.create.passwordHint',
   'cashier.dashboard.accounts.create.passwordNeeds',
+  'cashier.dashboard.accounts.errors.CASHIER_USERNAME_INVALID',
+  'cashier.dashboard.accounts.errors.CASHIER_PASSWORD_INVALID',
   `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
   'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
@@ -43,6 +49,8 @@ const numericCopy = new Set([
 ]);
 const structuredCopy = new Map([
   ['cashier.dashboard.accounts.create.worksAt', 'branch'],
+  ['cashier.dashboard.accounts.actions.changePasswordTitle', 'name'],
+  ['cashier.dashboard.accounts.actions.changePasswordDone', 'name'],
   [`${staffServe}.card.lastVisit`, 'date'],
   [`${staffServe}.card.cost`, 'count'],
   [`${staffServe}.card.needMore`, 'count'],
@@ -162,6 +170,7 @@ export function validateDraft(locale, draft, source) {
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
+      if (cashierRoleNameCopy.has(key) && !/\bCashier\b/.test(value)) errors.push(`${locale}:${key}: fixed role name changed`);
       const installReferences = cashierInstallReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
@@ -183,11 +192,6 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const managedAccountEntryKeys = ['link', 'title', 'subtitle', 'noAccess', 'loadFailed', 'reauth', 'code', 'create'];
-  const dashboardOverview = {
-    ...messages.cashier.dashboard,
-    accounts: Object.fromEntries(managedAccountEntryKeys.map((key) => [key, messages.cashier.dashboard.accounts[key]])),
-  };
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -207,7 +211,7 @@ export function readEntryReview() {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
     redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
-    dashboard: dashboardOverview,
+    dashboard: messages.cashier.dashboard,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -303,7 +307,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{value}', `<bdi>${escape(fmt.format(3))}</bdi>`)
         .replace('{max}', `<bdi>${escape(fmt.format(5))}</bdi>`);
     }
-    if (prefix === 'cashier' && contract === 'name') {
+    if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
     } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');

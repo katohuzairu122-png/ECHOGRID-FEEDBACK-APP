@@ -894,6 +894,81 @@
           "passwordShow": "显示",
           "passwordHide": "隐藏",
           "passwordNeeds": "请选择至少包含 8 个字符的密码。"
+        },
+        "assign": {
+          "mode": "门店访问权限",
+          "single": "一家门店",
+          "multiple": "多家门店",
+          "singleHint": "收银员只能在一家门店工作。",
+          "multipleHint": "收银员只能从你勾选的门店中选择，不能选择其他门店。",
+          "branches": "门店",
+          "singleNeeds": "请仅勾选一家门店。",
+          "multipleNeeds": "请至少勾选两家门店。",
+          "removeNote": "移除门店后，收银员在该门店的所有会话将立即退出。"
+        },
+        "list": {
+          "title": "你的收银员",
+          "empty": "还没有收银员账户。",
+          "branches": "门店",
+          "noBranches": "无",
+          "lastLogin": "上次登录",
+          "never": "从未登录",
+          "locked": "暂时锁定",
+          "status": {
+            "active": "已启用",
+            "disabled": "已停用",
+            "revoked": "访问权限已撤销"
+          },
+          "mode": {
+            "single": "一家门店",
+            "multiple": "多家门店"
+          }
+        },
+        "credential": {
+          "title": "收银员账户已就绪",
+          "warning": "请将这些信息交给收银员。密码是你设置的，这里不会显示，不能找回，只能更改。",
+          "code": "商家代码",
+          "username": "用户名",
+          "password": "密码",
+          "setByYou": "你设置的密码",
+          "dismiss": "完成",
+          "copy": "复制登录信息",
+          "copied": "已复制"
+        },
+        "actions": {
+          "editBranches": "门店",
+          "saveBranches": "保存门店",
+          "cancel": "取消",
+          "resetCredential": "更改密码",
+          "disable": "停用",
+          "confirmDisable": "停用此账户？账户将立即退出登录，重新启用前无法登录。",
+          "enable": "启用",
+          "confirmEnable": "重新启用此账户？",
+          "signOut": "退出设备登录",
+          "confirmSignOut": "让这位收银员退出所有设备的登录？",
+          "revoke": "撤销访问权限",
+          "confirmRevoke": "永久撤销此账户的访问权限？此操作无法撤销。",
+          "changePasswordTitle": "更改 {name} 的密码",
+          "changePasswordHint": "设置新密码。收银员将在所有设备上退出登录。",
+          "newPassword": "新密码",
+          "changePasswordSubmit": "更改密码",
+          "changePasswordDone": "密码已更改。{name} 已退出所有设备的登录。请将新密码告知对方。"
+        },
+        "errors": {
+          "generic": "无法完成此操作，请重试。",
+          "REAUTH_REQUIRED": "请先在上方确认你的密码，然后重试。",
+          "CASHIER_USERNAME_TAKEN": "该用户名已在此商家中使用。",
+          "CASHIER_USERNAME_INVALID": "用户名必须包含 3 至 32 个字符，可用小写字母、数字、英文句点、下划线或连字符。",
+          "CASHIER_PASSWORD_INVALID": "请使用 8 至 128 个字符，且密码不能与用户名相同。",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "如仅允许访问一家门店，请选择一家；如允许访问多家门店，请至少选择两家。",
+          "CASHIER_BRANCH_NOT_FOUND": "找不到其中一家所选门店。",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "账户当前的状态不允许此操作。",
+          "CASHIER_ACCOUNT_REVOKED": "无法更改访问权限已撤销的账户。",
+          "CASHIER_ROLE_NAME_CONFLICT": "已存在名为 Cashier 的自定义角色。请先为该角色重命名。",
+          "CASHIER_ROLE_ALTERED": "Cashier 角色已被修改，不再符合其固定权限。",
+          "CASHIER_CATALOG_NOT_SEEDED": "收银员账户暂不可用。请联系支持团队。",
+          "CASHIER_ACCOUNT_NOT_FOUND": "该账户已不存在。",
+          "PERMISSION_DENIED": "你没有权限执行此操作。"
         }
       }
     }

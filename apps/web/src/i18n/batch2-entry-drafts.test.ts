@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 745\/\d+ source keys each; 8940 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 806\/\d+ source keys each; 9672 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -71,7 +71,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/<bdi dir="ltr">DEMO-R48Q<\/bdi>/g)).toHaveLength(12);
     expect(out.match(/<bdi dir="ltr">\+15551234567<\/bdi>/g)).toHaveLength(24);
     expect(out).not.toMatch(/\{status\}|&lt;machine&gt;/);
-    expect(out.match(/<bdi>Sam Example<\/bdi>/g)).toHaveLength(12);
+    expect(out.match(/<bdi>Sam Example<\/bdi>/g)).toHaveLength(36);
     expect(out).toContain('<bdi>3</bdi>');
     expect(out).toContain('<bdi>5</bdi>');
     expect(out).not.toContain('{min}');
@@ -216,6 +216,25 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('checks account lifecycle names, exact role names and password length', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(changePasswordDone,CASHIER_ROLE_ALTERED,CASHIER_PASSWORD_INVALID)=>({
+        cashier:{dashboard:{accounts:{actions:{changePasswordDone},errors:{CASHIER_ROLE_ALTERED,CASHIER_PASSWORD_INVALID}}}}
+      });
+      const source=doc('Signed out {name}.','The Cashier role changed.','Use 8 to 128 characters.');
+      const good=validateDraft('de',doc('{name} wurde abgemeldet.','Die Rolle Cashier wurde geändert.','Verwenden Sie 8 bis 128 Zeichen.'),source);
+      const bad=validateDraft('de',doc('Abgemeldet.','Die Rolle Kasse wurde geändert.','Verwenden Sie 8 bis 12 Zeichen.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:cashier.dashboard.accounts.actions.changePasswordDone: invalid structured message',
+      'de:cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED: fixed role name changed',
+      'de:cashier.dashboard.accounts.errors.CASHIER_PASSWORD_INVALID: source numeric values changed',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -224,13 +243,12 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 745);
+    expect(coverage.translated).toBe(12 * 806);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.accounts.list.title'}));
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.invitations.'))).toBe(false);
-    expect(coverage.gaps.some((gap: {key: string}) => /^cashier\.dashboard\.accounts\.(?:create|code|reauth)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.accounts.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.activity.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.sessions.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('loyalty.staff.serve.'))).toBe(false);

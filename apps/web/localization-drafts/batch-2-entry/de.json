@@ -894,6 +894,81 @@
           "passwordShow": "Anzeigen",
           "passwordHide": "Ausblenden",
           "passwordNeeds": "Wählen Sie ein Passwort mit mindestens 8 Zeichen."
+        },
+        "assign": {
+          "mode": "Filialzugriff",
+          "single": "Eine Filiale",
+          "multiple": "Mehrere Filialen",
+          "singleHint": "Die Kassenkraft arbeitet ausschließlich in einer Filiale.",
+          "multipleHint": "Die Kassenkraft kann nur zwischen den von Ihnen ausgewählten Filialen wählen.",
+          "branches": "Filialen",
+          "singleNeeds": "Wählen Sie genau eine Filiale aus.",
+          "multipleNeeds": "Wählen Sie mindestens zwei Filialen aus.",
+          "removeNote": "Wenn Sie eine Filiale entfernen, werden alle Sitzungen der Kassenkraft in dieser Filiale sofort beendet."
+        },
+        "list": {
+          "title": "Ihr Kassenpersonal",
+          "empty": "Es gibt noch keine Kassenkonten.",
+          "branches": "Filialen",
+          "noBranches": "Keine",
+          "lastLogin": "Letzte Anmeldung",
+          "never": "Noch nie",
+          "locked": "Vorübergehend gesperrt",
+          "status": {
+            "active": "Aktiv",
+            "disabled": "Deaktiviert",
+            "revoked": "Zugriff widerrufen"
+          },
+          "mode": {
+            "single": "Eine Filiale",
+            "multiple": "Mehrere Filialen"
+          }
+        },
+        "credential": {
+          "title": "Kassenkonto ist bereit",
+          "warning": "Geben Sie diese Daten an die Kassenkraft weiter. Das Passwort haben Sie selbst gewählt. Es wird hier nicht angezeigt und lässt sich nicht wiederherstellen, sondern nur ändern.",
+          "code": "Geschäftscode",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "setByYou": "Das von Ihnen gewählte Passwort",
+          "dismiss": "Fertig",
+          "copy": "Anmeldedaten kopieren",
+          "copied": "Kopiert"
+        },
+        "actions": {
+          "editBranches": "Filialen",
+          "saveBranches": "Filialen speichern",
+          "cancel": "Abbrechen",
+          "resetCredential": "Passwort ändern",
+          "disable": "Deaktivieren",
+          "confirmDisable": "Dieses Konto deaktivieren? Es wird sofort abgemeldet. Eine Anmeldung ist erst nach erneuter Aktivierung möglich.",
+          "enable": "Aktivieren",
+          "confirmEnable": "Dieses Konto erneut aktivieren?",
+          "signOut": "Auf Geräten abmelden",
+          "confirmSignOut": "Diese Kassenkraft auf allen Geräten abmelden?",
+          "revoke": "Zugriff widerrufen",
+          "confirmRevoke": "Den Zugriff für dieses Konto dauerhaft widerrufen? Das kann nicht rückgängig gemacht werden.",
+          "changePasswordTitle": "Passwort für {name} ändern",
+          "changePasswordHint": "Wählen Sie ein neues Passwort. Die Kassenkraft wird auf allen Geräten abgemeldet.",
+          "newPassword": "Neues Passwort",
+          "changePasswordSubmit": "Passwort ändern",
+          "changePasswordDone": "Passwort geändert. {name} wurde auf allen Geräten abgemeldet. Teilen Sie das neue Passwort mit."
+        },
+        "errors": {
+          "generic": "Das war nicht möglich. Versuchen Sie es erneut.",
+          "REAUTH_REQUIRED": "Bestätigen Sie oben Ihr Passwort und versuchen Sie es dann erneut.",
+          "CASHIER_USERNAME_TAKEN": "Dieser Benutzername wird in diesem Unternehmen bereits verwendet.",
+          "CASHIER_USERNAME_INVALID": "Benutzernamen haben 3 bis 32 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Unterstrich oder Bindestrich.",
+          "CASHIER_PASSWORD_INVALID": "Verwenden Sie 8 bis 128 Zeichen. Das Passwort darf nicht mit dem Benutzernamen übereinstimmen.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Wählen Sie für den Zugriff auf nur eine Filiale genau eine Filiale oder für mehrere Filialen mindestens zwei aus.",
+          "CASHIER_BRANCH_NOT_FOUND": "Eine der ausgewählten Filialen wurde nicht gefunden.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Im aktuellen Kontostatus ist das nicht möglich.",
+          "CASHIER_ACCOUNT_REVOKED": "Ein Konto mit widerrufenem Zugriff kann nicht geändert werden.",
+          "CASHIER_ROLE_NAME_CONFLICT": "Eine benutzerdefinierte Rolle mit dem Namen Cashier existiert bereits. Benennen Sie diese zuerst um.",
+          "CASHIER_ROLE_ALTERED": "Die Rolle Cashier wurde geändert und stimmt nicht mehr mit den festgelegten Berechtigungen überein.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Kassenkonten sind noch nicht verfügbar. Wenden Sie sich an den Support.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Dieses Konto existiert nicht mehr.",
+          "PERMISSION_DENIED": "Sie haben keine Berechtigung für diese Aktion."
         }
       }
     }

@@ -894,6 +894,81 @@
           "passwordShow": "Onyesha",
           "passwordHide": "Ficha",
           "passwordNeeds": "Chagua nenosiri lenye vibambo 8 au zaidi."
+        },
+        "assign": {
+          "mode": "Ruhusa ya kufikia matawi",
+          "single": "Tawi moja",
+          "multiple": "Matawi kadhaa",
+          "singleHint": "Mhudumu wa malipo anahudumia tawi moja tu.",
+          "multipleHint": "Mhudumu wa malipo anaweza kuchagua tu kati ya matawi uliyoweka alama.",
+          "branches": "Matawi",
+          "singleNeeds": "Chagua tawi moja tu.",
+          "multipleNeeds": "Chagua angalau matawi mawili.",
+          "removeNote": "Ukiondoa tawi, vipindi vyote vya kuingia vya mhudumu katika tawi hilo vitaisha mara moja."
+        },
+        "list": {
+          "title": "Wahudumu wako wa malipo",
+          "empty": "Bado hakuna akaunti za wahudumu wa malipo.",
+          "branches": "Matawi",
+          "noBranches": "Hakuna",
+          "lastLogin": "Mara ya mwisho kuingia",
+          "never": "Hajawahi kuingia",
+          "locked": "Imefungwa kwa muda",
+          "status": {
+            "active": "Inatumika",
+            "disabled": "Imezimwa",
+            "revoked": "Ruhusa imefutwa"
+          },
+          "mode": {
+            "single": "Tawi moja",
+            "multiple": "Matawi kadhaa"
+          }
+        },
+        "credential": {
+          "title": "Akaunti ya mhudumu wa malipo iko tayari",
+          "warning": "Mpe mhudumu taarifa hizi. Nenosiri ni lile ulilochagua. Halionyeshwi hapa na haliwezi kurejeshwa; linaweza kubadilishwa tu.",
+          "code": "Msimbo wa biashara",
+          "username": "Jina la mtumiaji",
+          "password": "Nenosiri",
+          "setByYou": "Nenosiri ulilochagua",
+          "dismiss": "Nimemaliza",
+          "copy": "Nakili taarifa za kuingia",
+          "copied": "Imenakiliwa"
+        },
+        "actions": {
+          "editBranches": "Matawi",
+          "saveBranches": "Hifadhi matawi",
+          "cancel": "Ghairi",
+          "resetCredential": "Badilisha nenosiri",
+          "disable": "Zima akaunti",
+          "confirmDisable": "Ungependa kuzima akaunti hii? Itatolewa mara moja na haitaweza kuingia hadi utakapoirejesha.",
+          "enable": "Washa akaunti",
+          "confirmEnable": "Ungependa kuwasha tena akaunti hii?",
+          "signOut": "Ondoa kwenye vifaa",
+          "confirmSignOut": "Ungependa kumtoa mhudumu huyu wa malipo kwenye vifaa vyote?",
+          "revoke": "Futa ruhusa ya kufikia",
+          "confirmRevoke": "Ungependa kufuta kabisa ruhusa ya akaunti hii? Hatua hii haiwezi kutenduliwa.",
+          "changePasswordTitle": "Badilisha nenosiri la {name}",
+          "changePasswordHint": "Chagua nenosiri jipya. Mhudumu wa malipo atatolewa kwenye vifaa vyote.",
+          "newPassword": "Nenosiri jipya",
+          "changePasswordSubmit": "Badilisha nenosiri",
+          "changePasswordDone": "Nenosiri limebadilishwa. {name} ameondolewa kwenye vifaa vyote. Mweleze nenosiri jipya."
+        },
+        "errors": {
+          "generic": "Hatua hiyo haikuweza kukamilika. Jaribu tena.",
+          "REAUTH_REQUIRED": "Thibitisha nenosiri lako hapo juu, kisha ujaribu tena.",
+          "CASHIER_USERNAME_TAKEN": "Jina hilo la mtumiaji tayari linatumika katika biashara hii.",
+          "CASHIER_USERNAME_INVALID": "Jina la mtumiaji lazima liwe na vibambo 3 hadi 32: herufi ndogo, tarakimu, nukta, mstari wa chini au kistari.",
+          "CASHIER_PASSWORD_INVALID": "Tumia vibambo 8 hadi 128. Nenosiri lisifanane na jina la mtumiaji.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Chagua tawi moja kwa ufikiaji wa tawi moja, au angalau matawi mawili kwa ufikiaji wa matawi kadhaa.",
+          "CASHIER_BRANCH_NOT_FOUND": "Tawi moja kati ya uliyoyachagua halikupatikana.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Hatua hiyo haiwezekani kwa hali ya sasa ya akaunti.",
+          "CASHIER_ACCOUNT_REVOKED": "Akaunti ambayo ruhusa yake imefutwa haiwezi kubadilishwa.",
+          "CASHIER_ROLE_NAME_CONFLICT": "Jukumu maalumu linaloitwa Cashier tayari lipo. Libadilishe jina kwanza.",
+          "CASHIER_ROLE_ALTERED": "Jukumu la Cashier limebadilishwa na halilingani tena na ruhusa zake zilizowekwa.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Akaunti za wahudumu wa malipo bado hazipatikani. Wasiliana na huduma kwa wateja.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Akaunti hiyo haipo tena.",
+          "PERMISSION_DENIED": "Huna ruhusa ya kufanya hivyo."
         }
       }
     }

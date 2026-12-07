@@ -894,6 +894,81 @@
           "passwordShow": "Tampilkan",
           "passwordHide": "Sembunyikan",
           "passwordNeeds": "Pilih kata sandi dengan minimal 8 karakter."
+        },
+        "assign": {
+          "mode": "Akses cabang",
+          "single": "Satu cabang",
+          "multiple": "Beberapa cabang",
+          "singleHint": "Kasir hanya melayani di satu cabang.",
+          "multipleHint": "Kasir hanya dapat memilih dari cabang yang Anda centang.",
+          "branches": "Cabang",
+          "singleNeeds": "Centang tepat satu cabang.",
+          "multipleNeeds": "Centang minimal dua cabang.",
+          "removeNote": "Menghapus cabang akan segera mengakhiri semua sesi kasir di cabang tersebut."
+        },
+        "list": {
+          "title": "Kasir Anda",
+          "empty": "Belum ada akun kasir.",
+          "branches": "Cabang",
+          "noBranches": "Tidak ada",
+          "lastLogin": "Terakhir masuk",
+          "never": "Belum pernah",
+          "locked": "Dikunci sementara",
+          "status": {
+            "active": "Aktif",
+            "disabled": "Dinonaktifkan",
+            "revoked": "Akses dicabut"
+          },
+          "mode": {
+            "single": "Satu cabang",
+            "multiple": "Beberapa cabang"
+          }
+        },
+        "credential": {
+          "title": "Akun kasir siap",
+          "warning": "Berikan detail ini kepada kasir. Kata sandinya adalah yang Anda pilih. Kata sandi tidak ditampilkan di sini dan tidak dapat dipulihkan, hanya dapat diubah.",
+          "code": "Kode bisnis",
+          "username": "Nama pengguna",
+          "password": "Kata sandi",
+          "setByYou": "Kata sandi yang Anda pilih",
+          "dismiss": "Selesai",
+          "copy": "Salin detail masuk",
+          "copied": "Disalin"
+        },
+        "actions": {
+          "editBranches": "Cabang",
+          "saveBranches": "Simpan cabang",
+          "cancel": "Batal",
+          "resetCredential": "Ubah kata sandi",
+          "disable": "Nonaktifkan",
+          "confirmDisable": "Nonaktifkan akun ini? Semua sesi langsung diakhiri dan akun tidak dapat masuk sampai Anda mengaktifkannya kembali.",
+          "enable": "Aktifkan",
+          "confirmEnable": "Aktifkan kembali akun ini?",
+          "signOut": "Keluarkan dari perangkat",
+          "confirmSignOut": "Keluarkan kasir ini dari semua perangkat?",
+          "revoke": "Cabut akses",
+          "confirmRevoke": "Cabut akses akun ini secara permanen? Tindakan ini tidak dapat dibatalkan.",
+          "changePasswordTitle": "Ubah kata sandi untuk {name}",
+          "changePasswordHint": "Pilih kata sandi baru. Kasir akan dikeluarkan dari semua perangkat.",
+          "newPassword": "Kata sandi baru",
+          "changePasswordSubmit": "Ubah kata sandi",
+          "changePasswordDone": "Kata sandi telah diubah. {name} telah dikeluarkan dari semua perangkat. Sampaikan kata sandi baru kepadanya."
+        },
+        "errors": {
+          "generic": "Tindakan tidak dapat diselesaikan. Coba lagi.",
+          "REAUTH_REQUIRED": "Konfirmasi kata sandi Anda di atas, lalu coba lagi.",
+          "CASHIER_USERNAME_TAKEN": "Nama pengguna itu sudah digunakan di bisnis ini.",
+          "CASHIER_USERNAME_INVALID": "Nama pengguna harus terdiri dari 3 hingga 32 karakter: huruf kecil, angka, titik, garis bawah, atau tanda hubung.",
+          "CASHIER_PASSWORD_INVALID": "Gunakan 8 hingga 128 karakter. Kata sandi tidak boleh sama dengan nama pengguna.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Pilih satu cabang untuk akses satu cabang, atau minimal dua untuk akses beberapa cabang.",
+          "CASHIER_BRANCH_NOT_FOUND": "Salah satu cabang yang dipilih tidak ditemukan.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Tindakan itu tidak bisa dilakukan dengan status akun saat ini.",
+          "CASHIER_ACCOUNT_REVOKED": "Akun yang aksesnya telah dicabut tidak dapat diubah.",
+          "CASHIER_ROLE_NAME_CONFLICT": "Peran khusus bernama Cashier sudah ada. Ubah namanya terlebih dahulu.",
+          "CASHIER_ROLE_ALTERED": "Peran Cashier telah diubah dan tidak lagi sesuai dengan izin yang ditetapkan.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Akun kasir belum tersedia. Hubungi dukungan.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Akun tersebut sudah tidak ada.",
+          "PERMISSION_DENIED": "Anda tidak memiliki izin untuk melakukan itu."
         }
       }
     }

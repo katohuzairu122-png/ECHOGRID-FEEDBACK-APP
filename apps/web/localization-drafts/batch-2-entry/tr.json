@@ -894,6 +894,81 @@
           "passwordShow": "Göster",
           "passwordHide": "Gizle",
           "passwordNeeds": "En az 8 karakterli bir parola seçin."
+        },
+        "assign": {
+          "mode": "Şube erişimi",
+          "single": "Tek şube",
+          "multiple": "Birden çok şube",
+          "singleHint": "Kasiyer yalnızca bir şubede çalışır.",
+          "multipleHint": "Kasiyer yalnızca işaretlediğiniz şubeler arasından seçim yapabilir.",
+          "branches": "Şubeler",
+          "singleNeeds": "Yalnızca bir şube seçin.",
+          "multipleNeeds": "En az iki şube seçin.",
+          "removeNote": "Bir şubeyi kaldırdığınızda kasiyerin o şubedeki tüm oturumları hemen kapatılır."
+        },
+        "list": {
+          "title": "Kasiyerleriniz",
+          "empty": "Henüz kasiyer hesabı yok.",
+          "branches": "Şubeler",
+          "noBranches": "Yok",
+          "lastLogin": "Son oturum açma",
+          "never": "Hiç oturum açmadı",
+          "locked": "Geçici olarak kilitli",
+          "status": {
+            "active": "Etkin",
+            "disabled": "Devre dışı",
+            "revoked": "Erişim iptal edildi"
+          },
+          "mode": {
+            "single": "Tek şube",
+            "multiple": "Birden çok şube"
+          }
+        },
+        "credential": {
+          "title": "Kasiyer hesabı hazır",
+          "warning": "Bu bilgileri kasiyere verin. Parola sizin seçtiğiniz paroladır. Burada gösterilmez ve geri alınamaz; yalnızca değiştirilebilir.",
+          "code": "İşletme kodu",
+          "username": "Kullanıcı adı",
+          "password": "Parola",
+          "setByYou": "Seçtiğiniz parola",
+          "dismiss": "Bitti",
+          "copy": "Oturum açma bilgilerini kopyala",
+          "copied": "Kopyalandı"
+        },
+        "actions": {
+          "editBranches": "Şubeler",
+          "saveBranches": "Şubeleri kaydet",
+          "cancel": "İptal",
+          "resetCredential": "Parolayı değiştir",
+          "disable": "Devre dışı bırak",
+          "confirmDisable": "Bu hesap devre dışı bırakılsın mı? Oturumu hemen kapatılır ve siz yeniden etkinleştirene kadar giriş yapamaz.",
+          "enable": "Etkinleştir",
+          "confirmEnable": "Bu hesap yeniden etkinleştirilsin mi?",
+          "signOut": "Cihazlardaki oturumları kapat",
+          "confirmSignOut": "Bu kasiyerin tüm cihazlardaki oturumları kapatılsın mı?",
+          "revoke": "Erişimi iptal et",
+          "confirmRevoke": "Bu hesabın erişimi kalıcı olarak iptal edilsin mi? Bu işlem geri alınamaz.",
+          "changePasswordTitle": "{name} için parolayı değiştir",
+          "changePasswordHint": "Yeni bir parola seçin. Kasiyerin tüm cihazlardaki oturumları kapatılır.",
+          "newPassword": "Yeni parola",
+          "changePasswordSubmit": "Parolayı değiştir",
+          "changePasswordDone": "Parola değiştirildi. {name} için tüm cihazlardaki oturumlar kapatıldı. Yeni parolayı kendisine bildirin."
+        },
+        "errors": {
+          "generic": "İşlem yapılamadı. Tekrar deneyin.",
+          "REAUTH_REQUIRED": "Yukarıda parolanızı doğrulayıp tekrar deneyin.",
+          "CASHIER_USERNAME_TAKEN": "Bu kullanıcı adı bu işletmede zaten kullanılıyor.",
+          "CASHIER_USERNAME_INVALID": "Kullanıcı adları 3 ila 32 karakter içerir: küçük harf, rakam, nokta, alt çizgi veya kısa çizgi.",
+          "CASHIER_PASSWORD_INVALID": "8 ila 128 karakter kullanın. Parola kullanıcı adıyla aynı olmamalıdır.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Tek şubeye erişim için bir şube, birden çok şubeye erişim için en az iki şube seçin.",
+          "CASHIER_BRANCH_NOT_FOUND": "Seçilen şubelerden biri bulunamadı.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Hesabın mevcut durumunda bu işlem yapılamaz.",
+          "CASHIER_ACCOUNT_REVOKED": "Erişimi iptal edilmiş bir hesap değiştirilemez.",
+          "CASHIER_ROLE_NAME_CONFLICT": "Cashier adlı özel bir rol zaten var. Önce bu rolün adını değiştirin.",
+          "CASHIER_ROLE_ALTERED": "Cashier rolü değiştirilmiş ve artık sabit izinleriyle eşleşmiyor.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Kasiyer hesapları henüz kullanılamıyor. Destek ekibiyle iletişime geçin.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Bu hesap artık mevcut değil.",
+          "PERMISSION_DENIED": "Bu işlemi yapma izniniz yok."
         }
       }
     }

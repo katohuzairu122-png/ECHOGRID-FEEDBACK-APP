@@ -894,6 +894,81 @@
           "passwordShow": "Ipakita",
           "passwordHide": "Itago",
           "passwordNeeds": "Pumili ng password na may hindi bababa sa 8 character."
+        },
+        "assign": {
+          "mode": "Access sa branch",
+          "single": "Isang branch",
+          "multiple": "Ilang branch",
+          "singleHint": "Sa isang branch lang nagseserbisyo ang cashier.",
+          "multipleHint": "Makakapili lang ang cashier sa mga branch na nilagyan mo ng tsek.",
+          "branches": "Mga branch",
+          "singleNeeds": "Pumili ng eksaktong isang branch.",
+          "multipleNeeds": "Pumili ng hindi bababa sa dalawang branch.",
+          "removeNote": "Kapag inalis ang isang branch, agad na masa-sign out ang lahat ng session ng cashier sa branch na iyon."
+        },
+        "list": {
+          "title": "Mga cashier mo",
+          "empty": "Wala pang account ng cashier.",
+          "branches": "Mga branch",
+          "noBranches": "Wala",
+          "lastLogin": "Huling pag-sign in",
+          "never": "Hindi pa nakapag-sign in",
+          "locked": "Pansamantalang naka-lock",
+          "status": {
+            "active": "Aktibo",
+            "disabled": "Hindi pinagana",
+            "revoked": "Binawi ang access"
+          },
+          "mode": {
+            "single": "Isang branch",
+            "multiple": "Ilang branch"
+          }
+        },
+        "credential": {
+          "title": "Handa na ang account ng cashier",
+          "warning": "Ibigay sa cashier ang mga detalyeng ito. Ang password ay ang pinili mo. Hindi ito ipinapakita rito at hindi na makukuha; maaari mo lang itong palitan.",
+          "code": "Code ng negosyo",
+          "username": "Pangalan sa pag-sign in",
+          "password": "Password para sa pag-sign in",
+          "setByYou": "Password na pinili mo",
+          "dismiss": "Tapos na",
+          "copy": "Kopyahin ang detalye sa pag-sign in",
+          "copied": "Nakopya na"
+        },
+        "actions": {
+          "editBranches": "Mga branch",
+          "saveBranches": "I-save ang mga branch",
+          "cancel": "Kanselahin",
+          "resetCredential": "Palitan ang password",
+          "disable": "Huwag paganahin",
+          "confirmDisable": "Huwag paganahin ang account na ito? Isi-sign out ito agad at hindi makakapag-sign in hanggang paganahin mo ulit.",
+          "enable": "Paganahin",
+          "confirmEnable": "Paganahin ulit ang account na ito?",
+          "signOut": "I-sign out sa mga device",
+          "confirmSignOut": "I-sign out ang cashier na ito sa lahat ng device?",
+          "revoke": "Bawiin ang access",
+          "confirmRevoke": "Permanenteng bawiin ang access ng account na ito? Hindi na ito maibabalik.",
+          "changePasswordTitle": "Palitan ang password ni {name}",
+          "changePasswordHint": "Pumili ng bagong password. Masa-sign out ang cashier sa lahat ng device.",
+          "newPassword": "Bagong password",
+          "changePasswordSubmit": "Palitan ang password",
+          "changePasswordDone": "Napalitan ang password. Na-sign out si {name} sa lahat ng device. Sabihin sa kanya ang bagong password."
+        },
+        "errors": {
+          "generic": "Hindi natapos ang aksyon. Subukan muli.",
+          "REAUTH_REQUIRED": "Kumpirmahin ang password mo sa itaas, saka subukan muli.",
+          "CASHIER_USERNAME_TAKEN": "Ginagamit na ang pangalang iyon para sa pag-sign in sa negosyong ito.",
+          "CASHIER_USERNAME_INVALID": "Ang pangalan sa pag-sign in ay 3 hanggang 32 character: maliliit na titik, numero, tuldok, underscore o gitling.",
+          "CASHIER_PASSWORD_INVALID": "Gumamit ng 8 hanggang 128 character at huwag gamitin ang eksaktong pangalan sa pag-sign in bilang password.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Pumili ng isang branch para sa iisang branch na access, o hindi bababa sa dalawa para sa maraming branch.",
+          "CASHIER_BRANCH_NOT_FOUND": "Hindi makita ang isa sa mga napiling branch.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Hindi puwede ang aksyon sa kasalukuyang katayuan ng account.",
+          "CASHIER_ACCOUNT_REVOKED": "Hindi mababago ang account na binawian ng access.",
+          "CASHIER_ROLE_NAME_CONFLICT": "May custom na role nang pinangalanang Cashier. Palitan muna ang pangalan nito.",
+          "CASHIER_ROLE_ALTERED": "Binago ang role na Cashier at hindi na tumutugma ang mga pahintulot nito sa mga itinakda.",
+          "CASHIER_CATALOG_NOT_SEEDED": "Hindi pa available ang mga account ng cashier. Makipag-ugnayan sa suporta.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Wala na ang account na iyon.",
+          "PERMISSION_DENIED": "Wala kang pahintulot na gawin iyon."
         }
       }
     }

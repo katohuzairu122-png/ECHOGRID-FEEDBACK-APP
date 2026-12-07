@@ -894,6 +894,81 @@
           "passwordShow": "Mostrar",
           "passwordHide": "Ocultar",
           "passwordNeeds": "Escolha uma senha com pelo menos 8 caracteres."
+        },
+        "assign": {
+          "mode": "Acesso às filiais",
+          "single": "Uma filial",
+          "multiple": "Várias filiais",
+          "singleHint": "O operador de caixa atende em apenas uma filial.",
+          "multipleHint": "O operador de caixa só pode escolher entre as filiais que você selecionou.",
+          "branches": "Filiais",
+          "singleNeeds": "Selecione exatamente uma filial.",
+          "multipleNeeds": "Selecione pelo menos duas filiais.",
+          "removeNote": "Ao remover uma filial, todas as sessões do operador de caixa naquela filial são encerradas imediatamente."
+        },
+        "list": {
+          "title": "Seus operadores de caixa",
+          "empty": "Ainda não há contas de caixa.",
+          "branches": "Filiais",
+          "noBranches": "Nenhuma",
+          "lastLogin": "Último acesso",
+          "never": "Nunca",
+          "locked": "Bloqueada temporariamente",
+          "status": {
+            "active": "Ativa",
+            "disabled": "Desativada",
+            "revoked": "Acesso revogado"
+          },
+          "mode": {
+            "single": "Uma filial",
+            "multiple": "Várias filiais"
+          }
+        },
+        "credential": {
+          "title": "A conta de caixa está pronta",
+          "warning": "Entregue estes dados ao operador de caixa. A senha é a que você escolheu. Ela não aparece aqui e não pode ser recuperada, apenas alterada.",
+          "code": "Código do negócio",
+          "username": "Nome de usuário",
+          "password": "Senha",
+          "setByYou": "A senha que você escolheu",
+          "dismiss": "Concluir",
+          "copy": "Copiar dados de acesso",
+          "copied": "Copiado"
+        },
+        "actions": {
+          "editBranches": "Filiais",
+          "saveBranches": "Salvar filiais",
+          "cancel": "Cancelar",
+          "resetCredential": "Alterar senha",
+          "disable": "Desativar",
+          "confirmDisable": "Desativar esta conta? As sessões serão encerradas imediatamente e não será possível entrar até que você reative a conta.",
+          "enable": "Ativar",
+          "confirmEnable": "Reativar esta conta?",
+          "signOut": "Sair dos dispositivos",
+          "confirmSignOut": "Encerrar a sessão deste operador de caixa em todos os dispositivos?",
+          "revoke": "Revogar acesso",
+          "confirmRevoke": "Revogar permanentemente o acesso desta conta? Esta ação não pode ser desfeita.",
+          "changePasswordTitle": "Alterar a senha de {name}",
+          "changePasswordHint": "Escolha uma nova senha. As sessões do operador de caixa serão encerradas em todos os dispositivos.",
+          "newPassword": "Nova senha",
+          "changePasswordSubmit": "Alterar senha",
+          "changePasswordDone": "Senha alterada. As sessões de {name} foram encerradas em todos os dispositivos. Informe a nova senha."
+        },
+        "errors": {
+          "generic": "Não foi possível concluir. Tente novamente.",
+          "REAUTH_REQUIRED": "Confirme sua senha acima e tente novamente.",
+          "CASHIER_USERNAME_TAKEN": "Esse nome de usuário já está em uso neste negócio.",
+          "CASHIER_USERNAME_INVALID": "Nomes de usuário têm de 3 a 32 caracteres: letras minúsculas, números, ponto, sublinhado ou hífen.",
+          "CASHIER_PASSWORD_INVALID": "Use de 8 a 128 caracteres. A senha não pode ser igual ao nome de usuário.",
+          "CASHIER_BRANCH_ASSIGNMENT_INVALID": "Escolha uma filial para acesso único ou pelo menos duas para acesso a várias filiais.",
+          "CASHIER_BRANCH_NOT_FOUND": "Uma das filiais selecionadas não foi encontrada.",
+          "CASHIER_ACCOUNT_STATE_CONFLICT": "Isso não é possível no estado atual da conta.",
+          "CASHIER_ACCOUNT_REVOKED": "Uma conta com acesso revogado não pode ser alterada.",
+          "CASHIER_ROLE_NAME_CONFLICT": "Já existe uma função personalizada chamada Cashier. Renomeie essa função primeiro.",
+          "CASHIER_ROLE_ALTERED": "A função Cashier foi alterada e não corresponde mais às permissões fixas.",
+          "CASHIER_CATALOG_NOT_SEEDED": "As contas de caixa ainda não estão disponíveis. Entre em contato com o suporte.",
+          "CASHIER_ACCOUNT_NOT_FOUND": "Essa conta não existe mais.",
+          "PERMISSION_DENIED": "Você não tem permissão para fazer isso."
         }
       }
     }
