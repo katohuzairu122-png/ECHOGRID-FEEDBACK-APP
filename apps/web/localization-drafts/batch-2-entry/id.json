@@ -843,7 +843,36 @@
               "reward_ready": "Hadiah siap diambil",
               "redeemed": "Semua misi selesai"
             }
-          }
+          },
+          "title": "Program hadiah Anda",
+          "aReward": "sebuah hadiah",
+          "offpeak": {
+            "intro": "Dapatkan poin tambahan pada waktu berikut:",
+            "multiplier": "{value}× poin",
+            "bonus": "+{points} poin bonus",
+            "until": "Penawaran berlaku hingga {date}",
+            "state": {
+              "in_progress": "Bonus di luar jam sibuk aktif",
+              "reward_ready": "Hadiah siap diambil"
+            },
+            "headline": "Dapatkan poin ekstra pada waktu ini",
+            "badge": "Penawaran aktif"
+          },
+          "days": {
+            "sun": "Min",
+            "mon": "Sen",
+            "tue": "Sel",
+            "wed": "Rab",
+            "thu": "Kam",
+            "fri": "Jum",
+            "sat": "Sab"
+          },
+          "earned": {
+            "title": "Hadiah yang menanti Anda",
+            "hint": "Tunjukkan layar ini kepada kasir untuk menerima hadiah.",
+            "expires": "Gunakan paling lambat {date}"
+          },
+          "poweredBy": "Didukung oleh Tentaship"
         }
       }
     },

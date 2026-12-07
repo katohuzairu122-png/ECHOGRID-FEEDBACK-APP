@@ -843,7 +843,36 @@
               "reward_ready": "Ekirabo kyetegefu",
               "redeemed": "Emirimu gyonna giwedde"
             }
-          }
+          },
+          "title": "Enteekateeka yo ey’ebirabo",
+          "aReward": "ekirabo",
+          "offpeak": {
+            "intro": "Funa obubonero obw’enjawulo mu biseera bino:",
+            "multiplier": "Obubonero {value}×",
+            "bonus": "+{points} obubonero obw’enjawulo",
+            "until": "Omukisa guno gukoma nga {date}",
+            "state": {
+              "in_progress": "Obubonero obw’enjawulo obw’essaawa ezitaliimu bantu bangi buliwo",
+              "reward_ready": "Ekirabo kyetegefu"
+            },
+            "headline": "Funa obubonero obulala mu biseera bino",
+            "badge": "Omukisa gukyaliwo"
+          },
+          "days": {
+            "sun": "Ssande",
+            "mon": "Balaza",
+            "tue": "Lwakubiri",
+            "wed": "Lwakusatu",
+            "thu": "Lwakuna",
+            "fri": "Lwakutaano",
+            "sat": "Lwamukaaga"
+          },
+          "earned": {
+            "title": "Ebirabo ebikulindiridde",
+            "hint": "Olupapula luno lulage akola ku by’okusasula ofune ebirabo.",
+            "expires": "Kozesa nga {date} terunnayita"
+          },
+          "poweredBy": "Kikola ku Tentaship"
         }
       }
     },

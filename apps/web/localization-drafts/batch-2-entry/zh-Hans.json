@@ -843,7 +843,36 @@
               "reward_ready": "奖励可领取",
               "redeemed": "所有任务均已完成"
             }
-          }
+          },
+          "title": "您的奖励计划",
+          "aReward": "一份奖励",
+          "offpeak": {
+            "intro": "在以下时段可赚取额外积分：",
+            "multiplier": "{value}× 积分",
+            "bonus": "+{points} 奖励积分",
+            "until": "优惠有效期至 {date}",
+            "state": {
+              "in_progress": "非高峰时段奖励已生效",
+              "reward_ready": "奖励可领取"
+            },
+            "headline": "这些时段可多赚积分",
+            "badge": "优惠生效中"
+          },
+          "days": {
+            "sun": "周日",
+            "mon": "周一",
+            "tue": "周二",
+            "wed": "周三",
+            "thu": "周四",
+            "fri": "周五",
+            "sat": "周六"
+          },
+          "earned": {
+            "title": "您的待领奖励",
+            "hint": "请向收银员出示此页面以领取奖励。",
+            "expires": "请于 {date} 前使用"
+          },
+          "poweredBy": "由 Tentaship 提供技术支持"
         }
       }
     },

@@ -843,7 +843,36 @@
               "reward_ready": "Ödül alınmaya hazır",
               "redeemed": "Tüm görevler tamamlandı"
             }
-          }
+          },
+          "title": "Ödül programınız",
+          "aReward": "bir ödül",
+          "offpeak": {
+            "intro": "Bu saatlerde ekstra puan kazanın:",
+            "multiplier": "{value}× puan",
+            "bonus": "+{points} bonus puan",
+            "until": "Teklif {date} tarihine kadar geçerli",
+            "state": {
+              "in_progress": "Sakin saat bonusu etkin",
+              "reward_ready": "Ödül alınmaya hazır"
+            },
+            "headline": "Bu saatlerde daha çok puan kazanın",
+            "badge": "Teklif etkin"
+          },
+          "days": {
+            "sun": "Paz",
+            "mon": "Pzt",
+            "tue": "Sal",
+            "wed": "Çar",
+            "thu": "Per",
+            "fri": "Cum",
+            "sat": "Cmt"
+          },
+          "earned": {
+            "title": "Sizi bekleyen ödüller",
+            "hint": "Ödüllerinizi almak için bu ekranı kasiyere gösterin.",
+            "expires": "Son kullanım: {date}"
+          },
+          "poweredBy": "Tentaship altyapısıyla"
         }
       }
     },

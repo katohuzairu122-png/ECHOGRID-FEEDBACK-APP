@@ -843,7 +843,36 @@
               "reward_ready": "Reward ready",
               "redeemed": "All missions complete"
             }
-          }
+          },
+          "title": "Your rewards programme",
+          "aReward": "a reward",
+          "offpeak": {
+            "intro": "Earn extra points at these times:",
+            "multiplier": "{value}× points",
+            "bonus": "+{points} bonus points",
+            "until": "Offer runs until {date}",
+            "state": {
+              "in_progress": "Off-peak bonus active",
+              "reward_ready": "Reward ready"
+            },
+            "headline": "Earn extra at these times",
+            "badge": "Offer on"
+          },
+          "days": {
+            "sun": "Sun",
+            "mon": "Mon",
+            "tue": "Tue",
+            "wed": "Wed",
+            "thu": "Thu",
+            "fri": "Fri",
+            "sat": "Sat"
+          },
+          "earned": {
+            "title": "Rewards waiting for you",
+            "hint": "Show this screen to the cashier to receive them.",
+            "expires": "use by {date}"
+          },
+          "poweredBy": "Powered by Tentaship"
         }
       }
     },

@@ -843,7 +843,36 @@
               "reward_ready": "Handa nang kunin ang gantimpala",
               "redeemed": "Nakumpleto na ang lahat ng misyon"
             }
-          }
+          },
+          "title": "Programa mo sa mga gantimpala",
+          "aReward": "isang gantimpala",
+          "offpeak": {
+            "intro": "Makakuha ng dagdag na puntos sa mga oras na ito:",
+            "multiplier": "{value}× na puntos",
+            "bonus": "+{points} dagdag na puntos",
+            "until": "May bisa ang alok hanggang {date}",
+            "state": {
+              "in_progress": "Aktibo ang bonus sa mga oras na hindi abala",
+              "reward_ready": "Handa nang kunin ang gantimpala"
+            },
+            "headline": "Makakuha ng dagdag sa mga oras na ito",
+            "badge": "Aktibo ang alok"
+          },
+          "days": {
+            "sun": "Lin",
+            "mon": "Lun",
+            "tue": "Mar",
+            "wed": "Miy",
+            "thu": "Huw",
+            "fri": "Biy",
+            "sat": "Sab"
+          },
+          "earned": {
+            "title": "Mga gantimpalang naghihintay sa iyo",
+            "hint": "Ipakita ang screen na ito sa cashier para matanggap ang mga ito.",
+            "expires": "Gamitin hanggang {date}"
+          },
+          "poweredBy": "Pinapagana ng Tentaship"
         }
       }
     },

@@ -60,6 +60,10 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${programme}.offpeak.multiplier`, 'multiplier'],
+  [`${programme}.offpeak.bonus`, 'signedPoints'],
+  [`${programme}.offpeak.until`, 'date'],
+  [`${programme}.earned.expires`, 'date'],
   ...['day', 'week'].map((unit) => [`${programme}.streak.progress.${unit}`, ['streak', 'required']]),
   ...['day', 'week'].map((unit) => [`${programme}.streak.grace.${unit}`, 'count']),
   [`${programme}.streak.reward`, 'reward'],
@@ -172,9 +176,9 @@ function parseCountPlural(value, locale) {
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
-  if (contract === 'signedPoints') {
-    const sign = '+{points}';
-    return value.includes(sign) && !value.includes(`'${sign}`) && plainText.test(value.replace(sign, ''));
+  if (contract === 'signedPoints' || contract === 'multiplier') {
+    const marker = contract === 'signedPoints' ? '+{points}' : '{value}×';
+    return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
   }
   if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'machineReward') {
@@ -269,16 +273,7 @@ export function readEntryReview() {
     profile: messages.loyalty.customer.profile,
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
-    businessDashboard: {
-      ...Object.fromEntries(Object.entries(messages.loyalty.customer.businessDashboard).filter(([key]) => key !== 'programme')),
-      programme: {
-        milestones: messages.loyalty.customer.businessDashboard.programme.milestones,
-        streak: messages.loyalty.customer.businessDashboard.programme.streak,
-        missions: messages.loyalty.customer.businessDashboard.programme.missions,
-        stamps: messages.loyalty.customer.businessDashboard.programme.stamps,
-        points: messages.loyalty.customer.businessDashboard.programme.points,
-      },
-    },
+    businessDashboard: messages.loyalty.customer.businessDashboard,
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
@@ -360,6 +355,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         const fmt = new Intl.NumberFormat(locale);
         sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
       }
+    }
+    if (contract === 'multiplier') {
+      sample = sample.replace('{value}×', `<bdi dir="ltr">${escape(new Intl.NumberFormat(locale).format(2))}×</bdi>`);
     }
     if (contract === 'signedPoints') {
       sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);

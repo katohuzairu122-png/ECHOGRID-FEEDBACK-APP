@@ -843,7 +843,36 @@
               "reward_ready": "Recompensa disponível para resgate",
               "redeemed": "Todas as missões concluídas"
             }
-          }
+          },
+          "title": "Seu programa de recompensas",
+          "aReward": "uma recompensa",
+          "offpeak": {
+            "intro": "Ganhe pontos extras nestes horários:",
+            "multiplier": "{value}× pontos",
+            "bonus": "+{points} pontos de bônus",
+            "until": "Oferta válida até {date}",
+            "state": {
+              "in_progress": "Bônus de horário de menor movimento ativo",
+              "reward_ready": "Recompensa disponível para resgate"
+            },
+            "headline": "Ganhe mais nestes horários",
+            "badge": "Oferta ativa"
+          },
+          "days": {
+            "sun": "Dom",
+            "mon": "Seg",
+            "tue": "Ter",
+            "wed": "Qua",
+            "thu": "Qui",
+            "fri": "Sex",
+            "sat": "Sáb"
+          },
+          "earned": {
+            "title": "Recompensas esperando por você",
+            "hint": "Mostre esta tela ao caixa para recebê-las.",
+            "expires": "Use até {date}"
+          },
+          "poweredBy": "Com tecnologia Tentaship"
         }
       }
     },

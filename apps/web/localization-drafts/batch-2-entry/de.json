@@ -843,7 +843,36 @@
               "reward_ready": "Prämie ist abholbereit",
               "redeemed": "Alle Aufgaben abgeschlossen"
             }
-          }
+          },
+          "title": "Ihr Prämienprogramm",
+          "aReward": "eine Prämie",
+          "offpeak": {
+            "intro": "Sammeln Sie zu diesen Zeiten Extrapunkte:",
+            "multiplier": "{value}× Punkte",
+            "bonus": "+{points} Bonuspunkte",
+            "until": "Angebot gültig bis {date}",
+            "state": {
+              "in_progress": "Bonus außerhalb der Stoßzeiten aktiv",
+              "reward_ready": "Prämie ist abholbereit"
+            },
+            "headline": "Zu diesen Zeiten Extrapunkte sammeln",
+            "badge": "Angebot aktiv"
+          },
+          "days": {
+            "sun": "So.",
+            "mon": "Mo.",
+            "tue": "Di.",
+            "wed": "Mi.",
+            "thu": "Do.",
+            "fri": "Fr.",
+            "sat": "Sa."
+          },
+          "earned": {
+            "title": "Diese Prämien warten auf Sie",
+            "hint": "Zeigen Sie diesen Bildschirm an der Kasse, um sie zu erhalten.",
+            "expires": "Einlösen bis {date}"
+          },
+          "poweredBy": "Bereitgestellt von Tentaship"
         }
       }
     },

@@ -843,7 +843,36 @@
               "reward_ready": "Zawadi iko tayari",
               "redeemed": "Misheni zote zimekamilika"
             }
-          }
+          },
+          "title": "Programu yako ya zawadi",
+          "aReward": "zawadi moja",
+          "offpeak": {
+            "intro": "Pata pointi za ziada nyakati hizi:",
+            "multiplier": "Pointi {value}×",
+            "bonus": "+{points} pointi za bonasi",
+            "until": "Ofa inaendelea hadi {date}",
+            "state": {
+              "in_progress": "Bonasi ya nyakati zisizo na shughuli nyingi imewashwa",
+              "reward_ready": "Zawadi iko tayari"
+            },
+            "headline": "Pata pointi zaidi nyakati hizi",
+            "badge": "Ofa inaendelea"
+          },
+          "days": {
+            "sun": "Jumapili",
+            "mon": "Jumatatu",
+            "tue": "Jumanne",
+            "wed": "Jumatano",
+            "thu": "Alhamisi",
+            "fri": "Ijumaa",
+            "sat": "Jumamosi"
+          },
+          "earned": {
+            "title": "Zawadi zinazokusubiri",
+            "hint": "Onyesha mhudumu wa malipo skrini hii ili uzipokee.",
+            "expires": "Tumia kufikia {date}"
+          },
+          "poweredBy": "Inaendeshwa na Tentaship"
         }
       }
     },
