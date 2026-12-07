@@ -539,6 +539,66 @@
         "businessCodeHint": "Minta kode bisnis dan nama pengguna Anda kepada manajer.",
         "username": "Nama pengguna"
       }
+    },
+    "redeem": {
+      "title": "Tukarkan kode hadiah",
+      "subtitle": "Pindai kode hadiah atau masukkan secara manual. Periksa hadiah sebelum mengonfirmasi penyerahannya.",
+      "scanTitle": "Pindai kode hadiah",
+      "entryTitle": "Masukkan kode hadiah",
+      "entryHint": "Gunakan pemindai yang terhubung atau ketik kode persis seperti yang ditampilkan, lalu pilih Cari.",
+      "reviewTitle": "Hadiah yang telah diperiksa",
+      "reviewPoints": "Poin yang digunakan untuk hadiah ini: {points}.",
+      "invalidScan": "Ini bukan kode hadiah. Pindai kode hadiah atau masukkan secara manual.",
+      "camera": {
+        "scanLarge": "Pindai",
+        "stop": "Matikan kamera",
+        "viewfinder": "Tampilan kamera untuk memindai kode hadiah",
+        "insecure": "Kamera memerlukan koneksi aman. Masukkan kode hadiah secara manual.",
+        "unsupported": "Pemindaian dengan kamera tidak tersedia. Masukkan kode hadiah secara manual.",
+        "cameraPolicy": "Kamera diblokir di halaman ini. Muat ulang halaman atau masukkan kode hadiah secara manual.",
+        "cameraMissing": "Tidak ada kamera yang ditemukan. Gunakan pemindai yang terhubung atau masukkan kode hadiah secara manual.",
+        "cameraUnavailable": "Kamera tidak dapat dijalankan. Tutup aplikasi yang memakai kamera atau masukkan kode hadiah secara manual.",
+        "cameraDenied": "Kamera tidak dapat dibuka. Izinkan akses kamera atau masukkan kode hadiah secara manual.",
+        "cameraRequesting": "Menunggu izin kamera…",
+        "scanning": "Arahkan kamera ke kode hadiah.",
+        "scan": "Pindai"
+      }
+    },
+    "branchSwitch": {
+      "button": "Ganti cabang",
+      "title": "Ganti cabang",
+      "hint": "Pilih cabang tempat Anda melayani pelanggan sekarang. Anda akan tetap masuk.",
+      "current": "Saat ini",
+      "groupLabel": "Cabang tempat Anda dapat melayani pelanggan",
+      "confirm": "Beralih ke cabang ini",
+      "switching": "Sedang beralih…",
+      "loading": "Memuat cabang…",
+      "loadFailed": "Daftar cabang tidak dapat dimuat.",
+      "retry": "Coba lagi",
+      "success": "Sekarang Anda melayani di {branch}.",
+      "noChange": "Anda sudah melayani di {branch}.",
+      "denied": "Anda tidak lagi dapat melayani di cabang itu. Daftar telah diperbarui.",
+      "conflict": "Cabang diubah di jendela lain. Daftar telah diperbarui.",
+      "unavailable": "Penggantian cabang tidak tersedia saat ini. Coba lagi sebentar lagi.",
+      "close": "Tutup"
+    },
+    "invite": {
+      "title": "Undang pelanggan",
+      "intro": "Buat kode sekali pakai. Pelanggan memindai kode dengan ponselnya sendiri, masuk, lalu menyetujui untuk bergabung. Anda tidak memasukkan atau melihat data pelanggan.",
+      "create": "Buat undangan",
+      "creating": "Sedang membuat…",
+      "another": "Buat undangan baru",
+      "qrLabel": "Kode QR untuk mengundang pelanggan bergabung",
+      "scanHint": "Minta pelanggan memindai kode ini dengan kamera ponselnya.",
+      "validFor": "Berlaku selama {time}",
+      "expiredTitle": "Undangan ini telah kedaluwarsa",
+      "expiredBody": "Buat undangan baru untuk pelanggan.",
+      "copy": "Salin tautan",
+      "copied": "Tautan disalin",
+      "copyFailed": "Tautan tidak dapat disalin.",
+      "rateLimited": "Terlalu banyak undangan. Coba lagi dalam satu menit.",
+      "branchRequired": "Pilih cabang tempat Anda melayani sebelum mengundang pelanggan.",
+      "unavailable": "Undangan tidak dapat dibuat. Coba lagi."
     }
   }
 }

@@ -539,6 +539,66 @@
         "businessCodeHint": "Frag deine Leitung nach dem Unternehmenscode und deinem Benutzernamen.",
         "username": "Benutzername"
       }
+    },
+    "redeem": {
+      "title": "Prämiencode einlösen",
+      "subtitle": "Scanne den Prämiencode oder gib ihn manuell ein. Prüfe die Prämie, bevor du die Ausgabe bestätigst.",
+      "scanTitle": "Prämiencode scannen",
+      "entryTitle": "Prämiencode eingeben",
+      "entryHint": "Nutze einen angeschlossenen Scanner oder gib den Code genau wie angezeigt ein. Wähle dann „Suchen“.",
+      "reviewTitle": "Geprüfte Prämie",
+      "reviewPoints": "Für diese Prämie verwendete Punkte: {points}.",
+      "invalidScan": "Das ist kein Prämiencode. Scanne den Prämiencode oder gib ihn manuell ein.",
+      "camera": {
+        "scanLarge": "Scannen",
+        "stop": "Kamera stoppen",
+        "viewfinder": "Kamerabild zum Scannen eines Prämiencodes",
+        "insecure": "Die Kamera benötigt eine sichere Verbindung. Gib den Prämiencode manuell ein.",
+        "unsupported": "Scannen mit der Kamera ist nicht verfügbar. Gib den Prämiencode manuell ein.",
+        "cameraPolicy": "Die Kamera ist auf dieser Seite blockiert. Lade die Seite neu oder gib den Prämiencode manuell ein.",
+        "cameraMissing": "Es wurde keine Kamera gefunden. Nutze einen angeschlossenen Scanner oder gib den Prämiencode manuell ein.",
+        "cameraUnavailable": "Die Kamera konnte nicht gestartet werden. Schließe Apps, die sie verwenden, oder gib den Prämiencode manuell ein.",
+        "cameraDenied": "Die Kamera konnte nicht geöffnet werden. Erlaube den Kamerazugriff oder gib den Prämiencode manuell ein.",
+        "cameraRequesting": "Warten auf Kameraberechtigung…",
+        "scanning": "Richte die Kamera auf den Prämiencode.",
+        "scan": "Scannen"
+      }
+    },
+    "branchSwitch": {
+      "button": "Filiale wechseln",
+      "title": "Filiale wechseln",
+      "hint": "Wähle die Filiale, in der du jetzt Kunden bedienst. Du bleibst angemeldet.",
+      "current": "Aktuell",
+      "groupLabel": "Filialen, in denen du Kunden bedienen kannst",
+      "confirm": "Zu dieser Filiale wechseln",
+      "switching": "Wird gewechselt…",
+      "loading": "Filialen werden geladen…",
+      "loadFailed": "Die Filialen konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "success": "Du bedienst jetzt Kunden in {branch}.",
+      "noChange": "Du bedienst bereits Kunden in {branch}.",
+      "denied": "Du kannst in dieser Filiale keine Kunden mehr bedienen. Die Liste wurde aktualisiert.",
+      "conflict": "Die Filiale wurde in einem anderen Fenster geändert. Die Liste wurde aktualisiert.",
+      "unavailable": "Der Wechsel ist gerade nicht möglich. Versuche es gleich erneut.",
+      "close": "Schließen"
+    },
+    "invite": {
+      "title": "Kunden einladen",
+      "intro": "Erstelle einen einmalig nutzbaren Code. Der Kunde scannt ihn mit seinem eigenen Handy, meldet sich an und stimmt dem Beitritt zu. Du gibst keine Kundendaten ein und siehst sie nicht.",
+      "create": "Einladung erstellen",
+      "creating": "Wird erstellt…",
+      "another": "Neue Einladung erstellen",
+      "qrLabel": "QR-Code zum Einladen eines Kunden",
+      "scanHint": "Bitte den Kunden, diesen Code mit seiner Handykamera zu scannen.",
+      "validFor": "Gültig für {time}",
+      "expiredTitle": "Diese Einladung ist abgelaufen",
+      "expiredBody": "Erstelle eine neue Einladung für den Kunden.",
+      "copy": "Link kopieren",
+      "copied": "Link kopiert",
+      "copyFailed": "Der Link konnte nicht kopiert werden.",
+      "rateLimited": "Zu viele Einladungen. Versuche es in einer Minute erneut.",
+      "branchRequired": "Wähle zuerst die Filiale, in der du Kunden bedienst.",
+      "unavailable": "Die Einladung konnte nicht erstellt werden. Versuche es erneut."
     }
   }
 }

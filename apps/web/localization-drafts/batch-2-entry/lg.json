@@ -539,6 +539,66 @@
         "businessCodeHint": "Saba maneja wo koodi y’ekitongole ky’obusuubuzi n’erinnya lyo ery’omukozesa.",
         "username": "Erinnya ly’omukozesa"
       }
+    },
+    "redeem": {
+      "title": "Kozesa koodi y’empeera",
+      "subtitle": "Sikaani koodi y’empeera oba ogiwandiike n’omukono. Kebera empeera nga tonnakakasa kugiwaayo.",
+      "scanTitle": "Sikaani koodi y’empeera",
+      "entryTitle": "Wandiika koodi y’empeera",
+      "entryHint": "Kozesa sikaani eyungiddwa oba wandiika koodi nga bw’eragiddwa, olwo olonde Noonya.",
+      "reviewTitle": "Empeera ekebereddwa",
+      "reviewPoints": "Obubonero obukozeseddwa ku mpeera eno: {points}.",
+      "invalidScan": "Eno si koodi ya mpeera. Sikaani koodi y’empeera oba ogiwandiike n’omukono.",
+      "camera": {
+        "scanLarge": "Sikaani",
+        "stop": "Gyako kkamera",
+        "viewfinder": "Ekifaananyi kya kkamera eky’okusikaani koodi y’empeera",
+        "insecure": "Kkamera yeetaaga omukutu omukuumiddwa. Wandiika koodi y’empeera n’omukono.",
+        "unsupported": "Tosobola kusikaani na kkamera kati. Wandiika koodi y’empeera n’omukono.",
+        "cameraPolicy": "Kkamera egaaniddwa ku lupapula luno. Ddamu otikke olupapula oba owandiike koodi y’empeera n’omukono.",
+        "cameraMissing": "Tewali kkamera ezuuliddwa. Kozesa sikaani eyungiddwa oba owandiike koodi y’empeera n’omukono.",
+        "cameraUnavailable": "Kkamera tesobodde kutandika. Ggalawo app ezikozesa kkamera oba owandiike koodi y’empeera n’omukono.",
+        "cameraDenied": "Kkamera tesobodde kugguka. Kkiriza okukozesa kkamera oba owandiike koodi y’empeera n’omukono.",
+        "cameraRequesting": "Tulindirira olukusa okukozesa kkamera…",
+        "scanning": "Tunuza kkamera ku koodi y’empeera.",
+        "scan": "Sikaani"
+      }
+    },
+    "branchSwitch": {
+      "button": "Kyusa ettabi",
+      "title": "Kyusa ettabi",
+      "hint": "Londa ettabi ly’oweerezamu kati. Ojja kusigala ng’oyingidde.",
+      "current": "Erya kati",
+      "groupLabel": "Amatabi g’osobola okuweerezamu",
+      "confirm": "Genda ku ttabi lino",
+      "switching": "Ettabi likyusibwa…",
+      "loading": "Amatabi gatikkibwa…",
+      "loadFailed": "Tetwasobodde kutikka matabi.",
+      "retry": "Ddamu ogezeeko",
+      "success": "Kati oweereza mu {branch}.",
+      "noChange": "Oweereza dda mu {branch}.",
+      "denied": "Tokyasobola kuweereza mu ttabi eryo. Olukalala luzze buggya.",
+      "conflict": "Ettabi likyusiddwa mu ddirisa eddala. Olukalala luzze buggya.",
+      "unavailable": "Tosobola kukyusa ttabi kati. Ddamu ogezeeko oluvannyuma lw’akaseera katono.",
+      "close": "Ggalawo"
+    },
+    "invite": {
+      "title": "Yita kasitoma",
+      "intro": "Kola koodi ekozesebwa omulundi gumu. Kasitoma agisikaani ku ssimu ye, n’ayingira mu akawunti ye era n’akkiriza okwegatta. Towandiika era tolaba bikwata ku kasitoma.",
+      "create": "Kola okuyita",
+      "creating": "Okuyita kukolebwa…",
+      "another": "Kola okuyita okupya",
+      "qrLabel": "Koodi ya QR ey’okuyita kasitoma okwegatta",
+      "scanHint": "Saba kasitoma asikaani koodi eno ng’akozesa kkamera ya ssimu ye.",
+      "validFor": "Ekozesebwa okumala {time}",
+      "expiredTitle": "Ekiseera ky’okuyita kuno kiweddeko",
+      "expiredBody": "Kolera kasitoma okuyita okupya.",
+      "copy": "Koppa linki",
+      "copied": "Linki ekoppeddwa",
+      "copyFailed": "Linki tesobodde kukoppwa.",
+      "rateLimited": "Okuyita kuyitiridde obungi. Ddamu ogezeeko nga wayise eddakiika emu.",
+      "branchRequired": "Londa ettabi ly’oweerezamu nga tonnayita kasitoma.",
+      "unavailable": "Okuyita tekusobodde kukolebwa. Ddamu ogezeeko."
     }
   }
 }

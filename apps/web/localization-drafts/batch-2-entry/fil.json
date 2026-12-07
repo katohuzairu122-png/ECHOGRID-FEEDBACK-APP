@@ -539,6 +539,66 @@
         "businessCodeHint": "Hingin sa manager mo ang code ng negosyo at ang username mo.",
         "username": "Username ng account"
       }
+    },
+    "redeem": {
+      "title": "I-redeem ang code ng reward",
+      "subtitle": "I-scan ang code ng reward o ilagay ito nang manu-mano. Suriin ang reward bago kumpirmahing ibibigay ito.",
+      "scanTitle": "I-scan ang code ng reward",
+      "entryTitle": "Ilagay ang code ng reward",
+      "entryHint": "Gumamit ng nakakonektang scanner o i-type ang code eksakto sa pagkakapakita, saka piliin ang Hanapin.",
+      "reviewTitle": "Nasuring reward",
+      "reviewPoints": "Mga puntos na ginamit para sa reward na ito: {points}.",
+      "invalidScan": "Hindi ito code ng reward. I-scan ang code ng reward o ilagay ito nang manu-mano.",
+      "camera": {
+        "scanLarge": "I-scan",
+        "stop": "Ihinto ang camera",
+        "viewfinder": "View ng camera para mag-scan ng code ng reward",
+        "insecure": "Kailangan ng camera ng secure na koneksyon. Ilagay nang manu-mano ang code ng reward.",
+        "unsupported": "Hindi magamit ang camera sa pag-scan. Ilagay nang manu-mano ang code ng reward.",
+        "cameraPolicy": "Naka-block ang camera sa pahinang ito. I-reload ang pahina o ilagay nang manu-mano ang code ng reward.",
+        "cameraMissing": "Walang nakitang camera. Gumamit ng nakakonektang scanner o ilagay nang manu-mano ang code ng reward.",
+        "cameraUnavailable": "Hindi nagsimula ang camera. Isara ang mga app na gumagamit nito o ilagay nang manu-mano ang code ng reward.",
+        "cameraDenied": "Hindi mabuksan ang camera. Payagan ang paggamit ng camera o ilagay nang manu-mano ang code ng reward.",
+        "cameraRequesting": "Naghihintay ng pahintulot sa camera…",
+        "scanning": "Itapat ang camera sa code ng reward.",
+        "scan": "I-scan"
+      }
+    },
+    "branchSwitch": {
+      "button": "Lumipat ng sangay",
+      "title": "Lumipat ng sangay",
+      "hint": "Piliin kung saang sangay ka ngayon nagsisilbi. Mananatili kang naka-sign in.",
+      "current": "Kasalukuyan",
+      "groupLabel": "Mga sangay na puwede mong pagserbisyuhan",
+      "confirm": "Lumipat sa sangay na ito",
+      "switching": "Lumilipat…",
+      "loading": "Nilo-load ang mga sangay…",
+      "loadFailed": "Hindi na-load ang mga sangay.",
+      "retry": "Subukan ulit",
+      "success": "Nagsisilbi ka na ngayon sa {branch}.",
+      "noChange": "Nagsisilbi ka na sa {branch}.",
+      "denied": "Hindi ka na puwedeng magsilbi sa sangay na iyon. Na-update ang listahan.",
+      "conflict": "Napalitan ang sangay sa ibang window. Na-update ang listahan.",
+      "unavailable": "Hindi makalipat ng sangay ngayon. Subukan ulit maya-maya.",
+      "close": "Isara"
+    },
+    "invite": {
+      "title": "Mag-imbita ng customer",
+      "intro": "Gumawa ng code na isang beses lang magagamit. Isi-scan ito ng customer gamit ang sarili niyang telepono, magsa-sign in siya, at papayag na sumali. Hindi mo ilalagay o makikita ang mga detalye niya.",
+      "create": "Gumawa ng imbitasyon",
+      "creating": "Ginagawa…",
+      "another": "Gumawa ng bagong imbitasyon",
+      "qrLabel": "QR code para imbitahang sumali ang isang customer",
+      "scanHint": "Ipaki-scan ito sa customer gamit ang camera ng telepono niya.",
+      "validFor": "Magagamit sa loob ng {time}",
+      "expiredTitle": "Nag-expire na ang imbitasyong ito",
+      "expiredBody": "Gumawa ng bagong imbitasyon para sa customer.",
+      "copy": "Kopyahin ang link",
+      "copied": "Nakopya ang link",
+      "copyFailed": "Hindi nakopya ang link.",
+      "rateLimited": "Napakaraming imbitasyon. Subukan ulit pagkalipas ng isang minuto.",
+      "branchRequired": "Piliin ang sangay kung saan ka nagsisilbi bago mag-imbita ng customer.",
+      "unavailable": "Hindi nagawa ang imbitasyon. Subukan ulit."
     }
   }
 }

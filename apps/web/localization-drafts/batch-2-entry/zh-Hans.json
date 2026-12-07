@@ -539,6 +539,66 @@
         "businessCodeHint": "请向你的经理索取商家代码和你的用户名。",
         "username": "用户名"
       }
+    },
+    "redeem": {
+      "title": "核销奖励兑换码",
+      "subtitle": "扫描奖励兑换码或手动输入。确认交付前，请核对奖励。",
+      "scanTitle": "扫描奖励兑换码",
+      "entryTitle": "输入奖励兑换码",
+      "entryHint": "使用已连接的扫描设备，或按显示内容准确输入兑换码，再选择“查询”。",
+      "reviewTitle": "已核对的奖励",
+      "reviewPoints": "此奖励使用的积分：{points}。",
+      "invalidScan": "这不是奖励兑换码。请扫描奖励兑换码或手动输入。",
+      "camera": {
+        "scanLarge": "扫描",
+        "stop": "关闭摄像头",
+        "viewfinder": "用于扫描奖励兑换码的摄像头画面",
+        "insecure": "摄像头需要安全连接。请手动输入奖励兑换码。",
+        "unsupported": "无法使用摄像头扫描。请手动输入奖励兑换码。",
+        "cameraPolicy": "此页面已禁止使用摄像头。请重新加载页面，或手动输入奖励兑换码。",
+        "cameraMissing": "未找到摄像头。请使用已连接的扫描设备，或手动输入奖励兑换码。",
+        "cameraUnavailable": "无法启动摄像头。请关闭正在使用摄像头的应用，或手动输入奖励兑换码。",
+        "cameraDenied": "无法打开摄像头。请允许访问摄像头，或手动输入奖励兑换码。",
+        "cameraRequesting": "正在等待摄像头权限…",
+        "scanning": "将摄像头对准奖励兑换码。",
+        "scan": "扫描"
+      }
+    },
+    "branchSwitch": {
+      "button": "切换门店",
+      "title": "切换门店",
+      "hint": "请选择你现在提供服务的门店。你将保持登录状态。",
+      "current": "当前门店",
+      "groupLabel": "你可以提供服务的门店",
+      "confirm": "切换到此门店",
+      "switching": "正在切换…",
+      "loading": "正在加载门店…",
+      "loadFailed": "无法加载门店。",
+      "retry": "重试",
+      "success": "现在在 {branch} 提供服务。",
+      "noChange": "你已在 {branch} 提供服务。",
+      "denied": "你已无权在该门店提供服务。列表已更新。",
+      "conflict": "门店已在另一个窗口中更改。列表已更新。",
+      "unavailable": "暂时无法切换门店。请稍后重试。",
+      "close": "关闭"
+    },
+    "invite": {
+      "title": "邀请顾客",
+      "intro": "创建一个一次性代码。顾客用自己的手机扫描代码、登录并同意加入。你无需输入，也不会看到顾客的资料。",
+      "create": "创建邀请",
+      "creating": "正在创建…",
+      "another": "创建新邀请",
+      "qrLabel": "邀请顾客加入的二维码",
+      "scanHint": "请顾客用手机摄像头扫描此二维码。",
+      "validFor": "有效期为 {time}",
+      "expiredTitle": "此邀请已过期",
+      "expiredBody": "请为顾客创建新邀请。",
+      "copy": "复制链接",
+      "copied": "链接已复制",
+      "copyFailed": "无法复制链接。",
+      "rateLimited": "邀请过多，请一分钟后重试。",
+      "branchRequired": "邀请顾客前，请先选择你当前提供服务的门店。",
+      "unavailable": "无法创建邀请，请重试。"
     }
   }
 }

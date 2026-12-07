@@ -34,6 +34,10 @@ const structuredCopy = new Map([
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
   ['common.error.reference', 'digest'],
   ['cashier.header.signedInAs', 'name'],
+  ['cashier.redeem.reviewPoints', 'points'],
+  ['cashier.branchSwitch.success', 'branch'],
+  ['cashier.branchSwitch.noChange', 'branch'],
+  ['cashier.invite.validFor', 'time'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -154,6 +158,7 @@ export function readEntryReview() {
   } }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
+    redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -227,6 +232,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
       }
     }
+    if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
+    if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (Array.isArray(contract)) {
@@ -328,10 +336,13 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.cashier).filter(([key]) => key !== 'login')),
+        { brand: draft.cashier.brand, header: draft.cashier.header, account: draft.cashier.account, offline: draft.cashier.offline, error: draft.cashier.error },
         'cashier', 'data-cashier-device-copy', draft.cashier.brand, locale,
       )}
       <hr>${renderReviewCopy(draft.cashier.login, 'cashier.login', 'data-cashier-login-copy', draft.cashier.login.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.redeem, 'cashier.redeem', 'data-cashier-redeem-copy', draft.cashier.redeem.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

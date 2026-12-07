@@ -539,6 +539,66 @@
         "businessCodeHint": "İşletme kodunu ve kullanıcı adınızı yöneticinizden isteyin.",
         "username": "Kullanıcı adı"
       }
+    },
+    "redeem": {
+      "title": "Ödül kodunu kullan",
+      "subtitle": "Ödül kodunu tarayın veya elle girin. Teslimatı onaylamadan önce ödülü kontrol edin.",
+      "scanTitle": "Ödül kodunu tara",
+      "entryTitle": "Ödül kodunu gir",
+      "entryHint": "Bağlı bir tarayıcı kullanın veya kodu göründüğü gibi yazın, ardından Ara’yı seçin.",
+      "reviewTitle": "Kontrol edilen ödül",
+      "reviewPoints": "Bu ödül için kullanılan puan: {points}.",
+      "invalidScan": "Bu bir ödül kodu değil. Ödül kodunu tarayın veya elle girin.",
+      "camera": {
+        "scanLarge": "Tara",
+        "stop": "Kamerayı durdur",
+        "viewfinder": "Ödül kodunu taramak için kamera görüntüsü",
+        "insecure": "Kamera güvenli bağlantı gerektirir. Ödül kodunu elle girin.",
+        "unsupported": "Kamerayla tarama kullanılamıyor. Ödül kodunu elle girin.",
+        "cameraPolicy": "Bu sayfada kamera engellenmiş. Sayfayı yenileyin veya ödül kodunu elle girin.",
+        "cameraMissing": "Kamera bulunamadı. Bağlı bir tarayıcı kullanın veya ödül kodunu elle girin.",
+        "cameraUnavailable": "Kamera başlatılamadı. Kamerayı kullanan uygulamaları kapatın veya ödül kodunu elle girin.",
+        "cameraDenied": "Kamera açılamadı. Kamera erişimine izin verin veya ödül kodunu elle girin.",
+        "cameraRequesting": "Kamera izni bekleniyor…",
+        "scanning": "Kamerayı ödül koduna doğrultun.",
+        "scan": "Tara"
+      }
+    },
+    "branchSwitch": {
+      "button": "Şube değiştir",
+      "title": "Şube değiştir",
+      "hint": "Şu anda hizmet verdiğiniz şubeyi seçin. Oturumunuz açık kalır.",
+      "current": "Geçerli şube",
+      "groupLabel": "Hizmet verebileceğiniz şubeler",
+      "confirm": "Bu şubeye geç",
+      "switching": "Değiştiriliyor…",
+      "loading": "Şubeler yükleniyor…",
+      "loadFailed": "Şubeler yüklenemedi.",
+      "retry": "Tekrar dene",
+      "success": "Artık {branch} şubesinde hizmet veriyorsunuz.",
+      "noChange": "Zaten {branch} şubesinde hizmet veriyorsunuz.",
+      "denied": "Artık bu şubede hizmet veremezsiniz. Liste güncellendi.",
+      "conflict": "Şube başka bir pencerede değiştirildi. Liste güncellendi.",
+      "unavailable": "Şu anda şube değiştirilemiyor. Birazdan tekrar deneyin.",
+      "close": "Kapat"
+    },
+    "invite": {
+      "title": "Müşteri davet et",
+      "intro": "Tek kullanımlık bir kod oluşturun. Müşteri kodu kendi telefonuyla tarar, oturum açar ve katılmayı kabul eder. Müşterinin bilgilerini siz girmez ve görmezsiniz.",
+      "create": "Davet oluştur",
+      "creating": "Oluşturuluyor…",
+      "another": "Yeni davet oluştur",
+      "qrLabel": "Müşteriyi katılmaya davet eden QR kodu",
+      "scanHint": "Müşteriden bu kodu telefonunun kamerasıyla taramasını isteyin.",
+      "validFor": "Geçerlilik süresi: {time}",
+      "expiredTitle": "Bu davetin süresi doldu",
+      "expiredBody": "Müşteri için yeni bir davet oluşturun.",
+      "copy": "Bağlantıyı kopyala",
+      "copied": "Bağlantı kopyalandı",
+      "copyFailed": "Bağlantı kopyalanamadı.",
+      "rateLimited": "Çok fazla davet. Bir dakika sonra tekrar deneyin.",
+      "branchRequired": "Müşteri davet etmeden önce hizmet verdiğiniz şubeyi seçin.",
+      "unavailable": "Davet oluşturulamadı. Tekrar deneyin."
     }
   }
 }

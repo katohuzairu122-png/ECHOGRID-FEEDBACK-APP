@@ -539,6 +539,66 @@
         "businessCodeHint": "Peça ao seu gerente o código da empresa e seu nome de usuário.",
         "username": "Nome de usuário"
       }
+    },
+    "redeem": {
+      "title": "Resgatar um código de recompensa",
+      "subtitle": "Escaneie o código da recompensa ou digite-o manualmente. Confira a recompensa antes de confirmar a entrega.",
+      "scanTitle": "Escanear código de recompensa",
+      "entryTitle": "Digitar código de recompensa",
+      "entryHint": "Use um leitor conectado ou digite o código exatamente como aparece. Depois, selecione Buscar.",
+      "reviewTitle": "Recompensa conferida",
+      "reviewPoints": "Pontos usados nesta recompensa: {points}.",
+      "invalidScan": "Este não é um código de recompensa. Escaneie o código da recompensa ou digite-o manualmente.",
+      "camera": {
+        "scanLarge": "Escanear",
+        "stop": "Desligar câmera",
+        "viewfinder": "Imagem da câmera para escanear um código de recompensa",
+        "insecure": "A câmera precisa de uma conexão segura. Digite o código de recompensa manualmente.",
+        "unsupported": "Não é possível escanear com a câmera. Digite o código de recompensa manualmente.",
+        "cameraPolicy": "A câmera está bloqueada nesta página. Recarregue a página ou digite o código de recompensa manualmente.",
+        "cameraMissing": "Nenhuma câmera foi encontrada. Use um leitor conectado ou digite o código de recompensa manualmente.",
+        "cameraUnavailable": "Não foi possível iniciar a câmera. Feche os apps que usam a câmera ou digite o código de recompensa manualmente.",
+        "cameraDenied": "Não foi possível abrir a câmera. Permita o acesso à câmera ou digite o código de recompensa manualmente.",
+        "cameraRequesting": "Aguardando permissão para usar a câmera…",
+        "scanning": "Aponte a câmera para o código da recompensa.",
+        "scan": "Escanear"
+      }
+    },
+    "branchSwitch": {
+      "button": "Trocar de filial",
+      "title": "Trocar de filial",
+      "hint": "Escolha a filial em que você vai atender agora. Você continuará conectado.",
+      "current": "Atual",
+      "groupLabel": "Filiais em que você pode atender",
+      "confirm": "Mudar para esta filial",
+      "switching": "Trocando…",
+      "loading": "Carregando filiais…",
+      "loadFailed": "Não foi possível carregar as filiais.",
+      "retry": "Tentar novamente",
+      "success": "Agora atendendo em {branch}.",
+      "noChange": "Você já está atendendo em {branch}.",
+      "denied": "Você não pode mais atender nessa filial. A lista foi atualizada.",
+      "conflict": "A filial mudou em outra janela. A lista foi atualizada.",
+      "unavailable": "Não é possível trocar de filial agora. Tente novamente em instantes.",
+      "close": "Fechar"
+    },
+    "invite": {
+      "title": "Convidar um cliente",
+      "intro": "Crie um código de uso único. O cliente escaneia o código no próprio celular, entra na conta e concorda em participar. Você não insere nem vê os dados do cliente.",
+      "create": "Criar convite",
+      "creating": "Criando…",
+      "another": "Criar outro convite",
+      "qrLabel": "Código QR para convidar um cliente a participar",
+      "scanHint": "Peça ao cliente para escanear o código com a câmera do celular.",
+      "validFor": "Válido por {time}",
+      "expiredTitle": "Este convite expirou",
+      "expiredBody": "Crie outro convite para o cliente.",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "copyFailed": "Não foi possível copiar o link.",
+      "rateLimited": "Convites demais. Tente novamente em um minuto.",
+      "branchRequired": "Escolha a filial em que você está atendendo antes de convidar um cliente.",
+      "unavailable": "Não foi possível criar o convite. Tente novamente."
     }
   }
 }

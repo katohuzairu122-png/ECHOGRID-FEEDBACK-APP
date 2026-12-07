@@ -539,6 +539,66 @@
         "businessCodeHint": "Mwombe meneja wako msimbo wa biashara na jina lako la mtumiaji.",
         "username": "Jina la mtumiaji"
       }
+    },
+    "redeem": {
+      "title": "Tumia msimbo wa zawadi",
+      "subtitle": "Changanua msimbo wa zawadi au uandike mwenyewe. Kagua zawadi kabla ya kuthibitisha kuwa imetolewa.",
+      "scanTitle": "Changanua msimbo wa zawadi",
+      "entryTitle": "Andika msimbo wa zawadi",
+      "entryHint": "Tumia kichanganuzi kilichounganishwa au andika msimbo kama unavyoonekana, kisha chagua Tafuta.",
+      "reviewTitle": "Zawadi iliyokaguliwa",
+      "reviewPoints": "Pointi zilizotumika kwa zawadi hii: {points}.",
+      "invalidScan": "Huu si msimbo wa zawadi. Changanua msimbo wa zawadi au uandike mwenyewe.",
+      "camera": {
+        "scanLarge": "Changanua",
+        "stop": "Zima kamera",
+        "viewfinder": "Mwonekano wa kamera wa kuchanganua msimbo wa zawadi",
+        "insecure": "Kamera inahitaji muunganisho salama. Andika msimbo wa zawadi mwenyewe.",
+        "unsupported": "Kuchanganua kwa kamera hakupatikani. Andika msimbo wa zawadi mwenyewe.",
+        "cameraPolicy": "Kamera imezuiwa kwenye ukurasa huu. Pakia ukurasa upya au andika msimbo wa zawadi mwenyewe.",
+        "cameraMissing": "Hakuna kamera iliyopatikana. Tumia kichanganuzi kilichounganishwa au andika msimbo wa zawadi mwenyewe.",
+        "cameraUnavailable": "Kamera haikuweza kuwashwa. Funga programu zinazotumia kamera au andika msimbo wa zawadi mwenyewe.",
+        "cameraDenied": "Kamera haikuweza kufunguliwa. Ruhusu matumizi ya kamera au andika msimbo wa zawadi mwenyewe.",
+        "cameraRequesting": "Inasubiri ruhusa ya kutumia kamera…",
+        "scanning": "Elekeza kamera kwenye msimbo wa zawadi.",
+        "scan": "Changanua"
+      }
+    },
+    "branchSwitch": {
+      "button": "Badilisha tawi",
+      "title": "Badilisha tawi",
+      "hint": "Chagua tawi unalohudumia sasa. Utaendelea kuwa umeingia.",
+      "current": "La sasa",
+      "groupLabel": "Matawi unayoruhusiwa kuhudumia",
+      "confirm": "Hamishia huduma kwenye tawi hili",
+      "switching": "Inabadilisha tawi…",
+      "loading": "Inapakia matawi…",
+      "loadFailed": "Matawi hayakuweza kupakiwa.",
+      "retry": "Jaribu tena",
+      "success": "Sasa unahudumia katika tawi la {branch}.",
+      "noChange": "Tayari unahudumia katika tawi la {branch}.",
+      "denied": "Huruhusiwi tena kuhudumia katika tawi hilo. Orodha imesasishwa.",
+      "conflict": "Tawi lilibadilishwa katika dirisha jingine. Orodha imesasishwa.",
+      "unavailable": "Huwezi kubadilisha tawi kwa sasa. Jaribu tena baada ya muda mfupi.",
+      "close": "Funga"
+    },
+    "invite": {
+      "title": "Alika mteja",
+      "intro": "Unda msimbo wa matumizi ya mara moja. Mteja anauchanganua kwa simu yake mwenyewe, anaingia katika akaunti na anakubali kujiunga. Huandiki wala huoni taarifa zake.",
+      "create": "Unda mwaliko",
+      "creating": "Inaunda…",
+      "another": "Unda mwaliko mpya",
+      "qrLabel": "Msimbo wa QR wa kumwalika mteja ajiunge",
+      "scanHint": "Mwombe mteja achanganue msimbo huu kwa kamera ya simu yake.",
+      "validFor": "Unatumika kwa muda wa {time}",
+      "expiredTitle": "Muda wa mwaliko huu umeisha",
+      "expiredBody": "Unda mwaliko mpya kwa mteja.",
+      "copy": "Nakili kiungo",
+      "copied": "Kiungo kimenakiliwa",
+      "copyFailed": "Kiungo hakikuweza kunakiliwa.",
+      "rateLimited": "Mialiko ni mingi mno. Jaribu tena baada ya dakika moja.",
+      "branchRequired": "Chagua tawi unalohudumia kabla ya kumwalika mteja.",
+      "unavailable": "Mwaliko haukuweza kuundwa. Jaribu tena."
     }
   }
 }
