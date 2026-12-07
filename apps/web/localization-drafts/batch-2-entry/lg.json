@@ -508,6 +508,37 @@
       "title": "Wabaddewo ekizibu",
       "body": "App ya kasiya tesobodde kulaga lupapula luno. Olutuula lwo terukoseddwa. Ddamu ogezeeko.",
       "retry": "Ddamu ogezeeko"
+    },
+    "login": {
+      "title": "Yingira nga kasiya",
+      "subtitle": "Kozesa akawunti yo ey’omukozi eya Tentaship. Ekyuma kino kijja kuba n’olutuula lwakyo olwa kasiya.",
+      "email": "Emeyilo",
+      "password": "Ekigambo ky’okuyingira",
+      "deviceLabel": "Erinnya ly’ekyuma (si kya buwaze)",
+      "deviceLabelHint": "Okugeza, Kaunta 1. Maneja wo ajja kulaba erinnya lino ku lukalala lw’entuula.",
+      "submit": "Yingira",
+      "submitting": "Oyingira…",
+      "errors": {
+        "credentials": "Emeyilo oba ekigambo ky’okuyingira si kituufu.",
+        "access": "Akawunti eno tesobola kukozesa app ya kasiya. Saba maneja wo olukusa.",
+        "expired": "Ekiseera ky’okuyingira kuno kiweddeko. Ddamu oyingire.",
+        "unavailable": "Toyinza kuyingira kati. Ddamu ogezeeko oluvannyuma lw’akaseera katono.",
+        "managedCredentials": "Koodi y’ekitongole ky’obusuubuzi, erinnya ly’omukozesa oba ekigambo ky’okuyingira si kituufu."
+      },
+      "chooseTitle": "Oweerereza bakasitoma wa?",
+      "chooseHint": "Londa ekitongole ky’obusuubuzi n’ettabi eby’ekyuma kino.",
+      "business": "Ekitongole ky’obusuubuzi",
+      "branch": "Ettabi",
+      "branchWide": "Amatabi gonna",
+      "continue": "Tandika okuweereza",
+      "back": "Kozesa akawunti endala",
+      "managed": {
+        "useCode": "Yingira ng’okozesa koodi y’ekitongole ky’obusuubuzi",
+        "useEmail": "Yingira ng’okozesa emeyilo",
+        "businessCode": "Koodi y’ekitongole ky’obusuubuzi",
+        "businessCodeHint": "Saba maneja wo koodi y’ekitongole ky’obusuubuzi n’erinnya lyo ery’omukozesa.",
+        "username": "Erinnya ly’omukozesa"
+      }
     }
   }
 }

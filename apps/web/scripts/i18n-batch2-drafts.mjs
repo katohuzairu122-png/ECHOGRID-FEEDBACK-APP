@@ -21,6 +21,7 @@ const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
 const numericCopy = new Set([
+  'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
   `${customer}.emailAuth.sentDescription`, `${customer}.login.phoneHint`,
   `${customer}.phoneVerify.phoneHint`, `${customer}.phoneVerify.codeDescription`,
@@ -152,7 +153,7 @@ export function readEntryReview() {
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
   } }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
-    offline: messages.cashier.offline, error: messages.cashier.error,
+    offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -326,7 +327,11 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
-      <hr>${renderReviewCopy(draft.cashier, 'cashier', 'data-cashier-device-copy', draft.cashier.brand, locale)}
+      <hr>${renderReviewCopy(
+        Object.fromEntries(Object.entries(draft.cashier).filter(([key]) => key !== 'login')),
+        'cashier', 'data-cashier-device-copy', draft.cashier.brand, locale,
+      )}
+      <hr>${renderReviewCopy(draft.cashier.login, 'cashier.login', 'data-cashier-login-copy', draft.cashier.login.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

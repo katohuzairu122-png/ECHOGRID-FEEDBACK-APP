@@ -508,6 +508,37 @@
       "title": "出现错误",
       "body": "收银应用无法加载此页面。你的会话不受影响，请重试。",
       "retry": "重试"
+    },
+    "login": {
+      "title": "收银员登录",
+      "subtitle": "请使用 Tentaship 员工账号。此设备将开启单独的收银会话。",
+      "email": "电子邮箱",
+      "password": "密码",
+      "deviceLabel": "设备名称（选填）",
+      "deviceLabelHint": "例如“收银台 1”。你的经理可以在会话列表中看到此名称。",
+      "submit": "登录",
+      "submitting": "正在登录…",
+      "errors": {
+        "credentials": "电子邮箱或密码不正确。",
+        "access": "此账号无法使用收银应用。请向你的经理申请权限。",
+        "expired": "本次登录已过期。请重新登录。",
+        "unavailable": "暂时无法登录，请稍后重试。",
+        "managedCredentials": "商家代码、用户名或密码不正确。"
+      },
+      "chooseTitle": "你在哪里为顾客提供服务？",
+      "chooseHint": "请选择此设备对应的商家和门店。",
+      "business": "商家",
+      "branch": "门店",
+      "branchWide": "所有门店",
+      "continue": "开始服务",
+      "back": "使用其他账号",
+      "managed": {
+        "useCode": "改用商家代码登录",
+        "useEmail": "改用电子邮箱登录",
+        "businessCode": "商家代码",
+        "businessCodeHint": "请向你的经理索取商家代码和你的用户名。",
+        "username": "用户名"
+      }
     }
   }
 }

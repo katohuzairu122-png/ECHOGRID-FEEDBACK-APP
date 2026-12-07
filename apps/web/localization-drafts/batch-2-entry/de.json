@@ -508,6 +508,37 @@
       "title": "Etwas ist schiefgelaufen",
       "body": "Die Kassen-App konnte diese Ansicht nicht laden. Deine Sitzung bleibt erhalten. Versuche es erneut.",
       "retry": "Erneut versuchen"
+    },
+    "login": {
+      "title": "An der Kasse anmelden",
+      "subtitle": "Verwende dein Tentaship-Mitarbeiterkonto. Dieses Gerät erhält eine eigene Kassensitzung.",
+      "email": "E-Mail-Adresse",
+      "password": "Passwort",
+      "deviceLabel": "Gerätename (optional)",
+      "deviceLabelHint": "Zum Beispiel Kasse 1. Deine Leitung sieht den Namen in der Sitzungsliste.",
+      "submit": "Anmelden",
+      "submitting": "Anmeldung läuft…",
+      "errors": {
+        "credentials": "Die E-Mail-Adresse oder das Passwort ist falsch.",
+        "access": "Mit diesem Konto kannst du die Kassen-App nicht nutzen. Bitte deine Leitung um Zugriff.",
+        "expired": "Diese Anmeldung ist abgelaufen. Melde dich erneut an.",
+        "unavailable": "Die Anmeldung ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
+        "managedCredentials": "Der Unternehmenscode, der Benutzername oder das Passwort ist falsch."
+      },
+      "chooseTitle": "Wo bedienst du Kunden?",
+      "chooseHint": "Wähle das Unternehmen und die Filiale für dieses Gerät.",
+      "business": "Unternehmen",
+      "branch": "Filiale",
+      "branchWide": "Alle Filialen",
+      "continue": "Service starten",
+      "back": "Anderes Konto verwenden",
+      "managed": {
+        "useCode": "Stattdessen mit Unternehmenscode anmelden",
+        "useEmail": "Stattdessen mit E-Mail-Adresse anmelden",
+        "businessCode": "Unternehmenscode",
+        "businessCodeHint": "Frag deine Leitung nach dem Unternehmenscode und deinem Benutzernamen.",
+        "username": "Benutzername"
+      }
     }
   }
 }

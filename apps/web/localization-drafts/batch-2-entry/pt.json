@@ -508,6 +508,37 @@
       "title": "Algo deu errado",
       "body": "O app do caixa não conseguiu carregar esta tela. Sua sessão continua ativa. Tente novamente.",
       "retry": "Tentar novamente"
+    },
+    "login": {
+      "title": "Entrar no caixa",
+      "subtitle": "Use sua conta de funcionário da Tentaship. Este dispositivo terá uma sessão de caixa própria.",
+      "email": "E-mail",
+      "password": "Senha",
+      "deviceLabel": "Nome do dispositivo (opcional)",
+      "deviceLabelHint": "Por exemplo, Caixa 1. Seu gerente verá o nome na lista de sessões.",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "errors": {
+        "credentials": "O e-mail ou a senha está incorreto.",
+        "access": "Esta conta não pode usar o app do caixa. Solicite acesso ao seu gerente.",
+        "expired": "Este login expirou. Entre novamente.",
+        "unavailable": "Não é possível entrar agora. Tente novamente em instantes.",
+        "managedCredentials": "O código da empresa, o nome de usuário ou a senha está incorreto."
+      },
+      "chooseTitle": "Onde você vai atender?",
+      "chooseHint": "Selecione a empresa e a filial para este dispositivo.",
+      "business": "Empresa",
+      "branch": "Filial",
+      "branchWide": "Todas as filiais",
+      "continue": "Começar a atender",
+      "back": "Usar outra conta",
+      "managed": {
+        "useCode": "Entrar com o código da empresa",
+        "useEmail": "Entrar com e-mail",
+        "businessCode": "Código da empresa",
+        "businessCodeHint": "Peça ao seu gerente o código da empresa e seu nome de usuário.",
+        "username": "Nome de usuário"
+      }
     }
   }
 }

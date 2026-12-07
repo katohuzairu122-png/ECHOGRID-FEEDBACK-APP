@@ -508,6 +508,37 @@
       "title": "Terjadi masalah",
       "body": "Aplikasi kasir tidak dapat memuat layar ini. Sesi Anda tidak terpengaruh. Coba lagi.",
       "retry": "Coba lagi"
+    },
+    "login": {
+      "title": "Masuk ke kasir",
+      "subtitle": "Gunakan akun staf Tentaship Anda. Perangkat ini akan memiliki sesi kasir tersendiri.",
+      "email": "Alamat email",
+      "password": "Kata sandi",
+      "deviceLabel": "Nama perangkat (opsional)",
+      "deviceLabelHint": "Contohnya, Kasir 1. Manajer Anda akan melihat nama ini di daftar sesi.",
+      "submit": "Masuk",
+      "submitting": "Sedang masuk…",
+      "errors": {
+        "credentials": "Alamat email atau kata sandi salah.",
+        "access": "Akun ini tidak dapat menggunakan aplikasi kasir. Minta akses kepada manajer Anda.",
+        "expired": "Proses masuk ini telah kedaluwarsa. Silakan masuk lagi.",
+        "unavailable": "Saat ini Anda tidak dapat masuk. Coba lagi sebentar lagi.",
+        "managedCredentials": "Kode bisnis, nama pengguna, atau kata sandi salah."
+      },
+      "chooseTitle": "Di mana Anda melayani pelanggan?",
+      "chooseHint": "Pilih bisnis dan cabang untuk perangkat ini.",
+      "business": "Bisnis",
+      "branch": "Cabang",
+      "branchWide": "Semua cabang",
+      "continue": "Mulai melayani",
+      "back": "Gunakan akun lain",
+      "managed": {
+        "useCode": "Masuk dengan kode bisnis",
+        "useEmail": "Masuk dengan email",
+        "businessCode": "Kode bisnis",
+        "businessCodeHint": "Minta kode bisnis dan nama pengguna Anda kepada manajer.",
+        "username": "Nama pengguna"
+      }
     }
   }
 }

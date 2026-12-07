@@ -12,7 +12,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 425\/\d+ source keys each; 5100 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 450\/\d+ source keys each; 5400 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -49,6 +49,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
     expect(out).not.toMatch(/\{(?:value|max|business)\}/);
     expect(out.match(/data-cashier-device-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-login-copy/g)).toHaveLength(12);
     expect(out.match(/<bdi>Sam Example<\/bdi>/g)).toHaveLength(12);
     expect(out).toContain('<bdi>3</bdi>');
     expect(out).toContain('<bdi>5</bdi>');
@@ -149,11 +150,12 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 425);
+    expect(coverage.translated).toBe(12 * 450);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.login.title'}));
+    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.redeem.title'}));
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.login.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.account.'))).toBe(false);
     expect(coverage.gaps.some((gap: { structured: boolean }) => gap.structured)).toBe(true);
     expect(coverage.allDrafted).toBe(false);

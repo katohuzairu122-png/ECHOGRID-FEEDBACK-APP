@@ -508,6 +508,37 @@
       "title": "May nangyaring mali",
       "body": "Hindi na-load ng app ng cashier ang screen na ito. Hindi naapektuhan ang sesyon mo. Subukan ulit.",
       "retry": "Subukan ulit"
+    },
+    "login": {
+      "title": "Mag-sign in bilang cashier",
+      "subtitle": "Gamitin ang staff account mo sa Tentaship. Magkakaroon ng sariling sesyon ng cashier ang device na ito.",
+      "email": "Email address",
+      "password": "Password ng account",
+      "deviceLabel": "Pangalan ng device (puwedeng laktawan)",
+      "deviceLabelHint": "Halimbawa, Counter 1. Makikita ng manager mo ang pangalan sa listahan ng mga sesyon.",
+      "submit": "Mag-sign in",
+      "submitting": "Nagsa-sign in…",
+      "errors": {
+        "credentials": "Mali ang email o password.",
+        "access": "Hindi magagamit ng account na ito ang app ng cashier. Humingi ng pahintulot sa manager mo.",
+        "expired": "Nag-expire na ang pag-sign in na ito. Mag-sign in ulit.",
+        "unavailable": "Hindi makapag-sign in ngayon. Subukan ulit mamaya.",
+        "managedCredentials": "Mali ang code ng negosyo, username, o password."
+      },
+      "chooseTitle": "Saan ka magsisilbi?",
+      "chooseHint": "Piliin ang negosyo at sangay para sa device na ito.",
+      "business": "Negosyo",
+      "branch": "Sangay",
+      "branchWide": "Lahat ng sangay",
+      "continue": "Magsimulang mag-asikaso",
+      "back": "Gumamit ng ibang account",
+      "managed": {
+        "useCode": "Gamitin ang code ng negosyo sa pag-sign in sa halip",
+        "useEmail": "Gamitin ang email sa pag-sign in sa halip",
+        "businessCode": "Code ng negosyo",
+        "businessCodeHint": "Hingin sa manager mo ang code ng negosyo at ang username mo.",
+        "username": "Username ng account"
+      }
     }
   }
 }

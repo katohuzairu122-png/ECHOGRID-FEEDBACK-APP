@@ -508,6 +508,37 @@
       "title": "Bir sorun oluştu",
       "body": "Kasa uygulaması bu ekranı yükleyemedi. Oturumunuz etkilenmedi. Tekrar deneyin.",
       "retry": "Tekrar dene"
+    },
+    "login": {
+      "title": "Kasa oturumu aç",
+      "subtitle": "Tentaship personel hesabınızı kullanın. Bu cihaz için ayrı bir kasa oturumu açılır.",
+      "email": "E-posta",
+      "password": "Parola",
+      "deviceLabel": "Cihaz adı (isteğe bağlı)",
+      "deviceLabelHint": "Örneğin Kasa 1. Yöneticiniz bu adı oturum listesinde görür.",
+      "submit": "Oturum aç",
+      "submitting": "Oturum açılıyor…",
+      "errors": {
+        "credentials": "E-posta adresi veya parola yanlış.",
+        "access": "Bu hesap kasa uygulamasını kullanamaz. Yöneticinizden erişim isteyin.",
+        "expired": "Bu oturum açma işleminin süresi doldu. Lütfen tekrar oturum açın.",
+        "unavailable": "Şu anda oturum açılamıyor. Birazdan tekrar deneyin.",
+        "managedCredentials": "İşletme kodu, kullanıcı adı veya parola yanlış."
+      },
+      "chooseTitle": "Nerede hizmet veriyorsunuz?",
+      "chooseHint": "Bu cihaz için işletmeyi ve şubeyi seçin.",
+      "business": "İşletme",
+      "branch": "Şube",
+      "branchWide": "Tüm şubeler",
+      "continue": "Hizmete başla",
+      "back": "Başka bir hesap kullan",
+      "managed": {
+        "useCode": "İşletme koduyla oturum aç",
+        "useEmail": "E-postayla oturum aç",
+        "businessCode": "İşletme kodu",
+        "businessCodeHint": "İşletme kodunu ve kullanıcı adınızı yöneticinizden isteyin.",
+        "username": "Kullanıcı adı"
+      }
     }
   }
 }

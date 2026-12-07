@@ -508,6 +508,37 @@
       "title": "Kumetokea tatizo",
       "body": "Programu ya keshia haikuweza kupakia skrini hii. Kipindi chako hakijaathiriwa. Jaribu tena.",
       "retry": "Jaribu tena"
+    },
+    "login": {
+      "title": "Ingia kama keshia",
+      "subtitle": "Tumia akaunti yako ya mfanyakazi ya Tentaship. Kifaa hiki kitakuwa na kipindi chake cha keshia.",
+      "email": "Barua pepe",
+      "password": "Nenosiri",
+      "deviceLabel": "Jina la kifaa (si lazima)",
+      "deviceLabelHint": "Kwa mfano, Kaunta 1. Meneja wako ataona jina hilo kwenye orodha ya vipindi.",
+      "submit": "Ingia",
+      "submitting": "Inaingia…",
+      "errors": {
+        "credentials": "Barua pepe au nenosiri si sahihi.",
+        "access": "Akaunti hii haiwezi kutumia programu ya keshia. Mwombe meneja wako ruhusa.",
+        "expired": "Muda wa kuingia umeisha. Tafadhali ingia tena.",
+        "unavailable": "Huwezi kuingia kwa sasa. Jaribu tena baada ya muda mfupi.",
+        "managedCredentials": "Msimbo wa biashara, jina la mtumiaji au nenosiri si sahihi."
+      },
+      "chooseTitle": "Unahudumia wateja wapi?",
+      "chooseHint": "Chagua biashara na tawi kwa kifaa hiki.",
+      "business": "Biashara",
+      "branch": "Tawi",
+      "branchWide": "Matawi yote",
+      "continue": "Anza kuhudumia",
+      "back": "Tumia akaunti nyingine",
+      "managed": {
+        "useCode": "Ingia kwa msimbo wa biashara badala yake",
+        "useEmail": "Ingia kwa barua pepe badala yake",
+        "businessCode": "Msimbo wa biashara",
+        "businessCodeHint": "Mwombe meneja wako msimbo wa biashara na jina lako la mtumiaji.",
+        "username": "Jina la mtumiaji"
+      }
     }
   }
 }

@@ -508,6 +508,37 @@
       "title": "Something went wrong",
       "body": "The cashier app could not load this screen. Your session is safe. Try again.",
       "retry": "Try again"
+    },
+    "login": {
+      "title": "Cashier sign-in",
+      "subtitle": "Use your Tentaship staff account. This device gets its own cashier session.",
+      "email": "Email",
+      "password": "Password",
+      "deviceLabel": "Device name (optional)",
+      "deviceLabelHint": "For example, Counter 1. Your manager sees it in the session list.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "errors": {
+        "credentials": "That email or password is not correct.",
+        "access": "This account cannot use the cashier app. Ask your manager for access.",
+        "expired": "This sign-in expired. Please sign in again.",
+        "unavailable": "Sign-in is not available right now. Try again in a moment.",
+        "managedCredentials": "That business code, username or password is not correct."
+      },
+      "chooseTitle": "Where are you serving?",
+      "chooseHint": "Choose the business and branch for this device.",
+      "business": "Business",
+      "branch": "Branch",
+      "branchWide": "All branches",
+      "continue": "Start serving",
+      "back": "Use a different account",
+      "managed": {
+        "useCode": "Sign in with a business code instead",
+        "useEmail": "Sign in with email instead",
+        "businessCode": "Business code",
+        "businessCodeHint": "Ask your manager for the business code and your username.",
+        "username": "Username"
+      }
     }
   }
 }
