@@ -31,7 +31,13 @@ const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
 ]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
+const displayNameCharacterCopy = new Set([
+  `${customer}.profile.displayNameHint`,
+  `${customer}.profile.errors.invalid_name`,
+]);
+const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  `${customer}.profile.bioHint`,
   'cashier.dashboard.invitations.hoursHint',
   'cashier.dashboard.accounts.reauth.hint',
   'cashier.dashboard.accounts.reauth.confirmed',
@@ -49,6 +55,9 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  [`${customer}.profile.signedInWith`, 'login'],
+  [`${customer}.profile.currentAvatar`, 'avatar'],
+  [`${customer}.profile.completenessProgress`, ['done', 'total']],
   ['cashier.dashboard.accounts.create.worksAt', 'branch'],
   ['cashier.dashboard.accounts.actions.changePasswordTitle', 'name'],
   ['cashier.dashboard.accounts.actions.changePasswordDone', 'name'],
@@ -173,6 +182,9 @@ export function validateDraft(locale, draft, source) {
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if (cashierRoleNameCopy.has(key) && !/\bCashier\b/.test(value)) errors.push(`${locale}:${key}: fixed role name changed`);
+      if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
+        errors.push(`${locale}:${key}: display-name character examples changed`);
+      }
       const installReferences = cashierInstallReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
@@ -206,6 +218,7 @@ export function readEntryReview() {
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
+    profile: messages.loyalty.customer.profile,
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
@@ -303,11 +316,15 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (prefix === staffServe) sample = sample.replace('+15551234567', '<bdi dir="ltr">+15551234567</bdi>');
     if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
+    if (contract === 'login') sample = sample.replace('{login}', '<bdi dir="ltr">customer@example.invalid</bdi>');
+    if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
-      sample = sample.replace('{value}', `<bdi>${escape(fmt.format(3))}</bdi>`)
-        .replace('{max}', `<bdi>${escape(fmt.format(5))}</bdi>`);
+      const values = { value: 3, max: 5, done: 2, total: 4 };
+      for (const arg of contract) {
+        sample = sample.replace(`{${arg}}`, `<bdi>${escape(fmt.format(values[arg]))}</bdi>`);
+      }
     }
     if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
@@ -401,6 +418,7 @@ export function renderEntryPreview(dossiers) {
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.profile, `${customer}.profile`, 'data-customer-profile-copy', account.profile.title, locale)}
       <hr>${renderReviewCopy(account.settings, `${customer}.settings`, 'data-customer-settings-copy', account.settings.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
       <hr>${renderReviewCopy(
