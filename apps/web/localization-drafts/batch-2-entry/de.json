@@ -468,5 +468,46 @@
         "failed": "Die Unterhaltung konnte nicht begonnen werden. Versuchen Sie es erneut."
       }
     }
+  },
+  "cashier": {
+    "brand": "Tentaship Kasse",
+    "header": {
+      "servingAt": "Im Einsatz bei",
+      "signedInAs": "Angemeldet als {name}",
+      "nav": "Kassennavigation",
+      "serve": "Kunden bedienen",
+      "redeem": "Code einlösen",
+      "account": "Dieses Gerät",
+      "invite": "Einladen"
+    },
+    "account": {
+      "title": "Dieses Gerät",
+      "sessionHeading": "Kassensitzung",
+      "sessionHint": "Sieh nach, welches Unternehmen und welche Filiale diesem Gerät zugeordnet sind, oder verwalte die Kassensitzung dieses Geräts.",
+      "unavailable": "Nicht verfügbar",
+      "business": "Unternehmen",
+      "branch": "Filiale",
+      "branchWide": "Alle Filialen",
+      "device": "Gerätename",
+      "noDevice": "Ohne Namen",
+      "signOut": "Von diesem Gerät abmelden",
+      "signOutHint": "Beendet nur diese Kassensitzung. Deine anderen Geräte und das Unternehmensdashboard bleiben angemeldet.",
+      "install": {
+        "title": "Kassen-App installieren",
+        "button": "Installieren",
+        "ios": "Auf dem iPhone oder iPad: Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+        "installed": "Die Kassen-App ist auf diesem Gerät installiert.",
+        "manual": "Wenn oben keine Schaltfläche zum Installieren erscheint, hat dein Browser noch keine Installation angeboten. Öffne in Chrome oder Edge das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“."
+      }
+    },
+    "offline": {
+      "title": "Du bist offline",
+      "body": "Kundensuche, Käufe und Einlösungen benötigen eine Verbindung. Offline wird nichts gespeichert. Stelle die Verbindung wieder her, um fortzufahren."
+    },
+    "error": {
+      "title": "Etwas ist schiefgelaufen",
+      "body": "Die Kassen-App konnte diese Ansicht nicht laden. Deine Sitzung bleibt erhalten. Versuche es erneut.",
+      "retry": "Erneut versuchen"
+    }
   }
 }

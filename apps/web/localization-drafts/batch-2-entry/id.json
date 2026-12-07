@@ -468,5 +468,46 @@
         "failed": "Percakapan tidak dapat dimulai. Coba lagi."
       }
     }
+  },
+  "cashier": {
+    "brand": "Kasir Tentaship",
+    "header": {
+      "servingAt": "Melayani di",
+      "signedInAs": "Masuk sebagai {name}",
+      "nav": "Navigasi kasir",
+      "serve": "Layani pelanggan",
+      "redeem": "Tukarkan kode",
+      "account": "Perangkat ini",
+      "invite": "Undang"
+    },
+    "account": {
+      "title": "Perangkat ini",
+      "sessionHeading": "Sesi kasir",
+      "sessionHint": "Lihat bisnis dan cabang yang ditetapkan untuk perangkat ini, atau kelola sesi kasir di perangkat ini.",
+      "unavailable": "Tidak tersedia",
+      "business": "Bisnis",
+      "branch": "Cabang",
+      "branchWide": "Semua cabang",
+      "device": "Nama perangkat",
+      "noDevice": "Belum diberi nama",
+      "signOut": "Keluar dari perangkat ini",
+      "signOutHint": "Hanya sesi kasir ini yang berakhir. Anda tetap masuk di perangkat lain dan di dasbor bisnis.",
+      "install": {
+        "title": "Instal aplikasi kasir",
+        "button": "Instal aplikasi",
+        "ios": "Di iPhone atau iPad, ketuk Bagikan, lalu Tambah ke Layar Utama.",
+        "installed": "Aplikasi kasir sudah terinstal di perangkat ini.",
+        "manual": "Jika tombol Instal tidak muncul di atas, browser Anda belum menawarkan pemasangan. Di Chrome atau Edge, buka menu browser lalu pilih Instal aplikasi atau Tambahkan ke layar utama."
+      }
+    },
+    "offline": {
+      "title": "Anda sedang offline",
+      "body": "Pencarian pelanggan, pencatatan pembelian, dan penukaran memerlukan koneksi. Tidak ada data yang disimpan saat offline. Sambungkan kembali untuk melanjutkan."
+    },
+    "error": {
+      "title": "Terjadi masalah",
+      "body": "Aplikasi kasir tidak dapat memuat layar ini. Sesi Anda tidak terpengaruh. Coba lagi.",
+      "retry": "Coba lagi"
+    }
   }
 }

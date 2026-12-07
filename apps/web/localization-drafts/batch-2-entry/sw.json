@@ -468,5 +468,46 @@
         "failed": "Mazungumzo hayakuweza kuanzishwa. Jaribu tena."
       }
     }
+  },
+  "cashier": {
+    "brand": "Programu ya keshia ya Tentaship",
+    "header": {
+      "servingAt": "Mahali pa huduma",
+      "signedInAs": "Umeingia kama {name}",
+      "nav": "Menyu ya keshia",
+      "serve": "Hudumia wateja",
+      "redeem": "Tumia msimbo",
+      "account": "Kifaa hiki",
+      "invite": "Alika"
+    },
+    "account": {
+      "title": "Kifaa hiki",
+      "sessionHeading": "Kipindi cha keshia",
+      "sessionHint": "Angalia biashara na tawi lililotengewa kifaa hiki, au dhibiti kipindi cha keshia kwenye kifaa hiki.",
+      "unavailable": "Haipatikani",
+      "business": "Biashara",
+      "branch": "Tawi",
+      "branchWide": "Matawi yote",
+      "device": "Jina la kifaa",
+      "noDevice": "Hakijapewa jina",
+      "signOut": "Ondoka kwenye kifaa hiki",
+      "signOutHint": "Kipindi hiki cha keshia pekee kitaisha. Utaendelea kuwa umeingia kwenye vifaa vyako vingine na dashibodi ya biashara.",
+      "install": {
+        "title": "Sakinisha programu ya keshia",
+        "button": "Sakinisha",
+        "ios": "Kwenye iPhone au iPad: gusa Shiriki, kisha Ongeza kwenye skrini ya kwanza.",
+        "installed": "Programu ya keshia imesakinishwa kwenye kifaa hiki.",
+        "manual": "Ikiwa kitufe cha Sakinisha hakipo hapo juu, kivinjari chako bado hakijatoa chaguo la kusakinisha. Kwenye Chrome au Edge, fungua menyu ya kivinjari na uchague Sakinisha programu au Ongeza kwenye skrini ya kwanza."
+      }
+    },
+    "offline": {
+      "title": "Hujaunganishwa kwenye intaneti",
+      "body": "Kutafuta wateja, kurekodi ununuzi na kutumia zawadi kunahitaji muunganisho. Hakuna kinachohifadhiwa bila muunganisho. Unganisha tena ili kuendelea."
+    },
+    "error": {
+      "title": "Kumetokea tatizo",
+      "body": "Programu ya keshia haikuweza kupakia skrini hii. Kipindi chako hakijaathiriwa. Jaribu tena.",
+      "retry": "Jaribu tena"
+    }
   }
 }

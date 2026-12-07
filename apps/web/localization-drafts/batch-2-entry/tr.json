@@ -468,5 +468,46 @@
         "failed": "Görüşme başlatılamadı. Yeniden deneyin."
       }
     }
+  },
+  "cashier": {
+    "brand": "Tentaship Kasa",
+    "header": {
+      "servingAt": "Hizmet verilen yer",
+      "signedInAs": "Oturum açan: {name}",
+      "nav": "Kasa gezinme menüsü",
+      "serve": "Müşterilere hizmet ver",
+      "redeem": "Kodu kullan",
+      "account": "Bu cihaz",
+      "invite": "Davet et"
+    },
+    "account": {
+      "title": "Bu cihaz",
+      "sessionHeading": "Kasa oturumu",
+      "sessionHint": "Bu cihaza atanmış işletme ve şubeyi görüntüleyin veya bu cihazdaki kasa oturumunu yönetin.",
+      "unavailable": "Kullanılamıyor",
+      "business": "İşletme",
+      "branch": "Şube",
+      "branchWide": "Tüm şubeler",
+      "device": "Cihaz adı",
+      "noDevice": "Adı yok",
+      "signOut": "Bu cihazda oturumu kapat",
+      "signOutHint": "Yalnızca bu kasa oturumu sona erer. Diğer cihazlarınızdaki ve işletme panelindeki oturumlar açık kalır.",
+      "install": {
+        "title": "Kasa uygulamasını yükle",
+        "button": "Yükle",
+        "ios": "iPhone veya iPad’de Paylaş’a, ardından Ana Ekrana Ekle’ye dokunun.",
+        "installed": "Kasa uygulaması bu cihazda yüklü.",
+        "manual": "Yukarıda Yükle düğmesi yoksa tarayıcınız henüz yükleme seçeneğini sunmamıştır. Chrome veya Edge’de tarayıcı menüsünü açıp Uygulamayı yükle ya da Ana ekrana ekle’yi seçin."
+      }
+    },
+    "offline": {
+      "title": "Çevrimdışısınız",
+      "body": "Müşteri aramak, alışveriş kaydetmek ve ödül kullanmak için bağlantı gerekir. Çevrimdışıyken hiçbir şey kaydedilmez. Devam etmek için yeniden bağlanın."
+    },
+    "error": {
+      "title": "Bir sorun oluştu",
+      "body": "Kasa uygulaması bu ekranı yükleyemedi. Oturumunuz etkilenmedi. Tekrar deneyin.",
+      "retry": "Tekrar dene"
+    }
   }
 }

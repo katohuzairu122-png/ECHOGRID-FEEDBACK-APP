@@ -468,5 +468,46 @@
         "failed": "Emboozi tesobodde kutandika. Gezaako nate."
       }
     }
+  },
+  "cashier": {
+    "brand": "App ya kasiya eya Tentaship",
+    "header": {
+      "servingAt": "Ekifo w’okolera",
+      "signedInAs": "Oyingidde nga {name}",
+      "nav": "Menyu ya kasiya",
+      "serve": "Weereza bakasitoma",
+      "redeem": "Kozesa koodi",
+      "account": "Ekyuma kino",
+      "invite": "Yita"
+    },
+    "account": {
+      "title": "Ekyuma kino",
+      "sessionHeading": "Olutuula lwa kasiya",
+      "sessionHint": "Laba ekitongole ky’obusuubuzi n’ettabi ebyagabirwa ekyuma kino, oba ddukanya olutuula lwa kasiya ku kyuma kino.",
+      "unavailable": "Tekiriwo",
+      "business": "Ekitongole ky’obusuubuzi",
+      "branch": "Ettabi",
+      "branchWide": "Amatabi gonna",
+      "device": "Erinnya ly’ekyuma",
+      "noDevice": "Tekinnatuumibwa linnya",
+      "signOut": "Fuluma ku kyuma kino",
+      "signOutHint": "Olutuula luno olwa kasiya lwe lwokka olujja okuggwa. Ojja kusigala ng’oyingidde ku byuma byo ebirala ne ku lupapula oluddukanya obusuubuzi.",
+      "install": {
+        "title": "Teeka app ya kasiya",
+        "button": "Teeka app",
+        "ios": "Ku iPhone oba iPad: nyiga Gabana, oluvannyuma olonde Okwongera ku Sikulini Enkulu.",
+        "installed": "App ya kasiya yateekebwa ku kyuma kino.",
+        "manual": "Bw’otolaba ppeesa lya Teeka app waggulu, bbulawuza yo tennakuwa ngeri ya kuteeka app. Mu Chrome oba Edge, ggulawo menyu ya bbulawuza olonde Teeka app oba Okwongera ku Sikulini Enkulu."
+      }
+    },
+    "offline": {
+      "title": "Toli ku yintaneeti",
+      "body": "Okunoonya bakasitoma, okuwandiika ebyaguliddwa n’okukozesa empeera byetaaga yintaneeti. Tewali kiterekebwa nga toli ku yintaneeti. Ddamu oyunge ku yintaneeti weeyongereyo."
+    },
+    "error": {
+      "title": "Wabaddewo ekizibu",
+      "body": "App ya kasiya tesobodde kulaga lupapula luno. Olutuula lwo terukoseddwa. Ddamu ogezeeko.",
+      "retry": "Ddamu ogezeeko"
+    }
   }
 }

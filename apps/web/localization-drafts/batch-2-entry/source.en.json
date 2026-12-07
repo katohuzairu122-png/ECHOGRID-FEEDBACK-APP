@@ -468,5 +468,46 @@
         "failed": "The conversation could not be started. Please try again."
       }
     }
+  },
+  "cashier": {
+    "brand": "Tentaship Cashier",
+    "header": {
+      "servingAt": "Serving at",
+      "signedInAs": "Signed in as {name}",
+      "nav": "Cashier navigation",
+      "serve": "Serve customers",
+      "redeem": "Redeem code",
+      "account": "This device",
+      "invite": "Invite"
+    },
+    "account": {
+      "title": "This device",
+      "sessionHeading": "Cashier session",
+      "sessionHint": "View the business and branch assigned to this device, or manage this device’s cashier session.",
+      "unavailable": "Unavailable",
+      "business": "Business",
+      "branch": "Branch",
+      "branchWide": "All branches",
+      "device": "Device name",
+      "noDevice": "Not named",
+      "signOut": "Sign out of this device",
+      "signOutHint": "Ends only this cashier session. Your other devices and the business dashboard stay signed in.",
+      "install": {
+        "title": "Install the cashier app",
+        "button": "Install",
+        "ios": "On iPhone or iPad: tap Share, then Add to Home Screen.",
+        "installed": "The cashier app is installed on this device.",
+        "manual": "If there is no Install button above, your browser has not offered one yet. In Chrome or Edge open the browser menu and choose Install app (or Add to Home screen)."
+      }
+    },
+    "offline": {
+      "title": "You're offline",
+      "body": "Customer lookups, purchases and redemptions need a connection. Nothing is saved offline. Reconnect to continue."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "body": "The cashier app could not load this screen. Your session is safe. Try again.",
+      "retry": "Try again"
+    }
   }
 }

@@ -468,5 +468,46 @@
         "failed": "无法发起对话，请重试。"
       }
     }
+  },
+  "cashier": {
+    "brand": "Tentaship 收银端",
+    "header": {
+      "servingAt": "服务地点",
+      "signedInAs": "当前登录身份：{name}",
+      "nav": "收银端导航",
+      "serve": "服务顾客",
+      "redeem": "核销兑换码",
+      "account": "此设备",
+      "invite": "邀请"
+    },
+    "account": {
+      "title": "此设备",
+      "sessionHeading": "收银会话",
+      "sessionHint": "查看分配给此设备的商家和门店，或管理此设备的收银会话。",
+      "unavailable": "不可用",
+      "business": "商家",
+      "branch": "门店",
+      "branchWide": "所有门店",
+      "device": "设备名称",
+      "noDevice": "未命名",
+      "signOut": "退出此设备",
+      "signOutHint": "仅结束本次收银会话。其他设备和商家管理后台仍保持登录状态。",
+      "install": {
+        "title": "安装收银应用",
+        "button": "安装",
+        "ios": "在 iPhone 或 iPad 上，轻点“分享”，然后选择“添加到主屏幕”。",
+        "installed": "此设备已安装收银应用。",
+        "manual": "如果上方没有“安装”按钮，表示浏览器还未提供安装选项。请在 Chrome 或 Edge 中打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。"
+      }
+    },
+    "offline": {
+      "title": "你已离线",
+      "body": "查找顾客、记录购买和核销兑换都需要网络连接。离线时不会保存任何内容。请重新连接后继续。"
+    },
+    "error": {
+      "title": "出现错误",
+      "body": "收银应用无法加载此页面。你的会话不受影响，请重试。",
+      "retry": "重试"
+    }
   }
 }

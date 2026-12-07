@@ -32,6 +32,7 @@ const structuredCopy = new Map([
   [`${customer}.accountRecovery.holdUntil`, 'date'],
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
   ['common.error.reference', 'digest'],
+  ['cashier.header.signedInAs', 'name'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -149,7 +150,10 @@ export function readEntryReview() {
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
-  } }, messaging: { staff: messages.messaging.staff } };
+  } }, messaging: { staff: messages.messaging.staff }, cashier: {
+    brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
+    offline: messages.cashier.offline, error: messages.cashier.error,
+  } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
   if (!isDeepStrictEqual(source, scoped)) errors.push('English source changed; reconcile the reviewed snapshot and all drafts before proceeding.');
@@ -229,7 +233,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{value}', `<bdi>${escape(fmt.format(3))}</bdi>`)
         .replace('{max}', `<bdi>${escape(fmt.format(5))}</bdi>`);
     }
-    if (contract === 'name' || contract === 'businessName' || contract === 'business') {
+    if (prefix === 'cashier' && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
+    } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }
     if (contract === 'branchName') sample = sample.replace('{branchName}', '<bdi>Example Branch</bdi>');
@@ -320,6 +326,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier, 'cashier', 'data-cashier-device-copy', draft.cashier.brand, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

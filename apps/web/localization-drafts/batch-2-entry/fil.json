@@ -468,5 +468,46 @@
         "failed": "Hindi nasimulan ang pag-uusap. Subukan ulit."
       }
     }
+  },
+  "cashier": {
+    "brand": "Tentaship para sa cashier",
+    "header": {
+      "servingAt": "Lugar ng serbisyo",
+      "signedInAs": "Naka-sign in bilang {name}",
+      "nav": "Nabigasyon ng cashier",
+      "serve": "Asikasuhin ang mga customer",
+      "redeem": "Gamitin ang code",
+      "account": "Device na ito",
+      "invite": "Mag-imbita"
+    },
+    "account": {
+      "title": "Device na ito",
+      "sessionHeading": "Sesyon ng cashier",
+      "sessionHint": "Tingnan ang negosyo at sangay na nakatalaga sa device na ito o pamahalaan ang sesyon ng cashier rito.",
+      "unavailable": "Hindi available",
+      "business": "Negosyo",
+      "branch": "Sangay",
+      "branchWide": "Lahat ng sangay",
+      "device": "Pangalan ng device",
+      "noDevice": "Walang pangalan",
+      "signOut": "Mag-sign out sa device na ito",
+      "signOutHint": "Tanging sesyon ng cashier sa device na ito ang matatapos. Mananatiling naka-sign in ang iba mong device at ang dashboard ng negosyo.",
+      "install": {
+        "title": "I-install ang app ng cashier",
+        "button": "I-install",
+        "ios": "Sa iPhone o iPad: i-tap ang Ibahagi, pagkatapos ay piliin ang Idagdag sa Home Screen.",
+        "installed": "Naka-install ang app ng cashier sa device na ito.",
+        "manual": "Kung walang button na I-install sa itaas, hindi pa nag-aalok ng pag-install ang browser mo. Sa Chrome o Edge, buksan ang menu at piliin ang I-install ang app o Idagdag sa Home Screen."
+      }
+    },
+    "offline": {
+      "title": "Offline ka",
+      "body": "Kailangan ng koneksyon para maghanap ng customer, magtala ng binili at mag-redeem. Walang nase-save habang offline. Kumonekta ulit para magpatuloy."
+    },
+    "error": {
+      "title": "May nangyaring mali",
+      "body": "Hindi na-load ng app ng cashier ang screen na ito. Hindi naapektuhan ang sesyon mo. Subukan ulit.",
+      "retry": "Subukan ulit"
+    }
   }
 }

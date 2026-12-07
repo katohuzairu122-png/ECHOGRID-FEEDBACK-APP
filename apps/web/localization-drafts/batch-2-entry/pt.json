@@ -468,5 +468,46 @@
         "failed": "Não foi possível iniciar a conversa. Tente novamente."
       }
     }
+  },
+  "cashier": {
+    "brand": "Caixa Tentaship",
+    "header": {
+      "servingAt": "Atendendo em",
+      "signedInAs": "Conectado como {name}",
+      "nav": "Navegação do caixa",
+      "serve": "Atender clientes",
+      "redeem": "Resgatar código",
+      "account": "Este dispositivo",
+      "invite": "Convidar"
+    },
+    "account": {
+      "title": "Este dispositivo",
+      "sessionHeading": "Sessão do caixa",
+      "sessionHint": "Veja a empresa e a filial atribuídas a este dispositivo ou gerencie a sessão do caixa neste dispositivo.",
+      "unavailable": "Indisponível",
+      "business": "Empresa",
+      "branch": "Filial",
+      "branchWide": "Todas as filiais",
+      "device": "Nome do dispositivo",
+      "noDevice": "Sem nome",
+      "signOut": "Sair deste dispositivo",
+      "signOutHint": "Encerra apenas esta sessão do caixa. Seus outros dispositivos e o painel da empresa continuam conectados.",
+      "install": {
+        "title": "Instalar o app do caixa",
+        "button": "Instalar",
+        "ios": "No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início.",
+        "installed": "O app do caixa está instalado neste dispositivo.",
+        "manual": "Se o botão Instalar não aparecer acima, seu navegador ainda não ofereceu a instalação. No Chrome ou Edge, abra o menu do navegador e escolha Instalar app ou Adicionar à tela inicial."
+      }
+    },
+    "offline": {
+      "title": "Você está sem conexão",
+      "body": "Buscar clientes, registrar compras e fazer resgates exige conexão. Nada é salvo offline. Reconecte-se para continuar."
+    },
+    "error": {
+      "title": "Algo deu errado",
+      "body": "O app do caixa não conseguiu carregar esta tela. Sua sessão continua ativa. Tente novamente.",
+      "retry": "Tentar novamente"
+    }
   }
 }
