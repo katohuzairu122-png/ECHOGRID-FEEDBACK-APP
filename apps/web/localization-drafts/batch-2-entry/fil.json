@@ -782,6 +782,28 @@
               "redeemed": "Natanggap na ang gantimpala"
             },
             "figure": "Kabuuang puntos: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Mga kwalipikadong pagbili sa ngayon: {value}",
+              "spend": "Nagastos sa ngayon: {value} {currency}",
+              "visits": "Mga pagbisita sa ngayon: {value}"
+            },
+            "step": {
+              "purchases": "Sa {value} pagbili: {reward}",
+              "spend": "Sa paggastos ng {value} {currency}: {reward}",
+              "visits": "Sa {value} pagbisita: {reward}"
+            },
+            "achieved": "Nakamit na",
+            "locked": "Hindi pa nakamit",
+            "count": "{earned} sa {total} na milestone ang nakamit",
+            "next": "Gantimpala sa susunod na milestone: {reward}",
+            "state": {
+              "new": "Magsimulang umabot sa mga milestone",
+              "in_progress": "Isinusulong ang isang milestone",
+              "reward_ready": "Handa nang kunin ang gantimpala",
+              "redeemed": "Nakamit na ang lahat ng milestone"
+            }
           }
         }
       }

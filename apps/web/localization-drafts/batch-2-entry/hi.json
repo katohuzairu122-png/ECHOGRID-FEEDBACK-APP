@@ -782,6 +782,28 @@
               "redeemed": "पुरस्कार मिल चुका है"
             },
             "figure": "कुल अंक: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "अब तक मान्य खरीदें: {value}",
+              "spend": "अब तक खर्च: {value} {currency}",
+              "visits": "अब तक की विज़िट: {value}"
+            },
+            "step": {
+              "purchases": "{value} खरीद पूरी होने पर: {reward}",
+              "spend": "{value} {currency} खर्च करने पर: {reward}",
+              "visits": "{value} विज़िट पूरी होने पर: {reward}"
+            },
+            "achieved": "हासिल किया",
+            "locked": "अभी हासिल नहीं किया",
+            "count": "{total} में से {earned} उपलब्धियाँ हासिल कीं",
+            "next": "अगली उपलब्धि का पुरस्कार: {reward}",
+            "state": {
+              "new": "उपलब्धियाँ हासिल करना शुरू करें",
+              "in_progress": "एक उपलब्धि की ओर बढ़ रहे हैं",
+              "reward_ready": "पुरस्कार तैयार है",
+              "redeemed": "सभी उपलब्धियाँ हासिल कीं"
+            }
           }
         }
       }

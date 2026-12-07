@@ -60,6 +60,12 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ...['purchases', 'visits'].map((unit) => [`${programme}.milestones.current.${unit}`, ['value']]),
+  ...['purchases', 'visits'].map((unit) => [`${programme}.milestones.step.${unit}`, ['value', 'reward']]),
+  [`${programme}.milestones.current.spend`, ['value', 'currency']],
+  [`${programme}.milestones.step.spend`, ['value', 'currency', 'reward']],
+  [`${programme}.milestones.count`, ['earned', 'total']],
+  [`${programme}.milestones.next`, 'reward'],
   [`${programme}.stamps.count`, ['stamps', 'threshold']],
   [`${programme}.stamps.reward`, 'reward'],
   [`${programme}.stamps.expires`, 'date'],
@@ -258,6 +264,7 @@ export function readEntryReview() {
     businessDashboard: {
       ...Object.fromEntries(Object.entries(messages.loyalty.customer.businessDashboard).filter(([key]) => key !== 'programme')),
       programme: {
+        milestones: messages.loyalty.customer.businessDashboard.programme.milestones,
         stamps: messages.loyalty.customer.businessDashboard.programme.stamps,
         points: messages.loyalty.customer.businessDashboard.programme.points,
       },
@@ -370,11 +377,12 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        stamps: 3, threshold: 8, points: 25, value: 3, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
-        const example = (arg === 'name' || arg === 'tierName') ? 'Example Tier' : fmt.format(values[arg]);
+        const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward' };
+        const example = labels[arg] ?? fmt.format(values[arg]);
         sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
       }
     }

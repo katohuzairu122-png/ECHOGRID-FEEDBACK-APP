@@ -782,6 +782,28 @@
               "redeemed": "Prämie wurde erhalten"
             },
             "figure": "Punktestand: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Bisher anrechenbare Einkäufe: {value}",
+              "spend": "Bisher ausgegeben: {value} {currency}",
+              "visits": "Bisherige Besuche: {value}"
+            },
+            "step": {
+              "purchases": "Bei {value} Einkäufen: {reward}",
+              "spend": "Bei Ausgaben von {value} {currency}: {reward}",
+              "visits": "Bei {value} Besuchen: {reward}"
+            },
+            "achieved": "Erreicht",
+            "locked": "Noch nicht erreicht",
+            "count": "{earned} von {total} Meilensteinen erreicht",
+            "next": "Prämie für den nächsten Meilenstein: {reward}",
+            "state": {
+              "new": "Jetzt Meilensteine sammeln",
+              "in_progress": "Auf dem Weg zum Meilenstein",
+              "reward_ready": "Prämie ist abholbereit",
+              "redeemed": "Alle Meilensteine erreicht"
+            }
           }
         }
       }

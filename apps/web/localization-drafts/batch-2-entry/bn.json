@@ -782,6 +782,28 @@
               "redeemed": "পুরস্কার পাওয়া হয়েছে"
             },
             "figure": "মোট পয়েন্ট: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "এখন পর্যন্ত যোগ্য কেনাকাটা: {value}",
+              "spend": "এখন পর্যন্ত ব্যয়: {value} {currency}",
+              "visits": "এখন পর্যন্ত ভিজিট: {value}"
+            },
+            "step": {
+              "purchases": "{value}টি কেনাকাটায়: {reward}",
+              "spend": "{value} {currency} খরচে: {reward}",
+              "visits": "{value}টি ভিজিটে: {reward}"
+            },
+            "achieved": "অর্জিত",
+            "locked": "এখনও অর্জিত নয়",
+            "count": "{total}টির মধ্যে {earned}টি মাইলফলক অর্জিত",
+            "next": "পরের মাইলফলকের পুরস্কার: {reward}",
+            "state": {
+              "new": "মাইলফলক অর্জন শুরু করুন",
+              "in_progress": "মাইলফলকের দিকে এগোচ্ছেন",
+              "reward_ready": "পুরস্কার প্রস্তুত",
+              "redeemed": "সব মাইলফলক অর্জিত"
+            }
           }
         }
       }

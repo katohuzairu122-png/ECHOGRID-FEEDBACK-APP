@@ -782,6 +782,28 @@
               "redeemed": "Recompensa recebida"
             },
             "figure": "Total de pontos: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Compras qualificadas até agora: {value}",
+              "spend": "Total gasto até agora: {value} {currency}",
+              "visits": "Visitas até agora: {value}"
+            },
+            "step": {
+              "purchases": "Ao completar {value} compras: {reward}",
+              "spend": "Ao gastar {value} {currency}: {reward}",
+              "visits": "Ao completar {value} visitas: {reward}"
+            },
+            "achieved": "Alcançado",
+            "locked": "Ainda não alcançado",
+            "count": "{earned} de {total} marcos alcançados",
+            "next": "Recompensa do próximo marco: {reward}",
+            "state": {
+              "new": "Comece a atingir marcos",
+              "in_progress": "Avançando para um marco",
+              "reward_ready": "Recompensa disponível para resgate",
+              "redeemed": "Todos os marcos alcançados"
+            }
           }
         }
       }

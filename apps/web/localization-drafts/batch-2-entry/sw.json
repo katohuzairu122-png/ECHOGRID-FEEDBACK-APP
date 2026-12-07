@@ -782,6 +782,28 @@
               "redeemed": "Zawadi imepokelewa"
             },
             "figure": "Jumla ya pointi: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Manunuzi yanayostahili hadi sasa: {value}",
+              "spend": "Kiasi kilichotumika hadi sasa: {value} {currency}",
+              "visits": "Ziara hadi sasa: {value}"
+            },
+            "step": {
+              "purchases": "Baada ya manunuzi {value}: {reward}",
+              "spend": "Baada ya kutumia {value} {currency}: {reward}",
+              "visits": "Baada ya ziara {value}: {reward}"
+            },
+            "achieved": "Imefikiwa",
+            "locked": "Bado haijafikiwa",
+            "count": "Hatua {earned} kati ya {total} zimefikiwa",
+            "next": "Zawadi ya hatua inayofuata: {reward}",
+            "state": {
+              "new": "Anza kufikia hatua",
+              "in_progress": "Unaelekea kufikia hatua",
+              "reward_ready": "Zawadi iko tayari",
+              "redeemed": "Hatua zote zimefikiwa"
+            }
           }
         }
       }

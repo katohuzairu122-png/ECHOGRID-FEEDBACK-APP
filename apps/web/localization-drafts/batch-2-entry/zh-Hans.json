@@ -782,6 +782,28 @@
               "redeemed": "奖励已领取"
             },
             "figure": "积分总数：{points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "当前符合条件的消费次数：{value}",
+              "spend": "累计消费：{value} {currency}",
+              "visits": "累计到访：{value} 次"
+            },
+            "step": {
+              "purchases": "完成 {value} 次消费后：{reward}",
+              "spend": "消费满 {value} {currency} 后：{reward}",
+              "visits": "到访满 {value} 次后：{reward}"
+            },
+            "achieved": "已达成",
+            "locked": "尚未达成",
+            "count": "已达成 {earned} 个里程碑，共 {total} 个",
+            "next": "下一个里程碑奖励：{reward}",
+            "state": {
+              "new": "开始达成里程碑",
+              "in_progress": "正在向里程碑迈进",
+              "reward_ready": "奖励可领取",
+              "redeemed": "所有里程碑均已达成"
+            }
           }
         }
       }

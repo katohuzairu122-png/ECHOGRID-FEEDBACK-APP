@@ -782,6 +782,28 @@
               "redeemed": "Ekirabo kifuniddwa"
             },
             "figure": "Obubonero bwonna: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Emirundi gy’oguze egibala okutuusa kati: {value}",
+              "spend": "Ssente z’osaasanyizza okutuusa kati: {value} {currency}",
+              "visits": "Emirundi gy’ozze okutuusa kati: {value}"
+            },
+            "step": {
+              "purchases": "Ng’oguze emirundi {value}: {reward}",
+              "spend": "Ng’osaasanyizza {value} {currency}: {reward}",
+              "visits": "Ng’ozze emirundi {value}: {reward}"
+            },
+            "achieved": "Ekituukiddwaako",
+            "locked": "Tekinnatuukibwako",
+            "count": "Otuuse ku biruubirirwa {earned} ku {total}",
+            "next": "Ekirabo ky’ekiruubirirwa ekiddako: {reward}",
+            "state": {
+              "new": "Tandika okutuuka ku biruubirirwa",
+              "in_progress": "Ogenda okutuuka ku kiruubirirwa",
+              "reward_ready": "Ekirabo kyetegefu",
+              "redeemed": "Otuuse ku biruubirirwa byonna"
+            }
           }
         }
       }

@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
 import { buildDb } from '../../src/db/client';
 import type { VelocityKv } from '../../src/fraud/velocity-tracker';
+import { isUniqueViolation } from '../../src/lib/pg-errors';
 import { signQrToken } from '../../src/qr/qr-token';
 import { createRepositories } from '../../src/repositories';
 import {
@@ -47,14 +48,22 @@ describe.skipIf(!databaseUrl)(
     let pointsPerCheckin: number;
     const run = randomUUID();
 
-    const newCustomer = async () => {
-      const id = (
-        await repos.customers.create({
-          phone: `+1587${Math.floor(Math.random() * 9_000_000 + 1_000_000)}`,
-          phoneVerifiedAt: new Date(),
-        })
-      ).id;
-      return { id, token: await signCustomerAccessToken(id, CUSTOMER_JWT_SECRET) };
+    const randomFixturePhone = () => '+1587' + Math.floor(Math.random() * 9_000_000 + 1_000_000);
+    const newCustomer = async (phoneCandidate = randomFixturePhone) => {
+      // These suites share a disposable database and may generate the same phone.
+      // Retry only verified-phone fixture collisions, never the HTTP operation.
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const phone = phoneCandidate();
+        let id: string;
+        try {
+          id = (await repos.customers.create({ phone, phoneVerifiedAt: new Date() })).id;
+        } catch (error) {
+          if (attempt === 4 || !isUniqueViolation(error, ['customers_phone_verified_unique'])) throw error;
+          continue;
+        }
+        return { id, phone, token: await signCustomerAccessToken(id, CUSTOMER_JWT_SECRET) };
+      }
+      throw new Error('Unable to create a unique check-in fixture');
     };
     const checkinRows = async (customerId: string) =>
       (
@@ -126,6 +135,15 @@ describe.skipIf(!databaseUrl)(
       expect(pointsPerCheckin).toBeGreaterThan(0);
       expect(second.data?.points).toBe(pointsPerCheckin);
       expect(await checkinRows(customer.id)).toBe(1);
+    });
+
+    it('survives a shared-database phone fixture collision before the HTTP assertions', async () => {
+      const existing = await newCustomer();
+      let attempts = 0;
+      const another = await newCustomer(() => ++attempts === 1 ? existing.phone : randomFixturePhone());
+      expect(attempts).toBeGreaterThan(1);
+      expect(another.phone).not.toBe(existing.phone);
+      expect(another.id).not.toBe(existing.id);
     });
 
     it('still blocks a repeat scan by an active member (the cooldown itself is unchanged)', async () => {

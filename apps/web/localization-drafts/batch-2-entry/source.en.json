@@ -782,6 +782,28 @@
               "redeemed": "Reward received"
             },
             "figure": "{points} points"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "{value} qualifying purchases so far",
+              "spend": "{value} {currency} spent so far",
+              "visits": "{value} visits so far"
+            },
+            "step": {
+              "purchases": "At {value} purchases: {reward}",
+              "spend": "At {value} {currency}: {reward}",
+              "visits": "At {value} visits: {reward}"
+            },
+            "achieved": "Earned",
+            "locked": "Not yet",
+            "count": "{earned} of {total} milestones earned",
+            "next": "Next milestone reward: {reward}",
+            "state": {
+              "new": "Start earning milestones",
+              "in_progress": "Working toward a milestone",
+              "reward_ready": "Reward ready",
+              "redeemed": "All milestones earned"
+            }
           }
         }
       }

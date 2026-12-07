@@ -782,6 +782,28 @@
               "redeemed": "Hadiah sudah diterima"
             },
             "figure": "Total poin: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Jumlah pembelian yang memenuhi syarat: {value}",
+              "spend": "Pengeluaran sejauh ini: {value} {currency}",
+              "visits": "Jumlah kunjungan sejauh ini: {value}"
+            },
+            "step": {
+              "purchases": "Setelah {value} pembelian: {reward}",
+              "spend": "Setelah membelanjakan {value} {currency}: {reward}",
+              "visits": "Setelah {value} kunjungan: {reward}"
+            },
+            "achieved": "Tercapai",
+            "locked": "Belum tercapai",
+            "count": "{earned} dari {total} target tercapai",
+            "next": "Hadiah target berikutnya: {reward}",
+            "state": {
+              "new": "Mulai mencapai target",
+              "in_progress": "Sedang menuju target",
+              "reward_ready": "Hadiah siap diambil",
+              "redeemed": "Semua target tercapai"
+            }
           }
         }
       }

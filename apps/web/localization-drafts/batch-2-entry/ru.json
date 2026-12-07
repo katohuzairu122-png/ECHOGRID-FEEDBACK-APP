@@ -782,6 +782,28 @@
               "redeemed": "Награда получена"
             },
             "figure": "Всего баллов: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Подходящих покупок на данный момент: {value}",
+              "spend": "Потрачено на данный момент: {value} {currency}",
+              "visits": "Посещений на данный момент: {value}"
+            },
+            "step": {
+              "purchases": "При достижении числа покупок {value}: {reward}",
+              "spend": "При расходах на сумму {value} {currency}: {reward}",
+              "visits": "При достижении числа посещений {value}: {reward}"
+            },
+            "achieved": "Достигнута",
+            "locked": "Пока не достигнута",
+            "count": "Достигнуто целей: {earned} из {total}",
+            "next": "Награда за следующую цель: {reward}",
+            "state": {
+              "new": "Начните достигать целей",
+              "in_progress": "Вы продвигаетесь к цели",
+              "reward_ready": "Награда готова к выдаче",
+              "redeemed": "Все цели достигнуты"
+            }
           }
         }
       }

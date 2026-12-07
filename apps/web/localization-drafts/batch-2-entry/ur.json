@@ -782,6 +782,28 @@
               "redeemed": "انعام وصول ہو چکا ہے"
             },
             "figure": "کل پوائنٹس: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "اب تک اہل خریداریوں کی تعداد: {value}",
+              "spend": "اب تک خرچ: {value} {currency}",
+              "visits": "اب تک آمد کی تعداد: {value}"
+            },
+            "step": {
+              "purchases": "{value} خریداریوں پر: {reward}",
+              "spend": "{value} {currency} خرچ کرنے پر: {reward}",
+              "visits": "{value} بار آنے پر: {reward}"
+            },
+            "achieved": "حاصل ہو گیا",
+            "locked": "ابھی حاصل نہیں ہوا",
+            "count": "{total} میں سے {earned} سنگ میل حاصل ہوئے",
+            "next": "اگلے سنگ میل کا انعام: {reward}",
+            "state": {
+              "new": "سنگ میل حاصل کرنا شروع کریں",
+              "in_progress": "سنگ میل کی طرف پیش رفت جاری ہے",
+              "reward_ready": "انعام تیار ہے",
+              "redeemed": "تمام سنگ میل حاصل ہو گئے"
+            }
           }
         }
       }

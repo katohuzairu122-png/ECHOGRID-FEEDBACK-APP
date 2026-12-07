@@ -782,6 +782,28 @@
               "redeemed": "Ödül alındı"
             },
             "figure": "Toplam puan: {points}"
+          },
+          "milestones": {
+            "current": {
+              "purchases": "Şu ana kadarki uygun alışveriş sayısı: {value}",
+              "spend": "Şu ana kadarki harcama: {value} {currency}",
+              "visits": "Şu ana kadarki ziyaret sayısı: {value}"
+            },
+            "step": {
+              "purchases": "{value} alışverişte: {reward}",
+              "spend": "{value} {currency} harcamada: {reward}",
+              "visits": "{value} ziyarette: {reward}"
+            },
+            "achieved": "Ulaşıldı",
+            "locked": "Henüz ulaşılmadı",
+            "count": "{total} hedeften {earned} tanesine ulaşıldı",
+            "next": "Sıradaki hedefin ödülü: {reward}",
+            "state": {
+              "new": "Hedeflere ilerlemeye başlayın",
+              "in_progress": "Bir hedefe doğru ilerliyorsunuz",
+              "reward_ready": "Ödül alınmaya hazır",
+              "redeemed": "Tüm hedeflere ulaşıldı"
+            }
           }
         }
       }
