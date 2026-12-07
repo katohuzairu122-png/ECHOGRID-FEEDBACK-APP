@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Undangan itu sudah tidak ada.",
           "generic": "Tindakan tidak dapat diselesaikan. Tidak ada yang diubah. Silakan coba lagi."
         }
+      },
+      "accounts": {
+        "link": "Kelola akun kasir",
+        "title": "Akun kasir",
+        "subtitle": "Buat akun masuk untuk kasir tanpa memerlukan alamat email mereka, lalu pilih cabang tempat masing-masing kasir dapat bekerja.",
+        "noAccess": "Peran Anda tidak memiliki izin untuk mengelola akun kasir. Minta akses kepada pemilik bisnis.",
+        "loadFailed": "Akun kasir tidak dapat dimuat. Coba lagi sebentar lagi.",
+        "reauth": {
+          "title": "Konfirmasi identitas Anda",
+          "hint": "Perubahan pada akun kasir memerlukan kata sandi Anda. Konfirmasi berlaku selama 5 menit.",
+          "password": "Kata sandi Anda",
+          "confirm": "Konfirmasi",
+          "confirmed": "Identitas dikonfirmasi. Anda dapat membuat perubahan selama 5 menit ke depan.",
+          "wrong": "Kata sandi tersebut tidak benar."
+        },
+        "code": {
+          "title": "Kode bisnis",
+          "hint": "Kasir masuk dengan kode ini, nama pengguna, dan kata sandi yang Anda pilih. Kode ini tidak pernah berubah dan bukan rahasia.",
+          "none": "Kode dibuat saat Anda membuat akun kasir pertama."
+        },
+        "create": {
+          "title": "Tambah kasir",
+          "username": "Nama pengguna",
+          "usernameHint": "3 hingga 32 karakter: huruf kecil, angka, titik, garis bawah, atau tanda hubung.",
+          "displayName": "Nama atau label karyawan",
+          "password": "Kata sandi untuk kasir ini",
+          "passwordHint": "Anda yang memilih kata sandinya. Gunakan minimal 8 karakter; huruf, angka, dan simbol boleh digunakan. Sampaikan sendiri kata sandi ini kepada kasir.",
+          "submit": "Buat akun kasir",
+          "created": "Akun kasir telah dibuat.",
+          "name": "Nama kasir",
+          "nameHint": "Misalnya, Amina. Nama ini akan muncul dalam daftar; nama untuk masuk dibuat secara otomatis.",
+          "nameNeeds": "Masukkan nama kasir.",
+          "noBranches": "Buat cabang terlebih dahulu sebelum menambahkan kasir.",
+          "worksAt": "Bekerja di {branch}",
+          "branchesTitle": "Di mana kasir ini dapat bekerja?",
+          "branchesHint": "Semua cabang Anda telah dicentang. Hapus centang pada cabang yang tidak sesuai.",
+          "branchNeeds": "Centang setidaknya satu cabang.",
+          "confirmTitle": "Konfirmasi identitas Anda",
+          "confirmHint": "Masukkan kata sandi Anda sendiri untuk membuat akun kasir ini.",
+          "confirmPassword": "Kata sandi untuk konfirmasi",
+          "confirmSubmit": "Konfirmasi dan buat",
+          "creating": "Sedang membuat…",
+          "cancel": "Batal",
+          "confirmWrong": "Kata sandi tersebut tidak benar.",
+          "passwordShow": "Tampilkan",
+          "passwordHide": "Sembunyikan",
+          "passwordNeeds": "Pilih kata sandi dengan minimal 8 karakter."
+        }
       }
     }
   }

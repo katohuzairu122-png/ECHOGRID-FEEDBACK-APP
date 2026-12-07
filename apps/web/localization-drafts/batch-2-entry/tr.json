@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Bu davet artık mevcut değil.",
           "generic": "İşlem tamamlanamadı. Hiçbir değişiklik yapılmadı. Lütfen tekrar deneyin."
         }
+      },
+      "accounts": {
+        "link": "Kasiyer hesaplarını yönet",
+        "title": "Kasiyer hesapları",
+        "subtitle": "Kasiyerleriniz için e-posta adresi gerektirmeden oturum açma hesapları oluşturun ve her birinin çalışabileceği şubeleri seçin.",
+        "noAccess": "Rolünüz kasiyer hesaplarını yönetmeye izin vermiyor. İşletme sahibinden erişim isteyin.",
+        "loadFailed": "Kasiyer hesapları yüklenemedi. Birazdan tekrar deneyin.",
+        "reauth": {
+          "title": "Kimliğinizi doğrulayın",
+          "hint": "Kasiyer hesaplarında değişiklik yapmak için parolanız gereklidir. Doğrulama 5 dakika geçerlidir.",
+          "password": "Parolanız",
+          "confirm": "Doğrula",
+          "confirmed": "Doğrulandı. Önümüzdeki 5 dakika boyunca değişiklik yapabilirsiniz.",
+          "wrong": "Bu parola doğru değil."
+        },
+        "code": {
+          "title": "İşletme kodu",
+          "hint": "Kasiyerler bu kod, kendi kullanıcı adları ve seçtiğiniz parola ile oturum açar. Bu kod değişmez ve gizli değildir.",
+          "none": "İlk kasiyer hesabınızı oluşturduğunuzda bu kod da oluşturulur."
+        },
+        "create": {
+          "title": "Kasiyer ekle",
+          "username": "Kullanıcı adı",
+          "usernameHint": "3 ila 32 karakter: küçük harf, rakam, nokta, alt çizgi veya kısa çizgi.",
+          "displayName": "Ad veya çalışan etiketi",
+          "password": "Bu kasiyerin parolası",
+          "passwordHint": "Parolayı siz seçersiniz. En az 8 karakter kullanın; harf, rakam ve simge kullanabilirsiniz. Bu parolayı kasiyere kendiniz bildirin.",
+          "submit": "Kasiyer hesabı oluştur",
+          "created": "Kasiyer hesabı oluşturuldu.",
+          "name": "Kasiyerin adı",
+          "nameHint": "Örneğin Amina. Listede bu adı görürsünüz; oturum açma adı otomatik oluşturulur.",
+          "nameNeeds": "Kasiyerin adını yazın.",
+          "noBranches": "Kasiyer eklemeden önce bir şube oluşturun.",
+          "worksAt": "Çalıştığı şube: {branch}",
+          "branchesTitle": "Bu kasiyer nerede çalışabilir?",
+          "branchesHint": "Tüm şubeleriniz seçili. Geçerli olmayanların seçimini kaldırın.",
+          "branchNeeds": "En az bir şube seçin.",
+          "confirmTitle": "Kimliğinizi doğrulayın",
+          "confirmHint": "Bu kasiyerin hesabını oluşturmak için kendi parolanızı girin.",
+          "confirmPassword": "Doğrulama parolası",
+          "confirmSubmit": "Doğrula ve oluştur",
+          "creating": "Oluşturuluyor…",
+          "cancel": "İptal",
+          "confirmWrong": "Bu parola doğru değil.",
+          "passwordShow": "Göster",
+          "passwordHide": "Gizle",
+          "passwordNeeds": "En az 8 karakterli bir parola seçin."
+        }
       }
     }
   }

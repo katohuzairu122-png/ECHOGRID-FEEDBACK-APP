@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Wala na ang imbitasyong iyon.",
           "generic": "Hindi nakumpleto ang aksyon. Walang nabago. Subukan ulit."
         }
+      },
+      "accounts": {
+        "link": "Pamahalaan ang mga account ng cashier",
+        "title": "Mga account ng cashier",
+        "subtitle": "Gumawa ng mga account na magagamit ng mga cashier sa pag-sign in nang hindi kailangan ang email nila, at piliin kung saang mga branch maaaring magtrabaho ang bawat isa.",
+        "noAccess": "Walang pahintulot ang iyong tungkulin na mamahala ng mga account ng cashier. Humingi ng pahintulot sa may-ari ng negosyo.",
+        "loadFailed": "Hindi na-load ang mga account ng cashier. Subukan muli maya-maya.",
+        "reauth": {
+          "title": "Kumpirmahing ikaw ito",
+          "hint": "Kailangan ang password mo para baguhin ang mga account ng cashier. May bisa ang kumpirmasyon sa loob ng 5 minuto.",
+          "password": "Ang password mo",
+          "confirm": "Kumpirmahin",
+          "confirmed": "Nakumpirma na. Maaari kang gumawa ng mga pagbabago sa loob ng susunod na 5 minuto.",
+          "wrong": "Mali ang password na iyon."
+        },
+        "code": {
+          "title": "Code ng negosyo",
+          "hint": "Gumagamit ang mga cashier ng code na ito, ng kanilang username at ng password na pinili mo para mag-sign in. Hindi nagbabago ang code na ito at hindi ito lihim.",
+          "none": "Gagawin ang code kasabay ng unang account ng cashier."
+        },
+        "create": {
+          "title": "Magdagdag ng cashier",
+          "username": "Pangalan sa pag-sign in",
+          "usernameHint": "3 hanggang 32 character: maliliit na titik, numero, tuldok, underscore o gitling.",
+          "displayName": "Pangalan o label ng empleyado",
+          "password": "Password para sa cashier na ito",
+          "passwordHint": "Ikaw ang pipili ng password. Gumamit ng hindi bababa sa 8 character; puwede ang mga titik, numero at simbolo. Ikaw ang magsabi ng password sa cashier.",
+          "submit": "Gumawa ng account ng cashier",
+          "created": "Nagawa na ang account ng cashier.",
+          "name": "Pangalan ng cashier",
+          "nameHint": "Halimbawa, Amina. Ito ang pangalang makikita mo sa listahan; awtomatikong gagawin ang pangalan para sa pag-sign in.",
+          "nameNeeds": "Ilagay ang pangalan ng cashier.",
+          "noBranches": "Gumawa muna ng branch bago magdagdag ng cashier.",
+          "worksAt": "Nagtatrabaho sa {branch}",
+          "branchesTitle": "Saan maaaring magtrabaho ang cashier na ito?",
+          "branchesHint": "Napili ang lahat ng iyong branch. Alisin ang tsek sa mga hindi kasama.",
+          "branchNeeds": "Pumili ng kahit isang branch.",
+          "confirmTitle": "Kumpirmahing ikaw ito",
+          "confirmHint": "Ilagay ang sarili mong password para gawin ang account ng cashier na ito.",
+          "confirmPassword": "Password para sa pagkumpirma",
+          "confirmSubmit": "Kumpirmahin at gawin",
+          "creating": "Ginagawa…",
+          "cancel": "Kanselahin",
+          "confirmWrong": "Mali ang password na iyon.",
+          "passwordShow": "Ipakita",
+          "passwordHide": "Itago",
+          "passwordNeeds": "Pumili ng password na may hindi bababa sa 8 character."
+        }
       }
     }
   }

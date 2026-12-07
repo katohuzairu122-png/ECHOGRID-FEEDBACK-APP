@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Okuyita okwo tekukyaliwo.",
           "generic": "Tetwasobodde kumaliriza ekikolwa ekyo. Tewali kikyusiddwa. Bambi ddamu ogezeeko."
         }
+      },
+      "accounts": {
+        "link": "Ddukanya akawunti z’abakola ku kkeesi",
+        "title": "Akawunti z’abakola ku kkeesi",
+        "subtitle": "Kola akawunti abakola ku kkeesi ze banaakozesa okuyingira nga teweetaaga ndagiriro zaabwe eza email, era londa amatabi buli omu gy’ayinza okukolera.",
+        "noAccess": "Enkola yo tekukkiriza kuddukanya akawunti z’abakola ku kkeesi. Saba nnannyini bizinensi akuwe olukusa.",
+        "loadFailed": "Akawunti z’abakola ku kkeesi tezisobodde kulagibwa. Gezaako nate oluvannyuma lw’akaseera katono.",
+        "reauth": {
+          "title": "Kakasa nti ggwe",
+          "hint": "Okukyusa akawunti z’abakola ku kkeesi, weetaaga ekigambo kyo eky’ekyama. Okukakasa kumala eddakiika 5.",
+          "password": "Ekigambo kyo eky’ekyama",
+          "confirm": "Kakasa",
+          "confirmed": "Kikakasiddwa. Osobola okukyusaamu mu ddakiika 5 eziddako.",
+          "wrong": "Ekigambo ekyo eky’ekyama si kituufu."
+        },
+        "code": {
+          "title": "Koodi ya bizinensi",
+          "hint": "Abakola ku kkeesi bakozesa koodi eno, amannya gaabwe ag’okuyingira n’ebigambo eby’ekyama by’olonze. Koodi eno tekyuka era si ya kyama.",
+          "none": "Koodi eno ekolebwa ng’okola akawunti esooka ey’omukozi ku kkeesi."
+        },
+        "create": {
+          "title": "Yongerako omukozi ku kkeesi",
+          "username": "Erinnya ly’okuyingira",
+          "usernameHint": "Obubonero 3 okutuuka ku 32: ennukuta entono, ennamba, akatonnyeze, akasaze wansi oba akasaze wakati.",
+          "displayName": "Erinnya oba akabonero k’omukozi",
+          "password": "Ekigambo eky’ekyama eky’omukozi ono",
+          "passwordHint": "Ggwe okilonda. Kikozeseemu obubonero obutakka wansi wa 8; ennukuta, ennamba n’obubonero obulala bikkirizibwa. Ggwe buulira omukozi ekigambo kino eky’ekyama.",
+          "submit": "Kola akawunti y’omukozi ku kkeesi",
+          "created": "Akawunti y’omukozi ku kkeesi ekoleddwa.",
+          "name": "Erinnya ly’omukozi ku kkeesi",
+          "nameHint": "Okugeza Amina. Ojja kulaba erinnya lino ku lukalala; erinnya ly’okuyingira likolebwa lyokka.",
+          "nameNeeds": "Wandiika erinnya ly’omukozi ku kkeesi.",
+          "noBranches": "Sooka okole ettabi, oluvannyuma osobole okwongerako omukozi ku kkeesi.",
+          "worksAt": "Akola ku ttabi {branch}",
+          "branchesTitle": "Omukozi ono ayinza okukolera wa?",
+          "branchesHint": "Amatabi go gonna galondeddwa. Ggyako akabonero ku matabi agataliimu.",
+          "branchNeeds": "Londa waakiri ettabi limu.",
+          "confirmTitle": "Kakasa nti ggwe",
+          "confirmHint": "Wandiika ekigambo kyo eky’ekyama okukola akawunti y’omukozi ono.",
+          "confirmPassword": "Ekigambo eky’ekyama eky’okukakasa",
+          "confirmSubmit": "Kakasa okole akawunti",
+          "creating": "Akawunti ekolebwa…",
+          "cancel": "Sazaamu",
+          "confirmWrong": "Ekigambo ekyo eky’ekyama si kituufu.",
+          "passwordShow": "Laga",
+          "passwordHide": "Kweka",
+          "passwordNeeds": "Londa ekigambo eky’ekyama ekirimu obubonero 8 oba okusingawo."
+        }
       }
     }
   }

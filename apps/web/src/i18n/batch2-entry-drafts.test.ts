@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 705\/\d+ source keys each; 8460 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 745\/\d+ source keys each; 8940 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -58,6 +58,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-cashier-dashboard-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-activity-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-admin-invitations-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-managed-accounts-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-login-copy/g)).toHaveLength(12);
     for (const surface of ['redeem', 'branch', 'invite']) {
       expect(out.split(`data-cashier-${surface}-copy`)).toHaveLength(13);
@@ -197,6 +198,24 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('protects cashier account limits and the branch argument', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(hint,usernameHint,passwordNeeds,worksAt)=>({cashier:{dashboard:{accounts:{reauth:{hint},create:{usernameHint,passwordNeeds,worksAt}}}}});
+      const source=doc('Valid for 5 minutes.','3 to 32 characters.','At least 8 characters.','Works at {branch}.');
+      const good=validateDraft('de',doc('Gilt 5 Minuten.','3 bis 32 Zeichen.','Mindestens 8 Zeichen.','Arbeitet in {branch}.'),source);
+      const bad=validateDraft('de',doc('Gilt 6 Minuten.','3 bis 24 Zeichen.','Mindestens 4 Zeichen.','Arbeitet dort.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:cashier.dashboard.accounts.reauth.hint: source numeric values changed',
+      'de:cashier.dashboard.accounts.create.usernameHint: source numeric values changed',
+      'de:cashier.dashboard.accounts.create.passwordNeeds: source numeric values changed',
+      'de:cashier.dashboard.accounts.create.worksAt: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -205,12 +224,13 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 705);
+    expect(coverage.translated).toBe(12 * 745);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.accounts.title'}));
+    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.accounts.list.title'}));
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.invitations.'))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => /^cashier\.dashboard\.accounts\.(?:create|code|reauth)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.activity.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.sessions.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('loyalty.staff.serve.'))).toBe(false);

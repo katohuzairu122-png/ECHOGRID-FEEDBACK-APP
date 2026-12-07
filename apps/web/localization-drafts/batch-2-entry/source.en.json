@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "That invitation no longer exists.",
           "generic": "We could not complete that. Nothing was changed. Please try again."
         }
+      },
+      "accounts": {
+        "link": "Manage cashier accounts",
+        "title": "Cashier accounts",
+        "subtitle": "Create sign-ins for your cashiers without needing their email address, and choose which branches each one can serve.",
+        "noAccess": "Your role cannot manage cashier accounts. Ask the business owner for access.",
+        "loadFailed": "Cashier accounts could not be loaded. Try again in a moment.",
+        "reauth": {
+          "title": "Confirm it is you",
+          "hint": "Changes to cashier accounts need your password. Confirming lasts 5 minutes.",
+          "password": "Your password",
+          "confirm": "Confirm",
+          "confirmed": "Confirmed. You can make changes for the next 5 minutes.",
+          "wrong": "That password is not correct."
+        },
+        "code": {
+          "title": "Business code",
+          "hint": "Cashiers sign in with this code, their username and the password you chose. The code never changes, and it is not a secret.",
+          "none": "Created with your first cashier account."
+        },
+        "create": {
+          "title": "Add a cashier",
+          "username": "Username",
+          "usernameHint": "3 to 32 characters: lowercase letters, numbers, dot, underscore or hyphen.",
+          "displayName": "Name or employee label",
+          "password": "Password for this cashier",
+          "passwordHint": "You choose it. At least 8 characters; letters, numbers and symbols are all fine. Tell the cashier this password yourself.",
+          "submit": "Create cashier",
+          "created": "The cashier was created.",
+          "name": "Cashier's name",
+          "nameHint": "For example Amina. You will see this name in your list; the sign-in name is made for you.",
+          "nameNeeds": "Type the cashier's name.",
+          "noBranches": "Create a branch first, then you can add a cashier.",
+          "worksAt": "Works at {branch}",
+          "branchesTitle": "Where can this cashier work?",
+          "branchesHint": "All your branches are ticked. Untick any that do not apply.",
+          "branchNeeds": "Tick at least one branch.",
+          "confirmTitle": "Confirm it is you",
+          "confirmHint": "Enter your own password to create this cashier.",
+          "confirmPassword": "Password to confirm",
+          "confirmSubmit": "Confirm and create",
+          "creating": "Creating…",
+          "cancel": "Cancel",
+          "confirmWrong": "That password is not correct.",
+          "passwordShow": "Show",
+          "passwordHide": "Hide",
+          "passwordNeeds": "Choose a password of 8 or more characters."
+        }
       }
     }
   }

@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "该邀请已不存在。",
           "generic": "无法完成此操作。未进行任何更改，请重试。"
         }
+      },
+      "accounts": {
+        "link": "管理收银员账户",
+        "title": "收银员账户",
+        "subtitle": "无需收银员的邮箱地址即可为他们创建登录账户，并选择每位收银员可在哪些门店工作。",
+        "noAccess": "你的角色无权管理收银员账户。请向商家所有者申请权限。",
+        "loadFailed": "无法加载收银员账户。请稍后重试。",
+        "reauth": {
+          "title": "确认你的身份",
+          "hint": "更改收银员账户需要输入你的密码。确认后 5 分钟内有效。",
+          "password": "你的密码",
+          "confirm": "确认",
+          "confirmed": "身份已确认。你可以在接下来的 5 分钟内进行更改。",
+          "wrong": "密码不正确。"
+        },
+        "code": {
+          "title": "商家代码",
+          "hint": "收银员使用此代码、自己的用户名和你设置的密码登录。此代码不会更改，也不是机密。",
+          "none": "创建首个收银员账户时生成此代码。"
+        },
+        "create": {
+          "title": "添加收银员",
+          "username": "用户名",
+          "usernameHint": "3 至 32 个字符：小写字母、数字、英文句点、下划线或连字符。",
+          "displayName": "姓名或员工标识",
+          "password": "这位收银员的密码",
+          "passwordHint": "密码由你设置。至少使用 8 个字符，可使用字母、数字和符号。请亲自把该密码告知收银员。",
+          "submit": "创建收银员账户",
+          "created": "收银员账户已创建。",
+          "name": "收银员姓名",
+          "nameHint": "例如 Amina。此姓名会显示在列表中；登录名会自动生成。",
+          "nameNeeds": "请输入收银员姓名。",
+          "noBranches": "请先创建门店，然后再添加收银员。",
+          "worksAt": "在 {branch} 工作",
+          "branchesTitle": "这位收银员可以在哪些门店工作？",
+          "branchesHint": "已选中你的所有门店，请取消勾选不适用的门店。",
+          "branchNeeds": "请至少选择一家门店。",
+          "confirmTitle": "确认你的身份",
+          "confirmHint": "请输入你自己的密码以创建此收银员账户。",
+          "confirmPassword": "用于确认的密码",
+          "confirmSubmit": "确认并创建",
+          "creating": "正在创建…",
+          "cancel": "取消",
+          "confirmWrong": "密码不正确。",
+          "passwordShow": "显示",
+          "passwordHide": "隐藏",
+          "passwordNeeds": "请选择至少包含 8 个字符的密码。"
+        }
       }
     }
   }

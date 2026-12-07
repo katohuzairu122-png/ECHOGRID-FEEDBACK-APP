@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Mwaliko huo haupo tena.",
           "generic": "Hatukuweza kukamilisha hatua hiyo. Hakuna kilichobadilishwa. Tafadhali jaribu tena."
         }
+      },
+      "accounts": {
+        "link": "Dhibiti akaunti za wahudumu wa malipo",
+        "title": "Akaunti za wahudumu wa malipo",
+        "subtitle": "Unda akaunti za kuingia kwa wahudumu wa malipo bila kuhitaji anwani zao za barua pepe, kisha chagua matawi ambayo kila mmoja anaweza kuhudumia.",
+        "noAccess": "Jukumu lako halikuruhusu kudhibiti akaunti za wahudumu wa malipo. Omba ruhusa kutoka kwa mmiliki wa biashara.",
+        "loadFailed": "Akaunti za wahudumu wa malipo hazikuweza kupakiwa. Jaribu tena baada ya muda mfupi.",
+        "reauth": {
+          "title": "Thibitisha utambulisho wako",
+          "hint": "Ili kubadilisha akaunti za wahudumu wa malipo, unahitaji nenosiri lako. Uthibitisho unatumika kwa dakika 5.",
+          "password": "Nenosiri lako",
+          "confirm": "Thibitisha",
+          "confirmed": "Imethibitishwa. Unaweza kufanya mabadiliko kwa dakika 5 zijazo.",
+          "wrong": "Nenosiri hilo si sahihi."
+        },
+        "code": {
+          "title": "Msimbo wa biashara",
+          "hint": "Wahudumu wa malipo huingia kwa msimbo huu, jina lao la mtumiaji na nenosiri ulilochagua. Msimbo huu haubadiliki na si siri.",
+          "none": "Msimbo huu huundwa pamoja na akaunti ya kwanza ya mhudumu wa malipo."
+        },
+        "create": {
+          "title": "Ongeza mhudumu wa malipo",
+          "username": "Jina la mtumiaji",
+          "usernameHint": "Herufi au alama 3 hadi 32: herufi ndogo, tarakimu, nukta, mstari wa chini au kistari.",
+          "displayName": "Jina au lebo ya mfanyakazi",
+          "password": "Nenosiri la mhudumu huyu wa malipo",
+          "passwordHint": "Wewe ndiye unayechagua nenosiri. Litumie angalau vibambo 8; herufi, tarakimu na alama zinaruhusiwa. Mweleze mhudumu nenosiri hili mwenyewe.",
+          "submit": "Unda akaunti ya mhudumu wa malipo",
+          "created": "Akaunti ya mhudumu wa malipo imeundwa.",
+          "name": "Jina la mhudumu wa malipo",
+          "nameHint": "Kwa mfano Amina. Utaona jina hili kwenye orodha; jina la kuingia litaundwa kiotomatiki.",
+          "nameNeeds": "Andika jina la mhudumu wa malipo.",
+          "noBranches": "Unda tawi kwanza, kisha ongeza mhudumu wa malipo.",
+          "worksAt": "Anafanya kazi katika {branch}",
+          "branchesTitle": "Mhudumu huyu anaweza kufanya kazi wapi?",
+          "branchesHint": "Matawi yako yote yamechaguliwa. Ondoa uteuzi wa yale yasiyohusika.",
+          "branchNeeds": "Chagua angalau tawi moja.",
+          "confirmTitle": "Thibitisha utambulisho wako",
+          "confirmHint": "Weka nenosiri lako mwenyewe ili kuunda akaunti ya mhudumu huyu.",
+          "confirmPassword": "Nenosiri la kuthibitisha",
+          "confirmSubmit": "Thibitisha na uunde",
+          "creating": "Inaundwa…",
+          "cancel": "Ghairi",
+          "confirmWrong": "Nenosiri hilo si sahihi.",
+          "passwordShow": "Onyesha",
+          "passwordHide": "Ficha",
+          "passwordNeeds": "Chagua nenosiri lenye vibambo 8 au zaidi."
+        }
       }
     }
   }

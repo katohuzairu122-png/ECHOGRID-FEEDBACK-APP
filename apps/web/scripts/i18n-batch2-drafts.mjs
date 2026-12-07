@@ -29,6 +29,11 @@ const cashierInstallReferences = new Map([
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const numericCopy = new Set([
   'cashier.dashboard.invitations.hoursHint',
+  'cashier.dashboard.accounts.reauth.hint',
+  'cashier.dashboard.accounts.reauth.confirmed',
+  'cashier.dashboard.accounts.create.usernameHint',
+  'cashier.dashboard.accounts.create.passwordHint',
+  'cashier.dashboard.accounts.create.passwordNeeds',
   `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
   'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
@@ -37,6 +42,7 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  ['cashier.dashboard.accounts.create.worksAt', 'branch'],
   [`${staffServe}.card.lastVisit`, 'date'],
   [`${staffServe}.card.cost`, 'count'],
   [`${staffServe}.card.needMore`, 'count'],
@@ -177,9 +183,11 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const dashboardOverview = Object.fromEntries(
-    Object.entries(messages.cashier.dashboard).filter(([key]) => key !== 'accounts'),
-  );
+  const managedAccountEntryKeys = ['link', 'title', 'subtitle', 'noAccess', 'loadFailed', 'reauth', 'code', 'create'];
+  const dashboardOverview = {
+    ...messages.cashier.dashboard,
+    accounts: Object.fromEntries(managedAccountEntryKeys.map((key) => [key, messages.cashier.dashboard.accounts[key]])),
+  };
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -397,11 +405,12 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => !['activity', 'invitations'].includes(key))),
+        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => !['activity', 'invitations', 'accounts'].includes(key))),
         'cashier.dashboard', 'data-cashier-dashboard-copy', draft.cashier.dashboard.title, locale,
       )}
       <hr>${renderReviewCopy(draft.cashier.dashboard.activity, 'cashier.dashboard.activity', 'data-cashier-activity-copy', draft.cashier.dashboard.activity.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.dashboard.invitations, 'cashier.dashboard.invitations', 'data-cashier-admin-invitations-copy', draft.cashier.dashboard.invitations.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.dashboard.accounts, 'cashier.dashboard.accounts', 'data-cashier-managed-accounts-copy', draft.cashier.dashboard.accounts.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Diese Einladung ist nicht mehr vorhanden.",
           "generic": "Das konnte nicht abgeschlossen werden. Es wurde nichts geändert. Versuche es erneut."
         }
+      },
+      "accounts": {
+        "link": "Kassenkonten verwalten",
+        "title": "Kassenkonten",
+        "subtitle": "Erstellen Sie Anmeldungen für Ihr Kassenpersonal ohne E-Mail-Adresse und wählen Sie aus, in welchen Filialen die einzelnen Personen arbeiten dürfen.",
+        "noAccess": "Ihre Rolle darf keine Kassenkonten verwalten. Bitten Sie den Geschäftsinhaber um Zugriff.",
+        "loadFailed": "Die Kassenkonten konnten nicht geladen werden. Versuchen Sie es gleich noch einmal.",
+        "reauth": {
+          "title": "Bestätigen Sie Ihre Identität",
+          "hint": "Zum Ändern von Kassenkonten brauchen Sie Ihr Passwort. Die Bestätigung gilt 5 Minuten.",
+          "password": "Ihr Passwort",
+          "confirm": "Bestätigen",
+          "confirmed": "Bestätigt. Sie können in den nächsten 5 Minuten Änderungen vornehmen.",
+          "wrong": "Dieses Passwort ist falsch."
+        },
+        "code": {
+          "title": "Geschäftscode",
+          "hint": "Das Kassenpersonal meldet sich mit diesem Code, dem eigenen Benutzernamen und dem von Ihnen gewählten Passwort an. Dieser Code ändert sich nie und ist nicht geheim.",
+          "none": "Wird zusammen mit Ihrem ersten Kassenkonto erstellt."
+        },
+        "create": {
+          "title": "Kassenkraft hinzufügen",
+          "username": "Benutzername",
+          "usernameHint": "3 bis 32 Zeichen: Kleinbuchstaben, Ziffern, Punkt, Unterstrich oder Bindestrich.",
+          "displayName": "Name oder Mitarbeiterkürzel",
+          "password": "Passwort für diese Kassenkraft",
+          "passwordHint": "Sie wählen das Passwort. Verwenden Sie mindestens 8 Zeichen; Buchstaben, Ziffern und Symbole sind erlaubt. Teilen Sie der Kassenkraft dieses Passwort selbst mit.",
+          "submit": "Kassenkonto erstellen",
+          "created": "Das Kassenkonto wurde erstellt.",
+          "name": "Name der Kassenkraft",
+          "nameHint": "Zum Beispiel Amina. Dieser Name erscheint in Ihrer Liste; der Anmeldename wird automatisch erstellt.",
+          "nameNeeds": "Geben Sie den Namen der Kassenkraft ein.",
+          "noBranches": "Legen Sie zuerst eine Filiale an. Danach können Sie eine Kassenkraft hinzufügen.",
+          "worksAt": "Arbeitet in {branch}",
+          "branchesTitle": "Wo darf diese Kassenkraft arbeiten?",
+          "branchesHint": "Alle Ihre Filialen sind ausgewählt. Entfernen Sie die Auswahl für Filialen, die nicht zutreffen.",
+          "branchNeeds": "Wählen Sie mindestens eine Filiale aus.",
+          "confirmTitle": "Bestätigen Sie Ihre Identität",
+          "confirmHint": "Geben Sie Ihr eigenes Passwort ein, um dieses Kassenkonto zu erstellen.",
+          "confirmPassword": "Passwort zur Bestätigung",
+          "confirmSubmit": "Bestätigen und erstellen",
+          "creating": "Wird erstellt…",
+          "cancel": "Abbrechen",
+          "confirmWrong": "Dieses Passwort ist falsch.",
+          "passwordShow": "Anzeigen",
+          "passwordHide": "Ausblenden",
+          "passwordNeeds": "Wählen Sie ein Passwort mit mindestens 8 Zeichen."
+        }
       }
     }
   }

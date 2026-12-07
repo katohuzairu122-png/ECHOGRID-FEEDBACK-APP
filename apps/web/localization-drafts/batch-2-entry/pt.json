@@ -847,6 +847,54 @@
           "INVITATION_NOT_FOUND": "Este convite não existe mais.",
           "generic": "Não foi possível concluir a ação. Nada foi alterado. Tente novamente."
         }
+      },
+      "accounts": {
+        "link": "Gerenciar contas de caixa",
+        "title": "Contas de caixa",
+        "subtitle": "Crie contas de acesso para operadores de caixa sem precisar do e-mail deles e escolha em quais filiais cada pessoa pode trabalhar.",
+        "noAccess": "Seu perfil não tem permissão para gerenciar contas de caixa. Peça acesso ao proprietário do negócio.",
+        "loadFailed": "Não foi possível carregar as contas de caixa. Tente novamente em instantes.",
+        "reauth": {
+          "title": "Confirme sua identidade",
+          "hint": "Para alterar contas de caixa, use sua senha. A confirmação é válida por 5 minutos.",
+          "password": "Sua senha",
+          "confirm": "Confirmar",
+          "confirmed": "Identidade confirmada. Você pode fazer alterações nos próximos 5 minutos.",
+          "wrong": "Essa senha está incorreta."
+        },
+        "code": {
+          "title": "Código do negócio",
+          "hint": "Os operadores de caixa entram com este código, o nome de usuário e a senha que você escolheu. O código nunca muda e não é secreto.",
+          "none": "O código é criado junto com a primeira conta de caixa."
+        },
+        "create": {
+          "title": "Adicionar operador de caixa",
+          "username": "Nome de usuário",
+          "usernameHint": "De 3 a 32 caracteres: letras minúsculas, números, ponto, sublinhado ou hífen.",
+          "displayName": "Nome ou identificação do funcionário",
+          "password": "Senha para este operador de caixa",
+          "passwordHint": "Você escolhe a senha. Use pelo menos 8 caracteres; letras, números e símbolos são aceitos. Informe pessoalmente esta senha ao operador de caixa.",
+          "submit": "Criar conta de caixa",
+          "created": "A conta de caixa foi criada.",
+          "name": "Nome do operador de caixa",
+          "nameHint": "Por exemplo, Amina. Esse nome aparece na sua lista; o nome de acesso é gerado automaticamente.",
+          "nameNeeds": "Digite o nome do operador de caixa.",
+          "noBranches": "Crie uma filial antes de adicionar um operador de caixa.",
+          "worksAt": "Trabalha em {branch}",
+          "branchesTitle": "Onde este operador de caixa pode trabalhar?",
+          "branchesHint": "Todas as suas filiais estão selecionadas. Desmarque as que não se aplicam.",
+          "branchNeeds": "Selecione pelo menos uma filial.",
+          "confirmTitle": "Confirme sua identidade",
+          "confirmHint": "Digite sua própria senha para criar esta conta de caixa.",
+          "confirmPassword": "Senha para confirmar",
+          "confirmSubmit": "Confirmar e criar",
+          "creating": "Criando…",
+          "cancel": "Cancelar",
+          "confirmWrong": "Essa senha está incorreta.",
+          "passwordShow": "Mostrar",
+          "passwordHide": "Ocultar",
+          "passwordNeeds": "Escolha uma senha com pelo menos 8 caracteres."
+        }
       }
     }
   }
