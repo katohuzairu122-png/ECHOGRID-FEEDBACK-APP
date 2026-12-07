@@ -874,6 +874,43 @@
           },
           "poweredBy": "Bereitgestellt von Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Community-Zentrale",
+        "description": "Ihre Community-Mitgliedschaft, Ihr Community-Punktestand und Ihre letzten Aktivitäten in der Community.",
+        "points": {
+          "title": "Community-Punkte",
+          "info": "Community-Punkte werden in einem eigenen Konto geführt, getrennt von den Treuepunkten, die Ihnen einzelne Unternehmen gutschreiben.",
+          "balanceHint": "Ihr aktueller Punktestand laut Buchungskonto.",
+          "noAccount": "Für Sie wurde noch kein Community-Punktekonto erfasst.",
+          "unavailable": "Ihr Punktestand konnte gerade nicht geladen werden.",
+          "forbidden": "Mit Ihren aktuellen Berechtigungen ist der Punktestand nicht verfügbar.",
+          "accountStatus": "Punktekonto: {status}",
+          "accountSuspendedNote": "Dieses Punktekonto ist gesperrt. Angezeigt wird der verbuchte Punktestand."
+        },
+        "accountStatus": {
+          "active": "Aktiv",
+          "suspended": "Gesperrt",
+          "closed": "Geschlossen"
+        },
+        "membership": {
+          "title": "Mitgliedschaft",
+          "status": {
+            "active": "Aktives Mitglied",
+            "left": "Community verlassen",
+            "suspended": "Mitgliedschaft ausgesetzt",
+            "absent": "Kein Mitglied",
+            "inactive": "Inaktiv, Zustimmung erforderlich"
+          },
+          "activeOn": "Mitglied seit {date}",
+          "leftOn": "Verlassen am {date}",
+          "suspendedOn": "Ausgesetzt am {date}",
+          "absentHint": "Sie sind der Community noch nicht beigetreten.",
+          "policyVersion": "Richtlinienversion {version}",
+          "unavailable": "Ihr Mitgliedsstatus konnte gerade nicht geladen werden.",
+          "forbidden": "Mit Ihren aktuellen Berechtigungen ist Ihr Mitgliedsstatus nicht verfügbar."
+        }
       }
     },
     "staff": {

@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1169\/\d+ source keys each; 14028 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1196\/\d+ source keys each; 14352 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -55,6 +55,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-settings-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-profile-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-community-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-business-dashboard-copy/g)).toHaveLength(12);
     expect(out.match(/data-reward-wallet-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-qr-page-copy/g)).toHaveLength(12);
@@ -395,6 +396,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('preserves the Community feature name and keeps points and membership status tokens', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(eyebrow,accountStatus,policyVersion)=>({loyalty:{customer:{community:{eyebrow,points:{accountStatus},membership:{policyVersion}}}}});
+      const source=doc('Tentaship Community','Points account: {status}','Policy version {version}');
+      const good=validateDraft('ur',doc('Tentaship Community','پوائنٹس اکاؤنٹ: {status}','پالیسی کا ورژن {version}'),source);
+      const bad=validateDraft('ur',doc('Tentaship کمیونٹی','پوائنٹس اکاؤنٹ','پالیسی کا ورژن {date}'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.eyebrow: protected feature name changed',
+      'ur:loyalty.customer.community.points.accountStatus: invalid structured message',
+      'ur:loyalty.customer.community.membership.policyVersion: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -403,7 +421,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1169);
+    expect(coverage.translated).toBe(12 * 1196);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -422,6 +440,8 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.account.'))).toBe(false);
     expect(coverage.gaps.some((gap: { structured: boolean }) => gap.structured)).toBe(true);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.businessDashboard.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:points|accountStatus|membership)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.'))).toBe(true);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

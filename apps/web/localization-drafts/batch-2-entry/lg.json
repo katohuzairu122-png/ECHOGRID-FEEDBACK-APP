@@ -874,6 +874,43 @@
           },
           "poweredBy": "Kikola ku Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Ekifo ky'Ekibiina",
+        "description": "Obwammemba bwo mu Kibiina, obubonero bwo obusigadde n'ebyo ebikoleddwa gye buvuddeko mu Kibiina.",
+        "points": {
+          "title": "Obubonero bw'Ekibiina",
+          "info": "Obubonero bw'Ekibiina buterekebwa mu kitabo kyabwo, obutafaanana na bubonero bwa bwesigwa buli bizinensi bw'ekuwa.",
+          "balanceHint": "Obubonero obusigadde nga bwe bwawandiikibwa.",
+          "noAccount": "Tewannawandiikibwa akawunti yo ey'Obubonero bw'Ekibiina.",
+          "unavailable": "Obubonero obusigadde tebusoose kulabika.",
+          "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba bubonero busigadde.",
+          "accountStatus": "Akawunti y'obubonero: {status}",
+          "accountSuspendedNote": "Akawunti eno yayimirizibwa. Obubonero obusigadde obulaga wano bwe bwawandiikibwa."
+        },
+        "accountStatus": {
+          "active": "Ekola",
+          "suspended": "Eyimiriziddwa",
+          "closed": "Nzigale"
+        },
+        "membership": {
+          "title": "Obwammemba",
+          "status": {
+            "active": "Mmemba akola",
+            "left": "Wava mu Kibiina",
+            "suspended": "Obwammemba bwayimirizibwa",
+            "absent": "Toli mmemba",
+            "inactive": "Tebukola, weetaaga okukkiriza obukwakkulizo"
+          },
+          "activeOn": "Oli mmemba okuva nga {date}",
+          "leftOn": "Wavaamu nga {date}",
+          "suspendedOn": "Wayimirizibwa nga {date}",
+          "absentHint": "Tonneegatta ku Kibiina.",
+          "policyVersion": "Enkola ey'enkyusa {version}",
+          "unavailable": "Embeera y'obwammemba bwo tesobodde kulabika kati.",
+          "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba mbeera ya bwammemba bwo."
+        }
       }
     },
     "staff": {

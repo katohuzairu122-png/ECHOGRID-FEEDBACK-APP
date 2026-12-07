@@ -874,6 +874,43 @@
           },
           "poweredBy": "Didukung oleh Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Pusat Komunitas",
+        "description": "Keanggotaan Komunitas Anda, saldo Poin Komunitas, dan aktivitas Komunitas terbaru.",
+        "points": {
+          "title": "Poin Komunitas",
+          "info": "Poin Komunitas dicatat dalam buku besar tersendiri, terpisah dari poin loyalitas yang diberikan tiap bisnis.",
+          "balanceHint": "Saldo Anda saat ini sesuai catatan.",
+          "noAccount": "Belum ada akun Poin Komunitas yang tercatat untuk Anda.",
+          "unavailable": "Saldo Anda tidak dapat dimuat saat ini.",
+          "forbidden": "Saldo Anda tidak tersedia dengan akses saat ini.",
+          "accountStatus": "Akun poin: {status}",
+          "accountSuspendedNote": "Akun poin ini ditangguhkan. Saldo yang ditampilkan adalah saldo tercatat."
+        },
+        "accountStatus": {
+          "active": "Aktif",
+          "suspended": "Ditangguhkan",
+          "closed": "Ditutup"
+        },
+        "membership": {
+          "title": "Keanggotaan",
+          "status": {
+            "active": "Anggota aktif",
+            "left": "Telah keluar dari Komunitas",
+            "suspended": "Keanggotaan ditangguhkan",
+            "absent": "Bukan anggota",
+            "inactive": "Tidak aktif, persetujuan diperlukan"
+          },
+          "activeOn": "Anggota sejak {date}",
+          "leftOn": "Keluar pada {date}",
+          "suspendedOn": "Ditangguhkan pada {date}",
+          "absentHint": "Anda belum bergabung dengan Komunitas.",
+          "policyVersion": "Versi kebijakan {version}",
+          "unavailable": "Status keanggotaan Anda tidak dapat dimuat saat ini.",
+          "forbidden": "Status keanggotaan Anda tidak tersedia dengan akses saat ini."
+        }
       }
     },
     "staff": {

@@ -874,6 +874,43 @@
           },
           "poweredBy": "Tentaship altyapısıyla"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Topluluk merkezi",
+        "description": "Topluluk üyeliğiniz, Topluluk Puanı bakiyeniz ve son Topluluk etkinlikleriniz.",
+        "points": {
+          "title": "Topluluk Puanları",
+          "info": "Topluluk Puanları, her işletmenin verdiği sadakat puanlarından ayrı bir defterde tutulur.",
+          "balanceHint": "Kayıtlardaki güncel bakiyeniz.",
+          "noAccount": "Adınıza henüz bir Topluluk Puanı hesabı kaydedilmemiş.",
+          "unavailable": "Bakiyeniz şu anda yüklenemedi.",
+          "forbidden": "Mevcut erişiminizle bakiyenizi görüntüleyemezsiniz.",
+          "accountStatus": "Puan hesabı: {status}",
+          "accountSuspendedNote": "Bu puan hesabı askıya alındı. Gösterilen bakiye kayıtlardaki bakiyedir."
+        },
+        "accountStatus": {
+          "active": "Etkin",
+          "suspended": "Askıya alındı",
+          "closed": "Kapalı"
+        },
+        "membership": {
+          "title": "Üyelik",
+          "status": {
+            "active": "Etkin üye",
+            "left": "Topluluktan ayrıldı",
+            "suspended": "Üyelik askıya alındı",
+            "absent": "Üye değil",
+            "inactive": "Etkin değil, koşulların kabulü gerekiyor"
+          },
+          "activeOn": "{date} tarihinden beri üye",
+          "leftOn": "{date} tarihinde ayrıldı",
+          "suspendedOn": "{date} tarihinde askıya alındı",
+          "absentHint": "Henüz Topluluğa katılmadınız.",
+          "policyVersion": "Politika sürümü {version}",
+          "unavailable": "Üyelik durumunuz şu anda yüklenemedi.",
+          "forbidden": "Mevcut erişiminizle üyelik durumunuzu görüntüleyemezsiniz."
+        }
       }
     },
     "staff": {

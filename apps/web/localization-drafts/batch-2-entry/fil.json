@@ -874,6 +874,43 @@
           },
           "poweredBy": "Pinapagana ng Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Sentro ng Komunidad",
+        "description": "Ang pagiging miyembro mo sa Komunidad, balanse ng mga Puntos ng Komunidad at kamakailang aktibidad sa Komunidad.",
+        "points": {
+          "title": "Mga Puntos ng Komunidad",
+          "info": "May sariling talaan ang mga Puntos ng Komunidad, hiwalay sa mga loyalty point na ibinibigay ng bawat negosyo.",
+          "balanceHint": "Ang kasalukuyan mong balanse ayon mismo sa talaan.",
+          "noAccount": "Wala pang nakatalang account ng mga Puntos ng Komunidad para sa iyo.",
+          "unavailable": "Hindi ma-load sa ngayon ang balanse mo.",
+          "forbidden": "Hindi mo makikita ang balanse gamit ang kasalukuyan mong access.",
+          "accountStatus": "Account ng mga puntos: {status}",
+          "accountSuspendedNote": "Suspendido ang account na ito. Ang nakatalang balanse ang ipinapakita."
+        },
+        "accountStatus": {
+          "active": "Aktibo",
+          "suspended": "Suspendido",
+          "closed": "Sarado"
+        },
+        "membership": {
+          "title": "Pagiging miyembro",
+          "status": {
+            "active": "Aktibong miyembro",
+            "left": "Umalis sa Komunidad",
+            "suspended": "Suspendido ang pagiging miyembro",
+            "absent": "Hindi miyembro",
+            "inactive": "Hindi aktibo, kailangang tanggapin ang mga tuntunin"
+          },
+          "activeOn": "Miyembro mula noong {date}",
+          "leftOn": "Umalis noong {date}",
+          "suspendedOn": "Sinuspinde noong {date}",
+          "absentHint": "Hindi ka pa sumasali sa Komunidad.",
+          "policyVersion": "Bersiyon ng patakaran {version}",
+          "unavailable": "Hindi ma-load sa ngayon ang katayuan ng pagiging miyembro mo.",
+          "forbidden": "Hindi mo makikita ang katayuan ng pagiging miyembro gamit ang kasalukuyan mong access."
+        }
       }
     },
     "staff": {

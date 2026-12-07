@@ -874,6 +874,43 @@
           },
           "poweredBy": "Powered by Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Community hub",
+        "description": "Your Community membership, Community Points balance and recent Community activity.",
+        "points": {
+          "title": "Community Points",
+          "info": "Community Points are kept in their own ledger, separate from the loyalty points each business gives you.",
+          "balanceHint": "Your current balance, exactly as recorded.",
+          "noAccount": "No Community Points account has been recorded for you yet.",
+          "unavailable": "Your balance could not be loaded right now.",
+          "forbidden": "Your balance is not available with your current access.",
+          "accountStatus": "Points account: {status}",
+          "accountSuspendedNote": "This points account is suspended. The balance shown is the recorded balance."
+        },
+        "accountStatus": {
+          "active": "Active",
+          "suspended": "Suspended",
+          "closed": "Closed"
+        },
+        "membership": {
+          "title": "Membership",
+          "status": {
+            "active": "Active member",
+            "left": "Left the Community",
+            "suspended": "Membership suspended",
+            "absent": "Not a member",
+            "inactive": "Inactive — acceptance required"
+          },
+          "activeOn": "Member since {date}",
+          "leftOn": "Left on {date}",
+          "suspendedOn": "Suspended on {date}",
+          "absentHint": "You have not joined the Community.",
+          "policyVersion": "Policy version {version}",
+          "unavailable": "Your membership status could not be loaded right now.",
+          "forbidden": "Your membership status is not available with your current access."
+        }
       }
     },
     "staff": {

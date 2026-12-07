@@ -874,6 +874,43 @@
           },
           "poweredBy": "由 Tentaship 提供技术支持"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "社区中心",
+        "description": "查看您的社区会员资格、社区积分余额和近期社区活动。",
+        "points": {
+          "title": "社区积分",
+          "info": "社区积分单独记账，与各商家发放的会员积分分开记录。",
+          "balanceHint": "当前余额以账本记录为准。",
+          "noAccount": "尚未为您登记社区积分账户。",
+          "unavailable": "暂时无法加载余额。",
+          "forbidden": "您当前的访问权限无法查看余额。",
+          "accountStatus": "积分账户：{status}",
+          "accountSuspendedNote": "此积分账户已暂停。显示的是账本中记录的余额。"
+        },
+        "accountStatus": {
+          "active": "有效",
+          "suspended": "已暂停",
+          "closed": "已关闭"
+        },
+        "membership": {
+          "title": "会员资格",
+          "status": {
+            "active": "有效会员",
+            "left": "已退出社区",
+            "suspended": "会员资格已暂停",
+            "absent": "非会员",
+            "inactive": "未生效，须接受条款"
+          },
+          "activeOn": "自 {date} 起成为会员",
+          "leftOn": "于 {date} 退出",
+          "suspendedOn": "于 {date} 暂停",
+          "absentHint": "您尚未加入社区。",
+          "policyVersion": "政策版本 {version}",
+          "unavailable": "暂时无法加载您的会员状态。",
+          "forbidden": "您当前的访问权限无法查看会员状态。"
+        }
       }
     },
     "staff": {

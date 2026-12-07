@@ -874,6 +874,43 @@
           },
           "poweredBy": "Com tecnologia Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Central da Comunidade",
+        "description": "Sua participação na Comunidade, saldo de Pontos da Comunidade e atividades recentes na Comunidade.",
+        "points": {
+          "title": "Pontos da Comunidade",
+          "info": "Os Pontos da Comunidade têm um registro próprio, separado dos pontos de fidelidade concedidos por cada empresa.",
+          "balanceHint": "Seu saldo atual, exatamente como registrado.",
+          "noAccount": "Ainda não há uma conta de Pontos da Comunidade registrada para você.",
+          "unavailable": "Não foi possível carregar seu saldo agora.",
+          "forbidden": "Seu saldo não está disponível com o acesso atual.",
+          "accountStatus": "Conta de pontos: {status}",
+          "accountSuspendedNote": "Esta conta de pontos está suspensa. O saldo mostrado é o saldo registrado."
+        },
+        "accountStatus": {
+          "active": "Ativa",
+          "suspended": "Suspensa",
+          "closed": "Encerrada"
+        },
+        "membership": {
+          "title": "Participação",
+          "status": {
+            "active": "Participante ativo",
+            "left": "Saiu da Comunidade",
+            "suspended": "Participação suspensa",
+            "absent": "Não participa",
+            "inactive": "Inativa, é preciso aceitar os termos"
+          },
+          "activeOn": "Participa desde {date}",
+          "leftOn": "Saiu em {date}",
+          "suspendedOn": "Suspensão em {date}",
+          "absentHint": "Você ainda não entrou na Comunidade.",
+          "policyVersion": "Versão da política {version}",
+          "unavailable": "Não foi possível carregar o status da sua participação agora.",
+          "forbidden": "O status da sua participação não está disponível com o acesso atual."
+        }
       }
     },
     "staff": {

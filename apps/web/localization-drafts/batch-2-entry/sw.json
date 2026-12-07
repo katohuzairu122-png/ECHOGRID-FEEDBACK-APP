@@ -874,6 +874,43 @@
           },
           "poweredBy": "Inaendeshwa na Tentaship"
         }
+      },
+      "community": {
+        "eyebrow": "Tentaship Community",
+        "title": "Kituo cha Jumuiya",
+        "description": "Uanachama wako wa Jumuiya, salio la Pointi za Jumuiya na shughuli za karibuni za Jumuiya.",
+        "points": {
+          "title": "Pointi za Jumuiya",
+          "info": "Pointi za Jumuiya zina daftari lake, tofauti na pointi za uaminifu unazopewa na kila biashara.",
+          "balanceHint": "Salio lako la sasa kama lilivyorekodiwa.",
+          "noAccount": "Bado hujaandikishiwa akaunti ya Pointi za Jumuiya.",
+          "unavailable": "Salio lako halikuweza kupakiwa kwa sasa.",
+          "forbidden": "Huwezi kuona salio kwa ruhusa zako za sasa.",
+          "accountStatus": "Akaunti ya pointi: {status}",
+          "accountSuspendedNote": "Akaunti hii ya pointi imesimamishwa. Salio lililoonyeshwa ni lile lililorekodiwa."
+        },
+        "accountStatus": {
+          "active": "Inatumika",
+          "suspended": "Imesimamishwa",
+          "closed": "Imefungwa"
+        },
+        "membership": {
+          "title": "Uanachama",
+          "status": {
+            "active": "Mwanachama hai",
+            "left": "Umeondoka katika Jumuiya",
+            "suspended": "Uanachama umesimamishwa",
+            "absent": "Si mwanachama",
+            "inactive": "Hautumiki, lazima ukubali masharti"
+          },
+          "activeOn": "Mwanachama tangu {date}",
+          "leftOn": "Uliondoka tarehe {date}",
+          "suspendedOn": "Ulisimamishwa tarehe {date}",
+          "absentHint": "Bado hujajiunga na Jumuiya.",
+          "policyVersion": "Toleo {version} la sera",
+          "unavailable": "Hali ya uanachama wako haikuweza kupakiwa kwa sasa.",
+          "forbidden": "Huwezi kuona hali ya uanachama kwa ruhusa zako za sasa."
+        }
       }
     },
     "staff": {

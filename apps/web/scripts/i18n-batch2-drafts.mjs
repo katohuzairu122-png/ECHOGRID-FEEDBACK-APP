@@ -20,6 +20,7 @@ const scripts = {
 const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
+const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
   ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
@@ -33,6 +34,8 @@ const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
 ]);
+// The approved feature name is invariant, not untranslated interface copy.
+const invariantBrandCopy = new Map([[`${community}.eyebrow`, 'Tentaship Community']]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const displayNameCharacterCopy = new Set([
   `${customer}.profile.displayNameHint`,
@@ -60,6 +63,9 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${community}.points.accountStatus`, 'status'],
+  ...['activeOn', 'leftOn', 'suspendedOn'].map((key) => [`${community}.membership.${key}`, 'date']),
+  [`${community}.membership.policyVersion`, ['version']],
   [`${programme}.offpeak.multiplier`, 'multiplier'],
   [`${programme}.offpeak.bonus`, 'signedPoints'],
   [`${programme}.offpeak.until`, 'date'],
@@ -224,6 +230,10 @@ export function validateDraft(locale, draft, source) {
         errors.push(`${locale}:${key}: missing or blank message`);
         continue;
       }
+      if (invariantBrandCopy.has(key)) {
+        if (original !== invariantBrandCopy.get(key) || value !== original) errors.push(`${locale}:${key}: protected feature name changed`);
+        continue;
+      }
       if (invariantSymbols.has(key)) {
         if (original !== invariantSymbols.get(key) || value !== original) errors.push(`${locale}:${key}: invariant symbol changed`);
         continue;
@@ -274,6 +284,8 @@ export function readEntryReview() {
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
+    community: Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership']
+      .map((key) => [key, messages.loyalty.customer.community[key]])),
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
@@ -370,7 +382,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{time}', `<bdi>${escape(example)}</bdi>`);
     }
     if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
-    if (contract === 'status') sample = sample.replace('{status}', `<bdi>${escape(messages.continuation.status.active)}</bdi>`);
+    if (contract === 'status') {
+      const status = prefix === community ? messages.accountStatus.suspended : messages.continuation.status.active;
+      sample = sample.replace('{status}', `<bdi>${escape(status)}</bdi>`);
+    }
     if (contract === 'machineReward') {
       sample = sample.replace('&lt;machine&gt;{code}&lt;/machine&gt;', '<bdi dir="ltr">DEMO-R48Q</bdi>')
         .replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
@@ -389,7 +404,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
-        const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward' };
+        const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1' };
         const example = labels[arg] ?? fmt.format(values[arg]);
         sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
       }
@@ -491,6 +506,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.qrPage, `${customer}.qrPage`, 'data-customer-qr-page-copy', account.qrPage.title, locale)}
       <hr>${renderReviewCopy(account.qrActivity, `${customer}.qrActivity`, 'data-customer-qr-activity-copy', account.qrActivity.title, locale)}
       <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
+      <hr>${renderReviewCopy(account.community, community, 'data-customer-community-copy', account.community.eyebrow, locale)}
       <hr>${renderReviewCopy(account.businessDashboard, `${customer}.businessDashboard`, 'data-customer-business-dashboard-copy', account.businessDashboard.backToWallet, locale)}
       <hr>${renderReviewCopy(account.scanBusiness, `${customer}.scanBusiness`, 'data-customer-scan-business-copy', account.scanBusiness.title, locale)}
       <hr>${renderReviewCopy(account.rewardWallet, `${customer}.rewardWallet`, 'data-reward-wallet-copy', account.rewardWallet.title, locale)}
