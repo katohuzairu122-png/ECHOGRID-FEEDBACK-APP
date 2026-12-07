@@ -712,6 +712,43 @@
       "rateLimited": "Çok fazla davet. Bir dakika sonra tekrar deneyin.",
       "branchRequired": "Müşteri davet etmeden önce hizmet verdiğiniz şubeyi seçin.",
       "unavailable": "Davet oluşturulamadı. Tekrar deneyin."
+    },
+    "dashboard": {
+      "title": "Kasa uygulaması",
+      "subtitle": "Telefon veya tablette müşterilere hizmet vermek için tasarlanan, ayrı oturum açma özelliğine sahip tezgâh uygulaması.",
+      "open": "Kasa uygulamasını aç",
+      "unavailable": "Kasa uygulaması bu ortamda henüz kullanılamıyor. Kullanıma açıldığında işletme sahibi veya platform yöneticisi size haber verecektir.",
+      "access": "Rolünüz kasa uygulamasına erişmenizi sağlar. Uygulamaya her zamanki personel e-postanız ve parolanızla giriş yapın.",
+      "noAccess": "Rolünüz müşterilere hizmet vermeyi içermediğinden kasa uygulamasına erişemezsiniz.",
+      "installTitle": "Cihaza yükle",
+      "installIntro": "Tezgahtaki cihazda kasa uygulamasını açın, ardından uygulama olarak açabilmek için yükleyin.",
+      "steps": {
+        "android": "Android (Chrome): Kasa uygulamasını açın, menüye dokunun ve Uygulamayı yükle ya da Ana ekrana ekle’yi seçin.",
+        "ios": "iPhone ve iPad (Safari): Kasa uygulamasını açın, Paylaş’a ve ardından Ana Ekrana Ekle’ye dokunun.",
+        "desktop": "Bilgisayar (Chrome veya Edge): Kasa uygulamasını açıp adres çubuğundaki yükleme simgesine tıklayın."
+      },
+      "unsupportedNote": "Tarayıcınız uygulama yükleyemiyorsa kasa uygulaması normal bir sekmede de çalışır.",
+      "ownerNote": "İşletme sahibi olarak ek kurulum veya onay gerekmeksizin kasa uygulamasını kullanıp yükleyebilirsiniz.",
+      "sessions": {
+        "title": "Etkin kasa oturumları",
+        "subtitle": "Bu işletme için kasa uygulamasında oturum açmış cihazlar.",
+        "empty": "Etkin kasa oturumu yok.",
+        "user": "Personel",
+        "branch": "Şube",
+        "branchWide": "Tüm şubeler",
+        "device": "Cihaz",
+        "noDevice": "Adı yok",
+        "lastActive": "Son etkinlik",
+        "expires": "Bitiş",
+        "revoke": "Oturumu kapat",
+        "revokeAll": "Tüm kasa cihazlarında oturumu kapat",
+        "confirmAll": "Bu işletmenin tüm kasa cihazlarında oturum kapatılsın mı? Personelin yeniden oturum açması gerekecek.",
+        "confirmOne": "Bu cihazda oturum kapatılsın mı?",
+        "revoked": "Kasa oturumu kapatıldı.",
+        "revokedAll": "Tüm kasa cihazlarında oturum kapatıldı.",
+        "failed": "Cihazdaki oturum kapatılamadı. Tekrar deneyin.",
+        "loadFailed": "Kasa oturumları yüklenemedi."
+      }
     }
   }
 }

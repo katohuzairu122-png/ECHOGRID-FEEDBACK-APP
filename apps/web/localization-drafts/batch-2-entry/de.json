@@ -712,6 +712,43 @@
       "rateLimited": "Zu viele Einladungen. Versuche es in einer Minute erneut.",
       "branchRequired": "Wähle zuerst die Filiale, in der du Kunden bedienst.",
       "unavailable": "Die Einladung konnte nicht erstellt werden. Versuche es erneut."
+    },
+    "dashboard": {
+      "title": "Kassen-App",
+      "subtitle": "Eine App für den Verkaufstresen auf Handy oder Tablet, mit eigener Anmeldung.",
+      "open": "Kassen-App öffnen",
+      "unavailable": "Die Kassen-App ist in dieser Umgebung noch nicht verfügbar. Der Inhaber oder die Plattformverwaltung informiert dich, sobald sie verfügbar ist.",
+      "access": "Deine Rolle erlaubt den Zugriff auf die Kassen-App. Melde dich dort mit deiner üblichen Mitarbeiter-E-Mail-Adresse und deinem Passwort an.",
+      "noAccess": "Deine Rolle umfasst keine Kundenbedienung. Die Kassen-App steht dir deshalb nicht zur Verfügung.",
+      "installTitle": "Auf einem Gerät installieren",
+      "installIntro": "Öffne die Kassen-App auf dem Kassengerät und installiere sie, damit sie sich wie eine App öffnen lässt.",
+      "steps": {
+        "android": "Android (Chrome): Öffne die Kassen-App, tippe auf das Menü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+        "ios": "iPhone und iPad (Safari): Öffne die Kassen-App, tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+        "desktop": "Computer (Chrome oder Edge): Öffne die Kassen-App und klicke in der Adressleiste auf das Installationssymbol."
+      },
+      "unsupportedNote": "Wenn dein Browser keine Apps installieren kann, funktioniert die Kassen-App weiterhin in einem normalen Browser-Tab.",
+      "ownerNote": "Als Inhaber kannst du die Kassen-App ohne weitere Einrichtung oder Genehmigung nutzen und installieren.",
+      "sessions": {
+        "title": "Aktive Kassensitzungen",
+        "subtitle": "Geräte, die für dieses Unternehmen gerade in der Kassen-App angemeldet sind.",
+        "empty": "Es sind keine Kassensitzungen aktiv.",
+        "user": "Mitarbeiter",
+        "branch": "Filiale",
+        "branchWide": "Alle Filialen",
+        "device": "Gerät",
+        "noDevice": "Ohne Namen",
+        "lastActive": "Zuletzt aktiv",
+        "expires": "Endet",
+        "revoke": "Abmelden",
+        "revokeAll": "Alle Kassengeräte abmelden",
+        "confirmAll": "Alle Kassengeräte dieses Unternehmens abmelden? Die Mitarbeiter müssen sich erneut anmelden.",
+        "confirmOne": "Dieses Gerät abmelden?",
+        "revoked": "Die Kassensitzung wurde abgemeldet.",
+        "revokedAll": "Alle Kassengeräte wurden abgemeldet.",
+        "failed": "Das Gerät konnte nicht abgemeldet werden. Versuche es erneut.",
+        "loadFailed": "Die Kassensitzungen konnten nicht geladen werden."
+      }
     }
   }
 }

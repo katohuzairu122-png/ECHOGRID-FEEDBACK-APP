@@ -712,6 +712,43 @@
       "rateLimited": "Napakaraming imbitasyon. Subukan ulit pagkalipas ng isang minuto.",
       "branchRequired": "Piliin ang sangay kung saan ka nagsisilbi bago mag-imbita ng customer.",
       "unavailable": "Hindi nagawa ang imbitasyon. Subukan ulit."
+    },
+    "dashboard": {
+      "title": "App ng cashier",
+      "subtitle": "App sa counter para mag-asikaso ng customer sa telepono o tablet, na may sariling pag-sign in.",
+      "open": "Buksan ang app ng cashier",
+      "unavailable": "Hindi pa available ang app ng cashier sa environment na ito. Sasabihin sa iyo ng may-ari o administrator ng platform kapag available na.",
+      "access": "May access ang tungkulin mo sa app ng cashier. Mag-sign in doon gamit ang karaniwan mong staff email at password.",
+      "noAccess": "Hindi kasama sa tungkulin mo ang pag-asikaso ng customer, kaya hindi mo magagamit ang app ng cashier.",
+      "installTitle": "I-install sa device",
+      "installIntro": "Buksan ang app ng cashier sa device ng counter, saka i-install ito para bumukas na parang app.",
+      "steps": {
+        "android": "Android (Chrome): buksan ang app ng cashier, i-tap ang menu at piliin ang I-install ang app o Idagdag sa Home Screen.",
+        "ios": "iPhone at iPad (Safari): buksan ang app ng cashier, i-tap ang Ibahagi, saka Idagdag sa Home Screen.",
+        "desktop": "Computer (Chrome o Edge): buksan ang app ng cashier at i-click ang icon ng pag-install sa address bar."
+      },
+      "unsupportedNote": "Kung hindi kayang mag-install ng app ng browser mo, gagana pa rin ang app ng cashier sa karaniwang tab.",
+      "ownerNote": "Bilang may-ari, magagamit at mai-install mo ang app ng cashier nang walang dagdag na setup o pag-apruba.",
+      "sessions": {
+        "title": "Mga aktibong sesyon ng cashier",
+        "subtitle": "Mga device na kasalukuyang naka-sign in sa app ng cashier ng negosyong ito.",
+        "empty": "Walang aktibong sesyon ng cashier.",
+        "user": "Miyembro ng staff",
+        "branch": "Sangay",
+        "branchWide": "Lahat ng sangay",
+        "device": "Device ng cashier",
+        "noDevice": "Walang pangalan",
+        "lastActive": "Huling aktibidad",
+        "expires": "Matatapos sa",
+        "revoke": "Mag-sign out",
+        "revokeAll": "I-sign out ang lahat ng device ng cashier",
+        "confirmAll": "I-sign out ang bawat device ng cashier ng negosyong ito? Kailangang mag-sign in ulit ang staff.",
+        "confirmOne": "I-sign out ang device na ito?",
+        "revoked": "Na-sign out na ang sesyon ng cashier.",
+        "revokedAll": "Na-sign out na ang lahat ng device ng cashier.",
+        "failed": "Hindi na-sign out ang device. Subukan ulit.",
+        "loadFailed": "Hindi na-load ang mga sesyon ng cashier."
+      }
     }
   }
 }

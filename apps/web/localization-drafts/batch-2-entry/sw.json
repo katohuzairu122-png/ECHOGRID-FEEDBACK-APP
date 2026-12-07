@@ -712,6 +712,43 @@
       "rateLimited": "Mialiko ni mingi mno. Jaribu tena baada ya dakika moja.",
       "branchRequired": "Chagua tawi unalohudumia kabla ya kumwalika mteja.",
       "unavailable": "Mwaliko haukuweza kuundwa. Jaribu tena."
+    },
+    "dashboard": {
+      "title": "Programu ya keshia",
+      "subtitle": "Programu ya kaunta ya kuhudumia wateja kwa simu au tableti, yenye njia yake ya kuingia.",
+      "open": "Fungua programu ya keshia",
+      "unavailable": "Programu ya keshia bado haipatikani katika mazingira haya. Mmiliki au msimamizi wa jukwaa atakujulisha itakapopatikana.",
+      "access": "Jukumu lako linakupa ufikiaji wa programu ya keshia. Ingia humo kwa barua pepe na nenosiri lako la kawaida la mfanyakazi.",
+      "noAccess": "Jukumu lako halijumuishi kuhudumia wateja, kwa hiyo huwezi kutumia programu ya keshia.",
+      "installTitle": "Sakinisha kwenye kifaa",
+      "installIntro": "Fungua programu ya keshia kwenye kifaa cha kaunta, kisha isakinishe ili ifunguke kama programu.",
+      "steps": {
+        "android": "Android (Chrome): fungua programu ya keshia, gusa menyu, kisha chagua Sakinisha programu au Ongeza kwenye skrini ya kwanza.",
+        "ios": "iPhone na iPad (Safari): fungua programu ya keshia, gusa Shiriki, kisha Ongeza kwenye skrini ya kwanza.",
+        "desktop": "Kompyuta (Chrome au Edge): fungua programu ya keshia na ubofye ikoni ya kusakinisha kwenye upau wa anwani."
+      },
+      "unsupportedNote": "Ikiwa kivinjari chako hakiwezi kusakinisha programu, programu ya keshia bado itafanya kazi katika kichupo cha kawaida.",
+      "ownerNote": "Kama mmiliki, unaweza kutumia na kusakinisha programu ya keshia bila usanidi au idhini ya ziada.",
+      "sessions": {
+        "title": "Vipindi vya keshia vinavyoendelea",
+        "subtitle": "Vifaa ambavyo kwa sasa vimeingia kwenye programu ya keshia ya biashara hii.",
+        "empty": "Hakuna vipindi vya keshia vinavyoendelea.",
+        "user": "Mfanyakazi",
+        "branch": "Tawi",
+        "branchWide": "Matawi yote",
+        "device": "Kifaa",
+        "noDevice": "Hakijapewa jina",
+        "lastActive": "Shughuli ya mwisho",
+        "expires": "Inaisha",
+        "revoke": "Ondoka",
+        "revokeAll": "Ondoa vifaa vyote vya keshia kwenye akaunti",
+        "confirmAll": "Ondoa vifaa vyote vya keshia vya biashara hii kwenye akaunti? Wafanyakazi watahitaji kuingia tena.",
+        "confirmOne": "Ondoa kifaa hiki kwenye akaunti?",
+        "revoked": "Kipindi cha keshia kimefungwa.",
+        "revokedAll": "Vifaa vyote vya keshia vimeondolewa kwenye akaunti.",
+        "failed": "Kifaa hakikuweza kuondolewa kwenye akaunti. Jaribu tena.",
+        "loadFailed": "Vipindi vya keshia havikuweza kupakiwa."
+      }
     }
   }
 }

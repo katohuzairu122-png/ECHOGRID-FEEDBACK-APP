@@ -712,6 +712,43 @@
       "rateLimited": "Terlalu banyak undangan. Coba lagi dalam satu menit.",
       "branchRequired": "Pilih cabang tempat Anda melayani sebelum mengundang pelanggan.",
       "unavailable": "Undangan tidak dapat dibuat. Coba lagi."
+    },
+    "dashboard": {
+      "title": "Aplikasi kasir",
+      "subtitle": "Aplikasi meja kasir khusus untuk melayani pelanggan lewat ponsel atau tablet, dengan proses masuk tersendiri.",
+      "open": "Buka aplikasi kasir",
+      "unavailable": "Aplikasi kasir belum tersedia di lingkungan ini. Pemilik atau administrator platform akan memberi tahu Anda saat aplikasi tersedia.",
+      "access": "Peran Anda memberi akses ke aplikasi kasir. Masuk dengan email dan kata sandi staf yang biasa Anda gunakan.",
+      "noAccess": "Peran Anda tidak mencakup pelayanan pelanggan, sehingga aplikasi kasir tidak tersedia untuk Anda.",
+      "installTitle": "Instal di perangkat",
+      "installIntro": "Buka aplikasi kasir di perangkat meja kasir, lalu instal agar dapat dibuka seperti aplikasi.",
+      "steps": {
+        "android": "Android (Chrome): buka aplikasi kasir, ketuk menu, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.",
+        "ios": "iPhone dan iPad (Safari): buka aplikasi kasir, ketuk Bagikan, lalu Tambah ke Layar Utama.",
+        "desktop": "Komputer (Chrome atau Edge): buka aplikasi kasir lalu klik ikon instal di bilah alamat."
+      },
+      "unsupportedNote": "Jika browser tidak dapat memasang aplikasi, aplikasi kasir tetap berfungsi di tab browser biasa.",
+      "ownerNote": "Sebagai pemilik, Anda dapat menggunakan dan menginstal aplikasi kasir tanpa pengaturan atau persetujuan tambahan.",
+      "sessions": {
+        "title": "Sesi kasir aktif",
+        "subtitle": "Perangkat yang sedang masuk ke aplikasi kasir untuk bisnis ini.",
+        "empty": "Tidak ada sesi kasir yang aktif.",
+        "user": "Anggota staf",
+        "branch": "Cabang",
+        "branchWide": "Semua cabang",
+        "device": "Perangkat",
+        "noDevice": "Belum diberi nama",
+        "lastActive": "Terakhir aktif",
+        "expires": "Berakhir",
+        "revoke": "Keluar",
+        "revokeAll": "Keluarkan semua perangkat kasir",
+        "confirmAll": "Akhiri sesi di semua perangkat kasir bisnis ini? Staf perlu masuk kembali.",
+        "confirmOne": "Akhiri sesi di perangkat ini?",
+        "revoked": "Sesi kasir telah diakhiri.",
+        "revokedAll": "Sesi di semua perangkat kasir telah diakhiri.",
+        "failed": "Sesi perangkat tidak dapat diakhiri. Coba lagi.",
+        "loadFailed": "Sesi kasir tidak dapat dimuat."
+      }
     }
   }
 }

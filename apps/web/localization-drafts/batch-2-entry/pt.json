@@ -712,6 +712,43 @@
       "rateLimited": "Convites demais. Tente novamente em um minuto.",
       "branchRequired": "Escolha a filial em que você está atendendo antes de convidar um cliente.",
       "unavailable": "Não foi possível criar o convite. Tente novamente."
+    },
+    "dashboard": {
+      "title": "App do caixa",
+      "subtitle": "Um app de balcão para atender clientes pelo celular ou tablet, com login próprio.",
+      "open": "Abrir app do caixa",
+      "unavailable": "O app do caixa ainda não está disponível neste ambiente. O proprietário ou administrador da plataforma avisará quando estiver disponível.",
+      "access": "Sua função dá acesso ao app do caixa. Entre nele com seu e-mail e sua senha de funcionário habituais.",
+      "noAccess": "Sua função não inclui atender clientes, por isso você não tem acesso ao app do caixa.",
+      "installTitle": "Instalar em um dispositivo",
+      "installIntro": "Abra o app do caixa no dispositivo do balcão e instale-o para poder abri-lo como aplicativo.",
+      "steps": {
+        "android": "Android (Chrome): abra o app do caixa, toque no menu e escolha Instalar app ou Adicionar à tela inicial.",
+        "ios": "iPhone e iPad (Safari): abra o app do caixa, toque em Compartilhar e depois em Adicionar à Tela de Início.",
+        "desktop": "Computador (Chrome ou Edge): abra o app do caixa e clique no ícone de instalação na barra de endereço."
+      },
+      "unsupportedNote": "Se o navegador não puder instalar apps, o app do caixa continuará funcionando em uma aba normal.",
+      "ownerNote": "Como proprietário, você pode usar e instalar o app do caixa sem configuração ou aprovação adicional.",
+      "sessions": {
+        "title": "Sessões ativas do caixa",
+        "subtitle": "Dispositivos conectados ao app do caixa desta empresa neste momento.",
+        "empty": "Não há sessões ativas do caixa.",
+        "user": "Funcionário",
+        "branch": "Filial",
+        "branchWide": "Todas as filiais",
+        "device": "Dispositivo",
+        "noDevice": "Sem nome",
+        "lastActive": "Última atividade",
+        "expires": "Termina em",
+        "revoke": "Sair",
+        "revokeAll": "Desconectar todos os dispositivos do caixa",
+        "confirmAll": "Desconectar todos os dispositivos do caixa desta empresa? Os funcionários precisarão entrar novamente.",
+        "confirmOne": "Desconectar este dispositivo?",
+        "revoked": "Sessão do caixa encerrada.",
+        "revokedAll": "Todos os dispositivos do caixa foram desconectados.",
+        "failed": "Não foi possível desconectar o dispositivo. Tente novamente.",
+        "loadFailed": "Não foi possível carregar as sessões do caixa."
+      }
     }
   }
 }

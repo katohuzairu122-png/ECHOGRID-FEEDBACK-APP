@@ -712,6 +712,43 @@
       "rateLimited": "Too many invitations. Try again in a minute.",
       "branchRequired": "Choose the branch you are serving at before inviting a customer.",
       "unavailable": "An invitation could not be created. Try again."
+    },
+    "dashboard": {
+      "title": "Cashier app",
+      "subtitle": "A focused counter app for serving customers on a phone or tablet, with its own sign-in.",
+      "open": "Open Cashier App",
+      "unavailable": "The cashier app is not available yet for this environment. Your owner or platform administrator will let you know when it is.",
+      "access": "Your role gives you access to the cashier app. Sign in there with your normal staff email and password.",
+      "noAccess": "Your role does not include serving customers, so the cashier app is not available to you.",
+      "installTitle": "Install it on a device",
+      "installIntro": "Open the cashier app on the counter device, then install it so it opens like an app.",
+      "steps": {
+        "android": "Android (Chrome): open the cashier app, then tap the menu and choose Install app or Add to Home screen.",
+        "ios": "iPhone and iPad (Safari): open the cashier app, tap Share, then Add to Home Screen.",
+        "desktop": "Computer (Chrome or Edge): open the cashier app and click the install icon in the address bar."
+      },
+      "unsupportedNote": "If your browser cannot install apps, the cashier app still works in a normal browser tab.",
+      "ownerNote": "As an owner you can use and install the cashier app without any extra setup or approval.",
+      "sessions": {
+        "title": "Active cashier sessions",
+        "subtitle": "Devices currently signed in to the cashier app for this business.",
+        "empty": "No cashier sessions are active.",
+        "user": "Staff member",
+        "branch": "Branch",
+        "branchWide": "All branches",
+        "device": "Device",
+        "noDevice": "Not named",
+        "lastActive": "Last active",
+        "expires": "Ends",
+        "revoke": "Sign out",
+        "revokeAll": "Sign out all cashier devices",
+        "confirmAll": "Sign out every cashier device for this business? Staff will need to sign in again.",
+        "confirmOne": "Sign this device out?",
+        "revoked": "Cashier session signed out.",
+        "revokedAll": "All cashier devices signed out.",
+        "failed": "Could not sign the device out. Try again.",
+        "loadFailed": "Could not load cashier sessions."
+      }
     }
   }
 }

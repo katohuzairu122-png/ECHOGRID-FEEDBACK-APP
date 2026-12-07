@@ -712,6 +712,43 @@
       "rateLimited": "邀请过多，请一分钟后重试。",
       "branchRequired": "邀请顾客前，请先选择你当前提供服务的门店。",
       "unavailable": "无法创建邀请，请重试。"
+    },
+    "dashboard": {
+      "title": "收银应用",
+      "subtitle": "专为柜台服务设计的手机和平板应用，使用独立的登录会话。",
+      "open": "打开收银应用",
+      "unavailable": "此环境暂未提供收银应用。可用时，商家所有者或平台管理员会通知你。",
+      "access": "你的角色可以使用收银应用。请用常用的员工邮箱和密码登录。",
+      "noAccess": "你的角色不包含顾客服务权限，因此无法使用收银应用。",
+      "installTitle": "安装到设备",
+      "installIntro": "请在柜台设备上打开收银应用并进行安装，以便像打开普通应用一样使用它。",
+      "steps": {
+        "android": "Android（Chrome）：打开收银应用，点击菜单，然后选择“安装应用”或“添加到主屏幕”。",
+        "ios": "iPhone 和 iPad（Safari）：打开收银应用，点击“分享”，然后选择“添加到主屏幕”。",
+        "desktop": "电脑（Chrome 或 Edge）：打开收银应用，然后点击地址栏中的安装图标。"
+      },
+      "unsupportedNote": "如果浏览器不支持安装应用，仍可在普通浏览器标签页中使用收银应用。",
+      "ownerNote": "作为商家所有者，你无需额外设置或审批即可使用和安装收银应用。",
+      "sessions": {
+        "title": "有效收银会话",
+        "subtitle": "当前已登录此商家收银应用的设备。",
+        "empty": "暂无有效收银会话。",
+        "user": "员工",
+        "branch": "门店",
+        "branchWide": "所有门店",
+        "device": "设备",
+        "noDevice": "未命名",
+        "lastActive": "上次活跃",
+        "expires": "结束时间",
+        "revoke": "退出登录",
+        "revokeAll": "退出所有收银设备",
+        "confirmAll": "要退出此商家的所有收银设备吗？员工需要重新登录。",
+        "confirmOne": "要退出此设备吗？",
+        "revoked": "收银会话已退出。",
+        "revokedAll": "所有收银设备均已退出。",
+        "failed": "无法退出此设备，请重试。",
+        "loadFailed": "无法加载收银会话。"
+      }
     }
   }
 }

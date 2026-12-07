@@ -21,6 +21,11 @@ const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
 const staffServe = 'loyalty.staff.serve';
+const cashierInstallReferences = new Map([
+  ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
+  ['cashier.dashboard.steps.ios', ['iPhone', 'iPad', 'Safari']],
+  ['cashier.dashboard.steps.desktop', ['Chrome', 'Edge']],
+]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const numericCopy = new Set([
   `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
@@ -147,6 +152,10 @@ export function validateDraft(locale, draft, source) {
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
+      const installReferences = cashierInstallReferences.get(key);
+      if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
+        errors.push(`${locale}:${key}: device or browser reference changed`);
+      }
       if (!script.test(value.replaceAll(brand, ''))) errors.push(`${locale}:${key}: expected script absent`);
     }
     for (const key of translated.keys()) if (!reference.has(key)) errors.push(`${locale}:${key}: unexpected key outside the review scope`);
@@ -164,6 +173,9 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
+  const dashboardOverview = Object.fromEntries(
+    Object.entries(messages.cashier.dashboard).filter(([key]) => !['activity', 'accounts', 'invitations'].includes(key)),
+  );
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -183,6 +195,7 @@ export function readEntryReview() {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
     redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
+    dashboard: dashboardOverview,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -374,6 +387,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.redeem, 'cashier.redeem', 'data-cashier-redeem-copy', draft.cashier.redeem.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.dashboard, 'cashier.dashboard', 'data-cashier-dashboard-copy', draft.cashier.dashboard.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

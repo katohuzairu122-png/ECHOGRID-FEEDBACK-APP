@@ -712,6 +712,43 @@
       "rateLimited": "Okuyita kuyitiridde obungi. Ddamu ogezeeko nga wayise eddakiika emu.",
       "branchRequired": "Londa ettabi ly’oweerezamu nga tonnayita kasitoma.",
       "unavailable": "Okuyita tekusobodde kukolebwa. Ddamu ogezeeko."
+    },
+    "dashboard": {
+      "title": "App ya kasiya",
+      "subtitle": "App ya ku kaunta ey’okuweereza bakasitoma ku ssimu oba tabuleti, ng’erina okuyingira kwayo.",
+      "open": "Ggulawo app ya kasiya",
+      "unavailable": "App ya kasiya tennaba kufunibwa mu mbeera eno. Nnannyini oba omuddukanya omukutu ajja kukutegeeza bw’eneeba efunibwa.",
+      "access": "Obuvunaanyizibwa bwo bukukkiriza okukozesa app ya kasiya. Yingira ng’okozesa emeyilo yo ey’omukozi n’ekigambo kyo eky’okuyingira.",
+      "noAccess": "Obuvunaanyizibwa bwo tebulimu kuweereza bakasitoma, n’olwekyo tosobola kukozesa app ya kasiya.",
+      "installTitle": "Teeka app ku kyuma",
+      "installIntro": "Ggulawo app ya kasiya ku kyuma kya kaunta, oluvannyuma giteeke eggukenga nga app.",
+      "steps": {
+        "android": "Android (Chrome): ggulawo app ya kasiya, nyiga menyu olonde Teeka app oba Okwongera ku Sikulini Enkulu.",
+        "ios": "iPhone ne iPad (Safari): ggulawo app ya kasiya, nyiga Gabana, oluvannyuma Okwongera ku Sikulini Enkulu.",
+        "desktop": "Kompyuta (Chrome oba Edge): ggulawo app ya kasiya, onyige akabonero ak’okuteeka app mu kabala ka endagiriro."
+      },
+      "unsupportedNote": "Bbulawuza yo bw’eba tesobola kuteeka app, app ya kasiya esigala ekola ku lupapula lwa bbulawuza olwa bulijjo.",
+      "ownerNote": "Nga nnannyini osobola okukozesa n’okuteeka app ya kasiya nga teweetaaga nteekateeka ndala oba lukusa lulala.",
+      "sessions": {
+        "title": "Entuula za kasiya ezikola",
+        "subtitle": "Ebyuma ebiyingidde mu app ya kasiya ey’ekitongole kino kati.",
+        "empty": "Tewali lutuula lwa kasiya lukola.",
+        "user": "Omukozi",
+        "branch": "Ettabi",
+        "branchWide": "Amatabi gonna",
+        "device": "Ekyuma",
+        "noDevice": "Tekinnatuumibwa linnya",
+        "lastActive": "Ekiseera ekisembayo okukola",
+        "expires": "Enkomerero",
+        "revoke": "Fuluma",
+        "revokeAll": "Fulumya ebyuma bya kasiya byonna",
+        "confirmAll": "Ofulumye ebyuma bya kasiya byonna eby’ekitongole kino? Abakozi bajja kwetaaga okuyingira nate.",
+        "confirmOne": "Ofulumye ekyuma kino?",
+        "revoked": "Olutuula lwa kasiya luggaddwa.",
+        "revokedAll": "Ebyuma bya kasiya byonna bifulumiziddwa.",
+        "failed": "Ekyuma tekisobodde kufulumizibwa. Ddamu ogezeeko.",
+        "loadFailed": "Entuula za kasiya tezisobodde kulagibwa."
+      }
     }
   }
 }
