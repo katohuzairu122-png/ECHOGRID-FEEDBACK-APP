@@ -42,7 +42,8 @@
       "surveys": "Mga survey",
       "back": "Bumalik",
       "platformConsole": "Console ng platform",
-      "businessConsole": "Console ng negosyo"
+      "businessConsole": "Console ng negosyo",
+      "unreadMessages": "{count, plural, one {# mensaheng hindi pa nababasa} other {# mensaheng hindi pa nababasa}}"
     },
     "theme": {
       "switchToDay": "Lumipat sa Day mode",
@@ -356,6 +357,65 @@
         "button": "Sumali sa loyalty program",
         "joining": "Sumasali…",
         "error": "Hindi makasali. Mag-sign in ulit o i-scan ulit ang QR code na ito."
+      },
+      "messages": {
+        "title": "Mga mensahe",
+        "emptyTitle": "Wala pang mensahe",
+        "emptyDescription": "Lalabas dito ang mga mensaheng ipinadala sa iyo ng staff.",
+        "inboxDescription": "Mga pag-uusap sa mga negosyo",
+        "noPreview": "Walang preview ng mensahe",
+        "unreadCount": "{count, plural, one {# hindi pa nababasa} other {# hindi pa nababasa}}",
+        "emptyPage": "Walang pag-uusap sa pahinang ito.",
+        "inboxPages": "Mga pahina ng pag-uusap",
+        "newerConversations": "Mas bagong mga pag-uusap",
+        "olderConversations": "Mas lumang mga pag-uusap",
+        "backToInbox": "Bumalik sa Mga Mensahe",
+        "threadPages": "Mga pahina ng kasaysayan ng mensahe",
+        "newerMessages": "Mas bagong mga mensahe",
+        "olderMessages": "Mas lumang mga mensahe",
+        "replyPlaceholder": "Mag-type ng sagot…",
+        "sending": "Ipinapadala…",
+        "send": "Ipadala",
+        "loadErrorTitle": "Hindi ma-load ang mga mensahe",
+        "loadUnavailable": "Pansamantalang hindi available ang mga mensahe. Subukan ulit.",
+        "loadRateLimited": "Masyadong maraming request. Maghintay nang hanggang isang minuto bago subukan ulit.",
+        "retry": "Subukan ulit",
+        "retryPending": "Sinusubukan ulit…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Mga mensahe",
+      "emptyTitle": "Wala pang mga pag-uusap",
+      "emptyDescription": "Magsimula ng pag-uusap sa isang miyembro mula sa listahan ng mga loyalty account.",
+      "unreadCount": "{count} hindi pa nababasa",
+      "thread": {
+        "backToList": "← Bumalik sa Mga Mensahe",
+        "emptyThread": "Wala pang mensahe. Batiin ang customer.",
+        "replyPlaceholder": "Mag-type ng mensahe…",
+        "sending": "Ipinapadala…",
+        "send": "Ipadala"
+      },
+      "unavailableTitle": "Hindi ma-load ang mga mensahe",
+      "unavailableDescription": "Nagkaproblema sa pag-load ng mga pag-uusap. Walang nabago. Subukan ulit.",
+      "forbiddenTitle": "Hindi available ang mga mensahe sa kasalukuyan mong access",
+      "forbiddenDescription": "Hilingin sa may-ari na suriin ang role mo o ang access mo sa branch.",
+      "retry": "Subukan ulit",
+      "newTitle": "Magsimula ng pag-uusap",
+      "newDescription": "Magpadala ng mensahe sa isang miyembro ng loyalty program mo. Mga customer na puwedeng kontakin lang ang nakalista.",
+      "searchLabel": "Maghanap ng mga miyembro ng loyalty program",
+      "searchPlaceholder": "Pangalan o numero ng telepono",
+      "searchSubmit": "Maghanap",
+      "startCta": "Simulan ang pag-uusap",
+      "openCta": "Buksan ang pag-uusap",
+      "noContactable": "Walang nakitang miyembro na puwedeng kontakin.",
+      "newUnavailable": "Hindi ma-load ang mga customer ngayon.",
+      "unnamedCustomer": "Kustomer",
+      "startError": {
+        "notContactable": "Hindi makontak ang customer na ito ngayon.",
+        "rateLimited": "Masyado nang maraming bagong pag-uusap ang sinimulan. Subukan ulit mamaya.",
+        "failed": "Hindi nasimulan ang pag-uusap. Subukan ulit."
       }
     }
   }

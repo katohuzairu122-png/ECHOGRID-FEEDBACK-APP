@@ -42,7 +42,8 @@
       "surveys": "Survei",
       "back": "Kembali",
       "platformConsole": "Konsol platform",
-      "businessConsole": "Konsol bisnis"
+      "businessConsole": "Konsol bisnis",
+      "unreadMessages": "{count, plural, other {# pesan belum dibaca}}"
     },
     "theme": {
       "switchToDay": "Beralih ke mode Siang",
@@ -356,6 +357,65 @@
         "button": "Bergabung dengan program loyalitas",
         "joining": "Sedang bergabung…",
         "error": "Tidak dapat bergabung. Masuk lagi atau coba pindai ulang kode QR ini."
+      },
+      "messages": {
+        "title": "Pesan",
+        "emptyTitle": "Belum ada pesan",
+        "emptyDescription": "Pesan yang dikirim staf kepada Anda akan muncul di sini.",
+        "inboxDescription": "Percakapan dengan bisnis",
+        "noPreview": "Tidak ada pratinjau pesan",
+        "unreadCount": "{count, plural, other {# belum dibaca}}",
+        "emptyPage": "Tidak ada percakapan di halaman ini.",
+        "inboxPages": "Halaman percakapan",
+        "newerConversations": "Percakapan lebih baru",
+        "olderConversations": "Percakapan lebih lama",
+        "backToInbox": "Kembali ke Pesan",
+        "threadPages": "Halaman riwayat pesan",
+        "newerMessages": "Pesan lebih baru",
+        "olderMessages": "Pesan lebih lama",
+        "replyPlaceholder": "Tulis balasan…",
+        "sending": "Mengirim…",
+        "send": "Kirim",
+        "loadErrorTitle": "Pesan tidak dapat dimuat",
+        "loadUnavailable": "Pesan sementara tidak tersedia. Coba lagi.",
+        "loadRateLimited": "Terlalu banyak permintaan. Tunggu hingga satu menit sebelum mencoba lagi.",
+        "retry": "Coba lagi",
+        "retryPending": "Mencoba lagi…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Pesan",
+      "emptyTitle": "Belum ada percakapan",
+      "emptyDescription": "Mulai percakapan dengan anggota dari daftar akun loyalitas.",
+      "unreadCount": "{count} belum dibaca",
+      "thread": {
+        "backToList": "← Kembali ke Pesan",
+        "emptyThread": "Belum ada pesan. Sapa pelanggan Anda.",
+        "replyPlaceholder": "Tulis pesan…",
+        "sending": "Mengirim…",
+        "send": "Kirim"
+      },
+      "unavailableTitle": "Pesan tidak dapat dimuat",
+      "unavailableDescription": "Terjadi masalah saat memuat percakapan. Tidak ada perubahan. Coba lagi.",
+      "forbiddenTitle": "Hak akses Anda saat ini tidak mengizinkan akses ke pesan",
+      "forbiddenDescription": "Minta pemilik bisnis meninjau peran atau akses cabang Anda.",
+      "retry": "Coba lagi",
+      "newTitle": "Mulai percakapan baru",
+      "newDescription": "Kirim pesan ke anggota program loyalitas bisnis Anda. Hanya pelanggan yang bisa dihubungi yang ditampilkan.",
+      "searchLabel": "Cari anggota program loyalitas",
+      "searchPlaceholder": "Nama atau nomor telepon",
+      "searchSubmit": "Cari",
+      "startCta": "Mulai percakapan",
+      "openCta": "Buka percakapan",
+      "noContactable": "Tidak ada anggota yang bisa dihubungi.",
+      "newUnavailable": "Pelanggan belum dapat dimuat.",
+      "unnamedCustomer": "Pelanggan",
+      "startError": {
+        "notContactable": "Pelanggan ini tidak dapat dihubungi sekarang.",
+        "rateLimited": "Terlalu banyak percakapan baru dimulai. Coba lagi nanti.",
+        "failed": "Percakapan tidak dapat dimulai. Coba lagi."
       }
     }
   }

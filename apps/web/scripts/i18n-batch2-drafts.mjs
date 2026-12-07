@@ -32,6 +32,9 @@ const structuredCopy = new Map([
   [`${customer}.accountRecovery.holdUntil`, 'date'],
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
   ['common.error.reference', 'digest'],
+  ['common.workspace.unreadMessages', 'countPlural'],
+  ['messaging.staff.unreadCount', 'count'],
+  [`${customer}.messages.unreadCount`, 'countPlural'],
   [`${customer}.login.codeSentDescription`, 'phone'],
   [`${customer}.phoneVerify.verifiedDescription`, 'phone'],
   [`${customer}.phoneVerify.codeDescription`, 'phone'],
@@ -44,10 +47,32 @@ const structuredCopy = new Map([
   [`${customer}.invite.alreadyMemberTitle`, 'businessName'],
 ]);
 
+// The two unread counts use one cardinal argument; leave other ICU shapes outside this contract.
+function parseCountPlural(value, locale) {
+  const match = value.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
+  if (!match) return null;
+  const body = match[1].trim();
+  const entries = [...body.matchAll(/(zero|one|two|few|many|other)\s*\{([^{}]+)\}/gu)];
+  let cursor = 0;
+  const forms = Object.create(null);
+  for (const entry of entries) {
+    const [full, category, text] = entry;
+    if (body.slice(cursor, entry.index).trim() !== '' || forms[category] || !plainText.test(text)
+      || (text.match(/#/gu) ?? []).length !== 1 || text.includes("'#")) return null;
+    forms[category] = text;
+    cursor = entry.index + full.length;
+  }
+  if (body.slice(cursor).trim() !== '') return null;
+  const rules = new Intl.PluralRules(locale);
+  if (!isDeepStrictEqual(Object.keys(forms).sort(), rules.resolvedOptions().pluralCategories.sort())) return null;
+  return { forms, rules };
+}
+
 // Only these explicit contracts are supported. Do not silently interpret new ICU syntax or arbitrary HTML.
-function validCopy(key, value) {
+function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
+  if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'legalLinks') {
     let text = value;
     for (const tag of ['terms', 'privacy']) {
@@ -84,8 +109,8 @@ export function validateDraft(locale, draft, source) {
         errors.push(`${locale}:${key}: missing or blank message`);
         continue;
       }
-      if (!validCopy(key, original)) errors.push(`en:${key}: source does not match the offline message contract`);
-      if (!validCopy(key, value)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
+      if (!validCopy(key, original, 'en')) errors.push(`en:${key}: source does not match the offline message contract`);
+      if (!validCopy(key, value, locale)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
@@ -106,10 +131,9 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const plainWorkspace = Object.fromEntries(Object.entries(messages.common.workspace).filter(([key]) => key !== 'unreadMessages'));
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
-    status: messages.common.status, workspace: plainWorkspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
+    status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
   }, auth: {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
     signup: messages.auth.signup, chooser: messages.auth.chooser,
@@ -118,7 +142,8 @@ export function readEntryReview() {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
-  } } };
+    messages: messages.loyalty.customer.messages,
+  } }, messaging: { staff: messages.messaging.staff } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
   if (!isDeepStrictEqual(source, scoped)) errors.push('English source changed; reconcile the reviewed snapshot and all drafts before proceeding.');
@@ -177,12 +202,20 @@ export function reportFullCoverage(review = readEntryReview()) {
 
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-function renderReviewCopy(messages, prefix, marker, heading) {
+function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
   function sampleCopy(key, value) {
     const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
+    if (contract === 'count') sample = sample.replace('{count}', '<bdi>5</bdi>');
+    if (contract === 'countPlural') {
+      const parsed = parseCountPlural(value, locale);
+      if (parsed) {
+        const fmt = new Intl.NumberFormat(locale);
+        sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
+      }
+    }
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (contract === 'name' || contract === 'businessName') {
@@ -273,7 +306,9 @@ export function renderEntryPreview(dossiers) {
       </div><hr><h3>${escape(language.label)}</h3>
       <p>${escape(language.search)} · ${escape(language.closeSearch)}</p>
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
-      <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink)}
+      <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
+      <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}
       <hr>${renderReviewCopy(account.login, `${customer}.login`, 'data-customer-phone-login-copy', account.login.title)}

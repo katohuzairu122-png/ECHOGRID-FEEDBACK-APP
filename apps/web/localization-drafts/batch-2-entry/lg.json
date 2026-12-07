@@ -42,7 +42,8 @@
       "surveys": "Ebibuuzo by'okunoonyereza",
       "back": "Ddayo",
       "platformConsole": "Ekifo ky'okuddukanya omukutu",
-      "businessConsole": "Ekifo ky'okuddukanya bizinensi"
+      "businessConsole": "Ekifo ky'okuddukanya bizinensi",
+      "unreadMessages": "{count, plural, one {Obubaka # obutasomeddwa} other {Obubaka # obutasomeddwa}}"
     },
     "theme": {
       "switchToDay": "Kyusa ogende ku ndabika y'emisana",
@@ -356,6 +357,65 @@
         "button": "Wegatte ku nteekateeka",
         "joining": "Weegatta…",
         "error": "Tekisobodde kwegatta. Ddamu okuyingira oba ddamu okusoma koodi eno eya QR."
+      },
+      "messages": {
+        "title": "Obubaka",
+        "emptyTitle": "Tewali bubaka kati",
+        "emptyDescription": "Abakozi bwe bakuweereza obubaka, bujja kulabika wano.",
+        "inboxDescription": "Emboozi ne bizinensi",
+        "noPreview": "Tewali kulaga kitundu kya bubaka",
+        "unreadCount": "{count, plural, one {# obutasomeddwa} other {# obutasomeddwa}}",
+        "emptyPage": "Tewali mboozi ku lupapula luno.",
+        "inboxPages": "Empapula z'emboozi",
+        "newerConversations": "Emboozi ezisinga obuggya",
+        "olderConversations": "Emboozi ezasooka",
+        "backToInbox": "Ddayo ku Bubaka",
+        "threadPages": "Empapula z'ebyafaayo by'obubaka",
+        "newerMessages": "Obubaka obusinga obuggya",
+        "olderMessages": "Obubaka obwasooka",
+        "replyPlaceholder": "Wandiika eky'okuddamu…",
+        "sending": "Tuweereza…",
+        "send": "Weereza",
+        "loadErrorTitle": "Obubaka tebusobodde kuggulwawo",
+        "loadUnavailable": "Obubaka tebusobola kulagibwa kati. Gezaako nate.",
+        "loadRateLimited": "Okusaba kuyitiridde. Lindako okutuuka ku ddakiika emu nga tonnagezaako nate.",
+        "retry": "Gezaako nate",
+        "retryPending": "Tugezaako nate…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Obubaka",
+      "emptyTitle": "Tewali mboozi n'omu kati",
+      "emptyDescription": "Tandika okwogera n'omunnamemba okuva ku lukalala lwa akawunti z'enteekateeka y'okusiima bakasitoma.",
+      "unreadCount": "Obutasomeddwa: {count}",
+      "thread": {
+        "backToList": "← Ddayo ku Bubaka",
+        "emptyThread": "Tewali bubaka kati. Lamusa kasitoma.",
+        "replyPlaceholder": "Wandiika obubaka…",
+        "sending": "Tuweereza…",
+        "send": "Weereza"
+      },
+      "unavailableTitle": "Obubaka tebusobodde kuggulwawo",
+      "unavailableDescription": "Wabaddewo ekizibu mu kuggulawo emboozi. Tewali kikyusiddwa. Gezaako nate.",
+      "forbiddenTitle": "Olukusa lw'olina kati terukukkiriza kulaba bubaka",
+      "forbiddenDescription": "Saba nnannyini bizinensi akebere obuvunaanyizibwa bwo oba olukusa lwo olw'ettabi.",
+      "retry": "Gezaako nate",
+      "newTitle": "Tandika emboozi",
+      "newDescription": "Weereza obubaka eri omunnamemba w'enteekateeka ya bizinensi yo. Ku lukalala kuliko bakasitoma bokka abasobola okufunibwa.",
+      "searchLabel": "Noonya bannamemba b'enteekateeka",
+      "searchPlaceholder": "Erinnya oba nnamba y'essimu",
+      "searchSubmit": "Noonya",
+      "startCta": "Tandika emboozi",
+      "openCta": "Ggulawo emboozi",
+      "noContactable": "Tewali munnamemba afuniddwa asobola okutuukirirwa.",
+      "newUnavailable": "Bakasitoma tebasobodde kulagibwa kati.",
+      "unnamedCustomer": "Kasitoma",
+      "startError": {
+        "notContactable": "Kasitoma ono tasobola kutuukirirwa kati.",
+        "rateLimited": "Emboozi empya nnyingi zitandikiddwa. Gezaako oluvannyuma.",
+        "failed": "Emboozi tesobodde kutandika. Gezaako nate."
       }
     }
   }

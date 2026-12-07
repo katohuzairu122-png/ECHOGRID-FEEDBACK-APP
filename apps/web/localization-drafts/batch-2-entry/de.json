@@ -42,7 +42,8 @@
       "surveys": "Umfragen",
       "back": "Zurück",
       "platformConsole": "Plattformkonsole",
-      "businessConsole": "Unternehmenskonsole"
+      "businessConsole": "Unternehmenskonsole",
+      "unreadMessages": "{count, plural, one {# ungelesene Nachricht} other {# ungelesene Nachrichten}}"
     },
     "theme": {
       "switchToDay": "Zum Tagmodus wechseln",
@@ -356,6 +357,65 @@
         "button": "Treueprogramm beitreten",
         "joining": "Beitritt läuft…",
         "error": "Der Beitritt war nicht möglich. Melden Sie sich erneut an oder versuchen Sie es noch einmal mit diesem QR-Code."
+      },
+      "messages": {
+        "title": "Nachrichten",
+        "emptyTitle": "Noch keine Nachrichten",
+        "emptyDescription": "Wenn Ihnen Mitarbeitende schreiben, erscheint die Nachricht hier.",
+        "inboxDescription": "Unterhaltungen mit Unternehmen",
+        "noPreview": "Keine Nachrichtenvorschau",
+        "unreadCount": "{count, plural, one {# ungelesen} other {# ungelesen}}",
+        "emptyPage": "Keine Unterhaltungen auf dieser Seite.",
+        "inboxPages": "Seiten der Unterhaltungsliste",
+        "newerConversations": "Neuere Unterhaltungen",
+        "olderConversations": "Ältere Unterhaltungen",
+        "backToInbox": "Zurück zu den Nachrichten",
+        "threadPages": "Seiten des Nachrichtenverlaufs",
+        "newerMessages": "Neuere Nachrichten",
+        "olderMessages": "Ältere Nachrichten",
+        "replyPlaceholder": "Antwort eingeben…",
+        "sending": "Wird gesendet…",
+        "send": "Senden",
+        "loadErrorTitle": "Nachrichten konnten nicht geladen werden",
+        "loadUnavailable": "Nachrichten sind vorübergehend nicht verfügbar. Versuchen Sie es erneut.",
+        "loadRateLimited": "Zu viele Anfragen. Warten Sie bis zu einer Minute, bevor Sie es erneut versuchen.",
+        "retry": "Erneut versuchen",
+        "retryPending": "Erneuter Versuch…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Nachrichten",
+      "emptyTitle": "Noch keine Unterhaltungen",
+      "emptyDescription": "Starten Sie in der Liste der Treuekonten eine Unterhaltung mit einem Mitglied.",
+      "unreadCount": "{count} ungelesen",
+      "thread": {
+        "backToList": "← Zurück zu den Nachrichten",
+        "emptyThread": "Noch keine Nachrichten. Sagen Sie Hallo.",
+        "replyPlaceholder": "Nachricht eingeben…",
+        "sending": "Wird gesendet…",
+        "send": "Senden"
+      },
+      "unavailableTitle": "Nachrichten konnten nicht geladen werden",
+      "unavailableDescription": "Beim Laden der Unterhaltungen ist ein Fehler aufgetreten. Es wurde nichts geändert. Versuchen Sie es erneut.",
+      "forbiddenTitle": "Ihre aktuellen Berechtigungen erlauben keinen Zugriff auf Nachrichten",
+      "forbiddenDescription": "Bitten Sie den Inhaber, Ihre Rolle oder Ihren Filialzugriff zu prüfen.",
+      "retry": "Erneut versuchen",
+      "newTitle": "Unterhaltung beginnen",
+      "newDescription": "Schreiben Sie einem Mitglied Ihres Treueprogramms. Es werden nur erreichbare Kunden angezeigt.",
+      "searchLabel": "Mitglieder des Treueprogramms suchen",
+      "searchPlaceholder": "Name oder Telefonnummer",
+      "searchSubmit": "Suchen",
+      "startCta": "Unterhaltung beginnen",
+      "openCta": "Unterhaltung öffnen",
+      "noContactable": "Keine erreichbaren Mitglieder gefunden.",
+      "newUnavailable": "Kunden konnten derzeit nicht geladen werden.",
+      "unnamedCustomer": "Kunde",
+      "startError": {
+        "notContactable": "Dieser Kunde kann gerade nicht kontaktiert werden.",
+        "rateLimited": "Zu viele neue Unterhaltungen begonnen. Versuchen Sie es später erneut.",
+        "failed": "Die Unterhaltung konnte nicht begonnen werden. Versuchen Sie es erneut."
       }
     }
   }

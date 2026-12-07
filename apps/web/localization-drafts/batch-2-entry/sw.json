@@ -42,7 +42,8 @@
       "surveys": "Dodoso",
       "back": "Rudi",
       "platformConsole": "Dashibodi ya usimamizi wa jukwaa",
-      "businessConsole": "Dashibodi ya biashara"
+      "businessConsole": "Dashibodi ya biashara",
+      "unreadMessages": "{count, plural, one {Ujumbe # ambao haujasomwa} other {Jumbe # ambazo hazijasomwa}}"
     },
     "theme": {
       "switchToDay": "Badili hadi mandhari ya mchana",
@@ -356,6 +357,65 @@
         "button": "Jiunge na mpango wa uaminifu",
         "joining": "Unajiunga…",
         "error": "Imeshindikana kujiunga. Ingia tena au changanua msimbo huu wa QR tena."
+      },
+      "messages": {
+        "title": "Ujumbe",
+        "emptyTitle": "Hakuna ujumbe bado",
+        "emptyDescription": "Wafanyakazi wakikutumia ujumbe, utaonekana hapa.",
+        "inboxDescription": "Mazungumzo na biashara",
+        "noPreview": "Hakuna hakikisho la ujumbe",
+        "unreadCount": "{count, plural, one {# haujasomwa} other {# hazijasomwa}}",
+        "emptyPage": "Hakuna mazungumzo kwenye ukurasa huu.",
+        "inboxPages": "Kurasa za mazungumzo",
+        "newerConversations": "Mazungumzo mapya zaidi",
+        "olderConversations": "Mazungumzo ya awali",
+        "backToInbox": "Rudi kwenye ujumbe",
+        "threadPages": "Kurasa za historia ya ujumbe",
+        "newerMessages": "Ujumbe mpya zaidi",
+        "olderMessages": "Ujumbe wa awali",
+        "replyPlaceholder": "Andika jibu…",
+        "sending": "Inatuma…",
+        "send": "Tuma",
+        "loadErrorTitle": "Ujumbe haukuweza kupakiwa",
+        "loadUnavailable": "Ujumbe haupatikani kwa muda. Jaribu tena.",
+        "loadRateLimited": "Maombi ni mengi mno. Subiri hadi dakika moja kabla ya kujaribu tena.",
+        "retry": "Jaribu tena",
+        "retryPending": "Inajaribu tena…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Ujumbe",
+      "emptyTitle": "Hakuna mazungumzo bado",
+      "emptyDescription": "Anzisha mazungumzo na mwanachama kutoka kwenye orodha ya akaunti za uaminifu.",
+      "unreadCount": "{count} haijasomwa",
+      "thread": {
+        "backToList": "← Rudi kwenye ujumbe",
+        "emptyThread": "Hakuna ujumbe bado. Msalimie mteja.",
+        "replyPlaceholder": "Andika ujumbe…",
+        "sending": "Inatuma…",
+        "send": "Tuma"
+      },
+      "unavailableTitle": "Ujumbe haukuweza kupakiwa",
+      "unavailableDescription": "Kulikuwa na tatizo wakati wa kupakia mazungumzo. Hakuna kilichobadilishwa. Jaribu tena.",
+      "forbiddenTitle": "Huna ruhusa ya kufikia ujumbe kwa sasa",
+      "forbiddenDescription": "Mwombe mmiliki wa biashara akague jukumu lako au ruhusa yako ya kufikia tawi.",
+      "retry": "Jaribu tena",
+      "newTitle": "Anzisha mazungumzo",
+      "newDescription": "Tuma ujumbe kwa mwanachama wa mpango wa uaminifu wa biashara yako. Orodha ina wateja ambao unaweza kuwasiliana nao pekee.",
+      "searchLabel": "Tafuta wanachama wa mpango wa uaminifu",
+      "searchPlaceholder": "Jina au nambari ya simu",
+      "searchSubmit": "Tafuta",
+      "startCta": "Anzisha mazungumzo",
+      "openCta": "Fungua mazungumzo",
+      "noContactable": "Hakuna mwanachama unayeweza kuwasiliana naye aliyepatikana.",
+      "newUnavailable": "Orodha ya wateja haikuweza kupakiwa kwa sasa.",
+      "unnamedCustomer": "Mteja",
+      "startError": {
+        "notContactable": "Mteja huyu hawezi kufikiwa sasa.",
+        "rateLimited": "Mazungumzo mengi mapya yameanzishwa. Jaribu tena baadaye.",
+        "failed": "Mazungumzo hayakuweza kuanzishwa. Jaribu tena."
       }
     }
   }

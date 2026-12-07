@@ -42,7 +42,8 @@
       "surveys": "Inquéritos",
       "back": "Voltar",
       "platformConsole": "Consola da plataforma",
-      "businessConsole": "Consola da empresa"
+      "businessConsole": "Consola da empresa",
+      "unreadMessages": "{count, plural, one {# mensagem por ler} many {# mensagens por ler} other {# mensagens por ler}}"
     },
     "theme": {
       "switchToDay": "Mudar para o modo Dia",
@@ -356,6 +357,65 @@
         "button": "Aderir ao programa",
         "joining": "A aderir…",
         "error": "Não foi possível aderir. Inicie sessão novamente ou volte a ler este código QR."
+      },
+      "messages": {
+        "title": "Mensagens",
+        "emptyTitle": "Ainda não há mensagens",
+        "emptyDescription": "As mensagens enviadas por funcionários aparecem aqui.",
+        "inboxDescription": "Conversas com empresas",
+        "noPreview": "Sem pré-visualização da mensagem",
+        "unreadCount": "{count, plural, one {# por ler} many {# por ler} other {# por ler}}",
+        "emptyPage": "Não há conversas nesta página.",
+        "inboxPages": "Páginas de conversas",
+        "newerConversations": "Conversas mais recentes",
+        "olderConversations": "Conversas mais antigas",
+        "backToInbox": "Voltar às mensagens",
+        "threadPages": "Páginas do histórico de mensagens",
+        "newerMessages": "Mensagens mais recentes",
+        "olderMessages": "Mensagens mais antigas",
+        "replyPlaceholder": "Escreva uma resposta…",
+        "sending": "A enviar…",
+        "send": "Enviar",
+        "loadErrorTitle": "Não foi possível carregar as mensagens",
+        "loadUnavailable": "As mensagens estão temporariamente indisponíveis. Tente novamente.",
+        "loadRateLimited": "Demasiados pedidos. Aguarde até um minuto antes de tentar novamente.",
+        "retry": "Tentar novamente",
+        "retryPending": "A tentar novamente…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Mensagens",
+      "emptyTitle": "Ainda não há conversas",
+      "emptyDescription": "Inicie uma conversa com um membro na lista de contas de fidelização.",
+      "unreadCount": "{count} por ler",
+      "thread": {
+        "backToList": "← Voltar às mensagens",
+        "emptyThread": "Ainda não há mensagens. Diga olá.",
+        "replyPlaceholder": "Escreva uma mensagem…",
+        "sending": "A enviar…",
+        "send": "Enviar"
+      },
+      "unavailableTitle": "Não foi possível carregar as mensagens",
+      "unavailableDescription": "Ocorreu um erro ao carregar as conversas. Não foi feita nenhuma alteração. Tente novamente.",
+      "forbiddenTitle": "As suas permissões atuais não dão acesso às mensagens",
+      "forbiddenDescription": "Peça ao proprietário da empresa para verificar a sua função ou o acesso à filial.",
+      "retry": "Tentar novamente",
+      "newTitle": "Iniciar uma conversa",
+      "newDescription": "Envie uma mensagem a um membro do seu programa de fidelização. Só aparecem clientes que podem ser contactados.",
+      "searchLabel": "Pesquisar membros do programa",
+      "searchPlaceholder": "Nome ou telefone",
+      "searchSubmit": "Pesquisar",
+      "startCta": "Iniciar conversa",
+      "openCta": "Abrir conversa",
+      "noContactable": "Não foram encontrados membros que possam ser contactados.",
+      "newUnavailable": "Não foi possível carregar os clientes neste momento.",
+      "unnamedCustomer": "Cliente",
+      "startError": {
+        "notContactable": "Não é possível contactar este cliente neste momento.",
+        "rateLimited": "Foram iniciadas demasiadas conversas. Tente novamente mais tarde.",
+        "failed": "Não foi possível iniciar a conversa. Tente novamente."
       }
     }
   }

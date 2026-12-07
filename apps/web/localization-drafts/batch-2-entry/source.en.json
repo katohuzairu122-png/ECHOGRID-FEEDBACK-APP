@@ -42,7 +42,8 @@
       "surveys": "Surveys",
       "back": "Back",
       "platformConsole": "Platform console",
-      "businessConsole": "Business console"
+      "businessConsole": "Business console",
+      "unreadMessages": "{count, plural, one {# unread message} other {# unread messages}}"
     },
     "theme": {
       "switchToDay": "Switch to Day mode",
@@ -356,6 +357,65 @@
         "button": "Join loyalty",
         "joining": "Joining…",
         "error": "Unable to join. Sign in again or retry this QR."
+      },
+      "messages": {
+        "title": "Messages",
+        "emptyTitle": "No messages yet",
+        "emptyDescription": "When staff sends you a message, it will show up here.",
+        "inboxDescription": "Conversations with businesses",
+        "noPreview": "No message preview",
+        "unreadCount": "{count, plural, one {# unread} other {# unread}}",
+        "emptyPage": "No conversations on this page.",
+        "inboxPages": "Conversation pages",
+        "newerConversations": "Newer conversations",
+        "olderConversations": "Older conversations",
+        "backToInbox": "Back to Messages",
+        "threadPages": "Message history pages",
+        "newerMessages": "Newer messages",
+        "olderMessages": "Older messages",
+        "replyPlaceholder": "Type a reply…",
+        "sending": "Sending…",
+        "send": "Send",
+        "loadErrorTitle": "Could not load messages",
+        "loadUnavailable": "Messages are temporarily unavailable. Please try again.",
+        "loadRateLimited": "Too many requests. Please wait up to a minute before retrying.",
+        "retry": "Retry",
+        "retryPending": "Retrying…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Messages",
+      "emptyTitle": "No conversations yet",
+      "emptyDescription": "Start a conversation with a loyalty member from the Loyalty accounts list.",
+      "unreadCount": "{count} unread",
+      "thread": {
+        "backToList": "← Back to Messages",
+        "emptyThread": "No messages yet -- say hello.",
+        "replyPlaceholder": "Type a message…",
+        "sending": "Sending…",
+        "send": "Send"
+      },
+      "unavailableTitle": "Messages could not be loaded",
+      "unavailableDescription": "Something went wrong while loading your conversations. Nothing was changed. Try again.",
+      "forbiddenTitle": "Messages are not available with your current access",
+      "forbiddenDescription": "Ask a business owner to review your role or branch access.",
+      "retry": "Try again",
+      "newTitle": "Start a conversation",
+      "newDescription": "Message a loyal customer of your business. Only customers who can be contacted are listed.",
+      "searchLabel": "Search loyal customers",
+      "searchPlaceholder": "Name or phone",
+      "searchSubmit": "Search",
+      "startCta": "Start conversation",
+      "openCta": "Open conversation",
+      "noContactable": "No contactable loyal customers found.",
+      "newUnavailable": "Customers could not be loaded right now.",
+      "unnamedCustomer": "Customer",
+      "startError": {
+        "notContactable": "This customer cannot be contacted right now.",
+        "rateLimited": "Too many new conversations started. Please try again later.",
+        "failed": "The conversation could not be started. Please try again."
       }
     }
   }

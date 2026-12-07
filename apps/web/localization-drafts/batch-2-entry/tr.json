@@ -42,7 +42,8 @@
       "surveys": "Anketler",
       "back": "Geri",
       "platformConsole": "Platform konsolu",
-      "businessConsole": "İşletme konsolu"
+      "businessConsole": "İşletme konsolu",
+      "unreadMessages": "{count, plural, one {# okunmamış mesaj} other {# okunmamış mesaj}}"
     },
     "theme": {
       "switchToDay": "Gündüz moduna geç",
@@ -356,6 +357,65 @@
         "button": "Sadakat programına katıl",
         "joining": "Katılınıyor…",
         "error": "Katılım tamamlanamadı. Yeniden oturum açın veya bu QR kodunu tekrar tarayın."
+      },
+      "messages": {
+        "title": "Mesajlar",
+        "emptyTitle": "Henüz mesaj yok",
+        "emptyDescription": "Görevliler size mesaj gönderdiğinde burada görünecek.",
+        "inboxDescription": "İşletmelerle görüşmeler",
+        "noPreview": "Mesaj önizlemesi yok",
+        "unreadCount": "{count, plural, one {# okunmamış} other {# okunmamış}}",
+        "emptyPage": "Bu sayfada görüşme yok.",
+        "inboxPages": "Görüşme sayfaları",
+        "newerConversations": "Daha yeni görüşmeler",
+        "olderConversations": "Daha eski görüşmeler",
+        "backToInbox": "Mesajlara dön",
+        "threadPages": "Mesaj geçmişi sayfaları",
+        "newerMessages": "Daha yeni mesajlar",
+        "olderMessages": "Daha eski mesajlar",
+        "replyPlaceholder": "Yanıt yazın…",
+        "sending": "Gönderiliyor…",
+        "send": "Gönder",
+        "loadErrorTitle": "Mesajlar yüklenemedi",
+        "loadUnavailable": "Mesajlar geçici olarak kullanılamıyor. Yeniden deneyin.",
+        "loadRateLimited": "Çok fazla istek var. Yeniden denemeden önce bir dakikaya kadar bekleyin.",
+        "retry": "Yeniden dene",
+        "retryPending": "Yeniden deneniyor…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "Mesajlar",
+      "emptyTitle": "Henüz görüşme yok",
+      "emptyDescription": "Sadakat hesapları listesinden bir üyeyle görüşme başlatın.",
+      "unreadCount": "Okunmamış: {count}",
+      "thread": {
+        "backToList": "← Mesajlara dön",
+        "emptyThread": "Henüz mesaj yok. Merhaba deyin.",
+        "replyPlaceholder": "Mesaj yazın…",
+        "sending": "Gönderiliyor…",
+        "send": "Gönder"
+      },
+      "unavailableTitle": "Mesajlar yüklenemedi",
+      "unavailableDescription": "Görüşmeler yüklenirken bir sorun oluştu. Hiçbir şey değişmedi. Yeniden deneyin.",
+      "forbiddenTitle": "Mevcut erişim izninizle mesajları göremezsiniz",
+      "forbiddenDescription": "İşletme sahibinden rolünüzü veya şube erişiminizi incelemesini isteyin.",
+      "retry": "Yeniden dene",
+      "newTitle": "Bir görüşme başlatın",
+      "newDescription": "İşletmenizin sadakat programı üyesine mesaj gönderin. Yalnızca iletişime geçilebilen müşteriler listelenir.",
+      "searchLabel": "Sadakat programı üyelerini ara",
+      "searchPlaceholder": "Ad veya telefon",
+      "searchSubmit": "Ara",
+      "startCta": "Görüşme başlat",
+      "openCta": "Görüşmeyi aç",
+      "noContactable": "İletişime geçilebilecek üye bulunamadı.",
+      "newUnavailable": "Müşteriler şu anda yüklenemedi.",
+      "unnamedCustomer": "Müşteri",
+      "startError": {
+        "notContactable": "Şu anda bu müşteriyle iletişime geçilemez.",
+        "rateLimited": "Çok fazla yeni görüşme başlatıldı. Daha sonra yeniden deneyin.",
+        "failed": "Görüşme başlatılamadı. Yeniden deneyin."
       }
     }
   }

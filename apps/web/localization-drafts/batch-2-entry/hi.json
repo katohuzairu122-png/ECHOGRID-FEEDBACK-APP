@@ -42,7 +42,8 @@
       "surveys": "सर्वे",
       "back": "वापस जाएँ",
       "platformConsole": "प्लैटफ़ॉर्म कंसोल",
-      "businessConsole": "व्यावसायिक कंसोल"
+      "businessConsole": "व्यावसायिक कंसोल",
+      "unreadMessages": "{count, plural, one {# अपठित मैसेज} other {# अपठित मैसेज}}"
     },
     "theme": {
       "switchToDay": "डे मोड चालू करें",
@@ -356,6 +357,65 @@
         "button": "लॉयल्टी कार्यक्रम से जुड़ें",
         "joining": "जुड़ रहे हैं…",
         "error": "शामिल नहीं हो सके। फिर से साइन इन करें या इस QR को दोबारा स्कैन करें।"
+      },
+      "messages": {
+        "title": "मैसेज",
+        "emptyTitle": "अभी कोई मैसेज नहीं है",
+        "emptyDescription": "जब कर्मचारी आपको मैसेज भेजेंगे, तो वह यहाँ दिखेगा।",
+        "inboxDescription": "व्यवसायों के साथ बातचीत",
+        "noPreview": "मैसेज का पूर्वावलोकन उपलब्ध नहीं है",
+        "unreadCount": "{count, plural, one {# अपठित} other {# अपठित}}",
+        "emptyPage": "इस पेज पर कोई बातचीत नहीं है।",
+        "inboxPages": "बातचीत के पेज",
+        "newerConversations": "नई बातचीत",
+        "olderConversations": "पुरानी बातचीत",
+        "backToInbox": "मैसेज पर वापस जाएँ",
+        "threadPages": "मैसेज इतिहास के पेज",
+        "newerMessages": "नए मैसेज",
+        "olderMessages": "पुराने मैसेज",
+        "replyPlaceholder": "जवाब लिखें…",
+        "sending": "भेजा जा रहा है…",
+        "send": "भेजें",
+        "loadErrorTitle": "मैसेज लोड नहीं हो सके",
+        "loadUnavailable": "मैसेज अस्थायी रूप से उपलब्ध नहीं हैं। फिर से कोशिश करें।",
+        "loadRateLimited": "बहुत ज़्यादा अनुरोध हैं। फिर कोशिश करने से पहले एक मिनट तक रुकें।",
+        "retry": "फिर कोशिश करें",
+        "retryPending": "फिर से कोशिश हो रही है…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "मैसेज",
+      "emptyTitle": "अभी कोई बातचीत नहीं है",
+      "emptyDescription": "लॉयल्टी खातों की सूची से किसी सदस्य के साथ बातचीत शुरू करें।",
+      "unreadCount": "{count} अपठित",
+      "thread": {
+        "backToList": "← मैसेज पर वापस जाएँ",
+        "emptyThread": "अभी कोई मैसेज नहीं है। नमस्ते कहकर शुरुआत करें।",
+        "replyPlaceholder": "मैसेज लिखें…",
+        "sending": "भेजा जा रहा है…",
+        "send": "भेजें"
+      },
+      "unavailableTitle": "मैसेज लोड नहीं हो सके",
+      "unavailableDescription": "बातचीत लोड करते समय समस्या हुई। कुछ भी नहीं बदला। फिर से कोशिश करें।",
+      "forbiddenTitle": "आपकी मौजूदा अनुमति से मैसेज नहीं देखे जा सकते",
+      "forbiddenDescription": "व्यवसाय के मालिक से अपनी भूमिका या शाखा की पहुँच की जाँच करने के लिए कहें।",
+      "retry": "फिर से कोशिश करें",
+      "newTitle": "बातचीत शुरू करें",
+      "newDescription": "अपने व्यवसाय के लॉयल्टी सदस्य को मैसेज भेजें। सूची में सिर्फ़ वे ग्राहक हैं जिनसे संपर्क किया जा सकता है।",
+      "searchLabel": "लॉयल्टी सदस्य खोजें",
+      "searchPlaceholder": "नाम या फ़ोन नंबर",
+      "searchSubmit": "खोजें",
+      "startCta": "बातचीत शुरू करें",
+      "openCta": "बातचीत खोलें",
+      "noContactable": "संपर्क के लिए कोई लॉयल्टी सदस्य नहीं मिला।",
+      "newUnavailable": "ग्राहक सूची अभी लोड नहीं हो सकी।",
+      "unnamedCustomer": "ग्राहक",
+      "startError": {
+        "notContactable": "अभी इस ग्राहक से संपर्क नहीं किया जा सकता।",
+        "rateLimited": "बहुत सारी नई बातचीत शुरू की गई हैं। बाद में फिर से कोशिश करें।",
+        "failed": "बातचीत शुरू नहीं हो सकी। फिर से कोशिश करें।"
       }
     }
   }

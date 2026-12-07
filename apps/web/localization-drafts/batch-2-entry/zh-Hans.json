@@ -42,7 +42,8 @@
       "surveys": "问卷",
       "back": "返回",
       "platformConsole": "平台管理控制台",
-      "businessConsole": "企业控制台"
+      "businessConsole": "企业控制台",
+      "unreadMessages": "{count, plural, other {# 条未读消息}}"
     },
     "theme": {
       "switchToDay": "切换到日间模式",
@@ -356,6 +357,65 @@
         "button": "加入会员计划",
         "joining": "正在加入…",
         "error": "无法加入。请重新登录或再次扫描此二维码。"
+      },
+      "messages": {
+        "title": "消息",
+        "emptyTitle": "暂无消息",
+        "emptyDescription": "工作人员给您发送的消息会在这里显示。",
+        "inboxDescription": "与商家的对话",
+        "noPreview": "没有消息预览",
+        "unreadCount": "{count, plural, other {# 条未读}}",
+        "emptyPage": "此页没有对话。",
+        "inboxPages": "对话页码",
+        "newerConversations": "较新的对话",
+        "olderConversations": "较早的对话",
+        "backToInbox": "返回消息列表",
+        "threadPages": "消息记录页码",
+        "newerMessages": "较新的消息",
+        "olderMessages": "较早的消息",
+        "replyPlaceholder": "输入回复…",
+        "sending": "正在发送…",
+        "send": "发送",
+        "loadErrorTitle": "无法加载消息",
+        "loadUnavailable": "消息暂时不可用，请重试。",
+        "loadRateLimited": "请求过多，请等待最多一分钟再重试。",
+        "retry": "重试",
+        "retryPending": "正在重试…"
+      }
+    }
+  },
+  "messaging": {
+    "staff": {
+      "title": "消息",
+      "emptyTitle": "暂无对话",
+      "emptyDescription": "从会员账户列表中选择一位会员，开始对话。",
+      "unreadCount": "{count} 条未读",
+      "thread": {
+        "backToList": "← 返回消息列表",
+        "emptyThread": "还没有消息，打个招呼吧。",
+        "replyPlaceholder": "输入消息…",
+        "sending": "正在发送…",
+        "send": "发送"
+      },
+      "unavailableTitle": "无法加载消息",
+      "unavailableDescription": "加载对话时出现问题。未进行任何更改，请重试。",
+      "forbiddenTitle": "您当前的权限无法访问消息",
+      "forbiddenDescription": "请让企业所有者检查您的角色或分店访问权限。",
+      "retry": "重试",
+      "newTitle": "发起对话",
+      "newDescription": "给本企业的会员顾客发送消息。列表只显示可以联系的顾客。",
+      "searchLabel": "搜索会员顾客",
+      "searchPlaceholder": "姓名或电话号码",
+      "searchSubmit": "搜索",
+      "startCta": "开始对话",
+      "openCta": "打开对话",
+      "noContactable": "没有找到可联系的会员顾客。",
+      "newUnavailable": "暂时无法加载顾客列表。",
+      "unnamedCustomer": "顾客",
+      "startError": {
+        "notContactable": "目前无法联系这位顾客。",
+        "rateLimited": "发起的新对话过多，请稍后重试。",
+        "failed": "无法发起对话，请重试。"
       }
     }
   }
