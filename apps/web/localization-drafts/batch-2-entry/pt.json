@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Pesquisa"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Atender clientes",
+        "subtitle": "Escaneie o código QR do cliente e escolha o que fazer. Escanear por si só não concede pontos nem resgata recompensas.",
+        "scan": "Escanear QR do cliente",
+        "stop": "Desligar câmera",
+        "scanning": "Aponte a câmera para o código QR do cliente.",
+        "unsupported": "Este navegador não permite escanear com a câmera. Digite o token do QR abaixo.",
+        "cameraDenied": "Não foi possível abrir a câmera. Permita o acesso à câmera ou digite o token do QR abaixo.",
+        "cameraRequesting": "Aguardando permissão para usar a câmera…",
+        "cameraMissing": "Nenhuma câmera foi encontrada. Use um leitor conectado ou o campo abaixo.",
+        "cameraUnavailable": "Não foi possível iniciar a câmera. Feche os outros apps que a utilizam e tente novamente ou use o campo abaixo.",
+        "viewfinder": "Imagem da câmera para escanear o código QR do cliente",
+        "counter": {
+          "callingCode": "Código do país",
+          "phonePlaceholder": "Digite o telefone do cliente",
+          "finding": "Buscando cliente…",
+          "international": "+"
+        },
+        "businessWide": "Acesso a toda a empresa",
+        "findCustomer": "Buscar cliente",
+        "scanHint": "Selecione Escanear para ler o código QR do cliente.",
+        "scanLarge": "Escanear",
+        "insecure": "A câmera precisa de uma conexão segura (HTTPS). Digite o token do QR abaixo.",
+        "scanField": "Buscar cliente: escaneie ou digite o telefone",
+        "scanFieldHint": "Use um leitor conectado ou a câmera, ou digite o telefone do cliente com o código do país (por exemplo, +15551234567) e pressione Enter.",
+        "branchLabel": "Local",
+        "loggedInAs": "Você está conectado como",
+        "errors": {
+          "session": "Sua sessão terminou. Entre novamente para continuar.",
+          "permission": "Sua função não permite esta ação. Se precisar, solicite acesso a um gerente.",
+          "branch": "Você não tem autorização para este local. Escolha um local onde trabalha.",
+          "invalidQr": "Este código QR expirou, foi substituído ou não foi reconhecido. Peça ao cliente para atualizar o código QR dele.",
+          "rateLimited": "Tentativas demais. Aguarde um momento e tente novamente.",
+          "unavailable": "O serviço está indisponível agora. Nada foi registrado. Tente novamente em instantes.",
+          "memberNotFound": "Nenhum membro encontrado com este telefone. Confira o número ou escaneie o código QR do cliente.",
+          "lookupExpired": "Esta busca expirou. Busque o cliente novamente.",
+          "lookupThrottled": "Muitas buscas não encontraram membros. Aguarde alguns minutos ou escaneie o código QR do cliente.",
+          "lookupCap": "O limite de compras registradas por telefone foi atingido. Escaneie o código QR do cliente.",
+          "phoneCountryCode": "Digite o telefone com o código do país, por exemplo, +15551234567.",
+          "unrecognizedInput": "Escaneie um código QR ou digite um telefone."
+        },
+        "lookup": {
+          "identified": "Identificado pelo telefone",
+          "phoneUnverifiedNotice": "Telefone não verificado. Confirme o nome com o cliente antes de continuar.",
+          "purchaseHeading": "Validar compra e conceder progresso de fidelidade",
+          "amount": "Valor da compra",
+          "confirmPurchase": "Confirmar compra verificada",
+          "noPurchase": "Não é possível registrar compras para este vínculo de fidelidade.",
+          "redemptionNote": "Para entregar a recompensa, é necessário o código QR do cliente. Escaneie-o para resgatar uma recompensa.",
+          "done": "Ação concluída. Busque o cliente novamente antes de fazer outra ação."
+        },
+        "cashierAppLink": "App do caixa: abrir ou instalar, sessões e contas de caixa",
+        "card": {
+          "add": "Adicionar",
+          "redeem": "Resgatar",
+          "actionCompleted": "Ação concluída. O cartão foi atualizado. Leia novamente o código QR antes de registrar outra compra.",
+          "refreshRequired": "Ação concluída, mas não foi possível atualizar o cartão. Escaneie novamente para ver o saldo atual.",
+          "title": "Cartão de membro",
+          "points": "Saldo de pontos",
+          "visits": "Visitas",
+          "lastVisit": "Última visita: {date}",
+          "rewardsTitle": "Recompensas resgatáveis",
+          "noRewards": "Esta empresa ainda não configurou recompensas.",
+          "cost": "{count} pontos",
+          "ready": "Disponível para resgate",
+          "needMore": "Faltam {count} pontos",
+          "notMemberTitle": "Ainda não é membro",
+          "notMemberBody": "Este cliente ainda não aderiu ao programa da empresa. Peça a ele para escanear o código QR da empresa e entrar no programa. Depois escaneie novamente o código do cliente."
+        },
+        "earned": {
+          "title": "Recompensas conquistadas",
+          "hint": "Recompensas que este cliente conquistou. Entregue o item e depois toque no botão. Cada recompensa só pode ser entregue uma vez.",
+          "handOver": "Entregar",
+          "expires": "Use até {date}"
+        },
+        "cameraPolicy": "As configurações de segurança do app bloqueiam a câmera nesta página. Recarregue a página ou abra o leitor pelo menu e tente novamente.",
+        "continuation": {
+          "membership": "Vínculo de fidelidade com esta empresa: {status}",
+          "noActions": "Nenhuma ação é permitida para este vínculo.",
+          "purchaseTitle": "Validar compra e conceder progresso de fidelidade",
+          "purchaseHint": "Confirme somente uma compra realizada. O progresso é calculado pelas regras de fidelidade já adotadas pela empresa.",
+          "amount": "Valor da compra",
+          "confirmPurchase": "Confirmar compra verificada",
+          "rewardTitle": "Resgatar uma recompensa de fidelidade emitida",
+          "rewardCode": "Código de recompensa do cliente",
+          "reviewReward": "Conferir recompensa",
+          "reviewedReward": "Código da recompensa emitida: <machine>{code}</machine>. Pontos de fidelidade usados: {points}.",
+          "confirmReward": "Confirmar entrega da recompensa",
+          "orphanNote": "A regularização de recompensas não vinculadas é um processo separado e exige consentimento. Peça ao cliente que autorize expressamente o acesso. Este escaneamento não revela recompensas não vinculadas.",
+          "return": "Voltar ao atendimento",
+          "status": {
+            "active": "ativo",
+            "none": "inativo"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Confirmar um resgate",
+        "description": "Digite o código que o cliente apresentar para entregar a recompensa."
+      },
+      "redeemForm": {
+        "codeLabel": "Código de resgate",
+        "lookingUp": "Buscando…",
+        "lookUp": "Buscar",
+        "pointsRedeemed": "{points} pontos resgatados",
+        "codePrefix": "Código {code}",
+        "confirmed": "Confirmado",
+        "confirming": "Confirmando…",
+        "confirmHandoff": "Confirmar entrega",
+        "confirmError": "Não foi possível confirmar este resgate."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Convites demais. Tente novamente em um minuto.",
       "branchRequired": "Escolha a filial em que você está atendendo antes de convidar um cliente.",
       "unavailable": "Não foi possível criar o convite. Tente novamente."
+    },
+    "dashboard": {
+      "title": "App do caixa",
+      "subtitle": "Um app de balcão para atender clientes pelo celular ou tablet, com login próprio.",
+      "open": "Abrir app do caixa",
+      "unavailable": "O app do caixa ainda não está disponível neste ambiente. O proprietário ou administrador da plataforma avisará quando estiver disponível.",
+      "access": "Sua função dá acesso ao app do caixa. Entre nele com seu e-mail e sua senha de funcionário habituais.",
+      "noAccess": "Sua função não inclui atender clientes, por isso você não tem acesso ao app do caixa.",
+      "installTitle": "Instalar em um dispositivo",
+      "installIntro": "Abra o app do caixa no dispositivo do balcão e instale-o para poder abri-lo como aplicativo.",
+      "steps": {
+        "android": "Android (Chrome): abra o app do caixa, toque no menu e escolha Instalar app ou Adicionar à tela inicial.",
+        "ios": "iPhone e iPad (Safari): abra o app do caixa, toque em Compartilhar e depois em Adicionar à Tela de Início.",
+        "desktop": "Computador (Chrome ou Edge): abra o app do caixa e clique no ícone de instalação na barra de endereço."
+      },
+      "unsupportedNote": "Se o navegador não puder instalar apps, o app do caixa continuará funcionando em uma aba normal.",
+      "ownerNote": "Como proprietário, você pode usar e instalar o app do caixa sem configuração ou aprovação adicional.",
+      "sessions": {
+        "title": "Sessões ativas do caixa",
+        "subtitle": "Dispositivos conectados ao app do caixa desta empresa neste momento.",
+        "empty": "Não há sessões ativas do caixa.",
+        "user": "Funcionário",
+        "branch": "Filial",
+        "branchWide": "Todas as filiais",
+        "device": "Dispositivo",
+        "noDevice": "Sem nome",
+        "lastActive": "Última atividade",
+        "expires": "Termina em",
+        "revoke": "Sair",
+        "revokeAll": "Desconectar todos os dispositivos do caixa",
+        "confirmAll": "Desconectar todos os dispositivos do caixa desta empresa? Os funcionários precisarão entrar novamente.",
+        "confirmOne": "Desconectar este dispositivo?",
+        "revoked": "Sessão do caixa encerrada.",
+        "revokedAll": "Todos os dispositivos do caixa foram desconectados.",
+        "failed": "Não foi possível desconectar o dispositivo. Tente novamente.",
+        "loadFailed": "Não foi possível carregar as sessões do caixa."
+      },
+      "activity": {
+        "title": "Atividade do caixa",
+        "subtitle": "O que aconteceu no balcão: buscas, verificações de QR, pontos, resgates e sessões de dispositivos.",
+        "back": "Voltar ao app do caixa",
+        "open": "Ver atividade do caixa",
+        "filters": {
+          "category": "Atividade",
+          "branch": "Filial",
+          "allBranches": "Todas as filiais",
+          "all": "Toda a atividade",
+          "apply": "Aplicar filtros"
+        },
+        "categories": {
+          "customer_lookup": "Buscas de clientes",
+          "qr_verification": "Verificação de QR",
+          "points_issued": "Pontos concedidos",
+          "redemption_attempt": "Tentativas de resgate",
+          "redemption_success": "Resgates bem-sucedidos",
+          "redemption_failure": "Resgates com falha",
+          "session": "Sessões de dispositivos",
+          "security": "Eventos de segurança"
+        },
+        "columns": {
+          "when": "Quando",
+          "what": "Atividade",
+          "who": "Funcionário",
+          "branch": "Filial",
+          "outcome": "Resultado",
+          "reference": "Referência"
+        },
+        "outcome": {
+          "success": "Sucesso",
+          "failure": "Falha"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Cliente encontrado pelo telefone",
+          "loyalty_customer_lookup_miss": "Nenhum membro encontrado na busca pelo telefone",
+          "cashier_qr_verified": "QR do cliente verificado",
+          "cashier_qr_rejected": "QR do cliente rejeitado",
+          "loyalty_purchase_recorded": "Compra registrada e pontos concedidos",
+          "loyalty_purchase_recorded_via_lookup": "Compra registrada após busca pelo telefone",
+          "cashier_redemption_lookup": "Código de resgate conferido",
+          "loyalty_redemption_confirmed": "Resgate confirmado",
+          "cashier_redemption_rejected": "Resgate rejeitado",
+          "cashier_session_revoked": "Dispositivo do caixa desconectado pelo gerente",
+          "cashier_session_revoked_all": "Todos os dispositivos do caixa desconectados",
+          "auth_cashier_login": "Caixa entrou",
+          "auth_cashier_logout": "Caixa saiu",
+          "security_authentication_failed": "Login recusado",
+          "security_authorization_failed": "Ação recusada"
+        },
+        "businessWide": "Todas as filiais",
+        "empty": "Nenhuma atividade do caixa corresponde a estes filtros.",
+        "older": "Mostrar atividades anteriores",
+        "loadFailed": "Não foi possível carregar a atividade do caixa.",
+        "noAccess": "Sua função não pode ver a atividade do caixa. Peça acesso ao proprietário da empresa ou a um administrador.",
+        "branchRequired": "Escolha uma filial para ver suas atividades.",
+        "correlation": "ID de referência"
+      }
     }
   }
 }

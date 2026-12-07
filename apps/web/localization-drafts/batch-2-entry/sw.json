@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Utafiti"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Hudumia wateja",
+        "subtitle": "Changanua msimbo wa QR wa mteja kisha uchague hatua. Kuchanganua pekee hakutoi pointi wala hakutumii zawadi.",
+        "scan": "Changanua QR ya mteja",
+        "stop": "Zima kamera",
+        "scanning": "Elekeza kamera kwenye msimbo wa QR wa mteja.",
+        "unsupported": "Kivinjari hiki hakiwezi kuchanganua kwa kamera. Weka tokeni ya QR hapa chini.",
+        "cameraDenied": "Kamera haikuweza kufunguliwa. Ruhusu matumizi ya kamera au weka tokeni ya QR hapa chini.",
+        "cameraRequesting": "Inasubiri ruhusa ya kutumia kamera…",
+        "cameraMissing": "Hakuna kamera iliyopatikana. Tumia kichanganuzi kilichounganishwa au sehemu ya kuandika hapa chini.",
+        "cameraUnavailable": "Kamera haikuweza kuwashwa. Funga programu nyingine zinazotumia kamera kisha ujaribu tena, au tumia sehemu ya kuandika hapa chini.",
+        "viewfinder": "Mwonekano wa kamera wa kuchanganua msimbo wa QR wa mteja",
+        "counter": {
+          "callingCode": "Msimbo wa simu wa nchi",
+          "phonePlaceholder": "Andika nambari ya simu ya mteja",
+          "finding": "Inatafuta mteja…",
+          "international": "+"
+        },
+        "businessWide": "Ufikiaji katika biashara nzima",
+        "findCustomer": "Tafuta mteja",
+        "scanHint": "Bonyeza Changanua ili kusoma msimbo wa QR wa mteja.",
+        "scanLarge": "Changanua",
+        "insecure": "Kamera inahitaji muunganisho salama (HTTPS). Weka tokeni ya QR hapa chini.",
+        "scanField": "Tafuta mteja: changanua au andika nambari ya simu",
+        "scanFieldHint": "Tumia kichanganuzi kilichounganishwa au kamera, au andika nambari ya simu ya mteja pamoja na msimbo wa nchi (kwa mfano +15551234567), kisha bonyeza Enter.",
+        "branchLabel": "Eneo",
+        "loggedInAs": "Umeingia kama",
+        "errors": {
+          "session": "Kipindi chako kimeisha. Ingia tena ili kuendelea.",
+          "permission": "Jukumu lako haliruhusu hatua hii. Mwombe meneja ruhusa ukihitaji.",
+          "branch": "Huna ruhusa ya kutumia eneo hili. Chagua eneo unalofanyia kazi.",
+          "invalidQr": "Msimbo huu wa QR umeisha muda, tayari umebadilishwa au hautambuliki. Mwombe mteja afungue upya msimbo wake wa QR.",
+          "rateLimited": "Majaribio ni mengi mno. Subiri kidogo kisha ujaribu tena.",
+          "unavailable": "Huduma haipatikani kwa sasa. Hakuna kilichorekodiwa. Jaribu tena baada ya muda mfupi.",
+          "memberNotFound": "Hakuna mwanachama aliyepatikana kwa nambari hii. Kagua nambari au changanua msimbo wa QR wa mteja.",
+          "lookupExpired": "Muda wa utafutaji huu umeisha. Tafuta mteja tena.",
+          "lookupThrottled": "Utafutaji mwingi haukupata mwanachama. Subiri dakika chache au changanua msimbo wa QR wa mteja.",
+          "lookupCap": "Kikomo cha ununuzi unaorekodiwa kwa nambari ya simu kimefikiwa. Badala yake changanua msimbo wa QR wa mteja.",
+          "phoneCountryCode": "Andika nambari ya simu pamoja na msimbo wa nchi, kwa mfano +15551234567.",
+          "unrecognizedInput": "Changanua msimbo wa QR au andika nambari ya simu."
+        },
+        "lookup": {
+          "identified": "Ametambuliwa kwa nambari ya simu",
+          "phoneUnverifiedNotice": "Nambari ya simu haijathibitishwa. Thibitisha jina la mteja naye kabla ya kuendelea.",
+          "purchaseHeading": "Hakiki ununuzi na rekodi maendeleo ya uaminifu",
+          "amount": "Kiasi cha ununuzi",
+          "confirmPurchase": "Thibitisha ununuzi uliohakikiwa",
+          "noPurchase": "Ununuzi hauwezi kurekodiwa kwa uanachama huu.",
+          "redemptionNote": "Kutoa zawadi kunahitaji msimbo wa QR wa mteja. Uchanganue ili kutumia zawadi.",
+          "done": "Hatua imekamilika. Tafuta mteja tena kabla ya kuchukua hatua nyingine."
+        },
+        "cashierAppLink": "Programu ya keshia: fungua au sakinisha, vipindi vya kuingia na akaunti za keshia",
+        "card": {
+          "add": "Ongeza",
+          "redeem": "Tumia zawadi",
+          "actionCompleted": "Hatua imekamilika. Kadi imesasishwa. Changanua tena msimbo wa QR kabla ya kurekodi ununuzi mwingine.",
+          "refreshRequired": "Hatua imekamilika, lakini kadi haikuweza kusasishwa. Changanua tena ili kuona salio la sasa.",
+          "title": "Kadi ya mwanachama",
+          "points": "Salio la pointi",
+          "visits": "Ziara",
+          "lastVisit": "Ziara ya mwisho: {date}",
+          "rewardsTitle": "Zawadi zinazoweza kutumiwa",
+          "noRewards": "Biashara hii bado haijaweka zawadi zozote.",
+          "cost": "Pointi {count}",
+          "ready": "Tayari kutumiwa",
+          "needMore": "Pointi {count} zaidi zinahitajika",
+          "notMemberTitle": "Bado si mwanachama",
+          "notMemberBody": "Mteja huyu bado hajajiunga na biashara hii. Mwombe achanganue msimbo wa QR wa biashara na ajiunge, kisha changanua tena msimbo wake wa QR."
+        },
+        "earned": {
+          "title": "Zawadi zilizopatikana",
+          "hint": "Zawadi ambazo mteja huyu amepata. Mpe bidhaa, kisha gusa kitufe. Kila zawadi inaweza kutolewa mara moja tu.",
+          "handOver": "Mkabidhi",
+          "expires": "Tumia kufikia {date}"
+        },
+        "cameraPolicy": "Mipangilio ya usalama ya programu imezuia kamera kwenye ukurasa huu. Pakia ukurasa upya au fungua kichanganuzi kutoka kwenye menyu, kisha ujaribu tena.",
+        "continuation": {
+          "membership": "Uanachama katika biashara hii: {status}",
+          "noActions": "Hakuna hatua zinazoruhusiwa kwa uanachama huu.",
+          "purchaseTitle": "Hakiki ununuzi na rekodi maendeleo ya uaminifu",
+          "purchaseHint": "Thibitisha ununuzi uliofanyika kweli. Maendeleo huhesabiwa kulingana na sera ya uaminifu iliyopo ya biashara.",
+          "amount": "Kiasi cha ununuzi",
+          "confirmPurchase": "Thibitisha ununuzi uliohakikiwa",
+          "rewardTitle": "Tumia zawadi ya uaminifu iliyotolewa",
+          "rewardCode": "Msimbo wa zawadi wa mteja",
+          "reviewReward": "Kagua zawadi",
+          "reviewedReward": "Msimbo wa zawadi iliyotolewa: <machine>{code}</machine>. Pointi za uaminifu zilizotumika: {points}.",
+          "confirmReward": "Thibitisha kwamba zawadi imetolewa",
+          "orphanNote": "Kushughulikia zawadi ambazo hazijaunganishwa ni mchakato tofauti unaohitaji ridhaa. Mwombe mteja atoe ruhusa ya wazi ya kuzifikia. Uchanganuzi huu hauonyeshi zawadi hizo.",
+          "return": "Rudi kuhudumia wateja",
+          "status": {
+            "active": "unatumika",
+            "none": "hautumiki"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Thibitisha matumizi ya zawadi",
+        "description": "Andika msimbo anaoonyesha mteja ili kumpa zawadi yake."
+      },
+      "redeemForm": {
+        "codeLabel": "Msimbo wa kutumia zawadi",
+        "lookingUp": "Inatafuta…",
+        "lookUp": "Tafuta",
+        "pointsRedeemed": "Pointi {points} zimetumika",
+        "codePrefix": "Msimbo {code}",
+        "confirmed": "Imethibitishwa",
+        "confirming": "Inathibitisha…",
+        "confirmHandoff": "Thibitisha kuwa zawadi imetolewa",
+        "confirmError": "Matumizi haya ya zawadi hayakuweza kuthibitishwa."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Mialiko ni mingi mno. Jaribu tena baada ya dakika moja.",
       "branchRequired": "Chagua tawi unalohudumia kabla ya kumwalika mteja.",
       "unavailable": "Mwaliko haukuweza kuundwa. Jaribu tena."
+    },
+    "dashboard": {
+      "title": "Programu ya keshia",
+      "subtitle": "Programu ya kaunta ya kuhudumia wateja kwa simu au tableti, yenye njia yake ya kuingia.",
+      "open": "Fungua programu ya keshia",
+      "unavailable": "Programu ya keshia bado haipatikani katika mazingira haya. Mmiliki au msimamizi wa jukwaa atakujulisha itakapopatikana.",
+      "access": "Jukumu lako linakupa ufikiaji wa programu ya keshia. Ingia humo kwa barua pepe na nenosiri lako la kawaida la mfanyakazi.",
+      "noAccess": "Jukumu lako halijumuishi kuhudumia wateja, kwa hiyo huwezi kutumia programu ya keshia.",
+      "installTitle": "Sakinisha kwenye kifaa",
+      "installIntro": "Fungua programu ya keshia kwenye kifaa cha kaunta, kisha isakinishe ili ifunguke kama programu.",
+      "steps": {
+        "android": "Android (Chrome): fungua programu ya keshia, gusa menyu, kisha chagua Sakinisha programu au Ongeza kwenye skrini ya kwanza.",
+        "ios": "iPhone na iPad (Safari): fungua programu ya keshia, gusa Shiriki, kisha Ongeza kwenye skrini ya kwanza.",
+        "desktop": "Kompyuta (Chrome au Edge): fungua programu ya keshia na ubofye ikoni ya kusakinisha kwenye upau wa anwani."
+      },
+      "unsupportedNote": "Ikiwa kivinjari chako hakiwezi kusakinisha programu, programu ya keshia bado itafanya kazi katika kichupo cha kawaida.",
+      "ownerNote": "Kama mmiliki, unaweza kutumia na kusakinisha programu ya keshia bila usanidi au idhini ya ziada.",
+      "sessions": {
+        "title": "Vipindi vya keshia vinavyoendelea",
+        "subtitle": "Vifaa ambavyo kwa sasa vimeingia kwenye programu ya keshia ya biashara hii.",
+        "empty": "Hakuna vipindi vya keshia vinavyoendelea.",
+        "user": "Mfanyakazi",
+        "branch": "Tawi",
+        "branchWide": "Matawi yote",
+        "device": "Kifaa",
+        "noDevice": "Hakijapewa jina",
+        "lastActive": "Shughuli ya mwisho",
+        "expires": "Inaisha",
+        "revoke": "Ondoka",
+        "revokeAll": "Ondoa vifaa vyote vya keshia kwenye akaunti",
+        "confirmAll": "Ondoa vifaa vyote vya keshia vya biashara hii kwenye akaunti? Wafanyakazi watahitaji kuingia tena.",
+        "confirmOne": "Ondoa kifaa hiki kwenye akaunti?",
+        "revoked": "Kipindi cha keshia kimefungwa.",
+        "revokedAll": "Vifaa vyote vya keshia vimeondolewa kwenye akaunti.",
+        "failed": "Kifaa hakikuweza kuondolewa kwenye akaunti. Jaribu tena.",
+        "loadFailed": "Vipindi vya keshia havikuweza kupakiwa."
+      },
+      "activity": {
+        "title": "Shughuli za keshia",
+        "subtitle": "Kilichotokea kwenye kaunta: utafutaji wa wateja, ukaguzi wa QR, pointi, matumizi ya zawadi na vipindi vya vifaa.",
+        "back": "Rudi kwenye programu ya keshia",
+        "open": "Angalia shughuli za keshia",
+        "filters": {
+          "category": "Shughuli",
+          "branch": "Tawi",
+          "allBranches": "Matawi yote",
+          "all": "Shughuli zote",
+          "apply": "Tumia vichujio"
+        },
+        "categories": {
+          "customer_lookup": "Utafutaji wa wateja",
+          "qr_verification": "Uhakiki wa QR",
+          "points_issued": "Pointi zilizotolewa",
+          "redemption_attempt": "Majaribio ya kutumia zawadi",
+          "redemption_success": "Matumizi ya zawadi yaliyofanikiwa",
+          "redemption_failure": "Matumizi ya zawadi yaliyoshindikana",
+          "session": "Vipindi vya vifaa",
+          "security": "Matukio ya usalama"
+        },
+        "columns": {
+          "when": "Wakati",
+          "what": "Shughuli",
+          "who": "Mfanyakazi",
+          "branch": "Tawi",
+          "outcome": "Matokeo",
+          "reference": "Rejeleo"
+        },
+        "outcome": {
+          "success": "Imefanikiwa",
+          "failure": "Imeshindikana"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Mteja alipatikana kwa nambari ya simu",
+          "loyalty_customer_lookup_miss": "Hakuna mwanachama aliyepatikana kwa nambari ya simu",
+          "cashier_qr_verified": "QR ya mteja imehakikiwa",
+          "cashier_qr_rejected": "QR ya mteja imekataliwa",
+          "loyalty_purchase_recorded": "Ununuzi umerekodiwa na pointi zimetolewa",
+          "loyalty_purchase_recorded_via_lookup": "Ununuzi umerekodiwa baada ya utafutaji kwa nambari ya simu",
+          "cashier_redemption_lookup": "Msimbo wa kutumia zawadi umekaguliwa",
+          "loyalty_redemption_confirmed": "Matumizi ya zawadi yamethibitishwa",
+          "cashier_redemption_rejected": "Matumizi ya zawadi yamekataliwa",
+          "cashier_session_revoked": "Meneja alifunga kipindi cha kifaa cha keshia",
+          "cashier_session_revoked_all": "Vipindi kwenye vifaa vyote vya keshia vimefungwa",
+          "auth_cashier_login": "Keshia aliingia",
+          "auth_cashier_logout": "Keshia aliondoka",
+          "security_authentication_failed": "Kuingia kumekataliwa",
+          "security_authorization_failed": "Hatua imekataliwa"
+        },
+        "businessWide": "Matawi yote",
+        "empty": "Hakuna shughuli ya keshia inayolingana na vichujio hivi.",
+        "older": "Onyesha shughuli za awali",
+        "loadFailed": "Shughuli za keshia hazikuweza kupakiwa.",
+        "noAccess": "Jukumu lako halikuruhusu kuona shughuli za keshia. Wasiliana na mmiliki wa biashara au msimamizi.",
+        "branchRequired": "Chagua tawi ili kuona shughuli zake.",
+        "correlation": "Kitambulisho cha rejeleo"
+      }
     }
   }
 }

@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Survey"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Serve customers",
+        "subtitle": "Scan the customer’s QR code, then choose what to do. Scanning alone never grants points or redeems a reward.",
+        "scan": "Scan customer QR",
+        "stop": "Stop camera",
+        "scanning": "Point the camera at the customer’s QR code.",
+        "unsupported": "Camera scanning is not available in this browser. Enter the QR token below.",
+        "cameraDenied": "The camera could not be opened. Allow camera access, or enter the QR token below.",
+        "cameraRequesting": "Waiting for camera permission…",
+        "cameraMissing": "No camera was found. Scan with a connected scanner or use the field below.",
+        "cameraUnavailable": "The camera could not start. Close other apps using it and try again, or use the field below.",
+        "viewfinder": "Camera view for scanning the customer QR code",
+        "counter": {
+          "callingCode": "Country calling code",
+          "phonePlaceholder": "Enter customer’s phone number",
+          "finding": "Finding customer…",
+          "international": "+"
+        },
+        "businessWide": "Business-wide access",
+        "findCustomer": "Find customer",
+        "scanHint": "Press “Scan” to scan the customer’s QR code.",
+        "scanLarge": "Scan",
+        "insecure": "The camera needs a secure (HTTPS) connection. Enter the QR token below.",
+        "scanField": "Find customer: scan, or enter phone number",
+        "scanFieldHint": "Use a connected scanner or the camera, or type the customer’s phone number with country code (for example +15551234567), then press Enter.",
+        "branchLabel": "Location",
+        "loggedInAs": "You are logged in as",
+        "errors": {
+          "session": "Your session has ended. Sign in again to continue.",
+          "permission": "Your role is not allowed to do this. Ask a manager if you need it.",
+          "branch": "You are not authorized for this location. Choose a location you work at.",
+          "invalidQr": "This QR code is expired, already replaced or not recognized. Ask the customer to refresh their QR code.",
+          "rateLimited": "Too many attempts. Wait a moment and try again.",
+          "unavailable": "The service is unavailable right now. Nothing was recorded. Try again shortly.",
+          "memberNotFound": "No member found with this phone number. Check the number, or scan the customer’s QR code.",
+          "lookupExpired": "This lookup has expired. Look the customer up again.",
+          "lookupThrottled": "Too many lookups found no member. Wait a few minutes, or scan the customer’s QR code.",
+          "lookupCap": "The limit for purchases entered by phone has been reached. Scan the customer’s QR code instead.",
+          "phoneCountryCode": "Enter the phone number with the country code, for example +15551234567.",
+          "unrecognizedInput": "Scan a QR code or enter a phone number."
+        },
+        "lookup": {
+          "identified": "Identified by phone",
+          "phoneUnverifiedNotice": "Phone not verified. Confirm the customer’s name with them before you continue.",
+          "purchaseHeading": "Validate purchase and grant loyalty progress",
+          "amount": "Purchase amount",
+          "confirmPurchase": "Confirm verified purchase",
+          "noPurchase": "Purchases are not available for this membership.",
+          "redemptionNote": "Reward handoff needs the customer’s QR code. Scan it to redeem a reward.",
+          "done": "Action completed. Look the customer up again before another action."
+        },
+        "cashierAppLink": "Cashier app: open or install it, sign-in sessions and cashier accounts",
+        "card": {
+          "add": "Add",
+          "redeem": "Redeem",
+          "actionCompleted": "Action completed. The card has been refreshed. Resolve the QR again before another purchase.",
+          "refreshRequired": "Action completed, but the card could not be refreshed. Scan again to see the current balance.",
+          "title": "Member card",
+          "points": "Points balance",
+          "visits": "Visits",
+          "lastVisit": "Last visit: {date}",
+          "rewardsTitle": "Redeemable rewards",
+          "noRewards": "This business has not set up any rewards yet.",
+          "cost": "{count} points",
+          "ready": "Ready to redeem",
+          "needMore": "{count} more points needed",
+          "notMemberTitle": "Not a member yet",
+          "notMemberBody": "This customer has not joined this business. Ask them to scan the business QR code and join, then scan their QR code again."
+        },
+        "continuation": {
+          "membership": "Membership in this business: {status}",
+          "noActions": "No permitted actions for this membership.",
+          "purchaseTitle": "Validate purchase and grant loyalty progress",
+          "purchaseHint": "Confirm an actual purchase. Progress is calculated by the existing business loyalty policy.",
+          "amount": "Purchase amount",
+          "confirmPurchase": "Confirm verified purchase",
+          "rewardTitle": "Redeem an issued loyalty reward",
+          "rewardCode": "Customer’s reward code",
+          "reviewReward": "Review reward",
+          "reviewedReward": "Issued reward code: <machine>{code}</machine>. Loyalty points spent: {points}.",
+          "confirmReward": "Confirm reward handoff",
+          "orphanNote": "Orphan settlement is a separate consented workflow. Ask the customer to explicitly authorize access; this scan reveals no orphan rewards.",
+          "return": "Return to service",
+          "status": {
+            "active": "active",
+            "none": "not active"
+          }
+        },
+        "earned": {
+          "title": "Earned rewards",
+          "hint": "Rewards this customer has earned. Hand over the item, then tap the button. Each reward can be handed over once.",
+          "handOver": "Hand over",
+          "expires": "Use by {date}"
+        },
+        "cameraPolicy": "The camera is blocked on this page by the app’s security settings. Reload the page or open the scanner from the menu, then try again."
+      },
+      "redeem": {
+        "title": "Confirm a redemption",
+        "description": "Enter the code a customer shows you to hand over their reward."
+      },
+      "redeemForm": {
+        "codeLabel": "Redemption code",
+        "lookingUp": "Looking up…",
+        "lookUp": "Look up",
+        "pointsRedeemed": "{points} points redeemed",
+        "codePrefix": "Code {code}",
+        "confirmed": "Confirmed",
+        "confirming": "Confirming…",
+        "confirmHandoff": "Confirm handoff",
+        "confirmError": "Could not confirm this redemption."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Too many invitations. Try again in a minute.",
       "branchRequired": "Choose the branch you are serving at before inviting a customer.",
       "unavailable": "An invitation could not be created. Try again."
+    },
+    "dashboard": {
+      "title": "Cashier app",
+      "subtitle": "A focused counter app for serving customers on a phone or tablet, with its own sign-in.",
+      "open": "Open Cashier App",
+      "unavailable": "The cashier app is not available yet for this environment. Your owner or platform administrator will let you know when it is.",
+      "access": "Your role gives you access to the cashier app. Sign in there with your normal staff email and password.",
+      "noAccess": "Your role does not include serving customers, so the cashier app is not available to you.",
+      "installTitle": "Install it on a device",
+      "installIntro": "Open the cashier app on the counter device, then install it so it opens like an app.",
+      "steps": {
+        "android": "Android (Chrome): open the cashier app, then tap the menu and choose Install app or Add to Home screen.",
+        "ios": "iPhone and iPad (Safari): open the cashier app, tap Share, then Add to Home Screen.",
+        "desktop": "Computer (Chrome or Edge): open the cashier app and click the install icon in the address bar."
+      },
+      "unsupportedNote": "If your browser cannot install apps, the cashier app still works in a normal browser tab.",
+      "ownerNote": "As an owner you can use and install the cashier app without any extra setup or approval.",
+      "sessions": {
+        "title": "Active cashier sessions",
+        "subtitle": "Devices currently signed in to the cashier app for this business.",
+        "empty": "No cashier sessions are active.",
+        "user": "Staff member",
+        "branch": "Branch",
+        "branchWide": "All branches",
+        "device": "Device",
+        "noDevice": "Not named",
+        "lastActive": "Last active",
+        "expires": "Ends",
+        "revoke": "Sign out",
+        "revokeAll": "Sign out all cashier devices",
+        "confirmAll": "Sign out every cashier device for this business? Staff will need to sign in again.",
+        "confirmOne": "Sign this device out?",
+        "revoked": "Cashier session signed out.",
+        "revokedAll": "All cashier devices signed out.",
+        "failed": "Could not sign the device out. Try again.",
+        "loadFailed": "Could not load cashier sessions."
+      },
+      "activity": {
+        "title": "Cashier activity",
+        "subtitle": "What happened at the counter: lookups, QR checks, points, redemptions and device sessions.",
+        "back": "Back to Cashier app",
+        "open": "View cashier activity",
+        "filters": {
+          "category": "Activity",
+          "branch": "Branch",
+          "allBranches": "All branches",
+          "all": "All activity",
+          "apply": "Apply filters"
+        },
+        "categories": {
+          "customer_lookup": "Customer lookups",
+          "qr_verification": "QR verification",
+          "points_issued": "Points issued",
+          "redemption_attempt": "Redemption attempts",
+          "redemption_success": "Successful redemptions",
+          "redemption_failure": "Failed redemptions",
+          "session": "Device sessions",
+          "security": "Security events"
+        },
+        "columns": {
+          "when": "When",
+          "what": "Activity",
+          "who": "Staff member",
+          "branch": "Branch",
+          "outcome": "Outcome",
+          "reference": "Reference"
+        },
+        "outcome": {
+          "success": "Success",
+          "failure": "Failed"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Customer found by phone",
+          "loyalty_customer_lookup_miss": "Phone lookup found no member",
+          "cashier_qr_verified": "Customer QR verified",
+          "cashier_qr_rejected": "Customer QR rejected",
+          "loyalty_purchase_recorded": "Purchase recorded, points issued",
+          "loyalty_purchase_recorded_via_lookup": "Purchase recorded after phone lookup",
+          "cashier_redemption_lookup": "Redemption code checked",
+          "loyalty_redemption_confirmed": "Redemption confirmed",
+          "cashier_redemption_rejected": "Redemption rejected",
+          "cashier_session_revoked": "Cashier device signed out by manager",
+          "cashier_session_revoked_all": "All cashier devices signed out",
+          "auth_cashier_login": "Cashier signed in",
+          "auth_cashier_logout": "Cashier signed out",
+          "security_authentication_failed": "Sign-in refused",
+          "security_authorization_failed": "Action refused"
+        },
+        "businessWide": "All branches",
+        "empty": "No cashier activity matches these filters.",
+        "older": "Show older activity",
+        "loadFailed": "Could not load cashier activity.",
+        "noAccess": "Your role cannot view cashier activity. Ask the business owner or an administrator.",
+        "branchRequired": "Choose a branch to view its activity.",
+        "correlation": "Reference ID"
+      }
     }
   }
 }

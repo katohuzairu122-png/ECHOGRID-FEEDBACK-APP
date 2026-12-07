@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Anket"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Müşterilere hizmet ver",
+        "subtitle": "Müşterinin QR kodunu tarayın, ardından bir işlem seçin. Yalnızca tarama yapmak puan vermez veya ödül kullandırmaz.",
+        "scan": "Müşteri QR kodunu tara",
+        "stop": "Kamerayı durdur",
+        "scanning": "Kamerayı müşterinin QR koduna doğrultun.",
+        "unsupported": "Bu tarayıcıda kamerayla tarama kullanılamıyor. QR belirtecini aşağıya girin.",
+        "cameraDenied": "Kamera açılamadı. Kamera erişimine izin verin veya QR belirtecini aşağıya girin.",
+        "cameraRequesting": "Kamera izni bekleniyor…",
+        "cameraMissing": "Kamera bulunamadı. Bağlı bir tarayıcı kullanın veya aşağıdaki alanı doldurun.",
+        "cameraUnavailable": "Kamera başlatılamadı. Kamerayı kullanan diğer uygulamaları kapatıp tekrar deneyin veya aşağıdaki alanı kullanın.",
+        "viewfinder": "Müşteri QR kodunu taramak için kamera görüntüsü",
+        "counter": {
+          "callingCode": "Ülke telefon kodu",
+          "phonePlaceholder": "Müşterinin telefon numarasını girin",
+          "finding": "Müşteri aranıyor…",
+          "international": "+"
+        },
+        "businessWide": "İşletme genelinde erişim",
+        "findCustomer": "Müşteriyi bul",
+        "scanHint": "Müşterinin QR kodunu taramak için Tara’yı seçin.",
+        "scanLarge": "Tara",
+        "insecure": "Kamera güvenli (HTTPS) bağlantı gerektirir. QR belirtecini aşağıya girin.",
+        "scanField": "Müşteri bul: kod tarayın veya telefon numarasını girin",
+        "scanFieldHint": "Bağlı bir tarayıcıyı veya kamerayı kullanın ya da müşterinin telefon numarasını ülke koduyla birlikte yazın (örneğin +15551234567), ardından Enter tuşuna basın.",
+        "branchLabel": "Konum",
+        "loggedInAs": "Oturum açan",
+        "errors": {
+          "session": "Oturumunuz sona erdi. Devam etmek için yeniden oturum açın.",
+          "permission": "Rolünüz bu işleme izin vermiyor. Gerekiyorsa yöneticinizden izin isteyin.",
+          "branch": "Bu konum için yetkiniz yok. Çalıştığınız bir konumu seçin.",
+          "invalidQr": "Bu QR kodunun süresi dolmuş, kod değiştirilmiş veya tanınmıyor. Müşteriden QR kodunu yenilemesini isteyin.",
+          "rateLimited": "Çok fazla deneme. Biraz bekleyip tekrar deneyin.",
+          "unavailable": "Hizmet şu anda kullanılamıyor. Hiçbir kayıt yapılmadı. Birazdan tekrar deneyin.",
+          "memberNotFound": "Bu telefon numarasıyla eşleşen üye bulunamadı. Numarayı kontrol edin veya müşterinin QR kodunu tarayın.",
+          "lookupExpired": "Bu sorgunun süresi doldu. Müşteriyi yeniden arayın.",
+          "lookupThrottled": "Çok sayıda sorguda üye bulunamadı. Birkaç dakika bekleyin veya müşterinin QR kodunu tarayın.",
+          "lookupCap": "Telefon numarasıyla kaydedilen alışveriş sınırına ulaşıldı. Bunun yerine müşterinin QR kodunu tarayın.",
+          "phoneCountryCode": "Telefon numarasını ülke koduyla girin; örneğin +15551234567.",
+          "unrecognizedInput": "QR kodunu tarayın veya telefon numarası girin."
+        },
+        "lookup": {
+          "identified": "Telefonla tanımlandı",
+          "phoneUnverifiedNotice": "Telefon doğrulanmadı. Devam etmeden önce müşterinin adını kendisine doğrulatın.",
+          "purchaseHeading": "Alışverişi doğrula ve sadakat ilerlemesini işle",
+          "amount": "Alışveriş tutarı",
+          "confirmPurchase": "Doğrulanmış alışverişi onayla",
+          "noPurchase": "Bu üyelik için alışveriş kaydedilemez.",
+          "redemptionNote": "Ödülü teslim etmek için müşterinin QR kodu gerekir. Ödülü kullanmak için kodu tarayın.",
+          "done": "İşlem tamamlandı. Başka bir işlem yapmadan önce müşteriyi yeniden arayın."
+        },
+        "cashierAppLink": "Kasa uygulaması: aç veya yükle, oturumlar ve kasa hesapları",
+        "card": {
+          "add": "Ekle",
+          "redeem": "Kullan",
+          "actionCompleted": "İşlem tamamlandı. Kart güncellendi. Yeni bir alışverişten önce QR kodunu yeniden tarayın.",
+          "refreshRequired": "İşlem tamamlandı ancak kart güncellenemedi. Güncel bakiyeyi görmek için yeniden tarayın.",
+          "title": "Üye kartı",
+          "points": "Puan bakiyesi",
+          "visits": "Ziyaretler",
+          "lastVisit": "Son ziyaret: {date}",
+          "rewardsTitle": "Kullanılabilir ödüller",
+          "noRewards": "Bu işletme henüz ödül tanımlamadı.",
+          "cost": "{count} puan",
+          "ready": "Kullanıma hazır",
+          "needMore": "{count} puan daha gerekiyor",
+          "notMemberTitle": "Henüz üye değil",
+          "notMemberBody": "Bu müşteri işletmeye henüz katılmamış. İşletmenin QR kodunu tarayıp katılmasını isteyin, ardından müşterinin QR kodunu tekrar tarayın."
+        },
+        "earned": {
+          "title": "Kazanılan ödüller",
+          "hint": "Bu müşterinin kazandığı ödüller. Ürünü teslim edin, ardından düğmeye dokunun. Her ödül yalnızca bir kez teslim edilebilir.",
+          "handOver": "Teslim et",
+          "expires": "Son kullanım: {date}"
+        },
+        "cameraPolicy": "Uygulamanın güvenlik ayarları bu sayfada kamerayı engelliyor. Sayfayı yenileyin veya tarayıcıyı menüden açıp tekrar deneyin.",
+        "continuation": {
+          "membership": "Bu işletmedeki üyelik: {status}",
+          "noActions": "Bu üyelik için izin verilen işlem yok.",
+          "purchaseTitle": "Alışverişi doğrula ve sadakat ilerlemesini işle",
+          "purchaseHint": "Gerçekleşmiş bir alışverişi onaylayın. İlerleme, işletmenin mevcut sadakat kurallarına göre hesaplanır.",
+          "amount": "Alışveriş tutarı",
+          "confirmPurchase": "Doğrulanmış alışverişi onayla",
+          "rewardTitle": "Düzenlenmiş sadakat ödülünü kullan",
+          "rewardCode": "Müşterinin ödül kodu",
+          "reviewReward": "Ödülü kontrol et",
+          "reviewedReward": "Düzenlenen ödülün kodu: <machine>{code}</machine>. Kullanılan sadakat puanı: {points}.",
+          "confirmReward": "Ödül teslimini onayla",
+          "orphanNote": "Üyelikle ilişkilendirilmemiş ödüllerin mutabakatı, onay gerektiren ayrı bir işlemdir. Müşteriden erişime açıkça izin vermesini isteyin. Bu tarama üyelikle ilişkilendirilmemiş ödülleri göstermez.",
+          "return": "Hizmete dön",
+          "status": {
+            "active": "etkin",
+            "none": "etkin değil"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Ödül kullanımını onayla",
+        "description": "Müşterinin ödülünü teslim etmek için gösterdiği kodu girin."
+      },
+      "redeemForm": {
+        "codeLabel": "Ödül kullanım kodu",
+        "lookingUp": "Aranıyor…",
+        "lookUp": "Ara",
+        "pointsRedeemed": "Kullanılan puan: {points}",
+        "codePrefix": "Kod: {code}",
+        "confirmed": "Onaylandı",
+        "confirming": "Onaylanıyor…",
+        "confirmHandoff": "Teslimatı onayla",
+        "confirmError": "Bu ödül kullanımı onaylanamadı."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Çok fazla davet. Bir dakika sonra tekrar deneyin.",
       "branchRequired": "Müşteri davet etmeden önce hizmet verdiğiniz şubeyi seçin.",
       "unavailable": "Davet oluşturulamadı. Tekrar deneyin."
+    },
+    "dashboard": {
+      "title": "Kasa uygulaması",
+      "subtitle": "Telefon veya tablette müşterilere hizmet vermek için tasarlanan, ayrı oturum açma özelliğine sahip tezgâh uygulaması.",
+      "open": "Kasa uygulamasını aç",
+      "unavailable": "Kasa uygulaması bu ortamda henüz kullanılamıyor. Kullanıma açıldığında işletme sahibi veya platform yöneticisi size haber verecektir.",
+      "access": "Rolünüz kasa uygulamasına erişmenizi sağlar. Uygulamaya her zamanki personel e-postanız ve parolanızla giriş yapın.",
+      "noAccess": "Rolünüz müşterilere hizmet vermeyi içermediğinden kasa uygulamasına erişemezsiniz.",
+      "installTitle": "Cihaza yükle",
+      "installIntro": "Tezgahtaki cihazda kasa uygulamasını açın, ardından uygulama olarak açabilmek için yükleyin.",
+      "steps": {
+        "android": "Android (Chrome): Kasa uygulamasını açın, menüye dokunun ve Uygulamayı yükle ya da Ana ekrana ekle’yi seçin.",
+        "ios": "iPhone ve iPad (Safari): Kasa uygulamasını açın, Paylaş’a ve ardından Ana Ekrana Ekle’ye dokunun.",
+        "desktop": "Bilgisayar (Chrome veya Edge): Kasa uygulamasını açıp adres çubuğundaki yükleme simgesine tıklayın."
+      },
+      "unsupportedNote": "Tarayıcınız uygulama yükleyemiyorsa kasa uygulaması normal bir sekmede de çalışır.",
+      "ownerNote": "İşletme sahibi olarak ek kurulum veya onay gerekmeksizin kasa uygulamasını kullanıp yükleyebilirsiniz.",
+      "sessions": {
+        "title": "Etkin kasa oturumları",
+        "subtitle": "Bu işletme için kasa uygulamasında oturum açmış cihazlar.",
+        "empty": "Etkin kasa oturumu yok.",
+        "user": "Personel",
+        "branch": "Şube",
+        "branchWide": "Tüm şubeler",
+        "device": "Cihaz",
+        "noDevice": "Adı yok",
+        "lastActive": "Son etkinlik",
+        "expires": "Bitiş",
+        "revoke": "Oturumu kapat",
+        "revokeAll": "Tüm kasa cihazlarında oturumu kapat",
+        "confirmAll": "Bu işletmenin tüm kasa cihazlarında oturum kapatılsın mı? Personelin yeniden oturum açması gerekecek.",
+        "confirmOne": "Bu cihazda oturum kapatılsın mı?",
+        "revoked": "Kasa oturumu kapatıldı.",
+        "revokedAll": "Tüm kasa cihazlarında oturum kapatıldı.",
+        "failed": "Cihazdaki oturum kapatılamadı. Tekrar deneyin.",
+        "loadFailed": "Kasa oturumları yüklenemedi."
+      },
+      "activity": {
+        "title": "Kasa etkinliği",
+        "subtitle": "Kasada gerçekleşen işlemler: aramalar, QR kontrolleri, puanlar, ödül kullanımları ve cihaz oturumları.",
+        "back": "Kasa uygulamasına dön",
+        "open": "Kasa etkinliğini görüntüle",
+        "filters": {
+          "category": "Etkinlik",
+          "branch": "Şube",
+          "allBranches": "Tüm şubeler",
+          "all": "Tüm etkinlikler",
+          "apply": "Filtreleri uygula"
+        },
+        "categories": {
+          "customer_lookup": "Müşteri aramaları",
+          "qr_verification": "QR doğrulaması",
+          "points_issued": "Verilen puanlar",
+          "redemption_attempt": "Ödül kullanma denemeleri",
+          "redemption_success": "Başarılı ödül kullanımları",
+          "redemption_failure": "Başarısız ödül kullanımları",
+          "session": "Cihaz oturumları",
+          "security": "Güvenlik olayları"
+        },
+        "columns": {
+          "when": "Zaman",
+          "what": "Etkinlik",
+          "who": "Personel",
+          "branch": "Şube",
+          "outcome": "Sonuç",
+          "reference": "Referans"
+        },
+        "outcome": {
+          "success": "Başarılı",
+          "failure": "Başarısız"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Müşteri telefon numarasıyla bulundu",
+          "loyalty_customer_lookup_miss": "Telefon aramasında üye bulunamadı",
+          "cashier_qr_verified": "Müşteri QR kodu doğrulandı",
+          "cashier_qr_rejected": "Müşteri QR kodu reddedildi",
+          "loyalty_purchase_recorded": "Alışveriş kaydedildi, puan verildi",
+          "loyalty_purchase_recorded_via_lookup": "Alışveriş telefon aramasından sonra kaydedildi",
+          "cashier_redemption_lookup": "Ödül kullanım kodu kontrol edildi",
+          "loyalty_redemption_confirmed": "Ödül kullanımı onaylandı",
+          "cashier_redemption_rejected": "Ödül kullanımı reddedildi",
+          "cashier_session_revoked": "Yönetici kasa cihazındaki oturumu kapattı",
+          "cashier_session_revoked_all": "Tüm kasa cihazlarında oturum kapatıldı",
+          "auth_cashier_login": "Kasiyer oturum açtı",
+          "auth_cashier_logout": "Kasiyer oturumu kapattı",
+          "security_authentication_failed": "Oturum açma reddedildi",
+          "security_authorization_failed": "İşlem reddedildi"
+        },
+        "businessWide": "Tüm şubeler",
+        "empty": "Bu filtrelerle eşleşen kasa etkinliği yok.",
+        "older": "Daha eski etkinlikleri göster",
+        "loadFailed": "Kasa etkinliği yüklenemedi.",
+        "noAccess": "Rolünüz kasa etkinliğini görüntüleyemez. İşletme sahibine veya bir yöneticiye danışın.",
+        "branchRequired": "Etkinliğini görmek için bir şube seçin.",
+        "correlation": "Referans kimliği"
+      }
     }
   }
 }

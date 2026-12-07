@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Umfrage"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Kunden bedienen",
+        "subtitle": "Scanne den QR-Code des Kunden und wähle dann eine Aktion. Durch das Scannen allein werden weder Punkte vergeben noch Prämien eingelöst.",
+        "scan": "Kunden-QR scannen",
+        "stop": "Kamera stoppen",
+        "scanning": "Richte die Kamera auf den QR-Code des Kunden.",
+        "unsupported": "Dieser Browser unterstützt kein Scannen mit der Kamera. Gib unten das QR-Token ein.",
+        "cameraDenied": "Die Kamera konnte nicht geöffnet werden. Erlaube den Kamerazugriff oder gib unten das QR-Token ein.",
+        "cameraRequesting": "Warten auf Kameraberechtigung…",
+        "cameraMissing": "Es wurde keine Kamera gefunden. Verwende einen angeschlossenen Scanner oder das Feld unten.",
+        "cameraUnavailable": "Die Kamera konnte nicht gestartet werden. Schließe andere Apps, die sie verwenden, und versuche es erneut oder nutze das Feld unten.",
+        "viewfinder": "Kamerabild zum Scannen des Kunden-QR-Codes",
+        "counter": {
+          "callingCode": "Ländervorwahl",
+          "phonePlaceholder": "Telefonnummer des Kunden eingeben",
+          "finding": "Kunde wird gesucht…",
+          "international": "+"
+        },
+        "businessWide": "Zugriff auf das gesamte Unternehmen",
+        "findCustomer": "Kunden suchen",
+        "scanHint": "Wähle „Scannen“, um den QR-Code des Kunden zu scannen.",
+        "scanLarge": "Scannen",
+        "insecure": "Die Kamera benötigt eine sichere HTTPS-Verbindung. Gib unten das QR-Token ein.",
+        "scanField": "Kunden suchen: scannen oder Telefonnummer eingeben",
+        "scanFieldHint": "Nutze einen angeschlossenen Scanner oder die Kamera. Du kannst auch die Telefonnummer des Kunden mit Ländervorwahl (z. B. +15551234567) eingeben und die Eingabetaste drücken.",
+        "branchLabel": "Standort",
+        "loggedInAs": "Angemeldet als",
+        "errors": {
+          "session": "Deine Sitzung ist beendet. Melde dich erneut an, um fortzufahren.",
+          "permission": "Deine Rolle erlaubt dies nicht. Bitte bei Bedarf deine Leitung um Zugriff.",
+          "branch": "Du bist für diesen Standort nicht berechtigt. Wähle einen Standort, an dem du arbeitest.",
+          "invalidQr": "Dieser QR-Code ist abgelaufen, wurde bereits ersetzt oder wird nicht erkannt. Bitte den Kunden, seinen QR-Code zu aktualisieren.",
+          "rateLimited": "Zu viele Versuche. Warte kurz und versuche es erneut.",
+          "unavailable": "Der Dienst ist gerade nicht verfügbar. Es wurde nichts erfasst. Versuche es gleich erneut.",
+          "memberNotFound": "Unter dieser Telefonnummer wurde kein Mitglied gefunden. Prüfe die Nummer oder scanne den QR-Code des Kunden.",
+          "lookupExpired": "Diese Suche ist abgelaufen. Suche erneut nach dem Kunden.",
+          "lookupThrottled": "Zu viele Suchen ohne Treffer. Warte einige Minuten oder scanne den QR-Code des Kunden.",
+          "lookupCap": "Das Limit für per Telefonnummer erfasste Käufe ist erreicht. Scanne stattdessen den QR-Code des Kunden.",
+          "phoneCountryCode": "Gib die Telefonnummer mit Ländervorwahl ein, z. B. +15551234567.",
+          "unrecognizedInput": "Scanne einen QR-Code oder gib eine Telefonnummer ein."
+        },
+        "lookup": {
+          "identified": "Über Telefonnummer identifiziert",
+          "phoneUnverifiedNotice": "Telefonnummer nicht verifiziert. Frage den Kunden nach seinem Namen, bevor du fortfährst.",
+          "purchaseHeading": "Kauf prüfen und Treuefortschritt gutschreiben",
+          "amount": "Kaufbetrag",
+          "confirmPurchase": "Geprüften Kauf bestätigen",
+          "noPurchase": "Für diese Mitgliedschaft sind keine Käufe möglich.",
+          "redemptionNote": "Für die Übergabe einer Prämie brauchst du den QR-Code des Kunden. Scanne ihn, um eine Prämie einzulösen.",
+          "done": "Aktion abgeschlossen. Suche den Kunden vor einer weiteren Aktion erneut."
+        },
+        "cashierAppLink": "Kassen-App: öffnen oder installieren, Sitzungen und Kassiererkonten verwalten",
+        "card": {
+          "add": "Hinzufügen",
+          "redeem": "Einlösen",
+          "actionCompleted": "Aktion abgeschlossen. Die Karte wurde aktualisiert. Scanne den QR-Code erneut, bevor du einen weiteren Kauf erfasst.",
+          "refreshRequired": "Aktion abgeschlossen, aber die Karte konnte nicht aktualisiert werden. Scanne erneut, um den aktuellen Stand zu sehen.",
+          "title": "Mitgliedskarte",
+          "points": "Punktestand",
+          "visits": "Besuche",
+          "lastVisit": "Letzter Besuch: {date}",
+          "rewardsTitle": "Einlösbare Prämien",
+          "noRewards": "Dieses Unternehmen hat noch keine Prämien eingerichtet.",
+          "cost": "{count} Punkte",
+          "ready": "Einlösbar",
+          "needMore": "Noch {count} Punkte nötig",
+          "notMemberTitle": "Noch kein Mitglied",
+          "notMemberBody": "Dieser Kunde ist dem Unternehmen noch nicht beigetreten. Bitte ihn, den QR-Code des Unternehmens zu scannen und beizutreten. Scanne dann seinen QR-Code erneut."
+        },
+        "earned": {
+          "title": "Verdiente Prämien",
+          "hint": "Diese Prämien hat der Kunde verdient. Übergib den Artikel und tippe dann auf die Schaltfläche. Jede Prämie kann nur einmal ausgegeben werden.",
+          "handOver": "Übergeben",
+          "expires": "Einlösbar bis {date}"
+        },
+        "cameraPolicy": "Die Sicherheitseinstellungen der App blockieren die Kamera auf dieser Seite. Lade die Seite neu oder öffne den Scanner im Menü und versuche es erneut.",
+        "continuation": {
+          "membership": "Mitgliedschaft bei diesem Unternehmen: {status}",
+          "noActions": "Für diese Mitgliedschaft sind keine Aktionen zulässig.",
+          "purchaseTitle": "Kauf prüfen und Treuefortschritt gutschreiben",
+          "purchaseHint": "Bestätige nur einen tatsächlich getätigten Kauf. Der Fortschritt wird nach den bestehenden Treueregeln des Unternehmens berechnet.",
+          "amount": "Kaufbetrag",
+          "confirmPurchase": "Geprüften Kauf bestätigen",
+          "rewardTitle": "Ausgegebene Treueprämie einlösen",
+          "rewardCode": "Prämiencode des Kunden",
+          "reviewReward": "Prämie prüfen",
+          "reviewedReward": "Ausgegebener Prämiencode: <machine>{code}</machine>. Verwendete Treuepunkte: {points}.",
+          "confirmReward": "Übergabe der Prämie bestätigen",
+          "orphanNote": "Die Abwicklung nicht zugeordneter Prämien ist ein separater Vorgang und erfordert Zustimmung. Bitte den Kunden, den Zugriff ausdrücklich zu erlauben. Dieser Scan zeigt keine nicht zugeordneten Prämien an.",
+          "return": "Zurück zum Service",
+          "status": {
+            "active": "aktiv",
+            "none": "nicht aktiv"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Einlösung bestätigen",
+        "description": "Gib den Code ein, den dir der Kunde zeigt, um ihm seine Prämie zu übergeben."
+      },
+      "redeemForm": {
+        "codeLabel": "Einlösecode",
+        "lookingUp": "Wird gesucht…",
+        "lookUp": "Suchen",
+        "pointsRedeemed": "{points} Punkte eingelöst",
+        "codePrefix": "Code: {code}",
+        "confirmed": "Bestätigt",
+        "confirming": "Wird bestätigt…",
+        "confirmHandoff": "Übergabe bestätigen",
+        "confirmError": "Diese Einlösung konnte nicht bestätigt werden."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Zu viele Einladungen. Versuche es in einer Minute erneut.",
       "branchRequired": "Wähle zuerst die Filiale, in der du Kunden bedienst.",
       "unavailable": "Die Einladung konnte nicht erstellt werden. Versuche es erneut."
+    },
+    "dashboard": {
+      "title": "Kassen-App",
+      "subtitle": "Eine App für den Verkaufstresen auf Handy oder Tablet, mit eigener Anmeldung.",
+      "open": "Kassen-App öffnen",
+      "unavailable": "Die Kassen-App ist in dieser Umgebung noch nicht verfügbar. Der Inhaber oder die Plattformverwaltung informiert dich, sobald sie verfügbar ist.",
+      "access": "Deine Rolle erlaubt den Zugriff auf die Kassen-App. Melde dich dort mit deiner üblichen Mitarbeiter-E-Mail-Adresse und deinem Passwort an.",
+      "noAccess": "Deine Rolle umfasst keine Kundenbedienung. Die Kassen-App steht dir deshalb nicht zur Verfügung.",
+      "installTitle": "Auf einem Gerät installieren",
+      "installIntro": "Öffne die Kassen-App auf dem Kassengerät und installiere sie, damit sie sich wie eine App öffnen lässt.",
+      "steps": {
+        "android": "Android (Chrome): Öffne die Kassen-App, tippe auf das Menü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+        "ios": "iPhone und iPad (Safari): Öffne die Kassen-App, tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+        "desktop": "Computer (Chrome oder Edge): Öffne die Kassen-App und klicke in der Adressleiste auf das Installationssymbol."
+      },
+      "unsupportedNote": "Wenn dein Browser keine Apps installieren kann, funktioniert die Kassen-App weiterhin in einem normalen Browser-Tab.",
+      "ownerNote": "Als Inhaber kannst du die Kassen-App ohne weitere Einrichtung oder Genehmigung nutzen und installieren.",
+      "sessions": {
+        "title": "Aktive Kassensitzungen",
+        "subtitle": "Geräte, die für dieses Unternehmen gerade in der Kassen-App angemeldet sind.",
+        "empty": "Es sind keine Kassensitzungen aktiv.",
+        "user": "Mitarbeiter",
+        "branch": "Filiale",
+        "branchWide": "Alle Filialen",
+        "device": "Gerät",
+        "noDevice": "Ohne Namen",
+        "lastActive": "Zuletzt aktiv",
+        "expires": "Endet",
+        "revoke": "Abmelden",
+        "revokeAll": "Alle Kassengeräte abmelden",
+        "confirmAll": "Alle Kassengeräte dieses Unternehmens abmelden? Die Mitarbeiter müssen sich erneut anmelden.",
+        "confirmOne": "Dieses Gerät abmelden?",
+        "revoked": "Die Kassensitzung wurde abgemeldet.",
+        "revokedAll": "Alle Kassengeräte wurden abgemeldet.",
+        "failed": "Das Gerät konnte nicht abgemeldet werden. Versuche es erneut.",
+        "loadFailed": "Die Kassensitzungen konnten nicht geladen werden."
+      },
+      "activity": {
+        "title": "Kassenaktivität",
+        "subtitle": "Was an der Kasse passiert ist: Kundensuchen, QR-Prüfungen, Punkte, Einlösungen und Gerätesitzungen.",
+        "back": "Zurück zur Kassen-App",
+        "open": "Kassenaktivität anzeigen",
+        "filters": {
+          "category": "Aktivität",
+          "branch": "Filiale",
+          "allBranches": "Alle Filialen",
+          "all": "Alle Aktivitäten",
+          "apply": "Filter anwenden"
+        },
+        "categories": {
+          "customer_lookup": "Kundensuchen",
+          "qr_verification": "QR-Prüfung",
+          "points_issued": "Vergebene Punkte",
+          "redemption_attempt": "Einlöseversuche",
+          "redemption_success": "Erfolgreiche Einlösungen",
+          "redemption_failure": "Fehlgeschlagene Einlösungen",
+          "session": "Gerätesitzungen",
+          "security": "Sicherheitsereignisse"
+        },
+        "columns": {
+          "when": "Zeitpunkt",
+          "what": "Aktivität",
+          "who": "Mitarbeiter",
+          "branch": "Filiale",
+          "outcome": "Ergebnis",
+          "reference": "Referenz"
+        },
+        "outcome": {
+          "success": "Erfolgreich",
+          "failure": "Fehlgeschlagen"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Kunde per Telefonnummer gefunden",
+          "loyalty_customer_lookup_miss": "Kein Mitglied zur Telefonnummer gefunden",
+          "cashier_qr_verified": "Kunden-QR bestätigt",
+          "cashier_qr_rejected": "Kunden-QR abgelehnt",
+          "loyalty_purchase_recorded": "Kauf erfasst und Punkte vergeben",
+          "loyalty_purchase_recorded_via_lookup": "Kauf nach Telefonsuche erfasst",
+          "cashier_redemption_lookup": "Einlösecode geprüft",
+          "loyalty_redemption_confirmed": "Einlösung bestätigt",
+          "cashier_redemption_rejected": "Einlösung abgelehnt",
+          "cashier_session_revoked": "Kassengerät durch Leitung abgemeldet",
+          "cashier_session_revoked_all": "Alle Kassengeräte abgemeldet",
+          "auth_cashier_login": "Kassierer angemeldet",
+          "auth_cashier_logout": "Kassierer abgemeldet",
+          "security_authentication_failed": "Anmeldung abgelehnt",
+          "security_authorization_failed": "Aktion abgelehnt"
+        },
+        "businessWide": "Alle Filialen",
+        "empty": "Keine Kassenaktivität entspricht diesen Filtern.",
+        "older": "Ältere Aktivitäten anzeigen",
+        "loadFailed": "Kassenaktivität konnte nicht geladen werden.",
+        "noAccess": "Deine Rolle darf Kassenaktivitäten nicht sehen. Wende dich an den Inhaber oder die Verwaltung.",
+        "branchRequired": "Wähle eine Filiale, um ihre Aktivitäten zu sehen.",
+        "correlation": "Referenz-ID"
+      }
     }
   }
 }

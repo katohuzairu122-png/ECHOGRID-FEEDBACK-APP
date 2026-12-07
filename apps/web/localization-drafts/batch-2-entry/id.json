@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Survei"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Layani pelanggan",
+        "subtitle": "Pindai kode QR pelanggan, lalu pilih tindakan. Pemindaian saja tidak memberikan poin atau menukarkan hadiah.",
+        "scan": "Pindai QR pelanggan",
+        "stop": "Matikan kamera",
+        "scanning": "Arahkan kamera ke kode QR pelanggan.",
+        "unsupported": "Browser ini tidak mendukung pemindaian dengan kamera. Masukkan token QR di bawah.",
+        "cameraDenied": "Kamera tidak dapat dibuka. Izinkan akses kamera atau masukkan token QR di bawah.",
+        "cameraRequesting": "Menunggu izin kamera…",
+        "cameraMissing": "Tidak ada kamera yang ditemukan. Gunakan pemindai yang terhubung atau kolom di bawah.",
+        "cameraUnavailable": "Kamera tidak dapat dijalankan. Tutup aplikasi lain yang menggunakannya dan coba lagi, atau gunakan kolom di bawah.",
+        "viewfinder": "Tampilan kamera untuk memindai kode QR pelanggan",
+        "counter": {
+          "callingCode": "Kode telepon negara",
+          "phonePlaceholder": "Masukkan nomor telepon pelanggan",
+          "finding": "Mencari pelanggan…",
+          "international": "+"
+        },
+        "businessWide": "Akses ke seluruh bisnis",
+        "findCustomer": "Cari pelanggan",
+        "scanHint": "Pilih Pindai untuk memindai kode QR pelanggan.",
+        "scanLarge": "Pindai",
+        "insecure": "Kamera memerlukan koneksi aman (HTTPS). Masukkan token QR di bawah.",
+        "scanField": "Cari pelanggan: pindai atau masukkan nomor telepon",
+        "scanFieldHint": "Gunakan pemindai yang terhubung atau kamera, atau ketik nomor telepon pelanggan dengan kode negara (misalnya +15551234567), lalu tekan Enter.",
+        "branchLabel": "Lokasi",
+        "loggedInAs": "Anda masuk sebagai",
+        "errors": {
+          "session": "Sesi Anda telah berakhir. Masuk lagi untuk melanjutkan.",
+          "permission": "Peran Anda tidak diizinkan melakukan tindakan ini. Minta izin kepada manajer jika perlu.",
+          "branch": "Anda tidak berwenang untuk lokasi ini. Pilih lokasi tempat Anda bekerja.",
+          "invalidQr": "Kode QR ini sudah kedaluwarsa, telah diganti, atau tidak dikenali. Minta pelanggan memperbarui kode QR mereka.",
+          "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+          "unavailable": "Layanan sedang tidak tersedia. Tidak ada yang dicatat. Coba lagi sebentar lagi.",
+          "memberNotFound": "Tidak ada anggota dengan nomor telepon ini. Periksa nomornya atau pindai kode QR pelanggan.",
+          "lookupExpired": "Pencarian ini telah kedaluwarsa. Cari kembali pelanggan.",
+          "lookupThrottled": "Terlalu banyak pencarian yang tidak menemukan anggota. Tunggu beberapa menit atau pindai kode QR pelanggan.",
+          "lookupCap": "Batas pembelian yang dicatat melalui telepon telah tercapai. Pindai kode QR pelanggan sebagai gantinya.",
+          "phoneCountryCode": "Masukkan nomor telepon dengan kode negara, misalnya +15551234567.",
+          "unrecognizedInput": "Pindai kode QR atau masukkan nomor telepon."
+        },
+        "lookup": {
+          "identified": "Dikenali melalui nomor telepon",
+          "phoneUnverifiedNotice": "Nomor telepon belum diverifikasi. Konfirmasikan nama pelanggan dengan mereka sebelum melanjutkan.",
+          "purchaseHeading": "Validasi pembelian dan catat progres loyalitas",
+          "amount": "Jumlah pembelian",
+          "confirmPurchase": "Konfirmasi pembelian yang telah diverifikasi",
+          "noPurchase": "Pembelian tidak dapat dicatat untuk keanggotaan ini.",
+          "redemptionNote": "Penyerahan hadiah memerlukan kode QR pelanggan. Pindai kode tersebut untuk menukarkan hadiah.",
+          "done": "Tindakan selesai. Cari kembali pelanggan sebelum melakukan tindakan lain."
+        },
+        "cashierAppLink": "Aplikasi kasir: buka atau instal, sesi masuk, dan akun kasir",
+        "card": {
+          "add": "Tambahkan",
+          "redeem": "Tukarkan",
+          "actionCompleted": "Tindakan selesai. Kartu telah diperbarui. Pindai kembali kode QR sebelum mencatat pembelian berikutnya.",
+          "refreshRequired": "Tindakan selesai, tetapi kartu tidak dapat diperbarui. Pindai kembali untuk melihat saldo saat ini.",
+          "title": "Kartu anggota",
+          "points": "Saldo poin",
+          "visits": "Kunjungan",
+          "lastVisit": "Kunjungan terakhir: {date}",
+          "rewardsTitle": "Hadiah yang dapat ditukarkan",
+          "noRewards": "Bisnis ini belum menyiapkan hadiah.",
+          "cost": "{count} poin",
+          "ready": "Siap ditukarkan",
+          "needMore": "Perlu {count} poin lagi",
+          "notMemberTitle": "Belum menjadi anggota",
+          "notMemberBody": "Pelanggan ini belum bergabung dengan bisnis ini. Minta pelanggan memindai kode QR bisnis dan bergabung, lalu pindai kembali kode QR pelanggan."
+        },
+        "earned": {
+          "title": "Hadiah yang diperoleh",
+          "hint": "Hadiah yang diperoleh pelanggan ini. Serahkan barangnya, lalu ketuk tombol. Setiap hadiah hanya bisa diserahkan sekali.",
+          "handOver": "Serahkan",
+          "expires": "Gunakan sebelum atau pada {date}"
+        },
+        "cameraPolicy": "Kamera diblokir di halaman ini oleh pengaturan keamanan aplikasi. Muat ulang halaman atau buka pemindai dari menu, lalu coba lagi.",
+        "continuation": {
+          "membership": "Keanggotaan di bisnis ini: {status}",
+          "noActions": "Tidak ada tindakan yang diizinkan untuk keanggotaan ini.",
+          "purchaseTitle": "Validasi pembelian dan catat progres loyalitas",
+          "purchaseHint": "Konfirmasi pembelian yang benar-benar terjadi. Progres dihitung sesuai kebijakan loyalitas bisnis yang berlaku.",
+          "amount": "Jumlah pembelian",
+          "confirmPurchase": "Konfirmasi pembelian yang telah diverifikasi",
+          "rewardTitle": "Tukarkan hadiah loyalitas yang telah diterbitkan",
+          "rewardCode": "Kode hadiah pelanggan",
+          "reviewReward": "Periksa hadiah",
+          "reviewedReward": "Kode hadiah yang diterbitkan: <machine>{code}</machine>. Poin loyalitas yang digunakan: {points}.",
+          "confirmReward": "Konfirmasi penyerahan hadiah",
+          "orphanNote": "Penyelesaian hadiah yang tidak tertaut adalah proses terpisah yang memerlukan persetujuan. Minta pelanggan memberi izin akses secara jelas. Pemindaian ini tidak menampilkan hadiah yang tidak tertaut.",
+          "return": "Kembali ke layanan",
+          "status": {
+            "active": "aktif",
+            "none": "tidak aktif"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Konfirmasi penukaran",
+        "description": "Masukkan kode yang ditunjukkan pelanggan untuk menyerahkan hadiahnya."
+      },
+      "redeemForm": {
+        "codeLabel": "Kode penukaran",
+        "lookingUp": "Mencari…",
+        "lookUp": "Cari",
+        "pointsRedeemed": "{points} poin ditukarkan",
+        "codePrefix": "Kode {code}",
+        "confirmed": "Dikonfirmasi",
+        "confirming": "Mengonfirmasi…",
+        "confirmHandoff": "Konfirmasi penyerahan",
+        "confirmError": "Penukaran ini tidak dapat dikonfirmasi."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Terlalu banyak undangan. Coba lagi dalam satu menit.",
       "branchRequired": "Pilih cabang tempat Anda melayani sebelum mengundang pelanggan.",
       "unavailable": "Undangan tidak dapat dibuat. Coba lagi."
+    },
+    "dashboard": {
+      "title": "Aplikasi kasir",
+      "subtitle": "Aplikasi meja kasir khusus untuk melayani pelanggan lewat ponsel atau tablet, dengan proses masuk tersendiri.",
+      "open": "Buka aplikasi kasir",
+      "unavailable": "Aplikasi kasir belum tersedia di lingkungan ini. Pemilik atau administrator platform akan memberi tahu Anda saat aplikasi tersedia.",
+      "access": "Peran Anda memberi akses ke aplikasi kasir. Masuk dengan email dan kata sandi staf yang biasa Anda gunakan.",
+      "noAccess": "Peran Anda tidak mencakup pelayanan pelanggan, sehingga aplikasi kasir tidak tersedia untuk Anda.",
+      "installTitle": "Instal di perangkat",
+      "installIntro": "Buka aplikasi kasir di perangkat meja kasir, lalu instal agar dapat dibuka seperti aplikasi.",
+      "steps": {
+        "android": "Android (Chrome): buka aplikasi kasir, ketuk menu, lalu pilih Instal aplikasi atau Tambahkan ke layar utama.",
+        "ios": "iPhone dan iPad (Safari): buka aplikasi kasir, ketuk Bagikan, lalu Tambah ke Layar Utama.",
+        "desktop": "Komputer (Chrome atau Edge): buka aplikasi kasir lalu klik ikon instal di bilah alamat."
+      },
+      "unsupportedNote": "Jika browser tidak dapat memasang aplikasi, aplikasi kasir tetap berfungsi di tab browser biasa.",
+      "ownerNote": "Sebagai pemilik, Anda dapat menggunakan dan menginstal aplikasi kasir tanpa pengaturan atau persetujuan tambahan.",
+      "sessions": {
+        "title": "Sesi kasir aktif",
+        "subtitle": "Perangkat yang sedang masuk ke aplikasi kasir untuk bisnis ini.",
+        "empty": "Tidak ada sesi kasir yang aktif.",
+        "user": "Anggota staf",
+        "branch": "Cabang",
+        "branchWide": "Semua cabang",
+        "device": "Perangkat",
+        "noDevice": "Belum diberi nama",
+        "lastActive": "Terakhir aktif",
+        "expires": "Berakhir",
+        "revoke": "Keluar",
+        "revokeAll": "Keluarkan semua perangkat kasir",
+        "confirmAll": "Akhiri sesi di semua perangkat kasir bisnis ini? Staf perlu masuk kembali.",
+        "confirmOne": "Akhiri sesi di perangkat ini?",
+        "revoked": "Sesi kasir telah diakhiri.",
+        "revokedAll": "Sesi di semua perangkat kasir telah diakhiri.",
+        "failed": "Sesi perangkat tidak dapat diakhiri. Coba lagi.",
+        "loadFailed": "Sesi kasir tidak dapat dimuat."
+      },
+      "activity": {
+        "title": "Aktivitas kasir",
+        "subtitle": "Kejadian di meja kasir: pencarian, pemeriksaan QR, pemberian poin, penukaran, dan sesi perangkat.",
+        "back": "Kembali ke aplikasi kasir",
+        "open": "Lihat aktivitas kasir",
+        "filters": {
+          "category": "Aktivitas",
+          "branch": "Cabang",
+          "allBranches": "Semua cabang",
+          "all": "Semua aktivitas",
+          "apply": "Terapkan filter"
+        },
+        "categories": {
+          "customer_lookup": "Pencarian pelanggan",
+          "qr_verification": "Verifikasi QR",
+          "points_issued": "Poin diberikan",
+          "redemption_attempt": "Percobaan penukaran",
+          "redemption_success": "Penukaran berhasil",
+          "redemption_failure": "Penukaran gagal",
+          "session": "Sesi perangkat",
+          "security": "Peristiwa keamanan"
+        },
+        "columns": {
+          "when": "Waktu",
+          "what": "Aktivitas",
+          "who": "Anggota staf",
+          "branch": "Cabang",
+          "outcome": "Hasil",
+          "reference": "Referensi"
+        },
+        "outcome": {
+          "success": "Berhasil",
+          "failure": "Gagal"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Pelanggan ditemukan melalui nomor telepon",
+          "loyalty_customer_lookup_miss": "Pencarian telepon tidak menemukan anggota",
+          "cashier_qr_verified": "QR pelanggan terverifikasi",
+          "cashier_qr_rejected": "QR pelanggan ditolak",
+          "loyalty_purchase_recorded": "Pembelian dicatat dan poin diberikan",
+          "loyalty_purchase_recorded_via_lookup": "Pembelian dicatat setelah pencarian melalui telepon",
+          "cashier_redemption_lookup": "Kode penukaran diperiksa",
+          "loyalty_redemption_confirmed": "Penukaran dikonfirmasi",
+          "cashier_redemption_rejected": "Penukaran ditolak",
+          "cashier_session_revoked": "Manajer mengakhiri sesi di perangkat kasir",
+          "cashier_session_revoked_all": "Sesi semua perangkat kasir diakhiri",
+          "auth_cashier_login": "Kasir masuk",
+          "auth_cashier_logout": "Kasir keluar",
+          "security_authentication_failed": "Proses masuk ditolak",
+          "security_authorization_failed": "Tindakan ditolak"
+        },
+        "businessWide": "Semua cabang",
+        "empty": "Tidak ada aktivitas kasir yang cocok dengan filter ini.",
+        "older": "Tampilkan aktivitas sebelumnya",
+        "loadFailed": "Aktivitas kasir tidak dapat dimuat.",
+        "noAccess": "Peran Anda tidak dapat melihat aktivitas kasir. Hubungi pemilik bisnis atau administrator.",
+        "branchRequired": "Pilih cabang untuk melihat aktivitasnya.",
+        "correlation": "ID referensi"
+      }
     }
   }
 }

@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -12,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 502\/\d+ source keys each; 6024 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 671\/\d+ source keys each; 8052 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -23,11 +24,16 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   });
 
   it('exports translated sign-in, registration and recovery copy without a functional form or outbound resources', () => {
-    const out = execFileSync(process.execPath, [
-      '--experimental-strip-types', '--input-type=module', '-e',
-      `import {readEntryReview,renderEntryPreview} from ${JSON.stringify(pathToFileURL(review).href)};
-      process.stdout.write(renderEntryPreview(readEntryReview().dossiers));`,
-    ], { encoding: 'utf8' });
+    // The full offline preview grows with each slice; do not stream it through execFileSync's stdout limit.
+    const directory = mkdtempSync(resolve(tmpdir(), 'tentaship-locale-preview-'));
+    let out: string;
+    try {
+      const preview = resolve(directory, 'review.html');
+      execFileSync(process.execPath, ['--experimental-strip-types', review, preview], { encoding: 'utf8' });
+      out = readFileSync(preview, 'utf8');
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
 
     expect(out).toContain('<section data-locale="ur" lang="ur" dir="rtl">');
     expect(out).toContain('<bdi dir="ltr">review@example.test</bdi>');
@@ -49,12 +55,20 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
     expect(out).not.toMatch(/\{(?:value|max|business)\}/);
     expect(out.match(/data-cashier-device-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-dashboard-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-activity-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-login-copy/g)).toHaveLength(12);
     for (const surface of ['redeem', 'branch', 'invite']) {
       expect(out.split(`data-cashier-${surface}-copy`)).toHaveLength(13);
     }
     expect(out.match(/<bdi dir="ltr">02:30<\/bdi>/g)).toHaveLength(12);
-    expect(out).not.toMatch(/\{(?:points|branch|time)\}/);
+    expect(out).not.toMatch(/\{(?:points|branch|time|code)\}/);
+    expect(out.match(/data-staff-serve-copy/g)).toHaveLength(12);
+    expect(out.match(/data-staff-redemption-copy/g)).toHaveLength(12);
+    expect(out.match(/<bdi dir="ltr">DEMO482Q<\/bdi>/g)).toHaveLength(12);
+    expect(out.match(/<bdi dir="ltr">DEMO-R48Q<\/bdi>/g)).toHaveLength(12);
+    expect(out.match(/<bdi dir="ltr">\+15551234567<\/bdi>/g)).toHaveLength(24);
+    expect(out).not.toMatch(/\{status\}|&lt;machine&gt;/);
     expect(out.match(/<bdi>Sam Example<\/bdi>/g)).toHaveLength(12);
     expect(out).toContain('<bdi>3</bdi>');
     expect(out).toContain('<bdi>5</bdi>');
@@ -147,6 +161,25 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(JSON.parse(out)).toEqual([false, true, true, true]);
   });
 
+  it('preserves cashier machine markup, example number and invariant symbol', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import { validateDraft } from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(reviewedReward,scanFieldHint,international)=>({loyalty:{staff:{serve:{
+        continuation:{reviewedReward},scanFieldHint,counter:{international}
+      }}}});
+      const source=doc('Code: <machine>{code}</machine>. Used: {points}.','Try +15551234567.','+');
+      const good=validateDraft('de',doc('Punkte: {points}. Code: <machine>{code}</machine>.','Ruf +15551234567 an.','+'),source);
+      const bad=validateDraft('de',doc('Punkte: {points}. Code: <b>{code}</b>.','Ruf 15551234567 an.','-'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.staff.serve.continuation.reviewedReward: invalid structured message',
+      'de:loyalty.staff.serve.scanFieldHint: source numeric values changed',
+      'de:loyalty.staff.serve.counter.international: invariant symbol changed',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -155,11 +188,15 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 502);
+    expect(coverage.translated).toBe(12 * 671);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.title'}));
+    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.accounts.title'}));
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.activity.'))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.sessions.'))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('loyalty.staff.serve.'))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => /^loyalty\.staff\.redeem(?:Form)?\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => /^cashier\.(redeem|branchSwitch|invite)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.login.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.account.'))).toBe(false);

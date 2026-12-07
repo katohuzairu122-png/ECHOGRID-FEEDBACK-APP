@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Okunoonyereza"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Weereza bakasitoma",
+        "subtitle": "Sikaani koodi ya QR eya kasitoma, oluvannyuma olonde ky’onookola. Okusikaani kwokka tekuwa bubonero era tekukozesa mpeera.",
+        "scan": "Sikaani QR ya kasitoma",
+        "stop": "Gyako kkamera",
+        "scanning": "Tunuza kkamera ku koodi ya QR eya kasitoma.",
+        "unsupported": "Bbulawuza eno tesobola kusikaani na kkamera. Wandiika tokeni ya QR wansi.",
+        "cameraDenied": "Kkamera tesobodde kugguka. Kkiriza okukozesa kkamera oba owandiike tokeni ya QR wansi.",
+        "cameraRequesting": "Tulindirira olukusa okukozesa kkamera…",
+        "cameraMissing": "Tewali kkamera ezuuliddwa. Kozesa sikaani eyungiddwa oba ekifo we bawandiikira wansi.",
+        "cameraUnavailable": "Kkamera tesobodde kutandika. Ggalawo app endala ezikozesa kkamera oddemu ogezeeko, oba okozese ekifo we bawandiikira wansi.",
+        "viewfinder": "Ekifaananyi kya kkamera eky’okusikaani koodi ya QR eya kasitoma",
+        "counter": {
+          "callingCode": "Koodi y’essimu ey’eggwanga",
+          "phonePlaceholder": "Wandiika ennamba y’essimu eya kasitoma",
+          "finding": "Tunoonya kasitoma…",
+          "international": "+"
+        },
+        "businessWide": "Olukusa mu kitongole ky’obusuubuzi kyonna",
+        "findCustomer": "Noonya kasitoma",
+        "scanHint": "Nyiga Sikaani okusoma koodi ya QR eya kasitoma.",
+        "scanLarge": "Sikaani",
+        "insecure": "Kkamera yeetaaga omukutu omukuumiddwa (HTTPS). Wandiika tokeni ya QR wansi.",
+        "scanField": "Noonya kasitoma: sikaani oba wandiika ennamba y’essimu",
+        "scanFieldHint": "Kozesa sikaani eyungiddwa oba kkamera. Oba wandiika ennamba ya kasitoma n’akakoodi k’eggwanga (okugeza +15551234567), oluvannyuma onyige Enter.",
+        "branchLabel": "Ekifo",
+        "loggedInAs": "Oyingidde nga",
+        "errors": {
+          "session": "Olutuula lwo luwedde. Ddamu oyingire weeyongereyo.",
+          "permission": "Obuvunaanyizibwa bwo tebukukkiriza kukola kino. Saba maneja olukusa bwe kiba kyetaagisa.",
+          "branch": "Tolina lukusa kukolera mu kifo kino. Londa ekifo w’okolera.",
+          "invalidQr": "Koodi eno eya QR eggwako, ekyusiddwa dda oba temanyiddwa. Saba kasitoma addemu aggule koodi ye eya QR.",
+          "rateLimited": "Okugezaako kuyitiridde. Linda katono oddemu ogezeeko.",
+          "unavailable": "Empeereza teriwo kati. Tewali kiwandiikiddwa. Ddamu ogezeeko oluvannyuma lw’akaseera katono.",
+          "memberNotFound": "Tewali mmemba azuuliddwa ku nnamba eno. Kebera ennamba oba sikaani koodi ya QR eya kasitoma.",
+          "lookupExpired": "Okunoonya kuno kuggwako. Ddamu onoonye kasitoma.",
+          "lookupThrottled": "Onoonye enfunda nnyingi nga tozuula mmemba. Linda eddakiika ntono oba sikaani koodi ya QR eya kasitoma.",
+          "lookupCap": "Omuwendo gw’okugula okuwandiikibwa nga okozesa ennamba y’essimu gutuuse ku kkomo. Kozesa koodi ya QR eya kasitoma.",
+          "phoneCountryCode": "Wandiika ennamba y’essimu n’akakoodi k’eggwanga, okugeza +15551234567.",
+          "unrecognizedInput": "Sikaani koodi ya QR oba wandiika ennamba y’essimu."
+        },
+        "lookup": {
+          "identified": "Azuuliddwa n’ennamba y’essimu",
+          "phoneUnverifiedNotice": "Ennamba y’essimu tekakasiddwa. Kakasa erinnya nga obuuza kasitoma nga tonneyongerayo.",
+          "purchaseHeading": "Kakasa okugula era wandiika enkulaakulana mu nteekateeka y’obwesigwa",
+          "amount": "Omuwendo gw’ebiguliddwa",
+          "confirmPurchase": "Kakasa okugula okukebereddwa",
+          "noPurchase": "Okugula tekusobola kuwandiikibwa ku bwammemba buno.",
+          "redemptionNote": "Okwawa empeera kwetaaga koodi ya QR eya kasitoma. Gisikaane okukozesa empeera.",
+          "done": "Ekikolwa kiwedde. Ddamu onoonye kasitoma nga tonnakola kirala."
+        },
+        "cashierAppLink": "App ya kasiya: ggulawo oba giteeke, entuula n’akawunti za kasiya",
+        "card": {
+          "add": "Yongerako",
+          "redeem": "Kozesa empeera",
+          "actionCompleted": "Ekikolwa kiwedde. Kaadi ezze buggya. Ddamu osikaani koodi ya QR nga tonnawandiika kugula kulala.",
+          "refreshRequired": "Ekikolwa kiwedde, naye kaadi tesobodde kuzibwa buggya. Ddamu osikaani olabe obubonero obuliwo kati.",
+          "title": "Kaadi ya mmemba",
+          "points": "Obubonero obuliwo",
+          "visits": "Enfunda z’okukyalira",
+          "lastVisit": "Okukyalira okwasembayo: {date}",
+          "rewardsTitle": "Empeera ezisobola okukozesebwa",
+          "noRewards": "Ekitongole kino tekinnateekawo mpeera yonna.",
+          "cost": "Obubonero {count}",
+          "ready": "Esobola okukozesebwa",
+          "needMore": "Kyetaaga obubonero obulala {count}",
+          "notMemberTitle": "Tannaba mmemba",
+          "notMemberBody": "Kasitoma ono tannaba kwegatta ku kitongole kino. Musabe asikaani koodi ya QR ey’ekitongole yeegatteko, oluvannyuma oddemu osikaani koodi ye."
+        },
+        "earned": {
+          "title": "Empeera ezaafunibwa",
+          "hint": "Empeera kasitoma ono ze yafuna. Sooka omuwe ekintu, oluvannyuma onyige eppeesa. Buli mpeera eweebwa omulundi gumu gwokka.",
+          "handOver": "Waayo",
+          "expires": "Kozesa nga {date} tannayita"
+        },
+        "cameraPolicy": "Enteekateeka z’obukuumi eza app zigaana kkamera ku lupapula luno. Ddamu otikke olupapula oba ggulawo sikaani okuva mu menyu, oddemu ogezeeko.",
+        "continuation": {
+          "membership": "Obwammemba mu kitongole kino: {status}",
+          "noActions": "Tewali kikolwa kikkirizibwa ku bwammemba buno.",
+          "purchaseTitle": "Kakasa okugula era wandiika enkulaakulana mu nteekateeka y’obwesigwa",
+          "purchaseHint": "Kakasa okugula okwabaddewo ddala. Enkulaakulana ebalibwa ng’amateeka g’obwesigwa ag’ekitongole bwe galagira.",
+          "amount": "Omuwendo gw’ebiguliddwa",
+          "confirmPurchase": "Kakasa okugula okukebereddwa",
+          "rewardTitle": "Kozesa empeera y’obwesigwa eyaweebwa",
+          "rewardCode": "Koodi y’empeera ya kasitoma",
+          "reviewReward": "Kebera empeera",
+          "reviewedReward": "Koodi y’empeera eyaweebwa: <machine>{code}</machine>. Obubonero bw’obwesigwa obukozeseddwa: {points}.",
+          "confirmReward": "Kakasa nti empeera eweereddwayo",
+          "orphanNote": "Okutereeza empeera ezitali nnyunge nkola ya njawulo eyeetaaga olukusa. Saba kasitoma akuwe olukusa mu lwatu okuzilaba. Okusikaani kuno tekulaga mpeera ezo.",
+          "return": "Ddayo okuweereza bakasitoma",
+          "status": {
+            "active": "bukola",
+            "none": "tebukola"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Kakasa okukozesa empeera",
+        "description": "Wandiika koodi kasitoma gy’akulaga osobole okumuwa empeera ye."
+      },
+      "redeemForm": {
+        "codeLabel": "Koodi y’okukozesa empeera",
+        "lookingUp": "Tunoonya…",
+        "lookUp": "Noonya",
+        "pointsRedeemed": "Obubonero {points} bukozeseddwa",
+        "codePrefix": "Koodi {code}",
+        "confirmed": "Kikakasiddwa",
+        "confirming": "Tukakasa…",
+        "confirmHandoff": "Kakasa nti empeera eweereddwayo",
+        "confirmError": "Okukozesa empeera kuno tekusobodde kukakasibwa."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Okuyita kuyitiridde obungi. Ddamu ogezeeko nga wayise eddakiika emu.",
       "branchRequired": "Londa ettabi ly’oweerezamu nga tonnayita kasitoma.",
       "unavailable": "Okuyita tekusobodde kukolebwa. Ddamu ogezeeko."
+    },
+    "dashboard": {
+      "title": "App ya kasiya",
+      "subtitle": "App ya ku kaunta ey’okuweereza bakasitoma ku ssimu oba tabuleti, ng’erina okuyingira kwayo.",
+      "open": "Ggulawo app ya kasiya",
+      "unavailable": "App ya kasiya tennaba kufunibwa mu mbeera eno. Nnannyini oba omuddukanya omukutu ajja kukutegeeza bw’eneeba efunibwa.",
+      "access": "Obuvunaanyizibwa bwo bukukkiriza okukozesa app ya kasiya. Yingira ng’okozesa emeyilo yo ey’omukozi n’ekigambo kyo eky’okuyingira.",
+      "noAccess": "Obuvunaanyizibwa bwo tebulimu kuweereza bakasitoma, n’olwekyo tosobola kukozesa app ya kasiya.",
+      "installTitle": "Teeka app ku kyuma",
+      "installIntro": "Ggulawo app ya kasiya ku kyuma kya kaunta, oluvannyuma giteeke eggukenga nga app.",
+      "steps": {
+        "android": "Android (Chrome): ggulawo app ya kasiya, nyiga menyu olonde Teeka app oba Okwongera ku Sikulini Enkulu.",
+        "ios": "iPhone ne iPad (Safari): ggulawo app ya kasiya, nyiga Gabana, oluvannyuma Okwongera ku Sikulini Enkulu.",
+        "desktop": "Kompyuta (Chrome oba Edge): ggulawo app ya kasiya, onyige akabonero ak’okuteeka app mu kabala ka endagiriro."
+      },
+      "unsupportedNote": "Bbulawuza yo bw’eba tesobola kuteeka app, app ya kasiya esigala ekola ku lupapula lwa bbulawuza olwa bulijjo.",
+      "ownerNote": "Nga nnannyini osobola okukozesa n’okuteeka app ya kasiya nga teweetaaga nteekateeka ndala oba lukusa lulala.",
+      "sessions": {
+        "title": "Entuula za kasiya ezikola",
+        "subtitle": "Ebyuma ebiyingidde mu app ya kasiya ey’ekitongole kino kati.",
+        "empty": "Tewali lutuula lwa kasiya lukola.",
+        "user": "Omukozi",
+        "branch": "Ettabi",
+        "branchWide": "Amatabi gonna",
+        "device": "Ekyuma",
+        "noDevice": "Tekinnatuumibwa linnya",
+        "lastActive": "Ekiseera ekisembayo okukola",
+        "expires": "Enkomerero",
+        "revoke": "Fuluma",
+        "revokeAll": "Fulumya ebyuma bya kasiya byonna",
+        "confirmAll": "Ofulumye ebyuma bya kasiya byonna eby’ekitongole kino? Abakozi bajja kwetaaga okuyingira nate.",
+        "confirmOne": "Ofulumye ekyuma kino?",
+        "revoked": "Olutuula lwa kasiya luggaddwa.",
+        "revokedAll": "Ebyuma bya kasiya byonna bifulumiziddwa.",
+        "failed": "Ekyuma tekisobodde kufulumizibwa. Ddamu ogezeeko.",
+        "loadFailed": "Entuula za kasiya tezisobodde kulagibwa."
+      },
+      "activity": {
+        "title": "Emirimu gya kasiya",
+        "subtitle": "Ebyabaddewo ku kaunta: okunoonya bakasitoma, okukebera QR, obubonero, okukozesa empeera n’entuula ku byuma.",
+        "back": "Ddayo ku app ya kasiya",
+        "open": "Laba emirimu gya kasiya",
+        "filters": {
+          "category": "Omulimu",
+          "branch": "Ettabi",
+          "allBranches": "Amatabi gonna",
+          "all": "Emirimu gyonna",
+          "apply": "Kozesa eby’okusunsula"
+        },
+        "categories": {
+          "customer_lookup": "Okunoonya bakasitoma",
+          "qr_verification": "Okukakasa QR",
+          "points_issued": "Obubonero obwaweebwa",
+          "redemption_attempt": "Okugezaako okukozesa empeera",
+          "redemption_success": "Okukozesa empeera okwagenda obulungi",
+          "redemption_failure": "Okukozesa empeera okwalemererwa",
+          "session": "Entuula ku byuma",
+          "security": "Ebyabaddewo eby’obukuumi"
+        },
+        "columns": {
+          "when": "Ekiseera",
+          "what": "Omulimu",
+          "who": "Omukozi",
+          "branch": "Ettabi",
+          "outcome": "Ekyavaamu",
+          "reference": "Ekijulizibwa"
+        },
+        "outcome": {
+          "success": "Kiwangudde",
+          "failure": "Kiremereddwa"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Kasitoma yazuuliddwa n’ennamba y’essimu",
+          "loyalty_customer_lookup_miss": "Tewali mmemba y’azuuliddwa n’ennamba y’essimu",
+          "cashier_qr_verified": "QR ya kasitoma ekakasiddwa",
+          "cashier_qr_rejected": "QR ya kasitoma egaaniddwa",
+          "loyalty_purchase_recorded": "Okugula kuwandiikiddwa era obubonero buweereddwa",
+          "loyalty_purchase_recorded_via_lookup": "Okugula kuwandiikiddwa oluvannyuma lw’okunoonya n’ennamba y’essimu",
+          "cashier_redemption_lookup": "Koodi y’empeera ekebereddwa",
+          "loyalty_redemption_confirmed": "Okukozesa empeera kukakasiddwa",
+          "cashier_redemption_rejected": "Okukozesa empeera kugaaniddwa",
+          "cashier_session_revoked": "Maneja yafulumizza ekyuma kya kasiya",
+          "cashier_session_revoked_all": "Ebyuma bya kasiya byonna bifulumiziddwa",
+          "auth_cashier_login": "Kasiya yayingidde",
+          "auth_cashier_logout": "Kasiya yafulumye",
+          "security_authentication_failed": "Okuyingira kugaaniddwa",
+          "security_authorization_failed": "Ekikolwa kigaaniddwa"
+        },
+        "businessWide": "Amatabi gonna",
+        "empty": "Tewali mirimu gya kasiya egikwatagana n’eby’okusunsula bino.",
+        "older": "Laga emirimu egy’edda",
+        "loadFailed": "Emirimu gya kasiya tegisobodde kulagibwa.",
+        "noAccess": "Obuvunaanyizibwa bwo tebukukkiriza kulaba mirimu gya kasiya. Buuza nnannyini kitongole oba omuddukanya.",
+        "branchRequired": "Londa ettabi olabe emirimu gyalyo.",
+        "correlation": "Nnamba y’ekijulizibwa"
+      }
     }
   }
 }

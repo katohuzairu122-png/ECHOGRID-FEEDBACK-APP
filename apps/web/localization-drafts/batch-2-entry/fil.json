@@ -432,6 +432,119 @@
         },
         "surveyFallback": "Sarbey"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Asikasuhin ang mga customer",
+        "subtitle": "I-scan ang QR code ng customer, saka pumili ng gagawin. Hindi awtomatikong nagbibigay ng puntos o nagre-redeem ng reward ang pag-scan lang.",
+        "scan": "I-scan ang QR ng customer",
+        "stop": "Ihinto ang camera",
+        "scanning": "Itapat ang camera sa QR code ng customer.",
+        "unsupported": "Hindi puwedeng mag-scan gamit ang camera sa browser na ito. Ilagay ang QR token sa ibaba.",
+        "cameraDenied": "Hindi mabuksan ang camera. Payagan ang paggamit nito o ilagay ang QR token sa ibaba.",
+        "cameraRequesting": "Naghihintay ng pahintulot sa camera…",
+        "cameraMissing": "Walang nakitang camera. Gumamit ng nakakonektang scanner o ng field sa ibaba.",
+        "cameraUnavailable": "Hindi nagsimula ang camera. Isara ang ibang app na gumagamit nito at subukan ulit, o gamitin ang field sa ibaba.",
+        "viewfinder": "View ng camera para i-scan ang QR code ng customer",
+        "counter": {
+          "callingCode": "Country code ng telepono",
+          "phonePlaceholder": "Ilagay ang numero ng telepono ng customer",
+          "finding": "Hinahanap ang customer…",
+          "international": "+"
+        },
+        "businessWide": "Access sa buong negosyo",
+        "findCustomer": "Hanapin ang customer",
+        "scanHint": "Pindutin ang I-scan para basahin ang QR code ng customer.",
+        "scanLarge": "I-scan",
+        "insecure": "Kailangan ng camera ng secure na koneksyon (HTTPS). Ilagay ang QR token sa ibaba.",
+        "scanField": "Hanapin ang customer: mag-scan o maglagay ng numero",
+        "scanFieldHint": "Gumamit ng nakakonektang scanner o camera, o i-type ang numero ng customer kasama ang country code (halimbawa +15551234567), saka pindutin ang Enter.",
+        "branchLabel": "Lokasyon",
+        "loggedInAs": "Naka-sign in ka bilang",
+        "errors": {
+          "session": "Tapos na ang sesyon mo. Mag-sign in ulit para magpatuloy.",
+          "permission": "Hindi pinapayagan ng tungkulin mo ang aksyong ito. Humingi ng pahintulot sa manager kung kailangan.",
+          "branch": "Wala kang pahintulot para sa lokasyong ito. Pumili ng lokasyon kung saan ka nagtatrabaho.",
+          "invalidQr": "Nag-expire na, napalitan na, o hindi nakilala ang QR code na ito. Sabihin sa customer na i-refresh ang QR code niya.",
+          "rateLimited": "Napakaraming pagsubok. Maghintay sandali at subukan ulit.",
+          "unavailable": "Hindi available ang serbisyo ngayon. Walang naitala. Subukan ulit maya-maya.",
+          "memberNotFound": "Walang miyembrong nahanap gamit ang numerong ito. Suriin ang numero o i-scan ang QR code ng customer.",
+          "lookupExpired": "Nag-expire na ang paghahanap na ito. Hanapin ulit ang customer.",
+          "lookupThrottled": "Napakaraming paghahanap ang walang nahanap na miyembro. Maghintay nang ilang minuto o i-scan ang QR code ng customer.",
+          "lookupCap": "Naabot na ang limitasyon sa mga pagbiling itinatala gamit ang numero ng telepono. I-scan na lang ang QR code ng customer.",
+          "phoneCountryCode": "Ilagay ang numero kasama ang country code, halimbawa +15551234567.",
+          "unrecognizedInput": "Mag-scan ng QR code o maglagay ng numero ng telepono."
+        },
+        "lookup": {
+          "identified": "Nakilala gamit ang numero ng telepono",
+          "phoneUnverifiedNotice": "Hindi beripikado ang numero. Kumpirmahin sa customer ang pangalan niya bago magpatuloy.",
+          "purchaseHeading": "Beripikahin ang binili at itala ang loyalty progress",
+          "amount": "Halaga ng binili",
+          "confirmPurchase": "Kumpirmahin ang napatunayang pagbili",
+          "noPurchase": "Hindi puwedeng magtala ng pagbili para sa membership na ito.",
+          "redemptionNote": "Kailangan ang QR code ng customer para maibigay ang reward. I-scan ito para mag-redeem.",
+          "done": "Tapos na ang aksyon. Hanapin ulit ang customer bago gumawa ng panibagong aksyon."
+        },
+        "cashierAppLink": "App ng cashier: buksan o i-install, mga sesyon at account ng cashier",
+        "card": {
+          "add": "Idagdag",
+          "redeem": "I-redeem",
+          "actionCompleted": "Tapos na ang aksyon. Na-update na ang card. I-scan ulit ang QR code bago magtala ng isa pang pagbili.",
+          "refreshRequired": "Tapos na ang aksyon, pero hindi na-update ang card. I-scan ulit para makita ang kasalukuyang balanse.",
+          "title": "Card ng miyembro",
+          "points": "Balanse ng puntos",
+          "visits": "Mga pagbisita",
+          "lastVisit": "Huling pagbisita: {date}",
+          "rewardsTitle": "Mga reward na puwedeng i-redeem",
+          "noRewards": "Wala pang naka-set na reward ang negosyong ito.",
+          "cost": "{count} na puntos",
+          "ready": "Puwede nang i-redeem",
+          "needMore": "Kailangan pa ng {count} na puntos",
+          "notMemberTitle": "Hindi pa miyembro",
+          "notMemberBody": "Hindi pa sumasali sa negosyong ito ang customer. Ipaki-scan sa kanya ang QR code ng negosyo at pasalihin siya, saka i-scan ulit ang QR code niya."
+        },
+        "earned": {
+          "title": "Mga nakuhang reward",
+          "hint": "Mga reward na nakamit ng customer na ito. Ibigay muna ang item, saka pindutin ang button. Isang beses lang puwedeng ibigay ang bawat reward.",
+          "handOver": "Ibigay",
+          "expires": "Gamitin hanggang {date}"
+        },
+        "cameraPolicy": "Naka-block ang camera sa pahinang ito dahil sa mga setting ng seguridad ng app. I-reload ang pahina o buksan ang scanner sa menu, saka subukan ulit.",
+        "continuation": {
+          "membership": "Membership sa negosyong ito: {status}",
+          "noActions": "Walang aksyong pinapayagan para sa membership na ito.",
+          "purchaseTitle": "Beripikahin ang binili at itala ang loyalty progress",
+          "purchaseHint": "Kumpirmahin lang ang pagbiling talagang nangyari. Kinukuwenta ang progress ayon sa umiiral na loyalty policy ng negosyo.",
+          "amount": "Halaga ng binili",
+          "confirmPurchase": "Kumpirmahin ang napatunayang pagbili",
+          "rewardTitle": "I-redeem ang naisyung loyalty reward",
+          "rewardCode": "Code ng reward ng customer",
+          "reviewReward": "Suriin ang reward",
+          "reviewedReward": "Code ng naisyung reward: <machine>{code}</machine>. Loyalty points na ginamit: {points}.",
+          "confirmReward": "Kumpirmahing naibigay na ang reward",
+          "orphanNote": "Hiwalay ang pag-aayos ng mga reward na hindi naka-link at kailangan dito ang pahintulot. Humingi ng tahasang pahintulot sa customer bago i-access ang mga ito. Hindi ipinapakita ng scan na ito ang mga reward na iyon.",
+          "return": "Bumalik sa pag-asikaso",
+          "status": {
+            "active": "aktibo",
+            "none": "hindi aktibo"
+          }
+        }
+      },
+      "redeem": {
+        "title": "Kumpirmahin ang pag-redeem",
+        "description": "Ilagay ang code na ipinakita ng customer para maibigay ang reward niya."
+      },
+      "redeemForm": {
+        "codeLabel": "Code sa pag-redeem",
+        "lookingUp": "Hinahanap…",
+        "lookUp": "Hanapin",
+        "pointsRedeemed": "Na-redeem ang {points} puntos",
+        "codePrefix": "Code: {code}",
+        "confirmed": "Nakumpirma",
+        "confirming": "Kinukumpirma…",
+        "confirmHandoff": "Kumpirmahing naibigay na ang reward",
+        "confirmError": "Hindi makumpirma ang pag-redeem na ito."
+      }
     }
   },
   "messaging": {
@@ -599,6 +712,102 @@
       "rateLimited": "Napakaraming imbitasyon. Subukan ulit pagkalipas ng isang minuto.",
       "branchRequired": "Piliin ang sangay kung saan ka nagsisilbi bago mag-imbita ng customer.",
       "unavailable": "Hindi nagawa ang imbitasyon. Subukan ulit."
+    },
+    "dashboard": {
+      "title": "App ng cashier",
+      "subtitle": "App sa counter para mag-asikaso ng customer sa telepono o tablet, na may sariling pag-sign in.",
+      "open": "Buksan ang app ng cashier",
+      "unavailable": "Hindi pa available ang app ng cashier sa environment na ito. Sasabihin sa iyo ng may-ari o administrator ng platform kapag available na.",
+      "access": "May access ang tungkulin mo sa app ng cashier. Mag-sign in doon gamit ang karaniwan mong staff email at password.",
+      "noAccess": "Hindi kasama sa tungkulin mo ang pag-asikaso ng customer, kaya hindi mo magagamit ang app ng cashier.",
+      "installTitle": "I-install sa device",
+      "installIntro": "Buksan ang app ng cashier sa device ng counter, saka i-install ito para bumukas na parang app.",
+      "steps": {
+        "android": "Android (Chrome): buksan ang app ng cashier, i-tap ang menu at piliin ang I-install ang app o Idagdag sa Home Screen.",
+        "ios": "iPhone at iPad (Safari): buksan ang app ng cashier, i-tap ang Ibahagi, saka Idagdag sa Home Screen.",
+        "desktop": "Computer (Chrome o Edge): buksan ang app ng cashier at i-click ang icon ng pag-install sa address bar."
+      },
+      "unsupportedNote": "Kung hindi kayang mag-install ng app ng browser mo, gagana pa rin ang app ng cashier sa karaniwang tab.",
+      "ownerNote": "Bilang may-ari, magagamit at mai-install mo ang app ng cashier nang walang dagdag na setup o pag-apruba.",
+      "sessions": {
+        "title": "Mga aktibong sesyon ng cashier",
+        "subtitle": "Mga device na kasalukuyang naka-sign in sa app ng cashier ng negosyong ito.",
+        "empty": "Walang aktibong sesyon ng cashier.",
+        "user": "Miyembro ng staff",
+        "branch": "Sangay",
+        "branchWide": "Lahat ng sangay",
+        "device": "Device ng cashier",
+        "noDevice": "Walang pangalan",
+        "lastActive": "Huling aktibidad",
+        "expires": "Matatapos sa",
+        "revoke": "Mag-sign out",
+        "revokeAll": "I-sign out ang lahat ng device ng cashier",
+        "confirmAll": "I-sign out ang bawat device ng cashier ng negosyong ito? Kailangang mag-sign in ulit ang staff.",
+        "confirmOne": "I-sign out ang device na ito?",
+        "revoked": "Na-sign out na ang sesyon ng cashier.",
+        "revokedAll": "Na-sign out na ang lahat ng device ng cashier.",
+        "failed": "Hindi na-sign out ang device. Subukan ulit.",
+        "loadFailed": "Hindi na-load ang mga sesyon ng cashier."
+      },
+      "activity": {
+        "title": "Aktibidad ng cashier",
+        "subtitle": "Mga nangyari sa counter: paghahanap ng customer, pagsuri ng QR, puntos, pag-redeem, at mga sesyon ng device.",
+        "back": "Bumalik sa app ng cashier",
+        "open": "Tingnan ang aktibidad ng cashier",
+        "filters": {
+          "category": "Aktibidad",
+          "branch": "Sangay",
+          "allBranches": "Lahat ng sangay",
+          "all": "Lahat ng aktibidad",
+          "apply": "Ilapat ang mga filter"
+        },
+        "categories": {
+          "customer_lookup": "Paghahanap ng customer",
+          "qr_verification": "Pagberipika ng QR",
+          "points_issued": "Mga puntos na ibinigay",
+          "redemption_attempt": "Mga pagsubok na mag-redeem",
+          "redemption_success": "Matagumpay na pag-redeem",
+          "redemption_failure": "Hindi matagumpay na pag-redeem",
+          "session": "Mga sesyon ng device",
+          "security": "Mga kaganapan sa seguridad"
+        },
+        "columns": {
+          "when": "Kailan",
+          "what": "Aktibidad",
+          "who": "Miyembro ng staff",
+          "branch": "Sangay",
+          "outcome": "Resulta",
+          "reference": "Sanggunian"
+        },
+        "outcome": {
+          "success": "Matagumpay",
+          "failure": "Hindi matagumpay"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Nahanap ang customer gamit ang numero ng telepono",
+          "loyalty_customer_lookup_miss": "Walang miyembrong nahanap gamit ang numero ng telepono",
+          "cashier_qr_verified": "Naberipika ang QR ng customer",
+          "cashier_qr_rejected": "Tinanggihan ang QR ng customer",
+          "loyalty_purchase_recorded": "Naitala ang binili at naibigay ang mga puntos",
+          "loyalty_purchase_recorded_via_lookup": "Naitala ang binili matapos maghanap gamit ang numero ng telepono",
+          "cashier_redemption_lookup": "Nasuri ang code sa pag-redeem",
+          "loyalty_redemption_confirmed": "Nakumpirma ang pag-redeem",
+          "cashier_redemption_rejected": "Tinanggihan ang pag-redeem",
+          "cashier_session_revoked": "Ini-sign out ng manager ang device ng cashier",
+          "cashier_session_revoked_all": "Na-sign out ang lahat ng device ng cashier",
+          "auth_cashier_login": "Nag-sign in ang cashier",
+          "auth_cashier_logout": "Nag-sign out ang cashier",
+          "security_authentication_failed": "Tinanggihan ang pag-sign in",
+          "security_authorization_failed": "Tinanggihan ang aksyon"
+        },
+        "businessWide": "Lahat ng sangay",
+        "empty": "Walang aktibidad ng cashier na tumutugma sa mga filter na ito.",
+        "older": "Ipakita ang mas lumang aktibidad",
+        "loadFailed": "Hindi na-load ang aktibidad ng cashier.",
+        "noAccess": "Hindi pinapayagan ng tungkulin mo na makita ang aktibidad ng cashier. Makipag-ugnayan sa may-ari o administrator.",
+        "branchRequired": "Pumili ng sangay para makita ang aktibidad nito.",
+        "correlation": "ID ng sanggunian"
+      }
     }
   }
 }
