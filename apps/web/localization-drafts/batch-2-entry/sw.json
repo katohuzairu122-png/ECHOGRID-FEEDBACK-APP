@@ -737,6 +737,26 @@
         "cancel": "Ghairi",
         "retry": "Jaribu tena",
         "cameraPolicy": "Mipangilio ya usalama ya programu imezuia kamera kwenye ukurasa huu. Rudi kwenye pochi yako kutoka kwenye menyu ili ukurasa upakiwe upya, kisha ujaribu tena. Ikishindikana tena, tumia sehemu ya kichanganuzi au bandika kiungo cha biashara hapa chini."
+      },
+      "businessDashboard": {
+        "messages": "Ujumbe",
+        "notificationPreferences": "Mapendeleo ya arifa →",
+        "points": "Pointi: {points}",
+        "progressToNextTier": "Pointi {remaining} zaidi kufikia daraja la {tierName}",
+        "topTierReached": "Umefikia daraja la juu kabisa",
+        "rewardsHeading": "Zawadi zinazoweza kukombolewa",
+        "recentActivityHeading": "Shughuli za hivi karibuni",
+        "backToWallet": "← Programu zangu za uaminifu",
+        "membership": {
+          "leaveButton": "Ondoka kwenye programu ya uaminifu",
+          "leavePrompt": "Uondoke kwenye programu ya uaminifu ya {business}? Utaacha kukusanya na kutumia pointi, na idhini yako ya kujiunga itaondolewa. Pointi zako zitahifadhiwa na utazipata tena ukijiunga upya.",
+          "leaveConfirm": "Ndiyo, ondoka",
+          "leaveCancel": "Endelea kuwa mwanachama",
+          "leaving": "Unaondoka…",
+          "leaveError": "Imeshindikana kuondoka kwa sasa. Jaribu tena.",
+          "leftNotice": "Umeondoka kwenye programu hii ya uaminifu. Pointi zako zimehifadhiwa. Utazipata tena ukijiunga upya kwa kuchanganua msimbo wa QR wa biashara.",
+          "inactiveNotice": "Uanachama wako katika biashara hii hautumiki kwa sasa, kwa hivyo huwezi kupata zawadi. Tafadhali wasiliana na biashara."
+        }
       }
     },
     "staff": {

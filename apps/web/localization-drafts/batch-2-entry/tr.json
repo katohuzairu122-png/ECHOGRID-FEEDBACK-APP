@@ -737,6 +737,26 @@
         "cancel": "İptal",
         "retry": "Tekrar dene",
         "cameraPolicy": "Uygulamanın güvenlik ayarları bu sayfada kamerayı engelliyor. Sayfanın yeniden yüklenmesi için menüden cüzdanınıza dönüp tekrar deneyin. Sorun sürerse aşağıdaki tarayıcı alanını kullanın veya işletme bağlantısını yapıştırın."
+      },
+      "businessDashboard": {
+        "messages": "Mesajlar",
+        "notificationPreferences": "Bildirim tercihleri →",
+        "points": "Puan: {points}",
+        "progressToNextTier": "{tierName} seviyesine ulaşmak için {remaining} puan kaldı",
+        "topTierReached": "En yüksek seviyeye ulaştınız",
+        "rewardsHeading": "Puanla alınabilecek ödüller",
+        "recentActivityHeading": "Son işlemler",
+        "backToWallet": "← Sadakat programlarım",
+        "membership": {
+          "leaveButton": "Sadakat programından ayrıl",
+          "leavePrompt": "{business} işletmesinin sadakat programından ayrılmak istiyor musunuz? Artık puan kazanamaz veya kullanamazsınız ve katılım onayınız geri çekilir. Puanlarınız saklanır ve yeniden katıldığınızda geri yüklenir.",
+          "leaveConfirm": "Evet, ayrıl",
+          "leaveCancel": "Üyeliğimi sürdür",
+          "leaving": "Programdan ayrılınıyor…",
+          "leaveError": "Şu anda programdan ayrılamadınız. Lütfen tekrar deneyin.",
+          "leftNotice": "Bu sadakat programından ayrıldınız. Puanlarınız saklandı. İşletmenin QR kodunu okutarak yeniden katıldığınızda puanlarınız geri yüklenir.",
+          "inactiveNotice": "Bu işletmedeki üyeliğiniz etkin değil, bu nedenle ödüllerden yararlanamazsınız. Lütfen işletmeyle iletişime geçin."
+        }
       }
     },
     "staff": {

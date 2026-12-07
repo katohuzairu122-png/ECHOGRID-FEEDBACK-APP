@@ -737,6 +737,26 @@
         "cancel": "Cancelar",
         "retry": "Tentar novamente",
         "cameraPolicy": "As configurações de segurança do aplicativo bloqueiam a câmera nesta página. Volte à carteira pelo menu para recarregar a página e tente novamente. Se ainda não funcionar, use o campo do leitor ou cole o link do negócio abaixo."
+      },
+      "businessDashboard": {
+        "messages": "Mensagens",
+        "notificationPreferences": "Preferências de notificações →",
+        "points": "Pontos: {points}",
+        "progressToNextTier": "Faltam {remaining} pontos para o nível {tierName}",
+        "topTierReached": "Você chegou ao nível mais alto",
+        "rewardsHeading": "Recompensas disponíveis para resgate",
+        "recentActivityHeading": "Atividade recente",
+        "backToWallet": "← Meus programas de fidelidade",
+        "membership": {
+          "leaveButton": "Sair do programa de fidelidade",
+          "leavePrompt": "Quer sair do programa de fidelidade de {business}? Você deixará de ganhar e resgatar pontos, e seu consentimento para participar será retirado. Seus pontos ficarão guardados e voltarão se você participar novamente.",
+          "leaveConfirm": "Sim, sair",
+          "leaveCancel": "Manter minha participação",
+          "leaving": "Saindo do programa…",
+          "leaveError": "Não foi possível sair agora. Tente novamente.",
+          "leftNotice": "Você saiu deste programa de fidelidade. Seus pontos foram guardados e voltarão se você participar novamente escaneando o código QR da empresa.",
+          "inactiveNotice": "Sua participação nesta empresa não está ativa, por isso as recompensas não estão disponíveis. Entre em contato com a empresa."
+        }
       }
     },
     "staff": {

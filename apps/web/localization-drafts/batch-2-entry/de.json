@@ -737,6 +737,26 @@
         "cancel": "Abbrechen",
         "retry": "Erneut versuchen",
         "cameraPolicy": "Die Sicherheitseinstellungen der App blockieren die Kamera auf dieser Seite. Kehren Sie über das Menü zur Wallet zurück, um die Seite neu zu laden. Versuchen Sie es danach erneut. Falls es weiterhin nicht klappt, nutzen Sie das Scannerfeld oder fügen Sie unten den Unternehmenslink ein."
+      },
+      "businessDashboard": {
+        "messages": "Nachrichten",
+        "notificationPreferences": "Benachrichtigungseinstellungen →",
+        "points": "Punkte: {points}",
+        "progressToNextTier": "Noch {remaining} Punkte bis zur Stufe {tierName}",
+        "topTierReached": "Höchste Stufe erreicht",
+        "rewardsHeading": "Einlösbare Prämien",
+        "recentActivityHeading": "Letzte Aktivitäten",
+        "backToWallet": "← Meine Treueprogramme",
+        "membership": {
+          "leaveButton": "Treueprogramm verlassen",
+          "leavePrompt": "Möchten Sie das Treueprogramm von {business} verlassen? Sie können keine Punkte mehr sammeln oder einlösen. Ihre Einwilligung zur Teilnahme wird widerrufen. Ihre Punkte bleiben gespeichert und stehen Ihnen bei einem erneuten Beitritt wieder zur Verfügung.",
+          "leaveConfirm": "Ja, verlassen",
+          "leaveCancel": "Mitgliedschaft behalten",
+          "leaving": "Treueprogramm wird verlassen…",
+          "leaveError": "Das Programm kann derzeit nicht verlassen werden. Bitte versuchen Sie es erneut.",
+          "leftNotice": "Sie haben dieses Treueprogramm verlassen. Ihre Punkte bleiben gespeichert. Wenn Sie über den QR-Code des Unternehmens erneut beitreten, stehen sie Ihnen wieder zur Verfügung.",
+          "inactiveNotice": "Ihre Mitgliedschaft bei diesem Unternehmen ist nicht aktiv. Deshalb können Sie keine Prämien erhalten. Wenden Sie sich bitte an das Unternehmen."
+        }
       }
     },
     "staff": {

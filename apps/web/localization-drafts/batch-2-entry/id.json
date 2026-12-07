@@ -737,6 +737,26 @@
         "cancel": "Batal",
         "retry": "Coba lagi",
         "cameraPolicy": "Pengaturan keamanan aplikasi memblokir kamera di halaman ini. Kembali ke dompet melalui menu agar halaman dimuat ulang, lalu coba lagi. Jika tetap tidak berhasil, gunakan kolom pemindai atau tempel tautan bisnis di bawah."
+      },
+      "businessDashboard": {
+        "messages": "Pesan",
+        "notificationPreferences": "Preferensi notifikasi →",
+        "points": "Poin: {points}",
+        "progressToNextTier": "Butuh {remaining} poin lagi untuk mencapai tingkat {tierName}",
+        "topTierReached": "Tingkat tertinggi tercapai",
+        "rewardsHeading": "Hadiah yang bisa ditukar",
+        "recentActivityHeading": "Aktivitas terbaru",
+        "backToWallet": "← Program loyalitas saya",
+        "membership": {
+          "leaveButton": "Keluar dari program loyalitas",
+          "leavePrompt": "Keluar dari program loyalitas {business}? Anda tidak dapat lagi memperoleh atau menukarkan poin, dan persetujuan Anda untuk bergabung akan ditarik. Poin Anda disimpan dan tersedia kembali jika Anda bergabung lagi.",
+          "leaveConfirm": "Ya, keluar",
+          "leaveCancel": "Pertahankan keanggotaan saya",
+          "leaving": "Sedang keluar dari program…",
+          "leaveError": "Tidak dapat keluar saat ini. Silakan coba lagi.",
+          "leftNotice": "Anda telah keluar dari program loyalitas ini. Poin Anda disimpan dan akan tersedia kembali jika Anda bergabung lagi dengan memindai kode QR bisnis tersebut.",
+          "inactiveNotice": "Keanggotaan Anda di bisnis ini tidak aktif, sehingga hadiah tidak tersedia. Silakan hubungi bisnis tersebut."
+        }
       }
     },
     "staff": {

@@ -737,6 +737,26 @@
         "cancel": "取消",
         "retry": "重试",
         "cameraPolicy": "此页面的相机功能被应用的安全设置阻止。请通过菜单返回钱包以重新加载页面，然后重试。如果仍然无法扫码，请使用下方扫码器输入框或粘贴商家链接。"
+      },
+      "businessDashboard": {
+        "messages": "消息",
+        "notificationPreferences": "通知偏好设置 →",
+        "points": "积分：{points}",
+        "progressToNextTier": "距离{tierName}等级还差{remaining}积分",
+        "topTierReached": "已达到最高等级",
+        "rewardsHeading": "可兑换的奖励",
+        "recentActivityHeading": "近期活动",
+        "backToWallet": "← 我的会员计划",
+        "membership": {
+          "leaveButton": "退出会员计划",
+          "leavePrompt": "要退出{business}的会员计划吗？退出后您将无法赚取或兑换积分，您加入计划的同意也将被撤回。现有积分会保留，重新加入后将恢复可用。",
+          "leaveConfirm": "是，退出",
+          "leaveCancel": "保留我的会员资格",
+          "leaving": "正在退出…",
+          "leaveError": "暂时无法退出，请重试。",
+          "leftNotice": "您已退出此会员计划。您的积分已保留，扫描商家的二维码重新加入后即可恢复使用。",
+          "inactiveNotice": "您在此商家的会员资格未生效，因此无法领取奖励。请联系商家。"
+        }
       }
     },
     "staff": {

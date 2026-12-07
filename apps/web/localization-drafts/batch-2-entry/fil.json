@@ -737,6 +737,26 @@
         "cancel": "Kanselahin",
         "retry": "Subukan muli",
         "cameraPolicy": "Hinarang ng mga setting sa seguridad ng app ang camera sa pahinang ito. Bumalik sa wallet mula sa menu para ma-reload ang pahina at subukan muli. Kung ayaw pa rin, gamitin ang field ng scanner o i-paste ang link ng negosyo sa ibaba."
+      },
+      "businessDashboard": {
+        "messages": "Mga mensahe",
+        "notificationPreferences": "Mga kagustuhan sa abiso →",
+        "points": "Mga puntos: {points}",
+        "progressToNextTier": "Kailangan pa ng {remaining} puntos para maabot ang antas na {tierName}",
+        "topTierReached": "Naabot na ang pinakamataas na antas",
+        "rewardsHeading": "Mga gantimpalang maaaring kunin",
+        "recentActivityHeading": "Kamakailang aktibidad",
+        "backToWallet": "← Mga loyalty program ko",
+        "membership": {
+          "leaveButton": "Umalis sa loyalty program",
+          "leavePrompt": "Aalis ka ba sa loyalty program ng {business}? Hindi ka na makakakuha o makakagamit ng mga puntos, at babawiin ang pahintulot mong sumali. Iingatan ang iyong mga puntos at ibabalik ang mga ito kapag sumali kang muli.",
+          "leaveConfirm": "Oo, umalis",
+          "leaveCancel": "Panatilihin ang aking pagiging miyembro",
+          "leaving": "Inaalis ka sa programa…",
+          "leaveError": "Hindi ka makaalis sa ngayon. Subukan muli.",
+          "leftNotice": "Umalis ka na sa loyalty program na ito. Nakatago ang iyong mga puntos at ibabalik ang mga ito kapag sumali kang muli sa pamamagitan ng pag-scan sa QR code ng negosyo.",
+          "inactiveNotice": "Hindi aktibo ang pagiging miyembro mo sa negosyong ito, kaya walang makukuhang gantimpala. Makipag-ugnayan sa negosyo."
+        }
       }
     },
     "staff": {

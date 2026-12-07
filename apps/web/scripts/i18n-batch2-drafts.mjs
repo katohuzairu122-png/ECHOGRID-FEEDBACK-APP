@@ -59,6 +59,9 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  [`${customer}.businessDashboard.points`, 'points'],
+  [`${customer}.businessDashboard.progressToNextTier`, ['remaining', 'tierName']],
+  [`${customer}.businessDashboard.membership.leavePrompt`, 'business'],
   ...['count', 'visits', 'newMessages'].map((key) => [`${customer}.wallet.${key}`, 'countPlural']),
   [`${customer}.wallet.points`, ['points, number']],
   [`${customer}.wallet.openBusiness`, 'name'],
@@ -243,6 +246,7 @@ export function readEntryReview() {
     profile: messages.loyalty.customer.profile,
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
+    businessDashboard: Object.fromEntries(Object.entries(messages.loyalty.customer.businessDashboard).filter(([key]) => key !== 'programme')),
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
@@ -355,7 +359,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
-        const example = arg === 'name' ? 'Example Tier' : fmt.format(values[arg]);
+        const example = (arg === 'name' || arg === 'tierName') ? 'Example Tier' : fmt.format(values[arg]);
         sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
       }
     }
@@ -456,6 +460,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.qrPage, `${customer}.qrPage`, 'data-customer-qr-page-copy', account.qrPage.title, locale)}
       <hr>${renderReviewCopy(account.qrActivity, `${customer}.qrActivity`, 'data-customer-qr-activity-copy', account.qrActivity.title, locale)}
       <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
+      <hr>${renderReviewCopy(account.businessDashboard, `${customer}.businessDashboard`, 'data-customer-business-dashboard-copy', account.businessDashboard.backToWallet, locale)}
       <hr>${renderReviewCopy(account.scanBusiness, `${customer}.scanBusiness`, 'data-customer-scan-business-copy', account.scanBusiness.title, locale)}
       <hr>${renderReviewCopy(account.rewardWallet, `${customer}.rewardWallet`, 'data-reward-wallet-copy', account.rewardWallet.title, locale)}
       <hr>${renderReviewCopy(account.profile, `${customer}.profile`, 'data-customer-profile-copy', account.profile.title, locale)}

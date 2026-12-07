@@ -737,6 +737,26 @@
         "cancel": "Sazaamu",
         "retry": "Gezaako nate",
         "cameraPolicy": "Enteekateeka z’obukuumi eza app zigaanye kkamera ku muko guno. Ddayo mu tterekero ng’oyita mu menyu omuko guddizibwe buggya, oddemu ogezeeko. Bwe kitakola, kozesa awateekebwa QR oba teekamu enkolagana ya bizinensi wansi."
+      },
+      "businessDashboard": {
+        "messages": "Obubaka",
+        "notificationPreferences": "Enteekateeka z’okumanyisibwa →",
+        "points": "Obubonero: {points}",
+        "progressToNextTier": "Obula obubonero {remaining} okutuuka ku ddaala lya {tierName}",
+        "topTierReached": "Otuuse ku ddaala erisinga waggulu",
+        "rewardsHeading": "Ebirabo by’osobola okufuna",
+        "recentActivityHeading": "Ebikoleddwa gye buvuddeko",
+        "backToWallet": "← Enteekateeka zange ez’obwesigwa",
+        "membership": {
+          "leaveButton": "Va mu nteekateeka y’obwesigwa",
+          "leavePrompt": "Oyagala okuva mu nteekateeka y’obwesigwa eya {business}? Tojja kuddamu kufuna oba kukozesa bubonero, era okukkiriza kwo okwegatta kujja kuggyibwawo. Obubonero bwo bujja kuterekebwa era ojja kubufuna ng’oddamu okwegatta.",
+          "leaveConfirm": "Yee, vaamu",
+          "leaveCancel": "Sigala nga mmemba",
+          "leaving": "Ovaamu…",
+          "leaveError": "Kati tosobola kuvaamu. Gezaako nate.",
+          "leftNotice": "Ovudde mu nteekateeka eno ey’obwesigwa. Obubonero bwo buterekeddwa. Ojja kubufuna ng’oddamu okwegatta ng’osikaana koodi ya QR eya bizinensi.",
+          "inactiveNotice": "Obwammemba bwo mu bizinensi eno tebukola kati, n’olwekyo tosobola kufuna birabo. Tuukirira bizinensi."
+        }
       }
     },
     "staff": {
