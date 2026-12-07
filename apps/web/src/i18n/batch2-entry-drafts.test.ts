@@ -12,7 +12,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 51\/\d+ source keys each; 612 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 100\/\d+ source keys each; 1200 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -22,7 +22,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     }
   });
 
-  it('exports translated sign-in copy without a functional form or outbound resources', () => {
+  it('exports translated sign-in, registration and recovery copy without a functional form or outbound resources', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
       `import {readEntryReview,renderEntryPreview} from ${JSON.stringify(pathToFileURL(review).href)};
@@ -33,7 +33,24 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out).toContain('<bdi dir="ltr">review@example.test</bdi>');
     expect(out).toContain('default-src');
     expect(out.match(/data-sign-in-copy/g)).toHaveLength(12);
+    expect(out.match(/data-registration-copy/g)).toHaveLength(12);
+    expect(out.match(/data-recovery-copy/g)).toHaveLength(12);
     expect(out).not.toMatch(/<(form|input|button|a|script)\b/i);
+  });
+
+  it('rejects changing the published reset lifetime and password length in draft copy', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const src={auth:{signup:{passwordHint:'At least 12 characters.'},forgotPassword:{submittedBody:'Link expires after 60 minutes.'}}};
+      const draft={auth:{signup:{passwordHint:'Mindestens 8 Zeichen.'},forgotPassword:{submittedBody:'Der Link läuft nach 30 Minuten ab.'}}};
+      process.stdout.write(JSON.stringify(validateDraft('de',draft,src)));`,
+    ], { encoding: 'utf8' });
+
+    expect(JSON.parse(out)).toEqual([
+      'de:auth.signup.passwordHint: source numeric values changed',
+      'de:auth.forgotPassword.submittedBody: source numeric values changed',
+    ]);
   });
 
   it('rejects missing or unchanged copy, wrong script, markup, altered branding and extra keys', () => {

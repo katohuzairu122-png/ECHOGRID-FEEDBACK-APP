@@ -62,6 +62,63 @@
         "rate_limited": "Demasiadas tentativas. Aguarde um momento e tente novamente.",
         "unavailable": "De momento, não é possível iniciar sessão. Tente novamente."
       }
+    },
+    "signup": {
+      "title": "Crie a sua conta de empresa",
+      "description": "Comece a gerir o feedback de todas as suas filiais.",
+      "fullNameLabel": "Nome completo",
+      "emailLabel": "Endereço de e-mail",
+      "passwordLabel": "Palavra-passe",
+      "passwordHint": "Pelo menos 12 carateres.",
+      "submit": "Criar conta",
+      "submitPending": "A criar conta…",
+      "hasAccount": "Já tem conta?",
+      "loginLink": "Iniciar sessão",
+      "acceptTermsPrefix": "Concordo com os seguintes documentos:",
+      "termsLink": "Termos de Serviço",
+      "and": "e",
+      "privacyLink": "Política de Privacidade",
+      "businessBadge": "Conta de proprietário de empresa",
+      "customerPrompt": "Quer aderir a uma empresa como cliente?",
+      "customerLink": "Aderir como cliente"
+    },
+    "chooser": {
+      "title": "Escolha como participar na Tentaship",
+      "description": "Escolha a opção que melhor o descreve. Cada opção tem a sua própria conta.",
+      "ownerTitle": "Tenho uma empresa",
+      "ownerBody": "Recolha opiniões de clientes, gira um programa de fidelização e acompanhe os resultados das suas filiais.",
+      "ownerCta": "Criar uma conta de empresa",
+      "customerTitle": "Sou cliente de programas de fidelização",
+      "customerBody": "Adira aos programas de fidelização das empresas que frequenta e guarde as recompensas numa única conta.",
+      "customerCta": "Aderir como cliente",
+      "customerNote": "Vai confirmar o seu e-mail através de uma ligação.",
+      "haveAccount": "Já tem conta?",
+      "ownerLogin": "Iniciar sessão como empresa",
+      "customerLogin": "Iniciar sessão como cliente"
+    },
+    "forgotPassword": {
+      "title": "Redefinir a palavra-passe",
+      "description": "Introduza o seu e-mail e enviaremos uma ligação para escolher uma nova palavra-passe.",
+      "emailLabel": "Endereço de e-mail",
+      "submit": "Enviar ligação de redefinição",
+      "submitPending": "A enviar…",
+      "submittedDescription": "Consulte a sua caixa de entrada.",
+      "submittedBody": "Se existir uma conta associada a este endereço, enviámos uma ligação para redefinir a palavra-passe. A ligação expira em 60 minutos e só pode ser usada uma vez.",
+      "backToLogin": "Voltar ao início de sessão"
+    },
+    "resetPassword": {
+      "title": "Escolha uma nova palavra-passe",
+      "description": "Introduza uma nova palavra-passe para a sua conta.",
+      "newPasswordLabel": "Nova palavra-passe",
+      "confirmPasswordLabel": "Confirmar nova palavra-passe",
+      "passwordHint": "Pelo menos 12 carateres.",
+      "submit": "Atualizar palavra-passe",
+      "submitPending": "A atualizar…",
+      "successBody": "A sua palavra-passe foi atualizada e a sessão foi terminada em todos os dispositivos. Inicie sessão com a nova palavra-passe para continuar.",
+      "successLoginLink": "Iniciar sessão",
+      "missingTokenDescription": "Esta ligação está incompleta.",
+      "missingTokenBody": "Falta o código de segurança na ligação de redefinição. A aplicação de e-mail pode ter cortado a ligação. Peça uma nova ligação para voltar a tentar.",
+      "requestNewLink": "Pedir nova ligação"
     }
   }
 }

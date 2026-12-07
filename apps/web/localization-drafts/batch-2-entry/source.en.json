@@ -62,6 +62,63 @@
         "rate_limited": "Too many attempts. Please wait a moment and try again.",
         "unavailable": "Unable to sign in right now. Please try again."
       }
+    },
+    "signup": {
+      "title": "Create your business account",
+      "description": "Start managing feedback across your branches.",
+      "fullNameLabel": "Full name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "passwordHint": "At least 12 characters.",
+      "submit": "Create account",
+      "submitPending": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Log in",
+      "acceptTermsPrefix": "I agree to the",
+      "termsLink": "Terms of Service",
+      "and": "and",
+      "privacyLink": "Privacy Policy",
+      "businessBadge": "Business owner account",
+      "customerPrompt": "Joining a business as a customer?",
+      "customerLink": "Join as a customer instead"
+    },
+    "chooser": {
+      "title": "Choose how to participate on Tentaship",
+      "description": "Pick the option that describes you. Each path has its own account.",
+      "ownerTitle": "I own a business",
+      "ownerBody": "Collect customer feedback, run a loyalty program and see insights across your branches.",
+      "ownerCta": "Create a business account",
+      "customerTitle": "I'm a loyalty customer",
+      "customerBody": "Join the loyalty programs of the businesses you visit and keep your rewards in one account.",
+      "customerCta": "Join as a customer",
+      "customerNote": "You'll confirm your email with a link.",
+      "haveAccount": "Already have an account?",
+      "ownerLogin": "Business log in",
+      "customerLogin": "Customer sign in"
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "Enter your email and we'll send you a link to choose a new password.",
+      "emailLabel": "Email",
+      "submit": "Send reset link",
+      "submitPending": "Sending…",
+      "submittedDescription": "Check your inbox.",
+      "submittedBody": "If an account exists for that address, we've sent a link to reset the password. The link expires in 60 minutes and can only be used once.",
+      "backToLogin": "Back to log in"
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "description": "Enter a new password for your account.",
+      "newPasswordLabel": "New password",
+      "confirmPasswordLabel": "Confirm new password",
+      "passwordHint": "At least 12 characters.",
+      "submit": "Update password",
+      "submitPending": "Updating…",
+      "successBody": "Your password has been updated, and you've been signed out on every device. Log in with your new password to continue.",
+      "successLoginLink": "Log in",
+      "missingTokenDescription": "This link is incomplete.",
+      "missingTokenBody": "This password reset link is missing its token. It may have been truncated by your email client. Request a new link to try again.",
+      "requestNewLink": "Request a new link"
     }
   }
 }

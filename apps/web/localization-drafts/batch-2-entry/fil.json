@@ -62,6 +62,63 @@
         "rate_limited": "Masyadong maraming pagtatangka. Maghintay sandali at subukan ulit.",
         "unavailable": "Hindi makapag-sign in sa ngayon. Subukan ulit."
       }
+    },
+    "signup": {
+      "title": "Gumawa ng account para sa negosyo mo",
+      "description": "Simulan ang pamamahala sa feedback mula sa lahat ng branch mo.",
+      "fullNameLabel": "Buong pangalan",
+      "emailLabel": "Email address mo",
+      "passwordLabel": "Password mo",
+      "passwordHint": "Hindi bababa sa 12 character.",
+      "submit": "Gumawa ng account",
+      "submitPending": "Ginagawa ang account…",
+      "hasAccount": "May account ka na ba?",
+      "loginLink": "Mag-sign in",
+      "acceptTermsPrefix": "Sumasang-ayon ako sa",
+      "termsLink": "Mga Tuntunin ng Serbisyo",
+      "and": "at sa",
+      "privacyLink": "Patakaran sa Privacy",
+      "businessBadge": "Account ng may-ari ng negosyo",
+      "customerPrompt": "Sasali ka ba sa isang negosyo bilang customer?",
+      "customerLink": "Sumali na lang bilang customer"
+    },
+    "chooser": {
+      "title": "Piliin kung paano ka sasali sa Tentaship",
+      "description": "Piliin ang opsyon na angkop sa iyo. May sariling account ang bawat opsyon.",
+      "ownerTitle": "May negosyo ako",
+      "ownerBody": "Mangolekta ng feedback ng customer, magpatakbo ng loyalty program, at tingnan ang resulta sa lahat ng branch mo.",
+      "ownerCta": "Gumawa ng account para sa negosyo",
+      "customerTitle": "Customer ako ng loyalty program",
+      "customerBody": "Sumali sa mga loyalty program ng mga negosyong pinupuntahan mo at itabi ang mga reward mo sa iisang account.",
+      "customerCta": "Sumali bilang customer",
+      "customerNote": "Gagamit ka ng link para kumpirmahin ang email address mo.",
+      "haveAccount": "May account ka na ba?",
+      "ownerLogin": "Mag-sign in bilang negosyo",
+      "customerLogin": "Mag-sign in bilang customer"
+    },
+    "forgotPassword": {
+      "title": "I-reset ang password mo",
+      "description": "Ilagay ang email address mo. Padadalhan ka namin ng link para makapili ng bagong password.",
+      "emailLabel": "Email address mo",
+      "submit": "Ipadala ang link sa pag-reset",
+      "submitPending": "Ipinapadala…",
+      "submittedDescription": "Tingnan ang inbox mo.",
+      "submittedBody": "Kung may account na nakaugnay sa address na iyon, nagpadala kami ng link para i-reset ang password. Mag-e-expire ang link pagkalipas ng 60 minuto at isang beses lang ito magagamit.",
+      "backToLogin": "Bumalik sa pag-sign in"
+    },
+    "resetPassword": {
+      "title": "Pumili ng bagong password",
+      "description": "Maglagay ng bagong password para sa account mo.",
+      "newPasswordLabel": "Bagong password",
+      "confirmPasswordLabel": "Kumpirmahin ang bagong password",
+      "passwordHint": "Hindi bababa sa 12 character.",
+      "submit": "I-update ang password",
+      "submitPending": "Ina-update…",
+      "successBody": "Na-update ang password mo at na-sign out ka sa lahat ng device. Mag-sign in gamit ang bagong password para magpatuloy.",
+      "successLoginLink": "Mag-sign in",
+      "missingTokenDescription": "Hindi kumpleto ang link na ito.",
+      "missingTokenBody": "Wala ang security token sa link na ito para sa pag-reset. Maaaring naputol ang link sa email app mo. Humiling ng bagong link para subukan ulit.",
+      "requestNewLink": "Humiling ng bagong link"
     }
   }
 }
