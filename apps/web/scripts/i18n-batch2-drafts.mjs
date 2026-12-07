@@ -55,7 +55,15 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
-  [`${customer}.rewardWallet.frozenProgress`, 'date'],
+  ...['frozenProgress', 'starts', 'expires', 'earned', 'issued', 'redeemed']
+    .map((key) => [`${customer}.rewardWallet.${key}`, 'date']),
+  ...['pointsBalance', 'couponCount', 'couponCountShown', 'pointsUsed']
+    .map((key) => [`${customer}.rewardWallet.${key}`, ['count, number']]),
+  [`${customer}.rewardWallet.offerCost`, ['cost, number']],
+  [`${customer}.rewardWallet.tierNext`, ['count, number', 'name']],
+  [`${customer}.rewardWallet.tier`, 'name'],
+  [`${customer}.rewardWallet.nextReward`, 'reward'],
+  [`${customer}.rewardWallet.progressCount`, ['current', 'target', 'remaining']],
   [`${customer}.profile.signedInWith`, 'login'],
   [`${customer}.profile.currentAvatar`, 'avatar'],
   [`${customer}.profile.completenessProgress`, ['done', 'total']],
@@ -207,11 +215,6 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const rewardWalletEntryKeys = [
-    'frozenProgress', 'businessHours', 'businessHoursNote', 'title', 'intro', 'filtersLabel',
-    'filters', 'empty', 'pages', 'pageFilters', 'previous', 'next', 'businessFallback',
-    'businessRewards', 'businessUnavailable', 'membershipUnavailable',
-  ];
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -225,7 +228,7 @@ export function readEntryReview() {
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
-    rewardWallet: Object.fromEntries(rewardWalletEntryKeys.map((key) => [key, messages.loyalty.customer.rewardWallet[key]])),
+    rewardWallet: messages.loyalty.customer.rewardWallet,
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
@@ -324,17 +327,24 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'login') sample = sample.replace('{login}', '<bdi dir="ltr">customer@example.invalid</bdi>');
+    if (contract === 'reward') sample = sample.replace('{reward}', '<bdi>Example Reward</bdi>');
     if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
-      const values = { value: 3, max: 5, done: 2, total: 4 };
+      const values = {
+        value: 3, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        'count, number': 1234, 'cost, number': 25,
+      };
       for (const arg of contract) {
-        sample = sample.replace(`{${arg}}`, `<bdi>${escape(fmt.format(values[arg]))}</bdi>`);
+        const example = arg === 'name' ? 'Example Tier' : fmt.format(values[arg]);
+        sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
       }
     }
     if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
+    } else if (prefix === `${customer}.rewardWallet` && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
     } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }
