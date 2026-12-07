@@ -807,6 +807,46 @@
         "noAccess": "Deine Rolle darf Kassenaktivitäten nicht sehen. Wende dich an den Inhaber oder die Verwaltung.",
         "branchRequired": "Wähle eine Filiale, um ihre Aktivitäten zu sehen.",
         "correlation": "Referenz-ID"
+      },
+      "invitations": {
+        "link": "Kunden einladen",
+        "title": "Kunden einladen",
+        "intro": "Erstelle einen einmalig nutzbaren Link oder QR-Code für eine Filiale. Der Kunde öffnet ihn, meldet sich mit dem eigenen Konto an und erteilt selbst seine Zustimmung. Eine Einladung allein nimmt niemanden auf, stellt keinen Beitritt zur Community her und vergibt keine Prämien oder Abzeichen.",
+        "back": "Zurück zur Kassen-App",
+        "noAccess": "Du bist nicht berechtigt, Kundeneinladungen zu verwalten.",
+        "loadFailed": "Die Einladungen konnten nicht geladen werden. Versuche es erneut.",
+        "createTitle": "Neue Einladung",
+        "branchLabel": "Filiale",
+        "noBranches": "Lege zuerst eine Filiale an. Danach kannst du Kunden dorthin einladen.",
+        "hoursLabel": "Gültig für (Stunden)",
+        "hoursHint": "1 bis 168 Stunden. Der Link funktioniert einmal und wird ungültig, wenn er abläuft oder du ihn widerrufst.",
+        "create": "Einladung erstellen",
+        "createdNote": "Einladung erstellt. Sie ist bis {time} gültig.",
+        "qrLabel": "QR-Code für den Einladungslink",
+        "linkLabel": "Einladungslink",
+        "copy": "Link kopieren",
+        "copied": "Link kopiert.",
+        "copyFailed": "Kopieren fehlgeschlagen. Markiere den Link und kopiere ihn.",
+        "oneUse": "Teile diesen Link nur mit dem eingeladenen Kunden. Er wird nur einmal angezeigt.",
+        "listTitle": "Einladungen",
+        "empty": "Noch keine Einladungen.",
+        "createdOn": "Erstellt am {date}",
+        "expiresOn": "läuft am {date} ab",
+        "revoke": "Widerrufen",
+        "status": {
+          "active": "Aktiv",
+          "accepted": "Angenommen",
+          "revoked": "Widerrufen",
+          "expired": "Abgelaufen"
+        },
+        "errors": {
+          "RATE_LIMITED": "Zu viele Einladungen. Warte einen Moment.",
+          "INVITATION_BRANCH_INVALID": "Wähle eine aktive Filiale dieses Unternehmens.",
+          "VALIDATION_ERROR": "Prüfe die Angaben und versuche es erneut.",
+          "INVITATION_ALREADY_USED": "Diese Einladung wurde bereits verwendet.",
+          "INVITATION_NOT_FOUND": "Diese Einladung ist nicht mehr vorhanden.",
+          "generic": "Das konnte nicht abgeschlossen werden. Es wurde nichts geändert. Versuche es erneut."
+        }
       }
     }
   }

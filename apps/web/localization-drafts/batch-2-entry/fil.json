@@ -807,6 +807,46 @@
         "noAccess": "Hindi pinapayagan ng tungkulin mo na makita ang aktibidad ng cashier. Makipag-ugnayan sa may-ari o administrator.",
         "branchRequired": "Pumili ng sangay para makita ang aktibidad nito.",
         "correlation": "ID ng sanggunian"
+      },
+      "invitations": {
+        "link": "Mag-imbita ng mga customer",
+        "title": "Mag-imbita ng mga customer",
+        "intro": "Gumawa ng link o QR code na isang beses lang magagamit para sa isang sangay. Bubuksan ito ng customer, magsa-sign in gamit ang sarili niyang account, at siya mismo ang magbibigay ng pahintulot. Hindi awtomatikong nag-e-enroll, nagpapasali sa Komunidad, o nagbibigay ng reward o badge ang imbitasyon.",
+        "back": "Bumalik sa app ng cashier",
+        "noAccess": "Wala kang pahintulot na pamahalaan ang mga imbitasyon ng customer.",
+        "loadFailed": "Hindi na-load ang mga imbitasyon. Subukan ulit.",
+        "createTitle": "Bagong imbitasyon",
+        "branchLabel": "Sangay",
+        "noBranches": "Magdagdag muna ng sangay bago ka mag-imbita ng mga customer doon.",
+        "hoursLabel": "Bisa (oras)",
+        "hoursHint": "1 hanggang 168 oras. Isang beses lang magagamit ang link at hindi na ito gagana kapag nag-expire o binawi mo.",
+        "create": "Gumawa ng imbitasyon",
+        "createdNote": "Nagawa ang imbitasyon. May bisa ito hanggang {time}.",
+        "qrLabel": "QR code para sa link ng imbitasyon",
+        "linkLabel": "Link ng imbitasyon",
+        "copy": "Kopyahin ang link",
+        "copied": "Nakopya ang link.",
+        "copyFailed": "Hindi nakopya. Piliin ang link at kopyahin ito.",
+        "oneUse": "Ibahagi lang ito sa customer na iniimbitahan mo. Isang beses lang ito ipapakita.",
+        "listTitle": "Mga imbitasyon",
+        "empty": "Wala pang imbitasyon.",
+        "createdOn": "Ginawa noong {date}",
+        "expiresOn": "mag-e-expire sa {date}",
+        "revoke": "Bawiin",
+        "status": {
+          "active": "Aktibo",
+          "accepted": "Tinanggap",
+          "revoked": "Binawi",
+          "expired": "Nag-expire"
+        },
+        "errors": {
+          "RATE_LIMITED": "Napakaraming imbitasyon. Maghintay sandali.",
+          "INVITATION_BRANCH_INVALID": "Pumili ng aktibong sangay ng negosyong ito.",
+          "VALIDATION_ERROR": "Suriin ang mga inilagay mo at subukan ulit.",
+          "INVITATION_ALREADY_USED": "Nagamit na ang imbitasyong ito.",
+          "INVITATION_NOT_FOUND": "Wala na ang imbitasyong iyon.",
+          "generic": "Hindi nakumpleto ang aksyon. Walang nabago. Subukan ulit."
+        }
       }
     }
   }

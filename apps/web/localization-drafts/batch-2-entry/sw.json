@@ -807,6 +807,46 @@
         "noAccess": "Jukumu lako halikuruhusu kuona shughuli za keshia. Wasiliana na mmiliki wa biashara au msimamizi.",
         "branchRequired": "Chagua tawi ili kuona shughuli zake.",
         "correlation": "Kitambulisho cha rejeleo"
+      },
+      "invitations": {
+        "link": "Alika wateja",
+        "title": "Alika wateja",
+        "intro": "Unda kiungo au msimbo wa QR wa matumizi ya mara moja kwa tawi. Mteja anafungua mwaliko, anaingia kwa akaunti yake mwenyewe, na kutoa ridhaa yake mwenyewe. Mwaliko peke yake hausajili mtu yeyote, haumwingizi katika Jumuiya, wala hautoi zawadi au beji.",
+        "back": "Rudi kwenye programu ya keshia",
+        "noAccess": "Huna ruhusa ya kudhibiti mialiko ya wateja.",
+        "loadFailed": "Hatukuweza kupakia mialiko. Tafadhali jaribu tena.",
+        "createTitle": "Mwaliko mpya",
+        "branchLabel": "Tawi",
+        "noBranches": "Ongeza tawi kwanza, kisha unaweza kuwaalika wateja kwenye tawi hilo.",
+        "hoursLabel": "Muda wa matumizi (saa)",
+        "hoursHint": "Saa 1 hadi 168. Kiungo hufanya kazi mara moja na huacha kufanya kazi muda wake ukiisha au ukikibatilisha.",
+        "create": "Unda mwaliko",
+        "createdNote": "Mwaliko umeundwa. Unatumika hadi {time}.",
+        "qrLabel": "Msimbo wa QR wa kiungo cha mwaliko",
+        "linkLabel": "Kiungo cha mwaliko",
+        "copy": "Nakili kiungo",
+        "copied": "Kiungo kimenakiliwa.",
+        "copyFailed": "Haikuwezekana kunakili. Chagua kiungo kisha ukinakili.",
+        "oneUse": "Shiriki kiungo hiki na mteja unayemwalika tu. Kinaonyeshwa mara moja.",
+        "listTitle": "Mialiko",
+        "empty": "Bado hakuna mialiko.",
+        "createdOn": "Uliundwa {date}",
+        "expiresOn": "muda unaisha {date}",
+        "revoke": "Batilisha",
+        "status": {
+          "active": "Unatumika",
+          "accepted": "Umekubaliwa",
+          "revoked": "Umebatilishwa",
+          "expired": "Muda umeisha"
+        },
+        "errors": {
+          "RATE_LIMITED": "Mialiko ni mingi sana. Tafadhali subiri kidogo.",
+          "INVITATION_BRANCH_INVALID": "Chagua tawi linalofanya kazi la biashara hii.",
+          "VALIDATION_ERROR": "Kagua ulichoweka kisha ujaribu tena.",
+          "INVITATION_ALREADY_USED": "Mwaliko huu tayari umetumika.",
+          "INVITATION_NOT_FOUND": "Mwaliko huo haupo tena.",
+          "generic": "Hatukuweza kukamilisha hatua hiyo. Hakuna kilichobadilishwa. Tafadhali jaribu tena."
+        }
       }
     }
   }

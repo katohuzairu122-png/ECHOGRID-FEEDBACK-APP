@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 671\/\d+ source keys each; 8052 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 705\/\d+ source keys each; 8460 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -57,6 +57,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-cashier-device-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-dashboard-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-activity-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-admin-invitations-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-login-copy/g)).toHaveLength(12);
     for (const surface of ['redeem', 'branch', 'invite']) {
       expect(out.split(`data-cashier-${surface}-copy`)).toHaveLength(13);
@@ -180,6 +181,22 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('checks the invitation lifetime and rejects dropping its expiry placeholder', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(hoursHint,createdNote)=>({cashier:{dashboard:{invitations:{hoursHint,createdNote}}}});
+      const source=doc('1 to 168 hours.','Valid until {time}.');
+      const good=validateDraft('de',doc('1 bis 168 Stunden.','Gültig bis {time}.'),source);
+      const bad=validateDraft('de',doc('1 bis 180 Stunden.','Gültig bis morgen.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:cashier.dashboard.invitations.hoursHint: source numeric values changed',
+      'de:cashier.dashboard.invitations.createdNote: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -188,11 +205,12 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 671);
+    expect(coverage.translated).toBe(12 * 705);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
     expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.accounts.title'}));
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.invitations.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.activity.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.sessions.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('loyalty.staff.serve.'))).toBe(false);

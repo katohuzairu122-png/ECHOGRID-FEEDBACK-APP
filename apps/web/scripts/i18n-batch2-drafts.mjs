@@ -28,6 +28,7 @@ const cashierInstallReferences = new Map([
 ]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const numericCopy = new Set([
+  'cashier.dashboard.invitations.hoursHint',
   `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
   'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
@@ -52,6 +53,9 @@ const structuredCopy = new Map([
   ['cashier.branchSwitch.success', 'branch'],
   ['cashier.branchSwitch.noChange', 'branch'],
   ['cashier.invite.validFor', 'time'],
+  ['cashier.dashboard.invitations.createdNote', 'expiry'],
+  ['cashier.dashboard.invitations.createdOn', 'date'],
+  ['cashier.dashboard.invitations.expiresOn', 'date'],
   ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
@@ -116,7 +120,7 @@ function validCopy(key, value, locale) {
     }
     return plainText.test(text);
   }
-  const markers = (Array.isArray(contract) ? contract : [contract]).map((name) => `{${name}}`);
+  const markers = (Array.isArray(contract) ? contract : [contract === 'expiry' ? 'time' : contract]).map((name) => `{${name}}`);
   if (!markers.every((marker) => value.includes(marker) && !value.includes(`'${marker}`))) return false;
   return plainText.test(markers.reduce((text, marker) => text.replace(marker, ''), value));
 }
@@ -174,7 +178,7 @@ function readEnglish() {
 export function readEntryReview() {
   const messages = readEnglish();
   const dashboardOverview = Object.fromEntries(
-    Object.entries(messages.cashier.dashboard).filter(([key]) => !['accounts', 'invitations'].includes(key)),
+    Object.entries(messages.cashier.dashboard).filter(([key]) => key !== 'accounts'),
   );
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
@@ -271,6 +275,11 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
+    if (contract === 'expiry') {
+      const example = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
+        .format(new Date('2030-01-15T14:30:00Z'));
+      sample = sample.replace('{time}', `<bdi>${escape(example)}</bdi>`);
+    }
     if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
     if (contract === 'status') sample = sample.replace('{status}', `<bdi>${escape(messages.continuation.status.active)}</bdi>`);
     if (contract === 'machineReward') {
@@ -388,10 +397,11 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => key !== 'activity')),
+        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => !['activity', 'invitations'].includes(key))),
         'cashier.dashboard', 'data-cashier-dashboard-copy', draft.cashier.dashboard.title, locale,
       )}
       <hr>${renderReviewCopy(draft.cashier.dashboard.activity, 'cashier.dashboard.activity', 'data-cashier-activity-copy', draft.cashier.dashboard.activity.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.dashboard.invitations, 'cashier.dashboard.invitations', 'data-cashier-admin-invitations-copy', draft.cashier.dashboard.invitations.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

@@ -807,6 +807,46 @@
         "noAccess": "Sua função não pode ver a atividade do caixa. Peça acesso ao proprietário da empresa ou a um administrador.",
         "branchRequired": "Escolha uma filial para ver suas atividades.",
         "correlation": "ID de referência"
+      },
+      "invitations": {
+        "link": "Convidar clientes",
+        "title": "Convidar clientes",
+        "intro": "Crie um link ou código QR de uso único para uma filial. O cliente abre o convite, entra com a própria conta e dá seu próprio consentimento. O convite por si só não cadastra ninguém, não adiciona ninguém à Comunidade nem concede recompensas ou distintivos.",
+        "back": "Voltar ao app do caixa",
+        "noAccess": "Você não tem permissão para gerenciar convites de clientes.",
+        "loadFailed": "Não foi possível carregar os convites. Tente novamente.",
+        "createTitle": "Novo convite",
+        "branchLabel": "Filial",
+        "noBranches": "Adicione uma filial antes de convidar clientes para ela.",
+        "hoursLabel": "Válido por (horas)",
+        "hoursHint": "De 1 a 168 horas. O link funciona uma única vez e deixa de funcionar quando expira ou é revogado.",
+        "create": "Criar convite",
+        "createdNote": "Convite criado. É válido até {time}.",
+        "qrLabel": "Código QR do link de convite",
+        "linkLabel": "Link de convite",
+        "copy": "Copiar link",
+        "copied": "Link copiado.",
+        "copyFailed": "Não foi possível copiar. Selecione o link e copie-o.",
+        "oneUse": "Compartilhe o link apenas com o cliente convidado. Ele aparece uma única vez.",
+        "listTitle": "Convites",
+        "empty": "Ainda não há convites.",
+        "createdOn": "Criado em {date}",
+        "expiresOn": "expira em {date}",
+        "revoke": "Revogar",
+        "status": {
+          "active": "Ativo",
+          "accepted": "Aceito",
+          "revoked": "Revogado",
+          "expired": "Expirado"
+        },
+        "errors": {
+          "RATE_LIMITED": "Convites demais. Aguarde um momento.",
+          "INVITATION_BRANCH_INVALID": "Escolha uma filial ativa desta empresa.",
+          "VALIDATION_ERROR": "Confira os valores e tente novamente.",
+          "INVITATION_ALREADY_USED": "Este convite já foi usado.",
+          "INVITATION_NOT_FOUND": "Este convite não existe mais.",
+          "generic": "Não foi possível concluir a ação. Nada foi alterado. Tente novamente."
+        }
       }
     }
   }

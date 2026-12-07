@@ -807,6 +807,46 @@
         "noAccess": "Rolünüz kasa etkinliğini görüntüleyemez. İşletme sahibine veya bir yöneticiye danışın.",
         "branchRequired": "Etkinliğini görmek için bir şube seçin.",
         "correlation": "Referans kimliği"
+      },
+      "invitations": {
+        "link": "Müşterileri davet et",
+        "title": "Müşterileri davet et",
+        "intro": "Bir şube için tek kullanımlık bağlantı veya QR kodu oluşturun. Müşteri bağlantıyı açar, kendi hesabıyla oturum açar ve kendi onayını verir. Davet tek başına kimseyi kaydetmez, Topluluğa katmaz ya da ödül veya rozet vermez.",
+        "back": "Kasa uygulamasına dön",
+        "noAccess": "Müşteri davetlerini yönetme yetkiniz yok.",
+        "loadFailed": "Davetler yüklenemedi. Lütfen tekrar deneyin.",
+        "createTitle": "Yeni davet",
+        "branchLabel": "Şube",
+        "noBranches": "Önce bir şube ekleyin. Ardından o şubeye müşteri davet edebilirsiniz.",
+        "hoursLabel": "Geçerlilik süresi (saat)",
+        "hoursHint": "1 ila 168 saat. Bağlantı tek kullanımlıktır ve süresi dolduğunda ya da iptal edildiğinde çalışmaz.",
+        "create": "Davet oluştur",
+        "createdNote": "Davet oluşturuldu. {time} tarihine kadar geçerli.",
+        "qrLabel": "Davet bağlantısının QR kodu",
+        "linkLabel": "Davet bağlantısı",
+        "copy": "Bağlantıyı kopyala",
+        "copied": "Bağlantı kopyalandı.",
+        "copyFailed": "Kopyalanamadı. Bağlantıyı seçip kopyalayın.",
+        "oneUse": "Bu bağlantıyı yalnızca davet ettiğiniz müşteriyle paylaşın. Bağlantı bir kez gösterilir.",
+        "listTitle": "Davetler",
+        "empty": "Henüz davet yok.",
+        "createdOn": "Oluşturulma: {date}",
+        "expiresOn": "son geçerlilik: {date}",
+        "revoke": "İptal et",
+        "status": {
+          "active": "Etkin",
+          "accepted": "Kabul edildi",
+          "revoked": "İptal edildi",
+          "expired": "Süresi doldu"
+        },
+        "errors": {
+          "RATE_LIMITED": "Çok fazla davet. Biraz bekleyin.",
+          "INVITATION_BRANCH_INVALID": "Bu işletmenin etkin bir şubesini seçin.",
+          "VALIDATION_ERROR": "Girdiğiniz değerleri kontrol edip tekrar deneyin.",
+          "INVITATION_ALREADY_USED": "Bu davet zaten kullanılmış.",
+          "INVITATION_NOT_FOUND": "Bu davet artık mevcut değil.",
+          "generic": "İşlem tamamlanamadı. Hiçbir değişiklik yapılmadı. Lütfen tekrar deneyin."
+        }
       }
     }
   }

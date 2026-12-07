@@ -807,6 +807,46 @@
         "noAccess": "你的角色无权查看收银活动。请联系商家所有者或管理员。",
         "branchRequired": "请选择门店以查看其活动。",
         "correlation": "参考编号"
+      },
+      "invitations": {
+        "link": "邀请顾客",
+        "title": "邀请顾客",
+        "intro": "为门店创建一次性链接或二维码。顾客打开邀请、登录自己的账号并自行表示同意。邀请本身不会让任何人自动加入门店会员或社区，也不会发放奖励或徽章。",
+        "back": "返回收银应用",
+        "noAccess": "你无权管理顾客邀请。",
+        "loadFailed": "无法加载邀请，请重试。",
+        "createTitle": "新邀请",
+        "branchLabel": "门店",
+        "noBranches": "请先添加门店，再邀请顾客加入该门店。",
+        "hoursLabel": "有效时长（小时）",
+        "hoursHint": "1 至 168 小时。链接只能使用一次，过期或撤销后将失效。",
+        "create": "创建邀请",
+        "createdNote": "邀请已创建，有效期至 {time}。",
+        "qrLabel": "邀请链接的二维码",
+        "linkLabel": "邀请链接",
+        "copy": "复制链接",
+        "copied": "链接已复制。",
+        "copyFailed": "无法复制。请选择链接并手动复制。",
+        "oneUse": "仅与被邀请的顾客分享此链接。链接只显示一次。",
+        "listTitle": "邀请列表",
+        "empty": "暂无邀请。",
+        "createdOn": "创建于 {date}",
+        "expiresOn": "到期时间：{date}",
+        "revoke": "撤销",
+        "status": {
+          "active": "有效",
+          "accepted": "已接受",
+          "revoked": "已撤销",
+          "expired": "已过期"
+        },
+        "errors": {
+          "RATE_LIMITED": "邀请过多，请稍等片刻。",
+          "INVITATION_BRANCH_INVALID": "请选择此商家的一家有效门店。",
+          "VALIDATION_ERROR": "请检查输入的值，然后重试。",
+          "INVITATION_ALREADY_USED": "此邀请已被使用。",
+          "INVITATION_NOT_FOUND": "该邀请已不存在。",
+          "generic": "无法完成此操作。未进行任何更改，请重试。"
+        }
       }
     }
   }

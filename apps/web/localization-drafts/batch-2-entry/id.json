@@ -807,6 +807,46 @@
         "noAccess": "Peran Anda tidak dapat melihat aktivitas kasir. Hubungi pemilik bisnis atau administrator.",
         "branchRequired": "Pilih cabang untuk melihat aktivitasnya.",
         "correlation": "ID referensi"
+      },
+      "invitations": {
+        "link": "Undang pelanggan",
+        "title": "Undang pelanggan",
+        "intro": "Buat tautan atau kode QR sekali pakai untuk sebuah cabang. Pelanggan membukanya, masuk dengan akun sendiri, dan memberikan persetujuan sendiri. Undangan saja tidak mendaftarkan siapa pun, tidak membuat siapa pun bergabung dengan Komunitas, dan tidak memberikan hadiah atau lencana.",
+        "back": "Kembali ke aplikasi kasir",
+        "noAccess": "Anda tidak memiliki izin untuk mengelola undangan pelanggan.",
+        "loadFailed": "Undangan tidak dapat dimuat. Silakan coba lagi.",
+        "createTitle": "Undangan baru",
+        "branchLabel": "Cabang",
+        "noBranches": "Tambahkan cabang terlebih dahulu sebelum mengundang pelanggan ke cabang tersebut.",
+        "hoursLabel": "Berlaku selama (jam)",
+        "hoursHint": "1 hingga 168 jam. Tautan dapat digunakan sekali dan berhenti berlaku saat kedaluwarsa atau dicabut.",
+        "create": "Buat undangan",
+        "createdNote": "Undangan telah dibuat. Undangan berlaku hingga {time}.",
+        "qrLabel": "Kode QR untuk tautan undangan",
+        "linkLabel": "Tautan undangan",
+        "copy": "Salin tautan",
+        "copied": "Tautan disalin.",
+        "copyFailed": "Tidak dapat menyalin. Pilih tautan lalu salin.",
+        "oneUse": "Bagikan tautan hanya kepada pelanggan yang diundang. Tautan ditampilkan sekali.",
+        "listTitle": "Undangan",
+        "empty": "Belum ada undangan.",
+        "createdOn": "Dibuat {date}",
+        "expiresOn": "kedaluwarsa {date}",
+        "revoke": "Cabut",
+        "status": {
+          "active": "Aktif",
+          "accepted": "Diterima",
+          "revoked": "Dicabut",
+          "expired": "Kedaluwarsa"
+        },
+        "errors": {
+          "RATE_LIMITED": "Terlalu banyak undangan. Mohon tunggu sebentar.",
+          "INVITATION_BRANCH_INVALID": "Pilih cabang aktif dari bisnis ini.",
+          "VALIDATION_ERROR": "Periksa nilai yang dimasukkan lalu coba lagi.",
+          "INVITATION_ALREADY_USED": "Undangan ini sudah digunakan.",
+          "INVITATION_NOT_FOUND": "Undangan itu sudah tidak ada.",
+          "generic": "Tindakan tidak dapat diselesaikan. Tidak ada yang diubah. Silakan coba lagi."
+        }
       }
     }
   }

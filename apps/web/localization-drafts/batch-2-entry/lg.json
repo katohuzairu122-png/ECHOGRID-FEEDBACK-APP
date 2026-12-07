@@ -807,6 +807,46 @@
         "noAccess": "Obuvunaanyizibwa bwo tebukukkiriza kulaba mirimu gya kasiya. Buuza nnannyini kitongole oba omuddukanya.",
         "branchRequired": "Londa ettabi olabe emirimu gyalyo.",
         "correlation": "Nnamba y’ekijulizibwa"
+      },
+      "invitations": {
+        "link": "Yita bakasitoma",
+        "title": "Yita bakasitoma",
+        "intro": "Kola linki oba koodi ya QR ey’ettabi ekozesebwa omulundi gumu. Kasitoma agiggula, ayingira mu akawunti ye era awa olukusa ye kennyini. Okuyita kwokka tekuwandiisa muntu, tekumwegattisa ku Kitundu era tekumuwa mpeera oba bubonero bwa kitiibwa.",
+        "back": "Ddayo ku app ya kasiya",
+        "noAccess": "Tolina lukusa kuddukanya okuyita bakasitoma.",
+        "loadFailed": "Tetwasobodde kulaga kuyita. Bambi ddamu ogezeeko.",
+        "createTitle": "Okuyita okupya",
+        "branchLabel": "Ettabi",
+        "noBranches": "Sooka oyongereko ettabi, olwo osobole okuyita bakasitoma mu ttabi eryo.",
+        "hoursLabel": "Ekiseera ky’okukozesa (essaawa)",
+        "hoursHint": "Essaawa 1 okutuuka ku 168. Linki ekozesebwa omulundi gumu, era erekera awo okukola ng’ekiseera kiweddeko oba ng’ogisazizzaamu.",
+        "create": "Kola okuyita",
+        "createdNote": "Okuyita kukoleddwa. Kukola okutuusa {time}.",
+        "qrLabel": "Koodi ya QR eya linki ey’okuyita",
+        "linkLabel": "Linki ey’okuyita",
+        "copy": "Koppa linki",
+        "copied": "Linki ekoppeddwa.",
+        "copyFailed": "Tekisobodde kukoppwa. Londa linki ogikoppe.",
+        "oneUse": "Linki eno giwe kasitoma gw’oyita yekka. Eragibwa omulundi gumu.",
+        "listTitle": "Okuyita bakasitoma",
+        "empty": "Tewali kuyita kwonna kati.",
+        "createdOn": "Kukoleddwa nga {date}",
+        "expiresOn": "kuggwako nga {date}",
+        "revoke": "Sazaamu",
+        "status": {
+          "active": "Kukola",
+          "accepted": "Kukkiriziddwa",
+          "revoked": "Kusaziddwamu",
+          "expired": "Kuggwaako"
+        },
+        "errors": {
+          "RATE_LIMITED": "Okuyita kuyitiridde obungi. Bambi linda katono.",
+          "INVITATION_BRANCH_INVALID": "Londa ettabi erikola ery’ekitongole kino.",
+          "VALIDATION_ERROR": "Kebera by’owandiise oddemu ogezeeko.",
+          "INVITATION_ALREADY_USED": "Okuyita kuno kwakozesebwa dda.",
+          "INVITATION_NOT_FOUND": "Okuyita okwo tekukyaliwo.",
+          "generic": "Tetwasobodde kumaliriza ekikolwa ekyo. Tewali kikyusiddwa. Bambi ddamu ogezeeko."
+        }
       }
     }
   }
