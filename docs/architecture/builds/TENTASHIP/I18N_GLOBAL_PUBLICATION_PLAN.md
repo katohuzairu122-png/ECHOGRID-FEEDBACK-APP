@@ -17,6 +17,8 @@ The drafts at `apps/web/localization-drafts/batch-2-entry` cover all current key
 
 The fourth slice, based on `fbf3697` (#801 merged), adds all 88 keys from `loyalty.customer.emailAuth` (37) and `loyalty.customer.accountRecovery` (51) per language, for 1,056 additions and 2,256 draft strings total (188 of 4,290 per language). It covers customer email sign-in, signup and email-confirmation screens; verification and failure states; and recovery identity, two independent factors, security hold, reset, cancellation and backup-code settings. Explicit checks cover the live-source placeholder names, the two non-interactive legal-label bindings and the 15-minute confirmation copy. Business email verification outside these namespaces, provider email bodies, phone-only sign-in, actual legal documents, other authenticated surfaces and native-language acceptance remain outside this slice. No runtime loader, preference or activation changes.
 
+The fifth slice completes draft coverage of the remaining customer entry and membership namespaces selected for this pass: `loyalty.customer.login` (10), `phoneVerify` (25), `joinHub` (21), `invite` (24) and `join` (4). Adds 84 keys per locale (1,008 across 12), bringing cumulative coverage to 272 of 4,290 keys per locale (3,264 draft strings) including the fourth slice in #802. It covers SMS sign-in, phone verification, business discovery and QR enrollment instructions, invitations, and explicit membership consent. Validators preserve country-code examples, the 10-minute verification copy, and interpolated phone, business and branch names. Consent copy is not a localized or newly approved legal instrument. Raw errors from the existing SMS sign-in route, the wider QR dashboard/check-in interface, provider messages, authenticated workspaces and native review are outside this change. No new languages are available.
+
 From the repository root, run:
 
 ```sh
@@ -25,7 +27,18 @@ node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs
 node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs /tmp/tentaship-entry-review.html
 ```
 
-The tool checks the English source snapshot, exact key sets, appropriate script, brand spelling, numeric copy and unexpected English carry-over. Plain text is the default. The current customer messages use only explicitly named simple placeholders and two paired rich-text label tags. Any other ICU syntax or markup requires a separately validated expansion. The offline review renders those tags as emphasis and substitutes clearly labeled sample values, not runtime values. The HTML specimen has no real sign-in actions, public route, provider requests or persistence; checking it in Chromium is not application browser acceptance. Independent linguistic review is still pending for all twelve; Portuguese is a neutral catalogue tag with an initial PT-PT-oriented draft, to reconcile with regional copy before publication.
+The tool checks the English source snapshot, exact key sets, appropriate script, brand spelling, numeric copy and unexpected English carry-over. Plain text is the default. The current customer messages use only explicitly named simple placeholders and two paired rich-text label tags. Any other ICU syntax or markup requires a separately validated expansion. The offline review renders those tags as emphasis and substitutes clearly labeled sample values, not runtime values. Phone and date samples are isolated left-to-right; names have independent bidirectional context. The HTML specimen has no real sign-in actions, public route, provider requests or persistence; checking it in Chromium is not application browser acceptance. Independent linguistic review is still pending for all twelve; Portuguese is a neutral catalogue tag with an initial PT-PT-oriented draft, to reconcile with regional copy before publication.
+
+## Full-app draft completion gate for the twelve priority locales
+
+The Owner requested full-app coverage in one new pull request. Track completion against the current source, not the preceding onboarding milestone. Use:
+
+```sh
+node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs --coverage /tmp/tentaship-i18n-coverage.json
+node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs --require-complete
+```
+
+The report counts real, validated draft keys per locale and per namespace; structured gaps are flagged separately. At this baseline it reports 3,264 of 51,480 required translations and 48,216 outstanding. The completion command intentionally exits nonzero until coverage is complete. Coverage alone is not publication readiness. Reconcile visible strings outside the message catalogue, provider templates and legal approval separately; validate any new structured shapes before admitting them, run native review and route acceptance, and keep publication opt-in.
 
 ## Future publication checklist
 

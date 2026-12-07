@@ -12,7 +12,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 188\/\d+ source keys each; 2256 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 272\/\d+ source keys each; 3264 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -38,6 +38,12 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-customer-email-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-recovery-copy/g)).toHaveLength(12);
     expect(out).toContain('<bdi dir="ltr">2030-01-15</bdi>');
+    expect(out).toContain('<bdi dir="ltr">+12025550135</bdi>');
+    expect(out).toContain('<bdi>Example Café</bdi>');
+    for (const surface of ['phone-login','phone-verify','join-hub','invite','consent']) {
+      expect(out.split(`data-customer-${surface}-copy`)).toHaveLength(13);
+    }
+    expect(out).not.toMatch(/\{(?:phone|name|businessName|branchName)\}/);
     expect(out).not.toContain('{min}');
     expect(out).not.toContain('{date}');
     expect(out).not.toMatch(/<(form|input|button|a|script)\b/i);
@@ -82,6 +88,37 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
       'de:loyalty.customer.emailAuth.registrationLegalNotice: invalid structured message',
       'de:loyalty.customer.accountRecovery.holdUntil: invalid structured message',
     ]]);
+  });
+
+  it('preserves full country-code examples, verification copy and names as placeholders', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const s={loyalty:{customer:{phoneVerify:{phoneHint:'Try +965 or +1.',codeDescription:'We sent a code to {phone}. It expires in 10 minutes.'},invite:{subtitle:'Invited at {branchName}.'}}}};
+      const d={loyalty:{customer:{phoneVerify:{phoneHint:'Versuchen Sie 965 oder +1.',codeDescription:'Der Code für {phone} ist 15 Minuten gültig.'},invite:{subtitle:'Eingeladen bei {businessName}.'}}}};
+      process.stdout.write(JSON.stringify(validateDraft('de',d,s)));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([
+      'de:loyalty.customer.phoneVerify.phoneHint: source numeric values changed',
+      'de:loyalty.customer.phoneVerify.codeDescription: source numeric values changed',
+      'de:loyalty.customer.invite.subtitle: invalid structured message',
+    ]);
+  });
+
+  it('reports current full-app gaps and fails closed when full drafts are required', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {reportFullCoverage} from ${JSON.stringify(pathToFileURL(review).href)};
+      process.stdout.write(JSON.stringify(reportFullCoverage()));`,
+    ], { encoding: 'utf8' });
+    const coverage = JSON.parse(out);
+    expect(coverage.expected).toBe(12 * coverage.sourceKeys);
+    expect(coverage.translated).toBe(12 * 272);
+    expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
+    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.surveys.emptyTitle'}));
+    expect(coverage.gaps.some((gap: { structured: boolean }) => gap.structured)).toBe(true);
+    expect(coverage.allDrafted).toBe(false);
+    expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });
 
   it('rejects missing or unchanged copy, wrong script, markup, altered branding and extra keys', () => {
