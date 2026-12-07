@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Survei"
+      },
+      "settings": {
+        "title": "Pengaturan akun",
+        "description": "Kelola profil pelanggan dan status verifikasi Anda.",
+        "profileTitle": "Profil dan keamanan",
+        "profileDescription": "Email Anda digunakan untuk masuk. Verifikasi telepon bersifat opsional untuk membantu meningkatkan kepercayaan terhadap akun.",
+        "securityTitle": "Kata sandi dan sesi",
+        "securityDescription": "Ubah kata sandi setelah mengonfirmasi kata sandi saat ini.",
+        "passwordNotAvailable": "Siapkan cara masuk dengan email terverifikasi dan kata sandi sebelum mengubah kata sandi.",
+        "currentPasswordLabel": "Kata sandi saat ini",
+        "newPasswordLabel": "Kata sandi baru",
+        "confirmPasswordLabel": "Konfirmasi kata sandi baru",
+        "changePassword": "Ubah kata sandi",
+        "logoutEverywhere": "Keluar di semua perangkat",
+        "nameLabel": "Nama",
+        "emailLabel": "Alamat email",
+        "emailStatusLabel": "Verifikasi email",
+        "phoneLabel": "Nomor telepon",
+        "phoneStatusLabel": "Verifikasi nomor telepon",
+        "notSet": "Belum diatur",
+        "verified": "Terverifikasi",
+        "unverified": "Belum terverifikasi",
+        "phoneAction": "Verifikasi nomor telepon",
+        "phoneChangeNote": "Nomor telepon yang telah terverifikasi belum dapat diubah. Hubungi dukungan jika membutuhkan bantuan.",
+        "save": "Simpan nama",
+        "saving": "Sedang menyimpan…",
+        "saved": "Nama Anda telah diperbarui.",
+        "errors": {
+          "invalid_name": "Masukkan nama dengan maksimal 120 karakter.",
+          "invalid": "Periksa kata sandi yang Anda masukkan, lalu coba lagi.",
+          "unavailable": "Perubahan ini tidak dapat disimpan. Silakan coba lagi."
+        },
+        "upgradeDescription": "Tambahkan cara masuk dengan email dan kata sandi ke akun telepon yang ada tanpa kehilangan keanggotaan atau poin. Verifikasi telepon dengan kode baru terlebih dahulu.",
+        "upgradeVerifyPhone": "Verifikasi ulang telepon Anda untuk melanjutkan",
+        "upgradeEmailLabel": "Email yang akan ditautkan",
+        "upgradeRequest": "Kirim konfirmasi email",
+        "upgradeSent": "Jika alamat ini memenuhi syarat, tautan konfirmasi telah dikirim. Buka tautan di perangkat yang sama ini dalam 10 menit.",
+        "upgradeConfirmTitle": "Konfirmasi email dan atur kata sandi",
+        "upgradeConfirmDescription": "Gunakan tautan konfirmasi email yang baru selama sesi verifikasi ulang telepon masih aktif. Akun pelanggan Anda yang ada akan tetap dipertahankan.",
+        "upgradeComplete": "Amankan akun saya yang ada",
+        "upgradeBack": "Kembali ke profil",
+        "upgradeMissingLink": "Tautan konfirmasi email ini tidak lengkap atau telah kedaluwarsa. Minta tautan baru.",
+        "upgradeErrors": {
+          "invalid": "Bukti verifikasi, email, atau kata sandi tidak diterima. Jika diperlukan, mulai lagi dengan memverifikasi ulang telepon.",
+          "password_mismatch": "Kata sandi tidak cocok.",
+          "password_too_short": "Kata sandi harus terdiri dari minimal {min} karakter.",
+          "verify_phone_again": "Telepon harus diverifikasi ulang. Masuk lagi dengan kode, lalu coba kembali.",
+          "unavailable": "Penautan akun tidak tersedia. Silakan coba lagi.",
+          "rate_limited": "Terlalu banyak percobaan. Tunggu sebelum mencoba lagi."
+        }
       }
     },
     "staff": {

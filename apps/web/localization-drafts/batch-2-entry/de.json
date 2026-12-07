@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Umfrage"
+      },
+      "settings": {
+        "title": "Kontoeinstellungen",
+        "description": "Verwalten Sie Ihr Kundenprofil und Ihren Bestätigungsstatus.",
+        "profileTitle": "Profil und Sicherheit",
+        "profileDescription": "Ihre E-Mail-Adresse dient zur Anmeldung. Die Bestätigung der Telefonnummer ist freiwillig und stärkt die Vertrauenswürdigkeit Ihres Kontos.",
+        "securityTitle": "Passwort und Sitzungen",
+        "securityDescription": "Bestätigen Sie Ihr aktuelles Passwort, bevor Sie es ändern.",
+        "passwordNotAvailable": "Richten Sie zuerst die Anmeldung mit bestätigter E-Mail-Adresse und Passwort ein.",
+        "currentPasswordLabel": "Aktuelles Passwort",
+        "newPasswordLabel": "Neues Passwort",
+        "confirmPasswordLabel": "Neues Passwort bestätigen",
+        "changePassword": "Passwort ändern",
+        "logoutEverywhere": "Auf allen Geräten abmelden",
+        "nameLabel": "Ihr Name",
+        "emailLabel": "E-Mail-Adresse",
+        "emailStatusLabel": "E-Mail-Bestätigung",
+        "phoneLabel": "Telefonnummer",
+        "phoneStatusLabel": "Telefonbestätigung",
+        "notSet": "Nicht festgelegt",
+        "verified": "Bestätigt",
+        "unverified": "Nicht bestätigt",
+        "phoneAction": "Telefonnummer bestätigen",
+        "phoneChangeNote": "Eine bereits bestätigte Telefonnummer kann derzeit nicht geändert werden. Wenden Sie sich bei Bedarf an den Support.",
+        "save": "Namen speichern",
+        "saving": "Wird gespeichert…",
+        "saved": "Ihr Name wurde aktualisiert.",
+        "errors": {
+          "invalid_name": "Geben Sie einen Namen mit höchstens 120 Zeichen ein.",
+          "invalid": "Prüfen Sie Ihre Passworteingaben und versuchen Sie es erneut.",
+          "unavailable": "Die Änderung konnte nicht gespeichert werden. Versuchen Sie es bitte erneut."
+        },
+        "upgradeDescription": "Fügen Sie Ihrem bestehenden Telefonkonto die Anmeldung mit E-Mail und Passwort hinzu, ohne Mitgliedschaften oder Punkte zu verlieren. Bestätigen Sie zuerst Ihr Telefon mit einem neuen Code.",
+        "upgradeVerifyPhone": "Bestätigen Sie zum Fortfahren Ihr Telefon erneut",
+        "upgradeEmailLabel": "Zu verknüpfende E-Mail-Adresse",
+        "upgradeRequest": "Bestätigungs-E-Mail senden",
+        "upgradeSent": "Wenn diese Adresse dafür infrage kommt, wurde ein Bestätigungslink gesendet. Öffnen Sie ihn innerhalb von 10 Minuten auf demselben Gerät.",
+        "upgradeConfirmTitle": "E-Mail-Adresse bestätigen und Passwort festlegen",
+        "upgradeConfirmDescription": "Verwenden Sie den neuen E-Mail-Bestätigungslink, solange Ihre neue Telefonbestätigungssitzung noch aktiv ist. Ihr bestehendes Kundenkonto bleibt erhalten.",
+        "upgradeComplete": "Mein bestehendes Konto absichern",
+        "upgradeBack": "Zurück zum Profil",
+        "upgradeMissingLink": "Dieser E-Mail-Bestätigungslink ist unvollständig oder abgelaufen. Fordern Sie einen neuen Link an.",
+        "upgradeErrors": {
+          "invalid": "Der Nachweis, die E-Mail-Adresse oder das Passwort wurde nicht akzeptiert. Beginnen Sie bei Bedarf mit einer erneuten Telefonbestätigung.",
+          "password_mismatch": "Die Passwörter stimmen nicht überein.",
+          "password_too_short": "Das Passwort muss mindestens {min} Zeichen lang sein.",
+          "verify_phone_again": "Eine erneute Telefonbestätigung ist erforderlich. Melden Sie sich erneut mit einem Code an und versuchen Sie es noch einmal.",
+          "unavailable": "Die Kontoverknüpfung ist nicht verfügbar. Versuchen Sie es bitte erneut.",
+          "rate_limited": "Zu viele Versuche. Warten Sie, bevor Sie es erneut versuchen."
+        }
       }
     },
     "staff": {

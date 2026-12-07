@@ -43,6 +43,7 @@ const numericCopy = new Set([
   `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
   'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
+  `${customer}.settings.errors.invalid_name`, `${customer}.settings.upgradeSent`,
   `${customer}.emailAuth.sentDescription`, `${customer}.login.phoneHint`,
   `${customer}.phoneVerify.phoneHint`, `${customer}.phoneVerify.codeDescription`,
   `${customer}.phoneVerify.errors.invalid_phone`,
@@ -59,6 +60,7 @@ const structuredCopy = new Map([
   [`${staffServe}.earned.expires`, 'date'],
   [`${customer}.emailAuth.passwordHint`, 'min'],
   [`${customer}.emailAuth.errors.password_too_short`, 'min'],
+  [`${customer}.settings.upgradeErrors.password_too_short`, 'min'],
   [`${customer}.accountRecovery.holdUntil`, 'date'],
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
   ['common.error.reference', 'digest'],
@@ -203,7 +205,7 @@ export function readEntryReview() {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
-    messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
+    messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
@@ -399,6 +401,7 @@ export function renderEntryPreview(dossiers) {
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.settings, `${customer}.settings`, 'data-customer-settings-copy', account.settings.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
       <hr>${renderReviewCopy(
         { brand: draft.cashier.brand, header: draft.cashier.header, account: draft.cashier.account, offline: draft.cashier.offline, error: draft.cashier.error },

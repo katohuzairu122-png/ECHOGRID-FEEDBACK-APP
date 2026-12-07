@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Okunoonyereza"
+      },
+      "settings": {
+        "title": "Enteekateeka za akawunti",
+        "description": "Ddukanya ebikukwatako nga omuguzi n’embeera y’okukakasibwa.",
+        "profileTitle": "Ebikukwatako n’obukuumi",
+        "profileDescription": "Email yo ekozesebwa okuyingira. Okukakasa ennamba ya ssimu ky’osobola okukola okwongera obwesigwa bwa akawunti yo, naye si kya buwaze.",
+        "securityTitle": "Ekigambo eky’ekyama n’enteekateeka z’okuyingira",
+        "securityDescription": "Kyusa ekigambo kyo eky’ekyama ng’omaze okukakasa ky’okozesa kati.",
+        "passwordNotAvailable": "Sooka oteekewo okuyingira n’email ekakasiddwa n’ekigambo eky’ekyama nga tonnakyusa kigambo eky’ekyama.",
+        "currentPasswordLabel": "Ekigambo eky’ekyama ky’okozesa kati",
+        "newPasswordLabel": "Ekigambo ekipya eky’ekyama",
+        "confirmPasswordLabel": "Kakasa ekigambo ekipya eky’ekyama",
+        "changePassword": "Kyusa ekigambo eky’ekyama",
+        "logoutEverywhere": "Fuluma ku byuma byonna",
+        "nameLabel": "Erinnya",
+        "emailLabel": "Endagiriro ya email",
+        "emailStatusLabel": "Okukakasa email",
+        "phoneLabel": "Essimu",
+        "phoneStatusLabel": "Okukakasa essimu",
+        "notSet": "Tekiteekeddwawo",
+        "verified": "Kikakasiddwa",
+        "unverified": "Tekikakasiddwa",
+        "phoneAction": "Kakasa ennamba ya ssimu",
+        "phoneChangeNote": "Mu kiseera kino ennamba ya ssimu eyakakasibwa tesobola kukyusibwa. Tuukirira ab’obuyambi bw’oba weetaaga obuyambi.",
+        "save": "Tereka erinnya",
+        "saving": "Kiterekebwa…",
+        "saved": "Erinnya lyo lizziddwa buggya.",
+        "errors": {
+          "invalid_name": "Wandiika erinnya eririmu obubonero obutasukka 120.",
+          "invalid": "Kebera ebigambo eby’ekyama by’owandiise, oddemu ogezeeko.",
+          "unavailable": "Tetwasobodde kutereka nkyukakyuka eno. Gezaako nate."
+        },
+        "upgradeDescription": "Yongera ku akawunti eno ey’essimu engeri y’okuyingira n’email n’ekigambo eky’ekyama nga tofiiriddwa bwammemba bwo oba obubonero bwo. Sooka okakase essimu yo ne koodi empya.",
+        "upgradeVerifyPhone": "Ddamu okukakasa essimu yo weeyongereyo",
+        "upgradeEmailLabel": "Email ey’okugatta ku akawunti",
+        "upgradeRequest": "Weereza obubaka obukakasa email",
+        "upgradeSent": "Endagiriro eno bw’eba ekkirizibwa, enkolagana ey’okukakasa eweereddwa. Giggule ku kyuma kino kyennyini mu ddakiika 10.",
+        "upgradeConfirmTitle": "Kakasa email oteekewo ekigambo eky’ekyama",
+        "upgradeConfirmDescription": "Kozesa enkolagana empya ey’okukakasa email ng’okukakasa essimu okupya kukyakola. Akawunti yo ey’omuguzi eriwo ejja kusigala.",
+        "upgradeComplete": "Kuuma akawunti yange eriwo",
+        "upgradeBack": "Ddayo ku bikukwatako",
+        "upgradeMissingLink": "Enkolagana eno ey’okukakasa email tejjuvu oba ekiseera kyayo kiweddeyo. Saba enkolagana empya.",
+        "upgradeErrors": {
+          "invalid": "Obukakafu, email oba ekigambo eky’ekyama tebikkiriziddwa. Bwe kiba kyetaagisa, tandika nate ng’okakasa essimu yo buggya.",
+          "password_mismatch": "Ebigambo eby’ekyama tebifaanagana.",
+          "password_too_short": "Ekigambo eky’ekyama kirina okuba n’obubonero obutakka wansi wa {min}.",
+          "verify_phone_again": "Essimu erina okukakasibwa buggya. Ddamu okuyingira ne koodi, oluvannyuma ogezeeko nate.",
+          "unavailable": "Okugatta email ku akawunti tekusoboka kati. Gezaako nate.",
+          "rate_limited": "Ogezezzaako emirundi mingi nnyo. Linda nga tonnaddamu kugezaako."
+        }
       }
     },
     "staff": {

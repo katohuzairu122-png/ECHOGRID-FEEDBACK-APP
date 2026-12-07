@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "问卷"
+      },
+      "settings": {
+        "title": "账户设置",
+        "description": "管理你的客户资料和验证状态。",
+        "profileTitle": "个人资料与安全",
+        "profileDescription": "你的邮箱用于登录。验证手机号是可选的，可提高账户的可信度。",
+        "securityTitle": "密码与会话",
+        "securityDescription": "确认当前密码后即可更改密码。",
+        "passwordNotAvailable": "更改密码前，请先设置使用已验证邮箱和密码登录。",
+        "currentPasswordLabel": "当前密码",
+        "newPasswordLabel": "新密码",
+        "confirmPasswordLabel": "确认新密码",
+        "changePassword": "更改密码",
+        "logoutEverywhere": "退出所有设备的登录",
+        "nameLabel": "姓名",
+        "emailLabel": "邮箱",
+        "emailStatusLabel": "邮箱验证",
+        "phoneLabel": "手机号",
+        "phoneStatusLabel": "手机验证",
+        "notSet": "未设置",
+        "verified": "已验证",
+        "unverified": "未验证",
+        "phoneAction": "验证手机号",
+        "phoneChangeNote": "目前无法更改已验证的手机号。如需帮助，请联系支持团队。",
+        "save": "保存姓名",
+        "saving": "正在保存…",
+        "saved": "你的姓名已更新。",
+        "errors": {
+          "invalid_name": "请输入不超过 120 个字符的姓名。",
+          "invalid": "请检查输入的密码后重试。",
+          "unavailable": "无法保存此更改，请重试。"
+        },
+        "upgradeDescription": "为现有手机号账户添加邮箱和密码登录方式，保留你的会员资格和积分。请先使用新验证码验证手机号。",
+        "upgradeVerifyPhone": "请重新验证手机号以继续",
+        "upgradeEmailLabel": "要关联的邮箱",
+        "upgradeRequest": "发送邮箱确认邮件",
+        "upgradeSent": "如果此邮箱符合条件，确认链接已发送。请在 10 分钟内在当前设备上打开链接。",
+        "upgradeConfirmTitle": "确认邮箱并设置密码",
+        "upgradeConfirmDescription": "请趁新的手机号验证会话仍有效时使用新的邮箱确认链接。现有客户账户将保留。",
+        "upgradeComplete": "保护我的现有账户",
+        "upgradeBack": "返回个人资料",
+        "upgradeMissingLink": "此邮箱确认链接不完整或已过期，请申请新链接。",
+        "upgradeErrors": {
+          "invalid": "验证凭据、邮箱或密码未被接受。如有需要，请从重新验证手机号开始。",
+          "password_mismatch": "两次输入的密码不一致。",
+          "password_too_short": "密码必须至少包含 {min} 个字符。",
+          "verify_phone_again": "需要重新验证手机号。请使用验证码重新登录后再试。",
+          "unavailable": "暂时无法关联账户，请重试。",
+          "rate_limited": "尝试次数过多，请稍后重试。"
+        }
       }
     },
     "staff": {

@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Anket"
+      },
+      "settings": {
+        "title": "Hesap ayarları",
+        "description": "Müşteri profilinizi ve doğrulama durumunuzu yönetin.",
+        "profileTitle": "Profil ve güvenlik",
+        "profileDescription": "E-posta adresiniz oturum açmak için kullanılır. Telefon doğrulaması, hesabın güvenilirliğini artıran isteğe bağlı bir adımdır.",
+        "securityTitle": "Parola ve oturumlar",
+        "securityDescription": "Mevcut parolanızı doğruladıktan sonra parolanızı değiştirin.",
+        "passwordNotAvailable": "Parolanızı değiştirmeden önce doğrulanmış e-posta ve parolayla giriş yöntemini ayarlayın.",
+        "currentPasswordLabel": "Mevcut parola",
+        "newPasswordLabel": "Yeni parola",
+        "confirmPasswordLabel": "Yeni parolayı doğrula",
+        "changePassword": "Parolayı değiştir",
+        "logoutEverywhere": "Tüm cihazlarda oturumu kapat",
+        "nameLabel": "Ad",
+        "emailLabel": "E-posta",
+        "emailStatusLabel": "E-posta doğrulaması",
+        "phoneLabel": "Telefon numarası",
+        "phoneStatusLabel": "Telefon doğrulaması",
+        "notSet": "Ayarlanmadı",
+        "verified": "Doğrulandı",
+        "unverified": "Doğrulanmadı",
+        "phoneAction": "Telefon numarasını doğrula",
+        "phoneChangeNote": "Doğrulanmış bir telefon numarası şu anda değiştirilemiyor. Yardıma ihtiyacınız varsa destek ekibiyle iletişime geçin.",
+        "save": "Adı kaydet",
+        "saving": "Kaydediliyor…",
+        "saved": "Adınız güncellendi.",
+        "errors": {
+          "invalid_name": "En fazla 120 karakterlik bir ad girin.",
+          "invalid": "Girdiğiniz parolaları kontrol edip tekrar deneyin.",
+          "unavailable": "Bu değişiklik kaydedilemedi. Lütfen tekrar deneyin."
+        },
+        "upgradeDescription": "Üyeliklerinizi veya puanlarınızı kaybetmeden mevcut telefon hesabınıza e-posta ve parolayla giriş ekleyin. Önce telefonunuzu yeni bir kodla doğrulayın.",
+        "upgradeVerifyPhone": "Devam etmek için telefonunuzu yeniden doğrulayın",
+        "upgradeEmailLabel": "Bağlanacak e-posta adresi",
+        "upgradeRequest": "E-posta doğrulaması gönder",
+        "upgradeSent": "Bu adres uygunsa bir doğrulama bağlantısı gönderildi. Bağlantıyı 10 dakika içinde aynı cihazda açın.",
+        "upgradeConfirmTitle": "E-postayı doğrulayın ve parola belirleyin",
+        "upgradeConfirmDescription": "Yeni telefon doğrulama oturumunuz hâlâ etkinken yeni e-posta doğrulama bağlantısını kullanın. Mevcut müşteri hesabınız korunur.",
+        "upgradeComplete": "Mevcut hesabımı güvene al",
+        "upgradeBack": "Profile dön",
+        "upgradeMissingLink": "Bu e-posta doğrulama bağlantısı eksik veya süresi dolmuş. Yeni bağlantı isteyin.",
+        "upgradeErrors": {
+          "invalid": "Doğrulama kanıtı, e-posta veya parola kabul edilmedi. Gerekirse telefonunuzu yeniden doğrulayarak baştan başlayın.",
+          "password_mismatch": "Parolalar eşleşmiyor.",
+          "password_too_short": "Parola en az {min} karakter olmalıdır.",
+          "verify_phone_again": "Telefonunuzu yeniden doğrulamanız gerekiyor. Bir kodla tekrar oturum açıp yeniden deneyin.",
+          "unavailable": "Hesap bağlama kullanılamıyor. Lütfen tekrar deneyin.",
+          "rate_limited": "Çok fazla deneme yapıldı. Tekrar denemeden önce bekleyin."
+        }
       }
     },
     "staff": {

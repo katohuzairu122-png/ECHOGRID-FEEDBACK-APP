@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Pesquisa"
+      },
+      "settings": {
+        "title": "Configurações da conta",
+        "description": "Gerencie seu perfil de cliente e o status de verificação.",
+        "profileTitle": "Perfil e segurança",
+        "profileDescription": "Seu e-mail é usado para entrar. A verificação do telefone é opcional e aumenta a confiabilidade da conta.",
+        "securityTitle": "Senha e sessões",
+        "securityDescription": "Confirme sua senha atual antes de alterá-la.",
+        "passwordNotAvailable": "Configure o acesso com e-mail verificado e senha antes de alterar sua senha.",
+        "currentPasswordLabel": "Senha atual",
+        "newPasswordLabel": "Nova senha",
+        "confirmPasswordLabel": "Confirmar nova senha",
+        "changePassword": "Alterar senha",
+        "logoutEverywhere": "Sair em todos os dispositivos",
+        "nameLabel": "Nome",
+        "emailLabel": "E-mail",
+        "emailStatusLabel": "Verificação do e-mail",
+        "phoneLabel": "Telefone",
+        "phoneStatusLabel": "Verificação do telefone",
+        "notSet": "Não definido",
+        "verified": "Verificado",
+        "unverified": "Não verificado",
+        "phoneAction": "Verificar um número de telefone",
+        "phoneChangeNote": "No momento, não é possível mudar um número de telefone já verificado. Fale com o suporte se precisar de ajuda.",
+        "save": "Salvar nome",
+        "saving": "Salvando…",
+        "saved": "Seu nome foi atualizado.",
+        "errors": {
+          "invalid_name": "Digite um nome com até 120 caracteres.",
+          "invalid": "Confira as senhas digitadas e tente novamente.",
+          "unavailable": "Não foi possível salvar a alteração. Tente novamente."
+        },
+        "upgradeDescription": "Adicione o acesso com e-mail e senha a esta conta de telefone sem perder seus vínculos com programas ou seus pontos. Primeiro verifique seu telefone com um novo código.",
+        "upgradeVerifyPhone": "Verifique seu telefone novamente para continuar",
+        "upgradeEmailLabel": "E-mail a vincular",
+        "upgradeRequest": "Enviar confirmação por e-mail",
+        "upgradeSent": "Se este endereço for elegível, um link de confirmação foi enviado. Abra-o neste mesmo dispositivo em até 10 minutos.",
+        "upgradeConfirmTitle": "Confirmar e-mail e definir senha",
+        "upgradeConfirmDescription": "Use o novo link de confirmação por e-mail enquanto a sessão da nova verificação do telefone ainda estiver ativa. Sua conta de cliente atual será preservada.",
+        "upgradeComplete": "Proteger minha conta atual",
+        "upgradeBack": "Voltar ao perfil",
+        "upgradeMissingLink": "Este link de confirmação por e-mail está incompleto ou expirou. Solicite um novo link.",
+        "upgradeErrors": {
+          "invalid": "A comprovação, o e-mail ou a senha não foram aceitos. Se necessário, reinicie com uma nova verificação do telefone.",
+          "password_mismatch": "As senhas não coincidem.",
+          "password_too_short": "A senha deve ter pelo menos {min} caracteres.",
+          "verify_phone_again": "É preciso verificar o telefone novamente. Entre de novo com um código e tente novamente.",
+          "unavailable": "O vínculo da conta está indisponível. Tente novamente.",
+          "rate_limited": "Muitas tentativas. Aguarde antes de tentar novamente."
+        }
       }
     },
     "staff": {

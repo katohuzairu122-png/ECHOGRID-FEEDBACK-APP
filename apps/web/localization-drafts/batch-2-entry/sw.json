@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Utafiti"
+      },
+      "settings": {
+        "title": "Mipangilio ya akaunti",
+        "description": "Dhibiti wasifu wako wa mteja na hali ya uthibitishaji.",
+        "profileTitle": "Wasifu na usalama",
+        "profileDescription": "Barua pepe yako hutumika kuingia. Kuthibitisha simu ni hatua ya hiari ya kuimarisha uaminifu wa akaunti.",
+        "securityTitle": "Nenosiri na vipindi vya kuingia",
+        "securityDescription": "Badilisha nenosiri lako baada ya kuthibitisha nenosiri la sasa.",
+        "passwordNotAvailable": "Weka njia ya kuingia kwa barua pepe iliyothibitishwa na nenosiri kabla ya kubadilisha nenosiri.",
+        "currentPasswordLabel": "Nenosiri la sasa",
+        "newPasswordLabel": "Nenosiri jipya",
+        "confirmPasswordLabel": "Thibitisha nenosiri jipya",
+        "changePassword": "Badilisha nenosiri",
+        "logoutEverywhere": "Ondoka kwenye vifaa vyote",
+        "nameLabel": "Jina",
+        "emailLabel": "Barua pepe",
+        "emailStatusLabel": "Uthibitishaji wa barua pepe",
+        "phoneLabel": "Simu",
+        "phoneStatusLabel": "Uthibitishaji wa simu",
+        "notSet": "Haijawekwa",
+        "verified": "Imethibitishwa",
+        "unverified": "Haijathibitishwa",
+        "phoneAction": "Thibitisha nambari ya simu",
+        "phoneChangeNote": "Kwa sasa huwezi kubadilisha nambari ya simu ambayo tayari imethibitishwa. Wasiliana na huduma kwa wateja ukihitaji msaada.",
+        "save": "Hifadhi jina",
+        "saving": "Inahifadhiwa…",
+        "saved": "Jina lako limesasishwa.",
+        "errors": {
+          "invalid_name": "Weka jina lenye vibambo visivyozidi 120.",
+          "invalid": "Kagua manenosiri uliyoweka kisha ujaribu tena.",
+          "unavailable": "Hatukuweza kuhifadhi mabadiliko haya. Tafadhali jaribu tena."
+        },
+        "upgradeDescription": "Ongeza njia ya kuingia kwa barua pepe na nenosiri kwenye akaunti hii ya simu bila kupoteza uanachama au pointi zako. Kwanza thibitisha simu yako kwa msimbo mpya.",
+        "upgradeVerifyPhone": "Thibitisha simu yako tena ili uendelee",
+        "upgradeEmailLabel": "Barua pepe ya kuunganisha",
+        "upgradeRequest": "Tuma uthibitisho kwa barua pepe",
+        "upgradeSent": "Ikiwa anwani hii inastahiki, kiungo cha uthibitisho kimetumwa. Kifungue kwenye kifaa hiki hiki ndani ya dakika 10.",
+        "upgradeConfirmTitle": "Thibitisha barua pepe na uweke nenosiri",
+        "upgradeConfirmDescription": "Tumia kiungo kipya cha uthibitisho wa barua pepe wakati kipindi cha uthibitishaji mpya wa simu bado kinatumika. Akaunti yako ya sasa ya mteja itahifadhiwa.",
+        "upgradeComplete": "Linda akaunti yangu iliyopo",
+        "upgradeBack": "Rudi kwenye wasifu",
+        "upgradeMissingLink": "Kiungo hiki cha uthibitisho wa barua pepe hakijakamilika au muda wake umeisha. Omba kiungo kipya.",
+        "upgradeErrors": {
+          "invalid": "Ushahidi wa uthibitishaji, barua pepe au nenosiri halikukubaliwa. Ikihitajika, anza tena kwa kuthibitisha simu upya.",
+          "password_mismatch": "Manenosiri hayalingani.",
+          "password_too_short": "Nenosiri lazima liwe na angalau vibambo {min}.",
+          "verify_phone_again": "Unahitaji kuthibitisha simu tena. Ingia tena kwa msimbo kisha ujaribu tena.",
+          "unavailable": "Kuunganisha akaunti hakupatikani. Tafadhali jaribu tena.",
+          "rate_limited": "Umejaribu mara nyingi sana. Subiri kabla ya kujaribu tena."
+        }
       }
     },
     "staff": {

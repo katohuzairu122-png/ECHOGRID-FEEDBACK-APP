@@ -431,6 +431,56 @@
           }
         },
         "surveyFallback": "Sarbey"
+      },
+      "settings": {
+        "title": "Mga setting ng account",
+        "description": "Pamahalaan ang profile mo bilang customer at ang status ng pag-verify.",
+        "profileTitle": "Profile at seguridad",
+        "profileDescription": "Ginagamit ang email mo sa pag-sign in. Opsyonal ang pag-verify ng telepono bilang dagdag na patunay na mapagkakatiwalaan ang account.",
+        "securityTitle": "Password at mga session",
+        "securityDescription": "Palitan ang password matapos kumpirmahin ang kasalukuyan mong password.",
+        "passwordNotAvailable": "I-set up muna ang pag-sign in gamit ang na-verify na email at password bago magpalit ng password.",
+        "currentPasswordLabel": "Kasalukuyang password",
+        "newPasswordLabel": "Bagong password",
+        "confirmPasswordLabel": "Kumpirmahin ang bagong password",
+        "changePassword": "Palitan ang password",
+        "logoutEverywhere": "Mag-sign out sa lahat ng device",
+        "nameLabel": "Pangalan",
+        "emailLabel": "Email address",
+        "emailStatusLabel": "Pag-verify ng email",
+        "phoneLabel": "Numero ng telepono",
+        "phoneStatusLabel": "Pag-verify ng telepono",
+        "notSet": "Hindi pa nakatakda",
+        "verified": "Na-verify na",
+        "unverified": "Hindi pa na-verify",
+        "phoneAction": "Mag-verify ng numero ng telepono",
+        "phoneChangeNote": "Hindi pa puwedeng palitan ang numerong na-verify na. Makipag-ugnayan sa suporta kung kailangan mo ng tulong.",
+        "save": "I-save ang pangalan",
+        "saving": "Sine-save…",
+        "saved": "Na-update na ang pangalan mo.",
+        "errors": {
+          "invalid_name": "Maglagay ng pangalang may hanggang 120 character.",
+          "invalid": "Suriin ang mga inilagay na password at subukan muli.",
+          "unavailable": "Hindi na-save ang pagbabagong ito. Subukan muli."
+        },
+        "upgradeDescription": "Idagdag ang pag-sign in gamit ang email at password sa kasalukuyan mong account sa telepono nang hindi nawawala ang mga membership o puntos. I-verify muna ang telepono gamit ang bagong code.",
+        "upgradeVerifyPhone": "I-verify ulit ang telepono para magpatuloy",
+        "upgradeEmailLabel": "Email na iuugnay",
+        "upgradeRequest": "Magpadala ng kumpirmasyon sa email",
+        "upgradeSent": "Kung puwedeng gamitin ang email address na ito, naipadala na ang link sa pagkumpirma. Buksan ito sa device ring ito sa loob ng 10 minuto.",
+        "upgradeConfirmTitle": "Kumpirmahin ang email at magtakda ng password",
+        "upgradeConfirmDescription": "Gamitin ang bagong link sa pagkumpirma ng email habang aktibo pa ang session mula sa bagong pag-verify ng telepono. Mananatili ang kasalukuyan mong account bilang customer.",
+        "upgradeComplete": "I-secure ang kasalukuyan kong account",
+        "upgradeBack": "Bumalik sa profile",
+        "upgradeMissingLink": "Hindi kumpleto o nag-expire na ang link sa pagkumpirma ng email. Humiling ng bagong link.",
+        "upgradeErrors": {
+          "invalid": "Hindi tinanggap ang patunay ng pag-verify, email, o password. Kung kailangan, magsimula ulit sa bagong pag-verify ng telepono.",
+          "password_mismatch": "Hindi magkatugma ang mga password.",
+          "password_too_short": "Dapat may hindi bababa sa {min} character ang password.",
+          "verify_phone_again": "Kailangang i-verify ulit ang telepono. Mag-sign in ulit gamit ang code at subukan muli.",
+          "unavailable": "Hindi magamit ang pag-uugnay ng account. Subukan muli.",
+          "rate_limited": "Masyadong maraming pagtatangka. Maghintay bago subukan muli."
+        }
       }
     },
     "staff": {
