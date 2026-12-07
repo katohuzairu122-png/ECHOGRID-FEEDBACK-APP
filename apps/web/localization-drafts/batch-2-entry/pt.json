@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Pesquisa"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Atender clientes",
+        "subtitle": "Escaneie o código QR do cliente e escolha o que fazer. Escanear por si só não concede pontos nem resgata recompensas.",
+        "scan": "Escanear QR do cliente",
+        "stop": "Desligar câmera",
+        "scanning": "Aponte a câmera para o código QR do cliente.",
+        "unsupported": "Este navegador não permite escanear com a câmera. Digite o token do QR abaixo.",
+        "cameraDenied": "Não foi possível abrir a câmera. Permita o acesso à câmera ou digite o token do QR abaixo.",
+        "cameraRequesting": "Aguardando permissão para usar a câmera…",
+        "cameraMissing": "Nenhuma câmera foi encontrada. Use um leitor conectado ou o campo abaixo.",
+        "cameraUnavailable": "Não foi possível iniciar a câmera. Feche os outros apps que a utilizam e tente novamente ou use o campo abaixo.",
+        "viewfinder": "Imagem da câmera para escanear o código QR do cliente",
+        "counter": {
+          "callingCode": "Código do país",
+          "phonePlaceholder": "Digite o telefone do cliente",
+          "finding": "Buscando cliente…"
+        },
+        "businessWide": "Acesso a toda a empresa",
+        "findCustomer": "Buscar cliente",
+        "scanHint": "Selecione Escanear para ler o código QR do cliente.",
+        "scanLarge": "Escanear",
+        "insecure": "A câmera precisa de uma conexão segura (HTTPS). Digite o token do QR abaixo."
+      },
+      "redeem": {
+        "title": "Confirmar um resgate",
+        "description": "Digite o código que o cliente apresentar para entregar a recompensa."
+      },
+      "redeemForm": {
+        "codeLabel": "Código de resgate",
+        "lookingUp": "Buscando…",
+        "lookUp": "Buscar",
+        "pointsRedeemed": "{points} pontos resgatados",
+        "codePrefix": "Código {code}",
+        "confirmed": "Confirmado",
+        "confirming": "Confirmando…",
+        "confirmHandoff": "Confirmar entrega",
+        "confirmError": "Não foi possível confirmar este resgate."
+      }
     }
   },
   "messaging": {

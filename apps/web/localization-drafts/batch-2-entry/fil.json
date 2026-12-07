@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Sarbey"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Asikasuhin ang mga customer",
+        "subtitle": "I-scan ang QR code ng customer, saka pumili ng gagawin. Hindi awtomatikong nagbibigay ng puntos o nagre-redeem ng reward ang pag-scan lang.",
+        "scan": "I-scan ang QR ng customer",
+        "stop": "Ihinto ang camera",
+        "scanning": "Itapat ang camera sa QR code ng customer.",
+        "unsupported": "Hindi puwedeng mag-scan gamit ang camera sa browser na ito. Ilagay ang QR token sa ibaba.",
+        "cameraDenied": "Hindi mabuksan ang camera. Payagan ang paggamit nito o ilagay ang QR token sa ibaba.",
+        "cameraRequesting": "Naghihintay ng pahintulot sa camera…",
+        "cameraMissing": "Walang nakitang camera. Gumamit ng nakakonektang scanner o ng field sa ibaba.",
+        "cameraUnavailable": "Hindi nagsimula ang camera. Isara ang ibang app na gumagamit nito at subukan ulit, o gamitin ang field sa ibaba.",
+        "viewfinder": "View ng camera para i-scan ang QR code ng customer",
+        "counter": {
+          "callingCode": "Country code ng telepono",
+          "phonePlaceholder": "Ilagay ang numero ng telepono ng customer",
+          "finding": "Hinahanap ang customer…"
+        },
+        "businessWide": "Access sa buong negosyo",
+        "findCustomer": "Hanapin ang customer",
+        "scanHint": "Pindutin ang I-scan para basahin ang QR code ng customer.",
+        "scanLarge": "I-scan",
+        "insecure": "Kailangan ng camera ng secure na koneksyon (HTTPS). Ilagay ang QR token sa ibaba."
+      },
+      "redeem": {
+        "title": "Kumpirmahin ang pag-redeem",
+        "description": "Ilagay ang code na ipinakita ng customer para maibigay ang reward niya."
+      },
+      "redeemForm": {
+        "codeLabel": "Code sa pag-redeem",
+        "lookingUp": "Hinahanap…",
+        "lookUp": "Hanapin",
+        "pointsRedeemed": "Na-redeem ang {points} puntos",
+        "codePrefix": "Code: {code}",
+        "confirmed": "Nakumpirma",
+        "confirming": "Kinukumpirma…",
+        "confirmHandoff": "Kumpirmahing naibigay na ang reward",
+        "confirmError": "Hindi makumpirma ang pag-redeem na ito."
+      }
     }
   },
   "messaging": {

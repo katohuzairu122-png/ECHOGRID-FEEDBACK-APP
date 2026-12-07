@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Utafiti"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Hudumia wateja",
+        "subtitle": "Changanua msimbo wa QR wa mteja kisha uchague hatua. Kuchanganua pekee hakutoi pointi wala hakutumii zawadi.",
+        "scan": "Changanua QR ya mteja",
+        "stop": "Zima kamera",
+        "scanning": "Elekeza kamera kwenye msimbo wa QR wa mteja.",
+        "unsupported": "Kivinjari hiki hakiwezi kuchanganua kwa kamera. Weka tokeni ya QR hapa chini.",
+        "cameraDenied": "Kamera haikuweza kufunguliwa. Ruhusu matumizi ya kamera au weka tokeni ya QR hapa chini.",
+        "cameraRequesting": "Inasubiri ruhusa ya kutumia kamera…",
+        "cameraMissing": "Hakuna kamera iliyopatikana. Tumia kichanganuzi kilichounganishwa au sehemu ya kuandika hapa chini.",
+        "cameraUnavailable": "Kamera haikuweza kuwashwa. Funga programu nyingine zinazotumia kamera kisha ujaribu tena, au tumia sehemu ya kuandika hapa chini.",
+        "viewfinder": "Mwonekano wa kamera wa kuchanganua msimbo wa QR wa mteja",
+        "counter": {
+          "callingCode": "Msimbo wa simu wa nchi",
+          "phonePlaceholder": "Andika nambari ya simu ya mteja",
+          "finding": "Inatafuta mteja…"
+        },
+        "businessWide": "Ufikiaji katika biashara nzima",
+        "findCustomer": "Tafuta mteja",
+        "scanHint": "Bonyeza Changanua ili kusoma msimbo wa QR wa mteja.",
+        "scanLarge": "Changanua",
+        "insecure": "Kamera inahitaji muunganisho salama (HTTPS). Weka tokeni ya QR hapa chini."
+      },
+      "redeem": {
+        "title": "Thibitisha matumizi ya zawadi",
+        "description": "Andika msimbo anaoonyesha mteja ili kumpa zawadi yake."
+      },
+      "redeemForm": {
+        "codeLabel": "Msimbo wa kutumia zawadi",
+        "lookingUp": "Inatafuta…",
+        "lookUp": "Tafuta",
+        "pointsRedeemed": "Pointi {points} zimetumika",
+        "codePrefix": "Msimbo {code}",
+        "confirmed": "Imethibitishwa",
+        "confirming": "Inathibitisha…",
+        "confirmHandoff": "Thibitisha kuwa zawadi imetolewa",
+        "confirmError": "Matumizi haya ya zawadi hayakuweza kuthibitishwa."
+      }
     }
   },
   "messaging": {

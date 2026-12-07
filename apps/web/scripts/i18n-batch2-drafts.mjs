@@ -38,6 +38,8 @@ const structuredCopy = new Map([
   ['cashier.branchSwitch.success', 'branch'],
   ['cashier.branchSwitch.noChange', 'branch'],
   ['cashier.invite.validFor', 'time'],
+  ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
+  ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -141,6 +143,15 @@ function readEnglish() {
   ]));
 }
 
+// Serve entry is reviewed separately from purchase, membership and reward continuation.
+const serviceEntryKeys = [
+  'title', 'subtitle', 'scan', 'stop', 'scanning', 'unsupported', 'cameraDenied',
+  'cameraRequesting', 'cameraMissing', 'cameraUnavailable', 'viewfinder', 'businessWide',
+  'findCustomer', 'scanHint', 'scanLarge', 'insecure',
+];
+const serviceCounterKeys = ['callingCode', 'phonePlaceholder', 'finding'];
+const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source[key]]));
+
 export function readEntryReview() {
   const messages = readEnglish();
   const scoped = { common: {
@@ -155,6 +166,10 @@ export function readEntryReview() {
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
+  }, staff: {
+    serve: { ...pick(messages.loyalty.staff.serve, serviceEntryKeys),
+      counter: pick(messages.loyalty.staff.serve.counter, serviceCounterKeys) },
+    redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
@@ -235,6 +250,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
     if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
+    if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (Array.isArray(contract)) {
@@ -343,6 +359,11 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.redeem, 'cashier.redeem', 'data-cashier-redeem-copy', draft.cashier.redeem.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-entry-copy', draft.loyalty.staff.serve.title, locale)}
+      <hr>${renderReviewCopy(
+        { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
+        'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
+      )}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

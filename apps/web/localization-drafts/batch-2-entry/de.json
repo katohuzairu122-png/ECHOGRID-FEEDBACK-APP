@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Umfrage"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Kunden bedienen",
+        "subtitle": "Scanne den QR-Code des Kunden und wähle dann eine Aktion. Durch das Scannen allein werden weder Punkte vergeben noch Prämien eingelöst.",
+        "scan": "Kunden-QR scannen",
+        "stop": "Kamera stoppen",
+        "scanning": "Richte die Kamera auf den QR-Code des Kunden.",
+        "unsupported": "Dieser Browser unterstützt kein Scannen mit der Kamera. Gib unten das QR-Token ein.",
+        "cameraDenied": "Die Kamera konnte nicht geöffnet werden. Erlaube den Kamerazugriff oder gib unten das QR-Token ein.",
+        "cameraRequesting": "Warten auf Kameraberechtigung…",
+        "cameraMissing": "Es wurde keine Kamera gefunden. Verwende einen angeschlossenen Scanner oder das Feld unten.",
+        "cameraUnavailable": "Die Kamera konnte nicht gestartet werden. Schließe andere Apps, die sie verwenden, und versuche es erneut oder nutze das Feld unten.",
+        "viewfinder": "Kamerabild zum Scannen des Kunden-QR-Codes",
+        "counter": {
+          "callingCode": "Ländervorwahl",
+          "phonePlaceholder": "Telefonnummer des Kunden eingeben",
+          "finding": "Kunde wird gesucht…"
+        },
+        "businessWide": "Zugriff auf das gesamte Unternehmen",
+        "findCustomer": "Kunden suchen",
+        "scanHint": "Wähle „Scannen“, um den QR-Code des Kunden zu scannen.",
+        "scanLarge": "Scannen",
+        "insecure": "Die Kamera benötigt eine sichere HTTPS-Verbindung. Gib unten das QR-Token ein."
+      },
+      "redeem": {
+        "title": "Einlösung bestätigen",
+        "description": "Gib den Code ein, den dir der Kunde zeigt, um ihm seine Prämie zu übergeben."
+      },
+      "redeemForm": {
+        "codeLabel": "Einlösecode",
+        "lookingUp": "Wird gesucht…",
+        "lookUp": "Suchen",
+        "pointsRedeemed": "{points} Punkte eingelöst",
+        "codePrefix": "Code: {code}",
+        "confirmed": "Bestätigt",
+        "confirming": "Wird bestätigt…",
+        "confirmHandoff": "Übergabe bestätigen",
+        "confirmError": "Diese Einlösung konnte nicht bestätigt werden."
+      }
     }
   },
   "messaging": {

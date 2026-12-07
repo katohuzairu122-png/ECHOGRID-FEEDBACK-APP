@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Survei"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Layani pelanggan",
+        "subtitle": "Pindai kode QR pelanggan, lalu pilih tindakan. Pemindaian saja tidak memberikan poin atau menukarkan hadiah.",
+        "scan": "Pindai QR pelanggan",
+        "stop": "Matikan kamera",
+        "scanning": "Arahkan kamera ke kode QR pelanggan.",
+        "unsupported": "Browser ini tidak mendukung pemindaian dengan kamera. Masukkan token QR di bawah.",
+        "cameraDenied": "Kamera tidak dapat dibuka. Izinkan akses kamera atau masukkan token QR di bawah.",
+        "cameraRequesting": "Menunggu izin kamera…",
+        "cameraMissing": "Tidak ada kamera yang ditemukan. Gunakan pemindai yang terhubung atau kolom di bawah.",
+        "cameraUnavailable": "Kamera tidak dapat dijalankan. Tutup aplikasi lain yang menggunakannya dan coba lagi, atau gunakan kolom di bawah.",
+        "viewfinder": "Tampilan kamera untuk memindai kode QR pelanggan",
+        "counter": {
+          "callingCode": "Kode telepon negara",
+          "phonePlaceholder": "Masukkan nomor telepon pelanggan",
+          "finding": "Mencari pelanggan…"
+        },
+        "businessWide": "Akses ke seluruh bisnis",
+        "findCustomer": "Cari pelanggan",
+        "scanHint": "Pilih Pindai untuk memindai kode QR pelanggan.",
+        "scanLarge": "Pindai",
+        "insecure": "Kamera memerlukan koneksi aman (HTTPS). Masukkan token QR di bawah."
+      },
+      "redeem": {
+        "title": "Konfirmasi penukaran",
+        "description": "Masukkan kode yang ditunjukkan pelanggan untuk menyerahkan hadiahnya."
+      },
+      "redeemForm": {
+        "codeLabel": "Kode penukaran",
+        "lookingUp": "Mencari…",
+        "lookUp": "Cari",
+        "pointsRedeemed": "{points} poin ditukarkan",
+        "codePrefix": "Kode {code}",
+        "confirmed": "Dikonfirmasi",
+        "confirming": "Mengonfirmasi…",
+        "confirmHandoff": "Konfirmasi penyerahan",
+        "confirmError": "Penukaran ini tidak dapat dikonfirmasi."
+      }
     }
   },
   "messaging": {

@@ -432,6 +432,46 @@
         },
         "surveyFallback": "问卷"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "服务顾客",
+        "subtitle": "扫描顾客的二维码，然后选择要执行的操作。仅扫描不会发放积分，也不会核销奖励。",
+        "scan": "扫描顾客二维码",
+        "stop": "关闭摄像头",
+        "scanning": "将摄像头对准顾客的二维码。",
+        "unsupported": "此浏览器不支持摄像头扫描。请在下方输入二维码令牌。",
+        "cameraDenied": "无法打开摄像头。请允许访问摄像头，或在下方输入二维码令牌。",
+        "cameraRequesting": "正在等待摄像头权限…",
+        "cameraMissing": "未找到摄像头。请使用已连接的扫描设备，或使用下方输入框。",
+        "cameraUnavailable": "无法启动摄像头。请关闭其他正在使用摄像头的应用后重试，或使用下方输入框。",
+        "viewfinder": "用于扫描顾客二维码的摄像头画面",
+        "counter": {
+          "callingCode": "国家或地区电话区号",
+          "phonePlaceholder": "输入顾客的电话号码",
+          "finding": "正在查找顾客…"
+        },
+        "businessWide": "商家范围内的访问权限",
+        "findCustomer": "查找顾客",
+        "scanHint": "选择“扫描”以扫描顾客的二维码。",
+        "scanLarge": "扫描",
+        "insecure": "摄像头需要安全连接（HTTPS）。请在下方输入二维码令牌。"
+      },
+      "redeem": {
+        "title": "确认核销",
+        "description": "输入顾客出示的兑换码以交付奖励。"
+      },
+      "redeemForm": {
+        "codeLabel": "兑换码",
+        "lookingUp": "正在查询…",
+        "lookUp": "查询",
+        "pointsRedeemed": "已兑换 {points} 积分",
+        "codePrefix": "兑换码 {code}",
+        "confirmed": "已确认",
+        "confirming": "正在确认…",
+        "confirmHandoff": "确认交付",
+        "confirmError": "无法确认此次核销。"
+      }
     }
   },
   "messaging": {

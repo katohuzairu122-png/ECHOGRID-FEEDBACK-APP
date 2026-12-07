@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Okunoonyereza"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Weereza bakasitoma",
+        "subtitle": "Sikaani koodi ya QR eya kasitoma, oluvannyuma olonde ky’onookola. Okusikaani kwokka tekuwa bubonero era tekukozesa mpeera.",
+        "scan": "Sikaani QR ya kasitoma",
+        "stop": "Gyako kkamera",
+        "scanning": "Tunuza kkamera ku koodi ya QR eya kasitoma.",
+        "unsupported": "Bbulawuza eno tesobola kusikaani na kkamera. Wandiika tokeni ya QR wansi.",
+        "cameraDenied": "Kkamera tesobodde kugguka. Kkiriza okukozesa kkamera oba owandiike tokeni ya QR wansi.",
+        "cameraRequesting": "Tulindirira olukusa okukozesa kkamera…",
+        "cameraMissing": "Tewali kkamera ezuuliddwa. Kozesa sikaani eyungiddwa oba ekifo we bawandiikira wansi.",
+        "cameraUnavailable": "Kkamera tesobodde kutandika. Ggalawo app endala ezikozesa kkamera oddemu ogezeeko, oba okozese ekifo we bawandiikira wansi.",
+        "viewfinder": "Ekifaananyi kya kkamera eky’okusikaani koodi ya QR eya kasitoma",
+        "counter": {
+          "callingCode": "Koodi y’essimu ey’eggwanga",
+          "phonePlaceholder": "Wandiika ennamba y’essimu eya kasitoma",
+          "finding": "Tunoonya kasitoma…"
+        },
+        "businessWide": "Olukusa mu kitongole ky’obusuubuzi kyonna",
+        "findCustomer": "Noonya kasitoma",
+        "scanHint": "Nyiga Sikaani okusoma koodi ya QR eya kasitoma.",
+        "scanLarge": "Sikaani",
+        "insecure": "Kkamera yeetaaga omukutu omukuumiddwa (HTTPS). Wandiika tokeni ya QR wansi."
+      },
+      "redeem": {
+        "title": "Kakasa okukozesa empeera",
+        "description": "Wandiika koodi kasitoma gy’akulaga osobole okumuwa empeera ye."
+      },
+      "redeemForm": {
+        "codeLabel": "Koodi y’okukozesa empeera",
+        "lookingUp": "Tunoonya…",
+        "lookUp": "Noonya",
+        "pointsRedeemed": "Obubonero {points} bukozeseddwa",
+        "codePrefix": "Koodi {code}",
+        "confirmed": "Kikakasiddwa",
+        "confirming": "Tukakasa…",
+        "confirmHandoff": "Kakasa nti empeera eweereddwayo",
+        "confirmError": "Okukozesa empeera kuno tekusobodde kukakasibwa."
+      }
     }
   },
   "messaging": {

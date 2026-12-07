@@ -432,6 +432,46 @@
         },
         "surveyFallback": "Anket"
       }
+    },
+    "staff": {
+      "serve": {
+        "title": "Müşterilere hizmet ver",
+        "subtitle": "Müşterinin QR kodunu tarayın, ardından bir işlem seçin. Yalnızca tarama yapmak puan vermez veya ödül kullandırmaz.",
+        "scan": "Müşteri QR kodunu tara",
+        "stop": "Kamerayı durdur",
+        "scanning": "Kamerayı müşterinin QR koduna doğrultun.",
+        "unsupported": "Bu tarayıcıda kamerayla tarama kullanılamıyor. QR belirtecini aşağıya girin.",
+        "cameraDenied": "Kamera açılamadı. Kamera erişimine izin verin veya QR belirtecini aşağıya girin.",
+        "cameraRequesting": "Kamera izni bekleniyor…",
+        "cameraMissing": "Kamera bulunamadı. Bağlı bir tarayıcı kullanın veya aşağıdaki alanı doldurun.",
+        "cameraUnavailable": "Kamera başlatılamadı. Kamerayı kullanan diğer uygulamaları kapatıp tekrar deneyin veya aşağıdaki alanı kullanın.",
+        "viewfinder": "Müşteri QR kodunu taramak için kamera görüntüsü",
+        "counter": {
+          "callingCode": "Ülke telefon kodu",
+          "phonePlaceholder": "Müşterinin telefon numarasını girin",
+          "finding": "Müşteri aranıyor…"
+        },
+        "businessWide": "İşletme genelinde erişim",
+        "findCustomer": "Müşteriyi bul",
+        "scanHint": "Müşterinin QR kodunu taramak için Tara’yı seçin.",
+        "scanLarge": "Tara",
+        "insecure": "Kamera güvenli (HTTPS) bağlantı gerektirir. QR belirtecini aşağıya girin."
+      },
+      "redeem": {
+        "title": "Ödül kullanımını onayla",
+        "description": "Müşterinin ödülünü teslim etmek için gösterdiği kodu girin."
+      },
+      "redeemForm": {
+        "codeLabel": "Ödül kullanım kodu",
+        "lookingUp": "Aranıyor…",
+        "lookUp": "Ara",
+        "pointsRedeemed": "Kullanılan puan: {points}",
+        "codePrefix": "Kod: {code}",
+        "confirmed": "Onaylandı",
+        "confirming": "Onaylanıyor…",
+        "confirmHandoff": "Teslimatı onayla",
+        "confirmError": "Bu ödül kullanımı onaylanamadı."
+      }
     }
   },
   "messaging": {
