@@ -19,7 +19,35 @@ const scripts = {
 };
 const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
-const numericCopy = new Set(['auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody']);
+const customer = 'loyalty.customer';
+const numericCopy = new Set([
+  'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
+  `${customer}.emailAuth.sentDescription`,
+]);
+const structuredCopy = new Map([
+  [`${customer}.emailAuth.passwordHint`, 'min'],
+  [`${customer}.emailAuth.errors.password_too_short`, 'min'],
+  [`${customer}.accountRecovery.holdUntil`, 'date'],
+  [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
+]);
+
+// Only these explicit contracts are supported. Do not silently interpret new ICU syntax or arbitrary HTML.
+function validCopy(key, value) {
+  const contract = structuredCopy.get(key);
+  if (!contract) return plainText.test(value);
+  if (contract === 'legalLinks') {
+    let text = value;
+    for (const tag of ['terms', 'privacy']) {
+      const pair = new RegExp(`<${tag}>([^<>{}]+)</${tag}>`);
+      const match = text.match(pair);
+      if (!match?.[1].trim() || text.includes(`'<${tag}>`)) return false;
+      text = text.replace(pair, '$1');
+    }
+    return plainText.test(text);
+  }
+  const marker = `{${contract}}`;
+  return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
+}
 const numbers = (value) => value.match(/\d+/g) ?? [];
 
 function flatten(value, path = [], rows = new Map()) {
@@ -43,8 +71,8 @@ export function validateDraft(locale, draft, source) {
         errors.push(`${locale}:${key}: missing or blank message`);
         continue;
       }
-      if (!plainText.test(original)) errors.push(`en:${key}: source is not plain text; extend the review tooling before adding it`);
-      if (!plainText.test(value)) errors.push(`${locale}:${key}: invalid plain-text message`);
+      if (!validCopy(key, original)) errors.push(`en:${key}: source does not match the offline message contract`);
+      if (!validCopy(key, value)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
@@ -71,7 +99,9 @@ export function readEntryReview() {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
     signup: messages.auth.signup, chooser: messages.auth.chooser,
     forgotPassword: messages.auth.forgotPassword, resetPassword: messages.auth.resetPassword,
-  } };
+  }, loyalty: { customer: {
+    emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
+  } } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
   if (!isDeepStrictEqual(source, scoped)) errors.push('English source changed; reconcile the reviewed snapshot and all drafts before proceeding.');
@@ -88,6 +118,22 @@ export function readEntryReview() {
 }
 
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+function renderCustomerCopy(messages, namespace, marker) {
+  const entries = [...flatten(messages)].map(([key, value]) => {
+    const contract = structuredCopy.get(`${customer}.${namespace}.${key}`);
+    let sample = escape(value);
+    if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
+    if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
+    if (contract === 'legalLinks') {
+      for (const tag of ['terms', 'privacy']) {
+        sample = sample.replace(`&lt;${tag}&gt;`, '<strong>').replace(`&lt;/${tag}&gt;`, '</strong>');
+      }
+    }
+    return `<div class="copy-row"><dt><code dir="ltr">${escape(key)}</code></dt><dd>${sample}</dd></div>`;
+  }).join('');
+  return `<article ${marker}><h3>${escape(messages.signUpTitle ?? messages.title)}</h3><dl class="copy-grid">${entries}</dl></article>`;
+}
 
 /** Review specimen only: no login, cookies, network, runtime routes or persistence. */
 export function renderEntryPreview(dossiers) {
@@ -159,6 +205,8 @@ export function renderEntryPreview(dossiers) {
       </div><hr><h3>${escape(language.label)}</h3>
       <p>${escape(language.search)} · ${escape(language.closeSearch)}</p>
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
+      <hr>${renderCustomerCopy(draft.loyalty.customer.emailAuth, 'emailAuth', 'data-customer-email-copy')}
+      <hr>${renderCustomerCopy(draft.loyalty.customer.accountRecovery, 'accountRecovery', 'data-customer-recovery-copy')}
     </section>`;
   }).join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -172,11 +220,15 @@ section{background:#fff;border:1px solid #afc5b9;border-radius:1rem;padding:1rem
 .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 article{padding:.75rem;background:#e4f6ec;border-radius:.75rem}
 dl{margin-block:.75rem}dd{margin-inline-start:0}.errors{border-inline-start:3px solid #b04c34;padding-inline-start:1.5rem}
+.copy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.copy-row{border:1px solid currentColor;border-radius:.4rem;padding:.5rem;min-width:0}
+.copy-row dt{font-size:.75rem}.copy-row dd{line-height:1.5}
+@media(max-width:38rem){.copy-grid{grid-template-columns:1fr}}
 .action{font-weight:700}h2,h3,h4{line-height:1.4}
 @media(max-width:38rem){.options{grid-template-columns:1fr}}
 @media(prefers-color-scheme:dark){body{background:#12241e;color:#f2fbf6}section{background:#1c3129;border-color:#536c60}article{background:#29483a}}
 </style>
-<main><h1>Tentaship · Batch 2 translation review</h1><p>Offline specimens only. Drafts are not published, not available for selection, and not linguistically reviewed.</p>${cards}</main></html>`;
+<main><h1>Tentaship · Batch 2 translation review</h1><p>Offline specimens only. Drafts are not published, not available for selection, and not linguistically reviewed. The password length and date shown below are specimens, not runtime values. Terms and privacy labels are drafts, not translated policies.</p>${cards}</main></html>`;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
