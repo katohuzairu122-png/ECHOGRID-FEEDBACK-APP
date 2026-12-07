@@ -804,6 +804,45 @@
               "reward_ready": "انعام تیار ہے",
               "redeemed": "تمام سنگ میل حاصل ہو گئے"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "مسلسل دن: {required} میں سے {streak}",
+              "week": "مسلسل ہفتے: {required} میں سے {streak}"
+            },
+            "reward": "یہ انعام پانے کے لیے تسلسل برقرار رکھیں: {reward}",
+            "grace": {
+              "day": "تسلسل برقرار رکھتے ہوئے زیادہ سے زیادہ {count} دن چھوڑ سکتے ہیں۔",
+              "week": "تسلسل برقرار رکھتے ہوئے زیادہ سے زیادہ {count} ہفتے چھوڑ سکتے ہیں۔"
+            },
+            "state": {
+              "new": "اپنا تسلسل شروع کریں",
+              "in_progress": "تسلسل جاری ہے",
+              "reward_ready": "انعام تیار ہے",
+              "redeemed": "تسلسل کا انعام وصول ہو چکا ہے"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "خریداری: {target} میں سے {current}",
+              "spend": "خرچ: {target} میں سے {current} {currency}",
+              "visits": "آمد کی تعداد: {target} میں سے {current}"
+            },
+            "reward": "انعام: {reward}",
+            "status": {
+              "not_started": "شروع نہیں ہوا",
+              "active": "جاری ہے",
+              "completed": "مکمل ہو گیا",
+              "expired": "وقت ختم ہو گیا"
+            },
+            "ends": "اختتام: {date}",
+            "count": "مکمل مشن: {total} میں سے {completed}",
+            "state": {
+              "new": "اپنا پہلا مشن شروع کریں",
+              "in_progress": "مشن جاری ہیں",
+              "reward_ready": "انعام تیار ہے",
+              "redeemed": "تمام مشن مکمل ہو گئے"
+            }
           }
         }
       }

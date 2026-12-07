@@ -804,6 +804,45 @@
               "reward_ready": "পুরস্কার প্রস্তুত",
               "redeemed": "সব মাইলফলক অর্জিত"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "টানা দিন: {required}টির মধ্যে {streak}টি",
+              "week": "টানা সপ্তাহ: {required}টির মধ্যে {streak}টি"
+            },
+            "reward": "এই পুরস্কার পেতে ধারাবাহিকতা বজায় রাখুন: {reward}",
+            "grace": {
+              "day": "ধারাবাহিকতা না ভেঙে সর্বোচ্চ {count} দিন বাদ দিতে পারেন।",
+              "week": "ধারাবাহিকতা না ভেঙে সর্বোচ্চ {count} সপ্তাহ বাদ দিতে পারেন।"
+            },
+            "state": {
+              "new": "আপনার ধারাবাহিকতা শুরু করুন",
+              "in_progress": "ধারাবাহিকতা বজায় আছে",
+              "reward_ready": "পুরস্কার প্রস্তুত",
+              "redeemed": "ধারাবাহিকতার পুরস্কার পাওয়া হয়েছে"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "কেনাকাটা: {target}টির মধ্যে {current}টি",
+              "spend": "খরচ: {target} লক্ষ্যের মধ্যে {current} {currency}",
+              "visits": "ভিজিট: {target}টির মধ্যে {current}টি"
+            },
+            "reward": "পুরস্কার: {reward}",
+            "status": {
+              "not_started": "শুরু হয়নি",
+              "active": "চলছে",
+              "completed": "সম্পন্ন",
+              "expired": "সময় শেষ"
+            },
+            "ends": "শেষ হবে {date}",
+            "count": "সম্পন্ন মিশন: {total}টির মধ্যে {completed}টি",
+            "state": {
+              "new": "আপনার প্রথম মিশন শুরু করুন",
+              "in_progress": "মিশন চলছে",
+              "reward_ready": "পুরস্কার প্রস্তুত",
+              "redeemed": "সব মিশন সম্পন্ন"
+            }
           }
         }
       }

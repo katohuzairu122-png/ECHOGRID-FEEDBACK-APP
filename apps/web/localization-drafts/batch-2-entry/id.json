@@ -804,6 +804,45 @@
               "reward_ready": "Hadiah siap diambil",
               "redeemed": "Semua target tercapai"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "{streak} dari {required} hari berturut-turut",
+              "week": "{streak} dari {required} minggu berturut-turut"
+            },
+            "reward": "Pertahankan rentetan untuk mendapatkan: {reward}",
+            "grace": {
+              "day": "Anda boleh melewatkan hingga {count} hari tanpa memutus rentetan.",
+              "week": "Anda boleh melewatkan hingga {count} minggu tanpa memutus rentetan."
+            },
+            "state": {
+              "new": "Mulai rentetan Anda",
+              "in_progress": "Rentetan berlanjut",
+              "reward_ready": "Hadiah siap diambil",
+              "redeemed": "Hadiah rentetan sudah diterima"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "{current} dari {target} pembelian",
+              "spend": "{current} dari target {target} {currency} telah dibelanjakan",
+              "visits": "{current} dari {target} kunjungan"
+            },
+            "reward": "Hadiah: {reward}",
+            "status": {
+              "not_started": "Belum dimulai",
+              "active": "Sedang berlangsung",
+              "completed": "Selesai",
+              "expired": "Waktu habis"
+            },
+            "ends": "Berakhir pada {date}",
+            "count": "{completed} dari {total} misi selesai",
+            "state": {
+              "new": "Mulai misi pertama Anda",
+              "in_progress": "Misi sedang berlangsung",
+              "reward_ready": "Hadiah siap diambil",
+              "redeemed": "Semua misi selesai"
+            }
           }
         }
       }

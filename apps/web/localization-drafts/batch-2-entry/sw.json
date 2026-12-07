@@ -804,6 +804,45 @@
               "reward_ready": "Zawadi iko tayari",
               "redeemed": "Hatua zote zimefikiwa"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "Siku mfululizo: {streak} kati ya {required}",
+              "week": "Wiki mfululizo: {streak} kati ya {required}"
+            },
+            "reward": "Endelea na mfululizo ili upate: {reward}",
+            "grace": {
+              "day": "Unaweza kukosa hadi siku {count} bila kukatiza mfululizo.",
+              "week": "Unaweza kukosa hadi wiki {count} bila kukatiza mfululizo."
+            },
+            "state": {
+              "new": "Anza mfululizo wako",
+              "in_progress": "Mfululizo unaendelea",
+              "reward_ready": "Zawadi iko tayari",
+              "redeemed": "Zawadi ya mfululizo imepokelewa"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "Manunuzi {current} kati ya {target}",
+              "spend": "Umetumia {current} kati ya {target} {currency}",
+              "visits": "Ziara {current} kati ya {target}"
+            },
+            "reward": "Zawadi: {reward}",
+            "status": {
+              "not_started": "Haijaanza",
+              "active": "Inaendelea",
+              "completed": "Imekamilika",
+              "expired": "Muda umeisha"
+            },
+            "ends": "Inaisha tarehe {date}",
+            "count": "Misheni {completed} kati ya {total} zimekamilika",
+            "state": {
+              "new": "Anza misheni yako ya kwanza",
+              "in_progress": "Misheni zinaendelea",
+              "reward_ready": "Zawadi iko tayari",
+              "redeemed": "Misheni zote zimekamilika"
+            }
           }
         }
       }

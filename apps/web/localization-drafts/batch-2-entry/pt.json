@@ -804,6 +804,45 @@
               "reward_ready": "Recompensa disponível para resgate",
               "redeemed": "Todos os marcos alcançados"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "{streak} de {required} dias seguidos",
+              "week": "{streak} de {required} semanas seguidas"
+            },
+            "reward": "Mantenha a sequência para ganhar: {reward}",
+            "grace": {
+              "day": "Você pode pular até {count} dias sem perder a sequência.",
+              "week": "Você pode pular até {count} semanas sem perder a sequência."
+            },
+            "state": {
+              "new": "Comece sua sequência",
+              "in_progress": "Sequência em andamento",
+              "reward_ready": "Recompensa disponível para resgate",
+              "redeemed": "Recompensa da sequência recebida"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "{current} de {target} compras",
+              "spend": "{current} de {target} {currency} gastos",
+              "visits": "{current} de {target} visitas"
+            },
+            "reward": "Recompensa: {reward}",
+            "status": {
+              "not_started": "Não iniciada",
+              "active": "Em andamento",
+              "completed": "Concluída",
+              "expired": "O prazo acabou"
+            },
+            "ends": "Termina em {date}",
+            "count": "{completed} de {total} missões concluídas",
+            "state": {
+              "new": "Comece sua primeira missão",
+              "in_progress": "Missões em andamento",
+              "reward_ready": "Recompensa disponível para resgate",
+              "redeemed": "Todas as missões concluídas"
+            }
           }
         }
       }

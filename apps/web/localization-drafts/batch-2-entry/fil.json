@@ -804,6 +804,45 @@
               "reward_ready": "Handa nang kunin ang gantimpala",
               "redeemed": "Nakamit na ang lahat ng milestone"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "{streak} sa {required} na sunod-sunod na araw",
+              "week": "{streak} sa {required} na sunod-sunod na linggo"
+            },
+            "reward": "Ipagpatuloy ang serye para makuha ito: {reward}",
+            "grace": {
+              "day": "Puwede kang lumaktaw ng hanggang {count} araw nang hindi napuputol ang serye.",
+              "week": "Puwede kang lumaktaw ng hanggang {count} linggo nang hindi napuputol ang serye."
+            },
+            "state": {
+              "new": "Simulan ang iyong serye",
+              "in_progress": "Tuloy ang serye",
+              "reward_ready": "Handa nang kunin ang gantimpala",
+              "redeemed": "Natanggap na ang gantimpala sa serye"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "Mga pagbili: {current} sa {target}",
+              "spend": "Nagastos: {current} sa {target} {currency}",
+              "visits": "Mga pagbisita: {current} sa {target}"
+            },
+            "reward": "Gantimpala: {reward}",
+            "status": {
+              "not_started": "Hindi pa nagsisimula",
+              "active": "Kasalukuyang ginagawa",
+              "completed": "Nakumpleto na",
+              "expired": "Naubos ang oras"
+            },
+            "ends": "Magtatapos sa {date}",
+            "count": "Nakumpletong misyon: {completed} sa {total}",
+            "state": {
+              "new": "Simulan ang una mong misyon",
+              "in_progress": "Kasalukuyang ginagawa ang mga misyon",
+              "reward_ready": "Handa nang kunin ang gantimpala",
+              "redeemed": "Nakumpleto na ang lahat ng misyon"
+            }
           }
         }
       }

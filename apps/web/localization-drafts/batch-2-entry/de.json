@@ -804,6 +804,45 @@
               "reward_ready": "Prämie ist abholbereit",
               "redeemed": "Alle Meilensteine erreicht"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "{streak} von {required} Tagen in Folge",
+              "week": "{streak} von {required} Wochen in Folge"
+            },
+            "reward": "Setzen Sie die Serie für diese Prämie fort: {reward}",
+            "grace": {
+              "day": "Sie können bis zu {count} Tage auslassen, ohne die Serie zu unterbrechen.",
+              "week": "Sie können bis zu {count} Wochen auslassen, ohne die Serie zu unterbrechen."
+            },
+            "state": {
+              "new": "Starten Sie Ihre Serie",
+              "in_progress": "Serie läuft",
+              "reward_ready": "Prämie ist abholbereit",
+              "redeemed": "Serienprämie wurde erhalten"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "{current} von {target} Einkäufen",
+              "spend": "{current} von {target} {currency} ausgegeben",
+              "visits": "{current} von {target} Besuchen"
+            },
+            "reward": "Prämie: {reward}",
+            "status": {
+              "not_started": "Noch nicht begonnen",
+              "active": "Läuft",
+              "completed": "Abgeschlossen",
+              "expired": "Zeit abgelaufen"
+            },
+            "ends": "Endet am {date}",
+            "count": "{completed} von {total} Aufgaben abgeschlossen",
+            "state": {
+              "new": "Starten Sie Ihre erste Aufgabe",
+              "in_progress": "Aufgaben laufen",
+              "reward_ready": "Prämie ist abholbereit",
+              "redeemed": "Alle Aufgaben abgeschlossen"
+            }
           }
         }
       }

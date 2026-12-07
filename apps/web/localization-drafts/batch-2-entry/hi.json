@@ -804,6 +804,45 @@
               "reward_ready": "पुरस्कार तैयार है",
               "redeemed": "सभी उपलब्धियाँ हासिल कीं"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "लगातार दिन: {streak} / {required}",
+              "week": "लगातार हफ़्ते: {streak} / {required}"
+            },
+            "reward": "यह पुरस्कार पाने के लिए सिलसिला जारी रखें: {reward}",
+            "grace": {
+              "day": "सिलसिला तोड़े बिना अधिकतम {count} दिन छोड़ सकते हैं।",
+              "week": "सिलसिला तोड़े बिना अधिकतम {count} हफ़्ते छोड़ सकते हैं।"
+            },
+            "state": {
+              "new": "अपना सिलसिला शुरू करें",
+              "in_progress": "सिलसिला जारी है",
+              "reward_ready": "पुरस्कार तैयार है",
+              "redeemed": "सिलसिले का पुरस्कार मिल चुका है"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "खरीदें: {current} / {target}",
+              "spend": "खर्च: {current} / {target} {currency}",
+              "visits": "विज़िट: {current} / {target}"
+            },
+            "reward": "पुरस्कार: {reward}",
+            "status": {
+              "not_started": "शुरू नहीं हुआ",
+              "active": "जारी है",
+              "completed": "पूरा हुआ",
+              "expired": "समय समाप्त"
+            },
+            "ends": "{date} को समाप्त",
+            "count": "पूरे हुए मिशन: {completed} / {total}",
+            "state": {
+              "new": "अपना पहला मिशन शुरू करें",
+              "in_progress": "मिशन जारी हैं",
+              "reward_ready": "पुरस्कार तैयार है",
+              "redeemed": "सभी मिशन पूरे हुए"
+            }
           }
         }
       }

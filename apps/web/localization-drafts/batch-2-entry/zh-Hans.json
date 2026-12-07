@@ -804,6 +804,45 @@
               "reward_ready": "奖励可领取",
               "redeemed": "所有里程碑均已达成"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "已连续 {streak} 天，目标 {required} 天",
+              "week": "已连续 {streak} 周，目标 {required} 周"
+            },
+            "reward": "保持连续记录即可获得：{reward}",
+            "grace": {
+              "day": "最多可中断 {count} 天而不失去连续记录。",
+              "week": "最多可中断 {count} 周而不失去连续记录。"
+            },
+            "state": {
+              "new": "开始累积连续记录",
+              "in_progress": "连续记录保持中",
+              "reward_ready": "奖励可领取",
+              "redeemed": "连续记录奖励已领取"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "已消费 {current} 次，目标 {target} 次",
+              "spend": "已消费 {current}，目标 {target} {currency}",
+              "visits": "已到访 {current} 次，目标 {target} 次"
+            },
+            "reward": "奖励：{reward}",
+            "status": {
+              "not_started": "未开始",
+              "active": "进行中",
+              "completed": "已完成",
+              "expired": "已超时"
+            },
+            "ends": "于 {date} 结束",
+            "count": "已完成 {completed} 个任务，共 {total} 个",
+            "state": {
+              "new": "开始您的第一个任务",
+              "in_progress": "任务进行中",
+              "reward_ready": "奖励可领取",
+              "redeemed": "所有任务均已完成"
+            }
           }
         }
       }

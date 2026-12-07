@@ -804,6 +804,45 @@
               "reward_ready": "Ödül alınmaya hazır",
               "redeemed": "Tüm hedeflere ulaşıldı"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "Art arda gün: {streak} / {required}",
+              "week": "Art arda hafta: {streak} / {required}"
+            },
+            "reward": "Bu ödülü kazanmak için seriyi sürdürün: {reward}",
+            "grace": {
+              "day": "Seriyi bozmadan en fazla {count} gün atlayabilirsiniz.",
+              "week": "Seriyi bozmadan en fazla {count} hafta atlayabilirsiniz."
+            },
+            "state": {
+              "new": "Serinizi başlatın",
+              "in_progress": "Seri devam ediyor",
+              "reward_ready": "Ödül alınmaya hazır",
+              "redeemed": "Seri ödülü alındı"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "Alışveriş: {current} / {target}",
+              "spend": "Harcama: {current} / {target} {currency}",
+              "visits": "Ziyaret: {current} / {target}"
+            },
+            "reward": "Ödül: {reward}",
+            "status": {
+              "not_started": "Başlamadı",
+              "active": "Devam ediyor",
+              "completed": "Tamamlandı",
+              "expired": "Süre doldu"
+            },
+            "ends": "Bitiş: {date}",
+            "count": "Tamamlanan görev: {completed} / {total}",
+            "state": {
+              "new": "İlk görevinize başlayın",
+              "in_progress": "Görevler devam ediyor",
+              "reward_ready": "Ödül alınmaya hazır",
+              "redeemed": "Tüm görevler tamamlandı"
+            }
           }
         }
       }

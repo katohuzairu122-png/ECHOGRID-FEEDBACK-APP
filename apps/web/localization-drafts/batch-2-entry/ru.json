@@ -804,6 +804,45 @@
               "reward_ready": "Награда готова к выдаче",
               "redeemed": "Все цели достигнуты"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "Дни подряд: {streak} из {required}",
+              "week": "Недели подряд: {streak} из {required}"
+            },
+            "reward": "Продолжайте серию, чтобы получить награду: {reward}",
+            "grace": {
+              "day": "Допустимо пропустить до {count} дн. без потери серии.",
+              "week": "Допустимо пропустить до {count} нед. без потери серии."
+            },
+            "state": {
+              "new": "Начните серию",
+              "in_progress": "Серия продолжается",
+              "reward_ready": "Награда готова к выдаче",
+              "redeemed": "Награда за серию получена"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "Покупки: {current} из {target}",
+              "spend": "Потрачено: {current} из {target} {currency}",
+              "visits": "Посещения: {current} из {target}"
+            },
+            "reward": "Награда: {reward}",
+            "status": {
+              "not_started": "Не начато",
+              "active": "В процессе",
+              "completed": "Выполнено",
+              "expired": "Время истекло"
+            },
+            "ends": "Окончание: {date}",
+            "count": "Выполнено заданий: {completed} из {total}",
+            "state": {
+              "new": "Начните первое задание",
+              "in_progress": "Задания в процессе",
+              "reward_ready": "Награда готова к выдаче",
+              "redeemed": "Все задания выполнены"
+            }
           }
         }
       }

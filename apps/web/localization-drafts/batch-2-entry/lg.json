@@ -804,6 +804,45 @@
               "reward_ready": "Ekirabo kyetegefu",
               "redeemed": "Otuuse ku biruubirirwa byonna"
             }
+          },
+          "streak": {
+            "progress": {
+              "day": "Ennaku eziddiriŋŋana: {streak} ku {required}",
+              "week": "Wiiki eziddiriŋŋana: {streak} ku {required}"
+            },
+            "reward": "Weeyongere okukola obutasalako ofune: {reward}",
+            "grace": {
+              "day": "Osobola okubuusa ennaku ezitassukka {count} nga tewamazeewo kuddirinngana kwo.",
+              "week": "Osobola okubuusa wiiki ezitassukka {count} nga tewamazeewo kuddirinngana kwo."
+            },
+            "state": {
+              "new": "Tandika okukola obutasalako",
+              "in_progress": "Okyakola obutasalako",
+              "reward_ready": "Ekirabo kyetegefu",
+              "redeemed": "Ekirabo ky’okukola obutasalako kifuniddwa"
+            }
+          },
+          "missions": {
+            "objective": {
+              "purchases": "Oguzze emirundi {current} ku {target}",
+              "spend": "Osaasanyizza {current} ku {target} {currency}",
+              "visits": "Ozze emirundi {current} ku {target}"
+            },
+            "reward": "Ekirabo: {reward}",
+            "status": {
+              "not_started": "Tekinnatandika",
+              "active": "Kigenda mu maaso",
+              "completed": "Kiwedde",
+              "expired": "Ekiseera kiweddeyo"
+            },
+            "ends": "Kikoma nga {date}",
+            "count": "Emirimu egiwedde: {completed} ku {total}",
+            "state": {
+              "new": "Tandika omulimu gwo ogusooka",
+              "in_progress": "Emirimu gigenda mu maaso",
+              "reward_ready": "Ekirabo kyetegefu",
+              "redeemed": "Emirimu gyonna giwedde"
+            }
           }
         }
       }
