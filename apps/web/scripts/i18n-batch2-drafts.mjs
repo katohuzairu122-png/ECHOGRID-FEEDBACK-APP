@@ -55,6 +55,7 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  [`${customer}.qrActivity.points`, 'signedPoints'],
   ...['frozenProgress', 'starts', 'expires', 'earned', 'issued', 'redeemed']
     .map((key) => [`${customer}.rewardWallet.${key}`, 'date']),
   ...['pointsBalance', 'couponCount', 'couponCountShown', 'pointsUsed']
@@ -137,6 +138,10 @@ function parseCountPlural(value, locale) {
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
+  if (contract === 'signedPoints') {
+    const sign = '+{points}';
+    return value.includes(sign) && !value.includes(`'${sign}`) && plainText.test(value.replace(sign, ''));
+  }
   if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'machineReward') {
     const code = '<machine>{code}</machine>';
@@ -229,6 +234,7 @@ export function readEntryReview() {
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
     rewardWallet: messages.loyalty.customer.rewardWallet,
+    qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
@@ -309,6 +315,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         const fmt = new Intl.NumberFormat(locale);
         sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
       }
+    }
+    if (contract === 'signedPoints') {
+      sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
@@ -435,6 +444,8 @@ export function renderEntryPreview(dossiers) {
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.qrPage, `${customer}.qrPage`, 'data-customer-qr-page-copy', account.qrPage.title, locale)}
+      <hr>${renderReviewCopy(account.qrActivity, `${customer}.qrActivity`, 'data-customer-qr-activity-copy', account.qrActivity.title, locale)}
       <hr>${renderReviewCopy(account.rewardWallet, `${customer}.rewardWallet`, 'data-reward-wallet-copy', account.rewardWallet.title, locale)}
       <hr>${renderReviewCopy(account.profile, `${customer}.profile`, 'data-customer-profile-copy', account.profile.title, locale)}
       <hr>${renderReviewCopy(account.settings, `${customer}.settings`, 'data-customer-settings-copy', account.settings.title, locale)}

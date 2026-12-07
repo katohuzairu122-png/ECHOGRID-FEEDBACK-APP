@@ -645,6 +645,45 @@
           "LP-06": "Off-peak offers",
           "LP-07": "Missions"
         }
+      },
+      "qrPage": {
+        "title": "My customer QR",
+        "loading": "Loading your customer QR…",
+        "instructions": "Show your QR code to the cashier to receive your loyalty benefits.",
+        "scanningNote": "This QR identifies your customer account. A scan alone does not award points or rewards; the business must record an eligible activity.",
+        "loadErrorBody": "Your QR could not be loaded. Check your connection and try again.",
+        "retry": "Try again",
+        "backToCommunity": "Back to Community",
+        "expired": "Your QR has expired. Renew it to continue.",
+        "renewing": "Renewing your QR…",
+        "qrTitle": "Customer QR code",
+        "manualEntry": "Token for staff-assisted entry",
+        "validUntil": "Valid until:",
+        "autoRenew": "renews automatically",
+        "renew": "Renew QR",
+        "replace": "Replace QR (revoke previous codes)",
+        "renewError": "Could not renew your QR. Check your connection and try again."
+      },
+      "qrActivity": {
+        "title": "Recent loyalty activity",
+        "description": "Only recorded activity appears here. This history is not proof of the current QR scan.",
+        "autoRefresh": "We check for updates automatically for up to two minutes while this screen is open.",
+        "updated": "Your loyalty activity has been updated. The recorded benefits are listed below.",
+        "refresh": "Refresh activity",
+        "loading": "Checking…",
+        "unavailable": "Activity unavailable. Try again.",
+        "empty": "No recorded activity yet.",
+        "purchaseRecorded": "Purchase recorded",
+        "refunded": "Purchase refunded",
+        "reversed": "Reversed",
+        "points": "+{points} points recorded",
+        "stamp": "Stamp recorded",
+        "progress": "Programme progress recorded",
+        "earned": "Reward earned",
+        "handedOver": "Reward handover confirmed",
+        "expired": "Expired",
+        "loyalties": "My loyalties",
+        "community": "Community"
       }
     },
     "staff": {
