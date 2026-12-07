@@ -381,6 +381,56 @@
         "loadRateLimited": "Maombi ni mengi mno. Subiri hadi dakika moja kabla ya kujaribu tena.",
         "retry": "Jaribu tena",
         "retryPending": "Inajaribu tena…"
+      },
+      "surveys": {
+        "title": "Tafiti",
+        "eyebrow": "Tafiti za Tentaship",
+        "subtitle": "Historia ya tafiti zako. Shiriki katika utafiti kupitia msimbo wa QR wa biashara au kiungo cha utafiti.",
+        "historyTitle": "Tafiti zako",
+        "status": {
+          "started": "Inaendelea",
+          "submitted": "Imewasilishwa",
+          "completed": "Imekamilika",
+          "invalidated": "Haikuhesabiwa"
+        },
+        "startedOn": "Ilianza tarehe {date}",
+        "submittedOn": "Iliwasilishwa tarehe {date}",
+        "completedOn": "Ilikamilika tarehe {date}",
+        "atBusiness": "katika {business}",
+        "continue": "Endelea",
+        "open": "Fungua",
+        "emptyTitle": "Bado hakuna tafiti",
+        "emptyDescription": "Biashara ikikualika kushiriki katika utafiti, unaweza kujibu hapa. Changanua msimbo wa QR wa biashara ili kuona tafiti unazoweza kujibu.",
+        "unavailable": "Tafiti zako hazikuweza kupakiwa kwa sasa.",
+        "forbidden": "Ruhusa ulizo nazo sasa hazikupi ufikiaji wa tafiti.",
+        "retry": "Jaribu tena",
+        "older": "Za zamani zaidi",
+        "newer": "Za karibuni zaidi",
+        "pagination": "Kurasa za tafiti",
+        "take": {
+          "back": "Rudi kwenye tafiti",
+          "notFound": "Utafiti huu haukupatikana.",
+          "forbidden": "Utafiti huu haupatikani kwa akaunti yako.",
+          "unavailable": "Utafiti huu haukuweza kupakiwa kwa sasa.",
+          "noQuestions": "Utafiti huu hauna maswali.",
+          "consent": "Ninakubali kushiriki majibu yangu kwa ajili ya utafiti huu.",
+          "required": "Lazima ujibu",
+          "optional": "Si lazima",
+          "yes": "Ndiyo",
+          "no": "Hapana",
+          "submit": "Wasilisha majibu",
+          "submitting": "Inawasilisha…",
+          "successTitle": "Asante",
+          "successBody": "Majibu yako yamewasilishwa.",
+          "ratingOf": "{value} kati ya {max}",
+          "errors": {
+            "forbidden": "Utafiti huu haupatikani kwa akaunti yako.",
+            "closed": "Utafiti huu umefungwa au tayari umeushiriki.",
+            "invalid": "Kagua majibu yako kisha ujaribu tena.",
+            "unavailable": "Hatukuweza kuwasilisha majibu yako. Tafadhali jaribu tena."
+          }
+        },
+        "surveyFallback": "Utafiti"
       }
     }
   },

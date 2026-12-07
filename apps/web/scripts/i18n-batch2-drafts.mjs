@@ -35,6 +35,11 @@ const structuredCopy = new Map([
   ['common.workspace.unreadMessages', 'countPlural'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
+  [`${customer}.surveys.startedOn`, 'date'],
+  [`${customer}.surveys.submittedOn`, 'date'],
+  [`${customer}.surveys.completedOn`, 'date'],
+  [`${customer}.surveys.atBusiness`, 'business'],
+  [`${customer}.surveys.take.ratingOf`, ['value', 'max']],
   [`${customer}.login.codeSentDescription`, 'phone'],
   [`${customer}.phoneVerify.verifiedDescription`, 'phone'],
   [`${customer}.phoneVerify.codeDescription`, 'phone'],
@@ -83,8 +88,9 @@ function validCopy(key, value, locale) {
     }
     return plainText.test(text);
   }
-  const marker = `{${contract}}`;
-  return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
+  const markers = (Array.isArray(contract) ? contract : [contract]).map((name) => `{${name}}`);
+  if (!markers.every((marker) => value.includes(marker) && !value.includes(`'${marker}`))) return false;
+  return plainText.test(markers.reduce((text, marker) => text.replace(marker, ''), value));
 }
 const numbers = (value) => (value.match(/\+?\d+/g) ?? []).sort();
 
@@ -142,7 +148,7 @@ export function readEntryReview() {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
-    messages: messages.loyalty.customer.messages,
+    messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
   } }, messaging: { staff: messages.messaging.staff } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -218,7 +224,12 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
-    if (contract === 'name' || contract === 'businessName') {
+    if (Array.isArray(contract)) {
+      const fmt = new Intl.NumberFormat(locale);
+      sample = sample.replace('{value}', `<bdi>${escape(fmt.format(3))}</bdi>`)
+        .replace('{max}', `<bdi>${escape(fmt.format(5))}</bdi>`);
+    }
+    if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }
     if (contract === 'branchName') sample = sample.replace('{branchName}', '<bdi>Example Branch</bdi>');
@@ -308,6 +319,7 @@ export function renderEntryPreview(dossiers) {
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

@@ -12,7 +12,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 354\/\d+ source keys each; 4248 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 396\/\d+ source keys each; 4752 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -46,6 +46,10 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out).not.toMatch(/\{(?:phone|name|businessName|branchName)\}/);
     expect(out).toContain('<bdi dir="ltr">EXAMPLE-482</bdi>');
     expect(out).not.toContain('{digest}');
+    expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
+    expect(out).not.toMatch(/\{(?:value|max|business)\}/);
+    expect(out).toContain('<bdi>3</bdi>');
+    expect(out).toContain('<bdi>5</bdi>');
     expect(out).not.toContain('{min}');
     expect(out).not.toContain('{date}');
     expect(out).not.toMatch(/<(form|input|button|a|script)\b/i);
@@ -122,6 +126,19 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(JSON.parse(out)).toEqual([[], [error], [error]]);
   });
 
+  it('accepts localized survey rating argument order and rejects dropped, duplicated or changed arguments', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(ratingOf)=>({loyalty:{customer:{surveys:{take:{ratingOf}}}}});
+      const source=doc('{value} of {max}');
+      const results=['{max} में से {value}', 'अंक {value}', '{value} और {value} {max}', '{value} पर {maximum}']
+        .map((copy)=>validateDraft('hi',doc(copy),source).some((error)=>error.includes('invalid structured message')));
+      process.stdout.write(JSON.stringify(results));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([false, true, true, true]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -130,9 +147,10 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 354);
+    expect(coverage.translated).toBe(12 * 396);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.surveys.emptyTitle'}));
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
+    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
     expect(coverage.gaps.some((gap: { structured: boolean }) => gap.structured)).toBe(true);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();

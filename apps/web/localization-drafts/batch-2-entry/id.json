@@ -381,6 +381,56 @@
         "loadRateLimited": "Terlalu banyak permintaan. Tunggu hingga satu menit sebelum mencoba lagi.",
         "retry": "Coba lagi",
         "retryPending": "Mencoba lagi…"
+      },
+      "surveys": {
+        "title": "Survei",
+        "eyebrow": "Survei Tentaship",
+        "subtitle": "Riwayat survei Anda. Isi survei melalui kode QR bisnis atau tautan survei.",
+        "historyTitle": "Survei Anda",
+        "status": {
+          "started": "Sedang berlangsung",
+          "submitted": "Terkirim",
+          "completed": "Selesai",
+          "invalidated": "Tidak dihitung"
+        },
+        "startedOn": "Dimulai pada {date}",
+        "submittedOn": "Dikirim pada {date}",
+        "completedOn": "Selesai pada {date}",
+        "atBusiness": "di {business}",
+        "continue": "Lanjutkan",
+        "open": "Buka",
+        "emptyTitle": "Belum ada survei",
+        "emptyDescription": "Saat sebuah bisnis mengundang Anda untuk mengisi survei, Anda dapat mengisinya di sini. Pindai kode QR bisnis untuk melihat survei yang tersedia bagi Anda.",
+        "unavailable": "Survei Anda tidak dapat dimuat saat ini.",
+        "forbidden": "Survei tidak tersedia dengan hak akses Anda saat ini.",
+        "retry": "Coba lagi",
+        "older": "Lebih lama",
+        "newer": "Lebih baru",
+        "pagination": "Halaman survei",
+        "take": {
+          "back": "Kembali ke survei",
+          "notFound": "Survei ini tidak ditemukan.",
+          "forbidden": "Survei ini tidak tersedia untuk akun Anda.",
+          "unavailable": "Survei ini tidak dapat dimuat saat ini.",
+          "noQuestions": "Survei ini tidak memiliki pertanyaan.",
+          "consent": "Saya setuju untuk membagikan jawaban saya untuk survei ini.",
+          "required": "Wajib",
+          "optional": "Opsional",
+          "yes": "Ya",
+          "no": "Tidak",
+          "submit": "Kirim jawaban",
+          "submitting": "Mengirim…",
+          "successTitle": "Terima kasih",
+          "successBody": "Jawaban Anda telah dikirim.",
+          "ratingOf": "{value} dari {max}",
+          "errors": {
+            "forbidden": "Survei ini tidak tersedia untuk akun Anda.",
+            "closed": "Survei ini sudah ditutup atau telah Anda isi.",
+            "invalid": "Periksa jawaban Anda lalu coba lagi.",
+            "unavailable": "Kami tidak dapat mengirim jawaban Anda. Silakan coba lagi."
+          }
+        },
+        "surveyFallback": "Survei"
       }
     }
   },

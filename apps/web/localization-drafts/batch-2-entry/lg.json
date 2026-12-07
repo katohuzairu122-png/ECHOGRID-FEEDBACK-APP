@@ -381,6 +381,56 @@
         "loadRateLimited": "Okusaba kuyitiridde. Lindako okutuuka ku ddakiika emu nga tonnagezaako nate.",
         "retry": "Gezaako nate",
         "retryPending": "Tugezaako nate…"
+      },
+      "surveys": {
+        "title": "Okunoonyereza",
+        "eyebrow": "Okunoonyereza kwa Tentaship",
+        "subtitle": "Ebyafaayo by’okunoonyereza kwo. Weetabe mu kunoonyereza ng’okozesa koodi ya QR ey’ekitongole ky’obusuubuzi oba linki y’okunoonyereza.",
+        "historyTitle": "Okunoonyereza kwo",
+        "status": {
+          "started": "Kukyakolebwa",
+          "submitted": "Kuwereddwayo",
+          "completed": "Kuwedde",
+          "invalidated": "Tekubaliddwa"
+        },
+        "startedOn": "Kwatandika nga {date}",
+        "submittedOn": "Kwaweebwayo nga {date}",
+        "completedOn": "Kwaggwa nga {date}",
+        "atBusiness": "ku {business}",
+        "continue": "Weeyongereyo",
+        "open": "Ggulawo",
+        "emptyTitle": "Tewali kunoonyereza kwonna kati",
+        "emptyDescription": "Ekitongole ky’obusuubuzi bwe kikuyita okuddamu ebibuuzo by’okunoonyereza, osobola okubiddamu wano. Sikaani koodi ya QR ey’ekitongole ky’obusuubuzi olabe okunoonyereza kw’osobola okwetabamu.",
+        "unavailable": "Tetusobodde kulaga kunoonyereza kwo kati.",
+        "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba kunoonyereza.",
+        "retry": "Ddamu ogezeeko",
+        "older": "Eby’edda",
+        "newer": "Ebipya",
+        "pagination": "Emiko gy’okunoonyereza",
+        "take": {
+          "back": "Ddayo ku kunoonyereza",
+          "notFound": "Okunoonyereza kuno tekuzuuliddwa.",
+          "forbidden": "Okunoonyereza kuno tekukkirizibwa ku akawunti yo.",
+          "unavailable": "Tetusobodde kulaga kunoonyereza kuno kati.",
+          "noQuestions": "Okunoonyereza kuno tekulina bibuuzo.",
+          "consent": "Nzikiriza okugabana eby’okuddamu byange eby’okunoonyereza kuno.",
+          "required": "Kiteekwa okuddibwamu",
+          "optional": "Si kya buwaze",
+          "yes": "Yee",
+          "no": "Nedda",
+          "submit": "Waayo eby’okuddamu",
+          "submitting": "Eby’okuddamu biweebwayo…",
+          "successTitle": "Weebale",
+          "successBody": "Eby’okuddamu byo biweereddwayo.",
+          "ratingOf": "{value} ku {max}",
+          "errors": {
+            "forbidden": "Okunoonyereza kuno tekukkirizibwa ku akawunti yo.",
+            "closed": "Okunoonyereza kuno kwaggaddwa oba wakwetabamu dda.",
+            "invalid": "Kebera eby’okuddamu byo oddemu ogezeeko.",
+            "unavailable": "Tetusobodde kuwaayo by’okuddamu byo. Bambi ddamu ogezeeko."
+          }
+        },
+        "surveyFallback": "Okunoonyereza"
       }
     }
   },

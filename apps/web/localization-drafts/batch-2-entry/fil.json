@@ -381,6 +381,56 @@
         "loadRateLimited": "Masyadong maraming request. Maghintay nang hanggang isang minuto bago subukan ulit.",
         "retry": "Subukan ulit",
         "retryPending": "Sinusubukan ulit…"
+      },
+      "surveys": {
+        "title": "Mga sarbey",
+        "eyebrow": "Mga sarbey sa Tentaship",
+        "subtitle": "Talaan ng mga sarbey mo. Sumagot sa sarbey gamit ang QR code ng isang negosyo o link ng sarbey.",
+        "historyTitle": "Mga sarbey mo",
+        "status": {
+          "started": "Kasalukuyang sinasagutan",
+          "submitted": "Naisumite",
+          "completed": "Nakumpleto",
+          "invalidated": "Hindi isinama sa bilang"
+        },
+        "startedOn": "Sinimulan noong {date}",
+        "submittedOn": "Isinumite noong {date}",
+        "completedOn": "Nakumpleto noong {date}",
+        "atBusiness": "sa {business}",
+        "continue": "Magpatuloy",
+        "open": "Buksan",
+        "emptyTitle": "Wala pang sarbey",
+        "emptyDescription": "Kapag inimbitahan ka ng isang negosyo na sumagot sa sarbey, magagawa mo iyon dito. I-scan ang QR code ng negosyo para makita ang mga sarbey na puwede mong sagutan.",
+        "unavailable": "Hindi ma-load ang mga sarbey mo ngayon.",
+        "forbidden": "Hindi mo maa-access ang mga sarbey gamit ang kasalukuyan mong pahintulot.",
+        "retry": "Subukan ulit",
+        "older": "Mas luma",
+        "newer": "Mas bago",
+        "pagination": "Mga pahina ng sarbey",
+        "take": {
+          "back": "Bumalik sa mga sarbey",
+          "notFound": "Hindi mahanap ang sarbey na ito.",
+          "forbidden": "Hindi available ang sarbey na ito sa account mo.",
+          "unavailable": "Hindi ma-load ang sarbey na ito ngayon.",
+          "noQuestions": "Walang tanong sa sarbey na ito.",
+          "consent": "Sumasang-ayon akong ibahagi ang mga sagot ko para sa sarbey na ito.",
+          "required": "Kailangang sagutan",
+          "optional": "Puwedeng laktawan",
+          "yes": "Oo",
+          "no": "Hindi",
+          "submit": "Isumite ang mga sagot",
+          "submitting": "Isinusumite…",
+          "successTitle": "Salamat",
+          "successBody": "Naisumite na ang mga sagot mo.",
+          "ratingOf": "{value} sa {max}",
+          "errors": {
+            "forbidden": "Hindi available ang sarbey na ito sa account mo.",
+            "closed": "Sarado na ang sarbey na ito o nasagutan mo na ito.",
+            "invalid": "Suriin ang mga sagot mo at subukan ulit.",
+            "unavailable": "Hindi namin naisumite ang mga sagot mo. Pakisubukang muli."
+          }
+        },
+        "surveyFallback": "Sarbey"
       }
     }
   },

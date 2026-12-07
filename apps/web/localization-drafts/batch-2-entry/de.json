@@ -381,6 +381,56 @@
         "loadRateLimited": "Zu viele Anfragen. Warten Sie bis zu einer Minute, bevor Sie es erneut versuchen.",
         "retry": "Erneut versuchen",
         "retryPending": "Erneuter Versuch…"
+      },
+      "surveys": {
+        "title": "Umfragen",
+        "eyebrow": "Tentaship-Umfragen",
+        "subtitle": "Dein Umfrageverlauf. Nimm über den QR-Code eines Unternehmens oder über einen Umfragelink teil.",
+        "historyTitle": "Deine Umfragen",
+        "status": {
+          "started": "In Bearbeitung",
+          "submitted": "Eingereicht",
+          "completed": "Abgeschlossen",
+          "invalidated": "Nicht gewertet"
+        },
+        "startedOn": "Begonnen am {date}",
+        "submittedOn": "Eingereicht am {date}",
+        "completedOn": "Abgeschlossen am {date}",
+        "atBusiness": "bei {business}",
+        "continue": "Fortfahren",
+        "open": "Öffnen",
+        "emptyTitle": "Noch keine Umfragen",
+        "emptyDescription": "Wenn dich ein Unternehmen zu einer Umfrage einlädt, kannst du hier teilnehmen. Scanne den QR-Code eines Unternehmens, um die verfügbaren Umfragen zu sehen.",
+        "unavailable": "Deine Umfragen konnten gerade nicht geladen werden.",
+        "forbidden": "Mit deinem aktuellen Zugriff sind keine Umfragen verfügbar.",
+        "retry": "Erneut versuchen",
+        "older": "Ältere",
+        "newer": "Neuere",
+        "pagination": "Umfrageseiten",
+        "take": {
+          "back": "Zurück zu den Umfragen",
+          "notFound": "Diese Umfrage wurde nicht gefunden.",
+          "forbidden": "Diese Umfrage ist für dein Konto nicht verfügbar.",
+          "unavailable": "Diese Umfrage konnte gerade nicht geladen werden.",
+          "noQuestions": "Diese Umfrage enthält keine Fragen.",
+          "consent": "Ich bin damit einverstanden, meine Antworten für diese Umfrage zu teilen.",
+          "required": "Pflichtfeld",
+          "optional": "Freiwillig",
+          "yes": "Ja",
+          "no": "Nein",
+          "submit": "Antworten absenden",
+          "submitting": "Wird gesendet…",
+          "successTitle": "Danke",
+          "successBody": "Deine Antworten wurden eingereicht.",
+          "ratingOf": "{value} von {max}",
+          "errors": {
+            "forbidden": "Diese Umfrage ist für dein Konto nicht verfügbar.",
+            "closed": "Diese Umfrage ist geschlossen oder du hast bereits daran teilgenommen.",
+            "invalid": "Prüfe deine Antworten und versuche es erneut.",
+            "unavailable": "Deine Antworten konnten nicht gesendet werden. Versuche es erneut."
+          }
+        },
+        "surveyFallback": "Umfrage"
       }
     }
   },

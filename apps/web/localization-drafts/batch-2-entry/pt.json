@@ -381,6 +381,56 @@
         "loadRateLimited": "Demasiados pedidos. Aguarde até um minuto antes de tentar novamente.",
         "retry": "Tentar novamente",
         "retryPending": "A tentar novamente…"
+      },
+      "surveys": {
+        "title": "Pesquisas",
+        "eyebrow": "Pesquisas da Tentaship",
+        "subtitle": "Seu histórico de pesquisas. Responda a uma pesquisa pelo código QR de uma empresa ou por um link de pesquisa.",
+        "historyTitle": "Suas pesquisas",
+        "status": {
+          "started": "Em andamento",
+          "submitted": "Enviada",
+          "completed": "Concluída",
+          "invalidated": "Não contabilizada"
+        },
+        "startedOn": "Iniciada em {date}",
+        "submittedOn": "Enviada em {date}",
+        "completedOn": "Concluída em {date}",
+        "atBusiness": "em {business}",
+        "continue": "Continuar",
+        "open": "Abrir",
+        "emptyTitle": "Nenhuma pesquisa por enquanto",
+        "emptyDescription": "Quando uma empresa convidar você para uma pesquisa, poderá respondê-la aqui. Escaneie o código QR de uma empresa para ver as pesquisas disponíveis para você.",
+        "unavailable": "Não foi possível carregar suas pesquisas agora.",
+        "forbidden": "As pesquisas não estão disponíveis com seu acesso atual.",
+        "retry": "Tentar novamente",
+        "older": "Mais antigas",
+        "newer": "Mais recentes",
+        "pagination": "Páginas de pesquisas",
+        "take": {
+          "back": "Voltar às pesquisas",
+          "notFound": "Não foi possível encontrar esta pesquisa.",
+          "forbidden": "Esta pesquisa não está disponível para sua conta.",
+          "unavailable": "Não foi possível carregar esta pesquisa agora.",
+          "noQuestions": "Esta pesquisa não tem perguntas.",
+          "consent": "Concordo em compartilhar minhas respostas para esta pesquisa.",
+          "required": "Obrigatório",
+          "optional": "Opcional",
+          "yes": "Sim",
+          "no": "Não",
+          "submit": "Enviar respostas",
+          "submitting": "Enviando…",
+          "successTitle": "Agradecemos sua participação",
+          "successBody": "Suas respostas foram enviadas.",
+          "ratingOf": "{value} de {max}",
+          "errors": {
+            "forbidden": "Esta pesquisa não está disponível para sua conta.",
+            "closed": "Esta pesquisa foi encerrada ou você já respondeu a ela.",
+            "invalid": "Confira suas respostas e tente novamente.",
+            "unavailable": "Não foi possível enviar suas respostas. Tente novamente."
+          }
+        },
+        "surveyFallback": "Pesquisa"
       }
     }
   },

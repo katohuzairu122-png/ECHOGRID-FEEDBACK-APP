@@ -381,6 +381,56 @@
         "loadRateLimited": "Çok fazla istek var. Yeniden denemeden önce bir dakikaya kadar bekleyin.",
         "retry": "Yeniden dene",
         "retryPending": "Yeniden deneniyor…"
+      },
+      "surveys": {
+        "title": "Anketler",
+        "eyebrow": "Tentaship Anketleri",
+        "subtitle": "Anket geçmişiniz. Bir işletmenin QR kodunu veya anket bağlantısını kullanarak ankete katılın.",
+        "historyTitle": "Anketleriniz",
+        "status": {
+          "started": "Devam ediyor",
+          "submitted": "Gönderildi",
+          "completed": "Tamamlandı",
+          "invalidated": "Sayıma alınmadı"
+        },
+        "startedOn": "Başlangıç: {date}",
+        "submittedOn": "Gönderim: {date}",
+        "completedOn": "Tamamlanma: {date}",
+        "atBusiness": "İşletme: {business}",
+        "continue": "Devam et",
+        "open": "Aç",
+        "emptyTitle": "Henüz anket yok",
+        "emptyDescription": "Bir işletme sizi ankete davet ettiğinde buradan katılabilirsiniz. Katılabileceğiniz anketleri görmek için işletmenin QR kodunu tarayın.",
+        "unavailable": "Anketleriniz şu anda yüklenemedi.",
+        "forbidden": "Mevcut erişim yetkilerinizle anketlere erişemezsiniz.",
+        "retry": "Tekrar dene",
+        "older": "Daha eski",
+        "newer": "Daha yeni",
+        "pagination": "Anket sayfaları",
+        "take": {
+          "back": "Anketlere dön",
+          "notFound": "Bu anket bulunamadı.",
+          "forbidden": "Bu anket hesabınıza açık değil.",
+          "unavailable": "Bu anket şu anda yüklenemedi.",
+          "noQuestions": "Bu ankette soru yok.",
+          "consent": "Bu anket için yanıtlarımı paylaşmayı kabul ediyorum.",
+          "required": "Zorunlu",
+          "optional": "İsteğe bağlı",
+          "yes": "Evet",
+          "no": "Hayır",
+          "submit": "Yanıtları gönder",
+          "submitting": "Gönderiliyor…",
+          "successTitle": "Teşekkürler",
+          "successBody": "Yanıtlarınız gönderildi.",
+          "ratingOf": "{max} üzerinden {value}",
+          "errors": {
+            "forbidden": "Bu anket hesabınıza açık değil.",
+            "closed": "Bu anket kapandı veya ankete zaten katıldınız.",
+            "invalid": "Yanıtlarınızı kontrol edip tekrar deneyin.",
+            "unavailable": "Yanıtlarınızı gönderemedik. Lütfen tekrar deneyin."
+          }
+        },
+        "surveyFallback": "Anket"
       }
     }
   },

@@ -381,6 +381,56 @@
         "loadRateLimited": "请求过多，请等待最多一分钟再重试。",
         "retry": "重试",
         "retryPending": "正在重试…"
+      },
+      "surveys": {
+        "title": "问卷",
+        "eyebrow": "Tentaship 问卷",
+        "subtitle": "你的问卷记录。使用商家的二维码或问卷链接参与问卷调查。",
+        "historyTitle": "你的问卷",
+        "status": {
+          "started": "进行中",
+          "submitted": "已提交",
+          "completed": "已完成",
+          "invalidated": "未计入"
+        },
+        "startedOn": "开始于 {date}",
+        "submittedOn": "提交于 {date}",
+        "completedOn": "完成于 {date}",
+        "atBusiness": "商家：{business}",
+        "continue": "继续",
+        "open": "打开",
+        "emptyTitle": "暂无问卷",
+        "emptyDescription": "商家邀请你参与问卷调查后，你可以在这里填写。扫描商家的二维码，即可查看可参与的问卷。",
+        "unavailable": "暂时无法加载你的问卷。",
+        "forbidden": "以你当前的访问权限，无法使用问卷。",
+        "retry": "重试",
+        "older": "较早",
+        "newer": "较新",
+        "pagination": "问卷分页",
+        "take": {
+          "back": "返回问卷列表",
+          "notFound": "找不到此问卷。",
+          "forbidden": "你的账号无法访问此问卷。",
+          "unavailable": "暂时无法加载此问卷。",
+          "noQuestions": "此问卷没有问题。",
+          "consent": "我同意分享我在此问卷中填写的答案。",
+          "required": "必填",
+          "optional": "选填",
+          "yes": "是",
+          "no": "否",
+          "submit": "提交答案",
+          "submitting": "正在提交…",
+          "successTitle": "感谢参与",
+          "successBody": "你的答案已提交。",
+          "ratingOf": "{value} 分（满分 {max}）",
+          "errors": {
+            "forbidden": "你的账号无法访问此问卷。",
+            "closed": "此问卷已关闭，或者你已经填写过。",
+            "invalid": "请检查你的答案，然后重试。",
+            "unavailable": "无法提交你的答案，请重试。"
+          }
+        },
+        "surveyFallback": "问卷"
       }
     }
   },
