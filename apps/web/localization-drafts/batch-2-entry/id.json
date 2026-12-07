@@ -748,6 +748,65 @@
         "revokedAll": "Sesi di semua perangkat kasir telah diakhiri.",
         "failed": "Sesi perangkat tidak dapat diakhiri. Coba lagi.",
         "loadFailed": "Sesi kasir tidak dapat dimuat."
+      },
+      "activity": {
+        "title": "Aktivitas kasir",
+        "subtitle": "Kejadian di meja kasir: pencarian, pemeriksaan QR, pemberian poin, penukaran, dan sesi perangkat.",
+        "back": "Kembali ke aplikasi kasir",
+        "open": "Lihat aktivitas kasir",
+        "filters": {
+          "category": "Aktivitas",
+          "branch": "Cabang",
+          "allBranches": "Semua cabang",
+          "all": "Semua aktivitas",
+          "apply": "Terapkan filter"
+        },
+        "categories": {
+          "customer_lookup": "Pencarian pelanggan",
+          "qr_verification": "Verifikasi QR",
+          "points_issued": "Poin diberikan",
+          "redemption_attempt": "Percobaan penukaran",
+          "redemption_success": "Penukaran berhasil",
+          "redemption_failure": "Penukaran gagal",
+          "session": "Sesi perangkat",
+          "security": "Peristiwa keamanan"
+        },
+        "columns": {
+          "when": "Waktu",
+          "what": "Aktivitas",
+          "who": "Anggota staf",
+          "branch": "Cabang",
+          "outcome": "Hasil",
+          "reference": "Referensi"
+        },
+        "outcome": {
+          "success": "Berhasil",
+          "failure": "Gagal"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Pelanggan ditemukan melalui nomor telepon",
+          "loyalty_customer_lookup_miss": "Pencarian telepon tidak menemukan anggota",
+          "cashier_qr_verified": "QR pelanggan terverifikasi",
+          "cashier_qr_rejected": "QR pelanggan ditolak",
+          "loyalty_purchase_recorded": "Pembelian dicatat dan poin diberikan",
+          "loyalty_purchase_recorded_via_lookup": "Pembelian dicatat setelah pencarian melalui telepon",
+          "cashier_redemption_lookup": "Kode penukaran diperiksa",
+          "loyalty_redemption_confirmed": "Penukaran dikonfirmasi",
+          "cashier_redemption_rejected": "Penukaran ditolak",
+          "cashier_session_revoked": "Manajer mengakhiri sesi di perangkat kasir",
+          "cashier_session_revoked_all": "Sesi semua perangkat kasir diakhiri",
+          "auth_cashier_login": "Kasir masuk",
+          "auth_cashier_logout": "Kasir keluar",
+          "security_authentication_failed": "Proses masuk ditolak",
+          "security_authorization_failed": "Tindakan ditolak"
+        },
+        "businessWide": "Semua cabang",
+        "empty": "Tidak ada aktivitas kasir yang cocok dengan filter ini.",
+        "older": "Tampilkan aktivitas sebelumnya",
+        "loadFailed": "Aktivitas kasir tidak dapat dimuat.",
+        "noAccess": "Peran Anda tidak dapat melihat aktivitas kasir. Hubungi pemilik bisnis atau administrator.",
+        "branchRequired": "Pilih cabang untuk melihat aktivitasnya.",
+        "correlation": "ID referensi"
       }
     }
   }

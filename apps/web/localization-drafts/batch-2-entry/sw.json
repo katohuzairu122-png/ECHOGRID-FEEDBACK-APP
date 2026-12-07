@@ -748,6 +748,65 @@
         "revokedAll": "Vifaa vyote vya keshia vimeondolewa kwenye akaunti.",
         "failed": "Kifaa hakikuweza kuondolewa kwenye akaunti. Jaribu tena.",
         "loadFailed": "Vipindi vya keshia havikuweza kupakiwa."
+      },
+      "activity": {
+        "title": "Shughuli za keshia",
+        "subtitle": "Kilichotokea kwenye kaunta: utafutaji wa wateja, ukaguzi wa QR, pointi, matumizi ya zawadi na vipindi vya vifaa.",
+        "back": "Rudi kwenye programu ya keshia",
+        "open": "Angalia shughuli za keshia",
+        "filters": {
+          "category": "Shughuli",
+          "branch": "Tawi",
+          "allBranches": "Matawi yote",
+          "all": "Shughuli zote",
+          "apply": "Tumia vichujio"
+        },
+        "categories": {
+          "customer_lookup": "Utafutaji wa wateja",
+          "qr_verification": "Uhakiki wa QR",
+          "points_issued": "Pointi zilizotolewa",
+          "redemption_attempt": "Majaribio ya kutumia zawadi",
+          "redemption_success": "Matumizi ya zawadi yaliyofanikiwa",
+          "redemption_failure": "Matumizi ya zawadi yaliyoshindikana",
+          "session": "Vipindi vya vifaa",
+          "security": "Matukio ya usalama"
+        },
+        "columns": {
+          "when": "Wakati",
+          "what": "Shughuli",
+          "who": "Mfanyakazi",
+          "branch": "Tawi",
+          "outcome": "Matokeo",
+          "reference": "Rejeleo"
+        },
+        "outcome": {
+          "success": "Imefanikiwa",
+          "failure": "Imeshindikana"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Mteja alipatikana kwa nambari ya simu",
+          "loyalty_customer_lookup_miss": "Hakuna mwanachama aliyepatikana kwa nambari ya simu",
+          "cashier_qr_verified": "QR ya mteja imehakikiwa",
+          "cashier_qr_rejected": "QR ya mteja imekataliwa",
+          "loyalty_purchase_recorded": "Ununuzi umerekodiwa na pointi zimetolewa",
+          "loyalty_purchase_recorded_via_lookup": "Ununuzi umerekodiwa baada ya utafutaji kwa nambari ya simu",
+          "cashier_redemption_lookup": "Msimbo wa kutumia zawadi umekaguliwa",
+          "loyalty_redemption_confirmed": "Matumizi ya zawadi yamethibitishwa",
+          "cashier_redemption_rejected": "Matumizi ya zawadi yamekataliwa",
+          "cashier_session_revoked": "Meneja alifunga kipindi cha kifaa cha keshia",
+          "cashier_session_revoked_all": "Vipindi kwenye vifaa vyote vya keshia vimefungwa",
+          "auth_cashier_login": "Keshia aliingia",
+          "auth_cashier_logout": "Keshia aliondoka",
+          "security_authentication_failed": "Kuingia kumekataliwa",
+          "security_authorization_failed": "Hatua imekataliwa"
+        },
+        "businessWide": "Matawi yote",
+        "empty": "Hakuna shughuli ya keshia inayolingana na vichujio hivi.",
+        "older": "Onyesha shughuli za awali",
+        "loadFailed": "Shughuli za keshia hazikuweza kupakiwa.",
+        "noAccess": "Jukumu lako halikuruhusu kuona shughuli za keshia. Wasiliana na mmiliki wa biashara au msimamizi.",
+        "branchRequired": "Chagua tawi ili kuona shughuli zake.",
+        "correlation": "Kitambulisho cha rejeleo"
       }
     }
   }

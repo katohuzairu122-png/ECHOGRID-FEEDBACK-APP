@@ -748,6 +748,65 @@
         "revokedAll": "सभी कैशियर डिवाइस से साइन आउट कर दिया गया।",
         "failed": "डिवाइस से साइन आउट नहीं हो सका। फिर कोशिश करें।",
         "loadFailed": "कैशियर सत्र लोड नहीं हो सके।"
+      },
+      "activity": {
+        "title": "कैशियर गतिविधि",
+        "subtitle": "काउंटर पर हुई गतिविधियाँ: ग्राहक की खोज, QR जाँच, पॉइंट, रिडेम्प्शन और डिवाइस सत्र।",
+        "back": "कैशियर ऐप पर वापस जाएँ",
+        "open": "कैशियर गतिविधि देखें",
+        "filters": {
+          "category": "गतिविधि",
+          "branch": "शाखा",
+          "allBranches": "सभी शाखाएँ",
+          "all": "सभी गतिविधियाँ",
+          "apply": "फ़िल्टर लागू करें"
+        },
+        "categories": {
+          "customer_lookup": "ग्राहक की खोज",
+          "qr_verification": "QR सत्यापन",
+          "points_issued": "जारी किए गए पॉइंट",
+          "redemption_attempt": "रिडेम्प्शन की कोशिशें",
+          "redemption_success": "सफल रिडेम्प्शन",
+          "redemption_failure": "असफल रिडेम्प्शन",
+          "session": "डिवाइस सत्र",
+          "security": "सुरक्षा घटनाएँ"
+        },
+        "columns": {
+          "when": "समय",
+          "what": "गतिविधि",
+          "who": "स्टाफ सदस्य",
+          "branch": "शाखा",
+          "outcome": "नतीजा",
+          "reference": "संदर्भ"
+        },
+        "outcome": {
+          "success": "सफल",
+          "failure": "असफल"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "फ़ोन नंबर से ग्राहक मिला",
+          "loyalty_customer_lookup_miss": "फ़ोन नंबर से कोई सदस्य नहीं मिला",
+          "cashier_qr_verified": "ग्राहक का QR सत्यापित हुआ",
+          "cashier_qr_rejected": "ग्राहक का QR अस्वीकार किया गया",
+          "loyalty_purchase_recorded": "खरीद दर्ज हुई और पॉइंट जारी किए गए",
+          "loyalty_purchase_recorded_via_lookup": "फ़ोन से खोज के बाद खरीद दर्ज हुई",
+          "cashier_redemption_lookup": "रिडेम्प्शन कोड की जाँच हुई",
+          "loyalty_redemption_confirmed": "रिडेम्प्शन की पुष्टि हुई",
+          "cashier_redemption_rejected": "रिडेम्प्शन अस्वीकार किया गया",
+          "cashier_session_revoked": "मैनेजर ने कैशियर डिवाइस से साइन आउट किया",
+          "cashier_session_revoked_all": "सभी कैशियर डिवाइस से साइन आउट किया गया",
+          "auth_cashier_login": "कैशियर ने साइन इन किया",
+          "auth_cashier_logout": "कैशियर ने साइन आउट किया",
+          "security_authentication_failed": "साइन-इन अस्वीकार किया गया",
+          "security_authorization_failed": "कार्रवाई अस्वीकार की गई"
+        },
+        "businessWide": "सभी शाखाएँ",
+        "empty": "इन फ़िल्टर से मेल खाने वाली कोई कैशियर गतिविधि नहीं है।",
+        "older": "पुरानी गतिविधि दिखाएँ",
+        "loadFailed": "कैशियर गतिविधि लोड नहीं हो सकी।",
+        "noAccess": "आपकी भूमिका को कैशियर गतिविधि देखने की अनुमति नहीं है। व्यवसाय के मालिक या व्यवस्थापक से कहें।",
+        "branchRequired": "गतिविधि देखने के लिए शाखा चुनें।",
+        "correlation": "संदर्भ आईडी"
       }
     }
   }

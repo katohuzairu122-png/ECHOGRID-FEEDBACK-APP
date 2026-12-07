@@ -748,6 +748,65 @@
         "revokedAll": "Alle Kassengeräte wurden abgemeldet.",
         "failed": "Das Gerät konnte nicht abgemeldet werden. Versuche es erneut.",
         "loadFailed": "Die Kassensitzungen konnten nicht geladen werden."
+      },
+      "activity": {
+        "title": "Kassenaktivität",
+        "subtitle": "Was an der Kasse passiert ist: Kundensuchen, QR-Prüfungen, Punkte, Einlösungen und Gerätesitzungen.",
+        "back": "Zurück zur Kassen-App",
+        "open": "Kassenaktivität anzeigen",
+        "filters": {
+          "category": "Aktivität",
+          "branch": "Filiale",
+          "allBranches": "Alle Filialen",
+          "all": "Alle Aktivitäten",
+          "apply": "Filter anwenden"
+        },
+        "categories": {
+          "customer_lookup": "Kundensuchen",
+          "qr_verification": "QR-Prüfung",
+          "points_issued": "Vergebene Punkte",
+          "redemption_attempt": "Einlöseversuche",
+          "redemption_success": "Erfolgreiche Einlösungen",
+          "redemption_failure": "Fehlgeschlagene Einlösungen",
+          "session": "Gerätesitzungen",
+          "security": "Sicherheitsereignisse"
+        },
+        "columns": {
+          "when": "Zeitpunkt",
+          "what": "Aktivität",
+          "who": "Mitarbeiter",
+          "branch": "Filiale",
+          "outcome": "Ergebnis",
+          "reference": "Referenz"
+        },
+        "outcome": {
+          "success": "Erfolgreich",
+          "failure": "Fehlgeschlagen"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Kunde per Telefonnummer gefunden",
+          "loyalty_customer_lookup_miss": "Kein Mitglied zur Telefonnummer gefunden",
+          "cashier_qr_verified": "Kunden-QR bestätigt",
+          "cashier_qr_rejected": "Kunden-QR abgelehnt",
+          "loyalty_purchase_recorded": "Kauf erfasst und Punkte vergeben",
+          "loyalty_purchase_recorded_via_lookup": "Kauf nach Telefonsuche erfasst",
+          "cashier_redemption_lookup": "Einlösecode geprüft",
+          "loyalty_redemption_confirmed": "Einlösung bestätigt",
+          "cashier_redemption_rejected": "Einlösung abgelehnt",
+          "cashier_session_revoked": "Kassengerät durch Leitung abgemeldet",
+          "cashier_session_revoked_all": "Alle Kassengeräte abgemeldet",
+          "auth_cashier_login": "Kassierer angemeldet",
+          "auth_cashier_logout": "Kassierer abgemeldet",
+          "security_authentication_failed": "Anmeldung abgelehnt",
+          "security_authorization_failed": "Aktion abgelehnt"
+        },
+        "businessWide": "Alle Filialen",
+        "empty": "Keine Kassenaktivität entspricht diesen Filtern.",
+        "older": "Ältere Aktivitäten anzeigen",
+        "loadFailed": "Kassenaktivität konnte nicht geladen werden.",
+        "noAccess": "Deine Rolle darf Kassenaktivitäten nicht sehen. Wende dich an den Inhaber oder die Verwaltung.",
+        "branchRequired": "Wähle eine Filiale, um ihre Aktivitäten zu sehen.",
+        "correlation": "Referenz-ID"
       }
     }
   }

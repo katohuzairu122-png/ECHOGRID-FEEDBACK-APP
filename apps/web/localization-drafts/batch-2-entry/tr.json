@@ -748,6 +748,65 @@
         "revokedAll": "Tüm kasa cihazlarında oturum kapatıldı.",
         "failed": "Cihazdaki oturum kapatılamadı. Tekrar deneyin.",
         "loadFailed": "Kasa oturumları yüklenemedi."
+      },
+      "activity": {
+        "title": "Kasa etkinliği",
+        "subtitle": "Kasada gerçekleşen işlemler: aramalar, QR kontrolleri, puanlar, ödül kullanımları ve cihaz oturumları.",
+        "back": "Kasa uygulamasına dön",
+        "open": "Kasa etkinliğini görüntüle",
+        "filters": {
+          "category": "Etkinlik",
+          "branch": "Şube",
+          "allBranches": "Tüm şubeler",
+          "all": "Tüm etkinlikler",
+          "apply": "Filtreleri uygula"
+        },
+        "categories": {
+          "customer_lookup": "Müşteri aramaları",
+          "qr_verification": "QR doğrulaması",
+          "points_issued": "Verilen puanlar",
+          "redemption_attempt": "Ödül kullanma denemeleri",
+          "redemption_success": "Başarılı ödül kullanımları",
+          "redemption_failure": "Başarısız ödül kullanımları",
+          "session": "Cihaz oturumları",
+          "security": "Güvenlik olayları"
+        },
+        "columns": {
+          "when": "Zaman",
+          "what": "Etkinlik",
+          "who": "Personel",
+          "branch": "Şube",
+          "outcome": "Sonuç",
+          "reference": "Referans"
+        },
+        "outcome": {
+          "success": "Başarılı",
+          "failure": "Başarısız"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Müşteri telefon numarasıyla bulundu",
+          "loyalty_customer_lookup_miss": "Telefon aramasında üye bulunamadı",
+          "cashier_qr_verified": "Müşteri QR kodu doğrulandı",
+          "cashier_qr_rejected": "Müşteri QR kodu reddedildi",
+          "loyalty_purchase_recorded": "Alışveriş kaydedildi, puan verildi",
+          "loyalty_purchase_recorded_via_lookup": "Alışveriş telefon aramasından sonra kaydedildi",
+          "cashier_redemption_lookup": "Ödül kullanım kodu kontrol edildi",
+          "loyalty_redemption_confirmed": "Ödül kullanımı onaylandı",
+          "cashier_redemption_rejected": "Ödül kullanımı reddedildi",
+          "cashier_session_revoked": "Yönetici kasa cihazındaki oturumu kapattı",
+          "cashier_session_revoked_all": "Tüm kasa cihazlarında oturum kapatıldı",
+          "auth_cashier_login": "Kasiyer oturum açtı",
+          "auth_cashier_logout": "Kasiyer oturumu kapattı",
+          "security_authentication_failed": "Oturum açma reddedildi",
+          "security_authorization_failed": "İşlem reddedildi"
+        },
+        "businessWide": "Tüm şubeler",
+        "empty": "Bu filtrelerle eşleşen kasa etkinliği yok.",
+        "older": "Daha eski etkinlikleri göster",
+        "loadFailed": "Kasa etkinliği yüklenemedi.",
+        "noAccess": "Rolünüz kasa etkinliğini görüntüleyemez. İşletme sahibine veya bir yöneticiye danışın.",
+        "branchRequired": "Etkinliğini görmek için bir şube seçin.",
+        "correlation": "Referans kimliği"
       }
     }
   }

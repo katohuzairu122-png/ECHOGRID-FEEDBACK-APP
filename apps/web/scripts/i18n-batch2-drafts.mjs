@@ -174,7 +174,7 @@ function readEnglish() {
 export function readEntryReview() {
   const messages = readEnglish();
   const dashboardOverview = Object.fromEntries(
-    Object.entries(messages.cashier.dashboard).filter(([key]) => !['activity', 'accounts', 'invitations'].includes(key)),
+    Object.entries(messages.cashier.dashboard).filter(([key]) => !['accounts', 'invitations'].includes(key)),
   );
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
@@ -387,7 +387,11 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.redeem, 'cashier.redeem', 'data-cashier-redeem-copy', draft.cashier.redeem.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
-      <hr>${renderReviewCopy(draft.cashier.dashboard, 'cashier.dashboard', 'data-cashier-dashboard-copy', draft.cashier.dashboard.title, locale)}
+      <hr>${renderReviewCopy(
+        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => key !== 'activity')),
+        'cashier.dashboard', 'data-cashier-dashboard-copy', draft.cashier.dashboard.title, locale,
+      )}
+      <hr>${renderReviewCopy(draft.cashier.dashboard.activity, 'cashier.dashboard.activity', 'data-cashier-activity-copy', draft.cashier.dashboard.activity.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

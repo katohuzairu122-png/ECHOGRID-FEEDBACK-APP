@@ -748,6 +748,65 @@
         "revokedAll": "Ebyuma bya kasiya byonna bifulumiziddwa.",
         "failed": "Ekyuma tekisobodde kufulumizibwa. Ddamu ogezeeko.",
         "loadFailed": "Entuula za kasiya tezisobodde kulagibwa."
+      },
+      "activity": {
+        "title": "Emirimu gya kasiya",
+        "subtitle": "Ebyabaddewo ku kaunta: okunoonya bakasitoma, okukebera QR, obubonero, okukozesa empeera n’entuula ku byuma.",
+        "back": "Ddayo ku app ya kasiya",
+        "open": "Laba emirimu gya kasiya",
+        "filters": {
+          "category": "Omulimu",
+          "branch": "Ettabi",
+          "allBranches": "Amatabi gonna",
+          "all": "Emirimu gyonna",
+          "apply": "Kozesa eby’okusunsula"
+        },
+        "categories": {
+          "customer_lookup": "Okunoonya bakasitoma",
+          "qr_verification": "Okukakasa QR",
+          "points_issued": "Obubonero obwaweebwa",
+          "redemption_attempt": "Okugezaako okukozesa empeera",
+          "redemption_success": "Okukozesa empeera okwagenda obulungi",
+          "redemption_failure": "Okukozesa empeera okwalemererwa",
+          "session": "Entuula ku byuma",
+          "security": "Ebyabaddewo eby’obukuumi"
+        },
+        "columns": {
+          "when": "Ekiseera",
+          "what": "Omulimu",
+          "who": "Omukozi",
+          "branch": "Ettabi",
+          "outcome": "Ekyavaamu",
+          "reference": "Ekijulizibwa"
+        },
+        "outcome": {
+          "success": "Kiwangudde",
+          "failure": "Kiremereddwa"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Kasitoma yazuuliddwa n’ennamba y’essimu",
+          "loyalty_customer_lookup_miss": "Tewali mmemba y’azuuliddwa n’ennamba y’essimu",
+          "cashier_qr_verified": "QR ya kasitoma ekakasiddwa",
+          "cashier_qr_rejected": "QR ya kasitoma egaaniddwa",
+          "loyalty_purchase_recorded": "Okugula kuwandiikiddwa era obubonero buweereddwa",
+          "loyalty_purchase_recorded_via_lookup": "Okugula kuwandiikiddwa oluvannyuma lw’okunoonya n’ennamba y’essimu",
+          "cashier_redemption_lookup": "Koodi y’empeera ekebereddwa",
+          "loyalty_redemption_confirmed": "Okukozesa empeera kukakasiddwa",
+          "cashier_redemption_rejected": "Okukozesa empeera kugaaniddwa",
+          "cashier_session_revoked": "Maneja yafulumizza ekyuma kya kasiya",
+          "cashier_session_revoked_all": "Ebyuma bya kasiya byonna bifulumiziddwa",
+          "auth_cashier_login": "Kasiya yayingidde",
+          "auth_cashier_logout": "Kasiya yafulumye",
+          "security_authentication_failed": "Okuyingira kugaaniddwa",
+          "security_authorization_failed": "Ekikolwa kigaaniddwa"
+        },
+        "businessWide": "Amatabi gonna",
+        "empty": "Tewali mirimu gya kasiya egikwatagana n’eby’okusunsula bino.",
+        "older": "Laga emirimu egy’edda",
+        "loadFailed": "Emirimu gya kasiya tegisobodde kulagibwa.",
+        "noAccess": "Obuvunaanyizibwa bwo tebukukkiriza kulaba mirimu gya kasiya. Buuza nnannyini kitongole oba omuddukanya.",
+        "branchRequired": "Londa ettabi olabe emirimu gyalyo.",
+        "correlation": "Nnamba y’ekijulizibwa"
       }
     }
   }

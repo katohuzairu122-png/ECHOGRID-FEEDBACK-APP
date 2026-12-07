@@ -748,6 +748,65 @@
         "revokedAll": "تمام کیشیئر ڈیوائسز سے سائن آؤٹ کر دیا گیا۔",
         "failed": "ڈیوائس سے سائن آؤٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
         "loadFailed": "کیشیئر سیشنز لوڈ نہیں ہو سکے۔"
+      },
+      "activity": {
+        "title": "کیشیئر سرگرمی",
+        "subtitle": "کاؤنٹر پر کیا ہوا: گاہکوں کی تلاش، QR کی جانچ، پوائنٹس، انعام کا استعمال اور ڈیوائس سیشنز۔",
+        "back": "کیشیئر ایپ پر واپس جائیں",
+        "open": "کیشیئر سرگرمی دیکھیں",
+        "filters": {
+          "category": "سرگرمی",
+          "branch": "برانچ",
+          "allBranches": "تمام برانچیں",
+          "all": "تمام سرگرمیاں",
+          "apply": "فلٹر لاگو کریں"
+        },
+        "categories": {
+          "customer_lookup": "گاہکوں کی تلاش",
+          "qr_verification": "QR کی تصدیق",
+          "points_issued": "جاری کیے گئے پوائنٹس",
+          "redemption_attempt": "انعام استعمال کرنے کی کوششیں",
+          "redemption_success": "انعام کا کامیاب استعمال",
+          "redemption_failure": "انعام کا ناکام استعمال",
+          "session": "ڈیوائس سیشنز",
+          "security": "حفاظتی واقعات"
+        },
+        "columns": {
+          "when": "وقت",
+          "what": "سرگرمی",
+          "who": "عملے کا رکن",
+          "branch": "برانچ",
+          "outcome": "نتیجہ",
+          "reference": "حوالہ"
+        },
+        "outcome": {
+          "success": "کامیاب",
+          "failure": "ناکام"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "گاہک فون نمبر سے ملا",
+          "loyalty_customer_lookup_miss": "فون نمبر سے کوئی رکن نہیں ملا",
+          "cashier_qr_verified": "گاہک کے QR کی تصدیق ہو گئی",
+          "cashier_qr_rejected": "گاہک کا QR مسترد ہوا",
+          "loyalty_purchase_recorded": "خریداری درج ہوئی اور پوائنٹس جاری ہوئے",
+          "loyalty_purchase_recorded_via_lookup": "فون نمبر سے تلاش کے بعد خریداری درج ہوئی",
+          "cashier_redemption_lookup": "انعام کا کوڈ چیک کیا گیا",
+          "loyalty_redemption_confirmed": "انعام کے استعمال کی تصدیق ہو گئی",
+          "cashier_redemption_rejected": "انعام کا استعمال مسترد ہوا",
+          "cashier_session_revoked": "مینیجر نے کیشیئر ڈیوائس کو سائن آؤٹ کر دیا",
+          "cashier_session_revoked_all": "تمام کیشیئر ڈیوائسز سے سائن آؤٹ کر دیا گیا",
+          "auth_cashier_login": "کیشیئر نے سائن اِن کیا",
+          "auth_cashier_logout": "کیشیئر نے سائن آؤٹ کیا",
+          "security_authentication_failed": "سائن اِن مسترد ہوا",
+          "security_authorization_failed": "کارروائی مسترد ہوئی"
+        },
+        "businessWide": "تمام برانچیں",
+        "empty": "ان فلٹرز کے مطابق کوئی کیشیئر سرگرمی نہیں ملی۔",
+        "older": "پرانی سرگرمی دکھائیں",
+        "loadFailed": "کیشیئر سرگرمی لوڈ نہیں ہو سکی۔",
+        "noAccess": "آپ کے کردار کو کیشیئر سرگرمی دیکھنے کی اجازت نہیں۔ کاروبار کے مالک یا منتظم سے کہیں۔",
+        "branchRequired": "سرگرمی دیکھنے کے لیے برانچ منتخب کریں۔",
+        "correlation": "حوالہ آئی ڈی"
       }
     }
   }

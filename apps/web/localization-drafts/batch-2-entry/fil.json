@@ -748,6 +748,65 @@
         "revokedAll": "Na-sign out na ang lahat ng device ng cashier.",
         "failed": "Hindi na-sign out ang device. Subukan ulit.",
         "loadFailed": "Hindi na-load ang mga sesyon ng cashier."
+      },
+      "activity": {
+        "title": "Aktibidad ng cashier",
+        "subtitle": "Mga nangyari sa counter: paghahanap ng customer, pagsuri ng QR, puntos, pag-redeem, at mga sesyon ng device.",
+        "back": "Bumalik sa app ng cashier",
+        "open": "Tingnan ang aktibidad ng cashier",
+        "filters": {
+          "category": "Aktibidad",
+          "branch": "Sangay",
+          "allBranches": "Lahat ng sangay",
+          "all": "Lahat ng aktibidad",
+          "apply": "Ilapat ang mga filter"
+        },
+        "categories": {
+          "customer_lookup": "Paghahanap ng customer",
+          "qr_verification": "Pagberipika ng QR",
+          "points_issued": "Mga puntos na ibinigay",
+          "redemption_attempt": "Mga pagsubok na mag-redeem",
+          "redemption_success": "Matagumpay na pag-redeem",
+          "redemption_failure": "Hindi matagumpay na pag-redeem",
+          "session": "Mga sesyon ng device",
+          "security": "Mga kaganapan sa seguridad"
+        },
+        "columns": {
+          "when": "Kailan",
+          "what": "Aktibidad",
+          "who": "Miyembro ng staff",
+          "branch": "Sangay",
+          "outcome": "Resulta",
+          "reference": "Sanggunian"
+        },
+        "outcome": {
+          "success": "Matagumpay",
+          "failure": "Hindi matagumpay"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Nahanap ang customer gamit ang numero ng telepono",
+          "loyalty_customer_lookup_miss": "Walang miyembrong nahanap gamit ang numero ng telepono",
+          "cashier_qr_verified": "Naberipika ang QR ng customer",
+          "cashier_qr_rejected": "Tinanggihan ang QR ng customer",
+          "loyalty_purchase_recorded": "Naitala ang binili at naibigay ang mga puntos",
+          "loyalty_purchase_recorded_via_lookup": "Naitala ang binili matapos maghanap gamit ang numero ng telepono",
+          "cashier_redemption_lookup": "Nasuri ang code sa pag-redeem",
+          "loyalty_redemption_confirmed": "Nakumpirma ang pag-redeem",
+          "cashier_redemption_rejected": "Tinanggihan ang pag-redeem",
+          "cashier_session_revoked": "Ini-sign out ng manager ang device ng cashier",
+          "cashier_session_revoked_all": "Na-sign out ang lahat ng device ng cashier",
+          "auth_cashier_login": "Nag-sign in ang cashier",
+          "auth_cashier_logout": "Nag-sign out ang cashier",
+          "security_authentication_failed": "Tinanggihan ang pag-sign in",
+          "security_authorization_failed": "Tinanggihan ang aksyon"
+        },
+        "businessWide": "Lahat ng sangay",
+        "empty": "Walang aktibidad ng cashier na tumutugma sa mga filter na ito.",
+        "older": "Ipakita ang mas lumang aktibidad",
+        "loadFailed": "Hindi na-load ang aktibidad ng cashier.",
+        "noAccess": "Hindi pinapayagan ng tungkulin mo na makita ang aktibidad ng cashier. Makipag-ugnayan sa may-ari o administrator.",
+        "branchRequired": "Pumili ng sangay para makita ang aktibidad nito.",
+        "correlation": "ID ng sanggunian"
       }
     }
   }

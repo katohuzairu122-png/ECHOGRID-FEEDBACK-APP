@@ -748,6 +748,65 @@
         "revokedAll": "所有收银设备均已退出。",
         "failed": "无法退出此设备，请重试。",
         "loadFailed": "无法加载收银会话。"
+      },
+      "activity": {
+        "title": "收银活动",
+        "subtitle": "柜台操作记录：查找顾客、核验二维码、发放积分、核销奖励及设备会话。",
+        "back": "返回收银应用",
+        "open": "查看收银活动",
+        "filters": {
+          "category": "活动",
+          "branch": "门店",
+          "allBranches": "所有门店",
+          "all": "全部活动",
+          "apply": "应用筛选条件"
+        },
+        "categories": {
+          "customer_lookup": "查找顾客",
+          "qr_verification": "二维码核验",
+          "points_issued": "发放积分",
+          "redemption_attempt": "核销尝试",
+          "redemption_success": "核销成功",
+          "redemption_failure": "核销失败",
+          "session": "设备会话",
+          "security": "安全事件"
+        },
+        "columns": {
+          "when": "时间",
+          "what": "活动",
+          "who": "员工",
+          "branch": "门店",
+          "outcome": "结果",
+          "reference": "参考记录"
+        },
+        "outcome": {
+          "success": "成功",
+          "failure": "失败"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "已通过电话号码找到顾客",
+          "loyalty_customer_lookup_miss": "通过电话号码未找到会员",
+          "cashier_qr_verified": "顾客二维码已核验",
+          "cashier_qr_rejected": "顾客二维码已被拒绝",
+          "loyalty_purchase_recorded": "已记录消费并发放积分",
+          "loyalty_purchase_recorded_via_lookup": "通过电话号码查找后已记录消费",
+          "cashier_redemption_lookup": "已核验兑换码",
+          "loyalty_redemption_confirmed": "已确认核销",
+          "cashier_redemption_rejected": "核销被拒绝",
+          "cashier_session_revoked": "经理已退出该收银设备的会话",
+          "cashier_session_revoked_all": "已退出所有收银设备的会话",
+          "auth_cashier_login": "收银员已登录",
+          "auth_cashier_logout": "收银员已退出",
+          "security_authentication_failed": "登录被拒绝",
+          "security_authorization_failed": "操作被拒绝"
+        },
+        "businessWide": "所有门店",
+        "empty": "没有符合筛选条件的收银活动。",
+        "older": "显示更早的活动",
+        "loadFailed": "无法加载收银活动。",
+        "noAccess": "你的角色无权查看收银活动。请联系商家所有者或管理员。",
+        "branchRequired": "请选择门店以查看其活动。",
+        "correlation": "参考编号"
       }
     }
   }

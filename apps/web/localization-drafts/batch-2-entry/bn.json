@@ -748,6 +748,65 @@
         "revokedAll": "সব ক্যাশিয়ার ডিভাইস থেকে সাইন আউট করা হয়েছে।",
         "failed": "ডিভাইস থেকে সাইন আউট করা যায়নি। আবার চেষ্টা করুন।",
         "loadFailed": "ক্যাশিয়ার সেশনগুলো লোড করা যায়নি।"
+      },
+      "activity": {
+        "title": "ক্যাশিয়ার কার্যকলাপ",
+        "subtitle": "কাউন্টারে যা ঘটেছে: গ্রাহক খোঁজা, QR যাচাই, পয়েন্ট, পুরস্কার রিডিম ও ডিভাইস সেশন।",
+        "back": "ক্যাশিয়ার অ্যাপে ফিরে যান",
+        "open": "ক্যাশিয়ার কার্যকলাপ দেখুন",
+        "filters": {
+          "category": "কার্যকলাপ",
+          "branch": "শাখা",
+          "allBranches": "সব শাখা",
+          "all": "সব কার্যকলাপ",
+          "apply": "ফিল্টার প্রয়োগ করুন"
+        },
+        "categories": {
+          "customer_lookup": "গ্রাহক খোঁজা",
+          "qr_verification": "QR যাচাই",
+          "points_issued": "পয়েন্ট দেওয়া হয়েছে",
+          "redemption_attempt": "পুরস্কার রিডিমের চেষ্টা",
+          "redemption_success": "সফল রিডিম",
+          "redemption_failure": "ব্যর্থ রিডিম",
+          "session": "ডিভাইস সেশন",
+          "security": "নিরাপত্তা-সংক্রান্ত ঘটনা"
+        },
+        "columns": {
+          "when": "সময়",
+          "what": "কার্যকলাপ",
+          "who": "কর্মী",
+          "branch": "শাখা",
+          "outcome": "ফলাফল",
+          "reference": "রেফারেন্স"
+        },
+        "outcome": {
+          "success": "সফল",
+          "failure": "ব্যর্থ"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "ফোন নম্বর দিয়ে গ্রাহক পাওয়া গেছে",
+          "loyalty_customer_lookup_miss": "ফোন নম্বর দিয়ে কোনো সদস্য পাওয়া যায়নি",
+          "cashier_qr_verified": "গ্রাহকের QR যাচাই হয়েছে",
+          "cashier_qr_rejected": "গ্রাহকের QR প্রত্যাখ্যান করা হয়েছে",
+          "loyalty_purchase_recorded": "কেনাকাটা নথিভুক্ত ও পয়েন্ট দেওয়া হয়েছে",
+          "loyalty_purchase_recorded_via_lookup": "ফোন নম্বর দিয়ে খোঁজার পর কেনাকাটা নথিভুক্ত হয়েছে",
+          "cashier_redemption_lookup": "রিডিম কোড পরীক্ষা করা হয়েছে",
+          "loyalty_redemption_confirmed": "রিডিম নিশ্চিত হয়েছে",
+          "cashier_redemption_rejected": "রিডিম প্রত্যাখ্যান করা হয়েছে",
+          "cashier_session_revoked": "ম্যানেজার ক্যাশিয়ার ডিভাইস থেকে সাইন আউট করেছেন",
+          "cashier_session_revoked_all": "সব ক্যাশিয়ার ডিভাইস থেকে সাইন আউট করা হয়েছে",
+          "auth_cashier_login": "ক্যাশিয়ার সাইন ইন করেছেন",
+          "auth_cashier_logout": "ক্যাশিয়ার সাইন আউট করেছেন",
+          "security_authentication_failed": "সাইন-ইন প্রত্যাখ্যান করা হয়েছে",
+          "security_authorization_failed": "কাজটি প্রত্যাখ্যান করা হয়েছে"
+        },
+        "businessWide": "সব শাখা",
+        "empty": "এই ফিল্টারগুলোর সঙ্গে মেলে এমন কোনো ক্যাশিয়ার কার্যকলাপ নেই।",
+        "older": "পুরোনো কার্যকলাপ দেখান",
+        "loadFailed": "ক্যাশিয়ার কার্যকলাপ লোড করা যায়নি।",
+        "noAccess": "আপনার ভূমিকায় ক্যাশিয়ার কার্যকলাপ দেখার অনুমতি নেই। ব্যবসার মালিক বা প্রশাসকের সঙ্গে যোগাযোগ করুন।",
+        "branchRequired": "শাখার কার্যকলাপ দেখতে একটি শাখা বেছে নিন।",
+        "correlation": "রেফারেন্স আইডি"
       }
     }
   }

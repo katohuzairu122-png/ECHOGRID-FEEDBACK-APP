@@ -748,6 +748,65 @@
         "revokedAll": "Todos os dispositivos do caixa foram desconectados.",
         "failed": "Não foi possível desconectar o dispositivo. Tente novamente.",
         "loadFailed": "Não foi possível carregar as sessões do caixa."
+      },
+      "activity": {
+        "title": "Atividade do caixa",
+        "subtitle": "O que aconteceu no balcão: buscas, verificações de QR, pontos, resgates e sessões de dispositivos.",
+        "back": "Voltar ao app do caixa",
+        "open": "Ver atividade do caixa",
+        "filters": {
+          "category": "Atividade",
+          "branch": "Filial",
+          "allBranches": "Todas as filiais",
+          "all": "Toda a atividade",
+          "apply": "Aplicar filtros"
+        },
+        "categories": {
+          "customer_lookup": "Buscas de clientes",
+          "qr_verification": "Verificação de QR",
+          "points_issued": "Pontos concedidos",
+          "redemption_attempt": "Tentativas de resgate",
+          "redemption_success": "Resgates bem-sucedidos",
+          "redemption_failure": "Resgates com falha",
+          "session": "Sessões de dispositivos",
+          "security": "Eventos de segurança"
+        },
+        "columns": {
+          "when": "Quando",
+          "what": "Atividade",
+          "who": "Funcionário",
+          "branch": "Filial",
+          "outcome": "Resultado",
+          "reference": "Referência"
+        },
+        "outcome": {
+          "success": "Sucesso",
+          "failure": "Falha"
+        },
+        "actions": {
+          "loyalty_customer_lookup": "Cliente encontrado pelo telefone",
+          "loyalty_customer_lookup_miss": "Nenhum membro encontrado na busca pelo telefone",
+          "cashier_qr_verified": "QR do cliente verificado",
+          "cashier_qr_rejected": "QR do cliente rejeitado",
+          "loyalty_purchase_recorded": "Compra registrada e pontos concedidos",
+          "loyalty_purchase_recorded_via_lookup": "Compra registrada após busca pelo telefone",
+          "cashier_redemption_lookup": "Código de resgate conferido",
+          "loyalty_redemption_confirmed": "Resgate confirmado",
+          "cashier_redemption_rejected": "Resgate rejeitado",
+          "cashier_session_revoked": "Dispositivo do caixa desconectado pelo gerente",
+          "cashier_session_revoked_all": "Todos os dispositivos do caixa desconectados",
+          "auth_cashier_login": "Caixa entrou",
+          "auth_cashier_logout": "Caixa saiu",
+          "security_authentication_failed": "Login recusado",
+          "security_authorization_failed": "Ação recusada"
+        },
+        "businessWide": "Todas as filiais",
+        "empty": "Nenhuma atividade do caixa corresponde a estes filtros.",
+        "older": "Mostrar atividades anteriores",
+        "loadFailed": "Não foi possível carregar a atividade do caixa.",
+        "noAccess": "Sua função não pode ver a atividade do caixa. Peça acesso ao proprietário da empresa ou a um administrador.",
+        "branchRequired": "Escolha uma filial para ver suas atividades.",
+        "correlation": "ID de referência"
       }
     }
   }
