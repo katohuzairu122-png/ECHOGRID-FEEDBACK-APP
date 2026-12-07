@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "Country calling code",
           "phonePlaceholder": "Enter customer’s phone number",
-          "finding": "Finding customer…"
+          "finding": "Finding customer…",
+          "international": "+"
         },
         "businessWide": "Business-wide access",
         "findCustomer": "Find customer",
         "scanHint": "Press “Scan” to scan the customer’s QR code.",
         "scanLarge": "Scan",
-        "insecure": "The camera needs a secure (HTTPS) connection. Enter the QR token below."
+        "insecure": "The camera needs a secure (HTTPS) connection. Enter the QR token below.",
+        "scanField": "Find customer: scan, or enter phone number",
+        "scanFieldHint": "Use a connected scanner or the camera, or type the customer’s phone number with country code (for example +15551234567), then press Enter.",
+        "branchLabel": "Location",
+        "loggedInAs": "You are logged in as",
+        "errors": {
+          "session": "Your session has ended. Sign in again to continue.",
+          "permission": "Your role is not allowed to do this. Ask a manager if you need it.",
+          "branch": "You are not authorized for this location. Choose a location you work at.",
+          "invalidQr": "This QR code is expired, already replaced or not recognized. Ask the customer to refresh their QR code.",
+          "rateLimited": "Too many attempts. Wait a moment and try again.",
+          "unavailable": "The service is unavailable right now. Nothing was recorded. Try again shortly.",
+          "memberNotFound": "No member found with this phone number. Check the number, or scan the customer’s QR code.",
+          "lookupExpired": "This lookup has expired. Look the customer up again.",
+          "lookupThrottled": "Too many lookups found no member. Wait a few minutes, or scan the customer’s QR code.",
+          "lookupCap": "The limit for purchases entered by phone has been reached. Scan the customer’s QR code instead.",
+          "phoneCountryCode": "Enter the phone number with the country code, for example +15551234567.",
+          "unrecognizedInput": "Scan a QR code or enter a phone number."
+        },
+        "lookup": {
+          "identified": "Identified by phone",
+          "phoneUnverifiedNotice": "Phone not verified. Confirm the customer’s name with them before you continue.",
+          "purchaseHeading": "Validate purchase and grant loyalty progress",
+          "amount": "Purchase amount",
+          "confirmPurchase": "Confirm verified purchase",
+          "noPurchase": "Purchases are not available for this membership.",
+          "redemptionNote": "Reward handoff needs the customer’s QR code. Scan it to redeem a reward.",
+          "done": "Action completed. Look the customer up again before another action."
+        },
+        "cashierAppLink": "Cashier app: open or install it, sign-in sessions and cashier accounts",
+        "card": {
+          "add": "Add",
+          "redeem": "Redeem",
+          "actionCompleted": "Action completed. The card has been refreshed. Resolve the QR again before another purchase.",
+          "refreshRequired": "Action completed, but the card could not be refreshed. Scan again to see the current balance.",
+          "title": "Member card",
+          "points": "Points balance",
+          "visits": "Visits",
+          "lastVisit": "Last visit: {date}",
+          "rewardsTitle": "Redeemable rewards",
+          "noRewards": "This business has not set up any rewards yet.",
+          "cost": "{count} points",
+          "ready": "Ready to redeem",
+          "needMore": "{count} more points needed",
+          "notMemberTitle": "Not a member yet",
+          "notMemberBody": "This customer has not joined this business. Ask them to scan the business QR code and join, then scan their QR code again."
+        },
+        "continuation": {
+          "membership": "Membership in this business: {status}",
+          "noActions": "No permitted actions for this membership.",
+          "purchaseTitle": "Validate purchase and grant loyalty progress",
+          "purchaseHint": "Confirm an actual purchase. Progress is calculated by the existing business loyalty policy.",
+          "amount": "Purchase amount",
+          "confirmPurchase": "Confirm verified purchase",
+          "rewardTitle": "Redeem an issued loyalty reward",
+          "rewardCode": "Customer’s reward code",
+          "reviewReward": "Review reward",
+          "reviewedReward": "Issued reward code: <machine>{code}</machine>. Loyalty points spent: {points}.",
+          "confirmReward": "Confirm reward handoff",
+          "orphanNote": "Orphan settlement is a separate consented workflow. Ask the customer to explicitly authorize access; this scan reveals no orphan rewards.",
+          "return": "Return to service",
+          "status": {
+            "active": "active",
+            "none": "not active"
+          }
+        },
+        "earned": {
+          "title": "Earned rewards",
+          "hint": "Rewards this customer has earned. Hand over the item, then tap the button. Each reward can be handed over once.",
+          "handOver": "Hand over",
+          "expires": "Use by {date}"
+        },
+        "cameraPolicy": "The camera is blocked on this page by the app’s security settings. Reload the page or open the scanner from the menu, then try again."
       },
       "redeem": {
         "title": "Confirm a redemption",

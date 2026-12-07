@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "Código do país",
           "phonePlaceholder": "Digite o telefone do cliente",
-          "finding": "Buscando cliente…"
+          "finding": "Buscando cliente…",
+          "international": "+"
         },
         "businessWide": "Acesso a toda a empresa",
         "findCustomer": "Buscar cliente",
         "scanHint": "Selecione Escanear para ler o código QR do cliente.",
         "scanLarge": "Escanear",
-        "insecure": "A câmera precisa de uma conexão segura (HTTPS). Digite o token do QR abaixo."
+        "insecure": "A câmera precisa de uma conexão segura (HTTPS). Digite o token do QR abaixo.",
+        "scanField": "Buscar cliente: escaneie ou digite o telefone",
+        "scanFieldHint": "Use um leitor conectado ou a câmera, ou digite o telefone do cliente com o código do país (por exemplo, +15551234567) e pressione Enter.",
+        "branchLabel": "Local",
+        "loggedInAs": "Você está conectado como",
+        "errors": {
+          "session": "Sua sessão terminou. Entre novamente para continuar.",
+          "permission": "Sua função não permite esta ação. Se precisar, solicite acesso a um gerente.",
+          "branch": "Você não tem autorização para este local. Escolha um local onde trabalha.",
+          "invalidQr": "Este código QR expirou, foi substituído ou não foi reconhecido. Peça ao cliente para atualizar o código QR dele.",
+          "rateLimited": "Tentativas demais. Aguarde um momento e tente novamente.",
+          "unavailable": "O serviço está indisponível agora. Nada foi registrado. Tente novamente em instantes.",
+          "memberNotFound": "Nenhum membro encontrado com este telefone. Confira o número ou escaneie o código QR do cliente.",
+          "lookupExpired": "Esta busca expirou. Busque o cliente novamente.",
+          "lookupThrottled": "Muitas buscas não encontraram membros. Aguarde alguns minutos ou escaneie o código QR do cliente.",
+          "lookupCap": "O limite de compras registradas por telefone foi atingido. Escaneie o código QR do cliente.",
+          "phoneCountryCode": "Digite o telefone com o código do país, por exemplo, +15551234567.",
+          "unrecognizedInput": "Escaneie um código QR ou digite um telefone."
+        },
+        "lookup": {
+          "identified": "Identificado pelo telefone",
+          "phoneUnverifiedNotice": "Telefone não verificado. Confirme o nome com o cliente antes de continuar.",
+          "purchaseHeading": "Validar compra e conceder progresso de fidelidade",
+          "amount": "Valor da compra",
+          "confirmPurchase": "Confirmar compra verificada",
+          "noPurchase": "Não é possível registrar compras para este vínculo de fidelidade.",
+          "redemptionNote": "Para entregar a recompensa, é necessário o código QR do cliente. Escaneie-o para resgatar uma recompensa.",
+          "done": "Ação concluída. Busque o cliente novamente antes de fazer outra ação."
+        },
+        "cashierAppLink": "App do caixa: abrir ou instalar, sessões e contas de caixa",
+        "card": {
+          "add": "Adicionar",
+          "redeem": "Resgatar",
+          "actionCompleted": "Ação concluída. O cartão foi atualizado. Leia novamente o código QR antes de registrar outra compra.",
+          "refreshRequired": "Ação concluída, mas não foi possível atualizar o cartão. Escaneie novamente para ver o saldo atual.",
+          "title": "Cartão de membro",
+          "points": "Saldo de pontos",
+          "visits": "Visitas",
+          "lastVisit": "Última visita: {date}",
+          "rewardsTitle": "Recompensas resgatáveis",
+          "noRewards": "Esta empresa ainda não configurou recompensas.",
+          "cost": "{count} pontos",
+          "ready": "Disponível para resgate",
+          "needMore": "Faltam {count} pontos",
+          "notMemberTitle": "Ainda não é membro",
+          "notMemberBody": "Este cliente ainda não aderiu ao programa da empresa. Peça a ele para escanear o código QR da empresa e entrar no programa. Depois escaneie novamente o código do cliente."
+        },
+        "earned": {
+          "title": "Recompensas conquistadas",
+          "hint": "Recompensas que este cliente conquistou. Entregue o item e depois toque no botão. Cada recompensa só pode ser entregue uma vez.",
+          "handOver": "Entregar",
+          "expires": "Use até {date}"
+        },
+        "cameraPolicy": "As configurações de segurança do app bloqueiam a câmera nesta página. Recarregue a página ou abra o leitor pelo menu e tente novamente.",
+        "continuation": {
+          "membership": "Vínculo de fidelidade com esta empresa: {status}",
+          "noActions": "Nenhuma ação é permitida para este vínculo.",
+          "purchaseTitle": "Validar compra e conceder progresso de fidelidade",
+          "purchaseHint": "Confirme somente uma compra realizada. O progresso é calculado pelas regras de fidelidade já adotadas pela empresa.",
+          "amount": "Valor da compra",
+          "confirmPurchase": "Confirmar compra verificada",
+          "rewardTitle": "Resgatar uma recompensa de fidelidade emitida",
+          "rewardCode": "Código de recompensa do cliente",
+          "reviewReward": "Conferir recompensa",
+          "reviewedReward": "Código da recompensa emitida: <machine>{code}</machine>. Pontos de fidelidade usados: {points}.",
+          "confirmReward": "Confirmar entrega da recompensa",
+          "orphanNote": "A regularização de recompensas não vinculadas é um processo separado e exige consentimento. Peça ao cliente que autorize expressamente o acesso. Este escaneamento não revela recompensas não vinculadas.",
+          "return": "Voltar ao atendimento",
+          "status": {
+            "active": "ativo",
+            "none": "inativo"
+          }
+        }
       },
       "redeem": {
         "title": "Confirmar um resgate",

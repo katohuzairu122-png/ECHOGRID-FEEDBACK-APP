@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "Msimbo wa simu wa nchi",
           "phonePlaceholder": "Andika nambari ya simu ya mteja",
-          "finding": "Inatafuta mteja…"
+          "finding": "Inatafuta mteja…",
+          "international": "+"
         },
         "businessWide": "Ufikiaji katika biashara nzima",
         "findCustomer": "Tafuta mteja",
         "scanHint": "Bonyeza Changanua ili kusoma msimbo wa QR wa mteja.",
         "scanLarge": "Changanua",
-        "insecure": "Kamera inahitaji muunganisho salama (HTTPS). Weka tokeni ya QR hapa chini."
+        "insecure": "Kamera inahitaji muunganisho salama (HTTPS). Weka tokeni ya QR hapa chini.",
+        "scanField": "Tafuta mteja: changanua au andika nambari ya simu",
+        "scanFieldHint": "Tumia kichanganuzi kilichounganishwa au kamera, au andika nambari ya simu ya mteja pamoja na msimbo wa nchi (kwa mfano +15551234567), kisha bonyeza Enter.",
+        "branchLabel": "Eneo",
+        "loggedInAs": "Umeingia kama",
+        "errors": {
+          "session": "Kipindi chako kimeisha. Ingia tena ili kuendelea.",
+          "permission": "Jukumu lako haliruhusu hatua hii. Mwombe meneja ruhusa ukihitaji.",
+          "branch": "Huna ruhusa ya kutumia eneo hili. Chagua eneo unalofanyia kazi.",
+          "invalidQr": "Msimbo huu wa QR umeisha muda, tayari umebadilishwa au hautambuliki. Mwombe mteja afungue upya msimbo wake wa QR.",
+          "rateLimited": "Majaribio ni mengi mno. Subiri kidogo kisha ujaribu tena.",
+          "unavailable": "Huduma haipatikani kwa sasa. Hakuna kilichorekodiwa. Jaribu tena baada ya muda mfupi.",
+          "memberNotFound": "Hakuna mwanachama aliyepatikana kwa nambari hii. Kagua nambari au changanua msimbo wa QR wa mteja.",
+          "lookupExpired": "Muda wa utafutaji huu umeisha. Tafuta mteja tena.",
+          "lookupThrottled": "Utafutaji mwingi haukupata mwanachama. Subiri dakika chache au changanua msimbo wa QR wa mteja.",
+          "lookupCap": "Kikomo cha ununuzi unaorekodiwa kwa nambari ya simu kimefikiwa. Badala yake changanua msimbo wa QR wa mteja.",
+          "phoneCountryCode": "Andika nambari ya simu pamoja na msimbo wa nchi, kwa mfano +15551234567.",
+          "unrecognizedInput": "Changanua msimbo wa QR au andika nambari ya simu."
+        },
+        "lookup": {
+          "identified": "Ametambuliwa kwa nambari ya simu",
+          "phoneUnverifiedNotice": "Nambari ya simu haijathibitishwa. Thibitisha jina la mteja naye kabla ya kuendelea.",
+          "purchaseHeading": "Hakiki ununuzi na rekodi maendeleo ya uaminifu",
+          "amount": "Kiasi cha ununuzi",
+          "confirmPurchase": "Thibitisha ununuzi uliohakikiwa",
+          "noPurchase": "Ununuzi hauwezi kurekodiwa kwa uanachama huu.",
+          "redemptionNote": "Kutoa zawadi kunahitaji msimbo wa QR wa mteja. Uchanganue ili kutumia zawadi.",
+          "done": "Hatua imekamilika. Tafuta mteja tena kabla ya kuchukua hatua nyingine."
+        },
+        "cashierAppLink": "Programu ya keshia: fungua au sakinisha, vipindi vya kuingia na akaunti za keshia",
+        "card": {
+          "add": "Ongeza",
+          "redeem": "Tumia zawadi",
+          "actionCompleted": "Hatua imekamilika. Kadi imesasishwa. Changanua tena msimbo wa QR kabla ya kurekodi ununuzi mwingine.",
+          "refreshRequired": "Hatua imekamilika, lakini kadi haikuweza kusasishwa. Changanua tena ili kuona salio la sasa.",
+          "title": "Kadi ya mwanachama",
+          "points": "Salio la pointi",
+          "visits": "Ziara",
+          "lastVisit": "Ziara ya mwisho: {date}",
+          "rewardsTitle": "Zawadi zinazoweza kutumiwa",
+          "noRewards": "Biashara hii bado haijaweka zawadi zozote.",
+          "cost": "Pointi {count}",
+          "ready": "Tayari kutumiwa",
+          "needMore": "Pointi {count} zaidi zinahitajika",
+          "notMemberTitle": "Bado si mwanachama",
+          "notMemberBody": "Mteja huyu bado hajajiunga na biashara hii. Mwombe achanganue msimbo wa QR wa biashara na ajiunge, kisha changanua tena msimbo wake wa QR."
+        },
+        "earned": {
+          "title": "Zawadi zilizopatikana",
+          "hint": "Zawadi ambazo mteja huyu amepata. Mpe bidhaa, kisha gusa kitufe. Kila zawadi inaweza kutolewa mara moja tu.",
+          "handOver": "Mkabidhi",
+          "expires": "Tumia kufikia {date}"
+        },
+        "cameraPolicy": "Mipangilio ya usalama ya programu imezuia kamera kwenye ukurasa huu. Pakia ukurasa upya au fungua kichanganuzi kutoka kwenye menyu, kisha ujaribu tena.",
+        "continuation": {
+          "membership": "Uanachama katika biashara hii: {status}",
+          "noActions": "Hakuna hatua zinazoruhusiwa kwa uanachama huu.",
+          "purchaseTitle": "Hakiki ununuzi na rekodi maendeleo ya uaminifu",
+          "purchaseHint": "Thibitisha ununuzi uliofanyika kweli. Maendeleo huhesabiwa kulingana na sera ya uaminifu iliyopo ya biashara.",
+          "amount": "Kiasi cha ununuzi",
+          "confirmPurchase": "Thibitisha ununuzi uliohakikiwa",
+          "rewardTitle": "Tumia zawadi ya uaminifu iliyotolewa",
+          "rewardCode": "Msimbo wa zawadi wa mteja",
+          "reviewReward": "Kagua zawadi",
+          "reviewedReward": "Msimbo wa zawadi iliyotolewa: <machine>{code}</machine>. Pointi za uaminifu zilizotumika: {points}.",
+          "confirmReward": "Thibitisha kwamba zawadi imetolewa",
+          "orphanNote": "Kushughulikia zawadi ambazo hazijaunganishwa ni mchakato tofauti unaohitaji ridhaa. Mwombe mteja atoe ruhusa ya wazi ya kuzifikia. Uchanganuzi huu hauonyeshi zawadi hizo.",
+          "return": "Rudi kuhudumia wateja",
+          "status": {
+            "active": "unatumika",
+            "none": "hautumiki"
+          }
+        }
       },
       "redeem": {
         "title": "Thibitisha matumizi ya zawadi",

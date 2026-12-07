@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "国家或地区电话区号",
           "phonePlaceholder": "输入顾客的电话号码",
-          "finding": "正在查找顾客…"
+          "finding": "正在查找顾客…",
+          "international": "+"
         },
         "businessWide": "商家范围内的访问权限",
         "findCustomer": "查找顾客",
         "scanHint": "选择“扫描”以扫描顾客的二维码。",
         "scanLarge": "扫描",
-        "insecure": "摄像头需要安全连接（HTTPS）。请在下方输入二维码令牌。"
+        "insecure": "摄像头需要安全连接（HTTPS）。请在下方输入二维码令牌。",
+        "scanField": "查找顾客：扫描或输入电话号码",
+        "scanFieldHint": "使用已连接的扫描设备或摄像头，或输入带国家或地区区号的顾客电话号码（例如 +15551234567），然后按回车键。",
+        "branchLabel": "服务地点",
+        "loggedInAs": "当前登录身份",
+        "errors": {
+          "session": "会话已结束。请重新登录后继续。",
+          "permission": "你的角色无权执行此操作。如有需要，请向经理申请权限。",
+          "branch": "你无权在此地点提供服务。请选择你工作的地点。",
+          "invalidQr": "此二维码已过期、已被替换或无法识别。请顾客刷新二维码。",
+          "rateLimited": "尝试次数过多，请稍等片刻再试。",
+          "unavailable": "服务暂时不可用，未记录任何操作。请稍后重试。",
+          "memberNotFound": "没有找到使用此电话号码的会员。请检查号码，或扫描顾客的二维码。",
+          "lookupExpired": "本次查询已过期。请重新查找顾客。",
+          "lookupThrottled": "多次查询未找到会员。请等待几分钟，或扫描顾客的二维码。",
+          "lookupCap": "通过电话号码录入的消费已达上限。请改为扫描顾客的二维码。",
+          "phoneCountryCode": "请输入带国家或地区区号的电话号码，例如 +15551234567。",
+          "unrecognizedInput": "请扫描二维码或输入电话号码。"
+        },
+        "lookup": {
+          "identified": "已通过电话号码识别",
+          "phoneUnverifiedNotice": "电话号码未经验证。继续前请向顾客核实姓名。",
+          "purchaseHeading": "核验消费并记入会员进度",
+          "amount": "消费金额",
+          "confirmPurchase": "确认已核验的消费",
+          "noPurchase": "此会员资格不支持记录消费。",
+          "redemptionNote": "交付奖励需要顾客的二维码。请扫描后核销奖励。",
+          "done": "操作已完成。如需执行其他操作，请重新查找顾客。"
+        },
+        "cashierAppLink": "收银应用：打开或安装、登录会话和收银员账号",
+        "card": {
+          "add": "添加",
+          "redeem": "兑换",
+          "actionCompleted": "操作已完成，会员卡已更新。记录下一笔消费前，请重新扫描二维码。",
+          "refreshRequired": "操作已完成，但无法更新会员卡。请重新扫描以查看当前余额。",
+          "title": "会员卡",
+          "points": "积分余额",
+          "visits": "到店次数",
+          "lastVisit": "最近到店：{date}",
+          "rewardsTitle": "可兑换奖励",
+          "noRewards": "此商家尚未设置任何奖励。",
+          "cost": "{count} 积分",
+          "ready": "可兑换",
+          "needMore": "还需 {count} 积分",
+          "notMemberTitle": "尚未成为会员",
+          "notMemberBody": "此顾客尚未加入该商家的会员计划。请让顾客扫描商家二维码并加入，然后重新扫描顾客的二维码。"
+        },
+        "earned": {
+          "title": "已获得的奖励",
+          "hint": "此顾客已获得的奖励。请先交付物品，再点击按钮。每项奖励只能交付一次。",
+          "handOver": "交付",
+          "expires": "请在 {date} 前使用"
+        },
+        "cameraPolicy": "应用的安全设置禁止在此页面使用摄像头。请重新加载页面，或从菜单打开扫描工具后重试。",
+        "continuation": {
+          "membership": "在此商家的会员资格：{status}",
+          "noActions": "此会员资格没有可执行的操作。",
+          "purchaseTitle": "核验消费并记入会员进度",
+          "purchaseHint": "请确认实际发生的消费。进度按商家现行会员规则计算。",
+          "amount": "消费金额",
+          "confirmPurchase": "确认已核验的消费",
+          "rewardTitle": "核销已发放的会员奖励",
+          "rewardCode": "顾客的奖励兑换码",
+          "reviewReward": "核对奖励",
+          "reviewedReward": "已发放奖励的兑换码：<machine>{code}</machine>。使用的会员积分：{points}。",
+          "confirmReward": "确认奖励已交付",
+          "orphanNote": "未关联奖励的结算是单独的流程，需要顾客同意。请顾客明确授权访问。此次扫描不会显示未关联的奖励。",
+          "return": "返回顾客服务",
+          "status": {
+            "active": "有效",
+            "none": "未生效"
+          }
+        }
       },
       "redeem": {
         "title": "确认核销",

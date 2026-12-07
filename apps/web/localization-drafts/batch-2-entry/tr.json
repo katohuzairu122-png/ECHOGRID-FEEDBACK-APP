@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "Ülke telefon kodu",
           "phonePlaceholder": "Müşterinin telefon numarasını girin",
-          "finding": "Müşteri aranıyor…"
+          "finding": "Müşteri aranıyor…",
+          "international": "+"
         },
         "businessWide": "İşletme genelinde erişim",
         "findCustomer": "Müşteriyi bul",
         "scanHint": "Müşterinin QR kodunu taramak için Tara’yı seçin.",
         "scanLarge": "Tara",
-        "insecure": "Kamera güvenli (HTTPS) bağlantı gerektirir. QR belirtecini aşağıya girin."
+        "insecure": "Kamera güvenli (HTTPS) bağlantı gerektirir. QR belirtecini aşağıya girin.",
+        "scanField": "Müşteri bul: kod tarayın veya telefon numarasını girin",
+        "scanFieldHint": "Bağlı bir tarayıcıyı veya kamerayı kullanın ya da müşterinin telefon numarasını ülke koduyla birlikte yazın (örneğin +15551234567), ardından Enter tuşuna basın.",
+        "branchLabel": "Konum",
+        "loggedInAs": "Oturum açan",
+        "errors": {
+          "session": "Oturumunuz sona erdi. Devam etmek için yeniden oturum açın.",
+          "permission": "Rolünüz bu işleme izin vermiyor. Gerekiyorsa yöneticinizden izin isteyin.",
+          "branch": "Bu konum için yetkiniz yok. Çalıştığınız bir konumu seçin.",
+          "invalidQr": "Bu QR kodunun süresi dolmuş, kod değiştirilmiş veya tanınmıyor. Müşteriden QR kodunu yenilemesini isteyin.",
+          "rateLimited": "Çok fazla deneme. Biraz bekleyip tekrar deneyin.",
+          "unavailable": "Hizmet şu anda kullanılamıyor. Hiçbir kayıt yapılmadı. Birazdan tekrar deneyin.",
+          "memberNotFound": "Bu telefon numarasıyla eşleşen üye bulunamadı. Numarayı kontrol edin veya müşterinin QR kodunu tarayın.",
+          "lookupExpired": "Bu sorgunun süresi doldu. Müşteriyi yeniden arayın.",
+          "lookupThrottled": "Çok sayıda sorguda üye bulunamadı. Birkaç dakika bekleyin veya müşterinin QR kodunu tarayın.",
+          "lookupCap": "Telefon numarasıyla kaydedilen alışveriş sınırına ulaşıldı. Bunun yerine müşterinin QR kodunu tarayın.",
+          "phoneCountryCode": "Telefon numarasını ülke koduyla girin; örneğin +15551234567.",
+          "unrecognizedInput": "QR kodunu tarayın veya telefon numarası girin."
+        },
+        "lookup": {
+          "identified": "Telefonla tanımlandı",
+          "phoneUnverifiedNotice": "Telefon doğrulanmadı. Devam etmeden önce müşterinin adını kendisine doğrulatın.",
+          "purchaseHeading": "Alışverişi doğrula ve sadakat ilerlemesini işle",
+          "amount": "Alışveriş tutarı",
+          "confirmPurchase": "Doğrulanmış alışverişi onayla",
+          "noPurchase": "Bu üyelik için alışveriş kaydedilemez.",
+          "redemptionNote": "Ödülü teslim etmek için müşterinin QR kodu gerekir. Ödülü kullanmak için kodu tarayın.",
+          "done": "İşlem tamamlandı. Başka bir işlem yapmadan önce müşteriyi yeniden arayın."
+        },
+        "cashierAppLink": "Kasa uygulaması: aç veya yükle, oturumlar ve kasa hesapları",
+        "card": {
+          "add": "Ekle",
+          "redeem": "Kullan",
+          "actionCompleted": "İşlem tamamlandı. Kart güncellendi. Yeni bir alışverişten önce QR kodunu yeniden tarayın.",
+          "refreshRequired": "İşlem tamamlandı ancak kart güncellenemedi. Güncel bakiyeyi görmek için yeniden tarayın.",
+          "title": "Üye kartı",
+          "points": "Puan bakiyesi",
+          "visits": "Ziyaretler",
+          "lastVisit": "Son ziyaret: {date}",
+          "rewardsTitle": "Kullanılabilir ödüller",
+          "noRewards": "Bu işletme henüz ödül tanımlamadı.",
+          "cost": "{count} puan",
+          "ready": "Kullanıma hazır",
+          "needMore": "{count} puan daha gerekiyor",
+          "notMemberTitle": "Henüz üye değil",
+          "notMemberBody": "Bu müşteri işletmeye henüz katılmamış. İşletmenin QR kodunu tarayıp katılmasını isteyin, ardından müşterinin QR kodunu tekrar tarayın."
+        },
+        "earned": {
+          "title": "Kazanılan ödüller",
+          "hint": "Bu müşterinin kazandığı ödüller. Ürünü teslim edin, ardından düğmeye dokunun. Her ödül yalnızca bir kez teslim edilebilir.",
+          "handOver": "Teslim et",
+          "expires": "Son kullanım: {date}"
+        },
+        "cameraPolicy": "Uygulamanın güvenlik ayarları bu sayfada kamerayı engelliyor. Sayfayı yenileyin veya tarayıcıyı menüden açıp tekrar deneyin.",
+        "continuation": {
+          "membership": "Bu işletmedeki üyelik: {status}",
+          "noActions": "Bu üyelik için izin verilen işlem yok.",
+          "purchaseTitle": "Alışverişi doğrula ve sadakat ilerlemesini işle",
+          "purchaseHint": "Gerçekleşmiş bir alışverişi onaylayın. İlerleme, işletmenin mevcut sadakat kurallarına göre hesaplanır.",
+          "amount": "Alışveriş tutarı",
+          "confirmPurchase": "Doğrulanmış alışverişi onayla",
+          "rewardTitle": "Düzenlenmiş sadakat ödülünü kullan",
+          "rewardCode": "Müşterinin ödül kodu",
+          "reviewReward": "Ödülü kontrol et",
+          "reviewedReward": "Düzenlenen ödülün kodu: <machine>{code}</machine>. Kullanılan sadakat puanı: {points}.",
+          "confirmReward": "Ödül teslimini onayla",
+          "orphanNote": "Üyelikle ilişkilendirilmemiş ödüllerin mutabakatı, onay gerektiren ayrı bir işlemdir. Müşteriden erişime açıkça izin vermesini isteyin. Bu tarama üyelikle ilişkilendirilmemiş ödülleri göstermez.",
+          "return": "Hizmete dön",
+          "status": {
+            "active": "etkin",
+            "none": "etkin değil"
+          }
+        }
       },
       "redeem": {
         "title": "Ödül kullanımını onayla",

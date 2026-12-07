@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "Country code ng telepono",
           "phonePlaceholder": "Ilagay ang numero ng telepono ng customer",
-          "finding": "Hinahanap ang customer…"
+          "finding": "Hinahanap ang customer…",
+          "international": "+"
         },
         "businessWide": "Access sa buong negosyo",
         "findCustomer": "Hanapin ang customer",
         "scanHint": "Pindutin ang I-scan para basahin ang QR code ng customer.",
         "scanLarge": "I-scan",
-        "insecure": "Kailangan ng camera ng secure na koneksyon (HTTPS). Ilagay ang QR token sa ibaba."
+        "insecure": "Kailangan ng camera ng secure na koneksyon (HTTPS). Ilagay ang QR token sa ibaba.",
+        "scanField": "Hanapin ang customer: mag-scan o maglagay ng numero",
+        "scanFieldHint": "Gumamit ng nakakonektang scanner o camera, o i-type ang numero ng customer kasama ang country code (halimbawa +15551234567), saka pindutin ang Enter.",
+        "branchLabel": "Lokasyon",
+        "loggedInAs": "Naka-sign in ka bilang",
+        "errors": {
+          "session": "Tapos na ang sesyon mo. Mag-sign in ulit para magpatuloy.",
+          "permission": "Hindi pinapayagan ng tungkulin mo ang aksyong ito. Humingi ng pahintulot sa manager kung kailangan.",
+          "branch": "Wala kang pahintulot para sa lokasyong ito. Pumili ng lokasyon kung saan ka nagtatrabaho.",
+          "invalidQr": "Nag-expire na, napalitan na, o hindi nakilala ang QR code na ito. Sabihin sa customer na i-refresh ang QR code niya.",
+          "rateLimited": "Napakaraming pagsubok. Maghintay sandali at subukan ulit.",
+          "unavailable": "Hindi available ang serbisyo ngayon. Walang naitala. Subukan ulit maya-maya.",
+          "memberNotFound": "Walang miyembrong nahanap gamit ang numerong ito. Suriin ang numero o i-scan ang QR code ng customer.",
+          "lookupExpired": "Nag-expire na ang paghahanap na ito. Hanapin ulit ang customer.",
+          "lookupThrottled": "Napakaraming paghahanap ang walang nahanap na miyembro. Maghintay nang ilang minuto o i-scan ang QR code ng customer.",
+          "lookupCap": "Naabot na ang limitasyon sa mga pagbiling itinatala gamit ang numero ng telepono. I-scan na lang ang QR code ng customer.",
+          "phoneCountryCode": "Ilagay ang numero kasama ang country code, halimbawa +15551234567.",
+          "unrecognizedInput": "Mag-scan ng QR code o maglagay ng numero ng telepono."
+        },
+        "lookup": {
+          "identified": "Nakilala gamit ang numero ng telepono",
+          "phoneUnverifiedNotice": "Hindi beripikado ang numero. Kumpirmahin sa customer ang pangalan niya bago magpatuloy.",
+          "purchaseHeading": "Beripikahin ang binili at itala ang loyalty progress",
+          "amount": "Halaga ng binili",
+          "confirmPurchase": "Kumpirmahin ang napatunayang pagbili",
+          "noPurchase": "Hindi puwedeng magtala ng pagbili para sa membership na ito.",
+          "redemptionNote": "Kailangan ang QR code ng customer para maibigay ang reward. I-scan ito para mag-redeem.",
+          "done": "Tapos na ang aksyon. Hanapin ulit ang customer bago gumawa ng panibagong aksyon."
+        },
+        "cashierAppLink": "App ng cashier: buksan o i-install, mga sesyon at account ng cashier",
+        "card": {
+          "add": "Idagdag",
+          "redeem": "I-redeem",
+          "actionCompleted": "Tapos na ang aksyon. Na-update na ang card. I-scan ulit ang QR code bago magtala ng isa pang pagbili.",
+          "refreshRequired": "Tapos na ang aksyon, pero hindi na-update ang card. I-scan ulit para makita ang kasalukuyang balanse.",
+          "title": "Card ng miyembro",
+          "points": "Balanse ng puntos",
+          "visits": "Mga pagbisita",
+          "lastVisit": "Huling pagbisita: {date}",
+          "rewardsTitle": "Mga reward na puwedeng i-redeem",
+          "noRewards": "Wala pang naka-set na reward ang negosyong ito.",
+          "cost": "{count} na puntos",
+          "ready": "Puwede nang i-redeem",
+          "needMore": "Kailangan pa ng {count} na puntos",
+          "notMemberTitle": "Hindi pa miyembro",
+          "notMemberBody": "Hindi pa sumasali sa negosyong ito ang customer. Ipaki-scan sa kanya ang QR code ng negosyo at pasalihin siya, saka i-scan ulit ang QR code niya."
+        },
+        "earned": {
+          "title": "Mga nakuhang reward",
+          "hint": "Mga reward na nakamit ng customer na ito. Ibigay muna ang item, saka pindutin ang button. Isang beses lang puwedeng ibigay ang bawat reward.",
+          "handOver": "Ibigay",
+          "expires": "Gamitin hanggang {date}"
+        },
+        "cameraPolicy": "Naka-block ang camera sa pahinang ito dahil sa mga setting ng seguridad ng app. I-reload ang pahina o buksan ang scanner sa menu, saka subukan ulit.",
+        "continuation": {
+          "membership": "Membership sa negosyong ito: {status}",
+          "noActions": "Walang aksyong pinapayagan para sa membership na ito.",
+          "purchaseTitle": "Beripikahin ang binili at itala ang loyalty progress",
+          "purchaseHint": "Kumpirmahin lang ang pagbiling talagang nangyari. Kinukuwenta ang progress ayon sa umiiral na loyalty policy ng negosyo.",
+          "amount": "Halaga ng binili",
+          "confirmPurchase": "Kumpirmahin ang napatunayang pagbili",
+          "rewardTitle": "I-redeem ang naisyung loyalty reward",
+          "rewardCode": "Code ng reward ng customer",
+          "reviewReward": "Suriin ang reward",
+          "reviewedReward": "Code ng naisyung reward: <machine>{code}</machine>. Loyalty points na ginamit: {points}.",
+          "confirmReward": "Kumpirmahing naibigay na ang reward",
+          "orphanNote": "Hiwalay ang pag-aayos ng mga reward na hindi naka-link at kailangan dito ang pahintulot. Humingi ng tahasang pahintulot sa customer bago i-access ang mga ito. Hindi ipinapakita ng scan na ito ang mga reward na iyon.",
+          "return": "Bumalik sa pag-asikaso",
+          "status": {
+            "active": "aktibo",
+            "none": "hindi aktibo"
+          }
+        }
       },
       "redeem": {
         "title": "Kumpirmahin ang pag-redeem",

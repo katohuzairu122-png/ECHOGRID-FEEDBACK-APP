@@ -449,13 +449,86 @@
         "counter": {
           "callingCode": "Ländervorwahl",
           "phonePlaceholder": "Telefonnummer des Kunden eingeben",
-          "finding": "Kunde wird gesucht…"
+          "finding": "Kunde wird gesucht…",
+          "international": "+"
         },
         "businessWide": "Zugriff auf das gesamte Unternehmen",
         "findCustomer": "Kunden suchen",
         "scanHint": "Wähle „Scannen“, um den QR-Code des Kunden zu scannen.",
         "scanLarge": "Scannen",
-        "insecure": "Die Kamera benötigt eine sichere HTTPS-Verbindung. Gib unten das QR-Token ein."
+        "insecure": "Die Kamera benötigt eine sichere HTTPS-Verbindung. Gib unten das QR-Token ein.",
+        "scanField": "Kunden suchen: scannen oder Telefonnummer eingeben",
+        "scanFieldHint": "Nutze einen angeschlossenen Scanner oder die Kamera. Du kannst auch die Telefonnummer des Kunden mit Ländervorwahl (z. B. +15551234567) eingeben und die Eingabetaste drücken.",
+        "branchLabel": "Standort",
+        "loggedInAs": "Angemeldet als",
+        "errors": {
+          "session": "Deine Sitzung ist beendet. Melde dich erneut an, um fortzufahren.",
+          "permission": "Deine Rolle erlaubt dies nicht. Bitte bei Bedarf deine Leitung um Zugriff.",
+          "branch": "Du bist für diesen Standort nicht berechtigt. Wähle einen Standort, an dem du arbeitest.",
+          "invalidQr": "Dieser QR-Code ist abgelaufen, wurde bereits ersetzt oder wird nicht erkannt. Bitte den Kunden, seinen QR-Code zu aktualisieren.",
+          "rateLimited": "Zu viele Versuche. Warte kurz und versuche es erneut.",
+          "unavailable": "Der Dienst ist gerade nicht verfügbar. Es wurde nichts erfasst. Versuche es gleich erneut.",
+          "memberNotFound": "Unter dieser Telefonnummer wurde kein Mitglied gefunden. Prüfe die Nummer oder scanne den QR-Code des Kunden.",
+          "lookupExpired": "Diese Suche ist abgelaufen. Suche erneut nach dem Kunden.",
+          "lookupThrottled": "Zu viele Suchen ohne Treffer. Warte einige Minuten oder scanne den QR-Code des Kunden.",
+          "lookupCap": "Das Limit für per Telefonnummer erfasste Käufe ist erreicht. Scanne stattdessen den QR-Code des Kunden.",
+          "phoneCountryCode": "Gib die Telefonnummer mit Ländervorwahl ein, z. B. +15551234567.",
+          "unrecognizedInput": "Scanne einen QR-Code oder gib eine Telefonnummer ein."
+        },
+        "lookup": {
+          "identified": "Über Telefonnummer identifiziert",
+          "phoneUnverifiedNotice": "Telefonnummer nicht verifiziert. Frage den Kunden nach seinem Namen, bevor du fortfährst.",
+          "purchaseHeading": "Kauf prüfen und Treuefortschritt gutschreiben",
+          "amount": "Kaufbetrag",
+          "confirmPurchase": "Geprüften Kauf bestätigen",
+          "noPurchase": "Für diese Mitgliedschaft sind keine Käufe möglich.",
+          "redemptionNote": "Für die Übergabe einer Prämie brauchst du den QR-Code des Kunden. Scanne ihn, um eine Prämie einzulösen.",
+          "done": "Aktion abgeschlossen. Suche den Kunden vor einer weiteren Aktion erneut."
+        },
+        "cashierAppLink": "Kassen-App: öffnen oder installieren, Sitzungen und Kassiererkonten verwalten",
+        "card": {
+          "add": "Hinzufügen",
+          "redeem": "Einlösen",
+          "actionCompleted": "Aktion abgeschlossen. Die Karte wurde aktualisiert. Scanne den QR-Code erneut, bevor du einen weiteren Kauf erfasst.",
+          "refreshRequired": "Aktion abgeschlossen, aber die Karte konnte nicht aktualisiert werden. Scanne erneut, um den aktuellen Stand zu sehen.",
+          "title": "Mitgliedskarte",
+          "points": "Punktestand",
+          "visits": "Besuche",
+          "lastVisit": "Letzter Besuch: {date}",
+          "rewardsTitle": "Einlösbare Prämien",
+          "noRewards": "Dieses Unternehmen hat noch keine Prämien eingerichtet.",
+          "cost": "{count} Punkte",
+          "ready": "Einlösbar",
+          "needMore": "Noch {count} Punkte nötig",
+          "notMemberTitle": "Noch kein Mitglied",
+          "notMemberBody": "Dieser Kunde ist dem Unternehmen noch nicht beigetreten. Bitte ihn, den QR-Code des Unternehmens zu scannen und beizutreten. Scanne dann seinen QR-Code erneut."
+        },
+        "earned": {
+          "title": "Verdiente Prämien",
+          "hint": "Diese Prämien hat der Kunde verdient. Übergib den Artikel und tippe dann auf die Schaltfläche. Jede Prämie kann nur einmal ausgegeben werden.",
+          "handOver": "Übergeben",
+          "expires": "Einlösbar bis {date}"
+        },
+        "cameraPolicy": "Die Sicherheitseinstellungen der App blockieren die Kamera auf dieser Seite. Lade die Seite neu oder öffne den Scanner im Menü und versuche es erneut.",
+        "continuation": {
+          "membership": "Mitgliedschaft bei diesem Unternehmen: {status}",
+          "noActions": "Für diese Mitgliedschaft sind keine Aktionen zulässig.",
+          "purchaseTitle": "Kauf prüfen und Treuefortschritt gutschreiben",
+          "purchaseHint": "Bestätige nur einen tatsächlich getätigten Kauf. Der Fortschritt wird nach den bestehenden Treueregeln des Unternehmens berechnet.",
+          "amount": "Kaufbetrag",
+          "confirmPurchase": "Geprüften Kauf bestätigen",
+          "rewardTitle": "Ausgegebene Treueprämie einlösen",
+          "rewardCode": "Prämiencode des Kunden",
+          "reviewReward": "Prämie prüfen",
+          "reviewedReward": "Ausgegebener Prämiencode: <machine>{code}</machine>. Verwendete Treuepunkte: {points}.",
+          "confirmReward": "Übergabe der Prämie bestätigen",
+          "orphanNote": "Die Abwicklung nicht zugeordneter Prämien ist ein separater Vorgang und erfordert Zustimmung. Bitte den Kunden, den Zugriff ausdrücklich zu erlauben. Dieser Scan zeigt keine nicht zugeordneten Prämien an.",
+          "return": "Zurück zum Service",
+          "status": {
+            "active": "aktiv",
+            "none": "nicht aktiv"
+          }
+        }
       },
       "redeem": {
         "title": "Einlösung bestätigen",

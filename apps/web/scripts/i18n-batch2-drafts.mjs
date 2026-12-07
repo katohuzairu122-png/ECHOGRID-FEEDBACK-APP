@@ -20,7 +20,10 @@ const scripts = {
 const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
+const staffServe = 'loyalty.staff.serve';
+const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const numericCopy = new Set([
+  `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
   'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
   `${customer}.emailAuth.sentDescription`, `${customer}.login.phoneHint`,
@@ -28,6 +31,12 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  [`${staffServe}.card.lastVisit`, 'date'],
+  [`${staffServe}.card.cost`, 'count'],
+  [`${staffServe}.card.needMore`, 'count'],
+  [`${staffServe}.continuation.membership`, 'status'],
+  [`${staffServe}.continuation.reviewedReward`, 'machineReward'],
+  [`${staffServe}.earned.expires`, 'date'],
   [`${customer}.emailAuth.passwordHint`, 'min'],
   [`${customer}.emailAuth.errors.password_too_short`, 'min'],
   [`${customer}.accountRecovery.holdUntil`, 'date'],
@@ -86,6 +95,12 @@ function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
   if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
+  if (contract === 'machineReward') {
+    const code = '<machine>{code}</machine>';
+    if (!value.includes(code) || !value.includes('{points}')
+      || value.includes(`'${code}`) || value.includes("'{points}")) return false;
+    return plainText.test(value.replace(code, '').replace('{points}', ''));
+  }
   if (contract === 'legalLinks') {
     let text = value;
     for (const tag of ['terms', 'privacy']) {
@@ -123,6 +138,10 @@ export function validateDraft(locale, draft, source) {
         errors.push(`${locale}:${key}: missing or blank message`);
         continue;
       }
+      if (invariantSymbols.has(key)) {
+        if (original !== invariantSymbols.get(key) || value !== original) errors.push(`${locale}:${key}: invariant symbol changed`);
+        continue;
+      }
       if (!validCopy(key, original, 'en')) errors.push(`en:${key}: source does not match the offline message contract`);
       if (!validCopy(key, value, locale)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
@@ -143,15 +162,6 @@ function readEnglish() {
   ]));
 }
 
-// Serve entry is reviewed separately from purchase, membership and reward continuation.
-const serviceEntryKeys = [
-  'title', 'subtitle', 'scan', 'stop', 'scanning', 'unsupported', 'cameraDenied',
-  'cameraRequesting', 'cameraMissing', 'cameraUnavailable', 'viewfinder', 'businessWide',
-  'findCustomer', 'scanHint', 'scanLarge', 'insecure',
-];
-const serviceCounterKeys = ['callingCode', 'phonePlaceholder', 'finding'];
-const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source[key]]));
-
 export function readEntryReview() {
   const messages = readEnglish();
   const scoped = { common: {
@@ -167,8 +177,7 @@ export function readEntryReview() {
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
   }, staff: {
-    serve: { ...pick(messages.loyalty.staff.serve, serviceEntryKeys),
-      counter: pick(messages.loyalty.staff.serve.counter, serviceCounterKeys) },
+    serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
@@ -239,7 +248,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
-    if (contract === 'count') sample = sample.replace('{count}', '<bdi>5</bdi>');
+    if (contract === 'count') sample = sample.replace('{count}', `<bdi>${escape(new Intl.NumberFormat(locale).format(5))}</bdi>`);
     if (contract === 'countPlural') {
       const parsed = parseCountPlural(value, locale);
       if (parsed) {
@@ -250,6 +259,12 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
     if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
+    if (contract === 'status') sample = sample.replace('{status}', `<bdi>${escape(messages.continuation.status.active)}</bdi>`);
+    if (contract === 'machineReward') {
+      sample = sample.replace('&lt;machine&gt;{code}&lt;/machine&gt;', '<bdi dir="ltr">DEMO-R48Q</bdi>')
+        .replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    }
+    if (prefix === staffServe) sample = sample.replace('+15551234567', '<bdi dir="ltr">+15551234567</bdi>');
     if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
@@ -359,7 +374,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.redeem, 'cashier.redeem', 'data-cashier-redeem-copy', draft.cashier.redeem.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
-      <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-entry-copy', draft.loyalty.staff.serve.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
