@@ -58,7 +58,16 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.phoneHint`, `${customer}.phoneVerify.codeDescription`,
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
+const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${programme}.stamps.count`, ['stamps', 'threshold']],
+  [`${programme}.stamps.reward`, 'reward'],
+  [`${programme}.stamps.expires`, 'date'],
+  [`${programme}.stamps.completed`, 'count'],
+  [`${programme}.points.count`, ['points', 'target']],
+  [`${programme}.points.reward`, 'reward'],
+  [`${programme}.points.rewardAll`, 'reward'],
+  [`${programme}.points.figure`, 'points'],
   [`${customer}.businessDashboard.points`, 'points'],
   [`${customer}.businessDashboard.progressToNextTier`, ['remaining', 'tierName']],
   [`${customer}.businessDashboard.membership.leavePrompt`, 'business'],
@@ -246,7 +255,13 @@ export function readEntryReview() {
     profile: messages.loyalty.customer.profile,
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
-    businessDashboard: Object.fromEntries(Object.entries(messages.loyalty.customer.businessDashboard).filter(([key]) => key !== 'programme')),
+    businessDashboard: {
+      ...Object.fromEntries(Object.entries(messages.loyalty.customer.businessDashboard).filter(([key]) => key !== 'programme')),
+      programme: {
+        stamps: messages.loyalty.customer.businessDashboard.programme.stamps,
+        points: messages.loyalty.customer.businessDashboard.programme.points,
+      },
+    },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
@@ -355,7 +370,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        value: 3, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        stamps: 3, threshold: 8, points: 25, value: 3, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {

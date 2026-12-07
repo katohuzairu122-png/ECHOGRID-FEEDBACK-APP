@@ -756,6 +756,33 @@
           "leaveError": "Não foi possível sair agora. Tente novamente.",
           "leftNotice": "Você saiu deste programa de fidelidade. Seus pontos foram guardados e voltarão se você participar novamente escaneando o código QR da empresa.",
           "inactiveNotice": "Sua participação nesta empresa não está ativa, por isso as recompensas não estão disponíveis. Entre em contato com a empresa."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Seu cartão expirou. A próxima compra inicia um novo cartão.",
+            "count": "{stamps} de {threshold} carimbos",
+            "reward": "Complete o cartão para ganhar: {reward}",
+            "expires": "Carimbos válidos até {date}",
+            "completed": "Cartões completados: {count}",
+            "state": {
+              "new": "Comece a juntar carimbos",
+              "in_progress": "Juntando carimbos",
+              "reward_ready": "Recompensa disponível para resgate",
+              "redeemed": "Recompensa recebida"
+            }
+          },
+          "points": {
+            "count": "{points} de {target} pontos",
+            "reward": "Próxima recompensa: {reward}",
+            "rewardAll": "Todas as recompensas foram desbloqueadas: {reward}",
+            "state": {
+              "new": "Comece a ganhar pontos",
+              "in_progress": "Acumulando pontos",
+              "reward_ready": "Recompensa disponível para resgate",
+              "redeemed": "Recompensa recebida"
+            },
+            "figure": "Total de pontos: {points}"
+          }
         }
       }
     },

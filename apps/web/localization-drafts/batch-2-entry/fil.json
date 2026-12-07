@@ -756,6 +756,33 @@
           "leaveError": "Hindi ka makaalis sa ngayon. Subukan muli.",
           "leftNotice": "Umalis ka na sa loyalty program na ito. Nakatago ang iyong mga puntos at ibabalik ang mga ito kapag sumali kang muli sa pamamagitan ng pag-scan sa QR code ng negosyo.",
           "inactiveNotice": "Hindi aktibo ang pagiging miyembro mo sa negosyong ito, kaya walang makukuhang gantimpala. Makipag-ugnayan sa negosyo."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Nag-expire na ang card mo. Magsisimula ang bagong card sa susunod mong pagbili.",
+            "count": "Mga stamp: {stamps} sa {threshold}",
+            "reward": "Kumpletuhin ang card para makuha ito: {reward}",
+            "expires": "May bisa ang mga stamp hanggang {date}",
+            "completed": "Mga nakumpletong card: {count}",
+            "state": {
+              "new": "Magsimulang mangolekta ng mga stamp",
+              "in_progress": "Nangongolekta ng mga stamp",
+              "reward_ready": "Handa nang kunin ang gantimpala",
+              "redeemed": "Natanggap na ang gantimpala"
+            }
+          },
+          "points": {
+            "count": "Mga puntos: {points} sa {target}",
+            "reward": "Susunod na gantimpala: {reward}",
+            "rewardAll": "Puwede nang kunin ang lahat ng gantimpala: {reward}",
+            "state": {
+              "new": "Magsimulang mag-ipon ng mga puntos",
+              "in_progress": "Nag-iipon ng mga puntos",
+              "reward_ready": "Handa nang kunin ang gantimpala",
+              "redeemed": "Natanggap na ang gantimpala"
+            },
+            "figure": "Kabuuang puntos: {points}"
+          }
         }
       }
     },

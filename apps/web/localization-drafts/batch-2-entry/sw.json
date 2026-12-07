@@ -756,6 +756,33 @@
           "leaveError": "Imeshindikana kuondoka kwa sasa. Jaribu tena.",
           "leftNotice": "Umeondoka kwenye programu hii ya uaminifu. Pointi zako zimehifadhiwa. Utazipata tena ukijiunga upya kwa kuchanganua msimbo wa QR wa biashara.",
           "inactiveNotice": "Uanachama wako katika biashara hii hautumiki kwa sasa, kwa hivyo huwezi kupata zawadi. Tafadhali wasiliana na biashara."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Muda wa kadi yako umeisha. Ununuzi unaofuata utaanzisha kadi mpya.",
+            "count": "Stempu {stamps} kati ya {threshold}",
+            "reward": "Kamilisha kadi ili upate: {reward}",
+            "expires": "Stempu ni halali hadi {date}",
+            "completed": "Kadi zilizokamilishwa: {count}",
+            "state": {
+              "new": "Anza kukusanya stempu",
+              "in_progress": "Unakusanya stempu",
+              "reward_ready": "Zawadi iko tayari",
+              "redeemed": "Zawadi imepokelewa"
+            }
+          },
+          "points": {
+            "count": "Pointi {points} kati ya {target}",
+            "reward": "Zawadi inayofuata: {reward}",
+            "rewardAll": "Zawadi zote sasa zinapatikana: {reward}",
+            "state": {
+              "new": "Anza kupata pointi",
+              "in_progress": "Unapata pointi",
+              "reward_ready": "Zawadi iko tayari",
+              "redeemed": "Zawadi imepokelewa"
+            },
+            "figure": "Jumla ya pointi: {points}"
+          }
         }
       }
     },

@@ -756,6 +756,33 @@
           "leaveError": "Kati tosobola kuvaamu. Gezaako nate.",
           "leftNotice": "Ovudde mu nteekateeka eno ey’obwesigwa. Obubonero bwo buterekeddwa. Ojja kubufuna ng’oddamu okwegatta ng’osikaana koodi ya QR eya bizinensi.",
           "inactiveNotice": "Obwammemba bwo mu bizinensi eno tebukola kati, n’olwekyo tosobola kufuna birabo. Tuukirira bizinensi."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Ekiseera kya kaadi yo kiweddeko. Bw’onooddamu okugula, ojja kutandika kaadi empya.",
+            "count": "Sitampu {stamps} ku {threshold}",
+            "reward": "Jjuza kaadi ofune: {reward}",
+            "expires": "Sitampu zikola okutuuka nga {date}",
+            "completed": "Kaadi ezijjudde: {count}",
+            "state": {
+              "new": "Tandika okukungaanya sitampu",
+              "in_progress": "Okungaanya sitampu",
+              "reward_ready": "Ekirabo kyetegefu",
+              "redeemed": "Ekirabo kifuniddwa"
+            }
+          },
+          "points": {
+            "count": "Obubonero {points} ku {target}",
+            "reward": "Ekirabo ekiddako: {reward}",
+            "rewardAll": "Ebirabo byonna bisobola okufunibwa: {reward}",
+            "state": {
+              "new": "Tandika okufuna obubonero",
+              "in_progress": "Ofuna obubonero",
+              "reward_ready": "Ekirabo kyetegefu",
+              "redeemed": "Ekirabo kifuniddwa"
+            },
+            "figure": "Obubonero bwonna: {points}"
+          }
         }
       }
     },

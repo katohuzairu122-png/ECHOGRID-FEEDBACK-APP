@@ -756,6 +756,33 @@
           "leaveError": "Das Programm kann derzeit nicht verlassen werden. Bitte versuchen Sie es erneut.",
           "leftNotice": "Sie haben dieses Treueprogramm verlassen. Ihre Punkte bleiben gespeichert. Wenn Sie über den QR-Code des Unternehmens erneut beitreten, stehen sie Ihnen wieder zur Verfügung.",
           "inactiveNotice": "Ihre Mitgliedschaft bei diesem Unternehmen ist nicht aktiv. Deshalb können Sie keine Prämien erhalten. Wenden Sie sich bitte an das Unternehmen."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Ihre Karte ist abgelaufen. Beim nächsten Einkauf beginnt eine neue Karte.",
+            "count": "{stamps} von {threshold} Stempeln",
+            "reward": "Vervollständigen Sie die Karte für diese Prämie: {reward}",
+            "expires": "Stempel gültig bis {date}",
+            "completed": "Vollständige Karten: {count}",
+            "state": {
+              "new": "Jetzt Stempel sammeln",
+              "in_progress": "Stempel werden gesammelt",
+              "reward_ready": "Prämie ist abholbereit",
+              "redeemed": "Prämie wurde erhalten"
+            }
+          },
+          "points": {
+            "count": "{points} von {target} Punkten",
+            "reward": "Nächste Prämie: {reward}",
+            "rewardAll": "Alle Prämien freigeschaltet: {reward}",
+            "state": {
+              "new": "Jetzt Punkte sammeln",
+              "in_progress": "Punkte werden gesammelt",
+              "reward_ready": "Prämie ist abholbereit",
+              "redeemed": "Prämie wurde erhalten"
+            },
+            "figure": "Punktestand: {points}"
+          }
         }
       }
     },

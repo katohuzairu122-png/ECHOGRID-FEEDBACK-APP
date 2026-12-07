@@ -756,6 +756,33 @@
           "leaveError": "Tidak dapat keluar saat ini. Silakan coba lagi.",
           "leftNotice": "Anda telah keluar dari program loyalitas ini. Poin Anda disimpan dan akan tersedia kembali jika Anda bergabung lagi dengan memindai kode QR bisnis tersebut.",
           "inactiveNotice": "Keanggotaan Anda di bisnis ini tidak aktif, sehingga hadiah tidak tersedia. Silakan hubungi bisnis tersebut."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Masa berlaku kartu Anda telah habis. Pembelian berikutnya akan memulai kartu baru.",
+            "count": "{stamps} dari {threshold} stempel",
+            "reward": "Lengkapi kartu untuk mendapatkan: {reward}",
+            "expires": "Stempel berlaku hingga {date}",
+            "completed": "Kartu yang telah dilengkapi: {count}",
+            "state": {
+              "new": "Mulai mengumpulkan stempel",
+              "in_progress": "Sedang mengumpulkan stempel",
+              "reward_ready": "Hadiah siap diambil",
+              "redeemed": "Hadiah sudah diterima"
+            }
+          },
+          "points": {
+            "count": "{points} dari {target} poin",
+            "reward": "Hadiah berikutnya: {reward}",
+            "rewardAll": "Semua hadiah telah terbuka: {reward}",
+            "state": {
+              "new": "Mulai mengumpulkan poin",
+              "in_progress": "Sedang mengumpulkan poin",
+              "reward_ready": "Hadiah siap diambil",
+              "redeemed": "Hadiah sudah diterima"
+            },
+            "figure": "Total poin: {points}"
+          }
         }
       }
     },

@@ -756,6 +756,33 @@
           "leaveError": "Şu anda programdan ayrılamadınız. Lütfen tekrar deneyin.",
           "leftNotice": "Bu sadakat programından ayrıldınız. Puanlarınız saklandı. İşletmenin QR kodunu okutarak yeniden katıldığınızda puanlarınız geri yüklenir.",
           "inactiveNotice": "Bu işletmedeki üyeliğiniz etkin değil, bu nedenle ödüllerden yararlanamazsınız. Lütfen işletmeyle iletişime geçin."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Kartınızın süresi doldu. Bir sonraki alışverişiniz yeni bir kart başlatır.",
+            "count": "Damga: {stamps} / {threshold}",
+            "reward": "Şu ödülü kazanmak için kartı tamamlayın: {reward}",
+            "expires": "Damgalar {date} tarihine kadar geçerli",
+            "completed": "Tamamlanan kartlar: {count}",
+            "state": {
+              "new": "Damga toplamaya başlayın",
+              "in_progress": "Damga toplanıyor",
+              "reward_ready": "Ödül alınmaya hazır",
+              "redeemed": "Ödül alındı"
+            }
+          },
+          "points": {
+            "count": "Puan: {points} / {target}",
+            "reward": "Sıradaki ödül: {reward}",
+            "rewardAll": "Tüm ödüller alınabilir: {reward}",
+            "state": {
+              "new": "Puan kazanmaya başlayın",
+              "in_progress": "Puan kazanılıyor",
+              "reward_ready": "Ödül alınmaya hazır",
+              "redeemed": "Ödül alındı"
+            },
+            "figure": "Toplam puan: {points}"
+          }
         }
       }
     },

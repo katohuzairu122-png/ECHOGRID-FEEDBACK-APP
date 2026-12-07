@@ -756,6 +756,33 @@
           "leaveError": "Unable to leave right now. Please try again.",
           "leftNotice": "You left this loyalty program. Your points are saved and come back if you rejoin by scanning the business's QR code.",
           "inactiveNotice": "Your membership with this business is not active, so rewards are unavailable. Please contact the business."
+        },
+        "programme": {
+          "stamps": {
+            "expired": "Your card has expired. The next purchase starts a new one.",
+            "count": "{stamps} of {threshold} stamps",
+            "reward": "Complete the card to earn: {reward}",
+            "expires": "Stamps valid until {date}",
+            "completed": "Cards completed: {count}",
+            "state": {
+              "new": "Start collecting stamps",
+              "in_progress": "Collecting",
+              "reward_ready": "Reward ready",
+              "redeemed": "Reward received"
+            }
+          },
+          "points": {
+            "count": "{points} of {target} points",
+            "reward": "Next reward: {reward}",
+            "rewardAll": "All rewards unlocked: {reward}",
+            "state": {
+              "new": "Start earning points",
+              "in_progress": "Earning points",
+              "reward_ready": "Reward ready",
+              "redeemed": "Reward received"
+            },
+            "figure": "{points} points"
+          }
         }
       }
     },

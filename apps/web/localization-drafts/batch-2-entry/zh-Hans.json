@@ -756,6 +756,33 @@
           "leaveError": "暂时无法退出，请重试。",
           "leftNotice": "您已退出此会员计划。您的积分已保留，扫描商家的二维码重新加入后即可恢复使用。",
           "inactiveNotice": "您在此商家的会员资格未生效，因此无法领取奖励。请联系商家。"
+        },
+        "programme": {
+          "stamps": {
+            "expired": "您的集章卡已过期。下次消费时将开启一张新卡。",
+            "count": "已集 {stamps} 枚，目标 {threshold} 枚",
+            "reward": "集满即可获得：{reward}",
+            "expires": "印章有效期至 {date}",
+            "completed": "已集满的卡片：{count}",
+            "state": {
+              "new": "开始集章",
+              "in_progress": "集章中",
+              "reward_ready": "奖励可领取",
+              "redeemed": "奖励已领取"
+            }
+          },
+          "points": {
+            "count": "已获 {points} 积分，目标 {target} 积分",
+            "reward": "下一项奖励：{reward}",
+            "rewardAll": "所有奖励均已解锁：{reward}",
+            "state": {
+              "new": "开始赚取积分",
+              "in_progress": "积分累积中",
+              "reward_ready": "奖励可领取",
+              "redeemed": "奖励已领取"
+            },
+            "figure": "积分总数：{points}"
+          }
         }
       }
     },
