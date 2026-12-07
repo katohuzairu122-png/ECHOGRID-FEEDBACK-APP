@@ -6,7 +6,49 @@
       "closeSearch": "Close language search",
       "noMatches": "No available languages match.",
       "saveError": "Could not save the language. Try again."
-    }
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "close": "Close",
+      "loading": "Loading...",
+      "retry": "Retry"
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "This page didn't load. It may be a temporary problem — try again, or come back in a moment.",
+      "reference": "Reference {digest} — quote this if you contact support."
+    },
+    "status": {
+      "error": "Something went wrong.",
+      "success": "Saved successfully."
+    },
+    "workspace": {
+      "skip": "Skip to workspace content",
+      "business": "Business workspace",
+      "customer": "Customer account",
+      "settings": "Settings",
+      "platform": "Platform administration",
+      "menu": "All navigation",
+      "more": "More",
+      "close": "Close",
+      "qr": "My customer QR",
+      "settlements": "Orphan settlements",
+      "support": "Support",
+      "loading": "Loading your workspace…",
+      "community": "Community",
+      "surveys": "Surveys",
+      "back": "Back",
+      "platformConsole": "Platform console",
+      "businessConsole": "Business console"
+    },
+    "theme": {
+      "switchToDay": "Switch to Day mode",
+      "switchToNight": "Switch to Night mode"
+    },
+    "homeLink": "Tentaship home"
   },
   "auth": {
     "loginChooser": {

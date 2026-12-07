@@ -6,7 +6,49 @@
       "closeSearch": "Sprachsuche schließen",
       "noMatches": "Keine verfügbare Sprache entspricht Ihrer Suche.",
       "saveError": "Die Sprache konnte nicht gespeichert werden. Versuchen Sie es erneut."
-    }
+    },
+    "actions": {
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "edit": "Bearbeiten",
+      "close": "Schließen",
+      "loading": "Wird geladen…",
+      "retry": "Erneut versuchen"
+    },
+    "error": {
+      "title": "Ein Fehler ist aufgetreten",
+      "description": "Die Seite wurde nicht geladen. Vielleicht ist das Problem nur vorübergehend. Versuchen Sie es erneut oder kommen Sie später wieder.",
+      "reference": "Referenz {digest}. Geben Sie sie an, wenn Sie den Support kontaktieren."
+    },
+    "status": {
+      "error": "Ein Fehler ist aufgetreten.",
+      "success": "Erfolgreich gespeichert."
+    },
+    "workspace": {
+      "skip": "Zum Inhalt des Arbeitsbereichs springen",
+      "business": "Arbeitsbereich für Unternehmen",
+      "customer": "Kundenkonto",
+      "settings": "Einstellungen",
+      "platform": "Plattformverwaltung",
+      "menu": "Gesamte Navigation",
+      "more": "Weitere Optionen",
+      "close": "Schließen",
+      "qr": "Mein Kunden-QR-Code",
+      "settlements": "Nicht zugeordnete Abrechnungen",
+      "support": "Hilfe",
+      "loading": "Ihr Arbeitsbereich wird geladen…",
+      "community": "Gemeinschaft",
+      "surveys": "Umfragen",
+      "back": "Zurück",
+      "platformConsole": "Plattformkonsole",
+      "businessConsole": "Unternehmenskonsole"
+    },
+    "theme": {
+      "switchToDay": "Zum Tagmodus wechseln",
+      "switchToNight": "Zum Nachtmodus wechseln"
+    },
+    "homeLink": "Tentaship-Startseite"
   },
   "auth": {
     "loginChooser": {

@@ -6,7 +6,49 @@
       "closeSearch": "Dil aramasını kapat",
       "noMatches": "Aramanızla eşleşen kullanılabilir dil yok.",
       "saveError": "Dil kaydedilemedi. Tekrar deneyin."
-    }
+    },
+    "actions": {
+      "save": "Kaydet",
+      "cancel": "İptal et",
+      "delete": "Sil",
+      "edit": "Düzenle",
+      "close": "Kapat",
+      "loading": "Yükleniyor…",
+      "retry": "Yeniden dene"
+    },
+    "error": {
+      "title": "Bir sorun oluştu",
+      "description": "Sayfa yüklenemedi. Sorun geçici olabilir. Yeniden deneyin veya biraz sonra geri gelin.",
+      "reference": "Başvuru kodu: {digest}. Destekle iletişime geçerseniz bu kodu belirtin."
+    },
+    "status": {
+      "error": "Bir sorun oluştu.",
+      "success": "Başarıyla kaydedildi."
+    },
+    "workspace": {
+      "skip": "Çalışma alanı içeriğine atla",
+      "business": "İşletme çalışma alanı",
+      "customer": "Müşteri hesabı",
+      "settings": "Ayarlar",
+      "platform": "Platform yönetimi",
+      "menu": "Tüm gezinme seçenekleri",
+      "more": "Daha fazla",
+      "close": "Kapat",
+      "qr": "Müşteri QR kodum",
+      "settlements": "Eşleşmemiş mutabakatlar",
+      "support": "Yardım",
+      "loading": "Çalışma alanınız yükleniyor…",
+      "community": "Topluluk",
+      "surveys": "Anketler",
+      "back": "Geri",
+      "platformConsole": "Platform konsolu",
+      "businessConsole": "İşletme konsolu"
+    },
+    "theme": {
+      "switchToDay": "Gündüz moduna geç",
+      "switchToNight": "Gece moduna geç"
+    },
+    "homeLink": "Tentaship ana sayfası"
   },
   "auth": {
     "loginChooser": {

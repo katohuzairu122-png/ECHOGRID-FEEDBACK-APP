@@ -31,6 +31,7 @@ const structuredCopy = new Map([
   [`${customer}.emailAuth.errors.password_too_short`, 'min'],
   [`${customer}.accountRecovery.holdUntil`, 'date'],
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
+  ['common.error.reference', 'digest'],
   [`${customer}.login.codeSentDescription`, 'phone'],
   [`${customer}.phoneVerify.verifiedDescription`, 'phone'],
   [`${customer}.phoneVerify.codeDescription`, 'phone'],
@@ -105,7 +106,11 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const scoped = { common: { language: messages.common.language }, auth: {
+  const plainWorkspace = Object.fromEntries(Object.entries(messages.common.workspace).filter(([key]) => key !== 'unreadMessages'));
+  const scoped = { common: {
+    language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
+    status: messages.common.status, workspace: plainWorkspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
+  }, auth: {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
     signup: messages.auth.signup, chooser: messages.auth.chooser,
     forgotPassword: messages.auth.forgotPassword, resetPassword: messages.auth.resetPassword,
@@ -172,12 +177,13 @@ export function reportFullCoverage(review = readEntryReview()) {
 
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-function renderCustomerCopy(messages, namespace, marker) {
+function renderReviewCopy(messages, prefix, marker, heading) {
   function sampleCopy(key, value) {
-    const contract = structuredCopy.get(`${customer}.${namespace}.${key}`);
+    const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
+    if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (contract === 'name' || contract === 'businessName') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
@@ -193,8 +199,7 @@ function renderCustomerCopy(messages, namespace, marker) {
   const entries = [...flatten(messages)].map(([key, value]) => (
     `<div class="copy-row"><dt><code dir="ltr">${escape(key)}</code></dt><dd>${sampleCopy(key, value)}</dd></div>`
   )).join('');
-  const heading = messages.signUpTitle ? 'signUpTitle' : messages.title ? 'title' : 'button';
-  return `<article ${marker}><h3>${sampleCopy(heading, messages[heading])}</h3><dl class="copy-grid">${entries}</dl></article>`;
+  return `<article ${marker}><h3>${escape(heading)}</h3><dl class="copy-grid">${entries}</dl></article>`;
 }
 
 /** Review specimen only: no login, cookies, network, runtime routes or persistence. */
@@ -202,7 +207,8 @@ export function renderEntryPreview(dossiers) {
   const cards = dossiers.map(({ locale, draft }) => {
     const def = LOCALE_REGISTRY[locale];
     const { loginChooser: signIn, accountChooser: continueAs, login, signup, chooser, forgotPassword, resetPassword } = draft.auth;
-    const language = draft.common.language;
+    const { language, ...shell } = draft.common;
+    const account = draft.loyalty.customer;
     return `<section data-locale="${locale}" lang="${locale}" dir="${def.direction}">
       <header><bdi>${escape(def.nativeName)}</bdi> · <bdi>${locale}</bdi></header>
       <h2>${escape(signIn.title)}</h2><p>${escape(signIn.description)}</p>
@@ -267,13 +273,14 @@ export function renderEntryPreview(dossiers) {
       </div><hr><h3>${escape(language.label)}</h3>
       <p>${escape(language.search)} · ${escape(language.closeSearch)}</p>
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
-      <hr>${renderCustomerCopy(draft.loyalty.customer.emailAuth, 'emailAuth', 'data-customer-email-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.accountRecovery, 'accountRecovery', 'data-customer-recovery-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.login, 'login', 'data-customer-phone-login-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.phoneVerify, 'phoneVerify', 'data-customer-phone-verify-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.joinHub, 'joinHub', 'data-customer-join-hub-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.invite, 'invite', 'data-customer-invite-copy')}
-      <hr>${renderCustomerCopy(draft.loyalty.customer.join, 'join', 'data-customer-consent-copy')}
+      <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink)}
+      <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
+      <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}
+      <hr>${renderReviewCopy(account.login, `${customer}.login`, 'data-customer-phone-login-copy', account.login.title)}
+      <hr>${renderReviewCopy(account.phoneVerify, `${customer}.phoneVerify`, 'data-customer-phone-verify-copy', account.phoneVerify.title)}
+      <hr>${renderReviewCopy(account.joinHub, `${customer}.joinHub`, 'data-customer-join-hub-copy', account.joinHub.title)}
+      <hr>${renderReviewCopy(account.invite, `${customer}.invite`, 'data-customer-invite-copy', account.invite.signInTitle)}
+      <hr>${renderReviewCopy(account.join, `${customer}.join`, 'data-customer-consent-copy', account.join.button)}
     </section>`;
   }).join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1">

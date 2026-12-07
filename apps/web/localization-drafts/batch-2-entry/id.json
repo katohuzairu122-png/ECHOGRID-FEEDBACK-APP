@@ -6,7 +6,49 @@
       "closeSearch": "Tutup pencarian bahasa",
       "noMatches": "Tidak ada bahasa yang tersedia sesuai pencarian.",
       "saveError": "Bahasa tidak dapat disimpan. Coba lagi."
-    }
+    },
+    "actions": {
+      "save": "Simpan",
+      "cancel": "Batal",
+      "delete": "Hapus",
+      "edit": "Ubah",
+      "close": "Tutup",
+      "loading": "Memuat…",
+      "retry": "Coba lagi"
+    },
+    "error": {
+      "title": "Terjadi kesalahan",
+      "description": "Halaman ini tidak dapat dimuat. Masalahnya mungkin sementara. Coba lagi atau kembali nanti.",
+      "reference": "Referensi {digest}. Sebutkan saat menghubungi bantuan."
+    },
+    "status": {
+      "error": "Terjadi kesalahan.",
+      "success": "Berhasil disimpan."
+    },
+    "workspace": {
+      "skip": "Lewati ke konten ruang kerja",
+      "business": "Ruang kerja bisnis",
+      "customer": "Akun pelanggan",
+      "settings": "Pengaturan",
+      "platform": "Administrasi platform",
+      "menu": "Semua menu navigasi",
+      "more": "Lainnya",
+      "close": "Tutup",
+      "qr": "Kode QR pelanggan saya",
+      "settlements": "Penyelesaian transaksi yang belum terhubung",
+      "support": "Bantuan",
+      "loading": "Memuat ruang kerja Anda…",
+      "community": "Komunitas",
+      "surveys": "Survei",
+      "back": "Kembali",
+      "platformConsole": "Konsol platform",
+      "businessConsole": "Konsol bisnis"
+    },
+    "theme": {
+      "switchToDay": "Beralih ke mode Siang",
+      "switchToNight": "Beralih ke mode Malam"
+    },
+    "homeLink": "Beranda Tentaship"
   },
   "auth": {
     "loginChooser": {

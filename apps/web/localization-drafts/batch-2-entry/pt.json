@@ -6,7 +6,49 @@
       "closeSearch": "Fechar a pesquisa de idiomas",
       "noMatches": "Nenhum idioma disponível corresponde à pesquisa.",
       "saveError": "Não foi possível guardar o idioma. Tente novamente."
-    }
+    },
+    "actions": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "close": "Fechar",
+      "loading": "A carregar…",
+      "retry": "Tentar novamente"
+    },
+    "error": {
+      "title": "Ocorreu um erro",
+      "description": "A página não carregou. Pode ser um problema temporário. Tente novamente ou volte daqui a pouco.",
+      "reference": "Referência {digest}. Indique-a se contactar o apoio."
+    },
+    "status": {
+      "error": "Ocorreu um erro.",
+      "success": "Guardado com sucesso."
+    },
+    "workspace": {
+      "skip": "Saltar para o conteúdo da área de trabalho",
+      "business": "Área de trabalho da empresa",
+      "customer": "Conta de cliente",
+      "settings": "Definições",
+      "platform": "Administração da plataforma",
+      "menu": "Toda a navegação",
+      "more": "Mais opções",
+      "close": "Fechar",
+      "qr": "O meu código QR de cliente",
+      "settlements": "Liquidações sem correspondência",
+      "support": "Apoio",
+      "loading": "A carregar a sua área de trabalho…",
+      "community": "Comunidade",
+      "surveys": "Inquéritos",
+      "back": "Voltar",
+      "platformConsole": "Consola da plataforma",
+      "businessConsole": "Consola da empresa"
+    },
+    "theme": {
+      "switchToDay": "Mudar para o modo Dia",
+      "switchToNight": "Mudar para o modo Noite"
+    },
+    "homeLink": "Página inicial da Tentaship"
   },
   "auth": {
     "loginChooser": {

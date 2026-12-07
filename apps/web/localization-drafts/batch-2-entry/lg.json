@@ -6,7 +6,49 @@
       "closeSearch": "Ggalawo okunoonya olulimi",
       "noMatches": "Tewali lulimi luliwo lukwatagana ne ky’onoonya.",
       "saveError": "Olulimi teruterekeddwa. Gezaako nate."
-    }
+    },
+    "actions": {
+      "save": "Tereka",
+      "cancel": "Sazaamu",
+      "delete": "Sangula",
+      "edit": "Kyusa",
+      "close": "Ggalawo",
+      "loading": "Kiggulwawo…",
+      "retry": "Gezaako nate"
+    },
+    "error": {
+      "title": "Waliwo ekitagenze bulungi",
+      "description": "Olupapula luno terugguse. Kiyinza okuba ekizibu eky'akaseera. Gezaako nate oba komawo oluvannyuma katono.",
+      "reference": "Akabonero k'ekizibu: {digest}. Kategeeze bw'onoowandiikira ab'obuyambi."
+    },
+    "status": {
+      "error": "Waliwo ekitagenze bulungi.",
+      "success": "Kiterekeddwa bulungi."
+    },
+    "workspace": {
+      "skip": "Buuka ogende ku biri mu kifo ky'emirimu",
+      "business": "Ekifo ky'emirimu gya bizinensi",
+      "customer": "Akawunti ya kasitoma",
+      "settings": "Enteekateeka",
+      "platform": "Enzirukanya y'omukutu",
+      "menu": "Menyu zonna",
+      "more": "Ebirala",
+      "close": "Ggalawo",
+      "qr": "Koodi yange eya QR eya kasitoma",
+      "settlements": "Okumaliriza okusasula okutaliimu kukwataganya",
+      "support": "Obuyambi",
+      "loading": "Ekifo kyo eky'emirimu kiggulwawo…",
+      "community": "Ekibiina",
+      "surveys": "Ebibuuzo by'okunoonyereza",
+      "back": "Ddayo",
+      "platformConsole": "Ekifo ky'okuddukanya omukutu",
+      "businessConsole": "Ekifo ky'okuddukanya bizinensi"
+    },
+    "theme": {
+      "switchToDay": "Kyusa ogende ku ndabika y'emisana",
+      "switchToNight": "Kyusa ogende ku ndabika y'ekiro"
+    },
+    "homeLink": "Olupapula olusooka olwa Tentaship"
   },
   "auth": {
     "loginChooser": {

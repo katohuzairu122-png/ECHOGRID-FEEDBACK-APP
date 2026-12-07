@@ -38,7 +38,7 @@ node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs --covera
 node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs --require-complete
 ```
 
-The report counts real, validated draft keys per locale and per namespace; structured gaps are flagged separately. At this baseline it reports 3,264 of 51,480 required translations and 48,216 outstanding. The completion command intentionally exits nonzero until coverage is complete. Coverage alone is not publication readiness. Reconcile visible strings outside the message catalogue, provider templates and legal approval separately; validate any new structured shapes before admitting them, run native review and route acceptance, and keep publication opt-in.
+The report counts real, validated draft keys per locale and per namespace; structured gaps are flagged separately. At this baseline it reports 3,648 of 51,480 required translations and 47,832 outstanding. The next slice added 32 shared shell keys per locale: navigation, Day/Night labels, shared actions and status/error copy including the support reference. The plural unread count stays outside this slice pending plural validation. A local machine-translation pilot changed transactional meanings and performed poorly in Luganda; none of that unreviewed copy is included. The completion command intentionally exits nonzero until coverage is complete. Coverage alone is not publication readiness. Reconcile visible strings outside the message catalogue, provider templates and legal approval separately; validate any new structured shapes before admitting them, run native review and route acceptance, and keep publication opt-in.
 
 ## Future publication checklist
 

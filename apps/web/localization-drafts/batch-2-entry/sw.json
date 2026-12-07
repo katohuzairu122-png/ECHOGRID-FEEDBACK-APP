@@ -6,7 +6,49 @@
       "closeSearch": "Funga utafutaji wa lugha",
       "noMatches": "Hakuna lugha inayopatikana inayolingana na utafutaji wako.",
       "saveError": "Lugha haikuweza kuhifadhiwa. Jaribu tena."
-    }
+    },
+    "actions": {
+      "save": "Hifadhi",
+      "cancel": "Ghairi",
+      "delete": "Futa",
+      "edit": "Hariri",
+      "close": "Funga",
+      "loading": "Inapakia…",
+      "retry": "Jaribu tena"
+    },
+    "error": {
+      "title": "Kuna tatizo",
+      "description": "Ukurasa huu haukupakiwa. Tatizo linaweza kuwa la muda tu. Jaribu tena au rudi baadaye kidogo.",
+      "reference": "Rejeleo {digest}. Litaje ukiwasiliana na usaidizi."
+    },
+    "status": {
+      "error": "Kuna tatizo.",
+      "success": "Imehifadhiwa."
+    },
+    "workspace": {
+      "skip": "Ruka hadi maudhui ya eneo la kazi",
+      "business": "Eneo la kazi la biashara",
+      "customer": "Akaunti ya mteja",
+      "settings": "Mipangilio",
+      "platform": "Usimamizi wa jukwaa",
+      "menu": "Menyu zote",
+      "more": "Chaguo zaidi",
+      "close": "Funga",
+      "qr": "Msimbo wangu wa QR wa mteja",
+      "settlements": "Malipo ya usuluhishi yasiyolinganishwa",
+      "support": "Usaidizi",
+      "loading": "Eneo lako la kazi linapakiwa…",
+      "community": "Jumuiya",
+      "surveys": "Dodoso",
+      "back": "Rudi",
+      "platformConsole": "Dashibodi ya usimamizi wa jukwaa",
+      "businessConsole": "Dashibodi ya biashara"
+    },
+    "theme": {
+      "switchToDay": "Badili hadi mandhari ya mchana",
+      "switchToNight": "Badili hadi mandhari ya usiku"
+    },
+    "homeLink": "Ukurasa mkuu wa Tentaship"
   },
   "auth": {
     "loginChooser": {

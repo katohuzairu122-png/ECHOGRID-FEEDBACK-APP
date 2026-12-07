@@ -6,7 +6,49 @@
       "closeSearch": "关闭语言搜索",
       "noMatches": "未找到匹配的可用语言。",
       "saveError": "无法保存语言设置。请重试。"
-    }
+    },
+    "actions": {
+      "save": "保存",
+      "cancel": "取消",
+      "delete": "删除",
+      "edit": "编辑",
+      "close": "关闭",
+      "loading": "正在加载…",
+      "retry": "重试"
+    },
+    "error": {
+      "title": "出现了问题",
+      "description": "此页面未能加载，可能是暂时的问题。请重试或稍后再来。",
+      "reference": "参考编号：{digest}。联系支持时请提供此编号。"
+    },
+    "status": {
+      "error": "出现了问题。",
+      "success": "已保存。"
+    },
+    "workspace": {
+      "skip": "跳转到工作区内容",
+      "business": "企业工作区",
+      "customer": "顾客账户",
+      "settings": "设置",
+      "platform": "平台管理",
+      "menu": "全部导航",
+      "more": "更多",
+      "close": "关闭",
+      "qr": "我的顾客二维码",
+      "settlements": "未关联的结算",
+      "support": "支持",
+      "loading": "正在加载您的工作区…",
+      "community": "社区",
+      "surveys": "问卷",
+      "back": "返回",
+      "platformConsole": "平台管理控制台",
+      "businessConsole": "企业控制台"
+    },
+    "theme": {
+      "switchToDay": "切换到日间模式",
+      "switchToNight": "切换到夜间模式"
+    },
+    "homeLink": "Tentaship 首页"
   },
   "auth": {
     "loginChooser": {

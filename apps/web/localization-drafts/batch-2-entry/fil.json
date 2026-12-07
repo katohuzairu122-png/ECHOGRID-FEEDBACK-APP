@@ -6,7 +6,49 @@
       "closeSearch": "Isara ang paghahanap ng wika",
       "noMatches": "Walang tugmang wikang magagamit.",
       "saveError": "Hindi na-save ang wika. Subukan ulit."
-    }
+    },
+    "actions": {
+      "save": "I-save",
+      "cancel": "Kanselahin",
+      "delete": "Tanggalin",
+      "edit": "I-edit",
+      "close": "Isara",
+      "loading": "Nilo-load…",
+      "retry": "Subukan ulit"
+    },
+    "error": {
+      "title": "Nagkaroon ng problema",
+      "description": "Hindi na-load ang pahinang ito. Baka pansamantala lang ang problema. Subukan ulit o bumalik mamaya.",
+      "reference": "Reference: {digest}. Banggitin ito kung makikipag-ugnayan ka sa suporta."
+    },
+    "status": {
+      "error": "Nagkaroon ng problema.",
+      "success": "Na-save na."
+    },
+    "workspace": {
+      "skip": "Lumaktaw sa nilalaman ng workspace",
+      "business": "Workspace ng negosyo",
+      "customer": "Account ng customer",
+      "settings": "Mga setting",
+      "platform": "Pangangasiwa ng platform",
+      "menu": "Lahat ng menu",
+      "more": "Higit pang opsyon",
+      "close": "Isara",
+      "qr": "QR code ko bilang customer",
+      "settlements": "Mga settlement na walang kaugnay na transaksyon",
+      "support": "Suporta",
+      "loading": "Nilo-load ang workspace mo…",
+      "community": "Komunidad",
+      "surveys": "Mga survey",
+      "back": "Bumalik",
+      "platformConsole": "Console ng platform",
+      "businessConsole": "Console ng negosyo"
+    },
+    "theme": {
+      "switchToDay": "Lumipat sa Day mode",
+      "switchToNight": "Lumipat sa Night mode"
+    },
+    "homeLink": "Home ng Tentaship"
   },
   "auth": {
     "loginChooser": {
