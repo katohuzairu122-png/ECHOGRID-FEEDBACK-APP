@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1029\/\d+ source keys each; 12348 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1078\/\d+ source keys each; 12936 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -57,6 +57,8 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-customer-profile-copy/g)).toHaveLength(12);
     expect(out.match(/data-reward-wallet-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-qr-page-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-loyalties-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-scan-business-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-qr-activity-copy/g)).toHaveLength(12);
     expect(out).not.toMatch(/\{(?:value|max|business)\}/);
     expect(out.match(/data-cashier-device-copy/g)).toHaveLength(12);
@@ -310,6 +312,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('preserves wallet plural distinctions and the business QR image limit', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(count,imageInvalid)=>({loyalty:{customer:{wallet:{count},scanBusiness:{imageInvalid}}}});
+      const source=doc('{count, plural, one {# business} other {# businesses}}','Choose an image under 10 MB.');
+      const good=validateDraft('ru',doc('{count, plural, one {# компания} few {# компании} many {# компаний} other {# компании}}','Выберите изображение меньше 10 MB.'),source);
+      const bad=validateDraft('ru',doc('{count, plural, one {# компания} other {# компаний}}','Выберите изображение меньше 20 МБ.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ru:loyalty.customer.wallet.count: invalid structured message',
+      'ru:loyalty.customer.scanBusiness.imageInvalid: source numeric values changed',
+      'ru:loyalty.customer.scanBusiness.imageInvalid: device or browser reference changed',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -318,10 +337,10 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1029);
+    expect(coverage.translated).toBe(12 * 1078);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.wallet.title'}));
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.rewardWallet.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.profile.'))).toBe(false);

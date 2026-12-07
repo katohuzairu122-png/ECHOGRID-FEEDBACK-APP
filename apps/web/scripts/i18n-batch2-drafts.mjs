@@ -21,10 +21,13 @@ const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
 const staffServe = 'loyalty.staff.serve';
-const cashierInstallReferences = new Map([
+const deviceReferences = new Map([
   ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
   ['cashier.dashboard.steps.ios', ['iPhone', 'iPad', 'Safari']],
   ['cashier.dashboard.steps.desktop', ['Chrome', 'Edge']],
+  [`${customer}.scanBusiness.insecure`, ['HTTPS']],
+  [`${customer}.scanBusiness.imageInvalid`, ['MB']],
+  [`${customer}.scanBusiness.scannerInputHint`, ['USB', 'Bluetooth', 'Enter']],
 ]);
 const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
@@ -37,6 +40,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  `${customer}.scanBusiness.imageInvalid`,
   `${customer}.profile.bioHint`,
   'cashier.dashboard.invitations.hoursHint',
   'cashier.dashboard.accounts.reauth.hint',
@@ -55,6 +59,10 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  ...['count', 'visits', 'newMessages'].map((key) => [`${customer}.wallet.${key}`, 'countPlural']),
+  [`${customer}.wallet.points`, ['points, number']],
+  [`${customer}.wallet.openBusiness`, 'name'],
+  [`${customer}.wallet.lastVisit`, 'date'],
   [`${customer}.qrActivity.points`, 'signedPoints'],
   ...['frozenProgress', 'starts', 'expires', 'earned', 'issued', 'redeemed']
     .map((key) => [`${customer}.rewardWallet.${key}`, 'date']),
@@ -113,7 +121,7 @@ const structuredCopy = new Map([
   [`${customer}.invite.alreadyMemberTitle`, 'businessName'],
 ]);
 
-// The two unread counts use one cardinal argument; leave other ICU shapes outside this contract.
+// These catalogue counters use one cardinal argument; leave other ICU shapes outside this contract.
 function parseCountPlural(value, locale) {
   const match = value.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
   if (!match) return null;
@@ -199,7 +207,7 @@ export function validateDraft(locale, draft, source) {
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
       }
-      const installReferences = cashierInstallReferences.get(key);
+      const installReferences = deviceReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
       }
@@ -234,6 +242,7 @@ export function readEntryReview() {
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
     rewardWallet: messages.loyalty.customer.rewardWallet,
+    wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
@@ -343,7 +352,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
         value: 3, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
-        'count, number': 1234, 'cost, number': 25,
+        'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
         const example = arg === 'name' ? 'Example Tier' : fmt.format(values[arg]);
@@ -446,6 +455,8 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
       <hr>${renderReviewCopy(account.qrPage, `${customer}.qrPage`, 'data-customer-qr-page-copy', account.qrPage.title, locale)}
       <hr>${renderReviewCopy(account.qrActivity, `${customer}.qrActivity`, 'data-customer-qr-activity-copy', account.qrActivity.title, locale)}
+      <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
+      <hr>${renderReviewCopy(account.scanBusiness, `${customer}.scanBusiness`, 'data-customer-scan-business-copy', account.scanBusiness.title, locale)}
       <hr>${renderReviewCopy(account.rewardWallet, `${customer}.rewardWallet`, 'data-reward-wallet-copy', account.rewardWallet.title, locale)}
       <hr>${renderReviewCopy(account.profile, `${customer}.profile`, 'data-customer-profile-copy', account.profile.title, locale)}
       <hr>${renderReviewCopy(account.settings, `${customer}.settings`, 'data-customer-settings-copy', account.settings.title, locale)}
