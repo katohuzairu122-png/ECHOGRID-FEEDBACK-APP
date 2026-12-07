@@ -553,6 +553,36 @@
         "stepPhone": "Telefonunuzu doğrulayın",
         "stepDone": "Tamamlandı",
         "stepTodo": "Tamamla"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Program duraklatıldığındaki ilerleme ({date})",
+        "businessHours": "Yayımlanan çalışma saatleri",
+        "businessHoursNote": "Bu saatler işletmenin geneli için geçerlidir. Gitmeden önce ilgili şubeye danışın.",
+        "title": "Kartlarım ve ödüllerim",
+        "intro": "Neleri kullanabileceğinizi, hangi ödüllere yaklaştığınızı ve onları nerede alabileceğinizi görün.",
+        "filtersLabel": "Kartları ve ödülleri filtrele",
+        "filters": {
+          "all": "Tüm kartlar",
+          "ready": "Alınmaya hazır",
+          "progress": "Devam ediyor",
+          "coupons": "Kuponlar",
+          "history": "Ödül alma geçmişi"
+        },
+        "empty": {
+          "all": "Bu sayfada kart yok.",
+          "ready": "Burada alınmaya hazır ödül yok.",
+          "progress": "Burada gösterilecek ödül ilerlemesi yok.",
+          "coupons": "Burada henüz kupon veya kazanılan ödül yok.",
+          "history": "Burada henüz tamamlanan, süresi dolan ya da geri alınan ödül yok."
+        },
+        "pages": "Cüzdan sayfaları",
+        "pageFilters": "Filtreler bu sayfadaki işletmeler için geçerlidir.",
+        "previous": "Önceki işletmeler",
+        "next": "Daha fazla işletme",
+        "businessFallback": "İşletme",
+        "businessRewards": "İşletme ödülleri",
+        "businessUnavailable": "İşletme kullanılamıyor",
+        "membershipUnavailable": "Bu üyelikle ödül alınamıyor"
       }
     },
     "staff": {

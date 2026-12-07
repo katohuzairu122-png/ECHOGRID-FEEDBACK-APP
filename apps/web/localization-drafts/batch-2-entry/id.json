@@ -553,6 +553,36 @@
         "stepPhone": "Verifikasi telepon Anda",
         "stepDone": "Selesai",
         "stepTodo": "Selesaikan"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Progres saat program dijeda ({date})",
+        "businessHours": "Jam operasional bisnis yang dipublikasikan",
+        "businessHoursNote": "Jam ini berlaku untuk bisnis secara keseluruhan. Konfirmasikan ke cabang sebelum berkunjung.",
+        "title": "Kartu dan hadiah saya",
+        "intro": "Lihat apa yang bisa Anda gunakan, hadiah yang sedang Anda kejar, dan tempat menukarkannya.",
+        "filtersLabel": "Filter kartu dan hadiah",
+        "filters": {
+          "all": "Semua kartu",
+          "ready": "Siap ditukarkan",
+          "progress": "Sedang berlangsung",
+          "coupons": "Kupon",
+          "history": "Riwayat penukaran"
+        },
+        "empty": {
+          "all": "Tidak ada kartu di halaman ini.",
+          "ready": "Tidak ada hadiah yang siap ditukarkan di sini.",
+          "progress": "Tidak ada progres hadiah yang dapat ditampilkan di sini.",
+          "coupons": "Belum ada kupon atau hadiah yang diperoleh di sini.",
+          "history": "Belum ada hadiah yang selesai, kedaluwarsa, atau dibatalkan melalui pembalikan di sini."
+        },
+        "pages": "Halaman dompet",
+        "pageFilters": "Filter berlaku untuk bisnis di halaman ini.",
+        "previous": "Bisnis sebelumnya",
+        "next": "Bisnis lainnya",
+        "businessFallback": "Bisnis",
+        "businessRewards": "Hadiah dari bisnis",
+        "businessUnavailable": "Bisnis tidak tersedia",
+        "membershipUnavailable": "Penukaran tidak tersedia untuk keanggotaan ini"
       }
     },
     "staff": {

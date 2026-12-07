@@ -198,6 +198,10 @@ describe.skipIf(!DATABASE_URL)('customer reward wallet (real HTTP and PostgreSQL
     const first = await current();
     const second = await current();
     expect(first).toEqual(second);
+    const sameCostOffers = first.businesses[0]!.offers.filter((offer) => offer.pointsCost === 10);
+    expect(sameCostOffers).toHaveLength(2);
+    const tiedIds = sameCostOffers.map((offer) => offer.id);
+    expect(tiedIds).toEqual([...tiedIds].sort());
     const records = first.businesses[0]!.records;
     expect(records).toEqual(expect.arrayContaining([
       expect.objectContaining({ source: 'programme', state: 'available', canVisit: true, programmeType: 'LP-01' }),

@@ -55,6 +55,7 @@ const numericCopy = new Set([
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
 const structuredCopy = new Map([
+  [`${customer}.rewardWallet.frozenProgress`, 'date'],
   [`${customer}.profile.signedInWith`, 'login'],
   [`${customer}.profile.currentAvatar`, 'avatar'],
   [`${customer}.profile.completenessProgress`, ['done', 'total']],
@@ -206,6 +207,11 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
+  const rewardWalletEntryKeys = [
+    'frozenProgress', 'businessHours', 'businessHoursNote', 'title', 'intro', 'filtersLabel',
+    'filters', 'empty', 'pages', 'pageFilters', 'previous', 'next', 'businessFallback',
+    'businessRewards', 'businessUnavailable', 'membershipUnavailable',
+  ];
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -219,6 +225,7 @@ export function readEntryReview() {
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
+    rewardWallet: Object.fromEntries(rewardWalletEntryKeys.map((key) => [key, messages.loyalty.customer.rewardWallet[key]])),
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
@@ -418,6 +425,7 @@ export function renderEntryPreview(dossiers) {
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.rewardWallet, `${customer}.rewardWallet`, 'data-reward-wallet-copy', account.rewardWallet.title, locale)}
       <hr>${renderReviewCopy(account.profile, `${customer}.profile`, 'data-customer-profile-copy', account.profile.title, locale)}
       <hr>${renderReviewCopy(account.settings, `${customer}.settings`, 'data-customer-settings-copy', account.settings.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}

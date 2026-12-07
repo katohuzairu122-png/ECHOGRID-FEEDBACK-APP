@@ -553,6 +553,36 @@
         "stepPhone": "Verificar seu telefone",
         "stepDone": "Concluído",
         "stepTodo": "Concluir"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Progresso quando o programa foi pausado ({date})",
+        "businessHours": "Horários publicados do negócio",
+        "businessHoursNote": "Esses horários são do negócio como um todo. Confirme com a filial antes de ir.",
+        "title": "Meus cartões e recompensas",
+        "intro": "Veja o que pode usar, quais recompensas está buscando e onde pode resgatá-las.",
+        "filtersLabel": "Filtrar cartões e recompensas",
+        "filters": {
+          "all": "Todos os cartões",
+          "ready": "Prontas para resgate",
+          "progress": "Em andamento",
+          "coupons": "Cupons",
+          "history": "Histórico de resgates"
+        },
+        "empty": {
+          "all": "Não há cartões nesta página.",
+          "ready": "Não há recompensas prontas para resgate aqui.",
+          "progress": "Não há progresso de recompensas para mostrar aqui.",
+          "coupons": "Ainda não há cupons ou recompensas conquistadas aqui.",
+          "history": "Ainda não há recompensas concluídas, expiradas ou estornadas aqui."
+        },
+        "pages": "Páginas da carteira",
+        "pageFilters": "Os filtros se aplicam aos negócios desta página.",
+        "previous": "Negócios anteriores",
+        "next": "Mais negócios",
+        "businessFallback": "Negócio",
+        "businessRewards": "Recompensas do negócio",
+        "businessUnavailable": "Negócio indisponível",
+        "membershipUnavailable": "O resgate não está disponível para esta participação"
       }
     },
     "staff": {

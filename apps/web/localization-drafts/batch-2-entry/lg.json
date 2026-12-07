@@ -553,6 +553,36 @@
         "stepPhone": "Kakasa essimu yo",
         "stepDone": "Kiwedde",
         "stepTodo": "Maliriza"
+      },
+      "rewardWallet": {
+        "frozenProgress": "We wali otuuse nga pulogulaamu eyimiriziddwa ({date})",
+        "businessHours": "Essaawa za bizinensi ezalangiriddwa",
+        "businessHoursNote": "Zino ze ssaawa za bizinensi okutwalira awamu. Buuza ettabi nga tonnagenda.",
+        "title": "Kaadi zange n’ebirabo",
+        "intro": "Laba by’osobola okukozesa kati, ebirabo by’onookolako n’aw’oyinza okubifuna.",
+        "filtersLabel": "Sunsula kaadi n’ebirabo",
+        "filters": {
+          "all": "Kaadi zonna",
+          "ready": "Kyetegefu okufunibwa",
+          "progress": "Kikyakolebwako",
+          "coupons": "Kuponi",
+          "history": "Ebyafaayo by’okufuna ebirabo"
+        },
+        "empty": {
+          "all": "Tewali kaadi ku muko guno.",
+          "ready": "Wano tewali kirabo kyetegefu kufunibwa.",
+          "progress": "Wano tewali ntambula ya birabo ya kulaga.",
+          "coupons": "Wano tewannaba kuponi oba kirabo ky’ofunye.",
+          "history": "Wano tewannaba kirabo kyamala okufunibwa, ekyaggwaako oba ekyasazibwamu."
+        },
+        "pages": "Emiko gy’etterekero",
+        "pageFilters": "Okusunsula kukola ku bizinensi eziri ku muko guno.",
+        "previous": "Bizinensi ezaasooka",
+        "next": "Bizinensi endala",
+        "businessFallback": "Bizinensi",
+        "businessRewards": "Ebirabo bya bizinensi",
+        "businessUnavailable": "Bizinensi teriwo",
+        "membershipUnavailable": "Tosobola kufuna kirabo ng’okozesa obwammemba buno"
       }
     },
     "staff": {

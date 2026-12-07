@@ -553,6 +553,36 @@
         "stepPhone": "Verify your phone",
         "stepDone": "Done",
         "stepTodo": "Complete"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Progress when the programme paused ({date})",
+        "businessHours": "Published business hours",
+        "businessHoursNote": "These hours are for the business overall. Check with the branch before visiting.",
+        "title": "My cards & rewards",
+        "intro": "See what you can use, what you’re working toward, and where to redeem.",
+        "filtersLabel": "Filter cards and rewards",
+        "filters": {
+          "all": "All cards",
+          "ready": "Ready to redeem",
+          "progress": "In progress",
+          "coupons": "Coupons",
+          "history": "Redemption history"
+        },
+        "empty": {
+          "all": "No cards on this page.",
+          "ready": "No rewards are ready to redeem here.",
+          "progress": "There is no reward progress to show here.",
+          "coupons": "No coupons or earned rewards here yet.",
+          "history": "No completed, expired or reversed rewards here yet."
+        },
+        "pages": "Wallet pages",
+        "pageFilters": "Filters apply to the businesses on this page.",
+        "previous": "Previous businesses",
+        "next": "More businesses",
+        "businessFallback": "Business",
+        "businessRewards": "Business rewards",
+        "businessUnavailable": "Business unavailable",
+        "membershipUnavailable": "Redemption unavailable for this membership"
       }
     },
     "staff": {

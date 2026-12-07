@@ -553,6 +553,36 @@
         "stepPhone": "Thibitisha simu yako",
         "stepDone": "Imekamilika",
         "stepTodo": "Kamilisha"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Maendeleo wakati programu ilipositishwa ({date})",
+        "businessHours": "Saa za biashara zilizochapishwa",
+        "businessHoursNote": "Saa hizi ni za biashara nzima. Hakikisha na tawi kabla ya kwenda.",
+        "title": "Kadi na zawadi zangu",
+        "intro": "Angalia unachoweza kutumia, zawadi unazojitahidi kupata na mahali pa kuzipokea.",
+        "filtersLabel": "Chuja kadi na zawadi",
+        "filters": {
+          "all": "Kadi zote",
+          "ready": "Tayari kupokelewa",
+          "progress": "Inaendelea",
+          "coupons": "Kuponi",
+          "history": "Historia ya kupokea zawadi"
+        },
+        "empty": {
+          "all": "Hakuna kadi kwenye ukurasa huu.",
+          "ready": "Hakuna zawadi iliyo tayari kupokelewa hapa.",
+          "progress": "Hakuna maendeleo ya zawadi ya kuonyesha hapa.",
+          "coupons": "Bado hakuna kuponi au zawadi ulizopata hapa.",
+          "history": "Bado hakuna zawadi iliyokamilika, iliyoisha muda au iliyobatilishwa hapa."
+        },
+        "pages": "Kurasa za pochi",
+        "pageFilters": "Vichujio vinatumika kwa biashara zilizo kwenye ukurasa huu.",
+        "previous": "Biashara zilizotangulia",
+        "next": "Biashara zaidi",
+        "businessFallback": "Biashara",
+        "businessRewards": "Zawadi za biashara",
+        "businessUnavailable": "Biashara haipatikani",
+        "membershipUnavailable": "Zawadi haziwezi kupokelewa kwa uanachama huu"
       }
     },
     "staff": {

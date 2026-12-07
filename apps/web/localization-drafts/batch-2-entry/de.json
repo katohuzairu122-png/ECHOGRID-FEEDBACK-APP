@@ -553,6 +553,36 @@
         "stepPhone": "Telefonnummer bestätigen",
         "stepDone": "Erledigt",
         "stepTodo": "Abschließen"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Fortschritt bei Pausierung des Programms ({date})",
+        "businessHours": "Veröffentlichte Geschäftszeiten",
+        "businessHoursNote": "Die Zeiten gelten für das gesamte Unternehmen. Erkundigen Sie sich vor dem Besuch bei der Filiale.",
+        "title": "Meine Karten und Prämien",
+        "intro": "Sehen Sie, was Sie nutzen können, welche Prämien Sie anstreben und wo Sie sie einlösen können.",
+        "filtersLabel": "Karten und Prämien filtern",
+        "filters": {
+          "all": "Alle Karten",
+          "ready": "Einlösbar",
+          "progress": "In Arbeit",
+          "coupons": "Gutscheine",
+          "history": "Einlöseverlauf"
+        },
+        "empty": {
+          "all": "Auf dieser Seite gibt es keine Karten.",
+          "ready": "Hier sind keine Prämien einlösbar.",
+          "progress": "Hier gibt es keinen Prämienfortschritt anzuzeigen.",
+          "coupons": "Hier gibt es noch keine Gutscheine oder verdienten Prämien.",
+          "history": "Hier gibt es noch keine abgeschlossenen, abgelaufenen oder rückgängig gemachten Prämien."
+        },
+        "pages": "Seiten der Wallet",
+        "pageFilters": "Die Filter gelten für die Unternehmen auf dieser Seite.",
+        "previous": "Vorherige Unternehmen",
+        "next": "Weitere Unternehmen",
+        "businessFallback": "Unternehmen",
+        "businessRewards": "Prämien des Unternehmens",
+        "businessUnavailable": "Unternehmen nicht verfügbar",
+        "membershipUnavailable": "Für diese Mitgliedschaft ist keine Einlösung verfügbar"
       }
     },
     "staff": {

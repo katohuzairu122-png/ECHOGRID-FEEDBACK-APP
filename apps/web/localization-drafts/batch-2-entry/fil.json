@@ -553,6 +553,36 @@
         "stepPhone": "I-verify ang telepono mo",
         "stepDone": "Tapos na",
         "stepTodo": "Kumpletuhin"
+      },
+      "rewardWallet": {
+        "frozenProgress": "Progreso noong pansamantalang itinigil ang programa ({date})",
+        "businessHours": "Nai-publish na oras ng negosyo",
+        "businessHoursNote": "Para sa buong negosyo ang mga oras na ito. Magtanong muna sa branch bago pumunta.",
+        "title": "Mga card at reward ko",
+        "intro": "Tingnan kung ano ang magagamit mo, aling mga reward ang pinagsisikapan mo, at kung saan ito makukuha.",
+        "filtersLabel": "I-filter ang mga card at reward",
+        "filters": {
+          "all": "Lahat ng card",
+          "ready": "Handa nang kunin",
+          "progress": "Isinasagawa",
+          "coupons": "Mga kupon",
+          "history": "Kasaysayan ng pagkuha ng reward"
+        },
+        "empty": {
+          "all": "Walang card sa pahinang ito.",
+          "ready": "Walang reward na handa nang kunin dito.",
+          "progress": "Walang progresong maipapakita para sa mga reward dito.",
+          "coupons": "Wala pang kupon o nakamit na reward dito.",
+          "history": "Wala pang nakumpleto, nag-expire, o binawing reward dito."
+        },
+        "pages": "Mga pahina ng wallet",
+        "pageFilters": "Ang mga filter ay para lang sa mga negosyo sa pahinang ito.",
+        "previous": "Mga naunang negosyo",
+        "next": "Higit pang negosyo",
+        "businessFallback": "Negosyo",
+        "businessRewards": "Mga reward ng negosyo",
+        "businessUnavailable": "Hindi available ang negosyo",
+        "membershipUnavailable": "Hindi puwedeng kumuha ng reward gamit ang membership na ito"
       }
     },
     "staff": {

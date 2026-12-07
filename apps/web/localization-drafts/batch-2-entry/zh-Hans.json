@@ -553,6 +553,36 @@
         "stepPhone": "验证手机号",
         "stepDone": "已完成",
         "stepTodo": "完成此步骤"
+      },
+      "rewardWallet": {
+        "frozenProgress": "计划暂停时的进度（{date}）",
+        "businessHours": "已公布的商家营业时间",
+        "businessHoursNote": "这些是商家的整体营业时间，到访前请与门店确认。",
+        "title": "我的卡片与奖励",
+        "intro": "查看目前可用的奖励、正在争取的奖励，以及可以在哪些地方兑换。",
+        "filtersLabel": "筛选卡片和奖励",
+        "filters": {
+          "all": "所有卡片",
+          "ready": "可兑换",
+          "progress": "进行中",
+          "coupons": "优惠券",
+          "history": "兑换记录"
+        },
+        "empty": {
+          "all": "本页没有卡片。",
+          "ready": "此处没有可兑换的奖励。",
+          "progress": "此处没有可显示的奖励进度。",
+          "coupons": "此处还没有优惠券或已获得的奖励。",
+          "history": "此处还没有已完成、已过期或已撤销的奖励。"
+        },
+        "pages": "钱包分页",
+        "pageFilters": "筛选条件仅适用于本页的商家。",
+        "previous": "上一页商家",
+        "next": "更多商家",
+        "businessFallback": "商家",
+        "businessRewards": "商家奖励",
+        "businessUnavailable": "商家不可用",
+        "membershipUnavailable": "此会员资格暂不能兑换奖励"
       }
     },
     "staff": {
