@@ -956,7 +956,51 @@
           "restore": "Rejesha uanachama wa Jumuiya",
           "restoring": "Uanachama unarejeshwa…",
           "restored": "Uanachama umerejeshwa. Zawadi zinazostahili zilizokuwa zikisubiri zimetolewa: {count}."
-        }
+        },
+        "activity": {
+          "title": "Shughuli za hivi karibuni",
+          "description": "Rekodi mpya zaidi za daftari la Pointi za Jumuiya, mpya zikiwa juu.",
+          "empty": "Bado hakuna shughuli za Pointi za Jumuiya.",
+          "unavailable": "Shughuli zako hazikuweza kupakiwa kwa sasa.",
+          "forbidden": "Huwezi kuona shughuli kwa ruhusa zako za sasa.",
+          "at": "Katika {name}",
+          "reversalNote": "Inabatilisha rekodi ya awali",
+          "newer": "← Mpya zaidi",
+          "older": "Za zamani zaidi →",
+          "pageLabel": "Kurasa za shughuli",
+          "type": {
+            "earn": "Zimepatikana",
+            "redeem": "Zimetumika",
+            "reverse": "Zimebatilishwa",
+            "expire": "Muda umeisha",
+            "admin_adjustment": "Marekebisho"
+          },
+          "source": {
+            "survey_completion": "Kukamilisha utafiti",
+            "redemption": "Kutumia pointi",
+            "reversal": "Ubatilishaji",
+            "expiration": "Kuisha kwa muda",
+            "admin_adjustment": "Marekebisho ya msimamizi"
+          },
+          "pointsLabel": "Pointi: {points}",
+          "showing": "{count, plural, one {Rekodi # kwenye ukurasa huu} other {Rekodi # kwenye ukurasa huu}}"
+        },
+        "about": {
+          "membershipTitle": "Kuhusu uanachama wa Jumuiya",
+          "membershipBody": "Uanachama wa Jumuiya ni tofauti na kadi zako za uaminifu katika kila biashara. Hali yako inaonyeshwa hapa kama ilivyorekodiwa.",
+          "pointsTitle": "Kuhusu Pointi za Jumuiya",
+          "pointsBody": "Pointi za Jumuiya zina daftari lake. Ukurasa huu unaonyesha tu salio na historia yako; hauwezi kuunda, kutumia au kubadilisha pointi."
+        },
+        "sections": {
+          "label": "Sehemu za Jumuiya",
+          "points": "Pointi na uanachama",
+          "feed": "Machapisho",
+          "people": "Watu",
+          "compose": "Chapisho jipya",
+          "notifications": "Arifa",
+          "journeys": "Safari"
+        },
+        "retry": "Jaribu tena"
       }
     },
     "staff": {

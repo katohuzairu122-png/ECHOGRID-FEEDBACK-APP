@@ -956,7 +956,51 @@
           "restore": "Ibalik ang pagiging miyembro sa Komunidad",
           "restoring": "Ibinabalik ang pagiging miyembro…",
           "restored": "Naibalik ang pagiging miyembro. Mga kuwalipikadong nakabinbing gantimpalang inilabas: {count}."
-        }
+        },
+        "activity": {
+          "title": "Kamakailang aktibidad",
+          "description": "Mga pinakabagong tala sa ledger ng Mga Puntos ng Komunidad, pinakabago muna.",
+          "empty": "Wala pang aktibidad sa Mga Puntos ng Komunidad.",
+          "unavailable": "Hindi ma-load sa ngayon ang aktibidad mo.",
+          "forbidden": "Hindi mo makikita ang aktibidad gamit ang kasalukuyan mong access.",
+          "at": "Sa {name}",
+          "reversalNote": "Binabaligtad ang naunang tala",
+          "newer": "← Mas bago",
+          "older": "Mas luma →",
+          "pageLabel": "Mga pahina ng aktibidad",
+          "type": {
+            "earn": "Nakuha",
+            "redeem": "Nagamit",
+            "reverse": "Binaligtad",
+            "expire": "Nag-expire",
+            "admin_adjustment": "Inayos"
+          },
+          "source": {
+            "survey_completion": "Pagkumpleto ng survey",
+            "redemption": "Paggamit ng mga puntos",
+            "reversal": "Pagbaligtad ng tala",
+            "expiration": "Pag-expire",
+            "admin_adjustment": "Pagwawasto ng admin"
+          },
+          "pointsLabel": "Mga puntos: {points}",
+          "showing": "{count, plural, one {# tala sa pahinang ito} other {# tala sa pahinang ito}}"
+        },
+        "about": {
+          "membershipTitle": "Tungkol sa pagiging miyembro sa Komunidad",
+          "membershipBody": "Hiwalay ang pagiging miyembro sa Komunidad sa mga loyalty card mo sa bawat negosyo. Ipinapakita rito ang iyong katayuan ayon mismo sa tala.",
+          "pointsTitle": "Tungkol sa Mga Puntos ng Komunidad",
+          "pointsBody": "May sariling talaan ang Mga Puntos ng Komunidad. Ipinapakita lang ng pahinang ito ang balanse at kasaysayan mo. Hindi ito maaaring lumikha, gumamit o magbago ng mga puntos."
+        },
+        "sections": {
+          "label": "Mga seksiyon ng Komunidad",
+          "points": "Mga puntos at pagiging miyembro",
+          "feed": "Mga update",
+          "people": "Mga tao",
+          "compose": "Bagong post",
+          "notifications": "Mga abiso",
+          "journeys": "Mga paglalakbay"
+        },
+        "retry": "Subukan ulit"
       }
     },
     "staff": {

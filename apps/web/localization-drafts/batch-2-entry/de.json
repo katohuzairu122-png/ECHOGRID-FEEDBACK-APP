@@ -956,7 +956,51 @@
           "restore": "Community-Mitgliedschaft wiederherstellen",
           "restoring": "Mitgliedschaft wird wiederhergestellt…",
           "restored": "Mitgliedschaft wiederhergestellt. Berechtigte ausstehende Prämien freigegeben: {count}."
-        }
+        },
+        "activity": {
+          "title": "Letzte Aktivitäten",
+          "description": "Ihre neuesten Buchungen zu Community-Punkten, neueste zuerst.",
+          "empty": "Noch keine Aktivitäten zu Community-Punkten.",
+          "unavailable": "Ihre Aktivitäten konnten gerade nicht geladen werden.",
+          "forbidden": "Mit Ihren aktuellen Berechtigungen sind Ihre Aktivitäten nicht verfügbar.",
+          "at": "Bei {name}",
+          "reversalNote": "Macht eine frühere Buchung rückgängig",
+          "newer": "← Neuere",
+          "older": "Ältere →",
+          "pageLabel": "Aktivitätsseiten",
+          "type": {
+            "earn": "Gutgeschrieben",
+            "redeem": "Eingelöst",
+            "reverse": "Rückgängig gemacht",
+            "expire": "Verfallen",
+            "admin_adjustment": "Korrigiert"
+          },
+          "source": {
+            "survey_completion": "Umfrage abgeschlossen",
+            "redemption": "Einlösung",
+            "reversal": "Stornobuchung",
+            "expiration": "Verfall",
+            "admin_adjustment": "Administrative Korrektur"
+          },
+          "pointsLabel": "Punkte: {points}",
+          "showing": "{count, plural, one {# Buchung auf dieser Seite} other {# Buchungen auf dieser Seite}}"
+        },
+        "about": {
+          "membershipTitle": "Über die Community-Mitgliedschaft",
+          "membershipBody": "Ihre Community-Mitgliedschaft ist von den Treuekarten einzelner Unternehmen getrennt. Ihr Status wird hier wie gespeichert angezeigt.",
+          "pointsTitle": "Über Community-Punkte",
+          "pointsBody": "Community-Punkte werden in einem eigenen Buchungskonto geführt. Diese Seite zeigt nur Ihren Punktestand und Verlauf. Hier können Sie keine Punkte anlegen, ausgeben oder ändern."
+        },
+        "sections": {
+          "label": "Community-Bereiche",
+          "points": "Punkte und Mitgliedschaft",
+          "feed": "Beiträge",
+          "people": "Personen",
+          "compose": "Neuer Beitrag",
+          "notifications": "Benachrichtigungen",
+          "journeys": "Stationen"
+        },
+        "retry": "Erneut versuchen"
       }
     },
     "staff": {

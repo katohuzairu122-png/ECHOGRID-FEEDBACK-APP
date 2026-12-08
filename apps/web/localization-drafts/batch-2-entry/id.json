@@ -956,7 +956,51 @@
           "restore": "Pulihkan keanggotaan Komunitas",
           "restoring": "Memulihkan keanggotaan…",
           "restored": "Keanggotaan dipulihkan. Hadiah tertunda yang memenuhi syarat dan telah tersedia: {count}."
-        }
+        },
+        "activity": {
+          "title": "Aktivitas terbaru",
+          "description": "Entri terbaru di buku besar Poin Komunitas, dari yang paling baru.",
+          "empty": "Belum ada aktivitas Poin Komunitas.",
+          "unavailable": "Aktivitas Anda tidak dapat dimuat saat ini.",
+          "forbidden": "Aktivitas Anda tidak tersedia dengan akses saat ini.",
+          "at": "Di {name}",
+          "reversalNote": "Membalikkan entri sebelumnya",
+          "newer": "← Lebih baru",
+          "older": "Lebih lama →",
+          "pageLabel": "Halaman aktivitas",
+          "type": {
+            "earn": "Diperoleh",
+            "redeem": "Ditukarkan",
+            "reverse": "Dibalikkan",
+            "expire": "Kedaluwarsa",
+            "admin_adjustment": "Disesuaikan"
+          },
+          "source": {
+            "survey_completion": "Penyelesaian survei",
+            "redemption": "Penukaran",
+            "reversal": "Pembalikan",
+            "expiration": "Masa berlaku habis",
+            "admin_adjustment": "Penyesuaian administratif"
+          },
+          "pointsLabel": "Poin: {points}",
+          "showing": "{count, plural, other {# entri di halaman ini}}"
+        },
+        "about": {
+          "membershipTitle": "Tentang keanggotaan Komunitas",
+          "membershipBody": "Keanggotaan Komunitas terpisah dari kartu loyalitas di tiap bisnis. Status Anda ditampilkan sesuai catatan.",
+          "pointsTitle": "Tentang Poin Komunitas",
+          "pointsBody": "Poin Komunitas memiliki buku besar tersendiri. Halaman ini hanya menampilkan saldo dan riwayat; poin tidak dapat dibuat, dibelanjakan, atau diubah di sini."
+        },
+        "sections": {
+          "label": "Bagian Komunitas",
+          "points": "Poin dan keanggotaan",
+          "feed": "Umpan",
+          "people": "Orang",
+          "compose": "Postingan baru",
+          "notifications": "Notifikasi",
+          "journeys": "Perjalanan"
+        },
+        "retry": "Coba lagi"
       }
     },
     "staff": {

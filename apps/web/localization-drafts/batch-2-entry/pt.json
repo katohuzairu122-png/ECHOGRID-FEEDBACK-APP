@@ -956,7 +956,51 @@
           "restore": "Restaurar participação na Comunidade",
           "restoring": "Restaurando participação…",
           "restored": "Participação restaurada. Recompensas pendentes elegíveis liberadas: {count}."
-        }
+        },
+        "activity": {
+          "title": "Atividade recente",
+          "description": "Os registros mais recentes dos Pontos da Comunidade, do mais novo ao mais antigo.",
+          "empty": "Ainda não há atividade de Pontos da Comunidade.",
+          "unavailable": "Não foi possível carregar sua atividade agora.",
+          "forbidden": "Sua atividade não está disponível com o acesso atual.",
+          "at": "Em {name}",
+          "reversalNote": "Estorna um lançamento anterior",
+          "newer": "← Mais recentes",
+          "older": "Mais antigos →",
+          "pageLabel": "Páginas de atividade",
+          "type": {
+            "earn": "Ganhos",
+            "redeem": "Resgatados",
+            "reverse": "Estornados",
+            "expire": "Expirados",
+            "admin_adjustment": "Ajustados"
+          },
+          "source": {
+            "survey_completion": "Conclusão de pesquisa",
+            "redemption": "Resgate",
+            "reversal": "Estorno",
+            "expiration": "Expiração",
+            "admin_adjustment": "Ajuste administrativo"
+          },
+          "pointsLabel": "Pontos: {points}",
+          "showing": "{count, plural, one {# lançamento nesta página} many {# lançamentos nesta página} other {# lançamentos nesta página}}"
+        },
+        "about": {
+          "membershipTitle": "Sobre a participação na Comunidade",
+          "membershipBody": "Sua participação na Comunidade é separada dos cartões de fidelidade de cada empresa. Seu status aqui é mostrado exatamente como registrado.",
+          "pointsTitle": "Sobre os Pontos da Comunidade",
+          "pointsBody": "Os Pontos da Comunidade têm um registro próprio. Esta página só mostra seu saldo e histórico. Ela não cria, gasta nem altera pontos."
+        },
+        "sections": {
+          "label": "Seções da Comunidade",
+          "points": "Pontos e participação",
+          "feed": "Feed da Comunidade",
+          "people": "Pessoas",
+          "compose": "Nova publicação",
+          "notifications": "Notificações",
+          "journeys": "Jornadas"
+        },
+        "retry": "Tentar novamente"
       }
     },
     "staff": {

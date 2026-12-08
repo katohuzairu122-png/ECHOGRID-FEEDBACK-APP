@@ -63,6 +63,9 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${community}.activity.at`, 'name'],
+  [`${community}.activity.pointsLabel`, 'points'],
+  [`${community}.activity.showing`, 'countPlural'],
   [`${community}.selfService.termsVersion`, ['version', 'date']],
   ...['joined', 'restored'].map((key) => [`${community}.selfService.${key}`, 'count']),
   [`${community}.points.accountStatus`, 'status'],
@@ -287,7 +290,7 @@ export function readEntryReview() {
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
     community: {
-      ...Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership']
+      ...Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership', 'activity', 'about', 'sections', 'retry']
         .map((key) => [key, messages.loyalty.customer.community[key]])),
       selfService: messages.loyalty.customer.community.selfService,
     },

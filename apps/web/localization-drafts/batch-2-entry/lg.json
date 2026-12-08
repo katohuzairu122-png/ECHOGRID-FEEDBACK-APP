@@ -956,7 +956,51 @@
           "restore": "Zzaawo obwammemba mu Kibiina",
           "restoring": "Obwammemba buzzibwawo…",
           "restored": "Obwammemba buzziddwaawo. Ebirabo ebisaanira ebyali birindirira ebifulumiziddwa: {count}."
-        }
+        },
+        "activity": {
+          "title": "Ebikoleddwa gye buvuddeko",
+          "description": "Ebyawandiikibwa mu kitabo ky’Obubonero bw’Ekibiina, ebipya nga bye bisooka.",
+          "empty": "Tewannabaawo bikolwa bya Bubonero bwa Kibiina.",
+          "unavailable": "Ebikoleddwa byo tebisobodde kulagibwa kati.",
+          "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba bikoleddwa byo.",
+          "at": "Mu {name}",
+          "reversalNote": "Kizzaawo embeera eyaliwo nga ekyawandiikibwa ekyasooka tekinnabaawo",
+          "newer": "← Ebipya",
+          "older": "Eby’edda →",
+          "pageLabel": "Empapula z’ebikoleddwa",
+          "type": {
+            "earn": "Bufuniddwa",
+            "redeem": "Bukozeseddwa",
+            "reverse": "Buziddwaayo",
+            "expire": "Ekiseera kiweddeko",
+            "admin_adjustment": "Okutereeza"
+          },
+          "source": {
+            "survey_completion": "Okumaliriza okuddamu ebibuuzo",
+            "redemption": "Okukozesa obubonero",
+            "reversal": "Okuzzaayo ekyawandiikibwa",
+            "expiration": "Okuggwaako kw’ekiseera",
+            "admin_adjustment": "Okutereeza kw’omuddukanya"
+          },
+          "pointsLabel": "Obubonero: {points}",
+          "showing": "{count, plural, one {Ekyawandiikibwa # ku lupapula luno} other {Ebyawandiikibwa # ku lupapula luno}}"
+        },
+        "about": {
+          "membershipTitle": "Ebikwata ku bwammemba bw’Ekibiina",
+          "membershipBody": "Obwammemba bw’Ekibiina bwawukana ku kaadi zo ez’obwesigwa eza buli bizinensi. Embeera yo eragibwa wano nga bwe yawandiikibwa.",
+          "pointsTitle": "Ebikwata ku Bubonero bw’Ekibiina",
+          "pointsBody": "Obubonero bw’Ekibiina bulina ekitabo kyabwo. Olupapula luno lulaga obubonero obusigadde n’ebyawandiikibwa byokka; terusobola kutonda, kukozesa oba kukyusa bubonero."
+        },
+        "sections": {
+          "label": "Ebitundu by’Ekibiina",
+          "points": "Obubonero n’obwammemba",
+          "feed": "Ebipya",
+          "people": "Abantu",
+          "compose": "Ekiwandiiko ekipya",
+          "notifications": "Okumanyisibwa",
+          "journeys": "Engendo"
+        },
+        "retry": "Gezaako nate"
       }
     },
     "staff": {

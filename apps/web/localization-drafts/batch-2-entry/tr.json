@@ -956,7 +956,51 @@
           "restore": "Topluluk üyeliğini geri yükle",
           "restoring": "Üyelik geri yükleniyor…",
           "restored": "Üyelik geri yüklendi. Beklemedeyken kullanıma açılan uygun ödül: {count}."
-        }
+        },
+        "activity": {
+          "title": "Son etkinlikler",
+          "description": "Topluluk Puanları defterindeki son kayıtlar, en yeniler önce.",
+          "empty": "Henüz Topluluk Puanı etkinliği yok.",
+          "unavailable": "Etkinliğiniz şu anda yüklenemedi.",
+          "forbidden": "Mevcut erişiminizle etkinliğinizi göremezsiniz.",
+          "at": "Konum: {name}",
+          "reversalNote": "Önceki bir kaydı tersine çevirir",
+          "newer": "← Daha yeni",
+          "older": "Daha eski →",
+          "pageLabel": "Etkinlik sayfaları",
+          "type": {
+            "earn": "Kazanıldı",
+            "redeem": "Kullanıldı",
+            "reverse": "Tersine çevrildi",
+            "expire": "Süresi doldu",
+            "admin_adjustment": "Düzeltildi"
+          },
+          "source": {
+            "survey_completion": "Anket tamamlama",
+            "redemption": "Puan kullanımı",
+            "reversal": "Ters kayıt",
+            "expiration": "Süre dolumu",
+            "admin_adjustment": "Yönetici düzeltmesi"
+          },
+          "pointsLabel": "Puan: {points}",
+          "showing": "{count, plural, one {Bu sayfada # kayıt} other {Bu sayfada # kayıt}}"
+        },
+        "about": {
+          "membershipTitle": "Topluluk üyeliği hakkında",
+          "membershipBody": "Topluluk üyeliği, her işletmedeki sadakat kartlarınızdan ayrıdır. Buradaki durumunuz kaydedildiği gibi gösterilir.",
+          "pointsTitle": "Topluluk Puanları hakkında",
+          "pointsBody": "Topluluk Puanları ayrı bir defterde tutulur. Bu sayfa yalnızca bakiyenizi ve geçmişinizi gösterir; puan oluşturamaz, harcayamaz veya değiştiremez."
+        },
+        "sections": {
+          "label": "Topluluk bölümleri",
+          "points": "Puanlar ve üyelik",
+          "feed": "Akış",
+          "people": "Kişiler",
+          "compose": "Yeni gönderi",
+          "notifications": "Bildirimler",
+          "journeys": "Yolculuklar"
+        },
+        "retry": "Tekrar dene"
       }
     },
     "staff": {

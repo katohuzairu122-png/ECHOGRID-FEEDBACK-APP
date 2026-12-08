@@ -956,7 +956,51 @@
           "restore": "恢复社区会员资格",
           "restoring": "正在恢复会员资格…",
           "restored": "会员资格已恢复。已发放符合条件的待发奖励：{count}。"
-        }
+        },
+        "activity": {
+          "title": "近期活动",
+          "description": "您的社区积分账本最新记录，按从新到旧排列。",
+          "empty": "暂无社区积分活动。",
+          "unavailable": "暂时无法加载您的活动。",
+          "forbidden": "您当前的访问权限无法查看活动。",
+          "at": "商家：{name}",
+          "reversalNote": "冲销一条较早的记录",
+          "newer": "← 较新",
+          "older": "较旧 →",
+          "pageLabel": "活动页码",
+          "type": {
+            "earn": "已获得",
+            "redeem": "已兑换",
+            "reverse": "已冲销",
+            "expire": "已过期",
+            "admin_adjustment": "已调整"
+          },
+          "source": {
+            "survey_completion": "完成问卷",
+            "redemption": "积分兑换",
+            "reversal": "冲销",
+            "expiration": "到期",
+            "admin_adjustment": "管理调整"
+          },
+          "pointsLabel": "积分：{points}",
+          "showing": "{count, plural, other {本页有 # 条记录}}"
+        },
+        "about": {
+          "membershipTitle": "关于社区会员资格",
+          "membershipBody": "社区会员资格独立于您在各商家的会员卡。此处显示您在系统中记录的状态。",
+          "pointsTitle": "关于社区积分",
+          "pointsBody": "社区积分单独记账。此页面仅显示余额和历史记录，不能创建、使用或更改积分。"
+        },
+        "sections": {
+          "label": "社区栏目",
+          "points": "积分和会员资格",
+          "feed": "动态",
+          "people": "用户",
+          "compose": "发帖",
+          "notifications": "通知",
+          "journeys": "旅程"
+        },
+        "retry": "重试"
       }
     },
     "staff": {

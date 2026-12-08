@@ -956,7 +956,51 @@
           "restore": "Restore Community membership",
           "restoring": "Restoring…",
           "restored": "Membership restored. Eligible pending awards released: {count}."
-        }
+        },
+        "activity": {
+          "title": "Recent activity",
+          "description": "Your latest Community Points ledger entries, newest first.",
+          "empty": "No Community Points activity yet.",
+          "unavailable": "Your activity could not be loaded right now.",
+          "forbidden": "Your activity is not available with your current access.",
+          "at": "At {name}",
+          "reversalNote": "Reverses an earlier entry",
+          "newer": "← Newer",
+          "older": "Older →",
+          "pageLabel": "Activity pages",
+          "type": {
+            "earn": "Earned",
+            "redeem": "Redeemed",
+            "reverse": "Reversed",
+            "expire": "Expired",
+            "admin_adjustment": "Adjustment"
+          },
+          "source": {
+            "survey_completion": "Survey completion",
+            "redemption": "Redemption",
+            "reversal": "Reversal",
+            "expiration": "Expiration",
+            "admin_adjustment": "Administrative adjustment"
+          },
+          "pointsLabel": "{points} points",
+          "showing": "{count, plural, one {# entry on this page} other {# entries on this page}}"
+        },
+        "about": {
+          "membershipTitle": "About Community membership",
+          "membershipBody": "Community membership is separate from your loyalty cards at individual businesses. Your status here is shown exactly as it is recorded.",
+          "pointsTitle": "About Community Points",
+          "pointsBody": "Community Points are kept in their own ledger. This page only shows your balance and history; it cannot create, spend or change points."
+        },
+        "sections": {
+          "label": "Community sections",
+          "points": "Points & Membership",
+          "feed": "Feed",
+          "people": "People",
+          "compose": "New post",
+          "notifications": "Notifications",
+          "journeys": "Journeys"
+        },
+        "retry": "Try again"
       }
     },
     "staff": {
