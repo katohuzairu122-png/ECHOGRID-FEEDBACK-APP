@@ -1829,7 +1829,24 @@
       "previousPage": "पिछला पृष्ठ",
       "nextPage": "अगला पृष्ठ",
       "directoryPagination": "व्यवसाय निर्देशिका के पृष्ठ",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "आप साझेदारी क्यों करना चाहते हैं?",
+      "sendRequest": "साझेदारी का अनुरोध भेजें",
+      "incoming": "प्राप्त अनुरोध",
+      "outgoing": "भेजे गए अनुरोध",
+      "accept": "स्वीकार करें",
+      "reject": "अस्वीकार करें",
+      "cancel": "अनुरोध रद्द करें",
+      "partnerships": "साझेदारियाँ",
+      "openConversation": "साझेदारी खोलें",
+      "terminate": "साझेदारी समाप्त करें",
+      "notifications": "व्यावसायिक नेटवर्क की सूचनाएँ",
+      "markRead": "पढ़ा गया चिह्नित करें",
+      "report": "व्यवसाय की रिपोर्ट करें",
+      "reportReason": "रिपोर्ट करने की वजह",
+      "empty": "अभी दिखाने के लिए कुछ नहीं है।",
+      "error": "यह कार्रवाई पूरी नहीं हो सकी। पेज रीफ़्रेश करके फिर कोशिश करें।",
+      "updated": "व्यावसायिक नेटवर्क अपडेट हो गया।"
     }
   }
 }

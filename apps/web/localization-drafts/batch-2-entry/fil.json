@@ -1829,7 +1829,24 @@
       "previousPage": "Nakaraang pahina",
       "nextPage": "Susunod na pahina",
       "directoryPagination": "Mga pahina ng direktoryo ng negosyo",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Bakit mo gustong makipag-ugnayan?",
+      "sendRequest": "Magpadala ng kahilingan para sa partnership",
+      "incoming": "Mga natanggap na kahilingan",
+      "outgoing": "Mga ipinadalang kahilingan",
+      "accept": "Tanggapin",
+      "reject": "Tanggihan",
+      "cancel": "Kanselahin ang kahilingan",
+      "partnerships": "Mga partnership",
+      "openConversation": "Buksan ang partnership",
+      "terminate": "Wakasan ang partnership",
+      "notifications": "Mga abiso sa Business Network",
+      "markRead": "Markahan bilang nabasa",
+      "report": "Iulat ang negosyo",
+      "reportReason": "Dahilan ng pag-uulat",
+      "empty": "Wala pang maipapakita.",
+      "error": "Hindi natapos ang aksyon. I-refresh ang pahina at subukan ulit.",
+      "updated": "Na-update na ang Business Network."
     }
   }
 }

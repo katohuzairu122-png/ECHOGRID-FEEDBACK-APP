@@ -1829,7 +1829,24 @@
       "previousPage": "Halaman sebelumnya",
       "nextPage": "Halaman berikutnya",
       "directoryPagination": "Halaman direktori bisnis",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Mengapa Anda ingin menjalin hubungan?",
+      "sendRequest": "Kirim permintaan kemitraan",
+      "incoming": "Permintaan masuk",
+      "outgoing": "Permintaan terkirim",
+      "accept": "Terima",
+      "reject": "Tolak",
+      "cancel": "Batalkan permintaan",
+      "partnerships": "Kemitraan",
+      "openConversation": "Buka kemitraan",
+      "terminate": "Akhiri kemitraan",
+      "notifications": "Notifikasi Jaringan Bisnis",
+      "markRead": "Tandai telah dibaca",
+      "report": "Laporkan bisnis",
+      "reportReason": "Alasan pelaporan",
+      "empty": "Belum ada yang dapat ditampilkan.",
+      "error": "Tindakan itu tidak dapat diselesaikan. Muat ulang halaman dan coba lagi.",
+      "updated": "Jaringan Bisnis telah diperbarui."
     }
   }
 }

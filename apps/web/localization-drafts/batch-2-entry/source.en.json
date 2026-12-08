@@ -1829,7 +1829,24 @@
       "previousPage": "Previous page",
       "nextPage": "Next page",
       "directoryPagination": "Business directory pages",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Why would you like to connect?",
+      "sendRequest": "Send partnership request",
+      "incoming": "Incoming requests",
+      "outgoing": "Outgoing requests",
+      "accept": "Accept",
+      "reject": "Decline",
+      "cancel": "Cancel request",
+      "partnerships": "Partnerships",
+      "openConversation": "Open partnership",
+      "terminate": "End partnership",
+      "notifications": "Business Network notifications",
+      "markRead": "Mark read",
+      "report": "Report business",
+      "reportReason": "Report reason",
+      "empty": "Nothing to show yet.",
+      "error": "That action could not be completed. Refresh and try again.",
+      "updated": "Business Network updated."
     }
   }
 }

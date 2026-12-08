@@ -365,6 +365,8 @@ export function readEntryReview() {
       'commercialLocked', 'upgradeGrowth', 'partnerUnavailable', 'description', 'participation', 'notEnrolled', 'active', 'suspended',
       'directory', 'search', 'category', 'city', 'country', 'applyFilters', 'available', 'alreadyPartnered',
       'readUnavailable', 'reload', 'previousPage', 'nextPage', 'directoryPagination', 'title',
+      'requestReason', 'sendRequest', 'incoming', 'outgoing', 'accept', 'reject', 'cancel', 'partnerships', 'openConversation',
+      'terminate', 'notifications', 'markRead', 'report', 'reportReason', 'empty', 'error', 'updated',
     ].map((key) => [key, messages.b2b.dashboard[key]])),
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,

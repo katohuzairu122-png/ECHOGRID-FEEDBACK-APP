@@ -1829,7 +1829,24 @@
       "previousPage": "پچھلا صفحہ",
       "nextPage": "اگلا صفحہ",
       "directoryPagination": "کاروباری ڈائریکٹری کے صفحات",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "آپ رابطہ کیوں قائم کرنا چاہتے ہیں؟",
+      "sendRequest": "شراکت داری کی درخواست بھیجیں",
+      "incoming": "موصولہ درخواستیں",
+      "outgoing": "بھیجی گئی درخواستیں",
+      "accept": "قبول کریں",
+      "reject": "مسترد کریں",
+      "cancel": "درخواست منسوخ کریں",
+      "partnerships": "شراکت داریاں",
+      "openConversation": "شراکت داری کھولیں",
+      "terminate": "شراکت داری ختم کریں",
+      "notifications": "کاروباری نیٹ ورک کی اطلاعات",
+      "markRead": "پڑھا ہوا نشان لگائیں",
+      "report": "کاروبار کی رپورٹ کریں",
+      "reportReason": "رپورٹ کرنے کی وجہ",
+      "empty": "ابھی دکھانے کے لیے کچھ نہیں۔",
+      "error": "یہ کارروائی مکمل نہیں ہو سکی۔ صفحہ ریفریش کریں اور دوبارہ کوشش کریں۔",
+      "updated": "کاروباری نیٹ ورک اپ ڈیٹ ہو گیا۔"
     }
   }
 }

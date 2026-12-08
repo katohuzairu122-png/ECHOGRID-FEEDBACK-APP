@@ -1829,7 +1829,24 @@
       "previousPage": "Olupapula olwayita",
       "nextPage": "Olupapula oluddako",
       "directoryPagination": "Empapula ez’olukalala lwa bizinesi",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Lwaki oyagala okukwatagana ne bizinesi eno?",
+      "sendRequest": "Sindika okusaba okukolagana",
+      "incoming": "Okusaba kwe wafuna",
+      "outgoing": "Okusaba kwe wasindika",
+      "accept": "Kkiriza",
+      "reject": "Gaana",
+      "cancel": "Sazaamu okusaba",
+      "partnerships": "Enkolagana",
+      "openConversation": "Ggulawo enkolagana",
+      "terminate": "Komya enkolagana",
+      "notifications": "Ebimanyisibwa bya Mukutu gwa Bizinesi",
+      "markRead": "Lamba nti osomye",
+      "report": "Loopa bizinesi",
+      "reportReason": "Ensonga lwaki oloopa",
+      "empty": "Tewali kya kulaga kati.",
+      "error": "Ekyo tekisobodde kukolebwa. Ddamu okutikka olupapula ogezeeko nate.",
+      "updated": "Omukutu gwa Bizinesi guzziddwa obuggya."
     }
   }
 }

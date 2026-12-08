@@ -1829,7 +1829,24 @@
       "previousPage": "Ukurasa uliotangulia",
       "nextPage": "Ukurasa unaofuata",
       "directoryPagination": "Kurasa za orodha ya biashara",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Kwa nini ungependa kuungana na biashara hii?",
+      "sendRequest": "Tuma ombi la ushirikiano",
+      "incoming": "Maombi yaliyopokelewa",
+      "outgoing": "Maombi yaliyotumwa",
+      "accept": "Kubali",
+      "reject": "Kataa",
+      "cancel": "Ghairi ombi",
+      "partnerships": "Ushirikiano",
+      "openConversation": "Fungua ushirikiano",
+      "terminate": "Maliza ushirikiano",
+      "notifications": "Arifa za Mtandao wa Biashara",
+      "markRead": "Weka alama kuwa imesomwa",
+      "report": "Ripoti biashara",
+      "reportReason": "Sababu ya kuripoti",
+      "empty": "Bado hakuna cha kuonyesha.",
+      "error": "Hatua hiyo haikuweza kukamilishwa. Pakia ukurasa tena kisha ujaribu upya.",
+      "updated": "Mtandao wa Biashara umesasishwa."
     }
   }
 }

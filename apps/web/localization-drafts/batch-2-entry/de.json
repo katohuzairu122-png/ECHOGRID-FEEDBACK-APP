@@ -1829,7 +1829,24 @@
       "previousPage": "Vorherige Seite",
       "nextPage": "Nächste Seite",
       "directoryPagination": "Seiten des Unternehmensverzeichnisses",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Warum möchten Sie Kontakt aufnehmen?",
+      "sendRequest": "Partnerschaftsanfrage senden",
+      "incoming": "Eingehende Anfragen",
+      "outgoing": "Gesendete Anfragen",
+      "accept": "Annehmen",
+      "reject": "Ablehnen",
+      "cancel": "Anfrage zurückziehen",
+      "partnerships": "Partnerschaften",
+      "openConversation": "Partnerschaft öffnen",
+      "terminate": "Partnerschaft beenden",
+      "notifications": "Benachrichtigungen im Geschäftsnetzwerk",
+      "markRead": "Als gelesen markieren",
+      "report": "Unternehmen melden",
+      "reportReason": "Grund für die Meldung",
+      "empty": "Noch nichts vorhanden.",
+      "error": "Die Aktion konnte nicht abgeschlossen werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "updated": "Das Geschäftsnetzwerk wurde aktualisiert."
     }
   }
 }

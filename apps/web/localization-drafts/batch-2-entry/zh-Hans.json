@@ -1829,7 +1829,24 @@
       "previousPage": "上一页",
       "nextPage": "下一页",
       "directoryPagination": "企业目录分页",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "您为什么希望建立联系？",
+      "sendRequest": "发送合作请求",
+      "incoming": "收到的请求",
+      "outgoing": "发出的请求",
+      "accept": "接受",
+      "reject": "拒绝",
+      "cancel": "取消请求",
+      "partnerships": "合作关系",
+      "openConversation": "打开合作关系",
+      "terminate": "结束合作关系",
+      "notifications": "商业网络通知",
+      "markRead": "标记为已读",
+      "report": "举报企业",
+      "reportReason": "举报原因",
+      "empty": "暂时没有可显示的内容。",
+      "error": "无法完成该操作。请刷新页面后重试。",
+      "updated": "商业网络已更新。"
     }
   }
 }

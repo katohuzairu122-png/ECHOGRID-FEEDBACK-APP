@@ -1829,7 +1829,24 @@
       "previousPage": "আগের পৃষ্ঠা",
       "nextPage": "পরের পৃষ্ঠা",
       "directoryPagination": "ব্যবসার ডিরেক্টরির পৃষ্ঠাগুলো",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "কেন যোগাযোগ স্থাপন করতে চান?",
+      "sendRequest": "অংশীদারত্বের অনুরোধ পাঠান",
+      "incoming": "পাওয়া অনুরোধ",
+      "outgoing": "পাঠানো অনুরোধ",
+      "accept": "গ্রহণ করুন",
+      "reject": "প্রত্যাখ্যান করুন",
+      "cancel": "অনুরোধ বাতিল করুন",
+      "partnerships": "অংশীদারত্ব",
+      "openConversation": "অংশীদারত্ব খুলুন",
+      "terminate": "অংশীদারত্ব শেষ করুন",
+      "notifications": "বিজনেস নেটওয়ার্কের বিজ্ঞপ্তি",
+      "markRead": "পড়া হয়েছে বলে চিহ্নিত করুন",
+      "report": "ব্যবসাটির বিরুদ্ধে রিপোর্ট করুন",
+      "reportReason": "রিপোর্ট করার কারণ",
+      "empty": "এখনও দেখানোর মতো কিছু নেই।",
+      "error": "কাজটি সম্পন্ন করা যায়নি। পৃষ্ঠা রিফ্রেশ করে আবার চেষ্টা করুন।",
+      "updated": "বিজনেস নেটওয়ার্ক আপডেট হয়েছে।"
     }
   }
 }

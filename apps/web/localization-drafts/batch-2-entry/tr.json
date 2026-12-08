@@ -1829,7 +1829,24 @@
       "previousPage": "Önceki sayfa",
       "nextPage": "Sonraki sayfa",
       "directoryPagination": "İşletme dizini sayfaları",
-      "title": "Tentaship Business Network"
+      "title": "Tentaship Business Network",
+      "requestReason": "Neden bağlantı kurmak istiyorsunuz?",
+      "sendRequest": "Ortaklık isteği gönder",
+      "incoming": "Gelen istekler",
+      "outgoing": "Gönderilen istekler",
+      "accept": "Kabul et",
+      "reject": "Reddet",
+      "cancel": "İsteği iptal et",
+      "partnerships": "Ortaklıklar",
+      "openConversation": "Ortaklığı aç",
+      "terminate": "Ortaklığı sona erdir",
+      "notifications": "İş Ağı bildirimleri",
+      "markRead": "Okundu olarak işaretle",
+      "report": "İşletmeyi bildir",
+      "reportReason": "Bildirme nedeni",
+      "empty": "Henüz gösterilecek bir şey yok.",
+      "error": "İşlem tamamlanamadı. Sayfayı yenileyip tekrar deneyin.",
+      "updated": "İş Ağı güncellendi."
     }
   }
 }
