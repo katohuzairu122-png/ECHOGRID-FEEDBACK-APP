@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Weka kikomo cha ushirikiano",
       "restorePartnership": "Rejesha ushirikiano",
       "terminatePartnership": "Sitisha ushirikiano kabisa",
-      "lifecycleHistory": "Historia ya hatua za ushirikiano"
+      "lifecycleHistory": "Historia ya hatua za ushirikiano",
+      "moderationHistory": "Historia ya ukaguzi wa hatua za wasimamizi",
+      "systemActor": "Mfumo",
+      "reportPagination": "Kurasa za kukagua ripoti",
+      "previousPage": "Ukurasa uliotangulia",
+      "nextPage": "Ukurasa unaofuata",
+      "participationPagination": "Kurasa za kukagua ushiriki",
+      "lifecycleHistoryPagination": "Kurasa za historia ya hatua za ushirikiano",
+      "moderationHistoryPagination": "Kurasa za historia ya usimamizi wa ushirikiano",
+      "reportStatusFilter": "Hali ya ripoti",
+      "applyStatusFilter": "Tumia kichujio",
+      "status_open": "Iko wazi",
+      "status_reviewing": "Inakaguliwa",
+      "status_resolved": "Imetatuliwa",
+      "status_dismissed": "Imetupiliwa mbali",
+      "status_all": "Hali zote"
     }
   }
 }

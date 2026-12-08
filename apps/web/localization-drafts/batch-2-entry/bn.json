@@ -2081,7 +2081,22 @@
       "restrictPartnership": "অংশীদারত্ব সীমিত করুন",
       "restorePartnership": "অংশীদারত্ব পুনর্বহাল করুন",
       "terminatePartnership": "অংশীদারত্ব শেষ করুন",
-      "lifecycleHistory": "অংশীদারত্বের পর্যায়গুলোর ইতিহাস"
+      "lifecycleHistory": "অংশীদারত্বের পর্যায়গুলোর ইতিহাস",
+      "moderationHistory": "প্রশাসনিক অডিটের ইতিহাস",
+      "systemActor": "সিস্টেম",
+      "reportPagination": "রিপোর্ট পর্যালোচনার পৃষ্ঠা",
+      "previousPage": "আগের পৃষ্ঠা",
+      "nextPage": "পরের পৃষ্ঠা",
+      "participationPagination": "অংশগ্রহণ পর্যালোচনার পৃষ্ঠা",
+      "lifecycleHistoryPagination": "অংশীদারত্বের পর্যায়গুলোর ইতিহাসের পৃষ্ঠা",
+      "moderationHistoryPagination": "অংশীদারত্ব মডারেশনের ইতিহাসের পৃষ্ঠা",
+      "reportStatusFilter": "রিপোর্টের অবস্থা",
+      "applyStatusFilter": "ফিল্টার প্রয়োগ করুন",
+      "status_open": "খোলা",
+      "status_reviewing": "পর্যালোচনাধীন",
+      "status_resolved": "নিষ্পত্তি হয়েছে",
+      "status_dismissed": "খারিজ হয়েছে",
+      "status_all": "সব অবস্থা"
     }
   }
 }

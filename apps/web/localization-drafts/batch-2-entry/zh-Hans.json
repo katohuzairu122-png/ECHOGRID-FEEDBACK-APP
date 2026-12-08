@@ -2081,7 +2081,22 @@
       "restrictPartnership": "限制合作关系",
       "restorePartnership": "恢复合作关系",
       "terminatePartnership": "终止合作关系",
-      "lifecycleHistory": "合作关系各阶段历史"
+      "lifecycleHistory": "合作关系各阶段历史",
+      "moderationHistory": "管理操作审计历史",
+      "systemActor": "系统",
+      "reportPagination": "举报审核分页",
+      "previousPage": "上一页",
+      "nextPage": "下一页",
+      "participationPagination": "参与记录审核分页",
+      "lifecycleHistoryPagination": "合作关系各阶段历史分页",
+      "moderationHistoryPagination": "合作关系审核管理历史分页",
+      "reportStatusFilter": "举报状态",
+      "applyStatusFilter": "应用筛选",
+      "status_open": "待处理",
+      "status_reviewing": "审核中",
+      "status_resolved": "已解决",
+      "status_dismissed": "已驳回",
+      "status_all": "全部状态"
     }
   }
 }

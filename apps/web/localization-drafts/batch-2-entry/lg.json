@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Kugira okukolera awamu",
       "restorePartnership": "Zzaawo okukolera awamu",
       "terminatePartnership": "Komya okukolera awamu",
-      "lifecycleHistory": "Ebyafaayo by'emitendera gy'okukolera awamu"
+      "lifecycleHistory": "Ebyafaayo by'emitendera gy'okukolera awamu",
+      "moderationHistory": "Ebyafaayo by'okukebera emirimu gy'abaddukanya",
+      "systemActor": "Enkola",
+      "reportPagination": "Emiko gy'okukebera ebyaloopeddwa",
+      "previousPage": "Omuko ogwayita",
+      "nextPage": "Omuko oguddako",
+      "participationPagination": "Emiko gy'okukebera okwetaba",
+      "lifecycleHistoryPagination": "Emiko gy'ebyafaayo by'emitendera gy'okukolera awamu",
+      "moderationHistoryPagination": "Emiko gy'ebyafaayo by'okulabirira okukolera awamu",
+      "reportStatusFilter": "Embeera y'okuloopa",
+      "applyStatusFilter": "Kozesa eky'okusunsula",
+      "status_open": "Kuggule",
+      "status_reviewing": "Kukeberwa",
+      "status_resolved": "Kumaze okukolebwako",
+      "status_dismissed": "Kugobeddwa",
+      "status_all": "Embeera zonna"
     }
   }
 }

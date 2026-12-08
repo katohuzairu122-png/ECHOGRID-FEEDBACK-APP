@@ -2081,7 +2081,22 @@
       "restrictPartnership": "شراکت پر پابندی لگائیں",
       "restorePartnership": "شراکت بحال کریں",
       "terminatePartnership": "شراکت ختم کریں",
-      "lifecycleHistory": "شراکت کے مراحل کی روداد"
+      "lifecycleHistory": "شراکت کے مراحل کی روداد",
+      "moderationHistory": "انتظامی آڈٹ کی روداد",
+      "systemActor": "نظام",
+      "reportPagination": "رپورٹوں کے جائزے کے صفحات",
+      "previousPage": "پچھلا صفحہ",
+      "nextPage": "اگلا صفحہ",
+      "participationPagination": "شرکت کے جائزے کے صفحات",
+      "lifecycleHistoryPagination": "شراکت کے مراحل کی روداد کے صفحات",
+      "moderationHistoryPagination": "شراکت کی نگرانی کی روداد کے صفحات",
+      "reportStatusFilter": "رپورٹ کی حیثیت",
+      "applyStatusFilter": "فلٹر لگائیں",
+      "status_open": "کھلی",
+      "status_reviewing": "زیرِ جائزہ",
+      "status_resolved": "نمٹا دی گئی",
+      "status_dismissed": "خارج کر دی گئی",
+      "status_all": "تمام حیثیتیں"
     }
   }
 }

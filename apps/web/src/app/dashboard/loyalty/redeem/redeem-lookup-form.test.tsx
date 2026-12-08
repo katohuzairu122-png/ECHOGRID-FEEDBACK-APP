@@ -98,4 +98,21 @@ describe('cashier redemption presentation', () => {
     expect(await screen.findByText('Confirmed')).toBeVisible();
     expect(confirm).toHaveBeenCalledTimes(1);
   });
+
+  it('REWARD-NOTIFY-01: shows "Redeemed successfully" only after the server confirmed, and never on failure', async () => {
+    const reward = transaction('first', 'ABCD2345');
+    const lookup = vi.fn().mockResolvedValue({ transaction: reward });
+    const confirm = vi.fn().mockRejectedValueOnce(new Error('network')).mockResolvedValueOnce(reward);
+    const user = userEvent.setup();
+    render(<RedeemLookupForm presentation="cashier" lookupAction={lookup} confirmAction={confirm} />);
+    await user.click(screen.getByRole('button', { name: 'Fixture reward scan' }));
+    await user.keyboard('{Enter}');
+    await user.click(await screen.findByRole('button', { name: 'Confirm handoff' }));
+    expect(await screen.findByRole('alert')).toBeVisible();
+    expect(screen.queryByText('Redeemed successfully')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Confirm handoff' }));
+    expect(await screen.findByText('Redeemed successfully')).toBeVisible();
+    expect(screen.getByText('Customer card updated.')).toBeVisible();
+    expect(confirm).toHaveBeenCalledTimes(2);
+  });
 });

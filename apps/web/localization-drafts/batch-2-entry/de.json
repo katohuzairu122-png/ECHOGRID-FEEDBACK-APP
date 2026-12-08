@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Partnerschaft einschränken",
       "restorePartnership": "Partnerschaft wiederherstellen",
       "terminatePartnership": "Partnerschaft beenden",
-      "lifecycleHistory": "Verlauf der Partnerschaftsphasen"
+      "lifecycleHistory": "Verlauf der Partnerschaftsphasen",
+      "moderationHistory": "Prüfverlauf administrativer Maßnahmen",
+      "systemActor": "Systemeintrag",
+      "reportPagination": "Seiten zur Meldungsprüfung",
+      "previousPage": "Vorherige Seite",
+      "nextPage": "Nächste Seite",
+      "participationPagination": "Seiten zur Teilnahmeprüfung",
+      "lifecycleHistoryPagination": "Seiten zum Verlauf der Partnerschaftsphasen",
+      "moderationHistoryPagination": "Seiten zum Moderationsverlauf der Partnerschaft",
+      "reportStatusFilter": "Meldungsstatus",
+      "applyStatusFilter": "Filter anwenden",
+      "status_open": "Offen",
+      "status_reviewing": "In Prüfung",
+      "status_resolved": "Abgeschlossen",
+      "status_dismissed": "Abgewiesen",
+      "status_all": "Alle Statuswerte"
     }
   }
 }

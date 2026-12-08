@@ -2081,7 +2081,22 @@
       "restrictPartnership": "साझेदारी पर रोक लगाएँ",
       "restorePartnership": "साझेदारी बहाल करें",
       "terminatePartnership": "साझेदारी समाप्त करें",
-      "lifecycleHistory": "साझेदारी के पूरे जीवनचक्र का इतिहास"
+      "lifecycleHistory": "साझेदारी के पूरे जीवनचक्र का इतिहास",
+      "moderationHistory": "प्रशासनिक ऑडिट इतिहास",
+      "systemActor": "प्रणाली",
+      "reportPagination": "रिपोर्ट समीक्षा के पन्ने",
+      "previousPage": "पिछला पन्ना",
+      "nextPage": "अगला पन्ना",
+      "participationPagination": "भागीदारी समीक्षा के पन्ने",
+      "lifecycleHistoryPagination": "साझेदारी जीवनचक्र के इतिहास के पन्ने",
+      "moderationHistoryPagination": "साझेदारी मॉडरेशन के इतिहास के पन्ने",
+      "reportStatusFilter": "रिपोर्ट की स्थिति",
+      "applyStatusFilter": "फ़िल्टर लागू करें",
+      "status_open": "खुली",
+      "status_reviewing": "समीक्षा जारी",
+      "status_resolved": "निपटाई गई",
+      "status_dismissed": "खारिज की गई",
+      "status_all": "सभी स्थितियाँ"
     }
   }
 }

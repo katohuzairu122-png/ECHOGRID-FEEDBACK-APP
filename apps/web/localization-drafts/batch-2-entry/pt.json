@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Restringir parceria",
       "restorePartnership": "Restaurar parceria",
       "terminatePartnership": "Encerrar parceria",
-      "lifecycleHistory": "Histórico das etapas da parceria"
+      "lifecycleHistory": "Histórico das etapas da parceria",
+      "moderationHistory": "Histórico de auditoria administrativa",
+      "systemActor": "Sistema",
+      "reportPagination": "Páginas de análise de denúncias",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página",
+      "participationPagination": "Páginas de análise de participação",
+      "lifecycleHistoryPagination": "Páginas do histórico das etapas da parceria",
+      "moderationHistoryPagination": "Páginas do histórico de moderação da parceria",
+      "reportStatusFilter": "Situação da denúncia",
+      "applyStatusFilter": "Aplicar filtro",
+      "status_open": "Em aberto",
+      "status_reviewing": "Em análise",
+      "status_resolved": "Resolvida",
+      "status_dismissed": "Rejeitada",
+      "status_all": "Todas as situações"
     }
   }
 }

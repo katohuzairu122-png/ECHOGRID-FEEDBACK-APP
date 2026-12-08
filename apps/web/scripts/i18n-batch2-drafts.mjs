@@ -369,17 +369,7 @@ export function readEntryReview() {
     conversation: messages.b2b.conversation,
     catalogue: messages.b2b.catalogue,
     engagement: messages.b2b.engagement,
-    moderation: Object.fromEntries([
-      'title', 'description', 'supportReadOnly', 'accessPurpose', 'accessPurposeHint', 'viewReports',
-      'viewReport', 'viewParticipations', 'viewHistory', 'changeAccessPurpose', 'oversightNavigation', 'empty',
-      'details', 'reason', 'confirmReview', 'reviewing', 'resolved', 'dismissed',
-      'reportedContent', 'notFound', 'auditHistory', 'noAuditHistory', 'openPartnershipHistory',
-      'participationTitle', 'participationDescription', 'participationStatus', 'businessStatus', 'termsVersion', 'enrolledAt',
-      'notAvailable', 'restrictParticipation', 'restoreParticipation', 'confirmRestrictParticipation', 'confirmRestoreParticipation', 'partnershipHistory',
-      'partnership', 'status', 'createdAt', 'businessA', 'businessB', 'moderationControls',
-      'moderationEffect', 'confirmPartnershipModeration', 'applyModeration', 'restrictPartnership', 'restorePartnership', 'terminatePartnership',
-      'lifecycleHistory',
-    ].map((key) => [key, messages.b2b.moderation[key]])),
+    moderation: messages.b2b.moderation,
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,

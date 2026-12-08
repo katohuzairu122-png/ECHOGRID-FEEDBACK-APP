@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Limitahan ang pakikipagsosyo",
       "restorePartnership": "Ibalik ang pakikipagsosyo",
       "terminatePartnership": "Tapusin ang pakikipagsosyo",
-      "lifecycleHistory": "Kasaysayan ng mga yugto ng pakikipagsosyo"
+      "lifecycleHistory": "Kasaysayan ng mga yugto ng pakikipagsosyo",
+      "moderationHistory": "Kasaysayan ng audit ng administrador",
+      "systemActor": "Sistema",
+      "reportPagination": "Mga pahina ng pagsusuri ng ulat",
+      "previousPage": "Nakaraang pahina",
+      "nextPage": "Susunod na pahina",
+      "participationPagination": "Mga pahina ng pagsusuri ng paglahok",
+      "lifecycleHistoryPagination": "Mga pahina ng kasaysayan ng mga yugto ng pakikipagsosyo",
+      "moderationHistoryPagination": "Mga pahina ng kasaysayan ng moderasyon ng pakikipagsosyo",
+      "reportStatusFilter": "Katayuan ng ulat",
+      "applyStatusFilter": "Ilapat ang filter",
+      "status_open": "Bukas",
+      "status_reviewing": "Sinusuri",
+      "status_resolved": "Nalutas",
+      "status_dismissed": "Ibinasura",
+      "status_all": "Lahat ng katayuan"
     }
   }
 }

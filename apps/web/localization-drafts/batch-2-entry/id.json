@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Batasi kemitraan",
       "restorePartnership": "Pulihkan kemitraan",
       "terminatePartnership": "Akhiri kemitraan",
-      "lifecycleHistory": "Riwayat tahapan kemitraan"
+      "lifecycleHistory": "Riwayat tahapan kemitraan",
+      "moderationHistory": "Riwayat audit administratif",
+      "systemActor": "Sistem",
+      "reportPagination": "Halaman peninjauan laporan",
+      "previousPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya",
+      "participationPagination": "Halaman peninjauan partisipasi",
+      "lifecycleHistoryPagination": "Halaman riwayat tahapan kemitraan",
+      "moderationHistoryPagination": "Halaman riwayat moderasi kemitraan",
+      "reportStatusFilter": "Status laporan",
+      "applyStatusFilter": "Terapkan filter",
+      "status_open": "Terbuka",
+      "status_reviewing": "Sedang ditinjau",
+      "status_resolved": "Diselesaikan",
+      "status_dismissed": "Ditolak",
+      "status_all": "Semua status"
     }
   }
 }

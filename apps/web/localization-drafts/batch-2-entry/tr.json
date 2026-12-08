@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Ortaklığı kısıtla",
       "restorePartnership": "Ortaklığı geri yükle",
       "terminatePartnership": "Ortaklığı sonlandır",
-      "lifecycleHistory": "Ortaklık yaşam döngüsü geçmişi"
+      "lifecycleHistory": "Ortaklık yaşam döngüsü geçmişi",
+      "moderationHistory": "İdari denetim geçmişi",
+      "systemActor": "Sistem",
+      "reportPagination": "Rapor inceleme sayfaları",
+      "previousPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa",
+      "participationPagination": "Katılım inceleme sayfaları",
+      "lifecycleHistoryPagination": "Ortaklık yaşam döngüsü geçmişi sayfaları",
+      "moderationHistoryPagination": "Ortaklık moderasyon geçmişi sayfaları",
+      "reportStatusFilter": "Rapor durumu",
+      "applyStatusFilter": "Filtreyi uygula",
+      "status_open": "Açık",
+      "status_reviewing": "İnceleniyor",
+      "status_resolved": "Çözüldü",
+      "status_dismissed": "Reddedildi",
+      "status_all": "Tüm durumlar"
     }
   }
 }

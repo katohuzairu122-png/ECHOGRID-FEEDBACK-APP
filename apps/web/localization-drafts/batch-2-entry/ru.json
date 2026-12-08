@@ -2081,7 +2081,22 @@
       "restrictPartnership": "Ограничить партнёрство",
       "restorePartnership": "Восстановить партнёрство",
       "terminatePartnership": "Прекратить партнёрство",
-      "lifecycleHistory": "История этапов партнёрства"
+      "lifecycleHistory": "История этапов партнёрства",
+      "moderationHistory": "Журнал аудита административных действий",
+      "systemActor": "Система",
+      "reportPagination": "Страницы проверки жалоб",
+      "previousPage": "Предыдущая страница",
+      "nextPage": "Следующая страница",
+      "participationPagination": "Страницы проверки участия",
+      "lifecycleHistoryPagination": "Страницы истории этапов партнёрства",
+      "moderationHistoryPagination": "Страницы истории модерации партнёрств",
+      "reportStatusFilter": "Статус жалобы",
+      "applyStatusFilter": "Применить фильтр",
+      "status_open": "Открыта",
+      "status_reviewing": "На рассмотрении",
+      "status_resolved": "Урегулирована",
+      "status_dismissed": "Отклонена",
+      "status_all": "Все статусы"
     }
   }
 }
