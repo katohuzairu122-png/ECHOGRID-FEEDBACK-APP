@@ -1364,6 +1364,19 @@
         "confirming": "Onaylanıyor…",
         "confirmHandoff": "Teslimatı onayla",
         "confirmError": "Bu ödül kullanımı onaylanamadı."
+      },
+      "accounts": {
+        "emptyTitle": "Henüz sadakat üyesi yok",
+        "emptyDescription": "Şubenin QR koduyla giriş yapan müşteriler burada görünür.",
+        "visits": "{count, plural, one {# ziyaret} other {# ziyaret}}",
+        "lastVisit": "Son ziyaret: {date}",
+        "noVisits": "Henüz ziyaret yok",
+        "suspended": "Askıya alındı",
+        "message": "Mesaj gönder",
+        "description": "Müşteri sadakat hesaplarını ve bu işletmeye ait puanları yönetin.",
+        "sectionLabel": "Sadakat hesapları",
+        "shownOnPage": "{count, plural, one {Bu sayfada # hesap} other {Bu sayfada # hesap}}",
+        "pointsLabel": "İşletmenin sadakat puanları"
       }
     }
   },

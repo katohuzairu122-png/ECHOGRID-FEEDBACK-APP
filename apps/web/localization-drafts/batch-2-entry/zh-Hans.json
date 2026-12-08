@@ -1364,6 +1364,19 @@
         "confirming": "正在确认…",
         "confirmHandoff": "确认交付",
         "confirmError": "无法确认此次核销。"
+      },
+      "accounts": {
+        "emptyTitle": "暂无忠诚度计划会员",
+        "emptyDescription": "通过门店二维码签到的客户将显示在这里。",
+        "visits": "{count, plural, other {到访 # 次}}",
+        "lastVisit": "上次到访：{date}",
+        "noVisits": "暂无到访记录",
+        "suspended": "已暂停",
+        "message": "发送消息",
+        "description": "管理客户的忠诚度账户和仅适用于本企业的积分。",
+        "sectionLabel": "忠诚度账户",
+        "shownOnPage": "{count, plural, other {本页有 # 个账户}}",
+        "pointsLabel": "企业忠诚度积分"
       }
     }
   },

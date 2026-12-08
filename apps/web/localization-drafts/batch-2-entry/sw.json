@@ -1364,6 +1364,19 @@
         "confirming": "Inathibitisha…",
         "confirmHandoff": "Thibitisha kuwa zawadi imetolewa",
         "confirmError": "Matumizi haya ya zawadi hayakuweza kuthibitishwa."
+      },
+      "accounts": {
+        "emptyTitle": "Bado hakuna wanachama wa mpango wa uaminifu",
+        "emptyDescription": "Wateja wanaosajili ziara kwa kutumia msimbo wa QR wa tawi wataonekana hapa.",
+        "visits": "{count, plural, one {Ziara #} other {Ziara #}}",
+        "lastVisit": "Ziara ya mwisho: {date}",
+        "noVisits": "Bado hakuna ziara",
+        "suspended": "Imesimamishwa",
+        "message": "Tuma ujumbe",
+        "description": "Dhibiti akaunti za wateja za mpango wa uaminifu na pointi za biashara hii.",
+        "sectionLabel": "Akaunti za mpango wa uaminifu",
+        "shownOnPage": "{count, plural, one {Akaunti # kwenye ukurasa huu} other {Akaunti # kwenye ukurasa huu}}",
+        "pointsLabel": "Pointi za uaminifu za biashara"
       }
     }
   },

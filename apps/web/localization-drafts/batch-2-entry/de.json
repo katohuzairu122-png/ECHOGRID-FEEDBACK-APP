@@ -1364,6 +1364,19 @@
         "confirming": "Wird bestätigt…",
         "confirmHandoff": "Übergabe bestätigen",
         "confirmError": "Diese Einlösung konnte nicht bestätigt werden."
+      },
+      "accounts": {
+        "emptyTitle": "Noch keine Mitglieder im Treueprogramm",
+        "emptyDescription": "Hier erscheinen Personen, die mit dem QR-Code einer Filiale einchecken.",
+        "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
+        "lastVisit": "Letzter Besuch: {date}",
+        "noVisits": "Noch keine Besuche",
+        "suspended": "Gesperrt",
+        "message": "Nachricht senden",
+        "description": "Verwalten Sie Treuekonten und die Punkte, die zu diesem Unternehmen gehören.",
+        "sectionLabel": "Treuekonten",
+        "shownOnPage": "{count, plural, one {# Konto auf dieser Seite} other {# Konten auf dieser Seite}}",
+        "pointsLabel": "Treuepunkte dieses Unternehmens"
       }
     }
   },

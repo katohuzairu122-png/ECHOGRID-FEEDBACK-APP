@@ -1364,6 +1364,19 @@
         "confirming": "Tukakasa…",
         "confirmHandoff": "Kakasa nti empeera eweereddwayo",
         "confirmError": "Okukozesa empeera kuno tekusobodde kukakasibwa."
+      },
+      "accounts": {
+        "emptyTitle": "Tewaliiko mmemba wa nteekateeka y'obwesigwa",
+        "emptyDescription": "Bakasitoma abawandiisa okukyala kwabwe nga bakozesa koodi ya QR ey'ettabi bajja kulabika wano.",
+        "visits": "{count, plural, one {Okukyala #} other {Okukyala #}}",
+        "lastVisit": "Okukyala okwasembayo: {date}",
+        "noVisits": "Tewannabaawo kukyala",
+        "suspended": "Eyimiriziddwa",
+        "message": "Weereza obubaka",
+        "description": "Ddukanya akawunti z'obwesigwa eza bakasitoma ne poyinti za bizinesi eno.",
+        "sectionLabel": "Akawunti z'obwesigwa",
+        "shownOnPage": "{count, plural, one {Akawunti # ku muko guno} other {Akawunti # ku muko guno}}",
+        "pointsLabel": "Poyinti z'obwesigwa eza bizinesi"
       }
     }
   },

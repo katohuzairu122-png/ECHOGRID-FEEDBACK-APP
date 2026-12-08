@@ -1364,6 +1364,19 @@
         "confirming": "Confirming…",
         "confirmHandoff": "Confirm handoff",
         "confirmError": "Could not confirm this redemption."
+      },
+      "accounts": {
+        "emptyTitle": "No loyalty members yet",
+        "emptyDescription": "Customers who check in via a branch's QR code will appear here.",
+        "visits": "{count, plural, one {# visit} other {# visits}}",
+        "lastVisit": "Last visit {date}",
+        "noVisits": "No visits yet",
+        "suspended": "Suspended",
+        "message": "Message",
+        "description": "Manage customer loyalty accounts and business-specific points.",
+        "sectionLabel": "Loyalty accounts",
+        "shownOnPage": "{count, plural, one {# account on this page} other {# accounts on this page}}",
+        "pointsLabel": "Business loyalty points"
       }
     }
   },

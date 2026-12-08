@@ -1364,6 +1364,19 @@
         "confirming": "Confirmando…",
         "confirmHandoff": "Confirmar entrega",
         "confirmError": "Não foi possível confirmar este resgate."
+      },
+      "accounts": {
+        "emptyTitle": "Ainda não há membros do programa de fidelidade",
+        "emptyDescription": "Clientes que registrarem a visita com o código QR de uma filial aparecerão aqui.",
+        "visits": "{count, plural, one {# visita} many {# visitas} other {# visitas}}",
+        "lastVisit": "Última visita: {date}",
+        "noVisits": "Ainda não há visitas",
+        "suspended": "Suspensa",
+        "message": "Enviar mensagem",
+        "description": "Gerencie as contas de fidelidade dos clientes e os pontos vinculados a esta empresa.",
+        "sectionLabel": "Contas de fidelidade",
+        "shownOnPage": "{count, plural, one {# conta nesta página} many {# contas nesta página} other {# contas nesta página}}",
+        "pointsLabel": "Pontos de fidelidade da empresa"
       }
     }
   },

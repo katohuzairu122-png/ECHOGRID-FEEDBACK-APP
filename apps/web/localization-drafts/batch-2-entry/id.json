@@ -1364,6 +1364,19 @@
         "confirming": "Mengonfirmasi…",
         "confirmHandoff": "Konfirmasi penyerahan",
         "confirmError": "Penukaran ini tidak dapat dikonfirmasi."
+      },
+      "accounts": {
+        "emptyTitle": "Belum ada anggota program loyalitas",
+        "emptyDescription": "Pelanggan yang mencatat kunjungan lewat kode QR cabang akan muncul di sini.",
+        "visits": "{count, plural, other {# kunjungan}}",
+        "lastVisit": "Kunjungan terakhir: {date}",
+        "noVisits": "Belum ada kunjungan",
+        "suspended": "Ditangguhkan",
+        "message": "Kirim pesan",
+        "description": "Kelola akun loyalitas pelanggan serta poin yang berlaku khusus di bisnis ini.",
+        "sectionLabel": "Akun loyalitas",
+        "shownOnPage": "{count, plural, other {# akun di halaman ini}}",
+        "pointsLabel": "Poin loyalitas bisnis"
       }
     }
   },

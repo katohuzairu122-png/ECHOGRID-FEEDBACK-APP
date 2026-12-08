@@ -1364,6 +1364,19 @@
         "confirming": "पुष्टि हो रही है…",
         "confirmHandoff": "इनाम सौंपने की पुष्टि करें",
         "confirmError": "इस रिडेम्प्शन की पुष्टि नहीं हो सकी।"
+      },
+      "accounts": {
+        "emptyTitle": "अभी कोई लॉयल्टी सदस्य नहीं है",
+        "emptyDescription": "शाखा के QR कोड से चेक इन करने वाले ग्राहक यहाँ दिखेंगे।",
+        "visits": "{count, plural, one {# विज़िट} other {# विज़िट}}",
+        "lastVisit": "पिछली विज़िट {date}",
+        "noVisits": "अभी कोई विज़िट नहीं है",
+        "suspended": "निलंबित",
+        "message": "संदेश भेजें",
+        "description": "ग्राहकों के लॉयल्टी खाते और इस व्यवसाय के पॉइंट प्रबंधित करें।",
+        "sectionLabel": "लॉयल्टी खाते",
+        "shownOnPage": "{count, plural, one {इस पेज पर # खाता} other {इस पेज पर # खाते}}",
+        "pointsLabel": "व्यवसाय के लॉयल्टी पॉइंट"
       }
     }
   },

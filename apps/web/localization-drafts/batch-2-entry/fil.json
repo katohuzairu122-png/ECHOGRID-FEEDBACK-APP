@@ -1364,6 +1364,19 @@
         "confirming": "Kinukumpirma…",
         "confirmHandoff": "Kumpirmahing naibigay na ang reward",
         "confirmError": "Hindi makumpirma ang pag-redeem na ito."
+      },
+      "accounts": {
+        "emptyTitle": "Wala pang miyembro ng loyalty",
+        "emptyDescription": "Lalabas dito ang mga customer na nag-check in gamit ang QR code ng branch.",
+        "visits": "{count, plural, one {# pagbisita} other {# pagbisita}}",
+        "lastVisit": "Huling pagbisita: {date}",
+        "noVisits": "Wala pang pagbisita",
+        "suspended": "Nasuspinde",
+        "message": "Magpadala ng mensahe",
+        "description": "Pamahalaan ang mga loyalty account ng customer at ang mga puntos na para sa negosyong ito.",
+        "sectionLabel": "Mga loyalty account",
+        "shownOnPage": "{count, plural, one {# account sa pahinang ito} other {# account sa pahinang ito}}",
+        "pointsLabel": "Puntos sa loyalty ng negosyo"
       }
     }
   },

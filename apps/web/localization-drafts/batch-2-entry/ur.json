@@ -1364,6 +1364,19 @@
         "confirming": "تصدیق ہو رہی ہے…",
         "confirmHandoff": "انعام دینے کی تصدیق کریں",
         "confirmError": "انعام کے اس استعمال کی تصدیق نہیں ہو سکی۔"
+      },
+      "accounts": {
+        "emptyTitle": "ابھی وفاداری پروگرام کا کوئی رکن نہیں",
+        "emptyDescription": "شاخ کے QR کوڈ سے چیک اِن کرنے والے گاہک یہاں نظر آئیں گے۔",
+        "visits": "{count, plural, one {# دورہ} other {# دورے}}",
+        "lastVisit": "آخری دورہ {date}",
+        "noVisits": "ابھی کوئی دورہ نہیں",
+        "suspended": "معطل",
+        "message": "پیغام بھیجیں",
+        "description": "گاہکوں کے وفاداری اکاؤنٹس اور اس کاروبار کے پوائنٹس کا انتظام کریں۔",
+        "sectionLabel": "وفاداری اکاؤنٹس",
+        "shownOnPage": "{count, plural, one {اس صفحے پر # اکاؤنٹ} other {اس صفحے پر # اکاؤنٹس}}",
+        "pointsLabel": "کاروبار کے وفاداری پوائنٹس"
       }
     }
   },

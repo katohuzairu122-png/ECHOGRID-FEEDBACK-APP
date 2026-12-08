@@ -168,6 +168,9 @@ const structuredCopy = new Map([
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['b2b.engagement.unread', 'countPlural'],
+  ['loyalty.staff.accounts.visits', 'countPlural'],
+  ['loyalty.staff.accounts.shownOnPage', 'countPlural'],
+  ['loyalty.staff.accounts.lastVisit', 'date'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -362,6 +365,7 @@ export function readEntryReview() {
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
+    accounts: messages.loyalty.staff.accounts,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
@@ -635,6 +639,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.dashboard.invitations, 'cashier.dashboard.invitations', 'data-cashier-admin-invitations-copy', draft.cashier.dashboard.invitations.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.dashboard.accounts, 'cashier.dashboard.accounts', 'data-cashier-managed-accounts-copy', draft.cashier.dashboard.accounts.title, locale)}
       <hr>${renderReviewCopy({ title: draft.loyalty.staff.title, subnav: draft.loyalty.staff.subnav }, 'loyalty.staff', 'data-staff-loyalty-navigation-copy', draft.loyalty.staff.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.accounts, 'loyalty.staff.accounts', 'data-staff-loyalty-accounts-copy', draft.loyalty.staff.accounts.sectionLabel, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
