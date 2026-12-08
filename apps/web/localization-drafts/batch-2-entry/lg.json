@@ -1039,6 +1039,34 @@
             "limit": "Otuuse ku muwendo ogusinga obunene ogwa bizinensi z’osobola okugoberera. Sooka olekere awo okugoberera emu.",
             "gone": "Bizinensi eno tekyaliwo."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Ebikukwatako mu Kibiina",
+            "name": "Erinnya eriragibwa",
+            "bio": "Ebikukwatako (si bya buwaze)",
+            "discoverable": "Abaguzi abalala basobole okunzuula",
+            "privacy": "Erinnya lyo eriragibwa n’ebiwandiiko ebikukwatako byokka bye biragibwa. Ennamba y’essimu, emeyilo n’ebyo by’oguze tebiragibwa n’akatono.",
+            "save": "Tereka ebikukwatako",
+            "saved": "Ebikukwatako biterekeddwa."
+          },
+          "people": {
+            "title": "Abantu",
+            "description": "Noonya abaguzi b’oyagala okugoberera. Okugoberera kwa ludda lumu era tekuggulawo kwogera kwa kyama.",
+            "needProfile": "Teekawo ebikukwatako waggulu osobole okunoonya n’okugoberera abantu.",
+            "searchLabel": "Noonya ng’okozesa erinnya",
+            "search": "Noonya",
+            "resultsLabel": "Ebivudde mu kunoonya",
+            "suggestions": "Abantu be tukuteesaako",
+            "empty": "Tewali muntu wa kulaga kati.",
+            "error": "Olukalala lw’abantu terusobodde kulagibwa. Gezaako nate oluvannyuma.",
+            "follow": "Goberera",
+            "following": "Ogoberera",
+            "followLabel": "Goberera {name}",
+            "unfollowLabel": "Lekera awo okugoberera {name}",
+            "block": "Ziyiza",
+            "blockLabel": "Ziyiza {name}"
+          }
         }
       }
     },

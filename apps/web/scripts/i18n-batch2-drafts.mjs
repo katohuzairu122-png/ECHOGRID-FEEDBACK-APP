@@ -67,6 +67,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ...['followLabel', 'unfollowLabel', 'blockLabel'].map((key) => [`${community}.social.people.${key}`, 'name']),
   [`${community}.feed.publishedOn`, 'date'],
   ...['followLabel', 'unfollowLabel'].map((key) => [`${community}.feed.${key}`, 'name']),
   [`${community}.activity.at`, 'name'],
@@ -300,6 +301,10 @@ export function readEntryReview() {
         .map((key) => [key, messages.loyalty.customer.community[key]])),
       selfService: messages.loyalty.customer.community.selfService,
       feed: messages.loyalty.customer.community.feed,
+      social: {
+        profile: messages.loyalty.customer.community.social.profile,
+        people: messages.loyalty.customer.community.social.people,
+      },
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
@@ -428,6 +433,8 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
     } else if (prefix === `${customer}.rewardWallet` && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
+    } else if (prefix === community && key.startsWith('social.people.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Alex Example</bdi>');
     } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }

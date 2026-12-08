@@ -1039,6 +1039,34 @@
             "limit": "Anda sudah mengikuti jumlah bisnis maksimum. Berhenti mengikuti satu bisnis terlebih dahulu.",
             "gone": "Bisnis ini tidak lagi tersedia."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Profil Komunitas Anda",
+            "name": "Nama tampilan",
+            "bio": "Tentang Anda (opsional)",
+            "discoverable": "Izinkan pelanggan lain menemukan saya",
+            "privacy": "Hanya nama tampilan dan teks tentang diri Anda yang ditampilkan. Nomor telepon, email, dan pembelian Anda tidak pernah ditampilkan.",
+            "save": "Simpan profil",
+            "saved": "Profil tersimpan."
+          },
+          "people": {
+            "title": "Orang",
+            "description": "Temukan pelanggan untuk diikuti. Mengikuti orang lain bersifat satu arah dan tidak pernah membuka obrolan pribadi.",
+            "needProfile": "Buat profil Anda di atas untuk menemukan dan mengikuti orang.",
+            "searchLabel": "Cari berdasarkan nama",
+            "search": "Cari",
+            "resultsLabel": "Hasil pencarian",
+            "suggestions": "Saran untuk Anda",
+            "empty": "Belum ada orang yang bisa ditampilkan.",
+            "error": "Daftar orang tidak dapat dimuat. Coba lagi nanti.",
+            "follow": "Ikuti",
+            "following": "Sedang diikuti",
+            "followLabel": "Ikuti {name}",
+            "unfollowLabel": "Berhenti mengikuti {name}",
+            "block": "Blokir",
+            "blockLabel": "Blokir {name}"
+          }
         }
       }
     },

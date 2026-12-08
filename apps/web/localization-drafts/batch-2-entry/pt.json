@@ -1039,6 +1039,34 @@
             "limit": "Você já segue o número máximo de empresas. Deixe de seguir uma primeiro.",
             "gone": "Esta empresa não está mais disponível."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Seu perfil na Comunidade",
+            "name": "Nome de exibição",
+            "bio": "Sobre você (opcional)",
+            "discoverable": "Permitir que outros clientes me encontrem",
+            "privacy": "Só aparecem seu nome de exibição e seu texto de apresentação. Seu telefone, e-mail e compras nunca são exibidos.",
+            "save": "Salvar perfil",
+            "saved": "Perfil salvo."
+          },
+          "people": {
+            "title": "Pessoas",
+            "description": "Encontre clientes para seguir. Seguir alguém é unilateral e nunca abre uma conversa privada.",
+            "needProfile": "Crie seu perfil acima para encontrar e seguir pessoas.",
+            "searchLabel": "Buscar pelo nome",
+            "search": "Buscar",
+            "resultsLabel": "Resultados da busca",
+            "suggestions": "Sugestões para você",
+            "empty": "Ainda não há ninguém para mostrar.",
+            "error": "Não foi possível carregar a lista de pessoas. Tente novamente mais tarde.",
+            "follow": "Seguir",
+            "following": "Seguindo",
+            "followLabel": "Seguir {name}",
+            "unfollowLabel": "Deixar de seguir {name}",
+            "block": "Bloquear",
+            "blockLabel": "Bloquear {name}"
+          }
         }
       }
     },

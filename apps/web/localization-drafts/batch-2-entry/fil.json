@@ -1039,6 +1039,34 @@
             "limit": "Naabot mo na ang limitasyon ng mga negosyong sinusundan. Itigil muna ang pagsunod sa isa.",
             "gone": "Hindi na available ang negosyong ito."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Ang iyong profile sa Komunidad",
+            "name": "Pangalang ipinapakita",
+            "bio": "Tungkol sa iyo (opsyonal)",
+            "discoverable": "Payagang mahanap ako ng ibang customer",
+            "privacy": "Ang pangalan at paglalarawan mo lang ang ipinapakita. Hindi kailanman ipinapakita ang numero ng telepono, email o mga binili mo.",
+            "save": "I-save ang profile",
+            "saved": "Na-save ang profile."
+          },
+          "people": {
+            "title": "Mga tao",
+            "description": "Maghanap ng mga customer na susundan. Isang direksiyon lang ang pagsunod at hindi ito kailanman nagbubukas ng pribadong chat.",
+            "needProfile": "Gawin ang iyong profile sa itaas para makahanap at makasunod sa mga tao.",
+            "searchLabel": "Maghanap ayon sa pangalan",
+            "search": "Maghanap",
+            "resultsLabel": "Mga resulta ng paghahanap",
+            "suggestions": "Mga mungkahi para sa iyo",
+            "empty": "Wala pang maipapakitang tao.",
+            "error": "Hindi ma-load ang listahan ng mga tao. Subukan muli mamaya.",
+            "follow": "Sundan",
+            "following": "Sinusundan",
+            "followLabel": "Sundan si {name}",
+            "unfollowLabel": "Itigil ang pagsunod kay {name}",
+            "block": "I-block",
+            "blockLabel": "I-block si {name}"
+          }
         }
       }
     },

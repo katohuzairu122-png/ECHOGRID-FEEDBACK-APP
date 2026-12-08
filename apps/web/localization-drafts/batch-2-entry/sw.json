@@ -1039,6 +1039,34 @@
             "limit": "Umefikia kikomo cha biashara unazoweza kufuata. Acha kufuata moja kwanza.",
             "gone": "Biashara hii haipatikani tena."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Wasifu wako wa Jumuiya",
+            "name": "Jina linaloonyeshwa",
+            "bio": "Kuhusu wewe (si lazima)",
+            "discoverable": "Ruhusu wateja wengine wanipate",
+            "privacy": "Jina linaloonyeshwa na maelezo yako ya wasifu pekee ndiyo huonekana. Nambari yako ya simu, barua pepe na manunuzi yako hayaonyeshwi kamwe.",
+            "save": "Hifadhi wasifu",
+            "saved": "Wasifu umehifadhiwa."
+          },
+          "people": {
+            "title": "Watu",
+            "description": "Tafuta wateja wa kufuata. Kumfuata mtu ni kwa upande mmoja na hakufungui kamwe gumzo la faragha.",
+            "needProfile": "Unda wasifu wako hapo juu ili kutafuta na kufuata watu.",
+            "searchLabel": "Tafuta kwa jina",
+            "search": "Tafuta",
+            "resultsLabel": "Matokeo ya utafutaji",
+            "suggestions": "Mapendekezo kwa ajili yako",
+            "empty": "Bado hakuna mtu wa kuonyesha.",
+            "error": "Orodha ya watu haikuweza kupakiwa. Tafadhali jaribu tena baadaye.",
+            "follow": "Fuata",
+            "following": "Unafuata",
+            "followLabel": "Fuata {name}",
+            "unfollowLabel": "Acha kufuata {name}",
+            "block": "Zuia",
+            "blockLabel": "Zuia {name}"
+          }
         }
       }
     },

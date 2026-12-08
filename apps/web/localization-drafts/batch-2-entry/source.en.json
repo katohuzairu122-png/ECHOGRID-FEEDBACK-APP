@@ -1039,6 +1039,34 @@
             "limit": "You are following the maximum number of businesses. Stop following one first.",
             "gone": "This business is no longer available."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Your Community profile",
+            "name": "Display name",
+            "bio": "About you (optional)",
+            "discoverable": "Let other customers find me",
+            "privacy": "Only your display name and about text are shown. Your phone, email and purchases are never shown.",
+            "save": "Save profile",
+            "saved": "Profile saved."
+          },
+          "people": {
+            "title": "People",
+            "description": "Find customers to follow. Following is one-way and never opens a private chat.",
+            "needProfile": "Create your profile above to find and follow people.",
+            "searchLabel": "Search by name",
+            "search": "Search",
+            "resultsLabel": "Search results",
+            "suggestions": "Suggested for you",
+            "empty": "Nobody to show yet.",
+            "error": "People could not be loaded. Please try again later.",
+            "follow": "Follow",
+            "following": "Following",
+            "followLabel": "Follow {name}",
+            "unfollowLabel": "Stop following {name}",
+            "block": "Block",
+            "blockLabel": "Block {name}"
+          }
         }
       }
     },

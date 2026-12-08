@@ -1039,6 +1039,34 @@
             "limit": "Takip edebileceğiniz en fazla işletme sayısına ulaştınız. Önce bir işletmeyi takip etmeyi bırakın.",
             "gone": "Bu işletme artık mevcut değil."
           }
+        },
+        "social": {
+          "profile": {
+            "title": "Topluluk profiliniz",
+            "name": "Görünen ad",
+            "bio": "Hakkınızda (isteğe bağlı)",
+            "discoverable": "Diğer müşteriler beni bulabilsin",
+            "privacy": "Yalnızca görünen adınız ve hakkınızdaki yazı gösterilir. Telefon numaranız, e-postanız ve alışverişleriniz hiçbir zaman gösterilmez.",
+            "save": "Profili kaydet",
+            "saved": "Profil kaydedildi."
+          },
+          "people": {
+            "title": "Kişiler",
+            "description": "Takip edecek müşteriler bulun. Takip tek yönlüdür ve hiçbir zaman özel sohbet açmaz.",
+            "needProfile": "Kişileri bulup takip etmek için yukarıda profilinizi oluşturun.",
+            "searchLabel": "Ada göre ara",
+            "search": "Ara",
+            "resultsLabel": "Arama sonuçları",
+            "suggestions": "Size önerilenler",
+            "empty": "Henüz gösterilecek kimse yok.",
+            "error": "Kişiler yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+            "follow": "Takip et",
+            "following": "Takip ediliyor",
+            "followLabel": "{name} adlı kişiyi takip et",
+            "unfollowLabel": "{name} adlı kişiyi takip etmeyi bırak",
+            "block": "Engelle",
+            "blockLabel": "{name} adlı kişiyi engelle"
+          }
         }
       }
     },
