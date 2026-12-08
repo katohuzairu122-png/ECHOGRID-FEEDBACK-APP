@@ -364,10 +364,7 @@ export function readEntryReview() {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
     conversation: messages.b2b.conversation,
-    catalogue: Object.fromEntries([
-      'back', 'title', 'discover', 'settings', 'settingsHelp', 'businessProfile', 'discoverable',
-      'classifications', 'save', 'visible', 'hidden', 'kind', 'class', 'availability', 'status',
-    ].map((key) => [key, messages.b2b.catalogue[key]])),
+    catalogue: messages.b2b.catalogue,
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
