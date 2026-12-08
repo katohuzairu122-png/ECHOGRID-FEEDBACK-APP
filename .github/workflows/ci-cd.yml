@@ -231,6 +231,10 @@ jobs:
       # drizzle/ matches src/db/schema/, not that the SQL actually runs in
       # order. A migration that only works against an already-populated
       # database fails here.
+      - name: Rehearse sequential B2B upgrades on disposable Postgres
+        working-directory: apps/api
+        run: python3 scripts/b2b-rel-04-upgrade.py
+
       - name: Apply migrations -- ephemeral CI database
         run: pnpm --filter @echo-grid-feedback/api db:migrate
 
