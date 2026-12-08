@@ -1401,6 +1401,31 @@
         "saved": "Configurações salvas.",
         "saving": "Salvando…",
         "save": "Salvar configurações"
+      },
+      "tiers": {
+        "newButton": "Novo nível",
+        "emptyTitle": "Ainda não há níveis",
+        "emptyDescription": "Os níveis recompensam clientes que atingem uma pontuação mínima, como Prata aos 100 pontos e Ouro aos 500.",
+        "minPoints": "{points}+ pontos",
+        "editButton": "Editar"
+      },
+      "tierForm": {
+        "titleEdit": "Editar nível",
+        "titleNew": "Novo nível",
+        "descriptionEdit": "Atualize o nível “{name}”.",
+        "descriptionNew": "Adicione um nível de fidelidade que os clientes possam alcançar ganhando pontos.",
+        "nameLabel": "Nome",
+        "minPointsLabel": "Mínimo de pontos",
+        "benefitsLabel": "Benefícios (opcional)",
+        "cancel": "Cancelar",
+        "saving": "Salvando…",
+        "saveChanges": "Salvar alterações",
+        "create": "Criar nível"
+      },
+      "deleteTier": {
+        "button": "Excluir",
+        "confirm": "Excluir o nível “{name}”? Não é possível desfazer esta ação.",
+        "failedAlert": "Não foi possível excluir este nível. Tente novamente."
       }
     }
   },

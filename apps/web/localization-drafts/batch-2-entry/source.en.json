@@ -1401,6 +1401,31 @@
         "saved": "Settings saved.",
         "saving": "Saving…",
         "save": "Save settings"
+      },
+      "tiers": {
+        "newButton": "New tier",
+        "emptyTitle": "No tiers yet",
+        "emptyDescription": "Tiers reward customers who cross a points threshold -- e.g. Silver at 100 pts, Gold at 500.",
+        "minPoints": "{points}+ pts",
+        "editButton": "Edit"
+      },
+      "tierForm": {
+        "titleEdit": "Edit tier",
+        "titleNew": "New tier",
+        "descriptionEdit": "Update {name}.",
+        "descriptionNew": "Add a loyalty tier customers unlock by earning points.",
+        "nameLabel": "Name",
+        "minPointsLabel": "Minimum points",
+        "benefitsLabel": "Benefits (optional)",
+        "cancel": "Cancel",
+        "saving": "Saving…",
+        "saveChanges": "Save changes",
+        "create": "Create tier"
+      },
+      "deleteTier": {
+        "button": "Delete",
+        "confirm": "Delete the \"{name}\" tier? This cannot be undone.",
+        "failedAlert": "Could not delete this tier. Please try again."
       }
     }
   },

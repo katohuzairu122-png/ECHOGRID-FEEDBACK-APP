@@ -1401,6 +1401,31 @@
         "saved": "设置已保存。",
         "saving": "正在保存…",
         "save": "保存设置"
+      },
+      "tiers": {
+        "newButton": "新建等级",
+        "emptyTitle": "还没有等级",
+        "emptyDescription": "顾客达到指定积分门槛后可获得对应等级奖励，例如满 100 积分可达白银等级，满 500 积分可达黄金等级。",
+        "minPoints": "{points}+ 积分",
+        "editButton": "编辑"
+      },
+      "tierForm": {
+        "titleEdit": "编辑等级",
+        "titleNew": "新建等级",
+        "descriptionEdit": "更新“{name}”。",
+        "descriptionNew": "添加一个顾客可通过赚取积分解锁的会员等级。",
+        "nameLabel": "名称",
+        "minPointsLabel": "最低积分",
+        "benefitsLabel": "权益（选填）",
+        "cancel": "取消",
+        "saving": "正在保存…",
+        "saveChanges": "保存更改",
+        "create": "创建等级"
+      },
+      "deleteTier": {
+        "button": "删除",
+        "confirm": "要删除“{name}”等级吗？此操作无法撤销。",
+        "failedAlert": "无法删除此等级，请重试。"
       }
     }
   },

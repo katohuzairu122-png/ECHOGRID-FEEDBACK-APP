@@ -1401,6 +1401,31 @@
         "saved": "Pengaturan tersimpan.",
         "saving": "Sedang menyimpan…",
         "save": "Simpan pengaturan"
+      },
+      "tiers": {
+        "newButton": "Tingkat baru",
+        "emptyTitle": "Belum ada tingkat",
+        "emptyDescription": "Pelanggan mendapat hadiah saat mencapai ambang poin, misalnya Perak pada 100 poin dan Emas pada 500 poin.",
+        "minPoints": "{points}+ poin",
+        "editButton": "Ubah"
+      },
+      "tierForm": {
+        "titleEdit": "Edit tingkat",
+        "titleNew": "Tingkat baru",
+        "descriptionEdit": "Perbarui tingkat “{name}”.",
+        "descriptionNew": "Tambahkan tingkat loyalitas yang dapat dicapai pelanggan dengan mengumpulkan poin.",
+        "nameLabel": "Nama",
+        "minPointsLabel": "Poin minimum",
+        "benefitsLabel": "Manfaat (opsional)",
+        "cancel": "Batal",
+        "saving": "Menyimpan…",
+        "saveChanges": "Simpan perubahan",
+        "create": "Buat tingkat"
+      },
+      "deleteTier": {
+        "button": "Hapus",
+        "confirm": "Hapus tingkat “{name}”? Tindakan ini tidak dapat dibatalkan.",
+        "failedAlert": "Tingkat ini tidak dapat dihapus. Coba lagi."
       }
     }
   },

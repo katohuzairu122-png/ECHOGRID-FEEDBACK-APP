@@ -50,6 +50,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'loyalty.staff.tiers.emptyDescription',
   `${customer}.accountDeletion.explanation`,
   `${community}.social.compose.imageHelp`,
   `${customer}.scanBusiness.imageInvalid`,
@@ -172,6 +173,9 @@ const structuredCopy = new Map([
   ['loyalty.staff.accounts.shownOnPage', 'countPlural'],
   ['loyalty.staff.accounts.lastVisit', 'date'],
   ['loyalty.staff.settings.pointsPerCurrencyLabel', 'currency'],
+  ['loyalty.staff.tiers.minPoints', 'minimumPoints'],
+  ['loyalty.staff.tierForm.descriptionEdit', 'name'],
+  ['loyalty.staff.deleteTier.confirm', 'name'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -235,8 +239,8 @@ function parseModerationOutcome(value) {
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
-  if (contract === 'signedPoints' || contract === 'multiplier') {
-    const marker = contract === 'signedPoints' ? '+{points}' : '{value}×';
+  if (contract === 'signedPoints' || contract === 'multiplier' || contract === 'minimumPoints') {
+    const marker = { signedPoints: '+{points}', multiplier: '{value}×', minimumPoints: '{points}+' }[contract];
     return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
   }
   if (contract === 'forwardArrow') {
@@ -368,6 +372,8 @@ export function readEntryReview() {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
     accounts: messages.loyalty.staff.accounts,
     accountDialog: messages.loyalty.staff.accountDialog, settings: messages.loyalty.staff.settings,
+    tiers: messages.loyalty.staff.tiers, tierForm: messages.loyalty.staff.tierForm,
+    deleteTier: messages.loyalty.staff.deleteTier,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
@@ -465,6 +471,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'signedPoints') {
       sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     }
+    if (contract === 'minimumPoints') {
+      sample = sample.replace('{points}+', `<bdi dir="ltr">${escape(new Intl.NumberFormat(locale).format(100))}+</bdi>`);
+    }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'field') sample = sample.replace('{field}', `<bdi>${escape(messages.telephone)}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
@@ -508,7 +517,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
-    } else if (prefix === `${customer}.rewardWallet` && contract === 'name') {
+    } else if ([`${customer}.rewardWallet`, 'loyalty.staff'].includes(prefix) && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
     } else if (prefix === community && key.startsWith('social.people.') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Alex Example</bdi>');
@@ -648,6 +657,10 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.staff.accounts, 'loyalty.staff.accounts', 'data-staff-loyalty-accounts-copy', draft.loyalty.staff.accounts.sectionLabel, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.accountDialog, 'loyalty.staff.accountDialog', 'data-staff-loyalty-account-dialog-copy', draft.loyalty.staff.accountDialog.manageTrigger, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.settings, 'loyalty.staff.settings', 'data-staff-loyalty-settings-copy', draft.loyalty.staff.settings.sectionTitle, locale)}
+      <hr>${renderReviewCopy(
+        { tiers: draft.loyalty.staff.tiers, tierForm: draft.loyalty.staff.tierForm, deleteTier: draft.loyalty.staff.deleteTier },
+        'loyalty.staff', 'data-staff-loyalty-tiers-copy', draft.loyalty.staff.tiers.newButton, locale,
+      )}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

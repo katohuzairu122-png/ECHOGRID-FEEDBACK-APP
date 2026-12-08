@@ -1401,6 +1401,31 @@
         "saved": "Ayarlar kaydedildi.",
         "saving": "Kaydediliyor…",
         "save": "Ayarları kaydet"
+      },
+      "tiers": {
+        "newButton": "Yeni seviye",
+        "emptyTitle": "Henüz seviye yok",
+        "emptyDescription": "Seviyeler, belirli puan eşiklerine ulaşan müşterileri ödüllendirir. Örneğin 100 puanda Gümüş, 500 puanda Altın.",
+        "minPoints": "{points}+ puan",
+        "editButton": "Düzenle"
+      },
+      "tierForm": {
+        "titleEdit": "Seviyeyi düzenle",
+        "titleNew": "Yeni seviye",
+        "descriptionEdit": "{name} seviyesini güncelleyin.",
+        "descriptionNew": "Müşterilerin puan kazanarak ulaşabileceği bir sadakat seviyesi ekleyin.",
+        "nameLabel": "Ad",
+        "minPointsLabel": "En az puan",
+        "benefitsLabel": "Avantajlar (isteğe bağlı)",
+        "cancel": "İptal",
+        "saving": "Kaydediliyor…",
+        "saveChanges": "Değişiklikleri kaydet",
+        "create": "Seviye oluştur"
+      },
+      "deleteTier": {
+        "button": "Sil",
+        "confirm": "“{name}” seviyesi silinsin mi? Bu işlem geri alınamaz.",
+        "failedAlert": "Bu seviye silinemedi. Tekrar deneyin."
       }
     }
   },

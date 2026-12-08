@@ -1401,6 +1401,31 @@
         "saved": "Enteekateeka ziterekeddwa.",
         "saving": "Kiterekebwa…",
         "save": "Tereka enteekateeka"
+      },
+      "tiers": {
+        "newButton": "Omutendera omupya",
+        "emptyTitle": "Tewali mitendera n’okutuusa kaakano",
+        "emptyDescription": "Bakasitoma bafuna empeera bwe baweza obubonero obwateekebwawo, okugeza Omutendera gwa Ffeeza ku bubonero 100 n’ogwa Zaabu ku bubonero 500.",
+        "minPoints": "Obubonero {points}+",
+        "editButton": "Kyusa"
+      },
+      "tierForm": {
+        "titleEdit": "Kyusa omutendera",
+        "titleNew": "Omutendera omupya",
+        "descriptionEdit": "Kyusa {name}.",
+        "descriptionNew": "Yongerako omutendera gwa pulogulaamu y’obwesigwa bakasitoma gwe basobola okutuukako nga bakung’aanya obubonero.",
+        "nameLabel": "Erinnya",
+        "minPointsLabel": "Obubonero obutono obwetaagisa",
+        "benefitsLabel": "Emigaso (si kya buwaze)",
+        "cancel": "Sazaamu",
+        "saving": "Kikuumibwa…",
+        "saveChanges": "Kuuma enkyukakyuka",
+        "create": "Tonda omutendera"
+      },
+      "deleteTier": {
+        "button": "Sangula",
+        "confirm": "Osangule omutendera “{name}”? Kino tekisobola kuzzibwayo.",
+        "failedAlert": "Omutendera guno tegusanguddwa. Ddamu ogezeeko."
       }
     }
   },

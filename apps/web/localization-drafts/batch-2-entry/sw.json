@@ -1401,6 +1401,31 @@
         "saved": "Mipangilio imehifadhiwa.",
         "saving": "Inahifadhiwa…",
         "save": "Hifadhi mipangilio"
+      },
+      "tiers": {
+        "newButton": "Kiwango kipya",
+        "emptyTitle": "Bado hakuna viwango",
+        "emptyDescription": "Wateja hupata zawadi wakifikia idadi fulani ya pointi, kwa mfano kiwango cha Fedha kwa pointi 100 na Dhahabu kwa pointi 500.",
+        "minPoints": "Pointi {points}+",
+        "editButton": "Hariri"
+      },
+      "tierForm": {
+        "titleEdit": "Hariri kiwango",
+        "titleNew": "Kiwango kipya",
+        "descriptionEdit": "Sasisha {name}.",
+        "descriptionNew": "Ongeza kiwango cha uaminifu ambacho wateja watafikia kwa kupata pointi.",
+        "nameLabel": "Jina",
+        "minPointsLabel": "Idadi ya chini ya pointi",
+        "benefitsLabel": "Manufaa (si lazima)",
+        "cancel": "Ghairi",
+        "saving": "Inahifadhi…",
+        "saveChanges": "Hifadhi mabadiliko",
+        "create": "Unda kiwango"
+      },
+      "deleteTier": {
+        "button": "Futa",
+        "confirm": "Ufute kiwango cha “{name}”? Hatua hii haiwezi kutenduliwa.",
+        "failedAlert": "Kiwango hiki hakikuweza kufutwa. Jaribu tena."
       }
     }
   },

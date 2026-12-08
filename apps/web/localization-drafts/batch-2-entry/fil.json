@@ -1401,6 +1401,31 @@
         "saved": "Na-save ang mga setting.",
         "saving": "Sine-save…",
         "save": "I-save ang mga setting"
+      },
+      "tiers": {
+        "newButton": "Bagong antas",
+        "emptyTitle": "Wala pang antas",
+        "emptyDescription": "Ginagantimpalaan ng mga antas ang mga customer na umabot sa itinakdang puntos, halimbawa, Pilak sa 100 puntos at Ginto sa 500.",
+        "minPoints": "{points}+ puntos",
+        "editButton": "I-edit"
+      },
+      "tierForm": {
+        "titleEdit": "I-edit ang antas",
+        "titleNew": "Bagong antas",
+        "descriptionEdit": "I-update ang {name}.",
+        "descriptionNew": "Magdagdag ng antas ng loyalty na maaabot ng mga customer sa pag-ipon ng puntos.",
+        "nameLabel": "Pangalan",
+        "minPointsLabel": "Pinakamababang bilang ng puntos",
+        "benefitsLabel": "Mga benepisyo (opsyonal)",
+        "cancel": "Kanselahin",
+        "saving": "Sine-save…",
+        "saveChanges": "I-save ang mga pagbabago",
+        "create": "Gumawa ng antas"
+      },
+      "deleteTier": {
+        "button": "Burahin",
+        "confirm": "Burahin ang antas na “{name}”? Hindi na ito maibabalik.",
+        "failedAlert": "Hindi nabura ang antas na ito. Subukan ulit."
       }
     }
   },

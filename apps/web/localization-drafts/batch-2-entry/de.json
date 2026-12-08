@@ -1401,6 +1401,31 @@
         "saved": "Einstellungen gespeichert.",
         "saving": "Wird gespeichert…",
         "save": "Einstellungen speichern"
+      },
+      "tiers": {
+        "newButton": "Neue Stufe",
+        "emptyTitle": "Noch keine Stufen",
+        "emptyDescription": "Stufen belohnen Kundschaft, die eine bestimmte Punktzahl erreicht, etwa Silber ab 100 Punkten und Gold ab 500.",
+        "minPoints": "{points}+ Punkte",
+        "editButton": "Bearbeiten"
+      },
+      "tierForm": {
+        "titleEdit": "Stufe bearbeiten",
+        "titleNew": "Neue Stufe",
+        "descriptionEdit": "Stufe „{name}“ aktualisieren.",
+        "descriptionNew": "Füge eine Treuestufe hinzu, die Kundinnen und Kunden durch Punktesammeln erreichen können.",
+        "nameLabel": "Name der Stufe",
+        "minPointsLabel": "Mindestpunktzahl",
+        "benefitsLabel": "Vorteile (optional)",
+        "cancel": "Abbrechen",
+        "saving": "Wird gespeichert…",
+        "saveChanges": "Änderungen speichern",
+        "create": "Stufe erstellen"
+      },
+      "deleteTier": {
+        "button": "Löschen",
+        "confirm": "Stufe „{name}“ löschen? Das lässt sich nicht rückgängig machen.",
+        "failedAlert": "Diese Stufe konnte nicht gelöscht werden. Bitte versuche es erneut."
       }
     }
   },
