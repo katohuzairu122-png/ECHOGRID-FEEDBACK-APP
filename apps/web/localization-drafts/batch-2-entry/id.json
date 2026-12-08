@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Kelola pertanyaan yang sudah ada",
       "pages": "Halaman percakapan",
       "previous": "Sebelumnya",
-      "next": "Berikutnya"
+      "next": "Berikutnya",
+      "you": "Anda",
+      "reply": "Tulis balasan",
+      "send": "Kirim",
+      "manage": "Kelola",
+      "close": "Tutup pertanyaan",
+      "block": "Blokir bisnis",
+      "report": "Laporkan",
+      "reason": "Alasan",
+      "details": "Rincian",
+      "unavailable": "Percakapan ini tidak tersedia.",
+      "contactCard": "Kartu kontak bisnis",
+      "contactConsent": "Publikasikan hanya detail kontak bisnis yang ingin Anda tampilkan kepada bisnis yang memenuhi syarat.",
+      "telephone": "Telepon bisnis",
+      "email": "Surel bisnis",
+      "whatsapp": "WhatsApp",
+      "website": "Situs web",
+      "address": "Alamat bisnis",
+      "publishField": "Publikasikan: {field}",
+      "save": "Simpan",
+      "start": "Kirim pertanyaan komersial",
+      "message": "Pesan Anda",
+      "reportReason": {
+        "spam": "Pesan yang tidak diinginkan",
+        "harassment": "Pelecehan",
+        "misrepresentation": "Penyajian informasi yang menyesatkan",
+        "unauthorized_content": "Konten tanpa izin",
+        "other": "Lainnya"
+      }
     }
   }
 }

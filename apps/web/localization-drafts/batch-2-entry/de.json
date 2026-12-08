@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Bestehende Anfragen verwalten",
       "pages": "Seiten der Unterhaltungen",
       "previous": "Zurück",
-      "next": "Weiter"
+      "next": "Weiter",
+      "you": "Sie",
+      "reply": "Antwort schreiben",
+      "send": "Senden",
+      "manage": "Verwalten",
+      "close": "Anfrage schließen",
+      "block": "Unternehmen blockieren",
+      "report": "Melden",
+      "reason": "Grund",
+      "details": "Einzelheiten",
+      "unavailable": "Diese Unterhaltung ist nicht verfügbar.",
+      "contactCard": "Geschäftliche Kontaktkarte",
+      "contactConsent": "Veröffentlichen Sie nur geschäftliche Kontaktdaten, die berechtigte Unternehmen sehen sollen.",
+      "telephone": "Geschäftliche Telefonnummer",
+      "email": "Geschäftliche E-Mail-Adresse",
+      "whatsapp": "WhatsApp",
+      "website": "Webseite",
+      "address": "Geschäftsanschrift",
+      "publishField": "{field} veröffentlichen",
+      "save": "Speichern",
+      "start": "Geschäftliche Anfrage senden",
+      "message": "Ihre Nachricht",
+      "reportReason": {
+        "spam": "Unerwünschte Nachrichten",
+        "harassment": "Belästigung",
+        "misrepresentation": "Irreführende Angaben",
+        "unauthorized_content": "Nicht autorisierte Inhalte",
+        "other": "Sonstiges"
+      }
     }
   }
 }

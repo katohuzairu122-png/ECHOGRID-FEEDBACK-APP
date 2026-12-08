@@ -35,8 +35,9 @@ const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
 ]);
-// The approved feature name is invariant, not untranslated interface copy.
+// Approved feature and service names are invariant, not untranslated interface copy.
 const invariantBrandCopy = new Map([
+  ['b2b.engagement.whatsapp', 'WhatsApp'],
   ['b2b.dashboard.title', 'Tentaship Business Network'],
   [`${community}.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
@@ -167,6 +168,7 @@ const structuredCopy = new Map([
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['b2b.engagement.unread', 'countPlural'],
+  ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
   [`${customer}.surveys.startedOn`, 'date'],
@@ -366,12 +368,7 @@ export function readEntryReview() {
     dashboard: messages.b2b.dashboard,
     conversation: messages.b2b.conversation,
     catalogue: messages.b2b.catalogue,
-    engagement: Object.fromEntries([
-      'inquiries', 'inbox', 'error', 'saved', 'preference', 'accepting',
-      'notAccepting', 'turnOff', 'turnOn', 'conversationFilters', 'all', 'incoming',
-      'outgoing', 'empty', 'inquiry', 'partnership', 'open', 'closed',
-      'active', 'unread', 'manageWithoutAccess', 'pages', 'previous', 'next',
-    ].map((key) => [key, messages.b2b.engagement[key]])),
+    engagement: messages.b2b.engagement,
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
@@ -457,6 +454,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    if (contract === 'field') sample = sample.replace('{field}', `<bdi>${escape(messages.telephone)}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
     if (contract === 'expiry') {
       const example = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })

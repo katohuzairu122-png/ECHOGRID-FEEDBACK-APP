@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Dhibiti maulizo yaliyopo",
       "pages": "Kurasa za mazungumzo",
       "previous": "Iliyotangulia",
-      "next": "Inayofuata"
+      "next": "Inayofuata",
+      "you": "Wewe",
+      "reply": "Andika jibu",
+      "send": "Tuma",
+      "manage": "Dhibiti",
+      "close": "Funga ulizo",
+      "block": "Zuia biashara",
+      "report": "Ripoti",
+      "reason": "Sababu",
+      "details": "Maelezo",
+      "unavailable": "Mazungumzo haya hayapatikani.",
+      "contactCard": "Kadi ya mawasiliano ya biashara",
+      "contactConsent": "Chapisha tu taarifa za mawasiliano ya biashara unazotaka biashara zinazostahiki zizione.",
+      "telephone": "Simu ya biashara",
+      "email": "Barua pepe ya biashara",
+      "whatsapp": "WhatsApp",
+      "website": "Tovuti",
+      "address": "Anwani ya biashara",
+      "publishField": "Chapisha: {field}",
+      "save": "Hifadhi",
+      "start": "Tuma ulizo la kibiashara",
+      "message": "Ujumbe wako",
+      "reportReason": {
+        "spam": "Ujumbe taka",
+        "harassment": "Unyanyasaji",
+        "misrepresentation": "Uwasilishaji wa taarifa za kupotosha",
+        "unauthorized_content": "Maudhui yasiyoidhinishwa",
+        "other": "Nyingine"
+      }
     }
   }
 }

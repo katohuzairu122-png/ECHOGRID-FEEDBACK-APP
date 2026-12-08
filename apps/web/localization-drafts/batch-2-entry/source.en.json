@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Manage existing inquiries",
       "pages": "Conversation pages",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "you": "You",
+      "reply": "Write a reply",
+      "send": "Send",
+      "manage": "Manage",
+      "close": "Close inquiry",
+      "block": "Block business",
+      "report": "Report",
+      "reason": "Reason",
+      "details": "Details",
+      "unavailable": "This conversation is unavailable.",
+      "contactCard": "Commercial contact card",
+      "contactConsent": "Publish only business contact details you want eligible businesses to see.",
+      "telephone": "Commercial telephone",
+      "email": "Commercial email",
+      "whatsapp": "WhatsApp",
+      "website": "Website",
+      "address": "Commercial address",
+      "publishField": "Publish {field}",
+      "save": "Save",
+      "start": "Send a commercial inquiry",
+      "message": "Your message",
+      "reportReason": {
+        "spam": "Spam",
+        "harassment": "Harassment",
+        "misrepresentation": "Misrepresentation",
+        "unauthorized_content": "Unauthorized content",
+        "other": "Other"
+      }
     }
   }
 }

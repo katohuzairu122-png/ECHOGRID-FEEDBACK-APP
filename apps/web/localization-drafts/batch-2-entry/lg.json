@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Ddukanya ebibuuzo ebiriwo",
       "pages": "Emiko gy'emboozi",
       "previous": "Ogwayita",
-      "next": "Oguddako"
+      "next": "Oguddako",
+      "you": "Ggwe",
+      "reply": "Wandiika eky'okuddamu",
+      "send": "Weereza",
+      "manage": "Ddukanya",
+      "close": "Ggalawo ekibuuzo",
+      "block": "Ziyiza bizinesi",
+      "report": "Loopa",
+      "reason": "Ensonga",
+      "details": "Ebisingawo",
+      "unavailable": "Emboozi eno teriwo.",
+      "contactCard": "Kaadi y'ebyokutuukirako bizinesi",
+      "contactConsent": "Fulumya ebyokutuukirako bizinesi byokka by'oyagala bizinesi ezirina olukusa birabe.",
+      "telephone": "Essimu ya bizinesi",
+      "email": "Emeyilo ya bizinesi",
+      "whatsapp": "WhatsApp",
+      "website": "Omukutu gwa yintaneeti",
+      "address": "Endagiriro ya bizinesi",
+      "publishField": "Fulumya: {field}",
+      "save": "Tereka",
+      "start": "Weereza ekibuuzo ky'ebyobusuubuzi",
+      "message": "Obubaka bwo",
+      "reportReason": {
+        "spam": "Obubaka obutasabiddwa",
+        "harassment": "Okutulugunya",
+        "misrepresentation": "Okuwa amawulire agabuzaabuza",
+        "unauthorized_content": "Ebirimu ebitaliimu lukusa",
+        "other": "Ebirala"
+      }
     }
   }
 }

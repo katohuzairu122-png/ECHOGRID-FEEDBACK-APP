@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Gerenciar consultas existentes",
       "pages": "Páginas de conversas",
       "previous": "Anterior",
-      "next": "Próxima"
+      "next": "Próxima",
+      "you": "Você",
+      "reply": "Escrever resposta",
+      "send": "Enviar",
+      "manage": "Gerenciar",
+      "close": "Encerrar consulta",
+      "block": "Bloquear empresa",
+      "report": "Denunciar",
+      "reason": "Motivo",
+      "details": "Detalhes",
+      "unavailable": "Esta conversa não está disponível.",
+      "contactCard": "Cartão de contato comercial",
+      "contactConsent": "Publique somente os dados de contato comercial que deseja mostrar a empresas elegíveis.",
+      "telephone": "Telefone comercial",
+      "email": "E-mail comercial",
+      "whatsapp": "WhatsApp",
+      "website": "Site",
+      "address": "Endereço comercial",
+      "publishField": "Publicar: {field}",
+      "save": "Salvar",
+      "start": "Enviar consulta comercial",
+      "message": "Sua mensagem",
+      "reportReason": {
+        "spam": "Mensagens indesejadas",
+        "harassment": "Assédio",
+        "misrepresentation": "Informação enganosa",
+        "unauthorized_content": "Conteúdo não autorizado",
+        "other": "Outro"
+      }
     }
   }
 }

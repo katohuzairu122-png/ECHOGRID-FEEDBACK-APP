@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Pamahalaan ang mga kasalukuyang tanong",
       "pages": "Mga pahina ng pag-uusap",
       "previous": "Nakaraan",
-      "next": "Susunod"
+      "next": "Susunod",
+      "you": "Ikaw",
+      "reply": "Sumulat ng sagot",
+      "send": "Ipadala",
+      "manage": "Pamahalaan",
+      "close": "Isara ang pagtatanong",
+      "block": "I-block ang negosyo",
+      "report": "Iulat",
+      "reason": "Dahilan",
+      "details": "Mga detalye",
+      "unavailable": "Hindi magagamit ang pag-uusap na ito.",
+      "contactCard": "Contact card na pangkalakalan",
+      "contactConsent": "Ilathala lang ang mga detalye ng pakikipag-ugnayan sa negosyo na gusto mong makita ng mga negosyong kwalipikado.",
+      "telephone": "Telepono ng negosyo",
+      "email": "Email ng negosyo",
+      "whatsapp": "WhatsApp",
+      "website": "Websayt",
+      "address": "Address ng negosyo",
+      "publishField": "Ilathala: {field}",
+      "save": "I-save",
+      "start": "Magpadala ng tanong na pangkalakalan",
+      "message": "Mensahe mo",
+      "reportReason": {
+        "spam": "Hindi gustong paulit-ulit na mensahe",
+        "harassment": "Pangha-harass",
+        "misrepresentation": "Maling pagpapakilala",
+        "unauthorized_content": "Nilalamang walang pahintulot",
+        "other": "Iba pa"
+      }
     }
   }
 }

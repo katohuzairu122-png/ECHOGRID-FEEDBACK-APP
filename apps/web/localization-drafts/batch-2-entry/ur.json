@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "موجودہ استفسارات کا انتظام کریں",
       "pages": "گفتگو کے صفحات",
       "previous": "پچھلا",
-      "next": "اگلا"
+      "next": "اگلا",
+      "you": "آپ",
+      "reply": "جواب لکھیں",
+      "send": "بھیجیں",
+      "manage": "انتظام کریں",
+      "close": "استفسار بند کریں",
+      "block": "کاروبار کو بلاک کریں",
+      "report": "رپورٹ کریں",
+      "reason": "وجہ",
+      "details": "تفصیلات",
+      "unavailable": "یہ گفتگو دستیاب نہیں۔",
+      "contactCard": "تجارتی رابطہ کارڈ",
+      "contactConsent": "صرف وہ کاروباری رابطہ معلومات شائع کریں جو آپ اہل کاروباروں کو دکھانا چاہتے ہیں۔",
+      "telephone": "تجارتی فون نمبر",
+      "email": "تجارتی ای میل",
+      "whatsapp": "WhatsApp",
+      "website": "ویب سائٹ",
+      "address": "تجارتی پتا",
+      "publishField": "{field} شائع کریں",
+      "save": "محفوظ کریں",
+      "start": "تجارتی استفسار بھیجیں",
+      "message": "آپ کا پیغام",
+      "reportReason": {
+        "spam": "اسپام",
+        "harassment": "ہراسانی",
+        "misrepresentation": "گمراہ کن معلومات",
+        "unauthorized_content": "غیر مجاز مواد",
+        "other": "دیگر"
+      }
     }
   }
 }

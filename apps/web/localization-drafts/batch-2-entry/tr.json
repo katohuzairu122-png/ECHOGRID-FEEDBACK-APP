@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "Mevcut bilgi taleplerini yönet",
       "pages": "Görüşme sayfaları",
       "previous": "Önceki",
-      "next": "Sonraki"
+      "next": "Sonraki",
+      "you": "Siz",
+      "reply": "Yanıt yaz",
+      "send": "Gönder",
+      "manage": "Yönet",
+      "close": "Bilgi talebini kapat",
+      "block": "İşletmeyi engelle",
+      "report": "Bildir",
+      "reason": "Neden",
+      "details": "Ayrıntılar",
+      "unavailable": "Bu görüşmeye erişilemiyor.",
+      "contactCard": "Ticari iletişim kartı",
+      "contactConsent": "Yalnızca uygun işletmelerin görmesini istediğiniz işletme iletişim bilgilerini yayımlayın.",
+      "telephone": "İş telefonu",
+      "email": "İş e-posta adresi",
+      "whatsapp": "WhatsApp",
+      "website": "Web sitesi",
+      "address": "İş adresi",
+      "publishField": "Yayımla: {field}",
+      "save": "Kaydet",
+      "start": "Ticari bilgi talebi gönder",
+      "message": "Mesajınız",
+      "reportReason": {
+        "spam": "İstenmeyen içerik",
+        "harassment": "Taciz",
+        "misrepresentation": "Yanıltıcı beyan",
+        "unauthorized_content": "Yetkisiz içerik",
+        "other": "Diğer"
+      }
     }
   }
 }

@@ -2003,7 +2003,35 @@
       "manageWithoutAccess": "管理现有询盘",
       "pages": "会话分页",
       "previous": "上一页",
-      "next": "下一页"
+      "next": "下一页",
+      "you": "您",
+      "reply": "撰写回复",
+      "send": "发送",
+      "manage": "管理",
+      "close": "关闭询盘",
+      "block": "屏蔽企业",
+      "report": "举报",
+      "reason": "原因",
+      "details": "详细说明",
+      "unavailable": "此会话不可用。",
+      "contactCard": "商业联系卡",
+      "contactConsent": "仅发布您愿意向符合条件的企业展示的业务联系信息。",
+      "telephone": "业务电话",
+      "email": "业务电子邮箱",
+      "whatsapp": "WhatsApp",
+      "website": "网站",
+      "address": "业务地址",
+      "publishField": "发布：{field}",
+      "save": "保存",
+      "start": "发送商业询盘",
+      "message": "您的消息",
+      "reportReason": {
+        "spam": "垃圾信息",
+        "harassment": "骚扰",
+        "misrepresentation": "虚假陈述",
+        "unauthorized_content": "未经授权的内容",
+        "other": "其他"
+      }
     }
   }
 }
