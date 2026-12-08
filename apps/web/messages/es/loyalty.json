@@ -161,6 +161,13 @@
       "title": "Confirmar un canje",
       "description": "Ingresa el código que te muestra el cliente para entregarle su recompensa."
     },
+    "confirmation": {
+      "rewarded": "Recompensa otorgada con éxito",
+      "redeemed": "Canjeado con éxito",
+      "cardUpdated": "Tarjeta del cliente actualizada.",
+      "cardPending": "La tarjeta del cliente se actualizará pronto.",
+      "done": "Listo"
+    },
     "redeemForm": {
       "codeLabel": "Código de canje",
       "lookingUp": "Buscando…",

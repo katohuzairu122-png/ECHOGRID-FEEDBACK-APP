@@ -53,7 +53,10 @@ export interface StaffQrState {
   branchId?: string | undefined;
   transaction?: LoyaltyTransactionDto;
   success?: boolean;
+  /** Which operation the server has just persisted; drives the one success dialog. Absent on every failure. */
+  completed?: StaffQrCompletion;
 }
+export type StaffQrCompletion = 'rewarded' | 'redeemed';
 
 // Scope selectors are untrusted input. Tenant middleware validates both the
 // active business grant and any branch grant on every API request.
@@ -205,7 +208,7 @@ export async function staffLookupPurchaseAction(
         idempotencyKey,
       }),
     });
-    return { ...kept, success: true, purchaseCompleted: true };
+    return { ...kept, success: true, purchaseCompleted: true, completed: 'rewarded' };
   } catch (err) {
     return { ...kept, ...failure(err) };
   }
@@ -229,13 +232,13 @@ export async function staffQrTransactionAction(
       branchId: scope.branchId,
       purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''),
     };
-    const committed = async (purchaseCompleted = Boolean(verifiedState.purchaseCompleted)): Promise<StaffQrState> => {
+    const committed = async (completed: StaffQrCompletion, purchaseCompleted = Boolean(verifiedState.purchaseCompleted)): Promise<StaffQrState> => {
       try {
         const fresh = await resolve(token, branchId, businessId);
-        return { ...verifiedState, result: fresh.result, success: true, purchaseCompleted };
+        return { ...verifiedState, result: fresh.result, success: true, purchaseCompleted, completed };
       } catch {
         // The write has already committed. Do not report it as a failed purchase or redemption.
-        return { token, businessId: scope.businessId, branchId: scope.branchId, purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''), success: true, purchaseCompleted, refreshRequired: true };
+        return { token, businessId: scope.businessId, branchId: scope.branchId, purchaseRequestKey: String(form.get('idempotencyKey') ?? _prev.purchaseRequestKey ?? ''), success: true, purchaseCompleted, completed, refreshRequired: true };
       }
     };
     const operation = String(form.get('operation') ?? '');
@@ -256,7 +259,7 @@ export async function staffQrTransactionAction(
           channel: 'other',
         }),
       });
-      return await committed(true);
+      return await committed('rewarded', true);
     }
     if (operation === 'redeem-entitlement') {
       // A reward the programme granted: the API re-checks business, account, branch, expiry and single use.
@@ -267,7 +270,7 @@ export async function staffQrTransactionAction(
         ...scope,
         method: 'POST',
       });
-      return await committed();
+      return await committed('redeemed');
     }
     if (!result.actions.includes('REDEEM_REWARD') || !['lookup', 'confirm'].includes(operation)) {
       throw new ApiError('Reward redemption is not permitted.', 403);
@@ -292,7 +295,7 @@ export async function staffQrTransactionAction(
       throw new ApiError('Review this reward code before confirming the handoff.', 409);
     }
     await apiFetch(`/loyalty/redemptions/${code}/confirm`, { ...scope, method: 'POST' });
-    return await committed();
+    return await committed('redeemed');
   } catch (err) {
     return { ...verifiedState, ...failure(err) };
   }

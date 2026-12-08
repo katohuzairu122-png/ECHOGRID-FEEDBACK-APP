@@ -8,6 +8,7 @@ import { staffUnifiedQrAction, type StaffQrState } from '@/lib/actions/unified-q
 import { Button, Input, Label } from '@/components/ui';
 import styles from '@/components/cashier/cashier-counter.module.css';
 import { CALLING_CODES } from '@/lib/cashier/calling-code';
+import { SuccessConfirmationDialog } from '@/components/loyalty-confirmation/success-confirmation-dialog';
 import { CustomerCard, NotAMemberNotice } from './customer-card';
 
 export function StaffQrMenu({
@@ -147,8 +148,16 @@ export function StaffQrMenu({
             : state.error}
         </p>
       )}
-      {!pending && state.success && state.refreshRequired && (
-        <p role="status">{t('card.refreshRequired')}</p>
+      {!pending && state.success && state.completed && (
+        <SuccessConfirmationDialog
+          kind={state.completed}
+          cardPending={Boolean(state.refreshRequired)}
+          outcome={state}
+          onDone={() => {
+            tokenRef.current?.focus();
+            tokenRef.current?.select();
+          }}
+        />
       )}
       {!pending && state.lookup && state.businessId && (
         <LookupMenu
@@ -268,9 +277,6 @@ function ResolvedMenu({
       {result.actions.includes('REQUEST_ORPHAN_SETTLEMENT_ACCESS') && (
         <p className={cashierPresentation ? taskStyles.muted : 'text-sm'}>{copy('orphanNote')}</p>
       )}
-      {outcome.success && (
-        <p role="status" className={cashierPresentation ? taskStyles.status : undefined}>{t('actionCompleted')}</p>
-      )}
       {cashierPresentation ? <a className={taskStyles.returnAction} href="/cashier">{copy('return')}</a> : null}
     </div>
   );
@@ -388,7 +394,6 @@ function LookupMenu({
         <p className="text-sm">{t('noPurchase')}</p>
       )}
       <p className="text-sm text-neutral-600">{t('redemptionNote')}</p>
-      {state.success && <p role="status" className={cashierPresentation ? taskStyles.status : undefined}>{t('done')}</p>}
       {cashierPresentation ? <a className={taskStyles.returnAction} href="/cashier">{copy('return')}</a> : null}
     </section>
   );

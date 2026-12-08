@@ -341,8 +341,37 @@ describe('staff QR action authorization', () => {
     expect(state.success).toBe(true);
     expect(state.purchaseCompleted).toBe(true);
     expect(state.refreshRequired).toBe(true);
+    // Committed but the card could not be reloaded: still a persisted purchase, flagged so the dialog says "will be updated soon".
+    expect(state.completed).toBe('rewarded');
     expect(state.result).toBeUndefined();
     expect(state.error).toBeUndefined();
+  });
+  it('names the persisted operation so the one success dialog can show it (REWARD-NOTIFY-01)', async () => {
+    mocks.api.mockResolvedValueOnce(result).mockResolvedValueOnce({}).mockResolvedValueOnce(result);
+    const purchase = await staffQrTransactionAction('qr', 'branch', 'business', {}, form({ operation: 'purchase', purchaseAmount: '12', idempotencyKey: 'key' }));
+    expect(purchase.success).toBe(true);
+    expect(purchase.completed).toBe('rewarded');
+    const id = '6f0f1c5e-0000-4000-8000-000000000003';
+    mocks.api.mockResolvedValueOnce(result).mockResolvedValueOnce({}).mockResolvedValueOnce(result);
+    const handover = await staffQrTransactionAction('qr', 'branch', 'business', {}, form({ operation: 'redeem-entitlement', entitlementId: id }));
+    expect(handover.completed).toBe('redeemed');
+    mocks.api
+      .mockResolvedValueOnce(result)
+      .mockResolvedValueOnce({ loyaltyAccountId: 'account', redemptionCode: 'CODE1234' })
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce(result);
+    const confirmed = await staffQrTransactionAction('qr', 'branch', 'business', {}, form({ operation: 'confirm', code: 'CODE1234', reviewedCode: 'CODE1234' }));
+    expect(confirmed.success).toBe(true);
+    expect(confirmed.completed).toBe('redeemed');
+    expect(confirmed.refreshRequired).toBeUndefined();
+  });
+  it('never reports a refused or failed operation as completed, even after an earlier success', async () => {
+    mocks.api.mockResolvedValueOnce(result).mockRejectedValueOnce(new ApiError('Reward already redeemed.', 409));
+    const id = '6f0f1c5e-0000-4000-8000-000000000003';
+    const failed = await staffQrTransactionAction('qr', 'branch', 'business', { success: true, completed: 'rewarded' }, form({ operation: 'redeem-entitlement', entitlementId: id }));
+    expect(failed.success).toBeUndefined();
+    expect(failed.completed).toBeUndefined();
+    expect(failed.error).toBeDefined();
   });
   it('refuses a reward hand-over without the redeem permission or with a malformed id, and calls nothing', async () => {
     mocks.api.mockResolvedValueOnce({ ...result, actions: ['VALIDATE_PURCHASE'] });
