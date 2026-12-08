@@ -35,8 +35,10 @@ const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
 ]);
-// The approved feature name is invariant, not untranslated interface copy.
+// Approved feature and service names are invariant, not untranslated interface copy.
 const invariantBrandCopy = new Map([
+  ['b2b.engagement.whatsapp', 'WhatsApp'],
+  ['b2b.dashboard.title', 'Tentaship Business Network'],
   [`${community}.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.official`, 'Tentaship'],
@@ -70,6 +72,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['b2b.dashboard.termsHeading', ['version']],
   [`${customer}.accountDeletion.pendingDescription`, 'date'],
   ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
   [`${customer}.checkin.welcome`, 'branchName'],
@@ -164,6 +167,8 @@ const structuredCopy = new Map([
   ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
+  ['b2b.engagement.unread', 'countPlural'],
+  ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
   [`${customer}.surveys.startedOn`, 'date'],
@@ -293,6 +298,10 @@ export function validateDraft(locale, draft, source) {
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
+      if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
+      if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
+        errors.push(`${locale}:${key}: fixed plan name changed`);
+      }
       if (cashierRoleNameCopy.has(key) && !/\bCashier\b/.test(value)) errors.push(`${locale}:${key}: fixed role name changed`);
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
@@ -354,7 +363,13 @@ export function readEntryReview() {
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  } }, messaging: { staff: messages.messaging.staff }, cashier: {
+  } }, b2b: {
+    overview: messages.b2b.overview,
+    dashboard: messages.b2b.dashboard,
+    conversation: messages.b2b.conversation,
+    catalogue: messages.b2b.catalogue,
+    engagement: messages.b2b.engagement,
+  }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
     redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
@@ -439,6 +454,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    if (contract === 'field') sample = sample.replace('{field}', `<bdi>${escape(messages.telephone)}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
     if (contract === 'expiry') {
       const example = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
@@ -586,6 +602,11 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.cardQr, `${customer}.cardQr`, 'data-customer-card-qr-copy', account.cardQr.title, locale)}
       <hr>${renderReviewCopy(account.rewardCard, `${customer}.rewardCard`, 'data-customer-reward-card-copy', account.rewardCard.showCode, locale)}
       <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
+      <hr>${renderReviewCopy(draft.b2b.conversation, 'b2b.conversation', 'data-business-network-conversation-copy', draft.b2b.conversation.title, locale)}
+      <hr>${renderReviewCopy(draft.b2b.catalogue, 'b2b.catalogue', 'data-business-network-catalogue-copy', draft.b2b.catalogue.title, locale)}
+      <hr>${renderReviewCopy(draft.b2b.engagement, 'b2b.engagement', 'data-business-network-inbox-copy', draft.b2b.engagement.inbox, locale)}
+      <hr>${renderReviewCopy(draft.b2b.dashboard, 'b2b.dashboard', 'data-business-network-dashboard-copy', draft.b2b.dashboard.title, locale)}
+      <hr>${renderReviewCopy(draft.b2b.overview, 'b2b.overview', 'data-business-network-overview-copy', draft.b2b.overview.title, locale)}
       <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}
       <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
       <hr>${renderReviewCopy(account.community, community, 'data-customer-community-copy', account.community.eyebrow, locale)}
