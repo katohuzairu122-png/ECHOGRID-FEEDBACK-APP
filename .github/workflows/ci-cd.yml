@@ -231,8 +231,15 @@ jobs:
       # drizzle/ matches src/db/schema/, not that the SQL actually runs in
       # order. A migration that only works against an already-populated
       # database fails here.
+      - name: Rehearse sequential B2B upgrades on disposable Postgres
+        working-directory: apps/api
+        run: python3 scripts/b2b-rel-04-upgrade.py
+
       - name: Apply migrations -- ephemeral CI database
         run: pnpm --filter @echo-grid-feedback/api db:migrate
+
+      - name: Validate B2B permission repair and repeat execution
+        run: psql -X "$DATABASE_URL" -f apps/api/scripts/b2b-rel-04-rbac.sql
 
       # The permission catalog is platform-defined, not tenant-created, and
       # RoleProvisioningService.seedDefaultRoles resolves role grants
