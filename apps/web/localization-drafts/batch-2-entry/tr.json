@@ -1123,6 +1123,50 @@
               "unsafe_link": "Güvenli olmayan bağlantı",
               "spam_or_duplicate": "Spam veya yinelenen içerik"
             }
+          },
+          "notifications": {
+            "title": "Bildirimler",
+            "description": "Gönderileriniz ve değerlendirmelerinizle ilgili gelişmeler.",
+            "empty": "Henüz bildirim yok.",
+            "error": "Bildirimler yüklenemedi.",
+            "listLabel": "Bildirimleriniz",
+            "markRead": "Okundu olarak işaretle",
+            "markAllRead": "Tümünü okundu olarak işaretle",
+            "unread": "Okunmadı",
+            "unknown": "Topluluğunuzda yeni bir gelişme var.",
+            "someone": "Bir müşteri",
+            "preferences": "Hangi bildirimleri almak istediğinizi seçin",
+            "preferencesHelp": "Bir bildirim türünü kapatırsanız o tür bildirimleri burada almazsınız. Kendi içeriklerinizle ilgili kararlar her zaman gösterilir.",
+            "on": "Açık",
+            "off": "Kapalı",
+            "alwaysOn": "Her zaman açık",
+            "kinds": {
+              "new_follower": "{name} sizi takip etmeye başladı.",
+              "post_like": "{name} gönderinizi beğendi.",
+              "post_comment": "{name} gönderinize yorum yaptı.",
+              "comment_reply": "{name} yorumunuza yanıt verdi.",
+              "review_response": "Bir işletme değerlendirmenize yanıt verdi.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Görseliniz onaylandı.} comment {Yorumunuz onaylandı.} other {Gönderiniz onaylandı.}}} rejected {{subject, select, media {Görseliniz onaylanmadı.} comment {Yorumunuz onaylanmadı.} other {Gönderiniz onaylanmadı.}}} other {{subject, select, media {Görseliniz kaldırıldı.} comment {Yorumunuz kaldırıldı.} other {Gönderiniz kaldırıldı.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Yeni takipçiler",
+              "post_like": "Beğeniler",
+              "post_comment": "Gönderilerinizdeki yorumlar",
+              "comment_reply": "Yorumlarınıza verilen yanıtlar",
+              "review_response": "İşletmelerin değerlendirmelerinize verdiği yanıtlar",
+              "moderation_outcome": "İçeriğinizle ilgili kararlar"
+            }
+          },
+          "journeys": {
+            "title": "Yolculuklar",
+            "description": "Topluluk profilinizde hangi Tentaship Badges rozetlerinin görüneceğini seçin. Seçmediğiniz hiçbir rozet gösterilmez.",
+            "empty": "Henüz rozetiniz yok.",
+            "error": "Yolculuklarınız yüklenemedi.",
+            "listLabel": "Rozetleriniz",
+            "share": "Profilimde göster",
+            "shared": "Gösteriliyor",
+            "showLabel": "{name} rozetini profilimde göster",
+            "hideLabel": "{name} rozetini profilimden gizle"
           }
         }
       }

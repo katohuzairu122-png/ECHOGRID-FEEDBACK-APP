@@ -1123,6 +1123,50 @@
               "unsafe_link": "Unsafe link",
               "spam_or_duplicate": "Spam or duplicate"
             }
+          },
+          "notifications": {
+            "title": "Notifications",
+            "description": "What happened around your posts and reviews.",
+            "empty": "No notifications yet.",
+            "error": "Notifications could not be loaded.",
+            "listLabel": "Your notifications",
+            "markRead": "Mark as read",
+            "markAllRead": "Mark all as read",
+            "unread": "Unread",
+            "unknown": "Something happened in your Community.",
+            "someone": "A customer",
+            "preferences": "Choose what you hear about",
+            "preferencesHelp": "Turn off a kind to stop receiving it here. Decisions about your own content are always shown.",
+            "on": "On",
+            "off": "Off",
+            "alwaysOn": "Always on",
+            "kinds": {
+              "new_follower": "{name} started following you.",
+              "post_like": "{name} liked your post.",
+              "post_comment": "{name} commented on your post.",
+              "comment_reply": "{name} replied to your comment.",
+              "review_response": "A business replied to your review.",
+              "moderation_outcome": "{outcome, select, approved {Your {subject, select, media {picture was} comment {comment was} other {post was}} approved.} rejected {Your {subject, select, media {picture was} comment {comment was} other {post was}} not approved.} other {Your {subject, select, media {picture was} comment {comment was} other {post was}} removed.}}"
+            },
+            "prefs": {
+              "new_follower": "New followers",
+              "post_like": "Likes",
+              "post_comment": "Comments on your posts",
+              "comment_reply": "Replies to your comments",
+              "review_response": "Business replies to your reviews",
+              "moderation_outcome": "Decisions about your content"
+            }
+          },
+          "journeys": {
+            "title": "Journeys",
+            "description": "Choose which of your Tentaship badges appear on your Community profile. Nothing is shown unless you choose it.",
+            "empty": "You have no badges yet.",
+            "error": "Your journeys could not be loaded.",
+            "listLabel": "Your badges",
+            "share": "Show on my profile",
+            "shared": "Shown",
+            "showLabel": "Show {name} on my profile",
+            "hideLabel": "Hide {name} from my profile"
           }
         }
       }

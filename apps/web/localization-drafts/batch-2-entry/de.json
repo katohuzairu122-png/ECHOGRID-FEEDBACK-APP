@@ -1123,6 +1123,50 @@
               "unsafe_link": "Unsicherer Link",
               "spam_or_duplicate": "Spam oder doppelter Inhalt"
             }
+          },
+          "notifications": {
+            "title": "Benachrichtigungen",
+            "description": "Aktivitäten zu Ihren Beiträgen und Bewertungen.",
+            "empty": "Noch keine Benachrichtigungen.",
+            "error": "Die Benachrichtigungen konnten nicht geladen werden.",
+            "listLabel": "Ihre Benachrichtigungen",
+            "markRead": "Als gelesen markieren",
+            "markAllRead": "Alle als gelesen markieren",
+            "unread": "Ungelesen",
+            "unknown": "In Ihrer Community gibt es etwas Neues.",
+            "someone": "Eine Person aus der Kundschaft",
+            "preferences": "Wählen Sie aus, worüber Sie informiert werden möchten",
+            "preferencesHelp": "Wenn Sie eine Kategorie deaktivieren, erhalten Sie hier keine Benachrichtigungen mehr dazu. Entscheidungen über Ihre eigenen Inhalte werden immer angezeigt.",
+            "on": "Aktiv",
+            "off": "Deaktiviert",
+            "alwaysOn": "Immer aktiv",
+            "kinds": {
+              "new_follower": "{name} folgt Ihnen jetzt.",
+              "post_like": "{name} gefällt Ihr Beitrag.",
+              "post_comment": "{name} hat Ihren Beitrag kommentiert.",
+              "comment_reply": "{name} hat auf Ihren Kommentar geantwortet.",
+              "review_response": "Ein Unternehmen hat auf Ihre Bewertung geantwortet.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Ihr Bild wurde freigegeben.} comment {Ihr Kommentar wurde freigegeben.} other {Ihr Beitrag wurde freigegeben.}}} rejected {{subject, select, media {Ihr Bild wurde nicht freigegeben.} comment {Ihr Kommentar wurde nicht freigegeben.} other {Ihr Beitrag wurde nicht freigegeben.}}} other {{subject, select, media {Ihr Bild wurde entfernt.} comment {Ihr Kommentar wurde entfernt.} other {Ihr Beitrag wurde entfernt.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Neue Follower",
+              "post_like": "„Gefällt mir“-Angaben",
+              "post_comment": "Kommentare zu Ihren Beiträgen",
+              "comment_reply": "Antworten auf Ihre Kommentare",
+              "review_response": "Antworten von Unternehmen auf Ihre Bewertungen",
+              "moderation_outcome": "Entscheidungen über Ihre Inhalte"
+            }
+          },
+          "journeys": {
+            "title": "Treuewege",
+            "description": "Wählen Sie, welche Ihrer Tentaship Badges in Ihrem Community-Profil erscheinen. Ohne Ihre Auswahl wird kein Abzeichen angezeigt.",
+            "empty": "Sie haben noch keine Abzeichen.",
+            "error": "Ihre Treuewege konnten nicht geladen werden.",
+            "listLabel": "Ihre Abzeichen",
+            "share": "In meinem Profil anzeigen",
+            "shared": "Wird angezeigt",
+            "showLabel": "{name} in meinem Profil anzeigen",
+            "hideLabel": "{name} in meinem Profil ausblenden"
           }
         }
       }

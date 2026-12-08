@@ -1123,6 +1123,50 @@
               "unsafe_link": "Link inseguro",
               "spam_or_duplicate": "Spam ou conteúdo duplicado"
             }
+          },
+          "notifications": {
+            "title": "Notificações",
+            "description": "Atividades relacionadas às suas publicações e avaliações.",
+            "empty": "Ainda não há notificações.",
+            "error": "Não foi possível carregar as notificações.",
+            "listLabel": "Suas notificações",
+            "markRead": "Marcar como lida",
+            "markAllRead": "Marcar todas como lidas",
+            "unread": "Não lida",
+            "unknown": "Há uma nova atividade na sua Comunidade.",
+            "someone": "Um cliente",
+            "preferences": "Escolha quais notificações quer receber",
+            "preferencesHelp": "Desative um tipo para deixar de recebê-lo aqui. As decisões sobre seu próprio conteúdo são sempre exibidas.",
+            "on": "Ativado",
+            "off": "Desativado",
+            "alwaysOn": "Sempre ativado",
+            "kinds": {
+              "new_follower": "{name} começou a seguir você.",
+              "post_like": "{name} curtiu sua publicação.",
+              "post_comment": "{name} comentou sua publicação.",
+              "comment_reply": "{name} respondeu ao seu comentário.",
+              "review_response": "Uma empresa respondeu à sua avaliação.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Sua imagem foi aprovada.} comment {Seu comentário foi aprovado.} other {Sua publicação foi aprovada.}}} rejected {{subject, select, media {Sua imagem não foi aprovada.} comment {Seu comentário não foi aprovado.} other {Sua publicação não foi aprovada.}}} other {{subject, select, media {Sua imagem foi removida.} comment {Seu comentário foi removido.} other {Sua publicação foi removida.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Novos seguidores",
+              "post_like": "Curtidas",
+              "post_comment": "Comentários nas suas publicações",
+              "comment_reply": "Respostas aos seus comentários",
+              "review_response": "Respostas de empresas às suas avaliações",
+              "moderation_outcome": "Decisões sobre seu conteúdo"
+            }
+          },
+          "journeys": {
+            "title": "Jornadas",
+            "description": "Escolha quais dos seus Tentaship Badges aparecem no seu perfil da Comunidade. Nenhum selo aparece sem sua escolha.",
+            "empty": "Você ainda não tem selos.",
+            "error": "Não foi possível carregar suas jornadas.",
+            "listLabel": "Seus selos",
+            "share": "Mostrar no meu perfil",
+            "shared": "Visível",
+            "showLabel": "Mostrar {name} no meu perfil",
+            "hideLabel": "Ocultar {name} do meu perfil"
           }
         }
       }

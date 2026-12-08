@@ -1123,6 +1123,50 @@
               "unsafe_link": "Link etali ya bukuumi",
               "spam_or_duplicate": "Obubaka obuteetaagibwa oba ebiddiddwamu"
             }
+          },
+          "notifications": {
+            "title": "Ebimanyisibwa",
+            "description": "Ebyabaddewo ku biwandiiko byo ne ku kwekenneenya kwo.",
+            "empty": "Tewali bimanyisibwa n’okutuusa kati.",
+            "error": "Ebimanyisibwa tebisobodde kulagibwa.",
+            "listLabel": "Ebimanyisibwa byo",
+            "markRead": "Lamba nti osomye",
+            "markAllRead": "Lamba byonna nti obisomye",
+            "unread": "Tekinnasomebwa",
+            "unknown": "Waliwo ekipya ekibadde mu Kibiina kyo.",
+            "someone": "Omuguzi omu",
+            "preferences": "Londa by’oyagala okumanyisibwako",
+            "preferencesHelp": "Ggalawo ekika ky’otayagala kuddamu kufuna wano. Okusalawo ku bintu byo bye wassaawo kujja kulagibwa bulijjo.",
+            "on": "Kiggule",
+            "off": "Kiggale",
+            "alwaysOn": "Kiggule bulijjo",
+            "kinds": {
+              "new_follower": "{name} atandise okukugoberera.",
+              "post_like": "{name} ayagadde ekiwandiiko kyo.",
+              "post_comment": "{name} awadde endowooza ku kiwandiiko kyo.",
+              "comment_reply": "{name} azzeemu endowooza yo.",
+              "review_response": "Bizinesi ezzeemu okwekenneenya kwo.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Ekifaananyi kyo kikkiriziddwa.} comment {Endowooza yo ekkiriziddwa.} other {Ekiwandiiko kyo kikkiriziddwa.}}} rejected {{subject, select, media {Ekifaananyi kyo tekikkiriziddwa.} comment {Endowooza yo tekkiriziddwa.} other {Ekiwandiiko kyo tekikkiriziddwa.}}} other {{subject, select, media {Ekifaananyi kyo kiggyiddwawo.} comment {Endowooza yo eggyiddwawo.} other {Ekiwandiiko kyo kiggyiddwawo.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Abagoberezi abapya",
+              "post_like": "Abaagala ebiwandiiko",
+              "post_comment": "Endowooza ku biwandiiko byo",
+              "comment_reply": "Okuddamu endowooza zo",
+              "review_response": "Bizinesi okuddamu okwekenneenya kwo",
+              "moderation_outcome": "Okusalawo ku bintu byo bye wassaawo"
+            }
+          },
+          "journeys": {
+            "title": "Engendo",
+            "description": "Londa Tentaship Badges zo z’oyagala zirabike ku bikwata ku ggwe mu Kibiina. Tewali kabonero kalagibwa okuggyako ng’okalondedde.",
+            "empty": "Tonnaba kufuna kabonero.",
+            "error": "Engendo zo tezisobodde kulagibwa.",
+            "listLabel": "Obubonero bwo",
+            "share": "Laga ku bikwata ku nze",
+            "shared": "Kilagibwa",
+            "showLabel": "Laga {name} ku bikwata ku nze",
+            "hideLabel": "Kweka {name} ku bikwata ku nze"
           }
         }
       }

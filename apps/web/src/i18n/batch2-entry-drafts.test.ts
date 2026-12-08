@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import {
   BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, localeSchema, resolveSupportedLocale, searchSupportedLocales,
@@ -13,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1370\/\d+ source keys each; 16440 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1406\/\d+ source keys each; 16872 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -510,6 +511,42 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
       .map((key) => `ru:loyalty.customer.community.social.post.${key}: invalid structured message`));
   });
 
+  it('renders nine distinct moderation outcomes per draft and preserves fallbacks', () => {
+    for (const locale of BATCH_2_DRAFT_LOCALES) {
+      const path = resolve(__dirname, '../../localization-drafts/batch-2-entry', `${locale}.json`);
+      const { moderation_outcome: outcomeCopy } = JSON.parse(readFileSync(path, 'utf8')).loyalty.customer.community.social.notifications.kinds;
+      const t = createTranslator({ locale, messages: { outcomeCopy }, onError: (error) => { throw error; } });
+      const outcomes = ['approved', 'rejected', 'other'];
+      const subjects = ['media', 'comment', 'other'];
+      const variants = outcomes.flatMap((outcome) => subjects.map((subject) => t('outcomeCopy', { outcome, subject })));
+      expect(new Set(variants).size).toBe(9);
+      expect(variants.every((text) => text.trim() && !/[{}]/u.test(text))).toBe(true);
+      expect(t('outcomeCopy', { outcome: 'unknown', subject: 'unknown' })).toBe(variants[8]);
+    }
+  });
+
+  it('rejects a renamed moderation arm and omitted notification or badge names', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      import {readFileSync} from 'node:fs';
+      import {resolve} from 'node:path';
+      const load=(filename)=>JSON.parse(readFileSync(resolve(${JSON.stringify(resolve(__dirname, '../..'))},filename),'utf8')).loyalty.customer.community.social;
+      const doc=(moderation_outcome,post_like,showLabel)=>({loyalty:{customer:{community:{social:{notifications:{kinds:{moderation_outcome,post_like}},journeys:{showLabel}}}}}});
+      const data=(s)=>[s.notifications.kinds.moderation_outcome,s.notifications.kinds.post_like,s.journeys.showLabel];
+      const source=doc(...data(load('localization-drafts/batch-2-entry/source.en.json')));
+      const [result,like,show]=data(load('localization-drafts/batch-2-entry/ur.json'));
+      const good=validateDraft('ur',doc(result,like,show),source);
+      const bad=validateDraft('ur',doc(result.replace('comment {','unknown {'),like.replace('{name}',''),show.replace('{name}','')),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.social.notifications.kinds.moderation_outcome: invalid structured message',
+      'ur:loyalty.customer.community.social.notifications.kinds.post_like: invalid structured message',
+      'ur:loyalty.customer.community.social.journeys.showLabel: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -518,7 +555,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1370);
+    expect(coverage.translated).toBe(12 * 1406);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -541,7 +578,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:activity|about|sections)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.feed.'))).toBe(false);
-    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.social\.(?:people|profile|errors|compose|post)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.social\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

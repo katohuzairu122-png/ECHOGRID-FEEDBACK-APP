@@ -1123,6 +1123,50 @@
               "unsafe_link": "不安全的链接",
               "spam_or_duplicate": "垃圾或重复内容"
             }
+          },
+          "notifications": {
+            "title": "通知",
+            "description": "与您的帖子和评价相关的动态。",
+            "empty": "暂无通知。",
+            "error": "无法加载通知。",
+            "listLabel": "您的通知",
+            "markRead": "标记为已读",
+            "markAllRead": "全部标记为已读",
+            "unread": "未读",
+            "unknown": "您的社区有新动态。",
+            "someone": "一位顾客",
+            "preferences": "选择要接收的通知",
+            "preferencesHelp": "关闭某一类后，您将不再在这里收到这类通知。关于您自己内容的审核决定始终会显示。",
+            "on": "开启",
+            "off": "关闭",
+            "alwaysOn": "始终开启",
+            "kinds": {
+              "new_follower": "{name} 开始关注您了。",
+              "post_like": "{name} 点赞了您的帖子。",
+              "post_comment": "{name} 评论了您的帖子。",
+              "comment_reply": "{name} 回复了您的评论。",
+              "review_response": "一位商家回复了您的评价。",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {您的图片已通过审核。} comment {您的评论已通过审核。} other {您的帖子已通过审核。}}} rejected {{subject, select, media {您的图片未通过审核。} comment {您的评论未通过审核。} other {您的帖子未通过审核。}}} other {{subject, select, media {您的图片已被移除。} comment {您的评论已被移除。} other {您的帖子已被移除。}}}}"
+            },
+            "prefs": {
+              "new_follower": "新关注者",
+              "post_like": "点赞",
+              "post_comment": "您帖子下的评论",
+              "comment_reply": "对您评论的回复",
+              "review_response": "商家对您评价的回复",
+              "moderation_outcome": "关于您内容的审核决定"
+            }
+          },
+          "journeys": {
+            "title": "历程",
+            "description": "请选择要在社区个人资料中展示的 Tentaship Badges。未选中的徽章不会显示。",
+            "empty": "您还没有徽章。",
+            "error": "无法加载您的历程。",
+            "listLabel": "您的徽章",
+            "share": "在我的个人资料中显示",
+            "shared": "已显示",
+            "showLabel": "在我的个人资料中显示 {name}",
+            "hideLabel": "在我的个人资料中隐藏 {name}"
           }
         }
       }

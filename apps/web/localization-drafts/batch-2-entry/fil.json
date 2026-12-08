@@ -1123,6 +1123,50 @@
               "unsafe_link": "Hindi ligtas na link",
               "spam_or_duplicate": "Spam o paulit-ulit na nilalaman"
             }
+          },
+          "notifications": {
+            "title": "Mga abiso",
+            "description": "Mga nangyari kaugnay ng iyong mga post at review.",
+            "empty": "Wala pang abiso.",
+            "error": "Hindi ma-load ang mga abiso.",
+            "listLabel": "Ang iyong mga abiso",
+            "markRead": "Markahan bilang nabasa",
+            "markAllRead": "Markahan lahat bilang nabasa",
+            "unread": "Hindi pa nababasa",
+            "unknown": "May bagong aktibidad sa iyong Komunidad.",
+            "someone": "Isang customer",
+            "preferences": "Piliin kung aling mga abiso ang gusto mo",
+            "preferencesHelp": "I-off ang isang uri para hindi mo na ito matanggap dito. Palaging ipinapakita ang mga desisyon tungkol sa sarili mong nilalaman.",
+            "on": "Naka-on",
+            "off": "Naka-off",
+            "alwaysOn": "Palaging naka-on",
+            "kinds": {
+              "new_follower": "Sinimulan kang i-follow ni {name}.",
+              "post_like": "Ni-like ni {name} ang iyong post.",
+              "post_comment": "Nagkomento si {name} sa iyong post.",
+              "comment_reply": "Sumagot si {name} sa iyong komento.",
+              "review_response": "Sumagot ang isang negosyo sa iyong review.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Naaprubahan ang iyong larawan.} comment {Naaprubahan ang iyong komento.} other {Naaprubahan ang iyong post.}}} rejected {{subject, select, media {Hindi naaprubahan ang iyong larawan.} comment {Hindi naaprubahan ang iyong komento.} other {Hindi naaprubahan ang iyong post.}}} other {{subject, select, media {Inalis ang iyong larawan.} comment {Inalis ang iyong komento.} other {Inalis ang iyong post.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Mga bagong follower",
+              "post_like": "Mga like",
+              "post_comment": "Mga komento sa iyong mga post",
+              "comment_reply": "Mga sagot sa iyong mga komento",
+              "review_response": "Mga sagot ng negosyo sa iyong mga review",
+              "moderation_outcome": "Mga desisyon tungkol sa iyong nilalaman"
+            }
+          },
+          "journeys": {
+            "title": "Mga paglalakbay",
+            "description": "Piliin kung aling Tentaship Badges ang makikita sa iyong profile sa Komunidad. Walang ipapakita kung wala kang pipiliin.",
+            "empty": "Wala ka pang badge.",
+            "error": "Hindi ma-load ang iyong mga paglalakbay.",
+            "listLabel": "Ang iyong mga badge",
+            "share": "Ipakita sa aking profile",
+            "shared": "Ipinapakita",
+            "showLabel": "Ipakita ang {name} sa aking profile",
+            "hideLabel": "Itago ang {name} sa aking profile"
           }
         }
       }

@@ -1123,6 +1123,50 @@
               "unsafe_link": "Tautan tidak aman",
               "spam_or_duplicate": "Spam atau konten duplikat"
             }
+          },
+          "notifications": {
+            "title": "Notifikasi",
+            "description": "Aktivitas seputar postingan dan ulasan Anda.",
+            "empty": "Belum ada notifikasi.",
+            "error": "Notifikasi tidak dapat dimuat.",
+            "listLabel": "Notifikasi Anda",
+            "markRead": "Tandai telah dibaca",
+            "markAllRead": "Tandai semua telah dibaca",
+            "unread": "Belum dibaca",
+            "unknown": "Ada aktivitas baru di Komunitas Anda.",
+            "someone": "Seorang pelanggan",
+            "preferences": "Pilih notifikasi yang ingin Anda terima",
+            "preferencesHelp": "Nonaktifkan suatu jenis agar tidak lagi menerimanya di sini. Keputusan terkait konten Anda sendiri selalu ditampilkan.",
+            "on": "Aktif",
+            "off": "Nonaktif",
+            "alwaysOn": "Selalu aktif",
+            "kinds": {
+              "new_follower": "{name} mulai mengikuti Anda.",
+              "post_like": "{name} menyukai postingan Anda.",
+              "post_comment": "{name} mengomentari postingan Anda.",
+              "comment_reply": "{name} membalas komentar Anda.",
+              "review_response": "Sebuah bisnis membalas ulasan Anda.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Gambar Anda disetujui.} comment {Komentar Anda disetujui.} other {Postingan Anda disetujui.}}} rejected {{subject, select, media {Gambar Anda tidak disetujui.} comment {Komentar Anda tidak disetujui.} other {Postingan Anda tidak disetujui.}}} other {{subject, select, media {Gambar Anda dihapus.} comment {Komentar Anda dihapus.} other {Postingan Anda dihapus.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Pengikut baru",
+              "post_like": "Suka",
+              "post_comment": "Komentar pada postingan Anda",
+              "comment_reply": "Balasan atas komentar Anda",
+              "review_response": "Balasan bisnis atas ulasan Anda",
+              "moderation_outcome": "Keputusan tentang konten Anda"
+            }
+          },
+          "journeys": {
+            "title": "Perjalanan",
+            "description": "Pilih Tentaship Badges mana yang ditampilkan di profil Komunitas Anda. Lencana tidak ditampilkan kecuali Anda memilihnya.",
+            "empty": "Anda belum memiliki lencana.",
+            "error": "Perjalanan Anda tidak dapat dimuat.",
+            "listLabel": "Lencana Anda",
+            "share": "Tampilkan di profil saya",
+            "shared": "Ditampilkan",
+            "showLabel": "Tampilkan {name} di profil saya",
+            "hideLabel": "Sembunyikan {name} dari profil saya"
           }
         }
       }

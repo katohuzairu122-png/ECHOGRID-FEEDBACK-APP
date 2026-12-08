@@ -1123,6 +1123,50 @@
               "unsafe_link": "Kiungo kisicho salama",
               "spam_or_duplicate": "Ujumbe taka au maudhui yaliyorudiwa"
             }
+          },
+          "notifications": {
+            "title": "Arifa",
+            "description": "Shughuli zinazohusu machapisho na tathmini zako.",
+            "empty": "Bado hakuna arifa.",
+            "error": "Arifa hazikuweza kupakiwa.",
+            "listLabel": "Arifa zako",
+            "markRead": "Weka alama kuwa imesomwa",
+            "markAllRead": "Weka alama kuwa zote zimesomwa",
+            "unread": "Haijasomwa",
+            "unknown": "Kuna shughuli mpya katika Jumuiya yako.",
+            "someone": "Mteja mmoja",
+            "preferences": "Chagua arifa unazotaka kupokea",
+            "preferencesHelp": "Zima aina yoyote ili usipokee arifa zake hapa. Maamuzi kuhusu maudhui yako mwenyewe yataonyeshwa daima.",
+            "on": "Imewashwa",
+            "off": "Imezimwa",
+            "alwaysOn": "Imewashwa daima",
+            "kinds": {
+              "new_follower": "{name} ameanza kukufuata.",
+              "post_like": "{name} amependa chapisho lako.",
+              "post_comment": "{name} ametoa maoni kwenye chapisho lako.",
+              "comment_reply": "{name} amejibu maoni yako.",
+              "review_response": "Biashara imejibu tathmini yako.",
+              "moderation_outcome": "{outcome, select, approved {{subject, select, media {Picha yako imeidhinishwa.} comment {Maoni yako yameidhinishwa.} other {Chapisho lako limeidhinishwa.}}} rejected {{subject, select, media {Picha yako haijaidhinishwa.} comment {Maoni yako hayajaidhinishwa.} other {Chapisho lako halijaidhinishwa.}}} other {{subject, select, media {Picha yako imeondolewa.} comment {Maoni yako yameondolewa.} other {Chapisho lako limeondolewa.}}}}"
+            },
+            "prefs": {
+              "new_follower": "Wafuasi wapya",
+              "post_like": "Alama za kupenda",
+              "post_comment": "Maoni kwenye machapisho yako",
+              "comment_reply": "Majibu ya maoni yako",
+              "review_response": "Majibu ya biashara kwa tathmini zako",
+              "moderation_outcome": "Maamuzi kuhusu maudhui yako"
+            }
+          },
+          "journeys": {
+            "title": "Safari",
+            "description": "Chagua ni zipi kati ya Tentaship Badges zako zionekane kwenye wasifu wako wa Jumuiya. Hakuna itakayoonyeshwa usipoichagua.",
+            "empty": "Bado huna beji yoyote.",
+            "error": "Safari zako hazikuweza kupakiwa.",
+            "listLabel": "Beji zako",
+            "share": "Onyesha kwenye wasifu wangu",
+            "shared": "Inaonekana",
+            "showLabel": "Onyesha {name} kwenye wasifu wangu",
+            "hideLabel": "Ficha {name} kwenye wasifu wangu"
           }
         }
       }

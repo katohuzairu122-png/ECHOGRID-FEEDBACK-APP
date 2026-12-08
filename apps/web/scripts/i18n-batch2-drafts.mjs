@@ -69,6 +69,9 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ...['new_follower', 'post_like', 'post_comment', 'comment_reply'].map((key) => [`${community}.social.notifications.kinds.${key}`, 'name']),
+  [`${community}.social.notifications.kinds.moderation_outcome`, 'moderationOutcome'],
+  ...['showLabel', 'hideLabel'].map((key) => [`${community}.social.journeys.${key}`, 'name']),
   [`${community}.social.post.comments`, 'countPlural'],
   ...['blockLabel', 'imageAlt'].map((key) => [`${community}.social.post.${key}`, 'name']),
   [`${community}.social.post.sharedBy`, ['name', 'author']],
@@ -195,6 +198,24 @@ function parseCountPlural(value, locale) {
   return { forms, rules };
 }
 
+// Fixed offline review contract: three outcomes, each with the same three subject arms.
+function parseModerationOutcome(value) {
+  const body = value.match(/^\{outcome,\s*select,\s*([^]+)\}$/u)?.[1].trim();
+  if (!body) return null;
+  const arms = [...body.matchAll(/(approved|rejected|other)\s*\{([^{}]*)\{subject,\s*select,\s*media\s*\{([^{}]+)\}\s*comment\s*\{([^{}]+)\}\s*other\s*\{([^{}]+)\}\s*\}([^{}]*)\}/gu)];
+  let cursor = 0;
+  const samples = [];
+  const outcomes = ['approved', 'rejected', 'other'];
+  for (const [index, arm] of arms.entries()) {
+    const [full, outcome, before, media, comment, post, after] = arm;
+    if (body.slice(cursor, arm.index).trim() || outcome !== outcomes[index]
+      || before.endsWith("'") || ![media, comment, post].every((text) => text.trim() && plainText.test(before + text + after))) return null;
+    samples.push(...[media, comment, post].map((text) => (before + text + after).trim()));
+    cursor = arm.index + full.length;
+  }
+  return arms.length === 3 && !body.slice(cursor).trim() ? samples : null;
+}
+
 // Only these explicit contracts are supported. Do not silently interpret new ICU syntax or arbitrary HTML.
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
@@ -203,6 +224,7 @@ function validCopy(key, value, locale) {
     const marker = contract === 'signedPoints' ? '+{points}' : '{value}×';
     return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
   }
+  if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
   if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'machineReward') {
     const code = '<machine>{code}</machine>';
@@ -312,6 +334,8 @@ export function readEntryReview() {
         errors: messages.loyalty.customer.community.social.errors,
         compose: messages.loyalty.customer.community.social.compose,
         post: messages.loyalty.customer.community.social.post,
+        notifications: messages.loyalty.customer.community.social.notifications,
+        journeys: messages.loyalty.customer.community.social.journeys,
       },
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
@@ -410,6 +434,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{time}', `<bdi>${escape(example)}</bdi>`);
     }
     if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
+    if (contract === 'moderationOutcome') {
+      sample = (parseModerationOutcome(value) ?? []).map((text) => '<bdi>' + escape(text) + '</bdi>').join(' · ');
+    }
     if (contract === 'status') {
       const status = prefix === community ? messages.accountStatus.suspended : messages.continuation.status.active;
       sample = sample.replace('{status}', `<bdi>${escape(status)}</bdi>`);
@@ -447,6 +474,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{name}', '<bdi>Alex Example</bdi>');
     } else if (prefix === community && key.startsWith('social.post.') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Jordan Example</bdi>');
+    } else if (prefix === community && key.startsWith('social.notifications.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Robin Example</bdi>');
+    } else if (prefix === community && key.startsWith('social.journeys.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Example Badge</bdi>');
     } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }
