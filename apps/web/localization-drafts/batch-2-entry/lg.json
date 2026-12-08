@@ -929,7 +929,33 @@
             "suspended": "Obwammemba buno bwayimirizibwa era tebuyinza kukyusibwa wano.",
             "missing": "Tewazuuliddwa bwammemba bwo mu Kibiina. Kebera embeera yo nate.",
             "unavailable": "Okufuluma mu Kibiina tekukakasiddwa. Gezaako nate oba okebera embeera yo nate."
-          }
+          },
+          "termsUnavailable": "Okweyunga oba okuddamu okweyunga tekusoboka okutuusa ng'obukwakkulizo bw'obwammemba mu Kibiina obukkiriziddwa bufulumiziddwa.",
+          "termsRequired": "Okwegatta kyetaaga obukwakkulizo obukkiriziddwa, okubukkiriza mu lwatu n'akawunti esaanira. Okulaba olupapula luno kwokka tekukufuula mmemba.",
+          "join": "Yegatte ku Kibiina",
+          "rejoin": "Ddamu okwegatta ku Kibiina",
+          "phoneRequired": "Okwegatta kyetaaga ennamba y'essimu ekakasiddwa. Okukakasa essimu tekukufuula mmemba kyokka.",
+          "verifyPhone": "Kakasa ennamba y'essimu mu akawunti yo",
+          "settings": "Enteekateeka za akawunti",
+          "phoneUnavailable": "Embeera y'okukakasa essimu tesobodde kulagibwa. Gezaako nate.",
+          "phoneVerified": "Ennamba y'essimu yo ekakasiddwa. Okwegatta kukyetaaga obukwakkulizo obukkiriziddwa n'ekikolwa ekirala eky'omu lwatu ky'olina okukola.",
+          "feedRule": "Okulaba ebipya mu Kibiina nakwo kwetaaga essimu ekakasiddwa n'okugoberera amateeka g'okufuna olukusa agaliwo.",
+          "inactive": "Okuziyiza okw'abafuga Kibiina kuggyiddwawo. Obwammemba bwo tebujja kuddamu kukola okutuusa ng'okkirizza mu lwatu obukwakkulizo obuliwo kati okubuzzaawo.",
+          "termsTitle": "Obukwakkulizo bw'obwammemba mu Kibiina",
+          "termsVersion": "Enkyusa {version} · Etandika okukola nga {date}",
+          "acceptTerms": "Nsomye obukwakkulizo buno obw'obwammemba mu Kibiina era mbukkiriza mu lwatu.",
+          "joining": "Owegatta…",
+          "joined": "Obwammemba butereezeddwa. Ebirabo ebyali birindirira ebifulumiziddwa: {count}.",
+          "joinErrors": {
+            "acceptance": "Soma obukwakkulizo obulagiddwa obukkirize mu lwatu.",
+            "stale": "Obukwakkulizo oba obwammemba bikyuse. Ddamu okubikebera, obisome obikkirize nate.",
+            "phone": "Kakasa ennamba y'essimu nga tonneyunga.",
+            "suspended": "Akawunti yo oba obwammemba bwo tebisobola kutandikibwa wano.",
+            "unavailable": "Okwegatta tekukakasiddwa. Kebera embeera yo nate nga tonnagezaako nate."
+          },
+          "restore": "Zzaawo obwammemba mu Kibiina",
+          "restoring": "Obwammemba buzzibwawo…",
+          "restored": "Obwammemba buzziddwaawo. Ebirabo ebisaanira ebyali birindirira ebifulumiziddwa: {count}."
         }
       }
     },

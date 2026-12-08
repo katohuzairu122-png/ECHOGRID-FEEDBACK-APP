@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1212\/\d+ source keys each; 14544 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1236\/\d+ source keys each; 14832 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -413,6 +413,22 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('requires the Community terms version, effective date and released award count', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(termsVersion,restored)=>({loyalty:{customer:{community:{selfService:{termsVersion,restored}}}}});
+      const source=doc('Version {version} · Effective {date}','Membership restored. Eligible pending awards released: {count}.');
+      const good=validateDraft('ur',doc('{date} سے نافذ · ورژن {version}','رکنیت بحال ہو گئی۔ اہل انعامات جاری ہوئے: {count}۔'),source);
+      const bad=validateDraft('ur',doc('ورژن {version}','رکنیت بحال ہو گئی۔'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.selfService.termsVersion: invalid structured message',
+      'ur:loyalty.customer.community.selfService.restored: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -421,7 +437,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1212);
+    expect(coverage.translated).toBe(12 * 1236);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -441,11 +457,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { structured: boolean }) => gap.structured)).toBe(true);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.businessDashboard.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:points|accountStatus|membership)\./.test(gap.key))).toBe(false);
-    const selfServiceGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.'));
-    expect(selfServiceGaps.some((gap: { key: string }) => gap.key.endsWith('.confirmBody'))).toBe(false);
-    expect(selfServiceGaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.errors.'))).toBe(false);
-    expect(selfServiceGaps.some((gap: { key: string }) => gap.key.endsWith('.acceptTerms'))).toBe(true);
-    expect(selfServiceGaps.some((gap: { key: string }) => gap.key.endsWith('.restore'))).toBe(true);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.'))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

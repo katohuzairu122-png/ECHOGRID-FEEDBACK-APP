@@ -929,7 +929,33 @@
             "suspended": "Diese Mitgliedschaft ist ausgesetzt und kann hier nicht geändert werden.",
             "missing": "Es wurde keine Community-Mitgliedschaft gefunden. Aktualisieren Sie Ihren Status.",
             "unavailable": "Der Austritt konnte nicht bestätigt werden. Versuchen Sie es erneut oder aktualisieren Sie Ihren Status."
-          }
+          },
+          "termsUnavailable": "Ein Beitritt oder erneuter Beitritt ist erst nach Veröffentlichung der genehmigten Community-Mitgliedschaftsbedingungen möglich.",
+          "termsRequired": "Für den Beitritt sind genehmigte Bedingungen, ausdrückliche Zustimmung und ein berechtigtes Konto erforderlich. Durch das Aufrufen dieser Seite entsteht keine Mitgliedschaft.",
+          "join": "Community beitreten",
+          "rejoin": "Community erneut beitreten",
+          "phoneRequired": "Für den Beitritt ist eine verifizierte Telefonnummer erforderlich. Die Verifizierung meldet Sie nicht automatisch an.",
+          "verifyPhone": "Telefonnummer im Konto verifizieren",
+          "settings": "Kontoeinstellungen",
+          "phoneUnavailable": "Der Status der Telefonverifizierung konnte nicht geladen werden. Versuchen Sie es erneut.",
+          "phoneVerified": "Ihre Telefonnummer ist verifiziert. Der Beitritt erfordert weiterhin genehmigte Bedingungen und eine separate ausdrückliche Handlung.",
+          "feedRule": "Der Community-Feed erfordert ebenfalls eine verifizierte Telefonnummer und die Einhaltung der geltenden Zugriffsregeln.",
+          "inactive": "Die Moderationssperre wurde aufgehoben. Ihre Mitgliedschaft bleibt inaktiv, bis Sie die aktuellen Bedingungen ausdrücklich annehmen, um sie wiederherzustellen.",
+          "termsTitle": "Bedingungen der Community-Mitgliedschaft",
+          "termsVersion": "Version {version} · Gültig ab {date}",
+          "acceptTerms": "Ich habe diese Community-Mitgliedschaftsbedingungen gelesen und akzeptiere sie ausdrücklich.",
+          "joining": "Beitritt läuft…",
+          "joined": "Mitgliedschaft aktualisiert. Ausstehende Prämien freigegeben: {count}.",
+          "joinErrors": {
+            "acceptance": "Lesen und akzeptieren Sie die angezeigten Bedingungen ausdrücklich.",
+            "stale": "Die Bedingungen oder die Mitgliedschaft haben sich geändert. Aktualisieren Sie den Status, prüfen Sie die Bedingungen und stimmen Sie erneut zu.",
+            "phone": "Verifizieren Sie vor dem Beitritt Ihre Telefonnummer.",
+            "suspended": "Ihr Konto oder Ihre Mitgliedschaft kann hier nicht aktiviert werden.",
+            "unavailable": "Der Beitritt konnte nicht bestätigt werden. Aktualisieren Sie Ihren Status vor einem erneuten Versuch."
+          },
+          "restore": "Community-Mitgliedschaft wiederherstellen",
+          "restoring": "Mitgliedschaft wird wiederhergestellt…",
+          "restored": "Mitgliedschaft wiederhergestellt. Berechtigte ausstehende Prämien freigegeben: {count}."
         }
       }
     },

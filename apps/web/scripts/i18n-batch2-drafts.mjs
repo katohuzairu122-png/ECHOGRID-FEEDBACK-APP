@@ -63,6 +63,8 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${community}.selfService.termsVersion`, ['version', 'date']],
+  ...['joined', 'restored'].map((key) => [`${community}.selfService.${key}`, 'count']),
   [`${community}.points.accountStatus`, 'status'],
   ...['activeOn', 'leftOn', 'suspendedOn'].map((key) => [`${community}.membership.${key}`, 'date']),
   [`${community}.membership.policyVersion`, ['version']],
@@ -287,10 +289,7 @@ export function readEntryReview() {
     community: {
       ...Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership']
         .map((key) => [key, messages.loyalty.customer.community[key]])),
-      selfService: Object.fromEntries([
-        'distinction', 'suspended', 'leave', 'confirmTitle', 'confirmBody', 'confirmLabel', 'cancel',
-        'confirmLeave', 'leaving', 'operationUnavailable', 'left', 'retry', 'errors',
-      ].map((key) => [key, messages.loyalty.customer.community.selfService[key]])),
+      selfService: messages.loyalty.customer.community.selfService,
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
@@ -410,7 +409,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
-        const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1' };
+        const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15' };
         const example = labels[arg] ?? fmt.format(values[arg]);
         sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
       }

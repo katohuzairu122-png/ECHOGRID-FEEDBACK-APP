@@ -929,7 +929,33 @@
             "suspended": "Suspendido ang pagiging miyembrong ito at hindi ito mababago rito.",
             "missing": "Walang natagpuang pagiging miyembro sa Komunidad. I-refresh ang iyong katayuan.",
             "unavailable": "Hindi makumpirma ang pag-alis. Subukan ulit o i-refresh ang iyong katayuan."
-          }
+          },
+          "termsUnavailable": "Hindi pa maaaring sumali o muling sumali hanggang mailathala ang mga aprubadong tuntunin ng pagiging miyembro ng Komunidad.",
+          "termsRequired": "Kailangan ang aprubadong tuntunin, tahasang pagtanggap at kuwalipikadong account. Ang pagtingin lang sa pahinang ito ay hindi gumagawa ng pagiging miyembro.",
+          "join": "Sumali sa Komunidad",
+          "rejoin": "Muling sumali sa Komunidad",
+          "phoneRequired": "Kailangan ang beripikadong numero ng telepono para sumali. Hindi ka awtomatikong nagiging miyembro sa pagberipika.",
+          "verifyPhone": "Beripikahin ang telepono sa iyong account",
+          "settings": "Mga setting ng account",
+          "phoneUnavailable": "Hindi ma-load ang katayuan ng beripikasyon ng telepono. Subukan ulit.",
+          "phoneVerified": "Beripikado na ang telepono mo. Kailangan pa rin ang aprubadong tuntunin at isang hiwalay na tahasang aksiyon para sumali.",
+          "feedRule": "Kailangan din ang beripikadong telepono at pagsunod sa kasalukuyang mga tuntunin sa pag-access para makita ang Community Feed.",
+          "inactive": "Naalis na ang paghihigpit ng moderasyon. Mananatiling hindi aktibo ang pagiging miyembro mo hanggang tahasan mong tanggapin ang kasalukuyang tuntunin para maibalik ito.",
+          "termsTitle": "Mga tuntunin ng pagiging miyembro ng Komunidad",
+          "termsVersion": "Bersiyon {version} · May bisa mula {date}",
+          "acceptTerms": "Nabasa at tahasan kong tinatanggap ang mga tuntuning ito ng pagiging miyembro ng Komunidad.",
+          "joining": "Sumasali…",
+          "joined": "Na-update ang pagiging miyembro. Mga nakabinbing gantimpalang inilabas: {count}.",
+          "joinErrors": {
+            "acceptance": "Basahin at tahasang tanggapin ang mga ipinakitang tuntunin.",
+            "stale": "Nagbago ang tuntunin o pagiging miyembro. I-refresh, suriin at tanggapin muli.",
+            "phone": "Beripikahin ang telepono bago sumali.",
+            "suspended": "Hindi maa-activate dito ang iyong account o pagiging miyembro.",
+            "unavailable": "Hindi makumpirma ang pagsali. I-refresh ang iyong katayuan bago subukan ulit."
+          },
+          "restore": "Ibalik ang pagiging miyembro sa Komunidad",
+          "restoring": "Ibinabalik ang pagiging miyembro…",
+          "restored": "Naibalik ang pagiging miyembro. Mga kuwalipikadong nakabinbing gantimpalang inilabas: {count}."
         }
       }
     },

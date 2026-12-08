@@ -929,7 +929,33 @@
             "suspended": "Keanggotaan ini ditangguhkan dan tidak dapat diubah di sini.",
             "missing": "Keanggotaan Komunitas tidak ditemukan. Muat ulang status Anda.",
             "unavailable": "Keberhasilan keluar tidak dapat dikonfirmasi. Coba lagi atau muat ulang status Anda."
-          }
+          },
+          "termsUnavailable": "Anda belum dapat bergabung atau bergabung kembali hingga ketentuan keanggotaan Komunitas yang disetujui diterbitkan.",
+          "termsRequired": "Untuk bergabung, diperlukan ketentuan yang disetujui, persetujuan tegas, dan akun yang memenuhi syarat. Membuka halaman ini tidak membuat keanggotaan.",
+          "join": "Bergabung dengan Komunitas",
+          "rejoin": "Bergabung kembali dengan Komunitas",
+          "phoneRequired": "Nomor telepon terverifikasi diperlukan untuk bergabung. Verifikasi tidak otomatis mendaftarkan Anda.",
+          "verifyPhone": "Verifikasi nomor telepon di akun Anda",
+          "settings": "Pengaturan akun",
+          "phoneUnavailable": "Status verifikasi telepon tidak dapat dimuat. Coba lagi.",
+          "phoneVerified": "Nomor telepon Anda sudah terverifikasi. Untuk bergabung, Anda tetap memerlukan ketentuan yang disetujui dan tindakan tegas yang terpisah.",
+          "feedRule": "Untuk melihat umpan Komunitas, diperlukan juga nomor telepon terverifikasi dan kepatuhan pada aturan akses yang berlaku.",
+          "inactive": "Pembatasan moderasi telah dicabut. Keanggotaan Anda tetap tidak aktif sampai Anda secara tegas menyetujui ketentuan saat ini untuk memulihkannya.",
+          "termsTitle": "Ketentuan keanggotaan Komunitas",
+          "termsVersion": "Versi {version} · Berlaku sejak {date}",
+          "acceptTerms": "Saya telah membaca dan secara tegas menyetujui ketentuan keanggotaan Komunitas ini.",
+          "joining": "Sedang bergabung…",
+          "joined": "Keanggotaan diperbarui. Hadiah tertunda yang telah tersedia: {count}.",
+          "joinErrors": {
+            "acceptance": "Baca dan setujui secara tegas ketentuan yang ditampilkan.",
+            "stale": "Ketentuan atau keanggotaan berubah. Muat ulang, tinjau, dan setujui lagi.",
+            "phone": "Verifikasi nomor telepon sebelum bergabung.",
+            "suspended": "Akun atau keanggotaan Anda tidak dapat diaktifkan di sini.",
+            "unavailable": "Keberhasilan bergabung tidak dapat dikonfirmasi. Muat ulang status sebelum mencoba lagi."
+          },
+          "restore": "Pulihkan keanggotaan Komunitas",
+          "restoring": "Memulihkan keanggotaan…",
+          "restored": "Keanggotaan dipulihkan. Hadiah tertunda yang memenuhi syarat dan telah tersedia: {count}."
         }
       }
     },

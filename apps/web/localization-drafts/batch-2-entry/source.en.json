@@ -929,7 +929,33 @@
             "suspended": "This membership is suspended and cannot be changed here.",
             "missing": "No Community membership was found. Refresh your status.",
             "unavailable": "Leaving could not be confirmed. Try again or refresh your status."
-          }
+          },
+          "termsUnavailable": "Joining and rejoining are unavailable until approved Community membership terms are published.",
+          "termsRequired": "Joining requires approved terms, explicit acceptance and an eligible account. No membership is created by viewing this page.",
+          "join": "Join Community",
+          "rejoin": "Rejoin Community",
+          "phoneRequired": "A verified phone is required to join. Verification does not automatically enroll you.",
+          "verifyPhone": "Verify phone in your account",
+          "settings": "Account Settings",
+          "phoneUnavailable": "Phone verification status could not be loaded. Try again.",
+          "phoneVerified": "Your phone is verified. Joining still requires approved terms and a separate explicit action.",
+          "feedRule": "Community Feed viewing also requires a verified phone and the existing access rules.",
+          "inactive": "Moderation is cleared. Your membership remains inactive until you explicitly accept the current terms to restore it.",
+          "termsTitle": "Community membership terms",
+          "termsVersion": "Version {version} · Effective {date}",
+          "acceptTerms": "I have read and explicitly accept these Community membership terms.",
+          "joining": "Joining…",
+          "joined": "Membership updated. Pending awards released: {count}.",
+          "joinErrors": {
+            "acceptance": "Read and explicitly accept the displayed terms.",
+            "stale": "Terms or membership changed. Refresh, review and accept again.",
+            "phone": "Verify your phone before joining.",
+            "suspended": "Your account or membership cannot be activated here.",
+            "unavailable": "Joining could not be confirmed. Refresh your status before retrying."
+          },
+          "restore": "Restore Community membership",
+          "restoring": "Restoring…",
+          "restored": "Membership restored. Eligible pending awards released: {count}."
         }
       }
     },

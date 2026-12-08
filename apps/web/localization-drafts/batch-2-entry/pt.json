@@ -929,7 +929,33 @@
             "suspended": "Esta participação está suspensa e não pode ser alterada aqui.",
             "missing": "Não encontramos uma participação na Comunidade. Atualize seu status.",
             "unavailable": "Não foi possível confirmar a saída. Tente novamente ou atualize seu status."
-          }
+          },
+          "termsUnavailable": "Só será possível entrar ou voltar depois da publicação dos termos aprovados de participação na Comunidade.",
+          "termsRequired": "Para entrar, é preciso ter uma conta elegível, termos aprovados e aceitação expressa. Visualizar esta página não cria uma participação.",
+          "join": "Entrar na Comunidade",
+          "rejoin": "Voltar à Comunidade",
+          "phoneRequired": "É preciso ter um telefone verificado para entrar. A verificação não faz sua inscrição automaticamente.",
+          "verifyPhone": "Verificar telefone na sua conta",
+          "settings": "Configurações da conta",
+          "phoneUnavailable": "Não foi possível carregar o status da verificação do telefone. Tente novamente.",
+          "phoneVerified": "Seu telefone foi verificado. Para entrar, ainda são necessários termos aprovados e uma ação expressa separada.",
+          "feedRule": "Para ver o feed da Comunidade, também é preciso ter um telefone verificado e cumprir as regras de acesso vigentes.",
+          "inactive": "A restrição de moderação foi removida. Sua participação permanece inativa até que você aceite expressamente os termos atuais para restaurá-la.",
+          "termsTitle": "Termos de participação na Comunidade",
+          "termsVersion": "Versão {version} · Em vigor a partir de {date}",
+          "acceptTerms": "Li e aceito expressamente estes termos de participação na Comunidade.",
+          "joining": "Entrando…",
+          "joined": "Participação atualizada. Recompensas pendentes liberadas: {count}.",
+          "joinErrors": {
+            "acceptance": "Leia e aceite expressamente os termos exibidos.",
+            "stale": "Os termos ou sua participação mudaram. Atualize, revise e aceite novamente.",
+            "phone": "Verifique seu telefone antes de entrar.",
+            "suspended": "Sua conta ou participação não pode ser ativada aqui.",
+            "unavailable": "Não foi possível confirmar sua entrada. Atualize seu status antes de tentar novamente."
+          },
+          "restore": "Restaurar participação na Comunidade",
+          "restoring": "Restaurando participação…",
+          "restored": "Participação restaurada. Recompensas pendentes elegíveis liberadas: {count}."
         }
       }
     },

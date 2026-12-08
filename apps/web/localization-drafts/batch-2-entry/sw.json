@@ -929,7 +929,33 @@
             "suspended": "Uanachama huu umesimamishwa na hauwezi kubadilishwa hapa.",
             "missing": "Uanachama wa Jumuiya haukupatikana. Onyesha upya hali yako.",
             "unavailable": "Haikuwezekana kuthibitisha kuwa umeondoka. Jaribu tena au onyesha upya hali yako."
-          }
+          },
+          "termsUnavailable": "Kujiunga au kujiunga tena hakupatikani mpaka masharti yaliyoidhinishwa ya uanachama wa Jumuiya yachapishwe.",
+          "termsRequired": "Ili kujiunga, unahitaji masharti yaliyoidhinishwa, ridhaa ya wazi na akaunti inayostahili. Kutazama ukurasa huu hakukuandikishi.",
+          "join": "Jiunge na Jumuiya",
+          "rejoin": "Jiunge tena na Jumuiya",
+          "phoneRequired": "Unahitaji nambari ya simu iliyothibitishwa ili kujiunga. Uthibitishaji haukuandikishi kiotomatiki.",
+          "verifyPhone": "Thibitisha simu kwenye akaunti yako",
+          "settings": "Mipangilio ya akaunti",
+          "phoneUnavailable": "Hali ya uthibitishaji wa simu haikupatikana. Jaribu tena.",
+          "phoneVerified": "Simu yako imethibitishwa. Kujiunga bado kunahitaji masharti yaliyoidhinishwa na hatua tofauti ya wazi kutoka kwako.",
+          "feedRule": "Kutazama machapisho ya Jumuiya pia kunahitaji simu iliyothibitishwa na kufuata kanuni zilizopo za ufikiaji.",
+          "inactive": "Kizuizi cha usimamizi kimeondolewa. Uanachama wako utaendelea kutotumika mpaka ukubali wazi masharti ya sasa ili kuurejesha.",
+          "termsTitle": "Masharti ya uanachama wa Jumuiya",
+          "termsVersion": "Toleo {version} · Linatumika kuanzia {date}",
+          "acceptTerms": "Nimesoma na ninakubali wazi masharti haya ya uanachama wa Jumuiya.",
+          "joining": "Unajiunga…",
+          "joined": "Uanachama umesasishwa. Zawadi zilizokuwa zikisubiri zimetolewa: {count}.",
+          "joinErrors": {
+            "acceptance": "Soma masharti yanayoonyeshwa na uyakubali wazi.",
+            "stale": "Masharti au uanachama umebadilika. Onyesha upya, kagua kisha ukubali tena.",
+            "phone": "Thibitisha simu kabla ya kujiunga.",
+            "suspended": "Akaunti au uanachama wako hauwezi kuamilishwa hapa.",
+            "unavailable": "Haikuwezekana kuthibitisha kujiunga. Onyesha upya hali yako kabla ya kujaribu tena."
+          },
+          "restore": "Rejesha uanachama wa Jumuiya",
+          "restoring": "Uanachama unarejeshwa…",
+          "restored": "Uanachama umerejeshwa. Zawadi zinazostahili zilizokuwa zikisubiri zimetolewa: {count}."
         }
       }
     },

@@ -929,7 +929,33 @@
             "suspended": "Bu üyelik askıya alındı ve burada değiştirilemez.",
             "missing": "Topluluk üyeliği bulunamadı. Durumunuzu yenileyin.",
             "unavailable": "Ayrılma işlemi doğrulanamadı. Tekrar deneyin veya durumunuzu yenileyin."
-          }
+          },
+          "termsUnavailable": "Onaylı Topluluk üyelik koşulları yayımlanana kadar katılım ve yeniden katılım kullanılamaz.",
+          "termsRequired": "Katılmak için onaylı koşullar, açık kabul ve uygun bir hesap gerekir. Bu sayfayı görüntülemek üyelik oluşturmaz.",
+          "join": "Topluluğa katıl",
+          "rejoin": "Topluluğa yeniden katıl",
+          "phoneRequired": "Katılmak için doğrulanmış telefon numarası gerekir. Doğrulama sizi otomatik olarak kaydetmez.",
+          "verifyPhone": "Hesabınızda telefonunuzu doğrulayın",
+          "settings": "Hesap ayarları",
+          "phoneUnavailable": "Telefon doğrulama durumu yüklenemedi. Tekrar deneyin.",
+          "phoneVerified": "Telefonunuz doğrulandı. Katılmak için hâlâ onaylı koşullar ve ayrı bir açık işlem gerekir.",
+          "feedRule": "Topluluk akışını görüntülemek için de doğrulanmış telefon ve mevcut erişim kurallarına uyum gerekir.",
+          "inactive": "Moderasyon kısıtlaması kaldırıldı. Üyeliği geri yüklemek için güncel koşulları açıkça kabul edene kadar üyeliğiniz etkin olmayacaktır.",
+          "termsTitle": "Topluluk üyelik koşulları",
+          "termsVersion": "Sürüm {version} · Yürürlük: {date}",
+          "acceptTerms": "Bu Topluluk üyelik koşullarını okudum ve açıkça kabul ediyorum.",
+          "joining": "Katılım sağlanıyor…",
+          "joined": "Üyelik güncellendi. Beklemedeyken kullanıma açılan ödül: {count}.",
+          "joinErrors": {
+            "acceptance": "Gösterilen koşulları okuyun ve açıkça kabul edin.",
+            "stale": "Koşullar veya üyelik değişti. Yenileyin, inceleyin ve yeniden kabul edin.",
+            "phone": "Katılmadan önce telefonunuzu doğrulayın.",
+            "suspended": "Hesabınız veya üyeliğiniz burada etkinleştirilemez.",
+            "unavailable": "Katılım doğrulanamadı. Tekrar denemeden önce durumunuzu yenileyin."
+          },
+          "restore": "Topluluk üyeliğini geri yükle",
+          "restoring": "Üyelik geri yükleniyor…",
+          "restored": "Üyelik geri yüklendi. Beklemedeyken kullanıma açılan uygun ödül: {count}."
         }
       }
     },
