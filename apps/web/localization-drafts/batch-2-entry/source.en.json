@@ -1169,6 +1169,46 @@
             "hideLabel": "Hide {name} from my profile"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "You're checked in!",
+        "points": "{points} pts",
+        "viewRewards": "View my rewards →",
+        "welcome": "Welcome to {branchName}",
+        "subtitle": "{businessName} · Check in to earn loyalty points",
+        "checkingIn": "Checking in…",
+        "checkIn": "Check in",
+        "signInToCheckIn": "Sign in to check in",
+        "genericError": "Something went wrong. Please try again.",
+        "joinRequired": "Join this business's loyalty program before checking in.",
+        "joining": "Joining…",
+        "joinAndCheckIn": "Join loyalty & check in",
+        "phoneRequired": "Verify your phone number to join another business.",
+        "verifyPhoneLink": "Verify my phone"
+      },
+      "cardQr": {
+        "show": "Show QR",
+        "title": "Your customer QR",
+        "description": "Show this code to the cashier so the business can find your account.",
+        "note": "This QR only identifies you. A scan alone is not proof of purchase and never issues points, stamps or rewards; the business must record the activity.",
+        "loading": "Loading your QR…",
+        "unavailable": "Your QR is unavailable right now. Check your connection and try again.",
+        "unauthorized": "Please sign in again to show your QR.",
+        "retry": "Try again",
+        "close": "Close"
+      },
+      "rewardCard": {
+        "points": "{points} pts",
+        "showCode": "Show this code to staff",
+        "redeeming": "Redeeming…",
+        "redeem": "Redeem",
+        "notEnoughPoints": "Not enough points"
+      },
+      "shell": {
+        "signedInAs": "Signed in as",
+        "myProfile": "My profile",
+        "brand": "My loyalties",
+        "logout": "Log out"
       }
     },
     "staff": {

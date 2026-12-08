@@ -1169,6 +1169,46 @@
             "hideLabel": "Ficha {name} kwenye wasifu wangu"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Umejirekodi kuwa umefika!",
+        "points": "Pointi {points}",
+        "viewRewards": "Tazama zawadi zangu →",
+        "welcome": "Karibu kwenye tawi la {branchName}",
+        "subtitle": "{businessName} · Rekodi kuwa umefika ili upate pointi za uaminifu",
+        "checkingIn": "Inarekodi kuwa umefika…",
+        "checkIn": "Rekodi kuwa umefika",
+        "signInToCheckIn": "Ingia ili urekodi kuwa umefika",
+        "genericError": "Hitilafu imetokea. Tafadhali jaribu tena.",
+        "joinRequired": "Jiunge na mpango wa uaminifu wa biashara hii kabla ya kurekodi kuwa umefika.",
+        "joining": "Unajiunga…",
+        "joinAndCheckIn": "Jiunge na mpango kisha rekodi kuwa umefika",
+        "phoneRequired": "Thibitisha nambari yako ya simu ili ujiunge na mpango wa biashara nyingine.",
+        "verifyPhoneLink": "Thibitisha simu yangu"
+      },
+      "cardQr": {
+        "show": "Onyesha QR",
+        "title": "Msimbo wako wa QR wa mteja",
+        "description": "Onyesha msimbo huu kwa mhudumu wa malipo ili biashara ipate akaunti yako.",
+        "note": "Msimbo huu wa QR unakutambulisha tu. Kuusoma pekee si uthibitisho wa ununuzi na hakutoi kamwe pointi, mihuri au zawadi. Biashara lazima irekodi shughuli hiyo.",
+        "loading": "Msimbo wako wa QR unapakiwa…",
+        "unavailable": "Msimbo wako wa QR haupatikani sasa. Kagua muunganisho wako kisha ujaribu tena.",
+        "unauthorized": "Ingia tena ili kuonyesha msimbo wako wa QR.",
+        "retry": "Jaribu tena",
+        "close": "Funga"
+      },
+      "rewardCard": {
+        "points": "Pointi {points}",
+        "showCode": "Onyesha msimbo huu kwa mhudumu",
+        "redeeming": "Zawadi inachukuliwa…",
+        "redeem": "Chukua zawadi",
+        "notEnoughPoints": "Pointi hazitoshi"
+      },
+      "shell": {
+        "signedInAs": "Umeingia kama",
+        "myProfile": "Wasifu wangu",
+        "brand": "Mipango yangu ya uaminifu",
+        "logout": "Ondoka kwenye akaunti"
       }
     },
     "staff": {

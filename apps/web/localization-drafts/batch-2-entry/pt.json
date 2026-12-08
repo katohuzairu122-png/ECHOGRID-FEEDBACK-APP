@@ -1169,6 +1169,46 @@
             "hideLabel": "Ocultar {name} do meu perfil"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Seu check-in foi concluído!",
+        "points": "{points} pontos",
+        "viewRewards": "Ver minhas recompensas →",
+        "welcome": "Boas-vindas à unidade {branchName}",
+        "subtitle": "{businessName} · Faça check-in para ganhar pontos de fidelidade",
+        "checkingIn": "Fazendo check-in…",
+        "checkIn": "Fazer check-in",
+        "signInToCheckIn": "Entre para fazer check-in",
+        "genericError": "Algo deu errado. Tente novamente.",
+        "joinRequired": "Participe do programa de fidelidade desta empresa antes de fazer check-in.",
+        "joining": "Inscrição em andamento…",
+        "joinAndCheckIn": "Participar do programa e fazer check-in",
+        "phoneRequired": "Verifique seu número de telefone para participar do programa de outra empresa.",
+        "verifyPhoneLink": "Verificar meu telefone"
+      },
+      "cardQr": {
+        "show": "Mostrar QR",
+        "title": "Seu código QR de cliente",
+        "description": "Mostre este código ao caixa para que a empresa encontre sua conta.",
+        "note": "Este QR serve apenas para identificar você. A leitura do código não comprova uma compra nem concede pontos, carimbos ou recompensas. A empresa precisa registrar a atividade.",
+        "loading": "Carregando seu QR…",
+        "unavailable": "Seu QR não está disponível agora. Confira a conexão e tente novamente.",
+        "unauthorized": "Entre de novo para mostrar seu QR.",
+        "retry": "Tentar novamente",
+        "close": "Fechar"
+      },
+      "rewardCard": {
+        "points": "{points} pontos",
+        "showCode": "Mostre este código à equipe",
+        "redeeming": "Resgatando a recompensa…",
+        "redeem": "Resgatar recompensa",
+        "notEnoughPoints": "Pontos insuficientes"
+      },
+      "shell": {
+        "signedInAs": "Sessão iniciada como",
+        "myProfile": "Meu perfil",
+        "brand": "Meus programas de fidelidade",
+        "logout": "Sair"
       }
     },
     "staff": {

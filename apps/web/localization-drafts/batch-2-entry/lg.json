@@ -1169,6 +1169,46 @@
             "hideLabel": "Kweka {name} ku bikwata ku nze"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Okutuuka kwo kuwandiikiddwa!",
+        "points": "Obubonero {points}",
+        "viewRewards": "Laba ebirabo byange →",
+        "welcome": "Tukwaniriza ku ttabi lya {branchName}",
+        "subtitle": "{businessName} · Wandiisa okutuuka kwo osobole okufuna obubonero bw’obwesigwa",
+        "checkingIn": "Okutuuka kwo kuwandiikibwa…",
+        "checkIn": "Wandiisa okutuuka kwo",
+        "signInToCheckIn": "Yingira osobole okuwandiisa okutuuka kwo",
+        "genericError": "Waliwo ekigenze obubi. Nsaba ogezeeko nate.",
+        "joinRequired": "Sooka weegatte ku nteekateeka y’obwesigwa eya bizinesi eno nga tonnawandiisa kutuuka kwo.",
+        "joining": "Weegatta…",
+        "joinAndCheckIn": "Weegatte ku nteekateeka y’obwesigwa, owandiise okutuuka kwo",
+        "phoneRequired": "Kakasa ennamba yo ey’essimu osobole okwegatta ku nteekateeka ya bizinesi endala.",
+        "verifyPhoneLink": "Kakasa ennamba yange ey’essimu"
+      },
+      "cardQr": {
+        "show": "Laga QR",
+        "title": "QR yo ey’omuguzi",
+        "description": "Laga omukozi asasuuza koodi eno bizinesi esobole okuzuula akawunti yo.",
+        "note": "QR eno ekutegeera butegeezi. Okugisoma kwokka si bukakafu nti oguze era tekugaba bubonero, sitampu oba ebirabo. Bizinesi erina okuwandiika ekyakoleddwa.",
+        "loading": "QR yo ejjibwa…",
+        "unavailable": "QR yo teeriwo kati. Kebera yintaneeti yo ogezeeko nate.",
+        "unauthorized": "Yingira nate osobole okulaga QR yo.",
+        "retry": "Gezaako nate",
+        "close": "Ggalawo"
+      },
+      "rewardCard": {
+        "points": "Obubonero {points}",
+        "showCode": "Laga omukozi koodi eno",
+        "redeeming": "Ekirabo kitwalibwa…",
+        "redeem": "Twala ekirabo",
+        "notEnoughPoints": "Obubonero tebumala"
+      },
+      "shell": {
+        "signedInAs": "Oyingidde nga",
+        "myProfile": "Ebikwata ku nze",
+        "brand": "Enteekateeka zange ez’obwesigwa",
+        "logout": "Fuluma mu akawunti"
       }
     },
     "staff": {

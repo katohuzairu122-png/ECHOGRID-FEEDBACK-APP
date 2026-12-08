@@ -1169,6 +1169,46 @@
             "hideLabel": "Itago ang {name} sa aking profile"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Nakapag-check in ka na!",
+        "points": "{points} puntos",
+        "viewRewards": "Tingnan ang aking mga reward →",
+        "welcome": "Maligayang pagdating sa {branchName}",
+        "subtitle": "{businessName} · Mag-check in para makakuha ng loyalty points",
+        "checkingIn": "Nagche-check in…",
+        "checkIn": "Mag-check in",
+        "signInToCheckIn": "Mag-sign in para makapag-check in",
+        "genericError": "May nangyaring problema. Pakisubukan ulit.",
+        "joinRequired": "Sumali sa loyalty program ng negosyong ito bago mag-check in.",
+        "joining": "Sumasali…",
+        "joinAndCheckIn": "Sumali sa loyalty program at mag-check in",
+        "phoneRequired": "Kumpirmahin ang numero ng iyong telepono para makasali sa programa ng ibang negosyo.",
+        "verifyPhoneLink": "Kumpirmahin ang numero ng aking telepono"
+      },
+      "cardQr": {
+        "show": "Ipakita ang QR",
+        "title": "Ang iyong customer QR",
+        "description": "Ipakita ito sa cashier para mahanap ng negosyo ang account mo.",
+        "note": "Para lamang sa pagkilala sa iyo ang QR na ito. Ang pag-scan lang ay hindi patunay ng pagbili at hindi nagbibigay ng puntos, stamp o reward. Kailangang itala ng negosyo ang aktibidad.",
+        "loading": "Nilo-load ang iyong QR…",
+        "unavailable": "Hindi magagamit ang iyong QR ngayon. Suriin ang koneksyon at subukan ulit.",
+        "unauthorized": "Mag-sign in ulit para maipakita ang iyong QR.",
+        "retry": "Subukan ulit",
+        "close": "Isara"
+      },
+      "rewardCard": {
+        "points": "{points} puntos",
+        "showCode": "Ipakita ang code na ito sa staff",
+        "redeeming": "Kine-claim ang reward…",
+        "redeem": "I-claim ang reward",
+        "notEnoughPoints": "Kulang ang puntos"
+      },
+      "shell": {
+        "signedInAs": "Naka-sign in bilang",
+        "myProfile": "Ang aking profile",
+        "brand": "Ang aking mga loyalty program",
+        "logout": "Mag-sign out"
       }
     },
     "staff": {

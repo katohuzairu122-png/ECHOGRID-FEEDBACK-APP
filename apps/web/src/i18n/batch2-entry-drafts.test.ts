@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1406\/\d+ source keys each; 16872 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1438\/\d+ source keys each; 17256 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -547,6 +547,22 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('preserves account check-in names, points and the directional reward link', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(welcome,subtitle,viewRewards,points)=>({loyalty:{customer:{checkin:{welcome,subtitle,viewRewards},rewardCard:{points}}}});
+      const source=doc('Welcome to {branchName}','{businessName} · Check in to earn loyalty points','View my rewards →','{points} pts');
+      const good=validateDraft('ur',doc('{branchName} میں خوش آمدید','{businessName} · چیک اِن کریں','میرے انعامات دیکھیں ←','{points} پوائنٹس'),source);
+      const bad=validateDraft('ur',doc('خوش آمدید','چیک اِن کریں','میرے انعامات دیکھیں →','پوائنٹس'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      ...['welcome', 'subtitle', 'viewRewards'].map((key) => `ur:loyalty.customer.checkin.${key}: invalid structured message`),
+      'ur:loyalty.customer.rewardCard.points: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -555,7 +571,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1406);
+    expect(coverage.translated).toBe(12 * 1438);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -579,6 +595,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:activity|about|sections)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.feed.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.social\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:checkin|cardQr|rewardCard|shell)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

@@ -1169,6 +1169,46 @@
             "hideLabel": "在我的个人资料中隐藏 {name}"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "签到成功！",
+        "points": "{points} 积分",
+        "viewRewards": "查看我的奖励 →",
+        "welcome": "欢迎来到 {branchName}",
+        "subtitle": "{businessName} · 签到以赚取会员积分",
+        "checkingIn": "正在签到…",
+        "checkIn": "签到",
+        "signInToCheckIn": "登录后签到",
+        "genericError": "出了点问题，请重试。",
+        "joinRequired": "请先加入该商家的会员计划，然后签到。",
+        "joining": "正在加入…",
+        "joinAndCheckIn": "加入会员计划并签到",
+        "phoneRequired": "要加入其他商家的会员计划，请先验证手机号码。",
+        "verifyPhoneLink": "验证我的手机号码"
+      },
+      "cardQr": {
+        "show": "出示二维码",
+        "title": "您的顾客二维码",
+        "description": "向收银员出示此代码，以便商家查找您的账户。",
+        "note": "此二维码仅用于识别您的身份。仅扫码不能证明已购买，也绝不会发放积分、印章或奖励。商家必须记录相关活动。",
+        "loading": "正在加载您的二维码…",
+        "unavailable": "您的二维码暂不可用。请检查网络连接后重试。",
+        "unauthorized": "请重新登录后出示您的二维码。",
+        "retry": "重试",
+        "close": "关闭"
+      },
+      "rewardCard": {
+        "points": "{points} 积分",
+        "showCode": "向工作人员出示此代码",
+        "redeeming": "正在兑换奖励…",
+        "redeem": "兑换奖励",
+        "notEnoughPoints": "积分不足"
+      },
+      "shell": {
+        "signedInAs": "当前登录账户",
+        "myProfile": "我的个人资料",
+        "brand": "我的会员计划",
+        "logout": "退出登录"
       }
     },
     "staff": {

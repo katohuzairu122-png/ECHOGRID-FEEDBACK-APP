@@ -69,6 +69,10 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
+  [`${customer}.checkin.welcome`, 'branchName'],
+  [`${customer}.checkin.subtitle`, 'businessName'],
+  [`${customer}.checkin.viewRewards`, 'forwardArrow'],
   ...['new_follower', 'post_like', 'post_comment', 'comment_reply'].map((key) => [`${community}.social.notifications.kinds.${key}`, 'name']),
   [`${community}.social.notifications.kinds.moderation_outcome`, 'moderationOutcome'],
   ...['showLabel', 'hideLabel'].map((key) => [`${community}.social.journeys.${key}`, 'name']),
@@ -224,6 +228,11 @@ function validCopy(key, value, locale) {
     const marker = contract === 'signedPoints' ? '+{points}' : '{value}×';
     return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
   }
+  if (contract === 'forwardArrow') {
+    const arrow = LOCALE_REGISTRY[locale]?.direction === 'rtl' ? '←' : '→';
+    const label = value.slice(0, -1).trim();
+    return value.endsWith(arrow) && plainText.test(label) && !/[←→]/u.test(label);
+  }
   if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
   if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'machineReward') {
@@ -320,6 +329,7 @@ export function readEntryReview() {
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
+    ...Object.fromEntries(['checkin', 'cardQr', 'rewardCard', 'shell'].map((key) => [key, messages.loyalty.customer[key]])),
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
@@ -570,6 +580,10 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
       <hr>${renderReviewCopy(account.qrPage, `${customer}.qrPage`, 'data-customer-qr-page-copy', account.qrPage.title, locale)}
       <hr>${renderReviewCopy(account.qrActivity, `${customer}.qrActivity`, 'data-customer-qr-activity-copy', account.qrActivity.title, locale)}
+      <hr>${renderReviewCopy(account.checkin, `${customer}.checkin`, 'data-customer-checkin-copy', account.checkin.checkIn, locale)}
+      <hr>${renderReviewCopy(account.cardQr, `${customer}.cardQr`, 'data-customer-card-qr-copy', account.cardQr.title, locale)}
+      <hr>${renderReviewCopy(account.rewardCard, `${customer}.rewardCard`, 'data-customer-reward-card-copy', account.rewardCard.showCode, locale)}
+      <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
       <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
       <hr>${renderReviewCopy(account.community, community, 'data-customer-community-copy', account.community.eyebrow, locale)}
       <hr>${renderReviewCopy(account.businessDashboard, `${customer}.businessDashboard`, 'data-customer-business-dashboard-copy', account.businessDashboard.backToWallet, locale)}

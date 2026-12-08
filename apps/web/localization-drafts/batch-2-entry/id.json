@@ -1169,6 +1169,46 @@
             "hideLabel": "Sembunyikan {name} dari profil saya"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Kunjungan Anda tercatat!",
+        "points": "{points} poin",
+        "viewRewards": "Lihat hadiah saya →",
+        "welcome": "Selamat datang di {branchName}",
+        "subtitle": "{businessName} · Catat kunjungan untuk mendapatkan poin loyalitas",
+        "checkingIn": "Mencatat kunjungan…",
+        "checkIn": "Catat kunjungan",
+        "signInToCheckIn": "Masuk untuk mencatat kunjungan",
+        "genericError": "Terjadi kesalahan. Silakan coba lagi.",
+        "joinRequired": "Bergabunglah dengan program loyalitas bisnis ini sebelum mencatat kunjungan.",
+        "joining": "Sedang bergabung…",
+        "joinAndCheckIn": "Gabung program dan catat kunjungan",
+        "phoneRequired": "Verifikasi nomor telepon Anda untuk bergabung dengan program bisnis lain.",
+        "verifyPhoneLink": "Verifikasi nomor telepon saya"
+      },
+      "cardQr": {
+        "show": "Tampilkan QR",
+        "title": "Kode QR pelanggan Anda",
+        "description": "Tunjukkan kode ini kepada kasir agar bisnis dapat menemukan akun Anda.",
+        "note": "QR ini hanya untuk mengenali Anda. Pemindaian saja bukan bukti pembelian dan tidak pernah memberikan poin, stempel, atau hadiah. Bisnis harus mencatat aktivitasnya.",
+        "loading": "Memuat kode QR Anda…",
+        "unavailable": "Kode QR Anda sedang tidak tersedia. Periksa koneksi lalu coba lagi.",
+        "unauthorized": "Masuk lagi untuk menampilkan kode QR Anda.",
+        "retry": "Coba lagi",
+        "close": "Tutup"
+      },
+      "rewardCard": {
+        "points": "{points} poin",
+        "showCode": "Tunjukkan kode ini kepada petugas",
+        "redeeming": "Menukarkan hadiah…",
+        "redeem": "Tukarkan hadiah",
+        "notEnoughPoints": "Poin tidak cukup"
+      },
+      "shell": {
+        "signedInAs": "Masuk sebagai",
+        "myProfile": "Profil saya",
+        "brand": "Program loyalitas saya",
+        "logout": "Keluar"
       }
     },
     "staff": {

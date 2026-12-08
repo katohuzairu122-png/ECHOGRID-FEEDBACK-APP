@@ -1169,6 +1169,46 @@
             "hideLabel": "{name} rozetini profilimden gizle"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Ziyaret kaydınız tamamlandı!",
+        "points": "{points} puan",
+        "viewRewards": "Ödüllerimi gör →",
+        "welcome": "{branchName} şubesine hoş geldiniz",
+        "subtitle": "{businessName} · Sadakat puanı kazanmak için ziyaretinizi kaydedin",
+        "checkingIn": "Ziyaret kaydediliyor…",
+        "checkIn": "Ziyareti kaydet",
+        "signInToCheckIn": "Ziyareti kaydetmek için giriş yapın",
+        "genericError": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+        "joinRequired": "Ziyaretinizi kaydetmeden önce bu işletmenin sadakat programına katılın.",
+        "joining": "Katılım işleniyor…",
+        "joinAndCheckIn": "Programa katıl ve ziyareti kaydet",
+        "phoneRequired": "Başka bir işletmenin programına katılmak için telefon numaranızı doğrulayın.",
+        "verifyPhoneLink": "Telefon numaramı doğrula"
+      },
+      "cardQr": {
+        "show": "QR kodunu göster",
+        "title": "Müşteri QR kodunuz",
+        "description": "İşletmenin hesabınızı bulabilmesi için bu kodu kasiyere gösterin.",
+        "note": "Bu QR kodu yalnızca kimliğinizi belirler. Kodun taranması tek başına satın alma kanıtı değildir ve asla puan, damga veya ödül vermez. İşletmenin işlemi kaydetmesi gerekir.",
+        "loading": "QR kodunuz yükleniyor…",
+        "unavailable": "QR kodunuz şu anda kullanılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+        "unauthorized": "QR kodunuzu göstermek için tekrar giriş yapın.",
+        "retry": "Tekrar dene",
+        "close": "Kapat"
+      },
+      "rewardCard": {
+        "points": "{points} puan",
+        "showCode": "Bu kodu personele gösterin",
+        "redeeming": "Ödül kullanılıyor…",
+        "redeem": "Ödülü kullan",
+        "notEnoughPoints": "Yeterli puan yok"
+      },
+      "shell": {
+        "signedInAs": "Oturum açılan hesap",
+        "myProfile": "Profilim",
+        "brand": "Sadakat programlarım",
+        "logout": "Çıkış yap"
       }
     },
     "staff": {

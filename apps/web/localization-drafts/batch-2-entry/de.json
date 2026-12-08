@@ -1169,6 +1169,46 @@
             "hideLabel": "{name} in meinem Profil ausblenden"
           }
         }
+      },
+      "checkin": {
+        "checkedInTitle": "Sie sind eingecheckt!",
+        "points": "{points} Punkte",
+        "viewRewards": "Meine Prämien ansehen →",
+        "welcome": "Willkommen in {branchName}",
+        "subtitle": "{businessName} · Einchecken und Treuepunkte sammeln",
+        "checkingIn": "Check-in läuft…",
+        "checkIn": "Einchecken",
+        "signInToCheckIn": "Zum Einchecken anmelden",
+        "genericError": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+        "joinRequired": "Nehmen Sie vor dem Check-in am Treueprogramm dieses Unternehmens teil.",
+        "joining": "Beitritt läuft…",
+        "joinAndCheckIn": "Dem Treueprogramm beitreten und einchecken",
+        "phoneRequired": "Bestätigen Sie Ihre Telefonnummer, um am Programm eines anderen Unternehmens teilzunehmen.",
+        "verifyPhoneLink": "Meine Telefonnummer bestätigen"
+      },
+      "cardQr": {
+        "show": "QR anzeigen",
+        "title": "Ihr Kunden-QR-Code",
+        "description": "Zeigen Sie diesen Code an der Kasse, damit das Unternehmen Ihr Konto finden kann.",
+        "note": "Dieser QR-Code dient nur Ihrer Identifizierung. Ein Scan allein ist kein Kaufnachweis und vergibt niemals Punkte, Stempel oder Prämien. Das Unternehmen muss die Aktivität erfassen.",
+        "loading": "Ihr QR-Code wird geladen…",
+        "unavailable": "Ihr QR-Code ist gerade nicht verfügbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "unauthorized": "Melden Sie sich erneut an, um Ihren QR-Code anzuzeigen.",
+        "retry": "Erneut versuchen",
+        "close": "Schließen"
+      },
+      "rewardCard": {
+        "points": "{points} Punkte",
+        "showCode": "Zeigen Sie diesen Code dem Personal",
+        "redeeming": "Prämie wird eingelöst…",
+        "redeem": "Prämie einlösen",
+        "notEnoughPoints": "Nicht genügend Punkte"
+      },
+      "shell": {
+        "signedInAs": "Angemeldet als",
+        "myProfile": "Mein Profil",
+        "brand": "Meine Treueprogramme",
+        "logout": "Abmelden"
       }
     },
     "staff": {
