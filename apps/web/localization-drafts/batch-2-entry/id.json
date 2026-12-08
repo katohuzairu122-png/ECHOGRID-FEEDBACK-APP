@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Muat pesan yang lebih lama",
       "previousPage": "Halaman sebelumnya",
       "nextPage": "Halaman berikutnya"
+    },
+    "catalogue": {
+      "back": "Jejaring Bisnis",
+      "title": "Katalog komersial",
+      "discover": "Temukan daftar penawaran dan kebutuhan",
+      "settings": "Pengaturan profil komersial",
+      "settingsHelp": "Tentukan apakah bisnis Anda tampil di direktori dan pilih klasifikasinya. Ubah identitas dan lokasi di Profil Bisnis yang sudah ada.",
+      "businessProfile": "Buka Profil Bisnis",
+      "discoverable": "Tampilkan bisnis saya dalam pencarian komersial",
+      "classifications": "Klasifikasi bisnis",
+      "save": "Simpan",
+      "visible": "Tampil dalam pencarian",
+      "hidden": "Tersembunyi",
+      "kind": {
+        "product_sold": "Produk yang dijual",
+        "service_offered": "Layanan yang ditawarkan",
+        "raw_material_supplied": "Bahan baku yang dipasok",
+        "finished_good_supplied": "Barang jadi yang dipasok",
+        "material_required": "Bahan yang dibutuhkan",
+        "product_required": "Produk yang dibutuhkan",
+        "procurement_opportunity": "Peluang pengadaan",
+        "wholesale_service": "Layanan grosir",
+        "distribution_service": "Layanan distribusi"
+      },
+      "class": {
+        "supplier": "Pemasok",
+        "buyer": "Pembeli",
+        "manufacturer": "Produsen",
+        "distributor": "Distributor barang",
+        "service_provider": "Penyedia layanan"
+      },
+      "availability": {
+        "available": "Tersedia",
+        "limited": "Terbatas",
+        "on_request": "Atas permintaan",
+        "unavailable": "Tidak tersedia"
+      },
+      "status": {
+        "draft": "Draf",
+        "pending": "Menunggu peninjauan",
+        "published": "Diterbitkan",
+        "rejected": "Ditolak",
+        "withdrawn": "Ditarik",
+        "archived": "Diarsipkan"
+      }
     }
   }
 }

@@ -364,6 +364,10 @@ export function readEntryReview() {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
     conversation: messages.b2b.conversation,
+    catalogue: Object.fromEntries([
+      'back', 'title', 'discover', 'settings', 'settingsHelp', 'businessProfile', 'discoverable',
+      'classifications', 'save', 'visible', 'hidden', 'kind', 'class', 'availability', 'status',
+    ].map((key) => [key, messages.b2b.catalogue[key]])),
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
@@ -597,6 +601,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.rewardCard, `${customer}.rewardCard`, 'data-customer-reward-card-copy', account.rewardCard.showCode, locale)}
       <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
       <hr>${renderReviewCopy(draft.b2b.conversation, 'b2b.conversation', 'data-business-network-conversation-copy', draft.b2b.conversation.title, locale)}
+      <hr>${renderReviewCopy(draft.b2b.catalogue, 'b2b.catalogue', 'data-business-network-catalogue-copy', draft.b2b.catalogue.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.dashboard, 'b2b.dashboard', 'data-business-network-dashboard-copy', draft.b2b.dashboard.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.overview, 'b2b.overview', 'data-business-network-overview-copy', draft.b2b.overview.title, locale)}
       <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}

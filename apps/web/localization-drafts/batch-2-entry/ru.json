@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Загрузить более ранние сообщения",
       "previousPage": "Предыдущая страница",
       "nextPage": "Следующая страница"
+    },
+    "catalogue": {
+      "back": "Деловая сеть",
+      "title": "Коммерческий каталог",
+      "discover": "Найти объявления",
+      "settings": "Настройки коммерческого профиля",
+      "settingsHelp": "Укажите, будет ли компания видна в каталоге и к каким типам она относится. Сведения о компании и её местоположении обновляйте в существующем профиле компании.",
+      "businessProfile": "Открыть профиль компании",
+      "discoverable": "Показывать мою компанию в поиске для бизнеса",
+      "classifications": "Типы компаний",
+      "save": "Сохранить",
+      "visible": "Видно в поиске",
+      "hidden": "Скрыто",
+      "kind": {
+        "product_sold": "Товар на продажу",
+        "service_offered": "Предлагаемая услуга",
+        "raw_material_supplied": "Поставляемое сырьё",
+        "finished_good_supplied": "Поставляемая готовая продукция",
+        "material_required": "Требуемые материалы",
+        "product_required": "Требуемый товар",
+        "procurement_opportunity": "Возможность закупки",
+        "wholesale_service": "Услуги оптовой торговли",
+        "distribution_service": "Услуги дистрибуции"
+      },
+      "class": {
+        "supplier": "Поставщик",
+        "buyer": "Покупатель",
+        "manufacturer": "Производитель",
+        "distributor": "Дистрибьютор",
+        "service_provider": "Поставщик услуг"
+      },
+      "availability": {
+        "available": "В наличии",
+        "limited": "Ограниченная доступность",
+        "on_request": "По запросу",
+        "unavailable": "Недоступно"
+      },
+      "status": {
+        "draft": "Черновик",
+        "pending": "На рассмотрении",
+        "published": "Опубликовано",
+        "rejected": "Отклонено",
+        "withdrawn": "Отозвано",
+        "archived": "В архиве"
+      }
     }
   }
 }

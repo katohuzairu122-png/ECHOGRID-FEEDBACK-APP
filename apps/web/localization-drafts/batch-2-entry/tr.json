@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Eski mesajları yükle",
       "previousPage": "Önceki sayfa",
       "nextPage": "Sonraki sayfa"
+    },
+    "catalogue": {
+      "back": "İş Ağı",
+      "title": "Ticari katalog",
+      "discover": "İlanları keşfet",
+      "settings": "Ticari profil ayarları",
+      "settingsHelp": "İşletmenizin dizinde görünüp görünmeyeceğini ve işletme sınıflarını seçin. Kimlik ve konum bilgilerini mevcut İşletme Profilinizde düzenleyin.",
+      "businessProfile": "İşletme Profilini aç",
+      "discoverable": "İşletmem ticari aramalarda görünsün",
+      "classifications": "İşletme sınıfları",
+      "save": "Kaydet",
+      "visible": "Aramalarda görünür",
+      "hidden": "Gizli",
+      "kind": {
+        "product_sold": "Satılan ürün",
+        "service_offered": "Sunulan hizmet",
+        "raw_material_supplied": "Tedarik edilen ham madde",
+        "finished_good_supplied": "Tedarik edilen mamul",
+        "material_required": "İhtiyaç duyulan malzeme",
+        "product_required": "İhtiyaç duyulan ürün",
+        "procurement_opportunity": "Satın alma fırsatı",
+        "wholesale_service": "Toptan satış hizmeti",
+        "distribution_service": "Dağıtım hizmeti"
+      },
+      "class": {
+        "supplier": "Tedarikçi",
+        "buyer": "Alıcı",
+        "manufacturer": "Üretici",
+        "distributor": "Dağıtıcı",
+        "service_provider": "Hizmet sağlayıcı"
+      },
+      "availability": {
+        "available": "Mevcut",
+        "limited": "Sınırlı",
+        "on_request": "Talep üzerine",
+        "unavailable": "Mevcut değil"
+      },
+      "status": {
+        "draft": "Taslak",
+        "pending": "İnceleme bekliyor",
+        "published": "Yayımlandı",
+        "rejected": "Reddedildi",
+        "withdrawn": "Geri çekildi",
+        "archived": "Arşivlendi"
+      }
     }
   }
 }

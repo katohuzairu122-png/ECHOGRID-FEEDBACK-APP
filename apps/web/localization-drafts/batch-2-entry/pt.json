@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Carregar mensagens anteriores",
       "previousPage": "Página anterior",
       "nextPage": "Próxima página"
+    },
+    "catalogue": {
+      "back": "Rede de Empresas",
+      "title": "Catálogo comercial",
+      "discover": "Descobrir anúncios",
+      "settings": "Configurações do perfil comercial",
+      "settingsHelp": "Escolha se a empresa aparece no diretório e em quais classes ela se enquadra. Edite os dados de identificação e localização no Perfil da Empresa existente.",
+      "businessProfile": "Abrir Perfil da Empresa",
+      "discoverable": "Mostrar minha empresa na busca comercial",
+      "classifications": "Classificações da empresa",
+      "save": "Salvar",
+      "visible": "Visível na busca",
+      "hidden": "Oculto",
+      "kind": {
+        "product_sold": "Produto à venda",
+        "service_offered": "Serviço oferecido",
+        "raw_material_supplied": "Matéria-prima fornecida",
+        "finished_good_supplied": "Produto acabado fornecido",
+        "material_required": "Material necessário",
+        "product_required": "Produto necessário",
+        "procurement_opportunity": "Oportunidade de compra",
+        "wholesale_service": "Serviço de atacado",
+        "distribution_service": "Serviço de distribuição"
+      },
+      "class": {
+        "supplier": "Fornecedor",
+        "buyer": "Comprador",
+        "manufacturer": "Fabricante",
+        "distributor": "Distribuidor",
+        "service_provider": "Prestador de serviços"
+      },
+      "availability": {
+        "available": "Disponível",
+        "limited": "Disponibilidade limitada",
+        "on_request": "Sob consulta",
+        "unavailable": "Indisponível"
+      },
+      "status": {
+        "draft": "Rascunho",
+        "pending": "Aguardando análise",
+        "published": "Publicado",
+        "rejected": "Rejeitado",
+        "withdrawn": "Retirado",
+        "archived": "Arquivado"
+      }
     }
   }
 }

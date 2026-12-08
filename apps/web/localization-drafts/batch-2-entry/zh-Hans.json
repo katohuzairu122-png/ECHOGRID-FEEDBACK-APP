@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "加载更早的消息",
       "previousPage": "上一页",
       "nextPage": "下一页"
+    },
+    "catalogue": {
+      "back": "商业网络",
+      "title": "商业目录",
+      "discover": "查找商业条目",
+      "settings": "商业资料设置",
+      "settingsHelp": "选择企业是否显示在名录中，并设置企业分类。请在现有的企业资料中修改企业身份和所在地。",
+      "businessProfile": "打开企业资料",
+      "discoverable": "在商业搜索中显示我的企业",
+      "classifications": "企业分类",
+      "save": "保存",
+      "visible": "可在搜索中找到",
+      "hidden": "已隐藏",
+      "kind": {
+        "product_sold": "出售的产品",
+        "service_offered": "提供的服务",
+        "raw_material_supplied": "供应的原材料",
+        "finished_good_supplied": "供应的成品",
+        "material_required": "所需材料",
+        "product_required": "所需产品",
+        "procurement_opportunity": "采购机会",
+        "wholesale_service": "批发服务",
+        "distribution_service": "分销服务"
+      },
+      "class": {
+        "supplier": "供应商",
+        "buyer": "采购方",
+        "manufacturer": "制造商",
+        "distributor": "分销商",
+        "service_provider": "服务提供商"
+      },
+      "availability": {
+        "available": "可供应",
+        "limited": "供应有限",
+        "on_request": "按需提供",
+        "unavailable": "无法供应"
+      },
+      "status": {
+        "draft": "草稿",
+        "pending": "待审核",
+        "published": "已发布",
+        "rejected": "已拒绝",
+        "withdrawn": "已撤回",
+        "archived": "已归档"
+      }
     }
   }
 }

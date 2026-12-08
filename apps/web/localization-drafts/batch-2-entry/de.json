@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Ältere Nachrichten laden",
       "previousPage": "Vorherige Seite",
       "nextPage": "Nächste Seite"
+    },
+    "catalogue": {
+      "back": "Unternehmensnetzwerk",
+      "title": "Gewerblicher Katalog",
+      "discover": "Einträge entdecken",
+      "settings": "Einstellungen für das Geschäftsprofil",
+      "settingsHelp": "Wählen Sie, ob Ihr Unternehmen im Verzeichnis sichtbar ist und welche Unternehmensarten zutreffen. Angaben zur Identität und zum Standort bearbeiten Sie im bestehenden Unternehmensprofil.",
+      "businessProfile": "Unternehmensprofil öffnen",
+      "discoverable": "Mein Unternehmen in der gewerblichen Suche anzeigen",
+      "classifications": "Unternehmensarten",
+      "save": "Speichern",
+      "visible": "In der Suche sichtbar",
+      "hidden": "Ausgeblendet",
+      "kind": {
+        "product_sold": "Zum Verkauf angebotenes Produkt",
+        "service_offered": "Angebotene Dienstleistung",
+        "raw_material_supplied": "Gelieferter Rohstoff",
+        "finished_good_supplied": "Geliefertes Fertigerzeugnis",
+        "material_required": "Benötigtes Material",
+        "product_required": "Benötigtes Produkt",
+        "procurement_opportunity": "Beschaffungsmöglichkeit",
+        "wholesale_service": "Großhandelsdienstleistung",
+        "distribution_service": "Vertriebsdienstleistung"
+      },
+      "class": {
+        "supplier": "Lieferant",
+        "buyer": "Käufer",
+        "manufacturer": "Hersteller",
+        "distributor": "Vertriebspartner",
+        "service_provider": "Dienstleister"
+      },
+      "availability": {
+        "available": "Verfügbar",
+        "limited": "Begrenzt verfügbar",
+        "on_request": "Auf Anfrage",
+        "unavailable": "Nicht verfügbar"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "pending": "Wartet auf Prüfung",
+        "published": "Veröffentlicht",
+        "rejected": "Abgelehnt",
+        "withdrawn": "Zurückgezogen",
+        "archived": "Archiviert"
+      }
     }
   }
 }

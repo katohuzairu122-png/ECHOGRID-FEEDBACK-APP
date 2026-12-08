@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Pakia ujumbe wa zamani zaidi",
       "previousPage": "Ukurasa uliotangulia",
       "nextPage": "Ukurasa unaofuata"
+    },
+    "catalogue": {
+      "back": "Mtandao wa Biashara",
+      "title": "Katalogi ya kibiashara",
+      "discover": "Tafuta matangazo",
+      "settings": "Mipangilio ya wasifu wa kibiashara",
+      "settingsHelp": "Chagua ikiwa biashara yako ionekane kwenye orodha ya biashara na uchague aina zake. Badilisha utambulisho na eneo kwenye Wasifu wa Biashara uliopo.",
+      "businessProfile": "Fungua Wasifu wa Biashara",
+      "discoverable": "Onyesha biashara yangu kwenye utafutaji wa kibiashara",
+      "classifications": "Aina za biashara",
+      "save": "Hifadhi",
+      "visible": "Inaonekana kwenye utafutaji",
+      "hidden": "Imefichwa",
+      "kind": {
+        "product_sold": "Bidhaa inayouzwa",
+        "service_offered": "Huduma inayotolewa",
+        "raw_material_supplied": "Malighafi inayosambazwa",
+        "finished_good_supplied": "Bidhaa iliyokamilika inayosambazwa",
+        "material_required": "Nyenzo zinazohitajika",
+        "product_required": "Bidhaa inayohitajika",
+        "procurement_opportunity": "Fursa ya ununuzi",
+        "wholesale_service": "Huduma ya uuzaji wa jumla",
+        "distribution_service": "Huduma ya usambazaji"
+      },
+      "class": {
+        "supplier": "Mtoa bidhaa au vifaa",
+        "buyer": "Mnunuzi",
+        "manufacturer": "Mtengenezaji",
+        "distributor": "Msambazaji",
+        "service_provider": "Mtoa huduma"
+      },
+      "availability": {
+        "available": "Inapatikana",
+        "limited": "Upatikanaji mdogo",
+        "on_request": "Kwa ombi",
+        "unavailable": "Haipatikani"
+      },
+      "status": {
+        "draft": "Rasimu",
+        "pending": "Inasubiri kukaguliwa",
+        "published": "Imechapishwa",
+        "rejected": "Imekataliwa",
+        "withdrawn": "Imeondolewa",
+        "archived": "Imewekwa kwenye kumbukumbu"
+      }
     }
   }
 }

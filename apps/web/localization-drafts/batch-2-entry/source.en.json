@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Load older messages",
       "previousPage": "Previous page",
       "nextPage": "Next page"
+    },
+    "catalogue": {
+      "back": "Business Network",
+      "title": "Commercial catalogue",
+      "discover": "Discover listings",
+      "settings": "Commercial profile settings",
+      "settingsHelp": "Choose directory visibility and business classifications. Edit identity and location in the existing Business Profile.",
+      "businessProfile": "Open Business Profile",
+      "discoverable": "Show my business in commercial discovery",
+      "classifications": "Business classifications",
+      "save": "Save",
+      "visible": "Discoverable",
+      "hidden": "Hidden",
+      "kind": {
+        "product_sold": "Product sold",
+        "service_offered": "Service offered",
+        "raw_material_supplied": "Raw material supplied",
+        "finished_good_supplied": "Finished good supplied",
+        "material_required": "Material required",
+        "product_required": "Product required",
+        "procurement_opportunity": "Procurement opportunity",
+        "wholesale_service": "Wholesale service",
+        "distribution_service": "Distribution service"
+      },
+      "class": {
+        "supplier": "Supplier",
+        "buyer": "Buyer",
+        "manufacturer": "Manufacturer",
+        "distributor": "Distributor",
+        "service_provider": "Service provider"
+      },
+      "availability": {
+        "available": "Available",
+        "limited": "Limited",
+        "on_request": "On request",
+        "unavailable": "Unavailable"
+      },
+      "status": {
+        "draft": "Draft",
+        "pending": "Awaiting review",
+        "published": "Published",
+        "rejected": "Rejected",
+        "withdrawn": "Withdrawn",
+        "archived": "Archived"
+      }
     }
   }
 }

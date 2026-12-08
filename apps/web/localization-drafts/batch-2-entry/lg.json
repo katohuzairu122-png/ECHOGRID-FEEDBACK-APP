@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "Tikka obubaka obw’edda",
       "previousPage": "Olupapula olwayita",
       "nextPage": "Olupapula oluddako"
+    },
+    "catalogue": {
+      "back": "Omukutu gwa Bizinesi",
+      "title": "Olukalala lw'ebyobusuubuzi",
+      "discover": "Noonya ebiri ku lukalala",
+      "settings": "Enteekateeka z'ebikwata ku bizinesi yo mu byobusuubuzi",
+      "settingsHelp": "Londa oba bizinesi yo erabike mu lukalala lwa bizinesi n'ebika byayo. Bw'oba oyagala okukyusa ebigikwatako n'ekifo gy'eri, kozesa Profaayiro ya Bizinesi eriwo.",
+      "businessProfile": "Ggulawo Profaayiro ya Bizinesi",
+      "discoverable": "Laga bizinesi yange mu kunoonya ebyobusuubuzi",
+      "classifications": "Ebika bya bizinesi",
+      "save": "Tereka",
+      "visible": "Erabika mu kunoonya",
+      "hidden": "Ekwekeddwa",
+      "kind": {
+        "product_sold": "Ekintu ekitundibwa",
+        "service_offered": "Obuweereza obuweebwa",
+        "raw_material_supplied": "Ebikozesebwa mu kukola ebintu ebiweebwayo",
+        "finished_good_supplied": "Ekintu ekikoleddwa ne kiggwa era ekiweebwayo",
+        "material_required": "Ebikozesebwa ebyetaagibwa",
+        "product_required": "Ekintu ekyetaagibwa",
+        "procurement_opportunity": "Omukisa gw'okugula",
+        "wholesale_service": "Obuweereza bw'okutunda mu bungi",
+        "distribution_service": "Obuweereza bw'okusaasaanya ebintu"
+      },
+      "class": {
+        "supplier": "Omuwa w'ebintu",
+        "buyer": "Omuguzi",
+        "manufacturer": "Omukozi w'ebintu",
+        "distributor": "Omusaasaanya w'ebintu",
+        "service_provider": "Omuwa w'obuweereza"
+      },
+      "availability": {
+        "available": "Kiriwo",
+        "limited": "Kiriwo mu bungi butono",
+        "on_request": "Kifunibwa nga kisabiddwa",
+        "unavailable": "Tekiriwo"
+      },
+      "status": {
+        "draft": "Tekinnamalirizibwa",
+        "pending": "Kirindirira okwekebejjebwa",
+        "published": "Kifulumiziddwa",
+        "rejected": "Kigaaniddwa",
+        "withdrawn": "Kiggiddwa ku lukalala",
+        "archived": "Kiterekeddwa mu byafaayo"
+      }
     }
   }
 }

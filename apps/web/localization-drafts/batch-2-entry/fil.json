@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "I-load ang mas lumang mga mensahe",
       "previousPage": "Nakaraang pahina",
       "nextPage": "Susunod na pahina"
+    },
+    "catalogue": {
+      "back": "Network ng Negosyo",
+      "title": "Katalogong pangkalakalan",
+      "discover": "Maghanap ng mga nakalistang alok at pangangailangan",
+      "settings": "Mga setting ng profile na pangkalakalan",
+      "settingsHelp": "Piliin kung makikita ang negosyo mo sa direktoryo at kung anong mga uri ng negosyo ang naaangkop. Sa kasalukuyang Profile ng Negosyo, baguhin ang pagkakakilanlan at lokasyon.",
+      "businessProfile": "Buksan ang Profile ng Negosyo",
+      "discoverable": "Ipakita ang negosyo ko sa paghahanap na pangkalakalan",
+      "classifications": "Mga uri ng negosyo",
+      "save": "I-save",
+      "visible": "Makikita sa paghahanap",
+      "hidden": "Nakatago",
+      "kind": {
+        "product_sold": "Produktong ibinebenta",
+        "service_offered": "Serbisyong iniaalok",
+        "raw_material_supplied": "Hilaw na materyales na inilalaan",
+        "finished_good_supplied": "Yaring produkto na inilalaan",
+        "material_required": "Materyales na kailangan",
+        "product_required": "Produktong kailangan",
+        "procurement_opportunity": "Pagkakataong magsuplay sa isang pagbili",
+        "wholesale_service": "Serbisyo sa pagbebenta nang pakyawan",
+        "distribution_service": "Serbisyo sa distribusyon"
+      },
+      "class": {
+        "supplier": "Tagasuplay",
+        "buyer": "Mamimili",
+        "manufacturer": "Tagagawa",
+        "distributor": "Tagapamahagi",
+        "service_provider": "Tagapagbigay ng serbisyo"
+      },
+      "availability": {
+        "available": "Mayroon",
+        "limited": "Limitado",
+        "on_request": "Kapag hiniling",
+        "unavailable": "Wala"
+      },
+      "status": {
+        "draft": "Burador",
+        "pending": "Naghihintay ng pagsusuri",
+        "published": "Nailathala",
+        "rejected": "Tinanggihan",
+        "withdrawn": "Binawi",
+        "archived": "Inilipat sa arkibo"
+      }
     }
   }
 }

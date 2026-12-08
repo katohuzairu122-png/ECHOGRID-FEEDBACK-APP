@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "پرانے پیغامات لوڈ کریں",
       "previousPage": "پچھلا صفحہ",
       "nextPage": "اگلا صفحہ"
+    },
+    "catalogue": {
+      "back": "کاروباری نیٹ ورک",
+      "title": "تجارتی فہرست",
+      "discover": "اندراجات تلاش کریں",
+      "settings": "تجارتی پروفائل کی ترتیبات",
+      "settingsHelp": "طے کریں کہ کاروبار ڈائریکٹری میں دکھائی دے یا نہیں اور اس کا تعلق کن زمروں سے ہے۔ شناخت اور مقام موجودہ کاروباری پروفائل میں تبدیل کریں۔",
+      "businessProfile": "کاروباری پروفائل کھولیں",
+      "discoverable": "تجارتی تلاش میں میرا کاروبار دکھائیں",
+      "classifications": "کاروباری زمرے",
+      "save": "محفوظ کریں",
+      "visible": "تلاش میں نظر آتا ہے",
+      "hidden": "پوشیدہ",
+      "kind": {
+        "product_sold": "فروخت کی جانے والی مصنوعات",
+        "service_offered": "فراہم کی جانے والی خدمت",
+        "raw_material_supplied": "فراہم کیا جانے والا خام مال",
+        "finished_good_supplied": "فراہم کیا جانے والا تیار مال",
+        "material_required": "مطلوبہ مواد",
+        "product_required": "مطلوبہ مصنوعات",
+        "procurement_opportunity": "خریداری کا موقع",
+        "wholesale_service": "تھوک خدمت",
+        "distribution_service": "تقسیم کی خدمت"
+      },
+      "class": {
+        "supplier": "فراہم کنندہ",
+        "buyer": "خریدار",
+        "manufacturer": "تیار کنندہ",
+        "distributor": "تقسیم کار",
+        "service_provider": "خدمت فراہم کرنے والا"
+      },
+      "availability": {
+        "available": "دستیاب",
+        "limited": "محدود",
+        "on_request": "درخواست پر",
+        "unavailable": "دستیاب نہیں"
+      },
+      "status": {
+        "draft": "مسودہ",
+        "pending": "جائزے کا منتظر",
+        "published": "شائع شدہ",
+        "rejected": "مسترد",
+        "withdrawn": "واپس لیا گیا",
+        "archived": "محفوظات میں منتقل"
+      }
     }
   }
 }

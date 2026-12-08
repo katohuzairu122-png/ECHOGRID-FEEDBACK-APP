@@ -1900,6 +1900,51 @@
       "loadOlderMessages": "পুরোনো বার্তা লোড করুন",
       "previousPage": "আগের পৃষ্ঠা",
       "nextPage": "পরের পৃষ্ঠা"
+    },
+    "catalogue": {
+      "back": "ব্যবসায়িক নেটওয়ার্ক",
+      "title": "বাণিজ্যিক ক্যাটালগ",
+      "discover": "তালিকাভুক্ত পণ্য ও চাহিদা খুঁজুন",
+      "settings": "বাণিজ্যিক প্রোফাইলের সেটিংস",
+      "settingsHelp": "ডিরেক্টরিতে আপনার ব্যবসা দেখা যাবে কি না এবং সেটি কোন কোন শ্রেণিতে পড়ে, তা বেছে নিন। পরিচয় ও অবস্থান বদলাতে বিদ্যমান ব্যবসায়িক প্রোফাইল ব্যবহার করুন।",
+      "businessProfile": "ব্যবসায়িক প্রোফাইল খুলুন",
+      "discoverable": "বাণিজ্যিক অনুসন্ধানে আমার ব্যবসা দেখান",
+      "classifications": "ব্যবসার শ্রেণি",
+      "save": "সংরক্ষণ করুন",
+      "visible": "অনুসন্ধানে দেখা যায়",
+      "hidden": "লুকানো",
+      "kind": {
+        "product_sold": "বিক্রি করা হয় এমন পণ্য",
+        "service_offered": "দেওয়া হয় এমন সেবা",
+        "raw_material_supplied": "সরবরাহ করা কাঁচামাল",
+        "finished_good_supplied": "সরবরাহ করা প্রস্তুত পণ্য",
+        "material_required": "প্রয়োজনীয় উপকরণ",
+        "product_required": "প্রয়োজনীয় পণ্য",
+        "procurement_opportunity": "ক্রয়ের সুযোগ",
+        "wholesale_service": "পাইকারি সেবা",
+        "distribution_service": "বিতরণ সেবা"
+      },
+      "class": {
+        "supplier": "সরবরাহকারী",
+        "buyer": "ক্রেতা",
+        "manufacturer": "প্রস্তুতকারক",
+        "distributor": "পরিবেশক",
+        "service_provider": "সেবা প্রদানকারী"
+      },
+      "availability": {
+        "available": "পাওয়া যায়",
+        "limited": "সীমিত",
+        "on_request": "অনুরোধ করলে পাওয়া যায়",
+        "unavailable": "পাওয়া যায় না"
+      },
+      "status": {
+        "draft": "খসড়া",
+        "pending": "পর্যালোচনার অপেক্ষায়",
+        "published": "প্রকাশিত",
+        "rejected": "প্রত্যাখ্যাত",
+        "withdrawn": "প্রত্যাহার করা হয়েছে",
+        "archived": "আর্কাইভ করা হয়েছে"
+      }
     }
   }
 }
