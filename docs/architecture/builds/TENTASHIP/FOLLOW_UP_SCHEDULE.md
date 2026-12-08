@@ -4,6 +4,10 @@
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
+## B2B-REL-04 — Commercial migration and RBAC release validation
+
+Owner directive, 2026-12-08. Validate commercial upgrades in order through Drizzle, test authorization and entitlements, and keep deployment and merge under Owner control. Disposable Neon child `br-still-cloud-ata71git` of `br-blue-paper-atrcoge1` in project `divine-voice-54333763` reported its own branch ID in PostgreSQL. Ledger baseline 150 entries. RBAC-FIX-02 tested there twice: three permissions and eighteen grants added on the first execution, zero on the second. Synthetic exclusion-matrix and sequential disposable PostgreSQL CI gates implemented. The Owner completed the sequential Drizzle rehearsal on the disposable child. Read-only verification confirmed 153 ledger entries through 0152 (timestamp 1796551661301), six commercial/inquiry tables and both inquiry reference columns. Commercial functional and security regressions passed in hosted CI. Merge and deployment remain Owner-controlled.
+
 ## 1. Present development state
 | Item | State | Reference |
 |---|---|---|
@@ -130,7 +134,3 @@ Main inspected: `5e912e8`. Identifiers checked against the development register.
 | CASHIER-UI-13 | Existing English, Spanish, French and Arabic RTL localization |
 
 Execution order: shared shell and Serve; the parallel Redeem, Device and service continuation views; integrated browser and regression verification. Review GLOBAL-LOGO-01–03 before this redesign if the logo is still an open dependency. Real camera/PWA/USB/Bluetooth device acceptance remains separate from synthetic browser and existing integration tests. No merge, deployment, shared migration, activation, role change or BRAND-01 work is authorized here.
-
-## B2B-REL-04 — Commercial migration and RBAC release validation
-
-Owner directive, 2026-12-08. Validate commercial upgrades in order through Drizzle, test authorization and entitlements, and keep deployment and merge under Owner control. Disposable Neon child `br-still-cloud-ata71git` of `br-blue-paper-atrcoge1` in project `divine-voice-54333763` reported its own branch ID in PostgreSQL. Ledger baseline 150 entries. RBAC-FIX-02 tested there twice: three permissions and eighteen grants added on the first execution, zero on the second. Synthetic exclusion-matrix and sequential disposable PostgreSQL CI gates implemented. The Owner completed the sequential Drizzle rehearsal on the disposable child. Read-only verification confirmed 153 ledger entries through 0152 (timestamp 1796551661301), six commercial/inquiry tables and both inquiry reference columns. Commercial functional and security regressions passed in hosted CI. Merge and deployment remain Owner-controlled.
