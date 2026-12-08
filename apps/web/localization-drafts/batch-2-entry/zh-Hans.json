@@ -2032,6 +2032,31 @@
         "unauthorized_content": "未经授权的内容",
         "other": "其他"
       }
+    },
+    "moderation": {
+      "title": "商业网络举报",
+      "description": "仅审核举报中包含的商业网络内容。所有决定均会记录。",
+      "supportReadOnly": "支持团队仅有查看权限。平台管理员可使用审核管理功能。",
+      "accessPurpose": "本次访问的目的",
+      "accessPurposeHint": "请说明支持或调查任务。本次访问的目的及所访问的资源将记入审计日志。",
+      "viewReports": "查看举报列表",
+      "viewReport": "查看举报",
+      "viewParticipations": "查看参与记录",
+      "viewHistory": "查看合作关系历史",
+      "changeAccessPurpose": "更改访问目的",
+      "oversightNavigation": "商业网络监督",
+      "empty": "没有未结的举报。",
+      "details": "举报详情",
+      "reason": "审核决定的理由",
+      "confirmReview": "是否提交此举报的处理决定及所显示的理由？",
+      "reviewing": "标记为审核中",
+      "resolved": "解决举报",
+      "dismissed": "驳回举报",
+      "reportedContent": "被举报的内容",
+      "notFound": "未找到举报。",
+      "auditHistory": "已记录的举报处理决定",
+      "noAuditHistory": "尚未记录审核管理历史。",
+      "openPartnershipHistory": "打开合作关系历史与管理"
     }
   }
 }

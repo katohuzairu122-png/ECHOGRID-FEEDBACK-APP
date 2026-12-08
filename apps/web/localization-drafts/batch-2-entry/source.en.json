@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Unauthorized content",
         "other": "Other"
       }
+    },
+    "moderation": {
+      "title": "Business Network reports",
+      "description": "Review only the business-network content included in a report. All decisions are recorded.",
+      "supportReadOnly": "Support access is read-only. Moderation controls are available to platform administrators.",
+      "accessPurpose": "Purpose for this access",
+      "accessPurposeHint": "Explain the support or investigation task. This purpose and the resource accessed will be recorded in the audit log.",
+      "viewReports": "View reports",
+      "viewReport": "View report",
+      "viewParticipations": "View participation records",
+      "viewHistory": "View partnership history",
+      "changeAccessPurpose": "Change access purpose",
+      "oversightNavigation": "Business Network oversight",
+      "empty": "No open reports.",
+      "details": "Report details",
+      "reason": "Moderation decision reason",
+      "confirmReview": "Submit this report decision with the reason shown?",
+      "reviewing": "Mark reviewing",
+      "resolved": "Resolve report",
+      "dismissed": "Dismiss report",
+      "reportedContent": "Reported content",
+      "notFound": "Report not found.",
+      "auditHistory": "Recorded report decisions",
+      "noAuditHistory": "No moderation history is recorded yet.",
+      "openPartnershipHistory": "Open partnership history and administration"
     }
   }
 }

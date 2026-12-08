@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Nicht autorisierte Inhalte",
         "other": "Sonstiges"
       }
+    },
+    "moderation": {
+      "title": "Meldungen im Unternehmensnetzwerk",
+      "description": "Prüfen Sie nur Inhalte aus dem Unternehmensnetzwerk, die in einer Meldung enthalten sind. Alle Entscheidungen werden protokolliert.",
+      "supportReadOnly": "Der Support hat nur Lesezugriff. Moderationsfunktionen stehen der Plattformadministration zur Verfügung.",
+      "accessPurpose": "Zweck dieses Zugriffs",
+      "accessPurposeHint": "Beschreiben Sie die Support- oder Untersuchungsaufgabe. Dieser Zweck und die aufgerufene Ressource werden im Prüfprotokoll erfasst.",
+      "viewReports": "Meldungen ansehen",
+      "viewReport": "Meldung ansehen",
+      "viewParticipations": "Teilnahmeaufzeichnungen ansehen",
+      "viewHistory": "Partnerschaftsverlauf ansehen",
+      "changeAccessPurpose": "Zugriffszweck ändern",
+      "oversightNavigation": "Aufsicht über das Unternehmensnetzwerk",
+      "empty": "Keine offenen Meldungen.",
+      "details": "Details der Meldung",
+      "reason": "Begründung der Moderationsentscheidung",
+      "confirmReview": "Diese Entscheidung zur Meldung mit der angezeigten Begründung absenden?",
+      "reviewing": "Als in Prüfung markieren",
+      "resolved": "Meldung abschließen",
+      "dismissed": "Meldung abweisen",
+      "reportedContent": "Gemeldeter Inhalt",
+      "notFound": "Meldung nicht gefunden.",
+      "auditHistory": "Erfasste Entscheidungen zu Meldungen",
+      "noAuditHistory": "Es wurde noch kein Moderationsverlauf erfasst.",
+      "openPartnershipHistory": "Partnerschaftsverlauf und Verwaltung öffnen"
     }
   }
 }

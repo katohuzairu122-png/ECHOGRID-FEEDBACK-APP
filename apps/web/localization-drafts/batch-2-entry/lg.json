@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Ebirimu ebitaliimu lukusa",
         "other": "Ebirala"
       }
+    },
+    "moderation": {
+      "title": "Okuloopa ku Mukutu gwa Bizinesi",
+      "description": "Kebera ebiri ku Mukutu gwa Bizinesi ebiteekeddwa mu kuloopa kwokka. Okusalawo kwonna kuwandiikibwa.",
+      "supportReadOnly": "Abayambi basobola kulaba kwokka. Abaddukanya omukutu be basobola okusalawo ku biri ku mukutu.",
+      "accessPurpose": "Ensonga lwaki oyagala okulaba bino",
+      "accessPurposeHint": "Nnyonnyola omulimu gw'okuyamba oba ogw'okunoonyereza. Ensonga eno n'ekyo ky'olabye bijja kuwandiikibwa mu lukalala lw'okukebera.",
+      "viewReports": "Laba ebyaloopeddwa",
+      "viewReport": "Laba ekiloopeddwa",
+      "viewParticipations": "Laba ebiwandiiko by'okwetaba",
+      "viewHistory": "Laba ebyafaayo by'okukolera awamu",
+      "changeAccessPurpose": "Kyusa ensonga lwaki oyagala okulaba bino",
+      "oversightNavigation": "Okulabirira Omukutu gwa Bizinesi",
+      "empty": "Tewali kuloopa kukyali kuggule.",
+      "details": "Ebikwata ku kuloopa",
+      "reason": "Ensonga y'okusalawo ku kuloopa",
+      "confirmReview": "Owaayo okusalawo kuno ku kuloopa n'ensonga eragiddwa?",
+      "reviewing": "Laga nti kikeberebwa",
+      "resolved": "Maliriza okukola ku kuloopa",
+      "dismissed": "Goba okuloopa",
+      "reportedContent": "Ebyaloopeddwa",
+      "notFound": "Okuloopa tekuzuuliddwa.",
+      "auditHistory": "Okusalawo ku kuloopa okuwandiikiddwa",
+      "noAuditHistory": "Tewali byafaayo bya kusalawo biwandiikiddwa.",
+      "openPartnershipHistory": "Ggulawo ebyafaayo n'okuddukanya okukolera awamu"
     }
   }
 }

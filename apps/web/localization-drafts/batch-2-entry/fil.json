@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Nilalamang walang pahintulot",
         "other": "Iba pa"
       }
+    },
+    "moderation": {
+      "title": "Mga ulat sa Network ng Negosyo",
+      "description": "Suriin lang ang nilalaman ng network ng negosyo na kasama sa ulat. Itinatala ang lahat ng pasya.",
+      "supportReadOnly": "Pagtingin lang ang pinapayagan sa suporta. Magagamit ng mga administrador ng platform ang mga kontrol sa moderasyon.",
+      "accessPurpose": "Layunin ng pag-access na ito",
+      "accessPurposeHint": "Ipaliwanag ang gagawin para sa suporta o imbestigasyon. Itatala sa audit log ang layuning ito at ang binuksang resource.",
+      "viewReports": "Tingnan ang mga ulat",
+      "viewReport": "Tingnan ang ulat",
+      "viewParticipations": "Tingnan ang mga tala ng paglahok",
+      "viewHistory": "Tingnan ang kasaysayan ng pakikipagsosyo",
+      "changeAccessPurpose": "Baguhin ang layunin ng pag-access",
+      "oversightNavigation": "Pangangasiwa sa Network ng Negosyo",
+      "empty": "Walang bukas na ulat.",
+      "details": "Mga detalye ng ulat",
+      "reason": "Dahilan ng pasya sa moderasyon",
+      "confirmReview": "Isusumite ba ang pasya sa ulat kasama ang nakasaad na dahilan?",
+      "reviewing": "Markahang sinusuri",
+      "resolved": "Lutasin ang ulat",
+      "dismissed": "Ibasura ang ulat",
+      "reportedContent": "Inireport na nilalaman",
+      "notFound": "Hindi nakita ang ulat.",
+      "auditHistory": "Mga naitalang pasya sa ulat",
+      "noAuditHistory": "Wala pang naitalang kasaysayan ng moderasyon.",
+      "openPartnershipHistory": "Buksan ang kasaysayan at pangangasiwa ng pakikipagsosyo"
     }
   }
 }

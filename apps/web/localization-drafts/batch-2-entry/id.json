@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Konten tanpa izin",
         "other": "Lainnya"
       }
+    },
+    "moderation": {
+      "title": "Laporan Jejaring Bisnis",
+      "description": "Tinjau hanya konten jejaring bisnis yang tercantum dalam laporan. Semua keputusan dicatat.",
+      "supportReadOnly": "Tim dukungan hanya dapat melihat. Kontrol moderasi tersedia bagi administrator platform.",
+      "accessPurpose": "Tujuan akses ini",
+      "accessPurposeHint": "Jelaskan tugas dukungan atau penyelidikannya. Tujuan ini dan sumber daya yang diakses akan dicatat di log audit.",
+      "viewReports": "Lihat daftar laporan",
+      "viewReport": "Lihat laporan",
+      "viewParticipations": "Lihat catatan partisipasi",
+      "viewHistory": "Lihat riwayat kemitraan",
+      "changeAccessPurpose": "Ubah tujuan akses",
+      "oversightNavigation": "Pengawasan Jejaring Bisnis",
+      "empty": "Tidak ada laporan terbuka.",
+      "details": "Rincian laporan",
+      "reason": "Alasan keputusan moderasi",
+      "confirmReview": "Kirim keputusan atas laporan ini dengan alasan yang ditampilkan?",
+      "reviewing": "Tandai sedang ditinjau",
+      "resolved": "Selesaikan laporan",
+      "dismissed": "Tolak laporan",
+      "reportedContent": "Konten yang dilaporkan",
+      "notFound": "Laporan tidak ditemukan.",
+      "auditHistory": "Keputusan atas laporan yang tercatat",
+      "noAuditHistory": "Belum ada riwayat moderasi yang tercatat.",
+      "openPartnershipHistory": "Buka riwayat dan pengelolaan kemitraan"
     }
   }
 }

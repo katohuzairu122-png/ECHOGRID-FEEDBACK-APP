@@ -369,6 +369,12 @@ export function readEntryReview() {
     conversation: messages.b2b.conversation,
     catalogue: messages.b2b.catalogue,
     engagement: messages.b2b.engagement,
+    moderation: Object.fromEntries([
+      'title', 'description', 'supportReadOnly', 'accessPurpose', 'accessPurposeHint', 'viewReports',
+      'viewReport', 'viewParticipations', 'viewHistory', 'changeAccessPurpose', 'oversightNavigation', 'empty',
+      'details', 'reason', 'confirmReview', 'reviewing', 'resolved', 'dismissed',
+      'reportedContent', 'notFound', 'auditHistory', 'noAuditHistory', 'openPartnershipHistory',
+    ].map((key) => [key, messages.b2b.moderation[key]])),
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
@@ -605,6 +611,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.b2b.conversation, 'b2b.conversation', 'data-business-network-conversation-copy', draft.b2b.conversation.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.catalogue, 'b2b.catalogue', 'data-business-network-catalogue-copy', draft.b2b.catalogue.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.engagement, 'b2b.engagement', 'data-business-network-inbox-copy', draft.b2b.engagement.inbox, locale)}
+      <hr>${renderReviewCopy(draft.b2b.moderation, 'b2b.moderation', 'data-business-network-moderation-copy', draft.b2b.moderation.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.dashboard, 'b2b.dashboard', 'data-business-network-dashboard-copy', draft.b2b.dashboard.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.overview, 'b2b.overview', 'data-business-network-overview-copy', draft.b2b.overview.title, locale)}
       <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}

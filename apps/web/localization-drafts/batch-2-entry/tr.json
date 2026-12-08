@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Yetkisiz içerik",
         "other": "Diğer"
       }
+    },
+    "moderation": {
+      "title": "İş Ağı raporları",
+      "description": "Yalnızca rapora eklenen iş ağı içeriğini inceleyin. Tüm kararlar kaydedilir.",
+      "supportReadOnly": "Destek erişimi salt okunurdur. Moderasyon kontrollerini platform yöneticileri kullanabilir.",
+      "accessPurpose": "Bu erişimin amacı",
+      "accessPurposeHint": "Destek veya inceleme görevini açıklayın. Bu amaç ve erişilen kaynak denetim günlüğüne kaydedilecektir.",
+      "viewReports": "Raporları görüntüle",
+      "viewReport": "Raporu görüntüle",
+      "viewParticipations": "Katılım kayıtlarını görüntüle",
+      "viewHistory": "Ortaklık geçmişini görüntüle",
+      "changeAccessPurpose": "Erişim amacını değiştir",
+      "oversightNavigation": "İş Ağı gözetimi",
+      "empty": "Açık rapor yok.",
+      "details": "Rapor ayrıntıları",
+      "reason": "Moderasyon kararının gerekçesi",
+      "confirmReview": "Bu raporla ilgili karar, gösterilen gerekçeyle birlikte gönderilsin mi?",
+      "reviewing": "İnceleniyor olarak işaretle",
+      "resolved": "Raporu çözüme kavuştur",
+      "dismissed": "Raporu reddet",
+      "reportedContent": "Bildirilen içerik",
+      "notFound": "Rapor bulunamadı.",
+      "auditHistory": "Kaydedilmiş rapor kararları",
+      "noAuditHistory": "Henüz moderasyon geçmişi kaydedilmedi.",
+      "openPartnershipHistory": "Ortaklık geçmişini ve yönetimini aç"
     }
   }
 }

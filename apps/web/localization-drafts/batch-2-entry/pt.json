@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Conteúdo não autorizado",
         "other": "Outro"
       }
+    },
+    "moderation": {
+      "title": "Denúncias da Rede de Empresas",
+      "description": "Analise apenas o conteúdo da rede de empresas incluído na denúncia. Todas as decisões são registradas.",
+      "supportReadOnly": "O suporte tem acesso somente para leitura. Os controles de moderação estão disponíveis para administradores da plataforma.",
+      "accessPurpose": "Finalidade deste acesso",
+      "accessPurposeHint": "Explique a tarefa de suporte ou investigação. A finalidade e o recurso acessado serão registrados no log de auditoria.",
+      "viewReports": "Ver denúncias",
+      "viewReport": "Ver denúncia",
+      "viewParticipations": "Ver registros de participação",
+      "viewHistory": "Ver histórico de parcerias",
+      "changeAccessPurpose": "Alterar finalidade do acesso",
+      "oversightNavigation": "Supervisão da Rede de Empresas",
+      "empty": "Nenhuma denúncia em aberto.",
+      "details": "Detalhes da denúncia",
+      "reason": "Motivo da decisão de moderação",
+      "confirmReview": "Enviar a decisão sobre esta denúncia com o motivo exibido?",
+      "reviewing": "Marcar como em análise",
+      "resolved": "Resolver denúncia",
+      "dismissed": "Rejeitar denúncia",
+      "reportedContent": "Conteúdo denunciado",
+      "notFound": "Denúncia não encontrada.",
+      "auditHistory": "Decisões registradas sobre denúncias",
+      "noAuditHistory": "Ainda não há histórico de moderação registrado.",
+      "openPartnershipHistory": "Abrir histórico e administração de parcerias"
     }
   }
 }

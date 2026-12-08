@@ -2032,6 +2032,31 @@
         "unauthorized_content": "Maudhui yasiyoidhinishwa",
         "other": "Nyingine"
       }
+    },
+    "moderation": {
+      "title": "Ripoti za Mtandao wa Biashara",
+      "description": "Kagua tu maudhui ya mtandao wa biashara yaliyojumuishwa kwenye ripoti. Maamuzi yote yanarekodiwa.",
+      "supportReadOnly": "Wahudumu wa usaidizi wanaweza kutazama tu. Wasimamizi wa mfumo wanaweza kutumia vidhibiti vya usimamizi wa maudhui.",
+      "accessPurpose": "Sababu ya ufikiaji huu",
+      "accessPurposeHint": "Eleza kazi ya usaidizi au uchunguzi. Sababu hii na rasilimali iliyofikiwa zitarekodiwa kwenye kumbukumbu ya ukaguzi.",
+      "viewReports": "Tazama ripoti zote",
+      "viewReport": "Tazama ripoti hii",
+      "viewParticipations": "Tazama rekodi za ushiriki",
+      "viewHistory": "Tazama historia ya ushirikiano",
+      "changeAccessPurpose": "Badilisha sababu ya ufikiaji",
+      "oversightNavigation": "Uangalizi wa Mtandao wa Biashara",
+      "empty": "Hakuna ripoti zilizo wazi.",
+      "details": "Maelezo ya ripoti",
+      "reason": "Sababu ya uamuzi kuhusu ripoti",
+      "confirmReview": "Uwasilishe uamuzi huu wa ripoti pamoja na sababu iliyoonyeshwa?",
+      "reviewing": "Weka alama kuwa inakaguliwa",
+      "resolved": "Tatua ripoti",
+      "dismissed": "Tupilia mbali ripoti",
+      "reportedContent": "Maudhui yaliyoripotiwa",
+      "notFound": "Ripoti haikupatikana.",
+      "auditHistory": "Maamuzi yaliyorekodiwa kuhusu ripoti",
+      "noAuditHistory": "Hakuna historia ya usimamizi wa maudhui iliyorekodiwa bado.",
+      "openPartnershipHistory": "Fungua historia na usimamizi wa ushirikiano"
     }
   }
 }
