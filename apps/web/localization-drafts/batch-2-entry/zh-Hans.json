@@ -1978,6 +1978,32 @@
         "withdrawn": "已撤回",
         "archived": "已归档"
       }
+    },
+    "engagement": {
+      "inquiries": "询盘",
+      "inbox": "商业收件箱",
+      "error": "无法完成此请求，请重试。",
+      "saved": "已保存。",
+      "preference": "询盘偏好",
+      "accepting": "您的企业接受询盘。",
+      "notAccepting": "您的企业不接受询盘。",
+      "turnOff": "停止接受询盘",
+      "turnOn": "接受询盘",
+      "conversationFilters": "会话筛选",
+      "all": "全部",
+      "incoming": "收到的",
+      "outgoing": "发出的",
+      "empty": "暂无商业会话。",
+      "inquiry": "询盘",
+      "partnership": "合作关系",
+      "open": "开放",
+      "closed": "已关闭",
+      "active": "有效",
+      "unread": "{count, plural, other {# 条未读}}",
+      "manageWithoutAccess": "管理现有询盘",
+      "pages": "会话分页",
+      "previous": "上一页",
+      "next": "下一页"
     }
   }
 }

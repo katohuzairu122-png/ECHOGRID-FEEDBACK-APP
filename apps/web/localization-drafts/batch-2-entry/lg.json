@@ -1978,6 +1978,32 @@
         "withdrawn": "Kiggiddwa ku lukalala",
         "archived": "Kiterekeddwa mu byafaayo"
       }
+    },
+    "engagement": {
+      "inquiries": "Ebibuuzo",
+      "inbox": "Awatuukira obubaka bw'ebyobusuubuzi",
+      "error": "Okusaba kuno tekumaze. Gezaako nate.",
+      "saved": "Kiterekeddwa.",
+      "preference": "Enteekateeka z'okufuna ebibuuzo",
+      "accepting": "Bizinesi yo ekkiriza ebibuuzo.",
+      "notAccepting": "Bizinesi yo tekkiriza bibuuzo.",
+      "turnOff": "Lekera awo okukkiriza ebibuuzo",
+      "turnOn": "Kkiriza ebibuuzo",
+      "conversationFilters": "Londa emboozi eziragibwa",
+      "all": "Zonna",
+      "incoming": "Ezaayingidde",
+      "outgoing": "Ezaaweerezeddwa",
+      "empty": "Tewali mboozi za byobusuubuzi kati.",
+      "inquiry": "Ekibuuzo",
+      "partnership": "Okukolera awamu",
+      "open": "Eggule",
+      "closed": "Nggale",
+      "active": "Egenda mu maaso",
+      "unread": "{count, plural, one {Obubaka # tebunnasomebwa} other {Obubaka # tebunnasomebwa}}",
+      "manageWithoutAccess": "Ddukanya ebibuuzo ebiriwo",
+      "pages": "Emiko gy'emboozi",
+      "previous": "Ogwayita",
+      "next": "Oguddako"
     }
   }
 }

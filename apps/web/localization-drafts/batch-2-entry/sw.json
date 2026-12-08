@@ -1978,6 +1978,32 @@
         "withdrawn": "Imeondolewa",
         "archived": "Imewekwa kwenye kumbukumbu"
       }
+    },
+    "engagement": {
+      "inquiries": "Maulizo",
+      "inbox": "Kikasha cha biashara",
+      "error": "Ombi hili halikuweza kukamilishwa. Jaribu tena.",
+      "saved": "Imehifadhiwa.",
+      "preference": "Mapendeleo ya kupokea maulizo",
+      "accepting": "Biashara yako inapokea maulizo.",
+      "notAccepting": "Biashara yako haipokei maulizo.",
+      "turnOff": "Acha kupokea maulizo",
+      "turnOn": "Pokea maulizo",
+      "conversationFilters": "Vichujio vya mazungumzo",
+      "all": "Yote",
+      "incoming": "Yaliyopokewa",
+      "outgoing": "Yaliyotumwa",
+      "empty": "Bado hakuna mazungumzo ya kibiashara.",
+      "inquiry": "Ulizo",
+      "partnership": "Ushirikiano",
+      "open": "Yamefunguliwa",
+      "closed": "Yamefungwa",
+      "active": "Yanaendelea",
+      "unread": "{count, plural, one {Ujumbe # haujasomwa} other {Jumbe # hazijasomwa}}",
+      "manageWithoutAccess": "Dhibiti maulizo yaliyopo",
+      "pages": "Kurasa za mazungumzo",
+      "previous": "Iliyotangulia",
+      "next": "Inayofuata"
     }
   }
 }

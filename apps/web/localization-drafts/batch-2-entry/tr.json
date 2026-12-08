@@ -1978,6 +1978,32 @@
         "withdrawn": "Geri çekildi",
         "archived": "Arşivlendi"
       }
+    },
+    "engagement": {
+      "inquiries": "Bilgi talepleri",
+      "inbox": "Ticari gelen kutusu",
+      "error": "Bu istek tamamlanamadı. Tekrar deneyin.",
+      "saved": "Kaydedildi.",
+      "preference": "Bilgi talebi tercihleri",
+      "accepting": "İşletmeniz bilgi taleplerini kabul ediyor.",
+      "notAccepting": "İşletmeniz bilgi taleplerini kabul etmiyor.",
+      "turnOff": "Bilgi talebi almayı durdur",
+      "turnOn": "Bilgi taleplerini kabul et",
+      "conversationFilters": "Görüşme filtreleri",
+      "all": "Tümü",
+      "incoming": "Gelen",
+      "outgoing": "Giden",
+      "empty": "Henüz ticari görüşme yok.",
+      "inquiry": "Bilgi talebi",
+      "partnership": "İş ortaklığı",
+      "open": "Açık",
+      "closed": "Kapalı",
+      "active": "Etkin",
+      "unread": "{count, plural, one {# okunmamış} other {# okunmamış}}",
+      "manageWithoutAccess": "Mevcut bilgi taleplerini yönet",
+      "pages": "Görüşme sayfaları",
+      "previous": "Önceki",
+      "next": "Sonraki"
     }
   }
 }

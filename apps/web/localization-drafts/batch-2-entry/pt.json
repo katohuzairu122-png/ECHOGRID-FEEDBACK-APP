@@ -1978,6 +1978,32 @@
         "withdrawn": "Retirado",
         "archived": "Arquivado"
       }
+    },
+    "engagement": {
+      "inquiries": "Consultas",
+      "inbox": "Caixa de entrada comercial",
+      "error": "Não foi possível concluir esta solicitação. Tente novamente.",
+      "saved": "Salvo.",
+      "preference": "Preferências de recebimento de consultas",
+      "accepting": "Sua empresa aceita consultas.",
+      "notAccepting": "Sua empresa não aceita consultas.",
+      "turnOff": "Parar de aceitar consultas",
+      "turnOn": "Aceitar consultas",
+      "conversationFilters": "Filtros de conversas",
+      "all": "Todas",
+      "incoming": "Recebidas",
+      "outgoing": "Enviadas",
+      "empty": "Ainda não há conversas comerciais.",
+      "inquiry": "Consulta",
+      "partnership": "Parceria",
+      "open": "Aberta",
+      "closed": "Encerrada",
+      "active": "Ativa",
+      "unread": "{count, plural, one {# não lida} many {# não lidas} other {# não lidas}}",
+      "manageWithoutAccess": "Gerenciar consultas existentes",
+      "pages": "Páginas de conversas",
+      "previous": "Anterior",
+      "next": "Próxima"
     }
   }
 }

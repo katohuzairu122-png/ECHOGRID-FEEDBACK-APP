@@ -1978,6 +1978,32 @@
         "withdrawn": "Binawi",
         "archived": "Inilipat sa arkibo"
       }
+    },
+    "engagement": {
+      "inquiries": "Mga pagtatanong",
+      "inbox": "Inbox na pangkalakalan",
+      "error": "Hindi nakumpleto ang kahilingang ito. Subukan ulit.",
+      "saved": "Na-save na.",
+      "preference": "Mga kagustuhan sa pagtanggap ng mga tanong",
+      "accepting": "Tumatanggap ng mga tanong ang negosyo mo.",
+      "notAccepting": "Hindi tumatanggap ng mga tanong ang negosyo mo.",
+      "turnOff": "Itigil ang pagtanggap ng mga tanong",
+      "turnOn": "Tumanggap ng mga tanong",
+      "conversationFilters": "Mga filter ng pag-uusap",
+      "all": "Lahat",
+      "incoming": "Natanggap",
+      "outgoing": "Ipinadala",
+      "empty": "Wala pang usapang pangkalakalan.",
+      "inquiry": "Pagtatanong",
+      "partnership": "Pakikipagsosyo",
+      "open": "Bukas",
+      "closed": "Sarado",
+      "active": "Aktibo",
+      "unread": "{count, plural, one {# di pa nababasa} other {# di pa nababasa}}",
+      "manageWithoutAccess": "Pamahalaan ang mga kasalukuyang tanong",
+      "pages": "Mga pahina ng pag-uusap",
+      "previous": "Nakaraan",
+      "next": "Susunod"
     }
   }
 }

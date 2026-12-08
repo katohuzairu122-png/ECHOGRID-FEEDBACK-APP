@@ -1978,6 +1978,32 @@
         "withdrawn": "Ditarik",
         "archived": "Diarsipkan"
       }
+    },
+    "engagement": {
+      "inquiries": "Pertanyaan",
+      "inbox": "Kotak masuk komersial",
+      "error": "Permintaan ini tidak dapat diselesaikan. Coba lagi.",
+      "saved": "Tersimpan.",
+      "preference": "Preferensi penerimaan pertanyaan",
+      "accepting": "Bisnis Anda menerima pertanyaan.",
+      "notAccepting": "Bisnis Anda tidak menerima pertanyaan.",
+      "turnOff": "Berhenti menerima pertanyaan",
+      "turnOn": "Terima pertanyaan",
+      "conversationFilters": "Filter percakapan",
+      "all": "Semua",
+      "incoming": "Masuk",
+      "outgoing": "Keluar",
+      "empty": "Belum ada percakapan komersial.",
+      "inquiry": "Pertanyaan",
+      "partnership": "Kemitraan",
+      "open": "Terbuka",
+      "closed": "Ditutup",
+      "active": "Sedang berlangsung",
+      "unread": "{count, plural, other {# belum dibaca}}",
+      "manageWithoutAccess": "Kelola pertanyaan yang sudah ada",
+      "pages": "Halaman percakapan",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya"
     }
   }
 }

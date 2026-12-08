@@ -166,6 +166,7 @@ const structuredCopy = new Map([
   ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
+  ['b2b.engagement.unread', 'countPlural'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
   [`${customer}.surveys.startedOn`, 'date'],
@@ -365,6 +366,12 @@ export function readEntryReview() {
     dashboard: messages.b2b.dashboard,
     conversation: messages.b2b.conversation,
     catalogue: messages.b2b.catalogue,
+    engagement: Object.fromEntries([
+      'inquiries', 'inbox', 'error', 'saved', 'preference', 'accepting',
+      'notAccepting', 'turnOff', 'turnOn', 'conversationFilters', 'all', 'incoming',
+      'outgoing', 'empty', 'inquiry', 'partnership', 'open', 'closed',
+      'active', 'unread', 'manageWithoutAccess', 'pages', 'previous', 'next',
+    ].map((key) => [key, messages.b2b.engagement[key]])),
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
@@ -599,6 +606,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
       <hr>${renderReviewCopy(draft.b2b.conversation, 'b2b.conversation', 'data-business-network-conversation-copy', draft.b2b.conversation.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.catalogue, 'b2b.catalogue', 'data-business-network-catalogue-copy', draft.b2b.catalogue.title, locale)}
+      <hr>${renderReviewCopy(draft.b2b.engagement, 'b2b.engagement', 'data-business-network-inbox-copy', draft.b2b.engagement.inbox, locale)}
       <hr>${renderReviewCopy(draft.b2b.dashboard, 'b2b.dashboard', 'data-business-network-dashboard-copy', draft.b2b.dashboard.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.overview, 'b2b.overview', 'data-business-network-overview-copy', draft.b2b.overview.title, locale)}
       <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}

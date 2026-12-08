@@ -1978,6 +1978,32 @@
         "withdrawn": "Zurückgezogen",
         "archived": "Archiviert"
       }
+    },
+    "engagement": {
+      "inquiries": "Anfragen",
+      "inbox": "Geschäftlicher Posteingang",
+      "error": "Diese Anfrage konnte nicht abgeschlossen werden. Versuchen Sie es erneut.",
+      "saved": "Gespeichert.",
+      "preference": "Einstellungen für Anfragen",
+      "accepting": "Ihr Unternehmen nimmt Anfragen an.",
+      "notAccepting": "Ihr Unternehmen nimmt keine Anfragen an.",
+      "turnOff": "Keine Anfragen mehr annehmen",
+      "turnOn": "Anfragen annehmen",
+      "conversationFilters": "Unterhaltungen filtern",
+      "all": "Alle",
+      "incoming": "Eingehend",
+      "outgoing": "Ausgehend",
+      "empty": "Noch keine geschäftlichen Unterhaltungen.",
+      "inquiry": "Anfrage",
+      "partnership": "Partnerschaft",
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "active": "Aktiv",
+      "unread": "{count, plural, one {# ungelesene Nachricht} other {# ungelesene Nachrichten}}",
+      "manageWithoutAccess": "Bestehende Anfragen verwalten",
+      "pages": "Seiten der Unterhaltungen",
+      "previous": "Zurück",
+      "next": "Weiter"
     }
   }
 }
