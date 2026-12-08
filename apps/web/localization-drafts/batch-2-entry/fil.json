@@ -1000,7 +1000,46 @@
           "notifications": "Mga abiso",
           "journeys": "Mga paglalakbay"
         },
-        "retry": "Subukan ulit"
+        "retry": "Subukan ulit",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Feed ng Komunidad",
+          "description": "Mga update na ibinahagi sa mga customer ng Tentaship.",
+          "empty": {
+            "title": "Wala pang maipapakita",
+            "body": "Wala pang inilathalang update ng Komunidad para sa iyo. Lalabas ang mga ito rito kapag mayroon na."
+          },
+          "error": "Hindi ma-load sa ngayon ang feed.",
+          "forbidden": "Hindi available ang feed gamit ang kasalukuyan mong access.",
+          "verificationRequired": "Ayon sa kasalukuyang patakaran ng Komunidad, kailangan ang beripikadong telepono para makita ang feed. Magberipika sa iyong account o bumalik sa Mga puntos at pagiging miyembro.",
+          "verifyPhone": "Beripikahin ang telepono sa iyong account",
+          "retry": "Subukan ulit",
+          "loadMore": "Magpakita pa",
+          "refresh": "I-refresh ang feed",
+          "refreshing": "Nire-refresh…",
+          "latest": "Mga pinakabagong update",
+          "official": "Tentaship",
+          "business": "Update ng negosyo",
+          "openLink": "Buksan ang link",
+          "publishedOn": "Inilathala noong {date}",
+          "listLabel": "Mga update sa feed ng Komunidad",
+          "filterLabel": "View ng feed",
+          "filterAll": "Lahat ng update",
+          "filterFollowing": "Mga sinusundan",
+          "follow": "Sundan",
+          "following": "Sinusundan",
+          "followLabel": "Sundan ang {name}",
+          "unfollowLabel": "Itigil ang pagsunod sa {name}",
+          "followingEmpty": {
+            "title": "Wala pang mga update mula sa sinusundan mo",
+            "body": "Sundan ang isang negosyo mula sa isang post sa Lahat ng update. Ang pagsunod ay para lang makita rito ang mga update nito. Hindi ka nito isinasali sa loyalty program nito, ibinabahagi ang iyong detalye, o pinadadalhan ka ng mensahe."
+          },
+          "followErrors": {
+            "unavailable": "Hindi ito mabago sa ngayon. Subukan ulit.",
+            "limit": "Naabot mo na ang limitasyon ng mga negosyong sinusundan. Itigil muna ang pagsunod sa isa.",
+            "gone": "Hindi na available ang negosyong ito."
+          }
+        }
       }
     },
     "staff": {

@@ -1000,7 +1000,46 @@
           "notifications": "通知",
           "journeys": "旅程"
         },
-        "retry": "重试"
+        "retry": "重试",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "社区动态",
+          "description": "与 Tentaship 客户分享的动态。",
+          "empty": {
+            "title": "暂无内容",
+            "body": "目前尚无为您发布的社区动态。有新动态时会显示在此处。"
+          },
+          "error": "暂时无法加载动态。",
+          "forbidden": "您当前的访问权限无法查看动态。",
+          "verificationRequired": "现行社区政策要求验证手机号后才能查看动态。请在账户中验证，或返回“积分和会员资格”。",
+          "verifyPhone": "在账户中验证手机号",
+          "retry": "重试",
+          "loadMore": "加载更多",
+          "refresh": "刷新动态",
+          "refreshing": "正在刷新…",
+          "latest": "最新动态",
+          "official": "Tentaship",
+          "business": "商家动态",
+          "openLink": "打开链接",
+          "publishedOn": "发布于 {date}",
+          "listLabel": "社区动态列表",
+          "filterLabel": "动态视图",
+          "filterAll": "全部动态",
+          "filterFollowing": "已关注商家",
+          "follow": "关注",
+          "following": "已关注",
+          "followLabel": "关注 {name}",
+          "unfollowLabel": "取消关注 {name}",
+          "followingEmpty": {
+            "title": "您关注的对象暂无动态",
+            "body": "您可从“全部动态”的帖子中关注商家。关注仅让您在此处看到商家动态，不会让您加入其会员计划、分享您的资料或向您发送消息。"
+          },
+          "followErrors": {
+            "unavailable": "暂时无法更改，请重试。",
+            "limit": "您关注的商家数量已达上限，请先取消关注一家。",
+            "gone": "此商家已不可用。"
+          }
+        }
       }
     },
     "staff": {

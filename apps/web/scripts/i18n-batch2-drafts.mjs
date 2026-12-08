@@ -35,7 +35,11 @@ const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
 ]);
 // The approved feature name is invariant, not untranslated interface copy.
-const invariantBrandCopy = new Map([[`${community}.eyebrow`, 'Tentaship Community']]);
+const invariantBrandCopy = new Map([
+  [`${community}.eyebrow`, 'Tentaship Community'],
+  [`${community}.feed.eyebrow`, 'Tentaship Community'],
+  [`${community}.feed.official`, 'Tentaship'],
+]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
 const displayNameCharacterCopy = new Set([
   `${customer}.profile.displayNameHint`,
@@ -63,6 +67,8 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${community}.feed.publishedOn`, 'date'],
+  ...['followLabel', 'unfollowLabel'].map((key) => [`${community}.feed.${key}`, 'name']),
   [`${community}.activity.at`, 'name'],
   [`${community}.activity.pointsLabel`, 'points'],
   [`${community}.activity.showing`, 'countPlural'],
@@ -293,6 +299,7 @@ export function readEntryReview() {
       ...Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership', 'activity', 'about', 'sections', 'retry']
         .map((key) => [key, messages.loyalty.customer.community[key]])),
       selfService: messages.loyalty.customer.community.selfService,
+      feed: messages.loyalty.customer.community.feed,
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {

@@ -1000,7 +1000,46 @@
           "notifications": "Okumanyisibwa",
           "journeys": "Engendo"
         },
-        "retry": "Gezaako nate"
+        "retry": "Gezaako nate",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Ebipya mu Kibiina",
+          "description": "Ebipya ebigabiddwa n’abaguzi ba Tentaship.",
+          "empty": {
+            "title": "Tewali kya kulaga kati",
+            "body": "Tewali bipya bya Kibiina ebifulumiziddwa ku lulwo. Bwe binaabaawo, bijja kulabika wano."
+          },
+          "error": "Ebipya tebisobodde kulagibwa kati.",
+          "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba bipya.",
+          "verificationRequired": "Enkola ya Kibiina eriwo kati yeetaaga ennamba y’essimu ekakasiddwa okulaba ebipya. Gikakase mu akawunti yo oba ddayo ku Bubonero n’obwammemba.",
+          "verifyPhone": "Kakasa ennamba y’essimu mu akawunti yo",
+          "retry": "Gezaako nate",
+          "loadMore": "Laga ebirala",
+          "refresh": "Ddamu okulaga ebipya",
+          "refreshing": "Ebipya biddamu okulagibwa…",
+          "latest": "Ebipya ebisembayo",
+          "official": "Tentaship",
+          "business": "Ebipya bya bizinensi",
+          "openLink": "Ggulawo linki",
+          "publishedOn": "Kifulumiziddwa nga {date}",
+          "listLabel": "Ebipya mu Kibiina",
+          "filterLabel": "Enkola y’okulaga ebipya",
+          "filterAll": "Ebipya byonna",
+          "filterFollowing": "B’ogoberera",
+          "follow": "Goberera",
+          "following": "Ogoberera",
+          "followLabel": "Goberera {name}",
+          "unfollowLabel": "Lekera awo okugoberera {name}",
+          "followingEmpty": {
+            "title": "Tewali bipya okuva ku b’ogoberera",
+            "body": "Goberera bizinensi ng’osinziira ku kiwandiiko mu Bipya byonna. Okugoberera kukusobozesa kulaba bipya byayo wano kwokka. Tekukuyingiza mu nteekateeka yaayo ey’obwesigwa, tekugabana bikwata ku ggwe era tekukuweereza bubaka."
+          },
+          "followErrors": {
+            "unavailable": "Kino tekisobodde kukyusibwa kati. Gezaako nate.",
+            "limit": "Otuuse ku muwendo ogusinga obunene ogwa bizinensi z’osobola okugoberera. Sooka olekere awo okugoberera emu.",
+            "gone": "Bizinensi eno tekyaliwo."
+          }
+        }
       }
     },
     "staff": {

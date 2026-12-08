@@ -1000,7 +1000,46 @@
           "notifications": "Notifications",
           "journeys": "Journeys"
         },
-        "retry": "Try again"
+        "retry": "Try again",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Community feed",
+          "description": "Updates shared with Tentaship customers.",
+          "empty": {
+            "title": "Nothing to show yet",
+            "body": "No Community updates have been published for you. When updates are available, they will appear here."
+          },
+          "error": "The feed could not be loaded right now.",
+          "forbidden": "The feed is not available with your current access.",
+          "verificationRequired": "Current Community policy requires a verified phone to view the feed. You can verify in your account or return to Points & Membership.",
+          "verifyPhone": "Verify phone in your account",
+          "retry": "Try again",
+          "loadMore": "Load more",
+          "refresh": "Refresh feed",
+          "refreshing": "Refreshing…",
+          "latest": "Latest updates",
+          "official": "Tentaship",
+          "business": "Business update",
+          "openLink": "Open link",
+          "publishedOn": "Published {date}",
+          "listLabel": "Community feed updates",
+          "filterLabel": "Feed view",
+          "filterAll": "All updates",
+          "filterFollowing": "Following",
+          "follow": "Follow",
+          "following": "Following",
+          "followLabel": "Follow {name}",
+          "unfollowLabel": "Stop following {name}",
+          "followingEmpty": {
+            "title": "You are not following anyone with updates yet",
+            "body": "Follow a business from an update in All updates. Following only lets you see its updates here: it does not sign you up for its loyalty program, share your details or send you messages."
+          },
+          "followErrors": {
+            "unavailable": "This could not be changed right now. Try again.",
+            "limit": "You are following the maximum number of businesses. Stop following one first.",
+            "gone": "This business is no longer available."
+          }
+        }
       }
     },
     "staff": {

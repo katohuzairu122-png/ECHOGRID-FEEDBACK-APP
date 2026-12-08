@@ -1000,7 +1000,46 @@
           "notifications": "Bildirimler",
           "journeys": "Yolculuklar"
         },
-        "retry": "Tekrar dene"
+        "retry": "Tekrar dene",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Topluluk akışı",
+          "description": "Tentaship müşterileriyle paylaşılan güncellemeler.",
+          "empty": {
+            "title": "Henüz gösterilecek bir şey yok",
+            "body": "Sizin için henüz Topluluk güncellemesi yayımlanmadı. Güncellemeler olduğunda burada görünür."
+          },
+          "error": "Akış şu anda yüklenemedi.",
+          "forbidden": "Mevcut erişiminizle akışı görüntüleyemezsiniz.",
+          "verificationRequired": "Güncel Topluluk politikası, akışı görüntülemek için doğrulanmış telefon numarası gerektirir. Hesabınızda doğrulama yapabilir veya Puanlar ve üyelik bölümüne dönebilirsiniz.",
+          "verifyPhone": "Hesabınızda telefonunuzu doğrulayın",
+          "retry": "Tekrar dene",
+          "loadMore": "Daha fazla göster",
+          "refresh": "Akışı yenile",
+          "refreshing": "Yenileniyor…",
+          "latest": "Son güncellemeler",
+          "official": "Tentaship",
+          "business": "İşletme güncellemesi",
+          "openLink": "Bağlantıyı aç",
+          "publishedOn": "Yayın tarihi: {date}",
+          "listLabel": "Topluluk akışı güncellemeleri",
+          "filterLabel": "Akış görünümü",
+          "filterAll": "Tüm güncellemeler",
+          "filterFollowing": "Takip ettikleriniz",
+          "follow": "Takip et",
+          "following": "Takip ediliyor",
+          "followLabel": "{name} adlı işletmeyi takip et",
+          "unfollowLabel": "{name} adlı işletmeyi takip etmeyi bırak",
+          "followingEmpty": {
+            "title": "Takip ettiklerinizin henüz güncellemesi yok",
+            "body": "Tüm güncellemeler bölümündeki bir gönderiden işletmeyi takip edin. Takip etmek yalnızca güncellemelerini burada görmenizi sağlar; sizi sadakat programına kaydetmez, bilgilerinizi paylaşmaz ve size mesaj göndermez."
+          },
+          "followErrors": {
+            "unavailable": "Şu anda değiştirilemedi. Tekrar deneyin.",
+            "limit": "Takip edebileceğiniz en fazla işletme sayısına ulaştınız. Önce bir işletmeyi takip etmeyi bırakın.",
+            "gone": "Bu işletme artık mevcut değil."
+          }
+        }
       }
     },
     "staff": {

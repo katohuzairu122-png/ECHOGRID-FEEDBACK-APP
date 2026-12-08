@@ -1000,7 +1000,46 @@
           "notifications": "Notifikasi",
           "journeys": "Perjalanan"
         },
-        "retry": "Coba lagi"
+        "retry": "Coba lagi",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Umpan Komunitas",
+          "description": "Pembaruan yang dibagikan kepada pelanggan Tentaship.",
+          "empty": {
+            "title": "Belum ada yang bisa ditampilkan",
+            "body": "Belum ada pembaruan Komunitas yang diterbitkan untuk Anda. Pembaruan akan muncul di sini saat tersedia."
+          },
+          "error": "Umpan tidak dapat dimuat saat ini.",
+          "forbidden": "Umpan tidak tersedia dengan akses saat ini.",
+          "verificationRequired": "Kebijakan Komunitas yang berlaku mewajibkan nomor telepon terverifikasi untuk melihat umpan. Verifikasi di akun Anda atau kembali ke Poin dan keanggotaan.",
+          "verifyPhone": "Verifikasi nomor telepon di akun Anda",
+          "retry": "Coba lagi",
+          "loadMore": "Tampilkan lebih banyak",
+          "refresh": "Muat ulang umpan",
+          "refreshing": "Sedang memuat ulang…",
+          "latest": "Pembaruan terbaru",
+          "official": "Tentaship",
+          "business": "Pembaruan bisnis",
+          "openLink": "Buka tautan",
+          "publishedOn": "Dipublikasikan pada {date}",
+          "listLabel": "Pembaruan umpan Komunitas",
+          "filterLabel": "Tampilan umpan",
+          "filterAll": "Semua pembaruan",
+          "filterFollowing": "Yang diikuti",
+          "follow": "Ikuti",
+          "following": "Sedang diikuti",
+          "followLabel": "Ikuti {name}",
+          "unfollowLabel": "Berhenti mengikuti {name}",
+          "followingEmpty": {
+            "title": "Belum ada pembaruan dari yang Anda ikuti",
+            "body": "Ikuti bisnis melalui postingan di Semua pembaruan. Mengikuti bisnis hanya menampilkan pembaruannya di sini; Anda tidak didaftarkan ke program loyalitasnya, informasi Anda tidak dibagikan, dan Anda tidak dikirimi pesan."
+          },
+          "followErrors": {
+            "unavailable": "Perubahan tidak dapat dilakukan saat ini. Coba lagi.",
+            "limit": "Anda sudah mengikuti jumlah bisnis maksimum. Berhenti mengikuti satu bisnis terlebih dahulu.",
+            "gone": "Bisnis ini tidak lagi tersedia."
+          }
+        }
       }
     },
     "staff": {

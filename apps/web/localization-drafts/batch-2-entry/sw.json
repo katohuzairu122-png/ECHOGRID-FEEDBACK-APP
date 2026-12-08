@@ -1000,7 +1000,46 @@
           "notifications": "Arifa",
           "journeys": "Safari"
         },
-        "retry": "Jaribu tena"
+        "retry": "Jaribu tena",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Machapisho ya Jumuiya",
+          "description": "Taarifa zinazoshirikiwa na wateja wa Tentaship.",
+          "empty": {
+            "title": "Bado hakuna cha kuonyesha",
+            "body": "Hakuna taarifa ya Jumuiya iliyochapishwa kwa ajili yako bado. Zikipatikana zitaonekana hapa."
+          },
+          "error": "Machapisho hayakuweza kupakiwa kwa sasa.",
+          "forbidden": "Huwezi kuona machapisho kwa ruhusa zako za sasa.",
+          "verificationRequired": "Sera ya sasa ya Jumuiya inahitaji simu iliyothibitishwa ili kuona machapisho. Thibitisha simu kwenye akaunti yako au rudi kwenye Pointi na uanachama.",
+          "verifyPhone": "Thibitisha simu kwenye akaunti yako",
+          "retry": "Jaribu tena",
+          "loadMore": "Onyesha zaidi",
+          "refresh": "Onyesha machapisho upya",
+          "refreshing": "Inaonyesha upya…",
+          "latest": "Taarifa za hivi karibuni",
+          "official": "Tentaship",
+          "business": "Taarifa kutoka kwa biashara",
+          "openLink": "Fungua kiungo",
+          "publishedOn": "Ilichapishwa tarehe {date}",
+          "listLabel": "Taarifa za Jumuiya",
+          "filterLabel": "Mwonekano wa machapisho",
+          "filterAll": "Taarifa zote",
+          "filterFollowing": "Unaowafuata",
+          "follow": "Fuata",
+          "following": "Unafuata",
+          "followLabel": "Fuata {name}",
+          "unfollowLabel": "Acha kufuata {name}",
+          "followingEmpty": {
+            "title": "Hakuna taarifa kutoka kwa unaowafuata bado",
+            "body": "Fuata biashara kupitia taarifa katika Taarifa zote. Kuifuata kunakuonyesha taarifa zake hapa tu. Hakukuandikishi katika programu yake ya uaminifu, hakushiriki taarifa zako wala hakukutumii ujumbe."
+          },
+          "followErrors": {
+            "unavailable": "Mabadiliko haya hayajawezekana kwa sasa. Jaribu tena.",
+            "limit": "Umefikia kikomo cha biashara unazoweza kufuata. Acha kufuata moja kwanza.",
+            "gone": "Biashara hii haipatikani tena."
+          }
+        }
       }
     },
     "staff": {

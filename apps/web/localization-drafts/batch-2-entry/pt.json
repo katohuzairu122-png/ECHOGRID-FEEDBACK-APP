@@ -1000,7 +1000,46 @@
           "notifications": "Notificações",
           "journeys": "Jornadas"
         },
-        "retry": "Tentar novamente"
+        "retry": "Tentar novamente",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Feed da Comunidade",
+          "description": "Atualizações compartilhadas com clientes da Tentaship.",
+          "empty": {
+            "title": "Ainda não há nada para mostrar",
+            "body": "Nenhuma atualização da Comunidade foi publicada para você. Quando houver atualizações, elas aparecerão aqui."
+          },
+          "error": "Não foi possível carregar o feed agora.",
+          "forbidden": "O feed não está disponível com o acesso atual.",
+          "verificationRequired": "A política atual da Comunidade exige um telefone verificado para ver o feed. Você pode verificar na sua conta ou voltar a Pontos e participação.",
+          "verifyPhone": "Verificar telefone na sua conta",
+          "retry": "Tentar novamente",
+          "loadMore": "Mostrar mais",
+          "refresh": "Atualizar feed",
+          "refreshing": "Atualizando…",
+          "latest": "Últimas atualizações",
+          "official": "Tentaship",
+          "business": "Atualização de empresa",
+          "openLink": "Abrir link",
+          "publishedOn": "Publicado em {date}",
+          "listLabel": "Atualizações do feed da Comunidade",
+          "filterLabel": "Visualização do feed",
+          "filterAll": "Todas as atualizações",
+          "filterFollowing": "Empresas que você segue",
+          "follow": "Seguir",
+          "following": "Seguindo",
+          "followLabel": "Seguir {name}",
+          "unfollowLabel": "Deixar de seguir {name}",
+          "followingEmpty": {
+            "title": "Ainda não há atualizações de quem você segue",
+            "body": "Siga uma empresa a partir de uma publicação em Todas as atualizações. Seguir uma empresa só permite ver suas atualizações aqui. Isso não inscreve você no programa de fidelidade dela, não compartilha seus dados nem envia mensagens para você."
+          },
+          "followErrors": {
+            "unavailable": "Não foi possível alterar isso agora. Tente novamente.",
+            "limit": "Você já segue o número máximo de empresas. Deixe de seguir uma primeiro.",
+            "gone": "Esta empresa não está mais disponível."
+          }
+        }
       }
     },
     "staff": {

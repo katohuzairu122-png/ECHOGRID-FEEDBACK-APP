@@ -1000,7 +1000,46 @@
           "notifications": "Benachrichtigungen",
           "journeys": "Stationen"
         },
-        "retry": "Erneut versuchen"
+        "retry": "Erneut versuchen",
+        "feed": {
+          "eyebrow": "Tentaship Community",
+          "title": "Community-Feed",
+          "description": "Neuigkeiten, die mit Tentaship-Kunden geteilt werden.",
+          "empty": {
+            "title": "Noch nichts zu sehen",
+            "body": "Für Sie wurden noch keine Community-Neuigkeiten veröffentlicht. Sobald welche verfügbar sind, erscheinen sie hier."
+          },
+          "error": "Der Feed konnte gerade nicht geladen werden.",
+          "forbidden": "Mit Ihren aktuellen Berechtigungen ist der Feed nicht verfügbar.",
+          "verificationRequired": "Laut aktueller Community-Richtlinie ist für den Feed eine verifizierte Telefonnummer erforderlich. Verifizieren Sie diese in Ihrem Konto oder kehren Sie zu Punkte und Mitgliedschaft zurück.",
+          "verifyPhone": "Telefonnummer im Konto verifizieren",
+          "retry": "Erneut versuchen",
+          "loadMore": "Mehr anzeigen",
+          "refresh": "Feed aktualisieren",
+          "refreshing": "Wird aktualisiert…",
+          "latest": "Neueste Beiträge",
+          "official": "Tentaship",
+          "business": "Beitrag eines Unternehmens",
+          "openLink": "Link öffnen",
+          "publishedOn": "Veröffentlicht am {date}",
+          "listLabel": "Beiträge im Community-Feed",
+          "filterLabel": "Feed-Ansicht",
+          "filterAll": "Alle Beiträge",
+          "filterFollowing": "Gefolgte Unternehmen",
+          "follow": "Folgen",
+          "following": "Gefolgt",
+          "followLabel": "{name} folgen",
+          "unfollowLabel": "{name} nicht mehr folgen",
+          "followingEmpty": {
+            "title": "Noch keine Beiträge von gefolgten Unternehmen",
+            "body": "Folgen Sie einem Unternehmen über einen Beitrag unter Alle Beiträge. Dadurch sehen Sie lediglich seine Beiträge hier. Sie treten damit nicht seinem Treueprogramm bei, Ihre Daten werden nicht geteilt und Sie erhalten keine Nachrichten."
+          },
+          "followErrors": {
+            "unavailable": "Das konnte gerade nicht geändert werden. Versuchen Sie es erneut.",
+            "limit": "Sie folgen bereits der maximalen Anzahl von Unternehmen. Entfolgen Sie zuerst einem.",
+            "gone": "Dieses Unternehmen ist nicht mehr verfügbar."
+          }
+        }
       }
     },
     "staff": {
