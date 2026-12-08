@@ -1209,6 +1209,26 @@
         "myProfile": "Profilim",
         "brand": "Sadakat programlarım",
         "logout": "Çıkış yap"
+      },
+      "accountDeletion": {
+        "title": "Hesap verilerimi sil",
+        "explanation": "Hesap verilerinin silinmesini isteyin. Hesabınız hemen kısıtlanır ve 30 gün içinde geri yüklenebilir. Veriler 30 gün sonra otomatik olarak silinmez: bir gizlilik görevlisi uygun talepleri ve kayıtların saklanmasına ilişkin yasal yükümlülükleri inceler.",
+        "retainedData": "Bazı mali kayıtlar, sadakat kayıtları, onay kayıtları ve denetim kayıtları takma kimlikler kullanılarak saklanabilir. Yedekler ve harici veri işleyicilerindeki veriler otomatik olarak silinmez.",
+        "operatorNotice": "Bu özellik bir silme talebi oluşturur; kayıtları hemen silmez. İşlem, görevli incelemesine ve geçerli gerekliliklere tabidir.",
+        "password": "Mevcut parolanızı doğrulayın",
+        "confirm": "Tüm oturumların sona ereceğini ve hesabımı geri yükleyene kadar erişimin kısıtlanacağını anlıyorum.",
+        "request": "Hesabın silinmesini iste",
+        "working": "İşleniyor…",
+        "pendingTitle": "Hesabınızı silme talebiniz beklemede",
+        "pendingDescription": "Hesabı geri yükleme süreniz {date} tarihinde sona erer. Bu süre boyunca üyelikleriniz ve bakiyeleriniz korunur. Son tarihten önce hesabınız geri yüklenebilir.",
+        "restore": "Hesabımı geri yükle",
+        "restoreExpired": "Hesabı geri yükleme süresi sona erdi. Gizlilik görevlisi talebi incelemelidir; otomatik silme gerçekleşmedi.",
+        "signOut": "Oturumu kapat",
+        "errors": {
+          "invalid": "Parolanızı doğrulayın ve açıklamayı anladığınızı onaylayın.",
+          "rate_limited": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
+          "unavailable": "Bu işlem şu anda kullanılamıyor. Daha sonra tekrar deneyin."
+        }
       }
     },
     "staff": {

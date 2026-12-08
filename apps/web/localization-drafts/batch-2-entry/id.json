@@ -1209,6 +1209,26 @@
         "myProfile": "Profil saya",
         "brand": "Program loyalitas saya",
         "logout": "Keluar"
+      },
+      "accountDeletion": {
+        "title": "Hapus data akun saya",
+        "explanation": "Ajukan penghapusan data akun. Akses ke akun Anda akan langsung dibatasi dan Anda dapat memulihkannya dalam waktu 30 hari. Penghapusan tidak otomatis setelah 30 hari: petugas privasi meninjau permintaan yang memenuhi syarat dan perintah penyimpanan data karena alasan hukum.",
+        "retainedData": "Sebagian catatan keuangan, loyalitas, persetujuan, dan audit mungkin disimpan menggunakan identitas pengganti. Cadangan dan data yang disimpan pemroses eksternal tidak dihapus secara otomatis.",
+        "operatorNotice": "Fitur ini mengajukan penghapusan, bukan langsung menghapus catatan. Pemrosesan bergantung pada peninjauan petugas dan ketentuan yang berlaku.",
+        "password": "Konfirmasi kata sandi Anda saat ini",
+        "confirm": "Saya memahami bahwa semua sesi akan berakhir dan akses akun akan dibatasi sampai saya memulihkannya.",
+        "request": "Ajukan penghapusan akun",
+        "working": "Sedang diproses…",
+        "pendingTitle": "Penghapusan akun Anda masih tertunda",
+        "pendingDescription": "Masa pemulihan akun berakhir pada {date}. Keanggotaan dan saldo Anda tetap tersimpan selama masa ini. Akun dapat dipulihkan sebelum tenggat.",
+        "restore": "Pulihkan akun saya",
+        "restoreExpired": "Masa pemulihan telah berakhir. Petugas privasi harus meninjau permintaan ini; belum ada data yang dihapus secara otomatis.",
+        "signOut": "Keluar dari akun",
+        "errors": {
+          "invalid": "Konfirmasikan kata sandi dan centang pernyataan bahwa Anda memahaminya.",
+          "rate_limited": "Terlalu banyak percobaan. Coba lagi nanti.",
+          "unavailable": "Tindakan ini tidak tersedia saat ini. Coba lagi nanti."
+        }
       }
     },
     "staff": {

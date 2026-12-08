@@ -1209,6 +1209,26 @@
         "myProfile": "Wasifu wangu",
         "brand": "Mipango yangu ya uaminifu",
         "logout": "Ondoka kwenye akaunti"
+      },
+      "accountDeletion": {
+        "title": "Futa data ya akaunti yangu",
+        "explanation": "Omba kufutwa kwa data ya akaunti. Ufikiaji wa akaunti yako utawekewa vizuizi mara moja, na unaweza kuirejesha ndani ya siku 30. Data haitafutwa yenyewe baada ya siku 30: afisa wa faragha hukagua maombi yanayostahili na maagizo ya kisheria ya kuhifadhi rekodi.",
+        "retainedData": "Baadhi ya rekodi za fedha, uaminifu, ridhaa na ukaguzi zinaweza kuhifadhiwa kwa vitambulisho mbadala. Nakala rudufu na data iliyo kwa wachakataji wa nje hazifutwi zenyewe.",
+        "operatorNotice": "Kipengele hiki kinatuma ombi la kufuta; hakifuti rekodi mara moja. Uchakataji unategemea ukaguzi wa afisa na masharti yanayotumika.",
+        "password": "Thibitisha nenosiri lako la sasa",
+        "confirm": "Ninaelewa kuwa vipindi vyote vya kuingia vitakoma na ufikiaji wa akaunti utawekewa vizuizi hadi niirejeshe.",
+        "request": "Omba kufutwa kwa akaunti",
+        "working": "Ombi linachakatwa…",
+        "pendingTitle": "Ombi lako la kufuta akaunti linasubiri",
+        "pendingDescription": "Muda wa kurejesha akaunti unaisha tarehe {date}. Uanachama na salio zako zitahifadhiwa katika kipindi hicho. Unaweza kurejesha akaunti kabla ya tarehe ya mwisho.",
+        "restore": "Rejesha akaunti yangu",
+        "restoreExpired": "Muda wa kurejesha akaunti umeisha. Afisa wa faragha lazima akague ombi; hakuna data iliyofutwa yenyewe.",
+        "signOut": "Toka kwenye akaunti",
+        "errors": {
+          "invalid": "Thibitisha nenosiri lako na uweke alama kwamba umeelewa.",
+          "rate_limited": "Umejaribu mara nyingi sana. Jaribu tena baadaye.",
+          "unavailable": "Kitendo hiki hakipatikani sasa. Jaribu tena baadaye."
+        }
       }
     },
     "staff": {

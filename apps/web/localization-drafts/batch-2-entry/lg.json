@@ -1209,6 +1209,26 @@
         "myProfile": "Ebikwata ku nze",
         "brand": "Enteekateeka zange ez’obwesigwa",
         "logout": "Fuluma mu akawunti"
+      },
+      "accountDeletion": {
+        "title": "Saba okusangula data y’akawunti yange",
+        "explanation": "Saba okusangula data y’akawunti. Okuyingira mu akawunti yo kujja kukugirwa amangu ddala, naye osobola okugizzaawo mu nnaku 30. Data teyesangula yokka oluvannyuma lw’ennaku 30: omukozi avunaanyizibwa ku by’ekyama akebera okusaba okutuukiriza ebisaanyizo n’ebiragiro by’amateeka eby’okukuuma ebiwandiiko.",
+        "retainedData": "Ebiwandiiko ebimu ebya ssente, obwesigwa, okukkiriza n’okukebera biyinza okuterekebwa nga bikozesa obubonero obulala mu kifo ky’okukozesa erinnya lyo. Kkopi eziterekeddwa awamu ne data eri mu mikono gy’abakola ku data ebweru tebyesangula byokka.",
+        "operatorNotice": "Kino kisindika okusaba okusangula; tekisangula biwandiiko amangu ddala. Okukola ku kusaba kusinziira ku kwekebejja kw’omukozi n’ebisaanyizo ebikola.",
+        "password": "Kakasa ekigambo kyo eky’ekyama ky’okozesa kati",
+        "confirm": "Ntegedde nti nja kufulumizibwa wonna we nnayingira era okuyingira mu akawunti kujja kukugirwa okutuusa lwe ngizzaawo.",
+        "request": "Saba okusangula akawunti",
+        "working": "Kikolebwako…",
+        "pendingTitle": "Okusaba kwo okusangula akawunti kukyalindirira",
+        "pendingDescription": "Ekiseera eky’okuzzaawo akawunti kiggwaako nga {date}. Obwammemba bwo n’ebisigadde ku akawunti bijja kusigala mu kiseera kino. Osobola okugizzaawo nga olunaku olusembayo terunnatuuka.",
+        "restore": "Zzaawo akawunti yange",
+        "restoreExpired": "Ekiseera eky’okuzzaawo akawunti kiweddeko. Omukozi avunaanyizibwa ku by’ekyama alina okwekebejja okusaba; tewali data yeesangudde yokka.",
+        "signOut": "Fuluma mu akawunti",
+        "errors": {
+          "invalid": "Kakasa ekigambo kyo eky’ekyama era oteeke akabonero okulaga nti otegedde.",
+          "rate_limited": "Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.",
+          "unavailable": "Kino tekisoboka kati. Gezaako nate oluvannyuma."
+        }
       }
     },
     "staff": {

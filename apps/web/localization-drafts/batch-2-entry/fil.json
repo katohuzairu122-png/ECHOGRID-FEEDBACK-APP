@@ -1209,6 +1209,26 @@
         "myProfile": "Ang aking profile",
         "brand": "Ang aking mga loyalty program",
         "logout": "Mag-sign out"
+      },
+      "accountDeletion": {
+        "title": "Burahin ang data ng aking account",
+        "explanation": "Humiling na burahin ang data ng account. Lilimitahan agad ang iyong account at maaari mo itong ibalik sa loob ng 30 araw. Hindi awtomatikong mabubura ang data pagkalipas ng 30 araw: susuriin ng tagapangasiwa ng privacy ang mga kwalipikadong kahilingan at anumang legal na utos na panatilihin ang mga rekord.",
+        "retainedData": "Maaaring panatilihin ang ilang rekord ng pananalapi, loyalty, pahintulot at audit gamit ang pamalit na pagkakakilanlan. Hindi awtomatikong binubura ang mga backup o ang data na hawak ng mga panlabas na tagaproseso.",
+        "operatorNotice": "Nagpapadala ang feature na ito ng kahilingan na magbura; hindi nito agad binubura ang mga rekord. Nakabatay ang pagproseso sa pagsusuri ng tagapangasiwa at sa mga naaangkop na kinakailangan.",
+        "password": "Kumpirmahin ang kasalukuyan mong password",
+        "confirm": "Nauunawaan kong magtatapos ang lahat ng session at malilimitahan ang access sa account hanggang sa maibalik ko ito.",
+        "request": "Humiling na burahin ang account",
+        "working": "Pinoproseso…",
+        "pendingTitle": "Nakabinbin ang kahilingan mong burahin ang account",
+        "pendingDescription": "Magtatapos ang panahon ng pagbabalik sa {date}. Mananatili ang iyong mga membership at balanse sa panahong ito. Maaari mong ibalik ang account bago ang takdang petsa.",
+        "restore": "Ibalik ang aking account",
+        "restoreExpired": "Tapos na ang panahon para ibalik ang account. Kailangang suriin ng tagapangasiwa ng privacy ang kahilingan; wala pang awtomatikong binura.",
+        "signOut": "Mag-sign out",
+        "errors": {
+          "invalid": "Kumpirmahin ang iyong password at lagyan ng tsek ang pahayag na nauunawaan mo ito.",
+          "rate_limited": "Napakaraming pagtatangka. Subukan ulit mamaya.",
+          "unavailable": "Hindi magagamit ang operasyong ito sa ngayon. Subukan ulit mamaya."
+        }
       }
     },
     "staff": {

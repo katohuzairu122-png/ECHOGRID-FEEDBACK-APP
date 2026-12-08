@@ -1209,6 +1209,26 @@
         "myProfile": "Mein Profil",
         "brand": "Meine Treueprogramme",
         "logout": "Abmelden"
+      },
+      "accountDeletion": {
+        "title": "Meine Kontodaten löschen",
+        "explanation": "Beantragen Sie die Löschung Ihrer Kontodaten. Der Zugriff auf Ihr Konto wird sofort eingeschränkt. Sie können es innerhalb von 30 Tagen wiederherstellen. Nach 30 Tagen erfolgt keine automatische Löschung: Eine für Datenschutz zuständige Person prüft berechtigte Anträge und rechtliche Aufbewahrungsanordnungen.",
+        "retainedData": "Einige Finanz-, Treueprogramm-, Einwilligungs- und Prüfaufzeichnungen können pseudonymisiert aufbewahrt werden. Sicherungskopien und Daten bei externen Auftragsverarbeitern werden nicht automatisch gelöscht.",
+        "operatorNotice": "Diese Funktion stellt einen Löschantrag. Aufzeichnungen werden nicht sofort gelöscht. Die Bearbeitung unterliegt einer Prüfung durch die zuständige Person und den geltenden Anforderungen.",
+        "password": "Bestätigen Sie Ihr aktuelles Passwort",
+        "confirm": "Ich habe verstanden, dass alle Sitzungen beendet werden und der Kontozugriff bis zur Wiederherstellung eingeschränkt bleibt.",
+        "request": "Kontolöschung beantragen",
+        "working": "Wird bearbeitet…",
+        "pendingTitle": "Ihre Kontolöschung steht noch aus",
+        "pendingDescription": "Die Frist zur Wiederherstellung endet am {date}. Ihre Mitgliedschaften und Guthaben bleiben bis dahin erhalten. Sie können Ihr Konto vor Ablauf der Frist wiederherstellen.",
+        "restore": "Mein Konto wiederherstellen",
+        "restoreExpired": "Die Frist zur Wiederherstellung ist abgelaufen. Die für Datenschutz zuständige Person muss den Antrag prüfen; es wurde nichts automatisch gelöscht.",
+        "signOut": "Abmelden",
+        "errors": {
+          "invalid": "Bestätigen Sie Ihr Passwort und kreuzen Sie die Kenntnisnahme an.",
+          "rate_limited": "Zu viele Versuche. Versuchen Sie es später erneut.",
+          "unavailable": "Dieser Vorgang ist derzeit nicht verfügbar. Versuchen Sie es später erneut."
+        }
       }
     },
     "staff": {

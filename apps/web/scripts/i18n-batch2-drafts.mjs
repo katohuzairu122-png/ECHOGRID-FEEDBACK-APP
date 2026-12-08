@@ -48,6 +48,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  `${customer}.accountDeletion.explanation`,
   `${community}.social.compose.imageHelp`,
   `${customer}.scanBusiness.imageInvalid`,
   `${customer}.profile.bioHint`,
@@ -69,6 +70,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${customer}.accountDeletion.pendingDescription`, 'date'],
   ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
   [`${customer}.checkin.welcome`, 'branchName'],
   [`${customer}.checkin.subtitle`, 'businessName'],
@@ -329,7 +331,7 @@ export function readEntryReview() {
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
-    ...Object.fromEntries(['checkin', 'cardQr', 'rewardCard', 'shell'].map((key) => [key, messages.loyalty.customer[key]])),
+    ...Object.fromEntries(['checkin', 'cardQr', 'rewardCard', 'shell', 'accountDeletion'].map((key) => [key, messages.loyalty.customer[key]])),
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
@@ -584,6 +586,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.cardQr, `${customer}.cardQr`, 'data-customer-card-qr-copy', account.cardQr.title, locale)}
       <hr>${renderReviewCopy(account.rewardCard, `${customer}.rewardCard`, 'data-customer-reward-card-copy', account.rewardCard.showCode, locale)}
       <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
+      <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}
       <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
       <hr>${renderReviewCopy(account.community, community, 'data-customer-community-copy', account.community.eyebrow, locale)}
       <hr>${renderReviewCopy(account.businessDashboard, `${customer}.businessDashboard`, 'data-customer-business-dashboard-copy', account.businessDashboard.backToWallet, locale)}

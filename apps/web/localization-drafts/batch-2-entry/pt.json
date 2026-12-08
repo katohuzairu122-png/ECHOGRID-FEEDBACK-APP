@@ -1209,6 +1209,26 @@
         "myProfile": "Meu perfil",
         "brand": "Meus programas de fidelidade",
         "logout": "Sair"
+      },
+      "accountDeletion": {
+        "title": "Excluir os dados da minha conta",
+        "explanation": "Solicite a exclusão dos dados da conta. O acesso à conta será restringido imediatamente, e você poderá restaurá-la em até 30 dias. Após 30 dias, a exclusão não é automática: o responsável pela privacidade analisa as solicitações elegíveis e as ordens legais de preservação de registros.",
+        "retainedData": "Alguns registros financeiros, de fidelidade, de consentimento e de auditoria podem ser mantidos de forma pseudonimizada. Cópias de segurança e dados mantidos por operadores externos não são apagados automaticamente.",
+        "operatorNotice": "Este recurso solicita a exclusão, mas não apaga os registros imediatamente. O processamento depende da análise pelo responsável e dos requisitos aplicáveis.",
+        "password": "Confirme sua senha atual",
+        "confirm": "Entendo que todas as sessões serão encerradas e que o acesso à conta ficará restrito até que eu a restaure.",
+        "request": "Solicitar exclusão da conta",
+        "working": "Processando…",
+        "pendingTitle": "A exclusão da sua conta está pendente",
+        "pendingDescription": "Seu prazo para restaurar a conta termina em {date}. Suas participações nos programas e seus saldos serão preservados nesse período. A conta pode ser restaurada antes do fim do prazo.",
+        "restore": "Restaurar minha conta",
+        "restoreExpired": "O prazo para restaurar a conta terminou. O responsável pela privacidade precisa analisar a solicitação; nada foi apagado automaticamente.",
+        "signOut": "Sair",
+        "errors": {
+          "invalid": "Confirme sua senha e marque a opção para indicar que entendeu.",
+          "rate_limited": "Muitas tentativas. Tente novamente mais tarde.",
+          "unavailable": "Esta operação não está disponível no momento. Tente novamente mais tarde."
+        }
       }
     },
     "staff": {
