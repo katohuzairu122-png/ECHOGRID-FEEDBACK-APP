@@ -82,6 +82,10 @@ export function createCommunitySocialRoutes(options: SocialRouteOptions) {
   });
 
   const following = guard('customer_following');
+  routes.get('/following', following, async (c) => {
+    const q = query(c);
+    return ok(c, await withService(c, (s, me) => s.listFollowing(me, { limit: q.limit, cursor: q.cursor })));
+  });
   routes.put('/follows/:id', following, async (c) => {
     const id = target(c);
     return ok(c, await withService(c, (s, me) => s.follow(me, id)));
@@ -99,6 +103,10 @@ export function createCommunitySocialRoutes(options: SocialRouteOptions) {
     c.header('Cache-Control', 'private, no-store');
     await next();
   };
+  routes.get('/blocks', anySocial, async (c) => {
+    const q = query(c);
+    return ok(c, await withService(c, (s, me) => s.listBlocked(me, { limit: q.limit, cursor: q.cursor })));
+  });
   routes.put('/blocks/:id', anySocial, async (c) => {
     const id = target(c);
     return ok(c, await withService(c, (s, me) => s.block(me, id)));

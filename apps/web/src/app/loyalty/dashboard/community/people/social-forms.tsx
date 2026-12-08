@@ -1,12 +1,14 @@
 'use client';
 
 import { useActionState, useEffect, useRef, type ReactNode } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
   saveProfileAction, followAction, blockAction, createPostAction, likeAction, reshareAction, commentAction, reportAction,
-  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, POST_KINDS, REPORT_REASONS, type SocialState,
+  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, type SocialState,
 } from '@/lib/actions/community-social';
+import { POST_KINDS, REPORT_REASONS } from '@/lib/community-social-constants';
 import styles from './social.module.css';
 
 const INITIAL: SocialState = {};
@@ -74,8 +76,8 @@ export function ComposeForm({ locale }: { locale: string }) {
   );
 }
 
-export function PostActions({ handle, liked, likeCount, commentCount, shareCount, authorId, authorName }: {
-  handle: string; liked: boolean; likeCount: number; commentCount: number; shareCount: number; authorId: string | null; authorName: string;
+export function PostActions({ handle, liked, likeCount, commentCount, shareCount, shared = false, authorId, authorName }: {
+  handle: string; liked: boolean; likeCount: number; commentCount: number; shareCount: number; shared?: boolean; authorId: string | null; authorName: string;
 }) {
   const t = useTranslations('loyalty.customer.community.social.post');
   const like = useAct(likeAction); const share = useAct(reshareAction); const comment = useAct(commentAction); const report = useAct(reportAction); const block = useAct(blockAction);
@@ -83,7 +85,8 @@ export function PostActions({ handle, liked, likeCount, commentCount, shareCount
     <div className={styles.stack}>
       <div className={styles.row}>
         <form action={like.run}><Hidden values={{ handle, like: liked ? 'no' : 'yes' }} /><button className={styles.button} aria-pressed={liked} disabled={like.pending}>{liked ? t('unlike') : t('like')} · {likeCount}</button></form>
-        <form action={share.run}><Hidden values={{ handle, share: 'yes' }} /><button className={styles.button} disabled={share.pending}>{t('share')} · {shareCount}</button></form>
+        <form action={share.run}><Hidden values={{ handle, share: shared ? 'no' : 'yes' }} /><button className={styles.button} aria-pressed={shared} disabled={share.pending}>{shared ? t('unshare') : t('share')} · {shareCount}</button></form>
+        <Link className={styles.button} href={`/loyalty/dashboard/community/feed/comments/${handle}`}>{t('viewComments')}</Link>
         <span className={styles.muted}>{t('comments', { count: commentCount })}</span>
         <ErrorLine state={like.state} /><ErrorLine state={share.state} />
       </div>
@@ -128,4 +131,53 @@ export function JourneyToggle({ id, name, shared }: { id: string; name: string; 
   const { run, pending, state } = useAct(shareJourneyAction);
   return <form action={run}><Hidden values={{ id, share: shared ? 'no' : 'yes' }} />
     <button className={styles.button} aria-pressed={shared} disabled={pending} aria-label={shared ? t('hideLabel', { name }) : t('showLabel', { name })}>{shared ? t('shared') : t('share')}</button><ErrorLine state={state} /></form>;
+}
+
+/** One-click undo for a follow or a block, from the Following and blocked page. */
+export function ConnectionButton({ id, mode, name }: { id: string; mode: 'follow' | 'block'; name: string }) {
+  const t = useTranslations('loyalty.customer.community.social.connections');
+  const follow = useAct(followAction); const block = useAct(blockAction);
+  const a = mode === 'follow' ? follow : block;
+  return (
+    <form action={a.run}><Hidden values={mode === 'follow' ? { id, follow: 'no' } : { id, block: 'no' }} />
+      <button className={styles.button} disabled={a.pending} aria-label={`${mode === 'follow' ? t('unfollow') : t('unblock')}: ${name}`}>{mode === 'follow' ? t('unfollow') : t('unblock')}</button><ErrorLine state={a.state} /></form>
+  );
+}
+
+export function WithdrawPostButton({ handle }: { handle: string }) {
+  const t = useTranslations('loyalty.customer.community.social.mine');
+  const { run, pending, state } = useAct(withdrawPostAction);
+  return <form action={run}><Hidden values={{ handle }} /><button className={styles.button} disabled={pending}>{t('withdraw')}</button><ErrorLine state={state} /></form>;
+}
+
+/** Comment actions: the author may delete their own comment; anyone else may report it (never both, never their own). */
+export function CommentActions({ post, handle, mine }: { post: string; handle: string; mine: boolean }) {
+  const t = useTranslations('loyalty.customer.community.social');
+  const del = useAct(deleteCommentAction); const report = useAct(reportAction);
+  if (mine) return <form action={del.run}><Hidden values={{ post, handle }} /><button className={styles.button} disabled={del.pending}>{t('comments.delete')}</button><ErrorLine state={del.state} /></form>;
+  return (
+    <details className={styles.details}>
+      <summary>{t('post.more')}</summary>
+      <form action={report.run} className={styles.row}>
+        <Hidden values={{ handle, kind: 'comment' }} />
+        <label className="sr-only" htmlFor={`rc-${handle}`}>{t('post.reportReason')}</label>
+        <select id={`rc-${handle}`} name="reasonCode" className={styles.select} defaultValue="spam_or_duplicate">{REPORT_REASONS.map((r) => <option key={r} value={r}>{t(`post.reasons.${r}`)}</option>)}</select>
+        <button className={styles.button} disabled={report.pending}>{t('post.report')}</button>{report.state.ok ? <span role="status">{t('post.reported')}</span> : null}<ErrorLine state={report.state} />
+      </form>
+    </details>
+  );
+}
+
+/** The comment box on the Comments page: the same server action as the feed. */
+export function CommentForm({ handle }: { handle: string }) {
+  const t = useTranslations('loyalty.customer.community.social.post');
+  const comment = useAct(commentAction);
+  return (
+    <form action={comment.run} className={styles.row}>
+      <Hidden values={{ handle }} />
+      <label className="sr-only" htmlFor={`cf-${handle}`}>{t('commentLabel')}</label>
+      <input id={`cf-${handle}`} name="body" className={styles.input} maxLength={1000} required placeholder={t('commentPlaceholder')} />
+      <button className={styles.button} disabled={comment.pending}>{t('commentSend')}</button><ErrorLine state={comment.state} />
+    </form>
+  );
 }
