@@ -1846,7 +1846,29 @@
       "reportReason": "举报原因",
       "empty": "暂时没有可显示的内容。",
       "error": "无法完成该操作。请刷新页面后重试。",
-      "updated": "商业网络已更新。"
+      "updated": "商业网络已更新。",
+      "researchInvitations": "企业研究邀请",
+      "researchInvitationDisclosure": "选择接收邀请只允许平台邀请您的企业参加今后的研究。每项研究都需要单独同意。此偏好设置不会共享客户数据，也不授权访问问卷或发布结果。",
+      "researchOptedIn": "您的企业已选择接收研究邀请。",
+      "researchOptedOut": "您的企业目前不接收研究邀请。",
+      "researchConsentConfirmation": "我同意平台邀请我的企业参加今后的研究。我了解每项研究都需要单独同意。",
+      "optInResearchInvitations": "接收研究邀请",
+      "withdrawResearchInvitations": "撤回接收邀请的同意",
+      "researchStudies": "企业研究项目",
+      "noResearchStudies": "目前没有可参与的研究。",
+      "researchResponseSubmitted": "您的答复已提交。只要该研究仍可参与，您就可以撤回答复。",
+      "withdrawResearchResponse": "撤回答复",
+      "researchResponseWithdrawn": "您的答复已撤回，其中的答案已删除。",
+      "researchStudyClosed": "该研究已关闭。",
+      "selectResearchAnswer": "选择一个答案",
+      "yes": "是",
+      "no": "否",
+      "researchResponseConsent": "我同意提交本企业对这项研究的回答。我了解平台只会报告经过隐私保护的汇总结果。",
+      "submitResearchResponse": "提交答复",
+      "termsHeading": "参与条款，版本 {version}",
+      "termsConsent": "我已阅读并同意这些参与条款。",
+      "acceptTerms": "接受条款",
+      "withdrawn": "已撤回"
     }
   }
 }

@@ -1846,7 +1846,29 @@
       "reportReason": "Report reason",
       "empty": "Nothing to show yet.",
       "error": "That action could not be completed. Refresh and try again.",
-      "updated": "Business Network updated."
+      "updated": "Business Network updated.",
+      "researchInvitations": "Business research invitations",
+      "researchInvitationDisclosure": "Opting in only allows the platform to invite your business to future research. Each study requires separate consent. This preference does not share customer data or authorize survey access or publication of results.",
+      "researchOptedIn": "Your business is opted in to receive research invitations.",
+      "researchOptedOut": "Your business is not receiving research invitations.",
+      "researchConsentConfirmation": "I agree that the platform may invite my business to future research. I understand each study requires separate consent.",
+      "optInResearchInvitations": "Receive research invitations",
+      "withdrawResearchInvitations": "Withdraw invitation consent",
+      "researchStudies": "Business research studies",
+      "noResearchStudies": "There are no available studies right now.",
+      "researchResponseSubmitted": "Your response was submitted. You may withdraw it while the study is available.",
+      "withdrawResearchResponse": "Withdraw response",
+      "researchResponseWithdrawn": "Your response was withdrawn and its answers were erased.",
+      "researchStudyClosed": "This study is closed.",
+      "selectResearchAnswer": "Choose an answer",
+      "yes": "Yes",
+      "no": "No",
+      "researchResponseConsent": "I consent to submit this business's answers for this study. I understand that the platform will report only protected aggregates.",
+      "submitResearchResponse": "Submit response",
+      "termsHeading": "Participation terms, version {version}",
+      "termsConsent": "I have read and agree to these participation terms.",
+      "acceptTerms": "Accept terms",
+      "withdrawn": "Withdrawn"
     }
   }
 }

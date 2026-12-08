@@ -1846,7 +1846,29 @@
       "reportReason": "Dahilan ng pag-uulat",
       "empty": "Wala pang maipapakita.",
       "error": "Hindi natapos ang aksyon. I-refresh ang pahina at subukan ulit.",
-      "updated": "Na-update na ang Business Network."
+      "updated": "Na-update na ang Business Network.",
+      "researchInvitations": "Mga imbitasyon sa pananaliksik para sa negosyo",
+      "researchInvitationDisclosure": "Kapag nag-opt in ka, pinapayagan mo lang ang platform na imbitahan ang negosyo mo sa mga susunod na pag-aaral. Kailangan ng hiwalay na pahintulot para sa bawat pag-aaral. Hindi nito ibinabahagi ang data ng mga customer o pinapayagan ang pag-access sa survey o paglalathala ng mga resulta.",
+      "researchOptedIn": "Pinili ng negosyo mo na tumanggap ng mga imbitasyon sa pananaliksik.",
+      "researchOptedOut": "Hindi tumatanggap ng mga imbitasyon sa pananaliksik ang negosyo mo.",
+      "researchConsentConfirmation": "Pinapayagan ko ang platform na imbitahan ang negosyo ko sa mga susunod na pag-aaral. Nauunawaan kong kailangan ng hiwalay na pahintulot para sa bawat pag-aaral.",
+      "optInResearchInvitations": "Tumanggap ng mga imbitasyon sa pananaliksik",
+      "withdrawResearchInvitations": "Bawiin ang pahintulot na makatanggap ng imbitasyon",
+      "researchStudies": "Mga pag-aaral para sa negosyo",
+      "noResearchStudies": "Walang available na pag-aaral sa ngayon.",
+      "researchResponseSubmitted": "Naisumite na ang tugon mo. Maaari mo itong bawiin habang available ang pag-aaral.",
+      "withdrawResearchResponse": "Bawiin ang tugon",
+      "researchResponseWithdrawn": "Binawi ang tugon mo at binura ang mga sagot na kasama nito.",
+      "researchStudyClosed": "Sarado na ang pag-aaral na ito.",
+      "selectResearchAnswer": "Pumili ng sagot",
+      "yes": "Oo",
+      "no": "Hindi",
+      "researchResponseConsent": "Pumapayag akong isumite ang mga sagot ng negosyong ito para sa pag-aaral. Nauunawaan kong pinagsama-samang resulta lamang na may proteksiyon sa privacy ang iuulat ng platform.",
+      "submitResearchResponse": "Isumite ang tugon",
+      "termsHeading": "Mga tuntunin sa pakikilahok, bersyon {version}",
+      "termsConsent": "Nabasa ko at sinasang-ayunan ang mga tuntuning ito sa pakikilahok.",
+      "acceptTerms": "Tanggapin ang mga tuntunin",
+      "withdrawn": "Binawi"
     }
   }
 }

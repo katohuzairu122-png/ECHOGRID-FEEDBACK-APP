@@ -1846,7 +1846,29 @@
       "reportReason": "Alasan pelaporan",
       "empty": "Belum ada yang dapat ditampilkan.",
       "error": "Tindakan itu tidak dapat diselesaikan. Muat ulang halaman dan coba lagi.",
-      "updated": "Jaringan Bisnis telah diperbarui."
+      "updated": "Jaringan Bisnis telah diperbarui.",
+      "researchInvitations": "Undangan riset bisnis",
+      "researchInvitationDisclosure": "Dengan memilih menerima undangan, Anda hanya mengizinkan platform mengundang bisnis Anda ke riset mendatang. Setiap studi memerlukan persetujuan terpisah. Pilihan ini tidak membagikan data pelanggan atau mengizinkan akses ke survei maupun publikasi hasil.",
+      "researchOptedIn": "Bisnis Anda memilih untuk menerima undangan riset.",
+      "researchOptedOut": "Bisnis Anda tidak menerima undangan riset.",
+      "researchConsentConfirmation": "Saya mengizinkan platform mengundang bisnis saya ke riset mendatang. Saya memahami bahwa setiap studi memerlukan persetujuan terpisah.",
+      "optInResearchInvitations": "Terima undangan riset",
+      "withdrawResearchInvitations": "Tarik persetujuan atas undangan",
+      "researchStudies": "Studi riset bisnis",
+      "noResearchStudies": "Belum ada studi yang tersedia saat ini.",
+      "researchResponseSubmitted": "Tanggapan Anda sudah dikirim. Anda dapat menariknya selama studi masih tersedia.",
+      "withdrawResearchResponse": "Tarik tanggapan",
+      "researchResponseWithdrawn": "Tanggapan Anda telah ditarik dan jawaban di dalamnya telah dihapus.",
+      "researchStudyClosed": "Studi ini telah ditutup.",
+      "selectResearchAnswer": "Pilih jawaban",
+      "yes": "Ya",
+      "no": "Tidak",
+      "researchResponseConsent": "Saya setuju untuk mengirimkan jawaban bisnis ini untuk studi tersebut. Saya memahami bahwa platform hanya akan melaporkan hasil gabungan dengan perlindungan privasi.",
+      "submitResearchResponse": "Kirim tanggapan",
+      "termsHeading": "Ketentuan partisipasi, versi {version}",
+      "termsConsent": "Saya telah membaca dan menyetujui ketentuan partisipasi ini.",
+      "acceptTerms": "Setujui ketentuan",
+      "withdrawn": "Telah ditarik"
     }
   }
 }

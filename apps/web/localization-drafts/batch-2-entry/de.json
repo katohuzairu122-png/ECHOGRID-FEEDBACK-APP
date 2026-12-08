@@ -1846,7 +1846,29 @@
       "reportReason": "Grund für die Meldung",
       "empty": "Noch nichts vorhanden.",
       "error": "Die Aktion konnte nicht abgeschlossen werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
-      "updated": "Das Geschäftsnetzwerk wurde aktualisiert."
+      "updated": "Das Geschäftsnetzwerk wurde aktualisiert.",
+      "researchInvitations": "Einladungen zu Unternehmensstudien",
+      "researchInvitationDisclosure": "Mit Ihrer Zustimmung darf die Plattform Ihr Unternehmen lediglich zu künftigen Studien einladen. Für jede Studie ist eine gesonderte Einwilligung erforderlich. Diese Einstellung gibt keine Kundendaten weiter und erlaubt weder den Zugriff auf Umfragen noch die Veröffentlichung von Ergebnissen.",
+      "researchOptedIn": "Ihr Unternehmen hat sich für Studieneinladungen angemeldet.",
+      "researchOptedOut": "Ihr Unternehmen erhält keine Studieneinladungen.",
+      "researchConsentConfirmation": "Ich bin damit einverstanden, dass die Plattform mein Unternehmen zu künftigen Studien einladen darf. Ich weiß, dass jede Studie eine gesonderte Einwilligung erfordert.",
+      "optInResearchInvitations": "Studieneinladungen erhalten",
+      "withdrawResearchInvitations": "Einwilligung zu Einladungen widerrufen",
+      "researchStudies": "Unternehmensstudien",
+      "noResearchStudies": "Derzeit sind keine Studien verfügbar.",
+      "researchResponseSubmitted": "Ihre Antwort wurde übermittelt. Solange die Studie verfügbar ist, können Sie Ihre Antwort zurückziehen.",
+      "withdrawResearchResponse": "Antwort zurückziehen",
+      "researchResponseWithdrawn": "Ihre Antwort wurde zurückgezogen und die enthaltenen Angaben wurden gelöscht.",
+      "researchStudyClosed": "Diese Studie ist geschlossen.",
+      "selectResearchAnswer": "Wählen Sie eine Antwort",
+      "yes": "Ja",
+      "no": "Nein",
+      "researchResponseConsent": "Ich willige ein, die Antworten dieses Unternehmens für diese Studie zu übermitteln. Ich weiß, dass die Plattform nur datenschutzgerecht zusammengefasste Ergebnisse meldet.",
+      "submitResearchResponse": "Antwort übermitteln",
+      "termsHeading": "Teilnahmebedingungen, Version {version}",
+      "termsConsent": "Ich habe diese Teilnahmebedingungen gelesen und stimme ihnen zu.",
+      "acceptTerms": "Bedingungen annehmen",
+      "withdrawn": "Zurückgezogen"
     }
   }
 }

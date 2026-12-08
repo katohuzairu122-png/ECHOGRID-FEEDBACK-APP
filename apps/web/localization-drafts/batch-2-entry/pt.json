@@ -1846,7 +1846,29 @@
       "reportReason": "Motivo da denúncia",
       "empty": "Ainda não há nada para mostrar.",
       "error": "Não foi possível concluir a ação. Atualize a página e tente novamente.",
-      "updated": "Rede de Negócios atualizada."
+      "updated": "Rede de Negócios atualizada.",
+      "researchInvitations": "Convites para pesquisas empresariais",
+      "researchInvitationDisclosure": "Ao optar por receber convites, você apenas permite que a plataforma convide sua empresa para pesquisas futuras. Cada estudo exige consentimento separado. Essa preferência não compartilha dados de clientes nem autoriza o acesso a questionários ou a publicação de resultados.",
+      "researchOptedIn": "Sua empresa optou por receber convites de pesquisa.",
+      "researchOptedOut": "Sua empresa não está recebendo convites de pesquisa.",
+      "researchConsentConfirmation": "Concordo que a plataforma possa convidar minha empresa para futuras pesquisas. Entendo que cada estudo exige um consentimento separado.",
+      "optInResearchInvitations": "Receber convites de pesquisa",
+      "withdrawResearchInvitations": "Retirar o consentimento para receber convites",
+      "researchStudies": "Pesquisas empresariais",
+      "noResearchStudies": "Não há estudos disponíveis no momento.",
+      "researchResponseSubmitted": "Sua resposta foi enviada. Você pode retirá-la enquanto o estudo estiver disponível.",
+      "withdrawResearchResponse": "Retirar resposta",
+      "researchResponseWithdrawn": "Sua resposta foi retirada e os dados das respostas foram apagados.",
+      "researchStudyClosed": "Este estudo está encerrado.",
+      "selectResearchAnswer": "Escolha uma resposta",
+      "yes": "Sim",
+      "no": "Não",
+      "researchResponseConsent": "Autorizo o envio das respostas desta empresa para este estudo. Entendo que a plataforma informará apenas resultados agregados com proteção à privacidade.",
+      "submitResearchResponse": "Enviar resposta",
+      "termsHeading": "Termos de participação, versão {version}",
+      "termsConsent": "Li e concordo com estes termos de participação.",
+      "acceptTerms": "Aceitar os termos",
+      "withdrawn": "Retirado"
     }
   }
 }

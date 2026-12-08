@@ -1846,7 +1846,29 @@
       "reportReason": "Sababu ya kuripoti",
       "empty": "Bado hakuna cha kuonyesha.",
       "error": "Hatua hiyo haikuweza kukamilishwa. Pakia ukurasa tena kisha ujaribu upya.",
-      "updated": "Mtandao wa Biashara umesasishwa."
+      "updated": "Mtandao wa Biashara umesasishwa.",
+      "researchInvitations": "Mialiko ya utafiti wa biashara",
+      "researchInvitationDisclosure": "Ukichagua kupokea mialiko, unaruhusu tu jukwaa kualika biashara yako kwenye tafiti za baadaye. Kila utafiti unahitaji ridhaa tofauti. Chaguo hili halishiriki data ya wateja wala kuruhusu ufikiaji wa dodoso au uchapishaji wa matokeo.",
+      "researchOptedIn": "Biashara yako imechagua kupokea mialiko ya utafiti.",
+      "researchOptedOut": "Biashara yako haipokei mialiko ya utafiti.",
+      "researchConsentConfirmation": "Ninakubali kuwa jukwaa linaweza kualika biashara yangu kwenye tafiti za baadaye. Ninaelewa kuwa kila utafiti unahitaji ridhaa tofauti.",
+      "optInResearchInvitations": "Pokea mialiko ya utafiti",
+      "withdrawResearchInvitations": "Ondoa ridhaa ya kupokea mialiko",
+      "researchStudies": "Tafiti za biashara",
+      "noResearchStudies": "Hakuna tafiti zinazopatikana sasa.",
+      "researchResponseSubmitted": "Jibu lako limewasilishwa. Unaweza kuliondoa wakati utafiti bado unapatikana.",
+      "withdrawResearchResponse": "Ondoa jibu",
+      "researchResponseWithdrawn": "Jibu lako limeondolewa na majibu yaliyomo yamefutwa.",
+      "researchStudyClosed": "Utafiti huu umefungwa.",
+      "selectResearchAnswer": "Chagua jibu",
+      "yes": "Ndiyo",
+      "no": "Hapana",
+      "researchResponseConsent": "Ninakubali kuwasilisha majibu ya biashara hii kwa utafiti huu. Ninaelewa kuwa jukwaa litaripoti tu matokeo yaliyokusanywa pamoja kwa njia inayolinda faragha.",
+      "submitResearchResponse": "Wasilisha jibu",
+      "termsHeading": "Masharti ya kushiriki, toleo {version}",
+      "termsConsent": "Nimesoma na kukubali masharti haya ya kushiriki.",
+      "acceptTerms": "Kubali masharti",
+      "withdrawn": "Imeondolewa"
     }
   }
 }

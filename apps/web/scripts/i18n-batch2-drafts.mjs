@@ -71,6 +71,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['b2b.dashboard.termsHeading', ['version']],
   [`${customer}.accountDeletion.pendingDescription`, 'date'],
   ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
   [`${customer}.checkin.welcome`, 'branchName'],
@@ -361,13 +362,7 @@ export function readEntryReview() {
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
     overview: messages.b2b.overview,
-    dashboard: Object.fromEntries([
-      'commercialLocked', 'upgradeGrowth', 'partnerUnavailable', 'description', 'participation', 'notEnrolled', 'active', 'suspended',
-      'directory', 'search', 'category', 'city', 'country', 'applyFilters', 'available', 'alreadyPartnered',
-      'readUnavailable', 'reload', 'previousPage', 'nextPage', 'directoryPagination', 'title',
-      'requestReason', 'sendRequest', 'incoming', 'outgoing', 'accept', 'reject', 'cancel', 'partnerships', 'openConversation',
-      'terminate', 'notifications', 'markRead', 'report', 'reportReason', 'empty', 'error', 'updated',
-    ].map((key) => [key, messages.b2b.dashboard[key]])),
+    dashboard: messages.b2b.dashboard,
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,

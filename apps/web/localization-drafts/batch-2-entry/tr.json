@@ -1846,7 +1846,29 @@
       "reportReason": "Bildirme nedeni",
       "empty": "Henüz gösterilecek bir şey yok.",
       "error": "İşlem tamamlanamadı. Sayfayı yenileyip tekrar deneyin.",
-      "updated": "İş Ağı güncellendi."
+      "updated": "İş Ağı güncellendi.",
+      "researchInvitations": "İşletme araştırması davetleri",
+      "researchInvitationDisclosure": "Katılmayı seçmeniz, platforma yalnızca işletmenizi gelecekteki araştırmalara davet etme izni verir. Her çalışma için ayrı onay gerekir. Bu tercih müşteri verilerini paylaşmaz ve anketlere erişim ya da sonuçların yayımlanması için yetki vermez.",
+      "researchOptedIn": "İşletmeniz araştırma davetleri almayı seçti.",
+      "researchOptedOut": "İşletmeniz araştırma daveti almıyor.",
+      "researchConsentConfirmation": "Platformun işletmemi gelecekteki araştırmalara davet etmesine izin veriyorum. Her çalışma için ayrı onay gerektiğini anlıyorum.",
+      "optInResearchInvitations": "Araştırma davetleri al",
+      "withdrawResearchInvitations": "Davet onayını geri çek",
+      "researchStudies": "İşletme araştırmaları",
+      "noResearchStudies": "Şu anda açık çalışma yok.",
+      "researchResponseSubmitted": "Yanıtınız gönderildi. Çalışma açık olduğu sürece yanıtınızı geri çekebilirsiniz.",
+      "withdrawResearchResponse": "Yanıtı geri çek",
+      "researchResponseWithdrawn": "Yanıtınız geri çekildi ve içerdiği cevaplar silindi.",
+      "researchStudyClosed": "Bu çalışma kapandı.",
+      "selectResearchAnswer": "Bir yanıt seçin",
+      "yes": "Evet",
+      "no": "Hayır",
+      "researchResponseConsent": "Bu işletmenin yanıtlarını bu çalışma için göndermeye onay veriyorum. Platformun yalnızca gizliliği korunmuş toplu sonuçları raporlayacağını anlıyorum.",
+      "submitResearchResponse": "Yanıtı gönder",
+      "termsHeading": "Katılım koşulları, sürüm {version}",
+      "termsConsent": "Bu katılım koşullarını okudum ve kabul ediyorum.",
+      "acceptTerms": "Koşulları kabul et",
+      "withdrawn": "Geri çekildi"
     }
   }
 }

@@ -1846,7 +1846,29 @@
       "reportReason": "Ensonga lwaki oloopa",
       "empty": "Tewali kya kulaga kati.",
       "error": "Ekyo tekisobodde kukolebwa. Ddamu okutikka olupapula ogezeeko nate.",
-      "updated": "Omukutu gwa Bizinesi guzziddwa obuggya."
+      "updated": "Omukutu gwa Bizinesi guzziddwa obuggya.",
+      "researchInvitations": "Okuyitibwa mu kunoonyereza kwa bizinesi",
+      "researchInvitationDisclosure": "Okukkiriza kino kuwa omukutu olukusa kuyita buyisi bizinesi yo mu kunoonyereza okw’omu maaso. Buli kunoonyereza kwetaaga okukkiriza okw’enjawulo. Kino tekigabana data ya bakasitoma era tekiwa lukusa okulaba ebibuuzo by’okunoonyereza oba okufulumya ebyavuddemu.",
+      "researchOptedIn": "Bizinesi yo yalonda okufuna okuyitibwa mu kunoonyereza.",
+      "researchOptedOut": "Bizinesi yo tefuna kuyitibwa mu kunoonyereza.",
+      "researchConsentConfirmation": "Nzikiriza omukutu okuyita bizinesi yange mu kunoonyereza okw’omu maaso. Ntegedde nti buli kunoonyereza kwetaaga okukkiriza okw’enjawulo.",
+      "optInResearchInvitations": "Funa okuyitibwa mu kunoonyereza",
+      "withdrawResearchInvitations": "Ggyawo okukkiriza okuyitibwa",
+      "researchStudies": "Okunoonyereza kwa bizinesi",
+      "noResearchStudies": "Tewali kunoonyereza kusangibwa kati.",
+      "researchResponseSubmitted": "Okuddamu kwo kuweerezeddwa. Osobola okukuggyayo ng’okunoonyereza kukyaliwo.",
+      "withdrawResearchResponse": "Ggyayo okuddamu kwo",
+      "researchResponseWithdrawn": "Okuddamu kwo kuggyiddwayo era eby’okuddamu ebyalimu bisanguddwa.",
+      "researchStudyClosed": "Okunoonyereza kuno kugaddwa.",
+      "selectResearchAnswer": "Londa eky’okuddamu",
+      "yes": "Yee",
+      "no": "Nedda",
+      "researchResponseConsent": "Nzikiriza okuweereza eby’okuddamu bya bizinesi eno mu kunoonyereza kuno. Ntegedde nti omukutu gujja kulaga byokka ebivudde mu kwegatta kw’eby’okuddamu nga eby’ekyama bikuumibwa.",
+      "submitResearchResponse": "Weereza okuddamu kwo",
+      "termsHeading": "Obukwakkulizo bw’okwetaba, enkyusa {version}",
+      "termsConsent": "Nsomye obukwakkulizo buno obw’okwetaba era mbukkiriza.",
+      "acceptTerms": "Kkiriza obukwakkulizo",
+      "withdrawn": "Kiggyiddwayo"
     }
   }
 }
