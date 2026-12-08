@@ -910,6 +910,26 @@
           "policyVersion": "Versi kebijakan {version}",
           "unavailable": "Status keanggotaan Anda tidak dapat dimuat saat ini.",
           "forbidden": "Status keanggotaan Anda tidak tersedia dengan akses saat ini."
+        },
+        "selfService": {
+          "distinction": "Keanggotaan dan Poin Komunitas terpisah dari akun pelanggan serta keanggotaan dan poin loyalitas Anda di setiap bisnis.",
+          "suspended": "Keanggotaan ini ditangguhkan. Anda tidak dapat mengaktifkannya kembali atau keluar sendiri.",
+          "leave": "Keluar dari Komunitas",
+          "confirmTitle": "Keluar dari Komunitas?",
+          "confirmBody": "Akun Poin Komunitas Anda akan ditutup. Saldo dan riwayat pencatatan akan disimpan. Akun pelanggan serta keanggotaan, poin, dan hadiah loyalitas Anda di setiap bisnis tidak berubah.",
+          "confirmLabel": "Saya mengonfirmasi bahwa saya ingin keluar dari Komunitas.",
+          "cancel": "Batal",
+          "confirmLeave": "Konfirmasi keluar",
+          "leaving": "Sedang keluar dari Komunitas…",
+          "operationUnavailable": "Keanggotaan Komunitas tidak tersedia untuk sementara. Muat ulang status dan coba lagi nanti.",
+          "left": "Anda telah keluar dari Komunitas. Riwayat pencatatan Anda disimpan.",
+          "retry": "Muat ulang status",
+          "errors": {
+            "confirmation": "Konfirmasikan pilihan Anda sebelum keluar.",
+            "suspended": "Keanggotaan ini ditangguhkan dan tidak dapat diubah di sini.",
+            "missing": "Keanggotaan Komunitas tidak ditemukan. Muat ulang status Anda.",
+            "unavailable": "Keberhasilan keluar tidak dapat dikonfirmasi. Coba lagi atau muat ulang status Anda."
+          }
         }
       }
     },

@@ -910,6 +910,26 @@
           "policyVersion": "Bersiyon ng patakaran {version}",
           "unavailable": "Hindi ma-load sa ngayon ang katayuan ng pagiging miyembro mo.",
           "forbidden": "Hindi mo makikita ang katayuan ng pagiging miyembro gamit ang kasalukuyan mong access."
+        },
+        "selfService": {
+          "distinction": "Hiwalay ang pagiging miyembro at mga puntos sa Komunidad sa iyong customer account at sa pagiging miyembro at mga loyalty point mo sa bawat negosyo.",
+          "suspended": "Suspendido ang pagiging miyembrong ito. Hindi mo ito maaaring buhayin muli o iwan nang mag-isa.",
+          "leave": "Umalis sa Komunidad",
+          "confirmTitle": "Aalis ka ba sa Komunidad?",
+          "confirmBody": "Isasara ang account mo sa Mga Puntos ng Komunidad. Mananatili ang iyong balanse at mga tala sa account. Hindi magbabago ang iyong customer account, ang pagiging miyembro mo sa mga loyalty program ng negosyo, o ang mga kaugnay na puntos at gantimpala.",
+          "confirmLabel": "Kinukumpirma kong nais kong umalis sa Komunidad.",
+          "cancel": "Kanselahin",
+          "confirmLeave": "Kumpirmahin ang pag-alis",
+          "leaving": "Inaalis ka sa Komunidad…",
+          "operationUnavailable": "Pansamantalang hindi available ang pagiging miyembro sa Komunidad. I-refresh ang iyong katayuan at subukan ulit mamaya.",
+          "left": "Umalis ka na sa Komunidad. Napanatili ang mga tala sa account mo.",
+          "retry": "I-refresh ang katayuan",
+          "errors": {
+            "confirmation": "Kumpirmahin ang desisyon mo bago umalis.",
+            "suspended": "Suspendido ang pagiging miyembrong ito at hindi ito mababago rito.",
+            "missing": "Walang natagpuang pagiging miyembro sa Komunidad. I-refresh ang iyong katayuan.",
+            "unavailable": "Hindi makumpirma ang pag-alis. Subukan ulit o i-refresh ang iyong katayuan."
+          }
         }
       }
     },

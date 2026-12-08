@@ -284,8 +284,14 @@ export function readEntryReview() {
     rewardWallet: messages.loyalty.customer.rewardWallet,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
-    community: Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership']
-      .map((key) => [key, messages.loyalty.customer.community[key]])),
+    community: {
+      ...Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership']
+        .map((key) => [key, messages.loyalty.customer.community[key]])),
+      selfService: Object.fromEntries([
+        'distinction', 'suspended', 'leave', 'confirmTitle', 'confirmBody', 'confirmLabel', 'cancel',
+        'confirmLeave', 'leaving', 'operationUnavailable', 'left', 'retry', 'errors',
+      ].map((key) => [key, messages.loyalty.customer.community.selfService[key]])),
+    },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,

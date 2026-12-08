@@ -910,6 +910,26 @@
           "policyVersion": "Richtlinienversion {version}",
           "unavailable": "Ihr Mitgliedsstatus konnte gerade nicht geladen werden.",
           "forbidden": "Mit Ihren aktuellen Berechtigungen ist Ihr Mitgliedsstatus nicht verfügbar."
+        },
+        "selfService": {
+          "distinction": "Community-Mitgliedschaft und Community-Punkte sind von Ihrem Kundenkonto und von der Treuemitgliedschaft und den Punkten bei jedem Unternehmen getrennt.",
+          "suspended": "Diese Mitgliedschaft ist ausgesetzt. Sie können sie nicht selbst wieder aktivieren oder beenden.",
+          "leave": "Community verlassen",
+          "confirmTitle": "Möchten Sie die Community verlassen?",
+          "confirmBody": "Ihr Community-Punktekonto wird geschlossen. Ihr Punktestand und die Buchungshistorie bleiben erhalten. Ihr Kundenkonto sowie Ihre Treuemitgliedschaften, Punkte und Prämien bei Unternehmen bleiben unverändert.",
+          "confirmLabel": "Ich bestätige, dass ich die Community verlassen möchte.",
+          "cancel": "Abbrechen",
+          "confirmLeave": "Austritt bestätigen",
+          "leaving": "Community wird verlassen …",
+          "operationUnavailable": "Die Community-Mitgliedschaft ist vorübergehend nicht verfügbar. Aktualisieren Sie Ihren Status und versuchen Sie es später erneut.",
+          "left": "Sie haben die Community verlassen. Ihre Buchungshistorie bleibt erhalten.",
+          "retry": "Status aktualisieren",
+          "errors": {
+            "confirmation": "Bestätigen Sie Ihre Entscheidung, bevor Sie austreten.",
+            "suspended": "Diese Mitgliedschaft ist ausgesetzt und kann hier nicht geändert werden.",
+            "missing": "Es wurde keine Community-Mitgliedschaft gefunden. Aktualisieren Sie Ihren Status.",
+            "unavailable": "Der Austritt konnte nicht bestätigt werden. Versuchen Sie es erneut oder aktualisieren Sie Ihren Status."
+          }
         }
       }
     },

@@ -910,6 +910,26 @@
           "policyVersion": "Toleo {version} la sera",
           "unavailable": "Hali ya uanachama wako haikuweza kupakiwa kwa sasa.",
           "forbidden": "Huwezi kuona hali ya uanachama kwa ruhusa zako za sasa."
+        },
+        "selfService": {
+          "distinction": "Uanachama na Pointi za Jumuiya ni tofauti na akaunti yako ya mteja na uanachama na pointi za uaminifu za kila biashara.",
+          "suspended": "Uanachama huu umesimamishwa. Huwezi kuurejesha au kujiondoa mwenyewe.",
+          "leave": "Ondoka kwenye Jumuiya",
+          "confirmTitle": "Unataka kuondoka kwenye Jumuiya?",
+          "confirmBody": "Akaunti yako ya Pointi za Jumuiya itafungwa. Salio lako na historia ya miamala ya pointi vitahifadhiwa. Akaunti yako ya mteja na uanachama, pointi na zawadi za uaminifu za biashara hazitabadilika.",
+          "confirmLabel": "Ninathibitisha kuwa ninataka kuondoka kwenye Jumuiya.",
+          "cancel": "Ghairi",
+          "confirmLeave": "Thibitisha kuondoka",
+          "leaving": "Unaondoka kwenye Jumuiya…",
+          "operationUnavailable": "Uanachama wa Jumuiya haupatikani kwa muda. Onyesha upya hali yako kisha ujaribu tena baadaye.",
+          "left": "Umeondoka kwenye Jumuiya. Historia ya akaunti yako imehifadhiwa.",
+          "retry": "Onyesha upya hali",
+          "errors": {
+            "confirmation": "Thibitisha uamuzi wako kabla ya kuondoka.",
+            "suspended": "Uanachama huu umesimamishwa na hauwezi kubadilishwa hapa.",
+            "missing": "Uanachama wa Jumuiya haukupatikana. Onyesha upya hali yako.",
+            "unavailable": "Haikuwezekana kuthibitisha kuwa umeondoka. Jaribu tena au onyesha upya hali yako."
+          }
         }
       }
     },

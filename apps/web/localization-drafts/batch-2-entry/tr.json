@@ -910,6 +910,26 @@
           "policyVersion": "Politika sürümü {version}",
           "unavailable": "Üyelik durumunuz şu anda yüklenemedi.",
           "forbidden": "Mevcut erişiminizle üyelik durumunuzu görüntüleyemezsiniz."
+        },
+        "selfService": {
+          "distinction": "Topluluk üyeliği ve Topluluk Puanları, müşteri hesabınızdan ve her işletmenin sadakat üyeliği ve puanlarından ayrıdır.",
+          "suspended": "Bu üyelik askıya alındı. Üyeliği kendiniz yeniden etkinleştiremez veya üyelikten ayrılamazsınız.",
+          "leave": "Topluluktan ayrıl",
+          "confirmTitle": "Topluluktan ayrılmak istiyor musunuz?",
+          "confirmBody": "Topluluk Puanı hesabınız kapanır. Bakiyeniz ve hesap geçmişiniz saklanır. Müşteri hesabınız ve işletmelerdeki sadakat üyelikleriniz, puanlarınız ve ödülleriniz değişmez.",
+          "confirmLabel": "Topluluktan ayrılmak istediğimi onaylıyorum.",
+          "cancel": "İptal",
+          "confirmLeave": "Ayrılmayı onayla",
+          "leaving": "Topluluktan ayrılınıyor…",
+          "operationUnavailable": "Topluluk üyeliği geçici olarak kullanılamıyor. Durumunuzu yenileyin ve daha sonra tekrar deneyin.",
+          "left": "Topluluktan ayrıldınız. Hesap geçmişiniz saklandı.",
+          "retry": "Durumu yenile",
+          "errors": {
+            "confirmation": "Ayrılmadan önce seçiminizi onaylayın.",
+            "suspended": "Bu üyelik askıya alındı ve burada değiştirilemez.",
+            "missing": "Topluluk üyeliği bulunamadı. Durumunuzu yenileyin.",
+            "unavailable": "Ayrılma işlemi doğrulanamadı. Tekrar deneyin veya durumunuzu yenileyin."
+          }
         }
       }
     },

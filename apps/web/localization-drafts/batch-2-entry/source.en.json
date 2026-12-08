@@ -910,6 +910,26 @@
           "policyVersion": "Policy version {version}",
           "unavailable": "Your membership status could not be loaded right now.",
           "forbidden": "Your membership status is not available with your current access."
+        },
+        "selfService": {
+          "distinction": "Community membership and Community Points are separate from your customer account and each business’s loyalty membership and points.",
+          "suspended": "This membership is suspended. You cannot reactivate or leave it yourself.",
+          "leave": "Leave Community",
+          "confirmTitle": "Leave the Community?",
+          "confirmBody": "Your Community Points account will close. Your balance and accounting history are preserved. Your customer account and business loyalty memberships, points and rewards are unchanged.",
+          "confirmLabel": "I confirm that I want to leave the Community.",
+          "cancel": "Cancel",
+          "confirmLeave": "Confirm leave",
+          "leaving": "Leaving…",
+          "operationUnavailable": "Community membership is temporarily unavailable. Refresh your status and try again later.",
+          "left": "You have left the Community. Your accounting history is preserved.",
+          "retry": "Refresh status",
+          "errors": {
+            "confirmation": "Confirm your choice before leaving.",
+            "suspended": "This membership is suspended and cannot be changed here.",
+            "missing": "No Community membership was found. Refresh your status.",
+            "unavailable": "Leaving could not be confirmed. Try again or refresh your status."
+          }
         }
       }
     },

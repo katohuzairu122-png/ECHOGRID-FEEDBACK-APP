@@ -910,6 +910,26 @@
           "policyVersion": "Enkola ey'enkyusa {version}",
           "unavailable": "Embeera y'obwammemba bwo tesobodde kulabika kati.",
           "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba mbeera ya bwammemba bwo."
+        },
+        "selfService": {
+          "distinction": "Obwammemba n'obubonero bw'Ekibiina byawukana ku akawunti yo ey'omuguzi, n'obwammemba n'obubonero bw'obwesigwa obwa buli bizinensi.",
+          "suspended": "Obwammemba buno bwayimirizibwa. Toyinza kubuzzaawo oba kubuvaamu ggwe kennyini.",
+          "leave": "Va mu Kibiina",
+          "confirmTitle": "Oyagala okuva mu Kibiina?",
+          "confirmBody": "Akawunti yo ey'Obubonero bw'Ekibiina ejja kuggalwa. Obubonero obusigadde n'ebyawandiikibwa mu kitabo kyabwo bijja kuterekebwa. Akawunti yo ey'omuguzi, obwammemba mu nteekateeka za bizinensi, obubonero n'ebirabo byabyo tebijja kukyuka.",
+          "confirmLabel": "Nkakasa nti njagala okuva mu Kibiina.",
+          "cancel": "Sazaamu",
+          "confirmLeave": "Kakasa nti ovaamu",
+          "leaving": "Ova mu Kibiina…",
+          "operationUnavailable": "Empeereza y'obwammemba mu Kibiina teriwo okumala akaseera. Kebera embeera yo nate ogezeeko oluvannyuma.",
+          "left": "Ovudde mu Kibiina. Ebyawandiikibwa mu kitabo ky'akawunti yo biterekeddwa.",
+          "retry": "Kebera embeera nate",
+          "errors": {
+            "confirmation": "Kakasa ky'osazeewo nga tonnavaamu.",
+            "suspended": "Obwammemba buno bwayimirizibwa era tebuyinza kukyusibwa wano.",
+            "missing": "Tewazuuliddwa bwammemba bwo mu Kibiina. Kebera embeera yo nate.",
+            "unavailable": "Okufuluma mu Kibiina tekukakasiddwa. Gezaako nate oba okebera embeera yo nate."
+          }
         }
       }
     },

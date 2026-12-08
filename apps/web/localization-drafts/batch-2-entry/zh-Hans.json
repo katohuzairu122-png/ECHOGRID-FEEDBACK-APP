@@ -910,6 +910,26 @@
           "policyVersion": "政策版本 {version}",
           "unavailable": "暂时无法加载您的会员状态。",
           "forbidden": "您当前的访问权限无法查看会员状态。"
+        },
+        "selfService": {
+          "distinction": "社区会员资格和社区积分独立于您的客户账户，也与各商家的会员资格和积分分开。",
+          "suspended": "此会员资格已暂停。您无法自行恢复或退出。",
+          "leave": "退出社区",
+          "confirmTitle": "要退出社区吗？",
+          "confirmBody": "您的社区积分账户将关闭。余额和记账记录将保留。您的客户账户以及各商家的会员资格、积分和奖励均不受影响。",
+          "confirmLabel": "我确认要退出社区。",
+          "cancel": "取消",
+          "confirmLeave": "确认退出",
+          "leaving": "正在退出社区…",
+          "operationUnavailable": "社区会员服务暂不可用。请刷新状态，稍后重试。",
+          "left": "您已退出社区。记账记录已保留。",
+          "retry": "刷新状态",
+          "errors": {
+            "confirmation": "请先确认您的选择，再退出。",
+            "suspended": "此会员资格已暂停，无法在此更改。",
+            "missing": "未找到社区会员资格。请刷新状态。",
+            "unavailable": "无法确认是否已退出。请重试或刷新状态。"
+          }
         }
       }
     },

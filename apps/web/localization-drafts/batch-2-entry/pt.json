@@ -910,6 +910,26 @@
           "policyVersion": "Versão da política {version}",
           "unavailable": "Não foi possível carregar o status da sua participação agora.",
           "forbidden": "O status da sua participação não está disponível com o acesso atual."
+        },
+        "selfService": {
+          "distinction": "A participação e os Pontos da Comunidade são separados da sua conta de cliente e da participação e dos pontos de fidelidade em cada empresa.",
+          "suspended": "Esta participação está suspensa. Você não pode reativá-la nem sair por conta própria.",
+          "leave": "Sair da Comunidade",
+          "confirmTitle": "Quer sair da Comunidade?",
+          "confirmBody": "Sua conta de Pontos da Comunidade será encerrada. Seu saldo e histórico contábil serão preservados. Sua conta de cliente e a participação, os pontos e as recompensas nos programas de fidelidade das empresas não mudarão.",
+          "confirmLabel": "Confirmo que quero sair da Comunidade.",
+          "cancel": "Cancelar",
+          "confirmLeave": "Confirmar saída",
+          "leaving": "Saindo da Comunidade…",
+          "operationUnavailable": "A participação na Comunidade está temporariamente indisponível. Atualize seu status e tente novamente mais tarde.",
+          "left": "Você saiu da Comunidade. Seu histórico contábil foi preservado.",
+          "retry": "Atualizar status",
+          "errors": {
+            "confirmation": "Confirme sua escolha antes de sair.",
+            "suspended": "Esta participação está suspensa e não pode ser alterada aqui.",
+            "missing": "Não encontramos uma participação na Comunidade. Atualize seu status.",
+            "unavailable": "Não foi possível confirmar a saída. Tente novamente ou atualize seu status."
+          }
         }
       }
     },
