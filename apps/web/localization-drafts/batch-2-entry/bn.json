@@ -1092,6 +1092,37 @@
               "recommendation": "সুপারিশ",
               "loyalty_journey": "লয়্যালটির যাত্রা"
             }
+          },
+          "post": {
+            "like": "পছন্দ করুন",
+            "unlike": "পছন্দ তুলে নিন",
+            "share": "শেয়ার করুন",
+            "comments": "{count, plural, one {#টি মন্তব্য} other {#টি মন্তব্য}}",
+            "commentLabel": "মন্তব্য যোগ করুন",
+            "commentPlaceholder": "মন্তব্য লিখুন",
+            "commentSend": "মন্তব্য পাঠান",
+            "more": "আরও বিকল্প",
+            "reportReason": "রিপোর্ট করার কারণ",
+            "report": "রিপোর্ট করুন",
+            "reported": "ধন্যবাদ, আমরা এটি পর্যালোচনা করব।",
+            "blockAuthor": "লেখককে ব্লক করুন",
+            "blockLabel": "{name}-কে ব্লক করুন",
+            "imageAlt": "{name} যে ছবিটি শেয়ার করেছেন",
+            "someone": "একজন গ্রাহক",
+            "sharedBy": "{name} লেখক {author}-এর পোস্ট শেয়ার করেছেন",
+            "reasons": {
+              "hate_or_harassment": "বিদ্বেষ বা হয়রানি",
+              "threats": "হুমকি",
+              "sexual_content": "যৌন বিষয়বস্তু",
+              "illegal_goods_services": "বেআইনি পণ্য বা পরিষেবা",
+              "fraud_or_scam": "জালিয়াতি বা প্রতারণা",
+              "impersonation": "অন্যের পরিচয় ধারণ",
+              "personal_data": "ব্যক্তিগত তথ্য",
+              "misleading_claim": "বিভ্রান্তিকর দাবি",
+              "competitor_disparagement": "প্রতিযোগীর নিন্দা",
+              "unsafe_link": "অনিরাপদ লিংক",
+              "spam_or_duplicate": "স্প্যাম বা পুনরাবৃত্ত বিষয়বস্তু"
+            }
           }
         }
       }

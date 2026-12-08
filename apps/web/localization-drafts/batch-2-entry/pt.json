@@ -1092,6 +1092,37 @@
               "recommendation": "Recomendação",
               "loyalty_journey": "Jornada de fidelidade"
             }
+          },
+          "post": {
+            "like": "Curtir",
+            "unlike": "Descurtir",
+            "share": "Compartilhar",
+            "comments": "{count, plural, one {# comentário} many {# comentários} other {# comentários}}",
+            "commentLabel": "Adicionar comentário",
+            "commentPlaceholder": "Escreva um comentário",
+            "commentSend": "Enviar comentário",
+            "more": "Mais opções",
+            "reportReason": "Motivo da denúncia",
+            "report": "Denunciar",
+            "reported": "Obrigado, vamos analisar a denúncia.",
+            "blockAuthor": "Bloquear autor",
+            "blockLabel": "Bloquear {name}",
+            "imageAlt": "Imagem compartilhada por {name}",
+            "someone": "Um cliente",
+            "sharedBy": "{name} compartilhou uma publicação de {author}",
+            "reasons": {
+              "hate_or_harassment": "Ódio ou assédio",
+              "threats": "Ameaças",
+              "sexual_content": "Conteúdo sexual",
+              "illegal_goods_services": "Produtos ou serviços ilegais",
+              "fraud_or_scam": "Fraude ou golpe",
+              "impersonation": "Fingir ser outra pessoa",
+              "personal_data": "Dados pessoais",
+              "misleading_claim": "Alegação enganosa",
+              "competitor_disparagement": "Depreciação de concorrente",
+              "unsafe_link": "Link inseguro",
+              "spam_or_duplicate": "Spam ou conteúdo duplicado"
+            }
           }
         }
       }

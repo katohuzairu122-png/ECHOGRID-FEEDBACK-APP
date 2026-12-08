@@ -1092,6 +1092,37 @@
               "recommendation": "Recommendation",
               "loyalty_journey": "Loyalty journey"
             }
+          },
+          "post": {
+            "like": "Like",
+            "unlike": "Unlike",
+            "share": "Share",
+            "comments": "{count, plural, one {# comment} other {# comments}}",
+            "commentLabel": "Add a comment",
+            "commentPlaceholder": "Write a comment",
+            "commentSend": "Comment",
+            "more": "More",
+            "reportReason": "Reason for reporting",
+            "report": "Report",
+            "reported": "Thanks, we will review it.",
+            "blockAuthor": "Block author",
+            "blockLabel": "Block {name}",
+            "imageAlt": "Picture shared by {name}",
+            "someone": "A customer",
+            "sharedBy": "{name} shared a post by {author}",
+            "reasons": {
+              "hate_or_harassment": "Hate or harassment",
+              "threats": "Threats",
+              "sexual_content": "Sexual content",
+              "illegal_goods_services": "Illegal goods or services",
+              "fraud_or_scam": "Fraud or scam",
+              "impersonation": "Impersonation",
+              "personal_data": "Personal data",
+              "misleading_claim": "Misleading claim",
+              "competitor_disparagement": "Disparaging a competitor",
+              "unsafe_link": "Unsafe link",
+              "spam_or_duplicate": "Spam or duplicate"
+            }
           }
         }
       }

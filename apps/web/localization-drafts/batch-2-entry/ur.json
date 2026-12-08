@@ -1092,6 +1092,37 @@
               "recommendation": "سفارش",
               "loyalty_journey": "لائلٹی کا سفر"
             }
+          },
+          "post": {
+            "like": "پسند کریں",
+            "unlike": "پسند واپس لیں",
+            "share": "شیئر کریں",
+            "comments": "{count, plural, one {# تبصرہ} other {# تبصرے}}",
+            "commentLabel": "تبصرہ شامل کریں",
+            "commentPlaceholder": "تبصرہ لکھیں",
+            "commentSend": "تبصرہ بھیجیں",
+            "more": "مزید اختیارات",
+            "reportReason": "رپورٹ کرنے کی وجہ",
+            "report": "رپورٹ کریں",
+            "reported": "شکریہ، ہم اس کا جائزہ لیں گے۔",
+            "blockAuthor": "لکھنے والے کو بلاک کریں",
+            "blockLabel": "{name} کو بلاک کریں",
+            "imageAlt": "{name} کی شیئر کی ہوئی تصویر",
+            "someone": "ایک گاہک",
+            "sharedBy": "{name} نے {author} کی پوسٹ شیئر کی",
+            "reasons": {
+              "hate_or_harassment": "نفرت یا ہراسانی",
+              "threats": "دھمکیاں",
+              "sexual_content": "جنسی مواد",
+              "illegal_goods_services": "غیر قانونی اشیا یا خدمات",
+              "fraud_or_scam": "دھوکا دہی یا فراڈ",
+              "impersonation": "کسی اور کی شناخت استعمال کرنا",
+              "personal_data": "ذاتی معلومات",
+              "misleading_claim": "گمراہ کن دعویٰ",
+              "competitor_disparagement": "حریف کو بدنام کرنا",
+              "unsafe_link": "غیر محفوظ لنک",
+              "spam_or_duplicate": "اسپیم یا دہرایا گیا مواد"
+            }
           }
         }
       }

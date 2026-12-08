@@ -1092,6 +1092,37 @@
               "recommendation": "Okuteesa ku kirungi",
               "loyalty_journey": "Olugendo mu nteekateeka y’obwesigwa"
             }
+          },
+          "post": {
+            "like": "Yagala",
+            "unlike": "Ggyawo akabonero k’okwagala",
+            "share": "Gabana",
+            "comments": "{count, plural, one {Endowooza #} other {Endowooza #}}",
+            "commentLabel": "Yongerako endowooza",
+            "commentPlaceholder": "Wandiika endowooza",
+            "commentSend": "Sindika endowooza",
+            "more": "Ebirala",
+            "reportReason": "Ensonga lwaki oloopa",
+            "report": "Loopa",
+            "reported": "Webale, tujja kukyekebejja.",
+            "blockAuthor": "Ziyiza omuwandiisi",
+            "blockLabel": "Ziyiza {name}",
+            "imageAlt": "Ekifaananyi {name} kye yagabanye",
+            "someone": "Omuguzi omu",
+            "sharedBy": "{name} agabanye ekiwandiiko kya {author}",
+            "reasons": {
+              "hate_or_harassment": "Obukyayi oba okutulugunya",
+              "threats": "Okutiisatiisa",
+              "sexual_content": "Ebirimu eby’okwegatta",
+              "illegal_goods_services": "Ebintu oba obuweereza obumenya amateeka",
+              "fraud_or_scam": "Obufere oba okulimba",
+              "impersonation": "Okwefuula omuntu omulala",
+              "personal_data": "Ebikwata ku muntu ku bubwe",
+              "misleading_claim": "Ebigambo ebibuzaabuza",
+              "competitor_disparagement": "Okuvvoola omuvuganya mu busuubuzi",
+              "unsafe_link": "Link etali ya bukuumi",
+              "spam_or_duplicate": "Obubaka obuteetaagibwa oba ebiddiddwamu"
+            }
           }
         }
       }

@@ -1092,6 +1092,37 @@
               "recommendation": "Pendekezo",
               "loyalty_journey": "Safari ya uaminifu"
             }
+          },
+          "post": {
+            "like": "Penda",
+            "unlike": "Ondoa alama ya kupenda",
+            "share": "Shiriki",
+            "comments": "{count, plural, one {Maoni #} other {Maoni #}}",
+            "commentLabel": "Ongeza maoni",
+            "commentPlaceholder": "Andika maoni",
+            "commentSend": "Tuma maoni",
+            "more": "Chaguo zaidi",
+            "reportReason": "Sababu ya kuripoti",
+            "report": "Ripoti",
+            "reported": "Asante, tutaikagua.",
+            "blockAuthor": "Mzuie mwandishi",
+            "blockLabel": "Mzuie {name}",
+            "imageAlt": "Picha iliyoshirikiwa na {name}",
+            "someone": "Mteja mmoja",
+            "sharedBy": "{name} ameshiriki chapisho la {author}",
+            "reasons": {
+              "hate_or_harassment": "Chuki au unyanyasaji",
+              "threats": "Vitisho",
+              "sexual_content": "Maudhui ya kingono",
+              "illegal_goods_services": "Bidhaa au huduma haramu",
+              "fraud_or_scam": "Ulaghai au utapeli",
+              "impersonation": "Kujifanya kuwa mtu mwingine",
+              "personal_data": "Taarifa binafsi",
+              "misleading_claim": "Dai la kupotosha",
+              "competitor_disparagement": "Kumchafua mshindani",
+              "unsafe_link": "Kiungo kisicho salama",
+              "spam_or_duplicate": "Ujumbe taka au maudhui yaliyorudiwa"
+            }
           }
         }
       }

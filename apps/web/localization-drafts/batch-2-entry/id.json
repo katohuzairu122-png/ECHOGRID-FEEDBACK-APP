@@ -1092,6 +1092,37 @@
               "recommendation": "Rekomendasi",
               "loyalty_journey": "Perjalanan loyalitas"
             }
+          },
+          "post": {
+            "like": "Sukai",
+            "unlike": "Batalkan suka",
+            "share": "Bagikan",
+            "comments": "{count, plural, other {# komentar}}",
+            "commentLabel": "Tambahkan komentar",
+            "commentPlaceholder": "Tulis komentar",
+            "commentSend": "Kirim komentar",
+            "more": "Opsi lainnya",
+            "reportReason": "Alasan pelaporan",
+            "report": "Laporkan",
+            "reported": "Terima kasih, laporan ini akan kami tinjau.",
+            "blockAuthor": "Blokir penulis",
+            "blockLabel": "Blokir {name}",
+            "imageAlt": "Gambar yang dibagikan oleh {name}",
+            "someone": "Seorang pelanggan",
+            "sharedBy": "{name} membagikan postingan dari {author}",
+            "reasons": {
+              "hate_or_harassment": "Kebencian atau pelecehan",
+              "threats": "Ancaman",
+              "sexual_content": "Konten seksual",
+              "illegal_goods_services": "Barang atau jasa ilegal",
+              "fraud_or_scam": "Kecurangan atau penipuan",
+              "impersonation": "Menyamar sebagai orang lain",
+              "personal_data": "Data pribadi",
+              "misleading_claim": "Klaim menyesatkan",
+              "competitor_disparagement": "Menjelekkan pesaing",
+              "unsafe_link": "Tautan tidak aman",
+              "spam_or_duplicate": "Spam atau konten duplikat"
+            }
           }
         }
       }

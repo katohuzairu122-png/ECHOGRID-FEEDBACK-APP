@@ -1092,6 +1092,37 @@
               "recommendation": "Empfehlung",
               "loyalty_journey": "Erfahrungen mit Treueprogrammen"
             }
+          },
+          "post": {
+            "like": "Gefällt mir",
+            "unlike": "„Gefällt mir“ zurücknehmen",
+            "share": "Teilen",
+            "comments": "{count, plural, one {# Kommentar} other {# Kommentare}}",
+            "commentLabel": "Kommentar hinzufügen",
+            "commentPlaceholder": "Kommentar schreiben",
+            "commentSend": "Kommentar senden",
+            "more": "Weitere Optionen",
+            "reportReason": "Grund für die Meldung",
+            "report": "Melden",
+            "reported": "Danke, wir prüfen die Meldung.",
+            "blockAuthor": "Verfasser blockieren",
+            "blockLabel": "{name} blockieren",
+            "imageAlt": "Von {name} geteiltes Bild",
+            "someone": "Eine Person aus der Kundschaft",
+            "sharedBy": "{name} hat einen Beitrag von {author} geteilt",
+            "reasons": {
+              "hate_or_harassment": "Hass oder Belästigung",
+              "threats": "Drohungen",
+              "sexual_content": "Sexuelle Inhalte",
+              "illegal_goods_services": "Illegale Waren oder Dienstleistungen",
+              "fraud_or_scam": "Betrug oder Betrugsversuch",
+              "impersonation": "Vortäuschen einer fremden Identität",
+              "personal_data": "Personenbezogene Daten",
+              "misleading_claim": "Irreführende Behauptung",
+              "competitor_disparagement": "Herabwürdigung eines Mitbewerbers",
+              "unsafe_link": "Unsicherer Link",
+              "spam_or_duplicate": "Spam oder doppelter Inhalt"
+            }
           }
         }
       }

@@ -69,6 +69,9 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${community}.social.post.comments`, 'countPlural'],
+  ...['blockLabel', 'imageAlt'].map((key) => [`${community}.social.post.${key}`, 'name']),
+  [`${community}.social.post.sharedBy`, ['name', 'author']],
   ...['followLabel', 'unfollowLabel', 'blockLabel'].map((key) => [`${community}.social.people.${key}`, 'name']),
   [`${community}.feed.publishedOn`, 'date'],
   ...['followLabel', 'unfollowLabel'].map((key) => [`${community}.feed.${key}`, 'name']),
@@ -308,6 +311,7 @@ export function readEntryReview() {
         people: messages.loyalty.customer.community.social.people,
         errors: messages.loyalty.customer.community.social.errors,
         compose: messages.loyalty.customer.community.social.compose,
+        post: messages.loyalty.customer.community.social.post,
       },
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
@@ -429,7 +433,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       };
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15' };
-        const example = labels[arg] ?? fmt.format(values[arg]);
+        const example = key === 'social.post.sharedBy' && prefix === community
+          ? (arg === 'author' ? 'Jordan Example' : 'Casey Example')
+          : (labels[arg] ?? fmt.format(values[arg]));
         sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
       }
     }
@@ -439,6 +445,8 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
     } else if (prefix === community && key.startsWith('social.people.') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Alex Example</bdi>');
+    } else if (prefix === community && key.startsWith('social.post.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Jordan Example</bdi>');
     } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }

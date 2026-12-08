@@ -1092,6 +1092,37 @@
               "recommendation": "Рекомендация",
               "loyalty_journey": "Опыт участия в программе лояльности"
             }
+          },
+          "post": {
+            "like": "Нравится",
+            "unlike": "Убрать отметку «Нравится»",
+            "share": "Поделиться",
+            "comments": "{count, plural, one {# комментарий} few {# комментария} many {# комментариев} other {# комментария}}",
+            "commentLabel": "Добавить комментарий",
+            "commentPlaceholder": "Напишите комментарий",
+            "commentSend": "Отправить комментарий",
+            "more": "Другие действия",
+            "reportReason": "Причина жалобы",
+            "report": "Пожаловаться",
+            "reported": "Спасибо, мы рассмотрим жалобу.",
+            "blockAuthor": "Заблокировать автора",
+            "blockLabel": "Заблокировать {name}",
+            "imageAlt": "Изображение от {name}",
+            "someone": "Один из клиентов",
+            "sharedBy": "{name} делится публикацией автора {author}",
+            "reasons": {
+              "hate_or_harassment": "Ненависть или травля",
+              "threats": "Угрозы",
+              "sexual_content": "Сексуальный контент",
+              "illegal_goods_services": "Незаконные товары или услуги",
+              "fraud_or_scam": "Мошенничество или обман",
+              "impersonation": "Выдача себя за другого",
+              "personal_data": "Персональные данные",
+              "misleading_claim": "Вводящее в заблуждение утверждение",
+              "competitor_disparagement": "Дискредитация конкурента",
+              "unsafe_link": "Небезопасная ссылка",
+              "spam_or_duplicate": "Спам или дублирование"
+            }
           }
         }
       }

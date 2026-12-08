@@ -1092,6 +1092,37 @@
               "recommendation": "Rekomendasyon",
               "loyalty_journey": "Karanasan sa loyalty program"
             }
+          },
+          "post": {
+            "like": "Mag-like",
+            "unlike": "Alisin ang like",
+            "share": "Ibahagi",
+            "comments": "{count, plural, one {# komento} other {# na komento}}",
+            "commentLabel": "Magdagdag ng komento",
+            "commentPlaceholder": "Sumulat ng komento",
+            "commentSend": "Ipadala ang komento",
+            "more": "Iba pang opsyon",
+            "reportReason": "Dahilan ng pag-uulat",
+            "report": "Iulat",
+            "reported": "Salamat. Susuriin namin ito.",
+            "blockAuthor": "I-block ang may-akda",
+            "blockLabel": "I-block si {name}",
+            "imageAlt": "Larawang ibinahagi ni {name}",
+            "someone": "Isang customer",
+            "sharedBy": "Ibinahagi ni {name} ang post ni {author}",
+            "reasons": {
+              "hate_or_harassment": "Poot o panliligalig",
+              "threats": "Mga pagbabanta",
+              "sexual_content": "Seksuwal na nilalaman",
+              "illegal_goods_services": "Ilegal na produkto o serbisyo",
+              "fraud_or_scam": "Pandaraya o panloloko",
+              "impersonation": "Pagpapanggap bilang ibang tao",
+              "personal_data": "Personal na impormasyon",
+              "misleading_claim": "Mapanlinlang na pahayag",
+              "competitor_disparagement": "Pananira sa kakumpitensya",
+              "unsafe_link": "Hindi ligtas na link",
+              "spam_or_duplicate": "Spam o paulit-ulit na nilalaman"
+            }
           }
         }
       }

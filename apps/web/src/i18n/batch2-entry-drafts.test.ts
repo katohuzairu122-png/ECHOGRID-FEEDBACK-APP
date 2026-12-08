@@ -13,7 +13,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1343\/\d+ source keys each; 16116 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1370\/\d+ source keys each; 16440 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -493,6 +493,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(bad).toHaveLength(2);
   });
 
+  it('preserves comment plurals and distinct sharer and author placeholders', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(comments,sharedBy,blockLabel,imageAlt)=>({loyalty:{customer:{community:{social:{post:{comments,sharedBy,blockLabel,imageAlt}}}}}});
+      const source=doc('{count, plural, one {# comment} other {# comments}}','{name} shared a post by {author}','Block {name}','Picture shared by {name}');
+      const plural='{count, plural, one {# комментарий} few {# комментария} many {# комментариев} other {# комментария}}';
+      const good=validateDraft('ru',doc(plural,'Публикацией автора {author} делится {name}','Заблокировать {name}','Изображение от {name}'),source);
+      const bad=validateDraft('ru',doc(plural.replace('few {# комментария} ',''),'{name} делится публикацией {name}','Заблокировать','Изображение'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    expect(bad).toEqual(['comments', 'sharedBy', 'blockLabel', 'imageAlt']
+      .map((key) => `ru:loyalty.customer.community.social.post.${key}: invalid structured message`));
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -501,7 +518,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1343);
+    expect(coverage.translated).toBe(12 * 1370);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -524,7 +541,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:activity|about|sections)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.feed.'))).toBe(false);
-    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.social\.(?:people|profile|errors|compose)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.social\.(?:people|profile|errors|compose|post)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

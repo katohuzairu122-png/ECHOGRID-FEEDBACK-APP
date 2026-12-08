@@ -1092,6 +1092,37 @@
               "recommendation": "सिफ़ारिश",
               "loyalty_journey": "लॉयल्टी का सफ़र"
             }
+          },
+          "post": {
+            "like": "पसंद करें",
+            "unlike": "पसंद हटाएँ",
+            "share": "शेयर करें",
+            "comments": "{count, plural, one {# टिप्पणी} other {# टिप्पणियाँ}}",
+            "commentLabel": "टिप्पणी जोड़ें",
+            "commentPlaceholder": "टिप्पणी लिखें",
+            "commentSend": "टिप्पणी भेजें",
+            "more": "और विकल्प",
+            "reportReason": "रिपोर्ट करने की वजह",
+            "report": "रिपोर्ट करें",
+            "reported": "धन्यवाद, हम इसकी समीक्षा करेंगे।",
+            "blockAuthor": "लेखक को ब्लॉक करें",
+            "blockLabel": "{name} को ब्लॉक करें",
+            "imageAlt": "{name} की शेयर की हुई तस्वीर",
+            "someone": "एक ग्राहक",
+            "sharedBy": "{name} ने {author} की पोस्ट शेयर की",
+            "reasons": {
+              "hate_or_harassment": "नफ़रत या उत्पीड़न",
+              "threats": "धमकियाँ",
+              "sexual_content": "यौन सामग्री",
+              "illegal_goods_services": "गैरकानूनी सामान या सेवाएँ",
+              "fraud_or_scam": "धोखाधड़ी या ठगी",
+              "impersonation": "किसी और की पहचान का इस्तेमाल",
+              "personal_data": "व्यक्तिगत जानकारी",
+              "misleading_claim": "भ्रामक दावा",
+              "competitor_disparagement": "प्रतिस्पर्धी को बदनाम करना",
+              "unsafe_link": "असुरक्षित लिंक",
+              "spam_or_duplicate": "स्पैम या दोहराई गई सामग्री"
+            }
           }
         }
       }

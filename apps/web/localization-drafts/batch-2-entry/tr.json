@@ -1092,6 +1092,37 @@
               "recommendation": "Öneri",
               "loyalty_journey": "Sadakat yolculuğu"
             }
+          },
+          "post": {
+            "like": "Beğen",
+            "unlike": "Beğeniyi kaldır",
+            "share": "Paylaş",
+            "comments": "{count, plural, one {# yorum} other {# yorum}}",
+            "commentLabel": "Yorum ekle",
+            "commentPlaceholder": "Yorum yaz",
+            "commentSend": "Yorumu gönder",
+            "more": "Diğer seçenekler",
+            "reportReason": "Bildirme nedeni",
+            "report": "Bildir",
+            "reported": "Teşekkürler, bunu inceleyeceğiz.",
+            "blockAuthor": "Yazarı engelle",
+            "blockLabel": "{name} adlı kişiyi engelle",
+            "imageAlt": "{name} tarafından paylaşılan görsel",
+            "someone": "Bir müşteri",
+            "sharedBy": "{name}, {author} adlı kişinin gönderisini paylaştı",
+            "reasons": {
+              "hate_or_harassment": "Nefret veya taciz",
+              "threats": "Tehdit",
+              "sexual_content": "Cinsel içerik",
+              "illegal_goods_services": "Yasa dışı mal veya hizmetler",
+              "fraud_or_scam": "Sahtecilik veya dolandırıcılık",
+              "impersonation": "Başkasının kimliğine bürünme",
+              "personal_data": "Kişisel veriler",
+              "misleading_claim": "Yanıltıcı iddia",
+              "competitor_disparagement": "Rakibi karalama",
+              "unsafe_link": "Güvenli olmayan bağlantı",
+              "spam_or_duplicate": "Spam veya yinelenen içerik"
+            }
           }
         }
       }

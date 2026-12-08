@@ -1092,6 +1092,37 @@
               "recommendation": "推荐",
               "loyalty_journey": "会员忠诚度历程"
             }
+          },
+          "post": {
+            "like": "点赞",
+            "unlike": "取消点赞",
+            "share": "分享",
+            "comments": "{count, plural, other {# 条评论}}",
+            "commentLabel": "添加评论",
+            "commentPlaceholder": "撰写评论",
+            "commentSend": "发送评论",
+            "more": "更多选项",
+            "reportReason": "举报原因",
+            "report": "举报",
+            "reported": "谢谢，我们会审核这条举报。",
+            "blockAuthor": "屏蔽作者",
+            "blockLabel": "屏蔽 {name}",
+            "imageAlt": "{name} 分享的图片",
+            "someone": "一位顾客",
+            "sharedBy": "{name} 分享了 {author} 的帖子",
+            "reasons": {
+              "hate_or_harassment": "仇恨或骚扰",
+              "threats": "威胁",
+              "sexual_content": "性相关内容",
+              "illegal_goods_services": "非法商品或服务",
+              "fraud_or_scam": "欺诈或诈骗",
+              "impersonation": "冒充他人",
+              "personal_data": "个人信息",
+              "misleading_claim": "误导性声明",
+              "competitor_disparagement": "贬损竞争对手",
+              "unsafe_link": "不安全的链接",
+              "spam_or_duplicate": "垃圾或重复内容"
+            }
           }
         }
       }
