@@ -19,6 +19,22 @@ def query(sql):
     ).strip()
 
 
+def check_table(table, snapshot):
+    schema = snapshot["tables"][f"public.{table}"]
+    columns = set(query(f"SELECT attname FROM pg_attribute WHERE attrelid='public.{table}'::regclass AND attnum>0 AND NOT attisdropped").splitlines())
+    expected = set(schema["columns"])
+    if columns != expected:
+        raise RuntimeError(f"Column mismatch on {table}: {columns ^ expected}")
+    indexes = set(query(f"SELECT indexname FROM pg_indexes WHERE schemaname='public' AND tablename='{table}'").splitlines())
+    if not set(schema["indexes"]).issubset(indexes):
+        raise RuntimeError(f"Missing index on {table}")
+    constraints = set(query(f"SELECT conname FROM pg_constraint WHERE conrelid='public.{table}'::regclass AND convalidated").splitlines())
+    for kind in ("foreignKeys", "checkConstraints", "compositePrimaryKeys", "uniqueConstraints"):
+        # PostgreSQL identifiers are limited to 63 bytes. These names are ASCII.
+        if any(name[:63] not in constraints for name in schema.get(kind, {})):
+            raise RuntimeError(f"Missing {kind} on {table}")
+
+
 def main():
     if os.environ.get("DATABASE_URL") != DATABASE or os.environ.get("GITHUB_ACTIONS") != "true":
         raise RuntimeError("This gate requires the disposable GitHub Actions service")
@@ -41,9 +57,10 @@ def main():
             ledger = query("SELECT count(*) OVER (), created_at, hash FROM drizzle.__drizzle_migrations ORDER BY id DESC LIMIT 1")
             if ledger != f"{length}|{entry['when']}|{digest}":
                 raise RuntimeError(f"Ledger mismatch after {tag}")
-            for table in TAGS.get(tag, []):
-                if query(f"SELECT to_regclass('public.{table}') IS NOT NULL") != "t":
-                    raise RuntimeError(f"Missing {table} after {tag}")
+            if tag in TAGS:
+                snapshot = json.loads(Path(f"drizzle/meta/{tag[:4]}_snapshot.json").read_text())
+                for table in TAGS[tag]:
+                    check_table(table, snapshot)
             print(f"Verified {tag} at ledger length {length}", flush=True)
     finally:
         journal.write_bytes(original)
