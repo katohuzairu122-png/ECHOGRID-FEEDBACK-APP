@@ -1869,6 +1869,37 @@
       "termsConsent": "Ich habe diese Teilnahmebedingungen gelesen und stimme ihnen zu.",
       "acceptTerms": "Bedingungen annehmen",
       "withdrawn": "Zurückgezogen"
+    },
+    "conversation": {
+      "self": "Sie",
+      "partner": "Partnerunternehmen",
+      "withdrawnStatus": "Zurückgezogen",
+      "title": "Arbeitsbereich für Partnerschaften",
+      "messages": "Nachrichten",
+      "send": "Nachricht senden",
+      "message": "Nachricht schreiben",
+      "proposals": "Vorschläge zur Zusammenarbeit",
+      "proposalTitle": "Titel des Vorschlags",
+      "proposalDescription": "Beschreiben Sie eine unverbindliche Idee zur Zusammenarbeit. Geben Sie keine Preise, Kundeninformationen oder finanziellen Verpflichtungen an.",
+      "createProposal": "Vorschlag teilen",
+      "respond": "Antworten",
+      "withdraw": "Zurückziehen",
+      "accepted": "Als unverbindliche Interessensbekundung angenommen",
+      "partnerMarketingConsent": "Interesse an Marketing mit dem Partnerunternehmen",
+      "partnerMarketingDisclosure": "Hier wird lediglich Interesse an nicht finanziellen Marketingvorschlägen mit diesem Partnerunternehmen erfasst. Es werden keine Kunden- oder Empfängerdaten geteilt. Die Einstellung erlaubt weder gezielte Kundenansprache noch die Veröffentlichung einer Kampagne oder externen Versand. Jede künftige Kampagne muss gesondert geprüft und genehmigt werden.",
+      "partnerMarketingOptedIn": "Ihr Unternehmen hat sich dafür entschieden, nicht finanzielle Marketingvorschläge von diesem Partnerunternehmen zu erhalten.",
+      "partnerMarketingOptedOut": "Ihr Unternehmen hat sich nicht für Marketingvorschläge des Partnerunternehmens angemeldet.",
+      "campaignDeliveryDisabled": "Das Erstellen und Versenden von Kampagnen ist deaktiviert.",
+      "partnerMarketingConsentConfirmation": "Ich bin damit einverstanden, nicht finanzielle Marketingvorschläge von diesem Partnerunternehmen zu erhalten. Mir ist bewusst, dass dies weder Kampagnen noch den Kontakt zu Kunden erlaubt.",
+      "optInPartnerMarketing": "Marketingvorschläge vom Partnerunternehmen erhalten",
+      "withdrawPartnerMarketingConsent": "Einwilligung zum Partner-Marketing widerrufen",
+      "declined": "Abgelehnt",
+      "pending": "Antwort ausstehend",
+      "empty": "Noch keine Nachrichten oder Vorschläge.",
+      "error": "Die Aktion konnte nicht abgeschlossen werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "loadOlderMessages": "Ältere Nachrichten laden",
+      "previousPage": "Vorherige Seite",
+      "nextPage": "Nächste Seite"
     }
   }
 }

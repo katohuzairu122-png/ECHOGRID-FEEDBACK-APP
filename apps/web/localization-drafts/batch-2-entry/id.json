@@ -1869,6 +1869,37 @@
       "termsConsent": "Saya telah membaca dan menyetujui ketentuan partisipasi ini.",
       "acceptTerms": "Setujui ketentuan",
       "withdrawn": "Telah ditarik"
+    },
+    "conversation": {
+      "self": "Anda",
+      "partner": "Mitra",
+      "withdrawnStatus": "Telah ditarik",
+      "title": "Ruang kerja kemitraan",
+      "messages": "Pesan",
+      "send": "Kirim pesan",
+      "message": "Tulis pesan",
+      "proposals": "Usulan kolaborasi",
+      "proposalTitle": "Judul usulan",
+      "proposalDescription": "Jelaskan gagasan kolaborasi yang tidak mengikat. Jangan sertakan harga, informasi pelanggan, atau komitmen keuangan.",
+      "createProposal": "Bagikan usulan",
+      "respond": "Tanggapi",
+      "withdraw": "Tarik",
+      "accepted": "Diterima sebagai pernyataan minat yang tidak mengikat",
+      "partnerMarketingConsent": "Minat pemasaran bersama mitra",
+      "partnerMarketingDisclosure": "Pengaturan ini hanya mencatat minat terhadap usulan pemasaran nonkeuangan bersama mitra ini. Ini tidak membagikan data pelanggan atau penerima dan tidak mengizinkan penargetan pelanggan, publikasi kampanye, atau pengiriman keluar platform. Kampanye di masa mendatang memerlukan peninjauan dan persetujuan tersendiri.",
+      "partnerMarketingOptedIn": "Bisnis Anda memilih menerima usulan pemasaran nonkeuangan dari mitra ini.",
+      "partnerMarketingOptedOut": "Bisnis Anda tidak memilih menerima usulan pemasaran dari mitra.",
+      "campaignDeliveryDisabled": "Pembuatan dan pengiriman kampanye dinonaktifkan.",
+      "partnerMarketingConsentConfirmation": "Saya setuju untuk menerima usulan pemasaran nonkeuangan dari mitra ini. Saya memahami bahwa ini tidak mengizinkan kampanye atau kontak dengan pelanggan.",
+      "optInPartnerMarketing": "Terima usulan pemasaran dari mitra",
+      "withdrawPartnerMarketingConsent": "Tarik persetujuan pemasaran bersama mitra",
+      "declined": "Ditolak",
+      "pending": "Menunggu tanggapan",
+      "empty": "Belum ada pesan atau usulan.",
+      "error": "Tindakan itu tidak dapat diselesaikan. Muat ulang halaman dan coba lagi.",
+      "loadOlderMessages": "Muat pesan yang lebih lama",
+      "previousPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya"
     }
   }
 }

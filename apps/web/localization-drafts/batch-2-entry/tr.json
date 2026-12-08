@@ -1869,6 +1869,37 @@
       "termsConsent": "Bu katılım koşullarını okudum ve kabul ediyorum.",
       "acceptTerms": "Koşulları kabul et",
       "withdrawn": "Geri çekildi"
+    },
+    "conversation": {
+      "self": "Siz",
+      "partner": "Ortak",
+      "withdrawnStatus": "Geri çekildi",
+      "title": "Ortaklık çalışma alanı",
+      "messages": "Mesajlar",
+      "send": "Mesaj gönder",
+      "message": "Mesaj yaz",
+      "proposals": "İş birliği önerileri",
+      "proposalTitle": "Öneri başlığı",
+      "proposalDescription": "Bağlayıcı olmayan bir iş birliği fikrini açıklayın. Fiyat, müşteri bilgisi veya mali taahhüt eklemeyin.",
+      "createProposal": "Öneriyi paylaş",
+      "respond": "Yanıtla",
+      "withdraw": "Geri çek",
+      "accepted": "Bağlayıcı olmayan bir ilgi beyanı olarak kabul edildi",
+      "partnerMarketingConsent": "Ortakla pazarlama iş birliğine ilgi",
+      "partnerMarketingDisclosure": "Bu, yalnızca bu ortakla finansal olmayan pazarlama önerilerine ilginizi kaydeder. Müşteri veya alıcı verilerini paylaşmaz; müşterileri hedeflemeye, kampanya yayımlamaya veya platform dışına gönderim yapmaya izin vermez. Gelecekteki her kampanya ayrı inceleme ve onay gerektirir.",
+      "partnerMarketingOptedIn": "İşletmeniz bu ortaktan finansal olmayan pazarlama önerileri almayı seçti.",
+      "partnerMarketingOptedOut": "İşletmeniz ortaktan pazarlama önerileri almayı seçmedi.",
+      "campaignDeliveryDisabled": "Kampanya oluşturma ve gönderme devre dışı.",
+      "partnerMarketingConsentConfirmation": "Bu ortaktan finansal olmayan pazarlama önerileri almayı kabul ediyorum. Bunun kampanyalara veya müşterilerle iletişime izin vermediğini anlıyorum.",
+      "optInPartnerMarketing": "Ortaktan pazarlama önerileri al",
+      "withdrawPartnerMarketingConsent": "Ortak pazarlama onayını geri çek",
+      "declined": "Reddedildi",
+      "pending": "Yanıt bekleniyor",
+      "empty": "Henüz mesaj veya öneri yok.",
+      "error": "İşlem tamamlanamadı. Sayfayı yenileyip tekrar deneyin.",
+      "loadOlderMessages": "Eski mesajları yükle",
+      "previousPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa"
     }
   }
 }

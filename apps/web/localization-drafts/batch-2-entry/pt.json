@@ -1869,6 +1869,37 @@
       "termsConsent": "Li e concordo com estes termos de participação.",
       "acceptTerms": "Aceitar os termos",
       "withdrawn": "Retirado"
+    },
+    "conversation": {
+      "self": "Você",
+      "partner": "Parceiro",
+      "withdrawnStatus": "Retirada",
+      "title": "Espaço de trabalho da parceria",
+      "messages": "Mensagens",
+      "send": "Enviar mensagem",
+      "message": "Escreva uma mensagem",
+      "proposals": "Propostas de colaboração",
+      "proposalTitle": "Título da proposta",
+      "proposalDescription": "Descreva uma ideia de colaboração sem compromisso. Não inclua preços, informações de clientes nem compromissos financeiros.",
+      "createProposal": "Compartilhar proposta",
+      "respond": "Responder",
+      "withdraw": "Retirar",
+      "accepted": "Aceita como manifestação de interesse sem compromisso",
+      "partnerMarketingConsent": "Interesse em marketing com o parceiro",
+      "partnerMarketingDisclosure": "Isso registra apenas interesse em propostas de marketing não financeiras com este parceiro. Não compartilha dados de clientes ou destinatários, nem autoriza segmentar clientes, publicar campanhas ou enviá-las externamente. Qualquer campanha futura exige análise e aprovação separadas.",
+      "partnerMarketingOptedIn": "Sua empresa optou por receber propostas de marketing não financeiras deste parceiro.",
+      "partnerMarketingOptedOut": "Sua empresa não optou por receber propostas de marketing do parceiro.",
+      "campaignDeliveryDisabled": "A criação e o envio de campanhas estão desativados.",
+      "partnerMarketingConsentConfirmation": "Concordo em receber propostas de marketing não financeiras deste parceiro. Entendo que isso não autoriza campanhas nem contato com clientes.",
+      "optInPartnerMarketing": "Receber propostas de marketing do parceiro",
+      "withdrawPartnerMarketingConsent": "Retirar o consentimento para marketing com o parceiro",
+      "declined": "Recusada",
+      "pending": "Aguardando resposta",
+      "empty": "Ainda não há mensagens nem propostas.",
+      "error": "Não foi possível concluir a ação. Atualize a página e tente novamente.",
+      "loadOlderMessages": "Carregar mensagens anteriores",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página"
     }
   }
 }

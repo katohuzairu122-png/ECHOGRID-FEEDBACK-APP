@@ -1869,6 +1869,37 @@
       "termsConsent": "Nimesoma na kukubali masharti haya ya kushiriki.",
       "acceptTerms": "Kubali masharti",
       "withdrawn": "Imeondolewa"
+    },
+    "conversation": {
+      "self": "Wewe",
+      "partner": "Mshirika",
+      "withdrawnStatus": "Imeondolewa",
+      "title": "Eneo la kazi la ushirikiano",
+      "messages": "Ujumbe",
+      "send": "Tuma ujumbe",
+      "message": "Andika ujumbe",
+      "proposals": "Mapendekezo ya ushirikiano",
+      "proposalTitle": "Kichwa cha pendekezo",
+      "proposalDescription": "Eleza wazo la ushirikiano lisiloleta wajibu. Usijumuishe bei, taarifa za wateja au ahadi za kifedha.",
+      "createProposal": "Shiriki pendekezo",
+      "respond": "Jibu",
+      "withdraw": "Ondoa",
+      "accepted": "Imekubaliwa kama ishara ya kuvutiwa bila wajibu",
+      "partnerMarketingConsent": "Nia ya masoko na mshirika",
+      "partnerMarketingDisclosure": "Chaguo hili linarekodi tu nia ya kupokea mapendekezo ya masoko yasiyo ya kifedha na mshirika huyu pekee. Halishiriki data ya wateja au wapokeaji, wala haliruhusu kuwalenga wateja, kuchapisha kampeni au kuituma nje ya jukwaa. Kampeni yoyote ya baadaye inahitaji ukaguzi na idhini tofauti.",
+      "partnerMarketingOptedIn": "Biashara yako imechagua kupokea mapendekezo ya masoko yasiyo ya kifedha kutoka kwa mshirika huyu.",
+      "partnerMarketingOptedOut": "Biashara yako haijachagua kupokea mapendekezo ya masoko kutoka kwa mshirika.",
+      "campaignDeliveryDisabled": "Kuunda na kutuma kampeni kumezimwa.",
+      "partnerMarketingConsentConfirmation": "Ninakubali kupokea mapendekezo ya masoko yasiyo ya kifedha kutoka kwa mshirika huyu. Ninaelewa kuwa hilo haliruhusu kampeni wala kuwasiliana na wateja.",
+      "optInPartnerMarketing": "Pokea mapendekezo ya masoko kutoka kwa mshirika",
+      "withdrawPartnerMarketingConsent": "Ondoa ridhaa ya masoko ya mshirika",
+      "declined": "Imekataliwa",
+      "pending": "Inasubiri jibu",
+      "empty": "Bado hakuna ujumbe au mapendekezo.",
+      "error": "Hatua hiyo haikuweza kukamilishwa. Pakia ukurasa tena kisha ujaribu upya.",
+      "loadOlderMessages": "Pakia ujumbe wa zamani zaidi",
+      "previousPage": "Ukurasa uliotangulia",
+      "nextPage": "Ukurasa unaofuata"
     }
   }
 }

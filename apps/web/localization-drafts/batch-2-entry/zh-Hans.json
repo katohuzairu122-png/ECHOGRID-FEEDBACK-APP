@@ -1869,6 +1869,37 @@
       "termsConsent": "我已阅读并同意这些参与条款。",
       "acceptTerms": "接受条款",
       "withdrawn": "已撤回"
+    },
+    "conversation": {
+      "self": "您",
+      "partner": "合作伙伴",
+      "withdrawnStatus": "已撤回",
+      "title": "合作工作区",
+      "messages": "消息",
+      "send": "发送消息",
+      "message": "撰写消息",
+      "proposals": "合作提案",
+      "proposalTitle": "提案标题",
+      "proposalDescription": "请描述一项不具约束力的合作构想。请勿包含价格、客户信息或财务承诺。",
+      "createProposal": "分享提案",
+      "respond": "回复",
+      "withdraw": "撤回",
+      "accepted": "已接受为不具约束力的意向表达",
+      "partnerMarketingConsent": "与合作伙伴开展营销的意向",
+      "partnerMarketingDisclosure": "此设置仅记录您与此合作伙伴就非财务营销提案展开交流的意向。它不会共享客户或接收方的数据，也不授权定向触达客户、发布营销活动或向平台外发送内容。任何未来活动均需另行审核和批准。",
+      "partnerMarketingOptedIn": "您的企业已选择接收此合作伙伴的非财务营销提案。",
+      "partnerMarketingOptedOut": "您的企业尚未选择接收合作伙伴的营销提案。",
+      "campaignDeliveryDisabled": "创建和发送营销活动的功能已停用。",
+      "partnerMarketingConsentConfirmation": "我同意接收此合作伙伴的非财务营销提案。我了解这并不授权开展营销活动或联系客户。",
+      "optInPartnerMarketing": "接收合作伙伴的营销提案",
+      "withdrawPartnerMarketingConsent": "撤回对合作伙伴营销的同意",
+      "declined": "已拒绝",
+      "pending": "等待回复",
+      "empty": "暂无消息或提案。",
+      "error": "无法完成该操作。请刷新页面后重试。",
+      "loadOlderMessages": "加载更早的消息",
+      "previousPage": "上一页",
+      "nextPage": "下一页"
     }
   }
 }

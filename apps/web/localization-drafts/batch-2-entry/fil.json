@@ -1869,6 +1869,37 @@
       "termsConsent": "Nabasa ko at sinasang-ayunan ang mga tuntuning ito sa pakikilahok.",
       "acceptTerms": "Tanggapin ang mga tuntunin",
       "withdrawn": "Binawi"
+    },
+    "conversation": {
+      "self": "Ikaw",
+      "partner": "Katuwang",
+      "withdrawnStatus": "Binawi",
+      "title": "Lugar ng pamamahala sa partnership",
+      "messages": "Mga mensahe",
+      "send": "Magpadala ng mensahe",
+      "message": "Mensahe",
+      "proposals": "Mga panukala sa pakikipagtulungan",
+      "proposalTitle": "Pamagat ng panukala",
+      "proposalDescription": "Ilarawan ang ideya sa pakikipagtulungan na walang obligasyon. Huwag maglagay ng mga presyo, impormasyon ng customer o pangakong pinansyal.",
+      "createProposal": "Ibahagi ang panukala",
+      "respond": "Tumugon",
+      "withdraw": "Bawiin",
+      "accepted": "Tinanggap bilang pagpapahayag ng interes na walang obligasyon",
+      "partnerMarketingConsent": "Interes sa marketing kasama ang katuwang",
+      "partnerMarketingDisclosure": "Nagtatala lang ito ng interes sa mga panukalang marketing na hindi pinansyal at para lang sa katuwang na ito. Hindi nito ibinabahagi ang data ng customer o tatanggap, pinapayagan ang pag-target sa customer, o pinapahintulutang maglathala o magpadala ng kampanya sa labas. Kailangan ng hiwalay na pagsusuri at pag-apruba para sa anumang susunod na kampanya.",
+      "partnerMarketingOptedIn": "Pinili ng negosyo mo na tumanggap ng mga panukalang marketing na hindi pinansyal mula sa katuwang na ito.",
+      "partnerMarketingOptedOut": "Hindi pinili ng negosyo mo na tumanggap ng mga panukalang marketing mula sa katuwang.",
+      "campaignDeliveryDisabled": "Hindi pinagana ang paggawa at pagpapadala ng kampanya.",
+      "partnerMarketingConsentConfirmation": "Pumapayag akong tumanggap ng mga panukalang marketing na hindi pinansyal mula sa katuwang na ito. Nauunawaan kong hindi nito pinapayagan ang mga kampanya o pakikipag-ugnayan sa customer.",
+      "optInPartnerMarketing": "Tumanggap ng mga panukalang marketing mula sa katuwang",
+      "withdrawPartnerMarketingConsent": "Bawiin ang pahintulot sa marketing kasama ang katuwang",
+      "declined": "Tinanggihan",
+      "pending": "Naghihintay ng tugon",
+      "empty": "Wala pang mensahe o panukala.",
+      "error": "Hindi natapos ang aksyon. I-refresh ang pahina at subukan ulit.",
+      "loadOlderMessages": "I-load ang mas lumang mga mensahe",
+      "previousPage": "Nakaraang pahina",
+      "nextPage": "Susunod na pahina"
     }
   }
 }

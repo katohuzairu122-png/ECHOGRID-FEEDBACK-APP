@@ -1869,6 +1869,37 @@
       "termsConsent": "Nsomye obukwakkulizo buno obw’okwetaba era mbukkiriza.",
       "acceptTerms": "Kkiriza obukwakkulizo",
       "withdrawn": "Kiggyiddwayo"
+    },
+    "conversation": {
+      "self": "Ggwe",
+      "partner": "Mukwano mu busuubuzi",
+      "withdrawnStatus": "Kiggyiddwayo",
+      "title": "Aw’okuddukanyiza enkolagana",
+      "messages": "Obubaka",
+      "send": "Sindika obubaka",
+      "message": "Wandiika obubaka",
+      "proposals": "Ebiteeso by’okukolera awamu",
+      "proposalTitle": "Omutwe gw’ekiteeso",
+      "proposalDescription": "Nnyonnyola ekiteeso ky’okukolera awamu ekitakukaka. Tossamu miwendo, ebikwata ku bakasitoma oba obweyamo bw’ensimbi.",
+      "createProposal": "Gabana ekiteeso",
+      "respond": "Ddamu",
+      "withdraw": "Ggyayo",
+      "accepted": "Kikkiriziddwa okulaga nti oyagala, nga tekikukaka",
+      "partnerMarketingConsent": "Okwagala okutumbula obusuubuzi ne munno",
+      "partnerMarketingDisclosure": "Kino kiwandiika kwagala kwokka okw’ebiteeso by’okutumbula obusuubuzi ebitali bya nsimbi ne munno ono yekka. Tekigabana data ya bakasitoma oba abafuna obubaka, era tekiwa lukusa kulonda bakasitoma abagenda okufuna obubaka, kufulumya kaweefube oba kusindika ebweru w’omukutu. Kaweefube yenna mu maaso yeetaaga okwekebejjebwa n’okukkirizibwa okw’enjawulo.",
+      "partnerMarketingOptedIn": "Bizinesi yo yalonda okufuna ebiteeso by’okutumbula obusuubuzi ebitali bya nsimbi okuva eri munno ono.",
+      "partnerMarketingOptedOut": "Bizinesi yo telonze kufuna biteeso by’okutumbula obusuubuzi okuva eri munno.",
+      "campaignDeliveryDisabled": "Okukola n’okusindika kaweefube bigaddwa.",
+      "partnerMarketingConsentConfirmation": "Nzikiriza okufuna ebiteeso by’okutumbula obusuubuzi ebitali bya nsimbi okuva eri munno ono. Ntegedde nti kino tekiwa lukusa kukola kaweefube oba kutuukirira bakasitoma.",
+      "optInPartnerMarketing": "Funa ebiteeso by’okutumbula obusuubuzi okuva eri munno",
+      "withdrawPartnerMarketingConsent": "Ggyawo okukkiriza ebiteeso by’okutumbula obusuubuzi ne munno",
+      "declined": "Kigaanyiddwa",
+      "pending": "Kikyali kulinda okuddamu",
+      "empty": "Tewali bubaka oba biteeso kati.",
+      "error": "Ekyo tekisobodde kukolebwa. Ddamu okutikka olupapula ogezeeko nate.",
+      "loadOlderMessages": "Tikka obubaka obw’edda",
+      "previousPage": "Olupapula olwayita",
+      "nextPage": "Olupapula oluddako"
     }
   }
 }
