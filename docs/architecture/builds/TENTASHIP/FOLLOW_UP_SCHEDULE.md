@@ -130,3 +130,7 @@ Main inspected: `5e912e8`. Identifiers checked against the development register.
 | CASHIER-UI-13 | Existing English, Spanish, French and Arabic RTL localization |
 
 Execution order: shared shell and Serve; the parallel Redeem, Device and service continuation views; integrated browser and regression verification. Review GLOBAL-LOGO-01–03 before this redesign if the logo is still an open dependency. Real camera/PWA/USB/Bluetooth device acceptance remains separate from synthetic browser and existing integration tests. No merge, deployment, shared migration, activation, role change or BRAND-01 work is authorized here.
+
+## B2B-REL-04 — Commercial migration and RBAC release validation
+
+Owner directive, 2026-12-08. Validate commercial upgrades in order through Drizzle, test authorization and entitlements, and keep deployment and merge under Owner control. Disposable Neon child `br-still-cloud-ata71git` of `br-blue-paper-atrcoge1` in project `divine-voice-54333763` reported its own branch ID in PostgreSQL. Ledger baseline 150 entries. RBAC-FIX-02 tested there twice: three permissions and eighteen grants added on the first execution, zero on the second. Synthetic exclusion-matrix and sequential disposable PostgreSQL CI gates implemented. Neon commercial migration and complete release acceptance remain pending.
