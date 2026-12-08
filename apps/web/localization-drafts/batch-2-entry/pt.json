@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Fidelidade",
+      "subnav": {
+        "accounts": "Contas",
+        "tiers": "Níveis",
+        "rewards": "Recompensas",
+        "redeem": "Confirmar resgate",
+        "settings": "Configurações",
+        "navigationLabel": "Seções de fidelidade",
+        "customerQr": "Código QR do cliente",
+        "settlements": "Regularização de recompensas não vinculadas",
+        "programme": "Programa",
+        "purchases": "Compras",
+        "card": "Cartão",
+        "customers": "Clientes",
+        "automation": "Automação",
+        "kiosks": "Quiosques",
+        "segments": "Segmentos de clientes",
+        "analytics": "Análises",
+        "communications": "Comunicações",
+        "integrations": "Integrações",
+        "cashiers": "Operadores de caixa"
+      },
       "serve": {
         "title": "Atender clientes",
         "subtitle": "Escaneie o código QR do cliente e escolha o que fazer. Escanear por si só não concede pontos nem resgata recompensas.",

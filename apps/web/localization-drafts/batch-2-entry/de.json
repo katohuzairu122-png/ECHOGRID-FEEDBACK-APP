@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Kundenbindung",
+      "subnav": {
+        "accounts": "Konten",
+        "tiers": "Stufen",
+        "rewards": "Prämien",
+        "redeem": "Einlösung bestätigen",
+        "settings": "Einstellungen",
+        "navigationLabel": "Bereiche der Kundenbindung",
+        "customerQr": "QR-Code der Kundschaft",
+        "settlements": "Abwicklung nicht zugeordneter Prämien",
+        "programme": "Treueprogramm",
+        "purchases": "Käufe",
+        "card": "Karte",
+        "customers": "Kundschaft",
+        "automation": "Automatisierung",
+        "kiosks": "Selbstbedienungsterminals",
+        "segments": "Kundensegmente",
+        "analytics": "Auswertungen",
+        "communications": "Kommunikation",
+        "integrations": "Integrationen",
+        "cashiers": "Kassenpersonal"
+      },
       "serve": {
         "title": "Kunden bedienen",
         "subtitle": "Scanne den QR-Code des Kunden und wähle dann eine Aktion. Durch das Scannen allein werden weder Punkte vergeben noch Prämien eingelöst.",

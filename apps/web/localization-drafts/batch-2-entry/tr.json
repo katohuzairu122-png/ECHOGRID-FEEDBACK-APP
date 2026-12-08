@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Sadakat",
+      "subnav": {
+        "accounts": "Hesaplar",
+        "tiers": "Seviyeler",
+        "rewards": "Ödüller",
+        "redeem": "Ödül kullanımını onayla",
+        "settings": "Ayarlar",
+        "navigationLabel": "Sadakat bölümleri",
+        "customerQr": "Müşteri QR kodu",
+        "settlements": "İlişkilendirilmemiş ödüllerin mutabakatı",
+        "programme": "Program",
+        "purchases": "Satın almalar",
+        "card": "Kart",
+        "customers": "Müşteriler",
+        "automation": "Otomasyon",
+        "kiosks": "Kiosklar",
+        "segments": "Müşteri segmentleri",
+        "analytics": "Analizler",
+        "communications": "İletişim",
+        "integrations": "Entegrasyonlar",
+        "cashiers": "Kasiyerler"
+      },
       "serve": {
         "title": "Müşterilere hizmet ver",
         "subtitle": "Müşterinin QR kodunu tarayın, ardından bir işlem seçin. Yalnızca tarama yapmak puan vermez veya ödül kullandırmaz.",

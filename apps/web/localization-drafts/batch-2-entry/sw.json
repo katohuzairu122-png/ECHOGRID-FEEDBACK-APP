@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Uaminifu wa wateja",
+      "subnav": {
+        "accounts": "Akaunti",
+        "tiers": "Viwango",
+        "rewards": "Zawadi",
+        "redeem": "Thibitisha ukombozi wa zawadi",
+        "settings": "Mipangilio",
+        "navigationLabel": "Sehemu za uaminifu wa wateja",
+        "customerQr": "Msimbo wa QR wa mteja",
+        "settlements": "Utatuzi wa zawadi zisizounganishwa",
+        "programme": "Mpango",
+        "purchases": "Manunuzi",
+        "card": "Kadi",
+        "customers": "Wateja",
+        "automation": "Uendeshaji otomatiki",
+        "kiosks": "Vituo vya kujihudumia",
+        "segments": "Makundi ya wateja",
+        "analytics": "Uchanganuzi",
+        "communications": "Mawasiliano",
+        "integrations": "Miunganisho ya mifumo",
+        "cashiers": "Wahudumu wa kaunta"
+      },
       "serve": {
         "title": "Hudumia wateja",
         "subtitle": "Changanua msimbo wa QR wa mteja kisha uchague hatua. Kuchanganua pekee hakutoi pointi wala hakutumii zawadi.",

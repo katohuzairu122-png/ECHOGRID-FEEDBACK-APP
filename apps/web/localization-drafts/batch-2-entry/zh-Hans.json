@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "会员忠诚度",
+      "subnav": {
+        "accounts": "账户",
+        "tiers": "等级",
+        "rewards": "奖励",
+        "redeem": "确认核销",
+        "settings": "设置",
+        "navigationLabel": "忠诚度功能分区",
+        "customerQr": "客户二维码",
+        "settlements": "未关联奖励的结算",
+        "programme": "忠诚度计划",
+        "purchases": "购买记录",
+        "card": "会员卡",
+        "customers": "客户",
+        "automation": "自动化",
+        "kiosks": "自助终端",
+        "segments": "客户分组",
+        "analytics": "数据分析",
+        "communications": "沟通",
+        "integrations": "系统集成",
+        "cashiers": "收银员"
+      },
       "serve": {
         "title": "服务顾客",
         "subtitle": "扫描顾客的二维码，然后选择要执行的操作。仅扫描不会发放积分，也不会核销奖励。",

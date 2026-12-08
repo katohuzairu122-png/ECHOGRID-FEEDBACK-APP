@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "लॉयल्टी",
+      "subnav": {
+        "accounts": "खाते",
+        "tiers": "स्तर",
+        "rewards": "पुरस्कार",
+        "redeem": "रिडेम्प्शन की पुष्टि करें",
+        "settings": "सेटिंग",
+        "navigationLabel": "लॉयल्टी अनुभाग",
+        "customerQr": "ग्राहक का QR कोड",
+        "settlements": "बिना जुड़े इनामों का निपटान",
+        "programme": "कार्यक्रम",
+        "purchases": "खरीदारी",
+        "card": "कार्ड",
+        "customers": "ग्राहक",
+        "automation": "स्वचालन",
+        "kiosks": "कियोस्क",
+        "segments": "ग्राहक समूह",
+        "analytics": "विश्लेषण",
+        "communications": "संचार",
+        "integrations": "एकीकरण",
+        "cashiers": "कैशियर"
+      },
       "serve": {
         "title": "ग्राहकों को सेवा दें",
         "subtitle": "ग्राहक का QR कोड स्कैन करें और फिर कार्रवाई चुनें। केवल स्कैन करने से पॉइंट नहीं मिलते और न ही इनाम रिडीम होता है।",

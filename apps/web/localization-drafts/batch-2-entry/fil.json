@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Loyalty ng customer",
+      "subnav": {
+        "accounts": "Mga account",
+        "tiers": "Mga antas",
+        "rewards": "Mga gantimpala",
+        "redeem": "Kumpirmahin ang pag-claim",
+        "settings": "Mga setting",
+        "navigationLabel": "Mga seksyon ng loyalty",
+        "customerQr": "QR ng customer",
+        "settlements": "Pag-aayos ng mga reward na hindi naka-link",
+        "programme": "Programa ng loyalty",
+        "purchases": "Mga pagbili",
+        "card": "Kard",
+        "customers": "Mga customer",
+        "automation": "Awtomatikong gawain",
+        "kiosks": "Mga kiosk",
+        "segments": "Mga grupo ng customer",
+        "analytics": "Mga analitika",
+        "communications": "Mga komunikasyon",
+        "integrations": "Mga integrasyon",
+        "cashiers": "Mga kahera at kahero"
+      },
       "serve": {
         "title": "Asikasuhin ang mga customer",
         "subtitle": "I-scan ang QR code ng customer, saka pumili ng gagawin. Hindi awtomatikong nagbibigay ng puntos o nagre-redeem ng reward ang pag-scan lang.",

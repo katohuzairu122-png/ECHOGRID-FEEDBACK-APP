@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Loyalty",
+      "subnav": {
+        "accounts": "Accounts",
+        "tiers": "Tiers",
+        "rewards": "Rewards",
+        "redeem": "Confirm redemption",
+        "settings": "Settings",
+        "navigationLabel": "Loyalty sections",
+        "customerQr": "Customer QR",
+        "settlements": "Orphan settlement",
+        "programme": "Programme",
+        "purchases": "Purchases",
+        "card": "Card",
+        "customers": "Customers",
+        "automation": "Automation",
+        "kiosks": "Kiosks",
+        "segments": "Segments",
+        "analytics": "Analytics",
+        "communications": "Communications",
+        "integrations": "Integrations",
+        "cashiers": "Cashiers"
+      },
       "serve": {
         "title": "Serve customers",
         "subtitle": "Scan the customer’s QR code, then choose what to do. Scanning alone never grants points or redeems a reward.",

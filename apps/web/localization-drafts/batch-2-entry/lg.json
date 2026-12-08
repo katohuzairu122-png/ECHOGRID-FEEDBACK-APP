@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Obwesigwa bwa bakasitoma",
+      "subnav": {
+        "accounts": "Akawunti",
+        "tiers": "Emitendera",
+        "rewards": "Ebirabo",
+        "redeem": "Kakasa okutwala ekirabo",
+        "settings": "Enteekateeka",
+        "navigationLabel": "Ebitundu by'obwesigwa bwa bakasitoma",
+        "customerQr": "Koodi ya QR eya kasitoma",
+        "settlements": "Okutereeza empeera ezitali nnyunge",
+        "programme": "Enteekateeka y'obwesigwa",
+        "purchases": "Ebyaguliddwa",
+        "card": "Kaadi",
+        "customers": "Bakasitoma",
+        "automation": "Emirimu egyekola gyokka",
+        "kiosks": "Ebifo eby'okuweereza wekka",
+        "segments": "Ebibiina bya bakasitoma",
+        "analytics": "Okwekenneenya ebibalo",
+        "communications": "Empuliziganya",
+        "integrations": "Okuyunga enkola",
+        "cashiers": "Abakozi abali ku kaunta"
+      },
       "serve": {
         "title": "Weereza bakasitoma",
         "subtitle": "Sikaani koodi ya QR eya kasitoma, oluvannyuma olonde ky’onookola. Okusikaani kwokka tekuwa bubonero era tekukozesa mpeera.",

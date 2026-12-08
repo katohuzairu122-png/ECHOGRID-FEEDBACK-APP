@@ -1232,6 +1232,28 @@
       }
     },
     "staff": {
+      "title": "Loyalitas",
+      "subnav": {
+        "accounts": "Akun",
+        "tiers": "Tingkatan",
+        "rewards": "Hadiah",
+        "redeem": "Konfirmasi penukaran",
+        "settings": "Pengaturan",
+        "navigationLabel": "Bagian loyalitas",
+        "customerQr": "Kode QR pelanggan",
+        "settlements": "Penyelesaian hadiah yang tidak tertaut",
+        "programme": "Program loyalitas",
+        "purchases": "Pembelian",
+        "card": "Kartu",
+        "customers": "Pelanggan",
+        "automation": "Otomatisasi",
+        "kiosks": "Kios layanan mandiri",
+        "segments": "Segmen pelanggan",
+        "analytics": "Analitik",
+        "communications": "Komunikasi",
+        "integrations": "Integrasi sistem",
+        "cashiers": "Kasir"
+      },
       "serve": {
         "title": "Layani pelanggan",
         "subtitle": "Pindai kode QR pelanggan, lalu pilih tindakan. Pemindaian saja tidak memberikan poin atau menukarkan hadiah.",
