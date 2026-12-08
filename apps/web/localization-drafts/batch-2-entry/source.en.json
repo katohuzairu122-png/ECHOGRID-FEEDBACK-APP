@@ -1806,6 +1806,30 @@
         "rejected": "Rejected",
         "revoked": "Revoked"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Commercial access requires Growth or Business.",
+      "upgradeGrowth": "Upgrade to Growth",
+      "partnerUnavailable": "This business isn’t currently available for private engagement.",
+      "description": "Find eligible businesses and manage your partnerships.",
+      "participation": "Participation",
+      "notEnrolled": "Participation is unavailable until approved network terms are active and accepted.",
+      "active": "Active",
+      "suspended": "Suspended",
+      "directory": "Discover businesses",
+      "search": "Business name",
+      "category": "Category ID",
+      "city": "City",
+      "country": "Country code",
+      "applyFilters": "Search",
+      "available": "Available for a request",
+      "alreadyPartnered": "Already connected or awaiting a request",
+      "readUnavailable": "Some Business Network information is temporarily unavailable. Empty sections may be incomplete.",
+      "reload": "Reload Business Network",
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "directoryPagination": "Business directory pages",
+      "title": "Tentaship Business Network"
     }
   }
 }

@@ -1806,6 +1806,30 @@
         "rejected": "Kigaanyiddwa",
         "revoked": "Kisaziddwamu"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Okufuna empeereza z’obusuubuzi kyetaaga pulaani ya Growth oba Business.",
+      "upgradeGrowth": "Kyusa ogende ku pulaani ya Growth",
+      "partnerUnavailable": "Bizinesi eno tesobola kukwatagana naawe mu kyama ku by’obusuubuzi kati.",
+      "description": "Noonya bizinesi ezituukiriza ebisaanyizo era oddukanye enkolagana yo nazo.",
+      "participation": "Okwetaba",
+      "notEnrolled": "Tosobola kwetaba okutuusa ng’amateeka g’omukutu agakkiriziddwa gatandise okukola era nga gakkiriziddwa.",
+      "active": "Kikola",
+      "suspended": "Kiyimiriziddwa",
+      "directory": "Noonya bizinesi",
+      "search": "Erinnya lya bizinesi",
+      "category": "ID y’ekika",
+      "city": "Ekibuga",
+      "country": "Koodi y’eggwanga",
+      "applyFilters": "Noonya",
+      "available": "Osobola okusindika okusaba",
+      "alreadyPartnered": "Mwakwatagana dda oba okusaba kukyalindirira",
+      "readUnavailable": "Ebimu ku bikwata ku Mukutu gwa Bizinesi tebiriwo kati. Ebitundu ebirabika ng’ebitaliimu biyinza okuba nga tebinnajjuza.",
+      "reload": "Ddamu okutikka Omukutu gwa Bizinesi",
+      "previousPage": "Olupapula olwayita",
+      "nextPage": "Olupapula oluddako",
+      "directoryPagination": "Empapula ez’olukalala lwa bizinesi",
+      "title": "Tentaship Business Network"
     }
   }
 }

@@ -1806,6 +1806,30 @@
         "rejected": "未通过",
         "revoked": "已撤销"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "商业功能权限需要 Growth 或 Business 套餐。",
+      "upgradeGrowth": "升级至 Growth 套餐",
+      "partnerUnavailable": "该企业目前不接受私下商业联系。",
+      "description": "查找符合条件的企业并管理您的合作关系。",
+      "participation": "参与情况",
+      "notEnrolled": "获批的网络条款必须生效并得到接受，之后才能参与。",
+      "active": "有效",
+      "suspended": "已暂停",
+      "directory": "发现企业",
+      "search": "企业名称",
+      "category": "分类 ID",
+      "city": "城市",
+      "country": "国家代码",
+      "applyFilters": "搜索",
+      "available": "可以发出请求",
+      "alreadyPartnered": "已建立联系或有待处理的请求",
+      "readUnavailable": "部分商业网络信息暂时无法获取。空白区域的信息可能不完整。",
+      "reload": "重新加载商业网络",
+      "previousPage": "上一页",
+      "nextPage": "下一页",
+      "directoryPagination": "企业目录分页",
+      "title": "Tentaship Business Network"
     }
   }
 }

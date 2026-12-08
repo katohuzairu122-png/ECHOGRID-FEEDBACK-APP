@@ -37,6 +37,7 @@ const cashierRoleNameCopy = new Set([
 ]);
 // The approved feature name is invariant, not untranslated interface copy.
 const invariantBrandCopy = new Map([
+  ['b2b.dashboard.title', 'Tentaship Business Network'],
   [`${community}.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.official`, 'Tentaship'],
@@ -293,7 +294,10 @@ export function validateDraft(locale, draft, source) {
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
-      if (key === 'b2b.overview.planLocked' && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
+      if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
+      if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
+        errors.push(`${locale}:${key}: fixed plan name changed`);
+      }
       if (cashierRoleNameCopy.has(key) && !/\bCashier\b/.test(value)) errors.push(`${locale}:${key}: fixed role name changed`);
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
@@ -355,7 +359,14 @@ export function readEntryReview() {
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  } }, b2b: { overview: messages.b2b.overview }, messaging: { staff: messages.messaging.staff }, cashier: {
+  } }, b2b: {
+    overview: messages.b2b.overview,
+    dashboard: Object.fromEntries([
+      'commercialLocked', 'upgradeGrowth', 'partnerUnavailable', 'description', 'participation', 'notEnrolled', 'active', 'suspended',
+      'directory', 'search', 'category', 'city', 'country', 'applyFilters', 'available', 'alreadyPartnered',
+      'readUnavailable', 'reload', 'previousPage', 'nextPage', 'directoryPagination', 'title',
+    ].map((key) => [key, messages.b2b.dashboard[key]])),
+  }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
     redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
@@ -587,6 +598,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(account.cardQr, `${customer}.cardQr`, 'data-customer-card-qr-copy', account.cardQr.title, locale)}
       <hr>${renderReviewCopy(account.rewardCard, `${customer}.rewardCard`, 'data-customer-reward-card-copy', account.rewardCard.showCode, locale)}
       <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
+      <hr>${renderReviewCopy(draft.b2b.dashboard, 'b2b.dashboard', 'data-business-network-dashboard-copy', draft.b2b.dashboard.title, locale)}
       <hr>${renderReviewCopy(draft.b2b.overview, 'b2b.overview', 'data-business-network-overview-copy', draft.b2b.overview.title, locale)}
       <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}
       <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}

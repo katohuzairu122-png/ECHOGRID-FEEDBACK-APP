@@ -1806,6 +1806,30 @@
         "rejected": "Abgelehnt",
         "revoked": "Widerrufen"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Der Zugriff auf Geschäftsfunktionen erfordert den Tarif Growth oder Business.",
+      "upgradeGrowth": "Zum Growth-Tarif wechseln",
+      "partnerUnavailable": "Dieses Unternehmen steht derzeit nicht für einen vertraulichen geschäftlichen Austausch zur Verfügung.",
+      "description": "Finden Sie berechtigte Unternehmen und verwalten Sie Ihre Partnerschaften.",
+      "participation": "Teilnahme",
+      "notEnrolled": "Eine Teilnahme ist erst möglich, wenn die genehmigten Netzwerkbedingungen gelten und angenommen wurden.",
+      "active": "Aktiv",
+      "suspended": "Ausgesetzt",
+      "directory": "Unternehmen entdecken",
+      "search": "Unternehmensname",
+      "category": "Kategorie-ID",
+      "city": "Stadt",
+      "country": "Ländercode",
+      "applyFilters": "Suchen",
+      "available": "Anfrage möglich",
+      "alreadyPartnered": "Bereits verbunden oder Anfrage ausstehend",
+      "readUnavailable": "Einige Informationen im Geschäftsnetzwerk sind vorübergehend nicht verfügbar. Leere Bereiche können unvollständig sein.",
+      "reload": "Geschäftsnetzwerk neu laden",
+      "previousPage": "Vorherige Seite",
+      "nextPage": "Nächste Seite",
+      "directoryPagination": "Seiten des Unternehmensverzeichnisses",
+      "title": "Tentaship Business Network"
     }
   }
 }

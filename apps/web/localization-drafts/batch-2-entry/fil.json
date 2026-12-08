@@ -1806,6 +1806,30 @@
         "rejected": "Tinanggihan",
         "revoked": "Binawi"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Kailangan ang Growth o Business plan para sa komersiyal na access.",
+      "upgradeGrowth": "Mag-upgrade sa Growth",
+      "partnerUnavailable": "Hindi available ngayon ang negosyong ito para sa pribadong pakikipag-ugnayang pangnegosyo.",
+      "description": "Maghanap ng mga kwalipikadong negosyo at pamahalaan ang iyong mga partnership.",
+      "participation": "Pakikilahok",
+      "notEnrolled": "Hindi pa puwedeng lumahok hanggang hindi epektibo at tinatanggap ang mga aprubadong tuntunin ng network.",
+      "active": "Aktibo",
+      "suspended": "Nasuspinde",
+      "directory": "Tuklasin ang mga negosyo",
+      "search": "Pangalan ng negosyo",
+      "category": "ID ng kategorya",
+      "city": "Lungsod",
+      "country": "Code ng bansa",
+      "applyFilters": "Maghanap",
+      "available": "Puwedeng padalhan ng kahilingan",
+      "alreadyPartnered": "Konektado na o may nakabinbing kahilingan",
+      "readUnavailable": "Pansamantalang hindi available ang ilang impormasyon sa Business Network. Maaaring hindi kumpleto ang mga seksyong mukhang walang laman.",
+      "reload": "I-load ulit ang Business Network",
+      "previousPage": "Nakaraang pahina",
+      "nextPage": "Susunod na pahina",
+      "directoryPagination": "Mga pahina ng direktoryo ng negosyo",
+      "title": "Tentaship Business Network"
     }
   }
 }

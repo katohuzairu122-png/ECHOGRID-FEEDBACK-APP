@@ -1806,6 +1806,30 @@
         "rejected": "Reddedildi",
         "revoked": "Geri alındı"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Ticari erişim için Growth veya Business planı gerekir.",
+      "upgradeGrowth": "Growth planına geç",
+      "partnerUnavailable": "Bu işletme şu anda özel ticari iletişime açık değil.",
+      "description": "Uygun işletmeleri bulun ve ortaklıklarınızı yönetin.",
+      "participation": "Katılım",
+      "notEnrolled": "Onaylı ağ koşulları yürürlüğe girip kabul edilmeden katılım sağlanamaz.",
+      "active": "Etkin",
+      "suspended": "Askıya alındı",
+      "directory": "İşletmeleri keşfet",
+      "search": "İşletme adı",
+      "category": "Kategori kimliği",
+      "city": "Şehir",
+      "country": "Ülke kodu",
+      "applyFilters": "Ara",
+      "available": "İstek gönderilebilir",
+      "alreadyPartnered": "Zaten bağlantı kuruldu veya istek beklemede",
+      "readUnavailable": "İş Ağı bilgilerinin bir kısmı geçici olarak kullanılamıyor. Boş görünen bölümlerde eksik bilgiler olabilir.",
+      "reload": "İş Ağını yeniden yükle",
+      "previousPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa",
+      "directoryPagination": "İşletme dizini sayfaları",
+      "title": "Tentaship Business Network"
     }
   }
 }

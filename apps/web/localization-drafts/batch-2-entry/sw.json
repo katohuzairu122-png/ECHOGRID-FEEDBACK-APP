@@ -1806,6 +1806,30 @@
         "rejected": "Imekataliwa",
         "revoked": "Imebatilishwa"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Ufikiaji wa vipengele vya kibiashara unahitaji kifurushi cha Growth au Business.",
+      "upgradeGrowth": "Hamishia kifurushi chako kwenye Growth",
+      "partnerUnavailable": "Biashara hii haipatikani sasa kwa mawasiliano binafsi ya kibiashara.",
+      "description": "Tafuta biashara zinazostahili na udhibiti ushirikiano wako nazo.",
+      "participation": "Ushiriki",
+      "notEnrolled": "Huwezi kushiriki hadi masharti yaliyoidhinishwa ya mtandao yaanze kutumika na yakubaliwe.",
+      "active": "Inatumika",
+      "suspended": "Imesimamishwa",
+      "directory": "Gundua biashara",
+      "search": "Jina la biashara",
+      "category": "Kitambulisho cha kategoria",
+      "city": "Jiji",
+      "country": "Msimbo wa nchi",
+      "applyFilters": "Tafuta",
+      "available": "Inaweza kupokea ombi",
+      "alreadyPartnered": "Tayari mmeunganishwa au ombi linasubiri",
+      "readUnavailable": "Baadhi ya taarifa za Mtandao wa Biashara hazipatikani kwa sasa. Sehemu zilizo tupu huenda hazina taarifa kamili.",
+      "reload": "Pakia tena Mtandao wa Biashara",
+      "previousPage": "Ukurasa uliotangulia",
+      "nextPage": "Ukurasa unaofuata",
+      "directoryPagination": "Kurasa za orodha ya biashara",
+      "title": "Tentaship Business Network"
     }
   }
 }

@@ -1806,6 +1806,30 @@
         "rejected": "Ditolak",
         "revoked": "Dicabut"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "Akses komersial memerlukan paket Growth atau Business.",
+      "upgradeGrowth": "Tingkatkan ke paket Growth",
+      "partnerUnavailable": "Bisnis ini belum tersedia untuk interaksi komersial privat.",
+      "description": "Temukan bisnis yang memenuhi syarat dan kelola kemitraan Anda.",
+      "participation": "Partisipasi",
+      "notEnrolled": "Partisipasi belum tersedia hingga ketentuan jaringan yang disetujui berlaku dan diterima.",
+      "active": "Aktif",
+      "suspended": "Ditangguhkan",
+      "directory": "Temukan bisnis",
+      "search": "Nama bisnis",
+      "category": "ID kategori",
+      "city": "Kota",
+      "country": "Kode negara",
+      "applyFilters": "Cari",
+      "available": "Dapat menerima permintaan",
+      "alreadyPartnered": "Sudah terhubung atau permintaan masih menunggu",
+      "readUnavailable": "Sebagian informasi Jaringan Bisnis tidak tersedia sementara. Bagian kosong mungkin belum lengkap.",
+      "reload": "Muat ulang Jaringan Bisnis",
+      "previousPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya",
+      "directoryPagination": "Halaman direktori bisnis",
+      "title": "Tentaship Business Network"
     }
   }
 }

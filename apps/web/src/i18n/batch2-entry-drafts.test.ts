@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1485\/\d+ source keys each; 17820 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1507\/\d+ source keys each; 18084 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -592,6 +592,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(JSON.parse(out)).toEqual([[], ['ur:b2b.overview.planLocked: fixed plan name changed']]);
   });
 
+  it('preserves both access plan names and the Business Network feature name', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(title,commercialLocked,upgradeGrowth)=>({b2b:{dashboard:{title,commercialLocked,upgradeGrowth}}});
+      const source=doc('Tentaship Business Network','Commercial access requires Growth or Business.','Upgrade to Growth');
+      const good=validateDraft('ur',doc('Tentaship Business Network','تجارتی رسائی کے لیے Growth یا Business پلان درکار ہے۔','Growth پلان پر منتقل ہوں'),source);
+      const bad=validateDraft('ur',doc('Tentaship کاروباری نیٹ ورک','تجارتی رسائی کے لیے Starter یا Business پلان درکار ہے۔','Starter پلان پر منتقل ہوں'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:b2b.dashboard.title: protected feature name changed',
+      'ur:b2b.dashboard.commercialLocked: fixed plan name changed',
+      'ur:b2b.dashboard.upgradeGrowth: fixed plan name changed',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -600,7 +617,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1485);
+    expect(coverage.translated).toBe(12 * 1507);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);

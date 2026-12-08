@@ -1806,6 +1806,30 @@
         "rejected": "مسترد",
         "revoked": "واپس لے لی گئی"
       }
+    },
+    "dashboard": {
+      "commercialLocked": "تجارتی رسائی کے لیے Growth یا Business پلان درکار ہے۔",
+      "upgradeGrowth": "Growth پلان پر منتقل ہوں",
+      "partnerUnavailable": "یہ کاروبار فی الحال نجی تجارتی رابطے کے لیے دستیاب نہیں ہے۔",
+      "description": "اہل کاروبار تلاش کریں اور اپنی شراکت داریوں کا انتظام کریں۔",
+      "participation": "شرکت",
+      "notEnrolled": "منظور شدہ نیٹ ورک شرائط کے نافذ اور قبول ہونے تک شرکت دستیاب نہیں۔",
+      "active": "فعال",
+      "suspended": "معطل",
+      "directory": "کاروبار تلاش کریں",
+      "search": "کاروبار کا نام",
+      "category": "زمرے کی آئی ڈی",
+      "city": "شہر",
+      "country": "ملک کا کوڈ",
+      "applyFilters": "تلاش کریں",
+      "available": "درخواست بھیجی جا سکتی ہے",
+      "alreadyPartnered": "پہلے سے منسلک ہے یا درخواست زیرِ التوا ہے",
+      "readUnavailable": "کاروباری نیٹ ورک کی کچھ معلومات عارضی طور پر دستیاب نہیں ہیں۔ خالی حصوں کی معلومات نامکمل ہو سکتی ہیں۔",
+      "reload": "کاروباری نیٹ ورک دوبارہ لوڈ کریں",
+      "previousPage": "پچھلا صفحہ",
+      "nextPage": "اگلا صفحہ",
+      "directoryPagination": "کاروباری ڈائریکٹری کے صفحات",
+      "title": "Tentaship Business Network"
     }
   }
 }
