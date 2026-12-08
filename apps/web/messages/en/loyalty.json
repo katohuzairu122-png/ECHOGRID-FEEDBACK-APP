@@ -161,6 +161,13 @@
       "title": "Confirm a redemption",
       "description": "Enter the code a customer shows you to hand over their reward."
     },
+    "confirmation": {
+      "rewarded": "Rewarded successfully",
+      "redeemed": "Redeemed successfully",
+      "cardUpdated": "Customer card updated.",
+      "cardPending": "Customer card will be updated soon.",
+      "done": "Done"
+    },
     "redeemForm": {
       "codeLabel": "Redemption code",
       "lookingUp": "Looking up…",

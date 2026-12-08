@@ -12,6 +12,7 @@ import {
 import { ApiError } from '@/lib/api-error';
 import { normalizeRedemptionCode, redemptionCodeSegment } from '@/lib/redemption-code';
 import { Badge, Button, Card, CardContent, Input, Label } from '@/components/ui';
+import { SuccessConfirmationDialog } from '@/components/loyalty-confirmation/success-confirmation-dialog';
 
 const initialState: RedemptionLookupState = {};
 
@@ -163,6 +164,13 @@ export function RedeemLookupForm({
     <>
       {state.error ? <p role="alert" className={styles.alert}>{state.error}</p> : null}
       {confirmError ? <p role="alert" className={styles.alert}>{confirmError}</p> : null}
+      {transaction && confirmedTransactionId === transaction.id ? (
+        <SuccessConfirmationDialog
+          kind="redeemed"
+          outcome={transaction}
+          onDone={() => codeRef.current?.focus()}
+        />
+      ) : null}
     </>
   );
 

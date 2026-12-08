@@ -161,6 +161,13 @@
       "title": "Confirmer un échange",
       "description": "Saisissez le code que le client vous montre pour lui remettre sa récompense."
     },
+    "confirmation": {
+      "rewarded": "Récompense accordée avec succès",
+      "redeemed": "Échangé avec succès",
+      "cardUpdated": "Carte du client mise à jour.",
+      "cardPending": "La carte du client sera bientôt mise à jour.",
+      "done": "Terminé"
+    },
     "redeemForm": {
       "codeLabel": "Code d'échange",
       "lookingUp": "Recherche…",
