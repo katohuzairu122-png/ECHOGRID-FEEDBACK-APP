@@ -532,6 +532,16 @@ describe.skipIf(!databaseUrl)('B2B participation API (real HTTP, real PostgreSQL
     const mod = { token: token.admin!, catalogue: true };
     const lead = '/b2b/catalogue';
     expect((await get(`${lead}/profile`, { ...b, catalogue: false })).status).toBe(404);
+    const disabledCatalogueWrite = await request(`${lead}/profile`, {
+      ...b, catalogue: false, method: 'PUT',
+      body: { version: 0, discoverable: true, classifications: ['supplier'] },
+    });
+    expect(disabledCatalogueWrite.status).toBe(404);
+    const disabledInquiryWrite = await request('/b2b/inquiries/preference', {
+      ...b, inquiries: false, method: 'PUT', body: { accepting: true },
+    });
+    expect(disabledInquiryWrite.status).toBe(404);
+    expect((await get('/b2b/inquiries/inbox', { ...b, inquiries: false })).status).toBe(404);
     const settings = await request(`${lead}/profile`, { ...b, method: 'PUT', body: {
       version: 0, discoverable: true, classifications: ['supplier', 'manufacturer'],
     } });
