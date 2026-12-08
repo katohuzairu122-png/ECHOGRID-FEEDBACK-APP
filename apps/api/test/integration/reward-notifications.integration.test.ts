@@ -25,6 +25,7 @@ app.onError(errorHandler);
 
 type Item = { id: string; kind: string; businessId: string; businessName: string; rewardName: string | null; points: number | null; occurredAt: string; read: boolean };
 
+interface Body { items: Item[]; nextCursor: string | null; unread: number }
 async function call(token: string | undefined, path: string, method = 'GET') {
   const background: Promise<unknown>[] = [];
   const res = await app.request(`/api/v1/loyalty/me/notifications${path}`, { method, headers: token ? { Authorization: `Bearer ${token}` } : {} }, {
@@ -32,8 +33,8 @@ async function call(token: string | undefined, path: string, method = 'GET') {
     CUSTOMER_API_RATE_LIMITER: { limit: async () => ({ success: true }) },
   } as unknown as Bindings, { waitUntil: (p: Promise<unknown>) => { background.push(p); }, passThroughOnException: () => {}, props: {} });
   await Promise.all(background);
-  const json: { data?: unknown } = res.headers.get('Content-Type')?.includes('application/json') ? await res.json() as { data?: unknown } : {};
-  return { status: res.status, cache: res.headers.get('Cache-Control'), data: (json as { data?: unknown }).data };
+  const json: { data?: Body } = res.headers.get('Content-Type')?.includes('application/json') ? await res.json() as { data?: Body } : {};
+  return { status: res.status, cache: res.headers.get('Cache-Control'), data: json.data as Body };
 }
 
 /** REWARD-NOTIFY-01: persisted-fact derivation, dedupe, retry, unread state and customer isolation. Synthetic data on a disposable database only. */
