@@ -1066,6 +1066,32 @@
             "unfollowLabel": "Acha kufuata {name}",
             "block": "Zuia",
             "blockLabel": "Zuia {name}"
+          },
+          "errors": {
+            "invalid": "Haikuweza kutumwa. Kagua maelezo kisha ujaribu tena.",
+            "unavailable": "Hitilafu imetokea. Tafadhali jaribu tena.",
+            "off": "Huduma hii haipatikani kwa sasa.",
+            "rate": "Umejaribu mara nyingi sana. Tafadhali subiri kidogo.",
+            "verify": "Thibitisha nambari yako ya simu kwanza."
+          },
+          "compose": {
+            "title": "Andika chapisho",
+            "pageTitle": "Chapisho jipya",
+            "review": "Machapisho hukaguliwa kabla ya kuonekana kwa watu wengine. Si lazima uweke picha.",
+            "kind": "Aina ya chapisho",
+            "body": "Chapisho lako",
+            "image": "Picha (si lazima)",
+            "imageHelp": "JPEG, PNG au WebP, isizidi 3 MB. Picha itakaguliwa na kuonyeshwa tu baada ya kuidhinishwa.",
+            "send": "Tuma ikaguliwe",
+            "sending": "Inatuma…",
+            "sent": "Imetumwa. Chapisho litaonekana baada ya kuidhinishwa.",
+            "needProfile": "Unda wasifu wako wa Jumuiya kwanza (katika kichupo cha Watu).",
+            "kinds": {
+              "status": "Hali ya sasa",
+              "purchase_experience": "Uzoefu wa ununuzi",
+              "recommendation": "Pendekezo",
+              "loyalty_journey": "Safari ya uaminifu"
+            }
           }
         }
       }

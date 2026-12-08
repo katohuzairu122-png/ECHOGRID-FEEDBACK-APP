@@ -1066,6 +1066,32 @@
             "unfollowLabel": "Stop following {name}",
             "block": "Block",
             "blockLabel": "Block {name}"
+          },
+          "errors": {
+            "invalid": "That could not be sent. Check the details and try again.",
+            "unavailable": "Something went wrong. Please try again.",
+            "off": "This is not available right now.",
+            "rate": "Too many attempts. Please wait a moment.",
+            "verify": "Verify your phone number first."
+          },
+          "compose": {
+            "title": "Write a post",
+            "pageTitle": "New post",
+            "review": "Posts are reviewed before anyone else can see them. A picture is optional.",
+            "kind": "Type of post",
+            "body": "Your post",
+            "image": "Picture (optional)",
+            "imageHelp": "JPEG, PNG or WebP, up to 3 MB. It is checked and shown only after approval.",
+            "send": "Send for review",
+            "sending": "Sending…",
+            "sent": "Sent. It will appear once approved.",
+            "needProfile": "Create your Community profile first (People tab).",
+            "kinds": {
+              "status": "Status",
+              "purchase_experience": "Purchase experience",
+              "recommendation": "Recommendation",
+              "loyalty_journey": "Loyalty journey"
+            }
           }
         }
       }

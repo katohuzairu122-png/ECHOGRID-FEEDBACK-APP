@@ -1066,6 +1066,32 @@
             "unfollowLabel": "Lekera awo okugoberera {name}",
             "block": "Ziyiza",
             "blockLabel": "Ziyiza {name}"
+          },
+          "errors": {
+            "invalid": "Kino tekisobodde kusindikibwa. Kebera ebikwata ku kino ogezeeko nate.",
+            "unavailable": "Waliwo ekigenze obubi. Nsaba ogezeeko nate.",
+            "off": "Kino tekiriwo kati.",
+            "rate": "Ogezezzaako emirundi mingi nnyo. Linda katono.",
+            "verify": "Sooka okakase ennamba yo ey’essimu."
+          },
+          "compose": {
+            "title": "Wandiika ekiwandiiko",
+            "pageTitle": "Ekiwandiiko ekipya",
+            "review": "Ebiwandiiko bisooka okwekebejjebwa nga abantu abalala tebannabiraba. Si kya buwaze okussaako ekifaananyi.",
+            "kind": "Ekika ky’ekiwandiiko",
+            "body": "Ekiwandiiko kyo",
+            "image": "Ekifaananyi (si kya buwaze)",
+            "imageHelp": "JPEG, PNG oba WebP, etasussa 3 MB. Ekifaananyi kijja kwekebejjebwa era kiragibwe nga kikkiriziddwa.",
+            "send": "Sindika kyekebejjebwe",
+            "sending": "Kisindikibwa…",
+            "sent": "Kisindikiddwa. Kijja kulabika nga kikkiriziddwa.",
+            "needProfile": "Sooka okole ebikukwatako mu Kibiina (mu kitundu kya «Abantu»).",
+            "kinds": {
+              "status": "Embeera eriwo",
+              "purchase_experience": "Obumanyirivu mu kugula",
+              "recommendation": "Okuteesa ku kirungi",
+              "loyalty_journey": "Olugendo mu nteekateeka y’obwesigwa"
+            }
           }
         }
       }

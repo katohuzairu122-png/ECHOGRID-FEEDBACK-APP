@@ -23,6 +23,7 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  [`${community}.social.compose.imageHelp`, ['JPEG', 'PNG', 'WebP', 'MB']],
   ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
   ['cashier.dashboard.steps.ios', ['iPhone', 'iPad', 'Safari']],
   ['cashier.dashboard.steps.desktop', ['Chrome', 'Edge']],
@@ -47,6 +48,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  `${community}.social.compose.imageHelp`,
   `${customer}.scanBusiness.imageInvalid`,
   `${customer}.profile.bioHint`,
   'cashier.dashboard.invitations.hoursHint',
@@ -304,6 +306,8 @@ export function readEntryReview() {
       social: {
         profile: messages.loyalty.customer.community.social.profile,
         people: messages.loyalty.customer.community.social.people,
+        errors: messages.loyalty.customer.community.social.errors,
+        compose: messages.loyalty.customer.community.social.compose,
       },
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,

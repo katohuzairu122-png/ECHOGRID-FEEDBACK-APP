@@ -1066,6 +1066,32 @@
             "unfollowLabel": "取消关注 {name}",
             "block": "屏蔽",
             "blockLabel": "屏蔽 {name}"
+          },
+          "errors": {
+            "invalid": "无法发送。请检查您填写的信息后重试。",
+            "unavailable": "出了点问题，请重试。",
+            "off": "目前无法使用此功能。",
+            "rate": "尝试次数过多，请稍等片刻。",
+            "verify": "请先验证手机号码。"
+          },
+          "compose": {
+            "title": "撰写帖子",
+            "pageTitle": "新帖子",
+            "review": "帖子须经审核后才会对其他人可见。图片可选。",
+            "kind": "帖子类型",
+            "body": "您的帖子",
+            "image": "图片（可选）",
+            "imageHelp": "支持 JPEG、PNG 或 WebP，最大 3 MB。图片将接受检查，仅在审核通过后显示。",
+            "send": "提交审核",
+            "sending": "正在发送…",
+            "sent": "已提交。审核通过后将显示。",
+            "needProfile": "请先在“用户”标签页创建您的社区个人资料。",
+            "kinds": {
+              "status": "近况",
+              "purchase_experience": "购物体验",
+              "recommendation": "推荐",
+              "loyalty_journey": "会员忠诚度历程"
+            }
           }
         }
       }

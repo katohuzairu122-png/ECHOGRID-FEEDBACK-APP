@@ -1066,6 +1066,32 @@
             "unfollowLabel": "Itigil ang pagsunod kay {name}",
             "block": "I-block",
             "blockLabel": "I-block si {name}"
+          },
+          "errors": {
+            "invalid": "Hindi ito naipadala. Suriin ang mga detalye at subukan ulit.",
+            "unavailable": "May nangyaring problema. Pakisubukan ulit.",
+            "off": "Hindi ito magagamit sa ngayon.",
+            "rate": "Napakarami nang pagsubok. Sandali lang, pakihintay.",
+            "verify": "Kumpirmahin muna ang numero ng iyong telepono."
+          },
+          "compose": {
+            "title": "Sumulat ng post",
+            "pageTitle": "Bagong post",
+            "review": "Sinusuri ang mga post bago ito makita ng ibang tao. Hindi kailangang magdagdag ng larawan.",
+            "kind": "Uri ng post",
+            "body": "Ang iyong post",
+            "image": "Larawan (opsyonal)",
+            "imageHelp": "JPEG, PNG o WebP, hanggang 3 MB. Susuriin ang larawan at ipapakita lamang kapag naaprubahan na.",
+            "send": "Ipadala para sa pagsusuri",
+            "sending": "Ipinapadala…",
+            "sent": "Naipadala na. Lalabas ito kapag naaprubahan na.",
+            "needProfile": "Gawin muna ang iyong profile sa Komunidad (tab na Mga tao).",
+            "kinds": {
+              "status": "Kasalukuyang kalagayan",
+              "purchase_experience": "Karanasan sa pagbili",
+              "recommendation": "Rekomendasyon",
+              "loyalty_journey": "Karanasan sa loyalty program"
+            }
           }
         }
       }

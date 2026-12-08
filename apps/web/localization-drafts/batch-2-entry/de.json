@@ -1066,6 +1066,32 @@
             "unfollowLabel": "{name} nicht mehr folgen",
             "block": "Blockieren",
             "blockLabel": "{name} blockieren"
+          },
+          "errors": {
+            "invalid": "Das konnte nicht gesendet werden. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+            "unavailable": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+            "off": "Das ist derzeit nicht verfügbar.",
+            "rate": "Zu viele Versuche. Bitte warten Sie einen Moment.",
+            "verify": "Bestätigen Sie zuerst Ihre Telefonnummer."
+          },
+          "compose": {
+            "title": "Beitrag schreiben",
+            "pageTitle": "Neuer Beitrag",
+            "review": "Beiträge werden geprüft, bevor andere sie sehen können. Ein Bild ist freiwillig.",
+            "kind": "Beitragsart",
+            "body": "Ihr Beitrag",
+            "image": "Bild (optional)",
+            "imageHelp": "JPEG, PNG oder WebP, bis zu 3 MB. Das Bild wird geprüft und erst nach der Freigabe angezeigt.",
+            "send": "Zur Prüfung senden",
+            "sending": "Wird gesendet…",
+            "sent": "Gesendet. Der Beitrag wird nach der Freigabe angezeigt.",
+            "needProfile": "Erstellen Sie zuerst Ihr Community-Profil (Reiter „Personen“).",
+            "kinds": {
+              "status": "Statusmeldung",
+              "purchase_experience": "Kauferlebnis",
+              "recommendation": "Empfehlung",
+              "loyalty_journey": "Erfahrungen mit Treueprogrammen"
+            }
           }
         }
       }

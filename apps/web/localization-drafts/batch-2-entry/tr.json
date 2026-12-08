@@ -1066,6 +1066,32 @@
             "unfollowLabel": "{name} adlı kişiyi takip etmeyi bırak",
             "block": "Engelle",
             "blockLabel": "{name} adlı kişiyi engelle"
+          },
+          "errors": {
+            "invalid": "Bu içerik gönderilemedi. Bilgileri kontrol edip tekrar deneyin.",
+            "unavailable": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+            "off": "Bu özellik şu anda kullanılamıyor.",
+            "rate": "Çok fazla deneme yapıldı. Lütfen biraz bekleyin.",
+            "verify": "Önce telefon numaranızı doğrulayın."
+          },
+          "compose": {
+            "title": "Gönderi yaz",
+            "pageTitle": "Yeni gönderi",
+            "review": "Gönderiler başkalarına gösterilmeden önce incelenir. Görsel eklemek isteğe bağlıdır.",
+            "kind": "Gönderi türü",
+            "body": "Gönderiniz",
+            "image": "Görsel (isteğe bağlı)",
+            "imageHelp": "JPEG, PNG veya WebP, en fazla 3 MB. Görsel incelenir ve yalnızca onaydan sonra gösterilir.",
+            "send": "İncelemeye gönder",
+            "sending": "Gönderiliyor…",
+            "sent": "Gönderildi. Onaylandığında görünür.",
+            "needProfile": "Önce Topluluk profilinizi oluşturun (Kişiler sekmesi).",
+            "kinds": {
+              "status": "Durum",
+              "purchase_experience": "Alışveriş deneyimi",
+              "recommendation": "Öneri",
+              "loyalty_journey": "Sadakat yolculuğu"
+            }
           }
         }
       }

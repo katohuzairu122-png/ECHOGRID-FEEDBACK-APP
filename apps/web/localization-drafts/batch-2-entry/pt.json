@@ -1066,6 +1066,32 @@
             "unfollowLabel": "Deixar de seguir {name}",
             "block": "Bloquear",
             "blockLabel": "Bloquear {name}"
+          },
+          "errors": {
+            "invalid": "Não foi possível enviar. Confira os dados e tente novamente.",
+            "unavailable": "Algo deu errado. Tente novamente.",
+            "off": "Isto não está disponível no momento.",
+            "rate": "Muitas tentativas. Aguarde um pouco.",
+            "verify": "Verifique primeiro seu número de telefone."
+          },
+          "compose": {
+            "title": "Escrever uma publicação",
+            "pageTitle": "Nova publicação",
+            "review": "As publicações são analisadas antes de ficarem visíveis para outras pessoas. A imagem é opcional.",
+            "kind": "Tipo de publicação",
+            "body": "Sua publicação",
+            "image": "Imagem (opcional)",
+            "imageHelp": "JPEG, PNG ou WebP, até 3 MB. A imagem é verificada e só aparece após a aprovação.",
+            "send": "Enviar para análise",
+            "sending": "Enviando…",
+            "sent": "Enviada. A publicação aparecerá após a aprovação.",
+            "needProfile": "Crie primeiro seu perfil na Comunidade (aba Pessoas).",
+            "kinds": {
+              "status": "Atualização de status",
+              "purchase_experience": "Experiência de compra",
+              "recommendation": "Recomendação",
+              "loyalty_journey": "Jornada de fidelidade"
+            }
           }
         }
       }

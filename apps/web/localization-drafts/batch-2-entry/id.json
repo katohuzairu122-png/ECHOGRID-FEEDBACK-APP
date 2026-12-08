@@ -1066,6 +1066,32 @@
             "unfollowLabel": "Berhenti mengikuti {name}",
             "block": "Blokir",
             "blockLabel": "Blokir {name}"
+          },
+          "errors": {
+            "invalid": "Tidak dapat dikirim. Periksa detailnya lalu coba lagi.",
+            "unavailable": "Terjadi kesalahan. Silakan coba lagi.",
+            "off": "Ini tidak tersedia saat ini.",
+            "rate": "Terlalu banyak percobaan. Tunggu sebentar.",
+            "verify": "Verifikasi nomor telepon Anda terlebih dahulu."
+          },
+          "compose": {
+            "title": "Tulis postingan",
+            "pageTitle": "Postingan baru",
+            "review": "Postingan ditinjau sebelum dapat dilihat orang lain. Gambar tidak wajib.",
+            "kind": "Jenis postingan",
+            "body": "Postingan Anda",
+            "image": "Gambar (opsional)",
+            "imageHelp": "JPEG, PNG, atau WebP, maksimal 3 MB. Gambar diperiksa dan hanya ditampilkan setelah disetujui.",
+            "send": "Kirim untuk ditinjau",
+            "sending": "Mengirim…",
+            "sent": "Terkirim. Postingan akan muncul setelah disetujui.",
+            "needProfile": "Buat profil Komunitas Anda terlebih dahulu (tab Orang).",
+            "kinds": {
+              "status": "Kabar terbaru",
+              "purchase_experience": "Pengalaman berbelanja",
+              "recommendation": "Rekomendasi",
+              "loyalty_journey": "Perjalanan loyalitas"
+            }
           }
         }
       }
