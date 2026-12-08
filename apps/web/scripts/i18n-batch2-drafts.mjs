@@ -20,22 +20,127 @@ const scripts = {
 const plainText = /^[^{}<>\p{Bidi_Control}\uFFFD]+$/u;
 const brand = 'Tentaship';
 const customer = 'loyalty.customer';
+const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
-const cashierInstallReferences = new Map([
+const deviceReferences = new Map([
+  [`${community}.social.compose.imageHelp`, ['JPEG', 'PNG', 'WebP', 'MB']],
   ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
   ['cashier.dashboard.steps.ios', ['iPhone', 'iPad', 'Safari']],
   ['cashier.dashboard.steps.desktop', ['Chrome', 'Edge']],
+  [`${customer}.scanBusiness.insecure`, ['HTTPS']],
+  [`${customer}.scanBusiness.imageInvalid`, ['MB']],
+  [`${customer}.scanBusiness.scannerInputHint`, ['USB', 'Bluetooth', 'Enter']],
+]);
+const cashierRoleNameCopy = new Set([
+  'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
+  'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
+]);
+// The approved feature name is invariant, not untranslated interface copy.
+const invariantBrandCopy = new Map([
+  [`${community}.eyebrow`, 'Tentaship Community'],
+  [`${community}.feed.eyebrow`, 'Tentaship Community'],
+  [`${community}.feed.official`, 'Tentaship'],
 ]);
 const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
+const displayNameCharacterCopy = new Set([
+  `${customer}.profile.displayNameHint`,
+  `${customer}.profile.errors.invalid_name`,
+]);
+const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  `${customer}.accountDeletion.explanation`,
+  `${community}.social.compose.imageHelp`,
+  `${customer}.scanBusiness.imageInvalid`,
+  `${customer}.profile.bioHint`,
+  'cashier.dashboard.invitations.hoursHint',
+  'cashier.dashboard.accounts.reauth.hint',
+  'cashier.dashboard.accounts.reauth.confirmed',
+  'cashier.dashboard.accounts.create.usernameHint',
+  'cashier.dashboard.accounts.create.passwordHint',
+  'cashier.dashboard.accounts.create.passwordNeeds',
+  'cashier.dashboard.accounts.errors.CASHIER_USERNAME_INVALID',
+  'cashier.dashboard.accounts.errors.CASHIER_PASSWORD_INVALID',
   `${staffServe}.scanFieldHint`, `${staffServe}.errors.phoneCountryCode`,
   'cashier.login.deviceLabelHint',
   'auth.signup.passwordHint', 'auth.resetPassword.passwordHint', 'auth.forgotPassword.submittedBody',
+  `${customer}.settings.errors.invalid_name`, `${customer}.settings.upgradeSent`,
   `${customer}.emailAuth.sentDescription`, `${customer}.login.phoneHint`,
   `${customer}.phoneVerify.phoneHint`, `${customer}.phoneVerify.codeDescription`,
   `${customer}.phoneVerify.errors.invalid_phone`,
 ]);
+const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  [`${customer}.accountDeletion.pendingDescription`, 'date'],
+  ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
+  [`${customer}.checkin.welcome`, 'branchName'],
+  [`${customer}.checkin.subtitle`, 'businessName'],
+  [`${customer}.checkin.viewRewards`, 'forwardArrow'],
+  ...['new_follower', 'post_like', 'post_comment', 'comment_reply'].map((key) => [`${community}.social.notifications.kinds.${key}`, 'name']),
+  [`${community}.social.notifications.kinds.moderation_outcome`, 'moderationOutcome'],
+  ...['showLabel', 'hideLabel'].map((key) => [`${community}.social.journeys.${key}`, 'name']),
+  [`${community}.social.post.comments`, 'countPlural'],
+  ...['blockLabel', 'imageAlt'].map((key) => [`${community}.social.post.${key}`, 'name']),
+  [`${community}.social.post.sharedBy`, ['name', 'author']],
+  ...['followLabel', 'unfollowLabel', 'blockLabel'].map((key) => [`${community}.social.people.${key}`, 'name']),
+  [`${community}.feed.publishedOn`, 'date'],
+  ...['followLabel', 'unfollowLabel'].map((key) => [`${community}.feed.${key}`, 'name']),
+  [`${community}.activity.at`, 'name'],
+  [`${community}.activity.pointsLabel`, 'points'],
+  [`${community}.activity.showing`, 'countPlural'],
+  [`${community}.selfService.termsVersion`, ['version', 'date']],
+  ...['joined', 'restored'].map((key) => [`${community}.selfService.${key}`, 'count']),
+  [`${community}.points.accountStatus`, 'status'],
+  ...['activeOn', 'leftOn', 'suspendedOn'].map((key) => [`${community}.membership.${key}`, 'date']),
+  [`${community}.membership.policyVersion`, ['version']],
+  [`${programme}.offpeak.multiplier`, 'multiplier'],
+  [`${programme}.offpeak.bonus`, 'signedPoints'],
+  [`${programme}.offpeak.until`, 'date'],
+  [`${programme}.earned.expires`, 'date'],
+  ...['day', 'week'].map((unit) => [`${programme}.streak.progress.${unit}`, ['streak', 'required']]),
+  ...['day', 'week'].map((unit) => [`${programme}.streak.grace.${unit}`, 'count']),
+  [`${programme}.streak.reward`, 'reward'],
+  ...['purchases', 'visits'].map((unit) => [`${programme}.missions.objective.${unit}`, ['current', 'target']]),
+  [`${programme}.missions.objective.spend`, ['current', 'target', 'currency']],
+  [`${programme}.missions.reward`, 'reward'],
+  [`${programme}.missions.ends`, 'date'],
+  [`${programme}.missions.count`, ['completed', 'total']],
+  ...['purchases', 'visits'].map((unit) => [`${programme}.milestones.current.${unit}`, ['value']]),
+  ...['purchases', 'visits'].map((unit) => [`${programme}.milestones.step.${unit}`, ['value', 'reward']]),
+  [`${programme}.milestones.current.spend`, ['value', 'currency']],
+  [`${programme}.milestones.step.spend`, ['value', 'currency', 'reward']],
+  [`${programme}.milestones.count`, ['earned', 'total']],
+  [`${programme}.milestones.next`, 'reward'],
+  [`${programme}.stamps.count`, ['stamps', 'threshold']],
+  [`${programme}.stamps.reward`, 'reward'],
+  [`${programme}.stamps.expires`, 'date'],
+  [`${programme}.stamps.completed`, 'count'],
+  [`${programme}.points.count`, ['points', 'target']],
+  [`${programme}.points.reward`, 'reward'],
+  [`${programme}.points.rewardAll`, 'reward'],
+  [`${programme}.points.figure`, 'points'],
+  [`${customer}.businessDashboard.points`, 'points'],
+  [`${customer}.businessDashboard.progressToNextTier`, ['remaining', 'tierName']],
+  [`${customer}.businessDashboard.membership.leavePrompt`, 'business'],
+  ...['count', 'visits', 'newMessages'].map((key) => [`${customer}.wallet.${key}`, 'countPlural']),
+  [`${customer}.wallet.points`, ['points, number']],
+  [`${customer}.wallet.openBusiness`, 'name'],
+  [`${customer}.wallet.lastVisit`, 'date'],
+  [`${customer}.qrActivity.points`, 'signedPoints'],
+  ...['frozenProgress', 'starts', 'expires', 'earned', 'issued', 'redeemed']
+    .map((key) => [`${customer}.rewardWallet.${key}`, 'date']),
+  ...['pointsBalance', 'couponCount', 'couponCountShown', 'pointsUsed']
+    .map((key) => [`${customer}.rewardWallet.${key}`, ['count, number']]),
+  [`${customer}.rewardWallet.offerCost`, ['cost, number']],
+  [`${customer}.rewardWallet.tierNext`, ['count, number', 'name']],
+  [`${customer}.rewardWallet.tier`, 'name'],
+  [`${customer}.rewardWallet.nextReward`, 'reward'],
+  [`${customer}.rewardWallet.progressCount`, ['current', 'target', 'remaining']],
+  [`${customer}.profile.signedInWith`, 'login'],
+  [`${customer}.profile.currentAvatar`, 'avatar'],
+  [`${customer}.profile.completenessProgress`, ['done', 'total']],
+  ['cashier.dashboard.accounts.create.worksAt', 'branch'],
+  ['cashier.dashboard.accounts.actions.changePasswordTitle', 'name'],
+  ['cashier.dashboard.accounts.actions.changePasswordDone', 'name'],
   [`${staffServe}.card.lastVisit`, 'date'],
   [`${staffServe}.card.cost`, 'count'],
   [`${staffServe}.card.needMore`, 'count'],
@@ -44,6 +149,7 @@ const structuredCopy = new Map([
   [`${staffServe}.earned.expires`, 'date'],
   [`${customer}.emailAuth.passwordHint`, 'min'],
   [`${customer}.emailAuth.errors.password_too_short`, 'min'],
+  [`${customer}.settings.upgradeErrors.password_too_short`, 'min'],
   [`${customer}.accountRecovery.holdUntil`, 'date'],
   [`${customer}.emailAuth.registrationLegalNotice`, 'legalLinks'],
   ['common.error.reference', 'digest'],
@@ -52,6 +158,9 @@ const structuredCopy = new Map([
   ['cashier.branchSwitch.success', 'branch'],
   ['cashier.branchSwitch.noChange', 'branch'],
   ['cashier.invite.validFor', 'time'],
+  ['cashier.dashboard.invitations.createdNote', 'expiry'],
+  ['cashier.dashboard.invitations.createdOn', 'date'],
+  ['cashier.dashboard.invitations.expiresOn', 'date'],
   ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
@@ -74,7 +183,7 @@ const structuredCopy = new Map([
   [`${customer}.invite.alreadyMemberTitle`, 'businessName'],
 ]);
 
-// The two unread counts use one cardinal argument; leave other ICU shapes outside this contract.
+// These catalogue counters use one cardinal argument; leave other ICU shapes outside this contract.
 function parseCountPlural(value, locale) {
   const match = value.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
   if (!match) return null;
@@ -95,10 +204,38 @@ function parseCountPlural(value, locale) {
   return { forms, rules };
 }
 
+// Fixed offline review contract: three outcomes, each with the same three subject arms.
+function parseModerationOutcome(value) {
+  const body = value.match(/^\{outcome,\s*select,\s*([^]+)\}$/u)?.[1].trim();
+  if (!body) return null;
+  const arms = [...body.matchAll(/(approved|rejected|other)\s*\{([^{}]*)\{subject,\s*select,\s*media\s*\{([^{}]+)\}\s*comment\s*\{([^{}]+)\}\s*other\s*\{([^{}]+)\}\s*\}([^{}]*)\}/gu)];
+  let cursor = 0;
+  const samples = [];
+  const outcomes = ['approved', 'rejected', 'other'];
+  for (const [index, arm] of arms.entries()) {
+    const [full, outcome, before, media, comment, post, after] = arm;
+    if (body.slice(cursor, arm.index).trim() || outcome !== outcomes[index]
+      || before.endsWith("'") || ![media, comment, post].every((text) => text.trim() && plainText.test(before + text + after))) return null;
+    samples.push(...[media, comment, post].map((text) => (before + text + after).trim()));
+    cursor = arm.index + full.length;
+  }
+  return arms.length === 3 && !body.slice(cursor).trim() ? samples : null;
+}
+
 // Only these explicit contracts are supported. Do not silently interpret new ICU syntax or arbitrary HTML.
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
+  if (contract === 'signedPoints' || contract === 'multiplier') {
+    const marker = contract === 'signedPoints' ? '+{points}' : '{value}×';
+    return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
+  }
+  if (contract === 'forwardArrow') {
+    const arrow = LOCALE_REGISTRY[locale]?.direction === 'rtl' ? '←' : '→';
+    const label = value.slice(0, -1).trim();
+    return value.endsWith(arrow) && plainText.test(label) && !/[←→]/u.test(label);
+  }
+  if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
   if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
   if (contract === 'machineReward') {
     const code = '<machine>{code}</machine>';
@@ -116,7 +253,7 @@ function validCopy(key, value, locale) {
     }
     return plainText.test(text);
   }
-  const markers = (Array.isArray(contract) ? contract : [contract]).map((name) => `{${name}}`);
+  const markers = (Array.isArray(contract) ? contract : [contract === 'expiry' ? 'time' : contract]).map((name) => `{${name}}`);
   if (!markers.every((marker) => value.includes(marker) && !value.includes(`'${marker}`))) return false;
   return plainText.test(markers.reduce((text, marker) => text.replace(marker, ''), value));
 }
@@ -143,6 +280,10 @@ export function validateDraft(locale, draft, source) {
         errors.push(`${locale}:${key}: missing or blank message`);
         continue;
       }
+      if (invariantBrandCopy.has(key)) {
+        if (original !== invariantBrandCopy.get(key) || value !== original) errors.push(`${locale}:${key}: protected feature name changed`);
+        continue;
+      }
       if (invariantSymbols.has(key)) {
         if (original !== invariantSymbols.get(key) || value !== original) errors.push(`${locale}:${key}: invariant symbol changed`);
         continue;
@@ -152,7 +293,11 @@ export function validateDraft(locale, draft, source) {
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
-      const installReferences = cashierInstallReferences.get(key);
+      if (cashierRoleNameCopy.has(key) && !/\bCashier\b/.test(value)) errors.push(`${locale}:${key}: fixed role name changed`);
+      if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
+        errors.push(`${locale}:${key}: display-name character examples changed`);
+      }
+      const installReferences = deviceReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
       }
@@ -173,9 +318,6 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const dashboardOverview = Object.fromEntries(
-    Object.entries(messages.cashier.dashboard).filter(([key]) => !['accounts', 'invitations'].includes(key)),
-  );
   const scoped = { common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -187,7 +329,28 @@ export function readEntryReview() {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,
     joinHub: messages.loyalty.customer.joinHub, invite: messages.loyalty.customer.invite, join: messages.loyalty.customer.join,
-    messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys,
+    messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
+    profile: messages.loyalty.customer.profile,
+    ...Object.fromEntries(['checkin', 'cardQr', 'rewardCard', 'shell', 'accountDeletion'].map((key) => [key, messages.loyalty.customer[key]])),
+    rewardWallet: messages.loyalty.customer.rewardWallet,
+    wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
+    businessDashboard: messages.loyalty.customer.businessDashboard,
+    community: {
+      ...Object.fromEntries(['eyebrow', 'title', 'description', 'points', 'accountStatus', 'membership', 'activity', 'about', 'sections', 'retry']
+        .map((key) => [key, messages.loyalty.customer.community[key]])),
+      selfService: messages.loyalty.customer.community.selfService,
+      feed: messages.loyalty.customer.community.feed,
+      social: {
+        profile: messages.loyalty.customer.community.social.profile,
+        people: messages.loyalty.customer.community.social.people,
+        errors: messages.loyalty.customer.community.social.errors,
+        compose: messages.loyalty.customer.community.social.compose,
+        post: messages.loyalty.customer.community.social.post,
+        notifications: messages.loyalty.customer.community.social.notifications,
+        journeys: messages.loyalty.customer.community.social.journeys,
+      },
+    },
+    qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
@@ -195,7 +358,7 @@ export function readEntryReview() {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
     redeem: messages.cashier.redeem, branchSwitch: messages.cashier.branchSwitch, invite: messages.cashier.invite,
-    dashboard: dashboardOverview,
+    dashboard: messages.cashier.dashboard,
   } };
   const source = json(new URL('source.en.json', draftRoot));
   const errors = [];
@@ -269,10 +432,27 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
       }
     }
+    if (contract === 'multiplier') {
+      sample = sample.replace('{value}×', `<bdi dir="ltr">${escape(new Intl.NumberFormat(locale).format(2))}×</bdi>`);
+    }
+    if (contract === 'signedPoints') {
+      sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'branch') sample = sample.replace('{branch}', '<bdi>Example Branch</bdi>');
+    if (contract === 'expiry') {
+      const example = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' })
+        .format(new Date('2030-01-15T14:30:00Z'));
+      sample = sample.replace('{time}', `<bdi>${escape(example)}</bdi>`);
+    }
     if (contract === 'time') sample = sample.replace('{time}', '<bdi dir="ltr">02:30</bdi>');
-    if (contract === 'status') sample = sample.replace('{status}', `<bdi>${escape(messages.continuation.status.active)}</bdi>`);
+    if (contract === 'moderationOutcome') {
+      sample = (parseModerationOutcome(value) ?? []).map((text) => '<bdi>' + escape(text) + '</bdi>').join(' · ');
+    }
+    if (contract === 'status') {
+      const status = prefix === community ? messages.accountStatus.suspended : messages.continuation.status.active;
+      sample = sample.replace('{status}', `<bdi>${escape(status)}</bdi>`);
+    }
     if (contract === 'machineReward') {
       sample = sample.replace('&lt;machine&gt;{code}&lt;/machine&gt;', '<bdi dir="ltr">DEMO-R48Q</bdi>')
         .replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
@@ -280,14 +460,36 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (prefix === staffServe) sample = sample.replace('+15551234567', '<bdi dir="ltr">+15551234567</bdi>');
     if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
+    if (contract === 'login') sample = sample.replace('{login}', '<bdi dir="ltr">customer@example.invalid</bdi>');
+    if (contract === 'reward') sample = sample.replace('{reward}', '<bdi>Example Reward</bdi>');
+    if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
-      sample = sample.replace('{value}', `<bdi>${escape(fmt.format(3))}</bdi>`)
-        .replace('{max}', `<bdi>${escape(fmt.format(5))}</bdi>`);
+      const values = {
+        streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
+      };
+      for (const arg of contract) {
+        const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15' };
+        const example = key === 'social.post.sharedBy' && prefix === community
+          ? (arg === 'author' ? 'Jordan Example' : 'Casey Example')
+          : (labels[arg] ?? fmt.format(values[arg]));
+        sample = sample.replace(`{${arg}}`, `<bdi>${escape(example)}</bdi>`);
+      }
     }
-    if (prefix === 'cashier' && contract === 'name') {
+    if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
+    } else if (prefix === `${customer}.rewardWallet` && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
+    } else if (prefix === community && key.startsWith('social.people.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Alex Example</bdi>');
+    } else if (prefix === community && key.startsWith('social.post.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Jordan Example</bdi>');
+    } else if (prefix === community && key.startsWith('social.notifications.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Robin Example</bdi>');
+    } else if (prefix === community && key.startsWith('social.journeys.') && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Example Badge</bdi>');
     } else if (contract === 'name' || contract === 'businessName' || contract === 'business') {
       sample = sample.replace(`{${contract}}`, '<bdi>Example Café</bdi>');
     }
@@ -378,6 +580,20 @@ export function renderEntryPreview(dossiers) {
       <p>${escape(language.noMatches)}</p><p>${escape(language.saveError)}</p>
       <hr>${renderReviewCopy(shell, 'common', 'data-shared-shell-copy', shell.homeLink, locale)}
       <hr>${renderReviewCopy(account.messages, `${customer}.messages`, 'data-customer-messages-copy', account.messages.title, locale)}
+      <hr>${renderReviewCopy(account.qrPage, `${customer}.qrPage`, 'data-customer-qr-page-copy', account.qrPage.title, locale)}
+      <hr>${renderReviewCopy(account.qrActivity, `${customer}.qrActivity`, 'data-customer-qr-activity-copy', account.qrActivity.title, locale)}
+      <hr>${renderReviewCopy(account.checkin, `${customer}.checkin`, 'data-customer-checkin-copy', account.checkin.checkIn, locale)}
+      <hr>${renderReviewCopy(account.cardQr, `${customer}.cardQr`, 'data-customer-card-qr-copy', account.cardQr.title, locale)}
+      <hr>${renderReviewCopy(account.rewardCard, `${customer}.rewardCard`, 'data-customer-reward-card-copy', account.rewardCard.showCode, locale)}
+      <hr>${renderReviewCopy(account.shell, `${customer}.shell`, 'data-customer-shell-copy', account.shell.brand, locale)}
+      <hr>${renderReviewCopy(account.accountDeletion, `${customer}.accountDeletion`, 'data-customer-account-deletion-copy', account.accountDeletion.title, locale)}
+      <hr>${renderReviewCopy(account.wallet, `${customer}.wallet`, 'data-customer-loyalties-copy', account.wallet.title, locale)}
+      <hr>${renderReviewCopy(account.community, community, 'data-customer-community-copy', account.community.eyebrow, locale)}
+      <hr>${renderReviewCopy(account.businessDashboard, `${customer}.businessDashboard`, 'data-customer-business-dashboard-copy', account.businessDashboard.backToWallet, locale)}
+      <hr>${renderReviewCopy(account.scanBusiness, `${customer}.scanBusiness`, 'data-customer-scan-business-copy', account.scanBusiness.title, locale)}
+      <hr>${renderReviewCopy(account.rewardWallet, `${customer}.rewardWallet`, 'data-reward-wallet-copy', account.rewardWallet.title, locale)}
+      <hr>${renderReviewCopy(account.profile, `${customer}.profile`, 'data-customer-profile-copy', account.profile.title, locale)}
+      <hr>${renderReviewCopy(account.settings, `${customer}.settings`, 'data-customer-settings-copy', account.settings.title, locale)}
       <hr>${renderReviewCopy(account.surveys, `${customer}.surveys`, 'data-customer-surveys-copy', account.surveys.title, locale)}
       <hr>${renderReviewCopy(
         { brand: draft.cashier.brand, header: draft.cashier.header, account: draft.cashier.account, offline: draft.cashier.offline, error: draft.cashier.error },
@@ -388,10 +604,12 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.branchSwitch, 'cashier.branchSwitch', 'data-cashier-branch-copy', draft.cashier.branchSwitch.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.invite, 'cashier.invite', 'data-cashier-invite-copy', draft.cashier.invite.title, locale)}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => key !== 'activity')),
+        Object.fromEntries(Object.entries(draft.cashier.dashboard).filter(([key]) => !['activity', 'invitations', 'accounts'].includes(key))),
         'cashier.dashboard', 'data-cashier-dashboard-copy', draft.cashier.dashboard.title, locale,
       )}
       <hr>${renderReviewCopy(draft.cashier.dashboard.activity, 'cashier.dashboard.activity', 'data-cashier-activity-copy', draft.cashier.dashboard.activity.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.dashboard.invitations, 'cashier.dashboard.invitations', 'data-cashier-admin-invitations-copy', draft.cashier.dashboard.invitations.title, locale)}
+      <hr>${renderReviewCopy(draft.cashier.dashboard.accounts, 'cashier.dashboard.accounts', 'data-cashier-managed-accounts-copy', draft.cashier.dashboard.accounts.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

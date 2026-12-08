@@ -3,6 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import {
   BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, localeSchema, resolveSupportedLocale, searchSupportedLocales,
@@ -13,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 671\/\d+ source keys each; 8052 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1454\/\d+ source keys each; 17448 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -53,10 +54,21 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out).toContain('<bdi dir="ltr">EXAMPLE-482</bdi>');
     expect(out).not.toContain('{digest}');
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-settings-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-profile-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-community-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-business-dashboard-copy/g)).toHaveLength(12);
+    expect(out.match(/data-reward-wallet-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-qr-page-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-loyalties-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-scan-business-copy/g)).toHaveLength(12);
+    expect(out.match(/data-customer-qr-activity-copy/g)).toHaveLength(12);
     expect(out).not.toMatch(/\{(?:value|max|business)\}/);
     expect(out.match(/data-cashier-device-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-dashboard-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-activity-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-admin-invitations-copy/g)).toHaveLength(12);
+    expect(out.match(/data-cashier-managed-accounts-copy/g)).toHaveLength(12);
     expect(out.match(/data-cashier-login-copy/g)).toHaveLength(12);
     for (const surface of ['redeem', 'branch', 'invite']) {
       expect(out.split(`data-cashier-${surface}-copy`)).toHaveLength(13);
@@ -69,7 +81,8 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/<bdi dir="ltr">DEMO-R48Q<\/bdi>/g)).toHaveLength(12);
     expect(out.match(/<bdi dir="ltr">\+15551234567<\/bdi>/g)).toHaveLength(24);
     expect(out).not.toMatch(/\{status\}|&lt;machine&gt;/);
-    expect(out.match(/<bdi>Sam Example<\/bdi>/g)).toHaveLength(12);
+    expect(out.match(/<bdi>Sam Example<\/bdi>/g)).toHaveLength(36);
+    expect(out.match(/<bdi>Alex Example<\/bdi>/g)).toHaveLength(36);
     expect(out).toContain('<bdi>3</bdi>');
     expect(out).toContain('<bdi>5</bdi>');
     expect(out).not.toContain('{min}');
@@ -180,6 +193,392 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('checks the invitation lifetime and rejects dropping its expiry placeholder', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(hoursHint,createdNote)=>({cashier:{dashboard:{invitations:{hoursHint,createdNote}}}});
+      const source=doc('1 to 168 hours.','Valid until {time}.');
+      const good=validateDraft('de',doc('1 bis 168 Stunden.','Gültig bis {time}.'),source);
+      const bad=validateDraft('de',doc('1 bis 180 Stunden.','Gültig bis morgen.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:cashier.dashboard.invitations.hoursHint: source numeric values changed',
+      'de:cashier.dashboard.invitations.createdNote: invalid structured message',
+    ]]);
+  });
+
+  it('protects cashier account limits and the branch argument', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(hint,usernameHint,passwordNeeds,worksAt)=>({cashier:{dashboard:{accounts:{reauth:{hint},create:{usernameHint,passwordNeeds,worksAt}}}}});
+      const source=doc('Valid for 5 minutes.','3 to 32 characters.','At least 8 characters.','Works at {branch}.');
+      const good=validateDraft('de',doc('Gilt 5 Minuten.','3 bis 32 Zeichen.','Mindestens 8 Zeichen.','Arbeitet in {branch}.'),source);
+      const bad=validateDraft('de',doc('Gilt 6 Minuten.','3 bis 24 Zeichen.','Mindestens 4 Zeichen.','Arbeitet dort.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:cashier.dashboard.accounts.reauth.hint: source numeric values changed',
+      'de:cashier.dashboard.accounts.create.usernameHint: source numeric values changed',
+      'de:cashier.dashboard.accounts.create.passwordNeeds: source numeric values changed',
+      'de:cashier.dashboard.accounts.create.worksAt: invalid structured message',
+    ]]);
+  });
+
+  it('checks account lifecycle names, exact role names and password length', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(changePasswordDone,CASHIER_ROLE_ALTERED,CASHIER_PASSWORD_INVALID)=>({
+        cashier:{dashboard:{accounts:{actions:{changePasswordDone},errors:{CASHIER_ROLE_ALTERED,CASHIER_PASSWORD_INVALID}}}}
+      });
+      const source=doc('Signed out {name}.','The Cashier role changed.','Use 8 to 128 characters.');
+      const good=validateDraft('de',doc('{name} wurde abgemeldet.','Die Rolle Cashier wurde geändert.','Verwenden Sie 8 bis 128 Zeichen.'),source);
+      const bad=validateDraft('de',doc('Abgemeldet.','Die Rolle Kasse wurde geändert.','Verwenden Sie 8 bis 12 Zeichen.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:cashier.dashboard.accounts.actions.changePasswordDone: invalid structured message',
+      'de:cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED: fixed role name changed',
+      'de:cashier.dashboard.accounts.errors.CASHIER_PASSWORD_INVALID: source numeric values changed',
+    ]]);
+  });
+
+  it('preserves customer settings name limits, link lifetime and password arguments', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(invalid_name,upgradeSent,password_too_short)=>({
+        loyalty:{customer:{settings:{errors:{invalid_name},upgradeSent,upgradeErrors:{password_too_short}}}}
+      });
+      const source=doc('Use up to 120 characters.','Open it on this device within 10 minutes.','Use at least {min} characters.');
+      const good=validateDraft('de',doc('Höchstens 120 Zeichen.','Öffnen Sie den Link innerhalb von 10 Minuten auf diesem Gerät.','Mindestens {min} Zeichen.'),source);
+      const bad=validateDraft('de',doc('Höchstens 12 Zeichen.','Öffnen Sie den Link innerhalb von 30 Minuten.','Mindestens acht Zeichen.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.customer.settings.errors.invalid_name: source numeric values changed',
+      'de:loyalty.customer.settings.upgradeSent: source numeric values changed',
+      'de:loyalty.customer.settings.upgradeErrors.password_too_short: invalid structured message',
+    ]]);
+  });
+
+  it('preserves profile progress arguments, name examples and biography limit', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(completenessProgress,displayNameHint,bioHint)=>({loyalty:{customer:{profile:{
+        completenessProgress,displayNameHint,bioHint
+      }}}});
+      const source=doc('{done} of {total} complete.',"Use only . ' - _.",'Up to 280 characters.');
+      const good=validateDraft('de',doc('Von {total} sind {done} abgeschlossen.',"Nur . ' - _ zulässig.",'Höchstens 280 Zeichen.'),source);
+      const bad=validateDraft('de',doc('{done} abgeschlossen.',"Nur . ' - zulässig.",'Höchstens 200 Zeichen.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.customer.profile.completenessProgress: invalid structured message',
+      'de:loyalty.customer.profile.displayNameHint: display-name character examples changed',
+      'de:loyalty.customer.profile.bioHint: source numeric values changed',
+    ]]);
+  });
+
+  it('preserves Reward Wallet formatted numbers and separately named progress fields', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(tierNext,offerCost,progressCount)=>({loyalty:{customer:{rewardWallet:{tierNext,offerCost,progressCount}}}});
+      const source=doc('{count, number} points to {name}','Costs {cost, number} points','{current} / {target} · {remaining} to go');
+      const good=validateDraft('de',doc('Bis {name} fehlen {count, number} Punkte','Kostet {cost, number} Punkte','Noch {remaining}: {current} von {target}'),source);
+      const bad=validateDraft('de',doc('Bis {name} fehlen {count} Punkte','Kostet {cost, date} Punkte','{current} / {target} · {target}'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.customer.rewardWallet.tierNext: invalid structured message',
+      'de:loyalty.customer.rewardWallet.offerCost: invalid structured message',
+      'de:loyalty.customer.rewardWallet.progressCount: invalid structured message',
+    ]]);
+  });
+
+  it('keeps the positive QR activity points amount intact in Urdu drafts', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(points)=>({loyalty:{customer:{qrActivity:{points}}}});
+      const source=doc('+{points} points recorded');
+      const good=validateDraft('ur',doc('+{points} پوائنٹس درج ہوئے'),source);
+      const bad=validateDraft('ur',doc('-{points} پوائنٹس درج ہوئے'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.qrActivity.points: invalid structured message',
+    ]]);
+  });
+
+  it('preserves wallet plural distinctions and the business QR image limit', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(count,imageInvalid)=>({loyalty:{customer:{wallet:{count},scanBusiness:{imageInvalid}}}});
+      const source=doc('{count, plural, one {# business} other {# businesses}}','Choose an image under 10 MB.');
+      const good=validateDraft('ru',doc('{count, plural, one {# компания} few {# компании} many {# компаний} other {# компании}}','Выберите изображение меньше 10 MB.'),source);
+      const bad=validateDraft('ru',doc('{count, plural, one {# компания} other {# компаний}}','Выберите изображение меньше 20 МБ.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ru:loyalty.customer.wallet.count: invalid structured message',
+      'ru:loyalty.customer.scanBusiness.imageInvalid: source numeric values changed',
+      'ru:loyalty.customer.scanBusiness.imageInvalid: device or browser reference changed',
+    ]]);
+  });
+
+  it('preserves separate stamp and points counts and permits locale-specific argument order', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(stamps,points)=>({loyalty:{customer:{businessDashboard:{programme:{stamps:{count:stamps},points:{count:points}}}}}});
+      const source=doc('{stamps} of {threshold} stamps','{points} of {target} points');
+      const good=validateDraft('ur',doc('{threshold} میں سے {stamps} مہریں','{target} میں سے {points} پوائنٹس'),source);
+      const bad=validateDraft('ur',doc('{stamps} میں سے {stamps} مہریں','{target} پوائنٹس'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.businessDashboard.programme.stamps.count: invalid structured message',
+      'ur:loyalty.customer.businessDashboard.programme.points.count: invalid structured message',
+    ]]);
+  });
+
+  it('requires the milestone threshold, currency and reward arguments together', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(spend)=>({loyalty:{customer:{businessDashboard:{programme:{milestones:{step:{spend}}}}}}});
+      const source=doc('At {value} {currency}: {reward}');
+      const good=validateDraft('ur',doc('{value} {currency} خرچ کرنے پر: {reward}'),source);
+      const bad=validateDraft('ur',doc('{value} خرچ کرنے پر: {reward}'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.businessDashboard.programme.milestones.step.spend: invalid structured message',
+    ]]);
+  });
+
+  it('validates streak targets and mission spend without conflating their arguments', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(day,spend)=>({loyalty:{customer:{businessDashboard:{programme:{
+        streak:{progress:{day}}, missions:{objective:{spend}},
+      }}}}});
+      const source=doc('{streak} of {required} days in a row','{current} of {target} {currency} spent');
+      const good=validateDraft('ur',doc('{required} میں سے {streak} مسلسل دن','{target} میں سے {current} {currency} خرچ'),source);
+      const bad=validateDraft('ur',doc('{streak} مسلسل دن','{target} میں سے {current} خرچ'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.businessDashboard.programme.streak.progress.day: invalid structured message',
+      'ur:loyalty.customer.businessDashboard.programme.missions.objective.spend: invalid structured message',
+    ]]);
+  });
+
+  it('preserves multiplication and the positive sign in off-peak reward copy', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(multiplier,bonus)=>({loyalty:{customer:{businessDashboard:{programme:{offpeak:{multiplier,bonus}}}}}});
+      const source=doc('{value}× points','+{points} bonus points');
+      const good=validateDraft('ur',doc('{value}× پوائنٹس','+{points} بونس پوائنٹس'),source);
+      const bad=validateDraft('ur',doc('{value} پوائنٹس','{points} بونس پوائنٹس'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.businessDashboard.programme.offpeak.multiplier: invalid structured message',
+      'ur:loyalty.customer.businessDashboard.programme.offpeak.bonus: invalid structured message',
+    ]]);
+  });
+
+  it('preserves the Community feature name and keeps points and membership status tokens', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(eyebrow,accountStatus,policyVersion)=>({loyalty:{customer:{community:{eyebrow,points:{accountStatus},membership:{policyVersion}}}}});
+      const source=doc('Tentaship Community','Points account: {status}','Policy version {version}');
+      const good=validateDraft('ur',doc('Tentaship Community','پوائنٹس اکاؤنٹ: {status}','پالیسی کا ورژن {version}'),source);
+      const bad=validateDraft('ur',doc('Tentaship کمیونٹی','پوائنٹس اکاؤنٹ','پالیسی کا ورژن {date}'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.eyebrow: protected feature name changed',
+      'ur:loyalty.customer.community.points.accountStatus: invalid structured message',
+      'ur:loyalty.customer.community.membership.policyVersion: invalid structured message',
+    ]]);
+  });
+
+  it('requires the Community terms version, effective date and released award count', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(termsVersion,restored)=>({loyalty:{customer:{community:{selfService:{termsVersion,restored}}}}});
+      const source=doc('Version {version} · Effective {date}','Membership restored. Eligible pending awards released: {count}.');
+      const good=validateDraft('ur',doc('{date} سے نافذ · ورژن {version}','رکنیت بحال ہو گئی۔ اہل انعامات جاری ہوئے: {count}۔'),source);
+      const bad=validateDraft('ur',doc('ورژن {version}','رکنیت بحال ہو گئی۔'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.selfService.termsVersion: invalid structured message',
+      'ur:loyalty.customer.community.selfService.restored: invalid structured message',
+    ]]);
+  });
+
+  it('requires locale-specific Community activity plurals and an entry count per form', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(showing)=>({loyalty:{customer:{community:{activity:{showing}}}}});
+      const source=doc('{count, plural, one {# entry on this page} other {# entries on this page}}');
+      const good=validateDraft('ru',doc('{count, plural, one {# запись} few {# записи} many {# записей} other {# записи}}'),source);
+      const bad=validateDraft('ru',doc('{count, plural, one {# запись} few {# записи} many {записей} other {# записи}}'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ru:loyalty.customer.community.activity.showing: invalid structured message',
+    ]]);
+  });
+
+  it('preserves the official feed label and business name interpolation', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(official,followLabel)=>({loyalty:{customer:{community:{feed:{official,followLabel}}}}});
+      const source=doc('Tentaship','Follow {name}');
+      const good=validateDraft('ur',doc('Tentaship','{name} کی پیروی کریں'),source);
+      const bad=validateDraft('ur',doc('Tentaship کمیونٹی','پیروی کریں'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.feed.official: protected feature name changed',
+      'ur:loyalty.customer.community.feed.followLabel: invalid structured message',
+    ]]);
+  });
+
+  it('requires the person name in follow, unfollow and block labels', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(followLabel,unfollowLabel,blockLabel)=>({loyalty:{customer:{community:{social:{people:{followLabel,unfollowLabel,blockLabel}}}}}});
+      const source=doc('Follow {name}','Stop following {name}','Block {name}');
+      const good=validateDraft('ur',doc('{name} کی پیروی کریں','{name} کی پیروی بند کریں','{name} کو بلاک کریں'),source);
+      const bad=validateDraft('ur',doc('پیروی کریں','{name} کی پیروی بند کریں','{name} {name} کو بلاک کریں'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.social.people.followLabel: invalid structured message',
+      'ur:loyalty.customer.community.social.people.blockLabel: invalid structured message',
+    ]]);
+  });
+
+  it('preserves the permitted image formats and size limit in Community post copy', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(imageHelp)=>({loyalty:{customer:{community:{social:{compose:{imageHelp}}}}}});
+      const source=doc('JPEG, PNG or WebP, up to 3 MB. It is checked and shown only after approval.');
+      const good=validateDraft('ur',doc('JPEG، PNG یا WebP، زیادہ سے زیادہ 3 MB۔ تصویر منظوری کے بعد دکھائی جائے گی۔'),source);
+      const bad=validateDraft('ur',doc('JPEG، PNG یا GIF، زیادہ سے زیادہ 5 MB۔ تصویر منظوری کے بعد دکھائی جائے گی۔'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    expect(bad).toContain('ur:loyalty.customer.community.social.compose.imageHelp: source numeric values changed');
+    expect(bad).toHaveLength(2);
+  });
+
+  it('preserves comment plurals and distinct sharer and author placeholders', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(comments,sharedBy,blockLabel,imageAlt)=>({loyalty:{customer:{community:{social:{post:{comments,sharedBy,blockLabel,imageAlt}}}}}});
+      const source=doc('{count, plural, one {# comment} other {# comments}}','{name} shared a post by {author}','Block {name}','Picture shared by {name}');
+      const plural='{count, plural, one {# комментарий} few {# комментария} many {# комментариев} other {# комментария}}';
+      const good=validateDraft('ru',doc(plural,'Публикацией автора {author} делится {name}','Заблокировать {name}','Изображение от {name}'),source);
+      const bad=validateDraft('ru',doc(plural.replace('few {# комментария} ',''),'{name} делится публикацией {name}','Заблокировать','Изображение'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    expect(bad).toEqual(['comments', 'sharedBy', 'blockLabel', 'imageAlt']
+      .map((key) => `ru:loyalty.customer.community.social.post.${key}: invalid structured message`));
+  });
+
+  it('renders nine distinct moderation outcomes per draft and preserves fallbacks', () => {
+    for (const locale of BATCH_2_DRAFT_LOCALES) {
+      const path = resolve(__dirname, '../../localization-drafts/batch-2-entry', `${locale}.json`);
+      const { moderation_outcome: outcomeCopy } = JSON.parse(readFileSync(path, 'utf8')).loyalty.customer.community.social.notifications.kinds;
+      const t = createTranslator({ locale, messages: { outcomeCopy }, onError: (error) => { throw error; } });
+      const outcomes = ['approved', 'rejected', 'other'];
+      const subjects = ['media', 'comment', 'other'];
+      const variants = outcomes.flatMap((outcome) => subjects.map((subject) => t('outcomeCopy', { outcome, subject })));
+      expect(new Set(variants).size).toBe(9);
+      expect(variants.every((text) => text.trim() && !/[{}]/u.test(text))).toBe(true);
+      expect(t('outcomeCopy', { outcome: 'unknown', subject: 'unknown' })).toBe(variants[8]);
+    }
+  });
+
+  it('rejects a renamed moderation arm and omitted notification or badge names', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      import {readFileSync} from 'node:fs';
+      import {resolve} from 'node:path';
+      const load=(filename)=>JSON.parse(readFileSync(resolve(${JSON.stringify(resolve(__dirname, '../..'))},filename),'utf8')).loyalty.customer.community.social;
+      const doc=(moderation_outcome,post_like,showLabel)=>({loyalty:{customer:{community:{social:{notifications:{kinds:{moderation_outcome,post_like}},journeys:{showLabel}}}}}});
+      const data=(s)=>[s.notifications.kinds.moderation_outcome,s.notifications.kinds.post_like,s.journeys.showLabel];
+      const source=doc(...data(load('localization-drafts/batch-2-entry/source.en.json')));
+      const [result,like,show]=data(load('localization-drafts/batch-2-entry/ur.json'));
+      const good=validateDraft('ur',doc(result,like,show),source);
+      const bad=validateDraft('ur',doc(result.replace('comment {','unknown {'),like.replace('{name}',''),show.replace('{name}','')),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.community.social.notifications.kinds.moderation_outcome: invalid structured message',
+      'ur:loyalty.customer.community.social.notifications.kinds.post_like: invalid structured message',
+      'ur:loyalty.customer.community.social.journeys.showLabel: invalid structured message',
+    ]]);
+  });
+
+  it('preserves account check-in names, points and the directional reward link', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(welcome,subtitle,viewRewards,points)=>({loyalty:{customer:{checkin:{welcome,subtitle,viewRewards},rewardCard:{points}}}});
+      const source=doc('Welcome to {branchName}','{businessName} · Check in to earn loyalty points','View my rewards →','{points} pts');
+      const good=validateDraft('ur',doc('{branchName} میں خوش آمدید','{businessName} · چیک اِن کریں','میرے انعامات دیکھیں ←','{points} پوائنٹس'),source);
+      const bad=validateDraft('ur',doc('خوش آمدید','چیک اِن کریں','میرے انعامات دیکھیں →','پوائنٹس'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      ...['welcome', 'subtitle', 'viewRewards'].map((key) => `ur:loyalty.customer.checkin.${key}: invalid structured message`),
+      'ur:loyalty.customer.rewardCard.points: invalid structured message',
+    ]]);
+  });
+
+  it('requires the source restoration period and its individual deadline', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(explanation,pendingDescription)=>({loyalty:{customer:{accountDeletion:{explanation,pendingDescription}}}});
+      const source=doc('Restore within 30 days. There is no automatic erasure after 30 days.','The restore window ends on {date}.');
+      const good=validateDraft('ur',doc('30 دن میں بحال کریں۔ 30 دن کے بعد خودکار حذف نہیں ہوتا۔','بحالی کی مدت {date} پر ختم ہوگی۔'),source);
+      const bad=validateDraft('ur',doc('31 دن میں بحال کریں۔ 30 دن کے بعد خودکار حذف نہیں ہوتا۔','بحالی کی مدت ختم ہوگی۔'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.customer.accountDeletion.explanation: source numeric values changed',
+      'ur:loyalty.customer.accountDeletion.pendingDescription: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -188,11 +587,16 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 671);
+    expect(coverage.translated).toBe(12 * 1454);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'loyalty.customer.profile.title'}));
-    expect(coverage.gaps).toContainEqual(expect.objectContaining({key:'cashier.dashboard.accounts.title'}));
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.rewardWallet.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.profile.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.settings.'))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.invitations.'))).toBe(false);
+    expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.accounts.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.activity.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.dashboard.sessions.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('loyalty.staff.serve.'))).toBe(false);
@@ -201,6 +605,14 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.login.'))).toBe(false);
     expect(coverage.gaps.some((gap: {key: string}) => gap.key.startsWith('cashier.account.'))).toBe(false);
     expect(coverage.gaps.some((gap: { structured: boolean }) => gap.structured)).toBe(true);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.businessDashboard.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:points|accountStatus|membership)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.selfService.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.(?:activity|about|sections)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.community.feed.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.community\.social\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:checkin|cardQr|rewardCard|shell)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.'))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

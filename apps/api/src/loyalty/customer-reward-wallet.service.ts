@@ -152,6 +152,14 @@ async function walletBusiness(
   const offers: RewardWalletOffer[] = [];
   // Bounded account-page concurrency and no per-offer connection fan-out. Existing rule checks
   // need zero queries for ordinary catalogue rows and their original small reads for capped ones.
+  // The catalogue supplies cost order but ties are unspecified by PostgreSQL.
+  // Resolve them in the wallet without changing other catalogue consumers or eligibility.
+  rewardDefinitions.sort((a, b) => {
+    const left = a.pointsCost ?? Number.POSITIVE_INFINITY;
+    const right = b.pointsCost ?? Number.POSITIVE_INFINITY;
+    if (left !== right) return left < right ? -1 : 1;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
   for (const r of rewardDefinitions) {
     const places = rewardWalletPlaces(r.branchId, branchesForWallet);
     offers.push({
