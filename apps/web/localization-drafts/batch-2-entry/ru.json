@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Обзор",
+      "verification": "Проверка",
+      "access": "Доступ по тарифу",
+      "commercial": "Коммерческий доступ",
+      "preview": "Бесплатный предварительный просмотр",
+      "profile": "Профиль компании",
+      "published": "Опубликован",
+      "notPublished": "Не опубликован",
+      "commercialProfile": "Коммерческий профиль",
+      "configured": "Настроен",
+      "setupNeeded": "Требуется настройка",
+      "discoverability": "Видимость в поиске",
+      "visible": "Виден",
+      "hidden": "Скрыт",
+      "listings": "Опубликованные позиции",
+      "incoming": "Входящие запросы",
+      "outgoing": "Исходящие запросы",
+      "unread": "Непрочитанные сообщения",
+      "recentActivity": "Недавняя коммерческая активность",
+      "materials": "Материалы и закупки",
+      "manageListings": "Управление товарами и услугами",
+      "research": "Исследования и сотрудничество",
+      "settings": "Настройки сети",
+      "planLocked": "Требуется тариф Growth",
+      "verificationState": {
+        "unverified": "Не подтверждена",
+        "pending": "Ожидает рассмотрения",
+        "under_review": "На рассмотрении",
+        "verified": "Подтверждена",
+        "restricted": "Ограничена",
+        "rejected": "Отклонена",
+        "revoked": "Отозвана"
+      }
+    }
   }
 }

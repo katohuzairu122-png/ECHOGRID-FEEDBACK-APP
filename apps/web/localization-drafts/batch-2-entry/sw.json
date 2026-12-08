@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Muhtasari",
+      "verification": "Uthibitishaji",
+      "access": "Ufikiaji kulingana na kifurushi",
+      "commercial": "Ufikiaji wa vipengele vya kibiashara",
+      "preview": "Muhtasari wa bure",
+      "profile": "Wasifu wa biashara",
+      "published": "Imechapishwa",
+      "notPublished": "Haijachapishwa",
+      "commercialProfile": "Wasifu wa kibiashara",
+      "configured": "Imesanidiwa",
+      "setupNeeded": "Usanidi unahitajika",
+      "discoverability": "Kuonekana katika utafutaji",
+      "visible": "Inaonekana",
+      "hidden": "Imefichwa",
+      "listings": "Orodha zilizochapishwa",
+      "incoming": "Maulizo yaliyopokelewa",
+      "outgoing": "Maulizo yaliyotumwa",
+      "unread": "Ujumbe ambao haujasomwa",
+      "recentActivity": "Shughuli za karibuni za kibiashara",
+      "materials": "Malighafi na ununuzi",
+      "manageListings": "Dhibiti bidhaa na huduma",
+      "research": "Utafiti na ushirikiano",
+      "settings": "Mipangilio ya mtandao",
+      "planLocked": "Kifurushi cha Growth kinahitajika",
+      "verificationState": {
+        "unverified": "Haijathibitishwa",
+        "pending": "Inasubiri",
+        "under_review": "Inakaguliwa",
+        "verified": "Imethibitishwa",
+        "restricted": "Imewekewa vikwazo",
+        "rejected": "Imekataliwa",
+        "revoked": "Imebatilishwa"
+      }
+    }
   }
 }

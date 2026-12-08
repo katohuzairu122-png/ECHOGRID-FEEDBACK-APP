@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Genel bakış",
+      "verification": "Doğrulama",
+      "access": "Plana göre erişim",
+      "commercial": "Ticari erişim",
+      "preview": "Ücretsiz önizleme",
+      "profile": "İşletme profili",
+      "published": "Yayında",
+      "notPublished": "Yayında değil",
+      "commercialProfile": "Ticari profil",
+      "configured": "Yapılandırıldı",
+      "setupNeeded": "Kurulum gerekiyor",
+      "discoverability": "Aramada görünürlük",
+      "visible": "Görünür",
+      "hidden": "Gizli",
+      "listings": "Yayındaki ilanlar",
+      "incoming": "Gelen talepler",
+      "outgoing": "Giden talepler",
+      "unread": "Okunmamış mesajlar",
+      "recentActivity": "Son ticari etkinlikler",
+      "materials": "Malzemeler ve satın alma",
+      "manageListings": "Ürünleri ve hizmetleri yönet",
+      "research": "Araştırma ve iş birliği",
+      "settings": "Ağ ayarları",
+      "planLocked": "Growth planı gerekli",
+      "verificationState": {
+        "unverified": "Doğrulanmadı",
+        "pending": "Beklemede",
+        "under_review": "İnceleniyor",
+        "verified": "Doğrulandı",
+        "restricted": "Kısıtlandı",
+        "rejected": "Reddedildi",
+        "revoked": "Geri alındı"
+      }
+    }
   }
 }

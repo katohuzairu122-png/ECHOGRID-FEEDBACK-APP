@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Okulambika",
+      "verification": "Okukakasa",
+      "access": "By’osobola okukozesa ku pulaani yo",
+      "commercial": "Okufuna empeereza z’obusuubuzi",
+      "preview": "Okulaba ebisookerwako ku bwereere",
+      "profile": "Ebikwata ku bizinesi",
+      "published": "Kifulumiziddwa",
+      "notPublished": "Tekifulumiziddwa",
+      "commercialProfile": "Ebikwata ku busuubuzi",
+      "configured": "Kitegekeddwa",
+      "setupNeeded": "Kyetaaga okutegekebwa",
+      "discoverability": "Okulabika mu kunoonya",
+      "visible": "Kilabika",
+      "hidden": "Kikwekeddwa",
+      "listings": "Enkalala ezafulumizibwa",
+      "incoming": "Okubuuza kwe wafuna",
+      "outgoing": "Okubuuza kwe wasindika",
+      "unread": "Obubaka obutasomeddwa",
+      "recentActivity": "Ebikolwa by’obusuubuzi ebyakakolebwa",
+      "materials": "Eby’okukozesa n’okubigula",
+      "manageListings": "Ddukanya ebintu by’otunda n’obuweereza",
+      "research": "Okunoonyereza n’okukolera awamu",
+      "settings": "Enteekateeka z’omukutu",
+      "planLocked": "Pulaani ya Growth yeetaagibwa",
+      "verificationState": {
+        "unverified": "Tekikakasiddwa",
+        "pending": "Kilindirira",
+        "under_review": "Kyekenneenyezebwa",
+        "verified": "Kikakasiddwa",
+        "restricted": "Kikugiddwa",
+        "rejected": "Kigaanyiddwa",
+        "revoked": "Kisaziddwamu"
+      }
+    }
   }
 }

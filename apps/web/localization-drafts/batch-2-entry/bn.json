@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "সারসংক্ষেপ",
+      "verification": "যাচাই",
+      "access": "প্ল্যান অনুযায়ী প্রবেশাধিকার",
+      "commercial": "বাণিজ্যিক প্রবেশাধিকার",
+      "preview": "বিনামূল্যে সংক্ষিপ্ত ঝলক",
+      "profile": "ব্যবসার প্রোফাইল",
+      "published": "প্রকাশিত",
+      "notPublished": "প্রকাশিত নয়",
+      "commercialProfile": "বাণিজ্যিক প্রোফাইল",
+      "configured": "সেটআপ সম্পন্ন",
+      "setupNeeded": "সেটআপ প্রয়োজন",
+      "discoverability": "খোঁজে দেখা যাওয়া",
+      "visible": "দৃশ্যমান",
+      "hidden": "লুকানো",
+      "listings": "প্রকাশিত তালিকা",
+      "incoming": "আসা অনুসন্ধান",
+      "outgoing": "পাঠানো অনুসন্ধান",
+      "unread": "অপঠিত বার্তা",
+      "recentActivity": "সাম্প্রতিক বাণিজ্যিক কার্যকলাপ",
+      "materials": "উপকরণ ও সংগ্রহ",
+      "manageListings": "পণ্য ও পরিষেবা পরিচালনা করুন",
+      "research": "গবেষণা ও সহযোগিতা",
+      "settings": "নেটওয়ার্ক সেটিংস",
+      "planLocked": "Growth প্ল্যান প্রয়োজন",
+      "verificationState": {
+        "unverified": "যাচাই করা হয়নি",
+        "pending": "অপেক্ষমাণ",
+        "under_review": "পর্যালোচনাধীন",
+        "verified": "যাচাইকৃত",
+        "restricted": "সীমাবদ্ধ",
+        "rejected": "প্রত্যাখ্যাত",
+        "revoked": "প্রত্যাহার করা হয়েছে"
+      }
+    }
   }
 }

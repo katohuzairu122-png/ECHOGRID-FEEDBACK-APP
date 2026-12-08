@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Visão geral",
+      "verification": "Verificação",
+      "access": "Acesso por plano",
+      "commercial": "Acesso comercial",
+      "preview": "Prévia gratuita",
+      "profile": "Perfil da empresa",
+      "published": "Publicado",
+      "notPublished": "Não publicado",
+      "commercialProfile": "Perfil comercial",
+      "configured": "Configurado",
+      "setupNeeded": "Configuração necessária",
+      "discoverability": "Visibilidade na busca",
+      "visible": "Visível",
+      "hidden": "Oculto",
+      "listings": "Anúncios publicados",
+      "incoming": "Consultas recebidas",
+      "outgoing": "Consultas enviadas",
+      "unread": "Mensagens não lidas",
+      "recentActivity": "Atividade comercial recente",
+      "materials": "Materiais e compras",
+      "manageListings": "Gerenciar produtos e serviços",
+      "research": "Pesquisa e colaboração",
+      "settings": "Configurações da rede",
+      "planLocked": "É necessário o plano Growth",
+      "verificationState": {
+        "unverified": "Não verificado",
+        "pending": "Pendente",
+        "under_review": "Em análise",
+        "verified": "Verificado",
+        "restricted": "Restrito",
+        "rejected": "Rejeitado",
+        "revoked": "Revogado"
+      }
+    }
   }
 }

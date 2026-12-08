@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "جائزہ",
+      "verification": "تصدیق",
+      "access": "پلان کے تحت رسائی",
+      "commercial": "تجارتی رسائی",
+      "preview": "مفت جھلک",
+      "profile": "کاروباری پروفائل",
+      "published": "شائع شدہ",
+      "notPublished": "شائع نہیں ہوا",
+      "commercialProfile": "تجارتی پروفائل",
+      "configured": "ترتیب مکمل",
+      "setupNeeded": "ترتیب دینا ضروری ہے",
+      "discoverability": "تلاش میں نظر آنا",
+      "visible": "نظر آتا ہے",
+      "hidden": "پوشیدہ",
+      "listings": "شائع شدہ فہرستیں",
+      "incoming": "موصولہ استفسارات",
+      "outgoing": "بھیجے گئے استفسارات",
+      "unread": "ان پڑھے پیغامات",
+      "recentActivity": "حالیہ تجارتی سرگرمی",
+      "materials": "مواد اور خریداری",
+      "manageListings": "مصنوعات اور خدمات کا انتظام کریں",
+      "research": "تحقیق اور تعاون",
+      "settings": "نیٹ ورک کی ترتیبات",
+      "planLocked": "Growth پلان درکار ہے",
+      "verificationState": {
+        "unverified": "تصدیق نہیں ہوئی",
+        "pending": "زیرِ التوا",
+        "under_review": "زیرِ جائزہ",
+        "verified": "تصدیق شدہ",
+        "restricted": "محدود",
+        "rejected": "مسترد",
+        "revoked": "واپس لے لی گئی"
+      }
+    }
   }
 }

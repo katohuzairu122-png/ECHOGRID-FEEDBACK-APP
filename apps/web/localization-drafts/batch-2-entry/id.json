@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Ringkasan",
+      "verification": "Verifikasi",
+      "access": "Akses sesuai paket",
+      "commercial": "Akses komersial",
+      "preview": "Pratinjau gratis",
+      "profile": "Profil Bisnis",
+      "published": "Dipublikasikan",
+      "notPublished": "Belum dipublikasikan",
+      "commercialProfile": "Profil komersial",
+      "configured": "Sudah dikonfigurasi",
+      "setupNeeded": "Perlu disiapkan",
+      "discoverability": "Visibilitas di pencarian",
+      "visible": "Terlihat",
+      "hidden": "Disembunyikan",
+      "listings": "Daftar yang dipublikasikan",
+      "incoming": "Pertanyaan masuk",
+      "outgoing": "Pertanyaan keluar",
+      "unread": "Pesan belum dibaca",
+      "recentActivity": "Aktivitas komersial terbaru",
+      "materials": "Bahan dan pengadaan",
+      "manageListings": "Kelola produk dan layanan",
+      "research": "Riset dan kolaborasi",
+      "settings": "Pengaturan jaringan",
+      "planLocked": "Paket Growth diperlukan",
+      "verificationState": {
+        "unverified": "Belum terverifikasi",
+        "pending": "Menunggu",
+        "under_review": "Sedang ditinjau",
+        "verified": "Terverifikasi",
+        "restricted": "Dibatasi",
+        "rejected": "Ditolak",
+        "revoked": "Dicabut"
+      }
+    }
   }
 }

@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Übersicht",
+      "verification": "Verifizierung",
+      "access": "Zugriff nach Tarif",
+      "commercial": "Zugriff auf Geschäftsfunktionen",
+      "preview": "Kostenlose Vorschau",
+      "profile": "Unternehmensprofil",
+      "published": "Veröffentlicht",
+      "notPublished": "Nicht veröffentlicht",
+      "commercialProfile": "Geschäftsprofil",
+      "configured": "Eingerichtet",
+      "setupNeeded": "Einrichtung erforderlich",
+      "discoverability": "Auffindbarkeit",
+      "visible": "Sichtbar",
+      "hidden": "Ausgeblendet",
+      "listings": "Veröffentlichte Einträge",
+      "incoming": "Eingehende Anfragen",
+      "outgoing": "Ausgehende Anfragen",
+      "unread": "Ungelesene Nachrichten",
+      "recentActivity": "Letzte geschäftliche Aktivitäten",
+      "materials": "Material und Beschaffung",
+      "manageListings": "Produkte und Dienstleistungen verwalten",
+      "research": "Forschung und Zusammenarbeit",
+      "settings": "Netzwerkeinstellungen",
+      "planLocked": "Growth-Tarif erforderlich",
+      "verificationState": {
+        "unverified": "Nicht verifiziert",
+        "pending": "Ausstehend",
+        "under_review": "In Prüfung",
+        "verified": "Verifiziert",
+        "restricted": "Eingeschränkt",
+        "rejected": "Abgelehnt",
+        "revoked": "Widerrufen"
+      }
+    }
   }
 }

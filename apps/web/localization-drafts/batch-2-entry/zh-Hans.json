@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "概览",
+      "verification": "认证",
+      "access": "套餐权限",
+      "commercial": "商业功能权限",
+      "preview": "免费预览",
+      "profile": "企业资料",
+      "published": "已发布",
+      "notPublished": "未发布",
+      "commercialProfile": "商业资料",
+      "configured": "已配置",
+      "setupNeeded": "需要设置",
+      "discoverability": "搜索可见性",
+      "visible": "可见",
+      "hidden": "已隐藏",
+      "listings": "已发布的条目",
+      "incoming": "收到的询盘",
+      "outgoing": "发出的询盘",
+      "unread": "未读消息",
+      "recentActivity": "近期商业活动",
+      "materials": "物料与采购",
+      "manageListings": "管理产品和服务",
+      "research": "研究与合作",
+      "settings": "网络设置",
+      "planLocked": "需要 Growth 套餐",
+      "verificationState": {
+        "unverified": "未认证",
+        "pending": "待处理",
+        "under_review": "审核中",
+        "verified": "已认证",
+        "restricted": "受限",
+        "rejected": "未通过",
+        "revoked": "已撤销"
+      }
+    }
   }
 }

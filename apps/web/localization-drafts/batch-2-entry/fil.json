@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "Pangkalahatang-ideya",
+      "verification": "Beripikasyon",
+      "access": "Access ayon sa plan",
+      "commercial": "Access sa komersiyal na feature",
+      "preview": "Libreng silip",
+      "profile": "Profile ng negosyo",
+      "published": "Nai-publish",
+      "notPublished": "Hindi nai-publish",
+      "commercialProfile": "Komersiyal na profile",
+      "configured": "Naka-set up na",
+      "setupNeeded": "Kailangang i-set up",
+      "discoverability": "Paglitaw sa paghahanap",
+      "visible": "Nakikita",
+      "hidden": "Nakatago",
+      "listings": "Mga nai-publish na listing",
+      "incoming": "Mga natanggap na inquiry",
+      "outgoing": "Mga ipinadalang inquiry",
+      "unread": "Mga hindi pa nababasang mensahe",
+      "recentActivity": "Kamakailang komersiyal na aktibidad",
+      "materials": "Mga materyales at pagkuha ng supply",
+      "manageListings": "Pamahalaan ang mga produkto at serbisyo",
+      "research": "Pananaliksik at pakikipagtulungan",
+      "settings": "Mga setting ng network",
+      "planLocked": "Kailangan ang Growth plan",
+      "verificationState": {
+        "unverified": "Hindi beripikado",
+        "pending": "Nakabinbin",
+        "under_review": "Sinusuri",
+        "verified": "Beripikado",
+        "restricted": "Pinaghigpitan",
+        "rejected": "Tinanggihan",
+        "revoked": "Binawi"
+      }
+    }
   }
 }

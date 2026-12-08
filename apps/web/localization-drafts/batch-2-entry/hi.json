@@ -1770,5 +1770,42 @@
         }
       }
     }
+  },
+  "b2b": {
+    "overview": {
+      "title": "सारांश",
+      "verification": "सत्यापन",
+      "access": "प्लान के अनुसार पहुँच",
+      "commercial": "व्यावसायिक पहुँच",
+      "preview": "मुफ़्त झलक",
+      "profile": "व्यवसाय की प्रोफ़ाइल",
+      "published": "प्रकाशित",
+      "notPublished": "प्रकाशित नहीं",
+      "commercialProfile": "व्यावसायिक प्रोफ़ाइल",
+      "configured": "सेटअप पूरा",
+      "setupNeeded": "सेटअप ज़रूरी",
+      "discoverability": "खोज में दिखाई देना",
+      "visible": "दिखाई देता है",
+      "hidden": "छिपा हुआ",
+      "listings": "प्रकाशित सूचियाँ",
+      "incoming": "प्राप्त पूछताछ",
+      "outgoing": "भेजी गई पूछताछ",
+      "unread": "अपठित संदेश",
+      "recentActivity": "हाल की व्यावसायिक गतिविधि",
+      "materials": "सामग्री और खरीद",
+      "manageListings": "उत्पाद और सेवाएँ प्रबंधित करें",
+      "research": "शोध और सहयोग",
+      "settings": "नेटवर्क सेटिंग",
+      "planLocked": "Growth प्लान ज़रूरी है",
+      "verificationState": {
+        "unverified": "सत्यापित नहीं",
+        "pending": "लंबित",
+        "under_review": "समीक्षा जारी",
+        "verified": "सत्यापित",
+        "restricted": "प्रतिबंधित",
+        "rejected": "अस्वीकृत",
+        "revoked": "रद्द किया गया"
+      }
+    }
   }
 }
