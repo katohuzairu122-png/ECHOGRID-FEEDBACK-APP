@@ -2056,7 +2056,32 @@
       "notFound": "রিপোর্ট পাওয়া যায়নি।",
       "auditHistory": "রিপোর্টের নথিভুক্ত সিদ্ধান্ত",
       "noAuditHistory": "মডারেশনের কোনো ইতিহাস এখনও নথিভুক্ত হয়নি।",
-      "openPartnershipHistory": "অংশীদারত্বের ইতিহাস ও পরিচালনা খুলুন"
+      "openPartnershipHistory": "অংশীদারত্বের ইতিহাস ও পরিচালনা খুলুন",
+      "participationTitle": "অংশগ্রহণের তদারকি",
+      "participationDescription": "ব্যবসাগুলোর অংশগ্রহণের রেকর্ড পর্যালোচনা করুন। অনুমোদিত শর্তগুলো কার্যকর না হওয়া পর্যন্ত নিবন্ধন করা যাবে না।",
+      "participationStatus": "অংশগ্রহণ",
+      "businessStatus": "ব্যবসার অবস্থা",
+      "termsVersion": "শর্তের সংস্করণ",
+      "enrolledAt": "নিবন্ধনের সময়",
+      "notAvailable": "উপলভ্য নয়",
+      "restrictParticipation": "অংশগ্রহণ সীমিত করুন",
+      "restoreParticipation": "অংশগ্রহণ পুনর্বহাল করুন",
+      "confirmRestrictParticipation": "এই ব্যবসার B2B নেটওয়ার্কে অংশগ্রহণ সীমিত করবেন? কারণটি নথিভুক্ত হবে।",
+      "confirmRestoreParticipation": "এই ব্যবসার B2B অংশগ্রহণ পুনর্বহাল করবেন? কারণটি নথিভুক্ত হবে।",
+      "partnershipHistory": "অংশীদারত্বের তদন্ত",
+      "partnership": "অংশীদারত্বের রেকর্ড",
+      "status": "অবস্থা",
+      "createdAt": "তৈরির সময়",
+      "businessA": "ব্যবসা A",
+      "businessB": "ব্যবসা B",
+      "moderationControls": "প্ল্যাটফর্ম প্রশাসন",
+      "moderationEffect": "অংশীদারত্ব সীমিত বা শেষ করলে তার ওপর নির্ভরশীল অ্যাক্সেস সঙ্গে সঙ্গে বন্ধ হয়। প্রশাসনিক পদক্ষেপে অপর পক্ষের সম্মতি পাওয়া যায় না।",
+      "confirmPartnershipModeration": "অংশীদারত্বে এই পদক্ষেপ প্রয়োগ করবেন? এগোনোর আগে পদক্ষেপ ও কারণ যাচাই করুন।",
+      "applyModeration": "পদক্ষেপ প্রয়োগ করুন",
+      "restrictPartnership": "অংশীদারত্ব সীমিত করুন",
+      "restorePartnership": "অংশীদারত্ব পুনর্বহাল করুন",
+      "terminatePartnership": "অংশীদারত্ব শেষ করুন",
+      "lifecycleHistory": "অংশীদারত্বের পর্যায়গুলোর ইতিহাস"
     }
   }
 }

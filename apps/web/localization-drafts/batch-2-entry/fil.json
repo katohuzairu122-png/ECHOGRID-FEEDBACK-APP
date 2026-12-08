@@ -2056,7 +2056,32 @@
       "notFound": "Hindi nakita ang ulat.",
       "auditHistory": "Mga naitalang pasya sa ulat",
       "noAuditHistory": "Wala pang naitalang kasaysayan ng moderasyon.",
-      "openPartnershipHistory": "Buksan ang kasaysayan at pangangasiwa ng pakikipagsosyo"
+      "openPartnershipHistory": "Buksan ang kasaysayan at pangangasiwa ng pakikipagsosyo",
+      "participationTitle": "Pangangasiwa sa paglahok",
+      "participationDescription": "Suriin ang mga tala ng paglahok ng negosyo. Hindi pa puwedeng magpatala hangga't hindi aktibo ang mga aprubadong tuntunin.",
+      "participationStatus": "Paglahok",
+      "businessStatus": "Katayuan ng negosyo",
+      "termsVersion": "Bersyon ng mga tuntunin",
+      "enrolledAt": "Oras ng pagpapatala",
+      "notAvailable": "Hindi magagamit",
+      "restrictParticipation": "Limitahan ang paglahok",
+      "restoreParticipation": "Ibalik ang paglahok",
+      "confirmRestrictParticipation": "Limitahan ba ang paglahok ng negosyong ito sa B2B network? Itatala ang dahilan.",
+      "confirmRestoreParticipation": "Ibalik ba ang paglahok ng negosyong ito sa B2B? Itatala ang dahilan.",
+      "partnershipHistory": "Imbestigasyon sa pakikipagsosyo",
+      "partnership": "Tala ng pakikipagsosyo",
+      "status": "Katayuan",
+      "createdAt": "Petsa ng paggawa",
+      "businessA": "Negosyo A",
+      "businessB": "Negosyo B",
+      "moderationControls": "Pangangasiwa ng platform",
+      "moderationEffect": "Kapag nilimitahan o tinapos ang pakikipagsosyo, agad nawawala ang access na nakadepende rito. Hindi nagbibigay ng pahintulot ng kabilang panig ang aksyon ng administrador.",
+      "confirmPartnershipModeration": "Ilapat ba ang aksyong ito sa pakikipagsosyo? Tiyakin ang aksyon at dahilan bago magpatuloy.",
+      "applyModeration": "Ilapat ang aksyon",
+      "restrictPartnership": "Limitahan ang pakikipagsosyo",
+      "restorePartnership": "Ibalik ang pakikipagsosyo",
+      "terminatePartnership": "Tapusin ang pakikipagsosyo",
+      "lifecycleHistory": "Kasaysayan ng mga yugto ng pakikipagsosyo"
     }
   }
 }

@@ -2056,7 +2056,32 @@
       "notFound": "Denúncia não encontrada.",
       "auditHistory": "Decisões registradas sobre denúncias",
       "noAuditHistory": "Ainda não há histórico de moderação registrado.",
-      "openPartnershipHistory": "Abrir histórico e administração de parcerias"
+      "openPartnershipHistory": "Abrir histórico e administração de parcerias",
+      "participationTitle": "Supervisão da participação",
+      "participationDescription": "Revise os registros de participação das empresas. A adesão só ficará disponível quando os termos aprovados forem ativados.",
+      "participationStatus": "Participação",
+      "businessStatus": "Situação da empresa",
+      "termsVersion": "Versão dos termos",
+      "enrolledAt": "Data da adesão",
+      "notAvailable": "Indisponível",
+      "restrictParticipation": "Restringir participação",
+      "restoreParticipation": "Restaurar participação",
+      "confirmRestrictParticipation": "Restringir a participação desta empresa na rede B2B? O motivo será registrado.",
+      "confirmRestoreParticipation": "Restaurar a participação B2B desta empresa? O motivo será registrado.",
+      "partnershipHistory": "Investigação da parceria",
+      "partnership": "Registro da parceria",
+      "status": "Situação",
+      "createdAt": "Data de criação",
+      "businessA": "Empresa A",
+      "businessB": "Empresa B",
+      "moderationControls": "Administração da plataforma",
+      "moderationEffect": "A restrição e o encerramento removem imediatamente os acessos que dependem da parceria. Uma ação administrativa não gera o consentimento da outra parte.",
+      "confirmPartnershipModeration": "Aplicar esta ação à parceria? Verifique a ação e o motivo antes de continuar.",
+      "applyModeration": "Aplicar ação",
+      "restrictPartnership": "Restringir parceria",
+      "restorePartnership": "Restaurar parceria",
+      "terminatePartnership": "Encerrar parceria",
+      "lifecycleHistory": "Histórico das etapas da parceria"
     }
   }
 }

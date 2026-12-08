@@ -2056,7 +2056,32 @@
       "notFound": "Laporan tidak ditemukan.",
       "auditHistory": "Keputusan atas laporan yang tercatat",
       "noAuditHistory": "Belum ada riwayat moderasi yang tercatat.",
-      "openPartnershipHistory": "Buka riwayat dan pengelolaan kemitraan"
+      "openPartnershipHistory": "Buka riwayat dan pengelolaan kemitraan",
+      "participationTitle": "Pengawasan partisipasi",
+      "participationDescription": "Tinjau catatan partisipasi bisnis. Pendaftaran tetap tidak tersedia sampai ketentuan yang disetujui diaktifkan.",
+      "participationStatus": "Partisipasi",
+      "businessStatus": "Status bisnis",
+      "termsVersion": "Versi ketentuan",
+      "enrolledAt": "Waktu pendaftaran",
+      "notAvailable": "Tidak tersedia",
+      "restrictParticipation": "Batasi partisipasi",
+      "restoreParticipation": "Pulihkan partisipasi",
+      "confirmRestrictParticipation": "Batasi partisipasi bisnis ini dalam jaringan B2B? Alasannya akan dicatat.",
+      "confirmRestoreParticipation": "Pulihkan partisipasi B2B bisnis ini? Alasannya akan dicatat.",
+      "partnershipHistory": "Penyelidikan kemitraan",
+      "partnership": "Catatan kemitraan",
+      "status": "Keadaan",
+      "createdAt": "Waktu pembuatan",
+      "businessA": "Bisnis A",
+      "businessB": "Bisnis B",
+      "moderationControls": "Administrasi platform",
+      "moderationEffect": "Pembatasan dan penghentian langsung mencabut akses yang bergantung pada kemitraan. Tindakan administratif tidak berarti pihak lain memberikan persetujuan.",
+      "confirmPartnershipModeration": "Terapkan tindakan ini pada kemitraan? Periksa tindakan dan alasannya sebelum melanjutkan.",
+      "applyModeration": "Terapkan tindakan",
+      "restrictPartnership": "Batasi kemitraan",
+      "restorePartnership": "Pulihkan kemitraan",
+      "terminatePartnership": "Akhiri kemitraan",
+      "lifecycleHistory": "Riwayat tahapan kemitraan"
     }
   }
 }

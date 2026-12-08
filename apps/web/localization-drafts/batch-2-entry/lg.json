@@ -2056,7 +2056,32 @@
       "notFound": "Okuloopa tekuzuuliddwa.",
       "auditHistory": "Okusalawo ku kuloopa okuwandiikiddwa",
       "noAuditHistory": "Tewali byafaayo bya kusalawo biwandiikiddwa.",
-      "openPartnershipHistory": "Ggulawo ebyafaayo n'okuddukanya okukolera awamu"
+      "openPartnershipHistory": "Ggulawo ebyafaayo n'okuddukanya okukolera awamu",
+      "participationTitle": "Okulabirira okwetaba",
+      "participationDescription": "Kebera ebiwandiiko by'okwetaba kwa bizinesi. Tekisoboka kwewandiisa okutuusa ng'amateeka agakkiriziddwa gatandise okukola.",
+      "participationStatus": "Okwetaba",
+      "businessStatus": "Embeera ya bizinesi",
+      "termsVersion": "Enkyusa y'amateeka",
+      "enrolledAt": "Ekiseera we yeewandiisiza",
+      "notAvailable": "Tekiriwo",
+      "restrictParticipation": "Kugira okwetaba",
+      "restoreParticipation": "Zzaawo okwetaba",
+      "confirmRestrictParticipation": "Okugira bizinesi eno okwetaba ku mukutu gwa B2B? Ensonga ejja kuwandiikibwa.",
+      "confirmRestoreParticipation": "Okuzzaawo okwetaba kwa bizinesi eno mu B2B? Ensonga ejja kuwandiikibwa.",
+      "partnershipHistory": "Okunoonyereza ku kukolera awamu",
+      "partnership": "Ekiwandiiko ky'okukolera awamu",
+      "status": "Embeera",
+      "createdAt": "Ekiseera we kyateekerwawo",
+      "businessA": "Bizinesi A",
+      "businessB": "Bizinesi B",
+      "moderationControls": "Okuddukanya omukutu",
+      "moderationEffect": "Okugira oba okukomya okukolera awamu kuggyawo amangu ago olukusa olwesigamye ku kukolera awamu okwo. Ekikolwa ky'omuddukanya tekitegeeza nti oludda olulala lukkirizza.",
+      "confirmPartnershipModeration": "Okukola kino ku kukolera awamu? Kakasa ekikolwa n'ensonga nga tonnagenda mu maaso.",
+      "applyModeration": "Kola ekikolwa",
+      "restrictPartnership": "Kugira okukolera awamu",
+      "restorePartnership": "Zzaawo okukolera awamu",
+      "terminatePartnership": "Komya okukolera awamu",
+      "lifecycleHistory": "Ebyafaayo by'emitendera gy'okukolera awamu"
     }
   }
 }

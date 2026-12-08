@@ -2056,7 +2056,32 @@
       "notFound": "رپورٹ نہیں ملی۔",
       "auditHistory": "رپورٹوں کے درج شدہ فیصلے",
       "noAuditHistory": "ابھی نگرانی کی کوئی سابقہ کارروائی درج نہیں۔",
-      "openPartnershipHistory": "شراکت کی سابقہ تفصیل اور انتظام کھولیں"
+      "openPartnershipHistory": "شراکت کی سابقہ تفصیل اور انتظام کھولیں",
+      "participationTitle": "شرکت کی نگرانی",
+      "participationDescription": "کاروباروں کی شرکت کے ریکارڈ دیکھیں۔ منظور شدہ شرائط فعال ہونے تک اندراج دستیاب نہیں ہو گا۔",
+      "participationStatus": "شرکت",
+      "businessStatus": "کاروبار کی حیثیت",
+      "termsVersion": "شرائط کا ورژن",
+      "enrolledAt": "اندراج کا وقت",
+      "notAvailable": "دستیاب نہیں",
+      "restrictParticipation": "شرکت پر پابندی لگائیں",
+      "restoreParticipation": "شرکت بحال کریں",
+      "confirmRestrictParticipation": "اس کاروبار کی B2B نیٹ ورک میں شرکت پر پابندی لگائیں؟ وجہ درج کی جائے گی۔",
+      "confirmRestoreParticipation": "اس کاروبار کی B2B شرکت بحال کریں؟ وجہ درج کی جائے گی۔",
+      "partnershipHistory": "شراکت کی تفتیش",
+      "partnership": "شراکت کا ریکارڈ",
+      "status": "حیثیت",
+      "createdAt": "تخلیق کا وقت",
+      "businessA": "کاروبار A",
+      "businessB": "کاروبار B",
+      "moderationControls": "پلیٹ فارم کا انتظام",
+      "moderationEffect": "شراکت پر پابندی یا اس کا خاتمہ شراکت پر منحصر رسائی فوراً ختم کر دیتا ہے۔ انتظامی کارروائی سے دوسرے فریق کی رضامندی حاصل نہیں ہوتی۔",
+      "confirmPartnershipModeration": "شراکت پر یہ کارروائی لاگو کریں؟ آگے بڑھنے سے پہلے کارروائی اور وجہ کی تصدیق کریں۔",
+      "applyModeration": "کارروائی لاگو کریں",
+      "restrictPartnership": "شراکت پر پابندی لگائیں",
+      "restorePartnership": "شراکت بحال کریں",
+      "terminatePartnership": "شراکت ختم کریں",
+      "lifecycleHistory": "شراکت کے مراحل کی روداد"
     }
   }
 }

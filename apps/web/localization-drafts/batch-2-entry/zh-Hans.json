@@ -2056,7 +2056,32 @@
       "notFound": "未找到举报。",
       "auditHistory": "已记录的举报处理决定",
       "noAuditHistory": "尚未记录审核管理历史。",
-      "openPartnershipHistory": "打开合作关系历史与管理"
+      "openPartnershipHistory": "打开合作关系历史与管理",
+      "participationTitle": "参与情况监督",
+      "participationDescription": "审查企业参与记录。获批准的条款启用前，企业仍无法加入。",
+      "participationStatus": "参与情况",
+      "businessStatus": "企业状态",
+      "termsVersion": "条款版本",
+      "enrolledAt": "加入时间",
+      "notAvailable": "不可用",
+      "restrictParticipation": "限制参与",
+      "restoreParticipation": "恢复参与",
+      "confirmRestrictParticipation": "要限制此企业参与 B2B 网络吗？系统将记录原因。",
+      "confirmRestoreParticipation": "要恢复此企业的 B2B 参与资格吗？系统将记录原因。",
+      "partnershipHistory": "合作关系调查",
+      "partnership": "合作关系记录",
+      "status": "状态",
+      "createdAt": "创建时间",
+      "businessA": "企业 A",
+      "businessB": "企业 B",
+      "moderationControls": "平台管理",
+      "moderationEffect": "限制或终止合作关系将立即撤销依赖该合作关系的访问权限。管理操作不等于取得另一方的同意。",
+      "confirmPartnershipModeration": "要对合作关系执行此操作吗？继续前请核对操作及其原因。",
+      "applyModeration": "执行操作",
+      "restrictPartnership": "限制合作关系",
+      "restorePartnership": "恢复合作关系",
+      "terminatePartnership": "终止合作关系",
+      "lifecycleHistory": "合作关系各阶段历史"
     }
   }
 }

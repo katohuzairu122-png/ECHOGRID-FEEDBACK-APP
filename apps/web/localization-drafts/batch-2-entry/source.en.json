@@ -2056,7 +2056,32 @@
       "notFound": "Report not found.",
       "auditHistory": "Recorded report decisions",
       "noAuditHistory": "No moderation history is recorded yet.",
-      "openPartnershipHistory": "Open partnership history and administration"
+      "openPartnershipHistory": "Open partnership history and administration",
+      "participationTitle": "Participation oversight",
+      "participationDescription": "Review the business participation records. Enrollment remains unavailable until approved terms are activated.",
+      "participationStatus": "Participation",
+      "businessStatus": "Business status",
+      "termsVersion": "Terms version",
+      "enrolledAt": "Enrolled at",
+      "notAvailable": "Not available",
+      "restrictParticipation": "Restrict participation",
+      "restoreParticipation": "Restore participation",
+      "confirmRestrictParticipation": "Restrict this business from the B2B network? The reason will be recorded.",
+      "confirmRestoreParticipation": "Restore this business's B2B participation? The reason will be recorded.",
+      "partnershipHistory": "Partnership investigation",
+      "partnership": "Partnership record",
+      "status": "Status",
+      "createdAt": "Created",
+      "businessA": "Business A",
+      "businessB": "Business B",
+      "moderationControls": "Platform administration",
+      "moderationEffect": "Restriction and termination immediately remove partnership-dependent access. Administrative action does not create counterparty consent.",
+      "confirmPartnershipModeration": "Apply this partnership action? Verify the action and reason before continuing.",
+      "applyModeration": "Apply action",
+      "restrictPartnership": "Restrict partnership",
+      "restorePartnership": "Restore partnership",
+      "terminatePartnership": "Terminate partnership",
+      "lifecycleHistory": "Partnership lifecycle history"
     }
   }
 }

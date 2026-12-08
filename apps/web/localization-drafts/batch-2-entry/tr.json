@@ -2056,7 +2056,32 @@
       "notFound": "Rapor bulunamadı.",
       "auditHistory": "Kaydedilmiş rapor kararları",
       "noAuditHistory": "Henüz moderasyon geçmişi kaydedilmedi.",
-      "openPartnershipHistory": "Ortaklık geçmişini ve yönetimini aç"
+      "openPartnershipHistory": "Ortaklık geçmişini ve yönetimini aç",
+      "participationTitle": "Katılım gözetimi",
+      "participationDescription": "İşletmelerin katılım kayıtlarını inceleyin. Onaylı koşullar yürürlüğe girene kadar kayıt yapılamaz.",
+      "participationStatus": "Katılım",
+      "businessStatus": "İşletme durumu",
+      "termsVersion": "Koşul sürümü",
+      "enrolledAt": "Kayıt zamanı",
+      "notAvailable": "Kullanılamıyor",
+      "restrictParticipation": "Katılımı kısıtla",
+      "restoreParticipation": "Katılımı geri yükle",
+      "confirmRestrictParticipation": "Bu işletmenin B2B ağına katılımı kısıtlansın mı? Gerekçe kaydedilecektir.",
+      "confirmRestoreParticipation": "Bu işletmenin B2B katılımı geri yüklensin mi? Gerekçe kaydedilecektir.",
+      "partnershipHistory": "Ortaklık incelemesi",
+      "partnership": "Ortaklık kaydı",
+      "status": "Durum",
+      "createdAt": "Oluşturulma zamanı",
+      "businessA": "İşletme A",
+      "businessB": "İşletme B",
+      "moderationControls": "Platform yönetimi",
+      "moderationEffect": "Kısıtlama ve sonlandırma, ortaklığa bağlı erişimi hemen kaldırır. İdari işlem, karşı tarafın onayı yerine geçmez.",
+      "confirmPartnershipModeration": "Bu ortaklık işlemi uygulansın mı? Devam etmeden önce işlemi ve gerekçeyi doğrulayın.",
+      "applyModeration": "İşlemi uygula",
+      "restrictPartnership": "Ortaklığı kısıtla",
+      "restorePartnership": "Ortaklığı geri yükle",
+      "terminatePartnership": "Ortaklığı sonlandır",
+      "lifecycleHistory": "Ortaklık yaşam döngüsü geçmişi"
     }
   }
 }
