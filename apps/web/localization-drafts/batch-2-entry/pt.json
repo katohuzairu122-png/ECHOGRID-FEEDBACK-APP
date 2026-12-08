@@ -1377,6 +1377,30 @@
         "sectionLabel": "Contas de fidelidade",
         "shownOnPage": "{count, plural, one {# conta nesta página} many {# contas nesta página} other {# contas nesta página}}",
         "pointsLabel": "Pontos de fidelidade da empresa"
+      },
+      "accountDialog": {
+        "manageTrigger": "Gerenciar",
+        "description": "Registre uma compra ou ajuste os pontos manualmente.",
+        "purchaseTab": "Compra",
+        "adjustTab": "Ajustar pontos",
+        "purchaseAmountLabel": "Valor da compra",
+        "recording": "Registrando…",
+        "recordPurchase": "Registrar compra",
+        "pointsLabel": "Pontos (insira um número negativo para deduzir)",
+        "reasonLabel": "Motivo (opcional)",
+        "saving": "Salvando…",
+        "saveAdjustment": "Salvar ajuste"
+      },
+      "settings": {
+        "sectionTitle": "Taxas de acúmulo",
+        "sectionDescription": "Como os clientes ganham pontos nesta empresa. As alterações só se aplicam a atividades futuras.",
+        "pointsPerCheckinLabel": "Pontos por check-in",
+        "pointsPerCurrencyLabel": "Pontos por {currency} gasto",
+        "referralBonusLabel": "Bônus por indicação",
+        "birthdayBonusLabel": "Bônus de aniversário",
+        "saved": "Configurações salvas.",
+        "saving": "Salvando…",
+        "save": "Salvar configurações"
       }
     }
   },

@@ -1377,6 +1377,30 @@
         "sectionLabel": "忠诚度账户",
         "shownOnPage": "{count, plural, other {本页有 # 个账户}}",
         "pointsLabel": "企业忠诚度积分"
+      },
+      "accountDialog": {
+        "manageTrigger": "管理",
+        "description": "记录消费或手动调整积分。",
+        "purchaseTab": "消费",
+        "adjustTab": "调整积分",
+        "purchaseAmountLabel": "消费金额",
+        "recording": "正在记录…",
+        "recordPurchase": "记录消费",
+        "pointsLabel": "积分（扣减请输入负数）",
+        "reasonLabel": "原因（选填）",
+        "saving": "正在保存…",
+        "saveAdjustment": "保存调整"
+      },
+      "settings": {
+        "sectionTitle": "积分获取比例",
+        "sectionDescription": "客户在本企业获取积分的方式。更改仅适用于之后的活动。",
+        "pointsPerCheckinLabel": "每次签到获得的积分",
+        "pointsPerCurrencyLabel": "每消费 {currency} 获得的积分",
+        "referralBonusLabel": "推荐奖励",
+        "birthdayBonusLabel": "生日奖励",
+        "saved": "设置已保存。",
+        "saving": "正在保存…",
+        "save": "保存设置"
       }
     }
   },

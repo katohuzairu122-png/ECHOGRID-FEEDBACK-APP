@@ -1377,6 +1377,30 @@
         "sectionLabel": "লয়্যালটি অ্যাকাউন্টসমূহ",
         "shownOnPage": "{count, plural, one {এই পৃষ্ঠায় #টি অ্যাকাউন্ট} other {এই পৃষ্ঠায় #টি অ্যাকাউন্ট}}",
         "pointsLabel": "ব্যবসার লয়্যালটি পয়েন্ট"
+      },
+      "accountDialog": {
+        "manageTrigger": "পরিচালনা করুন",
+        "description": "কেনাকাটা নথিভুক্ত করুন অথবা নিজে পয়েন্ট সমন্বয় করুন।",
+        "purchaseTab": "কেনাকাটা",
+        "adjustTab": "পয়েন্ট সমন্বয়",
+        "purchaseAmountLabel": "কেনাকাটার পরিমাণ",
+        "recording": "নথিভুক্ত হচ্ছে…",
+        "recordPurchase": "কেনাকাটা নথিভুক্ত করুন",
+        "pointsLabel": "পয়েন্ট (কমাতে ঋণাত্মক সংখ্যা দিন)",
+        "reasonLabel": "কারণ (ঐচ্ছিক)",
+        "saving": "সংরক্ষণ হচ্ছে…",
+        "saveAdjustment": "সমন্বয় সংরক্ষণ করুন"
+      },
+      "settings": {
+        "sectionTitle": "পয়েন্ট অর্জনের হার",
+        "sectionDescription": "এই ব্যবসায় গ্রাহক যেভাবে পয়েন্ট অর্জন করেন। পরিবর্তন শুধু ভবিষ্যতের কার্যক্রমে প্রযোজ্য।",
+        "pointsPerCheckinLabel": "প্রতি চেক-ইনে পয়েন্ট",
+        "pointsPerCurrencyLabel": "খরচ করা প্রতি {currency}-এ পয়েন্ট",
+        "referralBonusLabel": "রেফারেল বোনাস",
+        "birthdayBonusLabel": "জন্মদিনের বোনাস",
+        "saved": "সেটিংস সংরক্ষিত হয়েছে।",
+        "saving": "সংরক্ষণ হচ্ছে…",
+        "save": "সেটিংস সংরক্ষণ করুন"
       }
     }
   },

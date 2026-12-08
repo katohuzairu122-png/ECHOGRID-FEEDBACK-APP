@@ -1377,6 +1377,30 @@
         "sectionLabel": "Akaunti za mpango wa uaminifu",
         "shownOnPage": "{count, plural, one {Akaunti # kwenye ukurasa huu} other {Akaunti # kwenye ukurasa huu}}",
         "pointsLabel": "Pointi za uaminifu za biashara"
+      },
+      "accountDialog": {
+        "manageTrigger": "Dhibiti",
+        "description": "Rekodi ununuzi au rekebisha pointi mwenyewe.",
+        "purchaseTab": "Ununuzi",
+        "adjustTab": "Rekebisha",
+        "purchaseAmountLabel": "Kiasi cha ununuzi",
+        "recording": "Inarekodiwa…",
+        "recordPurchase": "Rekodi ununuzi",
+        "pointsLabel": "Pointi (weka nambari hasi ili kupunguza)",
+        "reasonLabel": "Sababu (si lazima)",
+        "saving": "Inahifadhiwa…",
+        "saveAdjustment": "Hifadhi marekebisho"
+      },
+      "settings": {
+        "sectionTitle": "Viwango vya kupata pointi",
+        "sectionDescription": "Jinsi wateja wanavyopata pointi katika biashara hii. Mabadiliko yanatumika kwa shughuli za baadaye pekee.",
+        "pointsPerCheckinLabel": "Pointi kwa kila ziara iliyosajiliwa",
+        "pointsPerCurrencyLabel": "Pointi kwa kila {currency} inayotumika",
+        "referralBonusLabel": "Bonasi ya kumwalika mteja",
+        "birthdayBonusLabel": "Bonasi ya siku ya kuzaliwa",
+        "saved": "Mipangilio imehifadhiwa.",
+        "saving": "Inahifadhiwa…",
+        "save": "Hifadhi mipangilio"
       }
     }
   },

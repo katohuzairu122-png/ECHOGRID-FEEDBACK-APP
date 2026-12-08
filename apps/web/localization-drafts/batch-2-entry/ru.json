@@ -1377,6 +1377,30 @@
         "sectionLabel": "Счета лояльности",
         "shownOnPage": "{count, plural, one {# счёт на этой странице} few {# счёта на этой странице} many {# счетов на этой странице} other {# счёта на этой странице}}",
         "pointsLabel": "Баллы лояльности компании"
+      },
+      "accountDialog": {
+        "manageTrigger": "Управлять",
+        "description": "Зарегистрируйте покупку или скорректируйте баллы вручную.",
+        "purchaseTab": "Покупка",
+        "adjustTab": "Корректировка",
+        "purchaseAmountLabel": "Сумма покупки",
+        "recording": "Регистрируем…",
+        "recordPurchase": "Зарегистрировать покупку",
+        "pointsLabel": "Баллы (для списания введите отрицательное число)",
+        "reasonLabel": "Причина (необязательно)",
+        "saving": "Сохраняем…",
+        "saveAdjustment": "Сохранить корректировку"
+      },
+      "settings": {
+        "sectionTitle": "Нормы начисления баллов",
+        "sectionDescription": "Правила начисления баллов клиентам в этой компании. Изменения применяются только к будущим действиям.",
+        "pointsPerCheckinLabel": "Баллы за отметку о визите",
+        "pointsPerCurrencyLabel": "Баллы за каждые потраченные {currency}",
+        "referralBonusLabel": "Бонус за приглашение",
+        "birthdayBonusLabel": "Бонус ко дню рождения",
+        "saved": "Настройки сохранены.",
+        "saving": "Сохраняем…",
+        "save": "Сохранить настройки"
       }
     }
   },

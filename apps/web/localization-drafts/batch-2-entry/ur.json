@@ -1377,6 +1377,30 @@
         "sectionLabel": "وفاداری اکاؤنٹس",
         "shownOnPage": "{count, plural, one {اس صفحے پر # اکاؤنٹ} other {اس صفحے پر # اکاؤنٹس}}",
         "pointsLabel": "کاروبار کے وفاداری پوائنٹس"
+      },
+      "accountDialog": {
+        "manageTrigger": "انتظام کریں",
+        "description": "خریداری درج کریں یا پوائنٹس میں دستی تبدیلی کریں۔",
+        "purchaseTab": "خریداری",
+        "adjustTab": "تبدیلی",
+        "purchaseAmountLabel": "خریداری کی رقم",
+        "recording": "درج ہو رہی ہے…",
+        "recordPurchase": "خریداری درج کریں",
+        "pointsLabel": "پوائنٹس (کم کرنے کے لیے منفی عدد درج کریں)",
+        "reasonLabel": "وجہ (اختیاری)",
+        "saving": "محفوظ ہو رہا ہے…",
+        "saveAdjustment": "تبدیلی محفوظ کریں"
+      },
+      "settings": {
+        "sectionTitle": "پوائنٹس حاصل کرنے کی شرحیں",
+        "sectionDescription": "اس کاروبار میں گاہک پوائنٹس کیسے حاصل کرتے ہیں۔ تبدیلیاں صرف آئندہ سرگرمی پر لاگو ہوں گی۔",
+        "pointsPerCheckinLabel": "ہر چیک اِن پر پوائنٹس",
+        "pointsPerCurrencyLabel": "خرچ کیے گئے ہر {currency} پر پوائنٹس",
+        "referralBonusLabel": "سفارش کا بونس",
+        "birthdayBonusLabel": "سالگرہ کا بونس",
+        "saved": "ترتیبات محفوظ ہو گئیں۔",
+        "saving": "محفوظ ہو رہا ہے…",
+        "save": "ترتیبات محفوظ کریں"
       }
     }
   },

@@ -1377,6 +1377,30 @@
         "sectionLabel": "Sadakat hesapları",
         "shownOnPage": "{count, plural, one {Bu sayfada # hesap} other {Bu sayfada # hesap}}",
         "pointsLabel": "İşletmenin sadakat puanları"
+      },
+      "accountDialog": {
+        "manageTrigger": "Yönet",
+        "description": "Satın almayı kaydedin veya puanları elle düzeltin.",
+        "purchaseTab": "Satın alma",
+        "adjustTab": "Puanları düzelt",
+        "purchaseAmountLabel": "Satın alma tutarı",
+        "recording": "Kaydediliyor…",
+        "recordPurchase": "Satın almayı kaydet",
+        "pointsLabel": "Puan (düşmek için negatif sayı girin)",
+        "reasonLabel": "Gerekçe (isteğe bağlı)",
+        "saving": "Değişiklik kaydediliyor…",
+        "saveAdjustment": "Düzeltmeyi kaydet"
+      },
+      "settings": {
+        "sectionTitle": "Puan kazanma oranları",
+        "sectionDescription": "Müşterilerin bu işletmede nasıl puan kazandığını belirler. Değişiklikler yalnızca gelecekteki işlemler için geçerlidir.",
+        "pointsPerCheckinLabel": "Her ziyaret kaydı başına puan",
+        "pointsPerCurrencyLabel": "Harcanan her {currency} için puan",
+        "referralBonusLabel": "Tavsiye bonusu",
+        "birthdayBonusLabel": "Doğum günü bonusu",
+        "saved": "Ayarlar kaydedildi.",
+        "saving": "Kaydediliyor…",
+        "save": "Ayarları kaydet"
       }
     }
   },

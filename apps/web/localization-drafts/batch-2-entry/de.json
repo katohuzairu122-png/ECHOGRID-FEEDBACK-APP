@@ -1377,6 +1377,30 @@
         "sectionLabel": "Treuekonten",
         "shownOnPage": "{count, plural, one {# Konto auf dieser Seite} other {# Konten auf dieser Seite}}",
         "pointsLabel": "Treuepunkte dieses Unternehmens"
+      },
+      "accountDialog": {
+        "manageTrigger": "Verwalten",
+        "description": "Erfassen Sie einen Kauf oder passen Sie die Punkte manuell an.",
+        "purchaseTab": "Kauf",
+        "adjustTab": "Punkte anpassen",
+        "purchaseAmountLabel": "Kaufbetrag",
+        "recording": "Wird erfasst…",
+        "recordPurchase": "Kauf erfassen",
+        "pointsLabel": "Punkte (zum Abziehen eine negative Zahl eingeben)",
+        "reasonLabel": "Begründung (optional)",
+        "saving": "Wird gespeichert…",
+        "saveAdjustment": "Anpassung speichern"
+      },
+      "settings": {
+        "sectionTitle": "Punktevergabesätze",
+        "sectionDescription": "So sammeln Kundinnen und Kunden in diesem Unternehmen Punkte. Änderungen gelten nur für künftige Aktivitäten.",
+        "pointsPerCheckinLabel": "Punkte pro Check-in",
+        "pointsPerCurrencyLabel": "Punkte pro ausgegebenen {currency}",
+        "referralBonusLabel": "Bonus für Empfehlungen",
+        "birthdayBonusLabel": "Geburtstagsbonus",
+        "saved": "Einstellungen gespeichert.",
+        "saving": "Wird gespeichert…",
+        "save": "Einstellungen speichern"
       }
     }
   },

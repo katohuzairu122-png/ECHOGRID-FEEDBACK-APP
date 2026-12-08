@@ -1377,6 +1377,30 @@
         "sectionLabel": "Loyalty accounts",
         "shownOnPage": "{count, plural, one {# account on this page} other {# accounts on this page}}",
         "pointsLabel": "Business loyalty points"
+      },
+      "accountDialog": {
+        "manageTrigger": "Manage",
+        "description": "Record a purchase or make a manual points adjustment.",
+        "purchaseTab": "Purchase",
+        "adjustTab": "Adjust",
+        "purchaseAmountLabel": "Purchase amount",
+        "recording": "Recording…",
+        "recordPurchase": "Record purchase",
+        "pointsLabel": "Points (negative to deduct)",
+        "reasonLabel": "Reason (optional)",
+        "saving": "Saving…",
+        "saveAdjustment": "Save adjustment"
+      },
+      "settings": {
+        "sectionTitle": "Earning rates",
+        "sectionDescription": "How customers earn points at this business. Changes apply to future activity only.",
+        "pointsPerCheckinLabel": "Points per check-in",
+        "pointsPerCurrencyLabel": "Points per {currency} spent",
+        "referralBonusLabel": "Referral bonus",
+        "birthdayBonusLabel": "Birthday bonus",
+        "saved": "Settings saved.",
+        "saving": "Saving…",
+        "save": "Save settings"
       }
     }
   },

@@ -1377,6 +1377,30 @@
         "sectionLabel": "Mga loyalty account",
         "shownOnPage": "{count, plural, one {# account sa pahinang ito} other {# account sa pahinang ito}}",
         "pointsLabel": "Puntos sa loyalty ng negosyo"
+      },
+      "accountDialog": {
+        "manageTrigger": "Pamahalaan",
+        "description": "Magtala ng pagbili o manu-manong baguhin ang puntos.",
+        "purchaseTab": "Pagbili",
+        "adjustTab": "Baguhin ang puntos",
+        "purchaseAmountLabel": "Halaga ng binili",
+        "recording": "Itinatala…",
+        "recordPurchase": "Itala ang pagbili",
+        "pointsLabel": "Mga puntos (maglagay ng negatibong bilang para magbawas)",
+        "reasonLabel": "Dahilan (opsyonal)",
+        "saving": "Sine-save…",
+        "saveAdjustment": "I-save ang pagbabago"
+      },
+      "settings": {
+        "sectionTitle": "Mga antas ng pagkita ng puntos",
+        "sectionDescription": "Ganito kumikita ng puntos ang mga customer sa negosyong ito. Sa mga susunod na aktibidad lamang ilalapat ang mga pagbabago.",
+        "pointsPerCheckinLabel": "Mga puntos sa bawat pag-check in",
+        "pointsPerCurrencyLabel": "Mga puntos sa bawat {currency} na ginastos",
+        "referralBonusLabel": "Bonus sa pagre-refer",
+        "birthdayBonusLabel": "Bonus sa kaarawan",
+        "saved": "Na-save ang mga setting.",
+        "saving": "Sine-save…",
+        "save": "I-save ang mga setting"
       }
     }
   },

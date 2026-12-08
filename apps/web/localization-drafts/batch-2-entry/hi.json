@@ -1377,6 +1377,30 @@
         "sectionLabel": "लॉयल्टी खाते",
         "shownOnPage": "{count, plural, one {इस पेज पर # खाता} other {इस पेज पर # खाते}}",
         "pointsLabel": "व्यवसाय के लॉयल्टी पॉइंट"
+      },
+      "accountDialog": {
+        "manageTrigger": "प्रबंधित करें",
+        "description": "खरीद दर्ज करें या पॉइंट में स्वयं बदलाव करें।",
+        "purchaseTab": "खरीद",
+        "adjustTab": "बदलाव",
+        "purchaseAmountLabel": "खरीद की रकम",
+        "recording": "दर्ज किया जा रहा है…",
+        "recordPurchase": "खरीद दर्ज करें",
+        "pointsLabel": "पॉइंट (घटाने के लिए ऋणात्मक संख्या डालें)",
+        "reasonLabel": "कारण (वैकल्पिक)",
+        "saving": "सहेजा जा रहा है…",
+        "saveAdjustment": "बदलाव सहेजें"
+      },
+      "settings": {
+        "sectionTitle": "पॉइंट कमाने की दरें",
+        "sectionDescription": "इस व्यवसाय में ग्राहकों को पॉइंट कैसे मिलते हैं। बदलाव केवल आगे की गतिविधियों पर लागू होते हैं।",
+        "pointsPerCheckinLabel": "हर चेक-इन पर पॉइंट",
+        "pointsPerCurrencyLabel": "खर्च किए गए हर {currency} पर पॉइंट",
+        "referralBonusLabel": "रेफ़रल बोनस",
+        "birthdayBonusLabel": "जन्मदिन बोनस",
+        "saved": "सेटिंग सहेज ली गई।",
+        "saving": "सहेजा जा रहा है…",
+        "save": "सेटिंग सहेजें"
       }
     }
   },

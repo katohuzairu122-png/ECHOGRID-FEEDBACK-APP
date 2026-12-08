@@ -1377,6 +1377,30 @@
         "sectionLabel": "Akawunti z'obwesigwa",
         "shownOnPage": "{count, plural, one {Akawunti # ku muko guno} other {Akawunti # ku muko guno}}",
         "pointsLabel": "Poyinti z'obwesigwa eza bizinesi"
+      },
+      "accountDialog": {
+        "manageTrigger": "Ddukanya",
+        "description": "Wandiika okugula oba okyuse poyinti ggwe kennyini.",
+        "purchaseTab": "Okugula",
+        "adjustTab": "Kyusa poyinti",
+        "purchaseAmountLabel": "Omuwendo gw'ensimbi ezisaasaanyiziddwa",
+        "recording": "Kiwandiikibwa…",
+        "recordPurchase": "Wandiika okugula",
+        "pointsLabel": "Poyinti (kozesa omuwendo oguli wansi wa ziro okukendeeza)",
+        "reasonLabel": "Ensonga (si ya lazima)",
+        "saving": "Kiterekebwa…",
+        "saveAdjustment": "Tereka enkyukakyuka"
+      },
+      "settings": {
+        "sectionTitle": "Emiwendo gy'okufuna poyinti",
+        "sectionDescription": "Engeri bakasitoma gye bafunamu poyinti mu bizinesi eno. Enkyukakyuka zikola ku bikolwa ebinaakolebwa mu maaso byokka.",
+        "pointsPerCheckinLabel": "Poyinti ku buli kukyala okuwandiisiddwa",
+        "pointsPerCurrencyLabel": "Poyinti ku buli {currency} esaasaanyiziddwa",
+        "referralBonusLabel": "Bonasi y'okuleeta kasitoma",
+        "birthdayBonusLabel": "Bonasi y'amazaalibwa",
+        "saved": "Enteekateeka ziterekeddwa.",
+        "saving": "Kiterekebwa…",
+        "save": "Tereka enteekateeka"
       }
     }
   },

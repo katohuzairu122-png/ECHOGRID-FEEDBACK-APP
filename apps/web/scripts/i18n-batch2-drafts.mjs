@@ -171,6 +171,7 @@ const structuredCopy = new Map([
   ['loyalty.staff.accounts.visits', 'countPlural'],
   ['loyalty.staff.accounts.shownOnPage', 'countPlural'],
   ['loyalty.staff.accounts.lastVisit', 'date'],
+  ['loyalty.staff.settings.pointsPerCurrencyLabel', 'currency'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -366,6 +367,7 @@ export function readEntryReview() {
   }, staff: {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
     accounts: messages.loyalty.staff.accounts,
+    accountDialog: messages.loyalty.staff.accountDialog, settings: messages.loyalty.staff.settings,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
@@ -444,6 +446,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
+    if (contract === 'currency') {
+      const unit = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' }).format(1);
+      sample = sample.replace('{currency}', `<bdi>${escape(unit)}</bdi>`);
+    }
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
     if (contract === 'count') sample = sample.replace('{count}', `<bdi>${escape(new Intl.NumberFormat(locale).format(5))}</bdi>`);
     if (contract === 'countPlural') {
@@ -640,6 +646,8 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.dashboard.accounts, 'cashier.dashboard.accounts', 'data-cashier-managed-accounts-copy', draft.cashier.dashboard.accounts.title, locale)}
       <hr>${renderReviewCopy({ title: draft.loyalty.staff.title, subnav: draft.loyalty.staff.subnav }, 'loyalty.staff', 'data-staff-loyalty-navigation-copy', draft.loyalty.staff.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.accounts, 'loyalty.staff.accounts', 'data-staff-loyalty-accounts-copy', draft.loyalty.staff.accounts.sectionLabel, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.accountDialog, 'loyalty.staff.accountDialog', 'data-staff-loyalty-account-dialog-copy', draft.loyalty.staff.accountDialog.manageTrigger, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.settings, 'loyalty.staff.settings', 'data-staff-loyalty-settings-copy', draft.loyalty.staff.settings.sectionTitle, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },

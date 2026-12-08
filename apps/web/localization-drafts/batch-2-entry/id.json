@@ -1377,6 +1377,30 @@
         "sectionLabel": "Akun loyalitas",
         "shownOnPage": "{count, plural, other {# akun di halaman ini}}",
         "pointsLabel": "Poin loyalitas bisnis"
+      },
+      "accountDialog": {
+        "manageTrigger": "Kelola",
+        "description": "Catat pembelian atau sesuaikan poin secara manual.",
+        "purchaseTab": "Pembelian",
+        "adjustTab": "Sesuaikan poin",
+        "purchaseAmountLabel": "Jumlah pembelian",
+        "recording": "Sedang mencatat…",
+        "recordPurchase": "Catat pembelian",
+        "pointsLabel": "Poin (masukkan angka negatif untuk mengurangi)",
+        "reasonLabel": "Alasan (opsional)",
+        "saving": "Sedang menyimpan…",
+        "saveAdjustment": "Simpan penyesuaian"
+      },
+      "settings": {
+        "sectionTitle": "Tingkat perolehan poin",
+        "sectionDescription": "Cara pelanggan memperoleh poin di bisnis ini. Perubahan hanya berlaku untuk aktivitas mendatang.",
+        "pointsPerCheckinLabel": "Poin per kunjungan yang dicatat",
+        "pointsPerCurrencyLabel": "Poin untuk setiap {currency} yang dibelanjakan",
+        "referralBonusLabel": "Bonus referensi",
+        "birthdayBonusLabel": "Bonus ulang tahun",
+        "saved": "Pengaturan tersimpan.",
+        "saving": "Sedang menyimpan…",
+        "save": "Simpan pengaturan"
       }
     }
   },
