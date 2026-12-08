@@ -12,6 +12,7 @@ vi.mock('@/lib/business', () => ({ getActiveBusinessQuiet: mocks.getActiveBusine
 
 import { GET as staffUnread } from './messaging/unread/route';
 import { GET as customerUnread } from './loyalty/unread/route';
+import { GET as rewardsUnread } from './loyalty/rewards-unread/route';
 
 beforeEach(() => vi.resetAllMocks());
 
@@ -90,5 +91,24 @@ describe('GET /api/loyalty/unread (customer badge)', () => {
       unreadConversations: 0,
       byBusiness: [],
     });
+  });
+});
+
+describe('GET /api/loyalty/rewards-unread (REWARD-NOTIFY-01 menu badge)', () => {
+  it('returns the customer’s unread reward notifications, uncached', async () => {
+    mocks.customerApiFetch.mockResolvedValue({ unread: 3 });
+    const response = await rewardsUnread();
+    expect(await response.json()).toEqual({ unread: 3 });
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(mocks.customerApiFetch).toHaveBeenCalledWith('/loyalty/me/notifications/unread-count', { cache: 'no-store' });
+  });
+
+  it('answers none, never an error, when signed out or failing, and never a negative or non-numeric count', async () => {
+    mocks.customerApiFetch.mockRejectedValueOnce(new Error('401'));
+    expect(await (await rewardsUnread()).json()).toEqual({ unread: 0 });
+    mocks.customerApiFetch.mockResolvedValueOnce({ unread: -4 });
+    expect(await (await rewardsUnread()).json()).toEqual({ unread: 0 });
+    mocks.customerApiFetch.mockResolvedValueOnce({ unread: 'x' });
+    expect(await (await rewardsUnread()).json()).toEqual({ unread: 0 });
   });
 });

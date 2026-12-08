@@ -238,15 +238,12 @@
         "amount": "Montant de l’achat",
         "confirmPurchase": "Confirmer l’achat vérifié",
         "noPurchase": "Les achats ne sont pas disponibles pour cette adhésion.",
-        "redemptionNote": "La remise d’une récompense nécessite le code QR du client. Scannez-le pour l’échanger.",
-        "done": "Action terminée. Recherchez à nouveau le client avant une autre action."
+        "redemptionNote": "La remise d’une récompense nécessite le code QR du client. Scannez-le pour l’échanger."
       },
       "cashierAppLink": "Application caissier : l’ouvrir ou l’installer, sessions de connexion et comptes caissiers",
       "card": {
         "add": "Ajouter",
         "redeem": "Utiliser",
-        "actionCompleted": "Opération terminée. La carte a été actualisée. Scannez à nouveau le QR avant un autre achat.",
-        "refreshRequired": "Opération terminée, mais la carte n’a pas pu être actualisée. Scannez à nouveau pour voir le solde actuel.",
         "title": "Carte du membre",
         "points": "Solde de points",
         "visits": "Visites",
@@ -1351,6 +1348,30 @@
       "unauthorized": "Veuillez vous reconnecter pour afficher votre QR.",
       "retry": "Réessayer",
       "close": "Fermer"
+    },
+    "rewardNotifications": {
+      "navLabel": "Alertes de récompenses",
+      "title": "Notifications de récompenses",
+      "description": "Récompenses, points et tampons de vos commerces.",
+      "kinds": {
+        "points_received": "Points reçus.",
+        "stamp_received": "Tampon reçu.",
+        "reward_received": "Récompense reçue.",
+        "reward_redeemed": "Échange réussi."
+      },
+      "points": "{points} pts",
+      "unread": "Nouveau",
+      "markAllRead": "Tout marquer comme lu",
+      "actionError": "Mise à jour impossible. Réessayez.",
+      "emptyTitle": "Aucune notification de récompense pour l’instant",
+      "emptyDescription": "Lorsque vous recevez des points, des tampons ou des récompenses, ou que vous échangez une récompense, cela apparaît ici.",
+      "emptyPage": "Aucune notification sur cette page.",
+      "pages": "Pages de notifications",
+      "newest": "Plus récentes",
+      "older": "Notifications plus anciennes",
+      "loadErrorTitle": "Impossible de charger les notifications",
+      "loadErrorDescription": "Problème temporaire. Réessayez dans un instant.",
+      "retry": "Réessayer"
     }
   },
   "programmes": {

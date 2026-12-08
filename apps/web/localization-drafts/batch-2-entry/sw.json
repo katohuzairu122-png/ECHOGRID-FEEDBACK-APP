@@ -1229,6 +1229,30 @@
           "rate_limited": "Umejaribu mara nyingi sana. Jaribu tena baadaye.",
           "unavailable": "Kitendo hiki hakipatikani sasa. Jaribu tena baadaye."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Arifa za zawadi",
+        "title": "Taarifa za zawadi",
+        "description": "Zawadi, pointi na mihuri kutoka kwa biashara zako.",
+        "kinds": {
+          "points_received": "Pointi zimepokelewa.",
+          "stamp_received": "Muhuri umepokelewa.",
+          "reward_received": "Zawadi imepokelewa.",
+          "reward_redeemed": "Zawadi imetumika kwa mafanikio."
+        },
+        "points": "Pointi {points}",
+        "unread": "Mpya",
+        "markAllRead": "Weka zote kuwa zimesomwa",
+        "actionError": "Imeshindwa kusasisha. Jaribu tena.",
+        "emptyTitle": "Bado hakuna arifa za zawadi",
+        "emptyDescription": "Ukipokea pointi, mihuri au zawadi, au ukitumia zawadi, itaonekana hapa.",
+        "emptyPage": "Hakuna arifa kwenye ukurasa huu.",
+        "pages": "Kurasa za arifa",
+        "newest": "Mpya zaidi",
+        "older": "Arifa za zamani",
+        "loadErrorTitle": "Arifa hazikuweza kupakiwa",
+        "loadErrorDescription": "Hili ni tatizo la muda. Jaribu tena baada ya muda mfupi.",
+        "retry": "Jaribu tena"
       }
     },
     "staff": {
@@ -1280,15 +1304,12 @@
           "amount": "Kiasi cha ununuzi",
           "confirmPurchase": "Thibitisha ununuzi uliohakikiwa",
           "noPurchase": "Ununuzi hauwezi kurekodiwa kwa uanachama huu.",
-          "redemptionNote": "Kutoa zawadi kunahitaji msimbo wa QR wa mteja. Uchanganue ili kutumia zawadi.",
-          "done": "Hatua imekamilika. Tafuta mteja tena kabla ya kuchukua hatua nyingine."
+          "redemptionNote": "Kutoa zawadi kunahitaji msimbo wa QR wa mteja. Uchanganue ili kutumia zawadi."
         },
         "cashierAppLink": "Programu ya keshia: fungua au sakinisha, vipindi vya kuingia na akaunti za keshia",
         "card": {
           "add": "Ongeza",
           "redeem": "Tumia zawadi",
-          "actionCompleted": "Hatua imekamilika. Kadi imesasishwa. Changanua tena msimbo wa QR kabla ya kurekodi ununuzi mwingine.",
-          "refreshRequired": "Hatua imekamilika, lakini kadi haikuweza kusasishwa. Changanua tena ili kuona salio la sasa.",
           "title": "Kadi ya mwanachama",
           "points": "Salio la pointi",
           "visits": "Ziara",
@@ -1342,6 +1363,13 @@
         "confirming": "Inathibitisha…",
         "confirmHandoff": "Thibitisha kuwa zawadi imetolewa",
         "confirmError": "Matumizi haya ya zawadi hayakuweza kuthibitishwa."
+      },
+      "confirmation": {
+        "rewarded": "Zawadi imetolewa kwa mafanikio",
+        "redeemed": "Zawadi imetumika kwa mafanikio",
+        "cardUpdated": "Kadi ya mteja imesasishwa.",
+        "cardPending": "Kadi ya mteja itasasishwa hivi karibuni.",
+        "done": "Imekamilika"
       }
     }
   },

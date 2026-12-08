@@ -1229,6 +1229,30 @@
           "rate_limited": "Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.",
           "unavailable": "Kino tekisoboka kati. Gezaako nate oluvannyuma."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Obubaka bw’ebirabo",
+        "title": "Okutegeezebwa ku birabo",
+        "description": "Ebirabo, obubonero ne sitampu okuva mu bizinensi zo.",
+        "kinds": {
+          "points_received": "Obubonero bufuniddwa.",
+          "stamp_received": "Sitampu efuniddwa.",
+          "reward_received": "Ekirabo kifuniddwa.",
+          "reward_redeemed": "Ekirabo kikozeseddwa bulungi."
+        },
+        "points": "Obubonero {points}",
+        "unread": "Kipya",
+        "markAllRead": "Laga byonna nga bisomeddwa",
+        "actionError": "Tekisobose kukyusa. Ddamu ogezeeko.",
+        "emptyTitle": "Tewali kutegeezebwa kwa birabo kati",
+        "emptyDescription": "Bw’ofuna obubonero, sitampu oba ebirabo, oba okozesa ekirabo, kijja kulabika wano.",
+        "emptyPage": "Tewali kutegeezebwa ku lupapula luno.",
+        "pages": "Empapula z’okutegeezebwa",
+        "newest": "Ebisinga obupya",
+        "older": "Okutegeezebwa okw’edda",
+        "loadErrorTitle": "Okutegeezebwa tekusobodde kuggyibwa",
+        "loadErrorDescription": "Kino kizibu kya kaseera buseera. Ddamu ogezeeko mu kaseera katono.",
+        "retry": "Gezaako nate"
       }
     },
     "staff": {
@@ -1280,15 +1304,12 @@
           "amount": "Omuwendo gw’ebiguliddwa",
           "confirmPurchase": "Kakasa okugula okukebereddwa",
           "noPurchase": "Okugula tekusobola kuwandiikibwa ku bwammemba buno.",
-          "redemptionNote": "Okwawa empeera kwetaaga koodi ya QR eya kasitoma. Gisikaane okukozesa empeera.",
-          "done": "Ekikolwa kiwedde. Ddamu onoonye kasitoma nga tonnakola kirala."
+          "redemptionNote": "Okwawa empeera kwetaaga koodi ya QR eya kasitoma. Gisikaane okukozesa empeera."
         },
         "cashierAppLink": "App ya kasiya: ggulawo oba giteeke, entuula n’akawunti za kasiya",
         "card": {
           "add": "Yongerako",
           "redeem": "Kozesa empeera",
-          "actionCompleted": "Ekikolwa kiwedde. Kaadi ezze buggya. Ddamu osikaani koodi ya QR nga tonnawandiika kugula kulala.",
-          "refreshRequired": "Ekikolwa kiwedde, naye kaadi tesobodde kuzibwa buggya. Ddamu osikaani olabe obubonero obuliwo kati.",
           "title": "Kaadi ya mmemba",
           "points": "Obubonero obuliwo",
           "visits": "Enfunda z’okukyalira",
@@ -1342,6 +1363,13 @@
         "confirming": "Tukakasa…",
         "confirmHandoff": "Kakasa nti empeera eweereddwayo",
         "confirmError": "Okukozesa empeera kuno tekusobodde kukakasibwa."
+      },
+      "confirmation": {
+        "rewarded": "Ekirabo kiweereddwa bulungi",
+        "redeemed": "Ekirabo kikozeseddwa bulungi",
+        "cardUpdated": "Kaadi y’omuguzi ekyusiddwa.",
+        "cardPending": "Kaadi y’omuguzi egenda kukyusibwa mangu.",
+        "done": "Kiwedde"
       }
     }
   },

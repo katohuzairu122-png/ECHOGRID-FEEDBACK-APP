@@ -1229,6 +1229,30 @@
           "rate_limited": "Napakaraming pagtatangka. Subukan ulit mamaya.",
           "unavailable": "Hindi magagamit ang operasyong ito sa ngayon. Subukan ulit mamaya."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Mga alerto sa gantimpala",
+        "title": "Mga abiso sa gantimpala",
+        "description": "Mga gantimpala, puntos at stamp mula sa iyong mga negosyo.",
+        "kinds": {
+          "points_received": "Natanggap ang mga puntos.",
+          "stamp_received": "Natanggap ang stamp.",
+          "reward_received": "Natanggap ang gantimpala.",
+          "reward_redeemed": "Matagumpay na na-redeem."
+        },
+        "points": "{points} puntos",
+        "unread": "Bago",
+        "markAllRead": "Markahang nabasa na lahat",
+        "actionError": "Hindi ma-update. Subukan ulit.",
+        "emptyTitle": "Wala pang abiso sa gantimpala",
+        "emptyDescription": "Kapag nakatanggap ka ng puntos, stamp o gantimpala, o nag-redeem ng gantimpala, lalabas ito rito.",
+        "emptyPage": "Walang abiso sa pahinang ito.",
+        "pages": "Mga pahina ng abiso",
+        "newest": "Pinakabago",
+        "older": "Mas lumang abiso",
+        "loadErrorTitle": "Hindi na-load ang mga abiso",
+        "loadErrorDescription": "Pansamantalang problema ito. Subukan ulit mamaya.",
+        "retry": "Subukan ulit"
       }
     },
     "staff": {
@@ -1280,15 +1304,12 @@
           "amount": "Halaga ng binili",
           "confirmPurchase": "Kumpirmahin ang napatunayang pagbili",
           "noPurchase": "Hindi puwedeng magtala ng pagbili para sa membership na ito.",
-          "redemptionNote": "Kailangan ang QR code ng customer para maibigay ang reward. I-scan ito para mag-redeem.",
-          "done": "Tapos na ang aksyon. Hanapin ulit ang customer bago gumawa ng panibagong aksyon."
+          "redemptionNote": "Kailangan ang QR code ng customer para maibigay ang reward. I-scan ito para mag-redeem."
         },
         "cashierAppLink": "App ng cashier: buksan o i-install, mga sesyon at account ng cashier",
         "card": {
           "add": "Idagdag",
           "redeem": "I-redeem",
-          "actionCompleted": "Tapos na ang aksyon. Na-update na ang card. I-scan ulit ang QR code bago magtala ng isa pang pagbili.",
-          "refreshRequired": "Tapos na ang aksyon, pero hindi na-update ang card. I-scan ulit para makita ang kasalukuyang balanse.",
           "title": "Card ng miyembro",
           "points": "Balanse ng puntos",
           "visits": "Mga pagbisita",
@@ -1342,6 +1363,13 @@
         "confirming": "Kinukumpirma…",
         "confirmHandoff": "Kumpirmahing naibigay na ang reward",
         "confirmError": "Hindi makumpirma ang pag-redeem na ito."
+      },
+      "confirmation": {
+        "rewarded": "Matagumpay na nabigyan ng gantimpala",
+        "redeemed": "Matagumpay na na-redeem",
+        "cardUpdated": "Na-update ang card ng customer.",
+        "cardPending": "Maa-update na ang card ng customer sa lalong madaling panahon.",
+        "done": "Tapos na"
       }
     }
   },

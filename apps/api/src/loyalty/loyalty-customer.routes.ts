@@ -10,6 +10,7 @@ import {
   resolveBusinessQrActionsSchema,
 } from '@echo-grid-feedback/shared-types';
 import { z } from 'zod';
+import { RewardNotificationsService } from './reward-notifications.service';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
 import { createRepositories } from '../repositories';
@@ -99,6 +100,26 @@ async function withDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Pro
     c.executionCtx.waitUntil(close());
   }
 }
+
+const rewardNotificationQuery = z.object({
+  limit: z.coerce.number().int().min(1).max(50).optional(),
+  cursor: z.string().min(1).max(300).regex(/^[A-Za-z0-9_-]+$/).optional(),
+  unread: z.enum(['true', 'false']).optional(),
+}).strict();
+
+/** REWARD-NOTIFY-01 customer loyalty inbox: /loyalty/me/notifications. Always the signed-in customer's own rows; in-app only. */
+loyaltyCustomerRoutes.get('/notifications', async (c) => {
+  const q = rewardNotificationQuery.safeParse(c.req.query());
+  if (!q.success) throw new AppError('Invalid query.', 400, 'VALIDATION_ERROR');
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await new RewardNotificationsService(db).list(c.get('customerId'), { limit: q.data.limit, cursor: q.data.cursor, unreadOnly: q.data.unread === 'true' })));
+});
+loyaltyCustomerRoutes.get('/notifications/unread-count', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await new RewardNotificationsService(db).unreadCount(c.get('customerId'))));
+});
+loyaltyCustomerRoutes.post('/notifications/read-all', async (c) => withDb(c, async (db) => ok(c, await new RewardNotificationsService(db).markAllRead(c.get('customerId')))));
+loyaltyCustomerRoutes.post('/notifications/:id/read', async (c) => withDb(c, async (db) => ok(c, await new RewardNotificationsService(db).markRead(c.get('customerId'), c.req.param('id')))));
 
 function customerQrResponse(token: string) {
   return {

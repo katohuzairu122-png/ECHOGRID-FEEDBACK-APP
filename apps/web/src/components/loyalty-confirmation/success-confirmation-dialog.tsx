@@ -48,7 +48,7 @@ export function SuccessConfirmationDialog({
         </span>
         <DialogTitle>{t(kind)}</DialogTitle>
         <DialogDescription>{cardPending ? t('cardPending') : t('cardUpdated')}</DialogDescription>
-        <Button type="button" className="mt-5 w-full" onClick={done} data-testid="success-confirmation-done">
+        <Button type="button" className="mt-5 min-h-11 w-full" onClick={done} data-testid="success-confirmation-done">
           {t('done')}
         </Button>
       </DialogContent>
