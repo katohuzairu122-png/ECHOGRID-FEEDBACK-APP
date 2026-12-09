@@ -102,6 +102,11 @@ function pageHref(
   return '/dashboard/network?' + params.toString();
 }
 
+const EXPECTED_GATES = new Set(['B2B_PARTICIPATION_REQUIRED', 'B2B_VERIFICATION_REQUIRED']);
+function isExpectedGate(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 403 && typeof error.code === 'string' && EXPECTED_GATES.has(error.code);
+}
+
 async function maybe<T>(
   path: string,
   businessId: string,
@@ -112,7 +117,9 @@ async function maybe<T>(
   } catch (error) {
     // A missing current-terms document is an expected pre-activation state.
     const expectedAbsence = options.allowNotFound === true && error instanceof ApiError && error.status === 404;
-    return { data: null, unavailable: !expectedAbsence };
+    // Terms, verification and participation are REQUIRED before most reads; the API answers those with a stable 403 code. That is the
+    // restriction working, not a data outage, so it is not reported as "temporarily unavailable" (the restriction itself is shown elsewhere).
+    return { data: null, unavailable: !expectedAbsence && !isExpectedGate(error) };
   }
 }
 

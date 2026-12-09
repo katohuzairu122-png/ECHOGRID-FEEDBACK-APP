@@ -207,6 +207,21 @@ Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, 
 | SE-01-CI | W4 browser acceptance failure `ar customer Messages inbox, replies and recovery` (429 "Could not load messages"): reproduced on this PR head and on base `3177605`, so not caused by the export. Cause: the W4 stack sends every browser's traffic to the disposable API from one address, where the global floor is 300 requests per 60 s; the two signup journeys send about 150 requests each, so the next test is refused. Repair is harness-only (`local-proxy.mjs` reports its 60 s request count, each spec waits for room; no limit raised or bypassed) | implemented, tested (full W4 suite 24 of 24 on a disposable local stack); CI verified (26 of 26 checks at head `7ab5ebe`), merged (#821, `305bd37`), deployed to production 2026-12-09 (see RELEASE-2026-12-09) |
 | SE-01-NOT-DONE | Dedicated export permission (needs a provisioning migration), per-business export rate limit (needs a new binding), streaming for more than 5,000 rows, real-browser acceptance of the download, GET-request audit gap in the audit middleware (pre-existing, also affects business-verification evidence views) | not implemented, disclosed |
 
+Not CI verified, merged, deployed, activated or accepted until the report says so.
+
+## COMMUNITY-PROFILE-ELIGIBILITY-01 — Business profile publication and Community post eligibility (Owner directive, 2026-12-09)
+
+Source: Owner production acceptance screenshots. Status words are strict; nothing here is merged, deployed or activated.
+
+| ID | Requirement | Status |
+|---|---|---|
+| CPE-01 | Community and B2B are separate: Community posting reads the business public-profile publication state and business status; B2B participation, terms, verification and plan are NOT Community requirements. Finding: both share `business_public_profiles.publication_state` as the profile source, but only B2B adds participation/terms/verification. | implemented, tested (API integration 13/13 local) |
+| CPE-02 | Drafts need an active business, not a published profile (the unpublished profile row, which the post FK requires, is created on first use; no migration). Submit for review still needs a published profile and an active business; the database go-live trigger and platform moderation are unchanged. | implemented, tested |
+| CPE-03 | Exact unmet-requirement errors (`NETWORK_BUSINESS_INACTIVE`, `NETWORK_PROFILE_NOT_PUBLISHED`) and `GET /network/business-posts/eligibility`; My Posts shows status, missing requirements and a link to the profile. | implemented, tested |
+| CPE-04 | Obvious publication action: Overview quick action "Public listing" (existing draft, review, publish workflow at /dashboard/profile/public, profile:edit / profile:submit). Publication remains platform-reviewed. | implemented |
+| CPE-05 | Business Network "partially unavailable" warning: expected 403 gates (`B2B_PARTICIPATION_REQUIRED`, `B2B_VERIFICATION_REQUIRED`) are no longer reported as an outage; the restrictions themselves are unchanged. | implemented, tested |
+| CPE-06 | Browser journey and hosted CI on the exact PR head; Owner merge, release and acceptance. | not started |
+
 SURVEYS-EXPORT-01 status as a whole: implemented, tested, CI verified (26 of 26 checks at head `7ab5ebe`), merged (#821, `305bd37`), deployed to production (2026-12-09). Not accepted: the export was not exercised signed in on production. No feature control exists for it (it uses the existing `survey:responses:view` permission).
 
 ## RELEASE-2026-12-09 — Production release of main `305bd3767b514375ed2bf4c8d10b4f9f552ab7ed` (Owner instruction "go", staging first, include #821)

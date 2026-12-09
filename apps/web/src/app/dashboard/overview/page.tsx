@@ -36,6 +36,7 @@ export default async function BusinessOverviewPage({
     getBusinessOverview(business.id, requestedBranch),
   ]);
   const chart = await getTranslations('analytics.page.chart');
+  const listing = await getTranslations('dashboard.publicProfile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
   const unavailable = (status: string) => t(status === 'forbidden' ? 'forbidden' : 'unavailable');
   const count = (value: number) => format.number(value);
@@ -208,6 +209,10 @@ export default async function BusinessOverviewPage({
               <LandingIcon name="star" width={24} height={24} />
               {t('scanCustomer')}
             </a>
+            <Link href="/dashboard/profile/public">
+              <LandingIcon name="star" width={24} height={24} />
+              {listing('title')}
+            </Link>
             <Link href="/dashboard/settlements">
               <LandingIcon name="gift" width={24} height={24} />
               {t('settlements')}
