@@ -2749,7 +2749,40 @@
         "P1_HIGH": "زیادہ",
         "P2_NORMAL": "معمول",
         "P3_LOW": "کم"
-      }
+      },
+      "categories": {
+        "product_quality": "مصنوعات کا معیار",
+        "service_quality": "خدمت کا معیار",
+        "staff_conduct": "عملے کا رویہ",
+        "cleanliness": "صفائی",
+        "waiting_time": "انتظار کا وقت",
+        "pricing": "قیمتیں",
+        "payment": "ادائیگی",
+        "delivery": "ترسیل",
+        "safety": "حفاظت",
+        "accessibility": "رسائی کی سہولت",
+        "facilities": "سہولیات",
+        "loyalty_or_reward": "وفاداری یا انعام",
+        "complaint": "شکایت",
+        "compliment": "تعریف",
+        "suggestion": "تجویز",
+        "other": "دیگر"
+      },
+      "sentiment": {
+        "very_negative": "انتہائی منفی",
+        "negative": "منفی",
+        "neutral": "غیر جانب دار",
+        "positive": "مثبت",
+        "very_positive": "انتہائی مثبت"
+      },
+      "selectAllAriaLabel": "اس صفحے کی تمام آرا منتخب کریں",
+      "selectRowAriaLabel": "رائے منتخب کریں، {rating} ستارے، {date}",
+      "selectedCount": "{count} منتخب",
+      "bulkAssignToMe": "منتخب آرا میرے ذمے لگائیں",
+      "bulkMarkReviewed": "منتخب آرا پر جائزہ مکمل ہونے کا نشان لگائیں",
+      "clearSelection": "انتخاب ختم کریں",
+      "assignedToMe": "آپ کے ذمے",
+      "assigned": "تفویض شدہ"
     }
   }
 }

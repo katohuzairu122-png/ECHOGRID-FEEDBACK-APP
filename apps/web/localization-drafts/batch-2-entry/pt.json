@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Alta",
         "P2_NORMAL": "Habitual",
         "P3_LOW": "Baixa"
-      }
+      },
+      "categories": {
+        "product_quality": "Qualidade do produto",
+        "service_quality": "Qualidade do serviço",
+        "staff_conduct": "Conduta dos funcionários",
+        "cleanliness": "Limpeza",
+        "waiting_time": "Tempo de espera",
+        "pricing": "Preços",
+        "payment": "Pagamento",
+        "delivery": "Entrega",
+        "safety": "Segurança",
+        "accessibility": "Acessibilidade",
+        "facilities": "Instalações",
+        "loyalty_or_reward": "Fidelização ou recompensa",
+        "complaint": "Reclamação",
+        "compliment": "Elogio",
+        "suggestion": "Sugestão",
+        "other": "Outro"
+      },
+      "sentiment": {
+        "very_negative": "Muito negativo",
+        "negative": "Negativo",
+        "neutral": "Neutro",
+        "positive": "Positivo",
+        "very_positive": "Muito positivo"
+      },
+      "selectAllAriaLabel": "Selecionar todo o feedback nesta página",
+      "selectRowAriaLabel": "Selecionar feedback, {rating} estrelas, {date}",
+      "selectedCount": "Selecionados: {count}",
+      "bulkAssignToMe": "Atribuir-me os itens selecionados",
+      "bulkMarkReviewed": "Marcar os itens selecionados como revistos",
+      "clearSelection": "Limpar seleção",
+      "assignedToMe": "Atribuído a si",
+      "assigned": "Atribuído"
     }
   }
 }

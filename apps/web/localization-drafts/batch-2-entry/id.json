@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Tinggi",
         "P2_NORMAL": "Biasa",
         "P3_LOW": "Rendah"
-      }
+      },
+      "categories": {
+        "product_quality": "Kualitas produk",
+        "service_quality": "Kualitas layanan",
+        "staff_conduct": "Perilaku staf",
+        "cleanliness": "Kebersihan",
+        "waiting_time": "Waktu tunggu",
+        "pricing": "Penetapan harga",
+        "payment": "Pembayaran",
+        "delivery": "Pengiriman",
+        "safety": "Keselamatan",
+        "accessibility": "Aksesibilitas",
+        "facilities": "Fasilitas",
+        "loyalty_or_reward": "Loyalitas atau hadiah",
+        "complaint": "Keluhan",
+        "compliment": "Pujian",
+        "suggestion": "Saran",
+        "other": "Lainnya"
+      },
+      "sentiment": {
+        "very_negative": "Sangat negatif",
+        "negative": "Negatif",
+        "neutral": "Bernada netral",
+        "positive": "Positif",
+        "very_positive": "Sangat positif"
+      },
+      "selectAllAriaLabel": "Pilih semua masukan di halaman ini",
+      "selectRowAriaLabel": "Pilih masukan, {rating} bintang, {date}",
+      "selectedCount": "{count} dipilih",
+      "bulkAssignToMe": "Tetapkan masukan terpilih kepada saya",
+      "bulkMarkReviewed": "Tandai masukan terpilih sebagai sudah ditinjau",
+      "clearSelection": "Hapus pilihan",
+      "assignedToMe": "Ditugaskan kepada Anda",
+      "assigned": "Sudah ditugaskan"
     }
   }
 }

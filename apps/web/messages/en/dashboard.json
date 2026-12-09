@@ -483,7 +483,11 @@
       "loadMore": "Load more",
       "yes": "Yes",
       "no": "No",
-      "noAnswer": "No answer"
+      "noAnswer": "No answer",
+      "exportButton": "Export responses (CSV)",
+      "exportHint": "Downloads up to {max} of the newest responses. Anonymous: no name, phone or email.",
+      "exportFailed": "The export could not be created. Please try again.",
+      "exportForbidden": "Exporting responses needs the survey responses permission."
     },
     "analytics": {
       "noCampaigns": "No campaigns yet, so there is nothing to analyse.",

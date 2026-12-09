@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Hoch",
         "P2_NORMAL": "Normalstufe",
         "P3_LOW": "Niedrig"
-      }
+      },
+      "categories": {
+        "product_quality": "Produktqualität",
+        "service_quality": "Servicequalität",
+        "staff_conduct": "Verhalten des Personals",
+        "cleanliness": "Sauberkeit",
+        "waiting_time": "Wartezeit",
+        "pricing": "Preisgestaltung",
+        "payment": "Zahlung",
+        "delivery": "Lieferung",
+        "safety": "Sicherheit",
+        "accessibility": "Barrierefreiheit",
+        "facilities": "Ausstattung",
+        "loyalty_or_reward": "Treueprogramm oder Prämie",
+        "complaint": "Beschwerde",
+        "compliment": "Lob",
+        "suggestion": "Vorschlag",
+        "other": "Sonstiges"
+      },
+      "sentiment": {
+        "very_negative": "Sehr negativ",
+        "negative": "Negativ",
+        "neutral": "Neutraler Ton",
+        "positive": "Positiv",
+        "very_positive": "Sehr positiv"
+      },
+      "selectAllAriaLabel": "Alle Rückmeldungen auf dieser Seite auswählen",
+      "selectRowAriaLabel": "Rückmeldung auswählen, {rating} Sterne, {date}",
+      "selectedCount": "{count} ausgewählt",
+      "bulkAssignToMe": "Ausgewählte mir zuweisen",
+      "bulkMarkReviewed": "Ausgewählte als geprüft markieren",
+      "clearSelection": "Auswahl aufheben",
+      "assignedToMe": "Ihnen zugewiesen",
+      "assigned": "Zugewiesen"
     }
   }
 }

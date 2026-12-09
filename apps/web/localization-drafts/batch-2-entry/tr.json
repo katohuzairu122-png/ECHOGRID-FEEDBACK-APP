@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Yüksek",
         "P2_NORMAL": "Normal düzey",
         "P3_LOW": "Düşük"
-      }
+      },
+      "categories": {
+        "product_quality": "Ürün kalitesi",
+        "service_quality": "Hizmet kalitesi",
+        "staff_conduct": "Personel davranışı",
+        "cleanliness": "Temizlik",
+        "waiting_time": "Bekleme süresi",
+        "pricing": "Fiyatlandırma",
+        "payment": "Ödeme",
+        "delivery": "Teslimat",
+        "safety": "Güvenlik",
+        "accessibility": "Erişilebilirlik",
+        "facilities": "Tesisler",
+        "loyalty_or_reward": "Sadakat veya ödül",
+        "complaint": "Şikâyet",
+        "compliment": "Övgü",
+        "suggestion": "Öneri",
+        "other": "Diğer"
+      },
+      "sentiment": {
+        "very_negative": "Çok olumsuz",
+        "negative": "Olumsuz",
+        "neutral": "Nötr",
+        "positive": "Olumlu",
+        "very_positive": "Çok olumlu"
+      },
+      "selectAllAriaLabel": "Bu sayfadaki tüm geri bildirimleri seç",
+      "selectRowAriaLabel": "Geri bildirimi seç, {rating} yıldız, {date}",
+      "selectedCount": "{count} seçildi",
+      "bulkAssignToMe": "Seçilenleri bana ata",
+      "bulkMarkReviewed": "Seçilenleri incelendi olarak işaretle",
+      "clearSelection": "Seçimi kaldır",
+      "assignedToMe": "Size atandı",
+      "assigned": "Atandı"
     }
   }
 }

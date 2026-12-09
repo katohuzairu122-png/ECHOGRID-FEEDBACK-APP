@@ -2749,7 +2749,40 @@
         "P1_HIGH": "高",
         "P2_NORMAL": "普通",
         "P3_LOW": "低"
-      }
+      },
+      "categories": {
+        "product_quality": "产品质量",
+        "service_quality": "服务质量",
+        "staff_conduct": "员工行为",
+        "cleanliness": "清洁卫生",
+        "waiting_time": "等待时间",
+        "pricing": "定价",
+        "payment": "付款",
+        "delivery": "配送",
+        "safety": "安全",
+        "accessibility": "无障碍",
+        "facilities": "设施",
+        "loyalty_or_reward": "忠诚度或奖励",
+        "complaint": "投诉",
+        "compliment": "表扬",
+        "suggestion": "建议",
+        "other": "其他"
+      },
+      "sentiment": {
+        "very_negative": "非常负面",
+        "negative": "负面",
+        "neutral": "中性",
+        "positive": "正面",
+        "very_positive": "非常正面"
+      },
+      "selectAllAriaLabel": "选择本页的所有反馈",
+      "selectRowAriaLabel": "选择反馈，{rating} 星，{date}",
+      "selectedCount": "已选择 {count} 条",
+      "bulkAssignToMe": "将选中的反馈分配给我",
+      "bulkMarkReviewed": "将选中的反馈标记为已审核",
+      "clearSelection": "清除选择",
+      "assignedToMe": "已分配给你",
+      "assigned": "已分配"
     }
   }
 }

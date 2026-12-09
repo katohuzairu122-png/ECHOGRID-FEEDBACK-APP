@@ -2749,7 +2749,40 @@
         "P1_HIGH": "उच्च",
         "P2_NORMAL": "सामान्य",
         "P3_LOW": "कम"
-      }
+      },
+      "categories": {
+        "product_quality": "उत्पाद की गुणवत्ता",
+        "service_quality": "सेवा की गुणवत्ता",
+        "staff_conduct": "कर्मचारियों का व्यवहार",
+        "cleanliness": "साफ़-सफ़ाई",
+        "waiting_time": "प्रतीक्षा का समय",
+        "pricing": "कीमतें",
+        "payment": "भुगतान",
+        "delivery": "डिलीवरी",
+        "safety": "सुरक्षा",
+        "accessibility": "सुगम्यता",
+        "facilities": "सुविधाएँ",
+        "loyalty_or_reward": "लॉयल्टी या इनाम",
+        "complaint": "शिकायत",
+        "compliment": "प्रशंसा",
+        "suggestion": "सुझाव",
+        "other": "अन्य"
+      },
+      "sentiment": {
+        "very_negative": "बहुत नकारात्मक",
+        "negative": "नकारात्मक",
+        "neutral": "तटस्थ",
+        "positive": "सकारात्मक",
+        "very_positive": "बहुत सकारात्मक"
+      },
+      "selectAllAriaLabel": "इस पेज की सभी प्रतिक्रियाएँ चुनें",
+      "selectRowAriaLabel": "प्रतिक्रिया चुनें, {rating} स्टार, {date}",
+      "selectedCount": "{count} चुनी गईं",
+      "bulkAssignToMe": "चुनी गई प्रतिक्रियाएँ मुझे सौंपें",
+      "bulkMarkReviewed": "चुनी गई प्रतिक्रियाओं पर समीक्षा का निशान लगाएँ",
+      "clearSelection": "चयन हटाएँ",
+      "assignedToMe": "आपको सौंपी गई",
+      "assigned": "सौंपी गई"
     }
   }
 }

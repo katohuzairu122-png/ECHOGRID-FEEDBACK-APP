@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Mataas",
         "P2_NORMAL": "Karaniwan",
         "P3_LOW": "Mababa"
-      }
+      },
+      "categories": {
+        "product_quality": "Kalidad ng produkto",
+        "service_quality": "Kalidad ng serbisyo",
+        "staff_conduct": "Pag-uugali ng kawani",
+        "cleanliness": "Kalinisan",
+        "waiting_time": "Tagal ng paghihintay",
+        "pricing": "Pagpepresyo",
+        "payment": "Pagbabayad",
+        "delivery": "Paghahatid",
+        "safety": "Kaligtasan",
+        "accessibility": "Kadalian ng pag-access",
+        "facilities": "Mga pasilidad",
+        "loyalty_or_reward": "Loyalty o gantimpala",
+        "complaint": "Reklamo",
+        "compliment": "Papuri",
+        "suggestion": "Mungkahi",
+        "other": "Iba pa"
+      },
+      "sentiment": {
+        "very_negative": "Lubhang negatibo",
+        "negative": "Negatibo",
+        "neutral": "Neutral ang tono",
+        "positive": "Positibo",
+        "very_positive": "Lubhang positibo"
+      },
+      "selectAllAriaLabel": "Piliin ang lahat ng puna sa pahinang ito",
+      "selectRowAriaLabel": "Piliin ang puna, {rating} bituin, {date}",
+      "selectedCount": "{count} ang napili",
+      "bulkAssignToMe": "Italaga sa akin ang mga napili",
+      "bulkMarkReviewed": "Markahang nasuri ang mga napili",
+      "clearSelection": "Alisin ang pinili",
+      "assignedToMe": "Naitalaga sa iyo",
+      "assigned": "Naitalaga"
     }
   }
 }

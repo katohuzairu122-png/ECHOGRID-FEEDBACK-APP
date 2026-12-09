@@ -483,7 +483,11 @@
       "loadMore": "Charger plus",
       "yes": "Oui",
       "no": "Non",
-      "noAnswer": "Sans réponse"
+      "noAnswer": "Sans réponse",
+      "exportButton": "Exporter les réponses (CSV)",
+      "exportHint": "Télécharge jusqu’à {max} des réponses les plus récentes. Anonymes : aucun nom, téléphone ou e-mail.",
+      "exportFailed": "L’exportation n’a pas pu être créée. Veuillez réessayer.",
+      "exportForbidden": "Exporter les réponses nécessite la permission des réponses d’enquête."
     },
     "analytics": {
       "noCampaigns": "Aucune campagne, rien à analyser.",

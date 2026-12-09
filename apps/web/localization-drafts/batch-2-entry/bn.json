@@ -2749,7 +2749,40 @@
         "P1_HIGH": "উচ্চ",
         "P2_NORMAL": "সাধারণ",
         "P3_LOW": "কম"
-      }
+      },
+      "categories": {
+        "product_quality": "পণ্যের মান",
+        "service_quality": "সেবার মান",
+        "staff_conduct": "কর্মীদের আচরণ",
+        "cleanliness": "পরিচ্ছন্নতা",
+        "waiting_time": "অপেক্ষার সময়",
+        "pricing": "দাম নির্ধারণ",
+        "payment": "পেমেন্ট",
+        "delivery": "সরবরাহ",
+        "safety": "নিরাপত্তা",
+        "accessibility": "প্রবেশগম্যতা",
+        "facilities": "সুযোগ-সুবিধা",
+        "loyalty_or_reward": "লয়্যালটি বা পুরস্কার",
+        "complaint": "অভিযোগ",
+        "compliment": "প্রশংসা",
+        "suggestion": "পরামর্শ",
+        "other": "অন্যান্য"
+      },
+      "sentiment": {
+        "very_negative": "অত্যন্ত নেতিবাচক",
+        "negative": "নেতিবাচক",
+        "neutral": "নিরপেক্ষ",
+        "positive": "ইতিবাচক",
+        "very_positive": "অত্যন্ত ইতিবাচক"
+      },
+      "selectAllAriaLabel": "এই পৃষ্ঠার সব মতামত বেছে নিন",
+      "selectRowAriaLabel": "মতামত বেছে নিন, {rating} স্টার, {date}",
+      "selectedCount": "{count}টি বেছে নেওয়া হয়েছে",
+      "bulkAssignToMe": "বেছে নেওয়া মতামতগুলো আমাকে বরাদ্দ করুন",
+      "bulkMarkReviewed": "বেছে নেওয়া মতামতগুলো পর্যালোচিত হিসেবে চিহ্নিত করুন",
+      "clearSelection": "নির্বাচন বাতিল করুন",
+      "assignedToMe": "আপনাকে বরাদ্দ করা হয়েছে",
+      "assigned": "বরাদ্দ করা হয়েছে"
     }
   }
 }

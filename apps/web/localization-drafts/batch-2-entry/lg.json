@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Waggulu",
         "P2_NORMAL": "Kya bulijjo",
         "P3_LOW": "Wansi"
-      }
+      },
+      "categories": {
+        "product_quality": "Omutindo gw’ebintu",
+        "service_quality": "Omutindo gw’obuweereza",
+        "staff_conduct": "Enneeyisa y’abakozi",
+        "cleanliness": "Obuyonjo",
+        "waiting_time": "Obudde bw’okulinda",
+        "pricing": "Emiwendo",
+        "payment": "Okusasula",
+        "delivery": "Okutuusa ebintu",
+        "safety": "Obukuumi",
+        "accessibility": "Obwangu bw’okutuuka n’okukozesa",
+        "facilities": "Ebikozesebwa n’ebifo",
+        "loyalty_or_reward": "Pulogulaamu y’abaguzi abaddayo oba ekirabo",
+        "complaint": "Okwemulugunya",
+        "compliment": "Okusiima",
+        "suggestion": "Okuteesa",
+        "other": "Ebirala"
+      },
+      "sentiment": {
+        "very_negative": "Ebitasiima n’akamu",
+        "negative": "Ebitasiima",
+        "neutral": "Ebitali bya kusiima wadde bya kuvumirira",
+        "positive": "Ebisiima",
+        "very_positive": "Ebisiima nnyo"
+      },
+      "selectAllAriaLabel": "Londa endowooza zonna eziri ku lupapula luno",
+      "selectRowAriaLabel": "Londa endowooza, emmunyeenye {rating}, {date}",
+      "selectedCount": "Endowooza {count} zilondeddwa",
+      "bulkAssignToMe": "Mpa endowooza ezirondeddwa",
+      "bulkMarkReviewed": "Laga nti endowooza ezirondeddwa zeekebejjebwa",
+      "clearSelection": "Ggyawo okulonda",
+      "assignedToMe": "Okuweereddwa",
+      "assigned": "Kyaweereddwa omukozi"
     }
   }
 }

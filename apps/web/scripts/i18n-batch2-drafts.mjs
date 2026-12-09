@@ -49,18 +49,6 @@ const displayNameCharacterCopy = new Set([
   `${customer}.profile.errors.invalid_name`,
 ]);
 const displayNameCharacters = ". ' - _";
-const feedbackStaffReviewKeys = [
-  'title', 'emptyTitle', 'emptyDescription', 'statusNew', 'statusReviewed',
-  'unknownBranch', 'newer', 'older', 'markReviewed', 'working',
-  'delete', 'deleteConfirm', 'deleteFailedAlert', 'allBranches', 'filterAriaLabel',
-  'analysisPending', 'analysisFailed', 'fieldUrgency', 'fieldSentiment', 'fieldStatus',
-  'fieldCategory', 'showingCount', 'branchLabel', 'manageForms', 'noResultsTitle',
-  'noResultsDescription', 'unavailableTitle', 'unavailableDescription', 'forbiddenTitle', 'forbiddenDescription',
-  'retry', 'loadingLabel', 'ratingOutOf',
-  'searchLabel', 'searchPlaceholder', 'search', 'savedViewLabel', 'allCategories', 'allUrgencies',
-  'categoryFilterLabel', 'urgencyFilterLabel', 'multiSelectHint', 'clearFilters', 'savedViewsLabel', 'filtersLabel',
-];
-
 const numericCopy = new Set([
   'feedback.staff.ratingOutOf',
   ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint',
@@ -95,6 +83,8 @@ const structuredCopy = new Map([
   ['feedback.staff.older', 'forwardArrow'],
   ['feedback.staff.showingCount', 'countPlural'],
   ['feedback.staff.ratingOutOf', ['rating']],
+  ['feedback.staff.selectRowAriaLabel', ['rating', 'date']],
+  ['feedback.staff.selectedCount', 'count'],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -416,10 +406,7 @@ function readEnglish() {
 export function readEntryReview() {
   const messages = readEnglish();
   const scoped = { feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
-    staff: {
-      ...Object.fromEntries(feedbackStaffReviewKeys.map((key) => [key, messages.feedback.staff[key]])),
-      savedViews: messages.feedback.staff.savedViews, urgency: messages.feedback.staff.urgency,
-    },
+    staff: messages.feedback.staff,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -640,6 +627,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       };
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15' };
+        if (prefix === 'feedback.staff' && arg === 'date') {
+          labels.date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
+            .format(new Date('2030-01-15T00:00:00Z'));
+        }
         const example = key === 'social.post.sharedBy' && prefix === community
           ? (arg === 'author' ? 'Jordan Example' : 'Casey Example')
           : (labels[arg] ?? fmt.format(values[arg]));

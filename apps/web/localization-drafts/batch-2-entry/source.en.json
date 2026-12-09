@@ -2749,7 +2749,40 @@
         "P1_HIGH": "High",
         "P2_NORMAL": "Normal",
         "P3_LOW": "Low"
-      }
+      },
+      "categories": {
+        "product_quality": "Product quality",
+        "service_quality": "Service quality",
+        "staff_conduct": "Staff conduct",
+        "cleanliness": "Cleanliness",
+        "waiting_time": "Waiting time",
+        "pricing": "Pricing",
+        "payment": "Payment",
+        "delivery": "Delivery",
+        "safety": "Safety",
+        "accessibility": "Accessibility",
+        "facilities": "Facilities",
+        "loyalty_or_reward": "Loyalty or reward",
+        "complaint": "Complaint",
+        "compliment": "Compliment",
+        "suggestion": "Suggestion",
+        "other": "Other"
+      },
+      "sentiment": {
+        "very_negative": "Very negative",
+        "negative": "Negative",
+        "neutral": "Neutral",
+        "positive": "Positive",
+        "very_positive": "Very positive"
+      },
+      "selectAllAriaLabel": "Select all feedback on this page",
+      "selectRowAriaLabel": "Select feedback, {rating} stars, {date}",
+      "selectedCount": "{count} selected",
+      "bulkAssignToMe": "Assign selected to me",
+      "bulkMarkReviewed": "Mark selected as reviewed",
+      "clearSelection": "Clear",
+      "assignedToMe": "Assigned to you",
+      "assigned": "Assigned"
     }
   }
 }

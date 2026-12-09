@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Высокая",
         "P2_NORMAL": "Обычная",
         "P3_LOW": "Низкая"
-      }
+      },
+      "categories": {
+        "product_quality": "Качество продукта",
+        "service_quality": "Качество обслуживания",
+        "staff_conduct": "Поведение сотрудников",
+        "cleanliness": "Чистота",
+        "waiting_time": "Время ожидания",
+        "pricing": "Цены",
+        "payment": "Оплата",
+        "delivery": "Доставка",
+        "safety": "Безопасность",
+        "accessibility": "Доступная среда",
+        "facilities": "Помещения и удобства",
+        "loyalty_or_reward": "Лояльность или награда",
+        "complaint": "Жалоба",
+        "compliment": "Похвала",
+        "suggestion": "Предложение",
+        "other": "Другое"
+      },
+      "sentiment": {
+        "very_negative": "Очень негативный",
+        "negative": "Негативный",
+        "neutral": "Нейтральный",
+        "positive": "Положительный",
+        "very_positive": "Очень положительный"
+      },
+      "selectAllAriaLabel": "Выбрать все отзывы на этой странице",
+      "selectRowAriaLabel": "Выбрать отзыв, оценка в звёздах: {rating}, {date}",
+      "selectedCount": "Выбрано: {count}",
+      "bulkAssignToMe": "Назначить выбранные отзывы себе",
+      "bulkMarkReviewed": "Отметить выбранные отзывы как просмотренные",
+      "clearSelection": "Снять выделение",
+      "assignedToMe": "Назначено вам",
+      "assigned": "Назначено"
     }
   }
 }

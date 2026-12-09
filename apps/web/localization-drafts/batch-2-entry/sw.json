@@ -2749,7 +2749,40 @@
         "P1_HIGH": "Juu",
         "P2_NORMAL": "Kawaida",
         "P3_LOW": "Chini"
-      }
+      },
+      "categories": {
+        "product_quality": "Ubora wa bidhaa",
+        "service_quality": "Ubora wa huduma",
+        "staff_conduct": "Mwenendo wa wafanyakazi",
+        "cleanliness": "Usafi",
+        "waiting_time": "Muda wa kusubiri",
+        "pricing": "Bei",
+        "payment": "Malipo",
+        "delivery": "Uwasilishaji wa bidhaa",
+        "safety": "Usalama",
+        "accessibility": "Ufikivu",
+        "facilities": "Miundombinu na vifaa",
+        "loyalty_or_reward": "Uaminifu wa wateja au zawadi",
+        "complaint": "Malalamiko",
+        "compliment": "Pongezi",
+        "suggestion": "Pendekezo",
+        "other": "Nyingine"
+      },
+      "sentiment": {
+        "very_negative": "Hasi sana",
+        "negative": "Hasi",
+        "neutral": "Isiyoegemea upande wowote",
+        "positive": "Chanya",
+        "very_positive": "Chanya sana"
+      },
+      "selectAllAriaLabel": "Chagua maoni yote kwenye ukurasa huu",
+      "selectRowAriaLabel": "Chagua maoni, nyota {rating}, {date}",
+      "selectedCount": "Maoni {count} yamechaguliwa",
+      "bulkAssignToMe": "Nikabidhi maoni yaliyochaguliwa",
+      "bulkMarkReviewed": "Weka alama kuwa maoni yaliyochaguliwa yamekaguliwa",
+      "clearSelection": "Ondoa uteuzi",
+      "assignedToMe": "Umekabidhiwa",
+      "assigned": "Yamekabidhiwa"
     }
   }
 }

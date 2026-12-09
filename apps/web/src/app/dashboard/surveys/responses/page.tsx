@@ -10,5 +10,6 @@ export default async function SurveyResponsesPage({ searchParams }: { searchPara
   const page = selected
     ? await loadBusinessSurveyData<SurveyResponsePageDto>(`/surveys/campaigns/${selected}/responses?limit=20${cursor ? `&cursor=${cursor}` : ''}`)
     : null;
-  return <SurveyResponsesView campaigns={campaigns} selected={selected} page={page} />;
+  const exportStatus = sp.export === 'failed' || sp.export === 'forbidden' ? sp.export : null;
+  return <SurveyResponsesView campaigns={campaigns} selected={selected} page={page} exportStatus={exportStatus} />;
 }
