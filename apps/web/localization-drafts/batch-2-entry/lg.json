@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "Enkulaakulana ya kasitoma ono tesobola kuddamu kubalibwa mu ngeri etali ya kabi, kale ekiwandiiko tekyasazibwamu. Tereeza obubonero ggwe kennyini mu kifo kyakyo.",
         "FAILED": "Ekiwandiiko ky’okugula tekyasobodde kusazibwamu. Tewali kikyusiddwa. Ddamu ogezeeko."
       }
+    },
+    "integrationsCentre": {
+      "title": "Okuyunga empeereza",
+      "subtitle": "Yunga empeereza ku nteekateeka yo ey’obwesigwa. Okuyunga kuno kwa kugezesa kwokka oba kulindiridde; tewali mutuwa wa mpeereza ow’amazima atuukirirwa.",
+      "unavailable": "Okuyunga empeereza tekusoboka kaakano.",
+      "realProvidersOff": "Abatuwa b’empeereza ab’amazima baggiddwaako. Okuyunga n’okukebera okw’okugezesa tekutuukirira mutuwa wa mpeereza yenna. Nannyini pulatifoomu yekka y’asobola okutandika omutuwa w’empeereza asasulwa.",
+      "paid": "Omutuwa w’empeereza asasulwa",
+      "free": "Tewali ssente za mutuwa wa mpeereza",
+      "sendsMessages": "Esindika obubaka",
+      "blockedMoney": "Ekyusa ssente okuva awamu okuzissa awalala",
+      "none": "Tewali",
+      "credentialRef": "Erinnya erijuliza ebikozesebwa okwekakasa",
+      "health": "Embeera y’empeereza",
+      "recentFailures": "Ebyalemererwa mu nnaku 30 eziyise",
+      "moneyBlocked": "Okuyunga kuno tekusoboka.",
+      "historyTitle": "Ebyafaayo eby’akajjuuzi",
+      "state": {
+        "not_connected": "Tekiyungiddwa",
+        "sandbox": "Ekifo eky’okugezesa",
+        "pending_owner_activation": "Kirindiridde Nannyini pulatifoomu akitandike",
+        "active": "Kikola",
+        "disabled": "Kiggiddwaako"
+      },
+      "healthStatus": {
+        "unknown": "Tekigezeseddwa",
+        "healthy": "Kikola bulungi",
+        "degraded": "Kyetaaga okufaako"
+      },
+      "event": {
+        "state_change": "Enkyukakyuka",
+        "synthetic_test": "Okugezesa okw’okukoppa",
+        "refused": "Kigaaniddwa"
+      },
+      "outcome": {
+        "ok": "Kiyise",
+        "failed": "Kiremye"
+      },
+      "controls": {
+        "noActions": "Tewali kikolwa kisoboka.",
+        "credentialRefLabel": "Erinnya erijuliza ebikozesebwa okwekakasa",
+        "credentialRefPlaceholder": "okugeza twilio_prod_account",
+        "credentialRefHelp": "Yingiza erinnya lyokka ery’ekikozesebwa okwekakasa ekiterekeddwa awatali kabi; toyingiza kya kyama kyennyini.",
+        "connectSandbox": "Yunga ekifo eky’okugezesa",
+        "requestActivation": "Saba kitandikibwe",
+        "test": "Ddukanya okugezesa",
+        "disable": "Ggyako",
+        "disconnect": "Yawula okuyunga",
+        "confirm": "Nkakasa",
+        "saved": "Kiterekeddwa.",
+        "testPassed": "Okugezesa kuyise.",
+        "testFailed": "Okugezesa kulemye: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Sooka olonde bizinensi.",
+          "UNAVAILABLE": "Okuyunga empeereza tekusoboka kaakano.",
+          "INVALID": "Kebera by’oyingizizza, oddemu ogezeeko.",
+          "SECRET_SHAPED": "Kino kirabika nga kya kyama. Yingiza erinnya lyokka ery’ekikozesebwa okwekakasa ekiterekeddwa.",
+          "NOT_ALLOWED": "Enkyukakyuka eyo tekkirizibwa mu mbeera eriwo.",
+          "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
+          "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
+        },
+        "reason": {
+          "SANDBOX_OK": "ekifo eky’okugezesa kikola",
+          "NOT_CONNECTED": "tekiyungiddwa",
+          "REAL_PROVIDER_TEST_DISABLED": "okugezesa omutuwa w’empeereza ow’amazima kugaaniddwa",
+          "SANDBOX_NOT_SUPPORTED": "omutuwa w’empeereza ono talina kifo kya kugezesa",
+          "UNKNOWN": "tekimanyiddwa"
+        }
+      }
     }
   },
   "messaging": {

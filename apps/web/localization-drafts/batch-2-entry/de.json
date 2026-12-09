@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "Der Fortschritt lässt sich nicht sicher neu berechnen. Der Kauf wurde deshalb nicht storniert. Korrigieren Sie die Punkte stattdessen manuell.",
         "FAILED": "Der Kauf konnte nicht storniert werden. Es wurde nichts geändert. Versuchen Sie es erneut."
       }
+    },
+    "integrationsCentre": {
+      "title": "Integrationen",
+      "subtitle": "Verbinden Sie Dienste mit Ihrem Treueprogramm. Verbindungen stehen hier nur in der Testumgebung zur Verfügung oder sind noch ausstehend. Es wird kein echter Anbieter kontaktiert.",
+      "unavailable": "Integrationen sind zurzeit nicht verfügbar.",
+      "realProvidersOff": "Echte Anbieter sind abgeschaltet. Verbindungen in der Testumgebung und simulierte Prüfungen kontaktieren keinen Anbieter. Nur der Plattforminhaber kann einen kostenpflichtigen Anbieter aktivieren.",
+      "paid": "Kostenpflichtiger Anbieter",
+      "free": "Keine Anbietergebühr",
+      "sendsMessages": "Sendet Nachrichten",
+      "blockedMoney": "Überträgt Geld",
+      "none": "Keine",
+      "credentialRef": "Referenz auf Zugangsdaten",
+      "health": "Funktionszustand",
+      "recentFailures": "Fehler in den letzten 30 Tagen",
+      "moneyBlocked": "Diese Integration ist nicht verfügbar.",
+      "historyTitle": "Letzte Ereignisse",
+      "state": {
+        "not_connected": "Nicht verbunden",
+        "sandbox": "Testumgebung",
+        "pending_owner_activation": "Aktivierung durch den Plattforminhaber ausstehend",
+        "active": "Aktiv",
+        "disabled": "Deaktiviert"
+      },
+      "healthStatus": {
+        "unknown": "Nicht getestet",
+        "healthy": "Funktionsfähig",
+        "degraded": "Prüfung erforderlich"
+      },
+      "event": {
+        "state_change": "Änderung",
+        "synthetic_test": "Simulierte Prüfung",
+        "refused": "Abgelehnt"
+      },
+      "outcome": {
+        "ok": "Erfolgreich",
+        "failed": "Fehlgeschlagen"
+      },
+      "controls": {
+        "noActions": "Keine Aktionen verfügbar.",
+        "credentialRefLabel": "Name der Zugangsdatenreferenz",
+        "credentialRefPlaceholder": "z. B. twilio_prod_account",
+        "credentialRefHelp": "Geben Sie nur den Namen sicher gespeicherter Zugangsdaten ein, niemals den geheimen Wert selbst.",
+        "connectSandbox": "Testumgebung verbinden",
+        "requestActivation": "Aktivierung anfragen",
+        "test": "Simulierte Prüfung ausführen",
+        "disable": "Deaktivieren",
+        "disconnect": "Verbindung trennen",
+        "confirm": "Ich bestätige",
+        "saved": "Gespeichert.",
+        "testPassed": "Die simulierte Prüfung war erfolgreich.",
+        "testFailed": "Die simulierte Prüfung ist fehlgeschlagen: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+          "UNAVAILABLE": "Integrationen sind zurzeit nicht verfügbar.",
+          "INVALID": "Prüfen Sie die Angaben und versuchen Sie es erneut.",
+          "SECRET_SHAPED": "Das sieht nach einem geheimen Wert aus. Geben Sie nur den Namen gespeicherter Zugangsdaten ein.",
+          "NOT_ALLOWED": "Diese Änderung ist im aktuellen Zustand nicht zulässig.",
+          "CONFIRM_REQUIRED": "Markieren Sie zuerst das Bestätigungsfeld.",
+          "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+        },
+        "reason": {
+          "SANDBOX_OK": "Testumgebung funktioniert",
+          "NOT_CONNECTED": "nicht verbunden",
+          "REAL_PROVIDER_TEST_DISABLED": "Prüfung eines echten Anbieters ist deaktiviert",
+          "SANDBOX_NOT_SUPPORTED": "keine Testumgebung für diesen Anbieter",
+          "UNKNOWN": "unbekannt"
+        }
+      }
     }
   },
   "messaging": {

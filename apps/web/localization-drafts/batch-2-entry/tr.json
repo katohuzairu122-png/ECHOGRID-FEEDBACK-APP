@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "Bu müşterinin ilerlemesi güvenli biçimde yeniden hesaplanamadığı için ters kayıt oluşturulmadı. Bunun yerine puanları elle ayarlayın.",
         "FAILED": "Ters kayıt oluşturulamadı. Hiçbir şey değişmedi. Tekrar deneyin."
       }
+    },
+    "integrationsCentre": {
+      "title": "Entegrasyonlar",
+      "subtitle": "Hizmetleri sadakat programınıza bağlayın. Buradaki bağlantılar yalnızca test ortamındadır veya beklemededir; gerçek bir sağlayıcıyla iletişim kurulmaz.",
+      "unavailable": "Entegrasyonlar şu anda kullanılamıyor.",
+      "realProvidersOff": "Gerçek sağlayıcılar kapalıdır. Test ortamı bağlantıları ve simülasyon testleri hiçbir sağlayıcıyla iletişim kurmaz. Ücretli sağlayıcıyı yalnızca platform sahibi etkinleştirebilir.",
+      "paid": "Ücretli sağlayıcı",
+      "free": "Sağlayıcı ücreti yok",
+      "sendsMessages": "Mesaj gönderir",
+      "blockedMoney": "Para aktarır",
+      "none": "Yok",
+      "credentialRef": "Kimlik bilgisi referansı",
+      "health": "Çalışma durumu",
+      "recentFailures": "Son 30 gündeki başarısızlıklar",
+      "moneyBlocked": "Bu entegrasyon kullanılamıyor.",
+      "historyTitle": "Yakın geçmiş",
+      "state": {
+        "not_connected": "Bağlı değil",
+        "sandbox": "Test ortamı",
+        "pending_owner_activation": "Platform sahibinin etkinleştirmesi bekleniyor",
+        "active": "Etkin",
+        "disabled": "Devre dışı"
+      },
+      "healthStatus": {
+        "unknown": "Test edilmedi",
+        "healthy": "Düzgün çalışıyor",
+        "degraded": "İlgi gerekiyor"
+      },
+      "event": {
+        "state_change": "Değişiklik",
+        "synthetic_test": "Simülasyon testi",
+        "refused": "Reddedildi"
+      },
+      "outcome": {
+        "ok": "Başarılı",
+        "failed": "Başarısız"
+      },
+      "controls": {
+        "noActions": "Kullanılabilir işlem yok.",
+        "credentialRefLabel": "Kimlik bilgisi referans adı",
+        "credentialRefPlaceholder": "ör. twilio_prod_account",
+        "credentialRefHelp": "Güvenli biçimde saklanan kimlik bilgisinin yalnızca adını girin, gizli değeri asla girmeyin.",
+        "connectSandbox": "Test ortamını bağla",
+        "requestActivation": "Etkinleştirme iste",
+        "test": "Simülasyon testini çalıştır",
+        "disable": "Devre dışı bırak",
+        "disconnect": "Bağlantıyı kes",
+        "confirm": "Onaylıyorum",
+        "saved": "Kaydedildi.",
+        "testPassed": "Simülasyon testi başarılı oldu.",
+        "testFailed": "Simülasyon testi başarısız oldu: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Önce bir işletme seçin.",
+          "UNAVAILABLE": "Entegrasyonlar şu anda kullanılamıyor.",
+          "INVALID": "Değerleri kontrol edip tekrar deneyin.",
+          "SECRET_SHAPED": "Bu, gizli bir değere benziyor. Yalnızca saklanan kimlik bilgisinin adını girin.",
+          "NOT_ALLOWED": "Mevcut durumda bu değişikliğe izin verilmiyor.",
+          "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
+          "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+        },
+        "reason": {
+          "SANDBOX_OK": "test ortamı çalışıyor",
+          "NOT_CONNECTED": "bağlı değil",
+          "REAL_PROVIDER_TEST_DISABLED": "gerçek sağlayıcıyı test etme devre dışı",
+          "SANDBOX_NOT_SUPPORTED": "bu sağlayıcı için test ortamı yok",
+          "UNKNOWN": "bilinmiyor"
+        }
+      }
     }
   },
   "messaging": {

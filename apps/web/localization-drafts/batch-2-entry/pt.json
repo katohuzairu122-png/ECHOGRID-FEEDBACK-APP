@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "O progresso deste cliente não pôde ser recalculado com segurança, então a compra não foi revertida. Em vez disso, ajuste os pontos manualmente.",
         "FAILED": "Não foi possível reverter a compra. Nada mudou. Tente novamente."
       }
+    },
+    "integrationsCentre": {
+      "title": "Integrações",
+      "subtitle": "Conecte serviços ao seu programa de fidelidade. Aqui, as conexões apenas usam o ambiente de testes ou aguardam aprovação. Nenhum provedor real é contatado.",
+      "unavailable": "As integrações não estão disponíveis no momento.",
+      "realProvidersOff": "Os provedores reais estão desativados. Conexões de teste e testes simulados nunca contatam um provedor. Somente o proprietário da plataforma pode ativar um provedor pago.",
+      "paid": "Provedor pago",
+      "free": "Sem taxa do provedor",
+      "sendsMessages": "Envia mensagens",
+      "blockedMoney": "Movimenta dinheiro",
+      "none": "Nenhum",
+      "credentialRef": "Referência à credencial",
+      "health": "Estado operacional",
+      "recentFailures": "Falhas nos últimos 30 dias",
+      "moneyBlocked": "Esta integração não está disponível.",
+      "historyTitle": "Histórico recente",
+      "state": {
+        "not_connected": "Não conectada",
+        "sandbox": "Ambiente de testes",
+        "pending_owner_activation": "Aguardando ativação pelo proprietário",
+        "active": "Ativa",
+        "disabled": "Desativada"
+      },
+      "healthStatus": {
+        "unknown": "Não testada",
+        "healthy": "Funcionando bem",
+        "degraded": "Precisa de atenção"
+      },
+      "event": {
+        "state_change": "Alteração",
+        "synthetic_test": "Teste simulado",
+        "refused": "Recusado"
+      },
+      "outcome": {
+        "ok": "Bem-sucedido",
+        "failed": "Falhou"
+      },
+      "controls": {
+        "noActions": "Nenhuma ação disponível.",
+        "credentialRefLabel": "Nome da referência da credencial",
+        "credentialRefPlaceholder": "ex.: twilio_prod_account",
+        "credentialRefHelp": "Informe apenas o nome da credencial guardada com segurança, nunca o valor secreto.",
+        "connectSandbox": "Conectar ambiente de testes",
+        "requestActivation": "Solicitar ativação",
+        "test": "Executar teste simulado",
+        "disable": "Desativar",
+        "disconnect": "Desconectar",
+        "confirm": "Confirmo",
+        "saved": "Alteração salva.",
+        "testPassed": "O teste simulado foi bem-sucedido.",
+        "testFailed": "O teste simulado falhou: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Escolha uma empresa primeiro.",
+          "UNAVAILABLE": "As integrações não estão disponíveis no momento.",
+          "INVALID": "Confira os valores e tente novamente.",
+          "SECRET_SHAPED": "Isso parece ser um segredo. Informe apenas o nome da credencial armazenada.",
+          "NOT_ALLOWED": "Esta alteração não é permitida no estado atual.",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        },
+        "reason": {
+          "SANDBOX_OK": "o ambiente de testes está funcionando",
+          "NOT_CONNECTED": "não há conexão",
+          "REAL_PROVIDER_TEST_DISABLED": "os testes com provedores reais estão desativados",
+          "SANDBOX_NOT_SUPPORTED": "não há ambiente de testes para este provedor",
+          "UNKNOWN": "desconhecido"
+        }
+      }
     }
   },
   "messaging": {

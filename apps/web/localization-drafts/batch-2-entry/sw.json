@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "Maendeleo ya mteja huyu hayawezi kuhesabiwa upya kwa usalama, kwa hivyo rekodi haikubatilishwa. Badala yake rekebisha pointi mwenyewe.",
         "FAILED": "Rekodi ya ununuzi haikuweza kubatilishwa. Hakuna kilichobadilishwa. Jaribu tena."
       }
+    },
+    "integrationsCentre": {
+      "title": "Miunganisho",
+      "subtitle": "Unganisha huduma na mpango wako wa uaminifu. Miunganisho hapa ni ya majaribio tu au bado inasubiri; hakuna mawasiliano na mtoa huduma halisi.",
+      "unavailable": "Miunganisho haipatikani kwa sasa.",
+      "realProvidersOff": "Watoa huduma halisi wamezimwa. Miunganisho ya mazingira ya majaribio na majaribio ya kuigiza hayawasiliani na mtoa huduma yeyote. Ni mmiliki wa jukwaa tu anayeweza kuwasha mtoa huduma anayetoza ada.",
+      "paid": "Mtoa huduma anatoza ada",
+      "free": "Hakuna ada ya mtoa huduma",
+      "sendsMessages": "Hutuma ujumbe",
+      "blockedMoney": "Huhamisha fedha",
+      "none": "Hakuna",
+      "credentialRef": "Rejeleo la taarifa ya uthibitishaji",
+      "health": "Hali ya utendaji",
+      "recentFailures": "Hitilafu katika siku 30 zilizopita",
+      "moneyBlocked": "Muunganisho huu haupatikani.",
+      "historyTitle": "Historia ya hivi karibuni",
+      "state": {
+        "not_connected": "Haijaunganishwa",
+        "sandbox": "Mazingira ya majaribio",
+        "pending_owner_activation": "Inasubiri mmiliki aiwashe",
+        "active": "Inatumika",
+        "disabled": "Imezimwa"
+      },
+      "healthStatus": {
+        "unknown": "Haijajaribiwa",
+        "healthy": "Inafanya kazi vizuri",
+        "degraded": "Inahitaji uangalizi"
+      },
+      "event": {
+        "state_change": "Badiliko",
+        "synthetic_test": "Jaribio la kuigiza",
+        "refused": "Imekataliwa"
+      },
+      "outcome": {
+        "ok": "Imefaulu",
+        "failed": "Imeshindwa"
+      },
+      "controls": {
+        "noActions": "Hakuna vitendo vinavyopatikana.",
+        "credentialRefLabel": "Jina la rejeleo la taarifa ya uthibitishaji",
+        "credentialRefPlaceholder": "mf. twilio_prod_account",
+        "credentialRefHelp": "Ingiza jina tu la taarifa ya uthibitishaji iliyohifadhiwa kwa usalama; kamwe usiingize siri yenyewe.",
+        "connectSandbox": "Unganisha mazingira ya majaribio",
+        "requestActivation": "Omba uanzishaji",
+        "test": "Endesha jaribio la kuigiza",
+        "disable": "Zima",
+        "disconnect": "Tenganisha",
+        "confirm": "Ninathibitisha",
+        "saved": "Imehifadhiwa.",
+        "testPassed": "Jaribio la kuigiza limefaulu.",
+        "testFailed": "Jaribio la kuigiza limeshindwa: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Miunganisho haipatikani kwa sasa.",
+          "INVALID": "Kagua taarifa ulizoingiza kisha ujaribu tena.",
+          "SECRET_SHAPED": "Hii inaonekana kuwa siri. Ingiza jina tu la taarifa ya uthibitishaji iliyohifadhiwa.",
+          "NOT_ALLOWED": "Mabadiliko hayo hayaruhusiwi katika hali ya sasa.",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        },
+        "reason": {
+          "SANDBOX_OK": "mazingira ya majaribio yanafanya kazi",
+          "NOT_CONNECTED": "haijaunganishwa",
+          "REAL_PROVIDER_TEST_DISABLED": "majaribio ya mtoa huduma halisi yamezimwa",
+          "SANDBOX_NOT_SUPPORTED": "hakuna mazingira ya majaribio kwa mtoa huduma huyu",
+          "UNKNOWN": "haijulikani"
+        }
+      }
     }
   },
   "messaging": {

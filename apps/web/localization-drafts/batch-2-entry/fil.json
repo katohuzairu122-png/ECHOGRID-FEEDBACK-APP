@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "Hindi ligtas na kalkulahin muli ang progreso ng customer na ito, kaya hindi binaligtad ang tala. Manu-manong isaayos ang mga puntos sa halip.",
         "FAILED": "Hindi nabaligtad ang tala ng pagbili. Walang binago. Subukan ulit."
       }
+    },
+    "integrationsCentre": {
+      "title": "Mga integrasyon",
+      "subtitle": "Ikonekta ang mga serbisyo sa loyalty program mo. Ang mga koneksyon dito ay para lang sa sandbox o nakabinbin pa. Walang totoong provider na kokontakin.",
+      "unavailable": "Hindi magagamit ang mga integrasyon sa ngayon.",
+      "realProvidersOff": "Naka-off ang mga totoong provider. Hindi kumokontak ng provider ang mga koneksyon sa sandbox at mga simulasyon. Ang may-ari lang ng platform ang makakapag-activate ng provider na may bayad.",
+      "paid": "Provider na may bayad",
+      "free": "Walang singil ang provider",
+      "sendsMessages": "Nagpapadala ng mensahe",
+      "blockedMoney": "Naglilipat ng pera",
+      "none": "Wala",
+      "credentialRef": "Sanggunian sa kredensiyal",
+      "health": "Kalagayan ng serbisyo",
+      "recentFailures": "Mga pagkabigo nitong nakaraang 30 araw",
+      "moneyBlocked": "Hindi magagamit ang integrasyong ito.",
+      "historyTitle": "Kamakailang kasaysayan",
+      "state": {
+        "not_connected": "Hindi nakakonekta",
+        "sandbox": "Kapaligirang pansubok",
+        "pending_owner_activation": "Naghihintay ng pag-activate ng may-ari",
+        "active": "Aktibo",
+        "disabled": "Hindi pinagana"
+      },
+      "healthStatus": {
+        "unknown": "Hindi pa nasubok",
+        "healthy": "Maayos ang takbo",
+        "degraded": "Kailangan ng atensyon"
+      },
+      "event": {
+        "state_change": "Pagbabago",
+        "synthetic_test": "Simulasyon",
+        "refused": "Tinanggihan"
+      },
+      "outcome": {
+        "ok": "Tagumpay",
+        "failed": "Nabigo"
+      },
+      "controls": {
+        "noActions": "Walang magagamit na aksyon.",
+        "credentialRefLabel": "Pangalan ng sanggunian sa kredensiyal",
+        "credentialRefPlaceholder": "hal. twilio_prod_account",
+        "credentialRefHelp": "Ilagay lang ang pangalan ng kredensiyal na ligtas na nakaimbak, hindi kailanman ang mismong sikreto.",
+        "connectSandbox": "Ikonekta ang sandbox",
+        "requestActivation": "Humiling ng pag-activate",
+        "test": "Patakbuhin ang simulasyon",
+        "disable": "I-disable",
+        "disconnect": "Alisin ang koneksyon",
+        "confirm": "Kinukumpirma ko",
+        "saved": "Na-save.",
+        "testPassed": "Pumasa ang simulasyon.",
+        "testFailed": "Nabigo ang simulasyon: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi magagamit ang mga integrasyon sa ngayon.",
+          "INVALID": "Suriin ang mga inilagay at subukan ulit.",
+          "SECRET_SHAPED": "Mukhang sikreto ang inilagay. Pangalan lang ng nakaimbak na kredensiyal ang ilagay.",
+          "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa kasalukuyang kalagayan.",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        },
+        "reason": {
+          "SANDBOX_OK": "gumagana ang sandbox",
+          "NOT_CONNECTED": "hindi nakakonekta",
+          "REAL_PROVIDER_TEST_DISABLED": "hindi pinapagana ang pagsubok sa totoong provider",
+          "SANDBOX_NOT_SUPPORTED": "walang sandbox para sa provider na ito",
+          "UNKNOWN": "hindi alam"
+        }
+      }
     }
   },
   "messaging": {

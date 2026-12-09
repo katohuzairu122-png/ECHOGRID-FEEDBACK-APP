@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "Progres pelanggan ini tidak dapat dihitung ulang dengan aman, sehingga catatan pembelian tidak dibalik. Sesuaikan poin secara manual sebagai gantinya.",
         "FAILED": "Catatan pembelian tidak dapat dibalik. Tidak ada yang diubah. Coba lagi."
       }
+    },
+    "integrationsCentre": {
+      "title": "Integrasi",
+      "subtitle": "Hubungkan layanan ke program loyalitas Anda. Koneksi di sini hanya untuk lingkungan uji atau masih menunggu. Tidak ada penyedia sungguhan yang dihubungi.",
+      "unavailable": "Integrasi tidak tersedia saat ini.",
+      "realProvidersOff": "Penyedia sungguhan dinonaktifkan. Koneksi lingkungan uji dan pengujian simulasi tidak pernah menghubungi penyedia. Hanya pemilik platform yang dapat mengaktifkan penyedia berbayar.",
+      "paid": "Penyedia berbayar",
+      "free": "Tanpa biaya penyedia",
+      "sendsMessages": "Mengirim pesan",
+      "blockedMoney": "Memindahkan uang",
+      "none": "Tidak ada",
+      "credentialRef": "Referensi kredensial",
+      "health": "Status operasional",
+      "recentFailures": "Kegagalan dalam 30 hari terakhir",
+      "moneyBlocked": "Integrasi ini tidak tersedia.",
+      "historyTitle": "Riwayat terbaru",
+      "state": {
+        "not_connected": "Belum terhubung",
+        "sandbox": "Lingkungan uji",
+        "pending_owner_activation": "Menunggu aktivasi pemilik",
+        "active": "Aktif",
+        "disabled": "Dinonaktifkan"
+      },
+      "healthStatus": {
+        "unknown": "Belum diuji",
+        "healthy": "Berfungsi baik",
+        "degraded": "Perlu perhatian"
+      },
+      "event": {
+        "state_change": "Perubahan",
+        "synthetic_test": "Pengujian simulasi",
+        "refused": "Ditolak"
+      },
+      "outcome": {
+        "ok": "Berhasil",
+        "failed": "Gagal"
+      },
+      "controls": {
+        "noActions": "Tidak ada tindakan yang tersedia.",
+        "credentialRefLabel": "Nama referensi kredensial",
+        "credentialRefPlaceholder": "misalnya twilio_prod_account",
+        "credentialRefHelp": "Masukkan hanya nama kredensial yang disimpan dengan aman, jangan pernah memasukkan nilai rahasianya.",
+        "connectSandbox": "Hubungkan lingkungan uji",
+        "requestActivation": "Ajukan aktivasi",
+        "test": "Jalankan pengujian simulasi",
+        "disable": "Nonaktifkan",
+        "disconnect": "Putuskan koneksi",
+        "confirm": "Saya mengonfirmasi",
+        "saved": "Tersimpan.",
+        "testPassed": "Pengujian simulasi berhasil.",
+        "testFailed": "Pengujian simulasi gagal: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+          "UNAVAILABLE": "Integrasi tidak tersedia saat ini.",
+          "INVALID": "Periksa isian dan coba lagi.",
+          "SECRET_SHAPED": "Isian ini tampak seperti nilai rahasia. Masukkan hanya nama kredensial yang tersimpan.",
+          "NOT_ALLOWED": "Perubahan tersebut tidak diizinkan dalam keadaan saat ini.",
+          "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
+          "FAILED": "Terjadi kesalahan. Coba lagi."
+        },
+        "reason": {
+          "SANDBOX_OK": "lingkungan uji berfungsi",
+          "NOT_CONNECTED": "tidak terhubung",
+          "REAL_PROVIDER_TEST_DISABLED": "pengujian penyedia sungguhan dinonaktifkan",
+          "SANDBOX_NOT_SUPPORTED": "penyedia ini tidak memiliki lingkungan uji",
+          "UNKNOWN": "tidak diketahui"
+        }
+      }
     }
   },
   "messaging": {

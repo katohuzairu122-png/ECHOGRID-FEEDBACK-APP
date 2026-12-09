@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "无法安全地重新计算此客户的进度，因此未冲销购买记录。请改为手动调整积分。",
         "FAILED": "无法冲销购买记录，未进行任何更改。请重试。"
       }
+    },
+    "integrationsCentre": {
+      "title": "集成",
+      "subtitle": "将服务连接到您的忠诚度计划。此处仅支持沙盒连接或待处理的连接，不会联系任何真实服务提供商。",
+      "unavailable": "集成功能暂不可用。",
+      "realProvidersOff": "真实服务提供商已停用。沙盒连接和模拟测试绝不会联系服务提供商；只有平台所有者可以启用付费服务提供商。",
+      "paid": "付费服务提供商",
+      "free": "服务提供商不收费",
+      "sendsMessages": "发送消息",
+      "blockedMoney": "划转资金",
+      "none": "无",
+      "credentialRef": "凭据引用",
+      "health": "运行状况",
+      "recentFailures": "最近 30 天的失败次数",
+      "moneyBlocked": "此集成不可用。",
+      "historyTitle": "近期记录",
+      "state": {
+        "not_connected": "未连接",
+        "sandbox": "沙盒环境",
+        "pending_owner_activation": "等待平台所有者启用",
+        "active": "已启用",
+        "disabled": "已停用"
+      },
+      "healthStatus": {
+        "unknown": "未测试",
+        "healthy": "运行正常",
+        "degraded": "需要关注"
+      },
+      "event": {
+        "state_change": "变更",
+        "synthetic_test": "模拟测试",
+        "refused": "已拒绝"
+      },
+      "outcome": {
+        "ok": "成功",
+        "failed": "失败"
+      },
+      "controls": {
+        "noActions": "没有可用操作。",
+        "credentialRefLabel": "凭据引用名称",
+        "credentialRefPlaceholder": "例如 twilio_prod_account",
+        "credentialRefHelp": "仅输入已安全存储的凭据名称，切勿输入密钥等机密值。",
+        "connectSandbox": "连接沙盒",
+        "requestActivation": "申请启用",
+        "test": "运行模拟测试",
+        "disable": "停用",
+        "disconnect": "断开连接",
+        "confirm": "我确认",
+        "saved": "已保存。",
+        "testPassed": "模拟测试已通过。",
+        "testFailed": "模拟测试失败：{reason}。",
+        "error": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "集成功能暂不可用。",
+          "INVALID": "请检查输入后重试。",
+          "SECRET_SHAPED": "该值看起来是机密信息。请只输入已存储的凭据名称。",
+          "NOT_ALLOWED": "当前状态不允许此更改。",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        },
+        "reason": {
+          "SANDBOX_OK": "沙盒运行正常",
+          "NOT_CONNECTED": "未连接",
+          "REAL_PROVIDER_TEST_DISABLED": "已禁用真实服务提供商测试",
+          "SANDBOX_NOT_SUPPORTED": "此服务提供商没有沙盒环境",
+          "UNKNOWN": "未知"
+        }
+      }
     }
   },
   "messaging": {

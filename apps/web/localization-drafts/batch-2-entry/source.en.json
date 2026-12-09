@@ -2405,6 +2405,74 @@
         "CANNOT_REPRODUCE": "This customer's progress cannot be recalculated safely, so the purchase was not reversed. Adjust points manually instead.",
         "FAILED": "The purchase could not be reversed. Nothing was changed. Try again."
       }
+    },
+    "integrationsCentre": {
+      "title": "Integrations",
+      "subtitle": "Connect services to your loyalty programme. Connections here are sandbox or pending only; nothing contacts a real provider.",
+      "unavailable": "Integrations are not available right now.",
+      "realProvidersOff": "Real providers are switched off. Sandbox connections and synthetic tests never contact a provider; a paid provider can only be activated by the platform Owner.",
+      "paid": "Paid provider",
+      "free": "No provider fee",
+      "sendsMessages": "Sends messages",
+      "blockedMoney": "Moves money",
+      "none": "None",
+      "credentialRef": "Credential reference",
+      "health": "Health",
+      "recentFailures": "Failures in the last 30 days",
+      "moneyBlocked": "This integration is not available.",
+      "historyTitle": "Recent history",
+      "state": {
+        "not_connected": "Not connected",
+        "sandbox": "Sandbox",
+        "pending_owner_activation": "Waiting for Owner activation",
+        "active": "Active",
+        "disabled": "Disabled"
+      },
+      "healthStatus": {
+        "unknown": "Not tested",
+        "healthy": "Healthy",
+        "degraded": "Needs attention"
+      },
+      "event": {
+        "state_change": "Change",
+        "synthetic_test": "Synthetic test",
+        "refused": "Refused"
+      },
+      "outcome": {
+        "ok": "OK",
+        "failed": "Failed"
+      },
+      "controls": {
+        "noActions": "No actions available.",
+        "credentialRefLabel": "Credential reference name",
+        "credentialRefPlaceholder": "e.g. twilio_prod_account",
+        "credentialRefHelp": "Enter the NAME of a credential stored securely, never the secret itself.",
+        "connectSandbox": "Connect sandbox",
+        "requestActivation": "Request activation",
+        "test": "Run synthetic test",
+        "disable": "Disable",
+        "disconnect": "Disconnect",
+        "confirm": "I confirm",
+        "saved": "Saved.",
+        "testPassed": "The synthetic test passed.",
+        "testFailed": "The synthetic test failed: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Choose a business first.",
+          "UNAVAILABLE": "Integrations are not available right now.",
+          "INVALID": "Check the values and try again.",
+          "SECRET_SHAPED": "That looks like a secret. Enter only the name of a stored credential.",
+          "NOT_ALLOWED": "That change is not allowed from the current state.",
+          "CONFIRM_REQUIRED": "Tick the confirmation first.",
+          "FAILED": "Something went wrong. Try again."
+        },
+        "reason": {
+          "SANDBOX_OK": "sandbox is working",
+          "NOT_CONNECTED": "not connected",
+          "REAL_PROVIDER_TEST_DISABLED": "testing a real provider is disabled",
+          "SANDBOX_NOT_SUPPORTED": "no sandbox for this provider",
+          "UNKNOWN": "unknown"
+        }
+      }
     }
   },
   "messaging": {

@@ -55,6 +55,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'loyalty.integrationsCentre.recentFailures',
   'loyalty.purchases.form.reasonHint',
   'loyalty.purchases.errors.REASON_REQUIRED',
   'loyalty.rfmSegments.form.monetaryBounds',
@@ -87,6 +88,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.integrationsCentre.controls.testFailed', ['reason']],
   ['loyalty.purchases.impact.points', 'purchaseTakeBack'],
   ['loyalty.purchases.impact.shortfall', 'purchaseImpactShortfall'],
   ['loyalty.purchases.result.points', 'purchaseTakenBack'],
@@ -445,6 +447,10 @@ export function validateDraft(locale, draft, source) {
         (text.match(/\bCtrl\/Cmd\b/gu)?.length ?? 0) !== 1)) {
         errors.push(`${locale}:${key}: keyboard shortcut changed`);
       }
+      if (key === 'loyalty.integrationsCentre.controls.credentialRefPlaceholder' && [original, value].some((text) =>
+        (text.match(/(?<![A-Za-z0-9_-])twilio_prod_account(?![A-Za-z0-9_-])/gu)?.length ?? 0) !== 1)) {
+        errors.push(`${locale}:${key}: credential reference example changed`);
+      }
       const installReferences = deviceReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
@@ -521,6 +527,7 @@ export function readEntryReview() {
     communicationsCentre: messages.loyalty.communicationsCentre,
     rfmSegments: messages.loyalty.rfmSegments,
     purchases: messages.loyalty.purchases,
+    integrationsCentre: messages.loyalty.integrationsCentre,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
@@ -608,6 +615,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
   function sampleCopy(key, value) {
     const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
+    if (prefix === 'loyalty.integrationsCentre' && key === 'controls.credentialRefPlaceholder') {
+      sample = sample.replace('twilio_prod_account', '<bdi dir="ltr">twilio_prod_account</bdi>');
+    }
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
     if (prefix === 'loyalty.programmes.form' && key === 'missionKeyHint') {
       sample = sample.replace('three-in-seven', '<bdi dir="ltr">three-in-seven</bdi>');
@@ -702,6 +712,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
         if (prefix === 'loyalty.rfmSegments' && arg === 'segment') labels.segment = messages.segment.loyal;
+        if (prefix === 'loyalty.integrationsCentre' && arg === 'reason') labels.reason = messages.controls.reason.SANDBOX_NOT_SUPPORTED;
         if ((prefix === 'feedback.staff' || prefix === 'loyalty.rfmSegments' || prefix === 'loyalty.purchases') && arg === 'date') {
           labels.date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
             .format(new Date('2030-01-15T00:00:00Z'));
@@ -896,6 +907,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.communicationsCentre, 'loyalty.communicationsCentre', 'data-loyalty-communications-copy', draft.loyalty.communicationsCentre.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.rfmSegments, 'loyalty.rfmSegments', 'data-loyalty-rfm-copy', draft.loyalty.rfmSegments.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.purchases, 'loyalty.purchases', 'data-loyalty-purchases-copy', draft.loyalty.purchases.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.integrationsCentre, 'loyalty.integrationsCentre', 'data-loyalty-integrations-copy', draft.loyalty.integrationsCentre.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}
