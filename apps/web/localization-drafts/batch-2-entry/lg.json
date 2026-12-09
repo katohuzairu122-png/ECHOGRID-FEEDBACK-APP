@@ -1265,31 +1265,33 @@
           "rate_limited": "Ogezezzaako emirundi mingi nnyo. Gezaako nate oluvannyuma.",
           "unavailable": "Kino tekisoboka kati. Gezaako nate oluvannyuma."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Obubaka bw’ebirabo",
+        "title": "Okutegeezebwa ku birabo",
+        "description": "Ebirabo, obubonero ne sitampu okuva mu bizinensi zo.",
+        "kinds": {
+          "points_received": "Obubonero bufuniddwa.",
+          "stamp_received": "Sitampu efuniddwa.",
+          "reward_received": "Ekirabo kifuniddwa.",
+          "reward_redeemed": "Ekirabo kikozeseddwa bulungi."
+        },
+        "points": "Obubonero {points}",
+        "unread": "Kipya",
+        "markAllRead": "Laga byonna nga bisomeddwa",
+        "actionError": "Tekisobose kukyusa. Ddamu ogezeeko.",
+        "emptyTitle": "Tewali kutegeezebwa kwa birabo kati",
+        "emptyDescription": "Bw’ofuna obubonero, sitampu oba ebirabo, oba okozesa ekirabo, kijja kulabika wano.",
+        "emptyPage": "Tewali kutegeezebwa ku lupapula luno.",
+        "pages": "Empapula z’okutegeezebwa",
+        "newest": "Ebisinga obupya",
+        "older": "Okutegeezebwa okw’edda",
+        "loadErrorTitle": "Okutegeezebwa tekusobodde kuggyibwa",
+        "loadErrorDescription": "Kino kizibu kya kaseera buseera. Ddamu ogezeeko mu kaseera katono.",
+        "retry": "Gezaako nate"
       }
     },
     "staff": {
-      "title": "Obwesigwa bwa bakasitoma",
-      "subnav": {
-        "accounts": "Akawunti",
-        "tiers": "Emitendera",
-        "rewards": "Ebirabo",
-        "redeem": "Kakasa okutwala ekirabo",
-        "settings": "Enteekateeka",
-        "navigationLabel": "Ebitundu by'obwesigwa bwa bakasitoma",
-        "customerQr": "Koodi ya QR eya kasitoma",
-        "settlements": "Okutereeza empeera ezitali nnyunge",
-        "programme": "Enteekateeka y'obwesigwa",
-        "purchases": "Ebyaguliddwa",
-        "card": "Kaadi",
-        "customers": "Bakasitoma",
-        "automation": "Emirimu egyekola gyokka",
-        "kiosks": "Ebifo eby'okuweereza wekka",
-        "segments": "Ebibiina bya bakasitoma",
-        "analytics": "Okwekenneenya ebibalo",
-        "communications": "Empuliziganya",
-        "integrations": "Okuyunga enkola",
-        "cashiers": "Abakozi abali ku kaunta"
-      },
       "serve": {
         "title": "Weereza bakasitoma",
         "subtitle": "Sikaani koodi ya QR eya kasitoma, oluvannyuma olonde ky’onookola. Okusikaani kwokka tekuwa bubonero era tekukozesa mpeera.",
@@ -1338,15 +1340,12 @@
           "amount": "Omuwendo gw’ebiguliddwa",
           "confirmPurchase": "Kakasa okugula okukebereddwa",
           "noPurchase": "Okugula tekusobola kuwandiikibwa ku bwammemba buno.",
-          "redemptionNote": "Okwawa empeera kwetaaga koodi ya QR eya kasitoma. Gisikaane okukozesa empeera.",
-          "done": "Ekikolwa kiwedde. Ddamu onoonye kasitoma nga tonnakola kirala."
+          "redemptionNote": "Okwawa empeera kwetaaga koodi ya QR eya kasitoma. Gisikaane okukozesa empeera."
         },
         "cashierAppLink": "App ya kasiya: ggulawo oba giteeke, entuula n’akawunti za kasiya",
         "card": {
           "add": "Yongerako",
           "redeem": "Kozesa empeera",
-          "actionCompleted": "Ekikolwa kiwedde. Kaadi ezze buggya. Ddamu osikaani koodi ya QR nga tonnawandiika kugula kulala.",
-          "refreshRequired": "Ekikolwa kiwedde, naye kaadi tesobodde kuzibwa buggya. Ddamu osikaani olabe obubonero obuliwo kati.",
           "title": "Kaadi ya mmemba",
           "points": "Obubonero obuliwo",
           "visits": "Enfunda z’okukyalira",
@@ -1400,6 +1399,35 @@
         "confirming": "Tukakasa…",
         "confirmHandoff": "Kakasa nti empeera eweereddwayo",
         "confirmError": "Okukozesa empeera kuno tekusobodde kukakasibwa."
+      },
+      "confirmation": {
+        "rewarded": "Ekirabo kiweereddwa bulungi",
+        "redeemed": "Ekirabo kikozeseddwa bulungi",
+        "cardUpdated": "Kaadi y’omuguzi ekyusiddwa.",
+        "cardPending": "Kaadi y’omuguzi egenda kukyusibwa mangu.",
+        "done": "Kiwedde"
+      },
+      "title": "Obwesigwa bwa bakasitoma",
+      "subnav": {
+        "accounts": "Akawunti",
+        "tiers": "Emitendera",
+        "rewards": "Ebirabo",
+        "redeem": "Kakasa okutwala ekirabo",
+        "settings": "Enteekateeka",
+        "navigationLabel": "Ebitundu by'obwesigwa bwa bakasitoma",
+        "customerQr": "Koodi ya QR eya kasitoma",
+        "settlements": "Okutereeza empeera ezitali nnyunge",
+        "programme": "Enteekateeka y'obwesigwa",
+        "purchases": "Ebyaguliddwa",
+        "card": "Kaadi",
+        "customers": "Bakasitoma",
+        "automation": "Emirimu egyekola gyokka",
+        "kiosks": "Ebifo eby'okuweereza wekka",
+        "segments": "Ebibiina bya bakasitoma",
+        "analytics": "Okwekenneenya ebibalo",
+        "communications": "Empuliziganya",
+        "integrations": "Okuyunga enkola",
+        "cashiers": "Abakozi abali ku kaunta"
       },
       "accounts": {
         "emptyTitle": "Tewaliiko mmemba wa nteekateeka y'obwesigwa",
@@ -1609,6 +1637,32 @@
         "pause": "Yimiriza pulogulaamu okumala akaseera",
         "resume": "Ddamu okutandika",
         "retire": "Ggalawo ddala"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Gula X, ofune Y ku bwereere",
+          "summary": "Bakasitoma bafuna sitampu emu ku buli kugula okusaanira. Kaadi bw’ejjula, bafuna ekintu eky’obwereere.",
+          "example": "Okugeza: gula kaawa 4, ow’okutaano (5) abeere wa bwereere.",
+          "needs": "Byetaagisa: sitampu ku buli kaadi, empeera y’ekintu eky’obwereere n’amateeka g’okuggwaako kwa sitampu."
+        },
+        "LP-02": {
+          "name": "Obubonero obuteekeddwawo ku buli kugula",
+          "summary": "Buli kugula okusaanira kuwa obubonero bwe bumu, ka kubeere kwa bbeeyi ki.",
+          "example": "Okugeza: buli kugula okusaanira kuwa obubonero 10.",
+          "needs": "Byetaagisa: obubonero ku buli kugula n’omuwendo ogusinga obutono, bwe guba gwetaagisa."
+        },
+        "LP-03": {
+          "name": "Saasaanya ofune obubonero",
+          "summary": "Bakasitoma bafuna obubonero okusinziira ku ssente ze basaasaanya.",
+          "example": "Okugeza: buli 1 KWD esaasaanyiziddwa ewa obubonero 10.",
+          "needs": "Byetaagisa: obubonero ku buli yuniti y’ensimbi."
+        },
+        "LP-04": {
+          "name": "Empeera ez’okutuuka ku biruubirirwa",
+          "summary": "Bakasitoma basobola okufuna empeera bwe batuuka ku kiruubirirwa ky’okugula, okukyala oba okusaasaanya.",
+          "example": "Okugeza: maliriza okukyala okusaanira emirundi 20 osobole okufuna empeera.",
+          "needs": "Byetaagisa: ekika ky’ekiruubirirwa, emitendera egyeyongera n’empeera ku buli mutendera."
+        }
       }
     }
   },

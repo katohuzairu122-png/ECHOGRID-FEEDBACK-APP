@@ -50,6 +50,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  ...['LP-01', 'LP-02', 'LP-03', 'LP-04'].map((id) => `loyalty.programmes.types.${id}.example`),
   'loyalty.staff.tiers.emptyDescription',
   `${customer}.accountDeletion.explanation`,
   `${community}.social.compose.imageHelp`,
@@ -166,6 +167,7 @@ const structuredCopy = new Map([
   ['cashier.dashboard.invitations.createdOn', 'date'],
   ['cashier.dashboard.invitations.expiresOn', 'date'],
   ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
+  [`${customer}.rewardNotifications.points`, 'points'],
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['b2b.engagement.unread', 'countPlural'],
@@ -322,6 +324,7 @@ export function validateDraft(locale, draft, source) {
       if (!validCopy(key, value, locale)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
+      if (key === 'loyalty.programmes.types.LP-03.example' && !/\bKWD\b/u.test(value)) errors.push(`${locale}:${key}: currency example changed`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
       if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
@@ -366,7 +369,7 @@ export function readEntryReview() {
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
     ...Object.fromEntries(['checkin', 'cardQr', 'rewardCard', 'shell', 'accountDeletion'].map((key) => [key, messages.loyalty.customer[key]])),
-    rewardWallet: messages.loyalty.customer.rewardWallet,
+    rewardWallet: messages.loyalty.customer.rewardWallet, rewardNotifications: messages.loyalty.customer.rewardNotifications,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
     community: {
@@ -397,6 +400,7 @@ export function readEntryReview() {
     rewards: messages.loyalty.staff.rewards, rewardActions: messages.loyalty.staff.rewardActions,
     rewardForm: messages.loyalty.staff.rewardForm,
     campaignDashboard: messages.loyalty.staff.campaignDashboard,
+    confirmation: messages.loyalty.staff.confirmation,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   }, programmes: {
@@ -406,6 +410,7 @@ export function readEntryReview() {
     configure: messages.loyalty.programmes.configure, cards: messages.loyalty.programmes.cards,
     status: messages.loyalty.programmes.status, active: messages.loyalty.programmes.active,
     others: messages.loyalty.programmes.others, actions: messages.loyalty.programmes.actions,
+    types: Object.fromEntries(['LP-01', 'LP-02', 'LP-03', 'LP-04'].map((id) => [id, messages.loyalty.programmes.types[id]])),
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -715,7 +720,11 @@ export function renderEntryPreview(dossiers) {
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
-      <hr>${renderReviewCopy(draft.loyalty.programmes, 'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale)}
+      <hr>${renderReviewCopy(
+        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => key !== 'types')),
+        'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale,
+      )}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.types, 'loyalty.programmes.types', 'data-loyalty-programme-types-copy', draft.loyalty.programmes.cards.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

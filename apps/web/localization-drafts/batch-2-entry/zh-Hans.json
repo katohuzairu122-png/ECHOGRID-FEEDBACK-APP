@@ -1265,31 +1265,33 @@
           "rate_limited": "尝试次数过多。请稍后重试。",
           "unavailable": "此操作目前不可用。请稍后重试。"
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "奖励提醒",
+        "title": "奖励通知",
+        "description": "来自您的商家的奖励、积分和印章。",
+        "kinds": {
+          "points_received": "已收到积分。",
+          "stamp_received": "已收到印章。",
+          "reward_received": "已收到奖励。",
+          "reward_redeemed": "兑换成功。"
+        },
+        "points": "{points} 积分",
+        "unread": "新",
+        "markAllRead": "全部标为已读",
+        "actionError": "无法更新，请重试。",
+        "emptyTitle": "暂无奖励通知",
+        "emptyDescription": "当您收到积分、印章或奖励，或兑换奖励时，会显示在这里。",
+        "emptyPage": "此页没有通知。",
+        "pages": "通知分页",
+        "newest": "最新",
+        "older": "较早的通知",
+        "loadErrorTitle": "无法加载通知",
+        "loadErrorDescription": "这是暂时的问题，请稍后再试。",
+        "retry": "重试"
       }
     },
     "staff": {
-      "title": "会员忠诚度",
-      "subnav": {
-        "accounts": "账户",
-        "tiers": "等级",
-        "rewards": "奖励",
-        "redeem": "确认核销",
-        "settings": "设置",
-        "navigationLabel": "忠诚度功能分区",
-        "customerQr": "客户二维码",
-        "settlements": "未关联奖励的结算",
-        "programme": "忠诚度计划",
-        "purchases": "购买记录",
-        "card": "会员卡",
-        "customers": "客户",
-        "automation": "自动化",
-        "kiosks": "自助终端",
-        "segments": "客户分组",
-        "analytics": "数据分析",
-        "communications": "沟通",
-        "integrations": "系统集成",
-        "cashiers": "收银员"
-      },
       "serve": {
         "title": "服务顾客",
         "subtitle": "扫描顾客的二维码，然后选择要执行的操作。仅扫描不会发放积分，也不会核销奖励。",
@@ -1338,15 +1340,12 @@
           "amount": "消费金额",
           "confirmPurchase": "确认已核验的消费",
           "noPurchase": "此会员资格不支持记录消费。",
-          "redemptionNote": "交付奖励需要顾客的二维码。请扫描后核销奖励。",
-          "done": "操作已完成。如需执行其他操作，请重新查找顾客。"
+          "redemptionNote": "交付奖励需要顾客的二维码。请扫描后核销奖励。"
         },
         "cashierAppLink": "收银应用：打开或安装、登录会话和收银员账号",
         "card": {
           "add": "添加",
           "redeem": "兑换",
-          "actionCompleted": "操作已完成，会员卡已更新。记录下一笔消费前，请重新扫描二维码。",
-          "refreshRequired": "操作已完成，但无法更新会员卡。请重新扫描以查看当前余额。",
           "title": "会员卡",
           "points": "积分余额",
           "visits": "到店次数",
@@ -1400,6 +1399,35 @@
         "confirming": "正在确认…",
         "confirmHandoff": "确认交付",
         "confirmError": "无法确认此次核销。"
+      },
+      "confirmation": {
+        "rewarded": "奖励发放成功",
+        "redeemed": "兑换成功",
+        "cardUpdated": "顾客卡已更新。",
+        "cardPending": "顾客卡即将更新。",
+        "done": "完成"
+      },
+      "title": "会员忠诚度",
+      "subnav": {
+        "accounts": "账户",
+        "tiers": "等级",
+        "rewards": "奖励",
+        "redeem": "确认核销",
+        "settings": "设置",
+        "navigationLabel": "忠诚度功能分区",
+        "customerQr": "客户二维码",
+        "settlements": "未关联奖励的结算",
+        "programme": "忠诚度计划",
+        "purchases": "购买记录",
+        "card": "会员卡",
+        "customers": "客户",
+        "automation": "自动化",
+        "kiosks": "自助终端",
+        "segments": "客户分组",
+        "analytics": "数据分析",
+        "communications": "沟通",
+        "integrations": "系统集成",
+        "cashiers": "收银员"
       },
       "accounts": {
         "emptyTitle": "暂无忠诚度计划会员",
@@ -1609,6 +1637,32 @@
         "pause": "暂停计划",
         "resume": "恢复",
         "retire": "永久停用"
+      },
+      "types": {
+        "LP-01": {
+          "name": "买 X 件，送 Y 件",
+          "summary": "每次符合条件的购买可获得一枚印花，集满卡片可获赠一件商品。",
+          "example": "示例：买 4 杯咖啡，第 5 杯免费。",
+          "needs": "所需设置：每张卡的印花数、免费商品奖励和印花过期规则。"
+        },
+        "LP-02": {
+          "name": "每次购买获固定积分",
+          "summary": "每次符合条件的购买都会获得相同积分，不受金额影响。",
+          "example": "示例：每次符合条件的购买可获 10 积分。",
+          "needs": "所需设置：每次购买的积分，以及可选的最低消费金额。"
+        },
+        "LP-03": {
+          "name": "消费赚积分",
+          "summary": "顾客按消费金额的比例累积积分。",
+          "example": "示例：每消费 1 KWD 可获 10 积分。",
+          "needs": "所需设置：每个货币单位对应的积分。"
+        },
+        "LP-04": {
+          "name": "里程碑奖励",
+          "summary": "顾客达到购买、到店或消费目标后可解锁奖励。",
+          "example": "示例：完成 20 次符合条件的到店即可解锁奖励。",
+          "needs": "所需设置：里程碑类型、逐级递增的门槛和各门槛对应的奖励。"
+        }
       }
     }
   },

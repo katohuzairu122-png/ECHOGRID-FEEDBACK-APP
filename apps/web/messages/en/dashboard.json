@@ -313,7 +313,7 @@
   },
   "surveys": {
     "title": "Surveys",
-    "description": "Read-only. Your business surveys and campaigns. Creating, publishing and running campaigns is not available here yet.",
+    "description": "Create, run and review your surveys. Customers answer through your partner survey QR or loyalty card.",
     "surveysHeading": "Surveys",
     "surveysDescription": "Surveys owned by your business.",
     "surveysEmpty": "Your business has no surveys yet.",
@@ -335,6 +335,254 @@
       "active": "Active",
       "paused": "Paused",
       "closed": "Closed"
+    },
+    "nav": {
+      "label": "Surveys sections",
+      "overview": "Overview",
+      "mySurveys": "My Surveys",
+      "templates": "Templates",
+      "distribution": "Distribution",
+      "responses": "Responses",
+      "analytics": "Analytics",
+      "newSurvey": "New survey"
+    },
+    "overview": {
+      "emptyTitle": "No surveys yet",
+      "emptyBody": "Start from a template or build your own. Figures appear here once customers respond.",
+      "startFromTemplate": "Start from a template",
+      "totalSurveys": "Surveys",
+      "activeCampaigns": "Open campaigns",
+      "responses": "Responses",
+      "completionRate": "Completion rate",
+      "satisfaction": "Satisfaction",
+      "recentHeading": "Recent activity",
+      "recentDescription": "The latest completed responses.",
+      "recentEmpty": "No responses yet."
+    },
+    "source": {
+      "direct": "Direct",
+      "business_qr": "Business QR",
+      "customer_qr": "Customer QR",
+      "link": "Link",
+      "staff_assisted": "Staff assisted",
+      "other": "Other"
+    },
+    "mine": {
+      "searchLabel": "Search surveys",
+      "searchPlaceholder": "Survey name",
+      "statusFilter": "Status",
+      "allStatuses": "All statuses",
+      "apply": "Apply",
+      "noMatch": "No surveys match.",
+      "edit": "Edit (new version)",
+      "responsesCount": "{count, plural, one {# response} other {# responses}}",
+      "noPoints": "No points rule",
+      "points": "{points} points per completion"
+    },
+    "lifecycle": {
+      "pause": "Pause",
+      "close": "Close",
+      "open": "Open",
+      "working": "Working…",
+      "confirmClose": "Close “{name}”? This cannot be undone."
+    },
+    "errors": {
+      "invalid": "Some details are not valid. Check the survey and try again.",
+      "forbidden": "You do not have permission to manage surveys.",
+      "conflict": "This action is not allowed in the current state.",
+      "unavailable": "Could not complete this now. Try again.",
+      "noBusiness": "Select a business first."
+    },
+    "audience": {
+      "customer": "Customers",
+      "community_candidate": "Community candidates",
+      "community_member": "Community members",
+      "business_member": "Business members",
+      "general_authenticated_participant": "Any signed-in participant"
+    },
+    "repeat": {
+      "once": "Once ever",
+      "once_per_campaign": "Once per campaign",
+      "repeatable": "Repeatable"
+    },
+    "pickCampaign": "Campaign",
+    "templates": {
+      "description": "Reusable starting points. Pick one, then edit every question before you save.",
+      "questionsCount": "{count, plural, one {# question} other {# questions}}",
+      "use": "Use this template",
+      "satisfaction": {
+        "name": "Customer satisfaction",
+        "description": "A short check on the overall experience.",
+        "questions": {
+          "overall": "How satisfied were you overall?",
+          "staff": "How would you rate our staff?",
+          "again": "Would you visit again?",
+          "comment": "Anything else you would like to tell us?"
+        }
+      },
+      "postVisit": {
+        "name": "After a visit",
+        "description": "Quick feedback right after a purchase.",
+        "questions": {
+          "overall": "How was your visit?",
+          "liked": "What did you like most?",
+          "comment": "How can we improve?"
+        },
+        "options": {
+          "service": "Service",
+          "quality": "Quality",
+          "price": "Price",
+          "atmosphere": "Atmosphere"
+        }
+      },
+      "productFeedback": {
+        "name": "Product feedback",
+        "description": "Understand quality and value.",
+        "questions": {
+          "quality": "How would you rate the quality?",
+          "value": "How would you rate the value for money?",
+          "improve": "What should we improve?"
+        }
+      },
+      "recommend": {
+        "name": "Would you recommend us",
+        "description": "A simple recommendation check.",
+        "questions": {
+          "recommend": "How likely are you to recommend us?",
+          "reason": "What is the main reason for your answer?"
+        }
+      }
+    },
+    "distribution": {
+      "channelsNote": "Share the link or QR below. Customers must be signed in and eligible. Nothing is sent by email, SMS or WhatsApp from this page.",
+      "empty": "No open or draft campaigns to distribute.",
+      "eligibility": "Who can answer",
+      "repeat": "Repeats",
+      "availability": "Availability",
+      "noWindow": "No start or end date",
+      "target": "Response target",
+      "noTarget": "No limit",
+      "progress": "{done} of {target}",
+      "partnerQr": "Shown through the partner survey QR and loyalty card.",
+      "linkOnly": "Reachable by link or QR only.",
+      "notOpen": "Open this campaign first. The link and QR work only while it is open.",
+      "preparing": "Preparing link…",
+      "link": "Survey link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Could not copy",
+      "qrTitle": "QR code for {name}",
+      "qrCaption": "Scan to open the survey"
+    },
+    "responses": {
+      "noCampaigns": "No campaigns yet, so there are no responses.",
+      "privacy": "Responses are anonymous here: no name, phone or email is shown.",
+      "forbidden": "Viewing individual responses needs the survey responses permission.",
+      "empty": "No completed responses yet.",
+      "ref": "Response {ref}",
+      "loadMore": "Load more",
+      "yes": "Yes",
+      "no": "No",
+      "noAnswer": "No answer"
+    },
+    "analytics": {
+      "noCampaigns": "No campaigns yet, so there is nothing to analyse.",
+      "empty": "No one has started this survey yet.",
+      "started": "Started",
+      "completed": "Completed",
+      "rate": "Completion rate",
+      "satisfaction": "Satisfaction",
+      "insightsHeading": "What to look at",
+      "insightsNone": "Not enough responses for a pointer yet.",
+      "insight": {
+        "lowCompletion": "Only {rate}% of people who start finish. Consider fewer or shorter questions.",
+        "lowest": "Lowest-rated question: “{question}” (average {average} of 5).",
+        "topSource": "Most responses came from: {source} ({count})."
+      },
+      "trend": "Responses per day",
+      "trendHint": "Last 30 days.",
+      "noTrend": "No completed responses in the last 30 days.",
+      "sources": "Where responses came from",
+      "perQuestion": "Per question",
+      "perQuestionHint": "Free-text answers are never summarised here; read them under Responses.",
+      "answered": "{count, plural, one {# answer} other {# answers}}",
+      "average": "average {value}"
+    },
+    "builder": {
+      "noPermission": "You need survey management permission to create surveys.",
+      "stepsLabel": "Steps",
+      "steps": {
+        "identity": "Identity",
+        "questions": "Questions",
+        "audience": "Audience",
+        "distribution": "Distribution",
+        "preview": "Preview",
+        "publication": "Publication"
+      },
+      "name": "Internal name",
+      "titleField": "Title customers see",
+      "description": "Description",
+      "purpose": "Purpose (for your team)",
+      "scope": "Branch scope",
+      "allBranches": "All branches",
+      "questionN": "Question {n}",
+      "type": "Type",
+      "types": {
+        "text": "Short text",
+        "textarea": "Long text",
+        "rating": "Rating (1–5)",
+        "single_choice": "Single choice",
+        "multi_choice": "Multiple choice",
+        "boolean": "Yes / No",
+        "number": "Number"
+      },
+      "required": "Required",
+      "options": "Options",
+      "optionsHint": "One option per line.",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "delete": "Delete",
+      "addQuestion": "Add question",
+      "audience": "Who can answer",
+      "repeat": "How often one person can answer",
+      "audienceNote": "Customers must be signed in, eligible and have consented. Purchase-gated partner surveys keep their existing eligibility checks.",
+      "startsAt": "Opens at (optional)",
+      "endsAt": "Closes at (optional)",
+      "maxResponses": "Response target (optional)",
+      "partnerQr": "Also show through the partner survey QR and loyalty card",
+      "channelsNote": "Delivery is by link and QR. Email, SMS and WhatsApp are not sent from here.",
+      "viewport": "Preview size",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "untitled": "Untitled survey",
+      "unnamedQuestion": "Untitled question",
+      "length": "{count} questions · {tier}",
+      "tier": {
+        "short": "short",
+        "standard": "standard",
+        "long": "long"
+      },
+      "previewOk": "No problems found.",
+      "publicationNote": "Save a draft to keep working later, or publish to open the campaign now. Points are set by platform rules and are awarded only for valid, eligible completions.",
+      "saveDraft": "Save draft",
+      "publish": "Publish and open",
+      "fixFirst": "Fix the problems in the preview first.",
+      "partialSaved": "The survey was saved; check My Surveys.",
+      "back": "Back",
+      "next": "Next",
+      "issue": {
+        "nameRequired": "Enter an internal name.",
+        "titleRequired": "Enter a title.",
+        "noQuestions": "Add at least one question.",
+        "tooManyQuestions": "Too many questions (100 maximum).",
+        "labelRequired": "Question {n} needs text.",
+        "optionsRequired": "Question {n} needs options.",
+        "optionsDuplicate": "Question {n} has duplicate options.",
+        "tooManyOptions": "Question {n} has too many options (50 maximum).",
+        "endBeforeStart": "The end must be after the start.",
+        "badMaxResponses": "Response target must be a whole number from 1 to 1,000,000.",
+        "badDate": "A date is not valid."
+      }
     }
   },
   "closure": {

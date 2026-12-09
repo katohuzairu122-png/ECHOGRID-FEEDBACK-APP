@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1969\/\d+ source keys each; 23628 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2007\/\d+ source keys each; 24084 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -58,6 +58,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-staff-loyalty-reward-form-copy/g)).toHaveLength(12);
     expect(out.match(/data-staff-campaign-dashboard-copy/g)).toHaveLength(12);
     expect(out.match(/data-loyalty-programme-overview-copy/g)).toHaveLength(12);
+    expect(out.match(/data-loyalty-programme-types-copy/g)).toHaveLength(12);
     expect(out).toContain('<bdi dir="ltr">100+</bdi>');
     expect(out).not.toContain('{points}+');
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
@@ -763,13 +764,14 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1969);
+    expect(coverage.translated).toBe(12 * 2007);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     const programmeGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'));
     expect(programmeGaps.some((gap: { key: string }) =>
       /^loyalty\.programmes\.(?:(?:title|subtitle)$|(?:setup|none|choose|switch|configure|cards|status|active|others|actions)\.)/.test(gap.key)
     )).toBe(false);
-    expect(programmeGaps.some((gap: { key: string }) => gap.key === 'loyalty.programmes.types.LP-01.name')).toBe(true);
+    expect(programmeGaps.some((gap: { key: string }) => /^loyalty\.programmes\.types\.LP-0[1-4]\./.test(gap.key))).toBe(false);
+    expect(programmeGaps.some((gap: { key: string }) => gap.key === 'loyalty.programmes.types.LP-05.name')).toBe(true);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);

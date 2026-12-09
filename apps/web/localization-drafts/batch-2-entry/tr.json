@@ -1265,31 +1265,33 @@
           "rate_limited": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
           "unavailable": "Bu işlem şu anda kullanılamıyor. Daha sonra tekrar deneyin."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Ödül uyarıları",
+        "title": "Ödül bildirimleri",
+        "description": "İşletmelerinizden ödüller, puanlar ve damgalar.",
+        "kinds": {
+          "points_received": "Puan alındı.",
+          "stamp_received": "Damga alındı.",
+          "reward_received": "Ödül alındı.",
+          "reward_redeemed": "Ödül başarıyla kullanıldı."
+        },
+        "points": "{points} puan",
+        "unread": "Yeni",
+        "markAllRead": "Tümünü okundu olarak işaretle",
+        "actionError": "Güncellenemedi. Tekrar deneyin.",
+        "emptyTitle": "Henüz ödül bildirimi yok",
+        "emptyDescription": "Puan, damga veya ödül aldığınızda ya da bir ödülü kullandığınızda burada görünür.",
+        "emptyPage": "Bu sayfada bildirim yok.",
+        "pages": "Bildirim sayfaları",
+        "newest": "En yeni",
+        "older": "Daha eski bildirimler",
+        "loadErrorTitle": "Bildirimler yüklenemedi",
+        "loadErrorDescription": "Bu geçici bir sorun. Birazdan tekrar deneyin.",
+        "retry": "Tekrar dene"
       }
     },
     "staff": {
-      "title": "Sadakat",
-      "subnav": {
-        "accounts": "Hesaplar",
-        "tiers": "Seviyeler",
-        "rewards": "Ödüller",
-        "redeem": "Ödül kullanımını onayla",
-        "settings": "Ayarlar",
-        "navigationLabel": "Sadakat bölümleri",
-        "customerQr": "Müşteri QR kodu",
-        "settlements": "İlişkilendirilmemiş ödüllerin mutabakatı",
-        "programme": "Program",
-        "purchases": "Satın almalar",
-        "card": "Kart",
-        "customers": "Müşteriler",
-        "automation": "Otomasyon",
-        "kiosks": "Kiosklar",
-        "segments": "Müşteri segmentleri",
-        "analytics": "Analizler",
-        "communications": "İletişim",
-        "integrations": "Entegrasyonlar",
-        "cashiers": "Kasiyerler"
-      },
       "serve": {
         "title": "Müşterilere hizmet ver",
         "subtitle": "Müşterinin QR kodunu tarayın, ardından bir işlem seçin. Yalnızca tarama yapmak puan vermez veya ödül kullandırmaz.",
@@ -1338,15 +1340,12 @@
           "amount": "Alışveriş tutarı",
           "confirmPurchase": "Doğrulanmış alışverişi onayla",
           "noPurchase": "Bu üyelik için alışveriş kaydedilemez.",
-          "redemptionNote": "Ödülü teslim etmek için müşterinin QR kodu gerekir. Ödülü kullanmak için kodu tarayın.",
-          "done": "İşlem tamamlandı. Başka bir işlem yapmadan önce müşteriyi yeniden arayın."
+          "redemptionNote": "Ödülü teslim etmek için müşterinin QR kodu gerekir. Ödülü kullanmak için kodu tarayın."
         },
         "cashierAppLink": "Kasa uygulaması: aç veya yükle, oturumlar ve kasa hesapları",
         "card": {
           "add": "Ekle",
           "redeem": "Kullan",
-          "actionCompleted": "İşlem tamamlandı. Kart güncellendi. Yeni bir alışverişten önce QR kodunu yeniden tarayın.",
-          "refreshRequired": "İşlem tamamlandı ancak kart güncellenemedi. Güncel bakiyeyi görmek için yeniden tarayın.",
           "title": "Üye kartı",
           "points": "Puan bakiyesi",
           "visits": "Ziyaretler",
@@ -1400,6 +1399,35 @@
         "confirming": "Onaylanıyor…",
         "confirmHandoff": "Teslimatı onayla",
         "confirmError": "Bu ödül kullanımı onaylanamadı."
+      },
+      "confirmation": {
+        "rewarded": "Ödül başarıyla verildi",
+        "redeemed": "Ödül başarıyla kullanıldı",
+        "cardUpdated": "Müşteri kartı güncellendi.",
+        "cardPending": "Müşteri kartı yakında güncellenecek.",
+        "done": "Tamam"
+      },
+      "title": "Sadakat",
+      "subnav": {
+        "accounts": "Hesaplar",
+        "tiers": "Seviyeler",
+        "rewards": "Ödüller",
+        "redeem": "Ödül kullanımını onayla",
+        "settings": "Ayarlar",
+        "navigationLabel": "Sadakat bölümleri",
+        "customerQr": "Müşteri QR kodu",
+        "settlements": "İlişkilendirilmemiş ödüllerin mutabakatı",
+        "programme": "Program",
+        "purchases": "Satın almalar",
+        "card": "Kart",
+        "customers": "Müşteriler",
+        "automation": "Otomasyon",
+        "kiosks": "Kiosklar",
+        "segments": "Müşteri segmentleri",
+        "analytics": "Analizler",
+        "communications": "İletişim",
+        "integrations": "Entegrasyonlar",
+        "cashiers": "Kasiyerler"
       },
       "accounts": {
         "emptyTitle": "Henüz sadakat üyesi yok",
@@ -1609,6 +1637,32 @@
         "pause": "Programı duraklat",
         "resume": "Sürdür",
         "retire": "Kalıcı olarak sonlandır"
+      },
+      "types": {
+        "LP-01": {
+          "name": "X alana Y ücretsiz",
+          "summary": "Müşteriler her uygun alışverişte bir damga kazanır. Kart tamamlandığında ücretsiz bir ürün alırlar.",
+          "example": "Örnek: 4 kahve alın, 5. kahve ücretsiz olsun.",
+          "needs": "Gerekenler: kart başına damga sayısı, ücretsiz ürün ödülü ve damgaların geçerlilik kuralları."
+        },
+        "LP-02": {
+          "name": "Alışveriş başına sabit puan",
+          "summary": "Tutar ne olursa olsun, her uygun alışveriş aynı sayıda puan kazandırır.",
+          "example": "Örnek: her uygun alışveriş 10 puan kazandırır.",
+          "needs": "Gerekenler: alışveriş başına puan ve isteğe bağlı asgari tutar."
+        },
+        "LP-03": {
+          "name": "Harca ve puan kazan",
+          "summary": "Müşteriler harcadıkları tutarla orantılı puan kazanır.",
+          "example": "Örnek: harcanan her 1 KWD, 10 puan kazandırır.",
+          "needs": "Gerekenler: para birimi başına puan."
+        },
+        "LP-04": {
+          "name": "Hedef ödülleri",
+          "summary": "Müşteriler alışveriş, ziyaret veya harcama hedeflerine ulaştıklarında ödüllere erişir.",
+          "example": "Örnek: bir ödüle erişmek için 20 uygun ziyaret tamamlayın.",
+          "needs": "Gerekenler: hedef türü, artan eşikler ve her eşik için bir ödül."
+        }
       }
     }
   },

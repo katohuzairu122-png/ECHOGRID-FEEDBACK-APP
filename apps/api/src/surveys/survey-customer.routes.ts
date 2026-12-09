@@ -12,6 +12,7 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { parseListPagination } from '../lib/list-pagination';
 import { SurveyParticipationService } from './survey-participation.service';
+import { CommunityPointAwardService } from '../community/community-point-award.service';
 
 type Env = {
   Bindings: Bindings;
@@ -136,6 +137,16 @@ surveyCustomerRoutes.post('/campaigns/:campaignId/submit', async (c) => {
       c.req.param('campaignId'),
       body,
     );
+    // SURVEYS-FINAL-01: a valid completion asks the EXISTING Community Point award path (one ledger, idempotent per completion and rule)
+    // for its reward. Best effort by design: no applicable rule, a membership still pending or any award failure must never fail or
+    // undo the customer's submitted answers, and the award is independent of what the answers say.
+    if (participation.status === 'completed') {
+      try {
+        await new CommunityPointAwardService(db).evaluateSurveyCompletion(participation.id);
+      } catch (error) {
+        console.warn(JSON.stringify({ event: 'survey_reward_not_issued', reason: error instanceof Error ? error.name : 'unknown' }));
+      }
+    }
     return ok(c, serializeParticipation(participation));
   });
 });

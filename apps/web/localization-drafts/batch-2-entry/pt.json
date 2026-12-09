@@ -1265,31 +1265,33 @@
           "rate_limited": "Muitas tentativas. Tente novamente mais tarde.",
           "unavailable": "Esta operação não está disponível no momento. Tente novamente mais tarde."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Alertas de recompensas",
+        "title": "Notificações de recompensas",
+        "description": "Recompensas, pontos e carimbos dos seus negócios.",
+        "kinds": {
+          "points_received": "Pontos recebidos.",
+          "stamp_received": "Carimbo recebido.",
+          "reward_received": "Recompensa recebida.",
+          "reward_redeemed": "Resgatado com sucesso."
+        },
+        "points": "{points} pontos",
+        "unread": "Nova",
+        "markAllRead": "Marcar tudo como lido",
+        "actionError": "Não foi possível atualizar. Tente novamente.",
+        "emptyTitle": "Ainda não há notificações de recompensas",
+        "emptyDescription": "Quando você receber pontos, carimbos ou recompensas, ou resgatar uma recompensa, isso aparecerá aqui.",
+        "emptyPage": "Não há notificações nesta página.",
+        "pages": "Páginas de notificações",
+        "newest": "Mais recentes",
+        "older": "Notificações mais antigas",
+        "loadErrorTitle": "Não foi possível carregar as notificações",
+        "loadErrorDescription": "É um problema temporário. Tente novamente em instantes.",
+        "retry": "Tentar novamente"
       }
     },
     "staff": {
-      "title": "Fidelidade",
-      "subnav": {
-        "accounts": "Contas",
-        "tiers": "Níveis",
-        "rewards": "Recompensas",
-        "redeem": "Confirmar resgate",
-        "settings": "Configurações",
-        "navigationLabel": "Seções de fidelidade",
-        "customerQr": "Código QR do cliente",
-        "settlements": "Regularização de recompensas não vinculadas",
-        "programme": "Programa",
-        "purchases": "Compras",
-        "card": "Cartão",
-        "customers": "Clientes",
-        "automation": "Automação",
-        "kiosks": "Quiosques",
-        "segments": "Segmentos de clientes",
-        "analytics": "Análises",
-        "communications": "Comunicações",
-        "integrations": "Integrações",
-        "cashiers": "Operadores de caixa"
-      },
       "serve": {
         "title": "Atender clientes",
         "subtitle": "Escaneie o código QR do cliente e escolha o que fazer. Escanear por si só não concede pontos nem resgata recompensas.",
@@ -1338,15 +1340,12 @@
           "amount": "Valor da compra",
           "confirmPurchase": "Confirmar compra verificada",
           "noPurchase": "Não é possível registrar compras para este vínculo de fidelidade.",
-          "redemptionNote": "Para entregar a recompensa, é necessário o código QR do cliente. Escaneie-o para resgatar uma recompensa.",
-          "done": "Ação concluída. Busque o cliente novamente antes de fazer outra ação."
+          "redemptionNote": "Para entregar a recompensa, é necessário o código QR do cliente. Escaneie-o para resgatar uma recompensa."
         },
         "cashierAppLink": "App do caixa: abrir ou instalar, sessões e contas de caixa",
         "card": {
           "add": "Adicionar",
           "redeem": "Resgatar",
-          "actionCompleted": "Ação concluída. O cartão foi atualizado. Leia novamente o código QR antes de registrar outra compra.",
-          "refreshRequired": "Ação concluída, mas não foi possível atualizar o cartão. Escaneie novamente para ver o saldo atual.",
           "title": "Cartão de membro",
           "points": "Saldo de pontos",
           "visits": "Visitas",
@@ -1400,6 +1399,35 @@
         "confirming": "Confirmando…",
         "confirmHandoff": "Confirmar entrega",
         "confirmError": "Não foi possível confirmar este resgate."
+      },
+      "confirmation": {
+        "rewarded": "Recompensado com sucesso",
+        "redeemed": "Resgatado com sucesso",
+        "cardUpdated": "Cartão do cliente atualizado.",
+        "cardPending": "O cartão do cliente será atualizado em breve.",
+        "done": "Concluído"
+      },
+      "title": "Fidelidade",
+      "subnav": {
+        "accounts": "Contas",
+        "tiers": "Níveis",
+        "rewards": "Recompensas",
+        "redeem": "Confirmar resgate",
+        "settings": "Configurações",
+        "navigationLabel": "Seções de fidelidade",
+        "customerQr": "Código QR do cliente",
+        "settlements": "Regularização de recompensas não vinculadas",
+        "programme": "Programa",
+        "purchases": "Compras",
+        "card": "Cartão",
+        "customers": "Clientes",
+        "automation": "Automação",
+        "kiosks": "Quiosques",
+        "segments": "Segmentos de clientes",
+        "analytics": "Análises",
+        "communications": "Comunicações",
+        "integrations": "Integrações",
+        "cashiers": "Operadores de caixa"
       },
       "accounts": {
         "emptyTitle": "Ainda não há membros do programa de fidelidade",
@@ -1609,6 +1637,32 @@
         "pause": "Pausar programa",
         "resume": "Retomar",
         "retire": "Encerrar programa"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Compre X e ganhe Y grátis",
+          "summary": "Os clientes ganham um carimbo a cada compra elegível. Ao completar o cartão, ganham um item grátis.",
+          "example": "Exemplo: compre 4 cafés e ganhe o 5º grátis.",
+          "needs": "Necessário: carimbos por cartão, um item grátis como recompensa e regras de validade dos carimbos."
+        },
+        "LP-02": {
+          "name": "Pontos fixos por compra",
+          "summary": "Cada compra elegível rende a mesma quantidade de pontos, independentemente do valor.",
+          "example": "Exemplo: cada compra elegível rende 10 pontos.",
+          "needs": "Necessário: pontos por compra e um valor mínimo opcional."
+        },
+        "LP-03": {
+          "name": "Gaste e ganhe pontos",
+          "summary": "Os clientes ganham pontos na proporção do valor gasto.",
+          "example": "Exemplo: cada 1 KWD gasto rende 10 pontos.",
+          "needs": "Necessário: pontos por unidade de moeda."
+        },
+        "LP-04": {
+          "name": "Recompensas por metas",
+          "summary": "Os clientes desbloqueiam recompensas ao atingir metas de compras, visitas ou gastos.",
+          "example": "Exemplo: complete 20 visitas elegíveis para desbloquear uma recompensa.",
+          "needs": "Necessário: tipo de meta, limites crescentes e uma recompensa para cada limite."
+        }
       }
     }
   },

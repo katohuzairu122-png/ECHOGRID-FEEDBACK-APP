@@ -1265,31 +1265,33 @@
           "rate_limited": "Umejaribu mara nyingi sana. Jaribu tena baadaye.",
           "unavailable": "Kitendo hiki hakipatikani sasa. Jaribu tena baadaye."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Arifa za zawadi",
+        "title": "Taarifa za zawadi",
+        "description": "Zawadi, pointi na mihuri kutoka kwa biashara zako.",
+        "kinds": {
+          "points_received": "Pointi zimepokelewa.",
+          "stamp_received": "Muhuri umepokelewa.",
+          "reward_received": "Zawadi imepokelewa.",
+          "reward_redeemed": "Zawadi imetumika kwa mafanikio."
+        },
+        "points": "Pointi {points}",
+        "unread": "Mpya",
+        "markAllRead": "Weka zote kuwa zimesomwa",
+        "actionError": "Imeshindwa kusasisha. Jaribu tena.",
+        "emptyTitle": "Bado hakuna arifa za zawadi",
+        "emptyDescription": "Ukipokea pointi, mihuri au zawadi, au ukitumia zawadi, itaonekana hapa.",
+        "emptyPage": "Hakuna arifa kwenye ukurasa huu.",
+        "pages": "Kurasa za arifa",
+        "newest": "Mpya zaidi",
+        "older": "Arifa za zamani",
+        "loadErrorTitle": "Arifa hazikuweza kupakiwa",
+        "loadErrorDescription": "Hili ni tatizo la muda. Jaribu tena baada ya muda mfupi.",
+        "retry": "Jaribu tena"
       }
     },
     "staff": {
-      "title": "Uaminifu wa wateja",
-      "subnav": {
-        "accounts": "Akaunti",
-        "tiers": "Viwango",
-        "rewards": "Zawadi",
-        "redeem": "Thibitisha ukombozi wa zawadi",
-        "settings": "Mipangilio",
-        "navigationLabel": "Sehemu za uaminifu wa wateja",
-        "customerQr": "Msimbo wa QR wa mteja",
-        "settlements": "Utatuzi wa zawadi zisizounganishwa",
-        "programme": "Mpango",
-        "purchases": "Manunuzi",
-        "card": "Kadi",
-        "customers": "Wateja",
-        "automation": "Uendeshaji otomatiki",
-        "kiosks": "Vituo vya kujihudumia",
-        "segments": "Makundi ya wateja",
-        "analytics": "Uchanganuzi",
-        "communications": "Mawasiliano",
-        "integrations": "Miunganisho ya mifumo",
-        "cashiers": "Wahudumu wa kaunta"
-      },
       "serve": {
         "title": "Hudumia wateja",
         "subtitle": "Changanua msimbo wa QR wa mteja kisha uchague hatua. Kuchanganua pekee hakutoi pointi wala hakutumii zawadi.",
@@ -1338,15 +1340,12 @@
           "amount": "Kiasi cha ununuzi",
           "confirmPurchase": "Thibitisha ununuzi uliohakikiwa",
           "noPurchase": "Ununuzi hauwezi kurekodiwa kwa uanachama huu.",
-          "redemptionNote": "Kutoa zawadi kunahitaji msimbo wa QR wa mteja. Uchanganue ili kutumia zawadi.",
-          "done": "Hatua imekamilika. Tafuta mteja tena kabla ya kuchukua hatua nyingine."
+          "redemptionNote": "Kutoa zawadi kunahitaji msimbo wa QR wa mteja. Uchanganue ili kutumia zawadi."
         },
         "cashierAppLink": "Programu ya keshia: fungua au sakinisha, vipindi vya kuingia na akaunti za keshia",
         "card": {
           "add": "Ongeza",
           "redeem": "Tumia zawadi",
-          "actionCompleted": "Hatua imekamilika. Kadi imesasishwa. Changanua tena msimbo wa QR kabla ya kurekodi ununuzi mwingine.",
-          "refreshRequired": "Hatua imekamilika, lakini kadi haikuweza kusasishwa. Changanua tena ili kuona salio la sasa.",
           "title": "Kadi ya mwanachama",
           "points": "Salio la pointi",
           "visits": "Ziara",
@@ -1400,6 +1399,35 @@
         "confirming": "Inathibitisha…",
         "confirmHandoff": "Thibitisha kuwa zawadi imetolewa",
         "confirmError": "Matumizi haya ya zawadi hayakuweza kuthibitishwa."
+      },
+      "confirmation": {
+        "rewarded": "Zawadi imetolewa kwa mafanikio",
+        "redeemed": "Zawadi imetumika kwa mafanikio",
+        "cardUpdated": "Kadi ya mteja imesasishwa.",
+        "cardPending": "Kadi ya mteja itasasishwa hivi karibuni.",
+        "done": "Imekamilika"
+      },
+      "title": "Uaminifu wa wateja",
+      "subnav": {
+        "accounts": "Akaunti",
+        "tiers": "Viwango",
+        "rewards": "Zawadi",
+        "redeem": "Thibitisha ukombozi wa zawadi",
+        "settings": "Mipangilio",
+        "navigationLabel": "Sehemu za uaminifu wa wateja",
+        "customerQr": "Msimbo wa QR wa mteja",
+        "settlements": "Utatuzi wa zawadi zisizounganishwa",
+        "programme": "Mpango",
+        "purchases": "Manunuzi",
+        "card": "Kadi",
+        "customers": "Wateja",
+        "automation": "Uendeshaji otomatiki",
+        "kiosks": "Vituo vya kujihudumia",
+        "segments": "Makundi ya wateja",
+        "analytics": "Uchanganuzi",
+        "communications": "Mawasiliano",
+        "integrations": "Miunganisho ya mifumo",
+        "cashiers": "Wahudumu wa kaunta"
       },
       "accounts": {
         "emptyTitle": "Bado hakuna wanachama wa mpango wa uaminifu",
@@ -1609,6 +1637,32 @@
         "pause": "Sitisha mpango kwa muda",
         "resume": "Endeleza",
         "retire": "Ondoa kabisa"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Nunua X, pata Y bila malipo",
+          "summary": "Wateja hupata muhuri mmoja kwa kila ununuzi unaostahiki. Kadi ikikamilika, wanapata bidhaa ya bure.",
+          "example": "Mfano: nunua kahawa 4, upate ya 5 bila malipo.",
+          "needs": "Inahitajika: mihuri kwa kila kadi, zawadi ya bidhaa ya bure na masharti ya kuisha kwa mihuri."
+        },
+        "LP-02": {
+          "name": "Pointi maalumu kwa kila ununuzi",
+          "summary": "Kila ununuzi unaostahiki hutoa pointi sawa, bila kujali gharama.",
+          "example": "Mfano: kila ununuzi unaostahiki hutoa pointi 10.",
+          "needs": "Inahitajika: pointi kwa kila ununuzi na kiwango cha chini cha gharama, ikiwa kinahitajika."
+        },
+        "LP-03": {
+          "name": "Tumia pesa, pata pointi",
+          "summary": "Wateja hupata pointi kulingana na kiasi wanachotumia.",
+          "example": "Mfano: kila 1 KWD inayotumika hutoa pointi 10.",
+          "needs": "Inahitajika: pointi kwa kila kitengo cha sarafu."
+        },
+        "LP-04": {
+          "name": "Zawadi za kutimiza malengo",
+          "summary": "Wateja hupata nafasi ya kupokea zawadi wanapofikia malengo ya manunuzi, ziara au matumizi.",
+          "example": "Mfano: kamilisha ziara 20 zinazostahiki ili uweze kupata zawadi.",
+          "needs": "Inahitajika: aina ya lengo, viwango vinavyoongezeka na zawadi kwa kila kiwango."
+        }
       }
     }
   },

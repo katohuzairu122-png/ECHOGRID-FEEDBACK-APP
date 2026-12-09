@@ -1,4 +1,4 @@
-import { createDb } from '../db/client';
+import { createDb, type Db } from '../db/client';
 import { createRepositories, type Repositories } from '../repositories';
 
 /**
@@ -23,11 +23,11 @@ import { createRepositories, type Repositories } from '../repositories';
  */
 export async function runInBackground(
   hyperdrive: Hyperdrive,
-  fn: (repos: Repositories) => Promise<void>,
+  fn: (repos: Repositories, db: Db) => Promise<void>,
 ): Promise<void> {
   const { db, close } = await createDb(hyperdrive);
   try {
-    await fn(createRepositories(db));
+    await fn(createRepositories(db), db);
   } catch (err) {
     console.error('Background DB task failed:', err instanceof Error ? err.message : err);
   } finally {

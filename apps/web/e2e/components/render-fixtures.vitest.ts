@@ -150,6 +150,7 @@ describe('render static fixtures for the real-browser spec', () => {
       }
       // Interactive (hydrated) page for the real-browser Show QR test: the bundle is built by e2e/components/interactive/build.mjs.
       writeFileSync(path.join(FIXTURE_DIR, `qr-interactive-${locale}.html`), `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script src="./qr-entry.js"></script></body></html>`);
+      writeFileSync(path.join(FIXTURE_DIR, `reward-notify-${locale}.html`), `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body><div id="root"></div><script src="./reward-notify-entry.js"></script></body></html>`);
       writeFileSync(path.join(FIXTURE_DIR, `governance-broken-${locale}.html`), page(locale, createElement(GovernanceCaseSummary, { result: parseGovernanceCase(govBroken) })));
     }
   });

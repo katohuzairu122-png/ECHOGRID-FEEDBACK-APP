@@ -12,11 +12,12 @@ import { useCallback, useMemo, useSyncExternalStore } from 'react';
  * for the badge and backs the interval off (up to 5 minutes), so a rate limit or an outage can never break the page
  * or make it worse. It stops when the last badge goes away.
  */
-export type UnreadSource = 'staff-messages' | 'customer-messages';
+export type UnreadSource = 'staff-messages' | 'customer-messages' | 'customer-rewards';
 
 const ENDPOINT: Record<UnreadSource, string> = {
   'staff-messages': '/api/messaging/unread',
   'customer-messages': '/api/loyalty/unread',
+  'customer-rewards': '/api/loyalty/rewards-unread',
 };
 export const POLL_INTERVAL_MS = 45_000;
 export const MAX_BACKOFF_MS = 300_000;
@@ -78,11 +79,9 @@ async function refresh(source: UnreadSource): Promise<void> {
     });
     const type = response.headers.get('content-type') ?? '';
     if (!response.ok || !type.includes('application/json')) throw new Error('unread unavailable');
-    const body = (await response.json()) as { unreadMessages?: unknown };
-    const next =
-      typeof body.unreadMessages === 'number' && body.unreadMessages > 0
-        ? Math.floor(body.unreadMessages)
-        : 0;
+    const body = (await response.json()) as { unreadMessages?: unknown; unread?: unknown };
+    const value = body.unreadMessages ?? body.unread;
+    const next = typeof value === 'number' && value > 0 ? Math.floor(value) : 0;
     e.failures = 0;
     if (next !== e.count) {
       e.count = next;

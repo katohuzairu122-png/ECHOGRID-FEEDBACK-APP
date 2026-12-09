@@ -535,6 +535,11 @@
       "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "customer_reward_notifications": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "REWARD-NOTIFY-01 customer loyalty inbox: rows are derived from committed ledger and entitlement rows (INSERT ... ON CONFLICT DO NOTHING), read and marked read by the owning customer only; no DELETE (cascade on customer removal)"
+    },
     "customer_sanctions": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],

@@ -313,7 +313,7 @@
   },
   "surveys": {
     "title": "Enquêtes",
-    "description": "Lecture seule. Les enquêtes et campagnes de votre entreprise. La création, la publication et le lancement de campagnes ne sont pas encore disponibles ici.",
+    "description": "Créez, diffusez et analysez vos enquêtes. Les clients répondent via le QR d’enquête partenaire ou la carte de fidélité.",
     "surveysHeading": "Enquêtes",
     "surveysDescription": "Enquêtes appartenant à votre entreprise.",
     "surveysEmpty": "Votre entreprise n'a pas encore d'enquête.",
@@ -335,6 +335,254 @@
       "active": "Active",
       "paused": "En pause",
       "closed": "Clôturée"
+    },
+    "nav": {
+      "label": "Sections des enquêtes",
+      "overview": "Aperçu",
+      "mySurveys": "Mes enquêtes",
+      "templates": "Modèles",
+      "distribution": "Diffusion",
+      "responses": "Réponses",
+      "analytics": "Analyses",
+      "newSurvey": "Nouvelle enquête"
+    },
+    "overview": {
+      "emptyTitle": "Aucune enquête pour l’instant",
+      "emptyBody": "Partez d’un modèle ou créez le vôtre. Les chiffres apparaîtront dès que des clients répondront.",
+      "startFromTemplate": "Partir d’un modèle",
+      "totalSurveys": "Enquêtes",
+      "activeCampaigns": "Campagnes ouvertes",
+      "responses": "Réponses",
+      "completionRate": "Taux de complétion",
+      "satisfaction": "Satisfaction",
+      "recentHeading": "Activité récente",
+      "recentDescription": "Les dernières réponses complétées.",
+      "recentEmpty": "Aucune réponse pour l’instant."
+    },
+    "source": {
+      "direct": "Direct",
+      "business_qr": "QR du commerce",
+      "customer_qr": "QR client",
+      "link": "Lien",
+      "staff_assisted": "Assisté par le personnel",
+      "other": "Autre"
+    },
+    "mine": {
+      "searchLabel": "Rechercher des enquêtes",
+      "searchPlaceholder": "Nom de l’enquête",
+      "statusFilter": "Statut",
+      "allStatuses": "Tous les statuts",
+      "apply": "Appliquer",
+      "noMatch": "Aucune enquête ne correspond.",
+      "edit": "Modifier (nouvelle version)",
+      "responsesCount": "{count, plural, one {# réponse} other {# réponses}}",
+      "noPoints": "Aucune règle de points",
+      "points": "{points} points par complétion"
+    },
+    "lifecycle": {
+      "pause": "Mettre en pause",
+      "close": "Clôturer",
+      "open": "Ouvrir",
+      "working": "En cours…",
+      "confirmClose": "Clôturer « {name} » ? Action irréversible."
+    },
+    "errors": {
+      "invalid": "Certaines informations sont invalides. Vérifiez l’enquête et réessayez.",
+      "forbidden": "Vous n’avez pas l’autorisation de gérer les enquêtes.",
+      "conflict": "Cette action n’est pas permise dans l’état actuel.",
+      "unavailable": "Impossible de terminer maintenant. Réessayez.",
+      "noBusiness": "Sélectionnez d’abord un commerce."
+    },
+    "audience": {
+      "customer": "Clients",
+      "community_candidate": "Candidats de la communauté",
+      "community_member": "Membres de la communauté",
+      "business_member": "Membres du commerce",
+      "general_authenticated_participant": "Tout participant connecté"
+    },
+    "repeat": {
+      "once": "Une seule fois",
+      "once_per_campaign": "Une fois par campagne",
+      "repeatable": "Répétable"
+    },
+    "pickCampaign": "Campagne",
+    "templates": {
+      "description": "Points de départ réutilisables. Choisissez-en un puis modifiez chaque question avant d’enregistrer.",
+      "questionsCount": "{count, plural, one {# question} other {# questions}}",
+      "use": "Utiliser ce modèle",
+      "satisfaction": {
+        "name": "Satisfaction client",
+        "description": "Un court bilan de l’expérience globale.",
+        "questions": {
+          "overall": "Quel est votre niveau de satisfaction global ?",
+          "staff": "Comment évaluez-vous notre personnel ?",
+          "again": "Reviendriez-vous ?",
+          "comment": "Autre chose à nous dire ?"
+        }
+      },
+      "postVisit": {
+        "name": "Après une visite",
+        "description": "Un avis rapide juste après un achat.",
+        "questions": {
+          "overall": "Comment s’est passée votre visite ?",
+          "liked": "Qu’avez-vous le plus apprécié ?",
+          "comment": "Comment pouvons-nous nous améliorer ?"
+        },
+        "options": {
+          "service": "Service",
+          "quality": "Qualité",
+          "price": "Prix",
+          "atmosphere": "Ambiance"
+        }
+      },
+      "productFeedback": {
+        "name": "Avis sur les produits",
+        "description": "Comprendre qualité et rapport qualité-prix.",
+        "questions": {
+          "quality": "Comment évaluez-vous la qualité ?",
+          "value": "Comment évaluez-vous le rapport qualité-prix ?",
+          "improve": "Que devrions-nous améliorer ?"
+        }
+      },
+      "recommend": {
+        "name": "Nous recommanderiez-vous",
+        "description": "Une simple mesure de recommandation.",
+        "questions": {
+          "recommend": "Quelle est la probabilité que vous nous recommandiez ?",
+          "reason": "Quelle est la raison principale de votre réponse ?"
+        }
+      }
+    },
+    "distribution": {
+      "channelsNote": "Partagez le lien ou le QR ci-dessous. Les clients doivent être connectés et éligibles. Rien n’est envoyé par e-mail, SMS ou WhatsApp depuis cette page.",
+      "empty": "Aucune campagne ouverte ou en brouillon à diffuser.",
+      "eligibility": "Qui peut répondre",
+      "repeat": "Répétitions",
+      "availability": "Disponibilité",
+      "noWindow": "Sans date de début ni de fin",
+      "target": "Objectif de réponses",
+      "noTarget": "Aucune limite",
+      "progress": "{done} sur {target}",
+      "partnerQr": "Affichée via le QR d’enquête partenaire et la carte de fidélité.",
+      "linkOnly": "Accessible uniquement par lien ou QR.",
+      "notOpen": "Ouvrez d’abord cette campagne. Le lien et le QR ne fonctionnent que lorsqu’elle est ouverte.",
+      "preparing": "Préparation du lien…",
+      "link": "Lien de l’enquête",
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyFailed": "Copie impossible",
+      "qrTitle": "Code QR de {name}",
+      "qrCaption": "Scannez pour ouvrir l’enquête"
+    },
+    "responses": {
+      "noCampaigns": "Aucune campagne, donc aucune réponse.",
+      "privacy": "Les réponses sont anonymes ici : aucun nom, téléphone ou e-mail n’est affiché.",
+      "forbidden": "Consulter les réponses individuelles nécessite la permission des réponses d’enquête.",
+      "empty": "Aucune réponse complétée.",
+      "ref": "Réponse {ref}",
+      "loadMore": "Charger plus",
+      "yes": "Oui",
+      "no": "Non",
+      "noAnswer": "Sans réponse"
+    },
+    "analytics": {
+      "noCampaigns": "Aucune campagne, rien à analyser.",
+      "empty": "Personne n’a encore commencé cette enquête.",
+      "started": "Commencées",
+      "completed": "Complétées",
+      "rate": "Taux de complétion",
+      "satisfaction": "Satisfaction",
+      "insightsHeading": "À examiner",
+      "insightsNone": "Pas assez de réponses pour une indication.",
+      "insight": {
+        "lowCompletion": "Seuls {rate} % de ceux qui commencent terminent. Envisagez moins de questions ou plus courtes.",
+        "lowest": "Question la moins bien notée : « {question} » (moyenne {average} sur 5).",
+        "topSource": "La plupart des réponses viennent de : {source} ({count})."
+      },
+      "trend": "Réponses par jour",
+      "trendHint": "30 derniers jours.",
+      "noTrend": "Aucune réponse complétée ces 30 derniers jours.",
+      "sources": "Origine des réponses",
+      "perQuestion": "Par question",
+      "perQuestionHint": "Les réponses libres ne sont pas résumées ici ; lisez-les dans Réponses.",
+      "answered": "{count, plural, one {# réponse} other {# réponses}}",
+      "average": "moyenne {value}"
+    },
+    "builder": {
+      "noPermission": "Vous avez besoin de la permission de gestion des enquêtes pour en créer.",
+      "stepsLabel": "Étapes",
+      "steps": {
+        "identity": "Identité",
+        "questions": "Questions",
+        "audience": "Audience",
+        "distribution": "Diffusion",
+        "preview": "Aperçu",
+        "publication": "Publication"
+      },
+      "name": "Nom interne",
+      "titleField": "Titre vu par les clients",
+      "description": "Description",
+      "purpose": "Objectif (pour votre équipe)",
+      "scope": "Portée par succursale",
+      "allBranches": "Toutes les succursales",
+      "questionN": "Question {n}",
+      "type": "Type",
+      "types": {
+        "text": "Texte court",
+        "textarea": "Texte long",
+        "rating": "Note (1–5)",
+        "single_choice": "Choix unique",
+        "multi_choice": "Choix multiple",
+        "boolean": "Oui / Non",
+        "number": "Nombre"
+      },
+      "required": "Obligatoire",
+      "options": "Options",
+      "optionsHint": "Une option par ligne.",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "delete": "Supprimer",
+      "addQuestion": "Ajouter une question",
+      "audience": "Qui peut répondre",
+      "repeat": "Fréquence de réponse par personne",
+      "audienceNote": "Les clients doivent être connectés, éligibles et avoir consenti. Les enquêtes partenaires liées à un achat conservent leurs contrôles.",
+      "startsAt": "Ouvre le (facultatif)",
+      "endsAt": "Ferme le (facultatif)",
+      "maxResponses": "Objectif de réponses (facultatif)",
+      "partnerQr": "Afficher aussi via le QR d’enquête partenaire et la carte de fidélité",
+      "channelsNote": "La diffusion se fait par lien et QR. E-mail, SMS et WhatsApp ne sont pas envoyés d’ici.",
+      "viewport": "Taille de l’aperçu",
+      "desktop": "Ordinateur",
+      "mobile": "Mobile",
+      "untitled": "Enquête sans titre",
+      "unnamedQuestion": "Question sans titre",
+      "length": "{count} questions · {tier}",
+      "tier": {
+        "short": "courte",
+        "standard": "standard",
+        "long": "longue"
+      },
+      "previewOk": "Aucun problème détecté.",
+      "publicationNote": "Enregistrez un brouillon pour continuer plus tard, ou publiez pour ouvrir la campagne maintenant. Les points suivent les règles de la plateforme et ne sont attribués que pour des complétions valides et éligibles.",
+      "saveDraft": "Enregistrer le brouillon",
+      "publish": "Publier et ouvrir",
+      "fixFirst": "Corrigez d’abord les problèmes de l’aperçu.",
+      "partialSaved": "L’enquête est enregistrée ; consultez Mes enquêtes.",
+      "back": "Retour",
+      "next": "Suivant",
+      "issue": {
+        "nameRequired": "Saisissez un nom interne.",
+        "titleRequired": "Saisissez un titre.",
+        "noQuestions": "Ajoutez au moins une question.",
+        "tooManyQuestions": "Trop de questions (100 maximum).",
+        "labelRequired": "La question {n} doit avoir un texte.",
+        "optionsRequired": "La question {n} doit avoir des options.",
+        "optionsDuplicate": "La question {n} a des options en double.",
+        "tooManyOptions": "La question {n} a trop d’options (50 maximum).",
+        "endBeforeStart": "La fin doit être après le début.",
+        "badMaxResponses": "L’objectif doit être un entier de 1 à 1 000 000.",
+        "badDate": "Une date n’est pas valide."
+      }
     }
   },
   "closure": {

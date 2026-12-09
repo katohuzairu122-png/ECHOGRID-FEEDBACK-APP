@@ -1265,31 +1265,33 @@
           "rate_limited": "Too many attempts. Try again later.",
           "unavailable": "This operation is currently unavailable. Try again later."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Reward alerts",
+        "title": "Reward notifications",
+        "description": "Rewards, points and stamps from your businesses.",
+        "kinds": {
+          "points_received": "Points received.",
+          "stamp_received": "Stamp received.",
+          "reward_received": "Reward received.",
+          "reward_redeemed": "Redeemed successfully."
+        },
+        "points": "{points} pts",
+        "unread": "New",
+        "markAllRead": "Mark all as read",
+        "actionError": "Could not update. Try again.",
+        "emptyTitle": "No reward notifications yet",
+        "emptyDescription": "When you receive points, stamps or rewards, or redeem a reward, it shows up here.",
+        "emptyPage": "No notifications on this page.",
+        "pages": "Notification pages",
+        "newest": "Newest",
+        "older": "Older notifications",
+        "loadErrorTitle": "Notifications could not be loaded",
+        "loadErrorDescription": "This is a temporary problem. Try again in a moment.",
+        "retry": "Try again"
       }
     },
     "staff": {
-      "title": "Loyalty",
-      "subnav": {
-        "accounts": "Accounts",
-        "tiers": "Tiers",
-        "rewards": "Rewards",
-        "redeem": "Confirm redemption",
-        "settings": "Settings",
-        "navigationLabel": "Loyalty sections",
-        "customerQr": "Customer QR",
-        "settlements": "Orphan settlement",
-        "programme": "Programme",
-        "purchases": "Purchases",
-        "card": "Card",
-        "customers": "Customers",
-        "automation": "Automation",
-        "kiosks": "Kiosks",
-        "segments": "Segments",
-        "analytics": "Analytics",
-        "communications": "Communications",
-        "integrations": "Integrations",
-        "cashiers": "Cashiers"
-      },
       "serve": {
         "title": "Serve customers",
         "subtitle": "Scan the customer’s QR code, then choose what to do. Scanning alone never grants points or redeems a reward.",
@@ -1338,15 +1340,12 @@
           "amount": "Purchase amount",
           "confirmPurchase": "Confirm verified purchase",
           "noPurchase": "Purchases are not available for this membership.",
-          "redemptionNote": "Reward handoff needs the customer’s QR code. Scan it to redeem a reward.",
-          "done": "Action completed. Look the customer up again before another action."
+          "redemptionNote": "Reward handoff needs the customer’s QR code. Scan it to redeem a reward."
         },
         "cashierAppLink": "Cashier app: open or install it, sign-in sessions and cashier accounts",
         "card": {
           "add": "Add",
           "redeem": "Redeem",
-          "actionCompleted": "Action completed. The card has been refreshed. Resolve the QR again before another purchase.",
-          "refreshRequired": "Action completed, but the card could not be refreshed. Scan again to see the current balance.",
           "title": "Member card",
           "points": "Points balance",
           "visits": "Visits",
@@ -1400,6 +1399,35 @@
         "confirming": "Confirming…",
         "confirmHandoff": "Confirm handoff",
         "confirmError": "Could not confirm this redemption."
+      },
+      "confirmation": {
+        "rewarded": "Rewarded successfully",
+        "redeemed": "Redeemed successfully",
+        "cardUpdated": "Customer card updated.",
+        "cardPending": "Customer card will be updated soon.",
+        "done": "Done"
+      },
+      "title": "Loyalty",
+      "subnav": {
+        "accounts": "Accounts",
+        "tiers": "Tiers",
+        "rewards": "Rewards",
+        "redeem": "Confirm redemption",
+        "settings": "Settings",
+        "navigationLabel": "Loyalty sections",
+        "customerQr": "Customer QR",
+        "settlements": "Orphan settlement",
+        "programme": "Programme",
+        "purchases": "Purchases",
+        "card": "Card",
+        "customers": "Customers",
+        "automation": "Automation",
+        "kiosks": "Kiosks",
+        "segments": "Segments",
+        "analytics": "Analytics",
+        "communications": "Communications",
+        "integrations": "Integrations",
+        "cashiers": "Cashiers"
       },
       "accounts": {
         "emptyTitle": "No loyalty members yet",
@@ -1609,6 +1637,32 @@
         "pause": "Pause programme",
         "resume": "Resume",
         "retire": "Retire"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Buy X, get Y free",
+          "summary": "Customers collect a stamp for each eligible purchase; a completed card earns a free item.",
+          "example": "Example: buy 4 coffees and the 5th is free.",
+          "needs": "Needs: stamps per card, a free-item reward and how stamps expire."
+        },
+        "LP-02": {
+          "name": "Fixed points per purchase",
+          "summary": "Every qualifying purchase earns the same number of points, whatever it costs.",
+          "example": "Example: every qualifying purchase earns 10 points.",
+          "needs": "Needs: points per purchase and an optional minimum amount."
+        },
+        "LP-03": {
+          "name": "Spend and earn",
+          "summary": "Customers earn points in proportion to what they spend.",
+          "example": "Example: every 1 KWD spent earns 10 points.",
+          "needs": "Needs: points per currency unit."
+        },
+        "LP-04": {
+          "name": "Milestone rewards",
+          "summary": "Customers unlock rewards when they reach purchase, visit or spending milestones.",
+          "example": "Example: complete 20 qualifying visits to unlock a reward.",
+          "needs": "Needs: a milestone type, ascending thresholds and a reward for each."
+        }
       }
     }
   },

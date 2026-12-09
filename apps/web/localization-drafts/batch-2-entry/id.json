@@ -1265,31 +1265,33 @@
           "rate_limited": "Terlalu banyak percobaan. Coba lagi nanti.",
           "unavailable": "Tindakan ini tidak tersedia saat ini. Coba lagi nanti."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Pemberitahuan hadiah",
+        "title": "Notifikasi hadiah",
+        "description": "Hadiah, poin, dan stempel dari bisnis Anda.",
+        "kinds": {
+          "points_received": "Poin diterima.",
+          "stamp_received": "Stempel diterima.",
+          "reward_received": "Hadiah diterima.",
+          "reward_redeemed": "Berhasil ditukarkan."
+        },
+        "points": "{points} poin",
+        "unread": "Baru",
+        "markAllRead": "Tandai semua sudah dibaca",
+        "actionError": "Tidak dapat memperbarui. Coba lagi.",
+        "emptyTitle": "Belum ada notifikasi hadiah",
+        "emptyDescription": "Saat Anda menerima poin, stempel, atau hadiah, atau menukarkan hadiah, notifikasinya muncul di sini.",
+        "emptyPage": "Tidak ada notifikasi di halaman ini.",
+        "pages": "Halaman notifikasi",
+        "newest": "Terbaru",
+        "older": "Notifikasi lebih lama",
+        "loadErrorTitle": "Notifikasi tidak dapat dimuat",
+        "loadErrorDescription": "Ini masalah sementara. Coba lagi sebentar lagi.",
+        "retry": "Coba lagi"
       }
     },
     "staff": {
-      "title": "Loyalitas",
-      "subnav": {
-        "accounts": "Akun",
-        "tiers": "Tingkatan",
-        "rewards": "Hadiah",
-        "redeem": "Konfirmasi penukaran",
-        "settings": "Pengaturan",
-        "navigationLabel": "Bagian loyalitas",
-        "customerQr": "Kode QR pelanggan",
-        "settlements": "Penyelesaian hadiah yang tidak tertaut",
-        "programme": "Program loyalitas",
-        "purchases": "Pembelian",
-        "card": "Kartu",
-        "customers": "Pelanggan",
-        "automation": "Otomatisasi",
-        "kiosks": "Kios layanan mandiri",
-        "segments": "Segmen pelanggan",
-        "analytics": "Analitik",
-        "communications": "Komunikasi",
-        "integrations": "Integrasi sistem",
-        "cashiers": "Kasir"
-      },
       "serve": {
         "title": "Layani pelanggan",
         "subtitle": "Pindai kode QR pelanggan, lalu pilih tindakan. Pemindaian saja tidak memberikan poin atau menukarkan hadiah.",
@@ -1338,15 +1340,12 @@
           "amount": "Jumlah pembelian",
           "confirmPurchase": "Konfirmasi pembelian yang telah diverifikasi",
           "noPurchase": "Pembelian tidak dapat dicatat untuk keanggotaan ini.",
-          "redemptionNote": "Penyerahan hadiah memerlukan kode QR pelanggan. Pindai kode tersebut untuk menukarkan hadiah.",
-          "done": "Tindakan selesai. Cari kembali pelanggan sebelum melakukan tindakan lain."
+          "redemptionNote": "Penyerahan hadiah memerlukan kode QR pelanggan. Pindai kode tersebut untuk menukarkan hadiah."
         },
         "cashierAppLink": "Aplikasi kasir: buka atau instal, sesi masuk, dan akun kasir",
         "card": {
           "add": "Tambahkan",
           "redeem": "Tukarkan",
-          "actionCompleted": "Tindakan selesai. Kartu telah diperbarui. Pindai kembali kode QR sebelum mencatat pembelian berikutnya.",
-          "refreshRequired": "Tindakan selesai, tetapi kartu tidak dapat diperbarui. Pindai kembali untuk melihat saldo saat ini.",
           "title": "Kartu anggota",
           "points": "Saldo poin",
           "visits": "Kunjungan",
@@ -1400,6 +1399,35 @@
         "confirming": "Mengonfirmasi…",
         "confirmHandoff": "Konfirmasi penyerahan",
         "confirmError": "Penukaran ini tidak dapat dikonfirmasi."
+      },
+      "confirmation": {
+        "rewarded": "Berhasil diberi hadiah",
+        "redeemed": "Berhasil ditukarkan",
+        "cardUpdated": "Kartu pelanggan diperbarui.",
+        "cardPending": "Kartu pelanggan akan segera diperbarui.",
+        "done": "Selesai"
+      },
+      "title": "Loyalitas",
+      "subnav": {
+        "accounts": "Akun",
+        "tiers": "Tingkatan",
+        "rewards": "Hadiah",
+        "redeem": "Konfirmasi penukaran",
+        "settings": "Pengaturan",
+        "navigationLabel": "Bagian loyalitas",
+        "customerQr": "Kode QR pelanggan",
+        "settlements": "Penyelesaian hadiah yang tidak tertaut",
+        "programme": "Program loyalitas",
+        "purchases": "Pembelian",
+        "card": "Kartu",
+        "customers": "Pelanggan",
+        "automation": "Otomatisasi",
+        "kiosks": "Kios layanan mandiri",
+        "segments": "Segmen pelanggan",
+        "analytics": "Analitik",
+        "communications": "Komunikasi",
+        "integrations": "Integrasi sistem",
+        "cashiers": "Kasir"
       },
       "accounts": {
         "emptyTitle": "Belum ada anggota program loyalitas",
@@ -1609,6 +1637,32 @@
         "pause": "Jeda program",
         "resume": "Lanjutkan",
         "retire": "Hentikan permanen"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Beli X, gratis Y",
+          "summary": "Pelanggan mengumpulkan satu stempel untuk setiap pembelian yang memenuhi syarat. Kartu yang penuh memberi satu barang gratis.",
+          "example": "Contoh: beli 4 kopi dan kopi ke-5 gratis.",
+          "needs": "Perlu: jumlah stempel per kartu, hadiah berupa barang gratis, dan aturan masa berlaku stempel."
+        },
+        "LP-02": {
+          "name": "Poin tetap per pembelian",
+          "summary": "Setiap pembelian yang memenuhi syarat menghasilkan jumlah poin yang sama, berapa pun nilainya.",
+          "example": "Contoh: setiap pembelian yang memenuhi syarat menghasilkan 10 poin.",
+          "needs": "Perlu: poin per pembelian dan jumlah minimum opsional."
+        },
+        "LP-03": {
+          "name": "Belanja dan raih poin",
+          "summary": "Pelanggan memperoleh poin sesuai jumlah yang dibelanjakan.",
+          "example": "Contoh: setiap 1 KWD yang dibelanjakan menghasilkan 10 poin.",
+          "needs": "Perlu: poin per satuan mata uang."
+        },
+        "LP-04": {
+          "name": "Hadiah pencapaian",
+          "summary": "Pelanggan membuka hadiah saat mencapai target pembelian, kunjungan, atau pengeluaran.",
+          "example": "Contoh: selesaikan 20 kunjungan yang memenuhi syarat untuk membuka hadiah.",
+          "needs": "Perlu: jenis pencapaian, ambang yang meningkat, dan hadiah untuk setiap ambang."
+        }
       }
     }
   },
