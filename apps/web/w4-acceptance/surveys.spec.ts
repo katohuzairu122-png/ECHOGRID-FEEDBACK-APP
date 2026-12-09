@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { settleApiBudget } from './api-budget';
 import { expect, test, type Page } from '@playwright/test';
 import authEn from '../messages/en/auth.json';
 import dashboardEn from '../messages/en/dashboard.json';
@@ -32,6 +33,7 @@ const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.
 const phoneOf = (id: string) => `+1555${parseInt(id.slice(0, 5), 16).toString().padStart(7, '0')}`;
 
 test.use({ hasTouch: true });
+test.beforeEach(settleApiBudget); // see api-budget.ts: the shared 300/min API floor must not be spent by the previous test
 
 test('business creates, publishes, distributes, reviews and closes a survey; customers answer through the real API', async ({ page, context }) => {
   test.setTimeout(240_000);

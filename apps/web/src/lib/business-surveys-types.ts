@@ -76,6 +76,15 @@ export interface SurveyResponsePageDto {
   nextCursor: string | null;
 }
 
+/** SURVEYS-EXPORT-01: POST /surveys/campaigns/:id/responses/export. CSV text, capped at maxRows (newest first). */
+export interface SurveyResponseExportDto {
+  csv: string;
+  rowCount: number;
+  columns: number;
+  truncated: boolean;
+  maxRows: number;
+}
+
 export interface SurveyAnalyticsDto {
   started: number;
   completed: number;

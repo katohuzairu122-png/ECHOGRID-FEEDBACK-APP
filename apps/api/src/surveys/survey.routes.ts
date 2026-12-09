@@ -16,7 +16,8 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { SurveyManagementService } from './survey-management.service';
-import { SurveyInsightsService } from './survey-insights.service';
+import { SurveyInsightsService, EXPORT_ROW_MAX } from './survey-insights.service';
+import { responsesToCsv } from './survey-response-csv';
 
 type Env = {
   Bindings: Bindings;
@@ -72,6 +73,25 @@ surveyRoutes.get('/campaigns/:id/responses', requirePermission('survey:responses
   return withDb(c, async (db) =>
     ok(c, await new SurveyInsightsService(db).responses(c.get('businessId'), uuidParam(c.req.param('id')), { limit: parsedLimit, cursor: c.req.query('cursor') ?? null })),
   );
+});
+
+/**
+ * SURVEYS-EXPORT-01: CSV export of one campaign's completed responses. A POST on purpose: the audit middleware records only mutating
+ * requests, and a bulk read of customer answers must leave an audit row. Same permission, same fields and same privacy as the
+ * Responses list (no customer identity), capped at EXPORT_ROW_MAX rows. Returns the CSV text in the envelope; the web server turns it into a download.
+ */
+surveyRoutes.post('/campaigns/:id/responses/export', requirePermission('survey:responses:view'), async (c) => {
+  const campaignId = uuidParam(c.req.param('id'));
+  const exported = await withDb(c, (db) => new SurveyInsightsService(db).exportRows(c.get('businessId'), campaignId));
+  const { csv, columns } = responsesToCsv(exported.rows, { ref: 'reference', completedAt: 'completed_at', source: 'source' });
+  c.set('auditMetadata', {
+    action: 'survey.responses_exported',
+    entityType: 'survey_campaign',
+    entityId: campaignId,
+    details: { rowCount: exported.rows.length, truncated: exported.truncated, maxRows: EXPORT_ROW_MAX },
+  });
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, { csv, rowCount: exported.rows.length, columns, truncated: exported.truncated, maxRows: EXPORT_ROW_MAX });
 });
 
 surveyRoutes.get('/:id', requirePermission('survey:view'), async (c) => {

@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
+import type { ExportAnswer, ExportRow } from './survey-response-csv';
 
 /**
  * SURVEYS-FINAL-01: read-only business insights over the existing survey engine. Nothing here writes, and nothing here creates a
@@ -10,6 +11,9 @@ import { AppError } from '../lib/errors';
  * under a short opaque reference only, and free-text answers are returned to the authorized reviewer but never aggregated.
  */
 const RESPONSE_PAGE_MAX = 50;
+/** Export cap: bounded memory and database work per request; the response says when it was truncated. */
+export const EXPORT_ROW_MAX = 5000;
+const EXPORT_PAGE = 500;
 const DEFAULT_RATING_MIN = 1;
 const DEFAULT_RATING_MAX = 5;
 
@@ -185,7 +189,29 @@ export class SurveyInsightsService {
   async responses(businessId: string, campaignId: string, input: { limit?: number | undefined; cursor?: string | null | undefined }): Promise<ResponsePage> {
     await this.assertCampaign(businessId, campaignId);
     const limit = Math.min(Math.max(Math.trunc(input.limit ?? 20), 1), RESPONSE_PAGE_MAX);
-    const after = decodeCursor(input.cursor);
+    const page = await this.fetchResponsePage(businessId, campaignId, limit, input.cursor);
+    return { items: page.items.map((i) => ({ ...i, answers: i.answers.map(({ position: _position, ...rest }) => rest) })), nextCursor: page.nextCursor };
+  }
+
+  /**
+   * SURVEYS-EXPORT-01: every completed response of one campaign as export rows, newest first, capped at EXPORT_ROW_MAX. Same scope,
+   * same fields and same privacy as the Responses list; `truncated` is true when more rows exist than the cap. Read-only.
+   */
+  async exportRows(businessId: string, campaignId: string): Promise<{ rows: ExportRow[]; truncated: boolean }> {
+    await this.assertCampaign(businessId, campaignId);
+    const rows: ExportRow[] = [];
+    let cursor: string | null = null;
+    while (rows.length < EXPORT_ROW_MAX) {
+      const page = await this.fetchResponsePage(businessId, campaignId, Math.min(EXPORT_PAGE, EXPORT_ROW_MAX - rows.length), cursor);
+      rows.push(...page.items);
+      cursor = page.nextCursor;
+      if (!cursor) return { rows, truncated: false };
+    }
+    return { rows, truncated: cursor !== null };
+  }
+
+  private async fetchResponsePage(businessId: string, campaignId: string, limit: number, cursorInput: string | null | undefined): Promise<{ items: ExportRow[]; nextCursor: string | null }> {
+    const after = decodeCursor(cursorInput);
     const page = await this.db.execute(sql`
       select p.id, p.completed_at, p.source from survey_participations p
        where p.campaign_id = ${campaignId}::uuid and p.business_id = ${businessId}::uuid and p.status = 'completed' and p.completed_at is not null
@@ -202,10 +228,10 @@ export class SurveyInsightsService {
            where a.participation_id in (${sql.join(ids.map((id) => sql`${id}::uuid`), sql`, `)})
            order by q.position asc`)
       : { rows: [] as Row[] };
-    const byParticipation = new Map<string, ResponsePage['items'][number]['answers']>();
+    const byParticipation = new Map<string, ExportAnswer[]>();
     for (const a of answers.rows as Row[]) {
       const list = byParticipation.get(String(a.participation_id)) ?? [];
-      list.push({ key: String(a.question_key), label: String(a.question_label), type: String(a.question_type), value: a.value });
+      list.push({ key: String(a.question_key), label: String(a.question_label), type: String(a.question_type), value: a.value, position: num(a.position) });
       byParticipation.set(String(a.participation_id), list);
     }
     const last = slice[slice.length - 1];

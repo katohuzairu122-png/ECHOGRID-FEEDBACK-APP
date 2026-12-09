@@ -3,6 +3,7 @@ import { Client } from 'pg';
 import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
 import { SurveyInsightsService } from '../../src/surveys/survey-insights.service';
+import { responsesToCsv } from '../../src/surveys/survey-response-csv';
 
 /**
  * SURVEYS-FINAL-01: business survey insights against a real PostgreSQL. Counts, satisfaction, response paging, per-question analytics,
@@ -129,6 +130,28 @@ describe.skipIf(!process.env.DATABASE_URL)('Survey insights (integration)', () =
     expect(everything).toContain('Lovely staff');
     // The unfinished participation never appears as a response.
     expect(first.items.length + second.items.length).toBe(3);
+  });
+
+  it('SURVEYS-EXPORT-01 exports every completed response of the caller campaign without any customer identity', async () => {
+    const exported = await service.exportRows(businessA, campaignA);
+    expect(exported.truncated).toBe(false);
+    expect(exported.rows).toHaveLength(3);
+    const { csv } = responsesToCsv(exported.rows, { ref: 'reference', completedAt: 'completed_at', source: 'source' });
+    const lines = csv.trimEnd().split('\r\n');
+    expect(lines[0]).toBe('"reference","completed_at","source","rating","pick","note"');
+    expect(lines).toHaveLength(4);
+    expect(csv).toContain('Lovely staff');
+    // Newest first: the 10-minute-old rating of 4 comes before the 30-minute-old rating of 5.
+    expect(lines[1]).toContain('"4"');
+    expect(lines[3]).toContain('"5"');
+    for (const id of customers) expect(csv).not.toContain(id);
+    // The unfinished participation and the other business response are absent.
+    expect(csv).not.toContain('"1"');
+  });
+
+  it('SURVEYS-EXPORT-01 never exports another business campaign', async () => {
+    await expect(service.exportRows(businessA, campaignB)).rejects.toMatchObject({ status: 404 });
+    await expect(service.exportRows(businessB, campaignA)).rejects.toMatchObject({ status: 404 });
   });
 
   it('rejects a malformed cursor and never reads another business campaign', async () => {

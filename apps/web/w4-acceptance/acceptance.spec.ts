@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { settleApiBudget } from './api-budget';
 import { expect, test, type Page } from '@playwright/test';
 import authEn from '../messages/en/auth.json';
 import authAr from '../messages/ar/auth.json';
@@ -49,6 +50,7 @@ function syntheticCustomerToken(id: string) {
 test.use({ hasTouch: true });
 
 test.beforeEach(async ({ browser, page }, info) => {
+  await settleApiBudget(); // see api-budget.ts: the shared 300/min API floor must not be spent by the previous test
   await page.setViewportSize({ width: 390, height: 844 });
   await info.attach('browser', { body: browser.version(), contentType: 'text/plain' });
 });

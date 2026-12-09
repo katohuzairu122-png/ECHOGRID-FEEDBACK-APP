@@ -39,6 +39,33 @@ describe('Responses', () => {
   });
 });
 
+describe('Responses export (SURVEYS-EXPORT-01)', () => {
+  const ready = { status: 'ready' as const, data: { items: [{ ref: 'abcd1234', completedAt: '2026-12-01T10:00:00Z', source: 'link', answers: [] }], nextCursor: null } };
+  it('offers a same-site POST export for the selected campaign when responses exist', () => {
+    renderWithIntl(<SurveyResponsesView campaigns={{ status: 'ready', data: [campaign()] }} selected={campaign().id} page={ready} />);
+    const form = screen.getByTestId('responses-export');
+    expect(form).toHaveAttribute('method', 'post');
+    expect(form).toHaveAttribute('action', '/dashboard/surveys/responses/export');
+    expect(form.querySelector('input[name="campaign"]')).toHaveAttribute('value', campaign().id);
+    expect(screen.getByRole('button', { name: 'Export responses (CSV)' })).toBeInTheDocument();
+    expect(screen.getByText(/up to 5,000 of the newest responses/)).toBeInTheDocument();
+  });
+  it('offers no export without permission or without responses', () => {
+    const { unmount } = renderWithIntl(<SurveyResponsesView campaigns={{ status: 'ready', data: [campaign()] }} selected={campaign().id} page={{ status: 'forbidden' }} />);
+    expect(screen.queryByTestId('responses-export')).toBeNull();
+    unmount();
+    renderWithIntl(<SurveyResponsesView campaigns={{ status: 'ready', data: [campaign()] }} selected={campaign().id} page={{ status: 'ready', data: { items: [], nextCursor: null } }} />);
+    expect(screen.queryByTestId('responses-export')).toBeNull();
+  });
+  it('explains a failed or refused export instead of staying silent', () => {
+    const { unmount } = renderWithIntl(<SurveyResponsesView campaigns={{ status: 'ready', data: [campaign()] }} selected={campaign().id} page={ready} exportStatus="failed" />);
+    expect(screen.getByTestId('export-status')).toHaveTextContent('could not be created');
+    unmount();
+    renderWithIntl(<SurveyResponsesView campaigns={{ status: 'ready', data: [campaign()] }} selected={campaign().id} page={ready} exportStatus="forbidden" />);
+    expect(screen.getByTestId('export-status')).toHaveTextContent('needs the survey responses permission');
+  });
+});
+
 describe('Analytics', () => {
   const a: SurveyAnalyticsDto = { started: 10, completed: 4, completionRate: 40, satisfaction: 62, daily: [], sources: [{ source: 'link', completed: 4 }], questions: [{ key: 'q1', label: 'Staff', type: 'rating', answered: 4, average: 2.5, distribution: [{ option: '1', count: 2 }, { option: '5', count: 2 }] }] } as unknown as SurveyAnalyticsDto;
   it('derives only data-backed insights', () => {
