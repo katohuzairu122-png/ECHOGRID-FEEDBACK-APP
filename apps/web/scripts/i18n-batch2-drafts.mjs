@@ -56,10 +56,17 @@ const programmeFormReviewKeys = [
   'stampThreshold', 'stampThresholdHint', 'freeItemReward', 'freeItemHint',
   'stampMinimumHint', 'stampExpiry', 'stampExpiryHint', 'expiryNever',
   'expiryDays', 'expiryDaysLabel', 'resetOnCompletion',
+  'milestoneMetric', 'notATier', 'metricPurchases', 'metricVisits',
+  'metricSpend', 'milestones', 'threshold', 'ascendingHint',
+  'milestoneReward', 'addRow', 'removeRow', 'streakPeriod',
+  'periodDay', 'periodWeek', 'requiredPeriods', 'requiredPeriodsHint',
+  'gracePeriods', 'graceHint', 'streakEvidence', 'localTimeNote',
+  'evidenceVisit', 'evidencePurchase', 'streakReward', 'effectiveFrom',
+  'effectiveUntil', 'localDateHint',
 ];
 
 const numericCopy = new Set([
-  ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint']
+  ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint']
     .map((key) => `loyalty.programmes.form.${key}`),
   ...['LP-01', 'LP-02', 'LP-03', 'LP-04', 'LP-07'].map((id) => `loyalty.programmes.types.${id}.example`),
   'loyalty.staff.tiers.emptyDescription',
@@ -88,7 +95,8 @@ const structuredCopy = new Map([
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
-  ...['pointsPerUnit', 'minimumAmount'].map((key) => [`loyalty.programmes.form.${key}`, 'currency']),
+  ...['threshold', 'milestoneReward'].map((key) => [`loyalty.programmes.form.${key}`, ['n']]),
+  ...['pointsPerUnit', 'minimumAmount', 'metricSpend'].map((key) => [`loyalty.programmes.form.${key}`, 'currency']),
   ...['lp01', 'lp04_purchases', 'lp04_visits', 'lp04_spend', 'lp05_day', 'lp05_week']
     .map((id) => [`loyalty.programmes.preview.lines.${id}`, ['n']]),
   ['loyalty.programmes.preview.lines.lp06', ['start', 'end', 'days']],
@@ -363,7 +371,7 @@ export function validateDraft(locale, draft, source) {
           !isDeepStrictEqual(value.match(/\d+(?:[.,]\d+)?/gu)?.map((n) => n.replace(',', '.')), ['1.5'])) {
         errors.push(`${locale}:${key}: decimal rate example changed`);
       }
-      if (key === 'loyalty.programmes.form.pointsPerCheckinHint' && !/\bQR\b/u.test(value)) {
+      if (['loyalty.programmes.form.pointsPerCheckinHint', 'loyalty.programmes.form.evidenceVisit'].includes(key) && !/\bQR\b/u.test(value)) {
         errors.push(`${locale}:${key}: check-in QR marker changed`);
       }
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
@@ -605,7 +613,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        n: 2, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
