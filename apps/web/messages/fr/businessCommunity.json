@@ -116,7 +116,10 @@
       "rules": "Pas de mise en forme, de mentions, de hashtags, d'adresses e-mail ni de numéros de téléphone. Les offres et promotions suivent le même examen que toute autre publication.",
       "save": "Enregistrer le brouillon",
       "saving": "Enregistrement…",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "saveAndSubmit": "Enregistrer et soumettre pour examen",
+      "savedNotSubmitted": "Votre texte est enregistré comme brouillon. Il n'a pas été soumis.",
+      "submitNote": "La soumission envoie la publication à la modération de la plateforme. Rien n'est public tant qu'elle n'est pas approuvée."
     },
     "languages": {
       "en": "Anglais",

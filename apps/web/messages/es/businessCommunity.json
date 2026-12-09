@@ -116,7 +116,10 @@
       "rules": "Sin formato, menciones, hashtags, correos electrónicos ni números de teléfono. Las ofertas y promociones siguen la misma revisión que cualquier otra publicación.",
       "save": "Guardar borrador",
       "saving": "Guardando…",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "saveAndSubmit": "Guardar y enviar a revisión",
+      "savedNotSubmitted": "Su texto se guardó como borrador. No se envió.",
+      "submitNote": "Al enviar, la publicación pasa a la moderación de la plataforma. Nada es público hasta que se apruebe."
     },
     "languages": {
       "en": "Inglés",
