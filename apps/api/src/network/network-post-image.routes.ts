@@ -10,7 +10,7 @@ import { createRepositories } from '../repositories';
 import { R2AssetStore } from '../assets/r2-asset-store';
 import { readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
 import type { AssetStore } from '../assets/asset-store';
-import { isBusinessDistributionEnabled, isNetworkFeedEnabled } from './network-flag';
+import { isBusinessDistributionEnabled, isNetworkFeedEnabled, isPostImagesEnabled } from './network-flag';
 
 type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
@@ -45,8 +45,7 @@ export type PostImageRouteOptions = {
 };
 
 /**
- * GET /network/post-images/:handle/content: customer-facing bytes of an approved business post image. Needs the Feed AND business distribution to be open (the
- * same controls as the posts themselves), a signed-in customer with a verified phone, and a currently visible post. Private, no-store, nosniff, sandboxed.
+ * GET /network/post-images/:handle/content: customer-facing bytes of an approved business post image. Needs the Feed, business distribution AND the post-images control to be open, a signed-in customer with a verified phone, and a currently visible post. Private, no-store, nosniff, sandboxed.
  */
 export function createPostImageRoutes(options: PostImageRouteOptions) {
   const routes = new Hono<Env>();
@@ -71,7 +70,7 @@ export function createPostImageRoutes(options: PostImageRouteOptions) {
 }
 
 export const networkPostImageRoutes = createPostImageRoutes({
-  isEnabled: (env) => isNetworkFeedEnabled(env) && isBusinessDistributionEnabled(env),
+  isEnabled: (env) => isNetworkFeedEnabled(env) && isBusinessDistributionEnabled(env) && isPostImagesEnabled(env),
   assertVerifiedPhone: async (c, customerId) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try { await assertVerifiedPhone(createRepositories(db), customerId, 'network'); } finally { c.executionCtx.waitUntil(close()); }

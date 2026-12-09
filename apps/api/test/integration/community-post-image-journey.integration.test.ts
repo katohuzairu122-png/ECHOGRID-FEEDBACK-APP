@@ -62,7 +62,7 @@ async function req(path: string, o: { method?: string; token?: string; businessI
   else if (o.json !== undefined) { headers.set('content-type', 'application/json'); body = JSON.stringify(o.json); }
   const env = {
     HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl }, JWT_ACCESS_SECRET: SECRET,
-    API_RATE_LIMITER: { limit: async () => ({ success: true }) }, NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true', NETWORK_FEED_ENABLED: 'true',
+    API_RATE_LIMITER: { limit: async () => ({ success: true }) }, NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true', NETWORK_FEED_ENABLED: 'true', COMMUNITY_POST_IMAGES_ENABLED: 'true',
     NETWORK_BUSINESS_DAILY_POST_CAP: '60', ASSET_BUCKET: bucket, ...o.env,
   } as unknown as Bindings;
   const res = await app.request(path, { method: o.method ?? 'GET', headers, ...(body !== undefined ? { body } : {}) }, env,
@@ -118,7 +118,7 @@ describe.skipIf(!databaseUrl)('Community post image: full-stack journey (disposa
 
   it('1–10: draft, upload, replace, remove, submit, moderator review, approval, customer access, revocation, restoration, text-only', async () => {
     const f = createNetworkFeedSource(buildDb(client));
-    const feedItem = async (handle: string) => (await f.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeCustomerPosts: false })).items.find((i) => i.handle === handle);
+    const feedItem = async (handle: string) => (await f.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeBusinessImages: true, includeCustomerPosts: false })).items.find((i) => i.handle === handle);
 
     // 1. unpublished draft (text only)
     const post = await create('Journey post one');
@@ -210,6 +210,19 @@ describe.skipIf(!databaseUrl)('Community post image: full-stack journey (disposa
     expect((await req(`${PM}/revisions/${rev}/reject`, { method: 'POST', token: tok.modA!, json: { reasonCode: 'misleading_claim' } })).status).toBe(200);
     expect((await customerImage(post.handle)).status).toBe(404);
     expect((await req(`${PM}/revisions/${rev}/image`, { token: tok.modA! })).status).toBe(404); // decided: no longer in review
-    expect((await f.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeCustomerPosts: false })).items.find((i) => i.handle === post.handle)).toBeUndefined();
+    expect((await f.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeBusinessImages: true, includeCustomerPosts: false })).items.find((i) => i.handle === post.handle)).toBeUndefined();
+  });
+  it('CP2-05: with the post-images control closed nothing image-related works, and text posts are unaffected', async () => {
+    const off = { COMMUNITY_POST_IMAGES_ENABLED: 'false' };
+    expect((await req(`${BP}/images`, { method: 'POST', raw: png(640, 480, 41), ...own(), env: off })).status).toBe(404);
+    const withImg = await req(BP, { method: 'POST', json: content('No picture allowed', randomUUID()), ...own(), env: off });
+    expect(withImg.status).toBe(422);
+    expect(((await withImg.json()) as { error: { code: string } }).error.code).toBe('NETWORK_IMAGE_INVALID');
+    const text = await req(BP, { method: 'POST', json: content('Plain text with the control closed'), ...own(), env: off });
+    expect(text.status).toBe(201);
+    // an approved image post is not served to customers while the control is closed (the route itself is also closed in the default mount)
+    const f = createNetworkFeedSource(buildDb(client));
+    const items = (await f.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeCustomerPosts: false })).items;
+    expect(items.every((i) => !('imageHandle' in i))).toBe(true);
   });
 });

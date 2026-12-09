@@ -69,3 +69,18 @@ describe('GET /network/post-images/:handle/content (CP2-03)', () => {
     expect(phone).toHaveBeenCalledWith(expect.anything(), '11111111-1111-4111-8111-111111111111');
   });
 });
+
+describe('post images control (CP2-05)', () => {
+  it('is closed unless COMMUNITY_POST_IMAGES_ENABLED is exactly "true"', async () => {
+    const { isPostImagesEnabled } = await import('./network-flag');
+    expect(isPostImagesEnabled({})).toBe(false);
+    for (const v of ['false', 'TRUE', '1', ' true', '']) expect(isPostImagesEnabled({ COMMUNITY_POST_IMAGES_ENABLED: v })).toBe(false);
+    expect(isPostImagesEnabled({ COMMUNITY_POST_IMAGES_ENABLED: 'true' })).toBe(true);
+  });
+  it('the production wrangler [vars] never open it', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const toml = readFileSync(resolve(process.cwd(), 'wrangler.toml'), 'utf8');
+    expect(toml).not.toMatch(/COMMUNITY_POST_IMAGES_ENABLED/);
+  });
+});

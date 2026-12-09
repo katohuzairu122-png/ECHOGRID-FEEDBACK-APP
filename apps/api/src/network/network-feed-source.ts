@@ -163,7 +163,7 @@ export function createNetworkFeedSource(db: Database): FeedSource {
         // Only a business post carries a profile handle; an official item keeps exactly the original closed shape.
         ...(row.content_class === 'business' ? { businessHandle: row.business_handle } : {}),
         // CP2-03: present only when the approved live revision has a ready image of the same business; text-only posts keep the exact original shape.
-        ...(row.content_class === 'business' && row.image_handle ? { imageHandle: row.image_handle } : {}),
+        ...(input.includeBusinessImages === true && row.content_class === 'business' && row.image_handle ? { imageHandle: row.image_handle } : {}),
         body: row.body,
         linkUrl: row.link_url,
         contentLocale: row.content_locale,

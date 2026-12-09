@@ -39,6 +39,7 @@ async function call(c: Call) {
     HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl },
     JWT_ACCESS_SECRET: SECRET,
     API_RATE_LIMITER: { limit: async () => ({ success: true }) },
+    COMMUNITY_POST_IMAGES_ENABLED: 'true',
     NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true',
     NETWORK_BUSINESS_DAILY_POST_CAP: '60', // the cap itself is exercised in its own test on a business of its own
     ...c.env,
@@ -326,7 +327,7 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
         method: 'POST', headers: { Authorization: `Bearer ${token}`, 'X-Business-Id': biz, 'content-type': type, 'content-length': String(bytes.byteLength) }, body: bytes,
       }, {
         HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl }, JWT_ACCESS_SECRET: SECRET,
-        API_RATE_LIMITER: { limit: async () => ({ success: true }) }, NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true', ...env,
+        API_RATE_LIMITER: { limit: async () => ({ success: true }) }, NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true', COMMUNITY_POST_IMAGES_ENABLED: 'true', ...env,
       } as unknown as Bindings, { waitUntil: (p: Promise<unknown>) => { pending.push(p); }, passThroughOnException: () => {}, props: {} });
       await Promise.all(pending);
       const json = (await res.json().catch(() => ({}))) as { data?: { id: string }; error?: { code: string } };
@@ -336,7 +337,7 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
       const pending: Promise<unknown>[] = [];
       const res = await app.request(`/api/v1/network/business-posts/images/${assetId}`, { headers: { Authorization: `Bearer ${token}`, 'X-Business-Id': biz } }, {
         HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl }, JWT_ACCESS_SECRET: SECRET,
-        API_RATE_LIMITER: { limit: async () => ({ success: true }) }, NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true', ASSET_BUCKET: bucket,
+        API_RATE_LIMITER: { limit: async () => ({ success: true }) }, NETWORK_BUSINESS_PUBLISHING_ENABLED: 'true', COMMUNITY_POST_IMAGES_ENABLED: 'true', ASSET_BUCKET: bucket,
       } as unknown as Bindings, { waitUntil: (p: Promise<unknown>) => { pending.push(p); }, passThroughOnException: () => {}, props: {} });
       await Promise.all(pending);
       return res;
@@ -387,7 +388,7 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
       const feed = createNetworkFeedSource(buildDb(client));
       const customerId = randomUUID();
       const feedItem = async (handle: string) =>
-        (await feed.listVisible({ customerId, cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeCustomerPosts: false })).items.find((i) => i.handle === handle);
+        (await feed.listVisible({ customerId, cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeBusinessImages: true, includeCustomerPosts: false })).items.find((i) => i.handle === handle);
       const asset = await upload(tok.ownerA!, bizA, png(640, 480, 11));
       const withImage = (await call({ method: 'POST', body: { ...body('Approved picture post'), imageAssetId: asset.id }, ...own() })).data.handle as string;
       const textOnly = (await call({ method: 'POST', body: body('Text only post CP2-03'), ...own() })).data.handle as string;

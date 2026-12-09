@@ -11,7 +11,7 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
-import { isBusinessPublishingEnabled } from './network-flag';
+import { isBusinessPublishingEnabled, isPostImagesEnabled } from './network-flag';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { ingestBusinessImage, readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
 import { R2AssetStore } from '../assets/r2-asset-store';
@@ -53,6 +53,11 @@ async function withService<T>(c: Context<Env>, work: (service: NetworkBusinessPo
   }
 }
 
+/** CP2-05: with the post-images control closed no picture may be attached (text is unaffected). */
+function assertImageAllowed(c: Context<Env>, imageAssetId: string | null | undefined) {
+  if (imageAssetId && !isPostImagesEnabled(c.env)) throw new AppError('Post pictures are not available.', 422, 'NETWORK_IMAGE_INVALID');
+}
+
 function handleParam(c: Context<Env>): string {
   const handle = c.req.param('handle') ?? '';
   if (!HANDLE.test(handle)) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
@@ -64,6 +69,7 @@ const audit = async (c: Context<Env>, service: NetworkBusinessPostService, actio
   c.set('auditMetadata', { action, entityType: 'network_post', entityId: await service.idOf(c.get('businessId'), handle) });
 
 function imageStore(c: Context<Env>): R2AssetStore {
+  if (!isPostImagesEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   if (!c.env.ASSET_BUCKET) throw new AppError('Image storage is not configured.', 503, 'STORAGE_NOT_CONFIGURED');
   return new R2AssetStore(c.env.ASSET_BUCKET);
 }
@@ -120,6 +126,7 @@ networkBusinessPostRoutes.get('/:handle', (c) =>
 networkBusinessPostRoutes.post('/', async (c) => {
   writable(c);
   const body = await parseJsonBody(c.req.raw, contentSchema);
+  assertImageAllowed(c, body.imageAssetId);
   return withService(c, async (service) => {
     const post = await service.createDraft(c.get('businessId'), c.get('userId') as string, body);
     await audit(c, service, 'network.business_post_draft_created', post.handle);
@@ -130,6 +137,7 @@ networkBusinessPostRoutes.post('/', async (c) => {
 networkBusinessPostRoutes.put('/:handle/draft', async (c) => {
   writable(c);
   const body = await parseJsonBody(c.req.raw, contentSchema);
+  assertImageAllowed(c, body.imageAssetId);
   return withService(c, async (service) => {
     const handle = handleParam(c);
     const post = await service.saveDraft(c.get('businessId'), handle, c.get('userId') as string, body);
