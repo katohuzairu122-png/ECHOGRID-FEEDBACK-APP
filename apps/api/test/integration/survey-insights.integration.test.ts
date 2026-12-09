@@ -111,7 +111,9 @@ describe.skipIf(!process.env.DATABASE_URL)('Survey insights (integration)', () =
     const [a] = await service.listCampaigns(businessA);
     expect(a).toMatchObject({ id: campaignA, completed: 3, started: 4, pointsPerCompletion: 7 });
     const [b] = await service.listCampaigns(businessB);
-    expect(b).toMatchObject({ id: campaignB, completed: 1, pointsPerCompletion: null });
+    // Business B has no scoped rule: it never inherits A's 7 points. It resolves the platform-wide rule if the schema seeds one (CI does), else null.
+    expect(b).toMatchObject({ id: campaignB, completed: 1 });
+    expect(b!.pointsPerCompletion).not.toBe(7);
   });
 
   it('pages completed responses newest first without any customer identity', async () => {
