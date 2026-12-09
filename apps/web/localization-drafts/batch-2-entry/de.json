@@ -1707,6 +1707,24 @@
         "activated": "Programm aktiviert.",
         "paused": "Programm pausiert. Kunden sammeln erst wieder etwas, wenn ein Programm aktiv ist.",
         "retired": "Programm endgültig eingestellt."
+      },
+      "preview": {
+        "title": "Das sehen Kunden",
+        "purchase": "Einkauf",
+        "earns": "Gutschrift",
+        "points": "{count, plural, one {# Punkt} other {# Punkte}}",
+        "notQualifying": "Erfüllt die Bedingungen nicht",
+        "note": "Für diese Vorschau gelten dieselben Regeln wie an der Kasse.",
+        "lines": {
+          "lp01": "Eine volle Karte mit {n} Stempeln bringt die Prämie.",
+          "lp04_purchases": "Nach {n} Einkäufen wird eine Prämie freigeschaltet.",
+          "lp04_visits": "Nach {n} Besuchen wird eine Prämie freigeschaltet.",
+          "lp04_spend": "Nach Ausgaben von {n} wird eine Prämie freigeschaltet.",
+          "lp05_day": "{n} Tage in Folge bringen die Prämie.",
+          "lp05_week": "{n} Wochen in Folge bringen die Prämie.",
+          "lp06": "An {days} ausgewählten Tagen gibt es zwischen {start} und {end} einen Bonus.",
+          "lp07": "Mission {name}: Erreichen Sie {target} innerhalb von {days} Tagen."
+        }
       }
     }
   },

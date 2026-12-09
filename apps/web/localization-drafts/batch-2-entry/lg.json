@@ -1707,6 +1707,24 @@
         "activated": "Enteekateeka etandise okukola.",
         "paused": "Enteekateeka eyimiriziddwamu. Bakasitoma tebalina kye banaafuna okutuusa ng'enteekateeka etandise okukola.",
         "retired": "Enteekateeka eggaddwa ddala."
+      },
+      "preview": {
+        "title": "Bakasitoma bye banaalaba",
+        "purchase": "Okugula",
+        "earns": "By'afuna",
+        "points": "{count, plural, one {Akabonero #} other {Obubonero #}}",
+        "notQualifying": "Tekituukiriza bisaanyizo",
+        "note": "Okulaga kuno kugoberera amateeka ge bakozesa ku kifo we basasulira.",
+        "lines": {
+          "lp01": "Bw'omala okujjuza kaadi ya sitampu {n}, ofuna empeera.",
+          "lp04_purchases": "Bw'omala okugula emirundi {n}, empeera eba esobola okufunibwa.",
+          "lp04_visits": "Bw'omala okukyalira emirundi {n}, empeera eba esobola okufunibwa.",
+          "lp04_spend": "Bw'omala okusaasaanya {n}, empeera eba esobola okufunibwa.",
+          "lp05_day": "Bw'omala ennaku {n} eziddiriŋŋana, ofuna empeera.",
+          "lp05_week": "Bw'omala wiiki {n} eziddiriŋŋana, ofuna empeera.",
+          "lp06": "Ekirabo ekyongerezebwa okuva ku {start} okutuuka ku {end} mu nnaku {days} ezirondeddwa.",
+          "lp07": "Omulimu {name}: tuuka ku {target} mu nnaku {days}."
+        }
       }
     }
   },

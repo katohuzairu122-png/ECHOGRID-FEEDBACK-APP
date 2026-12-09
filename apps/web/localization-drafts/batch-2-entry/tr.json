@@ -1707,6 +1707,24 @@
         "activated": "Program etkinleştirildi.",
         "paused": "Program duraklatıldı. Bir program etkin olana kadar müşteriler kazanım elde edemez.",
         "retired": "Program kalıcı olarak sonlandırıldı."
+      },
+      "preview": {
+        "title": "Müşterilerin görecekleri",
+        "purchase": "Alışveriş",
+        "earns": "Kazanım",
+        "points": "{count, plural, one {# puan} other {# puan}}",
+        "notQualifying": "Koşulları karşılamıyor",
+        "note": "Bu önizlemede kasadaki kurallar uygulanır.",
+        "lines": {
+          "lp01": "{n} damgalık kart tamamlanınca ödül kazanılır.",
+          "lp04_purchases": "{n} alışverişten sonra ödül açılır.",
+          "lp04_visits": "{n} ziyaretten sonra ödül açılır.",
+          "lp04_spend": "{n} harcama yapıldıktan sonra ödül açılır.",
+          "lp05_day": "Arka arkaya {n} gün tamamlanınca ödül kazanılır.",
+          "lp05_week": "Arka arkaya {n} hafta tamamlanınca ödül kazanılır.",
+          "lp06": "Seçilen {days} günde {start} ile {end} arasında bonus.",
+          "lp07": "Görev {name}: {days} gün içinde {target} hedefine ulaşın."
+        }
       }
     }
   },

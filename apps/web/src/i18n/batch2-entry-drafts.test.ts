@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2037\/\d+ source keys each; 24444 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2051\/\d+ source keys each; 24612 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -776,6 +776,21 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('rejects dropped preview thresholds, repeated times and missing plural categories', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(points,lp04_spend,lp06,lp07)=>({loyalty:{programmes:{preview:{points,lines:{lp04_spend,lp06,lp07}}}}});
+      const src=doc('{count, plural, one {# point} other {# points}}','Spend {n}','Between {start} and {end} on {days} days.','Mission {name}: reach {target} within {days} days.');
+      const good=doc('{count, plural, one {# Punkt} other {# Punkte}}','{n} ausgeben','An {days} Tagen zwischen {start} und {end}.','Mission {name}: in {days} Tagen {target} erreichen.');
+      const bad=doc('{count, plural, other {# Punkte}}','Geld ausgeben','An {days} Tagen zwischen {start} und {start}.','Mission {name}: in {days} Tagen das Ziel erreichen.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,src),validateDraft('de',bad,src)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], ['points', 'lines.lp04_spend', 'lines.lp06', 'lines.lp07'].map(
+      (key) => `de:loyalty.programmes.preview.${key}: invalid structured message`,
+    )]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -784,13 +799,13 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2037);
+    expect(coverage.translated).toBe(12 * 2051);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     const programmeGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'));
     expect(programmeGaps.some((gap: { key: string }) =>
       /^loyalty\.programmes\.(?:(?:title|subtitle)$|(?:setup|none|choose|switch|configure|cards|status|active|others|actions)\.)/.test(gap.key)
     )).toBe(false);
-    expect(programmeGaps.some((gap: { key: string }) => /^loyalty\.programmes\.(?:types|confirmLabel|activation|saved)\./.test(gap.key))).toBe(false);
+    expect(programmeGaps.some((gap: { key: string }) => /^loyalty\.programmes\.(?:types|confirmLabel|activation|saved|preview)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);

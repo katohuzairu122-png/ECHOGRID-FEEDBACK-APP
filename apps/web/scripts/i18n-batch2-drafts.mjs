@@ -75,6 +75,11 @@ const numericCopy = new Set([
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
   ['loyalty.programmes.activation.replaces', 'name'],
+  ['loyalty.programmes.preview.points', 'countPlural'],
+  ...['lp01', 'lp04_purchases', 'lp04_visits', 'lp04_spend', 'lp05_day', 'lp05_week']
+    .map((id) => [`loyalty.programmes.preview.lines.${id}`, ['n']]),
+  ['loyalty.programmes.preview.lines.lp06', ['start', 'end', 'days']],
+  ['loyalty.programmes.preview.lines.lp07', ['name', 'target', 'days']],
   ['b2b.dashboard.termsHeading', ['version']],
   [`${customer}.accountDeletion.pendingDescription`, 'date'],
   ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
@@ -423,7 +428,7 @@ export function readEntryReview() {
     others: messages.loyalty.programmes.others, actions: messages.loyalty.programmes.actions,
     types: messages.loyalty.programmes.types,
     confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
-    saved: messages.loyalty.programmes.saved,
+    saved: messages.loyalty.programmes.saved, preview: messages.loyalty.programmes.preview,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -550,7 +555,17 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (contract === 'backArrow') sample = `<span aria-hidden="true">${sample[0]}</span>${sample.slice(1)}`;
-    if (prefix === 'loyalty.staff.campaignDashboard' && Array.isArray(contract)) {
+    if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
+      const fmt = new Intl.NumberFormat(locale);
+      const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
+      const clock = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+      const values = {
+        n: key === 'lines.lp04_spend' ? money.format(25) : fmt.format(5),
+        start: clock.format(new Date('2030-01-15T14:00:00Z')), end: clock.format(new Date('2030-01-15T17:00:00Z')),
+        days: fmt.format(3), name: 'Example Mission', target: fmt.format(7),
+      };
+      for (const arg of contract) sample = sample.replace(`{${arg}}`, `<bdi>${escape(values[arg])}</bdi>`);
+    } else if (prefix === 'loyalty.staff.campaignDashboard' && Array.isArray(contract)) {
       const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
       const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
       const num = new Intl.NumberFormat(locale);
@@ -734,7 +749,7 @@ export function renderEntryPreview(dossiers) {
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved'].includes(key))),
+        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved', 'preview'].includes(key))),
         'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.programmes.types, 'loyalty.programmes.types', 'data-loyalty-programme-types-copy', draft.loyalty.programmes.cards.title, locale)}
@@ -742,6 +757,7 @@ export function renderEntryPreview(dossiers) {
         { confirmLabel: draft.loyalty.programmes.confirmLabel, activation: draft.loyalty.programmes.activation, saved: draft.loyalty.programmes.saved },
         'loyalty.programmes', 'data-loyalty-programme-lifecycle-copy', draft.loyalty.programmes.activation.title, locale,
       )}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.preview, 'loyalty.programmes.preview', 'data-loyalty-programme-preview-copy', draft.loyalty.programmes.preview.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

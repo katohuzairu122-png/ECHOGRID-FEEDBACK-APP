@@ -1707,6 +1707,24 @@
         "activated": "Na-activate ang programa.",
         "paused": "Naka-pause ang programa. Walang maiipon ang mga customer hanggang magkaroon ng aktibong programa.",
         "retired": "Tuluyan nang isinara ang programa."
+      },
+      "preview": {
+        "title": "Ang makikita ng mga customer",
+        "purchase": "Pagbili",
+        "earns": "Makukuha",
+        "points": "{count, plural, one {# puntos} other {# puntos}}",
+        "notQualifying": "Hindi kwalipikado",
+        "note": "Pareho ang mga patakaran sa preview na ito at sa kaha.",
+        "lines": {
+          "lp01": "Makukuha ang gantimpala kapag nakumpleto ang card na may {n} stamp.",
+          "lp04_purchases": "Magiging available ang gantimpala pagkatapos ng {n} pagbili.",
+          "lp04_visits": "Magiging available ang gantimpala pagkatapos ng {n} pagbisita.",
+          "lp04_spend": "Magiging available ang gantimpala pagkatapos gumastos ng {n}.",
+          "lp05_day": "Makukuha ang gantimpala matapos ang {n} magkakasunod na araw.",
+          "lp05_week": "Makukuha ang gantimpala matapos ang {n} magkakasunod na linggo.",
+          "lp06": "May bonus mula {start} hanggang {end} sa {days} napiling araw.",
+          "lp07": "Misyon {name}: abutin ang {target} sa loob ng {days} araw."
+        }
       }
     }
   },

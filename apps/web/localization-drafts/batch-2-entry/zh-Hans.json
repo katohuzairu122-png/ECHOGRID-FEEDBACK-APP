@@ -1707,6 +1707,24 @@
         "activated": "计划已启用。",
         "paused": "计划已暂停。在有计划启用之前，顾客不会获得任何累计权益。",
         "retired": "计划已永久停用。"
+      },
+      "preview": {
+        "title": "顾客将看到的内容",
+        "purchase": "购买",
+        "earns": "获得",
+        "points": "{count, plural, other {# 积分}}",
+        "notQualifying": "不符合条件",
+        "note": "此预览采用与收银台相同的规则。",
+        "lines": {
+          "lp01": "集满卡上的 {n} 个印章即可获得奖励。",
+          "lp04_purchases": "购买满 {n} 次后解锁奖励。",
+          "lp04_visits": "到店满 {n} 次后解锁奖励。",
+          "lp04_spend": "消费满 {n} 后解锁奖励。",
+          "lp05_day": "连续完成 {n} 天即可获得奖励。",
+          "lp05_week": "连续完成 {n} 周即可获得奖励。",
+          "lp06": "在选定的 {days} 天内，{start} 至 {end} 期间可获得额外奖励。",
+          "lp07": "任务「{name}」：在 {days} 天内达到目标 {target}。"
+        }
       }
     }
   },

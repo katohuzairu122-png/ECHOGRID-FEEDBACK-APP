@@ -1707,6 +1707,24 @@
         "activated": "Programa ativado.",
         "paused": "Programa pausado. Os clientes não ganham nada até haver um programa ativo.",
         "retired": "Programa encerrado definitivamente."
+      },
+      "preview": {
+        "title": "O que os clientes verão",
+        "purchase": "Compra",
+        "earns": "Ganha",
+        "points": "{count, plural, one {# ponto} many {# pontos} other {# pontos}}",
+        "notQualifying": "Não atende aos critérios",
+        "note": "Esta prévia usa as mesmas regras do caixa.",
+        "lines": {
+          "lp01": "Completar um cartão de {n} selos dá direito à recompensa.",
+          "lp04_purchases": "Após {n} compras, uma recompensa é desbloqueada.",
+          "lp04_visits": "Após {n} visitas, uma recompensa é desbloqueada.",
+          "lp04_spend": "Após gastar {n}, uma recompensa é desbloqueada.",
+          "lp05_day": "{n} dias seguidos dão direito à recompensa.",
+          "lp05_week": "{n} semanas seguidas dão direito à recompensa.",
+          "lp06": "Bônus entre {start} e {end} em {days} dias selecionados.",
+          "lp07": "Missão {name}: alcance {target} em até {days} dias."
+        }
       }
     }
   },

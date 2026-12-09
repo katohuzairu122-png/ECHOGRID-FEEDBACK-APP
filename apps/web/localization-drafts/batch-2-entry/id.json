@@ -1707,6 +1707,24 @@
         "activated": "Program diaktifkan.",
         "paused": "Program dijeda. Pelanggan tidak memperoleh apa pun hingga ada program yang aktif.",
         "retired": "Program dihentikan secara permanen."
+      },
+      "preview": {
+        "title": "Yang akan dilihat pelanggan",
+        "purchase": "Pembelian",
+        "earns": "Perolehan",
+        "points": "{count, plural, other {# poin}}",
+        "notQualifying": "Tidak memenuhi syarat",
+        "note": "Pratinjau ini menggunakan aturan yang sama dengan kasir.",
+        "lines": {
+          "lp01": "Kartu dengan {n} stempel yang sudah lengkap menghasilkan hadiah.",
+          "lp04_purchases": "Hadiah terbuka setelah {n} pembelian.",
+          "lp04_visits": "Hadiah terbuka setelah {n} kunjungan.",
+          "lp04_spend": "Hadiah terbuka setelah membelanjakan {n}.",
+          "lp05_day": "Hadiah diperoleh setelah {n} hari berturut-turut.",
+          "lp05_week": "Hadiah diperoleh setelah {n} minggu berturut-turut.",
+          "lp06": "Bonus antara {start} dan {end} pada {days} hari yang dipilih.",
+          "lp07": "Misi {name}: capai {target} dalam {days} hari."
+        }
       }
     }
   },

@@ -1707,6 +1707,24 @@
         "activated": "Mpango umewashwa.",
         "paused": "Mpango umesitishwa kwa muda. Wateja hawatapata chochote hadi mpango uwe unatumika.",
         "retired": "Mpango umefungwa kabisa."
+      },
+      "preview": {
+        "title": "Wateja wataona nini",
+        "purchase": "Ununuzi",
+        "earns": "Anachopata",
+        "points": "{count, plural, one {Pointi #} other {Pointi #}}",
+        "notQualifying": "Haistahiki",
+        "note": "Onyesho hili linatumia sheria zilezile za kaunta ya malipo.",
+        "lines": {
+          "lp01": "Ukikamilisha kadi ya mihuri {n}, unapata zawadi.",
+          "lp04_purchases": "Baada ya manunuzi {n}, zawadi inapatikana.",
+          "lp04_visits": "Baada ya ziara {n}, zawadi inapatikana.",
+          "lp04_spend": "Baada ya kutumia {n}, zawadi inapatikana.",
+          "lp05_day": "Ukipata siku {n} mfululizo, unapata zawadi.",
+          "lp05_week": "Ukipata wiki {n} mfululizo, unapata zawadi.",
+          "lp06": "Bonasi kuanzia {start} hadi {end} katika siku {days} zilizochaguliwa.",
+          "lp07": "Lengo {name}: fikia {target} ndani ya siku {days}."
+        }
       }
     }
   },
