@@ -81,5 +81,26 @@
  "branches.qrButton": {
   "fil": "QR code",
   "pt": "QR code"
+ },
+ "dashboard.surveys.builder.desktop": {
+  "fil": "Desktop",
+  "de": "Desktop",
+  "id": "Desktop"
+ },
+ "dashboard.surveys.builder.mobile": {
+  "fil": "Mobile"
+ },
+ "dashboard.surveys.mine.statusFilter": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "dashboard.surveys.source.link": {
+  "fil": "Link",
+  "de": "Link",
+  "pt": "Link"
+ },
+ "dashboard.surveys.templates.postVisit.options.service": {
+  "de": "Service"
  }
 }
