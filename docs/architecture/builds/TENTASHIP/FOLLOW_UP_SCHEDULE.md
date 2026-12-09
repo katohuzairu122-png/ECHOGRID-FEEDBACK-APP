@@ -220,6 +220,19 @@ Root cause: on the code step the control was a link to the same URL, and the ser
 | CP-03 | An approved recovery path when the customer legitimately owns a number already verified elsewhere (ownership verification and authorization). Owner decision required; not implemented. | blocked on Owner decision |
 | CP-04 | Browser journey and hosted CI. | not started |
 
+## COMMUNITY-PROFILE-ELIGIBILITY-01 — Business profile publication and Community post eligibility (Owner directive, 2026-12-09)
+
+Source: Owner production acceptance screenshots. Status words are strict; nothing here is merged, deployed or activated.
+
+| ID | Requirement | Status |
+|---|---|---|
+| CPE-01 | Community and B2B are separate: Community posting reads the business public-profile publication state and business status; B2B participation, terms, verification and plan are NOT Community requirements. Finding: both share `business_public_profiles.publication_state` as the profile source, but only B2B adds participation/terms/verification. | implemented, tested (API integration 13/13 local) |
+| CPE-02 | Drafts need an active business, not a published profile (the unpublished profile row, which the post FK requires, is created on first use; no migration). Submit for review still needs a published profile and an active business; the database go-live trigger and platform moderation are unchanged. | implemented, tested |
+| CPE-03 | Exact unmet-requirement errors (`NETWORK_BUSINESS_INACTIVE`, `NETWORK_PROFILE_NOT_PUBLISHED`) and `GET /network/business-posts/eligibility`; My Posts shows status, missing requirements and a link to the profile. | implemented, tested |
+| CPE-04 | Obvious publication action: Overview quick action "Public listing" (existing draft, review, publish workflow at /dashboard/profile/public, profile:edit / profile:submit). Publication remains platform-reviewed. | implemented |
+| CPE-05 | Business Network "partially unavailable" warning: expected 403 gates (`B2B_PARTICIPATION_REQUIRED`, `B2B_VERIFICATION_REQUIRED`) are no longer reported as an outage; the restrictions themselves are unchanged. | implemented, tested |
+| CPE-06 | Browser journey and hosted CI on the exact PR head; Owner merge, release and acceptance. | not started |
+
 SURVEYS-EXPORT-01 status as a whole: implemented, tested, CI verified (26 of 26 checks at head `7ab5ebe`), merged (#821, `305bd37`), deployed to production (2026-12-09). Not accepted: the export was not exercised signed in on production. No feature control exists for it (it uses the existing `survey:responses:view` permission).
 
 ## RELEASE-2026-12-09 — Production release of main `305bd3767b514375ed2bf4c8d10b4f9f552ab7ed` (Owner instruction "go", staging first, include #821)
@@ -239,3 +252,16 @@ Every gate below was approved by the Owner on the protected GitHub environment. 
 | REL-0912-ACCEPT | Signed-in acceptance on production of the released features (B2B workspace, reward dialog, survey export, Messages, Surveys and Community tabs) | not started; not accepted |
 
 Activation: this release did not switch any control on or off. Controls were already `"true"` in production (see above), so the newly deployed behaviour behind them is reachable by users. That behaviour has not been accepted on production (REL-0912-ACCEPT). The 12 draft locales are offline source only; no locale is enabled.
+
+Not CI verified, merged, deployed, activated or accepted until the report says so.
+
+## SURVEY-WIZARD-UX-01 — Survey Builder navigation repair (Owner directive, 2026-12-09)
+
+Root cause (from code and design tokens, not yet reproduced in a browser): the builder's Next and Publish buttons were styled `bg-neutral-900 text-white`. Night mode inverts the neutral scale (`--color-neutral-900` = #eef7fb), so the buttons rendered white on near-white (contrast about 1.1:1) and looked disabled. They were never `disabled`: Identity and Audience have no blocking rules (only name and title are required; Description and Purpose are optional; Audience has none).
+
+| ID | Requirement | Status |
+|---|---|---|
+| SWUX-01/02 | Next/Publish use the theme-aware `ws-solid` style (also fixed in the campaign composer, kiosk pairing and feedback form); regression guard test bans `bg-neutral-900` with `text-white`. | implemented, tested (focused unit) |
+| SWUX-03 | Unsaved-content guard (browser confirms before leaving with typed content). Reopening a saved draft still restores only name, title, description and questions (audience, frequency, branch, dates are not reloaded). | partially implemented |
+| SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
+| SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |

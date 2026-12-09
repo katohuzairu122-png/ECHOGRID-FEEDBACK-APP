@@ -2002,7 +2002,40 @@
         "reward_ready": "Ödül hazır",
         "redeemed": "Ödül alındı"
       },
-      "previewRewardSample": "Örnek ödül"
+      "previewRewardSample": "Örnek ödül",
+      "assets": {
+        "title": "Görseller",
+        "hint": "Logonuzu, arka planı ve ürün görselini ekleyin. Yüklediğiniz görsellerden seçin veya yeni bir görsel yükleyin (PNG, JPEG ya da WebP). Görseller müşterilerinizin kartlarında yalnızca yayımladıktan sonra görünür.",
+        "none": "Yok",
+        "unavailable": "Görsel yükleme henüz kullanılamıyor. Renkler, yerleşim ve metin kullanılabilir.",
+        "slots": {
+          "logoAssetId": "İşletme logosu",
+          "backgroundAssetId": "Arka plan",
+          "productAssetId": "Ürün görseli",
+          "earnedStampAssetId": "Damga (kazanılmış)",
+          "unearnedStampAssetId": "Damga (henüz kazanılmamış)"
+        },
+        "kinds": {
+          "card_logo": "İşletme logosu",
+          "card_background": "Arka plan",
+          "reward_image": "Ürün görseli",
+          "card_stamp": "Damga görseli"
+        },
+        "uploadKind": "Görsel türü",
+        "uploadFile": "Görsel seç",
+        "upload": "Yükle",
+        "uploaded": "Görsel yüklendi. Yukarıdan seçin.",
+        "option": "{kind} · boyut: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Önce bir işletme seçin.",
+          "UNAVAILABLE": "Görsel yükleme henüz kullanılamıyor.",
+          "INVALID": "Bu görsel kabul edilemiyor.",
+          "TOO_LARGE": "Bu görsel, bu tür için fazla büyük.",
+          "NO_FILE": "Önce bir görsel seçin.",
+          "FAILED": "Yükleme başarısız oldu. Tekrar deneyin."
+        },
+        "stampHint": "Özel damga için iki görsel gerekir: kazanılmış ve henüz kazanılmamış damga. Bunlardan biri eksikse simgeniz kullanılır."
+      }
     }
   },
   "messaging": {

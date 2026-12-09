@@ -4,6 +4,7 @@ import { networkPosts, networkPostRevisions } from '../db/schema/network-posts';
 import { businessPublicProfiles } from '../db/schema/business-profiles';
 import { businesses } from '../db/schema/businesses';
 import { AppError } from '../lib/errors';
+import { newProfileHandle } from '../business-profile/profile-handle';
 import {
   computeContentDigest, newNetworkHandle, normalizeNetworkContent, NetworkContentError, type NetworkContentInput,
 } from './network-post';
@@ -38,6 +39,16 @@ export type BusinessPostView = {
   publishedAt: string | null;
   expiresAt: string | null;
   createdAt: string;
+};
+
+export type PostEligibility = {
+  businessActive: boolean;
+  /** `none` = the business has never opened its public profile. */
+  publicationState: 'none' | 'unpublished' | 'published' | 'withdrawn' | 'suspended';
+  profilePublished: boolean;
+  canPrepareDrafts: boolean;
+  canSubmit: boolean;
+  missing: ('business_active' | 'profile_published')[];
 };
 
 const notFound = () => new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
@@ -110,9 +121,14 @@ export class NetworkBusinessPostService {
     await this.assertLinkAllowed(businessId, content.linkUrl);
     const digest = await computeContentDigest(content);
     const handle = await this.db.transaction(async (tx) => {
-      const [profile] = await tx.select({ id: businessPublicProfiles.businessId }).from(businessPublicProfiles)
-        .where(eq(businessPublicProfiles.businessId, businessId));
-      if (!profile) throw conflict('Create and publish your business profile before posting.', 'NETWORK_PROFILE_REQUIRED');
+      // A DRAFT is private working text: it needs an active business, NOT a published profile. The post row has a foreign key to the
+      // profile row, so an unpublished profile row is created on first use (the same row the profile editor creates; it publishes nothing).
+      const [business] = await tx.select({ status: businesses.status }).from(businesses).where(eq(businesses.id, businessId));
+      if (!business || business.status !== 'active') {
+        throw conflict('Your business is not active, so posts cannot be prepared.', 'NETWORK_BUSINESS_INACTIVE');
+      }
+      await tx.insert(businessPublicProfiles).values({ businessId, profileHandle: newProfileHandle(), createdBy: authorId, updatedBy: authorId })
+        .onConflictDoNothing({ target: businessPublicProfiles.businessId });
       // Serialise the daily cap per business so two concurrent drafts cannot both pass it.
       await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${'network-business-cap:' + businessId}, 0))`);
       const [{ n }] = await tx.select({ n: sql<number>`count(*)::int` }).from(networkPosts)
@@ -157,15 +173,38 @@ export class NetworkBusinessPostService {
     return this.get(businessId, handle);
   }
 
+  /**
+   * What stands between this business and (a) preparing drafts, (b) submitting for review. Community posting reads the business PUBLIC PROFILE
+   * publication state; Business Network (B2B) participation, terms, verification and plan are separate and are NOT consulted here.
+   */
+  async eligibility(businessId: string): Promise<PostEligibility> {
+    return this.readEligibility(this.db, businessId);
+  }
+
+  private async readEligibility(runner: Pick<Database, 'select'>, businessId: string): Promise<PostEligibility> {
+    const [row] = await runner.select({ status: businesses.status, state: businessPublicProfiles.publicationState })
+      .from(businesses).leftJoin(businessPublicProfiles, eq(businessPublicProfiles.businessId, businesses.id)).where(eq(businesses.id, businessId));
+    const businessActive = row?.status === 'active';
+    const publicationState = (row?.state ?? 'none') as PostEligibility['publicationState'];
+    const profilePublished = publicationState === 'published';
+    const missing: PostEligibility['missing'] = [];
+    if (!businessActive) missing.push('business_active');
+    if (!profilePublished) missing.push('profile_published');
+    return { businessActive, publicationState, profilePublished, canPrepareDrafts: businessActive, canSubmit: businessActive && profilePublished, missing };
+  }
+
   /** Submit for platform review. The business must have a PUBLISHED profile and be active at this moment (and again, in the database, when it goes live). */
   async submit(businessId: string, handle: string): Promise<BusinessPostView> {
     await this.db.transaction(async (tx) => {
       const post = await this.lockOwn(tx, businessId, handle);
       if (post.state === 'withdrawn') throw conflict('An archived post cannot be submitted.');
-      const [eligible] = await tx.select({ ok: sql<boolean>`true` }).from(businessPublicProfiles)
-        .innerJoin(businesses, eq(businesses.id, businessPublicProfiles.businessId))
-        .where(and(eq(businessPublicProfiles.businessId, businessId), eq(businessPublicProfiles.publicationState, 'published'), eq(businesses.status, 'active')));
-      if (!eligible) throw conflict('Your business profile must be published and your business active before posts can be submitted.', 'NETWORK_PROFILE_NOT_PUBLISHED');
+      const requirements = await this.readEligibility(tx, businessId);
+      if (!requirements.businessActive) {
+        throw conflict('Your business is not active, so posts cannot be submitted.', 'NETWORK_BUSINESS_INACTIVE');
+      }
+      if (!requirements.profilePublished) {
+        throw new AppError('Your business profile must be published before posts can be submitted.', 409, 'NETWORK_PROFILE_NOT_PUBLISHED', { publicationState: requirements.publicationState });
+      }
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (!draft) throw conflict('There is no draft to submit.');

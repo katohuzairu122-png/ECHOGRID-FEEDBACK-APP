@@ -179,10 +179,24 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
     expect([409, 422]).toContain((await call({ method: 'POST', body: { ...body('No profile'), linkUrl: 'https://cafe.example' }, ...own('ownerC', () => bizC) })).status); // no profile at all: never created
   });
 
-  it('submission needs a published profile and an active business; a business without a profile cannot even draft', async () => {
-    const noProfile = await call({ method: 'POST', body: body(), ...own('ownerC', () => bizC) });
-    expect(noProfile.status, noProfile.text).toBe(409);
-    expect(noProfile.code).toBe('NETWORK_PROFILE_REQUIRED');
+  it('an unpublished business can prepare drafts (Community eligibility is the profile state, not B2B); it cannot submit until the profile is published', async () => {
+    const before = await call({ path: '/eligibility', ...own('ownerC', () => bizC) });
+    expect(before.status, before.text).toBe(200);
+    expect(before.data).toMatchObject({ businessActive: true, profilePublished: false, canPrepareDrafts: true, canSubmit: false, missing: ['profile_published'] });
+    const draft = await call({ method: 'POST', body: body('Draft before publication'), ...own('ownerC', () => bizC) });
+    expect(draft.status, draft.text).toBe(201);
+    expect(draft.data.stage).toBe('draft');
+    const edit = await call({ method: 'PUT', path: `/${draft.data.handle}/draft`, body: body('Edited before publication'), ...own('ownerC', () => bizC) });
+    expect(edit.status, edit.text).toBe(200);
+    const refused = await call({ method: 'POST', path: `/${draft.data.handle}/submit`, ...own('ownerC', () => bizC) });
+    expect(refused.status).toBe(409);
+    expect(refused.code).toBe('NETWORK_PROFILE_NOT_PUBLISHED');
+    expect((await q(`select state from network_posts where handle=$1`, [draft.data.handle]))[0].state).toBe('unpublished'); // never publicly visible
+    const published = await call({ path: '/eligibility', ...own() });
+    expect(published.data).toMatchObject({ businessActive: true, profilePublished: true, canSubmit: true, missing: [] });
+  });
+
+  it('submission needs a published profile and an active business', async () => {
     const created = await call({ method: 'POST', body: body('Hello from A'), ...own() });
     await q(`update businesses set status='suspended' where id=$1`, [bizA]);
     try {

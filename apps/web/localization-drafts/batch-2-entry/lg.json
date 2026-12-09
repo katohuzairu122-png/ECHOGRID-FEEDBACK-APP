@@ -2002,7 +2002,40 @@
         "reward_ready": "Ekirabo kyetegefu",
         "redeemed": "Ekirabo kifuniddwa"
       },
-      "previewRewardSample": "Ekirabo eky’okulabirako"
+      "previewRewardSample": "Ekirabo eky’okulabirako",
+      "assets": {
+        "title": "Ebifaananyi",
+        "hint": "Gattako akabonero ka bizinensi, ekifaananyi eky’emabega n’ekifaananyi ky’ekintu. Londa ku bifaananyi bye wataddeyo oba teekayo ekipya (PNG, JPEG oba WebP). Ebifaananyi birabika ku kaadi z’abaguzi ng’omaze okufulumya endabika.",
+        "none": "Tewali",
+        "unavailable": "Okuteekayo ebifaananyi tekunnabaawo. Langyi, ensengeka n’ebigambo bikyakola.",
+        "slots": {
+          "logoAssetId": "Akabonero ka bizinensi",
+          "backgroundAssetId": "Ekifaananyi eky’emabega",
+          "productAssetId": "Ekifaananyi ky’ekintu",
+          "earnedStampAssetId": "Sitampu efuniddwa",
+          "unearnedStampAssetId": "Sitampu etannafunibwa"
+        },
+        "kinds": {
+          "card_logo": "Akabonero ka bizinensi",
+          "card_background": "Ekifaananyi eky’emabega",
+          "reward_image": "Ekifaananyi ky’ekintu",
+          "card_stamp": "Ekifaananyi kya sitampu"
+        },
+        "uploadKind": "Ekika ky’ekifaananyi",
+        "uploadFile": "Londa ekifaananyi",
+        "upload": "Teekawo",
+        "uploaded": "Ekifaananyi kiteekeddwawo. Kironde waggulu.",
+        "option": "{kind} · obunene: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Sooka olonde bizinensi.",
+          "UNAVAILABLE": "Okuteekayo ebifaananyi tekunnabaawo.",
+          "INVALID": "Ekifaananyi kino tekisobola kukkirizibwa.",
+          "TOO_LARGE": "Ekifaananyi kino kinene nnyo ku kika kino.",
+          "NO_FILE": "Sooka olonde ekifaananyi.",
+          "FAILED": "Okuteekayo ekifaananyi kuganye. Ddamu ogezeeko."
+        },
+        "stampHint": "Sitampu gy’otegeka yeetaaga ebifaananyi bibiri: ekya sitampu efuniddwa n’ekya sitampu etannafunibwa. Ekimu bwe kibula, akabonero ko ke kakozesebwa."
+      }
     }
   },
   "messaging": {

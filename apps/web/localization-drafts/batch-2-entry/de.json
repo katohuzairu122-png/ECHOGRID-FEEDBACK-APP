@@ -2002,7 +2002,40 @@
         "reward_ready": "Prämie bereit",
         "redeemed": "Prämie erhalten"
       },
-      "previewRewardSample": "Beispielprämie"
+      "previewRewardSample": "Beispielprämie",
+      "assets": {
+        "title": "Bilder",
+        "hint": "Fügen Sie Ihr Logo, einen Hintergrund und ein Produktbild hinzu. Wählen Sie aus bereits hochgeladenen Bildern oder laden Sie ein neues hoch (PNG, JPEG oder WebP). Die Bilder erscheinen erst nach der Veröffentlichung auf den Karten Ihrer Kundschaft.",
+        "none": "Keines",
+        "unavailable": "Der Bildupload ist noch nicht verfügbar. Farben, Anordnung und Text lassen sich weiterhin bearbeiten.",
+        "slots": {
+          "logoAssetId": "Firmenlogo",
+          "backgroundAssetId": "Hintergrund",
+          "productAssetId": "Produktbild",
+          "earnedStampAssetId": "Stempel (gesammelt)",
+          "unearnedStampAssetId": "Stempel (noch nicht gesammelt)"
+        },
+        "kinds": {
+          "card_logo": "Firmenlogo",
+          "card_background": "Hintergrund",
+          "reward_image": "Produktbild",
+          "card_stamp": "Stempelbild"
+        },
+        "uploadKind": "Bildtyp",
+        "uploadFile": "Bild auswählen",
+        "upload": "Hochladen",
+        "uploaded": "Bild hochgeladen. Wählen Sie es oben aus.",
+        "option": "{kind} · Maße: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+          "UNAVAILABLE": "Der Bildupload ist noch nicht verfügbar.",
+          "INVALID": "Dieses Bild kann nicht angenommen werden.",
+          "TOO_LARGE": "Das Bild ist für diesen Typ zu groß.",
+          "NO_FILE": "Wählen Sie zuerst ein Bild aus.",
+          "FAILED": "Hochladen fehlgeschlagen. Versuchen Sie es erneut."
+        },
+        "stampHint": "Ein eigener Stempel braucht zwei Bilder: eines für bereits gesammelte und eines für noch nicht gesammelte Stempel. Fehlt eines davon, wird Ihr Symbol verwendet."
+      }
     }
   },
   "messaging": {

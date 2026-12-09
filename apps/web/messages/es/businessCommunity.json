@@ -151,9 +151,10 @@
       "invalid": "No se pudo guardar la publicación. Compruebe el texto y el enlace con las reglas anteriores.",
       "conflict": "Esta publicación no se puede cambiar en su estado actual.",
       "cap": "Se alcanzó el límite diario de publicaciones de su negocio. Inténtelo mañana.",
-      "profile": "Publique primero su perfil público; las publicaciones requieren un perfil publicado y un negocio activo.",
+      "profile": "El perfil de su negocio debe estar publicado antes de enviar una publicación. Su borrador está guardado.",
       "failed": "Algo salió mal. Inténtelo de nuevo.",
-      "link": "Un enlace debe apuntar al sitio web de su negocio (el de su perfil publicado)."
+      "link": "Un enlace debe apuntar al sitio web de su negocio (el de su perfil publicado).",
+      "inactive": "Su negocio no está activo, por lo que no se pueden preparar ni enviar publicaciones."
     },
     "reasons": {
       "hate_or_harassment": "contenido de odio o acoso",
@@ -167,6 +168,21 @@
       "competitor_disparagement": "denigrar a un competidor",
       "unsafe_link": "enlace inseguro",
       "spam_or_duplicate": "spam o duplicado"
+    },
+    "eligibility": {
+      "title": "Requisitos para publicar",
+      "ready": "Su perfil está publicado y su negocio está activo. Puede enviar publicaciones a revisión.",
+      "draftsOnly": "Ya puede escribir y guardar borradores. Para enviar a revisión se necesita lo siguiente:",
+      "inactive": "Su negocio no está activo.",
+      "manageProfile": "Gestionar y publicar el perfil de su negocio",
+      "b2bNote": "La participación en la Red de negocios (términos, verificación, plan) es independiente y no se necesita para las publicaciones de la Comunidad.",
+      "profile": {
+        "none": "El perfil de su negocio aún no se ha iniciado. Inícielo y envíelo a revisión.",
+        "unpublished": "El perfil de su negocio aún no está publicado. Envíelo a revisión desde la página del perfil.",
+        "withdrawn": "El perfil de su negocio fue retirado. Vuelva a publicarlo desde la página del perfil.",
+        "suspended": "El perfil de su negocio está suspendido por la plataforma.",
+        "published": "El perfil de su negocio está publicado."
+      }
     }
   },
   "insights": {

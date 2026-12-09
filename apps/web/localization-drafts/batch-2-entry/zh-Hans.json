@@ -2002,7 +2002,40 @@
         "reward_ready": "奖励可领取",
         "redeemed": "奖励已收到"
       },
-      "previewRewardSample": "示例奖励"
+      "previewRewardSample": "示例奖励",
+      "assets": {
+        "title": "图片",
+        "hint": "添加你的商家标志、背景和产品图片。可以选择已上传的图片，也可以上传新图片（PNG、JPEG 或 WebP）。图片只有在发布设计后才会出现在顾客的卡片上。",
+        "none": "无",
+        "unavailable": "图片上传暂不可用。配色、布局和文字仍可使用。",
+        "slots": {
+          "logoAssetId": "商家标志",
+          "backgroundAssetId": "背景",
+          "productAssetId": "产品图片",
+          "earnedStampAssetId": "印章（已获得）",
+          "unearnedStampAssetId": "印章（尚未获得）"
+        },
+        "kinds": {
+          "card_logo": "商家标志",
+          "card_background": "背景",
+          "reward_image": "产品图片",
+          "card_stamp": "印章图片"
+        },
+        "uploadKind": "图片类型",
+        "uploadFile": "选择图片",
+        "upload": "上传",
+        "uploaded": "图片已上传，请在上方选用。",
+        "option": "{kind} · 尺寸: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "图片上传暂不可用。",
+          "INVALID": "无法接受此图片。",
+          "TOO_LARGE": "图片大小超出此类型的限制。",
+          "NO_FILE": "请先选择图片。",
+          "FAILED": "上传失败，请重试。"
+        },
+        "stampHint": "自定义印章需要两张图片，分别表示已获得和尚未获得。缺少任意一张时，将使用你的图标。"
+      }
     }
   },
   "messaging": {
