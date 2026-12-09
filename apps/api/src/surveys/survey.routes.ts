@@ -14,7 +14,9 @@ import { requirePermission } from '../middleware/require-permission';
 import type { AuditVariables } from '../middleware/audit';
 import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
+import { AppError } from '../lib/errors';
 import { SurveyManagementService } from './survey-management.service';
+import { SurveyInsightsService } from './survey-insights.service';
 
 type Env = {
   Bindings: Bindings;
@@ -24,6 +26,12 @@ type Env = {
 export const surveyRoutes = new Hono<Env>();
 
 surveyRoutes.use('*', authenticate, resolveTenantContext, requireBusinessWideAccess);
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function uuidParam(value: string): string {
+  if (!UUID_RE.test(value)) throw new AppError('Invalid identifier.', 400, 'VALIDATION_ERROR');
+  return value;
+}
 
 async function withDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Promise<T> {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -39,6 +47,35 @@ surveyRoutes.get('/', requirePermission('survey:view'), async (c) => {
     const service = new SurveyManagementService(createRepositories(db));
     return ok(c, await service.listSurveys(c.get('businessId')));
   });
+
+// SURVEYS-FINAL-01: read-only business insights. Registered before any `/:id` route so the static paths win.
+surveyRoutes.get('/overview', requirePermission('survey:view'), async (c) => {
+  return withDb(c, async (db) => ok(c, await new SurveyInsightsService(db).overview(c.get('businessId'))));
+});
+
+surveyRoutes.get('/campaigns/summary', requirePermission('survey:view'), async (c) => {
+  return withDb(c, async (db) => ok(c, await new SurveyInsightsService(db).listCampaigns(c.get('businessId'))));
+});
+
+surveyRoutes.get('/campaigns/:id/analytics', requirePermission('survey:view'), async (c) => {
+  return withDb(c, async (db) => ok(c, await new SurveyInsightsService(db).analytics(c.get('businessId'), uuidParam(c.req.param('id')))));
+});
+
+// Individual responses are a separate permission: aggregates never expose a single customer's answers.
+surveyRoutes.get('/campaigns/:id/responses', requirePermission('survey:responses:view'), async (c) => {
+  const limit = c.req.query('limit');
+  const parsedLimit = limit === undefined ? undefined : Number(limit);
+  if (parsedLimit !== undefined && (!Number.isInteger(parsedLimit) || parsedLimit < 1 || parsedLimit > 50)) {
+    throw new AppError('limit must be an integer from 1 to 50.', 400, 'VALIDATION_ERROR');
+  }
+  return withDb(c, async (db) =>
+    ok(c, await new SurveyInsightsService(db).responses(c.get('businessId'), uuidParam(c.req.param('id')), { limit: parsedLimit, cursor: c.req.query('cursor') ?? null })),
+  );
+});
+
+surveyRoutes.get('/:id', requirePermission('survey:view'), async (c) => {
+  return withDb(c, async (db) => ok(c, await new SurveyInsightsService(db).surveyDetail(c.get('businessId'), uuidParam(c.req.param('id')))));
+});
 });
 
 surveyRoutes.post('/', requirePermission('survey:manage'), async (c) => {

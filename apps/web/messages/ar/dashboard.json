@@ -313,7 +313,7 @@
   },
   "surveys": {
     "title": "الاستطلاعات",
-    "description": "للقراءة فقط. استطلاعات وحملات نشاطك التجاري. إنشاء الحملات ونشرها وتشغيلها غير متاح هنا بعد.",
+    "description": "أنشئ استطلاعاتك وأدرها وراجعها. يجيب العملاء عبر رمز QR للاستطلاع أو بطاقة الولاء.",
     "surveysHeading": "الاستطلاعات",
     "surveysDescription": "الاستطلاعات التي يملكها نشاطك التجاري.",
     "surveysEmpty": "لا توجد استطلاعات لنشاطك التجاري بعد.",
@@ -335,6 +335,254 @@
       "active": "نشطة",
       "paused": "متوقفة مؤقتًا",
       "closed": "مغلقة"
+    },
+    "nav": {
+      "label": "أقسام الاستطلاعات",
+      "overview": "نظرة عامة",
+      "mySurveys": "استطلاعاتي",
+      "templates": "القوالب",
+      "distribution": "التوزيع",
+      "responses": "الردود",
+      "analytics": "التحليلات",
+      "newSurvey": "استطلاع جديد"
+    },
+    "overview": {
+      "emptyTitle": "لا توجد استطلاعات بعد",
+      "emptyBody": "ابدأ من قالب أو أنشئ استطلاعك. ستظهر الأرقام عند رد العملاء.",
+      "startFromTemplate": "ابدأ من قالب",
+      "totalSurveys": "الاستطلاعات",
+      "activeCampaigns": "الحملات المفتوحة",
+      "responses": "الردود",
+      "completionRate": "معدل الإكمال",
+      "satisfaction": "الرضا",
+      "recentHeading": "النشاط الأخير",
+      "recentDescription": "أحدث الردود المكتملة.",
+      "recentEmpty": "لا توجد ردود بعد."
+    },
+    "source": {
+      "direct": "مباشر",
+      "business_qr": "رمز QR للنشاط",
+      "customer_qr": "رمز QR للعميل",
+      "link": "رابط",
+      "staff_assisted": "بمساعدة الموظفين",
+      "other": "أخرى"
+    },
+    "mine": {
+      "searchLabel": "ابحث في الاستطلاعات",
+      "searchPlaceholder": "اسم الاستطلاع",
+      "statusFilter": "الحالة",
+      "allStatuses": "كل الحالات",
+      "apply": "تطبيق",
+      "noMatch": "لا توجد استطلاعات مطابقة.",
+      "edit": "تعديل (نسخة جديدة)",
+      "responsesCount": "{count, plural, one {# رد} other {# ردود}}",
+      "noPoints": "لا توجد قاعدة نقاط",
+      "points": "{points} نقاط لكل إكمال"
+    },
+    "lifecycle": {
+      "pause": "إيقاف مؤقت",
+      "close": "إغلاق",
+      "open": "فتح",
+      "working": "جارٍ التنفيذ…",
+      "confirmClose": "إغلاق «{name}»؟ لا يمكن التراجع."
+    },
+    "errors": {
+      "invalid": "بعض البيانات غير صالحة. راجع الاستطلاع وحاول مجددًا.",
+      "forbidden": "ليست لديك صلاحية إدارة الاستطلاعات.",
+      "conflict": "هذا الإجراء غير مسموح في الحالة الحالية.",
+      "unavailable": "تعذر الإكمال الآن. حاول مجددًا.",
+      "noBusiness": "اختر نشاطًا تجاريًا أولًا."
+    },
+    "audience": {
+      "customer": "العملاء",
+      "community_candidate": "المرشحون للمجتمع",
+      "community_member": "أعضاء المجتمع",
+      "business_member": "أعضاء النشاط",
+      "general_authenticated_participant": "أي مشارك مسجل الدخول"
+    },
+    "repeat": {
+      "once": "مرة واحدة فقط",
+      "once_per_campaign": "مرة لكل حملة",
+      "repeatable": "قابل للتكرار"
+    },
+    "pickCampaign": "الحملة",
+    "templates": {
+      "description": "نقاط انطلاق قابلة لإعادة الاستخدام. اختر قالبًا وعدّل كل سؤال قبل الحفظ.",
+      "questionsCount": "{count, plural, one {# سؤال} other {# أسئلة}}",
+      "use": "استخدم هذا القالب",
+      "satisfaction": {
+        "name": "رضا العملاء",
+        "description": "تقييم قصير للتجربة العامة.",
+        "questions": {
+          "overall": "ما مدى رضاك العام؟",
+          "staff": "كيف تقيّم موظفينا؟",
+          "again": "هل ستزورنا مجددًا؟",
+          "comment": "هل تود إخبارنا بشيء آخر؟"
+        }
+      },
+      "postVisit": {
+        "name": "بعد الزيارة",
+        "description": "رأي سريع بعد الشراء مباشرة.",
+        "questions": {
+          "overall": "كيف كانت زيارتك؟",
+          "liked": "ما أكثر ما أعجبك؟",
+          "comment": "كيف يمكننا التحسين؟"
+        },
+        "options": {
+          "service": "الخدمة",
+          "quality": "الجودة",
+          "price": "السعر",
+          "atmosphere": "الأجواء"
+        }
+      },
+      "productFeedback": {
+        "name": "آراء المنتجات",
+        "description": "افهم الجودة والقيمة.",
+        "questions": {
+          "quality": "كيف تقيّم الجودة؟",
+          "value": "كيف تقيّم القيمة مقابل السعر؟",
+          "improve": "ما الذي ينبغي أن نحسّنه؟"
+        }
+      },
+      "recommend": {
+        "name": "هل توصي بنا",
+        "description": "سؤال بسيط عن التوصية.",
+        "questions": {
+          "recommend": "ما مدى احتمال أن توصي بنا؟",
+          "reason": "ما السبب الرئيسي لإجابتك؟"
+        }
+      }
+    },
+    "distribution": {
+      "channelsNote": "شارك الرابط أو رمز QR أدناه. يجب أن يكون العملاء مسجلين ومؤهلين. لا يُرسل شيء عبر البريد أو الرسائل أو واتساب من هذه الصفحة.",
+      "empty": "لا توجد حملات مفتوحة أو مسودات للتوزيع.",
+      "eligibility": "من يمكنه الإجابة",
+      "repeat": "التكرار",
+      "availability": "التوفر",
+      "noWindow": "بلا تاريخ بداية أو نهاية",
+      "target": "هدف الردود",
+      "noTarget": "بلا حد",
+      "progress": "{done} من {target}",
+      "partnerQr": "تظهر عبر رمز QR للاستطلاع وبطاقة الولاء.",
+      "linkOnly": "متاحة عبر الرابط أو رمز QR فقط.",
+      "notOpen": "افتح هذه الحملة أولًا. يعمل الرابط ورمز QR فقط أثناء فتحها.",
+      "preparing": "جارٍ تجهيز الرابط…",
+      "link": "رابط الاستطلاع",
+      "copy": "نسخ",
+      "copied": "تم النسخ",
+      "copyFailed": "تعذر النسخ",
+      "qrTitle": "رمز QR لـ {name}",
+      "qrCaption": "امسح لفتح الاستطلاع"
+    },
+    "responses": {
+      "noCampaigns": "لا توجد حملات بعد، لذا لا ردود.",
+      "privacy": "الردود مجهولة هنا: لا يظهر اسم أو هاتف أو بريد.",
+      "forbidden": "عرض الردود الفردية يتطلب صلاحية ردود الاستطلاعات.",
+      "empty": "لا توجد ردود مكتملة بعد.",
+      "ref": "الرد {ref}",
+      "loadMore": "تحميل المزيد",
+      "yes": "نعم",
+      "no": "لا",
+      "noAnswer": "بلا إجابة"
+    },
+    "analytics": {
+      "noCampaigns": "لا توجد حملات بعد، لا شيء للتحليل.",
+      "empty": "لم يبدأ أحد هذا الاستطلاع بعد.",
+      "started": "بدأت",
+      "completed": "اكتملت",
+      "rate": "معدل الإكمال",
+      "satisfaction": "الرضا",
+      "insightsHeading": "ما يستحق النظر",
+      "insightsNone": "لا ردود كافية لاقتراح بعد.",
+      "insight": {
+        "lowCompletion": "فقط {rate}% ممن يبدؤون يكملون. فكّر في أسئلة أقل أو أقصر.",
+        "lowest": "أقل سؤال تقييمًا: «{question}» (المتوسط {average} من 5).",
+        "topSource": "معظم الردود جاءت من: {source} ({count})."
+      },
+      "trend": "الردود يوميًا",
+      "trendHint": "آخر 30 يومًا.",
+      "noTrend": "لا ردود مكتملة في آخر 30 يومًا.",
+      "sources": "مصدر الردود",
+      "perQuestion": "لكل سؤال",
+      "perQuestionHint": "لا تُلخَّص الإجابات النصية الحرة هنا؛ اقرأها في الردود.",
+      "answered": "{count, plural, one {# إجابة} other {# إجابات}}",
+      "average": "المتوسط {value}"
+    },
+    "builder": {
+      "noPermission": "تحتاج صلاحية إدارة الاستطلاعات لإنشائها.",
+      "stepsLabel": "الخطوات",
+      "steps": {
+        "identity": "الهوية",
+        "questions": "الأسئلة",
+        "audience": "الجمهور",
+        "distribution": "التوزيع",
+        "preview": "معاينة",
+        "publication": "النشر"
+      },
+      "name": "الاسم الداخلي",
+      "titleField": "العنوان الذي يراه العملاء",
+      "description": "الوصف",
+      "purpose": "الغرض (لفريقك)",
+      "scope": "نطاق الفرع",
+      "allBranches": "كل الفروع",
+      "questionN": "السؤال {n}",
+      "type": "النوع",
+      "types": {
+        "text": "نص قصير",
+        "textarea": "نص طويل",
+        "rating": "تقييم (1–5)",
+        "single_choice": "اختيار واحد",
+        "multi_choice": "اختيارات متعددة",
+        "boolean": "نعم / لا",
+        "number": "رقم"
+      },
+      "required": "إلزامي",
+      "options": "الخيارات",
+      "optionsHint": "خيار واحد في كل سطر.",
+      "moveUp": "أعلى",
+      "moveDown": "أسفل",
+      "delete": "حذف",
+      "addQuestion": "إضافة سؤال",
+      "audience": "من يمكنه الإجابة",
+      "repeat": "عدد مرات إجابة الشخص",
+      "audienceNote": "يجب أن يكون العملاء مسجلين ومؤهلين وموافقين. تحتفظ استطلاعات الشركاء المرتبطة بالشراء بفحوصاتها.",
+      "startsAt": "يفتح في (اختياري)",
+      "endsAt": "يغلق في (اختياري)",
+      "maxResponses": "هدف الردود (اختياري)",
+      "partnerQr": "عرض أيضًا عبر رمز QR للاستطلاع وبطاقة الولاء",
+      "channelsNote": "التوزيع عبر الرابط ورمز QR. لا يُرسل البريد أو الرسائل أو واتساب من هنا.",
+      "viewport": "حجم المعاينة",
+      "desktop": "الحاسوب",
+      "mobile": "الجوال",
+      "untitled": "استطلاع بلا عنوان",
+      "unnamedQuestion": "سؤال بلا عنوان",
+      "length": "{count} أسئلة · {tier}",
+      "tier": {
+        "short": "قصير",
+        "standard": "عادي",
+        "long": "طويل"
+      },
+      "previewOk": "لا توجد مشكلات.",
+      "publicationNote": "احفظ مسودة للمتابعة لاحقًا أو انشر لفتح الحملة الآن. تحدد قواعد المنصة النقاط وتُمنح فقط للإكمال الصالح والمؤهل.",
+      "saveDraft": "حفظ مسودة",
+      "publish": "نشر وفتح",
+      "fixFirst": "أصلح مشكلات المعاينة أولًا.",
+      "partialSaved": "تم حفظ الاستطلاع؛ راجع استطلاعاتي.",
+      "back": "رجوع",
+      "next": "التالي",
+      "issue": {
+        "nameRequired": "أدخل اسمًا داخليًا.",
+        "titleRequired": "أدخل عنوانًا.",
+        "noQuestions": "أضف سؤالًا واحدًا على الأقل.",
+        "tooManyQuestions": "أسئلة كثيرة جدًا (الحد 100).",
+        "labelRequired": "السؤال {n} يحتاج نصًا.",
+        "optionsRequired": "السؤال {n} يحتاج خيارات.",
+        "optionsDuplicate": "السؤال {n} فيه خيارات مكررة.",
+        "tooManyOptions": "السؤال {n} فيه خيارات كثيرة (الحد 50).",
+        "endBeforeStart": "يجب أن تكون النهاية بعد البداية.",
+        "badMaxResponses": "يجب أن يكون الهدف عددًا صحيحًا من 1 إلى 1,000,000.",
+        "badDate": "تاريخ غير صالح."
+      }
     }
   },
   "closure": {
