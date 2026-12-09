@@ -102,5 +102,55 @@
  },
  "dashboard.surveys.templates.postVisit.options.service": {
   "de": "Service"
+ },
+ "landing.marketing.footer.cookies": {
+  "de": "Cookies",
+  "pt": "Cookies"
+ },
+ "landing.marketing.footer.privacy": {
+  "fil": "Privacy"
+ },
+ "landing.marketing.footer.support": {
+  "de": "Support"
+ },
+ "landing.marketing.industry.items.0.title": {
+  "de": "Restaurants & Cafés"
+ },
+ "landing.marketing.industry.items.2.title": {
+  "de": "Fitness & Wellness"
+ },
+ "landing.marketing.nav.menu": {
+  "fil": "Menu",
+  "pt": "Menu",
+  "id": "Menu"
+ },
+ "landing.marketing.preview.responses": {
+  "fil": "Feedback",
+  "de": "Feedback",
+  "pt": "Feedback"
+ },
+ "landing.lp.community.items.badges.title": "Tentaship Badges",
+ "landing.lp.community.items.drops.title": "Tentaship Drops",
+ "landing.lp.community.items.shuffle.title": "Tentaship Shuffle",
+ "landing.lp.acquisition.visual.bronze": {
+  "de": "Bronze",
+  "pt": "Bronze"
+ },
+ "landing.lp.acquisition.visual.gold": {
+  "de": "Gold"
+ },
+ "landing.lp.community.title": {
+  "de": "Tentaship Community"
+ },
+ "landing.lp.live.plusOne": {
+  "fil": "+1 stamp"
+ },
+ "landing.lp.wallet.demoBadge": {
+  "de": "Demonstration"
+ },
+ "landing.lp.profilePage.email": {
+  "fil": "Email",
+  "lg": "Email",
+  "id": "Email"
  }
 }
