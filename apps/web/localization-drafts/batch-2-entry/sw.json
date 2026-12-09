@@ -2783,6 +2783,30 @@
       "clearSelection": "Ondoa uteuzi",
       "assignedToMe": "Umekabidhiwa",
       "assigned": "Yamekabidhiwa"
+    },
+    "formBuilder": {
+      "name": "Jina la fomu",
+      "questionNumber": "Swali la {number}",
+      "question": "Maandishi ya swali",
+      "settings": "Mipangilio ya swali",
+      "key": "Kitambulisho cha swali",
+      "type": "Aina ya jibu",
+      "required": "Lazima",
+      "options": "Chaguo (tenganisha kwa koma)",
+      "remove": "Ondoa swali la {number}",
+      "invalid": "Kagua jina la fomu na mipangilio ya maswali. Kila kitambulisho cha swali lazima kiwe halali na cha kipekee, na maswali ya kuchagua lazima yawe na chaguo.",
+      "add": "Ongeza swali",
+      "publishing": "Inachapishwa…",
+      "publishVersion": "Chapisha toleo jipya",
+      "publish": "Chapisha fomu",
+      "types": {
+        "text": "Maandishi mafupi",
+        "textarea": "Maandishi marefu",
+        "rating": "Ukadiriaji",
+        "single_choice": "Chaguo moja",
+        "multi_choice": "Chaguo zaidi ya moja",
+        "boolean": "Ndiyo au hapana"
+      }
     }
   }
 }

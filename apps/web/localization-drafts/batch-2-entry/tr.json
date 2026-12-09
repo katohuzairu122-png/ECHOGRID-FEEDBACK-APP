@@ -2783,6 +2783,30 @@
       "clearSelection": "Seçimi kaldır",
       "assignedToMe": "Size atandı",
       "assigned": "Atandı"
+    },
+    "formBuilder": {
+      "name": "Form adı",
+      "questionNumber": "Soru {number}",
+      "question": "Soru metni",
+      "settings": "Soru ayarları",
+      "key": "Soru anahtarı",
+      "type": "Yanıt türü",
+      "required": "Zorunlu",
+      "options": "Seçenekler (virgülle ayırın)",
+      "remove": "{number} numaralı soruyu kaldır",
+      "invalid": "Form adını ve soru ayarlarını kontrol edin. Her soru anahtarı geçerli ve benzersiz olmalıdır. Seçimli sorular için seçenek ekleyin.",
+      "add": "Soru ekle",
+      "publishing": "Yayımlanıyor…",
+      "publishVersion": "Yeni sürümü yayımla",
+      "publish": "Formu yayımla",
+      "types": {
+        "text": "Kısa metin",
+        "textarea": "Uzun metin",
+        "rating": "Puanlama",
+        "single_choice": "Tek seçim",
+        "multi_choice": "Çoklu seçim",
+        "boolean": "Evet veya hayır"
+      }
     }
   }
 }

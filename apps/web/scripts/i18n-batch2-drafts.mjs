@@ -85,6 +85,8 @@ const structuredCopy = new Map([
   ['feedback.staff.ratingOutOf', ['rating']],
   ['feedback.staff.selectRowAriaLabel', ['rating', 'date']],
   ['feedback.staff.selectedCount', 'count'],
+  ['feedback.formBuilder.questionNumber', ['number']],
+  ['feedback.formBuilder.remove', ['number']],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -406,7 +408,7 @@ function readEnglish() {
 export function readEntryReview() {
   const messages = readEnglish();
   const scoped = { feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
-    staff: messages.feedback.staff,
+    staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -622,7 +624,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        n: 2, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        n: 2, number: 2, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
@@ -815,6 +817,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.programmes.templates, 'loyalty.programmes.templates', 'data-loyalty-programme-template-copy', draft.loyalty.programmes.templates.title, locale)}
       <hr>${renderReviewCopy({ submit: draft.feedback.submit, notFound: draft.feedback.notFound }, 'feedback', 'data-public-feedback-copy', draft.feedback.submit.heading, locale)}
       <hr>${renderReviewCopy(draft.feedback.staff, 'feedback.staff', 'data-staff-feedback-copy', draft.feedback.staff.title, locale)}
+      <hr>${renderReviewCopy(draft.feedback.formBuilder, 'feedback.formBuilder', 'data-feedback-form-builder-copy', draft.feedback.formBuilder.name, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

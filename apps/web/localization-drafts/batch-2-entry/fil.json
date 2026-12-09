@@ -2783,6 +2783,30 @@
       "clearSelection": "Alisin ang pinili",
       "assignedToMe": "Naitalaga sa iyo",
       "assigned": "Naitalaga"
+    },
+    "formBuilder": {
+      "name": "Pangalan ng form",
+      "questionNumber": "Tanong {number}",
+      "question": "Teksto ng tanong",
+      "settings": "Mga setting ng tanong",
+      "key": "Key ng tanong",
+      "type": "Uri ng sagot",
+      "required": "Kinakailangan",
+      "options": "Mga pagpipilian (paghiwalayin ng kuwit)",
+      "remove": "Alisin ang tanong {number}",
+      "invalid": "Suriin ang pangalan ng form at mga setting ng tanong. Dapat valid at natatangi ang key ng bawat tanong, at kailangang may mga pagpipilian ang mga tanong na may pagpili.",
+      "add": "Magdagdag ng tanong",
+      "publishing": "Pini-publish…",
+      "publishVersion": "I-publish ang bagong bersyon",
+      "publish": "I-publish ang form",
+      "types": {
+        "text": "Maikling teksto",
+        "textarea": "Mahabang teksto",
+        "rating": "Marka",
+        "single_choice": "Isang pagpipilian",
+        "multi_choice": "Maramihang pagpili",
+        "boolean": "Oo o hindi"
+      }
     }
   }
 }

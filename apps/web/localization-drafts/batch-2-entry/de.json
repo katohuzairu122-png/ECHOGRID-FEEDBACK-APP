@@ -2783,6 +2783,30 @@
       "clearSelection": "Auswahl aufheben",
       "assignedToMe": "Ihnen zugewiesen",
       "assigned": "Zugewiesen"
+    },
+    "formBuilder": {
+      "name": "Formularname",
+      "questionNumber": "Frage {number}",
+      "question": "Fragetext",
+      "settings": "Frageeinstellungen",
+      "key": "Frageschlüssel",
+      "type": "Antworttyp",
+      "required": "Erforderlich",
+      "options": "Optionen (durch Kommas trennen)",
+      "remove": "Frage {number} entfernen",
+      "invalid": "Prüfen Sie den Formularnamen und die Frageeinstellungen. Frageschlüssel müssen gültig und eindeutig sein. Auswahlfragen brauchen Optionen.",
+      "add": "Frage hinzufügen",
+      "publishing": "Wird veröffentlicht…",
+      "publishVersion": "Neue Version veröffentlichen",
+      "publish": "Formular veröffentlichen",
+      "types": {
+        "text": "Kurztext",
+        "textarea": "Langtext",
+        "rating": "Bewertung",
+        "single_choice": "Einfachauswahl",
+        "multi_choice": "Mehrfachauswahl",
+        "boolean": "Ja oder Nein"
+      }
     }
   }
 }

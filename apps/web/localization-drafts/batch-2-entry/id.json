@@ -2783,6 +2783,30 @@
       "clearSelection": "Hapus pilihan",
       "assignedToMe": "Ditugaskan kepada Anda",
       "assigned": "Sudah ditugaskan"
+    },
+    "formBuilder": {
+      "name": "Nama formulir",
+      "questionNumber": "Pertanyaan {number}",
+      "question": "Teks pertanyaan",
+      "settings": "Pengaturan pertanyaan",
+      "key": "Kunci pertanyaan",
+      "type": "Jenis jawaban",
+      "required": "Wajib diisi",
+      "options": "Opsi (pisahkan dengan koma)",
+      "remove": "Hapus pertanyaan {number}",
+      "invalid": "Periksa nama formulir dan pengaturan pertanyaan. Kunci setiap pertanyaan harus valid dan unik. Pertanyaan pilihan harus memiliki opsi jawaban.",
+      "add": "Tambah pertanyaan",
+      "publishing": "Sedang menerbitkan…",
+      "publishVersion": "Terbitkan versi baru",
+      "publish": "Terbitkan formulir",
+      "types": {
+        "text": "Teks pendek",
+        "textarea": "Teks panjang",
+        "rating": "Penilaian",
+        "single_choice": "Pilihan tunggal",
+        "multi_choice": "Pilihan ganda",
+        "boolean": "Ya atau tidak"
+      }
     }
   }
 }

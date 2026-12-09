@@ -2783,6 +2783,30 @@
       "clearSelection": "Limpar seleção",
       "assignedToMe": "Atribuído a si",
       "assigned": "Atribuído"
+    },
+    "formBuilder": {
+      "name": "Nome do formulário",
+      "questionNumber": "Pergunta {number}",
+      "question": "Texto da pergunta",
+      "settings": "Definições da pergunta",
+      "key": "Chave da pergunta",
+      "type": "Tipo de resposta",
+      "required": "Obrigatório",
+      "options": "Opções (separadas por vírgulas)",
+      "remove": "Remover pergunta {number}",
+      "invalid": "Verifique o nome do formulário e as definições das perguntas. As chaves das perguntas devem ser válidas e únicas, e as perguntas de escolha precisam de opções.",
+      "add": "Adicionar pergunta",
+      "publishing": "A publicar…",
+      "publishVersion": "Publicar nova versão",
+      "publish": "Publicar formulário",
+      "types": {
+        "text": "Texto curto",
+        "textarea": "Texto longo",
+        "rating": "Classificação",
+        "single_choice": "Escolha única",
+        "multi_choice": "Escolha múltipla",
+        "boolean": "Sim ou não"
+      }
     }
   }
 }

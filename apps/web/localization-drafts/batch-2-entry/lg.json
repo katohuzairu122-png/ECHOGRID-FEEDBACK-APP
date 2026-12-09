@@ -2783,6 +2783,30 @@
       "clearSelection": "Ggyawo okulonda",
       "assignedToMe": "Okuweereddwa",
       "assigned": "Kyaweereddwa omukozi"
+    },
+    "formBuilder": {
+      "name": "Erinnya ly’olupapula lw’ebibuuzo",
+      "questionNumber": "Ekibuuzo {number}",
+      "question": "Ebigambo by’ekibuuzo",
+      "settings": "Enteekateeka z’ekibuuzo",
+      "key": "Akabonero akawula ekibuuzo",
+      "type": "Ekika ky’eky’okuddamu",
+      "required": "Kyetaagisa",
+      "options": "Eby’okulondako (byawule ne koma)",
+      "remove": "Ggyawo ekibuuzo {number}",
+      "invalid": "Kebera erinnya ly’olupapula lw’ebibuuzo n’enteekateeka z’ebibuuzo. Buli kabonero k’ekibuuzo kalina okuba akatuufu era nga tekafaanana kalala. Ebibuuzo eby’okulondako birina okuba n’eby’okulondako.",
+      "add": "Yongera ekibuuzo",
+      "publishing": "Kifulumizibwa…",
+      "publishVersion": "Fulumya enkyusa empya",
+      "publish": "Fulumya olupapula lw’ebibuuzo",
+      "types": {
+        "text": "Ebigambo bitono",
+        "textarea": "Ebigambo bingi",
+        "rating": "Okugaba obubonero",
+        "single_choice": "Okulonda kimu",
+        "multi_choice": "Okulonda ebisukka mu kimu",
+        "boolean": "Yee oba nedda"
+      }
     }
   }
 }

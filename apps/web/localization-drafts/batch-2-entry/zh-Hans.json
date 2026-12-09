@@ -2783,6 +2783,30 @@
       "clearSelection": "清除选择",
       "assignedToMe": "已分配给你",
       "assigned": "已分配"
+    },
+    "formBuilder": {
+      "name": "表单名称",
+      "questionNumber": "问题 {number}",
+      "question": "问题文本",
+      "settings": "问题设置",
+      "key": "问题键",
+      "type": "回答类型",
+      "required": "必填",
+      "options": "选项（用英文逗号分隔）",
+      "remove": "移除问题 {number}",
+      "invalid": "请检查表单名称和问题设置。问题键必须有效且唯一，选择题必须提供选项。",
+      "add": "添加问题",
+      "publishing": "正在发布…",
+      "publishVersion": "发布新版本",
+      "publish": "发布表单",
+      "types": {
+        "text": "短文本",
+        "textarea": "长文本",
+        "rating": "评分",
+        "single_choice": "单选",
+        "multi_choice": "多选",
+        "boolean": "是或否"
+      }
     }
   }
 }
