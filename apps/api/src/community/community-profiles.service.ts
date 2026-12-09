@@ -194,6 +194,47 @@ export class CommunityProfilesService {
     return { blocked: false as const };
   }
 
+  /**
+   * COMMUNITY-FINAL-01: the people the viewer follows, so a follow can be ended from one place. Active, unblocked people only. A person who has
+   * since turned discovery off keeps an unfollow control but their name and bio are withheld (displayName null).
+   */
+  async listFollowing(viewerId: string, opts: { limit?: number | undefined; cursor?: string | null | undefined } = {}) {
+    return this.relationshipPage('follow', viewerId, opts);
+  }
+
+  /** The people the viewer has blocked, so a block can be undone. Names are shown only while the blocked person is still discoverable. */
+  async listBlocked(viewerId: string, opts: { limit?: number | undefined; cursor?: string | null | undefined } = {}) {
+    return this.relationshipPage('block', viewerId, opts);
+  }
+
+  private async relationshipPage(kind: 'follow' | 'block', viewerId: string, opts: { limit?: number | undefined; cursor?: string | null | undefined }) {
+    const limit = Math.min(Math.max(opts.limit ?? 20, 1), SEARCH_MAX_LIMIT);
+    const cur = decodeCursor(opts.cursor);
+    const follow = kind === 'follow';
+    const r = await this.db.execute(sql`
+      select t.target_id, (case when p.discoverable then p.display_name end) as display_name, (case when p.discoverable then p.bio end) as bio
+        from (${follow
+          ? sql`select f.followee_id as target_id from community_customer_follows f join customers c on c.id = f.followee_id
+                 where f.follower_id = ${viewerId}::uuid and (${ACTIVE('c')}) and ${NOT_BLOCKED(viewerId, 'f.followee_id')}`
+          : sql`select b.blocked_id as target_id from community_customer_blocks b where b.blocker_id = ${viewerId}::uuid`}) t
+        left join community_customer_profiles p on p.customer_id = t.target_id
+       ${cur ? sql`where t.target_id > ${cur[1]}::uuid` : sql``}
+       order by t.target_id
+       limit ${limit + 1}`);
+    const rows = r.rows as Array<Record<string, unknown>>;
+    const more = rows.length > limit;
+    const slice = more ? rows.slice(0, limit) : rows;
+    const last = slice.at(-1);
+    return {
+      items: slice.map((row) => ({
+        customerId: row.target_id as string,
+        displayName: (row.display_name as string | null) ?? null,
+        bio: (row.bio as string | null) ?? null,
+      })),
+      nextCursor: more && last ? encodeCursor('', last.target_id as string) : null,
+    };
+  }
+
   /** Authoritative relationship read for the Following feed (COM-LIVE-18): customers the viewer follows who are still visible to them. */
   async followingIds(viewerId: string): Promise<string[]> {
     const r = await this.db.execute(sql`

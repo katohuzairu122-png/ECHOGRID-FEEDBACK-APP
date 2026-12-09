@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { ApiError } from '@/lib/api-error';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import { IMAGE_TYPES, POST_KINDS, REPORT_REASONS } from '@/lib/community-social-constants';
 
 /**
  * COM-LIVE web writes. Every action accepts ONLY the fields it names (anything else, including a forged customer id, is refused before any request),
@@ -13,9 +14,6 @@ export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 const BASE = '/loyalty/dashboard/community';
-export const POST_KINDS = ['status', 'purchase_experience', 'recommendation', 'loyalty_journey'] as const;
-export const REPORT_REASONS = ['hate_or_harassment', 'threats', 'sexual_content', 'illegal_goods_services', 'fraud_or_scam', 'impersonation', 'personal_data', 'misleading_claim', 'competitor_disparagement', 'unsafe_link', 'spam_or_duplicate'] as const;
-export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 const LOCALES = ['en', 'es', 'fr', 'ar'] as const;
 
 function only(form: FormData, allowed: string[]): boolean {
@@ -92,12 +90,27 @@ export async function reshareAction(_p: SocialState, form: FormData): Promise<So
 export async function commentAction(_p: SocialState, form: FormData): Promise<SocialState> {
   const handle = String(form.get('handle') ?? ''); const body = String(form.get('body') ?? '').trim();
   if (!only(form, ['handle', 'body']) || !HANDLE.test(handle) || body.length < 1 || body.length > 1000 || /[<>]/.test(body)) return { error: 'invalid' };
-  return call(`/community/interactions/posts/${handle}/comments`, 'POST', { body }, `${BASE}/feed`);
+  const result = await call(`/community/interactions/posts/${handle}/comments`, 'POST', { body }, `${BASE}/feed`);
+  if (result.ok) revalidatePath(`${BASE}/feed/comments/${handle}`);
+  return result;
 }
 export async function reportAction(_p: SocialState, form: FormData): Promise<SocialState> {
   const handle = String(form.get('handle') ?? ''); const reasonCode = String(form.get('reasonCode') ?? '');
-  if (!only(form, ['handle', 'reasonCode']) || !HANDLE.test(handle) || !(REPORT_REASONS as readonly string[]).includes(reasonCode)) return { error: 'invalid' };
-  return call('/community/interactions/reports', 'POST', { kind: 'post', handle, reasonCode }, `${BASE}/feed`);
+  const kind = form.has('kind') ? String(form.get('kind')) : 'post';
+  if (!only(form, ['handle', 'reasonCode', 'kind']) || !HANDLE.test(handle) || !(REPORT_REASONS as readonly string[]).includes(reasonCode) || (kind !== 'post' && kind !== 'comment')) return { error: 'invalid' };
+  return call('/community/interactions/reports', 'POST', { kind, handle, reasonCode }, `${BASE}/feed`);
+}
+/** Deletes (withdraws) the customer's OWN comment; the API refuses anyone else's. */
+export async function deleteCommentAction(_p: SocialState, form: FormData): Promise<SocialState> {
+  const handle = String(form.get('handle') ?? ''); const post = String(form.get('post') ?? '');
+  if (!only(form, ['handle', 'post']) || !HANDLE.test(handle) || !HANDLE.test(post)) return { error: 'invalid' };
+  return call(`/community/interactions/comments/${handle}`, 'DELETE', null, `${BASE}/feed/comments/${post}`);
+}
+/** Withdraws the customer's OWN post (pending or published). */
+export async function withdrawPostAction(_p: SocialState, form: FormData): Promise<SocialState> {
+  const handle = String(form.get('handle') ?? '');
+  if (!only(form, ['handle']) || !HANDLE.test(handle)) return { error: 'invalid' };
+  return call(`/community/posts/${handle}`, 'DELETE', null, `${BASE}/people/mine`);
 }
 
 export async function markReadAction(_p: SocialState, form: FormData): Promise<SocialState> {

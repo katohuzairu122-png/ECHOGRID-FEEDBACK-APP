@@ -112,7 +112,7 @@ export function CommunityFeedView({
                     {item.contentClass === 'customer_post' ? (
                       <>
                         {item.mediaHandle ? <img src={`/api/community-media/${item.mediaHandle}`} alt={t('social.post.imageAlt', { name: item.authorName ?? t('social.post.someone') })} className={social.media} loading="lazy" /> : null}
-                        <PostActions handle={item.handle} liked={item.viewerLiked === true} likeCount={item.likeCount ?? 0} commentCount={item.commentCount ?? 0} shareCount={item.shareCount ?? 0}
+                        <PostActions handle={item.handle} liked={item.viewerLiked === true} likeCount={item.likeCount ?? 0} commentCount={item.commentCount ?? 0} shareCount={item.shareCount ?? 0} shared={item.viewerShared === true}
                           authorId={item.authorId ?? null} authorName={item.authorName ?? t('social.post.someone')} />
                       </>
                     ) : null}

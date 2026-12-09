@@ -1065,7 +1065,9 @@
             "followLabel": "Goberera {name}",
             "unfollowLabel": "Lekera awo okugoberera {name}",
             "block": "Ziyiza",
-            "blockLabel": "Ziyiza {name}"
+            "blockLabel": "Ziyiza {name}",
+            "more": "Laba ebisingawo",
+            "connections": "Be ofuna n’abazibiddwa"
           },
           "errors": {
             "invalid": "Kino tekisobodde kusindikibwa. Kebera ebikwata ku kino ogezeeko nate.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Obumanyirivu mu kugula",
               "recommendation": "Okuteesa ku kirungi",
               "loyalty_journey": "Olugendo mu nteekateeka y’obwesigwa"
-            }
+            },
+            "mine": "Ebiwandiiko byange"
           },
           "post": {
             "like": "Yagala",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Okuvvoola omuvuganya mu busuubuzi",
               "unsafe_link": "Link etali ya bukuumi",
               "spam_or_duplicate": "Obubaka obuteetaagibwa oba ebiddiddwamu"
-            }
+            },
+            "viewComments": "Laba ebigambo",
+            "unshare": "Ggyawo okugabana"
           },
           "notifications": {
             "title": "Ebimanyisibwa",
@@ -1167,6 +1172,37 @@
             "shared": "Kilagibwa",
             "showLabel": "Laga {name} ku bikwata ku nze",
             "hideLabel": "Kweka {name} ku bikwata ku nze"
+          },
+          "connections": {
+            "title": "Be ofuna n’abazibiddwa",
+            "description": "Lekera awo okugoberera oba oggyewo okuziyiza ng’okozesa ekifo kimu.",
+            "followingTitle": "Abantu b’ogoberera",
+            "blockedTitle": "Abantu b’ozibyewo",
+            "noFollowing": "Togoberera muntu yenna.",
+            "noBlocked": "Tozibyeewo muntu yenna.",
+            "unfollow": "Lekera awo okugoberera",
+            "unblock": "Ggyawo okuziyiza",
+            "error": "Olukalala luno terusobodde kuggyibwa. Ddamu ogezeeko oluvannyuma."
+          },
+          "mine": {
+            "title": "Ebiwandiiko byange",
+            "description": "Ebiwandiiko by’owandiise n’aw’biri mu kwekebejjebwa.",
+            "empty": "Tonnaba kuwandiika kintu kyonna.",
+            "error": "Ebiwandiiko byo tebisobodde kuggyibwa. Ddamu ogezeeko oluvannyuma.",
+            "withdraw": "Zzaayo",
+            "states": {
+              "pending": "Kikebejjebwa",
+              "published": "Kyatuumiddwa",
+              "rejected": "Tekikkiriziddwa",
+              "removed": "Kiggiddwawo"
+            }
+          },
+          "comments": {
+            "title": "Ebigambo",
+            "empty": "Tewali bigambo bikyali.",
+            "error": "Ebigambo tebisobodde kuggyibwa. Ddamu ogezeeko oluvannyuma.",
+            "back": "Ddayo ku Feed",
+            "delete": "Ggyawo"
           }
         }
       },

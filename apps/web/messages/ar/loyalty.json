@@ -752,7 +752,9 @@
           "followLabel": "متابعة {name}",
           "unfollowLabel": "إلغاء متابعة {name}",
           "block": "حظر",
-          "blockLabel": "حظر {name}"
+          "blockLabel": "حظر {name}",
+          "more": "عرض المزيد",
+          "connections": "المتابَعون والمحظورون"
         },
         "compose": {
           "title": "اكتب منشوراً",
@@ -771,7 +773,8 @@
             "purchase_experience": "تجربة شراء",
             "recommendation": "توصية",
             "loyalty_journey": "رحلة ولاء"
-          }
+          },
+          "mine": "منشوراتي"
         },
         "post": {
           "like": "أعجبني",
@@ -802,7 +805,9 @@
             "competitor_disparagement": "الإساءة إلى منافس",
             "unsafe_link": "رابط غير آمن",
             "spam_or_duplicate": "رسائل مزعجة أو مكررة"
-          }
+          },
+          "viewComments": "عرض التعليقات",
+          "unshare": "إلغاء المشاركة"
         },
         "notifications": {
           "title": "الإشعارات",
@@ -847,6 +852,37 @@
           "shared": "معروضة",
           "showLabel": "إظهار {name} في ملفي",
           "hideLabel": "إخفاء {name} من ملفي"
+        },
+        "connections": {
+          "title": "المتابَعون والمحظورون",
+          "description": "أنهِ المتابعة أو ألغِ الحظر من مكان واحد.",
+          "followingTitle": "الأشخاص الذين تتابعهم",
+          "blockedTitle": "الأشخاص الذين حظرتهم",
+          "noFollowing": "أنت لا تتابع أحدًا.",
+          "noBlocked": "لم تحظر أحدًا.",
+          "unfollow": "إلغاء المتابعة",
+          "unblock": "إلغاء الحظر",
+          "error": "تعذّر تحميل هذه القائمة. يُرجى المحاولة لاحقًا."
+        },
+        "mine": {
+          "title": "منشوراتي",
+          "description": "المنشورات التي كتبتها وحالة مراجعة كلٍّ منها.",
+          "empty": "لم تنشر شيئًا بعد.",
+          "error": "تعذّر تحميل منشوراتك. يُرجى المحاولة لاحقًا.",
+          "withdraw": "سحب",
+          "states": {
+            "pending": "قيد المراجعة",
+            "published": "منشور",
+            "rejected": "غير معتمد",
+            "removed": "محذوف"
+          }
+        },
+        "comments": {
+          "title": "التعليقات",
+          "empty": "لا توجد تعليقات بعد.",
+          "error": "تعذّر تحميل التعليقات. يُرجى المحاولة لاحقًا.",
+          "back": "العودة إلى الخلاصة",
+          "delete": "حذف"
         }
       }
     },
