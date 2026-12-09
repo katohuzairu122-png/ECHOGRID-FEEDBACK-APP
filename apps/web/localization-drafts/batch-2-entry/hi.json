@@ -1896,6 +1896,113 @@
           "FAILED": "कुछ गड़बड़ी हुई। फिर से कोशिश करें।"
         }
       }
+    },
+    "cardDesigner": {
+      "title": "कार्ड का डिज़ाइन",
+      "subtitle": "तय करें कि आपका लॉयल्टी कार्ड कैसा दिखे। इससे सिर्फ़ रूप बदलता है, पॉइंट, इनाम या नियम नहीं।",
+      "formLabel": "कार्ड डिज़ाइन फ़ॉर्म",
+      "previewLabel": "कार्ड की झलक",
+      "fields": {
+        "name": "प्रोग्राम का नाम",
+        "backgroundColor": "पृष्ठभूमि",
+        "textColor": "टेक्स्ट का रंग",
+        "accentColor": "उभार का रंग",
+        "stampIcon": "स्टैम्प का आइकन",
+        "progressStyle": "प्रगति का रूप",
+        "show": "कार्ड पर दिखाएँ",
+        "showTier": "स्तर",
+        "showRewardAvailability": "इनाम की उपलब्धता",
+        "showQr": "QR कोड",
+        "terms": "प्रोग्राम की शर्तें",
+        "layout": "लेआउट",
+        "typography": "अक्षर शैली",
+        "previewState": "झलक की स्थिति"
+      },
+      "actions": {
+        "check": "डिज़ाइन जाँचें",
+        "save": "ड्राफ़्ट सहेजें",
+        "publish": "प्रकाशित करें",
+        "archive": "प्रकाशित डिज़ाइन संग्रह में रखें"
+      },
+      "confirm": "मैं पुष्टि करता हूँ कि ग्राहकों को दिखने वाले कार्ड में यह बदलाव किया जाए।",
+      "contrast": "पढ़ने में स्पष्ट। टेक्स्ट का कंट्रास्ट {text}:1 और उभार का कंट्रास्ट {accent}:1 है।",
+      "previewName": "आपका प्रोग्राम",
+      "previewTier": "स्तर: सिल्वर",
+      "previewReward": "इनाम उपलब्ध है",
+      "previewQr": "QR कोड",
+      "previewNote": "सिर्फ़ झलक। सहेजते और प्रकाशित करते समय कार्ड फिर जाँचा जाएगा।",
+      "noProgramme": "पहले लॉयल्टी प्रोग्राम बनाएँ, फिर उसका कार्ड डिज़ाइन करें।",
+      "unavailable": "कार्ड डिज़ाइन आपके व्यवसाय के लिए अभी उपलब्ध नहीं है।",
+      "errors": {
+        "NO_BUSINESS": "पहले कोई व्यवसाय चुनें।",
+        "UNAVAILABLE": "कार्ड डिज़ाइन अभी उपलब्ध नहीं है।",
+        "INVALID": "डिज़ाइन मान्य नहीं है।",
+        "NOT_ALLOWED": "आप यह बदलाव नहीं कर सकते।",
+        "CONFIRM_REQUIRED": "आगे बढ़ने के लिए पुष्टि वाले बॉक्स पर निशान लगाएँ।",
+        "FAILED": "कुछ गड़बड़ हुई। दोबारा कोशिश करें।"
+      },
+      "saved": {
+        "draft": "ड्राफ़्ट सहेजा गया।",
+        "published": "डिज़ाइन प्रकाशित हुआ।",
+        "archived": "डिज़ाइन संग्रह में रखा गया।"
+      },
+      "styles": {
+        "stamps_grid": "स्टैम्प की ग्रिड",
+        "progress_bar": "प्रगति बार",
+        "ring": "गोल प्रगति संकेतक"
+      },
+      "icons": {
+        "star": "तारा",
+        "heart": "दिल",
+        "coffee": "कॉफ़ी",
+        "scissors": "कैंची",
+        "dumbbell": "डंबल",
+        "cutlery": "छुरी-काँटा",
+        "bag": "बैग",
+        "gift": "उपहार",
+        "check": "सही का निशान",
+        "crown": "मुकुट"
+      },
+      "starters": {
+        "title": "टेम्पलेट से शुरू करें",
+        "hint": "आपके प्रोग्राम के प्रकार के लिए पाँच शुरुआती डिज़ाइन, जिन्हें आप बदल सकते हैं। एक चुनें, फिर रंग, आइकन, लेआउट और शब्द बदलें। सहेजें दबाने तक कुछ भी सहेजा नहीं जाएगा।",
+        "use": "{style} टेम्पलेट इस्तेमाल करें",
+        "styles": {
+          "classic": "पारंपरिक",
+          "bold": "उभरता हुआ",
+          "soft": "मुलायम",
+          "fresh": "ताज़गी भरा",
+          "minimal": "सादा"
+        }
+      },
+      "layouts": {
+        "classic": "पारंपरिक",
+        "banner": "बैनर वाला",
+        "centered": "बीच में",
+        "split": "दो हिस्सों में",
+        "compact": "कम जगह वाला"
+      },
+      "typography": {
+        "sans": "साफ़ सैंस सेरिफ़",
+        "serif": "पारंपरिक सेरिफ़",
+        "rounded": "गोल और सहज",
+        "display": "मोटे सजावटी अक्षर"
+      },
+      "previewStates": {
+        "new": "नया कार्ड",
+        "in_progress": "प्रगति पर",
+        "reward_ready": "इनाम तैयार",
+        "redeemed": "इस्तेमाल किया गया"
+      },
+      "previewCount": "{threshold} में से {stamps} स्टैम्प",
+      "poweredBy": "Tentaship द्वारा संचालित",
+      "stateLabels": {
+        "new": "स्टैम्प इकट्ठा करना शुरू करें",
+        "in_progress": "स्टैम्प इकट्ठा हो रहे हैं",
+        "reward_ready": "इनाम तैयार",
+        "redeemed": "इनाम मिल चुका है"
+      },
+      "previewRewardSample": "उदाहरण का इनाम"
     }
   },
   "messaging": {
@@ -2650,6 +2757,163 @@
       "status_resolved": "निपटाई गई",
       "status_dismissed": "खारिज की गई",
       "status_all": "सभी स्थितियाँ"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "धन्यवाद!",
+      "thankYouDescription": "{branchName} के लिए आपकी प्रतिक्रिया मिल गई है।",
+      "heading": "आपकी विज़िट कैसी रही?",
+      "typeLabelOptional": "यह किस बारे में है? (वैकल्पिक)",
+      "moreDisclosure": "और जानकारी (वैकल्पिक)",
+      "typeLabel": "आप क्या साझा करना चाहेंगे?",
+      "typePlaceholder": "एक विकल्प चुनें",
+      "typeComplaint": "शिकायत",
+      "typeSuggestion": "सुझाव",
+      "typeCompliment": "तारीफ़",
+      "typeOther": "अन्य",
+      "complaintLabel": "क्या गड़बड़ी हुई?",
+      "complaintPlaceholder": "बताएँ क्या हुआ, ताकि टीम जाँच कर सके…",
+      "commentLabel": "टिप्पणियाँ (वैकल्पिक)",
+      "commentPlaceholder": "अपनी विज़िट के बारे में और बताएँ…",
+      "suggestionLabel": "हम कैसे सुधार कर सकते हैं? (वैकल्पिक)",
+      "suggestionPlaceholder": "कोई व्यावहारिक सुझाव दें…",
+      "adviceLabel": "कोई और सलाह? (वैकल्पिक)",
+      "advicePlaceholder": "कुछ और जो आप टीम को बताना चाहें…",
+      "contactDisclosure": "अपनी संपर्क जानकारी साझा करें (वैकल्पिक)",
+      "nameLabel": "नाम",
+      "emailLabel": "ईमेल",
+      "phoneLabel": "फ़ोन",
+      "continue": "आगे बढ़ें",
+      "continuing": "आगे बढ़ रहे हैं…",
+      "skip": "छोड़ें",
+      "submitting": "भेज रहे हैं…",
+      "submit": "प्रतिक्रिया भेजें"
+    },
+    "notFound": {
+      "title": "यह लिंक मान्य नहीं है",
+      "description": "इस प्रतिक्रिया कोड की अवधि समाप्त हो गई हो सकती है या इसकी जगह नया कोड आ गया होगा। किसी कर्मचारी से मौजूदा कोड माँगें या दोबारा स्कैन करें।"
+    },
+    "staff": {
+      "title": "प्रतिक्रिया",
+      "emptyTitle": "अभी कोई प्रतिक्रिया नहीं",
+      "emptyDescription": "शाखा के QR कोड से भेजी गई प्रतिक्रियाएँ यहाँ दिखेंगी।",
+      "statusNew": "नई",
+      "statusReviewed": "समीक्षा की गई",
+      "unknownBranch": "अज्ञात शाखा",
+      "newer": "← नई प्रतिक्रियाएँ",
+      "older": "पुरानी प्रतिक्रियाएँ →",
+      "markReviewed": "समीक्षा की गई के रूप में चिह्नित करें",
+      "working": "काम जारी है…",
+      "delete": "हटाएँ",
+      "deleteConfirm": "यह प्रतिक्रिया हटाएँ? इसे वापस नहीं लाया जा सकता।",
+      "deleteFailedAlert": "यह प्रतिक्रिया हटाई नहीं जा सकी। फिर कोशिश करें।",
+      "allBranches": "सभी शाखाएँ",
+      "filterAriaLabel": "शाखा के अनुसार फ़िल्टर करें",
+      "analysisPending": "विश्लेषण बाकी है",
+      "analysisFailed": "विश्लेषण विफल",
+      "fieldUrgency": "तात्कालिकता:",
+      "fieldSentiment": "भाव:",
+      "fieldStatus": "स्थिति:",
+      "fieldCategory": "श्रेणी:",
+      "showingCount": "{count, plural, one {इस पेज पर # प्रतिक्रिया} other {इस पेज पर # प्रतिक्रियाएँ}}",
+      "branchLabel": "शाखा",
+      "manageForms": "फ़ॉर्म प्रबंधित करें",
+      "noResultsTitle": "इन फ़िल्टर से कोई प्रतिक्रिया नहीं मिली",
+      "noResultsDescription": "कोई दूसरा सहेजा गया दृश्य आज़माएँ या फ़िल्टर हटाएँ।",
+      "unavailableTitle": "प्रतिक्रियाएँ लोड नहीं हो सकीं",
+      "unavailableDescription": "इनबॉक्स लोड करते समय समस्या हुई। कोई बदलाव नहीं हुआ। फिर कोशिश करें।",
+      "forbiddenTitle": "आपकी मौजूदा पहुँच से प्रतिक्रियाएँ उपलब्ध नहीं हैं",
+      "forbiddenDescription": "व्यवसाय के मालिक से अपनी भूमिका या शाखा की पहुँच की समीक्षा करने को कहें।",
+      "retry": "फिर कोशिश करें",
+      "loadingLabel": "प्रतिक्रियाएँ लोड हो रही हैं",
+      "ratingOutOf": "5 में से {rating}",
+      "savedViews": {
+        "all": "सभी",
+        "critical_now": "अभी गंभीर",
+        "high_priority_unresolved": "उच्च प्राथमिकता",
+        "negative_unresolved": "नकारात्मक",
+        "follow_up_required": "फ़ॉलो-अप ज़रूरी",
+        "unclassified": "अवर्गीकृत",
+        "recently_resolved": "हाल में सुलझाए गए",
+        "positive_feedback": "सकारात्मक",
+        "suspected_fraud": "संदिग्ध धोखाधड़ी"
+      },
+      "searchLabel": "टिप्पणियाँ खोजें",
+      "searchPlaceholder": "प्रतिक्रिया के शब्द खोजें...",
+      "search": "खोजें",
+      "savedViewLabel": "दृश्य",
+      "allCategories": "सभी श्रेणियाँ",
+      "allUrgencies": "तात्कालिकता के सभी स्तर",
+      "categoryFilterLabel": "श्रेणी",
+      "urgencyFilterLabel": "तात्कालिकता",
+      "multiSelectHint": "एक से अधिक विकल्प चुनने के लिए Ctrl/Cmd दबाए रखें",
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "savedViewsLabel": "सहेजे गए दृश्य",
+      "filtersLabel": "खोज और फ़िल्टर",
+      "urgency": {
+        "P0_CRITICAL": "गंभीर",
+        "P1_HIGH": "उच्च",
+        "P2_NORMAL": "सामान्य",
+        "P3_LOW": "कम"
+      },
+      "categories": {
+        "product_quality": "उत्पाद की गुणवत्ता",
+        "service_quality": "सेवा की गुणवत्ता",
+        "staff_conduct": "कर्मचारियों का व्यवहार",
+        "cleanliness": "साफ़-सफ़ाई",
+        "waiting_time": "प्रतीक्षा का समय",
+        "pricing": "कीमतें",
+        "payment": "भुगतान",
+        "delivery": "डिलीवरी",
+        "safety": "सुरक्षा",
+        "accessibility": "सुगम्यता",
+        "facilities": "सुविधाएँ",
+        "loyalty_or_reward": "लॉयल्टी या इनाम",
+        "complaint": "शिकायत",
+        "compliment": "प्रशंसा",
+        "suggestion": "सुझाव",
+        "other": "अन्य"
+      },
+      "sentiment": {
+        "very_negative": "बहुत नकारात्मक",
+        "negative": "नकारात्मक",
+        "neutral": "तटस्थ",
+        "positive": "सकारात्मक",
+        "very_positive": "बहुत सकारात्मक"
+      },
+      "selectAllAriaLabel": "इस पेज की सभी प्रतिक्रियाएँ चुनें",
+      "selectRowAriaLabel": "प्रतिक्रिया चुनें, {rating} स्टार, {date}",
+      "selectedCount": "{count} चुनी गईं",
+      "bulkAssignToMe": "चुनी गई प्रतिक्रियाएँ मुझे सौंपें",
+      "bulkMarkReviewed": "चुनी गई प्रतिक्रियाओं पर समीक्षा का निशान लगाएँ",
+      "clearSelection": "चयन हटाएँ",
+      "assignedToMe": "आपको सौंपी गई",
+      "assigned": "सौंपी गई"
+    },
+    "formBuilder": {
+      "name": "फ़ॉर्म का नाम",
+      "questionNumber": "सवाल {number}",
+      "question": "सवाल का टेक्स्ट",
+      "settings": "सवाल की सेटिंग",
+      "key": "सवाल की कुंजी",
+      "type": "जवाब का प्रकार",
+      "required": "ज़रूरी",
+      "options": "विकल्प (कॉमा से अलग करें)",
+      "remove": "सवाल {number} हटाएँ",
+      "invalid": "फ़ॉर्म का नाम और सवालों की सेटिंग जाँचें। हर सवाल की कुंजी मान्य और अलग होनी चाहिए, और विकल्प वाले सवालों में विकल्प देने होंगे।",
+      "add": "सवाल जोड़ें",
+      "publishing": "प्रकाशित हो रहा है…",
+      "publishVersion": "नया संस्करण प्रकाशित करें",
+      "publish": "फ़ॉर्म प्रकाशित करें",
+      "types": {
+        "text": "छोटा टेक्स्ट",
+        "textarea": "लंबा टेक्स्ट",
+        "rating": "रेटिंग",
+        "single_choice": "एक विकल्प",
+        "multi_choice": "एक से अधिक विकल्प",
+        "boolean": "हाँ या नहीं"
+      }
     }
   }
 }

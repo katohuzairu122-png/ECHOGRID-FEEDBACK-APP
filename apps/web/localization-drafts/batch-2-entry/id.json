@@ -1896,6 +1896,113 @@
           "FAILED": "Terjadi masalah. Coba lagi."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Desain kartu",
+      "subtitle": "Atur tampilan kartu loyalitas Anda. Hanya tampilan yang berubah, bukan poin, hadiah, atau aturan.",
+      "formLabel": "Formulir desain kartu",
+      "previewLabel": "Pratinjau kartu",
+      "fields": {
+        "name": "Nama program",
+        "backgroundColor": "Latar belakang",
+        "textColor": "Warna teks",
+        "accentColor": "Warna aksen",
+        "stampIcon": "Ikon stempel",
+        "progressStyle": "Gaya progres",
+        "show": "Tampilkan di kartu",
+        "showTier": "Tingkat",
+        "showRewardAvailability": "Ketersediaan hadiah",
+        "showQr": "Kode QR",
+        "terms": "Ketentuan program",
+        "layout": "Tata letak",
+        "typography": "Gaya huruf",
+        "previewState": "Status pratinjau"
+      },
+      "actions": {
+        "check": "Periksa desain",
+        "save": "Simpan draf",
+        "publish": "Terbitkan",
+        "archive": "Arsipkan desain yang sudah terbit"
+      },
+      "confirm": "Saya mengonfirmasi perubahan pada kartu yang dilihat pelanggan.",
+      "contrast": "Mudah dibaca. Kontras teks {text}:1, kontras aksen {accent}:1.",
+      "previewName": "Program Anda",
+      "previewTier": "Tingkat: Perak",
+      "previewReward": "Hadiah tersedia",
+      "previewQr": "Kode QR",
+      "previewNote": "Hanya pratinjau. Kartu diperiksa kembali saat disimpan dan diterbitkan.",
+      "noProgramme": "Buat program loyalitas terlebih dahulu, lalu rancang kartunya.",
+      "unavailable": "Desain kartu belum tersedia untuk bisnis Anda.",
+      "errors": {
+        "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+        "UNAVAILABLE": "Desain kartu belum tersedia.",
+        "INVALID": "Desain tidak valid.",
+        "NOT_ALLOWED": "Anda tidak diizinkan membuat perubahan ini.",
+        "CONFIRM_REQUIRED": "Centang kotak konfirmasi untuk melanjutkan.",
+        "FAILED": "Terjadi kesalahan. Coba lagi."
+      },
+      "saved": {
+        "draft": "Draf disimpan.",
+        "published": "Desain diterbitkan.",
+        "archived": "Desain diarsipkan."
+      },
+      "styles": {
+        "stamps_grid": "Kisi stempel",
+        "progress_bar": "Bilah progres",
+        "ring": "Cincin"
+      },
+      "icons": {
+        "star": "Bintang",
+        "heart": "Hati",
+        "coffee": "Kopi",
+        "scissors": "Gunting",
+        "dumbbell": "Dumbel",
+        "cutlery": "Alat makan",
+        "bag": "Tas",
+        "gift": "Kado",
+        "check": "Tanda centang",
+        "crown": "Mahkota"
+      },
+      "starters": {
+        "title": "Mulai dari templat",
+        "hint": "Lima tampilan awal yang bisa diedit untuk jenis program Anda. Pilih satu, lalu ubah warna, ikon, tata letak, dan kata-katanya. Tidak ada yang disimpan sebelum Anda menekan Simpan.",
+        "use": "Gunakan templat {style}",
+        "styles": {
+          "classic": "Klasik",
+          "bold": "Mencolok",
+          "soft": "Lembut",
+          "fresh": "Segar",
+          "minimal": "Sederhana"
+        }
+      },
+      "layouts": {
+        "classic": "Klasik",
+        "banner": "Dengan spanduk",
+        "centered": "Di tengah",
+        "split": "Terbagi",
+        "compact": "Ringkas"
+      },
+      "typography": {
+        "sans": "Huruf tanpa serif yang rapi",
+        "serif": "Huruf serif klasik",
+        "rounded": "Huruf bulat yang ramah",
+        "display": "Huruf judul tebal"
+      },
+      "previewStates": {
+        "new": "Kartu baru",
+        "in_progress": "Sedang berjalan",
+        "reward_ready": "Hadiah siap",
+        "redeemed": "Sudah ditukarkan"
+      },
+      "previewCount": "{stamps} dari {threshold} stempel",
+      "poweredBy": "Didukung oleh Tentaship",
+      "stateLabels": {
+        "new": "Mulai kumpulkan stempel",
+        "in_progress": "Mengumpulkan stempel",
+        "reward_ready": "Hadiah siap",
+        "redeemed": "Hadiah diterima"
+      },
+      "previewRewardSample": "Contoh hadiah"
     }
   },
   "messaging": {
@@ -2650,6 +2757,163 @@
       "status_resolved": "Diselesaikan",
       "status_dismissed": "Ditolak",
       "status_all": "Semua status"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Terima kasih!",
+      "thankYouDescription": "Masukan Anda untuk {branchName} telah diterima.",
+      "heading": "Bagaimana kunjungan Anda?",
+      "typeLabelOptional": "Tentang apa? (opsional)",
+      "moreDisclosure": "Perincian tambahan (opsional)",
+      "typeLabel": "Apa yang ingin Anda sampaikan?",
+      "typePlaceholder": "Pilih satu",
+      "typeComplaint": "Keluhan",
+      "typeSuggestion": "Saran",
+      "typeCompliment": "Pujian",
+      "typeOther": "Lainnya",
+      "complaintLabel": "Apa yang tidak berjalan baik?",
+      "complaintPlaceholder": "Ceritakan apa yang terjadi agar tim dapat menyelidikinya…",
+      "commentLabel": "Komentar (opsional)",
+      "commentPlaceholder": "Ceritakan lebih lanjut tentang kunjungan Anda…",
+      "suggestionLabel": "Apa yang dapat kami perbaiki? (opsional)",
+      "suggestionPlaceholder": "Berikan saran yang dapat diterapkan…",
+      "adviceLabel": "Ada saran lain? (opsional)",
+      "advicePlaceholder": "Hal lain yang ingin Anda sampaikan kepada tim…",
+      "contactDisclosure": "Bagikan informasi kontak Anda (opsional)",
+      "nameLabel": "Nama",
+      "emailLabel": "Surel",
+      "phoneLabel": "Telepon",
+      "continue": "Lanjutkan",
+      "continuing": "Melanjutkan…",
+      "skip": "Lewati",
+      "submitting": "Mengirim…",
+      "submit": "Kirim masukan"
+    },
+    "notFound": {
+      "title": "Tautan ini tidak valid",
+      "description": "Kode masukan mungkin sudah kedaluwarsa atau sudah diganti. Mintalah kode yang berlaku kepada staf, atau coba pindai lagi."
+    },
+    "staff": {
+      "title": "Masukan pelanggan",
+      "emptyTitle": "Belum ada masukan",
+      "emptyDescription": "Masukan yang dikirim melalui kode QR cabang akan muncul di sini.",
+      "statusNew": "Baru",
+      "statusReviewed": "Sudah ditinjau",
+      "unknownBranch": "Cabang tidak dikenal",
+      "newer": "← Lebih baru",
+      "older": "Lebih lama →",
+      "markReviewed": "Tandai sudah ditinjau",
+      "working": "Sedang diproses…",
+      "delete": "Hapus",
+      "deleteConfirm": "Hapus masukan ini? Tindakan ini tidak dapat dibatalkan.",
+      "deleteFailedAlert": "Masukan ini tidak dapat dihapus. Coba lagi.",
+      "allBranches": "Semua cabang",
+      "filterAriaLabel": "Filter menurut cabang",
+      "analysisPending": "Analisis masih menunggu",
+      "analysisFailed": "Analisis gagal",
+      "fieldUrgency": "Urgensi:",
+      "fieldSentiment": "Sentimen:",
+      "fieldStatus": "Status masukan:",
+      "fieldCategory": "Kategori:",
+      "showingCount": "{count, plural, other {# masukan di halaman ini}}",
+      "branchLabel": "Cabang",
+      "manageForms": "Kelola formulir",
+      "noResultsTitle": "Tidak ada masukan yang cocok dengan filter ini",
+      "noResultsDescription": "Coba tampilan tersimpan lain atau hapus filter.",
+      "unavailableTitle": "Masukan tidak dapat dimuat",
+      "unavailableDescription": "Terjadi masalah saat memuat kotak masuk ini. Tidak ada yang berubah. Coba lagi.",
+      "forbiddenTitle": "Masukan tidak tersedia dengan hak akses Anda saat ini",
+      "forbiddenDescription": "Minta pemilik usaha meninjau peran Anda atau akses ke cabang.",
+      "retry": "Coba lagi",
+      "loadingLabel": "Memuat masukan",
+      "ratingOutOf": "{rating} dari 5",
+      "savedViews": {
+        "all": "Semua",
+        "critical_now": "Kritis saat ini",
+        "high_priority_unresolved": "Prioritas tinggi",
+        "negative_unresolved": "Negatif",
+        "follow_up_required": "Perlu ditindaklanjuti",
+        "unclassified": "Belum diklasifikasikan",
+        "recently_resolved": "Baru diselesaikan",
+        "positive_feedback": "Positif",
+        "suspected_fraud": "Dugaan penipuan"
+      },
+      "searchLabel": "Cari dalam komentar",
+      "searchPlaceholder": "Cari dalam teks masukan...",
+      "search": "Cari",
+      "savedViewLabel": "Tampilan",
+      "allCategories": "Semua kategori",
+      "allUrgencies": "Semua tingkat urgensi",
+      "categoryFilterLabel": "Kategori",
+      "urgencyFilterLabel": "Urgensi",
+      "multiSelectHint": "Tahan Ctrl/Cmd untuk memilih beberapa opsi",
+      "clearFilters": "Hapus filter",
+      "savedViewsLabel": "Tampilan tersimpan",
+      "filtersLabel": "Pencarian dan filter",
+      "urgency": {
+        "P0_CRITICAL": "Kritis",
+        "P1_HIGH": "Tinggi",
+        "P2_NORMAL": "Biasa",
+        "P3_LOW": "Rendah"
+      },
+      "categories": {
+        "product_quality": "Kualitas produk",
+        "service_quality": "Kualitas layanan",
+        "staff_conduct": "Perilaku staf",
+        "cleanliness": "Kebersihan",
+        "waiting_time": "Waktu tunggu",
+        "pricing": "Penetapan harga",
+        "payment": "Pembayaran",
+        "delivery": "Pengiriman",
+        "safety": "Keselamatan",
+        "accessibility": "Aksesibilitas",
+        "facilities": "Fasilitas",
+        "loyalty_or_reward": "Loyalitas atau hadiah",
+        "complaint": "Keluhan",
+        "compliment": "Pujian",
+        "suggestion": "Saran",
+        "other": "Lainnya"
+      },
+      "sentiment": {
+        "very_negative": "Sangat negatif",
+        "negative": "Negatif",
+        "neutral": "Bernada netral",
+        "positive": "Positif",
+        "very_positive": "Sangat positif"
+      },
+      "selectAllAriaLabel": "Pilih semua masukan di halaman ini",
+      "selectRowAriaLabel": "Pilih masukan, {rating} bintang, {date}",
+      "selectedCount": "{count} dipilih",
+      "bulkAssignToMe": "Tetapkan masukan terpilih kepada saya",
+      "bulkMarkReviewed": "Tandai masukan terpilih sebagai sudah ditinjau",
+      "clearSelection": "Hapus pilihan",
+      "assignedToMe": "Ditugaskan kepada Anda",
+      "assigned": "Sudah ditugaskan"
+    },
+    "formBuilder": {
+      "name": "Nama formulir",
+      "questionNumber": "Pertanyaan {number}",
+      "question": "Teks pertanyaan",
+      "settings": "Pengaturan pertanyaan",
+      "key": "Kunci pertanyaan",
+      "type": "Jenis jawaban",
+      "required": "Wajib diisi",
+      "options": "Opsi (pisahkan dengan koma)",
+      "remove": "Hapus pertanyaan {number}",
+      "invalid": "Periksa nama formulir dan pengaturan pertanyaan. Kunci setiap pertanyaan harus valid dan unik. Pertanyaan pilihan harus memiliki opsi jawaban.",
+      "add": "Tambah pertanyaan",
+      "publishing": "Sedang menerbitkan…",
+      "publishVersion": "Terbitkan versi baru",
+      "publish": "Terbitkan formulir",
+      "types": {
+        "text": "Teks pendek",
+        "textarea": "Teks panjang",
+        "rating": "Penilaian",
+        "single_choice": "Pilihan tunggal",
+        "multi_choice": "Pilihan ganda",
+        "boolean": "Ya atau tidak"
+      }
     }
   }
 }
