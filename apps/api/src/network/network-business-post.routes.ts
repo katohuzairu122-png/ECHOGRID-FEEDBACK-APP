@@ -20,6 +20,7 @@ const contentSchema = z.object({
   body: z.string().max(4000),
   linkUrl: z.string().max(4096).nullish(),
   contentLocale: z.enum(NETWORK_LOCALES),
+  imageAssetId: z.string().uuid().nullish(),
 }).strict();
 
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;

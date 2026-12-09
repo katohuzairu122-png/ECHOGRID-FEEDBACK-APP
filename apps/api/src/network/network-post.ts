@@ -8,8 +8,9 @@ import {
  * approves or rejects content by itself. Plain text; one optional https link; no markup, mentions or hashtags;
  * no obvious personal data.
  */
-export type NetworkContentInput = { body: string; linkUrl?: string | null | undefined; contentLocale: string };
-export type NetworkContent = { body: string; linkUrl: string | null; contentLocale: (typeof NETWORK_LOCALES)[number] };
+export type NetworkContentInput = { body: string; linkUrl?: string | null | undefined; contentLocale: string; imageAssetId?: string | null | undefined };
+export type NetworkContent = { body: string; linkUrl: string | null; contentLocale: (typeof NETWORK_LOCALES)[number]; imageAssetId?: string | null };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export class NetworkContentError extends Error {
   constructor(public readonly code: string, message: string) {
@@ -47,7 +48,12 @@ export function normalizeNetworkContent(input: NetworkContentInput): NetworkCont
   if (input.linkUrl !== undefined && input.linkUrl !== null && input.linkUrl.trim() !== '') {
     linkUrl = normalizeHttpsLink(input.linkUrl);
   }
-  return { body, linkUrl, contentLocale: input.contentLocale as NetworkContent['contentLocale'] };
+  let imageAssetId: string | null = null;
+  if (input.imageAssetId !== undefined && input.imageAssetId !== null) {
+    if (!UUID.test(input.imageAssetId)) throw new NetworkContentError('image_invalid', 'The image reference is not valid.');
+    imageAssetId = input.imageAssetId.toLowerCase();
+  }
+  return { body, linkUrl, contentLocale: input.contentLocale as NetworkContent['contentLocale'], imageAssetId };
 }
 
 /** https only, parseable, no credentials, bounded length. The normalized href is what is stored and shown. */
@@ -70,7 +76,8 @@ export function normalizeHttpsLink(raw: string): string {
 
 /** SHA-256 over the canonical text, so "approved" always equals "shown" (NT-01). */
 export async function computeContentDigest(content: NetworkContent): Promise<string> {
-  const canonical = `${content.body}\n${content.linkUrl ?? ''}\n${content.contentLocale}`.normalize('NFC');
+  // The image id is appended ONLY when present, so every existing text-only digest stays valid; an attached image is bound to the approval.
+  const canonical = `${content.body}\n${content.linkUrl ?? ''}\n${content.contentLocale}${content.imageAssetId ? `\n${content.imageAssetId}` : ''}`.normalize('NFC');
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

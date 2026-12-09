@@ -5,7 +5,7 @@
  * are accepted. SVG, GIF and every other type are refused (SVG can carry script; animation is out of scope). Dimensions are read from the file header
  * and checked against per-purpose limits. Pure and deterministic: bytes in, verdict out. No decoding, no I/O, no storage.
  */
-export const ASSET_KINDS = ['card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover', 'reward_image', 'illustration'] as const;
+export const ASSET_KINDS = ['card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover', 'reward_image', 'illustration', 'post_image'] as const;
 export type AssetKind = (typeof ASSET_KINDS)[number];
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
 export type ImageType = (typeof IMAGE_TYPES)[number];
@@ -14,7 +14,7 @@ const KB = 1024;
 const MB = 1024 * KB;
 /** OD-34 technical upload limits per purpose (OD-37 tightened card_logo to 1 MB and card_stamp to 512 KB: per-file safety caps, not commercial allowances; nothing was loosened). Verification documents (10 MB) are NOT images and live in their own private registry. */
 export const MAX_BYTES_BY_KIND: Readonly<Record<AssetKind, number>> = {
-  card_logo: 1 * MB, card_stamp: 512 * KB, card_background: 3 * MB, profile_logo: 2 * MB, profile_cover: 5 * MB, reward_image: 3 * MB, illustration: 3 * MB,
+  card_logo: 1 * MB, card_stamp: 512 * KB, card_background: 3 * MB, profile_logo: 2 * MB, profile_cover: 5 * MB, reward_image: 3 * MB, illustration: 3 * MB, post_image: 3 * MB,
 };
 /** The largest any image may be: the object-store ceiling, so no store accepts more than the biggest approved purpose. */
 export const MAX_ASSET_BYTES = 5 * MB;
@@ -27,6 +27,7 @@ export const KIND_LIMITS: Readonly<Record<AssetKind, { minSide: number; maxSide:
   profile_cover: { minSide: 400, maxSide: 3200, square: false },
   reward_image: { minSide: 64, maxSide: 2048, square: false },
   illustration: { minSide: 64, maxSide: 2400, square: false },
+  post_image: { minSide: 200, maxSide: 3200, square: false },
 };
 
 export type ImageProblem = 'empty' | 'too_large' | 'unsupported_type' | 'type_mismatch' | 'corrupt' | 'unknown_kind' | 'too_small' | 'too_big_dimensions' | 'must_be_square';

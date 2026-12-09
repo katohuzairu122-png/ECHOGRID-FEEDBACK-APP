@@ -3,6 +3,7 @@ import type { Database } from '../db/client';
 import { networkPosts, networkPostRevisions } from '../db/schema/network-posts';
 import { businessPublicProfiles } from '../db/schema/business-profiles';
 import { businesses } from '../db/schema/businesses';
+import { businessAssets } from '../db/schema/business-assets';
 import { AppError } from '../lib/errors';
 import { newProfileHandle } from '../business-profile/profile-handle';
 import {
@@ -36,6 +37,8 @@ export type BusinessPostView = {
   body: string;
   linkUrl: string | null;
   contentLocale: string;
+  /** The attached image (a registry asset id), or null. Bytes are served by the dedicated image routes, never by this id alone. */
+  imageAssetId: string | null;
   publishedAt: string | null;
   expiresAt: string | null;
   createdAt: string;
@@ -72,7 +75,7 @@ export class NetworkBusinessPostService {
   async list(businessId: string, limit = 50): Promise<BusinessPostView[]> {
     const rows = await this.db.execute(sql`
       SELECT p.handle, p.state, p.published_at, p.expires_at, p.created_at,
-             r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale
+             r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
         FROM network_posts p
         JOIN LATERAL (SELECT * FROM network_post_revisions WHERE post_id = p.id ORDER BY revision_no DESC LIMIT 1) r ON true
        WHERE p.business_id = ${businessId} AND p.content_class = 'business'
@@ -84,7 +87,7 @@ export class NetworkBusinessPostService {
   async get(businessId: string, handle: string): Promise<BusinessPostView> {
     const rows = await this.db.execute(sql`
       SELECT p.handle, p.state, p.published_at, p.expires_at, p.created_at,
-             r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale
+             r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
         FROM network_posts p
         JOIN LATERAL (SELECT * FROM network_post_revisions WHERE post_id = p.id ORDER BY revision_no DESC LIMIT 1) r ON true
        WHERE p.handle = ${handle} AND p.business_id = ${businessId} AND p.content_class = 'business'`);
@@ -136,6 +139,7 @@ export class NetworkBusinessPostService {
       if (n >= this.dailyCap) {
         throw new AppError('The daily post limit for your business has been reached. Try again tomorrow.', 429, 'NETWORK_DAILY_CAP');
       }
+      await this.assertImage(tx, businessId, content.imageAssetId ?? null);
       const [post] = await tx.insert(networkPosts).values({
         handle: newNetworkHandle(), contentClass: 'business', businessId, authorUserId: authorId,
       }).returning();
@@ -155,6 +159,7 @@ export class NetworkBusinessPostService {
     await this.db.transaction(async (tx) => {
       const post = await this.lockOwn(tx, businessId, handle);
       if (post.state === 'withdrawn') throw conflict('An archived post cannot be edited.');
+      await this.assertImage(tx, businessId, content.imageAssetId ?? null);
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (draft) {
@@ -208,7 +213,8 @@ export class NetworkBusinessPostService {
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (!draft) throw conflict('There is no draft to submit.');
-      const digest = await computeContentDigest({ body: draft.body, linkUrl: draft.linkUrl, contentLocale: draft.contentLocale as 'en' });
+      await this.assertImage(tx, businessId, draft.imageAssetId);
+      const digest = await computeContentDigest({ body: draft.body, linkUrl: draft.linkUrl, contentLocale: draft.contentLocale as 'en', imageAssetId: draft.imageAssetId });
       if (digest !== draft.contentDigest) throw new AppError('The content changed after it was prepared.', 409, 'NETWORK_DIGEST_MISMATCH');
       await tx.update(networkPostRevisions).set({ status: 'submitted', submittedAt: sql`now()` }).where(eq(networkPostRevisions.id, draft.id));
     });
@@ -231,6 +237,14 @@ export class NetworkBusinessPostService {
       .where(and(eq(networkPosts.handle, handle), eq(networkPosts.businessId, businessId), eq(networkPosts.contentClass, 'business')));
     if (!row) throw notFound();
     return row.id;
+  }
+
+  /** An attached image must be the business's OWN, READY `post_image` asset. Anything else is refused with one stable code (no probing of other businesses' assets). */
+  private async assertImage(runner: Pick<Database, 'select'>, businessId: string, assetId: string | null): Promise<void> {
+    if (assetId === null) return;
+    const [asset] = await runner.select({ id: businessAssets.id }).from(businessAssets)
+      .where(and(eq(businessAssets.id, assetId), eq(businessAssets.businessId, businessId), eq(businessAssets.kind, 'post_image'), eq(businessAssets.status, 'ready')));
+    if (!asset) throw new AppError('The attached image is not available. Upload it again.', 422, 'NETWORK_IMAGE_INVALID');
   }
 
   private validate(input: NetworkContentInput) {
@@ -265,7 +279,7 @@ function toView(row: Record<string, unknown>): BusinessPostView {
   return {
     handle: String(row.handle), state, stage, latestRevisionNo: Number(row.revision_no), latestStatus,
     reasonCode: latestStatus === 'rejected' ? (row.reason_code as string | null) : null,
-    body: String(row.body), linkUrl: (row.link_url as string | null) ?? null, contentLocale: String(row.content_locale),
+    body: String(row.body), linkUrl: (row.link_url as string | null) ?? null, contentLocale: String(row.content_locale), imageAssetId: (row.image_asset_id as string | null) ?? null,
     publishedAt: iso(row.published_at), expiresAt: iso(row.expires_at), createdAt: iso(row.created_at)!,
   };
 }

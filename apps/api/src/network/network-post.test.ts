@@ -6,7 +6,7 @@ const base = { body: 'Hello community', contentLocale: 'en' };
 describe('network content rules', () => {
   it('normalizes to NFC, trims, and keeps a normalized https link', () => {
     expect(normalizeNetworkContent({ ...base, body: '  Café  ', linkUrl: 'HTTPS://Example.COM/Path' })).toEqual({
-      body: 'Café', linkUrl: 'https://example.com/Path', contentLocale: 'en',
+      body: 'Café', linkUrl: 'https://example.com/Path', contentLocale: 'en', imageAssetId: null,
     });
   });
 
