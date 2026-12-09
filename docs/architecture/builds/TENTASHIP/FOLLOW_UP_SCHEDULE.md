@@ -178,16 +178,16 @@ Scope: `dashboard.*`, `platform.*`, `landing.*`, `common.*`, `branches.*` in hi,
 |---|---|---|
 | I18N-B2-B1 | Shared UI drafts, 185 keys × 12 locales, validator and tests | implemented, tested, CI verified, merged (#816) |
 | I18N-B2-B2/B3 | Dashboard (552) and branches (63) drafts | implemented, tested, CI verified, merged (#817) |
-| I18N-B2-B4 | Landing drafts, 297 keys × 12 locales | implemented, tested (PR #818, draft) |
-| I18N-B2-B5 | Platform drafts, 255 keys × 12 locales; Part B total 1,352 keys, 16,224 entries | implemented, tested (PR #818, draft) |
-| I18N-B2-B6-README | Scope README: catalogue, locales, ownership, exclusions, procedures, review limits | implemented |
-| I18N-B2-B6-INVENTORY | Outside-catalogue inventory: 277 findings (190 missing-localization, 67 legal held in English, 18 invariant, 2 brand asset); heuristic lower bound; nothing moved into the catalogue | implemented |
-| I18N-B2-B6-BROWSER | Offline specimen page and Playwright check, desktop 1280×800 and mobile 390×844, Day and Night, Urdu RTL: 4 of 4 PASS; Devanagari, Arabic-script and Han glyphs inspected by eye | implemented, tested (offline specimens only, not the real screens) |
-| I18N-B2-B6-VERIFY | Focused validation: validator, scope check, 7 batch tests, `src/i18n` 201 tests, eslint, `tsc --noEmit` | implemented, tested |
+| I18N-B2-B4 | Landing drafts, 297 keys × 12 locales | implemented, tested, CI verified (25 of 25 checks at head 3f2d323), merged (#818, `3177605`); not deployed, not activated |
+| I18N-B2-B5 | Platform drafts, 255 keys × 12 locales; Part B total 1,352 keys, 16,224 entries | implemented, tested, CI verified (25 of 25 checks at head 3f2d323), merged (#818, `3177605`); not deployed, not activated |
+| I18N-B2-B6-README | Scope README: catalogue, locales, ownership, exclusions, procedures, review limits | implemented, CI verified (25 of 25 checks at head 3f2d323), merged (#818, `3177605`); not deployed, not activated |
+| I18N-B2-B6-INVENTORY | Outside-catalogue inventory: 277 findings (190 missing-localization, 67 legal held in English, 18 invariant, 2 brand asset); heuristic lower bound; nothing moved into the catalogue | implemented, tested, CI verified (25 of 25 checks at head 3f2d323), merged (#818, `3177605`); not deployed, not activated |
+| I18N-B2-B6-BROWSER | Offline specimen page and Playwright check, desktop 1280×800 and mobile 390×844, Day and Night, Urdu RTL: 4 of 4 PASS; Devanagari, Arabic-script and Han glyphs inspected by eye | implemented, tested (offline specimens only, not the real screens), CI verified (25 of 25 checks at head 3f2d323), merged (#818, `3177605`); not deployed, not activated |
+| I18N-B2-B6-VERIFY | Focused validation: validator, scope check, 7 batch tests, `src/i18n` 201 tests, eslint, `tsc --noEmit` | implemented, tested, CI verified (25 of 25 checks at head 3f2d323), merged (#818, `3177605`); not deployed, not activated |
 | I18N-B2-NATIVE | Native-language review of all 12 locales (Luganda needs a translator) | not started |
 | I18N-B2-LEGAL | Legal review of consent, QR/data, verification, suspension, billing and impersonation wording; legal pages not translated | not started |
 | I18N-B2-BRAND | Brand review of split headlines (fil, de word order), "Partner Program", terminology, loanword allow-list | not started |
 | I18N-B2-LIVE | Live-route review in the real screens with real data and truncation | not started |
 | I18N-B2-GAP | Localize copy outside the catalogue (platform admin 64, dashboard 46, shared 12, public/error 19; Dot-owned 49 for Dot) | not started, needs Owner authorization |
 
-Not CI verified on the final commit, merged, deployed, activated or accepted until the report says so. The 12 drafts are AI-assisted and are not approved translations.
+Part B (b1 to b6) is merged to `main` (b1 #816, b2 and b3 #817, b4 to b6 #818). It is not deployed, not activated and not accepted. The 12 drafts are AI-assisted and are not approved translations; native, legal, brand and live-route review remain not started.
