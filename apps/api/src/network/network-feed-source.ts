@@ -75,7 +75,8 @@ export function createNetworkFeedSource(db: Database): FeedSource {
                null::uuid as shared_by_id, null::text as shared_by_name,
                (select count(*)::int from community_customer_reshares fsh where fsh.post_id = cp.id and ${resharerVisibleTo(input.customerId, 'fsh')}) as share_count,
                exists (select 1 from community_customer_reshares vs where vs.post_id = cp.id and vs.sharer_customer_id = ${input.customerId}::uuid) as viewer_shared,
-               (select fm.handle from community_customer_media fm where fm.post_id = cp.id and fm.state = 'approved') as media_handle
+               (select fm.handle from community_customer_media fm where fm.post_id = cp.id and fm.state = 'approved') as media_handle,
+               null::text as image_handle
           from community_customer_posts cp
           join community_customer_post_revisions cr on cr.id = cp.live_revision_id and cr.status = 'approved'
           join community_customer_profiles prof on prof.customer_id = cp.author_customer_id and prof.discoverable
@@ -103,7 +104,8 @@ export function createNetworkFeedSource(db: Database): FeedSource {
                rs.sharer_customer_id as shared_by_id, sp.display_name as shared_by_name,
                (select count(*)::int from community_customer_reshares fsh where fsh.post_id = cp.id and ${resharerVisibleTo(input.customerId, 'fsh')}) as share_count,
                exists (select 1 from community_customer_reshares vs where vs.post_id = cp.id and vs.sharer_customer_id = ${input.customerId}::uuid) as viewer_shared,
-               (select fm.handle from community_customer_media fm where fm.post_id = cp.id and fm.state = 'approved') as media_handle
+               (select fm.handle from community_customer_media fm where fm.post_id = cp.id and fm.state = 'approved') as media_handle,
+               null::text as image_handle
           from community_customer_reshares rs
           join community_customer_posts cp on cp.id = rs.post_id
           join community_customer_post_revisions cr on cr.id = cp.live_revision_id and cr.status = 'approved'
@@ -124,7 +126,8 @@ export function createNetworkFeedSource(db: Database): FeedSource {
                r.body, r.link_url, r.content_locale,
                pr.profile_handle as business_handle,
                coalesce(t1.display_name, t2.display_name) as business_name,
-               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count, null::uuid as shared_by_id, null::text as shared_by_name, null::int as share_count, null::boolean as viewer_shared, null::text as media_handle
+               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count, null::uuid as shared_by_id, null::text as shared_by_name, null::int as share_count, null::boolean as viewer_shared, null::text as media_handle,
+               case when p.content_class = 'business' and exists (select 1 from business_assets ia where ia.id = r.image_asset_id and ia.business_id = p.business_id and ia.kind = 'post_image' and ia.status = 'ready') then p.handle end as image_handle
           from network_posts p
           join network_post_revisions r on r.id = p.live_revision_id and r.status = 'approved'
           left join business_public_profiles pr on pr.business_id = p.business_id
@@ -139,17 +142,17 @@ export function createNetworkFeedSource(db: Database): FeedSource {
         : sql`
         select null::uuid as id, null::text as handle, false as pinned, null::text as content_class, null::timestamptz as published_at, null::text as cursor_time,
                null::text as body, null::text as link_url, null::text as content_locale, null::text as business_handle, null::text as business_name,
-               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count, null::uuid as shared_by_id, null::text as shared_by_name, null::int as share_count, null::boolean as viewer_shared, null::text as media_handle where false`;
+               null::uuid as author_id, null::text as author_name, null::text as post_kind, null::int as like_count, null::boolean as viewer_liked, null::int as comment_count, null::uuid as shared_by_id, null::text as shared_by_name, null::int as share_count, null::boolean as viewer_shared, null::text as media_handle, null::text as image_handle where false`;
       const unionBranch = sql`${customerBranch} ${reshareBranch}`;
       const result = await db.execute(sql`
-        select * from (${businessBranch} ${unionBranch}) feed(id, handle, pinned, content_class, published_at, cursor_time, body, link_url, content_locale, business_handle, business_name, author_id, author_name, post_kind, like_count, viewer_liked, comment_count, shared_by_id, shared_by_name, share_count, viewer_shared, media_handle)
+        select * from (${businessBranch} ${unionBranch}) feed(id, handle, pinned, content_class, published_at, cursor_time, body, link_url, content_locale, business_handle, business_name, author_id, author_name, post_kind, like_count, viewer_liked, comment_count, shared_by_id, shared_by_name, share_count, viewer_shared, media_handle, image_handle)
          where ${position ? sql`((case when pinned then 1 else 0 end) < ${position.p} or ((case when pinned then 1 else 0 end) = ${position.p} and (published_at < ${position.t}::timestamptz or (published_at = ${position.t}::timestamptz and id < ${position.i}::uuid))))` : sql`true`}
          order by (case when pinned then 1 else 0 end) desc, published_at desc, id desc
          limit ${input.limit + 1}`);
       const rows = result.rows as Array<{
         id: string; handle: string; pinned: boolean; content_class: 'official' | 'business' | 'customer'; published_at: Date | string; cursor_time: string;
         body: string; link_url: string | null; content_locale: string; business_handle: string | null; business_name: string | null;
-        author_id: string | null; author_name: string | null; post_kind: string | null; like_count: number | null; viewer_liked: boolean | null; comment_count: number | null; shared_by_id: string | null; shared_by_name: string | null; share_count: number | null; viewer_shared: boolean | null; media_handle: string | null;
+        author_id: string | null; author_name: string | null; post_kind: string | null; like_count: number | null; viewer_liked: boolean | null; comment_count: number | null; shared_by_id: string | null; shared_by_name: string | null; share_count: number | null; viewer_shared: boolean | null; media_handle: string | null; image_handle: string | null;
       }>;
       const page = rows.slice(0, input.limit);
       const items: FeedItemDto[] = page.map((row) => ({
@@ -159,6 +162,8 @@ export function createNetworkFeedSource(db: Database): FeedSource {
         ...(row.content_class === 'customer' ? { authorId: row.author_id, authorName: row.author_name, postKind: row.post_kind as never, likeCount: row.like_count, viewerLiked: row.viewer_liked, commentCount: row.comment_count, shareCount: row.share_count, viewerShared: row.viewer_shared, ...(row.media_handle ? { mediaHandle: row.media_handle } : {}), ...(row.shared_by_id ? { sharedById: row.shared_by_id, sharedByName: row.shared_by_name } : {}) } : {}),
         // Only a business post carries a profile handle; an official item keeps exactly the original closed shape.
         ...(row.content_class === 'business' ? { businessHandle: row.business_handle } : {}),
+        // CP2-03: present only when the approved live revision has a ready image of the same business; text-only posts keep the exact original shape.
+        ...(row.content_class === 'business' && row.image_handle ? { imageHandle: row.image_handle } : {}),
         body: row.body,
         linkUrl: row.link_url,
         contentLocale: row.content_locale,

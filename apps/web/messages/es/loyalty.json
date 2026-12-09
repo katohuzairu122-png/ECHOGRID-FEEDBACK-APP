@@ -715,7 +715,8 @@
           "unavailable": "No se pudo cambiar esto ahora. Inténtelo de nuevo.",
           "limit": "Sigue al máximo de negocios permitido. Deje de seguir a uno primero.",
           "gone": "Este negocio ya no está disponible."
-        }
+        },
+        "businessImageAlt": "Imagen de {name}"
       },
       "social": {
         "errors": {

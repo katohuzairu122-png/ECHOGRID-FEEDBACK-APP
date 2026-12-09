@@ -6,6 +6,7 @@ import social from '../people/social.module.css';
 import { FeedRefreshButton } from './feed-refresh-button';
 import { FollowButton } from './follow-button';
 import { PostLink } from './post-link';
+import { PostImage } from './post-image';
 import { PostActions } from '../people/social-forms';
 
 const FEED_PATH = '/loyalty/dashboard/community/feed';
@@ -109,6 +110,9 @@ export function CommunityFeedView({
                       </time>
                     </div>
                     <p className={styles.cardBody}>{item.body}</p>
+                    {item.contentClass === 'business_post' && item.imageHandle ? (
+                      <PostImage handle={item.imageHandle} className={styles.cardImage} alt={t('feed.businessImageAlt', { name: item.businessName ?? t('feed.business') })} />
+                    ) : null}
                     {item.contentClass === 'customer_post' ? (
                       <>
                         {item.mediaHandle ? <img src={`/api/community-media/${item.mediaHandle}`} alt={t('social.post.imageAlt', { name: item.authorName ?? t('social.post.someone') })} className={social.media} loading="lazy" /> : null}

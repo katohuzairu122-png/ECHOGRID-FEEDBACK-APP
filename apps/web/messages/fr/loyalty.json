@@ -715,7 +715,8 @@
           "unavailable": "Impossible de modifier cela pour le moment. Réessayez.",
           "limit": "Vous suivez le nombre maximal de commerces. Cessez d'en suivre un d'abord.",
           "gone": "Ce commerce n'est plus disponible."
-        }
+        },
+        "businessImageAlt": "Image de {name}"
       },
       "social": {
         "errors": {

@@ -715,7 +715,8 @@
           "unavailable": "This could not be changed right now. Try again.",
           "limit": "You are following the maximum number of businesses. Stop following one first.",
           "gone": "This business is no longer available."
-        }
+        },
+        "businessImageAlt": "Picture from {name}"
       },
       "social": {
         "errors": {

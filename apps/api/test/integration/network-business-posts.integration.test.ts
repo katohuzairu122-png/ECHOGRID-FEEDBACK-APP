@@ -14,6 +14,8 @@ import { BusinessProfileService } from '../../src/business-profile/business-prof
 import { signAccessToken, signImpersonationToken } from '../../src/auth/jwt';
 import { pbkdf2Hash } from '../../src/auth/password';
 import { FakeR2Bucket } from '../../src/assets/r2-asset-store';
+import { findVisiblePostImage } from '../../src/network/network-post-image.routes';
+import { createNetworkFeedSource } from '../../src/network/network-feed-source';
 
 /**
  * BCOMM-03 against real PostgreSQL (migration 0091): business post authoring through the real route, tenant resolution and RBAC, then the
@@ -380,6 +382,66 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
       expect(unknown.code).toBe('NETWORK_IMAGE_INVALID');
       const other = await q(`select id from business_assets where kind <> 'post_image' limit 1`);
       if (other[0]) expect((await call({ method: 'POST', body: { ...body('Wrong kind'), imageAssetId: other[0].id }, ...own() })).code).toBe('NETWORK_IMAGE_INVALID');
+    });
+    it('CP2-03: an image is visible to customers only while its post is approved, published, unexpired, and its business and profile are eligible', async () => {
+      const feed = createNetworkFeedSource(buildDb(client));
+      const customerId = randomUUID();
+      const feedItem = async (handle: string) =>
+        (await feed.listVisible({ customerId, cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeCustomerPosts: false })).items.find((i) => i.handle === handle);
+      const asset = await upload(tok.ownerA!, bizA, png(640, 480, 11));
+      const withImage = (await call({ method: 'POST', body: { ...body('Approved picture post'), imageAssetId: asset.id }, ...own() })).data.handle as string;
+      const textOnly = (await call({ method: 'POST', body: body('Text only post CP2-03'), ...own() })).data.handle as string;
+      const revisionOf = async (h: string) => (await q(`select r.id from network_post_revisions r join network_posts p on p.id=r.post_id where p.handle=$1 order by r.revision_no desc limit 1`, [h]))[0].id as string;
+
+      // Draft and pending: no image access, no feed item.
+      expect(await findVisiblePostImage(buildDb(client), withImage)).toBeNull();
+      await call({ method: 'POST', path: `/${withImage}/submit`, ...own() });
+      await call({ method: 'POST', path: `/${textOnly}/submit`, ...own() });
+      expect(await findVisiblePostImage(buildDb(client), withImage)).toBeNull();
+      expect(await feedItem(withImage)).toBeUndefined();
+
+      // Rejected: still no access.
+      await moderation.reject(await revisionOf(withImage), id.mod1!, 'misleading_claim');
+      expect(await findVisiblePostImage(buildDb(client), withImage)).toBeNull();
+      expect(await feedItem(withImage)).toBeUndefined();
+
+      // Fix, resubmit, approve: image visible and the feed carries the reference.
+      await call({ method: 'PUT', path: `/${withImage}/draft`, body: { ...body('Approved picture post, fixed'), imageAssetId: asset.id }, ...own() });
+      await call({ method: 'POST', path: `/${withImage}/submit`, ...own() });
+      await moderation.approve(await revisionOf(withImage), id.mod2!);
+      await moderation.approve(await revisionOf(textOnly), id.mod2!);
+      expect(await findVisiblePostImage(buildDb(client), withImage)).toMatchObject({ assetId: asset.id, businessId: bizA, status: 'ready' });
+      expect((await feedItem(withImage))?.imageHandle).toBe(withImage);
+      // A text-only post keeps its exact original shape, and has no image to serve.
+      expect(await feedItem(textOnly)).toBeDefined();
+      expect('imageHandle' in (await feedItem(textOnly))!).toBe(false);
+      expect(await findVisiblePostImage(buildDb(client), textOnly)).toBeNull();
+      // Official or unknown handles never resolve.
+      expect(await findVisiblePostImage(buildDb(client), 'A'.repeat(22))).toBeNull();
+
+      // Revocation: each ineligibility closes the image on the very next request, and reopening restores it (nothing is cached or signed).
+      const eligible = async () => (await findVisiblePostImage(buildDb(client), withImage)) !== null;
+      await q(`update businesses set status='suspended' where id=$1`, [bizA]);
+      expect(await eligible()).toBe(false); expect(await feedItem(withImage)).toBeUndefined();
+      await q(`update businesses set status='active' where id=$1`, [bizA]);
+      expect(await eligible()).toBe(true);
+      await q(`update business_public_profiles set publication_state='withdrawn', version=version+1 where business_id=$1`, [bizA]);
+      expect(await eligible()).toBe(false); expect(await feedItem(withImage)).toBeUndefined();
+      await q(`update business_public_profiles set publication_state='published', version=version+1 where business_id=$1`, [bizA]);
+      expect(await eligible()).toBe(true);
+      await q(`update network_posts set published_at = now() - interval '2 days', expires_at = now() - interval '1 minute' where handle=$1`, [withImage]);
+      expect(await eligible()).toBe(false);
+      await q(`update network_posts set published_at = now(), expires_at = now() + interval '30 days' where handle=$1`, [withImage]);
+      expect(await eligible()).toBe(true);
+      await q(`update business_assets set status='removed', removed_at=now() where id=$1`, [asset.id]);
+      expect(await eligible()).toBe(false); // a removed image is a graceful absence, the post stays visible as text
+      expect(await feedItem(withImage)).toBeDefined();
+      expect('imageHandle' in (await feedItem(withImage))!).toBe(false);
+      // Withdrawn (archived) post: no access.
+      await q(`update business_assets set status='ready', removed_at=null where id=$1`, [asset.id]).catch(() => undefined); // revival is refused by trigger: the image stays closed
+      await call({ method: 'POST', path: `/${withImage}/archive`, ...own() });
+      expect(await eligible()).toBe(false);
+      expect(await feedItem(withImage)).toBeUndefined();
     });
   });
 });

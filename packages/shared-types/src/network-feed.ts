@@ -28,6 +28,8 @@ export const networkFeedItemSchema = z.object({
   viewerShared: z.boolean().nullable().optional(),
   /** COM-LIVE-09: handle of the post's approved image; fetch it from /community/media/:handle/content. Absent when the post has none. */
   mediaHandle: z.string().regex(/^[A-Za-z0-9_-]{22}$/).optional(),
+  /** CP2-03: a business post whose approved live revision has a picture. Equal to the post handle; fetch the bytes from /network/post-images/:handle/content, which re-checks visibility on every request. Absent for text-only posts. */
+  imageHandle: z.string().regex(NETWORK_DRAFT_HANDLE).optional(),
   sharedById: z.string().uuid().nullable().optional(),
   sharedByName: z.string().nullable().optional(),
   body: z.string().min(1).max(2000),

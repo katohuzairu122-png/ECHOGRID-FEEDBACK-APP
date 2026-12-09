@@ -211,7 +211,7 @@ export class NetworkPostService {
 
   private async assertDigest(revision: NetworkRevisionRow) {
     const digest = await computeContentDigest({
-      body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale as 'en',
+      body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale as 'en', imageAssetId: revision.imageAssetId,
     });
     if (digest !== revision.contentDigest) throw new AppError('The content changed after it was prepared.', 409, 'NETWORK_DIGEST_MISMATCH');
   }
