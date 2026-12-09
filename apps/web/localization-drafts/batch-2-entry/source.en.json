@@ -1945,7 +1945,64 @@
         "draft": "Draft saved.",
         "published": "Design published.",
         "archived": "Design archived."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Stamp grid",
+        "progress_bar": "Progress bar",
+        "ring": "Ring"
+      },
+      "icons": {
+        "star": "Star",
+        "heart": "Heart",
+        "coffee": "Coffee",
+        "scissors": "Scissors",
+        "dumbbell": "Dumbbell",
+        "cutlery": "Cutlery",
+        "bag": "Bag",
+        "gift": "Gift",
+        "check": "Check",
+        "crown": "Crown"
+      },
+      "starters": {
+        "title": "Start from a template",
+        "hint": "Five editable starting looks for your programme type. Pick one, then change colours, icon, layout and wording. Nothing is saved until you press Save.",
+        "use": "Use the {style} template",
+        "styles": {
+          "classic": "Classic",
+          "bold": "Bold",
+          "soft": "Soft",
+          "fresh": "Fresh",
+          "minimal": "Minimal"
+        }
+      },
+      "layouts": {
+        "classic": "Classic",
+        "banner": "Banner",
+        "centered": "Centered",
+        "split": "Split",
+        "compact": "Compact"
+      },
+      "typography": {
+        "sans": "Clean sans",
+        "serif": "Classic serif",
+        "rounded": "Friendly rounded",
+        "display": "Bold display"
+      },
+      "previewStates": {
+        "new": "New card",
+        "in_progress": "In progress",
+        "reward_ready": "Reward ready",
+        "redeemed": "Redeemed"
+      },
+      "previewCount": "{stamps} of {threshold} stamps",
+      "poweredBy": "Powered by Tentaship",
+      "stateLabels": {
+        "new": "Start collecting stamps",
+        "in_progress": "Collecting",
+        "reward_ready": "Reward ready",
+        "redeemed": "Reward received"
+      },
+      "previewRewardSample": "Sample reward"
     }
   },
   "messaging": {

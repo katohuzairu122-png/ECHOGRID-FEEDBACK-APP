@@ -1945,7 +1945,64 @@
         "draft": "Rasimu imehifadhiwa.",
         "published": "Muundo umechapishwa.",
         "archived": "Muundo umewekwa kwenye kumbukumbu."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Jedwali la stempu",
+        "progress_bar": "Upau wa maendeleo",
+        "ring": "Duara"
+      },
+      "icons": {
+        "star": "Nyota",
+        "heart": "Moyo",
+        "coffee": "Kahawa",
+        "scissors": "Mikasi",
+        "dumbbell": "Uzito wa mkononi",
+        "cutlery": "Vifaa vya kulia",
+        "bag": "Mfuko",
+        "gift": "Zawadi",
+        "check": "Alama ya tiki",
+        "crown": "Taji"
+      },
+      "starters": {
+        "title": "Anza kwa kiolezo",
+        "hint": "Kuna miundo mitano ya kuanzia inayoweza kubadilishwa kulingana na aina ya mpango wako. Chagua mmoja, kisha badilisha rangi, ikoni, mpangilio na maneno. Hakuna kitakachohifadhiwa hadi ubonyeze Hifadhi.",
+        "use": "Tumia kiolezo cha {style}",
+        "styles": {
+          "classic": "Wa jadi",
+          "bold": "Unaojitokeza",
+          "soft": "Mpole",
+          "fresh": "Mpya",
+          "minimal": "Rahisi"
+        }
+      },
+      "layouts": {
+        "classic": "Wa jadi",
+        "banner": "Wenye bango",
+        "centered": "Katikati",
+        "split": "Uliogawanywa",
+        "compact": "Uliobanwa"
+      },
+      "typography": {
+        "sans": "Herufi safi zisizo na serif",
+        "serif": "Herufi za jadi zenye serif",
+        "rounded": "Herufi rafiki zenye mviringo",
+        "display": "Herufi nzito za vichwa"
+      },
+      "previewStates": {
+        "new": "Kadi mpya",
+        "in_progress": "Inaendelea",
+        "reward_ready": "Zawadi iko tayari",
+        "redeemed": "Zawadi imetumiwa"
+      },
+      "previewCount": "Stempu {stamps} kati ya {threshold}",
+      "poweredBy": "Inaendeshwa na Tentaship",
+      "stateLabels": {
+        "new": "Anza kukusanya stempu",
+        "in_progress": "Unakusanya stempu",
+        "reward_ready": "Zawadi iko tayari",
+        "redeemed": "Zawadi imepokelewa"
+      },
+      "previewRewardSample": "Mfano wa zawadi"
     }
   },
   "messaging": {

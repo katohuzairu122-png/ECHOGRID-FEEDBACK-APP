@@ -88,6 +88,8 @@ const structuredCopy = new Map([
   ['feedback.formBuilder.questionNumber', ['number']],
   ['feedback.formBuilder.remove', ['number']],
   ['loyalty.cardDesigner.contrast', ['text', 'accent']],
+  ['loyalty.cardDesigner.starters.use', ['style']],
+  ['loyalty.cardDesigner.previewCount', ['stamps', 'threshold']],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -466,6 +468,8 @@ export function readEntryReview() {
     'title', 'subtitle', 'formLabel', 'previewLabel', 'fields', 'actions', 'confirm', 'contrast',
     'previewName', 'previewTier', 'previewReward', 'previewQr', 'previewNote', 'noProgramme',
     'unavailable', 'errors', 'saved',
+    'styles', 'icons', 'starters', 'layouts', 'typography', 'previewStates', 'previewCount',
+    'poweredBy', 'stateLabels', 'previewRewardSample',
   ].map((key) => [key, messages.loyalty.cardDesigner[key]])), programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
@@ -613,6 +617,8 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (prefix === 'loyalty.cardDesigner' && key === 'contrast') {
       sample = sample.replace('{text}:1', '<bdi dir="ltr">7.2:1</bdi>')
         .replace('{accent}:1', '<bdi dir="ltr">4.8:1</bdi>');
+    } else if (prefix === 'loyalty.cardDesigner' && key === 'starters.use') {
+      sample = sample.replace('{style}', `<bdi>${escape(messages.starters.styles.classic)}</bdi>`);
     } else if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
