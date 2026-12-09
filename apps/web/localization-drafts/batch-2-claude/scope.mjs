@@ -17,6 +17,9 @@ export const DOT_OWNED = [
     'visits', 'sentimentSummary'].map((k) => `dashboard.overview.${k}`),
 ];
 
+/** Key prefixes deferred because an open PR replaces them (PR #815 deletes the read-only dashboard.surveys.* keys). Drafted after that PR merges. */
+export const DEFERRED_PREFIXES = ['dashboard.surveys.'];
+
 /** Batch assignment, in priority order: shared UI, business dashboard, branches, public site, platform admin. */
 export const BATCH_RULES = [
   ['b1-shared-ui', /^(common\.|dashboard\.(nav|restricted|impersonationBanner|home|createBusiness)\.)/],
@@ -41,10 +44,11 @@ export function build() {
   for (const ns of NAMESPACES) flatten(read(new URL(`${ns}.json`, messages)), ns, all);
   const source = {};
   const manifest = [];
-  const skipped = { alreadyDrafted: [], dotOwned: [] };
+  const skipped = { alreadyDrafted: [], dotOwned: [], deferred: [] };
   for (const [key, text] of Object.entries(all)) {
     if (drafted.has(key)) { skipped.alreadyDrafted.push(key); continue; }
     if (DOT_OWNED.includes(key)) { skipped.dotOwned.push(key); continue; }
+    if (DEFERRED_PREFIXES.some((p) => key.startsWith(p))) { skipped.deferred.push(key); continue; }
     const batch = BATCH_RULES.find(([, re]) => re.test(key))[0];
     source[key] = text;
     manifest.push({ key, namespace: key.split('.')[0], batch });
@@ -58,7 +62,7 @@ if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file:').hre
   const counts = {};
   for (const m of manifest) counts[m.batch] = (counts[m.batch] ?? 0) + 1;
   const body = { generatedFrom: 'apps/web/messages/en/{common,dashboard,branches,landing,platform}.json', sourceKeysInNamespaces: Object.keys(all).length,
-    alreadyDraftedInBatch2Entry: skipped.alreadyDrafted.length, dotOwnedExcluded: skipped.dotOwned, inScope: manifest.length, byBatch: counts, keys: manifest };
+    alreadyDraftedInBatch2Entry: skipped.alreadyDrafted.length, dotOwnedExcluded: skipped.dotOwned, deferredSupersededByOpenPr: skipped.deferred, inScope: manifest.length, byBatch: counts, keys: manifest };
   if (process.argv.includes('--check')) {
     const committed = read(new URL('source.en.json', here));
     const drift = Object.keys(source).filter((k) => committed[k] !== source[k]).concat(Object.keys(committed).filter((k) => !(k in source)));
