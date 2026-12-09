@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1420,
+  "sourceKeysInNamespaces": 1424,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1352,
+  "inScope": 1356,
   "byBatch": {
     "b1-shared-ui": 185,
-    "b2-dashboard": 552,
+    "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 255
@@ -3306,6 +3306,26 @@
     },
     {
       "key": "dashboard.surveys.responses.empty",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.responses.exportButton",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.responses.exportFailed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.responses.exportForbidden",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.responses.exportHint",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

@@ -166,7 +166,7 @@ Main inspected: `20bd100`. Completes the existing Surveys destination on the SPL
 | SF-01-LOYALTY | Points shown read-only from the existing platform rules. DEFECT REPAIRED: nothing called the existing award service when a survey completed; the customer submit route now asks it (best effort, idempotent, never fails the submission). Without Community membership the decision is recorded as `pending_membership` and no points are issued (existing rule) | implemented, tested (real-browser W4 spec: one decision, no duplicate) |
 | SF-01-DEFECT-2 | The new insights routes were nested inside the list handler and never registered; found by the real-browser run and repaired. A create-version response shape mismatch in the save action was repaired and is now unit-tested | implemented, tested |
 | SF-01-I18N | English, Spanish, French, Arabic (RTL) published keys under `dashboard.surveys` (AI-assisted, native review pending) | implemented |
-| SF-01-NOT-DONE | Response export (no export route exists), Purpose field is UI-only (no storage column), delivery by email/SMS/WhatsApp | not implemented, disclosed |
+| SF-01-NOT-DONE | Response export (no export route exists; now SURVEYS-EXPORT-01 below), Purpose field is UI-only (no storage column), delivery by email/SMS/WhatsApp | response export: see SURVEYS-EXPORT-01; Purpose column and delivery: not implemented, disclosed |
 
 Not CI verified, merged, deployed, activated or accepted until the report says so.
 
@@ -191,3 +191,19 @@ Scope: `dashboard.*`, `platform.*`, `landing.*`, `common.*`, `branches.*` in hi,
 | I18N-B2-GAP | Localize copy outside the catalogue (platform admin 64, dashboard 46, shared 12, public/error 19; Dot-owned 49 for Dot) | not started, needs Owner authorization |
 
 Not CI verified on the final commit, merged, deployed, activated or accepted until the report says so. The 12 drafts are AI-assisted and are not approved translations.
+
+## SURVEYS-EXPORT-01 — Business Surveys response export (Owner instruction "Continue with survey tab development", 2026-12-09)
+
+Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, no new provider or cost, no deployment, no feature activation.
+
+| ID | Requirement | Status (strict) |
+|---|---|---|
+| SE-01-API | `POST /surveys/campaigns/:id/responses/export` returns one campaign's completed responses as CSV text; business-scoped (another business is a plain 404); permission `survey:responses:view`; capped at 5,000 newest rows with `truncated` reported | implemented, tested (unit, PostgreSQL integration on a disposable local database) |
+| SE-01-PRIVACY | Same fields as the Responses list: 8-character anonymous reference, completion time, source, answers. No customer id, name, phone or email | implemented, tested |
+| SE-01-AUDIT | A POST on purpose (the audit middleware records only mutating requests): action `survey.responses_exported` with row count and truncation | implemented; audit row not asserted by a test (middleware path) |
+| SE-01-CSV-SAFETY | RFC 4180 quoting, CRLF, UTF-8 byte order mark for Arabic/Urdu/Hindi in Excel; text cells starting with = + - @ tab CR are prefixed with an apostrophe (spreadsheet formula injection) | implemented, tested (8 unit tests) |
+| SE-01-WEB | Same-site download route and an Export button on the Responses section; same-origin check; failed or refused exports return to the page with a visible message; button hidden without permission or without responses | implemented, tested (route 6 tests, view 3 tests) |
+| SE-01-I18N | Four keys (`dashboard.surveys.responses.exportButton/exportHint/exportFailed/exportForbidden`) in English, Spanish, French, Arabic; offline drafts in the 12 draft locales (AI-assisted, not approved, not enabled) | implemented, tested |
+| SE-01-NOT-DONE | Dedicated export permission (needs a provisioning migration), per-business export rate limit (needs a new binding), streaming for more than 5,000 rows, real-browser acceptance of the download, GET-request audit gap in the audit middleware (pre-existing, also affects business-verification evidence views) | not implemented, disclosed |
+
+Not CI verified, merged, deployed, activated or accepted until the report says so.

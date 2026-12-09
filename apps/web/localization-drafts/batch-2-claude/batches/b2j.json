@@ -1,0 +1,58 @@
+{
+ "dashboard.surveys.responses.exportButton": [
+  "उत्तर निर्यात करें (CSV)",
+  "جوابات برآمد کریں (CSV)",
+  "I-export ang mga sagot (CSV)",
+  "উত্তর এক্সপোর্ট করুন (CSV)",
+  "Hamisha majibu (CSV)",
+  "Fulumya eby’okuddamu (CSV)",
+  "Yanıtları dışa aktar (CSV)",
+  "Antworten exportieren (CSV)",
+  "Exportar respostas (CSV)",
+  "Экспортировать ответы (CSV)",
+  "Ekspor jawaban (CSV)",
+  "导出回答（CSV）"
+ ],
+ "dashboard.surveys.responses.exportHint": [
+  "सबसे नए {max} उत्तर तक डाउनलोड करता है। गुमनाम: कोई नाम, फ़ोन या ईमेल नहीं।",
+  "سب سے نئے {max} جوابات تک ڈاؤن لوڈ کرتا ہے۔ گمنام: کوئی نام، فون یا ای میل نہیں۔",
+  "Nagda-download ng hanggang {max} sa mga pinakabagong sagot. Hindi nakikilala: walang pangalan, telepono o email.",
+  "সর্বশেষ {max}টি পর্যন্ত উত্তর ডাউনলোড করে। বেনামি: কোনো নাম, ফোন বা ইমেল নেই।",
+  "Hupakua hadi majibu {max} ya hivi karibuni. Hayana majina: hakuna jina, simu wala barua pepe.",
+  "Kikuwanula okutuuka ku {max} ku by’okuddamu ebisinga obuggya. Tebirina mannya: tewali linnya, ssimu oba email.",
+  "En yeni {max} yanıta kadar indirir. Anonim: ad, telefon veya e-posta yok.",
+  "Lädt bis zu {max} der neuesten Antworten herunter. Anonym: weder Name, Telefonnummer noch E-Mail-Adresse.",
+  "Baixa até {max} das respostas mais recentes. Anônimas: sem nome, telefone ou e-mail.",
+  "Скачивает до {max} самых новых ответов. Анонимно: без имени, телефона и электронной почты.",
+  "Mengunduh hingga {max} jawaban terbaru. Anonim: tanpa nama, telepon, atau email.",
+  "最多下载最新的 {max} 条回答。匿名：不含姓名、电话或邮箱。"
+ ],
+ "dashboard.surveys.responses.exportFailed": [
+  "निर्यात नहीं बन सका। कृपया फिर कोशिश करें।",
+  "برآمد تیار نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
+  "Hindi nagawa ang export. Pakisubukan muli.",
+  "এক্সপোর্ট তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "Uhamishaji haukuweza kuundwa. Tafadhali jaribu tena.",
+  "Okufulumya tekuyinzise kukolebwa. Bambi ddamu ogezeeko.",
+  "Dışa aktarma oluşturulamadı. Lütfen tekrar deneyin.",
+  "Der Export konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+  "Não foi possível criar a exportação. Tente novamente.",
+  "Не удалось создать экспорт. Повторите попытку.",
+  "Ekspor tidak dapat dibuat. Silakan coba lagi.",
+  "无法创建导出文件。请重试。"
+ ],
+ "dashboard.surveys.responses.exportForbidden": [
+  "उत्तर निर्यात करने के लिए सर्वेक्षण उत्तर की अनुमति चाहिए।",
+  "جوابات برآمد کرنے کے لیے سروے جوابات کی اجازت درکار ہے۔",
+  "Kailangan ng pahintulot sa mga sagot sa survey para mag-export ng mga sagot.",
+  "উত্তর এক্সপোর্ট করতে জরিপের উত্তর দেখার অনুমতি লাগবে।",
+  "Kuhamisha majibu kunahitaji ruhusa ya majibu ya utafiti.",
+  "Okufulumya eby’okuddamu kyetaaga olukusa lw’eby’okuddamu by’okunoonyereza.",
+  "Yanıtları dışa aktarmak için anket yanıtları izni gerekir.",
+  "Zum Exportieren von Antworten wird die Berechtigung für Umfrageantworten benötigt.",
+  "Exportar respostas exige a permissão de respostas de pesquisas.",
+  "Для экспорта ответов нужно разрешение на ответы опросов.",
+  "Mengekspor jawaban memerlukan izin jawaban survei.",
+  "导出回答需要问卷回答权限。"
+ ]
+}

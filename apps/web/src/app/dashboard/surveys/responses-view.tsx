@@ -5,6 +5,9 @@ import type { SurveyCampaignSummaryDto, SurveyLoad, SurveyResponsePageDto } from
 import { CampaignPicker } from './campaign-picker';
 import { SurveyFallback } from './survey-fallback';
 
+/** Mirrors the API cap (EXPORT_ROW_MAX); the API reports truncation itself. */
+const EXPORT_MAX = '5,000';
+
 function Value({ value }: { value: unknown }) {
   const t = useTranslations('dashboard.surveys.responses');
   if (typeof value === 'boolean') return <>{value ? t('yes') : t('no')}</>;
@@ -14,7 +17,7 @@ function Value({ value }: { value: unknown }) {
 }
 
 /** Responses: anonymous by design (a short reference, never a name, phone or email). Individual answers need survey:responses:view. */
-export function SurveyResponsesView({ campaigns, selected, page }: { campaigns: SurveyLoad<SurveyCampaignSummaryDto[]>; selected: string | null; page: SurveyLoad<SurveyResponsePageDto> | null }) {
+export function SurveyResponsesView({ campaigns, selected, page, exportStatus = null }: { campaigns: SurveyLoad<SurveyCampaignSummaryDto[]>; selected: string | null; page: SurveyLoad<SurveyResponsePageDto> | null; exportStatus?: 'failed' | 'forbidden' | null }) {
   const t = useTranslations('dashboard.surveys');
   if (campaigns.status !== 'ready') return <SurveyFallback status={campaigns.status} href="/dashboard/surveys/responses" />;
   if (campaigns.data.length === 0) return <Card><CardContent data-testid="responses-no-campaigns" className="py-5 text-sm text-neutral-600">{t('responses.noCampaigns')}</CardContent></Card>;
@@ -23,6 +26,7 @@ export function SurveyResponsesView({ campaigns, selected, page }: { campaigns: 
     <div className="flex flex-col gap-4">
       <CampaignPicker campaigns={campaigns.data} selected={selected} />
       <p className="text-sm text-neutral-600">{t('responses.privacy')}</p>
+      {exportStatus ? <p role="alert" data-testid="export-status" className="rounded-md border border-neutral-300 px-3 py-2 text-sm">{t(exportStatus === 'forbidden' ? 'responses.exportForbidden' : 'responses.exportFailed')}</p> : null}
       {page === null ? null : page.status === 'forbidden' ? (
         <Card><CardContent role="status" data-state="forbidden" className="py-5 text-sm">{t('responses.forbidden')}</CardContent></Card>
       ) : page.status === 'unavailable' ? (
@@ -31,6 +35,13 @@ export function SurveyResponsesView({ campaigns, selected, page }: { campaigns: 
         <Card><CardContent data-testid="responses-empty" className="py-5 text-sm text-neutral-600">{t('responses.empty')}</CardContent></Card>
       ) : (
         <>
+          {selected ? (
+            <form method="post" action="/dashboard/surveys/responses/export" className="flex flex-col gap-1" data-testid="responses-export">
+              <input type="hidden" name="campaign" value={selected} />
+              <button type="submit" className="inline-flex min-h-11 w-fit items-center rounded-md border border-neutral-300 px-4 text-sm font-medium">{t('responses.exportButton')}</button>
+              <p className="text-xs text-neutral-600">{t('responses.exportHint', { max: EXPORT_MAX })}</p>
+            </form>
+          ) : null}
           <ul className="flex flex-col gap-3" data-testid="responses-list">
             {page.data.items.map((item) => (
               <li key={`${item.ref}-${item.completedAt}`}>

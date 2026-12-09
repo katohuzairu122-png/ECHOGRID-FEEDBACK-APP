@@ -13,18 +13,18 @@ Catalogue: `apps/web/messages/en/{common,dashboard,branches,landing,platform}.js
 | Source keys in the five namespaces | 1,420 |
 | Already drafted earlier in `../batch-2-entry` (not repeated here) | −38 |
 | Owned by Dot (loyalty, feedback, analytics, notifications, Community), excluded | −30 |
-| **In scope: drafted here, per locale** | **1,352** |
-| Entries (1,352 × 12) | 16,224 |
+| **In scope: drafted here, per locale** | **1,356** |
+| Entries (1,356 × 12) | 16,272 |
 
 | Namespace | Keys | Batches |
 |---|---:|---|
 | `common` | 138 | b1 (shared UI) |
-| `dashboard` | 599 | b1 (47), b2 (552) |
+| `dashboard` | 603 | b1 (47), b2 (556) |
 | `branches` | 63 | b3 |
 | `landing` | 297 | b4 |
 | `platform` | 255 | b5 |
 
-Merged to `main`: b1 shared UI (#816) and b2 dashboard + b3 branches (#817, `371a505`). b4 landing and b5 platform: PR #818 (draft, open). The exact in-scope key list is `scope-manifest.json`; the exact English each draft was written against is `source.en.json`.
+Four keys (`dashboard.surveys.responses.export*`, SURVEYS-EXPORT-01) were added after Part B merged, bringing the totals to 1,356 keys and 16,272 entries (batch `b2j`). Merged to `main`: b1 shared UI (#816) and b2 dashboard + b3 branches (#817, `371a505`). b4 landing and b5 platform: PR #818 (draft, open). The exact in-scope key list is `scope-manifest.json`; the exact English each draft was written against is `source.en.json`.
 
 ## 2. Ownership and exclusions
 
