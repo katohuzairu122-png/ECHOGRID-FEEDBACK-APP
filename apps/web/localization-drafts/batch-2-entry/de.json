@@ -1945,7 +1945,64 @@
         "draft": "Entwurf gespeichert.",
         "published": "Design veröffentlicht.",
         "archived": "Design archiviert."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Stempelraster",
+        "progress_bar": "Fortschrittsbalken",
+        "ring": "Kreisring"
+      },
+      "icons": {
+        "star": "Stern",
+        "heart": "Herz",
+        "coffee": "Kaffee",
+        "scissors": "Schere",
+        "dumbbell": "Hantel",
+        "cutlery": "Besteck",
+        "bag": "Tasche",
+        "gift": "Geschenk",
+        "check": "Häkchen",
+        "crown": "Krone"
+      },
+      "starters": {
+        "title": "Mit einer Vorlage beginnen",
+        "hint": "Fünf anpassbare Startdesigns für Ihren Programmtyp. Wählen Sie eines aus und ändern Sie dann Farben, Symbol, Anordnung und Text. Vor dem Klick auf „Speichern“ wird nichts gespeichert.",
+        "use": "Vorlage „{style}“ verwenden",
+        "styles": {
+          "classic": "Klassisch",
+          "bold": "Markant",
+          "soft": "Sanft",
+          "fresh": "Frisch",
+          "minimal": "Schlicht"
+        }
+      },
+      "layouts": {
+        "classic": "Klassisch",
+        "banner": "Mit Banner",
+        "centered": "Zentriert",
+        "split": "Geteilt",
+        "compact": "Kompakt"
+      },
+      "typography": {
+        "sans": "Klare serifenlose Schrift",
+        "serif": "Klassische Serifenschrift",
+        "rounded": "Freundlich gerundete Schrift",
+        "display": "Kräftige Titelschrift"
+      },
+      "previewStates": {
+        "new": "Neue Karte",
+        "in_progress": "In Bearbeitung",
+        "reward_ready": "Prämie bereit",
+        "redeemed": "Eingelöst"
+      },
+      "previewCount": "{stamps} von {threshold} Stempeln",
+      "poweredBy": "Bereitgestellt von Tentaship",
+      "stateLabels": {
+        "new": "Stempel sammeln starten",
+        "in_progress": "Stempel werden gesammelt",
+        "reward_ready": "Prämie bereit",
+        "redeemed": "Prämie erhalten"
+      },
+      "previewRewardSample": "Beispielprämie"
     }
   },
   "messaging": {

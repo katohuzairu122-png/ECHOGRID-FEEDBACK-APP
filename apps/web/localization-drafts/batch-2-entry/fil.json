@@ -1945,7 +1945,64 @@
         "draft": "Na-save ang draft.",
         "published": "Na-publish ang disenyo.",
         "archived": "Na-archive ang disenyo."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Grid ng mga stamp",
+        "progress_bar": "Bar ng progreso",
+        "ring": "Pabilog na pananda"
+      },
+      "icons": {
+        "star": "Bituin",
+        "heart": "Puso",
+        "coffee": "Kape",
+        "scissors": "Gunting",
+        "dumbbell": "Pambuhat",
+        "cutlery": "Kubyertos",
+        "bag": "Supot",
+        "gift": "Regalo",
+        "check": "Tsek",
+        "crown": "Korona"
+      },
+      "starters": {
+        "title": "Magsimula sa template",
+        "hint": "Limang panimulang disenyo na puwedeng baguhin para sa uri ng programa mo. Pumili ng isa, saka baguhin ang mga kulay, icon, ayos at teksto. Walang mase-save hangga’t hindi mo pinipindot ang I-save.",
+        "use": "Gamitin ang template na {style}",
+        "styles": {
+          "classic": "Klasiko",
+          "bold": "Litaw",
+          "soft": "Banayad",
+          "fresh": "Sariwa",
+          "minimal": "Payak"
+        }
+      },
+      "layouts": {
+        "classic": "Klasiko",
+        "banner": "May banner",
+        "centered": "Nasa gitna",
+        "split": "Hati sa dalawa",
+        "compact": "Siksik"
+      },
+      "typography": {
+        "sans": "Malinis na sans serif",
+        "serif": "Klasikong serif",
+        "rounded": "Maaliwalas na bilugang titik",
+        "display": "Makapal na titik para sa pamagat"
+      },
+      "previewStates": {
+        "new": "Bagong card",
+        "in_progress": "Nag-iipon na ng stamp",
+        "reward_ready": "Handa na ang gantimpala",
+        "redeemed": "Natubos na"
+      },
+      "previewCount": "{stamps} sa {threshold} na stamp",
+      "poweredBy": "Gumagana sa Tentaship",
+      "stateLabels": {
+        "new": "Magsimulang mangolekta ng mga stamp",
+        "in_progress": "Nangongolekta ng mga stamp",
+        "reward_ready": "Handa na ang gantimpala",
+        "redeemed": "Natanggap na ang gantimpala"
+      },
+      "previewRewardSample": "Halimbawang gantimpala"
     }
   },
   "messaging": {

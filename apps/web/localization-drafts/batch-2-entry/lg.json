@@ -1945,7 +1945,64 @@
         "draft": "Ebbago literekeddwa.",
         "published": "Endabika efulumiziddwa.",
         "archived": "Endabika eterekeddwa mu byakale."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Obusanduuko bwa sitampu",
+        "progress_bar": "Omusittale ogulaga we batuuse",
+        "ring": "Enkulungo"
+      },
+      "icons": {
+        "star": "Emmunyeenye",
+        "heart": "Omutima",
+        "coffee": "Kaawa",
+        "scissors": "Makansi",
+        "dumbbell": "Ekizito ky’omu ngalo",
+        "cutlery": "Ekiso ne fooroko",
+        "bag": "Ensawo",
+        "gift": "Ekirabo",
+        "check": "Akabonero akalaga nti kituufu",
+        "crown": "Engule"
+      },
+      "starters": {
+        "title": "Tandika n’ekifaananyi eky’enkola",
+        "hint": "Waliwo endabika ttaano ez’okusooka z’osobola okukyusa ku kika kya pulogulaamu yo. Londa emu, oluvannyuma okyuse langyi, akabonero, ensengeka n’ebigambo. Tewali kiterekebwa okutuusa lw’onyiga Tereka.",
+        "use": "Kozesa enkola ya {style}",
+        "styles": {
+          "classic": "Ey’ekinnansi",
+          "bold": "Eyeyoleka",
+          "soft": "Egonda",
+          "fresh": "Empya",
+          "minimal": "Ennyangu"
+        }
+      },
+      "layouts": {
+        "classic": "Ey’ekinnansi",
+        "banner": "Ey’akabonero akanene waggulu",
+        "centered": "Ey’omu makkati",
+        "split": "Eyawuddwamu bibiri",
+        "compact": "Etwala ekifo kitono"
+      },
+      "typography": {
+        "sans": "Ennukuta ennyangu ezitaliiko busongezo",
+        "serif": "Ennukuta ez’ekinnansi eziriko obusongezo",
+        "rounded": "Ennukuta ez’enkulungo",
+        "display": "Ennukuta ennene ez’emitwe"
+      },
+      "previewStates": {
+        "new": "Akaadi akapya",
+        "in_progress": "Kigenda mu maaso",
+        "reward_ready": "Ekirabo kyetegefu",
+        "redeemed": "Ekirabo kikozeseddwa"
+      },
+      "previewCount": "Sitampu {stamps} ku {threshold}",
+      "poweredBy": "Ekuwagirwa Tentaship",
+      "stateLabels": {
+        "new": "Tandika okukung’aanya sitampu",
+        "in_progress": "Okukung’aanya sitampu kugenda mu maaso",
+        "reward_ready": "Ekirabo kyetegefu",
+        "redeemed": "Ekirabo kifuniddwa"
+      },
+      "previewRewardSample": "Ekirabo eky’okulabirako"
     }
   },
   "messaging": {

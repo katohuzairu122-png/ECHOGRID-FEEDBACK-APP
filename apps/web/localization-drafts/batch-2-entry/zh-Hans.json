@@ -1945,7 +1945,64 @@
         "draft": "草稿已保存。",
         "published": "设计已发布。",
         "archived": "设计已归档。"
-      }
+      },
+      "styles": {
+        "stamps_grid": "印章网格",
+        "progress_bar": "进度条",
+        "ring": "环形"
+      },
+      "icons": {
+        "star": "星星",
+        "heart": "爱心",
+        "coffee": "咖啡",
+        "scissors": "剪刀",
+        "dumbbell": "哑铃",
+        "cutlery": "刀叉",
+        "bag": "包袋",
+        "gift": "礼物",
+        "check": "对勾",
+        "crown": "皇冠"
+      },
+      "starters": {
+        "title": "从模板开始",
+        "hint": "针对你的计划类型提供五款可编辑的初始样式。选一款，再调整配色、图标、布局和文案。点击“保存”前不会保存任何内容。",
+        "use": "使用“{style}”模板",
+        "styles": {
+          "classic": "经典",
+          "bold": "醒目",
+          "soft": "柔和",
+          "fresh": "清新",
+          "minimal": "极简"
+        }
+      },
+      "layouts": {
+        "classic": "经典",
+        "banner": "横幅",
+        "centered": "居中",
+        "split": "分栏",
+        "compact": "紧凑"
+      },
+      "typography": {
+        "sans": "简洁无衬线",
+        "serif": "经典衬线",
+        "rounded": "亲切圆体",
+        "display": "醒目粗体标题"
+      },
+      "previewStates": {
+        "new": "新卡",
+        "in_progress": "进行中",
+        "reward_ready": "奖励可领取",
+        "redeemed": "已兑换"
+      },
+      "previewCount": "已集 {stamps} 枚，共需 {threshold} 枚印章",
+      "poweredBy": "由 Tentaship 提供支持",
+      "stateLabels": {
+        "new": "开始集印章",
+        "in_progress": "正在集印章",
+        "reward_ready": "奖励可领取",
+        "redeemed": "奖励已收到"
+      },
+      "previewRewardSample": "示例奖励"
     }
   },
   "messaging": {

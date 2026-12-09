@@ -1945,7 +1945,64 @@
         "draft": "Rascunho guardado.",
         "published": "Design publicado.",
         "archived": "Design arquivado."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Grelha de carimbos",
+        "progress_bar": "Barra de progresso",
+        "ring": "Anel"
+      },
+      "icons": {
+        "star": "Estrela",
+        "heart": "Coração",
+        "coffee": "Café",
+        "scissors": "Tesoura",
+        "dumbbell": "Halter",
+        "cutlery": "Talheres",
+        "bag": "Saco",
+        "gift": "Presente",
+        "check": "Marca de verificação",
+        "crown": "Coroa"
+      },
+      "starters": {
+        "title": "Começar com um modelo",
+        "hint": "Cinco modelos iniciais editáveis para o seu tipo de programa. Escolha um e altere as cores, o ícone, a disposição e o texto. Nada é guardado até selecionar Guardar.",
+        "use": "Usar o modelo {style}",
+        "styles": {
+          "classic": "Clássico",
+          "bold": "Marcante",
+          "soft": "Suave",
+          "fresh": "Fresco",
+          "minimal": "Simples"
+        }
+      },
+      "layouts": {
+        "classic": "Clássico",
+        "banner": "Com faixa",
+        "centered": "Centrado",
+        "split": "Dividido",
+        "compact": "Compacto"
+      },
+      "typography": {
+        "sans": "Sem serifa simples",
+        "serif": "Serifa clássica",
+        "rounded": "Letra arredondada",
+        "display": "Letra de título a negrito"
+      },
+      "previewStates": {
+        "new": "Cartão novo",
+        "in_progress": "Em curso",
+        "reward_ready": "Recompensa pronta",
+        "redeemed": "Resgatado"
+      },
+      "previewCount": "{stamps} de {threshold} carimbos",
+      "poweredBy": "Com tecnologia da Tentaship",
+      "stateLabels": {
+        "new": "Comece a juntar carimbos",
+        "in_progress": "A juntar carimbos",
+        "reward_ready": "Recompensa pronta",
+        "redeemed": "Recompensa recebida"
+      },
+      "previewRewardSample": "Recompensa de exemplo"
     }
   },
   "messaging": {

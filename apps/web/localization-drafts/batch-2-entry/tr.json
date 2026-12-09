@@ -1945,7 +1945,64 @@
         "draft": "Taslak kaydedildi.",
         "published": "Tasarım yayımlandı.",
         "archived": "Tasarım arşivlendi."
-      }
+      },
+      "styles": {
+        "stamps_grid": "Damga ızgarası",
+        "progress_bar": "İlerleme çubuğu",
+        "ring": "Halka"
+      },
+      "icons": {
+        "star": "Yıldız",
+        "heart": "Kalp",
+        "coffee": "Kahve",
+        "scissors": "Makas",
+        "dumbbell": "Dambıl",
+        "cutlery": "Çatal bıçak",
+        "bag": "Çanta",
+        "gift": "Hediye",
+        "check": "Onay işareti",
+        "crown": "Taç"
+      },
+      "starters": {
+        "title": "Şablonla başlayın",
+        "hint": "Program türünüz için düzenlenebilir beş başlangıç tasarımı. Birini seçip renkleri, simgeyi, yerleşimi ve metni değiştirin. Kaydet düğmesine basana kadar hiçbir şey kaydedilmez.",
+        "use": "{style} şablonunu kullan",
+        "styles": {
+          "classic": "Klasik",
+          "bold": "Çarpıcı",
+          "soft": "Yumuşak",
+          "fresh": "Ferah",
+          "minimal": "Sade"
+        }
+      },
+      "layouts": {
+        "classic": "Klasik",
+        "banner": "Afişli",
+        "centered": "Ortalanmış",
+        "split": "Bölünmüş",
+        "compact": "Sıkı düzen"
+      },
+      "typography": {
+        "sans": "Sade tırnaksız",
+        "serif": "Klasik tırnaklı",
+        "rounded": "Samimi yuvarlak",
+        "display": "Kalın başlık yazısı"
+      },
+      "previewStates": {
+        "new": "Yeni kart",
+        "in_progress": "Damga toplanıyor",
+        "reward_ready": "Ödül hazır",
+        "redeemed": "Ödül kullanıldı"
+      },
+      "previewCount": "{threshold} damgadan {stamps} tanesi",
+      "poweredBy": "Tentaship altyapısıyla",
+      "stateLabels": {
+        "new": "Damga toplamaya başlayın",
+        "in_progress": "Damgalar toplanıyor",
+        "reward_ready": "Ödül hazır",
+        "redeemed": "Ödül alındı"
+      },
+      "previewRewardSample": "Örnek ödül"
     }
   },
   "messaging": {
