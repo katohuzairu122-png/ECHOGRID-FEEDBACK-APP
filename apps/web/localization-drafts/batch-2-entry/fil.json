@@ -1406,6 +1406,325 @@
         "cardUpdated": "Na-update ang card ng customer.",
         "cardPending": "Maa-update na ang card ng customer sa lalong madaling panahon.",
         "done": "Tapos na"
+      },
+      "title": "Loyalty ng customer",
+      "subnav": {
+        "accounts": "Mga account",
+        "tiers": "Mga antas",
+        "rewards": "Mga gantimpala",
+        "redeem": "Kumpirmahin ang pag-claim",
+        "settings": "Mga setting",
+        "navigationLabel": "Mga seksyon ng loyalty",
+        "customerQr": "QR ng customer",
+        "settlements": "Pag-aayos ng mga reward na hindi naka-link",
+        "programme": "Programa ng loyalty",
+        "purchases": "Mga pagbili",
+        "card": "Kard",
+        "customers": "Mga customer",
+        "automation": "Awtomatikong gawain",
+        "kiosks": "Mga kiosk",
+        "segments": "Mga grupo ng customer",
+        "analytics": "Mga analitika",
+        "communications": "Mga komunikasyon",
+        "integrations": "Mga integrasyon",
+        "cashiers": "Mga kahera at kahero"
+      },
+      "accounts": {
+        "emptyTitle": "Wala pang miyembro ng loyalty",
+        "emptyDescription": "Lalabas dito ang mga customer na nag-check in gamit ang QR code ng branch.",
+        "visits": "{count, plural, one {# pagbisita} other {# pagbisita}}",
+        "lastVisit": "Huling pagbisita: {date}",
+        "noVisits": "Wala pang pagbisita",
+        "suspended": "Nasuspinde",
+        "message": "Magpadala ng mensahe",
+        "description": "Pamahalaan ang mga loyalty account ng customer at ang mga puntos na para sa negosyong ito.",
+        "sectionLabel": "Mga loyalty account",
+        "shownOnPage": "{count, plural, one {# account sa pahinang ito} other {# account sa pahinang ito}}",
+        "pointsLabel": "Puntos sa loyalty ng negosyo"
+      },
+      "accountDialog": {
+        "manageTrigger": "Pamahalaan",
+        "description": "Magtala ng pagbili o manu-manong baguhin ang puntos.",
+        "purchaseTab": "Pagbili",
+        "adjustTab": "Baguhin ang puntos",
+        "purchaseAmountLabel": "Halaga ng binili",
+        "recording": "Itinatala…",
+        "recordPurchase": "Itala ang pagbili",
+        "pointsLabel": "Mga puntos (maglagay ng negatibong bilang para magbawas)",
+        "reasonLabel": "Dahilan (opsyonal)",
+        "saving": "Sine-save…",
+        "saveAdjustment": "I-save ang pagbabago"
+      },
+      "settings": {
+        "sectionTitle": "Mga antas ng pagkita ng puntos",
+        "sectionDescription": "Ganito kumikita ng puntos ang mga customer sa negosyong ito. Sa mga susunod na aktibidad lamang ilalapat ang mga pagbabago.",
+        "pointsPerCheckinLabel": "Mga puntos sa bawat pag-check in",
+        "pointsPerCurrencyLabel": "Mga puntos sa bawat {currency} na ginastos",
+        "referralBonusLabel": "Bonus sa pagre-refer",
+        "birthdayBonusLabel": "Bonus sa kaarawan",
+        "saved": "Na-save ang mga setting.",
+        "saving": "Sine-save…",
+        "save": "I-save ang mga setting"
+      },
+      "tiers": {
+        "newButton": "Bagong antas",
+        "emptyTitle": "Wala pang antas",
+        "emptyDescription": "Ginagantimpalaan ng mga antas ang mga customer na umabot sa itinakdang puntos, halimbawa, Pilak sa 100 puntos at Ginto sa 500.",
+        "minPoints": "{points}+ puntos",
+        "editButton": "I-edit"
+      },
+      "tierForm": {
+        "titleEdit": "I-edit ang antas",
+        "titleNew": "Bagong antas",
+        "descriptionEdit": "I-update ang {name}.",
+        "descriptionNew": "Magdagdag ng antas ng loyalty na maaabot ng mga customer sa pag-ipon ng puntos.",
+        "nameLabel": "Pangalan",
+        "minPointsLabel": "Pinakamababang bilang ng puntos",
+        "benefitsLabel": "Mga benepisyo (opsyonal)",
+        "cancel": "Kanselahin",
+        "saving": "Sine-save…",
+        "saveChanges": "I-save ang mga pagbabago",
+        "create": "Gumawa ng antas"
+      },
+      "deleteTier": {
+        "button": "Burahin",
+        "confirm": "Burahin ang antas na “{name}”? Hindi na ito maibabalik.",
+        "failedAlert": "Hindi nabura ang antas na ito. Subukan ulit."
+      },
+      "rewards": {
+        "newButton": "Bagong gantimpala",
+        "emptyTitle": "Wala pang gantimpala",
+        "emptyDescription": "Magdagdag ng mga gantimpalang maaaring kunin ng mga customer gamit ang puntos, gaya ng libreng item o diskuwento.",
+        "active": "Aktibo",
+        "inactive": "Hindi aktibo",
+        "paused": "Pansamantalang nakahinto",
+        "pointsCost": "{points} puntos",
+        "editButton": "I-edit"
+      },
+      "rewardActions": {
+        "deactivate": "I-deactivate",
+        "activate": "I-activate",
+        "resume": "Ipagpatuloy",
+        "delete": "Burahin",
+        "deleteConfirm": "Burahin ang gantimpalang ito? Hindi na ito maibabalik.",
+        "deleteFailedAlert": "Hindi nabura ang gantimpalang ito. Subukan ulit."
+      },
+      "rewardForm": {
+        "titleEdit": "I-edit ang gantimpala",
+        "titleNew": "Bagong gantimpala",
+        "descriptionEdit": "I-update ang {name}.",
+        "descriptionNew": "Magdagdag ng gantimpalang maaaring kunin ng mga customer gamit ang puntos.",
+        "nameLabel": "Pangalan ng gantimpala",
+        "namePlaceholder": "Libreng kape",
+        "descriptionLabel": "Paglalarawan (opsyonal)",
+        "pointsCostLabel": "Kailangang puntos",
+        "branchIdLabel": "Sangay",
+        "branchIdAllOption": "Lahat ng sangay",
+        "typeLabel": "Uri ng gantimpala",
+        "typePoints": "Mga puntos",
+        "typeDiscount": "Diskuwento",
+        "typeFreeItem": "Libreng item",
+        "typeVoucher": "Bawtsyer",
+        "rewardValueLabel": "Halaga ng gantimpala",
+        "startDateLabel": "Petsa ng pagsisimula",
+        "expiryDateLabel": "Petsa ng pag-expire",
+        "statusLabel": "Katayuan",
+        "maxRewardsPerDayLabel": "Pinakamaraming beses na makakakuha kada araw",
+        "maxBudgetLabel": "Pinakamataas na badyet",
+        "limitPerLabel": "Limitasyon sa pagkuha ng gantimpala",
+        "limitPerNoneOption": "Walang limitasyon",
+        "limitPerReceipt": "Isang beses kada resibo",
+        "limitPerVisit": "Isang beses kada pagbisita",
+        "limitPerPeriod": "Isang beses kada takdang panahon",
+        "limitPerEnforcementHint": "Ipinapatupad na ang mga limitasyon kada pagbisita at kada takdang panahon. Sine-save ang limitasyon kada resibo, pero hindi pa ito ipinapatupad.",
+        "limitPeriodDaysLabel": "Haba ng takdang panahon (araw)",
+        "cooldownSecondsLabel": "Hintay bago muling kumuha ng gantimpala (segundo)",
+        "minCommentLengthLabel": "Pinakamaikling haba ng komento",
+        "minCommentLengthHint": "Hikayat itong magbigay ng mas detalyadong komento, hindi patunay kung sino ang sumulat. Dahil hindi ipinapakita ang pagkakakilanlan kapag nagsusumite ng feedback, hindi nito mabeberipika kung sino ang nagsulat.",
+        "requireVisitVerificationLabel": "Ipatunay muna ang pagbisita",
+        "cancel": "Kanselahin",
+        "saving": "Sine-save…",
+        "saveChanges": "I-save ang mga pagbabago",
+        "create": "Gumawa ng gantimpala"
+      },
+      "campaignDashboard": {
+        "backLink": "← Bumalik sa mga gantimpala",
+        "viewButton": "Buod ng gantimpala",
+        "budgetHeading": "Badyet",
+        "budgetUsedOf": "{used} sa {total} ang nagamit",
+        "budgetUsedNoCap": "{used} ang nagamit (walang itinakdang limitasyon sa badyet)",
+        "budgetNotApplicable": "Walang halagang salapi na masusubaybayan para sa ganitong uri ng gantimpala.",
+        "outstandingLiabilityLabel": "Natitirang pananagutang pinansyal",
+        "activityHeading": "Aktibidad",
+        "outstanding": "Hindi pa nakukuha",
+        "redeemed": "Nakuha na",
+        "redemptionRateLabel": "Bahagdan ng pagkuha",
+        "redemptionRateNoData": "Wala pang nakukuhang gantimpala",
+        "scopeHeading": "Saklaw",
+        "scopeOneBranch": "Para lang sa {branchName}",
+        "scopeAllBranches": "Lahat ng sangay",
+        "termsHeading": "Mga tuntunin",
+        "termsNone": "Walang itinakdang paghihigpit.",
+        "termValidWindow": "May bisa mula {start} hanggang {end}",
+        "termValidFrom": "May bisa mula {start}",
+        "termValidUntil": "May bisa hanggang {end}",
+        "termLimitPerReceipt": "Itinakdang limitasyon: isang beses kada resibo (hindi pa ipinapatupad)",
+        "termLimitPerVisit": "Isang beses kada pagbisita",
+        "termLimitPerPeriod": "Isang beses kada takdang panahong {days} araw",
+        "termCooldown": "Maghintay ng {seconds} segundo bago muling kumuha ng gantimpala",
+        "termMaxPerDay": "Hanggang {count} pagkuha kada araw",
+        "previewHeading": "Paunang tingin sa makikita ng customer"
+      }
+    },
+    "programmes": {
+      "title": "Programa ng loyalty",
+      "subtitle": "Ito ang paraan ng pag-ipon ng customer. Pumili ng isang pangunahing programa, i-set up ito, at palitan kung kailangan.",
+      "setup": {
+        "title": "Piliin ang programa ng loyalty",
+        "intro": "Piliin kung paano makakaipon ang mga customer sa negosyo mo. Maaari mo itong palitan sa ibang pagkakataon.",
+        "later": "I-set up sa ibang pagkakataon",
+        "laterNote": "Makakasali pa rin ang mga customer, pero wala silang maiipon hangga’t hindi ka nag-a-activate ng programa."
+      },
+      "none": {
+        "title": "Walang aktibong programa ng loyalty",
+        "body": "Makakasali at maseserbisyuhan ang mga customer, pero wala silang maiipon hangga’t hindi ka nag-a-activate ng programa sa ibaba."
+      },
+      "choose": {
+        "title": "Pumili ng programa",
+        "body": "Pumili ng programang ise-set up. Walang magsisimula hangga’t hindi mo kinukumpirma ang pag-activate."
+      },
+      "switch": {
+        "title": "Palitan ang programa",
+        "body": "Pumili ng ibang programang ihahanda. Papalitan lang nito ang kasalukuyang programa kapag kinumpirma mo ang pag-activate."
+      },
+      "configure": {
+        "title": "I-set up ang programa"
+      },
+      "cards": {
+        "title": "Mga programa ng loyalty",
+        "current": "Kasalukuyan",
+        "unavailable": "Hindi available",
+        "select": "Piliin",
+        "edit": "I-edit",
+        "reason": {
+          "IN_DEVELOPMENT": "Hindi pa available: ginagawa pa ang programang ito.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Hindi pa available: kailangan nito ng na-verify na datos para sa bawat biniling item, na hindi pa kinukuha ng platform.",
+          "NEEDS_OWNER_DECISION": "Hindi pa available: kailangan muna ng desisyon ng platform."
+        }
+      },
+      "status": {
+        "draft": "Burador",
+        "validated": "Nasuri na",
+        "active": "Aktibo",
+        "inactive": "Pansamantalang nakahinto",
+        "retired": "Hindi na ginagamit"
+      },
+      "active": {
+        "version": "Bersyon ng mga setting",
+        "since": "Aktibo mula noong",
+        "legacy": "Kasalukuyang tuntunin sa pag-ipon",
+        "legacyNote": "Kapareho ng dati ang paraan ng pag-ipon sa programang ito. Kapag binago mo ito, gagawa ng bagong bersyon na malalapat lang sa mga susunod na pagbili.",
+        "edit": "I-edit ang mga setting"
+      },
+      "others": {
+        "title": "Ibang mga programa"
+      },
+      "actions": {
+        "preview": "Tingnan ang paunang anyo",
+        "saveDraft": "I-save ang burador",
+        "activate": "Suriin at i-activate",
+        "working": "Pinoproseso…",
+        "pause": "Pansamantalang ihinto ang programa",
+        "resume": "Ipagpatuloy",
+        "retire": "Ihinto nang tuluyan"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Bumili ng X, makakuha ng Y nang libre",
+          "summary": "Nakakakuha ang customer ng isang tatak sa bawat kwalipikadong pagbili. Kapag kumpleto ang card, may libreng item.",
+          "example": "Halimbawa: bumili ng 4 na kape at libre ang ika-5.",
+          "needs": "Kailangan: dami ng tatak sa bawat card, libreng item na gantimpala, at tuntunin sa pag-expire ng mga tatak."
+        },
+        "LP-02": {
+          "name": "Takdang puntos sa bawat pagbili",
+          "summary": "Pareho ang puntos sa bawat kwalipikadong pagbili, anuman ang halaga nito.",
+          "example": "Halimbawa: 10 puntos sa bawat kwalipikadong pagbili.",
+          "needs": "Kailangan: puntos sa bawat pagbili at opsyonal na minimum na halaga."
+        },
+        "LP-03": {
+          "name": "Gumastos at kumita ng puntos",
+          "summary": "Naaayon ang puntos ng customer sa halagang ginastos niya.",
+          "example": "Halimbawa: 10 puntos sa bawat 1 KWD na ginastos.",
+          "needs": "Kailangan: puntos sa bawat yunit ng pera."
+        },
+        "LP-04": {
+          "name": "Mga gantimpala sa pag-abot ng target",
+          "summary": "Nagiging available ang mga gantimpala kapag naabot ng customer ang mga target sa pagbili, pagbisita o paggastos.",
+          "example": "Halimbawa: kumpletuhin ang 20 kwalipikadong pagbisita para magkaroon ng gantimpala.",
+          "needs": "Kailangan: uri ng target, pataas na mga antas at gantimpala para sa bawat antas."
+        },
+        "LP-05": {
+          "name": "Mga gantimpala sa tuloy-tuloy na aktibidad",
+          "summary": "May gantimpala ang customer kapag may kwalipikadong aktibidad sa magkakasunod na araw o linggo.",
+          "example": "Halimbawa: bumisita nang 5 magkakasunod na araw.",
+          "needs": "Kailangan: takdang panahon, bilang ng magkakasunod na araw o linggo, at gantimpala. Time zone ng negosyo ang ginagamit."
+        },
+        "LP-06": {
+          "name": "Mga gantimpala sa hindi mataong oras",
+          "summary": "May dagdag na puntos sa mga pagbiling ginawa sa hindi mataong oras na pinili mo.",
+          "example": "Halimbawa: dagdag na puntos mula 14:00 hanggang 17:00.",
+          "needs": "Kailangan: mga araw ng linggo, saklaw ng oras (lokal na oras ng negosyo), at bonus."
+        },
+        "LP-07": {
+          "name": "Mga misyon at hamon",
+          "summary": "Maiikling hamon na may takdang panahon at gantimpala.",
+          "example": "Halimbawa: kumpletuhin ang 3 kwalipikadong pagbili sa loob ng 7 araw.",
+          "needs": "Kailangan: layunin, target, huling araw, at gantimpala."
+        },
+        "LP-08": {
+          "name": "Loyalty para sa mga partikular na produkto",
+          "summary": "Mga gantimpala sa pagbili ng mga partikular na produkto.",
+          "example": "Halimbawa: bumili ng 5 produktong panaderya para makakuha ng gantimpala.",
+          "needs": "Kailangan ang na-verify na datos ng bawat biniling item, na hindi pa available."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Kinukumpirma ko",
+        "retire": "Kinukumpirma ko",
+        "activate-existing": "Kinukumpirma ko"
+      },
+      "activation": {
+        "title": "Bago mo i-activate",
+        "keeps": "Mananatili ang balanse ng puntos ng bawat customer, mga nakaraang transaksyon, nakuhang gantimpala, mga antas, at kasaysayan ng mga nakaraang programa.",
+        "changes": "Kapag na-activate na ito, susunod sa programang ito ang mga bagong pagbili at pagbisita. Hindi babaguhin ang anumang naipon noon.",
+        "consent": "Mananatili ang progreso sa nakaraang programa, pero hindi ito iko-convert (hindi magiging puntos ang mga stamp). Sasali ang mga customer sa bagong programa sa susunod nilang kwalipikadong aktibidad, alinsunod sa pahintulot na ibinigay na nila.",
+        "replaces": "Papalitan nito ang aktibong programang {name}.",
+        "confirm": "Nauunawaan ko at gusto kong i-activate ang programang ito.",
+        "ownerOnly": "Ang may-ari lang ng negosyo ang maaaring mag-activate, mag-pause, o magpalit ng programa."
+      },
+      "saved": {
+        "draft": "Na-save ang draft.",
+        "activated": "Na-activate ang programa.",
+        "paused": "Naka-pause ang programa. Walang maiipon ang mga customer hanggang magkaroon ng aktibong programa.",
+        "retired": "Tuluyan nang isinara ang programa."
+      },
+      "preview": {
+        "title": "Ang makikita ng mga customer",
+        "purchase": "Pagbili",
+        "earns": "Makukuha",
+        "points": "{count, plural, one {# puntos} other {# puntos}}",
+        "notQualifying": "Hindi kwalipikado",
+        "note": "Pareho ang mga patakaran sa preview na ito at sa kaha.",
+        "lines": {
+          "lp01": "Makukuha ang gantimpala kapag nakumpleto ang card na may {n} stamp.",
+          "lp04_purchases": "Magiging available ang gantimpala pagkatapos ng {n} pagbili.",
+          "lp04_visits": "Magiging available ang gantimpala pagkatapos ng {n} pagbisita.",
+          "lp04_spend": "Magiging available ang gantimpala pagkatapos gumastos ng {n}.",
+          "lp05_day": "Makukuha ang gantimpala matapos ang {n} magkakasunod na araw.",
+          "lp05_week": "Makukuha ang gantimpala matapos ang {n} magkakasunod na linggo.",
+          "lp06": "May bonus mula {start} hanggang {end} sa {days} napiling araw.",
+          "lp07": "Misyon {name}: abutin ang {target} sa loob ng {days} araw."
+        }
       }
     }
   },

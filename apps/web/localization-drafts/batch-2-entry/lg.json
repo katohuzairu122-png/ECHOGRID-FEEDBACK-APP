@@ -1406,6 +1406,325 @@
         "cardUpdated": "Kaadi y’omuguzi ekyusiddwa.",
         "cardPending": "Kaadi y’omuguzi egenda kukyusibwa mangu.",
         "done": "Kiwedde"
+      },
+      "title": "Obwesigwa bwa bakasitoma",
+      "subnav": {
+        "accounts": "Akawunti",
+        "tiers": "Emitendera",
+        "rewards": "Ebirabo",
+        "redeem": "Kakasa okutwala ekirabo",
+        "settings": "Enteekateeka",
+        "navigationLabel": "Ebitundu by'obwesigwa bwa bakasitoma",
+        "customerQr": "Koodi ya QR eya kasitoma",
+        "settlements": "Okutereeza empeera ezitali nnyunge",
+        "programme": "Enteekateeka y'obwesigwa",
+        "purchases": "Ebyaguliddwa",
+        "card": "Kaadi",
+        "customers": "Bakasitoma",
+        "automation": "Emirimu egyekola gyokka",
+        "kiosks": "Ebifo eby'okuweereza wekka",
+        "segments": "Ebibiina bya bakasitoma",
+        "analytics": "Okwekenneenya ebibalo",
+        "communications": "Empuliziganya",
+        "integrations": "Okuyunga enkola",
+        "cashiers": "Abakozi abali ku kaunta"
+      },
+      "accounts": {
+        "emptyTitle": "Tewaliiko mmemba wa nteekateeka y'obwesigwa",
+        "emptyDescription": "Bakasitoma abawandiisa okukyala kwabwe nga bakozesa koodi ya QR ey'ettabi bajja kulabika wano.",
+        "visits": "{count, plural, one {Okukyala #} other {Okukyala #}}",
+        "lastVisit": "Okukyala okwasembayo: {date}",
+        "noVisits": "Tewannabaawo kukyala",
+        "suspended": "Eyimiriziddwa",
+        "message": "Weereza obubaka",
+        "description": "Ddukanya akawunti z'obwesigwa eza bakasitoma ne poyinti za bizinesi eno.",
+        "sectionLabel": "Akawunti z'obwesigwa",
+        "shownOnPage": "{count, plural, one {Akawunti # ku muko guno} other {Akawunti # ku muko guno}}",
+        "pointsLabel": "Poyinti z'obwesigwa eza bizinesi"
+      },
+      "accountDialog": {
+        "manageTrigger": "Ddukanya",
+        "description": "Wandiika okugula oba okyuse poyinti ggwe kennyini.",
+        "purchaseTab": "Okugula",
+        "adjustTab": "Kyusa poyinti",
+        "purchaseAmountLabel": "Omuwendo gw'ensimbi ezisaasaanyiziddwa",
+        "recording": "Kiwandiikibwa…",
+        "recordPurchase": "Wandiika okugula",
+        "pointsLabel": "Poyinti (kozesa omuwendo oguli wansi wa ziro okukendeeza)",
+        "reasonLabel": "Ensonga (si ya lazima)",
+        "saving": "Kiterekebwa…",
+        "saveAdjustment": "Tereka enkyukakyuka"
+      },
+      "settings": {
+        "sectionTitle": "Emiwendo gy'okufuna poyinti",
+        "sectionDescription": "Engeri bakasitoma gye bafunamu poyinti mu bizinesi eno. Enkyukakyuka zikola ku bikolwa ebinaakolebwa mu maaso byokka.",
+        "pointsPerCheckinLabel": "Poyinti ku buli kukyala okuwandiisiddwa",
+        "pointsPerCurrencyLabel": "Poyinti ku buli {currency} esaasaanyiziddwa",
+        "referralBonusLabel": "Bonasi y'okuleeta kasitoma",
+        "birthdayBonusLabel": "Bonasi y'amazaalibwa",
+        "saved": "Enteekateeka ziterekeddwa.",
+        "saving": "Kiterekebwa…",
+        "save": "Tereka enteekateeka"
+      },
+      "tiers": {
+        "newButton": "Omutendera omupya",
+        "emptyTitle": "Tewali mitendera n’okutuusa kaakano",
+        "emptyDescription": "Bakasitoma bafuna empeera bwe baweza obubonero obwateekebwawo, okugeza Omutendera gwa Ffeeza ku bubonero 100 n’ogwa Zaabu ku bubonero 500.",
+        "minPoints": "Obubonero {points}+",
+        "editButton": "Kyusa"
+      },
+      "tierForm": {
+        "titleEdit": "Kyusa omutendera",
+        "titleNew": "Omutendera omupya",
+        "descriptionEdit": "Kyusa {name}.",
+        "descriptionNew": "Yongerako omutendera gwa pulogulaamu y’obwesigwa bakasitoma gwe basobola okutuukako nga bakung’aanya obubonero.",
+        "nameLabel": "Erinnya",
+        "minPointsLabel": "Obubonero obutono obwetaagisa",
+        "benefitsLabel": "Emigaso (si kya buwaze)",
+        "cancel": "Sazaamu",
+        "saving": "Kikuumibwa…",
+        "saveChanges": "Kuuma enkyukakyuka",
+        "create": "Tonda omutendera"
+      },
+      "deleteTier": {
+        "button": "Sangula",
+        "confirm": "Osangule omutendera “{name}”? Kino tekisobola kuzzibwayo.",
+        "failedAlert": "Omutendera guno tegusanguddwa. Ddamu ogezeeko."
+      },
+      "rewards": {
+        "newButton": "Empeera empya",
+        "emptyTitle": "Tewali mpeera n’okutuusa kaakano",
+        "emptyDescription": "Yongerako empeera bakasitoma ze basobola okufuna nga bakozesa obubonero, gamba ng’ekintu eky’obwereere oba okukendeeza ku bbeeyi.",
+        "active": "Ekola",
+        "inactive": "Tekola",
+        "paused": "Eyimiriziddwa okumala akaseera",
+        "pointsCost": "Obubonero {points}",
+        "editButton": "Kyusa"
+      },
+      "rewardActions": {
+        "deactivate": "Ggyako",
+        "activate": "Teekako",
+        "resume": "Ddamu okutandika",
+        "delete": "Sangula",
+        "deleteConfirm": "Osangule empeera eno? Kino tekisobola kuzzibwayo.",
+        "deleteFailedAlert": "Empeera eno tesanguddwa. Ddamu ogezeeko."
+      },
+      "rewardForm": {
+        "titleEdit": "Kyusa empeera",
+        "titleNew": "Empeera empya",
+        "descriptionEdit": "Kyusa {name}.",
+        "descriptionNew": "Yongerako empeera bakasitoma gye basobola okufuna nga bakozesa obubonero.",
+        "nameLabel": "Erinnya ly’empeera",
+        "namePlaceholder": "Kaawa ow’obwereere",
+        "descriptionLabel": "Ennyinnyola (si kya buwaze)",
+        "pointsCostLabel": "Obubonero obwetaagisa",
+        "branchIdLabel": "Ettabi",
+        "branchIdAllOption": "Amatabi gonna",
+        "typeLabel": "Ekika ky’empeera",
+        "typePoints": "Obubonero",
+        "typeDiscount": "Okukendeeza ku bbeeyi",
+        "typeFreeItem": "Ekintu eky’obwereere",
+        "typeVoucher": "Akawandiiko k’empeera",
+        "rewardValueLabel": "Omuwendo gw’empeera",
+        "startDateLabel": "Olunaku lw’okutandika",
+        "expiryDateLabel": "Olunaku lw’okuggwaako",
+        "statusLabel": "Embeera",
+        "maxRewardsPerDayLabel": "Emirundi egisinga obungi egy’okufuna empeera buli lunaku",
+        "maxBudgetLabel": "Ekkomo ku ssente ezigabanyiziddwa",
+        "limitPerLabel": "Ekkomo ku kufuna empeera",
+        "limitPerNoneOption": "Tewali kkomo",
+        "limitPerReceipt": "Omulundi gumu ku buli lisiiti",
+        "limitPerVisit": "Omulundi gumu ku buli kukyala",
+        "limitPerPeriod": "Omulundi gumu mu buli kiseera ekigere",
+        "limitPerEnforcementHint": "Ekkomo lya buli kukyala n’erya buli kiseera ekigere gakola kati. Ekkomo lya buli lisiiti literekebwa naye terinnaba kukola.",
+        "limitPeriodDaysLabel": "Obuwanvu bw’ekiseera ekigere (ennaku)",
+        "cooldownSecondsLabel": "Obudde bw’okulinda nga tonnaddamu kufuna mpeera (sikonda)",
+        "minCommentLengthLabel": "Obuwanvu obutono obwetaagisa mu ndowooza",
+        "minCommentLengthHint": "Kino kikubiriza okuwandiika ebisingawo, naye tekikakasa ani awandiise. Endowooza ziweerezebwa nga teziraga ani aziwandiise, kale kino tekiyinza kukakasa ani yaziwandiika.",
+        "requireVisitVerificationLabel": "Kakasa nti kasitoma yakyalako nga tonnawa mpeera",
+        "cancel": "Sazaamu",
+        "saving": "Kikuumibwa…",
+        "saveChanges": "Kuuma enkyukakyuka",
+        "create": "Tonda empeera"
+      },
+      "campaignDashboard": {
+        "backLink": "← Ddayo ku mpeera",
+        "viewButton": "Ekipande ky’empeera",
+        "budgetHeading": "Ssente ezitegekeddwa",
+        "budgetUsedOf": "Ku {total}, {used} ze zikozeseddwa",
+        "budgetUsedNoCap": "{used} ze zikozeseddwa (tewali kkomo ku ssente)",
+        "budgetNotApplicable": "Ekika ky’empeera kino tekirina muwendo gwa ssente ogw’okulondoola.",
+        "outstandingLiabilityLabel": "Obuvunaanyizibwa bw’ensimbi obukyaliwo",
+        "activityHeading": "Ebikolebwa",
+        "outstanding": "Tebannazifuna",
+        "redeemed": "Bazifunye",
+        "redemptionRateLabel": "Ekipimo ky’okufuna empeera",
+        "redemptionRateNoData": "Tewali mpeera efuniddwa n’okutuusa kaakano",
+        "scopeHeading": "We kikolera",
+        "scopeOneBranch": "Mu ttabi lya {branchName} lyokka",
+        "scopeAllBranches": "Amatabi gonna",
+        "termsHeading": "Obukwakkulizo",
+        "termsNone": "Tewali bukwakkulizo buteekeddwawo.",
+        "termValidWindow": "Kikola okuva ku {start} okutuuka ku {end}",
+        "termValidFrom": "Kikola okuva ku {start}",
+        "termValidUntil": "Kikola okutuuka ku {end}",
+        "termLimitPerReceipt": "Ekkomo eriteekeddwawo: omulundi gumu ku buli lisiiti (terinnaba kukola)",
+        "termLimitPerVisit": "Omulundi gumu ku buli kukyala",
+        "termLimitPerPeriod": "Omulundi gumu mu buli bbanga lya nnaku {days}",
+        "termCooldown": "Linda sikonda {seconds} nga tonnaddamu kufuna mpeera",
+        "termMaxPerDay": "Empeera efunibwa emirundi egitasussa {count} buli lunaku",
+        "previewHeading": "Endabika kasitoma gy’aliraba"
+      }
+    },
+    "programmes": {
+      "title": "Pulogulaamu y’obwesigwa",
+      "subtitle": "Laga engeri bakasitoma gye bafunamu. Londa pulogulaamu emu enkulu, giteeketeeke era ogikyuse bwe kiba kyetaagisa.",
+      "setup": {
+        "title": "Londa pulogulaamu yo ey’obwesigwa",
+        "intro": "Londa engeri bakasitoma gye bafunamu mu bizinensi yo. Osobola okukyusa oluvannyuma.",
+        "later": "Teekateeka oluvannyuma",
+        "laterNote": "Bakasitoma basobola okwegatta, naye tebalina kye bafuna okutuusa lw’onootandika okukozesa pulogulaamu."
+      },
+      "none": {
+        "title": "Tewali pulogulaamu y’obwesigwa ekola",
+        "body": "Bakasitoma basobola okwegatta n’okuweebwa obuweereza, naye tebalina kye bafuna okutuusa lw’onootandika okukozesa pulogulaamu eri wansi."
+      },
+      "choose": {
+        "title": "Londa pulogulaamu",
+        "body": "Londa pulogulaamu gy’onooteekateeka. Teri etandika okutuusa lw’onookakasa nti etandike okukola."
+      },
+      "switch": {
+        "title": "Kyusa pulogulaamu",
+        "body": "Londa pulogulaamu endala ogiteeketeeke. Ejja kudda mu kifo ky’eriwo ng’omaze okukakasa nti etandike okukola."
+      },
+      "configure": {
+        "title": "Teekateeka pulogulaamu"
+      },
+      "cards": {
+        "title": "Pulogulaamu z’obwesigwa",
+        "current": "Eriwo kati",
+        "unavailable": "Teriwo",
+        "select": "Londa",
+        "edit": "Kyusa",
+        "reason": {
+          "IN_DEVELOPMENT": "Tennaba kubawo: pulogulaamu eno ekyakolebwa.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Tennaba kubawo: yeetaaga ebikwata ku buli kintu ekyaguliddwa nga bikakasiddwa, naye enkola tennaba kubikuŋŋaanya.",
+          "NEEDS_OWNER_DECISION": "Tennaba kubawo: ekyetaagisa okusalawo kw’abaddukanya omukutu."
+        }
+      },
+      "status": {
+        "draft": "Enteekateeka etannaggwa",
+        "validated": "Ekakasiddwa",
+        "active": "Ekola",
+        "inactive": "Eyimiriziddwa okumala akaseera",
+        "retired": "Egaddwa ddala"
+      },
+      "active": {
+        "version": "Enkyusa y’enteekateeka",
+        "since": "Etandise okukola nga",
+        "legacy": "Amateeka agaliwo ag’okufuna",
+        "legacyNote": "Pulogulaamu eno ekuuma amateeka ag’okufuna bizinensi yo g’ebadde ekozesa. Bw’ogikyusa, enkyusa empya ejja kukola ku by’okugula eby’omu maaso byokka.",
+        "edit": "Kyusa enteekateeka"
+      },
+      "others": {
+        "title": "Pulogulaamu endala"
+      },
+      "actions": {
+        "preview": "Laba bw’eneefaanana",
+        "saveDraft": "Kuuma enteekateeka etannaggwa",
+        "activate": "Kakasa era otandike okukozesa",
+        "working": "Kikyagenda mu maaso…",
+        "pause": "Yimiriza pulogulaamu okumala akaseera",
+        "resume": "Ddamu okutandika",
+        "retire": "Ggalawo ddala"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Gula X, ofune Y ku bwereere",
+          "summary": "Bakasitoma bafuna sitampu emu ku buli kugula okusaanira. Kaadi bw’ejjula, bafuna ekintu eky’obwereere.",
+          "example": "Okugeza: gula kaawa 4, ow’okutaano (5) abeere wa bwereere.",
+          "needs": "Byetaagisa: sitampu ku buli kaadi, empeera y’ekintu eky’obwereere n’amateeka g’okuggwaako kwa sitampu."
+        },
+        "LP-02": {
+          "name": "Obubonero obuteekeddwawo ku buli kugula",
+          "summary": "Buli kugula okusaanira kuwa obubonero bwe bumu, ka kubeere kwa bbeeyi ki.",
+          "example": "Okugeza: buli kugula okusaanira kuwa obubonero 10.",
+          "needs": "Byetaagisa: obubonero ku buli kugula n’omuwendo ogusinga obutono, bwe guba gwetaagisa."
+        },
+        "LP-03": {
+          "name": "Saasaanya ofune obubonero",
+          "summary": "Bakasitoma bafuna obubonero okusinziira ku ssente ze basaasaanya.",
+          "example": "Okugeza: buli 1 KWD esaasaanyiziddwa ewa obubonero 10.",
+          "needs": "Byetaagisa: obubonero ku buli yuniti y’ensimbi."
+        },
+        "LP-04": {
+          "name": "Empeera ez’okutuuka ku biruubirirwa",
+          "summary": "Bakasitoma basobola okufuna empeera bwe batuuka ku kiruubirirwa ky’okugula, okukyala oba okusaasaanya.",
+          "example": "Okugeza: maliriza okukyala okusaanira emirundi 20 osobole okufuna empeera.",
+          "needs": "Byetaagisa: ekika ky’ekiruubirirwa, emitendera egyeyongera n’empeera ku buli mutendera."
+        },
+        "LP-05": {
+          "name": "Empeera z’okukola ekintu emirundi egiddiriŋŋana",
+          "summary": "Bakasitoma bafuna empeera bwe bakola ebisaana mu nnaku oba mu wiiki eziddiriŋŋana.",
+          "example": "Okugeza: kyala okumala ennaku 5 eziddiriŋŋana.",
+          "needs": "Byetaagisa: ekiseera, ennaku oba wiiki mmeka eziddiriŋŋana n’empeera. Kikozesa obudde obw’omu kitundu kya bizinensi yo."
+        },
+        "LP-06": {
+          "name": "Empeera z’ebiseera ebitalimu bantu bangi",
+          "summary": "Obubonero obw’enjawulo ku byagulwa mu biseera eby’obukkakkamu by’olonze.",
+          "example": "Okugeza: obubonero obw’enjawulo okuva ku 14:00 okutuuka ku 17:00.",
+          "needs": "Byetaagisa: ennaku za wiiki, ebiseera (obudde obw’omu kitundu kya bizinensi) n’eky’okwongerako."
+        },
+        "LP-07": {
+          "name": "Emirimu n’okusoomoozebwa",
+          "summary": "Okusoomoozebwa okw’ekiseera ekimpi okulina ekkomo ly’obudde n’empeera.",
+          "example": "Okugeza: gula emirundi 3 egisaana mu nnaku 7.",
+          "needs": "Byetaagisa: ekigendererwa, ekiruubirirwa, ekkomo ly’obudde n’empeera."
+        },
+        "LP-08": {
+          "name": "Obwesigwa obusinziira ku bintu ebigere",
+          "summary": "Empeera olw’okugula ebintu ebigere.",
+          "example": "Okugeza: gula ebintu 5 eby’omugaati n’emigaati egy’enjawulo ofune empeera.",
+          "needs": "Yeetaaga obukakafu ku buli kintu ekyaguliddwa, obutannaba kubawo."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Nkakasa",
+        "retire": "Nkakasa",
+        "activate-existing": "Nkakasa"
+      },
+      "activation": {
+        "title": "Nga tonnatandika nteekateeka",
+        "keeps": "Ebinaasigala: obubonero bwa buli kasitoma bw'alina, ebyakolebwa edda, empeera ze yafuna, emitendera n'ebyafaayo by'enteekateeka ezasooka.",
+        "changes": "Ebinaakyuka: bw'onootandika enteekateeka eno, okugula n'okukyalira okw'omu maaso kunaagoberera amateeka gaayo. Kasitoma bye yafuna edda tebijja kukyusibwa.",
+        "consent": "Kasitoma by'atuuseeko mu nteekateeka eyasooka bikuumibwa naye tebikyusibwa (sitampu tezifuuka bubonero). Bakasitoma bajja kwegatta ku nteekateeka empya ku mulundi oguddako lwe banaakola ekituukiriza ebisaanyizo, nga bagoberera olukusa lwe baawa edda.",
+        "replaces": "Enteekateeka eno ejja kudda mu kifo ky'ekola kati: {name}.",
+        "confirm": "Ntegedde era njagala okutandika enteekateeka eno.",
+        "ownerOnly": "Nannyini bizinensi yekka y'asobola okutandika, okuyimirizaamu oba okukyusa enteekateeka."
+      },
+      "saved": {
+        "draft": "Enteekateeka etannaggwa eterekeddwa.",
+        "activated": "Enteekateeka etandise okukola.",
+        "paused": "Enteekateeka eyimiriziddwamu. Bakasitoma tebalina kye banaafuna okutuusa ng'enteekateeka etandise okukola.",
+        "retired": "Enteekateeka eggaddwa ddala."
+      },
+      "preview": {
+        "title": "Bakasitoma bye banaalaba",
+        "purchase": "Okugula",
+        "earns": "By'afuna",
+        "points": "{count, plural, one {Akabonero #} other {Obubonero #}}",
+        "notQualifying": "Tekituukiriza bisaanyizo",
+        "note": "Okulaga kuno kugoberera amateeka ge bakozesa ku kifo we basasulira.",
+        "lines": {
+          "lp01": "Bw'omala okujjuza kaadi ya sitampu {n}, ofuna empeera.",
+          "lp04_purchases": "Bw'omala okugula emirundi {n}, empeera eba esobola okufunibwa.",
+          "lp04_visits": "Bw'omala okukyalira emirundi {n}, empeera eba esobola okufunibwa.",
+          "lp04_spend": "Bw'omala okusaasaanya {n}, empeera eba esobola okufunibwa.",
+          "lp05_day": "Bw'omala ennaku {n} eziddiriŋŋana, ofuna empeera.",
+          "lp05_week": "Bw'omala wiiki {n} eziddiriŋŋana, ofuna empeera.",
+          "lp06": "Ekirabo ekyongerezebwa okuva ku {start} okutuuka ku {end} mu nnaku {days} ezirondeddwa.",
+          "lp07": "Omulimu {name}: tuuka ku {target} mu nnaku {days}."
+        }
       }
     }
   },

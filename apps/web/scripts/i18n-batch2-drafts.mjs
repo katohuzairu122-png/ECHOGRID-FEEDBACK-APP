@@ -50,6 +50,8 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  ...['LP-01', 'LP-02', 'LP-03', 'LP-04', 'LP-07'].map((id) => `loyalty.programmes.types.${id}.example`),
+  'loyalty.staff.tiers.emptyDescription',
   `${customer}.accountDeletion.explanation`,
   `${community}.social.compose.imageHelp`,
   `${customer}.scanBusiness.imageInvalid`,
@@ -72,6 +74,12 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.programmes.activation.replaces', 'name'],
+  ['loyalty.programmes.preview.points', 'countPlural'],
+  ...['lp01', 'lp04_purchases', 'lp04_visits', 'lp04_spend', 'lp05_day', 'lp05_week']
+    .map((id) => [`loyalty.programmes.preview.lines.${id}`, ['n']]),
+  ['loyalty.programmes.preview.lines.lp06', ['start', 'end', 'days']],
+  ['loyalty.programmes.preview.lines.lp07', ['name', 'target', 'days']],
   ['b2b.dashboard.termsHeading', ['version']],
   [`${customer}.accountDeletion.pendingDescription`, 'date'],
   ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
@@ -169,6 +177,25 @@ const structuredCopy = new Map([
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['b2b.engagement.unread', 'countPlural'],
+  ['loyalty.staff.accounts.visits', 'countPlural'],
+  ['loyalty.staff.accounts.shownOnPage', 'countPlural'],
+  ['loyalty.staff.accounts.lastVisit', 'date'],
+  ['loyalty.staff.settings.pointsPerCurrencyLabel', 'currency'],
+  ['loyalty.staff.tiers.minPoints', 'minimumPoints'],
+  ['loyalty.staff.tierForm.descriptionEdit', 'name'],
+  ['loyalty.staff.deleteTier.confirm', 'name'],
+  ['loyalty.staff.rewards.pointsCost', 'points'],
+  ['loyalty.staff.rewardForm.descriptionEdit', 'name'],
+  ['loyalty.staff.campaignDashboard.backLink', 'backArrow'],
+  ['loyalty.staff.campaignDashboard.budgetUsedOf', ['used', 'total']],
+  ['loyalty.staff.campaignDashboard.budgetUsedNoCap', ['used']],
+  ['loyalty.staff.campaignDashboard.scopeOneBranch', 'branchName'],
+  ['loyalty.staff.campaignDashboard.termValidWindow', ['start', 'end']],
+  ['loyalty.staff.campaignDashboard.termValidFrom', ['start']],
+  ['loyalty.staff.campaignDashboard.termValidUntil', ['end']],
+  ['loyalty.staff.campaignDashboard.termLimitPerPeriod', ['days']],
+  ['loyalty.staff.campaignDashboard.termCooldown', ['seconds']],
+  ['loyalty.staff.campaignDashboard.termMaxPerDay', 'count'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -232,9 +259,14 @@ function parseModerationOutcome(value) {
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
-  if (contract === 'signedPoints' || contract === 'multiplier') {
-    const marker = contract === 'signedPoints' ? '+{points}' : '{value}×';
+  if (contract === 'signedPoints' || contract === 'multiplier' || contract === 'minimumPoints') {
+    const marker = { signedPoints: '+{points}', multiplier: '{value}×', minimumPoints: '{points}+' }[contract];
     return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
+  }
+  if (contract === 'backArrow') {
+    const arrow = LOCALE_REGISTRY[locale]?.direction === 'rtl' ? '→' : '←';
+    const label = value.slice(1).trim();
+    return value.startsWith(arrow + ' ') && plainText.test(label) && !/[←→]/u.test(label);
   }
   if (contract === 'forwardArrow') {
     const arrow = LOCALE_REGISTRY[locale]?.direction === 'rtl' ? '←' : '→';
@@ -298,6 +330,17 @@ export function validateDraft(locale, draft, source) {
       if (!validCopy(key, value, locale)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
+      if (key === 'loyalty.programmes.types.LP-03.example' && !/\bKWD\b/u.test(value)) errors.push(`${locale}:${key}: currency example changed`);
+      if (/^loyalty\.programmes\.types\.LP-0[58]\.example$/.test(key) &&
+          (!/\bfive\b/i.test(original) || !isDeepStrictEqual(numbers(value), ['5']))) {
+        errors.push(`${locale}:${key}: count example changed`);
+      }
+      if (key === 'loyalty.programmes.types.LP-06.example' &&
+          (!original.includes('2 PM and 5 PM') ||
+            !isDeepStrictEqual(value.match(/\b\d{1,2}:\d{2}\b/g), ['14:00', '17:00']) ||
+            !isDeepStrictEqual(numbers(value), ['00', '00', '14', '17']))) {
+        errors.push(`${locale}:${key}: off-peak window changed`);
+      }
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
       if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
@@ -365,8 +408,27 @@ export function readEntryReview() {
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
-    serve: messages.loyalty.staff.serve, confirmation: messages.loyalty.staff.confirmation,
+    title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
+    accounts: messages.loyalty.staff.accounts,
+    accountDialog: messages.loyalty.staff.accountDialog, settings: messages.loyalty.staff.settings,
+    tiers: messages.loyalty.staff.tiers, tierForm: messages.loyalty.staff.tierForm,
+    deleteTier: messages.loyalty.staff.deleteTier,
+    rewards: messages.loyalty.staff.rewards, rewardActions: messages.loyalty.staff.rewardActions,
+    rewardForm: messages.loyalty.staff.rewardForm,
+    campaignDashboard: messages.loyalty.staff.campaignDashboard,
+    confirmation: messages.loyalty.staff.confirmation,
+    serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
+  }, programmes: {
+    title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
+    setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
+    choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,
+    configure: messages.loyalty.programmes.configure, cards: messages.loyalty.programmes.cards,
+    status: messages.loyalty.programmes.status, active: messages.loyalty.programmes.active,
+    others: messages.loyalty.programmes.others, actions: messages.loyalty.programmes.actions,
+    types: messages.loyalty.programmes.types,
+    confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
+    saved: messages.loyalty.programmes.saved, preview: messages.loyalty.programmes.preview,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -443,6 +505,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
+    if (contract === 'currency') {
+      const unit = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' }).format(1);
+      sample = sample.replace('{currency}', `<bdi>${escape(unit)}</bdi>`);
+    }
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
     if (contract === 'count') sample = sample.replace('{count}', `<bdi>${escape(new Intl.NumberFormat(locale).format(5))}</bdi>`);
     if (contract === 'countPlural') {
@@ -457,6 +523,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if (contract === 'signedPoints') {
       sample = sample.replace('+{points}', `<bdi dir="ltr">+${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
+    }
+    if (contract === 'minimumPoints') {
+      sample = sample.replace('{points}+', `<bdi dir="ltr">${escape(new Intl.NumberFormat(locale).format(100))}+</bdi>`);
     }
     if (contract === 'points') sample = sample.replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     if (contract === 'field') sample = sample.replace('{field}', `<bdi>${escape(messages.telephone)}</bdi>`);
@@ -485,7 +554,28 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'reward') sample = sample.replace('{reward}', '<bdi>Example Reward</bdi>');
     if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
-    if (Array.isArray(contract)) {
+    if (contract === 'backArrow') sample = `<span aria-hidden="true">${sample[0]}</span>${sample.slice(1)}`;
+    if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
+      const fmt = new Intl.NumberFormat(locale);
+      const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
+      const clock = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+      const values = {
+        n: key === 'lines.lp04_spend' ? money.format(25) : fmt.format(5),
+        start: clock.format(new Date('2030-01-15T14:00:00Z')), end: clock.format(new Date('2030-01-15T17:00:00Z')),
+        days: fmt.format(3), name: 'Example Mission', target: fmt.format(7),
+      };
+      for (const arg of contract) sample = sample.replace(`{${arg}}`, `<bdi>${escape(values[arg])}</bdi>`);
+    } else if (prefix === 'loyalty.staff.campaignDashboard' && Array.isArray(contract)) {
+      const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
+      const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+      const num = new Intl.NumberFormat(locale);
+      const values = {
+        used: money.format(15), total: money.format(60),
+        start: date.format(new Date('2030-01-15')), end: date.format(new Date('2030-02-20')),
+        days: num.format(7), seconds: num.format(30),
+      };
+      for (const arg of contract) sample = sample.replace(`{${arg}}`, `<bdi>${escape(values[arg])}</bdi>`);
+    } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
         streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
@@ -501,7 +591,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
-    } else if (prefix === `${customer}.rewardWallet` && contract === 'name') {
+    } else if (prefix === 'loyalty.staff.rewardForm' && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Example Reward</bdi>');
+    } else if ([`${customer}.rewardWallet`, 'loyalty.staff'].includes(prefix) && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
     } else if (prefix === community && key.startsWith('social.people.') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Alex Example</bdi>');
@@ -637,11 +729,35 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.cashier.dashboard.activity, 'cashier.dashboard.activity', 'data-cashier-activity-copy', draft.cashier.dashboard.activity.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.dashboard.invitations, 'cashier.dashboard.invitations', 'data-cashier-admin-invitations-copy', draft.cashier.dashboard.invitations.title, locale)}
       <hr>${renderReviewCopy(draft.cashier.dashboard.accounts, 'cashier.dashboard.accounts', 'data-cashier-managed-accounts-copy', draft.cashier.dashboard.accounts.title, locale)}
+      <hr>${renderReviewCopy({ title: draft.loyalty.staff.title, subnav: draft.loyalty.staff.subnav }, 'loyalty.staff', 'data-staff-loyalty-navigation-copy', draft.loyalty.staff.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.accounts, 'loyalty.staff.accounts', 'data-staff-loyalty-accounts-copy', draft.loyalty.staff.accounts.sectionLabel, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.accountDialog, 'loyalty.staff.accountDialog', 'data-staff-loyalty-account-dialog-copy', draft.loyalty.staff.accountDialog.manageTrigger, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.settings, 'loyalty.staff.settings', 'data-staff-loyalty-settings-copy', draft.loyalty.staff.settings.sectionTitle, locale)}
+      <hr>${renderReviewCopy(
+        { tiers: draft.loyalty.staff.tiers, tierForm: draft.loyalty.staff.tierForm, deleteTier: draft.loyalty.staff.deleteTier },
+        'loyalty.staff', 'data-staff-loyalty-tiers-copy', draft.loyalty.staff.tiers.newButton, locale,
+      )}
+      <hr>${renderReviewCopy(
+        { rewards: draft.loyalty.staff.rewards, rewardActions: draft.loyalty.staff.rewardActions },
+        'loyalty.staff', 'data-staff-loyalty-rewards-copy', draft.loyalty.staff.rewards.newButton, locale,
+      )}
+      <hr>${renderReviewCopy(draft.loyalty.staff.rewardForm, 'loyalty.staff.rewardForm', 'data-staff-loyalty-reward-form-copy', draft.loyalty.staff.rewardForm.titleNew, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.campaignDashboard, 'loyalty.staff.campaignDashboard', 'data-staff-campaign-dashboard-copy', draft.loyalty.staff.campaignDashboard.viewButton, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
+      <hr>${renderReviewCopy(
+        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved', 'preview'].includes(key))),
+        'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale,
+      )}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.types, 'loyalty.programmes.types', 'data-loyalty-programme-types-copy', draft.loyalty.programmes.cards.title, locale)}
+      <hr>${renderReviewCopy(
+        { confirmLabel: draft.loyalty.programmes.confirmLabel, activation: draft.loyalty.programmes.activation, saved: draft.loyalty.programmes.saved },
+        'loyalty.programmes', 'data-loyalty-programme-lifecycle-copy', draft.loyalty.programmes.activation.title, locale,
+      )}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.preview, 'loyalty.programmes.preview', 'data-loyalty-programme-preview-copy', draft.loyalty.programmes.preview.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

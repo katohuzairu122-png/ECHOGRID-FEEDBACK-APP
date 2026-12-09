@@ -1406,6 +1406,325 @@
         "cardUpdated": "顾客卡已更新。",
         "cardPending": "顾客卡即将更新。",
         "done": "完成"
+      },
+      "title": "会员忠诚度",
+      "subnav": {
+        "accounts": "账户",
+        "tiers": "等级",
+        "rewards": "奖励",
+        "redeem": "确认核销",
+        "settings": "设置",
+        "navigationLabel": "忠诚度功能分区",
+        "customerQr": "客户二维码",
+        "settlements": "未关联奖励的结算",
+        "programme": "忠诚度计划",
+        "purchases": "购买记录",
+        "card": "会员卡",
+        "customers": "客户",
+        "automation": "自动化",
+        "kiosks": "自助终端",
+        "segments": "客户分组",
+        "analytics": "数据分析",
+        "communications": "沟通",
+        "integrations": "系统集成",
+        "cashiers": "收银员"
+      },
+      "accounts": {
+        "emptyTitle": "暂无忠诚度计划会员",
+        "emptyDescription": "通过门店二维码签到的客户将显示在这里。",
+        "visits": "{count, plural, other {到访 # 次}}",
+        "lastVisit": "上次到访：{date}",
+        "noVisits": "暂无到访记录",
+        "suspended": "已暂停",
+        "message": "发送消息",
+        "description": "管理客户的忠诚度账户和仅适用于本企业的积分。",
+        "sectionLabel": "忠诚度账户",
+        "shownOnPage": "{count, plural, other {本页有 # 个账户}}",
+        "pointsLabel": "企业忠诚度积分"
+      },
+      "accountDialog": {
+        "manageTrigger": "管理",
+        "description": "记录消费或手动调整积分。",
+        "purchaseTab": "消费",
+        "adjustTab": "调整积分",
+        "purchaseAmountLabel": "消费金额",
+        "recording": "正在记录…",
+        "recordPurchase": "记录消费",
+        "pointsLabel": "积分（扣减请输入负数）",
+        "reasonLabel": "原因（选填）",
+        "saving": "正在保存…",
+        "saveAdjustment": "保存调整"
+      },
+      "settings": {
+        "sectionTitle": "积分获取比例",
+        "sectionDescription": "客户在本企业获取积分的方式。更改仅适用于之后的活动。",
+        "pointsPerCheckinLabel": "每次签到获得的积分",
+        "pointsPerCurrencyLabel": "每消费 {currency} 获得的积分",
+        "referralBonusLabel": "推荐奖励",
+        "birthdayBonusLabel": "生日奖励",
+        "saved": "设置已保存。",
+        "saving": "正在保存…",
+        "save": "保存设置"
+      },
+      "tiers": {
+        "newButton": "新建等级",
+        "emptyTitle": "还没有等级",
+        "emptyDescription": "顾客达到指定积分门槛后可获得对应等级奖励，例如满 100 积分可达白银等级，满 500 积分可达黄金等级。",
+        "minPoints": "{points}+ 积分",
+        "editButton": "编辑"
+      },
+      "tierForm": {
+        "titleEdit": "编辑等级",
+        "titleNew": "新建等级",
+        "descriptionEdit": "更新“{name}”。",
+        "descriptionNew": "添加一个顾客可通过赚取积分解锁的会员等级。",
+        "nameLabel": "名称",
+        "minPointsLabel": "最低积分",
+        "benefitsLabel": "权益（选填）",
+        "cancel": "取消",
+        "saving": "正在保存…",
+        "saveChanges": "保存更改",
+        "create": "创建等级"
+      },
+      "deleteTier": {
+        "button": "删除",
+        "confirm": "要删除“{name}”等级吗？此操作无法撤销。",
+        "failedAlert": "无法删除此等级，请重试。"
+      },
+      "rewards": {
+        "newButton": "新建奖励",
+        "emptyTitle": "还没有奖励",
+        "emptyDescription": "添加顾客可以用积分兑换的奖励，例如免费商品或折扣。",
+        "active": "有效",
+        "inactive": "未启用",
+        "paused": "已暂停",
+        "pointsCost": "{points} 积分",
+        "editButton": "编辑"
+      },
+      "rewardActions": {
+        "deactivate": "停用",
+        "activate": "启用",
+        "resume": "恢复",
+        "delete": "删除",
+        "deleteConfirm": "要删除这项奖励吗？此操作无法撤销。",
+        "deleteFailedAlert": "无法删除这项奖励，请重试。"
+      },
+      "rewardForm": {
+        "titleEdit": "编辑奖励",
+        "titleNew": "新建奖励",
+        "descriptionEdit": "更新“{name}”。",
+        "descriptionNew": "添加一项顾客可用积分兑换的奖励。",
+        "nameLabel": "奖励名称",
+        "namePlaceholder": "免费咖啡",
+        "descriptionLabel": "描述（选填）",
+        "pointsCostLabel": "所需积分",
+        "branchIdLabel": "门店",
+        "branchIdAllOption": "所有门店",
+        "typeLabel": "奖励类型",
+        "typePoints": "积分",
+        "typeDiscount": "折扣",
+        "typeFreeItem": "免费商品",
+        "typeVoucher": "代金券",
+        "rewardValueLabel": "奖励价值",
+        "startDateLabel": "开始日期",
+        "expiryDateLabel": "到期日期",
+        "statusLabel": "状态",
+        "maxRewardsPerDayLabel": "每日最多兑换次数",
+        "maxBudgetLabel": "预算上限",
+        "limitPerLabel": "兑换次数限制",
+        "limitPerNoneOption": "不限制",
+        "limitPerReceipt": "每张小票限一次",
+        "limitPerVisit": "每次到店限一次",
+        "limitPerPeriod": "每个周期限一次",
+        "limitPerEnforcementHint": "每次到店和每个周期的限制已生效。每张小票的限制会保存，但尚未生效。",
+        "limitPeriodDaysLabel": "周期长度（天）",
+        "cooldownSecondsLabel": "两次兑换间的等待时间（秒）",
+        "minCommentLengthLabel": "评论的最短长度",
+        "minCommentLengthHint": "这只是鼓励顾客提供更详细的反馈，不能证明作者身份。反馈以匿名方式提交，因此无法据此核实是谁撰写的。",
+        "requireVisitVerificationLabel": "要求验证到店记录",
+        "cancel": "取消",
+        "saving": "正在保存…",
+        "saveChanges": "保存更改",
+        "create": "创建奖励"
+      },
+      "campaignDashboard": {
+        "backLink": "← 返回奖励",
+        "viewButton": "奖励概览",
+        "budgetHeading": "预算",
+        "budgetUsedOf": "已使用 {used}，总预算 {total}",
+        "budgetUsedNoCap": "已使用 {used}（未设置预算上限）",
+        "budgetNotApplicable": "这类奖励没有可追踪的货币价值。",
+        "outstandingLiabilityLabel": "未结清负债",
+        "activityHeading": "活动",
+        "outstanding": "待兑换",
+        "redeemed": "已兑换",
+        "redemptionRateLabel": "兑换率",
+        "redemptionRateNoData": "尚无兑换记录",
+        "scopeHeading": "适用范围",
+        "scopeOneBranch": "仅限 {branchName} 门店",
+        "scopeAllBranches": "所有门店",
+        "termsHeading": "条款",
+        "termsNone": "未配置任何限制。",
+        "termValidWindow": "有效期：{start} 至 {end}",
+        "termValidFrom": "自 {start} 起生效",
+        "termValidUntil": "有效至 {end}",
+        "termLimitPerReceipt": "已设置每张小票限一次（尚未执行）",
+        "termLimitPerVisit": "每次到店限一次",
+        "termLimitPerPeriod": "每 {days} 天限一次",
+        "termCooldown": "两次兑换之间须间隔 {seconds} 秒",
+        "termMaxPerDay": "每天最多兑换 {count} 次",
+        "previewHeading": "顾客端预览"
+      }
+    },
+    "programmes": {
+      "title": "会员奖励计划",
+      "subtitle": "决定顾客如何获得奖励进度：选择并设置一个主计划，需要时再切换。",
+      "setup": {
+        "title": "选择会员奖励计划",
+        "intro": "选择顾客在你的商家如何获得奖励进度。以后可以更改。",
+        "later": "稍后设置",
+        "laterNote": "顾客仍可加入，但只有启用计划后才会获得奖励进度。"
+      },
+      "none": {
+        "title": "尚未启用任何会员奖励计划",
+        "body": "顾客可加入并接受服务，但只有在下方启用计划后才会获得奖励进度。"
+      },
+      "choose": {
+        "title": "选择计划",
+        "body": "选择一个计划进行设置。确认启用前不会开始运行。"
+      },
+      "switch": {
+        "title": "切换计划",
+        "body": "选择另一个计划进行准备。只有确认启用后，它才会替换当前计划。"
+      },
+      "configure": {
+        "title": "设置计划"
+      },
+      "cards": {
+        "title": "会员奖励计划列表",
+        "current": "当前计划",
+        "unavailable": "不可用",
+        "select": "选择",
+        "edit": "编辑",
+        "reason": {
+          "IN_DEVELOPMENT": "暂不可用：此计划仍在开发中。",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "暂不可用：此计划需要经过验证的商品级购买明细，平台目前尚未记录此类数据。",
+          "NEEDS_OWNER_DECISION": "暂不可用：需要平台先作出决定。"
+        }
+      },
+      "status": {
+        "draft": "草稿",
+        "validated": "已验证",
+        "active": "已启用",
+        "inactive": "已暂停",
+        "retired": "已永久停用"
+      },
+      "active": {
+        "version": "配置版本",
+        "since": "启用时间",
+        "legacy": "现有累积规则",
+        "legacyNote": "此计划沿用商家的现有累积规则。更改后会生成一个新版本，仅适用于今后的购买。",
+        "edit": "编辑配置"
+      },
+      "others": {
+        "title": "其他计划"
+      },
+      "actions": {
+        "preview": "预览",
+        "saveDraft": "保存草稿",
+        "activate": "验证并启用",
+        "working": "正在处理…",
+        "pause": "暂停计划",
+        "resume": "恢复",
+        "retire": "永久停用"
+      },
+      "types": {
+        "LP-01": {
+          "name": "买 X 件，送 Y 件",
+          "summary": "每次符合条件的购买可获得一枚印花，集满卡片可获赠一件商品。",
+          "example": "示例：买 4 杯咖啡，第 5 杯免费。",
+          "needs": "所需设置：每张卡的印花数、免费商品奖励和印花过期规则。"
+        },
+        "LP-02": {
+          "name": "每次购买获固定积分",
+          "summary": "每次符合条件的购买都会获得相同积分，不受金额影响。",
+          "example": "示例：每次符合条件的购买可获 10 积分。",
+          "needs": "所需设置：每次购买的积分，以及可选的最低消费金额。"
+        },
+        "LP-03": {
+          "name": "消费赚积分",
+          "summary": "顾客按消费金额的比例累积积分。",
+          "example": "示例：每消费 1 KWD 可获 10 积分。",
+          "needs": "所需设置：每个货币单位对应的积分。"
+        },
+        "LP-04": {
+          "name": "里程碑奖励",
+          "summary": "顾客达到购买、到店或消费目标后可解锁奖励。",
+          "example": "示例：完成 20 次符合条件的到店即可解锁奖励。",
+          "needs": "所需设置：里程碑类型、逐级递增的门槛和各门槛对应的奖励。"
+        },
+        "LP-05": {
+          "name": "连续达标奖励",
+          "summary": "顾客在连续的数天或数周内完成符合条件的活动即可获得奖励。",
+          "example": "示例：连续 5 天到店。",
+          "needs": "所需设置：周期、连续次数和奖励。使用商家所在时区。"
+        },
+        "LP-06": {
+          "name": "非高峰时段奖励",
+          "summary": "在你选定的清闲时段购物可获额外积分。",
+          "example": "示例：14:00 至 17:00可获额外积分。",
+          "needs": "所需设置：星期几、时间段（商家当地时间）和额外积分。"
+        },
+        "LP-07": {
+          "name": "任务与挑战",
+          "summary": "设有截止时间和奖励的短期挑战。",
+          "example": "示例：在 7 天内完成 3 笔符合条件的购买。",
+          "needs": "所需设置：任务目的、达成目标、截止时间和奖励。"
+        },
+        "LP-08": {
+          "name": "指定商品会员奖励",
+          "summary": "购买指定商品可获得奖励。",
+          "example": "示例：购买 5 件烘焙商品即可获得奖励。",
+          "needs": "需要经过验证的商品级购买明细，目前尚不可用。"
+        }
+      },
+      "confirmLabel": {
+        "pause": "我确认",
+        "retire": "我确认",
+        "activate-existing": "我确认"
+      },
+      "activation": {
+        "title": "启用前须知",
+        "keeps": "保留内容：每位顾客的积分余额、历史交易、已获得的奖励、等级及以往计划记录。",
+        "changes": "变更内容：自启用时起，新的购买和到店记录按本计划规则处理。以往获得的权益不会被改写。",
+        "consent": "以往计划的进度会保留，但不会转换（印章不会转成积分）。顾客在既有同意范围内，于下一次符合条件的活动中加入新计划。",
+        "replaces": "本计划将替换当前启用的计划：{name}。",
+        "confirm": "我已了解，并希望启用本计划。",
+        "ownerOnly": "只有商家所有者可以启用、暂停或切换计划。"
+      },
+      "saved": {
+        "draft": "草稿已保存。",
+        "activated": "计划已启用。",
+        "paused": "计划已暂停。在有计划启用之前，顾客不会获得任何累计权益。",
+        "retired": "计划已永久停用。"
+      },
+      "preview": {
+        "title": "顾客将看到的内容",
+        "purchase": "购买",
+        "earns": "获得",
+        "points": "{count, plural, other {# 积分}}",
+        "notQualifying": "不符合条件",
+        "note": "此预览采用与收银台相同的规则。",
+        "lines": {
+          "lp01": "集满卡上的 {n} 个印章即可获得奖励。",
+          "lp04_purchases": "购买满 {n} 次后解锁奖励。",
+          "lp04_visits": "到店满 {n} 次后解锁奖励。",
+          "lp04_spend": "消费满 {n} 后解锁奖励。",
+          "lp05_day": "连续完成 {n} 天即可获得奖励。",
+          "lp05_week": "连续完成 {n} 周即可获得奖励。",
+          "lp06": "在选定的 {days} 天内，{start} 至 {end} 期间可获得额外奖励。",
+          "lp07": "任务「{name}」：在 {days} 天内达到目标 {target}。"
+        }
       }
     }
   },

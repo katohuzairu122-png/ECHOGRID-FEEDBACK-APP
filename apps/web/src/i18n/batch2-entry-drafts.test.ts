@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1806\/\d+ source keys each; 21672 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2051\/\d+ source keys each; 24612 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -53,6 +53,14 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out).not.toMatch(/\{(?:phone|name|businessName|branchName)\}/);
     expect(out).toContain('<bdi dir="ltr">EXAMPLE-482</bdi>');
     expect(out).not.toContain('{digest}');
+    expect(out.match(/data-staff-loyalty-tiers-copy/g)).toHaveLength(12);
+    expect(out.match(/data-staff-loyalty-rewards-copy/g)).toHaveLength(12);
+    expect(out.match(/data-staff-loyalty-reward-form-copy/g)).toHaveLength(12);
+    expect(out.match(/data-staff-campaign-dashboard-copy/g)).toHaveLength(12);
+    expect(out.match(/data-loyalty-programme-overview-copy/g)).toHaveLength(12);
+    expect(out.match(/data-loyalty-programme-types-copy/g)).toHaveLength(12);
+    expect(out).toContain('<bdi dir="ltr">100+</bdi>');
+    expect(out).not.toContain('{points}+');
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-settings-copy/g)).toHaveLength(12);
     expect(out.match(/data-customer-profile-copy/g)).toHaveLength(12);
@@ -651,6 +659,138 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('keeps staff account totals and visit counts plural and preserves the last-visit date', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(visits,shownOnPage,lastVisit)=>({loyalty:{staff:{accounts:{visits,shownOnPage,lastVisit}}}});
+      const source=doc('{count, plural, one {# visit} other {# visits}}','{count, plural, one {# account on this page} other {# accounts on this page}}','Last visit {date}');
+      const good=validateDraft('id',doc('{count, plural, other {# kunjungan}}','{count, plural, other {# akun di halaman ini}}','Kunjungan terakhir: {date}'),source);
+      const bad=validateDraft('id',doc('{count, plural, other {kunjungan}}','{count, plural, one {# akun} other {# akun}}','Kunjungan terakhir: {time}'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'id:loyalty.staff.accounts.visits: invalid structured message',
+      'id:loyalty.staff.accounts.shownOnPage: invalid structured message',
+      'id:loyalty.staff.accounts.lastVisit: invalid structured message',
+    ]]);
+  });
+
+  it('keeps the formatted business currency argument in staff earning settings', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(pointsPerCurrencyLabel)=>({loyalty:{staff:{settings:{pointsPerCurrencyLabel}}}});
+      const source=doc('Points per {currency} spent');
+      const good=validateDraft('ur',doc('خرچ کیے گئے ہر {currency} پر پوائنٹس'),source);
+      const bad=validateDraft('ur',doc('خرچ کیے گئے ہر ڈالر پر پوائنٹس'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'ur:loyalty.staff.settings.pointsPerCurrencyLabel: invalid structured message',
+    ]]);
+  });
+
+  it('preserves tier thresholds and the exact name in edit and delete copy', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(minPoints,emptyDescription,descriptionEdit,confirm)=>(
+        {loyalty:{staff:{tiers:{minPoints,emptyDescription},tierForm:{descriptionEdit},deleteTier:{confirm}}}}
+      );
+      const source=doc('{points}+ pts','Silver at 100 pts, Gold at 500.','Update {name}.','Delete "{name}"? This cannot be undone.');
+      const good=validateDraft('de',doc('{points}+ Punkte','Silber ab 100 Punkten und Gold ab 500.','Stufe „{name}“ aktualisieren.','„{name}“ löschen? Das ist endgültig.'),source);
+      const bad=validateDraft('de',doc('{points} Punkte','Silber ab 110 Punkten und Gold ab 500.','Stufe aktualisieren.','Diese Stufe unwiderruflich löschen?'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.staff.tiers.minPoints: invalid structured message',
+      'de:loyalty.staff.tiers.emptyDescription: source numeric values changed',
+      'de:loyalty.staff.tierForm.descriptionEdit: invalid structured message',
+      'de:loyalty.staff.deleteTier.confirm: invalid structured message',
+    ]]);
+  });
+
+  it('preserves exactly one points price argument in staff reward copy', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(pointsCost)=>({loyalty:{staff:{rewards:{pointsCost}}}});
+      const source=doc('{points} pts');
+      process.stdout.write(JSON.stringify(['{points} پوائنٹس','25 پوائنٹس','{points} پوائنٹس {points}'].map(
+        (copy)=>validateDraft('ur', doc(copy), source)
+      )));`,
+    ], { encoding: 'utf8' });
+    const error = 'ur:loyalty.staff.rewards.pointsCost: invalid structured message';
+    expect(JSON.parse(out)).toEqual([[], [error], [error]]);
+  });
+
+  it('retains the exact reward name in the staff edit form', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(descriptionEdit)=>({loyalty:{staff:{rewardForm:{descriptionEdit}}}});
+      const source=doc('Update {name}.');
+      process.stdout.write(JSON.stringify(['Perbarui hadiah “{name}”.','Perbarui hadiah.','Perbarui {reward}.'].map(
+        (copy)=>validateDraft('id', doc(copy), source)
+      )));`,
+    ], { encoding: 'utf8' });
+    const error = 'id:loyalty.staff.rewardForm.descriptionEdit: invalid structured message';
+    expect(JSON.parse(out)).toEqual([[], [error], [error]]);
+  });
+
+  it('keeps campaign budget, date and unit arguments distinct and mirrors the back arrow for Urdu', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(backLink,budgetUsedOf,termValidWindow,termCooldown)=>(
+        {loyalty:{staff:{campaignDashboard:{backLink,budgetUsedOf,termValidWindow,termCooldown}}}}
+      );
+      const source=doc('← Back to rewards','{used} of {total} used','Valid {start} – {end}','{seconds}s cooldown between redemptions');
+      const good=validateDraft('ur',doc('→ انعامات پر واپس جائیں','{total} میں سے {used} خرچ ہوئے','{start} سے {end} تک مؤثر','{seconds} سیکنڈ کا انتظار'),source);
+      const bad=validateDraft('ur',doc('← انعامات پر واپس جائیں','{total} میں سے {total} خرچ ہوئے','{start} سے مؤثر','{days} دن کا انتظار'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], ['backLink', 'budgetUsedOf', 'termValidWindow', 'termCooldown'].map(
+      (key) => `ur:loyalty.staff.campaignDashboard.${key}: invalid structured message`,
+    )]);
+  });
+
+  it('rejects drift in programme streak counts, off-peak hours, missions and product quantities', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(...examples)=>({loyalty:{programmes:{types:Object.fromEntries(
+        examples.map((example,i)=>['LP-0'+(i+5), {example}])
+      )}}});
+      const source=doc('Example: visit on five consecutive days.', 'Example: extra points between 2 PM and 5 PM.', 'Example: complete 3 qualifying purchases within 7 days.', 'Example: buy five bakery products to earn a reward.');
+      const good=validateDraft('id',doc('Berkunjung 5 hari berturut-turut.', 'Ekstra poin dari 14:00 hingga 17:00.', 'Selesaikan 3 pembelian dalam 7 hari.', 'Beli 5 produk toko roti.'),source);
+      const bad=validateDraft('id',doc('Berkunjung 4 hari berturut-turut.', 'Ekstra poin dari 02:00 hingga 05:00.', 'Selesaikan 7 pembelian dalam 2 hari.', 'Beli 6 produk toko roti.'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'id:loyalty.programmes.types.LP-05.example: count example changed',
+      'id:loyalty.programmes.types.LP-06.example: off-peak window changed',
+      'id:loyalty.programmes.types.LP-07.example: source numeric values changed',
+      'id:loyalty.programmes.types.LP-08.example: count example changed',
+    ]]);
+  });
+
+  it('rejects dropped preview thresholds, repeated times and missing plural categories', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(points,lp04_spend,lp06,lp07)=>({loyalty:{programmes:{preview:{points,lines:{lp04_spend,lp06,lp07}}}}});
+      const src=doc('{count, plural, one {# point} other {# points}}','Spend {n}','Between {start} and {end} on {days} days.','Mission {name}: reach {target} within {days} days.');
+      const good=doc('{count, plural, one {# Punkt} other {# Punkte}}','{n} ausgeben','An {days} Tagen zwischen {start} und {end}.','Mission {name}: in {days} Tagen {target} erreichen.');
+      const bad=doc('{count, plural, other {# Punkte}}','Geld ausgeben','An {days} Tagen zwischen {start} und {start}.','Mission {name}: in {days} Tagen das Ziel erreichen.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,src),validateDraft('de',bad,src)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], ['points', 'lines.lp04_spend', 'lines.lp06', 'lines.lp07'].map(
+      (key) => `de:loyalty.programmes.preview.${key}: invalid structured message`,
+    )]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -659,8 +799,13 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1806);
+    expect(coverage.translated).toBe(12 * 2051);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
+    const programmeGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'));
+    expect(programmeGaps.some((gap: { key: string }) =>
+      /^loyalty\.programmes\.(?:(?:title|subtitle)$|(?:setup|none|choose|switch|configure|cards|status|active|others|actions)\.)/.test(gap.key)
+    )).toBe(false);
+    expect(programmeGaps.some((gap: { key: string }) => /^loyalty\.programmes\.(?:types|confirmLabel|activation|saved|preview)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
@@ -691,6 +836,9 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('b2b.catalogue.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('b2b.engagement.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('b2b.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key === 'loyalty.staff.title' || gap.key.startsWith('loyalty.staff.subnav.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.staff.accounts.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

@@ -1406,6 +1406,325 @@
         "cardUpdated": "Kundenkarte aktualisiert.",
         "cardPending": "Die Kundenkarte wird in Kürze aktualisiert.",
         "done": "Fertig"
+      },
+      "title": "Kundenbindung",
+      "subnav": {
+        "accounts": "Konten",
+        "tiers": "Stufen",
+        "rewards": "Prämien",
+        "redeem": "Einlösung bestätigen",
+        "settings": "Einstellungen",
+        "navigationLabel": "Bereiche der Kundenbindung",
+        "customerQr": "QR-Code der Kundschaft",
+        "settlements": "Abwicklung nicht zugeordneter Prämien",
+        "programme": "Treueprogramm",
+        "purchases": "Käufe",
+        "card": "Karte",
+        "customers": "Kundschaft",
+        "automation": "Automatisierung",
+        "kiosks": "Selbstbedienungsterminals",
+        "segments": "Kundensegmente",
+        "analytics": "Auswertungen",
+        "communications": "Kommunikation",
+        "integrations": "Integrationen",
+        "cashiers": "Kassenpersonal"
+      },
+      "accounts": {
+        "emptyTitle": "Noch keine Mitglieder im Treueprogramm",
+        "emptyDescription": "Hier erscheinen Personen, die mit dem QR-Code einer Filiale einchecken.",
+        "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
+        "lastVisit": "Letzter Besuch: {date}",
+        "noVisits": "Noch keine Besuche",
+        "suspended": "Gesperrt",
+        "message": "Nachricht senden",
+        "description": "Verwalten Sie Treuekonten und die Punkte, die zu diesem Unternehmen gehören.",
+        "sectionLabel": "Treuekonten",
+        "shownOnPage": "{count, plural, one {# Konto auf dieser Seite} other {# Konten auf dieser Seite}}",
+        "pointsLabel": "Treuepunkte dieses Unternehmens"
+      },
+      "accountDialog": {
+        "manageTrigger": "Verwalten",
+        "description": "Erfassen Sie einen Kauf oder passen Sie die Punkte manuell an.",
+        "purchaseTab": "Kauf",
+        "adjustTab": "Punkte anpassen",
+        "purchaseAmountLabel": "Kaufbetrag",
+        "recording": "Wird erfasst…",
+        "recordPurchase": "Kauf erfassen",
+        "pointsLabel": "Punkte (zum Abziehen eine negative Zahl eingeben)",
+        "reasonLabel": "Begründung (optional)",
+        "saving": "Wird gespeichert…",
+        "saveAdjustment": "Anpassung speichern"
+      },
+      "settings": {
+        "sectionTitle": "Punktevergabesätze",
+        "sectionDescription": "So sammeln Kundinnen und Kunden in diesem Unternehmen Punkte. Änderungen gelten nur für künftige Aktivitäten.",
+        "pointsPerCheckinLabel": "Punkte pro Check-in",
+        "pointsPerCurrencyLabel": "Punkte pro ausgegebenen {currency}",
+        "referralBonusLabel": "Bonus für Empfehlungen",
+        "birthdayBonusLabel": "Geburtstagsbonus",
+        "saved": "Einstellungen gespeichert.",
+        "saving": "Wird gespeichert…",
+        "save": "Einstellungen speichern"
+      },
+      "tiers": {
+        "newButton": "Neue Stufe",
+        "emptyTitle": "Noch keine Stufen",
+        "emptyDescription": "Stufen belohnen Kundschaft, die eine bestimmte Punktzahl erreicht, etwa Silber ab 100 Punkten und Gold ab 500.",
+        "minPoints": "{points}+ Punkte",
+        "editButton": "Bearbeiten"
+      },
+      "tierForm": {
+        "titleEdit": "Stufe bearbeiten",
+        "titleNew": "Neue Stufe",
+        "descriptionEdit": "Stufe „{name}“ aktualisieren.",
+        "descriptionNew": "Füge eine Treuestufe hinzu, die Kundinnen und Kunden durch Punktesammeln erreichen können.",
+        "nameLabel": "Name der Stufe",
+        "minPointsLabel": "Mindestpunktzahl",
+        "benefitsLabel": "Vorteile (optional)",
+        "cancel": "Abbrechen",
+        "saving": "Wird gespeichert…",
+        "saveChanges": "Änderungen speichern",
+        "create": "Stufe erstellen"
+      },
+      "deleteTier": {
+        "button": "Löschen",
+        "confirm": "Stufe „{name}“ löschen? Das lässt sich nicht rückgängig machen.",
+        "failedAlert": "Diese Stufe konnte nicht gelöscht werden. Bitte versuche es erneut."
+      },
+      "rewards": {
+        "newButton": "Neue Prämie",
+        "emptyTitle": "Noch keine Prämien",
+        "emptyDescription": "Füge Prämien hinzu, die Kundinnen und Kunden gegen Punkte einlösen können, etwa einen Gratisartikel oder einen Rabatt.",
+        "active": "Aktiv",
+        "inactive": "Inaktiv",
+        "paused": "Pausiert",
+        "pointsCost": "{points} Punkte",
+        "editButton": "Bearbeiten"
+      },
+      "rewardActions": {
+        "deactivate": "Deaktivieren",
+        "activate": "Aktivieren",
+        "resume": "Fortsetzen",
+        "delete": "Löschen",
+        "deleteConfirm": "Diese Prämie löschen? Das lässt sich nicht rückgängig machen.",
+        "deleteFailedAlert": "Diese Prämie konnte nicht gelöscht werden. Bitte versuche es erneut."
+      },
+      "rewardForm": {
+        "titleEdit": "Prämie bearbeiten",
+        "titleNew": "Neue Prämie",
+        "descriptionEdit": "Prämie „{name}“ aktualisieren.",
+        "descriptionNew": "Füge eine Prämie hinzu, die Kundinnen und Kunden gegen Punkte einlösen können.",
+        "nameLabel": "Name der Prämie",
+        "namePlaceholder": "Gratiskaffee",
+        "descriptionLabel": "Beschreibung (optional)",
+        "pointsCostLabel": "Benötigte Punkte",
+        "branchIdLabel": "Filiale",
+        "branchIdAllOption": "Alle Filialen",
+        "typeLabel": "Prämienart",
+        "typePoints": "Punkte",
+        "typeDiscount": "Rabatt",
+        "typeFreeItem": "Gratisartikel",
+        "typeVoucher": "Gutschein",
+        "rewardValueLabel": "Wert der Prämie",
+        "startDateLabel": "Startdatum",
+        "expiryDateLabel": "Ablaufdatum",
+        "statusLabel": "Prämienstatus",
+        "maxRewardsPerDayLabel": "Maximale Einlösungen pro Tag",
+        "maxBudgetLabel": "Budgetobergrenze",
+        "limitPerLabel": "Einlöselimit",
+        "limitPerNoneOption": "Kein Limit",
+        "limitPerReceipt": "Einmal pro Kassenbon",
+        "limitPerVisit": "Einmal pro Besuch",
+        "limitPerPeriod": "Einmal pro Zeitraum",
+        "limitPerEnforcementHint": "Limits pro Besuch und Zeitraum werden derzeit angewendet. Limits pro Kassenbon werden gespeichert, aber noch nicht angewendet.",
+        "limitPeriodDaysLabel": "Länge des Zeitraums (Tage)",
+        "cooldownSecondsLabel": "Wartezeit zwischen Einlösungen (Sekunden)",
+        "minCommentLengthLabel": "Mindestlänge des Kommentars",
+        "minCommentLengthHint": "Das soll zu ausführlicherem Feedback anregen, nicht die Urheberschaft belegen. Feedback wird anonym abgegeben. So lässt sich nicht überprüfen, wer es geschrieben hat.",
+        "requireVisitVerificationLabel": "Besuchsbestätigung erforderlich",
+        "cancel": "Abbrechen",
+        "saving": "Wird gespeichert…",
+        "saveChanges": "Änderungen speichern",
+        "create": "Prämie erstellen"
+      },
+      "campaignDashboard": {
+        "backLink": "← Zurück zu den Prämien",
+        "viewButton": "Prämienübersicht",
+        "budgetHeading": "Prämienbudget",
+        "budgetUsedOf": "{used} von {total} verbraucht",
+        "budgetUsedNoCap": "{used} verbraucht (keine Budgetobergrenze festgelegt)",
+        "budgetNotApplicable": "Diese Prämienart hat keinen Geldwert, der erfasst werden kann.",
+        "outstandingLiabilityLabel": "Offene Verbindlichkeiten",
+        "activityHeading": "Aktivität",
+        "outstanding": "Noch nicht eingelöst",
+        "redeemed": "Eingelöst",
+        "redemptionRateLabel": "Einlösequote",
+        "redemptionRateNoData": "Noch keine Einlösungen",
+        "scopeHeading": "Geltungsbereich",
+        "scopeOneBranch": "Nur in der Filiale {branchName}",
+        "scopeAllBranches": "Alle Filialen",
+        "termsHeading": "Bedingungen",
+        "termsNone": "Es wurden keine Beschränkungen festgelegt.",
+        "termValidWindow": "Gültig von {start} bis {end}",
+        "termValidFrom": "Gültig ab {start}",
+        "termValidUntil": "Gültig bis {end}",
+        "termLimitPerReceipt": "Festgelegtes Limit: einmal pro Kassenbon (wird noch nicht angewendet)",
+        "termLimitPerVisit": "Einmal pro Besuch",
+        "termLimitPerPeriod": "Einmal je Zeitraum von {days} Tagen",
+        "termCooldown": "{seconds} Sekunden Wartezeit zwischen Einlösungen",
+        "termMaxPerDay": "Höchstens {count} Einlösungen pro Tag",
+        "previewHeading": "Vorschau der Kundenansicht"
+      }
+    },
+    "programmes": {
+      "title": "Treueprogramm",
+      "subtitle": "Lege fest, wie deine Kundschaft sammelt. Wähle genau ein Hauptprogramm, richte es ein und wechsle es bei Bedarf.",
+      "setup": {
+        "title": "Wähle dein Treueprogramm",
+        "intro": "Wähle, wie deine Kundschaft in deinem Betrieb sammelt. Du kannst es später ändern.",
+        "later": "Später einrichten",
+        "laterNote": "Kundinnen und Kunden können trotzdem teilnehmen, sammeln aber erst etwas, wenn du ein Programm aktivierst."
+      },
+      "none": {
+        "title": "Kein Treueprogramm aktiv",
+        "body": "Kundinnen und Kunden können teilnehmen und bedient werden, sammeln aber erst etwas, wenn du unten ein Programm aktivierst."
+      },
+      "choose": {
+        "title": "Programm auswählen",
+        "body": "Wähle ein Programm zur Einrichtung aus. Es startet erst, wenn du die Aktivierung bestätigst."
+      },
+      "switch": {
+        "title": "Programm wechseln",
+        "body": "Wähle ein anderes Programm aus und bereite es vor. Es ersetzt das aktuelle Programm erst, wenn du die Aktivierung bestätigst."
+      },
+      "configure": {
+        "title": "Programm einrichten"
+      },
+      "cards": {
+        "title": "Treueprogramme",
+        "current": "Derzeitiges Programm",
+        "unavailable": "Nicht verfügbar",
+        "select": "Auswählen",
+        "edit": "Bearbeiten",
+        "reason": {
+          "IN_DEVELOPMENT": "Noch nicht verfügbar: Dieses Programm wird noch entwickelt.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Noch nicht verfügbar: Dafür sind verifizierte Kaufdaten pro Artikel nötig, die die Plattform noch nicht erfasst.",
+          "NEEDS_OWNER_DECISION": "Noch nicht verfügbar: Zuerst ist eine Entscheidung der Plattform erforderlich."
+        }
+      },
+      "status": {
+        "draft": "Entwurf",
+        "validated": "Geprüft",
+        "active": "Aktiv",
+        "inactive": "Pausiert",
+        "retired": "Dauerhaft eingestellt"
+      },
+      "active": {
+        "version": "Konfigurationsversion",
+        "since": "Aktiv seit",
+        "legacy": "Bisherige Sammelregeln",
+        "legacyNote": "Dieses Programm bildet die bisherigen Sammelregeln deines Betriebs ab. Änderungen erzeugen eine neue Version, die nur für künftige Einkäufe gilt.",
+        "edit": "Konfiguration bearbeiten"
+      },
+      "others": {
+        "title": "Weitere Programme"
+      },
+      "actions": {
+        "preview": "Vorschau",
+        "saveDraft": "Entwurf speichern",
+        "activate": "Prüfen und aktivieren",
+        "working": "Wird verarbeitet…",
+        "pause": "Programm pausieren",
+        "resume": "Fortsetzen",
+        "retire": "Dauerhaft einstellen"
+      },
+      "types": {
+        "LP-01": {
+          "name": "X kaufen, Y gratis erhalten",
+          "summary": "Für jeden qualifizierenden Einkauf erhält die Kundschaft einen Stempel. Eine volle Karte bringt einen Gratisartikel.",
+          "example": "Beispiel: 4 Kaffee kaufen, den 5. kostenlos erhalten.",
+          "needs": "Erforderlich: Stempel pro Karte, ein Gratisartikel als Prämie und Regeln für den Verfall der Stempel."
+        },
+        "LP-02": {
+          "name": "Feste Punktzahl pro Einkauf",
+          "summary": "Jeder qualifizierende Einkauf bringt unabhängig vom Preis gleich viele Punkte.",
+          "example": "Beispiel: Jeder qualifizierende Einkauf bringt 10 Punkte.",
+          "needs": "Erforderlich: Punkte pro Einkauf und optional ein Mindestbetrag."
+        },
+        "LP-03": {
+          "name": "Ausgeben und Punkte sammeln",
+          "summary": "Die Kundschaft sammelt Punkte im Verhältnis zum ausgegebenen Betrag.",
+          "example": "Beispiel: Je 1 KWD Ausgaben gibt es 10 Punkte.",
+          "needs": "Erforderlich: Punkte pro Währungseinheit."
+        },
+        "LP-04": {
+          "name": "Meilensteinprämien",
+          "summary": "Die Kundschaft schaltet Prämien frei, wenn sie Ziele für Einkäufe, Besuche oder Ausgaben erreicht.",
+          "example": "Beispiel: 20 qualifizierende Besuche abschließen, um eine Prämie freizuschalten.",
+          "needs": "Erforderlich: Zieltyp, aufsteigende Schwellenwerte und eine Prämie pro Schwelle."
+        },
+        "LP-05": {
+          "name": "Prämien für Serien",
+          "summary": "Die Kundschaft verdient eine Prämie für qualifizierende Aktivitäten an aufeinanderfolgenden Tagen oder in aufeinanderfolgenden Wochen.",
+          "example": "Beispiel: Besuche an 5 aufeinanderfolgenden Tagen.",
+          "needs": "Erforderlich: Zeitraum, Länge der Serie und eine Prämie. Es gilt die Zeitzone deines Betriebs."
+        },
+        "LP-06": {
+          "name": "Prämien zu ruhigen Zeiten",
+          "summary": "Bonuspunkte für Einkäufe in von dir gewählten ruhigen Zeiten.",
+          "example": "Beispiel: Extrapunkte zwischen 14:00 und 17:00 Uhr.",
+          "needs": "Erforderlich: Wochentage, Zeitfenster (Ortszeit des Betriebs) und ein Bonus."
+        },
+        "LP-07": {
+          "name": "Missionen und Herausforderungen",
+          "summary": "Kurze Aufgaben mit Frist und Prämie.",
+          "example": "Beispiel: 3 qualifizierende Einkäufe in 7 Tagen abschließen.",
+          "needs": "Erforderlich: Aufgabe, Zielwert, Frist und Prämie."
+        },
+        "LP-08": {
+          "name": "Produktspezifische Treueprämien",
+          "summary": "Prämien für den Kauf bestimmter Produkte.",
+          "example": "Beispiel: 5 Backwaren kaufen und eine Prämie erhalten.",
+          "needs": "Dafür sind verifizierte Kaufdaten pro Artikel nötig, die noch nicht vorliegen."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Ich bestätige",
+        "retire": "Ich bestätige",
+        "activate-existing": "Ich bestätige"
+      },
+      "activation": {
+        "title": "Vor der Aktivierung",
+        "keeps": "Das bleibt erhalten: der Punktestand aller Kunden, frühere Transaktionen, verdiente Prämien, Stufen und der Verlauf früherer Programme.",
+        "changes": "Das ändert sich: Ab der Aktivierung gelten die Regeln dieses Programms für neue Einkäufe und Besuche. Bisherige Gutschriften bleiben unverändert.",
+        "consent": "Der Fortschritt im vorherigen Programm bleibt erhalten, wird aber nicht umgewandelt (Stempel werden nicht zu Punkten). Kunden treten beim nächsten qualifizierenden Vorgang im Rahmen ihrer bestehenden Einwilligung dem neuen Programm bei.",
+        "replaces": "Dieses Programm ersetzt das aktive Programm: {name}.",
+        "confirm": "Ich habe verstanden und möchte dieses Programm aktivieren.",
+        "ownerOnly": "Nur der Geschäftsinhaber kann ein Programm aktivieren, pausieren oder wechseln."
+      },
+      "saved": {
+        "draft": "Entwurf gespeichert.",
+        "activated": "Programm aktiviert.",
+        "paused": "Programm pausiert. Kunden sammeln erst wieder etwas, wenn ein Programm aktiv ist.",
+        "retired": "Programm endgültig eingestellt."
+      },
+      "preview": {
+        "title": "Das sehen Kunden",
+        "purchase": "Einkauf",
+        "earns": "Gutschrift",
+        "points": "{count, plural, one {# Punkt} other {# Punkte}}",
+        "notQualifying": "Erfüllt die Bedingungen nicht",
+        "note": "Für diese Vorschau gelten dieselben Regeln wie an der Kasse.",
+        "lines": {
+          "lp01": "Eine volle Karte mit {n} Stempeln bringt die Prämie.",
+          "lp04_purchases": "Nach {n} Einkäufen wird eine Prämie freigeschaltet.",
+          "lp04_visits": "Nach {n} Besuchen wird eine Prämie freigeschaltet.",
+          "lp04_spend": "Nach Ausgaben von {n} wird eine Prämie freigeschaltet.",
+          "lp05_day": "{n} Tage in Folge bringen die Prämie.",
+          "lp05_week": "{n} Wochen in Folge bringen die Prämie.",
+          "lp06": "An {days} ausgewählten Tagen gibt es zwischen {start} und {end} einen Bonus.",
+          "lp07": "Mission {name}: Erreichen Sie {target} innerhalb von {days} Tagen."
+        }
       }
     }
   },

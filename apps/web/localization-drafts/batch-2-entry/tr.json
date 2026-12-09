@@ -1406,6 +1406,325 @@
         "cardUpdated": "Müşteri kartı güncellendi.",
         "cardPending": "Müşteri kartı yakında güncellenecek.",
         "done": "Tamam"
+      },
+      "title": "Sadakat",
+      "subnav": {
+        "accounts": "Hesaplar",
+        "tiers": "Seviyeler",
+        "rewards": "Ödüller",
+        "redeem": "Ödül kullanımını onayla",
+        "settings": "Ayarlar",
+        "navigationLabel": "Sadakat bölümleri",
+        "customerQr": "Müşteri QR kodu",
+        "settlements": "İlişkilendirilmemiş ödüllerin mutabakatı",
+        "programme": "Program",
+        "purchases": "Satın almalar",
+        "card": "Kart",
+        "customers": "Müşteriler",
+        "automation": "Otomasyon",
+        "kiosks": "Kiosklar",
+        "segments": "Müşteri segmentleri",
+        "analytics": "Analizler",
+        "communications": "İletişim",
+        "integrations": "Entegrasyonlar",
+        "cashiers": "Kasiyerler"
+      },
+      "accounts": {
+        "emptyTitle": "Henüz sadakat üyesi yok",
+        "emptyDescription": "Şubenin QR koduyla giriş yapan müşteriler burada görünür.",
+        "visits": "{count, plural, one {# ziyaret} other {# ziyaret}}",
+        "lastVisit": "Son ziyaret: {date}",
+        "noVisits": "Henüz ziyaret yok",
+        "suspended": "Askıya alındı",
+        "message": "Mesaj gönder",
+        "description": "Müşteri sadakat hesaplarını ve bu işletmeye ait puanları yönetin.",
+        "sectionLabel": "Sadakat hesapları",
+        "shownOnPage": "{count, plural, one {Bu sayfada # hesap} other {Bu sayfada # hesap}}",
+        "pointsLabel": "İşletmenin sadakat puanları"
+      },
+      "accountDialog": {
+        "manageTrigger": "Yönet",
+        "description": "Satın almayı kaydedin veya puanları elle düzeltin.",
+        "purchaseTab": "Satın alma",
+        "adjustTab": "Puanları düzelt",
+        "purchaseAmountLabel": "Satın alma tutarı",
+        "recording": "Kaydediliyor…",
+        "recordPurchase": "Satın almayı kaydet",
+        "pointsLabel": "Puan (düşmek için negatif sayı girin)",
+        "reasonLabel": "Gerekçe (isteğe bağlı)",
+        "saving": "Değişiklik kaydediliyor…",
+        "saveAdjustment": "Düzeltmeyi kaydet"
+      },
+      "settings": {
+        "sectionTitle": "Puan kazanma oranları",
+        "sectionDescription": "Müşterilerin bu işletmede nasıl puan kazandığını belirler. Değişiklikler yalnızca gelecekteki işlemler için geçerlidir.",
+        "pointsPerCheckinLabel": "Her ziyaret kaydı başına puan",
+        "pointsPerCurrencyLabel": "Harcanan her {currency} için puan",
+        "referralBonusLabel": "Tavsiye bonusu",
+        "birthdayBonusLabel": "Doğum günü bonusu",
+        "saved": "Ayarlar kaydedildi.",
+        "saving": "Kaydediliyor…",
+        "save": "Ayarları kaydet"
+      },
+      "tiers": {
+        "newButton": "Yeni seviye",
+        "emptyTitle": "Henüz seviye yok",
+        "emptyDescription": "Seviyeler, belirli puan eşiklerine ulaşan müşterileri ödüllendirir. Örneğin 100 puanda Gümüş, 500 puanda Altın.",
+        "minPoints": "{points}+ puan",
+        "editButton": "Düzenle"
+      },
+      "tierForm": {
+        "titleEdit": "Seviyeyi düzenle",
+        "titleNew": "Yeni seviye",
+        "descriptionEdit": "{name} seviyesini güncelleyin.",
+        "descriptionNew": "Müşterilerin puan kazanarak ulaşabileceği bir sadakat seviyesi ekleyin.",
+        "nameLabel": "Ad",
+        "minPointsLabel": "En az puan",
+        "benefitsLabel": "Avantajlar (isteğe bağlı)",
+        "cancel": "İptal",
+        "saving": "Kaydediliyor…",
+        "saveChanges": "Değişiklikleri kaydet",
+        "create": "Seviye oluştur"
+      },
+      "deleteTier": {
+        "button": "Sil",
+        "confirm": "“{name}” seviyesi silinsin mi? Bu işlem geri alınamaz.",
+        "failedAlert": "Bu seviye silinemedi. Tekrar deneyin."
+      },
+      "rewards": {
+        "newButton": "Yeni ödül",
+        "emptyTitle": "Henüz ödül yok",
+        "emptyDescription": "Müşterilerin puanlarını kullanarak alabileceği ödüller ekleyin; örneğin ücretsiz bir ürün veya indirim.",
+        "active": "Etkin",
+        "inactive": "Devre dışı",
+        "paused": "Duraklatıldı",
+        "pointsCost": "{points} puan",
+        "editButton": "Düzenle"
+      },
+      "rewardActions": {
+        "deactivate": "Devre dışı bırak",
+        "activate": "Etkinleştir",
+        "resume": "Sürdür",
+        "delete": "Sil",
+        "deleteConfirm": "Bu ödül silinsin mi? Bu işlem geri alınamaz.",
+        "deleteFailedAlert": "Bu ödül silinemedi. Tekrar deneyin."
+      },
+      "rewardForm": {
+        "titleEdit": "Ödülü düzenle",
+        "titleNew": "Yeni ödül",
+        "descriptionEdit": "{name} ödülünü güncelleyin.",
+        "descriptionNew": "Müşterilerin puanlarını kullanarak alabileceği bir ödül ekleyin.",
+        "nameLabel": "Ödül adı",
+        "namePlaceholder": "Ücretsiz kahve",
+        "descriptionLabel": "Açıklama (isteğe bağlı)",
+        "pointsCostLabel": "Gerekli puan",
+        "branchIdLabel": "Şube",
+        "branchIdAllOption": "Tüm şubeler",
+        "typeLabel": "Ödül türü",
+        "typePoints": "Puan",
+        "typeDiscount": "İndirim",
+        "typeFreeItem": "Ücretsiz ürün",
+        "typeVoucher": "Kupon",
+        "rewardValueLabel": "Ödül değeri",
+        "startDateLabel": "Başlangıç tarihi",
+        "expiryDateLabel": "Son geçerlilik tarihi",
+        "statusLabel": "Durum",
+        "maxRewardsPerDayLabel": "Günlük en fazla kullanım sayısı",
+        "maxBudgetLabel": "Bütçe üst sınırı",
+        "limitPerLabel": "Ödül kullanım sınırı",
+        "limitPerNoneOption": "Sınır yok",
+        "limitPerReceipt": "Fiş başına bir kez",
+        "limitPerVisit": "Ziyaret başına bir kez",
+        "limitPerPeriod": "Dönem başına bir kez",
+        "limitPerEnforcementHint": "Ziyaret ve dönem başına sınırlar şu anda uygulanıyor. Fiş başına sınırlar kaydediliyor ancak henüz uygulanmıyor.",
+        "limitPeriodDaysLabel": "Dönem uzunluğu (gün)",
+        "cooldownSecondsLabel": "İki ödül kullanımı arasındaki bekleme süresi (saniye)",
+        "minCommentLengthLabel": "En kısa yorum uzunluğu",
+        "minCommentLengthHint": "Bu, daha ayrıntılı yorumları teşvik eder; yazanın kimliğini kanıtlamaz. Geri bildirim anonim gönderildiği için kimin yazdığını doğrulayamaz.",
+        "requireVisitVerificationLabel": "Ziyaret doğrulamasını zorunlu kıl",
+        "cancel": "İptal",
+        "saving": "Kaydediliyor…",
+        "saveChanges": "Değişiklikleri kaydet",
+        "create": "Ödül oluştur"
+      },
+      "campaignDashboard": {
+        "backLink": "← Ödüllere dön",
+        "viewButton": "Gösterge paneli",
+        "budgetHeading": "Bütçe",
+        "budgetUsedOf": "{total} tutarın {used} kadarı kullanıldı",
+        "budgetUsedNoCap": "{used} kullanıldı (bütçe sınırı belirlenmedi)",
+        "budgetNotApplicable": "Bu ödül türünde izlenecek bir parasal değer yok.",
+        "outstandingLiabilityLabel": "Karşılanmamış yükümlülük",
+        "activityHeading": "Etkinlik",
+        "outstanding": "Henüz kullanılmadı",
+        "redeemed": "Kullanıldı",
+        "redemptionRateLabel": "Kullanım oranı",
+        "redemptionRateNoData": "Henüz kullanılan ödül yok",
+        "scopeHeading": "Kapsam",
+        "scopeOneBranch": "Yalnızca {branchName} şubesinde",
+        "scopeAllBranches": "Tüm şubeler",
+        "termsHeading": "Koşullar",
+        "termsNone": "Herhangi bir kısıtlama belirlenmedi.",
+        "termValidWindow": "{start} ile {end} arasında geçerli",
+        "termValidFrom": "{start} tarihinden itibaren geçerli",
+        "termValidUntil": "{end} tarihine kadar geçerli",
+        "termLimitPerReceipt": "Belirlenen sınır: fiş başına bir kez (henüz uygulanmıyor)",
+        "termLimitPerVisit": "Ziyaret başına bir kez",
+        "termLimitPerPeriod": "Her {days} günlük dönemde bir kez",
+        "termCooldown": "İki kullanım arasında {seconds} saniye bekleme",
+        "termMaxPerDay": "Günde en fazla {count} kullanım",
+        "previewHeading": "Müşteri görünümü önizlemesi"
+      }
+    },
+    "programmes": {
+      "title": "Sadakat programı",
+      "subtitle": "Müşterilerinizin nasıl kazanacağını belirleyin. Tek bir ana program seçip yapılandırın ve gerektiğinde değiştirin.",
+      "setup": {
+        "title": "Sadakat programınızı seçin",
+        "intro": "Müşterilerin işletmenizde nasıl kazanacağını seçin. Daha sonra değiştirebilirsiniz.",
+        "later": "Daha sonra yapılandır",
+        "laterNote": "Müşteriler yine katılabilir, ancak bir programı etkinleştirene kadar kazanım elde edemezler."
+      },
+      "none": {
+        "title": "Etkin sadakat programı yok",
+        "body": "Müşteriler katılabilir ve hizmet alabilir, ancak aşağıdaki programlardan biri etkinleştirilene kadar kazanım elde edemezler."
+      },
+      "choose": {
+        "title": "Bir program seçin",
+        "body": "Yapılandırmak için bir program seçin. Etkinleştirmeyi onaylayana kadar hiçbir şey başlamaz."
+      },
+      "switch": {
+        "title": "Programı değiştir",
+        "body": "Hazırlamak için başka bir program seçin. Yalnızca etkinleştirmesini onayladığınızda mevcut programın yerini alır."
+      },
+      "configure": {
+        "title": "Programı yapılandır"
+      },
+      "cards": {
+        "title": "Sadakat programları",
+        "current": "Mevcut",
+        "unavailable": "Kullanılamıyor",
+        "select": "Seç",
+        "edit": "Düzenle",
+        "reason": {
+          "IN_DEVELOPMENT": "Henüz kullanılamıyor: bu program geliştiriliyor.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Henüz kullanılamıyor: doğrulanmış ürün bazlı satın alma verisi gerekiyor; platform bu veriyi henüz toplamıyor.",
+          "NEEDS_OWNER_DECISION": "Henüz kullanılamıyor: önce platformun kararı gerekiyor."
+        }
+      },
+      "status": {
+        "draft": "Taslak",
+        "validated": "Doğrulandı",
+        "active": "Etkin",
+        "inactive": "Duraklatıldı",
+        "retired": "Kalıcı olarak sonlandırıldı"
+      },
+      "active": {
+        "version": "Yapılandırma sürümü",
+        "since": "Etkinleştirme tarihi",
+        "legacy": "Mevcut kazanım kuralları",
+        "legacyNote": "Bu program, işletmenizin mevcut kazanım kurallarını korur. Değişiklik yaptığınızda yalnızca sonraki alışverişlerde geçerli olan yeni bir sürüm oluşturulur.",
+        "edit": "Yapılandırmayı düzenle"
+      },
+      "others": {
+        "title": "Diğer programlar"
+      },
+      "actions": {
+        "preview": "Önizle",
+        "saveDraft": "Taslağı kaydet",
+        "activate": "Doğrula ve etkinleştir",
+        "working": "İşleniyor…",
+        "pause": "Programı duraklat",
+        "resume": "Sürdür",
+        "retire": "Kalıcı olarak sonlandır"
+      },
+      "types": {
+        "LP-01": {
+          "name": "X alana Y ücretsiz",
+          "summary": "Müşteriler her uygun alışverişte bir damga kazanır. Kart tamamlandığında ücretsiz bir ürün alırlar.",
+          "example": "Örnek: 4 kahve alın, 5. kahve ücretsiz olsun.",
+          "needs": "Gerekenler: kart başına damga sayısı, ücretsiz ürün ödülü ve damgaların geçerlilik kuralları."
+        },
+        "LP-02": {
+          "name": "Alışveriş başına sabit puan",
+          "summary": "Tutar ne olursa olsun, her uygun alışveriş aynı sayıda puan kazandırır.",
+          "example": "Örnek: her uygun alışveriş 10 puan kazandırır.",
+          "needs": "Gerekenler: alışveriş başına puan ve isteğe bağlı asgari tutar."
+        },
+        "LP-03": {
+          "name": "Harca ve puan kazan",
+          "summary": "Müşteriler harcadıkları tutarla orantılı puan kazanır.",
+          "example": "Örnek: harcanan her 1 KWD, 10 puan kazandırır.",
+          "needs": "Gerekenler: para birimi başına puan."
+        },
+        "LP-04": {
+          "name": "Hedef ödülleri",
+          "summary": "Müşteriler alışveriş, ziyaret veya harcama hedeflerine ulaştıklarında ödüllere erişir.",
+          "example": "Örnek: bir ödüle erişmek için 20 uygun ziyaret tamamlayın.",
+          "needs": "Gerekenler: hedef türü, artan eşikler ve her eşik için bir ödül."
+        },
+        "LP-05": {
+          "name": "Seri ödülleri",
+          "summary": "Müşteriler art arda günlerde veya haftalarda uygun etkinlikleri tamamlayarak ödül kazanır.",
+          "example": "Örnek: art arda 5 gün ziyaret edin.",
+          "needs": "Gerekenler: dönem, art arda kaç gün veya hafta olduğu ve bir ödül. İşletmenizin saat dilimi kullanılır."
+        },
+        "LP-06": {
+          "name": "Sakin saat ödülleri",
+          "summary": "Seçtiğiniz sakin saatlerde yapılan alışverişlere bonus puan.",
+          "example": "Örnek: 14:00 ile 17:00 arasında ek puan.",
+          "needs": "Gerekenler: haftanın günleri, saat aralıkları (işletmenin yerel saati) ve bonus."
+        },
+        "LP-07": {
+          "name": "Görevler ve meydan okumalar",
+          "summary": "Son tarihi ve ödülü olan kısa süreli görevler.",
+          "example": "Örnek: 7 gün içinde 3 uygun alışveriş tamamlayın.",
+          "needs": "Gerekenler: amaç, hedef, son tarih ve ödül."
+        },
+        "LP-08": {
+          "name": "Ürüne özel sadakat",
+          "summary": "Belirli ürünleri satın alma karşılığında ödüller.",
+          "example": "Örnek: ödül kazanmak için 5 fırın ürünü alın.",
+          "needs": "Ürün bazında doğrulanmış satın alma verileri gerekiyor; bu veriler henüz mevcut değil."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Onaylıyorum",
+        "retire": "Onaylıyorum",
+        "activate-existing": "Onaylıyorum"
+      },
+      "activation": {
+        "title": "Etkinleştirmeden önce",
+        "keeps": "Korunanlar: Her müşterinin puan bakiyesi, geçmiş işlemleri, kazanılmış ödülleri, seviyeleri ve önceki programların geçmişi.",
+        "changes": "Değişenler: Etkinleştirdiğiniz andan itibaren yeni alışverişler ve ziyaretler bu programa göre işlenir. Geçmiş kazanımlar hiçbir zaman değiştirilmez.",
+        "consent": "Önceki programdaki ilerleme saklanır ancak dönüştürülmez (damgalar puana dönüşmez). Müşteriler mevcut onaylarının kapsamında, koşulları karşılayan bir sonraki işlemleriyle yeni programa katılır.",
+        "replaces": "Bu program, etkin programın ({name}) yerini alacak.",
+        "confirm": "Anladım ve bu programı etkinleştirmek istiyorum.",
+        "ownerOnly": "Programı yalnızca işletme sahibi etkinleştirebilir, duraklatabilir veya değiştirebilir."
+      },
+      "saved": {
+        "draft": "Taslak kaydedildi.",
+        "activated": "Program etkinleştirildi.",
+        "paused": "Program duraklatıldı. Bir program etkin olana kadar müşteriler kazanım elde edemez.",
+        "retired": "Program kalıcı olarak sonlandırıldı."
+      },
+      "preview": {
+        "title": "Müşterilerin görecekleri",
+        "purchase": "Alışveriş",
+        "earns": "Kazanım",
+        "points": "{count, plural, one {# puan} other {# puan}}",
+        "notQualifying": "Koşulları karşılamıyor",
+        "note": "Bu önizlemede kasadaki kurallar uygulanır.",
+        "lines": {
+          "lp01": "{n} damgalık kart tamamlanınca ödül kazanılır.",
+          "lp04_purchases": "{n} alışverişten sonra ödül açılır.",
+          "lp04_visits": "{n} ziyaretten sonra ödül açılır.",
+          "lp04_spend": "{n} harcama yapıldıktan sonra ödül açılır.",
+          "lp05_day": "Arka arkaya {n} gün tamamlanınca ödül kazanılır.",
+          "lp05_week": "Arka arkaya {n} hafta tamamlanınca ödül kazanılır.",
+          "lp06": "Seçilen {days} günde {start} ile {end} arasında bonus.",
+          "lp07": "Görev {name}: {days} gün içinde {target} hedefine ulaşın."
+        }
       }
     }
   },

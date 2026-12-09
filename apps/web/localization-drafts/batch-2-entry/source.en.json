@@ -1406,6 +1406,325 @@
         "cardUpdated": "Customer card updated.",
         "cardPending": "Customer card will be updated soon.",
         "done": "Done"
+      },
+      "title": "Loyalty",
+      "subnav": {
+        "accounts": "Accounts",
+        "tiers": "Tiers",
+        "rewards": "Rewards",
+        "redeem": "Confirm redemption",
+        "settings": "Settings",
+        "navigationLabel": "Loyalty sections",
+        "customerQr": "Customer QR",
+        "settlements": "Orphan settlement",
+        "programme": "Programme",
+        "purchases": "Purchases",
+        "card": "Card",
+        "customers": "Customers",
+        "automation": "Automation",
+        "kiosks": "Kiosks",
+        "segments": "Segments",
+        "analytics": "Analytics",
+        "communications": "Communications",
+        "integrations": "Integrations",
+        "cashiers": "Cashiers"
+      },
+      "accounts": {
+        "emptyTitle": "No loyalty members yet",
+        "emptyDescription": "Customers who check in via a branch's QR code will appear here.",
+        "visits": "{count, plural, one {# visit} other {# visits}}",
+        "lastVisit": "Last visit {date}",
+        "noVisits": "No visits yet",
+        "suspended": "Suspended",
+        "message": "Message",
+        "description": "Manage customer loyalty accounts and business-specific points.",
+        "sectionLabel": "Loyalty accounts",
+        "shownOnPage": "{count, plural, one {# account on this page} other {# accounts on this page}}",
+        "pointsLabel": "Business loyalty points"
+      },
+      "accountDialog": {
+        "manageTrigger": "Manage",
+        "description": "Record a purchase or make a manual points adjustment.",
+        "purchaseTab": "Purchase",
+        "adjustTab": "Adjust",
+        "purchaseAmountLabel": "Purchase amount",
+        "recording": "Recording…",
+        "recordPurchase": "Record purchase",
+        "pointsLabel": "Points (negative to deduct)",
+        "reasonLabel": "Reason (optional)",
+        "saving": "Saving…",
+        "saveAdjustment": "Save adjustment"
+      },
+      "settings": {
+        "sectionTitle": "Earning rates",
+        "sectionDescription": "How customers earn points at this business. Changes apply to future activity only.",
+        "pointsPerCheckinLabel": "Points per check-in",
+        "pointsPerCurrencyLabel": "Points per {currency} spent",
+        "referralBonusLabel": "Referral bonus",
+        "birthdayBonusLabel": "Birthday bonus",
+        "saved": "Settings saved.",
+        "saving": "Saving…",
+        "save": "Save settings"
+      },
+      "tiers": {
+        "newButton": "New tier",
+        "emptyTitle": "No tiers yet",
+        "emptyDescription": "Tiers reward customers who cross a points threshold -- e.g. Silver at 100 pts, Gold at 500.",
+        "minPoints": "{points}+ pts",
+        "editButton": "Edit"
+      },
+      "tierForm": {
+        "titleEdit": "Edit tier",
+        "titleNew": "New tier",
+        "descriptionEdit": "Update {name}.",
+        "descriptionNew": "Add a loyalty tier customers unlock by earning points.",
+        "nameLabel": "Name",
+        "minPointsLabel": "Minimum points",
+        "benefitsLabel": "Benefits (optional)",
+        "cancel": "Cancel",
+        "saving": "Saving…",
+        "saveChanges": "Save changes",
+        "create": "Create tier"
+      },
+      "deleteTier": {
+        "button": "Delete",
+        "confirm": "Delete the \"{name}\" tier? This cannot be undone.",
+        "failedAlert": "Could not delete this tier. Please try again."
+      },
+      "rewards": {
+        "newButton": "New reward",
+        "emptyTitle": "No rewards yet",
+        "emptyDescription": "Add rewards customers can redeem with points -- a free item, a discount, etc.",
+        "active": "Active",
+        "inactive": "Inactive",
+        "paused": "Paused",
+        "pointsCost": "{points} pts",
+        "editButton": "Edit"
+      },
+      "rewardActions": {
+        "deactivate": "Deactivate",
+        "activate": "Activate",
+        "resume": "Resume",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this reward? This cannot be undone.",
+        "deleteFailedAlert": "Could not delete this reward. Please try again."
+      },
+      "rewardForm": {
+        "titleEdit": "Edit reward",
+        "titleNew": "New reward",
+        "descriptionEdit": "Update {name}.",
+        "descriptionNew": "Add a reward customers can redeem with points.",
+        "nameLabel": "Name",
+        "namePlaceholder": "Free coffee",
+        "descriptionLabel": "Description (optional)",
+        "pointsCostLabel": "Points cost",
+        "branchIdLabel": "Branch",
+        "branchIdAllOption": "All branches",
+        "typeLabel": "Reward type",
+        "typePoints": "Points",
+        "typeDiscount": "Discount",
+        "typeFreeItem": "Free item",
+        "typeVoucher": "Voucher",
+        "rewardValueLabel": "Reward value",
+        "startDateLabel": "Start date",
+        "expiryDateLabel": "Expiry date",
+        "statusLabel": "Status",
+        "maxRewardsPerDayLabel": "Max redemptions per day",
+        "maxBudgetLabel": "Budget cap",
+        "limitPerLabel": "Redemption limit",
+        "limitPerNoneOption": "No limit",
+        "limitPerReceipt": "Once per receipt",
+        "limitPerVisit": "Once per visit",
+        "limitPerPeriod": "Once per period",
+        "limitPerEnforcementHint": "Per-visit and period limits are enforced today -- per-receipt limits are saved but not yet applied.",
+        "limitPeriodDaysLabel": "Period length (days)",
+        "cooldownSecondsLabel": "Cooldown between redemptions (seconds)",
+        "minCommentLengthLabel": "Minimum comment length",
+        "minCommentLengthHint": "A content nudge, not proof of authorship -- feedback is submitted anonymously, so this can't verify who wrote it.",
+        "requireVisitVerificationLabel": "Require visit verification",
+        "cancel": "Cancel",
+        "saving": "Saving…",
+        "saveChanges": "Save changes",
+        "create": "Create reward"
+      },
+      "campaignDashboard": {
+        "backLink": "← Back to rewards",
+        "viewButton": "Dashboard",
+        "budgetHeading": "Budget",
+        "budgetUsedOf": "{used} of {total} used",
+        "budgetUsedNoCap": "{used} used (no budget cap set)",
+        "budgetNotApplicable": "This reward type has no monetary value to track.",
+        "outstandingLiabilityLabel": "Outstanding liability",
+        "activityHeading": "Activity",
+        "outstanding": "Outstanding",
+        "redeemed": "Redeemed",
+        "redemptionRateLabel": "Redemption rate",
+        "redemptionRateNoData": "No redemptions yet",
+        "scopeHeading": "Scope",
+        "scopeOneBranch": "Limited to {branchName}",
+        "scopeAllBranches": "All branches",
+        "termsHeading": "Terms",
+        "termsNone": "No restrictions configured.",
+        "termValidWindow": "Valid {start} – {end}",
+        "termValidFrom": "Valid from {start}",
+        "termValidUntil": "Valid until {end}",
+        "termLimitPerReceipt": "Limit one per receipt",
+        "termLimitPerVisit": "Limit one per visit",
+        "termLimitPerPeriod": "Limit one per {days}-day period",
+        "termCooldown": "{seconds}s cooldown between redemptions",
+        "termMaxPerDay": "Max {count} redemptions per day",
+        "previewHeading": "Customer preview"
+      }
+    },
+    "programmes": {
+      "title": "Loyalty programme",
+      "subtitle": "How your customers earn. Choose one primary programme, configure it and switch it when you need to.",
+      "setup": {
+        "title": "Choose your loyalty programme",
+        "intro": "Pick how customers earn at your business. You can change it later.",
+        "later": "Configure later",
+        "laterNote": "Customers can still join, but they earn nothing until you activate a programme."
+      },
+      "none": {
+        "title": "No loyalty programme is active",
+        "body": "Customers can join and be served, but they earn nothing until you activate a programme below."
+      },
+      "choose": {
+        "title": "Choose a programme",
+        "body": "Select a programme to configure it. Nothing starts until you confirm the activation."
+      },
+      "switch": {
+        "title": "Switch programme",
+        "body": "Pick a different programme to prepare it. It only replaces the current one when you confirm its activation."
+      },
+      "configure": {
+        "title": "Configure the programme"
+      },
+      "cards": {
+        "title": "Loyalty programmes",
+        "current": "Current",
+        "unavailable": "Not available",
+        "select": "Select",
+        "edit": "Edit",
+        "reason": {
+          "IN_DEVELOPMENT": "Not available yet: this programme is still being built.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Not available yet: it needs verified item-level purchase data, which the platform does not capture yet.",
+          "NEEDS_OWNER_DECISION": "Not available yet: it needs a platform decision first."
+        }
+      },
+      "status": {
+        "draft": "Draft",
+        "validated": "Validated",
+        "active": "Active",
+        "inactive": "Paused",
+        "retired": "Retired"
+      },
+      "active": {
+        "version": "Configuration version",
+        "since": "Active since",
+        "legacy": "Existing earning rules",
+        "legacyNote": "This programme reproduces the earning your business already had. Changing it creates a new version that applies only to future purchases.",
+        "edit": "Edit configuration"
+      },
+      "others": {
+        "title": "Other programmes"
+      },
+      "actions": {
+        "preview": "Preview",
+        "saveDraft": "Save draft",
+        "activate": "Validate and activate",
+        "working": "Working…",
+        "pause": "Pause programme",
+        "resume": "Resume",
+        "retire": "Retire"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Buy X, get Y free",
+          "summary": "Customers collect a stamp for each eligible purchase; a completed card earns a free item.",
+          "example": "Example: buy 4 coffees and the 5th is free.",
+          "needs": "Needs: stamps per card, a free-item reward and how stamps expire."
+        },
+        "LP-02": {
+          "name": "Fixed points per purchase",
+          "summary": "Every qualifying purchase earns the same number of points, whatever it costs.",
+          "example": "Example: every qualifying purchase earns 10 points.",
+          "needs": "Needs: points per purchase and an optional minimum amount."
+        },
+        "LP-03": {
+          "name": "Spend and earn",
+          "summary": "Customers earn points in proportion to what they spend.",
+          "example": "Example: every 1 KWD spent earns 10 points.",
+          "needs": "Needs: points per currency unit."
+        },
+        "LP-04": {
+          "name": "Milestone rewards",
+          "summary": "Customers unlock rewards when they reach purchase, visit or spending milestones.",
+          "example": "Example: complete 20 qualifying visits to unlock a reward.",
+          "needs": "Needs: a milestone type, ascending thresholds and a reward for each."
+        },
+        "LP-05": {
+          "name": "Streak rewards",
+          "summary": "Customers earn a reward for qualifying activity in consecutive days or weeks.",
+          "example": "Example: visit on five consecutive days.",
+          "needs": "Needs: the period, how many in a row and a reward. Uses your business timezone."
+        },
+        "LP-06": {
+          "name": "Off-peak rewards",
+          "summary": "Bonus points for purchases made in the quiet times you choose.",
+          "example": "Example: extra points between 2 PM and 5 PM.",
+          "needs": "Needs: weekdays, time windows (business local time) and a bonus."
+        },
+        "LP-07": {
+          "name": "Missions and challenges",
+          "summary": "Short challenges with a deadline and a reward.",
+          "example": "Example: complete 3 qualifying purchases within 7 days.",
+          "needs": "Needs: an objective, a target, a deadline and a reward."
+        },
+        "LP-08": {
+          "name": "Product-specific loyalty",
+          "summary": "Rewards for buying specific products.",
+          "example": "Example: buy five bakery products to earn a reward.",
+          "needs": "Needs verified item-level purchase data, which is not available yet."
+        }
+      },
+      "confirmLabel": {
+        "pause": "I confirm",
+        "retire": "I confirm",
+        "activate-existing": "I confirm"
+      },
+      "activation": {
+        "title": "Before you activate",
+        "keeps": "What stays: every customer's points balance, past transactions, earned rewards, tiers and the history of earlier programmes.",
+        "changes": "What changes: new purchases and visits follow this programme from the moment you activate it. Past earnings are never rewritten.",
+        "consent": "Progress from the previous programme is kept but not converted (stamps do not become points). Customers join the new programme with their next qualifying activity, within their existing consent.",
+        "replaces": "This will replace the active programme: {name}.",
+        "confirm": "I understand and want to activate this programme.",
+        "ownerOnly": "Only the business Owner can activate, pause or switch the programme."
+      },
+      "saved": {
+        "draft": "Draft saved.",
+        "activated": "Programme activated.",
+        "paused": "Programme paused. Customers earn nothing until one is active.",
+        "retired": "Programme retired."
+      },
+      "preview": {
+        "title": "What customers will see",
+        "purchase": "Purchase",
+        "earns": "Earns",
+        "points": "{count, plural, one {# point} other {# points}}",
+        "notQualifying": "Does not qualify",
+        "note": "This preview uses the same rules as the till.",
+        "lines": {
+          "lp01": "A card of {n} stamps earns the reward.",
+          "lp04_purchases": "After {n} purchases a reward unlocks.",
+          "lp04_visits": "After {n} visits a reward unlocks.",
+          "lp04_spend": "After spending {n} a reward unlocks.",
+          "lp05_day": "{n} days in a row earns the reward.",
+          "lp05_week": "{n} weeks in a row earns the reward.",
+          "lp06": "Bonus between {start} and {end} on {days} selected days.",
+          "lp07": "Mission {name}: reach {target} within {days} days."
+        }
       }
     }
   },

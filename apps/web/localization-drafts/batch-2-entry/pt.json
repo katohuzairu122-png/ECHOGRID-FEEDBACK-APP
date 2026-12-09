@@ -1406,6 +1406,325 @@
         "cardUpdated": "Cartão do cliente atualizado.",
         "cardPending": "O cartão do cliente será atualizado em breve.",
         "done": "Concluído"
+      },
+      "title": "Fidelidade",
+      "subnav": {
+        "accounts": "Contas",
+        "tiers": "Níveis",
+        "rewards": "Recompensas",
+        "redeem": "Confirmar resgate",
+        "settings": "Configurações",
+        "navigationLabel": "Seções de fidelidade",
+        "customerQr": "Código QR do cliente",
+        "settlements": "Regularização de recompensas não vinculadas",
+        "programme": "Programa",
+        "purchases": "Compras",
+        "card": "Cartão",
+        "customers": "Clientes",
+        "automation": "Automação",
+        "kiosks": "Quiosques",
+        "segments": "Segmentos de clientes",
+        "analytics": "Análises",
+        "communications": "Comunicações",
+        "integrations": "Integrações",
+        "cashiers": "Operadores de caixa"
+      },
+      "accounts": {
+        "emptyTitle": "Ainda não há membros do programa de fidelidade",
+        "emptyDescription": "Clientes que registrarem a visita com o código QR de uma filial aparecerão aqui.",
+        "visits": "{count, plural, one {# visita} many {# visitas} other {# visitas}}",
+        "lastVisit": "Última visita: {date}",
+        "noVisits": "Ainda não há visitas",
+        "suspended": "Suspensa",
+        "message": "Enviar mensagem",
+        "description": "Gerencie as contas de fidelidade dos clientes e os pontos vinculados a esta empresa.",
+        "sectionLabel": "Contas de fidelidade",
+        "shownOnPage": "{count, plural, one {# conta nesta página} many {# contas nesta página} other {# contas nesta página}}",
+        "pointsLabel": "Pontos de fidelidade da empresa"
+      },
+      "accountDialog": {
+        "manageTrigger": "Gerenciar",
+        "description": "Registre uma compra ou ajuste os pontos manualmente.",
+        "purchaseTab": "Compra",
+        "adjustTab": "Ajustar pontos",
+        "purchaseAmountLabel": "Valor da compra",
+        "recording": "Registrando…",
+        "recordPurchase": "Registrar compra",
+        "pointsLabel": "Pontos (insira um número negativo para deduzir)",
+        "reasonLabel": "Motivo (opcional)",
+        "saving": "Salvando…",
+        "saveAdjustment": "Salvar ajuste"
+      },
+      "settings": {
+        "sectionTitle": "Taxas de acúmulo",
+        "sectionDescription": "Como os clientes ganham pontos nesta empresa. As alterações só se aplicam a atividades futuras.",
+        "pointsPerCheckinLabel": "Pontos por check-in",
+        "pointsPerCurrencyLabel": "Pontos por {currency} gasto",
+        "referralBonusLabel": "Bônus por indicação",
+        "birthdayBonusLabel": "Bônus de aniversário",
+        "saved": "Configurações salvas.",
+        "saving": "Salvando…",
+        "save": "Salvar configurações"
+      },
+      "tiers": {
+        "newButton": "Novo nível",
+        "emptyTitle": "Ainda não há níveis",
+        "emptyDescription": "Os níveis recompensam clientes que atingem uma pontuação mínima, como Prata aos 100 pontos e Ouro aos 500.",
+        "minPoints": "{points}+ pontos",
+        "editButton": "Editar"
+      },
+      "tierForm": {
+        "titleEdit": "Editar nível",
+        "titleNew": "Novo nível",
+        "descriptionEdit": "Atualize o nível “{name}”.",
+        "descriptionNew": "Adicione um nível de fidelidade que os clientes possam alcançar ganhando pontos.",
+        "nameLabel": "Nome",
+        "minPointsLabel": "Mínimo de pontos",
+        "benefitsLabel": "Benefícios (opcional)",
+        "cancel": "Cancelar",
+        "saving": "Salvando…",
+        "saveChanges": "Salvar alterações",
+        "create": "Criar nível"
+      },
+      "deleteTier": {
+        "button": "Excluir",
+        "confirm": "Excluir o nível “{name}”? Não é possível desfazer esta ação.",
+        "failedAlert": "Não foi possível excluir este nível. Tente novamente."
+      },
+      "rewards": {
+        "newButton": "Nova recompensa",
+        "emptyTitle": "Ainda não há recompensas",
+        "emptyDescription": "Adicione recompensas que os clientes possam resgatar com pontos, como um item grátis ou um desconto.",
+        "active": "Ativa",
+        "inactive": "Inativa",
+        "paused": "Pausada",
+        "pointsCost": "{points} pontos",
+        "editButton": "Editar"
+      },
+      "rewardActions": {
+        "deactivate": "Desativar",
+        "activate": "Ativar",
+        "resume": "Retomar",
+        "delete": "Excluir",
+        "deleteConfirm": "Excluir esta recompensa? Não é possível desfazer esta ação.",
+        "deleteFailedAlert": "Não foi possível excluir esta recompensa. Tente novamente."
+      },
+      "rewardForm": {
+        "titleEdit": "Editar recompensa",
+        "titleNew": "Nova recompensa",
+        "descriptionEdit": "Atualize a recompensa “{name}”.",
+        "descriptionNew": "Adicione uma recompensa que os clientes possam resgatar com pontos.",
+        "nameLabel": "Nome da recompensa",
+        "namePlaceholder": "Café grátis",
+        "descriptionLabel": "Descrição (opcional)",
+        "pointsCostLabel": "Pontos necessários",
+        "branchIdLabel": "Unidade",
+        "branchIdAllOption": "Todas as unidades",
+        "typeLabel": "Tipo de recompensa",
+        "typePoints": "Pontos",
+        "typeDiscount": "Desconto",
+        "typeFreeItem": "Item grátis",
+        "typeVoucher": "Vale",
+        "rewardValueLabel": "Valor da recompensa",
+        "startDateLabel": "Data de início",
+        "expiryDateLabel": "Data de validade",
+        "statusLabel": "Situação",
+        "maxRewardsPerDayLabel": "Máximo de resgates por dia",
+        "maxBudgetLabel": "Teto de orçamento",
+        "limitPerLabel": "Limite de resgates",
+        "limitPerNoneOption": "Sem limite",
+        "limitPerReceipt": "Uma vez por recibo",
+        "limitPerVisit": "Uma vez por visita",
+        "limitPerPeriod": "Uma vez por período",
+        "limitPerEnforcementHint": "Os limites por visita e por período já são aplicados. O limite por recibo é salvo, mas ainda não é aplicado.",
+        "limitPeriodDaysLabel": "Duração do período (dias)",
+        "cooldownSecondsLabel": "Espera entre resgates (segundos)",
+        "minCommentLengthLabel": "Tamanho mínimo do comentário",
+        "minCommentLengthHint": "Isso incentiva comentários mais detalhados, mas não prova a autoria. Como o feedback é enviado anonimamente, não é possível verificar quem o escreveu.",
+        "requireVisitVerificationLabel": "Exigir verificação da visita",
+        "cancel": "Cancelar",
+        "saving": "Salvando…",
+        "saveChanges": "Salvar alterações",
+        "create": "Criar recompensa"
+      },
+      "campaignDashboard": {
+        "backLink": "← Voltar às recompensas",
+        "viewButton": "Painel",
+        "budgetHeading": "Orçamento",
+        "budgetUsedOf": "{used} de {total} utilizados",
+        "budgetUsedNoCap": "{used} utilizados (sem teto de orçamento definido)",
+        "budgetNotApplicable": "Este tipo de recompensa não tem valor monetário a acompanhar.",
+        "outstandingLiabilityLabel": "Obrigações financeiras pendentes",
+        "activityHeading": "Atividade",
+        "outstanding": "Pendentes de resgate",
+        "redeemed": "Resgatadas",
+        "redemptionRateLabel": "Taxa de resgate",
+        "redemptionRateNoData": "Nenhum resgate até agora",
+        "scopeHeading": "Abrangência",
+        "scopeOneBranch": "Apenas na unidade {branchName}",
+        "scopeAllBranches": "Todas as unidades",
+        "termsHeading": "Condições",
+        "termsNone": "Nenhuma restrição foi configurada.",
+        "termValidWindow": "Válida de {start} até {end}",
+        "termValidFrom": "Válida a partir de {start}",
+        "termValidUntil": "Válida até {end}",
+        "termLimitPerReceipt": "Limite configurado: uma vez por recibo (ainda não é aplicado)",
+        "termLimitPerVisit": "Uma vez por visita",
+        "termLimitPerPeriod": "Uma vez a cada período de {days} dias",
+        "termCooldown": "Espera de {seconds} segundos entre resgates",
+        "termMaxPerDay": "No máximo {count} resgates por dia",
+        "previewHeading": "Prévia da visão do cliente"
+      }
+    },
+    "programmes": {
+      "title": "Programa de fidelidade",
+      "subtitle": "Defina como os clientes acumulam benefícios. Escolha um programa principal, configure-o e troque quando precisar.",
+      "setup": {
+        "title": "Escolha seu programa de fidelidade",
+        "intro": "Escolha como os clientes acumulam benefícios no seu negócio. Você pode mudar isso depois.",
+        "later": "Configurar mais tarde",
+        "laterNote": "Os clientes ainda podem participar, mas não acumulam nada até você ativar um programa."
+      },
+      "none": {
+        "title": "Nenhum programa de fidelidade ativo",
+        "body": "Os clientes podem participar e ser atendidos, mas não acumulam nada até você ativar um programa abaixo."
+      },
+      "choose": {
+        "title": "Escolha um programa",
+        "body": "Selecione um programa para configurar. Ele só começa quando você confirmar a ativação."
+      },
+      "switch": {
+        "title": "Trocar de programa",
+        "body": "Escolha outro programa para preparar. Ele só substitui o atual quando você confirmar a ativação."
+      },
+      "configure": {
+        "title": "Configurar o programa"
+      },
+      "cards": {
+        "title": "Programas de fidelidade",
+        "current": "Atual",
+        "unavailable": "Indisponível",
+        "select": "Selecionar",
+        "edit": "Editar",
+        "reason": {
+          "IN_DEVELOPMENT": "Ainda indisponível: este programa está em desenvolvimento.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Ainda indisponível: são necessários dados de compra verificados por item, que a plataforma ainda não coleta.",
+          "NEEDS_OWNER_DECISION": "Ainda indisponível: depende de uma decisão da plataforma."
+        }
+      },
+      "status": {
+        "draft": "Rascunho",
+        "validated": "Validado",
+        "active": "Ativo",
+        "inactive": "Pausado",
+        "retired": "Encerrado"
+      },
+      "active": {
+        "version": "Versão da configuração",
+        "since": "Ativo desde",
+        "legacy": "Regras atuais de acúmulo",
+        "legacyNote": "Este programa mantém as regras de acúmulo que seu negócio já usava. Alterá-lo cria uma versão que só vale para compras futuras.",
+        "edit": "Editar configuração"
+      },
+      "others": {
+        "title": "Outros programas"
+      },
+      "actions": {
+        "preview": "Prévia",
+        "saveDraft": "Salvar rascunho",
+        "activate": "Validar e ativar",
+        "working": "Processando…",
+        "pause": "Pausar programa",
+        "resume": "Retomar",
+        "retire": "Encerrar programa"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Compre X e ganhe Y grátis",
+          "summary": "Os clientes ganham um carimbo a cada compra elegível. Ao completar o cartão, ganham um item grátis.",
+          "example": "Exemplo: compre 4 cafés e ganhe o 5º grátis.",
+          "needs": "Necessário: carimbos por cartão, um item grátis como recompensa e regras de validade dos carimbos."
+        },
+        "LP-02": {
+          "name": "Pontos fixos por compra",
+          "summary": "Cada compra elegível rende a mesma quantidade de pontos, independentemente do valor.",
+          "example": "Exemplo: cada compra elegível rende 10 pontos.",
+          "needs": "Necessário: pontos por compra e um valor mínimo opcional."
+        },
+        "LP-03": {
+          "name": "Gaste e ganhe pontos",
+          "summary": "Os clientes ganham pontos na proporção do valor gasto.",
+          "example": "Exemplo: cada 1 KWD gasto rende 10 pontos.",
+          "needs": "Necessário: pontos por unidade de moeda."
+        },
+        "LP-04": {
+          "name": "Recompensas por metas",
+          "summary": "Os clientes desbloqueiam recompensas ao atingir metas de compras, visitas ou gastos.",
+          "example": "Exemplo: complete 20 visitas elegíveis para desbloquear uma recompensa.",
+          "needs": "Necessário: tipo de meta, limites crescentes e uma recompensa para cada limite."
+        },
+        "LP-05": {
+          "name": "Recompensas por sequência",
+          "summary": "Clientes ganham uma recompensa por atividades elegíveis em dias ou semanas consecutivas.",
+          "example": "Exemplo: visite em 5 dias consecutivos.",
+          "needs": "Necessário: período, tamanho da sequência e recompensa. Usa o fuso horário do seu negócio."
+        },
+        "LP-06": {
+          "name": "Recompensas em horários tranquilos",
+          "summary": "Pontos extras por compras feitas nos horários de menor movimento que você escolher.",
+          "example": "Exemplo: pontos extras das 14:00 às 17:00.",
+          "needs": "Necessário: dias da semana, faixas de horário (horário local do negócio) e bônus."
+        },
+        "LP-07": {
+          "name": "Missões e desafios",
+          "summary": "Desafios curtos com prazo e recompensa.",
+          "example": "Exemplo: complete 3 compras elegíveis em até 7 dias.",
+          "needs": "Necessário: objetivo, meta, prazo e recompensa."
+        },
+        "LP-08": {
+          "name": "Fidelidade por produto",
+          "summary": "Recompensas por comprar produtos específicos.",
+          "example": "Exemplo: compre 5 produtos de padaria para ganhar uma recompensa.",
+          "needs": "São necessários dados de compra verificados por item, ainda indisponíveis."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Confirmo",
+        "retire": "Confirmo",
+        "activate-existing": "Confirmo"
+      },
+      "activation": {
+        "title": "Antes de ativar",
+        "keeps": "O que é mantido: o saldo de pontos de cada cliente, as transações anteriores, as recompensas conquistadas, os níveis e o histórico dos programas anteriores.",
+        "changes": "O que muda: novas compras e visitas passam a seguir as regras deste programa a partir da ativação. Os ganhos anteriores nunca são alterados.",
+        "consent": "O progresso no programa anterior é mantido, mas não convertido (selos não viram pontos). Os clientes entram no novo programa na próxima atividade elegível, nos limites do consentimento já concedido.",
+        "replaces": "Este programa vai substituir o programa ativo: {name}.",
+        "confirm": "Entendi e quero ativar este programa.",
+        "ownerOnly": "Somente o proprietário da empresa pode ativar, pausar ou trocar o programa."
+      },
+      "saved": {
+        "draft": "Rascunho salvo.",
+        "activated": "Programa ativado.",
+        "paused": "Programa pausado. Os clientes não ganham nada até haver um programa ativo.",
+        "retired": "Programa encerrado definitivamente."
+      },
+      "preview": {
+        "title": "O que os clientes verão",
+        "purchase": "Compra",
+        "earns": "Ganha",
+        "points": "{count, plural, one {# ponto} many {# pontos} other {# pontos}}",
+        "notQualifying": "Não atende aos critérios",
+        "note": "Esta prévia usa as mesmas regras do caixa.",
+        "lines": {
+          "lp01": "Completar um cartão de {n} selos dá direito à recompensa.",
+          "lp04_purchases": "Após {n} compras, uma recompensa é desbloqueada.",
+          "lp04_visits": "Após {n} visitas, uma recompensa é desbloqueada.",
+          "lp04_spend": "Após gastar {n}, uma recompensa é desbloqueada.",
+          "lp05_day": "{n} dias seguidos dão direito à recompensa.",
+          "lp05_week": "{n} semanas seguidas dão direito à recompensa.",
+          "lp06": "Bônus entre {start} e {end} em {days} dias selecionados.",
+          "lp07": "Missão {name}: alcance {target} em até {days} dias."
+        }
       }
     }
   },

@@ -1406,6 +1406,325 @@
         "cardUpdated": "Kartu pelanggan diperbarui.",
         "cardPending": "Kartu pelanggan akan segera diperbarui.",
         "done": "Selesai"
+      },
+      "title": "Loyalitas",
+      "subnav": {
+        "accounts": "Akun",
+        "tiers": "Tingkatan",
+        "rewards": "Hadiah",
+        "redeem": "Konfirmasi penukaran",
+        "settings": "Pengaturan",
+        "navigationLabel": "Bagian loyalitas",
+        "customerQr": "Kode QR pelanggan",
+        "settlements": "Penyelesaian hadiah yang tidak tertaut",
+        "programme": "Program loyalitas",
+        "purchases": "Pembelian",
+        "card": "Kartu",
+        "customers": "Pelanggan",
+        "automation": "Otomatisasi",
+        "kiosks": "Kios layanan mandiri",
+        "segments": "Segmen pelanggan",
+        "analytics": "Analitik",
+        "communications": "Komunikasi",
+        "integrations": "Integrasi sistem",
+        "cashiers": "Kasir"
+      },
+      "accounts": {
+        "emptyTitle": "Belum ada anggota program loyalitas",
+        "emptyDescription": "Pelanggan yang mencatat kunjungan lewat kode QR cabang akan muncul di sini.",
+        "visits": "{count, plural, other {# kunjungan}}",
+        "lastVisit": "Kunjungan terakhir: {date}",
+        "noVisits": "Belum ada kunjungan",
+        "suspended": "Ditangguhkan",
+        "message": "Kirim pesan",
+        "description": "Kelola akun loyalitas pelanggan serta poin yang berlaku khusus di bisnis ini.",
+        "sectionLabel": "Akun loyalitas",
+        "shownOnPage": "{count, plural, other {# akun di halaman ini}}",
+        "pointsLabel": "Poin loyalitas bisnis"
+      },
+      "accountDialog": {
+        "manageTrigger": "Kelola",
+        "description": "Catat pembelian atau sesuaikan poin secara manual.",
+        "purchaseTab": "Pembelian",
+        "adjustTab": "Sesuaikan poin",
+        "purchaseAmountLabel": "Jumlah pembelian",
+        "recording": "Sedang mencatat…",
+        "recordPurchase": "Catat pembelian",
+        "pointsLabel": "Poin (masukkan angka negatif untuk mengurangi)",
+        "reasonLabel": "Alasan (opsional)",
+        "saving": "Sedang menyimpan…",
+        "saveAdjustment": "Simpan penyesuaian"
+      },
+      "settings": {
+        "sectionTitle": "Tingkat perolehan poin",
+        "sectionDescription": "Cara pelanggan memperoleh poin di bisnis ini. Perubahan hanya berlaku untuk aktivitas mendatang.",
+        "pointsPerCheckinLabel": "Poin per kunjungan yang dicatat",
+        "pointsPerCurrencyLabel": "Poin untuk setiap {currency} yang dibelanjakan",
+        "referralBonusLabel": "Bonus referensi",
+        "birthdayBonusLabel": "Bonus ulang tahun",
+        "saved": "Pengaturan tersimpan.",
+        "saving": "Sedang menyimpan…",
+        "save": "Simpan pengaturan"
+      },
+      "tiers": {
+        "newButton": "Tingkat baru",
+        "emptyTitle": "Belum ada tingkat",
+        "emptyDescription": "Pelanggan mendapat hadiah saat mencapai ambang poin, misalnya Perak pada 100 poin dan Emas pada 500 poin.",
+        "minPoints": "{points}+ poin",
+        "editButton": "Ubah"
+      },
+      "tierForm": {
+        "titleEdit": "Edit tingkat",
+        "titleNew": "Tingkat baru",
+        "descriptionEdit": "Perbarui tingkat “{name}”.",
+        "descriptionNew": "Tambahkan tingkat loyalitas yang dapat dicapai pelanggan dengan mengumpulkan poin.",
+        "nameLabel": "Nama",
+        "minPointsLabel": "Poin minimum",
+        "benefitsLabel": "Manfaat (opsional)",
+        "cancel": "Batal",
+        "saving": "Menyimpan…",
+        "saveChanges": "Simpan perubahan",
+        "create": "Buat tingkat"
+      },
+      "deleteTier": {
+        "button": "Hapus",
+        "confirm": "Hapus tingkat “{name}”? Tindakan ini tidak dapat dibatalkan.",
+        "failedAlert": "Tingkat ini tidak dapat dihapus. Coba lagi."
+      },
+      "rewards": {
+        "newButton": "Hadiah baru",
+        "emptyTitle": "Belum ada hadiah",
+        "emptyDescription": "Tambahkan hadiah yang dapat ditukar pelanggan dengan poin, seperti barang gratis atau diskon.",
+        "active": "Aktif",
+        "inactive": "Tidak aktif",
+        "paused": "Dijeda",
+        "pointsCost": "{points} poin",
+        "editButton": "Ubah"
+      },
+      "rewardActions": {
+        "deactivate": "Nonaktifkan",
+        "activate": "Aktifkan",
+        "resume": "Lanjutkan",
+        "delete": "Hapus",
+        "deleteConfirm": "Hapus hadiah ini? Tindakan ini tidak dapat dibatalkan.",
+        "deleteFailedAlert": "Hadiah ini tidak dapat dihapus. Coba lagi."
+      },
+      "rewardForm": {
+        "titleEdit": "Ubah hadiah",
+        "titleNew": "Hadiah baru",
+        "descriptionEdit": "Perbarui hadiah “{name}”.",
+        "descriptionNew": "Tambahkan hadiah yang bisa ditukar pelanggan dengan poin.",
+        "nameLabel": "Nama hadiah",
+        "namePlaceholder": "Kopi gratis",
+        "descriptionLabel": "Deskripsi (opsional)",
+        "pointsCostLabel": "Poin yang dibutuhkan",
+        "branchIdLabel": "Cabang",
+        "branchIdAllOption": "Semua cabang",
+        "typeLabel": "Jenis hadiah",
+        "typePoints": "Poin",
+        "typeDiscount": "Diskon",
+        "typeFreeItem": "Barang gratis",
+        "typeVoucher": "Kupon",
+        "rewardValueLabel": "Nilai hadiah",
+        "startDateLabel": "Tanggal mulai",
+        "expiryDateLabel": "Tanggal kedaluwarsa",
+        "statusLabel": "Status hadiah",
+        "maxRewardsPerDayLabel": "Batas penukaran per hari",
+        "maxBudgetLabel": "Batas anggaran",
+        "limitPerLabel": "Batas penukaran hadiah",
+        "limitPerNoneOption": "Tanpa batas",
+        "limitPerReceipt": "Sekali per struk",
+        "limitPerVisit": "Sekali per kunjungan",
+        "limitPerPeriod": "Sekali per periode",
+        "limitPerEnforcementHint": "Batas per kunjungan dan per periode sudah berlaku. Batas per struk disimpan, tetapi belum diberlakukan.",
+        "limitPeriodDaysLabel": "Lama periode (hari)",
+        "cooldownSecondsLabel": "Jeda antarpenukaran (detik)",
+        "minCommentLengthLabel": "Panjang minimum komentar",
+        "minCommentLengthHint": "Ini mendorong komentar yang lebih terperinci, bukan bukti identitas penulis. Masukan dikirim secara anonim, sehingga cara ini tidak bisa memastikan siapa yang menulisnya.",
+        "requireVisitVerificationLabel": "Wajibkan verifikasi kunjungan",
+        "cancel": "Batal",
+        "saving": "Menyimpan…",
+        "saveChanges": "Simpan perubahan",
+        "create": "Buat hadiah"
+      },
+      "campaignDashboard": {
+        "backLink": "← Kembali ke hadiah",
+        "viewButton": "Dasbor",
+        "budgetHeading": "Anggaran",
+        "budgetUsedOf": "{used} dari {total} telah digunakan",
+        "budgetUsedNoCap": "{used} digunakan (batas anggaran belum ditetapkan)",
+        "budgetNotApplicable": "Jenis hadiah ini tidak memiliki nilai uang yang dapat dilacak.",
+        "outstandingLiabilityLabel": "Kewajiban finansial yang belum diselesaikan",
+        "activityHeading": "Aktivitas",
+        "outstanding": "Belum ditukar",
+        "redeemed": "Sudah ditukar",
+        "redemptionRateLabel": "Tingkat penukaran",
+        "redemptionRateNoData": "Belum ada penukaran",
+        "scopeHeading": "Cakupan",
+        "scopeOneBranch": "Terbatas pada cabang {branchName}",
+        "scopeAllBranches": "Semua cabang",
+        "termsHeading": "Ketentuan",
+        "termsNone": "Tidak ada batasan yang ditetapkan.",
+        "termValidWindow": "Berlaku dari {start} hingga {end}",
+        "termValidFrom": "Berlaku mulai {start}",
+        "termValidUntil": "Berlaku hingga {end}",
+        "termLimitPerReceipt": "Batas yang tersimpan: sekali per struk (belum diberlakukan)",
+        "termLimitPerVisit": "Sekali per kunjungan",
+        "termLimitPerPeriod": "Sekali setiap periode {days} hari",
+        "termCooldown": "Jeda {seconds} detik antarpenukaran",
+        "termMaxPerDay": "Maksimal {count} penukaran per hari",
+        "previewHeading": "Pratinjau tampilan pelanggan"
+      }
+    },
+    "programmes": {
+      "title": "Program loyalitas",
+      "subtitle": "Tentukan cara pelanggan memperoleh manfaat. Pilih satu program utama, atur, lalu ganti bila perlu.",
+      "setup": {
+        "title": "Pilih program loyalitas Anda",
+        "intro": "Pilih cara pelanggan memperoleh manfaat di bisnis Anda. Anda dapat mengubahnya nanti.",
+        "later": "Atur nanti",
+        "laterNote": "Pelanggan tetap dapat bergabung, tetapi belum memperoleh apa pun sampai Anda mengaktifkan program."
+      },
+      "none": {
+        "title": "Tidak ada program loyalitas yang aktif",
+        "body": "Pelanggan dapat bergabung dan dilayani, tetapi belum memperoleh apa pun sampai Anda mengaktifkan program di bawah."
+      },
+      "choose": {
+        "title": "Pilih program",
+        "body": "Pilih program untuk diatur. Tidak ada yang dimulai sampai Anda mengonfirmasi aktivasi."
+      },
+      "switch": {
+        "title": "Ganti program",
+        "body": "Pilih program lain untuk disiapkan. Program itu hanya menggantikan yang sekarang setelah Anda mengonfirmasi aktivasi."
+      },
+      "configure": {
+        "title": "Atur program"
+      },
+      "cards": {
+        "title": "Daftar program loyalitas",
+        "current": "Saat ini",
+        "unavailable": "Tidak tersedia",
+        "select": "Pilih",
+        "edit": "Ubah",
+        "reason": {
+          "IN_DEVELOPMENT": "Belum tersedia: program ini masih dikembangkan.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Belum tersedia: diperlukan data pembelian terverifikasi untuk tiap barang, yang belum dicatat platform.",
+          "NEEDS_OWNER_DECISION": "Belum tersedia: perlu keputusan platform terlebih dahulu."
+        }
+      },
+      "status": {
+        "draft": "Draf",
+        "validated": "Divalidasi",
+        "active": "Aktif",
+        "inactive": "Dijeda",
+        "retired": "Dihentikan permanen"
+      },
+      "active": {
+        "version": "Versi konfigurasi",
+        "since": "Aktif sejak",
+        "legacy": "Aturan perolehan yang berlaku",
+        "legacyNote": "Program ini mempertahankan aturan perolehan yang sebelumnya digunakan bisnis Anda. Perubahan membuat versi baru yang hanya berlaku untuk pembelian berikutnya.",
+        "edit": "Ubah konfigurasi"
+      },
+      "others": {
+        "title": "Program lain"
+      },
+      "actions": {
+        "preview": "Pratinjau",
+        "saveDraft": "Simpan draf",
+        "activate": "Validasi dan aktifkan",
+        "working": "Sedang memproses…",
+        "pause": "Jeda program",
+        "resume": "Lanjutkan",
+        "retire": "Hentikan permanen"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Beli X, gratis Y",
+          "summary": "Pelanggan mengumpulkan satu stempel untuk setiap pembelian yang memenuhi syarat. Kartu yang penuh memberi satu barang gratis.",
+          "example": "Contoh: beli 4 kopi dan kopi ke-5 gratis.",
+          "needs": "Perlu: jumlah stempel per kartu, hadiah berupa barang gratis, dan aturan masa berlaku stempel."
+        },
+        "LP-02": {
+          "name": "Poin tetap per pembelian",
+          "summary": "Setiap pembelian yang memenuhi syarat menghasilkan jumlah poin yang sama, berapa pun nilainya.",
+          "example": "Contoh: setiap pembelian yang memenuhi syarat menghasilkan 10 poin.",
+          "needs": "Perlu: poin per pembelian dan jumlah minimum opsional."
+        },
+        "LP-03": {
+          "name": "Belanja dan raih poin",
+          "summary": "Pelanggan memperoleh poin sesuai jumlah yang dibelanjakan.",
+          "example": "Contoh: setiap 1 KWD yang dibelanjakan menghasilkan 10 poin.",
+          "needs": "Perlu: poin per satuan mata uang."
+        },
+        "LP-04": {
+          "name": "Hadiah pencapaian",
+          "summary": "Pelanggan membuka hadiah saat mencapai target pembelian, kunjungan, atau pengeluaran.",
+          "example": "Contoh: selesaikan 20 kunjungan yang memenuhi syarat untuk membuka hadiah.",
+          "needs": "Perlu: jenis pencapaian, ambang yang meningkat, dan hadiah untuk setiap ambang."
+        },
+        "LP-05": {
+          "name": "Hadiah aktivitas beruntun",
+          "summary": "Pelanggan memperoleh hadiah untuk aktivitas yang memenuhi syarat pada hari atau minggu berturut-turut.",
+          "example": "Contoh: berkunjung 5 hari berturut-turut.",
+          "needs": "Perlu: periode, jumlah hari atau minggu berturut-turut, dan hadiah. Menggunakan zona waktu bisnis Anda."
+        },
+        "LP-06": {
+          "name": "Hadiah di luar jam sibuk",
+          "summary": "Poin bonus untuk pembelian pada jam sepi yang Anda pilih.",
+          "example": "Contoh: poin ekstra antara pukul 14:00 dan 17:00.",
+          "needs": "Perlu: hari, rentang jam (waktu setempat bisnis), dan bonus."
+        },
+        "LP-07": {
+          "name": "Misi dan tantangan",
+          "summary": "Tantangan singkat dengan tenggat dan hadiah.",
+          "example": "Contoh: selesaikan 3 pembelian yang memenuhi syarat dalam 7 hari.",
+          "needs": "Perlu: tujuan, target, tenggat, dan hadiah."
+        },
+        "LP-08": {
+          "name": "Loyalitas untuk produk tertentu",
+          "summary": "Hadiah atas pembelian produk tertentu.",
+          "example": "Contoh: beli 5 produk toko roti untuk mendapatkan hadiah.",
+          "needs": "Diperlukan data pembelian terverifikasi per barang, yang belum tersedia."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Saya mengonfirmasi",
+        "retire": "Saya mengonfirmasi",
+        "activate-existing": "Saya mengonfirmasi"
+      },
+      "activation": {
+        "title": "Sebelum mengaktifkan",
+        "keeps": "Yang tetap tersimpan: saldo poin setiap pelanggan, transaksi sebelumnya, hadiah yang sudah diperoleh, tingkat, dan riwayat program terdahulu.",
+        "changes": "Yang berubah: sejak program diaktifkan, pembelian dan kunjungan baru mengikuti aturan program ini. Perolehan sebelumnya tidak akan diubah.",
+        "consent": "Kemajuan dari program sebelumnya disimpan, tetapi tidak dikonversi (stempel tidak menjadi poin). Pelanggan bergabung ke program baru pada aktivitas berikutnya yang memenuhi syarat, sesuai cakupan persetujuan yang sudah diberikan.",
+        "replaces": "Ini akan menggantikan program aktif: {name}.",
+        "confirm": "Saya mengerti dan ingin mengaktifkan program ini.",
+        "ownerOnly": "Hanya pemilik usaha yang dapat mengaktifkan, menjeda, atau mengganti program."
+      },
+      "saved": {
+        "draft": "Draf disimpan.",
+        "activated": "Program diaktifkan.",
+        "paused": "Program dijeda. Pelanggan tidak memperoleh apa pun hingga ada program yang aktif.",
+        "retired": "Program dihentikan secara permanen."
+      },
+      "preview": {
+        "title": "Yang akan dilihat pelanggan",
+        "purchase": "Pembelian",
+        "earns": "Perolehan",
+        "points": "{count, plural, other {# poin}}",
+        "notQualifying": "Tidak memenuhi syarat",
+        "note": "Pratinjau ini menggunakan aturan yang sama dengan kasir.",
+        "lines": {
+          "lp01": "Kartu dengan {n} stempel yang sudah lengkap menghasilkan hadiah.",
+          "lp04_purchases": "Hadiah terbuka setelah {n} pembelian.",
+          "lp04_visits": "Hadiah terbuka setelah {n} kunjungan.",
+          "lp04_spend": "Hadiah terbuka setelah membelanjakan {n}.",
+          "lp05_day": "Hadiah diperoleh setelah {n} hari berturut-turut.",
+          "lp05_week": "Hadiah diperoleh setelah {n} minggu berturut-turut.",
+          "lp06": "Bonus antara {start} dan {end} pada {days} hari yang dipilih.",
+          "lp07": "Misi {name}: capai {target} dalam {days} hari."
+        }
       }
     }
   },

@@ -1406,6 +1406,325 @@
         "cardUpdated": "Kadi ya mteja imesasishwa.",
         "cardPending": "Kadi ya mteja itasasishwa hivi karibuni.",
         "done": "Imekamilika"
+      },
+      "title": "Uaminifu wa wateja",
+      "subnav": {
+        "accounts": "Akaunti",
+        "tiers": "Viwango",
+        "rewards": "Zawadi",
+        "redeem": "Thibitisha ukombozi wa zawadi",
+        "settings": "Mipangilio",
+        "navigationLabel": "Sehemu za uaminifu wa wateja",
+        "customerQr": "Msimbo wa QR wa mteja",
+        "settlements": "Utatuzi wa zawadi zisizounganishwa",
+        "programme": "Mpango",
+        "purchases": "Manunuzi",
+        "card": "Kadi",
+        "customers": "Wateja",
+        "automation": "Uendeshaji otomatiki",
+        "kiosks": "Vituo vya kujihudumia",
+        "segments": "Makundi ya wateja",
+        "analytics": "Uchanganuzi",
+        "communications": "Mawasiliano",
+        "integrations": "Miunganisho ya mifumo",
+        "cashiers": "Wahudumu wa kaunta"
+      },
+      "accounts": {
+        "emptyTitle": "Bado hakuna wanachama wa mpango wa uaminifu",
+        "emptyDescription": "Wateja wanaosajili ziara kwa kutumia msimbo wa QR wa tawi wataonekana hapa.",
+        "visits": "{count, plural, one {Ziara #} other {Ziara #}}",
+        "lastVisit": "Ziara ya mwisho: {date}",
+        "noVisits": "Bado hakuna ziara",
+        "suspended": "Imesimamishwa",
+        "message": "Tuma ujumbe",
+        "description": "Dhibiti akaunti za wateja za mpango wa uaminifu na pointi za biashara hii.",
+        "sectionLabel": "Akaunti za mpango wa uaminifu",
+        "shownOnPage": "{count, plural, one {Akaunti # kwenye ukurasa huu} other {Akaunti # kwenye ukurasa huu}}",
+        "pointsLabel": "Pointi za uaminifu za biashara"
+      },
+      "accountDialog": {
+        "manageTrigger": "Dhibiti",
+        "description": "Rekodi ununuzi au rekebisha pointi mwenyewe.",
+        "purchaseTab": "Ununuzi",
+        "adjustTab": "Rekebisha",
+        "purchaseAmountLabel": "Kiasi cha ununuzi",
+        "recording": "Inarekodiwa…",
+        "recordPurchase": "Rekodi ununuzi",
+        "pointsLabel": "Pointi (weka nambari hasi ili kupunguza)",
+        "reasonLabel": "Sababu (si lazima)",
+        "saving": "Inahifadhiwa…",
+        "saveAdjustment": "Hifadhi marekebisho"
+      },
+      "settings": {
+        "sectionTitle": "Viwango vya kupata pointi",
+        "sectionDescription": "Jinsi wateja wanavyopata pointi katika biashara hii. Mabadiliko yanatumika kwa shughuli za baadaye pekee.",
+        "pointsPerCheckinLabel": "Pointi kwa kila ziara iliyosajiliwa",
+        "pointsPerCurrencyLabel": "Pointi kwa kila {currency} inayotumika",
+        "referralBonusLabel": "Bonasi ya kumwalika mteja",
+        "birthdayBonusLabel": "Bonasi ya siku ya kuzaliwa",
+        "saved": "Mipangilio imehifadhiwa.",
+        "saving": "Inahifadhiwa…",
+        "save": "Hifadhi mipangilio"
+      },
+      "tiers": {
+        "newButton": "Kiwango kipya",
+        "emptyTitle": "Bado hakuna viwango",
+        "emptyDescription": "Wateja hupata zawadi wakifikia idadi fulani ya pointi, kwa mfano kiwango cha Fedha kwa pointi 100 na Dhahabu kwa pointi 500.",
+        "minPoints": "Pointi {points}+",
+        "editButton": "Hariri"
+      },
+      "tierForm": {
+        "titleEdit": "Hariri kiwango",
+        "titleNew": "Kiwango kipya",
+        "descriptionEdit": "Sasisha {name}.",
+        "descriptionNew": "Ongeza kiwango cha uaminifu ambacho wateja watafikia kwa kupata pointi.",
+        "nameLabel": "Jina",
+        "minPointsLabel": "Idadi ya chini ya pointi",
+        "benefitsLabel": "Manufaa (si lazima)",
+        "cancel": "Ghairi",
+        "saving": "Inahifadhi…",
+        "saveChanges": "Hifadhi mabadiliko",
+        "create": "Unda kiwango"
+      },
+      "deleteTier": {
+        "button": "Futa",
+        "confirm": "Ufute kiwango cha “{name}”? Hatua hii haiwezi kutenduliwa.",
+        "failedAlert": "Kiwango hiki hakikuweza kufutwa. Jaribu tena."
+      },
+      "rewards": {
+        "newButton": "Zawadi mpya",
+        "emptyTitle": "Bado hakuna zawadi",
+        "emptyDescription": "Ongeza zawadi ambazo wateja wanaweza kupata kwa kutumia pointi, kama bidhaa ya bure au punguzo.",
+        "active": "Inatumika",
+        "inactive": "Haitumiki",
+        "paused": "Imesitishwa kwa muda",
+        "pointsCost": "Pointi {points}",
+        "editButton": "Hariri"
+      },
+      "rewardActions": {
+        "deactivate": "Zima",
+        "activate": "Washa",
+        "resume": "Endeleza",
+        "delete": "Futa",
+        "deleteConfirm": "Ufute zawadi hii? Hatua hii haiwezi kutenduliwa.",
+        "deleteFailedAlert": "Zawadi hii haikuweza kufutwa. Jaribu tena."
+      },
+      "rewardForm": {
+        "titleEdit": "Hariri zawadi",
+        "titleNew": "Zawadi mpya",
+        "descriptionEdit": "Sasisha {name}.",
+        "descriptionNew": "Ongeza zawadi ambayo wateja wanaweza kupata kwa kutumia pointi.",
+        "nameLabel": "Jina la zawadi",
+        "namePlaceholder": "Kahawa ya bure",
+        "descriptionLabel": "Maelezo (si lazima)",
+        "pointsCostLabel": "Pointi zinazohitajika",
+        "branchIdLabel": "Tawi",
+        "branchIdAllOption": "Matawi yote",
+        "typeLabel": "Aina ya zawadi",
+        "typePoints": "Pointi",
+        "typeDiscount": "Punguzo",
+        "typeFreeItem": "Bidhaa ya bure",
+        "typeVoucher": "Vocha",
+        "rewardValueLabel": "Thamani ya zawadi",
+        "startDateLabel": "Tarehe ya kuanza",
+        "expiryDateLabel": "Tarehe ya mwisho wa matumizi",
+        "statusLabel": "Hali",
+        "maxRewardsPerDayLabel": "Idadi ya juu ya ukombozi kwa siku",
+        "maxBudgetLabel": "Kikomo cha bajeti",
+        "limitPerLabel": "Kikomo cha kukomboa zawadi",
+        "limitPerNoneOption": "Hakuna kikomo",
+        "limitPerReceipt": "Mara moja kwa kila risiti",
+        "limitPerVisit": "Mara moja kwa kila ziara",
+        "limitPerPeriod": "Mara moja kwa kila kipindi",
+        "limitPerEnforcementHint": "Vikomo vya kila ziara na kila kipindi vinatumika sasa. Kikomo cha kila risiti kinahifadhiwa lakini bado hakitumiki.",
+        "limitPeriodDaysLabel": "Urefu wa kipindi (siku)",
+        "cooldownSecondsLabel": "Muda wa kusubiri kabla ya kukomboa tena (sekunde)",
+        "minCommentLengthLabel": "Urefu wa chini wa maoni",
+        "minCommentLengthHint": "Hii ni njia ya kuhimiza maoni yenye maelezo zaidi, si uthibitisho wa mwandishi. Maoni huwasilishwa bila kutaja utambulisho, kwa hiyo hii haiwezi kuthibitisha aliyeandika.",
+        "requireVisitVerificationLabel": "Hitaji uthibitisho wa ziara",
+        "cancel": "Ghairi",
+        "saving": "Inahifadhi…",
+        "saveChanges": "Hifadhi mabadiliko",
+        "create": "Unda zawadi"
+      },
+      "campaignDashboard": {
+        "backLink": "← Rudi kwenye zawadi",
+        "viewButton": "Dashibodi",
+        "budgetHeading": "Bajeti",
+        "budgetUsedOf": "{used} kati ya {total} zimetumika",
+        "budgetUsedNoCap": "{used} zimetumika (hakuna kikomo cha bajeti kilichowekwa)",
+        "budgetNotApplicable": "Aina hii ya zawadi haina thamani ya fedha ya kufuatilia.",
+        "outstandingLiabilityLabel": "Wajibu wa kifedha uliobaki",
+        "activityHeading": "Shughuli",
+        "outstanding": "Bado hazijakombolewa",
+        "redeemed": "Zimekombolewa",
+        "redemptionRateLabel": "Kiwango cha ukombozi",
+        "redemptionRateNoData": "Bado hakuna zawadi zilizokombolewa",
+        "scopeHeading": "Wigo",
+        "scopeOneBranch": "Kwa tawi la {branchName} pekee",
+        "scopeAllBranches": "Matawi yote",
+        "termsHeading": "Masharti",
+        "termsNone": "Hakuna masharti ya kuzuia yaliyowekwa.",
+        "termValidWindow": "Inatumika kuanzia {start} hadi {end}",
+        "termValidFrom": "Inatumika kuanzia {start}",
+        "termValidUntil": "Inatumika hadi {end}",
+        "termLimitPerReceipt": "Kikomo kilichowekwa: mara moja kwa kila risiti (bado hakitumiki)",
+        "termLimitPerVisit": "Mara moja kwa kila ziara",
+        "termLimitPerPeriod": "Mara moja kwa kila kipindi cha siku {days}",
+        "termCooldown": "Subiri sekunde {seconds} kabla ya kukomboa tena",
+        "termMaxPerDay": "Kiwango cha juu ni kukomboa mara {count} kwa siku",
+        "previewHeading": "Onyesho la kile mteja atakachoona"
+      }
+    },
+    "programmes": {
+      "title": "Mpango wa uaminifu",
+      "subtitle": "Amua jinsi wateja watakavyopata manufaa. Chagua mpango mmoja mkuu, uusanidi, na uubadilishe inapohitajika.",
+      "setup": {
+        "title": "Chagua mpango wako wa uaminifu",
+        "intro": "Chagua jinsi wateja watakavyopata manufaa katika biashara yako. Unaweza kubadilisha mpango baadaye.",
+        "later": "Sanidi baadaye",
+        "laterNote": "Wateja bado wanaweza kujiunga, lakini hawatapata chochote hadi uwashe mpango."
+      },
+      "none": {
+        "title": "Hakuna mpango wa uaminifu unaotumika",
+        "body": "Wateja wanaweza kujiunga na kuhudumiwa, lakini hawatapata chochote hadi uwashe mpango hapa chini."
+      },
+      "choose": {
+        "title": "Chagua mpango",
+        "body": "Chagua mpango ili kuusanidi. Hakuna kitakachoanza hadi uthibitishe kuwasha mpango."
+      },
+      "switch": {
+        "title": "Badilisha mpango",
+        "body": "Chagua mpango mwingine wa kuandaa. Utachukua nafasi ya mpango uliopo pale tu utakapothibitisha kuuwasha."
+      },
+      "configure": {
+        "title": "Sanidi mpango"
+      },
+      "cards": {
+        "title": "Mipango ya uaminifu",
+        "current": "Wa sasa",
+        "unavailable": "Haupatikani",
+        "select": "Chagua",
+        "edit": "Hariri",
+        "reason": {
+          "IN_DEVELOPMENT": "Haupatikani bado: mpango huu bado unatengenezwa.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Haupatikani bado: unahitaji data iliyothibitishwa kwa kila bidhaa iliyonunuliwa, ambayo mfumo bado haukusanyi.",
+          "NEEDS_OWNER_DECISION": "Haupatikani bado: kwanza unahitaji uamuzi wa jukwaa."
+        }
+      },
+      "status": {
+        "draft": "Rasimu",
+        "validated": "Umethibitishwa",
+        "active": "Unatumika",
+        "inactive": "Umesitishwa kwa muda",
+        "retired": "Umeondolewa kabisa"
+      },
+      "active": {
+        "version": "Toleo la usanidi",
+        "since": "Unatumika tangu",
+        "legacy": "Kanuni zilizopo za kupata manufaa",
+        "legacyNote": "Mpango huu unaendeleza kanuni ambazo biashara yako tayari ilitumia. Kuubadilisha kunaunda toleo jipya la manunuzi ya baadaye pekee.",
+        "edit": "Hariri usanidi"
+      },
+      "others": {
+        "title": "Mipango mingine"
+      },
+      "actions": {
+        "preview": "Onyesho la awali",
+        "saveDraft": "Hifadhi rasimu",
+        "activate": "Thibitisha kisha washa",
+        "working": "Inachakata…",
+        "pause": "Sitisha mpango kwa muda",
+        "resume": "Endeleza",
+        "retire": "Ondoa kabisa"
+      },
+      "types": {
+        "LP-01": {
+          "name": "Nunua X, pata Y bila malipo",
+          "summary": "Wateja hupata muhuri mmoja kwa kila ununuzi unaostahiki. Kadi ikikamilika, wanapata bidhaa ya bure.",
+          "example": "Mfano: nunua kahawa 4, upate ya 5 bila malipo.",
+          "needs": "Inahitajika: mihuri kwa kila kadi, zawadi ya bidhaa ya bure na masharti ya kuisha kwa mihuri."
+        },
+        "LP-02": {
+          "name": "Pointi maalumu kwa kila ununuzi",
+          "summary": "Kila ununuzi unaostahiki hutoa pointi sawa, bila kujali gharama.",
+          "example": "Mfano: kila ununuzi unaostahiki hutoa pointi 10.",
+          "needs": "Inahitajika: pointi kwa kila ununuzi na kiwango cha chini cha gharama, ikiwa kinahitajika."
+        },
+        "LP-03": {
+          "name": "Tumia pesa, pata pointi",
+          "summary": "Wateja hupata pointi kulingana na kiasi wanachotumia.",
+          "example": "Mfano: kila 1 KWD inayotumika hutoa pointi 10.",
+          "needs": "Inahitajika: pointi kwa kila kitengo cha sarafu."
+        },
+        "LP-04": {
+          "name": "Zawadi za kutimiza malengo",
+          "summary": "Wateja hupata nafasi ya kupokea zawadi wanapofikia malengo ya manunuzi, ziara au matumizi.",
+          "example": "Mfano: kamilisha ziara 20 zinazostahiki ili uweze kupata zawadi.",
+          "needs": "Inahitajika: aina ya lengo, viwango vinavyoongezeka na zawadi kwa kila kiwango."
+        },
+        "LP-05": {
+          "name": "Zawadi za shughuli za mfululizo",
+          "summary": "Wateja hupata zawadi kwa shughuli zinazostahiki katika siku au wiki zinazofuatana.",
+          "example": "Mfano: tembelea siku 5 mfululizo.",
+          "needs": "Inahitajika: kipindi, idadi ya siku au wiki mfululizo, na zawadi. Hutumia saa za eneo la biashara yako."
+        },
+        "LP-06": {
+          "name": "Zawadi za saa zisizo na shughuli nyingi",
+          "summary": "Pointi za bonasi kwa manunuzi yaliyofanywa katika saa tulivu ulizochagua.",
+          "example": "Mfano: pointi za ziada kuanzia 14:00 hadi 17:00.",
+          "needs": "Inahitajika: siku za wiki, vipindi vya saa (saa za eneo la biashara) na bonasi."
+        },
+        "LP-07": {
+          "name": "Misheni na changamoto",
+          "summary": "Changamoto fupi zenye tarehe ya mwisho na zawadi.",
+          "example": "Mfano: kamilisha manunuzi 3 yanayostahiki ndani ya siku 7.",
+          "needs": "Inahitajika: lengo, kiwango cha kufikia, muda wa mwisho na zawadi."
+        },
+        "LP-08": {
+          "name": "Uaminifu kwa bidhaa maalumu",
+          "summary": "Zawadi kwa kununua bidhaa maalumu.",
+          "example": "Mfano: nunua bidhaa 5 za mkate na keki ili upate zawadi.",
+          "needs": "Inahitaji data iliyothibitishwa kwa kila bidhaa iliyonunuliwa, ambayo bado haipatikani."
+        }
+      },
+      "confirmLabel": {
+        "pause": "Ninathibitisha",
+        "retire": "Ninathibitisha",
+        "activate-existing": "Ninathibitisha"
+      },
+      "activation": {
+        "title": "Kabla ya kuwasha mpango",
+        "keeps": "Kinachobaki: salio la pointi la kila mteja, miamala ya awali, zawadi alizopata, viwango na historia ya mipango ya awali.",
+        "changes": "Kinachobadilika: kuanzia unapowasha mpango huu, ununuzi na ziara mpya zitafuata masharti yake. Kilichopatikana awali hakitabadilishwa.",
+        "consent": "Maendeleo ya mpango wa awali yanahifadhiwa lakini hayabadilishwi kuwa aina nyingine (mihuri haibadilishwi kuwa pointi). Wateja watajiunga na mpango mpya watakapofanya shughuli inayostahiki, kulingana na ridhaa waliyokwisha kutoa.",
+        "replaces": "Mpango huu utachukua nafasi ya mpango unaotumika: {name}.",
+        "confirm": "Nimeelewa na ninataka kuwasha mpango huu.",
+        "ownerOnly": "Ni mmiliki wa biashara pekee anayeweza kuwasha au kusitisha mpango kwa muda, au kuchagua mpango mwingine."
+      },
+      "saved": {
+        "draft": "Rasimu imehifadhiwa.",
+        "activated": "Mpango umewashwa.",
+        "paused": "Mpango umesitishwa kwa muda. Wateja hawatapata chochote hadi mpango uwe unatumika.",
+        "retired": "Mpango umefungwa kabisa."
+      },
+      "preview": {
+        "title": "Wateja wataona nini",
+        "purchase": "Ununuzi",
+        "earns": "Anachopata",
+        "points": "{count, plural, one {Pointi #} other {Pointi #}}",
+        "notQualifying": "Haistahiki",
+        "note": "Onyesho hili linatumia sheria zilezile za kaunta ya malipo.",
+        "lines": {
+          "lp01": "Ukikamilisha kadi ya mihuri {n}, unapata zawadi.",
+          "lp04_purchases": "Baada ya manunuzi {n}, zawadi inapatikana.",
+          "lp04_visits": "Baada ya ziara {n}, zawadi inapatikana.",
+          "lp04_spend": "Baada ya kutumia {n}, zawadi inapatikana.",
+          "lp05_day": "Ukipata siku {n} mfululizo, unapata zawadi.",
+          "lp05_week": "Ukipata wiki {n} mfululizo, unapata zawadi.",
+          "lp06": "Bonasi kuanzia {start} hadi {end} katika siku {days} zilizochaguliwa.",
+          "lp07": "Lengo {name}: fikia {target} ndani ya siku {days}."
+        }
       }
     }
   },
