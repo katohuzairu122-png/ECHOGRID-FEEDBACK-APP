@@ -12,17 +12,41 @@ import { getActiveBusiness } from '@/lib/business';
 export interface PostFormState {
   ok?: boolean;
   /** One of the keys under `businessCommunity.posts.errors`. */
-  error?: 'closed' | 'forbidden' | 'invalid' | 'link' | 'conflict' | 'cap' | 'profile' | 'inactive' | 'failed';
+  error?: 'closed' | 'forbidden' | 'invalid' | 'link' | 'conflict' | 'cap' | 'profile' | 'inactive' | 'image' | 'imageUnavailable' | 'failed';
   handle?: string;
   /** True when the text was saved even though a requested submission for review was refused (the error says why). */
   saved?: boolean;
 }
 
 const LOCALES = ['en', 'fr', 'es', 'ar'];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
+const IMAGE_MAX_BYTES = 3 * 1024 * 1024;
+
+export interface PostImageState { assetId?: string; error?: 'image' | 'imageUnavailable' | 'failed' }
+
+/** Uploads one picture for a post. The API validates the real bytes (type, size, dimensions) and strips metadata; this only pre-checks the obvious. */
+export async function uploadPostImageAction(formData: FormData): Promise<PostImageState> {
+  const business = await getActiveBusiness();
+  if (!business) return { error: 'failed' };
+  const file = formData.get('file');
+  if (!(file instanceof File) || file.size === 0 || file.size > IMAGE_MAX_BYTES || !IMAGE_TYPES.has(file.type)) return { error: 'image' };
+  try {
+    const asset = await apiFetch<{ id: string }>('/network/business-posts/images', {
+      businessId: business.id, method: 'POST', body: new Uint8Array(await file.arrayBuffer()), headers: { 'Content-Type': file.type },
+    });
+    return { assetId: asset.id };
+  } catch (error) {
+    const key = errorKey(error);
+    return { error: key === 'image' || key === 'imageUnavailable' ? key : key === 'closed' ? 'imageUnavailable' : 'failed' };
+  }
+}
 
 function errorKey(error: unknown): NonNullable<PostFormState['error']> {
   if (!(error instanceof ApiError)) return 'failed';
   if (error.code === 'NETWORK_BUSINESS_INACTIVE') return 'inactive';
+  if (error.code === 'NETWORK_IMAGE_INVALID' || error.code === 'ASSET_INVALID' || error.code === 'ASSET_TOO_LARGE') return 'image';
+  if (error.code === 'STORAGE_NOT_CONFIGURED' || error.code === 'STORAGE_FAILED') return 'imageUnavailable';
   if (error.code === 'NETWORK_PROFILE_REQUIRED' || error.code === 'NETWORK_PROFILE_NOT_PUBLISHED') return 'profile';
   if (error.code === 'NETWORK_LINK_DOMAIN') return 'link';
   if (error.code === 'NETWORK_DAILY_CAP' || error.status === 429) return 'cap';
@@ -40,10 +64,12 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
   const submitAfter = formData.get('intent') === 'submit';
   const locale = String(formData.get('contentLocale') ?? 'en');
   const link = String(formData.get('linkUrl') ?? '').trim();
+  const imageId = String(formData.get('imageAssetId') ?? '');
   const body = {
     body: String(formData.get('body') ?? ''),
     linkUrl: link === '' ? null : link,
     contentLocale: LOCALES.includes(locale) ? locale : 'en',
+    imageAssetId: UUID.test(imageId) ? imageId : null,
   };
   try {
     const saved = await apiFetch<{ handle: string }>(handle ? `/network/business-posts/${handle}/draft` : '/network/business-posts', {

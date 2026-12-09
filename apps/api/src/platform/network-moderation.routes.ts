@@ -13,6 +13,9 @@ import { NETWORK_LOCALES } from '../db/schema/network-posts';
 import { NetworkPostService, type NetworkPostRow } from '../network/network-post.service';
 import { listNetworkModerationHistory } from '../network/network-moderation-history';
 import { isNetworkFeedEnabled } from '../network/network-flag';
+import { BusinessAssetService } from '../assets/business-asset.service';
+import { readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
+import { R2AssetStore } from '../assets/r2-asset-store';
 import { requireNetworkPlatformPermission } from './network-permissions';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
@@ -94,6 +97,25 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
       c.header('Cache-Control', 'private, no-store');
       return ok(c, rows.map((r) => ({ ...r, authorUserId: undefined, submittedAt: r.submittedAt?.toISOString() ?? null })));
     }));
+
+  /** Moderator preview of the image on a revision awaiting review. Only SUBMITTED revisions are viewable; nothing else is exposed through this route. */
+  routes.get('/revisions/:id/image', requireNetworkPlatformPermission('network:moderate'), async (c) => {
+    const id = z.string().uuid().safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+    if (!c.env.ASSET_BUCKET) throw new AppError('Image storage is not configured.', 503, 'STORAGE_NOT_CONFIGURED');
+    const { db, release } = await open(c);
+    try {
+      const ref = await new NetworkPostService(db).submittedRevisionImage(id.data);
+      if (!ref) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+      const row = await new BusinessAssetService(db).get(ref.businessId, ref.assetId).catch(() => null);
+      if (!row || row.kind !== 'post_image') throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+      const bytes = await readStoredImage(new R2AssetStore(c.env.ASSET_BUCKET), row);
+      if (!bytes) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+      return c.body(bytes as unknown as ArrayBuffer, 200, IMAGE_RESPONSE_HEADERS(row.contentType));
+    } finally {
+      release();
+    }
+  });
 
   routes.post('/posts', requireNetworkPlatformPermission('network:author'), async (c) => {
     const body = await parseJsonBody(c.req.raw, contentSchema);

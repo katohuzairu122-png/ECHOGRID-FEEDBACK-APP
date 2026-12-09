@@ -10,6 +10,9 @@ const valid = { handle: 'AbCdEfGhIjKlMnOpQrStUv', stage: 'live', latestRevisionN
 describe('parseBusinessPost / parseBusinessPosts (BCOMM-03)', () => {
   it('accepts the documented shape', () => {
     expect(parseBusinessPost(valid)).toMatchObject({ handle: valid.handle, stage: 'live' });
+    expect(parseBusinessPost(valid)).toMatchObject({ imageAssetId: null }); // an older API response has no image field
+    expect(parseBusinessPost({ ...valid, imageAssetId: '3f2b8c1e-5d4a-4b7e-9c10-1a2b3c4d5e6f' })).toMatchObject({ imageAssetId: '3f2b8c1e-5d4a-4b7e-9c10-1a2b3c4d5e6f' });
+    expect(parseBusinessPost({ ...valid, imageAssetId: 'https://evil.example/x.png' })).toBeNull();
     expect(parseBusinessPosts([valid, { ...valid, stage: 'rejected', reasonCode: 'spam_or_duplicate' }])).toMatchObject({ state: 'ready' });
     expect(parseBusinessPosts([])).toEqual({ state: 'ready', posts: [] });
   });
