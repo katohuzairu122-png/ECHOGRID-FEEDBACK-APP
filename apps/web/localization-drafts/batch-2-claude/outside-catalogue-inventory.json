@@ -1,0 +1,2059 @@
+{
+ "generatedAt": "2026-12-09",
+ "head": "87c37e7 + b6",
+ "summary": {
+  "scannedFiles": 451,
+  "total": 277,
+  "byClass": {
+   "brand-asset": 2,
+   "missing-localization": 190,
+   "invariant": 18,
+   "legal-english-pending-counsel": 67
+  },
+  "missingLocalization": 190,
+  "filesWithMissing": 42,
+  "topAreas": [
+   [
+    "app/platform/network-moderation",
+    52
+   ],
+   [
+    "app/loyalty/dashboard",
+    25
+   ],
+   [
+    "app/dashboard/settlements",
+    20
+   ],
+   [
+    "app/dashboard/settings",
+    17
+   ],
+   [
+    "components/customer-qr-actions.tsx",
+    10
+   ],
+   [
+    "components/brand",
+    9
+   ],
+   [
+    "app/dashboard/network",
+    7
+   ],
+   [
+    "app/feedback/[token]",
+    7
+   ],
+   [
+    "app/platform/tentaship",
+    5
+   ],
+   [
+    "app/invite/[token]",
+    4
+   ],
+   [
+    "app/platform/business-network",
+    4
+   ],
+   [
+    "app/signup/signup-form.tsx",
+    4
+   ],
+   [
+    "app/dashboard/feedback",
+    3
+   ],
+   [
+    "app/global-error.tsx",
+    3
+   ],
+   [
+    "app/platform/billing",
+    3
+   ],
+   [
+    "app/verify-email/page.tsx",
+    3
+   ],
+   [
+    "app/_social-image.tsx",
+    2
+   ],
+   [
+    "app/dashboard/business-switcher.tsx",
+    2
+   ],
+   [
+    "app/dashboard/loyalty",
+    2
+   ],
+   [
+    "app/verify-email/verify-email-form.tsx",
+    2
+   ],
+   [
+    "app/b/[handle]",
+    1
+   ],
+   [
+    "app/dashboard/analytics",
+    1
+   ],
+   [
+    "app/loyalty/[token]",
+    1
+   ],
+   [
+    "components/landing",
+    1
+   ],
+   [
+    "components/settlement-qr-entry.tsx",
+    1
+   ]
+  ]
+ },
+ "findings": [
+  {
+   "file": "app/_social-image.tsx",
+   "line": 27,
+   "kind": "jsx-text",
+   "text": "Tenta",
+   "class": "brand-asset"
+  },
+  {
+   "file": "app/_social-image.tsx",
+   "line": 30,
+   "kind": "jsx-text",
+   "text": "One account. Every loyalty.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/_social-image.tsx",
+   "line": 31,
+   "kind": "jsx-text",
+   "text": "An INFINICUS Company",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/account/recovery/recovery-form.tsx",
+   "line": 89,
+   "kind": "attr:placeholder",
+   "text": "+15551234567",
+   "class": "invariant"
+  },
+  {
+   "file": "app/b/[handle]/page.tsx",
+   "line": 99,
+   "kind": "attr:aria-label",
+   "text": "Tentaship home",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 8,
+   "kind": "attr:title",
+   "text": "Cookie Policy",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 10,
+   "kind": "jsx-text",
+   "text": "How Tentaship uses cookies",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Tentaship uses cookies and similar browser storage that are necessary to authenticate users, protect sessions, preserve security state, and provide requested application features.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 14,
+   "kind": "jsx-text",
+   "text": "Essential storage",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "Authentication and refresh cookies keep signed-in sessions working. Customer-session and impersonation-related cookies support the corresponding requested workflows. These controls are essential to provide the service and are not used for advertising.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "Analytics and advertising",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 19,
+   "kind": "jsx-text",
+   "text": "Tentaship currently does not set optional advertising cookies or third-party behavioural tracking cookies. If that changes, this policy and any required consent controls will be updated before optional tracking is enabled.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 22,
+   "kind": "jsx-text",
+   "text": "Your controls",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/cookies/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "You can block or delete cookies through your browser. Blocking essential cookies will prevent login and other authenticated features from working. Questions can be sent to",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/dashboard/analytics/search/search-filters.tsx",
+   "line": 81,
+   "kind": "attr:placeholder",
+   "text": "e.g. slow service",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/branches/branch-form-dialog.tsx",
+   "line": 155,
+   "kind": "attr:placeholder",
+   "text": "US",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/business-switcher.tsx",
+   "line": 8,
+   "kind": "jsx-text",
+   "text": "Business",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/business-switcher.tsx",
+   "line": 12,
+   "kind": "jsx-text",
+   "text": "Switch",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/community/posts/posts-manager.tsx",
+   "line": 52,
+   "kind": "attr:placeholder",
+   "text": "https://",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/feedback/forms/page.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "Feedback forms",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/feedback/forms/page.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "Publish immutable question sets and assign them to branch QR codes.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/feedback/forms/page.tsx",
+   "line": 16,
+   "kind": "jsx-text",
+   "text": "Create a new version",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/loyalty/redeem/redeem-lookup-form.tsx",
+   "line": 114,
+   "kind": "attr:placeholder",
+   "text": "ABC23XYZ",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/loyalty/scan/page.tsx",
+   "line": 10,
+   "kind": "jsx-text",
+   "text": "Select a business to continue.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/loyalty/tiers/tier-form-dialog.tsx",
+   "line": 50,
+   "kind": "attr:placeholder",
+   "text": "Gold",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/[partnershipId]/page.tsx",
+   "line": 40,
+   "kind": "jsx-text",
+   "text": "Business Network access is not available for your role.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/[partnershipId]/page.tsx",
+   "line": 95,
+   "kind": "jsx-text",
+   "text": "← Business Network",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/business/[handle]/page.tsx",
+   "line": 39,
+   "kind": "jsx-text",
+   "text": "Business Network access is not available for your role.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/business/[handle]/page.tsx",
+   "line": 69,
+   "kind": "jsx-text",
+   "text": "Locations",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/business/[handle]/page.tsx",
+   "line": 134,
+   "kind": "jsx-text",
+   "text": "unauthorized content",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/page.tsx",
+   "line": 140,
+   "kind": "jsx-text",
+   "text": "Business Network access is not available for your role.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/network/page.tsx",
+   "line": 560,
+   "kind": "jsx-text",
+   "text": "unauthorized content",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/profile/public/public-profile-form.tsx",
+   "line": 126,
+   "kind": "attr:placeholder",
+   "text": "https://",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/profile/public/public-profile-form.tsx",
+   "line": 145,
+   "kind": "attr:placeholder",
+   "text": "GB",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/profile/public/public-profile-form.tsx",
+   "line": 191,
+   "kind": "attr:placeholder",
+   "text": "+441134960000",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/profile/public/public-profile-form.tsx",
+   "line": 203,
+   "kind": "attr:placeholder",
+   "text": "https://",
+   "class": "invariant"
+  },
+  {
+   "file": "app/dashboard/settings/team/invite-form.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Email",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/invite-form.tsx",
+   "line": 12,
+   "kind": "jsx-text",
+   "text": "Role",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/invite-form.tsx",
+   "line": 13,
+   "kind": "jsx-text",
+   "text": "Access",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/invite-form.tsx",
+   "line": 13,
+   "kind": "jsx-text",
+   "text": "All branches",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 23,
+   "kind": "attr:label",
+   "text": "Revoke access",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 24,
+   "kind": "attr:label",
+   "text": "Resend",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 24,
+   "kind": "attr:label",
+   "text": "Cancel",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 21,
+   "kind": "jsx-text",
+   "text": "Team management",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 22,
+   "kind": "jsx-text",
+   "text": "Invite a team member",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 22,
+   "kind": "jsx-text",
+   "text": "The invitation link expires after seven days. Pending invitations count toward your plan limit.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Team members",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Each row is one access grant. A person can have more than one branch grant.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "No team members yet.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "All branches",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Save access",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 24,
+   "kind": "jsx-text",
+   "text": "Pending invitations",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settings/team/page.tsx",
+   "line": 24,
+   "kind": "jsx-text",
+   "text": "No pending invitations.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 21,
+   "kind": "jsx-text",
+   "text": "Authorized business or branch",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 33,
+   "kind": "jsx-text",
+   "text": "Load authorized settlement queue",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 38,
+   "kind": "jsx-text",
+   "text": "Customer-provided settlement reference",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 47,
+   "kind": "jsx-text",
+   "text": "Customer-provided access authorization reference",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 55,
+   "kind": "jsx-text",
+   "text": "Inspect consented reward information",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 77,
+   "kind": "jsx-text",
+   "text": "Concrete benefit to fulfill",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 79,
+   "kind": "jsx-text",
+   "text": "Discount",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 80,
+   "kind": "jsx-text",
+   "text": "Free item",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 81,
+   "kind": "jsx-text",
+   "text": "Voucher",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 85,
+   "kind": "jsx-text",
+   "text": "Benefit title",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 89,
+   "kind": "jsx-text",
+   "text": "Benefit description",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 99,
+   "kind": "jsx-text",
+   "text": "Benefit terms",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 113,
+   "kind": "jsx-text",
+   "text": "I independently accept this settlement and commit this business to the benefit described above.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 118,
+   "kind": "jsx-text",
+   "text": "Accept and reserve orphan reward",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 154,
+   "kind": "jsx-text",
+   "text": "I confirm actual fulfillment of the customer-reviewed benefit.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 156,
+   "kind": "jsx-text",
+   "text": "Confirm orphan settlement fulfillment",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/business-settlement-form.tsx",
+   "line": 165,
+   "kind": "jsx-text",
+   "text": "Settlement action recorded. No financial credit was issued.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/page.tsx",
+   "line": 6,
+   "kind": "jsx-text",
+   "text": "Select a receiving business.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/page.tsx",
+   "line": 13,
+   "kind": "jsx-text",
+   "text": "Receiving-business orphan settlement",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/dashboard/settlements/page.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "This workflow settles issued orphan rewards. It does not grant loyalty points, redeem an ordinary loyalty reward, issue Partner Credits or apply Stripe credits.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/feedback-form.tsx",
+   "line": 199,
+   "kind": "jsx-text",
+   "text": "Select",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/feedback-form.tsx",
+   "line": 199,
+   "kind": "jsx-text",
+   "text": "Yes",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/feedback-form.tsx",
+   "line": 199,
+   "kind": "jsx-text",
+   "text": "No",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/feedback-form.tsx",
+   "line": 204,
+   "kind": "jsx-text",
+   "text": "Select",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/page.tsx",
+   "line": 59,
+   "kind": "attr:aria-label",
+   "text": "Branch QR actions",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/page.tsx",
+   "line": 60,
+   "kind": "jsx-text",
+   "text": "Tentaship · Branch engagement",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/feedback/[token]/page.tsx",
+   "line": 65,
+   "kind": "jsx-text",
+   "text": "Choose how you want to engage. Loyalty participation requires customer sign-in and server-side eligibility checks. Scanning alone does not authorize points, rewards or settlement.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/global-error.tsx",
+   "line": 56,
+   "kind": "jsx-text",
+   "text": "Something went wrong",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/global-error.tsx",
+   "line": 57,
+   "kind": "jsx-text",
+   "text": "Tentaship could not load this page. Try again, or come back in a moment.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/global-error.tsx",
+   "line": 73,
+   "kind": "jsx-text",
+   "text": "Try again",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/invite/[token]/page.tsx",
+   "line": 9,
+   "kind": "jsx-text",
+   "text": "Join this Tentaship team",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/invite/[token]/page.tsx",
+   "line": 9,
+   "kind": "jsx-text",
+   "text": "Accept the invitation using the account with the same email address that received it.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/invite/[token]/page.tsx",
+   "line": 9,
+   "kind": "jsx-text",
+   "text": "Log in to accept",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/invite/[token]/page.tsx",
+   "line": 9,
+   "kind": "jsx-text",
+   "text": "Create an account",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/login/login-form.tsx",
+   "line": 53,
+   "kind": "attr:placeholder",
+   "text": "you@example.com",
+   "class": "invariant"
+  },
+  {
+   "file": "app/loyalty/[token]/checkin-panel.tsx",
+   "line": 67,
+   "kind": "jsx-text",
+   "text": "Community",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/[businessId]/page.tsx",
+   "line": 53,
+   "kind": "jsx-text",
+   "text": "0), customerApiFetch",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/phone/phone-verify-form.tsx",
+   "line": 82,
+   "kind": "attr:placeholder",
+   "text": "+96566904591",
+   "class": "invariant"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/page.tsx",
+   "line": 26,
+   "kind": "jsx-text",
+   "text": "Review orphan settlement",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/page.tsx",
+   "line": 27,
+   "kind": "jsx-text",
+   "text": "Business acceptance and your completion consent are independent. No loyalty points, Community Points, Partner Credits or invoice credits are granted here.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 66,
+   "kind": "jsx-text",
+   "text": "I have reviewed this exact benefit and authorize this receiving business to fulfill this orphan reward settlement.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 69,
+   "kind": "jsx-text",
+   "text": "Authorize completion",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 74,
+   "kind": "jsx-text",
+   "text": "Awaiting independent receiving-business acceptance.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 76,
+   "kind": "jsx-text",
+   "text": "Your short-lived completion authorization is recorded. The receiving business must fulfill it before it expires.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 82,
+   "kind": "jsx-text",
+   "text": "Refresh authoritative status",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 86,
+   "kind": "jsx-text",
+   "text": "Cancel settlement request",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/[settlementId]/settlement-review-form.tsx",
+   "line": 93,
+   "kind": "jsx-text",
+   "text": "Request processed. Status above reflects the server response.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 41,
+   "kind": "attr:aria-label",
+   "text": "Claim pages",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Orphan reward settlement",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 24,
+   "kind": "jsx-text",
+   "text": "Only eligible issued rewards can be settled. This does not transfer a loyalty balance, grant Community Points or issue Partner Credits.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 28,
+   "kind": "jsx-text",
+   "text": "No orphan reward claims on this page.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 43,
+   "kind": "jsx-text",
+   "text": "Previous",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 48,
+   "kind": "jsx-text",
+   "text": "Next",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/page.tsx",
+   "line": 51,
+   "kind": "jsx-text",
+   "text": "My settlement requests",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 21,
+   "kind": "jsx-text",
+   "text": "Receiving business’s existing QR token",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 30,
+   "kind": "jsx-text",
+   "text": "Review receiving business",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 40,
+   "kind": "jsx-text",
+   "text": "I authorize this business to view this claim’s minimal settlement information for this request. This does not authorize fulfillment.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 43,
+   "kind": "jsx-text",
+   "text": "Authorize settlement access",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 55,
+   "kind": "jsx-text",
+   "text": "Settlement:",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 58,
+   "kind": "jsx-text",
+   "text": "Access authorization:",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 64,
+   "kind": "jsx-text",
+   "text": "Review benefit and completion consent",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/dashboard/settlements/settlement-access-form.tsx",
+   "line": 67,
+   "kind": "jsx-text",
+   "text": "Keep the review link. The business must accept before you can authorize completion. Cancel from the review page to revoke this pending workflow.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/loyalty/login/otp-login-form.tsx",
+   "line": 61,
+   "kind": "attr:placeholder",
+   "text": "+15551234567",
+   "class": "invariant"
+  },
+  {
+   "file": "app/platform/billing/plans/plan-form-dialog.tsx",
+   "line": 58,
+   "kind": "attr:placeholder",
+   "text": "growth",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/billing/plans/plan-form-dialog.tsx",
+   "line": 105,
+   "kind": "attr:placeholder",
+   "text": "price_...",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/billing/plans/plan-form-dialog.tsx",
+   "line": 114,
+   "kind": "attr:placeholder",
+   "text": "price_...",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/business-network/[reportId]/page.tsx",
+   "line": 126,
+   "kind": "jsx-text",
+   "text": "Reason",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/business-network/[reportId]/page.tsx",
+   "line": 130,
+   "kind": "jsx-text",
+   "text": "Status",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/business-network/[reportId]/page.tsx",
+   "line": 134,
+   "kind": "jsx-text",
+   "text": "Reporter business",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/business-network/[reportId]/page.tsx",
+   "line": 138,
+   "kind": "jsx-text",
+   "text": "Target business",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/loading.tsx",
+   "line": 2,
+   "kind": "jsx-text",
+   "text": "Loading saved drafts…",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 105,
+   "kind": "attr:aria-label",
+   "text": "Saved draft pages",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 63,
+   "kind": "jsx-text",
+   "text": "Back to moderation",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 66,
+   "kind": "jsx-text",
+   "text": "Saved drafts",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 70,
+   "kind": "jsx-text",
+   "text": "Return to the first page",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 78,
+   "kind": "jsx-text",
+   "text": "No editable drafts on this page.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 90,
+   "kind": "jsx-text",
+   "text": "Open draft",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 107,
+   "kind": "jsx-text",
+   "text": "First page",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/drafts/page.tsx",
+   "line": 112,
+   "kind": "jsx-text",
+   "text": "Next page",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/loading.tsx",
+   "line": 2,
+   "kind": "jsx-text",
+   "text": "Loading moderation history…",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 72,
+   "kind": "attr:aria-label",
+   "text": "Moderation records, newest first",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 104,
+   "kind": "attr:aria-label",
+   "text": "Moderation history pages",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 54,
+   "kind": "jsx-text",
+   "text": "Back to moderation",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 57,
+   "kind": "jsx-text",
+   "text": "Moderation history",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 61,
+   "kind": "jsx-text",
+   "text": "Return to latest records",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 67,
+   "kind": "jsx-text",
+   "text": "No moderation records on this page.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 106,
+   "kind": "jsx-text",
+   "text": "Latest records",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/history/page.tsx",
+   "line": 114,
+   "kind": "jsx-text",
+   "text": "Older records",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Moderation history",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/page.tsx",
+   "line": 28,
+   "kind": "jsx-text",
+   "text": "Community moderation",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/page.tsx",
+   "line": 29,
+   "kind": "jsx-text",
+   "text": "Pending approval",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/page.tsx",
+   "line": 32,
+   "kind": "jsx-text",
+   "text": "Pending approval queue could not be loaded.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/page.tsx",
+   "line": 35,
+   "kind": "jsx-text",
+   "text": "Saved drafts",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 27,
+   "kind": "jsx-text",
+   "text": "Moderation reason",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 29,
+   "kind": "jsx-text",
+   "text": "Choose a reason",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 52,
+   "kind": "jsx-text",
+   "text": "Post handle",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 85,
+   "kind": "jsx-text",
+   "text": "Official post authoring",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 96,
+   "kind": "jsx-text",
+   "text": "Existing post handle",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 107,
+   "kind": "jsx-text",
+   "text": "Post text",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 118,
+   "kind": "jsx-text",
+   "text": "Plain text, up to 2,000 characters. Keep personal information out of posts.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 123,
+   "kind": "jsx-text",
+   "text": "Content language",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 154,
+   "kind": "jsx-text",
+   "text": "Continue editing saved draft",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 161,
+   "kind": "jsx-text",
+   "text": "Saved draft handle",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 190,
+   "kind": "jsx-text",
+   "text": "Submitted",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 198,
+   "kind": "jsx-text",
+   "text": "Proposed link",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 205,
+   "kind": "jsx-text",
+   "text": "Approve revision",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 218,
+   "kind": "jsx-text",
+   "text": "Reject revision",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 233,
+   "kind": "jsx-text",
+   "text": "Moderate by post handle",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 236,
+   "kind": "jsx-text",
+   "text": "Use the handle from the queue or the draft receipt. Withdrawal is permanent.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 242,
+   "kind": "jsx-text",
+   "text": "Post handle",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 255,
+   "kind": "jsx-text",
+   "text": "Action",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 263,
+   "kind": "jsx-text",
+   "text": "Suspend",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 264,
+   "kind": "jsx-text",
+   "text": "Lift suspension",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 265,
+   "kind": "jsx-text",
+   "text": "Withdraw",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 266,
+   "kind": "jsx-text",
+   "text": "Pin",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 267,
+   "kind": "jsx-text",
+   "text": "Unpin",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 272,
+   "kind": "jsx-text",
+   "text": "Apply this action to the specified post",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 289,
+   "kind": "jsx-text",
+   "text": "Community moderation",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 290,
+   "kind": "jsx-text",
+   "text": "Official posts require two distinct approvers. Authors cannot approve their own revisions.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 295,
+   "kind": "jsx-text",
+   "text": "Pending approval",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 298,
+   "kind": "jsx-text",
+   "text": "No revisions are awaiting review.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/network-moderation/workspace.tsx",
+   "line": 303,
+   "kind": "jsx-text",
+   "text": "Saved drafts",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/tentaship/campaigns-view.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Tentaship Shuffle campaigns",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/tentaship/campaigns-view.tsx",
+   "line": 12,
+   "kind": "jsx-text",
+   "text": "Read-only. Campaigns cannot be released or opened to participants from here: every version is not released, and release requires approvals that are not yet recorded.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/tentaship/campaigns-view.tsx",
+   "line": 16,
+   "kind": "jsx-text",
+   "text": "Campaigns could not be loaded.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/tentaship/campaigns-view.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "No campaigns have been configured.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/platform/tentaship/campaigns-view.tsx",
+   "line": 24,
+   "kind": "jsx-text",
+   "text": "Status:",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 8,
+   "kind": "attr:title",
+   "text": "Privacy Policy",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 10,
+   "kind": "jsx-text",
+   "text": "Who we are",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Tentaship is a customer feedback, loyalty, messaging, and analytics service operated by INFINICUS LLC. This policy explains how we handle personal information when businesses, their staff, and their customers use Tentaship.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 14,
+   "kind": "jsx-text",
+   "text": "Information we collect",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 16,
+   "kind": "jsx-text",
+   "text": "Account and business information, including names, email addresses, roles, branch details, and account settings.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 17,
+   "kind": "jsx-text",
+   "text": "Customer information supplied through feedback, loyalty, messaging, and notification features, including responses, ratings, contact details, and message content.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "Service data such as authentication events, audit records, QR scans, device or network-derived fraud signals, and technical logs.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 19,
+   "kind": "jsx-text",
+   "text": "Subscription and invoice status received from our payment provider. Tentaship does not store complete card numbers.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "How we use information",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 24,
+   "kind": "jsx-text",
+   "text": "We use information to provide and secure the service, process feedback and loyalty activity, deliver requested messages and notifications, prevent abuse, support users, improve reliability, and meet legal obligations. AI-assisted features may analyse feedback to produce sentiment labels, summaries, and suggested actions.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 27,
+   "kind": "jsx-text",
+   "text": "How information is shared",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 28,
+   "kind": "jsx-text",
+   "text": "We share information with service providers only as needed to operate Tentaship, including hosting, databases, email, SMS, AI processing, monitoring, and payments. We may also disclose information when required by law, to protect users or the service, or as part of a corporate transaction subject to appropriate safeguards.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 31,
+   "kind": "jsx-text",
+   "text": "Retention and security",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 32,
+   "kind": "jsx-text",
+   "text": "We retain information while an account is active and as reasonably needed for service delivery, security, dispute resolution, and legal compliance. Retention periods vary by record type. We use access controls, encryption in transit, tenant isolation, audit logging, and secret-management controls, but no online service can guarantee absolute security.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 35,
+   "kind": "jsx-text",
+   "text": "Your choices and requests",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 36,
+   "kind": "jsx-text",
+   "text": "Depending on where you live, you may have rights to access, correct, export, restrict, object to, or delete personal information. A business using Tentaship may be responsible for responding to requests concerning customer data it controls. Contact us at",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 39,
+   "kind": "jsx-text",
+   "text": "International processing and changes",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/privacy/page.tsx",
+   "line": 40,
+   "kind": "jsx-text",
+   "text": "Our providers may process information in countries other than yours. Where required, we use appropriate transfer safeguards. We may update this policy and will publish the new effective date on this page.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 8,
+   "kind": "attr:title",
+   "text": "Refund and Cancellation Policy",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 10,
+   "kind": "jsx-text",
+   "text": "Trials and cancellation",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "New eligible businesses receive the trial shown during signup. No payment card is required for the cardless trial. Paid subscriptions can be cancelled through the hosted billing portal. Cancellation takes effect at the end of the current paid billing period unless the law requires otherwise.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 14,
+   "kind": "jsx-text",
+   "text": "Refunds",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "Charges are non-refundable after a billing period begins, except where required by law or when Tentaship confirms a duplicate or erroneous charge. Cancelling stops future renewals but does not automatically refund the current period.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "Failed payments and access",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 19,
+   "kind": "jsx-text",
+   "text": "If a renewal fails, the account may remain operational during the stated grace period while payment is retried. Continued failure may reduce or suspend paid functionality. Tentaship does not delete customer data solely because a payment fails.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 22,
+   "kind": "jsx-text",
+   "text": "Requesting help",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/refunds/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Send billing questions and eligible refund requests to",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/signup/signup-form.tsx",
+   "line": 40,
+   "kind": "jsx-text",
+   "text": "Check",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/signup/signup-form.tsx",
+   "line": 41,
+   "kind": "jsx-text",
+   "text": "for a verification link. It expires in 60 minutes. Your business account becomes active after you verify your email.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/signup/signup-form.tsx",
+   "line": 44,
+   "kind": "jsx-text",
+   "text": "If this address has a pending account, a new link will be sent.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/signup/signup-form.tsx",
+   "line": 55,
+   "kind": "jsx-text",
+   "text": "Return to login",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 15,
+   "kind": "attr:aria-label",
+   "text": "Tentaship home",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 33,
+   "kind": "attr:aria-label",
+   "text": "Support links",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "Tentaship Support",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 19,
+   "kind": "jsx-text",
+   "text": "Contact us for account access, feedback collection, billing, privacy, or technical help.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Email support",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 24,
+   "kind": "jsx-text",
+   "text": "Describe the issue and include your business name. Never send passwords or complete payment-card details.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 34,
+   "kind": "jsx-text",
+   "text": "Privacy",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 35,
+   "kind": "jsx-text",
+   "text": "Terms",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/support/page.tsx",
+   "line": 36,
+   "kind": "jsx-text",
+   "text": "Refunds",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 8,
+   "kind": "attr:title",
+   "text": "Terms of Service",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 10,
+   "kind": "jsx-text",
+   "text": "Agreement",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "These terms govern access to Tentaship, a service operated by INFINICUS LLC. By creating an account or using the service, you agree to these terms and confirm that you can enter into this agreement for yourself or the business you represent.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 14,
+   "kind": "jsx-text",
+   "text": "Accounts and acceptable use",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "You must provide accurate account information, protect credentials, and promptly report suspected unauthorised access. You may not use Tentaship unlawfully, interfere with the service, probe or bypass security controls, submit malicious content, impersonate others, or use the service to send spam or abusive communications.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 18,
+   "kind": "jsx-text",
+   "text": "Customer data",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 19,
+   "kind": "jsx-text",
+   "text": "You retain ownership of information you submit. You grant us the limited rights needed to host, process, transmit, and analyse that information to provide and secure Tentaship. You are responsible for having a lawful basis to collect customer information and for giving any notices or obtaining any consents your use requires.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 22,
+   "kind": "jsx-text",
+   "text": "Plans and service changes",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 23,
+   "kind": "jsx-text",
+   "text": "Free, trial, and paid plans may have limits on responses, branches, users, or features. Current limits appear in the product before purchase. We may improve or modify the service and will give reasonable notice when a material change adversely affects paid use.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 26,
+   "kind": "jsx-text",
+   "text": "Availability and warranties",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 27,
+   "kind": "jsx-text",
+   "text": "We work to keep Tentaship reliable and secure, but the service is provided on an “as available” basis to the extent permitted by law. Scheduled maintenance, provider failures, emergencies, or events outside our reasonable control may interrupt access.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 30,
+   "kind": "jsx-text",
+   "text": "Suspension and termination",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 31,
+   "kind": "jsx-text",
+   "text": "You may stop using the service at any time and may manage a paid subscription through the billing portal when available. We may restrict or suspend access for material breach, security risk, unlawful use, or non-payment after applicable notice and grace periods. Provisions that should reasonably survive termination remain effective.",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 34,
+   "kind": "jsx-text",
+   "text": "Liability and contact",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/terms/page.tsx",
+   "line": 35,
+   "kind": "jsx-text",
+   "text": "To the maximum extent permitted by law, neither party is liable for indirect, incidental, special, or consequential loss. Nothing in these terms excludes liability that cannot legally be excluded. Questions about these terms may be sent to",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "app/verify-email/page.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "Verify your business email",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/verify-email/page.tsx",
+   "line": 19,
+   "kind": "jsx-text",
+   "text": "Request a new verification link from the signup page.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/verify-email/page.tsx",
+   "line": 20,
+   "kind": "jsx-text",
+   "text": "Return to business signup",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/verify-email/verify-email-form.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Your email is verified. You can now sign in to continue business onboarding.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "app/verify-email/verify-email-form.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Continue to login",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 10,
+   "kind": "attr:aria-label",
+   "text": "Support and legal",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 7,
+   "kind": "jsx-text",
+   "text": "An",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 8,
+   "kind": "jsx-text",
+   "text": "INFINICUS",
+   "class": "invariant"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 8,
+   "kind": "jsx-text",
+   "text": "Company",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 11,
+   "kind": "jsx-text",
+   "text": "Support",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 12,
+   "kind": "jsx-text",
+   "text": "Privacy",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 13,
+   "kind": "jsx-text",
+   "text": "Terms",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 14,
+   "kind": "jsx-text",
+   "text": "Refunds",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/app-footer.tsx",
+   "line": 15,
+   "kind": "jsx-text",
+   "text": "Cookies",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/logo.tsx",
+   "line": 59,
+   "kind": "jsx-text",
+   "text": "Tenta",
+   "class": "brand-asset"
+  },
+  {
+   "file": "components/brand/logo.tsx",
+   "line": 92,
+   "kind": "jsx-text",
+   "text": "INFINICUS",
+   "class": "invariant"
+  },
+  {
+   "file": "components/brand/powered-by-footer.tsx",
+   "line": 14,
+   "kind": "jsx-text",
+   "text": "Powered by",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/brand/powered-by-footer.tsx",
+   "line": 17,
+   "kind": "jsx-text",
+   "text": "Tentaship",
+   "class": "invariant"
+  },
+  {
+   "file": "components/cashier/cashier-shell.tsx",
+   "line": 49,
+   "kind": "attr:aria-label",
+   "text": "Tentaship",
+   "class": "invariant"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 9,
+   "kind": "attr:aria-label",
+   "text": "Branch activities",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 25,
+   "kind": "attr:aria-label",
+   "text": "Server-authorized branch activities",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 10,
+   "kind": "jsx-text",
+   "text": "Leave feedback",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 16,
+   "kind": "jsx-text",
+   "text": "Enter your loyalty account",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 29,
+   "kind": "jsx-text",
+   "text": "Leave feedback",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 34,
+   "kind": "jsx-text",
+   "text": "Join loyalty",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 50,
+   "kind": "jsx-text",
+   "text": "My loyalty account",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 58,
+   "kind": "jsx-text",
+   "text": "View rewards",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 66,
+   "kind": "jsx-text",
+   "text": "Open customer QR",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/customer-qr-actions.tsx",
+   "line": 71,
+   "kind": "jsx-text",
+   "text": "You may request orphan reward settlement with this business. Settlement requires separate access consent, business acceptance and completion consent.",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/landing/product-previews.tsx",
+   "line": 48,
+   "kind": "jsx-text",
+   "text": "Alex",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 15,
+   "kind": "attr:aria-label",
+   "text": "Tentaship home",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 24,
+   "kind": "attr:aria-label",
+   "text": "Legal and support",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 25,
+   "kind": "jsx-text",
+   "text": "Support",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 26,
+   "kind": "jsx-text",
+   "text": "Privacy",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 27,
+   "kind": "jsx-text",
+   "text": "Terms",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 28,
+   "kind": "jsx-text",
+   "text": "Refunds",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/legal/legal-page.tsx",
+   "line": 29,
+   "kind": "jsx-text",
+   "text": "Cookies",
+   "class": "legal-english-pending-counsel"
+  },
+  {
+   "file": "components/rfm/rfm-config-form.tsx",
+   "line": 20,
+   "kind": "attr:placeholder",
+   "text": "30, 60, 90",
+   "class": "invariant"
+  },
+  {
+   "file": "components/rfm/rfm-config-form.tsx",
+   "line": 21,
+   "kind": "attr:placeholder",
+   "text": "2, 5",
+   "class": "invariant"
+  },
+  {
+   "file": "components/rfm/rfm-config-form.tsx",
+   "line": 22,
+   "kind": "attr:placeholder",
+   "text": "10.000, 50.000",
+   "class": "invariant"
+  },
+  {
+   "file": "components/settlement-qr-entry.tsx",
+   "line": 12,
+   "kind": "jsx-text",
+   "text": "Request consented orphan reward settlement",
+   "class": "missing-localization"
+  },
+  {
+   "file": "components/ui/star-rating.tsx",
+   "line": 29,
+   "kind": "attr:aria-label",
+   "text": "Rating",
+   "class": "missing-localization"
+  }
+ ]
+}
