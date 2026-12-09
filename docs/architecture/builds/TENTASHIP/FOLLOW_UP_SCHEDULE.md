@@ -208,3 +208,14 @@ Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, 
 | SE-01-NOT-DONE | Dedicated export permission (needs a provisioning migration), per-business export rate limit (needs a new binding), streaming for more than 5,000 rows, real-browser acceptance of the download, GET-request audit gap in the audit middleware (pre-existing, also affects business-verification evidence views) | not implemented, disclosed |
 
 Not CI verified, merged, deployed, activated or accepted until the report says so.
+
+## SURVEY-WIZARD-UX-01 — Survey Builder navigation repair (Owner directive, 2026-12-09)
+
+Root cause (from code and design tokens, not yet reproduced in a browser): the builder's Next and Publish buttons were styled `bg-neutral-900 text-white`. Night mode inverts the neutral scale (`--color-neutral-900` = #eef7fb), so the buttons rendered white on near-white (contrast about 1.1:1) and looked disabled. They were never `disabled`: Identity and Audience have no blocking rules (only name and title are required; Description and Purpose are optional; Audience has none).
+
+| ID | Requirement | Status |
+|---|---|---|
+| SWUX-01/02 | Next/Publish use the theme-aware `ws-solid` style (also fixed in the campaign composer, kiosk pairing and feedback form); regression guard test bans `bg-neutral-900` with `text-white`. | implemented, tested (focused unit) |
+| SWUX-03 | Unsaved-content guard (browser confirms before leaving with typed content). Reopening a saved draft still restores only name, title, description and questions (audience, frequency, branch, dates are not reloaded). | partially implemented |
+| SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
+| SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |
