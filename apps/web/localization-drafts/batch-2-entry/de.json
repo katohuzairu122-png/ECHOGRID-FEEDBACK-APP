@@ -1773,6 +1773,31 @@
           "switched_from": "Durch ein anderes Programm ersetzt",
           "legacy_backfill": "Aus Ihren bestehenden Sammelregeln erstellt"
         }
+      },
+      "form": {
+        "chooseReward": "Prämie auswählen",
+        "noRewards": "Erstellen Sie zuerst eine aktive Prämie für einen Gratisartikel, Rabatt oder Gutschein (Kundenbindung, Prämien). Prämien werden aus Ihrem Katalog ausgewählt.",
+        "createRewardLink": "Prämie erstellen",
+        "pointsPerUnit": "Punkte je ausgegebenem {currency}",
+        "pointsPerUnitHint": "Ganze Zahl oder Dezimalzahl, zum Beispiel 1,5. Bruchteile eines Punkts entfallen.",
+        "pointsPerCheckin": "Punkte pro Check-in",
+        "pointsPerCheckinHint": "Punkte für jeden QR-Check-in. 0 bedeutet keine Punkte.",
+        "pointsPerPurchase": "Punkte pro qualifizierendem Einkauf",
+        "pointsPerPurchaseHint": "Für jeden qualifizierenden Einkauf gleich, unabhängig vom Betrag.",
+        "minimumAmount": "Mindesteinkaufsbetrag ({currency}, optional)",
+        "minimumAmountHint": "Einkäufe unter diesem Betrag bringen keinen Ertrag.",
+        "checkinDistinct": "Punkte pro Check-in (getrennt von Einkäufen). 0 bedeutet keine Punkte.",
+        "stampThreshold": "Stempel pro Karte",
+        "stampThresholdHint": "Bei dieser Stempelzahl ist die Karte voll (2 bis 50). Pro qualifizierendem Beleg gibt es einen Stempel.",
+        "freeItemReward": "Gratisartikel als Prämie",
+        "freeItemHint": "Eine aktive Gratisartikelprämie aus Ihrem Katalog.",
+        "stampMinimumHint": "Belege unter diesem Betrag bringen keinen Stempel.",
+        "stampExpiry": "Stempelgültigkeit",
+        "stampExpiryHint": "Sie müssen wählen: Stempel verfallen entweder nie oder nach einer festgelegten Anzahl von Tagen.",
+        "expiryNever": "Verfallen nie",
+        "expiryDays": "Verfallen nach einer festgelegten Anzahl von Tagen",
+        "expiryDaysLabel": "Tage ab dem ersten Stempel",
+        "resetOnCompletion": "Ist die Karte voll, erhält der Kunde die Prämie und startet mit einer neuen Karte bei null."
       }
     }
   },

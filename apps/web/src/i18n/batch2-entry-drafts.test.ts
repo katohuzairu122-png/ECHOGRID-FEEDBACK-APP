@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2091\/\d+ source keys each; 25092 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2114\/\d+ source keys each; 25368 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -804,6 +804,26 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(JSON.parse(out)).toEqual([[], ['de:loyalty.programmes.history.versions: invalid structured message']]);
   });
 
+  it('rejects programme form drift in rates, QR, limits and currency arguments', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(pointsPerUnitHint,pointsPerCheckinHint,stampThresholdHint,minimumAmount)=>(
+        {loyalty:{programmes:{form:{pointsPerUnitHint,pointsPerCheckinHint,stampThresholdHint,minimumAmount}}}}
+      );
+      const source=doc('Decimal, for example 1.5.','Points for each QR check-in; 0 for none.','From 2 to 50.','Minimum ({currency})');
+      const good=doc('Zum Beispiel 1,5.','Punkte pro QR-Check-in, 0 ohne Punkte.','Von 2 bis 50.','Mindestbetrag ({currency})');
+      const bad=doc('Zum Beispiel 15.','Punkte pro Besuch, 0 ohne Punkte.','Von 2 bis 30.','Mindestbetrag');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source), validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.programmes.form.pointsPerUnitHint: decimal rate example changed',
+      'de:loyalty.programmes.form.pointsPerCheckinHint: check-in QR marker changed',
+      'de:loyalty.programmes.form.stampThresholdHint: source numeric values changed',
+      'de:loyalty.programmes.form.minimumAmount: invalid structured message',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -812,8 +832,11 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2091);
+    expect(coverage.translated).toBe(12 * 2114);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
+    const formGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.form.'));
+    expect(formGaps).toHaveLength(61);
+    expect(formGaps[0].key).toBe('loyalty.programmes.form.milestoneMetric');
     const programmeGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'));
     expect(programmeGaps.some((gap: { key: string }) =>
       /^loyalty\.programmes\.(?:(?:title|subtitle)$|(?:setup|none|choose|switch|configure|cards|status|active|others|actions)\.)/.test(gap.key)

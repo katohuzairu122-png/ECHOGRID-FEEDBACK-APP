@@ -1773,6 +1773,31 @@
           "switched_from": "Yerine başka bir program getirildi",
           "legacy_backfill": "Mevcut kazanım kurallarınızdan oluşturuldu"
         }
+      },
+      "form": {
+        "chooseReward": "Ödül seçin",
+        "noRewards": "Önce etkin bir ücretsiz ürün, indirim veya kupon ödülü oluşturun (Sadakat, Ödüller). Ödüller kataloğunuzdan seçilir.",
+        "createRewardLink": "Ödül oluşturun",
+        "pointsPerUnit": "Harcanan her {currency} için puan",
+        "pointsPerUnitHint": "Tam veya ondalık sayı, örneğin 1,5. Puanın kesirli kısmı atılır.",
+        "pointsPerCheckin": "Her giriş için puan",
+        "pointsPerCheckinHint": "Her QR girişi için puan. Puan vermemek için 0 girin.",
+        "pointsPerPurchase": "Koşulları karşılayan her alışveriş için puan",
+        "pointsPerPurchaseHint": "Tutarı ne olursa olsun, koşulları karşılayan her alışverişte aynıdır.",
+        "minimumAmount": "Asgari alışveriş tutarı ({currency}, isteğe bağlı)",
+        "minimumAmountHint": "Bu tutarın altındaki alışverişler kazanç sağlamaz.",
+        "checkinDistinct": "Her giriş için puan (alışverişlerden ayrı). Puan vermemek için 0 girin.",
+        "stampThreshold": "Kart başına damga",
+        "stampThresholdHint": "Kart bu damga sayısına ulaştığında tamamlanır (2 ila 50). Uygun her fiş için bir damga.",
+        "freeItemReward": "Ücretsiz ürün ödülü",
+        "freeItemHint": "Kataloğunuzdaki etkin bir ücretsiz ürün ödülü.",
+        "stampMinimumHint": "Bu tutarın altındaki fişler damga kazandırmaz.",
+        "stampExpiry": "Damgaların geçerlilik süresi",
+        "stampExpiryHint": "Seçim yapmalısınız: Damgalar ya hiç sona ermez ya da belirli sayıda gün sonra geçerliliğini kaybeder.",
+        "expiryNever": "Süresiz geçerli",
+        "expiryDays": "Belirli sayıda gün sonra sona erer",
+        "expiryDaysLabel": "İlk damgadan sonraki gün sayısı",
+        "resetOnCompletion": "Kart tamamlandığında müşteri ödülü kazanır ve sıfırdan yeni bir karta başlar."
       }
     }
   },

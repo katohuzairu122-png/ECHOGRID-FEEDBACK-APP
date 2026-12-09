@@ -1773,6 +1773,31 @@
           "switched_from": "Pinalitan ng ibang programa",
           "legacy_backfill": "Nilikha mula sa umiiral mong mga patakaran sa pag-iipon"
         }
+      },
+      "form": {
+        "chooseReward": "Pumili ng gantimpala",
+        "noRewards": "Gumawa muna ng aktibong gantimpalang libreng item, diskuwento o voucher (Loyalty, Mga gantimpala). Sa iyong katalogo kukunin ang gantimpala.",
+        "createRewardLink": "Gumawa ng gantimpala",
+        "pointsPerUnit": "Puntos sa bawat {currency} na gagastusin",
+        "pointsPerUnitHint": "Buong numero o decimal, halimbawa 1.5. Hindi binibilang ang bahagi ng isang punto.",
+        "pointsPerCheckin": "Puntos sa bawat pag-check in",
+        "pointsPerCheckinHint": "Puntos sa bawat pag-check in gamit ang QR; 0 kung walang ibibigay.",
+        "pointsPerPurchase": "Puntos sa bawat kwalipikadong pagbili",
+        "pointsPerPurchaseHint": "Pareho sa bawat kwalipikadong pagbili, anuman ang halaga.",
+        "minimumAmount": "Minimum na halaga ng pagbili ({currency}, opsyonal)",
+        "minimumAmountHint": "Walang makukuha sa pagbiling mababa rito.",
+        "checkinDistinct": "Puntos sa bawat pag-check in (hiwalay sa pagbili); 0 kung walang ibibigay.",
+        "stampThreshold": "Mga stamp sa bawat card",
+        "stampThresholdHint": "Kumpleto ang card sa ganitong dami ng stamp (2 hanggang 50). Isang stamp sa bawat kwalipikadong resibo.",
+        "freeItemReward": "Gantimpalang libreng item",
+        "freeItemHint": "Aktibong gantimpalang libreng item mula sa iyong katalogo.",
+        "stampMinimumHint": "Walang stamp ang resibong mas mababa sa halagang ito.",
+        "stampExpiry": "Pag-expire ng mga stamp",
+        "stampExpiryHint": "Kailangang pumili: hindi kailanman mag-e-expire ang mga stamp o mag-e-expire ang mga ito pagkalipas ng itinakdang bilang ng araw.",
+        "expiryNever": "Hindi kailanman mag-e-expire",
+        "expiryDays": "Mag-e-expire pagkalipas ng itinakdang bilang ng araw",
+        "expiryDaysLabel": "Mga araw pagkatapos ng unang stamp",
+        "resetOnCompletion": "Kapag kumpleto na ang card, makukuha ng customer ang gantimpala at magsisimula sa sero ang bagong card."
       }
     }
   },

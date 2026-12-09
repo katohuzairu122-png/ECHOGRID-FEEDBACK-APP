@@ -1773,6 +1773,31 @@
           "switched_from": "Digantikan oleh program lain",
           "legacy_backfill": "Dibuat dari aturan perolehan Anda yang sudah ada"
         }
+      },
+      "form": {
+        "chooseReward": "Pilih hadiah",
+        "noRewards": "Buat dahulu hadiah aktif berupa produk gratis, diskon, atau voucer (Loyalitas, Hadiah). Hadiah dipilih dari katalog Anda.",
+        "createRewardLink": "Buat hadiah",
+        "pointsPerUnit": "Poin per {currency} yang dibelanjakan",
+        "pointsPerUnitHint": "Bilangan bulat atau desimal, misalnya 1,5. Pecahan poin dibuang.",
+        "pointsPerCheckin": "Poin per check-in",
+        "pointsPerCheckinHint": "Poin untuk setiap check-in lewat QR; isi 0 jika tidak memberikan poin.",
+        "pointsPerPurchase": "Poin per pembelian yang memenuhi syarat",
+        "pointsPerPurchaseHint": "Sama untuk setiap pembelian yang memenuhi syarat, berapa pun nilainya.",
+        "minimumAmount": "Minimum pembelian ({currency}, opsional)",
+        "minimumAmountHint": "Pembelian di bawah nilai ini tidak menghasilkan apa pun.",
+        "checkinDistinct": "Poin per check-in (terpisah dari pembelian); isi 0 jika tidak memberikan poin.",
+        "stampThreshold": "Stempel per kartu",
+        "stampThresholdHint": "Kartu penuh saat mencapai jumlah stempel ini (2 hingga 50). Satu stempel per struk yang memenuhi syarat.",
+        "freeItemReward": "Hadiah produk gratis",
+        "freeItemHint": "Hadiah produk gratis yang aktif dari katalog Anda.",
+        "stampMinimumHint": "Struk dengan nilai di bawah ini tidak menghasilkan stempel.",
+        "stampExpiry": "Masa berlaku stempel",
+        "stampExpiryHint": "Anda harus memilih: stempel tidak pernah kedaluwarsa atau kedaluwarsa setelah sejumlah hari yang ditentukan.",
+        "expiryNever": "Tidak pernah kedaluwarsa",
+        "expiryDays": "Kedaluwarsa setelah sejumlah hari yang ditentukan",
+        "expiryDaysLabel": "Jumlah hari sejak stempel pertama",
+        "resetOnCompletion": "Saat kartu penuh, pelanggan memperoleh hadiah lalu memulai kartu baru dari nol."
       }
     }
   },

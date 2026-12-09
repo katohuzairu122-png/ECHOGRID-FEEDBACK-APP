@@ -1773,6 +1773,31 @@
           "switched_from": "Substituído por outro programa",
           "legacy_backfill": "Criado com base nas suas regras de acúmulo existentes"
         }
+      },
+      "form": {
+        "chooseReward": "Escolha uma recompensa",
+        "noRewards": "Primeiro, crie uma recompensa ativa de item grátis, desconto ou voucher (Fidelidade, Recompensas). As recompensas são escolhidas no seu catálogo.",
+        "createRewardLink": "Criar uma recompensa",
+        "pointsPerUnit": "Pontos por {currency} gasto",
+        "pointsPerUnitHint": "Número inteiro ou decimal, por exemplo 1,5. As frações de ponto são descartadas.",
+        "pointsPerCheckin": "Pontos por check-in",
+        "pointsPerCheckinHint": "Pontos a cada check-in por QR; use 0 para não atribuir pontos.",
+        "pointsPerPurchase": "Pontos por compra elegível",
+        "pointsPerPurchaseHint": "A mesma quantia de pontos em toda compra elegível, independentemente do valor da compra.",
+        "minimumAmount": "Valor mínimo da compra ({currency}, opcional)",
+        "minimumAmountHint": "Compras abaixo desse valor não geram ganhos.",
+        "checkinDistinct": "Pontos por check-in (separados das compras); use 0 para não atribuir pontos.",
+        "stampThreshold": "Selos por cartão",
+        "stampThresholdHint": "O cartão é preenchido ao atingir esta quantidade de selos (de 2 a 50). Um selo por comprovante elegível.",
+        "freeItemReward": "Recompensa de item grátis",
+        "freeItemHint": "Uma recompensa ativa de item grátis do seu catálogo.",
+        "stampMinimumHint": "Comprovantes abaixo desse valor não geram selo.",
+        "stampExpiry": "Validade dos selos",
+        "stampExpiryHint": "É preciso escolher: os selos nunca expiram ou expiram após um número definido de dias.",
+        "expiryNever": "Nunca expiram",
+        "expiryDays": "Expiram após um número definido de dias",
+        "expiryDaysLabel": "Dias após o primeiro selo",
+        "resetOnCompletion": "Ao completar o cartão, o cliente ganha a recompensa e inicia um novo cartão do zero."
       }
     }
   },

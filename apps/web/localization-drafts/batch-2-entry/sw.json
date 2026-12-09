@@ -1773,6 +1773,31 @@
           "switched_from": "Nafasi yake imechukuliwa na mpango mwingine",
           "legacy_backfill": "Imeundwa kwa kutumia masharti yako ya awali ya kujipatia zawadi"
         }
+      },
+      "form": {
+        "chooseReward": "Chagua zawadi",
+        "noRewards": "Unda kwanza zawadi inayotumika ya bidhaa ya bila malipo, punguzo au vocha (Uaminifu, Zawadi). Zawadi huchaguliwa kwenye orodha yako.",
+        "createRewardLink": "Unda zawadi",
+        "pointsPerUnit": "Pointi kwa kila {currency} inayotumika",
+        "pointsPerUnitHint": "Namba nzima au ya desimali, kwa mfano 1.5. Sehemu ya pointi isiyofikia pointi nzima huondolewa.",
+        "pointsPerCheckin": "Pointi kwa kila kuthibitisha ziara",
+        "pointsPerCheckinHint": "Pointi kwa kila uthibitisho wa ziara kwa QR; 0 ikiwa hutoi pointi.",
+        "pointsPerPurchase": "Pointi kwa kila ununuzi unaostahiki",
+        "pointsPerPurchaseHint": "Idadi ni ileile kwa kila ununuzi unaostahiki, bila kujali kiasi chake.",
+        "minimumAmount": "Kiasi cha chini cha ununuzi ({currency}, si lazima)",
+        "minimumAmountHint": "Ununuzi wa chini ya kiwango hiki haupati chochote.",
+        "checkinDistinct": "Pointi kwa kila uthibitisho wa ziara (tofauti na ununuzi); 0 ikiwa hutoi pointi.",
+        "stampThreshold": "Mihuri kwa kila kadi",
+        "stampThresholdHint": "Kadi hukamilika ikifikia idadi hii ya mihuri (2 hadi 50). Muhuri mmoja kwa kila risiti inayostahiki.",
+        "freeItemReward": "Zawadi ya bidhaa ya bila malipo",
+        "freeItemHint": "Zawadi inayotumika ya bidhaa ya bila malipo kutoka kwenye orodha yako.",
+        "stampMinimumHint": "Risiti za kiasi cha chini ya kiwango hiki hazipati muhuri.",
+        "stampExpiry": "Muda wa mihuri kuisha",
+        "stampExpiryHint": "Lazima uchague: mihuri isimalize muda kamwe au imalize muda baada ya idadi fulani ya siku.",
+        "expiryNever": "Hazitaisha muda kamwe",
+        "expiryDays": "Zitaisha muda baada ya idadi fulani ya siku",
+        "expiryDaysLabel": "Siku baada ya muhuri wa kwanza",
+        "resetOnCompletion": "Kadi ikikamilika, mteja anapata zawadi na kadi mpya inaanza sifuri."
       }
     }
   },

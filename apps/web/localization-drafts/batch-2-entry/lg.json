@@ -1773,6 +1773,31 @@
           "switched_from": "Enteekateeka endala yaddamu mu kifo kyayo",
           "legacy_backfill": "Yatondebwawo okuva mu mateeka go agabaddewo ag'okufuna empeera"
         }
+      },
+      "form": {
+        "chooseReward": "Londa empeera",
+        "noRewards": "Sooka oteekewo empeera ekola ey'ekintu eky'obwereere, okukendeeza ku bbeeyi oba vawuca (Obwesigwa, Empeera). Empeera zirondebwa mu lukalala lwo.",
+        "createRewardLink": "Teekawo empeera",
+        "pointsPerUnit": "Obubonero ku buli {currency} esaasaanyiziddwa",
+        "pointsPerUnitHint": "Omuwendo omujjuvu oba ogw'obutundutundu, okugeza 1.5. Ekitundu ekitasobola kukola kabonero kajjuvu tekibalibwa.",
+        "pointsPerCheckin": "Obubonero ku buli kukakasa okukyalira",
+        "pointsPerCheckinHint": "Obubonero buli lwe bakakasa okukyalira ne QR; 0 singa tewali bubonero.",
+        "pointsPerPurchase": "Obubonero ku buli kugula okutuukiriza ebisaanyizo",
+        "pointsPerPurchaseHint": "Bwe bumu ku buli kugula okutuukiriza ebisaanyizo, omuwendo ogusaasaanyiziddwa gwonna.",
+        "minimumAmount": "Omuwendo ogusinga obutono ogw'okugula ({currency}, si gwa buwaze)",
+        "minimumAmountHint": "Okugula okutatuuka ku muwendo guno tekufuna kintu.",
+        "checkinDistinct": "Obubonero ku buli kukakasa okukyalira (byawukana ku kugula); 0 singa tewali bubonero.",
+        "stampThreshold": "Sitampu ku buli kaadi",
+        "stampThresholdHint": "Kaadi ejjula ng'efunye sitampu eziwera omuwendo guno (2 okutuuka ku 50). Sitampu emu ku buli lisiiti etuukiriza ebisaanyizo.",
+        "freeItemReward": "Empeera y'ekintu eky'obwereere",
+        "freeItemHint": "Empeera ekola ey'ekintu eky'obwereere okuva mu lukalala lwo.",
+        "stampMinimumHint": "Lisiiti ezitatuuka ku muwendo guno tezifuna sitampu.",
+        "stampExpiry": "Ennaku za sitampu okukoma",
+        "stampExpiryHint": "Olina okulondako: sitampu tezimalako nnaku oba zikoma oluvannyuma lw'omuwendo gw'ennaku oguteekeddwawo.",
+        "expiryNever": "Tezikoma",
+        "expiryDays": "Zikoma oluvannyuma lw'omuwendo gw'ennaku oguteekeddwawo",
+        "expiryDaysLabel": "Ennaku okuva ku sitampu esooka",
+        "resetOnCompletion": "Kaadi bw'ejjula kasitoma afuna empeera, n'atandika kaadi empya okuva ku ziro."
       }
     }
   },

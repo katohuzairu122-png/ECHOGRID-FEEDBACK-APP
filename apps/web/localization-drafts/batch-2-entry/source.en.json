@@ -1773,6 +1773,31 @@
           "switched_from": "Replaced by another programme",
           "legacy_backfill": "Created from your existing earning rules"
         }
+      },
+      "form": {
+        "chooseReward": "Choose a reward",
+        "noRewards": "Create an active free-item, discount or voucher reward first (Loyalty, Rewards); prizes are chosen from your catalogue.",
+        "createRewardLink": "Create a reward",
+        "pointsPerUnit": "Points per {currency} spent",
+        "pointsPerUnitHint": "Whole or decimal, for example 1.5. Fractions of a point are dropped.",
+        "pointsPerCheckin": "Points per check-in",
+        "pointsPerCheckinHint": "Points for each QR check-in; 0 for none.",
+        "pointsPerPurchase": "Points per qualifying purchase",
+        "pointsPerPurchaseHint": "The same for every qualifying purchase, whatever the amount.",
+        "minimumAmount": "Minimum purchase ({currency}, optional)",
+        "minimumAmountHint": "Purchases below this earn nothing.",
+        "checkinDistinct": "Points per check-in (separate from purchases); 0 for none.",
+        "stampThreshold": "Stamps per card",
+        "stampThresholdHint": "The card is complete at this many stamps (2 to 50). One stamp per eligible receipt.",
+        "freeItemReward": "Free item reward",
+        "freeItemHint": "An active free-item reward from your catalogue.",
+        "stampMinimumHint": "Receipts below this do not earn a stamp.",
+        "stampExpiry": "Stamp expiry",
+        "stampExpiryHint": "You must choose: stamps either never expire or expire after a number of days.",
+        "expiryNever": "Never expire",
+        "expiryDays": "Expire after a number of days",
+        "expiryDaysLabel": "Days after the first stamp",
+        "resetOnCompletion": "When a card is completed the customer earns the reward and starts a new card from zero."
       }
     }
   },

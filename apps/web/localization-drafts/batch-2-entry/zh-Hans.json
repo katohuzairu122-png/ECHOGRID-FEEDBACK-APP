@@ -1773,6 +1773,31 @@
           "switched_from": "已被其他计划替换",
           "legacy_backfill": "基于您现有的累计规则创建"
         }
+      },
+      "form": {
+        "chooseReward": "选择奖励",
+        "noRewards": "请先创建一项已启用的免费商品、折扣或代金券奖励（忠诚度，奖励）。奖品从您的奖励目录中选择。",
+        "createRewardLink": "创建奖励",
+        "pointsPerUnit": "每消费 {currency} 可获得的积分",
+        "pointsPerUnitHint": "可输入整数或小数，例如 1.5。积分的小数部分将舍去。",
+        "pointsPerCheckin": "每次签到的积分",
+        "pointsPerCheckinHint": "每次扫描 QR 二维码签到获得的积分；不发放时填 0。",
+        "pointsPerPurchase": "每笔符合条件的消费可获积分",
+        "pointsPerPurchaseHint": "无论消费金额多少，每笔符合条件的消费获得相同积分。",
+        "minimumAmount": "最低消费金额（{currency}，选填）",
+        "minimumAmountHint": "低于此金额的消费不会获得奖励或积分。",
+        "checkinDistinct": "每次签到的积分（与消费分开计算）；不发放时填 0。",
+        "stampThreshold": "每张卡的印章数",
+        "stampThresholdHint": "集齐此数量的印章即可填满卡片（2 至 50）。每张符合条件的小票可得一个印章。",
+        "freeItemReward": "免费商品奖励",
+        "freeItemHint": "从您的奖励目录中选择已启用的免费商品奖励。",
+        "stampMinimumHint": "金额低于此门槛的小票不会获得印章。",
+        "stampExpiry": "印章有效期",
+        "stampExpiryHint": "必须选择：印章永不过期，或在指定天数后过期。",
+        "expiryNever": "永不过期",
+        "expiryDays": "指定天数后过期",
+        "expiryDaysLabel": "从第一个印章起算的天数",
+        "resetOnCompletion": "集满一张卡后，顾客获得奖励，并从零开始使用一张新卡。"
       }
     }
   },
