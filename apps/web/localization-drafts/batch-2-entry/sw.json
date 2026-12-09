@@ -1687,6 +1687,26 @@
           "example": "Mfano: nunua bidhaa 5 za mkate na keki ili upate zawadi.",
           "needs": "Inahitaji data iliyothibitishwa kwa kila bidhaa iliyonunuliwa, ambayo bado haipatikani."
         }
+      },
+      "confirmLabel": {
+        "pause": "Ninathibitisha",
+        "retire": "Ninathibitisha",
+        "activate-existing": "Ninathibitisha"
+      },
+      "activation": {
+        "title": "Kabla ya kuwasha mpango",
+        "keeps": "Kinachobaki: salio la pointi la kila mteja, miamala ya awali, zawadi alizopata, viwango na historia ya mipango ya awali.",
+        "changes": "Kinachobadilika: kuanzia unapowasha mpango huu, ununuzi na ziara mpya zitafuata masharti yake. Kilichopatikana awali hakitabadilishwa.",
+        "consent": "Maendeleo ya mpango wa awali yanahifadhiwa lakini hayabadilishwi kuwa aina nyingine (mihuri haibadilishwi kuwa pointi). Wateja watajiunga na mpango mpya watakapofanya shughuli inayostahiki, kulingana na ridhaa waliyokwisha kutoa.",
+        "replaces": "Mpango huu utachukua nafasi ya mpango unaotumika: {name}.",
+        "confirm": "Nimeelewa na ninataka kuwasha mpango huu.",
+        "ownerOnly": "Ni mmiliki wa biashara pekee anayeweza kuwasha au kusitisha mpango kwa muda, au kuchagua mpango mwingine."
+      },
+      "saved": {
+        "draft": "Rasimu imehifadhiwa.",
+        "activated": "Mpango umewashwa.",
+        "paused": "Mpango umesitishwa kwa muda. Wateja hawatapata chochote hadi mpango uwe unatumika.",
+        "retired": "Mpango umefungwa kabisa."
       }
     }
   },

@@ -1687,6 +1687,26 @@
           "example": "Contoh: beli 5 produk toko roti untuk mendapatkan hadiah.",
           "needs": "Diperlukan data pembelian terverifikasi per barang, yang belum tersedia."
         }
+      },
+      "confirmLabel": {
+        "pause": "Saya mengonfirmasi",
+        "retire": "Saya mengonfirmasi",
+        "activate-existing": "Saya mengonfirmasi"
+      },
+      "activation": {
+        "title": "Sebelum mengaktifkan",
+        "keeps": "Yang tetap tersimpan: saldo poin setiap pelanggan, transaksi sebelumnya, hadiah yang sudah diperoleh, tingkat, dan riwayat program terdahulu.",
+        "changes": "Yang berubah: sejak program diaktifkan, pembelian dan kunjungan baru mengikuti aturan program ini. Perolehan sebelumnya tidak akan diubah.",
+        "consent": "Kemajuan dari program sebelumnya disimpan, tetapi tidak dikonversi (stempel tidak menjadi poin). Pelanggan bergabung ke program baru pada aktivitas berikutnya yang memenuhi syarat, sesuai cakupan persetujuan yang sudah diberikan.",
+        "replaces": "Ini akan menggantikan program aktif: {name}.",
+        "confirm": "Saya mengerti dan ingin mengaktifkan program ini.",
+        "ownerOnly": "Hanya pemilik usaha yang dapat mengaktifkan, menjeda, atau mengganti program."
+      },
+      "saved": {
+        "draft": "Draf disimpan.",
+        "activated": "Program diaktifkan.",
+        "paused": "Program dijeda. Pelanggan tidak memperoleh apa pun hingga ada program yang aktif.",
+        "retired": "Program dihentikan secara permanen."
       }
     }
   },

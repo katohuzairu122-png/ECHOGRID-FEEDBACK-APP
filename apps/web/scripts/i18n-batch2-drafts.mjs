@@ -74,6 +74,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.programmes.activation.replaces', 'name'],
   ['b2b.dashboard.termsHeading', ['version']],
   [`${customer}.accountDeletion.pendingDescription`, 'date'],
   ...['checkin', 'rewardCard'].map((key) => [`${customer}.${key}.points`, 'points']),
@@ -421,6 +422,8 @@ export function readEntryReview() {
     status: messages.loyalty.programmes.status, active: messages.loyalty.programmes.active,
     others: messages.loyalty.programmes.others, actions: messages.loyalty.programmes.actions,
     types: messages.loyalty.programmes.types,
+    confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
+    saved: messages.loyalty.programmes.saved,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -731,10 +734,14 @@ export function renderEntryPreview(dossiers) {
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => key !== 'types')),
+        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved'].includes(key))),
         'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.programmes.types, 'loyalty.programmes.types', 'data-loyalty-programme-types-copy', draft.loyalty.programmes.cards.title, locale)}
+      <hr>${renderReviewCopy(
+        { confirmLabel: draft.loyalty.programmes.confirmLabel, activation: draft.loyalty.programmes.activation, saved: draft.loyalty.programmes.saved },
+        'loyalty.programmes', 'data-loyalty-programme-lifecycle-copy', draft.loyalty.programmes.activation.title, locale,
+      )}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

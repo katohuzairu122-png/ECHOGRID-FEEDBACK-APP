@@ -1687,6 +1687,26 @@
           "example": "Beispiel: 5 Backwaren kaufen und eine Prämie erhalten.",
           "needs": "Dafür sind verifizierte Kaufdaten pro Artikel nötig, die noch nicht vorliegen."
         }
+      },
+      "confirmLabel": {
+        "pause": "Ich bestätige",
+        "retire": "Ich bestätige",
+        "activate-existing": "Ich bestätige"
+      },
+      "activation": {
+        "title": "Vor der Aktivierung",
+        "keeps": "Das bleibt erhalten: der Punktestand aller Kunden, frühere Transaktionen, verdiente Prämien, Stufen und der Verlauf früherer Programme.",
+        "changes": "Das ändert sich: Ab der Aktivierung gelten die Regeln dieses Programms für neue Einkäufe und Besuche. Bisherige Gutschriften bleiben unverändert.",
+        "consent": "Der Fortschritt im vorherigen Programm bleibt erhalten, wird aber nicht umgewandelt (Stempel werden nicht zu Punkten). Kunden treten beim nächsten qualifizierenden Vorgang im Rahmen ihrer bestehenden Einwilligung dem neuen Programm bei.",
+        "replaces": "Dieses Programm ersetzt das aktive Programm: {name}.",
+        "confirm": "Ich habe verstanden und möchte dieses Programm aktivieren.",
+        "ownerOnly": "Nur der Geschäftsinhaber kann ein Programm aktivieren, pausieren oder wechseln."
+      },
+      "saved": {
+        "draft": "Entwurf gespeichert.",
+        "activated": "Programm aktiviert.",
+        "paused": "Programm pausiert. Kunden sammeln erst wieder etwas, wenn ein Programm aktiv ist.",
+        "retired": "Programm endgültig eingestellt."
       }
     }
   },

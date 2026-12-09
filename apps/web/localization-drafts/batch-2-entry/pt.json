@@ -1687,6 +1687,26 @@
           "example": "Exemplo: compre 5 produtos de padaria para ganhar uma recompensa.",
           "needs": "São necessários dados de compra verificados por item, ainda indisponíveis."
         }
+      },
+      "confirmLabel": {
+        "pause": "Confirmo",
+        "retire": "Confirmo",
+        "activate-existing": "Confirmo"
+      },
+      "activation": {
+        "title": "Antes de ativar",
+        "keeps": "O que é mantido: o saldo de pontos de cada cliente, as transações anteriores, as recompensas conquistadas, os níveis e o histórico dos programas anteriores.",
+        "changes": "O que muda: novas compras e visitas passam a seguir as regras deste programa a partir da ativação. Os ganhos anteriores nunca são alterados.",
+        "consent": "O progresso no programa anterior é mantido, mas não convertido (selos não viram pontos). Os clientes entram no novo programa na próxima atividade elegível, nos limites do consentimento já concedido.",
+        "replaces": "Este programa vai substituir o programa ativo: {name}.",
+        "confirm": "Entendi e quero ativar este programa.",
+        "ownerOnly": "Somente o proprietário da empresa pode ativar, pausar ou trocar o programa."
+      },
+      "saved": {
+        "draft": "Rascunho salvo.",
+        "activated": "Programa ativado.",
+        "paused": "Programa pausado. Os clientes não ganham nada até haver um programa ativo.",
+        "retired": "Programa encerrado definitivamente."
       }
     }
   },

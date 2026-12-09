@@ -1687,6 +1687,26 @@
           "example": "Örnek: ödül kazanmak için 5 fırın ürünü alın.",
           "needs": "Ürün bazında doğrulanmış satın alma verileri gerekiyor; bu veriler henüz mevcut değil."
         }
+      },
+      "confirmLabel": {
+        "pause": "Onaylıyorum",
+        "retire": "Onaylıyorum",
+        "activate-existing": "Onaylıyorum"
+      },
+      "activation": {
+        "title": "Etkinleştirmeden önce",
+        "keeps": "Korunanlar: Her müşterinin puan bakiyesi, geçmiş işlemleri, kazanılmış ödülleri, seviyeleri ve önceki programların geçmişi.",
+        "changes": "Değişenler: Etkinleştirdiğiniz andan itibaren yeni alışverişler ve ziyaretler bu programa göre işlenir. Geçmiş kazanımlar hiçbir zaman değiştirilmez.",
+        "consent": "Önceki programdaki ilerleme saklanır ancak dönüştürülmez (damgalar puana dönüşmez). Müşteriler mevcut onaylarının kapsamında, koşulları karşılayan bir sonraki işlemleriyle yeni programa katılır.",
+        "replaces": "Bu program, etkin programın ({name}) yerini alacak.",
+        "confirm": "Anladım ve bu programı etkinleştirmek istiyorum.",
+        "ownerOnly": "Programı yalnızca işletme sahibi etkinleştirebilir, duraklatabilir veya değiştirebilir."
+      },
+      "saved": {
+        "draft": "Taslak kaydedildi.",
+        "activated": "Program etkinleştirildi.",
+        "paused": "Program duraklatıldı. Bir program etkin olana kadar müşteriler kazanım elde edemez.",
+        "retired": "Program kalıcı olarak sonlandırıldı."
       }
     }
   },

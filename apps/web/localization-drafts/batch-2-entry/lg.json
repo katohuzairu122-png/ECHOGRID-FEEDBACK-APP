@@ -1687,6 +1687,26 @@
           "example": "Okugeza: gula ebintu 5 eby’omugaati n’emigaati egy’enjawulo ofune empeera.",
           "needs": "Yeetaaga obukakafu ku buli kintu ekyaguliddwa, obutannaba kubawo."
         }
+      },
+      "confirmLabel": {
+        "pause": "Nkakasa",
+        "retire": "Nkakasa",
+        "activate-existing": "Nkakasa"
+      },
+      "activation": {
+        "title": "Nga tonnatandika nteekateeka",
+        "keeps": "Ebinaasigala: obubonero bwa buli kasitoma bw'alina, ebyakolebwa edda, empeera ze yafuna, emitendera n'ebyafaayo by'enteekateeka ezasooka.",
+        "changes": "Ebinaakyuka: bw'onootandika enteekateeka eno, okugula n'okukyalira okw'omu maaso kunaagoberera amateeka gaayo. Kasitoma bye yafuna edda tebijja kukyusibwa.",
+        "consent": "Kasitoma by'atuuseeko mu nteekateeka eyasooka bikuumibwa naye tebikyusibwa (sitampu tezifuuka bubonero). Bakasitoma bajja kwegatta ku nteekateeka empya ku mulundi oguddako lwe banaakola ekituukiriza ebisaanyizo, nga bagoberera olukusa lwe baawa edda.",
+        "replaces": "Enteekateeka eno ejja kudda mu kifo ky'ekola kati: {name}.",
+        "confirm": "Ntegedde era njagala okutandika enteekateeka eno.",
+        "ownerOnly": "Nannyini bizinensi yekka y'asobola okutandika, okuyimirizaamu oba okukyusa enteekateeka."
+      },
+      "saved": {
+        "draft": "Enteekateeka etannaggwa eterekeddwa.",
+        "activated": "Enteekateeka etandise okukola.",
+        "paused": "Enteekateeka eyimiriziddwamu. Bakasitoma tebalina kye banaafuna okutuusa ng'enteekateeka etandise okukola.",
+        "retired": "Enteekateeka eggaddwa ddala."
       }
     }
   },

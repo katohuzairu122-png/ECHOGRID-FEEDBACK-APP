@@ -1687,6 +1687,26 @@
           "example": "Halimbawa: bumili ng 5 produktong panaderya para makakuha ng gantimpala.",
           "needs": "Kailangan ang na-verify na datos ng bawat biniling item, na hindi pa available."
         }
+      },
+      "confirmLabel": {
+        "pause": "Kinukumpirma ko",
+        "retire": "Kinukumpirma ko",
+        "activate-existing": "Kinukumpirma ko"
+      },
+      "activation": {
+        "title": "Bago mo i-activate",
+        "keeps": "Mananatili ang balanse ng puntos ng bawat customer, mga nakaraang transaksyon, nakuhang gantimpala, mga antas, at kasaysayan ng mga nakaraang programa.",
+        "changes": "Kapag na-activate na ito, susunod sa programang ito ang mga bagong pagbili at pagbisita. Hindi babaguhin ang anumang naipon noon.",
+        "consent": "Mananatili ang progreso sa nakaraang programa, pero hindi ito iko-convert (hindi magiging puntos ang mga stamp). Sasali ang mga customer sa bagong programa sa susunod nilang kwalipikadong aktibidad, alinsunod sa pahintulot na ibinigay na nila.",
+        "replaces": "Papalitan nito ang aktibong programang {name}.",
+        "confirm": "Nauunawaan ko at gusto kong i-activate ang programang ito.",
+        "ownerOnly": "Ang may-ari lang ng negosyo ang maaaring mag-activate, mag-pause, o magpalit ng programa."
+      },
+      "saved": {
+        "draft": "Na-save ang draft.",
+        "activated": "Na-activate ang programa.",
+        "paused": "Naka-pause ang programa. Walang maiipon ang mga customer hanggang magkaroon ng aktibong programa.",
+        "retired": "Tuluyan nang isinara ang programa."
       }
     }
   },

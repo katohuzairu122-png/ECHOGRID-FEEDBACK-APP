@@ -1687,6 +1687,26 @@
           "example": "Example: buy five bakery products to earn a reward.",
           "needs": "Needs verified item-level purchase data, which is not available yet."
         }
+      },
+      "confirmLabel": {
+        "pause": "I confirm",
+        "retire": "I confirm",
+        "activate-existing": "I confirm"
+      },
+      "activation": {
+        "title": "Before you activate",
+        "keeps": "What stays: every customer's points balance, past transactions, earned rewards, tiers and the history of earlier programmes.",
+        "changes": "What changes: new purchases and visits follow this programme from the moment you activate it. Past earnings are never rewritten.",
+        "consent": "Progress from the previous programme is kept but not converted (stamps do not become points). Customers join the new programme with their next qualifying activity, within their existing consent.",
+        "replaces": "This will replace the active programme: {name}.",
+        "confirm": "I understand and want to activate this programme.",
+        "ownerOnly": "Only the business Owner can activate, pause or switch the programme."
+      },
+      "saved": {
+        "draft": "Draft saved.",
+        "activated": "Programme activated.",
+        "paused": "Programme paused. Customers earn nothing until one is active.",
+        "retired": "Programme retired."
       }
     }
   },
