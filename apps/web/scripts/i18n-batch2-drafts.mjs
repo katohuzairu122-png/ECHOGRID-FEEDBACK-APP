@@ -50,6 +50,9 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint',
+    'bonusValueHint', 'missionDaysHint']
+    .map((key) => `loyalty.programmes.form.${key}`),
   ...['LP-01', 'LP-02', 'LP-03', 'LP-04', 'LP-07'].map((id) => `loyalty.programmes.types.${id}.example`),
   'loyalty.staff.tiers.emptyDescription',
   `${customer}.accountDeletion.explanation`,
@@ -76,6 +79,9 @@ const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
+  ['loyalty.programmes.history.versions', 'retainedVersions'],
+  ...['threshold', 'milestoneReward', 'windowDays'].map((key) => [`loyalty.programmes.form.${key}`, ['n']]),
+  ...['pointsPerUnit', 'minimumAmount', 'metricSpend', 'currencyNote', 'objectiveSpend'].map((key) => [`loyalty.programmes.form.${key}`, 'currency']),
   ...['lp01', 'lp04_purchases', 'lp04_visits', 'lp04_spend', 'lp05_day', 'lp05_week']
     .map((id) => [`loyalty.programmes.preview.lines.${id}`, ['n']]),
   ['loyalty.programmes.preview.lines.lp06', ['start', 'end', 'days']],
@@ -217,8 +223,13 @@ const structuredCopy = new Map([
 ]);
 
 // These catalogue counters use one cardinal argument; leave other ICU shapes outside this contract.
-function parseCountPlural(value, locale) {
-  const match = value.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
+function parseCountPlural(value, locale, contract = 'countPlural') {
+  // The existing English history message places "kept" after its ICU expression.
+  // Draft languages put the retention wording inside their own plural branches.
+  const suffix = contract === 'retainedVersions' && locale === 'en' ? ' kept' : '';
+  if (suffix && !value.endsWith(suffix)) return null;
+  const plural = suffix ? value.slice(0, -suffix.length) : value;
+  const match = plural.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
   if (!match) return null;
   const body = match[1].trim();
   const entries = [...body.matchAll(/(zero|one|two|few|many|other)\s*\{([^{}]+)\}/gu)];
@@ -234,7 +245,7 @@ function parseCountPlural(value, locale) {
   if (body.slice(cursor).trim() !== '') return null;
   const rules = new Intl.PluralRules(locale);
   if (!isDeepStrictEqual(Object.keys(forms).sort(), rules.resolvedOptions().pluralCategories.sort())) return null;
-  return { forms, rules };
+  return { forms, rules, suffix };
 }
 
 // Fixed offline review contract: three outcomes, each with the same three subject arms.
@@ -274,7 +285,7 @@ function validCopy(key, value, locale) {
     return value.endsWith(arrow) && plainText.test(label) && !/[←→]/u.test(label);
   }
   if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
-  if (contract === 'countPlural') return parseCountPlural(value, locale) !== null;
+  if (contract === 'countPlural' || contract === 'retainedVersions') return parseCountPlural(value, locale, contract) !== null;
   if (contract === 'machineReward') {
     const code = '<machine>{code}</machine>';
     if (!value.includes(code) || !value.includes('{points}')
@@ -340,6 +351,17 @@ export function validateDraft(locale, draft, source) {
             !isDeepStrictEqual(value.match(/\b\d{1,2}:\d{2}\b/g), ['14:00', '17:00']) ||
             !isDeepStrictEqual(numbers(value), ['00', '00', '14', '17']))) {
         errors.push(`${locale}:${key}: off-peak window changed`);
+      }
+      if (key === 'loyalty.programmes.form.pointsPerUnitHint' &&
+          !isDeepStrictEqual(value.match(/\d+(?:[.,]\d+)?/gu)?.map((n) => n.replace(',', '.')), ['1.5'])) {
+        errors.push(`${locale}:${key}: decimal rate example changed`);
+      }
+      if (['loyalty.programmes.form.pointsPerCheckinHint', 'loyalty.programmes.form.evidenceVisit'].includes(key) && !/\bQR\b/u.test(value)) {
+        errors.push(`${locale}:${key}: check-in QR marker changed`);
+      }
+      if (key === 'loyalty.programmes.form.missionKeyHint' &&
+          (value.match(/(?<![A-Za-z0-9-])three-in-seven(?![A-Za-z0-9-])/gu)?.length ?? 0) !== 1) {
+        errors.push(`${locale}:${key}: mission name example changed`);
       }
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
@@ -429,6 +451,8 @@ export function readEntryReview() {
     types: messages.loyalty.programmes.types,
     confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
     saved: messages.loyalty.programmes.saved, preview: messages.loyalty.programmes.preview,
+    errors: messages.loyalty.programmes.errors, issues: messages.loyalty.programmes.issues, history: messages.loyalty.programmes.history,
+    form: messages.loyalty.programmes.form,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -505,17 +529,20 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
+    if (prefix === 'loyalty.programmes.form' && key === 'missionKeyHint') {
+      sample = sample.replace('three-in-seven', '<bdi dir="ltr">three-in-seven</bdi>');
+    }
     if (contract === 'currency') {
       const unit = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' }).format(1);
       sample = sample.replace('{currency}', `<bdi>${escape(unit)}</bdi>`);
     }
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
     if (contract === 'count') sample = sample.replace('{count}', `<bdi>${escape(new Intl.NumberFormat(locale).format(5))}</bdi>`);
-    if (contract === 'countPlural') {
-      const parsed = parseCountPlural(value, locale);
+    if (contract === 'countPlural' || contract === 'retainedVersions') {
+      const parsed = parseCountPlural(value, locale, contract);
       if (parsed) {
         const fmt = new Intl.NumberFormat(locale);
-        sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)))}</bdi>`).join(' · ');
+        sample = [1, 5].map((n) => `<bdi>${escape(parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)) + parsed.suffix)}</bdi>`).join(' · ');
       }
     }
     if (contract === 'multiplier') {
@@ -578,7 +605,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        n: 2, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
@@ -749,7 +776,7 @@ export function renderEntryPreview(dossiers) {
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved', 'preview'].includes(key))),
+        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved', 'preview', 'errors', 'issues', 'history', 'form'].includes(key))),
         'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.programmes.types, 'loyalty.programmes.types', 'data-loyalty-programme-types-copy', draft.loyalty.programmes.cards.title, locale)}
@@ -758,6 +785,12 @@ export function renderEntryPreview(dossiers) {
         'loyalty.programmes', 'data-loyalty-programme-lifecycle-copy', draft.loyalty.programmes.activation.title, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.programmes.preview, 'loyalty.programmes.preview', 'data-loyalty-programme-preview-copy', draft.loyalty.programmes.preview.title, locale)}
+      <hr>${renderReviewCopy(
+        { errors: draft.loyalty.programmes.errors, issues: draft.loyalty.programmes.issues },
+        'loyalty.programmes', 'data-loyalty-programme-validation-copy', draft.loyalty.programmes.title, locale,
+      )}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.history, 'loyalty.programmes.history', 'data-loyalty-programme-history-copy', draft.loyalty.programmes.history.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.form, 'loyalty.programmes.form', 'data-loyalty-programme-form-copy', draft.loyalty.programmes.form.chooseReward, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}
