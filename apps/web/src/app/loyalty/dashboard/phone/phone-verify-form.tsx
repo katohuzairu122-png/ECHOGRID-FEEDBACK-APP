@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import {
@@ -18,6 +18,14 @@ const initial: PhoneState = {};
  * number to verify. Errors are translated codes. A wrong code keeps the code step open.
  */
 export function PhoneVerifyForm({ status, next }: { status: PhoneStatusDto; next: string }) {
+  // "Use a different number" remounts the form, which resets BOTH server-action states (sent flag, number, stale errors) and returns to
+  // editable number entry in place. It never reloads the page or touches the customer's session. (It used to be a link to the same URL,
+  // which re-rendered the same code step, so the button appeared to do nothing.)
+  const [attempt, setAttempt] = useState(0);
+  return <PhoneVerifyInner key={attempt} status={status} next={next} onRestart={() => setAttempt((n) => n + 1)} />;
+}
+
+function PhoneVerifyInner({ status, next, onRestart }: { status: PhoneStatusDto; next: string; onRestart: () => void }) {
   const t = useTranslations('loyalty.customer.phoneVerify');
   const [requestState, requestAction, requesting] = useActionState(requestPhoneCodeAction, initial);
   const [verifyState, verifyAction, verifying] = useActionState(verifyPhoneCodeAction, initial);
@@ -70,9 +78,9 @@ export function PhoneVerifyForm({ status, next }: { status: PhoneStatusDto; next
             <Button type="submit" disabled={verifying} className="w-full">
               {verifying ? t('verifying') : t('verify')}
             </Button>
-            <Link href={`/loyalty/dashboard/phone?next=${encodeURIComponent(next)}`} className="text-center text-sm font-medium text-brand-700 hover:underline">
+            <Button type="button" variant="ghost" onClick={onRestart} data-testid="phone-use-another" className="w-full">
               {t('useAnotherNumber')}
-            </Link>
+            </Button>
           </form>
         ) : (
           <form action={requestAction} className="flex flex-col gap-4">

@@ -209,6 +209,17 @@ Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, 
 
 Not CI verified, merged, deployed, activated or accepted until the report says so.
 
+## CUSTOMER-PHONE-02 — "Use a different number" (Owner directive, 2026-12-09)
+
+Root cause: on the code step the control was a link to the same URL, and the server-action state (sent flag and number) lives in the client component, so the page re-rendered the same code step: the button did nothing.
+
+| ID | Requirement | Status |
+|---|---|---|
+| CP-01 | "Use a different number" returns to editable number entry in place, clears the stale error, keeps the session and does not reload. | implemented, tested (focused unit) |
+| CP-02 | Safe retry/expiry handling, rate limits, unique phone ownership and OTP security unchanged; no account merge and no reassignment of a verified number. | unchanged |
+| CP-03 | An approved recovery path when the customer legitimately owns a number already verified elsewhere (ownership verification and authorization). Owner decision required; not implemented. | blocked on Owner decision |
+| CP-04 | Browser journey and hosted CI. | not started |
+
 ## COMMUNITY-PROFILE-ELIGIBILITY-01 — Business profile publication and Community post eligibility (Owner directive, 2026-12-09)
 
 Source: Owner production acceptance screenshots. Status words are strict; nothing here is merged, deployed or activated.

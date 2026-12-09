@@ -52,6 +52,25 @@ describe('PhoneVerifyForm', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('That code is not correct or has expired.');
     expect(screen.getByLabelText('Verification code')).toBeInTheDocument();
   });
+  it('"Use a different number" returns to editable number entry and clears the stale error (it used to do nothing)', async () => {
+    h.request.mockResolvedValue({ sent: true, phone: '+96566904591' });
+    h.verify.mockResolvedValue({ error: 'taken', sent: true, phone: '+96566904591' });
+    render(<PhoneVerifyForm status={unverified} next="/loyalty/dashboard" />);
+    await userEvent.type(screen.getByLabelText('Phone number'), '+96566904591');
+    await userEvent.click(screen.getByRole('button', { name: 'Send code' }));
+    await userEvent.type(await screen.findByLabelText('Verification code'), '123456');
+    await userEvent.click(screen.getByRole('button', { name: 'Verify phone' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('already verified on another account');
+    await userEvent.click(screen.getByRole('button', { name: 'Use a different number' }));
+    const phone = screen.getByLabelText('Phone number');
+    expect(phone).toHaveValue('');
+    expect(screen.queryByLabelText('Verification code')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    h.request.mockResolvedValue({ sent: true, phone: '+96550000000' });
+    await userEvent.type(phone, '+96550000000');
+    await userEvent.click(screen.getByRole('button', { name: 'Send code' }));
+    expect(await screen.findByText(/We sent a code to \+96550000000/)).toBeInTheDocument();
+  });
   it('a verified number shows the confirmation and goes on to where the customer was headed', async () => {
     h.request.mockResolvedValue({ sent: true, phone: '+96566904591' });
     h.verify.mockResolvedValue({ verified: true, next: '/loyalty/qr-token?autocheckin=1' });
