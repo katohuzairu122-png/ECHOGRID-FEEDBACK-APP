@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1904\/\d+ source keys each; 22848 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1930\/\d+ source keys each; 23160 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -56,6 +56,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-staff-loyalty-tiers-copy/g)).toHaveLength(12);
     expect(out.match(/data-staff-loyalty-rewards-copy/g)).toHaveLength(12);
     expect(out.match(/data-staff-loyalty-reward-form-copy/g)).toHaveLength(12);
+    expect(out.match(/data-staff-campaign-dashboard-copy/g)).toHaveLength(12);
     expect(out).toContain('<bdi dir="ltr">100+</bdi>');
     expect(out).not.toContain('{points}+');
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
@@ -736,6 +737,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(JSON.parse(out)).toEqual([[], [error], [error]]);
   });
 
+  it('keeps campaign budget, date and unit arguments distinct and mirrors the back arrow for Urdu', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(backLink,budgetUsedOf,termValidWindow,termCooldown)=>(
+        {loyalty:{staff:{campaignDashboard:{backLink,budgetUsedOf,termValidWindow,termCooldown}}}}
+      );
+      const source=doc('← Back to rewards','{used} of {total} used','Valid {start} – {end}','{seconds}s cooldown between redemptions');
+      const good=validateDraft('ur',doc('→ انعامات پر واپس جائیں','{total} میں سے {used} خرچ ہوئے','{start} سے {end} تک مؤثر','{seconds} سیکنڈ کا انتظار'),source);
+      const bad=validateDraft('ur',doc('← انعامات پر واپس جائیں','{total} میں سے {total} خرچ ہوئے','{start} سے مؤثر','{days} دن کا انتظار'),source);
+      process.stdout.write(JSON.stringify([good,bad]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], ['backLink', 'budgetUsedOf', 'termValidWindow', 'termCooldown'].map(
+      (key) => `ur:loyalty.staff.campaignDashboard.${key}: invalid structured message`,
+    )]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -744,7 +762,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1904);
+    expect(coverage.translated).toBe(12 * 1930);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -778,7 +796,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('b2b.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key === 'loyalty.staff.title' || gap.key.startsWith('loyalty.staff.subnav.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.staff.accounts.'))).toBe(false);
-    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

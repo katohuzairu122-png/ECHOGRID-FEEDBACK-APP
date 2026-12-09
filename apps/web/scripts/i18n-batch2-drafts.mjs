@@ -178,6 +178,16 @@ const structuredCopy = new Map([
   ['loyalty.staff.deleteTier.confirm', 'name'],
   ['loyalty.staff.rewards.pointsCost', 'points'],
   ['loyalty.staff.rewardForm.descriptionEdit', 'name'],
+  ['loyalty.staff.campaignDashboard.backLink', 'backArrow'],
+  ['loyalty.staff.campaignDashboard.budgetUsedOf', ['used', 'total']],
+  ['loyalty.staff.campaignDashboard.budgetUsedNoCap', ['used']],
+  ['loyalty.staff.campaignDashboard.scopeOneBranch', 'branchName'],
+  ['loyalty.staff.campaignDashboard.termValidWindow', ['start', 'end']],
+  ['loyalty.staff.campaignDashboard.termValidFrom', ['start']],
+  ['loyalty.staff.campaignDashboard.termValidUntil', ['end']],
+  ['loyalty.staff.campaignDashboard.termLimitPerPeriod', ['days']],
+  ['loyalty.staff.campaignDashboard.termCooldown', ['seconds']],
+  ['loyalty.staff.campaignDashboard.termMaxPerDay', 'count'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -244,6 +254,11 @@ function validCopy(key, value, locale) {
   if (contract === 'signedPoints' || contract === 'multiplier' || contract === 'minimumPoints') {
     const marker = { signedPoints: '+{points}', multiplier: '{value}×', minimumPoints: '{points}+' }[contract];
     return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
+  }
+  if (contract === 'backArrow') {
+    const arrow = LOCALE_REGISTRY[locale]?.direction === 'rtl' ? '→' : '←';
+    const label = value.slice(1).trim();
+    return value.startsWith(arrow + ' ') && plainText.test(label) && !/[←→]/u.test(label);
   }
   if (contract === 'forwardArrow') {
     const arrow = LOCALE_REGISTRY[locale]?.direction === 'rtl' ? '←' : '→';
@@ -381,6 +396,7 @@ export function readEntryReview() {
     deleteTier: messages.loyalty.staff.deleteTier,
     rewards: messages.loyalty.staff.rewards, rewardActions: messages.loyalty.staff.rewardActions,
     rewardForm: messages.loyalty.staff.rewardForm,
+    campaignDashboard: messages.loyalty.staff.campaignDashboard,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
@@ -508,7 +524,18 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'reward') sample = sample.replace('{reward}', '<bdi>Example Reward</bdi>');
     if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
-    if (Array.isArray(contract)) {
+    if (contract === 'backArrow') sample = `<span aria-hidden="true">${sample[0]}</span>${sample.slice(1)}`;
+    if (prefix === 'loyalty.staff.campaignDashboard' && Array.isArray(contract)) {
+      const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
+      const date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+      const num = new Intl.NumberFormat(locale);
+      const values = {
+        used: money.format(15), total: money.format(60),
+        start: date.format(new Date('2030-01-15')), end: date.format(new Date('2030-02-20')),
+        days: num.format(7), seconds: num.format(30),
+      };
+      for (const arg of contract) sample = sample.replace(`{${arg}}`, `<bdi>${escape(values[arg])}</bdi>`);
+    } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
         streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
@@ -675,6 +702,7 @@ export function renderEntryPreview(dossiers) {
         'loyalty.staff', 'data-staff-loyalty-rewards-copy', draft.loyalty.staff.rewards.newButton, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.staff.rewardForm, 'loyalty.staff.rewardForm', 'data-staff-loyalty-reward-form-copy', draft.loyalty.staff.rewardForm.titleNew, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.staff.campaignDashboard, 'loyalty.staff.campaignDashboard', 'data-staff-campaign-dashboard-copy', draft.loyalty.staff.campaignDashboard.viewButton, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
