@@ -22,6 +22,8 @@ export interface SurveyActionState {
 }
 
 function failure(err: unknown): NonNullable<SurveyActionState['error']> {
+  // Status and code only: never answers, names or identifiers.
+  console.warn(JSON.stringify({ event: 'survey_action_failed', status: err instanceof ApiError ? err.status : null, code: err instanceof ApiError ? (err.code ?? null) : null }));
   if (err instanceof ApiError) {
     if (err.status === 401 || err.status === 403) return 'forbidden';
     if (err.status === 409) return 'conflict';
@@ -45,7 +47,8 @@ export async function saveSurveyAction(_prev: SurveyActionState, form: FormData)
       const created = await apiFetch<{ id: string }>('/surveys', { ...opts, method: 'POST', body: JSON.stringify({ name: draft.name.trim() }) });
       surveyId = created.id;
     }
-    const version = await apiFetch<{ id: string }>(`/surveys/${surveyId}/versions`, { ...opts, method: 'POST', body: JSON.stringify(toVersionPayload(draft)) });
+    const created = await apiFetch<{ version: { id: string } }>(`/surveys/${surveyId}/versions`, { ...opts, method: 'POST', body: JSON.stringify(toVersionPayload(draft)) });
+    const version = created.version;
     if (!draft.publishNow) return { ok: true, surveyId };
     await apiFetch(`/surveys/${surveyId}/versions/${version.id}/publish`, { ...opts, method: 'POST' });
     const campaign = await apiFetch<{ id: string }>('/surveys/campaigns', { ...opts, method: 'POST', body: JSON.stringify(toCampaignPayload(draft, version.id)) });

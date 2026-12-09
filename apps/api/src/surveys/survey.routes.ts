@@ -47,6 +47,7 @@ surveyRoutes.get('/', requirePermission('survey:view'), async (c) => {
     const service = new SurveyManagementService(createRepositories(db));
     return ok(c, await service.listSurveys(c.get('businessId')));
   });
+});
 
 // SURVEYS-FINAL-01: read-only business insights. Registered before any `/:id` route so the static paths win.
 surveyRoutes.get('/overview', requirePermission('survey:view'), async (c) => {
@@ -75,7 +76,6 @@ surveyRoutes.get('/campaigns/:id/responses', requirePermission('survey:responses
 
 surveyRoutes.get('/:id', requirePermission('survey:view'), async (c) => {
   return withDb(c, async (db) => ok(c, await new SurveyInsightsService(db).surveyDetail(c.get('businessId'), uuidParam(c.req.param('id')))));
-});
 });
 
 surveyRoutes.post('/', requirePermission('survey:manage'), async (c) => {
