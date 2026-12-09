@@ -1859,6 +1859,42 @@
         "missionReward": "Zawadi",
         "addMission": "Ongeza misheni",
         "removeMission": "Ondoa misheni ya mwisho"
+      },
+      "templates": {
+        "title": "Anza kwa kutumia kiolezo",
+        "body": "Kiolezo hujaza mipangilio ya kuanzia. Kinaunda rasimu tu; unaikagua na kuwasha mpango mwenyewe.",
+        "required": "lazima",
+        "chooseReward": "Chagua zawadi",
+        "create": "Unda rasimu",
+        "items": {
+          "stamp_card": {
+            "name": "Kadi ya mihuri",
+            "summary": "Wateja hukusanya muhuri mmoja kwa kila ununuzi na hupata zawadi kadi ikijaa."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Pointi kwa kila ununuzi",
+            "summary": "Wateja hupata idadi maalumu ya pointi kwa kila ununuzi uliothibitishwa."
+          },
+          "spend_and_earn": {
+            "name": "Tumia pesa upate pointi",
+            "summary": "Wateja hupata pointi kulingana na kiasi walichotumia."
+          }
+        },
+        "fields": {
+          "rewardId": "Zawadi",
+          "stampExpiryDays": "Mihuri itaisha muda baada ya (siku)",
+          "stampThreshold": "Idadi ya mihuri inayohitajika",
+          "minimumPurchaseAmount": "Kiasi cha chini cha ununuzi",
+          "pointsPerPurchase": "Pointi kwa kila ununuzi",
+          "pointsPerCheckin": "Pointi kwa kila uthibitisho wa ziara",
+          "pointsPerCurrencyUnit": "Pointi kwa kila kipimo cha sarafu"
+        },
+        "errors": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "INVALID": "Baadhi ya thamani si sahihi. Zikague na ujaribu tena.",
+          "NOT_ALLOWED": "Huwezi kuunda mpango.",
+          "FAILED": "Kuna tatizo. Jaribu tena."
+        }
       }
     }
   },

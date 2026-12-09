@@ -1859,6 +1859,42 @@
         "missionReward": "Ödül",
         "addMission": "Görev ekle",
         "removeMission": "Son görevi kaldır"
+      },
+      "templates": {
+        "title": "Şablonla başlayın",
+        "body": "Şablon, başlangıç için uygun ayarları doldurur. Yalnızca taslak oluşturur; taslağı siz inceler ve etkinleştirirsiniz.",
+        "required": "zorunlu",
+        "chooseReward": "Ödül seçin",
+        "create": "Taslak oluşturun",
+        "items": {
+          "stamp_card": {
+            "name": "Damga kartı",
+            "summary": "Müşteriler her alışverişte bir damga biriktirir ve kart dolduğunda ödül kazanır."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Alışveriş başına puan",
+            "summary": "Müşteriler onaylanan her alışveriş için sabit sayıda puan kazanır."
+          },
+          "spend_and_earn": {
+            "name": "Harca ve kazan",
+            "summary": "Müşteriler harcamalarıyla orantılı puan kazanır."
+          }
+        },
+        "fields": {
+          "rewardId": "Ödül",
+          "stampExpiryDays": "Damga geçerlilik süresi (gün)",
+          "stampThreshold": "Gerekli damga sayısı",
+          "minimumPurchaseAmount": "Asgari alışveriş tutarı",
+          "pointsPerPurchase": "Alışveriş başına puan",
+          "pointsPerCheckin": "Her giriş için puan",
+          "pointsPerCurrencyUnit": "Para birimi başına puan"
+        },
+        "errors": {
+          "NO_BUSINESS": "Önce bir işletme seçin.",
+          "INVALID": "Bazı değerler geçersiz. Kontrol edip tekrar deneyin.",
+          "NOT_ALLOWED": "Program oluşturamazsınız.",
+          "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+        }
       }
     }
   },

@@ -1859,6 +1859,42 @@
         "missionReward": "Gantimpala",
         "addMission": "Magdagdag ng misyon",
         "removeMission": "Alisin ang huling misyon"
+      },
+      "templates": {
+        "title": "Magsimula sa isang template",
+        "body": "Pinupunan ng template ang mga panimulang setting. Draft lang ang ginagawa nito; ikaw ang magsusuri at mag-a-activate nito.",
+        "required": "kailangan",
+        "chooseReward": "Pumili ng gantimpala",
+        "create": "Gumawa ng draft",
+        "items": {
+          "stamp_card": {
+            "name": "Card ng mga stamp",
+            "summary": "Sa bawat pagbili, nakakakuha ang customer ng isang stamp. Kapag puno na ang card, may gantimpala."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Puntos sa bawat pagbili",
+            "summary": "May takdang bilang ng puntos ang customer sa bawat nakumpirmang pagbili."
+          },
+          "spend_and_earn": {
+            "name": "Gumastos at kumita ng puntos",
+            "summary": "Naaayon sa halaga ng ginastos ng customer ang puntos na makukuha niya."
+          }
+        },
+        "fields": {
+          "rewardId": "Gantimpala",
+          "stampExpiryDays": "Mag-e-expire ang mga stamp pagkalipas ng ilang araw",
+          "stampThreshold": "Kailangang bilang ng stamp",
+          "minimumPurchaseAmount": "Minimum na halaga ng pagbili",
+          "pointsPerPurchase": "Puntos sa bawat pagbili",
+          "pointsPerCheckin": "Puntos sa bawat pag-check in",
+          "pointsPerCurrencyUnit": "Puntos sa bawat yunit ng salapi"
+        },
+        "errors": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "INVALID": "May mga halagang hindi wasto. Suriin at subukan ulit.",
+          "NOT_ALLOWED": "Hindi ka maaaring gumawa ng programa.",
+          "FAILED": "Nagkaroon ng problema. Subukan ulit."
+        }
       }
     }
   },

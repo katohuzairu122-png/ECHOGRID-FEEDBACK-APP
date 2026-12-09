@@ -1859,6 +1859,42 @@
         "missionReward": "Hadiah",
         "addMission": "Tambahkan misi",
         "removeMission": "Hapus misi terakhir"
+      },
+      "templates": {
+        "title": "Mulai dari templat",
+        "body": "Templat mengisi konfigurasi awal yang sesuai. Templat hanya membuat draf; Anda meninjau dan mengaktifkannya sendiri.",
+        "required": "wajib",
+        "chooseReward": "Pilih hadiah",
+        "create": "Buat draf",
+        "items": {
+          "stamp_card": {
+            "name": "Kartu stempel",
+            "summary": "Pelanggan mengumpulkan satu stempel per pembelian dan mendapat hadiah saat kartu penuh."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Poin per pembelian",
+            "summary": "Pelanggan memperoleh jumlah poin tetap untuk setiap pembelian yang dikonfirmasi."
+          },
+          "spend_and_earn": {
+            "name": "Belanja dan dapatkan poin",
+            "summary": "Pelanggan memperoleh poin sesuai jumlah uang yang dibelanjakan."
+          }
+        },
+        "fields": {
+          "rewardId": "Hadiah",
+          "stampExpiryDays": "Stempel kedaluwarsa setelah (hari)",
+          "stampThreshold": "Stempel yang diperlukan",
+          "minimumPurchaseAmount": "Jumlah minimum pembelian",
+          "pointsPerPurchase": "Poin per pembelian",
+          "pointsPerCheckin": "Poin per check-in",
+          "pointsPerCurrencyUnit": "Poin per unit mata uang"
+        },
+        "errors": {
+          "NO_BUSINESS": "Pilih usaha terlebih dahulu.",
+          "INVALID": "Beberapa nilai tidak valid. Periksa dan coba lagi.",
+          "NOT_ALLOWED": "Anda tidak dapat membuat program.",
+          "FAILED": "Terjadi masalah. Coba lagi."
+        }
       }
     }
   },

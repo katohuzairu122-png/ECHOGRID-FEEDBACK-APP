@@ -452,7 +452,7 @@ export function readEntryReview() {
     confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
     saved: messages.loyalty.programmes.saved, preview: messages.loyalty.programmes.preview,
     errors: messages.loyalty.programmes.errors, issues: messages.loyalty.programmes.issues, history: messages.loyalty.programmes.history,
-    form: messages.loyalty.programmes.form,
+    form: messages.loyalty.programmes.form, templates: messages.loyalty.programmes.templates,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -776,7 +776,7 @@ export function renderEntryPreview(dossiers) {
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
       <hr>${renderReviewCopy(
-        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved', 'preview', 'errors', 'issues', 'history', 'form'].includes(key))),
+        Object.fromEntries(Object.entries(draft.loyalty.programmes).filter(([key]) => !['types', 'confirmLabel', 'activation', 'saved', 'preview', 'errors', 'issues', 'history', 'form', 'templates'].includes(key))),
         'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.programmes.types, 'loyalty.programmes.types', 'data-loyalty-programme-types-copy', draft.loyalty.programmes.cards.title, locale)}
@@ -791,6 +791,7 @@ export function renderEntryPreview(dossiers) {
       )}
       <hr>${renderReviewCopy(draft.loyalty.programmes.history, 'loyalty.programmes.history', 'data-loyalty-programme-history-copy', draft.loyalty.programmes.history.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.programmes.form, 'loyalty.programmes.form', 'data-loyalty-programme-form-copy', draft.loyalty.programmes.form.chooseReward, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.programmes.templates, 'loyalty.programmes.templates', 'data-loyalty-programme-template-copy', draft.loyalty.programmes.templates.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

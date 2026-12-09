@@ -1859,6 +1859,42 @@
         "missionReward": "Prämie",
         "addMission": "Mission hinzufügen",
         "removeMission": "Letzte Mission entfernen"
+      },
+      "templates": {
+        "title": "Mit einer Vorlage starten",
+        "body": "Eine Vorlage füllt passende Starteinstellungen aus. Sie erstellt nur einen Entwurf, den Sie selbst prüfen und aktivieren.",
+        "required": "erforderlich",
+        "chooseReward": "Prämie auswählen",
+        "create": "Entwurf erstellen",
+        "items": {
+          "stamp_card": {
+            "name": "Stempelkarte",
+            "summary": "Kunden sammeln pro Einkauf einen Stempel und erhalten eine Prämie, sobald die Karte voll ist."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Punkte pro Einkauf",
+            "summary": "Kunden sammeln für jeden bestätigten Einkauf eine feste Anzahl an Punkten."
+          },
+          "spend_and_earn": {
+            "name": "Ausgeben und Punkte sammeln",
+            "summary": "Kunden sammeln Punkte im Verhältnis zu ihren Ausgaben."
+          }
+        },
+        "fields": {
+          "rewardId": "Prämie",
+          "stampExpiryDays": "Stempel verfallen nach (Tagen)",
+          "stampThreshold": "Benötigte Stempel",
+          "minimumPurchaseAmount": "Mindesteinkaufsbetrag",
+          "pointsPerPurchase": "Punkte pro Einkauf",
+          "pointsPerCheckin": "Punkte pro Check-in",
+          "pointsPerCurrencyUnit": "Punkte je Währungseinheit"
+        },
+        "errors": {
+          "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+          "INVALID": "Einige Werte sind ungültig. Prüfen Sie sie und versuchen Sie es erneut.",
+          "NOT_ALLOWED": "Sie können kein Programm erstellen.",
+          "FAILED": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+        }
       }
     }
   },
