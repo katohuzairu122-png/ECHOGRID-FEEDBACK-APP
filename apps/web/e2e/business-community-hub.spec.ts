@@ -211,7 +211,7 @@ test('sign-in keeps secure return URLs and never leaves the site; the new defaul
   await expect(page).toHaveURL('/dashboard/community');
 });
 
-test('My Posts: with publishing open the composer is offered; a business with no public profile is told so and nothing is created', async ({ page }, testInfo) => {
+test('My Posts: with publishing open the composer is offered; an unpublished business can save a draft but is told what is missing before it can submit', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const errors = trackPageErrors(page);
   await collapseDevelopmentBadge(page);
@@ -227,14 +227,20 @@ test('My Posts: with publishing open the composer is offered; a business with no
   await expect(composer.getByLabel('Language of the post')).toBeVisible();
   await expect(composer.getByText(/No formatting, mentions, hashtags/)).toBeVisible();
 
-  // The API refuses to start a post for a business that has no public profile at all (posts belong to the published profile).
+  // A DRAFT only needs an active business: an unpublished business can prepare its text. SUBMITTING for review still needs a published profile,
+  // and the error names that exact requirement. Nothing is ever public from here (moderation and the database go-live rule are unchanged).
   await composer.getByLabel('Post text').fill('We open a second counter this Saturday.');
   await composer.getByRole('button', { name: 'Save draft' }).click();
-  await expect(composer.getByRole('alert')).toContainText('Publish your business profile first');
+  const card = page.getByTestId('community-post');
+  await expect(card).toHaveCount(1);
+  await expect(card).toHaveAttribute('data-stage', 'draft');
+  await expect(page.getByRole('status').filter({ hasText: /Your profile is published/ })).toHaveCount(0);
+  await card.getByRole('button', { name: 'Submit for review' }).click();
+  await expect(card.getByRole('alert')).toContainText('must be published before a post can be submitted');
+  await expect(card).toHaveAttribute('data-stage', 'draft'); // refused: still only a draft
   await page.screenshot({ path: testInfo.outputPath('community-posts-desktop.png'), fullPage: true });
-  await composer.getByRole('button', { name: 'Cancel' }).click();
-  await expect(page.getByTestId('community-post')).toHaveCount(0);
-  await expect(page.getByTestId('community-posts-empty')).toBeVisible();
+  await card.getByRole('button', { name: 'Archive' }).click(); // leave the shared business as it was found (an archived post is terminal history)
+  await expect(page.getByTestId('community-post')).toHaveAttribute('data-stage', 'archived');
   expect(errors, 'uncaught page errors').toEqual([]);
 });
 
