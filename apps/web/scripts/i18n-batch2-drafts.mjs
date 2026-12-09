@@ -49,24 +49,9 @@ const displayNameCharacterCopy = new Set([
   `${customer}.profile.errors.invalid_name`,
 ]);
 const displayNameCharacters = ". ' - _";
-const programmeFormReviewKeys = [
-  'chooseReward', 'noRewards', 'createRewardLink', 'pointsPerUnit',
-  'pointsPerUnitHint', 'pointsPerCheckin', 'pointsPerCheckinHint', 'pointsPerPurchase',
-  'pointsPerPurchaseHint', 'minimumAmount', 'minimumAmountHint', 'checkinDistinct',
-  'stampThreshold', 'stampThresholdHint', 'freeItemReward', 'freeItemHint',
-  'stampMinimumHint', 'stampExpiry', 'stampExpiryHint', 'expiryNever',
-  'expiryDays', 'expiryDaysLabel', 'resetOnCompletion',
-  'milestoneMetric', 'notATier', 'metricPurchases', 'metricVisits',
-  'metricSpend', 'milestones', 'threshold', 'ascendingHint',
-  'milestoneReward', 'addRow', 'removeRow', 'streakPeriod',
-  'periodDay', 'periodWeek', 'requiredPeriods', 'requiredPeriodsHint',
-  'gracePeriods', 'graceHint', 'streakEvidence', 'localTimeNote',
-  'evidenceVisit', 'evidencePurchase', 'streakReward', 'effectiveFrom',
-  'effectiveUntil', 'localDateHint',
-];
-
 const numericCopy = new Set([
-  ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint']
+  ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint',
+    'bonusValueHint', 'missionDaysHint']
     .map((key) => `loyalty.programmes.form.${key}`),
   ...['LP-01', 'LP-02', 'LP-03', 'LP-04', 'LP-07'].map((id) => `loyalty.programmes.types.${id}.example`),
   'loyalty.staff.tiers.emptyDescription',
@@ -95,8 +80,8 @@ const structuredCopy = new Map([
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
-  ...['threshold', 'milestoneReward'].map((key) => [`loyalty.programmes.form.${key}`, ['n']]),
-  ...['pointsPerUnit', 'minimumAmount', 'metricSpend'].map((key) => [`loyalty.programmes.form.${key}`, 'currency']),
+  ...['threshold', 'milestoneReward', 'windowDays'].map((key) => [`loyalty.programmes.form.${key}`, ['n']]),
+  ...['pointsPerUnit', 'minimumAmount', 'metricSpend', 'currencyNote', 'objectiveSpend'].map((key) => [`loyalty.programmes.form.${key}`, 'currency']),
   ...['lp01', 'lp04_purchases', 'lp04_visits', 'lp04_spend', 'lp05_day', 'lp05_week']
     .map((id) => [`loyalty.programmes.preview.lines.${id}`, ['n']]),
   ['loyalty.programmes.preview.lines.lp06', ['start', 'end', 'days']],
@@ -374,6 +359,10 @@ export function validateDraft(locale, draft, source) {
       if (['loyalty.programmes.form.pointsPerCheckinHint', 'loyalty.programmes.form.evidenceVisit'].includes(key) && !/\bQR\b/u.test(value)) {
         errors.push(`${locale}:${key}: check-in QR marker changed`);
       }
+      if (key === 'loyalty.programmes.form.missionKeyHint' &&
+          (value.match(/(?<![A-Za-z0-9-])three-in-seven(?![A-Za-z0-9-])/gu)?.length ?? 0) !== 1) {
+        errors.push(`${locale}:${key}: mission name example changed`);
+      }
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
       if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
@@ -463,7 +452,7 @@ export function readEntryReview() {
     confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
     saved: messages.loyalty.programmes.saved, preview: messages.loyalty.programmes.preview,
     errors: messages.loyalty.programmes.errors, issues: messages.loyalty.programmes.issues, history: messages.loyalty.programmes.history,
-    form: Object.fromEntries(programmeFormReviewKeys.map((key) => [key, messages.loyalty.programmes.form[key]])),
+    form: messages.loyalty.programmes.form,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -540,6 +529,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     const contract = structuredCopy.get(`${prefix}.${key}`);
     let sample = escape(value);
     if (contract === 'min') sample = sample.replace('{min}', '<bdi dir="ltr">12</bdi>');
+    if (prefix === 'loyalty.programmes.form' && key === 'missionKeyHint') {
+      sample = sample.replace('three-in-seven', '<bdi dir="ltr">three-in-seven</bdi>');
+    }
     if (contract === 'currency') {
       const unit = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' }).format(1);
       sample = sample.replace('{currency}', `<bdi>${escape(unit)}</bdi>`);

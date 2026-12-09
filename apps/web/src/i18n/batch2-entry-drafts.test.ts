@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2140\/\d+ source keys each; 25680 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2175\/\d+ source keys each; 26100 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -844,6 +844,27 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
+  it('rejects off-peak and mission drift in indices, bounds, currency and machine-readable examples', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(windowDays,bonusValueHint,currencyNote,missionKeyHint,missionDaysHint)=>(
+        {loyalty:{programmes:{form:{windowDays,bonusValueHint,currencyNote,missionKeyHint,missionDaysHint}}}}
+      );
+      const source=doc('Days for window {n}','A multiplier from 1 to 10, or a whole number of points.','Amounts in {currency}.','Example: three-in-seven.','1 to 365.');
+      const good=doc('Tage für Zeitfenster {n}','Ein Multiplikator von 1 bis 10 oder eine Ganzzahl.','Beträge in {currency}.','Beispiel: three-in-seven.','1 bis 365.');
+      const bad=doc('Tage für Zeitfenster {number}','Ein Multiplikator von 1 bis 20.','Beträge in Euro.','Beispiel: drei-in-sieben.','1 bis 366.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.programmes.form.windowDays: invalid structured message',
+      'de:loyalty.programmes.form.bonusValueHint: source numeric values changed',
+      'de:loyalty.programmes.form.currencyNote: invalid structured message',
+      'de:loyalty.programmes.form.missionKeyHint: mission name example changed',
+      'de:loyalty.programmes.form.missionDaysHint: source numeric values changed',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -852,11 +873,10 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2140);
+    expect(coverage.translated).toBe(12 * 2175);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     const formGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.form.'));
-    expect(formGaps).toHaveLength(35);
-    expect(formGaps[0].key).toBe('loyalty.programmes.form.windows');
+    expect(formGaps).toHaveLength(0);
     const programmeGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'));
     expect(programmeGaps.some((gap: { key: string }) =>
       /^loyalty\.programmes\.(?:(?:title|subtitle)$|(?:setup|none|choose|switch|configure|cards|status|active|others|actions)\.)/.test(gap.key)
