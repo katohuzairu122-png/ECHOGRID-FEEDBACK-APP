@@ -2243,6 +2243,92 @@
         "sampled": "(batay sa unang {n})",
         "notAuthorized": "Wala pang pahintulot ang negosyong ito na magpadala, kaya walang mensaheng ipapadala."
       }
+    },
+    "rfmSegments": {
+      "title": "Mga segment ng customer",
+      "subtitle": "Nakabatay lang ang mga segment sa mga kumpirmadong pagbili. Hindi pagbili ang pag-scan ng QR. Walang paunang itinakdang limitasyon: ikaw ang magtatakda ng mga ito.",
+      "unavailable": "Hindi pa magagamit ang mga segment ng customer.",
+      "notConfigured": "Walang aktibong pagbubukod sa mga segment. Gumawa at mag-activate ng configuration sa ibaba. Hindi awtomatikong ipinapalagay ang segment.",
+      "tooLarge": "Masyadong maraming pagbili para sabay-sabay na suriin. Magdagdag ng takdang panahong babalikan sa configuration.",
+      "distribution": "Bilang sa bawat segment",
+      "asOf": "Sinukat hanggang {date}",
+      "measured": "Napatunayan mula sa mga kumpirmadong pagbili",
+      "members": "Mga customer sa {segment}",
+      "noMembers": "Walang customer sa segment na ito.",
+      "col": {
+        "customer": "Mamimili",
+        "recency": "Huling pagbili",
+        "frequency": "Mga pagbili",
+        "spend": "Halagang ginastos"
+      },
+      "days": "{n} araw ang nakaraan",
+      "versions": "Mga bersyon ng configuration",
+      "noVersions": "Wala pang configuration.",
+      "version": "Bersyon {n}",
+      "created": "ginawa noong {date}",
+      "activated": "in-activate noong {date}",
+      "archivedOn": "in-archive noong {date}",
+      "status": {
+        "draft": "Burador",
+        "active": "Aktibo",
+        "archived": "Naka-archive"
+      },
+      "segment": {
+        "champions": "Nangunguna",
+        "loyal": "Tapat",
+        "growing": "Lumalago",
+        "new": "Bago",
+        "needs_attention": "Kailangan ng atensyon",
+        "at_risk": "Nanganganib na mawala",
+        "inactive": "Hindi aktibo",
+        "lost": "Nawala na",
+        "unclassified": "Hindi pa napangkat"
+      },
+      "form": {
+        "title": "Bagong configuration",
+        "help": "Ilagay ang sarili mong mga hangganan. Ipinapakita ng preview ang bilang nang hindi nagse-save. Walang epekto ang naka-save na burador hangga’t hindi mo ito ina-activate.",
+        "recencyBounds": "Mga hangganan ng tagal mula sa huling pagbili (araw, pataas)",
+        "frequencyBounds": "Mga hangganan ng dalas (bilang ng pagbili, pataas)",
+        "monetaryBounds": "Mga hangganan ng gastos (pataas, hanggang 3 desimal)",
+        "lookback": "Panahong babalikan (araw, opsyonal)",
+        "rules": "Mga panuntunan ng segment",
+        "rulesHelp": "Ang unang tumugmang panuntunan ang magtatakda ng segment. Nagsisimula sa 1 (pinakamababa) ang mga score. Iwang blangko ang mga hindi gagamiting hanay.",
+        "ruleSegment": "Segment para sa panuntunan {n}",
+        "ruleNone": "(hindi ginagamit)",
+        "range": {
+          "RecencyMin": "Panuntunan {n}: pinakamababang score sa tagal",
+          "RecencyMax": "Panuntunan {n}: pinakamataas na score sa tagal",
+          "FrequencyMin": "Panuntunan {n}: pinakamababang score sa dalas",
+          "FrequencyMax": "Panuntunan {n}: pinakamataas na score sa dalas",
+          "MonetaryMin": "Panuntunan {n}: pinakamababang score sa gastos",
+          "MonetaryMax": "Panuntunan {n}: pinakamataas na score sa gastos"
+        },
+        "firstPurchase": "Panuntunan {n}: saklaw ng unang pagbili (araw)",
+        "preview": "Tingnan ang paunang bilang",
+        "saveDraft": "I-save bilang burador",
+        "savedDraft": "Na-save ang burador.",
+        "error": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi magagamit ang mga segment ng customer.",
+          "INVALID": "Hindi wasto ang configuration",
+          "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa ngayon",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Kinukumpirma ko",
+        "activate": "I-activate",
+        "archive": "I-archive",
+        "error": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi magagamit ang mga segment ng customer.",
+          "INVALID": "Hindi wasto ang configuration",
+          "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa ngayon",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      }
     }
   },
   "messaging": {

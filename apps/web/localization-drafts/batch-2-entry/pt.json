@@ -2243,6 +2243,92 @@
         "sampled": "(com base nos primeiros {n})",
         "notAuthorized": "A empresa ainda não tem autorização de envio, portanto nenhuma mensagem seria enviada."
       }
+    },
+    "rfmSegments": {
+      "title": "Segmentos de clientes",
+      "subtitle": "Os segmentos são calculados apenas com compras confirmadas. Ler um código QR não é fazer uma compra. Não há limites predefinidos: você os define.",
+      "unavailable": "Os segmentos de clientes ainda não estão disponíveis.",
+      "notConfigured": "Não há segmentação ativa. Crie e ative uma configuração abaixo. Nenhum segmento é presumido.",
+      "tooLarge": "Há compras demais para avaliar de uma vez. Adicione à configuração um período de análise retroativa.",
+      "distribution": "Contagem por segmento",
+      "asOf": "Medição com data de referência em {date}",
+      "measured": "Verificado com base em compras confirmadas",
+      "members": "Clientes no segmento {segment}",
+      "noMembers": "Não há clientes neste segmento.",
+      "col": {
+        "customer": "Cliente",
+        "recency": "Última compra",
+        "frequency": "Compras",
+        "spend": "Gastos"
+      },
+      "days": "há {n} dias",
+      "versions": "Versões da configuração",
+      "noVersions": "Ainda não há configurações.",
+      "version": "Versão {n}",
+      "created": "criada em {date}",
+      "activated": "ativada em {date}",
+      "archivedOn": "arquivada em {date}",
+      "status": {
+        "draft": "Rascunho",
+        "active": "Ativa",
+        "archived": "Arquivada"
+      },
+      "segment": {
+        "champions": "Destaques",
+        "loyal": "Fiéis",
+        "growing": "Em crescimento",
+        "new": "Novos",
+        "needs_attention": "Precisam de atenção",
+        "at_risk": "Em risco",
+        "inactive": "Inativos",
+        "lost": "Perdidos",
+        "unclassified": "Sem classificação"
+      },
+      "form": {
+        "title": "Nova configuração",
+        "help": "Informe seus próprios limites. A prévia mostra as contagens sem salvar. Um rascunho salvo só tem efeito depois de ativado.",
+        "recencyBounds": "Limites de recência (dias desde a última compra, em ordem crescente)",
+        "frequencyBounds": "Limites de frequência (compras, em ordem crescente)",
+        "monetaryBounds": "Limites de gastos (em ordem crescente, até 3 casas decimais)",
+        "lookback": "Período de análise retroativa (dias, opcional)",
+        "rules": "Regras dos segmentos",
+        "rulesHelp": "A primeira regra correspondente define o segmento. A pontuação começa em 1 (valor mais baixo) e aumenta. Deixe em branco as linhas não utilizadas.",
+        "ruleSegment": "Segmento da regra {n}",
+        "ruleNone": "(não utilizado)",
+        "range": {
+          "RecencyMin": "Regra {n}: pontuação mínima de recência",
+          "RecencyMax": "Regra {n}: pontuação máxima de recência",
+          "FrequencyMin": "Regra {n}: pontuação mínima de frequência",
+          "FrequencyMax": "Regra {n}: pontuação máxima de frequência",
+          "MonetaryMin": "Regra {n}: pontuação mínima de gastos",
+          "MonetaryMax": "Regra {n}: pontuação máxima de gastos"
+        },
+        "firstPurchase": "Regra {n}: prazo para a primeira compra (dias)",
+        "preview": "Ver prévia das contagens",
+        "saveDraft": "Salvar como rascunho",
+        "savedDraft": "Rascunho salvo.",
+        "error": {
+          "NO_BUSINESS": "Escolha uma empresa primeiro.",
+          "UNAVAILABLE": "Os segmentos de clientes não estão disponíveis.",
+          "INVALID": "A configuração não é válida",
+          "NOT_ALLOWED": "Esta alteração não é permitida agora",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Confirmo",
+        "activate": "Ativar",
+        "archive": "Arquivar",
+        "error": {
+          "NO_BUSINESS": "Escolha uma empresa primeiro.",
+          "UNAVAILABLE": "Os segmentos de clientes não estão disponíveis.",
+          "INVALID": "A configuração não é válida",
+          "NOT_ALLOWED": "Esta alteração não é permitida agora",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      }
     }
   },
   "messaging": {

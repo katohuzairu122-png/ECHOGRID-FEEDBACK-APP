@@ -2243,6 +2243,92 @@
         "sampled": "(ilk {n} kişi temel alınmıştır)",
         "notAuthorized": "Bu işletme için gönderime henüz izin verilmedi, bu nedenle hiçbir mesaj gönderilmezdi."
       }
+    },
+    "rfmSegments": {
+      "title": "Müşteri segmentleri",
+      "subtitle": "Segmentler yalnızca doğrulanmış satın alımlardan hesaplanır. QR kodu taramak satın alım değildir. Varsayılan eşik yoktur; eşikleri siz belirlersiniz.",
+      "unavailable": "Müşteri segmentleri henüz kullanılamıyor.",
+      "notConfigured": "Etkin segmentasyon yok. Aşağıda bir yapılandırma oluşturup etkinleştirin. Segmentler varsayıma dayanmaz.",
+      "tooLarge": "Tek seferde değerlendirilemeyecek kadar çok satın alım var. Yapılandırmanıza bir geriye bakış süresi ekleyin.",
+      "distribution": "Segmentlere göre müşteri sayıları",
+      "asOf": "{date} itibarıyla ölçüldü",
+      "measured": "Doğrulanmış satın alımlardan teyit edildi",
+      "members": "{segment} segmentindeki müşteriler",
+      "noMembers": "Bu segmentte müşteri yok.",
+      "col": {
+        "customer": "Müşteri",
+        "recency": "Son satın alım",
+        "frequency": "Satın alım sayısı",
+        "spend": "Harcama"
+      },
+      "days": "{n} gün önce",
+      "versions": "Yapılandırma sürümleri",
+      "noVersions": "Henüz yapılandırma yok.",
+      "version": "Sürüm {n}",
+      "created": "oluşturulma: {date}",
+      "activated": "etkinleştirilme: {date}",
+      "archivedOn": "arşivlenme: {date}",
+      "status": {
+        "draft": "Taslak",
+        "active": "Etkin",
+        "archived": "Arşivlendi"
+      },
+      "segment": {
+        "champions": "En iyi müşteriler",
+        "loyal": "Sadık",
+        "growing": "Gelişen",
+        "new": "Yeni",
+        "needs_attention": "İlgi gerekiyor",
+        "at_risk": "Risk altında",
+        "inactive": "Etkin değil",
+        "lost": "Kaybedilen",
+        "unclassified": "Sınıflandırılmamış"
+      },
+      "form": {
+        "title": "Yeni yapılandırma",
+        "help": "Kendi eşiklerinizi girin. Önizleme, sayıları kaydetmeden gösterir. Kaydedilen taslak, siz etkinleştirene kadar hiçbir etki yaratmaz.",
+        "recencyBounds": "Son satın alımdan bu yana geçen gün sınırları (artan sırada)",
+        "frequencyBounds": "Sıklık sınırları (satın alım sayısı, artan sırada)",
+        "monetaryBounds": "Harcama sınırları (artan sırada, en fazla 3 ondalık basamak)",
+        "lookback": "Geriye bakış süresi (gün, isteğe bağlı)",
+        "rules": "Segment kuralları",
+        "rulesHelp": "Segmenti ilk eşleşen kural belirler. Puanlar 1’den (en düşük) başlayarak artar. Kullanılmayan satırları boş bırakın.",
+        "ruleSegment": "{n}. kuralın segmenti",
+        "ruleNone": "(kullanılmıyor)",
+        "range": {
+          "RecencyMin": "{n}. kural: en düşük yakınlık puanı",
+          "RecencyMax": "{n}. kural: en yüksek yakınlık puanı",
+          "FrequencyMin": "{n}. kural: en düşük sıklık puanı",
+          "FrequencyMax": "{n}. kural: en yüksek sıklık puanı",
+          "MonetaryMin": "{n}. kural: en düşük harcama puanı",
+          "MonetaryMax": "{n}. kural: en yüksek harcama puanı"
+        },
+        "firstPurchase": "{n}. kural: ilk satın alım süresi (gün)",
+        "preview": "Sayıları önizle",
+        "saveDraft": "Taslak olarak kaydet",
+        "savedDraft": "Taslak kaydedildi.",
+        "error": {
+          "NO_BUSINESS": "Önce bir işletme seçin.",
+          "UNAVAILABLE": "Müşteri segmentleri kullanılamıyor.",
+          "INVALID": "Yapılandırma geçerli değil",
+          "NOT_ALLOWED": "Bu değişikliğe şu anda izin verilmiyor",
+          "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
+          "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Onaylıyorum",
+        "activate": "Etkinleştir",
+        "archive": "Arşivle",
+        "error": {
+          "NO_BUSINESS": "Önce bir işletme seçin.",
+          "UNAVAILABLE": "Müşteri segmentleri kullanılamıyor.",
+          "INVALID": "Yapılandırma geçerli değil",
+          "NOT_ALLOWED": "Bu değişikliğe şu anda izin verilmiyor",
+          "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
+          "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+        }
+      }
     }
   },
   "messaging": {

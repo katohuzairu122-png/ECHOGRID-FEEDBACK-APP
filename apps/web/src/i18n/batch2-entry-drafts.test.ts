@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2607\/\d+ source keys each; 31284 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2675\/\d+ source keys each; 32100 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -883,13 +883,14 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2607);
+    expect(coverage.translated).toBe(12 * 2675);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.cardDesigner.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.automationBuilder.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.communicationsCentre.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.rfmSegments.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
@@ -925,6 +926,22 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
+  });
+
+  it('preserves the rule index and decimal precision in segmentation copy', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(firstPurchase,monetaryBounds)=>({loyalty:{rfmSegments:{form:{firstPurchase,monetaryBounds}}}});
+      const source=doc('First purchase within days {n}', 'Spend bounds (ascending, up to 3 decimals)');
+      const good=doc('Regel {n}: Tage seit dem ersten Kauf', 'Ausgabengrenzen (aufsteigend, bis zu 3 Dezimalstellen)');
+      const bad=doc('Tage seit dem ersten Kauf', 'Ausgabengrenzen (aufsteigend, bis zu 2 Dezimalstellen)');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.rfmSegments.form.firstPurchase: invalid structured message',
+      'de:loyalty.rfmSegments.form.monetaryBounds: source numeric values changed',
+    ]]);
   });
 
   it('requires the SMS label and one locale-formatted count in each segment plural branch', () => {

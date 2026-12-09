@@ -2243,6 +2243,92 @@
         "sampled": "(auf Grundlage der ersten {n})",
         "notAuthorized": "Für dieses Unternehmen wurde der Versand noch nicht genehmigt. Deshalb würde keine Nachricht versendet."
       }
+    },
+    "rfmSegments": {
+      "title": "Kundensegmente",
+      "subtitle": "Segmente werden ausschließlich aus bestätigten Käufen berechnet. Ein QR-Scan ist kein Kauf. Es gibt keine voreingestellten Schwellenwerte: Sie legen sie fest.",
+      "unavailable": "Kundensegmente sind noch nicht verfügbar.",
+      "notConfigured": "Keine aktive Segmentierung. Erstellen und aktivieren Sie unten eine Konfiguration. Segmente werden nie angenommen.",
+      "tooLarge": "Es gibt zu viele Käufe, um sie auf einmal auszuwerten. Ergänzen Sie in Ihrer Konfiguration einen Rückblickzeitraum.",
+      "distribution": "Kundenanzahl je Segment",
+      "asOf": "Gemessen mit Stand {date}",
+      "measured": "Anhand bestätigter Käufe geprüft",
+      "members": "Kundschaft im Segment {segment}",
+      "noMembers": "In diesem Segment gibt es keine Kundschaft.",
+      "col": {
+        "customer": "Kundin oder Kunde",
+        "recency": "Letzter Kauf",
+        "frequency": "Käufe",
+        "spend": "Ausgaben"
+      },
+      "days": "vor {n} Tagen",
+      "versions": "Konfigurationsversionen",
+      "noVersions": "Noch keine Konfigurationen.",
+      "version": "Fassung {n}",
+      "created": "erstellt am {date}",
+      "activated": "aktiviert am {date}",
+      "archivedOn": "archiviert am {date}",
+      "status": {
+        "draft": "Entwurf",
+        "active": "Aktiv",
+        "archived": "Archiviert"
+      },
+      "segment": {
+        "champions": "Spitzenkundschaft",
+        "loyal": "Treue Kundschaft",
+        "growing": "Wachsende Aktivität",
+        "new": "Neue Kundschaft",
+        "needs_attention": "Braucht Aufmerksamkeit",
+        "at_risk": "Abwanderungsgefährdet",
+        "inactive": "Inaktiv",
+        "lost": "Abgewandert",
+        "unclassified": "Nicht klassifiziert"
+      },
+      "form": {
+        "title": "Neue Konfiguration",
+        "help": "Geben Sie eigene Schwellenwerte ein. Die Vorschau zeigt die Anzahl, ohne etwas zu speichern. Ein gespeicherter Entwurf hat bis zur Aktivierung keine Wirkung.",
+        "recencyBounds": "Grenzen für Tage seit dem letzten Kauf (aufsteigend)",
+        "frequencyBounds": "Grenzen für die Kaufhäufigkeit (Anzahl der Käufe, aufsteigend)",
+        "monetaryBounds": "Ausgabengrenzen (aufsteigend, bis zu 3 Dezimalstellen)",
+        "lookback": "Rückblickzeitraum (Tage, optional)",
+        "rules": "Segmentregeln",
+        "rulesHelp": "Das Segment richtet sich nach der ersten passenden Regel. Die Punktwerte beginnen bei 1 (niedrigster Wert). Lassen Sie ungenutzte Zeilen leer.",
+        "ruleSegment": "Segment für Regel {n}",
+        "ruleNone": "(nicht verwendet)",
+        "range": {
+          "RecencyMin": "Regel {n}: Mindestpunktwert für Kaufaktualität",
+          "RecencyMax": "Regel {n}: Höchstpunktwert für Kaufaktualität",
+          "FrequencyMin": "Regel {n}: Mindestpunktwert für Kaufhäufigkeit",
+          "FrequencyMax": "Regel {n}: Höchstpunktwert für Kaufhäufigkeit",
+          "MonetaryMin": "Regel {n}: Mindestpunktwert für Ausgaben",
+          "MonetaryMax": "Regel {n}: Höchstpunktwert für Ausgaben"
+        },
+        "firstPurchase": "Regel {n}: Erstkauf innerhalb von (Tagen)",
+        "preview": "Anzahl in der Vorschau anzeigen",
+        "saveDraft": "Als Entwurf speichern",
+        "savedDraft": "Entwurf gespeichert.",
+        "error": {
+          "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+          "UNAVAILABLE": "Kundensegmente sind nicht verfügbar.",
+          "INVALID": "Die Konfiguration ist ungültig",
+          "NOT_ALLOWED": "Diese Änderung ist derzeit nicht erlaubt",
+          "CONFIRM_REQUIRED": "Markieren Sie zuerst das Bestätigungsfeld.",
+          "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Ich bestätige",
+        "activate": "Aktivieren",
+        "archive": "Archivieren",
+        "error": {
+          "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+          "UNAVAILABLE": "Kundensegmente sind nicht verfügbar.",
+          "INVALID": "Die Konfiguration ist ungültig",
+          "NOT_ALLOWED": "Diese Änderung ist derzeit nicht erlaubt",
+          "CONFIRM_REQUIRED": "Markieren Sie zuerst das Bestätigungsfeld.",
+          "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+        }
+      }
     }
   },
   "messaging": {

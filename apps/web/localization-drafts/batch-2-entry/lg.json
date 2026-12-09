@@ -2243,6 +2243,92 @@
         "sampled": "(kusinziira ku {n} abasooka)",
         "notAuthorized": "Bizinensi eno tennakkirizibwa kutuma bubaka, n’olwekyo tewali bubaka bwanditumiddwa."
       }
+    },
+    "rfmSegments": {
+      "title": "Ebibinja bya bakasitoma",
+      "subtitle": "Ebibinja bibalibwa ku bintu ebyagulibwa ne bikakasibwa byokka. Okusoma QR si kugula. Tewali bipimo biteekeddwawo dda; ggwe obiteekawo.",
+      "unavailable": "Ebibinja bya bakasitoma tebinnabaawo.",
+      "notConfigured": "Tewali nkola ya kugabanya bakasitoma mu bibinja ekola. Kola ensengeka wansi ogitandike. Ekibinja tekiteeberezebwa.",
+      "tooLarge": "Okugula kuyitiridde obungi okukeberwa omulundi gumu. Teekawo ekiseera ky’okutunuulira okugula okwayita mu nsengeka yo.",
+      "distribution": "Omuwendo gwa bakasitoma mu buli kibinja",
+      "asOf": "Kibaliddwa okutuuka ku {date}",
+      "measured": "Kikakasiddwa okuva mu kugula okukakasiddwa",
+      "members": "Bakasitoma mu kibinja {segment}",
+      "noMembers": "Tewali kasitoma mu kibinja kino.",
+      "col": {
+        "customer": "Kasitoma",
+        "recency": "Lwe yasembayo okugula",
+        "frequency": "Emirundi gye yaguze",
+        "spend": "Ssente ezisaasaanyiziddwa"
+      },
+      "days": "Ennaku {n} eziyise",
+      "versions": "Enkyusa z’ensengeka",
+      "noVersions": "Tewali nsengeka n’emu.",
+      "version": "Enkyusa {n}",
+      "created": "yatondebwawo nga {date}",
+      "activated": "yatandika nga {date}",
+      "archivedOn": "yaterekebwa mu byafaayo nga {date}",
+      "status": {
+        "draft": "Ebbago",
+        "active": "Ekola",
+        "archived": "Eterekeddwa mu byafaayo"
+      },
+      "segment": {
+        "champions": "Abasinga",
+        "loyal": "Abesigwa",
+        "growing": "Abeeyongera okugula",
+        "new": "Abapya",
+        "needs_attention": "Abeetaaga okufaako",
+        "at_risk": "Abayinza okuvaawo",
+        "inactive": "Abatakola",
+        "lost": "Abaavaawo",
+        "unclassified": "Abatannagabanyizibwa"
+      },
+      "form": {
+        "title": "Ensengeka empya",
+        "help": "Yingiza ebipimo byo. Endabika ey’okugezesa eraga omuwendo nga tetereka kintu. Ebbago ly’oterekedde terikola okutuusa ng’olitandise.",
+        "recencyBounds": "Ekkomo ly’ennaku okuva ku kugula okwasembayo (nga zeyongera)",
+        "frequencyBounds": "Ekkomo ly’emirundi egy’okugula (nga zeyongera)",
+        "monetaryBounds": "Ekkomo lya ssente ezisaasaanyiziddwa (nga zeyongera, ennamba ezitasukka 3 oluvannyuma lw’akabonero ka desimo)",
+        "lookback": "Ekiseera ky’okutunuulira okugula okwayita (ennaku, si kya buwaze)",
+        "rules": "Amateeka g’ebibinja",
+        "rulesHelp": "Etteeka erisooka okukwatagana lye lisalawo ekibinja. Obubonero butandikira ku 1 (obusinga obutono) ne bweyongera. Leka ennyiriri z’otokozesa nga nkalu.",
+        "ruleSegment": "Ekibinja ky’etteeka {n}",
+        "ruleNone": "(tekikozesebwa)",
+        "range": {
+          "RecencyMin": "Etteeka {n}: obubonero obutono obw’ekiseera okuva ku kugula okwasembayo",
+          "RecencyMax": "Etteeka {n}: obubonero obusinga obungi obw’ekiseera okuva ku kugula okwasembayo",
+          "FrequencyMin": "Etteeka {n}: obubonero obutono obw’emirundi egy’okugula",
+          "FrequencyMax": "Etteeka {n}: obubonero obusinga obungi obw’emirundi egy’okugula",
+          "MonetaryMin": "Etteeka {n}: obubonero obutono obw’ensaasaanya",
+          "MonetaryMax": "Etteeka {n}: obubonero obusinga obungi obw’ensaasaanya"
+        },
+        "firstPurchase": "Etteeka {n}: ekkomo ly’ekiseera ky’okugula okusooka (ennaku)",
+        "preview": "Laba omuwendo nga tonnatereka",
+        "saveDraft": "Tereka ng’ebbago",
+        "savedDraft": "Ebbago literekeddwa.",
+        "error": {
+          "NO_BUSINESS": "Sooka olonde bizinensi.",
+          "UNAVAILABLE": "Ebibinja bya bakasitoma tebiriwo.",
+          "INVALID": "Ensengeka tesaana",
+          "NOT_ALLOWED": "Enkyukakyuka eno tekkirizibwa kaakano",
+          "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
+          "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Nkakasa",
+        "activate": "Tandisa",
+        "archive": "Tereka mu byafaayo",
+        "error": {
+          "NO_BUSINESS": "Sooka olonde bizinensi.",
+          "UNAVAILABLE": "Ebibinja bya bakasitoma tebiriwo.",
+          "INVALID": "Ensengeka tesaana",
+          "NOT_ALLOWED": "Enkyukakyuka eno tekkirizibwa kaakano",
+          "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
+          "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
+        }
+      }
     }
   },
   "messaging": {

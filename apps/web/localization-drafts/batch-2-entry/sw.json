@@ -2243,6 +2243,92 @@
         "sampled": "(kulingana na {n} wa kwanza)",
         "notAuthorized": "Biashara hii bado haijaidhinishwa kutuma ujumbe, kwa hiyo hakuna ujumbe ambao ungetumwa."
       }
+    },
+    "rfmSegments": {
+      "title": "Makundi ya wateja",
+      "subtitle": "Makundi huhesabiwa kutokana na manunuzi yaliyothibitishwa pekee. Kuchanganua QR si ununuzi. Hakuna vizingiti vya awali: unaviweka mwenyewe.",
+      "unavailable": "Makundi ya wateja bado hayapatikani.",
+      "notConfigured": "Hakuna upangaji wa makundi unaotumika. Unda na uwashe usanidi hapa chini. Makundi hayaamuliwi kwa kubahatisha.",
+      "tooLarge": "Kuna manunuzi mengi sana kutathmini mara moja. Ongeza kipindi cha kuangalia manunuzi ya nyuma kwenye usanidi.",
+      "distribution": "Idadi katika kila kundi",
+      "asOf": "Kipimo hadi {date}",
+      "measured": "Imethibitishwa kwa manunuzi yaliyothibitishwa",
+      "members": "Wateja wa kundi la {segment}",
+      "noMembers": "Hakuna wateja katika kundi hili.",
+      "col": {
+        "customer": "Mteja",
+        "recency": "Ununuzi wa mwisho",
+        "frequency": "Idadi ya manunuzi",
+        "spend": "Matumizi"
+      },
+      "days": "Siku {n} zilizopita",
+      "versions": "Matoleo ya usanidi",
+      "noVersions": "Bado hakuna usanidi.",
+      "version": "Toleo la {n}",
+      "created": "iliundwa {date}",
+      "activated": "iliwashwa {date}",
+      "archivedOn": "iliwekwa kwenye kumbukumbu {date}",
+      "status": {
+        "draft": "Rasimu",
+        "active": "Inatumika",
+        "archived": "Imewekwa kwenye kumbukumbu"
+      },
+      "segment": {
+        "champions": "Wanaongoza",
+        "loyal": "Waaminifu",
+        "growing": "Wanaoongeza manunuzi",
+        "new": "Wapya",
+        "needs_attention": "Wanahitaji uangalizi",
+        "at_risk": "Wanaoweza kuondoka",
+        "inactive": "Hawashiriki",
+        "lost": "Waliopotea",
+        "unclassified": "Hawajapangwa"
+      },
+      "form": {
+        "title": "Usanidi mpya",
+        "help": "Weka vizingiti vyako. Onyesho la awali huonyesha idadi bila kuhifadhi. Rasimu iliyohifadhiwa haina athari hadi uiwashe.",
+        "recencyBounds": "Mipaka ya muda tangu ununuzi wa mwisho (siku, kwa mpangilio wa kupanda)",
+        "frequencyBounds": "Mipaka ya marudio (idadi ya manunuzi, kwa mpangilio wa kupanda)",
+        "monetaryBounds": "Mipaka ya matumizi (kwa mpangilio wa kupanda, hadi nafasi 3 baada ya nukta)",
+        "lookback": "Kipindi cha kuangalia manunuzi yaliyopita (siku, si lazima)",
+        "rules": "Sheria za makundi",
+        "rulesHelp": "Sheria ya kwanza inayolingana ndiyo huamua kundi. Alama zinaanzia 1 (ya chini kabisa) na kuendelea juu. Acha safu zisizotumika wazi.",
+        "ruleSegment": "Kundi la sheria ya {n}",
+        "ruleNone": "(haitumiki)",
+        "range": {
+          "RecencyMin": "Sheria {n}: alama ya chini ya ukaribu wa ununuzi wa mwisho",
+          "RecencyMax": "Sheria {n}: alama ya juu ya ukaribu wa ununuzi wa mwisho",
+          "FrequencyMin": "Sheria {n}: alama ya chini ya marudio",
+          "FrequencyMax": "Sheria {n}: alama ya juu ya marudio",
+          "MonetaryMin": "Sheria {n}: alama ya chini ya matumizi",
+          "MonetaryMax": "Sheria {n}: alama ya juu ya matumizi"
+        },
+        "firstPurchase": "Sheria {n}: kikomo cha muda wa ununuzi wa kwanza (siku)",
+        "preview": "Hakiki idadi",
+        "saveDraft": "Hifadhi kama rasimu",
+        "savedDraft": "Rasimu imehifadhiwa.",
+        "error": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Makundi ya wateja hayapatikani.",
+          "INVALID": "Usanidi si halali",
+          "NOT_ALLOWED": "Mabadiliko haya hayaruhusiwi kwa sasa",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Ninathibitisha",
+        "activate": "Washa",
+        "archive": "Weka kwenye kumbukumbu",
+        "error": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Makundi ya wateja hayapatikani.",
+          "INVALID": "Usanidi si halali",
+          "NOT_ALLOWED": "Mabadiliko haya hayaruhusiwi kwa sasa",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        }
+      }
     }
   },
   "messaging": {

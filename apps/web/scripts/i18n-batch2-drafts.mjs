@@ -23,6 +23,7 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['loyalty.rfmSegments.subtitle', ['QR']],
   [`${community}.social.compose.imageHelp`, ['JPEG', 'PNG', 'WebP', 'MB']],
   ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
   ['cashier.dashboard.steps.ios', ['iPhone', 'iPad', 'Safari']],
@@ -54,6 +55,8 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'loyalty.rfmSegments.form.monetaryBounds',
+  'loyalty.rfmSegments.form.rulesHelp',
   'feedback.staff.ratingOutOf',
   ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint',
     'bonusValueHint', 'missionDaysHint']
@@ -82,6 +85,11 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ...['asOf', 'created', 'activated', 'archivedOn'].map((key) => [`loyalty.rfmSegments.${key}`, ['date']]),
+  ['loyalty.rfmSegments.members', ['segment']],
+  ...['days', 'version', 'form.ruleSegment', 'form.firstPurchase',
+    ...['Recency', 'Frequency', 'Monetary'].flatMap((dimension) => ['Min', 'Max'].map((bound) => `form.range.${dimension}${bound}`)),
+  ].map((key) => [`loyalty.rfmSegments.${key}`, ['n']]),
   ['feedback.submit.thankYouDescription', 'branchName'],
   ['feedback.staff.newer', 'backArrow'],
   ['feedback.staff.older', 'forwardArrow'],
@@ -494,6 +502,7 @@ export function readEntryReview() {
   }, cardDesigner: messages.loyalty.cardDesigner,
     automationBuilder: messages.loyalty.automationBuilder,
     communicationsCentre: messages.loyalty.communicationsCentre,
+    rfmSegments: messages.loyalty.rfmSegments,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
@@ -674,7 +683,8 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       };
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
-        if (prefix === 'feedback.staff' && arg === 'date') {
+        if (prefix === 'loyalty.rfmSegments' && arg === 'segment') labels.segment = messages.segment.loyal;
+        if ((prefix === 'feedback.staff' || prefix === 'loyalty.rfmSegments') && arg === 'date') {
           labels.date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
             .format(new Date('2030-01-15T00:00:00Z'));
         }
@@ -866,6 +876,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.cardDesigner, 'loyalty.cardDesigner', 'data-loyalty-card-designer-copy', draft.loyalty.cardDesigner.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.automationBuilder, 'loyalty.automationBuilder', 'data-loyalty-automation-copy', draft.loyalty.automationBuilder.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.communicationsCentre, 'loyalty.communicationsCentre', 'data-loyalty-communications-copy', draft.loyalty.communicationsCentre.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.rfmSegments, 'loyalty.rfmSegments', 'data-loyalty-rfm-copy', draft.loyalty.rfmSegments.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

@@ -2243,6 +2243,92 @@
         "sampled": "(berdasarkan {n} yang pertama)",
         "notAuthorized": "Bisnis ini belum diizinkan mengirim pesan, sehingga tidak akan ada pesan yang dikirim."
       }
+    },
+    "rfmSegments": {
+      "title": "Segmen pelanggan",
+      "subtitle": "Segmen dihitung hanya dari pembelian yang terkonfirmasi. Pemindaian QR bukan pembelian. Tidak ada ambang bawaan: Anda yang menentukannya.",
+      "unavailable": "Segmen pelanggan belum tersedia.",
+      "notConfigured": "Tidak ada segmentasi aktif. Buat dan aktifkan konfigurasi di bawah. Segmen tidak pernah ditetapkan berdasarkan asumsi.",
+      "tooLarge": "Terlalu banyak pembelian untuk dievaluasi sekaligus. Tambahkan periode peninjauan pembelian sebelumnya ke konfigurasi.",
+      "distribution": "Jumlah per segmen",
+      "asOf": "Diukur per {date}",
+      "measured": "Diverifikasi dari pembelian yang terkonfirmasi",
+      "members": "Pelanggan dalam segmen {segment}",
+      "noMembers": "Tidak ada pelanggan dalam segmen ini.",
+      "col": {
+        "customer": "Pelanggan",
+        "recency": "Pembelian terakhir",
+        "frequency": "Jumlah pembelian",
+        "spend": "Pengeluaran"
+      },
+      "days": "{n} hari lalu",
+      "versions": "Versi konfigurasi",
+      "noVersions": "Belum ada konfigurasi.",
+      "version": "Versi {n}",
+      "created": "dibuat pada {date}",
+      "activated": "diaktifkan pada {date}",
+      "archivedOn": "diarsipkan pada {date}",
+      "status": {
+        "draft": "Draf",
+        "active": "Aktif",
+        "archived": "Diarsipkan"
+      },
+      "segment": {
+        "champions": "Pelanggan terbaik",
+        "loyal": "Setia",
+        "growing": "Berkembang",
+        "new": "Baru",
+        "needs_attention": "Perlu perhatian",
+        "at_risk": "Berisiko pergi",
+        "inactive": "Tidak aktif",
+        "lost": "Sudah pergi",
+        "unclassified": "Belum diklasifikasikan"
+      },
+      "form": {
+        "title": "Konfigurasi baru",
+        "help": "Masukkan ambang Anda sendiri. Pratinjau menampilkan jumlah tanpa menyimpan. Draf yang disimpan tidak berlaku sampai diaktifkan.",
+        "recencyBounds": "Batas waktu sejak pembelian terakhir (hari, urutan naik)",
+        "frequencyBounds": "Batas frekuensi (jumlah pembelian, urutan naik)",
+        "monetaryBounds": "Batas pengeluaran (urutan naik, maksimal 3 angka desimal)",
+        "lookback": "Periode peninjauan ke belakang (hari, opsional)",
+        "rules": "Aturan segmen",
+        "rulesHelp": "Aturan pertama yang cocok menentukan segmen. Skor dimulai dari 1 (terendah) dan terus naik. Biarkan baris yang tidak digunakan tetap kosong.",
+        "ruleSegment": "Segmen untuk aturan {n}",
+        "ruleNone": "(tidak digunakan)",
+        "range": {
+          "RecencyMin": "Aturan {n}: skor minimum kebaruan pembelian",
+          "RecencyMax": "Aturan {n}: skor maksimum kebaruan pembelian",
+          "FrequencyMin": "Aturan {n}: skor minimum frekuensi",
+          "FrequencyMax": "Aturan {n}: skor maksimum frekuensi",
+          "MonetaryMin": "Aturan {n}: skor minimum pengeluaran",
+          "MonetaryMax": "Aturan {n}: skor maksimum pengeluaran"
+        },
+        "firstPurchase": "Aturan {n}: batas waktu pembelian pertama (hari)",
+        "preview": "Lihat pratinjau jumlah",
+        "saveDraft": "Simpan sebagai draf",
+        "savedDraft": "Draf disimpan.",
+        "error": {
+          "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+          "UNAVAILABLE": "Segmen pelanggan tidak tersedia.",
+          "INVALID": "Konfigurasi tidak valid",
+          "NOT_ALLOWED": "Perubahan ini tidak diizinkan saat ini",
+          "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
+          "FAILED": "Terjadi kesalahan. Coba lagi."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Saya mengonfirmasi",
+        "activate": "Aktifkan",
+        "archive": "Arsipkan",
+        "error": {
+          "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+          "UNAVAILABLE": "Segmen pelanggan tidak tersedia.",
+          "INVALID": "Konfigurasi tidak valid",
+          "NOT_ALLOWED": "Perubahan ini tidak diizinkan saat ini",
+          "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
+          "FAILED": "Terjadi kesalahan. Coba lagi."
+        }
+      }
     }
   },
   "messaging": {

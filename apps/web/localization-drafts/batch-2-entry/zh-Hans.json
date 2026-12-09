@@ -2243,6 +2243,92 @@
         "sampled": "（基于前 {n} 位客户）",
         "notAuthorized": "此商家尚未获得投递授权，因此不会发送任何消息。"
       }
+    },
+    "rfmSegments": {
+      "title": "客户分群",
+      "subtitle": "分群仅根据已确认的购买计算。扫描二维码（QR）不算购买。没有默认阈值，请自行设置。",
+      "unavailable": "客户分群尚不可用。",
+      "notConfigured": "没有启用的分群配置。请在下方创建并启用配置。系统不会凭假设为客户分群。",
+      "tooLarge": "购买记录过多，无法一次评估。请在配置中添加回溯期。",
+      "distribution": "各分群客户数",
+      "asOf": "统计截至 {date}",
+      "measured": "已根据确认的购买核实",
+      "members": "{segment} 分群中的客户",
+      "noMembers": "此分群没有客户。",
+      "col": {
+        "customer": "客户",
+        "recency": "最近一次购买",
+        "frequency": "购买次数",
+        "spend": "消费金额"
+      },
+      "days": "{n} 天前",
+      "versions": "配置版本",
+      "noVersions": "暂无配置。",
+      "version": "第 {n} 版",
+      "created": "创建于 {date}",
+      "activated": "启用于 {date}",
+      "archivedOn": "归档于 {date}",
+      "status": {
+        "draft": "草稿",
+        "active": "已启用",
+        "archived": "已归档"
+      },
+      "segment": {
+        "champions": "高价值客户",
+        "loyal": "忠诚客户",
+        "growing": "活跃度上升",
+        "new": "新客户",
+        "needs_attention": "需要关注",
+        "at_risk": "有流失风险",
+        "inactive": "不活跃",
+        "lost": "已流失",
+        "unclassified": "未分类"
+      },
+      "form": {
+        "title": "新建配置",
+        "help": "输入自定义阈值。预览只显示人数，不保存配置。已保存的草稿在启用前不生效。",
+        "recencyBounds": "距上次购买的天数分界值（升序）",
+        "frequencyBounds": "购买次数分界值（升序）",
+        "monetaryBounds": "消费金额分界值（升序，最多 3 位小数）",
+        "lookback": "回溯期（天，选填）",
+        "rules": "分群规则",
+        "rulesHelp": "按第一条匹配的规则确定分群。评分从 1（最低）开始递增。不用的行请留空。",
+        "ruleSegment": "规则 {n} 对应的分群",
+        "ruleNone": "（不用）",
+        "range": {
+          "RecencyMin": "规则 {n}：购买时间最低得分",
+          "RecencyMax": "规则 {n}：购买时间最高得分",
+          "FrequencyMin": "规则 {n}：购买频率最低得分",
+          "FrequencyMax": "规则 {n}：购买频率最高得分",
+          "MonetaryMin": "规则 {n}：消费金额最低得分",
+          "MonetaryMax": "规则 {n}：消费金额最高得分"
+        },
+        "firstPurchase": "规则 {n}：首次购买期限（天）",
+        "preview": "预览人数",
+        "saveDraft": "另存为草稿",
+        "savedDraft": "草稿已保存。",
+        "error": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "客户分群不可用。",
+          "INVALID": "配置无效",
+          "NOT_ALLOWED": "当前不允许此更改",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        }
+      },
+      "lifecycle": {
+        "confirm": "我确认",
+        "activate": "启用",
+        "archive": "归档",
+        "error": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "客户分群不可用。",
+          "INVALID": "配置无效",
+          "NOT_ALLOWED": "当前不允许此更改",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        }
+      }
     }
   },
   "messaging": {
