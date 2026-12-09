@@ -152,5 +152,56 @@
   "fil": "Email",
   "lg": "Email",
   "id": "Email"
+ },
+ "platform.auditLog.filters.actorUserIdPlaceholder": "UUID",
+ "platform.auditLog.filters.businessIdPlaceholder": "UUID",
+ "platform.auditLog.systemActor": {
+  "de": "System"
+ },
+ "platform.nav.roleLabels.admin": {
+  "de": "Admin",
+  "id": "Admin"
+ },
+ "platform.nav.roleLabels.support": {
+  "de": "Support"
+ },
+ "platform.billing.planForm.nameLabel": {
+  "de": "Name"
+ },
+ "platform.billing.planForm.titleEdit": {
+  "id": "Edit {name}"
+ },
+ "platform.billing.plans.editButton": {
+  "id": "Edit"
+ },
+ "platform.billing.subscriptions.filters.statusLabel": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "platform.businesses.detail.statusForm.statusLabel": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "platform.businesses.filters.statusLabel": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "platform.customers.statusLabel": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "platform.businesses.detail.teamTitle": {
+  "fil": "Team",
+  "de": "Team"
+ },
+ "platform.customers.detail.summary": {
+  "fil": "Customer"
+ },
+ "platform.verification.entity.nonprofit": {
+  "fil": "Non-profit"
  }
 }
