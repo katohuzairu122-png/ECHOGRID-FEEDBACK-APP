@@ -17,8 +17,8 @@ export const DOT_OWNED = [
     'visits', 'sentimentSummary'].map((k) => `dashboard.overview.${k}`),
 ];
 
-/** Key prefixes deferred because an open PR replaces them (PR #815 deletes the read-only dashboard.surveys.* keys). Drafted after that PR merges. */
-export const DEFERRED_PREFIXES = ['dashboard.surveys.'];
+/** Key prefixes deferred because an open PR replaces them. Empty now that PR #815 (new dashboard.surveys.* keys) has merged. */
+export const DEFERRED_PREFIXES = [];
 
 /** Batch assignment, in priority order: shared UI, business dashboard, branches, public site, platform admin. */
 export const BATCH_RULES = [
