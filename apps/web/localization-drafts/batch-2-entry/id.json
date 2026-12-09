@@ -1426,6 +1426,24 @@
         "button": "Hapus",
         "confirm": "Hapus tingkat “{name}”? Tindakan ini tidak dapat dibatalkan.",
         "failedAlert": "Tingkat ini tidak dapat dihapus. Coba lagi."
+      },
+      "rewards": {
+        "newButton": "Hadiah baru",
+        "emptyTitle": "Belum ada hadiah",
+        "emptyDescription": "Tambahkan hadiah yang dapat ditukar pelanggan dengan poin, seperti barang gratis atau diskon.",
+        "active": "Aktif",
+        "inactive": "Tidak aktif",
+        "paused": "Dijeda",
+        "pointsCost": "{points} poin",
+        "editButton": "Ubah"
+      },
+      "rewardActions": {
+        "deactivate": "Nonaktifkan",
+        "activate": "Aktifkan",
+        "resume": "Lanjutkan",
+        "delete": "Hapus",
+        "deleteConfirm": "Hapus hadiah ini? Tindakan ini tidak dapat dibatalkan.",
+        "deleteFailedAlert": "Hadiah ini tidak dapat dihapus. Coba lagi."
       }
     }
   },

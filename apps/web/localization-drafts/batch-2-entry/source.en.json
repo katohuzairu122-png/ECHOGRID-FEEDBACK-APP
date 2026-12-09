@@ -1426,6 +1426,24 @@
         "button": "Delete",
         "confirm": "Delete the \"{name}\" tier? This cannot be undone.",
         "failedAlert": "Could not delete this tier. Please try again."
+      },
+      "rewards": {
+        "newButton": "New reward",
+        "emptyTitle": "No rewards yet",
+        "emptyDescription": "Add rewards customers can redeem with points -- a free item, a discount, etc.",
+        "active": "Active",
+        "inactive": "Inactive",
+        "paused": "Paused",
+        "pointsCost": "{points} pts",
+        "editButton": "Edit"
+      },
+      "rewardActions": {
+        "deactivate": "Deactivate",
+        "activate": "Activate",
+        "resume": "Resume",
+        "delete": "Delete",
+        "deleteConfirm": "Delete this reward? This cannot be undone.",
+        "deleteFailedAlert": "Could not delete this reward. Please try again."
       }
     }
   },

@@ -176,6 +176,7 @@ const structuredCopy = new Map([
   ['loyalty.staff.tiers.minPoints', 'minimumPoints'],
   ['loyalty.staff.tierForm.descriptionEdit', 'name'],
   ['loyalty.staff.deleteTier.confirm', 'name'],
+  ['loyalty.staff.rewards.pointsCost', 'points'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -374,6 +375,7 @@ export function readEntryReview() {
     accountDialog: messages.loyalty.staff.accountDialog, settings: messages.loyalty.staff.settings,
     tiers: messages.loyalty.staff.tiers, tierForm: messages.loyalty.staff.tierForm,
     deleteTier: messages.loyalty.staff.deleteTier,
+    rewards: messages.loyalty.staff.rewards, rewardActions: messages.loyalty.staff.rewardActions,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
@@ -660,6 +662,10 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(
         { tiers: draft.loyalty.staff.tiers, tierForm: draft.loyalty.staff.tierForm, deleteTier: draft.loyalty.staff.deleteTier },
         'loyalty.staff', 'data-staff-loyalty-tiers-copy', draft.loyalty.staff.tiers.newButton, locale,
+      )}
+      <hr>${renderReviewCopy(
+        { rewards: draft.loyalty.staff.rewards, rewardActions: draft.loyalty.staff.rewardActions },
+        'loyalty.staff', 'data-staff-loyalty-rewards-copy', draft.loyalty.staff.rewards.newButton, locale,
       )}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(

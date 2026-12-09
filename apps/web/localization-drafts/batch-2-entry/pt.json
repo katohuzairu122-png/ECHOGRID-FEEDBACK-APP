@@ -1426,6 +1426,24 @@
         "button": "Excluir",
         "confirm": "Excluir o nível “{name}”? Não é possível desfazer esta ação.",
         "failedAlert": "Não foi possível excluir este nível. Tente novamente."
+      },
+      "rewards": {
+        "newButton": "Nova recompensa",
+        "emptyTitle": "Ainda não há recompensas",
+        "emptyDescription": "Adicione recompensas que os clientes possam resgatar com pontos, como um item grátis ou um desconto.",
+        "active": "Ativa",
+        "inactive": "Inativa",
+        "paused": "Pausada",
+        "pointsCost": "{points} pontos",
+        "editButton": "Editar"
+      },
+      "rewardActions": {
+        "deactivate": "Desativar",
+        "activate": "Ativar",
+        "resume": "Retomar",
+        "delete": "Excluir",
+        "deleteConfirm": "Excluir esta recompensa? Não é possível desfazer esta ação.",
+        "deleteFailedAlert": "Não foi possível excluir esta recompensa. Tente novamente."
       }
     }
   },

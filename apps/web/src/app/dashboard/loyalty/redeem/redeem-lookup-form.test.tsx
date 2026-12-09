@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { renderWithIntl as render, screen } from '@/test-utils';
+import { renderWithIntl as render, screen, waitFor, within } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 import type { LoyaltyTransactionDto } from '@echo-grid-feedback/shared-types';
 
@@ -74,7 +74,7 @@ describe('cashier redemption presentation', () => {
   it('does not carry a confirmed result to a different code or reconfirm a server-confirmed result', async () => {
     const first = transaction('first', 'ABCD2345');
     const second = transaction('second', 'LMNP2345');
-    const lookup = vi.fn()
+    const lookup = vi.fn<(previous: unknown, data: FormData) => Promise<{ transaction: LoyaltyTransactionDto }>>()
       .mockResolvedValueOnce({ transaction: first })
       .mockResolvedValueOnce({ transaction: second })
       .mockResolvedValueOnce({ transaction: transaction('third', 'QWER2345', '2026-12-06T00:00:01.000Z') });
@@ -86,6 +86,9 @@ describe('cashier redemption presentation', () => {
     await user.type(code, 'ABCD2345{Enter}');
     await user.click(await screen.findByRole('button', { name: 'Confirm handoff' }));
     expect(await screen.findByText('Confirmed')).toBeVisible();
+    const success = await screen.findByRole('dialog', { name: 'Redeemed successfully' });
+    await user.click(within(success).getByRole('button', { name: 'Done' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Redeemed successfully' })).not.toBeInTheDocument());
 
     await user.clear(code);
     expect(screen.queryByText('Confirmed')).not.toBeInTheDocument();
@@ -96,7 +99,10 @@ describe('cashier redemption presentation', () => {
     await user.clear(code);
     await user.type(code, 'QWER2345{Enter}');
     expect(await screen.findByText('Confirmed')).toBeVisible();
-    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(lookup.mock.calls.map((args) => args[1].get('code'))).toEqual(['ABCD2345', 'LMNP2345', 'QWER2345']);
+    expect(screen.queryByRole('button', { name: 'Confirm handoff' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Redeemed successfully' })).not.toBeInTheDocument();
+    expect(confirm).toHaveBeenCalledExactlyOnceWith('ABCD2345');
   });
 
   it('REWARD-NOTIFY-01: shows "Redeemed successfully" only after the server confirmed, and never on failure', async () => {

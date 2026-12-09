@@ -1426,6 +1426,24 @@
         "button": "Sangula",
         "confirm": "Osangule omutendera “{name}”? Kino tekisobola kuzzibwayo.",
         "failedAlert": "Omutendera guno tegusanguddwa. Ddamu ogezeeko."
+      },
+      "rewards": {
+        "newButton": "Empeera empya",
+        "emptyTitle": "Tewali mpeera n’okutuusa kaakano",
+        "emptyDescription": "Yongerako empeera bakasitoma ze basobola okufuna nga bakozesa obubonero, gamba ng’ekintu eky’obwereere oba okukendeeza ku bbeeyi.",
+        "active": "Ekola",
+        "inactive": "Tekola",
+        "paused": "Eyimiriziddwa okumala akaseera",
+        "pointsCost": "Obubonero {points}",
+        "editButton": "Kyusa"
+      },
+      "rewardActions": {
+        "deactivate": "Ggyako",
+        "activate": "Teekako",
+        "resume": "Ddamu okutandika",
+        "delete": "Sangula",
+        "deleteConfirm": "Osangule empeera eno? Kino tekisobola kuzzibwayo.",
+        "deleteFailedAlert": "Empeera eno tesanguddwa. Ddamu ogezeeko."
       }
     }
   },

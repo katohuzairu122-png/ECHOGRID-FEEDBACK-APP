@@ -1426,6 +1426,24 @@
         "button": "Futa",
         "confirm": "Ufute kiwango cha “{name}”? Hatua hii haiwezi kutenduliwa.",
         "failedAlert": "Kiwango hiki hakikuweza kufutwa. Jaribu tena."
+      },
+      "rewards": {
+        "newButton": "Zawadi mpya",
+        "emptyTitle": "Bado hakuna zawadi",
+        "emptyDescription": "Ongeza zawadi ambazo wateja wanaweza kupata kwa kutumia pointi, kama bidhaa ya bure au punguzo.",
+        "active": "Inatumika",
+        "inactive": "Haitumiki",
+        "paused": "Imesitishwa kwa muda",
+        "pointsCost": "Pointi {points}",
+        "editButton": "Hariri"
+      },
+      "rewardActions": {
+        "deactivate": "Zima",
+        "activate": "Washa",
+        "resume": "Endeleza",
+        "delete": "Futa",
+        "deleteConfirm": "Ufute zawadi hii? Hatua hii haiwezi kutenduliwa.",
+        "deleteFailedAlert": "Zawadi hii haikuweza kufutwa. Jaribu tena."
       }
     }
   },

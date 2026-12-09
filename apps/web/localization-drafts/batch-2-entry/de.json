@@ -1426,6 +1426,24 @@
         "button": "Löschen",
         "confirm": "Stufe „{name}“ löschen? Das lässt sich nicht rückgängig machen.",
         "failedAlert": "Diese Stufe konnte nicht gelöscht werden. Bitte versuche es erneut."
+      },
+      "rewards": {
+        "newButton": "Neue Prämie",
+        "emptyTitle": "Noch keine Prämien",
+        "emptyDescription": "Füge Prämien hinzu, die Kundinnen und Kunden gegen Punkte einlösen können, etwa einen Gratisartikel oder einen Rabatt.",
+        "active": "Aktiv",
+        "inactive": "Inaktiv",
+        "paused": "Pausiert",
+        "pointsCost": "{points} Punkte",
+        "editButton": "Bearbeiten"
+      },
+      "rewardActions": {
+        "deactivate": "Deaktivieren",
+        "activate": "Aktivieren",
+        "resume": "Fortsetzen",
+        "delete": "Löschen",
+        "deleteConfirm": "Diese Prämie löschen? Das lässt sich nicht rückgängig machen.",
+        "deleteFailedAlert": "Diese Prämie konnte nicht gelöscht werden. Bitte versuche es erneut."
       }
     }
   },

@@ -1426,6 +1426,24 @@
         "button": "Sil",
         "confirm": "“{name}” seviyesi silinsin mi? Bu işlem geri alınamaz.",
         "failedAlert": "Bu seviye silinemedi. Tekrar deneyin."
+      },
+      "rewards": {
+        "newButton": "Yeni ödül",
+        "emptyTitle": "Henüz ödül yok",
+        "emptyDescription": "Müşterilerin puanlarını kullanarak alabileceği ödüller ekleyin; örneğin ücretsiz bir ürün veya indirim.",
+        "active": "Etkin",
+        "inactive": "Devre dışı",
+        "paused": "Duraklatıldı",
+        "pointsCost": "{points} puan",
+        "editButton": "Düzenle"
+      },
+      "rewardActions": {
+        "deactivate": "Devre dışı bırak",
+        "activate": "Etkinleştir",
+        "resume": "Sürdür",
+        "delete": "Sil",
+        "deleteConfirm": "Bu ödül silinsin mi? Bu işlem geri alınamaz.",
+        "deleteFailedAlert": "Bu ödül silinemedi. Tekrar deneyin."
       }
     }
   },

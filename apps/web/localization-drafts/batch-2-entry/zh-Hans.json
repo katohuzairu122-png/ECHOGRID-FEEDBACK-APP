@@ -1426,6 +1426,24 @@
         "button": "删除",
         "confirm": "要删除“{name}”等级吗？此操作无法撤销。",
         "failedAlert": "无法删除此等级，请重试。"
+      },
+      "rewards": {
+        "newButton": "新建奖励",
+        "emptyTitle": "还没有奖励",
+        "emptyDescription": "添加顾客可以用积分兑换的奖励，例如免费商品或折扣。",
+        "active": "有效",
+        "inactive": "未启用",
+        "paused": "已暂停",
+        "pointsCost": "{points} 积分",
+        "editButton": "编辑"
+      },
+      "rewardActions": {
+        "deactivate": "停用",
+        "activate": "启用",
+        "resume": "恢复",
+        "delete": "删除",
+        "deleteConfirm": "要删除这项奖励吗？此操作无法撤销。",
+        "deleteFailedAlert": "无法删除这项奖励，请重试。"
       }
     }
   },

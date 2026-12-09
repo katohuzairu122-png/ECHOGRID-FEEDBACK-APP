@@ -1426,6 +1426,24 @@
         "button": "Burahin",
         "confirm": "Burahin ang antas na “{name}”? Hindi na ito maibabalik.",
         "failedAlert": "Hindi nabura ang antas na ito. Subukan ulit."
+      },
+      "rewards": {
+        "newButton": "Bagong gantimpala",
+        "emptyTitle": "Wala pang gantimpala",
+        "emptyDescription": "Magdagdag ng mga gantimpalang maaaring kunin ng mga customer gamit ang puntos, gaya ng libreng item o diskuwento.",
+        "active": "Aktibo",
+        "inactive": "Hindi aktibo",
+        "paused": "Pansamantalang nakahinto",
+        "pointsCost": "{points} puntos",
+        "editButton": "I-edit"
+      },
+      "rewardActions": {
+        "deactivate": "I-deactivate",
+        "activate": "I-activate",
+        "resume": "Ipagpatuloy",
+        "delete": "Burahin",
+        "deleteConfirm": "Burahin ang gantimpalang ito? Hindi na ito maibabalik.",
+        "deleteFailedAlert": "Hindi nabura ang gantimpalang ito. Subukan ulit."
       }
     }
   },
