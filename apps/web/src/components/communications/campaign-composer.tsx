@@ -45,7 +45,7 @@ export function CampaignComposer() {
       <div className="flex flex-wrap gap-2">
         <button type="submit" name="intent" value="preview" disabled={pending} className={btn}>{t('preview')}</button>
         <button type="submit" name="intent" value="estimate" disabled={pending} className={btn}>{t('estimate')}</button>
-        <button type="submit" name="intent" value="create" disabled={pending} className={`${btn} bg-neutral-900 text-white`}>{t('saveDraft')}</button>
+        <button type="submit" name="intent" value="create" disabled={pending} className={`${btn} ws-solid`}>{t('saveDraft')}</button>
       </div>
       {state.errorCode ? <p role="alert" className="text-sm text-red-700">{tc(`error.${state.errorCode}`)}</p> : null}
       {state.done === 'create' ? <p role="status" className="text-sm text-green-700">{t('saved')}</p> : null}

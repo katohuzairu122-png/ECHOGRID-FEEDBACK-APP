@@ -81,7 +81,7 @@ export function KioskTerminal() {
         <form onSubmit={pair} className="flex w-full flex-col gap-3">
           <label className="sr-only" htmlFor="kiosk-credential">{t('credential')}</label>
           <input id="kiosk-credential" type="password" autoComplete="off" spellCheck={false} dir="ltr" value={value} onChange={(e) => setValue(e.target.value)} className="h-11 rounded-md border px-3 text-sm" />
-          <button type="submit" className="h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white">{t('pair')}</button>
+          <button type="submit" className="h-11 rounded-md ws-solid px-4 text-sm font-medium">{t('pair')}</button>
         </form>
         {phase.notice ? <p role="alert" className="text-sm text-red-700" data-testid="kiosk-pair-notice">{t(`notice.${phase.notice}`)}</p> : null}
       </main>

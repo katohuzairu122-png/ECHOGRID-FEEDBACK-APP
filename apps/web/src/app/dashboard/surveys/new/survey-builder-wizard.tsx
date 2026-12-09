@@ -57,6 +57,15 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
   const setQuestion = (index: number, patch: Partial<BuilderQuestion>) => setDraft((d) => ({ ...d, questions: d.questions.map((q, i) => (i === index ? { ...q, ...patch } : q)) }));
   const issueText = (i: BuilderIssue) => (t as unknown as (k: string, v?: Record<string, number>) => string)(`builder.issue.${i.code}`, { n: 'index' in i && i.index !== undefined ? i.index + 1 : 0 });
 
+  // Nothing is saved until the last step, so leaving the page with typed content would silently lose it: ask the browser to confirm.
+  const hasContent = draft.name.trim() !== '' || draft.title.trim() !== '' || draft.questions.some((q) => q.label.trim() !== '');
+  useEffect(() => {
+    if (!hasContent || state.ok) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [hasContent, state.ok]);
+
   useEffect(() => {
     if (state.ok) { router.push('/dashboard/surveys/my'); router.refresh(); }
   }, [state.ok, router]);
@@ -184,7 +193,7 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
           <input type="hidden" name="draft" value={payload} />
           <div className="flex flex-wrap gap-3">
             <button type="submit" name="intent" value="draft" disabled={pending || issues.length > 0} data-testid="wz-save-draft" className="min-h-11 rounded-md border border-neutral-300 px-4 text-sm font-medium disabled:opacity-60">{pending ? t('lifecycle.working') : t('builder.saveDraft')}</button>
-            <button type="submit" name="intent" value="publish" disabled={pending || issues.length > 0} data-testid="wz-publish" className="min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white disabled:opacity-60">{t('builder.publish')}</button>
+            <button type="submit" name="intent" value="publish" disabled={pending || issues.length > 0} data-testid="wz-publish" className="min-h-11 rounded-md ws-solid px-4 text-sm font-medium disabled:opacity-60">{t('builder.publish')}</button>
           </div>
           {issues.length > 0 ? <p className="text-sm text-red-800" role="alert">{t('builder.fixFirst')}</p> : null}
         </fieldset>
@@ -195,7 +204,7 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
 
       <div className="flex justify-between gap-3">
         <button type="button" onClick={back} disabled={stepIndex === 0} className="min-h-11 rounded-md border border-neutral-300 px-4 text-sm disabled:opacity-50">{t('builder.back')}</button>
-        {stepIndex < STEPS.length - 1 ? <button type="button" onClick={next} data-testid="wz-next" className="min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white">{t('builder.next')}</button> : null}
+        {stepIndex < STEPS.length - 1 ? <button type="button" onClick={next} data-testid="wz-next" className="min-h-11 rounded-md ws-solid px-4 text-sm font-medium">{t('builder.next')}</button> : null}
       </div>
     </form>
   );

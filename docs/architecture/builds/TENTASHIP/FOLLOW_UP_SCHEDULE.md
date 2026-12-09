@@ -204,7 +204,7 @@ Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, 
 | SE-01-CSV-SAFETY | RFC 4180 quoting, CRLF, UTF-8 byte order mark for Arabic/Urdu/Hindi in Excel; text cells starting with = + - @ tab CR are prefixed with an apostrophe (spreadsheet formula injection) | implemented, tested (8 unit tests) |
 | SE-01-WEB | Same-site download route and an Export button on the Responses section; same-origin check; failed or refused exports return to the page with a visible message; button hidden without permission or without responses | implemented, tested (route 6 tests, view 3 tests) |
 | SE-01-I18N | Four keys (`dashboard.surveys.responses.exportButton/exportHint/exportFailed/exportForbidden`) in English, Spanish, French, Arabic; offline drafts in the 12 draft locales (AI-assisted, not approved, not enabled) | implemented, tested |
-| SE-01-CI | W4 browser acceptance failure `ar customer Messages inbox, replies and recovery` (429 "Could not load messages"): reproduced on this PR head and on base `3177605`, so not caused by the export. Cause: the W4 stack sends every browser's traffic to the disposable API from one address, where the global floor is 300 requests per 60 s; the two signup journeys send about 150 requests each, so the next test is refused. Repair is harness-only (`local-proxy.mjs` reports its 60 s request count, each spec waits for room; no limit raised or bypassed) | implemented, tested (full W4 suite 24 of 24 on a disposable local stack); not CI verified until hosted checks pass on the final head |
+| SE-01-CI | W4 browser acceptance failure `ar customer Messages inbox, replies and recovery` (429 "Could not load messages"): reproduced on this PR head and on base `3177605`, so not caused by the export. Cause: the W4 stack sends every browser's traffic to the disposable API from one address, where the global floor is 300 requests per 60 s; the two signup journeys send about 150 requests each, so the next test is refused. Repair is harness-only (`local-proxy.mjs` reports its 60 s request count, each spec waits for room; no limit raised or bypassed) | implemented, tested (full W4 suite 24 of 24 on a disposable local stack); CI verified (26 of 26 checks at head `7ab5ebe`), merged (#821, `305bd37`), deployed to production 2026-12-09 (see RELEASE-2026-12-09) |
 | SE-01-NOT-DONE | Dedicated export permission (needs a provisioning migration), per-business export rate limit (needs a new binding), streaming for more than 5,000 rows, real-browser acceptance of the download, GET-request audit gap in the audit middleware (pre-existing, also affects business-verification evidence views) | not implemented, disclosed |
 
 Not CI verified, merged, deployed, activated or accepted until the report says so.
@@ -231,3 +231,36 @@ Finding: the composer offered only "Save draft" and "Cancel"; "Submit for review
 | CP2-01 | Explicit "Save and submit for review" in the composer beside "Save draft" (the label says it goes to platform moderation; no "Post" button, which would imply bypassing review). The draft is kept and the exact unmet requirement is shown if submission is refused; a retry edits the same draft. | implemented, tested (focused unit) |
 | CP2-02 | Image attachment, preview, replace and remove. Needs: new `post_image` asset kind and DB check extension, an image reference column on post revisions included in the content digest, server-side validation through the existing business-asset pipeline, moderator preview, and public serving of approved media only. Requires a migration (next number after 0153, to be reconciled with open PRs); no shared migration without Owner authorization. | not started |
 | CP2-03 | Browser journey and hosted CI. | not started |
+
+SURVEYS-EXPORT-01 status as a whole: implemented, tested, CI verified (26 of 26 checks at head `7ab5ebe`), merged (#821, `305bd37`), deployed to production (2026-12-09). Not accepted: the export was not exercised signed in on production. No feature control exists for it (it uses the existing `survey:responses:view` permission).
+
+## RELEASE-2026-12-09 — Production release of main `305bd3767b514375ed2bf4c8d10b4f9f552ab7ed` (Owner instruction "go", staging first, include #821)
+
+Every gate below was approved by the Owner on the protected GitHub environment. Previous production release: `336114e` (2026-12-06). This release changed no control value and no locale. The committed production `[vars]` in `apps/api/wrangler.toml` already set every feature control to `"true"` (Owner authorization OD-38, 2026-12-04; unchanged since `336114e`), so released code behind those controls is live as deployed, not dormant. Activation of those controls pre-dates this release.
+
+| ID | What | Status (strict) |
+|---|---|---|
+| REL-0912-RESTORE | Neon snapshots of production before the release (`snap-late-pine-atr8ctid`, `pre-release-0150-0153-2026-12-09`) and before RBAC-FIX-02 (`snap-steep-darkness-atdobnxf`) | implemented |
+| REL-0912-REHEARSAL | Migration 0153 applied to the disposable child `br-still-cloud-ata71git` through the Neon SQL tool (ledger 153 to 154, table empty, 13 constraints, 3 indexes); 0150 to 0152 had been rehearsed there earlier | tested (disposable branch only) |
+| REL-0912-STAGING | `migrate-staging` run 48306956881 (success, state verified) and `deploy-staging` run 48307589375: API, web and cashier deploys and the general smoke succeeded; the cashier host-isolation step failed on a stale assertion (see REL-0912-STALE) | deployed (staging); workflow run red on the stale assertion; the same checks passed by hand |
+| REL-0912-MIGRATE | `migrate-production` run 48310037725 applied 0150 to 0153 (B2B commercial profiles, contacts, inquiry threads; customer reward notifications). Production ledger 150 to 154, verified independently | applied, verified |
+| REL-0912-RBAC | RBAC-FIX-02 executed once as one transaction after a read-only dry run: +3 permissions (`network:post`, `profile:edit`, `profile:submit`), +18 grants, held only by the system Owner and Admin roles of active businesses (permissions 38 to 41, grants 315 to 333) | applied, verified |
+| REL-0912-DEPLOY | `deploy-production` run 48310800176 (API then web, same-run CI gate, Blocks 2E to 2H) and `deploy-cashier-production` run 48316223780 | deployed (production API, web, cashier) |
+| REL-0912-SMOKE | Unauthenticated read-only production smoke: API health, web home and login, cashier login and manifest (`Tentaship Cashier`), host isolation (web `/cashier/login` 404; staff routes on the cashier host end at `/cashier/login`), new routes gated (401) | tested |
+| REL-0912-STALE | `deploy-staging.yml` greps the cashier manifest for `"Echo Grid Cashier"`; BRAND-01A (#789) renamed it. Fix is one line, PR #824 | implemented, open (not merged) |
+| REL-0912-ACCEPT | Signed-in acceptance on production of the released features (B2B workspace, reward dialog, survey export, Messages, Surveys and Community tabs) | not started; not accepted |
+
+Activation: this release did not switch any control on or off. Controls were already `"true"` in production (see above), so the newly deployed behaviour behind them is reachable by users. That behaviour has not been accepted on production (REL-0912-ACCEPT). The 12 draft locales are offline source only; no locale is enabled.
+
+Not CI verified, merged, deployed, activated or accepted until the report says so.
+
+## SURVEY-WIZARD-UX-01 — Survey Builder navigation repair (Owner directive, 2026-12-09)
+
+Root cause (from code and design tokens, not yet reproduced in a browser): the builder's Next and Publish buttons were styled `bg-neutral-900 text-white`. Night mode inverts the neutral scale (`--color-neutral-900` = #eef7fb), so the buttons rendered white on near-white (contrast about 1.1:1) and looked disabled. They were never `disabled`: Identity and Audience have no blocking rules (only name and title are required; Description and Purpose are optional; Audience has none).
+
+| ID | Requirement | Status |
+|---|---|---|
+| SWUX-01/02 | Next/Publish use the theme-aware `ws-solid` style (also fixed in the campaign composer, kiosk pairing and feedback form); regression guard test bans `bg-neutral-900` with `text-white`. | implemented, tested (focused unit) |
+| SWUX-03 | Unsaved-content guard (browser confirms before leaving with typed content). Reopening a saved draft still restores only name, title, description and questions (audience, frequency, branch, dates are not reloaded). | partially implemented |
+| SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
+| SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |

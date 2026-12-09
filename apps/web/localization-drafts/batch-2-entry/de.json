@@ -1896,6 +1896,146 @@
           "FAILED": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Kartendesign",
+      "subtitle": "Gestalten Sie das Aussehen Ihrer Treuekarte. Nur das Aussehen ändert sich, nicht die Punkte, Prämien oder Regeln.",
+      "formLabel": "Formular für das Kartendesign",
+      "previewLabel": "Kartenvorschau",
+      "fields": {
+        "name": "Name des Programms",
+        "backgroundColor": "Hintergrund",
+        "textColor": "Textfarbe",
+        "accentColor": "Akzentfarbe",
+        "stampIcon": "Stempelsymbol",
+        "progressStyle": "Fortschrittsanzeige",
+        "show": "Auf der Karte anzeigen",
+        "showTier": "Stufe",
+        "showRewardAvailability": "Prämienverfügbarkeit",
+        "showQr": "QR-Code",
+        "terms": "Programmbedingungen",
+        "layout": "Anordnung",
+        "typography": "Schriftgestaltung",
+        "previewState": "Vorschaustatus"
+      },
+      "actions": {
+        "check": "Design prüfen",
+        "save": "Entwurf speichern",
+        "publish": "Veröffentlichen",
+        "archive": "Veröffentlichtes Design archivieren"
+      },
+      "confirm": "Ich bestätige diese Änderung an der Karte, die Kundinnen und Kunden sehen.",
+      "contrast": "Gut lesbar. Textkontrast {text}:1, Akzentkontrast {accent}:1.",
+      "previewName": "Ihr Programm",
+      "previewTier": "Stufe: Silber",
+      "previewReward": "Prämie verfügbar",
+      "previewQr": "QR-Code",
+      "previewNote": "Nur Vorschau. Beim Speichern und Veröffentlichen wird die Karte erneut geprüft.",
+      "noProgramme": "Erstellen Sie zuerst ein Treueprogramm und gestalten Sie dann die Karte dafür.",
+      "unavailable": "Das Kartendesign ist für Ihr Unternehmen noch nicht verfügbar.",
+      "errors": {
+        "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+        "UNAVAILABLE": "Das Kartendesign ist noch nicht verfügbar.",
+        "INVALID": "Das Design ist ungültig.",
+        "NOT_ALLOWED": "Sie dürfen diese Änderung nicht vornehmen.",
+        "CONFIRM_REQUIRED": "Aktivieren Sie das Bestätigungsfeld, um fortzufahren.",
+        "FAILED": "Etwas ist schiefgegangen. Versuchen Sie es erneut."
+      },
+      "saved": {
+        "draft": "Entwurf gespeichert.",
+        "published": "Design veröffentlicht.",
+        "archived": "Design archiviert."
+      },
+      "styles": {
+        "stamps_grid": "Stempelraster",
+        "progress_bar": "Fortschrittsbalken",
+        "ring": "Kreisring"
+      },
+      "icons": {
+        "star": "Stern",
+        "heart": "Herz",
+        "coffee": "Kaffee",
+        "scissors": "Schere",
+        "dumbbell": "Hantel",
+        "cutlery": "Besteck",
+        "bag": "Tasche",
+        "gift": "Geschenk",
+        "check": "Häkchen",
+        "crown": "Krone"
+      },
+      "starters": {
+        "title": "Mit einer Vorlage beginnen",
+        "hint": "Fünf anpassbare Startdesigns für Ihren Programmtyp. Wählen Sie eines aus und ändern Sie dann Farben, Symbol, Anordnung und Text. Vor dem Klick auf „Speichern“ wird nichts gespeichert.",
+        "use": "Vorlage „{style}“ verwenden",
+        "styles": {
+          "classic": "Klassisch",
+          "bold": "Markant",
+          "soft": "Sanft",
+          "fresh": "Frisch",
+          "minimal": "Schlicht"
+        }
+      },
+      "layouts": {
+        "classic": "Klassisch",
+        "banner": "Mit Banner",
+        "centered": "Zentriert",
+        "split": "Geteilt",
+        "compact": "Kompakt"
+      },
+      "typography": {
+        "sans": "Klare serifenlose Schrift",
+        "serif": "Klassische Serifenschrift",
+        "rounded": "Freundlich gerundete Schrift",
+        "display": "Kräftige Titelschrift"
+      },
+      "previewStates": {
+        "new": "Neue Karte",
+        "in_progress": "In Bearbeitung",
+        "reward_ready": "Prämie bereit",
+        "redeemed": "Eingelöst"
+      },
+      "previewCount": "{stamps} von {threshold} Stempeln",
+      "poweredBy": "Bereitgestellt von Tentaship",
+      "stateLabels": {
+        "new": "Stempel sammeln starten",
+        "in_progress": "Stempel werden gesammelt",
+        "reward_ready": "Prämie bereit",
+        "redeemed": "Prämie erhalten"
+      },
+      "previewRewardSample": "Beispielprämie",
+      "assets": {
+        "title": "Bilder",
+        "hint": "Fügen Sie Ihr Logo, einen Hintergrund und ein Produktbild hinzu. Wählen Sie aus bereits hochgeladenen Bildern oder laden Sie ein neues hoch (PNG, JPEG oder WebP). Die Bilder erscheinen erst nach der Veröffentlichung auf den Karten Ihrer Kundschaft.",
+        "none": "Keines",
+        "unavailable": "Der Bildupload ist noch nicht verfügbar. Farben, Anordnung und Text lassen sich weiterhin bearbeiten.",
+        "slots": {
+          "logoAssetId": "Firmenlogo",
+          "backgroundAssetId": "Hintergrund",
+          "productAssetId": "Produktbild",
+          "earnedStampAssetId": "Stempel (gesammelt)",
+          "unearnedStampAssetId": "Stempel (noch nicht gesammelt)"
+        },
+        "kinds": {
+          "card_logo": "Firmenlogo",
+          "card_background": "Hintergrund",
+          "reward_image": "Produktbild",
+          "card_stamp": "Stempelbild"
+        },
+        "uploadKind": "Bildtyp",
+        "uploadFile": "Bild auswählen",
+        "upload": "Hochladen",
+        "uploaded": "Bild hochgeladen. Wählen Sie es oben aus.",
+        "option": "{kind} · Maße: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+          "UNAVAILABLE": "Der Bildupload ist noch nicht verfügbar.",
+          "INVALID": "Dieses Bild kann nicht angenommen werden.",
+          "TOO_LARGE": "Das Bild ist für diesen Typ zu groß.",
+          "NO_FILE": "Wählen Sie zuerst ein Bild aus.",
+          "FAILED": "Hochladen fehlgeschlagen. Versuchen Sie es erneut."
+        },
+        "stampHint": "Ein eigener Stempel braucht zwei Bilder: eines für bereits gesammelte und eines für noch nicht gesammelte Stempel. Fehlt eines davon, wird Ihr Symbol verwendet."
+      }
     }
   },
   "messaging": {
@@ -2650,6 +2790,163 @@
       "status_resolved": "Abgeschlossen",
       "status_dismissed": "Abgewiesen",
       "status_all": "Alle Statuswerte"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Vielen Dank!",
+      "thankYouDescription": "Ihre Rückmeldung zu {branchName} ist eingegangen.",
+      "heading": "Wie war Ihr Besuch?",
+      "typeLabelOptional": "Worum geht es? (optional)",
+      "moreDisclosure": "Weitere Angaben (optional)",
+      "typeLabel": "Was möchten Sie uns mitteilen?",
+      "typePlaceholder": "Bitte auswählen",
+      "typeComplaint": "Beschwerde",
+      "typeSuggestion": "Vorschlag",
+      "typeCompliment": "Lob",
+      "typeOther": "Sonstiges",
+      "complaintLabel": "Was ist schiefgelaufen?",
+      "complaintPlaceholder": "Schildern Sie, was passiert ist, damit das Team der Sache nachgehen kann…",
+      "commentLabel": "Anmerkungen (optional)",
+      "commentPlaceholder": "Erzählen Sie uns mehr über Ihren Besuch…",
+      "suggestionLabel": "Was können wir verbessern? (optional)",
+      "suggestionPlaceholder": "Machen Sie einen konkreten Vorschlag…",
+      "adviceLabel": "Haben Sie weitere Tipps? (optional)",
+      "advicePlaceholder": "Was Sie dem Team sonst noch mitteilen möchten…",
+      "contactDisclosure": "Kontaktdaten angeben (optional)",
+      "nameLabel": "Ihr Name",
+      "emailLabel": "E-Mail",
+      "phoneLabel": "Telefon",
+      "continue": "Weiter",
+      "continuing": "Wird fortgesetzt…",
+      "skip": "Überspringen",
+      "submitting": "Wird gesendet…",
+      "submit": "Rückmeldung senden"
+    },
+    "notFound": {
+      "title": "Dieser Link ist ungültig",
+      "description": "Der Feedbackcode ist möglicherweise abgelaufen oder wurde ersetzt. Fragen Sie das Personal nach einem aktuellen Code oder versuchen Sie, ihn erneut zu scannen."
+    },
+    "staff": {
+      "title": "Rückmeldungen",
+      "emptyTitle": "Noch keine Rückmeldungen",
+      "emptyDescription": "Rückmeldungen, die über den QR-Code einer Filiale gesendet wurden, erscheinen hier.",
+      "statusNew": "Neu",
+      "statusReviewed": "Geprüft",
+      "unknownBranch": "Unbekannte Filiale",
+      "newer": "← Neuere",
+      "older": "Ältere →",
+      "markReviewed": "Als geprüft markieren",
+      "working": "Wird verarbeitet…",
+      "delete": "Löschen",
+      "deleteConfirm": "Diese Rückmeldung löschen? Das lässt sich nicht rückgängig machen.",
+      "deleteFailedAlert": "Diese Rückmeldung konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+      "allBranches": "Alle Filialen",
+      "filterAriaLabel": "Nach Filiale filtern",
+      "analysisPending": "Auswertung steht aus",
+      "analysisFailed": "Auswertung fehlgeschlagen",
+      "fieldUrgency": "Dringlichkeit:",
+      "fieldSentiment": "Stimmung:",
+      "fieldStatus": "Status der Rückmeldung:",
+      "fieldCategory": "Kategorie:",
+      "showingCount": "{count, plural, one {# Rückmeldung auf dieser Seite} other {# Rückmeldungen auf dieser Seite}}",
+      "branchLabel": "Filiale",
+      "manageForms": "Formulare verwalten",
+      "noResultsTitle": "Keine Rückmeldung entspricht diesen Filtern",
+      "noResultsDescription": "Versuchen Sie eine andere gespeicherte Ansicht oder entfernen Sie die Filter.",
+      "unavailableTitle": "Rückmeldungen konnten nicht geladen werden",
+      "unavailableDescription": "Beim Laden des Posteingangs ist ein Fehler aufgetreten. Es wurde nichts geändert. Versuchen Sie es erneut.",
+      "forbiddenTitle": "Mit Ihrem aktuellen Zugriff sind keine Rückmeldungen verfügbar",
+      "forbiddenDescription": "Bitten Sie den Geschäftsinhaber, Ihre Rolle oder Ihren Filialzugriff zu prüfen.",
+      "retry": "Erneut versuchen",
+      "loadingLabel": "Rückmeldungen werden geladen",
+      "ratingOutOf": "{rating} von 5",
+      "savedViews": {
+        "all": "Alle",
+        "critical_now": "Jetzt kritisch",
+        "high_priority_unresolved": "Hohe Priorität",
+        "negative_unresolved": "Negativ",
+        "follow_up_required": "Nachverfolgung nötig",
+        "unclassified": "Nicht klassifiziert",
+        "recently_resolved": "Kürzlich gelöst",
+        "positive_feedback": "Positiv",
+        "suspected_fraud": "Betrugsverdacht"
+      },
+      "searchLabel": "Kommentare durchsuchen",
+      "searchPlaceholder": "Im Feedbacktext suchen ...",
+      "search": "Suchen",
+      "savedViewLabel": "Ansicht",
+      "allCategories": "Alle Kategorien",
+      "allUrgencies": "Alle Dringlichkeitsstufen",
+      "categoryFilterLabel": "Kategorie",
+      "urgencyFilterLabel": "Dringlichkeit",
+      "multiSelectHint": "Für Mehrfachauswahl Ctrl/Cmd gedrückt halten",
+      "clearFilters": "Filter zurücksetzen",
+      "savedViewsLabel": "Gespeicherte Ansichten",
+      "filtersLabel": "Suche und Filter",
+      "urgency": {
+        "P0_CRITICAL": "Kritisch",
+        "P1_HIGH": "Hoch",
+        "P2_NORMAL": "Normalstufe",
+        "P3_LOW": "Niedrig"
+      },
+      "categories": {
+        "product_quality": "Produktqualität",
+        "service_quality": "Servicequalität",
+        "staff_conduct": "Verhalten des Personals",
+        "cleanliness": "Sauberkeit",
+        "waiting_time": "Wartezeit",
+        "pricing": "Preisgestaltung",
+        "payment": "Zahlung",
+        "delivery": "Lieferung",
+        "safety": "Sicherheit",
+        "accessibility": "Barrierefreiheit",
+        "facilities": "Ausstattung",
+        "loyalty_or_reward": "Treueprogramm oder Prämie",
+        "complaint": "Beschwerde",
+        "compliment": "Lob",
+        "suggestion": "Vorschlag",
+        "other": "Sonstiges"
+      },
+      "sentiment": {
+        "very_negative": "Sehr negativ",
+        "negative": "Negativ",
+        "neutral": "Neutraler Ton",
+        "positive": "Positiv",
+        "very_positive": "Sehr positiv"
+      },
+      "selectAllAriaLabel": "Alle Rückmeldungen auf dieser Seite auswählen",
+      "selectRowAriaLabel": "Rückmeldung auswählen, {rating} Sterne, {date}",
+      "selectedCount": "{count} ausgewählt",
+      "bulkAssignToMe": "Ausgewählte mir zuweisen",
+      "bulkMarkReviewed": "Ausgewählte als geprüft markieren",
+      "clearSelection": "Auswahl aufheben",
+      "assignedToMe": "Ihnen zugewiesen",
+      "assigned": "Zugewiesen"
+    },
+    "formBuilder": {
+      "name": "Formularname",
+      "questionNumber": "Frage {number}",
+      "question": "Fragetext",
+      "settings": "Frageeinstellungen",
+      "key": "Frageschlüssel",
+      "type": "Antworttyp",
+      "required": "Erforderlich",
+      "options": "Optionen (durch Kommas trennen)",
+      "remove": "Frage {number} entfernen",
+      "invalid": "Prüfen Sie den Formularnamen und die Frageeinstellungen. Frageschlüssel müssen gültig und eindeutig sein. Auswahlfragen brauchen Optionen.",
+      "add": "Frage hinzufügen",
+      "publishing": "Wird veröffentlicht…",
+      "publishVersion": "Neue Version veröffentlichen",
+      "publish": "Formular veröffentlichen",
+      "types": {
+        "text": "Kurztext",
+        "textarea": "Langtext",
+        "rating": "Bewertung",
+        "single_choice": "Einfachauswahl",
+        "multi_choice": "Mehrfachauswahl",
+        "boolean": "Ja oder Nein"
+      }
     }
   }
 }
