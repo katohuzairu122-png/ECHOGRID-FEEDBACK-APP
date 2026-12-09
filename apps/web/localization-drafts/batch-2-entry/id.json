@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Maksimal {count} penukaran per hari",
         "previewHeading": "Pratinjau tampilan pelanggan"
       }
+    },
+    "programmes": {
+      "title": "Program loyalitas",
+      "subtitle": "Tentukan cara pelanggan memperoleh manfaat. Pilih satu program utama, atur, lalu ganti bila perlu.",
+      "setup": {
+        "title": "Pilih program loyalitas Anda",
+        "intro": "Pilih cara pelanggan memperoleh manfaat di bisnis Anda. Anda dapat mengubahnya nanti.",
+        "later": "Atur nanti",
+        "laterNote": "Pelanggan tetap dapat bergabung, tetapi belum memperoleh apa pun sampai Anda mengaktifkan program."
+      },
+      "none": {
+        "title": "Tidak ada program loyalitas yang aktif",
+        "body": "Pelanggan dapat bergabung dan dilayani, tetapi belum memperoleh apa pun sampai Anda mengaktifkan program di bawah."
+      },
+      "choose": {
+        "title": "Pilih program",
+        "body": "Pilih program untuk diatur. Tidak ada yang dimulai sampai Anda mengonfirmasi aktivasi."
+      },
+      "switch": {
+        "title": "Ganti program",
+        "body": "Pilih program lain untuk disiapkan. Program itu hanya menggantikan yang sekarang setelah Anda mengonfirmasi aktivasi."
+      },
+      "configure": {
+        "title": "Atur program"
+      },
+      "cards": {
+        "title": "Daftar program loyalitas",
+        "current": "Saat ini",
+        "unavailable": "Tidak tersedia",
+        "select": "Pilih",
+        "edit": "Ubah",
+        "reason": {
+          "IN_DEVELOPMENT": "Belum tersedia: program ini masih dikembangkan.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Belum tersedia: diperlukan data pembelian terverifikasi untuk tiap barang, yang belum dicatat platform.",
+          "NEEDS_OWNER_DECISION": "Belum tersedia: perlu keputusan platform terlebih dahulu."
+        }
+      },
+      "status": {
+        "draft": "Draf",
+        "validated": "Divalidasi",
+        "active": "Aktif",
+        "inactive": "Dijeda",
+        "retired": "Dihentikan permanen"
+      },
+      "active": {
+        "version": "Versi konfigurasi",
+        "since": "Aktif sejak",
+        "legacy": "Aturan perolehan yang berlaku",
+        "legacyNote": "Program ini mempertahankan aturan perolehan yang sebelumnya digunakan bisnis Anda. Perubahan membuat versi baru yang hanya berlaku untuk pembelian berikutnya.",
+        "edit": "Ubah konfigurasi"
+      },
+      "others": {
+        "title": "Program lain"
+      },
+      "actions": {
+        "preview": "Pratinjau",
+        "saveDraft": "Simpan draf",
+        "activate": "Validasi dan aktifkan",
+        "working": "Sedang memproses…",
+        "pause": "Jeda program",
+        "resume": "Lanjutkan",
+        "retire": "Hentikan permanen"
+      }
     }
   },
   "messaging": {

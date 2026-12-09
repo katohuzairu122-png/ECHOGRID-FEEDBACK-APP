@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Kiwango cha juu ni kukomboa mara {count} kwa siku",
         "previewHeading": "Onyesho la kile mteja atakachoona"
       }
+    },
+    "programmes": {
+      "title": "Mpango wa uaminifu",
+      "subtitle": "Amua jinsi wateja watakavyopata manufaa. Chagua mpango mmoja mkuu, uusanidi, na uubadilishe inapohitajika.",
+      "setup": {
+        "title": "Chagua mpango wako wa uaminifu",
+        "intro": "Chagua jinsi wateja watakavyopata manufaa katika biashara yako. Unaweza kubadilisha mpango baadaye.",
+        "later": "Sanidi baadaye",
+        "laterNote": "Wateja bado wanaweza kujiunga, lakini hawatapata chochote hadi uwashe mpango."
+      },
+      "none": {
+        "title": "Hakuna mpango wa uaminifu unaotumika",
+        "body": "Wateja wanaweza kujiunga na kuhudumiwa, lakini hawatapata chochote hadi uwashe mpango hapa chini."
+      },
+      "choose": {
+        "title": "Chagua mpango",
+        "body": "Chagua mpango ili kuusanidi. Hakuna kitakachoanza hadi uthibitishe kuwasha mpango."
+      },
+      "switch": {
+        "title": "Badilisha mpango",
+        "body": "Chagua mpango mwingine wa kuandaa. Utachukua nafasi ya mpango uliopo pale tu utakapothibitisha kuuwasha."
+      },
+      "configure": {
+        "title": "Sanidi mpango"
+      },
+      "cards": {
+        "title": "Mipango ya uaminifu",
+        "current": "Wa sasa",
+        "unavailable": "Haupatikani",
+        "select": "Chagua",
+        "edit": "Hariri",
+        "reason": {
+          "IN_DEVELOPMENT": "Haupatikani bado: mpango huu bado unatengenezwa.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Haupatikani bado: unahitaji data iliyothibitishwa kwa kila bidhaa iliyonunuliwa, ambayo mfumo bado haukusanyi.",
+          "NEEDS_OWNER_DECISION": "Haupatikani bado: kwanza unahitaji uamuzi wa jukwaa."
+        }
+      },
+      "status": {
+        "draft": "Rasimu",
+        "validated": "Umethibitishwa",
+        "active": "Unatumika",
+        "inactive": "Umesitishwa kwa muda",
+        "retired": "Umeondolewa kabisa"
+      },
+      "active": {
+        "version": "Toleo la usanidi",
+        "since": "Unatumika tangu",
+        "legacy": "Kanuni zilizopo za kupata manufaa",
+        "legacyNote": "Mpango huu unaendeleza kanuni ambazo biashara yako tayari ilitumia. Kuubadilisha kunaunda toleo jipya la manunuzi ya baadaye pekee.",
+        "edit": "Hariri usanidi"
+      },
+      "others": {
+        "title": "Mipango mingine"
+      },
+      "actions": {
+        "preview": "Onyesho la awali",
+        "saveDraft": "Hifadhi rasimu",
+        "activate": "Thibitisha kisha washa",
+        "working": "Inachakata…",
+        "pause": "Sitisha mpango kwa muda",
+        "resume": "Endeleza",
+        "retire": "Ondoa kabisa"
+      }
     }
   },
   "messaging": {

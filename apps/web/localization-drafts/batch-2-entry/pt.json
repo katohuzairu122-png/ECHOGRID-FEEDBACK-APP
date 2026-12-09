@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "No máximo {count} resgates por dia",
         "previewHeading": "Prévia da visão do cliente"
       }
+    },
+    "programmes": {
+      "title": "Programa de fidelidade",
+      "subtitle": "Defina como os clientes acumulam benefícios. Escolha um programa principal, configure-o e troque quando precisar.",
+      "setup": {
+        "title": "Escolha seu programa de fidelidade",
+        "intro": "Escolha como os clientes acumulam benefícios no seu negócio. Você pode mudar isso depois.",
+        "later": "Configurar mais tarde",
+        "laterNote": "Os clientes ainda podem participar, mas não acumulam nada até você ativar um programa."
+      },
+      "none": {
+        "title": "Nenhum programa de fidelidade ativo",
+        "body": "Os clientes podem participar e ser atendidos, mas não acumulam nada até você ativar um programa abaixo."
+      },
+      "choose": {
+        "title": "Escolha um programa",
+        "body": "Selecione um programa para configurar. Ele só começa quando você confirmar a ativação."
+      },
+      "switch": {
+        "title": "Trocar de programa",
+        "body": "Escolha outro programa para preparar. Ele só substitui o atual quando você confirmar a ativação."
+      },
+      "configure": {
+        "title": "Configurar o programa"
+      },
+      "cards": {
+        "title": "Programas de fidelidade",
+        "current": "Atual",
+        "unavailable": "Indisponível",
+        "select": "Selecionar",
+        "edit": "Editar",
+        "reason": {
+          "IN_DEVELOPMENT": "Ainda indisponível: este programa está em desenvolvimento.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Ainda indisponível: são necessários dados de compra verificados por item, que a plataforma ainda não coleta.",
+          "NEEDS_OWNER_DECISION": "Ainda indisponível: depende de uma decisão da plataforma."
+        }
+      },
+      "status": {
+        "draft": "Rascunho",
+        "validated": "Validado",
+        "active": "Ativo",
+        "inactive": "Pausado",
+        "retired": "Encerrado"
+      },
+      "active": {
+        "version": "Versão da configuração",
+        "since": "Ativo desde",
+        "legacy": "Regras atuais de acúmulo",
+        "legacyNote": "Este programa mantém as regras de acúmulo que seu negócio já usava. Alterá-lo cria uma versão que só vale para compras futuras.",
+        "edit": "Editar configuração"
+      },
+      "others": {
+        "title": "Outros programas"
+      },
+      "actions": {
+        "preview": "Prévia",
+        "saveDraft": "Salvar rascunho",
+        "activate": "Validar e ativar",
+        "working": "Processando…",
+        "pause": "Pausar programa",
+        "resume": "Retomar",
+        "retire": "Encerrar programa"
+      }
     }
   },
   "messaging": {

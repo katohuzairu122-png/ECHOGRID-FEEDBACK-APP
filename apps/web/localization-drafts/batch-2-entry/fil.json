@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Hanggang {count} pagkuha kada araw",
         "previewHeading": "Paunang tingin sa makikita ng customer"
       }
+    },
+    "programmes": {
+      "title": "Programa ng loyalty",
+      "subtitle": "Ito ang paraan ng pag-ipon ng customer. Pumili ng isang pangunahing programa, i-set up ito, at palitan kung kailangan.",
+      "setup": {
+        "title": "Piliin ang programa ng loyalty",
+        "intro": "Piliin kung paano makakaipon ang mga customer sa negosyo mo. Maaari mo itong palitan sa ibang pagkakataon.",
+        "later": "I-set up sa ibang pagkakataon",
+        "laterNote": "Makakasali pa rin ang mga customer, pero wala silang maiipon hangga’t hindi ka nag-a-activate ng programa."
+      },
+      "none": {
+        "title": "Walang aktibong programa ng loyalty",
+        "body": "Makakasali at maseserbisyuhan ang mga customer, pero wala silang maiipon hangga’t hindi ka nag-a-activate ng programa sa ibaba."
+      },
+      "choose": {
+        "title": "Pumili ng programa",
+        "body": "Pumili ng programang ise-set up. Walang magsisimula hangga’t hindi mo kinukumpirma ang pag-activate."
+      },
+      "switch": {
+        "title": "Palitan ang programa",
+        "body": "Pumili ng ibang programang ihahanda. Papalitan lang nito ang kasalukuyang programa kapag kinumpirma mo ang pag-activate."
+      },
+      "configure": {
+        "title": "I-set up ang programa"
+      },
+      "cards": {
+        "title": "Mga programa ng loyalty",
+        "current": "Kasalukuyan",
+        "unavailable": "Hindi available",
+        "select": "Piliin",
+        "edit": "I-edit",
+        "reason": {
+          "IN_DEVELOPMENT": "Hindi pa available: ginagawa pa ang programang ito.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Hindi pa available: kailangan nito ng na-verify na datos para sa bawat biniling item, na hindi pa kinukuha ng platform.",
+          "NEEDS_OWNER_DECISION": "Hindi pa available: kailangan muna ng desisyon ng platform."
+        }
+      },
+      "status": {
+        "draft": "Burador",
+        "validated": "Nasuri na",
+        "active": "Aktibo",
+        "inactive": "Pansamantalang nakahinto",
+        "retired": "Hindi na ginagamit"
+      },
+      "active": {
+        "version": "Bersyon ng mga setting",
+        "since": "Aktibo mula noong",
+        "legacy": "Kasalukuyang tuntunin sa pag-ipon",
+        "legacyNote": "Kapareho ng dati ang paraan ng pag-ipon sa programang ito. Kapag binago mo ito, gagawa ng bagong bersyon na malalapat lang sa mga susunod na pagbili.",
+        "edit": "I-edit ang mga setting"
+      },
+      "others": {
+        "title": "Ibang mga programa"
+      },
+      "actions": {
+        "preview": "Tingnan ang paunang anyo",
+        "saveDraft": "I-save ang burador",
+        "activate": "Suriin at i-activate",
+        "working": "Pinoproseso…",
+        "pause": "Pansamantalang ihinto ang programa",
+        "resume": "Ipagpatuloy",
+        "retire": "Ihinto nang tuluyan"
+      }
     }
   },
   "messaging": {

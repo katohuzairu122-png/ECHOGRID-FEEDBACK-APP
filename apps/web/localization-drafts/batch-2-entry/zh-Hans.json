@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "每天最多兑换 {count} 次",
         "previewHeading": "顾客端预览"
       }
+    },
+    "programmes": {
+      "title": "会员奖励计划",
+      "subtitle": "决定顾客如何获得奖励进度：选择并设置一个主计划，需要时再切换。",
+      "setup": {
+        "title": "选择会员奖励计划",
+        "intro": "选择顾客在你的商家如何获得奖励进度。以后可以更改。",
+        "later": "稍后设置",
+        "laterNote": "顾客仍可加入，但只有启用计划后才会获得奖励进度。"
+      },
+      "none": {
+        "title": "尚未启用任何会员奖励计划",
+        "body": "顾客可加入并接受服务，但只有在下方启用计划后才会获得奖励进度。"
+      },
+      "choose": {
+        "title": "选择计划",
+        "body": "选择一个计划进行设置。确认启用前不会开始运行。"
+      },
+      "switch": {
+        "title": "切换计划",
+        "body": "选择另一个计划进行准备。只有确认启用后，它才会替换当前计划。"
+      },
+      "configure": {
+        "title": "设置计划"
+      },
+      "cards": {
+        "title": "会员奖励计划列表",
+        "current": "当前计划",
+        "unavailable": "不可用",
+        "select": "选择",
+        "edit": "编辑",
+        "reason": {
+          "IN_DEVELOPMENT": "暂不可用：此计划仍在开发中。",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "暂不可用：此计划需要经过验证的商品级购买明细，平台目前尚未记录此类数据。",
+          "NEEDS_OWNER_DECISION": "暂不可用：需要平台先作出决定。"
+        }
+      },
+      "status": {
+        "draft": "草稿",
+        "validated": "已验证",
+        "active": "已启用",
+        "inactive": "已暂停",
+        "retired": "已永久停用"
+      },
+      "active": {
+        "version": "配置版本",
+        "since": "启用时间",
+        "legacy": "现有累积规则",
+        "legacyNote": "此计划沿用商家的现有累积规则。更改后会生成一个新版本，仅适用于今后的购买。",
+        "edit": "编辑配置"
+      },
+      "others": {
+        "title": "其他计划"
+      },
+      "actions": {
+        "preview": "预览",
+        "saveDraft": "保存草稿",
+        "activate": "验证并启用",
+        "working": "正在处理…",
+        "pause": "暂停计划",
+        "resume": "恢复",
+        "retire": "永久停用"
+      }
     }
   },
   "messaging": {

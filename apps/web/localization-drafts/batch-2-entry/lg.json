@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Empeera efunibwa emirundi egitasussa {count} buli lunaku",
         "previewHeading": "Endabika kasitoma gy’aliraba"
       }
+    },
+    "programmes": {
+      "title": "Pulogulaamu y’obwesigwa",
+      "subtitle": "Laga engeri bakasitoma gye bafunamu. Londa pulogulaamu emu enkulu, giteeketeeke era ogikyuse bwe kiba kyetaagisa.",
+      "setup": {
+        "title": "Londa pulogulaamu yo ey’obwesigwa",
+        "intro": "Londa engeri bakasitoma gye bafunamu mu bizinensi yo. Osobola okukyusa oluvannyuma.",
+        "later": "Teekateeka oluvannyuma",
+        "laterNote": "Bakasitoma basobola okwegatta, naye tebalina kye bafuna okutuusa lw’onootandika okukozesa pulogulaamu."
+      },
+      "none": {
+        "title": "Tewali pulogulaamu y’obwesigwa ekola",
+        "body": "Bakasitoma basobola okwegatta n’okuweebwa obuweereza, naye tebalina kye bafuna okutuusa lw’onootandika okukozesa pulogulaamu eri wansi."
+      },
+      "choose": {
+        "title": "Londa pulogulaamu",
+        "body": "Londa pulogulaamu gy’onooteekateeka. Teri etandika okutuusa lw’onookakasa nti etandike okukola."
+      },
+      "switch": {
+        "title": "Kyusa pulogulaamu",
+        "body": "Londa pulogulaamu endala ogiteeketeeke. Ejja kudda mu kifo ky’eriwo ng’omaze okukakasa nti etandike okukola."
+      },
+      "configure": {
+        "title": "Teekateeka pulogulaamu"
+      },
+      "cards": {
+        "title": "Pulogulaamu z’obwesigwa",
+        "current": "Eriwo kati",
+        "unavailable": "Teriwo",
+        "select": "Londa",
+        "edit": "Kyusa",
+        "reason": {
+          "IN_DEVELOPMENT": "Tennaba kubawo: pulogulaamu eno ekyakolebwa.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Tennaba kubawo: yeetaaga ebikwata ku buli kintu ekyaguliddwa nga bikakasiddwa, naye enkola tennaba kubikuŋŋaanya.",
+          "NEEDS_OWNER_DECISION": "Tennaba kubawo: ekyetaagisa okusalawo kw’abaddukanya omukutu."
+        }
+      },
+      "status": {
+        "draft": "Enteekateeka etannaggwa",
+        "validated": "Ekakasiddwa",
+        "active": "Ekola",
+        "inactive": "Eyimiriziddwa okumala akaseera",
+        "retired": "Egaddwa ddala"
+      },
+      "active": {
+        "version": "Enkyusa y’enteekateeka",
+        "since": "Etandise okukola nga",
+        "legacy": "Amateeka agaliwo ag’okufuna",
+        "legacyNote": "Pulogulaamu eno ekuuma amateeka ag’okufuna bizinensi yo g’ebadde ekozesa. Bw’ogikyusa, enkyusa empya ejja kukola ku by’okugula eby’omu maaso byokka.",
+        "edit": "Kyusa enteekateeka"
+      },
+      "others": {
+        "title": "Pulogulaamu endala"
+      },
+      "actions": {
+        "preview": "Laba bw’eneefaanana",
+        "saveDraft": "Kuuma enteekateeka etannaggwa",
+        "activate": "Kakasa era otandike okukozesa",
+        "working": "Kikyagenda mu maaso…",
+        "pause": "Yimiriza pulogulaamu okumala akaseera",
+        "resume": "Ddamu okutandika",
+        "retire": "Ggalawo ddala"
+      }
     }
   },
   "messaging": {

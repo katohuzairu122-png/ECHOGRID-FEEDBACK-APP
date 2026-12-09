@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Max {count} redemptions per day",
         "previewHeading": "Customer preview"
       }
+    },
+    "programmes": {
+      "title": "Loyalty programme",
+      "subtitle": "How your customers earn. Choose one primary programme, configure it and switch it when you need to.",
+      "setup": {
+        "title": "Choose your loyalty programme",
+        "intro": "Pick how customers earn at your business. You can change it later.",
+        "later": "Configure later",
+        "laterNote": "Customers can still join, but they earn nothing until you activate a programme."
+      },
+      "none": {
+        "title": "No loyalty programme is active",
+        "body": "Customers can join and be served, but they earn nothing until you activate a programme below."
+      },
+      "choose": {
+        "title": "Choose a programme",
+        "body": "Select a programme to configure it. Nothing starts until you confirm the activation."
+      },
+      "switch": {
+        "title": "Switch programme",
+        "body": "Pick a different programme to prepare it. It only replaces the current one when you confirm its activation."
+      },
+      "configure": {
+        "title": "Configure the programme"
+      },
+      "cards": {
+        "title": "Loyalty programmes",
+        "current": "Current",
+        "unavailable": "Not available",
+        "select": "Select",
+        "edit": "Edit",
+        "reason": {
+          "IN_DEVELOPMENT": "Not available yet: this programme is still being built.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Not available yet: it needs verified item-level purchase data, which the platform does not capture yet.",
+          "NEEDS_OWNER_DECISION": "Not available yet: it needs a platform decision first."
+        }
+      },
+      "status": {
+        "draft": "Draft",
+        "validated": "Validated",
+        "active": "Active",
+        "inactive": "Paused",
+        "retired": "Retired"
+      },
+      "active": {
+        "version": "Configuration version",
+        "since": "Active since",
+        "legacy": "Existing earning rules",
+        "legacyNote": "This programme reproduces the earning your business already had. Changing it creates a new version that applies only to future purchases.",
+        "edit": "Edit configuration"
+      },
+      "others": {
+        "title": "Other programmes"
+      },
+      "actions": {
+        "preview": "Preview",
+        "saveDraft": "Save draft",
+        "activate": "Validate and activate",
+        "working": "Working…",
+        "pause": "Pause programme",
+        "resume": "Resume",
+        "retire": "Retire"
+      }
     }
   },
   "messaging": {

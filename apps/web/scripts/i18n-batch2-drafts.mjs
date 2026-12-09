@@ -399,6 +399,13 @@ export function readEntryReview() {
     campaignDashboard: messages.loyalty.staff.campaignDashboard,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
+  }, programmes: {
+    title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
+    setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
+    choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,
+    configure: messages.loyalty.programmes.configure, cards: messages.loyalty.programmes.cards,
+    status: messages.loyalty.programmes.status, active: messages.loyalty.programmes.active,
+    others: messages.loyalty.programmes.others, actions: messages.loyalty.programmes.actions,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,
@@ -708,6 +715,7 @@ export function renderEntryPreview(dossiers) {
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
         'loyalty.staff', 'data-staff-redemption-copy', draft.loyalty.staff.redeem.title, locale,
       )}
+      <hr>${renderReviewCopy(draft.loyalty.programmes, 'loyalty.programmes', 'data-loyalty-programme-overview-copy', draft.loyalty.programmes.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

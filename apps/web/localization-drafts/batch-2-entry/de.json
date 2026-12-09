@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Höchstens {count} Einlösungen pro Tag",
         "previewHeading": "Vorschau der Kundenansicht"
       }
+    },
+    "programmes": {
+      "title": "Treueprogramm",
+      "subtitle": "Lege fest, wie deine Kundschaft sammelt. Wähle genau ein Hauptprogramm, richte es ein und wechsle es bei Bedarf.",
+      "setup": {
+        "title": "Wähle dein Treueprogramm",
+        "intro": "Wähle, wie deine Kundschaft in deinem Betrieb sammelt. Du kannst es später ändern.",
+        "later": "Später einrichten",
+        "laterNote": "Kundinnen und Kunden können trotzdem teilnehmen, sammeln aber erst etwas, wenn du ein Programm aktivierst."
+      },
+      "none": {
+        "title": "Kein Treueprogramm aktiv",
+        "body": "Kundinnen und Kunden können teilnehmen und bedient werden, sammeln aber erst etwas, wenn du unten ein Programm aktivierst."
+      },
+      "choose": {
+        "title": "Programm auswählen",
+        "body": "Wähle ein Programm zur Einrichtung aus. Es startet erst, wenn du die Aktivierung bestätigst."
+      },
+      "switch": {
+        "title": "Programm wechseln",
+        "body": "Wähle ein anderes Programm aus und bereite es vor. Es ersetzt das aktuelle Programm erst, wenn du die Aktivierung bestätigst."
+      },
+      "configure": {
+        "title": "Programm einrichten"
+      },
+      "cards": {
+        "title": "Treueprogramme",
+        "current": "Derzeitiges Programm",
+        "unavailable": "Nicht verfügbar",
+        "select": "Auswählen",
+        "edit": "Bearbeiten",
+        "reason": {
+          "IN_DEVELOPMENT": "Noch nicht verfügbar: Dieses Programm wird noch entwickelt.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Noch nicht verfügbar: Dafür sind verifizierte Kaufdaten pro Artikel nötig, die die Plattform noch nicht erfasst.",
+          "NEEDS_OWNER_DECISION": "Noch nicht verfügbar: Zuerst ist eine Entscheidung der Plattform erforderlich."
+        }
+      },
+      "status": {
+        "draft": "Entwurf",
+        "validated": "Geprüft",
+        "active": "Aktiv",
+        "inactive": "Pausiert",
+        "retired": "Dauerhaft eingestellt"
+      },
+      "active": {
+        "version": "Konfigurationsversion",
+        "since": "Aktiv seit",
+        "legacy": "Bisherige Sammelregeln",
+        "legacyNote": "Dieses Programm bildet die bisherigen Sammelregeln deines Betriebs ab. Änderungen erzeugen eine neue Version, die nur für künftige Einkäufe gilt.",
+        "edit": "Konfiguration bearbeiten"
+      },
+      "others": {
+        "title": "Weitere Programme"
+      },
+      "actions": {
+        "preview": "Vorschau",
+        "saveDraft": "Entwurf speichern",
+        "activate": "Prüfen und aktivieren",
+        "working": "Wird verarbeitet…",
+        "pause": "Programm pausieren",
+        "resume": "Fortsetzen",
+        "retire": "Dauerhaft einstellen"
+      }
     }
   },
   "messaging": {

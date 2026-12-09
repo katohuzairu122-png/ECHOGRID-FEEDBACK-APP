@@ -1547,6 +1547,69 @@
         "termMaxPerDay": "Günde en fazla {count} kullanım",
         "previewHeading": "Müşteri görünümü önizlemesi"
       }
+    },
+    "programmes": {
+      "title": "Sadakat programı",
+      "subtitle": "Müşterilerinizin nasıl kazanacağını belirleyin. Tek bir ana program seçip yapılandırın ve gerektiğinde değiştirin.",
+      "setup": {
+        "title": "Sadakat programınızı seçin",
+        "intro": "Müşterilerin işletmenizde nasıl kazanacağını seçin. Daha sonra değiştirebilirsiniz.",
+        "later": "Daha sonra yapılandır",
+        "laterNote": "Müşteriler yine katılabilir, ancak bir programı etkinleştirene kadar kazanım elde edemezler."
+      },
+      "none": {
+        "title": "Etkin sadakat programı yok",
+        "body": "Müşteriler katılabilir ve hizmet alabilir, ancak aşağıdaki programlardan biri etkinleştirilene kadar kazanım elde edemezler."
+      },
+      "choose": {
+        "title": "Bir program seçin",
+        "body": "Yapılandırmak için bir program seçin. Etkinleştirmeyi onaylayana kadar hiçbir şey başlamaz."
+      },
+      "switch": {
+        "title": "Programı değiştir",
+        "body": "Hazırlamak için başka bir program seçin. Yalnızca etkinleştirmesini onayladığınızda mevcut programın yerini alır."
+      },
+      "configure": {
+        "title": "Programı yapılandır"
+      },
+      "cards": {
+        "title": "Sadakat programları",
+        "current": "Mevcut",
+        "unavailable": "Kullanılamıyor",
+        "select": "Seç",
+        "edit": "Düzenle",
+        "reason": {
+          "IN_DEVELOPMENT": "Henüz kullanılamıyor: bu program geliştiriliyor.",
+          "NEEDS_ITEM_LEVEL_EVIDENCE": "Henüz kullanılamıyor: doğrulanmış ürün bazlı satın alma verisi gerekiyor; platform bu veriyi henüz toplamıyor.",
+          "NEEDS_OWNER_DECISION": "Henüz kullanılamıyor: önce platformun kararı gerekiyor."
+        }
+      },
+      "status": {
+        "draft": "Taslak",
+        "validated": "Doğrulandı",
+        "active": "Etkin",
+        "inactive": "Duraklatıldı",
+        "retired": "Kalıcı olarak sonlandırıldı"
+      },
+      "active": {
+        "version": "Yapılandırma sürümü",
+        "since": "Etkinleştirme tarihi",
+        "legacy": "Mevcut kazanım kuralları",
+        "legacyNote": "Bu program, işletmenizin mevcut kazanım kurallarını korur. Değişiklik yaptığınızda yalnızca sonraki alışverişlerde geçerli olan yeni bir sürüm oluşturulur.",
+        "edit": "Yapılandırmayı düzenle"
+      },
+      "others": {
+        "title": "Diğer programlar"
+      },
+      "actions": {
+        "preview": "Önizle",
+        "saveDraft": "Taslağı kaydet",
+        "activate": "Doğrula ve etkinleştir",
+        "working": "İşleniyor…",
+        "pause": "Programı duraklat",
+        "resume": "Sürdür",
+        "retire": "Kalıcı olarak sonlandır"
+      }
     }
   },
   "messaging": {
