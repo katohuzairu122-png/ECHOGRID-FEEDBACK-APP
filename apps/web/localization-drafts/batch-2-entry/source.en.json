@@ -1662,6 +1662,30 @@
           "summary": "Customers unlock rewards when they reach purchase, visit or spending milestones.",
           "example": "Example: complete 20 qualifying visits to unlock a reward.",
           "needs": "Needs: a milestone type, ascending thresholds and a reward for each."
+        },
+        "LP-05": {
+          "name": "Streak rewards",
+          "summary": "Customers earn a reward for qualifying activity in consecutive days or weeks.",
+          "example": "Example: visit on five consecutive days.",
+          "needs": "Needs: the period, how many in a row and a reward. Uses your business timezone."
+        },
+        "LP-06": {
+          "name": "Off-peak rewards",
+          "summary": "Bonus points for purchases made in the quiet times you choose.",
+          "example": "Example: extra points between 2 PM and 5 PM.",
+          "needs": "Needs: weekdays, time windows (business local time) and a bonus."
+        },
+        "LP-07": {
+          "name": "Missions and challenges",
+          "summary": "Short challenges with a deadline and a reward.",
+          "example": "Example: complete 3 qualifying purchases within 7 days.",
+          "needs": "Needs: an objective, a target, a deadline and a reward."
+        },
+        "LP-08": {
+          "name": "Product-specific loyalty",
+          "summary": "Rewards for buying specific products.",
+          "example": "Example: buy five bakery products to earn a reward.",
+          "needs": "Needs verified item-level purchase data, which is not available yet."
         }
       }
     }

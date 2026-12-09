@@ -50,7 +50,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
-  ...['LP-01', 'LP-02', 'LP-03', 'LP-04'].map((id) => `loyalty.programmes.types.${id}.example`),
+  ...['LP-01', 'LP-02', 'LP-03', 'LP-04', 'LP-07'].map((id) => `loyalty.programmes.types.${id}.example`),
   'loyalty.staff.tiers.emptyDescription',
   `${customer}.accountDeletion.explanation`,
   `${community}.social.compose.imageHelp`,
@@ -325,6 +325,16 @@ export function validateDraft(locale, draft, source) {
       if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (key === 'loyalty.programmes.types.LP-03.example' && !/\bKWD\b/u.test(value)) errors.push(`${locale}:${key}: currency example changed`);
+      if (/^loyalty\.programmes\.types\.LP-0[58]\.example$/.test(key) &&
+          (!/\bfive\b/i.test(original) || !isDeepStrictEqual(numbers(value), ['5']))) {
+        errors.push(`${locale}:${key}: count example changed`);
+      }
+      if (key === 'loyalty.programmes.types.LP-06.example' &&
+          (!original.includes('2 PM and 5 PM') ||
+            !isDeepStrictEqual(value.match(/\b\d{1,2}:\d{2}\b/g), ['14:00', '17:00']) ||
+            !isDeepStrictEqual(numbers(value), ['00', '00', '14', '17']))) {
+        errors.push(`${locale}:${key}: off-peak window changed`);
+      }
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
       if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
@@ -410,7 +420,7 @@ export function readEntryReview() {
     configure: messages.loyalty.programmes.configure, cards: messages.loyalty.programmes.cards,
     status: messages.loyalty.programmes.status, active: messages.loyalty.programmes.active,
     others: messages.loyalty.programmes.others, actions: messages.loyalty.programmes.actions,
-    types: Object.fromEntries(['LP-01', 'LP-02', 'LP-03', 'LP-04'].map((id) => [id, messages.loyalty.programmes.types[id]])),
+    types: messages.loyalty.programmes.types,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,

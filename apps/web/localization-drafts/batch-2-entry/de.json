@@ -1662,6 +1662,30 @@
           "summary": "Die Kundschaft schaltet Prämien frei, wenn sie Ziele für Einkäufe, Besuche oder Ausgaben erreicht.",
           "example": "Beispiel: 20 qualifizierende Besuche abschließen, um eine Prämie freizuschalten.",
           "needs": "Erforderlich: Zieltyp, aufsteigende Schwellenwerte und eine Prämie pro Schwelle."
+        },
+        "LP-05": {
+          "name": "Prämien für Serien",
+          "summary": "Die Kundschaft verdient eine Prämie für qualifizierende Aktivitäten an aufeinanderfolgenden Tagen oder in aufeinanderfolgenden Wochen.",
+          "example": "Beispiel: Besuche an 5 aufeinanderfolgenden Tagen.",
+          "needs": "Erforderlich: Zeitraum, Länge der Serie und eine Prämie. Es gilt die Zeitzone deines Betriebs."
+        },
+        "LP-06": {
+          "name": "Prämien zu ruhigen Zeiten",
+          "summary": "Bonuspunkte für Einkäufe in von dir gewählten ruhigen Zeiten.",
+          "example": "Beispiel: Extrapunkte zwischen 14:00 und 17:00 Uhr.",
+          "needs": "Erforderlich: Wochentage, Zeitfenster (Ortszeit des Betriebs) und ein Bonus."
+        },
+        "LP-07": {
+          "name": "Missionen und Herausforderungen",
+          "summary": "Kurze Aufgaben mit Frist und Prämie.",
+          "example": "Beispiel: 3 qualifizierende Einkäufe in 7 Tagen abschließen.",
+          "needs": "Erforderlich: Aufgabe, Zielwert, Frist und Prämie."
+        },
+        "LP-08": {
+          "name": "Produktspezifische Treueprämien",
+          "summary": "Prämien für den Kauf bestimmter Produkte.",
+          "example": "Beispiel: 5 Backwaren kaufen und eine Prämie erhalten.",
+          "needs": "Dafür sind verifizierte Kaufdaten pro Artikel nötig, die noch nicht vorliegen."
         }
       }
     }

@@ -1662,6 +1662,30 @@
           "summary": "Müşteriler alışveriş, ziyaret veya harcama hedeflerine ulaştıklarında ödüllere erişir.",
           "example": "Örnek: bir ödüle erişmek için 20 uygun ziyaret tamamlayın.",
           "needs": "Gerekenler: hedef türü, artan eşikler ve her eşik için bir ödül."
+        },
+        "LP-05": {
+          "name": "Seri ödülleri",
+          "summary": "Müşteriler art arda günlerde veya haftalarda uygun etkinlikleri tamamlayarak ödül kazanır.",
+          "example": "Örnek: art arda 5 gün ziyaret edin.",
+          "needs": "Gerekenler: dönem, art arda kaç gün veya hafta olduğu ve bir ödül. İşletmenizin saat dilimi kullanılır."
+        },
+        "LP-06": {
+          "name": "Sakin saat ödülleri",
+          "summary": "Seçtiğiniz sakin saatlerde yapılan alışverişlere bonus puan.",
+          "example": "Örnek: 14:00 ile 17:00 arasında ek puan.",
+          "needs": "Gerekenler: haftanın günleri, saat aralıkları (işletmenin yerel saati) ve bonus."
+        },
+        "LP-07": {
+          "name": "Görevler ve meydan okumalar",
+          "summary": "Son tarihi ve ödülü olan kısa süreli görevler.",
+          "example": "Örnek: 7 gün içinde 3 uygun alışveriş tamamlayın.",
+          "needs": "Gerekenler: amaç, hedef, son tarih ve ödül."
+        },
+        "LP-08": {
+          "name": "Ürüne özel sadakat",
+          "summary": "Belirli ürünleri satın alma karşılığında ödüller.",
+          "example": "Örnek: ödül kazanmak için 5 fırın ürünü alın.",
+          "needs": "Ürün bazında doğrulanmış satın alma verileri gerekiyor; bu veriler henüz mevcut değil."
         }
       }
     }

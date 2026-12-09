@@ -1662,6 +1662,30 @@
           "summary": "Wateja hupata nafasi ya kupokea zawadi wanapofikia malengo ya manunuzi, ziara au matumizi.",
           "example": "Mfano: kamilisha ziara 20 zinazostahiki ili uweze kupata zawadi.",
           "needs": "Inahitajika: aina ya lengo, viwango vinavyoongezeka na zawadi kwa kila kiwango."
+        },
+        "LP-05": {
+          "name": "Zawadi za shughuli za mfululizo",
+          "summary": "Wateja hupata zawadi kwa shughuli zinazostahiki katika siku au wiki zinazofuatana.",
+          "example": "Mfano: tembelea siku 5 mfululizo.",
+          "needs": "Inahitajika: kipindi, idadi ya siku au wiki mfululizo, na zawadi. Hutumia saa za eneo la biashara yako."
+        },
+        "LP-06": {
+          "name": "Zawadi za saa zisizo na shughuli nyingi",
+          "summary": "Pointi za bonasi kwa manunuzi yaliyofanywa katika saa tulivu ulizochagua.",
+          "example": "Mfano: pointi za ziada kuanzia 14:00 hadi 17:00.",
+          "needs": "Inahitajika: siku za wiki, vipindi vya saa (saa za eneo la biashara) na bonasi."
+        },
+        "LP-07": {
+          "name": "Misheni na changamoto",
+          "summary": "Changamoto fupi zenye tarehe ya mwisho na zawadi.",
+          "example": "Mfano: kamilisha manunuzi 3 yanayostahiki ndani ya siku 7.",
+          "needs": "Inahitajika: lengo, kiwango cha kufikia, muda wa mwisho na zawadi."
+        },
+        "LP-08": {
+          "name": "Uaminifu kwa bidhaa maalumu",
+          "summary": "Zawadi kwa kununua bidhaa maalumu.",
+          "example": "Mfano: nunua bidhaa 5 za mkate na keki ili upate zawadi.",
+          "needs": "Inahitaji data iliyothibitishwa kwa kila bidhaa iliyonunuliwa, ambayo bado haipatikani."
         }
       }
     }

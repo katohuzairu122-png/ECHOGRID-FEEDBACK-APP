@@ -1662,6 +1662,30 @@
           "summary": "Os clientes desbloqueiam recompensas ao atingir metas de compras, visitas ou gastos.",
           "example": "Exemplo: complete 20 visitas elegíveis para desbloquear uma recompensa.",
           "needs": "Necessário: tipo de meta, limites crescentes e uma recompensa para cada limite."
+        },
+        "LP-05": {
+          "name": "Recompensas por sequência",
+          "summary": "Clientes ganham uma recompensa por atividades elegíveis em dias ou semanas consecutivas.",
+          "example": "Exemplo: visite em 5 dias consecutivos.",
+          "needs": "Necessário: período, tamanho da sequência e recompensa. Usa o fuso horário do seu negócio."
+        },
+        "LP-06": {
+          "name": "Recompensas em horários tranquilos",
+          "summary": "Pontos extras por compras feitas nos horários de menor movimento que você escolher.",
+          "example": "Exemplo: pontos extras das 14:00 às 17:00.",
+          "needs": "Necessário: dias da semana, faixas de horário (horário local do negócio) e bônus."
+        },
+        "LP-07": {
+          "name": "Missões e desafios",
+          "summary": "Desafios curtos com prazo e recompensa.",
+          "example": "Exemplo: complete 3 compras elegíveis em até 7 dias.",
+          "needs": "Necessário: objetivo, meta, prazo e recompensa."
+        },
+        "LP-08": {
+          "name": "Fidelidade por produto",
+          "summary": "Recompensas por comprar produtos específicos.",
+          "example": "Exemplo: compre 5 produtos de padaria para ganhar uma recompensa.",
+          "needs": "São necessários dados de compra verificados por item, ainda indisponíveis."
         }
       }
     }

@@ -1662,6 +1662,30 @@
           "summary": "Pelanggan membuka hadiah saat mencapai target pembelian, kunjungan, atau pengeluaran.",
           "example": "Contoh: selesaikan 20 kunjungan yang memenuhi syarat untuk membuka hadiah.",
           "needs": "Perlu: jenis pencapaian, ambang yang meningkat, dan hadiah untuk setiap ambang."
+        },
+        "LP-05": {
+          "name": "Hadiah aktivitas beruntun",
+          "summary": "Pelanggan memperoleh hadiah untuk aktivitas yang memenuhi syarat pada hari atau minggu berturut-turut.",
+          "example": "Contoh: berkunjung 5 hari berturut-turut.",
+          "needs": "Perlu: periode, jumlah hari atau minggu berturut-turut, dan hadiah. Menggunakan zona waktu bisnis Anda."
+        },
+        "LP-06": {
+          "name": "Hadiah di luar jam sibuk",
+          "summary": "Poin bonus untuk pembelian pada jam sepi yang Anda pilih.",
+          "example": "Contoh: poin ekstra antara pukul 14:00 dan 17:00.",
+          "needs": "Perlu: hari, rentang jam (waktu setempat bisnis), dan bonus."
+        },
+        "LP-07": {
+          "name": "Misi dan tantangan",
+          "summary": "Tantangan singkat dengan tenggat dan hadiah.",
+          "example": "Contoh: selesaikan 3 pembelian yang memenuhi syarat dalam 7 hari.",
+          "needs": "Perlu: tujuan, target, tenggat, dan hadiah."
+        },
+        "LP-08": {
+          "name": "Loyalitas untuk produk tertentu",
+          "summary": "Hadiah atas pembelian produk tertentu.",
+          "example": "Contoh: beli 5 produk toko roti untuk mendapatkan hadiah.",
+          "needs": "Diperlukan data pembelian terverifikasi per barang, yang belum tersedia."
         }
       }
     }

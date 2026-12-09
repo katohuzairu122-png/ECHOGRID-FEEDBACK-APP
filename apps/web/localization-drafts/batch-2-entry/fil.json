@@ -1662,6 +1662,30 @@
           "summary": "Nagiging available ang mga gantimpala kapag naabot ng customer ang mga target sa pagbili, pagbisita o paggastos.",
           "example": "Halimbawa: kumpletuhin ang 20 kwalipikadong pagbisita para magkaroon ng gantimpala.",
           "needs": "Kailangan: uri ng target, pataas na mga antas at gantimpala para sa bawat antas."
+        },
+        "LP-05": {
+          "name": "Mga gantimpala sa tuloy-tuloy na aktibidad",
+          "summary": "May gantimpala ang customer kapag may kwalipikadong aktibidad sa magkakasunod na araw o linggo.",
+          "example": "Halimbawa: bumisita nang 5 magkakasunod na araw.",
+          "needs": "Kailangan: takdang panahon, bilang ng magkakasunod na araw o linggo, at gantimpala. Time zone ng negosyo ang ginagamit."
+        },
+        "LP-06": {
+          "name": "Mga gantimpala sa hindi mataong oras",
+          "summary": "May dagdag na puntos sa mga pagbiling ginawa sa hindi mataong oras na pinili mo.",
+          "example": "Halimbawa: dagdag na puntos mula 14:00 hanggang 17:00.",
+          "needs": "Kailangan: mga araw ng linggo, saklaw ng oras (lokal na oras ng negosyo), at bonus."
+        },
+        "LP-07": {
+          "name": "Mga misyon at hamon",
+          "summary": "Maiikling hamon na may takdang panahon at gantimpala.",
+          "example": "Halimbawa: kumpletuhin ang 3 kwalipikadong pagbili sa loob ng 7 araw.",
+          "needs": "Kailangan: layunin, target, huling araw, at gantimpala."
+        },
+        "LP-08": {
+          "name": "Loyalty para sa mga partikular na produkto",
+          "summary": "Mga gantimpala sa pagbili ng mga partikular na produkto.",
+          "example": "Halimbawa: bumili ng 5 produktong panaderya para makakuha ng gantimpala.",
+          "needs": "Kailangan ang na-verify na datos ng bawat biniling item, na hindi pa available."
         }
       }
     }

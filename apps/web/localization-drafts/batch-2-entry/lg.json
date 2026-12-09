@@ -1662,6 +1662,30 @@
           "summary": "Bakasitoma basobola okufuna empeera bwe batuuka ku kiruubirirwa ky’okugula, okukyala oba okusaasaanya.",
           "example": "Okugeza: maliriza okukyala okusaanira emirundi 20 osobole okufuna empeera.",
           "needs": "Byetaagisa: ekika ky’ekiruubirirwa, emitendera egyeyongera n’empeera ku buli mutendera."
+        },
+        "LP-05": {
+          "name": "Empeera z’okukola ekintu emirundi egiddiriŋŋana",
+          "summary": "Bakasitoma bafuna empeera bwe bakola ebisaana mu nnaku oba mu wiiki eziddiriŋŋana.",
+          "example": "Okugeza: kyala okumala ennaku 5 eziddiriŋŋana.",
+          "needs": "Byetaagisa: ekiseera, ennaku oba wiiki mmeka eziddiriŋŋana n’empeera. Kikozesa obudde obw’omu kitundu kya bizinensi yo."
+        },
+        "LP-06": {
+          "name": "Empeera z’ebiseera ebitalimu bantu bangi",
+          "summary": "Obubonero obw’enjawulo ku byagulwa mu biseera eby’obukkakkamu by’olonze.",
+          "example": "Okugeza: obubonero obw’enjawulo okuva ku 14:00 okutuuka ku 17:00.",
+          "needs": "Byetaagisa: ennaku za wiiki, ebiseera (obudde obw’omu kitundu kya bizinensi) n’eky’okwongerako."
+        },
+        "LP-07": {
+          "name": "Emirimu n’okusoomoozebwa",
+          "summary": "Okusoomoozebwa okw’ekiseera ekimpi okulina ekkomo ly’obudde n’empeera.",
+          "example": "Okugeza: gula emirundi 3 egisaana mu nnaku 7.",
+          "needs": "Byetaagisa: ekigendererwa, ekiruubirirwa, ekkomo ly’obudde n’empeera."
+        },
+        "LP-08": {
+          "name": "Obwesigwa obusinziira ku bintu ebigere",
+          "summary": "Empeera olw’okugula ebintu ebigere.",
+          "example": "Okugeza: gula ebintu 5 eby’omugaati n’emigaati egy’enjawulo ofune empeera.",
+          "needs": "Yeetaaga obukakafu ku buli kintu ekyaguliddwa, obutannaba kubawo."
         }
       }
     }
