@@ -151,3 +151,21 @@ Main inspected: `fb786dc`. Completes the existing Community tab without rebuildi
 | CF-01-DEFECT-1 | A `'use server'` module exported constants, which Next.js forbids; every Community social Server Action failed in a real browser. Constants moved to a plain module; a static test now guards every `'use server'` file | implemented, tested |
 
 Browser acceptance ran against a disposable local stack (real API worker, real Web server, disposable PostgreSQL), not a deployed environment. Customer post moderation is simulated by SQL in that spec; the moderator tooling already exists on the platform side. Not CI verified, merged, deployed, activated or accepted.
+
+## SURVEYS-FINAL-01 — Business Surveys tab completion (Owner directive, 2026-12-09)
+
+Main inspected: `20bd100`. Completes the existing Surveys destination on the SPLIT-04 survey engine without rebuilding it. No migration (templates are code-defined; points are read from the existing `community_point_rules`; no second ledger), no deployment, no feature activation.
+
+| ID | Requirement | Status (strict) |
+|---|---|---|
+| SF-01-SECTIONS | One Surveys destination with six internal sections: Overview, My Surveys, Templates, Distribution, Responses, Analytics | implemented, tested (unit, real-browser W4 spec) |
+| SF-01-INSIGHTS-API | Read-only insights API (overview, campaign summaries, survey detail, responses, analytics), business-scoped; individual responses need `survey:responses:view`; no customer identity returned; free text never aggregated | implemented, tested (PostgreSQL integration, 7 tests) |
+| SF-01-BUILDER | Six-step guided builder (Identity, Questions, Audience, Distribution, Preview desktop/mobile, Publication: draft or publish) over the existing version, publish, campaign and activate routes | implemented, tested (unit) |
+| SF-01-TEMPLATES | Four editable starter templates, code-defined | implemented, tested |
+| SF-01-DISTRIBUTION | Survey link and QR for open campaigns, eligibility, availability and partner-QR exposure shown; no email, SMS or WhatsApp is sent (no new provider, no new cost) | implemented, tested (unit) |
+| SF-01-LOYALTY | Points shown read-only from the existing platform rules. DEFECT REPAIRED: nothing called the existing award service when a survey completed; the customer submit route now asks it (best effort, idempotent, never fails the submission). Without Community membership the decision is recorded as `pending_membership` and no points are issued (existing rule) | implemented, tested (real-browser W4 spec: one decision, no duplicate) |
+| SF-01-DEFECT-2 | The new insights routes were nested inside the list handler and never registered; found by the real-browser run and repaired. A create-version response shape mismatch in the save action was repaired and is now unit-tested | implemented, tested |
+| SF-01-I18N | English, Spanish, French, Arabic (RTL) published keys under `dashboard.surveys` (AI-assisted, native review pending) | implemented |
+| SF-01-NOT-DONE | Response export (no export route exists), Purpose field is UI-only (no storage column), delivery by email/SMS/WhatsApp | not implemented, disclosed |
+
+Not CI verified, merged, deployed, activated or accepted until the report says so.

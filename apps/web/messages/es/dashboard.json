@@ -313,7 +313,7 @@
   },
   "surveys": {
     "title": "Encuestas",
-    "description": "Solo lectura. Las encuestas y campañas de su negocio. Crear, publicar y ejecutar campañas aún no está disponible aquí.",
+    "description": "Cree, gestione y revise sus encuestas. Los clientes responden mediante el QR de encuesta de socio o la tarjeta de fidelidad.",
     "surveysHeading": "Encuestas",
     "surveysDescription": "Encuestas que pertenecen a su negocio.",
     "surveysEmpty": "Su negocio aún no tiene encuestas.",
@@ -335,6 +335,254 @@
       "active": "Activa",
       "paused": "En pausa",
       "closed": "Cerrada"
+    },
+    "nav": {
+      "label": "Secciones de encuestas",
+      "overview": "Resumen",
+      "mySurveys": "Mis encuestas",
+      "templates": "Plantillas",
+      "distribution": "Distribución",
+      "responses": "Respuestas",
+      "analytics": "Analítica",
+      "newSurvey": "Nueva encuesta"
+    },
+    "overview": {
+      "emptyTitle": "Aún no hay encuestas",
+      "emptyBody": "Empiece con una plantilla o cree la suya. Las cifras aparecerán cuando los clientes respondan.",
+      "startFromTemplate": "Empezar con una plantilla",
+      "totalSurveys": "Encuestas",
+      "activeCampaigns": "Campañas abiertas",
+      "responses": "Respuestas",
+      "completionRate": "Tasa de finalización",
+      "satisfaction": "Satisfacción",
+      "recentHeading": "Actividad reciente",
+      "recentDescription": "Las últimas respuestas completadas.",
+      "recentEmpty": "Aún no hay respuestas."
+    },
+    "source": {
+      "direct": "Directo",
+      "business_qr": "QR del negocio",
+      "customer_qr": "QR del cliente",
+      "link": "Enlace",
+      "staff_assisted": "Con ayuda del personal",
+      "other": "Otro"
+    },
+    "mine": {
+      "searchLabel": "Buscar encuestas",
+      "searchPlaceholder": "Nombre de la encuesta",
+      "statusFilter": "Estado",
+      "allStatuses": "Todos los estados",
+      "apply": "Aplicar",
+      "noMatch": "Ninguna encuesta coincide.",
+      "edit": "Editar (nueva versión)",
+      "responsesCount": "{count, plural, one {# respuesta} other {# respuestas}}",
+      "noPoints": "Sin regla de puntos",
+      "points": "{points} puntos por respuesta completa"
+    },
+    "lifecycle": {
+      "pause": "Pausar",
+      "close": "Cerrar",
+      "open": "Abrir",
+      "working": "Procesando…",
+      "confirmClose": "¿Cerrar «{name}»? No se puede deshacer."
+    },
+    "errors": {
+      "invalid": "Hay datos no válidos. Revise la encuesta e inténtelo de nuevo.",
+      "forbidden": "No tiene permiso para gestionar encuestas.",
+      "conflict": "Esta acción no está permitida en el estado actual.",
+      "unavailable": "No se pudo completar ahora. Inténtelo de nuevo.",
+      "noBusiness": "Seleccione primero un negocio."
+    },
+    "audience": {
+      "customer": "Clientes",
+      "community_candidate": "Candidatos de la comunidad",
+      "community_member": "Miembros de la comunidad",
+      "business_member": "Miembros del negocio",
+      "general_authenticated_participant": "Cualquier participante con sesión"
+    },
+    "repeat": {
+      "once": "Una sola vez",
+      "once_per_campaign": "Una vez por campaña",
+      "repeatable": "Repetible"
+    },
+    "pickCampaign": "Campaña",
+    "templates": {
+      "description": "Puntos de partida reutilizables. Elija uno y edite cada pregunta antes de guardar.",
+      "questionsCount": "{count, plural, one {# pregunta} other {# preguntas}}",
+      "use": "Usar esta plantilla",
+      "satisfaction": {
+        "name": "Satisfacción del cliente",
+        "description": "Una breve valoración de la experiencia general.",
+        "questions": {
+          "overall": "¿Qué tan satisfecho quedó en general?",
+          "staff": "¿Cómo valora a nuestro personal?",
+          "again": "¿Volvería a visitarnos?",
+          "comment": "¿Algo más que quiera contarnos?"
+        }
+      },
+      "postVisit": {
+        "name": "Después de una visita",
+        "description": "Opinión rápida justo después de una compra.",
+        "questions": {
+          "overall": "¿Cómo fue su visita?",
+          "liked": "¿Qué fue lo que más le gustó?",
+          "comment": "¿Cómo podemos mejorar?"
+        },
+        "options": {
+          "service": "Servicio",
+          "quality": "Calidad",
+          "price": "Precio",
+          "atmosphere": "Ambiente"
+        }
+      },
+      "productFeedback": {
+        "name": "Opinión sobre productos",
+        "description": "Conozca la calidad y el valor percibidos.",
+        "questions": {
+          "quality": "¿Cómo califica la calidad?",
+          "value": "¿Cómo califica la relación calidad-precio?",
+          "improve": "¿Qué deberíamos mejorar?"
+        }
+      },
+      "recommend": {
+        "name": "¿Nos recomendaría?",
+        "description": "Una consulta sencilla de recomendación.",
+        "questions": {
+          "recommend": "¿Qué tan probable es que nos recomiende?",
+          "reason": "¿Cuál es el motivo principal de su respuesta?"
+        }
+      }
+    },
+    "distribution": {
+      "channelsNote": "Comparta el enlace o el QR. Los clientes deben haber iniciado sesión y ser elegibles. Esta página no envía correos, SMS ni WhatsApp.",
+      "empty": "No hay campañas abiertas ni en borrador para distribuir.",
+      "eligibility": "Quién puede responder",
+      "repeat": "Repeticiones",
+      "availability": "Disponibilidad",
+      "noWindow": "Sin fecha de inicio ni fin",
+      "target": "Meta de respuestas",
+      "noTarget": "Sin límite",
+      "progress": "{done} de {target}",
+      "partnerQr": "Se muestra mediante el QR de encuesta de socio y la tarjeta de fidelidad.",
+      "linkOnly": "Solo accesible por enlace o QR.",
+      "notOpen": "Abra primero esta campaña. El enlace y el QR funcionan solo mientras está abierta.",
+      "preparing": "Preparando enlace…",
+      "link": "Enlace de la encuesta",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyFailed": "No se pudo copiar",
+      "qrTitle": "Código QR de {name}",
+      "qrCaption": "Escanee para abrir la encuesta"
+    },
+    "responses": {
+      "noCampaigns": "Aún no hay campañas, así que no hay respuestas.",
+      "privacy": "Las respuestas son anónimas aquí: no se muestra nombre, teléfono ni correo.",
+      "forbidden": "Ver respuestas individuales requiere el permiso de respuestas de encuestas.",
+      "empty": "Aún no hay respuestas completadas.",
+      "ref": "Respuesta {ref}",
+      "loadMore": "Cargar más",
+      "yes": "Sí",
+      "no": "No",
+      "noAnswer": "Sin respuesta"
+    },
+    "analytics": {
+      "noCampaigns": "Aún no hay campañas, no hay nada que analizar.",
+      "empty": "Nadie ha iniciado esta encuesta aún.",
+      "started": "Iniciadas",
+      "completed": "Completadas",
+      "rate": "Tasa de finalización",
+      "satisfaction": "Satisfacción",
+      "insightsHeading": "Qué revisar",
+      "insightsNone": "Aún no hay suficientes respuestas para una sugerencia.",
+      "insight": {
+        "lowCompletion": "Solo el {rate}% de quienes empiezan termina. Considere menos preguntas o más cortas.",
+        "lowest": "Pregunta con menor valoración: «{question}» (promedio {average} de 5).",
+        "topSource": "La mayoría de respuestas vinieron de: {source} ({count})."
+      },
+      "trend": "Respuestas por día",
+      "trendHint": "Últimos 30 días.",
+      "noTrend": "Sin respuestas completadas en los últimos 30 días.",
+      "sources": "Origen de las respuestas",
+      "perQuestion": "Por pregunta",
+      "perQuestionHint": "Las respuestas de texto libre no se resumen aquí; léalas en Respuestas.",
+      "answered": "{count, plural, one {# respuesta} other {# respuestas}}",
+      "average": "promedio {value}"
+    },
+    "builder": {
+      "noPermission": "Necesita permiso de gestión de encuestas para crearlas.",
+      "stepsLabel": "Pasos",
+      "steps": {
+        "identity": "Identidad",
+        "questions": "Preguntas",
+        "audience": "Audiencia",
+        "distribution": "Distribución",
+        "preview": "Vista previa",
+        "publication": "Publicación"
+      },
+      "name": "Nombre interno",
+      "titleField": "Título que ven los clientes",
+      "description": "Descripción",
+      "purpose": "Propósito (para su equipo)",
+      "scope": "Alcance por sucursal",
+      "allBranches": "Todas las sucursales",
+      "questionN": "Pregunta {n}",
+      "type": "Tipo",
+      "types": {
+        "text": "Texto corto",
+        "textarea": "Texto largo",
+        "rating": "Valoración (1–5)",
+        "single_choice": "Opción única",
+        "multi_choice": "Opción múltiple",
+        "boolean": "Sí / No",
+        "number": "Número"
+      },
+      "required": "Obligatoria",
+      "options": "Opciones",
+      "optionsHint": "Una opción por línea.",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "delete": "Eliminar",
+      "addQuestion": "Añadir pregunta",
+      "audience": "Quién puede responder",
+      "repeat": "Con qué frecuencia puede responder una persona",
+      "audienceNote": "Los clientes deben haber iniciado sesión, ser elegibles y haber dado su consentimiento. Las encuestas de socio ligadas a compra mantienen sus comprobaciones.",
+      "startsAt": "Abre el (opcional)",
+      "endsAt": "Cierra el (opcional)",
+      "maxResponses": "Meta de respuestas (opcional)",
+      "partnerQr": "Mostrar también mediante el QR de encuesta de socio y la tarjeta de fidelidad",
+      "channelsNote": "La entrega es por enlace y QR. No se envían correos, SMS ni WhatsApp desde aquí.",
+      "viewport": "Tamaño de vista previa",
+      "desktop": "Escritorio",
+      "mobile": "Móvil",
+      "untitled": "Encuesta sin título",
+      "unnamedQuestion": "Pregunta sin título",
+      "length": "{count} preguntas · {tier}",
+      "tier": {
+        "short": "corta",
+        "standard": "estándar",
+        "long": "larga"
+      },
+      "previewOk": "No se encontraron problemas.",
+      "publicationNote": "Guarde un borrador para seguir luego o publique para abrir la campaña ahora. Los puntos los fijan las reglas de la plataforma y solo se otorgan por respuestas completas y elegibles.",
+      "saveDraft": "Guardar borrador",
+      "publish": "Publicar y abrir",
+      "fixFirst": "Corrija primero los problemas de la vista previa.",
+      "partialSaved": "La encuesta se guardó; revise Mis encuestas.",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "issue": {
+        "nameRequired": "Introduzca un nombre interno.",
+        "titleRequired": "Introduzca un título.",
+        "noQuestions": "Añada al menos una pregunta.",
+        "tooManyQuestions": "Demasiadas preguntas (máximo 100).",
+        "labelRequired": "La pregunta {n} necesita texto.",
+        "optionsRequired": "La pregunta {n} necesita opciones.",
+        "optionsDuplicate": "La pregunta {n} tiene opciones duplicadas.",
+        "tooManyOptions": "La pregunta {n} tiene demasiadas opciones (máximo 50).",
+        "endBeforeStart": "El fin debe ser posterior al inicio.",
+        "badMaxResponses": "La meta debe ser un entero de 1 a 1.000.000.",
+        "badDate": "Una fecha no es válida."
+      }
     }
   },
   "closure": {
