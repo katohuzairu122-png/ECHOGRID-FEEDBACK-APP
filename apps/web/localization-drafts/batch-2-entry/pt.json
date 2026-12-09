@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Este link não é válido",
       "description": "O código de feedback pode ter expirado ou sido substituído. Peça um código atualizado a alguém da equipe ou tente escanear novamente."
+    },
+    "staff": {
+      "title": "Feedback de clientes",
+      "emptyTitle": "Ainda não há feedback",
+      "emptyDescription": "O feedback enviado pelo código QR da unidade aparecerá aqui.",
+      "statusNew": "Novo",
+      "statusReviewed": "Revisado",
+      "unknownBranch": "Unidade desconhecida",
+      "newer": "← Mais recentes",
+      "older": "Mais antigos →",
+      "markReviewed": "Marcar como revisado",
+      "working": "Processando…",
+      "delete": "Excluir",
+      "deleteConfirm": "Excluir este feedback? Não é possível desfazer essa ação.",
+      "deleteFailedAlert": "Não foi possível excluir este feedback. Tente novamente.",
+      "allBranches": "Todas as unidades",
+      "filterAriaLabel": "Filtrar por unidade",
+      "analysisPending": "Análise pendente",
+      "analysisFailed": "Falha na análise",
+      "fieldUrgency": "Urgência:",
+      "fieldSentiment": "Sentimento:",
+      "fieldStatus": "Estado:",
+      "fieldCategory": "Categoria:",
+      "showingCount": "{count, plural, one {# registro de feedback nesta página} many {# registros de feedback nesta página} other {# registros de feedback nesta página}}",
+      "branchLabel": "Unidade",
+      "manageForms": "Gerenciar formulários",
+      "noResultsTitle": "Nenhum feedback corresponde a esses filtros",
+      "noResultsDescription": "Experimente outra visualização salva ou limpe os filtros.",
+      "unavailableTitle": "Não foi possível carregar o feedback",
+      "unavailableDescription": "Ocorreu um erro ao carregar esta caixa de entrada. Nada foi alterado. Tente novamente.",
+      "forbiddenTitle": "O feedback não está disponível com seu acesso atual",
+      "forbiddenDescription": "Peça ao proprietário da empresa para revisar sua função ou acesso à unidade.",
+      "retry": "Tentar novamente",
+      "loadingLabel": "Carregando feedback",
+      "ratingOutOf": "{rating} de 5"
     }
   }
 }

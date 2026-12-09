@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "此链接无效",
       "description": "此反馈码可能已过期或被替换。请向工作人员索取当前有效的反馈码，或尝试重新扫描。"
+    },
+    "staff": {
+      "title": "顾客反馈",
+      "emptyTitle": "暂无反馈",
+      "emptyDescription": "顾客通过门店 QR 二维码提交的反馈将显示在这里。",
+      "statusNew": "新反馈",
+      "statusReviewed": "已审阅",
+      "unknownBranch": "未知门店",
+      "newer": "← 较新反馈",
+      "older": "较早反馈 →",
+      "markReviewed": "标记为已审阅",
+      "working": "正在处理…",
+      "delete": "删除",
+      "deleteConfirm": "确定删除此反馈吗？此操作无法撤销。",
+      "deleteFailedAlert": "无法删除此反馈，请重试。",
+      "allBranches": "所有门店",
+      "filterAriaLabel": "按门店筛选",
+      "analysisPending": "待分析",
+      "analysisFailed": "分析失败",
+      "fieldUrgency": "紧急程度：",
+      "fieldSentiment": "情绪倾向：",
+      "fieldStatus": "状态：",
+      "fieldCategory": "类别：",
+      "showingCount": "{count, plural, other {本页有 # 条反馈}}",
+      "branchLabel": "门店",
+      "manageForms": "管理表单",
+      "noResultsTitle": "没有符合这些筛选条件的反馈",
+      "noResultsDescription": "试用其他已保存的视图，或清除筛选条件。",
+      "unavailableTitle": "无法加载反馈",
+      "unavailableDescription": "加载此收件箱时出现问题，未进行任何更改。请重试。",
+      "forbiddenTitle": "当前权限无法查看反馈",
+      "forbiddenDescription": "请让商家所有者检查您的角色或门店访问权限。",
+      "retry": "重试",
+      "loadingLabel": "正在加载反馈",
+      "ratingOutOf": "评分 {rating}（满分 5）"
     }
   }
 }

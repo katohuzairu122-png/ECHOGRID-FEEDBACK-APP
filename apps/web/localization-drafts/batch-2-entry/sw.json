@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Kiungo hiki si halali",
       "description": "Huenda muda wa msimbo wa kutoa maoni umeisha au msimbo umebadilishwa. Mwombe mfanyakazi akupe msimbo unaotumika au ujaribu kuchanganua tena."
+    },
+    "staff": {
+      "title": "Maoni ya wateja",
+      "emptyTitle": "Hakuna maoni bado",
+      "emptyDescription": "Maoni yaliyotumwa kupitia msimbo wa QR wa tawi yataonekana hapa.",
+      "statusNew": "Mapya",
+      "statusReviewed": "Yamepitiwa",
+      "unknownBranch": "Tawi lisilojulikana",
+      "newer": "← Mapya zaidi",
+      "older": "Ya zamani zaidi →",
+      "markReviewed": "Weka alama kuwa yamepitiwa",
+      "working": "Inashughulikia…",
+      "delete": "Futa",
+      "deleteConfirm": "Ufute maoni haya? Huwezi kuyarejesha.",
+      "deleteFailedAlert": "Maoni haya hayakuweza kufutwa. Jaribu tena.",
+      "allBranches": "Matawi yote",
+      "filterAriaLabel": "Chuja kwa tawi",
+      "analysisPending": "Uchanganuzi unasubiri",
+      "analysisFailed": "Uchanganuzi umeshindwa",
+      "fieldUrgency": "Uharaka:",
+      "fieldSentiment": "Mwelekeo wa maoni:",
+      "fieldStatus": "Hali:",
+      "fieldCategory": "Aina:",
+      "showingCount": "{count, plural, one {Maoni # kwenye ukurasa huu} other {Maoni # kwenye ukurasa huu}}",
+      "branchLabel": "Tawi",
+      "manageForms": "Dhibiti fomu",
+      "noResultsTitle": "Hakuna maoni yanayolingana na vichujio hivi",
+      "noResultsDescription": "Jaribu mwonekano mwingine uliohifadhiwa au ondoa vichujio.",
+      "unavailableTitle": "Maoni hayakuweza kupakiwa",
+      "unavailableDescription": "Tatizo limetokea wakati wa kupakia kisanduku hiki cha ujumbe. Hakuna kilichobadilishwa. Jaribu tena.",
+      "forbiddenTitle": "Maoni hayapatikani kwa ruhusa zako za sasa",
+      "forbiddenDescription": "Mwombe mmiliki wa biashara akague jukumu lako au ruhusa yako ya kufikia tawi.",
+      "retry": "Jaribu tena",
+      "loadingLabel": "Inapakia maoni",
+      "ratingOutOf": "{rating} kati ya 5"
     }
   }
 }

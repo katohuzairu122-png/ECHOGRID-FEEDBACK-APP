@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "یہ لنک درست نہیں ہے",
       "description": "اس رائے کے کوڈ کی میعاد ختم ہو چکی ہو سکتی ہے یا اسے بدل دیا گیا ہوگا۔ عملے کے کسی فرد سے موجودہ کوڈ مانگیں یا دوبارہ اسکین کریں۔"
+    },
+    "staff": {
+      "title": "رائے",
+      "emptyTitle": "ابھی کوئی رائے نہیں",
+      "emptyDescription": "برانچ کے QR کوڈ سے بھیجی گئی رائے یہاں دکھائی دے گی۔",
+      "statusNew": "نئی",
+      "statusReviewed": "جائزہ لیا گیا",
+      "unknownBranch": "نامعلوم برانچ",
+      "newer": "→ نئی آرا",
+      "older": "پرانی آرا ←",
+      "markReviewed": "جائزہ شدہ نشان زد کریں",
+      "working": "کارروائی جاری ہے…",
+      "delete": "حذف کریں",
+      "deleteConfirm": "یہ رائے حذف کریں؟ اسے واپس نہیں لایا جا سکتا۔",
+      "deleteFailedAlert": "یہ رائے حذف نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "allBranches": "تمام برانچیں",
+      "filterAriaLabel": "برانچ کے لحاظ سے فلٹر کریں",
+      "analysisPending": "تجزیہ باقی ہے",
+      "analysisFailed": "تجزیہ ناکام رہا",
+      "fieldUrgency": "فوریت:",
+      "fieldSentiment": "جذباتی تاثر:",
+      "fieldStatus": "حالت:",
+      "fieldCategory": "زمرہ:",
+      "showingCount": "{count, plural, one {اس صفحے پر # رائے} other {اس صفحے پر # آرا}}",
+      "branchLabel": "برانچ",
+      "manageForms": "فارمز کا انتظام کریں",
+      "noResultsTitle": "ان فلٹرز سے کوئی رائے نہیں ملی",
+      "noResultsDescription": "کوئی اور محفوظ منظر آزمائیں یا فلٹرز ہٹا دیں۔",
+      "unavailableTitle": "آرا لوڈ نہیں ہو سکیں",
+      "unavailableDescription": "ان باکس لوڈ کرتے وقت مسئلہ ہوا۔ کوئی تبدیلی نہیں ہوئی۔ دوبارہ کوشش کریں۔",
+      "forbiddenTitle": "آپ کی موجودہ رسائی سے آرا دستیاب نہیں ہیں",
+      "forbiddenDescription": "کاروبار کے مالک سے اپنے کردار یا برانچ کی رسائی کا جائزہ لینے کو کہیں۔",
+      "retry": "دوبارہ کوشش کریں",
+      "loadingLabel": "آرا لوڈ ہو رہی ہیں",
+      "ratingOutOf": "5 میں سے {rating}"
     }
   }
 }

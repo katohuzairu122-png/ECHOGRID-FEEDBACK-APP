@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Tautan ini tidak valid",
       "description": "Kode masukan mungkin sudah kedaluwarsa atau sudah diganti. Mintalah kode yang berlaku kepada staf, atau coba pindai lagi."
+    },
+    "staff": {
+      "title": "Masukan pelanggan",
+      "emptyTitle": "Belum ada masukan",
+      "emptyDescription": "Masukan yang dikirim melalui kode QR cabang akan muncul di sini.",
+      "statusNew": "Baru",
+      "statusReviewed": "Sudah ditinjau",
+      "unknownBranch": "Cabang tidak dikenal",
+      "newer": "← Lebih baru",
+      "older": "Lebih lama →",
+      "markReviewed": "Tandai sudah ditinjau",
+      "working": "Sedang diproses…",
+      "delete": "Hapus",
+      "deleteConfirm": "Hapus masukan ini? Tindakan ini tidak dapat dibatalkan.",
+      "deleteFailedAlert": "Masukan ini tidak dapat dihapus. Coba lagi.",
+      "allBranches": "Semua cabang",
+      "filterAriaLabel": "Filter menurut cabang",
+      "analysisPending": "Analisis masih menunggu",
+      "analysisFailed": "Analisis gagal",
+      "fieldUrgency": "Urgensi:",
+      "fieldSentiment": "Sentimen:",
+      "fieldStatus": "Status masukan:",
+      "fieldCategory": "Kategori:",
+      "showingCount": "{count, plural, other {# masukan di halaman ini}}",
+      "branchLabel": "Cabang",
+      "manageForms": "Kelola formulir",
+      "noResultsTitle": "Tidak ada masukan yang cocok dengan filter ini",
+      "noResultsDescription": "Coba tampilan tersimpan lain atau hapus filter.",
+      "unavailableTitle": "Masukan tidak dapat dimuat",
+      "unavailableDescription": "Terjadi masalah saat memuat kotak masuk ini. Tidak ada yang berubah. Coba lagi.",
+      "forbiddenTitle": "Masukan tidak tersedia dengan hak akses Anda saat ini",
+      "forbiddenDescription": "Minta pemilik usaha meninjau peran Anda atau akses ke cabang.",
+      "retry": "Coba lagi",
+      "loadingLabel": "Memuat masukan",
+      "ratingOutOf": "{rating} dari 5"
     }
   }
 }

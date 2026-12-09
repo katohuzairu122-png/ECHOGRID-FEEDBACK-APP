@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "লিংকটি বৈধ নয়",
       "description": "মতামত দেওয়ার এই কোডটির মেয়াদ শেষ হয়ে থাকতে পারে বা এটি বদলানো হয়েছে। কোনো কর্মীর কাছে বর্তমান কোডটি চান, অথবা আবার স্ক্যান করুন।"
+    },
+    "staff": {
+      "title": "মতামত",
+      "emptyTitle": "এখনো কোনো মতামত নেই",
+      "emptyDescription": "শাখার QR কোড দিয়ে জমা দেওয়া মতামত এখানে দেখা যাবে।",
+      "statusNew": "নতুন",
+      "statusReviewed": "পর্যালোচিত",
+      "unknownBranch": "অজানা শাখা",
+      "newer": "← আরও নতুন",
+      "older": "আরও পুরোনো →",
+      "markReviewed": "পর্যালোচিত হিসেবে চিহ্নিত করুন",
+      "working": "কাজ চলছে…",
+      "delete": "মুছুন",
+      "deleteConfirm": "এই মতামত মুছবেন? এটি আর ফেরানো যাবে না।",
+      "deleteFailedAlert": "এই মতামত মোছা যায়নি। আবার চেষ্টা করুন।",
+      "allBranches": "সব শাখা",
+      "filterAriaLabel": "শাখা অনুযায়ী ফিল্টার করুন",
+      "analysisPending": "বিশ্লেষণ বাকি",
+      "analysisFailed": "বিশ্লেষণ ব্যর্থ",
+      "fieldUrgency": "জরুরিতা:",
+      "fieldSentiment": "অনুভূতির ধরন:",
+      "fieldStatus": "অবস্থা:",
+      "fieldCategory": "বিভাগ:",
+      "showingCount": "{count, plural, one {এই পৃষ্ঠায় #টি মতামত} other {এই পৃষ্ঠায় #টি মতামত}}",
+      "branchLabel": "শাখা",
+      "manageForms": "ফর্ম পরিচালনা করুন",
+      "noResultsTitle": "এই ফিল্টারের সঙ্গে কোনো মতামত মেলেনি",
+      "noResultsDescription": "অন্য কোনো সংরক্ষিত দৃশ্য ব্যবহার করুন অথবা ফিল্টার সরান।",
+      "unavailableTitle": "মতামত লোড করা যায়নি",
+      "unavailableDescription": "ইনবক্স লোড করার সময় সমস্যা হয়েছে। কোনো পরিবর্তন হয়নি। আবার চেষ্টা করুন।",
+      "forbiddenTitle": "আপনার বর্তমান অনুমতিতে মতামত দেখা যায় না",
+      "forbiddenDescription": "ব্যবসার মালিককে আপনার ভূমিকা বা শাখায় প্রবেশাধিকার পর্যালোচনা করতে বলুন।",
+      "retry": "আবার চেষ্টা করুন",
+      "loadingLabel": "মতামত লোড হচ্ছে",
+      "ratingOutOf": "5-এর মধ্যে {rating}"
     }
   }
 }

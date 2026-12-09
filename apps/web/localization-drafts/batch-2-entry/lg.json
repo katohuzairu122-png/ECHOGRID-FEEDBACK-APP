@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Akakwata kano tekakola",
       "description": "Koodi eno ey'okuwa endowooza eyinza okuba ng'eweddeko oba nga baagikyusa. Saba omukozi akuwe koodi ekola kati, oba ogezeeko okugikebera ne kamera nate."
+    },
+    "staff": {
+      "title": "Endowooza za bakasitoma",
+      "emptyTitle": "Tewali ndowooza zaweerezeddwa",
+      "emptyDescription": "Endowooza eziweerezeddwa nga bakozesa koodi ya QR ey'ettabi zijja kulabika wano.",
+      "statusNew": "Empya",
+      "statusReviewed": "Ze bamaze okukebera",
+      "unknownBranch": "Ettabi eritamanyiddwa",
+      "newer": "← Empya okusingawo",
+      "older": "Enkadde okusingawo →",
+      "markReviewed": "Laga nti emaze okukeberwa",
+      "working": "Kikolebwako…",
+      "delete": "Sangula",
+      "deleteConfirm": "Osangule endowooza eno? Tesobola kukomezebwawo.",
+      "deleteFailedAlert": "Endowooza eno tesanguddwa. Ddamu ogezeeko.",
+      "allBranches": "Amatabi gonna",
+      "filterAriaLabel": "Sengejja okusinziira ku ttabi",
+      "analysisPending": "Okwekenneenya tekunnakolebwa",
+      "analysisFailed": "Okwekenneenya kugudde butaka",
+      "fieldUrgency": "Obwangu obwetaagisa:",
+      "fieldSentiment": "Endowooza bw'eri:",
+      "fieldStatus": "Embeera:",
+      "fieldCategory": "Ekika:",
+      "showingCount": "{count, plural, one {Endowooza # ku lupapula luno} other {Endowooza # ku lupapula luno}}",
+      "branchLabel": "Ettabi",
+      "manageForms": "Ddukanya foomu",
+      "noResultsTitle": "Tewali ndowooza zituukagana n'ebisengejja bino",
+      "noResultsDescription": "Gezaako endabika endala gy'otereka oba ggyawo ebisengejja.",
+      "unavailableTitle": "Endowooza tezisobodde kulagibwa",
+      "unavailableDescription": "Waliwo ekizibu mu kuggulawo endowooza. Tewali kikyusiddwa. Ddamu ogezeeko.",
+      "forbiddenTitle": "Olukusa lw'olina kati terukukkiriza kulaba ndowooza",
+      "forbiddenDescription": "Saba nannyini bizinensi yeekenneenye omulimu gw'olina oba olukusa lw'olina ku ttabi.",
+      "retry": "Ddamu ogezeeko",
+      "loadingLabel": "Endowooza zikyaggulwawo",
+      "ratingOutOf": "{rating} ku 5"
     }
   }
 }

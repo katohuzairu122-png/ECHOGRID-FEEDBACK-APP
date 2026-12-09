@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Hindi wasto ang link na ito",
       "description": "Maaaring nag-expire na o napalitan ang code para sa puna. Humingi ng kasalukuyang code sa isang kawani o subukang i-scan ulit."
+    },
+    "staff": {
+      "title": "Puna ng mga customer",
+      "emptyTitle": "Wala pang puna",
+      "emptyDescription": "Lalabas dito ang mga punang isinumite gamit ang QR code ng sangay.",
+      "statusNew": "Bago",
+      "statusReviewed": "Nasuri na",
+      "unknownBranch": "Hindi kilalang sangay",
+      "newer": "← Mas bago",
+      "older": "Mas luma →",
+      "markReviewed": "Markahang nasuri na",
+      "working": "Pinoproseso…",
+      "delete": "Burahin",
+      "deleteConfirm": "Burahin ang punang ito? Hindi na ito maibabalik.",
+      "deleteFailedAlert": "Hindi nabura ang punang ito. Subukan ulit.",
+      "allBranches": "Lahat ng sangay",
+      "filterAriaLabel": "I-filter ayon sa sangay",
+      "analysisPending": "Nakabinbin ang pagsusuri",
+      "analysisFailed": "Nabigo ang pagsusuri",
+      "fieldUrgency": "Pagkaapurahan:",
+      "fieldSentiment": "Tono:",
+      "fieldStatus": "Katayuan:",
+      "fieldCategory": "Kategorya:",
+      "showingCount": "{count, plural, one {# puna sa pahinang ito} other {# puna sa pahinang ito}}",
+      "branchLabel": "Sangay",
+      "manageForms": "Pamahalaan ang mga form",
+      "noResultsTitle": "Walang punang tumutugma sa mga filter",
+      "noResultsDescription": "Sumubok ng ibang naka-save na view o alisin ang mga filter.",
+      "unavailableTitle": "Hindi na-load ang mga puna",
+      "unavailableDescription": "Nagkaproblema sa pag-load ng inbox. Walang nabago. Subukan ulit.",
+      "forbiddenTitle": "Hindi mo mabubuksan ang mga puna sa kasalukuyan mong access",
+      "forbiddenDescription": "Ipakiusap sa may-ari ng negosyo na suriin ang role mo o ang access mo sa sangay.",
+      "retry": "Subukan ulit",
+      "loadingLabel": "Nilo-load ang mga puna",
+      "ratingOutOf": "{rating} sa 5"
     }
   }
 }

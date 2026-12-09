@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Bu bağlantı geçerli değil",
       "description": "Geri bildirim kodunun süresi dolmuş veya kod değiştirilmiş olabilir. Bir çalışandan güncel kodu isteyin ya da yeniden taramayı deneyin."
+    },
+    "staff": {
+      "title": "Geri bildirim",
+      "emptyTitle": "Henüz geri bildirim yok",
+      "emptyDescription": "Şubenin QR koduyla gönderilen geri bildirimler burada görünür.",
+      "statusNew": "Yeni",
+      "statusReviewed": "İncelendi",
+      "unknownBranch": "Bilinmeyen şube",
+      "newer": "← Daha yeni",
+      "older": "Daha eski →",
+      "markReviewed": "İncelendi olarak işaretle",
+      "working": "İşlem sürüyor…",
+      "delete": "Sil",
+      "deleteConfirm": "Bu geri bildirim silinsin mi? Bu işlem geri alınamaz.",
+      "deleteFailedAlert": "Bu geri bildirim silinemedi. Tekrar deneyin.",
+      "allBranches": "Tüm şubeler",
+      "filterAriaLabel": "Şubeye göre filtrele",
+      "analysisPending": "Analiz bekleniyor",
+      "analysisFailed": "Analiz başarısız",
+      "fieldUrgency": "Aciliyet:",
+      "fieldSentiment": "Duygu:",
+      "fieldStatus": "Durum:",
+      "fieldCategory": "Kategori:",
+      "showingCount": "{count, plural, one {Bu sayfada # geri bildirim} other {Bu sayfada # geri bildirim}}",
+      "branchLabel": "Şube",
+      "manageForms": "Formları yönet",
+      "noResultsTitle": "Bu filtrelere uyan geri bildirim yok",
+      "noResultsDescription": "Başka bir kayıtlı görünüm deneyin veya filtreleri temizleyin.",
+      "unavailableTitle": "Geri bildirimler yüklenemedi",
+      "unavailableDescription": "Bu gelen kutusu yüklenirken sorun oluştu. Hiçbir şey değişmedi. Tekrar deneyin.",
+      "forbiddenTitle": "Mevcut erişiminizle geri bildirimleri görüntüleyemezsiniz",
+      "forbiddenDescription": "İşletme sahibinden rolünüzü veya şube erişiminizi gözden geçirmesini isteyin.",
+      "retry": "Tekrar deneyin",
+      "loadingLabel": "Geri bildirimler yükleniyor",
+      "ratingOutOf": "5 üzerinden {rating}"
     }
   }
 }

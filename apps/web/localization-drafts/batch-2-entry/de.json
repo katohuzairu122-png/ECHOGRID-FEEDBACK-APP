@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "Dieser Link ist ungültig",
       "description": "Der Feedbackcode ist möglicherweise abgelaufen oder wurde ersetzt. Fragen Sie das Personal nach einem aktuellen Code oder versuchen Sie, ihn erneut zu scannen."
+    },
+    "staff": {
+      "title": "Rückmeldungen",
+      "emptyTitle": "Noch keine Rückmeldungen",
+      "emptyDescription": "Rückmeldungen, die über den QR-Code einer Filiale gesendet wurden, erscheinen hier.",
+      "statusNew": "Neu",
+      "statusReviewed": "Geprüft",
+      "unknownBranch": "Unbekannte Filiale",
+      "newer": "← Neuere",
+      "older": "Ältere →",
+      "markReviewed": "Als geprüft markieren",
+      "working": "Wird verarbeitet…",
+      "delete": "Löschen",
+      "deleteConfirm": "Diese Rückmeldung löschen? Das lässt sich nicht rückgängig machen.",
+      "deleteFailedAlert": "Diese Rückmeldung konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+      "allBranches": "Alle Filialen",
+      "filterAriaLabel": "Nach Filiale filtern",
+      "analysisPending": "Auswertung steht aus",
+      "analysisFailed": "Auswertung fehlgeschlagen",
+      "fieldUrgency": "Dringlichkeit:",
+      "fieldSentiment": "Stimmung:",
+      "fieldStatus": "Status der Rückmeldung:",
+      "fieldCategory": "Kategorie:",
+      "showingCount": "{count, plural, one {# Rückmeldung auf dieser Seite} other {# Rückmeldungen auf dieser Seite}}",
+      "branchLabel": "Filiale",
+      "manageForms": "Formulare verwalten",
+      "noResultsTitle": "Keine Rückmeldung entspricht diesen Filtern",
+      "noResultsDescription": "Versuchen Sie eine andere gespeicherte Ansicht oder entfernen Sie die Filter.",
+      "unavailableTitle": "Rückmeldungen konnten nicht geladen werden",
+      "unavailableDescription": "Beim Laden des Posteingangs ist ein Fehler aufgetreten. Es wurde nichts geändert. Versuchen Sie es erneut.",
+      "forbiddenTitle": "Mit Ihrem aktuellen Zugriff sind keine Rückmeldungen verfügbar",
+      "forbiddenDescription": "Bitten Sie den Geschäftsinhaber, Ihre Rolle oder Ihren Filialzugriff zu prüfen.",
+      "retry": "Erneut versuchen",
+      "loadingLabel": "Rückmeldungen werden geladen",
+      "ratingOutOf": "{rating} von 5"
     }
   }
 }

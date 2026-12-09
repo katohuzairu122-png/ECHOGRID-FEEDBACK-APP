@@ -2686,6 +2686,41 @@
     "notFound": {
       "title": "This link isn't valid",
       "description": "This feedback code may have expired or been replaced. Please ask a staff member for a current code, or try scanning again."
+    },
+    "staff": {
+      "title": "Feedback",
+      "emptyTitle": "No feedback yet",
+      "emptyDescription": "Feedback submitted through a branch's QR code will show up here.",
+      "statusNew": "New",
+      "statusReviewed": "Reviewed",
+      "unknownBranch": "Unknown branch",
+      "newer": "← Newer",
+      "older": "Older →",
+      "markReviewed": "Mark reviewed",
+      "working": "Working…",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this feedback? This cannot be undone.",
+      "deleteFailedAlert": "Could not delete this feedback. Please try again.",
+      "allBranches": "All branches",
+      "filterAriaLabel": "Filter by branch",
+      "analysisPending": "Analysis pending",
+      "analysisFailed": "Analysis failed",
+      "fieldUrgency": "Urgency:",
+      "fieldSentiment": "Sentiment:",
+      "fieldStatus": "Status:",
+      "fieldCategory": "Category:",
+      "showingCount": "{count, plural, one {# feedback item on this page} other {# feedback items on this page}}",
+      "branchLabel": "Branch",
+      "manageForms": "Manage forms",
+      "noResultsTitle": "No feedback matches these filters",
+      "noResultsDescription": "Try a different saved view or clear the filters.",
+      "unavailableTitle": "Feedback could not be loaded",
+      "unavailableDescription": "Something went wrong while loading this inbox. Nothing was changed. Try again.",
+      "forbiddenTitle": "Feedback is not available with your current access",
+      "forbiddenDescription": "Ask a business owner to review your role or branch access.",
+      "retry": "Try again",
+      "loadingLabel": "Loading feedback",
+      "ratingOutOf": "{rating} of 5"
     }
   }
 }
