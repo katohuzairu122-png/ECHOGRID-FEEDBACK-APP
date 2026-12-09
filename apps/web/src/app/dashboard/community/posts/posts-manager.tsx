@@ -9,12 +9,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
-import { archivePostAction, savePostAction, submitPostAction, type PostFormState } from '@/lib/actions/business-posts';
+import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 
 const LOCALES = ['en', 'fr', 'es', 'ar'] as const;
 const EMPTY: PostFormState = {};
 const MAX = 2000;
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+const IMAGE_MAX_BYTES = 3 * 1024 * 1024;
+const imageSrc = (id: string) => `/dashboard/community/posts/image/${id}`;
 
 /** Which post stages a business can still act on. The server re-checks every one of these; this only decides what to offer. */
 const CAN_EDIT: readonly PostStage[] = ['draft', 'rejected', 'live'];
@@ -29,6 +32,25 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   // After a refused submission the draft already exists: keep editing THAT draft instead of creating a second one.
   const savedHandle = state.handle ?? editing?.handle ?? '';
   const handled = useRef<PostFormState | null>(null);
+  const [imageId, setImageId] = useState<string | null>(editing?.imageAssetId ?? null);
+  const [imageError, setImageError] = useState<NonNullable<PostImageState['error']> | null>(null);
+  const [uploading, setUploading] = useState(false);
+  async function chooseImage(file: File | undefined) {
+    if (!file) return;
+    setImageError(null);
+    if (!IMAGE_TYPES.includes(file.type) || file.size === 0 || file.size > IMAGE_MAX_BYTES) { setImageError('image'); return; }
+    setUploading(true);
+    try {
+      const body = new FormData();
+      body.set('file', file);
+      const result = await uploadPostImageAction(body);
+      if (result.assetId) setImageId(result.assetId); else setImageError(result.error ?? 'failed');
+    } catch {
+      setImageError('failed');
+    } finally {
+      setUploading(false);
+    }
+  }
   useEffect(() => {
     if (state.ok && handled.current !== state) {
       handled.current = state;
@@ -60,13 +82,30 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
           </Select>
         </div>
       </div>
+      <div className="space-y-2" data-testid="post-image-field">
+        <Label htmlFor="post-image">{t('composer.image')}</Label>
+        {imageId ? <input type="hidden" name="imageAssetId" value={imageId} /> : null}
+        {imageId ? (
+          <img src={imageSrc(imageId)} alt={t('composer.imageAlt')} className="max-h-48 rounded-md border border-neutral-200" data-testid="post-image-preview" />
+        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            id="post-image" type="file" accept={IMAGE_TYPES.join(',')} disabled={uploading || pending} aria-describedby="post-image-help"
+            onChange={(e) => { void chooseImage(e.target.files?.[0]); e.target.value = ''; }}
+          />
+          {imageId ? <Button type="button" size="sm" variant="outline" onClick={() => { setImageId(null); setImageError(null); }}>{t('composer.imageRemove')}</Button> : null}
+          {uploading ? <span role="status" className="text-xs text-neutral-600">{t('composer.imageUploading')}</span> : null}
+        </div>
+        <p id="post-image-help" className="text-xs text-neutral-600">{t('composer.imageHelp')}</p>
+        {imageError ? <p role="alert" className="text-sm text-danger">{t(`errors.${imageError}`)}</p> : null}
+      </div>
       <p className="text-xs text-neutral-600">{t('composer.rules')}</p>
       {state.error ? <p role="alert" className="text-sm text-danger">{t(`errors.${state.error}`)}</p> : null}
       {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending}>{pending ? t('composer.saving') : t('composer.save')}</Button>
-        <Button type="submit" name="intent" value="submit" disabled={pending} data-testid="post-save-submit">{t('composer.saveAndSubmit')}</Button>
+        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending || uploading}>{pending ? t('composer.saving') : t('composer.save')}</Button>
+        <Button type="submit" name="intent" value="submit" disabled={pending || uploading} data-testid="post-save-submit">{t('composer.saveAndSubmit')}</Button>
         <Button type="button" variant="outline" onClick={onDone}>{t('composer.cancel')}</Button>
       </div>
     </form>
@@ -128,6 +167,9 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
                     <span className="text-xs text-neutral-600">{t(`languages.${post.contentLocale as 'en'}`)} · {formatDate[post.handle] ?? ''}</span>
                   </div>
                   <p className="mt-2 whitespace-pre-wrap text-sm" dir="auto">{post.body}</p>
+                  {post.imageAssetId ? (
+                    <img src={imageSrc(post.imageAssetId)} alt={t('composer.imageAlt')} loading="lazy" className="mt-2 max-h-40 rounded-md border border-neutral-200" />
+                  ) : null}
                   {post.linkUrl ? <p className="mt-1 break-all text-xs text-neutral-600" dir="ltr">{post.linkUrl}</p> : null}
                   {post.stage === 'rejected' && post.reasonCode ? (
                     <p className="mt-2 text-sm text-danger">{t('rejectedBecause', { reason: t(`reasons.${post.reasonCode as 'spam_or_duplicate'}`) })}</p>

@@ -10,7 +10,7 @@ vi.mock('@/lib/api-client', () => {
 });
 
 import { ApiError } from '@/lib/api-client';
-import { savePostAction } from './business-posts';
+import { savePostAction, uploadPostImageAction } from './business-posts';
 
 const form = (intent: string, handle = '') => {
   const f = new FormData();
@@ -54,5 +54,42 @@ describe('savePostAction intents', () => {
     m.api.mockRejectedValueOnce(new ApiError('x', 422, 'NETWORK_CONTENT_INVALID'));
     expect(await savePostAction({}, form('submit'))).toEqual({ error: 'invalid' });
     expect(m.api).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('post image', () => {
+  beforeEach(() => m.api.mockReset());
+  const IMG = '3f2b8c1e-5d4a-4b7e-9c10-1a2b3c4d5e6f';
+  const file = (type: string, size = 10) => { const f = new FormData(); const file = new File([new Uint8Array(size)], 'a', { type }); Object.defineProperty(file, 'arrayBuffer', { value: async () => new ArrayBuffer(size) }); f.set('file', file); return f; };
+
+  it('sends the chosen picture id with the post, and nothing for a malformed id', async () => {
+    m.api.mockResolvedValueOnce({ handle: 'H' });
+    const f = form('draft'); f.set('imageAssetId', IMG);
+    await savePostAction({}, f);
+    expect(JSON.parse(m.api.mock.calls[0]![1].body)).toMatchObject({ imageAssetId: IMG });
+    m.api.mockResolvedValueOnce({ handle: 'H' });
+    const bad = form('draft'); bad.set('imageAssetId', 'not-a-uuid');
+    await savePostAction({}, bad);
+    expect(JSON.parse(m.api.mock.calls[1]![1].body)).toMatchObject({ imageAssetId: null });
+  });
+
+  it('maps an invalid-image refusal to its own message key', async () => {
+    m.api.mockRejectedValueOnce(new ApiError('x', 422, 'NETWORK_IMAGE_INVALID'));
+    expect(await savePostAction({}, form('draft'))).toEqual({ error: 'image' });
+  });
+
+  it('uploads raw bytes with the real type, and rejects an unsupported type or oversize file before calling the API', async () => {
+    m.api.mockResolvedValueOnce({ id: IMG });
+    expect(await uploadPostImageAction(file('image/png'))).toEqual({ assetId: IMG });
+    expect(m.api.mock.calls[0]![0]).toBe('/network/business-posts/images');
+    expect(m.api.mock.calls[0]![1].headers).toEqual({ 'Content-Type': 'image/png' });
+    expect(await uploadPostImageAction(file('image/svg+xml'))).toEqual({ error: 'image' });
+    expect(await uploadPostImageAction(file('image/png', 3 * 1024 * 1024 + 1))).toEqual({ error: 'image' });
+    expect(m.api).toHaveBeenCalledTimes(1);
+  });
+
+  it('reports storage trouble as unavailable, not as a bad picture', async () => {
+    m.api.mockRejectedValueOnce(new ApiError('x', 503, 'STORAGE_NOT_CONFIGURED'));
+    expect(await uploadPostImageAction(file('image/png'))).toEqual({ error: 'imageUnavailable' });
   });
 });

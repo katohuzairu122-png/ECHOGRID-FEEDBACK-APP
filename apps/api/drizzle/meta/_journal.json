@@ -1079,6 +1079,13 @@
       "when": 1796755770069,
       "tag": "0153_reward_notify_customer_inbox",
       "breakpoints": true
+    },
+    {
+      "idx": 154,
+      "version": "7",
+      "when": 1796832932941,
+      "tag": "0154_network_post_image",
+      "breakpoints": true
     }
   ]
 }

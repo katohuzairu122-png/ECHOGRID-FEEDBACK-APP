@@ -197,3 +197,33 @@ describe('CommunityFeedView link engagement (BCOMM-05)', () => {
     expect(recordLinkOpen).not.toHaveBeenCalled();
   });
 });
+
+describe('CommunityFeedView business post pictures (CP2-03)', () => {
+  const biz = (over: Partial<CommunityFeedItem> = {}) => item({ handle: 'cccccccccccccccccccccc', contentClass: 'business_post', businessName: 'The Daily Grind', body: 'Fresh bread', linkUrl: null, ...over });
+  const render = (items: CommunityFeedItem[]) => renderWithIntl(<CommunityFeedView result={{ status: 'ready', data: { items, nextCursor: null } }} />);
+
+  it('shows the picture of an approved business post through the same-origin proxy, with alternative text naming the publisher', () => {
+    render([biz({ imageHandle: 'cccccccccccccccccccccc' })]);
+    const img = screen.getByRole('img', { name: 'Picture shared by The Daily Grind' });
+    expect(img).toHaveAttribute('src', '/api/network-post-image/cccccccccccccccccccccc');
+    expect(img).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('leaves text-only posts exactly as they were', () => {
+    render([biz(), item()]);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByText('Fresh bread')).toBeInTheDocument();
+  });
+
+  it('falls back to the text when the picture cannot be loaded', () => {
+    render([biz({ imageHandle: 'cccccccccccccccccccccc' })]);
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByText('Fresh bread')).toBeInTheDocument();
+  });
+
+  it('never shows a picture on an official post, even if one were supplied', () => {
+    render([item({ imageHandle: 'cccccccccccccccccccccc' })]);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+});

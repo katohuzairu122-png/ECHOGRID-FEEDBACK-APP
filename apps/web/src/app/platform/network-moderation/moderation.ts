@@ -31,6 +31,10 @@ export interface PendingRevision {
   contentLocale: string;
   submittedAt: string | null;
   approvals: number;
+  /** Approvals needed to publish (1 for a business post, 2 for an official post). Older API responses omit it. */
+  requiredApprovals?: number;
+  /** The attached picture of the revision (registry asset id), or null/absent. Bytes come from the moderator image route. */
+  imageAssetId?: string | null;
 }
 
 export interface PostState {

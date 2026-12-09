@@ -22,6 +22,8 @@ export interface FeedListInput {
   limit: number;
   /** BCOMM-04: include approved business posts (server control NETWORK_BUSINESS_DISTRIBUTION_ENABLED, never client-supplied). */
   includeBusinessPosts?: boolean;
+  /** CP2-05: only while the post-images control is open does a business post carry `imageHandle`. */
+  includeBusinessImages?: boolean;
   /** COM-LIVE-04: include approved customer posts (server control COMMUNITY_CUSTOMER_POSTS_ENABLED, never client-supplied). */
   includeCustomerPosts?: boolean;
   /** `following` returns only posts of businesses and customers the session customer follows (an explicit customer choice); default `all`. */

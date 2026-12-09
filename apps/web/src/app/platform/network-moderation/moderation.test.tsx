@@ -322,3 +322,30 @@ describe('moderation workspace', () => {
     expect(mocks.api).not.toHaveBeenCalled();
   });
 });
+
+describe('moderator image preview (CP2-04)', () => {
+  const IMG = '3f2b8c1e-5d4a-4b7e-9c10-1a2b3c4d5e6f';
+
+  it('shows the picture of a submitted revision beside its text, with approve and reject still available', () => {
+    render(<ModerationWorkspace queue={[{ ...pendingRevision, imageAssetId: IMG, requiredApprovals: 1 }]} />);
+    const img = screen.getByRole('img', { name: /picture attached to this post/i });
+    expect(img).toHaveAttribute('src', `/platform/network-moderation/image/${revisionId}`);
+    expect(screen.getByText('1 of 1 approvals')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Approve revision' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /reject/i })).toBeInTheDocument();
+  });
+
+  it('shows no picture area for a text-only revision (unchanged)', () => {
+    render(<ModerationWorkspace queue={[pendingRevision]} />);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('review-image')).not.toBeInTheDocument();
+    expect(screen.getByText('1 of 2 approvals')).toBeInTheDocument();
+  });
+
+  it('tells the moderator plainly when the picture cannot be loaded, instead of hiding the gap', () => {
+    render(<ModerationWorkspace queue={[{ ...pendingRevision, imageAssetId: IMG }]} />);
+    fireEvent.error(screen.getByRole('img'));
+    expect(screen.getByRole('alert')).toHaveTextContent(/could not be loaded/i);
+    expect(screen.getByText('Official news')).toBeInTheDocument();
+  });
+});

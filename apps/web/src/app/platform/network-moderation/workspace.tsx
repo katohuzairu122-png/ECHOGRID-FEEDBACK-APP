@@ -12,6 +12,7 @@ import {
   type ModerationResult,
   type PendingRevision,
 } from './moderation';
+import { ReviewImage } from './review-image';
 
 const selectStyle =
   'w-full rounded-md border border-neutral-300 bg-neutral-50 p-2 text-sm text-neutral-900';
@@ -184,7 +185,7 @@ function ReviewCard({ revision }: { revision: PendingRevision }) {
         <h3 id={`revision-${revision.revisionId}`} className="break-all font-semibold">
           {revision.postHandle} · Revision {revision.revisionNo}
         </h3>
-        <Badge variant="accent">{revision.approvals} of 2 approvals</Badge>
+        <Badge variant="accent">{revision.approvals} of {revision.requiredApprovals ?? 2} approvals</Badge>
       </header>
       {revision.submittedAt && (
         <p className="text-sm">
@@ -194,6 +195,7 @@ function ReviewCard({ revision }: { revision: PendingRevision }) {
       <p dir="auto" className="whitespace-pre-wrap break-words" lang={revision.contentLocale}>
         {revision.body}
       </p>
+      {revision.imageAssetId ? <ReviewImage revisionId={revision.revisionId} /> : null}
       {revision.linkUrl && (
         <p className="break-all text-sm">
           Proposed link <code>{revision.linkUrl}</code>

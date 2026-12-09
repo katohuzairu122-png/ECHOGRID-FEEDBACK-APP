@@ -17,6 +17,8 @@ export interface BusinessPost {
   body: string;
   linkUrl: string | null;
   contentLocale: string;
+  /** The attached picture (a registry asset id), or null. Shown through the same-origin preview route, never by URL from the API. */
+  imageAssetId: string | null;
   publishedAt: string | null;
   createdAt: string;
 }
@@ -24,6 +26,7 @@ export interface BusinessPost {
 export type BusinessPosts = { state: 'ready'; posts: BusinessPost[] } | { state: 'forbidden' } | { state: 'unavailable' };
 
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const str = (v: unknown): v is string => typeof v === 'string';
 
 export function parseBusinessPost(value: unknown): BusinessPost | null {
@@ -34,11 +37,13 @@ export function parseBusinessPost(value: unknown): BusinessPost | null {
   if (!str(v.body) || !str(v.contentLocale) || !str(v.createdAt)) return null;
   if (typeof v.latestRevisionNo !== 'number' || !Number.isInteger(v.latestRevisionNo) || v.latestRevisionNo < 1) return null;
   if (v.linkUrl !== null && !str(v.linkUrl)) return null;
+  const image = v.imageAssetId ?? null; // older API responses carry no image field
+  if (image !== null && (!str(image) || !UUID.test(image))) return null;
   if (v.reasonCode !== null && !str(v.reasonCode)) return null;
   if (v.publishedAt !== null && !str(v.publishedAt)) return null;
   return {
     handle: v.handle, stage: v.stage as PostStage, latestRevisionNo: v.latestRevisionNo, reasonCode: v.reasonCode as string | null,
-    body: v.body, linkUrl: v.linkUrl as string | null, contentLocale: v.contentLocale, publishedAt: v.publishedAt as string | null, createdAt: v.createdAt,
+    body: v.body, linkUrl: v.linkUrl as string | null, contentLocale: v.contentLocale, imageAssetId: image as string | null, publishedAt: v.publishedAt as string | null, createdAt: v.createdAt,
   };
 }
 
