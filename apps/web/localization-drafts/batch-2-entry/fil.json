@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Ipakiusap sa may-ari ng negosyo na suriin ang role mo o ang access mo sa sangay.",
       "retry": "Subukan ulit",
       "loadingLabel": "Nilo-load ang mga puna",
-      "ratingOutOf": "{rating} sa 5"
+      "ratingOutOf": "{rating} sa 5",
+      "savedViews": {
+        "all": "Lahat",
+        "critical_now": "Kritikal ngayon",
+        "high_priority_unresolved": "Mataas na priyoridad",
+        "negative_unresolved": "Negatibo",
+        "follow_up_required": "Kailangang balikan",
+        "unclassified": "Walang kategorya",
+        "recently_resolved": "Kamakailang nalutas",
+        "positive_feedback": "Positibo",
+        "suspected_fraud": "Pinaghihinalaang pandaraya"
+      },
+      "searchLabel": "Maghanap sa mga komento",
+      "searchPlaceholder": "Maghanap sa teksto ng puna...",
+      "search": "Maghanap",
+      "savedViewLabel": "Tanaw",
+      "allCategories": "Lahat ng kategorya",
+      "allUrgencies": "Lahat ng antas ng pagkaapura",
+      "categoryFilterLabel": "Kategorya",
+      "urgencyFilterLabel": "Pagkaapura",
+      "multiSelectHint": "Pindutin nang matagal ang Ctrl/Cmd para pumili ng marami",
+      "clearFilters": "Alisin ang mga filter",
+      "savedViewsLabel": "Mga naka-save na view",
+      "filtersLabel": "Paghahanap at mga filter",
+      "urgency": {
+        "P0_CRITICAL": "Kritikal",
+        "P1_HIGH": "Mataas",
+        "P2_NORMAL": "Karaniwan",
+        "P3_LOW": "Mababa"
+      }
     }
   }
 }

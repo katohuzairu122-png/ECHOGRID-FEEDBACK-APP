@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Bitten Sie den Geschäftsinhaber, Ihre Rolle oder Ihren Filialzugriff zu prüfen.",
       "retry": "Erneut versuchen",
       "loadingLabel": "Rückmeldungen werden geladen",
-      "ratingOutOf": "{rating} von 5"
+      "ratingOutOf": "{rating} von 5",
+      "savedViews": {
+        "all": "Alle",
+        "critical_now": "Jetzt kritisch",
+        "high_priority_unresolved": "Hohe Priorität",
+        "negative_unresolved": "Negativ",
+        "follow_up_required": "Nachverfolgung nötig",
+        "unclassified": "Nicht klassifiziert",
+        "recently_resolved": "Kürzlich gelöst",
+        "positive_feedback": "Positiv",
+        "suspected_fraud": "Betrugsverdacht"
+      },
+      "searchLabel": "Kommentare durchsuchen",
+      "searchPlaceholder": "Im Feedbacktext suchen ...",
+      "search": "Suchen",
+      "savedViewLabel": "Ansicht",
+      "allCategories": "Alle Kategorien",
+      "allUrgencies": "Alle Dringlichkeitsstufen",
+      "categoryFilterLabel": "Kategorie",
+      "urgencyFilterLabel": "Dringlichkeit",
+      "multiSelectHint": "Für Mehrfachauswahl Ctrl/Cmd gedrückt halten",
+      "clearFilters": "Filter zurücksetzen",
+      "savedViewsLabel": "Gespeicherte Ansichten",
+      "filtersLabel": "Suche und Filter",
+      "urgency": {
+        "P0_CRITICAL": "Kritisch",
+        "P1_HIGH": "Hoch",
+        "P2_NORMAL": "Normalstufe",
+        "P3_LOW": "Niedrig"
+      }
     }
   }
 }

@@ -57,6 +57,8 @@ const feedbackStaffReviewKeys = [
   'fieldCategory', 'showingCount', 'branchLabel', 'manageForms', 'noResultsTitle',
   'noResultsDescription', 'unavailableTitle', 'unavailableDescription', 'forbiddenTitle', 'forbiddenDescription',
   'retry', 'loadingLabel', 'ratingOutOf',
+  'searchLabel', 'searchPlaceholder', 'search', 'savedViewLabel', 'allCategories', 'allUrgencies',
+  'categoryFilterLabel', 'urgencyFilterLabel', 'multiSelectHint', 'clearFilters', 'savedViewsLabel', 'filtersLabel',
 ];
 
 const numericCopy = new Set([
@@ -388,6 +390,10 @@ export function validateDraft(locale, draft, source) {
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
       }
+      if (key === 'feedback.staff.multiSelectHint' && [original, value].some((text) =>
+        (text.match(/\bCtrl\/Cmd\b/gu)?.length ?? 0) !== 1)) {
+        errors.push(`${locale}:${key}: keyboard shortcut changed`);
+      }
       const installReferences = deviceReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
@@ -410,7 +416,10 @@ function readEnglish() {
 export function readEntryReview() {
   const messages = readEnglish();
   const scoped = { feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
-    staff: Object.fromEntries(feedbackStaffReviewKeys.map((key) => [key, messages.feedback.staff[key]])),
+    staff: {
+      ...Object.fromEntries(feedbackStaffReviewKeys.map((key) => [key, messages.feedback.staff[key]])),
+      savedViews: messages.feedback.staff.savedViews, urgency: messages.feedback.staff.urgency,
+    },
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -593,6 +602,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         .replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     }
     if (prefix === staffServe) sample = sample.replace('+15551234567', '<bdi dir="ltr">+15551234567</bdi>');
+    if (prefix === 'feedback.staff' && key === 'multiSelectHint') {
+      sample = sample.replace('Ctrl/Cmd', '<bdi dir="ltr">Ctrl/Cmd</bdi>');
+    }
     if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'login') sample = sample.replace('{login}', '<bdi dir="ltr">customer@example.invalid</bdi>');

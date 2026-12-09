@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "İşletme sahibinden rolünüzü veya şube erişiminizi gözden geçirmesini isteyin.",
       "retry": "Tekrar deneyin",
       "loadingLabel": "Geri bildirimler yükleniyor",
-      "ratingOutOf": "5 üzerinden {rating}"
+      "ratingOutOf": "5 üzerinden {rating}",
+      "savedViews": {
+        "all": "Tümü",
+        "critical_now": "Şu an kritik",
+        "high_priority_unresolved": "Yüksek öncelikli",
+        "negative_unresolved": "Olumsuz",
+        "follow_up_required": "Takip gerekiyor",
+        "unclassified": "Sınıflandırılmamış",
+        "recently_resolved": "Yakın zamanda çözülenler",
+        "positive_feedback": "Olumlu",
+        "suspected_fraud": "Dolandırıcılık şüphesi"
+      },
+      "searchLabel": "Yorumlarda ara",
+      "searchPlaceholder": "Geri bildirim metninde ara...",
+      "search": "Ara",
+      "savedViewLabel": "Görünüm",
+      "allCategories": "Tüm kategoriler",
+      "allUrgencies": "Tüm aciliyet düzeyleri",
+      "categoryFilterLabel": "Kategori",
+      "urgencyFilterLabel": "Aciliyet",
+      "multiSelectHint": "Birden çok seçim için Ctrl/Cmd tuşunu basılı tutun",
+      "clearFilters": "Filtreleri temizle",
+      "savedViewsLabel": "Kayıtlı görünümler",
+      "filtersLabel": "Arama ve filtreler",
+      "urgency": {
+        "P0_CRITICAL": "Kritik",
+        "P1_HIGH": "Yüksek",
+        "P2_NORMAL": "Normal düzey",
+        "P3_LOW": "Düşük"
+      }
     }
   }
 }

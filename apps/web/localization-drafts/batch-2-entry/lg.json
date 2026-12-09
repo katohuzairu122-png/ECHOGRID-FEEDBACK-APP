@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Saba nannyini bizinensi yeekenneenye omulimu gw'olina oba olukusa lw'olina ku ttabi.",
       "retry": "Ddamu ogezeeko",
       "loadingLabel": "Endowooza zikyaggulwawo",
-      "ratingOutOf": "{rating} ku 5"
+      "ratingOutOf": "{rating} ku 5",
+      "savedViews": {
+        "all": "Byonna",
+        "critical_now": "Ebyetaaga okukolebwako amangu ddala",
+        "high_priority_unresolved": "Eby’okukulembeza",
+        "negative_unresolved": "Ebitasiima",
+        "follow_up_required": "Ebyetaaga okugobererwa",
+        "unclassified": "Ebitannateekebwa mu biti",
+        "recently_resolved": "Ebyagonjoddwa gye buvuddeko",
+        "positive_feedback": "Ebisiima",
+        "suspected_fraud": "Obufere obuteeberezebwa"
+      },
+      "searchLabel": "Noonya mu byogeddwa",
+      "searchPlaceholder": "Noonya mu birowoozo ebiwandiikiddwa...",
+      "search": "Noonya",
+      "savedViewLabel": "Endabika",
+      "allCategories": "Ebiti byonna",
+      "allUrgencies": "Emitendera gyonna egy’obwangu",
+      "categoryFilterLabel": "Ekiti",
+      "urgencyFilterLabel": "Obwangu",
+      "multiSelectHint": "Nyiga Ctrl/Cmd ogikuume ng’onyiga okulonda ebisukka mu kimu",
+      "clearFilters": "Ggyawo ebisengejja",
+      "savedViewsLabel": "Endabika eziterekeddwa",
+      "filtersLabel": "Okunoonya n’ebisengejja",
+      "urgency": {
+        "P0_CRITICAL": "Ky’amangu ddala",
+        "P1_HIGH": "Waggulu",
+        "P2_NORMAL": "Kya bulijjo",
+        "P3_LOW": "Wansi"
+      }
     }
   }
 }

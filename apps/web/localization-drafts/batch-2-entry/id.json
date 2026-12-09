@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Minta pemilik usaha meninjau peran Anda atau akses ke cabang.",
       "retry": "Coba lagi",
       "loadingLabel": "Memuat masukan",
-      "ratingOutOf": "{rating} dari 5"
+      "ratingOutOf": "{rating} dari 5",
+      "savedViews": {
+        "all": "Semua",
+        "critical_now": "Kritis saat ini",
+        "high_priority_unresolved": "Prioritas tinggi",
+        "negative_unresolved": "Negatif",
+        "follow_up_required": "Perlu ditindaklanjuti",
+        "unclassified": "Belum diklasifikasikan",
+        "recently_resolved": "Baru diselesaikan",
+        "positive_feedback": "Positif",
+        "suspected_fraud": "Dugaan penipuan"
+      },
+      "searchLabel": "Cari dalam komentar",
+      "searchPlaceholder": "Cari dalam teks masukan...",
+      "search": "Cari",
+      "savedViewLabel": "Tampilan",
+      "allCategories": "Semua kategori",
+      "allUrgencies": "Semua tingkat urgensi",
+      "categoryFilterLabel": "Kategori",
+      "urgencyFilterLabel": "Urgensi",
+      "multiSelectHint": "Tahan Ctrl/Cmd untuk memilih beberapa opsi",
+      "clearFilters": "Hapus filter",
+      "savedViewsLabel": "Tampilan tersimpan",
+      "filtersLabel": "Pencarian dan filter",
+      "urgency": {
+        "P0_CRITICAL": "Kritis",
+        "P1_HIGH": "Tinggi",
+        "P2_NORMAL": "Biasa",
+        "P3_LOW": "Rendah"
+      }
     }
   }
 }

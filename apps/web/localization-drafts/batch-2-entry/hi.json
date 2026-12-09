@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "व्यवसाय के मालिक से अपनी भूमिका या शाखा की पहुँच की समीक्षा करने को कहें।",
       "retry": "फिर कोशिश करें",
       "loadingLabel": "प्रतिक्रियाएँ लोड हो रही हैं",
-      "ratingOutOf": "5 में से {rating}"
+      "ratingOutOf": "5 में से {rating}",
+      "savedViews": {
+        "all": "सभी",
+        "critical_now": "अभी गंभीर",
+        "high_priority_unresolved": "उच्च प्राथमिकता",
+        "negative_unresolved": "नकारात्मक",
+        "follow_up_required": "फ़ॉलो-अप ज़रूरी",
+        "unclassified": "अवर्गीकृत",
+        "recently_resolved": "हाल में सुलझाए गए",
+        "positive_feedback": "सकारात्मक",
+        "suspected_fraud": "संदिग्ध धोखाधड़ी"
+      },
+      "searchLabel": "टिप्पणियाँ खोजें",
+      "searchPlaceholder": "प्रतिक्रिया के शब्द खोजें...",
+      "search": "खोजें",
+      "savedViewLabel": "दृश्य",
+      "allCategories": "सभी श्रेणियाँ",
+      "allUrgencies": "तात्कालिकता के सभी स्तर",
+      "categoryFilterLabel": "श्रेणी",
+      "urgencyFilterLabel": "तात्कालिकता",
+      "multiSelectHint": "एक से अधिक विकल्प चुनने के लिए Ctrl/Cmd दबाए रखें",
+      "clearFilters": "फ़िल्टर हटाएँ",
+      "savedViewsLabel": "सहेजे गए दृश्य",
+      "filtersLabel": "खोज और फ़िल्टर",
+      "urgency": {
+        "P0_CRITICAL": "गंभीर",
+        "P1_HIGH": "उच्च",
+        "P2_NORMAL": "सामान्य",
+        "P3_LOW": "कम"
+      }
     }
   }
 }

@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Peça ao proprietário da empresa para revisar sua função ou acesso à unidade.",
       "retry": "Tentar novamente",
       "loadingLabel": "Carregando feedback",
-      "ratingOutOf": "{rating} de 5"
+      "ratingOutOf": "{rating} de 5",
+      "savedViews": {
+        "all": "Todos",
+        "critical_now": "Críticos agora",
+        "high_priority_unresolved": "Alta prioridade",
+        "negative_unresolved": "Negativos",
+        "follow_up_required": "Requerem acompanhamento",
+        "unclassified": "Sem classificação",
+        "recently_resolved": "Resolvidos recentemente",
+        "positive_feedback": "Positivos",
+        "suspected_fraud": "Suspeita de fraude"
+      },
+      "searchLabel": "Pesquisar comentários",
+      "searchPlaceholder": "Pesquisar no texto do feedback...",
+      "search": "Pesquisar",
+      "savedViewLabel": "Vista",
+      "allCategories": "Todas as categorias",
+      "allUrgencies": "Todos os níveis de urgência",
+      "categoryFilterLabel": "Categoria",
+      "urgencyFilterLabel": "Urgência",
+      "multiSelectHint": "Mantenha Ctrl/Cmd pressionado para selecionar vários",
+      "clearFilters": "Limpar filtros",
+      "savedViewsLabel": "Vistas guardadas",
+      "filtersLabel": "Pesquisa e filtros",
+      "urgency": {
+        "P0_CRITICAL": "Crítica",
+        "P1_HIGH": "Alta",
+        "P2_NORMAL": "Habitual",
+        "P3_LOW": "Baixa"
+      }
     }
   }
 }

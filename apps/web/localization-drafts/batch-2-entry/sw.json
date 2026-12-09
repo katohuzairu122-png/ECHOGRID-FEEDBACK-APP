@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Mwombe mmiliki wa biashara akague jukumu lako au ruhusa yako ya kufikia tawi.",
       "retry": "Jaribu tena",
       "loadingLabel": "Inapakia maoni",
-      "ratingOutOf": "{rating} kati ya 5"
+      "ratingOutOf": "{rating} kati ya 5",
+      "savedViews": {
+        "all": "Zote",
+        "critical_now": "Za dharura sasa",
+        "high_priority_unresolved": "Kipaumbele cha juu",
+        "negative_unresolved": "Hasi",
+        "follow_up_required": "Zinahitaji ufuatiliaji",
+        "unclassified": "Hazijaainishwa",
+        "recently_resolved": "Zilizotatuliwa hivi karibuni",
+        "positive_feedback": "Chanya",
+        "suspected_fraud": "Udanganyifu unaoshukiwa"
+      },
+      "searchLabel": "Tafuta kwenye maoni",
+      "searchPlaceholder": "Tafuta maneno kwenye maoni...",
+      "search": "Tafuta",
+      "savedViewLabel": "Mwonekano",
+      "allCategories": "Aina zote",
+      "allUrgencies": "Viwango vyote vya uharaka",
+      "categoryFilterLabel": "Aina",
+      "urgencyFilterLabel": "Uharaka",
+      "multiSelectHint": "Shikilia Ctrl/Cmd ili uchague zaidi ya kimoja",
+      "clearFilters": "Ondoa vichujio",
+      "savedViewsLabel": "Mionekano iliyohifadhiwa",
+      "filtersLabel": "Utafutaji na vichujio",
+      "urgency": {
+        "P0_CRITICAL": "Dharura",
+        "P1_HIGH": "Juu",
+        "P2_NORMAL": "Kawaida",
+        "P3_LOW": "Chini"
+      }
     }
   }
 }

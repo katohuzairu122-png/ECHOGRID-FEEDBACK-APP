@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "کاروبار کے مالک سے اپنے کردار یا برانچ کی رسائی کا جائزہ لینے کو کہیں۔",
       "retry": "دوبارہ کوشش کریں",
       "loadingLabel": "آرا لوڈ ہو رہی ہیں",
-      "ratingOutOf": "5 میں سے {rating}"
+      "ratingOutOf": "5 میں سے {rating}",
+      "savedViews": {
+        "all": "سب",
+        "critical_now": "اس وقت انتہائی فوری",
+        "high_priority_unresolved": "اعلیٰ ترجیح",
+        "negative_unresolved": "منفی",
+        "follow_up_required": "پیروی درکار ہے",
+        "unclassified": "غیر درجہ بند",
+        "recently_resolved": "حال ہی میں حل شدہ",
+        "positive_feedback": "مثبت",
+        "suspected_fraud": "مشتبہ دھوکا دہی"
+      },
+      "searchLabel": "تبصرے تلاش کریں",
+      "searchPlaceholder": "آرا کے متن میں تلاش کریں...",
+      "search": "تلاش کریں",
+      "savedViewLabel": "منظر",
+      "allCategories": "تمام زمرے",
+      "allUrgencies": "فوریت کے تمام درجے",
+      "categoryFilterLabel": "زمرہ",
+      "urgencyFilterLabel": "فوریت",
+      "multiSelectHint": "ایک سے زیادہ اختیارات چننے کے لیے Ctrl/Cmd دبا کر رکھیں",
+      "clearFilters": "فلٹرز ہٹائیں",
+      "savedViewsLabel": "محفوظ شدہ مناظر",
+      "filtersLabel": "تلاش اور فلٹرز",
+      "urgency": {
+        "P0_CRITICAL": "انتہائی فوری",
+        "P1_HIGH": "زیادہ",
+        "P2_NORMAL": "معمول",
+        "P3_LOW": "کم"
+      }
     }
   }
 }

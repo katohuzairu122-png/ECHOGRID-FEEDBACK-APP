@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "请让商家所有者检查您的角色或门店访问权限。",
       "retry": "重试",
       "loadingLabel": "正在加载反馈",
-      "ratingOutOf": "评分 {rating}（满分 5）"
+      "ratingOutOf": "评分 {rating}（满分 5）",
+      "savedViews": {
+        "all": "全部",
+        "critical_now": "当前紧急",
+        "high_priority_unresolved": "高优先级",
+        "negative_unresolved": "负面",
+        "follow_up_required": "需要跟进",
+        "unclassified": "未分类",
+        "recently_resolved": "最近已解决",
+        "positive_feedback": "正面",
+        "suspected_fraud": "疑似欺诈"
+      },
+      "searchLabel": "搜索评论",
+      "searchPlaceholder": "搜索反馈文本…",
+      "search": "搜索",
+      "savedViewLabel": "视图",
+      "allCategories": "所有类别",
+      "allUrgencies": "所有紧急程度",
+      "categoryFilterLabel": "类别",
+      "urgencyFilterLabel": "紧急程度",
+      "multiSelectHint": "按住 Ctrl/Cmd 可多选",
+      "clearFilters": "清除筛选条件",
+      "savedViewsLabel": "已保存的视图",
+      "filtersLabel": "搜索和筛选",
+      "urgency": {
+        "P0_CRITICAL": "紧急",
+        "P1_HIGH": "高",
+        "P2_NORMAL": "普通",
+        "P3_LOW": "低"
+      }
     }
   }
 }

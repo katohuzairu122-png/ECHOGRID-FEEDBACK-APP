@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "ব্যবসার মালিককে আপনার ভূমিকা বা শাখায় প্রবেশাধিকার পর্যালোচনা করতে বলুন।",
       "retry": "আবার চেষ্টা করুন",
       "loadingLabel": "মতামত লোড হচ্ছে",
-      "ratingOutOf": "5-এর মধ্যে {rating}"
+      "ratingOutOf": "5-এর মধ্যে {rating}",
+      "savedViews": {
+        "all": "সব",
+        "critical_now": "এখনই অতি জরুরি",
+        "high_priority_unresolved": "উচ্চ অগ্রাধিকার",
+        "negative_unresolved": "নেতিবাচক",
+        "follow_up_required": "পরে খোঁজ নেওয়া দরকার",
+        "unclassified": "শ্রেণিবদ্ধ নয়",
+        "recently_resolved": "সম্প্রতি সমাধান হয়েছে",
+        "positive_feedback": "ইতিবাচক",
+        "suspected_fraud": "সন্দেহজনক জালিয়াতি"
+      },
+      "searchLabel": "মন্তব্য খুঁজুন",
+      "searchPlaceholder": "মতামতের লেখায় খুঁজুন...",
+      "search": "খুঁজুন",
+      "savedViewLabel": "ভিউ",
+      "allCategories": "সব বিভাগ",
+      "allUrgencies": "জরুরিতার সব স্তর",
+      "categoryFilterLabel": "বিভাগ",
+      "urgencyFilterLabel": "জরুরিতা",
+      "multiSelectHint": "একাধিক বিকল্প বাছতে Ctrl/Cmd চেপে ধরুন",
+      "clearFilters": "ফিল্টার সরান",
+      "savedViewsLabel": "সংরক্ষিত ভিউ",
+      "filtersLabel": "খোঁজ ও ফিল্টার",
+      "urgency": {
+        "P0_CRITICAL": "অতি জরুরি",
+        "P1_HIGH": "উচ্চ",
+        "P2_NORMAL": "সাধারণ",
+        "P3_LOW": "কম"
+      }
     }
   }
 }

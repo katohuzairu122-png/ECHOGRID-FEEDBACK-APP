@@ -2720,7 +2720,36 @@
       "forbiddenDescription": "Попросите владельца компании проверить вашу роль или доступ к филиалу.",
       "retry": "Попробовать снова",
       "loadingLabel": "Отзывы загружаются",
-      "ratingOutOf": "{rating} из 5"
+      "ratingOutOf": "{rating} из 5",
+      "savedViews": {
+        "all": "Все",
+        "critical_now": "Критические сейчас",
+        "high_priority_unresolved": "Высокий приоритет",
+        "negative_unresolved": "Негативные",
+        "follow_up_required": "Требуют дальнейших действий",
+        "unclassified": "Не классифицированы",
+        "recently_resolved": "Недавно решённые",
+        "positive_feedback": "Положительные",
+        "suspected_fraud": "Подозрение на мошенничество"
+      },
+      "searchLabel": "Поиск по комментариям",
+      "searchPlaceholder": "Поиск по тексту отзыва...",
+      "search": "Найти",
+      "savedViewLabel": "Представление",
+      "allCategories": "Все категории",
+      "allUrgencies": "Все уровни срочности",
+      "categoryFilterLabel": "Категория",
+      "urgencyFilterLabel": "Срочность",
+      "multiSelectHint": "Удерживайте Ctrl/Cmd, чтобы выбрать несколько вариантов",
+      "clearFilters": "Сбросить фильтры",
+      "savedViewsLabel": "Сохранённые представления",
+      "filtersLabel": "Поиск и фильтры",
+      "urgency": {
+        "P0_CRITICAL": "Критическая",
+        "P1_HIGH": "Высокая",
+        "P2_NORMAL": "Обычная",
+        "P3_LOW": "Низкая"
+      }
     }
   }
 }
