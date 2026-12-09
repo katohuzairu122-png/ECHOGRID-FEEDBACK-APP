@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2415\/\d+ source keys each; 28980 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2440\/\d+ source keys each; 29280 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -99,6 +99,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out.match(/data-feedback-form-builder-copy/g)).toHaveLength(12);
     expect(out).not.toContain('{number}');
     expect(out.match(/data-loyalty-card-designer-copy/g)).toHaveLength(12);
+    expect(out.match(/<bdi dir="ltr">640×480<\/bdi>/g)).toHaveLength(12);
     expect(out).not.toContain('{style}');
     expect(out).not.toContain('{threshold}');
     expect(out.match(/<bdi dir="ltr">7\.2:1<\/bdi>/g)).toHaveLength(12);
@@ -880,11 +881,11 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2415);
+    expect(coverage.translated).toBe(12 * 2440);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
-    expect(coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.cardDesigner.'))).toHaveLength(25);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.cardDesigner.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
@@ -920,6 +921,22 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
+  });
+
+  it('keeps supported loyalty image formats and width then height together', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(hint,option)=>({loyalty:{cardDesigner:{assets:{hint,option}}}});
+      const source=doc('Upload PNG, JPEG or WebP.','{kind} · {width}×{height}');
+      const good=doc('PNG, JPEG oder WebP hochladen.','Maße {width}×{height} für {kind}');
+      const bad=doc('PNG, PDF oder WebP hochladen.','Maße {height}×{width} für {kind}');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.cardDesigner.assets.hint: image format changed',
+      'de:loyalty.cardDesigner.assets.option: image dimensions changed',
+    ]]);
   });
 
   it('preserves the template name, stamp progress arguments and Tentaship attribution', () => {

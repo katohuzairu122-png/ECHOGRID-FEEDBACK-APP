@@ -90,6 +90,7 @@ const structuredCopy = new Map([
   ['loyalty.cardDesigner.contrast', ['text', 'accent']],
   ['loyalty.cardDesigner.starters.use', ['style']],
   ['loyalty.cardDesigner.previewCount', ['stamps', 'threshold']],
+  ['loyalty.cardDesigner.assets.option', ['kind', 'width', 'height']],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -385,6 +386,14 @@ export function validateDraft(locale, draft, source) {
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
       }
+      if (key === 'loyalty.cardDesigner.assets.hint' &&
+          [original, value].some((text) => !['PNG', 'JPEG', 'WebP'].every((format) => text.includes(format)))) {
+        errors.push(`${locale}:${key}: image format changed`);
+      }
+      if (key === 'loyalty.cardDesigner.assets.option' &&
+          [original, value].some((text) => !text.includes('{width}×{height}'))) {
+        errors.push(`${locale}:${key}: image dimensions changed`);
+      }
       if (key === 'loyalty.cardDesigner.contrast' &&
           [original, value].some((text) => !['{text}:1', '{accent}:1'].every((ratio) => text.includes(ratio)))) {
         errors.push(`${locale}:${key}: contrast ratio changed`);
@@ -464,13 +473,7 @@ export function readEntryReview() {
     confirmation: messages.loyalty.staff.confirmation,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  }, cardDesigner: Object.fromEntries([
-    'title', 'subtitle', 'formLabel', 'previewLabel', 'fields', 'actions', 'confirm', 'contrast',
-    'previewName', 'previewTier', 'previewReward', 'previewQr', 'previewNote', 'noProgramme',
-    'unavailable', 'errors', 'saved',
-    'styles', 'icons', 'starters', 'layouts', 'typography', 'previewStates', 'previewCount',
-    'poweredBy', 'stateLabels', 'previewRewardSample',
-  ].map((key) => [key, messages.loyalty.cardDesigner[key]])), programmes: {
+  }, cardDesigner: messages.loyalty.cardDesigner, programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
     choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,
@@ -617,6 +620,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (prefix === 'loyalty.cardDesigner' && key === 'contrast') {
       sample = sample.replace('{text}:1', '<bdi dir="ltr">7.2:1</bdi>')
         .replace('{accent}:1', '<bdi dir="ltr">4.8:1</bdi>');
+    } else if (prefix === 'loyalty.cardDesigner' && key === 'assets.option') {
+      sample = sample.replace('{kind}', `<bdi>${escape(messages.assets.kinds.card_logo)}</bdi>`)
+        .replace('{width}×{height}', '<bdi dir="ltr">640×480</bdi>');
     } else if (prefix === 'loyalty.cardDesigner' && key === 'starters.use') {
       sample = sample.replace('{style}', `<bdi>${escape(messages.starters.styles.classic)}</bdi>`);
     } else if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {

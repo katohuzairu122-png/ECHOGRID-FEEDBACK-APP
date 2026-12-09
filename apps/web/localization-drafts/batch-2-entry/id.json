@@ -2002,7 +2002,40 @@
         "reward_ready": "Hadiah siap",
         "redeemed": "Hadiah diterima"
       },
-      "previewRewardSample": "Contoh hadiah"
+      "previewRewardSample": "Contoh hadiah",
+      "assets": {
+        "title": "Gambar",
+        "hint": "Tambahkan logo, latar belakang, dan gambar produk. Pilih salah satu gambar yang sudah Anda unggah atau unggah gambar baru (PNG, JPEG, atau WebP). Gambar hanya muncul pada kartu pelanggan setelah Anda menerbitkan desain.",
+        "none": "Tidak ada",
+        "unavailable": "Unggah gambar belum tersedia. Warna, tata letak, dan teks tetap bisa digunakan.",
+        "slots": {
+          "logoAssetId": "Logo bisnis",
+          "backgroundAssetId": "Latar belakang",
+          "productAssetId": "Gambar produk",
+          "earnedStampAssetId": "Stempel (sudah didapat)",
+          "unearnedStampAssetId": "Stempel (belum didapat)"
+        },
+        "kinds": {
+          "card_logo": "Logo bisnis",
+          "card_background": "Latar belakang",
+          "reward_image": "Gambar produk",
+          "card_stamp": "Gambar stempel"
+        },
+        "uploadKind": "Jenis gambar",
+        "uploadFile": "Pilih gambar",
+        "upload": "Unggah",
+        "uploaded": "Gambar telah diunggah. Pilih gambar tersebut di atas.",
+        "option": "{kind} · dimensi: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+          "UNAVAILABLE": "Unggah gambar belum tersedia.",
+          "INVALID": "Gambar ini tidak dapat diterima.",
+          "TOO_LARGE": "Gambar ini terlalu besar untuk jenis ini.",
+          "NO_FILE": "Pilih gambar terlebih dahulu.",
+          "FAILED": "Gagal mengunggah gambar. Coba lagi."
+        },
+        "stampHint": "Stempel khusus memerlukan dua gambar: untuk stempel yang sudah didapat dan yang belum didapat. Jika salah satunya tidak ada, ikon Anda akan digunakan."
+      }
     }
   },
   "messaging": {
