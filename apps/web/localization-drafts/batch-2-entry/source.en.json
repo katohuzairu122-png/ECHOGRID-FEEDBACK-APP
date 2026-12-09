@@ -2087,6 +2087,69 @@
         "pause": "Pause",
         "archive": "Archive",
         "cancel": "Cancel run"
+      },
+      "kinds": {
+        "segment_is": "Customer segment is",
+        "tier_is": "Tier is",
+        "branch_is": "Branch is",
+        "programme_is": "Programme is",
+        "purchase_amount_at_least": "Purchase at least",
+        "days_since_last_purchase_at_least": "Days since last purchase at least",
+        "consent_granted": "Consent granted for channel",
+        "delay": "Wait",
+        "send_message": "Send message",
+        "grant_bonus_points": "Give bonus points",
+        "grant_bonus_stamps": "Give bonus stamps",
+        "issue_reward": "Issue reward",
+        "add_tag": "Add tag",
+        "remove_tag": "Remove tag"
+      },
+      "params": {
+        "segment_is": "Segment",
+        "tier_is": "Tier reference",
+        "branch_is": "Branch reference",
+        "programme_is": "Programme reference",
+        "purchase_amount_at_least": "Amount",
+        "days_since_last_purchase_at_least": "Days",
+        "consent_granted": "Channel",
+        "delay": "Minutes",
+        "send_message": "Channel",
+        "grant_bonus_points": "Points",
+        "grant_bonus_stamps": "Stamps",
+        "issue_reward": "Reward reference",
+        "add_tag": "Tag",
+        "remove_tag": "Tag",
+        "templateId": "Template reference"
+      },
+      "channels": {
+        "in_app": "In-app",
+        "push": "Push",
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "A customer joins",
+        "first_purchase": "First purchase",
+        "qualifying_purchase": "A qualifying purchase",
+        "reward_earned": "A reward is earned",
+        "reward_redeemed": "A reward is redeemed",
+        "tier_changed": "A customer changes tier",
+        "birthday_approaching": "A birthday is approaching",
+        "customer_inactive": "A customer becomes inactive",
+        "segment_changed": "A customer changes segment",
+        "feedback_submitted": "Feedback is submitted",
+        "referral_qualified": "A referral qualifies",
+        "scheduled_event": "A scheduled date"
+      },
+      "errors": {
+        "NO_BUSINESS": "Choose a business first.",
+        "UNAVAILABLE": "Automation is not available.",
+        "INVALID": "This automation is not valid.",
+        "NOT_ALLOWED": "You do not have permission to do that.",
+        "LOOP": "This would create an automation loop.",
+        "CONFIRM_REQUIRED": "Tick the confirmation first.",
+        "FAILED": "Something went wrong. Try again."
       }
     }
   },

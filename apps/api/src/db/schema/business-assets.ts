@@ -33,7 +33,7 @@ export const businessAssets = pgTable(
     uniqueIndex('business_assets_storage_key_uq').on(t.storageKey),
     uniqueIndex('business_assets_business_hash_kind_uq').on(t.businessId, t.sha256, t.kind).where(sql`${t.status} <> 'removed'`),
     index('business_assets_business_idx').on(t.businessId),
-    check('business_assets_kind_check', sql`${t.kind} IN ('card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover', 'reward_image', 'illustration')`),
+    check('business_assets_kind_check', sql`${t.kind} IN ('card_logo', 'card_stamp', 'card_background', 'profile_logo', 'profile_cover', 'reward_image', 'illustration', 'post_image')`),
     check('business_assets_status_check', sql`${t.status} IN ('pending', 'ready', 'removed')`),
     check('business_assets_type_check', sql`${t.contentType} IN ('image/png', 'image/jpeg', 'image/webp')`),
     check('business_assets_size_check', sql`${t.byteSize} BETWEEN 1 AND 5242880`),

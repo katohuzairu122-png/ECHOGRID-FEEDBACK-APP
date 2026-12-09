@@ -74,6 +74,7 @@
 .badge[data-class='official'] {
   background: color-mix(in srgb, var(--ws-c-mint) 22%, var(--ws-surface));
 }
+.cardImage { display: block; inline-size: 100%; max-inline-size: 36rem; block-size: auto; max-block-size: 26rem; object-fit: contain; margin-block: 0.75rem; border-radius: 12px; border: 1px solid var(--ws-border); background: transparent; }
 .cardBody {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

@@ -116,7 +116,16 @@
       "rules": "Sin formato, menciones, hashtags, correos electrónicos ni números de teléfono. Las ofertas y promociones siguen la misma revisión que cualquier otra publicación.",
       "save": "Guardar borrador",
       "saving": "Guardando…",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "saveAndSubmit": "Guardar y enviar a revisión",
+      "savedNotSubmitted": "Su texto se guardó como borrador. No se envió.",
+      "submitNote": "Al enviar, la publicación pasa a la moderación de la plataforma. Nada es público hasta que se apruebe.",
+      "image": "Imagen (opcional)",
+      "imageHelp": "PNG, JPEG o WebP, de al menos 200 px y hasta 3 MB. Se revisa con la publicación antes de que sea pública.",
+      "imageAlt": "Vista previa de la imagen adjunta",
+      "imageUploading": "Subiendo…",
+      "imageRemove": "Quitar imagen",
+      "imageReplace": "Reemplazar imagen"
     },
     "languages": {
       "en": "Inglés",
@@ -154,7 +163,9 @@
       "profile": "El perfil de su negocio debe estar publicado antes de enviar una publicación. Su borrador está guardado.",
       "failed": "Algo salió mal. Inténtelo de nuevo.",
       "link": "Un enlace debe apuntar al sitio web de su negocio (el de su perfil publicado).",
-      "inactive": "Su negocio no está activo, por lo que no se pueden preparar ni enviar publicaciones."
+      "inactive": "Su negocio no está activo, por lo que no se pueden preparar ni enviar publicaciones.",
+      "image": "No se puede usar esta imagen. Elija una imagen PNG, JPEG o WebP de al menos 200 px y hasta 3 MB.",
+      "imageUnavailable": "La subida de imágenes no está disponible ahora. Puede guardar la publicación sin imagen."
     },
     "reasons": {
       "hate_or_harassment": "contenido de odio o acoso",

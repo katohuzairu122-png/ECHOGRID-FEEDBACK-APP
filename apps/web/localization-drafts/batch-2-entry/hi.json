@@ -2087,6 +2087,69 @@
         "pause": "रोकें",
         "archive": "संग्रह में रखें",
         "cancel": "यह निष्पादन रद्द करें"
+      },
+      "kinds": {
+        "segment_is": "ग्राहक का समूह है",
+        "tier_is": "स्तर है",
+        "branch_is": "शाखा है",
+        "programme_is": "प्रोग्राम है",
+        "purchase_amount_at_least": "कम से कम इतनी राशि की खरीद",
+        "days_since_last_purchase_at_least": "पिछली खरीद के बाद कम से कम इतने दिन",
+        "consent_granted": "इस चैनल के लिए सहमति दी गई",
+        "delay": "प्रतीक्षा करें",
+        "send_message": "संदेश भेजें",
+        "grant_bonus_points": "बोनस पॉइंट दें",
+        "grant_bonus_stamps": "बोनस स्टैम्प दें",
+        "issue_reward": "इनाम जारी करें",
+        "add_tag": "टैग जोड़ें",
+        "remove_tag": "टैग हटाएँ"
+      },
+      "params": {
+        "segment_is": "ग्राहक समूह",
+        "tier_is": "स्तर का संदर्भ",
+        "branch_is": "शाखा का संदर्भ",
+        "programme_is": "प्रोग्राम का संदर्भ",
+        "purchase_amount_at_least": "राशि",
+        "days_since_last_purchase_at_least": "दिन",
+        "consent_granted": "चैनल",
+        "delay": "मिनट",
+        "send_message": "चैनल",
+        "grant_bonus_points": "पॉइंट",
+        "grant_bonus_stamps": "स्टैम्प",
+        "issue_reward": "इनाम का संदर्भ",
+        "add_tag": "टैग",
+        "remove_tag": "टैग",
+        "templateId": "टेम्पलेट का संदर्भ"
+      },
+      "channels": {
+        "in_app": "ऐप में",
+        "push": "पुश सूचना",
+        "email": "ईमेल",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "कोई ग्राहक जुड़ता है",
+        "first_purchase": "पहली खरीद",
+        "qualifying_purchase": "शर्तें पूरी करने वाली खरीद",
+        "reward_earned": "इनाम अर्जित हुआ",
+        "reward_redeemed": "इनाम भुनाया गया",
+        "tier_changed": "ग्राहक का स्तर बदलता है",
+        "birthday_approaching": "जन्मदिन नज़दीक है",
+        "customer_inactive": "ग्राहक निष्क्रिय हो जाता है",
+        "segment_changed": "ग्राहक का समूह बदलता है",
+        "feedback_submitted": "फ़ीडबैक भेजा गया",
+        "referral_qualified": "रेफ़रल शर्तें पूरी करता है",
+        "scheduled_event": "तय तारीख़"
+      },
+      "errors": {
+        "NO_BUSINESS": "पहले कोई व्यवसाय चुनें।",
+        "UNAVAILABLE": "ऑटोमेशन उपलब्ध नहीं है।",
+        "INVALID": "यह ऑटोमेशन मान्य नहीं है।",
+        "NOT_ALLOWED": "आपके पास ऐसा करने की अनुमति नहीं है।",
+        "LOOP": "इससे ऑटोमेशन बार-बार खुद को शुरू करेगा।",
+        "CONFIRM_REQUIRED": "पहले पुष्टि वाले बॉक्स पर निशान लगाएँ।",
+        "FAILED": "कुछ गड़बड़ हुई। दोबारा कोशिश करें।"
       }
     }
   },

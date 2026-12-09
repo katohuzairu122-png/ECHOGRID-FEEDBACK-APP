@@ -116,7 +116,16 @@
       "rules": "Pas de mise en forme, de mentions, de hashtags, d'adresses e-mail ni de numéros de téléphone. Les offres et promotions suivent le même examen que toute autre publication.",
       "save": "Enregistrer le brouillon",
       "saving": "Enregistrement…",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "saveAndSubmit": "Enregistrer et soumettre pour examen",
+      "savedNotSubmitted": "Votre texte est enregistré comme brouillon. Il n'a pas été soumis.",
+      "submitNote": "La soumission envoie la publication à la modération de la plateforme. Rien n'est public tant qu'elle n'est pas approuvée.",
+      "image": "Image (facultative)",
+      "imageHelp": "PNG, JPEG ou WebP, au moins 200 px, jusqu'à 3 Mo. Examinée avec la publication avant toute diffusion.",
+      "imageAlt": "Aperçu de l'image jointe",
+      "imageUploading": "Envoi en cours…",
+      "imageRemove": "Retirer l'image",
+      "imageReplace": "Remplacer l'image"
     },
     "languages": {
       "en": "Anglais",
@@ -154,7 +163,9 @@
       "profile": "Le profil de votre entreprise doit être publié avant de soumettre une publication. Votre brouillon est enregistré.",
       "failed": "Une erreur s'est produite. Réessayez.",
       "link": "Un lien doit pointer vers le site web de votre commerce (celui de votre profil publié).",
-      "inactive": "Votre entreprise n'est pas active : les publications ne peuvent être ni préparées ni soumises."
+      "inactive": "Votre entreprise n'est pas active : les publications ne peuvent être ni préparées ni soumises.",
+      "image": "Cette image ne peut pas être utilisée. Choisissez une image PNG, JPEG ou WebP d'au moins 200 px et de 3 Mo maximum.",
+      "imageUnavailable": "L'envoi d'images n'est pas disponible pour le moment. Vous pouvez enregistrer la publication sans image."
     },
     "reasons": {
       "hate_or_harassment": "contenu haineux ou harcelant",

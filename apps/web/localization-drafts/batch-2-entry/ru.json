@@ -2087,6 +2087,69 @@
         "pause": "Приостановить",
         "archive": "Архивировать",
         "cancel": "Отменить запуск"
+      },
+      "kinds": {
+        "segment_is": "Сегмент клиента",
+        "tier_is": "Уровень равен",
+        "branch_is": "Филиал совпадает",
+        "programme_is": "Программа совпадает",
+        "purchase_amount_at_least": "Покупка на сумму не менее",
+        "days_since_last_purchase_at_least": "Дней с последней покупки не менее",
+        "consent_granted": "Дано согласие для этого канала",
+        "delay": "Подождать",
+        "send_message": "Отправить сообщение",
+        "grant_bonus_points": "Начислить бонусные баллы",
+        "grant_bonus_stamps": "Начислить бонусные штампы",
+        "issue_reward": "Выдать награду",
+        "add_tag": "Добавить метку",
+        "remove_tag": "Удалить метку"
+      },
+      "params": {
+        "segment_is": "Сегмент клиентов",
+        "tier_is": "Идентификатор уровня",
+        "branch_is": "Идентификатор филиала",
+        "programme_is": "Идентификатор программы",
+        "purchase_amount_at_least": "Сумма",
+        "days_since_last_purchase_at_least": "Дни",
+        "consent_granted": "Канал связи",
+        "delay": "Минуты",
+        "send_message": "Канал связи",
+        "grant_bonus_points": "Баллы",
+        "grant_bonus_stamps": "Штампы",
+        "issue_reward": "Идентификатор награды",
+        "add_tag": "Метка",
+        "remove_tag": "Метка",
+        "templateId": "Идентификатор шаблона"
+      },
+      "channels": {
+        "in_app": "В приложении",
+        "push": "Пуш-уведомление",
+        "email": "Электронная почта",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Клиент присоединяется",
+        "first_purchase": "Первая покупка",
+        "qualifying_purchase": "Покупка соответствует условиям",
+        "reward_earned": "Награда заработана",
+        "reward_redeemed": "Награда использована",
+        "tier_changed": "Уровень клиента меняется",
+        "birthday_approaching": "Приближается день рождения",
+        "customer_inactive": "Клиент становится неактивным",
+        "segment_changed": "Клиент переходит в другой сегмент",
+        "feedback_submitted": "Отзыв отправлен",
+        "referral_qualified": "Рекомендация соответствует условиям",
+        "scheduled_event": "Запланированная дата"
+      },
+      "errors": {
+        "NO_BUSINESS": "Сначала выберите компанию.",
+        "UNAVAILABLE": "Автоматизация недоступна.",
+        "INVALID": "Эта автоматизация недействительна.",
+        "NOT_ALLOWED": "У вас нет разрешения на это действие.",
+        "LOOP": "Это приведёт к зацикливанию автоматизации.",
+        "CONFIRM_REQUIRED": "Сначала поставьте отметку в поле подтверждения.",
+        "FAILED": "Произошла ошибка. Попробуйте ещё раз."
       }
     }
   },

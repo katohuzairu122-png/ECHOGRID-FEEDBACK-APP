@@ -116,7 +116,16 @@
       "rules": "No formatting, mentions, hashtags, email addresses or phone numbers. Offers and promotions follow the same review as every other post.",
       "save": "Save draft",
       "saving": "Saving…",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "saveAndSubmit": "Save and submit for review",
+      "savedNotSubmitted": "Your text is saved as a draft. It was not submitted.",
+      "submitNote": "Submitting sends the post to platform moderation. Nothing is public until it is approved.",
+      "image": "Picture (optional)",
+      "imageHelp": "PNG, JPEG or WebP, at least 200 px, up to 3 MB. Reviewed with the post before anything is public.",
+      "imageAlt": "Attached picture preview",
+      "imageUploading": "Uploading…",
+      "imageRemove": "Remove picture",
+      "imageReplace": "Replace picture"
     },
     "languages": {
       "en": "English",
@@ -154,7 +163,9 @@
       "profile": "Your business profile must be published before a post can be submitted. Your draft is saved.",
       "failed": "Something went wrong. Try again.",
       "link": "A link must point to your own business website (the one on your published profile).",
-      "inactive": "Your business is not active, so posts cannot be prepared or submitted."
+      "inactive": "Your business is not active, so posts cannot be prepared or submitted.",
+      "image": "This picture cannot be used. Choose a PNG, JPEG or WebP image of at least 200 px and up to 3 MB.",
+      "imageUnavailable": "Picture upload is not available right now. You can save the post without a picture."
     },
     "reasons": {
       "hate_or_harassment": "hateful or harassing content",

@@ -2087,6 +2087,69 @@
         "pause": "সাময়িকভাবে থামান",
         "archive": "আর্কাইভ করুন",
         "cancel": "চালনা বাতিল করুন"
+      },
+      "kinds": {
+        "segment_is": "গ্রাহকের গোষ্ঠী হলো",
+        "tier_is": "স্তর হলো",
+        "branch_is": "শাখা হলো",
+        "programme_is": "প্রোগ্রাম হলো",
+        "purchase_amount_at_least": "অন্তত এই পরিমাণের কেনাকাটা",
+        "days_since_last_purchase_at_least": "শেষ কেনাকাটার পর অন্তত এত দিন",
+        "consent_granted": "এই মাধ্যমে সম্মতি দেওয়া হয়েছে",
+        "delay": "অপেক্ষা করুন",
+        "send_message": "বার্তা পাঠান",
+        "grant_bonus_points": "বোনাস পয়েন্ট দিন",
+        "grant_bonus_stamps": "বোনাস স্ট্যাম্প দিন",
+        "issue_reward": "পুরস্কার ইস্যু করুন",
+        "add_tag": "ট্যাগ যোগ করুন",
+        "remove_tag": "ট্যাগ সরান"
+      },
+      "params": {
+        "segment_is": "গ্রাহকের গোষ্ঠী",
+        "tier_is": "স্তরের রেফারেন্স",
+        "branch_is": "শাখার রেফারেন্স",
+        "programme_is": "প্রোগ্রামের রেফারেন্স",
+        "purchase_amount_at_least": "পরিমাণ",
+        "days_since_last_purchase_at_least": "দিন",
+        "consent_granted": "মাধ্যম",
+        "delay": "মিনিট",
+        "send_message": "মাধ্যম",
+        "grant_bonus_points": "পয়েন্ট",
+        "grant_bonus_stamps": "স্ট্যাম্প",
+        "issue_reward": "পুরস্কারের রেফারেন্স",
+        "add_tag": "ট্যাগ",
+        "remove_tag": "ট্যাগ",
+        "templateId": "টেমপ্লেটের রেফারেন্স"
+      },
+      "channels": {
+        "in_app": "অ্যাপের ভেতর",
+        "push": "পুশ নোটিফিকেশন",
+        "email": "ইমেইল",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "গ্রাহক যোগ দেন",
+        "first_purchase": "প্রথম কেনাকাটা",
+        "qualifying_purchase": "যোগ্য কেনাকাটা",
+        "reward_earned": "পুরস্কার অর্জিত হয়",
+        "reward_redeemed": "পুরস্কার ব্যবহার করা হয়",
+        "tier_changed": "গ্রাহকের স্তর বদলায়",
+        "birthday_approaching": "জন্মদিন কাছে আসছে",
+        "customer_inactive": "গ্রাহক নিষ্ক্রিয় হয়ে যান",
+        "segment_changed": "গ্রাহকের গোষ্ঠী বদলায়",
+        "feedback_submitted": "মতামত জমা দেওয়া হয়",
+        "referral_qualified": "রেফারেল যোগ্যতা পূরণ করে",
+        "scheduled_event": "নির্ধারিত তারিখ"
+      },
+      "errors": {
+        "NO_BUSINESS": "প্রথমে একটি ব্যবসা বেছে নিন।",
+        "UNAVAILABLE": "অটোমেশন উপলভ্য নয়।",
+        "INVALID": "এই অটোমেশনটি বৈধ নয়।",
+        "NOT_ALLOWED": "এটি করার অনুমতি আপনার নেই।",
+        "LOOP": "এতে অটোমেশন নিজেই বারবার চালু হবে।",
+        "CONFIRM_REQUIRED": "প্রথমে নিশ্চিতকরণ বক্সে টিক দিন।",
+        "FAILED": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।"
       }
     }
   },

@@ -2087,6 +2087,69 @@
         "pause": "Jeda alur",
         "archive": "Arsipkan",
         "cancel": "Batalkan eksekusi"
+      },
+      "kinds": {
+        "segment_is": "Segmen pelanggan adalah",
+        "tier_is": "Tingkatnya adalah",
+        "branch_is": "Cabangnya adalah",
+        "programme_is": "Programnya adalah",
+        "purchase_amount_at_least": "Pembelian minimal sebesar",
+        "days_since_last_purchase_at_least": "Setidaknya sekian hari sejak pembelian terakhir",
+        "consent_granted": "Persetujuan diberikan untuk kanal ini",
+        "delay": "Tunggu",
+        "send_message": "Kirim pesan",
+        "grant_bonus_points": "Berikan poin bonus",
+        "grant_bonus_stamps": "Berikan stempel bonus",
+        "issue_reward": "Terbitkan hadiah",
+        "add_tag": "Tambahkan label",
+        "remove_tag": "Hapus label"
+      },
+      "params": {
+        "segment_is": "Segmen pelanggan",
+        "tier_is": "Referensi tingkat",
+        "branch_is": "Referensi cabang",
+        "programme_is": "Referensi program",
+        "purchase_amount_at_least": "Jumlah",
+        "days_since_last_purchase_at_least": "Hari",
+        "consent_granted": "Kanal pesan",
+        "delay": "Menit",
+        "send_message": "Kanal pesan",
+        "grant_bonus_points": "Poin",
+        "grant_bonus_stamps": "Stempel",
+        "issue_reward": "Referensi hadiah",
+        "add_tag": "Label",
+        "remove_tag": "Label",
+        "templateId": "Referensi templat"
+      },
+      "channels": {
+        "in_app": "Dalam aplikasi",
+        "push": "Notifikasi push",
+        "email": "Surel",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Pelanggan bergabung",
+        "first_purchase": "Pembelian pertama",
+        "qualifying_purchase": "Pembelian yang memenuhi syarat",
+        "reward_earned": "Hadiah diperoleh",
+        "reward_redeemed": "Hadiah ditukarkan",
+        "tier_changed": "Tingkat pelanggan berubah",
+        "birthday_approaching": "Ulang tahun sudah dekat",
+        "customer_inactive": "Pelanggan menjadi tidak aktif",
+        "segment_changed": "Segmen pelanggan berubah",
+        "feedback_submitted": "Masukan dikirim",
+        "referral_qualified": "Referal memenuhi syarat",
+        "scheduled_event": "Tanggal terjadwal"
+      },
+      "errors": {
+        "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+        "UNAVAILABLE": "Otomatisasi tidak tersedia.",
+        "INVALID": "Otomatisasi ini tidak valid.",
+        "NOT_ALLOWED": "Anda tidak diizinkan melakukan tindakan ini.",
+        "LOOP": "Ini akan membuat otomatisasi berulang tanpa henti.",
+        "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
+        "FAILED": "Terjadi kesalahan. Coba lagi."
       }
     }
   },

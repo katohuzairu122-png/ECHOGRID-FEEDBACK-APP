@@ -5,6 +5,7 @@ import { sql } from 'drizzle-orm';
 import { users } from './users';
 import { customers } from './customers';
 import { businessPublicProfiles } from './business-profiles';
+import { businessAssets } from './business-assets';
 
 /**
  * NETWORK-01 (development, additive) widened by BCOMM-03: `official` platform posts and `business` posts. A business post
@@ -74,6 +75,8 @@ export const networkPostRevisions = pgTable('network_post_revisions', {
   body: text('body').notNull(),
   linkUrl: text('link_url'),
   contentLocale: text('content_locale').notNull(),
+  /** Optional post image: a READY `post_image` asset of the same business. Part of the content digest when present, and immutable once submitted. */
+  imageAssetId: uuid('image_asset_id').references(() => businessAssets.id, { onDelete: 'restrict' }),
   /** SHA-256 of the canonical NFC text (body, link, locale); recomputed at submission and approval. */
   contentDigest: text('content_digest').notNull(),
   status: text('status').$type<NetworkRevisionStatus>().notNull().default('draft'),

@@ -2087,6 +2087,69 @@
         "pause": "Sitisha kwa muda",
         "archive": "Weka kwenye kumbukumbu",
         "cancel": "Ghairi utekelezaji"
+      },
+      "kinds": {
+        "segment_is": "Kundi la mteja ni",
+        "tier_is": "Daraja ni",
+        "branch_is": "Tawi ni",
+        "programme_is": "Mpango ni",
+        "purchase_amount_at_least": "Ununuzi wa angalau kiasi hiki",
+        "days_since_last_purchase_at_least": "Angalau siku hizi tangu ununuzi wa mwisho",
+        "consent_granted": "Ruhusa imetolewa kwa njia hii",
+        "delay": "Subiri",
+        "send_message": "Tuma ujumbe",
+        "grant_bonus_points": "Toa pointi za ziada",
+        "grant_bonus_stamps": "Toa stempu za ziada",
+        "issue_reward": "Toa zawadi",
+        "add_tag": "Ongeza lebo",
+        "remove_tag": "Ondoa lebo"
+      },
+      "params": {
+        "segment_is": "Kundi la wateja",
+        "tier_is": "Rejeleo la daraja",
+        "branch_is": "Rejeleo la tawi",
+        "programme_is": "Rejeleo la mpango",
+        "purchase_amount_at_least": "Kiasi",
+        "days_since_last_purchase_at_least": "Siku",
+        "consent_granted": "Njia ya ujumbe",
+        "delay": "Dakika",
+        "send_message": "Njia ya ujumbe",
+        "grant_bonus_points": "Pointi",
+        "grant_bonus_stamps": "Stempu",
+        "issue_reward": "Rejeleo la zawadi",
+        "add_tag": "Lebo",
+        "remove_tag": "Lebo",
+        "templateId": "Rejeleo la kiolezo"
+      },
+      "channels": {
+        "in_app": "Ndani ya programu",
+        "push": "Arifa ya moja kwa moja",
+        "email": "Barua pepe",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Mteja anajiunga",
+        "first_purchase": "Ununuzi wa kwanza",
+        "qualifying_purchase": "Ununuzi unaostahiki",
+        "reward_earned": "Zawadi inapatikana kwa kutimiza masharti",
+        "reward_redeemed": "Zawadi inatumiwa",
+        "tier_changed": "Mteja anabadilisha daraja",
+        "birthday_approaching": "Siku ya kuzaliwa inakaribia",
+        "customer_inactive": "Mteja anakuwa asiye na shughuli",
+        "segment_changed": "Mteja anabadilisha kundi",
+        "feedback_submitted": "Maoni yanawasilishwa",
+        "referral_qualified": "Pendekezo la mteja mpya linatimiza masharti",
+        "scheduled_event": "Tarehe iliyopangwa"
+      },
+      "errors": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "UNAVAILABLE": "Otomatiki haipatikani.",
+        "INVALID": "Mchakato huu wa kiotomatiki si halali.",
+        "NOT_ALLOWED": "Huna ruhusa ya kufanya hivyo.",
+        "LOOP": "Hii itafanya otomatiki ijianzishe tena na tena.",
+        "CONFIRM_REQUIRED": "Weka tiki kwenye kisanduku cha uthibitisho kwanza.",
+        "FAILED": "Hitilafu imetokea. Jaribu tena."
       }
     }
   },

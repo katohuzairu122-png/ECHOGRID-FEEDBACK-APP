@@ -35,9 +35,11 @@ const cashierRoleNameCopy = new Set([
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_NAME_CONFLICT',
   'cashier.dashboard.accounts.errors.CASHIER_ROLE_ALTERED',
 ]);
-// Approved feature and service names are invariant, not untranslated interface copy.
+// Approved feature names and channel labels are invariant, not untranslated interface copy.
 const invariantBrandCopy = new Map([
   ['b2b.engagement.whatsapp', 'WhatsApp'],
+  ['loyalty.automationBuilder.channels.whatsapp', 'WhatsApp'],
+  ['loyalty.automationBuilder.channels.sms', 'SMS'],
   ['b2b.dashboard.title', 'Tentaship Business Network'],
   [`${community}.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
@@ -475,12 +477,8 @@ export function readEntryReview() {
     confirmation: messages.loyalty.staff.confirmation,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  }, cardDesigner: messages.loyalty.cardDesigner, automationBuilder: Object.fromEntries([
-    'title', 'subtitle', 'formLabel', 'fields', 'stepsLabel', 'addStep', 'add', 'stepCount',
-    'moveUp', 'moveDown', 'remove', 'saveDraft', 'created', 'messagesNotSent', 'unavailable',
-    'listTitle', 'empty', 'newTitle', 'runsTitle', 'noRuns', 'stepNumber', 'confirm',
-    'groups', 'status', 'runStatus', 'intents',
-  ].map((key) => [key, messages.loyalty.automationBuilder[key]])), programmes: {
+  }, cardDesigner: messages.loyalty.cardDesigner,
+    automationBuilder: messages.loyalty.automationBuilder, programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
     choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,

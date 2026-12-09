@@ -176,7 +176,7 @@ export class NetworkPostService {
   async queue(limit = 50) {
     return this.db.select({
       revisionId: networkPostRevisions.id, postHandle: networkPosts.handle, revisionNo: networkPostRevisions.revisionNo,
-      body: networkPostRevisions.body, linkUrl: networkPostRevisions.linkUrl, contentLocale: networkPostRevisions.contentLocale,
+      body: networkPostRevisions.body, linkUrl: networkPostRevisions.linkUrl, contentLocale: networkPostRevisions.contentLocale, imageAssetId: networkPostRevisions.imageAssetId,
       authorUserId: networkPostRevisions.createdBy, submittedAt: networkPostRevisions.submittedAt,
       contentClass: networkPosts.contentClass,
       /** The owning business's name, so a moderator knows whose post this is (the minimum business context; no contact or customer data). */
@@ -185,6 +185,14 @@ export class NetworkPostService {
       approvals: sql<number>`(select count(*)::int from ${networkRevisionApprovals} a where a.revision_id = ${networkPostRevisions.id})`,
     }).from(networkPostRevisions).innerJoin(networkPosts, eq(networkPosts.id, networkPostRevisions.postId))
       .where(eq(networkPostRevisions.status, 'submitted')).orderBy(asc(networkPostRevisions.submittedAt)).limit(Math.min(Math.max(limit, 1), 200));
+  }
+
+  /** The image of a SUBMITTED revision that is awaiting a decision, with the owning business, for the moderator preview. Null for anything else. */
+  async submittedRevisionImage(revisionId: string): Promise<{ assetId: string; businessId: string } | null> {
+    const [row] = await this.db.select({ assetId: networkPostRevisions.imageAssetId, businessId: networkPosts.businessId })
+      .from(networkPostRevisions).innerJoin(networkPosts, eq(networkPosts.id, networkPostRevisions.postId))
+      .where(and(eq(networkPostRevisions.id, revisionId), eq(networkPostRevisions.status, 'submitted')));
+    return row?.assetId && row.businessId ? { assetId: row.assetId, businessId: row.businessId } : null;
   }
 
   async findByHandle(handle: string): Promise<NetworkPostRow | null> {
@@ -203,7 +211,7 @@ export class NetworkPostService {
 
   private async assertDigest(revision: NetworkRevisionRow) {
     const digest = await computeContentDigest({
-      body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale as 'en',
+      body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale as 'en', imageAssetId: revision.imageAssetId,
     });
     if (digest !== revision.contentDigest) throw new AppError('The content changed after it was prepared.', 409, 'NETWORK_DIGEST_MISMATCH');
   }

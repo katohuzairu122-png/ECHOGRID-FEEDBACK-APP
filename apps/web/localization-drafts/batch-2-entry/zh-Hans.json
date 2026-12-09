@@ -2087,6 +2087,69 @@
         "pause": "暂停",
         "archive": "归档",
         "cancel": "取消运行"
+      },
+      "kinds": {
+        "segment_is": "顾客所属分组为",
+        "tier_is": "等级为",
+        "branch_is": "门店为",
+        "programme_is": "计划为",
+        "purchase_amount_at_least": "消费金额至少为",
+        "days_since_last_purchase_at_least": "距上次消费至少已过",
+        "consent_granted": "此渠道已获同意",
+        "delay": "等待",
+        "send_message": "发送消息",
+        "grant_bonus_points": "发放额外积分",
+        "grant_bonus_stamps": "发放额外印章",
+        "issue_reward": "发放奖励",
+        "add_tag": "添加标签",
+        "remove_tag": "移除标签"
+      },
+      "params": {
+        "segment_is": "顾客分组",
+        "tier_is": "等级引用",
+        "branch_is": "门店引用",
+        "programme_is": "计划引用",
+        "purchase_amount_at_least": "金额",
+        "days_since_last_purchase_at_least": "天数",
+        "consent_granted": "消息渠道",
+        "delay": "分钟",
+        "send_message": "消息渠道",
+        "grant_bonus_points": "积分",
+        "grant_bonus_stamps": "印章",
+        "issue_reward": "奖励引用",
+        "add_tag": "标签",
+        "remove_tag": "标签",
+        "templateId": "模板引用"
+      },
+      "channels": {
+        "in_app": "应用内",
+        "push": "推送通知",
+        "email": "电子邮件",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "顾客加入",
+        "first_purchase": "首次消费",
+        "qualifying_purchase": "符合条件的消费",
+        "reward_earned": "获得奖励",
+        "reward_redeemed": "兑换奖励",
+        "tier_changed": "顾客等级发生变化",
+        "birthday_approaching": "生日即将到来",
+        "customer_inactive": "顾客变为不活跃",
+        "segment_changed": "顾客分组发生变化",
+        "feedback_submitted": "提交了反馈",
+        "referral_qualified": "推荐达到条件",
+        "scheduled_event": "预定日期"
+      },
+      "errors": {
+        "NO_BUSINESS": "请先选择商家。",
+        "UNAVAILABLE": "自动化功能不可用。",
+        "INVALID": "此自动化流程无效。",
+        "NOT_ALLOWED": "你无权执行此操作。",
+        "LOOP": "这样会让自动化流程循环触发。",
+        "CONFIRM_REQUIRED": "请先勾选确认框。",
+        "FAILED": "出现错误，请重试。"
       }
     }
   },

@@ -2087,6 +2087,69 @@
         "pause": "Duraklat",
         "archive": "Arşivle",
         "cancel": "Çalıştırmayı iptal et"
+      },
+      "kinds": {
+        "segment_is": "Müşteri segmenti şu",
+        "tier_is": "Seviye şu",
+        "branch_is": "Şube şu",
+        "programme_is": "Program şu",
+        "purchase_amount_at_least": "En az bu tutarda alışveriş",
+        "days_since_last_purchase_at_least": "Son alışverişten bu yana en az bu kadar gün",
+        "consent_granted": "Bu kanal için onay verildi",
+        "delay": "Bekle",
+        "send_message": "Mesaj gönder",
+        "grant_bonus_points": "Bonus puan ver",
+        "grant_bonus_stamps": "Bonus damga ver",
+        "issue_reward": "Ödül ver",
+        "add_tag": "Etiket ekle",
+        "remove_tag": "Etiketi kaldır"
+      },
+      "params": {
+        "segment_is": "Müşteri segmenti",
+        "tier_is": "Seviye referansı",
+        "branch_is": "Şube referansı",
+        "programme_is": "Program referansı",
+        "purchase_amount_at_least": "Tutar",
+        "days_since_last_purchase_at_least": "Gün",
+        "consent_granted": "İletişim kanalı",
+        "delay": "Dakika",
+        "send_message": "İletişim kanalı",
+        "grant_bonus_points": "Puan",
+        "grant_bonus_stamps": "Damga",
+        "issue_reward": "Ödül referansı",
+        "add_tag": "Etiket",
+        "remove_tag": "Etiket",
+        "templateId": "Şablon referansı"
+      },
+      "channels": {
+        "in_app": "Uygulama içi",
+        "push": "Anlık bildirim",
+        "email": "E-posta",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Müşteri katılır",
+        "first_purchase": "İlk alışveriş",
+        "qualifying_purchase": "Koşulları karşılayan alışveriş",
+        "reward_earned": "Ödül kazanılır",
+        "reward_redeemed": "Ödül kullanılır",
+        "tier_changed": "Müşterinin seviyesi değişir",
+        "birthday_approaching": "Doğum günü yaklaşır",
+        "customer_inactive": "Müşteri pasif hale gelir",
+        "segment_changed": "Müşterinin segmenti değişir",
+        "feedback_submitted": "Geri bildirim gönderilir",
+        "referral_qualified": "Bir yönlendirme koşulları karşılar",
+        "scheduled_event": "Planlanmış tarih"
+      },
+      "errors": {
+        "NO_BUSINESS": "Önce bir işletme seçin.",
+        "UNAVAILABLE": "Otomasyon kullanılamıyor.",
+        "INVALID": "Bu otomasyon geçerli değil.",
+        "NOT_ALLOWED": "Bunu yapma izniniz yok.",
+        "LOOP": "Bu işlem bir otomasyon döngüsü oluşturur.",
+        "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
+        "FAILED": "Bir sorun oluştu. Yeniden deneyin."
       }
     }
   },

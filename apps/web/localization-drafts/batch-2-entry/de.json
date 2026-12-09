@@ -2087,6 +2087,69 @@
         "pause": "Pausieren",
         "archive": "Archivieren",
         "cancel": "Durchlauf abbrechen"
+      },
+      "kinds": {
+        "segment_is": "Kundensegment ist",
+        "tier_is": "Stufe ist",
+        "branch_is": "Filiale ist",
+        "programme_is": "Programm ist",
+        "purchase_amount_at_least": "Einkauf mindestens in dieser Höhe",
+        "days_since_last_purchase_at_least": "Mindestens so viele Tage seit dem letzten Einkauf",
+        "consent_granted": "Einwilligung für diesen Kanal liegt vor",
+        "delay": "Warten",
+        "send_message": "Nachricht senden",
+        "grant_bonus_points": "Bonuspunkte vergeben",
+        "grant_bonus_stamps": "Bonusstempel vergeben",
+        "issue_reward": "Prämie ausstellen",
+        "add_tag": "Schlagwort hinzufügen",
+        "remove_tag": "Schlagwort entfernen"
+      },
+      "params": {
+        "segment_is": "Kundensegment",
+        "tier_is": "Stufenreferenz",
+        "branch_is": "Filialreferenz",
+        "programme_is": "Programmreferenz",
+        "purchase_amount_at_least": "Betrag",
+        "days_since_last_purchase_at_least": "Tage",
+        "consent_granted": "Nachrichtenkanal",
+        "delay": "Minuten",
+        "send_message": "Nachrichtenkanal",
+        "grant_bonus_points": "Punkte",
+        "grant_bonus_stamps": "Stempel",
+        "issue_reward": "Prämienreferenz",
+        "add_tag": "Schlagwort",
+        "remove_tag": "Schlagwort",
+        "templateId": "Vorlagenreferenz"
+      },
+      "channels": {
+        "in_app": "In der App",
+        "push": "Push-Mitteilung",
+        "email": "E-Mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Eine Person tritt bei",
+        "first_purchase": "Erster Einkauf",
+        "qualifying_purchase": "Qualifizierender Einkauf",
+        "reward_earned": "Eine Prämie wird verdient",
+        "reward_redeemed": "Eine Prämie wird eingelöst",
+        "tier_changed": "Eine Person ändert ihre Stufe",
+        "birthday_approaching": "Ein Geburtstag steht bevor",
+        "customer_inactive": "Eine Person wird inaktiv",
+        "segment_changed": "Eine Person wechselt das Kundensegment",
+        "feedback_submitted": "Eine Rückmeldung wird eingereicht",
+        "referral_qualified": "Eine Empfehlung erfüllt die Bedingungen",
+        "scheduled_event": "Geplantes Datum"
+      },
+      "errors": {
+        "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+        "UNAVAILABLE": "Die Automatisierung ist nicht verfügbar.",
+        "INVALID": "Diese Automatisierung ist ungültig.",
+        "NOT_ALLOWED": "Sie haben dafür keine Berechtigung.",
+        "LOOP": "Dadurch entstünde eine Automatisierungsschleife.",
+        "CONFIRM_REQUIRED": "Aktivieren Sie zuerst das Bestätigungsfeld.",
+        "FAILED": "Etwas ist schiefgegangen. Versuchen Sie es erneut."
       }
     }
   },

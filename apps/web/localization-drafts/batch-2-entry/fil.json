@@ -2087,6 +2087,69 @@
         "pause": "I-pause",
         "archive": "I-archive",
         "cancel": "Kanselahin ang pagpapatakbo"
+      },
+      "kinds": {
+        "segment_is": "Ito ang segment ng customer",
+        "tier_is": "Ito ang antas",
+        "branch_is": "Ito ang sangay",
+        "programme_is": "Ito ang programa",
+        "purchase_amount_at_least": "Bumili nang hindi bababa sa halagang ito",
+        "days_since_last_purchase_at_least": "Hindi bababa sa ganitong bilang ng araw mula sa huling pagbili",
+        "consent_granted": "May pahintulot para sa paraang ito",
+        "delay": "Maghintay",
+        "send_message": "Magpadala ng mensahe",
+        "grant_bonus_points": "Magbigay ng bonus na puntos",
+        "grant_bonus_stamps": "Magbigay ng bonus na stamp",
+        "issue_reward": "Mag-isyu ng gantimpala",
+        "add_tag": "Magdagdag ng tag",
+        "remove_tag": "Alisin ang tag"
+      },
+      "params": {
+        "segment_is": "Grupo ng customer",
+        "tier_is": "Sanggunian ng antas",
+        "branch_is": "Sanggunian ng sangay",
+        "programme_is": "Sanggunian ng programa",
+        "purchase_amount_at_least": "Halaga",
+        "days_since_last_purchase_at_least": "Mga araw",
+        "consent_granted": "Paraan ng pagpapadala",
+        "delay": "Mga minuto",
+        "send_message": "Paraan ng pagpapadala",
+        "grant_bonus_points": "Mga puntos",
+        "grant_bonus_stamps": "Mga stamp",
+        "issue_reward": "Sanggunian ng gantimpala",
+        "add_tag": "Tag ng customer",
+        "remove_tag": "Tag ng customer",
+        "templateId": "Sanggunian ng template"
+      },
+      "channels": {
+        "in_app": "Sa loob ng app",
+        "push": "Push na abiso",
+        "email": "E-mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "May sumaling customer",
+        "first_purchase": "Unang pagbili",
+        "qualifying_purchase": "Pagbiling pasok sa mga kondisyon",
+        "reward_earned": "Nakamit ang gantimpala",
+        "reward_redeemed": "Natubos ang gantimpala",
+        "tier_changed": "Nagbago ang antas ng customer",
+        "birthday_approaching": "Malapit na ang kaarawan",
+        "customer_inactive": "Naging hindi aktibo ang customer",
+        "segment_changed": "Lumipat ng segment ang customer",
+        "feedback_submitted": "May isinumiteng puna",
+        "referral_qualified": "Kwalipikado ang referral",
+        "scheduled_event": "Nakatakdang petsa"
+      },
+      "errors": {
+        "NO_BUSINESS": "Pumili muna ng negosyo.",
+        "UNAVAILABLE": "Hindi available ang automation.",
+        "INVALID": "Hindi valid ang automation na ito.",
+        "NOT_ALLOWED": "Wala kang pahintulot na gawin ito.",
+        "LOOP": "Magiging sanhi ito ng paulit-ulit na pagtakbo ng automation.",
+        "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+        "FAILED": "May nangyaring mali. Subukan ulit."
       }
     }
   },

@@ -2087,6 +2087,69 @@
         "pause": "Colocar em pausa",
         "archive": "Arquivar",
         "cancel": "Cancelar execução"
+      },
+      "kinds": {
+        "segment_is": "O segmento do cliente é",
+        "tier_is": "O nível é",
+        "branch_is": "A filial é",
+        "programme_is": "O programa é",
+        "purchase_amount_at_least": "Compra de valor igual ou superior a",
+        "days_since_last_purchase_at_least": "Dias desde a última compra, no mínimo",
+        "consent_granted": "Consentimento dado para este canal",
+        "delay": "Aguardar",
+        "send_message": "Enviar mensagem",
+        "grant_bonus_points": "Atribuir pontos de bónus",
+        "grant_bonus_stamps": "Atribuir carimbos de bónus",
+        "issue_reward": "Emitir recompensa",
+        "add_tag": "Adicionar etiqueta",
+        "remove_tag": "Remover etiqueta"
+      },
+      "params": {
+        "segment_is": "Segmento de clientes",
+        "tier_is": "Referência do nível",
+        "branch_is": "Referência da filial",
+        "programme_is": "Referência do programa",
+        "purchase_amount_at_least": "Montante",
+        "days_since_last_purchase_at_least": "Dias",
+        "consent_granted": "Canal de comunicação",
+        "delay": "Minutos",
+        "send_message": "Canal de comunicação",
+        "grant_bonus_points": "Pontos",
+        "grant_bonus_stamps": "Carimbos",
+        "issue_reward": "Referência da recompensa",
+        "add_tag": "Etiqueta",
+        "remove_tag": "Etiqueta",
+        "templateId": "Referência do modelo"
+      },
+      "channels": {
+        "in_app": "Na aplicação",
+        "push": "Notificação push",
+        "email": "E-mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Um cliente adere",
+        "first_purchase": "Primeira compra",
+        "qualifying_purchase": "Compra elegível",
+        "reward_earned": "Uma recompensa é obtida",
+        "reward_redeemed": "Uma recompensa é resgatada",
+        "tier_changed": "Um cliente muda de nível",
+        "birthday_approaching": "Aproxima-se um aniversário",
+        "customer_inactive": "Um cliente torna-se inativo",
+        "segment_changed": "Um cliente muda de segmento",
+        "feedback_submitted": "É enviado feedback",
+        "referral_qualified": "Uma recomendação cumpre os critérios",
+        "scheduled_event": "Data agendada"
+      },
+      "errors": {
+        "NO_BUSINESS": "Escolha primeiro um negócio.",
+        "UNAVAILABLE": "A automatização não está disponível.",
+        "INVALID": "Esta automatização não é válida.",
+        "NOT_ALLOWED": "Não tem autorização para o fazer.",
+        "LOOP": "Isto criaria um ciclo de automatização.",
+        "CONFIRM_REQUIRED": "Assinale primeiro a caixa de confirmação.",
+        "FAILED": "Ocorreu um erro. Tente novamente."
       }
     }
   },

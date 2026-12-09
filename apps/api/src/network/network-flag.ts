@@ -21,6 +21,15 @@ export function isBusinessPublishingEnabled(env: { NETWORK_BUSINESS_PUBLISHING_E
  * and of the Feed flag (the Feed itself still needs NETWORK_FEED_ENABLED); exact "true" only. Closing it removes business posts from
  * customer reads at once while every post, revision and audit record stays.
  */
+/**
+ * CP2-05: Community post pictures are their OWN control, independent of publishing, distribution and the Feed. Exact "true" only; absent (the default in every
+ * environment, deliberately NOT set in wrangler [vars]) means closed. Closed: no upload or preview route, no picture may be attached to a post, no
+ * `imageHandle` in the Feed and no customer image route. Text posts are unaffected. Existing rows and stored objects are never touched by toggling it.
+ */
+export function isPostImagesEnabled(env: { COMMUNITY_POST_IMAGES_ENABLED?: string | undefined }): boolean {
+  return env.COMMUNITY_POST_IMAGES_ENABLED === 'true';
+}
+
 export function isBusinessDistributionEnabled(env: { NETWORK_BUSINESS_DISTRIBUTION_ENABLED?: string | undefined }): boolean {
   return env.NETWORK_BUSINESS_DISTRIBUTION_ENABLED === 'true';
 }

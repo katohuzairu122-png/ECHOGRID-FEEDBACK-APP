@@ -2087,6 +2087,69 @@
         "pause": "Yimiriza okumala akaseera",
         "archive": "Tereka mu byakale",
         "cancel": "Sazaamu okukola omulimu"
+      },
+      "kinds": {
+        "segment_is": "Ekibinja ky’omugula kiri",
+        "tier_is": "Omutendera guli",
+        "branch_is": "Ettabi liri",
+        "programme_is": "Pulogulaamu eri",
+        "purchase_amount_at_least": "Omuwendo ogwasasulwa tegukka wansi wa",
+        "days_since_last_purchase_at_least": "Ennaku okuva ku kugula okw’enkomerero tezikka wansi wa",
+        "consent_granted": "Olukusa luweereddwa ku mukutu guno",
+        "delay": "Linda",
+        "send_message": "Weereza obubaka",
+        "grant_bonus_points": "Waayo obubonero obw’okwongerako",
+        "grant_bonus_stamps": "Waayo sitampu ez’okwongerako",
+        "issue_reward": "Waayo ekirabo",
+        "add_tag": "Gattako akabonero",
+        "remove_tag": "Ggyawo akabonero"
+      },
+      "params": {
+        "segment_is": "Ekibinja ky’abaguzi",
+        "tier_is": "Ekiraga omutendera",
+        "branch_is": "Ekiraga ettabi",
+        "programme_is": "Ekiraga pulogulaamu",
+        "purchase_amount_at_least": "Omuwendo",
+        "days_since_last_purchase_at_least": "Ennaku",
+        "consent_granted": "Omukutu gw’obubaka",
+        "delay": "Eddakiika",
+        "send_message": "Omukutu gw’obubaka",
+        "grant_bonus_points": "Obubonero",
+        "grant_bonus_stamps": "Sitampu",
+        "issue_reward": "Ekiraga ekirabo",
+        "add_tag": "Akabonero akagattibwako",
+        "remove_tag": "Akabonero akagattibwako",
+        "templateId": "Ekiraga enkola ey’okutandikirako"
+      },
+      "channels": {
+        "in_app": "Mu pulogulaamu",
+        "push": "Okumanyisa ku kyuma",
+        "email": "Emeyili",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Omugula yeegatta",
+        "first_purchase": "Okugula okusooka",
+        "qualifying_purchase": "Okugula okutuukiriza obukwakkulizo",
+        "reward_earned": "Omugula afunye ekirabo",
+        "reward_redeemed": "Ekirabo kikozeseddwa",
+        "tier_changed": "Omugula akyusa omutendera",
+        "birthday_approaching": "Olunaku lw’amazaalibwa lusemberera",
+        "customer_inactive": "Omugula aba nga takyenyigira",
+        "segment_changed": "Omugula akyusa ekibinja",
+        "feedback_submitted": "Endowooza eweerezeddwa",
+        "referral_qualified": "Okuyita omugula omupya kutuukiriza obukwakkulizo",
+        "scheduled_event": "Olunaku olutegekeddwa"
+      },
+      "errors": {
+        "NO_BUSINESS": "Sooka olonde bizinensi.",
+        "UNAVAILABLE": "Emirimu egy’otomaati tegiriwo.",
+        "INVALID": "Omulimu guno ogw’otomaati tegukkirizibwa.",
+        "NOT_ALLOWED": "Tolina lukusa kukikola.",
+        "LOOP": "Kino kyandireetera omulimu ogw’otomaati okweddamu okutandika buli mulundi.",
+        "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
+        "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko."
       }
     }
   },

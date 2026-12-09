@@ -2087,6 +2087,69 @@
         "pause": "عارضی طور پر روکیں",
         "archive": "محفوظات میں رکھیں",
         "cancel": "اجرا منسوخ کریں"
+      },
+      "kinds": {
+        "segment_is": "گاہک کا گروہ یہ ہے",
+        "tier_is": "درجہ یہ ہے",
+        "branch_is": "شاخ یہ ہے",
+        "programme_is": "پروگرام یہ ہے",
+        "purchase_amount_at_least": "کم از کم اتنی رقم کی خریداری",
+        "days_since_last_purchase_at_least": "آخری خریداری کے بعد کم از کم اتنے دن",
+        "consent_granted": "اس ذریعے کے لیے اجازت دی گئی ہے",
+        "delay": "انتظار کریں",
+        "send_message": "پیغام بھیجیں",
+        "grant_bonus_points": "اضافی پوائنٹس دیں",
+        "grant_bonus_stamps": "اضافی اسٹیمپ دیں",
+        "issue_reward": "انعام جاری کریں",
+        "add_tag": "ٹیگ لگائیں",
+        "remove_tag": "ٹیگ ہٹائیں"
+      },
+      "params": {
+        "segment_is": "گاہکوں کا گروہ",
+        "tier_is": "درجے کا حوالہ",
+        "branch_is": "شاخ کا حوالہ",
+        "programme_is": "پروگرام کا حوالہ",
+        "purchase_amount_at_least": "رقم",
+        "days_since_last_purchase_at_least": "دن",
+        "consent_granted": "ذریعہ",
+        "delay": "منٹ",
+        "send_message": "ذریعہ",
+        "grant_bonus_points": "پوائنٹس",
+        "grant_bonus_stamps": "اسٹیمپ",
+        "issue_reward": "انعام کا حوالہ",
+        "add_tag": "ٹیگ",
+        "remove_tag": "ٹیگ",
+        "templateId": "ٹیمپلیٹ کا حوالہ"
+      },
+      "channels": {
+        "in_app": "ایپ کے اندر",
+        "push": "پُش اطلاع",
+        "email": "ای میل",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "گاہک شامل ہوتا ہے",
+        "first_purchase": "پہلی خریداری",
+        "qualifying_purchase": "شرائط پوری کرنے والی خریداری",
+        "reward_earned": "انعام حاصل کیا گیا",
+        "reward_redeemed": "انعام استعمال کیا گیا",
+        "tier_changed": "گاہک کا درجہ بدلتا ہے",
+        "birthday_approaching": "سالگرہ قریب ہے",
+        "customer_inactive": "گاہک غیر فعال ہو جاتا ہے",
+        "segment_changed": "گاہک کا گروہ بدلتا ہے",
+        "feedback_submitted": "رائے جمع کرائی گئی",
+        "referral_qualified": "حوالہ شرائط پوری کرتا ہے",
+        "scheduled_event": "مقررہ تاریخ"
+      },
+      "errors": {
+        "NO_BUSINESS": "پہلے کوئی کاروبار منتخب کریں۔",
+        "UNAVAILABLE": "خودکار عمل دستیاب نہیں ہے۔",
+        "INVALID": "یہ خودکار عمل درست نہیں ہے۔",
+        "NOT_ALLOWED": "آپ کو یہ کرنے کی اجازت نہیں ہے۔",
+        "LOOP": "اس سے خودکار عمل بار بار خود کو شروع کرے گا۔",
+        "CONFIRM_REQUIRED": "پہلے تصدیق کے خانے پر نشان لگائیں۔",
+        "FAILED": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
       }
     }
   },
