@@ -103,7 +103,7 @@ export function FeedbackForm({ token, branchName, businessName, submissionKey, f
                           key={value}
                           className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-offset-2 ${
                             feedbackType === value
-                              ? 'border-neutral-900 bg-neutral-900 text-white'
+                              ? 'border-neutral-900 ws-solid'
                               : 'border-neutral-300 bg-white text-neutral-800 hover:border-neutral-500'
                           }`}
                         >

@@ -50,6 +50,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'feedback.staff.ratingOutOf',
   ...['pointsPerCheckinHint', 'checkinDistinct', 'stampThresholdHint', 'requiredPeriodsHint', 'graceHint',
     'bonusValueHint', 'missionDaysHint']
     .map((key) => `loyalty.programmes.form.${key}`),
@@ -77,6 +78,19 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['feedback.submit.thankYouDescription', 'branchName'],
+  ['feedback.staff.newer', 'backArrow'],
+  ['feedback.staff.older', 'forwardArrow'],
+  ['feedback.staff.showingCount', 'countPlural'],
+  ['feedback.staff.ratingOutOf', ['rating']],
+  ['feedback.staff.selectRowAriaLabel', ['rating', 'date']],
+  ['feedback.staff.selectedCount', 'count'],
+  ['feedback.formBuilder.questionNumber', ['number']],
+  ['feedback.formBuilder.remove', ['number']],
+  ['loyalty.cardDesigner.contrast', ['text', 'accent']],
+  ['loyalty.cardDesigner.starters.use', ['style']],
+  ['loyalty.cardDesigner.previewCount', ['stamps', 'threshold']],
+  ['loyalty.cardDesigner.assets.option', ['kind', 'width', 'height']],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -372,6 +386,22 @@ export function validateDraft(locale, draft, source) {
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
       }
+      if (key === 'loyalty.cardDesigner.assets.hint' &&
+          [original, value].some((text) => !['PNG', 'JPEG', 'WebP'].every((format) => text.includes(format)))) {
+        errors.push(`${locale}:${key}: image format changed`);
+      }
+      if (key === 'loyalty.cardDesigner.assets.option' &&
+          [original, value].some((text) => !text.includes('{width}×{height}'))) {
+        errors.push(`${locale}:${key}: image dimensions changed`);
+      }
+      if (key === 'loyalty.cardDesigner.contrast' &&
+          [original, value].some((text) => !['{text}:1', '{accent}:1'].every((ratio) => text.includes(ratio)))) {
+        errors.push(`${locale}:${key}: contrast ratio changed`);
+      }
+      if (key === 'feedback.staff.multiSelectHint' && [original, value].some((text) =>
+        (text.match(/\bCtrl\/Cmd\b/gu)?.length ?? 0) !== 1)) {
+        errors.push(`${locale}:${key}: keyboard shortcut changed`);
+      }
       const installReferences = deviceReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
@@ -393,7 +423,9 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const scoped = { common: {
+  const scoped = { feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
+    staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
+  }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
   }, auth: {
@@ -441,7 +473,7 @@ export function readEntryReview() {
     confirmation: messages.loyalty.staff.confirmation,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  }, programmes: {
+  }, cardDesigner: messages.loyalty.cardDesigner, programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
     choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,
@@ -575,6 +607,9 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
         .replace('{points}', `<bdi>${escape(new Intl.NumberFormat(locale).format(25))}</bdi>`);
     }
     if (prefix === staffServe) sample = sample.replace('+15551234567', '<bdi dir="ltr">+15551234567</bdi>');
+    if (prefix === 'feedback.staff' && key === 'multiSelectHint') {
+      sample = sample.replace('Ctrl/Cmd', '<bdi dir="ltr">Ctrl/Cmd</bdi>');
+    }
     if (contract === 'code') sample = sample.replace('{code}', '<bdi dir="ltr">DEMO482Q</bdi>');
     if (contract === 'digest') sample = sample.replace('{digest}', '<bdi dir="ltr">EXAMPLE-482</bdi>');
     if (contract === 'login') sample = sample.replace('{login}', '<bdi dir="ltr">customer@example.invalid</bdi>');
@@ -582,7 +617,15 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (contract === 'backArrow') sample = `<span aria-hidden="true">${sample[0]}</span>${sample.slice(1)}`;
-    if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
+    if (prefix === 'loyalty.cardDesigner' && key === 'contrast') {
+      sample = sample.replace('{text}:1', '<bdi dir="ltr">7.2:1</bdi>')
+        .replace('{accent}:1', '<bdi dir="ltr">4.8:1</bdi>');
+    } else if (prefix === 'loyalty.cardDesigner' && key === 'assets.option') {
+      sample = sample.replace('{kind}', `<bdi>${escape(messages.assets.kinds.card_logo)}</bdi>`)
+        .replace('{width}×{height}', '<bdi dir="ltr">640×480</bdi>');
+    } else if (prefix === 'loyalty.cardDesigner' && key === 'starters.use') {
+      sample = sample.replace('{style}', `<bdi>${escape(messages.starters.styles.classic)}</bdi>`);
+    } else if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
       const clock = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
@@ -605,11 +648,15 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        n: 2, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        n: 2, number: 2, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15' };
+        if (prefix === 'feedback.staff' && arg === 'date') {
+          labels.date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
+            .format(new Date('2030-01-15T00:00:00Z'));
+        }
         const example = key === 'social.post.sharedBy' && prefix === community
           ? (arg === 'author' ? 'Jordan Example' : 'Casey Example')
           : (labels[arg] ?? fmt.format(values[arg]));
@@ -792,6 +839,10 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.programmes.history, 'loyalty.programmes.history', 'data-loyalty-programme-history-copy', draft.loyalty.programmes.history.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.programmes.form, 'loyalty.programmes.form', 'data-loyalty-programme-form-copy', draft.loyalty.programmes.form.chooseReward, locale)}
       <hr>${renderReviewCopy(draft.loyalty.programmes.templates, 'loyalty.programmes.templates', 'data-loyalty-programme-template-copy', draft.loyalty.programmes.templates.title, locale)}
+      <hr>${renderReviewCopy({ submit: draft.feedback.submit, notFound: draft.feedback.notFound }, 'feedback', 'data-public-feedback-copy', draft.feedback.submit.heading, locale)}
+      <hr>${renderReviewCopy(draft.feedback.staff, 'feedback.staff', 'data-staff-feedback-copy', draft.feedback.staff.title, locale)}
+      <hr>${renderReviewCopy(draft.feedback.formBuilder, 'feedback.formBuilder', 'data-feedback-form-builder-copy', draft.feedback.formBuilder.name, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.cardDesigner, 'loyalty.cardDesigner', 'data-loyalty-card-designer-copy', draft.loyalty.cardDesigner.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

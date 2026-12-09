@@ -1896,6 +1896,146 @@
           "FAILED": "Bir sorun oluştu. Tekrar deneyin."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Kart tasarımı",
+      "subtitle": "Sadakat kartınızın görünümünü tasarlayın. Yalnızca görünüm değişir; puanlar, ödüller ve kurallar değişmez.",
+      "formLabel": "Kart tasarım formu",
+      "previewLabel": "Kart önizlemesi",
+      "fields": {
+        "name": "Program adı",
+        "backgroundColor": "Arka plan",
+        "textColor": "Metin rengi",
+        "accentColor": "Vurgu rengi",
+        "stampIcon": "Damga simgesi",
+        "progressStyle": "İlerleme stili",
+        "show": "Kartta göster",
+        "showTier": "Seviye",
+        "showRewardAvailability": "Ödülün kullanılabilirliği",
+        "showQr": "QR kodu",
+        "terms": "Program koşulları",
+        "layout": "Yerleşim",
+        "typography": "Yazı stili",
+        "previewState": "Önizleme durumu"
+      },
+      "actions": {
+        "check": "Tasarımı kontrol et",
+        "save": "Taslağı kaydet",
+        "publish": "Yayımla",
+        "archive": "Yayımlanan tasarımı arşivle"
+      },
+      "confirm": "Müşterinin gördüğü kartta bu değişikliği onaylıyorum.",
+      "contrast": "Okunabilirlik uygun. Metin kontrastı {text}:1, vurgu kontrastı {accent}:1.",
+      "previewName": "Programınız",
+      "previewTier": "Seviye: Gümüş",
+      "previewReward": "Ödül mevcut",
+      "previewQr": "QR kodu",
+      "previewNote": "Yalnızca önizleme. Kartı kaydederken ve yayımlarken yeniden kontrol edilir.",
+      "noProgramme": "Önce sadakat programı oluşturun, ardından kartını tasarlayın.",
+      "unavailable": "Kart tasarımı henüz işletmeniz için kullanılamıyor.",
+      "errors": {
+        "NO_BUSINESS": "Önce bir işletme seçin.",
+        "UNAVAILABLE": "Kart tasarımı henüz kullanılamıyor.",
+        "INVALID": "Tasarım geçerli değil.",
+        "NOT_ALLOWED": "Bu değişikliği yapamazsınız.",
+        "CONFIRM_REQUIRED": "Devam etmek için onay kutusunu işaretleyin.",
+        "FAILED": "Bir sorun oluştu. Yeniden deneyin."
+      },
+      "saved": {
+        "draft": "Taslak kaydedildi.",
+        "published": "Tasarım yayımlandı.",
+        "archived": "Tasarım arşivlendi."
+      },
+      "styles": {
+        "stamps_grid": "Damga ızgarası",
+        "progress_bar": "İlerleme çubuğu",
+        "ring": "Halka"
+      },
+      "icons": {
+        "star": "Yıldız",
+        "heart": "Kalp",
+        "coffee": "Kahve",
+        "scissors": "Makas",
+        "dumbbell": "Dambıl",
+        "cutlery": "Çatal bıçak",
+        "bag": "Çanta",
+        "gift": "Hediye",
+        "check": "Onay işareti",
+        "crown": "Taç"
+      },
+      "starters": {
+        "title": "Şablonla başlayın",
+        "hint": "Program türünüz için düzenlenebilir beş başlangıç tasarımı. Birini seçip renkleri, simgeyi, yerleşimi ve metni değiştirin. Kaydet düğmesine basana kadar hiçbir şey kaydedilmez.",
+        "use": "{style} şablonunu kullan",
+        "styles": {
+          "classic": "Klasik",
+          "bold": "Çarpıcı",
+          "soft": "Yumuşak",
+          "fresh": "Ferah",
+          "minimal": "Sade"
+        }
+      },
+      "layouts": {
+        "classic": "Klasik",
+        "banner": "Afişli",
+        "centered": "Ortalanmış",
+        "split": "Bölünmüş",
+        "compact": "Sıkı düzen"
+      },
+      "typography": {
+        "sans": "Sade tırnaksız",
+        "serif": "Klasik tırnaklı",
+        "rounded": "Samimi yuvarlak",
+        "display": "Kalın başlık yazısı"
+      },
+      "previewStates": {
+        "new": "Yeni kart",
+        "in_progress": "Damga toplanıyor",
+        "reward_ready": "Ödül hazır",
+        "redeemed": "Ödül kullanıldı"
+      },
+      "previewCount": "{threshold} damgadan {stamps} tanesi",
+      "poweredBy": "Tentaship altyapısıyla",
+      "stateLabels": {
+        "new": "Damga toplamaya başlayın",
+        "in_progress": "Damgalar toplanıyor",
+        "reward_ready": "Ödül hazır",
+        "redeemed": "Ödül alındı"
+      },
+      "previewRewardSample": "Örnek ödül",
+      "assets": {
+        "title": "Görseller",
+        "hint": "Logonuzu, arka planı ve ürün görselini ekleyin. Yüklediğiniz görsellerden seçin veya yeni bir görsel yükleyin (PNG, JPEG ya da WebP). Görseller müşterilerinizin kartlarında yalnızca yayımladıktan sonra görünür.",
+        "none": "Yok",
+        "unavailable": "Görsel yükleme henüz kullanılamıyor. Renkler, yerleşim ve metin kullanılabilir.",
+        "slots": {
+          "logoAssetId": "İşletme logosu",
+          "backgroundAssetId": "Arka plan",
+          "productAssetId": "Ürün görseli",
+          "earnedStampAssetId": "Damga (kazanılmış)",
+          "unearnedStampAssetId": "Damga (henüz kazanılmamış)"
+        },
+        "kinds": {
+          "card_logo": "İşletme logosu",
+          "card_background": "Arka plan",
+          "reward_image": "Ürün görseli",
+          "card_stamp": "Damga görseli"
+        },
+        "uploadKind": "Görsel türü",
+        "uploadFile": "Görsel seç",
+        "upload": "Yükle",
+        "uploaded": "Görsel yüklendi. Yukarıdan seçin.",
+        "option": "{kind} · boyut: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Önce bir işletme seçin.",
+          "UNAVAILABLE": "Görsel yükleme henüz kullanılamıyor.",
+          "INVALID": "Bu görsel kabul edilemiyor.",
+          "TOO_LARGE": "Bu görsel, bu tür için fazla büyük.",
+          "NO_FILE": "Önce bir görsel seçin.",
+          "FAILED": "Yükleme başarısız oldu. Tekrar deneyin."
+        },
+        "stampHint": "Özel damga için iki görsel gerekir: kazanılmış ve henüz kazanılmamış damga. Bunlardan biri eksikse simgeniz kullanılır."
+      }
     }
   },
   "messaging": {
@@ -2650,6 +2790,163 @@
       "status_resolved": "Çözüldü",
       "status_dismissed": "Reddedildi",
       "status_all": "Tüm durumlar"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Teşekkürler!",
+      "thankYouDescription": "{branchName} için geri bildiriminiz alındı.",
+      "heading": "Ziyaretiniz nasıldı?",
+      "typeLabelOptional": "Konu nedir? (isteğe bağlı)",
+      "moreDisclosure": "Daha fazla ayrıntı (isteğe bağlı)",
+      "typeLabel": "Ne paylaşmak istersiniz?",
+      "typePlaceholder": "Birini seçin",
+      "typeComplaint": "Şikâyet",
+      "typeSuggestion": "Öneri",
+      "typeCompliment": "Övgü",
+      "typeOther": "Diğer",
+      "complaintLabel": "Ne ters gitti?",
+      "complaintPlaceholder": "Ekibin inceleyebilmesi için neler olduğunu anlatın…",
+      "commentLabel": "Yorumlar (isteğe bağlı)",
+      "commentPlaceholder": "Ziyaretiniz hakkında biraz daha bilgi verin…",
+      "suggestionLabel": "Nasıl daha iyi olabiliriz? (isteğe bağlı)",
+      "suggestionPlaceholder": "Uygulanabilir bir öneri paylaşın…",
+      "adviceLabel": "Başka tavsiyeniz var mı? (isteğe bağlı)",
+      "advicePlaceholder": "Ekibin bilmesini istediğiniz başka bir şey…",
+      "contactDisclosure": "İletişim bilgilerinizi paylaşın (isteğe bağlı)",
+      "nameLabel": "Ad",
+      "emailLabel": "E-posta",
+      "phoneLabel": "Telefon",
+      "continue": "Devam et",
+      "continuing": "Devam ediliyor…",
+      "skip": "Atla",
+      "submitting": "Gönderiliyor…",
+      "submit": "Geri bildirim gönder"
+    },
+    "notFound": {
+      "title": "Bu bağlantı geçerli değil",
+      "description": "Geri bildirim kodunun süresi dolmuş veya kod değiştirilmiş olabilir. Bir çalışandan güncel kodu isteyin ya da yeniden taramayı deneyin."
+    },
+    "staff": {
+      "title": "Geri bildirim",
+      "emptyTitle": "Henüz geri bildirim yok",
+      "emptyDescription": "Şubenin QR koduyla gönderilen geri bildirimler burada görünür.",
+      "statusNew": "Yeni",
+      "statusReviewed": "İncelendi",
+      "unknownBranch": "Bilinmeyen şube",
+      "newer": "← Daha yeni",
+      "older": "Daha eski →",
+      "markReviewed": "İncelendi olarak işaretle",
+      "working": "İşlem sürüyor…",
+      "delete": "Sil",
+      "deleteConfirm": "Bu geri bildirim silinsin mi? Bu işlem geri alınamaz.",
+      "deleteFailedAlert": "Bu geri bildirim silinemedi. Tekrar deneyin.",
+      "allBranches": "Tüm şubeler",
+      "filterAriaLabel": "Şubeye göre filtrele",
+      "analysisPending": "Analiz bekleniyor",
+      "analysisFailed": "Analiz başarısız",
+      "fieldUrgency": "Aciliyet:",
+      "fieldSentiment": "Duygu:",
+      "fieldStatus": "Durum:",
+      "fieldCategory": "Kategori:",
+      "showingCount": "{count, plural, one {Bu sayfada # geri bildirim} other {Bu sayfada # geri bildirim}}",
+      "branchLabel": "Şube",
+      "manageForms": "Formları yönet",
+      "noResultsTitle": "Bu filtrelere uyan geri bildirim yok",
+      "noResultsDescription": "Başka bir kayıtlı görünüm deneyin veya filtreleri temizleyin.",
+      "unavailableTitle": "Geri bildirimler yüklenemedi",
+      "unavailableDescription": "Bu gelen kutusu yüklenirken sorun oluştu. Hiçbir şey değişmedi. Tekrar deneyin.",
+      "forbiddenTitle": "Mevcut erişiminizle geri bildirimleri görüntüleyemezsiniz",
+      "forbiddenDescription": "İşletme sahibinden rolünüzü veya şube erişiminizi gözden geçirmesini isteyin.",
+      "retry": "Tekrar deneyin",
+      "loadingLabel": "Geri bildirimler yükleniyor",
+      "ratingOutOf": "5 üzerinden {rating}",
+      "savedViews": {
+        "all": "Tümü",
+        "critical_now": "Şu an kritik",
+        "high_priority_unresolved": "Yüksek öncelikli",
+        "negative_unresolved": "Olumsuz",
+        "follow_up_required": "Takip gerekiyor",
+        "unclassified": "Sınıflandırılmamış",
+        "recently_resolved": "Yakın zamanda çözülenler",
+        "positive_feedback": "Olumlu",
+        "suspected_fraud": "Dolandırıcılık şüphesi"
+      },
+      "searchLabel": "Yorumlarda ara",
+      "searchPlaceholder": "Geri bildirim metninde ara...",
+      "search": "Ara",
+      "savedViewLabel": "Görünüm",
+      "allCategories": "Tüm kategoriler",
+      "allUrgencies": "Tüm aciliyet düzeyleri",
+      "categoryFilterLabel": "Kategori",
+      "urgencyFilterLabel": "Aciliyet",
+      "multiSelectHint": "Birden çok seçim için Ctrl/Cmd tuşunu basılı tutun",
+      "clearFilters": "Filtreleri temizle",
+      "savedViewsLabel": "Kayıtlı görünümler",
+      "filtersLabel": "Arama ve filtreler",
+      "urgency": {
+        "P0_CRITICAL": "Kritik",
+        "P1_HIGH": "Yüksek",
+        "P2_NORMAL": "Normal düzey",
+        "P3_LOW": "Düşük"
+      },
+      "categories": {
+        "product_quality": "Ürün kalitesi",
+        "service_quality": "Hizmet kalitesi",
+        "staff_conduct": "Personel davranışı",
+        "cleanliness": "Temizlik",
+        "waiting_time": "Bekleme süresi",
+        "pricing": "Fiyatlandırma",
+        "payment": "Ödeme",
+        "delivery": "Teslimat",
+        "safety": "Güvenlik",
+        "accessibility": "Erişilebilirlik",
+        "facilities": "Tesisler",
+        "loyalty_or_reward": "Sadakat veya ödül",
+        "complaint": "Şikâyet",
+        "compliment": "Övgü",
+        "suggestion": "Öneri",
+        "other": "Diğer"
+      },
+      "sentiment": {
+        "very_negative": "Çok olumsuz",
+        "negative": "Olumsuz",
+        "neutral": "Nötr",
+        "positive": "Olumlu",
+        "very_positive": "Çok olumlu"
+      },
+      "selectAllAriaLabel": "Bu sayfadaki tüm geri bildirimleri seç",
+      "selectRowAriaLabel": "Geri bildirimi seç, {rating} yıldız, {date}",
+      "selectedCount": "{count} seçildi",
+      "bulkAssignToMe": "Seçilenleri bana ata",
+      "bulkMarkReviewed": "Seçilenleri incelendi olarak işaretle",
+      "clearSelection": "Seçimi kaldır",
+      "assignedToMe": "Size atandı",
+      "assigned": "Atandı"
+    },
+    "formBuilder": {
+      "name": "Form adı",
+      "questionNumber": "Soru {number}",
+      "question": "Soru metni",
+      "settings": "Soru ayarları",
+      "key": "Soru anahtarı",
+      "type": "Yanıt türü",
+      "required": "Zorunlu",
+      "options": "Seçenekler (virgülle ayırın)",
+      "remove": "{number} numaralı soruyu kaldır",
+      "invalid": "Form adını ve soru ayarlarını kontrol edin. Her soru anahtarı geçerli ve benzersiz olmalıdır. Seçimli sorular için seçenek ekleyin.",
+      "add": "Soru ekle",
+      "publishing": "Yayımlanıyor…",
+      "publishVersion": "Yeni sürümü yayımla",
+      "publish": "Formu yayımla",
+      "types": {
+        "text": "Kısa metin",
+        "textarea": "Uzun metin",
+        "rating": "Puanlama",
+        "single_choice": "Tek seçim",
+        "multi_choice": "Çoklu seçim",
+        "boolean": "Evet veya hayır"
+      }
     }
   }
 }

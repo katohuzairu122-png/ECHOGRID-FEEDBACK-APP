@@ -1896,6 +1896,146 @@
           "FAILED": "出现了问题，请重试。"
         }
       }
+    },
+    "cardDesigner": {
+      "title": "卡片设计",
+      "subtitle": "设置会员卡的外观。此操作只改变外观，不会更改积分、奖励或规则。",
+      "formLabel": "卡片设计表单",
+      "previewLabel": "卡片预览",
+      "fields": {
+        "name": "计划名称",
+        "backgroundColor": "背景",
+        "textColor": "文字颜色",
+        "accentColor": "强调色",
+        "stampIcon": "印章图标",
+        "progressStyle": "进度样式",
+        "show": "在卡片上显示",
+        "showTier": "等级",
+        "showRewardAvailability": "奖励是否可用",
+        "showQr": "二维码",
+        "terms": "计划条款",
+        "layout": "布局",
+        "typography": "字体样式",
+        "previewState": "预览状态"
+      },
+      "actions": {
+        "check": "检查设计",
+        "save": "保存草稿",
+        "publish": "发布",
+        "archive": "归档已发布的设计"
+      },
+      "confirm": "我确认对顾客看到的卡片作此更改。",
+      "contrast": "可读性良好。文字对比度为 {text}:1，强调色对比度为 {accent}:1。",
+      "previewName": "你的计划",
+      "previewTier": "等级：银级",
+      "previewReward": "奖励可用",
+      "previewQr": "二维码",
+      "previewNote": "仅供预览。保存和发布时会重新检查卡片。",
+      "noProgramme": "请先创建会员计划，再设计它的卡片。",
+      "unavailable": "你的商家暂不能使用卡片设计功能。",
+      "errors": {
+        "NO_BUSINESS": "请先选择商家。",
+        "UNAVAILABLE": "卡片设计功能暂不可用。",
+        "INVALID": "设计无效。",
+        "NOT_ALLOWED": "你无权进行此更改。",
+        "CONFIRM_REQUIRED": "请勾选确认框以继续。",
+        "FAILED": "出现错误，请重试。"
+      },
+      "saved": {
+        "draft": "草稿已保存。",
+        "published": "设计已发布。",
+        "archived": "设计已归档。"
+      },
+      "styles": {
+        "stamps_grid": "印章网格",
+        "progress_bar": "进度条",
+        "ring": "环形"
+      },
+      "icons": {
+        "star": "星星",
+        "heart": "爱心",
+        "coffee": "咖啡",
+        "scissors": "剪刀",
+        "dumbbell": "哑铃",
+        "cutlery": "刀叉",
+        "bag": "包袋",
+        "gift": "礼物",
+        "check": "对勾",
+        "crown": "皇冠"
+      },
+      "starters": {
+        "title": "从模板开始",
+        "hint": "针对你的计划类型提供五款可编辑的初始样式。选一款，再调整配色、图标、布局和文案。点击“保存”前不会保存任何内容。",
+        "use": "使用“{style}”模板",
+        "styles": {
+          "classic": "经典",
+          "bold": "醒目",
+          "soft": "柔和",
+          "fresh": "清新",
+          "minimal": "极简"
+        }
+      },
+      "layouts": {
+        "classic": "经典",
+        "banner": "横幅",
+        "centered": "居中",
+        "split": "分栏",
+        "compact": "紧凑"
+      },
+      "typography": {
+        "sans": "简洁无衬线",
+        "serif": "经典衬线",
+        "rounded": "亲切圆体",
+        "display": "醒目粗体标题"
+      },
+      "previewStates": {
+        "new": "新卡",
+        "in_progress": "进行中",
+        "reward_ready": "奖励可领取",
+        "redeemed": "已兑换"
+      },
+      "previewCount": "已集 {stamps} 枚，共需 {threshold} 枚印章",
+      "poweredBy": "由 Tentaship 提供支持",
+      "stateLabels": {
+        "new": "开始集印章",
+        "in_progress": "正在集印章",
+        "reward_ready": "奖励可领取",
+        "redeemed": "奖励已收到"
+      },
+      "previewRewardSample": "示例奖励",
+      "assets": {
+        "title": "图片",
+        "hint": "添加你的商家标志、背景和产品图片。可以选择已上传的图片，也可以上传新图片（PNG、JPEG 或 WebP）。图片只有在发布设计后才会出现在顾客的卡片上。",
+        "none": "无",
+        "unavailable": "图片上传暂不可用。配色、布局和文字仍可使用。",
+        "slots": {
+          "logoAssetId": "商家标志",
+          "backgroundAssetId": "背景",
+          "productAssetId": "产品图片",
+          "earnedStampAssetId": "印章（已获得）",
+          "unearnedStampAssetId": "印章（尚未获得）"
+        },
+        "kinds": {
+          "card_logo": "商家标志",
+          "card_background": "背景",
+          "reward_image": "产品图片",
+          "card_stamp": "印章图片"
+        },
+        "uploadKind": "图片类型",
+        "uploadFile": "选择图片",
+        "upload": "上传",
+        "uploaded": "图片已上传，请在上方选用。",
+        "option": "{kind} · 尺寸: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "图片上传暂不可用。",
+          "INVALID": "无法接受此图片。",
+          "TOO_LARGE": "图片大小超出此类型的限制。",
+          "NO_FILE": "请先选择图片。",
+          "FAILED": "上传失败，请重试。"
+        },
+        "stampHint": "自定义印章需要两张图片，分别表示已获得和尚未获得。缺少任意一张时，将使用你的图标。"
+      }
     }
   },
   "messaging": {
@@ -2650,6 +2790,163 @@
       "status_resolved": "已解决",
       "status_dismissed": "已驳回",
       "status_all": "全部状态"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "谢谢！",
+      "thankYouDescription": "我们已收到您对 {branchName} 的反馈。",
+      "heading": "这次到访体验怎么样？",
+      "typeLabelOptional": "您想反馈什么？（选填）",
+      "moreDisclosure": "更多细节（选填）",
+      "typeLabel": "您想分享什么？",
+      "typePlaceholder": "请选择一项",
+      "typeComplaint": "投诉",
+      "typeSuggestion": "建议",
+      "typeCompliment": "表扬",
+      "typeOther": "其他",
+      "complaintLabel": "哪里出了问题？",
+      "complaintPlaceholder": "请告诉我们发生了什么，以便团队调查…",
+      "commentLabel": "评论（选填）",
+      "commentPlaceholder": "请详细谈谈您的到访体验…",
+      "suggestionLabel": "我们可以如何改进？（选填）",
+      "suggestionPlaceholder": "请提供一条可行的建议…",
+      "adviceLabel": "还有其他建议吗？（选填）",
+      "advicePlaceholder": "还有什么想告诉团队的…",
+      "contactDisclosure": "提供您的联系方式（选填）",
+      "nameLabel": "姓名",
+      "emailLabel": "电子邮箱",
+      "phoneLabel": "电话",
+      "continue": "继续",
+      "continuing": "正在继续…",
+      "skip": "跳过",
+      "submitting": "正在提交…",
+      "submit": "提交反馈"
+    },
+    "notFound": {
+      "title": "此链接无效",
+      "description": "此反馈码可能已过期或被替换。请向工作人员索取当前有效的反馈码，或尝试重新扫描。"
+    },
+    "staff": {
+      "title": "顾客反馈",
+      "emptyTitle": "暂无反馈",
+      "emptyDescription": "顾客通过门店 QR 二维码提交的反馈将显示在这里。",
+      "statusNew": "新反馈",
+      "statusReviewed": "已审阅",
+      "unknownBranch": "未知门店",
+      "newer": "← 较新反馈",
+      "older": "较早反馈 →",
+      "markReviewed": "标记为已审阅",
+      "working": "正在处理…",
+      "delete": "删除",
+      "deleteConfirm": "确定删除此反馈吗？此操作无法撤销。",
+      "deleteFailedAlert": "无法删除此反馈，请重试。",
+      "allBranches": "所有门店",
+      "filterAriaLabel": "按门店筛选",
+      "analysisPending": "待分析",
+      "analysisFailed": "分析失败",
+      "fieldUrgency": "紧急程度：",
+      "fieldSentiment": "情绪倾向：",
+      "fieldStatus": "状态：",
+      "fieldCategory": "类别：",
+      "showingCount": "{count, plural, other {本页有 # 条反馈}}",
+      "branchLabel": "门店",
+      "manageForms": "管理表单",
+      "noResultsTitle": "没有符合这些筛选条件的反馈",
+      "noResultsDescription": "试用其他已保存的视图，或清除筛选条件。",
+      "unavailableTitle": "无法加载反馈",
+      "unavailableDescription": "加载此收件箱时出现问题，未进行任何更改。请重试。",
+      "forbiddenTitle": "当前权限无法查看反馈",
+      "forbiddenDescription": "请让商家所有者检查您的角色或门店访问权限。",
+      "retry": "重试",
+      "loadingLabel": "正在加载反馈",
+      "ratingOutOf": "评分 {rating}（满分 5）",
+      "savedViews": {
+        "all": "全部",
+        "critical_now": "当前紧急",
+        "high_priority_unresolved": "高优先级",
+        "negative_unresolved": "负面",
+        "follow_up_required": "需要跟进",
+        "unclassified": "未分类",
+        "recently_resolved": "最近已解决",
+        "positive_feedback": "正面",
+        "suspected_fraud": "疑似欺诈"
+      },
+      "searchLabel": "搜索评论",
+      "searchPlaceholder": "搜索反馈文本…",
+      "search": "搜索",
+      "savedViewLabel": "视图",
+      "allCategories": "所有类别",
+      "allUrgencies": "所有紧急程度",
+      "categoryFilterLabel": "类别",
+      "urgencyFilterLabel": "紧急程度",
+      "multiSelectHint": "按住 Ctrl/Cmd 可多选",
+      "clearFilters": "清除筛选条件",
+      "savedViewsLabel": "已保存的视图",
+      "filtersLabel": "搜索和筛选",
+      "urgency": {
+        "P0_CRITICAL": "紧急",
+        "P1_HIGH": "高",
+        "P2_NORMAL": "普通",
+        "P3_LOW": "低"
+      },
+      "categories": {
+        "product_quality": "产品质量",
+        "service_quality": "服务质量",
+        "staff_conduct": "员工行为",
+        "cleanliness": "清洁卫生",
+        "waiting_time": "等待时间",
+        "pricing": "定价",
+        "payment": "付款",
+        "delivery": "配送",
+        "safety": "安全",
+        "accessibility": "无障碍",
+        "facilities": "设施",
+        "loyalty_or_reward": "忠诚度或奖励",
+        "complaint": "投诉",
+        "compliment": "表扬",
+        "suggestion": "建议",
+        "other": "其他"
+      },
+      "sentiment": {
+        "very_negative": "非常负面",
+        "negative": "负面",
+        "neutral": "中性",
+        "positive": "正面",
+        "very_positive": "非常正面"
+      },
+      "selectAllAriaLabel": "选择本页的所有反馈",
+      "selectRowAriaLabel": "选择反馈，{rating} 星，{date}",
+      "selectedCount": "已选择 {count} 条",
+      "bulkAssignToMe": "将选中的反馈分配给我",
+      "bulkMarkReviewed": "将选中的反馈标记为已审核",
+      "clearSelection": "清除选择",
+      "assignedToMe": "已分配给你",
+      "assigned": "已分配"
+    },
+    "formBuilder": {
+      "name": "表单名称",
+      "questionNumber": "问题 {number}",
+      "question": "问题文本",
+      "settings": "问题设置",
+      "key": "问题键",
+      "type": "回答类型",
+      "required": "必填",
+      "options": "选项（用英文逗号分隔）",
+      "remove": "移除问题 {number}",
+      "invalid": "请检查表单名称和问题设置。问题键必须有效且唯一，选择题必须提供选项。",
+      "add": "添加问题",
+      "publishing": "正在发布…",
+      "publishVersion": "发布新版本",
+      "publish": "发布表单",
+      "types": {
+        "text": "短文本",
+        "textarea": "长文本",
+        "rating": "评分",
+        "single_choice": "单选",
+        "multi_choice": "多选",
+        "boolean": "是或否"
+      }
     }
   }
 }
