@@ -2002,7 +2002,40 @@
         "reward_ready": "Handa na ang gantimpala",
         "redeemed": "Natanggap na ang gantimpala"
       },
-      "previewRewardSample": "Halimbawang gantimpala"
+      "previewRewardSample": "Halimbawang gantimpala",
+      "assets": {
+        "title": "Mga larawan",
+        "hint": "Idagdag ang logo, background, at larawan ng produkto. Pumili sa mga larawang na-upload mo na o mag-upload ng bago (PNG, JPEG, o WebP). Lalabas lang ang mga larawan sa mga card ng customer kapag na-publish na.",
+        "none": "Walang napili",
+        "unavailable": "Hindi pa puwedeng mag-upload ng larawan. Gumagana pa rin ang mga kulay, ayos, at teksto.",
+        "slots": {
+          "logoAssetId": "Logo ng negosyo",
+          "backgroundAssetId": "Background ng card",
+          "productAssetId": "Larawan ng produkto",
+          "earnedStampAssetId": "Stamp (nakuha na)",
+          "unearnedStampAssetId": "Stamp (hindi pa nakuha)"
+        },
+        "kinds": {
+          "card_logo": "Logo ng negosyo",
+          "card_background": "Background ng card",
+          "reward_image": "Larawan ng produkto",
+          "card_stamp": "Larawan ng stamp"
+        },
+        "uploadKind": "Uri ng larawan",
+        "uploadFile": "Pumili ng larawan",
+        "upload": "Mag-upload",
+        "uploaded": "Na-upload na ang larawan. Piliin ito sa itaas.",
+        "option": "{kind} · sukat: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi pa puwedeng mag-upload ng larawan.",
+          "INVALID": "Hindi maaaring tanggapin ang larawang ito.",
+          "TOO_LARGE": "Masyadong malaki ang larawan para sa uring ito.",
+          "NO_FILE": "Pumili muna ng larawan.",
+          "FAILED": "Hindi na-upload ang larawan. Subukan ulit."
+        },
+        "stampHint": "Kailangan ng dalawang larawan ang sariling stamp: isa para sa nakuha na at isa para sa hindi pa nakuha. Kapag may kulang, ang icon mo ang gagamitin."
+      }
     }
   },
   "messaging": {

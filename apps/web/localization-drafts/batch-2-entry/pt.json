@@ -2002,7 +2002,40 @@
         "reward_ready": "Recompensa pronta",
         "redeemed": "Recompensa recebida"
       },
-      "previewRewardSample": "Recompensa de exemplo"
+      "previewRewardSample": "Recompensa de exemplo",
+      "assets": {
+        "title": "Imagens",
+        "hint": "Adicione o seu logótipo, um fundo e uma imagem de produto. Escolha entre as imagens já carregadas ou carregue uma nova (PNG, JPEG ou WebP). As imagens só aparecem nos cartões dos clientes depois de publicar.",
+        "none": "Nenhuma",
+        "unavailable": "Ainda não é possível carregar imagens. As cores, a disposição e o texto continuam a funcionar.",
+        "slots": {
+          "logoAssetId": "Logótipo",
+          "backgroundAssetId": "Fundo",
+          "productAssetId": "Imagem do produto",
+          "earnedStampAssetId": "Carimbo (obtido)",
+          "unearnedStampAssetId": "Carimbo (ainda não obtido)"
+        },
+        "kinds": {
+          "card_logo": "Logótipo",
+          "card_background": "Fundo",
+          "reward_image": "Imagem do produto",
+          "card_stamp": "Imagem do carimbo"
+        },
+        "uploadKind": "Tipo de imagem",
+        "uploadFile": "Escolher uma imagem",
+        "upload": "Carregar",
+        "uploaded": "Imagem carregada. Selecione-a acima.",
+        "option": "{kind} · dimensões: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Escolha primeiro um negócio.",
+          "UNAVAILABLE": "Ainda não é possível carregar imagens.",
+          "INVALID": "Não é possível aceitar esta imagem.",
+          "TOO_LARGE": "Esta imagem é demasiado grande para este tipo.",
+          "NO_FILE": "Escolha primeiro uma imagem.",
+          "FAILED": "Não foi possível carregar a imagem. Tente novamente."
+        },
+        "stampHint": "Um carimbo personalizado requer duas imagens: uma para carimbos obtidos e outra para os que ainda não foram obtidos. Se alguma faltar, será usado o seu ícone."
+      }
     }
   },
   "messaging": {

@@ -2002,7 +2002,40 @@
         "reward_ready": "Zawadi iko tayari",
         "redeemed": "Zawadi imepokelewa"
       },
-      "previewRewardSample": "Mfano wa zawadi"
+      "previewRewardSample": "Mfano wa zawadi",
+      "assets": {
+        "title": "Picha",
+        "hint": "Ongeza nembo, mandharinyuma na picha ya bidhaa. Chagua picha ulizopakia au pakia mpya (PNG, JPEG au WebP). Picha zitaonekana kwenye kadi za wateja wako baada tu ya kuchapisha.",
+        "none": "Hakuna",
+        "unavailable": "Upakiaji wa picha bado haupatikani. Rangi, mpangilio na maandishi bado vinafanya kazi.",
+        "slots": {
+          "logoAssetId": "Nembo",
+          "backgroundAssetId": "Mandharinyuma",
+          "productAssetId": "Picha ya bidhaa",
+          "earnedStampAssetId": "Stempu (iliyopatikana)",
+          "unearnedStampAssetId": "Stempu (haijapatikana bado)"
+        },
+        "kinds": {
+          "card_logo": "Nembo",
+          "card_background": "Mandharinyuma",
+          "reward_image": "Picha ya bidhaa",
+          "card_stamp": "Picha ya stempu"
+        },
+        "uploadKind": "Aina ya picha",
+        "uploadFile": "Chagua picha",
+        "upload": "Pakia",
+        "uploaded": "Picha imepakiwa. Ichague hapo juu.",
+        "option": "{kind} · vipimo: {width}×{height}",
+        "errors": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Upakiaji wa picha bado haupatikani.",
+          "INVALID": "Picha hii haiwezi kukubaliwa.",
+          "TOO_LARGE": "Picha hii ni kubwa mno kwa aina hii.",
+          "NO_FILE": "Chagua picha kwanza.",
+          "FAILED": "Upakiaji umeshindikana. Jaribu tena."
+        },
+        "stampHint": "Stempu maalum inahitaji picha mbili: ya stempu iliyopatikana na ya stempu ambayo haijapatikana bado. Picha yoyote ikikosekana, ikoni yako itatumika."
+      }
     }
   },
   "messaging": {
