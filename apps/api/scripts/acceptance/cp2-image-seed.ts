@@ -17,7 +17,7 @@ import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
 const url = process.env.DATABASE_URL ?? '';
 if (!/^postgres(ql)?:\/\/[^/]*(localhost|127\.0\.0\.1)/.test(url) && !/host=\/tmp/.test(url)) throw new Error('Refusing to run: DATABASE_URL must be a local disposable database.');
 const [cmd, arg, arg2] = process.argv.slice(2);
-const devVar = (name: string) => readFileSync(new URL('../../.dev.vars', import.meta.url), 'utf8').split('\n').find((l) => l.startsWith(`${name}=`))!.slice(name.length + 1).trim();
+const devVar = (name: string) => readFileSync(new URL('../../.dev.vars', import.meta.url).pathname, 'utf8').split('\n').find((l) => l.startsWith(`${name}=`))!.slice(name.length + 1).trim();
 
 const client = new Client({ connectionString: url });
 await client.connect();
