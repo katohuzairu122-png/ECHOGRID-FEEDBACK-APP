@@ -2329,6 +2329,82 @@
           "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
         }
       }
+    },
+    "purchases": {
+      "title": "Okugula n’okusazaamu ebiwandiiko",
+      "subtitle": "Kebera okugula. Sazaamu ekiwandiiko kyakwo singa ssente zaddizibwa oba okugula kwawandiikibwa mu nsobi. Okusazaamu tekusangula kintu; ebyafaayo bisigala.",
+      "empty": "Tewali kugula kwa kulaga.",
+      "unnamed": "Kasitoma",
+      "review": "Kebera",
+      "details": "Ebikwata ku kugula",
+      "previous": "Ekyayita",
+      "next": "Ekiddako",
+      "reverseTitle": "Sazaamu ekiwandiiko ky’okugula",
+      "back": "Ddayo ku byagulwa",
+      "columns": {
+        "date": "Olunaku",
+        "customer": "Kasitoma",
+        "amount": "Omuwendo gwa ssente",
+        "points": "Obubonero obwafunibwa",
+        "status": "Embeera",
+        "action": "Ekikolwa"
+      },
+      "status": {
+        "confirmed": "Kukakasiddwa",
+        "refunded": "Ssente zaddizibwa",
+        "reversed": "Ekiwandiiko kisaziddwamu"
+      },
+      "filters": {
+        "label": "Sunsula ebyagulwa",
+        "all": "Byonna",
+        "confirmed": "Kukakasiddwa",
+        "reversed": "Ebisaziddwamu (ebyafaayo)"
+      },
+      "detail": {
+        "title": "Okugula okw’olubereberye",
+        "channel": "Omukutu gw’okugula",
+        "pointsEarned": "Obubonero obwafunibwa"
+      },
+      "impact": {
+        "title": "Ekijja okubaawo ng’osazizzaamu ekiwandiiko kino",
+        "points": "{count, plural, one {Ggyako obubonero # ku bubonero bwa kasitoma obusigadde.} other {Ggyako obubonero # ku bubonero bwa kasitoma obusigadde.}}",
+        "shortfall": "{count, plural, one {Tekisoboka kuggyako obubonero # kubanga kasitoma yamala okubukozesa. Obubonero obusigadde tebukkena wansi wa ziro era kino kiwandiikibwa.} other {Tekisoboka kuggyako obubonero # kubanga kasitoma yamala okubukozesa. Obubonero obusigadde tebukkena wansi wa ziro era kino kiwandiikibwa.}}",
+        "noRewards": "Tewali kirabo kyafunibwa kikosebwa.",
+        "revoked": "Ekirabo ekyafunibwa kiggyiddwawo (tekinnakwasibwa kasitoma): {reward}",
+        "alreadyUsed": "Ekirabo kyamala okukwasibwa kasitoma, n’olwekyo kisigala naye: {reward}. Okusazaamu kuno kujja kuteekebwako akabonero k’okwekebejjebwa.",
+        "frozen": "Enkulaakulana mu nteekateeka eyaggyibwako tesobola kukyuka.",
+        "rules": "Amateeka ga nannyini bizinensi: ekirabo ekyamala okuweebwa tekizzibwa, obubonero obusigadde tebukkena wansi wa ziro, era abakozi ba kkawunta tebasobola kusazaamu biwandiiko bya kugula.",
+        "unavailable": "Tetusobodde kubala kijja kukyuka, kale tosobola kusazaamu kiwandiiko kino wano kaakano."
+      },
+      "form": {
+        "title": "Sazaamu ekiwandiiko ky’okugula kuno",
+        "reason": "Ensonga (yeetaagibwa)",
+        "reasonHint": "Obubonero bw’okuwandiika 3 okutuuka ku 200. Ensonga eterekebwa wamu n’okusazaamu.",
+        "confirm": "Ntegedde nti kino kisazaamu ekiwandiiko ky’okugula era tekiyinza kuzzibwayo.",
+        "submit": "Sazaamu ekiwandiiko ky’okugula",
+        "submitting": "Kisazibwamu…"
+      },
+      "result": {
+        "title": "Ekiwandiiko ky’okugula kisaziddwamu",
+        "points": "{count, plural, one {Obuggyiddwako: obubonero #.} other {Obuggyiddwako: obubonero #.}}",
+        "shortfall": "{count, plural, one {Tebwaggyiddwako (byamala okukozesebwa): obubonero #.} other {Tebwaggyiddwako (byamala okukozesebwa): obubonero #.}}",
+        "needsReview": "Kyetaaga okwekebejjebwa: ekirabo kyamala okuweebwa oba obubonero tebwasobodde kuggyibwako."
+      },
+      "reversedRecord": {
+        "title": "Ekiwandiiko ky’okugula kuno kyasazibwamu",
+        "when": "Kyasazibwamu nga {date}.",
+        "final": "Okusazaamu kwa nkomerero era kusigala mu byafaayo. Tekuyinza kuddamu kukolebwa."
+      },
+      "errors": {
+        "NO_BUSINESS": "Sooka olonde bizinensi.",
+        "REASON_REQUIRED": "Wandiika ensonga mu bubonero 3 okutuuka ku 200.",
+        "CONFIRM_REQUIRED": "Teeka akabonero mu kasanduuko k’okukakasa osobole okweyongerayo.",
+        "ALREADY_REVERSED": "Ekiwandiiko ky’okugula kuno kyamala okusazibwamu.",
+        "NOT_FOUND": "Okugula kuno tekuzuuliddwa.",
+        "NOT_ALLOWED": "Tolina lukusa kusazaamu biwandiiko bya kugula.",
+        "CANNOT_REPRODUCE": "Enkulaakulana ya kasitoma ono tesobola kuddamu kubalibwa mu ngeri etali ya kabi, kale ekiwandiiko tekyasazibwamu. Tereeza obubonero ggwe kennyini mu kifo kyakyo.",
+        "FAILED": "Ekiwandiiko ky’okugula tekyasobodde kusazibwamu. Tewali kikyusiddwa. Ddamu ogezeeko."
+      }
     }
   },
   "messaging": {

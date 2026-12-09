@@ -2329,6 +2329,82 @@
           "FAILED": "Terjadi kesalahan. Coba lagi."
         }
       }
+    },
+    "purchases": {
+      "title": "Pembelian dan pembalikan",
+      "subtitle": "Tinjau pembelian dan balikkan catatannya jika dana sudah dikembalikan atau pembelian salah dicatat. Pembalikan tidak menghapus apa pun; riwayat tetap tersimpan.",
+      "empty": "Tidak ada pembelian untuk ditampilkan.",
+      "unnamed": "Pelanggan",
+      "review": "Tinjau",
+      "details": "Rincian",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "reverseTitle": "Balikkan catatan pembelian",
+      "back": "Kembali ke daftar pembelian",
+      "columns": {
+        "date": "Tanggal",
+        "customer": "Pelanggan",
+        "amount": "Jumlah",
+        "points": "Poin yang diperoleh",
+        "status": "Status pembelian",
+        "action": "Tindakan"
+      },
+      "status": {
+        "confirmed": "Dikonfirmasi",
+        "refunded": "Dana dikembalikan",
+        "reversed": "Catatan dibalik"
+      },
+      "filters": {
+        "label": "Saring pembelian",
+        "all": "Semua",
+        "confirmed": "Dikonfirmasi",
+        "reversed": "Dibalik (riwayat)"
+      },
+      "detail": {
+        "title": "Pembelian awal",
+        "channel": "Kanal",
+        "pointsEarned": "Poin yang diperoleh"
+      },
+      "impact": {
+        "title": "Dampak membalikkan catatan pembelian ini",
+        "points": "{count, plural, other {Tarik kembali # poin dari saldo pelanggan.}}",
+        "shortfall": "{count, plural, other {# poin tidak dapat ditarik karena telah digunakan pelanggan. Saldo tidak turun di bawah nol dan hal ini dicatat.}}",
+        "noRewards": "Tidak ada hadiah yang diperoleh yang terdampak.",
+        "revoked": "Hadiah yang diperoleh ditarik (belum diserahkan): {reward}",
+        "alreadyUsed": "Hadiah sudah diserahkan dan tetap menjadi milik pelanggan: {reward}. Pembalikan ini akan ditandai untuk ditinjau.",
+        "frozen": "Progres dalam program yang telah dinonaktifkan tetap tidak berubah.",
+        "rules": "Aturan pemilik bisnis: hadiah yang sudah diserahkan tidak ditarik, saldo poin tidak pernah turun di bawah nol, dan kasir tidak dapat membalikkan catatan pembelian.",
+        "unavailable": "Dampaknya tidak dapat dihitung, jadi catatan pembelian ini belum dapat dibalik dari sini."
+      },
+      "form": {
+        "title": "Balikkan catatan pembelian ini",
+        "reason": "Alasan (wajib)",
+        "reasonHint": "3 sampai 200 karakter. Alasan disimpan bersama catatan pembalikan.",
+        "confirm": "Saya memahami bahwa catatan pembelian akan dibalik dan tindakan ini tidak dapat diurungkan.",
+        "submit": "Balikkan catatan pembelian",
+        "submitting": "Sedang membalikkan catatan…"
+      },
+      "result": {
+        "title": "Catatan pembelian dibalik",
+        "points": "{count, plural, other {Poin yang ditarik: # poin.}}",
+        "shortfall": "{count, plural, other {Tidak dapat ditarik (sudah digunakan): # poin.}}",
+        "needsReview": "Perlu ditinjau: hadiah sudah diserahkan atau poin tidak dapat ditarik."
+      },
+      "reversedRecord": {
+        "title": "Catatan pembelian ini telah dibalik",
+        "when": "Dibalik pada {date}.",
+        "final": "Pembalikan bersifat final dan disimpan dalam riwayat. Tindakan ini tidak dapat diulang."
+      },
+      "errors": {
+        "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+        "REASON_REQUIRED": "Masukkan alasan sepanjang 3 sampai 200 karakter.",
+        "CONFIRM_REQUIRED": "Centang kotak konfirmasi untuk melanjutkan.",
+        "ALREADY_REVERSED": "Catatan pembelian ini sudah dibalik.",
+        "NOT_FOUND": "Pembelian ini tidak ditemukan.",
+        "NOT_ALLOWED": "Anda tidak memiliki izin untuk membalikkan catatan pembelian.",
+        "CANNOT_REPRODUCE": "Progres pelanggan ini tidak dapat dihitung ulang dengan aman, sehingga catatan pembelian tidak dibalik. Sesuaikan poin secara manual sebagai gantinya.",
+        "FAILED": "Catatan pembelian tidak dapat dibalik. Tidak ada yang diubah. Coba lagi."
+      }
     }
   },
   "messaging": {

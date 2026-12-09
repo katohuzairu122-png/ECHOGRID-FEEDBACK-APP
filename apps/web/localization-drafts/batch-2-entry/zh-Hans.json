@@ -2329,6 +2329,82 @@
           "FAILED": "出现问题，请重试。"
         }
       }
+    },
+    "purchases": {
+      "title": "购买记录与冲销",
+      "subtitle": "核查购买记录。如已退款或误记，可冲销该笔记录。冲销不会删除任何内容，历史记录会保留。",
+      "empty": "暂无购买记录。",
+      "unnamed": "客户",
+      "review": "核查",
+      "details": "详情",
+      "previous": "上一页",
+      "next": "下一页",
+      "reverseTitle": "冲销购买记录",
+      "back": "返回购买记录",
+      "columns": {
+        "date": "日期",
+        "customer": "客户",
+        "amount": "金额",
+        "points": "获得的积分",
+        "status": "状态",
+        "action": "操作"
+      },
+      "status": {
+        "confirmed": "已确认",
+        "refunded": "已退款",
+        "reversed": "已冲销"
+      },
+      "filters": {
+        "label": "筛选购买记录",
+        "all": "全部",
+        "confirmed": "已确认",
+        "reversed": "已冲销（历史）"
+      },
+      "detail": {
+        "title": "原购买记录",
+        "channel": "渠道",
+        "pointsEarned": "获得的积分"
+      },
+      "impact": {
+        "title": "冲销此购买记录的影响",
+        "points": "{count, plural, other {从客户余额中扣回 # 积分。}}",
+        "shortfall": "{count, plural, other {客户已花掉 # 积分，因此无法扣回。积分余额最低为零，系统会记录这一情况。}}",
+        "noRewards": "已获得的奖励均不受影响。",
+        "revoked": "已撤回获得的奖励（尚未交付）：{reward}",
+        "alreadyUsed": "奖励已交付，因此仍归客户所有：{reward}。本次冲销将被标记为待核查。",
+        "frozen": "已停用计划中的进度保持不变。",
+        "rules": "商家所有者设定的规则：已交付的奖励不会收回，积分余额不会低于零，收银员不能冲销购买记录。",
+        "unavailable": "无法计算影响，因此暂时不能在此冲销这笔购买记录。"
+      },
+      "form": {
+        "title": "冲销此购买记录",
+        "reason": "原因（必填）",
+        "reasonHint": "3 至 200 个字符。原因将随冲销记录一同保存。",
+        "confirm": "我明白此操作会冲销购买记录且无法撤销。",
+        "submit": "冲销购买记录",
+        "submitting": "正在冲销…"
+      },
+      "result": {
+        "title": "购买记录已冲销",
+        "points": "{count, plural, other {已扣回 # 积分。}}",
+        "shortfall": "{count, plural, other {无法扣回 # 积分（已花掉）。}}",
+        "needsReview": "需要核查：奖励已交付，或积分无法扣回。"
+      },
+      "reversedRecord": {
+        "title": "此购买记录已冲销",
+        "when": "冲销日期：{date}。",
+        "final": "冲销是最终操作，且会保留在历史记录中，不可重复执行。"
+      },
+      "errors": {
+        "NO_BUSINESS": "请先选择商家。",
+        "REASON_REQUIRED": "请输入 3 至 200 个字符的原因。",
+        "CONFIRM_REQUIRED": "请勾选确认框再继续。",
+        "ALREADY_REVERSED": "此购买记录已经冲销。",
+        "NOT_FOUND": "找不到此购买记录。",
+        "NOT_ALLOWED": "您无权冲销购买记录。",
+        "CANNOT_REPRODUCE": "无法安全地重新计算此客户的进度，因此未冲销购买记录。请改为手动调整积分。",
+        "FAILED": "无法冲销购买记录，未进行任何更改。请重试。"
+      }
     }
   },
   "messaging": {

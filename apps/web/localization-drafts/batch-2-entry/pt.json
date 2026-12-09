@@ -2329,6 +2329,82 @@
           "FAILED": "Algo deu errado. Tente novamente."
         }
       }
+    },
+    "purchases": {
+      "title": "Compras e reversões",
+      "subtitle": "Confira a compra e reverta o registro se o valor tiver sido reembolsado ou se ela tiver sido registrada por engano. Reverter não apaga nada: o histórico é mantido.",
+      "empty": "Nenhuma compra para exibir.",
+      "unnamed": "Cliente",
+      "review": "Conferir",
+      "details": "Detalhes",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "reverseTitle": "Reverter uma compra",
+      "back": "Voltar às compras",
+      "columns": {
+        "date": "Data",
+        "customer": "Cliente",
+        "amount": "Valor",
+        "points": "Pontos ganhos",
+        "status": "Situação",
+        "action": "Ação"
+      },
+      "status": {
+        "confirmed": "Confirmada",
+        "refunded": "Reembolsada",
+        "reversed": "Revertida"
+      },
+      "filters": {
+        "label": "Filtrar compras",
+        "all": "Todas",
+        "confirmed": "Confirmada",
+        "reversed": "Revertidas (histórico)"
+      },
+      "detail": {
+        "title": "Compra original",
+        "channel": "Canal",
+        "pointsEarned": "Pontos ganhos"
+      },
+      "impact": {
+        "title": "O que muda ao reverter esta compra",
+        "points": "{count, plural, one {Retirar # ponto do saldo do cliente.} many {Retirar # pontos do saldo do cliente.} other {Retirar # pontos do saldo do cliente.}}",
+        "shortfall": "{count, plural, one {Não é possível retirar # ponto porque o cliente já usou esses pontos. O saldo não fica abaixo de zero e isso é registrado.} many {Não é possível retirar # pontos porque o cliente já usou esses pontos. O saldo não fica abaixo de zero e isso é registrado.} other {Não é possível retirar # pontos porque o cliente já usou esses pontos. O saldo não fica abaixo de zero e isso é registrado.}}",
+        "noRewards": "Nenhuma recompensa ganha é afetada.",
+        "revoked": "Recompensa ganha retirada (ainda não entregue): {reward}",
+        "alreadyUsed": "A recompensa já foi entregue e permanece com o cliente: {reward}. Esta reversão será marcada para análise.",
+        "frozen": "O progresso de um programa desativado permanece inalterado.",
+        "rules": "Regras do proprietário da empresa: uma recompensa já entregue permanece com o cliente, o saldo nunca fica abaixo de zero e operadores de caixa não podem reverter compras.",
+        "unavailable": "Não foi possível calcular o impacto, então esta compra não pode ser revertida por aqui agora."
+      },
+      "form": {
+        "title": "Reverter esta compra",
+        "reason": "Motivo (obrigatório)",
+        "reasonHint": "De 3 a 200 caracteres. O motivo é guardado com a reversão.",
+        "confirm": "Entendo que esta ação reverte a compra e não pode ser desfeita.",
+        "submit": "Reverter compra",
+        "submitting": "Revertendo…"
+      },
+      "result": {
+        "title": "Compra revertida",
+        "points": "{count, plural, one {Retirados do saldo: # ponto.} many {Retirados do saldo: # pontos.} other {Retirados do saldo: # pontos.}}",
+        "shortfall": "{count, plural, one {Não foi possível retirar # ponto: uso anterior.} many {Não foi possível retirar # pontos: uso anterior.} other {Não foi possível retirar # pontos: uso anterior.}}",
+        "needsReview": "Precisa de análise: uma recompensa já foi entregue ou não foi possível recuperar pontos."
+      },
+      "reversedRecord": {
+        "title": "Esta compra foi revertida",
+        "when": "Revertida em {date}.",
+        "final": "A reversão é definitiva, permanece no histórico e não pode ser repetida."
+      },
+      "errors": {
+        "NO_BUSINESS": "Escolha uma empresa primeiro.",
+        "REASON_REQUIRED": "Informe um motivo com 3 a 200 caracteres.",
+        "CONFIRM_REQUIRED": "Marque a caixa de confirmação para continuar.",
+        "ALREADY_REVERSED": "Esta compra já foi revertida.",
+        "NOT_FOUND": "Esta compra não foi encontrada.",
+        "NOT_ALLOWED": "Você não tem permissão para reverter compras.",
+        "CANNOT_REPRODUCE": "O progresso deste cliente não pôde ser recalculado com segurança, então a compra não foi revertida. Em vez disso, ajuste os pontos manualmente.",
+        "FAILED": "Não foi possível reverter a compra. Nada mudou. Tente novamente."
+      }
     }
   },
   "messaging": {

@@ -2329,6 +2329,82 @@
           "FAILED": "Kuna hitilafu. Jaribu tena."
         }
       }
+    },
+    "purchases": {
+      "title": "Manunuzi na ubatilishaji",
+      "subtitle": "Kagua ununuzi na ubatilishe rekodi yake ikiwa pesa zilirejeshwa au ununuzi ulirekodiwa kimakosa. Ubatilishaji haufuti chochote; historia inabaki.",
+      "empty": "Hakuna manunuzi ya kuonyesha.",
+      "unnamed": "Mteja",
+      "review": "Kagua",
+      "details": "Maelezo",
+      "previous": "Iliyotangulia",
+      "next": "Inayofuata",
+      "reverseTitle": "Batilisha rekodi ya ununuzi",
+      "back": "Rudi kwenye manunuzi",
+      "columns": {
+        "date": "Tarehe",
+        "customer": "Mteja",
+        "amount": "Kiasi",
+        "points": "Pointi zilizopatikana",
+        "status": "Hali",
+        "action": "Kitendo"
+      },
+      "status": {
+        "confirmed": "Umethibitishwa",
+        "refunded": "Pesa zimerejeshwa",
+        "reversed": "Rekodi imebatilishwa"
+      },
+      "filters": {
+        "label": "Chuja manunuzi",
+        "all": "Yote",
+        "confirmed": "Umethibitishwa",
+        "reversed": "Yaliyobatilishwa (historia)"
+      },
+      "detail": {
+        "title": "Ununuzi wa awali",
+        "channel": "Njia ya ununuzi",
+        "pointsEarned": "Pointi zilizopatikana"
+      },
+      "impact": {
+        "title": "Athari za kubatilisha rekodi hii",
+        "points": "{count, plural, one {Ondoa pointi # kwenye salio la mteja.} other {Ondoa pointi # kwenye salio la mteja.}}",
+        "shortfall": "{count, plural, one {Haiwezekani kurudisha pointi # kwa sababu tayari zimetumika. Salio halishuki chini ya sifuri na hali hii inarekodiwa.} other {Haiwezekani kurudisha pointi # kwa sababu tayari zimetumika. Salio halishuki chini ya sifuri na hali hii inarekodiwa.}}",
+        "noRewards": "Hakuna zawadi iliyopatikana inayoathiriwa.",
+        "revoked": "Zawadi iliyopatikana imeondolewa (bado haijakabidhiwa): {reward}",
+        "alreadyUsed": "Zawadi tayari ilikabidhiwa, kwa hivyo inabaki kwa mteja: {reward}. Ubatilishaji huu utawekwa alama kwa ajili ya ukaguzi.",
+        "frozen": "Maendeleo ya mpango uliozimwa yanabaki bila kubadilika.",
+        "rules": "Sheria za mmiliki wa biashara: zawadi iliyokabidhiwa haichukuliwi tena, salio la pointi halishuki chini ya sifuri, na wahudumu wa kaunta hawawezi kubatilisha rekodi za manunuzi.",
+        "unavailable": "Athari hazikuweza kuhesabiwa, kwa hivyo huwezi kubatilisha rekodi hii hapa kwa sasa."
+      },
+      "form": {
+        "title": "Batilisha rekodi ya ununuzi huu",
+        "reason": "Sababu (lazima)",
+        "reasonHint": "Herufi 3 hadi 200. Sababu huhifadhiwa pamoja na rekodi ya ubatilishaji.",
+        "confirm": "Ninaelewa kuwa kitendo hiki kinabatilisha rekodi ya ununuzi na hakiwezi kutenduliwa.",
+        "submit": "Batilisha rekodi",
+        "submitting": "Inabatilishwa…"
+      },
+      "result": {
+        "title": "Rekodi ya ununuzi imebatilishwa",
+        "points": "{count, plural, one {Idadi iliyorudishwa: pointi #.} other {Idadi iliyorudishwa: pointi #.}}",
+        "shortfall": "{count, plural, one {Kiasi ambacho hakikuweza kurudishwa (tayari kimetumika): pointi #.} other {Kiasi ambacho hakikuweza kurudishwa (tayari kimetumika): pointi #.}}",
+        "needsReview": "Inahitaji ukaguzi: zawadi tayari ilikabidhiwa au pointi hazikuweza kurudishwa."
+      },
+      "reversedRecord": {
+        "title": "Rekodi ya ununuzi huu ilibatilishwa",
+        "when": "Ilibatilishwa tarehe {date}.",
+        "final": "Ubatilishaji ni wa mwisho na unabaki katika historia. Hauwezi kurudiwa."
+      },
+      "errors": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "REASON_REQUIRED": "Weka sababu yenye herufi 3 hadi 200.",
+        "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho ili kuendelea.",
+        "ALREADY_REVERSED": "Rekodi ya ununuzi huu tayari imebatilishwa.",
+        "NOT_FOUND": "Ununuzi huu haukupatikana.",
+        "NOT_ALLOWED": "Huna ruhusa ya kubatilisha rekodi za manunuzi.",
+        "CANNOT_REPRODUCE": "Maendeleo ya mteja huyu hayawezi kuhesabiwa upya kwa usalama, kwa hivyo rekodi haikubatilishwa. Badala yake rekebisha pointi mwenyewe.",
+        "FAILED": "Rekodi ya ununuzi haikuweza kubatilishwa. Hakuna kilichobadilishwa. Jaribu tena."
+      }
     }
   },
   "messaging": {

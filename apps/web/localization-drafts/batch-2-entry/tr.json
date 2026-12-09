@@ -2329,6 +2329,82 @@
           "FAILED": "Bir sorun oluştu. Tekrar deneyin."
         }
       }
+    },
+    "purchases": {
+      "title": "Satın alımlar ve ters kayıtlar",
+      "subtitle": "Bir satın alımı inceleyin. Ücret iade edildiyse veya işlem yanlışlıkla kaydedildiyse ters kayıt oluşturun. Ters kayıt hiçbir şeyi silmez; geçmiş korunur.",
+      "empty": "Gösterilecek satın alım yok.",
+      "unnamed": "Müşteri",
+      "review": "İncele",
+      "details": "Ayrıntılar",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "reverseTitle": "Satın alım için ters kayıt oluştur",
+      "back": "Satın alımlara dön",
+      "columns": {
+        "date": "Tarih",
+        "customer": "Müşteri",
+        "amount": "Tutar",
+        "points": "Kazanılan puan",
+        "status": "Durum",
+        "action": "İşlem"
+      },
+      "status": {
+        "confirmed": "Onaylandı",
+        "refunded": "Ücret iade edildi",
+        "reversed": "Ters kayıt oluşturuldu"
+      },
+      "filters": {
+        "label": "Satın alımları filtrele",
+        "all": "Tümü",
+        "confirmed": "Onaylandı",
+        "reversed": "Ters kayıt oluşturulanlar (geçmiş)"
+      },
+      "detail": {
+        "title": "İlk satın alım kaydı",
+        "channel": "Kanal",
+        "pointsEarned": "Kazanılan puan"
+      },
+      "impact": {
+        "title": "Bu satın alım için ters kayıt oluşturmanın etkisi",
+        "points": "{count, plural, one {Müşterinin bakiyesinden # puan geri alınır.} other {Müşterinin bakiyesinden # puan geri alınır.}}",
+        "shortfall": "{count, plural, one {Müşteri daha önce harcadığı için # puan geri alınamaz. Bakiye sıfırın altına düşmez ve bu durum kaydedilir.} other {Müşteri daha önce harcadığı için # puan geri alınamaz. Bakiye sıfırın altına düşmez ve bu durum kaydedilir.}}",
+        "noRewards": "Kazanılmış hiçbir ödül etkilenmez.",
+        "revoked": "Kazanılmış ödül geri çekildi (henüz teslim edilmedi): {reward}",
+        "alreadyUsed": "Ödül zaten teslim edildiği için müşteride kalır: {reward}. Bu ters kayıt inceleme için işaretlenir.",
+        "frozen": "Devre dışı bırakılan bir programdaki ilerleme değişmez.",
+        "rules": "İşletme sahibinin kuralları: Teslim edilmiş ödül müşteride kalır, puan bakiyesi sıfırın altına düşmez ve kasiyerler ters kayıt oluşturamaz.",
+        "unavailable": "Etki hesaplanamadı, bu yüzden şu anda burada bu satın alım için ters kayıt oluşturulamaz."
+      },
+      "form": {
+        "title": "Bu satın alım için ters kayıt oluştur",
+        "reason": "Neden (zorunlu)",
+        "reasonHint": "3–200 karakter. Neden, ters kayıtla birlikte saklanır.",
+        "confirm": "Bu işlemin satın alım için ters kayıt oluşturacağını ve geri alınamayacağını anlıyorum.",
+        "submit": "Ters kayıt oluştur",
+        "submitting": "Ters kayıt oluşturuluyor…"
+      },
+      "result": {
+        "title": "Satın alım için ters kayıt oluşturuldu",
+        "points": "{count, plural, one {Geri alınan: # puan.} other {Geri alınan: # puan.}}",
+        "shortfall": "{count, plural, one {Geri alınamayan (önceden harcandı): # puan.} other {Geri alınamayan (önceden harcandı): # puan.}}",
+        "needsReview": "İncelenmeli: Ödül daha önce teslim edildi veya puanlar geri alınamadı."
+      },
+      "reversedRecord": {
+        "title": "Bu satın alım için ters kayıt oluşturuldu",
+        "when": "Ters kayıt tarihi: {date}.",
+        "final": "Ters kayıt kesindir ve geçmişte saklanır. İşlem tekrarlanamaz."
+      },
+      "errors": {
+        "NO_BUSINESS": "Önce bir işletme seçin.",
+        "REASON_REQUIRED": "3–200 karakterlik bir neden girin.",
+        "CONFIRM_REQUIRED": "Devam etmek için onay kutusunu işaretleyin.",
+        "ALREADY_REVERSED": "Bu satın alım için zaten ters kayıt oluşturuldu.",
+        "NOT_FOUND": "Bu satın alım bulunamadı.",
+        "NOT_ALLOWED": "Satın alımlar için ters kayıt oluşturma yetkiniz yok.",
+        "CANNOT_REPRODUCE": "Bu müşterinin ilerlemesi güvenli biçimde yeniden hesaplanamadığı için ters kayıt oluşturulmadı. Bunun yerine puanları elle ayarlayın.",
+        "FAILED": "Ters kayıt oluşturulamadı. Hiçbir şey değişmedi. Tekrar deneyin."
+      }
     }
   },
   "messaging": {

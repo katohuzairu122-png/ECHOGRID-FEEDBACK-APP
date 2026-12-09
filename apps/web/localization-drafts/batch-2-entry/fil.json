@@ -2329,6 +2329,82 @@
           "FAILED": "Nagkaproblema. Subukan ulit."
         }
       }
+    },
+    "purchases": {
+      "title": "Mga pagbili at pagbaligtad ng tala",
+      "subtitle": "Suriin ang pagbili at baligtarin ang tala kung na-refund ito o maling naitala. Walang binubura sa pagbaligtad; nananatili ang kasaysayan.",
+      "empty": "Walang maipapakitang pagbili.",
+      "unnamed": "Mamimili",
+      "review": "Suriin",
+      "details": "Mga detalye",
+      "previous": "Nakaraan",
+      "next": "Susunod",
+      "reverseTitle": "Baligtarin ang tala ng pagbili",
+      "back": "Bumalik sa mga pagbili",
+      "columns": {
+        "date": "Petsa",
+        "customer": "Mamimili",
+        "amount": "Halaga",
+        "points": "Mga nakuhang puntos",
+        "status": "Kalagayan",
+        "action": "Aksyon"
+      },
+      "status": {
+        "confirmed": "Nakumpirma",
+        "refunded": "Naibalik ang bayad",
+        "reversed": "Binaligtad ang tala"
+      },
+      "filters": {
+        "label": "I-filter ang mga pagbili",
+        "all": "Lahat",
+        "confirmed": "Nakumpirma",
+        "reversed": "Binaligtad (kasaysayan)"
+      },
+      "detail": {
+        "title": "Orihinal na pagbili",
+        "channel": "Paraan ng pagbili",
+        "pointsEarned": "Mga nakuhang puntos"
+      },
+      "impact": {
+        "title": "Epekto ng pagbaligtad ng tala ng pagbiling ito",
+        "points": "{count, plural, one {Babawiin sa balanse ng customer ang # puntos.} other {Babawiin sa balanse ng customer ang # puntos.}}",
+        "shortfall": "{count, plural, one {Hindi mababawi ang # puntos dahil nagamit na ito ng customer. Hindi bababa sa zero ang balanse, at itatala ito.} other {Hindi mababawi ang # puntos dahil nagamit na ito ng customer. Hindi bababa sa zero ang balanse, at itatala ito.}}",
+        "noRewards": "Walang nakuhang gantimpala na maaapektuhan.",
+        "revoked": "Binawi ang nakuhang gantimpala (hindi pa natatanggap): {reward}",
+        "alreadyUsed": "Naibigay na ang gantimpala kaya mananatili ito sa customer: {reward}. Mamarkahan ang pagbabaligtad na ito para sa pagsusuri.",
+        "frozen": "Hindi magbabago ang naipong progreso sa programang pinahinto.",
+        "rules": "Mga tuntunin ng may-ari ng negosyo: hindi binabawi ang gantimpalang naibigay na, hindi bababa sa zero ang balanse ng puntos, at hindi makakabaligtad ng tala ng pagbili ang mga kahera o kahero.",
+        "unavailable": "Hindi nakalkula ang epekto, kaya hindi pa maaaring baligtarin dito ang tala ng pagbiling ito."
+      },
+      "form": {
+        "title": "Baligtarin ang tala ng pagbiling ito",
+        "reason": "Dahilan (kailangan)",
+        "reasonHint": "3 hanggang 200 karakter. Itatago ang dahilan kasama ng tala ng pagbabaligtad.",
+        "confirm": "Nauunawaan kong babaligtarin nito ang tala ng pagbili at pinal ang pagbabagong ito.",
+        "submit": "Baligtarin ang tala ng pagbili",
+        "submitting": "Binabaligtad ang tala…"
+      },
+      "result": {
+        "title": "Binaligtad ang tala ng pagbili",
+        "points": "{count, plural, one {Nabawi ang # puntos.} other {Nabawi ang # puntos.}}",
+        "shortfall": "{count, plural, one {Hindi nabawi ang # puntos dahil nagamit na ito.} other {Hindi nabawi ang # puntos dahil nagamit na ito.}}",
+        "needsReview": "Kailangang suriin: naibigay na ang gantimpala o hindi nabawi ang mga puntos."
+      },
+      "reversedRecord": {
+        "title": "Binaligtad ang tala ng pagbiling ito",
+        "when": "Binaligtad noong {date}.",
+        "final": "Pinal ang pagbaligtad at nananatili ito sa kasaysayan. Hindi ito maaaring ulitin."
+      },
+      "errors": {
+        "NO_BUSINESS": "Pumili muna ng negosyo.",
+        "REASON_REQUIRED": "Maglagay ng dahilang may 3 hanggang 200 karakter.",
+        "CONFIRM_REQUIRED": "Lagyan ng tsek ang pagkumpirma para magpatuloy.",
+        "ALREADY_REVERSED": "Nabaligtad na ang tala ng pagbiling ito.",
+        "NOT_FOUND": "Hindi makita ang pagbiling ito.",
+        "NOT_ALLOWED": "Wala kang pahintulot na baligtarin ang tala ng mga pagbili.",
+        "CANNOT_REPRODUCE": "Hindi ligtas na kalkulahin muli ang progreso ng customer na ito, kaya hindi binaligtad ang tala. Manu-manong isaayos ang mga puntos sa halip.",
+        "FAILED": "Hindi nabaligtad ang tala ng pagbili. Walang binago. Subukan ulit."
+      }
     }
   },
   "messaging": {

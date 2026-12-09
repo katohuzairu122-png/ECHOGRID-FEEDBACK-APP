@@ -55,6 +55,8 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'loyalty.purchases.form.reasonHint',
+  'loyalty.purchases.errors.REASON_REQUIRED',
   'loyalty.rfmSegments.form.monetaryBounds',
   'loyalty.rfmSegments.form.rulesHelp',
   'feedback.staff.ratingOutOf',
@@ -85,6 +87,13 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.purchases.impact.points', 'purchaseTakeBack'],
+  ['loyalty.purchases.impact.shortfall', 'purchaseImpactShortfall'],
+  ['loyalty.purchases.result.points', 'purchaseTakenBack'],
+  ['loyalty.purchases.result.shortfall', 'purchaseResultShortfall'],
+  ['loyalty.purchases.impact.revoked', ['reward']],
+  ['loyalty.purchases.impact.alreadyUsed', ['reward']],
+  ['loyalty.purchases.reversedRecord.when', ['date']],
   ...['asOf', 'created', 'activated', 'archivedOn'].map((key) => [`loyalty.rfmSegments.${key}`, ['date']]),
   ['loyalty.rfmSegments.members', ['segment']],
   ...['days', 'version', 'form.ruleSegment', 'form.firstPurchase',
@@ -257,13 +266,21 @@ const structuredCopy = new Map([
   [`${customer}.invite.alreadyMemberTitle`, 'businessName'],
 ]);
 
+const purchasePluralEdges = new Map([
+  ['purchaseTakeBack', ['Take back ', " from the customer's balance."]],
+  ['purchaseImpactShortfall', ['', ' cannot be taken back because the customer has already spent them. The balance stops at zero and this is recorded.']],
+  ['purchaseTakenBack', ['', ' taken back.']],
+  ['purchaseResultShortfall', ['', ' could not be taken back (already spent).']],
+]);
+
 // These catalogue counters use one cardinal argument; leave other ICU shapes outside this contract.
 function parseCountPlural(value, locale, contract = 'countPlural') {
   // The existing English history message places "kept" after its ICU expression.
   // Draft languages put the retention wording inside their own plural branches.
-  const suffix = contract === 'retainedVersions' && locale === 'en' ? ' kept' : '';
+  const [purchasePrefix, purchaseSuffix] = locale === 'en' ? purchasePluralEdges.get(contract) ?? ['', ''] : ['', ''];
+  const suffix = contract === 'retainedVersions' && locale === 'en' ? ' kept' : purchaseSuffix;
   if (suffix && !value.endsWith(suffix)) return null;
-  const prefix = contract === 'audienceNPlural' && locale === 'en' ? 'Audience: ' : '';
+  const prefix = contract === 'audienceNPlural' && locale === 'en' ? 'Audience: ' : purchasePrefix;
   if (prefix && !value.startsWith(prefix)) return null;
   const plural = value.slice(prefix.length, suffix ? -suffix.length : undefined);
   const match = contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural'
@@ -325,7 +342,7 @@ function validCopy(key, value, locale) {
     return value.endsWith(arrow) && plainText.test(label) && !/[←→]/u.test(label);
   }
   if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
-  if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural') return parseCountPlural(value, locale, contract) !== null;
+  if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract)) return parseCountPlural(value, locale, contract) !== null;
   if (contract === 'machineReward') {
     const code = '<machine>{code}</machine>';
     if (!value.includes(code) || !value.includes('{points}')
@@ -503,6 +520,7 @@ export function readEntryReview() {
     automationBuilder: messages.loyalty.automationBuilder,
     communicationsCentre: messages.loyalty.communicationsCentre,
     rfmSegments: messages.loyalty.rfmSegments,
+    purchases: messages.loyalty.purchases,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
@@ -600,7 +618,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
     if (contract === 'count') sample = sample.replace('{count}', `<bdi>${escape(new Intl.NumberFormat(locale).format(5))}</bdi>`);
-    if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural') {
+    if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract)) {
       const parsed = parseCountPlural(value, locale, contract);
       if (parsed) {
         const fmt = new Intl.NumberFormat(locale);
@@ -684,7 +702,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
         if (prefix === 'loyalty.rfmSegments' && arg === 'segment') labels.segment = messages.segment.loyal;
-        if ((prefix === 'feedback.staff' || prefix === 'loyalty.rfmSegments') && arg === 'date') {
+        if ((prefix === 'feedback.staff' || prefix === 'loyalty.rfmSegments' || prefix === 'loyalty.purchases') && arg === 'date') {
           labels.date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
             .format(new Date('2030-01-15T00:00:00Z'));
         }
@@ -877,6 +895,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.automationBuilder, 'loyalty.automationBuilder', 'data-loyalty-automation-copy', draft.loyalty.automationBuilder.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.communicationsCentre, 'loyalty.communicationsCentre', 'data-loyalty-communications-copy', draft.loyalty.communicationsCentre.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.rfmSegments, 'loyalty.rfmSegments', 'data-loyalty-rfm-copy', draft.loyalty.rfmSegments.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.purchases, 'loyalty.purchases', 'data-loyalty-purchases-copy', draft.loyalty.purchases.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

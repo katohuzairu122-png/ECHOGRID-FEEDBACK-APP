@@ -2329,6 +2329,82 @@
           "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
         }
       }
+    },
+    "purchases": {
+      "title": "Käufe und Stornierungen",
+      "subtitle": "Prüfen Sie einen Kauf und stornieren Sie den Eintrag, wenn der Betrag erstattet oder der Kauf versehentlich erfasst wurde. Eine Stornierung löscht nichts; der Verlauf bleibt erhalten.",
+      "empty": "Keine Käufe vorhanden.",
+      "unnamed": "Kundin oder Kunde",
+      "review": "Prüfen",
+      "details": "Einzelheiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "reverseTitle": "Kauf stornieren",
+      "back": "Zurück zu den Käufen",
+      "columns": {
+        "date": "Datum",
+        "customer": "Kundin oder Kunde",
+        "amount": "Betrag",
+        "points": "Gesammelte Punkte",
+        "status": "Zustand",
+        "action": "Aktion"
+      },
+      "status": {
+        "confirmed": "Bestätigt",
+        "refunded": "Betrag erstattet",
+        "reversed": "Storniert"
+      },
+      "filters": {
+        "label": "Käufe filtern",
+        "all": "Alle",
+        "confirmed": "Bestätigt",
+        "reversed": "Storniert (Verlauf)"
+      },
+      "detail": {
+        "title": "Ursprünglicher Kauf",
+        "channel": "Kanal",
+        "pointsEarned": "Gesammelte Punkte"
+      },
+      "impact": {
+        "title": "Auswirkung der Stornierung dieses Kaufs",
+        "points": "{count, plural, one {Abzug vom Punktekonto der Kundin oder des Kunden: # Punkt.} other {Abzug vom Punktekonto der Kundin oder des Kunden: # Punkte.}}",
+        "shortfall": "{count, plural, one {Bereits eingelöst und nicht rückbuchbar: # Punkt. Das Punktekonto fällt nicht unter null. Der Vorgang wird protokolliert.} other {Bereits eingelöst und nicht rückbuchbar: # Punkte. Das Punktekonto fällt nicht unter null. Der Vorgang wird protokolliert.}}",
+        "noRewards": "Keine verdiente Prämie ist betroffen.",
+        "revoked": "Verdiente Prämie zurückgezogen (noch nicht ausgegeben): {reward}",
+        "alreadyUsed": "Die Prämie wurde schon übergeben und bleibt deshalb bei der Kundschaft: {reward}. Diese Stornierung wird zur Prüfung markiert.",
+        "frozen": "Der Fortschritt in einem abgeschalteten Programm bleibt unverändert.",
+        "rules": "Regeln des Geschäftsinhabers: Ausgegebene Prämien werden nicht zurückgenommen, der Punktestand fällt nie unter null und Kassenpersonal darf keine Käufe stornieren.",
+        "unavailable": "Die Auswirkung ließ sich nicht berechnen. Daher kann dieser Kauf hier derzeit nicht storniert werden."
+      },
+      "form": {
+        "title": "Diesen Kauf stornieren",
+        "reason": "Grund (Pflichtfeld)",
+        "reasonHint": "3 bis 200 Zeichen. Der Grund wird mit der Stornierung gespeichert.",
+        "confirm": "Mir ist klar, dass ich damit den Kauf storniere und dies nicht rückgängig machen kann.",
+        "submit": "Kauf stornieren",
+        "submitting": "Wird storniert…"
+      },
+      "result": {
+        "title": "Kauf storniert",
+        "points": "{count, plural, one {Abgezogen: # Punkt.} other {Abgezogen: # Punkte.}}",
+        "shortfall": "{count, plural, one {Nicht zurückgebucht (schon eingelöst): # Punkt.} other {Nicht zurückgebucht (schon eingelöst): # Punkte.}}",
+        "needsReview": "Prüfung nötig: Eine Prämie wurde bereits übergeben oder Punkte konnten nicht zurückgebucht werden."
+      },
+      "reversedRecord": {
+        "title": "Dieser Kauf wurde storniert",
+        "when": "Storniert am {date}.",
+        "final": "Eine Stornierung ist endgültig und bleibt im Verlauf. Sie kann nicht wiederholt werden."
+      },
+      "errors": {
+        "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+        "REASON_REQUIRED": "Geben Sie einen Grund mit 3 bis 200 Zeichen an.",
+        "CONFIRM_REQUIRED": "Markieren Sie das Bestätigungsfeld, um fortzufahren.",
+        "ALREADY_REVERSED": "Dieser Kauf wurde bereits storniert.",
+        "NOT_FOUND": "Dieser Kauf wurde nicht gefunden.",
+        "NOT_ALLOWED": "Sie sind nicht berechtigt, Käufe zu stornieren.",
+        "CANNOT_REPRODUCE": "Der Fortschritt lässt sich nicht sicher neu berechnen. Der Kauf wurde deshalb nicht storniert. Korrigieren Sie die Punkte stattdessen manuell.",
+        "FAILED": "Der Kauf konnte nicht storniert werden. Es wurde nichts geändert. Versuchen Sie es erneut."
+      }
     }
   },
   "messaging": {
