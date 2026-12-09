@@ -1265,6 +1265,30 @@
           "rate_limited": "Terlalu banyak percobaan. Coba lagi nanti.",
           "unavailable": "Tindakan ini tidak tersedia saat ini. Coba lagi nanti."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Pemberitahuan hadiah",
+        "title": "Notifikasi hadiah",
+        "description": "Hadiah, poin, dan stempel dari bisnis Anda.",
+        "kinds": {
+          "points_received": "Poin diterima.",
+          "stamp_received": "Stempel diterima.",
+          "reward_received": "Hadiah diterima.",
+          "reward_redeemed": "Berhasil ditukarkan."
+        },
+        "points": "{points} poin",
+        "unread": "Baru",
+        "markAllRead": "Tandai semua sudah dibaca",
+        "actionError": "Tidak dapat memperbarui. Coba lagi.",
+        "emptyTitle": "Belum ada notifikasi hadiah",
+        "emptyDescription": "Saat Anda menerima poin, stempel, atau hadiah, atau menukarkan hadiah, notifikasinya muncul di sini.",
+        "emptyPage": "Tidak ada notifikasi di halaman ini.",
+        "pages": "Halaman notifikasi",
+        "newest": "Terbaru",
+        "older": "Notifikasi lebih lama",
+        "loadErrorTitle": "Notifikasi tidak dapat dimuat",
+        "loadErrorDescription": "Ini masalah sementara. Coba lagi sebentar lagi.",
+        "retry": "Coba lagi"
       }
     },
     "staff": {
@@ -1316,15 +1340,12 @@
           "amount": "Jumlah pembelian",
           "confirmPurchase": "Konfirmasi pembelian yang telah diverifikasi",
           "noPurchase": "Pembelian tidak dapat dicatat untuk keanggotaan ini.",
-          "redemptionNote": "Penyerahan hadiah memerlukan kode QR pelanggan. Pindai kode tersebut untuk menukarkan hadiah.",
-          "done": "Tindakan selesai. Cari kembali pelanggan sebelum melakukan tindakan lain."
+          "redemptionNote": "Penyerahan hadiah memerlukan kode QR pelanggan. Pindai kode tersebut untuk menukarkan hadiah."
         },
         "cashierAppLink": "Aplikasi kasir: buka atau instal, sesi masuk, dan akun kasir",
         "card": {
           "add": "Tambahkan",
           "redeem": "Tukarkan",
-          "actionCompleted": "Tindakan selesai. Kartu telah diperbarui. Pindai kembali kode QR sebelum mencatat pembelian berikutnya.",
-          "refreshRequired": "Tindakan selesai, tetapi kartu tidak dapat diperbarui. Pindai kembali untuk melihat saldo saat ini.",
           "title": "Kartu anggota",
           "points": "Saldo poin",
           "visits": "Kunjungan",
@@ -1378,6 +1399,13 @@
         "confirming": "Mengonfirmasi…",
         "confirmHandoff": "Konfirmasi penyerahan",
         "confirmError": "Penukaran ini tidak dapat dikonfirmasi."
+      },
+      "confirmation": {
+        "rewarded": "Berhasil diberi hadiah",
+        "redeemed": "Berhasil ditukarkan",
+        "cardUpdated": "Kartu pelanggan diperbarui.",
+        "cardPending": "Kartu pelanggan akan segera diperbarui.",
+        "done": "Selesai"
       }
     }
   },

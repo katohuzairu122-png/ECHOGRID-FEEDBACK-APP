@@ -30,6 +30,7 @@ import { LoyaltyTierService } from './loyalty-tier.service';
 import { LoyaltyRewardService } from './loyalty-reward.service';
 import { LoyaltyRedemptionService } from './loyalty-redemption.service';
 import { NotificationService } from '../notifications/notification.service';
+import { syncRewardNotifications } from './reward-notifications.service';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
 import { LoyaltyProgramService } from './programs/program.service';
 import { listAvailableEntitlements, redeemAccountEntitlement } from './programs/entitlement.service';
@@ -186,7 +187,9 @@ async function recordPurchaseAndNotify(
   // withDb's own close().
   const pointsEarned = purchase.inserted ? account.points - before.points : 0;
   c.executionCtx.waitUntil(
-    runInBackground(c.env.HYPERDRIVE, async (repos) => {
+    runInBackground(c.env.HYPERDRIVE, async (repos, db) => {
+      // REWARD-NOTIFY-01: in-app inbox rows are derived from the committed ledger and entitlement rows; idempotent and never throws.
+      await syncRewardNotifications(db, { customerId: account.customerId, businessId });
       const business = await repos.businesses.findById(businessId);
       if (!business || pointsEarned <= 0) return;
       const notifications = new NotificationService(repos, c.env.JOBS);
@@ -238,6 +241,11 @@ loyaltyRoutes.post('/accounts/:id/entitlements/:entitlementId/redeem', requirePe
       businessId: c.get('businessId'), accountId, entitlementId, redeemedBy: c.get('userId'), branchId: c.get('branchId'),
     });
     c.set('auditMetadata', { action: 'loyalty.entitlement_redeemed', entityType: 'loyalty_account', entityId: accountId, details: { entitlementId, rewardId: redeemed.rewardId } });
+    // REWARD-NOTIFY-01: after commit, derive the customer's "Redeemed successfully" row from the persisted entitlement.
+    c.executionCtx.waitUntil(runInBackground(c.env.HYPERDRIVE, async (repos, db) => {
+      const account = await repos.loyaltyAccounts.findById(accountId, c.get('businessId'));
+      if (account) await syncRewardNotifications(db, { customerId: account.customerId, businessId: c.get('businessId') });
+    }));
     return ok(c, { id: redeemed.id, rewardId: redeemed.rewardId, status: 'redeemed' });
   });
 });
@@ -682,13 +690,14 @@ loyaltyRoutes.post('/redemptions/:code/confirm', requirePermission('loyalty:serv
     // the purchase handler above, and the same runInBackground fresh-
     // connection reasoning.
     c.executionCtx.waitUntil(
-      runInBackground(c.env.HYPERDRIVE, async (repos) => {
+      runInBackground(c.env.HYPERDRIVE, async (repos, db) => {
         if (!transaction.relatedRewardId) return;
         const [account, reward, business] = await Promise.all([
           repos.loyaltyAccounts.findById(transaction.loyaltyAccountId, businessId),
           repos.loyaltyRewards.findById(transaction.relatedRewardId, businessId),
           repos.businesses.findById(businessId),
         ]);
+        if (account) await syncRewardNotifications(db, { customerId: account.customerId, businessId });
         if (!account || !reward || !business) return;
         const notifications = new NotificationService(repos, c.env.JOBS);
         await notifications.notify(

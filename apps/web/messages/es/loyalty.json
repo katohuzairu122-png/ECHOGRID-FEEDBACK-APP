@@ -238,15 +238,12 @@
         "amount": "Importe de la compra",
         "confirmPurchase": "Confirmar compra verificada",
         "noPurchase": "Las compras no están disponibles para esta membresía.",
-        "redemptionNote": "La entrega de una recompensa requiere el código QR del cliente. Escanéelo para canjear.",
-        "done": "Acción completada. Busque de nuevo al cliente antes de otra acción."
+        "redemptionNote": "La entrega de una recompensa requiere el código QR del cliente. Escanéelo para canjear."
       },
       "cashierAppLink": "Aplicación de caja: abrirla o instalarla, sesiones de acceso y cuentas de cajero",
       "card": {
         "add": "Añadir",
         "redeem": "Canjear",
-        "actionCompleted": "Operación completada. La tarjeta se ha actualizado. Escanea el QR de nuevo antes de otra compra.",
-        "refreshRequired": "Operación completada, pero no se pudo actualizar la tarjeta. Escanea de nuevo para ver el saldo actual.",
         "title": "Tarjeta del miembro",
         "points": "Saldo de puntos",
         "visits": "Visitas",
@@ -1387,6 +1384,30 @@
       "unauthorized": "Inicia sesión de nuevo para mostrar tu QR.",
       "retry": "Reintentar",
       "close": "Cerrar"
+    },
+    "rewardNotifications": {
+      "navLabel": "Avisos de recompensas",
+      "title": "Notificaciones de recompensas",
+      "description": "Recompensas, puntos y sellos de tus negocios.",
+      "kinds": {
+        "points_received": "Puntos recibidos.",
+        "stamp_received": "Sello recibido.",
+        "reward_received": "Recompensa recibida.",
+        "reward_redeemed": "Canje realizado con éxito."
+      },
+      "points": "{points} pts",
+      "unread": "Nuevo",
+      "markAllRead": "Marcar todo como leído",
+      "actionError": "No se pudo actualizar. Inténtalo de nuevo.",
+      "emptyTitle": "Aún no hay notificaciones de recompensas",
+      "emptyDescription": "Cuando recibas puntos, sellos o recompensas, o canjees una recompensa, aparecerá aquí.",
+      "emptyPage": "No hay notificaciones en esta página.",
+      "pages": "Páginas de notificaciones",
+      "newest": "Más recientes",
+      "older": "Notificaciones anteriores",
+      "loadErrorTitle": "No se pudieron cargar las notificaciones",
+      "loadErrorDescription": "Es un problema temporal. Inténtalo de nuevo en un momento.",
+      "retry": "Reintentar"
     }
   },
   "programmes": {

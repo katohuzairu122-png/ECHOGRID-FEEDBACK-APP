@@ -41,6 +41,7 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('community_business_reviews', 'reviewer_customer_id', 'evidence_reference'), e('community_content_reports', 'reporter_customer_id', 'evidence_reference'),
   e('community_customer_media', 'owner_customer_id', 'evidence_reference'), // COM-LIVE-09: metadata of a customer-owned post image; the bytes are in the customer-scoped media bucket and MUST be deleted with the record (deletion treatment still an Owner decision, AMD-COM-03)
   e('community_notifications', 'recipient_id', 'relationship_consent'), e('community_notifications', 'actor_id', 'relationship_consent'), e('community_notification_preferences', 'customer_id', 'relationship_consent'), // COM-LIVE-24: in-app social inbox and per-kind opt-outs
+  e('customer_reward_notifications', 'customer_id', 'relationship_consent'), // REWARD-NOTIFY-01: in-app loyalty inbox (business and reward name snapshots); derived from committed loyalty rows, removed with the customer
   e('community_journey_shares', 'customer_id', 'relationship_consent'), // COM-LIVE-13: the customer's own choice to show one badge award on their profile; the award itself is not touched
   e('identity_links', 'customer_id', 'identity_authentication', true), // CX-27: verified customer-to-business-user link; rows are never deleted (revoked instead), so append-only evidence; treatment stays an Owner/legal decision
 ];

@@ -1265,6 +1265,30 @@
           "rate_limited": "尝试次数过多。请稍后重试。",
           "unavailable": "此操作目前不可用。请稍后重试。"
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "奖励提醒",
+        "title": "奖励通知",
+        "description": "来自您的商家的奖励、积分和印章。",
+        "kinds": {
+          "points_received": "已收到积分。",
+          "stamp_received": "已收到印章。",
+          "reward_received": "已收到奖励。",
+          "reward_redeemed": "兑换成功。"
+        },
+        "points": "{points} 积分",
+        "unread": "新",
+        "markAllRead": "全部标为已读",
+        "actionError": "无法更新，请重试。",
+        "emptyTitle": "暂无奖励通知",
+        "emptyDescription": "当您收到积分、印章或奖励，或兑换奖励时，会显示在这里。",
+        "emptyPage": "此页没有通知。",
+        "pages": "通知分页",
+        "newest": "最新",
+        "older": "较早的通知",
+        "loadErrorTitle": "无法加载通知",
+        "loadErrorDescription": "这是暂时的问题，请稍后再试。",
+        "retry": "重试"
       }
     },
     "staff": {
@@ -1316,15 +1340,12 @@
           "amount": "消费金额",
           "confirmPurchase": "确认已核验的消费",
           "noPurchase": "此会员资格不支持记录消费。",
-          "redemptionNote": "交付奖励需要顾客的二维码。请扫描后核销奖励。",
-          "done": "操作已完成。如需执行其他操作，请重新查找顾客。"
+          "redemptionNote": "交付奖励需要顾客的二维码。请扫描后核销奖励。"
         },
         "cashierAppLink": "收银应用：打开或安装、登录会话和收银员账号",
         "card": {
           "add": "添加",
           "redeem": "兑换",
-          "actionCompleted": "操作已完成，会员卡已更新。记录下一笔消费前，请重新扫描二维码。",
-          "refreshRequired": "操作已完成，但无法更新会员卡。请重新扫描以查看当前余额。",
           "title": "会员卡",
           "points": "积分余额",
           "visits": "到店次数",
@@ -1378,6 +1399,13 @@
         "confirming": "正在确认…",
         "confirmHandoff": "确认交付",
         "confirmError": "无法确认此次核销。"
+      },
+      "confirmation": {
+        "rewarded": "奖励发放成功",
+        "redeemed": "兑换成功",
+        "cardUpdated": "顾客卡已更新。",
+        "cardPending": "顾客卡即将更新。",
+        "done": "完成"
       }
     }
   },

@@ -165,6 +165,7 @@ const structuredCopy = new Map([
   ['cashier.dashboard.invitations.createdOn', 'date'],
   ['cashier.dashboard.invitations.expiresOn', 'date'],
   ['loyalty.staff.redeemForm.pointsRedeemed', 'points'],
+  [`${customer}.rewardNotifications.points`, 'points'],
   ['loyalty.staff.redeemForm.codePrefix', 'code'],
   ['common.workspace.unreadMessages', 'countPlural'],
   ['b2b.engagement.unread', 'countPlural'],
@@ -341,7 +342,7 @@ export function readEntryReview() {
     messages: messages.loyalty.customer.messages, surveys: messages.loyalty.customer.surveys, settings: messages.loyalty.customer.settings,
     profile: messages.loyalty.customer.profile,
     ...Object.fromEntries(['checkin', 'cardQr', 'rewardCard', 'shell', 'accountDeletion'].map((key) => [key, messages.loyalty.customer[key]])),
-    rewardWallet: messages.loyalty.customer.rewardWallet,
+    rewardWallet: messages.loyalty.customer.rewardWallet, rewardNotifications: messages.loyalty.customer.rewardNotifications,
     wallet: messages.loyalty.customer.wallet, scanBusiness: messages.loyalty.customer.scanBusiness,
     businessDashboard: messages.loyalty.customer.businessDashboard,
     community: {
@@ -364,7 +365,7 @@ export function readEntryReview() {
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
   }, staff: {
-    serve: messages.loyalty.staff.serve,
+    serve: messages.loyalty.staff.serve, confirmation: messages.loyalty.staff.confirmation,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
     overview: messages.b2b.overview,

@@ -6,10 +6,10 @@ import { createRequire } from 'node:module';
 const viteEntry = createRequire(createRequire(import.meta.url).resolve('vitest/package.json')).resolve('vite');
 const { build } = await import(viteEntry);
 
-/** Bundles the interactive QR fixture for the browser spec: `node e2e/components/interactive/build.mjs`. Output goes to the fixture cache directory only. */
+/** Bundles the interactive QR and reward-notification fixtures for the browser spec: `node e2e/components/interactive/build.mjs`. Output goes to the fixture cache directory only. */
 const here = path.dirname(fileURLToPath(import.meta.url));
 const web = path.resolve(here, '../../..');
-await build({
+for (const [entry, name, file] of [['qr-entry.tsx', 'QrEntry', 'qr-entry.js'], ['reward-notify-entry.tsx', 'RewardNotifyEntry', 'reward-notify-entry.js']]) await build({
   root: web,
   logLevel: 'warn',
   configFile: false,
@@ -24,6 +24,6 @@ await build({
     emptyOutDir: false,
     minify: false,
     rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
-    lib: { entry: path.join(here, 'qr-entry.tsx'), formats: ['iife'], name: 'QrEntry', fileName: () => 'qr-entry.js' },
+    lib: { entry: path.join(here, entry), formats: ['iife'], name, fileName: () => file },
   },
 });

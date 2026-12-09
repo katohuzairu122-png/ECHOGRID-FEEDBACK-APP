@@ -1265,6 +1265,30 @@
           "rate_limited": "Muitas tentativas. Tente novamente mais tarde.",
           "unavailable": "Esta operação não está disponível no momento. Tente novamente mais tarde."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Alertas de recompensas",
+        "title": "Notificações de recompensas",
+        "description": "Recompensas, pontos e carimbos dos seus negócios.",
+        "kinds": {
+          "points_received": "Pontos recebidos.",
+          "stamp_received": "Carimbo recebido.",
+          "reward_received": "Recompensa recebida.",
+          "reward_redeemed": "Resgatado com sucesso."
+        },
+        "points": "{points} pontos",
+        "unread": "Nova",
+        "markAllRead": "Marcar tudo como lido",
+        "actionError": "Não foi possível atualizar. Tente novamente.",
+        "emptyTitle": "Ainda não há notificações de recompensas",
+        "emptyDescription": "Quando você receber pontos, carimbos ou recompensas, ou resgatar uma recompensa, isso aparecerá aqui.",
+        "emptyPage": "Não há notificações nesta página.",
+        "pages": "Páginas de notificações",
+        "newest": "Mais recentes",
+        "older": "Notificações mais antigas",
+        "loadErrorTitle": "Não foi possível carregar as notificações",
+        "loadErrorDescription": "É um problema temporário. Tente novamente em instantes.",
+        "retry": "Tentar novamente"
       }
     },
     "staff": {
@@ -1316,15 +1340,12 @@
           "amount": "Valor da compra",
           "confirmPurchase": "Confirmar compra verificada",
           "noPurchase": "Não é possível registrar compras para este vínculo de fidelidade.",
-          "redemptionNote": "Para entregar a recompensa, é necessário o código QR do cliente. Escaneie-o para resgatar uma recompensa.",
-          "done": "Ação concluída. Busque o cliente novamente antes de fazer outra ação."
+          "redemptionNote": "Para entregar a recompensa, é necessário o código QR do cliente. Escaneie-o para resgatar uma recompensa."
         },
         "cashierAppLink": "App do caixa: abrir ou instalar, sessões e contas de caixa",
         "card": {
           "add": "Adicionar",
           "redeem": "Resgatar",
-          "actionCompleted": "Ação concluída. O cartão foi atualizado. Leia novamente o código QR antes de registrar outra compra.",
-          "refreshRequired": "Ação concluída, mas não foi possível atualizar o cartão. Escaneie novamente para ver o saldo atual.",
           "title": "Cartão de membro",
           "points": "Saldo de pontos",
           "visits": "Visitas",
@@ -1378,6 +1399,13 @@
         "confirming": "Confirmando…",
         "confirmHandoff": "Confirmar entrega",
         "confirmError": "Não foi possível confirmar este resgate."
+      },
+      "confirmation": {
+        "rewarded": "Recompensado com sucesso",
+        "redeemed": "Resgatado com sucesso",
+        "cardUpdated": "Cartão do cliente atualizado.",
+        "cardPending": "O cartão do cliente será atualizado em breve.",
+        "done": "Concluído"
       }
     }
   },

@@ -28,6 +28,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
 
   const t = await getTranslations('loyalty.customer.shell');
   const messages = await getTranslations('loyalty.customer.messages');
+  const rewardAlerts = await getTranslations('loyalty.customer.rewardNotifications');
   const shell = await getTranslations('common.workspace');
   const profile = await loadGlobalProfile();
 
@@ -81,6 +82,12 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
               icon: 'chat',
               badgeSource: 'customer-messages',
               activePathPattern: '^/loyalty/dashboard/[^/]+/messages$',
+            },
+            {
+              href: '/loyalty/dashboard/notifications',
+              label: rewardAlerts('navLabel'),
+              icon: 'bell',
+              badgeSource: 'customer-rewards',
             },
             { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
             { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },

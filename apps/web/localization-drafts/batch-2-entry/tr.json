@@ -1265,6 +1265,30 @@
           "rate_limited": "Çok fazla deneme yapıldı. Daha sonra tekrar deneyin.",
           "unavailable": "Bu işlem şu anda kullanılamıyor. Daha sonra tekrar deneyin."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Ödül uyarıları",
+        "title": "Ödül bildirimleri",
+        "description": "İşletmelerinizden ödüller, puanlar ve damgalar.",
+        "kinds": {
+          "points_received": "Puan alındı.",
+          "stamp_received": "Damga alındı.",
+          "reward_received": "Ödül alındı.",
+          "reward_redeemed": "Ödül başarıyla kullanıldı."
+        },
+        "points": "{points} puan",
+        "unread": "Yeni",
+        "markAllRead": "Tümünü okundu olarak işaretle",
+        "actionError": "Güncellenemedi. Tekrar deneyin.",
+        "emptyTitle": "Henüz ödül bildirimi yok",
+        "emptyDescription": "Puan, damga veya ödül aldığınızda ya da bir ödülü kullandığınızda burada görünür.",
+        "emptyPage": "Bu sayfada bildirim yok.",
+        "pages": "Bildirim sayfaları",
+        "newest": "En yeni",
+        "older": "Daha eski bildirimler",
+        "loadErrorTitle": "Bildirimler yüklenemedi",
+        "loadErrorDescription": "Bu geçici bir sorun. Birazdan tekrar deneyin.",
+        "retry": "Tekrar dene"
       }
     },
     "staff": {
@@ -1316,15 +1340,12 @@
           "amount": "Alışveriş tutarı",
           "confirmPurchase": "Doğrulanmış alışverişi onayla",
           "noPurchase": "Bu üyelik için alışveriş kaydedilemez.",
-          "redemptionNote": "Ödülü teslim etmek için müşterinin QR kodu gerekir. Ödülü kullanmak için kodu tarayın.",
-          "done": "İşlem tamamlandı. Başka bir işlem yapmadan önce müşteriyi yeniden arayın."
+          "redemptionNote": "Ödülü teslim etmek için müşterinin QR kodu gerekir. Ödülü kullanmak için kodu tarayın."
         },
         "cashierAppLink": "Kasa uygulaması: aç veya yükle, oturumlar ve kasa hesapları",
         "card": {
           "add": "Ekle",
           "redeem": "Kullan",
-          "actionCompleted": "İşlem tamamlandı. Kart güncellendi. Yeni bir alışverişten önce QR kodunu yeniden tarayın.",
-          "refreshRequired": "İşlem tamamlandı ancak kart güncellenemedi. Güncel bakiyeyi görmek için yeniden tarayın.",
           "title": "Üye kartı",
           "points": "Puan bakiyesi",
           "visits": "Ziyaretler",
@@ -1378,6 +1399,13 @@
         "confirming": "Onaylanıyor…",
         "confirmHandoff": "Teslimatı onayla",
         "confirmError": "Bu ödül kullanımı onaylanamadı."
+      },
+      "confirmation": {
+        "rewarded": "Ödül başarıyla verildi",
+        "redeemed": "Ödül başarıyla kullanıldı",
+        "cardUpdated": "Müşteri kartı güncellendi.",
+        "cardPending": "Müşteri kartı yakında güncellenecek.",
+        "done": "Tamam"
       }
     }
   },

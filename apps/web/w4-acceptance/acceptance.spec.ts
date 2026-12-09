@@ -304,8 +304,8 @@ for (const locale of ['en', 'ar'] as const) {
     await context.addCookies([{ name: 'ff_locale', value: locale, url: origin }]);
     await page.goto(inbox);
     const sidebar = page.locator('aside nav');
-    expect(await sidebar.locator('a').evaluateAll((links) => links.slice(0, 3).map((a) => a.getAttribute('href')))).toEqual([
-      '/loyalty/dashboard/community', inbox, '/loyalty/dashboard/profile',
+    expect(await sidebar.locator('a').evaluateAll((links) => links.slice(0, 4).map((a) => a.getAttribute('href')))).toEqual([
+      '/loyalty/dashboard/community', inbox, '/loyalty/dashboard/notifications', '/loyalty/dashboard/profile',
     ]);
     const navLink = page.locator(`nav a[href="${inbox}"][aria-current="page"]:visible`);
     await expect(navLink.locator('[data-unread-badge]')).toHaveText('1');

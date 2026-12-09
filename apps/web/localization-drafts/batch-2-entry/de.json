@@ -1265,6 +1265,30 @@
           "rate_limited": "Zu viele Versuche. Versuchen Sie es später erneut.",
           "unavailable": "Dieser Vorgang ist derzeit nicht verfügbar. Versuchen Sie es später erneut."
         }
+      },
+      "rewardNotifications": {
+        "navLabel": "Prämien-Hinweise",
+        "title": "Prämien-Benachrichtigungen",
+        "description": "Prämien, Punkte und Stempel Ihrer Geschäfte.",
+        "kinds": {
+          "points_received": "Punkte erhalten.",
+          "stamp_received": "Stempel erhalten.",
+          "reward_received": "Prämie erhalten.",
+          "reward_redeemed": "Erfolgreich eingelöst."
+        },
+        "points": "{points} Punkte",
+        "unread": "Neu",
+        "markAllRead": "Alle als gelesen markieren",
+        "actionError": "Aktualisierung nicht möglich. Versuchen Sie es erneut.",
+        "emptyTitle": "Noch keine Prämien-Benachrichtigungen",
+        "emptyDescription": "Wenn Sie Punkte, Stempel oder Prämien erhalten oder eine Prämie einlösen, erscheint das hier.",
+        "emptyPage": "Keine Benachrichtigungen auf dieser Seite.",
+        "pages": "Seiten der Benachrichtigungen",
+        "newest": "Neueste",
+        "older": "Ältere Benachrichtigungen",
+        "loadErrorTitle": "Benachrichtigungen konnten nicht geladen werden",
+        "loadErrorDescription": "Das ist ein vorübergehendes Problem. Versuchen Sie es gleich noch einmal.",
+        "retry": "Erneut versuchen"
       }
     },
     "staff": {
@@ -1316,15 +1340,12 @@
           "amount": "Kaufbetrag",
           "confirmPurchase": "Geprüften Kauf bestätigen",
           "noPurchase": "Für diese Mitgliedschaft sind keine Käufe möglich.",
-          "redemptionNote": "Für die Übergabe einer Prämie brauchst du den QR-Code des Kunden. Scanne ihn, um eine Prämie einzulösen.",
-          "done": "Aktion abgeschlossen. Suche den Kunden vor einer weiteren Aktion erneut."
+          "redemptionNote": "Für die Übergabe einer Prämie brauchst du den QR-Code des Kunden. Scanne ihn, um eine Prämie einzulösen."
         },
         "cashierAppLink": "Kassen-App: öffnen oder installieren, Sitzungen und Kassiererkonten verwalten",
         "card": {
           "add": "Hinzufügen",
           "redeem": "Einlösen",
-          "actionCompleted": "Aktion abgeschlossen. Die Karte wurde aktualisiert. Scanne den QR-Code erneut, bevor du einen weiteren Kauf erfasst.",
-          "refreshRequired": "Aktion abgeschlossen, aber die Karte konnte nicht aktualisiert werden. Scanne erneut, um den aktuellen Stand zu sehen.",
           "title": "Mitgliedskarte",
           "points": "Punktestand",
           "visits": "Besuche",
@@ -1378,6 +1399,13 @@
         "confirming": "Wird bestätigt…",
         "confirmHandoff": "Übergabe bestätigen",
         "confirmError": "Diese Einlösung konnte nicht bestätigt werden."
+      },
+      "confirmation": {
+        "rewarded": "Erfolgreich belohnt",
+        "redeemed": "Erfolgreich eingelöst",
+        "cardUpdated": "Kundenkarte aktualisiert.",
+        "cardPending": "Die Kundenkarte wird in Kürze aktualisiert.",
+        "done": "Fertig"
       }
     }
   },
