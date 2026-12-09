@@ -32,5 +32,75 @@
  },
  "dashboard.nav.team": {
   "de": "Team"
+ },
+ "dashboard.billing.entitlements.features.sandbox.name": {
+  "fil": "Sandbox",
+  "sw": "Sandbox",
+  "lg": "Sandbox",
+  "tr": "Sandbox",
+  "de": "Sandbox",
+  "pt": "Sandbox",
+  "id": "Sandbox"
+ },
+ "dashboard.billing.plans.catalog.business.name": "Business",
+ "dashboard.billing.plans.catalog.enterprise.name": "Enterprise",
+ "dashboard.billing.plans.catalog.free.name": "Free",
+ "dashboard.billing.plans.catalog.growth.name": "Growth",
+ "dashboard.billing.plans.catalog.starter.name": "Starter",
+ "dashboard.settings.profileEmailLabel": {
+  "fil": "Email",
+  "lg": "Email",
+  "id": "Email"
+ },
+ "dashboard.publicProfile.locales.ar": "العربية",
+ "dashboard.publicProfile.locales.en": "English",
+ "dashboard.publicProfile.locales.es": "Español",
+ "dashboard.publicProfile.locales.fr": "Français",
+ "dashboard.publicProfile.platforms.facebook": "Facebook",
+ "dashboard.publicProfile.platforms.instagram": "Instagram",
+ "dashboard.publicProfile.platforms.linkedin": "LinkedIn",
+ "dashboard.publicProfile.platforms.tiktok": "TikTok",
+ "dashboard.publicProfile.platforms.x": "X",
+ "dashboard.publicProfile.platforms.youtube": "YouTube",
+ "dashboard.publicProfile.statusTitle": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "dashboard.publicProfile.website": {
+  "fil": "Website",
+  "de": "Website"
+ },
+ "branches.form.nameLabel": {
+  "de": "Name"
+ },
+ "branches.qr.title": {
+  "fil": "QR code",
+  "pt": "QR code"
+ },
+ "branches.qrButton": {
+  "fil": "QR code",
+  "pt": "QR code"
+ },
+ "dashboard.surveys.builder.desktop": {
+  "fil": "Desktop",
+  "de": "Desktop",
+  "id": "Desktop"
+ },
+ "dashboard.surveys.builder.mobile": {
+  "fil": "Mobile"
+ },
+ "dashboard.surveys.mine.statusFilter": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "dashboard.surveys.source.link": {
+  "fil": "Link",
+  "de": "Link",
+  "pt": "Link"
+ },
+ "dashboard.surveys.templates.postVisit.options.service": {
+  "de": "Service"
  }
 }

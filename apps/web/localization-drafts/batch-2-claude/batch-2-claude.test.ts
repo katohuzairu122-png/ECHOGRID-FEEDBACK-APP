@@ -70,7 +70,10 @@ describe('Batch 2 Part B offline drafts (batch-2-claude)', () => {
 
   it('keeps Urdu in Arabic script for right-to-left review and brand names untouched', () => {
     const ur = json('ur.json');
+    const invariant = json('invariant.json') as unknown as Record<string, string | Record<string, string>>;
     for (const [key, value] of Object.entries(ur)) {
+      const kept = invariant[key];
+      if (typeof kept === 'string' || (kept && 'ur' in kept)) continue; // reviewed invariant (brand, plan name, endonym)
       if (/\p{L}/u.test(value.replace(/\{[^{}]*\}/g, '').replace(/\b(Tentaship|QR|Share|Add to Home Screen|Badges|Shuffle|Drops)\b/g, ''))) expect(value, key).toMatch(/\p{Script=Arabic}/u);
       expect(value).not.toMatch(/[‎‏‪-‮⁦-⁩]/u);
     }
