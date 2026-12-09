@@ -15,6 +15,13 @@ export type NotificationItem = { id: string; kind: string; actorName: string | n
 export type NotificationPref = { kind: string; enabled: boolean; locked: boolean };
 export type JourneyItem = { awardId: string; name: string; description: string | null; shared: boolean };
 export type CommentItem = { handle: string; authorName: string; body: string; mine: boolean; createdAt: string };
+export type ConnectionDto = { customerId: string; displayName: string | null };
+export type OwnPostItem = { handle: string; kind: string; state: string; body: string };
+type Paged<T> = { items: T[]; nextCursor: string | null };
+const CURSOR = /^[A-Za-z0-9_-]{1,300}$/;
+/** A cursor from the address bar is passed on only when it has the shape the API issues. */
+export const safeCursor = (v: unknown): string | undefined => (typeof v === 'string' && CURSOR.test(v) ? v : undefined);
+const cursorParam = (cursor?: string) => (cursor && CURSOR.test(cursor) ? `&cursor=${cursor}` : '');
 
 async function load<T>(path: string, parse: (raw: unknown) => T): Promise<Loaded<T>> {
   try {
@@ -43,8 +50,34 @@ export const getOwnProfile = () => load('/community/social/profile', (raw): OwnP
   const r = raw as Record<string, unknown>;
   return { displayName: typeof r.displayName === 'string' ? str(r.displayName, 80) : null, bio: typeof r.bio === 'string' ? str(r.bio, 400) : null, discoverable: r.discoverable === true };
 });
-export const searchPeople = (q: string) => load(`/community/social/search?q=${encodeURIComponent(q.slice(0, 60))}&limit=20`, people);
-export const suggestPeople = () => load('/community/social/suggestions?limit=12', people);
+export const searchPeople = (q: string, cursor?: string) => load(`/community/social/search?q=${encodeURIComponent(q.slice(0, 60))}&limit=20${cursorParam(cursor)}`, people);
+export const suggestPeople = (cursor?: string) => load(`/community/social/suggestions?limit=12${cursorParam(cursor)}`, people);
+
+const connections = (raw: unknown): Paged<ConnectionDto> => {
+  const r = raw as { items?: unknown[]; nextCursor?: unknown } | null;
+  if (!r || !Array.isArray(r.items) || r.items.length > 50) throw new Error('Invalid connections');
+  return {
+    items: r.items.map((x) => {
+      const p = x as Record<string, unknown>;
+      if (typeof p.customerId !== 'string' || !UUID.test(p.customerId)) throw new Error('Invalid connection');
+      return { customerId: p.customerId, displayName: typeof p.displayName === 'string' ? str(p.displayName, 80) || null : null };
+    }),
+    nextCursor: safeCursor(r.nextCursor) ?? null,
+  };
+};
+export const getFollowing = (cursor?: string) => load(`/community/social/following?limit=20${cursorParam(cursor)}`, connections);
+export const getBlocked = (cursor?: string) => load(`/community/social/blocks?limit=20${cursorParam(cursor)}`, connections);
+
+export const getOwnPosts = () => load('/community/posts/mine', (raw): OwnPostItem[] => {
+  if (!Array.isArray(raw) || raw.length > 100) throw new Error('Invalid posts');
+  return raw.map((x) => {
+    const p = x as Record<string, unknown>;
+    const handle = typeof p.handle === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.handle) ? p.handle : null;
+    if (!handle) throw new Error('Invalid post');
+    const body = typeof p.live_body === 'string' ? p.live_body : typeof p.latest_body === 'string' ? p.latest_body : '';
+    return { handle, kind: str(p.kind, 40), state: str(p.state, 20), body: str(body, 2000) };
+  });
+});
 
 export const getNotifications = () => load('/community/notifications?limit=30', (raw): { items: NotificationItem[] } => {
   const r = raw as { items?: unknown[] } | null;
@@ -68,8 +101,11 @@ export const getJourneys = (locale: string) => load(`/community/journeys/mine?lo
   return raw.map((x) => { const j = x as Record<string, unknown>; if (typeof j.awardId !== 'string' || !UUID.test(j.awardId)) throw new Error('Invalid journey'); return { awardId: j.awardId, name: str(j.name, 120), description: typeof j.description === 'string' ? str(j.description, 400) : null, shared: j.shared === true }; });
 });
 
-export const getComments = (postHandle: string) => load(`/community/interactions/posts/${encodeURIComponent(postHandle)}/comments?limit=20`, (raw): CommentItem[] => {
-  const r = raw as { items?: unknown[] } | null;
+export const getComments = (postHandle: string, cursor?: string) => load(`/community/interactions/posts/${encodeURIComponent(postHandle)}/comments?limit=20${cursorParam(cursor)}`, (raw): Paged<CommentItem> => {
+  const r = raw as { items?: unknown[]; nextCursor?: unknown } | null;
   if (!r || !Array.isArray(r.items) || r.items.length > 50) throw new Error('Invalid comments');
-  return r.items.map((x) => { const c = x as Record<string, unknown>; return { handle: str(c.handle, 40), authorName: str(c.authorName, 80), body: str(c.body, 1000), mine: c.mine === true, createdAt: str(c.createdAt, 40) }; });
+  return {
+    items: r.items.map((x) => { const c = x as Record<string, unknown>; return { handle: str(c.handle, 40), authorName: str(c.authorName, 80), body: str(c.body, 1000), mine: c.mine === true, createdAt: str(c.createdAt, 40) }; }),
+    nextCursor: safeCursor(r.nextCursor) ?? null,
+  };
 });

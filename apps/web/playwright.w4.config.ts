@@ -7,7 +7,10 @@ if (!['localhost', '127.0.0.1'].includes(database.hostname) || database.pathname
 }
 
 const servers = Array.isArray(base.webServer) ? base.webServer : [];
-const api = servers[0]!;
+const baseApi = servers[0]!;
+// COMMUNITY-FINAL-01: the Community journey needs the social controls open. This is a disposable local-stack variable only; deployed environments are unaffected.
+const communityOn = ['NETWORK_FEED_ENABLED', 'COMMUNITY_PROFILES_DISCOVERY_ENABLED', 'COMMUNITY_CUSTOMER_FOLLOWING_ENABLED', 'COMMUNITY_CUSTOMER_POSTS_ENABLED', 'COMMUNITY_INTERACTIONS_ENABLED'];
+const api = { ...baseApi, command: `${String(baseApi.command).replace('--var NETWORK_FEED_ENABLED:false', '')} ${communityOn.map((k) => `--var ${k}:true`).join(' ')}` };
 export default defineConfig({
   ...base,
   testDir: './w4-acceptance',

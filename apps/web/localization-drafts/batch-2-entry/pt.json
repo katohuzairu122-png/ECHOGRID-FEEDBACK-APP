@@ -1065,7 +1065,9 @@
             "followLabel": "Seguir {name}",
             "unfollowLabel": "Deixar de seguir {name}",
             "block": "Bloquear",
-            "blockLabel": "Bloquear {name}"
+            "blockLabel": "Bloquear {name}",
+            "more": "Mostrar mais",
+            "connections": "Seguindo e bloqueados"
           },
           "errors": {
             "invalid": "Não foi possível enviar. Confira os dados e tente novamente.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Experiência de compra",
               "recommendation": "Recomendação",
               "loyalty_journey": "Jornada de fidelidade"
-            }
+            },
+            "mine": "Minhas publicações"
           },
           "post": {
             "like": "Curtir",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Depreciação de concorrente",
               "unsafe_link": "Link inseguro",
               "spam_or_duplicate": "Spam ou conteúdo duplicado"
-            }
+            },
+            "viewComments": "Ver comentários",
+            "unshare": "Desfazer compartilhamento"
           },
           "notifications": {
             "title": "Notificações",
@@ -1167,6 +1172,37 @@
             "shared": "Visível",
             "showLabel": "Mostrar {name} no meu perfil",
             "hideLabel": "Ocultar {name} do meu perfil"
+          },
+          "connections": {
+            "title": "Seguindo e bloqueados",
+            "description": "Deixe de seguir ou desbloqueie em um só lugar.",
+            "followingTitle": "Pessoas que você segue",
+            "blockedTitle": "Pessoas que você bloqueou",
+            "noFollowing": "Você não segue ninguém.",
+            "noBlocked": "Você não bloqueou ninguém.",
+            "unfollow": "Deixar de seguir",
+            "unblock": "Desbloquear",
+            "error": "Não foi possível carregar esta lista. Tente novamente mais tarde."
+          },
+          "mine": {
+            "title": "Minhas publicações",
+            "description": "Publicações que você escreveu e em que etapa da revisão cada uma está.",
+            "empty": "Você ainda não publicou nada.",
+            "error": "Não foi possível carregar suas publicações. Tente novamente mais tarde.",
+            "withdraw": "Retirar",
+            "states": {
+              "pending": "Em revisão",
+              "published": "Publicada",
+              "rejected": "Não aprovada",
+              "removed": "Removida"
+            }
+          },
+          "comments": {
+            "title": "Comentários",
+            "empty": "Ainda não há comentários.",
+            "error": "Não foi possível carregar os comentários. Tente novamente mais tarde.",
+            "back": "Voltar ao Feed",
+            "delete": "Excluir"
           }
         }
       },
@@ -2060,6 +2096,71 @@
         "unauthorized_content": "Conteúdo não autorizado",
         "other": "Outro"
       }
+    },
+    "moderation": {
+      "title": "Denúncias da Rede de Empresas",
+      "description": "Analise apenas o conteúdo da rede de empresas incluído na denúncia. Todas as decisões são registradas.",
+      "supportReadOnly": "O suporte tem acesso somente para leitura. Os controles de moderação estão disponíveis para administradores da plataforma.",
+      "accessPurpose": "Finalidade deste acesso",
+      "accessPurposeHint": "Explique a tarefa de suporte ou investigação. A finalidade e o recurso acessado serão registrados no log de auditoria.",
+      "viewReports": "Ver denúncias",
+      "viewReport": "Ver denúncia",
+      "viewParticipations": "Ver registros de participação",
+      "viewHistory": "Ver histórico de parcerias",
+      "changeAccessPurpose": "Alterar finalidade do acesso",
+      "oversightNavigation": "Supervisão da Rede de Empresas",
+      "empty": "Nenhuma denúncia em aberto.",
+      "details": "Detalhes da denúncia",
+      "reason": "Motivo da decisão de moderação",
+      "confirmReview": "Enviar a decisão sobre esta denúncia com o motivo exibido?",
+      "reviewing": "Marcar como em análise",
+      "resolved": "Resolver denúncia",
+      "dismissed": "Rejeitar denúncia",
+      "reportedContent": "Conteúdo denunciado",
+      "notFound": "Denúncia não encontrada.",
+      "auditHistory": "Decisões registradas sobre denúncias",
+      "noAuditHistory": "Ainda não há histórico de moderação registrado.",
+      "openPartnershipHistory": "Abrir histórico e administração de parcerias",
+      "participationTitle": "Supervisão da participação",
+      "participationDescription": "Revise os registros de participação das empresas. A adesão só ficará disponível quando os termos aprovados forem ativados.",
+      "participationStatus": "Participação",
+      "businessStatus": "Situação da empresa",
+      "termsVersion": "Versão dos termos",
+      "enrolledAt": "Data da adesão",
+      "notAvailable": "Indisponível",
+      "restrictParticipation": "Restringir participação",
+      "restoreParticipation": "Restaurar participação",
+      "confirmRestrictParticipation": "Restringir a participação desta empresa na rede B2B? O motivo será registrado.",
+      "confirmRestoreParticipation": "Restaurar a participação B2B desta empresa? O motivo será registrado.",
+      "partnershipHistory": "Investigação da parceria",
+      "partnership": "Registro da parceria",
+      "status": "Situação",
+      "createdAt": "Data de criação",
+      "businessA": "Empresa A",
+      "businessB": "Empresa B",
+      "moderationControls": "Administração da plataforma",
+      "moderationEffect": "A restrição e o encerramento removem imediatamente os acessos que dependem da parceria. Uma ação administrativa não gera o consentimento da outra parte.",
+      "confirmPartnershipModeration": "Aplicar esta ação à parceria? Verifique a ação e o motivo antes de continuar.",
+      "applyModeration": "Aplicar ação",
+      "restrictPartnership": "Restringir parceria",
+      "restorePartnership": "Restaurar parceria",
+      "terminatePartnership": "Encerrar parceria",
+      "lifecycleHistory": "Histórico das etapas da parceria",
+      "moderationHistory": "Histórico de auditoria administrativa",
+      "systemActor": "Sistema",
+      "reportPagination": "Páginas de análise de denúncias",
+      "previousPage": "Página anterior",
+      "nextPage": "Próxima página",
+      "participationPagination": "Páginas de análise de participação",
+      "lifecycleHistoryPagination": "Páginas do histórico das etapas da parceria",
+      "moderationHistoryPagination": "Páginas do histórico de moderação da parceria",
+      "reportStatusFilter": "Situação da denúncia",
+      "applyStatusFilter": "Aplicar filtro",
+      "status_open": "Em aberto",
+      "status_reviewing": "Em análise",
+      "status_resolved": "Resolvida",
+      "status_dismissed": "Rejeitada",
+      "status_all": "Todas as situações"
     }
   }
 }

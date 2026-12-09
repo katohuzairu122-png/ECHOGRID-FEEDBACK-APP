@@ -1065,7 +1065,9 @@
             "followLabel": "{name} adlı kişiyi takip et",
             "unfollowLabel": "{name} adlı kişiyi takip etmeyi bırak",
             "block": "Engelle",
-            "blockLabel": "{name} adlı kişiyi engelle"
+            "blockLabel": "{name} adlı kişiyi engelle",
+            "more": "Daha fazla göster",
+            "connections": "Takip edilenler ve engellenenler"
           },
           "errors": {
             "invalid": "Bu içerik gönderilemedi. Bilgileri kontrol edip tekrar deneyin.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Alışveriş deneyimi",
               "recommendation": "Öneri",
               "loyalty_journey": "Sadakat yolculuğu"
-            }
+            },
+            "mine": "Gönderilerim"
           },
           "post": {
             "like": "Beğen",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Rakibi karalama",
               "unsafe_link": "Güvenli olmayan bağlantı",
               "spam_or_duplicate": "Spam veya yinelenen içerik"
-            }
+            },
+            "viewComments": "Yorumları gör",
+            "unshare": "Paylaşımı geri al"
           },
           "notifications": {
             "title": "Bildirimler",
@@ -1167,6 +1172,37 @@
             "shared": "Gösteriliyor",
             "showLabel": "{name} rozetini profilimde göster",
             "hideLabel": "{name} rozetini profilimden gizle"
+          },
+          "connections": {
+            "title": "Takip edilenler ve engellenenler",
+            "description": "Takibi bırakın veya engeli tek yerden kaldırın.",
+            "followingTitle": "Takip ettiğiniz kişiler",
+            "blockedTitle": "Engellediğiniz kişiler",
+            "noFollowing": "Kimseyi takip etmiyorsunuz.",
+            "noBlocked": "Kimseyi engellemediniz.",
+            "unfollow": "Takibi bırak",
+            "unblock": "Engeli kaldır",
+            "error": "Bu liste yüklenemedi. Lütfen daha sonra tekrar deneyin."
+          },
+          "mine": {
+            "title": "Gönderilerim",
+            "description": "Yazdığınız gönderiler ve her birinin inceleme durumu.",
+            "empty": "Henüz gönderi paylaşmadınız.",
+            "error": "Gönderileriniz yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+            "withdraw": "Geri çek",
+            "states": {
+              "pending": "İncelemede",
+              "published": "Yayında",
+              "rejected": "Onaylanmadı",
+              "removed": "Kaldırıldı"
+            }
+          },
+          "comments": {
+            "title": "Yorumlar",
+            "empty": "Henüz yorum yok.",
+            "error": "Yorumlar yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+            "back": "Akışa dön",
+            "delete": "Sil"
           }
         }
       },
@@ -2060,6 +2096,71 @@
         "unauthorized_content": "Yetkisiz içerik",
         "other": "Diğer"
       }
+    },
+    "moderation": {
+      "title": "İş Ağı raporları",
+      "description": "Yalnızca rapora eklenen iş ağı içeriğini inceleyin. Tüm kararlar kaydedilir.",
+      "supportReadOnly": "Destek erişimi salt okunurdur. Moderasyon kontrollerini platform yöneticileri kullanabilir.",
+      "accessPurpose": "Bu erişimin amacı",
+      "accessPurposeHint": "Destek veya inceleme görevini açıklayın. Bu amaç ve erişilen kaynak denetim günlüğüne kaydedilecektir.",
+      "viewReports": "Raporları görüntüle",
+      "viewReport": "Raporu görüntüle",
+      "viewParticipations": "Katılım kayıtlarını görüntüle",
+      "viewHistory": "Ortaklık geçmişini görüntüle",
+      "changeAccessPurpose": "Erişim amacını değiştir",
+      "oversightNavigation": "İş Ağı gözetimi",
+      "empty": "Açık rapor yok.",
+      "details": "Rapor ayrıntıları",
+      "reason": "Moderasyon kararının gerekçesi",
+      "confirmReview": "Bu raporla ilgili karar, gösterilen gerekçeyle birlikte gönderilsin mi?",
+      "reviewing": "İnceleniyor olarak işaretle",
+      "resolved": "Raporu çözüme kavuştur",
+      "dismissed": "Raporu reddet",
+      "reportedContent": "Bildirilen içerik",
+      "notFound": "Rapor bulunamadı.",
+      "auditHistory": "Kaydedilmiş rapor kararları",
+      "noAuditHistory": "Henüz moderasyon geçmişi kaydedilmedi.",
+      "openPartnershipHistory": "Ortaklık geçmişini ve yönetimini aç",
+      "participationTitle": "Katılım gözetimi",
+      "participationDescription": "İşletmelerin katılım kayıtlarını inceleyin. Onaylı koşullar yürürlüğe girene kadar kayıt yapılamaz.",
+      "participationStatus": "Katılım",
+      "businessStatus": "İşletme durumu",
+      "termsVersion": "Koşul sürümü",
+      "enrolledAt": "Kayıt zamanı",
+      "notAvailable": "Kullanılamıyor",
+      "restrictParticipation": "Katılımı kısıtla",
+      "restoreParticipation": "Katılımı geri yükle",
+      "confirmRestrictParticipation": "Bu işletmenin B2B ağına katılımı kısıtlansın mı? Gerekçe kaydedilecektir.",
+      "confirmRestoreParticipation": "Bu işletmenin B2B katılımı geri yüklensin mi? Gerekçe kaydedilecektir.",
+      "partnershipHistory": "Ortaklık incelemesi",
+      "partnership": "Ortaklık kaydı",
+      "status": "Durum",
+      "createdAt": "Oluşturulma zamanı",
+      "businessA": "İşletme A",
+      "businessB": "İşletme B",
+      "moderationControls": "Platform yönetimi",
+      "moderationEffect": "Kısıtlama ve sonlandırma, ortaklığa bağlı erişimi hemen kaldırır. İdari işlem, karşı tarafın onayı yerine geçmez.",
+      "confirmPartnershipModeration": "Bu ortaklık işlemi uygulansın mı? Devam etmeden önce işlemi ve gerekçeyi doğrulayın.",
+      "applyModeration": "İşlemi uygula",
+      "restrictPartnership": "Ortaklığı kısıtla",
+      "restorePartnership": "Ortaklığı geri yükle",
+      "terminatePartnership": "Ortaklığı sonlandır",
+      "lifecycleHistory": "Ortaklık yaşam döngüsü geçmişi",
+      "moderationHistory": "İdari denetim geçmişi",
+      "systemActor": "Sistem",
+      "reportPagination": "Rapor inceleme sayfaları",
+      "previousPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa",
+      "participationPagination": "Katılım inceleme sayfaları",
+      "lifecycleHistoryPagination": "Ortaklık yaşam döngüsü geçmişi sayfaları",
+      "moderationHistoryPagination": "Ortaklık moderasyon geçmişi sayfaları",
+      "reportStatusFilter": "Rapor durumu",
+      "applyStatusFilter": "Filtreyi uygula",
+      "status_open": "Açık",
+      "status_reviewing": "İnceleniyor",
+      "status_resolved": "Çözüldü",
+      "status_dismissed": "Reddedildi",
+      "status_all": "Tüm durumlar"
     }
   }
 }

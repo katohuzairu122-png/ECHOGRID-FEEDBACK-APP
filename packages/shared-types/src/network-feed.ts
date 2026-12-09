@@ -24,6 +24,8 @@ export const networkFeedItemSchema = z.object({
   commentCount: z.number().int().min(0).nullable().optional(),
   /** COM-LIVE-07: reshares this viewer can see of the post (derived), and, on a reshare entry, who shared it. Never a private recipient. */
   shareCount: z.number().int().min(0).nullable().optional(),
+  /** COMMUNITY-FINAL-01: whether this viewer has reshared the post, so the control can undo it. Derived from the viewer's own reshare row. */
+  viewerShared: z.boolean().nullable().optional(),
   /** COM-LIVE-09: handle of the post's approved image; fetch it from /community/media/:handle/content. Absent when the post has none. */
   mediaHandle: z.string().regex(/^[A-Za-z0-9_-]{22}$/).optional(),
   sharedById: z.string().uuid().nullable().optional(),

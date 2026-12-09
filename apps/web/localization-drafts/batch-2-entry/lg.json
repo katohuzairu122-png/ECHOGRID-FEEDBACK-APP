@@ -1065,7 +1065,9 @@
             "followLabel": "Goberera {name}",
             "unfollowLabel": "Lekera awo okugoberera {name}",
             "block": "Ziyiza",
-            "blockLabel": "Ziyiza {name}"
+            "blockLabel": "Ziyiza {name}",
+            "more": "Laba ebisingawo",
+            "connections": "Be ofuna n’abazibiddwa"
           },
           "errors": {
             "invalid": "Kino tekisobodde kusindikibwa. Kebera ebikwata ku kino ogezeeko nate.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Obumanyirivu mu kugula",
               "recommendation": "Okuteesa ku kirungi",
               "loyalty_journey": "Olugendo mu nteekateeka y’obwesigwa"
-            }
+            },
+            "mine": "Ebiwandiiko byange"
           },
           "post": {
             "like": "Yagala",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Okuvvoola omuvuganya mu busuubuzi",
               "unsafe_link": "Link etali ya bukuumi",
               "spam_or_duplicate": "Obubaka obuteetaagibwa oba ebiddiddwamu"
-            }
+            },
+            "viewComments": "Laba ebigambo",
+            "unshare": "Ggyawo okugabana"
           },
           "notifications": {
             "title": "Ebimanyisibwa",
@@ -1167,6 +1172,37 @@
             "shared": "Kilagibwa",
             "showLabel": "Laga {name} ku bikwata ku nze",
             "hideLabel": "Kweka {name} ku bikwata ku nze"
+          },
+          "connections": {
+            "title": "Be ofuna n’abazibiddwa",
+            "description": "Lekera awo okugoberera oba oggyewo okuziyiza ng’okozesa ekifo kimu.",
+            "followingTitle": "Abantu b’ogoberera",
+            "blockedTitle": "Abantu b’ozibyewo",
+            "noFollowing": "Togoberera muntu yenna.",
+            "noBlocked": "Tozibyeewo muntu yenna.",
+            "unfollow": "Lekera awo okugoberera",
+            "unblock": "Ggyawo okuziyiza",
+            "error": "Olukalala luno terusobodde kuggyibwa. Ddamu ogezeeko oluvannyuma."
+          },
+          "mine": {
+            "title": "Ebiwandiiko byange",
+            "description": "Ebiwandiiko by’owandiise n’aw’biri mu kwekebejjebwa.",
+            "empty": "Tonnaba kuwandiika kintu kyonna.",
+            "error": "Ebiwandiiko byo tebisobodde kuggyibwa. Ddamu ogezeeko oluvannyuma.",
+            "withdraw": "Zzaayo",
+            "states": {
+              "pending": "Kikebejjebwa",
+              "published": "Kyatuumiddwa",
+              "rejected": "Tekikkiriziddwa",
+              "removed": "Kiggiddwawo"
+            }
+          },
+          "comments": {
+            "title": "Ebigambo",
+            "empty": "Tewali bigambo bikyali.",
+            "error": "Ebigambo tebisobodde kuggyibwa. Ddamu ogezeeko oluvannyuma.",
+            "back": "Ddayo ku Feed",
+            "delete": "Ggyawo"
           }
         }
       },
@@ -2060,6 +2096,71 @@
         "unauthorized_content": "Ebirimu ebitaliimu lukusa",
         "other": "Ebirala"
       }
+    },
+    "moderation": {
+      "title": "Okuloopa ku Mukutu gwa Bizinesi",
+      "description": "Kebera ebiri ku Mukutu gwa Bizinesi ebiteekeddwa mu kuloopa kwokka. Okusalawo kwonna kuwandiikibwa.",
+      "supportReadOnly": "Abayambi basobola kulaba kwokka. Abaddukanya omukutu be basobola okusalawo ku biri ku mukutu.",
+      "accessPurpose": "Ensonga lwaki oyagala okulaba bino",
+      "accessPurposeHint": "Nnyonnyola omulimu gw'okuyamba oba ogw'okunoonyereza. Ensonga eno n'ekyo ky'olabye bijja kuwandiikibwa mu lukalala lw'okukebera.",
+      "viewReports": "Laba ebyaloopeddwa",
+      "viewReport": "Laba ekiloopeddwa",
+      "viewParticipations": "Laba ebiwandiiko by'okwetaba",
+      "viewHistory": "Laba ebyafaayo by'okukolera awamu",
+      "changeAccessPurpose": "Kyusa ensonga lwaki oyagala okulaba bino",
+      "oversightNavigation": "Okulabirira Omukutu gwa Bizinesi",
+      "empty": "Tewali kuloopa kukyali kuggule.",
+      "details": "Ebikwata ku kuloopa",
+      "reason": "Ensonga y'okusalawo ku kuloopa",
+      "confirmReview": "Owaayo okusalawo kuno ku kuloopa n'ensonga eragiddwa?",
+      "reviewing": "Laga nti kikeberebwa",
+      "resolved": "Maliriza okukola ku kuloopa",
+      "dismissed": "Goba okuloopa",
+      "reportedContent": "Ebyaloopeddwa",
+      "notFound": "Okuloopa tekuzuuliddwa.",
+      "auditHistory": "Okusalawo ku kuloopa okuwandiikiddwa",
+      "noAuditHistory": "Tewali byafaayo bya kusalawo biwandiikiddwa.",
+      "openPartnershipHistory": "Ggulawo ebyafaayo n'okuddukanya okukolera awamu",
+      "participationTitle": "Okulabirira okwetaba",
+      "participationDescription": "Kebera ebiwandiiko by'okwetaba kwa bizinesi. Tekisoboka kwewandiisa okutuusa ng'amateeka agakkiriziddwa gatandise okukola.",
+      "participationStatus": "Okwetaba",
+      "businessStatus": "Embeera ya bizinesi",
+      "termsVersion": "Enkyusa y'amateeka",
+      "enrolledAt": "Ekiseera we yeewandiisiza",
+      "notAvailable": "Tekiriwo",
+      "restrictParticipation": "Kugira okwetaba",
+      "restoreParticipation": "Zzaawo okwetaba",
+      "confirmRestrictParticipation": "Okugira bizinesi eno okwetaba ku mukutu gwa B2B? Ensonga ejja kuwandiikibwa.",
+      "confirmRestoreParticipation": "Okuzzaawo okwetaba kwa bizinesi eno mu B2B? Ensonga ejja kuwandiikibwa.",
+      "partnershipHistory": "Okunoonyereza ku kukolera awamu",
+      "partnership": "Ekiwandiiko ky'okukolera awamu",
+      "status": "Embeera",
+      "createdAt": "Ekiseera we kyateekerwawo",
+      "businessA": "Bizinesi A",
+      "businessB": "Bizinesi B",
+      "moderationControls": "Okuddukanya omukutu",
+      "moderationEffect": "Okugira oba okukomya okukolera awamu kuggyawo amangu ago olukusa olwesigamye ku kukolera awamu okwo. Ekikolwa ky'omuddukanya tekitegeeza nti oludda olulala lukkirizza.",
+      "confirmPartnershipModeration": "Okukola kino ku kukolera awamu? Kakasa ekikolwa n'ensonga nga tonnagenda mu maaso.",
+      "applyModeration": "Kola ekikolwa",
+      "restrictPartnership": "Kugira okukolera awamu",
+      "restorePartnership": "Zzaawo okukolera awamu",
+      "terminatePartnership": "Komya okukolera awamu",
+      "lifecycleHistory": "Ebyafaayo by'emitendera gy'okukolera awamu",
+      "moderationHistory": "Ebyafaayo by'okukebera emirimu gy'abaddukanya",
+      "systemActor": "Enkola",
+      "reportPagination": "Emiko gy'okukebera ebyaloopeddwa",
+      "previousPage": "Omuko ogwayita",
+      "nextPage": "Omuko oguddako",
+      "participationPagination": "Emiko gy'okukebera okwetaba",
+      "lifecycleHistoryPagination": "Emiko gy'ebyafaayo by'emitendera gy'okukolera awamu",
+      "moderationHistoryPagination": "Emiko gy'ebyafaayo by'okulabirira okukolera awamu",
+      "reportStatusFilter": "Embeera y'okuloopa",
+      "applyStatusFilter": "Kozesa eky'okusunsula",
+      "status_open": "Kuggule",
+      "status_reviewing": "Kukeberwa",
+      "status_resolved": "Kumaze okukolebwako",
+      "status_dismissed": "Kugobeddwa",
+      "status_all": "Embeera zonna"
     }
   }
 }

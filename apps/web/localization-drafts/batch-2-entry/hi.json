@@ -1065,7 +1065,9 @@
             "followLabel": "{name} को फ़ॉलो करें",
             "unfollowLabel": "{name} को फ़ॉलो करना बंद करें",
             "block": "ब्लॉक करें",
-            "blockLabel": "{name} को ब्लॉक करें"
+            "blockLabel": "{name} को ब्लॉक करें",
+            "more": "और दिखाएँ",
+            "connections": "फ़ॉलो और ब्लॉक"
           },
           "errors": {
             "invalid": "इसे भेजा नहीं जा सका। जानकारी जाँचें और फिर कोशिश करें।",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "खरीदारी का अनुभव",
               "recommendation": "सिफ़ारिश",
               "loyalty_journey": "लॉयल्टी का सफ़र"
-            }
+            },
+            "mine": "मेरी पोस्ट"
           },
           "post": {
             "like": "पसंद करें",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "प्रतिस्पर्धी को बदनाम करना",
               "unsafe_link": "असुरक्षित लिंक",
               "spam_or_duplicate": "स्पैम या दोहराई गई सामग्री"
-            }
+            },
+            "viewComments": "टिप्पणियाँ देखें",
+            "unshare": "शेयर वापस लें"
           },
           "notifications": {
             "title": "सूचनाएँ",
@@ -1167,6 +1172,37 @@
             "shared": "दिख रहा है",
             "showLabel": "{name} मेरी प्रोफ़ाइल पर दिखाएँ",
             "hideLabel": "{name} मेरी प्रोफ़ाइल से छिपाएँ"
+          },
+          "connections": {
+            "title": "फ़ॉलो और ब्लॉक",
+            "description": "एक ही जगह से फ़ॉलो करना बंद करें या ब्लॉक हटाएँ।",
+            "followingTitle": "जिन्हें आप फ़ॉलो करते हैं",
+            "blockedTitle": "जिन्हें आपने ब्लॉक किया है",
+            "noFollowing": "आप किसी को फ़ॉलो नहीं कर रहे हैं।",
+            "noBlocked": "आपने किसी को ब्लॉक नहीं किया है।",
+            "unfollow": "फ़ॉलो बंद करें",
+            "unblock": "अनब्लॉक करें",
+            "error": "यह सूची लोड नहीं हो सकी। कृपया बाद में फिर कोशिश करें।"
+          },
+          "mine": {
+            "title": "मेरी पोस्ट",
+            "description": "आपकी लिखी पोस्ट और हर एक समीक्षा के किस चरण में है।",
+            "empty": "आपने अभी तक कुछ पोस्ट नहीं किया है।",
+            "error": "आपकी पोस्ट लोड नहीं हो सकीं। कृपया बाद में फिर कोशिश करें।",
+            "withdraw": "वापस लें",
+            "states": {
+              "pending": "समीक्षा में",
+              "published": "प्रकाशित",
+              "rejected": "स्वीकृत नहीं",
+              "removed": "हटाई गई"
+            }
+          },
+          "comments": {
+            "title": "टिप्पणियाँ",
+            "empty": "अभी तक कोई टिप्पणी नहीं है।",
+            "error": "टिप्पणियाँ लोड नहीं हो सकीं। कृपया बाद में फिर कोशिश करें।",
+            "back": "फ़ीड पर वापस जाएँ",
+            "delete": "हटाएँ"
           }
         }
       },
@@ -2060,6 +2096,71 @@
         "unauthorized_content": "अनधिकृत सामग्री",
         "other": "अन्य"
       }
+    },
+    "moderation": {
+      "title": "व्यापार नेटवर्क की रिपोर्टें",
+      "description": "रिपोर्ट में शामिल व्यापार नेटवर्क की सामग्री की ही समीक्षा करें। सभी निर्णय दर्ज किए जाते हैं।",
+      "supportReadOnly": "सहायता टीम को केवल देखने की अनुमति है। मॉडरेशन नियंत्रण प्लेटफ़ॉर्म प्रशासकों के लिए उपलब्ध हैं।",
+      "accessPurpose": "इस पहुँच का उद्देश्य",
+      "accessPurposeHint": "सहायता या जाँच के काम का विवरण दें। यह उद्देश्य और देखा गया संसाधन ऑडिट लॉग में दर्ज होंगे।",
+      "viewReports": "रिपोर्टें देखें",
+      "viewReport": "रिपोर्ट देखें",
+      "viewParticipations": "भागीदारी के रिकॉर्ड देखें",
+      "viewHistory": "साझेदारी का इतिहास देखें",
+      "changeAccessPurpose": "पहुँच का उद्देश्य बदलें",
+      "oversightNavigation": "व्यापार नेटवर्क की निगरानी",
+      "empty": "कोई खुली रिपोर्ट नहीं है।",
+      "details": "रिपोर्ट का विवरण",
+      "reason": "मॉडरेशन निर्णय का कारण",
+      "confirmReview": "क्या दिखाए गए कारण के साथ इस रिपोर्ट पर निर्णय जमा करें?",
+      "reviewing": "समीक्षा जारी के रूप में चिह्नित करें",
+      "resolved": "रिपोर्ट का निपटारा करें",
+      "dismissed": "रिपोर्ट खारिज करें",
+      "reportedContent": "रिपोर्ट की गई सामग्री",
+      "notFound": "रिपोर्ट नहीं मिली।",
+      "auditHistory": "रिपोर्टों पर दर्ज निर्णय",
+      "noAuditHistory": "मॉडरेशन का कोई इतिहास अभी दर्ज नहीं है।",
+      "openPartnershipHistory": "साझेदारी का इतिहास और प्रशासन खोलें",
+      "participationTitle": "भागीदारी की निगरानी",
+      "participationDescription": "व्यवसायों की भागीदारी के रिकॉर्ड की समीक्षा करें। स्वीकृत शर्तें सक्रिय होने तक नामांकन उपलब्ध नहीं होगा।",
+      "participationStatus": "भागीदारी",
+      "businessStatus": "व्यवसाय की स्थिति",
+      "termsVersion": "शर्तों का संस्करण",
+      "enrolledAt": "नामांकन की तारीख",
+      "notAvailable": "उपलब्ध नहीं",
+      "restrictParticipation": "भागीदारी पर रोक लगाएँ",
+      "restoreParticipation": "भागीदारी बहाल करें",
+      "confirmRestrictParticipation": "क्या इस व्यवसाय की B2B नेटवर्क में भागीदारी पर रोक लगाएँ? कारण दर्ज किया जाएगा।",
+      "confirmRestoreParticipation": "क्या इस व्यवसाय की B2B भागीदारी बहाल करें? कारण दर्ज किया जाएगा।",
+      "partnershipHistory": "साझेदारी की जाँच",
+      "partnership": "साझेदारी का रिकॉर्ड",
+      "status": "स्थिति",
+      "createdAt": "बनाने की तारीख",
+      "businessA": "व्यवसाय A",
+      "businessB": "व्यवसाय B",
+      "moderationControls": "प्लेटफ़ॉर्म प्रशासन",
+      "moderationEffect": "रोक लगाने या साझेदारी समाप्त करने से उस साझेदारी पर निर्भर पहुँच तुरंत हट जाती है। प्रशासनिक कार्रवाई दूसरे पक्ष की सहमति नहीं मानी जाती।",
+      "confirmPartnershipModeration": "क्या साझेदारी पर यह कार्रवाई लागू करें? आगे बढ़ने से पहले कार्रवाई और कारण जाँचें।",
+      "applyModeration": "कार्रवाई लागू करें",
+      "restrictPartnership": "साझेदारी पर रोक लगाएँ",
+      "restorePartnership": "साझेदारी बहाल करें",
+      "terminatePartnership": "साझेदारी समाप्त करें",
+      "lifecycleHistory": "साझेदारी के पूरे जीवनचक्र का इतिहास",
+      "moderationHistory": "प्रशासनिक ऑडिट इतिहास",
+      "systemActor": "प्रणाली",
+      "reportPagination": "रिपोर्ट समीक्षा के पन्ने",
+      "previousPage": "पिछला पन्ना",
+      "nextPage": "अगला पन्ना",
+      "participationPagination": "भागीदारी समीक्षा के पन्ने",
+      "lifecycleHistoryPagination": "साझेदारी जीवनचक्र के इतिहास के पन्ने",
+      "moderationHistoryPagination": "साझेदारी मॉडरेशन के इतिहास के पन्ने",
+      "reportStatusFilter": "रिपोर्ट की स्थिति",
+      "applyStatusFilter": "फ़िल्टर लागू करें",
+      "status_open": "खुली",
+      "status_reviewing": "समीक्षा जारी",
+      "status_resolved": "निपटाई गई",
+      "status_dismissed": "खारिज की गई",
+      "status_all": "सभी स्थितियाँ"
     }
   }
 }

@@ -1065,7 +1065,9 @@
             "followLabel": "Fuata {name}",
             "unfollowLabel": "Acha kufuata {name}",
             "block": "Zuia",
-            "blockLabel": "Zuia {name}"
+            "blockLabel": "Zuia {name}",
+            "more": "Onyesha zaidi",
+            "connections": "Unaowafuata na waliozuiwa"
           },
           "errors": {
             "invalid": "Haikuweza kutumwa. Kagua maelezo kisha ujaribu tena.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Uzoefu wa ununuzi",
               "recommendation": "Pendekezo",
               "loyalty_journey": "Safari ya uaminifu"
-            }
+            },
+            "mine": "Machapisho yangu"
           },
           "post": {
             "like": "Penda",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Kumchafua mshindani",
               "unsafe_link": "Kiungo kisicho salama",
               "spam_or_duplicate": "Ujumbe taka au maudhui yaliyorudiwa"
-            }
+            },
+            "viewComments": "Tazama maoni",
+            "unshare": "Tendua kushiriki"
           },
           "notifications": {
             "title": "Arifa",
@@ -1167,6 +1172,37 @@
             "shared": "Inaonekana",
             "showLabel": "Onyesha {name} kwenye wasifu wangu",
             "hideLabel": "Ficha {name} kwenye wasifu wangu"
+          },
+          "connections": {
+            "title": "Unaowafuata na waliozuiwa",
+            "description": "Acha kufuata au ondoa kizuizi kutoka mahali pamoja.",
+            "followingTitle": "Watu unaowafuata",
+            "blockedTitle": "Watu uliowazuia",
+            "noFollowing": "Humfuati mtu yeyote.",
+            "noBlocked": "Hujamzuia mtu yeyote.",
+            "unfollow": "Acha kufuata",
+            "unblock": "Ondoa kizuizi",
+            "error": "Orodha hii haikuweza kupakiwa. Tafadhali jaribu tena baadaye."
+          },
+          "mine": {
+            "title": "Machapisho yangu",
+            "description": "Machapisho uliyoandika na hatua ya mapitio ya kila moja.",
+            "empty": "Bado hujachapisha chochote.",
+            "error": "Machapisho yako hayakuweza kupakiwa. Tafadhali jaribu tena baadaye.",
+            "withdraw": "Ondoa",
+            "states": {
+              "pending": "Inakaguliwa",
+              "published": "Imechapishwa",
+              "rejected": "Haijaidhinishwa",
+              "removed": "Imeondolewa"
+            }
+          },
+          "comments": {
+            "title": "Maoni",
+            "empty": "Bado hakuna maoni.",
+            "error": "Maoni hayakuweza kupakiwa. Tafadhali jaribu tena baadaye.",
+            "back": "Rudi kwenye Feed",
+            "delete": "Futa"
           }
         }
       },
@@ -2060,6 +2096,71 @@
         "unauthorized_content": "Maudhui yasiyoidhinishwa",
         "other": "Nyingine"
       }
+    },
+    "moderation": {
+      "title": "Ripoti za Mtandao wa Biashara",
+      "description": "Kagua tu maudhui ya mtandao wa biashara yaliyojumuishwa kwenye ripoti. Maamuzi yote yanarekodiwa.",
+      "supportReadOnly": "Wahudumu wa usaidizi wanaweza kutazama tu. Wasimamizi wa mfumo wanaweza kutumia vidhibiti vya usimamizi wa maudhui.",
+      "accessPurpose": "Sababu ya ufikiaji huu",
+      "accessPurposeHint": "Eleza kazi ya usaidizi au uchunguzi. Sababu hii na rasilimali iliyofikiwa zitarekodiwa kwenye kumbukumbu ya ukaguzi.",
+      "viewReports": "Tazama ripoti zote",
+      "viewReport": "Tazama ripoti hii",
+      "viewParticipations": "Tazama rekodi za ushiriki",
+      "viewHistory": "Tazama historia ya ushirikiano",
+      "changeAccessPurpose": "Badilisha sababu ya ufikiaji",
+      "oversightNavigation": "Uangalizi wa Mtandao wa Biashara",
+      "empty": "Hakuna ripoti zilizo wazi.",
+      "details": "Maelezo ya ripoti",
+      "reason": "Sababu ya uamuzi kuhusu ripoti",
+      "confirmReview": "Uwasilishe uamuzi huu wa ripoti pamoja na sababu iliyoonyeshwa?",
+      "reviewing": "Weka alama kuwa inakaguliwa",
+      "resolved": "Tatua ripoti",
+      "dismissed": "Tupilia mbali ripoti",
+      "reportedContent": "Maudhui yaliyoripotiwa",
+      "notFound": "Ripoti haikupatikana.",
+      "auditHistory": "Maamuzi yaliyorekodiwa kuhusu ripoti",
+      "noAuditHistory": "Hakuna historia ya usimamizi wa maudhui iliyorekodiwa bado.",
+      "openPartnershipHistory": "Fungua historia na usimamizi wa ushirikiano",
+      "participationTitle": "Uangalizi wa ushiriki",
+      "participationDescription": "Kagua rekodi za ushiriki wa biashara. Kujiunga hakutawezekana hadi masharti yaliyoidhinishwa yaanze kutumika.",
+      "participationStatus": "Ushiriki",
+      "businessStatus": "Hali ya biashara",
+      "termsVersion": "Toleo la masharti",
+      "enrolledAt": "Wakati wa kujiunga",
+      "notAvailable": "Haipatikani",
+      "restrictParticipation": "Weka kikomo cha ushiriki",
+      "restoreParticipation": "Rejesha ushiriki",
+      "confirmRestrictParticipation": "Unataka kuweka kikomo cha ushiriki wa biashara hii katika mtandao wa B2B? Sababu itarekodiwa.",
+      "confirmRestoreParticipation": "Unataka kurejesha ushiriki wa biashara hii katika B2B? Sababu itarekodiwa.",
+      "partnershipHistory": "Uchunguzi wa ushirikiano",
+      "partnership": "Rekodi ya ushirikiano",
+      "status": "Hali",
+      "createdAt": "Wakati wa kuundwa",
+      "businessA": "Biashara A",
+      "businessB": "Biashara B",
+      "moderationControls": "Usimamizi wa mfumo",
+      "moderationEffect": "Kuweka kikomo au kusitisha ushirikiano huondoa mara moja ufikiaji unaotegemea ushirikiano huo. Hatua ya msimamizi haichukui nafasi ya ridhaa ya upande mwingine.",
+      "confirmPartnershipModeration": "Unataka kutekeleza hatua hii kuhusu ushirikiano? Hakiki hatua na sababu kabla ya kuendelea.",
+      "applyModeration": "Tekeleza hatua",
+      "restrictPartnership": "Weka kikomo cha ushirikiano",
+      "restorePartnership": "Rejesha ushirikiano",
+      "terminatePartnership": "Sitisha ushirikiano kabisa",
+      "lifecycleHistory": "Historia ya hatua za ushirikiano",
+      "moderationHistory": "Historia ya ukaguzi wa hatua za wasimamizi",
+      "systemActor": "Mfumo",
+      "reportPagination": "Kurasa za kukagua ripoti",
+      "previousPage": "Ukurasa uliotangulia",
+      "nextPage": "Ukurasa unaofuata",
+      "participationPagination": "Kurasa za kukagua ushiriki",
+      "lifecycleHistoryPagination": "Kurasa za historia ya hatua za ushirikiano",
+      "moderationHistoryPagination": "Kurasa za historia ya usimamizi wa ushirikiano",
+      "reportStatusFilter": "Hali ya ripoti",
+      "applyStatusFilter": "Tumia kichujio",
+      "status_open": "Iko wazi",
+      "status_reviewing": "Inakaguliwa",
+      "status_resolved": "Imetatuliwa",
+      "status_dismissed": "Imetupiliwa mbali",
+      "status_all": "Hali zote"
     }
   }
 }

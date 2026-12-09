@@ -91,4 +91,34 @@ describe.skipIf(!process.env.DATABASE_URL)('Community profiles, follows and bloc
     await svc.follow(id.viewer, id.blocker);
     expect(await svc.followingIds(id.viewer)).toEqual([id.blocker]);
   });
+
+  it('COMMUNITY-FINAL-01: lists who the viewer follows and has blocked, paged, viewer-scoped, hiding names of people who left discovery', async () => {
+    const lister = (await admin.query('INSERT INTO customers (status) VALUES ($1) RETURNING id', ['active'])).rows[0].id as string;
+    const other = (await admin.query('INSERT INTO customers (status) VALUES ($1) RETURNING id', ['active'])).rows[0].id as string;
+    await svc.upsertOwn(lister, { displayName: `Lister ${run}` });
+    await svc.follow(lister, id.ana); await svc.follow(lister, id.ben);
+    await svc.block(lister, id.blocker);
+    const first = await svc.listFollowing(lister, { limit: 1 });
+    expect(first.items).toHaveLength(1); expect(first.nextCursor).not.toBeNull();
+    const second = await svc.listFollowing(lister, { limit: 1, cursor: first.nextCursor });
+    expect(new Set([...first.items, ...second.items].map((i) => i.customerId))).toEqual(new Set([id.ana, id.ben]));
+    expect(second.nextCursor).toBeNull();
+    expect((await svc.listBlocked(lister)).items.map((i) => i.customerId)).toEqual([id.blocker]);
+    expect((await svc.listBlocked(lister)).items[0]!.displayName).toBe(`Zed Blocker ${run}`);
+    // Nobody else sees these relationships.
+    expect((await svc.listFollowing(other)).items).toEqual([]);
+    expect((await svc.listBlocked(other)).items).toEqual([]);
+    // A followed person who stops being discoverable stays unfollowable but their name is withheld.
+    await svc.upsertOwn(id.ana, { displayName: `Zed Ana ${run}`, discoverable: false });
+    const after = await svc.listFollowing(lister);
+    expect(after.items.find((i) => i.customerId === id.ana)).toMatchObject({ displayName: null, bio: null });
+    // A banned person never appears in the following list; unfollow and unblock then empty the lists.
+    await admin.query('INSERT INTO community_customer_follows (follower_id, followee_id) VALUES ($1,$2) ON CONFLICT DO NOTHING', [lister, id.banned]);
+    expect((await svc.listFollowing(lister)).items.some((i) => i.customerId === id.banned)).toBe(false);
+    await svc.unfollow(lister, id.ana); await svc.unfollow(lister, id.ben); await svc.unblock(lister, id.blocker);
+    expect((await svc.listFollowing(lister)).items).toEqual([]);
+    expect((await svc.listBlocked(lister)).items).toEqual([]);
+    await svc.upsertOwn(id.ana, { displayName: `Zed Ana ${run}`, discoverable: true });
+    await expect(svc.listFollowing(lister, { cursor: 'garbage!' })).rejects.toMatchObject({ code: 'VALIDATION_ERROR' });
+  });
 });

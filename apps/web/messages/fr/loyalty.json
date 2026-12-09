@@ -749,7 +749,9 @@
           "followLabel": "Suivre {name}",
           "unfollowLabel": "Ne plus suivre {name}",
           "block": "Bloquer",
-          "blockLabel": "Bloquer {name}"
+          "blockLabel": "Bloquer {name}",
+          "more": "Voir plus",
+          "connections": "Abonnements et blocages"
         },
         "compose": {
           "title": "Écrire une publication",
@@ -768,7 +770,8 @@
             "purchase_experience": "Expérience d’achat",
             "recommendation": "Recommandation",
             "loyalty_journey": "Parcours de fidélité"
-          }
+          },
+          "mine": "Mes publications"
         },
         "post": {
           "like": "J’aime",
@@ -799,7 +802,9 @@
             "competitor_disparagement": "Dénigrement d’un concurrent",
             "unsafe_link": "Lien dangereux",
             "spam_or_duplicate": "Spam ou doublon"
-          }
+          },
+          "viewComments": "Voir les commentaires",
+          "unshare": "Annuler le partage"
         },
         "notifications": {
           "title": "Notifications",
@@ -844,6 +849,37 @@
           "shared": "Affiché",
           "showLabel": "Afficher {name} sur mon profil",
           "hideLabel": "Masquer {name} de mon profil"
+        },
+        "connections": {
+          "title": "Abonnements et blocages",
+          "description": "Arrêtez de suivre ou débloquez depuis un seul endroit.",
+          "followingTitle": "Personnes que vous suivez",
+          "blockedTitle": "Personnes que vous avez bloquées",
+          "noFollowing": "Vous ne suivez personne.",
+          "noBlocked": "Vous n’avez bloqué personne.",
+          "unfollow": "Ne plus suivre",
+          "unblock": "Débloquer",
+          "error": "Impossible de charger cette liste. Veuillez réessayer plus tard."
+        },
+        "mine": {
+          "title": "Mes publications",
+          "description": "Les publications que vous avez écrites et leur état de vérification.",
+          "empty": "Vous n’avez encore rien publié.",
+          "error": "Impossible de charger vos publications. Veuillez réessayer plus tard.",
+          "withdraw": "Retirer",
+          "states": {
+            "pending": "En cours de vérification",
+            "published": "Publiée",
+            "rejected": "Non approuvée",
+            "removed": "Supprimée"
+          }
+        },
+        "comments": {
+          "title": "Commentaires",
+          "empty": "Aucun commentaire pour le moment.",
+          "error": "Impossible de charger les commentaires. Veuillez réessayer plus tard.",
+          "back": "Retour au fil",
+          "delete": "Supprimer"
         }
       }
     },
