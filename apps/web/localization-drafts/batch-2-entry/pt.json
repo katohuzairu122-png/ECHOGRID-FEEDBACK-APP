@@ -1859,6 +1859,42 @@
         "missionReward": "Recompensa",
         "addMission": "Adicionar missão",
         "removeMission": "Remover a última missão"
+      },
+      "templates": {
+        "title": "Comece com um modelo",
+        "body": "O modelo preenche uma configuração inicial. Ele cria apenas um rascunho, que você mesmo revisa e ativa.",
+        "required": "obrigatório",
+        "chooseReward": "Escolha uma recompensa",
+        "create": "Criar rascunho",
+        "items": {
+          "stamp_card": {
+            "name": "Cartão de selos",
+            "summary": "Os clientes ganham um selo por compra e recebem uma recompensa quando o cartão fica completo."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Pontos por compra",
+            "summary": "Os clientes ganham uma quantidade fixa de pontos por compra confirmada."
+          },
+          "spend_and_earn": {
+            "name": "Gaste e ganhe",
+            "summary": "Os clientes ganham pontos proporcionais ao valor gasto."
+          }
+        },
+        "fields": {
+          "rewardId": "Recompensa",
+          "stampExpiryDays": "Os selos expiram após (dias)",
+          "stampThreshold": "Selos necessários",
+          "minimumPurchaseAmount": "Valor mínimo da compra",
+          "pointsPerPurchase": "Pontos por compra",
+          "pointsPerCheckin": "Pontos por check-in",
+          "pointsPerCurrencyUnit": "Pontos por unidade monetária"
+        },
+        "errors": {
+          "NO_BUSINESS": "Selecione uma empresa primeiro.",
+          "INVALID": "Alguns valores são inválidos. Confira e tente novamente.",
+          "NOT_ALLOWED": "Você não pode criar um programa.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
       }
     }
   },

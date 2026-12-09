@@ -1859,6 +1859,42 @@
         "missionReward": "奖励",
         "addMission": "添加任务",
         "removeMission": "移除最后一项任务"
+      },
+      "templates": {
+        "title": "从模板开始",
+        "body": "模板会填入合适的初始配置。它只会创建草稿，须由您自行审核并启用。",
+        "required": "必填",
+        "chooseReward": "选择奖励",
+        "create": "创建草稿",
+        "items": {
+          "stamp_card": {
+            "name": "印章卡",
+            "summary": "顾客每次购买可获得一个印章，集满卡片后可获得奖励。"
+          },
+          "fixed_points_per_purchase": {
+            "name": "每笔购买的积分",
+            "summary": "顾客每完成一笔已确认的购买，即可获得固定数量的积分。"
+          },
+          "spend_and_earn": {
+            "name": "消费赚积分",
+            "summary": "顾客获得的积分与消费金额成正比。"
+          }
+        },
+        "fields": {
+          "rewardId": "奖励",
+          "stampExpiryDays": "印章有效期（天）",
+          "stampThreshold": "所需印章数",
+          "minimumPurchaseAmount": "最低消费金额",
+          "pointsPerPurchase": "每笔购买的积分",
+          "pointsPerCheckin": "每次签到的积分",
+          "pointsPerCurrencyUnit": "每货币单位的积分"
+        },
+        "errors": {
+          "NO_BUSINESS": "请先选择商家。",
+          "INVALID": "部分值无效，请检查后重试。",
+          "NOT_ALLOWED": "您无法创建计划。",
+          "FAILED": "出现了问题，请重试。"
+        }
       }
     }
   },

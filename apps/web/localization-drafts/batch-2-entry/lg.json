@@ -1859,6 +1859,42 @@
         "missionReward": "Empeera",
         "addMission": "Yongerako omulimu",
         "removeMission": "Ggyawo omulimu ogusembayo"
+      },
+      "templates": {
+        "title": "Tandika n'ekyokulabirako",
+        "body": "Ekyokulabirako kijjuza ensengeka ez'okutandikirako. Kikola enteekateeka etannaggwa yokka; ogikebera era n'ogitandisa ggwe kennyini.",
+        "required": "kyetaagisa",
+        "chooseReward": "Londa empeera",
+        "create": "Teekawo enteekateeka etannaggwa",
+        "items": {
+          "stamp_card": {
+            "name": "Kaadi ya sitampu",
+            "summary": "Bakasitoma bafuna sitampu emu buli lwe bagula era bafuna empeera kaadi bw'ejjula."
+          },
+          "fixed_points_per_purchase": {
+            "name": "Obubonero buli lwe bagula",
+            "summary": "Bakasitoma bafuna omuwendo oguteekeddwawo ogw'obubonero ku buli kugula okukakasiddwa."
+          },
+          "spend_and_earn": {
+            "name": "Saasaanya ofune obubonero",
+            "summary": "Bakasitoma bafuna obubonero okusinziira ku ssente ze basaasaanya."
+          }
+        },
+        "fields": {
+          "rewardId": "Empeera",
+          "stampExpiryDays": "Sitampu zikoma oluvannyuma lwa (ennaku)",
+          "stampThreshold": "Sitampu ezeetaagibwa",
+          "minimumPurchaseAmount": "Omuwendo ogusinga obutono ogw'okugula",
+          "pointsPerPurchase": "Obubonero buli lwe bagula",
+          "pointsPerCheckin": "Obubonero buli lwe bakakasa okukyalira",
+          "pointsPerCurrencyUnit": "Obubonero ku buli yuniti ya ssente"
+        },
+        "errors": {
+          "NO_BUSINESS": "Sooka olonde bizinensi.",
+          "INVALID": "Emiwendo egimu si mituufu. Gikebere oddemu ogezeeko.",
+          "NOT_ALLOWED": "Tosobola kuteekawo nteekateeka.",
+          "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko."
+        }
       }
     }
   },
