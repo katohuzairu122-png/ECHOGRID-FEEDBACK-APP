@@ -151,9 +151,10 @@
       "invalid": "The post could not be saved. Check the text and the link against the rules above.",
       "conflict": "This post cannot be changed in its current state.",
       "cap": "The daily post limit for your business has been reached. Try again tomorrow.",
-      "profile": "Publish your business profile first; posts need a published profile and an active business.",
+      "profile": "Your business profile must be published before a post can be submitted. Your draft is saved.",
       "failed": "Something went wrong. Try again.",
-      "link": "A link must point to your own business website (the one on your published profile)."
+      "link": "A link must point to your own business website (the one on your published profile).",
+      "inactive": "Your business is not active, so posts cannot be prepared or submitted."
     },
     "reasons": {
       "hate_or_harassment": "hateful or harassing content",
@@ -167,6 +168,21 @@
       "competitor_disparagement": "disparaging a competitor",
       "unsafe_link": "unsafe link",
       "spam_or_duplicate": "spam or duplicate"
+    },
+    "eligibility": {
+      "title": "Posting requirements",
+      "ready": "Your profile is published and your business is active. You can submit posts for review.",
+      "draftsOnly": "You can write and save drafts now. Submitting for review needs the following:",
+      "inactive": "Your business is not active.",
+      "manageProfile": "Manage and publish your business profile",
+      "b2bNote": "Business Network participation (terms, verification, plan) is separate and is not needed for Community posts.",
+      "profile": {
+        "none": "Your business profile has not been started. Start it and submit it for review.",
+        "unpublished": "Your business profile is not published yet. Submit it for review from the profile page.",
+        "withdrawn": "Your business profile was withdrawn. Re-publish it from the profile page.",
+        "suspended": "Your business profile is suspended by the platform.",
+        "published": "Your business profile is published."
+      }
     }
   },
   "insights": {

@@ -65,6 +65,13 @@ networkBusinessPostRoutes.get('/', (c) =>
     return ok(c, await service.list(c.get('businessId')));
   }));
 
+// Declared before '/:handle' so "eligibility" is never read as a post handle.
+networkBusinessPostRoutes.get('/eligibility', (c) =>
+  withService(c, async (service) => {
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, await service.eligibility(c.get('businessId')));
+  }));
+
 networkBusinessPostRoutes.get('/:handle', (c) =>
   withService(c, async (service) => {
     c.header('Cache-Control', 'private, no-store');

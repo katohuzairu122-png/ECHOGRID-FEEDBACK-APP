@@ -57,3 +57,32 @@ export async function getBusinessPosts(businessId: string): Promise<BusinessPost
     return { state: 'unavailable' };
   }
 }
+
+/** Why a business can or cannot prepare / submit posts. Community reads the PUBLIC PROFILE state only; Business Network (B2B) terms are separate. */
+export interface PostEligibility {
+  businessActive: boolean;
+  publicationState: 'none' | 'unpublished' | 'published' | 'withdrawn' | 'suspended';
+  profilePublished: boolean;
+  canPrepareDrafts: boolean;
+  canSubmit: boolean;
+  missing: ('business_active' | 'profile_published')[];
+}
+
+const STATES = ['none', 'unpublished', 'published', 'withdrawn', 'suspended'];
+
+export function parsePostEligibility(value: unknown): PostEligibility | null {
+  if (!value || typeof value !== 'object') return null;
+  const v = value as Record<string, unknown>;
+  if (typeof v.businessActive !== 'boolean' || typeof v.profilePublished !== 'boolean' || typeof v.canPrepareDrafts !== 'boolean' || typeof v.canSubmit !== 'boolean') return null;
+  if (typeof v.publicationState !== 'string' || !STATES.includes(v.publicationState)) return null;
+  if (!Array.isArray(v.missing) || v.missing.some((m) => m !== 'business_active' && m !== 'profile_published')) return null;
+  return v as unknown as PostEligibility;
+}
+
+export async function getPostEligibility(businessId: string): Promise<PostEligibility | null> {
+  try {
+    return parsePostEligibility(await apiFetch<unknown>('/network/business-posts/eligibility', { businessId }));
+  } catch {
+    return null;
+  }
+}

@@ -208,3 +208,16 @@ Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, 
 | SE-01-NOT-DONE | Dedicated export permission (needs a provisioning migration), per-business export rate limit (needs a new binding), streaming for more than 5,000 rows, real-browser acceptance of the download, GET-request audit gap in the audit middleware (pre-existing, also affects business-verification evidence views) | not implemented, disclosed |
 
 Not CI verified, merged, deployed, activated or accepted until the report says so.
+
+## COMMUNITY-PROFILE-ELIGIBILITY-01 — Business profile publication and Community post eligibility (Owner directive, 2026-12-09)
+
+Source: Owner production acceptance screenshots. Status words are strict; nothing here is merged, deployed or activated.
+
+| ID | Requirement | Status |
+|---|---|---|
+| CPE-01 | Community and B2B are separate: Community posting reads the business public-profile publication state and business status; B2B participation, terms, verification and plan are NOT Community requirements. Finding: both share `business_public_profiles.publication_state` as the profile source, but only B2B adds participation/terms/verification. | implemented, tested (API integration 13/13 local) |
+| CPE-02 | Drafts need an active business, not a published profile (the unpublished profile row, which the post FK requires, is created on first use; no migration). Submit for review still needs a published profile and an active business; the database go-live trigger and platform moderation are unchanged. | implemented, tested |
+| CPE-03 | Exact unmet-requirement errors (`NETWORK_BUSINESS_INACTIVE`, `NETWORK_PROFILE_NOT_PUBLISHED`) and `GET /network/business-posts/eligibility`; My Posts shows status, missing requirements and a link to the profile. | implemented, tested |
+| CPE-04 | Obvious publication action: Overview quick action "Public listing" (existing draft, review, publish workflow at /dashboard/profile/public, profile:edit / profile:submit). Publication remains platform-reviewed. | implemented |
+| CPE-05 | Business Network "partially unavailable" warning: expected 403 gates (`B2B_PARTICIPATION_REQUIRED`, `B2B_VERIFICATION_REQUIRED`) are no longer reported as an outage; the restrictions themselves are unchanged. | implemented, tested |
+| CPE-06 | Browser journey and hosted CI on the exact PR head; Owner merge, release and acceptance. | not started |

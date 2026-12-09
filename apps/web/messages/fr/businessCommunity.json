@@ -151,9 +151,10 @@
       "invalid": "La publication n'a pas pu être enregistrée. Vérifiez le texte et le lien au regard des règles ci-dessus.",
       "conflict": "Cette publication ne peut pas être modifiée dans son état actuel.",
       "cap": "La limite quotidienne de publications de votre commerce est atteinte. Réessayez demain.",
-      "profile": "Publiez d'abord votre profil public ; les publications exigent un profil publié et un commerce actif.",
+      "profile": "Le profil de votre entreprise doit être publié avant de soumettre une publication. Votre brouillon est enregistré.",
       "failed": "Une erreur s'est produite. Réessayez.",
-      "link": "Un lien doit pointer vers le site web de votre commerce (celui de votre profil publié)."
+      "link": "Un lien doit pointer vers le site web de votre commerce (celui de votre profil publié).",
+      "inactive": "Votre entreprise n'est pas active : les publications ne peuvent être ni préparées ni soumises."
     },
     "reasons": {
       "hate_or_harassment": "contenu haineux ou harcelant",
@@ -167,6 +168,21 @@
       "competitor_disparagement": "dénigrement d'un concurrent",
       "unsafe_link": "lien dangereux",
       "spam_or_duplicate": "spam ou doublon"
+    },
+    "eligibility": {
+      "title": "Conditions pour publier",
+      "ready": "Votre profil est publié et votre entreprise est active. Vous pouvez soumettre des publications pour examen.",
+      "draftsOnly": "Vous pouvez dès maintenant rédiger et enregistrer des brouillons. La soumission pour examen exige :",
+      "inactive": "Votre entreprise n'est pas active.",
+      "manageProfile": "Gérer et publier le profil de votre entreprise",
+      "b2bNote": "La participation au Réseau d'entreprises (conditions, vérification, offre) est distincte et n'est pas requise pour les publications Communauté.",
+      "profile": {
+        "none": "Le profil de votre entreprise n'a pas été commencé. Commencez-le et soumettez-le pour examen.",
+        "unpublished": "Le profil de votre entreprise n'est pas encore publié. Soumettez-le pour examen depuis la page du profil.",
+        "withdrawn": "Le profil de votre entreprise a été retiré. Republiez-le depuis la page du profil.",
+        "suspended": "Le profil de votre entreprise est suspendu par la plateforme.",
+        "published": "Le profil de votre entreprise est publié."
+      }
     }
   },
   "insights": {
