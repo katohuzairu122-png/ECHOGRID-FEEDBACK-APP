@@ -26,6 +26,8 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   const router = useRouter();
   const [state, action, pending] = useActionState(savePostAction, EMPTY);
   const [body, setBody] = useState(editing?.body ?? '');
+  // After a refused submission the draft already exists: keep editing THAT draft instead of creating a second one.
+  const savedHandle = state.handle ?? editing?.handle ?? '';
   const handled = useRef<PostFormState | null>(null);
   useEffect(() => {
     if (state.ok && handled.current !== state) {
@@ -37,7 +39,7 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   return (
     <form action={action} className="space-y-3" aria-labelledby="post-composer-title" data-testid="post-composer">
       <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : t('composer.newTitle')}</h3>
-      {editing ? <input type="hidden" name="handle" value={editing.handle} /> : null}
+      {savedHandle ? <input type="hidden" name="handle" value={savedHandle} /> : null}
       <div className="space-y-1">
         <Label htmlFor="post-body">{t('composer.body')}</Label>
         <Textarea
@@ -60,8 +62,11 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
       </div>
       <p className="text-xs text-neutral-600">{t('composer.rules')}</p>
       {state.error ? <p role="alert" className="text-sm text-danger">{t(`errors.${state.error}`)}</p> : null}
+      {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
+      <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" disabled={pending}>{pending ? t('composer.saving') : t('composer.save')}</Button>
+        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending}>{pending ? t('composer.saving') : t('composer.save')}</Button>
+        <Button type="submit" name="intent" value="submit" disabled={pending} data-testid="post-save-submit">{t('composer.saveAndSubmit')}</Button>
         <Button type="button" variant="outline" onClick={onDone}>{t('composer.cancel')}</Button>
       </div>
     </form>

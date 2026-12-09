@@ -222,6 +222,16 @@ Source: Owner production acceptance screenshots. Status words are strict; nothin
 | CPE-05 | Business Network "partially unavailable" warning: expected 403 gates (`B2B_PARTICIPATION_REQUIRED`, `B2B_VERIFICATION_REQUIRED`) are no longer reported as an outage; the restrictions themselves are unchanged. | implemented, tested |
 | CPE-06 | Browser journey and hosted CI on the exact PR head; Owner merge, release and acceptance. | not started |
 
+## COMMUNITY-POST-02 — Business post composer (Owner directive, 2026-12-09; stacked on COMMUNITY-PROFILE-ELIGIBILITY-01)
+
+Finding: the composer offered only "Save draft" and "Cancel"; "Submit for review" existed only on a saved draft's card in the list, so the Owner saw no way to submit. There is no image field anywhere in the post model (no column on `network_post_revisions`, no `post_image` asset kind).
+
+| ID | Requirement | Status |
+|---|---|---|
+| CP2-01 | Explicit "Save and submit for review" in the composer beside "Save draft" (the label says it goes to platform moderation; no "Post" button, which would imply bypassing review). The draft is kept and the exact unmet requirement is shown if submission is refused; a retry edits the same draft. | implemented, tested (focused unit) |
+| CP2-02 | Image attachment, preview, replace and remove. Needs: new `post_image` asset kind and DB check extension, an image reference column on post revisions included in the content digest, server-side validation through the existing business-asset pipeline, moderator preview, and public serving of approved media only. Requires a migration (next number after 0153, to be reconciled with open PRs); no shared migration without Owner authorization. | not started |
+| CP2-03 | Browser journey and hosted CI. | not started |
+
 SURVEYS-EXPORT-01 status as a whole: implemented, tested, CI verified (26 of 26 checks at head `7ab5ebe`), merged (#821, `305bd37`), deployed to production (2026-12-09). Not accepted: the export was not exercised signed in on production. No feature control exists for it (it uses the existing `survey:responses:view` permission).
 
 ## RELEASE-2026-12-09 — Production release of main `305bd3767b514375ed2bf4c8d10b4f9f552ab7ed` (Owner instruction "go", staging first, include #821)

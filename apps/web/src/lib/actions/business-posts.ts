@@ -14,6 +14,8 @@ export interface PostFormState {
   /** One of the keys under `businessCommunity.posts.errors`. */
   error?: 'closed' | 'forbidden' | 'invalid' | 'link' | 'conflict' | 'cap' | 'profile' | 'inactive' | 'failed';
   handle?: string;
+  /** True when the text was saved even though a requested submission for review was refused (the error says why). */
+  saved?: boolean;
 }
 
 const LOCALES = ['en', 'fr', 'es', 'ar'];
@@ -35,6 +37,7 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
   const business = await getActiveBusiness();
   if (!business) return { error: 'failed' };
   const handle = String(formData.get('handle') ?? '');
+  const submitAfter = formData.get('intent') === 'submit';
   const locale = String(formData.get('contentLocale') ?? 'en');
   const link = String(formData.get('linkUrl') ?? '').trim();
   const body = {
@@ -47,6 +50,15 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
       method: handle ? 'PUT' : 'POST', businessId: business.id, body: JSON.stringify(body),
     });
     revalidatePath('/dashboard/community/posts');
+    if (submitAfter) {
+      // Explicit "Save and submit for review": the draft is kept even when submission is refused (unpublished profile, inactive business),
+      // and the error names the unmet requirement. Submission goes to PLATFORM MODERATION; it never publishes anything.
+      try {
+        await apiFetch(`/network/business-posts/${saved.handle}/submit`, { method: 'POST', businessId: business.id });
+      } catch (error) {
+        return { error: errorKey(error), handle: saved.handle, saved: true };
+      }
+    }
     return { ok: true, handle: saved.handle };
   } catch (error) {
     return { error: errorKey(error) };

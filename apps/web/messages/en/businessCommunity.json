@@ -116,7 +116,10 @@
       "rules": "No formatting, mentions, hashtags, email addresses or phone numbers. Offers and promotions follow the same review as every other post.",
       "save": "Save draft",
       "saving": "Saving…",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "saveAndSubmit": "Save and submit for review",
+      "savedNotSubmitted": "Your text is saved as a draft. It was not submitted.",
+      "submitNote": "Submitting sends the post to platform moderation. Nothing is public until it is approved."
     },
     "languages": {
       "en": "English",
