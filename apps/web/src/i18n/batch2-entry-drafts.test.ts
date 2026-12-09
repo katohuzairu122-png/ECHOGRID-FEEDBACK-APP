@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 1840\/\d+ source keys each; 22080 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 1876\/\d+ source keys each; 22512 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -55,6 +55,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out).not.toContain('{digest}');
     expect(out.match(/data-staff-loyalty-tiers-copy/g)).toHaveLength(12);
     expect(out.match(/data-staff-loyalty-rewards-copy/g)).toHaveLength(12);
+    expect(out.match(/data-staff-loyalty-reward-form-copy/g)).toHaveLength(12);
     expect(out).toContain('<bdi dir="ltr">100+</bdi>');
     expect(out).not.toContain('{points}+');
     expect(out.match(/data-customer-surveys-copy/g)).toHaveLength(12);
@@ -721,6 +722,20 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(JSON.parse(out)).toEqual([[], [error], [error]]);
   });
 
+  it('retains the exact reward name in the staff edit form', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(descriptionEdit)=>({loyalty:{staff:{rewardForm:{descriptionEdit}}}});
+      const source=doc('Update {name}.');
+      process.stdout.write(JSON.stringify(['Perbarui hadiah “{name}”.','Perbarui hadiah.','Perbarui {reward}.'].map(
+        (copy)=>validateDraft('id', doc(copy), source)
+      )));`,
+    ], { encoding: 'utf8' });
+    const error = 'id:loyalty.staff.rewardForm.descriptionEdit: invalid structured message';
+    expect(JSON.parse(out)).toEqual([[], [error], [error]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -729,7 +744,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 1840);
+    expect(coverage.translated).toBe(12 * 1876);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
@@ -763,7 +778,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('b2b.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key === 'loyalty.staff.title' || gap.key.startsWith('loyalty.staff.subnav.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.staff.accounts.'))).toBe(false);
-    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
   });

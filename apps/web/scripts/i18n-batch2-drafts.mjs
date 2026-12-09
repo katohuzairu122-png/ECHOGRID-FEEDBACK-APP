@@ -177,6 +177,7 @@ const structuredCopy = new Map([
   ['loyalty.staff.tierForm.descriptionEdit', 'name'],
   ['loyalty.staff.deleteTier.confirm', 'name'],
   ['loyalty.staff.rewards.pointsCost', 'points'],
+  ['loyalty.staff.rewardForm.descriptionEdit', 'name'],
   ['b2b.engagement.publishField', 'field'],
   ['messaging.staff.unreadCount', 'count'],
   [`${customer}.messages.unreadCount`, 'countPlural'],
@@ -376,6 +377,7 @@ export function readEntryReview() {
     tiers: messages.loyalty.staff.tiers, tierForm: messages.loyalty.staff.tierForm,
     deleteTier: messages.loyalty.staff.deleteTier,
     rewards: messages.loyalty.staff.rewards, rewardActions: messages.loyalty.staff.rewardActions,
+    rewardForm: messages.loyalty.staff.rewardForm,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
   } }, b2b: {
@@ -519,6 +521,8 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if ((prefix === 'cashier' || prefix === 'cashier.dashboard.accounts') && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Sam Example</bdi>');
+    } else if (prefix === 'loyalty.staff.rewardForm' && contract === 'name') {
+      sample = sample.replace('{name}', '<bdi>Example Reward</bdi>');
     } else if ([`${customer}.rewardWallet`, 'loyalty.staff'].includes(prefix) && contract === 'name') {
       sample = sample.replace('{name}', '<bdi>Example Tier</bdi>');
     } else if (prefix === community && key.startsWith('social.people.') && contract === 'name') {
@@ -667,6 +671,7 @@ export function renderEntryPreview(dossiers) {
         { rewards: draft.loyalty.staff.rewards, rewardActions: draft.loyalty.staff.rewardActions },
         'loyalty.staff', 'data-staff-loyalty-rewards-copy', draft.loyalty.staff.rewards.newButton, locale,
       )}
+      <hr>${renderReviewCopy(draft.loyalty.staff.rewardForm, 'loyalty.staff.rewardForm', 'data-staff-loyalty-reward-form-copy', draft.loyalty.staff.rewardForm.titleNew, locale)}
       <hr>${renderReviewCopy(draft.loyalty.staff.serve, 'loyalty.staff.serve', 'data-staff-serve-copy', draft.loyalty.staff.serve.title, locale)}
       <hr>${renderReviewCopy(
         { redeem: draft.loyalty.staff.redeem, redeemForm: draft.loyalty.staff.redeemForm },
