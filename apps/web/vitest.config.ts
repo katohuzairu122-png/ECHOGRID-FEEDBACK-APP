@@ -19,7 +19,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./vitest.setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'localization-drafts/batch-2-claude/**/*.test.ts'],
     // userEvent-driven interaction tests (typing, clicking through a dialog)
     // are legitimately slower than plain unit tests -- the 5s default leaves
     // too little margin under concurrent load (e.g. running alongside the
