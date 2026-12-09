@@ -1725,6 +1725,54 @@
           "lp06": "Ekirabo ekyongerezebwa okuva ku {start} okutuuka ku {end} mu nnaku {days} ezirondeddwa.",
           "lp07": "Omulimu {name}: tuuka ku {target} mu nnaku {days}."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Tewali bizinensi ekola kati.",
+        "UNAVAILABLE": "Enteekateeka eno teriwo.",
+        "INVALID": "Bambi tereeza ensengeka.",
+        "OWNER_REQUIRED": "Nannyini bizinensi yekka y'asobola okukola kino.",
+        "NOT_ALLOWED": "Enkyukakyuka eno tekkirizibwa mu mbeera y'enteekateeka eno kati.",
+        "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko.",
+        "CONFIRM_REQUIRED": "Bambi teeka akabonero mu kabokisi k'okukakasa."
+      },
+      "issues": {
+        "generic": "Kebera omuwendo guno.",
+        "invalid_type": "Wandiika omuwendo ogw'ekika ekituufu.",
+        "too_small": "Omuwendo guno mutono nnyo.",
+        "too_big": "Omuwendo guno munene nnyo.",
+        "invalid_value": "Omuwendo guno tegukkirizibwa.",
+        "invalid_format": "Omuwendo guno teguli mu nkola ntuufu.",
+        "custom": "Kebera omuwendo guno.",
+        "unrecognized_keys": "Ekifo kino eky'okujjuza tekisuubiddwa.",
+        "TOO_MANY_DECIMALS": "Ennamba oluvannyuma lw'akabonero ka desimo ziyitiridde ku ssente zo.",
+        "INVALID_FORMAT": "Wandiika ennamba yokka.",
+        "NOT_POSITIVE": "Omuwendo gulina okusukka ziro.",
+        "TOO_LARGE": "Omuwendo guno gususse ekkomo erya waggulu.",
+        "INVALID_RATE": "Wandiika ekipimo ekituufu.",
+        "NOT_ASCENDING": "Buli kkomo eriddako lirina okusinga eryalisooka.",
+        "OVERLAP": "Ebiseera tebisaana kubuutikirana.",
+        "BAD_WINDOW": "Ekiseera kirina okukoma oluvannyuma lw'okutandika ku lunaku lwe lumu.",
+        "BAD_RANGE": "Olunaku olw'enkomerero teruyinza kusooka lunaku lwa kutandika.",
+        "DUPLICATE": "Buli linnya lirina okuba lya njawulo.",
+        "NOT_APPLICABLE": "Ensengeka eno tekola wano.",
+        "REWARD_NOT_FOUND": "Londa empeera ekola okuva mu lukalala lwo.",
+        "PROGRAM_UNAVAILABLE": "Enteekateeka eno teriwo.",
+        "server": "Seva teyakkiriza nsengeka eno."
+      },
+      "history": {
+        "title": "Ebyafaayo by'enteekateeka",
+        "versions": "{count, plural, one {Enkola # ey'ensengeka eterekeddwa} other {Enkola # ez'ensengeka ziterekeddwa}}",
+        "events": {
+          "created": "Yatondebwawo",
+          "version_created": "Enkola empya ey'ensengeka",
+          "validated": "Yakakasibwa nti ntuufu",
+          "activated": "Yatandika okukola",
+          "deactivated": "Yayimirizibwamu",
+          "retired": "Yaggalwa ddala",
+          "switched_to": "Yatandika okukola ng'enteekateeka empya",
+          "switched_from": "Enteekateeka endala yaddamu mu kifo kyayo",
+          "legacy_backfill": "Yatondebwawo okuva mu mateeka go agabaddewo ag'okufuna empeera"
+        }
       }
     }
   },

@@ -1725,6 +1725,54 @@
           "lp06": "Bonus between {start} and {end} on {days} selected days.",
           "lp07": "Mission {name}: reach {target} within {days} days."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "No active business.",
+        "UNAVAILABLE": "This programme is not available.",
+        "INVALID": "Please correct the configuration.",
+        "OWNER_REQUIRED": "Only the business Owner can do this.",
+        "NOT_ALLOWED": "This change is not allowed in the programme's current state.",
+        "FAILED": "Something went wrong. Try again.",
+        "CONFIRM_REQUIRED": "Please tick the confirmation box."
+      },
+      "issues": {
+        "generic": "Check this value.",
+        "invalid_type": "Enter a value of the right type.",
+        "too_small": "This value is too small.",
+        "too_big": "This value is too large.",
+        "invalid_value": "This value is not allowed.",
+        "invalid_format": "This value is not in the right format.",
+        "custom": "Check this value.",
+        "unrecognized_keys": "Unexpected field.",
+        "TOO_MANY_DECIMALS": "Too many decimal places for your currency.",
+        "INVALID_FORMAT": "Enter a plain number.",
+        "NOT_POSITIVE": "Must be greater than zero.",
+        "TOO_LARGE": "This value is above the maximum.",
+        "INVALID_RATE": "Enter a valid rate.",
+        "NOT_ASCENDING": "Thresholds must go up, each higher than the one before.",
+        "OVERLAP": "Time windows must not overlap.",
+        "BAD_WINDOW": "A window must end after it starts on the same day.",
+        "BAD_RANGE": "The end date must not be before the start date.",
+        "DUPLICATE": "Names must be unique.",
+        "NOT_APPLICABLE": "This setting does not apply here.",
+        "REWARD_NOT_FOUND": "Choose an active reward from your catalogue.",
+        "PROGRAM_UNAVAILABLE": "This programme is not available.",
+        "server": "The server did not accept this configuration."
+      },
+      "history": {
+        "title": "Programme history",
+        "versions": "{count, plural, one {# configuration version} other {# configuration versions}} kept",
+        "events": {
+          "created": "Created",
+          "version_created": "New configuration version",
+          "validated": "Validated",
+          "activated": "Activated",
+          "deactivated": "Paused",
+          "retired": "Retired",
+          "switched_to": "Activated as the new programme",
+          "switched_from": "Replaced by another programme",
+          "legacy_backfill": "Created from your existing earning rules"
+        }
       }
     }
   },

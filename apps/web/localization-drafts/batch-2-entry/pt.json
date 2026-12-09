@@ -1725,6 +1725,54 @@
           "lp06": "Bônus entre {start} e {end} em {days} dias selecionados.",
           "lp07": "Missão {name}: alcance {target} em até {days} dias."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Nenhuma empresa ativa.",
+        "UNAVAILABLE": "Este programa não está disponível.",
+        "INVALID": "Corrija a configuração.",
+        "OWNER_REQUIRED": "Somente o proprietário da empresa pode fazer isso.",
+        "NOT_ALLOWED": "O estado atual do programa não permite essa alteração.",
+        "FAILED": "Algo deu errado. Tente novamente.",
+        "CONFIRM_REQUIRED": "Marque a caixa de confirmação."
+      },
+      "issues": {
+        "generic": "Confira este valor.",
+        "invalid_type": "Insira um valor do tipo correto.",
+        "too_small": "Este valor é muito baixo.",
+        "too_big": "Este valor é muito alto.",
+        "invalid_value": "Este valor não é permitido.",
+        "invalid_format": "Este valor não está no formato correto.",
+        "custom": "Confira este valor.",
+        "unrecognized_keys": "Campo inesperado.",
+        "TOO_MANY_DECIMALS": "Há casas decimais demais para a sua moeda.",
+        "INVALID_FORMAT": "Insira apenas um número.",
+        "NOT_POSITIVE": "O valor deve ser maior que zero.",
+        "TOO_LARGE": "Este valor ultrapassa o máximo.",
+        "INVALID_RATE": "Insira uma taxa válida.",
+        "NOT_ASCENDING": "Cada limite deve ser maior que o anterior.",
+        "OVERLAP": "Os intervalos de horário não podem se sobrepor.",
+        "BAD_WINDOW": "O intervalo deve terminar depois do início, no mesmo dia.",
+        "BAD_RANGE": "A data de término não pode ser anterior à data de início.",
+        "DUPLICATE": "Cada nome deve ser único.",
+        "NOT_APPLICABLE": "Esta configuração não se aplica aqui.",
+        "REWARD_NOT_FOUND": "Escolha uma recompensa ativa do seu catálogo.",
+        "PROGRAM_UNAVAILABLE": "Este programa não está disponível.",
+        "server": "O servidor não aceitou esta configuração."
+      },
+      "history": {
+        "title": "Histórico do programa",
+        "versions": "{count, plural, one {# versão da configuração mantida} many {# versões da configuração mantidas} other {# versões da configuração mantidas}}",
+        "events": {
+          "created": "Criado",
+          "version_created": "Nova versão da configuração",
+          "validated": "Validado",
+          "activated": "Ativado",
+          "deactivated": "Pausado",
+          "retired": "Encerrado definitivamente",
+          "switched_to": "Ativado como novo programa",
+          "switched_from": "Substituído por outro programa",
+          "legacy_backfill": "Criado com base nas suas regras de acúmulo existentes"
+        }
       }
     }
   },

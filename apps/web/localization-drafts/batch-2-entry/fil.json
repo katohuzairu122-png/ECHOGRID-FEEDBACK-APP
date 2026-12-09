@@ -1725,6 +1725,54 @@
           "lp06": "May bonus mula {start} hanggang {end} sa {days} napiling araw.",
           "lp07": "Misyon {name}: abutin ang {target} sa loob ng {days} araw."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Walang aktibong negosyo.",
+        "UNAVAILABLE": "Hindi available ang programang ito.",
+        "INVALID": "Pakigawing tama ang mga setting.",
+        "OWNER_REQUIRED": "Ang may-ari lang ng negosyo ang maaaring gumawa nito.",
+        "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa kasalukuyang kalagayan ng programa.",
+        "FAILED": "Nagkaroon ng problema. Subukan ulit.",
+        "CONFIRM_REQUIRED": "Lagyan ng tsek ang kahon para kumpirmahin."
+      },
+      "issues": {
+        "generic": "Suriin ang halagang ito.",
+        "invalid_type": "Maglagay ng tamang uri ng halaga.",
+        "too_small": "Masyadong maliit ang halagang ito.",
+        "too_big": "Masyadong malaki ang halagang ito.",
+        "invalid_value": "Hindi pinapayagan ang halagang ito.",
+        "invalid_format": "Mali ang format ng halagang ito.",
+        "custom": "Suriin ang halagang ito.",
+        "unrecognized_keys": "Hindi inaasahang field.",
+        "TOO_MANY_DECIMALS": "Masyadong maraming digit pagkatapos ng decimal point para sa iyong currency.",
+        "INVALID_FORMAT": "Numero lang ang ilagay.",
+        "NOT_POSITIVE": "Dapat mas mataas sa sero.",
+        "TOO_LARGE": "Lumampas ang halaga sa maximum.",
+        "INVALID_RATE": "Maglagay ng wastong rate.",
+        "NOT_ASCENDING": "Dapat mas mataas ang bawat kasunod na threshold kaysa sa nauna.",
+        "OVERLAP": "Hindi dapat magkapatong ang mga takdang oras.",
+        "BAD_WINDOW": "Dapat matapos ang takdang oras pagkatapos nitong magsimula, sa araw ding iyon.",
+        "BAD_RANGE": "Hindi maaaring mauna ang petsa ng pagtatapos sa petsa ng pagsisimula.",
+        "DUPLICATE": "Dapat magkakaiba ang mga pangalan.",
+        "NOT_APPLICABLE": "Hindi naaangkop dito ang setting na ito.",
+        "REWARD_NOT_FOUND": "Pumili ng aktibong gantimpala mula sa iyong katalogo.",
+        "PROGRAM_UNAVAILABLE": "Hindi available ang programang ito.",
+        "server": "Hindi tinanggap ng server ang mga setting na ito."
+      },
+      "history": {
+        "title": "Kasaysayan ng programa",
+        "versions": "{count, plural, one {# bersyon ng mga setting ang itinago} other {# bersyon ng mga setting ang itinago}}",
+        "events": {
+          "created": "Nilikha",
+          "version_created": "Bagong bersyon ng mga setting",
+          "validated": "Nasuri at napatunayang wasto",
+          "activated": "In-activate",
+          "deactivated": "Pansamantalang itinigil",
+          "retired": "Tuluyan nang isinara",
+          "switched_to": "In-activate bilang bagong programa",
+          "switched_from": "Pinalitan ng ibang programa",
+          "legacy_backfill": "Nilikha mula sa umiiral mong mga patakaran sa pag-iipon"
+        }
       }
     }
   },

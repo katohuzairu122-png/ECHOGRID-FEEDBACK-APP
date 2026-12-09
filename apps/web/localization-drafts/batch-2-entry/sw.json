@@ -1725,6 +1725,54 @@
           "lp06": "Bonasi kuanzia {start} hadi {end} katika siku {days} zilizochaguliwa.",
           "lp07": "Lengo {name}: fikia {target} ndani ya siku {days}."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Hakuna biashara inayotumika.",
+        "UNAVAILABLE": "Mpango huu haupatikani.",
+        "INVALID": "Tafadhali sahihisha mipangilio.",
+        "OWNER_REQUIRED": "Ni mmiliki wa biashara pekee anayeweza kufanya hivi.",
+        "NOT_ALLOWED": "Hali ya sasa ya mpango hairuhusu mabadiliko haya.",
+        "FAILED": "Kuna tatizo. Jaribu tena.",
+        "CONFIRM_REQUIRED": "Tafadhali weka alama kwenye kisanduku cha uthibitisho."
+      },
+      "issues": {
+        "generic": "Kagua thamani hii.",
+        "invalid_type": "Weka thamani ya aina inayofaa.",
+        "too_small": "Thamani hii ni ndogo sana.",
+        "too_big": "Thamani hii ni kubwa sana.",
+        "invalid_value": "Thamani hii hairuhusiwi.",
+        "invalid_format": "Muundo wa thamani hii si sahihi.",
+        "custom": "Kagua thamani hii.",
+        "unrecognized_keys": "Sehemu ya kujaza isiyotarajiwa.",
+        "TOO_MANY_DECIMALS": "Kuna tarakimu nyingi mno baada ya nukta ya desimali kwa sarafu yako.",
+        "INVALID_FORMAT": "Weka namba pekee.",
+        "NOT_POSITIVE": "Lazima iwe zaidi ya sifuri.",
+        "TOO_LARGE": "Thamani hii imezidi kiwango cha juu.",
+        "INVALID_RATE": "Weka kiwango halali.",
+        "NOT_ASCENDING": "Kila kizingiti kinachofuata lazima kiwe juu kuliko kilichotangulia.",
+        "OVERLAP": "Vipindi vya muda havipaswi kuingiliana.",
+        "BAD_WINDOW": "Kipindi lazima kiishe baada ya kuanza siku hiyohiyo.",
+        "BAD_RANGE": "Tarehe ya mwisho haiwezi kutangulia tarehe ya kuanza.",
+        "DUPLICATE": "Kila jina lazima liwe tofauti.",
+        "NOT_APPLICABLE": "Mpangilio huu hautumiki hapa.",
+        "REWARD_NOT_FOUND": "Chagua zawadi inayotumika kutoka kwenye orodha yako.",
+        "PROGRAM_UNAVAILABLE": "Mpango huu haupatikani.",
+        "server": "Seva haikukubali mipangilio hii."
+      },
+      "history": {
+        "title": "Historia ya mpango",
+        "versions": "{count, plural, one {Toleo # la mipangilio limehifadhiwa} other {Matoleo # ya mipangilio yamehifadhiwa}}",
+        "events": {
+          "created": "Imeundwa",
+          "version_created": "Toleo jipya la mipangilio",
+          "validated": "Imekaguliwa na kukidhi masharti",
+          "activated": "Imewashwa",
+          "deactivated": "Imesitishwa kwa muda",
+          "retired": "Imefungwa kabisa",
+          "switched_to": "Imewashwa kama mpango mpya",
+          "switched_from": "Nafasi yake imechukuliwa na mpango mwingine",
+          "legacy_backfill": "Imeundwa kwa kutumia masharti yako ya awali ya kujipatia zawadi"
+        }
       }
     }
   },

@@ -1725,6 +1725,54 @@
           "lp06": "An {days} ausgewählten Tagen gibt es zwischen {start} und {end} einen Bonus.",
           "lp07": "Mission {name}: Erreichen Sie {target} innerhalb von {days} Tagen."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Kein Unternehmen ist aktiv.",
+        "UNAVAILABLE": "Dieses Programm ist nicht verfügbar.",
+        "INVALID": "Bitte korrigieren Sie die Konfiguration.",
+        "OWNER_REQUIRED": "Das kann nur der Geschäftsinhaber tun.",
+        "NOT_ALLOWED": "Im aktuellen Programmstatus ist diese Änderung nicht zulässig.",
+        "FAILED": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+        "CONFIRM_REQUIRED": "Bitte aktivieren Sie das Bestätigungskästchen."
+      },
+      "issues": {
+        "generic": "Prüfen Sie diesen Wert.",
+        "invalid_type": "Geben Sie einen Wert des richtigen Typs ein.",
+        "too_small": "Dieser Wert ist zu klein.",
+        "too_big": "Dieser Wert ist zu groß.",
+        "invalid_value": "Dieser Wert ist nicht zulässig.",
+        "invalid_format": "Dieser Wert hat nicht das richtige Format.",
+        "custom": "Prüfen Sie diesen Wert.",
+        "unrecognized_keys": "Unerwartetes Feld.",
+        "TOO_MANY_DECIMALS": "Zu viele Nachkommastellen für Ihre Währung.",
+        "INVALID_FORMAT": "Geben Sie nur eine Zahl ein.",
+        "NOT_POSITIVE": "Der Wert muss größer als null sein.",
+        "TOO_LARGE": "Dieser Wert überschreitet das Maximum.",
+        "INVALID_RATE": "Geben Sie einen gültigen Satz ein.",
+        "NOT_ASCENDING": "Jeder Schwellenwert muss höher als der vorherige sein.",
+        "OVERLAP": "Zeitfenster dürfen sich nicht überschneiden.",
+        "BAD_WINDOW": "Ein Zeitfenster muss am selben Tag nach seinem Beginn enden.",
+        "BAD_RANGE": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+        "DUPLICATE": "Jeder Name muss eindeutig sein.",
+        "NOT_APPLICABLE": "Diese Einstellung gilt hier nicht.",
+        "REWARD_NOT_FOUND": "Wählen Sie eine aktive Prämie aus Ihrem Katalog.",
+        "PROGRAM_UNAVAILABLE": "Dieses Programm ist nicht verfügbar.",
+        "server": "Der Server hat diese Konfiguration nicht akzeptiert."
+      },
+      "history": {
+        "title": "Programmverlauf",
+        "versions": "{count, plural, one {# Konfigurationsversion gespeichert} other {# Konfigurationsversionen gespeichert}}",
+        "events": {
+          "created": "Erstellt",
+          "version_created": "Neue Konfigurationsversion",
+          "validated": "Geprüft und gültig",
+          "activated": "Aktiviert",
+          "deactivated": "Pausiert",
+          "retired": "Endgültig eingestellt",
+          "switched_to": "Als neues Programm aktiviert",
+          "switched_from": "Durch ein anderes Programm ersetzt",
+          "legacy_backfill": "Aus Ihren bestehenden Sammelregeln erstellt"
+        }
       }
     }
   },

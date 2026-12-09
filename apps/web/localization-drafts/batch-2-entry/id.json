@@ -1725,6 +1725,54 @@
           "lp06": "Bonus antara {start} dan {end} pada {days} hari yang dipilih.",
           "lp07": "Misi {name}: capai {target} dalam {days} hari."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Tidak ada usaha yang aktif.",
+        "UNAVAILABLE": "Program ini tidak tersedia.",
+        "INVALID": "Perbaiki konfigurasinya.",
+        "OWNER_REQUIRED": "Hanya pemilik usaha yang dapat melakukan ini.",
+        "NOT_ALLOWED": "Perubahan ini tidak diizinkan dalam status program saat ini.",
+        "FAILED": "Terjadi masalah. Coba lagi.",
+        "CONFIRM_REQUIRED": "Centang kotak konfirmasi."
+      },
+      "issues": {
+        "generic": "Periksa nilai ini.",
+        "invalid_type": "Masukkan nilai dengan jenis yang benar.",
+        "too_small": "Nilai ini terlalu kecil.",
+        "too_big": "Nilai ini terlalu besar.",
+        "invalid_value": "Nilai ini tidak diizinkan.",
+        "invalid_format": "Format nilai ini tidak sesuai.",
+        "custom": "Periksa nilai ini.",
+        "unrecognized_keys": "Kolom tidak dikenal.",
+        "TOO_MANY_DECIMALS": "Terlalu banyak angka di belakang tanda desimal untuk mata uang Anda.",
+        "INVALID_FORMAT": "Masukkan angka saja.",
+        "NOT_POSITIVE": "Nilai harus lebih besar dari nol.",
+        "TOO_LARGE": "Nilai ini melebihi batas maksimum.",
+        "INVALID_RATE": "Masukkan tarif yang valid.",
+        "NOT_ASCENDING": "Setiap ambang berikutnya harus lebih tinggi daripada sebelumnya.",
+        "OVERLAP": "Rentang waktu tidak boleh tumpang tindih.",
+        "BAD_WINDOW": "Rentang harus berakhir setelah waktu mulai pada hari yang sama.",
+        "BAD_RANGE": "Tanggal berakhir tidak boleh lebih awal dari tanggal mulai.",
+        "DUPLICATE": "Setiap nama harus unik.",
+        "NOT_APPLICABLE": "Pengaturan ini tidak berlaku di sini.",
+        "REWARD_NOT_FOUND": "Pilih hadiah aktif dari katalog Anda.",
+        "PROGRAM_UNAVAILABLE": "Program ini tidak tersedia.",
+        "server": "Server tidak menerima konfigurasi ini."
+      },
+      "history": {
+        "title": "Riwayat program",
+        "versions": "{count, plural, other {# versi konfigurasi disimpan}}",
+        "events": {
+          "created": "Dibuat",
+          "version_created": "Versi konfigurasi baru",
+          "validated": "Divalidasi",
+          "activated": "Diaktifkan",
+          "deactivated": "Dijeda",
+          "retired": "Dihentikan secara permanen",
+          "switched_to": "Diaktifkan sebagai program baru",
+          "switched_from": "Digantikan oleh program lain",
+          "legacy_backfill": "Dibuat dari aturan perolehan Anda yang sudah ada"
+        }
       }
     }
   },

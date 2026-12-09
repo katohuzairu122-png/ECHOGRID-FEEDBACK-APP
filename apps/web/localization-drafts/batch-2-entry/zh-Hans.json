@@ -1725,6 +1725,54 @@
           "lp06": "在选定的 {days} 天内，{start} 至 {end} 期间可获得额外奖励。",
           "lp07": "任务「{name}」：在 {days} 天内达到目标 {target}。"
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "没有处于启用状态的商家。",
+        "UNAVAILABLE": "此计划不可用。",
+        "INVALID": "请更正配置。",
+        "OWNER_REQUIRED": "只有商家所有者可以执行此操作。",
+        "NOT_ALLOWED": "计划处于当前状态时不允许进行此更改。",
+        "FAILED": "出现了问题，请重试。",
+        "CONFIRM_REQUIRED": "请勾选确认框。"
+      },
+      "issues": {
+        "generic": "请检查此值。",
+        "invalid_type": "请输入正确类型的值。",
+        "too_small": "此值过小。",
+        "too_big": "此值过大。",
+        "invalid_value": "不允许使用此值。",
+        "invalid_format": "此值的格式不正确。",
+        "custom": "请检查此值。",
+        "unrecognized_keys": "出现了意外字段。",
+        "TOO_MANY_DECIMALS": "小数位数超过所选货币允许的范围。",
+        "INVALID_FORMAT": "请仅输入数字。",
+        "NOT_POSITIVE": "必须大于零。",
+        "TOO_LARGE": "此值超出上限。",
+        "INVALID_RATE": "请输入有效费率。",
+        "NOT_ASCENDING": "每个门槛值必须高于上一个。",
+        "OVERLAP": "时间段不得重叠。",
+        "BAD_WINDOW": "时间段须在开始当天结束，且结束时间必须晚于开始时间。",
+        "BAD_RANGE": "结束日期不得早于开始日期。",
+        "DUPLICATE": "每个名称都必须唯一。",
+        "NOT_APPLICABLE": "此设置不适用于此处。",
+        "REWARD_NOT_FOUND": "请从您的目录中选择一个有效奖励。",
+        "PROGRAM_UNAVAILABLE": "此计划不可用。",
+        "server": "服务器未接受此配置。"
+      },
+      "history": {
+        "title": "计划历史记录",
+        "versions": "{count, plural, other {已保留 # 个配置版本}}",
+        "events": {
+          "created": "已创建",
+          "version_created": "新配置版本",
+          "validated": "已验证",
+          "activated": "已启用",
+          "deactivated": "已暂停",
+          "retired": "已永久停用",
+          "switched_to": "已作为新计划启用",
+          "switched_from": "已被其他计划替换",
+          "legacy_backfill": "基于您现有的累计规则创建"
+        }
       }
     }
   },

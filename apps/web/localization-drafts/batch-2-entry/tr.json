@@ -1725,6 +1725,54 @@
           "lp06": "Seçilen {days} günde {start} ile {end} arasında bonus.",
           "lp07": "Görev {name}: {days} gün içinde {target} hedefine ulaşın."
         }
+      },
+      "errors": {
+        "NO_BUSINESS": "Etkin işletme yok.",
+        "UNAVAILABLE": "Bu program kullanılamıyor.",
+        "INVALID": "Lütfen yapılandırmayı düzeltin.",
+        "OWNER_REQUIRED": "Bunu yalnızca işletme sahibi yapabilir.",
+        "NOT_ALLOWED": "Programın mevcut durumunda bu değişikliğe izin verilmiyor.",
+        "FAILED": "Bir sorun oluştu. Tekrar deneyin.",
+        "CONFIRM_REQUIRED": "Lütfen onay kutusunu işaretleyin."
+      },
+      "issues": {
+        "generic": "Bu değeri kontrol edin.",
+        "invalid_type": "Doğru türde bir değer girin.",
+        "too_small": "Bu değer çok küçük.",
+        "too_big": "Bu değer çok büyük.",
+        "invalid_value": "Bu değere izin verilmiyor.",
+        "invalid_format": "Bu değer doğru biçimde değil.",
+        "custom": "Bu değeri kontrol edin.",
+        "unrecognized_keys": "Beklenmeyen alan.",
+        "TOO_MANY_DECIMALS": "Para biriminiz için ondalık basamak sayısı çok fazla.",
+        "INVALID_FORMAT": "Yalnızca sayı girin.",
+        "NOT_POSITIVE": "Sıfırdan büyük olmalıdır.",
+        "TOO_LARGE": "Bu değer üst sınırı aşıyor.",
+        "INVALID_RATE": "Geçerli bir oran girin.",
+        "NOT_ASCENDING": "Her eşik bir öncekinden yüksek olmalıdır.",
+        "OVERLAP": "Zaman aralıkları çakışmamalıdır.",
+        "BAD_WINDOW": "Aralık, başladığı gün başlangıç saatinden sonra bitmelidir.",
+        "BAD_RANGE": "Bitiş tarihi başlangıç tarihinden önce olamaz.",
+        "DUPLICATE": "Her ad benzersiz olmalıdır.",
+        "NOT_APPLICABLE": "Bu ayar burada geçerli değil.",
+        "REWARD_NOT_FOUND": "Kataloğunuzdan etkin bir ödül seçin.",
+        "PROGRAM_UNAVAILABLE": "Bu program kullanılamıyor.",
+        "server": "Sunucu bu yapılandırmayı kabul etmedi."
+      },
+      "history": {
+        "title": "Program geçmişi",
+        "versions": "{count, plural, one {# yapılandırma sürümü saklandı} other {# yapılandırma sürümü saklandı}}",
+        "events": {
+          "created": "Oluşturuldu",
+          "version_created": "Yeni yapılandırma sürümü",
+          "validated": "Doğrulandı",
+          "activated": "Etkinleştirildi",
+          "deactivated": "Duraklatıldı",
+          "retired": "Kalıcı olarak sonlandırıldı",
+          "switched_to": "Yeni program olarak etkinleştirildi",
+          "switched_from": "Yerine başka bir program getirildi",
+          "legacy_backfill": "Mevcut kazanım kurallarınızdan oluşturuldu"
+        }
       }
     }
   },
