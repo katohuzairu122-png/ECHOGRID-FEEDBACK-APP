@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Sitampu gy’otegeka yeetaaga ebifaananyi bibiri: ekya sitampu efuniddwa n’ekya sitampu etannafunibwa. Ekimu bwe kibula, akabonero ko ke kakozesebwa."
       }
+    },
+    "automationBuilder": {
+      "title": "Emirimu egy’enkola ey’otomaati",
+      "subtitle": "Tegeka emirimu egyangu egy’otomaati: tandika n’ekibaawo ekigitandika, oddirize obukwakkulizo, okulinda n’ebikolebwa. Tewali bubaka buweerezebwa mugula okuva wano.",
+      "formLabel": "Foomu y’okutegeka emirimu egy’otomaati",
+      "fields": {
+        "name": "Erinnya ly’enteekateeka y’omulimu",
+        "trigger": "Kino bwe kibaawo",
+        "maxRuns": "Emirundi egisinga obungi omulimu gye guyinza okukolebwa eri buli mugula"
+      },
+      "stepsLabel": "Emitendera",
+      "addStep": "Yongera omutendera",
+      "add": "Yongerako",
+      "stepCount": "Emitendera {count} ku {max}",
+      "moveUp": "Yisa waggulu",
+      "moveDown": "Yisa wansi",
+      "remove": "Ggyawo omutendera",
+      "saveDraft": "Tereka ng’ebbago",
+      "created": "Kiterekeddwa ng’ebbago. Kikebere wansi, olyoke okitandikise.",
+      "messagesNotSent": "Emitendera gy’obubaka giwandiikibwa naye mu nkyusa eno tewali bubaka buweerezebwa.",
+      "unavailable": "Emirimu egy’otomaati teginnabaawo eri bizinensi eno.",
+      "listTitle": "Emirimu gyo egy’otomaati",
+      "empty": "Tewali mirimu gya otomaati.",
+      "newTitle": "Omulimu omupya ogw’otomaati",
+      "runsTitle": "Emirimu egyakolebwa gye buvuddeko",
+      "noRuns": "Tewali mulimu gukoleddwa.",
+      "stepNumber": "Omutendera {n}",
+      "confirm": "Nkakasa",
+      "groups": {
+        "condition": "Akakwakkulizo",
+        "delay": "Okulinda",
+        "action": "Ekikolwa"
+      },
+      "status": {
+        "draft": "Ebbago",
+        "enabled": "Gutandikiddwa",
+        "paused": "Guyimiriziddwa okumala akaseera",
+        "archived": "Guterekeddwa mu byakale"
+      },
+      "runStatus": {
+        "waiting": "Gulinda",
+        "completed": "Guwedde",
+        "stopped": "Guyimiriziddwa",
+        "failed": "Gugaanyi",
+        "cancelled": "Gusaziddwamu"
+      },
+      "intents": {
+        "enable": "Tandikisa",
+        "pause": "Yimiriza okumala akaseera",
+        "archive": "Tereka mu byakale",
+        "cancel": "Sazaamu okukola omulimu"
+      }
     }
   },
   "messaging": {

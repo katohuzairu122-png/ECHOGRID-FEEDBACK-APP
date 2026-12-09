@@ -91,6 +91,8 @@ const structuredCopy = new Map([
   ['loyalty.cardDesigner.starters.use', ['style']],
   ['loyalty.cardDesigner.previewCount', ['stamps', 'threshold']],
   ['loyalty.cardDesigner.assets.option', ['kind', 'width', 'height']],
+  ['loyalty.automationBuilder.stepCount', ['count', 'max']],
+  ['loyalty.automationBuilder.stepNumber', ['n']],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -473,7 +475,12 @@ export function readEntryReview() {
     confirmation: messages.loyalty.staff.confirmation,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  }, cardDesigner: messages.loyalty.cardDesigner, programmes: {
+  }, cardDesigner: messages.loyalty.cardDesigner, automationBuilder: Object.fromEntries([
+    'title', 'subtitle', 'formLabel', 'fields', 'stepsLabel', 'addStep', 'add', 'stepCount',
+    'moveUp', 'moveDown', 'remove', 'saveDraft', 'created', 'messagesNotSent', 'unavailable',
+    'listTitle', 'empty', 'newTitle', 'runsTitle', 'noRuns', 'stepNumber', 'confirm',
+    'groups', 'status', 'runStatus', 'intents',
+  ].map((key) => [key, messages.loyalty.automationBuilder[key]])), programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
     choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,
@@ -648,7 +655,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        n: 2, number: 2, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        n: 2, number: 2, count: 3, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234,
       };
       for (const arg of contract) {
@@ -843,6 +850,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.feedback.staff, 'feedback.staff', 'data-staff-feedback-copy', draft.feedback.staff.title, locale)}
       <hr>${renderReviewCopy(draft.feedback.formBuilder, 'feedback.formBuilder', 'data-feedback-form-builder-copy', draft.feedback.formBuilder.name, locale)}
       <hr>${renderReviewCopy(draft.loyalty.cardDesigner, 'loyalty.cardDesigner', 'data-loyalty-card-designer-copy', draft.loyalty.cardDesigner.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.automationBuilder, 'loyalty.automationBuilder', 'data-loyalty-automation-copy', draft.loyalty.automationBuilder.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Stempel khusus memerlukan dua gambar: untuk stempel yang sudah didapat dan yang belum didapat. Jika salah satunya tidak ada, ikon Anda akan digunakan."
       }
+    },
+    "automationBuilder": {
+      "title": "Otomatisasi",
+      "subtitle": "Buat otomatisasi sederhana: pemicu, lalu kondisi, jeda, dan tindakan. Tidak ada pesan yang dikirim ke pelanggan dari sini.",
+      "formLabel": "Formulir pembuat otomatisasi",
+      "fields": {
+        "name": "Nama alur kerja",
+        "trigger": "Ketika hal ini terjadi",
+        "maxRuns": "Jumlah maksimum eksekusi per pelanggan"
+      },
+      "stepsLabel": "Langkah-langkah",
+      "addStep": "Tambahkan langkah",
+      "add": "Tambahkan",
+      "stepCount": "{count} dari {max} langkah",
+      "moveUp": "Pindahkan ke atas",
+      "moveDown": "Pindahkan ke bawah",
+      "remove": "Hapus langkah",
+      "saveDraft": "Simpan sebagai draf",
+      "created": "Disimpan sebagai draf. Tinjau di bawah ini, lalu aktifkan.",
+      "messagesNotSent": "Langkah pesan dicatat, tetapi tidak ada pesan yang dikirim pada versi ini.",
+      "unavailable": "Otomatisasi belum tersedia untuk bisnis ini.",
+      "listTitle": "Otomatisasi Anda",
+      "empty": "Belum ada otomatisasi.",
+      "newTitle": "Otomatisasi baru",
+      "runsTitle": "Eksekusi terbaru",
+      "noRuns": "Belum ada eksekusi.",
+      "stepNumber": "Langkah {n}",
+      "confirm": "Saya mengonfirmasi",
+      "groups": {
+        "condition": "Kondisi",
+        "delay": "Jeda",
+        "action": "Tindakan"
+      },
+      "status": {
+        "draft": "Draf",
+        "enabled": "Aktif",
+        "paused": "Dijeda",
+        "archived": "Diarsipkan"
+      },
+      "runStatus": {
+        "waiting": "Menunggu",
+        "completed": "Selesai",
+        "stopped": "Dihentikan",
+        "failed": "Gagal",
+        "cancelled": "Dibatalkan"
+      },
+      "intents": {
+        "enable": "Aktifkan",
+        "pause": "Jeda alur",
+        "archive": "Arsipkan",
+        "cancel": "Batalkan eksekusi"
+      }
     }
   },
   "messaging": {

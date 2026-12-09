@@ -2036,6 +2036,58 @@
         },
         "stampHint": "自定义印章需要两张图片，分别表示已获得和尚未获得。缺少任意一张时，将使用你的图标。"
       }
+    },
+    "automationBuilder": {
+      "title": "自动化",
+      "subtitle": "创建简单的自动化流程：先设置触发条件，再设置判断条件、等待和操作。这里不会向顾客发送消息。",
+      "formLabel": "自动化流程编辑器",
+      "fields": {
+        "name": "流程名称",
+        "trigger": "当此事件发生时",
+        "maxRuns": "每位顾客的最大运行次数"
+      },
+      "stepsLabel": "步骤",
+      "addStep": "添加一个步骤",
+      "add": "添加",
+      "stepCount": "已设置 {count} 步，最多 {max} 步",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "remove": "移除步骤",
+      "saveDraft": "保存为草稿",
+      "created": "已保存为草稿。请在下方检查，然后启用。",
+      "messagesNotSent": "消息步骤会被记录，但此版本不会发送任何消息。",
+      "unavailable": "此商家暂不能使用自动化功能。",
+      "listTitle": "你的自动化流程",
+      "empty": "暂无自动化流程。",
+      "newTitle": "新建自动化流程",
+      "runsTitle": "近期运行",
+      "noRuns": "暂无运行记录。",
+      "stepNumber": "步骤 {n}",
+      "confirm": "我确认",
+      "groups": {
+        "condition": "判断条件",
+        "delay": "等待",
+        "action": "操作"
+      },
+      "status": {
+        "draft": "草稿",
+        "enabled": "已启用",
+        "paused": "已暂停",
+        "archived": "已归档"
+      },
+      "runStatus": {
+        "waiting": "等待中",
+        "completed": "已完成",
+        "stopped": "已停止",
+        "failed": "失败",
+        "cancelled": "已取消"
+      },
+      "intents": {
+        "enable": "启用",
+        "pause": "暂停",
+        "archive": "归档",
+        "cancel": "取消运行"
+      }
     }
   },
   "messaging": {

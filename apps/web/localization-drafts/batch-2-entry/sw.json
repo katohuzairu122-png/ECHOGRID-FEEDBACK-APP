@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Stempu maalum inahitaji picha mbili: ya stempu iliyopatikana na ya stempu ambayo haijapatikana bado. Picha yoyote ikikosekana, ikoni yako itatumika."
       }
+    },
+    "automationBuilder": {
+      "title": "Otomatiki",
+      "subtitle": "Unda michakato rahisi ya kiotomatiki: tukio la kuanzisha, kisha masharti, muda wa kusubiri na vitendo. Hakuna ujumbe unaotumwa kwa mteja kutoka hapa.",
+      "formLabel": "Fomu ya kuunda michakato ya kiotomatiki",
+      "fields": {
+        "name": "Jina la mchakato",
+        "trigger": "Hili linapotokea",
+        "maxRuns": "Idadi ya juu ya utekelezaji kwa kila mteja"
+      },
+      "stepsLabel": "Hatua za mchakato",
+      "addStep": "Ongeza hatua",
+      "add": "Ongeza",
+      "stepCount": "Hatua {count} kati ya {max}",
+      "moveUp": "Sogeza juu",
+      "moveDown": "Sogeza chini",
+      "remove": "Ondoa hatua",
+      "saveDraft": "Hifadhi kama rasimu",
+      "created": "Imehifadhiwa kama rasimu. Ikague hapa chini, kisha uiwashe.",
+      "messagesNotSent": "Hatua za ujumbe hurekodiwa lakini toleo hili halitumi ujumbe.",
+      "unavailable": "Otomatiki bado haipatikani kwa biashara hii.",
+      "listTitle": "Michakato yako ya kiotomatiki",
+      "empty": "Bado hakuna mchakato wa kiotomatiki.",
+      "newTitle": "Mchakato mpya wa kiotomatiki",
+      "runsTitle": "Utekelezaji wa hivi karibuni",
+      "noRuns": "Bado hakuna utekelezaji.",
+      "stepNumber": "Hatua ya {n}",
+      "confirm": "Ninathibitisha",
+      "groups": {
+        "condition": "Sharti",
+        "delay": "Kusubiri",
+        "action": "Kitendo"
+      },
+      "status": {
+        "draft": "Rasimu",
+        "enabled": "Imewashwa",
+        "paused": "Imesitishwa kwa muda",
+        "archived": "Imewekwa kwenye kumbukumbu"
+      },
+      "runStatus": {
+        "waiting": "Inasubiri",
+        "completed": "Imekamilika",
+        "stopped": "Imesimamishwa",
+        "failed": "Imeshindikana",
+        "cancelled": "Imeghairiwa"
+      },
+      "intents": {
+        "enable": "Washa",
+        "pause": "Sitisha kwa muda",
+        "archive": "Weka kwenye kumbukumbu",
+        "cancel": "Ghairi utekelezaji"
+      }
     }
   },
   "messaging": {

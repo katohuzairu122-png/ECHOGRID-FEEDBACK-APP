@@ -2036,6 +2036,58 @@
         },
         "stampHint": "A custom stamp needs both pictures: earned and not yet earned. If either is missing, your icon is used."
       }
+    },
+    "automationBuilder": {
+      "title": "Automation",
+      "subtitle": "Build simple automations: a trigger, then conditions, waits and actions. Nothing here sends a message to a customer.",
+      "formLabel": "Automation builder",
+      "fields": {
+        "name": "Workflow name",
+        "trigger": "When this happens",
+        "maxRuns": "Most runs per customer"
+      },
+      "stepsLabel": "Steps",
+      "addStep": "Add a step",
+      "add": "Add",
+      "stepCount": "{count} of {max} steps",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove step",
+      "saveDraft": "Save as draft",
+      "created": "Saved as a draft. Review it below, then enable it.",
+      "messagesNotSent": "Message steps are recorded but no message is sent in this version.",
+      "unavailable": "Automation is not available for this business yet.",
+      "listTitle": "Your automations",
+      "empty": "No automations yet.",
+      "newTitle": "New automation",
+      "runsTitle": "Recent runs",
+      "noRuns": "No runs yet.",
+      "stepNumber": "step {n}",
+      "confirm": "I confirm",
+      "groups": {
+        "condition": "Condition",
+        "delay": "Wait",
+        "action": "Action"
+      },
+      "status": {
+        "draft": "Draft",
+        "enabled": "Enabled",
+        "paused": "Paused",
+        "archived": "Archived"
+      },
+      "runStatus": {
+        "waiting": "Waiting",
+        "completed": "Completed",
+        "stopped": "Stopped",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      },
+      "intents": {
+        "enable": "Enable",
+        "pause": "Pause",
+        "archive": "Archive",
+        "cancel": "Cancel run"
+      }
     }
   },
   "messaging": {

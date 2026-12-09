@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Kailangan ng dalawang larawan ang sariling stamp: isa para sa nakuha na at isa para sa hindi pa nakuha. Kapag may kulang, ang icon mo ang gagamitin."
       }
+    },
+    "automationBuilder": {
+      "title": "Pag-automate",
+      "subtitle": "Bumuo ng simpleng automation: magsimula sa pangyayaring magpapagana nito, saka magtakda ng mga kondisyon, paghihintay at aksiyon. Walang ipinapadalang mensahe sa customer mula rito.",
+      "formLabel": "Form sa paggawa ng automation",
+      "fields": {
+        "name": "Pangalan ng workflow",
+        "trigger": "Kapag nangyari ito",
+        "maxRuns": "Pinakamaraming pagpapatakbo bawat customer"
+      },
+      "stepsLabel": "Mga hakbang",
+      "addStep": "Magdagdag ng hakbang",
+      "add": "Idagdag",
+      "stepCount": "{count} sa {max} na hakbang",
+      "moveUp": "Ilipat pataas",
+      "moveDown": "Ilipat pababa",
+      "remove": "Alisin ang hakbang",
+      "saveDraft": "I-save bilang burador",
+      "created": "Na-save bilang burador. Suriin ito sa ibaba, saka paganahin.",
+      "messagesNotSent": "Naitatala ang mga hakbang para sa mensahe, pero walang mensaheng ipinapadala sa bersyong ito.",
+      "unavailable": "Hindi pa available ang automation para sa negosyong ito.",
+      "listTitle": "Mga automation mo",
+      "empty": "Wala pang automation.",
+      "newTitle": "Bagong automation",
+      "runsTitle": "Mga kamakailang pagpapatakbo",
+      "noRuns": "Wala pang pagpapatakbo.",
+      "stepNumber": "Hakbang {n}",
+      "confirm": "Kinukumpirma ko",
+      "groups": {
+        "condition": "Kondisyon",
+        "delay": "Paghihintay",
+        "action": "Aksiyon"
+      },
+      "status": {
+        "draft": "Burador",
+        "enabled": "Naka-enable",
+        "paused": "Naka-pause",
+        "archived": "Naka-archive"
+      },
+      "runStatus": {
+        "waiting": "Naghihintay",
+        "completed": "Nakumpleto",
+        "stopped": "Itinigil",
+        "failed": "Nabigo",
+        "cancelled": "Kinansela"
+      },
+      "intents": {
+        "enable": "Paganahin",
+        "pause": "I-pause",
+        "archive": "I-archive",
+        "cancel": "Kanselahin ang pagpapatakbo"
+      }
     }
   },
   "messaging": {

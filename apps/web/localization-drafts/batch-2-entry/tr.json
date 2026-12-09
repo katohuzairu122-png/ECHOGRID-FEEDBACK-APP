@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Özel damga için iki görsel gerekir: kazanılmış ve henüz kazanılmamış damga. Bunlardan biri eksikse simgeniz kullanılır."
       }
+    },
+    "automationBuilder": {
+      "title": "Otomasyon",
+      "subtitle": "Basit otomasyonlar oluşturun: önce tetikleyici, ardından koşullar, beklemeler ve eylemler. Buradan müşterilere hiçbir mesaj gönderilmez.",
+      "formLabel": "Otomasyon oluşturucu",
+      "fields": {
+        "name": "İş akışı adı",
+        "trigger": "Bu gerçekleştiğinde",
+        "maxRuns": "Müşteri başına en fazla çalıştırma sayısı"
+      },
+      "stepsLabel": "Adımlar",
+      "addStep": "Adım ekle",
+      "add": "Ekle",
+      "stepCount": "{max} adımdan {count} tanesi",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "remove": "Adımı kaldır",
+      "saveDraft": "Taslak olarak kaydet",
+      "created": "Taslak kaydedildi. Aşağıda inceleyin, ardından etkinleştirin.",
+      "messagesNotSent": "Mesaj adımları kaydedilir, ancak bu sürümde mesaj gönderilmez.",
+      "unavailable": "Otomasyon bu işletme için henüz kullanılamıyor.",
+      "listTitle": "Otomasyonlarınız",
+      "empty": "Henüz otomasyon yok.",
+      "newTitle": "Yeni otomasyon",
+      "runsTitle": "Son çalıştırmalar",
+      "noRuns": "Henüz çalıştırma yok.",
+      "stepNumber": "Adım {n}",
+      "confirm": "Onaylıyorum",
+      "groups": {
+        "condition": "Koşul",
+        "delay": "Bekleme",
+        "action": "Eylem"
+      },
+      "status": {
+        "draft": "Taslak",
+        "enabled": "Etkin",
+        "paused": "Duraklatıldı",
+        "archived": "Arşivlendi"
+      },
+      "runStatus": {
+        "waiting": "Bekliyor",
+        "completed": "Tamamlandı",
+        "stopped": "Durduruldu",
+        "failed": "Başarısız",
+        "cancelled": "İptal edildi"
+      },
+      "intents": {
+        "enable": "Etkinleştir",
+        "pause": "Duraklat",
+        "archive": "Arşivle",
+        "cancel": "Çalıştırmayı iptal et"
+      }
     }
   },
   "messaging": {

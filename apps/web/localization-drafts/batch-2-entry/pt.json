@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Um carimbo personalizado requer duas imagens: uma para carimbos obtidos e outra para os que ainda não foram obtidos. Se alguma faltar, será usado o seu ícone."
       }
+    },
+    "automationBuilder": {
+      "title": "Automatização",
+      "subtitle": "Crie automatizações simples: um acionador, seguido de condições, esperas e ações. Não são enviadas mensagens aos clientes a partir daqui.",
+      "formLabel": "Formulário de automatização",
+      "fields": {
+        "name": "Nome do fluxo de trabalho",
+        "trigger": "Quando isto acontecer",
+        "maxRuns": "Máximo de execuções por cliente"
+      },
+      "stepsLabel": "Etapas",
+      "addStep": "Adicionar uma etapa",
+      "add": "Adicionar",
+      "stepCount": "{count} de {max} etapas",
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo",
+      "remove": "Remover etapa",
+      "saveDraft": "Guardar como rascunho",
+      "created": "Guardado como rascunho. Reveja-o abaixo e depois ative-o.",
+      "messagesNotSent": "As etapas de mensagem são registadas, mas nesta versão não é enviada nenhuma mensagem.",
+      "unavailable": "A automatização ainda não está disponível para este negócio.",
+      "listTitle": "As suas automatizações",
+      "empty": "Ainda não há automatizações.",
+      "newTitle": "Nova automatização",
+      "runsTitle": "Execuções recentes",
+      "noRuns": "Ainda não há execuções.",
+      "stepNumber": "Etapa {n}",
+      "confirm": "Confirmo a ação",
+      "groups": {
+        "condition": "Condição",
+        "delay": "Espera",
+        "action": "Ação"
+      },
+      "status": {
+        "draft": "Rascunho",
+        "enabled": "Ativa",
+        "paused": "Em pausa",
+        "archived": "Arquivada"
+      },
+      "runStatus": {
+        "waiting": "Em espera",
+        "completed": "Concluída",
+        "stopped": "Interrompida",
+        "failed": "Falhou",
+        "cancelled": "Cancelada"
+      },
+      "intents": {
+        "enable": "Ativar",
+        "pause": "Colocar em pausa",
+        "archive": "Arquivar",
+        "cancel": "Cancelar execução"
+      }
     }
   },
   "messaging": {

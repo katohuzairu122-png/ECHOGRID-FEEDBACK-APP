@@ -2036,6 +2036,58 @@
         },
         "stampHint": "Ein eigener Stempel braucht zwei Bilder: eines für bereits gesammelte und eines für noch nicht gesammelte Stempel. Fehlt eines davon, wird Ihr Symbol verwendet."
       }
+    },
+    "automationBuilder": {
+      "title": "Automatisierung",
+      "subtitle": "Richten Sie einfache Automatisierungen ein: zuerst ein Auslöser, dann Bedingungen, Wartezeiten und Aktionen. Von hier aus werden keine Nachrichten an Kundinnen und Kunden gesendet.",
+      "formLabel": "Formular für Automatisierungen",
+      "fields": {
+        "name": "Name des Workflows",
+        "trigger": "Wenn dies passiert",
+        "maxRuns": "Höchstzahl der Durchläufe pro Kunde"
+      },
+      "stepsLabel": "Schritte",
+      "addStep": "Einen Schritt hinzufügen",
+      "add": "Hinzufügen",
+      "stepCount": "{count} von {max} Schritten",
+      "moveUp": "Nach oben verschieben",
+      "moveDown": "Nach unten verschieben",
+      "remove": "Schritt entfernen",
+      "saveDraft": "Als Entwurf speichern",
+      "created": "Als Entwurf gespeichert. Prüfen Sie ihn unten und aktivieren Sie ihn dann.",
+      "messagesNotSent": "Nachrichtenschritte werden erfasst, aber in dieser Version wird keine Nachricht gesendet.",
+      "unavailable": "Für dieses Unternehmen ist die Automatisierung noch nicht verfügbar.",
+      "listTitle": "Ihre Automatisierungen",
+      "empty": "Noch keine Automatisierungen.",
+      "newTitle": "Neue Automatisierung",
+      "runsTitle": "Letzte Durchläufe",
+      "noRuns": "Noch keine Durchläufe.",
+      "stepNumber": "Schritt {n}",
+      "confirm": "Ich bestätige",
+      "groups": {
+        "condition": "Bedingung",
+        "delay": "Wartezeit",
+        "action": "Aktion"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "enabled": "Aktiv",
+        "paused": "Pausiert",
+        "archived": "Archiviert"
+      },
+      "runStatus": {
+        "waiting": "Wartet",
+        "completed": "Abgeschlossen",
+        "stopped": "Angehalten",
+        "failed": "Fehlgeschlagen",
+        "cancelled": "Abgebrochen"
+      },
+      "intents": {
+        "enable": "Aktivieren",
+        "pause": "Pausieren",
+        "archive": "Archivieren",
+        "cancel": "Durchlauf abbrechen"
+      }
     }
   },
   "messaging": {
