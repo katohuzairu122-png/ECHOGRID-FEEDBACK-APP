@@ -204,7 +204,7 @@ describe('CommunityFeedView business post pictures (CP2-03)', () => {
 
   it('shows the picture of an approved business post through the same-origin proxy, with alternative text naming the publisher', () => {
     render([biz({ imageHandle: 'cccccccccccccccccccccc' })]);
-    const img = screen.getByRole('img', { name: 'Picture from The Daily Grind' });
+    const img = screen.getByRole('img', { name: 'Picture shared by The Daily Grind' });
     expect(img).toHaveAttribute('src', '/api/network-post-image/cccccccccccccccccccccc');
     expect(img).toHaveAttribute('loading', 'lazy');
   });

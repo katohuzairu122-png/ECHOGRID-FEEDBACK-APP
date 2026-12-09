@@ -111,7 +111,7 @@ export function CommunityFeedView({
                     </div>
                     <p className={styles.cardBody}>{item.body}</p>
                     {item.contentClass === 'business_post' && item.imageHandle ? (
-                      <PostImage handle={item.imageHandle} className={styles.cardImage} alt={t('feed.businessImageAlt', { name: item.businessName ?? t('feed.business') })} />
+                      <PostImage handle={item.imageHandle} className={styles.cardImage} alt={t('social.post.imageAlt', { name: item.businessName ?? t('feed.business') })} />
                     ) : null}
                     {item.contentClass === 'customer_post' ? (
                       <>
