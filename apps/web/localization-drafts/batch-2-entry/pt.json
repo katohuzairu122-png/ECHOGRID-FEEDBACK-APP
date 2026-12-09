@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Assinale primeiro a caixa de confirmação.",
         "FAILED": "Ocorreu um erro. Tente novamente."
       }
+    },
+    "communicationsCentre": {
+      "title": "Comunicação",
+      "subtitle": "Crie rascunhos, pré-visualize e agende mensagens para clientes do seu programa de fidelidade. A entrega segue o consentimento de cada cliente.",
+      "unavailable": "A comunicação não está disponível no momento.",
+      "syntheticOnly": "A entrega é simulada: o teste registra o que seria enviado, mas não contata ninguém. Um provedor real exige uma autorização separada do proprietário. O cliente só é contatado se todas as verificações de consentimento, bloqueio de envio, frequência, plano e volume forem aprovadas.",
+      "campaigns": "Campanhas",
+      "empty": "Ainda não há campanhas.",
+      "noDeliveries": "Ainda não há entregas",
+      "channel": {
+        "email": "E-mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Rascunho",
+        "scheduled": "Agendada",
+        "sending": "Enviando",
+        "completed": "Concluída",
+        "cancelled": "Cancelada"
+      },
+      "deliveryStatus": {
+        "queued": "Na fila",
+        "sent": "Enviada",
+        "blocked": "Bloqueada",
+        "failed": "Falhou",
+        "cancelled": "Cancelada"
+      },
+      "blockReason": {
+        "membership_not_active": "Adesão inativa",
+        "no_consent": "Sem consentimento",
+        "consent_withdrawn": "Consentimento retirado",
+        "suppressed": "Envio impedido",
+        "frequency_cap_reached": "Limite de frequência atingido",
+        "subscription_inactive": "Assinatura inativa",
+        "channel_not_in_plan": "Canal não incluído no plano",
+        "volume_exhausted": "Cota de mensagens esgotada",
+        "invalid_configuration": "Não configurado"
+      },
+      "error": {
+        "NO_BUSINESS": "Escolha uma empresa primeiro.",
+        "UNAVAILABLE": "A comunicação não está disponível no momento.",
+        "INVALID": "Confira os valores e tente novamente.",
+        "NOT_ALLOWED": "Isso não é permitido no estado atual.",
+        "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+        "BAD_TIME": "Escolha um horário futuro.",
+        "FAILED": "Algo deu errado. Tente novamente."
+      },
+      "policy": {
+        "title": "Frequência e canais",
+        "current": "Há uma política salva.",
+        "none": "Ainda não há uma política. O marketing não é permitido até que você salve uma.",
+        "max": "Máximo de mensagens por cliente",
+        "window": "Intervalo (horas)",
+        "channels": "Canais habilitados",
+        "save": "Salvar política",
+        "saved": "Política salva."
+      },
+      "controls": {
+        "sendAt": "Horário de envio ({timezone})",
+        "schedule": "Agendar",
+        "syntheticRun": "Simular envio",
+        "cancel": "Cancelar campanha",
+        "confirm": "Confirmo",
+        "saved": "Alteração salva.",
+        "runResult": "Simulação: {sent} registrados, {blocked} bloqueados, {failed} com falha. Ninguém foi contatado."
+      },
+      "composer": {
+        "title": "Nova campanha",
+        "name": "Nome da campanha",
+        "channel": "Canal",
+        "audience": "Público",
+        "allMembers": "Todos os membros",
+        "bySegment": "Um segmento de clientes",
+        "segment": "Segmento",
+        "subject": "Assunto",
+        "body": "Mensagem",
+        "preview": "Ver prévia",
+        "estimate": "Estimar destinatários",
+        "saveDraft": "Salvar rascunho",
+        "saved": "Rascunho salvo.",
+        "previewTitle": "Prévia",
+        "previewNote": "Prévia simulada. Nada é enviado.",
+        "characters": "{n} caracteres",
+        "smsSegments": "{n, plural, one {# segmento de SMS} many {# segmentos de SMS} other {# segmentos de SMS}}",
+        "estimateTitle": "Estimativa de destinatários",
+        "audienceSize": "{n, plural, one {Público: # cliente} many {Público: # clientes} other {Público: # clientes}}",
+        "eligible": "{n, plural, one {# pessoa estaria elegível hoje} many {# pessoas estariam elegíveis hoje} other {# pessoas estariam elegíveis hoje}}",
+        "noneEligible": "Nenhum cliente estaria elegível hoje.",
+        "sampled": "(com base nos primeiros {n})",
+        "notAuthorized": "A empresa ainda não tem autorização de envio, portanto nenhuma mensagem seria enviada."
+      }
     }
   },
   "messaging": {

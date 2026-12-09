@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2533\/\d+ source keys each; 30396 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2607\/\d+ source keys each; 31284 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -883,12 +883,13 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2533);
+    expect(coverage.translated).toBe(12 * 2607);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.cardDesigner.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.automationBuilder.'))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.communicationsCentre.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
@@ -924,6 +925,22 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
+  });
+
+  it('requires the SMS label and one locale-formatted count in each segment plural branch', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import { validateDraft } from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(smsSegments)=>({loyalty:{communicationsCentre:{composer:{smsSegments}}}});
+      const source=doc('{n, plural, one {# SMS segment} other {# SMS segments}}');
+      const good=doc('{n, plural, one {# SMS-Teil} other {# SMS-Teile}}');
+      const badChannel=doc('{n, plural, one {# SMS-Teil} other {# MMS-Teile}}');
+      const badArgument=doc('{count, plural, one {# SMS-Teil} other {# SMS-Teile}}');
+      const badCount=doc('{n, plural, one {# SMS-Teil} other {SMS-Teile}}');
+      process.stdout.write(JSON.stringify([good,badChannel,badArgument,badCount].map((draft)=>validateDraft('de',draft,source))));`,
+    ], { encoding: 'utf8' });
+    const error = ['de:loyalty.communicationsCentre.composer.smsSegments: invalid structured message'];
+    expect(JSON.parse(out)).toEqual([[], error, error, error]);
   });
 
   it('preserves the SMS and WhatsApp channel names in the automation builder', () => {

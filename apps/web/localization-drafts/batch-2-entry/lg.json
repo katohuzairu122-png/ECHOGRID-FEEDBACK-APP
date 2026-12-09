@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
         "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko."
       }
+    },
+    "communicationsCentre": {
+      "title": "Empuliziganya",
+      "subtitle": "Wandiika ebbago, laba obubaka nga tebunnatumibwa, era teekawo ekiseera eky’okubuweereza bakasitoma b’enteekateeka yo ey’obwesigwa. Okutuma obubaka kugoberera olukusa lwa buli kasitoma.",
+      "unavailable": "Empuliziganya teriwo kaakano.",
+      "syntheticOnly": "Okutuma kwa kugezesa: ekigezo kiwandiika obubaka obwanditumiddwa, naye tewali muntu atuukirirwa. Omutuwa w’obuweereza ow’amazima yeetaaga olukusa olulala okuva eri Nannyini bizinensi. Kasitoma atuukirirwa singa okukebera kwonna kuyita: olukusa, okuwera okutuma, emirundi gy’okutuma, enteekateeka y’obuweereza n’omuwendo gw’obubaka.",
+      "campaigns": "Kaweefube",
+      "empty": "Tewali kaweefube n’omu.",
+      "noDeliveries": "Tewali bubaka bwatumiddwa",
+      "channel": {
+        "email": "Emeyilo",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Ebbago",
+        "scheduled": "Ekiseera kiteekeddwawo",
+        "sending": "Butumibwa",
+        "completed": "Kiwedde",
+        "cancelled": "Kisaziddwamu"
+      },
+      "deliveryStatus": {
+        "queued": "Bulindiridde okutumibwa",
+        "sent": "Butumiddwa",
+        "blocked": "Buziyiziddwa",
+        "failed": "Bulemereddwa",
+        "cancelled": "Busaziddwamu"
+      },
+      "blockReason": {
+        "membership_not_active": "Obwammemba tebukola",
+        "no_consent": "Tewali lukusa",
+        "consent_withdrawn": "Olukusa luggiddwaawo",
+        "suppressed": "Okutuma kuwereddwa",
+        "frequency_cap_reached": "Omuwendo ogukkirizibwa mu kiseera gutuukiddwako",
+        "subscription_inactive": "Enteekateeka y’obuweereza tekola",
+        "channel_not_in_plan": "Omukutu teguli mu nteekateeka",
+        "volume_exhausted": "Omuwendo gw’obubaka ogukkirizibwa guweddewo",
+        "invalid_configuration": "Tekitegekeddwa"
+      },
+      "error": {
+        "NO_BUSINESS": "Sooka olonde bizinensi.",
+        "UNAVAILABLE": "Empuliziganya teriwo kaakano.",
+        "INVALID": "Kebera by’oyingizizza, oddemu ogezeeko.",
+        "NOT_ALLOWED": "Kino tekikkirizibwa mu mbeera eriwo.",
+        "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
+        "BAD_TIME": "Londa ekiseera ekijja.",
+        "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
+      },
+      "policy": {
+        "title": "Emirundi n’emikutu gy’okutuma",
+        "current": "Enkola eterekeddwa.",
+        "none": "Tewali nkola. Okulanga tekukkirizibwa okutuusa ng’oterekedde enkola.",
+        "max": "Omuwendo gw’obubaka ogusinga obungi eri buli kasitoma",
+        "window": "Ekiseera (essaawa)",
+        "channels": "Emikutu egikkiriziddwa",
+        "save": "Tereka enkola",
+        "saved": "Enkola eterekeddwa."
+      },
+      "controls": {
+        "sendAt": "Ekiseera eky’okutuma ({timezone})",
+        "schedule": "Teekawo ekiseera",
+        "syntheticRun": "Ddukanya okugezesa okutuma",
+        "cancel": "Sazaamu kaweefube",
+        "confirm": "Nkakasa",
+        "saved": "Kiterekeddwa.",
+        "runResult": "Okugezesa: {sent} buwandiikiddwa, {blocked} buziyiziddwa, {failed} bulemereddwa. Tewali muntu atuukiriddwa."
+      },
+      "composer": {
+        "title": "Kaweefube omuggya",
+        "name": "Erinnya",
+        "channel": "Omukutu",
+        "audience": "Ekibinja ekigendererwa",
+        "allMembers": "Bammemba bonna",
+        "bySegment": "Ekibinja kya bakasitoma",
+        "segment": "Ekibinja",
+        "subject": "Omutwe gw’obubaka",
+        "body": "Obubaka",
+        "preview": "Laba nga tebunnatumibwa",
+        "estimate": "Bala abayinza okufuna obubaka",
+        "saveDraft": "Tereka ebbago",
+        "saved": "Ebbago literekeddwa.",
+        "previewTitle": "Endabika nga tebunnatumibwa",
+        "previewNote": "Kino kya kugezaako. Tewali bubaka butumibwa.",
+        "characters": "Obubonero {n}",
+        "smsSegments": "{n, plural, one {Ebitundu bya SMS: #} other {Ebitundu bya SMS: #}}",
+        "estimateTitle": "Omuwendo ogubaliriddwa ogw’abayinza okufuna obubaka",
+        "audienceSize": "{n, plural, one {Ekibinja ekigendererwa: bakasitoma #} other {Ekibinja ekigendererwa: bakasitoma #}}",
+        "eligible": "{n, plural, one {# bandibadde batuukiriza ebisaanyizo leero} other {# bandibadde batuukiriza ebisaanyizo leero}}",
+        "noneEligible": "Tewali kasitoma yandituukirizza bisaanyizo leero.",
+        "sampled": "(kusinziira ku {n} abasooka)",
+        "notAuthorized": "Bizinensi eno tennakkirizibwa kutuma bubaka, n’olwekyo tewali bubaka bwanditumiddwa."
+      }
     }
   },
   "messaging": {

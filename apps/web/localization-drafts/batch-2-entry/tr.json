@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
         "FAILED": "Bir sorun oluştu. Yeniden deneyin."
       }
+    },
+    "communicationsCentre": {
+      "title": "İletişim",
+      "subtitle": "Sadakat programı müşterileriniz için mesaj taslağı hazırlayın, önizleyin ve gönderim zamanı belirleyin. Mesajlar her müşterinin onayına göre gönderilir.",
+      "unavailable": "İletişim şu anda kullanılamıyor.",
+      "syntheticOnly": "Gönderim simüle edilir: Deneme, nelerin gönderileceğini kaydeder ve kimseyle iletişime geçmez. Gerçek bir sağlayıcı için işletme sahibinden ayrıca izin alınmalıdır. Müşteriye yalnızca onay, gönderim engeli, sıklık, paket ve mesaj hacmi kontrollerinin tümü geçildiğinde ulaşılır.",
+      "campaigns": "Kampanyalar",
+      "empty": "Henüz kampanya yok.",
+      "noDeliveries": "Henüz gönderim yok",
+      "channel": {
+        "email": "E-posta",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Taslak",
+        "scheduled": "Planlandı",
+        "sending": "Gönderiliyor",
+        "completed": "Tamamlandı",
+        "cancelled": "İptal edildi"
+      },
+      "deliveryStatus": {
+        "queued": "Kuyrukta",
+        "sent": "Gönderildi",
+        "blocked": "Engellendi",
+        "failed": "Başarısız",
+        "cancelled": "İptal edildi"
+      },
+      "blockReason": {
+        "membership_not_active": "Üyelik etkin değil",
+        "no_consent": "Onay yok",
+        "consent_withdrawn": "Onay geri çekildi",
+        "suppressed": "Gönderim engeli var",
+        "frequency_cap_reached": "Sıklık sınırına ulaşıldı",
+        "subscription_inactive": "Abonelik etkin değil",
+        "channel_not_in_plan": "Kanal pakete dahil değil",
+        "volume_exhausted": "Mesaj kotası doldu",
+        "invalid_configuration": "Yapılandırılmadı"
+      },
+      "error": {
+        "NO_BUSINESS": "Önce bir işletme seçin.",
+        "UNAVAILABLE": "İletişim şu anda kullanılamıyor.",
+        "INVALID": "Değerleri kontrol edip tekrar deneyin.",
+        "NOT_ALLOWED": "Mevcut durumda bu işleme izin verilmiyor.",
+        "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
+        "BAD_TIME": "Gelecekte bir zaman seçin.",
+        "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+      },
+      "policy": {
+        "title": "Sıklık ve kanallar",
+        "current": "Bir politika kayıtlı.",
+        "none": "Henüz politika yok. Politika kaydedilene kadar pazarlamaya izin verilmez.",
+        "max": "Müşteri başına en fazla mesaj",
+        "window": "Zaman aralığı (saat)",
+        "channels": "Etkin kanallar",
+        "save": "Politikayı kaydet",
+        "saved": "Politika kaydedildi."
+      },
+      "controls": {
+        "sendAt": "Gönderim zamanı ({timezone})",
+        "schedule": "Zamanla",
+        "syntheticRun": "Gönderim simülasyonunu çalıştır",
+        "cancel": "Kampanyayı iptal et",
+        "confirm": "Onaylıyorum",
+        "saved": "Kaydedildi.",
+        "runResult": "Simülasyon: {sent} kaydedildi, {blocked} engellendi, {failed} başarısız oldu. Kimseyle iletişime geçilmedi."
+      },
+      "composer": {
+        "title": "Yeni kampanya",
+        "name": "Ad",
+        "channel": "Kanal",
+        "audience": "Hedef kitle",
+        "allMembers": "Tüm üyeler",
+        "bySegment": "Bir müşteri segmenti",
+        "segment": "Müşteri segmenti",
+        "subject": "Konu",
+        "body": "Mesaj",
+        "preview": "Önizle",
+        "estimate": "Alıcı sayısını tahmin et",
+        "saveDraft": "Taslağı kaydet",
+        "saved": "Taslak kaydedildi.",
+        "previewTitle": "Önizleme",
+        "previewNote": "Simülasyon önizlemesi. Hiçbir şey gönderilmez.",
+        "characters": "{n} karakter",
+        "smsSegments": "{n, plural, one {# SMS parçası} other {# SMS parçası}}",
+        "estimateTitle": "Tahmini alıcı sayısı",
+        "audienceSize": "{n, plural, one {Hedef kitle: # müşteri} other {Hedef kitle: # müşteri}}",
+        "eligible": "{n, plural, one {# kişi bugün uygun olurdu} other {# kişi bugün uygun olurdu}}",
+        "noneEligible": "Bugün hiçbir müşteri uygun olmazdı.",
+        "sampled": "(ilk {n} kişi temel alınmıştır)",
+        "notAuthorized": "Bu işletme için gönderime henüz izin verilmedi, bu nedenle hiçbir mesaj gönderilmezdi."
+      }
     }
   },
   "messaging": {

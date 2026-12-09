@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Aktivieren Sie zuerst das Bestätigungsfeld.",
         "FAILED": "Etwas ist schiefgegangen. Versuchen Sie es erneut."
       }
+    },
+    "communicationsCentre": {
+      "title": "Kommunikation",
+      "subtitle": "Erstellen Sie Nachrichtenentwürfe für Ihre Treuekundschaft, prüfen Sie die Vorschau und planen Sie den Versand. Der Versand richtet sich nach der Einwilligung jeder einzelnen Person.",
+      "unavailable": "Die Kommunikationsfunktion ist zurzeit nicht verfügbar.",
+      "syntheticOnly": "Der Versand wird simuliert: Der Testlauf protokolliert, was versendet würde, ohne jemanden zu kontaktieren. Ein echter Versanddienst erfordert eine gesonderte Genehmigung durch den Inhaber. Kundinnen und Kunden werden erst kontaktiert, wenn alle Prüfungen zu Einwilligung, Versandsperre, Häufigkeit, Tarif und Nachrichtenkontingent bestanden sind.",
+      "campaigns": "Kampagnen",
+      "empty": "Noch keine Kampagnen.",
+      "noDeliveries": "Noch keine Zustellungen",
+      "channel": {
+        "email": "E-Mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "scheduled": "Geplant",
+        "sending": "Wird gesendet",
+        "completed": "Abgeschlossen",
+        "cancelled": "Abgebrochen"
+      },
+      "deliveryStatus": {
+        "queued": "In Warteschlange",
+        "sent": "Gesendet",
+        "blocked": "Blockiert",
+        "failed": "Fehlgeschlagen",
+        "cancelled": "Abgebrochen"
+      },
+      "blockReason": {
+        "membership_not_active": "Mitgliedschaft nicht aktiv",
+        "no_consent": "Keine Einwilligung",
+        "consent_withdrawn": "Einwilligung widerrufen",
+        "suppressed": "Versand gesperrt",
+        "frequency_cap_reached": "Häufigkeitslimit erreicht",
+        "subscription_inactive": "Abonnement inaktiv",
+        "channel_not_in_plan": "Kanal nicht im Tarif enthalten",
+        "volume_exhausted": "Nachrichtenkontingent ausgeschöpft",
+        "invalid_configuration": "Nicht eingerichtet"
+      },
+      "error": {
+        "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+        "UNAVAILABLE": "Die Kommunikationsfunktion ist zurzeit nicht verfügbar.",
+        "INVALID": "Prüfen Sie die Angaben und versuchen Sie es erneut.",
+        "NOT_ALLOWED": "Das ist im aktuellen Zustand nicht zulässig.",
+        "CONFIRM_REQUIRED": "Markieren Sie zuerst das Bestätigungsfeld.",
+        "BAD_TIME": "Wählen Sie einen Zeitpunkt in der Zukunft.",
+        "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+      },
+      "policy": {
+        "title": "Häufigkeit und Kanäle",
+        "current": "Eine Richtlinie ist gespeichert.",
+        "none": "Noch keine Richtlinie. Marketing ist erst nach dem Speichern einer Richtlinie zulässig.",
+        "max": "Höchstzahl der Nachrichten pro Person",
+        "window": "Zeitraum (Stunden)",
+        "channels": "Aktivierte Kanäle",
+        "save": "Richtlinie speichern",
+        "saved": "Richtlinie gespeichert."
+      },
+      "controls": {
+        "sendAt": "Versandzeit ({timezone})",
+        "schedule": "Planen",
+        "syntheticRun": "Versand simulieren",
+        "cancel": "Kampagne abbrechen",
+        "confirm": "Ich bestätige",
+        "saved": "Gespeichert.",
+        "runResult": "Simulation: {sent} protokolliert, {blocked} blockiert, {failed} fehlgeschlagen. Niemand wurde kontaktiert."
+      },
+      "composer": {
+        "title": "Neue Kampagne",
+        "name": "Bezeichnung",
+        "channel": "Kanal",
+        "audience": "Zielgruppe",
+        "allMembers": "Alle Mitglieder",
+        "bySegment": "Eine Kundengruppe",
+        "segment": "Kundengruppe",
+        "subject": "Betreff",
+        "body": "Nachricht",
+        "preview": "Vorschau ansehen",
+        "estimate": "Empfängerzahl schätzen",
+        "saveDraft": "Entwurf speichern",
+        "saved": "Entwurf gespeichert.",
+        "previewTitle": "Vorschau",
+        "previewNote": "Simulierte Vorschau. Es wird nichts versendet.",
+        "characters": "{n} Zeichen",
+        "smsSegments": "{n, plural, one {# SMS-Teil} other {# SMS-Teile}}",
+        "estimateTitle": "Geschätzte Empfängerzahl",
+        "audienceSize": "{n, plural, one {Zielgruppe: # Person} other {Zielgruppe: # Personen}}",
+        "eligible": "{n, plural, one {# Person wäre heute berechtigt} other {# Personen wären heute berechtigt}}",
+        "noneEligible": "Heute wäre niemand zum Empfang berechtigt.",
+        "sampled": "(auf Grundlage der ersten {n})",
+        "notAuthorized": "Für dieses Unternehmen wurde der Versand noch nicht genehmigt. Deshalb würde keine Nachricht versendet."
+      }
     }
   },
   "messaging": {

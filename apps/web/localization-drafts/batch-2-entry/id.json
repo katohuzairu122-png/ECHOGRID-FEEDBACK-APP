@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
         "FAILED": "Terjadi kesalahan. Coba lagi."
       }
+    },
+    "communicationsCentre": {
+      "title": "Komunikasi",
+      "subtitle": "Buat draf, lihat pratinjau, dan jadwalkan pesan untuk pelanggan program loyalitas Anda. Pengiriman mengikuti persetujuan setiap pelanggan.",
+      "unavailable": "Fitur komunikasi tidak tersedia saat ini.",
+      "syntheticOnly": "Pengiriman disimulasikan: uji coba mencatat hal yang akan dikirim tanpa menghubungi siapa pun. Penyedia layanan sungguhan memerlukan izin terpisah dari Pemilik. Pelanggan hanya dihubungi jika semua pemeriksaan persetujuan, larangan kirim, frekuensi, paket, dan volume pesan lolos.",
+      "campaigns": "Kampanye",
+      "empty": "Belum ada kampanye.",
+      "noDeliveries": "Belum ada pengiriman",
+      "channel": {
+        "email": "Surel",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Draf",
+        "scheduled": "Terjadwal",
+        "sending": "Sedang dikirim",
+        "completed": "Selesai",
+        "cancelled": "Dibatalkan"
+      },
+      "deliveryStatus": {
+        "queued": "Dalam antrean",
+        "sent": "Terkirim",
+        "blocked": "Diblokir",
+        "failed": "Gagal",
+        "cancelled": "Dibatalkan"
+      },
+      "blockReason": {
+        "membership_not_active": "Keanggotaan tidak aktif",
+        "no_consent": "Tidak ada persetujuan",
+        "consent_withdrawn": "Persetujuan ditarik",
+        "suppressed": "Pengiriman dilarang",
+        "frequency_cap_reached": "Batas frekuensi tercapai",
+        "subscription_inactive": "Langganan tidak aktif",
+        "channel_not_in_plan": "Kanal tidak termasuk dalam paket",
+        "volume_exhausted": "Kuota pesan habis",
+        "invalid_configuration": "Belum dikonfigurasi"
+      },
+      "error": {
+        "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+        "UNAVAILABLE": "Fitur komunikasi tidak tersedia saat ini.",
+        "INVALID": "Periksa isian dan coba lagi.",
+        "NOT_ALLOWED": "Tindakan ini tidak diizinkan dalam keadaan saat ini.",
+        "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
+        "BAD_TIME": "Pilih waktu yang akan datang.",
+        "FAILED": "Terjadi kesalahan. Coba lagi."
+      },
+      "policy": {
+        "title": "Frekuensi dan kanal",
+        "current": "Kebijakan sudah tersimpan.",
+        "none": "Belum ada kebijakan. Pemasaran tidak diizinkan sampai Anda menyimpan kebijakan.",
+        "max": "Jumlah maksimum pesan per pelanggan",
+        "window": "Rentang waktu (jam)",
+        "channels": "Kanal yang diaktifkan",
+        "save": "Simpan kebijakan",
+        "saved": "Kebijakan disimpan."
+      },
+      "controls": {
+        "sendAt": "Waktu pengiriman ({timezone})",
+        "schedule": "Jadwalkan",
+        "syntheticRun": "Jalankan simulasi pengiriman",
+        "cancel": "Batalkan kampanye",
+        "confirm": "Saya mengonfirmasi",
+        "saved": "Tersimpan.",
+        "runResult": "Simulasi: {sent} dicatat, {blocked} diblokir, {failed} gagal. Tidak ada yang dihubungi."
+      },
+      "composer": {
+        "title": "Kampanye baru",
+        "name": "Nama",
+        "channel": "Kanal",
+        "audience": "Audiens",
+        "allMembers": "Semua anggota",
+        "bySegment": "Satu segmen pelanggan",
+        "segment": "Segmen",
+        "subject": "Subjek",
+        "body": "Pesan",
+        "preview": "Lihat pratinjau",
+        "estimate": "Perkirakan jumlah penerima",
+        "saveDraft": "Simpan draf",
+        "saved": "Draf disimpan.",
+        "previewTitle": "Pratinjau",
+        "previewNote": "Pratinjau simulasi. Tidak ada yang dikirim.",
+        "characters": "{n} karakter",
+        "smsSegments": "{n, plural, other {# segmen SMS}}",
+        "estimateTitle": "Perkiraan penerima",
+        "audienceSize": "{n, plural, other {Audiens: # pelanggan}}",
+        "eligible": "{n, plural, other {# orang akan memenuhi syarat hari ini}}",
+        "noneEligible": "Tidak ada pelanggan yang akan memenuhi syarat hari ini.",
+        "sampled": "(berdasarkan {n} yang pertama)",
+        "notAuthorized": "Bisnis ini belum diizinkan mengirim pesan, sehingga tidak akan ada pesan yang dikirim."
+      }
     }
   },
   "messaging": {

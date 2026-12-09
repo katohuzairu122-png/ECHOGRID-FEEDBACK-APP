@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
         "FAILED": "May nangyaring mali. Subukan ulit."
       }
+    },
+    "communicationsCentre": {
+      "title": "Komunikasyon",
+      "subtitle": "Bumuo ng draft, tingnan ang preview, at magtakda ng oras para sa mga mensahe sa mga customer ng loyalty program. Nakabatay ang pagpapadala sa pahintulot ng bawat customer.",
+      "unavailable": "Hindi magagamit ang komunikasyon sa ngayon.",
+      "syntheticOnly": "Simulasyon lang ang pagpapadala: itinatala ng pagsubok kung ano ang ipapadala, pero walang kokontakin. Kailangan ng hiwalay na pahintulot ng May-ari para gumamit ng totoong provider. Kokontakin lang ang isang customer kung pasado ang lahat ng pagsusuri sa pahintulot, listahan ng hindi padadalhan, dalas, plano at dami ng mensahe.",
+      "campaigns": "Mga kampanya",
+      "empty": "Wala pang kampanya.",
+      "noDeliveries": "Wala pang naipadalang mensahe",
+      "channel": {
+        "email": "Elektronikong koreo",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Burador",
+        "scheduled": "Nakatakda",
+        "sending": "Ipinapadala",
+        "completed": "Nakumpleto",
+        "cancelled": "Kinansela"
+      },
+      "deliveryStatus": {
+        "queued": "Nakapila",
+        "sent": "Naipadala",
+        "blocked": "Hinarang",
+        "failed": "Nabigo",
+        "cancelled": "Kinansela"
+      },
+      "blockReason": {
+        "membership_not_active": "Hindi aktibo ang pagiging miyembro",
+        "no_consent": "Walang pahintulot",
+        "consent_withdrawn": "Binawi ang pahintulot",
+        "suppressed": "Nasa listahan ng hindi padadalhan",
+        "frequency_cap_reached": "Naabot ang limitasyon sa dalas",
+        "subscription_inactive": "Hindi aktibo ang subscription",
+        "channel_not_in_plan": "Hindi kasama ang channel sa plano",
+        "volume_exhausted": "Naubos ang nakalaang dami ng mensahe",
+        "invalid_configuration": "Hindi pa na-set up"
+      },
+      "error": {
+        "NO_BUSINESS": "Pumili muna ng negosyo.",
+        "UNAVAILABLE": "Hindi magagamit ang komunikasyon sa ngayon.",
+        "INVALID": "Suriin ang mga inilagay at subukan ulit.",
+        "NOT_ALLOWED": "Hindi ito pinapayagan sa kasalukuyang kalagayan.",
+        "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+        "BAD_TIME": "Pumili ng oras sa hinaharap.",
+        "FAILED": "Nagkaproblema. Subukan ulit."
+      },
+      "policy": {
+        "title": "Dalas at mga channel",
+        "current": "May naka-save na patakaran.",
+        "none": "Wala pang patakaran. Hindi pinapayagan ang marketing hangga’t wala kang nase-save na patakaran.",
+        "max": "Pinakamaraming mensahe kada customer",
+        "window": "Saklaw ng oras (oras)",
+        "channels": "Mga pinaganang channel",
+        "save": "I-save ang patakaran",
+        "saved": "Na-save ang patakaran."
+      },
+      "controls": {
+        "sendAt": "Oras ng pagpapadala ({timezone})",
+        "schedule": "Itakda ang oras",
+        "syntheticRun": "Patakbuhin ang simulasyon ng pagpapadala",
+        "cancel": "Kanselahin ang kampanya",
+        "confirm": "Kinukumpirma ko",
+        "saved": "Na-save.",
+        "runResult": "Simulasyon: {sent} ang naitala, {blocked} ang hinarang, {failed} ang nabigo. Walang kinontak."
+      },
+      "composer": {
+        "title": "Bagong kampanya",
+        "name": "Pangalan",
+        "channel": "Paraan ng pagpapadala",
+        "audience": "Mga target na tatanggap",
+        "allMembers": "Lahat ng miyembro",
+        "bySegment": "Isang grupo ng mga customer",
+        "segment": "Grupo",
+        "subject": "Paksa",
+        "body": "Mensahe",
+        "preview": "Tingnan ang preview",
+        "estimate": "Tantiyahin ang bilang ng tatanggap",
+        "saveDraft": "I-save ang burador",
+        "saved": "Na-save ang burador.",
+        "previewTitle": "Paunang tingin",
+        "previewNote": "Simulasyon lang ang preview. Walang ipapadala.",
+        "characters": "{n} karakter",
+        "smsSegments": "{n, plural, one {# bahagi ng SMS} other {# bahagi ng SMS}}",
+        "estimateTitle": "Tantiyang bilang ng tatanggap",
+        "audienceSize": "{n, plural, one {Mga target na tatanggap: # customer} other {Mga target na tatanggap: # customer}}",
+        "eligible": "{n, plural, one {# ang maaaring maging karapat-dapat ngayon} other {# ang maaaring maging karapat-dapat ngayon}}",
+        "noneEligible": "Walang customer na magiging karapat-dapat ngayon.",
+        "sampled": "(batay sa unang {n})",
+        "notAuthorized": "Wala pang pahintulot ang negosyong ito na magpadala, kaya walang mensaheng ipapadala."
+      }
     }
   },
   "messaging": {

@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "Weka tiki kwenye kisanduku cha uthibitisho kwanza.",
         "FAILED": "Hitilafu imetokea. Jaribu tena."
       }
+    },
+    "communicationsCentre": {
+      "title": "Mawasiliano",
+      "subtitle": "Andaa rasimu, hakiki na panga ujumbe kwa wateja wa mpango wako wa uaminifu. Ujumbe hutumwa kulingana na ridhaa ya kila mteja.",
+      "unavailable": "Mawasiliano hayapatikani kwa sasa.",
+      "syntheticOnly": "Utumaji ni wa kuigiza: jaribio hurekodi kile ambacho kingetumwa bila kuwasiliana na mtu yeyote. Mtoa huduma halisi anahitaji idhini tofauti ya Mmiliki. Mteja hupewa ujumbe tu baada ya ukaguzi wote wa ridhaa, zuio la kutuma, marudio, mpango na kiasi cha ujumbe kufaulu.",
+      "campaigns": "Kampeni",
+      "empty": "Bado hakuna kampeni.",
+      "noDeliveries": "Bado hakuna ujumbe uliotumwa",
+      "channel": {
+        "email": "Barua pepe",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Rasimu",
+        "scheduled": "Imepangiwa muda",
+        "sending": "Inatumwa",
+        "completed": "Imekamilika",
+        "cancelled": "Imeghairiwa"
+      },
+      "deliveryStatus": {
+        "queued": "Inasubiri kutumwa",
+        "sent": "Imetumwa",
+        "blocked": "Imezuiwa",
+        "failed": "Imeshindwa",
+        "cancelled": "Imeghairiwa"
+      },
+      "blockReason": {
+        "membership_not_active": "Uanachama hautumiki",
+        "no_consent": "Hakuna ridhaa",
+        "consent_withdrawn": "Ridhaa imeondolewa",
+        "suppressed": "Imezuiwa kupokea ujumbe",
+        "frequency_cap_reached": "Kikomo cha marudio kimefikiwa",
+        "subscription_inactive": "Usajili wa mpango hautumiki",
+        "channel_not_in_plan": "Njia hii haijajumuishwa kwenye mpango",
+        "volume_exhausted": "Kiwango kilichotengwa cha ujumbe kimetumika chote",
+        "invalid_configuration": "Haijasanidiwa"
+      },
+      "error": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "UNAVAILABLE": "Mawasiliano hayapatikani kwa sasa.",
+        "INVALID": "Kagua taarifa ulizoingiza kisha ujaribu tena.",
+        "NOT_ALLOWED": "Kitendo hiki hakiruhusiwi katika hali ya sasa.",
+        "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+        "BAD_TIME": "Chagua muda wa baadaye.",
+        "FAILED": "Kuna hitilafu. Jaribu tena."
+      },
+      "policy": {
+        "title": "Marudio na njia za kutuma",
+        "current": "Sera imehifadhiwa.",
+        "none": "Bado hakuna sera. Matangazo hayaruhusiwi hadi uhifadhi sera.",
+        "max": "Idadi ya juu ya ujumbe kwa kila mteja",
+        "window": "Kipindi (saa)",
+        "channels": "Njia zilizowezeshwa",
+        "save": "Hifadhi sera",
+        "saved": "Sera imehifadhiwa."
+      },
+      "controls": {
+        "sendAt": "Muda wa kutuma ({timezone})",
+        "schedule": "Panga muda",
+        "syntheticRun": "Endesha jaribio la utumaji",
+        "cancel": "Ghairi kampeni",
+        "confirm": "Ninathibitisha",
+        "saved": "Imehifadhiwa.",
+        "runResult": "Jaribio: {sent} imerekodiwa, {blocked} imezuiwa, {failed} imeshindwa. Hakuna mtu aliyepokea ujumbe."
+      },
+      "composer": {
+        "title": "Kampeni mpya",
+        "name": "Jina",
+        "channel": "Njia ya kutuma",
+        "audience": "Kundi lengwa",
+        "allMembers": "Wanachama wote",
+        "bySegment": "Kundi moja la wateja",
+        "segment": "Kundi",
+        "subject": "Mada",
+        "body": "Ujumbe",
+        "preview": "Hakiki",
+        "estimate": "Kadiria wapokeaji",
+        "saveDraft": "Hifadhi rasimu",
+        "saved": "Rasimu imehifadhiwa.",
+        "previewTitle": "Onyesho la awali",
+        "previewNote": "Onyesho la majaribio. Hakuna kinachotumwa.",
+        "characters": "Herufi {n}",
+        "smsSegments": "{n, plural, one {Sehemu # ya SMS} other {Sehemu # za SMS}}",
+        "estimateTitle": "Idadi inayokadiriwa ya wapokeaji",
+        "audienceSize": "{n, plural, one {Kundi lengwa: mteja #} other {Kundi lengwa: wateja #}}",
+        "eligible": "{n, plural, one {# angestahiki leo} other {# wangestahiki leo}}",
+        "noneEligible": "Hakuna mteja ambaye angestahiki leo.",
+        "sampled": "(kulingana na {n} wa kwanza)",
+        "notAuthorized": "Biashara hii bado haijaidhinishwa kutuma ujumbe, kwa hiyo hakuna ujumbe ambao ungetumwa."
+      }
     }
   },
   "messaging": {

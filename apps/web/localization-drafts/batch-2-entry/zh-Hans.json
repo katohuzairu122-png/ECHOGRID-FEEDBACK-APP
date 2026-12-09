@@ -2151,6 +2151,98 @@
         "CONFIRM_REQUIRED": "请先勾选确认框。",
         "FAILED": "出现错误，请重试。"
       }
+    },
+    "communicationsCentre": {
+      "title": "通信",
+      "subtitle": "为忠诚度计划客户起草、预览和安排消息。消息投递遵循每位客户的同意设置。",
+      "unavailable": "通信功能暂不可用。",
+      "syntheticOnly": "投递为模拟操作：测试只记录原本会发送的内容，不会联系任何人。使用真实服务提供商须另行获得所有者授权。只有在通过同意、禁止发送、频率、套餐和消息数量的全部检查后，才会联系客户。",
+      "campaigns": "营销活动",
+      "empty": "暂无营销活动。",
+      "noDeliveries": "暂无投递记录",
+      "channel": {
+        "email": "电子邮件",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "草稿",
+        "scheduled": "已排期",
+        "sending": "发送中",
+        "completed": "已完成",
+        "cancelled": "已取消"
+      },
+      "deliveryStatus": {
+        "queued": "排队中",
+        "sent": "已发送",
+        "blocked": "已拦截",
+        "failed": "失败",
+        "cancelled": "已取消"
+      },
+      "blockReason": {
+        "membership_not_active": "会员资格未生效",
+        "no_consent": "未取得同意",
+        "consent_withdrawn": "已撤回同意",
+        "suppressed": "禁止向该客户发送",
+        "frequency_cap_reached": "已达到频率上限",
+        "subscription_inactive": "订阅未生效",
+        "channel_not_in_plan": "套餐不包含此渠道",
+        "volume_exhausted": "消息额度已用完",
+        "invalid_configuration": "未配置"
+      },
+      "error": {
+        "NO_BUSINESS": "请先选择商家。",
+        "UNAVAILABLE": "通信功能暂不可用。",
+        "INVALID": "请检查输入后重试。",
+        "NOT_ALLOWED": "当前状态不允许执行此操作。",
+        "CONFIRM_REQUIRED": "请先勾选确认框。",
+        "BAD_TIME": "请选择将来的时间。",
+        "FAILED": "出现问题，请重试。"
+      },
+      "policy": {
+        "title": "频率与渠道",
+        "current": "已保存一项策略。",
+        "none": "尚无策略。保存策略后才能开展营销。",
+        "max": "每位客户的消息数量上限",
+        "window": "时间窗口（小时）",
+        "channels": "已启用的渠道",
+        "save": "保存策略",
+        "saved": "策略已保存。"
+      },
+      "controls": {
+        "sendAt": "发送时间（{timezone}）",
+        "schedule": "安排发送",
+        "syntheticRun": "运行模拟发送",
+        "cancel": "取消营销活动",
+        "confirm": "我确认",
+        "saved": "已保存。",
+        "runResult": "模拟发送：已记录 {sent} 条，已拦截 {blocked} 条，失败 {failed} 条。未联系任何人。"
+      },
+      "composer": {
+        "title": "新建营销活动",
+        "name": "名称",
+        "channel": "渠道",
+        "audience": "目标受众",
+        "allMembers": "所有会员",
+        "bySegment": "一个客户分群",
+        "segment": "分群",
+        "subject": "主题",
+        "body": "消息",
+        "preview": "查看预览",
+        "estimate": "估算收件人数",
+        "saveDraft": "保存草稿",
+        "saved": "草稿已保存。",
+        "previewTitle": "预览",
+        "previewNote": "这是模拟预览，不会发送任何消息。",
+        "characters": "{n} 个字符",
+        "smsSegments": "{n, plural, other {# 个 SMS 分段}}",
+        "estimateTitle": "预估收件人数",
+        "audienceSize": "{n, plural, other {目标受众：# 位客户}}",
+        "eligible": "{n, plural, other {今天预计有 # 位客户符合条件}}",
+        "noneEligible": "今天预计没有客户符合条件。",
+        "sampled": "（基于前 {n} 位客户）",
+        "notAuthorized": "此商家尚未获得投递授权，因此不会发送任何消息。"
+      }
     }
   },
   "messaging": {
