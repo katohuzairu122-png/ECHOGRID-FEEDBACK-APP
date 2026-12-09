@@ -1896,6 +1896,56 @@
           "FAILED": "Algo deu errado. Tente novamente."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Design do cartão",
+      "subtitle": "Personalize a aparência do cartão de fidelização. Só muda o aspeto, não os pontos, as recompensas ou as regras.",
+      "formLabel": "Formulário de design do cartão",
+      "previewLabel": "Pré-visualização do cartão",
+      "fields": {
+        "name": "Nome do programa",
+        "backgroundColor": "Fundo",
+        "textColor": "Cor do texto",
+        "accentColor": "Cor de destaque",
+        "stampIcon": "Ícone do carimbo",
+        "progressStyle": "Estilo do progresso",
+        "show": "Mostrar no cartão",
+        "showTier": "Nível",
+        "showRewardAvailability": "Disponibilidade de recompensas",
+        "showQr": "Código QR",
+        "terms": "Condições do programa",
+        "layout": "Disposição",
+        "typography": "Estilo de letra",
+        "previewState": "Estado da pré-visualização"
+      },
+      "actions": {
+        "check": "Verificar design",
+        "save": "Guardar rascunho",
+        "publish": "Publicar",
+        "archive": "Arquivar design publicado"
+      },
+      "confirm": "Confirmo esta alteração ao cartão apresentado aos clientes.",
+      "contrast": "Legibilidade adequada. Contraste do texto {text}:1, contraste do destaque {accent}:1.",
+      "previewName": "O seu programa",
+      "previewTier": "Nível: Prata",
+      "previewReward": "Recompensa disponível",
+      "previewQr": "Código QR",
+      "previewNote": "Apenas pré-visualização. O cartão será verificado novamente ao guardar e publicar.",
+      "noProgramme": "Crie primeiro um programa de fidelização e, depois, personalize o respetivo cartão.",
+      "unavailable": "O design de cartões ainda não está disponível para o seu negócio.",
+      "errors": {
+        "NO_BUSINESS": "Selecione primeiro um negócio.",
+        "UNAVAILABLE": "O design de cartões ainda não está disponível.",
+        "INVALID": "O design não é válido.",
+        "NOT_ALLOWED": "Não tem permissão para fazer esta alteração.",
+        "CONFIRM_REQUIRED": "Assinale a caixa de confirmação para continuar.",
+        "FAILED": "Ocorreu um erro. Tente novamente."
+      },
+      "saved": {
+        "draft": "Rascunho guardado.",
+        "published": "Design publicado.",
+        "archived": "Design arquivado."
+      }
     }
   },
   "messaging": {

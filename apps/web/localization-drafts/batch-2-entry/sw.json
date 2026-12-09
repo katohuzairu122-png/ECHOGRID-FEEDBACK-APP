@@ -1896,6 +1896,56 @@
           "FAILED": "Kuna tatizo. Jaribu tena."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Muundo wa kadi",
+      "subtitle": "Buni mwonekano wa kadi yako ya uaminifu wa wateja. Hii hubadilisha mwonekano pekee, si pointi, zawadi wala kanuni.",
+      "formLabel": "Fomu ya kubuni kadi",
+      "previewLabel": "Hakiki mwonekano wa kadi",
+      "fields": {
+        "name": "Jina la mpango",
+        "backgroundColor": "Mandharinyuma",
+        "textColor": "Rangi ya maandishi",
+        "accentColor": "Rangi ya msisitizo",
+        "stampIcon": "Ikoni ya stempu",
+        "progressStyle": "Mtindo wa kuonyesha maendeleo",
+        "show": "Onyesha kwenye kadi",
+        "showTier": "Daraja",
+        "showRewardAvailability": "Upatikanaji wa zawadi",
+        "showQr": "Msimbo wa QR",
+        "terms": "Masharti ya mpango",
+        "layout": "Mpangilio",
+        "typography": "Mtindo wa herufi",
+        "previewState": "Hali ya kuonyeshwa kwenye hakikisho"
+      },
+      "actions": {
+        "check": "Kagua muundo",
+        "save": "Hifadhi rasimu",
+        "publish": "Chapisha",
+        "archive": "Weka muundo uliochapishwa kwenye kumbukumbu"
+      },
+      "confirm": "Ninathibitisha badiliko hili kwenye kadi inayoonekana kwa wateja.",
+      "contrast": "Inasomeka vizuri. Utofauti wa rangi za maandishi {text}:1, wa rangi ya msisitizo {accent}:1.",
+      "previewName": "Mpango wako",
+      "previewTier": "Daraja: Fedha",
+      "previewReward": "Zawadi inapatikana",
+      "previewQr": "Msimbo wa QR",
+      "previewNote": "Hakikisho pekee. Kadi hukaguliwa tena unapohifadhi au kuchapisha.",
+      "noProgramme": "Unda kwanza mpango wa uaminifu wa wateja, kisha ubuni kadi yake.",
+      "unavailable": "Ubunifu wa kadi bado haupatikani kwa biashara yako.",
+      "errors": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "UNAVAILABLE": "Ubunifu wa kadi bado haupatikani.",
+        "INVALID": "Muundo huu si halali.",
+        "NOT_ALLOWED": "Huna ruhusa ya kufanya badiliko hili.",
+        "CONFIRM_REQUIRED": "Weka tiki kwenye kisanduku cha uthibitisho ili kuendelea.",
+        "FAILED": "Hitilafu imetokea. Jaribu tena."
+      },
+      "saved": {
+        "draft": "Rasimu imehifadhiwa.",
+        "published": "Muundo umechapishwa.",
+        "archived": "Muundo umewekwa kwenye kumbukumbu."
+      }
     }
   },
   "messaging": {

@@ -87,6 +87,7 @@ const structuredCopy = new Map([
   ['feedback.staff.selectedCount', 'count'],
   ['feedback.formBuilder.questionNumber', ['number']],
   ['feedback.formBuilder.remove', ['number']],
+  ['loyalty.cardDesigner.contrast', ['text', 'accent']],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -382,6 +383,10 @@ export function validateDraft(locale, draft, source) {
       if (displayNameCharacterCopy.has(key) && (!original.includes(displayNameCharacters) || !value.includes(displayNameCharacters))) {
         errors.push(`${locale}:${key}: display-name character examples changed`);
       }
+      if (key === 'loyalty.cardDesigner.contrast' &&
+          [original, value].some((text) => !['{text}:1', '{accent}:1'].every((ratio) => text.includes(ratio)))) {
+        errors.push(`${locale}:${key}: contrast ratio changed`);
+      }
       if (key === 'feedback.staff.multiSelectHint' && [original, value].some((text) =>
         (text.match(/\bCtrl\/Cmd\b/gu)?.length ?? 0) !== 1)) {
         errors.push(`${locale}:${key}: keyboard shortcut changed`);
@@ -457,7 +462,11 @@ export function readEntryReview() {
     confirmation: messages.loyalty.staff.confirmation,
     serve: messages.loyalty.staff.serve,
     redeem: messages.loyalty.staff.redeem, redeemForm: messages.loyalty.staff.redeemForm,
-  }, programmes: {
+  }, cardDesigner: Object.fromEntries([
+    'title', 'subtitle', 'formLabel', 'previewLabel', 'fields', 'actions', 'confirm', 'contrast',
+    'previewName', 'previewTier', 'previewReward', 'previewQr', 'previewNote', 'noProgramme',
+    'unavailable', 'errors', 'saved',
+  ].map((key) => [key, messages.loyalty.cardDesigner[key]])), programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
     choose: messages.loyalty.programmes.choose, switch: messages.loyalty.programmes.switch,
@@ -601,7 +610,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     if (contract === 'avatar') sample = sample.replace('{avatar}', `<bdi>${escape(messages.avatars.sun)}</bdi>`);
     if (contract === 'phone') sample = sample.replace('{phone}', '<bdi dir="ltr">+12025550135</bdi>');
     if (contract === 'backArrow') sample = `<span aria-hidden="true">${sample[0]}</span>${sample.slice(1)}`;
-    if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
+    if (prefix === 'loyalty.cardDesigner' && key === 'contrast') {
+      sample = sample.replace('{text}:1', '<bdi dir="ltr">7.2:1</bdi>')
+        .replace('{accent}:1', '<bdi dir="ltr">4.8:1</bdi>');
+    } else if (prefix === 'loyalty.programmes.preview' && Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' });
       const clock = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
@@ -818,6 +830,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy({ submit: draft.feedback.submit, notFound: draft.feedback.notFound }, 'feedback', 'data-public-feedback-copy', draft.feedback.submit.heading, locale)}
       <hr>${renderReviewCopy(draft.feedback.staff, 'feedback.staff', 'data-staff-feedback-copy', draft.feedback.staff.title, locale)}
       <hr>${renderReviewCopy(draft.feedback.formBuilder, 'feedback.formBuilder', 'data-feedback-form-builder-copy', draft.feedback.formBuilder.name, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.cardDesigner, 'loyalty.cardDesigner', 'data-loyalty-card-designer-copy', draft.loyalty.cardDesigner.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

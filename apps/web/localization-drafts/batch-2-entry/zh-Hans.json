@@ -1896,6 +1896,56 @@
           "FAILED": "出现了问题，请重试。"
         }
       }
+    },
+    "cardDesigner": {
+      "title": "卡片设计",
+      "subtitle": "设置会员卡的外观。此操作只改变外观，不会更改积分、奖励或规则。",
+      "formLabel": "卡片设计表单",
+      "previewLabel": "卡片预览",
+      "fields": {
+        "name": "计划名称",
+        "backgroundColor": "背景",
+        "textColor": "文字颜色",
+        "accentColor": "强调色",
+        "stampIcon": "印章图标",
+        "progressStyle": "进度样式",
+        "show": "在卡片上显示",
+        "showTier": "等级",
+        "showRewardAvailability": "奖励是否可用",
+        "showQr": "二维码",
+        "terms": "计划条款",
+        "layout": "布局",
+        "typography": "字体样式",
+        "previewState": "预览状态"
+      },
+      "actions": {
+        "check": "检查设计",
+        "save": "保存草稿",
+        "publish": "发布",
+        "archive": "归档已发布的设计"
+      },
+      "confirm": "我确认对顾客看到的卡片作此更改。",
+      "contrast": "可读性良好。文字对比度为 {text}:1，强调色对比度为 {accent}:1。",
+      "previewName": "你的计划",
+      "previewTier": "等级：银级",
+      "previewReward": "奖励可用",
+      "previewQr": "二维码",
+      "previewNote": "仅供预览。保存和发布时会重新检查卡片。",
+      "noProgramme": "请先创建会员计划，再设计它的卡片。",
+      "unavailable": "你的商家暂不能使用卡片设计功能。",
+      "errors": {
+        "NO_BUSINESS": "请先选择商家。",
+        "UNAVAILABLE": "卡片设计功能暂不可用。",
+        "INVALID": "设计无效。",
+        "NOT_ALLOWED": "你无权进行此更改。",
+        "CONFIRM_REQUIRED": "请勾选确认框以继续。",
+        "FAILED": "出现错误，请重试。"
+      },
+      "saved": {
+        "draft": "草稿已保存。",
+        "published": "设计已发布。",
+        "archived": "设计已归档。"
+      }
     }
   },
   "messaging": {

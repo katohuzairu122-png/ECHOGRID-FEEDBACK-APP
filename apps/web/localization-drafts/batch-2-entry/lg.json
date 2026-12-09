@@ -1896,6 +1896,56 @@
           "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Endabika y’akaadi",
+      "subtitle": "Londa endabika y’akaadi yo eya pulogulaamu y’abaguzi abaddayo. Kino kikyusa endabika yokka, si bubonero, birabo oba mateeka.",
+      "formLabel": "Foomu y’okutegeka endabika y’akaadi",
+      "previewLabel": "Laba endabika y’akaadi nga tonnagitereka",
+      "fields": {
+        "name": "Erinnya lya pulogulaamu",
+        "backgroundColor": "Langyi y’emabega",
+        "textColor": "Langyi y’ebigambo",
+        "accentColor": "Langyi eggumiza",
+        "stampIcon": "Akabonero ka sitampu",
+        "progressStyle": "Engeri y’okulaga we batuuse",
+        "show": "Laga ku kaadi",
+        "showTier": "Omutendera",
+        "showRewardAvailability": "Obanga ekirabo kiriwo",
+        "showQr": "Kodi ya QR",
+        "terms": "Obukwakkulizo bwa pulogulaamu",
+        "layout": "Ensengeka",
+        "typography": "Endabika y’ennukuta",
+        "previewState": "Embeera y’akaadi gy’olaba"
+      },
+      "actions": {
+        "check": "Kebera endabika",
+        "save": "Tereka ebbago",
+        "publish": "Fulumya",
+        "archive": "Tereka endabika efulumiziddwa mu byakale"
+      },
+      "confirm": "Nkakasa enkyukakyuka eno ku kaadi abaguzi gye balaba.",
+      "contrast": "Ebigambo bisomeka bulungi. Enjawulo ya langyi y’ebigambo {text}:1, eya langyi eggumiza {accent}:1.",
+      "previewName": "Pulogulaamu yo",
+      "previewTier": "Omutendera: Ffeeza",
+      "previewReward": "Ekirabo kiriwo",
+      "previewQr": "Kodi ya QR",
+      "previewNote": "Kulaba endabika kwokka. Akaadi kakeberebwa nate ng’otereka oba ng’ofulumya.",
+      "noProgramme": "Sooka okole pulogulaamu y’abaguzi abaddayo, oluvannyuma otegeke endabika y’akaadi yaayo.",
+      "unavailable": "Okutegeka endabika y’akaadi tekunnabaawo eri bizinensi yo.",
+      "errors": {
+        "NO_BUSINESS": "Sooka olonde bizinensi.",
+        "UNAVAILABLE": "Okutegeka endabika y’akaadi tekunnabaawo.",
+        "INVALID": "Endabika eno tekkirizibwa.",
+        "NOT_ALLOWED": "Tolina lukusa kukola nkyukakyuka eno.",
+        "CONFIRM_REQUIRED": "Teeka akabonero mu kasanduuko k’okukakasa osobole okweyongerayo.",
+        "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko."
+      },
+      "saved": {
+        "draft": "Ebbago literekeddwa.",
+        "published": "Endabika efulumiziddwa.",
+        "archived": "Endabika eterekeddwa mu byakale."
+      }
     }
   },
   "messaging": {

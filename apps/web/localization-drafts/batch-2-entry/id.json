@@ -1896,6 +1896,56 @@
           "FAILED": "Terjadi masalah. Coba lagi."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Desain kartu",
+      "subtitle": "Atur tampilan kartu loyalitas Anda. Hanya tampilan yang berubah, bukan poin, hadiah, atau aturan.",
+      "formLabel": "Formulir desain kartu",
+      "previewLabel": "Pratinjau kartu",
+      "fields": {
+        "name": "Nama program",
+        "backgroundColor": "Latar belakang",
+        "textColor": "Warna teks",
+        "accentColor": "Warna aksen",
+        "stampIcon": "Ikon stempel",
+        "progressStyle": "Gaya progres",
+        "show": "Tampilkan di kartu",
+        "showTier": "Tingkat",
+        "showRewardAvailability": "Ketersediaan hadiah",
+        "showQr": "Kode QR",
+        "terms": "Ketentuan program",
+        "layout": "Tata letak",
+        "typography": "Gaya huruf",
+        "previewState": "Status pratinjau"
+      },
+      "actions": {
+        "check": "Periksa desain",
+        "save": "Simpan draf",
+        "publish": "Terbitkan",
+        "archive": "Arsipkan desain yang sudah terbit"
+      },
+      "confirm": "Saya mengonfirmasi perubahan pada kartu yang dilihat pelanggan.",
+      "contrast": "Mudah dibaca. Kontras teks {text}:1, kontras aksen {accent}:1.",
+      "previewName": "Program Anda",
+      "previewTier": "Tingkat: Perak",
+      "previewReward": "Hadiah tersedia",
+      "previewQr": "Kode QR",
+      "previewNote": "Hanya pratinjau. Kartu diperiksa kembali saat disimpan dan diterbitkan.",
+      "noProgramme": "Buat program loyalitas terlebih dahulu, lalu rancang kartunya.",
+      "unavailable": "Desain kartu belum tersedia untuk bisnis Anda.",
+      "errors": {
+        "NO_BUSINESS": "Pilih bisnis terlebih dahulu.",
+        "UNAVAILABLE": "Desain kartu belum tersedia.",
+        "INVALID": "Desain tidak valid.",
+        "NOT_ALLOWED": "Anda tidak diizinkan membuat perubahan ini.",
+        "CONFIRM_REQUIRED": "Centang kotak konfirmasi untuk melanjutkan.",
+        "FAILED": "Terjadi kesalahan. Coba lagi."
+      },
+      "saved": {
+        "draft": "Draf disimpan.",
+        "published": "Desain diterbitkan.",
+        "archived": "Desain diarsipkan."
+      }
     }
   },
   "messaging": {

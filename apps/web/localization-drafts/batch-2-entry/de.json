@@ -1896,6 +1896,56 @@
           "FAILED": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Kartendesign",
+      "subtitle": "Gestalten Sie das Aussehen Ihrer Treuekarte. Nur das Aussehen ändert sich, nicht die Punkte, Prämien oder Regeln.",
+      "formLabel": "Formular für das Kartendesign",
+      "previewLabel": "Kartenvorschau",
+      "fields": {
+        "name": "Name des Programms",
+        "backgroundColor": "Hintergrund",
+        "textColor": "Textfarbe",
+        "accentColor": "Akzentfarbe",
+        "stampIcon": "Stempelsymbol",
+        "progressStyle": "Fortschrittsanzeige",
+        "show": "Auf der Karte anzeigen",
+        "showTier": "Stufe",
+        "showRewardAvailability": "Prämienverfügbarkeit",
+        "showQr": "QR-Code",
+        "terms": "Programmbedingungen",
+        "layout": "Anordnung",
+        "typography": "Schriftgestaltung",
+        "previewState": "Vorschaustatus"
+      },
+      "actions": {
+        "check": "Design prüfen",
+        "save": "Entwurf speichern",
+        "publish": "Veröffentlichen",
+        "archive": "Veröffentlichtes Design archivieren"
+      },
+      "confirm": "Ich bestätige diese Änderung an der Karte, die Kundinnen und Kunden sehen.",
+      "contrast": "Gut lesbar. Textkontrast {text}:1, Akzentkontrast {accent}:1.",
+      "previewName": "Ihr Programm",
+      "previewTier": "Stufe: Silber",
+      "previewReward": "Prämie verfügbar",
+      "previewQr": "QR-Code",
+      "previewNote": "Nur Vorschau. Beim Speichern und Veröffentlichen wird die Karte erneut geprüft.",
+      "noProgramme": "Erstellen Sie zuerst ein Treueprogramm und gestalten Sie dann die Karte dafür.",
+      "unavailable": "Das Kartendesign ist für Ihr Unternehmen noch nicht verfügbar.",
+      "errors": {
+        "NO_BUSINESS": "Wählen Sie zuerst ein Unternehmen aus.",
+        "UNAVAILABLE": "Das Kartendesign ist noch nicht verfügbar.",
+        "INVALID": "Das Design ist ungültig.",
+        "NOT_ALLOWED": "Sie dürfen diese Änderung nicht vornehmen.",
+        "CONFIRM_REQUIRED": "Aktivieren Sie das Bestätigungsfeld, um fortzufahren.",
+        "FAILED": "Etwas ist schiefgegangen. Versuchen Sie es erneut."
+      },
+      "saved": {
+        "draft": "Entwurf gespeichert.",
+        "published": "Design veröffentlicht.",
+        "archived": "Design archiviert."
+      }
     }
   },
   "messaging": {

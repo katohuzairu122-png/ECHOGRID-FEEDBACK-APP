@@ -1896,6 +1896,56 @@
           "FAILED": "Bir sorun oluştu. Tekrar deneyin."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Kart tasarımı",
+      "subtitle": "Sadakat kartınızın görünümünü tasarlayın. Yalnızca görünüm değişir; puanlar, ödüller ve kurallar değişmez.",
+      "formLabel": "Kart tasarım formu",
+      "previewLabel": "Kart önizlemesi",
+      "fields": {
+        "name": "Program adı",
+        "backgroundColor": "Arka plan",
+        "textColor": "Metin rengi",
+        "accentColor": "Vurgu rengi",
+        "stampIcon": "Damga simgesi",
+        "progressStyle": "İlerleme stili",
+        "show": "Kartta göster",
+        "showTier": "Seviye",
+        "showRewardAvailability": "Ödülün kullanılabilirliği",
+        "showQr": "QR kodu",
+        "terms": "Program koşulları",
+        "layout": "Yerleşim",
+        "typography": "Yazı stili",
+        "previewState": "Önizleme durumu"
+      },
+      "actions": {
+        "check": "Tasarımı kontrol et",
+        "save": "Taslağı kaydet",
+        "publish": "Yayımla",
+        "archive": "Yayımlanan tasarımı arşivle"
+      },
+      "confirm": "Müşterinin gördüğü kartta bu değişikliği onaylıyorum.",
+      "contrast": "Okunabilirlik uygun. Metin kontrastı {text}:1, vurgu kontrastı {accent}:1.",
+      "previewName": "Programınız",
+      "previewTier": "Seviye: Gümüş",
+      "previewReward": "Ödül mevcut",
+      "previewQr": "QR kodu",
+      "previewNote": "Yalnızca önizleme. Kartı kaydederken ve yayımlarken yeniden kontrol edilir.",
+      "noProgramme": "Önce sadakat programı oluşturun, ardından kartını tasarlayın.",
+      "unavailable": "Kart tasarımı henüz işletmeniz için kullanılamıyor.",
+      "errors": {
+        "NO_BUSINESS": "Önce bir işletme seçin.",
+        "UNAVAILABLE": "Kart tasarımı henüz kullanılamıyor.",
+        "INVALID": "Tasarım geçerli değil.",
+        "NOT_ALLOWED": "Bu değişikliği yapamazsınız.",
+        "CONFIRM_REQUIRED": "Devam etmek için onay kutusunu işaretleyin.",
+        "FAILED": "Bir sorun oluştu. Yeniden deneyin."
+      },
+      "saved": {
+        "draft": "Taslak kaydedildi.",
+        "published": "Tasarım yayımlandı.",
+        "archived": "Tasarım arşivlendi."
+      }
     }
   },
   "messaging": {

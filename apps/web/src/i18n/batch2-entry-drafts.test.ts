@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2334\/\d+ source keys each; 28008 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2374\/\d+ source keys each; 28488 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -98,6 +98,8 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(out).not.toContain('{date}');
     expect(out.match(/data-feedback-form-builder-copy/g)).toHaveLength(12);
     expect(out).not.toContain('{number}');
+    expect(out.match(/data-loyalty-card-designer-copy/g)).toHaveLength(12);
+    expect(out.match(/<bdi dir="ltr">7\.2:1<\/bdi>/g)).toHaveLength(12);
     expect(out).not.toMatch(/<(form|input|button|a|script)\b/i);
   });
 
@@ -876,10 +878,11 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2334);
+    expect(coverage.translated).toBe(12 * 2374);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
+    expect(coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.cardDesigner.'))).toHaveLength(66);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
@@ -915,6 +918,19 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
+  });
+
+  it('preserves both contrast ratios and accepts reordered text and accent labels', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(contrast)=>({loyalty:{cardDesigner:{contrast}}});
+      const source=doc('Readability OK. Text contrast {text}:1, accent contrast {accent}:1.');
+      const good=doc('Gut lesbar. Akzentkontrast {accent}:1, Textkontrast {text}:1.');
+      const bad=doc('Gut lesbar. Akzentkontrast {accent}:1, Textkontrast {text}:2.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], ['de:loyalty.cardDesigner.contrast: contrast ratio changed']]);
   });
 
   it('keeps the form-builder question number in both the heading and the remove action', () => {

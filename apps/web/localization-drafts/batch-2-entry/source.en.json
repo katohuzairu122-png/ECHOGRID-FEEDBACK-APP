@@ -1896,6 +1896,56 @@
           "FAILED": "Something went wrong. Try again."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Card design",
+      "subtitle": "Design how your loyalty card looks. This changes appearance only, never points, rewards or rules.",
+      "formLabel": "Card design form",
+      "previewLabel": "Card preview",
+      "fields": {
+        "name": "Programme name",
+        "backgroundColor": "Background",
+        "textColor": "Text",
+        "accentColor": "Accent",
+        "stampIcon": "Stamp icon",
+        "progressStyle": "Progress style",
+        "show": "Show on card",
+        "showTier": "Tier",
+        "showRewardAvailability": "Reward availability",
+        "showQr": "QR code",
+        "terms": "Programme terms",
+        "layout": "Layout",
+        "typography": "Typography",
+        "previewState": "Preview state"
+      },
+      "actions": {
+        "check": "Check design",
+        "save": "Save draft",
+        "publish": "Publish",
+        "archive": "Archive published design"
+      },
+      "confirm": "I confirm this change to the customer-facing card.",
+      "contrast": "Readability OK. Text contrast {text}:1, accent contrast {accent}:1.",
+      "previewName": "Your programme",
+      "previewTier": "Tier: Silver",
+      "previewReward": "Reward available",
+      "previewQr": "QR code",
+      "previewNote": "Preview only. The card is checked again when you save and publish.",
+      "noProgramme": "Create a loyalty programme first, then design its card.",
+      "unavailable": "Card design is not available for your business yet.",
+      "errors": {
+        "NO_BUSINESS": "Select a business first.",
+        "UNAVAILABLE": "Card design is not available yet.",
+        "INVALID": "The design is not valid.",
+        "NOT_ALLOWED": "You cannot make this change.",
+        "CONFIRM_REQUIRED": "Tick the confirmation to continue.",
+        "FAILED": "Something went wrong. Try again."
+      },
+      "saved": {
+        "draft": "Draft saved.",
+        "published": "Design published.",
+        "archived": "Design archived."
+      }
     }
   },
   "messaging": {
