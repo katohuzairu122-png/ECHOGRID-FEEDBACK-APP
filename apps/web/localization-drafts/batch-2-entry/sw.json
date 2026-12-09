@@ -1896,6 +1896,113 @@
           "FAILED": "Kuna tatizo. Jaribu tena."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Muundo wa kadi",
+      "subtitle": "Buni mwonekano wa kadi yako ya uaminifu wa wateja. Hii hubadilisha mwonekano pekee, si pointi, zawadi wala kanuni.",
+      "formLabel": "Fomu ya kubuni kadi",
+      "previewLabel": "Hakiki mwonekano wa kadi",
+      "fields": {
+        "name": "Jina la mpango",
+        "backgroundColor": "Mandharinyuma",
+        "textColor": "Rangi ya maandishi",
+        "accentColor": "Rangi ya msisitizo",
+        "stampIcon": "Ikoni ya stempu",
+        "progressStyle": "Mtindo wa kuonyesha maendeleo",
+        "show": "Onyesha kwenye kadi",
+        "showTier": "Daraja",
+        "showRewardAvailability": "Upatikanaji wa zawadi",
+        "showQr": "Msimbo wa QR",
+        "terms": "Masharti ya mpango",
+        "layout": "Mpangilio",
+        "typography": "Mtindo wa herufi",
+        "previewState": "Hali ya kuonyeshwa kwenye hakikisho"
+      },
+      "actions": {
+        "check": "Kagua muundo",
+        "save": "Hifadhi rasimu",
+        "publish": "Chapisha",
+        "archive": "Weka muundo uliochapishwa kwenye kumbukumbu"
+      },
+      "confirm": "Ninathibitisha badiliko hili kwenye kadi inayoonekana kwa wateja.",
+      "contrast": "Inasomeka vizuri. Utofauti wa rangi za maandishi {text}:1, wa rangi ya msisitizo {accent}:1.",
+      "previewName": "Mpango wako",
+      "previewTier": "Daraja: Fedha",
+      "previewReward": "Zawadi inapatikana",
+      "previewQr": "Msimbo wa QR",
+      "previewNote": "Hakikisho pekee. Kadi hukaguliwa tena unapohifadhi au kuchapisha.",
+      "noProgramme": "Unda kwanza mpango wa uaminifu wa wateja, kisha ubuni kadi yake.",
+      "unavailable": "Ubunifu wa kadi bado haupatikani kwa biashara yako.",
+      "errors": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "UNAVAILABLE": "Ubunifu wa kadi bado haupatikani.",
+        "INVALID": "Muundo huu si halali.",
+        "NOT_ALLOWED": "Huna ruhusa ya kufanya badiliko hili.",
+        "CONFIRM_REQUIRED": "Weka tiki kwenye kisanduku cha uthibitisho ili kuendelea.",
+        "FAILED": "Hitilafu imetokea. Jaribu tena."
+      },
+      "saved": {
+        "draft": "Rasimu imehifadhiwa.",
+        "published": "Muundo umechapishwa.",
+        "archived": "Muundo umewekwa kwenye kumbukumbu."
+      },
+      "styles": {
+        "stamps_grid": "Jedwali la stempu",
+        "progress_bar": "Upau wa maendeleo",
+        "ring": "Duara"
+      },
+      "icons": {
+        "star": "Nyota",
+        "heart": "Moyo",
+        "coffee": "Kahawa",
+        "scissors": "Mikasi",
+        "dumbbell": "Uzito wa mkononi",
+        "cutlery": "Vifaa vya kulia",
+        "bag": "Mfuko",
+        "gift": "Zawadi",
+        "check": "Alama ya tiki",
+        "crown": "Taji"
+      },
+      "starters": {
+        "title": "Anza kwa kiolezo",
+        "hint": "Kuna miundo mitano ya kuanzia inayoweza kubadilishwa kulingana na aina ya mpango wako. Chagua mmoja, kisha badilisha rangi, ikoni, mpangilio na maneno. Hakuna kitakachohifadhiwa hadi ubonyeze Hifadhi.",
+        "use": "Tumia kiolezo cha {style}",
+        "styles": {
+          "classic": "Wa jadi",
+          "bold": "Unaojitokeza",
+          "soft": "Mpole",
+          "fresh": "Mpya",
+          "minimal": "Rahisi"
+        }
+      },
+      "layouts": {
+        "classic": "Wa jadi",
+        "banner": "Wenye bango",
+        "centered": "Katikati",
+        "split": "Uliogawanywa",
+        "compact": "Uliobanwa"
+      },
+      "typography": {
+        "sans": "Herufi safi zisizo na serif",
+        "serif": "Herufi za jadi zenye serif",
+        "rounded": "Herufi rafiki zenye mviringo",
+        "display": "Herufi nzito za vichwa"
+      },
+      "previewStates": {
+        "new": "Kadi mpya",
+        "in_progress": "Inaendelea",
+        "reward_ready": "Zawadi iko tayari",
+        "redeemed": "Zawadi imetumiwa"
+      },
+      "previewCount": "Stempu {stamps} kati ya {threshold}",
+      "poweredBy": "Inaendeshwa na Tentaship",
+      "stateLabels": {
+        "new": "Anza kukusanya stempu",
+        "in_progress": "Unakusanya stempu",
+        "reward_ready": "Zawadi iko tayari",
+        "redeemed": "Zawadi imepokelewa"
+      },
+      "previewRewardSample": "Mfano wa zawadi"
     }
   },
   "messaging": {
@@ -2650,6 +2757,163 @@
       "status_resolved": "Imetatuliwa",
       "status_dismissed": "Imetupiliwa mbali",
       "status_all": "Hali zote"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Asante!",
+      "thankYouDescription": "Tumepokea maoni yako kuhusu {branchName}.",
+      "heading": "Ziara yako ilikuwaje?",
+      "typeLabelOptional": "Hili linahusu nini? (si lazima)",
+      "moreDisclosure": "Maelezo zaidi (si lazima)",
+      "typeLabel": "Ungependa kutueleza nini?",
+      "typePlaceholder": "Chagua moja",
+      "typeComplaint": "Malalamiko",
+      "typeSuggestion": "Pendekezo",
+      "typeCompliment": "Pongezi",
+      "typeOther": "Mengine",
+      "complaintLabel": "Ni nini hakikwenda vizuri?",
+      "complaintPlaceholder": "Tueleze kilichotokea ili timu iweze kuchunguza…",
+      "commentLabel": "Maoni (si lazima)",
+      "commentPlaceholder": "Tueleze zaidi kuhusu ziara yako…",
+      "suggestionLabel": "Tunawezaje kuboresha huduma? (si lazima)",
+      "suggestionPlaceholder": "Toa pendekezo linaloweza kutekelezwa…",
+      "adviceLabel": "Una ushauri mwingine? (si lazima)",
+      "advicePlaceholder": "Jambo lingine ambalo ungependa timu ijue…",
+      "contactDisclosure": "Toa maelezo yako ya mawasiliano (si lazima)",
+      "nameLabel": "Jina",
+      "emailLabel": "Barua pepe",
+      "phoneLabel": "Simu",
+      "continue": "Endelea",
+      "continuing": "Inaendelea…",
+      "skip": "Ruka",
+      "submitting": "Inatuma…",
+      "submit": "Tuma maoni"
+    },
+    "notFound": {
+      "title": "Kiungo hiki si halali",
+      "description": "Huenda muda wa msimbo wa kutoa maoni umeisha au msimbo umebadilishwa. Mwombe mfanyakazi akupe msimbo unaotumika au ujaribu kuchanganua tena."
+    },
+    "staff": {
+      "title": "Maoni ya wateja",
+      "emptyTitle": "Hakuna maoni bado",
+      "emptyDescription": "Maoni yaliyotumwa kupitia msimbo wa QR wa tawi yataonekana hapa.",
+      "statusNew": "Mapya",
+      "statusReviewed": "Yamepitiwa",
+      "unknownBranch": "Tawi lisilojulikana",
+      "newer": "← Mapya zaidi",
+      "older": "Ya zamani zaidi →",
+      "markReviewed": "Weka alama kuwa yamepitiwa",
+      "working": "Inashughulikia…",
+      "delete": "Futa",
+      "deleteConfirm": "Ufute maoni haya? Huwezi kuyarejesha.",
+      "deleteFailedAlert": "Maoni haya hayakuweza kufutwa. Jaribu tena.",
+      "allBranches": "Matawi yote",
+      "filterAriaLabel": "Chuja kwa tawi",
+      "analysisPending": "Uchanganuzi unasubiri",
+      "analysisFailed": "Uchanganuzi umeshindwa",
+      "fieldUrgency": "Uharaka:",
+      "fieldSentiment": "Mwelekeo wa maoni:",
+      "fieldStatus": "Hali:",
+      "fieldCategory": "Aina:",
+      "showingCount": "{count, plural, one {Maoni # kwenye ukurasa huu} other {Maoni # kwenye ukurasa huu}}",
+      "branchLabel": "Tawi",
+      "manageForms": "Dhibiti fomu",
+      "noResultsTitle": "Hakuna maoni yanayolingana na vichujio hivi",
+      "noResultsDescription": "Jaribu mwonekano mwingine uliohifadhiwa au ondoa vichujio.",
+      "unavailableTitle": "Maoni hayakuweza kupakiwa",
+      "unavailableDescription": "Tatizo limetokea wakati wa kupakia kisanduku hiki cha ujumbe. Hakuna kilichobadilishwa. Jaribu tena.",
+      "forbiddenTitle": "Maoni hayapatikani kwa ruhusa zako za sasa",
+      "forbiddenDescription": "Mwombe mmiliki wa biashara akague jukumu lako au ruhusa yako ya kufikia tawi.",
+      "retry": "Jaribu tena",
+      "loadingLabel": "Inapakia maoni",
+      "ratingOutOf": "{rating} kati ya 5",
+      "savedViews": {
+        "all": "Zote",
+        "critical_now": "Za dharura sasa",
+        "high_priority_unresolved": "Kipaumbele cha juu",
+        "negative_unresolved": "Hasi",
+        "follow_up_required": "Zinahitaji ufuatiliaji",
+        "unclassified": "Hazijaainishwa",
+        "recently_resolved": "Zilizotatuliwa hivi karibuni",
+        "positive_feedback": "Chanya",
+        "suspected_fraud": "Udanganyifu unaoshukiwa"
+      },
+      "searchLabel": "Tafuta kwenye maoni",
+      "searchPlaceholder": "Tafuta maneno kwenye maoni...",
+      "search": "Tafuta",
+      "savedViewLabel": "Mwonekano",
+      "allCategories": "Aina zote",
+      "allUrgencies": "Viwango vyote vya uharaka",
+      "categoryFilterLabel": "Aina",
+      "urgencyFilterLabel": "Uharaka",
+      "multiSelectHint": "Shikilia Ctrl/Cmd ili uchague zaidi ya kimoja",
+      "clearFilters": "Ondoa vichujio",
+      "savedViewsLabel": "Mionekano iliyohifadhiwa",
+      "filtersLabel": "Utafutaji na vichujio",
+      "urgency": {
+        "P0_CRITICAL": "Dharura",
+        "P1_HIGH": "Juu",
+        "P2_NORMAL": "Kawaida",
+        "P3_LOW": "Chini"
+      },
+      "categories": {
+        "product_quality": "Ubora wa bidhaa",
+        "service_quality": "Ubora wa huduma",
+        "staff_conduct": "Mwenendo wa wafanyakazi",
+        "cleanliness": "Usafi",
+        "waiting_time": "Muda wa kusubiri",
+        "pricing": "Bei",
+        "payment": "Malipo",
+        "delivery": "Uwasilishaji wa bidhaa",
+        "safety": "Usalama",
+        "accessibility": "Ufikivu",
+        "facilities": "Miundombinu na vifaa",
+        "loyalty_or_reward": "Uaminifu wa wateja au zawadi",
+        "complaint": "Malalamiko",
+        "compliment": "Pongezi",
+        "suggestion": "Pendekezo",
+        "other": "Nyingine"
+      },
+      "sentiment": {
+        "very_negative": "Hasi sana",
+        "negative": "Hasi",
+        "neutral": "Isiyoegemea upande wowote",
+        "positive": "Chanya",
+        "very_positive": "Chanya sana"
+      },
+      "selectAllAriaLabel": "Chagua maoni yote kwenye ukurasa huu",
+      "selectRowAriaLabel": "Chagua maoni, nyota {rating}, {date}",
+      "selectedCount": "Maoni {count} yamechaguliwa",
+      "bulkAssignToMe": "Nikabidhi maoni yaliyochaguliwa",
+      "bulkMarkReviewed": "Weka alama kuwa maoni yaliyochaguliwa yamekaguliwa",
+      "clearSelection": "Ondoa uteuzi",
+      "assignedToMe": "Umekabidhiwa",
+      "assigned": "Yamekabidhiwa"
+    },
+    "formBuilder": {
+      "name": "Jina la fomu",
+      "questionNumber": "Swali la {number}",
+      "question": "Maandishi ya swali",
+      "settings": "Mipangilio ya swali",
+      "key": "Kitambulisho cha swali",
+      "type": "Aina ya jibu",
+      "required": "Lazima",
+      "options": "Chaguo (tenganisha kwa koma)",
+      "remove": "Ondoa swali la {number}",
+      "invalid": "Kagua jina la fomu na mipangilio ya maswali. Kila kitambulisho cha swali lazima kiwe halali na cha kipekee, na maswali ya kuchagua lazima yawe na chaguo.",
+      "add": "Ongeza swali",
+      "publishing": "Inachapishwa…",
+      "publishVersion": "Chapisha toleo jipya",
+      "publish": "Chapisha fomu",
+      "types": {
+        "text": "Maandishi mafupi",
+        "textarea": "Maandishi marefu",
+        "rating": "Ukadiriaji",
+        "single_choice": "Chaguo moja",
+        "multi_choice": "Chaguo zaidi ya moja",
+        "boolean": "Ndiyo au hapana"
+      }
     }
   }
 }

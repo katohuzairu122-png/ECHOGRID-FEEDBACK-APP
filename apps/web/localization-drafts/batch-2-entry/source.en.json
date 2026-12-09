@@ -1896,6 +1896,113 @@
           "FAILED": "Something went wrong. Try again."
         }
       }
+    },
+    "cardDesigner": {
+      "title": "Card design",
+      "subtitle": "Design how your loyalty card looks. This changes appearance only, never points, rewards or rules.",
+      "formLabel": "Card design form",
+      "previewLabel": "Card preview",
+      "fields": {
+        "name": "Programme name",
+        "backgroundColor": "Background",
+        "textColor": "Text",
+        "accentColor": "Accent",
+        "stampIcon": "Stamp icon",
+        "progressStyle": "Progress style",
+        "show": "Show on card",
+        "showTier": "Tier",
+        "showRewardAvailability": "Reward availability",
+        "showQr": "QR code",
+        "terms": "Programme terms",
+        "layout": "Layout",
+        "typography": "Typography",
+        "previewState": "Preview state"
+      },
+      "actions": {
+        "check": "Check design",
+        "save": "Save draft",
+        "publish": "Publish",
+        "archive": "Archive published design"
+      },
+      "confirm": "I confirm this change to the customer-facing card.",
+      "contrast": "Readability OK. Text contrast {text}:1, accent contrast {accent}:1.",
+      "previewName": "Your programme",
+      "previewTier": "Tier: Silver",
+      "previewReward": "Reward available",
+      "previewQr": "QR code",
+      "previewNote": "Preview only. The card is checked again when you save and publish.",
+      "noProgramme": "Create a loyalty programme first, then design its card.",
+      "unavailable": "Card design is not available for your business yet.",
+      "errors": {
+        "NO_BUSINESS": "Select a business first.",
+        "UNAVAILABLE": "Card design is not available yet.",
+        "INVALID": "The design is not valid.",
+        "NOT_ALLOWED": "You cannot make this change.",
+        "CONFIRM_REQUIRED": "Tick the confirmation to continue.",
+        "FAILED": "Something went wrong. Try again."
+      },
+      "saved": {
+        "draft": "Draft saved.",
+        "published": "Design published.",
+        "archived": "Design archived."
+      },
+      "styles": {
+        "stamps_grid": "Stamp grid",
+        "progress_bar": "Progress bar",
+        "ring": "Ring"
+      },
+      "icons": {
+        "star": "Star",
+        "heart": "Heart",
+        "coffee": "Coffee",
+        "scissors": "Scissors",
+        "dumbbell": "Dumbbell",
+        "cutlery": "Cutlery",
+        "bag": "Bag",
+        "gift": "Gift",
+        "check": "Check",
+        "crown": "Crown"
+      },
+      "starters": {
+        "title": "Start from a template",
+        "hint": "Five editable starting looks for your programme type. Pick one, then change colours, icon, layout and wording. Nothing is saved until you press Save.",
+        "use": "Use the {style} template",
+        "styles": {
+          "classic": "Classic",
+          "bold": "Bold",
+          "soft": "Soft",
+          "fresh": "Fresh",
+          "minimal": "Minimal"
+        }
+      },
+      "layouts": {
+        "classic": "Classic",
+        "banner": "Banner",
+        "centered": "Centered",
+        "split": "Split",
+        "compact": "Compact"
+      },
+      "typography": {
+        "sans": "Clean sans",
+        "serif": "Classic serif",
+        "rounded": "Friendly rounded",
+        "display": "Bold display"
+      },
+      "previewStates": {
+        "new": "New card",
+        "in_progress": "In progress",
+        "reward_ready": "Reward ready",
+        "redeemed": "Redeemed"
+      },
+      "previewCount": "{stamps} of {threshold} stamps",
+      "poweredBy": "Powered by Tentaship",
+      "stateLabels": {
+        "new": "Start collecting stamps",
+        "in_progress": "Collecting",
+        "reward_ready": "Reward ready",
+        "redeemed": "Reward received"
+      },
+      "previewRewardSample": "Sample reward"
     }
   },
   "messaging": {
@@ -2650,6 +2757,163 @@
       "status_resolved": "Resolved",
       "status_dismissed": "Dismissed",
       "status_all": "All statuses"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Thank you!",
+      "thankYouDescription": "Your feedback for {branchName} has been received.",
+      "heading": "How was your visit?",
+      "typeLabelOptional": "What is this about? (optional)",
+      "moreDisclosure": "More details (optional)",
+      "typeLabel": "What would you like to share?",
+      "typePlaceholder": "Choose one",
+      "typeComplaint": "Complaint",
+      "typeSuggestion": "Suggestion",
+      "typeCompliment": "Compliment",
+      "typeOther": "Other",
+      "complaintLabel": "What went wrong?",
+      "complaintPlaceholder": "Tell us what happened so the team can investigate...",
+      "commentLabel": "Comments (optional)",
+      "commentPlaceholder": "Tell us more about your visit...",
+      "suggestionLabel": "How could we improve? (optional)",
+      "suggestionPlaceholder": "Share a practical suggestion...",
+      "adviceLabel": "Any other advice? (optional)",
+      "advicePlaceholder": "Anything else you would like the team to know...",
+      "contactDisclosure": "Share your contact info (optional)",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "continue": "Continue",
+      "continuing": "Continuing…",
+      "skip": "Skip",
+      "submitting": "Submitting…",
+      "submit": "Submit feedback"
+    },
+    "notFound": {
+      "title": "This link isn't valid",
+      "description": "This feedback code may have expired or been replaced. Please ask a staff member for a current code, or try scanning again."
+    },
+    "staff": {
+      "title": "Feedback",
+      "emptyTitle": "No feedback yet",
+      "emptyDescription": "Feedback submitted through a branch's QR code will show up here.",
+      "statusNew": "New",
+      "statusReviewed": "Reviewed",
+      "unknownBranch": "Unknown branch",
+      "newer": "← Newer",
+      "older": "Older →",
+      "markReviewed": "Mark reviewed",
+      "working": "Working…",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this feedback? This cannot be undone.",
+      "deleteFailedAlert": "Could not delete this feedback. Please try again.",
+      "allBranches": "All branches",
+      "filterAriaLabel": "Filter by branch",
+      "analysisPending": "Analysis pending",
+      "analysisFailed": "Analysis failed",
+      "fieldUrgency": "Urgency:",
+      "fieldSentiment": "Sentiment:",
+      "fieldStatus": "Status:",
+      "fieldCategory": "Category:",
+      "showingCount": "{count, plural, one {# feedback item on this page} other {# feedback items on this page}}",
+      "branchLabel": "Branch",
+      "manageForms": "Manage forms",
+      "noResultsTitle": "No feedback matches these filters",
+      "noResultsDescription": "Try a different saved view or clear the filters.",
+      "unavailableTitle": "Feedback could not be loaded",
+      "unavailableDescription": "Something went wrong while loading this inbox. Nothing was changed. Try again.",
+      "forbiddenTitle": "Feedback is not available with your current access",
+      "forbiddenDescription": "Ask a business owner to review your role or branch access.",
+      "retry": "Try again",
+      "loadingLabel": "Loading feedback",
+      "ratingOutOf": "{rating} of 5",
+      "savedViews": {
+        "all": "All",
+        "critical_now": "Critical now",
+        "high_priority_unresolved": "High priority",
+        "negative_unresolved": "Negative",
+        "follow_up_required": "Follow-up needed",
+        "unclassified": "Unclassified",
+        "recently_resolved": "Recently resolved",
+        "positive_feedback": "Positive",
+        "suspected_fraud": "Suspected fraud"
+      },
+      "searchLabel": "Search comments",
+      "searchPlaceholder": "Search feedback text...",
+      "search": "Search",
+      "savedViewLabel": "View",
+      "allCategories": "All categories",
+      "allUrgencies": "All urgencies",
+      "categoryFilterLabel": "Category",
+      "urgencyFilterLabel": "Urgency",
+      "multiSelectHint": "Hold Ctrl/Cmd to select multiple",
+      "clearFilters": "Clear filters",
+      "savedViewsLabel": "Saved views",
+      "filtersLabel": "Search and filters",
+      "urgency": {
+        "P0_CRITICAL": "Critical",
+        "P1_HIGH": "High",
+        "P2_NORMAL": "Normal",
+        "P3_LOW": "Low"
+      },
+      "categories": {
+        "product_quality": "Product quality",
+        "service_quality": "Service quality",
+        "staff_conduct": "Staff conduct",
+        "cleanliness": "Cleanliness",
+        "waiting_time": "Waiting time",
+        "pricing": "Pricing",
+        "payment": "Payment",
+        "delivery": "Delivery",
+        "safety": "Safety",
+        "accessibility": "Accessibility",
+        "facilities": "Facilities",
+        "loyalty_or_reward": "Loyalty or reward",
+        "complaint": "Complaint",
+        "compliment": "Compliment",
+        "suggestion": "Suggestion",
+        "other": "Other"
+      },
+      "sentiment": {
+        "very_negative": "Very negative",
+        "negative": "Negative",
+        "neutral": "Neutral",
+        "positive": "Positive",
+        "very_positive": "Very positive"
+      },
+      "selectAllAriaLabel": "Select all feedback on this page",
+      "selectRowAriaLabel": "Select feedback, {rating} stars, {date}",
+      "selectedCount": "{count} selected",
+      "bulkAssignToMe": "Assign selected to me",
+      "bulkMarkReviewed": "Mark selected as reviewed",
+      "clearSelection": "Clear",
+      "assignedToMe": "Assigned to you",
+      "assigned": "Assigned"
+    },
+    "formBuilder": {
+      "name": "Form name",
+      "questionNumber": "Question {number}",
+      "question": "Question text",
+      "settings": "Question settings",
+      "key": "Question key",
+      "type": "Answer type",
+      "required": "Required",
+      "options": "Options (comma separated)",
+      "remove": "Remove question {number}",
+      "invalid": "Check the form name and question settings. Question keys must be valid and unique, and choice questions need options.",
+      "add": "Add question",
+      "publishing": "Publishing…",
+      "publishVersion": "Publish new version",
+      "publish": "Publish form",
+      "types": {
+        "text": "Short text",
+        "textarea": "Long text",
+        "rating": "Rating",
+        "single_choice": "Single choice",
+        "multi_choice": "Multiple choice",
+        "boolean": "Yes or no"
+      }
     }
   }
 }

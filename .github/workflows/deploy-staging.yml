@@ -124,7 +124,7 @@ jobs:
           CASHIER=https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev
           WEB=https://echo-grid-feedback-web-staging.katohuzairu122.workers.dev
           curl --fail --silent --show-error --retry 5 --retry-all-errors --output /dev/null "$CASHIER/cashier/login"
-          curl --fail --silent --show-error --retry 5 --retry-all-errors "$CASHIER/manifest.webmanifest" | grep -q '"Echo Grid Cashier"'
+          curl --fail --silent --show-error --retry 5 --retry-all-errors "$CASHIER/manifest.webmanifest" | grep -q '"Tentaship Cashier"'
           test "$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$WEB/cashier/login")" = "404"
           # Staff surfaces are never served on the cashier origin. /login, /signup and /forgot-password redirect to
           # /cashier in one hop; /dashboard and /platform first pass the staff middleware's own /login redirect

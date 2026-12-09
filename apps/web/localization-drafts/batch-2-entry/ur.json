@@ -1896,6 +1896,113 @@
           "FAILED": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
         }
       }
+    },
+    "cardDesigner": {
+      "title": "کارڈ کا ڈیزائن",
+      "subtitle": "اپنے وفاداری کارڈ کی شکل منتخب کریں۔ اس سے صرف ظاہری شکل بدلتی ہے، پوائنٹس، انعامات یا قواعد نہیں۔",
+      "formLabel": "کارڈ ڈیزائن کا فارم",
+      "previewLabel": "کارڈ کا پیش منظر",
+      "fields": {
+        "name": "پروگرام کا نام",
+        "backgroundColor": "پس منظر",
+        "textColor": "متن کا رنگ",
+        "accentColor": "نمایاں رنگ",
+        "stampIcon": "اسٹیمپ کی علامت",
+        "progressStyle": "پیش رفت کا انداز",
+        "show": "کارڈ پر دکھائیں",
+        "showTier": "درجہ",
+        "showRewardAvailability": "انعام کی دستیابی",
+        "showQr": "QR کوڈ",
+        "terms": "پروگرام کی شرائط",
+        "layout": "ترتیب",
+        "typography": "حروف کا انداز",
+        "previewState": "پیش منظر کی حالت"
+      },
+      "actions": {
+        "check": "ڈیزائن چیک کریں",
+        "save": "مسودہ محفوظ کریں",
+        "publish": "شائع کریں",
+        "archive": "شائع شدہ ڈیزائن محفوظات میں رکھیں"
+      },
+      "confirm": "میں گاہکوں کو دکھائے جانے والے کارڈ میں اس تبدیلی کی تصدیق کرتا ہوں۔",
+      "contrast": "پڑھنا آسان ہے۔ متن کا تناسب {text}:1، نمایاں رنگ کا تناسب {accent}:1 ہے۔",
+      "previewName": "آپ کا پروگرام",
+      "previewTier": "درجہ: سلور",
+      "previewReward": "انعام دستیاب ہے",
+      "previewQr": "QR کوڈ",
+      "previewNote": "صرف پیش منظر۔ کارڈ محفوظ اور شائع کرتے وقت دوبارہ چیک کیا جائے گا۔",
+      "noProgramme": "پہلے وفاداری پروگرام بنائیں، پھر اس کا کارڈ ڈیزائن کریں۔",
+      "unavailable": "آپ کے کاروبار کے لیے کارڈ ڈیزائن ابھی دستیاب نہیں ہے۔",
+      "errors": {
+        "NO_BUSINESS": "پہلے کوئی کاروبار منتخب کریں۔",
+        "UNAVAILABLE": "کارڈ ڈیزائن ابھی دستیاب نہیں ہے۔",
+        "INVALID": "ڈیزائن درست نہیں ہے۔",
+        "NOT_ALLOWED": "آپ یہ تبدیلی نہیں کر سکتے۔",
+        "CONFIRM_REQUIRED": "آگے بڑھنے کے لیے تصدیق کے خانے پر نشان لگائیں۔",
+        "FAILED": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔"
+      },
+      "saved": {
+        "draft": "مسودہ محفوظ ہو گیا۔",
+        "published": "ڈیزائن شائع ہو گیا۔",
+        "archived": "ڈیزائن محفوظات میں رکھ دیا گیا۔"
+      },
+      "styles": {
+        "stamps_grid": "اسٹیمپ کا خانہ دار انداز",
+        "progress_bar": "پیش رفت کی پٹی",
+        "ring": "دائرہ"
+      },
+      "icons": {
+        "star": "ستارہ",
+        "heart": "دل",
+        "coffee": "کافی",
+        "scissors": "قینچی",
+        "dumbbell": "ڈمبل",
+        "cutlery": "چھری کانٹا",
+        "bag": "بیگ",
+        "gift": "تحفہ",
+        "check": "درست کا نشان",
+        "crown": "تاج"
+      },
+      "starters": {
+        "title": "ٹیمپلیٹ سے شروع کریں",
+        "hint": "اپنے پروگرام کی قسم کے لیے پانچ ابتدائی ڈیزائن ہیں جنہیں آپ بدل سکتے ہیں۔ ایک منتخب کریں، پھر رنگ، علامت، ترتیب اور عبارت بدلیں۔ محفوظ کریں دبانے تک کچھ محفوظ نہیں ہوگا۔",
+        "use": "{style} ٹیمپلیٹ استعمال کریں",
+        "styles": {
+          "classic": "روایتی",
+          "bold": "نمایاں",
+          "soft": "نرم",
+          "fresh": "تازہ",
+          "minimal": "سادہ"
+        }
+      },
+      "layouts": {
+        "classic": "روایتی",
+        "banner": "بینر والا",
+        "centered": "درمیان میں",
+        "split": "دو حصوں میں",
+        "compact": "سمٹا ہوا"
+      },
+      "typography": {
+        "sans": "صاف سادہ حروف",
+        "serif": "روایتی سریف حروف",
+        "rounded": "ملائم گول حروف",
+        "display": "موٹے نمایاں حروف"
+      },
+      "previewStates": {
+        "new": "نیا کارڈ",
+        "in_progress": "جاری",
+        "reward_ready": "انعام تیار ہے",
+        "redeemed": "انعام استعمال ہو چکا"
+      },
+      "previewCount": "{threshold} میں سے {stamps} اسٹیمپ",
+      "poweredBy": "Tentaship کی سہولت سے",
+      "stateLabels": {
+        "new": "اسٹیمپ جمع کرنا شروع کریں",
+        "in_progress": "اسٹیمپ جمع ہو رہے ہیں",
+        "reward_ready": "انعام تیار ہے",
+        "redeemed": "انعام مل چکا"
+      },
+      "previewRewardSample": "نمونہ انعام"
     }
   },
   "messaging": {
@@ -2650,6 +2757,163 @@
       "status_resolved": "نمٹا دی گئی",
       "status_dismissed": "خارج کر دی گئی",
       "status_all": "تمام حیثیتیں"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "شکریہ!",
+      "thankYouDescription": "{branchName} کے لیے آپ کی رائے موصول ہو گئی ہے۔",
+      "heading": "آپ کا دورہ کیسا رہا؟",
+      "typeLabelOptional": "یہ کس بارے میں ہے؟ (اختیاری)",
+      "moreDisclosure": "مزید تفصیل (اختیاری)",
+      "typeLabel": "آپ کیا بتانا چاہیں گے؟",
+      "typePlaceholder": "ایک انتخاب کریں",
+      "typeComplaint": "شکایت",
+      "typeSuggestion": "تجویز",
+      "typeCompliment": "تعریف",
+      "typeOther": "دیگر",
+      "complaintLabel": "مسئلہ کیا ہوا؟",
+      "complaintPlaceholder": "بتائیں کیا ہوا تاکہ ٹیم اس کی جانچ کر سکے…",
+      "commentLabel": "تبصرے (اختیاری)",
+      "commentPlaceholder": "اپنے دورے کے بارے میں مزید بتائیں…",
+      "suggestionLabel": "ہم کیسے بہتر ہو سکتے ہیں؟ (اختیاری)",
+      "suggestionPlaceholder": "کوئی قابلِ عمل تجویز دیں…",
+      "adviceLabel": "کوئی اور مشورہ؟ (اختیاری)",
+      "advicePlaceholder": "کوئی اور بات جو آپ ٹیم کو بتانا چاہیں…",
+      "contactDisclosure": "اپنی رابطے کی معلومات دیں (اختیاری)",
+      "nameLabel": "نام",
+      "emailLabel": "ای میل",
+      "phoneLabel": "فون",
+      "continue": "آگے بڑھیں",
+      "continuing": "آگے بڑھ رہے ہیں…",
+      "skip": "چھوڑ دیں",
+      "submitting": "بھیج رہے ہیں…",
+      "submit": "رائے بھیجیں"
+    },
+    "notFound": {
+      "title": "یہ لنک درست نہیں ہے",
+      "description": "اس رائے کے کوڈ کی میعاد ختم ہو چکی ہو سکتی ہے یا اسے بدل دیا گیا ہوگا۔ عملے کے کسی فرد سے موجودہ کوڈ مانگیں یا دوبارہ اسکین کریں۔"
+    },
+    "staff": {
+      "title": "رائے",
+      "emptyTitle": "ابھی کوئی رائے نہیں",
+      "emptyDescription": "برانچ کے QR کوڈ سے بھیجی گئی رائے یہاں دکھائی دے گی۔",
+      "statusNew": "نئی",
+      "statusReviewed": "جائزہ لیا گیا",
+      "unknownBranch": "نامعلوم برانچ",
+      "newer": "→ نئی آرا",
+      "older": "پرانی آرا ←",
+      "markReviewed": "جائزہ شدہ نشان زد کریں",
+      "working": "کارروائی جاری ہے…",
+      "delete": "حذف کریں",
+      "deleteConfirm": "یہ رائے حذف کریں؟ اسے واپس نہیں لایا جا سکتا۔",
+      "deleteFailedAlert": "یہ رائے حذف نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+      "allBranches": "تمام برانچیں",
+      "filterAriaLabel": "برانچ کے لحاظ سے فلٹر کریں",
+      "analysisPending": "تجزیہ باقی ہے",
+      "analysisFailed": "تجزیہ ناکام رہا",
+      "fieldUrgency": "فوریت:",
+      "fieldSentiment": "جذباتی تاثر:",
+      "fieldStatus": "حالت:",
+      "fieldCategory": "زمرہ:",
+      "showingCount": "{count, plural, one {اس صفحے پر # رائے} other {اس صفحے پر # آرا}}",
+      "branchLabel": "برانچ",
+      "manageForms": "فارمز کا انتظام کریں",
+      "noResultsTitle": "ان فلٹرز سے کوئی رائے نہیں ملی",
+      "noResultsDescription": "کوئی اور محفوظ منظر آزمائیں یا فلٹرز ہٹا دیں۔",
+      "unavailableTitle": "آرا لوڈ نہیں ہو سکیں",
+      "unavailableDescription": "ان باکس لوڈ کرتے وقت مسئلہ ہوا۔ کوئی تبدیلی نہیں ہوئی۔ دوبارہ کوشش کریں۔",
+      "forbiddenTitle": "آپ کی موجودہ رسائی سے آرا دستیاب نہیں ہیں",
+      "forbiddenDescription": "کاروبار کے مالک سے اپنے کردار یا برانچ کی رسائی کا جائزہ لینے کو کہیں۔",
+      "retry": "دوبارہ کوشش کریں",
+      "loadingLabel": "آرا لوڈ ہو رہی ہیں",
+      "ratingOutOf": "5 میں سے {rating}",
+      "savedViews": {
+        "all": "سب",
+        "critical_now": "اس وقت انتہائی فوری",
+        "high_priority_unresolved": "اعلیٰ ترجیح",
+        "negative_unresolved": "منفی",
+        "follow_up_required": "پیروی درکار ہے",
+        "unclassified": "غیر درجہ بند",
+        "recently_resolved": "حال ہی میں حل شدہ",
+        "positive_feedback": "مثبت",
+        "suspected_fraud": "مشتبہ دھوکا دہی"
+      },
+      "searchLabel": "تبصرے تلاش کریں",
+      "searchPlaceholder": "آرا کے متن میں تلاش کریں...",
+      "search": "تلاش کریں",
+      "savedViewLabel": "منظر",
+      "allCategories": "تمام زمرے",
+      "allUrgencies": "فوریت کے تمام درجے",
+      "categoryFilterLabel": "زمرہ",
+      "urgencyFilterLabel": "فوریت",
+      "multiSelectHint": "ایک سے زیادہ اختیارات چننے کے لیے Ctrl/Cmd دبا کر رکھیں",
+      "clearFilters": "فلٹرز ہٹائیں",
+      "savedViewsLabel": "محفوظ شدہ مناظر",
+      "filtersLabel": "تلاش اور فلٹرز",
+      "urgency": {
+        "P0_CRITICAL": "انتہائی فوری",
+        "P1_HIGH": "زیادہ",
+        "P2_NORMAL": "معمول",
+        "P3_LOW": "کم"
+      },
+      "categories": {
+        "product_quality": "مصنوعات کا معیار",
+        "service_quality": "خدمت کا معیار",
+        "staff_conduct": "عملے کا رویہ",
+        "cleanliness": "صفائی",
+        "waiting_time": "انتظار کا وقت",
+        "pricing": "قیمتیں",
+        "payment": "ادائیگی",
+        "delivery": "ترسیل",
+        "safety": "حفاظت",
+        "accessibility": "رسائی کی سہولت",
+        "facilities": "سہولیات",
+        "loyalty_or_reward": "وفاداری یا انعام",
+        "complaint": "شکایت",
+        "compliment": "تعریف",
+        "suggestion": "تجویز",
+        "other": "دیگر"
+      },
+      "sentiment": {
+        "very_negative": "انتہائی منفی",
+        "negative": "منفی",
+        "neutral": "غیر جانب دار",
+        "positive": "مثبت",
+        "very_positive": "انتہائی مثبت"
+      },
+      "selectAllAriaLabel": "اس صفحے کی تمام آرا منتخب کریں",
+      "selectRowAriaLabel": "رائے منتخب کریں، {rating} ستارے، {date}",
+      "selectedCount": "{count} منتخب",
+      "bulkAssignToMe": "منتخب آرا میرے ذمے لگائیں",
+      "bulkMarkReviewed": "منتخب آرا پر جائزہ مکمل ہونے کا نشان لگائیں",
+      "clearSelection": "انتخاب ختم کریں",
+      "assignedToMe": "آپ کے ذمے",
+      "assigned": "تفویض شدہ"
+    },
+    "formBuilder": {
+      "name": "فارم کا نام",
+      "questionNumber": "سوال {number}",
+      "question": "سوال کا متن",
+      "settings": "سوال کی ترتیبات",
+      "key": "سوال کی کلید",
+      "type": "جواب کی قسم",
+      "required": "لازمی",
+      "options": "اختیارات (انگریزی کامے سے الگ کریں)",
+      "remove": "سوال {number} ہٹائیں",
+      "invalid": "فارم کا نام اور سوالوں کی ترتیبات چیک کریں۔ ہر سوال کی کلید درست اور منفرد ہونی چاہیے، اور انتخاب والے سوالوں کے لیے اختیارات ضروری ہیں۔",
+      "add": "سوال شامل کریں",
+      "publishing": "شائع ہو رہا ہے…",
+      "publishVersion": "نیا نسخہ شائع کریں",
+      "publish": "فارم شائع کریں",
+      "types": {
+        "text": "مختصر متن",
+        "textarea": "طویل متن",
+        "rating": "درجہ بندی",
+        "single_choice": "ایک انتخاب",
+        "multi_choice": "متعدد انتخاب",
+        "boolean": "ہاں یا نہیں"
+      }
     }
   }
 }

@@ -1896,6 +1896,113 @@
           "FAILED": "একটি সমস্যা হয়েছে। আবার চেষ্টা করুন।"
         }
       }
+    },
+    "cardDesigner": {
+      "title": "কার্ডের নকশা",
+      "subtitle": "লয়্যালটি কার্ডের চেহারা সাজান। এতে শুধু চেহারা বদলাবে, পয়েন্ট, পুরস্কার বা নিয়ম নয়।",
+      "formLabel": "কার্ডের নকশার ফর্ম",
+      "previewLabel": "কার্ডের পূর্বরূপ",
+      "fields": {
+        "name": "প্রোগ্রামের নাম",
+        "backgroundColor": "পটভূমি",
+        "textColor": "লেখার রং",
+        "accentColor": "বিশেষভাবে দেখানোর রং",
+        "stampIcon": "স্ট্যাম্পের আইকন",
+        "progressStyle": "অগ্রগতি দেখানোর ধরন",
+        "show": "কার্ডে দেখান",
+        "showTier": "স্তর",
+        "showRewardAvailability": "পুরস্কারের প্রাপ্যতা",
+        "showQr": "QR কোড",
+        "terms": "প্রোগ্রামের শর্ত",
+        "layout": "বিন্যাস",
+        "typography": "অক্ষরের শৈলী",
+        "previewState": "পূর্বরূপের অবস্থা"
+      },
+      "actions": {
+        "check": "নকশা যাচাই করুন",
+        "save": "খসড়া সংরক্ষণ করুন",
+        "publish": "প্রকাশ করুন",
+        "archive": "প্রকাশিত নকশা আর্কাইভ করুন"
+      },
+      "confirm": "গ্রাহকদের দেখানো কার্ডে এই পরিবর্তন আমি নিশ্চিত করছি।",
+      "contrast": "পড়তে সুবিধা হবে। লেখার কনট্রাস্ট {text}:1, বিশেষ রঙের কনট্রাস্ট {accent}:1।",
+      "previewName": "আপনার প্রোগ্রাম",
+      "previewTier": "স্তর: সিলভার",
+      "previewReward": "পুরস্কার পাওয়া যাচ্ছে",
+      "previewQr": "QR কোড",
+      "previewNote": "শুধু পূর্বরূপ। সংরক্ষণ ও প্রকাশ করার সময় কার্ডটি আবার যাচাই করা হবে।",
+      "noProgramme": "আগে একটি লয়্যালটি প্রোগ্রাম তৈরি করুন, পরে তার কার্ড সাজান।",
+      "unavailable": "আপনার ব্যবসার জন্য কার্ডের নকশা এখনো চালু হয়নি।",
+      "errors": {
+        "NO_BUSINESS": "প্রথমে একটি ব্যবসা বেছে নিন।",
+        "UNAVAILABLE": "কার্ডের নকশা এখনো উপলভ্য নয়।",
+        "INVALID": "নকশাটি বৈধ নয়।",
+        "NOT_ALLOWED": "এই পরিবর্তন করার অনুমতি আপনার নেই।",
+        "CONFIRM_REQUIRED": "চালিয়ে যেতে নিশ্চিতকরণ বক্সে টিক দিন।",
+        "FAILED": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।"
+      },
+      "saved": {
+        "draft": "খসড়া সংরক্ষিত হয়েছে।",
+        "published": "নকশা প্রকাশ হয়েছে।",
+        "archived": "নকশা আর্কাইভ করা হয়েছে।"
+      },
+      "styles": {
+        "stamps_grid": "স্ট্যাম্পের ঘর",
+        "progress_bar": "অগ্রগতির বার",
+        "ring": "বৃত্তাকার সূচক"
+      },
+      "icons": {
+        "star": "তারা",
+        "heart": "হৃদয়",
+        "coffee": "কফি",
+        "scissors": "কাঁচি",
+        "dumbbell": "ডাম্বেল",
+        "cutlery": "ছুরি-কাঁটা",
+        "bag": "ব্যাগ",
+        "gift": "উপহার",
+        "check": "টিক চিহ্ন",
+        "crown": "মুকুট"
+      },
+      "starters": {
+        "title": "টেমপ্লেট দিয়ে শুরু করুন",
+        "hint": "আপনার প্রোগ্রামের ধরনের জন্য পাঁচটি প্রাথমিক নকশা আছে, যেগুলো বদলানো যায়। একটি বেছে নিয়ে রং, আইকন, বিন্যাস ও লেখা বদলান। সংরক্ষণ করুন না চাপা পর্যন্ত কিছুই সংরক্ষিত হবে না।",
+        "use": "{style} টেমপ্লেট ব্যবহার করুন",
+        "styles": {
+          "classic": "ধ্রুপদি",
+          "bold": "জোরালো",
+          "soft": "কোমল",
+          "fresh": "সতেজ",
+          "minimal": "সরল"
+        }
+      },
+      "layouts": {
+        "classic": "ধ্রুপদি",
+        "banner": "ব্যানারসহ",
+        "centered": "মাঝখানে",
+        "split": "দুই ভাগে",
+        "compact": "কম জায়গায়"
+      },
+      "typography": {
+        "sans": "পরিষ্কার স্যান্স সেরিফ",
+        "serif": "ধ্রুপদি সেরিফ",
+        "rounded": "গোলাকার বন্ধুসুলভ অক্ষর",
+        "display": "শিরোনামের মোটা অক্ষর"
+      },
+      "previewStates": {
+        "new": "নতুন কার্ড",
+        "in_progress": "চলছে",
+        "reward_ready": "পুরস্কার প্রস্তুত",
+        "redeemed": "পুরস্কার ব্যবহার হয়েছে"
+      },
+      "previewCount": "{threshold}টির মধ্যে {stamps}টি স্ট্যাম্প",
+      "poweredBy": "Tentaship দ্বারা পরিচালিত",
+      "stateLabels": {
+        "new": "স্ট্যাম্প সংগ্রহ শুরু করুন",
+        "in_progress": "স্ট্যাম্প সংগ্রহ চলছে",
+        "reward_ready": "পুরস্কার প্রস্তুত",
+        "redeemed": "পুরস্কার পাওয়া হয়েছে"
+      },
+      "previewRewardSample": "নমুনা পুরস্কার"
     }
   },
   "messaging": {
@@ -2650,6 +2757,163 @@
       "status_resolved": "নিষ্পত্তি হয়েছে",
       "status_dismissed": "খারিজ হয়েছে",
       "status_all": "সব অবস্থা"
+    }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "ধন্যবাদ!",
+      "thankYouDescription": "{branchName}-এর জন্য আপনার মতামত পেয়েছি।",
+      "heading": "আপনার ভিজিট কেমন ছিল?",
+      "typeLabelOptional": "এটি কী বিষয়ে? (ঐচ্ছিক)",
+      "moreDisclosure": "আরও বিবরণ (ঐচ্ছিক)",
+      "typeLabel": "আপনি কী জানাতে চান?",
+      "typePlaceholder": "একটি বেছে নিন",
+      "typeComplaint": "অভিযোগ",
+      "typeSuggestion": "পরামর্শ",
+      "typeCompliment": "প্রশংসা",
+      "typeOther": "অন্যান্য",
+      "complaintLabel": "কী সমস্যা হয়েছিল?",
+      "complaintPlaceholder": "কী ঘটেছে বলুন, যাতে টিম বিষয়টি তদন্ত করতে পারে…",
+      "commentLabel": "মন্তব্য (ঐচ্ছিক)",
+      "commentPlaceholder": "আপনার ভিজিট সম্পর্কে আরও বলুন…",
+      "suggestionLabel": "আমরা কীভাবে আরও ভালো করতে পারি? (ঐচ্ছিক)",
+      "suggestionPlaceholder": "একটি বাস্তবসম্মত পরামর্শ দিন…",
+      "adviceLabel": "আর কোনো পরামর্শ? (ঐচ্ছিক)",
+      "advicePlaceholder": "টিমকে আর কিছু জানাতে চাইলে লিখুন…",
+      "contactDisclosure": "যোগাযোগের তথ্য দিন (ঐচ্ছিক)",
+      "nameLabel": "নাম",
+      "emailLabel": "ইমেইল",
+      "phoneLabel": "ফোন",
+      "continue": "এগিয়ে যান",
+      "continuing": "এগিয়ে যাচ্ছে…",
+      "skip": "বাদ দিন",
+      "submitting": "জমা হচ্ছে…",
+      "submit": "মতামত জমা দিন"
+    },
+    "notFound": {
+      "title": "লিংকটি বৈধ নয়",
+      "description": "মতামত দেওয়ার এই কোডটির মেয়াদ শেষ হয়ে থাকতে পারে বা এটি বদলানো হয়েছে। কোনো কর্মীর কাছে বর্তমান কোডটি চান, অথবা আবার স্ক্যান করুন।"
+    },
+    "staff": {
+      "title": "মতামত",
+      "emptyTitle": "এখনো কোনো মতামত নেই",
+      "emptyDescription": "শাখার QR কোড দিয়ে জমা দেওয়া মতামত এখানে দেখা যাবে।",
+      "statusNew": "নতুন",
+      "statusReviewed": "পর্যালোচিত",
+      "unknownBranch": "অজানা শাখা",
+      "newer": "← আরও নতুন",
+      "older": "আরও পুরোনো →",
+      "markReviewed": "পর্যালোচিত হিসেবে চিহ্নিত করুন",
+      "working": "কাজ চলছে…",
+      "delete": "মুছুন",
+      "deleteConfirm": "এই মতামত মুছবেন? এটি আর ফেরানো যাবে না।",
+      "deleteFailedAlert": "এই মতামত মোছা যায়নি। আবার চেষ্টা করুন।",
+      "allBranches": "সব শাখা",
+      "filterAriaLabel": "শাখা অনুযায়ী ফিল্টার করুন",
+      "analysisPending": "বিশ্লেষণ বাকি",
+      "analysisFailed": "বিশ্লেষণ ব্যর্থ",
+      "fieldUrgency": "জরুরিতা:",
+      "fieldSentiment": "অনুভূতির ধরন:",
+      "fieldStatus": "অবস্থা:",
+      "fieldCategory": "বিভাগ:",
+      "showingCount": "{count, plural, one {এই পৃষ্ঠায় #টি মতামত} other {এই পৃষ্ঠায় #টি মতামত}}",
+      "branchLabel": "শাখা",
+      "manageForms": "ফর্ম পরিচালনা করুন",
+      "noResultsTitle": "এই ফিল্টারের সঙ্গে কোনো মতামত মেলেনি",
+      "noResultsDescription": "অন্য কোনো সংরক্ষিত দৃশ্য ব্যবহার করুন অথবা ফিল্টার সরান।",
+      "unavailableTitle": "মতামত লোড করা যায়নি",
+      "unavailableDescription": "ইনবক্স লোড করার সময় সমস্যা হয়েছে। কোনো পরিবর্তন হয়নি। আবার চেষ্টা করুন।",
+      "forbiddenTitle": "আপনার বর্তমান অনুমতিতে মতামত দেখা যায় না",
+      "forbiddenDescription": "ব্যবসার মালিককে আপনার ভূমিকা বা শাখায় প্রবেশাধিকার পর্যালোচনা করতে বলুন।",
+      "retry": "আবার চেষ্টা করুন",
+      "loadingLabel": "মতামত লোড হচ্ছে",
+      "ratingOutOf": "5-এর মধ্যে {rating}",
+      "savedViews": {
+        "all": "সব",
+        "critical_now": "এখনই অতি জরুরি",
+        "high_priority_unresolved": "উচ্চ অগ্রাধিকার",
+        "negative_unresolved": "নেতিবাচক",
+        "follow_up_required": "পরে খোঁজ নেওয়া দরকার",
+        "unclassified": "শ্রেণিবদ্ধ নয়",
+        "recently_resolved": "সম্প্রতি সমাধান হয়েছে",
+        "positive_feedback": "ইতিবাচক",
+        "suspected_fraud": "সন্দেহজনক জালিয়াতি"
+      },
+      "searchLabel": "মন্তব্য খুঁজুন",
+      "searchPlaceholder": "মতামতের লেখায় খুঁজুন...",
+      "search": "খুঁজুন",
+      "savedViewLabel": "ভিউ",
+      "allCategories": "সব বিভাগ",
+      "allUrgencies": "জরুরিতার সব স্তর",
+      "categoryFilterLabel": "বিভাগ",
+      "urgencyFilterLabel": "জরুরিতা",
+      "multiSelectHint": "একাধিক বিকল্প বাছতে Ctrl/Cmd চেপে ধরুন",
+      "clearFilters": "ফিল্টার সরান",
+      "savedViewsLabel": "সংরক্ষিত ভিউ",
+      "filtersLabel": "খোঁজ ও ফিল্টার",
+      "urgency": {
+        "P0_CRITICAL": "অতি জরুরি",
+        "P1_HIGH": "উচ্চ",
+        "P2_NORMAL": "সাধারণ",
+        "P3_LOW": "কম"
+      },
+      "categories": {
+        "product_quality": "পণ্যের মান",
+        "service_quality": "সেবার মান",
+        "staff_conduct": "কর্মীদের আচরণ",
+        "cleanliness": "পরিচ্ছন্নতা",
+        "waiting_time": "অপেক্ষার সময়",
+        "pricing": "দাম নির্ধারণ",
+        "payment": "পেমেন্ট",
+        "delivery": "সরবরাহ",
+        "safety": "নিরাপত্তা",
+        "accessibility": "প্রবেশগম্যতা",
+        "facilities": "সুযোগ-সুবিধা",
+        "loyalty_or_reward": "লয়্যালটি বা পুরস্কার",
+        "complaint": "অভিযোগ",
+        "compliment": "প্রশংসা",
+        "suggestion": "পরামর্শ",
+        "other": "অন্যান্য"
+      },
+      "sentiment": {
+        "very_negative": "অত্যন্ত নেতিবাচক",
+        "negative": "নেতিবাচক",
+        "neutral": "নিরপেক্ষ",
+        "positive": "ইতিবাচক",
+        "very_positive": "অত্যন্ত ইতিবাচক"
+      },
+      "selectAllAriaLabel": "এই পৃষ্ঠার সব মতামত বেছে নিন",
+      "selectRowAriaLabel": "মতামত বেছে নিন, {rating} স্টার, {date}",
+      "selectedCount": "{count}টি বেছে নেওয়া হয়েছে",
+      "bulkAssignToMe": "বেছে নেওয়া মতামতগুলো আমাকে বরাদ্দ করুন",
+      "bulkMarkReviewed": "বেছে নেওয়া মতামতগুলো পর্যালোচিত হিসেবে চিহ্নিত করুন",
+      "clearSelection": "নির্বাচন বাতিল করুন",
+      "assignedToMe": "আপনাকে বরাদ্দ করা হয়েছে",
+      "assigned": "বরাদ্দ করা হয়েছে"
+    },
+    "formBuilder": {
+      "name": "ফর্মের নাম",
+      "questionNumber": "প্রশ্ন {number}",
+      "question": "প্রশ্নের লেখা",
+      "settings": "প্রশ্নের সেটিংস",
+      "key": "প্রশ্নের কী",
+      "type": "উত্তরের ধরন",
+      "required": "আবশ্যক",
+      "options": "বিকল্প (কমা দিয়ে আলাদা করুন)",
+      "remove": "প্রশ্ন {number} সরান",
+      "invalid": "ফর্মের নাম ও প্রশ্নের সেটিংস যাচাই করুন। প্রতিটি প্রশ্নের কী বৈধ ও আলাদা হতে হবে, আর বাছাইয়ের প্রশ্নে বিকল্প দিতে হবে।",
+      "add": "প্রশ্ন যোগ করুন",
+      "publishing": "প্রকাশ করা হচ্ছে…",
+      "publishVersion": "নতুন সংস্করণ প্রকাশ করুন",
+      "publish": "ফর্ম প্রকাশ করুন",
+      "types": {
+        "text": "সংক্ষিপ্ত লেখা",
+        "textarea": "দীর্ঘ লেখা",
+        "rating": "রেটিং",
+        "single_choice": "একটি বিকল্প",
+        "multi_choice": "একাধিক বিকল্প",
+        "boolean": "হ্যাঁ বা না"
+      }
     }
   }
 }
