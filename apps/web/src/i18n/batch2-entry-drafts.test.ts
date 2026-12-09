@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2051\/\d+ source keys each; 24612 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2175\/\d+ source keys each; 26100 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -791,6 +791,80 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     )]);
   });
 
+  it('requires locale-specific plurals for retained programme versions', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(versions)=>({loyalty:{programmes:{history:{versions}}}});
+      const source=doc('{count, plural, one {# configuration version} other {# configuration versions}} kept');
+      const good=doc('{count, plural, one {# Version gespeichert} other {# Versionen gespeichert}}');
+      const bad=doc('{count, plural, one {# Version gespeichert} other {Versionen gespeichert}}');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], ['de:loyalty.programmes.history.versions: invalid structured message']]);
+  });
+
+  it('rejects programme form drift in rates, QR, limits and currency arguments', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(pointsPerUnitHint,pointsPerCheckinHint,stampThresholdHint,minimumAmount)=>(
+        {loyalty:{programmes:{form:{pointsPerUnitHint,pointsPerCheckinHint,stampThresholdHint,minimumAmount}}}}
+      );
+      const source=doc('Decimal, for example 1.5.','Points for each QR check-in; 0 for none.','From 2 to 50.','Minimum ({currency})');
+      const good=doc('Zum Beispiel 1,5.','Punkte pro QR-Check-in, 0 ohne Punkte.','Von 2 bis 50.','Mindestbetrag ({currency})');
+      const bad=doc('Zum Beispiel 15.','Punkte pro Besuch, 0 ohne Punkte.','Von 2 bis 30.','Mindestbetrag');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source), validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.programmes.form.pointsPerUnitHint: decimal rate example changed',
+      'de:loyalty.programmes.form.pointsPerCheckinHint: check-in QR marker changed',
+      'de:loyalty.programmes.form.stampThresholdHint: source numeric values changed',
+      'de:loyalty.programmes.form.minimumAmount: invalid structured message',
+    ]]);
+  });
+
+  it('preserves milestone indices, qualifying visit markers and streak limits', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(threshold,requiredPeriodsHint,graceHint,evidenceVisit)=>(
+        {loyalty:{programmes:{form:{threshold,requiredPeriodsHint,graceHint,evidenceVisit}}}}
+      );
+      const source=doc('Milestone {n}: threshold','2 to 365.','0 means no gaps; up to 3.','A QR check-in');
+      const good=doc('Meilenstein {n}: Schwelle','2 bis 365.','0 ohne Lücken, höchstens 3.','Ankunft per QR');
+      const bad=doc('Schwellenwert {count}','2 bis 366.','0 ohne Lücken, höchstens 4.','Ein Besuch');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source), validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.programmes.form.threshold: invalid structured message',
+      'de:loyalty.programmes.form.requiredPeriodsHint: source numeric values changed',
+      'de:loyalty.programmes.form.graceHint: source numeric values changed',
+      'de:loyalty.programmes.form.evidenceVisit: check-in QR marker changed',
+    ]]);
+  });
+
+  it('rejects off-peak and mission drift in indices, bounds, currency and machine-readable examples', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(windowDays,bonusValueHint,currencyNote,missionKeyHint,missionDaysHint)=>(
+        {loyalty:{programmes:{form:{windowDays,bonusValueHint,currencyNote,missionKeyHint,missionDaysHint}}}}
+      );
+      const source=doc('Days for window {n}','A multiplier from 1 to 10, or a whole number of points.','Amounts in {currency}.','Example: three-in-seven.','1 to 365.');
+      const good=doc('Tage für Zeitfenster {n}','Ein Multiplikator von 1 bis 10 oder eine Ganzzahl.','Beträge in {currency}.','Beispiel: three-in-seven.','1 bis 365.');
+      const bad=doc('Tage für Zeitfenster {number}','Ein Multiplikator von 1 bis 20.','Beträge in Euro.','Beispiel: drei-in-sieben.','1 bis 366.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.programmes.form.windowDays: invalid structured message',
+      'de:loyalty.programmes.form.bonusValueHint: source numeric values changed',
+      'de:loyalty.programmes.form.currencyNote: invalid structured message',
+      'de:loyalty.programmes.form.missionKeyHint: mission name example changed',
+      'de:loyalty.programmes.form.missionDaysHint: source numeric values changed',
+    ]]);
+  });
+
   it('reports current full-app gaps and fails closed when full drafts are required', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
@@ -799,13 +873,15 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2051);
+    expect(coverage.translated).toBe(12 * 2175);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
+    const formGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.form.'));
+    expect(formGaps).toHaveLength(0);
     const programmeGaps = coverage.gaps.filter((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'));
     expect(programmeGaps.some((gap: { key: string }) =>
       /^loyalty\.programmes\.(?:(?:title|subtitle)$|(?:setup|none|choose|switch|configure|cards|status|active|others|actions)\.)/.test(gap.key)
     )).toBe(false);
-    expect(programmeGaps.some((gap: { key: string }) => /^loyalty\.programmes\.(?:types|confirmLabel|activation|saved|preview)\./.test(gap.key))).toBe(false);
+    expect(programmeGaps.some((gap: { key: string }) => /^loyalty\.programmes\.(?:types|confirmLabel|activation|saved|preview|errors|issues|history)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
