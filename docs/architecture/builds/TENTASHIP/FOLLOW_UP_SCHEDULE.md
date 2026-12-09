@@ -209,6 +209,17 @@ Smallest undelivered item from SF-01-NOT-DONE. No migration, no new permission, 
 
 Not CI verified, merged, deployed, activated or accepted until the report says so.
 
+## CUSTOMER-PHONE-02 — "Use a different number" (Owner directive, 2026-12-09)
+
+Root cause: on the code step the control was a link to the same URL, and the server-action state (sent flag and number) lives in the client component, so the page re-rendered the same code step: the button did nothing.
+
+| ID | Requirement | Status |
+|---|---|---|
+| CP-01 | "Use a different number" returns to editable number entry in place, clears the stale error, keeps the session and does not reload. | implemented, tested (focused unit) |
+| CP-02 | Safe retry/expiry handling, rate limits, unique phone ownership and OTP security unchanged; no account merge and no reassignment of a verified number. | unchanged |
+| CP-03 | An approved recovery path when the customer legitimately owns a number already verified elsewhere (ownership verification and authorization). Owner decision required; not implemented. | blocked on Owner decision |
+| CP-04 | Browser journey and hosted CI. | not started |
+
 ## COMMUNITY-PROFILE-ELIGIBILITY-01 — Business profile publication and Community post eligibility (Owner directive, 2026-12-09)
 
 Source: Owner production acceptance screenshots. Status words are strict; nothing here is merged, deployed or activated.
@@ -233,6 +244,7 @@ Finding: the composer offered only "Save draft" and "Cancel"; "Submit for review
 | CP2-03 | Customer-visible images for approved business posts. Built: optional `imageHandle` on `business_post` Feed items (present only when the approved live revision has a READY same-business `post_image`); `GET /network/post-images/:handle/content` (customer session, verified phone, Feed AND business-distribution controls, one SQL visibility decision re-evaluated on every request: published + approved live revision + unexpired + profile published + business active + image ready and owned by the same business; otherwise one generic 404; private, no-store, nosniff, sandboxed); same-origin web proxy `/api/network-post-image/[handle]`; responsive feed-card image with publisher-naming alt text and a text fallback on load failure; en/fr/es/ar. Also FIXED a defect in the CP2-02 stack: moderation approval recomputed the content digest without the image and would have refused every image post (found by the new integration test). No new migration (reuses 0154). Moderator UI preview in the platform queue page is not built (the preview API exists). | implemented, tested (unit + PG integration on disposable DB); not CI verified, not browser verified |
 | CP2-04 | Moderator image preview and stack validation (Owner directive 2026-12-09, release authorization NOT GRANTED). Built: `GET /platform/network-moderation/revisions/:id/image` (`network:moderate`, submitted revisions only) behind a same-origin proxy and a `ReviewImage` panel in the moderation workspace (missing image shows a visible "do not approve" alert; approve/reject workflow and the 2-approval rule unchanged). Integration journey steps 1–10 against PostgreSQL (`community-post-image-journey.integration.test.ts`). Local browser acceptance (desktop, mobile, Night, Day; revocation and restoration) 8 of 8 on a disposable local stack (`apps/web/e2e-local`, not in CI). Hosted CI via temporary draft PR #832 into `main` (head `3009be9c`): 29 of 29 checks passed. #832 is not to be merged; #831 is not retargeted. | implemented, tested, CI verified (on the integration PR #832 only; #828 and #831 are stacked and run no CI of their own); not merged, deployed, activated or accepted |
 | CP2-05 | Independent control `COMMUNITY_POST_IMAGES_ENABLED` (exact `"true"`, default closed, deliberately absent from every `wrangler.toml` `[vars]`). Closed: no upload/preview route, a post cannot reference a picture (422), the Feed carries no `imageHandle`, the customer image route is 404. Why: the `ASSET_BUCKET` binding already exists in `wrangler.toml` (production `tentaship-production-media`, staging `tentaship-staging-media`; both buckets exist) and production already sets publishing on, so deploying without this control would have enabled uploads. Correction: an earlier statement that `ASSET_BUCKET` was not provisioned was wrong. Bucket public-access settings not inspected. Readiness, ordering and rollback: `CP2_IMAGE_RELEASE_READINESS.md`. | implemented, tested, CI verified (on #832); not merged, deployed, activated or accepted |
+
 
 | CP2-02 | Image attachment, preview, replace and remove. Needs: new `post_image` asset kind and DB check extension, an image reference column on post revisions included in the content digest, server-side validation through the existing business-asset pipeline, moderator preview, and public serving of approved media only. Requires a migration (next number after 0153, to be reconciled with open PRs); no shared migration without Owner authorization. | not started |
 | CP2-03 | Browser journey and hosted CI. | not started |
