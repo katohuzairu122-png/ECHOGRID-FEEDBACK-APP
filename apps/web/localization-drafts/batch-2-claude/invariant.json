@@ -1,0 +1,36 @@
+{
+ "common.appName": "Tentaship",
+ "common.tentashipBadges.title": "Tentaship Badges",
+ "common.tentashipCampaign.title": "Tentaship Shuffle",
+ "common.tentashipDropsReport.inventory.available": {
+  "fil": "Available"
+ },
+ "common.tentashipDropsReport.overview.status.available": {
+  "fil": "Available"
+ },
+ "common.tentashipDropsReport.overview.status.draft": {
+  "fil": "Draft"
+ },
+ "common.tentashipDropsReport.overview.statusLabel": {
+  "de": "Status",
+  "pt": "Status",
+  "id": "Status"
+ },
+ "common.tentashipGovernance.policyVersion": {
+  "de": "Version {version}"
+ },
+ "dashboard.nav.menuTitle": {
+  "fil": "Menu",
+  "pt": "Menu",
+  "id": "Menu"
+ },
+ "dashboard.nav.profile": {
+  "fil": "Profile"
+ },
+ "dashboard.nav.support": {
+  "de": "Support"
+ },
+ "dashboard.nav.team": {
+  "de": "Team"
+ }
+}

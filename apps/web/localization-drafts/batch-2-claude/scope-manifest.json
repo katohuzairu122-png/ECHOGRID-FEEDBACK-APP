@@ -1,0 +1,5837 @@
+{
+  "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
+  "sourceKeysInNamespaces": 1226,
+  "alreadyDraftedInBatch2Entry": 38,
+  "dotOwnedExcluded": [
+    "dashboard.nav.feedback",
+    "dashboard.nav.loyalty",
+    "dashboard.nav.analytics",
+    "dashboard.nav.notifications",
+    "dashboard.nav.community",
+    "dashboard.overview.analyzed",
+    "dashboard.overview.positive",
+    "dashboard.overview.loyaltyPreview",
+    "dashboard.overview.priority",
+    "dashboard.overview.period",
+    "dashboard.overview.classifiedOnly",
+    "dashboard.overview.noClassified",
+    "dashboard.overview.upToFive",
+    "dashboard.overview.priorityHint",
+    "dashboard.overview.trend",
+    "dashboard.overview.viewAnalytics",
+    "dashboard.overview.viewData",
+    "dashboard.overview.forms",
+    "dashboard.overview.scanCustomer",
+    "dashboard.overview.recentFeedback",
+    "dashboard.overview.noFeedback",
+    "dashboard.overview.ratingOnly",
+    "dashboard.overview.review",
+    "dashboard.overview.noPriority",
+    "dashboard.overview.loyalty",
+    "dashboard.overview.loyaltyHint",
+    "dashboard.overview.noLoyalty",
+    "dashboard.overview.points",
+    "dashboard.overview.visits",
+    "dashboard.overview.sentimentSummary"
+  ],
+  "inScope": 1158,
+  "byBatch": {
+    "b1-shared-ui": 185,
+    "b2-dashboard": 358,
+    "b3-branches": 63,
+    "b4-landing": 297,
+    "b5-platform": 255
+  },
+  "keys": [
+    {
+      "key": "common.appName",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.businessDescription",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.businessEmailLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.businessPasswordLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.currentPasswordLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.customerDescription",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.customerEmailLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.customerPasswordLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.errors.conflict",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.errors.invalid",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.errors.not_linked",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.errors.rate_limited",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.errors.unavailable",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.linkButton",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.linked",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.linkedTo",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.linking",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.privacy",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.switchTo.business",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.switchTo.customer",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.switching",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.unlinkButton",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.linkedAccounts.unlinkHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tagline",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.check",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.earnedOn",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.empty",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.failed",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.newBadges",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.noneNew",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.notCurrency",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipBadges.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.allocation.notRecorded",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.allocation.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.disclosureRef",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.disclosureTitle",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.eligibility.met",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.eligibility.notEvaluated",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.eligibility.notMet",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.eligibility.note",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.eligibility.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.history.empty",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.history.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.outcomeNotice",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.accepted",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.admitted",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.cancelled",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.declined",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.expired",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.invited",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.none",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.participation.withdrawn",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.status.cancelled",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.status.draft",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.status.suspended",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.statusLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.termsVersion",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipCampaign.unavailable",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.activity.created",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.activity.expired",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.activity.note",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.activity.released",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.activity.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.collection.completionRate",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.collection.outstanding",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.collection.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.allocated",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.available",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.collected",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.expiredUnreturned",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.note",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.reserved",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.inventory.total",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.noInventory",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.notice",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.approved",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.available",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.cancelled",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.draft",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.expired",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.scheduled",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.submitted",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.suspended",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.status.under_review",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.statusLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.overview.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reason.NOT_SUPPORTED_BY_EVIDENCE",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reason.NO_ALLOCATION_YET",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reason.SUPPRESSED_SMALL_GROUP",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reason.other",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reconciliation.ok",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reconciliation.review",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.reconciliation.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.unavailable",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipDropsReport.unavailableMetric",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.chain.broken",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.chain.ok",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.chain.unknown",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.chainLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.decision.no_action",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.decision.overturned",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.decision.upheld",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.decisionLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.decisionNone",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.evidenceLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.kind.dispute",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.kind.fraud",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.kindLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.note",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.policyLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.policyNone",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.policyVersion",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.status.closed",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.status.decided",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.status.escalated",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.status.open",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.status.under_review",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.statusLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipGovernance.unavailable",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.changedLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.note",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.reasonLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.approved",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.rejected",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.revoked",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.submitted",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.suspended",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.under_review",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.status.withdrawn",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.statusLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.tentashipSponsorApplication.unavailable",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.description",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.errors.forbidden",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.errors.generic",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.errors.invalidInput",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.errors.slugTaken",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.errors.slugUnavailable",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.errors.tooManyRequests",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.nameLabel",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.submit",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.submitPending",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.createBusiness.title",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.home.branchesDescription",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.home.branchesTitle",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.home.platformAdminDescription",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.home.platformAdminTitle",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.home.viewBranches",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.home.viewPlatformAdmin",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.impersonationBanner.label",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.impersonationBanner.stop",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.impersonationBanner.viewingAs",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.billing",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.branches",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.businessNetwork",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.cashierApp",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.close",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.customerQr",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.installApp",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.installIosHint",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.logout",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.menu",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.menuTitle",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.messages",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.more",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.platformConsole",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.profile",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.serve",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.settings",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.settlements",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.support",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.surveys",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.nav.team",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.restricted.forbiddenBody",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.restricted.forbiddenTitle",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.restricted.logout",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.restricted.retry",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.restricted.unavailableBody",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.restricted.unavailableTitle",
+      "namespace": "dashboard",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "dashboard.billing.activity.body",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.activity.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.activity.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.cancelsOn",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.countOnly",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.existingProtected",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.level.ok",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.level.prominent_warning",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.level.reached",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.level.upgrade_recommended",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.level.warning",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.remaining",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.summary",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.upgrade",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.capacity.upgradeRecommendation",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.currentPlan",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.analytics_advanced.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.analytics_advanced.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.automation_workflows.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.automation_workflows.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.b2b_commercial.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.b2b_commercial.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.card_design.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.card_design.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.integrations_centre.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.integrations_centre.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.loyalty_programmes.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.loyalty_programmes.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.marketing_email.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.marketing_email.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.marketing_sms.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.marketing_sms.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.marketing_whatsapp.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.marketing_whatsapp.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.sandbox.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.sandbox.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.segments_rfm.benefit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.features.segments_rfm.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.noPlan",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.requiresPlan",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.state.available",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.state.control_inactive",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.state.locked_subscription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.state.provider_missing",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.state.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.subscription.active",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.subscription.cancelled",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.subscription.none",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.subscription.past_due",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.subscription.trial",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.entitlements.upgrade",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.manageBilling",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.openingPortal",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.back",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.digestLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.forbidden",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.linkCta",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.linkDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.linkTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.retry",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.statusBody",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.statusHeading",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.termsHeading",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.partner.versionLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.planAllowances",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.business.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.business.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.enterprise.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.enterprise.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.free.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.free.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.growth.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.growth.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.starter.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.catalog.starter.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.contactSales",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.currentPlan",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.customPrice",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.freePrice",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.limitedBranches",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.limitedUsers",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.perMonth",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.starting",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.subscribeMonthly",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.subscribeYearly",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.unlimitedBranches",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plans.unlimitedUsers",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plansDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.plansTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.renewsOn",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.active",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.canceled",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.incomplete",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.incomplete_expired",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.past_due",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.trialing",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.status.unpaid",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.subtitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.trialEndsOn",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.billing.unlimited",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockedBody",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockedTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.ACTIVE_CASHIER_SESSIONS",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.ACTIVE_SPONSORSHIPS",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.ACTIVE_SUBSCRIPTION",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.CLOSURE_POLICY_NOT_APPROVED",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.COMMUNITY_CONTENT_PUBLISHED",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.CUSTOMER_POINTS_OUTSTANDING",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.OPEN_GOVERNANCE_CASES",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.OPEN_REWARD_CLAIMS",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.PENDING_REDEMPTIONS",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.blockers.UNITS_AWAITING_COLLECTION",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.confirmLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.errors.CONFIRMATION_MISMATCH",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.errors.INVALID_CREDENTIALS",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.errors.PERMISSION_DENIED",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.errors.REAUTH_REQUIRED",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.errors.VALIDATION_ERROR",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.errors.generic",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.fileButton",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.fileHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.fileTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.filed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.intro",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.loadFailed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.noAccess",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.activeCashierSessions",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.activeMemberships",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.activeSponsorships",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.activeSubscriptions",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.communityFollowers",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.customerPointBalances",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.customerPointsOutstanding",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.openGovernanceCases",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.openOrphanRewardClaims",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.pendingRedemptions",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.publishedCommunityPosts",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.staffMembers",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligations.unitsAwaitingCollection",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.obligationsTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.passwordLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.pendingBody",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.pendingTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.reauthButton",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.reauthOk",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.reauthTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.withdraw",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.withdrawHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.closure.withdrawn",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.allBranches",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.applyFilter",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.branchCount",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.branchFilterActive",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.branchFilterInvalid",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.branchFilterLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.branchFilterNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.branchQr",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.customer",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.date",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.forbidden",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.noRating",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.openPlatform",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.platform",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.platformHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.quickActions",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.rating",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.settlements",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.viewAll",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.viewBranches",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.overview.workspace",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.accountDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.accountTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.businessDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.businessTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.currency",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.language",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.moreSettings",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.publicListingDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.publicListingLink",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.publicListingTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.subtitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.timezone",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.verificationDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.verificationLink",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.profile.verificationTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.addLocation",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.back",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.city",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.closedLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.closes",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.contactEmail",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.contactHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.contactPhone",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.contactTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.country",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.fri",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.mon",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.sat",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.sun",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.thu",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.tue",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.days.wed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.displayName",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.editHelp",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.editTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.editWhilePending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.CONFLICT",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.FAILED",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.INVALID",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.NOT_ALLOWED",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.NO_BUSINESS",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.UNAVAILABLE",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.hoursHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.hoursTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locales.ar",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locales.en",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locales.es",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locales.fr",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locationLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locationsHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.locationsTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.mediaNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.notAllowed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.opens",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.pendingReview",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.platforms.facebook",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.platforms.instagram",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.platforms.linkedin",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.platforms.tiktok",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.platforms.x",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.platforms.youtube",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.privacyNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.publishProgramme",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.publishProgrammeHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.rejected",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.removeLocation",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.republish",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.saveDraft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.savedDraft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.sendForReview",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.sendUpdateForReview",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.socialHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.socialTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.state.published",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.state.suspended",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.state.unpublished",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.state.withdrawn",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stateHelp.published",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stateHelp.suspended",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stateHelp.unpublished",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stateHelp.withdrawn",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.statusTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.submittedForReview",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.subtitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.summary",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.website",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.websiteHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.withdraw",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.changePasswordPending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.changePasswordSubmit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.closureDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.closureLink",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.closureTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.confirmPasswordLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.currencyLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.currentPasswordLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.generalDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.generalTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.languageLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.nameLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.newPasswordLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.passwordHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileEmailHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileEmailLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileNameLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profilePhoneLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileSubmit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileSubmitPending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileSuccess",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.profileTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.securityDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.securityTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.submit",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.submitPending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.success",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.timezoneHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.timezoneLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.timezoneSearchLabel",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.timezoneSearchPlaceholder",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.settings.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignStatus.active",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignStatus.closed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignStatus.draft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignStatus.paused",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignsDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignsEmpty",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.campaignsHeading",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.forbidden",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.retry",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveyStatus.archived",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveyStatus.closed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveyStatus.draft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveyStatus.paused",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveyStatus.published",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveysDescription",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveysEmpty",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.surveysHeading",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.surveys.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.back",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.document.identity_document",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.document.operating_location_proof",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.document.other",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.document.registration_certificate",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.document.representative_authorisation",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.historyTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.lossBody",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.lossTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.notAllowed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.requirementsBody",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.requirementsTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.pending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.rejected",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.restricted",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.revoked",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.under_review",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.unverified",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.state.verified",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.pending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.rejected",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.restricted",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.revoked",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.under_review",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.unverified",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.stateHelp.verified",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.statusTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.subtitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.uploadPending",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.verification.validUntil",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "branches.delete.button",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.delete.confirm",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.delete.deleting",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.delete.failedAlert",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.editButton",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.emptyDescription",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.emptyTitle",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.addressLine1Label",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.addressLine2Label",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.cancel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.cityLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.countryCodeLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.create",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.descriptionEdit",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.descriptionNew",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.errors.forbidden",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.errors.generic",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.errors.invalidInput",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.errors.slugTaken",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.errors.slugUnavailable",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.errors.tooManyRequests",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.nameLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.nextStep.createCashier",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.nextStep.description",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.nextStep.notNow",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.nextStep.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.postalCodeLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.saveChanges",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.saving",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.slugFixedHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.slugLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.stateProvinceLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.timezoneLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.timezoneSearchLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.timezoneSearchPlaceholder",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.titleEdit",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.form.titleNew",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.newButton",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.allBranches",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.earn",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.join",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.paymentMethods",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.poweredBy",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.scan",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.card.scanToJoin",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.cardError",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.close",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.copied",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.copy",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.copyFailed",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.downloadButton",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.downloadCardButton",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.feedbackLinkLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.joinLinkLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.loadError",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.loading",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.regenerateButton",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.regenerateConfirm",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.regenerateError",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qr.working",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.qrButton",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "landing.features.action.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.action.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.feedback.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.feedback.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.insights.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.insights.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.loyalty.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.features.loyalty.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.loginLink",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.attract.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.attract.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.cashier.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.cashier.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.insight.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.insight.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.network.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.network.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.programmes.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.programmes.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.relationships.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.relationships.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.retain.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.retain.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.rewards.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.items.rewards.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.login",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.note",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.register",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.bronze",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.cafe",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.consent",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.demo",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.fresh",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.gold",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.gym",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.identified",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.join",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.members",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.msgIn",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.msgOut",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.nearby",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.netA",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.netNote",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.noPurchase",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.progress",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.returning",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.reward",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.salon",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.scan",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.silver",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.step1",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.step2",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.step3",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.tabPoints",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.tabStamps",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.tabTiers",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.visits",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.acquisition.visual.you",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.available",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.badges.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.badges.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.drops.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.drops.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.feed.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.feed.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.points.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.points.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.shuffle.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.items.shuffle.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.planned",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.community.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.entry.businessLogin",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.entry.businessSignup",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.entry.businesses",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.entry.customerLogin",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.entry.customerSignup",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.entry.customers",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.0.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.0.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.1.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.1.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.2.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.2.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.3.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.3.caveat",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.3.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.4.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.4.caveat",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.4.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.5.body",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.steps.5.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.journey.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.card",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.demo",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.identified",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.of",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.pause",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.play",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.plusOne",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.recorded",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s0b",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s0t",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s1b",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s1t",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s2b",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s2t",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s3b",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s3t",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s4b",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.s4t",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.scan",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.stamps",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.step",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.live.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.about",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.afterJoin",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.back",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.call",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.closed",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.contact",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.email",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.hours",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.joinBody",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.joinCta",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.joinTitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.joinUnavailable",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.locations",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.logoAlt",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.privacyNote",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.aReward",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.afterJoin",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.milestones",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.missions",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.offpeak",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.points",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.stamps",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.streakDay",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programme.streakWeek",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.programmeTitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.today",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.unavailable",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.verifiedBadge",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.verifiedHint",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.profilePage.website",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.categories",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.empty",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.error",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.next",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.note",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.previous",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.region",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.showcase.view",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.cards",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.demo.cafe",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.demo.gym",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.demo.salon",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.demoBadge",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.points",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.progress",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.progressLabel",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.qr",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.qrLabel",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.rewardNotYet",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.rewardReady",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.separate",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.stamps",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.wallet.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.accent",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.cta",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.eyebrow",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.points.0",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.points.1",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.points.2",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.points.3",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.business.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.accent",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.benefitsTitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.cta",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.eyebrow",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.0.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.0.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.1.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.1.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.2.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.2.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.3.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.3.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.4.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.4.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.5.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.items.5.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.customer.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.0.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.0.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.1.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.1.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.2.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.2.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.3.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.3.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.4.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.4.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.5.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.items.5.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.features.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.final.accent",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.final.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.final.talk",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.final.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.channels",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.company",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.cookies",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.copyright",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.legal",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.privacy",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.refunds",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.support",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.footer.terms",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.accent",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.proof0",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.proof1",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.proof2",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.hero.watch",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.home",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.eyebrow",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.0.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.0.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.1.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.1.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.2.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.2.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.3.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.3.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.4.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.4.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.5.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.items.5.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.industry.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.mainNav",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.businesses",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.customers",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.features",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.how",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.menu",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.resources",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.signIn",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.nav.start",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.activity",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.branches",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.business",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.customer",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.customers",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.dashboard",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.example",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.feedback",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.period",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.points",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.qrCaption",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.responses",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.rewards",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.satisfaction",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.scan",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.separate",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.trend",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.preview.welcome",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.accent",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.eyebrow",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.0.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.0.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.1.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.1.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.2.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.2.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.3.description",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.items.3.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.subtitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.process.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.skip",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.startFree",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.stats.industries",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.stats.label",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.stats.languages",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.marketing.stats.qr",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.signupCta",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "platform.accessDenied.backToDashboard",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.accessDenied.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.accessDenied.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.emptyDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.emptyTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.actionLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.actionPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.actorUserIdLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.actorUserIdPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.apply",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.businessIdLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.businessIdPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.entityTypeLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.entityTypePlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.fromLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.filters.toLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.impersonatedBadge",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.newer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.older",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.systemActor",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.auditLog.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.cancel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.create",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.currencyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.descriptionEdit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.descriptionLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.descriptionNew",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.isActiveLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.isDefaultTrialLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.keyImmutableHint",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.keyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.maxBranchesLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.maxUsersLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.nameLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.priceMonthlyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.priceYearlyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.saveChanges",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.saving",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.sortOrderLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.stripePriceIdMonthlyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.stripePriceIdYearlyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.titleEdit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.titleNew",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.planForm.unlimitedPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.backToBilling",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.defaultTrialBadge",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.editButton",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.inactiveBadge",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.newButton",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.noStripePriceWarning",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.perMonth",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.perYear",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.plans.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.emptyDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.emptyTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.anyStatus",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.apply",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusActive",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusCanceled",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusIncomplete",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusIncompleteExpired",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusPastDue",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusTrialing",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.filters.statusUnpaid",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.managePlans",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.mrrLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.newer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.older",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.renewsOn",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.active",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.canceled",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.incomplete",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.incomplete_expired",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.past_due",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.trialing",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.status.unpaid",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.billing.subscriptions.trialEndsOn",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.backToDirectory",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.createdLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.currencyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.button",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.cancel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.confirm",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.reasonLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.reasonPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.starting",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.impersonate.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.industryLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.legalNameLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.localeLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.notSet",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.overviewTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.reasonLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.reasonPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.saving",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.statusActive",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.statusArchived",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.statusLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.statusSuspended",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.submit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.success",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.statusForm.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.teamDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.teamEmpty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.teamTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.timezoneLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.detail.viewAuditLog",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.emptyDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.emptyTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.anyStatus",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.apply",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.searchLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.searchPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.statusActive",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.statusArchived",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.statusLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.filters.statusSuspended",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.newer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.older",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.businesses.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.anyStatus",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.apply",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.back",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.businessesCount",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.actionDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.actionTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.businesses",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.actionLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.ban",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.daysLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.lift",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.limit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.reasonLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.reasonPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.saving",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.skipWarning",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.submit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.success",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.suspend",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.form.warning",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.history",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.joined",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.limitedUntil",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.noHistory",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.privacyNote",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.summary",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.until",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.detail.warnings",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.empty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.listDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.listTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.newer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.older",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.privacyNote",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.searchHint",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.searchLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.searchPlaceholder",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.status.active",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.status.banned",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.status.limited",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.status.suspended",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.statusLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.withoutBusiness",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.description",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.empty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.recentBusinessesDescription",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.recentBusinessesTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.statusLabels.active",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.statusLabels.archived",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.statusLabels.suspended",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.home.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.auditLog",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.backToDashboard",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.billing",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.brand",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.businessNetwork",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.close",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.customers",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.directory",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.logout",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.menu",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.more",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.networkModeration",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.roleLabels.admin",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.roleLabels.billing",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.roleLabels.support",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.verification",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.back",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.confirm",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.currentState",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decideTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.expire",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.reject",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.reopen",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.request_more_information",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.restrict",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.revoke",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.start_review",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.submit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decision.verify",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.decisionLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.document.identity_document",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.document.operating_location_proof",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.document.other",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.document.registration_certificate",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.document.representative_authorisation",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.entity.nonprofit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.entity.registered_company",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.entity.sole_trader",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.evidenceNote",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.evidenceTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.expires",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.failed",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.historyTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.noDecisions",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.noSubmission",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.noteLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.queueEmpty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.queueSubtitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.queueTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.evidence_accepted",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.evidence_incomplete",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.evidence_unreadable",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.fraud_or_misrepresentation",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.identity_mismatch",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.location_not_established",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.other",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.owner_request",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.periodic_review",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.policy_violation",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.registration_not_established",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.representation_not_established",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reason.verification_expired",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reasonLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.reasonNone",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.required",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.review",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.pending",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.rejected",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.restricted",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.revoked",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.under_review",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.unverified",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.state.verified",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.submit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.verification.updated",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    }
+  ]
+}
