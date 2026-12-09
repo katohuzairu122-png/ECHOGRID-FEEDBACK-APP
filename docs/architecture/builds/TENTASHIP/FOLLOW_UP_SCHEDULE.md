@@ -134,3 +134,20 @@ Main inspected: `5e912e8`. Identifiers checked against the development register.
 | CASHIER-UI-13 | Existing English, Spanish, French and Arabic RTL localization |
 
 Execution order: shared shell and Serve; the parallel Redeem, Device and service continuation views; integrated browser and regression verification. Review GLOBAL-LOGO-01–03 before this redesign if the logo is still an open dependency. Real camera/PWA/USB/Bluetooth device acceptance remains separate from synthetic browser and existing integration tests. No merge, deployment, shared migration, activation, role change or BRAND-01 work is authorized here.
+
+## COMMUNITY-FINAL-01 — Customer Community tab final completion (Owner directive, 2026-12-08)
+
+Main inspected: `fb786dc`. Completes the existing Community tab without rebuilding it: the approved top-level Community entry with its internal Points & Membership and Feed sections is unchanged. No migration, no deployment, no feature activation; the Community controls stay off wherever they are off today.
+
+| ID | Requirement | Status (strict) |
+|---|---|---|
+| CF-01-DISCOVER | Discovery and following, with paged search and suggestions, a Following and blocked page (own lists only; unfollow and unblock from one place) | implemented, tested (unit, PostgreSQL integration, real-browser W4 spec) |
+| CF-01-FEED | Feed: posts, likes, comments page (list, add, delete own, report others'), share with undo (`viewerShared`), My posts with review state and withdraw | implemented, tested |
+| CF-01-POINTS | Points & Membership remains the first section inside the single Community entry | unchanged; asserted in the real-browser spec |
+| CF-01-SAFETY | Report (post and comment), block, privacy (non-discoverable never found), own-data-only lists | implemented, tested |
+| CF-01-NO-DM | No customer-to-customer private messaging: no control in any Community page and no such endpoint on the API (404/405); business-to-customer Messages untouched | tested (real-browser spec) |
+| CF-01-ABUSE | Authorization, customer isolation, strict paging and the existing per-customer and per-address rate limits | tested |
+| CF-01-I18N | English, Spanish, French, Arabic (RTL) published; 12 offline draft locales extended (AI-assisted, native review pending, none activated) | implemented, tested |
+| CF-01-DEFECT-1 | A `'use server'` module exported constants, which Next.js forbids; every Community social Server Action failed in a real browser. Constants moved to a plain module; a static test now guards every `'use server'` file | implemented, tested |
+
+Browser acceptance ran against a disposable local stack (real API worker, real Web server, disposable PostgreSQL), not a deployed environment. Customer post moderation is simulated by SQL in that spec; the moderator tooling already exists on the platform side. Not CI verified, merged, deployed, activated or accepted.

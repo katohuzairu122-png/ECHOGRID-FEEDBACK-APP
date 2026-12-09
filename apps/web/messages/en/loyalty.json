@@ -752,7 +752,9 @@
           "followLabel": "Follow {name}",
           "unfollowLabel": "Stop following {name}",
           "block": "Block",
-          "blockLabel": "Block {name}"
+          "blockLabel": "Block {name}",
+          "more": "Show more",
+          "connections": "Following and blocked"
         },
         "compose": {
           "title": "Write a post",
@@ -771,7 +773,8 @@
             "purchase_experience": "Purchase experience",
             "recommendation": "Recommendation",
             "loyalty_journey": "Loyalty journey"
-          }
+          },
+          "mine": "My posts"
         },
         "post": {
           "like": "Like",
@@ -802,7 +805,9 @@
             "competitor_disparagement": "Disparaging a competitor",
             "unsafe_link": "Unsafe link",
             "spam_or_duplicate": "Spam or duplicate"
-          }
+          },
+          "viewComments": "View comments",
+          "unshare": "Undo share"
         },
         "notifications": {
           "title": "Notifications",
@@ -847,6 +852,37 @@
           "shared": "Shown",
           "showLabel": "Show {name} on my profile",
           "hideLabel": "Hide {name} from my profile"
+        },
+        "connections": {
+          "title": "Following and blocked",
+          "description": "End a follow or undo a block from one place.",
+          "followingTitle": "People you follow",
+          "blockedTitle": "People you blocked",
+          "noFollowing": "You are not following anyone.",
+          "noBlocked": "You have not blocked anyone.",
+          "unfollow": "Unfollow",
+          "unblock": "Unblock",
+          "error": "This list could not be loaded. Please try again later."
+        },
+        "mine": {
+          "title": "My posts",
+          "description": "Posts you wrote and where each one is in review.",
+          "empty": "You have not posted yet.",
+          "error": "Your posts could not be loaded. Please try again later.",
+          "withdraw": "Withdraw",
+          "states": {
+            "pending": "In review",
+            "published": "Published",
+            "rejected": "Not approved",
+            "removed": "Removed"
+          }
+        },
+        "comments": {
+          "title": "Comments",
+          "empty": "No comments yet.",
+          "error": "Comments could not be loaded. Please try again later.",
+          "back": "Back to Feed",
+          "delete": "Delete"
         }
       }
     },

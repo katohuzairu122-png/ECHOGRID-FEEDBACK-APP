@@ -1065,7 +1065,9 @@
             "followLabel": "{name} adlı kişiyi takip et",
             "unfollowLabel": "{name} adlı kişiyi takip etmeyi bırak",
             "block": "Engelle",
-            "blockLabel": "{name} adlı kişiyi engelle"
+            "blockLabel": "{name} adlı kişiyi engelle",
+            "more": "Daha fazla göster",
+            "connections": "Takip edilenler ve engellenenler"
           },
           "errors": {
             "invalid": "Bu içerik gönderilemedi. Bilgileri kontrol edip tekrar deneyin.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Alışveriş deneyimi",
               "recommendation": "Öneri",
               "loyalty_journey": "Sadakat yolculuğu"
-            }
+            },
+            "mine": "Gönderilerim"
           },
           "post": {
             "like": "Beğen",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Rakibi karalama",
               "unsafe_link": "Güvenli olmayan bağlantı",
               "spam_or_duplicate": "Spam veya yinelenen içerik"
-            }
+            },
+            "viewComments": "Yorumları gör",
+            "unshare": "Paylaşımı geri al"
           },
           "notifications": {
             "title": "Bildirimler",
@@ -1167,6 +1172,37 @@
             "shared": "Gösteriliyor",
             "showLabel": "{name} rozetini profilimde göster",
             "hideLabel": "{name} rozetini profilimden gizle"
+          },
+          "connections": {
+            "title": "Takip edilenler ve engellenenler",
+            "description": "Takibi bırakın veya engeli tek yerden kaldırın.",
+            "followingTitle": "Takip ettiğiniz kişiler",
+            "blockedTitle": "Engellediğiniz kişiler",
+            "noFollowing": "Kimseyi takip etmiyorsunuz.",
+            "noBlocked": "Kimseyi engellemediniz.",
+            "unfollow": "Takibi bırak",
+            "unblock": "Engeli kaldır",
+            "error": "Bu liste yüklenemedi. Lütfen daha sonra tekrar deneyin."
+          },
+          "mine": {
+            "title": "Gönderilerim",
+            "description": "Yazdığınız gönderiler ve her birinin inceleme durumu.",
+            "empty": "Henüz gönderi paylaşmadınız.",
+            "error": "Gönderileriniz yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+            "withdraw": "Geri çek",
+            "states": {
+              "pending": "İncelemede",
+              "published": "Yayında",
+              "rejected": "Onaylanmadı",
+              "removed": "Kaldırıldı"
+            }
+          },
+          "comments": {
+            "title": "Yorumlar",
+            "empty": "Henüz yorum yok.",
+            "error": "Yorumlar yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+            "back": "Akışa dön",
+            "delete": "Sil"
           }
         }
       },

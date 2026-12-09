@@ -1065,7 +1065,9 @@
             "followLabel": "关注 {name}",
             "unfollowLabel": "取消关注 {name}",
             "block": "屏蔽",
-            "blockLabel": "屏蔽 {name}"
+            "blockLabel": "屏蔽 {name}",
+            "more": "显示更多",
+            "connections": "关注与屏蔽"
           },
           "errors": {
             "invalid": "无法发送。请检查您填写的信息后重试。",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "购物体验",
               "recommendation": "推荐",
               "loyalty_journey": "会员忠诚度历程"
-            }
+            },
+            "mine": "我的帖子"
           },
           "post": {
             "like": "点赞",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "贬损竞争对手",
               "unsafe_link": "不安全的链接",
               "spam_or_duplicate": "垃圾或重复内容"
-            }
+            },
+            "viewComments": "查看评论",
+            "unshare": "撤销分享"
           },
           "notifications": {
             "title": "通知",
@@ -1167,6 +1172,37 @@
             "shared": "已显示",
             "showLabel": "在我的个人资料中显示 {name}",
             "hideLabel": "在我的个人资料中隐藏 {name}"
+          },
+          "connections": {
+            "title": "关注与屏蔽",
+            "description": "在一个地方取消关注或解除屏蔽。",
+            "followingTitle": "你关注的人",
+            "blockedTitle": "你屏蔽的人",
+            "noFollowing": "你没有关注任何人。",
+            "noBlocked": "你没有屏蔽任何人。",
+            "unfollow": "取消关注",
+            "unblock": "解除屏蔽",
+            "error": "无法加载此列表。请稍后重试。"
+          },
+          "mine": {
+            "title": "我的帖子",
+            "description": "你发布的帖子及各自的审核进度。",
+            "empty": "你还没有发布过帖子。",
+            "error": "无法加载你的帖子。请稍后重试。",
+            "withdraw": "撤回",
+            "states": {
+              "pending": "审核中",
+              "published": "已发布",
+              "rejected": "未通过",
+              "removed": "已移除"
+            }
+          },
+          "comments": {
+            "title": "评论",
+            "empty": "暂无评论。",
+            "error": "无法加载评论。请稍后重试。",
+            "back": "返回动态",
+            "delete": "删除"
           }
         }
       },

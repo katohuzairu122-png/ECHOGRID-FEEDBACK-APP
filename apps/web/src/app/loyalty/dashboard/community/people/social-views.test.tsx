@@ -9,13 +9,13 @@ import ar from '../../../../../../messages/ar/loyalty.json';
 import { PeopleView } from './people-view';
 import { NotificationsView } from './notifications/notifications-view';
 import { JourneysView } from './journeys/journeys-view';
-import { PostActions } from './social-forms';
+import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton } from './social-forms';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/lib/actions/community-social', async () => {
   const noop = vi.fn(async () => ({}));
   return { saveProfileAction: noop, followAction: noop, blockAction: noop, createPostAction: noop, likeAction: noop, reshareAction: noop, commentAction: noop, reportAction: noop,
-    markReadAction: noop, markAllReadAction: noop, setNotificationPreferenceAction: noop, shareJourneyAction: noop,
+    markReadAction: noop, markAllReadAction: noop, setNotificationPreferenceAction: noop, shareJourneyAction: noop, deleteCommentAction: noop, withdrawPostAction: noop,
     POST_KINDS: ['status', 'purchase_experience', 'recommendation', 'loyalty_journey'],
     REPORT_REASONS: ['hate_or_harassment', 'threats', 'sexual_content', 'illegal_goods_services', 'fraud_or_scam', 'impersonation', 'personal_data', 'misleading_claim', 'competitor_disparagement', 'unsafe_link', 'spam_or_duplicate'] };
 });
@@ -67,6 +67,43 @@ describe('Notifications and journeys', () => {
     expect(screen.getByText('1 comment')).toBeInTheDocument();
     expect(screen.getByLabelText('Add a comment')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Block Ann' })).toBeInTheDocument();
+  });
+});
+
+describe('COMMUNITY-FINAL-01 controls', () => {
+  const H = 'abcdefghijklmnopqrstuv';
+  it('a shared post offers Undo share, and every post links to its comments page', () => {
+    renderWithIntl(<PostActions handle={H} liked={false} likeCount={0} commentCount={3} shareCount={2} shared authorId={ID} authorName="Ann" />);
+    expect(screen.getByRole('button', { name: /Undo share/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: /View comments/ })).toHaveAttribute('href', `/loyalty/dashboard/community/feed/comments/${H}`);
+  });
+  it('unfollow and unblock are labelled with the person and are the only actions on the connections lists', () => {
+    renderWithIntl(<><ConnectionButton id={ID} mode="follow" name="Ann" /><ConnectionButton id={ID} mode="block" name="Ben" /></>);
+    expect(screen.getByRole('button', { name: 'Unfollow: Ann' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unblock: Ben' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /message|chat|inbox|dm/i })).toBeNull();
+  });
+  it('your own comment can be deleted but not reported; someone else’s can be reported but not deleted', () => {
+    const { unmount } = renderWithIntl(<CommentActions post={H} handle={H} mine />);
+    expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Report' })).toBeNull();
+    unmount();
+    renderWithIntl(<CommentActions post={H} handle={H} mine={false} />);
+    expect(screen.getByRole('button', { name: 'Report' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
+  });
+  it('withdrawing a post is a labelled button', () => {
+    renderWithIntl(<WithdrawPostButton handle={H} />);
+    expect(screen.getByRole('button', { name: 'Withdraw' })).toBeInTheDocument();
+  });
+  it('the new copy exists in all four published languages without leftover placeholders', () => {
+    for (const [locale, messages] of [['en', en], ['es', es], ['fr', fr], ['ar', ar]] as const) {
+      const social = (messages as unknown as { customer: { community: { social: Record<string, Record<string, unknown>> } } }).customer.community.social;
+      for (const key of ['connections.title', 'connections.unfollow', 'connections.unblock', 'mine.title', 'mine.withdraw', 'mine.states.pending', 'comments.title', 'comments.delete', 'people.more', 'post.unshare', 'post.viewComments', 'compose.mine']) {
+        const [a, b, c] = key.split('.'); const v = c ? (social[a!]![b!] as Record<string, string>)[c] : social[a!]![b!];
+        expect(typeof v === 'string' && v.length > 1 && !v.includes('{'), `${locale}:${key}`).toBe(true);
+      }
+    }
   });
 });
 

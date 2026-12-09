@@ -1065,7 +1065,9 @@
             "followLabel": "{name} folgen",
             "unfollowLabel": "{name} nicht mehr folgen",
             "block": "Blockieren",
-            "blockLabel": "{name} blockieren"
+            "blockLabel": "{name} blockieren",
+            "more": "Mehr anzeigen",
+            "connections": "Gefolgt und blockiert"
           },
           "errors": {
             "invalid": "Das konnte nicht gesendet werden. Prüfen Sie die Angaben und versuchen Sie es erneut.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Kauferlebnis",
               "recommendation": "Empfehlung",
               "loyalty_journey": "Erfahrungen mit Treueprogrammen"
-            }
+            },
+            "mine": "Meine Beiträge"
           },
           "post": {
             "like": "Gefällt mir",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Herabwürdigung eines Mitbewerbers",
               "unsafe_link": "Unsicherer Link",
               "spam_or_duplicate": "Spam oder doppelter Inhalt"
-            }
+            },
+            "viewComments": "Kommentare ansehen",
+            "unshare": "Teilen rückgängig machen"
           },
           "notifications": {
             "title": "Benachrichtigungen",
@@ -1167,6 +1172,37 @@
             "shared": "Wird angezeigt",
             "showLabel": "{name} in meinem Profil anzeigen",
             "hideLabel": "{name} in meinem Profil ausblenden"
+          },
+          "connections": {
+            "title": "Gefolgt und blockiert",
+            "description": "Beenden Sie das Folgen oder heben Sie eine Blockierung an einer Stelle auf.",
+            "followingTitle": "Personen, denen Sie folgen",
+            "blockedTitle": "Personen, die Sie blockiert haben",
+            "noFollowing": "Sie folgen niemandem.",
+            "noBlocked": "Sie haben niemanden blockiert.",
+            "unfollow": "Nicht mehr folgen",
+            "unblock": "Blockierung aufheben",
+            "error": "Diese Liste konnte nicht geladen werden. Bitte versuchen Sie es später erneut."
+          },
+          "mine": {
+            "title": "Meine Beiträge",
+            "description": "Beiträge, die Sie geschrieben haben, und wo sie in der Prüfung stehen.",
+            "empty": "Sie haben noch nichts veröffentlicht.",
+            "error": "Ihre Beiträge konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+            "withdraw": "Zurückziehen",
+            "states": {
+              "pending": "In Prüfung",
+              "published": "Veröffentlicht",
+              "rejected": "Nicht genehmigt",
+              "removed": "Entfernt"
+            }
+          },
+          "comments": {
+            "title": "Kommentare",
+            "empty": "Noch keine Kommentare.",
+            "error": "Kommentare konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
+            "back": "Zurück zum Feed",
+            "delete": "Löschen"
           }
         }
       },

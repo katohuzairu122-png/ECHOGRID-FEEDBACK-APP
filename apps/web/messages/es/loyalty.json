@@ -752,7 +752,9 @@
           "followLabel": "Seguir a {name}",
           "unfollowLabel": "Dejar de seguir a {name}",
           "block": "Bloquear",
-          "blockLabel": "Bloquear a {name}"
+          "blockLabel": "Bloquear a {name}",
+          "more": "Ver más",
+          "connections": "Siguiendo y bloqueados"
         },
         "compose": {
           "title": "Escribe una publicación",
@@ -771,7 +773,8 @@
             "purchase_experience": "Experiencia de compra",
             "recommendation": "Recomendación",
             "loyalty_journey": "Trayecto de lealtad"
-          }
+          },
+          "mine": "Mis publicaciones"
         },
         "post": {
           "like": "Me gusta",
@@ -802,7 +805,9 @@
             "competitor_disparagement": "Denigrar a un competidor",
             "unsafe_link": "Enlace inseguro",
             "spam_or_duplicate": "Spam o duplicado"
-          }
+          },
+          "viewComments": "Ver comentarios",
+          "unshare": "Deshacer compartir"
         },
         "notifications": {
           "title": "Notificaciones",
@@ -847,6 +852,37 @@
           "shared": "Visible",
           "showLabel": "Mostrar {name} en mi perfil",
           "hideLabel": "Ocultar {name} de mi perfil"
+        },
+        "connections": {
+          "title": "Siguiendo y bloqueados",
+          "description": "Deja de seguir o desbloquea desde un solo lugar.",
+          "followingTitle": "Personas que sigues",
+          "blockedTitle": "Personas que bloqueaste",
+          "noFollowing": "No sigues a nadie.",
+          "noBlocked": "No has bloqueado a nadie.",
+          "unfollow": "Dejar de seguir",
+          "unblock": "Desbloquear",
+          "error": "No se pudo cargar esta lista. Inténtalo de nuevo más tarde."
+        },
+        "mine": {
+          "title": "Mis publicaciones",
+          "description": "Publicaciones que escribiste y en qué punto de la revisión está cada una.",
+          "empty": "Aún no has publicado nada.",
+          "error": "No se pudieron cargar tus publicaciones. Inténtalo de nuevo más tarde.",
+          "withdraw": "Retirar",
+          "states": {
+            "pending": "En revisión",
+            "published": "Publicada",
+            "rejected": "No aprobada",
+            "removed": "Eliminada"
+          }
+        },
+        "comments": {
+          "title": "Comentarios",
+          "empty": "Aún no hay comentarios.",
+          "error": "No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.",
+          "back": "Volver al Feed",
+          "delete": "Eliminar"
         }
       }
     },

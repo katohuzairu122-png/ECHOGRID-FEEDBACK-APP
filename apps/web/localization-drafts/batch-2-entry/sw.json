@@ -1065,7 +1065,9 @@
             "followLabel": "Fuata {name}",
             "unfollowLabel": "Acha kufuata {name}",
             "block": "Zuia",
-            "blockLabel": "Zuia {name}"
+            "blockLabel": "Zuia {name}",
+            "more": "Onyesha zaidi",
+            "connections": "Unaowafuata na waliozuiwa"
           },
           "errors": {
             "invalid": "Haikuweza kutumwa. Kagua maelezo kisha ujaribu tena.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Uzoefu wa ununuzi",
               "recommendation": "Pendekezo",
               "loyalty_journey": "Safari ya uaminifu"
-            }
+            },
+            "mine": "Machapisho yangu"
           },
           "post": {
             "like": "Penda",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Kumchafua mshindani",
               "unsafe_link": "Kiungo kisicho salama",
               "spam_or_duplicate": "Ujumbe taka au maudhui yaliyorudiwa"
-            }
+            },
+            "viewComments": "Tazama maoni",
+            "unshare": "Tendua kushiriki"
           },
           "notifications": {
             "title": "Arifa",
@@ -1167,6 +1172,37 @@
             "shared": "Inaonekana",
             "showLabel": "Onyesha {name} kwenye wasifu wangu",
             "hideLabel": "Ficha {name} kwenye wasifu wangu"
+          },
+          "connections": {
+            "title": "Unaowafuata na waliozuiwa",
+            "description": "Acha kufuata au ondoa kizuizi kutoka mahali pamoja.",
+            "followingTitle": "Watu unaowafuata",
+            "blockedTitle": "Watu uliowazuia",
+            "noFollowing": "Humfuati mtu yeyote.",
+            "noBlocked": "Hujamzuia mtu yeyote.",
+            "unfollow": "Acha kufuata",
+            "unblock": "Ondoa kizuizi",
+            "error": "Orodha hii haikuweza kupakiwa. Tafadhali jaribu tena baadaye."
+          },
+          "mine": {
+            "title": "Machapisho yangu",
+            "description": "Machapisho uliyoandika na hatua ya mapitio ya kila moja.",
+            "empty": "Bado hujachapisha chochote.",
+            "error": "Machapisho yako hayakuweza kupakiwa. Tafadhali jaribu tena baadaye.",
+            "withdraw": "Ondoa",
+            "states": {
+              "pending": "Inakaguliwa",
+              "published": "Imechapishwa",
+              "rejected": "Haijaidhinishwa",
+              "removed": "Imeondolewa"
+            }
+          },
+          "comments": {
+            "title": "Maoni",
+            "empty": "Bado hakuna maoni.",
+            "error": "Maoni hayakuweza kupakiwa. Tafadhali jaribu tena baadaye.",
+            "back": "Rudi kwenye Feed",
+            "delete": "Futa"
           }
         }
       },

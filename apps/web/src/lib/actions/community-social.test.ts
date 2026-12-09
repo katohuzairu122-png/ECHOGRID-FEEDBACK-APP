@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  followAction, blockAction, createPostAction, likeAction, commentAction, reportAction, markReadAction, setNotificationPreferenceAction, shareJourneyAction, saveProfileAction,
+  followAction, blockAction, createPostAction, likeAction, commentAction, reportAction, deleteCommentAction, withdrawPostAction, reshareAction, markReadAction, setNotificationPreferenceAction, shareJourneyAction, saveProfileAction,
 } from './community-social';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { ApiError } from '@/lib/api-error';
@@ -20,6 +20,10 @@ describe('social Server Actions never trust the client', () => {
     ['like', () => likeAction({}, form({ handle: 'short', like: 'yes' }))],
     ['comment forged', () => commentAction({}, form({ handle: HANDLE, body: 'hi', authorId: ID }))],
     ['comment markup', () => commentAction({}, form({ handle: HANDLE, body: '<b>x</b>' }))],
+    ['report kind', () => reportAction({}, form({ handle: HANDLE, reasonCode: 'spam_or_duplicate', kind: 'review' }))],
+    ['comment delete forged', () => deleteCommentAction({}, form({ handle: HANDLE, post: HANDLE, authorId: ID }))],
+    ['comment delete handle', () => deleteCommentAction({}, form({ handle: 'x', post: HANDLE }))],
+    ['withdraw handle', () => withdrawPostAction({}, form({ handle: 'x' }))],
     ['report reason', () => reportAction({}, form({ handle: HANDLE, reasonCode: 'made_up' }))],
     ['markRead', () => markReadAction({}, form({ id: 'x' }))],
     ['preference', () => setNotificationPreferenceAction({}, form({ kind: 'Bad Kind!', enabled: 'yes' }))],
@@ -77,5 +81,17 @@ describe('social Server Actions never trust the client', () => {
     const redirect = Object.assign(new Error('NEXT_REDIRECT'), { digest: 'NEXT_REDIRECT;replace;/loyalty/login;307;' });
     fetcher.mockRejectedValue(redirect);
     await expect(followAction({}, form({ id: ID, follow: 'yes' }))).rejects.toBe(redirect);
+  });
+
+  it('COMMUNITY-FINAL-01: comment report, comment delete, post withdraw and undo share use the right route and verb', async () => {
+    fetcher.mockResolvedValue(undefined);
+    await reportAction({}, form({ handle: HANDLE, reasonCode: 'spam_or_duplicate', kind: 'comment' }));
+    expect(JSON.parse(String(fetcher.mock.calls[0]![1]?.body))).toEqual({ kind: 'comment', handle: HANDLE, reasonCode: 'spam_or_duplicate' });
+    await deleteCommentAction({}, form({ handle: HANDLE, post: HANDLE }));
+    expect(fetcher.mock.calls[1]![0]).toBe(`/community/interactions/comments/${HANDLE}`); expect(fetcher.mock.calls[1]![1]?.method).toBe('DELETE');
+    await withdrawPostAction({}, form({ handle: HANDLE }));
+    expect(fetcher.mock.calls[2]![0]).toBe(`/community/posts/${HANDLE}`); expect(fetcher.mock.calls[2]![1]?.method).toBe('DELETE');
+    await reshareAction({}, form({ handle: HANDLE, share: 'no' }));
+    expect(fetcher.mock.calls[3]![0]).toBe(`/community/interactions/posts/${HANDLE}/share`); expect(fetcher.mock.calls[3]![1]?.method).toBe('DELETE');
   });
 });

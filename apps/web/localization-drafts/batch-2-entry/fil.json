@@ -1065,7 +1065,9 @@
             "followLabel": "Sundan si {name}",
             "unfollowLabel": "Itigil ang pagsunod kay {name}",
             "block": "I-block",
-            "blockLabel": "I-block si {name}"
+            "blockLabel": "I-block si {name}",
+            "more": "Magpakita pa",
+            "connections": "Sinusundan at na-block"
           },
           "errors": {
             "invalid": "Hindi ito naipadala. Suriin ang mga detalye at subukan ulit.",
@@ -1091,7 +1093,8 @@
               "purchase_experience": "Karanasan sa pagbili",
               "recommendation": "Rekomendasyon",
               "loyalty_journey": "Karanasan sa loyalty program"
-            }
+            },
+            "mine": "Aking mga post"
           },
           "post": {
             "like": "Mag-like",
@@ -1122,7 +1125,9 @@
               "competitor_disparagement": "Pananira sa kakumpitensya",
               "unsafe_link": "Hindi ligtas na link",
               "spam_or_duplicate": "Spam o paulit-ulit na nilalaman"
-            }
+            },
+            "viewComments": "Tingnan ang mga komento",
+            "unshare": "I-undo ang pagbabahagi"
           },
           "notifications": {
             "title": "Mga abiso",
@@ -1167,6 +1172,37 @@
             "shared": "Ipinapakita",
             "showLabel": "Ipakita ang {name} sa aking profile",
             "hideLabel": "Itago ang {name} sa aking profile"
+          },
+          "connections": {
+            "title": "Sinusundan at na-block",
+            "description": "Itigil ang pagsunod o alisin ang block mula sa iisang lugar.",
+            "followingTitle": "Mga taong sinusundan mo",
+            "blockedTitle": "Mga taong na-block mo",
+            "noFollowing": "Wala kang sinusundan.",
+            "noBlocked": "Wala ka pang na-block.",
+            "unfollow": "Itigil ang pagsunod",
+            "unblock": "I-unblock",
+            "error": "Hindi ma-load ang listahang ito. Subukan ulit mamaya."
+          },
+          "mine": {
+            "title": "Aking mga post",
+            "description": "Mga post na isinulat mo at kung nasaan na ang bawat isa sa pagsusuri.",
+            "empty": "Wala ka pang na-post.",
+            "error": "Hindi ma-load ang iyong mga post. Subukan ulit mamaya.",
+            "withdraw": "Bawiin",
+            "states": {
+              "pending": "Sinusuri",
+              "published": "Nailathala",
+              "rejected": "Hindi naaprubahan",
+              "removed": "Inalis"
+            }
+          },
+          "comments": {
+            "title": "Mga komento",
+            "empty": "Wala pang komento.",
+            "error": "Hindi ma-load ang mga komento. Subukan ulit mamaya.",
+            "back": "Bumalik sa Feed",
+            "delete": "Tanggalin"
           }
         }
       },

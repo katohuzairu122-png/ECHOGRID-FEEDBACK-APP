@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { getOwnProfile } from '@/lib/community-social';
@@ -11,7 +12,7 @@ export default async function ComposePage() {
   const hasProfile = profile.status === 'ready' && profile.data.displayName !== null;
   return (
     <section className={styles.stack} aria-labelledby="compose-title">
-      <header><h1 id="compose-title">{t('pageTitle')}</h1></header>
+      <header><h1 id="compose-title">{t('pageTitle')}</h1><Link className={styles.button} href="/loyalty/dashboard/community/people/mine">{t('mine')}</Link></header>
       {hasProfile ? <ComposeForm locale={locale} /> : <p role="status" className={styles.muted}>{t('needProfile')}</p>}
     </section>
   );

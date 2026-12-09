@@ -56,6 +56,13 @@ describe.skipIf(!process.env.DATABASE_URL)('Reshares (integration)', () => {
     expect(JSON.stringify(all)).not.toMatch(/phone|email|recipient/i);
   });
 
+  it('COMMUNITY-FINAL-01: the feed tells each viewer whether they themselves shared a post, so the control can undo it', async () => {
+    expect((await entries('fan')).every((i) => i.viewerShared === false)).toBe(true);
+    const mine = await entries('sharer');
+    expect(mine.length).toBeGreaterThan(0);
+    expect(mine.every((i) => i.viewerShared === true)).toBe(true);
+  });
+
   it('Following shows a reshare only for followers of the sharer or the author', async () => {
     expect(await sharedBy('fan', 'following')).toHaveLength(0);
     await social.follow(c.fan, c.sharer);
