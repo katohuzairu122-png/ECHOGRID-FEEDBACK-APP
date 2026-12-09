@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { settleApiBudget } from './api-budget';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import loyaltyEn from '../messages/en/loyalty.json';
 import loyaltyAr from '../messages/ar/loyalty.json';
@@ -36,6 +37,7 @@ const MESSAGING_WORDS = /message|chat|direct message|رسالة|رسائل|مح�
 const handle = () => randomUUID().replace(/-/g, '').slice(0, 22);
 
 test.use({ hasTouch: true });
+test.beforeEach(settleApiBudget); // see api-budget.ts: the shared 300/min API floor must not be spent by the previous test
 
 /** A fresh signed-in customer (Ann, with a discoverable profile) and a discoverable member (Ben) who has one published post. Each phase uses its own pair, so every phase has its own per-customer request budget. */
 async function seed(page: Page, context: BrowserContext, locale: 'en' | 'ar', options: { annProfile?: boolean } = {}) {
