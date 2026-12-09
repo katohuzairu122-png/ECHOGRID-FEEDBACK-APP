@@ -34,10 +34,32 @@
     "dashboard.overview.visits",
     "dashboard.overview.sentimentSummary"
   ],
-  "inScope": 1158,
+  "deferredSupersededByOpenPr": [
+    "dashboard.surveys.title",
+    "dashboard.surveys.description",
+    "dashboard.surveys.surveysHeading",
+    "dashboard.surveys.surveysDescription",
+    "dashboard.surveys.surveysEmpty",
+    "dashboard.surveys.campaignsHeading",
+    "dashboard.surveys.campaignsDescription",
+    "dashboard.surveys.campaignsEmpty",
+    "dashboard.surveys.forbidden",
+    "dashboard.surveys.unavailable",
+    "dashboard.surveys.retry",
+    "dashboard.surveys.surveyStatus.draft",
+    "dashboard.surveys.surveyStatus.published",
+    "dashboard.surveys.surveyStatus.paused",
+    "dashboard.surveys.surveyStatus.closed",
+    "dashboard.surveys.surveyStatus.archived",
+    "dashboard.surveys.campaignStatus.draft",
+    "dashboard.surveys.campaignStatus.active",
+    "dashboard.surveys.campaignStatus.paused",
+    "dashboard.surveys.campaignStatus.closed"
+  ],
+  "inScope": 1138,
   "byBatch": {
     "b1-shared-ui": 185,
-    "b2-dashboard": 358,
+    "b2-dashboard": 338,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 255
@@ -2495,106 +2517,6 @@
     },
     {
       "key": "dashboard.settings.title",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignStatus.active",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignStatus.closed",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignStatus.draft",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignStatus.paused",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignsDescription",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignsEmpty",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.campaignsHeading",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.description",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.forbidden",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.retry",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveyStatus.archived",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveyStatus.closed",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveyStatus.draft",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveyStatus.paused",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveyStatus.published",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveysDescription",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveysEmpty",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.surveysHeading",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.title",
-      "namespace": "dashboard",
-      "batch": "b2-dashboard"
-    },
-    {
-      "key": "dashboard.surveys.unavailable",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
