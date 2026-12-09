@@ -2651,5 +2651,41 @@
       "status_dismissed": "Imetupiliwa mbali",
       "status_all": "Hali zote"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Asante!",
+      "thankYouDescription": "Tumepokea maoni yako kuhusu {branchName}.",
+      "heading": "Ziara yako ilikuwaje?",
+      "typeLabelOptional": "Hili linahusu nini? (si lazima)",
+      "moreDisclosure": "Maelezo zaidi (si lazima)",
+      "typeLabel": "Ungependa kutueleza nini?",
+      "typePlaceholder": "Chagua moja",
+      "typeComplaint": "Malalamiko",
+      "typeSuggestion": "Pendekezo",
+      "typeCompliment": "Pongezi",
+      "typeOther": "Mengine",
+      "complaintLabel": "Ni nini hakikwenda vizuri?",
+      "complaintPlaceholder": "Tueleze kilichotokea ili timu iweze kuchunguza…",
+      "commentLabel": "Maoni (si lazima)",
+      "commentPlaceholder": "Tueleze zaidi kuhusu ziara yako…",
+      "suggestionLabel": "Tunawezaje kuboresha huduma? (si lazima)",
+      "suggestionPlaceholder": "Toa pendekezo linaloweza kutekelezwa…",
+      "adviceLabel": "Una ushauri mwingine? (si lazima)",
+      "advicePlaceholder": "Jambo lingine ambalo ungependa timu ijue…",
+      "contactDisclosure": "Toa maelezo yako ya mawasiliano (si lazima)",
+      "nameLabel": "Jina",
+      "emailLabel": "Barua pepe",
+      "phoneLabel": "Simu",
+      "continue": "Endelea",
+      "continuing": "Inaendelea…",
+      "skip": "Ruka",
+      "submitting": "Inatuma…",
+      "submit": "Tuma maoni"
+    },
+    "notFound": {
+      "title": "Kiungo hiki si halali",
+      "description": "Huenda muda wa msimbo wa kutoa maoni umeisha au msimbo umebadilishwa. Mwombe mfanyakazi akupe msimbo unaotumika au ujaribu kuchanganua tena."
+    }
   }
 }

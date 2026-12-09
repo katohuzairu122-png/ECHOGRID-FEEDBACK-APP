@@ -2651,5 +2651,41 @@
       "status_dismissed": "Ditolak",
       "status_all": "Semua status"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Terima kasih!",
+      "thankYouDescription": "Masukan Anda untuk {branchName} telah diterima.",
+      "heading": "Bagaimana kunjungan Anda?",
+      "typeLabelOptional": "Tentang apa? (opsional)",
+      "moreDisclosure": "Perincian tambahan (opsional)",
+      "typeLabel": "Apa yang ingin Anda sampaikan?",
+      "typePlaceholder": "Pilih satu",
+      "typeComplaint": "Keluhan",
+      "typeSuggestion": "Saran",
+      "typeCompliment": "Pujian",
+      "typeOther": "Lainnya",
+      "complaintLabel": "Apa yang tidak berjalan baik?",
+      "complaintPlaceholder": "Ceritakan apa yang terjadi agar tim dapat menyelidikinya…",
+      "commentLabel": "Komentar (opsional)",
+      "commentPlaceholder": "Ceritakan lebih lanjut tentang kunjungan Anda…",
+      "suggestionLabel": "Apa yang dapat kami perbaiki? (opsional)",
+      "suggestionPlaceholder": "Berikan saran yang dapat diterapkan…",
+      "adviceLabel": "Ada saran lain? (opsional)",
+      "advicePlaceholder": "Hal lain yang ingin Anda sampaikan kepada tim…",
+      "contactDisclosure": "Bagikan informasi kontak Anda (opsional)",
+      "nameLabel": "Nama",
+      "emailLabel": "Surel",
+      "phoneLabel": "Telepon",
+      "continue": "Lanjutkan",
+      "continuing": "Melanjutkan…",
+      "skip": "Lewati",
+      "submitting": "Mengirim…",
+      "submit": "Kirim masukan"
+    },
+    "notFound": {
+      "title": "Tautan ini tidak valid",
+      "description": "Kode masukan mungkin sudah kedaluwarsa atau sudah diganti. Mintalah kode yang berlaku kepada staf, atau coba pindai lagi."
+    }
   }
 }

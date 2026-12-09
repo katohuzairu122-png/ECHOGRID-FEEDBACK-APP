@@ -2651,5 +2651,41 @@
       "status_dismissed": "已驳回",
       "status_all": "全部状态"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "谢谢！",
+      "thankYouDescription": "我们已收到您对 {branchName} 的反馈。",
+      "heading": "这次到访体验怎么样？",
+      "typeLabelOptional": "您想反馈什么？（选填）",
+      "moreDisclosure": "更多细节（选填）",
+      "typeLabel": "您想分享什么？",
+      "typePlaceholder": "请选择一项",
+      "typeComplaint": "投诉",
+      "typeSuggestion": "建议",
+      "typeCompliment": "表扬",
+      "typeOther": "其他",
+      "complaintLabel": "哪里出了问题？",
+      "complaintPlaceholder": "请告诉我们发生了什么，以便团队调查…",
+      "commentLabel": "评论（选填）",
+      "commentPlaceholder": "请详细谈谈您的到访体验…",
+      "suggestionLabel": "我们可以如何改进？（选填）",
+      "suggestionPlaceholder": "请提供一条可行的建议…",
+      "adviceLabel": "还有其他建议吗？（选填）",
+      "advicePlaceholder": "还有什么想告诉团队的…",
+      "contactDisclosure": "提供您的联系方式（选填）",
+      "nameLabel": "姓名",
+      "emailLabel": "电子邮箱",
+      "phoneLabel": "电话",
+      "continue": "继续",
+      "continuing": "正在继续…",
+      "skip": "跳过",
+      "submitting": "正在提交…",
+      "submit": "提交反馈"
+    },
+    "notFound": {
+      "title": "此链接无效",
+      "description": "此反馈码可能已过期或被替换。请向工作人员索取当前有效的反馈码，或尝试重新扫描。"
+    }
   }
 }

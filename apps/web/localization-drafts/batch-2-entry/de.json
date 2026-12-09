@@ -2651,5 +2651,41 @@
       "status_dismissed": "Abgewiesen",
       "status_all": "Alle Statuswerte"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Vielen Dank!",
+      "thankYouDescription": "Ihre Rückmeldung zu {branchName} ist eingegangen.",
+      "heading": "Wie war Ihr Besuch?",
+      "typeLabelOptional": "Worum geht es? (optional)",
+      "moreDisclosure": "Weitere Angaben (optional)",
+      "typeLabel": "Was möchten Sie uns mitteilen?",
+      "typePlaceholder": "Bitte auswählen",
+      "typeComplaint": "Beschwerde",
+      "typeSuggestion": "Vorschlag",
+      "typeCompliment": "Lob",
+      "typeOther": "Sonstiges",
+      "complaintLabel": "Was ist schiefgelaufen?",
+      "complaintPlaceholder": "Schildern Sie, was passiert ist, damit das Team der Sache nachgehen kann…",
+      "commentLabel": "Anmerkungen (optional)",
+      "commentPlaceholder": "Erzählen Sie uns mehr über Ihren Besuch…",
+      "suggestionLabel": "Was können wir verbessern? (optional)",
+      "suggestionPlaceholder": "Machen Sie einen konkreten Vorschlag…",
+      "adviceLabel": "Haben Sie weitere Tipps? (optional)",
+      "advicePlaceholder": "Was Sie dem Team sonst noch mitteilen möchten…",
+      "contactDisclosure": "Kontaktdaten angeben (optional)",
+      "nameLabel": "Ihr Name",
+      "emailLabel": "E-Mail",
+      "phoneLabel": "Telefon",
+      "continue": "Weiter",
+      "continuing": "Wird fortgesetzt…",
+      "skip": "Überspringen",
+      "submitting": "Wird gesendet…",
+      "submit": "Rückmeldung senden"
+    },
+    "notFound": {
+      "title": "Dieser Link ist ungültig",
+      "description": "Der Feedbackcode ist möglicherweise abgelaufen oder wurde ersetzt. Fragen Sie das Personal nach einem aktuellen Code oder versuchen Sie, ihn erneut zu scannen."
+    }
   }
 }

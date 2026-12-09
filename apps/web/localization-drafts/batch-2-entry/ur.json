@@ -2651,5 +2651,41 @@
       "status_dismissed": "خارج کر دی گئی",
       "status_all": "تمام حیثیتیں"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "شکریہ!",
+      "thankYouDescription": "{branchName} کے لیے آپ کی رائے موصول ہو گئی ہے۔",
+      "heading": "آپ کا دورہ کیسا رہا؟",
+      "typeLabelOptional": "یہ کس بارے میں ہے؟ (اختیاری)",
+      "moreDisclosure": "مزید تفصیل (اختیاری)",
+      "typeLabel": "آپ کیا بتانا چاہیں گے؟",
+      "typePlaceholder": "ایک انتخاب کریں",
+      "typeComplaint": "شکایت",
+      "typeSuggestion": "تجویز",
+      "typeCompliment": "تعریف",
+      "typeOther": "دیگر",
+      "complaintLabel": "مسئلہ کیا ہوا؟",
+      "complaintPlaceholder": "بتائیں کیا ہوا تاکہ ٹیم اس کی جانچ کر سکے…",
+      "commentLabel": "تبصرے (اختیاری)",
+      "commentPlaceholder": "اپنے دورے کے بارے میں مزید بتائیں…",
+      "suggestionLabel": "ہم کیسے بہتر ہو سکتے ہیں؟ (اختیاری)",
+      "suggestionPlaceholder": "کوئی قابلِ عمل تجویز دیں…",
+      "adviceLabel": "کوئی اور مشورہ؟ (اختیاری)",
+      "advicePlaceholder": "کوئی اور بات جو آپ ٹیم کو بتانا چاہیں…",
+      "contactDisclosure": "اپنی رابطے کی معلومات دیں (اختیاری)",
+      "nameLabel": "نام",
+      "emailLabel": "ای میل",
+      "phoneLabel": "فون",
+      "continue": "آگے بڑھیں",
+      "continuing": "آگے بڑھ رہے ہیں…",
+      "skip": "چھوڑ دیں",
+      "submitting": "بھیج رہے ہیں…",
+      "submit": "رائے بھیجیں"
+    },
+    "notFound": {
+      "title": "یہ لنک درست نہیں ہے",
+      "description": "اس رائے کے کوڈ کی میعاد ختم ہو چکی ہو سکتی ہے یا اسے بدل دیا گیا ہوگا۔ عملے کے کسی فرد سے موجودہ کوڈ مانگیں یا دوبارہ اسکین کریں۔"
+    }
   }
 }

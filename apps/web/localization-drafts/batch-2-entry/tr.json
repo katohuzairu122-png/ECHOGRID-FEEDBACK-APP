@@ -2651,5 +2651,41 @@
       "status_dismissed": "Reddedildi",
       "status_all": "Tüm durumlar"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Teşekkürler!",
+      "thankYouDescription": "{branchName} için geri bildiriminiz alındı.",
+      "heading": "Ziyaretiniz nasıldı?",
+      "typeLabelOptional": "Konu nedir? (isteğe bağlı)",
+      "moreDisclosure": "Daha fazla ayrıntı (isteğe bağlı)",
+      "typeLabel": "Ne paylaşmak istersiniz?",
+      "typePlaceholder": "Birini seçin",
+      "typeComplaint": "Şikâyet",
+      "typeSuggestion": "Öneri",
+      "typeCompliment": "Övgü",
+      "typeOther": "Diğer",
+      "complaintLabel": "Ne ters gitti?",
+      "complaintPlaceholder": "Ekibin inceleyebilmesi için neler olduğunu anlatın…",
+      "commentLabel": "Yorumlar (isteğe bağlı)",
+      "commentPlaceholder": "Ziyaretiniz hakkında biraz daha bilgi verin…",
+      "suggestionLabel": "Nasıl daha iyi olabiliriz? (isteğe bağlı)",
+      "suggestionPlaceholder": "Uygulanabilir bir öneri paylaşın…",
+      "adviceLabel": "Başka tavsiyeniz var mı? (isteğe bağlı)",
+      "advicePlaceholder": "Ekibin bilmesini istediğiniz başka bir şey…",
+      "contactDisclosure": "İletişim bilgilerinizi paylaşın (isteğe bağlı)",
+      "nameLabel": "Ad",
+      "emailLabel": "E-posta",
+      "phoneLabel": "Telefon",
+      "continue": "Devam et",
+      "continuing": "Devam ediliyor…",
+      "skip": "Atla",
+      "submitting": "Gönderiliyor…",
+      "submit": "Geri bildirim gönder"
+    },
+    "notFound": {
+      "title": "Bu bağlantı geçerli değil",
+      "description": "Geri bildirim kodunun süresi dolmuş veya kod değiştirilmiş olabilir. Bir çalışandan güncel kodu isteyin ya da yeniden taramayı deneyin."
+    }
   }
 }

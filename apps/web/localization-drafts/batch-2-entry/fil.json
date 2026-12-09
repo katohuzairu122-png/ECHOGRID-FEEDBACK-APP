@@ -2651,5 +2651,41 @@
       "status_dismissed": "Ibinasura",
       "status_all": "Lahat ng katayuan"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Salamat!",
+      "thankYouDescription": "Natanggap na ang puna mo para sa {branchName}.",
+      "heading": "Kumusta ang pagbisita mo?",
+      "typeLabelOptional": "Tungkol saan ito? (opsyonal)",
+      "moreDisclosure": "Higit pang detalye (opsyonal)",
+      "typeLabel": "Ano ang gusto mong ibahagi?",
+      "typePlaceholder": "Pumili ng isa",
+      "typeComplaint": "Reklamo",
+      "typeSuggestion": "Mungkahi",
+      "typeCompliment": "Papuri",
+      "typeOther": "Iba pa",
+      "complaintLabel": "Ano ang naging problema?",
+      "complaintPlaceholder": "Ikuwento ang nangyari para masuri ito ng team…",
+      "commentLabel": "Mga komento (opsyonal)",
+      "commentPlaceholder": "Sabihin pa sa amin ang tungkol sa pagbisita mo…",
+      "suggestionLabel": "Paano pa namin mapapabuti ang serbisyo? (opsyonal)",
+      "suggestionPlaceholder": "Magbahagi ng mungkahing puwedeng gawin…",
+      "adviceLabel": "May iba ka pang payo? (opsyonal)",
+      "advicePlaceholder": "May iba ka pa bang gustong ipaalam sa team?…",
+      "contactDisclosure": "Ibigay ang impormasyon sa pakikipag-ugnayan (opsyonal)",
+      "nameLabel": "Pangalan",
+      "emailLabel": "Email address",
+      "phoneLabel": "Telepono",
+      "continue": "Magpatuloy",
+      "continuing": "Nagpapatuloy…",
+      "skip": "Laktawan",
+      "submitting": "Isinusumite…",
+      "submit": "Isumite ang puna"
+    },
+    "notFound": {
+      "title": "Hindi wasto ang link na ito",
+      "description": "Maaaring nag-expire na o napalitan ang code para sa puna. Humingi ng kasalukuyang code sa isang kawani o subukang i-scan ulit."
+    }
   }
 }

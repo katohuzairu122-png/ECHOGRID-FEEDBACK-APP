@@ -2651,5 +2651,41 @@
       "status_dismissed": "Rejeitada",
       "status_all": "Todas as situações"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Obrigado!",
+      "thankYouDescription": "Recebemos seu feedback sobre {branchName}.",
+      "heading": "Como foi sua visita?",
+      "typeLabelOptional": "Qual é o assunto? (opcional)",
+      "moreDisclosure": "Mais detalhes (opcional)",
+      "typeLabel": "O que você gostaria de compartilhar?",
+      "typePlaceholder": "Selecione uma opção",
+      "typeComplaint": "Reclamação",
+      "typeSuggestion": "Sugestão",
+      "typeCompliment": "Elogio",
+      "typeOther": "Outro",
+      "complaintLabel": "O que deu errado?",
+      "complaintPlaceholder": "Conte o que aconteceu para a equipe poder investigar…",
+      "commentLabel": "Comentários (opcional)",
+      "commentPlaceholder": "Conte mais sobre sua visita…",
+      "suggestionLabel": "Como podemos melhorar? (opcional)",
+      "suggestionPlaceholder": "Compartilhe uma sugestão prática…",
+      "adviceLabel": "Mais algum conselho? (opcional)",
+      "advicePlaceholder": "Algo mais que você gostaria que a equipe soubesse…",
+      "contactDisclosure": "Informe seus dados de contato (opcional)",
+      "nameLabel": "Nome",
+      "emailLabel": "Endereço de e-mail",
+      "phoneLabel": "Telefone",
+      "continue": "Continuar",
+      "continuing": "Continuando…",
+      "skip": "Pular",
+      "submitting": "Enviando…",
+      "submit": "Enviar feedback"
+    },
+    "notFound": {
+      "title": "Este link não é válido",
+      "description": "O código de feedback pode ter expirado ou sido substituído. Peça um código atualizado a alguém da equipe ou tente escanear novamente."
+    }
   }
 }

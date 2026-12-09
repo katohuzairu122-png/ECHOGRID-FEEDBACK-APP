@@ -77,6 +77,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['feedback.submit.thankYouDescription', 'branchName'],
   ['loyalty.programmes.activation.replaces', 'name'],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
@@ -393,7 +394,7 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const scoped = { common: {
+  const scoped = { feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
   }, auth: {
@@ -792,6 +793,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.programmes.history, 'loyalty.programmes.history', 'data-loyalty-programme-history-copy', draft.loyalty.programmes.history.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.programmes.form, 'loyalty.programmes.form', 'data-loyalty-programme-form-copy', draft.loyalty.programmes.form.chooseReward, locale)}
       <hr>${renderReviewCopy(draft.loyalty.programmes.templates, 'loyalty.programmes.templates', 'data-loyalty-programme-template-copy', draft.loyalty.programmes.templates.title, locale)}
+      <hr>${renderReviewCopy(draft.feedback, 'feedback', 'data-public-feedback-copy', draft.feedback.submit.heading, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

@@ -2651,5 +2651,41 @@
       "status_dismissed": "Kugobeddwa",
       "status_all": "Embeera zonna"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "Webale!",
+      "thankYouDescription": "Tufunye endowooza yo ku {branchName}.",
+      "heading": "Okukyalira kwo kwabadde kutya?",
+      "typeLabelOptional": "Kino kikwata ku ki? (si kya buwaze)",
+      "moreDisclosure": "Ebisingawo (si bya buwaze)",
+      "typeLabel": "Kiki ky'oyagala okututegeeza?",
+      "typePlaceholder": "Londako kimu",
+      "typeComplaint": "Okwemulugunya",
+      "typeSuggestion": "Ekirowoozo",
+      "typeCompliment": "Okusiima",
+      "typeOther": "Ebirala",
+      "complaintLabel": "Kiki ekyagenze obubi?",
+      "complaintPlaceholder": "Tutegeeze ekyabaddewo abakozi basobole okukinoonyerezaako…",
+      "commentLabel": "Endowooza (si za buwaze)",
+      "commentPlaceholder": "Tutegeeze ebisingawo ku kukyalira kwo…",
+      "suggestionLabel": "Tuyinza tutya okulongoosa empeereza? (si kya buwaze)",
+      "suggestionPlaceholder": "Tuwa ekirowoozo kye tusobola okukolerako…",
+      "adviceLabel": "Olina amagezi amalala? (si kya buwaze)",
+      "advicePlaceholder": "Ekirala ky'oyagala abakozi bamanye…",
+      "contactDisclosure": "Tuwa ebikukwatako bye tuyinza okukozesa okukutuukirira (si bya buwaze)",
+      "nameLabel": "Erinnya",
+      "emailLabel": "Emeyiro",
+      "phoneLabel": "Essimu",
+      "continue": "Weeyongereyo",
+      "continuing": "Kyeyongerayo…",
+      "skip": "Buuka",
+      "submitting": "Kisindikibwa…",
+      "submit": "Sindika endowooza"
+    },
+    "notFound": {
+      "title": "Akakwata kano tekakola",
+      "description": "Koodi eno ey'okuwa endowooza eyinza okuba ng'eweddeko oba nga baagikyusa. Saba omukozi akuwe koodi ekola kati, oba ogezeeko okugikebera ne kamera nate."
+    }
   }
 }

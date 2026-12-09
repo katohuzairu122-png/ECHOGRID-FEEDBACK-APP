@@ -2651,5 +2651,41 @@
       "status_dismissed": "খারিজ হয়েছে",
       "status_all": "সব অবস্থা"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "ধন্যবাদ!",
+      "thankYouDescription": "{branchName}-এর জন্য আপনার মতামত পেয়েছি।",
+      "heading": "আপনার ভিজিট কেমন ছিল?",
+      "typeLabelOptional": "এটি কী বিষয়ে? (ঐচ্ছিক)",
+      "moreDisclosure": "আরও বিবরণ (ঐচ্ছিক)",
+      "typeLabel": "আপনি কী জানাতে চান?",
+      "typePlaceholder": "একটি বেছে নিন",
+      "typeComplaint": "অভিযোগ",
+      "typeSuggestion": "পরামর্শ",
+      "typeCompliment": "প্রশংসা",
+      "typeOther": "অন্যান্য",
+      "complaintLabel": "কী সমস্যা হয়েছিল?",
+      "complaintPlaceholder": "কী ঘটেছে বলুন, যাতে টিম বিষয়টি তদন্ত করতে পারে…",
+      "commentLabel": "মন্তব্য (ঐচ্ছিক)",
+      "commentPlaceholder": "আপনার ভিজিট সম্পর্কে আরও বলুন…",
+      "suggestionLabel": "আমরা কীভাবে আরও ভালো করতে পারি? (ঐচ্ছিক)",
+      "suggestionPlaceholder": "একটি বাস্তবসম্মত পরামর্শ দিন…",
+      "adviceLabel": "আর কোনো পরামর্শ? (ঐচ্ছিক)",
+      "advicePlaceholder": "টিমকে আর কিছু জানাতে চাইলে লিখুন…",
+      "contactDisclosure": "যোগাযোগের তথ্য দিন (ঐচ্ছিক)",
+      "nameLabel": "নাম",
+      "emailLabel": "ইমেইল",
+      "phoneLabel": "ফোন",
+      "continue": "এগিয়ে যান",
+      "continuing": "এগিয়ে যাচ্ছে…",
+      "skip": "বাদ দিন",
+      "submitting": "জমা হচ্ছে…",
+      "submit": "মতামত জমা দিন"
+    },
+    "notFound": {
+      "title": "লিংকটি বৈধ নয়",
+      "description": "মতামত দেওয়ার এই কোডটির মেয়াদ শেষ হয়ে থাকতে পারে বা এটি বদলানো হয়েছে। কোনো কর্মীর কাছে বর্তমান কোডটি চান, অথবা আবার স্ক্যান করুন।"
+    }
   }
 }

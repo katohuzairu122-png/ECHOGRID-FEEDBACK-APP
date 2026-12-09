@@ -2651,5 +2651,41 @@
       "status_dismissed": "खारिज की गई",
       "status_all": "सभी स्थितियाँ"
     }
+  },
+  "feedback": {
+    "submit": {
+      "thankYouTitle": "धन्यवाद!",
+      "thankYouDescription": "{branchName} के लिए आपकी प्रतिक्रिया मिल गई है।",
+      "heading": "आपकी विज़िट कैसी रही?",
+      "typeLabelOptional": "यह किस बारे में है? (वैकल्पिक)",
+      "moreDisclosure": "और जानकारी (वैकल्पिक)",
+      "typeLabel": "आप क्या साझा करना चाहेंगे?",
+      "typePlaceholder": "एक विकल्प चुनें",
+      "typeComplaint": "शिकायत",
+      "typeSuggestion": "सुझाव",
+      "typeCompliment": "तारीफ़",
+      "typeOther": "अन्य",
+      "complaintLabel": "क्या गड़बड़ी हुई?",
+      "complaintPlaceholder": "बताएँ क्या हुआ, ताकि टीम जाँच कर सके…",
+      "commentLabel": "टिप्पणियाँ (वैकल्पिक)",
+      "commentPlaceholder": "अपनी विज़िट के बारे में और बताएँ…",
+      "suggestionLabel": "हम कैसे सुधार कर सकते हैं? (वैकल्पिक)",
+      "suggestionPlaceholder": "कोई व्यावहारिक सुझाव दें…",
+      "adviceLabel": "कोई और सलाह? (वैकल्पिक)",
+      "advicePlaceholder": "कुछ और जो आप टीम को बताना चाहें…",
+      "contactDisclosure": "अपनी संपर्क जानकारी साझा करें (वैकल्पिक)",
+      "nameLabel": "नाम",
+      "emailLabel": "ईमेल",
+      "phoneLabel": "फ़ोन",
+      "continue": "आगे बढ़ें",
+      "continuing": "आगे बढ़ रहे हैं…",
+      "skip": "छोड़ें",
+      "submitting": "भेज रहे हैं…",
+      "submit": "प्रतिक्रिया भेजें"
+    },
+    "notFound": {
+      "title": "यह लिंक मान्य नहीं है",
+      "description": "इस प्रतिक्रिया कोड की अवधि समाप्त हो गई हो सकती है या इसकी जगह नया कोड आ गया होगा। किसी कर्मचारी से मौजूदा कोड माँगें या दोबारा स्कैन करें।"
+    }
   }
 }
