@@ -219,5 +219,22 @@
         "survey_participation": "Research participation"
       }
     }
+  },
+  "joinDisclosure": {
+    "title": "Before you join",
+    "business": "Business",
+    "programme": "Loyalty programme",
+    "programmeVersion": "Programme, version {version}",
+    "noProgramme": "No active loyalty programme is set up yet.",
+    "expiry": "Stamp expiry",
+    "expiryNever": "Stamps do not expire.",
+    "expiryDays": "Stamps expire after {days} days.",
+    "documents": "Documents",
+    "termsVersion": "Terms of Service, version {version}",
+    "privacyVersion": "Privacy Policy, version {version}",
+    "errors": {
+      "required": "Review the programme details before joining.",
+      "stale": "The programme details changed. Review them and try again."
+    }
   }
 }

@@ -9,6 +9,7 @@ import { loadMessages } from '@/i18n/load-messages';
 import { getLocaleOverride } from '@/lib/customer-language';
 import { LanguageSelector } from '@/components/language-selector';
 import { formats } from '@/i18n/formats';
+import { loadJoinDisclosure } from '@/lib/legal/join-disclosure';
 import { InvitePanel } from './invite-panel';
 
 export const dynamic = 'force-dynamic';
@@ -38,6 +39,8 @@ export default async function LoyaltyInvitePage({ params }: { params: Promise<{ 
 
   if (preview?.status === 'already_member') redirect('/loyalty/dashboard/qr');
 
+  // LEGAL-CENTER-01E: the programme disclosure for a joinable invitation; null (and the screen unchanged) while the API gate is off.
+  const disclosure = preview?.status === 'ready' ? await loadJoinDisclosure({ inviteToken: token }, `/loyalty/invite/${token}`) : null;
   const locale = resolveSupportedLocale(await getLocaleOverride());
   const messages = await loadMessages(locale);
   return (
@@ -45,7 +48,7 @@ export default async function LoyaltyInvitePage({ params }: { params: Promise<{ 
       <div className="mx-auto flex w-full max-w-2xl justify-end px-4 pt-4">
         <LanguageSelector className="w-40" />
       </div>
-      <InvitePanel token={token} signedIn={signedIn} preview={preview} invalid={invalid} />
+      <InvitePanel token={token} signedIn={signedIn} preview={preview} invalid={invalid} disclosure={disclosure} />
     </NextIntlClientProvider>
   );
 }

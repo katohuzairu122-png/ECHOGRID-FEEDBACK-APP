@@ -18,6 +18,12 @@ const ui = (over: Partial<Parameters<typeof InvitePanel>[0]> = {}) => (
   <InvitePanel token={TOKEN} signedIn preview={preview()} invalid={false} {...over} />
 );
 
+const DISCLOSURE = {
+  active: true as const, business: { id: 'biz-1', name: 'Echo Cafe' }, digest: 'b'.repeat(64),
+  terms: { termsVersionId: '11111111-1111-4111-8111-111111111111', termsVersionNo: 2, privacyVersionId: '22222222-2222-4222-8222-222222222222', privacyVersionNo: 1 },
+  programme: { type: 'LP-03', version: 1, legacy: false, expiryDays: null, rewardNames: {}, view: { kind: 'points' as const, type: 'LP-03' as const } },
+};
+
 beforeEach(() => vi.clearAllMocks());
 
 describe('customer invitation page (CASHIER-AUTH-02D)', () => {
@@ -96,5 +102,28 @@ describe('customer invitation page (CASHIER-AUTH-02D)', () => {
     await user.click(screen.getByRole('button', { name: 'Join' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong. Please try again.');
     expect(screen.queryByText(/kaboom/)).not.toBeInTheDocument();
+  });
+
+  it('LEGAL-CENTER-01E: shows the programme disclosure, sends its digest with the consent, and reloads when it is stale', async () => {
+    const user = userEvent.setup();
+    m.join.mockResolvedValue({ error: 'changed', code: 'JOIN_DISCLOSURE_STALE' });
+    render(ui({ disclosure: DISCLOSURE }));
+    expect(screen.getByTestId('join-disclosure')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Terms of Service, version 2' })).toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Join' }));
+    expect(m.join).toHaveBeenCalledWith(TOKEN, true, 'b'.repeat(64));
+    expect(await screen.findByText('The programme details changed. Review them and try again.')).toBeInTheDocument();
+    expect(m.navigate).toHaveBeenCalledWith(`/loyalty/invite/${TOKEN}`);
+  });
+
+  it('LEGAL-CENTER-01E: without a disclosure (gate off) the screen and the call are exactly as before', async () => {
+    const user = userEvent.setup();
+    m.join.mockResolvedValue({ account: { id: 'a', businessId: 'biz-1', points: 0 } });
+    render(ui());
+    expect(screen.queryByTestId('join-disclosure')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox'));
+    await user.click(screen.getByRole('button', { name: 'Join' }));
+    expect(m.join).toHaveBeenCalledWith(TOKEN, true);
   });
 });

@@ -219,5 +219,22 @@
         "survey_participation": "Participación en investigación"
       }
     }
+  },
+  "joinDisclosure": {
+    "title": "Antes de unirte",
+    "business": "Negocio",
+    "programme": "Programa de fidelidad",
+    "programmeVersion": "Programa, versión {version}",
+    "noProgramme": "Todavía no hay un programa de fidelidad activo.",
+    "expiry": "Caducidad de los sellos",
+    "expiryNever": "Los sellos no caducan.",
+    "expiryDays": "Los sellos caducan después de {days} días.",
+    "documents": "Documentos",
+    "termsVersion": "Términos de servicio, versión {version}",
+    "privacyVersion": "Política de privacidad, versión {version}",
+    "errors": {
+      "required": "Revisa los detalles del programa antes de unirte.",
+      "stale": "Los detalles del programa cambiaron. Revísalos e inténtalo de nuevo."
+    }
   }
 }

@@ -1532,5 +1532,18 @@
   "legal.privacyCenter.history.purposes.marketing": "Business marketing ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Loyalty permission",
   "legal.privacyCenter.history.purposes.community_membership": "Community membership",
-  "legal.privacyCenter.history.purposes.survey_participation": "Research participation"
+  "legal.privacyCenter.history.purposes.survey_participation": "Research participation",
+  "legal.joinDisclosure.title": "Before you join",
+  "legal.joinDisclosure.business": "Business",
+  "legal.joinDisclosure.programme": "Loyalty programme",
+  "legal.joinDisclosure.programmeVersion": "Programme, version {version}",
+  "legal.joinDisclosure.noProgramme": "No active loyalty programme is set up yet.",
+  "legal.joinDisclosure.expiry": "Stamp expiry",
+  "legal.joinDisclosure.expiryNever": "Stamps do not expire.",
+  "legal.joinDisclosure.expiryDays": "Stamps expire after {days} days.",
+  "legal.joinDisclosure.documents": "Documents",
+  "legal.joinDisclosure.termsVersion": "Terms of Service, version {version}",
+  "legal.joinDisclosure.privacyVersion": "Privacy Policy, version {version}",
+  "legal.joinDisclosure.errors.required": "Review the programme details before joining.",
+  "legal.joinDisclosure.errors.stale": "The programme details changed. Review them and try again."
 }
