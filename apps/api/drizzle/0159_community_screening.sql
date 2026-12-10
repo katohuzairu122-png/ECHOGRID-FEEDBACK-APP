@@ -73,3 +73,7 @@ CREATE TRIGGER community_screening_decisions_no_truncate BEFORE TRUNCATE ON comm
 ALTER TABLE community_screening_policies ENABLE ALWAYS TRIGGER community_screening_policy_guard_trg;
 --> statement-breakpoint
 ALTER TABLE community_screening_decisions ENABLE ALWAYS TRIGGER community_screening_decision_append_only_trg;
+--> statement-breakpoint
+ALTER TABLE community_screening_policies ENABLE ALWAYS TRIGGER community_screening_policies_no_truncate;
+--> statement-breakpoint
+ALTER TABLE community_screening_decisions ENABLE ALWAYS TRIGGER community_screening_decisions_no_truncate;
