@@ -45,6 +45,7 @@ import { customerLanguageRoutes } from './customer-language/customer-language.ro
 import { customerProfileRoutes } from './customer-profile/customer-profile.routes';
 import { businessAppearanceRoutes } from './business-appearance/business-appearance.routes';
 import { customerIdentityLinkRoutes, staffIdentityLinkRoutes } from './identity-links/identity-link.routes';
+import { privacyCenterRoutes } from './privacy/privacy-center.routes';
 import { consentRoutes } from './consent/consent.routes';
 import { loyaltyRoutes } from './loyalty/loyalty.routes';
 import { cardDesignRoutes } from './loyalty/card-design/card-design.routes';
@@ -256,6 +257,8 @@ api.route('/business-verification', businessVerificationRoutes);
 api.route('/customer-identity-links', customerIdentityLinkRoutes);
 api.route('/identity-links', staffIdentityLinkRoutes);
 api.route('/consents', consentRoutes);
+// LEGAL-CENTER-01H: customer Privacy and Consent Preferences. Generic 404 unless PRIVACY_CENTER_ENABLED === 'true'; needs migration 0158 for request intake.
+api.route('/privacy-center', privacyCenterRoutes);
 // Customer subtrees must precede staff wildcard middleware at the parent.
 // Hono runs matching middleware in registration order; /loyalty/* also
 // matches /loyalty/me/* and must not verify customer JWTs as staff.

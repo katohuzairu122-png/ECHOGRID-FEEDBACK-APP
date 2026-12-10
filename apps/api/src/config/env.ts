@@ -301,6 +301,8 @@ export interface Bindings {
   LEGAL_ACCEPTANCE_ENABLED?: string | undefined;
   /** LEGAL-CENTER-01G: server-side gate for version-bound Business Services Agreement acceptance at business creation. Anything but "true" leaves business creation unchanged. Not set in wrangler.toml; activation is the Owner's decision. Needs migration 0157. */
   BUSINESS_AGREEMENT_ENABLED?: string | undefined;
+  /** LEGAL-CENTER-01H: customer Privacy and Consent Preferences. Disabled (generic 404) unless exactly "true". Needs migration 0158 for the request pathways. Not set in wrangler.toml; activation is the Owner's decision. */
+  PRIVACY_CENTER_ENABLED?: string | undefined;
   /** NETWORK-01: Network Feed feature flag. Disabled unless exactly "true". Not set in wrangler.toml. */
   NETWORK_FEED_ENABLED?: string;
   /** TSH-03: Tentaship Shuffle control. Disabled unless exactly "true" (independent of Badges, Drops and Community). Not set in wrangler.toml. */
