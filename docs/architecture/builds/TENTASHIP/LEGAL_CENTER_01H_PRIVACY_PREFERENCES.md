@@ -39,7 +39,7 @@ Gate `PRIVACY_CENTER_ENABLED` (API and web; exactly `true`, else the API answers
 ## Design decisions
 - Rights pathways: access, correction, portability, objection and restriction are manual intake only (there is no operator console or fulfilment workflow in this block). Correction also links to the profile editor; deletion reuses the existing flow. Withdrawal is the immediate controls above.
 - `privacy_requests` (migration 0086) is erasure-only (`kind='erasure'` check), so it was not widened.
-- Translations: en/fr/es/ar under `loyalty.customer.privacyCenter` (the `loyalty` namespace is outside the 12-locale offline-draft gate). Non-English text carries a visible notice that the wording is not legally reviewed. No translation is treated as approved legal language.
+- Translations: en/fr/es/ar under `legal.privacyCenter` (92 keys). The repository's i18n gate requires complete 12-locale offline drafts for every English key, so 01H adds AI-assisted drafts for hi, ur, fil, bn, sw, lg, tr, de, pt, ru, id and zh-Hans (`localization-drafts/batch-2-claude/batches/b6f.json`; none approved, none published or selectable, native/legal review pending). Non-English pages carry a visible notice that the wording is not legally reviewed; English governs. No translation is treated as approved legal language.
 
 ## Verification
 See the completion report for the exact commands and results.

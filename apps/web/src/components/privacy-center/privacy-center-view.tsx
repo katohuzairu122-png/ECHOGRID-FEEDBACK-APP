@@ -11,7 +11,7 @@ import {
 import { PRIVACY_REQUEST_KINDS, formatDay, type HistoryEntry, type PrivacyCenterData } from '@/lib/privacy-center';
 
 const initial: PrivacyActionState = {};
-const T = 'loyalty.customer.privacyCenter';
+const T = 'legal.privacyCenter';
 
 /** Confirmation or failure of the LAST action, announced politely. Shows success only when the API confirmed it (the action returns `ok`). */
 function Outcome({ state, okKey }: { state: PrivacyActionState; okKey: string }) {

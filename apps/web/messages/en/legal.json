@@ -103,5 +103,121 @@
     "awaiting": "B2B participation terms are published in the Legal Center (version {version}) but are not yet open for acceptance. B2B participation is not available yet.",
     "available": "B2B participation terms (version {version}, effective {date}) are open for acceptance.",
     "different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown in the acceptance step."
+  },
+  "privacyCenter": {
+    "title": "Privacy and consent preferences",
+    "intro": "See what you have agreed to, change the choices that are optional, and make privacy requests. Each choice is separate: changing one does not change the others.",
+    "translationNotice": "This page may be shown in a translation that has not been legally reviewed. The English text governs.",
+    "unavailable": "Your preferences could not be loaded right now. Nothing was changed. Please try again later.",
+    "required": {
+      "title": "Required acknowledgments",
+      "note": "These are records of agreements and notices, not optional choices. They cannot be switched off here.",
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy (presented to you)",
+      "none": "No record yet.",
+      "recorded": "Version {version}, recorded {date}"
+    },
+    "optional": {
+      "title": "Optional choices",
+      "platformMarketing": "Promotional messages from Tentaship",
+      "platformMarketingHelp": "Optional. You do not need it to use Tentaship. Changing it does not affect your account, loyalty memberships or Community membership.",
+      "granted": "You agreed on {date}.",
+      "withdrawn": "Withdrawn on {date}.",
+      "none": "No choice recorded.",
+      "agree": "Agree",
+      "withdraw": "Withdraw",
+      "saved": "Your choice was saved.",
+      "stale": "Your preferences changed elsewhere. The page now shows the current setting.",
+      "failed": "Your choice could not be saved. Nothing was changed."
+    },
+    "business": {
+      "title": "Marketing from businesses",
+      "off": "Marketing messages from businesses are not available yet. No such choices can be made now.",
+      "empty": "You have not made any marketing choices for a business.",
+      "help": "Each business and channel is separate. Withdrawing one does not end your membership.",
+      "granted": "Agreed",
+      "withdrawn": "Withdrawn",
+      "withdraw": "Withdraw",
+      "channel": {
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      }
+    },
+    "community": {
+      "title": "Community visibility",
+      "help": "Whether other Community members can find your profile.",
+      "visible": "Your profile can be found by other members.",
+      "hidden": "Your profile is hidden from other members.",
+      "noProfile": "You have no Community profile.",
+      "hide": "Hide my profile",
+      "manage": "Manage Community and profile",
+      "hiddenSaved": "Your profile is now hidden."
+    },
+    "loyalty": {
+      "title": "Business loyalty permissions",
+      "help": "Withdrawing a permission ends your loyalty membership with that business. Your points are kept.",
+      "empty": "You have no active loyalty permissions.",
+      "withdraw": "Withdraw and leave",
+      "confirm": "Confirm: leave {business}",
+      "left": "Permission withdrawn.",
+      "unknownBusiness": "this business"
+    },
+    "tracking": {
+      "title": "Cookies and tracking",
+      "body": "Tentaship uses only essential cookies, which keep you signed in and secure. It does not use advertising or third-party tracking, so there is nothing optional to switch on or off. If that ever changes, a real choice will appear here first.",
+      "policy": "Read the Cookie Policy"
+    },
+    "rights": {
+      "title": "Your privacy rights",
+      "help": "Choose a request. Requests other than deletion are handled manually: this page only shows a request as completed once that is recorded.",
+      "access": "Access to my information",
+      "correction": "Correct my information",
+      "portability": "Export my information",
+      "objection": "Object to processing",
+      "restriction": "Restrict processing",
+      "details": "Details (optional)",
+      "send": "Send request",
+      "received": "Request {ref} received. It will be handled manually.",
+      "open": "You already have an open request of this type.",
+      "failed": "Your request could not be sent. Nothing was recorded.",
+      "myRequests": "Your requests",
+      "noRequests": "No requests yet.",
+      "cancel": "Cancel request",
+      "cancelled": "Request cancelled.",
+      "deletion": "Delete my account",
+      "deletionHelp": "Account deletion has its own steps, including a waiting period during which you can restore your account.",
+      "editProfile": "Edit my profile information",
+      "state": {
+        "received": "Received",
+        "in_progress": "In progress",
+        "completed": "Completed",
+        "declined": "Declined",
+        "cancelled": "Cancelled"
+      }
+    },
+    "history": {
+      "title": "Your consent history",
+      "empty": "No records yet.",
+      "purpose": "Record",
+      "status": "Status",
+      "version": "Version",
+      "date": "Date",
+      "active": "Active",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "used": "Used",
+      "on": "Recorded {date}",
+      "ended": "ended {date}",
+      "purposes": {
+        "terms_acceptance": "Terms of Service acknowledgment",
+        "privacy_notice_presented": "Privacy Policy presented",
+        "platform_marketing": "Tentaship promotional messages",
+        "marketing": "Business marketing ({channel})",
+        "join_loyalty": "Loyalty permission",
+        "community_membership": "Community membership",
+        "survey_participation": "Research participation"
+      }
+    }
   }
 }

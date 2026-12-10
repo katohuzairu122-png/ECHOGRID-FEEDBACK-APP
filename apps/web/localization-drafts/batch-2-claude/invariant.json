@@ -203,5 +203,21 @@
  },
  "platform.verification.entity.nonprofit": {
   "fil": "Non-profit"
+ },
+ "legal.privacyCenter.business.channel.sms": "SMS",
+ "legal.privacyCenter.business.channel.whatsapp": "WhatsApp",
+ "legal.privacyCenter.business.channel.email": {
+  "fil": "Email",
+  "lg": "Email"
+ },
+ "legal.privacyCenter.rights.details": {
+  "de": "Details (optional)"
+ },
+ "legal.privacyCenter.history.status": {
+  "de": "Status",
+  "id": "Status"
+ },
+ "legal.privacyCenter.history.version": {
+  "de": "Version"
  }
 }

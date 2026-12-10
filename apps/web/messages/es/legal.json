@@ -103,5 +103,121 @@
     "awaiting": "Las condiciones de participación B2B están publicadas en el Centro legal (versión {version}), pero aún no están abiertas a la aceptación. La participación B2B aún no está disponible.",
     "available": "Las condiciones de participación B2B (versión {version}, vigentes desde {date}) están abiertas a la aceptación.",
     "different": "El Centro legal muestra actualmente la versión {version}, que no es el texto abierto a la aceptación. El texto que usted acepta es el que se muestra en el paso de aceptación."
+  },
+  "privacyCenter": {
+    "title": "Preferencias de privacidad y consentimiento",
+    "intro": "Consulte lo que ha aceptado, cambie las opciones voluntarias y envíe solicitudes de privacidad. Cada opción es independiente: cambiar una no cambia las demás.",
+    "translationNotice": "Esta página puede mostrarse en una traducción que no ha sido revisada legalmente. Prevalece el texto en inglés.",
+    "unavailable": "No se pudieron cargar sus preferencias en este momento. No se cambió nada. Inténtelo de nuevo más tarde.",
+    "required": {
+      "title": "Reconocimientos obligatorios",
+      "note": "Son registros de acuerdos y avisos, no opciones voluntarias. No se pueden desactivar aquí.",
+      "terms": "Términos del servicio",
+      "privacy": "Política de privacidad (presentada)",
+      "none": "Aún no hay registro.",
+      "recorded": "Versión {version}, registrada el {date}"
+    },
+    "optional": {
+      "title": "Opciones voluntarias",
+      "platformMarketing": "Mensajes promocionales de Tentaship",
+      "platformMarketingHelp": "Voluntario. No lo necesita para usar Tentaship. Cambiarlo no afecta su cuenta, sus membresías de fidelidad ni su membresía de la Comunidad.",
+      "granted": "Aceptó el {date}.",
+      "withdrawn": "Retirado el {date}.",
+      "none": "No hay ninguna elección registrada.",
+      "agree": "Aceptar",
+      "withdraw": "Retirar",
+      "saved": "Su elección se guardó.",
+      "stale": "Sus preferencias cambiaron en otro lugar. La página ahora muestra el ajuste actual.",
+      "failed": "No se pudo guardar su elección. No se cambió nada."
+    },
+    "business": {
+      "title": "Marketing de negocios",
+      "off": "Los mensajes de marketing de negocios aún no están disponibles. Por ahora no se pueden hacer estas elecciones.",
+      "empty": "No ha hecho ninguna elección de marketing para un negocio.",
+      "help": "Cada negocio y cada canal son independientes. Retirar uno no pone fin a su membresía.",
+      "granted": "Aceptado",
+      "withdrawn": "Retirado",
+      "withdraw": "Retirar",
+      "channel": {
+        "email": "Correo electrónico",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      }
+    },
+    "community": {
+      "title": "Visibilidad en la Comunidad",
+      "help": "Si otros miembros de la Comunidad pueden encontrar su perfil.",
+      "visible": "Otros miembros pueden encontrar su perfil.",
+      "hidden": "Su perfil está oculto para otros miembros.",
+      "noProfile": "No tiene un perfil de la Comunidad.",
+      "hide": "Ocultar mi perfil",
+      "manage": "Gestionar la Comunidad y el perfil",
+      "hiddenSaved": "Su perfil ahora está oculto."
+    },
+    "loyalty": {
+      "title": "Permisos de fidelidad por negocio",
+      "help": "Retirar un permiso pone fin a su membresía de fidelidad con ese negocio. Sus puntos se conservan.",
+      "empty": "No tiene permisos de fidelidad activos.",
+      "withdraw": "Retirar y salir",
+      "confirm": "Confirmar: salir de {business}",
+      "left": "Permiso retirado.",
+      "unknownBusiness": "este negocio"
+    },
+    "tracking": {
+      "title": "Cookies y seguimiento",
+      "body": "Tentaship solo usa cookies esenciales, que mantienen su sesión iniciada y segura. No usa publicidad ni seguimiento de terceros, así que no hay nada opcional que activar o desactivar. Si eso cambia, aparecerá primero aquí una opción real.",
+      "policy": "Leer la política de cookies"
+    },
+    "rights": {
+      "title": "Sus derechos de privacidad",
+      "help": "Elija una solicitud. Salvo la eliminación, las solicitudes se gestionan manualmente: esta página solo muestra una solicitud como completada cuando así se registra.",
+      "access": "Acceso a mi información",
+      "correction": "Corregir mi información",
+      "portability": "Exportar mi información",
+      "objection": "Oponerme al tratamiento",
+      "restriction": "Restringir el tratamiento",
+      "details": "Detalles (opcional)",
+      "send": "Enviar solicitud",
+      "received": "Solicitud {ref} recibida. Se gestionará manualmente.",
+      "open": "Ya tiene una solicitud abierta de este tipo.",
+      "failed": "No se pudo enviar su solicitud. No se registró nada.",
+      "myRequests": "Sus solicitudes",
+      "noRequests": "Aún no hay solicitudes.",
+      "cancel": "Cancelar solicitud",
+      "cancelled": "Solicitud cancelada.",
+      "deletion": "Eliminar mi cuenta",
+      "deletionHelp": "La eliminación de la cuenta tiene sus propios pasos, incluido un plazo durante el cual puede restaurarla.",
+      "editProfile": "Editar la información de mi perfil",
+      "state": {
+        "received": "Recibida",
+        "in_progress": "En curso",
+        "completed": "Completada",
+        "declined": "Rechazada",
+        "cancelled": "Cancelada"
+      }
+    },
+    "history": {
+      "title": "Su historial de consentimiento",
+      "empty": "Aún no hay registros.",
+      "purpose": "Registro",
+      "status": "Estado",
+      "version": "Versión",
+      "date": "Fecha",
+      "active": "Activo",
+      "withdrawn": "Retirado",
+      "expired": "Vencido",
+      "used": "Utilizado",
+      "on": "Registrado el {date}",
+      "ended": "finalizó el {date}",
+      "purposes": {
+        "terms_acceptance": "Reconocimiento de los términos del servicio",
+        "privacy_notice_presented": "Política de privacidad presentada",
+        "platform_marketing": "Mensajes promocionales de Tentaship",
+        "marketing": "Marketing de un negocio ({channel})",
+        "join_loyalty": "Permiso de fidelidad",
+        "community_membership": "Membresía de la Comunidad",
+        "survey_participation": "Participación en investigación"
+      }
+    }
   }
 }
