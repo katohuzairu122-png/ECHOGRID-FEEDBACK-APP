@@ -16,6 +16,11 @@ import { appDbOf } from '../helpers/runtime-db';
  * join_loyalty consent. Inert when the gate is off; required and digest-pinned when on; a changed programme version or newly published Terms makes a
  * previously shown disclosure stale. All text is synthetic; no existing consent record is modified.
  */
+type DisclosureMeta = {
+  digest: string; programmeId: string | null; programmeType: string | null; programmeVersion: number | null;
+  termsVersionId: string | null; privacyVersionId: string | null; locale: string;
+};
+
 describe.skipIf(!process.env.DATABASE_URL)('LEGAL-CENTER-01E programme join disclosure (real Postgres)', () => {
   const run = randomUUID().slice(0, 8);
   let client: Client;
@@ -47,7 +52,7 @@ describe.skipIf(!process.env.DATABASE_URL)('LEGAL-CENTER-01E programme join disc
     return new LoyaltyJoinDisclosureService(db, { enabled, legal: new LegalAcceptanceService(db, { enabled }) });
   };
   const members = (enabled: boolean) => new CustomerMembershipService(appDbOf(buildDb(client)), { disclosure: disclosure(enabled) });
-  const grantMeta = async (customerId: string, business: string) => (await client.query<{ consent_version: string; metadata: Record<string, any> }>(
+  const grantMeta = async (customerId: string, business: string) => (await client.query<{ consent_version: string; metadata: { disclosure?: DisclosureMeta } }>(
     `SELECT consent_version, metadata FROM consent_grants WHERE customer_id=$1 AND business_id=$2 AND purpose='join_loyalty'`, [customerId, business])).rows[0];
   const memberships = async (customerId: string) => Number((await client.query('SELECT count(*)::int n FROM business_customer_memberships WHERE customer_id=$1', [customerId])).rows[0].n);
   const joinInput = (customerId: string, business: string, extra: Record<string, unknown> = {}) => ({
@@ -110,7 +115,7 @@ describe.skipIf(!process.env.DATABASE_URL)('LEGAL-CENTER-01E programme join disc
       digest: built.disclosure.digest, programmeType: 'LP-02', programmeVersion: 1, locale: 'en',
       termsVersionId: built.record.termsVersionId, privacyVersionId: built.record.privacyVersionId,
     });
-    expect(g.metadata.disclosure.programmeId).toBe(built.record.programmeId);
+    expect(g.metadata.disclosure?.programmeId).toBe(built.record.programmeId);
   });
 
   it('a new programme version makes a previously shown disclosure stale', async () => {
@@ -122,7 +127,7 @@ describe.skipIf(!process.env.DATABASE_URL)('LEGAL-CENTER-01E programme join disc
     const c = await customer();
     await expect(members(true).join(joinInput(c, businessId, { disclosureDigest: shown.disclosure.digest }))).rejects.toMatchObject({ code: 'JOIN_DISCLOSURE_STALE' });
     await members(true).join(joinInput(c, businessId, { disclosureDigest: now.disclosure.digest }));
-    expect((await grantMeta(c, businessId))!.metadata.disclosure.programmeVersion).toBe(2);
+    expect((await grantMeta(c, businessId))!.metadata.disclosure?.programmeVersion).toBe(2);
   });
 
   it('newly published Terms make a previously shown disclosure stale', async () => {
