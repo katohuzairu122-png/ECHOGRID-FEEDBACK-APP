@@ -2569,6 +2569,76 @@
           "body": "Tekrar deneyin veya bir çalışana danışın."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Analizler",
+      "subtitle": "Doğrulanmış rakamlar yalnızca onaylanmış satın alımlardan gelir. Tahminler öngörü olarak etiketlenir. Taramalar ve ziyaret kayıtları ilgiyi gösterir, satış sayılmaz.",
+      "unavailable": "Analizler henüz kullanılamıyor.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "apply": "Uygula",
+      "periodNote": "Günler UTC’ye göre sayılır; bitiş günü dahildir.",
+      "verifiedTitle": "Doğrulanmış satışlar",
+      "verifiedBadge": "Doğrulandı",
+      "verifiedHelp": "Yalnızca kaydedilmiş ve onaylanmış satın alımlar. Ücreti iade edilen ve ters kaydı oluşturulan satın alımlar dahil edilmez ve ayrı listelenir.",
+      "confirmedTotal": "Onaylanmış toplam",
+      "confirmedPurchases": "Onaylanmış satın alımlar",
+      "confirmedCustomers": "Müşteriler",
+      "excluded": "Hariç tutulanlar",
+      "excludedLine": "Ücreti iade edilen: {refunded}, ters kaydı oluşturulan: {reversed}",
+      "byBranch": "Şubeye göre",
+      "byChannel": "Kanala göre",
+      "withheld": "Küçük müşteri gruplarının gizliliğini korumak için gösterilmez.",
+      "noData": "Bu dönemde onaylanmış satın alım yok.",
+      "cell": "{customers, plural, one {# müşteri} other {# müşteri}} · {total}",
+      "estimateTitle": "Tahminler",
+      "estimateBadge": "Tahmin",
+      "estimateHelp": "Bunlar öngörüler veya hesaplanmış değerlerdir, kaydedilmiş satış değildir. Her biri nasıl hesaplandığını gösterir.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Müşteri başına onaylanmış ortalama harcama",
+        "projectedPeriodConfirmedTotal": "Dönemin tamamı için tahmini toplam"
+      },
+      "notEnoughData": "yeterli veri yok",
+      "engagementTitle": "Etkileşim",
+      "engagementBadge": "Satış değil",
+      "engagementHelp": "QR kodu taramak veya ziyaret kaydı ilgiyi ya da ziyareti gösterir. Satın alımı kanıtlamaz ve satışlara asla eklenmez.",
+      "qrScans": "QR taramaları",
+      "checkIns": "Ziyaret kayıtları",
+      "engagementNone": "Etkileşim rakamları henüz bağlanmadı.",
+      "metricUnavailable": "Kaydedilmedi"
+    },
+    "directory": {
+      "title": "Müşteriler",
+      "subtitle": "İşletmenizin üyeleri, sadakat bakiyeleri ve onaylanmış satın alımları.",
+      "searchLabel": "Müşteri ara",
+      "search": "Ad",
+      "statusLabel": "Üyelik",
+      "apply": "Uygula",
+      "empty": "Aramaya uyan müşteri yok.",
+      "never": "Hiç",
+      "unnamed": "Adsız müşteri",
+      "paging": "Sayfalar",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "note": "Harcamaya yalnızca onaylanmış satın alımlar dahil edilir. Ücreti iade edilen ve ters kaydı oluşturulan satın alımlar dahil edilmez. İletişim bilgileri burada gösterilmez.",
+      "columns": {
+        "name": "Müşteri",
+        "status": "Üyelik",
+        "joined": "Katılma tarihi",
+        "points": "Puanlar",
+        "purchases": "Satın alımlar",
+        "spend": "Harcama",
+        "lastPurchase": "Son satın alım"
+      },
+      "status": {
+        "active": "Etkin",
+        "pending": "Beklemede",
+        "suspended": "Askıya alındı",
+        "left": "Ayrıldı",
+        "business_exited": "İşletme tarafından çıkarıldı",
+        "closed": "Kapatıldı"
+      },
+      "unavailable": "Müşteri dizini işletmeniz için henüz kullanılamıyor."
     }
   },
   "messaging": {

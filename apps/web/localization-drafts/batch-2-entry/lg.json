@@ -2569,6 +2569,76 @@
           "body": "Ddamu ogezeeko oba yogera n’omu ku bakozi."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Okwekenneenya",
+      "subtitle": "Emiwendo emikakasiddwa giva mu kugula okukakasiddwa kwokka. Ebiteeberezebwa biragibwa ng’ebiteeberezebwa. Okusoma koodi n’okuwandiika okukyalira biraga okwagala oba okukyalira, si kutunda.",
+      "unavailable": "Okwekenneenya tekunnabaawo.",
+      "from": "Okuva",
+      "to": "Okutuuka",
+      "apply": "Kozesa",
+      "periodNote": "Ennaku zibalibwa mu UTC; olunaku olusembayo lubalirwamu.",
+      "verifiedTitle": "Okutunda okukakasiddwa",
+      "verifiedBadge": "Kikakasiddwa",
+      "verifiedHelp": "Okugula okuwandiikiddwa era okukakasiddwa kwokka. Okugula okwaddizibwa ssente n’okugula okwawandiikibwa ne kusazibwamu tebibalirwamu; biragibwa byokka.",
+      "confirmedTotal": "Omugatte ogukakasiddwa",
+      "confirmedPurchases": "Okugula okukakasiddwa",
+      "confirmedCustomers": "Bakasitoma",
+      "excluded": "Tebibalirwamu",
+      "excludedLine": "Okugula okwaddizibwa ssente: {refunded}; ebiwandiiko ebyasazibwamu: {reversed}",
+      "byBranch": "Ku buli ttabi",
+      "byChannel": "Okusinziira ku mukutu",
+      "withheld": "Tekiragibwa okukuuma ebyama by’ebibinja ebitono ebya bakasitoma.",
+      "noData": "Tewali kugula kukakasiddwa mu kiseera kino.",
+      "cell": "{customers, plural, one {kasitoma #} other {bakasitoma #}} · {total}",
+      "estimateTitle": "Ebiteeberezebwa",
+      "estimateBadge": "Kiteeberezebwa",
+      "estimateHelp": "Bino biteeberezebwa oba bibaliddwa okuva mu miwendo emirala. Si kutunda okuwandiikiddwa. Buli kimu kiraga engeri gye kyabalibwamu.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Ensasaanya ekakasiddwa eya wakati eya buli kasitoma",
+        "projectedPeriodConfirmedTotal": "Omugatte oguteeberezebwa mu kiseera kyonna"
+      },
+      "notEnoughData": "emiwendo tegimala",
+      "engagementTitle": "Okwetaba",
+      "engagementBadge": "Si kutunda",
+      "engagementHelp": "Okusoma QR oba okuwandiika okukyalira kulaga okwagala oba okukyalira. Tekukakasa kugula era tekwongerwa ku kutunda.",
+      "qrScans": "Okusoma QR",
+      "checkIns": "Okukyalira okuwandiikiddwa",
+      "engagementNone": "Emiwendo gy’okwetaba teginnayungibwa.",
+      "metricUnavailable": "Tekiwandiikiddwa"
+    },
+    "directory": {
+      "title": "Bakasitoma",
+      "subtitle": "Bammemba ba bizinensi yo, obubonero bwabwe obusigadde n’okugula kwabwe okukakasiddwa.",
+      "searchLabel": "Noonya bakasitoma",
+      "search": "Erinnya",
+      "statusLabel": "Obwammemba",
+      "apply": "Kozesa",
+      "empty": "Tewali kasitoma akwatagana n’okunoonya.",
+      "never": "Tekibangawo",
+      "unnamed": "Kasitoma atalina linnya",
+      "paging": "Emiko",
+      "previous": "Ogwayita",
+      "next": "Oguddako",
+      "note": "Ensasaanya ebaliramu okugula okukakasiddwa kwokka. Okugula okwaddizibwa ssente n’okugula okwawandiikibwa ne kusazibwamu tebibalirwamu. Ebiraga engeri y’okutuukirira kasitoma tebiragibwa wano.",
+      "columns": {
+        "name": "Kasitoma",
+        "status": "Obwammemba",
+        "joined": "Lwe yeegatta",
+        "points": "Obubonero",
+        "purchases": "Okugula",
+        "spend": "Ensasaanya",
+        "lastPurchase": "Okugula okwasembayo"
+      },
+      "status": {
+        "active": "Bukola",
+        "pending": "Bulindiridde",
+        "suspended": "Bwayimirizibwa",
+        "left": "Yeeggyamu",
+        "business_exited": "Bizinensi yamuggyamu",
+        "closed": "Bwaggalwa"
+      },
+      "unavailable": "Olukalala lwa bakasitoma terunnabaawo eri bizinensi yo."
     }
   },
   "messaging": {

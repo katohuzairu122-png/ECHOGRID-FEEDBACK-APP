@@ -2569,6 +2569,76 @@
           "body": "Tente novamente ou fale com alguém da equipe."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Análises",
+      "subtitle": "Os números verificados vêm apenas de compras confirmadas. As estimativas são identificadas como projeções. Leituras de código e registros de visita indicam interesse, nunca vendas.",
+      "unavailable": "As análises ainda não estão disponíveis.",
+      "from": "De",
+      "to": "Até",
+      "apply": "Aplicar",
+      "periodNote": "Os dias são contados em UTC, incluindo o dia final.",
+      "verifiedTitle": "Vendas verificadas",
+      "verifiedBadge": "Verificado",
+      "verifiedHelp": "Apenas compras registradas e confirmadas. Compras reembolsadas e revertidas são excluídas e listadas separadamente.",
+      "confirmedTotal": "Total confirmado",
+      "confirmedPurchases": "Compras confirmadas",
+      "confirmedCustomers": "Clientes",
+      "excluded": "Excluídas",
+      "excludedLine": "Reembolsadas: {refunded}; revertidas: {reversed}",
+      "byBranch": "Por filial",
+      "byChannel": "Por canal",
+      "withheld": "Dados ocultos para proteger pequenos grupos de clientes.",
+      "noData": "Não há compras confirmadas neste período.",
+      "cell": "{customers, plural, one {# cliente} many {# clientes} other {# clientes}} · {total}",
+      "estimateTitle": "Estimativas",
+      "estimateBadge": "Estimativa",
+      "estimateHelp": "São projeções ou valores calculados, não vendas registradas. Cada valor mostra como foi calculado.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Gasto médio confirmado por cliente",
+        "projectedPeriodConfirmedTotal": "Total projetado para o período completo"
+      },
+      "notEnoughData": "dados insuficientes",
+      "engagementTitle": "Engajamento",
+      "engagementBadge": "Não é venda",
+      "engagementHelp": "A leitura de um código QR ou o registro de uma visita indica interesse ou visita. Não comprova uma compra e nunca é somado às vendas.",
+      "qrScans": "Leituras de código QR",
+      "checkIns": "Visitas registradas",
+      "engagementNone": "Os dados de engajamento ainda não estão conectados.",
+      "metricUnavailable": "Não registrado"
+    },
+    "directory": {
+      "title": "Clientes",
+      "subtitle": "Os membros da sua empresa, com saldo de fidelidade e compras confirmadas.",
+      "searchLabel": "Buscar clientes",
+      "search": "Nome",
+      "statusLabel": "Participação",
+      "apply": "Aplicar",
+      "empty": "Nenhum cliente corresponde à busca.",
+      "never": "Nunca",
+      "unnamed": "Cliente sem nome",
+      "paging": "Páginas",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "note": "Só as compras confirmadas entram no total de gastos. Compras reembolsadas ou revertidas ficam de fora. Os dados de contato não são exibidos aqui.",
+      "columns": {
+        "name": "Cliente",
+        "status": "Participação",
+        "joined": "Data de adesão",
+        "points": "Pontos",
+        "purchases": "Compras",
+        "spend": "Gastos",
+        "lastPurchase": "Última compra"
+      },
+      "status": {
+        "active": "Ativa",
+        "pending": "Pendente",
+        "suspended": "Suspensa",
+        "left": "Saiu",
+        "business_exited": "Removida pela empresa",
+        "closed": "Encerrada"
+      },
+      "unavailable": "A lista de clientes ainda não está disponível para sua empresa."
     }
   },
   "messaging": {

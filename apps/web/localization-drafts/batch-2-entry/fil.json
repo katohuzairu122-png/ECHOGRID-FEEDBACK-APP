@@ -2569,6 +2569,76 @@
           "body": "Subukan ulit o makipag-usap sa isang kawani."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Pagsusuri",
+      "subtitle": "Mula lang sa kumpirmadong pagbili ang napatunayang mga bilang. Minamarkahan ang mga tantiyang bilang bilang projection. Ang scan at pagtatala ng pagbisita ay senyales ng interes, hindi benta.",
+      "unavailable": "Hindi pa magagamit ang pagsusuri.",
+      "from": "Mula",
+      "to": "Hanggang",
+      "apply": "Ilapat",
+      "periodNote": "Binibilang ang mga araw sa UTC, kasama ang huling araw.",
+      "verifiedTitle": "Napatunayang benta",
+      "verifiedBadge": "Napatunayan",
+      "verifiedHelp": "Mga naitala at kumpirmadong pagbili lang. Hindi kasama ang mga na-refund at binaligtad na tala. Hiwalay ang listahan ng mga iyon.",
+      "confirmedTotal": "Kumpirmadong kabuuan",
+      "confirmedPurchases": "Mga kumpirmadong pagbili",
+      "confirmedCustomers": "Mga customer",
+      "excluded": "Hindi kasama",
+      "excludedLine": "Na-refund: {refunded}; binaligtad ang tala: {reversed}",
+      "byBranch": "Ayon sa sangay",
+      "byChannel": "Ayon sa paraan ng pagbili",
+      "withheld": "Hindi ipinapakita para protektahan ang maliliit na grupo ng customer.",
+      "noData": "Walang kumpirmadong pagbili sa panahong ito.",
+      "cell": "{customers, plural, one {# customer} other {# customer}} · {total}",
+      "estimateTitle": "Mga tantiya",
+      "estimateBadge": "Tantiya",
+      "estimateHelp": "Mga projection o kalkuladong halaga ito, hindi mga naitalang benta. Ipinapakita kung paano kinalkula ang bawat isa.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Karaniwang kumpirmadong gastos bawat customer",
+        "projectedPeriodConfirmedTotal": "Tantiyang kabuuan para sa buong panahon"
+      },
+      "notEnoughData": "kulang ang datos",
+      "engagementTitle": "Pakikilahok",
+      "engagementBadge": "Hindi benta",
+      "engagementHelp": "Ang QR scan o pagtatala ng pagbisita ay nagpapakita ng interes o pagbisita. Hindi ito patunay ng pagbili at hindi kailanman kasama sa benta.",
+      "qrScans": "Mga scan ng QR",
+      "checkIns": "Mga naitalang pagbisita",
+      "engagementNone": "Hindi pa nakakonekta ang mga bilang ng pakikilahok.",
+      "metricUnavailable": "Hindi naitala"
+    },
+    "directory": {
+      "title": "Mga customer",
+      "subtitle": "Mga miyembro ng negosyo mo, kasama ang kanilang balanse sa loyalty program at mga kumpirmadong pagbili.",
+      "searchLabel": "Maghanap ng customer",
+      "search": "Pangalan",
+      "statusLabel": "Pagiging miyembro",
+      "apply": "Ilapat",
+      "empty": "Walang tumugmang customer.",
+      "never": "Hindi pa kailanman",
+      "unnamed": "Customer na walang pangalan",
+      "paging": "Mga pahina",
+      "previous": "Nakaraan",
+      "next": "Susunod",
+      "note": "Mga kumpirmadong pagbili lang ang binibilang sa gastos. Hindi kasama ang mga na-refund at binaligtad na tala. Hindi ipinapakita rito ang mga detalye ng pakikipag-ugnayan.",
+      "columns": {
+        "name": "Mamimili",
+        "status": "Pagiging miyembro",
+        "joined": "Sumali noong",
+        "points": "Mga puntos",
+        "purchases": "Mga pagbili",
+        "spend": "Halagang ginastos",
+        "lastPurchase": "Huling pagbili"
+      },
+      "status": {
+        "active": "Aktibo",
+        "pending": "Nakabinbin",
+        "suspended": "Nasuspinde",
+        "left": "Umalis",
+        "business_exited": "Inalis ng negosyo",
+        "closed": "Isinara"
+      },
+      "unavailable": "Hindi pa magagamit ng negosyo mo ang direktoryo ng customer."
     }
   },
   "messaging": {

@@ -2569,6 +2569,76 @@
           "body": "Please try again or see a member of staff."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Analytics",
+      "subtitle": "Verified figures come only from confirmed purchases. Estimates are labelled projections. Scans and check-ins are interest, never sales.",
+      "unavailable": "Analytics are not available yet.",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "periodNote": "Days are counted in UTC; the end day is included.",
+      "verifiedTitle": "Verified sales",
+      "verifiedBadge": "Verified",
+      "verifiedHelp": "Recorded, confirmed purchases only. Refunded and reversed purchases are excluded and listed separately.",
+      "confirmedTotal": "Confirmed total",
+      "confirmedPurchases": "Confirmed purchases",
+      "confirmedCustomers": "Customers",
+      "excluded": "Excluded",
+      "excludedLine": "{refunded} refunded, {reversed} reversed",
+      "byBranch": "By branch",
+      "byChannel": "By channel",
+      "withheld": "Withheld to protect small groups of customers.",
+      "noData": "No confirmed purchases in this period.",
+      "cell": "{customers, plural, one {# customer} other {# customers}} · {total}",
+      "estimateTitle": "Estimates",
+      "estimateBadge": "Estimate",
+      "estimateHelp": "These are projections or derived values, not recorded sales. Each shows how it was calculated.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Average confirmed spend per customer",
+        "projectedPeriodConfirmedTotal": "Projected total for the full period"
+      },
+      "notEnoughData": "not enough data",
+      "engagementTitle": "Engagement",
+      "engagementBadge": "Not a sale",
+      "engagementHelp": "A QR scan or check-in shows interest or a visit. It never proves a purchase and is never added to sales.",
+      "qrScans": "QR scans",
+      "checkIns": "Check-ins",
+      "engagementNone": "Engagement figures are not connected yet.",
+      "metricUnavailable": "Not recorded"
+    },
+    "directory": {
+      "title": "Customers",
+      "subtitle": "The members of your business, with their loyalty balance and confirmed purchases.",
+      "searchLabel": "Search customers",
+      "search": "Name",
+      "statusLabel": "Membership",
+      "apply": "Apply",
+      "empty": "No customers match.",
+      "never": "Never",
+      "unnamed": "Unnamed customer",
+      "paging": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "note": "Spend counts confirmed purchases only. Refunded and reversed purchases are excluded. Contact details are not shown here.",
+      "columns": {
+        "name": "Customer",
+        "status": "Membership",
+        "joined": "Joined",
+        "points": "Points",
+        "purchases": "Purchases",
+        "spend": "Spend",
+        "lastPurchase": "Last purchase"
+      },
+      "status": {
+        "active": "Active",
+        "pending": "Pending",
+        "suspended": "Suspended",
+        "left": "Left",
+        "business_exited": "Removed by business",
+        "closed": "Closed"
+      },
+      "unavailable": "The customer directory is not available for your business yet."
     }
   },
   "messaging": {

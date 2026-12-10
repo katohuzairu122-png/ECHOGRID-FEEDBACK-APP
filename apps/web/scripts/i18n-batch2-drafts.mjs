@@ -23,6 +23,9 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['loyalty.loyaltyAnalytics.periodNote', ['UTC']],
+  ['loyalty.loyaltyAnalytics.engagementHelp', ['QR']],
+  ['loyalty.loyaltyAnalytics.qrScans', ['QR']],
   ['loyalty.kioskTerminals.subtitle', ['QR']],
   ['loyalty.kioskOperational.scanPrompt', ['QR']],
   ['loyalty.rfmSegments.subtitle', ['QR']],
@@ -90,6 +93,8 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.loyaltyAnalytics.excludedLine', ['refunded', 'reversed']],
+  ['loyalty.loyaltyAnalytics.cell', 'analyticsCell'],
   ['loyalty.kioskTerminals.registeredOn', ['date']],
   ['loyalty.kioskTerminals.revokedOn', ['date']],
   ['loyalty.kioskOperational.pairHelp', 'kioskPath'],
@@ -285,14 +290,16 @@ function parseCountPlural(value, locale, contract = 'countPlural') {
   // The existing English history message places "kept" after its ICU expression.
   // Draft languages put the retention wording inside their own plural branches.
   const [purchasePrefix, purchaseSuffix] = locale === 'en' ? purchasePluralEdges.get(contract) ?? ['', ''] : ['', ''];
-  const suffix = contract === 'retainedVersions' && locale === 'en' ? ' kept' : purchaseSuffix;
+  const suffix = contract === 'analyticsCell' ? ' · {total}'
+    : contract === 'retainedVersions' && locale === 'en' ? ' kept' : purchaseSuffix;
   if (suffix && !value.endsWith(suffix)) return null;
   const prefix = contract === 'audienceNPlural' && locale === 'en' ? 'Audience: ' : purchasePrefix;
   if (prefix && !value.startsWith(prefix)) return null;
   const plural = value.slice(prefix.length, suffix ? -suffix.length : undefined);
   const match = contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural'
     ? plural.match(/^\{n,\s*plural,\s*([^]+)\}$/u)
-    : plural.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
+    : contract === 'analyticsCell' ? plural.match(/^\{customers,\s*plural,\s*([^]+)\}$/u)
+      : plural.match(/^\{count,\s*plural,\s*([^]+)\}$/u);
   if (!match) return null;
   const body = match[1].trim();
   const entries = [...body.matchAll(/(zero|one|two|few|many|other)\s*\{([^{}]+)\}/gu)];
@@ -352,7 +359,7 @@ function validCopy(key, value, locale) {
     return value.endsWith(arrow) && plainText.test(label) && !/[←→]/u.test(label);
   }
   if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
-  if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract)) return parseCountPlural(value, locale, contract) !== null;
+  if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract) || contract === 'analyticsCell') return parseCountPlural(value, locale, contract) !== null;
   if (contract === 'machineReward') {
     const code = '<machine>{code}</machine>';
     if (!value.includes(code) || !value.includes('{points}')
@@ -547,6 +554,7 @@ export function readEntryReview() {
     purchases: messages.loyalty.purchases,
     integrationsCentre: messages.loyalty.integrationsCentre,
     kioskTerminals: messages.loyalty.kioskTerminals, kioskOperational: messages.loyalty.kioskOperational,
+    loyaltyAnalytics: messages.loyalty.loyaltyAnalytics, directory: messages.loyalty.directory,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
@@ -647,11 +655,14 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     }
     if (contract === 'date') sample = sample.replace('{date}', '<bdi dir="ltr">2030-01-15</bdi>');
     if (contract === 'count') sample = sample.replace('{count}', `<bdi>${escape(new Intl.NumberFormat(locale).format(5))}</bdi>`);
-    if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract)) {
+    if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract) || contract === 'analyticsCell') {
       const parsed = parseCountPlural(value, locale, contract);
       if (parsed) {
         const fmt = new Intl.NumberFormat(locale);
-        sample = [1, 5].map((n) => `<bdi>${escape(parsed.prefix + parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)) + parsed.suffix)}</bdi>`).join(' · ');
+        const suffix = contract === 'analyticsCell'
+          ? parsed.suffix.replace('{total}', new Intl.NumberFormat(locale, { style: 'currency', currency: 'KWD' }).format(12.5))
+          : parsed.suffix;
+        sample = [1, 5].map((n) => `<bdi>${escape(parsed.prefix + parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)) + suffix)}</bdi>`).join(' · ');
       }
     }
     if (contract === 'multiplier') {
@@ -726,7 +737,7 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
         n: 2, number: 2, count: 3, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
-        'count, number': 1234, 'cost, number': 25, 'points, number': 1234, sent: 4, blocked: 2, failed: 1,
+        'count, number': 1234, 'cost, number': 25, 'points, number': 1234, sent: 4, blocked: 2, failed: 1, refunded: 3, reversed: 5,
       };
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
@@ -929,6 +940,8 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.integrationsCentre, 'loyalty.integrationsCentre', 'data-loyalty-integrations-copy', draft.loyalty.integrationsCentre.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.kioskTerminals, 'loyalty.kioskTerminals', 'data-loyalty-kiosk-terminals-copy', draft.loyalty.kioskTerminals.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.kioskOperational, 'loyalty.kioskOperational', 'data-loyalty-kiosk-operational-copy', draft.loyalty.kioskOperational.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.loyaltyAnalytics, 'loyalty.loyaltyAnalytics', 'data-loyalty-analytics-copy', draft.loyalty.loyaltyAnalytics.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.directory, 'loyalty.directory', 'data-loyalty-directory-copy', draft.loyalty.directory.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

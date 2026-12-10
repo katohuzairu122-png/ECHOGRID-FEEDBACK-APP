@@ -2569,6 +2569,76 @@
           "body": "Coba lagi atau hubungi petugas."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Analitik",
+      "subtitle": "Angka terverifikasi hanya berasal dari pembelian yang terkonfirmasi. Perkiraan diberi label proyeksi. Pemindaian dan pencatatan kunjungan menunjukkan minat, bukan penjualan.",
+      "unavailable": "Analitik belum tersedia.",
+      "from": "Dari",
+      "to": "Sampai",
+      "apply": "Terapkan",
+      "periodNote": "Hari dihitung dalam UTC, termasuk hari terakhir.",
+      "verifiedTitle": "Penjualan terverifikasi",
+      "verifiedBadge": "Terverifikasi",
+      "verifiedHelp": "Hanya pembelian yang tercatat dan terkonfirmasi. Pembelian dengan pengembalian dana dan catatan yang dibalik tidak dihitung dan ditampilkan terpisah.",
+      "confirmedTotal": "Total terkonfirmasi",
+      "confirmedPurchases": "Pembelian terkonfirmasi",
+      "confirmedCustomers": "Pelanggan",
+      "excluded": "Tidak disertakan",
+      "excludedLine": "Dana dikembalikan: {refunded}; catatan dibalik: {reversed}",
+      "byBranch": "Menurut cabang",
+      "byChannel": "Menurut kanal",
+      "withheld": "Data disembunyikan untuk melindungi privasi kelompok pelanggan kecil.",
+      "noData": "Tidak ada pembelian terkonfirmasi dalam periode ini.",
+      "cell": "{customers, plural, other {# pelanggan}} · {total}",
+      "estimateTitle": "Perkiraan",
+      "estimateBadge": "Perkiraan",
+      "estimateHelp": "Ini adalah proyeksi atau nilai hasil perhitungan, bukan penjualan yang tercatat. Cara perhitungan ditampilkan untuk setiap nilai.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Rata-rata pengeluaran terkonfirmasi per pelanggan",
+        "projectedPeriodConfirmedTotal": "Total proyeksi untuk seluruh periode"
+      },
+      "notEnoughData": "data tidak mencukupi",
+      "engagementTitle": "Interaksi",
+      "engagementBadge": "Bukan penjualan",
+      "engagementHelp": "Pemindaian QR atau pencatatan kunjungan menunjukkan minat atau kunjungan. Ini bukan bukti pembelian dan tidak pernah dihitung sebagai penjualan.",
+      "qrScans": "Pemindaian QR",
+      "checkIns": "Kunjungan tercatat",
+      "engagementNone": "Angka interaksi belum terhubung.",
+      "metricUnavailable": "Tidak tercatat"
+    },
+    "directory": {
+      "title": "Pelanggan",
+      "subtitle": "Anggota bisnis Anda, beserta saldo loyalitas dan pembelian yang terkonfirmasi.",
+      "searchLabel": "Cari pelanggan",
+      "search": "Nama",
+      "statusLabel": "Keanggotaan",
+      "apply": "Terapkan",
+      "empty": "Tidak ada pelanggan yang cocok.",
+      "never": "Belum pernah",
+      "unnamed": "Pelanggan tanpa nama",
+      "paging": "Halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "note": "Pengeluaran hanya mencakup pembelian terkonfirmasi. Pembelian dengan pengembalian dana dan catatan yang dibalik tidak dihitung. Rincian kontak tidak ditampilkan di sini.",
+      "columns": {
+        "name": "Pelanggan",
+        "status": "Keanggotaan",
+        "joined": "Bergabung pada",
+        "points": "Poin",
+        "purchases": "Pembelian",
+        "spend": "Pengeluaran",
+        "lastPurchase": "Pembelian terakhir"
+      },
+      "status": {
+        "active": "Aktif",
+        "pending": "Menunggu",
+        "suspended": "Ditangguhkan",
+        "left": "Keluar",
+        "business_exited": "Dikeluarkan oleh bisnis",
+        "closed": "Ditutup"
+      },
+      "unavailable": "Direktori pelanggan belum tersedia untuk bisnis Anda."
     }
   },
   "messaging": {

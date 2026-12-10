@@ -2569,6 +2569,76 @@
           "body": "Versuchen Sie es erneut oder wenden Sie sich an das Personal."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Auswertungen",
+      "subtitle": "Geprüfte Zahlen stammen ausschließlich aus bestätigten Käufen. Schätzungen sind als Prognosen gekennzeichnet. Scans und Besuchserfassungen zeigen Interesse, keine Verkäufe.",
+      "unavailable": "Auswertungen sind noch nicht verfügbar.",
+      "from": "Von",
+      "to": "Bis",
+      "apply": "Anwenden",
+      "periodNote": "Die Tage werden nach UTC gezählt; der letzte Tag ist eingeschlossen.",
+      "verifiedTitle": "Geprüfte Verkäufe",
+      "verifiedBadge": "Geprüft",
+      "verifiedHelp": "Nur erfasste und bestätigte Käufe. Erstattete und stornierte Käufe sind ausgeschlossen und separat aufgeführt.",
+      "confirmedTotal": "Bestätigte Gesamtsumme",
+      "confirmedPurchases": "Bestätigte Käufe",
+      "confirmedCustomers": "Kundschaft",
+      "excluded": "Ausgeschlossen",
+      "excludedLine": "{refunded} erstattet, {reversed} storniert",
+      "byBranch": "Nach Filiale",
+      "byChannel": "Nach Kanal",
+      "withheld": "Zum Schutz kleiner Kundengruppen ausgeblendet.",
+      "noData": "Keine bestätigten Käufe in diesem Zeitraum.",
+      "cell": "{customers, plural, one {# Person} other {# Personen}} · {total}",
+      "estimateTitle": "Schätzungen",
+      "estimateBadge": "Schätzung",
+      "estimateHelp": "Das sind Prognosen oder berechnete Kennzahlen, keine erfassten Verkäufe. Zu jeder Zahl wird die Berechnung angezeigt.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Durchschnittliche bestätigte Ausgaben pro Person",
+        "projectedPeriodConfirmedTotal": "Prognostizierte Gesamtsumme für den ganzen Zeitraum"
+      },
+      "notEnoughData": "nicht genug Daten",
+      "engagementTitle": "Interaktionen",
+      "engagementBadge": "Kein Verkauf",
+      "engagementHelp": "Ein QR-Scan oder eine Besuchserfassung zeigt Interesse oder einen Besuch. Das belegt keinen Kauf und zählt nie als Verkauf.",
+      "qrScans": "QR-Scans",
+      "checkIns": "Erfasste Besuche",
+      "engagementNone": "Interaktionsdaten sind noch nicht verknüpft.",
+      "metricUnavailable": "Nicht erfasst"
+    },
+    "directory": {
+      "title": "Kundschaft",
+      "subtitle": "Die Mitglieder Ihres Unternehmens mit Treueguthaben und bestätigten Käufen.",
+      "searchLabel": "Kundschaft suchen",
+      "search": "Kundenname",
+      "statusLabel": "Mitgliedschaft",
+      "apply": "Anwenden",
+      "empty": "Keine passenden Personen gefunden.",
+      "never": "Nie",
+      "unnamed": "Person ohne Namen",
+      "paging": "Seiten",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "note": "Für die Ausgaben zählen nur bestätigte Käufe. Erstattete und stornierte Käufe sind ausgeschlossen. Kontaktdaten werden hier nicht angezeigt.",
+      "columns": {
+        "name": "Kundin oder Kunde",
+        "status": "Mitgliedschaft",
+        "joined": "Beigetreten am",
+        "points": "Punkte",
+        "purchases": "Käufe",
+        "spend": "Ausgaben",
+        "lastPurchase": "Letzter Kauf"
+      },
+      "status": {
+        "active": "Aktiv",
+        "pending": "Ausstehend",
+        "suspended": "Ausgesetzt",
+        "left": "Ausgetreten",
+        "business_exited": "Vom Unternehmen entfernt",
+        "closed": "Geschlossen"
+      },
+      "unavailable": "Die Kundenliste ist für Ihr Unternehmen noch nicht verfügbar."
     }
   },
   "messaging": {
