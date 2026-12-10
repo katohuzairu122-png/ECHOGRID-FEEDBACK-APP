@@ -123,6 +123,9 @@ export async function middleware(request: NextRequest) {
   const isPublicPath =
     pathname === ROOT_PATH ||
     PUBLIC_INFORMATION_PATHS.has(pathname) ||
+    // LEGAL-CENTER-01B: the public Legal Center (exactly /legal and /legal/...), never a bare prefix such as /legalfoo.
+    pathname === '/legal' ||
+    pathname.startsWith('/legal/') ||
     PUBLIC_PATHS.some((path) => pathname.startsWith(path));
   // Preserve direct customer dashboard deep links for signed-out visitors.
   // This is only a cookie-presence preflight, NOT a substitute for the
