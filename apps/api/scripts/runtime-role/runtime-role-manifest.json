@@ -961,6 +961,11 @@
       "verbs": [],
       "reason": "privacy-operator only (0086); the application runtime must never read or write the privacy workflow, holds or retention registry"
     },
+    "privacy_rights_requests": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LEGAL-CENTER-01H: customer privacy rights requests (intake): created by the owner, cancelled by the owner while received; never deleted by the runtime (customer FK is RESTRICT)"
+    },
     "promotion_award_records": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
