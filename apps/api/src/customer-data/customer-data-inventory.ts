@@ -27,7 +27,8 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('tentaship_badge_awards', 'customer_id', 'tentaship_synthetic'), e('shuffle_eligibility_snapshots', 'customer_id', 'tentaship_synthetic', true), e('shuffle_invitations', 'customer_id', 'tentaship_synthetic'),
   e('shuffle_entries', 'customer_id', 'tentaship_synthetic'), e('shuffle_notification_deliveries', 'customer_id', 'tentaship_synthetic', true), e('shuffle_drop_allocations', 'customer_id', 'tentaship_synthetic', true),
   e('drop_reservations', 'customer_id', 'tentaship_synthetic'),
-  e('legal_holds', 'customer_id', 'governance_hold'), e('privacy_requests', 'customer_id', 'governance_hold'), e('customer_deletion_requests', 'customer_id', 'governance_hold'),
+  e('legal_holds', 'customer_id', 'governance_hold'), e('privacy_requests', 'customer_id', 'governance_hold'), e('privacy_rights_requests', 'customer_id', 'governance_hold'), // LC-01H: the customer's own access/correction/portability/objection/restriction requests; evidence of a rights request, never deleted by the runtime role; treatment stays an Owner/legal decision
+  e('customer_deletion_requests', 'customer_id', 'governance_hold'),
   e('notifications', 'customer_id', 'communications_log', true),
   e('automation_runs', 'customer_id', 'evidence_reference', true), // CONT-07: record of what an automation did for a customer; rows are never deleted (DB guard) so append-only evidence; facts hold only allowlisted non-identifying values; treatment stays an Owner/legal decision
   e('communication_suppressions', 'customer_id', 'evidence_reference', true), // CONT-12: opt-out/bounce record that must survive so a withdrawn customer is never messaged again; append-only (trigger); no contact details stored
