@@ -2569,6 +2569,76 @@
           "body": "请重试或联系工作人员。"
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "分析",
+      "subtitle": "已核实的数据仅来自已确认的购买。估算值均标注为预测。扫码和到访登记表示兴趣，不计为销售。",
+      "unavailable": "分析暂不可用。",
+      "from": "开始日期",
+      "to": "结束日期",
+      "apply": "应用",
+      "periodNote": "按 UTC 计算日期，包含结束当天。",
+      "verifiedTitle": "已核实的销售额",
+      "verifiedBadge": "已核实",
+      "verifiedHelp": "仅包含已记录且已确认的购买。退款和冲销的购买记录不计入，并会单独列出。",
+      "confirmedTotal": "已确认总额",
+      "confirmedPurchases": "已确认的购买",
+      "confirmedCustomers": "客户",
+      "excluded": "未计入",
+      "excludedLine": "已退款：{refunded}；已冲销：{reversed}",
+      "byBranch": "按门店",
+      "byChannel": "按渠道",
+      "withheld": "为保护人数较少的客户群体，数据不予显示。",
+      "noData": "此期间没有已确认的购买。",
+      "cell": "{customers, plural, other {# 位客户}} · {total}",
+      "estimateTitle": "估算",
+      "estimateBadge": "估算值",
+      "estimateHelp": "这些是预测或推算值，不是已记录的销售额。每项都显示计算方式。",
+      "estimate": {
+        "averageConfirmedPerCustomer": "每位客户平均已确认消费额",
+        "projectedPeriodConfirmedTotal": "整个期间的预计总额"
+      },
+      "notEnoughData": "数据不足",
+      "engagementTitle": "互动",
+      "engagementBadge": "不计为销售",
+      "engagementHelp": "扫描二维码（QR）或登记到访表示兴趣或到访，不能证明购买，绝不计入销售额。",
+      "qrScans": "二维码（QR）扫描",
+      "checkIns": "到访登记",
+      "engagementNone": "尚未接入互动数据。",
+      "metricUnavailable": "未记录"
+    },
+    "directory": {
+      "title": "客户",
+      "subtitle": "查看您商家的会员、忠诚度余额及已确认的购买。",
+      "searchLabel": "搜索客户",
+      "search": "姓名",
+      "statusLabel": "会员资格",
+      "apply": "应用",
+      "empty": "没有符合条件的客户。",
+      "never": "从未",
+      "unnamed": "未命名客户",
+      "paging": "页码",
+      "previous": "上一页",
+      "next": "下一页",
+      "note": "消费额只计算已确认的购买，不计入已退款和已冲销的购买记录。此处不会显示联系方式。",
+      "columns": {
+        "name": "客户",
+        "status": "会员资格",
+        "joined": "加入时间",
+        "points": "积分",
+        "purchases": "购买次数",
+        "spend": "消费额",
+        "lastPurchase": "最近一次购买"
+      },
+      "status": {
+        "active": "有效",
+        "pending": "待处理",
+        "suspended": "已暂停",
+        "left": "已退出",
+        "business_exited": "已被商家移除",
+        "closed": "已关闭"
+      },
+      "unavailable": "您的商家暂不能使用客户目录。"
     }
   },
   "messaging": {
@@ -3479,6 +3549,110 @@
         "single_choice": "单选",
         "multi_choice": "多选",
         "boolean": "是或否"
+      }
+    }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "我的帖子",
+      "description": "为客户起草更新。每篇帖子经 Tentaship 审核后才能在社区中显示。",
+      "unavailableTitle": "暂时无法加载你的帖子，请稍后重试。",
+      "closed": "发布功能尚未开放。你可以在这里查看以前的帖子，但开放前无法新建或修改任何内容。",
+      "statusUnknown": "无法确认发布功能是否开放，因此暂时无法修改内容。",
+      "forbidden": "你可以查看社区，但当前角色无权管理帖子。请让企业所有者或管理员代你发布。",
+      "moderationNote": "帖子只有通过平台审核、企业资料已发布且企业处于活跃状态时，才对客户可见。",
+      "empty": "你还没有帖子。",
+      "awaitingNote": "正在等待平台审核。审核结果出来后可再次编辑。",
+      "rejectedBecause": "未获批准：{reason}。请编辑帖子并重新提交。",
+      "composer": {
+        "new": "新建帖子",
+        "newTitle": "新建帖子",
+        "editTitle": "编辑帖子",
+        "body": "帖子正文",
+        "bodyHelp": "纯文本，最多 {max} 个字符。",
+        "link": "链接（选填，仅限 https）",
+        "language": "帖子语言",
+        "rules": "不得使用格式、提及账号、话题标签、电子邮件地址或电话号码。优惠和促销适用与其他帖子相同的审核流程。",
+        "save": "保存草稿",
+        "saving": "正在保存…",
+        "cancel": "取消",
+        "saveAndSubmit": "保存并提交审核",
+        "savedNotSubmitted": "正文已保存为草稿，尚未提交。",
+        "submitNote": "提交后，帖子将交由平台审核。审核通过前不会公开任何内容。",
+        "image": "图片（选填）",
+        "imageHelp": "支持 PNG、JPEG 或 WebP，至少 200 px，最大 3 MB。图片与帖子一并审核，通过后才会公开。",
+        "imageAlt": "附件图片预览",
+        "imageUploading": "正在上传…",
+        "imageRemove": "移除图片",
+        "imageReplace": "替换图片"
+      },
+      "languages": {
+        "en": "英语",
+        "fr": "法语",
+        "es": "西班牙语",
+        "ar": "阿拉伯语"
+      },
+      "groups": {
+        "drafts": "草稿",
+        "review": "待审核",
+        "live": "已发布",
+        "rejected": "需修改",
+        "suspended": "已被平台暂停",
+        "archived": "已归档"
+      },
+      "stages": {
+        "draft": "草稿",
+        "awaiting_review": "待审核",
+        "rejected": "已发布",
+        "live": "需修改",
+        "suspended": "已暂停",
+        "archived": "已归档"
+      },
+      "actions": {
+        "edit": "编辑",
+        "submit": "提交审核",
+        "archive": "归档"
+      },
+      "errors": {
+        "closed": "发布功能未开放。",
+        "forbidden": "当前角色无权管理帖子。",
+        "invalid": "无法保存帖子。请根据上方规则检查正文和链接。",
+        "conflict": "帖子处于当前状态时无法修改。",
+        "cap": "你的企业已达到每日发帖上限，请明天重试。",
+        "profile": "提交帖子前必须先发布企业资料。草稿已保存。",
+        "failed": "出了点问题，请重试。",
+        "link": "链接必须指向你自己企业的网站，即已发布资料中列出的网站。",
+        "inactive": "你的企业不处于活跃状态，无法准备或提交帖子。",
+        "image": "无法使用此图片。请选择至少 200 px、最大 3 MB 的 PNG、JPEG 或 WebP 图片。",
+        "imageUnavailable": "暂时无法上传图片。你可以不添加图片直接保存帖子。"
+      },
+      "reasons": {
+        "hate_or_harassment": "仇恨或骚扰内容",
+        "threats": "威胁",
+        "sexual_content": "色情内容",
+        "illegal_goods_services": "非法商品或服务",
+        "fraud_or_scam": "欺诈或诈骗",
+        "impersonation": "冒充他人或机构",
+        "personal_data": "个人数据",
+        "misleading_claim": "误导性声明",
+        "competitor_disparagement": "贬损竞争对手",
+        "unsafe_link": "不安全的链接",
+        "spam_or_duplicate": "垃圾信息或重复帖子"
+      },
+      "eligibility": {
+        "title": "发帖要求",
+        "ready": "你的资料已发布，企业也处于活跃状态。你可以提交帖子审核。",
+        "draftsOnly": "你现在可以编写并保存草稿。提交审核前需满足以下条件：",
+        "inactive": "你的企业不处于活跃状态。",
+        "manageProfile": "管理并发布企业资料",
+        "b2bNote": "参与商业网络（条款、验证和套餐）属于独立流程，并非在社区发帖的条件。",
+        "profile": {
+          "none": "你尚未开始创建企业资料。请创建并提交审核。",
+          "unpublished": "企业资料尚未发布。请从资料页面提交审核。",
+          "withdrawn": "你的企业资料已撤回。请从资料页面重新发布。",
+          "suspended": "平台已暂停你的企业资料。",
+          "published": "你的企业资料已发布。"
+        }
       }
     }
   }

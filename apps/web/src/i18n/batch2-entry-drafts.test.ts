@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2845\/\d+ source keys each; 34140 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2987\/\d+ source keys each; 35844 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -883,7 +883,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2845);
+    expect(coverage.translated).toBe(12 * 2987);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
@@ -894,6 +894,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.purchases.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.integrationsCentre.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.kiosk(?:Terminals|Operational)\./.test(gap.key))).toBe(false);
+    expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.(?:loyaltyAnalytics|directory)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.customer.surveys.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:wallet|scanBusiness)\./.test(gap.key))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.customer\.(?:qrPage|qrActivity)\./.test(gap.key))).toBe(false);
@@ -929,6 +930,21 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
     expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
+  });
+
+  it('requires the analytics customer plural and the independently formatted total', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(cell)=>({loyalty:{loyaltyAnalytics:{cell}}});
+      const source=doc('{customers, plural, one {# customer} other {# customers}} · {total}');
+      const good=doc('{customers, plural, one {# Person} other {# Personen}} · {total}');
+      const missing=doc('{customers, plural, one {# Person} other {# Personen}}');
+      const wrong=doc('{count, plural, one {# Person} other {# Personen}} · {total}');
+      process.stdout.write(JSON.stringify([good,missing,wrong].map((draft)=>validateDraft('de',draft,source))));`,
+    ], { encoding: 'utf8' });
+    const error = ['de:loyalty.loyaltyAnalytics.cell: invalid structured message'];
+    expect(JSON.parse(out)).toEqual([[], error, error]);
   });
 
   it('allows the kiosk breadcrumb separator without allowing markup or different navigation labels', () => {
@@ -1123,6 +1139,28 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
       'de:feedback.staff.selectRowAriaLabel: invalid structured message',
       'de:feedback.staff.multiSelectHint: keyboard shortcut changed',
     ]]);
+  });
+
+  it('keeps the Community composer limits, link protocol and localized moderation reason', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(link,bodyHelp,imageHelp,rejectedBecause)=>({businessCommunity:{posts:{
+        composer:{link,bodyHelp,imageHelp},rejectedBecause,
+      }}});
+      const source=doc('Link (https only)','Up to {max} characters.',
+        'PNG, JPEG or WebP, at least 200 px, up to 3 MB.','Not approved: {reason}.');
+      const good=doc('Link (nur https)','Bis zu {max} Zeichen.',
+        'PNG, JPEG oder WebP, mindestens 200 px, maximal 3 MB.','Nicht genehmigt: {reason}.');
+      const bad=doc('Link (nur http)','Bis zu 2000 Zeichen.',
+        'PNG oder JPEG, mindestens 300 px, maximal 3 MB.','Nicht genehmigt.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    for (const key of ['composer.link', 'composer.bodyHelp', 'composer.imageHelp', 'rejectedBecause']) {
+      expect(bad.some((error: string) => error.startsWith(`de:businessCommunity.posts.${key}:`))).toBe(true);
+    }
   });
 
   it('rejects missing or unchanged copy, wrong script, markup, altered branding and extra keys', () => {

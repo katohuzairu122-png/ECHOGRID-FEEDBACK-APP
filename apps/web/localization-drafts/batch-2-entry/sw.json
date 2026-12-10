@@ -2569,6 +2569,76 @@
           "body": "Jaribu tena au zungumza na mfanyakazi."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Uchanganuzi",
+      "subtitle": "Takwimu zilizothibitishwa zinatokana tu na manunuzi yaliyothibitishwa. Makadirio huwekwa alama kama makadirio ya baadaye. Uchanganuzi wa msimbo na usajili wa ziara huonyesha nia, si mauzo.",
+      "unavailable": "Uchanganuzi bado haupatikani.",
+      "from": "Kuanzia",
+      "to": "Hadi",
+      "apply": "Tekeleza",
+      "periodNote": "Siku zinahesabiwa kwa UTC; siku ya mwisho imejumuishwa.",
+      "verifiedTitle": "Mauzo yaliyothibitishwa",
+      "verifiedBadge": "Imethibitishwa",
+      "verifiedHelp": "Manunuzi yaliyorekodiwa na kuthibitishwa pekee. Manunuzi yaliyorejeshewa pesa na rekodi zilizobatilishwa zimeondolewa na kuorodheshwa kando.",
+      "confirmedTotal": "Jumla iliyothibitishwa",
+      "confirmedPurchases": "Manunuzi yaliyothibitishwa",
+      "confirmedCustomers": "Wateja",
+      "excluded": "Haijajumuishwa",
+      "excludedLine": "Pesa zimerejeshwa: {refunded}, rekodi zimebatilishwa: {reversed}",
+      "byBranch": "Kwa tawi",
+      "byChannel": "Kwa njia ya ununuzi",
+      "withheld": "Haionyeshwi ili kulinda faragha ya makundi madogo ya wateja.",
+      "noData": "Hakuna manunuzi yaliyothibitishwa katika kipindi hiki.",
+      "cell": "{customers, plural, one {mteja #} other {wateja #}} · {total}",
+      "estimateTitle": "Makadirio",
+      "estimateBadge": "Kadirio",
+      "estimateHelp": "Haya ni makadirio ya baadaye au thamani zinazotokana na hesabu, si mauzo yaliyorekodiwa. Kila moja inaonyesha jinsi ilivyokokotolewa.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Wastani wa matumizi yaliyothibitishwa kwa kila mteja",
+        "projectedPeriodConfirmedTotal": "Jumla inayokadiriwa kwa kipindi chote"
+      },
+      "notEnoughData": "data haitoshi",
+      "engagementTitle": "Ushiriki",
+      "engagementBadge": "Si mauzo",
+      "engagementHelp": "Uchanganuzi wa QR au usajili wa ziara huonyesha nia au ziara. Haithibitishi ununuzi na haiongezwi kwenye mauzo.",
+      "qrScans": "Uchanganuzi wa QR",
+      "checkIns": "Ziara zilizosajiliwa",
+      "engagementNone": "Takwimu za ushiriki bado hazijaunganishwa.",
+      "metricUnavailable": "Haijarekodiwa"
+    },
+    "directory": {
+      "title": "Wateja",
+      "subtitle": "Wanachama wa biashara yako, pamoja na salio lao la uaminifu na manunuzi yao yaliyothibitishwa.",
+      "searchLabel": "Tafuta wateja",
+      "search": "Jina",
+      "statusLabel": "Uanachama",
+      "apply": "Tekeleza",
+      "empty": "Hakuna wateja wanaolingana.",
+      "never": "Kamwe",
+      "unnamed": "Mteja asiye na jina",
+      "paging": "Kurasa",
+      "previous": "Iliyotangulia",
+      "next": "Inayofuata",
+      "note": "Matumizi yanahesabu manunuzi yaliyothibitishwa pekee. Manunuzi yaliyorejeshewa pesa na rekodi zilizobatilishwa hazijumuishwi. Maelezo ya mawasiliano hayaonyeshwi hapa.",
+      "columns": {
+        "name": "Mteja",
+        "status": "Uanachama",
+        "joined": "Alijiunga",
+        "points": "Pointi",
+        "purchases": "Manunuzi",
+        "spend": "Matumizi",
+        "lastPurchase": "Ununuzi wa mwisho"
+      },
+      "status": {
+        "active": "Unatumika",
+        "pending": "Unasubiri",
+        "suspended": "Umesimamishwa",
+        "left": "Alijiondoa",
+        "business_exited": "Aliondolewa na biashara",
+        "closed": "Umefungwa"
+      },
+      "unavailable": "Orodha ya wateja bado haipatikani kwa biashara yako."
     }
   },
   "messaging": {
@@ -3479,6 +3549,110 @@
         "single_choice": "Chaguo moja",
         "multi_choice": "Chaguo zaidi ya moja",
         "boolean": "Ndiyo au hapana"
+      }
+    }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Machapisho yangu",
+      "description": "Andaa rasimu za taarifa kwa wateja wako. Tentaship hukagua kila chapisho kabla halijaonekana katika Jumuiya.",
+      "unavailableTitle": "Machapisho yako hayakuweza kupakiwa kwa sasa. Jaribu tena baada ya muda mfupi.",
+      "closed": "Uchapishaji bado haujafunguliwa. Unaweza kusoma machapisho yako ya awali hapa, lakini huwezi kuunda wala kubadilisha chochote hadi uchapishaji ufunguliwe.",
+      "statusUnknown": "Hatukuweza kuthibitisha ikiwa uchapishaji umefunguliwa, kwa hivyo hakuna kinachoweza kubadilishwa sasa.",
+      "forbidden": "Unaweza kutazama Jumuiya, lakini jukumu lako haliruhusu kusimamia machapisho. Omba mmiliki wa biashara au msimamizi akuchapishie.",
+      "moderationNote": "Wateja huona chapisho baada ya jukwaa kulikubali, mradi wasifu wa biashara yako umechapishwa na biashara yako iko hai.",
+      "empty": "Bado huna machapisho.",
+      "awaitingNote": "Inasubiri ukaguzi wa jukwaa. Unaweza kulihariri tena baada ya uamuzi.",
+      "rejectedBecause": "Halijaidhinishwa: {reason}. Hariri chapisho na uliwasilishe tena.",
+      "composer": {
+        "new": "Chapisho jipya",
+        "newTitle": "Chapisho jipya",
+        "editTitle": "Hariri chapisho",
+        "body": "Maandishi ya chapisho",
+        "bodyHelp": "Maandishi yasiyo na muundo, hadi herufi {max}.",
+        "link": "Kiungo (si lazima, https pekee)",
+        "language": "Lugha ya chapisho",
+        "rules": "Usitumie uumbizaji, kutaja akaunti, lebo za reli, anwani za barua pepe wala namba za simu. Ofa na promosheni hukaguliwa kama machapisho mengine.",
+        "save": "Hifadhi rasimu",
+        "saving": "Inahifadhiwa…",
+        "cancel": "Ghairi",
+        "saveAndSubmit": "Hifadhi na uwasilishe kwa ukaguzi",
+        "savedNotSubmitted": "Maandishi yako yamehifadhiwa kama rasimu. Hayajawasilishwa.",
+        "submitNote": "Kuwasilisha kunatuma chapisho likaguliwe na jukwaa. Hakuna kitakachoonekana hadharani hadi liidhinishwe.",
+        "image": "Picha (si lazima)",
+        "imageHelp": "PNG, JPEG au WebP, angalau 200 px, hadi 3 MB. Picha hukaguliwa pamoja na chapisho kabla ya kuonekana hadharani.",
+        "imageAlt": "Onyesho la awali la picha iliyoambatishwa",
+        "imageUploading": "Inapakiwa…",
+        "imageRemove": "Ondoa picha",
+        "imageReplace": "Badilisha picha"
+      },
+      "languages": {
+        "en": "Kiingereza",
+        "fr": "Kifaransa",
+        "es": "Kihispania",
+        "ar": "Kiarabu"
+      },
+      "groups": {
+        "drafts": "Rasimu",
+        "review": "Inasubiri ukaguzi",
+        "live": "Yamechapishwa",
+        "rejected": "Inahitaji mabadiliko",
+        "suspended": "Yamesimamishwa na jukwaa",
+        "archived": "Yamewekwa kwenye kumbukumbu"
+      },
+      "stages": {
+        "draft": "Rasimu",
+        "awaiting_review": "Inasubiri ukaguzi",
+        "rejected": "Limechapishwa",
+        "live": "Inahitaji mabadiliko",
+        "suspended": "Limesimamishwa",
+        "archived": "Limewekwa kwenye kumbukumbu"
+      },
+      "actions": {
+        "edit": "Hariri",
+        "submit": "Wasilisha kwa ukaguzi",
+        "archive": "Weka kwenye kumbukumbu"
+      },
+      "errors": {
+        "closed": "Uchapishaji haujafunguliwa.",
+        "forbidden": "Jukumu lako haliruhusu kusimamia machapisho.",
+        "invalid": "Chapisho halikuweza kuhifadhiwa. Kagua maandishi na kiungo kwa kufuata kanuni zilizo hapo juu.",
+        "conflict": "Chapisho hili haliwezi kubadilishwa katika hali yake ya sasa.",
+        "cap": "Biashara yako imefikia kikomo cha machapisho cha kila siku. Jaribu tena kesho.",
+        "profile": "Wasifu wa biashara yako lazima uchapishwe kabla ya kuwasilisha chapisho. Rasimu yako imehifadhiwa.",
+        "failed": "Hitilafu imetokea. Jaribu tena.",
+        "link": "Kiungo lazima kielekeze kwenye tovuti yako ya biashara, ile iliyo kwenye wasifu uliochapishwa.",
+        "inactive": "Biashara yako haiko hai, kwa hivyo machapisho hayawezi kuandaliwa wala kuwasilishwa.",
+        "image": "Picha hii haiwezi kutumika. Chagua picha ya PNG, JPEG au WebP yenye angalau 200 px na isiyozidi 3 MB.",
+        "imageUnavailable": "Kupakia picha hakupatikani kwa sasa. Unaweza kuhifadhi chapisho bila picha."
+      },
+      "reasons": {
+        "hate_or_harassment": "maudhui ya chuki au unyanyasaji",
+        "threats": "vitisho",
+        "sexual_content": "maudhui ya kingono",
+        "illegal_goods_services": "bidhaa au huduma zisizo halali",
+        "fraud_or_scam": "ulaghai au utapeli",
+        "impersonation": "kuiga utambulisho wa mwingine",
+        "personal_data": "data binafsi",
+        "misleading_claim": "dai la kupotosha",
+        "competitor_disparagement": "kudhalilisha mshindani",
+        "unsafe_link": "kiungo kisicho salama",
+        "spam_or_duplicate": "barua taka au chapisho lililorudiwa"
+      },
+      "eligibility": {
+        "title": "Masharti ya kuchapisha",
+        "ready": "Wasifu wako umechapishwa na biashara yako iko hai. Unaweza kuwasilisha machapisho kwa ukaguzi.",
+        "draftsOnly": "Unaweza kuandika na kuhifadhi rasimu sasa. Ili kuwasilisha kwa ukaguzi, timiza masharti yafuatayo:",
+        "inactive": "Biashara yako haiko hai.",
+        "manageProfile": "Dhibiti na uchapishe wasifu wa biashara yako",
+        "b2bNote": "Ushiriki katika Mtandao wa Biashara (masharti, uthibitishaji na mpango) ni tofauti na hauhitajiki kwa machapisho ya Jumuiya.",
+        "profile": {
+          "none": "Bado hujaanza wasifu wako wa biashara. Uanze kisha uuwasilishe kwa ukaguzi.",
+          "unpublished": "Wasifu wa biashara yako bado haujachapishwa. Uwasilishe kwa ukaguzi kutoka ukurasa wa wasifu.",
+          "withdrawn": "Wasifu wa biashara yako uliondolewa kwenye uchapishaji. Uuchapishe tena kutoka ukurasa wa wasifu.",
+          "suspended": "Wasifu wa biashara yako umesimamishwa na jukwaa.",
+          "published": "Wasifu wa biashara yako umechapishwa."
+        }
       }
     }
   }

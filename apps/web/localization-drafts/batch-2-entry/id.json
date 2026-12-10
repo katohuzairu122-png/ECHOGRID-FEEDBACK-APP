@@ -2569,6 +2569,76 @@
           "body": "Coba lagi atau hubungi petugas."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Analitik",
+      "subtitle": "Angka terverifikasi hanya berasal dari pembelian yang terkonfirmasi. Perkiraan diberi label proyeksi. Pemindaian dan pencatatan kunjungan menunjukkan minat, bukan penjualan.",
+      "unavailable": "Analitik belum tersedia.",
+      "from": "Dari",
+      "to": "Sampai",
+      "apply": "Terapkan",
+      "periodNote": "Hari dihitung dalam UTC, termasuk hari terakhir.",
+      "verifiedTitle": "Penjualan terverifikasi",
+      "verifiedBadge": "Terverifikasi",
+      "verifiedHelp": "Hanya pembelian yang tercatat dan terkonfirmasi. Pembelian dengan pengembalian dana dan catatan yang dibalik tidak dihitung dan ditampilkan terpisah.",
+      "confirmedTotal": "Total terkonfirmasi",
+      "confirmedPurchases": "Pembelian terkonfirmasi",
+      "confirmedCustomers": "Pelanggan",
+      "excluded": "Tidak disertakan",
+      "excludedLine": "Dana dikembalikan: {refunded}; catatan dibalik: {reversed}",
+      "byBranch": "Menurut cabang",
+      "byChannel": "Menurut kanal",
+      "withheld": "Data disembunyikan untuk melindungi privasi kelompok pelanggan kecil.",
+      "noData": "Tidak ada pembelian terkonfirmasi dalam periode ini.",
+      "cell": "{customers, plural, other {# pelanggan}} · {total}",
+      "estimateTitle": "Perkiraan",
+      "estimateBadge": "Perkiraan",
+      "estimateHelp": "Ini adalah proyeksi atau nilai hasil perhitungan, bukan penjualan yang tercatat. Cara perhitungan ditampilkan untuk setiap nilai.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Rata-rata pengeluaran terkonfirmasi per pelanggan",
+        "projectedPeriodConfirmedTotal": "Total proyeksi untuk seluruh periode"
+      },
+      "notEnoughData": "data tidak mencukupi",
+      "engagementTitle": "Interaksi",
+      "engagementBadge": "Bukan penjualan",
+      "engagementHelp": "Pemindaian QR atau pencatatan kunjungan menunjukkan minat atau kunjungan. Ini bukan bukti pembelian dan tidak pernah dihitung sebagai penjualan.",
+      "qrScans": "Pemindaian QR",
+      "checkIns": "Kunjungan tercatat",
+      "engagementNone": "Angka interaksi belum terhubung.",
+      "metricUnavailable": "Tidak tercatat"
+    },
+    "directory": {
+      "title": "Pelanggan",
+      "subtitle": "Anggota bisnis Anda, beserta saldo loyalitas dan pembelian yang terkonfirmasi.",
+      "searchLabel": "Cari pelanggan",
+      "search": "Nama",
+      "statusLabel": "Keanggotaan",
+      "apply": "Terapkan",
+      "empty": "Tidak ada pelanggan yang cocok.",
+      "never": "Belum pernah",
+      "unnamed": "Pelanggan tanpa nama",
+      "paging": "Halaman",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya",
+      "note": "Pengeluaran hanya mencakup pembelian terkonfirmasi. Pembelian dengan pengembalian dana dan catatan yang dibalik tidak dihitung. Rincian kontak tidak ditampilkan di sini.",
+      "columns": {
+        "name": "Pelanggan",
+        "status": "Keanggotaan",
+        "joined": "Bergabung pada",
+        "points": "Poin",
+        "purchases": "Pembelian",
+        "spend": "Pengeluaran",
+        "lastPurchase": "Pembelian terakhir"
+      },
+      "status": {
+        "active": "Aktif",
+        "pending": "Menunggu",
+        "suspended": "Ditangguhkan",
+        "left": "Keluar",
+        "business_exited": "Dikeluarkan oleh bisnis",
+        "closed": "Ditutup"
+      },
+      "unavailable": "Direktori pelanggan belum tersedia untuk bisnis Anda."
     }
   },
   "messaging": {
@@ -3479,6 +3549,110 @@
         "single_choice": "Pilihan tunggal",
         "multi_choice": "Pilihan ganda",
         "boolean": "Ya atau tidak"
+      }
+    }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Postingan saya",
+      "description": "Buat draf kabar terbaru untuk pelanggan Anda. Tentaship meninjau setiap postingan sebelum dapat ditampilkan di Komunitas.",
+      "unavailableTitle": "Postingan Anda belum dapat dimuat. Coba lagi sebentar lagi.",
+      "closed": "Penerbitan belum dibuka. Anda dapat membaca postingan terdahulu di sini, tetapi tidak dapat membuat atau mengubah apa pun hingga penerbitan dibuka.",
+      "statusUnknown": "Status penerbitan tidak dapat diperiksa, jadi saat ini tidak ada yang dapat diubah.",
+      "forbidden": "Anda dapat melihat Komunitas, tetapi peran Anda tidak dapat mengelola postingan. Minta pemilik bisnis atau admin untuk menerbitkannya.",
+      "moderationNote": "Postingan hanya terlihat oleh pelanggan setelah disetujui platform, selama profil bisnis Anda sudah diterbitkan dan bisnis Anda aktif.",
+      "empty": "Anda belum memiliki postingan.",
+      "awaitingNote": "Menunggu peninjauan platform. Anda dapat mengeditnya lagi setelah ada keputusan.",
+      "rejectedBecause": "Tidak disetujui: {reason}. Edit postingan dan ajukan kembali.",
+      "composer": {
+        "new": "Postingan baru",
+        "newTitle": "Postingan baru",
+        "editTitle": "Edit postingan",
+        "body": "Teks postingan",
+        "bodyHelp": "Teks biasa, maksimal {max} karakter.",
+        "link": "Tautan (opsional, hanya https)",
+        "language": "Bahasa postingan",
+        "rules": "Jangan gunakan pemformatan, penyebutan akun, tagar, alamat email, atau nomor telepon. Penawaran dan promosi ditinjau dengan cara yang sama seperti postingan lainnya.",
+        "save": "Simpan draf",
+        "saving": "Menyimpan…",
+        "cancel": "Batal",
+        "saveAndSubmit": "Simpan dan ajukan untuk ditinjau",
+        "savedNotSubmitted": "Teks Anda disimpan sebagai draf. Teks belum diajukan.",
+        "submitNote": "Pengajuan mengirim postingan untuk dimoderasi platform. Tidak ada yang ditampilkan kepada publik sebelum disetujui.",
+        "image": "Gambar (opsional)",
+        "imageHelp": "PNG, JPEG, atau WebP, minimal 200 px, maksimal 3 MB. Gambar ditinjau bersama postingan sebelum ditampilkan kepada publik.",
+        "imageAlt": "Pratinjau gambar terlampir",
+        "imageUploading": "Mengunggah…",
+        "imageRemove": "Hapus gambar",
+        "imageReplace": "Ganti gambar"
+      },
+      "languages": {
+        "en": "Inggris",
+        "fr": "Prancis",
+        "es": "Spanyol",
+        "ar": "Arab"
+      },
+      "groups": {
+        "drafts": "Draf",
+        "review": "Menunggu peninjauan",
+        "live": "Terbit",
+        "rejected": "Perlu perubahan",
+        "suspended": "Ditangguhkan oleh platform",
+        "archived": "Diarsipkan"
+      },
+      "stages": {
+        "draft": "Draf",
+        "awaiting_review": "Menunggu peninjauan",
+        "rejected": "Terbit",
+        "live": "Perlu perubahan",
+        "suspended": "Ditangguhkan",
+        "archived": "Diarsipkan"
+      },
+      "actions": {
+        "edit": "Edit postingan",
+        "submit": "Ajukan untuk ditinjau",
+        "archive": "Arsipkan"
+      },
+      "errors": {
+        "closed": "Penerbitan belum dibuka.",
+        "forbidden": "Peran Anda tidak dapat mengelola postingan.",
+        "invalid": "Postingan tidak dapat disimpan. Periksa teks dan tautan sesuai aturan di atas.",
+        "conflict": "Postingan ini tidak dapat diubah dalam statusnya saat ini.",
+        "cap": "Bisnis Anda telah mencapai batas postingan harian. Coba lagi besok.",
+        "profile": "Profil bisnis Anda harus diterbitkan sebelum postingan dapat diajukan. Draf Anda sudah disimpan.",
+        "failed": "Terjadi kesalahan. Coba lagi.",
+        "link": "Tautan harus menuju situs bisnis Anda sendiri yang tercantum di profil terbit.",
+        "inactive": "Bisnis Anda tidak aktif sehingga postingan tidak dapat disiapkan atau diajukan.",
+        "image": "Gambar ini tidak dapat digunakan. Pilih gambar PNG, JPEG, atau WebP dengan ukuran minimal 200 px dan maksimal 3 MB.",
+        "imageUnavailable": "Unggah gambar sedang tidak tersedia. Anda dapat menyimpan postingan tanpa gambar."
+      },
+      "reasons": {
+        "hate_or_harassment": "konten kebencian atau pelecehan",
+        "threats": "ancaman",
+        "sexual_content": "konten seksual",
+        "illegal_goods_services": "barang atau jasa ilegal",
+        "fraud_or_scam": "penipuan atau kecurangan",
+        "impersonation": "menyamar sebagai pihak lain",
+        "personal_data": "data pribadi",
+        "misleading_claim": "klaim menyesatkan",
+        "competitor_disparagement": "merendahkan pesaing",
+        "unsafe_link": "tautan tidak aman",
+        "spam_or_duplicate": "spam atau postingan duplikat"
+      },
+      "eligibility": {
+        "title": "Persyaratan posting",
+        "ready": "Profil Anda sudah diterbitkan dan bisnis Anda aktif. Anda dapat mengajukan postingan untuk ditinjau.",
+        "draftsOnly": "Anda dapat menulis dan menyimpan draf sekarang. Untuk mengajukan peninjauan, penuhi persyaratan berikut:",
+        "inactive": "Bisnis Anda tidak aktif.",
+        "manageProfile": "Kelola dan terbitkan profil bisnis Anda",
+        "b2bNote": "Partisipasi dalam Jaringan Bisnis (ketentuan, verifikasi, paket) terpisah dan tidak diperlukan untuk membuat postingan Komunitas.",
+        "profile": {
+          "none": "Profil bisnis Anda belum mulai dibuat. Mulai buat dan ajukan untuk ditinjau.",
+          "unpublished": "Profil bisnis Anda belum terbit. Ajukan untuk ditinjau dari halaman profil.",
+          "withdrawn": "Profil bisnis Anda ditarik dari publikasi. Terbitkan kembali dari halaman profil.",
+          "suspended": "Profil bisnis Anda ditangguhkan oleh platform.",
+          "published": "Profil bisnis Anda sudah terbit."
+        }
       }
     }
   }

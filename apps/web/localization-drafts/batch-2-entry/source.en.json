@@ -2569,6 +2569,76 @@
           "body": "Please try again or see a member of staff."
         }
       }
+    },
+    "loyaltyAnalytics": {
+      "title": "Analytics",
+      "subtitle": "Verified figures come only from confirmed purchases. Estimates are labelled projections. Scans and check-ins are interest, never sales.",
+      "unavailable": "Analytics are not available yet.",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "periodNote": "Days are counted in UTC; the end day is included.",
+      "verifiedTitle": "Verified sales",
+      "verifiedBadge": "Verified",
+      "verifiedHelp": "Recorded, confirmed purchases only. Refunded and reversed purchases are excluded and listed separately.",
+      "confirmedTotal": "Confirmed total",
+      "confirmedPurchases": "Confirmed purchases",
+      "confirmedCustomers": "Customers",
+      "excluded": "Excluded",
+      "excludedLine": "{refunded} refunded, {reversed} reversed",
+      "byBranch": "By branch",
+      "byChannel": "By channel",
+      "withheld": "Withheld to protect small groups of customers.",
+      "noData": "No confirmed purchases in this period.",
+      "cell": "{customers, plural, one {# customer} other {# customers}} · {total}",
+      "estimateTitle": "Estimates",
+      "estimateBadge": "Estimate",
+      "estimateHelp": "These are projections or derived values, not recorded sales. Each shows how it was calculated.",
+      "estimate": {
+        "averageConfirmedPerCustomer": "Average confirmed spend per customer",
+        "projectedPeriodConfirmedTotal": "Projected total for the full period"
+      },
+      "notEnoughData": "not enough data",
+      "engagementTitle": "Engagement",
+      "engagementBadge": "Not a sale",
+      "engagementHelp": "A QR scan or check-in shows interest or a visit. It never proves a purchase and is never added to sales.",
+      "qrScans": "QR scans",
+      "checkIns": "Check-ins",
+      "engagementNone": "Engagement figures are not connected yet.",
+      "metricUnavailable": "Not recorded"
+    },
+    "directory": {
+      "title": "Customers",
+      "subtitle": "The members of your business, with their loyalty balance and confirmed purchases.",
+      "searchLabel": "Search customers",
+      "search": "Name",
+      "statusLabel": "Membership",
+      "apply": "Apply",
+      "empty": "No customers match.",
+      "never": "Never",
+      "unnamed": "Unnamed customer",
+      "paging": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "note": "Spend counts confirmed purchases only. Refunded and reversed purchases are excluded. Contact details are not shown here.",
+      "columns": {
+        "name": "Customer",
+        "status": "Membership",
+        "joined": "Joined",
+        "points": "Points",
+        "purchases": "Purchases",
+        "spend": "Spend",
+        "lastPurchase": "Last purchase"
+      },
+      "status": {
+        "active": "Active",
+        "pending": "Pending",
+        "suspended": "Suspended",
+        "left": "Left",
+        "business_exited": "Removed by business",
+        "closed": "Closed"
+      },
+      "unavailable": "The customer directory is not available for your business yet."
     }
   },
   "messaging": {
@@ -3479,6 +3549,110 @@
         "single_choice": "Single choice",
         "multi_choice": "Multiple choice",
         "boolean": "Yes or no"
+      }
+    }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "My Posts",
+      "description": "Draft updates for your customers. Every post is reviewed by Tentaship before it can appear in Community.",
+      "unavailableTitle": "Your posts could not be loaded right now. Try again shortly.",
+      "closed": "Publishing is not open yet. You can read your earlier posts here, but nothing can be created or changed until publishing is opened.",
+      "statusUnknown": "We could not read whether publishing is open, so nothing can be changed right now.",
+      "forbidden": "You can see Community, but your role cannot manage posts. Ask your business owner or an admin to publish for you.",
+      "moderationNote": "A post is visible to customers only after the platform has approved it, while your business profile is published and your business is active.",
+      "empty": "You have no posts yet.",
+      "awaitingNote": "Waiting for the platform's review. You can edit it again after it has been decided.",
+      "rejectedBecause": "Not approved: {reason}. Edit the post and submit it again.",
+      "composer": {
+        "new": "New post",
+        "newTitle": "New post",
+        "editTitle": "Edit post",
+        "body": "Post text",
+        "bodyHelp": "Plain text, up to {max} characters.",
+        "link": "Link (optional, https only)",
+        "language": "Language of the post",
+        "rules": "No formatting, mentions, hashtags, email addresses or phone numbers. Offers and promotions follow the same review as every other post.",
+        "save": "Save draft",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "saveAndSubmit": "Save and submit for review",
+        "savedNotSubmitted": "Your text is saved as a draft. It was not submitted.",
+        "submitNote": "Submitting sends the post to platform moderation. Nothing is public until it is approved.",
+        "image": "Picture (optional)",
+        "imageHelp": "PNG, JPEG or WebP, at least 200 px, up to 3 MB. Reviewed with the post before anything is public.",
+        "imageAlt": "Attached picture preview",
+        "imageUploading": "Uploading…",
+        "imageRemove": "Remove picture",
+        "imageReplace": "Replace picture"
+      },
+      "languages": {
+        "en": "English",
+        "fr": "French",
+        "es": "Spanish",
+        "ar": "Arabic"
+      },
+      "groups": {
+        "drafts": "Drafts",
+        "review": "Awaiting review",
+        "live": "Live",
+        "rejected": "Needs changes",
+        "suspended": "Suspended by the platform",
+        "archived": "Archived"
+      },
+      "stages": {
+        "draft": "Draft",
+        "awaiting_review": "Awaiting review",
+        "rejected": "Needs changes",
+        "live": "Live",
+        "suspended": "Suspended",
+        "archived": "Archived"
+      },
+      "actions": {
+        "edit": "Edit",
+        "submit": "Submit for review",
+        "archive": "Archive"
+      },
+      "errors": {
+        "closed": "Publishing is not open.",
+        "forbidden": "Your role cannot manage posts.",
+        "invalid": "The post could not be saved. Check the text and the link against the rules above.",
+        "conflict": "This post cannot be changed in its current state.",
+        "cap": "The daily post limit for your business has been reached. Try again tomorrow.",
+        "profile": "Your business profile must be published before a post can be submitted. Your draft is saved.",
+        "failed": "Something went wrong. Try again.",
+        "link": "A link must point to your own business website (the one on your published profile).",
+        "inactive": "Your business is not active, so posts cannot be prepared or submitted.",
+        "image": "This picture cannot be used. Choose a PNG, JPEG or WebP image of at least 200 px and up to 3 MB.",
+        "imageUnavailable": "Picture upload is not available right now. You can save the post without a picture."
+      },
+      "reasons": {
+        "hate_or_harassment": "hateful or harassing content",
+        "threats": "threats",
+        "sexual_content": "sexual content",
+        "illegal_goods_services": "illegal goods or services",
+        "fraud_or_scam": "fraud or scam",
+        "impersonation": "impersonation",
+        "personal_data": "personal data",
+        "misleading_claim": "misleading claim",
+        "competitor_disparagement": "disparaging a competitor",
+        "unsafe_link": "unsafe link",
+        "spam_or_duplicate": "spam or duplicate"
+      },
+      "eligibility": {
+        "title": "Posting requirements",
+        "ready": "Your profile is published and your business is active. You can submit posts for review.",
+        "draftsOnly": "You can write and save drafts now. Submitting for review needs the following:",
+        "inactive": "Your business is not active.",
+        "manageProfile": "Manage and publish your business profile",
+        "b2bNote": "Business Network participation (terms, verification, plan) is separate and is not needed for Community posts.",
+        "profile": {
+          "none": "Your business profile has not been started. Start it and submit it for review.",
+          "unpublished": "Your business profile is not published yet. Submit it for review from the profile page.",
+          "withdrawn": "Your business profile was withdrawn. Re-publish it from the profile page.",
+          "suspended": "Your business profile is suspended by the platform.",
+          "published": "Your business profile is published."
+        }
       }
     }
   }
