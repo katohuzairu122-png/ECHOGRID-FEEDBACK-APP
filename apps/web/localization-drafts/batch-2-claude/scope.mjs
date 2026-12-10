@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const here = new URL('./', import.meta.url);
 const messages = new URL('../../messages/en/', import.meta.url);
 const entry = new URL('../batch-2-entry/source.en.json', import.meta.url);
-export const NAMESPACES = ['common', 'dashboard', 'branches', 'landing', 'platform'];
+export const NAMESPACES = ['common', 'dashboard', 'branches', 'landing', 'platform', 'legal'];
 
 /** Visible-copy keys owned by the loyalty, feedback, analytics, notifications and Business Community workstreams (Dot). Left untouched. */
 export const DOT_OWNED = [
@@ -27,6 +27,7 @@ export const BATCH_RULES = [
   ['b3-branches', /^branches\./],
   ['b4-landing', /^landing\./],
   ['b5-platform', /^platform\./],
+  ['b6-legal', /^legal\./],
 ];
 
 function flatten(value, prefix, out) {
