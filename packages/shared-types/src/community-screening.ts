@@ -123,6 +123,10 @@ export interface ScreeningResult {
   progress: { passed: number; total: number };
 }
 
+/** This package compiles without DOM typings; the URL parser is a runtime global in browsers and Workers. Only what the link rules read is declared. */
+type ParsedUrl = { protocol: string; username: string; password: string; hostname: string; href: string };
+declare const URL: new (input: string) => ParsedUrl;
+
 /** Same expressions as the publication rules in the API (`network/network-post.ts`); a parity test keeps them aligned. */
 // eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
@@ -134,7 +138,7 @@ const result = (id: ScreeningCheckId, status: ScreeningStatus, extra: Partial<Sc
 
 /** Link syntax rules, identical to the API's `normalizeHttpsLink`. Returns the hostname when valid, otherwise a reason. */
 function linkSyntax(raw: string): { ok: true; host: string } | { ok: false } {
-  let url: URL;
+  let url: ParsedUrl;
   try { url = new URL(raw.trim()); } catch { return { ok: false }; }
   if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.hostname === '') return { ok: false };
   if (url.href.length > 2048 || /[\s<>"]/.test(url.href)) return { ok: false };
