@@ -1440,5 +1440,18 @@
   "legal.b2bTerms.noPublished": "B2B participation terms are not available yet.",
   "legal.b2bTerms.awaiting": "B2B participation terms are published in the Legal Center (version {version}) but are not yet open for acceptance. B2B participation is not available yet.",
   "legal.b2bTerms.available": "B2B participation terms (version {version}, effective {date}) are open for acceptance.",
-  "legal.b2bTerms.different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown in the acceptance step."
+  "legal.b2bTerms.different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown in the acceptance step.",
+  "legal.joinDisclosure.title": "Before you join",
+  "legal.joinDisclosure.business": "Business",
+  "legal.joinDisclosure.programme": "Loyalty programme",
+  "legal.joinDisclosure.programmeVersion": "Programme, version {version}",
+  "legal.joinDisclosure.noProgramme": "No active loyalty programme is set up yet.",
+  "legal.joinDisclosure.expiry": "Stamp expiry",
+  "legal.joinDisclosure.expiryNever": "Stamps do not expire.",
+  "legal.joinDisclosure.expiryDays": "Stamps expire after {days} days.",
+  "legal.joinDisclosure.documents": "Documents",
+  "legal.joinDisclosure.termsVersion": "Terms of Service, version {version}",
+  "legal.joinDisclosure.privacyVersion": "Privacy Policy, version {version}",
+  "legal.joinDisclosure.errors.required": "Review the programme details before joining.",
+  "legal.joinDisclosure.errors.stale": "The programme details changed. Review them and try again."
 }

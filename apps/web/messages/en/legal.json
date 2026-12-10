@@ -103,5 +103,22 @@
     "awaiting": "B2B participation terms are published in the Legal Center (version {version}) but are not yet open for acceptance. B2B participation is not available yet.",
     "available": "B2B participation terms (version {version}, effective {date}) are open for acceptance.",
     "different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown in the acceptance step."
+  },
+  "joinDisclosure": {
+    "title": "Before you join",
+    "business": "Business",
+    "programme": "Loyalty programme",
+    "programmeVersion": "Programme, version {version}",
+    "noProgramme": "No active loyalty programme is set up yet.",
+    "expiry": "Stamp expiry",
+    "expiryNever": "Stamps do not expire.",
+    "expiryDays": "Stamps expire after {days} days.",
+    "documents": "Documents",
+    "termsVersion": "Terms of Service, version {version}",
+    "privacyVersion": "Privacy Policy, version {version}",
+    "errors": {
+      "required": "Review the programme details before joining.",
+      "stale": "The programme details changed. Review them and try again."
+    }
   }
 }
