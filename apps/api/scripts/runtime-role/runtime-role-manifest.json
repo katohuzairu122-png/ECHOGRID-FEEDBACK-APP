@@ -229,6 +229,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_agreement_acceptances": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "LEGAL-CENTER-01G: version-bound Business Services Agreement acceptance at business creation; insert-only evidence, never updated or deleted by the runtime"
+    },
     "business_appearance": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -955,6 +960,11 @@
       "class": "NO_ACCESS",
       "verbs": [],
       "reason": "privacy-operator only (0086); the application runtime must never read or write the privacy workflow, holds or retention registry"
+    },
+    "privacy_rights_requests": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LEGAL-CENTER-01H: customer privacy rights requests (intake): created by the owner, cancelled by the owner while received; never deleted by the runtime (customer FK is RESTRICT)"
     },
     "promotion_award_records": {
       "class": "RUNTIME",
