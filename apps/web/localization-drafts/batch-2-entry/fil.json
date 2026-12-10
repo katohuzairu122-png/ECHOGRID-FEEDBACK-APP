@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Komunidad",
+    "hubLabel": "Sentro ng Komunidad",
+    "tagline": "Isang account. Lahat ng loyalty program.",
+    "intro": "Makipag-ugnayan sa mga customer, palawakin ang audience, at bumuo ng pangmatagalang ugnayan sa Komunidad ng Tentaship.",
+    "workspace": "Lugar ng trabaho",
+    "tabs": {
+      "label": "Mga seksyon ng Komunidad",
+      "home": "Pangunahing pahina",
+      "participation": "Pakikilahok",
+      "posts": "Mga post ko",
+      "insights": "Mga insight"
+    },
+    "status": {
+      "title": "Kalagayan ng paglulunsad",
+      "description": "Mga bukas ngayon. Batay ito sa kasalukuyang mga setting ng platform at nagbabago lang kapag may feature na binuksan ang Tentaship.",
+      "capabilities": {
+        "enrollment": "Pagpapatalâ ng customer",
+        "feed": "Aktibidad sa Komunidad",
+        "publishing": "Paglalathala ng negosyo"
+      },
+      "state": {
+        "open": "Bukas",
+        "closed": "Hindi pa available",
+        "unknown": "Hindi matukoy ang kalagayan"
+      },
+      "closedNote": "Hindi pa available ang Komunidad. Hindi ka o sinumang customer naipapatala sa pagbisita rito, at walang nalalathala.",
+      "openNote": "Puwede nang piliin ng mga customer na sumali sa Komunidad. Palaging boluntaryo ang pagsali, at bawat customer ang nagpapasya para sa sarili.",
+      "unknownNote": "Hindi makita ang kalagayan ng paglulunsad, kaya walang feature na ipinapalagay na bukas. Subukan ulit mamaya."
+    },
+    "summary": {
+      "title": "Buod ng pakikilahok",
+      "eligible": "Mga customer sa loyalty program",
+      "participants": "Mga kalahok sa Komunidad",
+      "rate": "Antas ng pakikilahok",
+      "unavailable": "Hindi pa available",
+      "hint": "Lalabas lang dito ang bilang kapag aprubado na at protektado ang pagkapribado.",
+      "link": "Buksan ang Pakikilahok"
+    },
+    "feed": {
+      "title": "Aktibidad sa Komunidad",
+      "empty": "Lalabas dito ang aktibidad sa Komunidad kapag available na ito.",
+      "openNotice": "Bukas na para sa mga customer ang feed ng Komunidad, pero hindi pa makikita ng mga negosyo ang aktibidad."
+    },
+    "about": {
+      "title": "Tungkol sa Komunidad ng Tentaship",
+      "what": {
+        "title": "Ano ito",
+        "body": "Isang lugar ang Komunidad ng Tentaship na nag-uugnay sa mga customer at negosyo sa network ng Tentaship."
+      },
+      "differs": {
+        "title": "Pagkakaiba nito sa loyalty program mo",
+        "body": "Pag-aari ng negosyo mo ang loyalty program mo. Hiwalay ang Komunidad: hindi nagiging miyembro nito ang customer sa pagsali sa loyalty program mo."
+      },
+      "benefit": {
+        "title": "Paano ito makakatulong sa negosyo mo",
+        "body": "Layunin ng Komunidad na sa paglipas ng panahon ay makatulong sa mga customer na makatuklas ng negosyo at sa mga negosyo na maabot ang mga kusang sumali. Hindi pa ito available."
+      },
+      "voluntary": {
+        "title": "Boluntaryo ang pakikilahok",
+        "body": "Sasali lang ang customer sa Komunidad kapag pinili niya ito at tahasan siyang pumayag. Walang naipapatala sa pagbabasa ng pahinang ito."
+      },
+      "publishing": {
+        "title": "Paglalathala sa hinaharap",
+        "body": "Sa hinaharap, maaaring makapagbahagi ng mga update ang mga aprubadong negosyo. Hindi pa available ang paglalathala, at susuriin ang bawat post."
+      },
+      "privacy": {
+        "title": "Pagkapribado ng customer",
+        "body": "Mga kabuuang bilang lang tungkol sa sarili mong mga customer ang makikita mo, hindi kung sino ang sumali o ano ang ginagawa ng sinumang customer sa ibang lugar."
+      },
+      "rollout": {
+        "title": "Kasalukuyang available",
+        "body": "Tingnan ang kalagayan ng paglulunsad sa itaas para sa mga bukas ngayon."
+      }
+    },
+    "participation": {
+      "title": "Pakikilahok",
+      "description": "Ilan sa mga customer mo sa loyalty program ang nakikilahok sa Komunidad.",
+      "unavailableTitle": "Hindi ma-load ang kabuuang bilang ng nakikilahok",
+      "unavailable": "Hindi ma-load ngayon ang kabuuang bilang. Walang ipinapakita sa halip na manghula; subukan ulit mamaya.",
+      "privacy": "Hindi mo makikita kung sinong mga customer ang sumali, ang puntos nila, o anumang tungkol sa customer ng ibang negosyo. Itinatago ang maliliit na grupo para walang makilala.",
+      "metrics": {
+        "eligible": "Mga customer sa loyalty program",
+        "participants": "Mga kalahok sa Komunidad",
+        "rate": "Antas ng pakikilahok"
+      },
+      "unavailableShort": "Hindi pa available",
+      "suppressedShort": "Nakatago: maliit na grupo",
+      "suppressed": "Nakatago para protektahan ang pagkapribado: hindi kailanman ipinapakita ang mga grupong mas maliit sa {min}.",
+      "about": "Mga kabuuang bilang lang ito. Itinatago ang maliliit na grupo, pati ang bilang kapag magiging maliit ang natitirang grupo.",
+      "hints": {
+        "eligible": "Mga aktibong customer sa loyalty program mo.",
+        "participants": "Sa mga customer na iyon, ang kasalukuyang nakikilahok sa Komunidad.",
+        "rate": "Bahagdan ng mga kalahok sa kabuuan ng mga customer mo sa loyalty program."
+      }
+    },
+    "insights": {
+      "title": "Mga insight",
+      "description": "Performance ng mga post mo sa Komunidad batay sa mga pangyayaring mismong naitala ng platform.",
+      "unavailableTitle": "Hindi ma-load ang mga insight ngayon. Subukan ulit mamaya.",
+      "forbidden": "Makikita mo ang Komunidad, pero hindi pinapayagan ang tungkulin mo na makita ang mga insight.",
+      "rangeLabel": "Panahon",
+      "range": "Nakaraang {days} araw",
+      "period": "{from} hanggang {to} (mga araw sa UTC)",
+      "suppressedShort": "Nakatago: maliit na grupo",
+      "suppressed": "Nakatago para protektahan ang pagkapribado: hindi kailanman ipinapakita ang mga bilang na mula sa mas kaunti sa {min} customer.",
+      "metrics": {
+        "impressions": {
+          "label": "Mga pagpapakita ng post",
+          "hint": "Bilang ng pagpapakita ng mga post mo sa mga naka-sign in na customer (isang beses bawat customer, post, at araw)."
+        },
+        "reach": {
+          "label": "Mga natatanging customer na naabot",
+          "hint": "Mga magkakaibang customer na pinakitaan ng mga post mo."
+        },
+        "engagements": {
+          "label": "Mga pagbukas ng link",
+          "hint": "Bilang ng pagbukas ng link sa mga post mo (isang beses bawat customer, post, at araw)."
+        },
+        "newFollowers": {
+          "label": "Mga bagong tagasubaybay",
+          "hint": "Mga customer na piniling subaybayan ang negosyo mo sa panahong ito."
+        },
+        "followers": {
+          "label": "Kasalukuyang mga tagasubaybay",
+          "hint": "Mga customer na kasalukuyang sumusubaybay sa negosyo mo."
+        }
+      },
+      "postsTitle": "Mga kamakailan mong post",
+      "postsEmpty": "Wala pang nailathalang post.",
+      "notMeasuredTitle": "Hindi pa sinusukat",
+      "notMeasured": {
+        "visits": "Mga pagbisita sa profile ng negosyo: wala pang profile page na mapupuntahan ng mga customer, kaya walang binibilang.",
+        "attribution": "Pagpapatalâ sa loyalty at pagtukoy sa pinagmulan ng mga bagong customer: wala pang aprubadong modelo para rito, kaya walang conversion na ipinapakita."
+      },
+      "privacy": "Hindi mo makikita kung sinong customer ang naabot, sumubaybay, o nagbukas ng link. Para lang sa mga post na ipinakita sa feed ng Komunidad ang mga bilang."
+    },
+    "states": {
+      "loading": "Nilo-load ang Komunidad…",
+      "error": "Hindi ma-load ang seksyong ito. Subukan ulit mamaya."
+    },
     "posts": {
       "title": "Mga post ko",
       "description": "Gumawa ng mga draft na update para sa mga customer mo. Sinusuri ng Tentaship ang bawat post bago ito lumabas sa Komunidad.",
@@ -3654,6 +3794,176 @@
           "published": "Nakalathala ang profile ng negosyo mo."
         }
       }
+    }
+  },
+  "analytics": {
+    "page": {
+      "title": "Mga analitika",
+      "searchFeedback": "Maghanap ng puna →",
+      "trendTitle": "Takbo ng saloobin",
+      "trendDescription": "Nakaraang 30 araw, kada araw",
+      "summariesTitle": "Mga buod ng AI",
+      "summariesDescription": "Mga awtomatikong buod na may mga rekomendasyong maaari mong isagawa",
+      "chart": {
+        "empty": "Wala pang datos para sa saklaw na ito.",
+        "ariaLabel": "Pagbabago ng saloobin sa paglipas ng panahon",
+        "positive": "Positibo",
+        "neutral": "Neutral ang tono",
+        "negative": "Negatibo"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "I-filter ayon sa sangay",
+      "allBranches": "Lahat ng sangay"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Panahon ng buod",
+      "daily": "Araw-araw",
+      "weekly": "Lingguhan",
+      "monthly": "Buwanan",
+      "queuing": "Idinaragdag sa pila…",
+      "generate": "Bumuo ng buod",
+      "queued": "Nakapila na. Maaaring magtagal sandali. I-refresh ang pahina mamaya para makita ang buod.",
+      "error": "Hindi maidagdag sa pila ang bagong buod. Subukan ulit."
+    },
+    "summariesList": {
+      "empty": "Wala pang buod ng AI. Bumuo ng isa sa itaas kapag may puna nang mabubuod.",
+      "unavailable": "Walang pagsusuri ng AI para sa panahong ito.",
+      "daily": "Araw-araw",
+      "weekly": "Lingguhan",
+      "monthly": "Buwanan",
+      "positive": "{count} na positibo",
+      "neutral": "{count} na neutral",
+      "negative": "{count} na negatibo",
+      "feedbackCount": "{count, plural, one {# puna} other {# na puna}}"
+    },
+    "search": {
+      "backToOverview": "← Bumalik sa pangkalahatang-ideya",
+      "title": "Maghanap ng puna",
+      "emptyTitle": "Walang tugmang puna",
+      "emptyDescription": "Palawakin ang saklaw ng petsa o alisin ang isang filter.",
+      "unknownBranch": "Hindi kilalang sangay",
+      "positive": "positibo",
+      "neutral": "walang kinikilingan",
+      "negative": "negatibo",
+      "statusNew": "Bago",
+      "statusReviewed": "Nasuri na",
+      "newer": "← Mas bago",
+      "older": "Mas luma →"
+    },
+    "searchFilters": {
+      "branchLabel": "Sangay",
+      "keywordLabel": "Maghanap sa mga komento",
+      "sentimentLabel": "Saloobin",
+      "ratingLabel": "Marka",
+      "rangeLabel": "Saklaw ng petsa",
+      "allBranches": "Lahat ng sangay",
+      "any": "Anuman",
+      "positive": "Positibo",
+      "neutral": "Neutral ang tono",
+      "negative": "Negatibo",
+      "starSingular": "{n} bituin",
+      "starPlural": "{n} bituin",
+      "range7": "Nakaraang 7 araw",
+      "range30": "Nakaraang 30 araw",
+      "range90": "Nakaraang 90 araw",
+      "range365": "Nakaraang taon",
+      "search": "Maghanap"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Puna ng mga customer",
+      "loyalty": "Loyalty ng customer",
+      "analytics": "Mga analitika",
+      "notifications": "Mga notification",
+      "community": "Komunidad"
+    },
+    "overview": {
+      "analyzed": "Mga nasuring puna",
+      "positive": "Positibong saloobin",
+      "loyaltyPreview": "Mga ipinakitang loyalty account",
+      "priority": "Mga dapat unahin",
+      "period": "Mga nauring puna · nakaraang 30 araw",
+      "classifiedOnly": "Bahagi ng mga nauring puna sa nakaraang 30 araw",
+      "noClassified": "Walang nauring puna sa panahong ito",
+      "upToFive": "Silip sa hanggang 5 account ng negosyong ito",
+      "priorityHint": "Mga hindi pa nalutas na mataas ang priyoridad · ang 5+ ay nangangahulugang may iba pang resulta",
+      "trend": "Puna at saloobin",
+      "viewAnalytics": "Tingnan ang pagsusuri",
+      "viewData": "Tingnan ang datos ng tsart",
+      "forms": "Pamahalaan ang mga form ng puna",
+      "scanCustomer": "I-scan ang QR ng customer",
+      "recentFeedback": "Mga kamakailang puna",
+      "noFeedback": "Wala pang punang maipapakita.",
+      "ratingOnly": "Punang rating lang",
+      "review": "Suriin ang puna",
+      "noPriority": "Walang hindi pa nalulutas na punang mataas ang priyoridad.",
+      "loyalty": "Loyalty ng negosyo",
+      "loyaltyHint": "Para lang sa negosyong ito ang bawat account at balanse. Hindi kabuuang bilang ng mga customer ang ipinapakita sa silip.",
+      "noLoyalty": "Wala pang loyalty account na maipapakita.",
+      "points": "{count, plural, one {# puntos ng loyalty ng negosyo} other {# na puntos ng loyalty ng negosyo}}",
+      "visits": "{count, plural, one {# pagbisita} other {# pagbisita}}",
+      "sentimentSummary": "{total, plural, one {# nauring puna} other {# nauring puna}} sa panahong ito: {positive, number} na positibo, {neutral, number} na neutral, {negative, number} na negatibo."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "May bagong puna",
+      "summary_ready": "Handa na ang buod ng AI",
+      "redemption_pending": "Naghihintay ng kumpirmasyon ang pag-redeem",
+      "points_earned": "Mga nakuhang puntos",
+      "tier_upgraded": "Tumaas ang antas",
+      "reward_redeemed": "Na-redeem na ang reward",
+      "message_received": "Bagong mensahe mula sa kawani",
+      "message_reply_received": "Sumagot ang customer sa mensahe",
+      "critical_feedback_alert": "Alerto sa kritikal na puna"
+    },
+    "channels": {
+      "email": "Sa email",
+      "sms": "SMS",
+      "push": "Push na abiso"
+    },
+    "preferences": {
+      "eventColumn": "Pangyayari",
+      "channelAriaLabel": "Mga abiso sa {channel} para sa {event}",
+      "saveFailedAlert": "Hindi na-save ang mga kagustuhan. Subukan ulit.",
+      "saved": "Na-save na ang mga kagustuhan.",
+      "saving": "Sine-save…",
+      "save": "I-save ang mga kagustuhan"
+    },
+    "staff": {
+      "title": "Mga notification",
+      "myPreferencesTitle": "Mga kagustuhan ko",
+      "myPreferencesDescription": "Piliin kung paano ka aabisuhan. Para lang ito sa account mo.",
+      "businessSettingsTitle": "Mga setting ng negosyo",
+      "businessSettingsDescription": "Mga kontrol sa pagpapadala sa buong platform at arawang limitasyon sa gastos sa SMS.",
+      "settings": {
+        "emailLabel": "Mga abiso sa email",
+        "emailAriaLabel": "Naka-on ang mga abiso sa email",
+        "emailDescription": "Kontrol para i-off ang lahat ng abiso sa email sa buong platform.",
+        "smsLabel": "Mga abiso sa SMS",
+        "smsAriaLabel": "Naka-on ang mga abiso sa SMS",
+        "smsDescription": "Kontrol para i-off ang lahat ng abiso sa SMS sa buong platform.",
+        "maxSmsPerDayLabel": "Pinakamaraming SMS kada araw",
+        "maxSmsPerDayHint": "Limitasyon sa gastos: kapag naabot ang limitasyon ngayong araw, titigil ang pagpapadala ng SMS nang walang abiso.",
+        "saved": "Na-save ang mga setting.",
+        "saving": "Sine-save…",
+        "save": "I-save ang mga setting"
+      },
+      "log": {
+        "heading": "Kamakailang aktibidad",
+        "empty": "Wala pang naipadalang abiso.",
+        "status": {
+          "sent": "naipadala",
+          "pending": "nakabinbin",
+          "failed": "nabigo"
+        }
+      }
+    },
+    "customer": {
+      "title": "Mga kagustuhan sa abiso",
+      "description": "Piliin kung paano mo gustong makatanggap ng balita tungkol sa mga puntos at reward mo."
     }
   }
 }

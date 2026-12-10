@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Comunidade",
+    "hubLabel": "Central da Comunidade",
+    "tagline": "Uma conta. Todos os programas de fidelidade.",
+    "intro": "Conecte-se com clientes, amplie seu público e crie relações duradouras pela Comunidade Tentaship.",
+    "workspace": "Área de trabalho",
+    "tabs": {
+      "label": "Seções da Comunidade",
+      "home": "Início",
+      "participation": "Participação",
+      "posts": "Minhas publicações",
+      "insights": "Análises"
+    },
+    "status": {
+      "title": "Status de liberação",
+      "description": "O que está liberado agora. Isso reflete as configurações atuais da plataforma e só muda quando o Tentaship libera um recurso.",
+      "capabilities": {
+        "enrollment": "Adesão de clientes",
+        "feed": "Atividade da Comunidade",
+        "publishing": "Publicação por empresas"
+      },
+      "state": {
+        "open": "Liberado",
+        "closed": "Ainda indisponível",
+        "unknown": "Status indisponível"
+      },
+      "closedNote": "A Comunidade ainda não está disponível. Visitar esta página não inscreve você nem clientes, e nada é publicado.",
+      "openNote": "Agora os clientes podem optar por entrar na Comunidade. A participação é sempre voluntária e cada cliente decide por si.",
+      "unknownNote": "Não foi possível consultar o status de liberação, então nenhum recurso é considerado disponível. Tente novamente mais tarde."
+    },
+    "summary": {
+      "title": "Resumo da participação",
+      "eligible": "Clientes do programa de fidelidade",
+      "participants": "Participantes da Comunidade",
+      "rate": "Taxa de participação",
+      "unavailable": "Ainda indisponível",
+      "hint": "O total só aparece aqui quando é aprovado e protege a privacidade.",
+      "link": "Abrir Participação"
+    },
+    "feed": {
+      "title": "Atividade da Comunidade",
+      "empty": "A atividade da Comunidade aparecerá aqui quando ela estiver disponível.",
+      "openNotice": "O feed da Comunidade para clientes está aberto, mas a atividade para empresas ainda não está disponível."
+    },
+    "about": {
+      "title": "Sobre a Comunidade Tentaship",
+      "what": {
+        "title": "O que é",
+        "body": "A Comunidade Tentaship é um espaço compartilhado que conecta clientes e empresas na rede Tentaship."
+      },
+      "differs": {
+        "title": "Diferença em relação ao seu programa de fidelidade",
+        "body": "Seu programa de fidelidade pertence à sua empresa. A Comunidade é separada: participar do programa de fidelidade nunca torna o cliente membro da Comunidade."
+      },
+      "benefit": {
+        "title": "Como sua empresa pode se beneficiar",
+        "body": "Com o tempo, a Comunidade pretende ajudar clientes a descobrir empresas e empresas a alcançar pessoas que optaram por participar. Isso ainda não está disponível."
+      },
+      "voluntary": {
+        "title": "A participação é voluntária",
+        "body": "O cliente só entra na Comunidade por escolha própria e com seu consentimento explícito. Ler esta página não inscreve ninguém."
+      },
+      "publishing": {
+        "title": "Publicação no futuro",
+        "body": "No futuro, empresas aprovadas talvez possam compartilhar novidades. A publicação ainda não está disponível, e cada publicação passará por moderação."
+      },
+      "privacy": {
+        "title": "Privacidade dos clientes",
+        "body": "Você só verá totais dos seus próprios clientes, nunca quem entrou ou o que um cliente faz em outro lugar."
+      },
+      "rollout": {
+        "title": "Disponibilidade atual",
+        "body": "Veja o status de liberação acima para saber o que está aberto hoje."
+      }
+    },
+    "participation": {
+      "title": "Participação",
+      "description": "Quantos clientes do seu programa de fidelidade participam da Comunidade.",
+      "unavailableTitle": "Não foi possível carregar os totais de participação",
+      "unavailable": "Não foi possível carregar os totais agora. Para não exibir estimativas, não mostramos nenhum número. Tente novamente em instantes.",
+      "privacy": "Você nunca verá quais clientes entraram, seus pontos ou qualquer informação sobre clientes de outras empresas. Grupos pequenos são ocultados para que ninguém seja identificado.",
+      "metrics": {
+        "eligible": "Clientes do programa de fidelidade",
+        "participants": "Participantes da Comunidade",
+        "rate": "Taxa de participação"
+      },
+      "unavailableShort": "Ainda indisponível",
+      "suppressedShort": "Oculto: grupo pequeno",
+      "suppressed": "Oculto para proteger a privacidade: grupos com menos de {min} pessoas nunca são exibidos.",
+      "about": "Estes são apenas totais. Grupos pequenos são ocultados, e um número também é ocultado se o grupo restante for pequeno.",
+      "hints": {
+        "eligible": "Seus clientes ativos no programa de fidelidade.",
+        "participants": "Desses clientes, os que participam atualmente da Comunidade.",
+        "rate": "Proporção de participantes entre os clientes do seu programa de fidelidade."
+      }
+    },
+    "insights": {
+      "title": "Análises",
+      "description": "O desempenho das suas publicações na Comunidade, com base em eventos registrados pela própria plataforma.",
+      "unavailableTitle": "Não foi possível carregar as análises agora. Tente novamente em instantes.",
+      "forbidden": "Você pode ver a Comunidade, mas sua função não permite ver análises.",
+      "rangeLabel": "Período",
+      "range": "Últimos {days} dias",
+      "period": "{from} a {to} (dias em UTC)",
+      "suppressedShort": "Oculto: grupo pequeno",
+      "suppressed": "Oculto para proteger a privacidade: números relativos a menos de {min} clientes nunca são exibidos.",
+      "metrics": {
+        "impressions": {
+          "label": "Impressões das publicações",
+          "hint": "Vezes em que suas publicações foram exibidas a clientes conectados (uma vez por cliente, publicação e dia)."
+        },
+        "reach": {
+          "label": "Alcance único",
+          "hint": "Clientes distintos que viram suas publicações."
+        },
+        "engagements": {
+          "label": "Aberturas de links",
+          "hint": "Vezes em que clientes abriram um link nas suas publicações (uma vez por cliente, publicação e dia)."
+        },
+        "newFollowers": {
+          "label": "Novos seguidores",
+          "hint": "Clientes que optaram por seguir sua empresa neste período."
+        },
+        "followers": {
+          "label": "Seguidores atuais",
+          "hint": "Clientes que seguem sua empresa atualmente."
+        }
+      },
+      "postsTitle": "Suas publicações recentes",
+      "postsEmpty": "Ainda não há publicações publicadas.",
+      "notMeasuredTitle": "Ainda não medido",
+      "notMeasured": {
+        "visits": "Visitas ao perfil da empresa: ainda não há uma página de perfil para os clientes visitarem, então não há contagem.",
+        "attribution": "Atribuição de adesões ao programa de fidelidade e aquisição de clientes: nenhum modelo de atribuição foi aprovado, então nenhum dado de conversão é exibido."
+      },
+      "privacy": "Você nunca vê quais clientes foram alcançados, seguiram a empresa ou abriram um link. Os números abrangem somente publicações exibidas no feed da Comunidade."
+    },
+    "states": {
+      "loading": "Carregando a Comunidade…",
+      "error": "Não foi possível carregar esta seção. Tente novamente mais tarde."
+    },
     "posts": {
       "title": "Minhas publicações",
       "description": "Crie rascunhos de novidades para seus clientes. O Tentaship analisa cada publicação antes que ela possa aparecer na Comunidade.",
@@ -3654,6 +3794,176 @@
           "published": "Seu perfil empresarial está publicado."
         }
       }
+    }
+  },
+  "analytics": {
+    "page": {
+      "title": "Análises",
+      "searchFeedback": "Buscar feedback →",
+      "trendTitle": "Tendência de sentimento",
+      "trendDescription": "Últimos 30 dias, dia a dia",
+      "summariesTitle": "Resumos de IA",
+      "summariesDescription": "Visões gerais geradas automaticamente com recomendações práticas",
+      "chart": {
+        "empty": "Ainda não há dados para este período.",
+        "ariaLabel": "Tendência de sentimento ao longo do tempo",
+        "positive": "Positivos",
+        "neutral": "Neutro",
+        "negative": "Negativos"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Filtrar por unidade",
+      "allBranches": "Todas as unidades"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Período do resumo",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "queuing": "Adicionando à fila…",
+      "generate": "Gerar resumo",
+      "queued": "Na fila. Isso pode levar um momento. Atualize a página em instantes para ver o resumo.",
+      "error": "Não foi possível adicionar um novo resumo à fila. Tente novamente."
+    },
+    "summariesList": {
+      "empty": "Ainda não há resumos de IA. Gere um acima quando houver feedback para resumir.",
+      "unavailable": "Nenhuma análise de IA está disponível para este período.",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "positive": "{count} positivos",
+      "neutral": "{count} neutros",
+      "negative": "{count} negativos",
+      "feedbackCount": "{count, plural, one {# comentário de feedback} many {# comentários de feedback} other {# comentários de feedback}}"
+    },
+    "search": {
+      "backToOverview": "← Voltar à visão geral",
+      "title": "Buscar feedback",
+      "emptyTitle": "Nenhum feedback encontrado",
+      "emptyDescription": "Tente ampliar o intervalo de datas ou remover um filtro.",
+      "unknownBranch": "Filial desconhecida",
+      "positive": "positivo",
+      "neutral": "neutro",
+      "negative": "negativo",
+      "statusNew": "Nova",
+      "statusReviewed": "Revisado",
+      "newer": "← Mais recentes",
+      "older": "Mais antigos →"
+    },
+    "searchFilters": {
+      "branchLabel": "Unidade",
+      "keywordLabel": "Pesquisar comentários",
+      "sentimentLabel": "Sentimento",
+      "ratingLabel": "Classificação",
+      "rangeLabel": "Intervalo de datas",
+      "allBranches": "Todas as unidades",
+      "any": "Qualquer",
+      "positive": "Positivos",
+      "neutral": "Neutro",
+      "negative": "Negativos",
+      "starSingular": "{n} estrela",
+      "starPlural": "{n} estrelas",
+      "range7": "Últimos 7 dias",
+      "range30": "Últimos 30 dias",
+      "range90": "Últimos 90 dias",
+      "range365": "Último ano",
+      "search": "Buscar"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Feedback de clientes",
+      "loyalty": "Fidelidade",
+      "analytics": "Análises",
+      "notifications": "Notificações",
+      "community": "Comunidade"
+    },
+    "overview": {
+      "analyzed": "Feedback analisado",
+      "positive": "Sentimento positivo",
+      "loyaltyPreview": "Contas de fidelidade exibidas",
+      "priority": "Ações prioritárias",
+      "period": "Feedback classificado · últimos 30 dias",
+      "classifiedOnly": "Proporção do feedback classificado nos últimos 30 dias",
+      "noClassified": "Nenhum feedback classificado neste período",
+      "upToFive": "Prévia de até 5 contas deste negócio",
+      "priorityHint": "Feedback de alta prioridade não resolvido · 5+ indica mais resultados",
+      "trend": "Feedback e sentimento",
+      "viewAnalytics": "Ver análises",
+      "viewData": "Ver dados do gráfico",
+      "forms": "Gerenciar formulários de feedback",
+      "scanCustomer": "Escanear o QR do cliente",
+      "recentFeedback": "Feedback recente",
+      "noFeedback": "Ainda não há feedback para exibir.",
+      "ratingOnly": "Feedback só com avaliação",
+      "review": "Revisar feedback",
+      "noPriority": "Nenhum feedback de alta prioridade não resolvido.",
+      "loyalty": "Fidelidade do negócio",
+      "loyaltyHint": "Cada conta e saldo pertence a esta empresa. A contagem na prévia não é o total de clientes.",
+      "noLoyalty": "Ainda não há contas de fidelidade para exibir.",
+      "points": "{count, plural, one {# ponto de fidelidade da empresa} many {# pontos de fidelidade da empresa} other {# pontos de fidelidade da empresa}}",
+      "visits": "{count, plural, one {# visita} many {# visitas} other {# visitas}}",
+      "sentimentSummary": "{total, plural, one {# comentário de feedback classificado} many {# comentários de feedback classificados} other {# comentários de feedback classificados}} neste período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Novo feedback recebido",
+      "summary_ready": "Resumo de IA pronto",
+      "redemption_pending": "Resgate aguardando confirmação",
+      "points_earned": "Pontos ganhos",
+      "tier_upgraded": "Nível elevado",
+      "reward_redeemed": "Recompensa resgatada",
+      "message_received": "Nova mensagem da equipe",
+      "message_reply_received": "O cliente respondeu a uma mensagem",
+      "critical_feedback_alert": "Alerta de feedback crítico"
+    },
+    "channels": {
+      "email": "E-mail",
+      "sms": "SMS",
+      "push": "Notificação push"
+    },
+    "preferences": {
+      "eventColumn": "Evento de notificação",
+      "channelAriaLabel": "Notificações por {channel} para {event}",
+      "saveFailedAlert": "Não foi possível salvar as preferências. Tente novamente.",
+      "saved": "Preferências salvas.",
+      "saving": "Salvando…",
+      "save": "Salvar preferências"
+    },
+    "staff": {
+      "title": "Notificações",
+      "myPreferencesTitle": "Minhas preferências",
+      "myPreferencesDescription": "Escolha como receber notificações. As preferências se aplicam só à sua conta.",
+      "businessSettingsTitle": "Configurações da empresa",
+      "businessSettingsDescription": "Controles de envio em toda a plataforma e limite diário de custo de SMS.",
+      "settings": {
+        "emailLabel": "Notificações por e-mail",
+        "emailAriaLabel": "Notificações por e-mail ativadas",
+        "emailDescription": "Controle que desativa o envio de e-mails para todos os eventos em toda a plataforma.",
+        "smsLabel": "Notificações por SMS",
+        "smsAriaLabel": "Notificações por SMS ativadas",
+        "smsDescription": "Controle que desativa o envio de SMS para todos os eventos em toda a plataforma.",
+        "maxSmsPerDayLabel": "Máximo de SMS por dia",
+        "maxSmsPerDayHint": "Limite de custo: ao atingir o limite diário, o envio de SMS para sem aviso pelo resto do dia.",
+        "saved": "Configurações salvas.",
+        "saving": "Salvando…",
+        "save": "Salvar configurações"
+      },
+      "log": {
+        "heading": "Atividade recente",
+        "empty": "Nenhuma notificação foi enviada ainda.",
+        "status": {
+          "sent": "enviada",
+          "pending": "pendente",
+          "failed": "falhou"
+        }
+      }
+    },
+    "customer": {
+      "title": "Preferências de notificação",
+      "description": "Escolha como você quer receber avisos sobre seus pontos e recompensas."
     }
   }
 }

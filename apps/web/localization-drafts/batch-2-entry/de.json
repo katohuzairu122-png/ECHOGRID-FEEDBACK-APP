@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Gemeinschaft",
+    "hubLabel": "Community-Zentrale",
+    "tagline": "Ein Konto. Alle Treueprogramme.",
+    "intro": "Vernetzen Sie sich in der Tentaship Community mit Kunden, erreichen Sie mehr Menschen und bauen Sie dauerhafte Beziehungen auf.",
+    "workspace": "Arbeitsbereich",
+    "tabs": {
+      "label": "Community-Bereiche",
+      "home": "Startseite",
+      "participation": "Teilnahme",
+      "posts": "Meine Beiträge",
+      "insights": "Auswertungen"
+    },
+    "status": {
+      "title": "Freigabestatus",
+      "description": "Was derzeit freigegeben ist. Dies entspricht den aktuellen Plattformeinstellungen und ändert sich nur, wenn Tentaship eine Funktion freigibt.",
+      "capabilities": {
+        "enrollment": "Kundenanmeldung",
+        "feed": "Community-Aktivität",
+        "publishing": "Unternehmensbeiträge"
+      },
+      "state": {
+        "open": "Freigegeben",
+        "closed": "Noch nicht verfügbar",
+        "unknown": "Status nicht verfügbar"
+      },
+      "closedNote": "Die Community ist noch nicht verfügbar. Der Besuch dieser Seite meldet weder Sie noch Kunden an, und es wird nichts veröffentlicht.",
+      "openNote": "Kunden können sich jetzt für den Beitritt zur Community entscheiden. Die Teilnahme ist immer freiwillig; jeder Kunde entscheidet selbst.",
+      "unknownNote": "Der Freigabestatus konnte nicht gelesen werden. Daher gilt keine Funktion als verfügbar. Versuchen Sie es später erneut."
+    },
+    "summary": {
+      "title": "Teilnahmeübersicht",
+      "eligible": "Kunden im Treueprogramm",
+      "participants": "Community-Teilnehmende",
+      "rate": "Teilnahmequote",
+      "unavailable": "Noch nicht verfügbar",
+      "hint": "Hier erscheint eine Zahl erst, wenn sie genehmigt ist und die Privatsphäre gewahrt bleibt.",
+      "link": "Teilnahme öffnen"
+    },
+    "feed": {
+      "title": "Community-Aktivität",
+      "empty": "Sobald die Community verfügbar ist, erscheinen hier ihre Aktivitäten.",
+      "openNotice": "Der Community-Feed für Kunden ist freigegeben, die Aktivitäten für Unternehmen aber noch nicht."
+    },
+    "about": {
+      "title": "Über die Tentaship Community",
+      "what": {
+        "title": "Was ist das?",
+        "body": "Die Tentaship Community ist ein gemeinsamer Raum für Kunden und Unternehmen im gesamten Tentaship-Netzwerk."
+      },
+      "differs": {
+        "title": "Der Unterschied zu Ihrem Treueprogramm",
+        "body": "Ihr Treueprogramm gehört zu Ihrem Unternehmen. Die Community ist davon getrennt: Die Anmeldung zum Treueprogramm macht Kunden niemals zu Community-Mitgliedern."
+      },
+      "benefit": {
+        "title": "Wie Ihr Unternehmen profitieren kann",
+        "body": "Langfristig soll die Community Kunden beim Entdecken von Unternehmen helfen und Unternehmen dabei unterstützen, freiwillig Teilnehmende zu erreichen. Das ist noch nicht verfügbar."
+      },
+      "voluntary": {
+        "title": "Die Teilnahme ist freiwillig",
+        "body": "Ein Kunde tritt der Community nur bei, wenn er sich selbst dafür entscheidet und ausdrücklich zustimmt. Durch das Lesen dieser Seite wird niemand angemeldet."
+      },
+      "publishing": {
+        "title": "Veröffentlichung zu einem späteren Zeitpunkt",
+        "body": "Künftig können zugelassene Unternehmen möglicherweise Neuigkeiten teilen. Das Veröffentlichen ist noch nicht verfügbar, und jeder Beitrag würde moderiert."
+      },
+      "privacy": {
+        "title": "Privatsphäre der Kunden",
+        "body": "Sie sehen immer nur Gesamtzahlen zu Ihren eigenen Kunden, niemals, wer beigetreten ist oder was einzelne Kunden anderswo tun."
+      },
+      "rollout": {
+        "title": "Aktuelle Verfügbarkeit",
+        "body": "Oben im Freigabestatus sehen Sie, was heute verfügbar ist."
+      }
+    },
+    "participation": {
+      "title": "Teilnahme",
+      "description": "So viele Kunden aus Ihrem Treueprogramm nehmen an der Community teil.",
+      "unavailableTitle": "Teilnahmezahlen konnten nicht geladen werden",
+      "unavailable": "Teilnahmezahlen konnten gerade nicht geladen werden. Statt einer Schätzung wird nichts angezeigt. Versuchen Sie es in Kürze erneut.",
+      "privacy": "Sie sehen nie, welche einzelnen Kunden beigetreten sind, wie viele Punkte sie haben oder etwas über Kunden anderer Unternehmen. Kleine Gruppen werden zum Schutz der Identität ausgeblendet.",
+      "metrics": {
+        "eligible": "Kunden im Treueprogramm",
+        "participants": "Community-Teilnehmende",
+        "rate": "Teilnahmequote"
+      },
+      "unavailableShort": "Noch nicht verfügbar",
+      "suppressedShort": "Ausgeblendet: kleine Gruppe",
+      "suppressed": "Aus Datenschutzgründen ausgeblendet: Gruppen mit weniger als {min} Personen werden nie angezeigt.",
+      "about": "Dies sind nur Gesamtzahlen. Kleine Gruppen werden ausgeblendet, ebenso Zahlen, bei denen die verbleibende Gruppe zu klein wäre.",
+      "hints": {
+        "eligible": "Ihre aktiven Kunden im Treueprogramm.",
+        "participants": "Davon die Kunden, die derzeit an der Community teilnehmen.",
+        "rate": "Anteil der Teilnehmenden an Ihren Treueprogrammkunden."
+      }
+    },
+    "insights": {
+      "title": "Auswertungen",
+      "description": "Die Leistung Ihrer Community-Beiträge, gemessen anhand von Ereignissen, die die Plattform selbst erfasst hat.",
+      "unavailableTitle": "Die Auswertungen konnten gerade nicht geladen werden. Versuchen Sie es in Kürze erneut.",
+      "forbidden": "Sie können die Community ansehen, aber Ihre Rolle erlaubt keinen Zugriff auf die Auswertungen.",
+      "rangeLabel": "Zeitraum",
+      "range": "Letzte {days} Tage",
+      "period": "{from} bis {to} (Tage in UTC)",
+      "suppressedShort": "Ausgeblendet: kleine Gruppe",
+      "suppressed": "Aus Datenschutzgründen ausgeblendet: Kennzahlen von weniger als {min} Kunden werden nie angezeigt.",
+      "metrics": {
+        "impressions": {
+          "label": "Beitragsimpressionen",
+          "hint": "Wie oft angemeldeten Kunden Beiträge angezeigt wurden (einmal pro Kunde, Beitrag und Tag)."
+        },
+        "reach": {
+          "label": "Eindeutige Reichweite",
+          "hint": "Unterschiedliche Kunden, denen Ihre Beiträge angezeigt wurden."
+        },
+        "engagements": {
+          "label": "Linkaufrufe",
+          "hint": "Wie oft Kunden einen Link in Ihren Beiträgen geöffnet haben (einmal pro Kunde, Beitrag und Tag)."
+        },
+        "newFollowers": {
+          "label": "Neue Follower",
+          "hint": "Kunden, die sich in diesem Zeitraum entschieden haben, Ihrem Unternehmen zu folgen."
+        },
+        "followers": {
+          "label": "Aktuelle Follower",
+          "hint": "Kunden, die Ihrem Unternehmen derzeit folgen."
+        }
+      },
+      "postsTitle": "Ihre letzten Beiträge",
+      "postsEmpty": "Noch keine Beiträge veröffentlicht.",
+      "notMeasuredTitle": "Wird noch nicht gemessen",
+      "notMeasured": {
+        "visits": "Besuche des Unternehmensprofils: Kunden haben noch keine Profilseite, die sie besuchen können. Daher werden keine Besuche gezählt.",
+        "attribution": "Zuordnung von Treueprogramm-Anmeldungen und Kundengewinnung: Es wurde kein Zuordnungsmodell genehmigt. Daher wird keine Konversionszahl angezeigt."
+      },
+      "privacy": "Sie sehen nicht, welche Kunden erreicht wurden, gefolgt sind oder einen Link geöffnet haben. Die Zahlen beziehen sich nur auf Beiträge im Community-Feed."
+    },
+    "states": {
+      "loading": "Community wird geladen…",
+      "error": "Dieser Bereich konnte nicht geladen werden. Versuchen Sie es später erneut."
+    },
     "posts": {
       "title": "Meine Beiträge",
       "description": "Entwerfen Sie Neuigkeiten für Ihre Kundschaft. Tentaship prüft jeden Beitrag, bevor er in der Community erscheinen kann.",
@@ -3654,6 +3794,176 @@
           "published": "Ihr Unternehmensprofil ist veröffentlicht."
         }
       }
+    }
+  },
+  "analytics": {
+    "page": {
+      "title": "Auswertungen",
+      "searchFeedback": "Feedback suchen →",
+      "trendTitle": "Stimmungstrend",
+      "trendDescription": "Letzte 30 Tage, nach Tagen",
+      "summariesTitle": "KI-Zusammenfassungen",
+      "summariesDescription": "Automatisch erstellte Übersichten mit konkreten Empfehlungen",
+      "chart": {
+        "empty": "Für diesen Zeitraum liegen noch keine Daten vor.",
+        "ariaLabel": "Stimmungsverlauf",
+        "positive": "Positiv",
+        "neutral": "Neutraler Ton",
+        "negative": "Negativ"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Nach Filiale filtern",
+      "allBranches": "Alle Filialen"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Zeitraum der Zusammenfassung",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "queuing": "Wird in die Warteschlange gestellt…",
+      "generate": "Zusammenfassung erstellen",
+      "queued": "In der Warteschlange. Das kann einen Moment dauern. Laden Sie die Seite gleich neu, um die Zusammenfassung zu sehen.",
+      "error": "Die neue Zusammenfassung konnte nicht in die Warteschlange gestellt werden. Versuchen Sie es erneut."
+    },
+    "summariesList": {
+      "empty": "Noch keine KI-Zusammenfassungen. Erstellen Sie oben eine, sobald Feedback vorliegt.",
+      "unavailable": "Für diesen Zeitraum ist keine KI-Analyse verfügbar.",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "positive": "{count} positiv",
+      "neutral": "{count} neutral bewertet",
+      "negative": "{count} negativ",
+      "feedbackCount": "{count, plural, one {# Rückmeldung} other {# Rückmeldungen}}"
+    },
+    "search": {
+      "backToOverview": "← Zurück zur Übersicht",
+      "title": "Feedback suchen",
+      "emptyTitle": "Kein passendes Feedback",
+      "emptyDescription": "Wählen Sie einen größeren Zeitraum oder entfernen Sie einen Filter.",
+      "unknownBranch": "Unbekannte Filiale",
+      "positive": "positiv",
+      "neutral": "mit neutraler Stimmung",
+      "negative": "negativ",
+      "statusNew": "Neu",
+      "statusReviewed": "Geprüft",
+      "newer": "← Neuere",
+      "older": "Ältere →"
+    },
+    "searchFilters": {
+      "branchLabel": "Filiale",
+      "keywordLabel": "Kommentare durchsuchen",
+      "sentimentLabel": "Stimmung",
+      "ratingLabel": "Bewertung",
+      "rangeLabel": "Datumsbereich",
+      "allBranches": "Alle Filialen",
+      "any": "Beliebig",
+      "positive": "Positiv",
+      "neutral": "Neutraler Ton",
+      "negative": "Negativ",
+      "starSingular": "{n} Stern",
+      "starPlural": "{n} Sterne",
+      "range7": "Letzte 7 Tage",
+      "range30": "Letzte 30 Tage",
+      "range90": "Letzte 90 Tage",
+      "range365": "Letztes Jahr",
+      "search": "Suchen"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Rückmeldungen",
+      "loyalty": "Kundenbindung",
+      "analytics": "Auswertungen",
+      "notifications": "Benachrichtigungen",
+      "community": "Gemeinschaft"
+    },
+    "overview": {
+      "analyzed": "Analysiertes Feedback",
+      "positive": "Positive Stimmung",
+      "loyaltyPreview": "Angezeigte Treuekonten",
+      "priority": "Vorrangige Maßnahmen",
+      "period": "Klassifiziertes Feedback · letzte 30 Tage",
+      "classifiedOnly": "Anteil am klassifizierten Feedback der letzten 30 Tage",
+      "noClassified": "Kein klassifiziertes Feedback in diesem Zeitraum",
+      "upToFive": "Vorschau auf bis zu 5 Konten dieses Unternehmens",
+      "priorityHint": "Offenes Feedback mit hoher Priorität · 5+ bedeutet, dass weitere Ergebnisse vorliegen",
+      "trend": "Feedback und Stimmung",
+      "viewAnalytics": "Analysen ansehen",
+      "viewData": "Diagrammdaten ansehen",
+      "forms": "Feedbackformulare verwalten",
+      "scanCustomer": "Kunden-QR-Code scannen",
+      "recentFeedback": "Aktuelles Feedback",
+      "noFeedback": "Noch kein Feedback zum Anzeigen vorhanden.",
+      "ratingOnly": "Feedback nur mit Bewertung",
+      "review": "Feedback prüfen",
+      "noPriority": "Kein offenes Feedback mit hoher Priorität.",
+      "loyalty": "Treueprogramm des Unternehmens",
+      "loyaltyHint": "Jedes Konto und jeder Punktestand gehört zu diesem Unternehmen. Die Vorschau zeigt nicht die Gesamtzahl der Kunden.",
+      "noLoyalty": "Noch keine Treuekonten zum Anzeigen vorhanden.",
+      "points": "{count, plural, one {# Treuepunkt des Unternehmens} other {# Treuepunkte des Unternehmens}}",
+      "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
+      "sentimentSummary": "{total, plural, one {# klassifizierte Rückmeldung} other {# klassifizierte Rückmeldungen}} in diesem Zeitraum: {positive, number} positiv, {neutral, number} neutral, {negative, number} negativ."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Neues Feedback erhalten",
+      "summary_ready": "KI-Zusammenfassung verfügbar",
+      "redemption_pending": "Einlösung wartet auf Bestätigung",
+      "points_earned": "Gesammelte Punkte",
+      "tier_upgraded": "Stufe erhöht",
+      "reward_redeemed": "Prämie eingelöst",
+      "message_received": "Neue Nachricht vom Personal",
+      "message_reply_received": "Ein Kunde hat auf eine Nachricht geantwortet",
+      "critical_feedback_alert": "Warnung bei kritischem Feedback"
+    },
+    "channels": {
+      "email": "E-Mail",
+      "sms": "SMS",
+      "push": "Push-Mitteilung"
+    },
+    "preferences": {
+      "eventColumn": "Ereignis",
+      "channelAriaLabel": "Benachrichtigungen über {channel} für {event}",
+      "saveFailedAlert": "Die Einstellungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+      "saved": "Einstellungen gespeichert.",
+      "saving": "Wird gespeichert…",
+      "save": "Einstellungen speichern"
+    },
+    "staff": {
+      "title": "Benachrichtigungen",
+      "myPreferencesTitle": "Meine Einstellungen",
+      "myPreferencesDescription": "Wählen Sie, wie Sie benachrichtigt werden. Dies gilt nur für Ihr Konto.",
+      "businessSettingsTitle": "Unternehmenseinstellungen",
+      "businessSettingsDescription": "Plattformweite Versandsteuerung und tägliches SMS-Kostenlimit.",
+      "settings": {
+        "emailLabel": "E-Mail-Benachrichtigungen",
+        "emailAriaLabel": "E-Mail-Benachrichtigungen aktiviert",
+        "emailDescription": "Plattformweiter Schalter zum Abschalten aller E-Mail-Benachrichtigungen.",
+        "smsLabel": "SMS-Benachrichtigungen",
+        "smsAriaLabel": "SMS-Benachrichtigungen aktiviert",
+        "smsDescription": "Plattformweiter Schalter zum Abschalten aller SMS-Benachrichtigungen.",
+        "maxSmsPerDayLabel": "Maximale SMS pro Tag",
+        "maxSmsPerDayHint": "Kostenschutz: Sobald das Tageslimit erreicht ist, stoppt der SMS-Versand ohne Hinweis für diesen Tag.",
+        "saved": "Einstellungen gespeichert.",
+        "saving": "Wird gespeichert…",
+        "save": "Einstellungen speichern"
+      },
+      "log": {
+        "heading": "Letzte Aktivitäten",
+        "empty": "Es wurden noch keine Benachrichtigungen versendet.",
+        "status": {
+          "sent": "gesendet",
+          "pending": "ausstehend",
+          "failed": "fehlgeschlagen"
+        }
+      }
+    },
+    "customer": {
+      "title": "Benachrichtigungseinstellungen",
+      "description": "Wählen Sie, wie Sie über Ihre Punkte und Prämien informiert werden möchten."
     }
   }
 }
