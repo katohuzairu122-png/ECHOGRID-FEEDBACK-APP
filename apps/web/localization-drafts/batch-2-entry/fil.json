@@ -3551,5 +3551,109 @@
         "boolean": "Oo o hindi"
       }
     }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Mga post ko",
+      "description": "Gumawa ng mga draft na update para sa mga customer mo. Sinusuri ng Tentaship ang bawat post bago ito lumabas sa Komunidad.",
+      "unavailableTitle": "Hindi ma-load ang mga post mo ngayon. Subukan ulit mamaya.",
+      "closed": "Hindi pa bukas ang paglalathala. Mababasa mo rito ang mga dati mong post, pero wala kang magagawa o mababago hanggang magbukas ito.",
+      "statusUnknown": "Hindi matiyak kung bukas ang paglalathala, kaya walang mababago ngayon.",
+      "forbidden": "Makikita mo ang Komunidad, pero hindi puwedeng mamahala ng mga post ang tungkulin mo. Hilingin sa may-ari ng negosyo o sa admin na maglathala para sa iyo.",
+      "moderationNote": "Makikita lang ng mga customer ang post kapag aprubado na ito ng platform, nakalathala ang profile ng negosyo, at aktibo ang negosyo.",
+      "empty": "Wala ka pang mga post.",
+      "awaitingNote": "Naghihintay ng pagsusuri ng platform. Maaari mo itong i-edit ulit kapag may desisyon na.",
+      "rejectedBecause": "Hindi naaprubahan: {reason}. I-edit ang post at isumite ulit.",
+      "composer": {
+        "new": "Bagong post",
+        "newTitle": "Bagong post",
+        "editTitle": "I-edit ang post",
+        "body": "Teksto ng post",
+        "bodyHelp": "Plain text, hanggang {max} character.",
+        "link": "Link (opsyonal, https lang)",
+        "language": "Wika ng post",
+        "rules": "Bawal ang pag-format, pagbanggit ng account, hashtag, email address at numero ng telepono. Sinusuri ang mga alok at promosyon gaya ng ibang post.",
+        "save": "I-save ang draft",
+        "saving": "Sine-save…",
+        "cancel": "Kanselahin",
+        "saveAndSubmit": "I-save at isumite para sa pagsusuri",
+        "savedNotSubmitted": "Na-save bilang draft ang teksto mo. Hindi ito naisumite.",
+        "submitNote": "Kapag isinumite mo ang post, susuriin ito ng platform. Walang makikita ng publiko hangga't hindi ito aprubado.",
+        "image": "Larawan (opsyonal)",
+        "imageHelp": "PNG, JPEG o WebP, hindi bababa sa 200 px at hanggang 3 MB. Susuriin ito kasama ng post bago may mailabas sa publiko.",
+        "imageAlt": "Silip sa nakalakip na larawan",
+        "imageUploading": "Ina-upload…",
+        "imageRemove": "Alisin ang larawan",
+        "imageReplace": "Palitan ang larawan"
+      },
+      "languages": {
+        "en": "Ingles",
+        "fr": "Pranses",
+        "es": "Espanyol",
+        "ar": "Arabe"
+      },
+      "groups": {
+        "drafts": "Mga draft",
+        "review": "Naghihintay ng pagsusuri",
+        "live": "Nakalathala",
+        "rejected": "Kailangang baguhin",
+        "suspended": "Sinuspinde ng platform",
+        "archived": "Naka-archive"
+      },
+      "stages": {
+        "draft": "Burador",
+        "awaiting_review": "Naghihintay ng pagsusuri",
+        "rejected": "Nakalathala",
+        "live": "Kailangang baguhin",
+        "suspended": "Suspendido",
+        "archived": "Naka-archive"
+      },
+      "actions": {
+        "edit": "I-edit",
+        "submit": "Isumite para sa pagsusuri",
+        "archive": "Ilagay sa archive"
+      },
+      "errors": {
+        "closed": "Hindi bukas ang paglalathala.",
+        "forbidden": "Hindi puwedeng mamahala ng mga post ang tungkulin mo.",
+        "invalid": "Hindi na-save ang post. Suriin kung sumusunod ang teksto at link sa mga tuntunin sa itaas.",
+        "conflict": "Hindi mababago ang post sa kasalukuyang kalagayan nito.",
+        "cap": "Naabot na ng negosyo mo ang limitasyon sa mga post ngayong araw. Subukan ulit bukas.",
+        "profile": "Dapat nakalathala ang profile ng negosyo bago ka makapagsumite ng post. Na-save ang draft mo.",
+        "failed": "May nangyaring problema. Subukan ulit.",
+        "link": "Dapat tumuro ang link sa sariling website ng negosyo mo, ang nakalagay sa nakalathala mong profile.",
+        "inactive": "Hindi aktibo ang negosyo mo, kaya hindi ka makagagawa o makapagsusumite ng post.",
+        "image": "Hindi magagamit ang larawang ito. Pumili ng PNG, JPEG o WebP na hindi bababa sa 200 px at hindi hihigit sa 3 MB.",
+        "imageUnavailable": "Hindi available ang pag-upload ng larawan ngayon. Puwede mong i-save ang post nang walang larawan."
+      },
+      "reasons": {
+        "hate_or_harassment": "mapoot o mapang-haras na nilalaman",
+        "threats": "mga pagbabanta",
+        "sexual_content": "seksuwal na nilalaman",
+        "illegal_goods_services": "ilegal na produkto o serbisyo",
+        "fraud_or_scam": "pandaraya o panloloko",
+        "impersonation": "pagpapanggap bilang iba",
+        "personal_data": "personal na datos",
+        "misleading_claim": "mapanlinlang na pahayag",
+        "competitor_disparagement": "paninira sa kakompetensya",
+        "unsafe_link": "hindi ligtas na link",
+        "spam_or_duplicate": "spam o duplikadong post"
+      },
+      "eligibility": {
+        "title": "Mga kailangan para makapag-post",
+        "ready": "Nakalathala ang profile mo at aktibo ang negosyo mo. Puwede kang magsumite ng mga post para masuri.",
+        "draftsOnly": "Puwede kang magsulat at mag-save ng mga draft. Para makapagsumite para sa pagsusuri, kailangan ang sumusunod:",
+        "inactive": "Hindi aktibo ang negosyo mo.",
+        "manageProfile": "Pamahalaan at ilathala ang profile ng negosyo mo",
+        "b2bNote": "Hiwalay ang pagsali sa Business Network (mga tuntunin, pag-verify, at plan) at hindi ito kailangan para sa mga post sa Komunidad.",
+        "profile": {
+          "none": "Hindi pa nasisimulan ang profile ng negosyo mo. Simulan ito at isumite para sa pagsusuri.",
+          "unpublished": "Hindi pa nakalathala ang profile ng negosyo mo. Isumite ito para sa pagsusuri mula sa page ng profile.",
+          "withdrawn": "Binawi ang profile ng negosyo mo. Ilathala ito ulit mula sa page ng profile.",
+          "suspended": "Sinuspinde ng platform ang profile ng negosyo mo.",
+          "published": "Nakalathala ang profile ng negosyo mo."
+        }
+      }
+    }
   }
 }

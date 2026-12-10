@@ -3551,5 +3551,109 @@
         "boolean": "是或否"
       }
     }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "我的帖子",
+      "description": "为客户起草更新。每篇帖子经 Tentaship 审核后才能在社区中显示。",
+      "unavailableTitle": "暂时无法加载你的帖子，请稍后重试。",
+      "closed": "发布功能尚未开放。你可以在这里查看以前的帖子，但开放前无法新建或修改任何内容。",
+      "statusUnknown": "无法确认发布功能是否开放，因此暂时无法修改内容。",
+      "forbidden": "你可以查看社区，但当前角色无权管理帖子。请让企业所有者或管理员代你发布。",
+      "moderationNote": "帖子只有通过平台审核、企业资料已发布且企业处于活跃状态时，才对客户可见。",
+      "empty": "你还没有帖子。",
+      "awaitingNote": "正在等待平台审核。审核结果出来后可再次编辑。",
+      "rejectedBecause": "未获批准：{reason}。请编辑帖子并重新提交。",
+      "composer": {
+        "new": "新建帖子",
+        "newTitle": "新建帖子",
+        "editTitle": "编辑帖子",
+        "body": "帖子正文",
+        "bodyHelp": "纯文本，最多 {max} 个字符。",
+        "link": "链接（选填，仅限 https）",
+        "language": "帖子语言",
+        "rules": "不得使用格式、提及账号、话题标签、电子邮件地址或电话号码。优惠和促销适用与其他帖子相同的审核流程。",
+        "save": "保存草稿",
+        "saving": "正在保存…",
+        "cancel": "取消",
+        "saveAndSubmit": "保存并提交审核",
+        "savedNotSubmitted": "正文已保存为草稿，尚未提交。",
+        "submitNote": "提交后，帖子将交由平台审核。审核通过前不会公开任何内容。",
+        "image": "图片（选填）",
+        "imageHelp": "支持 PNG、JPEG 或 WebP，至少 200 px，最大 3 MB。图片与帖子一并审核，通过后才会公开。",
+        "imageAlt": "附件图片预览",
+        "imageUploading": "正在上传…",
+        "imageRemove": "移除图片",
+        "imageReplace": "替换图片"
+      },
+      "languages": {
+        "en": "英语",
+        "fr": "法语",
+        "es": "西班牙语",
+        "ar": "阿拉伯语"
+      },
+      "groups": {
+        "drafts": "草稿",
+        "review": "待审核",
+        "live": "已发布",
+        "rejected": "需修改",
+        "suspended": "已被平台暂停",
+        "archived": "已归档"
+      },
+      "stages": {
+        "draft": "草稿",
+        "awaiting_review": "待审核",
+        "rejected": "已发布",
+        "live": "需修改",
+        "suspended": "已暂停",
+        "archived": "已归档"
+      },
+      "actions": {
+        "edit": "编辑",
+        "submit": "提交审核",
+        "archive": "归档"
+      },
+      "errors": {
+        "closed": "发布功能未开放。",
+        "forbidden": "当前角色无权管理帖子。",
+        "invalid": "无法保存帖子。请根据上方规则检查正文和链接。",
+        "conflict": "帖子处于当前状态时无法修改。",
+        "cap": "你的企业已达到每日发帖上限，请明天重试。",
+        "profile": "提交帖子前必须先发布企业资料。草稿已保存。",
+        "failed": "出了点问题，请重试。",
+        "link": "链接必须指向你自己企业的网站，即已发布资料中列出的网站。",
+        "inactive": "你的企业不处于活跃状态，无法准备或提交帖子。",
+        "image": "无法使用此图片。请选择至少 200 px、最大 3 MB 的 PNG、JPEG 或 WebP 图片。",
+        "imageUnavailable": "暂时无法上传图片。你可以不添加图片直接保存帖子。"
+      },
+      "reasons": {
+        "hate_or_harassment": "仇恨或骚扰内容",
+        "threats": "威胁",
+        "sexual_content": "色情内容",
+        "illegal_goods_services": "非法商品或服务",
+        "fraud_or_scam": "欺诈或诈骗",
+        "impersonation": "冒充他人或机构",
+        "personal_data": "个人数据",
+        "misleading_claim": "误导性声明",
+        "competitor_disparagement": "贬损竞争对手",
+        "unsafe_link": "不安全的链接",
+        "spam_or_duplicate": "垃圾信息或重复帖子"
+      },
+      "eligibility": {
+        "title": "发帖要求",
+        "ready": "你的资料已发布，企业也处于活跃状态。你可以提交帖子审核。",
+        "draftsOnly": "你现在可以编写并保存草稿。提交审核前需满足以下条件：",
+        "inactive": "你的企业不处于活跃状态。",
+        "manageProfile": "管理并发布企业资料",
+        "b2bNote": "参与商业网络（条款、验证和套餐）属于独立流程，并非在社区发帖的条件。",
+        "profile": {
+          "none": "你尚未开始创建企业资料。请创建并提交审核。",
+          "unpublished": "企业资料尚未发布。请从资料页面提交审核。",
+          "withdrawn": "你的企业资料已撤回。请从资料页面重新发布。",
+          "suspended": "平台已暂停你的企业资料。",
+          "published": "你的企业资料已发布。"
+        }
+      }
+    }
   }
 }

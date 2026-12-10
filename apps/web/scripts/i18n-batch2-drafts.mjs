@@ -23,6 +23,10 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['businessCommunity.posts.composer.link', ['https']],
+  ...['composer.imageHelp', 'errors.image'].map((key) => [
+    `businessCommunity.posts.${key}`, ['PNG', 'JPEG', 'WebP', 'px', 'MB'],
+  ]),
   ['loyalty.loyaltyAnalytics.periodNote', ['UTC']],
   ['loyalty.loyaltyAnalytics.engagementHelp', ['QR']],
   ['loyalty.loyaltyAnalytics.qrScans', ['QR']],
@@ -60,6 +64,8 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'businessCommunity.posts.composer.imageHelp',
+  'businessCommunity.posts.errors.image',
   'loyalty.integrationsCentre.recentFailures',
   'loyalty.purchases.form.reasonHint',
   'loyalty.purchases.errors.REASON_REQUIRED',
@@ -93,6 +99,8 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['businessCommunity.posts.rejectedBecause', ['reason']],
+  ['businessCommunity.posts.composer.bodyHelp', ['max']],
   ['loyalty.loyaltyAnalytics.excludedLine', ['refunded', 'reversed']],
   ['loyalty.loyaltyAnalytics.cell', 'analyticsCell'],
   ['loyalty.kioskTerminals.registeredOn', ['date']],
@@ -497,7 +505,7 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const scoped = { feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
+  const scoped = { businessCommunity: { posts: messages.businessCommunity.posts }, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
     staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
@@ -742,6 +750,8 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
         if (prefix === 'loyalty.rfmSegments' && arg === 'segment') labels.segment = messages.segment.loyal;
+        if (prefix === 'businessCommunity.posts' && arg === 'reason') labels.reason = messages.reasons.unsafe_link;
+        if (prefix === 'businessCommunity.posts' && arg === 'max') values.max = 2000;
         if (prefix === 'loyalty.integrationsCentre' && arg === 'reason') labels.reason = messages.controls.reason.SANDBOX_NOT_SUPPORTED;
         if ((prefix === 'feedback.staff' || prefix === 'loyalty.rfmSegments' || prefix === 'loyalty.purchases') && arg === 'date') {
           labels.date = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' })
@@ -942,6 +952,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.kioskOperational, 'loyalty.kioskOperational', 'data-loyalty-kiosk-operational-copy', draft.loyalty.kioskOperational.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.loyaltyAnalytics, 'loyalty.loyaltyAnalytics', 'data-loyalty-analytics-copy', draft.loyalty.loyaltyAnalytics.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.directory, 'loyalty.directory', 'data-loyalty-directory-copy', draft.loyalty.directory.title, locale)}
+      <hr>${renderReviewCopy(draft.businessCommunity.posts, 'businessCommunity.posts', 'data-business-community-posts-copy', draft.businessCommunity.posts.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

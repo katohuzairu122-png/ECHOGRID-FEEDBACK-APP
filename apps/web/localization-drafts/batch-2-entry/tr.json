@@ -3551,5 +3551,109 @@
         "boolean": "Evet veya hayır"
       }
     }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Gönderilerim",
+      "description": "Müşterileriniz için güncelleme taslakları hazırlayın. Her gönderi Topluluk'ta görünmeden önce Tentaship tarafından incelenir.",
+      "unavailableTitle": "Gönderileriniz şu anda yüklenemedi. Biraz sonra tekrar deneyin.",
+      "closed": "Yayımlama henüz açılmadı. Önceki gönderilerinizi burada okuyabilirsiniz, ancak yayımlama açılana kadar hiçbir şey oluşturamaz veya değiştiremezsiniz.",
+      "statusUnknown": "Yayımlamanın açık olup olmadığı belirlenemediği için şu anda değişiklik yapılamaz.",
+      "forbidden": "Topluluk'u görebilirsiniz, ancak rolünüz gönderileri yönetemez. İşletme sahibinden veya bir yöneticiden sizin için yayımlamasını isteyin.",
+      "moderationNote": "Bir gönderi ancak platform onayladıktan sonra, işletme profiliniz yayındayken ve işletmeniz etkinken müşterilere görünür.",
+      "empty": "Henüz gönderiniz yok.",
+      "awaitingNote": "Platformun incelemesi bekleniyor. Karar verildikten sonra tekrar düzenleyebilirsiniz.",
+      "rejectedBecause": "Onaylanmadı: {reason}. Gönderiyi düzenleyip tekrar gönderin.",
+      "composer": {
+        "new": "Yeni gönderi",
+        "newTitle": "Yeni gönderi",
+        "editTitle": "Gönderiyi düzenle",
+        "body": "Gönderi metni",
+        "bodyHelp": "Düz metin, en fazla {max} karakter.",
+        "link": "Bağlantı (isteğe bağlı, yalnızca https)",
+        "language": "Gönderi dili",
+        "rules": "Biçimlendirme, etiketleme, hashtag, e-posta adresi veya telefon numarası kullanmayın. Teklif ve promosyonlar diğer gönderilerle aynı şekilde incelenir.",
+        "save": "Taslağı kaydet",
+        "saving": "Kaydediliyor…",
+        "cancel": "İptal",
+        "saveAndSubmit": "Kaydet ve incelemeye gönder",
+        "savedNotSubmitted": "Metniniz taslak olarak kaydedildi. İncelemeye gönderilmedi.",
+        "submitNote": "Gönderi, gönderildiğinde platform incelemesine alınır. Onaylanana kadar hiçbir şey herkese açık olmaz.",
+        "image": "Görsel (isteğe bağlı)",
+        "imageHelp": "PNG, JPEG veya WebP; en az 200 px, en fazla 3 MB. Herkese açık olmadan önce gönderiyle birlikte incelenir.",
+        "imageAlt": "Ekli görsel önizlemesi",
+        "imageUploading": "Yükleniyor…",
+        "imageRemove": "Görseli kaldır",
+        "imageReplace": "Görseli değiştir"
+      },
+      "languages": {
+        "en": "İngilizce",
+        "fr": "Fransızca",
+        "es": "İspanyolca",
+        "ar": "Arapça"
+      },
+      "groups": {
+        "drafts": "Taslaklar",
+        "review": "İnceleme bekliyor",
+        "live": "Yayında",
+        "rejected": "Değişiklik gerekiyor",
+        "suspended": "Platform tarafından askıya alındı",
+        "archived": "Arşivlendi"
+      },
+      "stages": {
+        "draft": "Taslak",
+        "awaiting_review": "İnceleme bekliyor",
+        "rejected": "Yayında",
+        "live": "Değişiklik gerekiyor",
+        "suspended": "Askıya alındı",
+        "archived": "Arşivlendi"
+      },
+      "actions": {
+        "edit": "Düzenle",
+        "submit": "İncelemeye gönder",
+        "archive": "Arşivle"
+      },
+      "errors": {
+        "closed": "Yayımlama açık değil.",
+        "forbidden": "Rolünüz gönderileri yönetemez.",
+        "invalid": "Gönderi kaydedilemedi. Metni ve bağlantıyı yukarıdaki kurallara göre kontrol edin.",
+        "conflict": "Bu gönderi mevcut durumunda değiştirilemez.",
+        "cap": "İşletmenizin günlük gönderi sınırına ulaşıldı. Yarın tekrar deneyin.",
+        "profile": "Gönderi incelemeye sunulmadan önce işletme profiliniz yayımlanmış olmalıdır. Taslağınız kaydedildi.",
+        "failed": "Bir sorun oluştu. Tekrar deneyin.",
+        "link": "Bağlantı, yayımlanmış profilinizde yer alan kendi işletme sitenizi göstermelidir.",
+        "inactive": "İşletmeniz etkin değil, bu yüzden gönderi hazırlanamaz veya incelemeye gönderilemez.",
+        "image": "Bu görsel kullanılamaz. En az 200 px ve en fazla 3 MB olan bir PNG, JPEG veya WebP görseli seçin.",
+        "imageUnavailable": "Şu anda görsel yüklenemiyor. Gönderiyi görselsiz kaydedebilirsiniz."
+      },
+      "reasons": {
+        "hate_or_harassment": "nefret içeriği veya taciz",
+        "threats": "tehdit",
+        "sexual_content": "cinsel içerik",
+        "illegal_goods_services": "yasa dışı ürün veya hizmet",
+        "fraud_or_scam": "dolandırıcılık veya sahtekârlık",
+        "impersonation": "başkası gibi davranma",
+        "personal_data": "kişisel veriler",
+        "misleading_claim": "yanıltıcı iddia",
+        "competitor_disparagement": "rakibi kötüleme",
+        "unsafe_link": "güvenli olmayan bağlantı",
+        "spam_or_duplicate": "spam veya yinelenen gönderi"
+      },
+      "eligibility": {
+        "title": "Gönderi koşulları",
+        "ready": "Profiliniz yayında ve işletmeniz etkin. Gönderileri incelemeye gönderebilirsiniz.",
+        "draftsOnly": "Şimdi taslak yazıp kaydedebilirsiniz. İncelemeye göndermek için şu koşullar gerekir:",
+        "inactive": "İşletmeniz etkin değil.",
+        "manageProfile": "İşletme profilinizi yönetin ve yayımlayın",
+        "b2bNote": "İş Ağı katılımı (koşullar, doğrulama, plan) ayrı bir süreçtir ve Topluluk gönderileri için gerekmez.",
+        "profile": {
+          "none": "İşletme profiliniz henüz oluşturulmaya başlanmadı. Başlayın ve incelemeye gönderin.",
+          "unpublished": "İşletme profiliniz henüz yayımlanmadı. Profil sayfasından incelemeye gönderin.",
+          "withdrawn": "İşletme profiliniz yayından çekildi. Profil sayfasından yeniden yayımlayın.",
+          "suspended": "İşletme profiliniz platform tarafından askıya alındı.",
+          "published": "İşletme profiliniz yayında."
+        }
+      }
+    }
   }
 }

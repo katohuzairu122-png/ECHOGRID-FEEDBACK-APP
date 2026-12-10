@@ -3551,5 +3551,109 @@
         "boolean": "Ja oder Nein"
       }
     }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Meine Beiträge",
+      "description": "Entwerfen Sie Neuigkeiten für Ihre Kundschaft. Tentaship prüft jeden Beitrag, bevor er in der Community erscheinen kann.",
+      "unavailableTitle": "Ihre Beiträge konnten gerade nicht geladen werden. Versuchen Sie es in Kürze erneut.",
+      "closed": "Die Veröffentlichung ist noch nicht freigegeben. Sie können frühere Beiträge hier lesen, aber bis zur Freigabe nichts erstellen oder ändern.",
+      "statusUnknown": "Der Veröffentlichungsstatus konnte nicht ermittelt werden. Daher sind derzeit keine Änderungen möglich.",
+      "forbidden": "Sie können die Community ansehen, aber mit Ihrer Rolle keine Beiträge verwalten. Bitten Sie den Inhaber oder einen Administrator um die Veröffentlichung.",
+      "moderationNote": "Ein Beitrag ist für Kunden erst sichtbar, wenn die Plattform ihn genehmigt hat, Ihr Unternehmensprofil veröffentlicht und Ihr Unternehmen aktiv ist.",
+      "empty": "Sie haben noch keine Beiträge.",
+      "awaitingNote": "Die Prüfung durch die Plattform steht aus. Nach der Entscheidung können Sie den Beitrag wieder bearbeiten.",
+      "rejectedBecause": "Nicht genehmigt: {reason}. Bearbeiten Sie den Beitrag und reichen Sie ihn erneut ein.",
+      "composer": {
+        "new": "Neuer Beitrag",
+        "newTitle": "Neuer Beitrag",
+        "editTitle": "Beitrag bearbeiten",
+        "body": "Beitragstext",
+        "bodyHelp": "Nur Text, höchstens {max} Zeichen.",
+        "link": "Link (optional, nur https)",
+        "language": "Sprache des Beitrags",
+        "rules": "Keine Formatierungen, Erwähnungen, Hashtags, E-Mail-Adressen oder Telefonnummern. Angebote und Aktionen werden wie alle anderen Beiträge geprüft.",
+        "save": "Entwurf speichern",
+        "saving": "Wird gespeichert…",
+        "cancel": "Abbrechen",
+        "saveAndSubmit": "Speichern und zur Prüfung einreichen",
+        "savedNotSubmitted": "Ihr Text wurde als Entwurf gespeichert. Er wurde nicht eingereicht.",
+        "submitNote": "Beim Einreichen geht der Beitrag zur Moderation an die Plattform. Vor der Genehmigung wird nichts öffentlich angezeigt.",
+        "image": "Bild (optional)",
+        "imageHelp": "PNG, JPEG oder WebP, mindestens 200 px, maximal 3 MB. Das Bild wird vor der Veröffentlichung zusammen mit dem Beitrag geprüft.",
+        "imageAlt": "Vorschau des angehängten Bildes",
+        "imageUploading": "Wird hochgeladen…",
+        "imageRemove": "Bild entfernen",
+        "imageReplace": "Bild ersetzen"
+      },
+      "languages": {
+        "en": "Englisch",
+        "fr": "Französisch",
+        "es": "Spanisch",
+        "ar": "Arabisch"
+      },
+      "groups": {
+        "drafts": "Entwürfe",
+        "review": "Prüfung ausstehend",
+        "live": "Veröffentlicht",
+        "rejected": "Änderungen nötig",
+        "suspended": "Von der Plattform gesperrt",
+        "archived": "Archiviert"
+      },
+      "stages": {
+        "draft": "Entwurf",
+        "awaiting_review": "Prüfung ausstehend",
+        "rejected": "Veröffentlicht",
+        "live": "Änderungen nötig",
+        "suspended": "Gesperrt",
+        "archived": "Archiviert"
+      },
+      "actions": {
+        "edit": "Bearbeiten",
+        "submit": "Zur Prüfung einreichen",
+        "archive": "Archivieren"
+      },
+      "errors": {
+        "closed": "Die Veröffentlichung ist nicht freigegeben.",
+        "forbidden": "Mit Ihrer Rolle können Sie keine Beiträge verwalten.",
+        "invalid": "Der Beitrag konnte nicht gespeichert werden. Prüfen Sie Text und Link anhand der obigen Regeln.",
+        "conflict": "Der Beitrag kann in seinem aktuellen Status nicht geändert werden.",
+        "cap": "Ihr Unternehmen hat das Tageslimit für Beiträge erreicht. Versuchen Sie es morgen erneut.",
+        "profile": "Vor dem Einreichen muss Ihr Unternehmensprofil veröffentlicht sein. Ihr Entwurf wurde gespeichert.",
+        "failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
+        "link": "Der Link muss auf Ihre eigene Unternehmenswebsite verweisen, die in Ihrem veröffentlichten Profil steht.",
+        "inactive": "Ihr Unternehmen ist nicht aktiv. Daher können keine Beiträge vorbereitet oder eingereicht werden.",
+        "image": "Dieses Bild kann nicht verwendet werden. Wählen Sie ein PNG-, JPEG- oder WebP-Bild mit mindestens 200 px und höchstens 3 MB.",
+        "imageUnavailable": "Bilder können gerade nicht hochgeladen werden. Sie können den Beitrag ohne Bild speichern."
+      },
+      "reasons": {
+        "hate_or_harassment": "Hass oder Belästigung",
+        "threats": "Drohungen",
+        "sexual_content": "sexuelle Inhalte",
+        "illegal_goods_services": "illegale Waren oder Dienstleistungen",
+        "fraud_or_scam": "Betrug oder Täuschung",
+        "impersonation": "Vortäuschung einer fremden Identität",
+        "personal_data": "personenbezogene Daten",
+        "misleading_claim": "irreführende Behauptung",
+        "competitor_disparagement": "Herabsetzung eines Wettbewerbers",
+        "unsafe_link": "unsicherer Link",
+        "spam_or_duplicate": "Spam oder doppelter Beitrag"
+      },
+      "eligibility": {
+        "title": "Voraussetzungen für Beiträge",
+        "ready": "Ihr Profil ist veröffentlicht und Ihr Unternehmen aktiv. Sie können Beiträge zur Prüfung einreichen.",
+        "draftsOnly": "Sie können jetzt Entwürfe schreiben und speichern. Für das Einreichen zur Prüfung ist Folgendes erforderlich:",
+        "inactive": "Ihr Unternehmen ist nicht aktiv.",
+        "manageProfile": "Unternehmensprofil verwalten und veröffentlichen",
+        "b2bNote": "Die Teilnahme am Business-Netzwerk (Bedingungen, Verifizierung, Tarif) ist davon getrennt und für Community-Beiträge nicht nötig.",
+        "profile": {
+          "none": "Sie haben noch kein Unternehmensprofil begonnen. Legen Sie es an und reichen Sie es zur Prüfung ein.",
+          "unpublished": "Ihr Unternehmensprofil ist noch nicht veröffentlicht. Reichen Sie es auf der Profilseite zur Prüfung ein.",
+          "withdrawn": "Ihr Unternehmensprofil wurde zurückgezogen. Veröffentlichen Sie es erneut über die Profilseite.",
+          "suspended": "Ihr Unternehmensprofil wurde von der Plattform gesperrt.",
+          "published": "Ihr Unternehmensprofil ist veröffentlicht."
+        }
+      }
+    }
   }
 }

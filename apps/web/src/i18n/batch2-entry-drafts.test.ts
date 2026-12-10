@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2905\/\d+ source keys each; 34860 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 2987\/\d+ source keys each; 35844 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -883,7 +883,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2905);
+    expect(coverage.translated).toBe(12 * 2987);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
@@ -1139,6 +1139,28 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
       'de:feedback.staff.selectRowAriaLabel: invalid structured message',
       'de:feedback.staff.multiSelectHint: keyboard shortcut changed',
     ]]);
+  });
+
+  it('keeps the Community composer limits, link protocol and localized moderation reason', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(link,bodyHelp,imageHelp,rejectedBecause)=>({businessCommunity:{posts:{
+        composer:{link,bodyHelp,imageHelp},rejectedBecause,
+      }}});
+      const source=doc('Link (https only)','Up to {max} characters.',
+        'PNG, JPEG or WebP, at least 200 px, up to 3 MB.','Not approved: {reason}.');
+      const good=doc('Link (nur https)','Bis zu {max} Zeichen.',
+        'PNG, JPEG oder WebP, mindestens 200 px, maximal 3 MB.','Nicht genehmigt: {reason}.');
+      const bad=doc('Link (nur http)','Bis zu 2000 Zeichen.',
+        'PNG oder JPEG, mindestens 300 px, maximal 3 MB.','Nicht genehmigt.');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    for (const key of ['composer.link', 'composer.bodyHelp', 'composer.imageHelp', 'rejectedBecause']) {
+      expect(bad.some((error: string) => error.startsWith(`de:businessCommunity.posts.${key}:`))).toBe(true);
+    }
   });
 
   it('rejects missing or unchanged copy, wrong script, markup, altered branding and extra keys', () => {

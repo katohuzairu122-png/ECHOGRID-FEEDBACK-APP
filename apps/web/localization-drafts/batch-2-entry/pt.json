@@ -3551,5 +3551,109 @@
         "boolean": "Sim ou não"
       }
     }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Minhas publicações",
+      "description": "Crie rascunhos de novidades para seus clientes. O Tentaship analisa cada publicação antes que ela possa aparecer na Comunidade.",
+      "unavailableTitle": "Não foi possível carregar suas publicações agora. Tente novamente em instantes.",
+      "closed": "A publicação ainda não está liberada. Você pode ler suas publicações anteriores aqui, mas não pode criar nem alterar nada até a liberação.",
+      "statusUnknown": "Não foi possível verificar se a publicação está liberada. Por isso, nada pode ser alterado agora.",
+      "forbidden": "Você pode ver a Comunidade, mas sua função não permite gerenciar publicações. Peça ao proprietário da empresa ou a um administrador para publicar por você.",
+      "moderationNote": "Uma publicação só fica visível aos clientes após a aprovação da plataforma, enquanto o perfil da empresa estiver publicado e a empresa estiver ativa.",
+      "empty": "Você ainda não tem publicações.",
+      "awaitingNote": "Aguardando análise da plataforma. Você poderá editar a publicação após a decisão.",
+      "rejectedBecause": "Não aprovada: {reason}. Edite a publicação e envie-a novamente.",
+      "composer": {
+        "new": "Nova publicação",
+        "newTitle": "Nova publicação",
+        "editTitle": "Editar publicação",
+        "body": "Texto da publicação",
+        "bodyHelp": "Texto simples, até {max} caracteres.",
+        "link": "Link (opcional, apenas https)",
+        "language": "Idioma da publicação",
+        "rules": "Não use formatação, menções, hashtags, endereços de e-mail nem números de telefone. Ofertas e promoções passam pela mesma análise que as demais publicações.",
+        "save": "Salvar rascunho",
+        "saving": "Salvando…",
+        "cancel": "Cancelar",
+        "saveAndSubmit": "Salvar e enviar para análise",
+        "savedNotSubmitted": "Seu texto foi salvo como rascunho. Ele não foi enviado para análise.",
+        "submitNote": "Ao enviar, a publicação segue para moderação da plataforma. Nada fica público antes da aprovação.",
+        "image": "Imagem (opcional)",
+        "imageHelp": "PNG, JPEG ou WebP, com no mínimo 200 px e até 3 MB. A imagem é analisada com a publicação antes de aparecer para o público.",
+        "imageAlt": "Prévia da imagem anexada",
+        "imageUploading": "Enviando…",
+        "imageRemove": "Remover imagem",
+        "imageReplace": "Substituir imagem"
+      },
+      "languages": {
+        "en": "Inglês",
+        "fr": "Francês",
+        "es": "Espanhol",
+        "ar": "Árabe"
+      },
+      "groups": {
+        "drafts": "Rascunhos",
+        "review": "Aguardando análise",
+        "live": "Publicadas",
+        "rejected": "Precisam de alterações",
+        "suspended": "Suspensas pela plataforma",
+        "archived": "Arquivadas"
+      },
+      "stages": {
+        "draft": "Rascunho",
+        "awaiting_review": "Aguardando análise",
+        "rejected": "Publicada",
+        "live": "Precisa de alterações",
+        "suspended": "Suspensa",
+        "archived": "Arquivada"
+      },
+      "actions": {
+        "edit": "Editar",
+        "submit": "Enviar para análise",
+        "archive": "Arquivar"
+      },
+      "errors": {
+        "closed": "A publicação não está liberada.",
+        "forbidden": "Sua função não permite gerenciar publicações.",
+        "invalid": "Não foi possível salvar a publicação. Confira se o texto e o link seguem as regras acima.",
+        "conflict": "Esta publicação não pode ser alterada no estado atual.",
+        "cap": "Sua empresa atingiu o limite diário de publicações. Tente novamente amanhã.",
+        "profile": "Seu perfil empresarial precisa estar publicado antes do envio. Seu rascunho foi salvo.",
+        "failed": "Algo deu errado. Tente novamente.",
+        "link": "O link deve direcionar para o próprio site da sua empresa, indicado no perfil publicado.",
+        "inactive": "Sua empresa não está ativa, por isso não é possível preparar nem enviar publicações.",
+        "image": "Esta imagem não pode ser usada. Escolha um arquivo PNG, JPEG ou WebP com pelo menos 200 px e até 3 MB.",
+        "imageUnavailable": "O envio de imagens está indisponível no momento. Você pode salvar a publicação sem imagem."
+      },
+      "reasons": {
+        "hate_or_harassment": "conteúdo de ódio ou assédio",
+        "threats": "ameaças",
+        "sexual_content": "conteúdo sexual",
+        "illegal_goods_services": "produtos ou serviços ilegais",
+        "fraud_or_scam": "fraude ou golpe",
+        "impersonation": "fingir ser outra pessoa ou empresa",
+        "personal_data": "dados pessoais",
+        "misleading_claim": "alegação enganosa",
+        "competitor_disparagement": "difamação de concorrente",
+        "unsafe_link": "link inseguro",
+        "spam_or_duplicate": "spam ou publicação duplicada"
+      },
+      "eligibility": {
+        "title": "Requisitos para publicar",
+        "ready": "Seu perfil está publicado e sua empresa está ativa. Você pode enviar publicações para análise.",
+        "draftsOnly": "Você já pode escrever e salvar rascunhos. O envio para análise exige o seguinte:",
+        "inactive": "Sua empresa não está ativa.",
+        "manageProfile": "Gerenciar e publicar o perfil da empresa",
+        "b2bNote": "A participação na Rede de Negócios (termos, verificação e plano) é separada e não é necessária para publicar na Comunidade.",
+        "profile": {
+          "none": "Você ainda não começou o perfil da empresa. Crie o perfil e envie para análise.",
+          "unpublished": "Seu perfil empresarial ainda não está publicado. Envie-o para análise na página do perfil.",
+          "withdrawn": "Seu perfil empresarial foi retirado. Publique-o novamente na página do perfil.",
+          "suspended": "Seu perfil empresarial foi suspenso pela plataforma.",
+          "published": "Seu perfil empresarial está publicado."
+        }
+      }
+    }
   }
 }

@@ -3551,5 +3551,109 @@
         "boolean": "Yee oba nedda"
       }
     }
+  },
+  "businessCommunity": {
+    "posts": {
+      "title": "Ebiwandiiko byange",
+      "description": "Teekateeka ebiwandiiko by'amawulire eri bakasitoma bo. Tentaship ekebera buli kiwandiiko nga tekinnalabika mu Kitundu.",
+      "unavailableTitle": "Ebiwandiiko byo tebinnasobola kutikkibwa. Ddamu ogezeeko oluvannyuma lw'akaseera.",
+      "closed": "Okufulumya tekunnaggulwawo. Osobola okusoma ebiwandiiko byo eby'emabega wano, naye tosobola kutonda oba kukyusa kintu okutuusa lwe kunaaggulwawo.",
+      "statusUnknown": "Tetwasobodde kumanya oba okufulumya kugguddwawo, n'olwekyo tewali kisobola kukyusibwa kati.",
+      "forbidden": "Osobola okulaba Ekitundu, naye omulimu gwo tegukukkiriza kuddukanya biwandiiko. Saba nnannyini bizinensi oba omuddukanya akufulumirize.",
+      "moderationNote": "Bakasitoma balaba ekiwandiiko ng'omukutu gumaze okukikkiriza, era pulofayiro ya bizinensi yo nga yafulumizibwa ne bizinensi nga nnamu.",
+      "empty": "Tolina biwandiiko na kati.",
+      "awaitingNote": "Kilinda omukutu okukikebera. Osobola okukikyusa nate oluvannyuma lw'okusalawo.",
+      "rejectedBecause": "Tekikkiriziddwa: {reason}. Kyusa ekiwandiiko era okisindike nate.",
+      "composer": {
+        "new": "Ekiwandiiko ekipya",
+        "newTitle": "Ekiwandiiko ekipya",
+        "editTitle": "Kyusa ekiwandiiko",
+        "body": "Ebigambo by'ekiwandiiko",
+        "bodyHelp": "Ebigambo ebitaliiko nkola ya njawulo, ennukuta ezitasukka {max}.",
+        "link": "Akagatta (si ka buwaze, https yokka)",
+        "language": "Olulimi lw'ekiwandiiko",
+        "rules": "Tokozesa nkola za njawulo mu biwandiiko, kutaga akawunti, hashtagi, endagiriro za email oba ennamba z'essimu. Ofa n'okutumbula ebyamaguzi bikeberwa ng'ebiwandiiko ebirala.",
+        "save": "Tereka ekiwandiiko ekibaga",
+        "saving": "Kiterekebwa…",
+        "cancel": "Sazaamu",
+        "saveAndSubmit": "Tereka era osindike okukeberebwa",
+        "savedNotSubmitted": "Ebigambo byo biterekeddwa ng'ekiwandiiko ekibaga. Tebisindikiddwa.",
+        "submitNote": "Bw'osindika ekiwandiiko, omukutu gukikebera. Tewali ekirabika mu lujjudde nga tekinnakkirizibwa.",
+        "image": "Ekifaananyi (si kya buwaze)",
+        "imageHelp": "PNG, JPEG oba WebP, waakiri 200 px, obunene obutasukka 3 MB. Bikeberwa wamu n'ekiwandiiko nga tebinnalabika mu lujjudde.",
+        "imageAlt": "Endabika y'ekifaananyi ekigattiddwa",
+        "imageUploading": "Kitikkibwa…",
+        "imageRemove": "Ggyawo ekifaananyi",
+        "imageReplace": "Kyusa ekifaananyi"
+      },
+      "languages": {
+        "en": "Lungereza",
+        "fr": "Lufalansa",
+        "es": "Lusipeyini",
+        "ar": "Luwarabu"
+      },
+      "groups": {
+        "drafts": "Ebiwandiiko ebibaga",
+        "review": "Birinda okukeberebwa",
+        "live": "Bifulumiziddwa",
+        "rejected": "Byetaaga okukyusibwa",
+        "suspended": "Omukutu guyimirizza",
+        "archived": "Biteereddwa mu tterekero"
+      },
+      "stages": {
+        "draft": "Ekiwandiiko ekibaga",
+        "awaiting_review": "Kirinda okukeberebwa",
+        "rejected": "Kifulumiziddwa",
+        "live": "Kyetaaga okukyusibwa",
+        "suspended": "Kiyimiriziddwa",
+        "archived": "Kiteereddwa mu tterekero"
+      },
+      "actions": {
+        "edit": "Kyusa",
+        "submit": "Sindika okukeberebwa",
+        "archive": "Teeka mu tterekero"
+      },
+      "errors": {
+        "closed": "Okufulumya tekugguddwawo.",
+        "forbidden": "Omulimu gwo tegukukkiriza kuddukanya biwandiiko.",
+        "invalid": "Ekiwandiiko tekisobodde kuterekebwa. Kebera ebigambo n'akagatta ng'ogoberera amateeka agali waggulu.",
+        "conflict": "Ekiwandiiko kino tekisobola kukyusibwa mu mbeera gye kirimu kati.",
+        "cap": "Bizinensi yo etuuse ku kkomo ly'ebiwandiiko ery'olunaku. Ddamu ogezeeko enkya.",
+        "profile": "Pulofayiro ya bizinensi yo erina okufulumizibwa nga tonnasindika kiwandiiko. Ekiwandiiko kyo ekibaga kiterekeddwa.",
+        "failed": "Wabaddewo ekizibu. Ddamu ogezeeko.",
+        "link": "Akagatta kalina okugenda ku mukutu gwa bizinensi yo oguli ku pulofayiro yo eyafulumizibwa.",
+        "inactive": "Bizinensi yo si nnamu, kale ebiwandiiko tebisobola kuteekateekebwa oba kusindikibwa.",
+        "image": "Ekifaananyi kino tekikozesebwa. Londa PNG, JPEG oba WebP ekya waakiri 200 px era ekitasukka 3 MB.",
+        "imageUnavailable": "Okutikka ekifaananyi tekusoboka kati. Osobola okutereka ekiwandiiko nga tekirina kifaananyi."
+      },
+      "reasons": {
+        "hate_or_harassment": "ebirimu obukyayi oba okutulugunya",
+        "threats": "okutiisatiisa",
+        "sexual_content": "ebirimu eby'okwegatta",
+        "illegal_goods_services": "ebintu oba empeereza ezimenya amateeka",
+        "fraud_or_scam": "obufere oba obulimba",
+        "impersonation": "okwefuula omuntu omulala",
+        "personal_data": "ebikwata ku muntu ssekinnoomu",
+        "misleading_claim": "okwatula okulimbalimba",
+        "competitor_disparagement": "okuvvoola omuvuganyi",
+        "unsafe_link": "akagatta akatali ka bukuumi",
+        "spam_or_duplicate": "ebiwandiiko ebitasaana oba ebyaddiddwamu"
+      },
+      "eligibility": {
+        "title": "Ebyetaagisa okufulumya",
+        "ready": "Pulofayiro yo yafulumizibwa era bizinensi yo nnamu. Osobola okusindika ebiwandiiko bikeberebwe.",
+        "draftsOnly": "Osobola okuwandiika n'okutereka ebiwandiiko ebibaga kati. Okusindika bikeberebwe kyetaaga bino:",
+        "inactive": "Bizinensi yo si nnamu.",
+        "manageProfile": "Ddukanya era ofulumye pulofayiro ya bizinensi yo",
+        "b2bNote": "Okwetaba mu Mukutu gwa Bizinensi (amateeka, okukakasibwa ne pulaani) kwa njawulo era tekwetaagisa okufulumya ebiwandiiko mu Kitundu.",
+        "profile": {
+          "none": "Pulofayiro ya bizinensi yo tennatandikibwa. Gitandike, ogisindike okukeberebwa.",
+          "unpublished": "Pulofayiro ya bizinensi yo tennati kufulumizibwa. Gisindike okukeberebwa okuva ku lupapula lwa pulofayiro.",
+          "withdrawn": "Pulofayiro ya bizinensi yo yaggibwa mu lujjudde. Gifulumye nate okuva ku lupapula lwa pulofayiro.",
+          "suspended": "Omukutu guyimirizza pulofayiro ya bizinensi yo.",
+          "published": "Pulofayiro ya bizinensi yo yafulumizibwa."
+        }
+      }
+    }
   }
 }
