@@ -22,6 +22,7 @@ export function LegalPage({
         </div>
         <SupportChannels heading="Chat and follow us" className="mt-10 border-t border-neutral-200 pt-6" />
         <nav aria-label="Legal and support" className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-neutral-200 pt-6 text-sm">
+          <Link href="/legal">Legal Center</Link>
           <Link href="/support">Support</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>

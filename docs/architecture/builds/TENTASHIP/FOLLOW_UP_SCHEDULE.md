@@ -289,8 +289,8 @@ Directive: build the technical system for 14 public legal documents, a DRAFT →
 | ID | Requirement | Status (strict) |
 |---|---|---|
 | LC-00 | Reconciliation against existing legal and consent code, and block roadmap 01A to 01J | implemented (documentation) |
-| LC-01A | Governance data model and API (migration 0155): documents, versions, lifecycle, two-person publication, audit events, public reads (published only) | implemented; tested on a disposable local database (13 integration, 4 unit); CI pending; migration not applied to any shared database |
-| LC-01B | Public Legal Center, 14 pages, downloads, footer | not started |
+| LC-01A | Governance data model and API (migration 0155): documents, versions, lifecycle, two-person publication, audit events, public reads (published only) | implemented; tested on a disposable local database (13 integration, 4 unit); CI verified (28/28 at c6535c549974); merged (#839); migration not applied to any shared database |
+| LC-01B | Public Legal Center (/legal, per-document pages, history, version-matched download, footer, i18n, Day/Night, RTL) | implemented; tested (unit + component); browser-checked locally against a stub API with synthetic text; CI verified (28/28 at c2c63025a4cb); not merged, not deployed |
 | LC-01C | Platform legal administration UI | not started |
 | LC-01D | Global acceptance at registration, version-bound, re-acceptance | not started |
 | LC-01E | Programme-specific loyalty consent | not started |

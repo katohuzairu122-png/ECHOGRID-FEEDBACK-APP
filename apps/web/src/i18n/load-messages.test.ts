@@ -17,6 +17,7 @@ const EXPECTED_NAMESPACES = [
   'cashier',
   'businessCommunity',
   'b2b',
+  'legal',
 ];
 
 /**
