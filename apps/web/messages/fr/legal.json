@@ -91,5 +91,17 @@
     "different": "Le Centre juridique affiche actuellement la version {version}, qui n'est pas le texte ouvert à l'acceptation. Le texte que vous acceptez est celui affiché lorsque vous rejoignez.",
     "notInLegalCenter": "Ces conditions ne sont pas encore affichées dans le Centre juridique pour cette langue.",
     "readLegalCenter": "Lire la version du Centre juridique"
+  },
+  "businessAgreement": {
+    "label": "J'accepte le <agreement>Contrat de services aux entreprises</agreement> (version {version}) pour cette entreprise.",
+    "required": "Acceptez le Contrat de services aux entreprises pour créer votre entreprise.",
+    "stale": "Le Contrat de services aux entreprises a changé. Consultez la version actuelle ci-dessous et acceptez-la pour continuer."
+  },
+  "b2bTerms": {
+    "title": "Conditions de participation B2B",
+    "noPublished": "Les conditions de participation B2B ne sont pas encore disponibles.",
+    "awaiting": "Les conditions de participation B2B sont publiées dans le Centre juridique (version {version}) mais ne sont pas encore ouvertes à l'acceptation. La participation B2B n'est pas encore disponible.",
+    "available": "Les conditions de participation B2B (version {version}, en vigueur le {date}) sont ouvertes à l'acceptation.",
+    "different": "Le Centre juridique affiche actuellement la version {version}, qui n'est pas le texte ouvert à l'acceptation. Le texte que vous acceptez est celui présenté à l'étape d'acceptation."
   }
 }

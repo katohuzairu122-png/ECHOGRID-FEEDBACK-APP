@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1502,
+  "sourceKeysInNamespaces": 1510,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,14 +35,14 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1434,
+  "inScope": 1442,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 256,
-    "b6-legal": 77
+    "b6-legal": 85
   },
   "keys": [
     {
@@ -6886,7 +6886,47 @@
       "batch": "b6-legal"
     },
     {
+      "key": "legal.b2bTerms.available",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.b2bTerms.awaiting",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.b2bTerms.different",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.b2bTerms.noPublished",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.b2bTerms.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
       "key": "legal.backToCenter",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.businessAgreement.label",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.businessAgreement.required",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.businessAgreement.stale",
       "namespace": "legal",
       "batch": "b6-legal"
     },

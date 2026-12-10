@@ -28,4 +28,18 @@ describe('CreateBusinessForm (ONBOARDING-UX-01)', () => {
     expect(submitted.get('name')).toBe('Joe Cafe');
     expect(submitted.has('slug')).toBe(false);
   });
+
+  it('shows the Business Services Agreement step only when an agreement is supplied, and submits its version id', async () => {
+    const id = '11111111-1111-4111-8111-111111111111';
+    const { unmount } = renderWithIntl(<CreateBusinessForm />);
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    unmount();
+    vi.mocked(createBusinessAction).mockResolvedValue({});
+    renderWithIntl(<CreateBusinessForm agreement={{ agreement: { versionId: id, versionNo: 1, locale: 'en', title: 'T', effectiveDate: null } }} />);
+    await userEvent.setup().type(screen.getByLabelText('Business name'), 'Joe Cafe');
+    await userEvent.setup().click(screen.getByRole('checkbox'));
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Create business' }));
+    const submitted = vi.mocked(createBusinessAction).mock.calls.at(-1)![1] as FormData;
+    expect(submitted.get('agreementVersionId')).toBe(id);
+  });
 });

@@ -1432,5 +1432,13 @@
   "legal.communityTerms.identical": "এটি লিগ্যাল সেন্টারের সংস্করণ {version}-এর একই পাঠ্য।",
   "legal.communityTerms.different": "লিগ্যাল সেন্টার বর্তমানে সংস্করণ {version} দেখাচ্ছে, যা গ্রহণের জন্য উন্মুক্ত পাঠ্য নয়। আপনি যে পাঠ্য গ্রহণ করেন তা যোগদানের সময় দেখানো পাঠ্য।",
   "legal.communityTerms.notInLegalCenter": "এই শর্তাবলি এই ভাষার জন্য এখনও লিগ্যাল সেন্টারে দেখানো হয়নি।",
-  "legal.communityTerms.readLegalCenter": "লিগ্যাল সেন্টারের সংস্করণ পড়ুন"
+  "legal.communityTerms.readLegalCenter": "লিগ্যাল সেন্টারের সংস্করণ পড়ুন",
+  "legal.businessAgreement.label": "আমি এই ব্যবসার জন্য <agreement>ব্যবসায়িক সেবা চুক্তি</agreement> (সংস্করণ {version}) গ্রহণ করছি।",
+  "legal.businessAgreement.required": "আপনার ব্যবসা তৈরি করতে ব্যবসায়িক সেবা চুক্তি গ্রহণ করুন।",
+  "legal.businessAgreement.stale": "ব্যবসায়িক সেবা চুক্তি পরিবর্তিত হয়েছে। নিচে বর্তমান সংস্করণটি দেখুন এবং চালিয়ে যেতে গ্রহণ করুন।",
+  "legal.b2bTerms.title": "B2B অংশগ্রহণের শর্তাবলি",
+  "legal.b2bTerms.noPublished": "B2B অংশগ্রহণের শর্তাবলি এখনও উপলব্ধ নয়।",
+  "legal.b2bTerms.awaiting": "B2B অংশগ্রহণের শর্তাবলি লিগ্যাল সেন্টারে প্রকাশিত (সংস্করণ {version}), কিন্তু এখনও গ্রহণের জন্য উন্মুক্ত নয়। B2B অংশগ্রহণ এখনও উপলব্ধ নয়।",
+  "legal.b2bTerms.available": "B2B অংশগ্রহণের শর্তাবলি (সংস্করণ {version}, কার্যকর {date}) গ্রহণের জন্য উন্মুক্ত।",
+  "legal.b2bTerms.different": "লিগ্যাল সেন্টার বর্তমানে সংস্করণ {version} দেখাচ্ছে, যা গ্রহণের জন্য উন্মুক্ত পাঠ্য নয়। আপনি যে পাঠ্য গ্রহণ করেন তা গ্রহণ ধাপে দেখানো পাঠ্য।"
 }

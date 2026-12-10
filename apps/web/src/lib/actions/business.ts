@@ -24,14 +24,23 @@ export async function createBusinessAction(
   formData: FormData,
 ): Promise<CreateBusinessState> {
   const name = String(formData.get('name') ?? '');
+  // LEGAL-CENTER-01G: the Business Services Agreement version the owner saw (present only when the step was shown). The server re-validates it.
+  const agreementVersionId = String(formData.get('agreementVersionId') ?? '');
+  const agreementLocale = String(formData.get('agreementLocale') ?? 'en');
+  const agreement = agreementVersionId ? { versionId: agreementVersionId, locale: agreementLocale } : undefined;
 
   try {
     // No slug is sent: the server generates the URL name and handles duplicates and retries (ONBOARDING-UX-01).
     await apiFetch<CreateBusinessResult>('/businesses', {
       method: 'POST',
-      body: JSON.stringify({ name }),
+      body: JSON.stringify({ name, ...(agreement ? { agreement } : {}) }),
     });
   } catch (err) {
+    if (err instanceof ApiError && (err.code === 'BUSINESS_AGREEMENT_REQUIRED' || err.code === 'BUSINESS_AGREEMENT_STALE')) {
+      const legalT = await getTranslations('legal.businessAgreement');
+      if (err.code === 'BUSINESS_AGREEMENT_STALE') revalidatePath('/dashboard'); // re-render the form with the current agreement version
+      return { error: legalT(err.code === 'BUSINESS_AGREEMENT_STALE' ? 'stale' : 'required') };
+    }
     const t = await getTranslations('dashboard.createBusiness.errors');
     return { error: t(onboardingErrorKey(err)) };
   }

@@ -1432,5 +1432,13 @@
   "legal.communityTerms.identical": "这与法律中心的版本 {version} 文本相同。",
   "legal.communityTerms.different": "法律中心目前显示的是版本 {version}，并非开放接受的文本。您接受的是加入时所显示的文本。",
   "legal.communityTerms.notInLegalCenter": "这些条款尚未在法律中心以此语言显示。",
-  "legal.communityTerms.readLegalCenter": "阅读法律中心版本"
+  "legal.communityTerms.readLegalCenter": "阅读法律中心版本",
+  "legal.businessAgreement.label": "我接受适用于此企业的<agreement>企业服务协议</agreement>（版本 {version}）。",
+  "legal.businessAgreement.required": "请接受企业服务协议以创建您的企业。",
+  "legal.businessAgreement.stale": "企业服务协议已更改。请查看下方的当前版本，并接受后继续。",
+  "legal.b2bTerms.title": "B2B 参与条款",
+  "legal.b2bTerms.noPublished": "B2B 参与条款暂不可用。",
+  "legal.b2bTerms.awaiting": "B2B 参与条款已在法律中心发布（版本 {version}），但尚未开放接受。暂时无法参与 B2B。",
+  "legal.b2bTerms.available": "B2B 参与条款（版本 {version}，自 {date} 起生效）已开放接受。",
+  "legal.b2bTerms.different": "法律中心目前显示的是版本 {version}，并非开放接受的文本。您接受的是接受步骤中所显示的文本。"
 }

@@ -14,6 +14,8 @@ export const createBusinessSchema = z.object({
   /** Optional: when omitted the server generates it from the name (ONBOARDING-UX-01). */
   slug: canonicalSlugSchema.optional(),
   categoryKey: businessCategoryKeySchema.optional(),
+  /** LEGAL-CENTER-01G: the Business Services Agreement version the owner saw and accepted. Required by the server only when that mechanism is active. */
+  agreement: z.object({ versionId: z.string().uuid(), locale: z.enum(['en', 'fr', 'es', 'ar']) }).optional(),
 });
 
 export type CreateBusinessInput = z.infer<typeof createBusinessSchema>;

@@ -1432,5 +1432,13 @@
   "legal.communityTerms.identical": "یہ لیگل سینٹر کے ورژن {version} جیسا ہی متن ہے۔",
   "legal.communityTerms.different": "لیگل سینٹر اس وقت ورژن {version} دکھا رہا ہے، جو قبولیت کے لیے کھلا متن نہیں ہے۔ آپ جو متن قبول کرتے ہیں وہی ہے جو شمولیت کے وقت دکھایا جاتا ہے۔",
   "legal.communityTerms.notInLegalCenter": "یہ شرائط ابھی اس زبان کے لیے لیگل سینٹر میں نہیں دکھائی گئیں۔",
-  "legal.communityTerms.readLegalCenter": "لیگل سینٹر کا ورژن پڑھیں"
+  "legal.communityTerms.readLegalCenter": "لیگل سینٹر کا ورژن پڑھیں",
+  "legal.businessAgreement.label": "میں اس کاروبار کے لیے <agreement>کاروباری خدمات کا معاہدہ</agreement> (ورژن {version}) قبول کرتا/کرتی ہوں۔",
+  "legal.businessAgreement.required": "اپنا کاروبار بنانے کے لیے کاروباری خدمات کا معاہدہ قبول کریں۔",
+  "legal.businessAgreement.stale": "کاروباری خدمات کا معاہدہ تبدیل ہو گیا ہے۔ نیچے موجودہ ورژن دیکھیں اور جاری رکھنے کے لیے قبول کریں۔",
+  "legal.b2bTerms.title": "B2B شراکت کی شرائط",
+  "legal.b2bTerms.noPublished": "B2B شراکت کی شرائط ابھی دستیاب نہیں ہیں۔",
+  "legal.b2bTerms.awaiting": "B2B شراکت کی شرائط لیگل سینٹر میں شائع ہیں (ورژن {version})، مگر ابھی قبولیت کے لیے کھلی نہیں ہیں۔ B2B شراکت ابھی دستیاب نہیں ہے۔",
+  "legal.b2bTerms.available": "B2B شراکت کی شرائط (ورژن {version}، نافذ از {date}) قبولیت کے لیے کھلی ہیں۔",
+  "legal.b2bTerms.different": "لیگل سینٹر اس وقت ورژن {version} دکھا رہا ہے، جو قبولیت کے لیے کھلا متن نہیں ہے۔ آپ جو متن قبول کرتے ہیں وہی ہے جو قبولیت کے مرحلے میں دکھایا جاتا ہے۔"
 }

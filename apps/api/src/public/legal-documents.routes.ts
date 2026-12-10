@@ -8,6 +8,8 @@ import { rateLimit } from '../middleware/rate-limit';
 import { LEGAL_DOCUMENT_SLUGS, LEGAL_LOCALES } from '../db/schema/legal-documents';
 import { LegalDocumentService, LEGAL_JURISDICTION_PATTERN } from '../legal/legal-document.service';
 import { CommunityTermsBridgeService } from '../legal/community-terms-bridge.service';
+import { BusinessAgreementService, isBusinessAgreementEnabled } from '../legal/business-agreement.service';
+import { B2bTermsBridgeService } from '../legal/b2b-terms-bridge.service';
 import { LegalAcceptanceService, isLegalAcceptanceEnabled } from '../legal/legal-acceptance.service';
 
 /**
@@ -64,6 +66,33 @@ publicLegalDocumentRoutes.get('/community-terms-status', async (c) => {
   try {
     c.header('Cache-Control', 'no-store');
     return ok(c, await new CommunityTermsBridgeService(db).status(locale.data));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
+ * LEGAL-CENTER-01G: what business creation must present for the Business Services Agreement. `active: false` (gate off, or nothing published)
+ * means the form stays exactly as it is today.
+ */
+publicLegalDocumentRoutes.get('/business-agreement-requirement', async (c) => {
+  const locale = localeSchema.safeParse(c.req.query('locale') ?? 'en');
+  if (!locale.success) throw new AppError('Invalid locale.', 422, 'LEGAL_CONTENT_INVALID');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new BusinessAgreementService(db, { enabled: isBusinessAgreementEnabled(c.env) }).requirement(locale.data));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/** LEGAL-CENTER-01G: whether B2B participation terms are open for acceptance and how they relate to the Legal Center. Read-only, no digest or id. */
+publicLegalDocumentRoutes.get('/b2b-terms-status', async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new B2bTermsBridgeService(db).status());
   } finally {
     c.executionCtx.waitUntil(close());
   }

@@ -3,11 +3,13 @@
 import { useActionState } from 'react';
 import { useTranslations } from 'next-intl';
 import { createBusinessAction, type CreateBusinessState } from '@/lib/actions/business';
+import { BusinessAgreementField } from '@/components/legal-center/business-agreement-field';
+import type { BusinessAgreementRequirement } from '@/lib/legal/business-agreement';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
 
 const initialState: CreateBusinessState = {};
 
-export function CreateBusinessForm() {
+export function CreateBusinessForm({ agreement = null }: { agreement?: BusinessAgreementRequirement | null }) {
   const [state, formAction, pending] = useActionState(createBusinessAction, initialState);
   // i18n & Multi-Currency Block 4.
   const t = useTranslations('dashboard.createBusiness');
@@ -25,6 +27,7 @@ export function CreateBusinessForm() {
               <Label htmlFor="name">{t('nameLabel')}</Label>
               <Input id="name" name="name" required />
             </div>
+            {agreement ? <BusinessAgreementField requirement={agreement} /> : null}
             {state.error && (
               <p role="alert" className="text-sm text-danger">
                 {state.error}

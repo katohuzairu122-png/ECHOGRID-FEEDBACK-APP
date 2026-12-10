@@ -1432,5 +1432,13 @@
   "legal.communityTerms.identical": "Este é o mesmo texto da versão {version} do Centro Jurídico.",
   "legal.communityTerms.different": "O Centro Jurídico mostra atualmente a versão {version}, que não é o texto aberto para aceitação. O texto que você aceita é o exibido ao entrar.",
   "legal.communityTerms.notInLegalCenter": "Estes termos ainda não são exibidos no Centro Jurídico para este idioma.",
-  "legal.communityTerms.readLegalCenter": "Ler a versão do Centro Jurídico"
+  "legal.communityTerms.readLegalCenter": "Ler a versão do Centro Jurídico",
+  "legal.businessAgreement.label": "Aceito o <agreement>Contrato de Serviços Empresariais</agreement> (versão {version}) para este negócio.",
+  "legal.businessAgreement.required": "Aceite o Contrato de Serviços Empresariais para criar o seu negócio.",
+  "legal.businessAgreement.stale": "O Contrato de Serviços Empresariais mudou. Reveja a versão atual abaixo e aceite-a para continuar.",
+  "legal.b2bTerms.title": "Termos de participação B2B",
+  "legal.b2bTerms.noPublished": "Os termos de participação B2B ainda não estão disponíveis.",
+  "legal.b2bTerms.awaiting": "Os termos de participação B2B estão publicados no Centro Jurídico (versão {version}), mas ainda não estão abertos para aceitação. A participação B2B ainda não está disponível.",
+  "legal.b2bTerms.available": "Os termos de participação B2B (versão {version}, em vigor desde {date}) estão abertos para aceitação.",
+  "legal.b2bTerms.different": "O Centro Jurídico mostra atualmente a versão {version}, que não é o texto aberto para aceitação. O texto que você aceita é o exibido na etapa de aceitação."
 }

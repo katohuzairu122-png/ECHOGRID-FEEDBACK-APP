@@ -1432,5 +1432,13 @@
   "legal.communityTerms.identical": "Huu ni maandishi yale yale ya toleo {version} la Kituo cha Sheria.",
   "legal.communityTerms.different": "Kituo cha Sheria kwa sasa kinaonyesha toleo {version}, ambalo si maandishi yaliyofunguliwa kwa kukubaliwa. Maandishi unayokubali ni yale yanayoonyeshwa unapojiunga.",
   "legal.communityTerms.notInLegalCenter": "Masharti haya bado hayaonyeshwi kwenye Kituo cha Sheria kwa lugha hii.",
-  "legal.communityTerms.readLegalCenter": "Soma toleo la Kituo cha Sheria"
+  "legal.communityTerms.readLegalCenter": "Soma toleo la Kituo cha Sheria",
+  "legal.businessAgreement.label": "Nakubali <agreement>Makubaliano ya Huduma za Biashara</agreement> (toleo {version}) kwa biashara hii.",
+  "legal.businessAgreement.required": "Kubali Makubaliano ya Huduma za Biashara ili kuunda biashara yako.",
+  "legal.businessAgreement.stale": "Makubaliano ya Huduma za Biashara yamebadilika. Pitia toleo la sasa hapa chini na ulikubali ili kuendelea.",
+  "legal.b2bTerms.title": "Masharti ya ushiriki wa B2B",
+  "legal.b2bTerms.noPublished": "Masharti ya ushiriki wa B2B bado hayapatikani.",
+  "legal.b2bTerms.awaiting": "Masharti ya ushiriki wa B2B yamechapishwa kwenye Kituo cha Sheria (toleo {version}) lakini bado hayajafunguliwa kwa kukubaliwa. Ushiriki wa B2B bado haupatikani.",
+  "legal.b2bTerms.available": "Masharti ya ushiriki wa B2B (toleo {version}, yanayoanza kutumika {date}) yamefunguliwa kwa kukubaliwa.",
+  "legal.b2bTerms.different": "Kituo cha Sheria kwa sasa kinaonyesha toleo {version}, ambalo si maandishi yaliyofunguliwa kwa kukubaliwa. Maandishi unayokubali ni yale yanayoonyeshwa kwenye hatua ya kukubali."
 }

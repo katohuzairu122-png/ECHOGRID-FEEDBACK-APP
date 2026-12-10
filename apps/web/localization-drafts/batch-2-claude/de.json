@@ -1432,5 +1432,13 @@
   "legal.communityTerms.identical": "Dies ist derselbe Text wie in Version {version} des Rechtszentrums.",
   "legal.communityTerms.different": "Das Rechtszentrum zeigt derzeit Version {version}, die nicht der zur Annahme freigegebene Text ist. Maßgeblich ist der Text, der beim Beitritt angezeigt wird.",
   "legal.communityTerms.notInLegalCenter": "Diese Bedingungen werden im Rechtszentrum für diese Sprache noch nicht angezeigt.",
-  "legal.communityTerms.readLegalCenter": "Version im Rechtszentrum lesen"
+  "legal.communityTerms.readLegalCenter": "Version im Rechtszentrum lesen",
+  "legal.businessAgreement.label": "Ich akzeptiere die <agreement>Geschäftsdienstleistungsvereinbarung</agreement> (Version {version}) für dieses Unternehmen.",
+  "legal.businessAgreement.required": "Akzeptieren Sie die Geschäftsdienstleistungsvereinbarung, um Ihr Unternehmen zu erstellen.",
+  "legal.businessAgreement.stale": "Die Geschäftsdienstleistungsvereinbarung hat sich geändert. Prüfen Sie die aktuelle Version unten und akzeptieren Sie sie, um fortzufahren.",
+  "legal.b2bTerms.title": "B2B-Teilnahmebedingungen",
+  "legal.b2bTerms.noPublished": "Die B2B-Teilnahmebedingungen sind noch nicht verfügbar.",
+  "legal.b2bTerms.awaiting": "Die B2B-Teilnahmebedingungen sind im Rechtszentrum veröffentlicht (Version {version}), aber noch nicht zur Annahme freigegeben. Die B2B-Teilnahme ist noch nicht verfügbar.",
+  "legal.b2bTerms.available": "Die B2B-Teilnahmebedingungen (Version {version}, gültig ab {date}) sind zur Annahme freigegeben.",
+  "legal.b2bTerms.different": "Das Rechtszentrum zeigt derzeit Version {version}, die nicht der zur Annahme freigegebene Text ist. Maßgeblich ist der Text, der im Annahmeschritt angezeigt wird."
 }

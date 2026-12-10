@@ -91,5 +91,17 @@
     "different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown when you join.",
     "notInLegalCenter": "These terms are not yet shown in the Legal Center for this language.",
     "readLegalCenter": "Read the Legal Center version"
+  },
+  "businessAgreement": {
+    "label": "I accept the <agreement>Business Services Agreement</agreement> (version {version}) for this business.",
+    "required": "Accept the Business Services Agreement to create your business.",
+    "stale": "The Business Services Agreement changed. Review the current version below and accept it to continue."
+  },
+  "b2bTerms": {
+    "title": "B2B participation terms",
+    "noPublished": "B2B participation terms are not available yet.",
+    "awaiting": "B2B participation terms are published in the Legal Center (version {version}) but are not yet open for acceptance. B2B participation is not available yet.",
+    "available": "B2B participation terms (version {version}, effective {date}) are open for acceptance.",
+    "different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown in the acceptance step."
   }
 }
