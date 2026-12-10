@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Community",
+    "hubLabel": "Community hub",
+    "tagline": "One account. Every loyalty.",
+    "intro": "Connect with customers, grow your audience and build lasting relationships through the Tentaship Community.",
+    "workspace": "Workspace",
+    "tabs": {
+      "label": "Community sections",
+      "home": "Home",
+      "participation": "Participation",
+      "posts": "My Posts",
+      "insights": "Insights"
+    },
+    "status": {
+      "title": "Rollout status",
+      "description": "What is open right now. This reflects the live platform settings and changes only when Tentaship opens a capability.",
+      "capabilities": {
+        "enrollment": "Customer enrollment",
+        "feed": "Community activity",
+        "publishing": "Business publishing"
+      },
+      "state": {
+        "open": "Open",
+        "closed": "Not available yet",
+        "unknown": "Status unavailable"
+      },
+      "closedNote": "Community is not yet available. Visiting this page does not enroll you or any customer, and nothing is published.",
+      "openNote": "Customers can now choose to join Community. Participation is always voluntary and every customer decides for themselves.",
+      "unknownNote": "We could not read the rollout status, so nothing is assumed to be available. Try again later."
+    },
+    "summary": {
+      "title": "Participation summary",
+      "eligible": "Loyalty customers",
+      "participants": "Community participants",
+      "rate": "Participation rate",
+      "unavailable": "Not available yet",
+      "hint": "Shown here only once an approved, privacy-protected count exists.",
+      "link": "Open Participation"
+    },
+    "feed": {
+      "title": "Community activity",
+      "empty": "Community activity will appear here when Community becomes available.",
+      "openNotice": "The customer Community Feed is open, but activity for businesses is not available yet."
+    },
+    "about": {
+      "title": "About Tentaship Community",
+      "what": {
+        "title": "What it is",
+        "body": "Tentaship Community is a shared space that connects customers and businesses across the Tentaship network."
+      },
+      "differs": {
+        "title": "How it differs from your loyalty program",
+        "body": "Your loyalty program belongs to your business. Community is separate: joining your loyalty program never makes a customer a Community member."
+      },
+      "benefit": {
+        "title": "How your business can benefit",
+        "body": "Over time, Community is meant to help customers discover businesses and help businesses reach people who chose to take part. This is not available yet."
+      },
+      "voluntary": {
+        "title": "Participation is voluntary",
+        "body": "A customer joins Community only by choosing to, with their own explicit agreement. Reading this page never enrolls anyone."
+      },
+      "publishing": {
+        "title": "Publishing, later",
+        "body": "In the future, approved businesses may be able to share updates. Publishing is not available yet, and every post would be moderated."
+      },
+      "privacy": {
+        "title": "Customer privacy",
+        "body": "You will only ever see totals about your own customers, never who joined or what any customer does elsewhere."
+      },
+      "rollout": {
+        "title": "Current availability",
+        "body": "See the rollout status above for what is open today."
+      }
+    },
+    "participation": {
+      "title": "Participation",
+      "description": "How many of your loyalty customers take part in Community.",
+      "unavailableTitle": "Participation totals could not be loaded",
+      "unavailable": "The participation totals could not be loaded right now. Nothing is shown rather than a guess; try again shortly.",
+      "privacy": "You will never see which individual customers joined, their points, or anything about customers of other businesses. Small groups are hidden so that no one can be identified.",
+      "metrics": {
+        "eligible": "Loyalty customers",
+        "participants": "Community participants",
+        "rate": "Participation rate"
+      },
+      "unavailableShort": "Not available yet",
+      "suppressedShort": "Hidden: small group",
+      "suppressed": "Hidden to protect privacy: groups smaller than {min} are never shown.",
+      "about": "These are totals only. Small groups are hidden, and a figure is also hidden when the remaining group would be small.",
+      "hints": {
+        "eligible": "Your active loyalty customers.",
+        "participants": "Of those, customers who currently take part in Community.",
+        "rate": "Participants as a share of your loyalty customers."
+      }
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "How your Community posts perform, from events the platform recorded itself.",
+      "unavailableTitle": "Insights could not be loaded right now. Try again shortly.",
+      "forbidden": "You can see Community, but your role cannot view insights.",
+      "rangeLabel": "Period",
+      "range": "Last {days} days",
+      "period": "{from} to {to} (UTC days)",
+      "suppressedShort": "Hidden: small group",
+      "suppressed": "Hidden to protect privacy: figures from fewer than {min} customers are never shown.",
+      "metrics": {
+        "impressions": {
+          "label": "Post impressions",
+          "hint": "Times your posts were shown to signed-in customers (once per customer, post and day)."
+        },
+        "reach": {
+          "label": "Unique reach",
+          "hint": "Different customers who were shown your posts."
+        },
+        "engagements": {
+          "label": "Link opens",
+          "hint": "Times customers opened a link in your posts (once per customer, post and day)."
+        },
+        "newFollowers": {
+          "label": "New followers",
+          "hint": "Customers who chose to follow your business in this period."
+        },
+        "followers": {
+          "label": "Followers now",
+          "hint": "Customers currently following your business."
+        }
+      },
+      "postsTitle": "Your recent posts",
+      "postsEmpty": "No published posts yet.",
+      "notMeasuredTitle": "Not measured yet",
+      "notMeasured": {
+        "visits": "Business profile visits: customers have no profile page to visit yet, so none are counted.",
+        "attribution": "Loyalty enrollment and acquisition attribution: no attribution model has been approved, so no conversion figure is shown."
+      },
+      "privacy": "You never see which customers were reached, followed or opened a link. Figures cover posts shown in the Community Feed only."
+    },
+    "states": {
+      "loading": "Loading Community…",
+      "error": "This section could not be loaded. Try again later."
+    },
     "posts": {
       "title": "My Posts",
       "description": "Draft updates for your customers. Every post is reviewed by Tentaship before it can appear in Community.",
@@ -3654,6 +3794,176 @@
           "published": "Your business profile is published."
         }
       }
+    }
+  },
+  "analytics": {
+    "page": {
+      "title": "Analytics",
+      "searchFeedback": "Search feedback →",
+      "trendTitle": "Sentiment trend",
+      "trendDescription": "Last 30 days, day by day",
+      "summariesTitle": "AI summaries",
+      "summariesDescription": "Auto-generated overviews with actionable recommendations",
+      "chart": {
+        "empty": "No data for this range yet.",
+        "ariaLabel": "Sentiment trend over time",
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Filter by branch",
+      "allBranches": "All branches"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Summary period",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "queuing": "Queuing…",
+      "generate": "Generate summary",
+      "queued": "Queued — this can take a moment. Refresh the page shortly to see it.",
+      "error": "Could not queue a new summary. Please try again."
+    },
+    "summariesList": {
+      "empty": "No AI summaries yet. Generate one above once there's feedback to summarize.",
+      "unavailable": "No AI analysis is available for this period.",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "positive": "{count} positive",
+      "neutral": "{count} neutral",
+      "negative": "{count} negative",
+      "feedbackCount": "{count, plural, one {# feedback item} other {# feedback items}}"
+    },
+    "search": {
+      "backToOverview": "← Back to overview",
+      "title": "Search feedback",
+      "emptyTitle": "No matching feedback",
+      "emptyDescription": "Try widening the date range or clearing a filter.",
+      "unknownBranch": "Unknown branch",
+      "positive": "positive",
+      "neutral": "neutral",
+      "negative": "negative",
+      "statusNew": "New",
+      "statusReviewed": "Reviewed",
+      "newer": "← Newer",
+      "older": "Older →"
+    },
+    "searchFilters": {
+      "branchLabel": "Branch",
+      "keywordLabel": "Search comments",
+      "sentimentLabel": "Sentiment",
+      "ratingLabel": "Rating",
+      "rangeLabel": "Date range",
+      "allBranches": "All branches",
+      "any": "Any",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "starSingular": "{n} star",
+      "starPlural": "{n} stars",
+      "range7": "Last 7 days",
+      "range30": "Last 30 days",
+      "range90": "Last 90 days",
+      "range365": "Last year",
+      "search": "Search"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Feedback",
+      "loyalty": "Loyalty",
+      "analytics": "Analytics",
+      "notifications": "Notifications",
+      "community": "Community"
+    },
+    "overview": {
+      "analyzed": "Feedback analyzed",
+      "positive": "Positive sentiment",
+      "loyaltyPreview": "Loyalty accounts shown",
+      "priority": "Priority actions",
+      "period": "Classified feedback · last 30 days",
+      "classifiedOnly": "Share of classified feedback in the last 30 days",
+      "noClassified": "No classified feedback in this period",
+      "upToFive": "Preview of up to 5 business-specific accounts",
+      "priorityHint": "Unresolved high-priority feedback · 5+ means more results",
+      "trend": "Feedback & sentiment",
+      "viewAnalytics": "View analytics",
+      "viewData": "View chart data",
+      "forms": "Manage feedback forms",
+      "scanCustomer": "Scan a customer QR",
+      "recentFeedback": "Recent feedback",
+      "noFeedback": "No feedback to display yet.",
+      "ratingOnly": "Rating-only feedback",
+      "review": "Review feedback",
+      "noPriority": "No unresolved high-priority feedback.",
+      "loyalty": "Business loyalty",
+      "loyaltyHint": "Each account and balance belongs to this business. Preview counts are not total customers.",
+      "noLoyalty": "No loyalty accounts to display yet.",
+      "points": "{count, plural, one {# business loyalty point} other {# business loyalty points}}",
+      "visits": "{count, plural, one {# visit} other {# visits}}",
+      "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "New feedback received",
+      "summary_ready": "AI summary ready",
+      "redemption_pending": "Redemption pending confirmation",
+      "points_earned": "Points earned",
+      "tier_upgraded": "Tier upgraded",
+      "reward_redeemed": "Reward redeemed",
+      "message_received": "New message from staff",
+      "message_reply_received": "Customer replied to a message",
+      "critical_feedback_alert": "Critical feedback alert"
+    },
+    "channels": {
+      "email": "Email",
+      "sms": "SMS",
+      "push": "Push"
+    },
+    "preferences": {
+      "eventColumn": "Event",
+      "channelAriaLabel": "{channel} notifications for {event}",
+      "saveFailedAlert": "Could not save preferences. Please try again.",
+      "saved": "Preferences saved.",
+      "saving": "Saving…",
+      "save": "Save preferences"
+    },
+    "staff": {
+      "title": "Notifications",
+      "myPreferencesTitle": "My preferences",
+      "myPreferencesDescription": "Choose how you're notified. Applies to your account only.",
+      "businessSettingsTitle": "Business settings",
+      "businessSettingsDescription": "Platform-wide delivery controls and the daily SMS cost cap.",
+      "settings": {
+        "emailLabel": "Email notifications",
+        "emailAriaLabel": "Email notifications enabled",
+        "emailDescription": "Platform-wide kill switch for every email event.",
+        "smsLabel": "SMS notifications",
+        "smsAriaLabel": "SMS notifications enabled",
+        "smsDescription": "Platform-wide kill switch for every SMS event.",
+        "maxSmsPerDayLabel": "Max SMS per day",
+        "maxSmsPerDayHint": "Cost safety cap -- SMS delivery silently stops once this is hit for the day.",
+        "saved": "Settings saved.",
+        "saving": "Saving…",
+        "save": "Save settings"
+      },
+      "log": {
+        "heading": "Recent activity",
+        "empty": "No notifications sent yet.",
+        "status": {
+          "sent": "sent",
+          "pending": "pending",
+          "failed": "failed"
+        }
+      }
+    },
+    "customer": {
+      "title": "Notification preferences",
+      "description": "Choose how you'd like to hear about your points and rewards."
     }
   }
 }

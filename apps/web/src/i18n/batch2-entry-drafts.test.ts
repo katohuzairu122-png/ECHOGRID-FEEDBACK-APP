@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2987\/\d+ source keys each; 35844 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 3205\/\d+ source keys each; 38460 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -875,7 +875,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ]]);
   });
 
-  it('reports current full-app gaps and fails closed when full drafts are required', () => {
+  it('distinguishes the canonical shard from full combined coverage', () => {
     const out = execFileSync(process.execPath, [
       '--experimental-strip-types', '--input-type=module', '-e',
       `import {reportFullCoverage} from ${JSON.stringify(pathToFileURL(review).href)};
@@ -883,7 +883,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2987);
+    expect(coverage.translated).toBe(12 * 3205);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
@@ -929,7 +929,8 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.staff.accounts.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => /^loyalty\.staff\.(?:accountDialog|settings|tiers|tierForm|deleteTier|rewards|rewardActions|rewardForm|campaignDashboard)\./.test(gap.key))).toBe(false);
     expect(coverage.allDrafted).toBe(false);
-    expect(() => execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' })).toThrow();
+    const combined = execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' });
+    expect(combined).toContain(`Combined full-app draft coverage: ${coverage.expected}/${coverage.expected}; 0 missing.`);
   });
 
   it('requires the analytics customer plural and the independently formatted total', () => {
@@ -1161,6 +1162,50 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     for (const key of ['composer.link', 'composer.bodyHelp', 'composer.imageHelp', 'rejectedBecause']) {
       expect(bad.some((error: string) => error.startsWith(`de:businessCommunity.posts.${key}:`))).toBe(true);
     }
+  });
+
+  it('preserves the Community suppression thresholds and both UTC period bounds', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(p,i,r,period)=>({businessCommunity:{participation:{suppressed:p},insights:{suppressed:i,range:r,period}}});
+      const source=doc('Fewer than {min} people.','Fewer than {min} customers.','Last {days} days','{from} to {to} (UTC days)');
+      const good=doc('Weniger als {min} Personen.','Weniger als {min} Kunden.','Letzte {days} Tage','{from} bis {to} (UTC-Tage)');
+      const bad=doc('Weniger als 10 Personen.','Weniger als {count} Kunden.','Letzte 30 Tage','{from} bis {from} (Ortszeit)');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    for (const key of ['participation.suppressed', 'insights.suppressed', 'insights.range', 'insights.period']) {
+      expect(bad.some((error: string) => error.startsWith(`de:businessCommunity.${key}: invalid structured message`))).toBe(true);
+    }
+  });
+
+  it('rejects collisions across the draft shards instead of double-counting', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {readEntryReview,reportFullCoverage} from ${JSON.stringify(pathToFileURL(review).href)};
+       const independent=Object.fromEntries(readEntryReview().dossiers.map(({locale})=>[locale,{'analytics.page.title':'duplicate'}]));
+       try { reportFullCoverage(readEntryReview(),independent); } catch (error) { process.stdout.write(error.message); }`,
+    ], { encoding: 'utf8' });
+    expect(out).toContain('analytics.page.title: unknown or overlapping independent key');
+  });
+
+  it('requires the dashboard total plural, each formatted sentiment count, and both notification labels', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+       const doc=(sentimentSummary,channelAriaLabel)=>({dashboard:{overview:{sentimentSummary}},notifications:{preferences:{channelAriaLabel}}});
+       const tail='{positive, number} positive, {neutral, number} neutral, {negative, number} negative.';
+       const source=doc('{total, plural, one {# reply} other {# replies}}: '+tail,'{channel} notifications for {event}');
+       const good=doc('{total, plural, one {# Rückmeldung} other {# Rückmeldungen}}: '+tail,'{event}: Benachrichtigungen per {channel}');
+       const bad=doc('{total, plural, one {# Rückmeldung} other {# Rückmeldungen}}: '+tail.replace('{neutral, number}', '{positive, number}'),'Benachrichtigungen per {channel}');
+       process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:dashboard.overview.sentimentSummary: invalid structured message',
+      'de:notifications.preferences.channelAriaLabel: invalid structured message',
+    ]]);
   });
 
   it('rejects missing or unchanged copy, wrong script, markup, altered branding and extra keys', () => {
