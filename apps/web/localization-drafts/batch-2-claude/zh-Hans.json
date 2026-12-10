@@ -1355,6 +1355,7 @@
   "platform.verification.state.verified": "已验证",
   "platform.verification.submit": "记录决定",
   "platform.verification.updated": "决定已记录。",
+  "platform.nav.legalAdmin": "法律管理",
   "legal.centerTitle": "法律中心",
   "legal.centerIntro": "Tentaship 的法律文件集中在此。只有已批准并发布的文件才会显示为生效。",
   "legal.navLabel": "法律文件",

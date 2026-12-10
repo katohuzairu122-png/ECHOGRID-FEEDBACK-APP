@@ -24,7 +24,7 @@ const draftBody = z.object({
 const editBody = z.object({ title: z.string().min(1).max(200).optional(), body: z.string().min(1).max(LEGAL_MAX_BODY_CHARS).optional(), governingLocale: locale.nullish() }).strict();
 const idParam = z.string().uuid();
 
-const present = (v: Awaited<ReturnType<LegalDocumentService['getVersion']>>) => ({
+const present = (v: Awaited<ReturnType<LegalDocumentService['getVersion']>> & { slug?: string | null }) => ({
   ...v,
   submittedAt: v.submittedAt?.toISOString() ?? null, approvedAt: v.approvedAt?.toISOString() ?? null,
   publishedAt: v.publishedAt?.toISOString() ?? null, supersededAt: v.supersededAt?.toISOString() ?? null,
@@ -61,12 +61,13 @@ export function createLegalDocumentRoutes(options: { open?: (c: Context<Env>) =>
     return parsed.data;
   };
 
+  routes.get('/documents', requireLegalPlatformPermission('legal:author'), async (c) => ok(c, await run(c, (s) => s.registry())));
   routes.get('/documents/:slug/versions', requireLegalPlatformPermission('legal:author'), async (c) => {
     const parsed = slug.safeParse(c.req.param('slug'));
     if (!parsed.success) throw new AppError('Not found.', 404, 'LEGAL_NOT_FOUND');
     return ok(c, (await run(c, (s) => s.listVersions(parsed.data as LegalDocumentSlug))).map(present));
   });
-  routes.get('/versions/:id', requireLegalPlatformPermission('legal:author'), async (c) => ok(c, present(await run(c, (s) => s.getVersion(versionId(c))))));
+  routes.get('/versions/:id', requireLegalPlatformPermission('legal:author'), async (c) => ok(c, present(await run(c, (s) => s.getVersionDetail(versionId(c))))));
   routes.get('/versions/:id/events', requireLegalPlatformPermission('legal:author'), async (c) => {
     const events = await run(c, (s) => s.events(versionId(c)));
     return ok(c, events.map((e) => ({ ...e, createdAt: e.createdAt.toISOString() })));

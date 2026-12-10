@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1482,
+  "sourceKeysInNamespaces": 1483,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1414,
+  "inScope": 1415,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
-    "b5-platform": 255,
+    "b5-platform": 256,
     "b6-legal": 58
   },
   "keys": [
@@ -6487,6 +6487,11 @@
     },
     {
       "key": "platform.nav.directory",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.legalAdmin",
       "namespace": "platform",
       "batch": "b5-platform"
     },

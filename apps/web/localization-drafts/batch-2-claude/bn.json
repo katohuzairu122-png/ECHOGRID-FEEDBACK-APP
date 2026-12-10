@@ -1355,6 +1355,7 @@
   "platform.verification.state.verified": "যাচাইকৃত",
   "platform.verification.submit": "সিদ্ধান্ত রেকর্ড করুন",
   "platform.verification.updated": "সিদ্ধান্ত রেকর্ড হয়েছে।",
+  "platform.nav.legalAdmin": "আইনি প্রশাসন",
   "legal.centerTitle": "আইনি কেন্দ্র",
   "legal.centerIntro": "Tentaship-এর আইনি নথিগুলো এক জায়গায়। শুধুমাত্র অনুমোদিত ও প্রকাশিত নথিই কার্যকর হিসেবে দেখানো হয়।",
   "legal.navLabel": "আইনি নথি",

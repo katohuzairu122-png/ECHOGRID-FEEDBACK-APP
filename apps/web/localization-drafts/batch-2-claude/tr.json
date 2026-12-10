@@ -1355,6 +1355,7 @@
   "platform.verification.state.verified": "Doğrulandı",
   "platform.verification.submit": "Kararı kaydet",
   "platform.verification.updated": "Karar kaydedildi.",
+  "platform.nav.legalAdmin": "Hukuki Yönetim",
   "legal.centerTitle": "Hukuk Merkezi",
   "legal.centerIntro": "Tentaship’in hukuki belgeleri tek bir yerde. Yalnızca onaylanmış ve yayımlanmış belgeler yürürlükte olarak görünür.",
   "legal.navLabel": "Hukuki belgeler",
