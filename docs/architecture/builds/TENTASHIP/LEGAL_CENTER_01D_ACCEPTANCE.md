@@ -1,6 +1,6 @@
 # LEGAL-CENTER-01D — global acceptance at customer registration
 
-Status: implemented and tested; browser acceptance NOT run; not CI verified; not merged. Nothing here publishes legal text, activates a gate or touches existing acceptance records.
+Status: implemented, tested, browser acceptance run locally (below); not CI verified; not merged. Nothing here publishes legal text, activates a gate or touches existing acceptance records.
 
 ## Scope and reconciliation
 - Reuses the existing consent ledger `consent_grants`. No second ledger. Migration 0156 only widens the purpose CHECK with `terms_acceptance`, `privacy_notice_presented`, `platform_marketing` (no table, no data change). NOT applied to any shared database.
@@ -24,4 +24,14 @@ Status: implemented and tested; browser acceptance NOT run; not CI verified; not
 - Applying 0156, setting `LEGAL_ACCEPTANCE_ENABLED` (API and web) and publishing the texts are Owner decisions.
 
 ## Verification (actual)
-API unit suite, real-Postgres integration (7 tests, run twice), web unit suite, both `tsc` clean, i18n gate complete. Browser run against the real API was attempted and NOT completed (dev server first load timed out); no browser result is claimed.
+API unit suite, real-Postgres integration (7 tests, run twice), web unit suite, both `tsc` clean, i18n gate complete. Browser acceptance (local, Chromium via Playwright, real API on `wrangler dev --local`, `next dev`, disposable Postgres, SYNTHETIC documents; nothing shared was touched):
+
+| Phase | Setup | Result |
+|---|---|---|
+| A | gate off, nothing published | 4/4 pass: legacy form, no acceptance controls, account created, no consent records |
+| B | gate on, nothing published | 4/4 pass: inert, legacy form, registration records nothing, existing customer not redirected |
+| C | gate on, Terms and Privacy published (en/fr/ar) | 11/11 pass: required unchecked Terms box, unchecked optional marketing box, Privacy linked to its exact version, native block without the tick, version-bound records, marketing recorded only when chosen, stale version refused with no account then recorded on the new version |
+| D | Terms v2 published after a customer accepted v1 | 6/6 pass: redirect to `/loyalty/accept-terms`, blocked without the tick, v2 recorded, v1 record untouched, no further redirect |
+| Visual | mobile 390px Night, Arabic RTL | 2/2 pass: no horizontal overflow, RTL with Arabic labels |
+
+Notes: the confirmation link was read from a temporary console-mailer log line (reverted, never committed); no real email was sent. The local per-IP registration limit (429) required distinct client IPs between runs. These are local results only; hosted CI and Owner acceptance remain open.
