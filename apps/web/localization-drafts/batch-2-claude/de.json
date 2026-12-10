@@ -1355,6 +1355,7 @@
   "platform.verification.state.verified": "Verifiziert",
   "platform.verification.submit": "Entscheidung erfassen",
   "platform.verification.updated": "Entscheidung erfasst.",
+  "platform.nav.legalAdmin": "Rechtsverwaltung",
   "legal.centerTitle": "Rechtszentrum",
   "legal.centerIntro": "Die Rechtsdokumente von Tentaship an einem Ort. Nur genehmigte und veröffentlichte Dokumente erscheinen als wirksam.",
   "legal.navLabel": "Rechtsdokumente",

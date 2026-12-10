@@ -1355,6 +1355,7 @@
   "platform.verification.state.verified": "Верифицировано",
   "platform.verification.submit": "Записать решение",
   "platform.verification.updated": "Решение записано.",
+  "platform.nav.legalAdmin": "Юридическое администрирование",
   "legal.centerTitle": "Юридический центр",
   "legal.centerIntro": "Юридические документы Tentaship в одном месте. Как действующие отображаются только утверждённые и опубликованные документы.",
   "legal.navLabel": "Юридические документы",

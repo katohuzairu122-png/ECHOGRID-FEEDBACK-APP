@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { LOCALE_REGISTRY, textDirection } from '@echo-grid-feedback/shared-types';
+import { LegalTextBlocks } from './legal-text-blocks';
 import { findLegalDocument, parseLegalText, type PublicLegalVersion } from '@/lib/legal/legal-center';
 
 const languageName = (tag: string | null) => (tag && tag in LOCALE_REGISTRY ? LOCALE_REGISTRY[tag as keyof typeof LOCALE_REGISTRY].nativeName : (tag ?? ''));
@@ -69,14 +70,7 @@ export function LegalDocumentView({
         </nav>
       ) : null}
       <div lang={version.locale} dir={dir} className="mt-8 max-w-[72ch] space-y-4 text-base leading-7 text-neutral-800">
-        {blocks.map((block, i) => {
-          if (block.type === 'heading') {
-            const Tag = (`h${block.level}`) as 'h2' | 'h3' | 'h4';
-            return <Tag key={i} id={block.id} className="scroll-mt-6 pt-4 text-xl font-semibold text-neutral-950">{block.text}</Tag>;
-          }
-          if (block.type === 'list') return <ul key={i} className="list-disc space-y-1 ps-6">{block.items.map((item, j) => <li key={j}>{item}</li>)}</ul>;
-          return <p key={i} className="whitespace-pre-line">{block.text}</p>;
-        })}
+        <LegalTextBlocks blocks={blocks} />
       </div>
       <section aria-labelledby="legal-contact" className="mt-10 border-t border-neutral-200 pt-5 text-sm">
         <h2 id="legal-contact" className="font-semibold text-neutral-900">{t('contactHeading')}</h2>

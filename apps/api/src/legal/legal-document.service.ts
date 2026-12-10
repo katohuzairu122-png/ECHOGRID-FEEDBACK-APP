@@ -175,10 +175,40 @@ export class LegalDocumentService {
       .orderBy(asc(legalDocumentVersions.locale), asc(legalDocumentVersions.jurisdiction), desc(legalDocumentVersions.versionNo));
   }
 
+  /**
+   * LEGAL-CENTER-01C registry: every version of every fixed document WITHOUT its body (the console loads the text per
+   * version). Admin-only; drafts appear here and never on the public readers.
+   */
+  async registry() {
+    const rows = await this.db.select({
+      slug: legalDocuments.slug, id: legalDocumentVersions.id, locale: legalDocumentVersions.locale,
+      jurisdiction: legalDocumentVersions.jurisdiction, versionNo: legalDocumentVersions.versionNo,
+      status: legalDocumentVersions.status, translationStatus: legalDocumentVersions.translationStatus,
+      title: legalDocumentVersions.title, authorUserId: legalDocumentVersions.authorUserId,
+      effectiveDate: legalDocumentVersions.effectiveDate, updatedAt: legalDocumentVersions.updatedAt,
+    }).from(legalDocuments).leftJoin(legalDocumentVersions, eq(legalDocumentVersions.documentId, legalDocuments.id))
+      .orderBy(asc(legalDocumentVersions.locale), asc(legalDocumentVersions.jurisdiction), desc(legalDocumentVersions.versionNo));
+    return LEGAL_DOCUMENT_SLUGS.map((slug) => ({
+      slug,
+      versions: rows.filter((r) => r.slug === slug && r.id !== null).map((r) => ({
+        id: r.id!, locale: r.locale!, jurisdiction: r.jurisdiction!, versionNo: r.versionNo!, status: r.status!,
+        translationStatus: r.translationStatus!, title: r.title!, authorUserId: r.authorUserId!,
+        effectiveDate: r.effectiveDate, updatedAt: r.updatedAt!.toISOString(),
+      })),
+    }));
+  }
+
   async getVersion(versionId: string) {
     const [v] = await this.db.select().from(legalDocumentVersions).where(eq(legalDocumentVersions.id, versionId));
     if (!v) throw notFound();
     return v;
+  }
+
+  /** The version plus its fixed document slug, for the admin console (which has only the version id). */
+  async getVersionDetail(versionId: string) {
+    const v = await this.getVersion(versionId);
+    const [doc] = await this.db.select({ slug: legalDocuments.slug }).from(legalDocuments).where(eq(legalDocuments.id, v.documentId));
+    return { ...v, slug: doc?.slug ?? null };
   }
 
   async events(versionId: string) {
