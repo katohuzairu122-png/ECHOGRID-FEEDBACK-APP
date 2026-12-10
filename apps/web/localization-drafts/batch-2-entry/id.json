@@ -2473,6 +2473,102 @@
           "UNKNOWN": "tidak diketahui"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Terminal kios layanan mandiri",
+      "subtitle": "Kios hanya mencatat kunjungan. Pemindaian QR bukan pembelian dan tidak memberikan apa pun; pembelian tetap dilakukan di konter.",
+      "unavailable": "Terminal kios belum tersedia.",
+      "registerTitle": "Daftarkan terminal",
+      "listTitle": "Terminal terdaftar",
+      "none": "Tidak ada terminal terdaftar.",
+      "unknownBranch": "Cabang tidak diketahui",
+      "registeredOn": "didaftarkan pada {date}",
+      "revokedOn": "akses dicabut pada {date}",
+      "status": {
+        "active": "Aktif",
+        "revoked": "Akses dicabut"
+      },
+      "register": {
+        "label": "Nama terminal",
+        "branch": "Cabang",
+        "choose": "Pilih cabang",
+        "submit": "Daftarkan terminal",
+        "credentialTitle": "Kredensial terminal (ditampilkan satu kali)",
+        "credentialWarning": "Salin dan masukkan ke terminal sekarang. Kredensial ini tidak dapat ditampilkan lagi. Untuk menggantinya, cabut akses terminal ini dan daftarkan terminal baru.",
+        "error": {
+          "NO_BUSINESS": "Tidak ada bisnis aktif.",
+          "UNAVAILABLE": "Terminal kios belum tersedia.",
+          "INVALID": "Masukkan nama dan pilih cabang.",
+          "NOT_ALLOWED": "Anda tidak diizinkan melakukan ini.",
+          "CONFIRM_REQUIRED": "Konfirmasi terlebih dahulu.",
+          "FAILED": "Terjadi kesalahan. Coba lagi."
+        }
+      },
+      "revoke": {
+        "one": "Cabut akses",
+        "all": "Cabut akses semua terminal",
+        "confirmOne": "Konfirmasi: cabut akses terminal ini sekarang",
+        "confirmAll": "Konfirmasi: cabut akses semua terminal sekarang",
+        "error": {
+          "NO_BUSINESS": "Tidak ada bisnis aktif.",
+          "UNAVAILABLE": "Terminal kios belum tersedia.",
+          "INVALID": "Permintaan tidak valid.",
+          "NOT_ALLOWED": "Anda tidak diizinkan melakukan ini.",
+          "CONFIRM_REQUIRED": "Centang kotak konfirmasi terlebih dahulu.",
+          "FAILED": "Terjadi kesalahan. Coba lagi."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Selamat datang",
+      "pairTitle": "Pasangkan kios ini",
+      "pairHelp": "Manajer mendaftarkan kios ini di Loyalitas > Kios layanan mandiri dan memberi Anda kredensial yang hanya ditampilkan sekali. Kredensial hanya disimpan di tab browser ini.",
+      "credential": "Kredensial kios",
+      "pair": "Pasangkan kios",
+      "notice": {
+        "expired": "Sesi kios ini sudah berakhir. Pasangkan kembali.",
+        "ended": "Kios ini tidak lagi diizinkan. Tanyakan kepada manajer.",
+        "bad": "Kredensial kios ini tidak valid."
+      },
+      "visitOnly": "Pemindaian hanya mencatat kunjungan Anda. Pemindaian tidak mencatat pembelian atau memberikan apa pun.",
+      "scanPrompt": "Tunjukkan kode QR loyalitas Anda ke kamera.",
+      "processing": "Mencatat kunjungan…",
+      "next": "Pelanggan berikutnya",
+      "unpair": "Lepaskan pasangan kios ini",
+      "result": {
+        "recorded": {
+          "title": "Kunjungan Anda tercatat",
+          "body": "Terima kasih telah berkunjung."
+        },
+        "refused": {
+          "title": "Kunjungan Anda tidak dapat dicatat",
+          "body": "Silakan hubungi petugas."
+        },
+        "duplicate": {
+          "title": "Kunjungan sudah tercatat",
+          "body": "Kunjungan Anda baru saja dicatat."
+        },
+        "replay": {
+          "title": "Sudah digunakan",
+          "body": "Hasil pemindaian ini sudah dikirim. Silakan coba lagi."
+        },
+        "session_ended": {
+          "title": "Kios tidak diizinkan",
+          "body": "Silakan hubungi petugas."
+        },
+        "rate_limited": {
+          "title": "Mohon tunggu sebentar",
+          "body": "Terlalu banyak pemindaian. Coba lagi sebentar lagi."
+        },
+        "unavailable": {
+          "title": "Pencatatan kunjungan tidak tersedia",
+          "body": "Silakan hubungi petugas."
+        },
+        "error": {
+          "title": "Terjadi kesalahan",
+          "body": "Coba lagi atau hubungi petugas."
+        }
+      }
     }
   },
   "messaging": {

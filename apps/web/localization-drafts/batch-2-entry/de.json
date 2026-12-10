@@ -2473,6 +2473,102 @@
           "UNKNOWN": "unbekannt"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Selbstbedienungsterminals",
+      "subtitle": "Ein Terminal erfasst nur einen Besuch. Ein QR-Scan ist kein Kauf und bringt keine Vorteile. Käufe laufen weiterhin über die Kasse.",
+      "unavailable": "Selbstbedienungsterminals sind noch nicht verfügbar.",
+      "registerTitle": "Terminal registrieren",
+      "listTitle": "Registrierte Terminals",
+      "none": "Keine Terminals registriert.",
+      "unknownBranch": "Unbekannte Filiale",
+      "registeredOn": "registriert am {date}",
+      "revokedOn": "Zugriff entzogen am {date}",
+      "status": {
+        "active": "Aktiv",
+        "revoked": "Zugriff entzogen"
+      },
+      "register": {
+        "label": "Terminalname",
+        "branch": "Filiale",
+        "choose": "Filiale auswählen",
+        "submit": "Terminal registrieren",
+        "credentialTitle": "Terminal-Zugangsdaten (werden einmal angezeigt)",
+        "credentialWarning": "Kopieren Sie die Zugangsdaten und geben Sie sie jetzt am Terminal ein. Sie können nicht erneut angezeigt werden. Für neue Zugangsdaten entziehen Sie diesem Terminal den Zugriff und registrieren ein neues.",
+        "error": {
+          "NO_BUSINESS": "Kein aktives Unternehmen.",
+          "UNAVAILABLE": "Selbstbedienungsterminals sind noch nicht verfügbar.",
+          "INVALID": "Geben Sie einen Namen ein und wählen Sie eine Filiale aus.",
+          "NOT_ALLOWED": "Sie sind dazu nicht berechtigt.",
+          "CONFIRM_REQUIRED": "Bestätigen Sie zuerst.",
+          "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+        }
+      },
+      "revoke": {
+        "one": "Zugriff entziehen",
+        "all": "Zugriff für alle Terminals entziehen",
+        "confirmOne": "Bestätigen: diesem Terminal jetzt den Zugriff entziehen",
+        "confirmAll": "Bestätigen: allen Terminals jetzt den Zugriff entziehen",
+        "error": {
+          "NO_BUSINESS": "Kein aktives Unternehmen.",
+          "UNAVAILABLE": "Selbstbedienungsterminals sind noch nicht verfügbar.",
+          "INVALID": "Ungültige Anfrage.",
+          "NOT_ALLOWED": "Sie sind dazu nicht berechtigt.",
+          "CONFIRM_REQUIRED": "Markieren Sie zuerst das Bestätigungsfeld.",
+          "FAILED": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Willkommen",
+      "pairTitle": "Dieses Terminal koppeln",
+      "pairHelp": "Eine Führungskraft registriert dieses Terminal unter Kundenbindung > Selbstbedienungsterminals und gibt Ihnen die einmalig angezeigten Zugangsdaten. Sie bleiben nur in diesem Browser-Tab gespeichert.",
+      "credential": "Terminal-Zugangsdaten",
+      "pair": "Terminal koppeln",
+      "notice": {
+        "expired": "Die Sitzung dieses Terminals ist abgelaufen. Koppeln Sie es erneut.",
+        "ended": "Dieses Terminal ist nicht mehr autorisiert. Wenden Sie sich an eine Führungskraft.",
+        "bad": "Diese Zugangsdaten für das Terminal sind ungültig."
+      },
+      "visitOnly": "Der Scan erfasst nur Ihren Besuch. Er erfasst keinen Kauf und bringt keine Vorteile.",
+      "scanPrompt": "Halten Sie Ihren Treue-QR-Code vor die Kamera.",
+      "processing": "Besuch wird erfasst…",
+      "next": "Nächste Kundin oder nächster Kunde",
+      "unpair": "Dieses Terminal entkoppeln",
+      "result": {
+        "recorded": {
+          "title": "Ihr Besuch wurde erfasst",
+          "body": "Vielen Dank für Ihren Besuch."
+        },
+        "refused": {
+          "title": "Ihr Besuch konnte nicht erfasst werden",
+          "body": "Bitte wenden Sie sich an das Personal."
+        },
+        "duplicate": {
+          "title": "Besuch bereits erfasst",
+          "body": "Ihr Besuch wurde gerade eben erfasst."
+        },
+        "replay": {
+          "title": "Bereits genutzt",
+          "body": "Dieser Scan wurde schon gesendet. Versuchen Sie es erneut."
+        },
+        "session_ended": {
+          "title": "Terminal nicht autorisiert",
+          "body": "Bitte wenden Sie sich an das Personal."
+        },
+        "rate_limited": {
+          "title": "Bitte warten Sie einen Moment",
+          "body": "Zu viele Scans. Versuchen Sie es in Kürze erneut."
+        },
+        "unavailable": {
+          "title": "Besuchserfassung nicht verfügbar",
+          "body": "Bitte wenden Sie sich an das Personal."
+        },
+        "error": {
+          "title": "Ein Fehler ist aufgetreten",
+          "body": "Versuchen Sie es erneut oder wenden Sie sich an das Personal."
+        }
+      }
     }
   },
   "messaging": {

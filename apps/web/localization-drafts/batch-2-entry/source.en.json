@@ -2473,6 +2473,102 @@
           "UNKNOWN": "unknown"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Kiosk terminals",
+      "subtitle": "A kiosk records a visit only. A QR scan is not a purchase and awards nothing; purchases still go through the counter.",
+      "unavailable": "Kiosk terminals are not available yet.",
+      "registerTitle": "Register a terminal",
+      "listTitle": "Registered terminals",
+      "none": "No terminals registered.",
+      "unknownBranch": "Unknown branch",
+      "registeredOn": "registered {date}",
+      "revokedOn": "revoked {date}",
+      "status": {
+        "active": "Active",
+        "revoked": "Revoked"
+      },
+      "register": {
+        "label": "Terminal name",
+        "branch": "Branch",
+        "choose": "Choose a branch",
+        "submit": "Register terminal",
+        "credentialTitle": "Terminal credential (shown once)",
+        "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+        "error": {
+          "NO_BUSINESS": "No active business.",
+          "UNAVAILABLE": "Kiosk terminals are not available yet.",
+          "INVALID": "Enter a name and choose a branch.",
+          "NOT_ALLOWED": "You are not allowed to do this.",
+          "CONFIRM_REQUIRED": "Confirm first.",
+          "FAILED": "Something went wrong. Try again."
+        }
+      },
+      "revoke": {
+        "one": "Revoke",
+        "all": "Revoke all terminals",
+        "confirmOne": "Confirm: revoke this terminal now",
+        "confirmAll": "Confirm: revoke every terminal now",
+        "error": {
+          "NO_BUSINESS": "No active business.",
+          "UNAVAILABLE": "Kiosk terminals are not available yet.",
+          "INVALID": "Invalid request.",
+          "NOT_ALLOWED": "You are not allowed to do this.",
+          "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+          "FAILED": "Something went wrong. Try again."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Welcome",
+      "pairTitle": "Pair this kiosk",
+      "pairHelp": "A manager registers this kiosk under Loyalty > Kiosks and gives you its one-time credential. It is kept for this browser tab only.",
+      "credential": "Kiosk credential",
+      "pair": "Pair kiosk",
+      "notice": {
+        "expired": "This kiosk session has expired. Pair it again.",
+        "ended": "This kiosk is no longer authorised. Ask a manager.",
+        "bad": "That is not a valid kiosk credential."
+      },
+      "visitOnly": "Scanning records your visit only. It does not record a purchase or award anything.",
+      "scanPrompt": "Show your loyalty QR code to the camera.",
+      "processing": "Checking in…",
+      "next": "Next customer",
+      "unpair": "Unpair this kiosk",
+      "result": {
+        "recorded": {
+          "title": "You are checked in",
+          "body": "Thank you for visiting."
+        },
+        "refused": {
+          "title": "We couldn't check you in",
+          "body": "Please see a member of staff."
+        },
+        "duplicate": {
+          "title": "Already checked in",
+          "body": "You were checked in a moment ago."
+        },
+        "replay": {
+          "title": "Already used",
+          "body": "This scan was already submitted. Please try again."
+        },
+        "session_ended": {
+          "title": "Kiosk not authorised",
+          "body": "Please see a member of staff."
+        },
+        "rate_limited": {
+          "title": "Please wait a moment",
+          "body": "Too many scans. Try again shortly."
+        },
+        "unavailable": {
+          "title": "Check-in is not available",
+          "body": "Please see a member of staff."
+        },
+        "error": {
+          "title": "Something went wrong",
+          "body": "Please try again or see a member of staff."
+        }
+      }
     }
   },
   "messaging": {

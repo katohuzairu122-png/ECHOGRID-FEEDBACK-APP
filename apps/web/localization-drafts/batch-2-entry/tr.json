@@ -2473,6 +2473,102 @@
           "UNKNOWN": "bilinmiyor"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Kiosk terminalleri",
+      "subtitle": "Kiosk yalnızca ziyareti kaydeder. QR kodu taramak satın alım değildir ve hiçbir kazanç sağlamaz; satın alımlar kasada yapılmaya devam eder.",
+      "unavailable": "Kiosk terminalleri henüz kullanılamıyor.",
+      "registerTitle": "Terminal kaydet",
+      "listTitle": "Kayıtlı terminaller",
+      "none": "Kayıtlı terminal yok.",
+      "unknownBranch": "Bilinmeyen şube",
+      "registeredOn": "kayıt: {date}",
+      "revokedOn": "yetki iptali: {date}",
+      "status": {
+        "active": "Etkin",
+        "revoked": "Yetkisi iptal edildi"
+      },
+      "register": {
+        "label": "Terminal adı",
+        "branch": "Şube",
+        "choose": "Şube seçin",
+        "submit": "Terminali kaydet",
+        "credentialTitle": "Terminal kimlik bilgisi (bir kez gösterilir)",
+        "credentialWarning": "Şimdi kopyalayıp terminale girin. Tekrar gösterilemez. Değiştirmek için bu terminalin yetkisini iptal edin ve yeni bir terminal kaydedin.",
+        "error": {
+          "NO_BUSINESS": "Etkin işletme yok.",
+          "UNAVAILABLE": "Kiosk terminalleri henüz kullanılamıyor.",
+          "INVALID": "Bir ad girin ve şube seçin.",
+          "NOT_ALLOWED": "Bu işlemi yapma yetkiniz yok.",
+          "CONFIRM_REQUIRED": "Önce onaylayın.",
+          "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+        }
+      },
+      "revoke": {
+        "one": "Yetkiyi iptal et",
+        "all": "Tüm terminallerin yetkisini iptal et",
+        "confirmOne": "Onaylayın: bu terminalin yetkisi şimdi iptal edilsin",
+        "confirmAll": "Onaylayın: tüm terminallerin yetkisi şimdi iptal edilsin",
+        "error": {
+          "NO_BUSINESS": "Etkin işletme yok.",
+          "UNAVAILABLE": "Kiosk terminalleri henüz kullanılamıyor.",
+          "INVALID": "Geçersiz istek.",
+          "NOT_ALLOWED": "Bu işlemi yapma yetkiniz yok.",
+          "CONFIRM_REQUIRED": "Önce onay kutusunu işaretleyin.",
+          "FAILED": "Bir sorun oluştu. Tekrar deneyin."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Hoş geldiniz",
+      "pairTitle": "Bu kiosku eşleştir",
+      "pairHelp": "Bir yönetici bu kiosku Sadakat > Kiosklar altında kaydeder ve bir kez gösterilen kimlik bilgisini size verir. Bu bilgi yalnızca bu tarayıcı sekmesinde saklanır.",
+      "credential": "Kiosk kimlik bilgisi",
+      "pair": "Kiosku eşleştir",
+      "notice": {
+        "expired": "Bu kiosk oturumunun süresi doldu. Yeniden eşleştirin.",
+        "ended": "Bu kiosk artık yetkili değil. Bir yöneticiye danışın.",
+        "bad": "Bu kiosk kimlik bilgisi geçerli değil."
+      },
+      "visitOnly": "Tarama yalnızca ziyaretinizi kaydeder. Satın alım kaydetmez ve hiçbir kazanç sağlamaz.",
+      "scanPrompt": "Sadakat QR kodunuzu kameraya gösterin.",
+      "processing": "Ziyaret kaydediliyor…",
+      "next": "Sıradaki müşteri",
+      "unpair": "Bu kiosk eşleştirmesini kaldır",
+      "result": {
+        "recorded": {
+          "title": "Ziyaretiniz kaydedildi",
+          "body": "Ziyaretiniz için teşekkürler."
+        },
+        "refused": {
+          "title": "Ziyaretinizi kaydedemedik",
+          "body": "Lütfen bir çalışana danışın."
+        },
+        "duplicate": {
+          "title": "Ziyaret zaten kaydedildi",
+          "body": "Ziyaretiniz az önce kaydedildi."
+        },
+        "replay": {
+          "title": "Zaten kullanıldı",
+          "body": "Bu tarama zaten gönderildi. Tekrar deneyin."
+        },
+        "session_ended": {
+          "title": "Kiosk yetkili değil",
+          "body": "Lütfen bir çalışana danışın."
+        },
+        "rate_limited": {
+          "title": "Lütfen biraz bekleyin",
+          "body": "Çok fazla tarama yapıldı. Biraz sonra tekrar deneyin."
+        },
+        "unavailable": {
+          "title": "Ziyaret kaydı kullanılamıyor",
+          "body": "Lütfen bir çalışana danışın."
+        },
+        "error": {
+          "title": "Bir sorun oluştu",
+          "body": "Tekrar deneyin veya bir çalışana danışın."
+        }
+      }
     }
   },
   "messaging": {

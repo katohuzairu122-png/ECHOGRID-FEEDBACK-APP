@@ -2473,6 +2473,102 @@
           "UNKNOWN": "tekimanyiddwa"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Ebifo eby’okuweereza wekka",
+      "subtitle": "Ekyuma kino kiwandiika kukyalira kwokka. Okusoma QR si kugula era tekuwa kintu kyonna; okugula kukolebwa ku kkawunta.",
+      "unavailable": "Ebyuma eby’okuweereza wekka tebinnabaawo.",
+      "registerTitle": "Wandiisa ekyuma",
+      "listTitle": "Ebyuma ebiwandiisiddwa",
+      "none": "Tewali kyuma kiwandiisiddwa.",
+      "unknownBranch": "Ettabi eritamanyiddwa",
+      "registeredOn": "kyawandiisibwa nga {date}",
+      "revokedOn": "olukusa lwaggibwawo nga {date}",
+      "status": {
+        "active": "Kikola",
+        "revoked": "Olukusa luggiddwaawo"
+      },
+      "register": {
+        "label": "Erinnya ly’ekyuma",
+        "branch": "Ettabi",
+        "choose": "Londa ettabi",
+        "submit": "Wandiisa ekyuma",
+        "credentialTitle": "Ekikozesebwa okukakasa ekyuma (kiragibwa omulundi gumu)",
+        "credentialWarning": "Kikoppe okiteeke mu kyuma kaakano. Tekiyinza kuddamu kulagibwa. Okukikyusa, ggyawo olukusa lw’ekyuma kino, owandiise ekiggya.",
+        "error": {
+          "NO_BUSINESS": "Tewali bizinensi ekola.",
+          "UNAVAILABLE": "Ebyuma eby’okuweereza wekka tebinnabaawo.",
+          "INVALID": "Wandiika erinnya olonde ettabi.",
+          "NOT_ALLOWED": "Tokkirizibwa kukola kino.",
+          "CONFIRM_REQUIRED": "Sooka okakase.",
+          "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
+        }
+      },
+      "revoke": {
+        "one": "Ggyawo olukusa",
+        "all": "Ggyawo olukusa lw’ebyuma byonna",
+        "confirmOne": "Kakasa: ggyawo olukusa lw’ekyuma kino kaakano",
+        "confirmAll": "Kakasa: ggyawo olukusa lw’ebyuma byonna kaakano",
+        "error": {
+          "NO_BUSINESS": "Tewali bizinensi ekola.",
+          "UNAVAILABLE": "Ebyuma eby’okuweereza wekka tebinnabaawo.",
+          "INVALID": "Okusaba tekukkirizika.",
+          "NOT_ALLOWED": "Tokkirizibwa kukola kino.",
+          "CONFIRM_REQUIRED": "Sooka oteeke akabonero mu kasanduuko k’okukakasa.",
+          "FAILED": "Waliwo ekitasobose. Ddamu ogezeeko."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Tukwanirizza",
+      "pairTitle": "Gatta ekyuma kino",
+      "pairHelp": "Omuddukanya awandiisa ekyuma kino wansi wa Obwesigwa bwa bakasitoma > Ebifo eby'okuweereza wekka n’akuwa ekikozesebwa okukakasa ekyuma ekiragibwa omulundi gumu. Kiterekebwa mu tabu eno yokka ey’akalambika akatimba.",
+      "credential": "Ekikozesebwa okukakasa ekyuma",
+      "pair": "Gatta ekyuma",
+      "notice": {
+        "expired": "Ekiseera eky’okukozesa ekyuma kino kiwedde. Ddamu okukigatta.",
+        "ended": "Ekyuma kino tekikyalina lukusa. Buuza omuddukanya.",
+        "bad": "Ekikozesebwa okukakasa ekyuma kino tekituufu."
+      },
+      "visitOnly": "Okusoma koodi kuwandiika okukyalira kwo kwokka. Tekuwandiika kugula era tekuwa kintu kyonna.",
+      "scanPrompt": "Laga koodi yo eya QR ey’obwesigwa eri kkamera.",
+      "processing": "Okukyalira kuwandiikibwa…",
+      "next": "Kasitoma addako",
+      "unpair": "Yawula ekyuma kino",
+      "result": {
+        "recorded": {
+          "title": "Okukyalira kwo kuwandiikiddwa",
+          "body": "Webale okukyala."
+        },
+        "refused": {
+          "title": "Tetwasobodde kuwandiika kukyalira kwo",
+          "body": "Yogera n’omu ku bakozi."
+        },
+        "duplicate": {
+          "title": "Okukyalira kwamala okuwandiikibwa",
+          "body": "Twawandiise okukyalira kwo kaakano."
+        },
+        "replay": {
+          "title": "Kyamala okukozesebwa",
+          "body": "Koodi eno yasomeddwa n’eweerezebwa dda. Ddamu ogezeeko."
+        },
+        "session_ended": {
+          "title": "Ekyuma tekirina lukusa",
+          "body": "Yogera n’omu ku bakozi."
+        },
+        "rate_limited": {
+          "title": "Lindako katono",
+          "body": "Okusoma koodi kuyitiridde. Gezaako nate oluvannyuma lw’akaseera katono."
+        },
+        "unavailable": {
+          "title": "Okuwandiika okukyalira tekusoboka",
+          "body": "Yogera n’omu ku bakozi."
+        },
+        "error": {
+          "title": "Waliwo ekitasobose",
+          "body": "Ddamu ogezeeko oba yogera n’omu ku bakozi."
+        }
+      }
     }
   },
   "messaging": {

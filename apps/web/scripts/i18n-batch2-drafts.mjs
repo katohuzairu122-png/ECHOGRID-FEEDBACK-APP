@@ -23,6 +23,8 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['loyalty.kioskTerminals.subtitle', ['QR']],
+  ['loyalty.kioskOperational.scanPrompt', ['QR']],
   ['loyalty.rfmSegments.subtitle', ['QR']],
   [`${community}.social.compose.imageHelp`, ['JPEG', 'PNG', 'WebP', 'MB']],
   ['cashier.dashboard.steps.android', ['Android', 'Chrome']],
@@ -88,6 +90,9 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.kioskTerminals.registeredOn', ['date']],
+  ['loyalty.kioskTerminals.revokedOn', ['date']],
+  ['loyalty.kioskOperational.pairHelp', 'kioskPath'],
   ['loyalty.integrationsCentre.controls.testFailed', ['reason']],
   ['loyalty.purchases.impact.points', 'purchaseTakeBack'],
   ['loyalty.purchases.impact.shortfall', 'purchaseImpactShortfall'],
@@ -329,6 +334,9 @@ function parseModerationOutcome(value) {
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
   if (!contract) return plainText.test(value);
+  if (contract === 'kioskPath') {
+    return value.includes(' > ') && plainText.test(value.replace(' > ', ' '));
+  }
   if (contract === 'signedPoints' || contract === 'multiplier' || contract === 'minimumPoints') {
     const marker = { signedPoints: '+{points}', multiplier: '{value}×', minimumPoints: '{points}+' }[contract];
     return value.includes(marker) && !value.includes(`'${marker}`) && plainText.test(value.replace(marker, ''));
@@ -451,6 +459,16 @@ export function validateDraft(locale, draft, source) {
         (text.match(/(?<![A-Za-z0-9_-])twilio_prod_account(?![A-Za-z0-9_-])/gu)?.length ?? 0) !== 1)) {
         errors.push(`${locale}:${key}: credential reference example changed`);
       }
+      if (key === 'loyalty.kioskOperational.pairHelp') {
+        const pathMatches = (copy, rows) => {
+          const title = rows.get('loyalty.staff.title');
+          const kiosks = rows.get('loyalty.staff.subnav.kiosks');
+          return Boolean(title && kiosks && copy.includes(`${title} > ${kiosks}`));
+        };
+        if (!pathMatches(original, reference) || !pathMatches(value, translated)) {
+          errors.push(`${locale}:${key}: kiosk pairing path differs from navigation`);
+        }
+      }
       const installReferences = deviceReferences.get(key);
       if (installReferences?.some((reference) => !original.includes(reference) || !value.includes(reference))) {
         errors.push(`${locale}:${key}: device or browser reference changed`);
@@ -528,6 +546,7 @@ export function readEntryReview() {
     rfmSegments: messages.loyalty.rfmSegments,
     purchases: messages.loyalty.purchases,
     integrationsCentre: messages.loyalty.integrationsCentre,
+    kioskTerminals: messages.loyalty.kioskTerminals, kioskOperational: messages.loyalty.kioskOperational,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,
@@ -908,6 +927,8 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.rfmSegments, 'loyalty.rfmSegments', 'data-loyalty-rfm-copy', draft.loyalty.rfmSegments.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.purchases, 'loyalty.purchases', 'data-loyalty-purchases-copy', draft.loyalty.purchases.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.integrationsCentre, 'loyalty.integrationsCentre', 'data-loyalty-integrations-copy', draft.loyalty.integrationsCentre.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.kioskTerminals, 'loyalty.kioskTerminals', 'data-loyalty-kiosk-terminals-copy', draft.loyalty.kioskTerminals.title, locale)}
+      <hr>${renderReviewCopy(draft.loyalty.kioskOperational, 'loyalty.kioskOperational', 'data-loyalty-kiosk-operational-copy', draft.loyalty.kioskOperational.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
       <hr>${renderReviewCopy(account.accountRecovery, `${customer}.accountRecovery`, 'data-customer-recovery-copy', account.accountRecovery.title)}

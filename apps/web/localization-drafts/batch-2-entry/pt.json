@@ -2473,6 +2473,102 @@
           "UNKNOWN": "desconhecido"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Terminais de autoatendimento",
+      "subtitle": "O terminal registra apenas a visita. Ler um código QR não conta como compra e não dá nenhum benefício; as compras continuam sendo feitas no balcão.",
+      "unavailable": "Os terminais de autoatendimento ainda não estão disponíveis.",
+      "registerTitle": "Cadastrar um terminal",
+      "listTitle": "Terminais cadastrados",
+      "none": "Nenhum terminal cadastrado.",
+      "unknownBranch": "Filial desconhecida",
+      "registeredOn": "cadastrado em {date}",
+      "revokedOn": "acesso revogado em {date}",
+      "status": {
+        "active": "Ativo",
+        "revoked": "Acesso revogado"
+      },
+      "register": {
+        "label": "Nome do terminal",
+        "branch": "Filial",
+        "choose": "Escolha uma filial",
+        "submit": "Cadastrar terminal",
+        "credentialTitle": "Credencial do terminal (exibida uma vez)",
+        "credentialWarning": "Copie a credencial e insira-a no terminal agora. Ela não pode ser exibida novamente. Para substituí-la, revogue o acesso deste terminal e cadastre um novo.",
+        "error": {
+          "NO_BUSINESS": "Não há empresa ativa.",
+          "UNAVAILABLE": "Os terminais de autoatendimento ainda não estão disponíveis.",
+          "INVALID": "Informe um nome e escolha uma filial.",
+          "NOT_ALLOWED": "Você não tem permissão para isso.",
+          "CONFIRM_REQUIRED": "Confirme primeiro.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      },
+      "revoke": {
+        "one": "Revogar acesso",
+        "all": "Revogar acesso de todos os terminais",
+        "confirmOne": "Confirme: revogar agora o acesso deste terminal",
+        "confirmAll": "Confirme: revogar agora o acesso de todos os terminais",
+        "error": {
+          "NO_BUSINESS": "Não há empresa ativa.",
+          "UNAVAILABLE": "Os terminais de autoatendimento ainda não estão disponíveis.",
+          "INVALID": "Solicitação inválida.",
+          "NOT_ALLOWED": "Você não tem permissão para isso.",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Boas-vindas",
+      "pairTitle": "Parear este terminal",
+      "pairHelp": "Um gerente cadastra este terminal em Fidelidade > Quiosques e entrega a credencial exibida uma única vez. Ela fica armazenada apenas nesta aba do navegador.",
+      "credential": "Credencial do terminal",
+      "pair": "Parear terminal",
+      "notice": {
+        "expired": "A sessão deste terminal expirou. Pareie novamente.",
+        "ended": "Este terminal não está mais autorizado. Fale com um gerente.",
+        "bad": "Esta credencial de terminal não é válida."
+      },
+      "visitOnly": "A leitura registra apenas sua visita. Ela não registra uma compra nem dá qualquer benefício.",
+      "scanPrompt": "Mostre o código QR de fidelidade à câmera.",
+      "processing": "Registrando a visita…",
+      "next": "Próximo cliente",
+      "unpair": "Desparear este terminal",
+      "result": {
+        "recorded": {
+          "title": "Sua visita foi registrada",
+          "body": "Agradecemos a visita."
+        },
+        "refused": {
+          "title": "Não foi possível registrar sua visita",
+          "body": "Fale com alguém da equipe."
+        },
+        "duplicate": {
+          "title": "Visita já registrada",
+          "body": "Sua visita foi registrada há instantes."
+        },
+        "replay": {
+          "title": "Já usado",
+          "body": "Esta leitura já foi enviada. Tente novamente."
+        },
+        "session_ended": {
+          "title": "Terminal não autorizado",
+          "body": "Fale com alguém da equipe."
+        },
+        "rate_limited": {
+          "title": "Aguarde um instante",
+          "body": "Muitas leituras. Tente de novo em instantes."
+        },
+        "unavailable": {
+          "title": "Registro de visitas indisponível",
+          "body": "Fale com alguém da equipe."
+        },
+        "error": {
+          "title": "Algo deu errado",
+          "body": "Tente novamente ou fale com alguém da equipe."
+        }
+      }
     }
   },
   "messaging": {

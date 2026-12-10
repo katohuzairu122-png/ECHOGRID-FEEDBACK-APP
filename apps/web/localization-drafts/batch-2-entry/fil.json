@@ -2473,6 +2473,102 @@
           "UNKNOWN": "hindi alam"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "Mga terminal ng kiosk",
+      "subtitle": "Pagbisita lang ang itinatala ng kiosk. Hindi pagbili ang pag-scan ng QR at wala itong ibinibigay na puntos o gantimpala. Sa counter pa rin ang pagbili.",
+      "unavailable": "Hindi pa magagamit ang mga terminal ng kiosk.",
+      "registerTitle": "Magrehistro ng terminal",
+      "listTitle": "Mga nakarehistrong terminal",
+      "none": "Wala pang nakarehistrong terminal.",
+      "unknownBranch": "Hindi kilalang sangay",
+      "registeredOn": "inirehistro noong {date}",
+      "revokedOn": "binawi ang pahintulot noong {date}",
+      "status": {
+        "active": "Aktibo",
+        "revoked": "Binawi ang pahintulot"
+      },
+      "register": {
+        "label": "Pangalan ng terminal",
+        "branch": "Sangay",
+        "choose": "Pumili ng sangay",
+        "submit": "Irehistro ang terminal",
+        "credentialTitle": "Kredensiyal ng terminal (ipapakita nang isang beses)",
+        "credentialWarning": "Kopyahin at ilagay ito sa terminal ngayon. Hindi na ito maipapakita ulit. Para palitan ito, bawiin ang pahintulot ng terminal at magrehistro ng bago.",
+        "error": {
+          "NO_BUSINESS": "Walang aktibong negosyo.",
+          "UNAVAILABLE": "Hindi pa magagamit ang mga terminal ng kiosk.",
+          "INVALID": "Maglagay ng pangalan at pumili ng sangay.",
+          "NOT_ALLOWED": "Wala kang pahintulot na gawin ito.",
+          "CONFIRM_REQUIRED": "Kumpirmahin muna.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      },
+      "revoke": {
+        "one": "Bawiin ang pahintulot",
+        "all": "Bawiin ang pahintulot ng lahat ng terminal",
+        "confirmOne": "Kumpirmahin: bawiin ngayon ang pahintulot ng terminal na ito",
+        "confirmAll": "Kumpirmahin: bawiin ngayon ang pahintulot ng bawat terminal",
+        "error": {
+          "NO_BUSINESS": "Walang aktibong negosyo.",
+          "UNAVAILABLE": "Hindi pa magagamit ang mga terminal ng kiosk.",
+          "INVALID": "Hindi wastong kahilingan.",
+          "NOT_ALLOWED": "Wala kang pahintulot na gawin ito.",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Maligayang pagdating",
+      "pairTitle": "Ipares ang kiosk na ito",
+      "pairHelp": "Inirerehistro ng manager ang kiosk sa Loyalty ng customer > Mga kiosk at ibinibigay sa iyo ang kredensiyal na minsan lang ipinapakita. Sa tab lang na ito ng browser ito itinatago.",
+      "credential": "Kredensiyal ng kiosk",
+      "pair": "Ipares ang kiosk",
+      "notice": {
+        "expired": "Nag-expire ang sesyon ng kiosk na ito. Ipares ulit.",
+        "ended": "Wala nang pahintulot ang kiosk na ito. Magtanong sa manager.",
+        "bad": "Hindi wasto ang kredensiyal ng kiosk na ito."
+      },
+      "visitOnly": "Pagbisita lang ang itinatala ng pag-scan. Hindi ito nagtatala ng pagbili o nagbibigay ng anumang benepisyo.",
+      "scanPrompt": "Iharap sa camera ang QR code ng loyalty program mo.",
+      "processing": "Itinatala ang pagbisita…",
+      "next": "Susunod na customer",
+      "unpair": "Alisin ang pagpapares ng kiosk na ito",
+      "result": {
+        "recorded": {
+          "title": "Naitala na ang pagbisita mo",
+          "body": "Salamat sa pagbisita."
+        },
+        "refused": {
+          "title": "Hindi namin naitala ang pagbisita mo",
+          "body": "Makipag-usap sa isang kawani."
+        },
+        "duplicate": {
+          "title": "Naitala na ang pagbisita",
+          "body": "Naitala na ang pagbisita mo kanina lang."
+        },
+        "replay": {
+          "title": "Nagamit na",
+          "body": "Naisumite na ang scan na ito. Subukan ulit."
+        },
+        "session_ended": {
+          "title": "Walang pahintulot ang kiosk",
+          "body": "Makipag-usap sa isang kawani."
+        },
+        "rate_limited": {
+          "title": "Maghintay sandali",
+          "body": "Masyadong maraming scan. Subukan ulit maya-maya."
+        },
+        "unavailable": {
+          "title": "Hindi magagamit ang pagtatala ng pagbisita",
+          "body": "Makipag-usap sa isang kawani."
+        },
+        "error": {
+          "title": "Nagkaproblema",
+          "body": "Subukan ulit o makipag-usap sa isang kawani."
+        }
+      }
     }
   },
   "messaging": {

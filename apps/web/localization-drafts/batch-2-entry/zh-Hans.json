@@ -2473,6 +2473,102 @@
           "UNKNOWN": "未知"
         }
       }
+    },
+    "kioskTerminals": {
+      "title": "自助终端",
+      "subtitle": "自助终端只记录到访。扫描二维码（QR）不算购买，也不会发放任何奖励；购买仍需在柜台办理。",
+      "unavailable": "自助终端暂不可用。",
+      "registerTitle": "注册终端",
+      "listTitle": "已注册的终端",
+      "none": "尚未注册终端。",
+      "unknownBranch": "未知门店",
+      "registeredOn": "注册于 {date}",
+      "revokedOn": "授权撤销于 {date}",
+      "status": {
+        "active": "已启用",
+        "revoked": "授权已撤销"
+      },
+      "register": {
+        "label": "终端名称",
+        "branch": "门店",
+        "choose": "选择门店",
+        "submit": "注册终端",
+        "credentialTitle": "终端凭据（只显示一次）",
+        "credentialWarning": "请立即复制凭据并输入终端。凭据无法再次显示。如需更换，请撤销此终端的授权并注册新终端。",
+        "error": {
+          "NO_BUSINESS": "没有已启用的商家。",
+          "UNAVAILABLE": "自助终端暂不可用。",
+          "INVALID": "请输入名称并选择门店。",
+          "NOT_ALLOWED": "您无权执行此操作。",
+          "CONFIRM_REQUIRED": "请先确认。",
+          "FAILED": "出现问题，请重试。"
+        }
+      },
+      "revoke": {
+        "one": "撤销授权",
+        "all": "撤销所有终端的授权",
+        "confirmOne": "确认：立即撤销此终端的授权",
+        "confirmAll": "确认：立即撤销所有终端的授权",
+        "error": {
+          "NO_BUSINESS": "没有已启用的商家。",
+          "UNAVAILABLE": "自助终端暂不可用。",
+          "INVALID": "请求无效。",
+          "NOT_ALLOWED": "您无权执行此操作。",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "欢迎",
+      "pairTitle": "配对此自助终端",
+      "pairHelp": "管理员在 会员忠诚度 > 自助终端 中注册此终端，并向您提供仅显示一次的凭据。凭据仅保存在当前浏览器标签页中。",
+      "credential": "自助终端凭据",
+      "pair": "配对自助终端",
+      "notice": {
+        "expired": "此终端的会话已过期，请重新配对。",
+        "ended": "此终端已失去授权，请联系管理员。",
+        "bad": "此自助终端凭据无效。"
+      },
+      "visitOnly": "扫码只记录您的到访，不记录购买，也不会发放任何奖励。",
+      "scanPrompt": "请将您的会员二维码（QR）对准摄像头。",
+      "processing": "正在登记到访…",
+      "next": "下一位客户",
+      "unpair": "取消配对此终端",
+      "result": {
+        "recorded": {
+          "title": "已登记您的到访",
+          "body": "感谢到访。"
+        },
+        "refused": {
+          "title": "无法登记您的到访",
+          "body": "请联系工作人员。"
+        },
+        "duplicate": {
+          "title": "到访已登记",
+          "body": "您的到访刚刚已登记。"
+        },
+        "replay": {
+          "title": "已使用",
+          "body": "此扫码结果已提交，请重试。"
+        },
+        "session_ended": {
+          "title": "自助终端未获授权",
+          "body": "请联系工作人员。"
+        },
+        "rate_limited": {
+          "title": "请稍候",
+          "body": "扫码次数过多，请稍后重试。"
+        },
+        "unavailable": {
+          "title": "暂无法登记到访",
+          "body": "请联系工作人员。"
+        },
+        "error": {
+          "title": "出现问题",
+          "body": "请重试或联系工作人员。"
+        }
+      }
     }
   },
   "messaging": {
