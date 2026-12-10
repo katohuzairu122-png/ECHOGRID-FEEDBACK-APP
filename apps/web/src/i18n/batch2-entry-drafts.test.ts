@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 2987\/\d+ source keys each; 35844 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 3075\/\d+ source keys each; 36900 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -883,7 +883,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 2987);
+    expect(coverage.translated).toBe(12 * 3075);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
@@ -1160,6 +1160,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(good).toEqual([]);
     for (const key of ['composer.link', 'composer.bodyHelp', 'composer.imageHelp', 'rejectedBecause']) {
       expect(bad.some((error: string) => error.startsWith(`de:businessCommunity.posts.${key}:`))).toBe(true);
+    }
+  });
+
+  it('preserves the Community suppression thresholds and both UTC period bounds', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(p,i,r,period)=>({businessCommunity:{participation:{suppressed:p},insights:{suppressed:i,range:r,period}}});
+      const source=doc('Fewer than {min} people.','Fewer than {min} customers.','Last {days} days','{from} to {to} (UTC days)');
+      const good=doc('Weniger als {min} Personen.','Weniger als {min} Kunden.','Letzte {days} Tage','{from} bis {to} (UTC-Tage)');
+      const bad=doc('Weniger als 10 Personen.','Weniger als {count} Kunden.','Letzte 30 Tage','{from} bis {from} (Ortszeit)');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    const [good, bad] = JSON.parse(out);
+    expect(good).toEqual([]);
+    for (const key of ['participation.suppressed', 'insights.suppressed', 'insights.range', 'insights.period']) {
+      expect(bad.some((error: string) => error.startsWith(`de:businessCommunity.${key}: invalid structured message`))).toBe(true);
     }
   });
 

@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Ekitundu",
+    "hubLabel": "Ekitebe ky'Ekitundu",
+    "tagline": "Akawunti emu. Enteekateeka zonna ez'obwesigwa.",
+    "intro": "Yunga ku bakasitoma, yongera ku bantu b'otuukako era zimba enkolagana ey'olubeerera ng'oyita mu Kitundu kya Tentaship.",
+    "workspace": "Ekifo ky'emirimu",
+    "tabs": {
+      "label": "Ebitundu by'Ekitundu",
+      "home": "Awatandikirwa",
+      "participation": "Okwetaba",
+      "posts": "Ebiwandiiko byange",
+      "insights": "Okwekenneenya"
+    },
+    "status": {
+      "title": "Embeera y'okuggulawo",
+      "description": "Ebigguddwawo kati. Kino kiraga enteekateeka z'omukutu ezikola kati era kikyuka Tentaship bw'eggulawo enkola empya.",
+      "capabilities": {
+        "enrollment": "Okuwandiisa bakasitoma",
+        "feed": "Emirimu gy'Ekitundu",
+        "publishing": "Okufulumya kwa bizinensi"
+      },
+      "state": {
+        "open": "Kigguddwawo",
+        "closed": "Tekinnabaawo",
+        "unknown": "Embeera temanyiddwa"
+      },
+      "closedNote": "Ekitundu tekinnabaawo. Okukyalira olupapula luno tekukuwandiisa ggwe oba kasitoma yenna era tewali kifulumizibwa.",
+      "openNote": "Kati bakasitoma basobola okwesalirawo okuyingira mu Kitundu. Okwetaba kwa kyeyagalire bulijjo era buli kasitoma yeesalirawo.",
+      "unknownNote": "Tetwasobodde kumanya mbeera y'okuggulawo, kale tewali kye tutwala nti kigguddwawo. Ddamu ogezeeko oluvannyuma."
+    },
+    "summary": {
+      "title": "Mu bufunze, abetaba",
+      "eligible": "Bakasitoma b'enteekateeka y'obwesigwa",
+      "participants": "Abeetaba mu Kitundu",
+      "rate": "Omugabo gw'abeetaba",
+      "unavailable": "Tekinnabaawo",
+      "hint": "Omuwendo gulagibwa wano nga gumaze okukkirizibwa era nga ebyama bikuumiddwa.",
+      "link": "Ggulawo Okwetaba"
+    },
+    "feed": {
+      "title": "Emirimu gy'Ekitundu",
+      "empty": "Emirimu gy'Ekitundu gijja kulabika wano Ekitundu bwe kinaabaawo.",
+      "openNotice": "Olukalala lw'Ekitundu olwa bakasitoma lugguddwawo, naye emirimu egya bizinensi teginnabaawo."
+    },
+    "about": {
+      "title": "Ebikwata ku Kitundu kya Tentaship",
+      "what": {
+        "title": "Kiki kino",
+        "body": "Ekitundu kya Tentaship kifo kya bonna ekigatta bakasitoma ne bizinensi mu mukutu gwa Tentaship."
+      },
+      "differs": {
+        "title": "Enjawulo ku nteekateeka yo ey'obwesigwa",
+        "body": "Enteekateeka yo ey'obwesigwa ya bizinensi yo. Ekitundu kya njawulo: okuyingira mu nteekateeka yo tekufuula kasitoma mmemba wa Kitundu."
+      },
+      "benefit": {
+        "title": "Bizinensi yo bw'eyinza okuganyulwa",
+        "body": "Ekigendererwa ky'Ekitundu mu biseera eby'omu maaso kwe kuyamba bakasitoma okuzuula bizinensi, ne bizinensi okutuuka ku baasalawo okwetaba. Kino tekinnabaawo."
+      },
+      "voluntary": {
+        "title": "Okwetaba kwa kyeyagalire",
+        "body": "Kasitoma ayingira mu Kitundu ng'akyeyagalidde era ng'akkirizza mu lwatu. Okusoma olupapula luno tekuwandiisa muntu yenna."
+      },
+      "publishing": {
+        "title": "Okufulumya mu biseera eby'omu maaso",
+        "body": "Mu biseera eby'omu maaso, bizinensi ezikkiriziddwa ziyinza okugabana amawulire. Okufulumya tekunnabaawo, era buli kiwandiiko kijja kukeberebwa."
+      },
+      "privacy": {
+        "title": "Ebyama bya bakasitoma",
+        "body": "Ojja kulaba emiwendo egya bakasitoma bo gyokka, so si ani eyeegasse oba kasitoma ky'akola awalala."
+      },
+      "rollout": {
+        "title": "Ebiriwo kati",
+        "body": "Laba embeera y'okuggulawo waggulu omanye ebigguddwawo leero."
+      }
+    },
+    "participation": {
+      "title": "Okwetaba",
+      "description": "Omuwendo gwa bakasitoma bo ab'enteekateeka y'obwesigwa abeetaba mu Kitundu.",
+      "unavailableTitle": "Emiwendo gy'abeetaba tegisobodde kutikkibwa",
+      "unavailable": "Emiwendo tegisobodde kutikkibwa kati. Tetulaga kintu kyonna mu kifo ky'okuteebereza; ddamu ogezeeko oluvannyuma lw'akaseera.",
+      "privacy": "Tojja kulaba kasitoma kinnoomu eyayingira, obubonero bwe, oba ebikwata ku bakasitoma ba bizinensi endala. Ebibinja ebitono bikwekebwa waleme kubaawo amanyibwa.",
+      "metrics": {
+        "eligible": "Bakasitoma b'enteekateeka y'obwesigwa",
+        "participants": "Abeetaba mu Kitundu",
+        "rate": "Omugabo gw'abeetaba"
+      },
+      "unavailableShort": "Tekinnabaawo",
+      "suppressedShort": "Kikwekeddwa: ekibinja kitono",
+      "suppressed": "Kikwekeddwa okukuuma ebyama: ebibinja ebirimu abatakka ku {min} tebiragibwa n'akatono.",
+      "about": "Gino miwendo gya bonna awamu gyokka. Ebibinja ebitono bikwekebwa, era n'omuwendo gukwekebwa singa ekibinja ekisigadde kiba kitono.",
+      "hints": {
+        "eligible": "Bakasitoma bo abakyali mu nteekateeka ey'obwesigwa.",
+        "participants": "Ku abo, bakasitoma abeetaba mu Kitundu kati.",
+        "rate": "Omugabo gw'abeetaba ku bakasitoma bo bonna ab'enteekateeka y'obwesigwa."
+      }
+    },
+    "insights": {
+      "title": "Okwekenneenya",
+      "description": "Engeri ebiwandiiko byo mu Kitundu gye bikolamu, okusinziira ku bintu omukutu byennyini bye gwawandiika.",
+      "unavailableTitle": "Okwekenneenya tekusobodde kutikkibwa kati. Ddamu ogezeeko oluvannyuma lw'akaseera.",
+      "forbidden": "Osobola okulaba Ekitundu, naye omulimu gwo tegukukkiriza kulaba kwekenneenya kuno.",
+      "rangeLabel": "Ekiseera",
+      "range": "Ennaku {days} eziyise",
+      "period": "Okuva {from} okutuuka {to} (ennaku mu UTC)",
+      "suppressedShort": "Kikwekeddwa: ekibinja kitono",
+      "suppressed": "Kikwekeddwa okukuuma ebyama: emiwendo egiva ku bakasitoma abatakka ku {min} tegiragibwa n'akatono.",
+      "metrics": {
+        "impressions": {
+          "label": "Emirundi ebiwandiiko gye byalagibwa",
+          "hint": "Emirundi ebiwandiiko byo gye byalagibwa bakasitoma abayingidde mu akawunti (omulundi gumu buli kasitoma, buli kiwandiiko ne buli lunaku)."
+        },
+        "reach": {
+          "label": "Bakasitoma ab'enjawulo abaatuukibwako",
+          "hint": "Bakasitoma ab'enjawulo abaalagibwa ebiwandiiko byo."
+        },
+        "engagements": {
+          "label": "Emirundi egy'okuggulawo obugatta",
+          "hint": "Emirundi bakasitoma gye baaggulawo akagatta mu biwandiiko byo (omulundi gumu buli kasitoma, buli kiwandiiko ne buli lunaku)."
+        },
+        "newFollowers": {
+          "label": "Abagoberezi abapya",
+          "hint": "Bakasitoma abaasalawo okugoberera bizinensi yo mu kiseera kino."
+        },
+        "followers": {
+          "label": "Abagoberezi abaliwo kati",
+          "hint": "Bakasitoma abagoberera bizinensi yo kati."
+        }
+      },
+      "postsTitle": "Ebiwandiiko byo ebyasembyeyo",
+      "postsEmpty": "Tewali kiwandiiko kinafulumizibwa.",
+      "notMeasuredTitle": "Tekinnapimibwa",
+      "notMeasured": {
+        "visits": "Okukyalira pulofayiro ya bizinensi: bakasitoma tebannaba na lupapula lwa pulofayiro lwe bayinza okukyalira, kale tewali kukyala kubalibwa.",
+        "attribution": "Okuwandiisa mu nteekateeka y'obwesigwa n'okumanya bakasitoma abapya gye bava: tewali nkola ekkiriziddwa ey'okumanya ensibuko, kale tewali muwendo gw'abakyuse gulagibwa."
+      },
+      "privacy": "Tojja kulaba bakasitoma ki abaatuukibwako, abagoberedde oba abagguddewo akagatta. Emiwendo gikwata ku biwandiiko ebyalagibwa ku lukalala lw'Ekitundu byokka."
+    },
+    "states": {
+      "loading": "Ekitundu kitikkibwa…",
+      "error": "Ekitundu kino tekisobodde kutikkibwa. Ddamu ogezeeko oluvannyuma."
+    },
     "posts": {
       "title": "Ebiwandiiko byange",
       "description": "Teekateeka ebiwandiiko by'amawulire eri bakasitoma bo. Tentaship ekebera buli kiwandiiko nga tekinnalabika mu Kitundu.",

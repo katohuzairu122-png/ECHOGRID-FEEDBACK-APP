@@ -23,6 +23,7 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['businessCommunity.insights.period', ['UTC']],
   ['businessCommunity.posts.composer.link', ['https']],
   ...['composer.imageHelp', 'errors.image'].map((key) => [
     `businessCommunity.posts.${key}`, ['PNG', 'JPEG', 'WebP', 'px', 'MB'],
@@ -99,6 +100,10 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['businessCommunity.participation.suppressed', ['min']],
+  ['businessCommunity.insights.suppressed', ['min']],
+  ['businessCommunity.insights.range', ['days']],
+  ['businessCommunity.insights.period', ['from', 'to']],
   ['businessCommunity.posts.rejectedBecause', ['reason']],
   ['businessCommunity.posts.composer.bodyHelp', ['max']],
   ['loyalty.loyaltyAnalytics.excludedLine', ['refunded', 'reversed']],
@@ -505,7 +510,7 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const scoped = { businessCommunity: { posts: messages.businessCommunity.posts }, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
+  const scoped = { businessCommunity: messages.businessCommunity, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
     staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
@@ -744,12 +749,16 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
     } else if (Array.isArray(contract)) {
       const fmt = new Intl.NumberFormat(locale);
       const values = {
-        n: 2, number: 2, count: 3, rating: 4, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
+        n: 2, number: 2, count: 3, rating: 4, min: 10, days: 30, streak: 2, required: 5, completed: 2, stamps: 3, threshold: 8, points: 25, value: 3, earned: 2, max: 5, done: 2, total: 4, current: 3, target: 7, remaining: 4,
         'count, number': 1234, 'cost, number': 25, 'points, number': 1234, sent: 4, blocked: 2, failed: 1, refunded: 3, reversed: 5,
       };
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
         if (prefix === 'loyalty.rfmSegments' && arg === 'segment') labels.segment = messages.segment.loyal;
+        if (prefix === 'businessCommunity') {
+          labels.from = '2030-01-01';
+          labels.to = '2030-01-30';
+        }
         if (prefix === 'businessCommunity.posts' && arg === 'reason') labels.reason = messages.reasons.unsafe_link;
         if (prefix === 'businessCommunity.posts' && arg === 'max') values.max = 2000;
         if (prefix === 'loyalty.integrationsCentre' && arg === 'reason') labels.reason = messages.controls.reason.SANDBOX_NOT_SUPPORTED;
@@ -952,6 +961,7 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.kioskOperational, 'loyalty.kioskOperational', 'data-loyalty-kiosk-operational-copy', draft.loyalty.kioskOperational.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.loyaltyAnalytics, 'loyalty.loyaltyAnalytics', 'data-loyalty-analytics-copy', draft.loyalty.loyaltyAnalytics.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.directory, 'loyalty.directory', 'data-loyalty-directory-copy', draft.loyalty.directory.title, locale)}
+      <hr>${renderReviewCopy(Object.fromEntries(Object.entries(draft.businessCommunity).filter(([key]) => key !== 'posts')), 'businessCommunity', 'data-business-community-copy', draft.businessCommunity.title, locale)}
       <hr>${renderReviewCopy(draft.businessCommunity.posts, 'businessCommunity.posts', 'data-business-community-posts-copy', draft.businessCommunity.posts.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}

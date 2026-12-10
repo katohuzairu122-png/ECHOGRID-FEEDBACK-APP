@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "社区",
+    "hubLabel": "社区中心",
+    "tagline": "一个账户，畅享所有会员计划。",
+    "intro": "通过 Tentaship 社区联系客户、扩大受众并建立长期关系。",
+    "workspace": "工作区",
+    "tabs": {
+      "label": "社区栏目",
+      "home": "首页",
+      "participation": "参与情况",
+      "posts": "我的帖子",
+      "insights": "数据洞察"
+    },
+    "status": {
+      "title": "开放状态",
+      "description": "显示当前开放的功能，以平台实时设置为准，仅在 Tentaship 开放功能时更新。",
+      "capabilities": {
+        "enrollment": "客户加入",
+        "feed": "社区动态",
+        "publishing": "企业发帖"
+      },
+      "state": {
+        "open": "已开放",
+        "closed": "尚未开放",
+        "unknown": "无法获取状态"
+      },
+      "closedNote": "社区尚未开放。访问此页面不会为你或任何客户办理加入，也不会发布任何内容。",
+      "openNote": "客户现在可自行选择加入社区。参与始终自愿，每位客户自行决定。",
+      "unknownNote": "无法读取开放状态，因此不会将任何功能视为可用。请稍后重试。"
+    },
+    "summary": {
+      "title": "参与概况",
+      "eligible": "会员计划客户",
+      "participants": "社区参与者",
+      "rate": "参与率",
+      "unavailable": "尚未开放",
+      "hint": "仅在有获准且保护隐私的统计总数时显示。",
+      "link": "打开参与情况"
+    },
+    "feed": {
+      "title": "社区动态",
+      "empty": "社区开放后，动态将在这里显示。",
+      "openNotice": "客户社区动态已开放，但面向企业的动态尚不可用。"
+    },
+    "about": {
+      "title": "关于 Tentaship 社区",
+      "what": {
+        "title": "什么是社区",
+        "body": "Tentaship 社区是连接 Tentaship 网络中客户与企业的共享空间。"
+      },
+      "differs": {
+        "title": "与企业会员计划有何不同",
+        "body": "会员计划属于你自己的企业。社区独立运作：客户加入你的会员计划不会成为社区成员。"
+      },
+      "benefit": {
+        "title": "企业如何受益",
+        "body": "社区旨在逐步帮助客户发现企业，也帮助企业触达自愿参与的人士。此功能尚未开放。"
+      },
+      "voluntary": {
+        "title": "参与完全自愿",
+        "body": "客户只有自行选择并明确同意，才会加入社区。阅读此页面不会为任何人办理加入。"
+      },
+      "publishing": {
+        "title": "未来的发帖功能",
+        "body": "未来，经批准的企业可能可以分享动态。发帖尚未开放，届时每篇帖子都需审核。"
+      },
+      "privacy": {
+        "title": "客户隐私",
+        "body": "你只会看到自己客户的汇总数据，不会看到谁加入了，也不会看到任何客户在其他地方的活动。"
+      },
+      "rollout": {
+        "title": "当前可用功能",
+        "body": "请查看上方开放状态，了解今天有哪些功能可用。"
+      }
+    },
+    "participation": {
+      "title": "参与情况",
+      "description": "显示你的会员计划中有多少客户参与社区。",
+      "unavailableTitle": "无法加载参与数据",
+      "unavailable": "暂时无法加载参与总数。为避免使用估算值，暂不显示数据。请稍后重试。",
+      "privacy": "你不会看到具体哪些客户加入、他们的积分，或其他企业客户的任何信息。小组数据会隐藏，以免识别个人。",
+      "metrics": {
+        "eligible": "会员计划客户",
+        "participants": "社区参与者",
+        "rate": "参与率"
+      },
+      "unavailableShort": "尚未开放",
+      "suppressedShort": "已隐藏：小组",
+      "suppressed": "为保护隐私，人数少于 {min} 的组始终不显示。",
+      "about": "这些仅为汇总数据。小组数据会隐藏；若显示某项数字会导致剩余组过小，该数字也会隐藏。",
+      "hints": {
+        "eligible": "你的会员计划活跃客户。",
+        "participants": "其中目前参与社区的客户。",
+        "rate": "参与者占会员计划客户的比例。"
+      }
+    },
+    "insights": {
+      "title": "数据洞察",
+      "description": "依据平台自身记录的事件，了解社区帖子的表现。",
+      "unavailableTitle": "暂时无法加载数据洞察，请稍后重试。",
+      "forbidden": "你可以查看社区，但当前角色无权查看数据洞察。",
+      "rangeLabel": "时段",
+      "range": "过去 {days} 天",
+      "period": "{from} 至 {to}（按 UTC 日期）",
+      "suppressedShort": "已隐藏：小组",
+      "suppressed": "为保护隐私，涉及少于 {min} 位客户的统计始终不显示。",
+      "metrics": {
+        "impressions": {
+          "label": "帖子展示次数",
+          "hint": "帖子向已登录客户展示的次数（每位客户、每篇帖子每天计一次）。"
+        },
+        "reach": {
+          "label": "去重触达人数",
+          "hint": "看到你帖子展示的不同客户人数。"
+        },
+        "engagements": {
+          "label": "链接打开次数",
+          "hint": "客户打开帖子链接的次数（每位客户、每篇帖子每天计一次）。"
+        },
+        "newFollowers": {
+          "label": "新增关注者",
+          "hint": "此期间选择关注你企业的客户。"
+        },
+        "followers": {
+          "label": "当前关注者",
+          "hint": "目前正在关注你企业的客户。"
+        }
+      },
+      "postsTitle": "你的近期帖子",
+      "postsEmpty": "还没有已发布的帖子。",
+      "notMeasuredTitle": "尚未统计",
+      "notMeasured": {
+        "visits": "企业资料访问：客户目前还无法访问企业资料页，因此不统计访问量。",
+        "attribution": "会员计划报名和获客归因：尚无获批的归因模型，因此不显示转化数据。"
+      },
+      "privacy": "你不会看到具体触达了哪些客户、谁关注了企业或谁打开了链接。统计仅涵盖在社区动态中展示的帖子。"
+    },
+    "states": {
+      "loading": "正在加载社区…",
+      "error": "无法加载此栏目，请稍后重试。"
+    },
     "posts": {
       "title": "我的帖子",
       "description": "为客户起草更新。每篇帖子经 Tentaship 审核后才能在社区中显示。",

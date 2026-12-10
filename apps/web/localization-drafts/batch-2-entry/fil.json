@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Komunidad",
+    "hubLabel": "Sentro ng Komunidad",
+    "tagline": "Isang account. Lahat ng loyalty program.",
+    "intro": "Makipag-ugnayan sa mga customer, palawakin ang audience, at bumuo ng pangmatagalang ugnayan sa Komunidad ng Tentaship.",
+    "workspace": "Lugar ng trabaho",
+    "tabs": {
+      "label": "Mga seksyon ng Komunidad",
+      "home": "Pangunahing pahina",
+      "participation": "Pakikilahok",
+      "posts": "Mga post ko",
+      "insights": "Mga insight"
+    },
+    "status": {
+      "title": "Kalagayan ng paglulunsad",
+      "description": "Mga bukas ngayon. Batay ito sa kasalukuyang mga setting ng platform at nagbabago lang kapag may feature na binuksan ang Tentaship.",
+      "capabilities": {
+        "enrollment": "Pagpapatalâ ng customer",
+        "feed": "Aktibidad sa Komunidad",
+        "publishing": "Paglalathala ng negosyo"
+      },
+      "state": {
+        "open": "Bukas",
+        "closed": "Hindi pa available",
+        "unknown": "Hindi matukoy ang kalagayan"
+      },
+      "closedNote": "Hindi pa available ang Komunidad. Hindi ka o sinumang customer naipapatala sa pagbisita rito, at walang nalalathala.",
+      "openNote": "Puwede nang piliin ng mga customer na sumali sa Komunidad. Palaging boluntaryo ang pagsali, at bawat customer ang nagpapasya para sa sarili.",
+      "unknownNote": "Hindi makita ang kalagayan ng paglulunsad, kaya walang feature na ipinapalagay na bukas. Subukan ulit mamaya."
+    },
+    "summary": {
+      "title": "Buod ng pakikilahok",
+      "eligible": "Mga customer sa loyalty program",
+      "participants": "Mga kalahok sa Komunidad",
+      "rate": "Antas ng pakikilahok",
+      "unavailable": "Hindi pa available",
+      "hint": "Lalabas lang dito ang bilang kapag aprubado na at protektado ang pagkapribado.",
+      "link": "Buksan ang Pakikilahok"
+    },
+    "feed": {
+      "title": "Aktibidad sa Komunidad",
+      "empty": "Lalabas dito ang aktibidad sa Komunidad kapag available na ito.",
+      "openNotice": "Bukas na para sa mga customer ang feed ng Komunidad, pero hindi pa makikita ng mga negosyo ang aktibidad."
+    },
+    "about": {
+      "title": "Tungkol sa Komunidad ng Tentaship",
+      "what": {
+        "title": "Ano ito",
+        "body": "Isang lugar ang Komunidad ng Tentaship na nag-uugnay sa mga customer at negosyo sa network ng Tentaship."
+      },
+      "differs": {
+        "title": "Pagkakaiba nito sa loyalty program mo",
+        "body": "Pag-aari ng negosyo mo ang loyalty program mo. Hiwalay ang Komunidad: hindi nagiging miyembro nito ang customer sa pagsali sa loyalty program mo."
+      },
+      "benefit": {
+        "title": "Paano ito makakatulong sa negosyo mo",
+        "body": "Layunin ng Komunidad na sa paglipas ng panahon ay makatulong sa mga customer na makatuklas ng negosyo at sa mga negosyo na maabot ang mga kusang sumali. Hindi pa ito available."
+      },
+      "voluntary": {
+        "title": "Boluntaryo ang pakikilahok",
+        "body": "Sasali lang ang customer sa Komunidad kapag pinili niya ito at tahasan siyang pumayag. Walang naipapatala sa pagbabasa ng pahinang ito."
+      },
+      "publishing": {
+        "title": "Paglalathala sa hinaharap",
+        "body": "Sa hinaharap, maaaring makapagbahagi ng mga update ang mga aprubadong negosyo. Hindi pa available ang paglalathala, at susuriin ang bawat post."
+      },
+      "privacy": {
+        "title": "Pagkapribado ng customer",
+        "body": "Mga kabuuang bilang lang tungkol sa sarili mong mga customer ang makikita mo, hindi kung sino ang sumali o ano ang ginagawa ng sinumang customer sa ibang lugar."
+      },
+      "rollout": {
+        "title": "Kasalukuyang available",
+        "body": "Tingnan ang kalagayan ng paglulunsad sa itaas para sa mga bukas ngayon."
+      }
+    },
+    "participation": {
+      "title": "Pakikilahok",
+      "description": "Ilan sa mga customer mo sa loyalty program ang nakikilahok sa Komunidad.",
+      "unavailableTitle": "Hindi ma-load ang kabuuang bilang ng nakikilahok",
+      "unavailable": "Hindi ma-load ngayon ang kabuuang bilang. Walang ipinapakita sa halip na manghula; subukan ulit mamaya.",
+      "privacy": "Hindi mo makikita kung sinong mga customer ang sumali, ang puntos nila, o anumang tungkol sa customer ng ibang negosyo. Itinatago ang maliliit na grupo para walang makilala.",
+      "metrics": {
+        "eligible": "Mga customer sa loyalty program",
+        "participants": "Mga kalahok sa Komunidad",
+        "rate": "Antas ng pakikilahok"
+      },
+      "unavailableShort": "Hindi pa available",
+      "suppressedShort": "Nakatago: maliit na grupo",
+      "suppressed": "Nakatago para protektahan ang pagkapribado: hindi kailanman ipinapakita ang mga grupong mas maliit sa {min}.",
+      "about": "Mga kabuuang bilang lang ito. Itinatago ang maliliit na grupo, pati ang bilang kapag magiging maliit ang natitirang grupo.",
+      "hints": {
+        "eligible": "Mga aktibong customer sa loyalty program mo.",
+        "participants": "Sa mga customer na iyon, ang kasalukuyang nakikilahok sa Komunidad.",
+        "rate": "Bahagdan ng mga kalahok sa kabuuan ng mga customer mo sa loyalty program."
+      }
+    },
+    "insights": {
+      "title": "Mga insight",
+      "description": "Performance ng mga post mo sa Komunidad batay sa mga pangyayaring mismong naitala ng platform.",
+      "unavailableTitle": "Hindi ma-load ang mga insight ngayon. Subukan ulit mamaya.",
+      "forbidden": "Makikita mo ang Komunidad, pero hindi pinapayagan ang tungkulin mo na makita ang mga insight.",
+      "rangeLabel": "Panahon",
+      "range": "Nakaraang {days} araw",
+      "period": "{from} hanggang {to} (mga araw sa UTC)",
+      "suppressedShort": "Nakatago: maliit na grupo",
+      "suppressed": "Nakatago para protektahan ang pagkapribado: hindi kailanman ipinapakita ang mga bilang na mula sa mas kaunti sa {min} customer.",
+      "metrics": {
+        "impressions": {
+          "label": "Mga pagpapakita ng post",
+          "hint": "Bilang ng pagpapakita ng mga post mo sa mga naka-sign in na customer (isang beses bawat customer, post, at araw)."
+        },
+        "reach": {
+          "label": "Mga natatanging customer na naabot",
+          "hint": "Mga magkakaibang customer na pinakitaan ng mga post mo."
+        },
+        "engagements": {
+          "label": "Mga pagbukas ng link",
+          "hint": "Bilang ng pagbukas ng link sa mga post mo (isang beses bawat customer, post, at araw)."
+        },
+        "newFollowers": {
+          "label": "Mga bagong tagasubaybay",
+          "hint": "Mga customer na piniling subaybayan ang negosyo mo sa panahong ito."
+        },
+        "followers": {
+          "label": "Kasalukuyang mga tagasubaybay",
+          "hint": "Mga customer na kasalukuyang sumusubaybay sa negosyo mo."
+        }
+      },
+      "postsTitle": "Mga kamakailan mong post",
+      "postsEmpty": "Wala pang nailathalang post.",
+      "notMeasuredTitle": "Hindi pa sinusukat",
+      "notMeasured": {
+        "visits": "Mga pagbisita sa profile ng negosyo: wala pang profile page na mapupuntahan ng mga customer, kaya walang binibilang.",
+        "attribution": "Pagpapatalâ sa loyalty at pagtukoy sa pinagmulan ng mga bagong customer: wala pang aprubadong modelo para rito, kaya walang conversion na ipinapakita."
+      },
+      "privacy": "Hindi mo makikita kung sinong customer ang naabot, sumubaybay, o nagbukas ng link. Para lang sa mga post na ipinakita sa feed ng Komunidad ang mga bilang."
+    },
+    "states": {
+      "loading": "Nilo-load ang Komunidad…",
+      "error": "Hindi ma-load ang seksyong ito. Subukan ulit mamaya."
+    },
     "posts": {
       "title": "Mga post ko",
       "description": "Gumawa ng mga draft na update para sa mga customer mo. Sinusuri ng Tentaship ang bawat post bago ito lumabas sa Komunidad.",

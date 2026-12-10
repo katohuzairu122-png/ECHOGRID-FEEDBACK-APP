@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Jumuiya",
+    "hubLabel": "Kitovu cha Jumuiya",
+    "tagline": "Akaunti moja. Kila mpango wa uaminifu.",
+    "intro": "Ungana na wateja, panua hadhira yako na jenga mahusiano ya kudumu kupitia Jumuiya ya Tentaship.",
+    "workspace": "Eneo la kazi",
+    "tabs": {
+      "label": "Sehemu za Jumuiya",
+      "home": "Mwanzo",
+      "participation": "Ushiriki",
+      "posts": "Machapisho yangu",
+      "insights": "Takwimu za uchambuzi"
+    },
+    "status": {
+      "title": "Hali ya uzinduzi",
+      "description": "Vipengele vilivyo wazi sasa. Hali hii inatokana na mipangilio hai ya jukwaa na hubadilika tu Tentaship inapofungua kipengele.",
+      "capabilities": {
+        "enrollment": "Uandikishaji wa wateja",
+        "feed": "Shughuli za Jumuiya",
+        "publishing": "Uchapishaji wa biashara"
+      },
+      "state": {
+        "open": "Imefunguliwa",
+        "closed": "Bado haipatikani",
+        "unknown": "Hali haipatikani"
+      },
+      "closedNote": "Jumuiya bado haipatikani. Kutembelea ukurasa huu hakukuandikishi wewe wala mteja yeyote, na hakuna kinachochapishwa.",
+      "openNote": "Sasa wateja wanaweza kuchagua kujiunga na Jumuiya. Ushiriki ni wa hiari kila wakati na kila mteja hujiamulia mwenyewe.",
+      "unknownNote": "Hatukuweza kupata hali ya uzinduzi, hivyo hakuna kipengele kinachodhaniwa kuwa wazi. Jaribu tena baadaye."
+    },
+    "summary": {
+      "title": "Muhtasari wa ushiriki",
+      "eligible": "Wateja wa mpango wa uaminifu",
+      "participants": "Washiriki wa Jumuiya",
+      "rate": "Kiwango cha ushiriki",
+      "unavailable": "Bado haipatikani",
+      "hint": "Idadi huonyeshwa hapa tu baada ya kuidhinishwa na kulindwa kwa faragha.",
+      "link": "Fungua sehemu ya Ushiriki"
+    },
+    "feed": {
+      "title": "Shughuli za Jumuiya",
+      "empty": "Shughuli za Jumuiya zitaonekana hapa Jumuiya itakapopatikana.",
+      "openNotice": "Mtiririko wa Jumuiya kwa wateja umefunguliwa, lakini shughuli kwa biashara bado hazipatikani."
+    },
+    "about": {
+      "title": "Kuhusu Jumuiya ya Tentaship",
+      "what": {
+        "title": "Ni nini",
+        "body": "Jumuiya ya Tentaship ni eneo la pamoja linalounganisha wateja na biashara katika mtandao wa Tentaship."
+      },
+      "differs": {
+        "title": "Tofauti na mpango wako wa uaminifu",
+        "body": "Mpango wako wa uaminifu ni wa biashara yako. Jumuiya ni tofauti: kujiunga na mpango wako hakumfanyi mteja kuwa mwanachama wa Jumuiya."
+      },
+      "benefit": {
+        "title": "Jinsi biashara yako inavyoweza kunufaika",
+        "body": "Baada ya muda, Jumuiya inalenga kusaidia wateja kugundua biashara na biashara kuwafikia waliochagua kushiriki. Hii bado haipatikani."
+      },
+      "voluntary": {
+        "title": "Ushiriki ni wa hiari",
+        "body": "Mteja hujiunga na Jumuiya tu akichagua mwenyewe na kutoa idhini yake wazi. Kusoma ukurasa huu hakumwandikishi mtu yeyote."
+      },
+      "publishing": {
+        "title": "Uchapishaji baadaye",
+        "body": "Baadaye, biashara zilizoidhinishwa zinaweza kuruhusiwa kushiriki taarifa. Uchapishaji bado haupatikani, na kila chapisho litakaguliwa."
+      },
+      "privacy": {
+        "title": "Faragha ya wateja",
+        "body": "Utaona jumla kuhusu wateja wako tu, si nani amejiunga wala shughuli za mteja yeyote mahali pengine."
+      },
+      "rollout": {
+        "title": "Upatikanaji wa sasa",
+        "body": "Angalia hali ya uzinduzi hapo juu ujue kilichofunguliwa leo."
+      }
+    },
+    "participation": {
+      "title": "Ushiriki",
+      "description": "Idadi ya wateja wako wa mpango wa uaminifu wanaoshiriki katika Jumuiya.",
+      "unavailableTitle": "Jumla za ushiriki hazikuweza kupakiwa",
+      "unavailable": "Jumla za ushiriki hazikuweza kupakiwa sasa. Hakuna kinachoonyeshwa badala ya kukisia; jaribu tena baada ya muda mfupi.",
+      "privacy": "Hutaona mteja gani amejiunga, pointi zake, wala taarifa za wateja wa biashara nyingine. Makundi madogo hufichwa ili mtu yeyote asitambulike.",
+      "metrics": {
+        "eligible": "Wateja wa mpango wa uaminifu",
+        "participants": "Washiriki wa Jumuiya",
+        "rate": "Kiwango cha ushiriki"
+      },
+      "unavailableShort": "Bado haipatikani",
+      "suppressedShort": "Imefichwa: kundi dogo",
+      "suppressed": "Imefichwa kulinda faragha: makundi yenye watu chini ya {min} hayaonyeshwi kamwe.",
+      "about": "Hizi ni jumla pekee. Makundi madogo hufichwa, na takwimu pia hufichwa ikiwa kundi linalobaki ni dogo.",
+      "hints": {
+        "eligible": "Wateja wako walio hai katika mpango wa uaminifu.",
+        "participants": "Kati yao, wateja wanaoshiriki katika Jumuiya kwa sasa.",
+        "rate": "Sehemu ya washiriki kati ya wateja wako wa mpango wa uaminifu."
+      }
+    },
+    "insights": {
+      "title": "Takwimu za uchambuzi",
+      "description": "Utendaji wa machapisho yako katika Jumuiya, kulingana na matukio yaliyorekodiwa na jukwaa lenyewe.",
+      "unavailableTitle": "Takwimu za uchambuzi hazikuweza kupakiwa sasa. Jaribu tena baada ya muda mfupi.",
+      "forbidden": "Unaweza kuona Jumuiya, lakini jukumu lako haliruhusu kuona takwimu za uchambuzi.",
+      "rangeLabel": "Kipindi",
+      "range": "Siku {days} zilizopita",
+      "period": "{from} hadi {to} (siku kwa UTC)",
+      "suppressedShort": "Imefichwa: kundi dogo",
+      "suppressed": "Imefichwa kulinda faragha: takwimu kutoka kwa wateja chini ya {min} hazionyeshwi kamwe.",
+      "metrics": {
+        "impressions": {
+          "label": "Maonyesho ya machapisho",
+          "hint": "Mara ambazo machapisho yako yalionyeshwa kwa wateja walioingia (mara moja kwa kila mteja, chapisho na siku)."
+        },
+        "reach": {
+          "label": "Wateja tofauti waliofikiwa",
+          "hint": "Wateja tofauti walioonyeshwa machapisho yako."
+        },
+        "engagements": {
+          "label": "Idadi ya kufungua viungo",
+          "hint": "Mara ambazo wateja walifungua kiungo katika machapisho yako (mara moja kwa kila mteja, chapisho na siku)."
+        },
+        "newFollowers": {
+          "label": "Wafuasi wapya",
+          "hint": "Wateja waliochagua kufuata biashara yako katika kipindi hiki."
+        },
+        "followers": {
+          "label": "Wafuasi wa sasa",
+          "hint": "Wateja wanaofuata biashara yako kwa sasa."
+        }
+      },
+      "postsTitle": "Machapisho yako ya hivi karibuni",
+      "postsEmpty": "Bado hakuna machapisho yaliyochapishwa.",
+      "notMeasuredTitle": "Bado hakupimwi",
+      "notMeasured": {
+        "visits": "Ziara za wasifu wa biashara: bado hakuna ukurasa wa wasifu ambao wateja wanaweza kutembelea, hivyo hakuna ziara zinazohesabiwa.",
+        "attribution": "Uandikishaji wa uaminifu na kubaini chanzo cha wateja wapya: hakuna muundo ulioidhinishwa wa kubaini chanzo, hivyo hakuna takwimu ya ubadilishaji inayoonyeshwa."
+      },
+      "privacy": "Hutawahi kuona ni wateja gani waliofikiwa, waliofuata au waliofungua kiungo. Takwimu zinahusu tu machapisho yaliyoonyeshwa katika Mtiririko wa Jumuiya."
+    },
+    "states": {
+      "loading": "Jumuiya inapakiwa…",
+      "error": "Sehemu hii haikuweza kupakiwa. Jaribu tena baadaye."
+    },
     "posts": {
       "title": "Machapisho yangu",
       "description": "Andaa rasimu za taarifa kwa wateja wako. Tentaship hukagua kila chapisho kabla halijaonekana katika Jumuiya.",

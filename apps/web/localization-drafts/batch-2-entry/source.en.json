@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Community",
+    "hubLabel": "Community hub",
+    "tagline": "One account. Every loyalty.",
+    "intro": "Connect with customers, grow your audience and build lasting relationships through the Tentaship Community.",
+    "workspace": "Workspace",
+    "tabs": {
+      "label": "Community sections",
+      "home": "Home",
+      "participation": "Participation",
+      "posts": "My Posts",
+      "insights": "Insights"
+    },
+    "status": {
+      "title": "Rollout status",
+      "description": "What is open right now. This reflects the live platform settings and changes only when Tentaship opens a capability.",
+      "capabilities": {
+        "enrollment": "Customer enrollment",
+        "feed": "Community activity",
+        "publishing": "Business publishing"
+      },
+      "state": {
+        "open": "Open",
+        "closed": "Not available yet",
+        "unknown": "Status unavailable"
+      },
+      "closedNote": "Community is not yet available. Visiting this page does not enroll you or any customer, and nothing is published.",
+      "openNote": "Customers can now choose to join Community. Participation is always voluntary and every customer decides for themselves.",
+      "unknownNote": "We could not read the rollout status, so nothing is assumed to be available. Try again later."
+    },
+    "summary": {
+      "title": "Participation summary",
+      "eligible": "Loyalty customers",
+      "participants": "Community participants",
+      "rate": "Participation rate",
+      "unavailable": "Not available yet",
+      "hint": "Shown here only once an approved, privacy-protected count exists.",
+      "link": "Open Participation"
+    },
+    "feed": {
+      "title": "Community activity",
+      "empty": "Community activity will appear here when Community becomes available.",
+      "openNotice": "The customer Community Feed is open, but activity for businesses is not available yet."
+    },
+    "about": {
+      "title": "About Tentaship Community",
+      "what": {
+        "title": "What it is",
+        "body": "Tentaship Community is a shared space that connects customers and businesses across the Tentaship network."
+      },
+      "differs": {
+        "title": "How it differs from your loyalty program",
+        "body": "Your loyalty program belongs to your business. Community is separate: joining your loyalty program never makes a customer a Community member."
+      },
+      "benefit": {
+        "title": "How your business can benefit",
+        "body": "Over time, Community is meant to help customers discover businesses and help businesses reach people who chose to take part. This is not available yet."
+      },
+      "voluntary": {
+        "title": "Participation is voluntary",
+        "body": "A customer joins Community only by choosing to, with their own explicit agreement. Reading this page never enrolls anyone."
+      },
+      "publishing": {
+        "title": "Publishing, later",
+        "body": "In the future, approved businesses may be able to share updates. Publishing is not available yet, and every post would be moderated."
+      },
+      "privacy": {
+        "title": "Customer privacy",
+        "body": "You will only ever see totals about your own customers, never who joined or what any customer does elsewhere."
+      },
+      "rollout": {
+        "title": "Current availability",
+        "body": "See the rollout status above for what is open today."
+      }
+    },
+    "participation": {
+      "title": "Participation",
+      "description": "How many of your loyalty customers take part in Community.",
+      "unavailableTitle": "Participation totals could not be loaded",
+      "unavailable": "The participation totals could not be loaded right now. Nothing is shown rather than a guess; try again shortly.",
+      "privacy": "You will never see which individual customers joined, their points, or anything about customers of other businesses. Small groups are hidden so that no one can be identified.",
+      "metrics": {
+        "eligible": "Loyalty customers",
+        "participants": "Community participants",
+        "rate": "Participation rate"
+      },
+      "unavailableShort": "Not available yet",
+      "suppressedShort": "Hidden: small group",
+      "suppressed": "Hidden to protect privacy: groups smaller than {min} are never shown.",
+      "about": "These are totals only. Small groups are hidden, and a figure is also hidden when the remaining group would be small.",
+      "hints": {
+        "eligible": "Your active loyalty customers.",
+        "participants": "Of those, customers who currently take part in Community.",
+        "rate": "Participants as a share of your loyalty customers."
+      }
+    },
+    "insights": {
+      "title": "Insights",
+      "description": "How your Community posts perform, from events the platform recorded itself.",
+      "unavailableTitle": "Insights could not be loaded right now. Try again shortly.",
+      "forbidden": "You can see Community, but your role cannot view insights.",
+      "rangeLabel": "Period",
+      "range": "Last {days} days",
+      "period": "{from} to {to} (UTC days)",
+      "suppressedShort": "Hidden: small group",
+      "suppressed": "Hidden to protect privacy: figures from fewer than {min} customers are never shown.",
+      "metrics": {
+        "impressions": {
+          "label": "Post impressions",
+          "hint": "Times your posts were shown to signed-in customers (once per customer, post and day)."
+        },
+        "reach": {
+          "label": "Unique reach",
+          "hint": "Different customers who were shown your posts."
+        },
+        "engagements": {
+          "label": "Link opens",
+          "hint": "Times customers opened a link in your posts (once per customer, post and day)."
+        },
+        "newFollowers": {
+          "label": "New followers",
+          "hint": "Customers who chose to follow your business in this period."
+        },
+        "followers": {
+          "label": "Followers now",
+          "hint": "Customers currently following your business."
+        }
+      },
+      "postsTitle": "Your recent posts",
+      "postsEmpty": "No published posts yet.",
+      "notMeasuredTitle": "Not measured yet",
+      "notMeasured": {
+        "visits": "Business profile visits: customers have no profile page to visit yet, so none are counted.",
+        "attribution": "Loyalty enrollment and acquisition attribution: no attribution model has been approved, so no conversion figure is shown."
+      },
+      "privacy": "You never see which customers were reached, followed or opened a link. Figures cover posts shown in the Community Feed only."
+    },
+    "states": {
+      "loading": "Loading Community…",
+      "error": "This section could not be loaded. Try again later."
+    },
     "posts": {
       "title": "My Posts",
       "description": "Draft updates for your customers. Every post is reviewed by Tentaship before it can appear in Community.",
