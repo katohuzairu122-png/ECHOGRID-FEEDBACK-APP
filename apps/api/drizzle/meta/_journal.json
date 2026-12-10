@@ -1093,6 +1093,13 @@
       "when": 1796874416429,
       "tag": "0155_legal_center_governance",
       "breakpoints": true
+    },
+    {
+      "idx": 156,
+      "version": "7",
+      "when": 1796903719420,
+      "tag": "0156_legal_acceptance_purposes",
+      "breakpoints": true
     }
   ]
 }

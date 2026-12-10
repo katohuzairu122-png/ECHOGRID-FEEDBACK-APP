@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Mga Pamantayan ng Komunidad",
   "legal.footer.business": "Mga Tuntunin para sa Negosyo",
   "legal.footer.contact": "Legal na Kontak",
-  "legal.interimLink": "Umiiral na pansamantalang pahina (hindi bahagi ng naaprubahang legal na hanay)"
+  "legal.interimLink": "Umiiral na pansamantalang pahina (hindi bahagi ng naaprubahang legal na hanay)",
+  "legal.acceptance.termsLabel": "Tinatanggap ko ang <terms>Mga Tuntunin ng Serbisyo</terms> (bersyon {version}).",
+  "legal.acceptance.privacyLabel": "Ipinaliliwanag ng <privacy>Patakaran sa Privacy</privacy> (bersyon {version}) kung paano pinangangasiwaan ang iyong impormasyon. Pakibasa ito bago magpatuloy.",
+  "legal.acceptance.marketingLabel": "Padalhan ako ng balita at alok mula sa Tentaship. Opsyonal ito at maaari mo itong baguhin anumang oras.",
+  "legal.acceptance.errors.required": "Tanggapin ang Mga Tuntunin ng Serbisyo para magpatuloy.",
+  "legal.acceptance.errors.stale": "Na-update ang aming mga legal na dokumento. Suriin ang kasalukuyang mga bersyon at subukang muli.",
+  "legal.acceptance.errors.unavailable": "Hindi namin nai-save ang iyong pagtanggap. Walang naitala. Subukang muli maya-maya.",
+  "legal.acceptance.reaccept.title": "Suriin ang aming kasalukuyang mga tuntunin",
+  "legal.acceptance.reaccept.intro": "Para magpatuloy sa paggamit ng iyong account, pakisuri at tanggapin ang kasalukuyang Mga Tuntunin ng Serbisyo.",
+  "legal.acceptance.reaccept.submit": "Tanggapin at magpatuloy",
+  "legal.acceptance.reaccept.pending": "Sine-save…",
+  "legal.acceptance.reaccept.signOut": "Mag-sign out"
 }

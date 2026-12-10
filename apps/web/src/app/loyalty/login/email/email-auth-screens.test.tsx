@@ -10,6 +10,11 @@ const h = vi.hoisted(() => ({
   notFound: vi.fn(() => {
     throw new Error('NOT_FOUND');
   }),
+  requirements: vi.fn(async () => null as unknown),
+}));
+vi.mock('@/lib/legal/legal-acceptance-api', () => ({
+  loadAcceptanceRequirements: h.requirements,
+  legalLocale: async () => 'en',
 }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/actions/customer-email-auth', () => ({
@@ -250,5 +255,47 @@ describe('SignupRequestForm password minimum (configured, approved 8)', () => {
       props: { minLength?: number };
     };
     expect(without.props.minLength).toBeUndefined();
+  });
+
+  // ---- LEGAL-CENTER-01D ----
+  const version = (slug: string, versionNo: number, versionId: string) => ({
+    slug, versionId, versionNo, locale: 'en', jurisdiction: 'GLOBAL', title: 'SYNTHETIC', effectiveDate: '2027-01-01', contentDigest: 'a'.repeat(64),
+  });
+  const active = {
+    active: true,
+    terms: version('terms-of-service', 3, '141664f8-1ef4-4872-b445-fca151ba65aa'),
+    privacy: version('privacy-policy', 2, '241664f8-1ef4-4872-b445-fca151ba65aa'),
+  };
+  it('LC-01D: with acceptance inactive the form keeps its existing notice and sends no legal fields', () => {
+    const { container } = render(<SignupRequestForm next="/loyalty/dashboard" acceptance={null} />);
+    expect(screen.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '/terms');
+    expect(container.querySelector('input[name="acceptTerms"]')).toBeNull();
+    expect(container.querySelector('input[name="termsVersionId"]')).toBeNull();
+  });
+  it('LC-01D: with acceptance active it shows separate Terms (required), Privacy (link only) and unchecked optional marketing', () => {
+    const { container } = render(<SignupRequestForm next="/loyalty/dashboard" acceptance={active as never} legalLocale="en" />);
+    const terms = screen.getByRole('checkbox', { name: /Terms of Service/ });
+    expect(terms).toBeRequired();
+    expect(terms).not.toBeChecked();
+    const marketing = screen.getByRole('checkbox', { name: /news and offers/ });
+    expect(marketing).not.toBeRequired();
+    expect(marketing).not.toBeChecked();
+    // Privacy is presented with a link to the exact version, never as a checkbox.
+    expect(screen.getAllByRole('checkbox')).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', `/legal/privacy-policy/versions/${active.privacy.versionId}`);
+    expect(screen.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', `/legal/terms-of-service/versions/${active.terms.versionId}`);
+    expect(container.querySelector('input[name="termsVersionId"]')).toHaveValue(active.terms.versionId);
+    expect(container.querySelector('input[name="privacyVersionId"]')).toHaveValue(active.privacy.versionId);
+    expect(container.querySelector('input[name="legalLocale"]')).toHaveValue('en');
+    expect(screen.queryByText(/Please review the/)).not.toBeInTheDocument();
+  });
+  it('LC-01D: the page passes the API requirements through, and nothing when there are none', async () => {
+    h.requirements.mockResolvedValueOnce(active);
+    const withLegal = (await SignupPage({ searchParams: Promise.resolve({}) })) as { props: { acceptance: unknown; legalLocale: string } };
+    expect(withLegal.props.acceptance).toEqual(active);
+    expect(withLegal.props.legalLocale).toBe('en');
+    h.requirements.mockResolvedValueOnce(null);
+    const without = (await SignupPage({ searchParams: Promise.resolve({}) })) as { props: { acceptance: unknown } };
+    expect(without.props.acceptance).toBeNull();
   });
 });

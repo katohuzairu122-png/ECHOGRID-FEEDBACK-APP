@@ -11,6 +11,8 @@ import { checkPasswordPolicy, normalizePassword, type PasswordPolicyConfig } fro
 import { sealPendingRegistration, unsealPendingRegistration } from './customer-registration-seal';
 import { logRegistrationDelivery } from './customer-email-auth.diagnostics';
 import { EmailProviderHttpError } from '../notifications/email.service';
+import { LegalAcceptanceService, type LegalAcceptanceInput } from '../legal/legal-acceptance.service';
+import type { LegalLocale } from '../db/schema';
 
 const purpose = 'email_registration';
 
@@ -28,13 +30,17 @@ export function createEmailRegistrationService(config: {
   passwordPolicy: PasswordPolicyConfig;
   hasher: Pbkdf2Worker;
   deliver: RegistrationProofDelivery;
+  /** LEGAL-CENTER-01D gate (`LEGAL_ACCEPTANCE_ENABLED`). Off by default: registration then behaves exactly as before. */
+  legalAcceptanceEnabled?: boolean;
   now?: () => Date;
 }) {
   const now = config.now ?? (() => new Date());
   const keyForIdentifier = (value: string) => customerChallengeDigest({
     secret: config.hmacSecret, purpose, field: 'subject', value,
   });
-  const requestProof = async (address: string, next?: string, signup?: { name: string; password: string }) => {
+  const legalService = () => new LegalAcceptanceService(config.db, { enabled: config.legalAcceptanceEnabled === true });
+  const validateLegal = (input: LegalAcceptanceInput | undefined, locale: LegalLocale) => legalService().validate(input, locale);
+  const requestProof = async (address: string, next?: string, signup?: { name: string; password: string; legal?: LegalAcceptanceInput | undefined; locale?: LegalLocale | undefined }) => {
     const email = normalizeLoginEmail(address);
     if (!email || typeof config.deliver !== 'function') return;
     const subjectDigest = await keyForIdentifier(email);
@@ -49,9 +55,11 @@ export function createEmailRegistrationService(config: {
       if (!name || name.length > 120 || !checkPasswordPolicy(signup.password, { phone: null }, config.passwordPolicy).ok) return;
       // PBKDF2 happens before taking the advisory lock or opening a transaction.
       const passwordHash = await config.hasher.hash(normalizePassword(signup.password), PASSWORD_ITERATIONS);
+      // Rejects (LEGAL_ACCEPTANCE_REQUIRED / LEGAL_VERSION_STALE) when the gate is on and published texts exist but were not accepted.
+      const legal = await validateLegal(signup.legal, signup.locale ?? 'en');
       registrationSealedData = await sealPendingRegistration({
         secret: config.hmacSecret, subjectDigest, proofDigest,
-        record: { email, name, passwordHash },
+        record: { email, name, passwordHash, ...(legal ? { legal } : {}) },
       });
     }
     const challengeId = await config.db.transaction(async (tx) => {
@@ -97,6 +105,7 @@ export function createEmailRegistrationService(config: {
   return {
     keyForIdentifier,
     requestProof,
+    validateLegal,
     completeRegistration: async (input: {
       email?: string | undefined; challengeId: string; proof: string; name?: string | undefined; password?: string | undefined; phone?: string | undefined;
     }) => {
@@ -133,7 +142,7 @@ export function createEmailRegistrationService(config: {
         return completeEmailRegistration({
           db: config.db, hmacSecret: config.hmacSecret, challengeId: input.challengeId,
           email: sealed.email, name: sealed.name, proof: input.proof,
-          passwordHash: sealed.passwordHash, now: now(),
+          passwordHash: sealed.passwordHash, legal: sealed.legal, now: now(),
         });
       }
 

@@ -1,6 +1,7 @@
 import type { PasswordLoginResult } from './customer-password-auth.service';
 import { describe, expect, it, vi } from 'vitest';
 import { CustomerAuthError } from './customer-auth.service';
+import { AppError } from '../lib/errors';
 import {
   createIsolatedCustomerEmailAuthRoutes,
   customerEmailAuthRoutes,
@@ -293,5 +294,36 @@ describe('legacy phone OTP upgrade HTTP boundaries', () => {
       email: address, challengeId: completion.challengeId, proof: completion.proof, password: completion.password,
     }, 'old-bearer'))).status).toBe(401);
     expect(completeLink).not.toHaveBeenCalled();
+  });
+
+  it('LEGAL-CENTER-01D: surfaces a missing or stale legal acceptance before the non-enumerating 202, and passes valid ids through', async () => {
+    const terms = '141664f8-1ef4-4872-b445-fca151ba65aa';
+    const privacy = '241664f8-1ef4-4872-b445-fca151ba65aa';
+    const signup = { email: address, name: 'Synthetic Customer', password: 'synthetic-password' };
+    const { routes, requestProof, resolveTrustedSource, limit, completeRegistration, login, changePassword, transportSession } = setup();
+    const validateLegal = vi.fn(async () => null as never);
+    const gated = createIsolatedCustomerEmailAuthRoutes({
+      resolveTrustedSource, limit, requestProof, completeRegistration, login, changePassword, transportSession,
+      keyForIdentifier: async () => 'opaque-email', validateLegal,
+    });
+    // Without a gate-aware dependency the request is unchanged (still 202).
+    expect((await routes.request(post('register/request', signup))).status).toBe(202);
+    // Required.
+    validateLegal.mockRejectedValueOnce(new AppError('required', 422, 'LEGAL_ACCEPTANCE_REQUIRED'));
+    let response = await gated.request(post('register/request', signup));
+    expect(response.status).toBe(422);
+    expect(await response.json()).toMatchObject({ code: 'LEGAL_ACCEPTANCE_REQUIRED' });
+    // Stale.
+    validateLegal.mockRejectedValueOnce(new AppError('stale', 409, 'LEGAL_VERSION_STALE'));
+    response = await gated.request(post('register/request', { ...signup, legalAcceptance: { termsVersionId: terms, privacyVersionId: privacy, marketing: false } }));
+    expect(response.status).toBe(409);
+    expect(requestProof).toHaveBeenCalledTimes(1); // only the ungated call above ever reached delivery
+    // Accepted: ids and the (unchecked-by-default) marketing flag reach the signup, with the locale.
+    response = await gated.request(post('register/request', { ...signup, locale: 'fr', legalAcceptance: { termsVersionId: terms, privacyVersionId: privacy, marketing: false } }));
+    expect(response.status).toBe(202);
+    expect(validateLegal).toHaveBeenLastCalledWith({ termsVersionId: terms, privacyVersionId: privacy, marketing: false }, 'fr');
+    // Malformed acceptance bodies are rejected like any other bad request.
+    expect((await gated.request(post('register/request', { ...signup, legalAcceptance: { termsVersionId: 'nope', privacyVersionId: privacy, marketing: false } }))).status).toBe(400);
+    expect((await gated.request(post('register/request', { ...signup, legalAcceptance: { termsVersionId: terms, privacyVersionId: privacy } }))).status).toBe(400);
   });
 });

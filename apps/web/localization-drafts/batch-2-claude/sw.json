@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Viwango vya Jumuiya",
   "legal.footer.business": "Masharti ya Biashara",
   "legal.footer.contact": "Mawasiliano ya Kisheria",
-  "legal.interimLink": "Ukurasa wa muda uliopo (si sehemu ya nyaraka za kisheria zilizoidhinishwa)"
+  "legal.interimLink": "Ukurasa wa muda uliopo (si sehemu ya nyaraka za kisheria zilizoidhinishwa)",
+  "legal.acceptance.termsLabel": "Ninakubali <terms>Masharti ya Huduma</terms> (toleo {version}).",
+  "legal.acceptance.privacyLabel": "<privacy>Sera ya Faragha</privacy> (toleo {version}) inaeleza jinsi taarifa zako zinavyoshughulikiwa. Tafadhali isome kabla ya kuendelea.",
+  "legal.acceptance.marketingLabel": "Nitumie habari na ofa kutoka Tentaship. Ni hiari, na unaweza kubadilisha hili wakati wowote.",
+  "legal.acceptance.errors.required": "Kubali Masharti ya Huduma ili kuendelea.",
+  "legal.acceptance.errors.stale": "Nyaraka zetu za kisheria zimesasishwa. Kagua matoleo ya sasa kisha ujaribu tena.",
+  "legal.acceptance.errors.unavailable": "Hatukuweza kuhifadhi kukubali kwako. Hakuna kilichorekodiwa. Jaribu tena baada ya muda mfupi.",
+  "legal.acceptance.reaccept.title": "Kagua masharti yetu ya sasa",
+  "legal.acceptance.reaccept.intro": "Ili kuendelea kutumia akaunti yako, tafadhali kagua na ukubali Masharti ya Huduma ya sasa.",
+  "legal.acceptance.reaccept.submit": "Kubali na uendelee",
+  "legal.acceptance.reaccept.pending": "Inahifadhi…",
+  "legal.acceptance.reaccept.signOut": "Toka"
 }

@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Padrões da Comunidade",
   "legal.footer.business": "Termos Empresariais",
   "legal.footer.contact": "Contacto Jurídico",
-  "legal.interimLink": "Página provisória existente (não faz parte dos documentos jurídicos aprovados)"
+  "legal.interimLink": "Página provisória existente (não faz parte dos documentos jurídicos aprovados)",
+  "legal.acceptance.termsLabel": "Aceito os <terms>Termos de Serviço</terms> (versão {version}).",
+  "legal.acceptance.privacyLabel": "A <privacy>Política de Privacidade</privacy> (versão {version}) explica como as suas informações são tratadas. Leia-a antes de continuar.",
+  "legal.acceptance.marketingLabel": "Enviem-me novidades e ofertas da Tentaship. É opcional e pode alterar isto a qualquer momento.",
+  "legal.acceptance.errors.required": "Aceite os Termos de Serviço para continuar.",
+  "legal.acceptance.errors.stale": "Os nossos documentos legais foram atualizados. Reveja as versões atuais e tente novamente.",
+  "legal.acceptance.errors.unavailable": "Não foi possível guardar a sua aceitação. Nada foi registado. Tente novamente em breve.",
+  "legal.acceptance.reaccept.title": "Reveja os nossos termos atuais",
+  "legal.acceptance.reaccept.intro": "Para continuar a usar a sua conta, reveja e aceite os Termos de Serviço atuais.",
+  "legal.acceptance.reaccept.submit": "Aceitar e continuar",
+  "legal.acceptance.reaccept.pending": "A guardar…",
+  "legal.acceptance.reaccept.signOut": "Terminar sessão"
 }

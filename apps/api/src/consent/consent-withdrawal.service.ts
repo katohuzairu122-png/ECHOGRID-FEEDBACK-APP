@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import { customers } from '../db/schema';
 import { CommunityMembershipService } from '../community/community-membership.service';
 import type { Database } from '../db/client';
+import { AppError } from '../lib/errors';
 import { createRepositories } from '../repositories';
 import {
   endActiveMembership,
@@ -31,6 +32,12 @@ export class ConsentWithdrawalService {
     // to; the revoke below re-checks that the grant is still active.
     const grant = await createRepositories(this.db).consentGrants.findOwned(grantId, customerId);
     if (!grant) return false;
+
+    // LEGAL-CENTER-01D: the Terms acceptance and the Privacy presentation are evidence of what was shown and accepted, not
+    // consents that can be switched off here (closing the account is the way out). Optional platform marketing withdraws like any other.
+    if (grant.purpose === 'terms_acceptance' || grant.purpose === 'privacy_notice_presented') {
+      throw new AppError('This record cannot be withdrawn here.', 409, 'CONSENT_NOT_WITHDRAWABLE');
+    }
 
     if (grant.purpose === 'community_membership') {
       return this.db.transaction(async (tx) => {

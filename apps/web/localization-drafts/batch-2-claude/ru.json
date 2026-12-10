@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Стандарты сообщества",
   "legal.footer.business": "Условия для бизнеса",
   "legal.footer.contact": "Юридический контакт",
-  "legal.interimLink": "Действующая временная страница (не входит в утверждённый набор юридических документов)"
+  "legal.interimLink": "Действующая временная страница (не входит в утверждённый набор юридических документов)",
+  "legal.acceptance.termsLabel": "Я принимаю <terms>Условия использования</terms> (версия {version}).",
+  "legal.acceptance.privacyLabel": "<privacy>Политика конфиденциальности</privacy> (версия {version}) объясняет, как обрабатываются ваши данные. Прочитайте её, прежде чем продолжить.",
+  "legal.acceptance.marketingLabel": "Присылайте мне новости и предложения Tentaship. Это необязательно, и вы можете изменить выбор в любое время.",
+  "legal.acceptance.errors.required": "Примите Условия использования, чтобы продолжить.",
+  "legal.acceptance.errors.stale": "Наши юридические документы обновлены. Ознакомьтесь с текущими версиями и повторите попытку.",
+  "legal.acceptance.errors.unavailable": "Не удалось сохранить ваше согласие. Ничего не записано. Повторите попытку чуть позже.",
+  "legal.acceptance.reaccept.title": "Ознакомьтесь с нашими текущими условиями",
+  "legal.acceptance.reaccept.intro": "Чтобы продолжить пользоваться учётной записью, ознакомьтесь с текущими Условиями использования и примите их.",
+  "legal.acceptance.reaccept.submit": "Принять и продолжить",
+  "legal.acceptance.reaccept.pending": "Сохранение…",
+  "legal.acceptance.reaccept.signOut": "Выйти"
 }

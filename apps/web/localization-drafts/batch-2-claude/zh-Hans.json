@@ -1413,5 +1413,16 @@
   "legal.footer.community": "社区准则",
   "legal.footer.business": "企业条款",
   "legal.footer.contact": "法律联系方式",
-  "legal.interimLink": "现有临时页面（不属于经批准的法律文件）"
+  "legal.interimLink": "现有临时页面（不属于经批准的法律文件）",
+  "legal.acceptance.termsLabel": "我接受<terms>服务条款</terms>（版本 {version}）。",
+  "legal.acceptance.privacyLabel": "<privacy>隐私政策</privacy>（版本 {version}）说明了您的信息将如何被处理。继续之前请先阅读。",
+  "legal.acceptance.marketingLabel": "向我发送 Tentaship 的资讯和优惠。此项为可选，您可以随时更改。",
+  "legal.acceptance.errors.required": "请接受服务条款以继续。",
+  "legal.acceptance.errors.stale": "我们的法律文件已更新。请查看当前版本后重试。",
+  "legal.acceptance.errors.unavailable": "无法保存您的接受记录。未记录任何内容。请稍后重试。",
+  "legal.acceptance.reaccept.title": "请查看我们当前的条款",
+  "legal.acceptance.reaccept.intro": "要继续使用您的账户，请查看并接受当前的服务条款。",
+  "legal.acceptance.reaccept.submit": "接受并继续",
+  "legal.acceptance.reaccept.pending": "正在保存…",
+  "legal.acceptance.reaccept.signOut": "退出登录"
 }

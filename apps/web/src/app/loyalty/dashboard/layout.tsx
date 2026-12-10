@@ -10,6 +10,7 @@ import { isCustomerDeletionWebEnabled } from '@/lib/customer-deletion-config';
 import { getCustomerDeletionStatus } from '@/lib/actions/customer-deletion';
 import { loadGlobalProfile } from '@/lib/global-profile-server';
 import { SignedInAs } from '@/components/profile/signed-in-as';
+import { loadCustomerAcceptanceStatus } from '@/lib/legal/legal-acceptance-api';
 
 /** Customer counterpart to app/dashboard/layout.tsx -- same defense-in-depth
  * shape (middleware already scopes /loyalty as public, so this layout is
@@ -25,6 +26,10 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     const deletion = await getCustomerDeletionStatus();
     if (deletion.status === 'pending') redirect('/loyalty/deletion/pending');
   }
+
+  // LEGAL-CENTER-01D: only when the acceptance gate is on; fails open on an error and sends the customer to review the current texts otherwise.
+  const acceptance = await loadCustomerAcceptanceStatus('/loyalty/dashboard');
+  if (acceptance?.required) redirect('/loyalty/accept-terms');
 
   const t = await getTranslations('loyalty.customer.shell');
   const messages = await getTranslations('loyalty.customer.messages');

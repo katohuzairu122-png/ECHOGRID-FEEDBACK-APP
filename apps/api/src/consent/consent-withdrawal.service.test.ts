@@ -174,4 +174,15 @@ describe('ConsentWithdrawalService.revoke', () => {
 
     await expect(service().revoke(GRANT, CUSTOMER)).rejects.toThrow('database unavailable');
   });
+
+  it('LC-01D: the Terms acceptance and Privacy presentation are evidence and cannot be withdrawn here; platform marketing can', async () => {
+    for (const purpose of ['terms_acceptance', 'privacy_notice_presented']) {
+      mocks.findOwned.mockResolvedValueOnce({ id: GRANT, customerId: CUSTOMER, businessId: null, purpose, status: 'active' });
+      await expect(service().revoke(GRANT, CUSTOMER)).rejects.toMatchObject({ code: 'CONSENT_NOT_WITHDRAWABLE', status: 409 });
+    }
+    expect(mocks.revoke).not.toHaveBeenCalled();
+    mocks.findOwned.mockResolvedValueOnce({ id: GRANT, customerId: CUSTOMER, businessId: null, purpose: 'platform_marketing', status: 'active' });
+    mocks.revoke.mockResolvedValueOnce(true);
+    expect(await service().revoke(GRANT, CUSTOMER)).toBe(true);
+  });
 });

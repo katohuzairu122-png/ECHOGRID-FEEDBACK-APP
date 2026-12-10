@@ -3,11 +3,14 @@ import { SignupRequestForm } from './signup-request-form';
 import { safeCustomerAuthPath } from '@/lib/safe-redirect';
 import { isCustomerEmailAuthWebEnabled } from '@/lib/customer-email-auth-client';
 import { getCustomerPasswordMinLength } from '@/lib/customer-password-policy';
+import { loadAcceptanceRequirements, legalLocale } from '@/lib/legal/legal-acceptance-api';
 
 export const dynamic = 'force-dynamic';
 
 export default async function CustomerSignupPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   if (!isCustomerEmailAuthWebEnabled()) notFound();
   const { next } = await searchParams;
-  return <SignupRequestForm next={safeCustomerAuthPath(next)} minLength={getCustomerPasswordMinLength() ?? undefined} />;
+  // LEGAL-CENTER-01D: null (gate off, nothing published, or any failure) keeps the form exactly as it was.
+  const [acceptance, locale] = await Promise.all([loadAcceptanceRequirements(), legalLocale()]);
+  return <SignupRequestForm next={safeCustomerAuthPath(next)} minLength={getCustomerPasswordMinLength() ?? undefined} acceptance={acceptance} legalLocale={locale} />;
 }

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1483,
+  "sourceKeysInNamespaces": 1494,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,14 +35,14 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1415,
+  "inScope": 1426,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 256,
-    "b6-legal": 58
+    "b6-legal": 69
   },
   "keys": [
     {
@@ -6829,6 +6829,61 @@
       "key": "platform.verification.updated",
       "namespace": "platform",
       "batch": "b5-platform"
+    },
+    {
+      "key": "legal.acceptance.errors.required",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.errors.stale",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.errors.unavailable",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.marketingLabel",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.privacyLabel",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.reaccept.intro",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.reaccept.pending",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.reaccept.signOut",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.reaccept.submit",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.reaccept.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.acceptance.termsLabel",
+      "namespace": "legal",
+      "batch": "b6-legal"
     },
     {
       "key": "legal.backToCenter",

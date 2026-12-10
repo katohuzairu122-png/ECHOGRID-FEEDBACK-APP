@@ -64,5 +64,22 @@
     "business": "Conditions entreprises",
     "contact": "Contact juridique"
   },
-  "interimLink": "Page provisoire existante (ne fait pas partie des documents juridiques approuvés)"
+  "interimLink": "Page provisoire existante (ne fait pas partie des documents juridiques approuvés)",
+  "acceptance": {
+    "termsLabel": "J’accepte les <terms>Conditions d’utilisation</terms> (version {version}).",
+    "privacyLabel": "La <privacy>Politique de confidentialité</privacy> (version {version}) explique comment vos informations sont traitées. Veuillez la lire avant de continuer.",
+    "marketingLabel": "Envoyez-moi les actualités et les offres de Tentaship. Facultatif, vous pouvez modifier ce choix à tout moment.",
+    "errors": {
+      "required": "Acceptez les Conditions d’utilisation pour continuer.",
+      "stale": "Nos documents juridiques ont été mis à jour. Consultez les versions actuelles et réessayez.",
+      "unavailable": "Votre acceptation n’a pas pu être enregistrée. Rien n’a été enregistré. Réessayez dans un instant."
+    },
+    "reaccept": {
+      "title": "Consultez nos conditions actuelles",
+      "intro": "Pour continuer à utiliser votre compte, veuillez consulter et accepter les Conditions d’utilisation actuelles.",
+      "submit": "Accepter et continuer",
+      "pending": "Enregistrement…",
+      "signOut": "Se déconnecter"
+    }
+  }
 }

@@ -64,5 +64,22 @@
     "business": "Business Terms",
     "contact": "Legal Contact"
   },
-  "interimLink": "Existing interim page (not part of the approved legal set)"
+  "interimLink": "Existing interim page (not part of the approved legal set)",
+  "acceptance": {
+    "termsLabel": "I accept the <terms>Terms of Service</terms> (version {version}).",
+    "privacyLabel": "The <privacy>Privacy Policy</privacy> (version {version}) explains how your information is handled. Please read it before you continue.",
+    "marketingLabel": "Send me news and offers from Tentaship. Optional, and you can change this at any time.",
+    "errors": {
+      "required": "Accept the Terms of Service to continue.",
+      "stale": "Our legal documents were updated. Review the current versions and try again.",
+      "unavailable": "We could not save your acceptance. Nothing was recorded. Try again shortly."
+    },
+    "reaccept": {
+      "title": "Review our current terms",
+      "intro": "To keep using your account, please review and accept the current Terms of Service.",
+      "submit": "Accept and continue",
+      "pending": "Saving…",
+      "signOut": "Sign out"
+    }
+  }
 }

@@ -15,7 +15,9 @@ import { logEmailAuthWebUnavailable, type EmailAuthWebAction } from '@/lib/custo
  * "sent". Credentials returned by the API go straight into HttpOnly host-only cookies and never into a response body.
  */
 export type EmailAuthErrorCode =
-  | 'invalid_input' | 'invalid_credentials' | 'invalid_proof' | 'password_too_short' | 'password_mismatch' | 'rate_limited' | 'unavailable';
+  | 'invalid_input' | 'invalid_credentials' | 'invalid_proof' | 'password_too_short' | 'password_mismatch' | 'rate_limited' | 'unavailable'
+  // LEGAL-CENTER-01D: only when the server-side acceptance gate is on and Terms/Privacy are published.
+  | 'legal_required' | 'legal_stale';
 
 export interface EmailAuthState {
   error?: EmailAuthErrorCode;
@@ -56,14 +58,27 @@ export async function requestEmailRegistrationAction(_prev: EmailAuthState, form
   // The API only accepts customer destinations (/loyalty/...); a staff destination such as /dashboard (carried over from a business
   // login link) would be rejected with 400 and show a generic "check the details" error, so fall back to the customer home.
   const next = safeCustomerAuthPath(formData.get('next'));
+  // LEGAL-CENTER-01D: present only when the form showed the acceptance controls. The API re-validates the ids; a form that
+  // did not show them (gate off) sends nothing and registration is unchanged.
+  const termsVersionId = text(formData, 'termsVersionId');
+  const privacyVersionId = text(formData, 'privacyVersionId');
+  const legalLocale = text(formData, 'legalLocale');
+  const hasLegal = termsVersionId !== '' || privacyVersionId !== '';
+  if (hasLegal && formData.get('acceptTerms') !== 'on') return { error: 'legal_required' };
   try {
     // Transmit signup fields only to the attribution-protected API. The API hashes and
     // encrypts them before emailing the confirmation; no raw password is persisted.
     const reply = await callCustomerAuthApi('/customer-auth/email/register/request', {
-      body: { email, name, password, next },
+      body: {
+        email, name, password, next,
+        ...(hasLegal ? {
+          legalAcceptance: { termsVersionId, privacyVersionId, marketing: formData.get('marketingOptIn') === 'on' },
+          ...(legalLocale ? { locale: legalLocale } : {}),
+        } : {}),
+      },
     });
     if (reply.status === 202) return { sent: true };
-    return { error: unmappedLogged(codeFor(reply.status, {}), 'register_request', reply.status) };
+    return { error: unmappedLogged(codeFor(reply.status, { 422: 'legal_required', 409: 'legal_stale' }), 'register_request', reply.status) };
   } catch (error) {
     logEmailAuthWebUnavailable('api_fetch_failed', { action: 'register_request', error });
     return { error: 'unavailable' };
