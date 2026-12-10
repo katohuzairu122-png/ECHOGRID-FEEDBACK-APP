@@ -221,6 +221,7 @@ export class LegalDocumentService {
     const rows = await this.db.select({
       slug: legalDocuments.slug, locale: legalDocumentVersions.locale, jurisdiction: legalDocumentVersions.jurisdiction,
       versionNo: legalDocumentVersions.versionNo, effectiveDate: legalDocumentVersions.effectiveDate, publishedAt: legalDocumentVersions.publishedAt,
+      translationStatus: legalDocumentVersions.translationStatus,
     }).from(legalDocuments).leftJoin(legalDocumentVersions, and(
       eq(legalDocumentVersions.documentId, legalDocuments.id), eq(legalDocumentVersions.status, 'published'),
     ));
@@ -228,6 +229,7 @@ export class LegalDocumentService {
       slug,
       published: rows.filter((r) => r.slug === slug && r.locale !== null).map((r) => ({
         locale: r.locale, jurisdiction: r.jurisdiction, versionNo: r.versionNo, effectiveDate: r.effectiveDate, publishedAt: r.publishedAt?.toISOString() ?? null,
+        translationStatus: r.translationStatus,
       })),
     }));
   }

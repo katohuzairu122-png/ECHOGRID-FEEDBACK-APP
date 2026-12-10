@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Маркетинг компании ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Разрешение программы лояльности",
   "legal.privacyCenter.history.purposes.community_membership": "Членство в Сообществе",
-  "legal.privacyCenter.history.purposes.survey_participation": "Участие в исследовании"
+  "legal.privacyCenter.history.purposes.survey_participation": "Участие в исследовании",
+  "legal.translations.title": "Языки",
+  "legal.translations.note": "В качестве юридического текста показывается только перевод с зафиксированным одобрением. Если его нет, применяется английский текст.",
+  "legal.translations.governing": "Основной текст",
+  "legal.translations.approved": "Доступен одобренный перевод",
+  "legal.translations.notApproved": "Одобренного перевода нет. Применяется английский текст.",
+  "legal.context.communityStandards": "Прочитайте стандарты Сообщества, применимые к публикациям",
+  "legal.context.privacy": "Как используются ваши ответы: Политика конфиденциальности"
 }

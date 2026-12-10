@@ -160,6 +160,9 @@ describe.skipIf(!process.env.DATABASE_URL)('legal document governance (integrati
     expect(published.governingLocale).toBe('en');
     expect((await service.getPublished('terms-of-service', 'en', j))).toBeNull();
     expect((await service.getPublished('terms-of-service', 'fr', j))?.translationStatus).toBe('approved');
+    // LC-01I: the public index states the approval of every published language.
+    const entry = (await service.listPublicDocuments()).find((d) => d.slug === 'terms-of-service');
+    expect(entry?.published.find((p) => p.locale === 'fr' && p.jurisdiction === j)?.translationStatus).toBe('approved');
   });
 
   it('returns an in-review version to draft with a recorded reason, and only the author may edit drafts', async () => {

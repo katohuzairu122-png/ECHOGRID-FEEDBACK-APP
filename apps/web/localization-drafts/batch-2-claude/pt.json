@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Marketing da empresa ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Permissão de fidelidade",
   "legal.privacyCenter.history.purposes.community_membership": "Participação na Comunidade",
-  "legal.privacyCenter.history.purposes.survey_participation": "Participação em pesquisa"
+  "legal.privacyCenter.history.purposes.survey_participation": "Participação em pesquisa",
+  "legal.translations.title": "Idiomas",
+  "legal.translations.note": "Somente uma tradução com aprovação registrada é exibida como texto jurídico. Quando não há, prevalece o texto em inglês.",
+  "legal.translations.governing": "Texto que prevalece",
+  "legal.translations.approved": "Tradução aprovada disponível",
+  "legal.translations.notApproved": "Sem tradução aprovada. Prevalece o texto em inglês.",
+  "legal.context.communityStandards": "Leia os Padrões da Comunidade que se aplicam às publicações",
+  "legal.context.privacy": "Como suas respostas são usadas: Política de Privacidade"
 }

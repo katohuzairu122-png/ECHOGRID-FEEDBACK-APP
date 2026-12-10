@@ -236,5 +236,16 @@
       "required": "Revisa los detalles del programa antes de unirte.",
       "stale": "Los detalles del programa cambiaron. Revísalos e inténtalo de nuevo."
     }
+  },
+  "translations": {
+    "title": "Idiomas",
+    "note": "Solo se muestra como texto jurídico una traducción con aprobación registrada. Si no existe, prevalece el texto en inglés.",
+    "governing": "Texto que prevalece",
+    "approved": "Traducción aprobada disponible",
+    "notApproved": "Sin traducción aprobada. Prevalece el texto en inglés."
+  },
+  "context": {
+    "communityStandards": "Leer las Normas de la comunidad que se aplican a las publicaciones",
+    "privacy": "Cómo se usan sus respuestas: Política de privacidad"
   }
 }

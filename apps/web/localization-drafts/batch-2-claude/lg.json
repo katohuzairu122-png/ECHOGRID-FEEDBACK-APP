@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Okutunda kwa bizinensi ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Olukusa lw’obwesigwa",
   "legal.privacyCenter.history.purposes.community_membership": "Obammemba bwa Kommyuniti",
-  "legal.privacyCenter.history.purposes.survey_participation": "Okwetaba mu kunoonyereza"
+  "legal.privacyCenter.history.purposes.survey_participation": "Okwetaba mu kunoonyereza",
+  "legal.translations.title": "Ennimi",
+  "legal.translations.note": "Okutaputa kwokka okulina okukkirizibwa okuwandiikiddwa kwe kulagibwa ng’ebiwandiiko by’amateeka. Awatali kwo, ebiwandiiko by’Oluzungu bye bisinga.",
+  "legal.translations.governing": "Ebiwandiiko ebisinga",
+  "legal.translations.approved": "Okutaputa okukkirizibwa kuliwo",
+  "legal.translations.notApproved": "Tewali kutaputa okukkirizibwa. Ebiwandiiko by’Oluzungu bye bisinga.",
+  "legal.context.communityStandards": "Soma Amateeka ga Kommyuniti agakwata ku bubaka",
+  "legal.context.privacy": "Engeri ennyiriza zo gye zikozesebwamu: Enkola y’Obwannannyini"
 }

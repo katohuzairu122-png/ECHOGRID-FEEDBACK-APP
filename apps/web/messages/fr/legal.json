@@ -236,5 +236,16 @@
       "required": "Consultez les détails du programme avant de rejoindre.",
       "stale": "Les détails du programme ont changé. Consultez-les et réessayez."
     }
+  },
+  "translations": {
+    "title": "Langues",
+    "note": "Seule une traduction dont l’approbation est enregistrée est présentée comme texte juridique. À défaut, le texte anglais fait foi.",
+    "governing": "Texte de référence",
+    "approved": "Traduction approuvée disponible",
+    "notApproved": "Aucune traduction approuvée. Le texte anglais fait foi."
+  },
+  "context": {
+    "communityStandards": "Lire les Règles de la communauté applicables aux publications",
+    "privacy": "Utilisation de vos réponses : Politique de confidentialité"
   }
 }

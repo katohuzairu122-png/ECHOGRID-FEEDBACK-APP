@@ -5,7 +5,8 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { LegalShell } from '@/components/legal-center/legal-shell';
 import { LegalDocumentView } from '@/components/legal-center/legal-document-view';
 import { loadLegalIndex, loadPublishedSelection } from '@/lib/legal/legal-center-api';
-import { findLegalDocument, parseJurisdiction } from '@/lib/legal/legal-center';
+import { findLegalDocument, languageStates, parseJurisdiction } from '@/lib/legal/legal-center';
+import { TranslationStatusPanel } from '@/components/legal-center/translation-status-panel';
 import { COMMUNITY_TERMS_SLUG } from '@/lib/legal/community-terms-bridge';
 import { loadCommunityTermsBridge } from '@/lib/legal/community-terms-bridge-api';
 import { B2B_TERMS_SLUG } from '@/lib/legal/business-agreement';
@@ -67,6 +68,7 @@ export default async function LegalDocumentPage({ params, searchParams }: Props)
         historyHref={`/legal/${slug}/history`}
         downloadHref={`/legal/${slug}/versions/${version.versionId}/download`}
       />
+      <TranslationStatusPanel languages={languageStates(entry?.published, version.jurisdiction)} />
       {others.length > 0 ? (
         <p className="mt-4 text-sm text-neutral-600">
           {t('otherVariants')}:{' '}

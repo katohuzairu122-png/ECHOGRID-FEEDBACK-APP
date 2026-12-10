@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Pemasaran bisnis ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Izin loyalitas",
   "legal.privacyCenter.history.purposes.community_membership": "Keanggotaan Komunitas",
-  "legal.privacyCenter.history.purposes.survey_participation": "Partisipasi penelitian"
+  "legal.privacyCenter.history.purposes.survey_participation": "Partisipasi penelitian",
+  "legal.translations.title": "Bahasa",
+  "legal.translations.note": "Hanya terjemahan dengan persetujuan yang tercatat yang ditampilkan sebagai teks hukum. Jika tidak ada, teks bahasa Inggris yang berlaku.",
+  "legal.translations.governing": "Teks yang berlaku",
+  "legal.translations.approved": "Terjemahan yang disetujui tersedia",
+  "legal.translations.notApproved": "Tidak ada terjemahan yang disetujui. Teks bahasa Inggris yang berlaku.",
+  "legal.context.communityStandards": "Baca Standar Komunitas yang berlaku untuk postingan",
+  "legal.context.privacy": "Cara jawaban Anda digunakan: Kebijakan Privasi"
 }

@@ -236,5 +236,16 @@
       "required": "Review the programme details before joining.",
       "stale": "The programme details changed. Review them and try again."
     }
+  },
+  "translations": {
+    "title": "Languages",
+    "note": "Only a translation with a recorded approval is shown as legal text. Where there is none, the English text governs.",
+    "governing": "Governing text",
+    "approved": "Approved translation available",
+    "notApproved": "No approved translation. The English text governs."
+  },
+  "context": {
+    "communityStandards": "Read the Community Standards that apply to posts",
+    "privacy": "How your answers are used: Privacy Policy"
   }
 }

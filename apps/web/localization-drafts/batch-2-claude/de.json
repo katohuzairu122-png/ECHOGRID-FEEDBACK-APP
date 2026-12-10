@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Unternehmens-Marketing ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Treue-Berechtigung",
   "legal.privacyCenter.history.purposes.community_membership": "Community-Mitgliedschaft",
-  "legal.privacyCenter.history.purposes.survey_participation": "Teilnahme an Forschung"
+  "legal.privacyCenter.history.purposes.survey_participation": "Teilnahme an Forschung",
+  "legal.translations.title": "Sprachen",
+  "legal.translations.note": "Nur eine Übersetzung mit erfasster Freigabe wird als Rechtstext angezeigt. Wo es keine gibt, gilt der englische Text.",
+  "legal.translations.governing": "Maßgeblicher Text",
+  "legal.translations.approved": "Freigegebene Übersetzung verfügbar",
+  "legal.translations.notApproved": "Keine freigegebene Übersetzung. Es gilt der englische Text.",
+  "legal.context.communityStandards": "Lesen Sie die für Beiträge geltenden Community-Standards",
+  "legal.context.privacy": "So werden Ihre Antworten verwendet: Datenschutzerklärung"
 }

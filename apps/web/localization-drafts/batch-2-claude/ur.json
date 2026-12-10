@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "کاروباری مارکیٹنگ ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "وفاداری کی اجازت",
   "legal.privacyCenter.history.purposes.community_membership": "کمیونٹی رکنیت",
-  "legal.privacyCenter.history.purposes.survey_participation": "تحقیق میں شرکت"
+  "legal.privacyCenter.history.purposes.survey_participation": "تحقیق میں شرکت",
+  "legal.translations.title": "زبانیں",
+  "legal.translations.note": "صرف وہی ترجمہ قانونی متن کے طور پر دکھایا جاتا ہے جس کی منظوری درج ہو۔ جہاں ایسا نہ ہو وہاں انگریزی متن نافذ ہے۔",
+  "legal.translations.governing": "مستند متن",
+  "legal.translations.approved": "منظور شدہ ترجمہ دستیاب ہے",
+  "legal.translations.notApproved": "کوئی منظور شدہ ترجمہ نہیں۔ انگریزی متن نافذ ہے۔",
+  "legal.context.communityStandards": "پوسٹس پر لاگو کمیونٹی معیارات پڑھیں",
+  "legal.context.privacy": "آپ کے جوابات کیسے استعمال ہوتے ہیں: رازداری کی پالیسی"
 }
