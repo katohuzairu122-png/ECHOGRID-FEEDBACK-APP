@@ -1424,5 +1424,13 @@
   "legal.acceptance.reaccept.intro": "要继续使用您的账户，请查看并接受当前的服务条款。",
   "legal.acceptance.reaccept.submit": "接受并继续",
   "legal.acceptance.reaccept.pending": "正在保存…",
-  "legal.acceptance.reaccept.signOut": "退出登录"
+  "legal.acceptance.reaccept.signOut": "退出登录",
+  "legal.communityTerms.title": "加入社区与法律中心",
+  "legal.communityTerms.noPublished": "此语言的社区条款尚未发布。暂时无法加入社区。",
+  "legal.communityTerms.awaiting": "社区条款已在法律中心发布（版本 {version}），但尚未开放接受。暂时无法加入社区。",
+  "legal.communityTerms.available": "可按社区条款（版本 {version}，自 {date} 起生效）加入。",
+  "legal.communityTerms.identical": "这与法律中心的版本 {version} 文本相同。",
+  "legal.communityTerms.different": "法律中心目前显示的是版本 {version}，并非开放接受的文本。您接受的是加入时所显示的文本。",
+  "legal.communityTerms.notInLegalCenter": "这些条款尚未在法律中心以此语言显示。",
+  "legal.communityTerms.readLegalCenter": "阅读法律中心版本"
 }

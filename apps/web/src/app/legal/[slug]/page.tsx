@@ -6,6 +6,9 @@ import { LegalShell } from '@/components/legal-center/legal-shell';
 import { LegalDocumentView } from '@/components/legal-center/legal-document-view';
 import { loadLegalIndex, loadPublishedSelection } from '@/lib/legal/legal-center-api';
 import { findLegalDocument, parseJurisdiction } from '@/lib/legal/legal-center';
+import { COMMUNITY_TERMS_SLUG } from '@/lib/legal/community-terms-bridge';
+import { loadCommunityTermsBridge } from '@/lib/legal/community-terms-bridge-api';
+import { CommunityTermsBridgeNote } from '@/components/legal-center/community-terms-bridge-note';
 
 export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -27,6 +30,9 @@ export default async function LegalDocumentPage({ params, searchParams }: Props)
   const t = await getTranslations('legal');
   const locale = await getLocale();
   const [selection, index] = await Promise.all([loadPublishedSelection(slug, locale, jurisdiction), loadLegalIndex()]);
+  // LEGAL-CENTER-01F: publishing this document here does not by itself open Community joining; say so accurately.
+  const bridge = slug === COMMUNITY_TERMS_SLUG ? await loadCommunityTermsBridge() : null;
+  const bridgeNote = bridge ? <div className="mt-6"><CommunityTermsBridgeNote status={bridge} /></div> : null;
 
   if (selection.state === 'error') {
     return <LegalShell activeSlug={slug}><h1 className="text-2xl font-bold text-neutral-950">{t(`docs.${doc.key}`)}</h1><p role="status" className="mt-4 rounded-md bg-white p-4 text-neutral-700">{t('loadError')}</p></LegalShell>;
@@ -37,6 +43,7 @@ export default async function LegalDocumentPage({ params, searchParams }: Props)
       <LegalShell activeSlug={slug}>
         <h1 className="text-2xl font-bold text-neutral-950">{t(`docs.${doc.key}`)}</h1>
         <p role="status" className="mt-4 rounded-xl border border-neutral-200 bg-white p-5 text-neutral-800">{t('unavailable')}</p>
+        {bridgeNote}
         {fallback ? <p className="mt-3 text-sm"><Link href={fallback} className="text-brand-700 underline">{t('interimLink')}</Link></p> : null}
         <p className="mt-6 text-sm"><Link href="/legal" className="text-brand-700 underline">{t('backToCenter')}</Link></p>
       </LegalShell>
@@ -65,6 +72,7 @@ export default async function LegalDocumentPage({ params, searchParams }: Props)
           ))}
         </p>
       ) : null}
+      {bridgeNote}
     </LegalShell>
   );
 }

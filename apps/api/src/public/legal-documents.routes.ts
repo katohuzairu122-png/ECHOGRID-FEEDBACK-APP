@@ -7,6 +7,7 @@ import { AppError } from '../lib/errors';
 import { rateLimit } from '../middleware/rate-limit';
 import { LEGAL_DOCUMENT_SLUGS, LEGAL_LOCALES } from '../db/schema/legal-documents';
 import { LegalDocumentService, LEGAL_JURISDICTION_PATTERN } from '../legal/legal-document.service';
+import { CommunityTermsBridgeService } from '../legal/community-terms-bridge.service';
 import { LegalAcceptanceService, isLegalAcceptanceEnabled } from '../legal/legal-acceptance.service';
 
 /**
@@ -47,6 +48,22 @@ publicLegalDocumentRoutes.get('/acceptance-requirements', async (c) => {
   try {
     c.header('Cache-Control', 'no-store');
     return ok(c, await new LegalAcceptanceService(db, { enabled: isLegalAcceptanceEnabled(c.env) }).requirements(locale.data));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
+ * LEGAL-CENTER-01F: whether Community joining is open and how its terms relate to the Legal Center. Read-only and public (it carries no hash,
+ * publication id or approval reference). Registered before `/:slug`.
+ */
+publicLegalDocumentRoutes.get('/community-terms-status', async (c) => {
+  const locale = localeSchema.safeParse(c.req.query('locale') ?? 'en');
+  if (!locale.success) throw new AppError('Invalid locale.', 422, 'LEGAL_CONTENT_INVALID');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new CommunityTermsBridgeService(db).status(locale.data));
   } finally {
     c.executionCtx.waitUntil(close());
   }

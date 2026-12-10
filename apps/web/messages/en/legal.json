@@ -81,5 +81,15 @@
       "pending": "Saving…",
       "signOut": "Sign out"
     }
+  },
+  "communityTerms": {
+    "title": "Community joining and the Legal Center",
+    "noPublished": "The Community terms have not been published for this language yet. Joining the Community is not available.",
+    "awaiting": "The Community terms are published in the Legal Center (version {version}), but they are not yet open for acceptance. Joining the Community is not available yet.",
+    "available": "Joining is open under Community terms version {version}, effective {date}.",
+    "identical": "This is the same text as Legal Center version {version}.",
+    "different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown when you join.",
+    "notInLegalCenter": "These terms are not yet shown in the Legal Center for this language.",
+    "readLegalCenter": "Read the Legal Center version"
   }
 }

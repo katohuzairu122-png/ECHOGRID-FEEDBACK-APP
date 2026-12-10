@@ -1424,5 +1424,13 @@
   "legal.acceptance.reaccept.intro": "Ili kuendelea kutumia akaunti yako, tafadhali kagua na ukubali Masharti ya Huduma ya sasa.",
   "legal.acceptance.reaccept.submit": "Kubali na uendelee",
   "legal.acceptance.reaccept.pending": "Inahifadhi…",
-  "legal.acceptance.reaccept.signOut": "Toka"
+  "legal.acceptance.reaccept.signOut": "Toka",
+  "legal.communityTerms.title": "Kujiunga na Jumuiya na Kituo cha Sheria",
+  "legal.communityTerms.noPublished": "Masharti ya Jumuiya bado hayajachapishwa kwa lugha hii. Kujiunga na Jumuiya hakupatikani.",
+  "legal.communityTerms.awaiting": "Masharti ya Jumuiya yamechapishwa kwenye Kituo cha Sheria (toleo {version}), lakini bado hayajafunguliwa kwa kukubaliwa. Kujiunga na Jumuiya bado hakupatikani.",
+  "legal.communityTerms.available": "Kujiunga kumefunguliwa chini ya masharti ya Jumuiya, toleo {version}, yanayoanza kutumika {date}.",
+  "legal.communityTerms.identical": "Huu ni maandishi yale yale ya toleo {version} la Kituo cha Sheria.",
+  "legal.communityTerms.different": "Kituo cha Sheria kwa sasa kinaonyesha toleo {version}, ambalo si maandishi yaliyofunguliwa kwa kukubaliwa. Maandishi unayokubali ni yale yanayoonyeshwa unapojiunga.",
+  "legal.communityTerms.notInLegalCenter": "Masharti haya bado hayaonyeshwi kwenye Kituo cha Sheria kwa lugha hii.",
+  "legal.communityTerms.readLegalCenter": "Soma toleo la Kituo cha Sheria"
 }

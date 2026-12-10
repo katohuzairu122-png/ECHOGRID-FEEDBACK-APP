@@ -1424,5 +1424,13 @@
   "legal.acceptance.reaccept.intro": "Hesabınızı kullanmaya devam etmek için lütfen güncel Hizmet Şartları’nı inceleyip kabul edin.",
   "legal.acceptance.reaccept.submit": "Kabul et ve devam et",
   "legal.acceptance.reaccept.pending": "Kaydediliyor…",
-  "legal.acceptance.reaccept.signOut": "Oturumu kapat"
+  "legal.acceptance.reaccept.signOut": "Oturumu kapat",
+  "legal.communityTerms.title": "Topluluğa katılım ve Hukuk Merkezi",
+  "legal.communityTerms.noPublished": "Topluluk şartları bu dilde henüz yayımlanmadı. Topluluğa katılım kullanılamıyor.",
+  "legal.communityTerms.awaiting": "Topluluk şartları Hukuk Merkezi'nde yayımlandı (sürüm {version}), ancak henüz kabule açık değil. Topluluğa katılım henüz kullanılamıyor.",
+  "legal.communityTerms.available": "Katılım, Topluluk şartları sürüm {version} (yürürlük tarihi {date}) kapsamında açıktır.",
+  "legal.communityTerms.identical": "Bu, Hukuk Merkezi'nin {version} sürümüyle aynı metindir.",
+  "legal.communityTerms.different": "Hukuk Merkezi şu anda {version} sürümünü gösteriyor; bu, kabule açık metin değil. Kabul ettiğiniz metin, katılırken gösterilen metindir.",
+  "legal.communityTerms.notInLegalCenter": "Bu şartlar bu dil için Hukuk Merkezi'nde henüz gösterilmiyor.",
+  "legal.communityTerms.readLegalCenter": "Hukuk Merkezi sürümünü okuyun"
 }

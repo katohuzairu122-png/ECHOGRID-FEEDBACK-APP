@@ -1424,5 +1424,13 @@
   "legal.acceptance.reaccept.intro": "Чтобы продолжить пользоваться учётной записью, ознакомьтесь с текущими Условиями использования и примите их.",
   "legal.acceptance.reaccept.submit": "Принять и продолжить",
   "legal.acceptance.reaccept.pending": "Сохранение…",
-  "legal.acceptance.reaccept.signOut": "Выйти"
+  "legal.acceptance.reaccept.signOut": "Выйти",
+  "legal.communityTerms.title": "Вступление в Сообщество и Правовой центр",
+  "legal.communityTerms.noPublished": "Условия Сообщества на этом языке ещё не опубликованы. Вступление в Сообщество недоступно.",
+  "legal.communityTerms.awaiting": "Условия Сообщества опубликованы в Правовом центре (версия {version}), но ещё не открыты для принятия. Вступление в Сообщество пока недоступно.",
+  "legal.communityTerms.available": "Вступление открыто на условиях Сообщества, версия {version}, действует с {date}.",
+  "legal.communityTerms.identical": "Это тот же текст, что и в версии {version} Правового центра.",
+  "legal.communityTerms.different": "Правовой центр сейчас показывает версию {version}, которая не является текстом, открытым для принятия. Вы принимаете тот текст, который показан при вступлении.",
+  "legal.communityTerms.notInLegalCenter": "Эти условия пока не отображаются в Правовом центре на этом языке.",
+  "legal.communityTerms.readLegalCenter": "Прочитать версию в Правовом центре"
 }

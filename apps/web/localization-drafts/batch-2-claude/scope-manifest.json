@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1494,
+  "sourceKeysInNamespaces": 1502,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,14 +35,14 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1426,
+  "inScope": 1434,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 256,
-    "b6-legal": 69
+    "b6-legal": 77
   },
   "keys": [
     {
@@ -6897,6 +6897,46 @@
     },
     {
       "key": "legal.centerTitle",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.available",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.awaiting",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.different",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.identical",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.noPublished",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.notInLegalCenter",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.readLegalCenter",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.communityTerms.title",
       "namespace": "legal",
       "batch": "b6-legal"
     },

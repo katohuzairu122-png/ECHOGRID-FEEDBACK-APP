@@ -5,6 +5,8 @@ import { CommunityMembershipControls } from './membership-controls';
 import { CommunityHubView } from './community-hub-view';
 import { getMyBadges } from '@/lib/tentaship-badges';
 import { evaluateMyBadgesAction } from '@/lib/actions/tentaship-badges';
+import { loadCommunityTermsBridge } from '@/lib/legal/community-terms-bridge-api';
+import { CommunityTermsBridgeNote } from '@/components/legal-center/community-terms-bridge-note';
 import { BadgesSection } from '@/components/tentaship-badges/badges-section';
 
 interface CommunityPageProps {
@@ -21,9 +23,13 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
   const parsed = Number(Array.isArray(raw) ? raw[0] : raw);
   const offset = Number.isInteger(parsed) && parsed > 0 && parsed <= 100_000 ? parsed : 0;
   const locale = await getLocale();
-  const [data, phone, offer, badges] = await Promise.all([getCommunityHub(offset), getCommunityPhoneEligibility(), getCommunityTermsOffer(locale), getMyBadges()]);
+  const [data, phone, offer, badges, bridge] = await Promise.all([getCommunityHub(offset), getCommunityPhoneEligibility(), getCommunityTermsOffer(locale), getMyBadges(), loadCommunityTermsBridge()]);
   const controls = data.membership.status === 'ready'
-    ? <CommunityMembershipControls status={data.membership.data.membership?.status ?? 'absent'} phone={phone} offer={offer} /> : undefined;
+    ? <>
+        {/* LEGAL-CENTER-01F: an honest status about the Community terms; it never opens or closes joining (the offer above owns that). */}
+        {bridge ? <CommunityTermsBridgeNote status={bridge} /> : null}
+        <CommunityMembershipControls status={data.membership.data.membership?.status ?? 'absent'} phone={phone} offer={offer} />
+      </> : undefined;
   return (
     <>
       <CommunityHubView data={data} membershipControls={controls} />

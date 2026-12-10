@@ -1424,5 +1424,13 @@
   "legal.acceptance.reaccept.intro": "Para continuar a usar a sua conta, reveja e aceite os Termos de Serviço atuais.",
   "legal.acceptance.reaccept.submit": "Aceitar e continuar",
   "legal.acceptance.reaccept.pending": "A guardar…",
-  "legal.acceptance.reaccept.signOut": "Terminar sessão"
+  "legal.acceptance.reaccept.signOut": "Terminar sessão",
+  "legal.communityTerms.title": "Entrada na Comunidade e o Centro Jurídico",
+  "legal.communityTerms.noPublished": "Os termos da Comunidade ainda não foram publicados neste idioma. A entrada na Comunidade não está disponível.",
+  "legal.communityTerms.awaiting": "Os termos da Comunidade estão publicados no Centro Jurídico (versão {version}), mas ainda não estão abertos para aceitação. A entrada na Comunidade ainda não está disponível.",
+  "legal.communityTerms.available": "A entrada está aberta sob os termos da Comunidade, versão {version}, em vigor desde {date}.",
+  "legal.communityTerms.identical": "Este é o mesmo texto da versão {version} do Centro Jurídico.",
+  "legal.communityTerms.different": "O Centro Jurídico mostra atualmente a versão {version}, que não é o texto aberto para aceitação. O texto que você aceita é o exibido ao entrar.",
+  "legal.communityTerms.notInLegalCenter": "Estes termos ainda não são exibidos no Centro Jurídico para este idioma.",
+  "legal.communityTerms.readLegalCenter": "Ler a versão do Centro Jurídico"
 }
