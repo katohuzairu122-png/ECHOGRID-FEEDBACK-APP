@@ -700,6 +700,21 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "legal_document_events": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "LEGAL-CENTER-01A: governed legal versions and append-only audit events"
+    },
+    "legal_document_versions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "LEGAL-CENTER-01A: governed legal versions and append-only audit events"
+    },
+    "legal_documents": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "LEGAL-CENTER-01A: read-only fixed document list"
+    },
     "legal_holds": {
       "class": "NO_ACCESS",
       "verbs": [],

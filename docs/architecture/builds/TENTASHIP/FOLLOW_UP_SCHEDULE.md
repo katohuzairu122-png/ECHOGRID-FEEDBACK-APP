@@ -282,6 +282,26 @@ Root cause (from code and design tokens, not yet reproduced in a browser): the b
 | SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
 | SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |
 
+## LEGAL-CENTER-01 — Global Legal Center and consent system (Owner directive, 2026-12-10, CRITICAL, pre-public-launch)
+
+Directive: build the technical system for 14 public legal documents, a DRAFT → IN_REVIEW → APPROVED → PUBLISHED → SUPERSEDED lifecycle, version-bound acceptance and withdrawal records, programme-specific loyalty consent, Community and B2B acceptance, a preferences page and contextual legal links, without treating unapproved drafts as effective. Reconciliation and roadmap: `LEGAL_CENTER_01_RECONCILIATION_AND_ROADMAP.md`. Stop before publication, merge or deployment without Owner authorization.
+
+| ID | Requirement | Status (strict) |
+|---|---|---|
+| LC-00 | Reconciliation against existing legal and consent code, and block roadmap 01A to 01J | implemented (documentation) |
+| LC-01A | Governance data model and API (migration 0155): documents, versions, lifecycle, two-person publication, audit events, public reads (published only) | implemented; tested on a disposable local database (13 integration, 4 unit); CI pending; migration not applied to any shared database |
+| LC-01B | Public Legal Center, 14 pages, downloads, footer | not started |
+| LC-01C | Platform legal administration UI | not started |
+| LC-01D | Global acceptance at registration, version-bound, re-acceptance | not started |
+| LC-01E | Programme-specific loyalty consent | not started |
+| LC-01F | Community joining bridged to published terms | not started |
+| LC-01G | Business SaaS and B2B acceptance, separate | not started |
+| LC-01H | Preferences and privacy page | not started |
+| LC-01I | i18n, translation approval status, governing-version notice, contextual links | not started |
+| LC-01J | Browser acceptance, hosted CI, production readiness checklist | not started |
+| LC-LAWYER | Approved texts, approvals, effective dates, translations, Community D1 to D5 | blocked on the lawyers |
+
+
 ## BILLING-UNLOCK-ALL-2026-12-10 — Owner-directed production unlock of every business (testing)
 
 Owner instruction (2026-12-10): unlock all features for all businesses in production, until the Owner relocks, because the Owner is currently the one testing. Executed once as a single transaction through the Neon SQL tool on the production project `divine-voice-54333763`, branch `br-blue-paper-atrcoge1`. Only `plan_id` and `status` (and `updated_at`) of the three existing `business_subscriptions` rows changed: plan `business` (Growth plus integrations and the sandbox), status `active`. Trial dates, Stripe fields and billing interval were not touched. No code, migration, deployment or feature-control change. The queued-feedback trigger ran and had nothing to unlock (0 queued rows).

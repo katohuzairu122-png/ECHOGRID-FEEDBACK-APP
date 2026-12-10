@@ -91,6 +91,8 @@ import { communityCustomerRoutes } from './community/community-customer.routes';
 import { communityBusinessRoutes } from './community/community-business.routes';
 import { communityFeedRoutes } from './community/community-feed.routes';
 import { platformNetworkModerationRoutes } from './platform/network-moderation.routes';
+import { platformLegalDocumentRoutes } from './platform/legal-documents.routes';
+import { publicLegalDocumentRoutes } from './public/legal-documents.routes';
 import { networkBusinessPostRoutes } from './network/network-business-post.routes';
 import { networkPostImageRoutes } from './network/network-post-image.routes';
 import { networkFollowRoutes } from './network/network-follow.routes';
@@ -228,6 +230,8 @@ api.route('/branches', branchRoutes);
 api.route('/branches', visitSessionRoutes);
 api.route('/qr', qrRoutes);
 api.route('/public/businesses', publicBusinessDirectoryRoutes);
+// LEGAL-CENTER-01A: anonymous reads of PUBLISHED legal documents only; governance below is platform admin only.
+api.route('/public/legal', publicLegalDocumentRoutes);
 api.route('/feedback', feedbackRoutes);
 api.route('/feedback-forms', feedbackFormRoutes);
 api.route('/customer-auth', customerAuthRoutes);
@@ -337,6 +341,7 @@ api.route('/platform/billing/plans', platformBillingPlansRoutes);
 api.route('/platform/billing/subscriptions', platformBillingSubscriptionsRoutes);
 // NETWORK-01: platform moderation of official posts; every path is a generic 404 unless NETWORK_FEED_ENABLED === 'true'.
 api.route('/platform/network-moderation', platformNetworkModerationRoutes);
+api.route('/platform/legal', platformLegalDocumentRoutes);
 api.route('/platform/community-posts', platformCommunityCustomerPostRoutes);
 api.route('/platform/community-media', platformCommunityCustomerMediaRoutes);
 api.route('/platform/community-point-rules', platformCommunityPointRulesRoutes);
