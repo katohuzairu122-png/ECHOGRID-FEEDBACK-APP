@@ -449,6 +449,16 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
+    "community_screening_decisions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01B: append-only record of screening decisions (digest, policy version, check statuses and reason codes; no post text). Written by the API when a business screens a saved draft."
+    },
+    "community_screening_policies": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "COMMUNITY-SCREEN-01B: versioned screening policies, read by the API. Written only through reviewed migrations or the later administrator console; immutable once written."
+    },
     "community_terms_current": {
       "class": "RUNTIME",
       "verbs": ["SELECT"],

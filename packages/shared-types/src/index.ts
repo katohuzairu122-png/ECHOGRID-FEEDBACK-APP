@@ -52,3 +52,4 @@ export * from './business-verification';
 export * from './card-starter-looks';
 
 export * from './customer-reward-wallet';
+export * from './community-screening';

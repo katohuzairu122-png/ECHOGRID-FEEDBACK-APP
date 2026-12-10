@@ -360,6 +360,8 @@ export interface Bindings {
   NETWORK_BUSINESS_DISTRIBUTION_ENABLED?: string | undefined;
   /** CP2-05: Community post pictures (upload, attach, moderator preview data, customer serving). Exact "true" only; default closed and intentionally absent from wrangler [vars]. */
   COMMUNITY_POST_IMAGES_ENABLED?: string | undefined;
+  /** COMMUNITY-SCREEN-01B: the live Community Rules Checker (preview and recorded decisions). Exact "true" only; absent = closed. It never changes who may publish. */
+  COMMUNITY_SCREENING_ENABLED?: string | undefined;
   /** BCOMM-03: optional posts-per-business-per-24h cap, a whole number 1..100 (default 5). */
   NETWORK_BUSINESS_DAILY_POST_CAP?: string | undefined;
   /** CONTROL-01: independent server operation gates; unset/malformed = disabled.
