@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "سروس کی شرائط، ورژن {version}",
   "legal.joinDisclosure.privacyVersion": "رازداری کی پالیسی، ورژن {version}",
   "legal.joinDisclosure.errors.required": "شامل ہونے سے پہلے پروگرام کی تفصیلات دیکھیں۔",
-  "legal.joinDisclosure.errors.stale": "پروگرام کی تفصیلات بدل گئی ہیں۔ انہیں دیکھیں اور دوبارہ کوشش کریں۔"
+  "legal.joinDisclosure.errors.stale": "پروگرام کی تفصیلات بدل گئی ہیں۔ انہیں دیکھیں اور دوبارہ کوشش کریں۔",
+  "legal.communityTerms.title": "کمیونٹی میں شمولیت اور لیگل سینٹر",
+  "legal.communityTerms.noPublished": "اس زبان میں کمیونٹی کی شرائط ابھی شائع نہیں ہوئیں۔ کمیونٹی میں شمولیت دستیاب نہیں ہے۔",
+  "legal.communityTerms.awaiting": "کمیونٹی کی شرائط لیگل سینٹر میں شائع ہیں (ورژن {version})، مگر ابھی قبولیت کے لیے کھلی نہیں ہیں۔ کمیونٹی میں شمولیت ابھی دستیاب نہیں ہے۔",
+  "legal.communityTerms.available": "کمیونٹی کی شرائط (ورژن {version}، نافذ از {date}) کے تحت شمولیت کھلی ہے۔",
+  "legal.communityTerms.identical": "یہ لیگل سینٹر کے ورژن {version} جیسا ہی متن ہے۔",
+  "legal.communityTerms.different": "لیگل سینٹر اس وقت ورژن {version} دکھا رہا ہے، جو قبولیت کے لیے کھلا متن نہیں ہے۔ آپ جو متن قبول کرتے ہیں وہی ہے جو شمولیت کے وقت دکھایا جاتا ہے۔",
+  "legal.communityTerms.notInLegalCenter": "یہ شرائط ابھی اس زبان کے لیے لیگل سینٹر میں نہیں دکھائی گئیں۔",
+  "legal.communityTerms.readLegalCenter": "لیگل سینٹر کا ورژن پڑھیں"
 }

@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Obukwakkulizo bw’Empeereza, ekyokulabirako {version}",
   "legal.joinDisclosure.privacyVersion": "Enkola y’Ebyama, ekyokulabirako {version}",
   "legal.joinDisclosure.errors.required": "Weetegereze ebikwata ku nteekateeka nga tonnegatta.",
-  "legal.joinDisclosure.errors.stale": "Ebikwata ku nteekateeka bikyuse. Bitunuulire ogezeeko nate."
+  "legal.joinDisclosure.errors.stale": "Ebikwata ku nteekateeka bikyuse. Bitunuulire ogezeeko nate.",
+  "legal.communityTerms.title": "Okwegatta ku Kkomunite n’Ekifo ky’Amateeka",
+  "legal.communityTerms.noPublished": "Obukwakkulizo bw’Ekkomunite tebunnafulumizibwa mu lulimi luno. Okwegatta ku Kkomunite tekuliiwo.",
+  "legal.communityTerms.awaiting": "Obukwakkulizo bw’Ekkomunite bufulumiziddwa mu Kifo ky’Amateeka (ekyokulabirako {version}), naye tebunnaggulwawo kukkirizibwa. Okwegatta ku Kkomunite tekunnaba kuliwo.",
+  "legal.communityTerms.available": "Okwegatta kuggule wansi w’obukwakkulizo bw’Ekkomunite, ekyokulabirako {version}, obutandika okukola nga {date}.",
+  "legal.communityTerms.identical": "Kino kyekimu n’ekiwandiiko ky’ekyokulabirako {version} eky’Ekifo ky’Amateeka.",
+  "legal.communityTerms.different": "Ekifo ky’Amateeka kiraga kati ekyokulabirako {version}, ekitali kiwandiiko ekiggule okukkirizibwa. Ekiwandiiko ky’okkiriza kye kiragibwa ng’weegatta.",
+  "legal.communityTerms.notInLegalCenter": "Obukwakkulizo buno tebunnalagibwa mu Kifo ky’Amateeka ku lulimi luno.",
+  "legal.communityTerms.readLegalCenter": "Soma ekyokulabirako ky’Ekifo ky’Amateeka"
 }

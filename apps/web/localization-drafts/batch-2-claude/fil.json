@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Mga Tuntunin ng Serbisyo, bersyon {version}",
   "legal.joinDisclosure.privacyVersion": "Patakaran sa Privacy, bersyon {version}",
   "legal.joinDisclosure.errors.required": "Suriin ang mga detalye ng program bago sumali.",
-  "legal.joinDisclosure.errors.stale": "Nagbago ang mga detalye ng program. Suriin ang mga ito at subukan muli."
+  "legal.joinDisclosure.errors.stale": "Nagbago ang mga detalye ng program. Suriin ang mga ito at subukan muli.",
+  "legal.communityTerms.title": "Pagsali sa Community at ang Legal Center",
+  "legal.communityTerms.noPublished": "Hindi pa nailathala ang mga tuntunin ng Community sa wikang ito. Hindi available ang pagsali sa Community.",
+  "legal.communityTerms.awaiting": "Nailathala ang mga tuntunin ng Community sa Legal Center (bersyon {version}), ngunit hindi pa bukas para sa pagtanggap. Hindi pa available ang pagsali sa Community.",
+  "legal.communityTerms.available": "Bukas ang pagsali sa ilalim ng mga tuntunin ng Community, bersyon {version}, may bisa mula {date}.",
+  "legal.communityTerms.identical": "Ito ay kaparehong teksto ng bersyon {version} ng Legal Center.",
+  "legal.communityTerms.different": "Kasalukuyang ipinapakita ng Legal Center ang bersyon {version}, na hindi ang tekstong bukas para sa pagtanggap. Ang tinatanggap mo ay ang tekstong ipinapakita kapag sumali ka.",
+  "legal.communityTerms.notInLegalCenter": "Hindi pa ipinapakita ang mga tuntuning ito sa Legal Center para sa wikang ito.",
+  "legal.communityTerms.readLegalCenter": "Basahin ang bersyon sa Legal Center"
 }

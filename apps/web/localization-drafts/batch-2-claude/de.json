@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Nutzungsbedingungen, Version {version}",
   "legal.joinDisclosure.privacyVersion": "Datenschutzerklärung, Version {version}",
   "legal.joinDisclosure.errors.required": "Prüfen Sie die Programmdetails, bevor Sie beitreten.",
-  "legal.joinDisclosure.errors.stale": "Die Programmdetails haben sich geändert. Prüfen Sie sie und versuchen Sie es erneut."
+  "legal.joinDisclosure.errors.stale": "Die Programmdetails haben sich geändert. Prüfen Sie sie und versuchen Sie es erneut.",
+  "legal.communityTerms.title": "Community-Beitritt und Rechtszentrum",
+  "legal.communityTerms.noPublished": "Die Community-Bedingungen wurden in dieser Sprache noch nicht veröffentlicht. Der Beitritt zur Community ist nicht verfügbar.",
+  "legal.communityTerms.awaiting": "Die Community-Bedingungen sind im Rechtszentrum veröffentlicht (Version {version}), aber noch nicht zur Annahme freigegeben. Der Beitritt zur Community ist noch nicht verfügbar.",
+  "legal.communityTerms.available": "Der Beitritt ist unter den Community-Bedingungen, Version {version}, gültig ab {date}, möglich.",
+  "legal.communityTerms.identical": "Dies ist derselbe Text wie in Version {version} des Rechtszentrums.",
+  "legal.communityTerms.different": "Das Rechtszentrum zeigt derzeit Version {version}, die nicht der zur Annahme freigegebene Text ist. Maßgeblich ist der Text, der beim Beitritt angezeigt wird.",
+  "legal.communityTerms.notInLegalCenter": "Diese Bedingungen werden im Rechtszentrum für diese Sprache noch nicht angezeigt.",
+  "legal.communityTerms.readLegalCenter": "Version im Rechtszentrum lesen"
 }

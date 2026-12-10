@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Termos de Serviço, versão {version}",
   "legal.joinDisclosure.privacyVersion": "Política de Privacidade, versão {version}",
   "legal.joinDisclosure.errors.required": "Revise os detalhes do programa antes de participar.",
-  "legal.joinDisclosure.errors.stale": "Os detalhes do programa mudaram. Revise-os e tente novamente."
+  "legal.joinDisclosure.errors.stale": "Os detalhes do programa mudaram. Revise-os e tente novamente.",
+  "legal.communityTerms.title": "Entrada na Comunidade e o Centro Jurídico",
+  "legal.communityTerms.noPublished": "Os termos da Comunidade ainda não foram publicados neste idioma. A entrada na Comunidade não está disponível.",
+  "legal.communityTerms.awaiting": "Os termos da Comunidade estão publicados no Centro Jurídico (versão {version}), mas ainda não estão abertos para aceitação. A entrada na Comunidade ainda não está disponível.",
+  "legal.communityTerms.available": "A entrada está aberta sob os termos da Comunidade, versão {version}, em vigor desde {date}.",
+  "legal.communityTerms.identical": "Este é o mesmo texto da versão {version} do Centro Jurídico.",
+  "legal.communityTerms.different": "O Centro Jurídico mostra atualmente a versão {version}, que não é o texto aberto para aceitação. O texto que você aceita é o exibido ao entrar.",
+  "legal.communityTerms.notInLegalCenter": "Estes termos ainda não são exibidos no Centro Jurídico para este idioma.",
+  "legal.communityTerms.readLegalCenter": "Ler a versão do Centro Jurídico"
 }

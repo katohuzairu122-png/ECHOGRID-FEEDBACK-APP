@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "পরিষেবার শর্তাবলি, সংস্করণ {version}",
   "legal.joinDisclosure.privacyVersion": "গোপনীয়তা নীতি, সংস্করণ {version}",
   "legal.joinDisclosure.errors.required": "যোগ দেওয়ার আগে প্রোগ্রামের বিবরণ দেখুন।",
-  "legal.joinDisclosure.errors.stale": "প্রোগ্রামের বিবরণ বদলেছে। সেগুলো দেখে আবার চেষ্টা করুন।"
+  "legal.joinDisclosure.errors.stale": "প্রোগ্রামের বিবরণ বদলেছে। সেগুলো দেখে আবার চেষ্টা করুন।",
+  "legal.communityTerms.title": "কমিউনিটিতে যোগদান ও লিগ্যাল সেন্টার",
+  "legal.communityTerms.noPublished": "এই ভাষায় কমিউনিটির শর্তাবলি এখনও প্রকাশিত হয়নি। কমিউনিটিতে যোগদান উপলব্ধ নয়।",
+  "legal.communityTerms.awaiting": "কমিউনিটির শর্তাবলি লিগ্যাল সেন্টারে প্রকাশিত (সংস্করণ {version}), কিন্তু এখনও গ্রহণের জন্য উন্মুক্ত নয়। কমিউনিটিতে যোগদান এখনও উপলব্ধ নয়।",
+  "legal.communityTerms.available": "কমিউনিটির শর্তাবলি (সংস্করণ {version}, কার্যকর {date}) অনুযায়ী যোগদান উন্মুক্ত।",
+  "legal.communityTerms.identical": "এটি লিগ্যাল সেন্টারের সংস্করণ {version}-এর একই পাঠ্য।",
+  "legal.communityTerms.different": "লিগ্যাল সেন্টার বর্তমানে সংস্করণ {version} দেখাচ্ছে, যা গ্রহণের জন্য উন্মুক্ত পাঠ্য নয়। আপনি যে পাঠ্য গ্রহণ করেন তা যোগদানের সময় দেখানো পাঠ্য।",
+  "legal.communityTerms.notInLegalCenter": "এই শর্তাবলি এই ভাষার জন্য এখনও লিগ্যাল সেন্টারে দেখানো হয়নি।",
+  "legal.communityTerms.readLegalCenter": "লিগ্যাল সেন্টারের সংস্করণ পড়ুন"
 }

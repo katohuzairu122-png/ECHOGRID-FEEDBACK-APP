@@ -82,6 +82,16 @@
       "signOut": "Cerrar sesión"
     }
   },
+  "communityTerms": {
+    "title": "Unirse a la Comunidad y el Centro legal",
+    "noPublished": "Los términos de la Comunidad aún no se han publicado en este idioma. Unirse a la Comunidad no está disponible.",
+    "awaiting": "Los términos de la Comunidad están publicados en el Centro legal (versión {version}), pero todavía no están abiertos a la aceptación. Unirse a la Comunidad aún no está disponible.",
+    "available": "La adhesión está abierta con los términos de la Comunidad, versión {version}, vigentes desde el {date}.",
+    "identical": "Es el mismo texto que la versión {version} del Centro legal.",
+    "different": "El Centro legal muestra actualmente la versión {version}, que no es el texto abierto a la aceptación. El texto que aceptas es el que se muestra al unirte.",
+    "notInLegalCenter": "Estos términos aún no se muestran en el Centro legal para este idioma.",
+    "readLegalCenter": "Leer la versión del Centro legal"
+  },
   "joinDisclosure": {
     "title": "Antes de unirte",
     "business": "Negocio",

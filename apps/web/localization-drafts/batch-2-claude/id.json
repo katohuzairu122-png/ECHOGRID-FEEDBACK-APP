@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Ketentuan Layanan, versi {version}",
   "legal.joinDisclosure.privacyVersion": "Kebijakan Privasi, versi {version}",
   "legal.joinDisclosure.errors.required": "Tinjau detail program sebelum bergabung.",
-  "legal.joinDisclosure.errors.stale": "Detail program berubah. Tinjau lalu coba lagi."
+  "legal.joinDisclosure.errors.stale": "Detail program berubah. Tinjau lalu coba lagi.",
+  "legal.communityTerms.title": "Bergabung dengan Komunitas dan Pusat Hukum",
+  "legal.communityTerms.noPublished": "Ketentuan Komunitas belum diterbitkan dalam bahasa ini. Bergabung dengan Komunitas belum tersedia.",
+  "legal.communityTerms.awaiting": "Ketentuan Komunitas telah diterbitkan di Pusat Hukum (versi {version}), tetapi belum dibuka untuk persetujuan. Bergabung dengan Komunitas belum tersedia.",
+  "legal.communityTerms.available": "Bergabung dibuka berdasarkan ketentuan Komunitas versi {version}, berlaku sejak {date}.",
+  "legal.communityTerms.identical": "Ini adalah teks yang sama dengan versi {version} di Pusat Hukum.",
+  "legal.communityTerms.different": "Pusat Hukum saat ini menampilkan versi {version}, yang bukan teks yang dibuka untuk persetujuan. Teks yang Anda setujui adalah yang ditampilkan saat bergabung.",
+  "legal.communityTerms.notInLegalCenter": "Ketentuan ini belum ditampilkan di Pusat Hukum untuk bahasa ini.",
+  "legal.communityTerms.readLegalCenter": "Baca versi di Pusat Hukum"
 }

@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Условия использования, версия {version}",
   "legal.joinDisclosure.privacyVersion": "Политика конфиденциальности, версия {version}",
   "legal.joinDisclosure.errors.required": "Ознакомьтесь с условиями программы перед вступлением.",
-  "legal.joinDisclosure.errors.stale": "Условия программы изменились. Ознакомьтесь с ними и повторите попытку."
+  "legal.joinDisclosure.errors.stale": "Условия программы изменились. Ознакомьтесь с ними и повторите попытку.",
+  "legal.communityTerms.title": "Вступление в Сообщество и Правовой центр",
+  "legal.communityTerms.noPublished": "Условия Сообщества на этом языке ещё не опубликованы. Вступление в Сообщество недоступно.",
+  "legal.communityTerms.awaiting": "Условия Сообщества опубликованы в Правовом центре (версия {version}), но ещё не открыты для принятия. Вступление в Сообщество пока недоступно.",
+  "legal.communityTerms.available": "Вступление открыто на условиях Сообщества, версия {version}, действует с {date}.",
+  "legal.communityTerms.identical": "Это тот же текст, что и в версии {version} Правового центра.",
+  "legal.communityTerms.different": "Правовой центр сейчас показывает версию {version}, которая не является текстом, открытым для принятия. Вы принимаете тот текст, который показан при вступлении.",
+  "legal.communityTerms.notInLegalCenter": "Эти условия пока не отображаются в Правовом центре на этом языке.",
+  "legal.communityTerms.readLegalCenter": "Прочитать версию в Правовом центре"
 }

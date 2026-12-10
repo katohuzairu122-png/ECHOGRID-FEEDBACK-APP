@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "Masharti ya Huduma, toleo {version}",
   "legal.joinDisclosure.privacyVersion": "Sera ya Faragha, toleo {version}",
   "legal.joinDisclosure.errors.required": "Kagua maelezo ya mpango kabla ya kujiunga.",
-  "legal.joinDisclosure.errors.stale": "Maelezo ya mpango yamebadilika. Yakague na ujaribu tena."
+  "legal.joinDisclosure.errors.stale": "Maelezo ya mpango yamebadilika. Yakague na ujaribu tena.",
+  "legal.communityTerms.title": "Kujiunga na Jumuiya na Kituo cha Sheria",
+  "legal.communityTerms.noPublished": "Masharti ya Jumuiya bado hayajachapishwa kwa lugha hii. Kujiunga na Jumuiya hakupatikani.",
+  "legal.communityTerms.awaiting": "Masharti ya Jumuiya yamechapishwa kwenye Kituo cha Sheria (toleo {version}), lakini bado hayajafunguliwa kwa kukubaliwa. Kujiunga na Jumuiya bado hakupatikani.",
+  "legal.communityTerms.available": "Kujiunga kumefunguliwa chini ya masharti ya Jumuiya, toleo {version}, yanayoanza kutumika {date}.",
+  "legal.communityTerms.identical": "Huu ni maandishi yale yale ya toleo {version} la Kituo cha Sheria.",
+  "legal.communityTerms.different": "Kituo cha Sheria kwa sasa kinaonyesha toleo {version}, ambalo si maandishi yaliyofunguliwa kwa kukubaliwa. Maandishi unayokubali ni yale yanayoonyeshwa unapojiunga.",
+  "legal.communityTerms.notInLegalCenter": "Masharti haya bado hayaonyeshwi kwenye Kituo cha Sheria kwa lugha hii.",
+  "legal.communityTerms.readLegalCenter": "Soma toleo la Kituo cha Sheria"
 }

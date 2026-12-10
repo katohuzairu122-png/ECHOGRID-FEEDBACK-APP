@@ -1437,5 +1437,13 @@
   "legal.joinDisclosure.termsVersion": "सेवा की शर्तें, संस्करण {version}",
   "legal.joinDisclosure.privacyVersion": "गोपनीयता नीति, संस्करण {version}",
   "legal.joinDisclosure.errors.required": "शामिल होने से पहले कार्यक्रम का विवरण देखें।",
-  "legal.joinDisclosure.errors.stale": "कार्यक्रम का विवरण बदल गया है। उसे देखें और फिर प्रयास करें।"
+  "legal.joinDisclosure.errors.stale": "कार्यक्रम का विवरण बदल गया है। उसे देखें और फिर प्रयास करें।",
+  "legal.communityTerms.title": "कम्युनिटी में शामिल होना और लीगल सेंटर",
+  "legal.communityTerms.noPublished": "इस भाषा में कम्युनिटी की शर्तें अभी प्रकाशित नहीं हुई हैं। कम्युनिटी में शामिल होना उपलब्ध नहीं है।",
+  "legal.communityTerms.awaiting": "कम्युनिटी की शर्तें लीगल सेंटर में प्रकाशित हैं (संस्करण {version}), लेकिन वे अभी स्वीकृति के लिए खुली नहीं हैं। कम्युनिटी में शामिल होना अभी उपलब्ध नहीं है।",
+  "legal.communityTerms.available": "कम्युनिटी की शर्तों (संस्करण {version}, प्रभावी {date}) के तहत शामिल होना खुला है।",
+  "legal.communityTerms.identical": "यह लीगल सेंटर के संस्करण {version} जैसा ही पाठ है।",
+  "legal.communityTerms.different": "लीगल सेंटर अभी संस्करण {version} दिखा रहा है, जो स्वीकृति के लिए खुला पाठ नहीं है। आप जो पाठ स्वीकार करते हैं वही है जो शामिल होते समय दिखाया जाता है।",
+  "legal.communityTerms.notInLegalCenter": "ये शर्तें अभी इस भाषा के लिए लीगल सेंटर में नहीं दिखाई गई हैं।",
+  "legal.communityTerms.readLegalCenter": "लीगल सेंटर का संस्करण पढ़ें"
 }

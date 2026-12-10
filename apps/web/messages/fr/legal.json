@@ -82,6 +82,16 @@
       "signOut": "Se déconnecter"
     }
   },
+  "communityTerms": {
+    "title": "Adhésion à la Communauté et Centre juridique",
+    "noPublished": "Les conditions de la Communauté ne sont pas encore publiées dans cette langue. Rejoindre la Communauté n'est pas disponible.",
+    "awaiting": "Les conditions de la Communauté sont publiées dans le Centre juridique (version {version}), mais elles ne sont pas encore ouvertes à l'acceptation. Rejoindre la Communauté n'est pas encore disponible.",
+    "available": "L'adhésion est ouverte selon les conditions de la Communauté, version {version}, en vigueur le {date}.",
+    "identical": "C'est le même texte que la version {version} du Centre juridique.",
+    "different": "Le Centre juridique affiche actuellement la version {version}, qui n'est pas le texte ouvert à l'acceptation. Le texte que vous acceptez est celui affiché lorsque vous rejoignez.",
+    "notInLegalCenter": "Ces conditions ne sont pas encore affichées dans le Centre juridique pour cette langue.",
+    "readLegalCenter": "Lire la version du Centre juridique"
+  },
   "joinDisclosure": {
     "title": "Avant de rejoindre",
     "business": "Commerce",
