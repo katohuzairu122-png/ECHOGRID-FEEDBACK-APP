@@ -3553,6 +3553,146 @@
     }
   },
   "businessCommunity": {
+    "title": "Topluluk",
+    "hubLabel": "Topluluk merkezi",
+    "tagline": "Tek hesap. Tüm sadakat programları.",
+    "intro": "Tentaship Topluluğu ile müşterilere ulaşın, kitlenizi büyütün ve kalıcı ilişkiler kurun.",
+    "workspace": "Çalışma alanı",
+    "tabs": {
+      "label": "Topluluk bölümleri",
+      "home": "Ana sayfa",
+      "participation": "Katılım",
+      "posts": "Gönderilerim",
+      "insights": "Analizler"
+    },
+    "status": {
+      "title": "Kullanıma açılma durumu",
+      "description": "Şu anda açık olan özellikler. Bu durum, platformun geçerli ayarlarını yansıtır ve yalnızca Tentaship bir özelliği açtığında değişir.",
+      "capabilities": {
+        "enrollment": "Müşteri kaydı",
+        "feed": "Topluluk etkinliği",
+        "publishing": "İşletme yayımları"
+      },
+      "state": {
+        "open": "Açık",
+        "closed": "Henüz kullanılamıyor",
+        "unknown": "Durum bilinmiyor"
+      },
+      "closedNote": "Topluluk henüz kullanılamıyor. Bu sayfayı ziyaret etmek sizi veya herhangi bir müşteriyi kaydetmez ve hiçbir içerik yayımlanmaz.",
+      "openNote": "Müşteriler artık isterlerse Topluluğa katılabilir. Katılım her zaman isteğe bağlıdır ve her müşteri kendi kararını verir.",
+      "unknownNote": "Kullanıma açılma durumu okunamadı; hiçbir özellik açık varsayılmıyor. Daha sonra tekrar deneyin."
+    },
+    "summary": {
+      "title": "Katılım özeti",
+      "eligible": "Sadakat programı müşterileri",
+      "participants": "Topluluk katılımcıları",
+      "rate": "Katılım oranı",
+      "unavailable": "Henüz kullanılamıyor",
+      "hint": "Yalnızca onaylanmış ve gizliliği koruyan bir toplam bulunduğunda burada gösterilir.",
+      "link": "Katılımı aç"
+    },
+    "feed": {
+      "title": "Topluluk etkinliği",
+      "empty": "Topluluk kullanıma açıldığında etkinlikler burada görünür.",
+      "openNotice": "Müşterilerin Topluluk Akışı açık, ancak işletmeler için etkinlikler henüz kullanılamıyor."
+    },
+    "about": {
+      "title": "Tentaship Topluluğu hakkında",
+      "what": {
+        "title": "Nedir",
+        "body": "Tentaship Topluluğu, Tentaship ağı genelinde müşterileri ve işletmeleri birbirine bağlayan ortak bir alandır."
+      },
+      "differs": {
+        "title": "Sadakat programınızdan farkı",
+        "body": "Sadakat programınız işletmenize aittir. Topluluk ayrıdır: sadakat programınıza katılan bir müşteri Topluluğa üye olmaz."
+      },
+      "benefit": {
+        "title": "İşletmenize nasıl fayda sağlayabilir",
+        "body": "Topluluk zamanla müşterilerin işletmeleri keşfetmesine ve işletmelerin katılmayı seçen kişilere ulaşmasına yardımcı olmayı amaçlar. Bu henüz kullanılamıyor."
+      },
+      "voluntary": {
+        "title": "Katılım isteğe bağlıdır",
+        "body": "Bir müşteri Topluluğa ancak kendi isteğiyle ve açıkça onay vererek katılır. Bu sayfayı okumak kimseyi kaydetmez."
+      },
+      "publishing": {
+        "title": "İleride yayımlama",
+        "body": "Gelecekte onaylı işletmeler güncellemelerini paylaşabilir. Yayımlama henüz kullanılamıyor ve her gönderi denetlenecek."
+      },
+      "privacy": {
+        "title": "Müşteri gizliliği",
+        "body": "Yalnızca kendi müşterilerinizle ilgili toplamları görürsünüz; kimin katıldığını veya bir müşterinin başka yerde ne yaptığını göremezsiniz."
+      },
+      "rollout": {
+        "title": "Şu anki kullanılabilirlik",
+        "body": "Bugün açık olanlar için yukarıdaki kullanım durumuna bakın."
+      }
+    },
+    "participation": {
+      "title": "Katılım",
+      "description": "Topluluğa katılan sadakat programı müşterilerinizin sayısı.",
+      "unavailableTitle": "Katılım toplamları yüklenemedi",
+      "unavailable": "Katılım toplamları şu anda yüklenemedi. Tahminde bulunmak yerine hiçbir veri gösterilmiyor. Biraz sonra tekrar deneyin.",
+      "privacy": "Hangi müşterilerin katıldığını, puanlarını ya da diğer işletmelerin müşterilerine dair bilgileri göremezsiniz. Kimsenin kimliği anlaşılmasın diye küçük gruplar gizlenir.",
+      "metrics": {
+        "eligible": "Sadakat programı müşterileri",
+        "participants": "Topluluk katılımcıları",
+        "rate": "Katılım oranı"
+      },
+      "unavailableShort": "Henüz kullanılamıyor",
+      "suppressedShort": "Gizli: küçük grup",
+      "suppressed": "Gizliliği korumak için gizlendi: {min} kişiden küçük gruplar hiçbir zaman gösterilmez.",
+      "about": "Bunlar yalnızca toplam sayılardır. Küçük gruplar gizlenir; geriye kalan grup küçük olacaksa ilgili sayı da gizlenir.",
+      "hints": {
+        "eligible": "Etkin sadakat programı müşterileriniz.",
+        "participants": "Bunların arasından şu anda Topluluğa katılan müşteriler.",
+        "rate": "Katılımcıların sadakat programı müşterilerinize oranı."
+      }
+    },
+    "insights": {
+      "title": "Analizler",
+      "description": "Topluluk gönderilerinizin performansı, platformun bizzat kaydettiği olaylara dayanır.",
+      "unavailableTitle": "Analizler şu anda yüklenemedi. Biraz sonra tekrar deneyin.",
+      "forbidden": "Topluluk'u görebilirsiniz, ancak rolünüz analizleri görüntüleyemez.",
+      "rangeLabel": "Dönem",
+      "range": "Son {days} gün",
+      "period": "{from} – {to} (UTC günleri)",
+      "suppressedShort": "Gizli: küçük grup",
+      "suppressed": "Gizliliği korumak için gizlendi: {min} müşteriden azına dayanan veriler hiçbir zaman gösterilmez.",
+      "metrics": {
+        "impressions": {
+          "label": "Gönderi gösterimleri",
+          "hint": "Gönderilerinizin oturum açmış müşterilere gösterilme sayısı (müşteri, gönderi ve gün başına bir kez)."
+        },
+        "reach": {
+          "label": "Benzersiz erişim",
+          "hint": "Gönderilerinizin gösterildiği farklı müşteriler."
+        },
+        "engagements": {
+          "label": "Bağlantı açılmaları",
+          "hint": "Müşterilerin gönderilerinizde bağlantı açma sayısı (müşteri, gönderi ve gün başına bir kez)."
+        },
+        "newFollowers": {
+          "label": "Yeni takipçiler",
+          "hint": "Bu dönemde işletmenizi takip etmeyi seçen müşteriler."
+        },
+        "followers": {
+          "label": "Mevcut takipçiler",
+          "hint": "Şu anda işletmenizi takip eden müşteriler."
+        }
+      },
+      "postsTitle": "Son gönderileriniz",
+      "postsEmpty": "Henüz yayımlanmış gönderi yok.",
+      "notMeasuredTitle": "Henüz ölçülmüyor",
+      "notMeasured": {
+        "visits": "İşletme profili ziyaretleri: Müşterilerin ziyaret edebileceği bir profil sayfası henüz yok, bu nedenle ziyaret sayılmıyor.",
+        "attribution": "Sadakat kaydı ve müşteri edinimi ilişkilendirmesi: Onaylanmış bir ilişkilendirme modeli yok, bu yüzden dönüşüm verisi gösterilmiyor."
+      },
+      "privacy": "Hangi müşterilere ulaşıldığını, kimlerin takip ettiğini veya bağlantı açtığını göremezsiniz. Veriler yalnızca Topluluk Akışı'nda gösterilen gönderileri kapsar."
+    },
+    "states": {
+      "loading": "Topluluk yükleniyor…",
+      "error": "Bu bölüm yüklenemedi. Daha sonra tekrar deneyin."
+    },
     "posts": {
       "title": "Gönderilerim",
       "description": "Müşterileriniz için güncelleme taslakları hazırlayın. Her gönderi Topluluk'ta görünmeden önce Tentaship tarafından incelenir.",
@@ -3654,6 +3794,176 @@
           "published": "İşletme profiliniz yayında."
         }
       }
+    }
+  },
+  "analytics": {
+    "page": {
+      "title": "Analizler",
+      "searchFeedback": "Geri bildirim ara →",
+      "trendTitle": "Duygu eğilimi",
+      "trendDescription": "Son 30 gün, gün gün",
+      "summariesTitle": "Yapay zekâ özetleri",
+      "summariesDescription": "Uygulanabilir öneriler içeren otomatik özetler",
+      "chart": {
+        "empty": "Bu aralık için henüz veri yok.",
+        "ariaLabel": "Zamana göre duygu eğilimi",
+        "positive": "Olumlu",
+        "neutral": "Nötr",
+        "negative": "Olumsuz"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Şubeye göre filtrele",
+      "allBranches": "Tüm şubeler"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Özet dönemi",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "queuing": "Sıraya alınıyor…",
+      "generate": "Özet oluştur",
+      "queued": "Sıraya alındı. Bu işlem biraz sürebilir. Özeti görmek için kısa süre sonra sayfayı yenileyin.",
+      "error": "Yeni özet sıraya alınamadı. Tekrar deneyin."
+    },
+    "summariesList": {
+      "empty": "Henüz yapay zekâ özeti yok. Özetlenecek geri bildirim olduğunda yukarıdan bir özet oluşturun.",
+      "unavailable": "Bu dönem için yapay zekâ analizi yok.",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "positive": "{count} olumlu",
+      "neutral": "{count} nötr",
+      "negative": "{count} olumsuz",
+      "feedbackCount": "{count, plural, one {# geri bildirim} other {# geri bildirim}}"
+    },
+    "search": {
+      "backToOverview": "← Genel görünüme dön",
+      "title": "Geri bildirim ara",
+      "emptyTitle": "Eşleşen geri bildirim yok",
+      "emptyDescription": "Tarih aralığını genişletmeyi veya bir filtreyi kaldırmayı deneyin.",
+      "unknownBranch": "Bilinmeyen şube",
+      "positive": "olumlu",
+      "neutral": "nötr",
+      "negative": "olumsuz",
+      "statusNew": "Yeni",
+      "statusReviewed": "İncelendi",
+      "newer": "← Daha yeni",
+      "older": "Daha eski →"
+    },
+    "searchFilters": {
+      "branchLabel": "Şube",
+      "keywordLabel": "Yorumlarda ara",
+      "sentimentLabel": "Duygu",
+      "ratingLabel": "Puanlama",
+      "rangeLabel": "Tarih aralığı",
+      "allBranches": "Tüm şubeler",
+      "any": "Herhangi biri",
+      "positive": "Olumlu",
+      "neutral": "Nötr",
+      "negative": "Olumsuz",
+      "starSingular": "{n} yıldız",
+      "starPlural": "{n} yıldız",
+      "range7": "Son 7 gün",
+      "range30": "Son 30 gün",
+      "range90": "Son 90 gün",
+      "range365": "Son bir yıl",
+      "search": "Ara"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Geri bildirim",
+      "loyalty": "Sadakat",
+      "analytics": "Analizler",
+      "notifications": "Bildirimler",
+      "community": "Topluluk"
+    },
+    "overview": {
+      "analyzed": "Analiz edilen geri bildirimler",
+      "positive": "Olumlu duygu",
+      "loyaltyPreview": "Gösterilen sadakat hesapları",
+      "priority": "Öncelikli işlemler",
+      "period": "Sınıflandırılmış geri bildirim · son 30 gün",
+      "classifiedOnly": "Son 30 günde sınıflandırılan geri bildirimlerdeki pay",
+      "noClassified": "Bu dönemde sınıflandırılmış geri bildirim yok",
+      "upToFive": "Bu işletmeye ait en fazla 5 hesabın önizlemesi",
+      "priorityHint": "Çözülmemiş yüksek öncelikli geri bildirimler · 5+ daha fazla sonuç olduğunu gösterir",
+      "trend": "Geri bildirim ve duygu",
+      "viewAnalytics": "Analizleri görüntüle",
+      "viewData": "Grafik verilerini görüntüle",
+      "forms": "Geri bildirim formlarını yönet",
+      "scanCustomer": "Müşteri QR kodunu tara",
+      "recentFeedback": "Son geri bildirimler",
+      "noFeedback": "Henüz gösterilecek geri bildirim yok.",
+      "ratingOnly": "Yalnızca puan içeren geri bildirim",
+      "review": "Geri bildirimi incele",
+      "noPriority": "Çözülmemiş yüksek öncelikli geri bildirim yok.",
+      "loyalty": "İşletme sadakati",
+      "loyaltyHint": "Her hesap ve bakiye bu işletmeye aittir. Önizlemedeki sayılar toplam müşteri sayısı değildir.",
+      "noLoyalty": "Henüz gösterilecek sadakat hesabı yok.",
+      "points": "{count, plural, one {# işletme sadakat puanı} other {# işletme sadakat puanı}}",
+      "visits": "{count, plural, one {# ziyaret} other {# ziyaret}}",
+      "sentimentSummary": "{total, plural, one {# sınıflandırılmış geri bildirim} other {# sınıflandırılmış geri bildirim}} bu dönemde: {positive, number} olumlu, {neutral, number} nötr, {negative, number} olumsuz."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Yeni geri bildirim alındı",
+      "summary_ready": "Yapay zekâ özeti hazır",
+      "redemption_pending": "Ödül kullanımı onay bekliyor",
+      "points_earned": "Kazanılan puan",
+      "tier_upgraded": "Seviye yükseltildi",
+      "reward_redeemed": "Ödül kullanıldı",
+      "message_received": "Personelden yeni mesaj",
+      "message_reply_received": "Müşteri mesaja yanıt verdi",
+      "critical_feedback_alert": "Kritik geri bildirim uyarısı"
+    },
+    "channels": {
+      "email": "E-posta",
+      "sms": "SMS",
+      "push": "Anlık bildirim"
+    },
+    "preferences": {
+      "eventColumn": "Olay",
+      "channelAriaLabel": "{event} için {channel} bildirimleri",
+      "saveFailedAlert": "Tercihler kaydedilemedi. Tekrar deneyin.",
+      "saved": "Tercihler kaydedildi.",
+      "saving": "Kaydediliyor…",
+      "save": "Tercihleri kaydet"
+    },
+    "staff": {
+      "title": "Bildirimler",
+      "myPreferencesTitle": "Tercihlerim",
+      "myPreferencesDescription": "Bildirimleri nasıl alacağınızı seçin. Yalnızca hesabınız için geçerlidir.",
+      "businessSettingsTitle": "İşletme ayarları",
+      "businessSettingsDescription": "Platform genelinde gönderim kontrolleri ve günlük SMS maliyet sınırı.",
+      "settings": {
+        "emailLabel": "E-posta bildirimleri",
+        "emailAriaLabel": "E-posta bildirimleri etkin",
+        "emailDescription": "Platform genelinde tüm olaylar için e-posta bildirimlerini kapatan ana kontrol.",
+        "smsLabel": "SMS bildirimleri",
+        "smsAriaLabel": "SMS bildirimleri etkin",
+        "smsDescription": "Platform genelinde tüm olaylar için SMS bildirimlerini kapatan ana kontrol.",
+        "maxSmsPerDayLabel": "Günlük en fazla SMS",
+        "maxSmsPerDayHint": "Maliyet sınırı: günlük sınıra ulaşıldığında SMS gönderimi bildirim yapılmadan durur.",
+        "saved": "Ayarlar kaydedildi.",
+        "saving": "Kaydediliyor…",
+        "save": "Ayarları kaydet"
+      },
+      "log": {
+        "heading": "Son işlemler",
+        "empty": "Henüz bildirim gönderilmedi.",
+        "status": {
+          "sent": "gönderildi",
+          "pending": "beklemede",
+          "failed": "başarısız"
+        }
+      }
+    },
+    "customer": {
+      "title": "Bildirim tercihleri",
+      "description": "Puanlarınız ve ödülleriniz hakkında nasıl bilgi almak istediğinizi seçin."
     }
   }
 }
