@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Standar Komunitas",
   "legal.footer.business": "Ketentuan Bisnis",
   "legal.footer.contact": "Kontak Hukum",
-  "legal.interimLink": "Halaman sementara yang ada (bukan bagian dari dokumen hukum yang disetujui)"
+  "legal.interimLink": "Halaman sementara yang ada (bukan bagian dari dokumen hukum yang disetujui)",
+  "legal.acceptance.termsLabel": "Saya menerima <terms>Ketentuan Layanan</terms> (versi {version}).",
+  "legal.acceptance.privacyLabel": "<privacy>Kebijakan Privasi</privacy> (versi {version}) menjelaskan bagaimana informasi Anda ditangani. Harap baca sebelum melanjutkan.",
+  "legal.acceptance.marketingLabel": "Kirimi saya berita dan penawaran dari Tentaship. Bersifat opsional dan dapat Anda ubah kapan saja.",
+  "legal.acceptance.errors.required": "Terima Ketentuan Layanan untuk melanjutkan.",
+  "legal.acceptance.errors.stale": "Dokumen hukum kami telah diperbarui. Tinjau versi terbaru lalu coba lagi.",
+  "legal.acceptance.errors.unavailable": "Kami tidak dapat menyimpan persetujuan Anda. Tidak ada yang dicatat. Coba lagi sebentar lagi.",
+  "legal.acceptance.reaccept.title": "Tinjau ketentuan kami saat ini",
+  "legal.acceptance.reaccept.intro": "Untuk terus menggunakan akun Anda, harap tinjau dan terima Ketentuan Layanan saat ini.",
+  "legal.acceptance.reaccept.submit": "Terima dan lanjutkan",
+  "legal.acceptance.reaccept.pending": "Menyimpan…",
+  "legal.acceptance.reaccept.signOut": "Keluar"
 }

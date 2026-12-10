@@ -4,6 +4,7 @@ import { CustomerAuthChallengeRepository } from '../repositories/customer-auth-c
 import { CustomerCredentialRepository } from '../repositories/customer-credential.repository';
 import { customerChallengeDigest, normalizeLoginEmail } from './customer-email-challenge-digest';
 import { normalizeE164 } from '../lib/phone';
+import { LegalAcceptanceService, type LegalAcceptanceInput } from '../legal/legal-acceptance.service';
 
 /**
  * S2 transactional registration core (NOT mounted or activated).
@@ -29,6 +30,8 @@ export async function completeEmailRegistration(input: {
    * nothing, gates nothing and is never used to find or sign in an account until the phone-attach flow verifies it.
    */
   phone?: string | undefined;
+  /** LEGAL-CENTER-01D: recorded in the same transaction as the account, so an account never exists without its acceptance record. */
+  legal?: LegalAcceptanceInput | undefined;
   now: Date;
 }): Promise<EmailRegistrationResult> {
   const invalid = { ok: false, kind: 'invalid' } as const;
@@ -92,6 +95,7 @@ export async function completeEmailRegistration(input: {
         verifiedLoginEmail: { address: email, verifiedAt: input.now },
       });
       if (!created) throw new Error('Email credential collision');
+      if (input.legal) await new LegalAcceptanceService(tx, { enabled: true }).recordInTx(tx, customer.id, input.legal, 'registration', input.now);
       return { ok: true, customerId: customer.id } as const;
     });
   } catch {

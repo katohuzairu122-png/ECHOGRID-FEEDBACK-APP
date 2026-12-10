@@ -64,5 +64,22 @@
     "business": "Términos para empresas",
     "contact": "Contacto legal"
   },
-  "interimLink": "Página provisional existente (no forma parte del conjunto legal aprobado)"
+  "interimLink": "Página provisional existente (no forma parte del conjunto legal aprobado)",
+  "acceptance": {
+    "termsLabel": "Acepto los <terms>Términos del servicio</terms> (versión {version}).",
+    "privacyLabel": "La <privacy>Política de privacidad</privacy> (versión {version}) explica cómo se trata su información. Léala antes de continuar.",
+    "marketingLabel": "Quiero recibir novedades y ofertas de Tentaship. Es opcional y puede cambiarlo en cualquier momento.",
+    "errors": {
+      "required": "Acepte los Términos del servicio para continuar.",
+      "stale": "Nuestros documentos legales se han actualizado. Revise las versiones actuales e inténtelo de nuevo.",
+      "unavailable": "No pudimos guardar su aceptación. No se registró nada. Inténtelo de nuevo en breve."
+    },
+    "reaccept": {
+      "title": "Revise nuestros términos actuales",
+      "intro": "Para seguir usando su cuenta, revise y acepte los Términos del servicio actuales.",
+      "submit": "Aceptar y continuar",
+      "pending": "Guardando…",
+      "signOut": "Cerrar sesión"
+    }
+  }
 }

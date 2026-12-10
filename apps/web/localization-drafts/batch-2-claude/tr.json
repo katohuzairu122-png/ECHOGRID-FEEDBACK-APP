@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Topluluk Standartları",
   "legal.footer.business": "İşletme Şartları",
   "legal.footer.contact": "Hukuki İletişim",
-  "legal.interimLink": "Mevcut geçici sayfa (onaylanmış hukuki belgelerin parçası değildir)"
+  "legal.interimLink": "Mevcut geçici sayfa (onaylanmış hukuki belgelerin parçası değildir)",
+  "legal.acceptance.termsLabel": "<terms>Hizmet Şartları</terms>’nı (sürüm {version}) kabul ediyorum.",
+  "legal.acceptance.privacyLabel": "<privacy>Gizlilik Politikası</privacy> (sürüm {version}) bilgilerinizin nasıl işlendiğini açıklar. Devam etmeden önce lütfen okuyun.",
+  "legal.acceptance.marketingLabel": "Bana Tentaship’ten haberler ve fırsatlar gönderin. İsteğe bağlıdır ve istediğiniz zaman değiştirebilirsiniz.",
+  "legal.acceptance.errors.required": "Devam etmek için Hizmet Şartları’nı kabul edin.",
+  "legal.acceptance.errors.stale": "Hukuki belgelerimiz güncellendi. Güncel sürümleri inceleyip tekrar deneyin.",
+  "legal.acceptance.errors.unavailable": "Kabulünüzü kaydedemedik. Hiçbir şey kaydedilmedi. Lütfen kısa süre sonra tekrar deneyin.",
+  "legal.acceptance.reaccept.title": "Güncel şartlarımızı inceleyin",
+  "legal.acceptance.reaccept.intro": "Hesabınızı kullanmaya devam etmek için lütfen güncel Hizmet Şartları’nı inceleyip kabul edin.",
+  "legal.acceptance.reaccept.submit": "Kabul et ve devam et",
+  "legal.acceptance.reaccept.pending": "Kaydediliyor…",
+  "legal.acceptance.reaccept.signOut": "Oturumu kapat"
 }

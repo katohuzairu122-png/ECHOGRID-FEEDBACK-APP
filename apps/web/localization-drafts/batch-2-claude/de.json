@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Community-Richtlinien",
   "legal.footer.business": "Geschäftsbedingungen",
   "legal.footer.contact": "Rechtlicher Kontakt",
-  "legal.interimLink": "Bestehende Übergangsseite (nicht Teil der genehmigten Rechtsdokumente)"
+  "legal.interimLink": "Bestehende Übergangsseite (nicht Teil der genehmigten Rechtsdokumente)",
+  "legal.acceptance.termsLabel": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> (Version {version}).",
+  "legal.acceptance.privacyLabel": "Die <privacy>Datenschutzerklärung</privacy> (Version {version}) erklärt, wie mit Ihren Informationen umgegangen wird. Bitte lesen Sie sie, bevor Sie fortfahren.",
+  "legal.acceptance.marketingLabel": "Senden Sie mir Neuigkeiten und Angebote von Tentaship. Optional, und Sie können dies jederzeit ändern.",
+  "legal.acceptance.errors.required": "Akzeptieren Sie die Nutzungsbedingungen, um fortzufahren.",
+  "legal.acceptance.errors.stale": "Unsere Rechtsdokumente wurden aktualisiert. Prüfen Sie die aktuellen Versionen und versuchen Sie es erneut.",
+  "legal.acceptance.errors.unavailable": "Ihre Zustimmung konnte nicht gespeichert werden. Es wurde nichts aufgezeichnet. Versuchen Sie es in Kürze erneut.",
+  "legal.acceptance.reaccept.title": "Prüfen Sie unsere aktuellen Bedingungen",
+  "legal.acceptance.reaccept.intro": "Um Ihr Konto weiter zu nutzen, prüfen und akzeptieren Sie bitte die aktuellen Nutzungsbedingungen.",
+  "legal.acceptance.reaccept.submit": "Akzeptieren und fortfahren",
+  "legal.acceptance.reaccept.pending": "Wird gespeichert…",
+  "legal.acceptance.reaccept.signOut": "Abmelden"
 }

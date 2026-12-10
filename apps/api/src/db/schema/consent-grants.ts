@@ -10,6 +10,10 @@ export const CONSENT_PURPOSES = [
   'settlement_access',
   'contact_sharing',
   'community_membership',
+  // LEGAL-CENTER-01D: platform-level registration records bound to a published legal document version.
+  'terms_acceptance',
+  'privacy_notice_presented',
+  'platform_marketing',
 ] as const;
 export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
 
@@ -47,7 +51,7 @@ export const consentGrants = pgTable(
     uniqueIndex('consent_grants_idempotency_key').on(table.idempotencyKey).where(sql`${table.idempotencyKey} IS NOT NULL`),
     check(
       'consent_grants_purpose_check',
-      sql`${table.purpose} IN ('join_loyalty','marketing','survey_participation','settlement_access','contact_sharing','community_membership')`,
+      sql`${table.purpose} IN ('join_loyalty','marketing','survey_participation','settlement_access','contact_sharing','community_membership','terms_acceptance','privacy_notice_presented','platform_marketing')`,
     ),
     check(
       'consent_grants_status_check',

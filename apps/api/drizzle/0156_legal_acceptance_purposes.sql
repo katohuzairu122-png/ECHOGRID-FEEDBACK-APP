@@ -1,0 +1,4 @@
+-- LEGAL-CENTER-01D: widen the existing consent ledger's purpose set (no new table, no data change). Existing rows already satisfy the wider check.
+-- Not applied to any shared database; applying it needs the Owner's explicit instruction.
+ALTER TABLE "consent_grants" DROP CONSTRAINT "consent_grants_purpose_check";--> statement-breakpoint
+ALTER TABLE "consent_grants" ADD CONSTRAINT "consent_grants_purpose_check" CHECK ("consent_grants"."purpose" IN ('join_loyalty','marketing','survey_participation','settlement_access','contact_sharing','community_membership','terms_acceptance','privacy_notice_presented','platform_marketing'));

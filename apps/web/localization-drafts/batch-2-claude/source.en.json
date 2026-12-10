@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Community Standards",
   "legal.footer.business": "Business Terms",
   "legal.footer.contact": "Legal Contact",
-  "legal.interimLink": "Existing interim page (not part of the approved legal set)"
+  "legal.interimLink": "Existing interim page (not part of the approved legal set)",
+  "legal.acceptance.termsLabel": "I accept the <terms>Terms of Service</terms> (version {version}).",
+  "legal.acceptance.privacyLabel": "The <privacy>Privacy Policy</privacy> (version {version}) explains how your information is handled. Please read it before you continue.",
+  "legal.acceptance.marketingLabel": "Send me news and offers from Tentaship. Optional, and you can change this at any time.",
+  "legal.acceptance.errors.required": "Accept the Terms of Service to continue.",
+  "legal.acceptance.errors.stale": "Our legal documents were updated. Review the current versions and try again.",
+  "legal.acceptance.errors.unavailable": "We could not save your acceptance. Nothing was recorded. Try again shortly.",
+  "legal.acceptance.reaccept.title": "Review our current terms",
+  "legal.acceptance.reaccept.intro": "To keep using your account, please review and accept the current Terms of Service.",
+  "legal.acceptance.reaccept.submit": "Accept and continue",
+  "legal.acceptance.reaccept.pending": "Saving…",
+  "legal.acceptance.reaccept.signOut": "Sign out"
 }

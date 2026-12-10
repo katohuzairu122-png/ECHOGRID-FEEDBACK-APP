@@ -297,6 +297,8 @@ export interface Bindings {
    * per environment only at an authorized activation.
    */
   CUSTOMER_RECOVERY_ENABLED?: string;
+  /** LEGAL-CENTER-01D: server-side gate for version-bound Terms acceptance at customer registration. Anything but "true" leaves registration unchanged. Not set in wrangler.toml; activation is the Owner's decision. */
+  LEGAL_ACCEPTANCE_ENABLED?: string | undefined;
   /** NETWORK-01: Network Feed feature flag. Disabled unless exactly "true". Not set in wrangler.toml. */
   NETWORK_FEED_ENABLED?: string;
   /** TSH-03: Tentaship Shuffle control. Disabled unless exactly "true" (independent of Badges, Drops and Community). Not set in wrangler.toml. */

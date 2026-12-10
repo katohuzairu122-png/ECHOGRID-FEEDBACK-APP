@@ -1413,5 +1413,16 @@
   "legal.footer.community": "کمیونٹی کے معیارات",
   "legal.footer.business": "کاروباری شرائط",
   "legal.footer.contact": "قانونی رابطہ",
-  "legal.interimLink": "موجودہ عارضی صفحہ (منظور شدہ قانونی دستاویزات کا حصہ نہیں)"
+  "legal.interimLink": "موجودہ عارضی صفحہ (منظور شدہ قانونی دستاویزات کا حصہ نہیں)",
+  "legal.acceptance.termsLabel": "میں <terms>سروس کی شرائط</terms> (ورژن {version}) قبول کرتا/کرتی ہوں۔",
+  "legal.acceptance.privacyLabel": "<privacy>رازداری کی پالیسی</privacy> (ورژن {version}) بتاتی ہے کہ آپ کی معلومات کو کیسے سنبھالا جاتا ہے۔ آگے بڑھنے سے پہلے براہِ کرم اسے پڑھ لیں۔",
+  "legal.acceptance.marketingLabel": "مجھے Tentaship کی خبریں اور پیشکشیں بھیجیں۔ یہ اختیاری ہے اور آپ اسے کسی بھی وقت بدل سکتے ہیں۔",
+  "legal.acceptance.errors.required": "جاری رکھنے کے لیے سروس کی شرائط قبول کریں۔",
+  "legal.acceptance.errors.stale": "ہماری قانونی دستاویزات اپ ڈیٹ ہو گئی ہیں۔ موجودہ ورژن دیکھیں اور دوبارہ کوشش کریں۔",
+  "legal.acceptance.errors.unavailable": "ہم آپ کی منظوری محفوظ نہیں کر سکے۔ کچھ بھی درج نہیں ہوا۔ براہِ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+  "legal.acceptance.reaccept.title": "ہماری موجودہ شرائط دیکھیں",
+  "legal.acceptance.reaccept.intro": "اپنا اکاؤنٹ استعمال کرتے رہنے کے لیے براہِ کرم موجودہ سروس کی شرائط دیکھیں اور قبول کریں۔",
+  "legal.acceptance.reaccept.submit": "قبول کریں اور جاری رکھیں",
+  "legal.acceptance.reaccept.pending": "محفوظ ہو رہا ہے…",
+  "legal.acceptance.reaccept.signOut": "سائن آؤٹ کریں"
 }

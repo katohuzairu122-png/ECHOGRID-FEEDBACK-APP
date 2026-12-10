@@ -3,15 +3,20 @@
 import { useActionState, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { requestEmailRegistrationAction, type EmailAuthState } from '@/lib/actions/customer-email-auth';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
 import { HomeLogoLink } from '@/components/brand';
 import { LanguageSelector } from '@/components/language-selector';
+import { AcceptanceFields } from '@/components/legal-center/acceptance-fields';
+import type { AcceptanceRequirements } from '@/lib/legal/legal-acceptance';
 
 const initial: EmailAuthState = {};
 
 /** Step 1 of sign-up. The answer is always "check your email" for a well-formed address, so it never reveals who is registered. */
-export function SignupRequestForm({ next, minLength }: { next: string; minLength?: number | undefined }) {
+export function SignupRequestForm({ next, minLength, acceptance = null, legalLocale = 'en' }: {
+  next: string; minLength?: number | undefined; acceptance?: AcceptanceRequirements | null; legalLocale?: string;
+}) {
   const [state, formAction, pending] = useActionState(requestEmailRegistrationAction, initial);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -21,6 +26,13 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
   const [showPasswordConfirmation, setShowPasswordConfirmation] = useState(false);
   const t = useTranslations('loyalty.customer.emailAuth');
   const tAuth = useTranslations('auth.login');
+  const tLegal = useTranslations('legal.acceptance');
+
+  const router = useRouter();
+  // A newer legal version was published while the form was open: reload so the form presents (and submits) the current ids.
+  useEffect(() => {
+    if (state.error === 'legal_stale') router.refresh();
+  }, [state.error, router]);
 
   useEffect(() => {
     if (!state.sent) return;
@@ -84,15 +96,17 @@ export function SignupRequestForm({ next, minLength }: { next: string; minLength
                   {showPasswordConfirmation ? tAuth('hidePassword') : tAuth('showPassword')}
                 </button>
               </div>
-              <p className="text-xs leading-5 text-neutral-600">
-                {t.rich('registrationLegalNotice', {
-                  terms: (chunks) => <Link href="/terms" className="font-medium text-brand-700 underline">{chunks}</Link>,
-                  privacy: (chunks) => <Link href="/privacy" className="font-medium text-brand-700 underline">{chunks}</Link>,
-                })}
-              </p>
+              {acceptance ? <AcceptanceFields requirements={acceptance} locale={legalLocale} /> : (
+                <p className="text-xs leading-5 text-neutral-600">
+                  {t.rich('registrationLegalNotice', {
+                    terms: (chunks) => <Link href="/terms" className="font-medium text-brand-700 underline">{chunks}</Link>,
+                    privacy: (chunks) => <Link href="/privacy" className="font-medium text-brand-700 underline">{chunks}</Link>,
+                  })}
+                </p>
+              )}
               {state.error && (
                 <p role="alert" className="text-sm text-danger">
-                  {t(`errors.${state.error}`)}
+                  {state.error === 'legal_required' ? tLegal('errors.required') : state.error === 'legal_stale' ? tLegal('errors.stale') : t(`errors.${state.error}`)}
                 </p>
               )}
               <Button type="submit" disabled={pending} className="w-full">

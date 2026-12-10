@@ -1413,5 +1413,16 @@
   "legal.footer.community": "কমিউনিটির মানদণ্ড",
   "legal.footer.business": "ব্যবসায়িক শর্তাবলি",
   "legal.footer.contact": "আইনি যোগাযোগ",
-  "legal.interimLink": "বিদ্যমান অন্তর্বর্তী পৃষ্ঠা (অনুমোদিত আইনি নথির অংশ নয়)"
+  "legal.interimLink": "বিদ্যমান অন্তর্বর্তী পৃষ্ঠা (অনুমোদিত আইনি নথির অংশ নয়)",
+  "legal.acceptance.termsLabel": "আমি <terms>পরিষেবার শর্তাবলি</terms> (সংস্করণ {version}) গ্রহণ করছি।",
+  "legal.acceptance.privacyLabel": "<privacy>গোপনীয়তা নীতি</privacy> (সংস্করণ {version}) ব্যাখ্যা করে আপনার তথ্য কীভাবে পরিচালিত হয়। এগিয়ে যাওয়ার আগে অনুগ্রহ করে এটি পড়ুন।",
+  "legal.acceptance.marketingLabel": "আমাকে Tentaship-এর খবর ও অফার পাঠান। এটি ঐচ্ছিক এবং আপনি যেকোনো সময় এটি বদলাতে পারেন।",
+  "legal.acceptance.errors.required": "চালিয়ে যেতে পরিষেবার শর্তাবলি গ্রহণ করুন।",
+  "legal.acceptance.errors.stale": "আমাদের আইনি নথি হালনাগাদ হয়েছে। বর্তমান সংস্করণগুলো দেখে আবার চেষ্টা করুন।",
+  "legal.acceptance.errors.unavailable": "আমরা আপনার সম্মতি সংরক্ষণ করতে পারিনি। কিছুই নথিভুক্ত হয়নি। একটু পরে আবার চেষ্টা করুন।",
+  "legal.acceptance.reaccept.title": "আমাদের বর্তমান শর্তাবলি দেখুন",
+  "legal.acceptance.reaccept.intro": "আপনার অ্যাকাউন্ট ব্যবহার চালিয়ে যেতে অনুগ্রহ করে বর্তমান পরিষেবার শর্তাবলি দেখে গ্রহণ করুন।",
+  "legal.acceptance.reaccept.submit": "গ্রহণ করে চালিয়ে যান",
+  "legal.acceptance.reaccept.pending": "সংরক্ষণ হচ্ছে…",
+  "legal.acceptance.reaccept.signOut": "সাইন আউট করুন"
 }

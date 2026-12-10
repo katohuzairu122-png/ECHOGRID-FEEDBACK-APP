@@ -1413,5 +1413,16 @@
   "legal.footer.community": "Omutindo gw’Ekitundu",
   "legal.footer.business": "Amateeka ga Bizinensi",
   "legal.footer.contact": "Okuyungibwa mu Mateeka",
-  "legal.interimLink": "Olupapula olw’ekiseera oluliwo (si lwa bubaka obukkirizibbwa obw’amateeka)"
+  "legal.interimLink": "Olupapula olw’ekiseera oluliwo (si lwa bubaka obukkirizibbwa obw’amateeka)",
+  "legal.acceptance.termsLabel": "Nzikiriza <terms>Obukwakkulizo bw’Empeereza</terms> (ekyokulabirako {version}).",
+  "legal.acceptance.privacyLabel": "<privacy>Enkola y’Ekyama</privacy> (ekyokulabirako {version}) ennyonnyola engeri amawulire go gye gakwatibwamu. Tusaba ogisome nga tonnaba kweyongerayo.",
+  "legal.acceptance.marketingLabel": "Mpeereze amawulire n’ebiweebwa okuva mu Tentaship. Kya kwesalirawo, era osobola okukikyusa buli kiseera.",
+  "legal.acceptance.errors.required": "Kkiriza Obukwakkulizo bw’Empeereza okweyongerayo.",
+  "legal.acceptance.errors.stale": "Empapula zaffe ez’amateeka zinnyikiddwa. Laba ennyiriri eziriwo kati olwo okolenga nate.",
+  "legal.acceptance.errors.unavailable": "Tetusobodde kutereka okukkiriza kwo. Tewali kyawandiikiddwa. Gezaako nate mu kaseera katono.",
+  "legal.acceptance.reaccept.title": "Laba obukwakkulizo bwaffe obuliwo kati",
+  "legal.acceptance.reaccept.intro": "Okusobola okweyongera okukozesa akawunti yo, tusaba olabe era okkirize Obukwakkulizo bw’Empeereza obuliwo kati.",
+  "legal.acceptance.reaccept.submit": "Kkiriza era weyongereyo",
+  "legal.acceptance.reaccept.pending": "Kitereka…",
+  "legal.acceptance.reaccept.signOut": "Fuluma"
 }

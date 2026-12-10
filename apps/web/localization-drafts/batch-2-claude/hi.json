@@ -1413,5 +1413,16 @@
   "legal.footer.community": "समुदाय मानक",
   "legal.footer.business": "व्यावसायिक शर्तें",
   "legal.footer.contact": "कानूनी संपर्क",
-  "legal.interimLink": "मौजूदा अंतरिम पृष्ठ (स्वीकृत कानूनी दस्तावेज़ों का हिस्सा नहीं)"
+  "legal.interimLink": "मौजूदा अंतरिम पृष्ठ (स्वीकृत कानूनी दस्तावेज़ों का हिस्सा नहीं)",
+  "legal.acceptance.termsLabel": "मैं <terms>सेवा की शर्तें</terms> (संस्करण {version}) स्वीकार करता/करती हूँ।",
+  "legal.acceptance.privacyLabel": "<privacy>गोपनीयता नीति</privacy> (संस्करण {version}) बताती है कि आपकी जानकारी कैसे संभाली जाती है। आगे बढ़ने से पहले कृपया इसे पढ़ें।",
+  "legal.acceptance.marketingLabel": "मुझे Tentaship की खबरें और ऑफ़र भेजें। यह वैकल्पिक है और आप इसे कभी भी बदल सकते हैं।",
+  "legal.acceptance.errors.required": "जारी रखने के लिए सेवा की शर्तें स्वीकार करें।",
+  "legal.acceptance.errors.stale": "हमारे कानूनी दस्तावेज़ अपडेट हो गए हैं। मौजूदा संस्करण देखें और फिर प्रयास करें।",
+  "legal.acceptance.errors.unavailable": "हम आपकी स्वीकृति सहेज नहीं सके। कुछ भी दर्ज नहीं हुआ। कृपया थोड़ी देर में फिर प्रयास करें।",
+  "legal.acceptance.reaccept.title": "हमारी मौजूदा शर्तें देखें",
+  "legal.acceptance.reaccept.intro": "अपना खाता इस्तेमाल करते रहने के लिए कृपया मौजूदा सेवा की शर्तें देखें और स्वीकार करें।",
+  "legal.acceptance.reaccept.submit": "स्वीकार करें और जारी रखें",
+  "legal.acceptance.reaccept.pending": "सहेजा जा रहा है…",
+  "legal.acceptance.reaccept.signOut": "साइन आउट करें"
 }

@@ -7,6 +7,7 @@ import { AppError } from '../lib/errors';
 import { rateLimit } from '../middleware/rate-limit';
 import { LEGAL_DOCUMENT_SLUGS, LEGAL_LOCALES } from '../db/schema/legal-documents';
 import { LegalDocumentService, LEGAL_JURISDICTION_PATTERN } from '../legal/legal-document.service';
+import { LegalAcceptanceService, isLegalAcceptanceEnabled } from '../legal/legal-acceptance.service';
 
 /**
  * LEGAL-CENTER-01A public Legal Center reads. Anonymous and read-only. Only PUBLISHED versions (and SUPERSEDED ones
@@ -33,6 +34,22 @@ const notFound = () => new AppError('Not found.', 404, 'LEGAL_NOT_FOUND');
 publicLegalDocumentRoutes.get('/', async (c) => {
   c.header('Cache-Control', 'public, max-age=60');
   return ok(c, await withService(c, (s) => s.listPublicDocuments()));
+});
+
+/**
+ * LEGAL-CENTER-01D: what a registration form must present. `active: false` (the gate is off, or Terms/Privacy are not both
+ * published) means the form stays exactly as it is today. Registered before `/:slug`, which would otherwise swallow it.
+ */
+publicLegalDocumentRoutes.get('/acceptance-requirements', async (c) => {
+  const locale = localeSchema.safeParse(c.req.query('locale') ?? 'en');
+  if (!locale.success) throw new AppError('Invalid locale.', 422, 'LEGAL_CONTENT_INVALID');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new LegalAcceptanceService(db, { enabled: isLegalAcceptanceEnabled(c.env) }).requirements(locale.data));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
 });
 
 publicLegalDocumentRoutes.get('/:slug', async (c) => {

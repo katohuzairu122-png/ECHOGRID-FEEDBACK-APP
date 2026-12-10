@@ -9,6 +9,7 @@ import { createSmsService } from './sms.service';
 import { TwilioVerifyService } from './twilio-verify.service';
 import { createCustomerEmailTrustedSource } from './customer-email-trusted-source';
 import { createSharedEmailAuthLimiter } from './customer-email-rate-limit';
+import { isLegalAcceptanceEnabled } from '../legal/legal-acceptance.service';
 import { createEmailRegistrationService } from './customer-email-auth.service';
 import { createRegistrationProofDelivery } from './customer-email-auth.delivery';
 import { createIsolatedCustomerEmailAuthRoutes, type IsolatedEmailAuthDependencies } from './customer-email-auth.routes';
@@ -75,6 +76,8 @@ export type EmailAuthParts = {
   limit: IsolatedEmailAuthDependencies['limit'];
   resolveTrustedSource: IsolatedEmailAuthDependencies['resolveTrustedSource'];
   legacyOtpSession?: IsolatedEmailAuthDependencies['legacyOtpSession'];
+  /** LEGAL-CENTER-01D gate; absent means off. */
+  legalAcceptanceEnabled?: boolean;
 };
 
 /** The one place that turns validated config and parts into the isolated routes' dependencies. */
@@ -86,12 +89,14 @@ export function createEmailAuthDependencies(config: ResolvedEmailAuthConfig, par
       passwordPolicy: { minLength: config.passwordMinLength },
       hasher: parts.hasher,
       deliver: parts.deliver,
+      ...(parts.legalAcceptanceEnabled ? { legalAcceptanceEnabled: true } : {}),
     });
   return {
     resolveTrustedSource: parts.resolveTrustedSource,
     keyForIdentifier: (address) => customerAuthLimiterIdentifier(config.hmacSecret, address),
     limit: parts.limit,
     requestProof: (address, next, signup) => parts.withDb((db) => registration(db).requestProof(address, next, signup)),
+    validateLegal: (input, locale) => parts.withDb((db) => registration(db).validateLegal(input, locale)),
     completeRegistration: (input) => parts.withDb(async (db) => {
       const completed = await registration(db).completeRegistration(input);
       if (!completed.ok) return completed;
@@ -177,6 +182,7 @@ export async function openEmailAuthRuntime(c: Context): Promise<EmailAuthRuntime
     hasher,
     deliver: createRegistrationProofDelivery({ email, webBaseUrl: config.webBaseUrl }),
     limit: createSharedEmailAuthLimiter(env.CUSTOMER_AUTH_RATE_LIMIT),
+    ...(isLegalAcceptanceEnabled(env) ? { legalAcceptanceEnabled: true } : {}),
     resolveTrustedSource: createCustomerEmailTrustedSource({
       ...(env.CLIENT_ATTRIBUTION_SECRET ? { attributionSecret: env.CLIENT_ATTRIBUTION_SECRET } : {}),
       ...(env.CLIENT_ATTRIBUTION_SECRET_PREVIOUS ? { previousAttributionSecret: env.CLIENT_ATTRIBUTION_SECRET_PREVIOUS } : {}),

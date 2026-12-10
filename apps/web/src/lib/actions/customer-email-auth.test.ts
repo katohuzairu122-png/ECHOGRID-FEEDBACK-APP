@@ -87,6 +87,30 @@ describe('customer email registration first step', () => {
     }
   });
 
+  it('LC-01D: sends the shown version ids, locale and the marketing choice only when the acceptance controls were on the form', async () => {
+    h.api.mockResolvedValue({ status: 202, body: { accepted: true } });
+    const ids = { termsVersionId: '141664f8-1ef4-4872-b445-fca151ba65aa', privacyVersionId: '241664f8-1ef4-4872-b445-fca151ba65aa', legalLocale: 'fr' };
+    // Terms not ticked: refused locally, no API call.
+    expect(await requestEmailRegistrationAction({}, signup(ids))).toEqual({ error: 'legal_required' });
+    expect(h.api).not.toHaveBeenCalled();
+    // Ticked, marketing left unchecked => marketing:false.
+    expect(await requestEmailRegistrationAction({}, signup({ ...ids, acceptTerms: 'on' }))).toEqual({ sent: true });
+    expect(h.api.mock.calls[0]![1].body).toMatchObject({ locale: 'fr', legalAcceptance: { termsVersionId: ids.termsVersionId, privacyVersionId: ids.privacyVersionId, marketing: false } });
+    // Marketing explicitly chosen.
+    await requestEmailRegistrationAction({}, signup({ ...ids, acceptTerms: 'on', marketingOptIn: 'on' }));
+    expect(h.api.mock.calls[1]![1].body.legalAcceptance.marketing).toBe(true);
+    // A form without the controls (gate off) sends no legal fields at all.
+    await requestEmailRegistrationAction({}, signup());
+    expect(h.api.mock.calls[2]![1].body).not.toHaveProperty('legalAcceptance');
+    expect(h.api.mock.calls[2]![1].body).not.toHaveProperty('locale');
+  });
+
+  it('LC-01D: maps the API legal refusals to translatable codes', async () => {
+    h.api.mockResolvedValueOnce({ status: 422, body: { code: 'LEGAL_ACCEPTANCE_REQUIRED' } }).mockResolvedValueOnce({ status: 409, body: { code: 'LEGAL_VERSION_STALE' } });
+    expect(await requestEmailRegistrationAction({}, signup())).toEqual({ error: 'legal_required' });
+    expect(await requestEmailRegistrationAction({}, signup())).toEqual({ error: 'legal_stale' });
+  });
+
   it('rejects too-short signup passwords before proof issuance using the configured policy', async () => {
     process.env.CUSTOMER_PASSWORD_MIN_LENGTH = '12';
     expect(await requestEmailRegistrationAction({}, signup({ password: 'short', passwordConfirmation: 'short' })))
