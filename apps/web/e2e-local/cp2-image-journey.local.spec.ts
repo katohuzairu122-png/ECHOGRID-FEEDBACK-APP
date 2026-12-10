@@ -115,6 +115,8 @@ test('5-6 moderator: sees text AND image, approves both', async ({ browser }) =>
   await expect(page.locator('article', { hasText: textWith })).toHaveCount(0, { timeout: 30_000 });
   await page.reload();
   await page.locator('article', { hasText: textPlain }).getByRole('button', { name: 'Approve revision' }).click();
+  // Wait for the approval to land before closing the context: closing early cancelled the request and left the text-only post 'submitted'.
+  await expect(page.locator('article', { hasText: textPlain })).toHaveCount(0, { timeout: 30_000 });
   await ctx.close();
 });
 
