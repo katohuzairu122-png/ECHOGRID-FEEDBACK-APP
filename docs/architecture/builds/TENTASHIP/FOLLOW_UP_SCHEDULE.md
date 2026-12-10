@@ -281,3 +281,23 @@ Root cause (from code and design tokens, not yet reproduced in a browser): the b
 | SWUX-03 | Unsaved-content guard (browser confirms before leaving with typed content). Reopening a saved draft still restores only name, title, description and questions (audience, frequency, branch, dates are not reloaded). | partially implemented |
 | SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
 | SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |
+
+## LEGAL-CENTER-01 — Global Legal Center and consent system (Owner directive, 2026-12-10, CRITICAL, pre-public-launch)
+
+Directive: build the technical system for 14 public legal documents, a DRAFT → IN_REVIEW → APPROVED → PUBLISHED → SUPERSEDED lifecycle, version-bound acceptance and withdrawal records, programme-specific loyalty consent, Community and B2B acceptance, a preferences page and contextual legal links, without treating unapproved drafts as effective. Reconciliation and roadmap: `LEGAL_CENTER_01_RECONCILIATION_AND_ROADMAP.md`. Stop before publication, merge or deployment without Owner authorization.
+
+| ID | Requirement | Status (strict) |
+|---|---|---|
+| LC-00 | Reconciliation against existing legal and consent code, and block roadmap 01A to 01J | implemented (documentation) |
+| LC-01A | Governance data model and API (migration 0155) | in progress |
+| LC-01B | Public Legal Center, 14 pages, downloads, footer | not started |
+| LC-01C | Platform legal administration UI | not started |
+| LC-01D | Global acceptance at registration, version-bound, re-acceptance | not started |
+| LC-01E | Programme-specific loyalty consent | not started |
+| LC-01F | Community joining bridged to published terms | not started |
+| LC-01G | Business SaaS and B2B acceptance, separate | not started |
+| LC-01H | Preferences and privacy page | not started |
+| LC-01I | i18n, translation approval status, governing-version notice, contextual links | not started |
+| LC-01J | Browser acceptance, hosted CI, production readiness checklist | not started |
+| LC-LAWYER | Approved texts, approvals, effective dates, translations, Community D1 to D5 | blocked on the lawyers |
+
