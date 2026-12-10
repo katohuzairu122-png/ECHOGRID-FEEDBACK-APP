@@ -95,6 +95,7 @@ export * from './community-reviews';
 export * from './business-profiles';
 export * from './b2b-participation';
 export * from './b2b-network';
+export * from './legal-documents';
 export * from './b2b-activities';
 export * from './b2b-research';
 export * from './b2b-partner-marketing';

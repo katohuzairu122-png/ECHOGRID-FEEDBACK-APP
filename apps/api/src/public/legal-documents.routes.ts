@@ -1,0 +1,61 @@
+import { Hono, type Context } from 'hono';
+import { z } from 'zod';
+import type { Bindings } from '../config/env';
+import { createDb } from '../db/client';
+import { ok } from '../lib/response';
+import { AppError } from '../lib/errors';
+import { rateLimit } from '../middleware/rate-limit';
+import { LEGAL_DOCUMENT_SLUGS, LEGAL_LOCALES } from '../db/schema/legal-documents';
+import { LegalDocumentService, LEGAL_JURISDICTION_PATTERN } from '../legal/legal-document.service';
+
+/**
+ * LEGAL-CENTER-01A public Legal Center reads. Anonymous and read-only. Only PUBLISHED versions (and SUPERSEDED ones
+ * in the history) are ever returned; a draft, an in-review or an approved-but-unpublished version is indistinguishable
+ * from "no such version" here. Admin identities are never exposed. With nothing published the answer is an accurate
+ * "not published" (published: null), never a placeholder text.
+ */
+export const publicLegalDocumentRoutes = new Hono<{ Bindings: Bindings }>();
+publicLegalDocumentRoutes.use('*', rateLimit('PUBLIC_RATE_LIMITER'));
+
+const slugSchema = z.enum(LEGAL_DOCUMENT_SLUGS);
+const localeSchema = z.enum(LEGAL_LOCALES);
+
+async function withService<T>(c: Context<{ Bindings: Bindings }>, work: (s: LegalDocumentService) => Promise<T>) {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return await work(new LegalDocumentService(db));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+}
+const notFound = () => new AppError('Not found.', 404, 'LEGAL_NOT_FOUND');
+
+publicLegalDocumentRoutes.get('/', async (c) => {
+  c.header('Cache-Control', 'public, max-age=60');
+  return ok(c, await withService(c, (s) => s.listPublicDocuments()));
+});
+
+publicLegalDocumentRoutes.get('/:slug', async (c) => {
+  const slug = slugSchema.safeParse(c.req.param('slug'));
+  if (!slug.success) throw notFound();
+  const locale = localeSchema.safeParse(c.req.query('locale') ?? 'en');
+  const jurisdiction = c.req.query('jurisdiction') ?? 'GLOBAL';
+  if (!locale.success || !LEGAL_JURISDICTION_PATTERN.test(jurisdiction)) throw new AppError('Invalid locale or jurisdiction.', 422, 'LEGAL_CONTENT_INVALID');
+  c.header('Cache-Control', 'public, max-age=60');
+  return ok(c, { slug: slug.data, published: await withService(c, (s) => s.getPublished(slug.data, locale.data, jurisdiction)) });
+});
+
+publicLegalDocumentRoutes.get('/:slug/history', async (c) => {
+  const slug = slugSchema.safeParse(c.req.param('slug'));
+  if (!slug.success) throw notFound();
+  c.header('Cache-Control', 'public, max-age=60');
+  return ok(c, await withService(c, (s) => s.publicHistory(slug.data)));
+});
+
+publicLegalDocumentRoutes.get('/:slug/versions/:id', async (c) => {
+  const slug = slugSchema.safeParse(c.req.param('slug'));
+  const id = z.string().uuid().safeParse(c.req.param('id'));
+  if (!slug.success || !id.success) throw notFound();
+  c.header('Cache-Control', 'public, max-age=300');
+  return ok(c, await withService(c, (s) => s.getPublicVersion(slug.data, id.data)));
+});
