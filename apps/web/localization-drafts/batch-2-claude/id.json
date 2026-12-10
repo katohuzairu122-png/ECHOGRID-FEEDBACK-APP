@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Untuk terus menggunakan akun Anda, harap tinjau dan terima Ketentuan Layanan saat ini.",
   "legal.acceptance.reaccept.submit": "Terima dan lanjutkan",
   "legal.acceptance.reaccept.pending": "Menyimpan…",
-  "legal.acceptance.reaccept.signOut": "Keluar"
+  "legal.acceptance.reaccept.signOut": "Keluar",
+  "legal.joinDisclosure.title": "Sebelum bergabung",
+  "legal.joinDisclosure.business": "Bisnis",
+  "legal.joinDisclosure.programme": "Program loyalitas",
+  "legal.joinDisclosure.programmeVersion": "Program, versi {version}",
+  "legal.joinDisclosure.noProgramme": "Belum ada program loyalitas aktif yang disiapkan.",
+  "legal.joinDisclosure.expiry": "Kedaluwarsa stempel",
+  "legal.joinDisclosure.expiryNever": "Stempel tidak kedaluwarsa.",
+  "legal.joinDisclosure.expiryDays": "Stempel kedaluwarsa setelah {days} hari.",
+  "legal.joinDisclosure.documents": "Dokumen",
+  "legal.joinDisclosure.termsVersion": "Ketentuan Layanan, versi {version}",
+  "legal.joinDisclosure.privacyVersion": "Kebijakan Privasi, versi {version}",
+  "legal.joinDisclosure.errors.required": "Tinjau detail program sebelum bergabung.",
+  "legal.joinDisclosure.errors.stale": "Detail program berubah. Tinjau lalu coba lagi."
 }

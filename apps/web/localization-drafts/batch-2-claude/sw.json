@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Ili kuendelea kutumia akaunti yako, tafadhali kagua na ukubali Masharti ya Huduma ya sasa.",
   "legal.acceptance.reaccept.submit": "Kubali na uendelee",
   "legal.acceptance.reaccept.pending": "Inahifadhi…",
-  "legal.acceptance.reaccept.signOut": "Toka"
+  "legal.acceptance.reaccept.signOut": "Toka",
+  "legal.joinDisclosure.title": "Kabla ya kujiunga",
+  "legal.joinDisclosure.business": "Biashara",
+  "legal.joinDisclosure.programme": "Mpango wa uaminifu",
+  "legal.joinDisclosure.programmeVersion": "Mpango, toleo {version}",
+  "legal.joinDisclosure.noProgramme": "Bado hakuna mpango wa uaminifu unaotumika uliowekwa.",
+  "legal.joinDisclosure.expiry": "Muda wa stempu kuisha",
+  "legal.joinDisclosure.expiryNever": "Stempu haziishi muda.",
+  "legal.joinDisclosure.expiryDays": "Stempu huisha baada ya siku {days}.",
+  "legal.joinDisclosure.documents": "Hati",
+  "legal.joinDisclosure.termsVersion": "Masharti ya Huduma, toleo {version}",
+  "legal.joinDisclosure.privacyVersion": "Sera ya Faragha, toleo {version}",
+  "legal.joinDisclosure.errors.required": "Kagua maelezo ya mpango kabla ya kujiunga.",
+  "legal.joinDisclosure.errors.stale": "Maelezo ya mpango yamebadilika. Yakague na ujaribu tena."
 }

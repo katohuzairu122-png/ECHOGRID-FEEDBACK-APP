@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Para magpatuloy sa paggamit ng iyong account, pakisuri at tanggapin ang kasalukuyang Mga Tuntunin ng Serbisyo.",
   "legal.acceptance.reaccept.submit": "Tanggapin at magpatuloy",
   "legal.acceptance.reaccept.pending": "Sine-save…",
-  "legal.acceptance.reaccept.signOut": "Mag-sign out"
+  "legal.acceptance.reaccept.signOut": "Mag-sign out",
+  "legal.joinDisclosure.title": "Bago sumali",
+  "legal.joinDisclosure.business": "Negosyo",
+  "legal.joinDisclosure.programme": "Loyalty program",
+  "legal.joinDisclosure.programmeVersion": "Program, bersyon {version}",
+  "legal.joinDisclosure.noProgramme": "Wala pang aktibong loyalty program na naka-set up.",
+  "legal.joinDisclosure.expiry": "Pag-expire ng stamp",
+  "legal.joinDisclosure.expiryNever": "Hindi nag-e-expire ang mga stamp.",
+  "legal.joinDisclosure.expiryDays": "Nag-e-expire ang mga stamp pagkatapos ng {days} araw.",
+  "legal.joinDisclosure.documents": "Mga dokumento",
+  "legal.joinDisclosure.termsVersion": "Mga Tuntunin ng Serbisyo, bersyon {version}",
+  "legal.joinDisclosure.privacyVersion": "Patakaran sa Privacy, bersyon {version}",
+  "legal.joinDisclosure.errors.required": "Suriin ang mga detalye ng program bago sumali.",
+  "legal.joinDisclosure.errors.stale": "Nagbago ang mga detalye ng program. Suriin ang mga ito at subukan muli."
 }

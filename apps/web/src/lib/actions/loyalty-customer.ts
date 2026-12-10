@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { legalLocale } from '@/lib/legal/legal-acceptance-api';
 import { CURRENT_JOIN_LOYALTY_CONSENT_VERSION } from '@echo-grid-feedback/shared-types';
 import type {
   CustomerMembershipDto,
@@ -47,31 +48,37 @@ export async function revokeCustomerQrAction(): Promise<CustomerQrCredential> {
   return customerApiFetch<CustomerQrCredential>('/loyalty/me/customer-qr/revoke', { method: 'POST', cache: 'no-store' });
 }
 
+/** LEGAL-CENTER-01E: the digest of the programme disclosure the customer reviewed, with the language it was shown in. Empty while no disclosure was shown. */
+async function disclosureFields(digest: string | undefined): Promise<{ disclosureDigest?: string; locale?: string }> {
+  if (typeof digest !== 'string' || !/^[0-9a-f]{64}$/.test(digest)) return {};
+  return { disclosureDigest: digest, locale: await legalLocale() };
+}
+
 /** Explicit customer-consented join through a server-verified business QR
  * context. Split 01 deliberately rejects arbitrary businessId-only enrollment,
  * and a join the customer did not explicitly accept: `consentAccepted` must be
  * the literal `true`. A Server Action can be invoked with any arguments, so it
  * refuses here without a round trip; the API enforces the same rule. */
-export async function joinLoyaltyAction(qrToken: string, consentAccepted: boolean): Promise<LoyaltyAccountDto> {
+export async function joinLoyaltyAction(qrToken: string, consentAccepted: boolean, disclosureDigest?: string): Promise<LoyaltyAccountDto> {
   if (consentAccepted !== true) {
     throw new ApiError('Accept the loyalty program consent to join.', 400, 'CONSENT_REQUIRED');
   }
   const result = await customerApiFetch<JoinCustomerMembershipResultDto>('/customer-memberships/join', {
     method: 'POST',
-    body: JSON.stringify({ qrToken, consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION }),
+    body: JSON.stringify({ qrToken, consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION, ...(await disclosureFields(disclosureDigest)) }),
   }, `/loyalty/${encodeURIComponent(qrToken)}`);
   revalidatePath('/loyalty/dashboard');
   return result.loyaltyAccount;
 }
 
 /** Enrollment-only UI adapter: preserves session redirects and returns a bounded error code. */
-export async function enrollFromQrAction(qrToken: string, consentAccepted: boolean): Promise<{ joined: boolean; phoneRequired?: boolean }> {
+export async function enrollFromQrAction(qrToken: string, consentAccepted: boolean, disclosureDigest?: string): Promise<{ joined: boolean; phoneRequired?: boolean; code?: string }> {
   try {
-    await joinLoyaltyAction(qrToken, consentAccepted);
+    await joinLoyaltyAction(qrToken, consentAccepted, disclosureDigest);
     return { joined: true };
   } catch (err) {
     rethrowControlFlow(err);
-    return { joined: false, phoneRequired: err instanceof ApiError && err.code === 'PHONE_VERIFICATION_REQUIRED' };
+    return { joined: false, phoneRequired: err instanceof ApiError && err.code === 'PHONE_VERIFICATION_REQUIRED', ...(err instanceof ApiError && (err.code === 'JOIN_DISCLOSURE_STALE' || err.code === 'JOIN_DISCLOSURE_REQUIRED') ? { code: err.code } : {}) };
   }
 }
 
@@ -86,7 +93,7 @@ export interface JoinAssistedResult {
   account?: LoyaltyAccountDto;
 }
 
-export async function joinAssistedAction(inviteToken: string, consentAccepted: boolean): Promise<JoinAssistedResult> {
+export async function joinAssistedAction(inviteToken: string, consentAccepted: boolean, disclosureDigest?: string): Promise<JoinAssistedResult> {
   if (consentAccepted !== true) return { error: 'Accept the loyalty program consent to join.', code: 'CONSENT_REQUIRED' };
   if (typeof inviteToken !== 'string' || inviteToken.length === 0 || inviteToken.length > 2048) {
     return { error: 'This invitation is not valid.', code: 'ONBOARDING_INVITE_INVALID' };
@@ -94,7 +101,7 @@ export async function joinAssistedAction(inviteToken: string, consentAccepted: b
   try {
     const result = await customerApiFetch<JoinCustomerMembershipResultDto>(
       '/customer-memberships/join-assisted',
-      { method: 'POST', body: JSON.stringify({ inviteToken, consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION }) },
+      { method: 'POST', body: JSON.stringify({ inviteToken, consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION, ...(await disclosureFields(disclosureDigest)) }) },
       `/loyalty/invite/${inviteToken}`,
     );
     revalidatePath('/loyalty/dashboard');

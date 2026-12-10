@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "আপনার অ্যাকাউন্ট ব্যবহার চালিয়ে যেতে অনুগ্রহ করে বর্তমান পরিষেবার শর্তাবলি দেখে গ্রহণ করুন।",
   "legal.acceptance.reaccept.submit": "গ্রহণ করে চালিয়ে যান",
   "legal.acceptance.reaccept.pending": "সংরক্ষণ হচ্ছে…",
-  "legal.acceptance.reaccept.signOut": "সাইন আউট করুন"
+  "legal.acceptance.reaccept.signOut": "সাইন আউট করুন",
+  "legal.joinDisclosure.title": "যোগ দেওয়ার আগে",
+  "legal.joinDisclosure.business": "ব্যবসা",
+  "legal.joinDisclosure.programme": "লয়্যালটি প্রোগ্রাম",
+  "legal.joinDisclosure.programmeVersion": "প্রোগ্রাম, সংস্করণ {version}",
+  "legal.joinDisclosure.noProgramme": "এখনও কোনো সক্রিয় লয়্যালটি প্রোগ্রাম সেট করা হয়নি।",
+  "legal.joinDisclosure.expiry": "স্ট্যাম্পের মেয়াদ",
+  "legal.joinDisclosure.expiryNever": "স্ট্যাম্পের মেয়াদ শেষ হয় না।",
+  "legal.joinDisclosure.expiryDays": "স্ট্যাম্প {days} দিন পরে মেয়াদোত্তীর্ণ হয়।",
+  "legal.joinDisclosure.documents": "নথিপত্র",
+  "legal.joinDisclosure.termsVersion": "পরিষেবার শর্তাবলি, সংস্করণ {version}",
+  "legal.joinDisclosure.privacyVersion": "গোপনীয়তা নীতি, সংস্করণ {version}",
+  "legal.joinDisclosure.errors.required": "যোগ দেওয়ার আগে প্রোগ্রামের বিবরণ দেখুন।",
+  "legal.joinDisclosure.errors.stale": "প্রোগ্রামের বিবরণ বদলেছে। সেগুলো দেখে আবার চেষ্টা করুন।"
 }
