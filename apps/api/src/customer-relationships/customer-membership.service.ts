@@ -9,6 +9,8 @@ import { endActiveMembership, lockCustomerBusinessRelationship } from './members
 import { recordBusinessInvitationAttribution } from '../qualification/referral.service';
 import { assertOwnerInvitationUsable } from '../customer-invitations/customer-invitation.service';
 import { assertEnrollmentCapacity } from '../entitlements/customer-capacity';
+import type { LegalLocale } from '../db/schema';
+import type { JoinDisclosureRecord, LoyaltyJoinDisclosureService } from '../legal/loyalty-join-disclosure.service';
 import { assertInviteCashierAuthorized, readVerificationState, type JoinAttribution } from './onboarding-attribution';
 
 export interface JoinCustomerMembershipInput {
@@ -29,6 +31,9 @@ export interface JoinCustomerMembershipInput {
    * the request body). When omitted, no onboarding event is recorded: callers must not invent one.
    */
   attribution?: JoinAttribution;
+  /** LEGAL-CENTER-01E: the disclosure digest and language the customer was shown. Only read while the disclosure gate is on. */
+  disclosureDigest?: string;
+  locale?: LegalLocale;
 }
 
 export interface JoinCustomerMembershipResult {
@@ -70,18 +75,22 @@ function translateJoinError(error: unknown): unknown {
 
 export class CustomerMembershipService {
   /** `capacityEnforced`: the Starter customer-capacity control (default off). Every join route passes it from its own environment. */
-  constructor(private readonly db: Database, private readonly options: { capacityEnforced?: boolean } = {}) {}
+  constructor(private readonly db: Database, private readonly options: { capacityEnforced?: boolean; disclosure?: LoyaltyJoinDisclosureService } = {}) {}
 
   /** Idempotent: joining a business you already belong to returns the existing membership and account. */
   async join(input: JoinCustomerMembershipInput): Promise<JoinCustomerMembershipResult> {
     try {
-      return await this.joinSerialized(input);
+      // LEGAL-CENTER-01E: while the gate is on the customer must have seen the CURRENT programme disclosure; what they saw is recorded with the consent.
+      const disclosure = this.options.disclosure
+        ? await this.options.disclosure.assertCurrent(input.businessId, input.locale ?? 'en', input.disclosureDigest)
+        : null;
+      return await this.joinSerialized(input, disclosure);
     } catch (error) {
       throw translateJoinError(error);
     }
   }
 
-  private async joinSerialized(input: JoinCustomerMembershipInput): Promise<JoinCustomerMembershipResult> {
+  private async joinSerialized(input: JoinCustomerMembershipInput, disclosure: JoinDisclosureRecord | null): Promise<JoinCustomerMembershipResult> {
     return this.db.transaction(async (tx) => {
       // Serialise concurrent joins of the same customer to the same business (a double-tap, a retry racing
       // the original request). Without this, both calls read "no membership", both insert, and the loser
@@ -163,6 +172,7 @@ export class CustomerMembershipService {
             onboardingSource: input.onboardingSource,
             onboardingReference: input.onboardingReference,
             membershipId: membership.id,
+            ...(disclosure ? { disclosure } : {}),
           },
         });
         // An idempotency key resolves to the grant it first created. If the customer has since withdrawn that

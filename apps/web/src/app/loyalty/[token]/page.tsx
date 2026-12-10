@@ -9,6 +9,7 @@ import { getLocaleOverride } from '@/lib/customer-language';
 import { LanguageSelector } from '@/components/language-selector';
 import { formats } from '@/i18n/formats';
 import { resolveOptionalQrActions } from '@/lib/optional-qr-actions';
+import { loadJoinDisclosure } from '@/lib/legal/join-disclosure';
 import { CheckinPanel } from './checkin-panel';
 
 export const dynamic = 'force-dynamic';
@@ -36,6 +37,9 @@ export default async function LoyaltyCheckinPage({ params, searchParams }: Loyal
   const resolved = signedIn ? await resolveOptionalQrActions(token) : null;
   if (resolved?.actions.includes('OPEN_LOYALTY_CARD')) redirect('/loyalty/dashboard/qr');
 
+  // LEGAL-CENTER-01E: the programme disclosure, only for a signed-in customer who can join; null (and the screen unchanged) while the API gate is off.
+  const canJoin = Boolean(resolved?.actions.includes('JOIN_LOYALTY'));
+  const disclosure = canJoin ? await loadJoinDisclosure({ qrToken: token }, `/loyalty/${encodeURIComponent(token)}`) : null;
   const locale = resolveSupportedLocale((await getLocaleOverride()) ?? qr.defaultLocale);
   const messages = await loadMessages(locale);
 
@@ -49,7 +53,8 @@ export default async function LoyaltyCheckinPage({ params, searchParams }: Loyal
         branchName={qr.branchName}
         businessName={qr.businessName}
         signedIn={Boolean(resolved)}
-        canJoin={Boolean(resolved?.actions.includes('JOIN_LOYALTY'))}
+        canJoin={canJoin}
+        disclosure={disclosure}
       />
     </NextIntlClientProvider>
   );

@@ -91,5 +91,22 @@
     "different": "El Centro legal muestra actualmente la versión {version}, que no es el texto abierto a la aceptación. El texto que aceptas es el que se muestra al unirte.",
     "notInLegalCenter": "Estos términos aún no se muestran en el Centro legal para este idioma.",
     "readLegalCenter": "Leer la versión del Centro legal"
+  },
+  "joinDisclosure": {
+    "title": "Antes de unirte",
+    "business": "Negocio",
+    "programme": "Programa de fidelidad",
+    "programmeVersion": "Programa, versión {version}",
+    "noProgramme": "Todavía no hay un programa de fidelidad activo.",
+    "expiry": "Caducidad de los sellos",
+    "expiryNever": "Los sellos no caducan.",
+    "expiryDays": "Los sellos caducan después de {days} días.",
+    "documents": "Documentos",
+    "termsVersion": "Términos de servicio, versión {version}",
+    "privacyVersion": "Política de privacidad, versión {version}",
+    "errors": {
+      "required": "Revisa los detalles del programa antes de unirte.",
+      "stale": "Los detalles del programa cambiaron. Revísalos e inténtalo de nuevo."
+    }
   }
 }

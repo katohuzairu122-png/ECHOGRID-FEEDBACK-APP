@@ -91,5 +91,22 @@
     "different": "The Legal Center currently shows version {version}, which is not the text open for acceptance. The text you accept is the one shown when you join.",
     "notInLegalCenter": "These terms are not yet shown in the Legal Center for this language.",
     "readLegalCenter": "Read the Legal Center version"
+  },
+  "joinDisclosure": {
+    "title": "Before you join",
+    "business": "Business",
+    "programme": "Loyalty programme",
+    "programmeVersion": "Programme, version {version}",
+    "noProgramme": "No active loyalty programme is set up yet.",
+    "expiry": "Stamp expiry",
+    "expiryNever": "Stamps do not expire.",
+    "expiryDays": "Stamps expire after {days} days.",
+    "documents": "Documents",
+    "termsVersion": "Terms of Service, version {version}",
+    "privacyVersion": "Privacy Policy, version {version}",
+    "errors": {
+      "required": "Review the programme details before joining.",
+      "stale": "The programme details changed. Review them and try again."
+    }
   }
 }
