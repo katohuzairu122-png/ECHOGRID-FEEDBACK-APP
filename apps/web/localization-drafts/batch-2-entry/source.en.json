@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Analytics",
+      "searchFeedback": "Search feedback →",
+      "trendTitle": "Sentiment trend",
+      "trendDescription": "Last 30 days, day by day",
+      "summariesTitle": "AI summaries",
+      "summariesDescription": "Auto-generated overviews with actionable recommendations",
+      "chart": {
+        "empty": "No data for this range yet.",
+        "ariaLabel": "Sentiment trend over time",
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Filter by branch",
+      "allBranches": "All branches"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Summary period",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "queuing": "Queuing…",
+      "generate": "Generate summary",
+      "queued": "Queued — this can take a moment. Refresh the page shortly to see it.",
+      "error": "Could not queue a new summary. Please try again."
+    },
+    "summariesList": {
+      "empty": "No AI summaries yet. Generate one above once there's feedback to summarize.",
+      "unavailable": "No AI analysis is available for this period.",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "positive": "{count} positive",
+      "neutral": "{count} neutral",
+      "negative": "{count} negative",
+      "feedbackCount": "{count, plural, one {# feedback item} other {# feedback items}}"
+    },
+    "search": {
+      "backToOverview": "← Back to overview",
+      "title": "Search feedback",
+      "emptyTitle": "No matching feedback",
+      "emptyDescription": "Try widening the date range or clearing a filter.",
+      "unknownBranch": "Unknown branch",
+      "positive": "positive",
+      "neutral": "neutral",
+      "negative": "negative",
+      "statusNew": "New",
+      "statusReviewed": "Reviewed",
+      "newer": "← Newer",
+      "older": "Older →"
+    },
+    "searchFilters": {
+      "branchLabel": "Branch",
+      "keywordLabel": "Search comments",
+      "sentimentLabel": "Sentiment",
+      "ratingLabel": "Rating",
+      "rangeLabel": "Date range",
+      "allBranches": "All branches",
+      "any": "Any",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "starSingular": "{n} star",
+      "starPlural": "{n} stars",
+      "range7": "Last 7 days",
+      "range30": "Last 30 days",
+      "range90": "Last 90 days",
+      "range365": "Last year",
+      "search": "Search"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Feedback",
+      "loyalty": "Loyalty",
+      "analytics": "Analytics",
+      "notifications": "Notifications",
+      "community": "Community"
+    },
+    "overview": {
+      "analyzed": "Feedback analyzed",
+      "positive": "Positive sentiment",
+      "loyaltyPreview": "Loyalty accounts shown",
+      "priority": "Priority actions",
+      "period": "Classified feedback · last 30 days",
+      "classifiedOnly": "Share of classified feedback in the last 30 days",
+      "noClassified": "No classified feedback in this period",
+      "upToFive": "Preview of up to 5 business-specific accounts",
+      "priorityHint": "Unresolved high-priority feedback · 5+ means more results",
+      "trend": "Feedback & sentiment",
+      "viewAnalytics": "View analytics",
+      "viewData": "View chart data",
+      "forms": "Manage feedback forms",
+      "scanCustomer": "Scan a customer QR",
+      "recentFeedback": "Recent feedback",
+      "noFeedback": "No feedback to display yet.",
+      "ratingOnly": "Rating-only feedback",
+      "review": "Review feedback",
+      "noPriority": "No unresolved high-priority feedback.",
+      "loyalty": "Business loyalty",
+      "loyaltyHint": "Each account and balance belongs to this business. Preview counts are not total customers.",
+      "noLoyalty": "No loyalty accounts to display yet.",
+      "points": "{count, plural, one {# business loyalty point} other {# business loyalty points}}",
+      "visits": "{count, plural, one {# visit} other {# visits}}",
+      "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "New feedback received",
+      "summary_ready": "AI summary ready",
+      "redemption_pending": "Redemption pending confirmation",
+      "points_earned": "Points earned",
+      "tier_upgraded": "Tier upgraded",
+      "reward_redeemed": "Reward redeemed",
+      "message_received": "New message from staff",
+      "message_reply_received": "Customer replied to a message",
+      "critical_feedback_alert": "Critical feedback alert"
+    },
+    "channels": {
+      "email": "Email",
+      "sms": "SMS",
+      "push": "Push"
+    },
+    "preferences": {
+      "eventColumn": "Event",
+      "channelAriaLabel": "{channel} notifications for {event}",
+      "saveFailedAlert": "Could not save preferences. Please try again.",
+      "saved": "Preferences saved.",
+      "saving": "Saving…",
+      "save": "Save preferences"
+    },
+    "staff": {
+      "title": "Notifications",
+      "myPreferencesTitle": "My preferences",
+      "myPreferencesDescription": "Choose how you're notified. Applies to your account only.",
+      "businessSettingsTitle": "Business settings",
+      "businessSettingsDescription": "Platform-wide delivery controls and the daily SMS cost cap.",
+      "settings": {
+        "emailLabel": "Email notifications",
+        "emailAriaLabel": "Email notifications enabled",
+        "emailDescription": "Platform-wide kill switch for every email event.",
+        "smsLabel": "SMS notifications",
+        "smsAriaLabel": "SMS notifications enabled",
+        "smsDescription": "Platform-wide kill switch for every SMS event.",
+        "maxSmsPerDayLabel": "Max SMS per day",
+        "maxSmsPerDayHint": "Cost safety cap -- SMS delivery silently stops once this is hit for the day.",
+        "saved": "Settings saved.",
+        "saving": "Saving…",
+        "save": "Save settings"
+      },
+      "log": {
+        "heading": "Recent activity",
+        "empty": "No notifications sent yet.",
+        "status": {
+          "sent": "sent",
+          "pending": "pending",
+          "failed": "failed"
+        }
+      }
+    },
+    "customer": {
+      "title": "Notification preferences",
+      "description": "Choose how you'd like to hear about your points and rewards."
+    }
   }
 }

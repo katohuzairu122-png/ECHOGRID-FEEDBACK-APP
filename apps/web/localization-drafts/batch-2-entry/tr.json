@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Analizler",
+      "searchFeedback": "Geri bildirim ara →",
+      "trendTitle": "Duygu eğilimi",
+      "trendDescription": "Son 30 gün, gün gün",
+      "summariesTitle": "Yapay zekâ özetleri",
+      "summariesDescription": "Uygulanabilir öneriler içeren otomatik özetler",
+      "chart": {
+        "empty": "Bu aralık için henüz veri yok.",
+        "ariaLabel": "Zamana göre duygu eğilimi",
+        "positive": "Olumlu",
+        "neutral": "Nötr",
+        "negative": "Olumsuz"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Şubeye göre filtrele",
+      "allBranches": "Tüm şubeler"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Özet dönemi",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "queuing": "Sıraya alınıyor…",
+      "generate": "Özet oluştur",
+      "queued": "Sıraya alındı. Bu işlem biraz sürebilir. Özeti görmek için kısa süre sonra sayfayı yenileyin.",
+      "error": "Yeni özet sıraya alınamadı. Tekrar deneyin."
+    },
+    "summariesList": {
+      "empty": "Henüz yapay zekâ özeti yok. Özetlenecek geri bildirim olduğunda yukarıdan bir özet oluşturun.",
+      "unavailable": "Bu dönem için yapay zekâ analizi yok.",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "monthly": "Aylık",
+      "positive": "{count} olumlu",
+      "neutral": "{count} nötr",
+      "negative": "{count} olumsuz",
+      "feedbackCount": "{count, plural, one {# geri bildirim} other {# geri bildirim}}"
+    },
+    "search": {
+      "backToOverview": "← Genel görünüme dön",
+      "title": "Geri bildirim ara",
+      "emptyTitle": "Eşleşen geri bildirim yok",
+      "emptyDescription": "Tarih aralığını genişletmeyi veya bir filtreyi kaldırmayı deneyin.",
+      "unknownBranch": "Bilinmeyen şube",
+      "positive": "olumlu",
+      "neutral": "nötr",
+      "negative": "olumsuz",
+      "statusNew": "Yeni",
+      "statusReviewed": "İncelendi",
+      "newer": "← Daha yeni",
+      "older": "Daha eski →"
+    },
+    "searchFilters": {
+      "branchLabel": "Şube",
+      "keywordLabel": "Yorumlarda ara",
+      "sentimentLabel": "Duygu",
+      "ratingLabel": "Puanlama",
+      "rangeLabel": "Tarih aralığı",
+      "allBranches": "Tüm şubeler",
+      "any": "Herhangi biri",
+      "positive": "Olumlu",
+      "neutral": "Nötr",
+      "negative": "Olumsuz",
+      "starSingular": "{n} yıldız",
+      "starPlural": "{n} yıldız",
+      "range7": "Son 7 gün",
+      "range30": "Son 30 gün",
+      "range90": "Son 90 gün",
+      "range365": "Son bir yıl",
+      "search": "Ara"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Geri bildirim",
+      "loyalty": "Sadakat",
+      "analytics": "Analizler",
+      "notifications": "Bildirimler",
+      "community": "Topluluk"
+    },
+    "overview": {
+      "analyzed": "Analiz edilen geri bildirimler",
+      "positive": "Olumlu duygu",
+      "loyaltyPreview": "Gösterilen sadakat hesapları",
+      "priority": "Öncelikli işlemler",
+      "period": "Sınıflandırılmış geri bildirim · son 30 gün",
+      "classifiedOnly": "Son 30 günde sınıflandırılan geri bildirimlerdeki pay",
+      "noClassified": "Bu dönemde sınıflandırılmış geri bildirim yok",
+      "upToFive": "Bu işletmeye ait en fazla 5 hesabın önizlemesi",
+      "priorityHint": "Çözülmemiş yüksek öncelikli geri bildirimler · 5+ daha fazla sonuç olduğunu gösterir",
+      "trend": "Geri bildirim ve duygu",
+      "viewAnalytics": "Analizleri görüntüle",
+      "viewData": "Grafik verilerini görüntüle",
+      "forms": "Geri bildirim formlarını yönet",
+      "scanCustomer": "Müşteri QR kodunu tara",
+      "recentFeedback": "Son geri bildirimler",
+      "noFeedback": "Henüz gösterilecek geri bildirim yok.",
+      "ratingOnly": "Yalnızca puan içeren geri bildirim",
+      "review": "Geri bildirimi incele",
+      "noPriority": "Çözülmemiş yüksek öncelikli geri bildirim yok.",
+      "loyalty": "İşletme sadakati",
+      "loyaltyHint": "Her hesap ve bakiye bu işletmeye aittir. Önizlemedeki sayılar toplam müşteri sayısı değildir.",
+      "noLoyalty": "Henüz gösterilecek sadakat hesabı yok.",
+      "points": "{count, plural, one {# işletme sadakat puanı} other {# işletme sadakat puanı}}",
+      "visits": "{count, plural, one {# ziyaret} other {# ziyaret}}",
+      "sentimentSummary": "{total, plural, one {# sınıflandırılmış geri bildirim} other {# sınıflandırılmış geri bildirim}} bu dönemde: {positive, number} olumlu, {neutral, number} nötr, {negative, number} olumsuz."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Yeni geri bildirim alındı",
+      "summary_ready": "Yapay zekâ özeti hazır",
+      "redemption_pending": "Ödül kullanımı onay bekliyor",
+      "points_earned": "Kazanılan puan",
+      "tier_upgraded": "Seviye yükseltildi",
+      "reward_redeemed": "Ödül kullanıldı",
+      "message_received": "Personelden yeni mesaj",
+      "message_reply_received": "Müşteri mesaja yanıt verdi",
+      "critical_feedback_alert": "Kritik geri bildirim uyarısı"
+    },
+    "channels": {
+      "email": "E-posta",
+      "sms": "SMS",
+      "push": "Anlık bildirim"
+    },
+    "preferences": {
+      "eventColumn": "Olay",
+      "channelAriaLabel": "{event} için {channel} bildirimleri",
+      "saveFailedAlert": "Tercihler kaydedilemedi. Tekrar deneyin.",
+      "saved": "Tercihler kaydedildi.",
+      "saving": "Kaydediliyor…",
+      "save": "Tercihleri kaydet"
+    },
+    "staff": {
+      "title": "Bildirimler",
+      "myPreferencesTitle": "Tercihlerim",
+      "myPreferencesDescription": "Bildirimleri nasıl alacağınızı seçin. Yalnızca hesabınız için geçerlidir.",
+      "businessSettingsTitle": "İşletme ayarları",
+      "businessSettingsDescription": "Platform genelinde gönderim kontrolleri ve günlük SMS maliyet sınırı.",
+      "settings": {
+        "emailLabel": "E-posta bildirimleri",
+        "emailAriaLabel": "E-posta bildirimleri etkin",
+        "emailDescription": "Platform genelinde tüm olaylar için e-posta bildirimlerini kapatan ana kontrol.",
+        "smsLabel": "SMS bildirimleri",
+        "smsAriaLabel": "SMS bildirimleri etkin",
+        "smsDescription": "Platform genelinde tüm olaylar için SMS bildirimlerini kapatan ana kontrol.",
+        "maxSmsPerDayLabel": "Günlük en fazla SMS",
+        "maxSmsPerDayHint": "Maliyet sınırı: günlük sınıra ulaşıldığında SMS gönderimi bildirim yapılmadan durur.",
+        "saved": "Ayarlar kaydedildi.",
+        "saving": "Kaydediliyor…",
+        "save": "Ayarları kaydet"
+      },
+      "log": {
+        "heading": "Son işlemler",
+        "empty": "Henüz bildirim gönderilmedi.",
+        "status": {
+          "sent": "gönderildi",
+          "pending": "beklemede",
+          "failed": "başarısız"
+        }
+      }
+    },
+    "customer": {
+      "title": "Bildirim tercihleri",
+      "description": "Puanlarınız ve ödülleriniz hakkında nasıl bilgi almak istediğinizi seçin."
+    }
   }
 }

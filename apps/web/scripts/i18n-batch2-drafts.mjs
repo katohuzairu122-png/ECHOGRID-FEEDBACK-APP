@@ -2,12 +2,15 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { DOT_OWNED } from '../localization-drafts/batch-2-claude/scope.mjs';
+import { validateAll as validateIndependentDrafts } from '../localization-drafts/batch-2-claude/validate.mjs';
 import {
   BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY,
 } from '../../../packages/shared-types/src/locale-registry.ts';
 
 const sourceRoot = new URL('../messages/en/', import.meta.url);
 const draftRoot = new URL('../localization-drafts/batch-2-entry/', import.meta.url);
+const independentRoot = new URL('../localization-drafts/batch-2-claude/', import.meta.url);
 const json = (url) => JSON.parse(readFileSync(url, 'utf8'));
 const scripts = {
   Arab: /\p{Script=Arabic}/u,
@@ -23,6 +26,9 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['dashboard.overview.scanCustomer', ['QR']],
+  ...['businessSettingsDescription', 'settings.smsLabel', 'settings.smsAriaLabel', 'settings.smsDescription',
+    'settings.maxSmsPerDayLabel', 'settings.maxSmsPerDayHint'].map((key) => [`notifications.staff.${key}`, ['SMS']]),
   ['businessCommunity.insights.period', ['UTC']],
   ['businessCommunity.posts.composer.link', ['https']],
   ...['composer.imageHelp', 'errors.image'].map((key) => [
@@ -48,6 +54,7 @@ const cashierRoleNameCopy = new Set([
 ]);
 // Approved feature names and channel labels are invariant, not untranslated interface copy.
 const invariantBrandCopy = new Map([
+  ['notifications.channels.sms', 'SMS'],
   ['b2b.engagement.whatsapp', 'WhatsApp'],
   ['loyalty.automationBuilder.channels.whatsapp', 'WhatsApp'],
   ['loyalty.automationBuilder.channels.sms', 'SMS'],
@@ -65,6 +72,9 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'analytics.page.trendDescription', 'analytics.searchFilters.range7', 'analytics.searchFilters.range30',
+  'analytics.searchFilters.range90', 'dashboard.overview.period', 'dashboard.overview.classifiedOnly',
+  'dashboard.overview.upToFive', 'dashboard.overview.priorityHint',
   'businessCommunity.posts.composer.imageHelp',
   'businessCommunity.posts.errors.image',
   'loyalty.integrationsCentre.recentFailures',
@@ -100,6 +110,16 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['analytics.page.searchFeedback', 'forwardArrow'],
+  ...['backToOverview', 'newer'].map((key) => [`analytics.search.${key}`, 'backArrow']),
+  ['analytics.search.older', 'forwardArrow'],
+  ...['positive', 'neutral', 'negative'].map((key) => [`analytics.summariesList.${key}`, ['count']]),
+  ...['starSingular', 'starPlural'].map((key) => [`analytics.searchFilters.${key}`, ['n']]),
+  ['analytics.summariesList.feedbackCount', 'countPlural'],
+  ['dashboard.overview.points', 'countPlural'],
+  ['dashboard.overview.visits', 'countPlural'],
+  ['dashboard.overview.sentimentSummary', 'dashboardSentiment'],
+  ['notifications.preferences.channelAriaLabel', ['channel', 'event']],
   ['businessCommunity.participation.suppressed', ['min']],
   ['businessCommunity.insights.suppressed', ['min']],
   ['businessCommunity.insights.range', ['days']],
@@ -350,6 +370,18 @@ function parseModerationOutcome(value) {
   return arms.length === 3 && !body.slice(cursor).trim() ? samples : null;
 }
 
+const sentimentNumbers = ['positive', 'neutral', 'negative'].map((name) => `{${name}, number}`);
+
+function parseDashboardSentiment(value, locale) {
+  const match = value.match(/^(\{total,\s*plural,\s*(?:(?:zero|one|two|few|many|other)\s*\{[^{}]+\}\s*)+\})([^]+)$/u);
+  if (!match) return null;
+  const parsed = parseCountPlural(match[1].replace('{total,', '{count,'), locale);
+  const suffix = match[2];
+  if (!parsed || sentimentNumbers.some((marker) => !suffix.includes(marker) || suffix.includes(`'${marker}`))) return null;
+  if (!plainText.test(sentimentNumbers.reduce((text, marker) => text.replace(marker, ''), suffix))) return null;
+  return { ...parsed, suffix };
+}
+
 // Only these explicit contracts are supported. Do not silently interpret new ICU syntax or arbitrary HTML.
 function validCopy(key, value, locale) {
   const contract = structuredCopy.get(key);
@@ -371,6 +403,7 @@ function validCopy(key, value, locale) {
     const label = value.slice(0, -1).trim();
     return value.endsWith(arrow) && plainText.test(label) && !/[←→]/u.test(label);
   }
+  if (contract === 'dashboardSentiment') return parseDashboardSentiment(value, locale) !== null;
   if (contract === 'moderationOutcome') return parseModerationOutcome(value) !== null;
   if (contract === 'countPlural' || contract === 'retainedVersions' || contract === 'nPlural' || contract === 'smsNPlural' || contract === 'audienceNPlural' || purchasePluralEdges.has(contract) || contract === 'analyticsCell') return parseCountPlural(value, locale, contract) !== null;
   if (contract === 'machineReward') {
@@ -450,6 +483,7 @@ export function validateDraft(locale, draft, source) {
           (value.match(/(?<![A-Za-z0-9-])three-in-seven(?![A-Za-z0-9-])/gu)?.length ?? 0) !== 1) {
         errors.push(`${locale}:${key}: mission name example changed`);
       }
+      if (key === 'dashboard.overview.priorityHint' && !value.includes('5+')) errors.push(`${locale}:${key}: preview overflow marker changed`);
       if (numericCopy.has(key) && !isDeepStrictEqual(numbers(value), numbers(original))) errors.push(`${locale}:${key}: source numeric values changed`);
       if ((key === 'b2b.overview.planLocked' || key === 'b2b.dashboard.upgradeGrowth') && !/\bGrowth\b/u.test(value)) errors.push(`${locale}:${key}: fixed plan name changed`);
       if (key === 'b2b.dashboard.commercialLocked' && ![/\bGrowth\b/u, /\bBusiness\b/u].every((plan) => plan.test(value))) {
@@ -510,7 +544,12 @@ function readEnglish() {
 
 export function readEntryReview() {
   const messages = readEnglish();
-  const scoped = { businessCommunity: messages.businessCommunity, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
+  const dashboard = {};
+  for (const path of DOT_OWNED) {
+    const [, section, key] = path.split('.');
+    (dashboard[section] ??= {})[key] = messages.dashboard[section][key];
+  }
+  const scoped = { analytics: messages.analytics, notifications: messages.notifications, dashboard, businessCommunity: messages.businessCommunity, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
     staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
@@ -612,11 +651,19 @@ export function readEntryReview() {
  * Coverage is about checked draft strings, not approved translations or available locales.
  * Always derive gaps from the current English tree, not a hand-maintained milestone.
  */
-export function reportFullCoverage(review = readEntryReview()) {
+export function reportFullCoverage(review = readEntryReview(), independent = null) {
   if (review.errors.length) throw new Error(review.errors.join('\n'));
   const english = flatten(readEnglish(), [], new Map(), true);
   const counts = Object.fromEntries(BATCH_2_DRAFT_LOCALES.map((locale) => [locale, 0]));
   const drafts = new Map(review.dossiers.map(({ locale, draft }) => [locale, flatten(draft)]));
+  if (independent) {
+    for (const [locale, draft] of drafts) {
+      for (const [key, value] of Object.entries(independent[locale])) {
+        if (!english.has(key) || draft.has(key)) throw new Error(`${locale}:${key}: unknown or overlapping independent key`);
+        draft.set(key, value);
+      }
+    }
+  }
   const domains = new Map();
   const gapList = [];
   for (const [key, message] of english) {
@@ -649,6 +696,22 @@ export function reportFullCoverage(review = readEntryReview()) {
   };
 }
 
+export function reportCombinedCoverage(review = readEntryReview()) {
+  const { problems, shards } = validateIndependentDrafts();
+  const english = flatten(readEnglish(), [], new Map(), true);
+  const snapshot = Object.entries(json(new URL('source.en.json', independentRoot)));
+  if (snapshot.some(([key, value]) => english.get(key) !== value)) problems.push('Independent English source has drifted.');
+  for (const locale of BATCH_2_DRAFT_LOCALES) {
+    const saved = json(new URL(`${locale}.json`, independentRoot));
+    if (!isDeepStrictEqual(saved, shards[locale])) problems.push(`${locale}: independent saved messages differ from validated drafts.`);
+    if (!isDeepStrictEqual(Object.keys(saved).sort(), snapshot.map(([key]) => key).sort())) {
+      problems.push(`${locale}: independent shard differs from its English key set.`);
+    }
+  }
+  if (problems.length) throw new Error(problems.join('\n'));
+  return reportFullCoverage(review, shards);
+}
+
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
@@ -677,6 +740,13 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
           : parsed.suffix;
         sample = [1, 5].map((n) => `<bdi>${escape(parsed.prefix + parsed.forms[parsed.rules.select(n)].replace('#', fmt.format(n)) + suffix)}</bdi>`).join(' · ');
       }
+    }
+    if (contract === 'dashboardSentiment') {
+      const { rules, forms, suffix } = parseDashboardSentiment(value, locale);
+      const fmt = new Intl.NumberFormat(locale);
+      const totals = [2, 2, 1];
+      const tail = sentimentNumbers.reduce((text, marker, i) => text.replace(marker, fmt.format(totals[i])), suffix);
+      sample = `<bdi>${escape(forms[rules.select(5)].replace('#', fmt.format(5)) + tail)}</bdi>`;
     }
     if (contract === 'multiplier') {
       sample = sample.replace('{value}×', `<bdi dir="ltr">${escape(new Intl.NumberFormat(locale).format(2))}×</bdi>`);
@@ -755,6 +825,10 @@ function renderReviewCopy(messages, prefix, marker, heading, locale = 'en') {
       for (const arg of contract) {
         const labels = { name: 'Example Tier', tierName: 'Example Tier', currency: 'KWD', reward: 'Example Reward', version: 'v2.1', date: '2030-01-15', timezone: 'Asia/Kuwait' };
         if (prefix === 'loyalty.rfmSegments' && arg === 'segment') labels.segment = messages.segment.loyal;
+        if (prefix === 'notifications') {
+          labels.channel = messages.channels.email;
+          labels.event = messages.events.points_earned;
+        }
         if (prefix === 'businessCommunity') {
           labels.from = '2030-01-01';
           labels.to = '2030-01-30';
@@ -962,6 +1036,9 @@ export function renderEntryPreview(dossiers) {
       <hr>${renderReviewCopy(draft.loyalty.loyaltyAnalytics, 'loyalty.loyaltyAnalytics', 'data-loyalty-analytics-copy', draft.loyalty.loyaltyAnalytics.title, locale)}
       <hr>${renderReviewCopy(draft.loyalty.directory, 'loyalty.directory', 'data-loyalty-directory-copy', draft.loyalty.directory.title, locale)}
       <hr>${renderReviewCopy(Object.fromEntries(Object.entries(draft.businessCommunity).filter(([key]) => key !== 'posts')), 'businessCommunity', 'data-business-community-copy', draft.businessCommunity.title, locale)}
+      <hr>${renderReviewCopy(draft.analytics, 'analytics', 'data-analytics-copy', draft.analytics.page.title, locale)}
+      <hr>${renderReviewCopy(draft.notifications, 'notifications', 'data-notifications-copy', draft.notifications.staff.title, locale)}
+      <hr>${renderReviewCopy(draft.dashboard, 'dashboard', 'data-dashboard-copy', draft.dashboard.nav.analytics, locale)}
       <hr>${renderReviewCopy(draft.businessCommunity.posts, 'businessCommunity.posts', 'data-business-community-posts-copy', draft.businessCommunity.posts.title, locale)}
       <hr>${renderReviewCopy(draft.messaging.staff, 'messaging.staff', 'data-staff-messages-copy', draft.messaging.staff.title, locale)}
       <hr>${renderReviewCopy(account.emailAuth, `${customer}.emailAuth`, 'data-customer-email-copy', account.emailAuth.signUpTitle)}
@@ -1003,10 +1080,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else {
     console.log(`${report.dossiers.length} draft locales: ${report.scopedKeys}/${report.totalSourceKeys} source keys each; ${report.dossiers.length * report.scopedKeys} checked strings. No locale activated.`);
     const command = process.argv[2];
-    if (command === '--coverage' || command === '--require-complete') {
-      const coverage = reportFullCoverage(report);
-      console.log(`Full-app draft coverage: ${coverage.translated}/${coverage.expected}; ${coverage.remaining} missing. Drafts are not approved or active.`);
-      if (command === '--coverage') {
+    if (['--coverage', '--combined-coverage', '--require-complete'].includes(command)) {
+      const combined = command !== '--coverage';
+      const coverage = combined ? reportCombinedCoverage(report) : reportFullCoverage(report);
+      console.log(`${combined ? 'Combined full-app' : 'Full-app'} draft coverage: ${coverage.translated}/${coverage.expected}; ${coverage.remaining} missing. Drafts are not approved or active.`);
+      if (command !== '--require-complete') {
         if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(coverage, null, 2) + '\n', { flag: 'wx' });
       } else if (!coverage.allDrafted) {
         process.exitCode = 1;

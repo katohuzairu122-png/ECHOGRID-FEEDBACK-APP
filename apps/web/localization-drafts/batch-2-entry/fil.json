@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Mga analitika",
+      "searchFeedback": "Maghanap ng puna →",
+      "trendTitle": "Takbo ng saloobin",
+      "trendDescription": "Nakaraang 30 araw, kada araw",
+      "summariesTitle": "Mga buod ng AI",
+      "summariesDescription": "Mga awtomatikong buod na may mga rekomendasyong maaari mong isagawa",
+      "chart": {
+        "empty": "Wala pang datos para sa saklaw na ito.",
+        "ariaLabel": "Pagbabago ng saloobin sa paglipas ng panahon",
+        "positive": "Positibo",
+        "neutral": "Neutral ang tono",
+        "negative": "Negatibo"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "I-filter ayon sa sangay",
+      "allBranches": "Lahat ng sangay"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Panahon ng buod",
+      "daily": "Araw-araw",
+      "weekly": "Lingguhan",
+      "monthly": "Buwanan",
+      "queuing": "Idinaragdag sa pila…",
+      "generate": "Bumuo ng buod",
+      "queued": "Nakapila na. Maaaring magtagal sandali. I-refresh ang pahina mamaya para makita ang buod.",
+      "error": "Hindi maidagdag sa pila ang bagong buod. Subukan ulit."
+    },
+    "summariesList": {
+      "empty": "Wala pang buod ng AI. Bumuo ng isa sa itaas kapag may puna nang mabubuod.",
+      "unavailable": "Walang pagsusuri ng AI para sa panahong ito.",
+      "daily": "Araw-araw",
+      "weekly": "Lingguhan",
+      "monthly": "Buwanan",
+      "positive": "{count} na positibo",
+      "neutral": "{count} na neutral",
+      "negative": "{count} na negatibo",
+      "feedbackCount": "{count, plural, one {# puna} other {# na puna}}"
+    },
+    "search": {
+      "backToOverview": "← Bumalik sa pangkalahatang-ideya",
+      "title": "Maghanap ng puna",
+      "emptyTitle": "Walang tugmang puna",
+      "emptyDescription": "Palawakin ang saklaw ng petsa o alisin ang isang filter.",
+      "unknownBranch": "Hindi kilalang sangay",
+      "positive": "positibo",
+      "neutral": "walang kinikilingan",
+      "negative": "negatibo",
+      "statusNew": "Bago",
+      "statusReviewed": "Nasuri na",
+      "newer": "← Mas bago",
+      "older": "Mas luma →"
+    },
+    "searchFilters": {
+      "branchLabel": "Sangay",
+      "keywordLabel": "Maghanap sa mga komento",
+      "sentimentLabel": "Saloobin",
+      "ratingLabel": "Marka",
+      "rangeLabel": "Saklaw ng petsa",
+      "allBranches": "Lahat ng sangay",
+      "any": "Anuman",
+      "positive": "Positibo",
+      "neutral": "Neutral ang tono",
+      "negative": "Negatibo",
+      "starSingular": "{n} bituin",
+      "starPlural": "{n} bituin",
+      "range7": "Nakaraang 7 araw",
+      "range30": "Nakaraang 30 araw",
+      "range90": "Nakaraang 90 araw",
+      "range365": "Nakaraang taon",
+      "search": "Maghanap"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Puna ng mga customer",
+      "loyalty": "Loyalty ng customer",
+      "analytics": "Mga analitika",
+      "notifications": "Mga notification",
+      "community": "Komunidad"
+    },
+    "overview": {
+      "analyzed": "Mga nasuring puna",
+      "positive": "Positibong saloobin",
+      "loyaltyPreview": "Mga ipinakitang loyalty account",
+      "priority": "Mga dapat unahin",
+      "period": "Mga nauring puna · nakaraang 30 araw",
+      "classifiedOnly": "Bahagi ng mga nauring puna sa nakaraang 30 araw",
+      "noClassified": "Walang nauring puna sa panahong ito",
+      "upToFive": "Silip sa hanggang 5 account ng negosyong ito",
+      "priorityHint": "Mga hindi pa nalutas na mataas ang priyoridad · ang 5+ ay nangangahulugang may iba pang resulta",
+      "trend": "Puna at saloobin",
+      "viewAnalytics": "Tingnan ang pagsusuri",
+      "viewData": "Tingnan ang datos ng tsart",
+      "forms": "Pamahalaan ang mga form ng puna",
+      "scanCustomer": "I-scan ang QR ng customer",
+      "recentFeedback": "Mga kamakailang puna",
+      "noFeedback": "Wala pang punang maipapakita.",
+      "ratingOnly": "Punang rating lang",
+      "review": "Suriin ang puna",
+      "noPriority": "Walang hindi pa nalulutas na punang mataas ang priyoridad.",
+      "loyalty": "Loyalty ng negosyo",
+      "loyaltyHint": "Para lang sa negosyong ito ang bawat account at balanse. Hindi kabuuang bilang ng mga customer ang ipinapakita sa silip.",
+      "noLoyalty": "Wala pang loyalty account na maipapakita.",
+      "points": "{count, plural, one {# puntos ng loyalty ng negosyo} other {# na puntos ng loyalty ng negosyo}}",
+      "visits": "{count, plural, one {# pagbisita} other {# pagbisita}}",
+      "sentimentSummary": "{total, plural, one {# nauring puna} other {# nauring puna}} sa panahong ito: {positive, number} na positibo, {neutral, number} na neutral, {negative, number} na negatibo."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "May bagong puna",
+      "summary_ready": "Handa na ang buod ng AI",
+      "redemption_pending": "Naghihintay ng kumpirmasyon ang pag-redeem",
+      "points_earned": "Mga nakuhang puntos",
+      "tier_upgraded": "Tumaas ang antas",
+      "reward_redeemed": "Na-redeem na ang reward",
+      "message_received": "Bagong mensahe mula sa kawani",
+      "message_reply_received": "Sumagot ang customer sa mensahe",
+      "critical_feedback_alert": "Alerto sa kritikal na puna"
+    },
+    "channels": {
+      "email": "Sa email",
+      "sms": "SMS",
+      "push": "Push na abiso"
+    },
+    "preferences": {
+      "eventColumn": "Pangyayari",
+      "channelAriaLabel": "Mga abiso sa {channel} para sa {event}",
+      "saveFailedAlert": "Hindi na-save ang mga kagustuhan. Subukan ulit.",
+      "saved": "Na-save na ang mga kagustuhan.",
+      "saving": "Sine-save…",
+      "save": "I-save ang mga kagustuhan"
+    },
+    "staff": {
+      "title": "Mga notification",
+      "myPreferencesTitle": "Mga kagustuhan ko",
+      "myPreferencesDescription": "Piliin kung paano ka aabisuhan. Para lang ito sa account mo.",
+      "businessSettingsTitle": "Mga setting ng negosyo",
+      "businessSettingsDescription": "Mga kontrol sa pagpapadala sa buong platform at arawang limitasyon sa gastos sa SMS.",
+      "settings": {
+        "emailLabel": "Mga abiso sa email",
+        "emailAriaLabel": "Naka-on ang mga abiso sa email",
+        "emailDescription": "Kontrol para i-off ang lahat ng abiso sa email sa buong platform.",
+        "smsLabel": "Mga abiso sa SMS",
+        "smsAriaLabel": "Naka-on ang mga abiso sa SMS",
+        "smsDescription": "Kontrol para i-off ang lahat ng abiso sa SMS sa buong platform.",
+        "maxSmsPerDayLabel": "Pinakamaraming SMS kada araw",
+        "maxSmsPerDayHint": "Limitasyon sa gastos: kapag naabot ang limitasyon ngayong araw, titigil ang pagpapadala ng SMS nang walang abiso.",
+        "saved": "Na-save ang mga setting.",
+        "saving": "Sine-save…",
+        "save": "I-save ang mga setting"
+      },
+      "log": {
+        "heading": "Kamakailang aktibidad",
+        "empty": "Wala pang naipadalang abiso.",
+        "status": {
+          "sent": "naipadala",
+          "pending": "nakabinbin",
+          "failed": "nabigo"
+        }
+      }
+    },
+    "customer": {
+      "title": "Mga kagustuhan sa abiso",
+      "description": "Piliin kung paano mo gustong makatanggap ng balita tungkol sa mga puntos at reward mo."
+    }
   }
 }

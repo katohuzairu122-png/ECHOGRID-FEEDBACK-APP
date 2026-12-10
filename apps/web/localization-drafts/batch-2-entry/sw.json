@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Uchanganuzi",
+      "searchFeedback": "Tafuta maoni →",
+      "trendTitle": "Mwenendo wa mitazamo",
+      "trendDescription": "Siku 30 zilizopita, siku kwa siku",
+      "summariesTitle": "Muhtasari wa AI",
+      "summariesDescription": "Muhtasari unaotengenezwa kiotomatiki, wenye mapendekezo ya kutekeleza",
+      "chart": {
+        "empty": "Bado hakuna data ya kipindi hiki.",
+        "ariaLabel": "Mwenendo wa mitazamo kwa muda",
+        "positive": "Chanya",
+        "neutral": "Isiyoegemea upande wowote",
+        "negative": "Hasi"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Chuja kwa tawi",
+      "allBranches": "Matawi yote"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Kipindi cha muhtasari",
+      "daily": "Kila siku",
+      "weekly": "Kila wiki",
+      "monthly": "Kila mwezi",
+      "queuing": "Inaongezwa kwenye foleni…",
+      "generate": "Tengeneza muhtasari",
+      "queued": "Imewekwa kwenye foleni. Inaweza kuchukua muda mfupi. Onyesha upya ukurasa baada ya muda ili kuona muhtasari.",
+      "error": "Muhtasari mpya haukuweza kuwekwa kwenye foleni. Jaribu tena."
+    },
+    "summariesList": {
+      "empty": "Bado hakuna muhtasari wa AI. Tengeneza mmoja hapo juu maoni ya kufupishwa yakipatikana.",
+      "unavailable": "Hakuna uchambuzi wa AI unaopatikana kwa kipindi hiki.",
+      "daily": "Kila siku",
+      "weekly": "Kila wiki",
+      "monthly": "Kila mwezi",
+      "positive": "{count} chanya",
+      "neutral": "{count} zisizoegemea",
+      "negative": "{count} hasi",
+      "feedbackCount": "{count, plural, one {oni #} other {maoni #}}"
+    },
+    "search": {
+      "backToOverview": "← Rudi kwenye muhtasari",
+      "title": "Tafuta maoni",
+      "emptyTitle": "Hakuna maoni yanayolingana",
+      "emptyDescription": "Jaribu kupanua kipindi cha tarehe au kuondoa kichujio.",
+      "unknownBranch": "Tawi lisilojulikana",
+      "positive": "chanya",
+      "neutral": "isiyoegemea",
+      "negative": "hasi",
+      "statusNew": "Mpya",
+      "statusReviewed": "Yamepitiwa",
+      "newer": "← Mpya zaidi",
+      "older": "Za zamani zaidi →"
+    },
+    "searchFilters": {
+      "branchLabel": "Tawi",
+      "keywordLabel": "Tafuta kwenye maoni",
+      "sentimentLabel": "Mtazamo",
+      "ratingLabel": "Ukadiriaji",
+      "rangeLabel": "Kipindi cha tarehe",
+      "allBranches": "Matawi yote",
+      "any": "Yoyote",
+      "positive": "Chanya",
+      "neutral": "Isiyoegemea upande wowote",
+      "negative": "Hasi",
+      "starSingular": "Nyota {n}",
+      "starPlural": "Nyota {n}",
+      "range7": "Siku 7 zilizopita",
+      "range30": "Siku 30 zilizopita",
+      "range90": "Siku 90 zilizopita",
+      "range365": "Mwaka uliopita",
+      "search": "Tafuta"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Maoni ya wateja",
+      "loyalty": "Uaminifu wa wateja",
+      "analytics": "Uchanganuzi",
+      "notifications": "Arifa",
+      "community": "Jumuiya"
+    },
+    "overview": {
+      "analyzed": "Maoni yaliyochambuliwa",
+      "positive": "Mtazamo chanya",
+      "loyaltyPreview": "Akaunti za uaminifu zilizoonyeshwa",
+      "priority": "Hatua za kipaumbele",
+      "period": "Maoni yaliyopangwa kwa makundi · siku 30 zilizopita",
+      "classifiedOnly": "Sehemu ya maoni yaliyopangwa kwa makundi katika siku 30 zilizopita",
+      "noClassified": "Hakuna maoni yaliyopangwa kwa makundi katika kipindi hiki",
+      "upToFive": "Onyesho la hadi akaunti 5 za biashara hii",
+      "priorityHint": "Maoni ya kipaumbele cha juu ambayo bado hayajatatuliwa · 5+ inamaanisha kuna matokeo zaidi",
+      "trend": "Maoni na mitazamo",
+      "viewAnalytics": "Angalia uchambuzi",
+      "viewData": "Angalia data ya chati",
+      "forms": "Dhibiti fomu za maoni",
+      "scanCustomer": "Changanua QR ya mteja",
+      "recentFeedback": "Maoni ya karibuni",
+      "noFeedback": "Bado hakuna maoni ya kuonyesha.",
+      "ratingOnly": "Maoni yenye ukadiriaji pekee",
+      "review": "Kagua maoni",
+      "noPriority": "Hakuna maoni ya kipaumbele cha juu ambayo bado hayajatatuliwa.",
+      "loyalty": "Uaminifu wa biashara",
+      "loyaltyHint": "Kila akaunti na salio ni vya biashara hii. Idadi katika onyesho si jumla ya wateja.",
+      "noLoyalty": "Bado hakuna akaunti za uaminifu za kuonyesha.",
+      "points": "{count, plural, one {pointi # ya uaminifu wa biashara} other {pointi # za uaminifu wa biashara}}",
+      "visits": "{count, plural, one {ziara #} other {ziara #}}",
+      "sentimentSummary": "{total, plural, one {oni # lililoainishwa} other {maoni # yaliyoainishwa}} katika kipindi hiki: {positive, number} chanya, {neutral, number} yasiyoegemea, {negative, number} hasi."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Maoni mapya yamepokelewa",
+      "summary_ready": "Muhtasari wa AI uko tayari",
+      "redemption_pending": "Ukombozi wa zawadi unasubiri uthibitisho",
+      "points_earned": "Pointi zilizopatikana",
+      "tier_upgraded": "Kiwango kimepanda",
+      "reward_redeemed": "Zawadi imekombolewa",
+      "message_received": "Ujumbe mpya kutoka kwa mfanyakazi",
+      "message_reply_received": "Mteja amejibu ujumbe",
+      "critical_feedback_alert": "Tahadhari ya maoni muhimu"
+    },
+    "channels": {
+      "email": "Barua pepe",
+      "sms": "SMS",
+      "push": "Arifa ya moja kwa moja"
+    },
+    "preferences": {
+      "eventColumn": "Tukio",
+      "channelAriaLabel": "Arifa za {channel} kwa tukio la {event}",
+      "saveFailedAlert": "Mapendeleo hayakuweza kuhifadhiwa. Jaribu tena.",
+      "saved": "Mapendeleo yamehifadhiwa.",
+      "saving": "Inahifadhiwa…",
+      "save": "Hifadhi mapendeleo"
+    },
+    "staff": {
+      "title": "Arifa",
+      "myPreferencesTitle": "Mapendeleo yangu",
+      "myPreferencesDescription": "Chagua jinsi utakavyopokea arifa. Hii inahusu akaunti yako pekee.",
+      "businessSettingsTitle": "Mipangilio ya biashara",
+      "businessSettingsDescription": "Vidhibiti vya utumaji katika jukwaa zima na kikomo cha kila siku cha gharama za SMS.",
+      "settings": {
+        "emailLabel": "Arifa za barua pepe",
+        "emailAriaLabel": "Arifa za barua pepe zimewashwa",
+        "emailDescription": "Kidhibiti cha kuzima arifa za barua pepe kwa matukio yote kwenye jukwaa zima.",
+        "smsLabel": "Arifa za SMS",
+        "smsAriaLabel": "Arifa za SMS zimewashwa",
+        "smsDescription": "Kidhibiti cha kuzima arifa za SMS kwa matukio yote kwenye jukwaa zima.",
+        "maxSmsPerDayLabel": "Idadi ya juu ya SMS kwa siku",
+        "maxSmsPerDayHint": "Kikomo cha gharama: kikomo cha siku kikifikiwa, utumaji wa SMS husimama bila arifa.",
+        "saved": "Mipangilio imehifadhiwa.",
+        "saving": "Inahifadhiwa…",
+        "save": "Hifadhi mipangilio"
+      },
+      "log": {
+        "heading": "Shughuli za hivi karibuni",
+        "empty": "Bado hakuna arifa zilizotumwa.",
+        "status": {
+          "sent": "imetumwa",
+          "pending": "inasubiri",
+          "failed": "imeshindwa"
+        }
+      }
+    },
+    "customer": {
+      "title": "Mapendeleo ya arifa",
+      "description": "Chagua jinsi ungependa kupata taarifa kuhusu pointi na zawadi zako."
+    }
   }
 }

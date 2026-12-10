@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "বিশ্লেষণ",
+      "searchFeedback": "মতামত খুঁজুন →",
+      "trendTitle": "মতামতের প্রবণতা",
+      "trendDescription": "গত 30 দিনের দৈনিক হিসাব",
+      "summariesTitle": "এআই সারাংশ",
+      "summariesDescription": "স্বয়ংক্রিয় সারাংশ ও বাস্তবায়নযোগ্য সুপারিশ",
+      "chart": {
+        "empty": "এই সময়সীমার জন্য এখনো কোনো তথ্য নেই।",
+        "ariaLabel": "সময়ের সঙ্গে মতামতের প্রবণতা",
+        "positive": "ইতিবাচক",
+        "neutral": "নিরপেক্ষ",
+        "negative": "নেতিবাচক"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "শাখা অনুযায়ী ফিল্টার করুন",
+      "allBranches": "সব শাখা"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "সারাংশের সময়কাল",
+      "daily": "দৈনিক",
+      "weekly": "সাপ্তাহিক",
+      "monthly": "মাসিক",
+      "queuing": "সারিতে যোগ করা হচ্ছে…",
+      "generate": "সারাংশ তৈরি করুন",
+      "queued": "সারিতে যোগ হয়েছে। কিছুটা সময় লাগতে পারে। সারাংশ দেখতে কিছুক্ষণ পর পৃষ্ঠাটি রিফ্রেশ করুন।",
+      "error": "নতুন সারাংশ সারিতে যোগ করা যায়নি। আবার চেষ্টা করুন।"
+    },
+    "summariesList": {
+      "empty": "এখনো কোনো এআই সারাংশ নেই। সারাংশ করার মতো মতামত এলে উপরে থেকে তৈরি করুন।",
+      "unavailable": "এই সময়কালের জন্য এআই বিশ্লেষণ উপলভ্য নয়।",
+      "daily": "দৈনিক",
+      "weekly": "সাপ্তাহিক",
+      "monthly": "মাসিক",
+      "positive": "{count} ইতিবাচক",
+      "neutral": "{count} নিরপেক্ষ",
+      "negative": "{count} নেতিবাচক",
+      "feedbackCount": "{count, plural, one {#টি মতামত} other {#টি মতামত}}"
+    },
+    "search": {
+      "backToOverview": "← সংক্ষিপ্ত বিবরণে ফিরুন",
+      "title": "মতামত খুঁজুন",
+      "emptyTitle": "মিল থাকা কোনো মতামত নেই",
+      "emptyDescription": "তারিখের সীমা বাড়িয়ে বা কোনো ফিল্টার সরিয়ে দেখুন।",
+      "unknownBranch": "অজানা শাখা",
+      "positive": "ইতিবাচক",
+      "neutral": "নিরপেক্ষ",
+      "negative": "নেতিবাচক",
+      "statusNew": "নতুন",
+      "statusReviewed": "পর্যালোচিত",
+      "newer": "← নতুন নথি",
+      "older": "পুরোনো নথি →"
+    },
+    "searchFilters": {
+      "branchLabel": "শাখা",
+      "keywordLabel": "মন্তব্য খুঁজুন",
+      "sentimentLabel": "মতামতের ধরন",
+      "ratingLabel": "রেটিং",
+      "rangeLabel": "তারিখের সীমা",
+      "allBranches": "সব শাখা",
+      "any": "যেকোনো",
+      "positive": "ইতিবাচক",
+      "neutral": "নিরপেক্ষ",
+      "negative": "নেতিবাচক",
+      "starSingular": "{n} তারা",
+      "starPlural": "{n} তারা",
+      "range7": "গত 7 দিন",
+      "range30": "গত 30 দিন",
+      "range90": "গত 90 দিন",
+      "range365": "গত এক বছর",
+      "search": "খুঁজুন"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "মতামত",
+      "loyalty": "লয়্যালটি",
+      "analytics": "বিশ্লেষণ",
+      "notifications": "বিজ্ঞপ্তি",
+      "community": "কমিউনিটি"
+    },
+    "overview": {
+      "analyzed": "বিশ্লেষিত মতামত",
+      "positive": "ইতিবাচক মনোভাব",
+      "loyaltyPreview": "দেখানো লয়্যালটি অ্যাকাউন্ট",
+      "priority": "অগ্রাধিকারের কাজ",
+      "period": "শ্রেণিবদ্ধ মতামত · গত 30 দিন",
+      "classifiedOnly": "গত 30 দিনের শ্রেণিবদ্ধ মতামতের অনুপাত",
+      "noClassified": "এই সময়কালে কোনো শ্রেণিবদ্ধ মতামত নেই",
+      "upToFive": "এই ব্যবসার সর্বোচ্চ 5টি অ্যাকাউন্টের পূর্বরূপ",
+      "priorityHint": "অমীমাংসিত উচ্চ অগ্রাধিকারের মতামত · 5+ মানে আরও ফলাফল আছে",
+      "trend": "মতামত ও মনোভাব",
+      "viewAnalytics": "বিশ্লেষণ দেখুন",
+      "viewData": "চার্টের তথ্য দেখুন",
+      "forms": "মতামতের ফর্ম পরিচালনা করুন",
+      "scanCustomer": "গ্রাহকের QR স্ক্যান করুন",
+      "recentFeedback": "সাম্প্রতিক মতামত",
+      "noFeedback": "দেখানোর মতো কোনো মতামত এখনো নেই।",
+      "ratingOnly": "শুধু রেটিং-ভিত্তিক মতামত",
+      "review": "মতামত পর্যালোচনা করুন",
+      "noPriority": "কোনো অমীমাংসিত উচ্চ অগ্রাধিকারের মতামত নেই।",
+      "loyalty": "ব্যবসার লয়্যালটি",
+      "loyaltyHint": "প্রতিটি অ্যাকাউন্ট ও ব্যালান্স এই ব্যবসার। পূর্বরূপের সংখ্যা মোট গ্রাহকের সংখ্যা নয়।",
+      "noLoyalty": "দেখানোর মতো কোনো লয়্যালটি অ্যাকাউন্ট এখনো নেই।",
+      "points": "{count, plural, one {# ব্যবসায়িক লয়্যালটি পয়েন্ট} other {# ব্যবসায়িক লয়্যালটি পয়েন্ট}}",
+      "visits": "{count, plural, one {# বার ভিজিট} other {# বার ভিজিট}}",
+      "sentimentSummary": "{total, plural, one {#টি শ্রেণিবদ্ধ মতামত} other {#টি শ্রেণিবদ্ধ মতামত}} এই সময়কালে: {positive, number} ইতিবাচক, {neutral, number} নিরপেক্ষ, {negative, number} নেতিবাচক।"
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "নতুন মতামত এসেছে",
+      "summary_ready": "এআই সারাংশ প্রস্তুত",
+      "redemption_pending": "রিডেম্পশন নিশ্চিতকরণের অপেক্ষায়",
+      "points_earned": "অর্জিত পয়েন্ট",
+      "tier_upgraded": "স্তর উন্নীত হয়েছে",
+      "reward_redeemed": "পুরস্কার রিডিম হয়েছে",
+      "message_received": "কর্মীর কাছ থেকে নতুন বার্তা",
+      "message_reply_received": "গ্রাহক বার্তার উত্তর দিয়েছেন",
+      "critical_feedback_alert": "গুরুত্বপূর্ণ মতামতের সতর্কতা"
+    },
+    "channels": {
+      "email": "ইমেইল",
+      "sms": "SMS",
+      "push": "পুশ নোটিফিকেশন"
+    },
+    "preferences": {
+      "eventColumn": "ঘটনা",
+      "channelAriaLabel": "{event} এর জন্য {channel} বিজ্ঞপ্তি",
+      "saveFailedAlert": "পছন্দগুলো সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+      "saved": "পছন্দগুলো সংরক্ষিত হয়েছে।",
+      "saving": "সংরক্ষণ হচ্ছে…",
+      "save": "পছন্দ সংরক্ষণ করুন"
+    },
+    "staff": {
+      "title": "বিজ্ঞপ্তি",
+      "myPreferencesTitle": "আমার পছন্দ",
+      "myPreferencesDescription": "কীভাবে বিজ্ঞপ্তি পাবেন তা বেছে নিন। শুধু আপনার অ্যাকাউন্টে প্রযোজ্য।",
+      "businessSettingsTitle": "ব্যবসার সেটিংস",
+      "businessSettingsDescription": "পুরো প্ল্যাটফর্মে বার্তা পাঠানোর নিয়ন্ত্রণ ও দৈনিক SMS ব্যয়ের সীমা।",
+      "settings": {
+        "emailLabel": "ইমেইল বিজ্ঞপ্তি",
+        "emailAriaLabel": "ইমেইল বিজ্ঞপ্তি চালু আছে",
+        "emailDescription": "পুরো প্ল্যাটফর্মের সব ঘটনার ইমেইল বিজ্ঞপ্তি বন্ধ করার নিয়ন্ত্রণ।",
+        "smsLabel": "SMS বিজ্ঞপ্তি",
+        "smsAriaLabel": "SMS বিজ্ঞপ্তি চালু আছে",
+        "smsDescription": "পুরো প্ল্যাটফর্মের সব ঘটনার SMS বিজ্ঞপ্তি বন্ধ করার নিয়ন্ত্রণ।",
+        "maxSmsPerDayLabel": "দৈনিক সর্বোচ্চ SMS",
+        "maxSmsPerDayHint": "ব্যয় সুরক্ষা: সীমায় পৌঁছালে সেদিন আর কোনো SMS পাঠানো হয় না এবং আলাদা করে জানানো হয় না।",
+        "saved": "সেটিংস সংরক্ষিত হয়েছে।",
+        "saving": "সংরক্ষণ হচ্ছে…",
+        "save": "সেটিংস সংরক্ষণ করুন"
+      },
+      "log": {
+        "heading": "সাম্প্রতিক কার্যকলাপ",
+        "empty": "এখনো কোনো বিজ্ঞপ্তি পাঠানো হয়নি।",
+        "status": {
+          "sent": "পাঠানো হয়েছে",
+          "pending": "অপেক্ষমাণ",
+          "failed": "ব্যর্থ"
+        }
+      }
+    },
+    "customer": {
+      "title": "বিজ্ঞপ্তির পছন্দ",
+      "description": "আপনার পয়েন্ট ও পুরস্কারের খবর কীভাবে পাবেন তা বেছে নিন।"
+    }
   }
 }

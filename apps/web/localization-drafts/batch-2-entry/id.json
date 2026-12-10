@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Analitik",
+      "searchFeedback": "Cari masukan →",
+      "trendTitle": "Tren sentimen",
+      "trendDescription": "30 hari terakhir, per hari",
+      "summariesTitle": "Ringkasan AI",
+      "summariesDescription": "Ikhtisar otomatis dengan saran yang dapat ditindaklanjuti",
+      "chart": {
+        "empty": "Belum ada data untuk rentang ini.",
+        "ariaLabel": "Tren sentimen dari waktu ke waktu",
+        "positive": "Positif",
+        "neutral": "Bernada netral",
+        "negative": "Negatif"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Filter menurut cabang",
+      "allBranches": "Semua cabang"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Periode ringkasan",
+      "daily": "Harian",
+      "weekly": "Mingguan",
+      "monthly": "Bulanan",
+      "queuing": "Menambahkan ke antrean…",
+      "generate": "Buat ringkasan",
+      "queued": "Sudah masuk antrean. Ini mungkin perlu waktu sebentar. Muat ulang halaman sebentar lagi untuk melihat ringkasannya.",
+      "error": "Ringkasan baru tidak dapat ditambahkan ke antrean. Coba lagi."
+    },
+    "summariesList": {
+      "empty": "Belum ada ringkasan AI. Buat ringkasan di atas jika sudah ada masukan untuk diringkas.",
+      "unavailable": "Tidak ada analisis AI untuk periode ini.",
+      "daily": "Harian",
+      "weekly": "Mingguan",
+      "monthly": "Bulanan",
+      "positive": "{count} positif",
+      "neutral": "{count} netral",
+      "negative": "{count} negatif",
+      "feedbackCount": "{count, plural, other {# masukan}}"
+    },
+    "search": {
+      "backToOverview": "← Kembali ke ringkasan",
+      "title": "Cari masukan",
+      "emptyTitle": "Tidak ada masukan yang cocok",
+      "emptyDescription": "Coba perluas rentang tanggal atau hapus salah satu filter.",
+      "unknownBranch": "Cabang tidak diketahui",
+      "positive": "positif",
+      "neutral": "netral",
+      "negative": "negatif",
+      "statusNew": "Baru",
+      "statusReviewed": "Sudah ditinjau",
+      "newer": "← Lebih baru",
+      "older": "Lebih lama →"
+    },
+    "searchFilters": {
+      "branchLabel": "Cabang",
+      "keywordLabel": "Cari dalam komentar",
+      "sentimentLabel": "Sentimen",
+      "ratingLabel": "Penilaian",
+      "rangeLabel": "Rentang tanggal",
+      "allBranches": "Semua cabang",
+      "any": "Apa saja",
+      "positive": "Positif",
+      "neutral": "Bernada netral",
+      "negative": "Negatif",
+      "starSingular": "{n} bintang",
+      "starPlural": "{n} bintang",
+      "range7": "7 hari terakhir",
+      "range30": "30 hari terakhir",
+      "range90": "90 hari terakhir",
+      "range365": "Setahun terakhir",
+      "search": "Cari"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Masukan pelanggan",
+      "loyalty": "Loyalitas",
+      "analytics": "Analitik",
+      "notifications": "Notifikasi",
+      "community": "Komunitas"
+    },
+    "overview": {
+      "analyzed": "Masukan yang dianalisis",
+      "positive": "Sentimen positif",
+      "loyaltyPreview": "Akun loyalitas yang ditampilkan",
+      "priority": "Tindakan prioritas",
+      "period": "Masukan terklasifikasi · 30 hari terakhir",
+      "classifiedOnly": "Proporsi dari masukan terklasifikasi dalam 30 hari terakhir",
+      "noClassified": "Tidak ada masukan terklasifikasi dalam periode ini",
+      "upToFive": "Pratinjau maksimal 5 akun milik bisnis ini",
+      "priorityHint": "Masukan prioritas tinggi yang belum diselesaikan · 5+ berarti ada hasil lain",
+      "trend": "Masukan dan sentimen",
+      "viewAnalytics": "Lihat analitik",
+      "viewData": "Lihat data grafik",
+      "forms": "Kelola formulir masukan",
+      "scanCustomer": "Pindai QR pelanggan",
+      "recentFeedback": "Masukan terbaru",
+      "noFeedback": "Belum ada masukan yang bisa ditampilkan.",
+      "ratingOnly": "Masukan berupa penilaian saja",
+      "review": "Tinjau masukan",
+      "noPriority": "Tidak ada masukan prioritas tinggi yang belum diselesaikan.",
+      "loyalty": "Loyalitas bisnis",
+      "loyaltyHint": "Setiap akun dan saldo adalah milik bisnis ini. Jumlah dalam pratinjau bukan total pelanggan.",
+      "noLoyalty": "Belum ada akun loyalitas yang bisa ditampilkan.",
+      "points": "{count, plural, other {# poin loyalitas bisnis}}",
+      "visits": "{count, plural, other {# kunjungan}}",
+      "sentimentSummary": "{total, plural, other {# masukan terklasifikasi}} dalam periode ini: {positive, number} positif, {neutral, number} netral, {negative, number} negatif."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Masukan baru diterima",
+      "summary_ready": "Ringkasan AI siap",
+      "redemption_pending": "Penukaran menunggu konfirmasi",
+      "points_earned": "Poin yang diperoleh",
+      "tier_upgraded": "Tingkat naik",
+      "reward_redeemed": "Hadiah ditukarkan",
+      "message_received": "Pesan baru dari staf",
+      "message_reply_received": "Pelanggan membalas pesan",
+      "critical_feedback_alert": "Peringatan masukan kritis"
+    },
+    "channels": {
+      "email": "Surel",
+      "sms": "SMS",
+      "push": "Notifikasi push"
+    },
+    "preferences": {
+      "eventColumn": "Peristiwa",
+      "channelAriaLabel": "Notifikasi {channel} untuk {event}",
+      "saveFailedAlert": "Preferensi tidak dapat disimpan. Coba lagi.",
+      "saved": "Preferensi disimpan.",
+      "saving": "Sedang menyimpan…",
+      "save": "Simpan preferensi"
+    },
+    "staff": {
+      "title": "Notifikasi",
+      "myPreferencesTitle": "Preferensi saya",
+      "myPreferencesDescription": "Pilih cara menerima notifikasi. Pengaturan ini hanya berlaku untuk akun Anda.",
+      "businessSettingsTitle": "Pengaturan bisnis",
+      "businessSettingsDescription": "Kontrol pengiriman seluruh platform dan batas biaya SMS harian.",
+      "settings": {
+        "emailLabel": "Notifikasi email",
+        "emailAriaLabel": "Notifikasi email diaktifkan",
+        "emailDescription": "Sakelar untuk menonaktifkan notifikasi email bagi semua peristiwa di seluruh platform.",
+        "smsLabel": "Notifikasi SMS",
+        "smsAriaLabel": "Notifikasi SMS diaktifkan",
+        "smsDescription": "Sakelar untuk menonaktifkan notifikasi SMS bagi semua peristiwa di seluruh platform.",
+        "maxSmsPerDayLabel": "SMS maksimum per hari",
+        "maxSmsPerDayHint": "Batas pengaman biaya: saat batas harian tercapai, pengiriman SMS berhenti tanpa pemberitahuan untuk hari itu.",
+        "saved": "Pengaturan tersimpan.",
+        "saving": "Sedang menyimpan…",
+        "save": "Simpan pengaturan"
+      },
+      "log": {
+        "heading": "Aktivitas terbaru",
+        "empty": "Belum ada notifikasi yang dikirim.",
+        "status": {
+          "sent": "terkirim",
+          "pending": "tertunda",
+          "failed": "gagal"
+        }
+      }
+    },
+    "customer": {
+      "title": "Preferensi notifikasi",
+      "description": "Pilih cara Anda ingin diberi tahu tentang poin dan hadiah Anda."
+    }
   }
 }

@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "विश्लेषण",
+      "searchFeedback": "प्रतिक्रिया खोजें →",
+      "trendTitle": "प्रतिक्रिया के रुझान",
+      "trendDescription": "पिछले 30 दिन, हर दिन का विवरण",
+      "summariesTitle": "एआई सारांश",
+      "summariesDescription": "अपने आप बने सारांश और अमल करने लायक सुझाव",
+      "chart": {
+        "empty": "इस अवधि के लिए अभी कोई डेटा नहीं है।",
+        "ariaLabel": "समय के साथ प्रतिक्रिया के रुझान",
+        "positive": "सकारात्मक",
+        "neutral": "तटस्थ",
+        "negative": "नकारात्मक"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "शाखा के अनुसार फ़िल्टर करें",
+      "allBranches": "सभी शाखाएँ"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "सारांश की अवधि",
+      "daily": "दैनिक",
+      "weekly": "साप्ताहिक",
+      "monthly": "मासिक",
+      "queuing": "कतार में जोड़ा जा रहा है…",
+      "generate": "सारांश बनाएँ",
+      "queued": "कतार में है। थोड़ा समय लग सकता है। सारांश देखने के लिए कुछ देर में पेज रीफ़्रेश करें।",
+      "error": "नया सारांश कतार में नहीं जोड़ा जा सका। फिर कोशिश करें।"
+    },
+    "summariesList": {
+      "empty": "अभी कोई एआई सारांश नहीं है। सारांश के लिए प्रतिक्रियाएँ मिलने पर ऊपर से बनाएँ।",
+      "unavailable": "इस अवधि के लिए एआई विश्लेषण उपलब्ध नहीं है।",
+      "daily": "दैनिक",
+      "weekly": "साप्ताहिक",
+      "monthly": "मासिक",
+      "positive": "{count} सकारात्मक",
+      "neutral": "{count} तटस्थ",
+      "negative": "{count} नकारात्मक",
+      "feedbackCount": "{count, plural, one {# प्रतिक्रिया} other {# प्रतिक्रियाएँ}}"
+    },
+    "search": {
+      "backToOverview": "← अवलोकन पर वापस जाएँ",
+      "title": "प्रतिक्रिया खोजें",
+      "emptyTitle": "कोई मिलती-जुलती प्रतिक्रिया नहीं",
+      "emptyDescription": "तारीखों की सीमा बढ़ाएँ या कोई फ़िल्टर हटाएँ।",
+      "unknownBranch": "अज्ञात शाखा",
+      "positive": "सकारात्मक",
+      "neutral": "तटस्थ",
+      "negative": "नकारात्मक",
+      "statusNew": "नया",
+      "statusReviewed": "समीक्षा की गई",
+      "newer": "← नई प्रविष्टियाँ",
+      "older": "पुरानी प्रविष्टियाँ →"
+    },
+    "searchFilters": {
+      "branchLabel": "शाखा",
+      "keywordLabel": "टिप्पणियाँ खोजें",
+      "sentimentLabel": "प्रतिक्रिया का भाव",
+      "ratingLabel": "रेटिंग",
+      "rangeLabel": "तारीखों की सीमा",
+      "allBranches": "सभी शाखाएँ",
+      "any": "कोई भी",
+      "positive": "सकारात्मक",
+      "neutral": "तटस्थ",
+      "negative": "नकारात्मक",
+      "starSingular": "{n} स्टार",
+      "starPlural": "{n} स्टार",
+      "range7": "पिछले 7 दिन",
+      "range30": "पिछले 30 दिन",
+      "range90": "पिछले 90 दिन",
+      "range365": "पिछला साल",
+      "search": "खोजें"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "प्रतिक्रिया",
+      "loyalty": "लॉयल्टी",
+      "analytics": "विश्लेषण",
+      "notifications": "सूचनाएँ",
+      "community": "समुदाय"
+    },
+    "overview": {
+      "analyzed": "विश्लेषित प्रतिक्रियाएँ",
+      "positive": "सकारात्मक भाव",
+      "loyaltyPreview": "दिखाए गए लॉयल्टी खाते",
+      "priority": "प्राथमिक कार्रवाइयाँ",
+      "period": "वर्गीकृत प्रतिक्रियाएँ · पिछले 30 दिन",
+      "classifiedOnly": "पिछले 30 दिनों की वर्गीकृत प्रतिक्रियाओं में हिस्सा",
+      "noClassified": "इस अवधि में कोई वर्गीकृत प्रतिक्रिया नहीं",
+      "upToFive": "इस व्यवसाय के अधिकतम 5 खातों की झलक",
+      "priorityHint": "अनसुलझी उच्च-प्राथमिकता प्रतिक्रियाएँ · 5+ का मतलब और नतीजे हैं",
+      "trend": "प्रतिक्रिया और उसका भाव",
+      "viewAnalytics": "विश्लेषण देखें",
+      "viewData": "चार्ट का डेटा देखें",
+      "forms": "प्रतिक्रिया फ़ॉर्म प्रबंधित करें",
+      "scanCustomer": "ग्राहक का QR स्कैन करें",
+      "recentFeedback": "हाल की प्रतिक्रियाएँ",
+      "noFeedback": "दिखाने के लिए अभी कोई प्रतिक्रिया नहीं है।",
+      "ratingOnly": "केवल रेटिंग वाली प्रतिक्रिया",
+      "review": "प्रतिक्रिया की समीक्षा करें",
+      "noPriority": "कोई अनसुलझी उच्च-प्राथमिकता प्रतिक्रिया नहीं है।",
+      "loyalty": "व्यवसाय का लॉयल्टी कार्यक्रम",
+      "loyaltyHint": "हर खाता और शेष राशि इसी व्यवसाय की है। झलक में दिखाई गई संख्या कुल ग्राहकों की संख्या नहीं है।",
+      "noLoyalty": "दिखाने के लिए अभी कोई लॉयल्टी खाता नहीं है।",
+      "points": "{count, plural, one {# व्यवसाय लॉयल्टी अंक} other {# व्यवसाय लॉयल्टी अंक}}",
+      "visits": "{count, plural, one {# बार आए} other {# बार आए}}",
+      "sentimentSummary": "{total, plural, one {# वर्गीकृत प्रतिक्रिया} other {# वर्गीकृत प्रतिक्रियाएँ}} इस अवधि में: {positive, number} सकारात्मक, {neutral, number} तटस्थ, {negative, number} नकारात्मक।"
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "नई प्रतिक्रिया मिली",
+      "summary_ready": "एआई सारांश तैयार है",
+      "redemption_pending": "रिडेम्प्शन की पुष्टि बाकी है",
+      "points_earned": "अर्जित अंक",
+      "tier_upgraded": "स्तर बढ़ गया",
+      "reward_redeemed": "इनाम रिडीम हुआ",
+      "message_received": "स्टाफ़ का नया संदेश",
+      "message_reply_received": "ग्राहक ने संदेश का जवाब दिया",
+      "critical_feedback_alert": "गंभीर प्रतिक्रिया का अलर्ट"
+    },
+    "channels": {
+      "email": "ईमेल संदेश",
+      "sms": "SMS",
+      "push": "पुश सूचना"
+    },
+    "preferences": {
+      "eventColumn": "इवेंट",
+      "channelAriaLabel": "{event} के लिए {channel} सूचनाएँ",
+      "saveFailedAlert": "पसंद सहेजी नहीं जा सकीं। फिर कोशिश करें।",
+      "saved": "पसंद सहेज ली गईं।",
+      "saving": "सहेजा जा रहा है…",
+      "save": "पसंद सहेजें"
+    },
+    "staff": {
+      "title": "सूचनाएँ",
+      "myPreferencesTitle": "मेरी पसंद",
+      "myPreferencesDescription": "चुनें कि आपको सूचना कैसे मिले। यह सिर्फ़ आपके खाते पर लागू है।",
+      "businessSettingsTitle": "व्यवसाय सेटिंग",
+      "businessSettingsDescription": "पूरे प्लेटफ़ॉर्म पर संदेश भेजने के नियंत्रण और दैनिक SMS लागत सीमा।",
+      "settings": {
+        "emailLabel": "ईमेल सूचनाएँ",
+        "emailAriaLabel": "ईमेल सूचनाएँ चालू हैं",
+        "emailDescription": "पूरे प्लेटफ़ॉर्म पर सभी इवेंट की ईमेल सूचनाएँ बंद करने का नियंत्रण।",
+        "smsLabel": "SMS सूचनाएँ",
+        "smsAriaLabel": "SMS सूचनाएँ चालू हैं",
+        "smsDescription": "पूरे प्लेटफ़ॉर्म पर सभी इवेंट की SMS सूचनाएँ बंद करने का नियंत्रण।",
+        "maxSmsPerDayLabel": "हर दिन अधिकतम SMS",
+        "maxSmsPerDayHint": "लागत नियंत्रण: सीमा पूरी होते ही उस दिन SMS भेजना बिना सूचना के बंद हो जाता है।",
+        "saved": "सेटिंग सहेज ली गई।",
+        "saving": "सहेजा जा रहा है…",
+        "save": "सेटिंग सहेजें"
+      },
+      "log": {
+        "heading": "हाल की गतिविधि",
+        "empty": "अभी कोई सूचना नहीं भेजी गई है।",
+        "status": {
+          "sent": "भेजी गई",
+          "pending": "लंबित",
+          "failed": "विफल"
+        }
+      }
+    },
+    "customer": {
+      "title": "सूचनाओं की पसंद",
+      "description": "चुनें कि आपको अपने अंकों और इनामों की जानकारी कैसे मिले।"
+    }
   }
 }

@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "数据分析",
+      "searchFeedback": "搜索反馈 →",
+      "trendTitle": "情绪趋势",
+      "trendDescription": "过去 30 天，按日查看",
+      "summariesTitle": "AI 摘要",
+      "summariesDescription": "自动生成的概览和可执行建议",
+      "chart": {
+        "empty": "此时段暂无数据。",
+        "ariaLabel": "随时间变化的情绪趋势",
+        "positive": "正面",
+        "neutral": "中性",
+        "negative": "负面"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "按门店筛选",
+      "allBranches": "所有门店"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "摘要时段",
+      "daily": "每日",
+      "weekly": "每周",
+      "monthly": "每月",
+      "queuing": "正在加入队列…",
+      "generate": "生成摘要",
+      "queued": "已加入队列，可能需要一点时间。请稍后刷新页面查看摘要。",
+      "error": "无法将新摘要加入队列，请重试。"
+    },
+    "summariesList": {
+      "empty": "暂无 AI 摘要。有反馈可供总结时，请在上方生成。",
+      "unavailable": "此时段没有可用的 AI 分析。",
+      "daily": "每日",
+      "weekly": "每周",
+      "monthly": "每月",
+      "positive": "{count} 条正面",
+      "neutral": "{count} 条中性",
+      "negative": "{count} 条负面",
+      "feedbackCount": "{count, plural, other {# 条反馈}}"
+    },
+    "search": {
+      "backToOverview": "← 返回概览",
+      "title": "搜索反馈",
+      "emptyTitle": "没有匹配的反馈",
+      "emptyDescription": "请尝试扩大日期范围或清除某项筛选。",
+      "unknownBranch": "未知门店",
+      "positive": "正面",
+      "neutral": "中性",
+      "negative": "负面",
+      "statusNew": "新",
+      "statusReviewed": "已审阅",
+      "newer": "← 较新",
+      "older": "较旧 →"
+    },
+    "searchFilters": {
+      "branchLabel": "门店",
+      "keywordLabel": "搜索评论",
+      "sentimentLabel": "情绪",
+      "ratingLabel": "评分",
+      "rangeLabel": "日期范围",
+      "allBranches": "所有门店",
+      "any": "不限",
+      "positive": "正面",
+      "neutral": "中性",
+      "negative": "负面",
+      "starSingular": "{n} 星",
+      "starPlural": "{n} 星",
+      "range7": "过去 7 天",
+      "range30": "过去 30 天",
+      "range90": "过去 90 天",
+      "range365": "过去一年",
+      "search": "搜索"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "顾客反馈",
+      "loyalty": "会员忠诚度",
+      "analytics": "数据分析",
+      "notifications": "通知",
+      "community": "社区"
+    },
+    "overview": {
+      "analyzed": "已分析的反馈",
+      "positive": "正面情绪",
+      "loyaltyPreview": "显示的会员账户",
+      "priority": "优先事项",
+      "period": "已分类反馈 · 过去 30 天",
+      "classifiedOnly": "占过去 30 天已分类反馈的比例",
+      "noClassified": "此时段没有已分类反馈",
+      "upToFive": "预览此企业最多 5 个账户",
+      "priorityHint": "未解决的高优先级反馈 · 5+ 表示还有更多结果",
+      "trend": "反馈与情绪",
+      "viewAnalytics": "查看分析",
+      "viewData": "查看图表数据",
+      "forms": "管理反馈表单",
+      "scanCustomer": "扫描客户二维码（QR）",
+      "recentFeedback": "近期反馈",
+      "noFeedback": "暂无可显示的反馈。",
+      "ratingOnly": "仅含评分的反馈",
+      "review": "审阅反馈",
+      "noPriority": "没有未解决的高优先级反馈。",
+      "loyalty": "企业会员计划",
+      "loyaltyHint": "每个账户及余额都归属于此企业。预览中的账户数不是客户总数。",
+      "noLoyalty": "暂无可显示的会员账户。",
+      "points": "{count, plural, other {# 企业会员积分}}",
+      "visits": "{count, plural, other {到访 # 次}}",
+      "sentimentSummary": "{total, plural, other {# 条已分类反馈}}（此时段）：正面 {positive, number} 条，中性 {neutral, number} 条，负面 {negative, number} 条。"
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "收到新反馈",
+      "summary_ready": "AI 摘要已就绪",
+      "redemption_pending": "兑换等待确认",
+      "points_earned": "获得的积分",
+      "tier_upgraded": "等级已提升",
+      "reward_redeemed": "奖励已兑换",
+      "message_received": "收到员工的新消息",
+      "message_reply_received": "客户已回复消息",
+      "critical_feedback_alert": "严重反馈提醒"
+    },
+    "channels": {
+      "email": "电子邮件",
+      "sms": "SMS",
+      "push": "推送通知"
+    },
+    "preferences": {
+      "eventColumn": "事件",
+      "channelAriaLabel": "{event} 的 {channel} 通知",
+      "saveFailedAlert": "无法保存偏好设置，请重试。",
+      "saved": "偏好设置已保存。",
+      "saving": "正在保存…",
+      "save": "保存偏好设置"
+    },
+    "staff": {
+      "title": "通知",
+      "myPreferencesTitle": "我的偏好",
+      "myPreferencesDescription": "选择接收通知的方式。仅适用于你的账户。",
+      "businessSettingsTitle": "企业设置",
+      "businessSettingsDescription": "全平台发送控制与每日短信（SMS）费用上限。",
+      "settings": {
+        "emailLabel": "电子邮件通知",
+        "emailAriaLabel": "电子邮件通知已开启",
+        "emailDescription": "关闭全平台所有事件电子邮件通知的总开关。",
+        "smsLabel": "短信（SMS）通知",
+        "smsAriaLabel": "短信（SMS）通知已开启",
+        "smsDescription": "关闭全平台所有事件短信（SMS）通知的总开关。",
+        "maxSmsPerDayLabel": "每日短信（SMS）数量上限",
+        "maxSmsPerDayHint": "费用保护：达到当日上限后，当天将停止发送短信（SMS），不另行通知。",
+        "saved": "设置已保存。",
+        "saving": "正在保存…",
+        "save": "保存设置"
+      },
+      "log": {
+        "heading": "近期活动",
+        "empty": "尚未发送通知。",
+        "status": {
+          "sent": "已发送",
+          "pending": "待发送",
+          "failed": "发送失败"
+        }
+      }
+    },
+    "customer": {
+      "title": "通知偏好",
+      "description": "选择接收积分和奖励消息的方式。"
+    }
   }
 }

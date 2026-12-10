@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Análises",
+      "searchFeedback": "Buscar feedback →",
+      "trendTitle": "Tendência de sentimento",
+      "trendDescription": "Últimos 30 dias, dia a dia",
+      "summariesTitle": "Resumos de IA",
+      "summariesDescription": "Visões gerais geradas automaticamente com recomendações práticas",
+      "chart": {
+        "empty": "Ainda não há dados para este período.",
+        "ariaLabel": "Tendência de sentimento ao longo do tempo",
+        "positive": "Positivos",
+        "neutral": "Neutro",
+        "negative": "Negativos"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Filtrar por unidade",
+      "allBranches": "Todas as unidades"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Período do resumo",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "queuing": "Adicionando à fila…",
+      "generate": "Gerar resumo",
+      "queued": "Na fila. Isso pode levar um momento. Atualize a página em instantes para ver o resumo.",
+      "error": "Não foi possível adicionar um novo resumo à fila. Tente novamente."
+    },
+    "summariesList": {
+      "empty": "Ainda não há resumos de IA. Gere um acima quando houver feedback para resumir.",
+      "unavailable": "Nenhuma análise de IA está disponível para este período.",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "positive": "{count} positivos",
+      "neutral": "{count} neutros",
+      "negative": "{count} negativos",
+      "feedbackCount": "{count, plural, one {# comentário de feedback} many {# comentários de feedback} other {# comentários de feedback}}"
+    },
+    "search": {
+      "backToOverview": "← Voltar à visão geral",
+      "title": "Buscar feedback",
+      "emptyTitle": "Nenhum feedback encontrado",
+      "emptyDescription": "Tente ampliar o intervalo de datas ou remover um filtro.",
+      "unknownBranch": "Filial desconhecida",
+      "positive": "positivo",
+      "neutral": "neutro",
+      "negative": "negativo",
+      "statusNew": "Nova",
+      "statusReviewed": "Revisado",
+      "newer": "← Mais recentes",
+      "older": "Mais antigos →"
+    },
+    "searchFilters": {
+      "branchLabel": "Unidade",
+      "keywordLabel": "Pesquisar comentários",
+      "sentimentLabel": "Sentimento",
+      "ratingLabel": "Classificação",
+      "rangeLabel": "Intervalo de datas",
+      "allBranches": "Todas as unidades",
+      "any": "Qualquer",
+      "positive": "Positivos",
+      "neutral": "Neutro",
+      "negative": "Negativos",
+      "starSingular": "{n} estrela",
+      "starPlural": "{n} estrelas",
+      "range7": "Últimos 7 dias",
+      "range30": "Últimos 30 dias",
+      "range90": "Últimos 90 dias",
+      "range365": "Último ano",
+      "search": "Buscar"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Feedback de clientes",
+      "loyalty": "Fidelidade",
+      "analytics": "Análises",
+      "notifications": "Notificações",
+      "community": "Comunidade"
+    },
+    "overview": {
+      "analyzed": "Feedback analisado",
+      "positive": "Sentimento positivo",
+      "loyaltyPreview": "Contas de fidelidade exibidas",
+      "priority": "Ações prioritárias",
+      "period": "Feedback classificado · últimos 30 dias",
+      "classifiedOnly": "Proporção do feedback classificado nos últimos 30 dias",
+      "noClassified": "Nenhum feedback classificado neste período",
+      "upToFive": "Prévia de até 5 contas deste negócio",
+      "priorityHint": "Feedback de alta prioridade não resolvido · 5+ indica mais resultados",
+      "trend": "Feedback e sentimento",
+      "viewAnalytics": "Ver análises",
+      "viewData": "Ver dados do gráfico",
+      "forms": "Gerenciar formulários de feedback",
+      "scanCustomer": "Escanear o QR do cliente",
+      "recentFeedback": "Feedback recente",
+      "noFeedback": "Ainda não há feedback para exibir.",
+      "ratingOnly": "Feedback só com avaliação",
+      "review": "Revisar feedback",
+      "noPriority": "Nenhum feedback de alta prioridade não resolvido.",
+      "loyalty": "Fidelidade do negócio",
+      "loyaltyHint": "Cada conta e saldo pertence a esta empresa. A contagem na prévia não é o total de clientes.",
+      "noLoyalty": "Ainda não há contas de fidelidade para exibir.",
+      "points": "{count, plural, one {# ponto de fidelidade da empresa} many {# pontos de fidelidade da empresa} other {# pontos de fidelidade da empresa}}",
+      "visits": "{count, plural, one {# visita} many {# visitas} other {# visitas}}",
+      "sentimentSummary": "{total, plural, one {# comentário de feedback classificado} many {# comentários de feedback classificados} other {# comentários de feedback classificados}} neste período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Novo feedback recebido",
+      "summary_ready": "Resumo de IA pronto",
+      "redemption_pending": "Resgate aguardando confirmação",
+      "points_earned": "Pontos ganhos",
+      "tier_upgraded": "Nível elevado",
+      "reward_redeemed": "Recompensa resgatada",
+      "message_received": "Nova mensagem da equipe",
+      "message_reply_received": "O cliente respondeu a uma mensagem",
+      "critical_feedback_alert": "Alerta de feedback crítico"
+    },
+    "channels": {
+      "email": "E-mail",
+      "sms": "SMS",
+      "push": "Notificação push"
+    },
+    "preferences": {
+      "eventColumn": "Evento de notificação",
+      "channelAriaLabel": "Notificações por {channel} para {event}",
+      "saveFailedAlert": "Não foi possível salvar as preferências. Tente novamente.",
+      "saved": "Preferências salvas.",
+      "saving": "Salvando…",
+      "save": "Salvar preferências"
+    },
+    "staff": {
+      "title": "Notificações",
+      "myPreferencesTitle": "Minhas preferências",
+      "myPreferencesDescription": "Escolha como receber notificações. As preferências se aplicam só à sua conta.",
+      "businessSettingsTitle": "Configurações da empresa",
+      "businessSettingsDescription": "Controles de envio em toda a plataforma e limite diário de custo de SMS.",
+      "settings": {
+        "emailLabel": "Notificações por e-mail",
+        "emailAriaLabel": "Notificações por e-mail ativadas",
+        "emailDescription": "Controle que desativa o envio de e-mails para todos os eventos em toda a plataforma.",
+        "smsLabel": "Notificações por SMS",
+        "smsAriaLabel": "Notificações por SMS ativadas",
+        "smsDescription": "Controle que desativa o envio de SMS para todos os eventos em toda a plataforma.",
+        "maxSmsPerDayLabel": "Máximo de SMS por dia",
+        "maxSmsPerDayHint": "Limite de custo: ao atingir o limite diário, o envio de SMS para sem aviso pelo resto do dia.",
+        "saved": "Configurações salvas.",
+        "saving": "Salvando…",
+        "save": "Salvar configurações"
+      },
+      "log": {
+        "heading": "Atividade recente",
+        "empty": "Nenhuma notificação foi enviada ainda.",
+        "status": {
+          "sent": "enviada",
+          "pending": "pendente",
+          "failed": "falhou"
+        }
+      }
+    },
+    "customer": {
+      "title": "Preferências de notificação",
+      "description": "Escolha como você quer receber avisos sobre seus pontos e recompensas."
+    }
   }
 }

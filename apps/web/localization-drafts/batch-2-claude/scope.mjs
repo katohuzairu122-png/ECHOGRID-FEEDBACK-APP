@@ -46,8 +46,9 @@ export function build() {
   const manifest = [];
   const skipped = { alreadyDrafted: [], dotOwned: [], deferred: [] };
   for (const [key, text] of Object.entries(all)) {
-    if (drafted.has(key)) { skipped.alreadyDrafted.push(key); continue; }
+    // Preserve explicit ownership even after the canonical shard fills these keys.
     if (DOT_OWNED.includes(key)) { skipped.dotOwned.push(key); continue; }
+    if (drafted.has(key)) { skipped.alreadyDrafted.push(key); continue; }
     if (DEFERRED_PREFIXES.some((p) => key.startsWith(p))) { skipped.deferred.push(key); continue; }
     const batch = BATCH_RULES.find(([, re]) => re.test(key))[0];
     source[key] = text;

@@ -3795,5 +3795,175 @@
         }
       }
     }
+  },
+  "analytics": {
+    "page": {
+      "title": "Auswertungen",
+      "searchFeedback": "Feedback suchen →",
+      "trendTitle": "Stimmungstrend",
+      "trendDescription": "Letzte 30 Tage, nach Tagen",
+      "summariesTitle": "KI-Zusammenfassungen",
+      "summariesDescription": "Automatisch erstellte Übersichten mit konkreten Empfehlungen",
+      "chart": {
+        "empty": "Für diesen Zeitraum liegen noch keine Daten vor.",
+        "ariaLabel": "Stimmungsverlauf",
+        "positive": "Positiv",
+        "neutral": "Neutraler Ton",
+        "negative": "Negativ"
+      }
+    },
+    "branchFilter": {
+      "ariaLabel": "Nach Filiale filtern",
+      "allBranches": "Alle Filialen"
+    },
+    "summaryGenerator": {
+      "periodAriaLabel": "Zeitraum der Zusammenfassung",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "queuing": "Wird in die Warteschlange gestellt…",
+      "generate": "Zusammenfassung erstellen",
+      "queued": "In der Warteschlange. Das kann einen Moment dauern. Laden Sie die Seite gleich neu, um die Zusammenfassung zu sehen.",
+      "error": "Die neue Zusammenfassung konnte nicht in die Warteschlange gestellt werden. Versuchen Sie es erneut."
+    },
+    "summariesList": {
+      "empty": "Noch keine KI-Zusammenfassungen. Erstellen Sie oben eine, sobald Feedback vorliegt.",
+      "unavailable": "Für diesen Zeitraum ist keine KI-Analyse verfügbar.",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "positive": "{count} positiv",
+      "neutral": "{count} neutral bewertet",
+      "negative": "{count} negativ",
+      "feedbackCount": "{count, plural, one {# Rückmeldung} other {# Rückmeldungen}}"
+    },
+    "search": {
+      "backToOverview": "← Zurück zur Übersicht",
+      "title": "Feedback suchen",
+      "emptyTitle": "Kein passendes Feedback",
+      "emptyDescription": "Wählen Sie einen größeren Zeitraum oder entfernen Sie einen Filter.",
+      "unknownBranch": "Unbekannte Filiale",
+      "positive": "positiv",
+      "neutral": "mit neutraler Stimmung",
+      "negative": "negativ",
+      "statusNew": "Neu",
+      "statusReviewed": "Geprüft",
+      "newer": "← Neuere",
+      "older": "Ältere →"
+    },
+    "searchFilters": {
+      "branchLabel": "Filiale",
+      "keywordLabel": "Kommentare durchsuchen",
+      "sentimentLabel": "Stimmung",
+      "ratingLabel": "Bewertung",
+      "rangeLabel": "Datumsbereich",
+      "allBranches": "Alle Filialen",
+      "any": "Beliebig",
+      "positive": "Positiv",
+      "neutral": "Neutraler Ton",
+      "negative": "Negativ",
+      "starSingular": "{n} Stern",
+      "starPlural": "{n} Sterne",
+      "range7": "Letzte 7 Tage",
+      "range30": "Letzte 30 Tage",
+      "range90": "Letzte 90 Tage",
+      "range365": "Letztes Jahr",
+      "search": "Suchen"
+    }
+  },
+  "dashboard": {
+    "nav": {
+      "feedback": "Rückmeldungen",
+      "loyalty": "Kundenbindung",
+      "analytics": "Auswertungen",
+      "notifications": "Benachrichtigungen",
+      "community": "Gemeinschaft"
+    },
+    "overview": {
+      "analyzed": "Analysiertes Feedback",
+      "positive": "Positive Stimmung",
+      "loyaltyPreview": "Angezeigte Treuekonten",
+      "priority": "Vorrangige Maßnahmen",
+      "period": "Klassifiziertes Feedback · letzte 30 Tage",
+      "classifiedOnly": "Anteil am klassifizierten Feedback der letzten 30 Tage",
+      "noClassified": "Kein klassifiziertes Feedback in diesem Zeitraum",
+      "upToFive": "Vorschau auf bis zu 5 Konten dieses Unternehmens",
+      "priorityHint": "Offenes Feedback mit hoher Priorität · 5+ bedeutet, dass weitere Ergebnisse vorliegen",
+      "trend": "Feedback und Stimmung",
+      "viewAnalytics": "Analysen ansehen",
+      "viewData": "Diagrammdaten ansehen",
+      "forms": "Feedbackformulare verwalten",
+      "scanCustomer": "Kunden-QR-Code scannen",
+      "recentFeedback": "Aktuelles Feedback",
+      "noFeedback": "Noch kein Feedback zum Anzeigen vorhanden.",
+      "ratingOnly": "Feedback nur mit Bewertung",
+      "review": "Feedback prüfen",
+      "noPriority": "Kein offenes Feedback mit hoher Priorität.",
+      "loyalty": "Treueprogramm des Unternehmens",
+      "loyaltyHint": "Jedes Konto und jeder Punktestand gehört zu diesem Unternehmen. Die Vorschau zeigt nicht die Gesamtzahl der Kunden.",
+      "noLoyalty": "Noch keine Treuekonten zum Anzeigen vorhanden.",
+      "points": "{count, plural, one {# Treuepunkt des Unternehmens} other {# Treuepunkte des Unternehmens}}",
+      "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
+      "sentimentSummary": "{total, plural, one {# klassifizierte Rückmeldung} other {# klassifizierte Rückmeldungen}} in diesem Zeitraum: {positive, number} positiv, {neutral, number} neutral, {negative, number} negativ."
+    }
+  },
+  "notifications": {
+    "events": {
+      "feedback_received": "Neues Feedback erhalten",
+      "summary_ready": "KI-Zusammenfassung verfügbar",
+      "redemption_pending": "Einlösung wartet auf Bestätigung",
+      "points_earned": "Gesammelte Punkte",
+      "tier_upgraded": "Stufe erhöht",
+      "reward_redeemed": "Prämie eingelöst",
+      "message_received": "Neue Nachricht vom Personal",
+      "message_reply_received": "Ein Kunde hat auf eine Nachricht geantwortet",
+      "critical_feedback_alert": "Warnung bei kritischem Feedback"
+    },
+    "channels": {
+      "email": "E-Mail",
+      "sms": "SMS",
+      "push": "Push-Mitteilung"
+    },
+    "preferences": {
+      "eventColumn": "Ereignis",
+      "channelAriaLabel": "Benachrichtigungen über {channel} für {event}",
+      "saveFailedAlert": "Die Einstellungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+      "saved": "Einstellungen gespeichert.",
+      "saving": "Wird gespeichert…",
+      "save": "Einstellungen speichern"
+    },
+    "staff": {
+      "title": "Benachrichtigungen",
+      "myPreferencesTitle": "Meine Einstellungen",
+      "myPreferencesDescription": "Wählen Sie, wie Sie benachrichtigt werden. Dies gilt nur für Ihr Konto.",
+      "businessSettingsTitle": "Unternehmenseinstellungen",
+      "businessSettingsDescription": "Plattformweite Versandsteuerung und tägliches SMS-Kostenlimit.",
+      "settings": {
+        "emailLabel": "E-Mail-Benachrichtigungen",
+        "emailAriaLabel": "E-Mail-Benachrichtigungen aktiviert",
+        "emailDescription": "Plattformweiter Schalter zum Abschalten aller E-Mail-Benachrichtigungen.",
+        "smsLabel": "SMS-Benachrichtigungen",
+        "smsAriaLabel": "SMS-Benachrichtigungen aktiviert",
+        "smsDescription": "Plattformweiter Schalter zum Abschalten aller SMS-Benachrichtigungen.",
+        "maxSmsPerDayLabel": "Maximale SMS pro Tag",
+        "maxSmsPerDayHint": "Kostenschutz: Sobald das Tageslimit erreicht ist, stoppt der SMS-Versand ohne Hinweis für diesen Tag.",
+        "saved": "Einstellungen gespeichert.",
+        "saving": "Wird gespeichert…",
+        "save": "Einstellungen speichern"
+      },
+      "log": {
+        "heading": "Letzte Aktivitäten",
+        "empty": "Es wurden noch keine Benachrichtigungen versendet.",
+        "status": {
+          "sent": "gesendet",
+          "pending": "ausstehend",
+          "failed": "fehlgeschlagen"
+        }
+      }
+    },
+    "customer": {
+      "title": "Benachrichtigungseinstellungen",
+      "description": "Wählen Sie, wie Sie über Ihre Punkte und Prämien informiert werden möchten."
+    }
   }
 }
