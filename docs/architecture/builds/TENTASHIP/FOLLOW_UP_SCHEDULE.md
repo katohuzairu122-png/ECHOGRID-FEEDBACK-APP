@@ -281,3 +281,14 @@ Root cause (from code and design tokens, not yet reproduced in a browser): the b
 | SWUX-03 | Unsaved-content guard (browser confirms before leaving with typed content). Reopening a saved draft still restores only name, title, description and questions (audience, frequency, branch, dates are not reloaded). | partially implemented |
 | SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
 | SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |
+
+## BILLING-UNLOCK-ALL-2026-12-10 — Owner-directed production unlock of every business (testing)
+
+Owner instruction (2026-12-10): unlock all features for all businesses in production, until the Owner relocks, because the Owner is currently the one testing. Executed once as a single transaction through the Neon SQL tool on the production project `divine-voice-54333763`, branch `br-blue-paper-atrcoge1`. Only `plan_id` and `status` (and `updated_at`) of the three existing `business_subscriptions` rows changed: plan `business` (Growth plus integrations and the sandbox), status `active`. Trial dates, Stripe fields and billing interval were not touched. No code, migration, deployment or feature-control change. The queued-feedback trigger ran and had nothing to unlock (0 queued rows).
+
+| ID | What | Status (strict) |
+|---|---|---|
+| BUL-RESTORE | Neon snapshot `snap-round-hall-atgj4zqx` (`pre-billing-unlock-all-2026-12-10`) taken before the change | done |
+| BUL-APPLY | 3 of 3 rows updated and read back (INFINICUS, INFINITE, INFINICUS_USERS now `business` / `active`) | applied in production; not accepted |
+| BUL-RELOCK | Not yet performed. Exact prior values for an exact relock: INFINICUS row `0503cbbf-7601-458f-b751-b2e027a7554b` was plan `free`, status `active`; INFINITE row `d094e188-0aa7-474b-a374-72dfefec2f78` was plan `starter`, status `trialing` (trial ends 2026-12-11T07:12:55Z); INFINICUS_USERS row `972bbd96-554b-4dd6-890a-9ec752005771` was plan `starter`, status `trialing` (trial ends 2026-12-13T15:59:19Z). Relock = set plan and status back to these values. | awaiting the Owner's instruction |
+| BUL-RISK | `business_subscriptions` mirrors Stripe and has no Stripe ids on these rows, so no webhook should overwrite them; a future Stripe sync for a business would. Any billing report will show these as paid-tier active until relocked. | noted |
