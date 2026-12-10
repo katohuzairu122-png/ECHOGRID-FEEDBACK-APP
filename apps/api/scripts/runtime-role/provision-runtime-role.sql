@@ -79,6 +79,7 @@ DECLARE
     ['benefit_reconciliation_attempts', 'INSERT, SELECT, UPDATE'],
     ['billing_partner_credit_applications', 'INSERT, SELECT'],
     ['branches', 'INSERT, SELECT, UPDATE'],
+    ['business_agreement_acceptances', 'INSERT, SELECT'],
     ['business_appearance', 'INSERT, SELECT, UPDATE'],
     ['business_assets', 'INSERT, SELECT, UPDATE'],
     ['business_categories', 'SELECT'],
