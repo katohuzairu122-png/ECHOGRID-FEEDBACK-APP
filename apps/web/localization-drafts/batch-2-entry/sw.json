@@ -2036,6 +2036,539 @@
         },
         "stampHint": "Stempu maalum inahitaji picha mbili: ya stempu iliyopatikana na ya stempu ambayo haijapatikana bado. Picha yoyote ikikosekana, ikoni yako itatumika."
       }
+    },
+    "automationBuilder": {
+      "title": "Otomatiki",
+      "subtitle": "Unda michakato rahisi ya kiotomatiki: tukio la kuanzisha, kisha masharti, muda wa kusubiri na vitendo. Hakuna ujumbe unaotumwa kwa mteja kutoka hapa.",
+      "formLabel": "Fomu ya kuunda michakato ya kiotomatiki",
+      "fields": {
+        "name": "Jina la mchakato",
+        "trigger": "Hili linapotokea",
+        "maxRuns": "Idadi ya juu ya utekelezaji kwa kila mteja"
+      },
+      "stepsLabel": "Hatua za mchakato",
+      "addStep": "Ongeza hatua",
+      "add": "Ongeza",
+      "stepCount": "Hatua {count} kati ya {max}",
+      "moveUp": "Sogeza juu",
+      "moveDown": "Sogeza chini",
+      "remove": "Ondoa hatua",
+      "saveDraft": "Hifadhi kama rasimu",
+      "created": "Imehifadhiwa kama rasimu. Ikague hapa chini, kisha uiwashe.",
+      "messagesNotSent": "Hatua za ujumbe hurekodiwa lakini toleo hili halitumi ujumbe.",
+      "unavailable": "Otomatiki bado haipatikani kwa biashara hii.",
+      "listTitle": "Michakato yako ya kiotomatiki",
+      "empty": "Bado hakuna mchakato wa kiotomatiki.",
+      "newTitle": "Mchakato mpya wa kiotomatiki",
+      "runsTitle": "Utekelezaji wa hivi karibuni",
+      "noRuns": "Bado hakuna utekelezaji.",
+      "stepNumber": "Hatua ya {n}",
+      "confirm": "Ninathibitisha",
+      "groups": {
+        "condition": "Sharti",
+        "delay": "Kusubiri",
+        "action": "Kitendo"
+      },
+      "status": {
+        "draft": "Rasimu",
+        "enabled": "Imewashwa",
+        "paused": "Imesitishwa kwa muda",
+        "archived": "Imewekwa kwenye kumbukumbu"
+      },
+      "runStatus": {
+        "waiting": "Inasubiri",
+        "completed": "Imekamilika",
+        "stopped": "Imesimamishwa",
+        "failed": "Imeshindikana",
+        "cancelled": "Imeghairiwa"
+      },
+      "intents": {
+        "enable": "Washa",
+        "pause": "Sitisha kwa muda",
+        "archive": "Weka kwenye kumbukumbu",
+        "cancel": "Ghairi utekelezaji"
+      },
+      "kinds": {
+        "segment_is": "Kundi la mteja ni",
+        "tier_is": "Daraja ni",
+        "branch_is": "Tawi ni",
+        "programme_is": "Mpango ni",
+        "purchase_amount_at_least": "Ununuzi wa angalau kiasi hiki",
+        "days_since_last_purchase_at_least": "Angalau siku hizi tangu ununuzi wa mwisho",
+        "consent_granted": "Ruhusa imetolewa kwa njia hii",
+        "delay": "Subiri",
+        "send_message": "Tuma ujumbe",
+        "grant_bonus_points": "Toa pointi za ziada",
+        "grant_bonus_stamps": "Toa stempu za ziada",
+        "issue_reward": "Toa zawadi",
+        "add_tag": "Ongeza lebo",
+        "remove_tag": "Ondoa lebo"
+      },
+      "params": {
+        "segment_is": "Kundi la wateja",
+        "tier_is": "Rejeleo la daraja",
+        "branch_is": "Rejeleo la tawi",
+        "programme_is": "Rejeleo la mpango",
+        "purchase_amount_at_least": "Kiasi",
+        "days_since_last_purchase_at_least": "Siku",
+        "consent_granted": "Njia ya ujumbe",
+        "delay": "Dakika",
+        "send_message": "Njia ya ujumbe",
+        "grant_bonus_points": "Pointi",
+        "grant_bonus_stamps": "Stempu",
+        "issue_reward": "Rejeleo la zawadi",
+        "add_tag": "Lebo",
+        "remove_tag": "Lebo",
+        "templateId": "Rejeleo la kiolezo"
+      },
+      "channels": {
+        "in_app": "Ndani ya programu",
+        "push": "Arifa ya moja kwa moja",
+        "email": "Barua pepe",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Mteja anajiunga",
+        "first_purchase": "Ununuzi wa kwanza",
+        "qualifying_purchase": "Ununuzi unaostahiki",
+        "reward_earned": "Zawadi inapatikana kwa kutimiza masharti",
+        "reward_redeemed": "Zawadi inatumiwa",
+        "tier_changed": "Mteja anabadilisha daraja",
+        "birthday_approaching": "Siku ya kuzaliwa inakaribia",
+        "customer_inactive": "Mteja anakuwa asiye na shughuli",
+        "segment_changed": "Mteja anabadilisha kundi",
+        "feedback_submitted": "Maoni yanawasilishwa",
+        "referral_qualified": "Pendekezo la mteja mpya linatimiza masharti",
+        "scheduled_event": "Tarehe iliyopangwa"
+      },
+      "errors": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "UNAVAILABLE": "Otomatiki haipatikani.",
+        "INVALID": "Mchakato huu wa kiotomatiki si halali.",
+        "NOT_ALLOWED": "Huna ruhusa ya kufanya hivyo.",
+        "LOOP": "Hii itafanya otomatiki ijianzishe tena na tena.",
+        "CONFIRM_REQUIRED": "Weka tiki kwenye kisanduku cha uthibitisho kwanza.",
+        "FAILED": "Hitilafu imetokea. Jaribu tena."
+      }
+    },
+    "communicationsCentre": {
+      "title": "Mawasiliano",
+      "subtitle": "Andaa rasimu, hakiki na panga ujumbe kwa wateja wa mpango wako wa uaminifu. Ujumbe hutumwa kulingana na ridhaa ya kila mteja.",
+      "unavailable": "Mawasiliano hayapatikani kwa sasa.",
+      "syntheticOnly": "Utumaji ni wa kuigiza: jaribio hurekodi kile ambacho kingetumwa bila kuwasiliana na mtu yeyote. Mtoa huduma halisi anahitaji idhini tofauti ya Mmiliki. Mteja hupewa ujumbe tu baada ya ukaguzi wote wa ridhaa, zuio la kutuma, marudio, mpango na kiasi cha ujumbe kufaulu.",
+      "campaigns": "Kampeni",
+      "empty": "Bado hakuna kampeni.",
+      "noDeliveries": "Bado hakuna ujumbe uliotumwa",
+      "channel": {
+        "email": "Barua pepe",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Rasimu",
+        "scheduled": "Imepangiwa muda",
+        "sending": "Inatumwa",
+        "completed": "Imekamilika",
+        "cancelled": "Imeghairiwa"
+      },
+      "deliveryStatus": {
+        "queued": "Inasubiri kutumwa",
+        "sent": "Imetumwa",
+        "blocked": "Imezuiwa",
+        "failed": "Imeshindwa",
+        "cancelled": "Imeghairiwa"
+      },
+      "blockReason": {
+        "membership_not_active": "Uanachama hautumiki",
+        "no_consent": "Hakuna ridhaa",
+        "consent_withdrawn": "Ridhaa imeondolewa",
+        "suppressed": "Imezuiwa kupokea ujumbe",
+        "frequency_cap_reached": "Kikomo cha marudio kimefikiwa",
+        "subscription_inactive": "Usajili wa mpango hautumiki",
+        "channel_not_in_plan": "Njia hii haijajumuishwa kwenye mpango",
+        "volume_exhausted": "Kiwango kilichotengwa cha ujumbe kimetumika chote",
+        "invalid_configuration": "Haijasanidiwa"
+      },
+      "error": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "UNAVAILABLE": "Mawasiliano hayapatikani kwa sasa.",
+        "INVALID": "Kagua taarifa ulizoingiza kisha ujaribu tena.",
+        "NOT_ALLOWED": "Kitendo hiki hakiruhusiwi katika hali ya sasa.",
+        "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+        "BAD_TIME": "Chagua muda wa baadaye.",
+        "FAILED": "Kuna hitilafu. Jaribu tena."
+      },
+      "policy": {
+        "title": "Marudio na njia za kutuma",
+        "current": "Sera imehifadhiwa.",
+        "none": "Bado hakuna sera. Matangazo hayaruhusiwi hadi uhifadhi sera.",
+        "max": "Idadi ya juu ya ujumbe kwa kila mteja",
+        "window": "Kipindi (saa)",
+        "channels": "Njia zilizowezeshwa",
+        "save": "Hifadhi sera",
+        "saved": "Sera imehifadhiwa."
+      },
+      "controls": {
+        "sendAt": "Muda wa kutuma ({timezone})",
+        "schedule": "Panga muda",
+        "syntheticRun": "Endesha jaribio la utumaji",
+        "cancel": "Ghairi kampeni",
+        "confirm": "Ninathibitisha",
+        "saved": "Imehifadhiwa.",
+        "runResult": "Jaribio: {sent} imerekodiwa, {blocked} imezuiwa, {failed} imeshindwa. Hakuna mtu aliyepokea ujumbe."
+      },
+      "composer": {
+        "title": "Kampeni mpya",
+        "name": "Jina",
+        "channel": "Njia ya kutuma",
+        "audience": "Kundi lengwa",
+        "allMembers": "Wanachama wote",
+        "bySegment": "Kundi moja la wateja",
+        "segment": "Kundi",
+        "subject": "Mada",
+        "body": "Ujumbe",
+        "preview": "Hakiki",
+        "estimate": "Kadiria wapokeaji",
+        "saveDraft": "Hifadhi rasimu",
+        "saved": "Rasimu imehifadhiwa.",
+        "previewTitle": "Onyesho la awali",
+        "previewNote": "Onyesho la majaribio. Hakuna kinachotumwa.",
+        "characters": "Herufi {n}",
+        "smsSegments": "{n, plural, one {Sehemu # ya SMS} other {Sehemu # za SMS}}",
+        "estimateTitle": "Idadi inayokadiriwa ya wapokeaji",
+        "audienceSize": "{n, plural, one {Kundi lengwa: mteja #} other {Kundi lengwa: wateja #}}",
+        "eligible": "{n, plural, one {# angestahiki leo} other {# wangestahiki leo}}",
+        "noneEligible": "Hakuna mteja ambaye angestahiki leo.",
+        "sampled": "(kulingana na {n} wa kwanza)",
+        "notAuthorized": "Biashara hii bado haijaidhinishwa kutuma ujumbe, kwa hiyo hakuna ujumbe ambao ungetumwa."
+      }
+    },
+    "rfmSegments": {
+      "title": "Makundi ya wateja",
+      "subtitle": "Makundi huhesabiwa kutokana na manunuzi yaliyothibitishwa pekee. Kuchanganua QR si ununuzi. Hakuna vizingiti vya awali: unaviweka mwenyewe.",
+      "unavailable": "Makundi ya wateja bado hayapatikani.",
+      "notConfigured": "Hakuna upangaji wa makundi unaotumika. Unda na uwashe usanidi hapa chini. Makundi hayaamuliwi kwa kubahatisha.",
+      "tooLarge": "Kuna manunuzi mengi sana kutathmini mara moja. Ongeza kipindi cha kuangalia manunuzi ya nyuma kwenye usanidi.",
+      "distribution": "Idadi katika kila kundi",
+      "asOf": "Kipimo hadi {date}",
+      "measured": "Imethibitishwa kwa manunuzi yaliyothibitishwa",
+      "members": "Wateja wa kundi la {segment}",
+      "noMembers": "Hakuna wateja katika kundi hili.",
+      "col": {
+        "customer": "Mteja",
+        "recency": "Ununuzi wa mwisho",
+        "frequency": "Idadi ya manunuzi",
+        "spend": "Matumizi"
+      },
+      "days": "Siku {n} zilizopita",
+      "versions": "Matoleo ya usanidi",
+      "noVersions": "Bado hakuna usanidi.",
+      "version": "Toleo la {n}",
+      "created": "iliundwa {date}",
+      "activated": "iliwashwa {date}",
+      "archivedOn": "iliwekwa kwenye kumbukumbu {date}",
+      "status": {
+        "draft": "Rasimu",
+        "active": "Inatumika",
+        "archived": "Imewekwa kwenye kumbukumbu"
+      },
+      "segment": {
+        "champions": "Wanaongoza",
+        "loyal": "Waaminifu",
+        "growing": "Wanaoongeza manunuzi",
+        "new": "Wapya",
+        "needs_attention": "Wanahitaji uangalizi",
+        "at_risk": "Wanaoweza kuondoka",
+        "inactive": "Hawashiriki",
+        "lost": "Waliopotea",
+        "unclassified": "Hawajapangwa"
+      },
+      "form": {
+        "title": "Usanidi mpya",
+        "help": "Weka vizingiti vyako. Onyesho la awali huonyesha idadi bila kuhifadhi. Rasimu iliyohifadhiwa haina athari hadi uiwashe.",
+        "recencyBounds": "Mipaka ya muda tangu ununuzi wa mwisho (siku, kwa mpangilio wa kupanda)",
+        "frequencyBounds": "Mipaka ya marudio (idadi ya manunuzi, kwa mpangilio wa kupanda)",
+        "monetaryBounds": "Mipaka ya matumizi (kwa mpangilio wa kupanda, hadi nafasi 3 baada ya nukta)",
+        "lookback": "Kipindi cha kuangalia manunuzi yaliyopita (siku, si lazima)",
+        "rules": "Sheria za makundi",
+        "rulesHelp": "Sheria ya kwanza inayolingana ndiyo huamua kundi. Alama zinaanzia 1 (ya chini kabisa) na kuendelea juu. Acha safu zisizotumika wazi.",
+        "ruleSegment": "Kundi la sheria ya {n}",
+        "ruleNone": "(haitumiki)",
+        "range": {
+          "RecencyMin": "Sheria {n}: alama ya chini ya ukaribu wa ununuzi wa mwisho",
+          "RecencyMax": "Sheria {n}: alama ya juu ya ukaribu wa ununuzi wa mwisho",
+          "FrequencyMin": "Sheria {n}: alama ya chini ya marudio",
+          "FrequencyMax": "Sheria {n}: alama ya juu ya marudio",
+          "MonetaryMin": "Sheria {n}: alama ya chini ya matumizi",
+          "MonetaryMax": "Sheria {n}: alama ya juu ya matumizi"
+        },
+        "firstPurchase": "Sheria {n}: kikomo cha muda wa ununuzi wa kwanza (siku)",
+        "preview": "Hakiki idadi",
+        "saveDraft": "Hifadhi kama rasimu",
+        "savedDraft": "Rasimu imehifadhiwa.",
+        "error": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Makundi ya wateja hayapatikani.",
+          "INVALID": "Usanidi si halali",
+          "NOT_ALLOWED": "Mabadiliko haya hayaruhusiwi kwa sasa",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Ninathibitisha",
+        "activate": "Washa",
+        "archive": "Weka kwenye kumbukumbu",
+        "error": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Makundi ya wateja hayapatikani.",
+          "INVALID": "Usanidi si halali",
+          "NOT_ALLOWED": "Mabadiliko haya hayaruhusiwi kwa sasa",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        }
+      }
+    },
+    "purchases": {
+      "title": "Manunuzi na ubatilishaji",
+      "subtitle": "Kagua ununuzi na ubatilishe rekodi yake ikiwa pesa zilirejeshwa au ununuzi ulirekodiwa kimakosa. Ubatilishaji haufuti chochote; historia inabaki.",
+      "empty": "Hakuna manunuzi ya kuonyesha.",
+      "unnamed": "Mteja",
+      "review": "Kagua",
+      "details": "Maelezo",
+      "previous": "Iliyotangulia",
+      "next": "Inayofuata",
+      "reverseTitle": "Batilisha rekodi ya ununuzi",
+      "back": "Rudi kwenye manunuzi",
+      "columns": {
+        "date": "Tarehe",
+        "customer": "Mteja",
+        "amount": "Kiasi",
+        "points": "Pointi zilizopatikana",
+        "status": "Hali",
+        "action": "Kitendo"
+      },
+      "status": {
+        "confirmed": "Umethibitishwa",
+        "refunded": "Pesa zimerejeshwa",
+        "reversed": "Rekodi imebatilishwa"
+      },
+      "filters": {
+        "label": "Chuja manunuzi",
+        "all": "Yote",
+        "confirmed": "Umethibitishwa",
+        "reversed": "Yaliyobatilishwa (historia)"
+      },
+      "detail": {
+        "title": "Ununuzi wa awali",
+        "channel": "Njia ya ununuzi",
+        "pointsEarned": "Pointi zilizopatikana"
+      },
+      "impact": {
+        "title": "Athari za kubatilisha rekodi hii",
+        "points": "{count, plural, one {Ondoa pointi # kwenye salio la mteja.} other {Ondoa pointi # kwenye salio la mteja.}}",
+        "shortfall": "{count, plural, one {Haiwezekani kurudisha pointi # kwa sababu tayari zimetumika. Salio halishuki chini ya sifuri na hali hii inarekodiwa.} other {Haiwezekani kurudisha pointi # kwa sababu tayari zimetumika. Salio halishuki chini ya sifuri na hali hii inarekodiwa.}}",
+        "noRewards": "Hakuna zawadi iliyopatikana inayoathiriwa.",
+        "revoked": "Zawadi iliyopatikana imeondolewa (bado haijakabidhiwa): {reward}",
+        "alreadyUsed": "Zawadi tayari ilikabidhiwa, kwa hivyo inabaki kwa mteja: {reward}. Ubatilishaji huu utawekwa alama kwa ajili ya ukaguzi.",
+        "frozen": "Maendeleo ya mpango uliozimwa yanabaki bila kubadilika.",
+        "rules": "Sheria za mmiliki wa biashara: zawadi iliyokabidhiwa haichukuliwi tena, salio la pointi halishuki chini ya sifuri, na wahudumu wa kaunta hawawezi kubatilisha rekodi za manunuzi.",
+        "unavailable": "Athari hazikuweza kuhesabiwa, kwa hivyo huwezi kubatilisha rekodi hii hapa kwa sasa."
+      },
+      "form": {
+        "title": "Batilisha rekodi ya ununuzi huu",
+        "reason": "Sababu (lazima)",
+        "reasonHint": "Herufi 3 hadi 200. Sababu huhifadhiwa pamoja na rekodi ya ubatilishaji.",
+        "confirm": "Ninaelewa kuwa kitendo hiki kinabatilisha rekodi ya ununuzi na hakiwezi kutenduliwa.",
+        "submit": "Batilisha rekodi",
+        "submitting": "Inabatilishwa…"
+      },
+      "result": {
+        "title": "Rekodi ya ununuzi imebatilishwa",
+        "points": "{count, plural, one {Idadi iliyorudishwa: pointi #.} other {Idadi iliyorudishwa: pointi #.}}",
+        "shortfall": "{count, plural, one {Kiasi ambacho hakikuweza kurudishwa (tayari kimetumika): pointi #.} other {Kiasi ambacho hakikuweza kurudishwa (tayari kimetumika): pointi #.}}",
+        "needsReview": "Inahitaji ukaguzi: zawadi tayari ilikabidhiwa au pointi hazikuweza kurudishwa."
+      },
+      "reversedRecord": {
+        "title": "Rekodi ya ununuzi huu ilibatilishwa",
+        "when": "Ilibatilishwa tarehe {date}.",
+        "final": "Ubatilishaji ni wa mwisho na unabaki katika historia. Hauwezi kurudiwa."
+      },
+      "errors": {
+        "NO_BUSINESS": "Chagua biashara kwanza.",
+        "REASON_REQUIRED": "Weka sababu yenye herufi 3 hadi 200.",
+        "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho ili kuendelea.",
+        "ALREADY_REVERSED": "Rekodi ya ununuzi huu tayari imebatilishwa.",
+        "NOT_FOUND": "Ununuzi huu haukupatikana.",
+        "NOT_ALLOWED": "Huna ruhusa ya kubatilisha rekodi za manunuzi.",
+        "CANNOT_REPRODUCE": "Maendeleo ya mteja huyu hayawezi kuhesabiwa upya kwa usalama, kwa hivyo rekodi haikubatilishwa. Badala yake rekebisha pointi mwenyewe.",
+        "FAILED": "Rekodi ya ununuzi haikuweza kubatilishwa. Hakuna kilichobadilishwa. Jaribu tena."
+      }
+    },
+    "integrationsCentre": {
+      "title": "Miunganisho",
+      "subtitle": "Unganisha huduma na mpango wako wa uaminifu. Miunganisho hapa ni ya majaribio tu au bado inasubiri; hakuna mawasiliano na mtoa huduma halisi.",
+      "unavailable": "Miunganisho haipatikani kwa sasa.",
+      "realProvidersOff": "Watoa huduma halisi wamezimwa. Miunganisho ya mazingira ya majaribio na majaribio ya kuigiza hayawasiliani na mtoa huduma yeyote. Ni mmiliki wa jukwaa tu anayeweza kuwasha mtoa huduma anayetoza ada.",
+      "paid": "Mtoa huduma anatoza ada",
+      "free": "Hakuna ada ya mtoa huduma",
+      "sendsMessages": "Hutuma ujumbe",
+      "blockedMoney": "Huhamisha fedha",
+      "none": "Hakuna",
+      "credentialRef": "Rejeleo la taarifa ya uthibitishaji",
+      "health": "Hali ya utendaji",
+      "recentFailures": "Hitilafu katika siku 30 zilizopita",
+      "moneyBlocked": "Muunganisho huu haupatikani.",
+      "historyTitle": "Historia ya hivi karibuni",
+      "state": {
+        "not_connected": "Haijaunganishwa",
+        "sandbox": "Mazingira ya majaribio",
+        "pending_owner_activation": "Inasubiri mmiliki aiwashe",
+        "active": "Inatumika",
+        "disabled": "Imezimwa"
+      },
+      "healthStatus": {
+        "unknown": "Haijajaribiwa",
+        "healthy": "Inafanya kazi vizuri",
+        "degraded": "Inahitaji uangalizi"
+      },
+      "event": {
+        "state_change": "Badiliko",
+        "synthetic_test": "Jaribio la kuigiza",
+        "refused": "Imekataliwa"
+      },
+      "outcome": {
+        "ok": "Imefaulu",
+        "failed": "Imeshindwa"
+      },
+      "controls": {
+        "noActions": "Hakuna vitendo vinavyopatikana.",
+        "credentialRefLabel": "Jina la rejeleo la taarifa ya uthibitishaji",
+        "credentialRefPlaceholder": "mf. twilio_prod_account",
+        "credentialRefHelp": "Ingiza jina tu la taarifa ya uthibitishaji iliyohifadhiwa kwa usalama; kamwe usiingize siri yenyewe.",
+        "connectSandbox": "Unganisha mazingira ya majaribio",
+        "requestActivation": "Omba uanzishaji",
+        "test": "Endesha jaribio la kuigiza",
+        "disable": "Zima",
+        "disconnect": "Tenganisha",
+        "confirm": "Ninathibitisha",
+        "saved": "Imehifadhiwa.",
+        "testPassed": "Jaribio la kuigiza limefaulu.",
+        "testFailed": "Jaribio la kuigiza limeshindwa: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Chagua biashara kwanza.",
+          "UNAVAILABLE": "Miunganisho haipatikani kwa sasa.",
+          "INVALID": "Kagua taarifa ulizoingiza kisha ujaribu tena.",
+          "SECRET_SHAPED": "Hii inaonekana kuwa siri. Ingiza jina tu la taarifa ya uthibitishaji iliyohifadhiwa.",
+          "NOT_ALLOWED": "Mabadiliko hayo hayaruhusiwi katika hali ya sasa.",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        },
+        "reason": {
+          "SANDBOX_OK": "mazingira ya majaribio yanafanya kazi",
+          "NOT_CONNECTED": "haijaunganishwa",
+          "REAL_PROVIDER_TEST_DISABLED": "majaribio ya mtoa huduma halisi yamezimwa",
+          "SANDBOX_NOT_SUPPORTED": "hakuna mazingira ya majaribio kwa mtoa huduma huyu",
+          "UNKNOWN": "haijulikani"
+        }
+      }
+    },
+    "kioskTerminals": {
+      "title": "Vituo vya kujihudumia",
+      "subtitle": "Kituo kinarekodi ziara tu. Kuchanganua QR si ununuzi wala hakutoi pointi wala zawadi; manunuzi bado yanafanywa kaunta.",
+      "unavailable": "Vituo vya kujihudumia bado havipatikani.",
+      "registerTitle": "Sajili kituo",
+      "listTitle": "Vituo vilivyosajiliwa",
+      "none": "Hakuna kituo kilichosajiliwa.",
+      "unknownBranch": "Tawi lisilojulikana",
+      "registeredOn": "kilisajiliwa {date}",
+      "revokedOn": "ruhusa iliondolewa {date}",
+      "status": {
+        "active": "Kinatumika",
+        "revoked": "Ruhusa imeondolewa"
+      },
+      "register": {
+        "label": "Jina la kituo",
+        "branch": "Tawi",
+        "choose": "Chagua tawi",
+        "submit": "Sajili kituo",
+        "credentialTitle": "Taarifa ya uthibitishaji ya kituo (inaonyeshwa mara moja)",
+        "credentialWarning": "Nakili na uiweke kwenye kituo sasa. Haiwezi kuonyeshwa tena. Ili kuibadilisha, ondoa ruhusa ya kituo hiki na usajili kipya.",
+        "error": {
+          "NO_BUSINESS": "Hakuna biashara inayotumika.",
+          "UNAVAILABLE": "Vituo vya kujihudumia bado havipatikani.",
+          "INVALID": "Ingiza jina na uchague tawi.",
+          "NOT_ALLOWED": "Huruhusiwi kufanya hivi.",
+          "CONFIRM_REQUIRED": "Thibitisha kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        }
+      },
+      "revoke": {
+        "one": "Ondoa ruhusa",
+        "all": "Ondoa ruhusa za vituo vyote",
+        "confirmOne": "Thibitisha: ondoa ruhusa ya kituo hiki sasa",
+        "confirmAll": "Thibitisha: ondoa ruhusa za vituo vyote sasa",
+        "error": {
+          "NO_BUSINESS": "Hakuna biashara inayotumika.",
+          "UNAVAILABLE": "Vituo vya kujihudumia bado havipatikani.",
+          "INVALID": "Ombi si halali.",
+          "NOT_ALLOWED": "Huruhusiwi kufanya hivi.",
+          "CONFIRM_REQUIRED": "Weka alama kwenye kisanduku cha uthibitisho kwanza.",
+          "FAILED": "Kuna hitilafu. Jaribu tena."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Karibu",
+      "pairTitle": "Oanisha kituo hiki",
+      "pairHelp": "Msimamizi anasajili kituo hiki kupitia Uaminifu wa wateja > Vituo vya kujihudumia na kukupa taarifa ya uthibitishaji inayoonyeshwa mara moja. Inahifadhiwa katika kichupo hiki cha kivinjari tu.",
+      "credential": "Taarifa ya uthibitishaji ya kituo",
+      "pair": "Oanisha kituo",
+      "notice": {
+        "expired": "Kipindi cha kituo hiki kimeisha. Kioanishe tena.",
+        "ended": "Kituo hiki hakijaidhinishwa tena. Muulize msimamizi.",
+        "bad": "Taarifa hii ya uthibitishaji si halali."
+      },
+      "visitOnly": "Uchanganuzi unarekodi ziara yako tu. Haurekodi ununuzi wala hautoi pointi au zawadi.",
+      "scanPrompt": "Onyesha msimbo wako wa QR wa mpango wa uaminifu kwenye kamera.",
+      "processing": "Ziara inarekodiwa…",
+      "next": "Mteja anayefuata",
+      "unpair": "Ondoa uoanishaji wa kituo hiki",
+      "result": {
+        "recorded": {
+          "title": "Ziara yako imerekodiwa",
+          "body": "Asante kwa kutembelea."
+        },
+        "refused": {
+          "title": "Hatukuweza kurekodi ziara yako",
+          "body": "Tafadhali zungumza na mfanyakazi."
+        },
+        "duplicate": {
+          "title": "Ziara tayari imerekodiwa",
+          "body": "Ziara yako ilirekodiwa muda mfupi uliopita."
+        },
+        "replay": {
+          "title": "Tayari imetumika",
+          "body": "Uchanganuzi huu uliwasilishwa tayari. Jaribu tena."
+        },
+        "session_ended": {
+          "title": "Kituo hakijaidhinishwa",
+          "body": "Tafadhali zungumza na mfanyakazi."
+        },
+        "rate_limited": {
+          "title": "Tafadhali subiri kidogo",
+          "body": "Uchanganuzi mwingi sana. Jaribu tena baada ya muda mfupi."
+        },
+        "unavailable": {
+          "title": "Huduma ya kurekodi ziara haipatikani",
+          "body": "Tafadhali zungumza na mfanyakazi."
+        },
+        "error": {
+          "title": "Kuna hitilafu",
+          "body": "Jaribu tena au zungumza na mfanyakazi."
+        }
+      }
     }
   },
   "messaging": {

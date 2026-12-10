@@ -2036,6 +2036,539 @@
         },
         "stampHint": "A custom stamp needs both pictures: earned and not yet earned. If either is missing, your icon is used."
       }
+    },
+    "automationBuilder": {
+      "title": "Automation",
+      "subtitle": "Build simple automations: a trigger, then conditions, waits and actions. Nothing here sends a message to a customer.",
+      "formLabel": "Automation builder",
+      "fields": {
+        "name": "Workflow name",
+        "trigger": "When this happens",
+        "maxRuns": "Most runs per customer"
+      },
+      "stepsLabel": "Steps",
+      "addStep": "Add a step",
+      "add": "Add",
+      "stepCount": "{count} of {max} steps",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove step",
+      "saveDraft": "Save as draft",
+      "created": "Saved as a draft. Review it below, then enable it.",
+      "messagesNotSent": "Message steps are recorded but no message is sent in this version.",
+      "unavailable": "Automation is not available for this business yet.",
+      "listTitle": "Your automations",
+      "empty": "No automations yet.",
+      "newTitle": "New automation",
+      "runsTitle": "Recent runs",
+      "noRuns": "No runs yet.",
+      "stepNumber": "step {n}",
+      "confirm": "I confirm",
+      "groups": {
+        "condition": "Condition",
+        "delay": "Wait",
+        "action": "Action"
+      },
+      "status": {
+        "draft": "Draft",
+        "enabled": "Enabled",
+        "paused": "Paused",
+        "archived": "Archived"
+      },
+      "runStatus": {
+        "waiting": "Waiting",
+        "completed": "Completed",
+        "stopped": "Stopped",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      },
+      "intents": {
+        "enable": "Enable",
+        "pause": "Pause",
+        "archive": "Archive",
+        "cancel": "Cancel run"
+      },
+      "kinds": {
+        "segment_is": "Customer segment is",
+        "tier_is": "Tier is",
+        "branch_is": "Branch is",
+        "programme_is": "Programme is",
+        "purchase_amount_at_least": "Purchase at least",
+        "days_since_last_purchase_at_least": "Days since last purchase at least",
+        "consent_granted": "Consent granted for channel",
+        "delay": "Wait",
+        "send_message": "Send message",
+        "grant_bonus_points": "Give bonus points",
+        "grant_bonus_stamps": "Give bonus stamps",
+        "issue_reward": "Issue reward",
+        "add_tag": "Add tag",
+        "remove_tag": "Remove tag"
+      },
+      "params": {
+        "segment_is": "Segment",
+        "tier_is": "Tier reference",
+        "branch_is": "Branch reference",
+        "programme_is": "Programme reference",
+        "purchase_amount_at_least": "Amount",
+        "days_since_last_purchase_at_least": "Days",
+        "consent_granted": "Channel",
+        "delay": "Minutes",
+        "send_message": "Channel",
+        "grant_bonus_points": "Points",
+        "grant_bonus_stamps": "Stamps",
+        "issue_reward": "Reward reference",
+        "add_tag": "Tag",
+        "remove_tag": "Tag",
+        "templateId": "Template reference"
+      },
+      "channels": {
+        "in_app": "In-app",
+        "push": "Push",
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "A customer joins",
+        "first_purchase": "First purchase",
+        "qualifying_purchase": "A qualifying purchase",
+        "reward_earned": "A reward is earned",
+        "reward_redeemed": "A reward is redeemed",
+        "tier_changed": "A customer changes tier",
+        "birthday_approaching": "A birthday is approaching",
+        "customer_inactive": "A customer becomes inactive",
+        "segment_changed": "A customer changes segment",
+        "feedback_submitted": "Feedback is submitted",
+        "referral_qualified": "A referral qualifies",
+        "scheduled_event": "A scheduled date"
+      },
+      "errors": {
+        "NO_BUSINESS": "Choose a business first.",
+        "UNAVAILABLE": "Automation is not available.",
+        "INVALID": "This automation is not valid.",
+        "NOT_ALLOWED": "You do not have permission to do that.",
+        "LOOP": "This would create an automation loop.",
+        "CONFIRM_REQUIRED": "Tick the confirmation first.",
+        "FAILED": "Something went wrong. Try again."
+      }
+    },
+    "communicationsCentre": {
+      "title": "Communications",
+      "subtitle": "Draft, preview and schedule messages to your loyalty customers. Delivery follows each customer's consent.",
+      "unavailable": "Communications are not available right now.",
+      "syntheticOnly": "Delivery is simulated: a synthetic run records what would be sent and contacts nobody. A real provider needs separate Owner authorisation, and a customer is only addressed when consent, suppression, frequency, plan and volume checks all pass.",
+      "campaigns": "Campaigns",
+      "empty": "No campaigns yet.",
+      "noDeliveries": "No deliveries yet",
+      "channel": {
+        "email": "Email",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Draft",
+        "scheduled": "Scheduled",
+        "sending": "Sending",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "deliveryStatus": {
+        "queued": "Queued",
+        "sent": "Sent",
+        "blocked": "Blocked",
+        "failed": "Failed",
+        "cancelled": "Cancelled"
+      },
+      "blockReason": {
+        "membership_not_active": "Membership not active",
+        "no_consent": "No consent",
+        "consent_withdrawn": "Consent withdrawn",
+        "suppressed": "Suppressed",
+        "frequency_cap_reached": "Frequency limit reached",
+        "subscription_inactive": "Subscription inactive",
+        "channel_not_in_plan": "Channel not in plan",
+        "volume_exhausted": "Message volume used up",
+        "invalid_configuration": "Not configured"
+      },
+      "error": {
+        "NO_BUSINESS": "Choose a business first.",
+        "UNAVAILABLE": "Communications are not available right now.",
+        "INVALID": "Check the values and try again.",
+        "NOT_ALLOWED": "That is not allowed in the current state.",
+        "CONFIRM_REQUIRED": "Tick the confirmation first.",
+        "BAD_TIME": "Choose a future time.",
+        "FAILED": "Something went wrong. Try again."
+      },
+      "policy": {
+        "title": "Frequency and channels",
+        "current": "A policy is saved.",
+        "none": "No policy yet. Marketing is refused until you save one.",
+        "max": "Most messages per customer",
+        "window": "Window (hours)",
+        "channels": "Enabled channels",
+        "save": "Save policy",
+        "saved": "Policy saved."
+      },
+      "controls": {
+        "sendAt": "Send at ({timezone})",
+        "schedule": "Schedule",
+        "syntheticRun": "Run synthetic send",
+        "cancel": "Cancel campaign",
+        "confirm": "I confirm",
+        "saved": "Saved.",
+        "runResult": "Synthetic run: {sent} recorded, {blocked} blocked, {failed} failed. Nobody was contacted."
+      },
+      "composer": {
+        "title": "New campaign",
+        "name": "Name",
+        "channel": "Channel",
+        "audience": "Audience",
+        "allMembers": "All members",
+        "bySegment": "A customer segment",
+        "segment": "Segment",
+        "subject": "Subject",
+        "body": "Message",
+        "preview": "Preview",
+        "estimate": "Estimate recipients",
+        "saveDraft": "Save draft",
+        "saved": "Draft saved.",
+        "previewTitle": "Preview",
+        "previewNote": "Simulated preview. Nothing is sent.",
+        "characters": "{n} characters",
+        "smsSegments": "{n, plural, one {# SMS segment} other {# SMS segments}}",
+        "estimateTitle": "Recipient estimate",
+        "audienceSize": "Audience: {n, plural, one {# customer} other {# customers}}",
+        "eligible": "{n, plural, one {# would be eligible today} other {# would be eligible today}}",
+        "noneEligible": "No customer would be eligible today.",
+        "sampled": "(based on the first {n})",
+        "notAuthorized": "Delivery is not authorised for this business yet, so no message would be sent."
+      }
+    },
+    "rfmSegments": {
+      "title": "Customer segments",
+      "subtitle": "Segments are calculated from confirmed purchases only. A QR scan is not a purchase. There are no default thresholds: you set them.",
+      "unavailable": "Customer segments are not available yet.",
+      "notConfigured": "No active segmentation. Create and activate a configuration below. Segments are never assumed.",
+      "tooLarge": "Too many purchases to evaluate at once. Add a look-back window to your configuration.",
+      "distribution": "Segment counts",
+      "asOf": "Measured as of {date}",
+      "measured": "Verified from confirmed purchases",
+      "members": "Customers in {segment}",
+      "noMembers": "No customers in this segment.",
+      "col": {
+        "customer": "Customer",
+        "recency": "Last purchase",
+        "frequency": "Purchases",
+        "spend": "Spend"
+      },
+      "days": "{n} days ago",
+      "versions": "Configuration versions",
+      "noVersions": "No configurations yet.",
+      "version": "Version {n}",
+      "created": "created {date}",
+      "activated": "activated {date}",
+      "archivedOn": "archived {date}",
+      "status": {
+        "draft": "Draft",
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "segment": {
+        "champions": "Champions",
+        "loyal": "Loyal",
+        "growing": "Growing",
+        "new": "New",
+        "needs_attention": "Needs attention",
+        "at_risk": "At risk",
+        "inactive": "Inactive",
+        "lost": "Lost",
+        "unclassified": "Unclassified"
+      },
+      "form": {
+        "title": "New configuration",
+        "help": "Enter your own thresholds. Preview shows counts without saving. A saved draft does nothing until you activate it.",
+        "recencyBounds": "Recency bounds (days, ascending)",
+        "frequencyBounds": "Frequency bounds (purchases, ascending)",
+        "monetaryBounds": "Spend bounds (ascending, up to 3 decimals)",
+        "lookback": "Look-back window (days, optional)",
+        "rules": "Segment rules",
+        "rulesHelp": "The first matching rule decides the segment. Scores run from 1 (lowest) upward. Leave unused rows empty.",
+        "ruleSegment": "Rule {n} segment",
+        "ruleNone": "(unused)",
+        "range": {
+          "RecencyMin": "Recency min {n}",
+          "RecencyMax": "Recency max {n}",
+          "FrequencyMin": "Frequency min {n}",
+          "FrequencyMax": "Frequency max {n}",
+          "MonetaryMin": "Spend min {n}",
+          "MonetaryMax": "Spend max {n}"
+        },
+        "firstPurchase": "First purchase within days {n}",
+        "preview": "Preview counts",
+        "saveDraft": "Save as draft",
+        "savedDraft": "Draft saved.",
+        "error": {
+          "NO_BUSINESS": "Select a business first.",
+          "UNAVAILABLE": "Customer segments are not available.",
+          "INVALID": "The configuration is not valid",
+          "NOT_ALLOWED": "This change is not allowed right now",
+          "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+          "FAILED": "Something went wrong. Try again."
+        }
+      },
+      "lifecycle": {
+        "confirm": "I confirm",
+        "activate": "Activate",
+        "archive": "Archive",
+        "error": {
+          "NO_BUSINESS": "Select a business first.",
+          "UNAVAILABLE": "Customer segments are not available.",
+          "INVALID": "The configuration is not valid",
+          "NOT_ALLOWED": "This change is not allowed right now",
+          "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+          "FAILED": "Something went wrong. Try again."
+        }
+      }
+    },
+    "purchases": {
+      "title": "Purchases and reversals",
+      "subtitle": "Review a purchase and reverse it if it was refunded or recorded by mistake. Reversals never delete anything: the history stays.",
+      "empty": "No purchases to show.",
+      "unnamed": "Customer",
+      "review": "Review",
+      "details": "Details",
+      "previous": "Previous",
+      "next": "Next",
+      "reverseTitle": "Reverse a purchase",
+      "back": "Back to purchases",
+      "columns": {
+        "date": "Date",
+        "customer": "Customer",
+        "amount": "Amount",
+        "points": "Points earned",
+        "status": "Status",
+        "action": "Action"
+      },
+      "status": {
+        "confirmed": "Confirmed",
+        "refunded": "Refunded",
+        "reversed": "Reversed"
+      },
+      "filters": {
+        "label": "Filter purchases",
+        "all": "All",
+        "confirmed": "Confirmed",
+        "reversed": "Reversed (history)"
+      },
+      "detail": {
+        "title": "Original purchase",
+        "channel": "Channel",
+        "pointsEarned": "Points earned"
+      },
+      "impact": {
+        "title": "What reversing this purchase will do",
+        "points": "Take back {count, plural, one {# point} other {# points}} from the customer's balance.",
+        "shortfall": "{count, plural, one {# point} other {# points}} cannot be taken back because the customer has already spent them. The balance stops at zero and this is recorded.",
+        "noRewards": "No earned rewards are affected.",
+        "revoked": "Earned reward withdrawn (not yet received): {reward}",
+        "alreadyUsed": "Reward already handed over, so it stays given: {reward}. This reversal will be flagged for review.",
+        "frozen": "A programme that was switched off keeps its progress unchanged.",
+        "rules": "Rules set by the business owner: a reward already handed over stays given, the points balance never goes below zero, and cashiers cannot reverse purchases.",
+        "unavailable": "The impact could not be calculated, so this purchase cannot be reversed from here right now."
+      },
+      "form": {
+        "title": "Reverse this purchase",
+        "reason": "Reason (required)",
+        "reasonHint": "3 to 200 characters. It is stored with the reversal.",
+        "confirm": "I understand this reverses the purchase and cannot be undone.",
+        "submit": "Reverse purchase",
+        "submitting": "Reversing…"
+      },
+      "result": {
+        "title": "Purchase reversed",
+        "points": "{count, plural, one {# point} other {# points}} taken back.",
+        "shortfall": "{count, plural, one {# point} other {# points}} could not be taken back (already spent).",
+        "needsReview": "Needs review: a reward was already handed over or points could not be recovered."
+      },
+      "reversedRecord": {
+        "title": "This purchase was reversed",
+        "when": "Reversed on {date}.",
+        "final": "A reversal is final and is kept in the history. It cannot be repeated."
+      },
+      "errors": {
+        "NO_BUSINESS": "Choose a business first.",
+        "REASON_REQUIRED": "Enter a reason of 3 to 200 characters.",
+        "CONFIRM_REQUIRED": "Tick the confirmation to continue.",
+        "ALREADY_REVERSED": "This purchase was already reversed.",
+        "NOT_FOUND": "This purchase could not be found.",
+        "NOT_ALLOWED": "You do not have permission to reverse purchases.",
+        "CANNOT_REPRODUCE": "This customer's progress cannot be recalculated safely, so the purchase was not reversed. Adjust points manually instead.",
+        "FAILED": "The purchase could not be reversed. Nothing was changed. Try again."
+      }
+    },
+    "integrationsCentre": {
+      "title": "Integrations",
+      "subtitle": "Connect services to your loyalty programme. Connections here are sandbox or pending only; nothing contacts a real provider.",
+      "unavailable": "Integrations are not available right now.",
+      "realProvidersOff": "Real providers are switched off. Sandbox connections and synthetic tests never contact a provider; a paid provider can only be activated by the platform Owner.",
+      "paid": "Paid provider",
+      "free": "No provider fee",
+      "sendsMessages": "Sends messages",
+      "blockedMoney": "Moves money",
+      "none": "None",
+      "credentialRef": "Credential reference",
+      "health": "Health",
+      "recentFailures": "Failures in the last 30 days",
+      "moneyBlocked": "This integration is not available.",
+      "historyTitle": "Recent history",
+      "state": {
+        "not_connected": "Not connected",
+        "sandbox": "Sandbox",
+        "pending_owner_activation": "Waiting for Owner activation",
+        "active": "Active",
+        "disabled": "Disabled"
+      },
+      "healthStatus": {
+        "unknown": "Not tested",
+        "healthy": "Healthy",
+        "degraded": "Needs attention"
+      },
+      "event": {
+        "state_change": "Change",
+        "synthetic_test": "Synthetic test",
+        "refused": "Refused"
+      },
+      "outcome": {
+        "ok": "OK",
+        "failed": "Failed"
+      },
+      "controls": {
+        "noActions": "No actions available.",
+        "credentialRefLabel": "Credential reference name",
+        "credentialRefPlaceholder": "e.g. twilio_prod_account",
+        "credentialRefHelp": "Enter the NAME of a credential stored securely, never the secret itself.",
+        "connectSandbox": "Connect sandbox",
+        "requestActivation": "Request activation",
+        "test": "Run synthetic test",
+        "disable": "Disable",
+        "disconnect": "Disconnect",
+        "confirm": "I confirm",
+        "saved": "Saved.",
+        "testPassed": "The synthetic test passed.",
+        "testFailed": "The synthetic test failed: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Choose a business first.",
+          "UNAVAILABLE": "Integrations are not available right now.",
+          "INVALID": "Check the values and try again.",
+          "SECRET_SHAPED": "That looks like a secret. Enter only the name of a stored credential.",
+          "NOT_ALLOWED": "That change is not allowed from the current state.",
+          "CONFIRM_REQUIRED": "Tick the confirmation first.",
+          "FAILED": "Something went wrong. Try again."
+        },
+        "reason": {
+          "SANDBOX_OK": "sandbox is working",
+          "NOT_CONNECTED": "not connected",
+          "REAL_PROVIDER_TEST_DISABLED": "testing a real provider is disabled",
+          "SANDBOX_NOT_SUPPORTED": "no sandbox for this provider",
+          "UNKNOWN": "unknown"
+        }
+      }
+    },
+    "kioskTerminals": {
+      "title": "Kiosk terminals",
+      "subtitle": "A kiosk records a visit only. A QR scan is not a purchase and awards nothing; purchases still go through the counter.",
+      "unavailable": "Kiosk terminals are not available yet.",
+      "registerTitle": "Register a terminal",
+      "listTitle": "Registered terminals",
+      "none": "No terminals registered.",
+      "unknownBranch": "Unknown branch",
+      "registeredOn": "registered {date}",
+      "revokedOn": "revoked {date}",
+      "status": {
+        "active": "Active",
+        "revoked": "Revoked"
+      },
+      "register": {
+        "label": "Terminal name",
+        "branch": "Branch",
+        "choose": "Choose a branch",
+        "submit": "Register terminal",
+        "credentialTitle": "Terminal credential (shown once)",
+        "credentialWarning": "Copy it into the terminal now. It cannot be shown again. To replace it, revoke this terminal and register a new one.",
+        "error": {
+          "NO_BUSINESS": "No active business.",
+          "UNAVAILABLE": "Kiosk terminals are not available yet.",
+          "INVALID": "Enter a name and choose a branch.",
+          "NOT_ALLOWED": "You are not allowed to do this.",
+          "CONFIRM_REQUIRED": "Confirm first.",
+          "FAILED": "Something went wrong. Try again."
+        }
+      },
+      "revoke": {
+        "one": "Revoke",
+        "all": "Revoke all terminals",
+        "confirmOne": "Confirm: revoke this terminal now",
+        "confirmAll": "Confirm: revoke every terminal now",
+        "error": {
+          "NO_BUSINESS": "No active business.",
+          "UNAVAILABLE": "Kiosk terminals are not available yet.",
+          "INVALID": "Invalid request.",
+          "NOT_ALLOWED": "You are not allowed to do this.",
+          "CONFIRM_REQUIRED": "Tick the confirmation box first.",
+          "FAILED": "Something went wrong. Try again."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Welcome",
+      "pairTitle": "Pair this kiosk",
+      "pairHelp": "A manager registers this kiosk under Loyalty > Kiosks and gives you its one-time credential. It is kept for this browser tab only.",
+      "credential": "Kiosk credential",
+      "pair": "Pair kiosk",
+      "notice": {
+        "expired": "This kiosk session has expired. Pair it again.",
+        "ended": "This kiosk is no longer authorised. Ask a manager.",
+        "bad": "That is not a valid kiosk credential."
+      },
+      "visitOnly": "Scanning records your visit only. It does not record a purchase or award anything.",
+      "scanPrompt": "Show your loyalty QR code to the camera.",
+      "processing": "Checking in…",
+      "next": "Next customer",
+      "unpair": "Unpair this kiosk",
+      "result": {
+        "recorded": {
+          "title": "You are checked in",
+          "body": "Thank you for visiting."
+        },
+        "refused": {
+          "title": "We couldn't check you in",
+          "body": "Please see a member of staff."
+        },
+        "duplicate": {
+          "title": "Already checked in",
+          "body": "You were checked in a moment ago."
+        },
+        "replay": {
+          "title": "Already used",
+          "body": "This scan was already submitted. Please try again."
+        },
+        "session_ended": {
+          "title": "Kiosk not authorised",
+          "body": "Please see a member of staff."
+        },
+        "rate_limited": {
+          "title": "Please wait a moment",
+          "body": "Too many scans. Try again shortly."
+        },
+        "unavailable": {
+          "title": "Check-in is not available",
+          "body": "Please see a member of staff."
+        },
+        "error": {
+          "title": "Something went wrong",
+          "body": "Please try again or see a member of staff."
+        }
+      }
     }
   },
   "messaging": {

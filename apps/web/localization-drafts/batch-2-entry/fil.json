@@ -2036,6 +2036,539 @@
         },
         "stampHint": "Kailangan ng dalawang larawan ang sariling stamp: isa para sa nakuha na at isa para sa hindi pa nakuha. Kapag may kulang, ang icon mo ang gagamitin."
       }
+    },
+    "automationBuilder": {
+      "title": "Pag-automate",
+      "subtitle": "Bumuo ng simpleng automation: magsimula sa pangyayaring magpapagana nito, saka magtakda ng mga kondisyon, paghihintay at aksiyon. Walang ipinapadalang mensahe sa customer mula rito.",
+      "formLabel": "Form sa paggawa ng automation",
+      "fields": {
+        "name": "Pangalan ng workflow",
+        "trigger": "Kapag nangyari ito",
+        "maxRuns": "Pinakamaraming pagpapatakbo bawat customer"
+      },
+      "stepsLabel": "Mga hakbang",
+      "addStep": "Magdagdag ng hakbang",
+      "add": "Idagdag",
+      "stepCount": "{count} sa {max} na hakbang",
+      "moveUp": "Ilipat pataas",
+      "moveDown": "Ilipat pababa",
+      "remove": "Alisin ang hakbang",
+      "saveDraft": "I-save bilang burador",
+      "created": "Na-save bilang burador. Suriin ito sa ibaba, saka paganahin.",
+      "messagesNotSent": "Naitatala ang mga hakbang para sa mensahe, pero walang mensaheng ipinapadala sa bersyong ito.",
+      "unavailable": "Hindi pa available ang automation para sa negosyong ito.",
+      "listTitle": "Mga automation mo",
+      "empty": "Wala pang automation.",
+      "newTitle": "Bagong automation",
+      "runsTitle": "Mga kamakailang pagpapatakbo",
+      "noRuns": "Wala pang pagpapatakbo.",
+      "stepNumber": "Hakbang {n}",
+      "confirm": "Kinukumpirma ko",
+      "groups": {
+        "condition": "Kondisyon",
+        "delay": "Paghihintay",
+        "action": "Aksiyon"
+      },
+      "status": {
+        "draft": "Burador",
+        "enabled": "Naka-enable",
+        "paused": "Naka-pause",
+        "archived": "Naka-archive"
+      },
+      "runStatus": {
+        "waiting": "Naghihintay",
+        "completed": "Nakumpleto",
+        "stopped": "Itinigil",
+        "failed": "Nabigo",
+        "cancelled": "Kinansela"
+      },
+      "intents": {
+        "enable": "Paganahin",
+        "pause": "I-pause",
+        "archive": "I-archive",
+        "cancel": "Kanselahin ang pagpapatakbo"
+      },
+      "kinds": {
+        "segment_is": "Ito ang segment ng customer",
+        "tier_is": "Ito ang antas",
+        "branch_is": "Ito ang sangay",
+        "programme_is": "Ito ang programa",
+        "purchase_amount_at_least": "Bumili nang hindi bababa sa halagang ito",
+        "days_since_last_purchase_at_least": "Hindi bababa sa ganitong bilang ng araw mula sa huling pagbili",
+        "consent_granted": "May pahintulot para sa paraang ito",
+        "delay": "Maghintay",
+        "send_message": "Magpadala ng mensahe",
+        "grant_bonus_points": "Magbigay ng bonus na puntos",
+        "grant_bonus_stamps": "Magbigay ng bonus na stamp",
+        "issue_reward": "Mag-isyu ng gantimpala",
+        "add_tag": "Magdagdag ng tag",
+        "remove_tag": "Alisin ang tag"
+      },
+      "params": {
+        "segment_is": "Grupo ng customer",
+        "tier_is": "Sanggunian ng antas",
+        "branch_is": "Sanggunian ng sangay",
+        "programme_is": "Sanggunian ng programa",
+        "purchase_amount_at_least": "Halaga",
+        "days_since_last_purchase_at_least": "Mga araw",
+        "consent_granted": "Paraan ng pagpapadala",
+        "delay": "Mga minuto",
+        "send_message": "Paraan ng pagpapadala",
+        "grant_bonus_points": "Mga puntos",
+        "grant_bonus_stamps": "Mga stamp",
+        "issue_reward": "Sanggunian ng gantimpala",
+        "add_tag": "Tag ng customer",
+        "remove_tag": "Tag ng customer",
+        "templateId": "Sanggunian ng template"
+      },
+      "channels": {
+        "in_app": "Sa loob ng app",
+        "push": "Push na abiso",
+        "email": "E-mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "May sumaling customer",
+        "first_purchase": "Unang pagbili",
+        "qualifying_purchase": "Pagbiling pasok sa mga kondisyon",
+        "reward_earned": "Nakamit ang gantimpala",
+        "reward_redeemed": "Natubos ang gantimpala",
+        "tier_changed": "Nagbago ang antas ng customer",
+        "birthday_approaching": "Malapit na ang kaarawan",
+        "customer_inactive": "Naging hindi aktibo ang customer",
+        "segment_changed": "Lumipat ng segment ang customer",
+        "feedback_submitted": "May isinumiteng puna",
+        "referral_qualified": "Kwalipikado ang referral",
+        "scheduled_event": "Nakatakdang petsa"
+      },
+      "errors": {
+        "NO_BUSINESS": "Pumili muna ng negosyo.",
+        "UNAVAILABLE": "Hindi available ang automation.",
+        "INVALID": "Hindi valid ang automation na ito.",
+        "NOT_ALLOWED": "Wala kang pahintulot na gawin ito.",
+        "LOOP": "Magiging sanhi ito ng paulit-ulit na pagtakbo ng automation.",
+        "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+        "FAILED": "May nangyaring mali. Subukan ulit."
+      }
+    },
+    "communicationsCentre": {
+      "title": "Komunikasyon",
+      "subtitle": "Bumuo ng draft, tingnan ang preview, at magtakda ng oras para sa mga mensahe sa mga customer ng loyalty program. Nakabatay ang pagpapadala sa pahintulot ng bawat customer.",
+      "unavailable": "Hindi magagamit ang komunikasyon sa ngayon.",
+      "syntheticOnly": "Simulasyon lang ang pagpapadala: itinatala ng pagsubok kung ano ang ipapadala, pero walang kokontakin. Kailangan ng hiwalay na pahintulot ng May-ari para gumamit ng totoong provider. Kokontakin lang ang isang customer kung pasado ang lahat ng pagsusuri sa pahintulot, listahan ng hindi padadalhan, dalas, plano at dami ng mensahe.",
+      "campaigns": "Mga kampanya",
+      "empty": "Wala pang kampanya.",
+      "noDeliveries": "Wala pang naipadalang mensahe",
+      "channel": {
+        "email": "Elektronikong koreo",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Burador",
+        "scheduled": "Nakatakda",
+        "sending": "Ipinapadala",
+        "completed": "Nakumpleto",
+        "cancelled": "Kinansela"
+      },
+      "deliveryStatus": {
+        "queued": "Nakapila",
+        "sent": "Naipadala",
+        "blocked": "Hinarang",
+        "failed": "Nabigo",
+        "cancelled": "Kinansela"
+      },
+      "blockReason": {
+        "membership_not_active": "Hindi aktibo ang pagiging miyembro",
+        "no_consent": "Walang pahintulot",
+        "consent_withdrawn": "Binawi ang pahintulot",
+        "suppressed": "Nasa listahan ng hindi padadalhan",
+        "frequency_cap_reached": "Naabot ang limitasyon sa dalas",
+        "subscription_inactive": "Hindi aktibo ang subscription",
+        "channel_not_in_plan": "Hindi kasama ang channel sa plano",
+        "volume_exhausted": "Naubos ang nakalaang dami ng mensahe",
+        "invalid_configuration": "Hindi pa na-set up"
+      },
+      "error": {
+        "NO_BUSINESS": "Pumili muna ng negosyo.",
+        "UNAVAILABLE": "Hindi magagamit ang komunikasyon sa ngayon.",
+        "INVALID": "Suriin ang mga inilagay at subukan ulit.",
+        "NOT_ALLOWED": "Hindi ito pinapayagan sa kasalukuyang kalagayan.",
+        "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+        "BAD_TIME": "Pumili ng oras sa hinaharap.",
+        "FAILED": "Nagkaproblema. Subukan ulit."
+      },
+      "policy": {
+        "title": "Dalas at mga channel",
+        "current": "May naka-save na patakaran.",
+        "none": "Wala pang patakaran. Hindi pinapayagan ang marketing hangga’t wala kang nase-save na patakaran.",
+        "max": "Pinakamaraming mensahe kada customer",
+        "window": "Saklaw ng oras (oras)",
+        "channels": "Mga pinaganang channel",
+        "save": "I-save ang patakaran",
+        "saved": "Na-save ang patakaran."
+      },
+      "controls": {
+        "sendAt": "Oras ng pagpapadala ({timezone})",
+        "schedule": "Itakda ang oras",
+        "syntheticRun": "Patakbuhin ang simulasyon ng pagpapadala",
+        "cancel": "Kanselahin ang kampanya",
+        "confirm": "Kinukumpirma ko",
+        "saved": "Na-save.",
+        "runResult": "Simulasyon: {sent} ang naitala, {blocked} ang hinarang, {failed} ang nabigo. Walang kinontak."
+      },
+      "composer": {
+        "title": "Bagong kampanya",
+        "name": "Pangalan",
+        "channel": "Paraan ng pagpapadala",
+        "audience": "Mga target na tatanggap",
+        "allMembers": "Lahat ng miyembro",
+        "bySegment": "Isang grupo ng mga customer",
+        "segment": "Grupo",
+        "subject": "Paksa",
+        "body": "Mensahe",
+        "preview": "Tingnan ang preview",
+        "estimate": "Tantiyahin ang bilang ng tatanggap",
+        "saveDraft": "I-save ang burador",
+        "saved": "Na-save ang burador.",
+        "previewTitle": "Paunang tingin",
+        "previewNote": "Simulasyon lang ang preview. Walang ipapadala.",
+        "characters": "{n} karakter",
+        "smsSegments": "{n, plural, one {# bahagi ng SMS} other {# bahagi ng SMS}}",
+        "estimateTitle": "Tantiyang bilang ng tatanggap",
+        "audienceSize": "{n, plural, one {Mga target na tatanggap: # customer} other {Mga target na tatanggap: # customer}}",
+        "eligible": "{n, plural, one {# ang maaaring maging karapat-dapat ngayon} other {# ang maaaring maging karapat-dapat ngayon}}",
+        "noneEligible": "Walang customer na magiging karapat-dapat ngayon.",
+        "sampled": "(batay sa unang {n})",
+        "notAuthorized": "Wala pang pahintulot ang negosyong ito na magpadala, kaya walang mensaheng ipapadala."
+      }
+    },
+    "rfmSegments": {
+      "title": "Mga segment ng customer",
+      "subtitle": "Nakabatay lang ang mga segment sa mga kumpirmadong pagbili. Hindi pagbili ang pag-scan ng QR. Walang paunang itinakdang limitasyon: ikaw ang magtatakda ng mga ito.",
+      "unavailable": "Hindi pa magagamit ang mga segment ng customer.",
+      "notConfigured": "Walang aktibong pagbubukod sa mga segment. Gumawa at mag-activate ng configuration sa ibaba. Hindi awtomatikong ipinapalagay ang segment.",
+      "tooLarge": "Masyadong maraming pagbili para sabay-sabay na suriin. Magdagdag ng takdang panahong babalikan sa configuration.",
+      "distribution": "Bilang sa bawat segment",
+      "asOf": "Sinukat hanggang {date}",
+      "measured": "Napatunayan mula sa mga kumpirmadong pagbili",
+      "members": "Mga customer sa {segment}",
+      "noMembers": "Walang customer sa segment na ito.",
+      "col": {
+        "customer": "Mamimili",
+        "recency": "Huling pagbili",
+        "frequency": "Mga pagbili",
+        "spend": "Halagang ginastos"
+      },
+      "days": "{n} araw ang nakaraan",
+      "versions": "Mga bersyon ng configuration",
+      "noVersions": "Wala pang configuration.",
+      "version": "Bersyon {n}",
+      "created": "ginawa noong {date}",
+      "activated": "in-activate noong {date}",
+      "archivedOn": "in-archive noong {date}",
+      "status": {
+        "draft": "Burador",
+        "active": "Aktibo",
+        "archived": "Naka-archive"
+      },
+      "segment": {
+        "champions": "Nangunguna",
+        "loyal": "Tapat",
+        "growing": "Lumalago",
+        "new": "Bago",
+        "needs_attention": "Kailangan ng atensyon",
+        "at_risk": "Nanganganib na mawala",
+        "inactive": "Hindi aktibo",
+        "lost": "Nawala na",
+        "unclassified": "Hindi pa napangkat"
+      },
+      "form": {
+        "title": "Bagong configuration",
+        "help": "Ilagay ang sarili mong mga hangganan. Ipinapakita ng preview ang bilang nang hindi nagse-save. Walang epekto ang naka-save na burador hangga’t hindi mo ito ina-activate.",
+        "recencyBounds": "Mga hangganan ng tagal mula sa huling pagbili (araw, pataas)",
+        "frequencyBounds": "Mga hangganan ng dalas (bilang ng pagbili, pataas)",
+        "monetaryBounds": "Mga hangganan ng gastos (pataas, hanggang 3 desimal)",
+        "lookback": "Panahong babalikan (araw, opsyonal)",
+        "rules": "Mga panuntunan ng segment",
+        "rulesHelp": "Ang unang tumugmang panuntunan ang magtatakda ng segment. Nagsisimula sa 1 (pinakamababa) ang mga score. Iwang blangko ang mga hindi gagamiting hanay.",
+        "ruleSegment": "Segment para sa panuntunan {n}",
+        "ruleNone": "(hindi ginagamit)",
+        "range": {
+          "RecencyMin": "Panuntunan {n}: pinakamababang score sa tagal",
+          "RecencyMax": "Panuntunan {n}: pinakamataas na score sa tagal",
+          "FrequencyMin": "Panuntunan {n}: pinakamababang score sa dalas",
+          "FrequencyMax": "Panuntunan {n}: pinakamataas na score sa dalas",
+          "MonetaryMin": "Panuntunan {n}: pinakamababang score sa gastos",
+          "MonetaryMax": "Panuntunan {n}: pinakamataas na score sa gastos"
+        },
+        "firstPurchase": "Panuntunan {n}: saklaw ng unang pagbili (araw)",
+        "preview": "Tingnan ang paunang bilang",
+        "saveDraft": "I-save bilang burador",
+        "savedDraft": "Na-save ang burador.",
+        "error": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi magagamit ang mga segment ng customer.",
+          "INVALID": "Hindi wasto ang configuration",
+          "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa ngayon",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Kinukumpirma ko",
+        "activate": "I-activate",
+        "archive": "I-archive",
+        "error": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi magagamit ang mga segment ng customer.",
+          "INVALID": "Hindi wasto ang configuration",
+          "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa ngayon",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      }
+    },
+    "purchases": {
+      "title": "Mga pagbili at pagbaligtad ng tala",
+      "subtitle": "Suriin ang pagbili at baligtarin ang tala kung na-refund ito o maling naitala. Walang binubura sa pagbaligtad; nananatili ang kasaysayan.",
+      "empty": "Walang maipapakitang pagbili.",
+      "unnamed": "Mamimili",
+      "review": "Suriin",
+      "details": "Mga detalye",
+      "previous": "Nakaraan",
+      "next": "Susunod",
+      "reverseTitle": "Baligtarin ang tala ng pagbili",
+      "back": "Bumalik sa mga pagbili",
+      "columns": {
+        "date": "Petsa",
+        "customer": "Mamimili",
+        "amount": "Halaga",
+        "points": "Mga nakuhang puntos",
+        "status": "Kalagayan",
+        "action": "Aksyon"
+      },
+      "status": {
+        "confirmed": "Nakumpirma",
+        "refunded": "Naibalik ang bayad",
+        "reversed": "Binaligtad ang tala"
+      },
+      "filters": {
+        "label": "I-filter ang mga pagbili",
+        "all": "Lahat",
+        "confirmed": "Nakumpirma",
+        "reversed": "Binaligtad (kasaysayan)"
+      },
+      "detail": {
+        "title": "Orihinal na pagbili",
+        "channel": "Paraan ng pagbili",
+        "pointsEarned": "Mga nakuhang puntos"
+      },
+      "impact": {
+        "title": "Epekto ng pagbaligtad ng tala ng pagbiling ito",
+        "points": "{count, plural, one {Babawiin sa balanse ng customer ang # puntos.} other {Babawiin sa balanse ng customer ang # puntos.}}",
+        "shortfall": "{count, plural, one {Hindi mababawi ang # puntos dahil nagamit na ito ng customer. Hindi bababa sa zero ang balanse, at itatala ito.} other {Hindi mababawi ang # puntos dahil nagamit na ito ng customer. Hindi bababa sa zero ang balanse, at itatala ito.}}",
+        "noRewards": "Walang nakuhang gantimpala na maaapektuhan.",
+        "revoked": "Binawi ang nakuhang gantimpala (hindi pa natatanggap): {reward}",
+        "alreadyUsed": "Naibigay na ang gantimpala kaya mananatili ito sa customer: {reward}. Mamarkahan ang pagbabaligtad na ito para sa pagsusuri.",
+        "frozen": "Hindi magbabago ang naipong progreso sa programang pinahinto.",
+        "rules": "Mga tuntunin ng may-ari ng negosyo: hindi binabawi ang gantimpalang naibigay na, hindi bababa sa zero ang balanse ng puntos, at hindi makakabaligtad ng tala ng pagbili ang mga kahera o kahero.",
+        "unavailable": "Hindi nakalkula ang epekto, kaya hindi pa maaaring baligtarin dito ang tala ng pagbiling ito."
+      },
+      "form": {
+        "title": "Baligtarin ang tala ng pagbiling ito",
+        "reason": "Dahilan (kailangan)",
+        "reasonHint": "3 hanggang 200 karakter. Itatago ang dahilan kasama ng tala ng pagbabaligtad.",
+        "confirm": "Nauunawaan kong babaligtarin nito ang tala ng pagbili at pinal ang pagbabagong ito.",
+        "submit": "Baligtarin ang tala ng pagbili",
+        "submitting": "Binabaligtad ang tala…"
+      },
+      "result": {
+        "title": "Binaligtad ang tala ng pagbili",
+        "points": "{count, plural, one {Nabawi ang # puntos.} other {Nabawi ang # puntos.}}",
+        "shortfall": "{count, plural, one {Hindi nabawi ang # puntos dahil nagamit na ito.} other {Hindi nabawi ang # puntos dahil nagamit na ito.}}",
+        "needsReview": "Kailangang suriin: naibigay na ang gantimpala o hindi nabawi ang mga puntos."
+      },
+      "reversedRecord": {
+        "title": "Binaligtad ang tala ng pagbiling ito",
+        "when": "Binaligtad noong {date}.",
+        "final": "Pinal ang pagbaligtad at nananatili ito sa kasaysayan. Hindi ito maaaring ulitin."
+      },
+      "errors": {
+        "NO_BUSINESS": "Pumili muna ng negosyo.",
+        "REASON_REQUIRED": "Maglagay ng dahilang may 3 hanggang 200 karakter.",
+        "CONFIRM_REQUIRED": "Lagyan ng tsek ang pagkumpirma para magpatuloy.",
+        "ALREADY_REVERSED": "Nabaligtad na ang tala ng pagbiling ito.",
+        "NOT_FOUND": "Hindi makita ang pagbiling ito.",
+        "NOT_ALLOWED": "Wala kang pahintulot na baligtarin ang tala ng mga pagbili.",
+        "CANNOT_REPRODUCE": "Hindi ligtas na kalkulahin muli ang progreso ng customer na ito, kaya hindi binaligtad ang tala. Manu-manong isaayos ang mga puntos sa halip.",
+        "FAILED": "Hindi nabaligtad ang tala ng pagbili. Walang binago. Subukan ulit."
+      }
+    },
+    "integrationsCentre": {
+      "title": "Mga integrasyon",
+      "subtitle": "Ikonekta ang mga serbisyo sa loyalty program mo. Ang mga koneksyon dito ay para lang sa sandbox o nakabinbin pa. Walang totoong provider na kokontakin.",
+      "unavailable": "Hindi magagamit ang mga integrasyon sa ngayon.",
+      "realProvidersOff": "Naka-off ang mga totoong provider. Hindi kumokontak ng provider ang mga koneksyon sa sandbox at mga simulasyon. Ang may-ari lang ng platform ang makakapag-activate ng provider na may bayad.",
+      "paid": "Provider na may bayad",
+      "free": "Walang singil ang provider",
+      "sendsMessages": "Nagpapadala ng mensahe",
+      "blockedMoney": "Naglilipat ng pera",
+      "none": "Wala",
+      "credentialRef": "Sanggunian sa kredensiyal",
+      "health": "Kalagayan ng serbisyo",
+      "recentFailures": "Mga pagkabigo nitong nakaraang 30 araw",
+      "moneyBlocked": "Hindi magagamit ang integrasyong ito.",
+      "historyTitle": "Kamakailang kasaysayan",
+      "state": {
+        "not_connected": "Hindi nakakonekta",
+        "sandbox": "Kapaligirang pansubok",
+        "pending_owner_activation": "Naghihintay ng pag-activate ng may-ari",
+        "active": "Aktibo",
+        "disabled": "Hindi pinagana"
+      },
+      "healthStatus": {
+        "unknown": "Hindi pa nasubok",
+        "healthy": "Maayos ang takbo",
+        "degraded": "Kailangan ng atensyon"
+      },
+      "event": {
+        "state_change": "Pagbabago",
+        "synthetic_test": "Simulasyon",
+        "refused": "Tinanggihan"
+      },
+      "outcome": {
+        "ok": "Tagumpay",
+        "failed": "Nabigo"
+      },
+      "controls": {
+        "noActions": "Walang magagamit na aksyon.",
+        "credentialRefLabel": "Pangalan ng sanggunian sa kredensiyal",
+        "credentialRefPlaceholder": "hal. twilio_prod_account",
+        "credentialRefHelp": "Ilagay lang ang pangalan ng kredensiyal na ligtas na nakaimbak, hindi kailanman ang mismong sikreto.",
+        "connectSandbox": "Ikonekta ang sandbox",
+        "requestActivation": "Humiling ng pag-activate",
+        "test": "Patakbuhin ang simulasyon",
+        "disable": "I-disable",
+        "disconnect": "Alisin ang koneksyon",
+        "confirm": "Kinukumpirma ko",
+        "saved": "Na-save.",
+        "testPassed": "Pumasa ang simulasyon.",
+        "testFailed": "Nabigo ang simulasyon: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Pumili muna ng negosyo.",
+          "UNAVAILABLE": "Hindi magagamit ang mga integrasyon sa ngayon.",
+          "INVALID": "Suriin ang mga inilagay at subukan ulit.",
+          "SECRET_SHAPED": "Mukhang sikreto ang inilagay. Pangalan lang ng nakaimbak na kredensiyal ang ilagay.",
+          "NOT_ALLOWED": "Hindi pinapayagan ang pagbabagong ito sa kasalukuyang kalagayan.",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        },
+        "reason": {
+          "SANDBOX_OK": "gumagana ang sandbox",
+          "NOT_CONNECTED": "hindi nakakonekta",
+          "REAL_PROVIDER_TEST_DISABLED": "hindi pinapagana ang pagsubok sa totoong provider",
+          "SANDBOX_NOT_SUPPORTED": "walang sandbox para sa provider na ito",
+          "UNKNOWN": "hindi alam"
+        }
+      }
+    },
+    "kioskTerminals": {
+      "title": "Mga terminal ng kiosk",
+      "subtitle": "Pagbisita lang ang itinatala ng kiosk. Hindi pagbili ang pag-scan ng QR at wala itong ibinibigay na puntos o gantimpala. Sa counter pa rin ang pagbili.",
+      "unavailable": "Hindi pa magagamit ang mga terminal ng kiosk.",
+      "registerTitle": "Magrehistro ng terminal",
+      "listTitle": "Mga nakarehistrong terminal",
+      "none": "Wala pang nakarehistrong terminal.",
+      "unknownBranch": "Hindi kilalang sangay",
+      "registeredOn": "inirehistro noong {date}",
+      "revokedOn": "binawi ang pahintulot noong {date}",
+      "status": {
+        "active": "Aktibo",
+        "revoked": "Binawi ang pahintulot"
+      },
+      "register": {
+        "label": "Pangalan ng terminal",
+        "branch": "Sangay",
+        "choose": "Pumili ng sangay",
+        "submit": "Irehistro ang terminal",
+        "credentialTitle": "Kredensiyal ng terminal (ipapakita nang isang beses)",
+        "credentialWarning": "Kopyahin at ilagay ito sa terminal ngayon. Hindi na ito maipapakita ulit. Para palitan ito, bawiin ang pahintulot ng terminal at magrehistro ng bago.",
+        "error": {
+          "NO_BUSINESS": "Walang aktibong negosyo.",
+          "UNAVAILABLE": "Hindi pa magagamit ang mga terminal ng kiosk.",
+          "INVALID": "Maglagay ng pangalan at pumili ng sangay.",
+          "NOT_ALLOWED": "Wala kang pahintulot na gawin ito.",
+          "CONFIRM_REQUIRED": "Kumpirmahin muna.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      },
+      "revoke": {
+        "one": "Bawiin ang pahintulot",
+        "all": "Bawiin ang pahintulot ng lahat ng terminal",
+        "confirmOne": "Kumpirmahin: bawiin ngayon ang pahintulot ng terminal na ito",
+        "confirmAll": "Kumpirmahin: bawiin ngayon ang pahintulot ng bawat terminal",
+        "error": {
+          "NO_BUSINESS": "Walang aktibong negosyo.",
+          "UNAVAILABLE": "Hindi pa magagamit ang mga terminal ng kiosk.",
+          "INVALID": "Hindi wastong kahilingan.",
+          "NOT_ALLOWED": "Wala kang pahintulot na gawin ito.",
+          "CONFIRM_REQUIRED": "Lagyan muna ng tsek ang kahon ng pagkumpirma.",
+          "FAILED": "Nagkaproblema. Subukan ulit."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Maligayang pagdating",
+      "pairTitle": "Ipares ang kiosk na ito",
+      "pairHelp": "Inirerehistro ng manager ang kiosk sa Loyalty ng customer > Mga kiosk at ibinibigay sa iyo ang kredensiyal na minsan lang ipinapakita. Sa tab lang na ito ng browser ito itinatago.",
+      "credential": "Kredensiyal ng kiosk",
+      "pair": "Ipares ang kiosk",
+      "notice": {
+        "expired": "Nag-expire ang sesyon ng kiosk na ito. Ipares ulit.",
+        "ended": "Wala nang pahintulot ang kiosk na ito. Magtanong sa manager.",
+        "bad": "Hindi wasto ang kredensiyal ng kiosk na ito."
+      },
+      "visitOnly": "Pagbisita lang ang itinatala ng pag-scan. Hindi ito nagtatala ng pagbili o nagbibigay ng anumang benepisyo.",
+      "scanPrompt": "Iharap sa camera ang QR code ng loyalty program mo.",
+      "processing": "Itinatala ang pagbisita…",
+      "next": "Susunod na customer",
+      "unpair": "Alisin ang pagpapares ng kiosk na ito",
+      "result": {
+        "recorded": {
+          "title": "Naitala na ang pagbisita mo",
+          "body": "Salamat sa pagbisita."
+        },
+        "refused": {
+          "title": "Hindi namin naitala ang pagbisita mo",
+          "body": "Makipag-usap sa isang kawani."
+        },
+        "duplicate": {
+          "title": "Naitala na ang pagbisita",
+          "body": "Naitala na ang pagbisita mo kanina lang."
+        },
+        "replay": {
+          "title": "Nagamit na",
+          "body": "Naisumite na ang scan na ito. Subukan ulit."
+        },
+        "session_ended": {
+          "title": "Walang pahintulot ang kiosk",
+          "body": "Makipag-usap sa isang kawani."
+        },
+        "rate_limited": {
+          "title": "Maghintay sandali",
+          "body": "Masyadong maraming scan. Subukan ulit maya-maya."
+        },
+        "unavailable": {
+          "title": "Hindi magagamit ang pagtatala ng pagbisita",
+          "body": "Makipag-usap sa isang kawani."
+        },
+        "error": {
+          "title": "Nagkaproblema",
+          "body": "Subukan ulit o makipag-usap sa isang kawani."
+        }
+      }
     }
   },
   "messaging": {

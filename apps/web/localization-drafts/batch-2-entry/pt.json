@@ -2036,6 +2036,539 @@
         },
         "stampHint": "Um carimbo personalizado requer duas imagens: uma para carimbos obtidos e outra para os que ainda não foram obtidos. Se alguma faltar, será usado o seu ícone."
       }
+    },
+    "automationBuilder": {
+      "title": "Automatização",
+      "subtitle": "Crie automatizações simples: um acionador, seguido de condições, esperas e ações. Não são enviadas mensagens aos clientes a partir daqui.",
+      "formLabel": "Formulário de automatização",
+      "fields": {
+        "name": "Nome do fluxo de trabalho",
+        "trigger": "Quando isto acontecer",
+        "maxRuns": "Máximo de execuções por cliente"
+      },
+      "stepsLabel": "Etapas",
+      "addStep": "Adicionar uma etapa",
+      "add": "Adicionar",
+      "stepCount": "{count} de {max} etapas",
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo",
+      "remove": "Remover etapa",
+      "saveDraft": "Guardar como rascunho",
+      "created": "Guardado como rascunho. Reveja-o abaixo e depois ative-o.",
+      "messagesNotSent": "As etapas de mensagem são registadas, mas nesta versão não é enviada nenhuma mensagem.",
+      "unavailable": "A automatização ainda não está disponível para este negócio.",
+      "listTitle": "As suas automatizações",
+      "empty": "Ainda não há automatizações.",
+      "newTitle": "Nova automatização",
+      "runsTitle": "Execuções recentes",
+      "noRuns": "Ainda não há execuções.",
+      "stepNumber": "Etapa {n}",
+      "confirm": "Confirmo a ação",
+      "groups": {
+        "condition": "Condição",
+        "delay": "Espera",
+        "action": "Ação"
+      },
+      "status": {
+        "draft": "Rascunho",
+        "enabled": "Ativa",
+        "paused": "Em pausa",
+        "archived": "Arquivada"
+      },
+      "runStatus": {
+        "waiting": "Em espera",
+        "completed": "Concluída",
+        "stopped": "Interrompida",
+        "failed": "Falhou",
+        "cancelled": "Cancelada"
+      },
+      "intents": {
+        "enable": "Ativar",
+        "pause": "Colocar em pausa",
+        "archive": "Arquivar",
+        "cancel": "Cancelar execução"
+      },
+      "kinds": {
+        "segment_is": "O segmento do cliente é",
+        "tier_is": "O nível é",
+        "branch_is": "A filial é",
+        "programme_is": "O programa é",
+        "purchase_amount_at_least": "Compra de valor igual ou superior a",
+        "days_since_last_purchase_at_least": "Dias desde a última compra, no mínimo",
+        "consent_granted": "Consentimento dado para este canal",
+        "delay": "Aguardar",
+        "send_message": "Enviar mensagem",
+        "grant_bonus_points": "Atribuir pontos de bónus",
+        "grant_bonus_stamps": "Atribuir carimbos de bónus",
+        "issue_reward": "Emitir recompensa",
+        "add_tag": "Adicionar etiqueta",
+        "remove_tag": "Remover etiqueta"
+      },
+      "params": {
+        "segment_is": "Segmento de clientes",
+        "tier_is": "Referência do nível",
+        "branch_is": "Referência da filial",
+        "programme_is": "Referência do programa",
+        "purchase_amount_at_least": "Montante",
+        "days_since_last_purchase_at_least": "Dias",
+        "consent_granted": "Canal de comunicação",
+        "delay": "Minutos",
+        "send_message": "Canal de comunicação",
+        "grant_bonus_points": "Pontos",
+        "grant_bonus_stamps": "Carimbos",
+        "issue_reward": "Referência da recompensa",
+        "add_tag": "Etiqueta",
+        "remove_tag": "Etiqueta",
+        "templateId": "Referência do modelo"
+      },
+      "channels": {
+        "in_app": "Na aplicação",
+        "push": "Notificação push",
+        "email": "E-mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "Um cliente adere",
+        "first_purchase": "Primeira compra",
+        "qualifying_purchase": "Compra elegível",
+        "reward_earned": "Uma recompensa é obtida",
+        "reward_redeemed": "Uma recompensa é resgatada",
+        "tier_changed": "Um cliente muda de nível",
+        "birthday_approaching": "Aproxima-se um aniversário",
+        "customer_inactive": "Um cliente torna-se inativo",
+        "segment_changed": "Um cliente muda de segmento",
+        "feedback_submitted": "É enviado feedback",
+        "referral_qualified": "Uma recomendação cumpre os critérios",
+        "scheduled_event": "Data agendada"
+      },
+      "errors": {
+        "NO_BUSINESS": "Escolha primeiro um negócio.",
+        "UNAVAILABLE": "A automatização não está disponível.",
+        "INVALID": "Esta automatização não é válida.",
+        "NOT_ALLOWED": "Não tem autorização para o fazer.",
+        "LOOP": "Isto criaria um ciclo de automatização.",
+        "CONFIRM_REQUIRED": "Assinale primeiro a caixa de confirmação.",
+        "FAILED": "Ocorreu um erro. Tente novamente."
+      }
+    },
+    "communicationsCentre": {
+      "title": "Comunicação",
+      "subtitle": "Crie rascunhos, pré-visualize e agende mensagens para clientes do seu programa de fidelidade. A entrega segue o consentimento de cada cliente.",
+      "unavailable": "A comunicação não está disponível no momento.",
+      "syntheticOnly": "A entrega é simulada: o teste registra o que seria enviado, mas não contata ninguém. Um provedor real exige uma autorização separada do proprietário. O cliente só é contatado se todas as verificações de consentimento, bloqueio de envio, frequência, plano e volume forem aprovadas.",
+      "campaigns": "Campanhas",
+      "empty": "Ainda não há campanhas.",
+      "noDeliveries": "Ainda não há entregas",
+      "channel": {
+        "email": "E-mail",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "Rascunho",
+        "scheduled": "Agendada",
+        "sending": "Enviando",
+        "completed": "Concluída",
+        "cancelled": "Cancelada"
+      },
+      "deliveryStatus": {
+        "queued": "Na fila",
+        "sent": "Enviada",
+        "blocked": "Bloqueada",
+        "failed": "Falhou",
+        "cancelled": "Cancelada"
+      },
+      "blockReason": {
+        "membership_not_active": "Adesão inativa",
+        "no_consent": "Sem consentimento",
+        "consent_withdrawn": "Consentimento retirado",
+        "suppressed": "Envio impedido",
+        "frequency_cap_reached": "Limite de frequência atingido",
+        "subscription_inactive": "Assinatura inativa",
+        "channel_not_in_plan": "Canal não incluído no plano",
+        "volume_exhausted": "Cota de mensagens esgotada",
+        "invalid_configuration": "Não configurado"
+      },
+      "error": {
+        "NO_BUSINESS": "Escolha uma empresa primeiro.",
+        "UNAVAILABLE": "A comunicação não está disponível no momento.",
+        "INVALID": "Confira os valores e tente novamente.",
+        "NOT_ALLOWED": "Isso não é permitido no estado atual.",
+        "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+        "BAD_TIME": "Escolha um horário futuro.",
+        "FAILED": "Algo deu errado. Tente novamente."
+      },
+      "policy": {
+        "title": "Frequência e canais",
+        "current": "Há uma política salva.",
+        "none": "Ainda não há uma política. O marketing não é permitido até que você salve uma.",
+        "max": "Máximo de mensagens por cliente",
+        "window": "Intervalo (horas)",
+        "channels": "Canais habilitados",
+        "save": "Salvar política",
+        "saved": "Política salva."
+      },
+      "controls": {
+        "sendAt": "Horário de envio ({timezone})",
+        "schedule": "Agendar",
+        "syntheticRun": "Simular envio",
+        "cancel": "Cancelar campanha",
+        "confirm": "Confirmo",
+        "saved": "Alteração salva.",
+        "runResult": "Simulação: {sent} registrados, {blocked} bloqueados, {failed} com falha. Ninguém foi contatado."
+      },
+      "composer": {
+        "title": "Nova campanha",
+        "name": "Nome da campanha",
+        "channel": "Canal",
+        "audience": "Público",
+        "allMembers": "Todos os membros",
+        "bySegment": "Um segmento de clientes",
+        "segment": "Segmento",
+        "subject": "Assunto",
+        "body": "Mensagem",
+        "preview": "Ver prévia",
+        "estimate": "Estimar destinatários",
+        "saveDraft": "Salvar rascunho",
+        "saved": "Rascunho salvo.",
+        "previewTitle": "Prévia",
+        "previewNote": "Prévia simulada. Nada é enviado.",
+        "characters": "{n} caracteres",
+        "smsSegments": "{n, plural, one {# segmento de SMS} many {# segmentos de SMS} other {# segmentos de SMS}}",
+        "estimateTitle": "Estimativa de destinatários",
+        "audienceSize": "{n, plural, one {Público: # cliente} many {Público: # clientes} other {Público: # clientes}}",
+        "eligible": "{n, plural, one {# pessoa estaria elegível hoje} many {# pessoas estariam elegíveis hoje} other {# pessoas estariam elegíveis hoje}}",
+        "noneEligible": "Nenhum cliente estaria elegível hoje.",
+        "sampled": "(com base nos primeiros {n})",
+        "notAuthorized": "A empresa ainda não tem autorização de envio, portanto nenhuma mensagem seria enviada."
+      }
+    },
+    "rfmSegments": {
+      "title": "Segmentos de clientes",
+      "subtitle": "Os segmentos são calculados apenas com compras confirmadas. Ler um código QR não é fazer uma compra. Não há limites predefinidos: você os define.",
+      "unavailable": "Os segmentos de clientes ainda não estão disponíveis.",
+      "notConfigured": "Não há segmentação ativa. Crie e ative uma configuração abaixo. Nenhum segmento é presumido.",
+      "tooLarge": "Há compras demais para avaliar de uma vez. Adicione à configuração um período de análise retroativa.",
+      "distribution": "Contagem por segmento",
+      "asOf": "Medição com data de referência em {date}",
+      "measured": "Verificado com base em compras confirmadas",
+      "members": "Clientes no segmento {segment}",
+      "noMembers": "Não há clientes neste segmento.",
+      "col": {
+        "customer": "Cliente",
+        "recency": "Última compra",
+        "frequency": "Compras",
+        "spend": "Gastos"
+      },
+      "days": "há {n} dias",
+      "versions": "Versões da configuração",
+      "noVersions": "Ainda não há configurações.",
+      "version": "Versão {n}",
+      "created": "criada em {date}",
+      "activated": "ativada em {date}",
+      "archivedOn": "arquivada em {date}",
+      "status": {
+        "draft": "Rascunho",
+        "active": "Ativa",
+        "archived": "Arquivada"
+      },
+      "segment": {
+        "champions": "Destaques",
+        "loyal": "Fiéis",
+        "growing": "Em crescimento",
+        "new": "Novos",
+        "needs_attention": "Precisam de atenção",
+        "at_risk": "Em risco",
+        "inactive": "Inativos",
+        "lost": "Perdidos",
+        "unclassified": "Sem classificação"
+      },
+      "form": {
+        "title": "Nova configuração",
+        "help": "Informe seus próprios limites. A prévia mostra as contagens sem salvar. Um rascunho salvo só tem efeito depois de ativado.",
+        "recencyBounds": "Limites de recência (dias desde a última compra, em ordem crescente)",
+        "frequencyBounds": "Limites de frequência (compras, em ordem crescente)",
+        "monetaryBounds": "Limites de gastos (em ordem crescente, até 3 casas decimais)",
+        "lookback": "Período de análise retroativa (dias, opcional)",
+        "rules": "Regras dos segmentos",
+        "rulesHelp": "A primeira regra correspondente define o segmento. A pontuação começa em 1 (valor mais baixo) e aumenta. Deixe em branco as linhas não utilizadas.",
+        "ruleSegment": "Segmento da regra {n}",
+        "ruleNone": "(não utilizado)",
+        "range": {
+          "RecencyMin": "Regra {n}: pontuação mínima de recência",
+          "RecencyMax": "Regra {n}: pontuação máxima de recência",
+          "FrequencyMin": "Regra {n}: pontuação mínima de frequência",
+          "FrequencyMax": "Regra {n}: pontuação máxima de frequência",
+          "MonetaryMin": "Regra {n}: pontuação mínima de gastos",
+          "MonetaryMax": "Regra {n}: pontuação máxima de gastos"
+        },
+        "firstPurchase": "Regra {n}: prazo para a primeira compra (dias)",
+        "preview": "Ver prévia das contagens",
+        "saveDraft": "Salvar como rascunho",
+        "savedDraft": "Rascunho salvo.",
+        "error": {
+          "NO_BUSINESS": "Escolha uma empresa primeiro.",
+          "UNAVAILABLE": "Os segmentos de clientes não estão disponíveis.",
+          "INVALID": "A configuração não é válida",
+          "NOT_ALLOWED": "Esta alteração não é permitida agora",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      },
+      "lifecycle": {
+        "confirm": "Confirmo",
+        "activate": "Ativar",
+        "archive": "Arquivar",
+        "error": {
+          "NO_BUSINESS": "Escolha uma empresa primeiro.",
+          "UNAVAILABLE": "Os segmentos de clientes não estão disponíveis.",
+          "INVALID": "A configuração não é válida",
+          "NOT_ALLOWED": "Esta alteração não é permitida agora",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      }
+    },
+    "purchases": {
+      "title": "Compras e reversões",
+      "subtitle": "Confira a compra e reverta o registro se o valor tiver sido reembolsado ou se ela tiver sido registrada por engano. Reverter não apaga nada: o histórico é mantido.",
+      "empty": "Nenhuma compra para exibir.",
+      "unnamed": "Cliente",
+      "review": "Conferir",
+      "details": "Detalhes",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "reverseTitle": "Reverter uma compra",
+      "back": "Voltar às compras",
+      "columns": {
+        "date": "Data",
+        "customer": "Cliente",
+        "amount": "Valor",
+        "points": "Pontos ganhos",
+        "status": "Situação",
+        "action": "Ação"
+      },
+      "status": {
+        "confirmed": "Confirmada",
+        "refunded": "Reembolsada",
+        "reversed": "Revertida"
+      },
+      "filters": {
+        "label": "Filtrar compras",
+        "all": "Todas",
+        "confirmed": "Confirmada",
+        "reversed": "Revertidas (histórico)"
+      },
+      "detail": {
+        "title": "Compra original",
+        "channel": "Canal",
+        "pointsEarned": "Pontos ganhos"
+      },
+      "impact": {
+        "title": "O que muda ao reverter esta compra",
+        "points": "{count, plural, one {Retirar # ponto do saldo do cliente.} many {Retirar # pontos do saldo do cliente.} other {Retirar # pontos do saldo do cliente.}}",
+        "shortfall": "{count, plural, one {Não é possível retirar # ponto porque o cliente já usou esses pontos. O saldo não fica abaixo de zero e isso é registrado.} many {Não é possível retirar # pontos porque o cliente já usou esses pontos. O saldo não fica abaixo de zero e isso é registrado.} other {Não é possível retirar # pontos porque o cliente já usou esses pontos. O saldo não fica abaixo de zero e isso é registrado.}}",
+        "noRewards": "Nenhuma recompensa ganha é afetada.",
+        "revoked": "Recompensa ganha retirada (ainda não entregue): {reward}",
+        "alreadyUsed": "A recompensa já foi entregue e permanece com o cliente: {reward}. Esta reversão será marcada para análise.",
+        "frozen": "O progresso de um programa desativado permanece inalterado.",
+        "rules": "Regras do proprietário da empresa: uma recompensa já entregue permanece com o cliente, o saldo nunca fica abaixo de zero e operadores de caixa não podem reverter compras.",
+        "unavailable": "Não foi possível calcular o impacto, então esta compra não pode ser revertida por aqui agora."
+      },
+      "form": {
+        "title": "Reverter esta compra",
+        "reason": "Motivo (obrigatório)",
+        "reasonHint": "De 3 a 200 caracteres. O motivo é guardado com a reversão.",
+        "confirm": "Entendo que esta ação reverte a compra e não pode ser desfeita.",
+        "submit": "Reverter compra",
+        "submitting": "Revertendo…"
+      },
+      "result": {
+        "title": "Compra revertida",
+        "points": "{count, plural, one {Retirados do saldo: # ponto.} many {Retirados do saldo: # pontos.} other {Retirados do saldo: # pontos.}}",
+        "shortfall": "{count, plural, one {Não foi possível retirar # ponto: uso anterior.} many {Não foi possível retirar # pontos: uso anterior.} other {Não foi possível retirar # pontos: uso anterior.}}",
+        "needsReview": "Precisa de análise: uma recompensa já foi entregue ou não foi possível recuperar pontos."
+      },
+      "reversedRecord": {
+        "title": "Esta compra foi revertida",
+        "when": "Revertida em {date}.",
+        "final": "A reversão é definitiva, permanece no histórico e não pode ser repetida."
+      },
+      "errors": {
+        "NO_BUSINESS": "Escolha uma empresa primeiro.",
+        "REASON_REQUIRED": "Informe um motivo com 3 a 200 caracteres.",
+        "CONFIRM_REQUIRED": "Marque a caixa de confirmação para continuar.",
+        "ALREADY_REVERSED": "Esta compra já foi revertida.",
+        "NOT_FOUND": "Esta compra não foi encontrada.",
+        "NOT_ALLOWED": "Você não tem permissão para reverter compras.",
+        "CANNOT_REPRODUCE": "O progresso deste cliente não pôde ser recalculado com segurança, então a compra não foi revertida. Em vez disso, ajuste os pontos manualmente.",
+        "FAILED": "Não foi possível reverter a compra. Nada mudou. Tente novamente."
+      }
+    },
+    "integrationsCentre": {
+      "title": "Integrações",
+      "subtitle": "Conecte serviços ao seu programa de fidelidade. Aqui, as conexões apenas usam o ambiente de testes ou aguardam aprovação. Nenhum provedor real é contatado.",
+      "unavailable": "As integrações não estão disponíveis no momento.",
+      "realProvidersOff": "Os provedores reais estão desativados. Conexões de teste e testes simulados nunca contatam um provedor. Somente o proprietário da plataforma pode ativar um provedor pago.",
+      "paid": "Provedor pago",
+      "free": "Sem taxa do provedor",
+      "sendsMessages": "Envia mensagens",
+      "blockedMoney": "Movimenta dinheiro",
+      "none": "Nenhum",
+      "credentialRef": "Referência à credencial",
+      "health": "Estado operacional",
+      "recentFailures": "Falhas nos últimos 30 dias",
+      "moneyBlocked": "Esta integração não está disponível.",
+      "historyTitle": "Histórico recente",
+      "state": {
+        "not_connected": "Não conectada",
+        "sandbox": "Ambiente de testes",
+        "pending_owner_activation": "Aguardando ativação pelo proprietário",
+        "active": "Ativa",
+        "disabled": "Desativada"
+      },
+      "healthStatus": {
+        "unknown": "Não testada",
+        "healthy": "Funcionando bem",
+        "degraded": "Precisa de atenção"
+      },
+      "event": {
+        "state_change": "Alteração",
+        "synthetic_test": "Teste simulado",
+        "refused": "Recusado"
+      },
+      "outcome": {
+        "ok": "Bem-sucedido",
+        "failed": "Falhou"
+      },
+      "controls": {
+        "noActions": "Nenhuma ação disponível.",
+        "credentialRefLabel": "Nome da referência da credencial",
+        "credentialRefPlaceholder": "ex.: twilio_prod_account",
+        "credentialRefHelp": "Informe apenas o nome da credencial guardada com segurança, nunca o valor secreto.",
+        "connectSandbox": "Conectar ambiente de testes",
+        "requestActivation": "Solicitar ativação",
+        "test": "Executar teste simulado",
+        "disable": "Desativar",
+        "disconnect": "Desconectar",
+        "confirm": "Confirmo",
+        "saved": "Alteração salva.",
+        "testPassed": "O teste simulado foi bem-sucedido.",
+        "testFailed": "O teste simulado falhou: {reason}.",
+        "error": {
+          "NO_BUSINESS": "Escolha uma empresa primeiro.",
+          "UNAVAILABLE": "As integrações não estão disponíveis no momento.",
+          "INVALID": "Confira os valores e tente novamente.",
+          "SECRET_SHAPED": "Isso parece ser um segredo. Informe apenas o nome da credencial armazenada.",
+          "NOT_ALLOWED": "Esta alteração não é permitida no estado atual.",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        },
+        "reason": {
+          "SANDBOX_OK": "o ambiente de testes está funcionando",
+          "NOT_CONNECTED": "não há conexão",
+          "REAL_PROVIDER_TEST_DISABLED": "os testes com provedores reais estão desativados",
+          "SANDBOX_NOT_SUPPORTED": "não há ambiente de testes para este provedor",
+          "UNKNOWN": "desconhecido"
+        }
+      }
+    },
+    "kioskTerminals": {
+      "title": "Terminais de autoatendimento",
+      "subtitle": "O terminal registra apenas a visita. Ler um código QR não conta como compra e não dá nenhum benefício; as compras continuam sendo feitas no balcão.",
+      "unavailable": "Os terminais de autoatendimento ainda não estão disponíveis.",
+      "registerTitle": "Cadastrar um terminal",
+      "listTitle": "Terminais cadastrados",
+      "none": "Nenhum terminal cadastrado.",
+      "unknownBranch": "Filial desconhecida",
+      "registeredOn": "cadastrado em {date}",
+      "revokedOn": "acesso revogado em {date}",
+      "status": {
+        "active": "Ativo",
+        "revoked": "Acesso revogado"
+      },
+      "register": {
+        "label": "Nome do terminal",
+        "branch": "Filial",
+        "choose": "Escolha uma filial",
+        "submit": "Cadastrar terminal",
+        "credentialTitle": "Credencial do terminal (exibida uma vez)",
+        "credentialWarning": "Copie a credencial e insira-a no terminal agora. Ela não pode ser exibida novamente. Para substituí-la, revogue o acesso deste terminal e cadastre um novo.",
+        "error": {
+          "NO_BUSINESS": "Não há empresa ativa.",
+          "UNAVAILABLE": "Os terminais de autoatendimento ainda não estão disponíveis.",
+          "INVALID": "Informe um nome e escolha uma filial.",
+          "NOT_ALLOWED": "Você não tem permissão para isso.",
+          "CONFIRM_REQUIRED": "Confirme primeiro.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      },
+      "revoke": {
+        "one": "Revogar acesso",
+        "all": "Revogar acesso de todos os terminais",
+        "confirmOne": "Confirme: revogar agora o acesso deste terminal",
+        "confirmAll": "Confirme: revogar agora o acesso de todos os terminais",
+        "error": {
+          "NO_BUSINESS": "Não há empresa ativa.",
+          "UNAVAILABLE": "Os terminais de autoatendimento ainda não estão disponíveis.",
+          "INVALID": "Solicitação inválida.",
+          "NOT_ALLOWED": "Você não tem permissão para isso.",
+          "CONFIRM_REQUIRED": "Marque primeiro a caixa de confirmação.",
+          "FAILED": "Algo deu errado. Tente novamente."
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "Boas-vindas",
+      "pairTitle": "Parear este terminal",
+      "pairHelp": "Um gerente cadastra este terminal em Fidelidade > Quiosques e entrega a credencial exibida uma única vez. Ela fica armazenada apenas nesta aba do navegador.",
+      "credential": "Credencial do terminal",
+      "pair": "Parear terminal",
+      "notice": {
+        "expired": "A sessão deste terminal expirou. Pareie novamente.",
+        "ended": "Este terminal não está mais autorizado. Fale com um gerente.",
+        "bad": "Esta credencial de terminal não é válida."
+      },
+      "visitOnly": "A leitura registra apenas sua visita. Ela não registra uma compra nem dá qualquer benefício.",
+      "scanPrompt": "Mostre o código QR de fidelidade à câmera.",
+      "processing": "Registrando a visita…",
+      "next": "Próximo cliente",
+      "unpair": "Desparear este terminal",
+      "result": {
+        "recorded": {
+          "title": "Sua visita foi registrada",
+          "body": "Agradecemos a visita."
+        },
+        "refused": {
+          "title": "Não foi possível registrar sua visita",
+          "body": "Fale com alguém da equipe."
+        },
+        "duplicate": {
+          "title": "Visita já registrada",
+          "body": "Sua visita foi registrada há instantes."
+        },
+        "replay": {
+          "title": "Já usado",
+          "body": "Esta leitura já foi enviada. Tente novamente."
+        },
+        "session_ended": {
+          "title": "Terminal não autorizado",
+          "body": "Fale com alguém da equipe."
+        },
+        "rate_limited": {
+          "title": "Aguarde um instante",
+          "body": "Muitas leituras. Tente de novo em instantes."
+        },
+        "unavailable": {
+          "title": "Registro de visitas indisponível",
+          "body": "Fale com alguém da equipe."
+        },
+        "error": {
+          "title": "Algo deu errado",
+          "body": "Tente novamente ou fale com alguém da equipe."
+        }
+      }
     }
   },
   "messaging": {

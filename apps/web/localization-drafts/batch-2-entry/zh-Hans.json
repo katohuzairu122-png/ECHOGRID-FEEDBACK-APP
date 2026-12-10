@@ -2036,6 +2036,539 @@
         },
         "stampHint": "自定义印章需要两张图片，分别表示已获得和尚未获得。缺少任意一张时，将使用你的图标。"
       }
+    },
+    "automationBuilder": {
+      "title": "自动化",
+      "subtitle": "创建简单的自动化流程：先设置触发条件，再设置判断条件、等待和操作。这里不会向顾客发送消息。",
+      "formLabel": "自动化流程编辑器",
+      "fields": {
+        "name": "流程名称",
+        "trigger": "当此事件发生时",
+        "maxRuns": "每位顾客的最大运行次数"
+      },
+      "stepsLabel": "步骤",
+      "addStep": "添加一个步骤",
+      "add": "添加",
+      "stepCount": "已设置 {count} 步，最多 {max} 步",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "remove": "移除步骤",
+      "saveDraft": "保存为草稿",
+      "created": "已保存为草稿。请在下方检查，然后启用。",
+      "messagesNotSent": "消息步骤会被记录，但此版本不会发送任何消息。",
+      "unavailable": "此商家暂不能使用自动化功能。",
+      "listTitle": "你的自动化流程",
+      "empty": "暂无自动化流程。",
+      "newTitle": "新建自动化流程",
+      "runsTitle": "近期运行",
+      "noRuns": "暂无运行记录。",
+      "stepNumber": "步骤 {n}",
+      "confirm": "我确认",
+      "groups": {
+        "condition": "判断条件",
+        "delay": "等待",
+        "action": "操作"
+      },
+      "status": {
+        "draft": "草稿",
+        "enabled": "已启用",
+        "paused": "已暂停",
+        "archived": "已归档"
+      },
+      "runStatus": {
+        "waiting": "等待中",
+        "completed": "已完成",
+        "stopped": "已停止",
+        "failed": "失败",
+        "cancelled": "已取消"
+      },
+      "intents": {
+        "enable": "启用",
+        "pause": "暂停",
+        "archive": "归档",
+        "cancel": "取消运行"
+      },
+      "kinds": {
+        "segment_is": "顾客所属分组为",
+        "tier_is": "等级为",
+        "branch_is": "门店为",
+        "programme_is": "计划为",
+        "purchase_amount_at_least": "消费金额至少为",
+        "days_since_last_purchase_at_least": "距上次消费至少已过",
+        "consent_granted": "此渠道已获同意",
+        "delay": "等待",
+        "send_message": "发送消息",
+        "grant_bonus_points": "发放额外积分",
+        "grant_bonus_stamps": "发放额外印章",
+        "issue_reward": "发放奖励",
+        "add_tag": "添加标签",
+        "remove_tag": "移除标签"
+      },
+      "params": {
+        "segment_is": "顾客分组",
+        "tier_is": "等级引用",
+        "branch_is": "门店引用",
+        "programme_is": "计划引用",
+        "purchase_amount_at_least": "金额",
+        "days_since_last_purchase_at_least": "天数",
+        "consent_granted": "消息渠道",
+        "delay": "分钟",
+        "send_message": "消息渠道",
+        "grant_bonus_points": "积分",
+        "grant_bonus_stamps": "印章",
+        "issue_reward": "奖励引用",
+        "add_tag": "标签",
+        "remove_tag": "标签",
+        "templateId": "模板引用"
+      },
+      "channels": {
+        "in_app": "应用内",
+        "push": "推送通知",
+        "email": "电子邮件",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "triggers": {
+        "customer_enrolled": "顾客加入",
+        "first_purchase": "首次消费",
+        "qualifying_purchase": "符合条件的消费",
+        "reward_earned": "获得奖励",
+        "reward_redeemed": "兑换奖励",
+        "tier_changed": "顾客等级发生变化",
+        "birthday_approaching": "生日即将到来",
+        "customer_inactive": "顾客变为不活跃",
+        "segment_changed": "顾客分组发生变化",
+        "feedback_submitted": "提交了反馈",
+        "referral_qualified": "推荐达到条件",
+        "scheduled_event": "预定日期"
+      },
+      "errors": {
+        "NO_BUSINESS": "请先选择商家。",
+        "UNAVAILABLE": "自动化功能不可用。",
+        "INVALID": "此自动化流程无效。",
+        "NOT_ALLOWED": "你无权执行此操作。",
+        "LOOP": "这样会让自动化流程循环触发。",
+        "CONFIRM_REQUIRED": "请先勾选确认框。",
+        "FAILED": "出现错误，请重试。"
+      }
+    },
+    "communicationsCentre": {
+      "title": "通信",
+      "subtitle": "为忠诚度计划客户起草、预览和安排消息。消息投递遵循每位客户的同意设置。",
+      "unavailable": "通信功能暂不可用。",
+      "syntheticOnly": "投递为模拟操作：测试只记录原本会发送的内容，不会联系任何人。使用真实服务提供商须另行获得所有者授权。只有在通过同意、禁止发送、频率、套餐和消息数量的全部检查后，才会联系客户。",
+      "campaigns": "营销活动",
+      "empty": "暂无营销活动。",
+      "noDeliveries": "暂无投递记录",
+      "channel": {
+        "email": "电子邮件",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "status": {
+        "draft": "草稿",
+        "scheduled": "已排期",
+        "sending": "发送中",
+        "completed": "已完成",
+        "cancelled": "已取消"
+      },
+      "deliveryStatus": {
+        "queued": "排队中",
+        "sent": "已发送",
+        "blocked": "已拦截",
+        "failed": "失败",
+        "cancelled": "已取消"
+      },
+      "blockReason": {
+        "membership_not_active": "会员资格未生效",
+        "no_consent": "未取得同意",
+        "consent_withdrawn": "已撤回同意",
+        "suppressed": "禁止向该客户发送",
+        "frequency_cap_reached": "已达到频率上限",
+        "subscription_inactive": "订阅未生效",
+        "channel_not_in_plan": "套餐不包含此渠道",
+        "volume_exhausted": "消息额度已用完",
+        "invalid_configuration": "未配置"
+      },
+      "error": {
+        "NO_BUSINESS": "请先选择商家。",
+        "UNAVAILABLE": "通信功能暂不可用。",
+        "INVALID": "请检查输入后重试。",
+        "NOT_ALLOWED": "当前状态不允许执行此操作。",
+        "CONFIRM_REQUIRED": "请先勾选确认框。",
+        "BAD_TIME": "请选择将来的时间。",
+        "FAILED": "出现问题，请重试。"
+      },
+      "policy": {
+        "title": "频率与渠道",
+        "current": "已保存一项策略。",
+        "none": "尚无策略。保存策略后才能开展营销。",
+        "max": "每位客户的消息数量上限",
+        "window": "时间窗口（小时）",
+        "channels": "已启用的渠道",
+        "save": "保存策略",
+        "saved": "策略已保存。"
+      },
+      "controls": {
+        "sendAt": "发送时间（{timezone}）",
+        "schedule": "安排发送",
+        "syntheticRun": "运行模拟发送",
+        "cancel": "取消营销活动",
+        "confirm": "我确认",
+        "saved": "已保存。",
+        "runResult": "模拟发送：已记录 {sent} 条，已拦截 {blocked} 条，失败 {failed} 条。未联系任何人。"
+      },
+      "composer": {
+        "title": "新建营销活动",
+        "name": "名称",
+        "channel": "渠道",
+        "audience": "目标受众",
+        "allMembers": "所有会员",
+        "bySegment": "一个客户分群",
+        "segment": "分群",
+        "subject": "主题",
+        "body": "消息",
+        "preview": "查看预览",
+        "estimate": "估算收件人数",
+        "saveDraft": "保存草稿",
+        "saved": "草稿已保存。",
+        "previewTitle": "预览",
+        "previewNote": "这是模拟预览，不会发送任何消息。",
+        "characters": "{n} 个字符",
+        "smsSegments": "{n, plural, other {# 个 SMS 分段}}",
+        "estimateTitle": "预估收件人数",
+        "audienceSize": "{n, plural, other {目标受众：# 位客户}}",
+        "eligible": "{n, plural, other {今天预计有 # 位客户符合条件}}",
+        "noneEligible": "今天预计没有客户符合条件。",
+        "sampled": "（基于前 {n} 位客户）",
+        "notAuthorized": "此商家尚未获得投递授权，因此不会发送任何消息。"
+      }
+    },
+    "rfmSegments": {
+      "title": "客户分群",
+      "subtitle": "分群仅根据已确认的购买计算。扫描二维码（QR）不算购买。没有默认阈值，请自行设置。",
+      "unavailable": "客户分群尚不可用。",
+      "notConfigured": "没有启用的分群配置。请在下方创建并启用配置。系统不会凭假设为客户分群。",
+      "tooLarge": "购买记录过多，无法一次评估。请在配置中添加回溯期。",
+      "distribution": "各分群客户数",
+      "asOf": "统计截至 {date}",
+      "measured": "已根据确认的购买核实",
+      "members": "{segment} 分群中的客户",
+      "noMembers": "此分群没有客户。",
+      "col": {
+        "customer": "客户",
+        "recency": "最近一次购买",
+        "frequency": "购买次数",
+        "spend": "消费金额"
+      },
+      "days": "{n} 天前",
+      "versions": "配置版本",
+      "noVersions": "暂无配置。",
+      "version": "第 {n} 版",
+      "created": "创建于 {date}",
+      "activated": "启用于 {date}",
+      "archivedOn": "归档于 {date}",
+      "status": {
+        "draft": "草稿",
+        "active": "已启用",
+        "archived": "已归档"
+      },
+      "segment": {
+        "champions": "高价值客户",
+        "loyal": "忠诚客户",
+        "growing": "活跃度上升",
+        "new": "新客户",
+        "needs_attention": "需要关注",
+        "at_risk": "有流失风险",
+        "inactive": "不活跃",
+        "lost": "已流失",
+        "unclassified": "未分类"
+      },
+      "form": {
+        "title": "新建配置",
+        "help": "输入自定义阈值。预览只显示人数，不保存配置。已保存的草稿在启用前不生效。",
+        "recencyBounds": "距上次购买的天数分界值（升序）",
+        "frequencyBounds": "购买次数分界值（升序）",
+        "monetaryBounds": "消费金额分界值（升序，最多 3 位小数）",
+        "lookback": "回溯期（天，选填）",
+        "rules": "分群规则",
+        "rulesHelp": "按第一条匹配的规则确定分群。评分从 1（最低）开始递增。不用的行请留空。",
+        "ruleSegment": "规则 {n} 对应的分群",
+        "ruleNone": "（不用）",
+        "range": {
+          "RecencyMin": "规则 {n}：购买时间最低得分",
+          "RecencyMax": "规则 {n}：购买时间最高得分",
+          "FrequencyMin": "规则 {n}：购买频率最低得分",
+          "FrequencyMax": "规则 {n}：购买频率最高得分",
+          "MonetaryMin": "规则 {n}：消费金额最低得分",
+          "MonetaryMax": "规则 {n}：消费金额最高得分"
+        },
+        "firstPurchase": "规则 {n}：首次购买期限（天）",
+        "preview": "预览人数",
+        "saveDraft": "另存为草稿",
+        "savedDraft": "草稿已保存。",
+        "error": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "客户分群不可用。",
+          "INVALID": "配置无效",
+          "NOT_ALLOWED": "当前不允许此更改",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        }
+      },
+      "lifecycle": {
+        "confirm": "我确认",
+        "activate": "启用",
+        "archive": "归档",
+        "error": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "客户分群不可用。",
+          "INVALID": "配置无效",
+          "NOT_ALLOWED": "当前不允许此更改",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        }
+      }
+    },
+    "purchases": {
+      "title": "购买记录与冲销",
+      "subtitle": "核查购买记录。如已退款或误记，可冲销该笔记录。冲销不会删除任何内容，历史记录会保留。",
+      "empty": "暂无购买记录。",
+      "unnamed": "客户",
+      "review": "核查",
+      "details": "详情",
+      "previous": "上一页",
+      "next": "下一页",
+      "reverseTitle": "冲销购买记录",
+      "back": "返回购买记录",
+      "columns": {
+        "date": "日期",
+        "customer": "客户",
+        "amount": "金额",
+        "points": "获得的积分",
+        "status": "状态",
+        "action": "操作"
+      },
+      "status": {
+        "confirmed": "已确认",
+        "refunded": "已退款",
+        "reversed": "已冲销"
+      },
+      "filters": {
+        "label": "筛选购买记录",
+        "all": "全部",
+        "confirmed": "已确认",
+        "reversed": "已冲销（历史）"
+      },
+      "detail": {
+        "title": "原购买记录",
+        "channel": "渠道",
+        "pointsEarned": "获得的积分"
+      },
+      "impact": {
+        "title": "冲销此购买记录的影响",
+        "points": "{count, plural, other {从客户余额中扣回 # 积分。}}",
+        "shortfall": "{count, plural, other {客户已花掉 # 积分，因此无法扣回。积分余额最低为零，系统会记录这一情况。}}",
+        "noRewards": "已获得的奖励均不受影响。",
+        "revoked": "已撤回获得的奖励（尚未交付）：{reward}",
+        "alreadyUsed": "奖励已交付，因此仍归客户所有：{reward}。本次冲销将被标记为待核查。",
+        "frozen": "已停用计划中的进度保持不变。",
+        "rules": "商家所有者设定的规则：已交付的奖励不会收回，积分余额不会低于零，收银员不能冲销购买记录。",
+        "unavailable": "无法计算影响，因此暂时不能在此冲销这笔购买记录。"
+      },
+      "form": {
+        "title": "冲销此购买记录",
+        "reason": "原因（必填）",
+        "reasonHint": "3 至 200 个字符。原因将随冲销记录一同保存。",
+        "confirm": "我明白此操作会冲销购买记录且无法撤销。",
+        "submit": "冲销购买记录",
+        "submitting": "正在冲销…"
+      },
+      "result": {
+        "title": "购买记录已冲销",
+        "points": "{count, plural, other {已扣回 # 积分。}}",
+        "shortfall": "{count, plural, other {无法扣回 # 积分（已花掉）。}}",
+        "needsReview": "需要核查：奖励已交付，或积分无法扣回。"
+      },
+      "reversedRecord": {
+        "title": "此购买记录已冲销",
+        "when": "冲销日期：{date}。",
+        "final": "冲销是最终操作，且会保留在历史记录中，不可重复执行。"
+      },
+      "errors": {
+        "NO_BUSINESS": "请先选择商家。",
+        "REASON_REQUIRED": "请输入 3 至 200 个字符的原因。",
+        "CONFIRM_REQUIRED": "请勾选确认框再继续。",
+        "ALREADY_REVERSED": "此购买记录已经冲销。",
+        "NOT_FOUND": "找不到此购买记录。",
+        "NOT_ALLOWED": "您无权冲销购买记录。",
+        "CANNOT_REPRODUCE": "无法安全地重新计算此客户的进度，因此未冲销购买记录。请改为手动调整积分。",
+        "FAILED": "无法冲销购买记录，未进行任何更改。请重试。"
+      }
+    },
+    "integrationsCentre": {
+      "title": "集成",
+      "subtitle": "将服务连接到您的忠诚度计划。此处仅支持沙盒连接或待处理的连接，不会联系任何真实服务提供商。",
+      "unavailable": "集成功能暂不可用。",
+      "realProvidersOff": "真实服务提供商已停用。沙盒连接和模拟测试绝不会联系服务提供商；只有平台所有者可以启用付费服务提供商。",
+      "paid": "付费服务提供商",
+      "free": "服务提供商不收费",
+      "sendsMessages": "发送消息",
+      "blockedMoney": "划转资金",
+      "none": "无",
+      "credentialRef": "凭据引用",
+      "health": "运行状况",
+      "recentFailures": "最近 30 天的失败次数",
+      "moneyBlocked": "此集成不可用。",
+      "historyTitle": "近期记录",
+      "state": {
+        "not_connected": "未连接",
+        "sandbox": "沙盒环境",
+        "pending_owner_activation": "等待平台所有者启用",
+        "active": "已启用",
+        "disabled": "已停用"
+      },
+      "healthStatus": {
+        "unknown": "未测试",
+        "healthy": "运行正常",
+        "degraded": "需要关注"
+      },
+      "event": {
+        "state_change": "变更",
+        "synthetic_test": "模拟测试",
+        "refused": "已拒绝"
+      },
+      "outcome": {
+        "ok": "成功",
+        "failed": "失败"
+      },
+      "controls": {
+        "noActions": "没有可用操作。",
+        "credentialRefLabel": "凭据引用名称",
+        "credentialRefPlaceholder": "例如 twilio_prod_account",
+        "credentialRefHelp": "仅输入已安全存储的凭据名称，切勿输入密钥等机密值。",
+        "connectSandbox": "连接沙盒",
+        "requestActivation": "申请启用",
+        "test": "运行模拟测试",
+        "disable": "停用",
+        "disconnect": "断开连接",
+        "confirm": "我确认",
+        "saved": "已保存。",
+        "testPassed": "模拟测试已通过。",
+        "testFailed": "模拟测试失败：{reason}。",
+        "error": {
+          "NO_BUSINESS": "请先选择商家。",
+          "UNAVAILABLE": "集成功能暂不可用。",
+          "INVALID": "请检查输入后重试。",
+          "SECRET_SHAPED": "该值看起来是机密信息。请只输入已存储的凭据名称。",
+          "NOT_ALLOWED": "当前状态不允许此更改。",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        },
+        "reason": {
+          "SANDBOX_OK": "沙盒运行正常",
+          "NOT_CONNECTED": "未连接",
+          "REAL_PROVIDER_TEST_DISABLED": "已禁用真实服务提供商测试",
+          "SANDBOX_NOT_SUPPORTED": "此服务提供商没有沙盒环境",
+          "UNKNOWN": "未知"
+        }
+      }
+    },
+    "kioskTerminals": {
+      "title": "自助终端",
+      "subtitle": "自助终端只记录到访。扫描二维码（QR）不算购买，也不会发放任何奖励；购买仍需在柜台办理。",
+      "unavailable": "自助终端暂不可用。",
+      "registerTitle": "注册终端",
+      "listTitle": "已注册的终端",
+      "none": "尚未注册终端。",
+      "unknownBranch": "未知门店",
+      "registeredOn": "注册于 {date}",
+      "revokedOn": "授权撤销于 {date}",
+      "status": {
+        "active": "已启用",
+        "revoked": "授权已撤销"
+      },
+      "register": {
+        "label": "终端名称",
+        "branch": "门店",
+        "choose": "选择门店",
+        "submit": "注册终端",
+        "credentialTitle": "终端凭据（只显示一次）",
+        "credentialWarning": "请立即复制凭据并输入终端。凭据无法再次显示。如需更换，请撤销此终端的授权并注册新终端。",
+        "error": {
+          "NO_BUSINESS": "没有已启用的商家。",
+          "UNAVAILABLE": "自助终端暂不可用。",
+          "INVALID": "请输入名称并选择门店。",
+          "NOT_ALLOWED": "您无权执行此操作。",
+          "CONFIRM_REQUIRED": "请先确认。",
+          "FAILED": "出现问题，请重试。"
+        }
+      },
+      "revoke": {
+        "one": "撤销授权",
+        "all": "撤销所有终端的授权",
+        "confirmOne": "确认：立即撤销此终端的授权",
+        "confirmAll": "确认：立即撤销所有终端的授权",
+        "error": {
+          "NO_BUSINESS": "没有已启用的商家。",
+          "UNAVAILABLE": "自助终端暂不可用。",
+          "INVALID": "请求无效。",
+          "NOT_ALLOWED": "您无权执行此操作。",
+          "CONFIRM_REQUIRED": "请先勾选确认框。",
+          "FAILED": "出现问题，请重试。"
+        }
+      }
+    },
+    "kioskOperational": {
+      "title": "欢迎",
+      "pairTitle": "配对此自助终端",
+      "pairHelp": "管理员在 会员忠诚度 > 自助终端 中注册此终端，并向您提供仅显示一次的凭据。凭据仅保存在当前浏览器标签页中。",
+      "credential": "自助终端凭据",
+      "pair": "配对自助终端",
+      "notice": {
+        "expired": "此终端的会话已过期，请重新配对。",
+        "ended": "此终端已失去授权，请联系管理员。",
+        "bad": "此自助终端凭据无效。"
+      },
+      "visitOnly": "扫码只记录您的到访，不记录购买，也不会发放任何奖励。",
+      "scanPrompt": "请将您的会员二维码（QR）对准摄像头。",
+      "processing": "正在登记到访…",
+      "next": "下一位客户",
+      "unpair": "取消配对此终端",
+      "result": {
+        "recorded": {
+          "title": "已登记您的到访",
+          "body": "感谢到访。"
+        },
+        "refused": {
+          "title": "无法登记您的到访",
+          "body": "请联系工作人员。"
+        },
+        "duplicate": {
+          "title": "到访已登记",
+          "body": "您的到访刚刚已登记。"
+        },
+        "replay": {
+          "title": "已使用",
+          "body": "此扫码结果已提交，请重试。"
+        },
+        "session_ended": {
+          "title": "自助终端未获授权",
+          "body": "请联系工作人员。"
+        },
+        "rate_limited": {
+          "title": "请稍候",
+          "body": "扫码次数过多，请稍后重试。"
+        },
+        "unavailable": {
+          "title": "暂无法登记到访",
+          "body": "请联系工作人员。"
+        },
+        "error": {
+          "title": "出现问题",
+          "body": "请重试或联系工作人员。"
+        }
+      }
     }
   },
   "messaging": {
