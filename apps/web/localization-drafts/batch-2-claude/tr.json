@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Hesabınızı kullanmaya devam etmek için lütfen güncel Hizmet Şartları’nı inceleyip kabul edin.",
   "legal.acceptance.reaccept.submit": "Kabul et ve devam et",
   "legal.acceptance.reaccept.pending": "Kaydediliyor…",
-  "legal.acceptance.reaccept.signOut": "Oturumu kapat"
+  "legal.acceptance.reaccept.signOut": "Oturumu kapat",
+  "legal.joinDisclosure.title": "Katılmadan önce",
+  "legal.joinDisclosure.business": "İşletme",
+  "legal.joinDisclosure.programme": "Sadakat programı",
+  "legal.joinDisclosure.programmeVersion": "Program, sürüm {version}",
+  "legal.joinDisclosure.noProgramme": "Henüz kurulmuş etkin bir sadakat programı yok.",
+  "legal.joinDisclosure.expiry": "Damga son kullanma",
+  "legal.joinDisclosure.expiryNever": "Damgaların süresi dolmaz.",
+  "legal.joinDisclosure.expiryDays": "Damgaların süresi {days} gün sonra dolar.",
+  "legal.joinDisclosure.documents": "Belgeler",
+  "legal.joinDisclosure.termsVersion": "Hizmet Şartları, sürüm {version}",
+  "legal.joinDisclosure.privacyVersion": "Gizlilik Politikası, sürüm {version}",
+  "legal.joinDisclosure.errors.required": "Katılmadan önce program ayrıntılarını inceleyin.",
+  "legal.joinDisclosure.errors.stale": "Program ayrıntıları değişti. İnceleyip tekrar deneyin."
 }

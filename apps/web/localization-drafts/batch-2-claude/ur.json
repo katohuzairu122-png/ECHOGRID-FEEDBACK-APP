@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "اپنا اکاؤنٹ استعمال کرتے رہنے کے لیے براہِ کرم موجودہ سروس کی شرائط دیکھیں اور قبول کریں۔",
   "legal.acceptance.reaccept.submit": "قبول کریں اور جاری رکھیں",
   "legal.acceptance.reaccept.pending": "محفوظ ہو رہا ہے…",
-  "legal.acceptance.reaccept.signOut": "سائن آؤٹ کریں"
+  "legal.acceptance.reaccept.signOut": "سائن آؤٹ کریں",
+  "legal.joinDisclosure.title": "شامل ہونے سے پہلے",
+  "legal.joinDisclosure.business": "کاروبار",
+  "legal.joinDisclosure.programme": "لائلٹی پروگرام",
+  "legal.joinDisclosure.programmeVersion": "پروگرام، ورژن {version}",
+  "legal.joinDisclosure.noProgramme": "ابھی کوئی فعال لائلٹی پروگرام ترتیب نہیں دیا گیا۔",
+  "legal.joinDisclosure.expiry": "سٹیمپ کی میعاد",
+  "legal.joinDisclosure.expiryNever": "سٹیمپ کی میعاد ختم نہیں ہوتی۔",
+  "legal.joinDisclosure.expiryDays": "سٹیمپ {days} دن کے بعد ختم ہو جاتے ہیں۔",
+  "legal.joinDisclosure.documents": "دستاویزات",
+  "legal.joinDisclosure.termsVersion": "سروس کی شرائط، ورژن {version}",
+  "legal.joinDisclosure.privacyVersion": "رازداری کی پالیسی، ورژن {version}",
+  "legal.joinDisclosure.errors.required": "شامل ہونے سے پہلے پروگرام کی تفصیلات دیکھیں۔",
+  "legal.joinDisclosure.errors.stale": "پروگرام کی تفصیلات بدل گئی ہیں۔ انہیں دیکھیں اور دوبارہ کوشش کریں۔"
 }

@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Okusobola okweyongera okukozesa akawunti yo, tusaba olabe era okkirize Obukwakkulizo bw’Empeereza obuliwo kati.",
   "legal.acceptance.reaccept.submit": "Kkiriza era weyongereyo",
   "legal.acceptance.reaccept.pending": "Kitereka…",
-  "legal.acceptance.reaccept.signOut": "Fuluma"
+  "legal.acceptance.reaccept.signOut": "Fuluma",
+  "legal.joinDisclosure.title": "Nga tonnaba kwegatta",
+  "legal.joinDisclosure.business": "Bizinensi",
+  "legal.joinDisclosure.programme": "Enteekateeka y’obwesigwa",
+  "legal.joinDisclosure.programmeVersion": "Enteekateeka, ekyokulabirako {version}",
+  "legal.joinDisclosure.noProgramme": "Tewannabaawo nteekateeka y’obwesigwa ekola.",
+  "legal.joinDisclosure.expiry": "Okuggwaako kw’obubonero",
+  "legal.joinDisclosure.expiryNever": "Obubonero tebuggwaako.",
+  "legal.joinDisclosure.expiryDays": "Obubonero buggwaako oluvannyuma lwa nnaku {days}.",
+  "legal.joinDisclosure.documents": "Ebiwandiiko",
+  "legal.joinDisclosure.termsVersion": "Obukwakkulizo bw’Empeereza, ekyokulabirako {version}",
+  "legal.joinDisclosure.privacyVersion": "Enkola y’Ebyama, ekyokulabirako {version}",
+  "legal.joinDisclosure.errors.required": "Weetegereze ebikwata ku nteekateeka nga tonnegatta.",
+  "legal.joinDisclosure.errors.stale": "Ebikwata ku nteekateeka bikyuse. Bitunuulire ogezeeko nate."
 }

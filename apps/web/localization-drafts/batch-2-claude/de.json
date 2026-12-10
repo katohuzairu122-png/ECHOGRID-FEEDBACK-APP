@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Um Ihr Konto weiter zu nutzen, prüfen und akzeptieren Sie bitte die aktuellen Nutzungsbedingungen.",
   "legal.acceptance.reaccept.submit": "Akzeptieren und fortfahren",
   "legal.acceptance.reaccept.pending": "Wird gespeichert…",
-  "legal.acceptance.reaccept.signOut": "Abmelden"
+  "legal.acceptance.reaccept.signOut": "Abmelden",
+  "legal.joinDisclosure.title": "Bevor Sie beitreten",
+  "legal.joinDisclosure.business": "Unternehmen",
+  "legal.joinDisclosure.programme": "Treueprogramm",
+  "legal.joinDisclosure.programmeVersion": "Programm, Version {version}",
+  "legal.joinDisclosure.noProgramme": "Es ist noch kein aktives Treueprogramm eingerichtet.",
+  "legal.joinDisclosure.expiry": "Ablauf der Stempel",
+  "legal.joinDisclosure.expiryNever": "Stempel verfallen nicht.",
+  "legal.joinDisclosure.expiryDays": "Stempel verfallen nach {days} Tagen.",
+  "legal.joinDisclosure.documents": "Dokumente",
+  "legal.joinDisclosure.termsVersion": "Nutzungsbedingungen, Version {version}",
+  "legal.joinDisclosure.privacyVersion": "Datenschutzerklärung, Version {version}",
+  "legal.joinDisclosure.errors.required": "Prüfen Sie die Programmdetails, bevor Sie beitreten.",
+  "legal.joinDisclosure.errors.stale": "Die Programmdetails haben sich geändert. Prüfen Sie sie und versuchen Sie es erneut."
 }

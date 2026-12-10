@@ -2,7 +2,7 @@ import { isStarterCapacityEnforced } from '../entitlements/customer-capacity';
 import { Hono, type Context } from 'hono';
 import { sql } from 'drizzle-orm';
 import { peekTokenType, verifyOwnerInvitation, OWNER_INVITATION_TYPE } from '../customer-invitations/invitation-token';
-import { joinAssistedMembershipSchema, joinCustomerMembershipSchema, previewAssistedMembershipSchema } from '@echo-grid-feedback/shared-types';
+import { joinAssistedMembershipSchema, joinCustomerMembershipSchema, joinDisclosureRequestSchema, previewAssistedMembershipSchema } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
 import { createRepositories } from '../repositories';
@@ -12,6 +12,8 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { isUuid } from '../lib/uuid';
+import { LegalAcceptanceService, isLegalAcceptanceEnabled } from '../legal/legal-acceptance.service';
+import { LoyaltyJoinDisclosureService, isLoyaltyJoinDisclosureEnabled } from '../legal/loyalty-join-disclosure.service';
 import { QrCodeService } from '../qr/qr-code.service';
 import { CustomerMembershipService } from './customer-membership.service';
 import { toCustomerMembershipDto, toJoinMembershipResultDto } from './membership-dto';
@@ -31,6 +33,17 @@ async function withDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Pro
   }
 }
 
+/** The one place a join service is built: capacity control plus the (default-off) LEGAL-CENTER-01E programme disclosure. */
+function membershipService(c: Context<Env>, db: Database): CustomerMembershipService {
+  return new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env), disclosure: joinDisclosure(c, db) });
+}
+function joinDisclosure(c: Context<Env>, db: Database): LoyaltyJoinDisclosureService {
+  return new LoyaltyJoinDisclosureService(db, {
+    enabled: isLoyaltyJoinDisclosureEnabled(c.env),
+    legal: new LegalAcceptanceService(db, { enabled: isLegalAcceptanceEnabled(c.env) }),
+  });
+}
+
 const membershipNotFound = () => new AppError('Membership not found.', 404, 'CUSTOMER_MEMBERSHIP_NOT_FOUND');
 
 /** A malformed businessId cannot name a membership, so it is a 404 rather than a database error (a 500). */
@@ -46,6 +59,27 @@ customerMembershipRoutes.get('/', async (c) =>
     return ok(c, rows.map(toCustomerMembershipDto));
   }),
 );
+
+// LEGAL-CENTER-01E: the programme disclosure for the business a QR code or invitation belongs to, read by the join screen BEFORE the customer consents.
+// The business is derived on the server from the token (never named by the client), so a programme that is not public is not readable by business id.
+// `{ active: false }` while the gate is off.
+customerMembershipRoutes.post('/disclosure', async (c) => {
+  const body = await parseJsonBody(c.req.raw, joinDisclosureRequestSchema);
+  const locale = body.locale ?? 'en';
+  return withDb(c, async (db) => {
+    let businessId: string;
+    if (body.qrToken !== undefined) {
+      const repos = createRepositories(db);
+      businessId = (await new QrCodeService(repos, { QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET, QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS }).resolveToken(body.qrToken)).businessId;
+    } else if (peekTokenType(body.inviteToken!) === OWNER_INVITATION_TYPE) {
+      businessId = (await verifyOwnerInvitation(body.inviteToken!, c.env.JWT_ACCESS_SECRET)).businessId;
+    } else {
+      businessId = (await verifyOnboardingInvite(body.inviteToken!, c.env.JWT_ACCESS_SECRET)).businessId;
+    }
+    const built = await joinDisclosure(c, db).build(businessId, locale);
+    return ok(c, built ? { active: true, ...built.disclosure } : { active: false });
+  });
+});
 
 customerMembershipRoutes.get('/:businessId', async (c) => {
   const businessId = businessIdParam(c);
@@ -68,7 +102,7 @@ customerMembershipRoutes.post('/join', async (c) => {
       QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
     }).resolveToken(body.qrToken);
 
-    const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
+    const result = await membershipService(c, db).join({
       customerId: c.get('customerId'),
       businessId: qrCode.businessId,
       onboardingSource: 'business_qr',
@@ -76,6 +110,8 @@ customerMembershipRoutes.post('/join', async (c) => {
       // The branch is the one this QR code belongs to, read from the server's own row, never from the request.
       attribution: { source: 'business_qr', branchId: qrCode.branchId, reference: qrCode.id },
       consentVersion: body.consentVersion,
+      ...(body.disclosureDigest !== undefined ? { disclosureDigest: body.disclosureDigest } : {}),
+      ...(body.locale !== undefined ? { locale: body.locale } : {}),
       ...(body.idempotencyKey !== undefined ? { idempotencyKey: body.idempotencyKey } : {}),
     });
 
@@ -92,13 +128,17 @@ customerMembershipRoutes.post('/join-assisted', async (c) => {
   if (peekTokenType(body.inviteToken) === OWNER_INVITATION_TYPE) {
     const owned = await verifyOwnerInvitation(body.inviteToken, c.env.JWT_ACCESS_SECRET);
     return withDb(c, async (db) => {
-      const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
+      const result = await membershipService(c, db).join({
         customerId: c.get('customerId'),
         businessId: owned.businessId,
         onboardingSource: 'remote_invitation',
         onboardingReference: owned.invitationId,
         attribution: { source: 'remote_invitation', branchId: owned.branchId, reference: owned.invitationId },
         consentVersion: body.consentVersion,
+        ...(body.disclosureDigest !== undefined ? { disclosureDigest: body.disclosureDigest } : {}),
+        ...(body.locale !== undefined ? { locale: body.locale } : {}),
+      ...(body.disclosureDigest !== undefined ? { disclosureDigest: body.disclosureDigest } : {}),
+      ...(body.locale !== undefined ? { locale: body.locale } : {}),
         ...(body.idempotencyKey !== undefined ? { idempotencyKey: body.idempotencyKey } : {}),
       });
       return ok(c, toJoinMembershipResultDto(result), 201);
@@ -106,7 +146,7 @@ customerMembershipRoutes.post('/join-assisted', async (c) => {
   }
   const invite = await verifyOnboardingInvite(body.inviteToken, c.env.JWT_ACCESS_SECRET);
   return withDb(c, async (db) => {
-    const result = await new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env) }).join({
+    const result = await membershipService(c, db).join({
       customerId: c.get('customerId'),
       businessId: invite.businessId,
       onboardingSource: 'cashier_assisted',
@@ -116,6 +156,8 @@ customerMembershipRoutes.post('/join-assisted', async (c) => {
         cashier: { userId: invite.cashierUserId, sessionId: invite.sessionId },
       },
       consentVersion: body.consentVersion,
+      ...(body.disclosureDigest !== undefined ? { disclosureDigest: body.disclosureDigest } : {}),
+      ...(body.locale !== undefined ? { locale: body.locale } : {}),
       ...(body.idempotencyKey !== undefined ? { idempotencyKey: body.idempotencyKey } : {}),
     });
     return ok(c, toJoinMembershipResultDto(result), 201);

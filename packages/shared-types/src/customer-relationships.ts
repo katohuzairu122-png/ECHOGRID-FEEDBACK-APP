@@ -37,6 +37,10 @@ export const joinCustomerMembershipSchema = z.object({
   consentAccepted: z.literal(true),
   consentVersion: z.enum(JOIN_LOYALTY_CONSENT_VERSIONS).default(CURRENT_JOIN_LOYALTY_CONSENT_VERSION),
   idempotencyKey: z.string().trim().min(8).max(200).optional(),
+  /** LEGAL-CENTER-01E: the digest of the programme disclosure the customer was shown. Required by the server only while LOYALTY_JOIN_DISCLOSURE_ENABLED is on. */
+  disclosureDigest: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  /** LEGAL-CENTER-01E: the language the disclosure was shown in (selects which published legal text is pinned). */
+  locale: z.enum(['en', 'fr', 'es', 'ar']).optional(),
 });
 
 /**
@@ -48,7 +52,17 @@ export const joinAssistedMembershipSchema = z.object({
   consentAccepted: z.literal(true),
   consentVersion: z.enum(JOIN_LOYALTY_CONSENT_VERSIONS).default(CURRENT_JOIN_LOYALTY_CONSENT_VERSION),
   idempotencyKey: z.string().trim().min(8).max(200).optional(),
+  /** LEGAL-CENTER-01E: the digest of the programme disclosure the customer was shown. Required by the server only while LOYALTY_JOIN_DISCLOSURE_ENABLED is on. */
+  disclosureDigest: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  /** LEGAL-CENTER-01E: the language the disclosure was shown in (selects which published legal text is pinned). */
+  locale: z.enum(['en', 'fr', 'es', 'ar']).optional(),
 });
+/** LEGAL-CENTER-01E: names the business through the token the customer holds (a business QR or an invitation), exactly one of the two. */
+export const joinDisclosureRequestSchema = z.object({
+  qrToken: z.string().min(1).max(2048).optional(),
+  inviteToken: z.string().min(1).max(2048).optional(),
+  locale: z.enum(['en', 'fr', 'es', 'ar']).optional(),
+}).refine((v) => (v.qrToken === undefined) !== (v.inviteToken === undefined), { message: 'Provide exactly one of qrToken or inviteToken.' });
 /** CASHIER-AUTH-02D: what the customer sees about an invitation BEFORE consenting. Never anything about the cashier. */
 export const previewAssistedMembershipSchema = z.object({ inviteToken: z.string().min(1).max(2048) });
 export const ASSISTED_INVITE_PREVIEW_STATUSES = ['ready', 'already_member', 'used'] as const;
@@ -64,3 +78,18 @@ export type JoinAssistedMembershipInput = z.infer<typeof joinAssistedMembershipS
 
 export type CustomerMembershipDto = z.infer<typeof customerMembershipSchema>;
 export type JoinCustomerMembershipInput = z.infer<typeof joinCustomerMembershipSchema>;
+
+/**
+ * LEGAL-CENTER-01E: the programme-specific disclosure a customer reviews BEFORE consenting to join one business's loyalty programme. Purely factual data
+ * the platform already holds (business identity, the active programme's public terms including any expiry, the published Terms and Privacy versions).
+ * `active: false` while the server gate is off: the join screen then stays exactly as before.
+ */
+export type JoinDisclosureDto =
+  | { active: false }
+  | {
+      active: true;
+      business: { id: string; name: string };
+      programme: { type: string; version: number; legacy: boolean; view: import('./loyalty-programme-card').ProgrammeCardView | null; expiryDays: number | null; rewardNames: Record<string, string> } | null;
+      terms: { termsVersionId: string; termsVersionNo: number; privacyVersionId: string; privacyVersionNo: number } | null;
+      digest: string;
+    };

@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "अपना खाता इस्तेमाल करते रहने के लिए कृपया मौजूदा सेवा की शर्तें देखें और स्वीकार करें।",
   "legal.acceptance.reaccept.submit": "स्वीकार करें और जारी रखें",
   "legal.acceptance.reaccept.pending": "सहेजा जा रहा है…",
-  "legal.acceptance.reaccept.signOut": "साइन आउट करें"
+  "legal.acceptance.reaccept.signOut": "साइन आउट करें",
+  "legal.joinDisclosure.title": "शामिल होने से पहले",
+  "legal.joinDisclosure.business": "व्यवसाय",
+  "legal.joinDisclosure.programme": "लॉयल्टी कार्यक्रम",
+  "legal.joinDisclosure.programmeVersion": "कार्यक्रम, संस्करण {version}",
+  "legal.joinDisclosure.noProgramme": "अभी कोई सक्रिय लॉयल्टी कार्यक्रम सेट नहीं है।",
+  "legal.joinDisclosure.expiry": "स्टैम्प की समाप्ति",
+  "legal.joinDisclosure.expiryNever": "स्टैम्प की समय-सीमा समाप्त नहीं होती।",
+  "legal.joinDisclosure.expiryDays": "स्टैम्प {days} दिनों के बाद समाप्त हो जाते हैं।",
+  "legal.joinDisclosure.documents": "दस्तावेज़",
+  "legal.joinDisclosure.termsVersion": "सेवा की शर्तें, संस्करण {version}",
+  "legal.joinDisclosure.privacyVersion": "गोपनीयता नीति, संस्करण {version}",
+  "legal.joinDisclosure.errors.required": "शामिल होने से पहले कार्यक्रम का विवरण देखें।",
+  "legal.joinDisclosure.errors.stale": "कार्यक्रम का विवरण बदल गया है। उसे देखें और फिर प्रयास करें।"
 }

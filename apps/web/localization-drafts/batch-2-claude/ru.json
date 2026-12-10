@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "Чтобы продолжить пользоваться учётной записью, ознакомьтесь с текущими Условиями использования и примите их.",
   "legal.acceptance.reaccept.submit": "Принять и продолжить",
   "legal.acceptance.reaccept.pending": "Сохранение…",
-  "legal.acceptance.reaccept.signOut": "Выйти"
+  "legal.acceptance.reaccept.signOut": "Выйти",
+  "legal.joinDisclosure.title": "Перед вступлением",
+  "legal.joinDisclosure.business": "Бизнес",
+  "legal.joinDisclosure.programme": "Программа лояльности",
+  "legal.joinDisclosure.programmeVersion": "Программа, версия {version}",
+  "legal.joinDisclosure.noProgramme": "Активная программа лояльности ещё не настроена.",
+  "legal.joinDisclosure.expiry": "Срок действия штампов",
+  "legal.joinDisclosure.expiryNever": "Штампы не имеют срока действия.",
+  "legal.joinDisclosure.expiryDays": "Штампы сгорают через {days} дн.",
+  "legal.joinDisclosure.documents": "Документы",
+  "legal.joinDisclosure.termsVersion": "Условия использования, версия {version}",
+  "legal.joinDisclosure.privacyVersion": "Политика конфиденциальности, версия {version}",
+  "legal.joinDisclosure.errors.required": "Ознакомьтесь с условиями программы перед вступлением.",
+  "legal.joinDisclosure.errors.stale": "Условия программы изменились. Ознакомьтесь с ними и повторите попытку."
 }

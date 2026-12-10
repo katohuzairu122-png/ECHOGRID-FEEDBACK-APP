@@ -81,5 +81,22 @@
       "pending": "Enregistrement…",
       "signOut": "Se déconnecter"
     }
+  },
+  "joinDisclosure": {
+    "title": "Avant de rejoindre",
+    "business": "Commerce",
+    "programme": "Programme de fidélité",
+    "programmeVersion": "Programme, version {version}",
+    "noProgramme": "Aucun programme de fidélité actif n'est encore configuré.",
+    "expiry": "Expiration des tampons",
+    "expiryNever": "Les tampons n'expirent pas.",
+    "expiryDays": "Les tampons expirent après {days} jours.",
+    "documents": "Documents",
+    "termsVersion": "Conditions d'utilisation, version {version}",
+    "privacyVersion": "Politique de confidentialité, version {version}",
+    "errors": {
+      "required": "Consultez les détails du programme avant de rejoindre.",
+      "stale": "Les détails du programme ont changé. Consultez-les et réessayez."
+    }
   }
 }

@@ -1,6 +1,6 @@
 # LEGAL-CENTER-01D — global acceptance at customer registration
 
-Status: implemented, tested, browser acceptance run locally (below); not CI verified; not merged. Nothing here publishes legal text, activates a gate or touches existing acceptance records.
+Status: implemented, tested, browser acceptance run locally (below), CI verified (28/28), merged (#842, Owner). Not deployed; migration 0156 not applied to any shared database. Nothing here publishes legal text, activates a gate or touches existing acceptance records.
 
 ## Scope and reconciliation
 - Reuses the existing consent ledger `consent_grants`. No second ledger. Migration 0156 only widens the purpose CHECK with `terms_acceptance`, `privacy_notice_presented`, `platform_marketing` (no table, no data change). NOT applied to any shared database.

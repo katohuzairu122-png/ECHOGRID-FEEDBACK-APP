@@ -1424,5 +1424,18 @@
   "legal.acceptance.reaccept.intro": "要继续使用您的账户，请查看并接受当前的服务条款。",
   "legal.acceptance.reaccept.submit": "接受并继续",
   "legal.acceptance.reaccept.pending": "正在保存…",
-  "legal.acceptance.reaccept.signOut": "退出登录"
+  "legal.acceptance.reaccept.signOut": "退出登录",
+  "legal.joinDisclosure.title": "加入之前",
+  "legal.joinDisclosure.business": "商家",
+  "legal.joinDisclosure.programme": "会员忠诚计划",
+  "legal.joinDisclosure.programmeVersion": "计划，版本 {version}",
+  "legal.joinDisclosure.noProgramme": "尚未设置有效的会员忠诚计划。",
+  "legal.joinDisclosure.expiry": "印章有效期",
+  "legal.joinDisclosure.expiryNever": "印章不会过期。",
+  "legal.joinDisclosure.expiryDays": "印章在 {days} 天后过期。",
+  "legal.joinDisclosure.documents": "文件",
+  "legal.joinDisclosure.termsVersion": "服务条款，版本 {version}",
+  "legal.joinDisclosure.privacyVersion": "隐私政策，版本 {version}",
+  "legal.joinDisclosure.errors.required": "加入前请查看计划详情。",
+  "legal.joinDisclosure.errors.stale": "计划详情已更改。请查看后重试。"
 }

@@ -3,13 +3,14 @@
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import type { AssistedInvitePreviewDto } from '@echo-grid-feedback/shared-types';
+import type { AssistedInvitePreviewDto, JoinDisclosureDto } from '@echo-grid-feedback/shared-types';
 import { navigateWithCommittedCookies } from '@/lib/browser-navigation';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { joinAssistedAction } from '@/lib/actions/loyalty-customer';
 import { Button, buttonVariants, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { PoweredByFooter } from '@/components/brand';
 import { JoinConsentField } from '@/components/join-consent-field';
+import { JoinDisclosureCard } from '@/components/legal-center/join-disclosure-card';
 
 interface InvitePanelProps {
   token: string;
@@ -18,6 +19,8 @@ interface InvitePanelProps {
   preview: AssistedInvitePreviewDto | null;
   /** The invitation is expired, malformed, or its business or branch is gone. */
   invalid: boolean;
+  /** LEGAL-CENTER-01E: present only while the API gate is on. */
+  disclosure?: Extract<JoinDisclosureDto, { active: true }> | null;
 }
 
 type Outcome = { kind: 'joined'; businessId: string } | { kind: 'problem'; code?: string; message?: string };
@@ -26,8 +29,9 @@ type Outcome = { kind: 'joined'; businessId: string } | { kind: 'problem'; code?
  * CASHIER-AUTH-02D: the customer's side of a cashier-assisted onboarding. The customer signs in as THEMSELVES and ticks the same JOIN_LOYALTY consent
  * as every other way of joining; nothing is sent until they do (the API enforces it too). A cashier never creates or sees a customer identity.
  */
-export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelProps) {
+export function InvitePanel({ token, signedIn, preview, invalid, disclosure = null }: InvitePanelProps) {
   const t = useTranslations('loyalty.customer.invite');
+  const d = useTranslations('legal.joinDisclosure');
   const [pending, startTransition] = useTransition();
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -38,12 +42,16 @@ export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelPr
     setOutcome(null);
     startTransition(async () => {
       try {
-        const result = await joinAssistedAction(token, consentAccepted);
+        const result = await (disclosure ? joinAssistedAction(token, consentAccepted, disclosure.digest) : joinAssistedAction(token, consentAccepted));
         if (result.account) {
           setOutcome({ kind: 'joined', businessId: result.account.businessId });
           navigateWithCommittedCookies('/loyalty/dashboard/qr');
         }
-        else setOutcome({ kind: 'problem', ...(result.code !== undefined ? { code: result.code } : {}), ...(result.error !== undefined ? { message: result.error } : {}) });
+        else {
+          setOutcome({ kind: 'problem', ...(result.code !== undefined ? { code: result.code } : {}), ...(result.error !== undefined ? { message: result.error } : {}) });
+          // The programme or legal texts changed since the screen loaded: reload so the customer reviews what is now current.
+          if (result.code === 'JOIN_DISCLOSURE_STALE' || result.code === 'JOIN_DISCLOSURE_REQUIRED') navigateWithCommittedCookies(here);
+        }
       } catch (err) {
         rethrowControlFlow(err);
         setOutcome({ kind: 'problem' });
@@ -56,6 +64,8 @@ export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelPr
       case 'ONBOARDING_INVITE_INVALID': return t('noLongerValid');
       case 'ONBOARDING_INVITE_USED': return t('used');
       case 'CONSENT_REQUIRED': return t('consentRequired');
+      case 'JOIN_DISCLOSURE_STALE': return d('errors.stale');
+      case 'JOIN_DISCLOSURE_REQUIRED': return d('errors.required');
       default: return t('genericError');
     }
   };
@@ -112,6 +122,7 @@ export function InvitePanel({ token, signedIn, preview, invalid }: InvitePanelPr
           <CardDescription>{t('subtitle', { branchName: preview.branchName })}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
+          {disclosure ? <JoinDisclosureCard disclosure={disclosure} /> : null}
           <JoinConsentField checked={consentAccepted} onChange={setConsentAccepted} disabled={pending} />
           <Button onClick={join} disabled={pending || !consentAccepted} size="lg" className="min-h-12 w-full">
             {pending ? t('joining') : t('join')}

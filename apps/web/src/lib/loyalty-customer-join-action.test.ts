@@ -9,8 +9,10 @@ vi.mock('@/lib/customer-api-client', () => ({
 // The action only needs the error class from api-client; keep the session/cookie machinery out of this unit test.
 vi.mock('@/lib/api-client', async () => ({ ApiError: (await import('./api-error')).ApiError }));
 
+vi.mock('@/lib/legal/legal-acceptance-api', () => ({ legalLocale: async () => 'fr' }));
+
 import { ApiError } from './api-error';
-import { enrollFromQrAction, joinAndCheckinAction, joinLoyaltyAction } from './actions/loyalty-customer';
+import { enrollFromQrAction, joinAndCheckinAction, joinAssistedAction, joinLoyaltyAction } from './actions/loyalty-customer';
 
 const ACCOUNT = { id: 'acc-1', businessId: 'biz-1', points: 10 };
 
@@ -104,5 +106,49 @@ describe('enrollFromQrAction', () => {
     await expect(enrollFromQrAction('qr-token', true)).resolves.toEqual({ joined: false, phoneRequired: true });
     customerApiFetch.mockRejectedValueOnce(new Error('offline'));
     await expect(enrollFromQrAction('qr-token', true)).resolves.toEqual({ joined: false, phoneRequired: false });
+  });
+});
+
+describe('LEGAL-CENTER-01E programme disclosure on join', () => {
+  beforeEach(() => vi.clearAllMocks());
+  const DIGEST = 'a'.repeat(64);
+
+  it('sends the reviewed disclosure digest with the language it was shown in', async () => {
+    customerApiFetch.mockResolvedValue({ loyaltyAccount: ACCOUNT });
+    await joinLoyaltyAction('qr-token', true, DIGEST);
+    expect(customerApiFetch).toHaveBeenCalledWith(
+      '/customer-memberships/join',
+      expect.objectContaining({
+        body: JSON.stringify({ qrToken: 'qr-token', consentAccepted: true, consentVersion: 'v1', disclosureDigest: DIGEST, locale: 'fr' }),
+      }),
+      '/loyalty/qr-token',
+    );
+  });
+
+  it('never forwards a malformed digest from the browser', async () => {
+    customerApiFetch.mockResolvedValue({ loyaltyAccount: ACCOUNT });
+    await joinLoyaltyAction('qr-token', true, 'not-a-digest');
+    expect(customerApiFetch).toHaveBeenCalledWith(
+      '/customer-memberships/join',
+      expect.objectContaining({ body: JSON.stringify({ qrToken: 'qr-token', consentAccepted: true, consentVersion: 'v1' }) }),
+      '/loyalty/qr-token',
+    );
+  });
+
+  it('reports a stale or missing disclosure so the screen can reload it', async () => {
+    customerApiFetch.mockRejectedValueOnce(new ApiError('The programme details changed.', 409, 'JOIN_DISCLOSURE_STALE'));
+    await expect(enrollFromQrAction('qr-token', true, DIGEST)).resolves.toEqual({ joined: false, phoneRequired: false, code: 'JOIN_DISCLOSURE_STALE' });
+    customerApiFetch.mockRejectedValueOnce(new ApiError('Review the programme.', 422, 'JOIN_DISCLOSURE_REQUIRED'));
+    await expect(enrollFromQrAction('qr-token', true)).resolves.toEqual({ joined: false, phoneRequired: false, code: 'JOIN_DISCLOSURE_REQUIRED' });
+  });
+
+  it('sends the digest on an assisted join too', async () => {
+    customerApiFetch.mockResolvedValue({ loyaltyAccount: ACCOUNT });
+    await joinAssistedAction('invite-token', true, DIGEST);
+    expect(customerApiFetch).toHaveBeenCalledWith(
+      '/customer-memberships/join-assisted',
+      expect.objectContaining({ body: JSON.stringify({ inviteToken: 'invite-token', consentAccepted: true, consentVersion: 'v1', disclosureDigest: DIGEST, locale: 'fr' }) }),
+      '/loyalty/invite/invite-token',
+    );
   });
 });
