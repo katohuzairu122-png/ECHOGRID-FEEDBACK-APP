@@ -1,6 +1,6 @@
 # LEGAL-CENTER-01E — Programme-specific loyalty consent disclosure
 
-Status: implemented and tested; browser acceptance NOT run yet; not CI verified; not merged. No legal text is written, edited or approved here, and nothing is published, deployed or activated.
+Status: implemented, tested, browser acceptance run locally; not CI verified; not merged. No legal text is written, edited or approved here, and nothing is published, deployed or activated.
 
 ## Purpose and scope
 When a customer joins one business's loyalty programme, show — and record — exactly which business, which programme (type and version, including any expiry) and which published Terms and Privacy versions they reviewed. It extends the existing `join_loyalty` consent; it does not replace its wording, its `consentVersion` (`v1`) or any existing record. Business (staff) sign-up and Community joining are separate blocks (LC-01G, LC-01F).
@@ -23,7 +23,11 @@ API: `legal/loyalty-join-disclosure.service.ts`; wiring in `customer-relationshi
 Web: `lib/legal/join-disclosure.ts` (server loader), `components/legal-center/join-disclosure-card.tsx`, the QR page/panel and the invitation page/panel, `joinLoyaltyAction` / `enrollFromQrAction` / `joinAssistedAction`, `messages/{en,fr,es,ar}/legal.json` (`joinDisclosure`), 12-locale offline drafts `b6c.json`.
 
 ## Verification (actual)
-See the completion report; results are recorded in `FOLLOW_UP_SCHEDULE.md` (row LC-01E).
+- API: real-Postgres integration `loyalty-join-disclosure.integration.test.ts` 7/7 (run twice); existing join consent, concurrency and membership-lifecycle integration 32/32; full API unit suite 386 files / 5498 tests; `tsc` clean.
+- Web: full unit suite 281 files / 2410 tests; `tsc` clean; i18n gate complete (1439/1439 keys drafted for the 12 locales).
+- Browser (local, Chromium, REAL API via `wrangler dev --local`, `next dev`, disposable Postgres, SYNTHETIC documents; QR join path): 13/13 pass. Gate on: the card names the business, programme and Terms/Privacy versions with links to the exact versions; Join stays disabled until the existing consent box is ticked; the grant records `v1` plus the programme, digest and Terms version; a business with no programme says so; a Terms version published while the screen was open is refused, nothing recorded, the screen reloads to the new version and the next join records it; mobile 390px Night (no overflow) and Arabic RTL. Gate off: no card and the join is unchanged with no disclosure recorded.
+- Not browser-tested: the cashier-assisted invitation screen (covered by component and action unit tests; same service path). The confirmation link came from temporary console-mailer logging (reverted, never committed); no real email was sent.
+- Coupling: the Terms/Privacy part of the disclosure appears only while the LC-01D gate (`LEGAL_ACCEPTANCE_ENABLED`) is also on and both documents are published; otherwise no terms are claimed.
 
 ## Risks and open items
 - Needs the Owner's decision to set `LOYALTY_JOIN_DISCLOSURE_ENABLED` and `LEGAL_ACCEPTANCE_ENABLED`; both stay off.
