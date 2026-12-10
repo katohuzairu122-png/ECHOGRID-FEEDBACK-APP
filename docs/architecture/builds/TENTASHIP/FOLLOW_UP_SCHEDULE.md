@@ -281,3 +281,21 @@ Root cause (from code and design tokens, not yet reproduced in a browser): the b
 | SWUX-03 | Unsaved-content guard (browser confirms before leaving with typed content). Reopening a saved draft still restores only name, title, description and questions (audience, frequency, branch, dates are not reloaded). | partially implemented |
 | SWUX-04..05 | Backend validation, consent, branch authorization and publication permission unchanged. | verified unchanged |
 | SWUX-06 | Browser journey (Night and Day, mobile, RTL) and hosted CI on the PR head. | not started |
+
+## BILLING-UNLOCK-ALL-2026-12-10 — Owner-directed production unlock of every business (testing)
+
+Owner instruction (2026-12-10): unlock all features for all businesses in production, until the Owner relocks, because the Owner is currently the one testing. Executed once as a single transaction through the Neon SQL tool on the production project `divine-voice-54333763`, branch `br-blue-paper-atrcoge1`. Only `plan_id` and `status` (and `updated_at`) of the three existing `business_subscriptions` rows changed: plan `business` (Growth plus integrations and the sandbox), status `active`. Trial dates, Stripe fields and billing interval were not touched. No code, migration, deployment or feature-control change. The queued-feedback trigger ran and had nothing to unlock (0 queued rows).
+
+| ID | What | Status (strict) |
+|---|---|---|
+| BUL-RESTORE | Neon snapshot `snap-round-hall-atgj4zqx` (`pre-billing-unlock-all-2026-12-10`) taken before the change | done |
+| BUL-APPLY | 3 of 3 rows updated and read back (INFINICUS, INFINITE, INFINICUS_USERS now `business` / `active`) | applied in production; not accepted |
+| BUL-RELOCK | Not yet performed. Exact prior values for an exact relock: INFINICUS row `0503cbbf-7601-458f-b751-b2e027a7554b` was plan `free`, status `active`; INFINITE row `d094e188-0aa7-474b-a374-72dfefec2f78` was plan `starter`, status `trialing` (trial ends 2026-12-11T07:12:55Z); INFINICUS_USERS row `972bbd96-554b-4dd6-890a-9ec752005771` was plan `starter`, status `trialing` (trial ends 2026-12-13T15:59:19Z). Relock = set plan and status back to these values. | awaiting the Owner's instruction |
+| BUL-RISK | `business_subscriptions` mirrors Stripe and has no Stripe ids on these rows, so no webhook should overwrite them; a future Stripe sync for a business would. Any billing report will show these as paid-tier active until relocked. | noted |
+
+## OWNER-RULINGS-2026-12-10 — Community terms review and phone-recovery policy
+
+| ID | Ruling or request | Status (strict) |
+|---|---|---|
+| COMTERMS-REVIEW | Owner asked to see the Community terms draft before deciding. The English draft (`docs/legal/community/drafts/community-terms.en.md`, sections A to G; fr/es/ar drafts and `BUNDLE.draft.json` alongside) is marked "DRAFT — NOT LEGALLY APPROVED". Five points remain open as `[[LEGAL-DECISION D1..D5]]`: dispute procedure and timelines (C3), Community Points balance after leaving and on rejoin (D4), retention period for consent evidence (E1), retained categories, durations and legal-hold procedure (E4), treatment of existing members when terms change (F3). The draft still says "Echo Grid"; legal references are protected under the brand policy, so any renaming of legal text needs the Owner's and counsel's approval. No text was invented, edited or published. | draft only; not approved, not published; awaiting the Owner's review and legal decisions |
+| PHONE-RECOVERY-RULING | Owner ruling: keep phone recovery as is. Phone-assisted recovery stays high risk with the existing 24-hour hold, phone possession alone is never sufficient, and phone-number replacement stays unsupported (`PHONE_CHANGE_NOT_SUPPORTED`). No recycled-number signal or recency threshold is invented; one would need the Owner's approved threshold and signal source and its own independent control. No code change. | decided (Owner); no change required |
