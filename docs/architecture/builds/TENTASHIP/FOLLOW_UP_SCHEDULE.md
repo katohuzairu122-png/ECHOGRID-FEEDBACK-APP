@@ -319,3 +319,20 @@ Owner instruction (2026-12-10): unlock all features for all businesses in produc
 |---|---|---|
 | COMTERMS-REVIEW | Owner asked to see the Community terms draft before deciding. The English draft (`docs/legal/community/drafts/community-terms.en.md`, sections A to G; fr/es/ar drafts and `BUNDLE.draft.json` alongside) is marked "DRAFT — NOT LEGALLY APPROVED". Five points remain open as `[[LEGAL-DECISION D1..D5]]`: dispute procedure and timelines (C3), Community Points balance after leaving and on rejoin (D4), retention period for consent evidence (E1), retained categories, durations and legal-hold procedure (E4), treatment of existing members when terms change (F3). The draft still says "Echo Grid"; legal references are protected under the brand policy, so any renaming of legal text needs the Owner's and counsel's approval. No text was invented, edited or published. | draft only; not approved, not published; awaiting the Owner's review and legal decisions |
 | PHONE-RECOVERY-RULING | Owner ruling: keep phone recovery as is. Phone-assisted recovery stays high risk with the existing 24-hour hold, phone possession alone is never sufficient, and phone-number replacement stays unsupported (`PHONE_CHANGE_NOT_SUPPORTED`). No recycled-number signal or recency threshold is invented; one would need the Owner's approved threshold and signal source and its own independent control. No code change. | decided (Owner); no change required |
+
+## COMMUNITY-SCREEN-01 — Smart screening and direct publication (Owner directive, 2026-12-10, HIGH, development only)
+
+Owner directive: replace routine manual approval of business Community posts with a live Community Rules Checker (password-strength style, per-check Passed / Needs correction / Checking / Review required, progress indicator, actionable text, never presented as legal or safety certification) and server-authoritative direct publication for eligible posts, keeping targeted review for uncertain, serious, reported or high-risk content. Workflow DRAFT → VALIDATING → ELIGIBLE → PUBLISHED, with CORRECTION_REQUIRED, REVIEW_REQUIRED → APPROVED / REJECTED and PUBLISHED → REPORTED → REASSESSMENT. Server validates every request independently (never trusts client checklist results), idempotent and concurrency-safe, fails safe on timeout, records decisions with policy versions and reasons without retaining sensitive content. Administrators keep policy, flagged posts, reports, appeals, serious violations and enforcement. My Posts redesign keeps image, link and language support, branding, mobile, RTL and Day/Night. Routine approval may be removed only after the replacement policy is authorized and validated. Reconcile the approved moderation architecture first; do not bypass the platform-controlled approval rule by changing a button or frontend state. Dedicated draft PR; no merge, deploy or activation without explicit Owner authorization; no change to production moderation rules.
+
+Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_01_RECONCILIATION_AND_ROADMAP.md`.
+
+| ID | Block | Status (strict) |
+|---|---|---|
+| SCREEN-01A | Reconciliation of moderation architecture, conflicts C-1 to C-6, exact server/database/policy changes, Owner decisions SCR-D1 to D9, roadmap | implemented (documentation only, draft PR) |
+| SCREEN-01B | Shared deterministic checker, versioned policy and decision tables, server preview endpoint | not started |
+| SCREEN-01C | Live checklist, progress, preview and corrections in My Posts (manual approval unchanged) | not started |
+| SCREEN-01D | Risk tiers, fail-safe, contextual assessment as escalation only | not started |
+| SCREEN-01E | Direct-publication path, trigger migration, idempotency, independent control (off) | not started; needs SCR-D1 to D4 and D8 rulings |
+| SCREEN-01F | Reports on business posts, reassessment, suspension | not started |
+| SCREEN-01G | Appeals and administrator policy/enforcement console | not started |
+| SCREEN-01H | Browser and regression acceptance in a disposable environment | not started |
