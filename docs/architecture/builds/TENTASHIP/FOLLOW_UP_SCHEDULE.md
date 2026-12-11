@@ -331,7 +331,7 @@ Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_
 | SCREEN-01A | Reconciliation of moderation architecture, conflicts C-1 to C-6, exact server/database/policy changes, Owner decisions SCR-D1 to D9, roadmap | implemented; merged (documentation only, PR #849) |
 | SCREEN-01B | Shared deterministic checker, versioned policy and decision tables (migration 0159), server preview and recorded-screening routes behind `COMMUNITY_SCREENING_ENABLED` (off); no publication authority change (`COMMUNITY_SCREEN_01B_CHECKER_AND_POLICY_TABLES.md`) | implemented; tested (local disposable PostgreSQL); CI verified; merged (PR #850) |
 | SCREEN-01C | Live checklist, progress, preview and corrections in My Posts (manual approval unchanged) (`COMMUNITY_SCREEN_01C_LIVE_CHECKLIST.md`) | accepted (Owner directive 2026-12-11); implemented; tested (local web suite, real-server browser acceptance incl. Arabic/RTL, Night and Day, control closed); CI verified (25/25 on 39597846); PR #853; not merged at time of writing |
-| SCREEN-01D | Risk tiers, fail-safe, contextual assessment as escalation only | not started |
+| SCREEN-01D | Content Policy and Eligibility Specification (Owner naming, 2026-12-11): policy, eligibility, enforcement and appeals, architecture amendment proposal, dependencies (`COMMUNITY_SCREEN_01D_DEPENDENCIES_AND_ACCEPTANCE.md`). The earlier 01D engineering scope (risk tiers, fail-safe, escalation-only assessment) moves to SCREEN-01E items E-3 and E-4 | implemented (documentation only); draft PR; not accepted |
 | SCREEN-01E | Direct-publication path, trigger migration, idempotency, independent control (off) | not started; needs SCR-D1 to D4 and D8 rulings |
 | SCREEN-01F | Reports on business posts, reassessment, suspension | not started |
 | SCREEN-01G | Appeals and administrator policy/enforcement console | not started |
@@ -354,7 +354,23 @@ Record: `COMMUNITY_SCREEN_01_OWNER_DECISION_RECORD.md` (status: proposed for Own
 |---|---|---|
 | SCR-D1 | N-03 amended to risk-based direct publication of eligible, clean text posts; human moderation retained; approval triggers not bypassed | Owner ruling recorded (conditional); nothing implemented |
 | SCR-D2 | NETWORK-00 section 2 amended for deterministic, policy-versioned eligibility; model may only escalate | Owner ruling recorded (conditional); nothing implemented |
-| SCR-D3 | Versioned Community content policy for Owner approval and legal review | Owner ruling recorded; policy not drafted |
-| SCR-D4 | Direct-publication eligibility: active account, published profile, verified identity, no suspension, no disqualifying enforcement history | Owner ruling recorded; identity source, thresholds, expiry and appeal effects undefined |
-| SCR-D8 | Community terms acknowledgement validation, enforcement off until terms approved | Owner ruling recorded; not implemented |
+| SCR-D3 | Versioned Community content policy for Owner approval and legal review | Owner ruling recorded; policy drafted 1.0.0-draft.1 (SCREEN-01D); not approved, not legally reviewed |
+| SCR-D4 | Direct-publication eligibility: active account, published profile, verified identity, no suspension, no disqualifying enforcement history | Owner ruling recorded; specified in SCREEN-01D with proposed thresholds, expiry and appeal effects; thresholds not approved; enforcement ledger not built |
+| SCR-D8 | Community terms acknowledgement validation, enforcement off until terms approved | Owner ruling recorded; design and Legal Center reconciliation proposed (SCREEN-01D); not implemented |
 | SCREEN-01C | Live checklist in My Posts (step 1 of the Owner's implementation order) | accepted (Owner directive 2026-12-11); implemented; tested; CI verified; PR #853 not merged at time of writing |
+
+## SCREEN-01D — Community screening policy finalization (Owner directive 2026-12-11; policy and architecture preparation only)
+
+Directive: reconcile SCR-D1/D2/D3/D4/D8 with the Community architecture; define objective requirements and prohibited categories; eligibility and clean-enforcement-history rules; deterministic verdicts, policy versions and audit; targeted human review; author responsibility; Tentaship's authority to restrict or remove (subject to applicable law, without claiming that user responsibility removes every Tentaship obligation); reporting, notices, appeals, reinstatement; Community terms and the Legal Center; the exact N-03 and NETWORK-00 amendments. Restrictions: no direct-publication implementation, no SCREEN-01E, no merge, deployment, shared migration, activation or publication-policy change.
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| SCR-01D-P1 | Community Content Policy 1.0.0-draft.1 (`COMMUNITY_CONTENT_POLICY_V1_DRAFT.md`) | implemented (documentation only); not approved; not legally reviewed |
+| SCR-01D-P2 | Direct-Publication Eligibility Specification (`COMMUNITY_DIRECT_PUBLICATION_ELIGIBILITY_SPEC.md`), thresholds proposed | implemented (documentation only); thresholds not approved |
+| SCR-01D-P3 | Enforcement and Appeals Matrix (`COMMUNITY_ENFORCEMENT_AND_APPEALS_MATRIX.md`) | implemented (documentation only); not approved |
+| SCR-01D-P4 | Architecture amendment proposal: N-03, D-14, NETWORK-00, trigger authority change, terms reconciliation (`COMMUNITY_SCREEN_01D_ARCHITECTURE_AMENDMENT_PROPOSAL.md`) | implemented (documentation only); not ratified; existing documents not edited |
+| SCR-01D-P5 | Dependencies, acceptance criteria and approvals register (`COMMUNITY_SCREEN_01D_DEPENDENCIES_AND_ACCEPTANCE.md`) | implemented (documentation only) |
+| SCR-01D-OA | Owner approvals OA-1 to OA-12 | not decided |
+| SCR-01D-L | Legal dependencies L-1 to L-11 | not started (counsel) |
+| SCR-01D-D | D-C read-only confirmation of `business_verifications` in shared environments | not started; needs Owner-approved read access |
+| SCREEN-01E | Direct-publication path | not started; not authorized |
