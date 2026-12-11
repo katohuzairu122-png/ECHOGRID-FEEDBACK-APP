@@ -328,7 +328,7 @@ Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_
 
 | ID | Block | Status (strict) |
 |---|---|---|
-| SCREEN-01A | Reconciliation of moderation architecture, conflicts C-1 to C-6, exact server/database/policy changes, Owner decisions SCR-D1 to D9, roadmap | implemented (documentation only, draft PR) |
+| SCREEN-01A | Reconciliation of moderation architecture, conflicts C-1 to C-6, exact server/database/policy changes, Owner decisions SCR-D1 to D9, roadmap | implemented; merged (documentation only, PR #849) |
 | SCREEN-01B | Shared deterministic checker, versioned policy and decision tables (migration 0159), server preview and recorded-screening routes behind `COMMUNITY_SCREENING_ENABLED` (off); no publication authority change (`COMMUNITY_SCREEN_01B_CHECKER_AND_POLICY_TABLES.md`) | implemented; tested (local disposable PostgreSQL); draft PR |
 | SCREEN-01C | Live checklist, progress, preview and corrections in My Posts (manual approval unchanged) | not started |
 | SCREEN-01D | Risk tiers, fail-safe, contextual assessment as escalation only | not started |
