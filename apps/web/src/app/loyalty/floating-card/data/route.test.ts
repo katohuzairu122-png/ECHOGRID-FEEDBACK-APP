@@ -80,6 +80,16 @@ describe('Android floating-card read boundary', () => {
     expect(network).toHaveBeenCalledTimes(2);
   });
 
+  it('does not follow an unexpected upstream redirect or expose its target', async () => {
+    network.mockResolvedValueOnce(new Response(null, { status: 307, headers: { Location: 'https://redirect.invalid/' } }));
+    const response = await GET(request());
+    expect(response.status).toBe(503);
+    expect(response.headers.has('location')).toBe(false);
+    expect(await response.text()).not.toContain('redirect.invalid');
+    expect(network).toHaveBeenCalledTimes(1);
+    expect(network.mock.calls[0]?.[1]?.redirect).toBe('manual');
+  });
+
   it('uses the existing signed QR endpoint on explicit reveal only', async () => {
     network.mockResolvedValueOnce(reply({ businesses: [business], hasMore: false }));
     const html = await (await GET(request())).text();

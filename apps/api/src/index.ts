@@ -98,6 +98,7 @@ import { networkBusinessPostRoutes } from './network/network-business-post.route
 import { networkPostImageRoutes } from './network/network-post-image.routes';
 import { networkFollowRoutes } from './network/network-follow.routes';
 import { networkEngagementRoutes } from './network/network-engagement.routes';
+import { networkReportRoutes } from './network/network-report.routes';
 import { communityPointCustomerRoutes } from './community/community-point-customer.routes';
 import { communitySocialRoutes } from './community/community-social.routes';
 import { communityCustomerPostRoutes } from './community/community-customer-posts.routes';
@@ -315,6 +316,7 @@ api.route('/network/follows', networkFollowRoutes);
 api.route('/network/post-images', networkPostImageRoutes);
 // BCOMM-05: a customer's explicit engagement with a visible business post (link opened). Customer-authenticated; no business role can write here.
 api.route('/network/engagement', networkEngagementRoutes);
+api.route('/network/reports', networkReportRoutes);
 // COMMUNITY-01: read-only, customer-authenticated feed foundation. Empty source only (no approved publication policy).
 api.route('/network', communityFeedRoutes);
 api.route('/community-points/me', communityPointCustomerRoutes);

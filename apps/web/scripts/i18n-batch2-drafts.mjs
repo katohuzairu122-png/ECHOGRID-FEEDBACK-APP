@@ -111,6 +111,7 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['businessCommunity.moderation.appeal.available', ['date']],
   ['analytics.page.searchFeedback', 'forwardArrow'],
   ...['backToOverview', 'newer'].map((key) => [`analytics.search.${key}`, 'backArrow']),
   ['analytics.search.older', 'forwardArrow'],
@@ -577,6 +578,7 @@ export function readEntryReview() {
         .map((key) => [key, messages.loyalty.customer.community[key]])),
       selfService: messages.loyalty.customer.community.selfService,
       feed: messages.loyalty.customer.community.feed,
+      report: messages.loyalty.customer.community.report,
       social: {
         profile: messages.loyalty.customer.community.social.profile,
         people: messages.loyalty.customer.community.social.people,

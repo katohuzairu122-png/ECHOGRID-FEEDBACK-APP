@@ -5,6 +5,7 @@ import styles from '../community-sections.module.css';
 import social from '../people/social.module.css';
 import { FeedRefreshButton } from './feed-refresh-button';
 import { FollowButton } from './follow-button';
+import { ReportPost } from './report-post';
 import { PostLink } from './post-link';
 import { PostImage } from './post-image';
 import { PostActions } from '../people/social-forms';
@@ -123,6 +124,7 @@ export function CommunityFeedView({
                     {item.contentClass === 'business_post' && item.businessHandle && followed ? (
                       <FollowButton handle={item.businessHandle} following={followed.has(item.businessHandle)} name={item.businessName ?? t('feed.business')} />
                     ) : null}
+                    {item.contentClass === 'business_post' ? <ReportPost handle={item.handle} /> : null}
                     {href && <PostLink className={styles.cardLink} href={href} handle={item.handle} businessPost={item.contentClass === 'business_post'} />}
                   </article>
                 </li>

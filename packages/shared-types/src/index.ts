@@ -54,3 +54,4 @@ export * from './card-starter-looks';
 export * from './customer-reward-wallet';
 export * from './community-screening';
 export * from './community-publication';
+export * from './community-moderation';

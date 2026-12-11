@@ -1204,6 +1204,30 @@
             "back": "Rudi kwenye Feed",
             "delete": "Futa"
           }
+        },
+        "report": {
+          "action": "Ripoti chapisho",
+          "title": "Ripoti chapisho hili",
+          "intro": "Tuambie tatizo ni nini. Biashara haijulishwi nani aliripoti.",
+          "reasons": {
+            "spam": "Barua taka au machapisho yanayojirudia",
+            "harassment": "Unyanyasaji au chuki",
+            "threat": "Vitisho au vurugu",
+            "scam": "Ulaghai",
+            "impersonation": "Kujifanya mtu mwingine",
+            "misleading": "Taarifa za kupotosha",
+            "illegal": "Maudhui au bidhaa haramu",
+            "personal_data": "Taarifa za kibinafsi zimeshirikiwa",
+            "unsafe_link": "Kiungo si salama",
+            "other": "Jambo lingine"
+          },
+          "noteLabel": "Ongeza maelezo (si lazima)",
+          "submit": "Tuma ripoti",
+          "cancel": "Ghairi",
+          "sent": "Asante. Ripoti yako imepokelewa na itakaguliwa.",
+          "errFailed": "Ripoti haikuweza kutumwa. Tafadhali jaribu tena.",
+          "errLimit": "Umetuma ripoti nyingi leo. Tafadhali jaribu tena kesho.",
+          "errGone": "Chapisho hili halipatikani tena."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Mwanzo",
       "participation": "Ushiriki",
       "posts": "Machapisho yangu",
-      "insights": "Takwimu za uchambuzi"
+      "insights": "Takwimu za uchambuzi",
+      "notices": "Arifa"
     },
     "status": {
       "title": "Hali ya uzinduzi",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Chapisha wasifu wa biashara yako kabla ya kuwasilisha chapisho.",
           "terms_not_acknowledged": "Kubali masharti ya Jumuiya kabla ya kuwasilisha."
         }
+      },
+      "states": {
+        "ready": "Tayari kuchapishwa",
+        "published": "Imechapishwa. Ukaguzi wa kiotomatiki umepita na chapisho lako liko hewani.",
+        "targetedTitle": "Uhakiki maalum unahitajika",
+        "targetedBody": "Mkaguzi wa jukwaa atakagua chapisho hili kabla halijawekwa hewani.",
+        "groups": {
+          "content": "Mada, lugha au picha vinahitaji kuangaliwa kwa karibu zaidi.",
+          "standing": "Uthibitishaji au wasifu wa biashara yako unahitaji kuangaliwa.",
+          "history": "Uamuzi wa hivi karibuni wa usimamizi unahusu biashara yako.",
+          "limit": "Umefikia kikomo cha kuchapisha moja kwa moja.",
+          "unknown": "Ukaguzi unaohitajika haukukamilika."
+        },
+        "correction": "Marekebisho yanahitajika. Rekebisha vipengee vilivyoangaziwa, kisha wasilisha tena.",
+        "unavailable": "Uchapishaji haupatikani kwa sasa. Rasimu yako imehifadhiwa.",
+        "ineligible": "Biashara yako bado haiwezi kuwasilisha machapisho.",
+        "terms": "Kukubali Viwango vya Jumuiya kunahitajika kabla ya kuchapisha moja kwa moja."
+      }
+    },
+    "moderation": {
+      "title": "Arifa za usimamizi",
+      "description": "Maamuzi kuhusu machapisho yako, pamoja na sababu na jinsi ya kukata rufaa.",
+      "empty": "Hakuna arifa za usimamizi.",
+      "unavailable": "Arifa haziwezi kupakiwa sasa.",
+      "responsibility": {
+        "title": "Wajibu wako na haki zetu",
+        "users": "Wewe unawajibika kwa maudhui unayochapisha na lazima ufuate Viwango vya Jumuiya vya Tentaship.",
+        "rights": "Tentaship inahifadhi haki zinazofaa za kuzuia au kuondoa maudhui na kutekeleza Viwango vyake vya Jumuiya, kwa mujibu wa sheria husika."
+      },
+      "kinds": {
+        "rejection": "Chapisho halikuidhinishwa",
+        "post_removal": "Chapisho limeondolewa",
+        "level_change": "Mabadiliko ya kiwango chako cha kuchapisha",
+        "appeal_outcome": "Uamuzi wa rufaa",
+        "reinstatement": "Kurejeshwa"
+      },
+      "effects": {
+        "revision_rejected": "Toleo hili halikuidhinishwa na halikuchapishwa.",
+        "post_removed": "Chapisho liliondolewa.",
+        "level_1": "Machapisho yako sasa yanakaguliwa na mtu kabla ya kuchapishwa.",
+        "level_2": "Uchapishaji umesitishwa kwa biashara yako.",
+        "appeal_upheld": "Uamuzi wa awali unabaki.",
+        "appeal_overturned": "Uamuzi ulibatilishwa.",
+        "appeal_overturned_post_restored": "Uamuzi ulibatilishwa na chapisho liko hewani tena.",
+        "appeal_modified": "Uamuzi ulibadilishwa.",
+        "severity_modified": "Uamuzi ulibadilishwa baada ya rufaa yako."
+      },
+      "fields": {
+        "action": "Hatua iliyochukuliwa",
+        "rule": "Kanuni iliyotumika",
+        "statement": "Maelezo ya sababu",
+        "date": "Tarehe",
+        "automatedYes": "Ukaguzi wa kiotomatiki ulichangia. Mtu ndiye aliyefanya uamuzi.",
+        "automatedNo": "Mtu ndiye aliyefanya uamuzi huu. Ukaguzi wa kiotomatiki haukuchangia."
+      },
+      "appeal": {
+        "available": "Unaweza kukata rufaa uamuzi huu hadi {date}.",
+        "expired": "Muda wa kukata rufaa umekwisha.",
+        "notAvailable": "Uamuzi huu hauwezi kukatiwa rufaa.",
+        "open": "Kata rufaa uamuzi huu",
+        "statementLabel": "Kwa nini haukubaliani?",
+        "help": "Mtu ambaye hakushiriki uamuzi wa kwanza atapitia rufaa yako. Unaweza kukata rufaa mara moja tu.",
+        "submit": "Tuma rufaa",
+        "cancel": "Ghairi",
+        "sent": "Rufaa yako imetumwa.",
+        "pending": "Rufaa imepokelewa. Inasubiri ukaguzi.",
+        "upheld": "Rufaa imeamuliwa: uamuzi wa awali unabaki.",
+        "overturned": "Rufaa imeamuliwa: uamuzi ulibatilishwa.",
+        "modified": "Rufaa imeamuliwa: uamuzi ulibadilishwa.",
+        "errAlready": "Rufaa tayari imewasilishwa kwa uamuzi huu.",
+        "errFailed": "Rufaa haikuweza kutumwa. Tafadhali jaribu tena.",
+        "errInvalid": "Andika maelezo mafupi ya rufaa yako (hadi herufi 1,000)."
       }
     }
   },

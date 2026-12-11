@@ -881,6 +881,30 @@
           "back": "Retour au fil",
           "delete": "Supprimer"
         }
+      },
+      "report": {
+        "action": "Signaler la publication",
+        "title": "Signaler cette publication",
+        "intro": "Dites-nous ce qui ne va pas. L’entreprise n’est pas informée de l’identité de l’auteur du signalement.",
+        "reasons": {
+          "spam": "Spam ou publications répétées",
+          "harassment": "Harcèlement ou haine",
+          "threat": "Menaces ou violence",
+          "scam": "Arnaque ou fraude",
+          "impersonation": "Usurpation d’identité",
+          "misleading": "Informations trompeuses",
+          "illegal": "Contenu ou produits illégaux",
+          "personal_data": "Informations personnelles divulguées",
+          "unsafe_link": "Lien dangereux",
+          "other": "Autre chose"
+        },
+        "noteLabel": "Ajouter une note (facultatif)",
+        "submit": "Envoyer le signalement",
+        "cancel": "Annuler",
+        "sent": "Merci. Votre signalement a été reçu et sera examiné.",
+        "errFailed": "Le signalement n’a pas pu être envoyé. Veuillez réessayer.",
+        "errLimit": "Vous avez envoyé de nombreux signalements aujourd’hui. Veuillez réessayer demain.",
+        "errGone": "Cette publication n’est plus disponible."
       }
     },
     "surveys": {

@@ -1,4 +1,4 @@
-import { NETWORK_DRAFT_HANDLE } from '@echo-grid-feedback/shared-types';
+import { APPEAL_OUTCOMES, NETWORK_DRAFT_HANDLE } from '@echo-grid-feedback/shared-types';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
 import type { Bindings } from '../config/env';
@@ -11,6 +11,7 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
 import { NetworkPostService, type NetworkPostRow } from '../network/network-post.service';
+import { CommunityModerationService } from '../network/community-moderation.service';
 import { listNetworkModerationHistory } from '../network/network-moderation-history';
 import { isNetworkFeedEnabled } from '../network/network-flag';
 import { BusinessAssetService } from '../assets/business-asset.service';
@@ -73,6 +74,48 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
 
   const audit = (c: Context<Env>, action: string, entityId: string, details?: unknown) =>
     c.set('auditMetadata', { action, entityType: 'network_post', entityId, ...(details !== undefined ? { details } : {}) });
+
+  /**
+   * COMMUNITY-SCREEN-01F/01G: report triage and appeal review for business posts. Same gates as the rest of this router (feed flag, platform role, the
+   * `network:moderate` permission re-resolved per request). Reporter identity and post text are never returned. Reviewer separation is also a database trigger.
+   */
+  async function moderation<T>(c: Context<Env>, work: (service: CommunityModerationService) => Promise<T>): Promise<T> {
+    const handle = await open(c);
+    try { return await work(new CommunityModerationService(handle.db)); } finally { handle.release(); }
+  }
+  const handleOf = (c: Context<Env>) => {
+    const h = c.req.param('handle') ?? '';
+    if (!NETWORK_DRAFT_HANDLE.test(h)) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+    return h;
+  };
+  const auditReport = (c: Context<Env>, action: string, handle: string, details?: unknown) =>
+    c.set('auditMetadata', { action, entityType: 'network_post', entityId: handle, ...(details !== undefined ? { details } : {}) });
+
+  routes.get('/reports', requireNetworkPlatformPermission('network:moderate'), (c) =>
+    moderation(c, async (service) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await service.reportQueue()); }));
+  routes.get('/reports/:handle/rescreen', requireNetworkPlatformPermission('network:moderate'), (c) =>
+    moderation(c, async (service) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await service.rescreen(handleOf(c))); }));
+  routes.post('/reports/:handle/hide', requireNetworkPlatformPermission('network:moderate'), (c) =>
+    moderation(c, async (service) => { await service.hidePendingReview(handleOf(c), c.get('userId') as string); auditReport(c, 'network.post_hidden_pending_review', handleOf(c)); return ok(c, { hidden: true }); }));
+  routes.post('/reports/:handle/dismiss', requireNetworkPlatformPermission('network:moderate'), (c) =>
+    moderation(c, async (service) => { const r = await service.dismiss(handleOf(c), c.get('userId') as string); auditReport(c, 'network.report_dismissed', handleOf(c), r); return ok(c, r); }));
+  routes.post('/reports/:handle/confirm', requireNetworkPlatformPermission('network:moderate'), async (c) => {
+    const body = await parseJsonBody(c.req.raw, z.object({ reasonCode: z.string().max(64).optional() }).strict());
+    return moderation(c, async (service) => { const r = await service.confirm(handleOf(c), c.get('userId') as string, body.reasonCode); auditReport(c, 'network.report_confirmed', handleOf(c)); return ok(c, r); });
+  });
+
+  routes.get('/appeals', requireNetworkPlatformPermission('network:moderate'), (c) =>
+    moderation(c, async (service) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await service.appealQueue()); }));
+  routes.post('/appeals/:id/decide', requireNetworkPlatformPermission('network:moderate'), async (c) => {
+    const id = z.string().uuid().safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+    const body = await parseJsonBody(c.req.raw, z.object({ outcome: z.enum(APPEAL_OUTCOMES), reason: z.string().min(1).max(1000), replacementReasonCode: z.string().max(64).optional() }).strict());
+    return moderation(c, async (service) => {
+      const r = await service.decideAppeal(id.data, c.get('userId') as string, c.get('platformRole') === 'admin', body);
+      c.set('auditMetadata', { action: 'network.appeal_decided', entityType: 'community_appeal', entityId: id.data, details: { outcome: body.outcome } });
+      return ok(c, r);
+    });
+  });
 
   routes.get('/history', requireNetworkPlatformPermission('network:moderate'), async (c) => {
     c.header('Cache-Control', 'private, no-store');

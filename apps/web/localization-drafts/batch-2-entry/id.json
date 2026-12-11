@@ -1204,6 +1204,30 @@
             "back": "Kembali ke Feed",
             "delete": "Hapus"
           }
+        },
+        "report": {
+          "action": "Laporkan kiriman",
+          "title": "Laporkan kiriman ini",
+          "intro": "Beri tahu kami apa yang salah. Bisnis tidak diberi tahu siapa pelapornya.",
+          "reasons": {
+            "spam": "Spam atau kiriman berulang",
+            "harassment": "Pelecehan atau kebencian",
+            "threat": "Ancaman atau kekerasan",
+            "scam": "Penipuan",
+            "impersonation": "Menyamar sebagai orang lain",
+            "misleading": "Informasi menyesatkan",
+            "illegal": "Konten atau barang ilegal",
+            "personal_data": "Informasi pribadi dibagikan",
+            "unsafe_link": "Tautan tidak aman",
+            "other": "Lainnya"
+          },
+          "noteLabel": "Tambahkan catatan (opsional)",
+          "submit": "Kirim laporan",
+          "cancel": "Batal",
+          "sent": "Terima kasih. Laporan Anda telah diterima dan akan ditinjau.",
+          "errFailed": "Laporan tidak dapat dikirim. Silakan coba lagi.",
+          "errLimit": "Anda telah mengirim banyak laporan hari ini. Silakan coba lagi besok.",
+          "errGone": "Kiriman ini tidak lagi tersedia."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Beranda",
       "participation": "Partisipasi",
       "posts": "Postingan saya",
-      "insights": "Wawasan"
+      "insights": "Wawasan",
+      "notices": "Pemberitahuan"
     },
     "status": {
       "title": "Status peluncuran",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Terbitkan profil bisnis Anda sebelum mengajukan postingan.",
           "terms_not_acknowledged": "Setujui ketentuan Komunitas sebelum mengajukan."
         }
+      },
+      "states": {
+        "ready": "Siap diterbitkan",
+        "published": "Diterbitkan. Pemeriksaan otomatis lolos dan kiriman Anda sudah tayang.",
+        "targetedTitle": "Diperlukan peninjauan khusus",
+        "targetedBody": "Peninjau platform akan memeriksa kiriman ini sebelum dapat tayang.",
+        "groups": {
+          "content": "Topik, bahasa, atau gambar perlu dilihat lebih saksama.",
+          "standing": "Verifikasi atau profil bisnis Anda perlu diperhatikan.",
+          "history": "Keputusan moderasi terbaru berlaku untuk bisnis Anda.",
+          "limit": "Anda telah mencapai batas penerbitan langsung.",
+          "unknown": "Pemeriksaan yang diperlukan tidak dapat diselesaikan."
+        },
+        "correction": "Perlu perbaikan. Perbaiki butir yang ditandai, lalu kirim lagi.",
+        "unavailable": "Penerbitan sedang tidak tersedia. Draf Anda tersimpan.",
+        "ineligible": "Bisnis Anda belum dapat mengirim kiriman.",
+        "terms": "Pengakuan atas Standar Komunitas diperlukan sebelum penerbitan langsung."
+      }
+    },
+    "moderation": {
+      "title": "Pemberitahuan moderasi",
+      "description": "Keputusan tentang kiriman Anda, beserta alasan dan cara mengajukan banding.",
+      "empty": "Tidak ada pemberitahuan moderasi.",
+      "unavailable": "Pemberitahuan tidak dapat dimuat saat ini.",
+      "responsibility": {
+        "title": "Tanggung jawab Anda dan hak kami",
+        "users": "Anda bertanggung jawab atas konten yang Anda terbitkan dan wajib mematuhi Standar Komunitas Tentaship.",
+        "rights": "Tentaship berhak mengambil langkah yang sesuai untuk membatasi atau menghapus konten dan menegakkan Standar Komunitasnya, sesuai hukum yang berlaku."
+      },
+      "kinds": {
+        "rejection": "Kiriman tidak disetujui",
+        "post_removal": "Kiriman dihapus",
+        "level_change": "Perubahan tingkat penerbitan Anda",
+        "appeal_outcome": "Keputusan banding",
+        "reinstatement": "Pemulihan"
+      },
+      "effects": {
+        "revision_rejected": "Versi ini tidak disetujui dan tidak diterbitkan.",
+        "post_removed": "Kiriman diturunkan.",
+        "level_1": "Kiriman Anda kini ditinjau oleh seseorang sebelum diterbitkan.",
+        "level_2": "Penerbitan dihentikan sementara untuk bisnis Anda.",
+        "appeal_upheld": "Keputusan awal tetap berlaku.",
+        "appeal_overturned": "Keputusan dibatalkan.",
+        "appeal_overturned_post_restored": "Keputusan dibatalkan dan kiriman kembali tayang.",
+        "appeal_modified": "Keputusan diubah.",
+        "severity_modified": "Keputusan diubah setelah banding Anda."
+      },
+      "fields": {
+        "action": "Tindakan yang diambil",
+        "rule": "Aturan yang diterapkan",
+        "statement": "Pernyataan alasan",
+        "date": "Tanggal",
+        "automatedYes": "Pemeriksaan otomatis ikut berperan. Seseorang membuat keputusannya.",
+        "automatedNo": "Seseorang membuat keputusan ini. Pemeriksaan otomatis tidak berperan."
+      },
+      "appeal": {
+        "available": "Anda dapat mengajukan banding atas keputusan ini hingga {date}.",
+        "expired": "Masa banding telah berakhir.",
+        "notAvailable": "Keputusan ini tidak dapat dibanding.",
+        "open": "Ajukan banding atas keputusan ini",
+        "statementLabel": "Mengapa Anda tidak setuju?",
+        "help": "Seseorang yang tidak terlibat dalam keputusan pertama meninjau banding Anda. Anda hanya dapat mengajukan banding sekali.",
+        "submit": "Kirim banding",
+        "cancel": "Batal",
+        "sent": "Banding Anda telah dikirim.",
+        "pending": "Banding diterima. Menunggu peninjauan.",
+        "upheld": "Banding diputuskan: keputusan awal tetap berlaku.",
+        "overturned": "Banding diputuskan: keputusan dibatalkan.",
+        "modified": "Banding diputuskan: keputusan diubah.",
+        "errAlready": "Banding untuk keputusan ini sudah diajukan.",
+        "errFailed": "Banding tidak dapat dikirim. Silakan coba lagi.",
+        "errInvalid": "Tulis pernyataan singkat yang menjelaskan banding Anda (maksimal 1.000 karakter)."
       }
     }
   },

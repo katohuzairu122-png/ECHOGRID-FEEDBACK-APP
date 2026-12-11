@@ -151,6 +151,10 @@ describe.skipIf(!databaseUrl)('community direct publication (real HTTP, real Pos
     const d = await decisionFor((await rev(handle)).id);
     expect(d).toMatchObject({ outcome: 'route_to_review', bundle_id: null });
     expect(d.reasons).toContain('policy_inactive');
+    // COMMUNITY-SCREEN-WEB-01: the author's view carries the server's decision (codes only) so the screen can show it without deciding anything
+    const view = await call({ path: `/${handle}`, ...own('A') });
+    expect(view.data.publication).toEqual({ outcome: 'route_to_review', reasons: expect.arrayContaining(['policy_inactive']) });
+    expect(JSON.stringify(view.data.publication)).not.toContain(tag);
   });
 
   /* ---------- the happy path and each rule failing alone ---------- */

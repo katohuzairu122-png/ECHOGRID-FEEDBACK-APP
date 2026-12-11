@@ -881,6 +881,30 @@
           "back": "Volver al Feed",
           "delete": "Eliminar"
         }
+      },
+      "report": {
+        "action": "Denunciar publicación",
+        "title": "Denunciar esta publicación",
+        "intro": "Cuéntanos qué ocurre. El negocio no sabrá quién lo denunció.",
+        "reasons": {
+          "spam": "Spam o publicaciones repetidas",
+          "harassment": "Acoso u odio",
+          "threat": "Amenazas o violencia",
+          "scam": "Estafa o fraude",
+          "impersonation": "Suplantación de identidad",
+          "misleading": "Información engañosa",
+          "illegal": "Contenido o productos ilegales",
+          "personal_data": "Información personal compartida",
+          "unsafe_link": "Enlace no seguro",
+          "other": "Otro motivo"
+        },
+        "noteLabel": "Añade una nota (opcional)",
+        "submit": "Enviar denuncia",
+        "cancel": "Cancelar",
+        "sent": "Gracias. Tu denuncia se recibió y será revisada.",
+        "errFailed": "No se pudo enviar la denuncia. Inténtalo de nuevo.",
+        "errLimit": "Has enviado muchas denuncias hoy. Inténtalo de nuevo mañana.",
+        "errGone": "Esta publicación ya no está disponible."
       }
     },
     "surveys": {

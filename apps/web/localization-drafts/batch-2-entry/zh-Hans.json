@@ -1204,6 +1204,30 @@
             "back": "返回动态",
             "delete": "删除"
           }
+        },
+        "report": {
+          "action": "举报帖子",
+          "title": "举报此帖子",
+          "intro": "请告诉我们问题所在。商家不会知道是谁举报的。",
+          "reasons": {
+            "spam": "垃圾信息或重复发帖",
+            "harassment": "骚扰或仇恨",
+            "threat": "威胁或暴力",
+            "scam": "诈骗或欺诈",
+            "impersonation": "冒充他人",
+            "misleading": "误导性信息",
+            "illegal": "违法内容或商品",
+            "personal_data": "泄露个人信息",
+            "unsafe_link": "不安全的链接",
+            "other": "其他"
+          },
+          "noteLabel": "添加备注(可选)",
+          "submit": "提交举报",
+          "cancel": "取消",
+          "sent": "谢谢。我们已收到您的举报,并将进行审核。",
+          "errFailed": "无法提交举报,请重试。",
+          "errLimit": "您今天已提交多份举报,请明天再试。",
+          "errGone": "此帖子已不可用。"
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "首页",
       "participation": "参与情况",
       "posts": "我的帖子",
-      "insights": "数据洞察"
+      "insights": "数据洞察",
+      "notices": "通知"
     },
     "status": {
       "title": "开放状态",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "提交帖子前，请先发布您的企业资料。",
           "terms_not_acknowledged": "提交前请先确认社区条款。"
         }
+      },
+      "states": {
+        "ready": "可以发布",
+        "published": "已发布。自动检查已通过,您的帖子已上线。",
+        "targetedTitle": "需要针对性审核",
+        "targetedBody": "平台审核员会先检查这条帖子,之后才能上线。",
+        "groups": {
+          "content": "主题、语言或图片需要更仔细地查看。",
+          "standing": "您企业的验证或资料需要处理。",
+          "history": "最近的一项审核决定适用于您的企业。",
+          "limit": "您已达到直接发布的上限。",
+          "unknown": "无法完成一项必要的检查。"
+        },
+        "correction": "需要修改。请修正标出的项目,然后重新提交。",
+        "unavailable": "目前无法发布。您的草稿已保存。",
+        "ineligible": "您的企业目前还不能提交帖子。",
+        "terms": "直接发布前需要确认社区准则。"
+      }
+    },
+    "moderation": {
+      "title": "审核通知",
+      "description": "有关您帖子的决定,包括理由和申诉方式。",
+      "empty": "没有审核通知。",
+      "unavailable": "目前无法加载通知。",
+      "responsibility": {
+        "title": "您的责任与我们的权利",
+        "users": "您对自己发布的内容负责,并且必须遵守 Tentaship 的社区准则。",
+        "rights": "Tentaship 保留在适用法律允许的范围内限制或删除内容并执行其社区准则的适当权利。"
+      },
+      "kinds": {
+        "rejection": "帖子未获批准",
+        "post_removal": "帖子已删除",
+        "level_change": "您的发布级别发生变化",
+        "appeal_outcome": "申诉决定",
+        "reinstatement": "恢复"
+      },
+      "effects": {
+        "revision_rejected": "此版本未获批准,也未发布。",
+        "post_removed": "该帖子已被撤下。",
+        "level_1": "您的帖子现在会在发布前由专人审核。",
+        "level_2": "您企业的发布功能已暂停。",
+        "appeal_upheld": "维持原决定。",
+        "appeal_overturned": "该决定已被撤销。",
+        "appeal_overturned_post_restored": "该决定已撤销,帖子重新上线。",
+        "appeal_modified": "该决定已被更改。",
+        "severity_modified": "该决定在您申诉后已被更改。"
+      },
+      "fields": {
+        "action": "采取的措施",
+        "rule": "适用的规则",
+        "statement": "理由说明",
+        "date": "日期",
+        "automatedYes": "自动检查提供了参考。决定由人工作出。",
+        "automatedNo": "此决定由人工作出,未使用自动检查。"
+      },
+      "appeal": {
+        "available": "您可在 {date} 前对此决定提出申诉。",
+        "expired": "申诉期限已结束。",
+        "notAvailable": "此决定不可申诉。",
+        "open": "对此决定提出申诉",
+        "statementLabel": "您为何不同意?",
+        "help": "未参与首次决定的人员会审查您的申诉。您只能申诉一次。",
+        "submit": "提交申诉",
+        "cancel": "取消",
+        "sent": "您的申诉已提交。",
+        "pending": "已收到申诉,正在等待审查。",
+        "upheld": "申诉已裁定:维持原决定。",
+        "overturned": "申诉已裁定:决定已撤销。",
+        "modified": "申诉已裁定:决定已更改。",
+        "errAlready": "此决定已提出过申诉。",
+        "errFailed": "无法提交申诉,请重试。",
+        "errInvalid": "请简要说明您的申诉理由(最多 1000 字)。"
       }
     }
   },

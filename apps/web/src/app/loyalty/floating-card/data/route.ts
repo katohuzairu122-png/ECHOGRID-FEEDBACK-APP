@@ -38,10 +38,15 @@ export async function GET(request: Request) {
   if (expected !== null && expected !== scope) return result(401);
   if (showQr && expected === null) return result(400);
   async function fetchCustomer<T>(path: string) {
-    return parseEnvelope<T>(await fetch(`${API_BASE_URL}/api/v1/loyalty/me${path}`, {
+    const response = await fetch(`${API_BASE_URL}/api/v1/loyalty/me${path}`, {
       headers: { Authorization: `Bearer ${token}` },
-      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(6000),
-    }));
+      cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(6000),
+    });
+    // Workers supports manual redirects; never forward a customer bearer to a redirect target.
+    if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {
+      throw new Error('Unexpected loyalty API redirect.');
+    }
+    return parseEnvelope<T>(response);
   }
   try {
     const wallet = await fetchCustomer<CustomerRewardWalletDto>(`/reward-wallet?offset=${offset}`);

@@ -20,6 +20,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
     { href: '/dashboard/community/participation', label: t('tabs.participation') },
     { href: '/dashboard/community/posts', label: t('tabs.posts') },
     { href: '/dashboard/community/insights', label: t('tabs.insights') },
+    { href: '/dashboard/community/notices', label: t('tabs.notices') },
   ];
   return (
     <div className={styles.overview} data-testid="community-hub">

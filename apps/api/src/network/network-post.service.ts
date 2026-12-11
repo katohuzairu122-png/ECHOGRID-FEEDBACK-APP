@@ -6,7 +6,7 @@ import {
   type NetworkReasonCode,
 } from '../db/schema/network-posts';
 import { AppError } from '../lib/errors';
-import { CommunityPublicationService } from './community-publication.service';
+import { CommunityModerationService } from './community-moderation.service';
 import {
   computeContentDigest, isNetworkReasonCode, newNetworkHandle, normalizeNetworkContent,
   NetworkContentError, type NetworkContentInput,
@@ -134,8 +134,10 @@ export class NetworkPostService {
       }).where(eq(networkPostRevisions.id, revisionId)).returning();
       // COMMUNITY-SCREEN-01E: a business rejection is evidence in the append-only enforcement ledger (same transaction). It changes no state by itself.
       if (post.contentClass === 'business' && post.businessId) {
-        await new CommunityPublicationService(tx as unknown as Database, { enabled: false })
-          .record({ businessId: post.businessId, kind: 'pre_publication_rejection', reasonCode, postId: post.id, revisionId, recordedBy: reviewerId });
+        await CommunityModerationService.recordWithNotice(tx, {
+          businessId: post.businessId, kind: 'pre_publication_rejection', reasonCode, postId: post.id, revisionId, recordedBy: reviewerId,
+          noticeKind: 'rejection', effectCode: 'revision_rejected',
+        });
       }
       return row!;
     });
@@ -150,8 +152,10 @@ export class NetworkPostService {
       const [row] = await tx.update(networkPosts).set({ state: 'suspended', stateChangedAt: sql`now()`, pinned: false }).where(eq(networkPosts.id, postId)).returning();
       // COMMUNITY-SCREEN-01E: removing a published business post is an enforcement event (append-only ledger, same transaction).
       if (post.contentClass === 'business' && post.businessId) {
-        await new CommunityPublicationService(tx as unknown as Database, { enabled: false })
-          .record({ businessId: post.businessId, kind: 'post_removal', reasonCode, postId, revisionId: post.liveRevisionId, recordedBy: moderatorId });
+        await CommunityModerationService.recordWithNotice(tx, {
+          businessId: post.businessId, kind: 'post_removal', reasonCode, postId, revisionId: post.liveRevisionId, recordedBy: moderatorId,
+          noticeKind: 'post_removal', effectCode: 'post_removed',
+        });
       }
       return row!;
     });

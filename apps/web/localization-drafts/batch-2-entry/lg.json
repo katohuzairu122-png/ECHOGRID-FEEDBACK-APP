@@ -1204,6 +1204,30 @@
             "back": "Ddayo ku Feed",
             "delete": "Ggyawo"
           }
+        },
+        "report": {
+          "action": "Okuloopa ekiwandiiko",
+          "title": "Loopa ekiwandiiko kino",
+          "intro": "Tutegeeze ekikyamu. Ekibiina tekimanyibwa oyo aloopye.",
+          "reasons": {
+            "spam": "Spam oba ebiwandiiko ebiddirira",
+            "harassment": "Okunyigiriza oba obukyayi",
+            "threat": "Okutiisatiisa oba effujjo",
+            "scam": "Okulyazaamaanya",
+            "impersonation": "Okwefuula omuntu omulala",
+            "misleading": "Amawulire agabuzaabuza",
+            "illegal": "Ebintu oba ebikozesebwa ebimenya amateeka",
+            "personal_data": "Amawulire g’obwannannyini gaayisiddwa",
+            "unsafe_link": "Ekiyungo ekitali kitebenkevu",
+            "other": "Ekirala"
+          },
+          "noteLabel": "Ssaamu ekiwandiiko (si kya buwaze)",
+          "submit": "Weereza alipoota",
+          "cancel": "Sazaamu",
+          "sent": "Webale. Alipoota yo ewereddwa era ejja kukeberebwa.",
+          "errFailed": "Alipoota teyasobose kuweerezebwa. Gezaako nate.",
+          "errLimit": "Olabye alipoota nnyingi leero. Gezaako nate enkya.",
+          "errGone": "Ekiwandiiko kino tekikyaliwo."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Awatandikirwa",
       "participation": "Okwetaba",
       "posts": "Ebiwandiiko byange",
-      "insights": "Okwekenneenya"
+      "insights": "Okwekenneenya",
+      "notices": "Ebikulaga"
     },
     "status": {
       "title": "Embeera y'okuggulawo",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Fulumya pulofayiro ya bizinensi yo nga tonnasindika kiwandiiko.",
           "terms_not_acknowledged": "Kkiriza Amateeka g'Ekitundu nga tonnasindika."
         }
+      },
+      "states": {
+        "ready": "Kyetegefu okufulumizibwa",
+        "published": "Ekiwandiiko kifulumiziddwa. Okukebera okw’obwengula kuyise era ekiwandiiko kyo kiri ku mukutu.",
+        "targetedTitle": "Okukebera okw’enjawulo kwetaagisa",
+        "targetedBody": "Omukebereza w’omukutu alikebera ekiwandiiko kino nga tekinnaba kufulumizibwa.",
+        "groups": {
+          "content": "Ensonga, olulimi oba ekifaananyi bye byetaaga okwekebejjebwa ennyo.",
+          "standing": "Okukakasa oba profile y’ekibiina kyo byetaaga okufaako.",
+          "history": "Okusalawo kw’okulabirira okwa gyegyeyo kukwata ku kibiina kyo.",
+          "limit": "Ofunye ekkomo ly’okufulumya butereevu.",
+          "unknown": "Okukebera okwetaagisa tekuyinzise kuggwa."
+        },
+        "correction": "Okutereeza kwetaagisa. Tereeza ebiraga, olwo owe nate.",
+        "unavailable": "Okufulumya tekunnabaawo kati. Ekiwandiiko kyo ekisookerwako kitereddwa.",
+        "ineligible": "Ekibiina kyo tekinnaba kuwaayo bitundu.",
+        "terms": "Okukkiriza Amateeka g’Ekibiina kwetaagisa nga tonnafulumya butereevu."
+      }
+    },
+    "moderation": {
+      "title": "Ebikulaga eby’okulabirira",
+      "description": "Okusalawo ku bitundu byo, n’ensonga n’engeri y’okujulira.",
+      "empty": "Tewali bikulaga bya kulabirira.",
+      "unavailable": "Ebikulaga tebisobola kuggulwa kati.",
+      "responsibility": {
+        "title": "Obuvunaanyizibwa bwo n’eddembe lyaffe",
+        "users": "Obuvunaanyizibwa ku bikwata ku byofulumya buli bwo era olina okugoberera Amateeka g’Ekibiina aga Tentaship.",
+        "rights": "Tentaship erina eddembe erisaanidde okukugira oba okuggyawo ebikwata n’okussa mu nkola Amateeka gaayo ag’Ekibiina, nga bwe kiri mu mateeka agakwata."
+      },
+      "kinds": {
+        "rejection": "Ekiwandiiko tekyakkirizibwa",
+        "post_removal": "Ekiwandiiko kiggyiddwawo",
+        "level_change": "Enkyukakyuka mu mutendera gwo ogw’okufulumya",
+        "appeal_outcome": "Okusalawo ku kujulira",
+        "reinstatement": "Okuzzaawo"
+      },
+      "effects": {
+        "revision_rejected": "Enkyusa eno tekyakkirizibwa era tekyafulumizibwa.",
+        "post_removed": "Ekiwandiiko kiggyiddwawo.",
+        "level_1": "Ebitundu byo kati bikeberebwa omuntu nga tebinnafulumizibwa.",
+        "level_2": "Okufulumya kuyimirizibwa ku kibiina kyo.",
+        "appeal_upheld": "Okusalawo okusooka kusigaddewo.",
+        "appeal_overturned": "Okusalawo kukyusiddwa.",
+        "appeal_overturned_post_restored": "Okusalawo kukyusiddwa era ekiwandiiko kiri ku mukutu nate.",
+        "appeal_modified": "Okusalawo kukyusiddwa.",
+        "severity_modified": "Okusalawo kukyusiddwa oluvannyuma lw’okujulira kwo."
+      },
+      "fields": {
+        "action": "Ekikoleddwa",
+        "rule": "Etteeka eryakozesebwa",
+        "statement": "Ennyonyola y’ensonga",
+        "date": "Ennaku z’omwezi",
+        "automatedYes": "Okukebera okw’obwengula kwayambye. Omuntu y’yasalawo.",
+        "automatedNo": "Omuntu y’yasalawo kino. Okukebera okw’obwengula tekwayambye."
+      },
+      "appeal": {
+        "available": "Osobola okujulira okusalawo kuno okutuuka ku {date}.",
+        "expired": "Ekiseera ky’okujulira kiweddeko.",
+        "notAvailable": "Okusalawo kuno tekusobola kujulirwa.",
+        "open": "Julira okusalawo kuno",
+        "statementLabel": "Lwaki tokkiriziganya?",
+        "help": "Omuntu atabaddeko mu kusalawo okusooka y’akebera okujulira kwo. Osobola okujulira omulundi gumu gwokka.",
+        "submit": "Weereza okujulira",
+        "cancel": "Sazaamu",
+        "sent": "Okujulira kwo kuweerezeddwa.",
+        "pending": "Okujulira kuweereddwa. Kulindiridde okukeberebwa.",
+        "upheld": "Okujulira kusaliddwawo: okusalawo okusooka kusigaddewo.",
+        "overturned": "Okujulira kusaliddwawo: okusalawo kukyusiddwa.",
+        "modified": "Okujulira kusaliddwawo: okusalawo kukyusiddwa.",
+        "errAlready": "Okujulira kumaze okuteekebwawo ku kusalawo kuno.",
+        "errFailed": "Okujulira tekusobodde kuweerezebwa. Gezaako nate.",
+        "errInvalid": "Wandiika ennyonyola ennyimpi ku kujulira kwo (okutuuka ku nnukuta 1,000)."
       }
     }
   },

@@ -1204,6 +1204,30 @@
             "back": "Akışa dön",
             "delete": "Sil"
           }
+        },
+        "report": {
+          "action": "Gönderiyi bildir",
+          "title": "Bu gönderiyi bildir",
+          "intro": "Neyin yanlış olduğunu bize söyleyin. İşletmeye bildirimi kimin yaptığı söylenmez.",
+          "reasons": {
+            "spam": "Spam veya tekrarlanan gönderiler",
+            "harassment": "Taciz veya nefret",
+            "threat": "Tehdit veya şiddet",
+            "scam": "Dolandırıcılık",
+            "impersonation": "Başkasının kimliğine bürünme",
+            "misleading": "Yanıltıcı bilgi",
+            "illegal": "Yasa dışı içerik veya ürün",
+            "personal_data": "Kişisel bilgiler paylaşılmış",
+            "unsafe_link": "Güvenli olmayan bağlantı",
+            "other": "Başka bir şey"
+          },
+          "noteLabel": "Not ekleyin (isteğe bağlı)",
+          "submit": "Bildirimi gönder",
+          "cancel": "İptal",
+          "sent": "Teşekkürler. Bildiriminiz alındı ve incelenecek.",
+          "errFailed": "Bildirim gönderilemedi. Lütfen tekrar deneyin.",
+          "errLimit": "Bugün çok sayıda bildirim gönderdiniz. Lütfen yarın tekrar deneyin.",
+          "errGone": "Bu gönderi artık mevcut değil."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Ana sayfa",
       "participation": "Katılım",
       "posts": "Gönderilerim",
-      "insights": "Analizler"
+      "insights": "Analizler",
+      "notices": "Bildirimler"
     },
     "status": {
       "title": "Kullanıma açılma durumu",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Gönderi göndermeden önce işletme profilinizi yayımlayın.",
           "terms_not_acknowledged": "Göndermeden önce Topluluk koşullarını onaylayın."
         }
+      },
+      "states": {
+        "ready": "Yayınlamaya hazır",
+        "published": "Yayınlandı. Otomatik kontroller geçti ve gönderiniz yayında.",
+        "targetedTitle": "Hedefli inceleme gerekiyor",
+        "targetedBody": "Bir platform inceleyicisi, bu gönderi yayına girmeden önce onu kontrol edecek.",
+        "groups": {
+          "content": "Konu, dil veya görsel daha yakından incelenmeli.",
+          "standing": "Şirketinizin doğrulaması veya profili dikkat gerektiriyor.",
+          "history": "İşletmenizi ilgilendiren yakın tarihli bir moderasyon kararı var.",
+          "limit": "Doğrudan yayın sınırına ulaştınız.",
+          "unknown": "Gerekli bir kontrol tamamlanamadı."
+        },
+        "correction": "Düzeltme gerekiyor. Vurgulanan öğeleri düzeltin, sonra yeniden gönderin.",
+        "unavailable": "Yayınlama şu anda kullanılamıyor. Taslağınız kaydedildi.",
+        "ineligible": "İşletmeniz henüz gönderi paylaşamaz.",
+        "terms": "Doğrudan yayından önce Topluluk Standartlarının onaylanması gerekir."
+      }
+    },
+    "moderation": {
+      "title": "Moderasyon bildirimleri",
+      "description": "Gönderilerinizle ilgili kararlar, gerekçeler ve itiraz yolu.",
+      "empty": "Moderasyon bildirimi yok.",
+      "unavailable": "Bildirimler şu anda yüklenemiyor.",
+      "responsibility": {
+        "title": "Sorumluluğunuz ve haklarımız",
+        "users": "Yayımladığınız içerikten siz sorumlusunuz ve Tentaship Topluluk Standartlarına uymalısınız.",
+        "rights": "Tentaship, geçerli yasalar çerçevesinde içeriği kısıtlama veya kaldırma ve Topluluk Standartlarını uygulama konusunda uygun haklarını saklı tutar."
+      },
+      "kinds": {
+        "rejection": "Gönderi onaylanmadı",
+        "post_removal": "Gönderi kaldırıldı",
+        "level_change": "Yayın düzeyinizde değişiklik",
+        "appeal_outcome": "İtiraz kararı",
+        "reinstatement": "Yeniden etkinleştirme"
+      },
+      "effects": {
+        "revision_rejected": "Bu sürüm onaylanmadı ve yayımlanmadı.",
+        "post_removed": "Gönderi kaldırıldı.",
+        "level_1": "Gönderileriniz artık yayımlanmadan önce bir kişi tarafından inceleniyor.",
+        "level_2": "İşletmeniz için yayın askıya alındı.",
+        "appeal_upheld": "Asıl karar geçerli kalıyor.",
+        "appeal_overturned": "Karar geri alındı.",
+        "appeal_overturned_post_restored": "Karar geri alındı ve gönderi yeniden yayında.",
+        "appeal_modified": "Karar değiştirildi.",
+        "severity_modified": "Karar itirazınızın ardından değiştirildi."
+      },
+      "fields": {
+        "action": "Alınan işlem",
+        "rule": "Uygulanan kural",
+        "statement": "Gerekçe beyanı",
+        "date": "Tarih",
+        "automatedYes": "Otomatik kontroller katkıda bulundu. Kararı bir kişi verdi.",
+        "automatedNo": "Bu kararı bir kişi verdi. Otomatik kontroller katkıda bulunmadı."
+      },
+      "appeal": {
+        "available": "Bu karara {date} tarihine kadar itiraz edebilirsiniz.",
+        "expired": "İtiraz süresi sona erdi.",
+        "notAvailable": "Bu karara itiraz edilemez.",
+        "open": "Bu karara itiraz et",
+        "statementLabel": "Neden katılmıyorsunuz?",
+        "help": "İlk karara katılmamış bir kişi itirazınızı inceler. Yalnızca bir kez itiraz edebilirsiniz.",
+        "submit": "İtirazı gönder",
+        "cancel": "İptal",
+        "sent": "İtirazınız gönderildi.",
+        "pending": "İtiraz alındı. İnceleme bekliyor.",
+        "upheld": "İtiraz karara bağlandı: asıl karar geçerli kalıyor.",
+        "overturned": "İtiraz karara bağlandı: karar geri alındı.",
+        "modified": "İtiraz karara bağlandı: karar değiştirildi.",
+        "errAlready": "Bu karar için zaten bir itiraz yapılmış.",
+        "errFailed": "İtiraz gönderilemedi. Lütfen tekrar deneyin.",
+        "errInvalid": "İtirazınızı açıklayan kısa bir metin yazın (en fazla 1.000 karakter)."
       }
     }
   },

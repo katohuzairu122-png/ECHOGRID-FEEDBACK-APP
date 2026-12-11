@@ -333,9 +333,9 @@ Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_
 | SCREEN-01C | Live checklist, progress, preview and corrections in My Posts (manual approval unchanged) (`COMMUNITY_SCREEN_01C_LIVE_CHECKLIST.md`) | accepted (Owner directive 2026-12-11); implemented; tested (local web suite, real-server browser acceptance incl. Arabic/RTL, Night and Day, control closed); CI verified (25/25 on 39597846); PR #853; not merged at time of writing |
 | SCREEN-01D | Content Policy and Eligibility Specification (Owner naming, 2026-12-11): policy, eligibility, enforcement and appeals, architecture amendment proposal, dependencies (`COMMUNITY_SCREEN_01D_DEPENDENCIES_AND_ACCEPTANCE.md`). The earlier 01D engineering scope (risk tiers, fail-safe, escalation-only assessment) moves to SCREEN-01E items E-3 and E-4 | implemented (documentation only); draft PR; not accepted |
 | SCREEN-01E | Direct-publication path, trigger migration, idempotency, independent control (off) | implemented and tested locally (see the SCREEN-01E section); CI pending on the draft PR; not merged; migration 0160 not applied to any shared database; control `COMMUNITY_DIRECT_PUBLICATION_ENABLED` not activated; web copy item E-7 deferred |
-| SCREEN-01F | Reports on business posts, reassessment, suspension | not started |
-| SCREEN-01G | Appeals and administrator policy/enforcement console | not started |
-| SCREEN-01H | Browser and regression acceptance in a disposable environment | not started |
+| SCREEN-01F | Reports on business posts, reassessment, suspension | implemented; tested; CI verified; merged (#856, squash `0b9c2e4d`). Not deployed, not activated; migrations 0160 and 0161 not applied to any shared database |
+| SCREEN-01G | Appeals and administrator policy/enforcement console | implemented; tested; CI verified; merged (#856). Not deployed, not activated |
+| SCREEN-01H | Browser and regression acceptance in a disposable environment | implemented (API integration and regression only); tested; CI verified; merged (#856). Browser acceptance of the web screens: see COMMUNITY-SCREEN-WEB-01 |
 
 ## SCREEN-01B closure and SCREEN-01C readiness (Owner directive, validation and release preparation only)
 
@@ -389,8 +389,34 @@ Closure document: `COMMUNITY_SCREEN_01E_DIRECT_PUBLICATION_BUILD.md`. Rollback e
 | SCR-01E-E6 | Terms acknowledgement record and validator (SCR-D8), enforcement off | implemented; tested locally; no route, no screen; terms not approved or published |
 | SCR-01E-E7 | UI copy conditional on the real outcome | PARTIALLY COMPLETE: the existing screens already show the real server outcome (live or awaiting review) and an aborted correction maps to the existing validation message; the static sentences that say every post is reviewed are unchanged (accurate while the control is off); rewording needs Owner-approved copy in 12 languages (follow-up SCREEN-01E-W) |
 | SCR-01E-W | Web copy for direct publication (intro, footnote, post-submit message), 12-language drafts and i18n gate update | not started; not authorized; needs Owner-approved wording |
-| SCR-01E-CI | Hosted CI on the draft PR | not run at the time of writing |
+| SCR-01E-CI | Hosted CI on the draft PR | CI verified (29/29 on head 0456b526); merged by the Owner (#855). Not deployed, not activated |
+| SCR-01F-1 | Reports on business posts: `business_post_reports` (customer reporter, code-owned reasons, urgent/normal, duplicate collapse, per-customer daily limit, no post text, reporter never exposed), `POST /network/reports/:handle` behind the Feed and distribution controls and a verified phone | implemented; tested locally (real PostgreSQL); migration 0161 not applied to any shared database |
+| SCR-01F-2 | Moderator triage (`/platform/network` reports queue, stateless re-screen with the current policy, hide pending review for urgent reports with NO enforcement event, dismiss with restore, confirm with ledger event) | implemented; tested locally |
+| SCR-01G-1 | Statements of reasons: `community_moderation_notices` (append-only; rejection, removal, level change, appeal outcome) written in the same transaction as the ledger event by the existing reject/suspend paths and by report confirmation; business reads them at `GET /network/business-posts/notices` | implemented; tested locally; no web screen; the registered-contact channel is not built |
+| SCR-01G-2 | Appeals: `community_appeals` and `community_appeal_decisions` (append-only), one per notice, 30-day deadline (proposed; trigger enforced), reviewer separation by trigger (not the decider, filer or any approver of the post), administrator required for S1 or level 2, overturn voids the event and restores a removed post only if still live and freshly screened clean, modify records a replacement that can be appealed again | implemented; tested locally; deadline, timeframe and S1 rule are PROPOSED, not approved |
+| SCR-01G-3 | Administrator reinstatement route | NOT BUILT: the matrix says S1 clears only by explicit reinstatement and "minimum 365 days", but the ledger already expires an S1 after 365 days, so the two statements conflict. Needs an Owner ruling |
+| SCR-01F-4 | Reports by business users on other businesses' posts | NOT BUILT: only signed-in customers can report in this block. Needs authorization |
+| SCR-01F-W / 01G-W | Web screens and copy: report button, moderator triage and appeal queues, business notices and appeal form, 12-language copy, i18n gate | superseded by COMMUNITY-SCREEN-WEB-01 below (customer report button and business notices and appeal built; moderator queues NOT built) |
+| SCR-01H | Acceptance: real-PostgreSQL integration (12 tests), regression suites, rollback rehearsal | implemented; tested locally. Browser acceptance NOT RUN: no web screen exists to test |
+| SCR-01FGH-CI | Hosted CI on the batch PR | CI verified (29/29 on head `0a8f7c35`); merged by the Owner (#856, `0b9c2e4d`). Not deployed, not activated |
 
+## COMMUNITY-SCREEN-WEB-01 (Owner directive, authorized 2026-12-11; development only)
+
+Directive: web experience for direct publication (SCREEN-01E-W), reports (01F-W) and notices and appeals (01G-W) in one batch and one PR. Do not merge, deploy, activate controls, apply shared migrations, activate direct publication or publish the Community Terms. Server stays authoritative. Machine-assisted drafts are not legally approved.
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| WEB-01-1 | Dependency validation of #856 | CI verified (29/29); merged (`0b9c2e4d`) |
+| WEB-01-2 | Server-side addition: the author's post view carries the recorded publication decision as codes only (`publication`); empty and read-free while migration 0160 is absent | implemented; tested locally (real PostgreSQL); CI verified (30/30 on head `d05c8a34`); not merged |
+| WEB-01-3 | Direct-publication states in My Posts: Ready to publish, Correction required, Targeted review required (reason groups, no raw codes), Published, Publication unavailable, Terms acknowledgment required (display only; no enforcement), Business ineligible | implemented; tested locally (unit and component); CI verified (30/30 on `d05c8a34`); not merged |
+| WEB-01-4 | Customer Report Post (accessible form, ten permitted reasons, optional note, generic confirmation, rate-limit message, reporter never shown) | implemented; tested locally; CI verified (30/30 on `d05c8a34`); customer screens only; not merged |
+| WEB-01-5 | Business Notices page and tab: action taken, rule, statement of reasons, date, automated-check disclosure, appeal availability and deadline, appeal form and status; limits stay server-enforced | implemented; tested locally; CI verified (30/30 on `d05c8a34`); not merged |
+| WEB-01-6 | Responsibility notice in My Posts and Notices (Owner's exact principle; no claim that the platform has no responsibility) | implemented; tested locally; CI verified (30/30 on `d05c8a34`); not merged |
+| WEB-01-7 | Copy: 77 keys in en, fr, es, ar and the 12 draft locales (hi, ur, fil, bn, sw, lg, tr, de, pt, ru, id, zh-Hans); i18n gate pinned to 3325 keys and 39900 strings | implemented; tested locally; CI verified (30/30 on `d05c8a34`); machine-assisted drafts, NOT legally approved, NOT activated |
+| WEB-01-8 | Real-Chromium acceptance: en, fr, es, ar, Day and Night, desktop and mobile (static fixtures; the open Report form and the live appeal submission are covered by jsdom component tests, not by the browser spec) | tested locally (16 specs); CI verified (30/30 on `d05c8a34`) |
+| WEB-01-9 | Moderator triage and appeal queues in the platform console | NOT BUILT: not requested in the brief's phases; API routes exist (`/platform/network`). Needs authorization |
+| WEB-01-10 | Reinstatement route, business-user reporters, registered-contact notices | NOT BUILT: need a ruling or authorization |
+| WEB-01-CI | Hosted CI on the draft PR (#858) | CI verified (30/30 on head `d05c8a34`); not merged; not deployed; not activated |
 
 ### CUSTOMER-FLOAT-ANDROID-01 — Native Android floating customer card
 
