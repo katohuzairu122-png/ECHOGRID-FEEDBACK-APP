@@ -25,7 +25,9 @@ read -r demo_x demo_y < <(python3 - "$evidence/control.xml" <<'PY'
 import re, sys
 from xml.etree import ElementTree
 for node in ElementTree.parse(sys.argv[1]).iter('node'):
-    if node.get('text') == 'Start synthetic demo':
+    if (node.get('package') == 'com.tentaship.customerfloat'
+            and node.get('clickable') == 'true'
+            and node.get('text', '').strip().casefold() == 'start synthetic demo'):
         x, y, right, bottom = map(int, re.findall(r'\d+', node.get('bounds')))
         print((x + right)//2, (y + bottom)//2)
         break
