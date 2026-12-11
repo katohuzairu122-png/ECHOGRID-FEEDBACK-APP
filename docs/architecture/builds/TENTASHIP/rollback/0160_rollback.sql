@@ -101,8 +101,6 @@ ALTER TABLE network_post_revisions DROP COLUMN publication_decision_id;
 --> statement-breakpoint
 ALTER TABLE network_post_revisions DROP COLUMN decision_basis;
 --> statement-breakpoint
-DROP FUNCTION community_direct_decision_valid(uuid, uuid, boolean);
---> statement-breakpoint
 DROP TABLE community_publication_decisions;
 --> statement-breakpoint
 DROP TABLE community_enforcement_actions;

@@ -160,21 +160,6 @@ $$ LANGUAGE plpgsql;
 --> statement-breakpoint
 CREATE TRIGGER community_publication_decision_check_trg BEFORE INSERT ON community_publication_decisions FOR EACH ROW EXECUTE FUNCTION community_publication_decision_check();
 --> statement-breakpoint
--- The one place the direct-publication evidence is judged. Used by the revision guard (first approval) and, without the window, by the post guard.
-CREATE OR REPLACE FUNCTION community_direct_decision_valid(p_revision uuid, p_decision uuid, p_check_window boolean) RETURNS boolean AS $$
-  SELECT EXISTS (
-    SELECT 1
-      FROM community_publication_decisions d
-      JOIN network_post_revisions r ON r.id = d.revision_id
-      JOIN network_posts p ON p.id = r.post_id
-      LEFT JOIN publication_policy_bundles b ON b.id = d.bundle_id
-     WHERE d.id = p_decision AND d.revision_id = p_revision AND r.id = p_revision
-       AND d.outcome = 'publish_direct' AND d.content_digest = r.content_digest
-       AND p.content_class = 'business' AND p.business_id = d.business_id
-       AND (NOT p_check_window OR (b.state = 'active' AND now() <= d.expires_at))
-  );
-$$ LANGUAGE sql STABLE;
---> statement-breakpoint
 CREATE OR REPLACE FUNCTION network_revision_guard() RETURNS trigger LANGUAGE plpgsql AS $fn$
 BEGIN
   IF TG_OP = 'DELETE' THEN
@@ -206,7 +191,14 @@ BEGIN
     END IF;
     -- The decision basis is set once, at the moment a submitted revision is approved, and never changes.
     IF OLD.status = 'submitted' AND NEW.status = 'approved' AND NEW.decision_basis = 'direct_publication' THEN
-      IF NEW.decided_by IS NOT NULL OR NOT community_direct_decision_valid(NEW.id, NEW.publication_decision_id, true) THEN
+      IF NEW.decided_by IS NOT NULL OR NOT EXISTS (
+      SELECT 1 FROM community_publication_decisions d
+        JOIN network_post_revisions r ON r.id = d.revision_id
+        JOIN network_posts p ON p.id = r.post_id
+        LEFT JOIN publication_policy_bundles b ON b.id = d.bundle_id
+       WHERE d.id = NEW.publication_decision_id AND d.revision_id = NEW.id AND r.id = NEW.id
+         AND d.outcome = 'publish_direct' AND d.content_digest = r.content_digest
+         AND p.content_class = 'business' AND p.business_id = d.business_id AND b.state = 'active' AND now() <= d.expires_at) THEN
         RAISE EXCEPTION 'direct publication needs a current publish_direct decision for this exact revision' USING ERRCODE = 'integrity_constraint_violation';
       END IF;
     ELSIF NEW.decision_basis IS DISTINCT FROM OLD.decision_basis OR NEW.publication_decision_id IS DISTINCT FROM OLD.publication_decision_id THEN
@@ -251,8 +243,18 @@ BEGIN
       -- First publication needs the decision to be current (inside its window, bundle still active). Lifting a suspension of the SAME live revision needs only that the
       -- binding is intact, so a moderator's lift is never blocked by the window; it is still a human act.
       IF NEW.content_class = 'business' AND rev.decision_basis = 'direct_publication' AND rev.decided_by IS NULL THEN
-        direct_ok := community_direct_decision_valid(rev.id, rev.publication_decision_id,
-          NOT (OLD.state = 'suspended' AND OLD.live_revision_id IS NOT DISTINCT FROM NEW.live_revision_id));
+        -- the validity window and the active bundle are required unless this is a lift of the same live revision
+        direct_ok := EXISTS (
+      SELECT 1 FROM community_publication_decisions d
+        JOIN network_post_revisions r ON r.id = d.revision_id
+        JOIN network_posts p ON p.id = r.post_id
+        LEFT JOIN publication_policy_bundles b ON b.id = d.bundle_id
+       WHERE d.id = rev.publication_decision_id AND d.revision_id = rev.id AND r.id = rev.id
+         AND d.outcome = 'publish_direct' AND d.content_digest = r.content_digest
+         AND p.content_class = 'business' AND p.business_id = d.business_id )
+          AND (( OLD.state = 'suspended' AND OLD.live_revision_id IS NOT DISTINCT FROM NEW.live_revision_id)
+               OR EXISTS (SELECT 1 FROM community_publication_decisions d2 JOIN publication_policy_bundles b2 ON b2.id = d2.bundle_id
+                           WHERE d2.id = rev.publication_decision_id AND b2.state = 'active' AND now() <= d2.expires_at));
       END IF;
       IF NOT direct_ok THEN
         IF NEW.content_class = 'official' THEN

@@ -22,7 +22,7 @@ submit (business route)
          decision row (append-only, snapshot, hash, expires_at)
          publish_direct only: revision approved (decision_basis=direct_publication, decided_by NULL), post published
   DB guards (migration 0160), independent of the service:
-       network_revision_guard   approval by decision needs community_direct_decision_valid(revision, decision, window)
+       network_revision_guard   approval by decision needs a matching publish_direct decision (inline check, inside its window, bundle active)
        network_post_guard       second evidence path, business posts only; official posts keep two approvers
 ```
 
