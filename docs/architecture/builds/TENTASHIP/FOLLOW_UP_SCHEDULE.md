@@ -414,6 +414,17 @@ Directive: web experience for direct publication (SCREEN-01E-W), reports (01F-W)
 | WEB-01-6 | Responsibility notice in My Posts and Notices (Owner's exact principle; no claim that the platform has no responsibility) | implemented; tested locally; CI verified (30/30 on `d05c8a34`); not merged |
 | WEB-01-7 | Copy: 77 keys in en, fr, es, ar and the 12 draft locales (hi, ur, fil, bn, sw, lg, tr, de, pt, ru, id, zh-Hans); i18n gate pinned to 3325 keys and 39900 strings | implemented; tested locally; CI verified (30/30 on `d05c8a34`); machine-assisted drafts, NOT legally approved, NOT activated |
 | WEB-01-8 | Real-Chromium acceptance: en, fr, es, ar, Day and Night, desktop and mobile (static fixtures; the open Report form and the live appeal submission are covered by jsdom component tests, not by the browser spec) | tested locally (16 specs); CI verified (30/30 on `d05c8a34`) |
-| WEB-01-9 | Moderator triage and appeal queues in the platform console | NOT BUILT: not requested in the brief's phases; API routes exist (`/platform/network`). Needs authorization |
+| WEB-01-9 | Moderator triage and appeal queues in the platform console | superseded by COMMUNITY-SCREEN-WEB-02 below |
 | WEB-01-10 | Reinstatement route, business-user reporters, registered-contact notices | NOT BUILT: need a ruling or authorization |
 | WEB-01-CI | Hosted CI on the draft PR (#858) | CI verified (30/30 on head `d05c8a34`); not merged; not deployed; not activated |
+
+## COMMUNITY-SCREEN-WEB-02 (Owner authorization 2026-12-11; development only)
+
+Authorization: "Authorize COMMUNITY-SCREEN-WEB-02". Scope as proposed in the WEB-01 report: the English-only platform moderator queues for reports and appeals on business posts. Stacked on the WEB-01 branch (#858). No API change. Do not merge, deploy, activate or apply migrations.
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| WEB-02-1 | Reports queue (`/platform/network-moderation/reports`): urgent first, reasons, counts, re-screen with the current policy, hide pending review (urgent only, no enforcement recorded), dismiss, confirm violation and remove; confirmation required; no reporter or post text | implemented; tested locally; not merged |
+| WEB-02-2 | Appeals queue (`/platform/network-moderation/appeals`): statement, original reason, required reviewer, uphold, overturn or modify (replacement reason), reason shown to the business, confirmation; reviewer separation and the administrator rule stay server-enforced | implemented; tested locally; not merged |
+| WEB-02-3 | English only, like the rest of the platform console (no translation keys added) | implemented |
+| WEB-02-CI | Hosted CI on the draft PR | pending; not merged; not deployed; not activated |
