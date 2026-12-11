@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
+import { parseScreeningResult, type ScreeningPreviewState } from '@/lib/community-screening-view';
 
 /**
  * BCOMM-03 server actions for My Posts. Each is a thin caller of the API, which re-checks the permission, the tenant and the publishing
@@ -110,4 +111,33 @@ export async function submitPostAction(_prev: PostFormState, formData: FormData)
 
 export async function archivePostAction(_prev: PostFormState, formData: FormData): Promise<PostFormState> {
   return simple('archive', formData);
+}
+
+export interface ScreeningPreviewInput { body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null }
+
+/**
+ * COMMUNITY-SCREEN-01C: the live rules checklist. Read-only: the API re-evaluates the text on every call (stateless, nothing stored) and the browser
+ * never supplies a verdict. A closed control (404) hides the panel; any other failure, a timeout or an unexpected answer is "unavailable" and is never
+ * shown as a pass. It can neither submit nor publish; submission and manual platform approval are unchanged.
+ */
+export async function previewScreeningAction(input: ScreeningPreviewInput): Promise<ScreeningPreviewState> {
+  const business = await getActiveBusiness();
+  if (!business) return { state: 'closed' };
+  const link = String(input.linkUrl ?? '').trim();
+  const locale = LOCALES.includes(String(input.contentLocale)) ? String(input.contentLocale) : 'en';
+  try {
+    const answer = await apiFetch<unknown>('/network/business-posts/screening/preview', {
+      method: 'POST', businessId: business.id, signal: AbortSignal.timeout(8000),
+      body: JSON.stringify({
+        body: String(input.body ?? '').slice(0, 10000), linkUrl: link === '' ? null : link.slice(0, 4096), contentLocale: locale,
+        imageAssetId: input.imageAssetId && UUID.test(input.imageAssetId) ? input.imageAssetId : null,
+      }),
+    });
+    const result = parseScreeningResult(answer);
+    return result ? { state: 'ready', result } : { state: 'unavailable' };
+  } catch (error) {
+    // 404 = the control is closed; 403 = this role cannot use posts. Both hide the panel; everything else is a visible "unavailable".
+    if (error instanceof ApiError && (error.status === 404 || error.status === 403)) return { state: 'closed' };
+    return { state: 'unavailable' };
+  }
 }

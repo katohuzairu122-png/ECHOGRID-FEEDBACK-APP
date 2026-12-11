@@ -3793,6 +3793,59 @@
           "suspended": "Omukutu guyimirizza pulofayiro ya bizinensi yo.",
           "published": "Pulofayiro ya bizinensi yo yafulumizibwa."
         }
+      },
+      "screening": {
+        "title": "Okukebera amateeka g'Ekitundu",
+        "intro": "Ogenda okufuna amagezi nga wandiika. Ky'okuyamba okukozesa kompyuta, si lukusa lwa mateeka wadde olw'obukuumi.",
+        "progress": "Okukebera {passed} ku {total} kuyise",
+        "working": "Kikeberebwa…",
+        "unavailable": "Okukebera amateeka tekuliiwo kati. Osobola okuterekawo n'osindika; omukwanaganya akebera buli kiwandiiko.",
+        "footnote": "Omukwanaganya akyakebera buli kiwandiiko nga tekinnaba kulabibwa buli omu. Okuyisa okukebera kuno tekitegeeza nti ekiwandiiko kigoberera amateeka oba Amateeka g'Ekitundu.",
+        "verdict": {
+          "eligible": "Tewali kizibu kizuuliddwa. Kiwedde okusindikibwa okukeberebwa.",
+          "correction_required": "Ebiteekeddwa okutereezebwa: {count}",
+          "review_required": "Tewali kizibu kiziyiza, naye omukwanaganya ajja kukebera ekiwandiiko kino n'obwegendereza.",
+          "checking": "Kikeberebwa…"
+        },
+        "statuses": {
+          "passed": "Kiyise",
+          "needs_correction": "Kyetaaga okutereezebwa",
+          "checking": "Kikeberebwa",
+          "review_required": "Kyetaaga okukeberebwa"
+        },
+        "checks": {
+          "body_length": "Obuwanvu n'ebigambo ebyetaagisa",
+          "language_format": "Olulimi n'enkola",
+          "contact_info": "Ebikwata ku nkolagana",
+          "link": "Ekiyungo",
+          "duplicate_spam": "Okuddiŋŋana n'obubaka obutaliimu",
+          "prohibited_content": "Ebirimu ebitakkirizibwa",
+          "posting_limit": "Ekkomo ly'ebiwandiiko ku lunaku",
+          "business_account": "Akawunti ya bizinensi",
+          "profile_published": "Pulofayiro efulumiziddwa",
+          "terms_acknowledgement": "Amateeka g'Ekitundu"
+        },
+        "reasons": {
+          "body_empty": "Wandiika ebigambo by'ekiwandiiko kyo.",
+          "body_too_long": "Kikkiriza ekiwandiiko okutuuka ku nhyuma {max} oba okusingawo okutono.",
+          "locale_unsupported": "Londa olulimi olumu ku zikkirizibwa ez'ekiwandiiko.",
+          "markup_or_control": "Ggyawo enkola y'ebigambo, obubonero n'ennukuta ez'enjawulo ez'okufuga. Kozesa ebigambo ebyangu.",
+          "email_or_phone": "Ggyawo endagiriro za imeeli n'ennamba z'essimu.",
+          "mention_or_hashtag": "Ggyawo @ebiragiro ne #obubonero.",
+          "link_invalid": "Kozesa ekiyungo kya https ekituufu ekitaliiko linnya lya mukozesa, kaasi wadde ebbanga.",
+          "link_domain": "Ekiyungo kirina okutwala ku mukutu gwa bizinensi yo, ogwo oguli ku pulofayiro yo efulumiziddwa.",
+          "link_not_checked": "Ekiyungo tekinnakeberebwa. Ddamu oluvannyuma lw'akaseera katono.",
+          "duplicate_exact": "Kino kikwatagana n'ekimu ku biwandiiko byo ebiggya. Wandiika ekipya.",
+          "duplicate_similar": "Kino kifaanana nnyo n'ekiwandiiko ekiggya, kale omukwanaganya ajja kukikebera.",
+          "spam_pattern": "Ebigambo birabika ng'obubaka obutaliimu (okugeza ebigambo, ennukuta ennene oba obubonero ebiddiŋŋana), kale omukwanaganya ajja kubikebera.",
+          "rule_match": "Ebigambo ebimu byetaaga okutunulwamu ennyo, kale omukwanaganya ajja kubikebera.",
+          "coverage_limited": "Okukebera okwa kompyuta kukwata ku lulimi luno kitono, kale omukwanaganya ajja kukebera ekiwandiiko.",
+          "image_not_screened": "Ebifaananyi tebikeberebwa mu ngeri ya kompyuta, kale omukwanaganya ajja kukebera ekiwandiiko.",
+          "daily_limit": "Bizinensi yo etuuse ku kkomo ly'ebiwandiiko leero. Ddamu enkya.",
+          "business_inactive": "Akawunti ya bizinensi yo teriiko mulimu, kale ebiwandiiko tebisobola kusindikibwa.",
+          "profile_unpublished": "Fulumya pulofayiro ya bizinensi yo nga tonnasindika kiwandiiko.",
+          "terms_not_acknowledged": "Kkiriza Amateeka g'Ekitundu nga tonnasindika."
+        }
       }
     }
   },

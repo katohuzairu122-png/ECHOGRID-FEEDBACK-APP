@@ -194,6 +194,59 @@
         "suspended": "Le profil de votre entreprise est suspendu par la plateforme.",
         "published": "Le profil de votre entreprise est publié."
       }
+    },
+    "screening": {
+      "title": "Vérification des règles de la Communauté",
+      "intro": "Retour en direct pendant la rédaction. Il s'agit d'un guide automatisé, pas d'une certification juridique ou de sécurité.",
+      "progress": "{passed} vérifications sur {total} réussies",
+      "working": "Vérification en cours…",
+      "unavailable": "La vérification des règles n'est pas disponible pour le moment. Vous pouvez quand même enregistrer et soumettre ; un administrateur examine chaque publication.",
+      "footnote": "Un administrateur examine toujours chaque publication avant qu'elle soit publique. Réussir ces vérifications ne signifie pas qu'une publication respecte la loi ou les Standards de la Communauté.",
+      "verdict": {
+        "eligible": "Aucun problème détecté. Prête à être soumise pour examen.",
+        "correction_required": "Points à corriger : {count}",
+        "review_required": "Aucun blocage, mais un administrateur examinera attentivement cette publication.",
+        "checking": "Vérification en cours…"
+      },
+      "statuses": {
+        "passed": "Réussi",
+        "needs_correction": "À corriger",
+        "checking": "En cours",
+        "review_required": "Examen requis"
+      },
+      "checks": {
+        "body_length": "Longueur et texte obligatoire",
+        "language_format": "Langue et format",
+        "contact_info": "Coordonnées",
+        "link": "Lien",
+        "duplicate_spam": "Doublons et spam",
+        "prohibited_content": "Contenu interdit",
+        "posting_limit": "Limite quotidienne de publications",
+        "business_account": "Compte professionnel",
+        "profile_published": "Profil publié",
+        "terms_acknowledgement": "Conditions de la Communauté"
+      },
+      "reasons": {
+        "body_empty": "Rédigez le texte de votre publication.",
+        "body_too_long": "Raccourcissez la publication à {max} caractères maximum.",
+        "locale_unsupported": "Choisissez l'une des langues de publication prises en charge.",
+        "markup_or_control": "Supprimez la mise en forme, le balisage et les caractères de contrôle. Utilisez du texte brut.",
+        "email_or_phone": "Supprimez les adresses e-mail et les numéros de téléphone.",
+        "mention_or_hashtag": "Supprimez les @mentions et les #hashtags.",
+        "link_invalid": "Utilisez un lien https valide, sans nom d'utilisateur, mot de passe ni espace.",
+        "link_domain": "Un lien doit pointer vers le site web de votre entreprise, celui de votre profil publié.",
+        "link_not_checked": "Le lien n'a pas pu être vérifié pour le moment. Réessayez dans un instant.",
+        "duplicate_exact": "Ce texte correspond à l'une de vos publications récentes. Rédigez un nouveau texte.",
+        "duplicate_similar": "Ce texte ressemble beaucoup à une publication récente ; un administrateur l'examinera.",
+        "spam_pattern": "Le texte ressemble à du spam (par exemple mots, majuscules ou symboles répétés) ; un administrateur l'examinera.",
+        "rule_match": "Certains termes nécessitent un examen plus attentif ; un administrateur examinera la publication.",
+        "coverage_limited": "Les vérifications automatiques ne couvrent cette langue que partiellement ; un administrateur examinera la publication.",
+        "image_not_screened": "Les images ne sont pas vérifiées automatiquement ; un administrateur examinera la publication.",
+        "daily_limit": "Votre entreprise a atteint la limite de publications d'aujourd'hui. Réessayez demain.",
+        "business_inactive": "Votre compte professionnel n'est pas actif ; les publications ne peuvent pas être soumises.",
+        "profile_unpublished": "Publiez votre profil professionnel avant de soumettre une publication.",
+        "terms_not_acknowledged": "Acceptez les conditions de la Communauté avant de soumettre."
+      }
     }
   },
   "insights": {

@@ -3793,6 +3793,59 @@
           "suspended": "İşletme profiliniz platform tarafından askıya alındı.",
           "published": "İşletme profiliniz yayında."
         }
+      },
+      "screening": {
+        "title": "Topluluk kuralları denetimi",
+        "intro": "Yazarken anında geri bildirim alırsınız. Bu otomatik bir rehberliktir; hukuki veya güvenlik onayı değildir.",
+        "progress": "{total} denetimden {passed} tanesi geçti",
+        "working": "Denetleniyor…",
+        "unavailable": "Kural denetimi şu anda kullanılamıyor. Yine de kaydedip gönderebilirsiniz; bir yönetici her gönderiyi inceler.",
+        "footnote": "Bir yönetici, herkese açık olmadan önce her gönderiyi yine de inceler. Bu denetimleri geçmek, gönderinin yasalara veya Topluluk Standartlarına uygun olduğu anlamına gelmez.",
+        "verdict": {
+          "eligible": "Sorun bulunamadı. İncelemeye göndermeye hazır.",
+          "correction_required": "Düzeltilecek öğeler: {count}",
+          "review_required": "Engelleyici bir sorun yok, ancak bir yönetici bu gönderiye dikkatle bakacak.",
+          "checking": "Denetleniyor…"
+        },
+        "statuses": {
+          "passed": "Geçti",
+          "needs_correction": "Düzeltme gerekiyor",
+          "checking": "Denetleniyor",
+          "review_required": "İnceleme gerekiyor"
+        },
+        "checks": {
+          "body_length": "Uzunluk ve zorunlu metin",
+          "language_format": "Dil ve biçim",
+          "contact_info": "İletişim bilgileri",
+          "link": "Bağlantı",
+          "duplicate_spam": "Yinelenenler ve spam",
+          "prohibited_content": "Yasaklı içerik",
+          "posting_limit": "Günlük gönderi sınırı",
+          "business_account": "İşletme hesabı",
+          "profile_published": "Yayımlanmış profil",
+          "terms_acknowledgement": "Topluluk koşulları"
+        },
+        "reasons": {
+          "body_empty": "Gönderinizin metnini yazın.",
+          "body_too_long": "Gönderiyi en çok {max} karaktere indirin.",
+          "locale_unsupported": "Desteklenen gönderi dillerinden birini seçin.",
+          "markup_or_control": "Biçimlendirmeyi, işaretlemeyi ve özel denetim karakterlerini kaldırın. Düz metin kullanın.",
+          "email_or_phone": "E-posta adreslerini ve telefon numaralarını kaldırın.",
+          "mention_or_hashtag": "@bahsetmeleri ve #etiketleri kaldırın.",
+          "link_invalid": "Kullanıcı adı, parola veya boşluk içermeyen geçerli bir https bağlantısı kullanın.",
+          "link_domain": "Bağlantı, yayımlanmış profilinizdeki kendi işletme web sitenize gitmelidir.",
+          "link_not_checked": "Bağlantı henüz denetlenemedi. Biraz sonra yeniden deneyin.",
+          "duplicate_exact": "Bu, son gönderilerinizden biriyle aynı. Yeni bir şey yazın.",
+          "duplicate_similar": "Bu, yakın tarihli bir gönderiye çok benziyor; bu yüzden bir yönetici inceleyecek.",
+          "spam_pattern": "Metin spam gibi görünüyor (örneğin tekrarlanan sözcükler, büyük harfler veya simgeler); bu yüzden bir yönetici inceleyecek.",
+          "rule_match": "Bazı ifadeler daha dikkatli bakılmasını gerektiriyor; bu yüzden bir yönetici inceleyecek.",
+          "coverage_limited": "Otomatik denetimler bu dili yalnızca kısmen kapsıyor; bu yüzden bir yönetici gönderiyi inceleyecek.",
+          "image_not_screened": "Görseller otomatik olarak denetlenmez; bu yüzden bir yönetici gönderiyi inceleyecek.",
+          "daily_limit": "İşletmeniz bugünkü gönderi sınırına ulaştı. Yarın yeniden deneyin.",
+          "business_inactive": "İşletme hesabınız etkin değil; bu yüzden gönderiler gönderilemez.",
+          "profile_unpublished": "Gönderi göndermeden önce işletme profilinizi yayımlayın.",
+          "terms_not_acknowledged": "Göndermeden önce Topluluk koşullarını onaylayın."
+        }
       }
     }
   },

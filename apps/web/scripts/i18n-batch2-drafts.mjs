@@ -31,6 +31,7 @@ const deviceReferences = new Map([
     'settings.maxSmsPerDayLabel', 'settings.maxSmsPerDayHint'].map((key) => [`notifications.staff.${key}`, ['SMS']]),
   ['businessCommunity.insights.period', ['UTC']],
   ['businessCommunity.posts.composer.link', ['https']],
+  ['businessCommunity.posts.screening.reasons.link_invalid', ['https']],
   ...['composer.imageHelp', 'errors.image'].map((key) => [
     `businessCommunity.posts.${key}`, ['PNG', 'JPEG', 'WebP', 'px', 'MB'],
   ]),
@@ -126,6 +127,9 @@ const structuredCopy = new Map([
   ['businessCommunity.insights.period', ['from', 'to']],
   ['businessCommunity.posts.rejectedBecause', ['reason']],
   ['businessCommunity.posts.composer.bodyHelp', ['max']],
+  ['businessCommunity.posts.screening.progress', ['passed', 'total']],
+  ['businessCommunity.posts.screening.verdict.correction_required', ['count']],
+  ['businessCommunity.posts.screening.reasons.body_too_long', ['max']],
   ['loyalty.loyaltyAnalytics.excludedLine', ['refunded', 'reversed']],
   ['loyalty.loyaltyAnalytics.cell', 'analyticsCell'],
   ['loyalty.kioskTerminals.registeredOn', ['date']],

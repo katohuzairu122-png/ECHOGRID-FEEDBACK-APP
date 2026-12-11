@@ -3793,6 +3793,59 @@
           "suspended": "Your business profile is suspended by the platform.",
           "published": "Your business profile is published."
         }
+      },
+      "screening": {
+        "title": "Community rules check",
+        "intro": "Live feedback as you write. It is automated guidance, not a legal or safety certification.",
+        "progress": "{passed} of {total} checks passed",
+        "working": "Checking…",
+        "unavailable": "The rules check is not available right now. You can still save and submit; an administrator reviews every post.",
+        "footnote": "An administrator still reviews every post before it is public. Passing these checks does not mean a post complies with the law or the Community Standards.",
+        "verdict": {
+          "eligible": "No problems found. Ready to submit for review.",
+          "correction_required": "Items to fix: {count}",
+          "review_required": "No blocking problem, but an administrator will look closely at this post.",
+          "checking": "Checking…"
+        },
+        "statuses": {
+          "passed": "Passed",
+          "needs_correction": "Needs correction",
+          "checking": "Checking",
+          "review_required": "Review required"
+        },
+        "checks": {
+          "body_length": "Length and required text",
+          "language_format": "Language and format",
+          "contact_info": "Contact details",
+          "link": "Link",
+          "duplicate_spam": "Duplicates and spam",
+          "prohibited_content": "Prohibited content",
+          "posting_limit": "Daily posting limit",
+          "business_account": "Business account",
+          "profile_published": "Published profile",
+          "terms_acknowledgement": "Community terms"
+        },
+        "reasons": {
+          "body_empty": "Write the text of your post.",
+          "body_too_long": "Shorten the post to {max} characters or fewer.",
+          "locale_unsupported": "Choose one of the supported post languages.",
+          "markup_or_control": "Remove formatting, markup and special control characters. Use plain text.",
+          "email_or_phone": "Remove email addresses and phone numbers.",
+          "mention_or_hashtag": "Remove @mentions and #hashtags.",
+          "link_invalid": "Use a valid https link with no username, password or spaces.",
+          "link_domain": "A link must point to your own business website, the one on your published profile.",
+          "link_not_checked": "The link could not be checked yet. Try again in a moment.",
+          "duplicate_exact": "This matches one of your recent posts. Write something new.",
+          "duplicate_similar": "This is very similar to a recent post, so an administrator will review it.",
+          "spam_pattern": "The text looks like spam (for example repeated words, capital letters or symbols), so an administrator will review it.",
+          "rule_match": "Some wording needs a closer look, so an administrator will review it.",
+          "coverage_limited": "Automatic checks cover this language only partly, so an administrator will review the post.",
+          "image_not_screened": "Pictures are not screened automatically, so an administrator will review the post.",
+          "daily_limit": "Your business has reached today's post limit. Try again tomorrow.",
+          "business_inactive": "Your business account is not active, so posts cannot be submitted.",
+          "profile_unpublished": "Publish your business profile before submitting a post.",
+          "terms_not_acknowledged": "Acknowledge the Community terms before submitting."
+        }
       }
     }
   },

@@ -3793,6 +3793,59 @@
           "suspended": "Profil bisnis Anda ditangguhkan oleh platform.",
           "published": "Profil bisnis Anda sudah terbit."
         }
+      },
+      "screening": {
+        "title": "Pemeriksaan aturan Komunitas",
+        "intro": "Umpan balik langsung saat Anda menulis. Ini panduan otomatis, bukan sertifikasi hukum atau keamanan.",
+        "progress": "{passed} dari {total} pemeriksaan lolos",
+        "working": "Sedang memeriksa…",
+        "unavailable": "Pemeriksaan aturan tidak tersedia saat ini. Anda tetap dapat menyimpan dan mengajukan; administrator meninjau setiap postingan.",
+        "footnote": "Administrator tetap meninjau setiap postingan sebelum dipublikasikan. Lolos pemeriksaan ini tidak berarti postingan mematuhi hukum atau Standar Komunitas.",
+        "verdict": {
+          "eligible": "Tidak ada masalah ditemukan. Siap diajukan untuk ditinjau.",
+          "correction_required": "Hal yang perlu diperbaiki: {count}",
+          "review_required": "Tidak ada masalah yang menghalangi, tetapi administrator akan memeriksa postingan ini dengan saksama.",
+          "checking": "Sedang memeriksa…"
+        },
+        "statuses": {
+          "passed": "Lolos",
+          "needs_correction": "Perlu diperbaiki",
+          "checking": "Sedang diperiksa",
+          "review_required": "Perlu ditinjau"
+        },
+        "checks": {
+          "body_length": "Panjang dan teks wajib",
+          "language_format": "Bahasa dan format",
+          "contact_info": "Detail kontak",
+          "link": "Tautan",
+          "duplicate_spam": "Duplikat dan spam",
+          "prohibited_content": "Konten terlarang",
+          "posting_limit": "Batas postingan harian",
+          "business_account": "Akun bisnis",
+          "profile_published": "Profil yang diterbitkan",
+          "terms_acknowledgement": "Ketentuan Komunitas"
+        },
+        "reasons": {
+          "body_empty": "Tulis teks postingan Anda.",
+          "body_too_long": "Persingkat postingan menjadi maksimal {max} karakter.",
+          "locale_unsupported": "Pilih salah satu bahasa postingan yang didukung.",
+          "markup_or_control": "Hapus pemformatan, markup, dan karakter kontrol khusus. Gunakan teks biasa.",
+          "email_or_phone": "Hapus alamat email dan nomor telepon.",
+          "mention_or_hashtag": "Hapus @sebutan dan #tagar.",
+          "link_invalid": "Gunakan tautan https yang valid tanpa nama pengguna, kata sandi, atau spasi.",
+          "link_domain": "Tautan harus mengarah ke situs web bisnis Anda sendiri, yaitu yang ada di profil yang diterbitkan.",
+          "link_not_checked": "Tautan belum dapat diperiksa. Coba lagi sebentar lagi.",
+          "duplicate_exact": "Ini sama dengan salah satu postingan Anda baru-baru ini. Tulis sesuatu yang baru.",
+          "duplicate_similar": "Ini sangat mirip dengan postingan terbaru, jadi administrator akan meninjaunya.",
+          "spam_pattern": "Teks tampak seperti spam (misalnya kata, huruf kapital, atau simbol yang berulang), jadi administrator akan meninjaunya.",
+          "rule_match": "Beberapa kata perlu dilihat lebih saksama, jadi administrator akan meninjaunya.",
+          "coverage_limited": "Pemeriksaan otomatis hanya mencakup bahasa ini sebagian, jadi administrator akan meninjau postingan.",
+          "image_not_screened": "Gambar tidak diperiksa secara otomatis, jadi administrator akan meninjau postingan.",
+          "daily_limit": "Bisnis Anda telah mencapai batas postingan hari ini. Coba lagi besok.",
+          "business_inactive": "Akun bisnis Anda tidak aktif, sehingga postingan tidak dapat diajukan.",
+          "profile_unpublished": "Terbitkan profil bisnis Anda sebelum mengajukan postingan.",
+          "terms_not_acknowledged": "Setujui ketentuan Komunitas sebelum mengajukan."
+        }
       }
     }
   },

@@ -3793,6 +3793,59 @@
           "suspended": "Ihr Unternehmensprofil wurde von der Plattform gesperrt.",
           "published": "Ihr Unternehmensprofil ist veröffentlicht."
         }
+      },
+      "screening": {
+        "title": "Prüfung der Community-Regeln",
+        "intro": "Direkte Rückmeldung beim Schreiben. Das ist eine automatische Orientierungshilfe, keine rechtliche oder sicherheitsbezogene Bescheinigung.",
+        "progress": "{passed} von {total} Prüfungen bestanden",
+        "working": "Wird geprüft…",
+        "unavailable": "Die Regelprüfung ist derzeit nicht verfügbar. Sie können trotzdem speichern und einreichen; ein Administrator prüft jeden Beitrag.",
+        "footnote": "Ein Administrator prüft jeden Beitrag weiterhin, bevor er öffentlich wird. Das Bestehen dieser Prüfungen bedeutet nicht, dass ein Beitrag dem Gesetz oder den Community-Standards entspricht.",
+        "verdict": {
+          "eligible": "Keine Probleme gefunden. Bereit zum Einreichen zur Prüfung.",
+          "correction_required": "Zu korrigierende Punkte: {count}",
+          "review_required": "Kein blockierendes Problem, aber ein Administrator wird diesen Beitrag genau ansehen.",
+          "checking": "Wird geprüft…"
+        },
+        "statuses": {
+          "passed": "Bestanden",
+          "needs_correction": "Korrektur nötig",
+          "checking": "Wird geprüft",
+          "review_required": "Prüfung erforderlich"
+        },
+        "checks": {
+          "body_length": "Länge und erforderlicher Text",
+          "language_format": "Sprache und Format",
+          "contact_info": "Kontaktdaten",
+          "link": "Verlinkung",
+          "duplicate_spam": "Duplikate und Spam",
+          "prohibited_content": "Verbotene Inhalte",
+          "posting_limit": "Tägliches Beitragslimit",
+          "business_account": "Unternehmenskonto",
+          "profile_published": "Veröffentlichtes Profil",
+          "terms_acknowledgement": "Community-Bedingungen"
+        },
+        "reasons": {
+          "body_empty": "Schreiben Sie den Text Ihres Beitrags.",
+          "body_too_long": "Kürzen Sie den Beitrag auf höchstens {max} Zeichen.",
+          "locale_unsupported": "Wählen Sie eine der unterstützten Beitragssprachen.",
+          "markup_or_control": "Entfernen Sie Formatierung, Markup und besondere Steuerzeichen. Verwenden Sie reinen Text.",
+          "email_or_phone": "Entfernen Sie E-Mail-Adressen und Telefonnummern.",
+          "mention_or_hashtag": "Entfernen Sie @Erwähnungen und #Hashtags.",
+          "link_invalid": "Verwenden Sie einen gültigen https-Link ohne Benutzernamen, Passwort oder Leerzeichen.",
+          "link_domain": "Ein Link muss auf Ihre eigene Unternehmenswebsite verweisen, die in Ihrem veröffentlichten Profil steht.",
+          "link_not_checked": "Der Link konnte noch nicht geprüft werden. Versuchen Sie es gleich noch einmal.",
+          "duplicate_exact": "Das stimmt mit einem Ihrer letzten Beiträge überein. Schreiben Sie etwas Neues.",
+          "duplicate_similar": "Das ähnelt einem letzten Beitrag sehr, daher prüft es ein Administrator.",
+          "spam_pattern": "Der Text wirkt wie Spam (zum Beispiel wiederholte Wörter, Großbuchstaben oder Symbole), daher prüft ihn ein Administrator.",
+          "rule_match": "Einige Formulierungen müssen genauer angesehen werden, daher prüft ein Administrator den Beitrag.",
+          "coverage_limited": "Die automatischen Prüfungen decken diese Sprache nur teilweise ab, daher prüft ein Administrator den Beitrag.",
+          "image_not_screened": "Bilder werden nicht automatisch geprüft, daher prüft ein Administrator den Beitrag.",
+          "daily_limit": "Ihr Unternehmen hat das heutige Beitragslimit erreicht. Versuchen Sie es morgen erneut.",
+          "business_inactive": "Ihr Unternehmenskonto ist nicht aktiv, daher können keine Beiträge eingereicht werden.",
+          "profile_unpublished": "Veröffentlichen Sie Ihr Unternehmensprofil, bevor Sie einen Beitrag einreichen.",
+          "terms_not_acknowledged": "Bestätigen Sie die Community-Bedingungen, bevor Sie einreichen."
+        }
       }
     }
   },

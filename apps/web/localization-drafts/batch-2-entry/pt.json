@@ -3793,6 +3793,59 @@
           "suspended": "Seu perfil empresarial foi suspenso pela plataforma.",
           "published": "Seu perfil empresarial está publicado."
         }
+      },
+      "screening": {
+        "title": "Verificação das regras da Comunidade",
+        "intro": "Retorno imediato enquanto você escreve. É uma orientação automática, não uma certificação legal ou de segurança.",
+        "progress": "{passed} de {total} verificações aprovadas",
+        "working": "Verificando…",
+        "unavailable": "A verificação de regras não está disponível agora. Você ainda pode salvar e enviar; um administrador analisa cada publicação.",
+        "footnote": "Um administrador ainda analisa cada publicação antes de ela ficar pública. Passar nestas verificações não significa que a publicação cumpre a lei ou os Padrões da Comunidade.",
+        "verdict": {
+          "eligible": "Nenhum problema encontrado. Pronta para enviar para análise.",
+          "correction_required": "Itens a corrigir: {count}",
+          "review_required": "Não há problema impeditivo, mas um administrador vai examinar esta publicação com atenção.",
+          "checking": "Verificando…"
+        },
+        "statuses": {
+          "passed": "Aprovada",
+          "needs_correction": "Precisa de correção",
+          "checking": "Verificando",
+          "review_required": "Análise necessária"
+        },
+        "checks": {
+          "body_length": "Tamanho e texto obrigatório",
+          "language_format": "Idioma e formato",
+          "contact_info": "Dados de contato",
+          "link": "Ligação",
+          "duplicate_spam": "Duplicatas e spam",
+          "prohibited_content": "Conteúdo proibido",
+          "posting_limit": "Limite diário de publicações",
+          "business_account": "Conta empresarial",
+          "profile_published": "Perfil publicado",
+          "terms_acknowledgement": "Termos da Comunidade"
+        },
+        "reasons": {
+          "body_empty": "Escreva o texto da sua publicação.",
+          "body_too_long": "Reduza a publicação para no máximo {max} caracteres.",
+          "locale_unsupported": "Escolha um dos idiomas de publicação compatíveis.",
+          "markup_or_control": "Remova formatação, marcação e caracteres de controle especiais. Use texto simples.",
+          "email_or_phone": "Remova endereços de e-mail e números de telefone.",
+          "mention_or_hashtag": "Remova @menções e #hashtags.",
+          "link_invalid": "Use um link https válido, sem nome de usuário, senha ou espaços.",
+          "link_domain": "Um link deve apontar para o site da sua própria empresa, o que consta no seu perfil publicado.",
+          "link_not_checked": "Ainda não foi possível verificar o link. Tente novamente em instantes.",
+          "duplicate_exact": "Isto coincide com uma das suas publicações recentes. Escreva algo novo.",
+          "duplicate_similar": "Isto é muito parecido com uma publicação recente, então um administrador vai analisar.",
+          "spam_pattern": "O texto parece spam (por exemplo, palavras, letras maiúsculas ou símbolos repetidos), então um administrador vai analisar.",
+          "rule_match": "Algumas expressões precisam de um olhar mais atento, então um administrador vai analisar.",
+          "coverage_limited": "As verificações automáticas cobrem este idioma apenas em parte, então um administrador vai analisar a publicação.",
+          "image_not_screened": "As imagens não são verificadas automaticamente, então um administrador vai analisar a publicação.",
+          "daily_limit": "Sua empresa atingiu o limite de publicações de hoje. Tente novamente amanhã.",
+          "business_inactive": "A conta da sua empresa não está ativa, então não é possível enviar publicações.",
+          "profile_unpublished": "Publique o perfil da sua empresa antes de enviar uma publicação.",
+          "terms_not_acknowledged": "Aceite os termos da Comunidade antes de enviar."
+        }
       }
     }
   },
