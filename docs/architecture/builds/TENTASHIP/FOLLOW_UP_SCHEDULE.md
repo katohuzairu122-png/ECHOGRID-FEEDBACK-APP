@@ -439,3 +439,15 @@ Authorization: "Authorize COMMUNITY-SCREEN-WEB-03". Scope as proposed in the WEB
 | WEB-03-2 | Live-API and submit-flow browser run of the console (needs wrangler, Next dev server, seeded Postgres) | NOT RUN: not part of this block |
 | WEB-03-CI | Hosted CI | pending: workflows trigger only for pull requests based on `main`; not merged; not deployed; not activated |
 
+
+## COMMUNITY-SCREEN-WEB-04 (Owner authorization 2026-12-11, "Option A: Live-API browser acceptance testing"; development only)
+
+Authorization: complete the Community moderation journey in real browsers against a live local API and a disposable PostgreSQL database (migrations 0160 and 0161 applied to that disposable database only); verify persistence, authorization, tenant isolation, audit and disabled controls; fix demonstrated defects; run regression tests. Restrictions recorded: no production customer data; no shared-database migration; direct publication not activated; no merge or deployment. Stacked on WEB-03 (#860).
+
+| ID | Item | Status |
+|---|---|---|
+| WEB-04-1 | Live journey spec `apps/web/e2e/acceptance/community-moderation-live.spec.ts` (opt-in) and disposable seed `apps/api/scripts/community-moderation-live-seed.ts` (refuses any non-local, non-`e2e*` database): owner posts, one platform approval (a business post needs one), verified customer reports, moderator confirms removal, notice, appeal, independent administrator overturns, post restored | implemented; tested locally (7 of 7, desktop Chromium, live API, disposable DB); not merged |
+| WEB-04-2 | Negative paths verified live: anonymous 401, unverified customer 403 (no row), support role and business owner refused on the moderator routes, repeat approval refused, another business gets 404 on the notice and appeal and sees no notices, header spoofing refused, blank appeal refused, duplicate appeal 409, original reviewer refused on the appeal (403), Feed off or distribution off gives 404 on reports, publishing off gives 404 on post creation while notices stay readable | tested locally; not merged |
+| WEB-04-3 | Defect fixed: the report confirm, dismiss and hide audit rows were lost because the 22-character post handle was passed as the uuid `audit_log.entity_id`; the handle now goes in the audit details (`apps/api/src/platform/network-moderation.routes.ts`) | implemented; tested locally (live spec asserts the row and its handle); not merged |
+| WEB-04-4 | Not covered by this block: the customer report is not written to `audit_log` (it is in `business_post_reports`); level-2 appeal needing administrator, report rate limit and hide-pending-review are covered by the existing PostgreSQL integration suite, not re-driven in a browser; mobile viewport not re-run live; business-user reporters, reinstatement route and registered-contact notices remain unbuilt | recorded |
+| WEB-04-CI | Hosted CI | pending: workflows trigger only for pull requests based on `main`; this branch is stacked; not merged; not deployed; not activated |
