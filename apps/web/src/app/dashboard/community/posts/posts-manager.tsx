@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
+import { CommunityRulesChecklist } from './community-rules-checklist';
 
 const LOCALES = ['en', 'fr', 'es', 'ar'] as const;
 const EMPTY: PostFormState = {};
@@ -30,6 +31,9 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   const router = useRouter();
   const [state, action, pending] = useActionState(savePostAction, EMPTY);
   const [body, setBody] = useState(editing?.body ?? '');
+  // Link and language are controlled so the live rules check sees the same values the form will submit.
+  const [link, setLink] = useState(editing?.linkUrl ?? '');
+  const [locale, setLocale] = useState(editing?.contentLocale ?? defaultLocale);
   // After a refused submission the draft already exists: keep editing THAT draft instead of creating a second one.
   const savedHandle = state.handle ?? editing?.handle ?? '';
   const handled = useRef<PostFormState | null>(null);
@@ -74,11 +78,11 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <Label htmlFor="post-link">{t('composer.link')}</Label>
-          <Input id="post-link" name="linkUrl" type="url" inputMode="url" defaultValue={editing?.linkUrl ?? ''} placeholder="https://" />
+          <Input id="post-link" name="linkUrl" type="url" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://" />
         </div>
         <div className="space-y-1">
           <Label htmlFor="post-locale">{t('composer.language')}</Label>
-          <Select id="post-locale" name="contentLocale" defaultValue={editing?.contentLocale ?? defaultLocale}>
+          <Select id="post-locale" name="contentLocale" value={locale} onChange={(e) => setLocale(e.target.value)}>
             {LOCALES.map((l) => <option key={l} value={l}>{t(`languages.${l}`)}</option>)}
           </Select>
         </div>
@@ -101,6 +105,7 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
         {imageError ? <p role="alert" className="text-sm text-danger">{t(`errors.${imageError}`)}</p> : null}
       </div>
       <p className="text-xs text-neutral-600">{t('composer.rules')}</p>
+      <CommunityRulesChecklist body={body} linkUrl={link} contentLocale={locale} imageAssetId={imageId} maxChars={MAX} />
       {state.error ? <p role="alert" className="text-sm text-danger">{t(`errors.${state.error}`)}</p> : null}
       {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>

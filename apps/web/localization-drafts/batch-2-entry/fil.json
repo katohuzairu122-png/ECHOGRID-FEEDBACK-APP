@@ -3793,6 +3793,59 @@
           "suspended": "Sinuspinde ng platform ang profile ng negosyo mo.",
           "published": "Nakalathala ang profile ng negosyo mo."
         }
+      },
+      "screening": {
+        "title": "Pagsusuri sa mga patakaran ng Komunidad",
+        "intro": "Agarang puna habang nagsusulat ka. Awtomatikong gabay ito, hindi legal o safety na sertipikasyon.",
+        "progress": "{passed} sa {total} na pagsusuri ang pumasa",
+        "working": "Sinusuri…",
+        "unavailable": "Hindi available ngayon ang pagsusuri sa mga patakaran. Maaari ka pa ring mag-save at magsumite; sinusuri ng tagapangasiwa ang bawat post.",
+        "footnote": "Sinusuri pa rin ng tagapangasiwa ang bawat post bago ito maging pampubliko. Ang pagpasa sa mga pagsusuring ito ay hindi nangangahulugang sumusunod ang post sa batas o sa Pamantayan ng Komunidad.",
+        "verdict": {
+          "eligible": "Walang nakitang problema. Handa nang isumite para sa pagsusuri.",
+          "correction_required": "Mga aayusin: {count}",
+          "review_required": "Walang humaharang na problema, ngunit masusing titingnan ng tagapangasiwa ang post na ito.",
+          "checking": "Sinusuri…"
+        },
+        "statuses": {
+          "passed": "Pumasa",
+          "needs_correction": "Kailangang ayusin",
+          "checking": "Sinusuri",
+          "review_required": "Kailangan ng pagsusuri"
+        },
+        "checks": {
+          "body_length": "Haba at kinakailangang teksto",
+          "language_format": "Wika at format",
+          "contact_info": "Detalye ng contact",
+          "link": "Kawing",
+          "duplicate_spam": "Duplicate at spam",
+          "prohibited_content": "Ipinagbabawal na nilalaman",
+          "posting_limit": "Pang-araw-araw na limitasyon sa post",
+          "business_account": "Account ng negosyo",
+          "profile_published": "Nakalathalang profile",
+          "terms_acknowledgement": "Mga tuntunin ng Komunidad"
+        },
+        "reasons": {
+          "body_empty": "Isulat ang teksto ng iyong post.",
+          "body_too_long": "Paikliin ang post sa {max} character o mas kaunti.",
+          "locale_unsupported": "Pumili ng isa sa mga sinusuportahang wika ng post.",
+          "markup_or_control": "Alisin ang formatting, markup at mga espesyal na control character. Gumamit ng payak na teksto.",
+          "email_or_phone": "Alisin ang mga email address at numero ng telepono.",
+          "mention_or_hashtag": "Alisin ang mga @mention at #hashtag.",
+          "link_invalid": "Gumamit ng wastong https na kawing na walang username, password o espasyo.",
+          "link_domain": "Dapat tumuro ang kawing sa sarili mong website ng negosyo, ang nasa nakalathalang profile mo.",
+          "link_not_checked": "Hindi pa nasuri ang kawing. Subukan ulit pagkalipas ng ilang sandali.",
+          "duplicate_exact": "Kapareho ito ng isa sa mga kamakailan mong post. Magsulat ng bago.",
+          "duplicate_similar": "Halos kapareho ito ng isang kamakailang post, kaya susuriin ito ng tagapangasiwa.",
+          "spam_pattern": "Mukhang spam ang teksto (halimbawa, paulit-ulit na salita, malalaking titik o simbolo), kaya susuriin ito ng tagapangasiwa.",
+          "rule_match": "May ilang salitang kailangang tingnang mabuti, kaya susuriin ito ng tagapangasiwa.",
+          "coverage_limited": "Bahagya lang ang saklaw ng awtomatikong pagsusuri sa wikang ito, kaya susuriin ng tagapangasiwa ang post.",
+          "image_not_screened": "Hindi awtomatikong sinusuri ang mga larawan, kaya susuriin ng tagapangasiwa ang post.",
+          "daily_limit": "Naabot na ng negosyo mo ang limitasyon sa post ngayong araw. Subukan ulit bukas.",
+          "business_inactive": "Hindi aktibo ang account ng negosyo mo, kaya hindi makapagsumite ng mga post.",
+          "profile_unpublished": "I-publish ang profile ng negosyo mo bago magsumite ng post.",
+          "terms_not_acknowledged": "Kilalanin ang mga tuntunin ng Komunidad bago magsumite."
+        }
       }
     }
   },

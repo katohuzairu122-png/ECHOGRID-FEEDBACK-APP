@@ -3793,6 +3793,59 @@
           "suspended": "Wasifu wa biashara yako umesimamishwa na jukwaa.",
           "published": "Wasifu wa biashara yako umechapishwa."
         }
+      },
+      "screening": {
+        "title": "Ukaguzi wa kanuni za Jumuiya",
+        "intro": "Maoni ya papo hapo unapoandika. Ni mwongozo wa kiotomatiki, si cheti cha kisheria wala cha usalama.",
+        "progress": "Ukaguzi {passed} kati ya {total} umefaulu",
+        "working": "Inakagua…",
+        "unavailable": "Ukaguzi wa kanuni haupatikani sasa hivi. Bado unaweza kuhifadhi na kuwasilisha; msimamizi hukagua kila chapisho.",
+        "footnote": "Msimamizi bado hukagua kila chapisho kabla halijawa la umma. Kufaulu ukaguzi huu hakumaanishi chapisho linafuata sheria au Viwango vya Jumuiya.",
+        "verdict": {
+          "eligible": "Hakuna matatizo yaliyopatikana. Tayari kuwasilishwa kwa ukaguzi.",
+          "correction_required": "Mambo ya kurekebisha: {count}",
+          "review_required": "Hakuna tatizo linalozuia, lakini msimamizi atakagua chapisho hili kwa makini.",
+          "checking": "Inakagua…"
+        },
+        "statuses": {
+          "passed": "Limefaulu",
+          "needs_correction": "Linahitaji marekebisho",
+          "checking": "Inakagua",
+          "review_required": "Ukaguzi unahitajika"
+        },
+        "checks": {
+          "body_length": "Urefu na maandishi yanayohitajika",
+          "language_format": "Lugha na muundo",
+          "contact_info": "Maelezo ya mawasiliano",
+          "link": "Kiungo",
+          "duplicate_spam": "Nakala na barua taka",
+          "prohibited_content": "Maudhui yaliyokatazwa",
+          "posting_limit": "Kikomo cha machapisho kwa siku",
+          "business_account": "Akaunti ya biashara",
+          "profile_published": "Wasifu uliochapishwa",
+          "terms_acknowledgement": "Masharti ya Jumuiya"
+        },
+        "reasons": {
+          "body_empty": "Andika maandishi ya chapisho lako.",
+          "body_too_long": "Fupisha chapisho hadi herufi {max} au pungufu.",
+          "locale_unsupported": "Chagua mojawapo ya lugha zinazotumika kwa machapisho.",
+          "markup_or_control": "Ondoa uumbizaji, alama za maandishi na vibambo maalum vya udhibiti. Tumia maandishi matupu.",
+          "email_or_phone": "Ondoa anwani za barua pepe na nambari za simu.",
+          "mention_or_hashtag": "Ondoa @majina na #lebo.",
+          "link_invalid": "Tumia kiungo sahihi cha https kisicho na jina la mtumiaji, nenosiri wala nafasi.",
+          "link_domain": "Kiungo lazima kielekeze kwenye tovuti ya biashara yako mwenyewe, ile iliyo kwenye wasifu wako uliochapishwa.",
+          "link_not_checked": "Kiungo hakijaweza kukaguliwa bado. Jaribu tena baada ya muda mfupi.",
+          "duplicate_exact": "Hii inalingana na mojawapo ya machapisho yako ya hivi karibuni. Andika kitu kipya.",
+          "duplicate_similar": "Hii inafanana sana na chapisho la hivi karibuni, kwa hiyo msimamizi atalikagua.",
+          "spam_pattern": "Maandishi yanaonekana kama barua taka (kwa mfano maneno, herufi kubwa au alama zinazorudiwa), kwa hiyo msimamizi atayakagua.",
+          "rule_match": "Baadhi ya maneno yanahitaji kuangaliwa kwa makini, kwa hiyo msimamizi atayakagua.",
+          "coverage_limited": "Ukaguzi wa kiotomatiki unashughulikia lugha hii kwa sehemu tu, kwa hiyo msimamizi atakagua chapisho.",
+          "image_not_screened": "Picha hazikaguliwi kiotomatiki, kwa hiyo msimamizi atakagua chapisho.",
+          "daily_limit": "Biashara yako imefikia kikomo cha machapisho ya leo. Jaribu tena kesho.",
+          "business_inactive": "Akaunti ya biashara yako haitumiki, kwa hiyo machapisho hayawezi kuwasilishwa.",
+          "profile_unpublished": "Chapisha wasifu wa biashara yako kabla ya kuwasilisha chapisho.",
+          "terms_not_acknowledged": "Kubali masharti ya Jumuiya kabla ya kuwasilisha."
+        }
       }
     }
   },

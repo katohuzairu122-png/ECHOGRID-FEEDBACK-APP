@@ -3793,6 +3793,59 @@
           "suspended": "平台已暂停你的企业资料。",
           "published": "你的企业资料已发布。"
         }
+      },
+      "screening": {
+        "title": "社区规则检查",
+        "intro": "输入时即时反馈。这是自动化指引，不是法律或安全认证。",
+        "progress": "已通过 {passed}/{total} 项检查",
+        "working": "正在检查…",
+        "unavailable": "规则检查暂时不可用。您仍可保存并提交；管理员会审核每一条帖子。",
+        "footnote": "帖子公开前仍由管理员审核。通过这些检查并不代表帖子符合法律或社区准则。",
+        "verdict": {
+          "eligible": "未发现问题。可以提交审核。",
+          "correction_required": "需修改的项目：{count}",
+          "review_required": "没有阻止提交的问题，但管理员会仔细查看这条帖子。",
+          "checking": "正在检查…"
+        },
+        "statuses": {
+          "passed": "已通过",
+          "needs_correction": "需要修改",
+          "checking": "检查中",
+          "review_required": "需要审核"
+        },
+        "checks": {
+          "body_length": "长度与必填文字",
+          "language_format": "语言与格式",
+          "contact_info": "联系方式",
+          "link": "链接",
+          "duplicate_spam": "重复与垃圾内容",
+          "prohibited_content": "禁止内容",
+          "posting_limit": "每日发帖上限",
+          "business_account": "企业账户",
+          "profile_published": "已发布的资料",
+          "terms_acknowledgement": "社区条款"
+        },
+        "reasons": {
+          "body_empty": "请填写帖子内容。",
+          "body_too_long": "请将帖子缩短到 {max} 个字符以内。",
+          "locale_unsupported": "请选择受支持的帖子语言之一。",
+          "markup_or_control": "请删除格式、标记和特殊控制字符，使用纯文本。",
+          "email_or_phone": "请删除电子邮件地址和电话号码。",
+          "mention_or_hashtag": "请删除 @提及 和 #话题标签。",
+          "link_invalid": "请使用有效的 https 链接，不含用户名、密码或空格。",
+          "link_domain": "链接必须指向您自己的企业网站，即已发布资料中的网站。",
+          "link_not_checked": "暂时无法检查该链接，请稍后再试。",
+          "duplicate_exact": "这与您最近的一条帖子相同，请写点新内容。",
+          "duplicate_similar": "这与最近的一条帖子非常相似，因此管理员会进行审核。",
+          "spam_pattern": "文字看起来像垃圾内容（例如重复的词语、大写字母或符号），因此管理员会进行审核。",
+          "rule_match": "部分措辞需要进一步查看，因此管理员会进行审核。",
+          "coverage_limited": "自动检查仅部分覆盖此语言，因此管理员会审核该帖子。",
+          "image_not_screened": "图片不会被自动检查，因此管理员会审核该帖子。",
+          "daily_limit": "您的企业已达到今日发帖上限，请明天再试。",
+          "business_inactive": "您的企业账户未激活，因此无法提交帖子。",
+          "profile_unpublished": "提交帖子前，请先发布您的企业资料。",
+          "terms_not_acknowledged": "提交前请先确认社区条款。"
+        }
       }
     }
   },
