@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
+import { publicationView, type PublicationView } from '@/lib/community-publication-view';
 import { CommunityRulesChecklist } from './community-rules-checklist';
 
 const LOCALES = ['en', 'fr', 'es', 'ar'] as const;
@@ -106,7 +107,7 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
       </div>
       <p className="text-xs text-neutral-600">{t('composer.rules')}</p>
       <CommunityRulesChecklist body={body} linkUrl={link} contentLocale={locale} imageAssetId={imageId} maxChars={MAX} />
-      {state.error ? <p role="alert" className="text-sm text-danger">{t(`errors.${state.error}`)}</p> : null}
+      {state.error ? <PostError error={state.error} /> : null}
       {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
       <LegalContextLink target="communityStandards" />
@@ -119,8 +120,37 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   );
 }
 
-function PostAction({ handle, action, label, variant }: { handle: string; action: typeof submitPostAction; label: string; variant: 'primary' | 'outline' }) {
+/** Server refusals. A correction or an unavailable service has its own state copy; every other code uses the existing error messages. */
+export function PostError({ error, compact }: { error: NonNullable<PostFormState['error']>; compact?: boolean }) {
   const t = useTranslations('businessCommunity.posts');
+  const text = error === 'correction' ? t('states.correction') : error === 'unavailable' ? t('states.unavailable') : t(`errors.${error}`);
+  return <p role="alert" className={compact ? 'text-xs text-danger' : 'text-sm text-danger'} data-testid="post-error" data-error={error}>{text}</p>;
+}
+
+/** The server's publication decision for one post, in plain language. It is read from the API; nothing here decides or publishes. */
+export function PublicationNotice({ view }: { view: PublicationView }) {
+  const t = useTranslations('businessCommunity.posts');
+  if (view.kind === 'none') return null;
+  if (view.kind === 'standard') return <p className="mt-2 text-xs text-neutral-600">{t('awaitingNote')}</p>;
+  if (view.kind === 'published') {
+    return <p role="status" className="mt-2 text-sm text-success" data-testid="publication-state" data-state="published">{t('states.published')}</p>;
+  }
+  if (view.kind === 'terms') {
+    return <p role="status" className="mt-2 text-sm text-neutral-800" data-testid="publication-state" data-state="terms">{t('states.terms')}</p>;
+  }
+  return (
+    <div role="status" className="mt-2 rounded-md border border-neutral-200 p-2 text-sm" data-testid="publication-state" data-state="targeted">
+      <p className="font-medium">{t('states.targetedTitle')}</p>
+      <p className="text-xs text-neutral-700">{t('states.targetedBody')}</p>
+      <ul className="mt-1 list-disc ps-5 text-xs text-neutral-700">
+        {view.groups.map((g) => <li key={g}>{t(`states.groups.${g}`)}</li>)}
+        {view.terms ? <li>{t('states.terms')}</li> : null}
+      </ul>
+    </div>
+  );
+}
+
+function PostAction({ handle, action, label, variant }: { handle: string; action: typeof submitPostAction; label: string; variant: 'primary' | 'outline' }) {
   const router = useRouter();
   const [state, run, pending] = useActionState(action, EMPTY);
   const handled = useRef<PostFormState | null>(null);
@@ -131,7 +161,7 @@ function PostAction({ handle, action, label, variant }: { handle: string; action
     <form action={run} className="inline-flex flex-col gap-1">
       <input type="hidden" name="handle" value={handle} />
       <Button type="submit" size="sm" variant={variant} disabled={pending}>{label}</Button>
-      {state.error ? <span role="alert" className="text-xs text-danger">{t(`errors.${state.error}`)}</span> : null}
+      {state.error ? <PostError error={state.error} compact /> : null}
     </form>
   );
 }
@@ -181,7 +211,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
                   {post.stage === 'rejected' && post.reasonCode ? (
                     <p className="mt-2 text-sm text-danger">{t('rejectedBecause', { reason: t(`reasons.${post.reasonCode as 'spam_or_duplicate'}`) })}</p>
                   ) : null}
-                  {post.stage === 'awaiting_review' ? <p className="mt-2 text-xs text-neutral-600">{t('awaitingNote')}</p> : null}
+                  {post.stage === 'awaiting_review' || post.stage === 'live' ? <PublicationNotice view={post.stage === 'awaiting_review' && !post.publication ? { kind: 'standard' } : publicationView(post.stage, post.publication)} /> : null}
                   {writable ? (
                     <div className="mt-3 flex flex-wrap items-start gap-2">
                       {CAN_EDIT.includes(post.stage) ? (

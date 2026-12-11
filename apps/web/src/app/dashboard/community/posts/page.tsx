@@ -6,6 +6,7 @@ import { getBusinessPosts, getPostEligibility } from '@/lib/business-posts';
 import { communityHubGate } from '@/lib/workspace-guard';
 import { OverviewPanel, WorkspaceState } from '@/components/workspace/overview-components';
 import Link from 'next/link';
+import { ResponsibilityNotice } from '../responsibility-notice';
 import { PostsManager } from './posts-manager';
 
 /**
@@ -58,6 +59,7 @@ export default async function CommunityPostsPage() {
               formatDate={Object.fromEntries(posts.posts.map((p) => [p.handle, format.dateTime(new Date(p.publishedAt ?? p.createdAt), { dateStyle: 'medium' })]))}
             />
           </div>
+          <ResponsibilityNotice />
         </>
       )}
     </OverviewPanel>

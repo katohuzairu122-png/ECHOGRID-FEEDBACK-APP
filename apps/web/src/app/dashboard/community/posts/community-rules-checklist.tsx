@@ -19,6 +19,7 @@ export function CommunityRulesChecklist({ body, linkUrl, contentLocale, imageAss
   body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null; maxChars: number;
 }) {
   const t = useTranslations('businessCommunity.posts.screening');
+  const tPost = useTranslations('businessCommunity.posts');
   const [answer, setAnswer] = useState<ScreeningPreviewState | null>(null);
   const [busy, setBusy] = useState(true);
   const sequence = useRef(0);
@@ -53,6 +54,7 @@ export function CommunityRulesChecklist({ body, linkUrl, contentLocale, imageAss
       <p className="text-xs text-neutral-600">{t('intro')}</p>
       <Progress value={view.percent} label={t('progress', { passed: view.passed, total: view.total })} />
       <p role="status" aria-live="polite" className="text-sm font-medium" data-testid="rules-checker-verdict">{verdictText}</p>
+      {!busy && view.verdict === 'eligible' ? <Badge variant="success" data-testid="rules-checker-ready">{tPost('states.ready')}</Badge> : null}
       <ul className="space-y-1.5" aria-label={t('title')}>
         {view.checks.map((check) => (
           <li key={check.id} className="flex flex-wrap items-start gap-2 text-sm" data-testid="rules-check" data-check={check.id} data-status={check.status}>
