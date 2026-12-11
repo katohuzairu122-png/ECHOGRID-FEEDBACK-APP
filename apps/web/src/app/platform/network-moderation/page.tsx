@@ -23,6 +23,10 @@ export default async function NetworkModerationPage() {
       <Link className="underline" href={`${moderationPath}/history`}>
         Moderation history
       </Link>
+      <nav aria-label="Community moderation sections" className="flex gap-4">
+        <Link className="underline" href={`${moderationPath}/reports`}>Reports on business posts</Link>
+        <Link className="underline" href={`${moderationPath}/appeals`}>Appeals</Link>
+      </nav>
       {queue === undefined ? (
         <section className="space-y-4" aria-labelledby="queue-unavailable-title">
           <h1 className="text-2xl font-semibold">Community moderation</h1>
