@@ -23,7 +23,8 @@ Show a business, while it writes a Community post, which rules checks pass and w
 - No post text is stored by the preview; no new route, migration or permission.
 
 ## 4. Known limits
-- Arabic/RTL and Night theme were not exercised in the browser acceptance (RTL layout covered only by message tests).
+- Staff pages take their language from the business's configured default, not a cookie; the Arabic acceptance therefore sets `businesses.default_locale` in the disposable local database.
+- The Arabic footnote and all fr/es/ar checklist wording are machine-assisted drafts and are NOT legally or linguistically approved; they claim no legal compliance and the footnote says passing the checks does not mean legal compliance.
 - Contextual assessment, reports and appeals are not present; the footnote does not promise them.
 - Preview relies on the global API rate limiter; a dedicated limiter remains a later consideration.
 
@@ -32,9 +33,12 @@ Show a business, while it writes a Community post, which rules checks pass and w
 - i18n gates and draft coverage scripts pass; `tsc --noEmit` and ESLint clean.
 - Contract check: 25 real preview responses from the 01B API integration suite parsed 25/25.
 - Real-server browser acceptance (disposable DB, local API with flags on, `community-rules-checker.local.spec.ts`): 3/3 — clean post, phone-number correction and fix, off-domain link, submit stays `awaiting_review`, 390 px layout without horizontal overflow. Local-only, not in hosted CI.
+- Final validation additions (local, real server): Arabic right-to-left in Night (dark) and Day (light) themes, desktop and 390 px, each asserting `lang=ar`, `dir=rtl`, Arabic verdict/footnote from the message file, 9 rows, objective phone-number correction, no horizontal overflow, WCAG AA 4.5:1 contrast for the verdict, passed and needs-correction rows (5/5 spec tests passed). With `COMMUNITY_SCREENING_ENABLED` unset on the API the panel and the unavailable notice are absent and submit still lands in `awaiting_review` (`community-rules-checker-closed.local.spec.ts`, 1/1).
+- API integration re-run: screening 10/10 and business posts 16/16 (author cannot approve, forged verdict rejected, screening changes no post state, direct go-live without an approver refused).
 
 ## 6. Release control
 No migration. Web-only change inert while `COMMUNITY_SCREENING_ENABLED` is unset on the API. Rollback: revert the PR or leave the control off.
 
 ## 7. Changelog
 - 2026-12-11: SCREEN-01C created.
+- 2026-12-11: final validation — Arabic/RTL, Night and Day themes, control-closed browser evidence added.
