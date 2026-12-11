@@ -11,7 +11,8 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
-import { isBusinessPublishingEnabled, isPostImagesEnabled } from './network-flag';
+import { isBusinessPublishingEnabled, isCommunityScreeningEnabled, isPostImagesEnabled } from './network-flag';
+import { CommunityScreeningService } from './community-screening.service';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { ingestBusinessImage, readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
 import { R2AssetStore } from '../assets/r2-asset-store';
@@ -110,6 +111,36 @@ networkBusinessPostRoutes.get('/', (c) =>
     return ok(c, await service.list(c.get('businessId')));
   }));
 
+/**
+ * COMMUNITY-SCREEN-01B: the Community Rules Checker. Its own control (COMMUNITY_SCREENING_ENABLED, generic 404 when closed). It reports and records evidence only:
+ * it never publishes, approves or edits a post, and a result the browser computed is never accepted (the body below has no verdict field and the server recomputes).
+ */
+function screeningOpen(c: Context<Env>) {
+  if (!isCommunityScreeningEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+}
+async function withScreening<T>(c: Context<Env>, work: (service: CommunityScreeningService) => Promise<T>): Promise<T> {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return await work(new CommunityScreeningService(db, resolveDailyPostCap(c.env.NETWORK_BUSINESS_DAILY_POST_CAP)));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+}
+const previewSchema = z.object({
+  body: z.string().max(10000),
+  linkUrl: z.string().max(4096).nullish(),
+  contentLocale: z.string().min(2).max(10),
+  imageAssetId: z.string().uuid().nullish(),
+}).strict();
+
+// Stateless live checklist for unsaved text: nothing is stored. Read-only, so it is also available to an impersonation session.
+networkBusinessPostRoutes.post('/screening/preview', async (c) => {
+  screeningOpen(c);
+  const body = await parseJsonBody(c.req.raw, previewSchema);
+  c.header('Cache-Control', 'private, no-store');
+  return withScreening(c, async (service) => ok(c, await service.preview(c.get('businessId'), { body: body.body, linkUrl: body.linkUrl, contentLocale: body.contentLocale, hasImage: Boolean(body.imageAssetId) })));
+});
+
 // Declared before '/:handle' so "eligibility" is never read as a post handle.
 networkBusinessPostRoutes.get('/eligibility', (c) =>
   withService(c, async (service) => {
@@ -143,6 +174,19 @@ networkBusinessPostRoutes.put('/:handle/draft', async (c) => {
     const post = await service.saveDraft(c.get('businessId'), handle, c.get('userId') as string, body);
     await audit(c, service, 'network.business_post_draft_saved', handle);
     return ok(c, post);
+  });
+});
+
+// Screens the saved latest revision of one of the business's own posts and records the decision (idempotent). Changes no post state.
+networkBusinessPostRoutes.post('/:handle/screening', async (c) => {
+  screeningOpen(c);
+  if (c.get('impersonatedBy')) throw new AppError('An impersonation session cannot change posts.', 403, 'IMPERSONATION_READ_ONLY');
+  const handle = handleParam(c);
+  c.header('Cache-Control', 'private, no-store');
+  return withScreening(c, async (service) => {
+    const recorded = await service.screenPost(c.get('businessId'), handle, c.get('userId') as string);
+    c.set('auditMetadata', { action: 'network.business_post_screened', entityType: 'network_post_revision', entityId: recorded.decisionId });
+    return ok(c, recorded, recorded.recorded ? 201 : 200);
   });
 });
 

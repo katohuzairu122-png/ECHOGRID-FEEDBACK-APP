@@ -33,3 +33,12 @@ export function isPostImagesEnabled(env: { COMMUNITY_POST_IMAGES_ENABLED?: strin
 export function isBusinessDistributionEnabled(env: { NETWORK_BUSINESS_DISTRIBUTION_ENABLED?: string | undefined }): boolean {
   return env.NETWORK_BUSINESS_DISTRIBUTION_ENABLED === 'true';
 }
+
+/**
+ * COMMUNITY-SCREEN-01B: the Community Rules Checker (stateless preview and recorded screening decisions) is its OWN control, independent of publishing,
+ * distribution, images and the Feed. Exact "true" only; absent (the default everywhere, deliberately NOT set in wrangler [vars]) means closed and every
+ * screening route answers the generic 404. It grants no publication authority; direct publication is a separate, later control.
+ */
+export function isCommunityScreeningEnabled(env: { COMMUNITY_SCREENING_ENABLED?: string | undefined }): boolean {
+  return env.COMMUNITY_SCREENING_ENABLED === 'true';
+}
