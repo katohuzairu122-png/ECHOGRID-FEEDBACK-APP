@@ -269,6 +269,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_posting_acknowledgements": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01E: append-only record that a business acknowledged a published Community Standards version (SCR-D8). Enforcement is off until the terms are approved."
+    },
     "business_profile_revision_locations": {
       "class": "RUNTIME",
       "verbs": ["DELETE", "INSERT", "SELECT"],
@@ -399,6 +404,11 @@
       "verbs": ["DELETE", "INSERT", "SELECT"],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
+    "community_enforcement_actions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01E: append-only enforcement ledger (levels are computed, never stored). Inserted by the platform moderation service; never updated or deleted."
+    },
     "community_journey_shares": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -443,6 +453,11 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "community_publication_decisions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01E: append-only publication decisions with a facts snapshot (no post text). Inserted by the API at submission."
     },
     "community_review_responses": {
       "class": "RUNTIME",
@@ -985,6 +1000,11 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "CCP-FINAL-02 promotion definitions: immutable once out of draft, status moves by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
+    },
+    "publication_policy_bundles": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "COMMUNITY-SCREEN-01E: versioned publication policy bundles, read by the API. Written only through reviewed migrations or the later administrator console; immutable once written."
     },
     "qr_codes": {
       "class": "RUNTIME",

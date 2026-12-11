@@ -85,6 +85,10 @@ export const networkPostRevisions = pgTable('network_post_revisions', {
   decidedAt: timestamp('decided_at', { withTimezone: true }),
   decidedBy: uuid('decided_by').references(() => users.id, { onDelete: 'restrict' }),
   reasonCode: text('reason_code').$type<NetworkReasonCode>(),
+  /** COMMUNITY-SCREEN-01E: 'human' (a platform approver decided) or 'direct_publication' (an eligible-by-rule decision, no human approver). */
+  decisionBasis: text('decision_basis').notNull().default('human'),
+  /** The recorded publication decision behind a direct publication. The foreign key to community_publication_decisions is added in SQL (migration 0160) to avoid a circular schema import. */
+  publicationDecisionId: uuid('publication_decision_id'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   uniqueIndex('network_post_revisions_no_uq').on(t.postId, t.revisionNo),
@@ -99,7 +103,9 @@ export const networkPostRevisions = pgTable('network_post_revisions', {
   check('network_rev_digest_format', sql`${t.contentDigest} ~ '^[0-9a-f]{64}$'`),
   check('network_rev_status_valid', sql`${t.status} IN ('draft','submitted','approved','rejected','superseded')`),
   check('network_rev_submitted_evidence', sql`(${t.status} = 'draft') = (${t.submittedAt} IS NULL)`),
-  check('network_rev_decision_evidence', sql`${t.status} NOT IN ('approved','rejected') OR (${t.decidedAt} IS NOT NULL AND ${t.decidedBy} IS NOT NULL)`),
+  check('network_rev_decision_evidence', sql`${t.status} NOT IN ('approved','rejected') OR (${t.decidedAt} IS NOT NULL AND (${t.decidedBy} IS NOT NULL OR (${t.status} = 'approved' AND ${t.decisionBasis} = 'direct_publication')))`),
+  check('network_rev_decision_basis_valid', sql`${t.decisionBasis} IN ('human','direct_publication')`),
+  check('network_rev_direct_evidence', sql`${t.decisionBasis} = 'human' OR (${t.publicationDecisionId} IS NOT NULL AND ${t.decidedBy} IS NULL AND ${t.status} IN ('approved','superseded'))`),
   check('network_rev_rejection_reason', sql`(${t.status} = 'rejected') = (${t.reasonCode} IS NOT NULL)`),
   check('network_rev_reason_valid', sql`${t.reasonCode} IS NULL OR ${t.reasonCode} IN (${reasonList})`),
   check('network_rev_decider_not_author', sql`${t.decidedBy} IS NULL OR ${t.decidedBy} <> ${t.createdBy}`),

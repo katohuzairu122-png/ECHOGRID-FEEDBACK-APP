@@ -42,3 +42,12 @@ export function isBusinessDistributionEnabled(env: { NETWORK_BUSINESS_DISTRIBUTI
 export function isCommunityScreeningEnabled(env: { COMMUNITY_SCREENING_ENABLED?: string | undefined }): boolean {
   return env.COMMUNITY_SCREENING_ENABLED === 'true';
 }
+
+/**
+ * COMMUNITY-SCREEN-01E: direct publication (an eligible business post goes live without a platform approver) is its OWN control, independent of
+ * screening, publishing, distribution, images and the Feed. Exact "true" only; absent (the default everywhere, deliberately NOT set in wrangler [vars])
+ * means closed and every submitted post keeps waiting for a platform approver. Even when open, nothing publishes without an active, Owner-approved bundle.
+ */
+export function isCommunityDirectPublicationEnabled(env: { COMMUNITY_DIRECT_PUBLICATION_ENABLED?: string | undefined }): boolean {
+  return env.COMMUNITY_DIRECT_PUBLICATION_ENABLED === 'true';
+}

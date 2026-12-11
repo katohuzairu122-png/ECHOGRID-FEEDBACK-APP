@@ -5,6 +5,7 @@ import { businessPublicProfiles } from '../db/schema/business-profiles';
 import { businesses } from '../db/schema/businesses';
 import { businessAssets } from '../db/schema/business-assets';
 import { AppError } from '../lib/errors';
+import { CommunityPublicationService } from './community-publication.service';
 import { newProfileHandle } from '../business-profile/profile-handle';
 import {
   computeContentDigest, newNetworkHandle, normalizeNetworkContent, NetworkContentError, type NetworkContentInput,
@@ -70,7 +71,12 @@ function contentError(error: unknown): never {
  * Database triggers repeat the rules that matter (author != approver, one approver, published profile and active business to go live).
  */
 export class NetworkBusinessPostService {
-  constructor(private readonly db: Database, private readonly dailyCap: number = NETWORK_BUSINESS_DAILY_POST_CAP) {}
+  constructor(
+    private readonly db: Database,
+    private readonly dailyCap: number = NETWORK_BUSINESS_DAILY_POST_CAP,
+    /** COMMUNITY-SCREEN-01E: direct publication. Absent or `enabled: false` = every submitted post waits for a platform approver (the unchanged path). */
+    private readonly directPublication: { enabled: boolean; expiryDays?: number } = { enabled: false },
+  ) {}
 
   async list(businessId: string, limit = 50): Promise<BusinessPostView[]> {
     const rows = await this.db.execute(sql`
@@ -199,7 +205,7 @@ export class NetworkBusinessPostService {
   }
 
   /** Submit for platform review. The business must have a PUBLISHED profile and be active at this moment (and again, in the database, when it goes live). */
-  async submit(businessId: string, handle: string): Promise<BusinessPostView> {
+  async submit(businessId: string, handle: string, actorId?: string): Promise<BusinessPostView> {
     await this.db.transaction(async (tx) => {
       const post = await this.lockOwn(tx, businessId, handle);
       if (post.state === 'withdrawn') throw conflict('An archived post cannot be submitted.');
@@ -216,7 +222,14 @@ export class NetworkBusinessPostService {
       await this.assertImage(tx, businessId, draft.imageAssetId);
       const digest = await computeContentDigest({ body: draft.body, linkUrl: draft.linkUrl, contentLocale: draft.contentLocale as 'en', imageAssetId: draft.imageAssetId });
       if (digest !== draft.contentDigest) throw new AppError('The content changed after it was prepared.', 409, 'NETWORK_DIGEST_MISMATCH');
-      await tx.update(networkPostRevisions).set({ status: 'submitted', submittedAt: sql`now()` }).where(eq(networkPostRevisions.id, draft.id));
+      const [submitted] = await tx.update(networkPostRevisions).set({ status: 'submitted', submittedAt: sql`now()` }).where(eq(networkPostRevisions.id, draft.id)).returning();
+      // COMMUNITY-SCREEN-01E: with the control closed this returns `skipped` without reading anything. Otherwise an eligible post is published by rule; every other
+      // outcome leaves the revision `submitted` for a platform approver. A correction aborts the whole submission (the draft stays a draft).
+      const outcome = await new CommunityPublicationService(tx as unknown as Database, { enabled: this.directPublication.enabled, dailyCap: this.dailyCap, expiryDays: this.directPublication.expiryDays })
+        .attempt({ businessId, post, revision: submitted!, actorId: actorId ?? post.authorUserId });
+      if (outcome.kind === 'correction_required') {
+        throw new AppError('Fix the highlighted items before submitting.', 422, 'NETWORK_CORRECTION_REQUIRED', { checks: outcome.checkIds });
+      }
     });
     return this.get(businessId, handle);
   }

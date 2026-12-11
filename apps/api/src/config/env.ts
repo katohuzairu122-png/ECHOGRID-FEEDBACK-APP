@@ -362,6 +362,8 @@ export interface Bindings {
   COMMUNITY_POST_IMAGES_ENABLED?: string | undefined;
   /** COMMUNITY-SCREEN-01B: the live Community Rules Checker (preview and recorded decisions). Exact "true" only; absent = closed. It never changes who may publish. */
   COMMUNITY_SCREENING_ENABLED?: string | undefined;
+  /** COMMUNITY-SCREEN-01E: direct publication of eligible business posts. Exact "true" only; absent = closed and every post keeps waiting for a platform approver. Independent of every other control; intentionally absent from wrangler [vars]. */
+  COMMUNITY_DIRECT_PUBLICATION_ENABLED?: string | undefined;
   /** BCOMM-03: optional posts-per-business-per-24h cap, a whole number 1..100 (default 5). */
   NETWORK_BUSINESS_DAILY_POST_CAP?: string | undefined;
   /** CONTROL-01: independent server operation gates; unset/malformed = disabled.
