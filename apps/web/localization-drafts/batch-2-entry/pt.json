@@ -1204,6 +1204,30 @@
             "back": "Voltar ao Feed",
             "delete": "Excluir"
           }
+        },
+        "report": {
+          "action": "Denunciar publicação",
+          "title": "Denunciar esta publicação",
+          "intro": "Diga-nos o que está errado. O negócio não é informado de quem denunciou.",
+          "reasons": {
+            "spam": "Spam ou publicações repetidas",
+            "harassment": "Assédio ou ódio",
+            "threat": "Ameaças ou violência",
+            "scam": "Burla ou fraude",
+            "impersonation": "Fingir ser outra pessoa",
+            "misleading": "Informação enganosa",
+            "illegal": "Conteúdo ou produtos ilegais",
+            "personal_data": "Informações pessoais divulgadas",
+            "unsafe_link": "Ligação insegura",
+            "other": "Outro motivo"
+          },
+          "noteLabel": "Adicione uma nota (opcional)",
+          "submit": "Enviar denúncia",
+          "cancel": "Cancelar",
+          "sent": "Obrigado. A sua denúncia foi recebida e será analisada.",
+          "errFailed": "Não foi possível enviar a denúncia. Tente novamente.",
+          "errLimit": "Enviou muitas denúncias hoje. Tente novamente amanhã.",
+          "errGone": "Esta publicação já não está disponível."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Início",
       "participation": "Participação",
       "posts": "Minhas publicações",
-      "insights": "Análises"
+      "insights": "Análises",
+      "notices": "Avisos"
     },
     "status": {
       "title": "Status de liberação",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Publique o perfil da sua empresa antes de enviar uma publicação.",
           "terms_not_acknowledged": "Aceite os termos da Comunidade antes de enviar."
         }
+      },
+      "states": {
+        "ready": "Pronto para publicar",
+        "published": "Publicado. As verificações automáticas foram aprovadas e a sua publicação está no ar.",
+        "targetedTitle": "Revisão direcionada necessária",
+        "targetedBody": "Um revisor da plataforma verificará esta publicação antes de ela ir ao ar.",
+        "groups": {
+          "content": "O assunto, o idioma ou a imagem precisa de uma análise mais atenta.",
+          "standing": "A verificação ou o perfil do seu negócio precisa de atenção.",
+          "history": "Uma decisão de moderação recente aplica-se ao seu negócio.",
+          "limit": "Atingiu o limite de publicação direta.",
+          "unknown": "Não foi possível concluir uma verificação necessária."
+        },
+        "correction": "Correção necessária. Corrija os itens destacados e envie novamente.",
+        "unavailable": "A publicação não está disponível neste momento. O seu rascunho está guardado.",
+        "ineligible": "O seu negócio ainda não pode enviar publicações.",
+        "terms": "É necessário reconhecer as Normas da comunidade antes da publicação direta."
+      }
+    },
+    "moderation": {
+      "title": "Avisos de moderação",
+      "description": "Decisões sobre as suas publicações, com os motivos e como recorrer.",
+      "empty": "Não há avisos de moderação.",
+      "unavailable": "Não é possível carregar os avisos neste momento.",
+      "responsibility": {
+        "title": "A sua responsabilidade e os nossos direitos",
+        "users": "É responsável pelo conteúdo que publica e deve cumprir as Normas da comunidade da Tentaship.",
+        "rights": "A Tentaship reserva-se os direitos adequados para restringir ou remover conteúdo e aplicar as suas Normas da comunidade, nos termos da lei aplicável."
+      },
+      "kinds": {
+        "rejection": "Publicação não aprovada",
+        "post_removal": "Publicação removida",
+        "level_change": "Alteração do seu nível de publicação",
+        "appeal_outcome": "Decisão do recurso",
+        "reinstatement": "Reposição"
+      },
+      "effects": {
+        "revision_rejected": "Esta versão não foi aprovada e não foi publicada.",
+        "post_removed": "A publicação foi retirada.",
+        "level_1": "As suas publicações passam agora por revisão de uma pessoa antes de serem publicadas.",
+        "level_2": "A publicação está suspensa para o seu negócio.",
+        "appeal_upheld": "A decisão original mantém-se.",
+        "appeal_overturned": "A decisão foi revertida.",
+        "appeal_overturned_post_restored": "A decisão foi revertida e a publicação voltou ao ar.",
+        "appeal_modified": "A decisão foi alterada.",
+        "severity_modified": "A decisão foi alterada após o seu recurso."
+      },
+      "fields": {
+        "action": "Ação tomada",
+        "rule": "Regra aplicada",
+        "statement": "Declaração de motivos",
+        "date": "Data",
+        "automatedYes": "As verificações automáticas contribuíram. Uma pessoa tomou a decisão.",
+        "automatedNo": "Uma pessoa tomou esta decisão. As verificações automáticas não contribuíram."
+      },
+      "appeal": {
+        "available": "Pode recorrer desta decisão até {date}.",
+        "expired": "O prazo de recurso terminou.",
+        "notAvailable": "Esta decisão não pode ser objeto de recurso.",
+        "open": "Recorrer desta decisão",
+        "statementLabel": "Porque discorda?",
+        "help": "Uma pessoa que não participou na primeira decisão analisa o seu recurso. Só pode recorrer uma vez.",
+        "submit": "Enviar recurso",
+        "cancel": "Cancelar",
+        "sent": "O seu recurso foi enviado.",
+        "pending": "Recurso recebido. Aguarda análise.",
+        "upheld": "Recurso decidido: a decisão original mantém-se.",
+        "overturned": "Recurso decidido: a decisão foi revertida.",
+        "modified": "Recurso decidido: a decisão foi alterada.",
+        "errAlready": "Já foi apresentado um recurso para esta decisão.",
+        "errFailed": "Não foi possível enviar o recurso. Tente novamente.",
+        "errInvalid": "Escreva uma breve declaração a explicar o seu recurso (até 1000 caracteres)."
       }
     }
   },

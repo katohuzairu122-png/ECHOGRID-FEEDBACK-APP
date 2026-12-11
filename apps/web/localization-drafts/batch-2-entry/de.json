@@ -1204,6 +1204,30 @@
             "back": "Zurück zum Feed",
             "delete": "Löschen"
           }
+        },
+        "report": {
+          "action": "Beitrag melden",
+          "title": "Diesen Beitrag melden",
+          "intro": "Sagen Sie uns, was nicht stimmt. Das Unternehmen erfährt nicht, wer gemeldet hat.",
+          "reasons": {
+            "spam": "Spam oder wiederholte Beiträge",
+            "harassment": "Belästigung oder Hass",
+            "threat": "Drohungen oder Gewalt",
+            "scam": "Betrug",
+            "impersonation": "Vortäuschen einer anderen Identität",
+            "misleading": "Irreführende Angaben",
+            "illegal": "Illegale Inhalte oder Waren",
+            "personal_data": "Persönliche Daten weitergegeben",
+            "unsafe_link": "Unsicherer Link",
+            "other": "Etwas anderes"
+          },
+          "noteLabel": "Notiz hinzufügen (optional)",
+          "submit": "Meldung senden",
+          "cancel": "Abbrechen",
+          "sent": "Danke. Ihre Meldung ist eingegangen und wird geprüft.",
+          "errFailed": "Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+          "errLimit": "Sie haben heute viele Meldungen gesendet. Bitte versuchen Sie es morgen erneut.",
+          "errGone": "Dieser Beitrag ist nicht mehr verfügbar."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Startseite",
       "participation": "Teilnahme",
       "posts": "Meine Beiträge",
-      "insights": "Auswertungen"
+      "insights": "Auswertungen",
+      "notices": "Hinweise"
     },
     "status": {
       "title": "Freigabestatus",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Veröffentlichen Sie Ihr Unternehmensprofil, bevor Sie einen Beitrag einreichen.",
           "terms_not_acknowledged": "Bestätigen Sie die Community-Bedingungen, bevor Sie einreichen."
         }
+      },
+      "states": {
+        "ready": "Bereit zur Veröffentlichung",
+        "published": "Veröffentlicht. Die automatischen Prüfungen wurden bestanden und Ihr Beitrag ist online.",
+        "targetedTitle": "Gezielte Prüfung erforderlich",
+        "targetedBody": "Ein Prüfer der Plattform kontrolliert diesen Beitrag, bevor er online gehen kann.",
+        "groups": {
+          "content": "Thema, Sprache oder Bild müssen genauer angesehen werden.",
+          "standing": "Die Verifizierung oder das Profil Ihres Unternehmens braucht Aufmerksamkeit.",
+          "history": "Eine aktuelle Moderationsentscheidung betrifft Ihr Unternehmen.",
+          "limit": "Sie haben das Limit für die direkte Veröffentlichung erreicht.",
+          "unknown": "Eine erforderliche Prüfung konnte nicht abgeschlossen werden."
+        },
+        "correction": "Korrektur erforderlich. Beheben Sie die markierten Punkte und reichen Sie erneut ein.",
+        "unavailable": "Die Veröffentlichung ist derzeit nicht verfügbar. Ihr Entwurf ist gespeichert.",
+        "ineligible": "Ihr Unternehmen kann noch keine Beiträge einreichen.",
+        "terms": "Vor der direkten Veröffentlichung ist die Bestätigung der Community-Standards erforderlich."
+      }
+    },
+    "moderation": {
+      "title": "Moderationshinweise",
+      "description": "Entscheidungen zu Ihren Beiträgen, mit Begründungen und Hinweisen zum Widerspruch.",
+      "empty": "Es gibt keine Moderationshinweise.",
+      "unavailable": "Die Hinweise können gerade nicht geladen werden.",
+      "responsibility": {
+        "title": "Ihre Verantwortung und unsere Rechte",
+        "users": "Sie sind für die von Ihnen veröffentlichten Inhalte verantwortlich und müssen die Community-Standards von Tentaship einhalten.",
+        "rights": "Tentaship behält sich im Rahmen des geltenden Rechts angemessene Rechte vor, Inhalte einzuschränken oder zu entfernen und seine Community-Standards durchzusetzen."
+      },
+      "kinds": {
+        "rejection": "Beitrag nicht freigegeben",
+        "post_removal": "Beitrag entfernt",
+        "level_change": "Änderung Ihrer Veröffentlichungsstufe",
+        "appeal_outcome": "Entscheidung über den Widerspruch",
+        "reinstatement": "Wiederherstellung"
+      },
+      "effects": {
+        "revision_rejected": "Diese Fassung wurde nicht freigegeben und nicht veröffentlicht.",
+        "post_removed": "Der Beitrag wurde entfernt.",
+        "level_1": "Ihre Beiträge werden jetzt vor der Veröffentlichung von einer Person geprüft.",
+        "level_2": "Die Veröffentlichung ist für Ihr Unternehmen ausgesetzt.",
+        "appeal_upheld": "Die ursprüngliche Entscheidung bleibt bestehen.",
+        "appeal_overturned": "Die Entscheidung wurde aufgehoben.",
+        "appeal_overturned_post_restored": "Die Entscheidung wurde aufgehoben und der Beitrag ist wieder online.",
+        "appeal_modified": "Die Entscheidung wurde geändert.",
+        "severity_modified": "Die Entscheidung wurde nach Ihrem Widerspruch geändert."
+      },
+      "fields": {
+        "action": "Getroffene Maßnahme",
+        "rule": "Angewandte Regel",
+        "statement": "Begründung",
+        "date": "Datum",
+        "automatedYes": "Automatische Prüfungen haben beigetragen. Eine Person hat entschieden.",
+        "automatedNo": "Diese Entscheidung hat eine Person getroffen. Automatische Prüfungen haben nicht beigetragen."
+      },
+      "appeal": {
+        "available": "Sie können dieser Entscheidung bis {date} widersprechen.",
+        "expired": "Die Widerspruchsfrist ist abgelaufen.",
+        "notAvailable": "Gegen diese Entscheidung ist kein Widerspruch möglich.",
+        "open": "Dieser Entscheidung widersprechen",
+        "statementLabel": "Warum stimmen Sie nicht zu?",
+        "help": "Eine Person, die an der ersten Entscheidung nicht beteiligt war, prüft Ihren Widerspruch. Sie können nur einmal widersprechen.",
+        "submit": "Widerspruch senden",
+        "cancel": "Abbrechen",
+        "sent": "Ihr Widerspruch wurde gesendet.",
+        "pending": "Widerspruch eingegangen. Er wartet auf Prüfung.",
+        "upheld": "Widerspruch entschieden: Die ursprüngliche Entscheidung bleibt bestehen.",
+        "overturned": "Widerspruch entschieden: Die Entscheidung wurde aufgehoben.",
+        "modified": "Widerspruch entschieden: Die Entscheidung wurde geändert.",
+        "errAlready": "Für diese Entscheidung wurde bereits ein Widerspruch eingelegt.",
+        "errFailed": "Der Widerspruch konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+        "errInvalid": "Schreiben Sie eine kurze Erklärung zu Ihrem Widerspruch (höchstens 1.000 Zeichen)."
       }
     }
   },

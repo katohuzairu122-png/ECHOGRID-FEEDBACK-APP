@@ -331,6 +331,7 @@ describe('layout', () => {
       ['Participation', '/dashboard/community/participation'],
       ['My Posts', '/dashboard/community/posts'],
       ['Insights', '/dashboard/community/insights'],
+      ['Notices', '/dashboard/community/notices'],
     ]);
     expect(within(tabs).getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByText('child-content')).toBeInTheDocument();

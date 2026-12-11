@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
+import { parseBusinessPost } from '@/lib/business-posts';
+import { publicationView, type PublicationView } from '@/lib/community-publication-view';
 import { parseScreeningResult, type ScreeningPreviewState } from '@/lib/community-screening-view';
 
 /**
@@ -13,8 +15,11 @@ import { parseScreeningResult, type ScreeningPreviewState } from '@/lib/communit
 export interface PostFormState {
   ok?: boolean;
   /** One of the keys under `businessCommunity.posts.errors`. */
-  error?: 'closed' | 'forbidden' | 'invalid' | 'link' | 'conflict' | 'cap' | 'profile' | 'inactive' | 'image' | 'imageUnavailable' | 'failed';
+  error?: 'closed' | 'forbidden' | 'invalid' | 'link' | 'conflict' | 'cap' | 'profile' | 'inactive' | 'image' | 'imageUnavailable' | 'failed'
+    | 'correction' | 'unavailable';
   handle?: string;
+  /** What the server did with a submission (COMMUNITY-SCREEN-WEB-01). Absent unless a post was submitted. The server's answer, never computed here. */
+  outcome?: PublicationView | undefined;
   /** True when the text was saved even though a requested submission for review was refused (the error says why). */
   saved?: boolean;
 }
@@ -45,12 +50,14 @@ export async function uploadPostImageAction(formData: FormData): Promise<PostIma
 
 function errorKey(error: unknown): NonNullable<PostFormState['error']> {
   if (!(error instanceof ApiError)) return 'failed';
+  if (error.code === 'NETWORK_CORRECTION_REQUIRED') return 'correction';
   if (error.code === 'NETWORK_BUSINESS_INACTIVE') return 'inactive';
   if (error.code === 'NETWORK_IMAGE_INVALID' || error.code === 'ASSET_INVALID' || error.code === 'ASSET_TOO_LARGE') return 'image';
   if (error.code === 'STORAGE_NOT_CONFIGURED' || error.code === 'STORAGE_FAILED') return 'imageUnavailable';
   if (error.code === 'NETWORK_PROFILE_REQUIRED' || error.code === 'NETWORK_PROFILE_NOT_PUBLISHED') return 'profile';
   if (error.code === 'NETWORK_LINK_DOMAIN') return 'link';
   if (error.code === 'NETWORK_DAILY_CAP' || error.status === 429) return 'cap';
+  if (error.status === 503) return 'unavailable';
   if (error.status === 404) return 'closed';
   if (error.status === 403) return 'forbidden';
   if (error.status === 409) return 'conflict';
@@ -81,7 +88,8 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
       // Explicit "Save and submit for review": the draft is kept even when submission is refused (unpublished profile, inactive business),
       // and the error names the unmet requirement. Submission goes to PLATFORM MODERATION; it never publishes anything.
       try {
-        await apiFetch(`/network/business-posts/${saved.handle}/submit`, { method: 'POST', businessId: business.id });
+        const view = parseBusinessPost(await apiFetch<unknown>(`/network/business-posts/${saved.handle}/submit`, { method: 'POST', businessId: business.id }));
+        return { ok: true, handle: saved.handle, outcome: view ? publicationView(view.stage, view.publication) : undefined };
       } catch (error) {
         return { error: errorKey(error), handle: saved.handle, saved: true };
       }
@@ -97,9 +105,10 @@ async function simple(action: 'submit' | 'archive', formData: FormData): Promise
   if (!business) return { error: 'failed' };
   const handle = String(formData.get('handle') ?? '');
   try {
-    await apiFetch(`/network/business-posts/${handle}/${action}`, { method: 'POST', businessId: business.id });
+    const answer = await apiFetch<unknown>(`/network/business-posts/${handle}/${action}`, { method: 'POST', businessId: business.id });
     revalidatePath('/dashboard/community/posts');
-    return { ok: true, handle };
+    const view = action === 'submit' ? parseBusinessPost(answer) : null;
+    return { ok: true, handle, outcome: view ? publicationView(view.stage, view.publication) : undefined };
   } catch (error) {
     return { error: errorKey(error) };
   }

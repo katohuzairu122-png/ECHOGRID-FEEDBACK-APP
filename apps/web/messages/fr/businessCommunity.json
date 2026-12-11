@@ -9,7 +9,8 @@
     "home": "Accueil",
     "participation": "Participation",
     "posts": "Mes publications",
-    "insights": "Statistiques"
+    "insights": "Statistiques",
+    "notices": "Avis"
   },
   "status": {
     "title": "État du déploiement",
@@ -247,6 +248,23 @@
         "profile_unpublished": "Publiez votre profil professionnel avant de soumettre une publication.",
         "terms_not_acknowledged": "Acceptez les conditions de la Communauté avant de soumettre."
       }
+    },
+    "states": {
+      "ready": "Prêt à publier",
+      "published": "Publié. Les contrôles automatiques sont réussis et votre publication est en ligne.",
+      "targetedTitle": "Examen ciblé requis",
+      "targetedBody": "Un modérateur de la plateforme examinera cette publication avant sa mise en ligne.",
+      "groups": {
+        "content": "Le sujet, la langue ou l’image nécessite un examen plus attentif.",
+        "standing": "La vérification ou le profil de votre entreprise demande votre attention.",
+        "history": "Une décision de modération récente concerne votre entreprise.",
+        "limit": "Vous avez atteint la limite de publication directe.",
+        "unknown": "Un contrôle requis n’a pas pu être terminé."
+      },
+      "correction": "Correction requise. Corrigez les éléments signalés, puis soumettez à nouveau.",
+      "unavailable": "La publication est indisponible pour le moment. Votre brouillon est enregistré.",
+      "ineligible": "Votre entreprise ne peut pas encore soumettre de publications.",
+      "terms": "La prise en compte des Standards de la communauté est requise avant la publication directe."
     }
   },
   "insights": {
@@ -293,5 +311,60 @@
   "states": {
     "loading": "Chargement de la Communauté…",
     "error": "Cette section n'a pas pu être chargée. Réessayez plus tard."
+  },
+  "moderation": {
+    "title": "Avis de modération",
+    "description": "Décisions concernant vos publications, avec les motifs et la marche à suivre pour faire appel.",
+    "empty": "Aucun avis de modération.",
+    "unavailable": "Les avis ne peuvent pas être chargés pour le moment.",
+    "responsibility": {
+      "title": "Votre responsabilité et nos droits",
+      "users": "Vous êtes responsable du contenu que vous publiez et devez respecter les Standards de la communauté de Tentaship.",
+      "rights": "Tentaship se réserve les droits appropriés de restreindre ou de supprimer des contenus et de faire appliquer ses Standards de la communauté, sous réserve de la loi applicable."
+    },
+    "kinds": {
+      "rejection": "Publication non approuvée",
+      "post_removal": "Publication retirée",
+      "level_change": "Changement de votre niveau de publication",
+      "appeal_outcome": "Décision sur l’appel",
+      "reinstatement": "Rétablissement"
+    },
+    "effects": {
+      "revision_rejected": "Cette version n’a pas été approuvée et n’a pas été publiée.",
+      "post_removed": "La publication a été retirée.",
+      "level_1": "Vos publications sont désormais examinées par une personne avant leur mise en ligne.",
+      "level_2": "La publication est suspendue pour votre entreprise.",
+      "appeal_upheld": "La décision initiale est maintenue.",
+      "appeal_overturned": "La décision a été annulée.",
+      "appeal_overturned_post_restored": "La décision a été annulée et la publication est de nouveau en ligne.",
+      "appeal_modified": "La décision a été modifiée.",
+      "severity_modified": "La décision a été modifiée à la suite de votre appel."
+    },
+    "fields": {
+      "action": "Mesure prise",
+      "rule": "Règle appliquée",
+      "statement": "Exposé des motifs",
+      "date": "Date",
+      "automatedYes": "Des contrôles automatiques ont contribué. Une personne a pris la décision.",
+      "automatedNo": "Une personne a pris cette décision. Aucun contrôle automatique n’a contribué."
+    },
+    "appeal": {
+      "available": "Vous pouvez faire appel de cette décision jusqu’au {date}.",
+      "expired": "Le délai d’appel est terminé.",
+      "notAvailable": "Cette décision ne peut pas faire l’objet d’un appel.",
+      "open": "Faire appel de cette décision",
+      "statementLabel": "Pourquoi n’êtes-vous pas d’accord ?",
+      "help": "Une personne qui n’a pas pris part à la première décision examine votre appel. Vous pouvez faire appel une seule fois.",
+      "submit": "Envoyer l’appel",
+      "cancel": "Annuler",
+      "sent": "Votre appel a été envoyé.",
+      "pending": "Appel reçu. Il est en attente d’examen.",
+      "upheld": "Appel tranché : la décision initiale est maintenue.",
+      "overturned": "Appel tranché : la décision a été annulée.",
+      "modified": "Appel tranché : la décision a été modifiée.",
+      "errAlready": "Un appel a déjà été déposé pour cette décision.",
+      "errFailed": "L’appel n’a pas pu être envoyé. Veuillez réessayer.",
+      "errInvalid": "Rédigez une courte déclaration expliquant votre appel (1 000 caractères maximum)."
+    }
   }
 }

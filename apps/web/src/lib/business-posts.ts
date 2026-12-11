@@ -1,5 +1,6 @@
 import 'server-only';
 import { ApiError, apiFetch } from './api-client';
+import { parsePublication, type PostPublication } from './community-publication-view';
 
 /**
  * BCOMM-03: the business's own Community posts, read from the API. The server owns every rule (permission, tenancy, moderation state); this
@@ -21,6 +22,8 @@ export interface BusinessPost {
   imageAssetId: string | null;
   publishedAt: string | null;
   createdAt: string;
+  /** The server's publication decision (codes only), or null when none was recorded or the API predates it. */
+  publication: PostPublication | null;
 }
 
 export type BusinessPosts = { state: 'ready'; posts: BusinessPost[] } | { state: 'forbidden' } | { state: 'unavailable' };
@@ -44,6 +47,7 @@ export function parseBusinessPost(value: unknown): BusinessPost | null {
   return {
     handle: v.handle, stage: v.stage as PostStage, latestRevisionNo: v.latestRevisionNo, reasonCode: v.reasonCode as string | null,
     body: v.body, linkUrl: v.linkUrl as string | null, contentLocale: v.contentLocale, imageAssetId: image as string | null, publishedAt: v.publishedAt as string | null, createdAt: v.createdAt,
+    publication: parsePublication(v.publication),
   };
 }
 
