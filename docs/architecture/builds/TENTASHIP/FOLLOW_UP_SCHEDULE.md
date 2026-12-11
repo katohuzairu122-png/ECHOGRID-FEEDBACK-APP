@@ -329,7 +329,7 @@ Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_
 | ID | Block | Status (strict) |
 |---|---|---|
 | SCREEN-01A | Reconciliation of moderation architecture, conflicts C-1 to C-6, exact server/database/policy changes, Owner decisions SCR-D1 to D9, roadmap | implemented; merged (documentation only, PR #849) |
-| SCREEN-01B | Shared deterministic checker, versioned policy and decision tables (migration 0159), server preview and recorded-screening routes behind `COMMUNITY_SCREENING_ENABLED` (off); no publication authority change (`COMMUNITY_SCREEN_01B_CHECKER_AND_POLICY_TABLES.md`) | implemented; tested (local disposable PostgreSQL); draft PR |
+| SCREEN-01B | Shared deterministic checker, versioned policy and decision tables (migration 0159), server preview and recorded-screening routes behind `COMMUNITY_SCREENING_ENABLED` (off); no publication authority change (`COMMUNITY_SCREEN_01B_CHECKER_AND_POLICY_TABLES.md`) | implemented; tested (local disposable PostgreSQL); CI verified; merged (PR #850) |
 | SCREEN-01C | Live checklist, progress, preview and corrections in My Posts (manual approval unchanged) | not started |
 | SCREEN-01D | Risk tiers, fail-safe, contextual assessment as escalation only | not started |
 | SCREEN-01E | Direct-publication path, trigger migration, idempotency, independent control (off) | not started; needs SCR-D1 to D4 and D8 rulings |
@@ -343,5 +343,18 @@ Directive: confirm required hosted checks on the latest heads of #847, #848 and 
 
 | ID | Item | Status (strict) |
 |---|---|---|
-| SCREEN-01B closure | CI on latest heads of #847, #848, #850; mergeability and stack checks | in progress (see PR) |
-| SCREEN-01C plan | Implementation plan for the live checklist in My Posts | implemented (documentation only, draft PR); implementation not authorized |
+| SCREEN-01B closure | CI on latest heads of #847, #848, #850; mergeability and stack checks | CI verified; merged (PRs #846 to #851) |
+| SCREEN-01C plan | Implementation plan for the live checklist in My Posts | implemented; merged (documentation only, PR #851); implementation not authorized |
+
+## SCR-OWNER-2026-12-11 — Owner rulings on SCR-D1 to D4 and D8 (recorded 2026-12-11)
+
+Record: `COMMUNITY_SCREEN_01_OWNER_DECISION_RECORD.md` (status: proposed for Owner confirmation; contains the Owner-supplied draft "User Responsibility and Platform Moderation" text, unreviewed and unpublished).
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| SCR-D1 | N-03 amended to risk-based direct publication of eligible, clean text posts; human moderation retained; approval triggers not bypassed | Owner ruling recorded (conditional); nothing implemented |
+| SCR-D2 | NETWORK-00 section 2 amended for deterministic, policy-versioned eligibility; model may only escalate | Owner ruling recorded (conditional); nothing implemented |
+| SCR-D3 | Versioned Community content policy for Owner approval and legal review | Owner ruling recorded; policy not drafted |
+| SCR-D4 | Direct-publication eligibility: active account, published profile, verified identity, no suspension, no disqualifying enforcement history | Owner ruling recorded; identity source, thresholds, expiry and appeal effects undefined |
+| SCR-D8 | Community terms acknowledgement validation, enforcement off until terms approved | Owner ruling recorded; not implemented |
+| SCREEN-01C | Live checklist in My Posts (step 1 of the Owner's implementation order) | not started; explicit authorization of the block requested |
