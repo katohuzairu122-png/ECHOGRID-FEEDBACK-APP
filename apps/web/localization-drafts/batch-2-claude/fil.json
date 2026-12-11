@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Marketing ng negosyo ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Pahintulot sa loyalty",
   "legal.privacyCenter.history.purposes.community_membership": "Membership sa Komunidad",
-  "legal.privacyCenter.history.purposes.survey_participation": "Pakikilahok sa pananaliksik"
+  "legal.privacyCenter.history.purposes.survey_participation": "Pakikilahok sa pananaliksik",
+  "legal.translations.title": "Mga wika",
+  "legal.translations.note": "Ang salin lamang na may naitalang pag-apruba ang ipinapakita bilang legal na teksto. Kung wala, ang tekstong Ingles ang masusunod.",
+  "legal.translations.governing": "Ang masusunod na teksto",
+  "legal.translations.approved": "Available ang aprubadong salin",
+  "legal.translations.notApproved": "Walang aprubadong salin. Ang tekstong Ingles ang masusunod.",
+  "legal.context.communityStandards": "Basahin ang Mga Pamantayan ng Komunidad na nalalapat sa mga post",
+  "legal.context.privacy": "Paano ginagamit ang iyong mga sagot: Patakaran sa Privacy"
 }

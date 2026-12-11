@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1615,
+  "sourceKeysInNamespaces": 1622,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,14 +35,14 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1547,
+  "inScope": 1554,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 256,
-    "b6-legal": 190
+    "b6-legal": 197
   },
   "keys": [
     {
@@ -6991,6 +6991,16 @@
       "batch": "b6-legal"
     },
     {
+      "key": "legal.context.communityStandards",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.context.privacy",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
       "key": "legal.current",
       "namespace": "legal",
       "batch": "b6-legal"
@@ -7757,6 +7767,31 @@
     },
     {
       "key": "legal.translationUnavailable",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.translations.approved",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.translations.governing",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.translations.notApproved",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.translations.note",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.translations.title",
       "namespace": "legal",
       "batch": "b6-legal"
     },

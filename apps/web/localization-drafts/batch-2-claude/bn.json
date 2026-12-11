@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "ব্যবসায়িক মার্কেটিং ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "লয়্যালটি অনুমতি",
   "legal.privacyCenter.history.purposes.community_membership": "কমিউনিটি সদস্যপদ",
-  "legal.privacyCenter.history.purposes.survey_participation": "গবেষণায় অংশগ্রহণ"
+  "legal.privacyCenter.history.purposes.survey_participation": "গবেষণায় অংশগ্রহণ",
+  "legal.translations.title": "ভাষাসমূহ",
+  "legal.translations.note": "শুধু যে অনুবাদের অনুমোদন রেকর্ড করা আছে তাকেই আইনি পাঠ হিসেবে দেখানো হয়। না থাকলে ইংরেজি পাঠই প্রযোজ্য।",
+  "legal.translations.governing": "প্রযোজ্য পাঠ",
+  "legal.translations.approved": "অনুমোদিত অনুবাদ পাওয়া যায়",
+  "legal.translations.notApproved": "কোনো অনুমোদিত অনুবাদ নেই। ইংরেজি পাঠই প্রযোজ্য।",
+  "legal.context.communityStandards": "পোস্টের ক্ষেত্রে প্রযোজ্য কমিউনিটি মানদণ্ড পড়ুন",
+  "legal.context.privacy": "আপনার উত্তর কীভাবে ব্যবহৃত হয়: গোপনীয়তা নীতি"
 }

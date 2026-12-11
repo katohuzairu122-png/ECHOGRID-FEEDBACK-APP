@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "商家营销（{channel}）",
   "legal.privacyCenter.history.purposes.join_loyalty": "忠诚度权限",
   "legal.privacyCenter.history.purposes.community_membership": "社区成员资格",
-  "legal.privacyCenter.history.purposes.survey_participation": "参与研究"
+  "legal.privacyCenter.history.purposes.survey_participation": "参与研究",
+  "legal.translations.title": "语言",
+  "legal.translations.note": "只有已记录批准的译文才会作为法律文本显示。没有时，以英文文本为准。",
+  "legal.translations.governing": "以此为准的文本",
+  "legal.translations.approved": "有已批准的译文",
+  "legal.translations.notApproved": "没有已批准的译文。以英文文本为准。",
+  "legal.context.communityStandards": "阅读适用于帖子的社区准则",
+  "legal.context.privacy": "您的回答如何被使用：隐私政策"
 }

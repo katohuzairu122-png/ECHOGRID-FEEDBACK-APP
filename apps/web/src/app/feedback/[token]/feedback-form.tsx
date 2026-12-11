@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { LegalContextLink } from '@/components/legal-center/legal-context-link';
 import {
   submitFeedbackAction,
   generateFollowUpQuestionAction,
@@ -173,6 +174,7 @@ export function FeedbackForm({ token, branchName, businessName, submissionKey, f
                       </div>
                     </div>
                   </details>
+                  <LegalContextLink target="privacy" />
 
                   <Button type="submit" disabled={followUpPending} size="lg" className="w-full">
                     {followUpPending ? t('continuing') : t('continue')}

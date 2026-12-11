@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "व्यवसाय मार्केटिंग ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "लॉयल्टी अनुमति",
   "legal.privacyCenter.history.purposes.community_membership": "कम्युनिटी सदस्यता",
-  "legal.privacyCenter.history.purposes.survey_participation": "शोध में भागीदारी"
+  "legal.privacyCenter.history.purposes.survey_participation": "शोध में भागीदारी",
+  "legal.translations.title": "भाषाएँ",
+  "legal.translations.note": "केवल उस अनुवाद को कानूनी पाठ के रूप में दिखाया जाता है जिसकी स्वीकृति दर्ज है। जहाँ ऐसा नहीं है, वहाँ अंग्रेज़ी पाठ मान्य है।",
+  "legal.translations.governing": "मान्य पाठ",
+  "legal.translations.approved": "स्वीकृत अनुवाद उपलब्ध है",
+  "legal.translations.notApproved": "कोई स्वीकृत अनुवाद नहीं। अंग्रेज़ी पाठ मान्य है।",
+  "legal.context.communityStandards": "पोस्ट पर लागू कम्युनिटी मानक पढ़ें",
+  "legal.context.privacy": "आपके उत्तरों का उपयोग कैसे होता है: गोपनीयता नीति"
 }

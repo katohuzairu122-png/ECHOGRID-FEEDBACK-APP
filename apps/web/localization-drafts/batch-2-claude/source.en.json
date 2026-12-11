@@ -1545,5 +1545,12 @@
   "legal.joinDisclosure.termsVersion": "Terms of Service, version {version}",
   "legal.joinDisclosure.privacyVersion": "Privacy Policy, version {version}",
   "legal.joinDisclosure.errors.required": "Review the programme details before joining.",
-  "legal.joinDisclosure.errors.stale": "The programme details changed. Review them and try again."
+  "legal.joinDisclosure.errors.stale": "The programme details changed. Review them and try again.",
+  "legal.translations.title": "Languages",
+  "legal.translations.note": "Only a translation with a recorded approval is shown as legal text. Where there is none, the English text governs.",
+  "legal.translations.governing": "Governing text",
+  "legal.translations.approved": "Approved translation available",
+  "legal.translations.notApproved": "No approved translation. The English text governs.",
+  "legal.context.communityStandards": "Read the Community Standards that apply to posts",
+  "legal.context.privacy": "How your answers are used: Privacy Policy"
 }

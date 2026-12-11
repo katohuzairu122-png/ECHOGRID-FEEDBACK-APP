@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "İşletme pazarlaması ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Sadakat izni",
   "legal.privacyCenter.history.purposes.community_membership": "Topluluk üyeliği",
-  "legal.privacyCenter.history.purposes.survey_participation": "Araştırmaya katılım"
+  "legal.privacyCenter.history.purposes.survey_participation": "Araştırmaya katılım",
+  "legal.translations.title": "Diller",
+  "legal.translations.note": "Yalnızca onayı kayıtlı olan çeviri hukuki metin olarak gösterilir. Böyle bir çeviri yoksa İngilizce metin esastır.",
+  "legal.translations.governing": "Esas metin",
+  "legal.translations.approved": "Onaylı çeviri mevcut",
+  "legal.translations.notApproved": "Onaylı çeviri yok. İngilizce metin esastır.",
+  "legal.context.communityStandards": "Gönderiler için geçerli Topluluk Standartlarını okuyun",
+  "legal.context.privacy": "Yanıtlarınızın nasıl kullanıldığı: Gizlilik Politikası"
 }

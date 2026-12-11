@@ -43,7 +43,7 @@ export type PublicLegalVersion = {
 };
 export type PublicLegalListEntry = {
   slug: string;
-  published: Array<{ locale: string; jurisdiction: string; versionNo: number; effectiveDate: string | null; publishedAt: string | null }>;
+  published: Array<{ locale: string; jurisdiction: string; versionNo: number; effectiveDate: string | null; publishedAt: string | null; translationStatus?: string }>;
 };
 
 // ---------- text -> blocks ----------
@@ -151,4 +151,27 @@ export function buildDownloadText(v: PublicLegalVersion): string {
     v.body ?? '',
     '',
   ].join('\n');
+}
+
+// ---------- LEGAL-CENTER-01I: per-language status ----------
+export const LEGAL_STATUS_LOCALES = [
+  { code: 'en', name: 'English' }, { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' }, { code: 'ar', name: 'العربية' },
+] as const;
+export type LegalLanguageState = 'governing' | 'approved' | 'notApproved';
+
+/**
+ * What a visitor can rely on in each published interface language, for one jurisdiction. English is the governing text; another
+ * language counts as a translation only when a published version carries its own recorded approval. Anything else (missing, or
+ * published without an approval record) is "notApproved": the English text governs. Nothing is inferred.
+ */
+export function languageStates(
+  published: PublicLegalListEntry['published'] | undefined,
+  jurisdiction: string,
+): Array<{ code: string; name: string; state: LegalLanguageState }> {
+  const rows = (published ?? []).filter((p) => p.jurisdiction === jurisdiction);
+  return LEGAL_STATUS_LOCALES.map(({ code, name }) => {
+    if (code === 'en') return { code, name, state: 'governing' as const };
+    const has = rows.find((p) => p.locale === code);
+    return { code, name, state: has && has.translationStatus === 'approved' ? 'approved' as const : 'notApproved' as const };
+  });
 }

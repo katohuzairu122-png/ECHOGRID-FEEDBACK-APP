@@ -1,5 +1,6 @@
 'use client';
 
+import { LegalContextLink } from '@/components/legal-center/legal-context-link';
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -103,6 +104,7 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
       {state.error ? <p role="alert" className="text-sm text-danger">{t(`errors.${state.error}`)}</p> : null}
       {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
+      <LegalContextLink target="communityStandards" />
       <div className="flex flex-wrap gap-2">
         <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending || uploading}>{pending ? t('composer.saving') : t('composer.save')}</Button>
         <Button type="submit" name="intent" value="submit" disabled={pending || uploading} data-testid="post-save-submit">{t('composer.saveAndSubmit')}</Button>

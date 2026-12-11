@@ -1545,5 +1545,12 @@
   "legal.privacyCenter.history.purposes.marketing": "Matangazo ya biashara ({channel})",
   "legal.privacyCenter.history.purposes.join_loyalty": "Ruhusa ya uaminifu",
   "legal.privacyCenter.history.purposes.community_membership": "Uanachama wa Jumuiya",
-  "legal.privacyCenter.history.purposes.survey_participation": "Ushiriki wa utafiti"
+  "legal.privacyCenter.history.purposes.survey_participation": "Ushiriki wa utafiti",
+  "legal.translations.title": "Lugha",
+  "legal.translations.note": "Ni tafsiri yenye idhini iliyorekodiwa pekee inayoonyeshwa kama maandishi ya kisheria. Pasipo tafsiri hiyo, maandishi ya Kiingereza ndiyo yanayotumika.",
+  "legal.translations.governing": "Maandishi yanayotumika",
+  "legal.translations.approved": "Tafsiri iliyoidhinishwa inapatikana",
+  "legal.translations.notApproved": "Hakuna tafsiri iliyoidhinishwa. Maandishi ya Kiingereza ndiyo yanayotumika.",
+  "legal.context.communityStandards": "Soma Viwango vya Jumuiya vinavyotumika kwa machapisho",
+  "legal.context.privacy": "Jinsi majibu yako yanavyotumika: Sera ya Faragha"
 }
