@@ -391,3 +391,7 @@ Closure document: `COMMUNITY_SCREEN_01E_DIRECT_PUBLICATION_BUILD.md`. Rollback e
 | SCR-01E-W | Web copy for direct publication (intro, footnote, post-submit message), 12-language drafts and i18n gate update | not started; not authorized; needs Owner-approved wording |
 | SCR-01E-CI | Hosted CI on the draft PR | not run at the time of writing |
 
+
+### CUSTOMER-FLOAT-ANDROID-01 — Native Android floating customer card
+
+Owner authorized isolated development and emulator testing on 2026-12-11. Baseline `e8edcf7`: installable web app, no Android wrapper. A standalone native Android companion reuses first-party rotating customer sessions, wallet and signed identity QR. Scope: opt-in overlay, minimize/move/stop, business and reward status, explicit QR reveal, screen-lock and permission cleanup, no customer transaction authority. Track implementation, host gate, Android checks and release readiness independently. No merge, deployment, shared migration, activation or publication authorized.
