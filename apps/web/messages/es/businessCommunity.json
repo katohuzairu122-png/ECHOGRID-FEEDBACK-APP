@@ -9,7 +9,8 @@
     "home": "Inicio",
     "participation": "Participación",
     "posts": "Mis publicaciones",
-    "insights": "Estadísticas"
+    "insights": "Estadísticas",
+    "notices": "Avisos"
   },
   "status": {
     "title": "Estado del despliegue",
@@ -247,6 +248,23 @@
         "profile_unpublished": "Publique el perfil de su empresa antes de enviar una publicación.",
         "terms_not_acknowledged": "Acepte los términos de la Comunidad antes de enviar."
       }
+    },
+    "states": {
+      "ready": "Listo para publicar",
+      "published": "Publicado. Las comprobaciones automáticas se superaron y tu publicación está en línea.",
+      "targetedTitle": "Se requiere una revisión específica",
+      "targetedBody": "Un revisor de la plataforma comprobará esta publicación antes de que pueda salir en línea.",
+      "groups": {
+        "content": "El tema, el idioma o la imagen requiere una revisión más atenta.",
+        "standing": "La verificación o el perfil de tu negocio requiere atención.",
+        "history": "Una decisión de moderación reciente afecta a tu negocio.",
+        "limit": "Has alcanzado el límite de publicación directa.",
+        "unknown": "No se pudo completar una comprobación necesaria."
+      },
+      "correction": "Se requiere una corrección. Corrige los elementos marcados y vuelve a enviar.",
+      "unavailable": "La publicación no está disponible ahora. Tu borrador está guardado.",
+      "ineligible": "Tu negocio todavía no puede enviar publicaciones.",
+      "terms": "Se requiere aceptar las Normas de la comunidad antes de la publicación directa."
     }
   },
   "insights": {
@@ -293,5 +311,60 @@
   "states": {
     "loading": "Cargando la Comunidad…",
     "error": "No se pudo cargar esta sección. Inténtelo más tarde."
+  },
+  "moderation": {
+    "title": "Avisos de moderación",
+    "description": "Decisiones sobre tus publicaciones, con los motivos y cómo apelar.",
+    "empty": "No hay avisos de moderación.",
+    "unavailable": "Los avisos no se pueden cargar ahora.",
+    "responsibility": {
+      "title": "Tu responsabilidad y nuestros derechos",
+      "users": "Eres responsable del contenido que publicas y debes cumplir las Normas de la comunidad de Tentaship.",
+      "rights": "Tentaship se reserva los derechos adecuados para restringir o eliminar contenido y hacer cumplir sus Normas de la comunidad, conforme a la ley aplicable."
+    },
+    "kinds": {
+      "rejection": "Publicación no aprobada",
+      "post_removal": "Publicación retirada",
+      "level_change": "Cambio en tu nivel de publicación",
+      "appeal_outcome": "Decisión sobre la apelación",
+      "reinstatement": "Restablecimiento"
+    },
+    "effects": {
+      "revision_rejected": "Esta versión no fue aprobada y no se publicó.",
+      "post_removed": "La publicación se retiró.",
+      "level_1": "Tus publicaciones ahora las revisa una persona antes de publicarse.",
+      "level_2": "La publicación está suspendida para tu negocio.",
+      "appeal_upheld": "La decisión original se mantiene.",
+      "appeal_overturned": "La decisión se revocó.",
+      "appeal_overturned_post_restored": "La decisión se revocó y la publicación vuelve a estar en línea.",
+      "appeal_modified": "La decisión se modificó.",
+      "severity_modified": "La decisión se modificó tras tu apelación."
+    },
+    "fields": {
+      "action": "Medida adoptada",
+      "rule": "Norma aplicada",
+      "statement": "Exposición de motivos",
+      "date": "Fecha",
+      "automatedYes": "Las comprobaciones automáticas contribuyeron. Una persona tomó la decisión.",
+      "automatedNo": "Una persona tomó esta decisión. Las comprobaciones automáticas no contribuyeron."
+    },
+    "appeal": {
+      "available": "Puedes apelar esta decisión hasta el {date}.",
+      "expired": "El plazo de apelación ha terminado.",
+      "notAvailable": "Esta decisión no se puede apelar.",
+      "open": "Apelar esta decisión",
+      "statementLabel": "¿Por qué no estás de acuerdo?",
+      "help": "Una persona que no participó en la primera decisión revisa tu apelación. Puedes apelar una sola vez.",
+      "submit": "Enviar apelación",
+      "cancel": "Cancelar",
+      "sent": "Tu apelación se envió.",
+      "pending": "Apelación recibida. Está pendiente de revisión.",
+      "upheld": "Apelación resuelta: la decisión original se mantiene.",
+      "overturned": "Apelación resuelta: la decisión se revocó.",
+      "modified": "Apelación resuelta: la decisión se modificó.",
+      "errAlready": "Ya se presentó una apelación para esta decisión.",
+      "errFailed": "No se pudo enviar la apelación. Inténtalo de nuevo.",
+      "errInvalid": "Escribe una breve declaración que explique tu apelación (hasta 1000 caracteres)."
+    }
   }
 }

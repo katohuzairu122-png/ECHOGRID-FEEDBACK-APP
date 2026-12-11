@@ -1204,6 +1204,30 @@
             "back": "Bumalik sa Feed",
             "delete": "Tanggalin"
           }
+        },
+        "report": {
+          "action": "I-report ang post",
+          "title": "I-report ang post na ito",
+          "intro": "Sabihin sa amin kung ano ang mali. Hindi sasabihin sa negosyo kung sino ang nag-report.",
+          "reasons": {
+            "spam": "Spam o paulit-ulit na post",
+            "harassment": "Panliligalig o poot",
+            "threat": "Banta o karahasan",
+            "scam": "Scam o panloloko",
+            "impersonation": "Panggagaya sa ibang tao",
+            "misleading": "Mapanlinlang na impormasyon",
+            "illegal": "Ilegal na nilalaman o produkto",
+            "personal_data": "Naibahaging personal na impormasyon",
+            "unsafe_link": "Hindi ligtas na link",
+            "other": "Iba pa"
+          },
+          "noteLabel": "Magdagdag ng tala (opsyonal)",
+          "submit": "Ipadala ang report",
+          "cancel": "Kanselahin",
+          "sent": "Salamat. Natanggap ang iyong report at susuriin ito.",
+          "errFailed": "Hindi maipadala ang report. Pakisubukang muli.",
+          "errLimit": "Marami ka nang naipadalang report ngayon. Pakisubukang muli bukas.",
+          "errGone": "Hindi na available ang post na ito."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Pangunahing pahina",
       "participation": "Pakikilahok",
       "posts": "Mga post ko",
-      "insights": "Mga insight"
+      "insights": "Mga insight",
+      "notices": "Mga abiso"
     },
     "status": {
       "title": "Kalagayan ng paglulunsad",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "I-publish ang profile ng negosyo mo bago magsumite ng post.",
           "terms_not_acknowledged": "Kilalanin ang mga tuntunin ng Komunidad bago magsumite."
         }
+      },
+      "states": {
+        "ready": "Handa nang i-publish",
+        "published": "Na-publish na. Nakapasa sa mga awtomatikong pagsusuri at live na ang iyong post.",
+        "targetedTitle": "Kailangan ng tinutukang pagsusuri",
+        "targetedBody": "Susuriin ng isang tagasuri ng platform ang post na ito bago ito maging live.",
+        "groups": {
+          "content": "Kailangang tingnang mabuti ang paksa, wika o larawan.",
+          "standing": "Kailangan ng atensyon ang beripikasyon o profile ng iyong negosyo.",
+          "history": "May bagong desisyon sa moderasyon na umaapekto sa iyong negosyo.",
+          "limit": "Naabot mo na ang limitasyon sa direktang pag-publish.",
+          "unknown": "Hindi nakumpleto ang isang kinakailangang pagsusuri."
+        },
+        "correction": "Kailangan ng pagwawasto. Ayusin ang mga naka-highlight na bagay, saka isumite muli.",
+        "unavailable": "Hindi available ang pag-publish ngayon. Naka-save ang iyong draft.",
+        "ineligible": "Hindi pa makapagsumite ng mga post ang iyong negosyo.",
+        "terms": "Kailangan ang pagkilala sa Community Standards bago ang direktang pag-publish."
+      }
+    },
+    "moderation": {
+      "title": "Mga abiso sa moderasyon",
+      "description": "Mga desisyon tungkol sa iyong mga post, kasama ang mga dahilan at paano umapela.",
+      "empty": "Walang mga abiso sa moderasyon.",
+      "unavailable": "Hindi ma-load ang mga abiso ngayon.",
+      "responsibility": {
+        "title": "Ang iyong pananagutan at ang aming mga karapatan",
+        "users": "Ikaw ang responsable sa nilalamang iyong pino-publish at dapat mong sundin ang Community Standards ng Tentaship.",
+        "rights": "Inilalaan ng Tentaship ang angkop na mga karapatan na higpitan o alisin ang nilalaman at ipatupad ang Community Standards nito, alinsunod sa naaangkop na batas."
+      },
+      "kinds": {
+        "rejection": "Hindi naaprubahan ang post",
+        "post_removal": "Inalis ang post",
+        "level_change": "Pagbabago sa antas ng iyong pag-publish",
+        "appeal_outcome": "Desisyon sa apela",
+        "reinstatement": "Pagpapanumbalik"
+      },
+      "effects": {
+        "revision_rejected": "Hindi naaprubahan at hindi na-publish ang bersyong ito.",
+        "post_removed": "Tinanggal ang post.",
+        "level_1": "Susuriin na ng isang tao ang iyong mga post bago i-publish.",
+        "level_2": "Naka-suspend ang pag-publish para sa iyong negosyo.",
+        "appeal_upheld": "Nananatili ang orihinal na desisyon.",
+        "appeal_overturned": "Binawi ang desisyon.",
+        "appeal_overturned_post_restored": "Binawi ang desisyon at live na muli ang post.",
+        "appeal_modified": "Binago ang desisyon.",
+        "severity_modified": "Binago ang desisyon matapos ang iyong apela."
+      },
+      "fields": {
+        "action": "Aksyong ginawa",
+        "rule": "Tuntuning inilapat",
+        "statement": "Pahayag ng mga dahilan",
+        "date": "Petsa",
+        "automatedYes": "Nag-ambag ang mga awtomatikong pagsusuri. Isang tao ang gumawa ng desisyon.",
+        "automatedNo": "Isang tao ang gumawa ng desisyong ito. Hindi nag-ambag ang mga awtomatikong pagsusuri."
+      },
+      "appeal": {
+        "available": "Maaari kang umapela sa desisyong ito hanggang {date}.",
+        "expired": "Tapos na ang panahon ng pag-apela.",
+        "notAvailable": "Hindi maaaring iapela ang desisyong ito.",
+        "open": "Iapela ang desisyong ito",
+        "statementLabel": "Bakit ka hindi sang-ayon?",
+        "help": "Susuriin ng isang taong hindi kasali sa unang desisyon ang iyong apela. Isang beses ka lang maaaring umapela.",
+        "submit": "Ipadala ang apela",
+        "cancel": "Kanselahin",
+        "sent": "Naipadala na ang iyong apela.",
+        "pending": "Natanggap ang apela. Naghihintay ito ng pagsusuri.",
+        "upheld": "Napagpasyahan na ang apela: nananatili ang orihinal na desisyon.",
+        "overturned": "Napagpasyahan na ang apela: binawi ang desisyon.",
+        "modified": "Napagpasyahan na ang apela: binago ang desisyon.",
+        "errAlready": "May apela nang naisampa para sa desisyong ito.",
+        "errFailed": "Hindi maipadala ang apela. Pakisubukang muli.",
+        "errInvalid": "Sumulat ng maikling pahayag na nagpapaliwanag sa iyong apela (hanggang 1,000 character)."
       }
     }
   },

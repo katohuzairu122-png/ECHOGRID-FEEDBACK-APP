@@ -1204,6 +1204,30 @@
             "back": "Back to Feed",
             "delete": "Delete"
           }
+        },
+        "report": {
+          "action": "Report post",
+          "title": "Report this post",
+          "intro": "Tell us what is wrong. The business is not told who reported it.",
+          "reasons": {
+            "spam": "Spam or repeated posts",
+            "harassment": "Harassment or hate",
+            "threat": "Threats or violence",
+            "scam": "Scam or fraud",
+            "impersonation": "Pretending to be someone else",
+            "misleading": "Misleading information",
+            "illegal": "Illegal content or goods",
+            "personal_data": "Personal information shared",
+            "unsafe_link": "Unsafe link",
+            "other": "Something else"
+          },
+          "noteLabel": "Add a note (optional)",
+          "submit": "Send report",
+          "cancel": "Cancel",
+          "sent": "Thank you. Your report was received and will be reviewed.",
+          "errFailed": "The report could not be sent. Please try again.",
+          "errLimit": "You have sent many reports today. Please try again tomorrow.",
+          "errGone": "This post is no longer available."
         }
       },
       "checkin": {
@@ -3563,7 +3587,8 @@
       "home": "Home",
       "participation": "Participation",
       "posts": "My Posts",
-      "insights": "Insights"
+      "insights": "Insights",
+      "notices": "Notices"
     },
     "status": {
       "title": "Rollout status",
@@ -3846,6 +3871,78 @@
           "profile_unpublished": "Publish your business profile before submitting a post.",
           "terms_not_acknowledged": "Acknowledge the Community terms before submitting."
         }
+      },
+      "states": {
+        "ready": "Ready to publish",
+        "published": "Published. The automatic checks passed and your post is live.",
+        "targetedTitle": "Targeted review required",
+        "targetedBody": "A platform reviewer will check this post before it can go live.",
+        "groups": {
+          "content": "The subject, language or picture needs a closer look.",
+          "standing": "Your business verification or profile needs attention.",
+          "history": "A recent moderation decision applies to your business.",
+          "limit": "You have reached the limit for direct publication.",
+          "unknown": "A required check could not be completed."
+        },
+        "correction": "Correction required. Fix the highlighted items, then submit again.",
+        "unavailable": "Publication is unavailable right now. Your draft is saved.",
+        "ineligible": "Your business cannot submit posts yet.",
+        "terms": "Acknowledging the Community Standards is required before direct publication."
+      }
+    },
+    "moderation": {
+      "title": "Moderation notices",
+      "description": "Decisions about your posts, with the reasons and how to appeal.",
+      "empty": "There are no moderation notices.",
+      "unavailable": "Notices cannot be loaded right now.",
+      "responsibility": {
+        "title": "Your responsibility and our rights",
+        "users": "You are responsible for the content you publish and must comply with Tentaship’s Community Standards.",
+        "rights": "Tentaship reserves appropriate rights to restrict or remove content and enforce its Community Standards, subject to applicable law."
+      },
+      "kinds": {
+        "rejection": "Post not approved",
+        "post_removal": "Post removed",
+        "level_change": "Change to your publishing level",
+        "appeal_outcome": "Appeal decision",
+        "reinstatement": "Reinstatement"
+      },
+      "effects": {
+        "revision_rejected": "This version was not approved and was not published.",
+        "post_removed": "The post was taken down.",
+        "level_1": "Your posts are now reviewed by a person before publication.",
+        "level_2": "Publishing is suspended for your business.",
+        "appeal_upheld": "The original decision stands.",
+        "appeal_overturned": "The decision was reversed.",
+        "appeal_overturned_post_restored": "The decision was reversed and the post is live again.",
+        "appeal_modified": "The decision was changed.",
+        "severity_modified": "The decision was changed after your appeal."
+      },
+      "fields": {
+        "action": "Action taken",
+        "rule": "Rule applied",
+        "statement": "Statement of reasons",
+        "date": "Date",
+        "automatedYes": "Automated checks contributed. A person made the decision.",
+        "automatedNo": "A person made this decision. Automated checks did not contribute."
+      },
+      "appeal": {
+        "available": "You can appeal this decision until {date}.",
+        "expired": "The appeal period has ended.",
+        "notAvailable": "This decision cannot be appealed.",
+        "open": "Appeal this decision",
+        "statementLabel": "Why do you disagree?",
+        "help": "A person who was not involved in the first decision reviews your appeal. You can appeal once.",
+        "submit": "Send appeal",
+        "cancel": "Cancel",
+        "sent": "Your appeal was sent.",
+        "pending": "Appeal received. It is waiting for review.",
+        "upheld": "Appeal decided: the original decision stands.",
+        "overturned": "Appeal decided: the decision was reversed.",
+        "modified": "Appeal decided: the decision was changed.",
+        "errAlready": "An appeal was already filed for this decision.",
+        "errFailed": "The appeal could not be sent. Please try again.",
+        "errInvalid": "Write a short statement explaining your appeal (up to 1,000 characters)."
       }
     }
   },
