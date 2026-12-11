@@ -1,0 +1,51 @@
+name: Android floating card
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-floating-card.yml'
+      - 'apps/android-customer/**'
+      - 'apps/web/src/app/loyalty/floating-card/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Android 35 and pinned Gradle
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' emulator 'system-images;android-35;google_apis;x86_64'
+          curl --fail --silent --show-error --location -o "$RUNNER_TEMP/gradle.zip" https://downloads.gradle.org/distributions/gradle-8.13-bin.zip
+          echo "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78  $RUNNER_TEMP/gradle.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.13/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+      - name: Build installable debug and unsigned release APKs
+        working-directory: apps/android-customer
+        run: gradle --no-daemon :app:assembleDebug :app:assembleRelease
+      - name: Verify a synthetic overlay above Android Home
+        working-directory: apps/android-customer
+        run: |
+          test -e /dev/kvm
+          # The emulator needs KVM on this disposable runner only.
+          sudo chown "$(id -u):$(id -g)" /dev/kvm
+          echo no | avdmanager create avd --force --name floating35 --package 'system-images;android-35;google_apis;x86_64' --device pixel_2
+          "$ANDROID_HOME/emulator/emulator" -avd floating35 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect >"$RUNNER_TEMP/floating-emulator.log" 2>&1 &
+          trap 'adb -e emu kill || true' EXIT
+          bash scripts/verify-synthetic-overlay.sh app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/floating-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: floating-card-emulator-evidence
+          path: |
+            ${{ runner.temp }}/floating-emulator.log
+            ${{ runner.temp }}/floating-evidence
+          if-no-files-found: ignore
