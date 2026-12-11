@@ -29,6 +29,8 @@ export const SPEC = [
   ['community_review_responses', 'community_business_reviews', 'review_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-11 (0146): community_review_responses_verify_trg requires the review to belong to the same business and be published
   ['community_business_reviews', 'loyalty_purchase_events', 'purchase_event_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-10 (0143): community_business_reviews_verify_purchase_trg requires the purchase to exist, belong to the reviewer and the same business, and be confirmed
   ['community_business_reviews', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-10 (0143): the same trigger overwrites branch_id with the purchase event's own branch, so it can never name another business's branch
+  ['community_enforcement_actions', 'community_enforcement_actions', 'voids_action_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01E (0160): community_enforcement_tenant_check_trg requires the voided action to belong to the same business
+  ['community_enforcement_actions', 'network_posts', 'post_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01E (0160): the same trigger requires the post (and the revision) to belong to the same business
   ['community_point_transactions', 'branches', 'branch_id', 'NULLABLE_TENANT_DECISION'],
   ['community_point_transactions', 'community_point_transactions', 'reversal_of', 'SELF_REFERENCE'],
   ['critical_incidents', 'branches', 'branch_id', 'STRAIGHT'],

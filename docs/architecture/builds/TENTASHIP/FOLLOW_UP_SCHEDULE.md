@@ -332,7 +332,7 @@ Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_
 | SCREEN-01B | Shared deterministic checker, versioned policy and decision tables (migration 0159), server preview and recorded-screening routes behind `COMMUNITY_SCREENING_ENABLED` (off); no publication authority change (`COMMUNITY_SCREEN_01B_CHECKER_AND_POLICY_TABLES.md`) | implemented; tested (local disposable PostgreSQL); CI verified; merged (PR #850) |
 | SCREEN-01C | Live checklist, progress, preview and corrections in My Posts (manual approval unchanged) (`COMMUNITY_SCREEN_01C_LIVE_CHECKLIST.md`) | accepted (Owner directive 2026-12-11); implemented; tested (local web suite, real-server browser acceptance incl. Arabic/RTL, Night and Day, control closed); CI verified (25/25 on 39597846); PR #853; not merged at time of writing |
 | SCREEN-01D | Content Policy and Eligibility Specification (Owner naming, 2026-12-11): policy, eligibility, enforcement and appeals, architecture amendment proposal, dependencies (`COMMUNITY_SCREEN_01D_DEPENDENCIES_AND_ACCEPTANCE.md`). The earlier 01D engineering scope (risk tiers, fail-safe, escalation-only assessment) moves to SCREEN-01E items E-3 and E-4 | implemented (documentation only); draft PR; not accepted |
-| SCREEN-01E | Direct-publication path, trigger migration, idempotency, independent control (off) | not started; needs SCR-D1 to D4 and D8 rulings |
+| SCREEN-01E | Direct-publication path, trigger migration, idempotency, independent control (off) | implemented and tested locally (see the SCREEN-01E section); CI pending on the draft PR; not merged; migration 0160 not applied to any shared database; control `COMMUNITY_DIRECT_PUBLICATION_ENABLED` not activated; web copy item E-7 deferred |
 | SCREEN-01F | Reports on business posts, reassessment, suspension | not started |
 | SCREEN-01G | Appeals and administrator policy/enforcement console | not started |
 | SCREEN-01H | Browser and regression acceptance in a disposable environment | not started |
@@ -356,7 +356,7 @@ Record: `COMMUNITY_SCREEN_01_OWNER_DECISION_RECORD.md` (status: proposed for Own
 | SCR-D2 | NETWORK-00 section 2 amended for deterministic, policy-versioned eligibility; model may only escalate | Owner ruling recorded (conditional); nothing implemented |
 | SCR-D3 | Versioned Community content policy for Owner approval and legal review | Owner ruling recorded; policy drafted 1.0.0-draft.1 (SCREEN-01D); not approved, not legally reviewed |
 | SCR-D4 | Direct-publication eligibility: active account, published profile, verified identity, no suspension, no disqualifying enforcement history | Owner ruling recorded; specified in SCREEN-01D with proposed thresholds, expiry and appeal effects; thresholds not approved; enforcement ledger not built |
-| SCR-D8 | Community terms acknowledgement validation, enforcement off until terms approved | Owner ruling recorded; design and Legal Center reconciliation proposed (SCREEN-01D); not implemented |
+| SCR-D8 | Community terms acknowledgement validation, enforcement off until terms approved | Owner ruling recorded; acknowledgement record and validator implemented and tested locally (SCREEN-01E, `business_posting_acknowledgements`, `CommunityPostingTermsService`); enforcement off (`termsAcknowledgementRequired=false`); no route or screen; terms not approved or published |
 | SCREEN-01C | Live checklist in My Posts (step 1 of the Owner's implementation order) | accepted (Owner directive 2026-12-11); implemented; tested; CI verified; PR #853 not merged at time of writing |
 
 ## SCREEN-01D — Community screening policy finalization (Owner directive 2026-12-11; policy and architecture preparation only)
@@ -373,4 +373,21 @@ Directive: reconcile SCR-D1/D2/D3/D4/D8 with the Community architecture; define 
 | SCR-01D-OA | Owner approvals OA-1 to OA-12 | not decided |
 | SCR-01D-L | Legal dependencies L-1 to L-11 | not started (counsel) |
 | SCR-01D-D | D-C read-only confirmation of `business_verifications` in shared environments | not started; needs Owner-approved read access |
-| SCREEN-01E | Direct-publication path | not started; not authorized |
+| SCREEN-01E | Direct-publication path | authorized by the Owner 2026-12-11 ("Authorize SCREEN-01E"); implemented and tested locally; see the SCREEN-01E section |
+
+## SCREEN-01E — Direct-publication build (Owner authorization 2026-12-11; build only, control off, nothing activated)
+
+Closure document: `COMMUNITY_SCREEN_01E_DIRECT_PUBLICATION_BUILD.md`. Rollback evidence: `rollback/0160_rollback.sql` (rehearsed on a disposable database: schema identical to the 0159 baseline).
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| SCR-01E-E1 | Publication policy bundle table (`publication_policy_bundles`; immutable, one active, Owner and counsel references required to activate) | implemented; tested locally (real PostgreSQL); not applied to a shared database; no bundle exists, none activated |
+| SCR-01E-E2 | Enforcement ledger (`community_enforcement_actions`, append-only) and deterministic level computation; business rejections and removals recorded | implemented; tested locally; ledger rows are written by moderation once 0160 is applied; thresholds are the proposed defaults, not approved |
+| SCR-01E-E3 | Risk-tier wording lists RT-01 to RT-09, structural RT-10 to RT-12, language-coverage rule, fail-safe on unknown facts | implemented; tested locally; wording lists are proposed and not approved |
+| SCR-01E-E4 | Pure `evaluatePublication`, server-side facts reader, decision record with facts snapshot and hash (`community_publication_decisions`, append-only, no post text) | implemented; tested locally |
+| SCR-01E-E5 | Publication service wired into business submit, idempotency, trigger change (second evidence path, business posts only), independent control `COMMUNITY_DIRECT_PUBLICATION_ENABLED` (default off, exact "true", not in wrangler `[vars]`), rollback migration | implemented; tested locally; trigger authority change still needs Owner ratification of the 01D amendment proposal before any shared migration; not activated |
+| SCR-01E-E6 | Terms acknowledgement record and validator (SCR-D8), enforcement off | implemented; tested locally; no route, no screen; terms not approved or published |
+| SCR-01E-E7 | UI copy conditional on the real outcome | PARTIALLY COMPLETE: the existing screens already show the real server outcome (live or awaiting review) and an aborted correction maps to the existing validation message; the static sentences that say every post is reviewed are unchanged (accurate while the control is off); rewording needs Owner-approved copy in 12 languages (follow-up SCREEN-01E-W) |
+| SCR-01E-W | Web copy for direct publication (intro, footnote, post-submit message), 12-language drafts and i18n gate update | not started; not authorized; needs Owner-approved wording |
+| SCR-01E-CI | Hosted CI on the draft PR | not run at the time of writing |
+

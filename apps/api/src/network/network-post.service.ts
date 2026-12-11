@@ -6,6 +6,7 @@ import {
   type NetworkReasonCode,
 } from '../db/schema/network-posts';
 import { AppError } from '../lib/errors';
+import { CommunityPublicationService } from './community-publication.service';
 import {
   computeContentDigest, isNetworkReasonCode, newNetworkHandle, normalizeNetworkContent,
   NetworkContentError, type NetworkContentInput,
@@ -125,12 +126,17 @@ export class NetworkPostService {
   async reject(revisionId: string, reviewerId: string, reasonCode: string) {
     if (!isNetworkReasonCode(reasonCode)) throw new AppError('Choose a listed reason.', 422, 'NETWORK_REASON_INVALID');
     return this.db.transaction(async (tx) => {
-      const { revision } = await this.lockRevisionAndPost(tx, revisionId);
+      const { revision, post } = await this.lockRevisionAndPost(tx, revisionId);
       if (revision.status !== 'submitted') throw new AppError('Only a submitted revision can be rejected.', 409, 'NETWORK_STATE_CONFLICT');
       if (reviewerId === revision.createdBy) throw new AppError('An author cannot review their own post.', 403, 'NETWORK_SELF_APPROVAL');
       const [row] = await tx.update(networkPostRevisions).set({
         status: 'rejected', decidedAt: sql`now()`, decidedBy: reviewerId, reasonCode: reasonCode as NetworkReasonCode,
       }).where(eq(networkPostRevisions.id, revisionId)).returning();
+      // COMMUNITY-SCREEN-01E: a business rejection is evidence in the append-only enforcement ledger (same transaction). It changes no state by itself.
+      if (post.contentClass === 'business' && post.businessId) {
+        await new CommunityPublicationService(tx as unknown as Database, { enabled: false })
+          .record({ businessId: post.businessId, kind: 'pre_publication_rejection', reasonCode, postId: post.id, revisionId, recordedBy: reviewerId });
+      }
       return row!;
     });
   }
@@ -138,8 +144,17 @@ export class NetworkPostService {
   /** published -> suspended (moderator). The live revision stays; the post leaves the feed at once. */
   async suspend(postId: string, moderatorId: string, reasonCode: string) {
     if (!isNetworkReasonCode(reasonCode)) throw new AppError('Choose a listed reason.', 422, 'NETWORK_REASON_INVALID');
-    void moderatorId;
-    return this.transition(postId, ['published'], 'suspended');
+    return this.db.transaction(async (tx) => {
+      const post = await this.lockPost(tx, postId);
+      if (post.state !== 'published') throw new AppError('That action is not available for this post.', 409, 'NETWORK_STATE_CONFLICT');
+      const [row] = await tx.update(networkPosts).set({ state: 'suspended', stateChangedAt: sql`now()`, pinned: false }).where(eq(networkPosts.id, postId)).returning();
+      // COMMUNITY-SCREEN-01E: removing a published business post is an enforcement event (append-only ledger, same transaction).
+      if (post.contentClass === 'business' && post.businessId) {
+        await new CommunityPublicationService(tx as unknown as Database, { enabled: false })
+          .record({ businessId: post.businessId, kind: 'post_removal', reasonCode, postId, revisionId: post.liveRevisionId, recordedBy: moderatorId });
+      }
+      return row!;
+    });
   }
 
   async lift(postId: string) {

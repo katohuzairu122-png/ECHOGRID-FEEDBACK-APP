@@ -11,7 +11,7 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
-import { isBusinessPublishingEnabled, isCommunityScreeningEnabled, isPostImagesEnabled } from './network-flag';
+import { isBusinessPublishingEnabled, isCommunityDirectPublicationEnabled, isCommunityScreeningEnabled, isPostImagesEnabled } from './network-flag';
 import { CommunityScreeningService } from './community-screening.service';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { ingestBusinessImage, readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
@@ -48,7 +48,7 @@ function writable(c: Context<Env>) {
 async function withService<T>(c: Context<Env>, work: (service: NetworkBusinessPostService) => Promise<T>): Promise<T> {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    return await work(new NetworkBusinessPostService(db, resolveDailyPostCap(c.env.NETWORK_BUSINESS_DAILY_POST_CAP)));
+    return await work(new NetworkBusinessPostService(db, resolveDailyPostCap(c.env.NETWORK_BUSINESS_DAILY_POST_CAP), { enabled: isCommunityDirectPublicationEnabled(c.env) }));
   } finally {
     c.executionCtx.waitUntil(close());
   }
@@ -194,8 +194,9 @@ networkBusinessPostRoutes.post('/:handle/submit', async (c) => {
   writable(c);
   return withService(c, async (service) => {
     const handle = handleParam(c);
-    const post = await service.submit(c.get('businessId'), handle);
+    const post = await service.submit(c.get('businessId'), handle, c.get('userId') as string);
     await audit(c, service, 'network.business_post_submitted', handle);
+    if (post.stage === 'live') await audit(c, service, 'network.business_post_published_directly', handle);
     return ok(c, post);
   });
 });
