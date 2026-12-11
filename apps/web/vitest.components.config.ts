@@ -5,5 +5,5 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 /** Renders the CONTAINED components to static HTML fixtures for the real-Chromium spec (see playwright.components.config.ts). Not part of `pnpm test`. */
 export default defineConfig({
   plugins: [tsconfigPaths(), react()],
-  test: { environment: 'node', include: ['e2e/components/render-fixtures.vitest.ts', 'e2e/components/render-community-fixtures.vitest.ts'], testTimeout: 60000 },
+  test: { environment: 'node', include: ['e2e/components/render-fixtures.vitest.ts', 'e2e/components/render-community-fixtures.vitest.ts', 'e2e/components/render-moderator-fixtures.vitest.ts'], testTimeout: 60000 },
 });

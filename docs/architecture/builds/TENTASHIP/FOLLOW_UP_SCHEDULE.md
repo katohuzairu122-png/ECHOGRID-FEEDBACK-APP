@@ -428,3 +428,14 @@ Authorization: "Authorize COMMUNITY-SCREEN-WEB-02". Scope as proposed in the WEB
 | WEB-02-2 | Appeals queue (`/platform/network-moderation/appeals`): statement, original reason, required reviewer, uphold, overturn or modify (replacement reason), reason shown to the business, confirmation; reviewer separation and the administrator rule stay server-enforced | implemented; tested locally; not merged |
 | WEB-02-3 | English only, like the rest of the platform console (no translation keys added) | implemented |
 | WEB-02-CI | Hosted CI on the draft PR | pending; not merged; not deployed; not activated |
+
+## COMMUNITY-SCREEN-WEB-03 (Owner authorization 2026-12-11; development only)
+
+Authorization: "Authorize COMMUNITY-SCREEN-WEB-03". Scope as proposed in the WEB-02 report: a real-browser acceptance spec for the platform moderator queues. Test-only; no product change. Stacked on WEB-02 (#859).
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| WEB-03-1 | Real-Chromium spec of the reports and appeals queues (static fixtures, desktop and mobile): groups and urgency, conditional Hide control, labelled controls, decision fieldset, long and bidirectional text, empty states, no overflow | implemented; tested locally (6 specs); not merged |
+| WEB-03-2 | Live-API and submit-flow browser run of the console (needs wrangler, Next dev server, seeded Postgres) | NOT RUN: not part of this block |
+| WEB-03-CI | Hosted CI | pending: workflows trigger only for pull requests based on `main`; not merged; not deployed; not activated |
+
