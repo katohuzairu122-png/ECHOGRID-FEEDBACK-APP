@@ -427,7 +427,7 @@ Authorization: "Authorize COMMUNITY-SCREEN-WEB-02". Scope as proposed in the WEB
 | WEB-02-1 | Reports queue (`/platform/network-moderation/reports`): urgent first, reasons, counts, re-screen with the current policy, hide pending review (urgent only, no enforcement recorded), dismiss, confirm violation and remove; confirmation required; no reporter or post text | implemented; tested locally; not merged |
 | WEB-02-2 | Appeals queue (`/platform/network-moderation/appeals`): statement, original reason, required reviewer, uphold, overturn or modify (replacement reason), reason shown to the business, confirmation; reviewer separation and the administrator rule stay server-enforced | implemented; tested locally; not merged |
 | WEB-02-3 | English only, like the rest of the platform console (no translation keys added) | implemented |
-| WEB-02-CI | Hosted CI on the draft PR | pending; not merged; not deployed; not activated |
+| WEB-02-CI | Hosted CI (carried by #861) | CI verified (27 of 27 checks, head `9f519d7f`, PR #861 based on `main`); not merged on `main`; not deployed; not activated |
 
 ## COMMUNITY-SCREEN-WEB-03 (Owner authorization 2026-12-11; development only)
 
@@ -437,7 +437,7 @@ Authorization: "Authorize COMMUNITY-SCREEN-WEB-03". Scope as proposed in the WEB
 |---|---|---|
 | WEB-03-1 | Real-Chromium spec of the reports and appeals queues (static fixtures, desktop and mobile): groups and urgency, conditional Hide control, labelled controls, decision fieldset, long and bidirectional text, empty states, no overflow | implemented; tested locally (6 specs); not merged |
 | WEB-03-2 | Live-API and submit-flow browser run of the console (needs wrangler, Next dev server, seeded Postgres) | NOT RUN: not part of this block |
-| WEB-03-CI | Hosted CI | pending: workflows trigger only for pull requests based on `main`; not merged; not deployed; not activated |
+| WEB-03-CI | Hosted CI (carried by #861) | CI verified (27 of 27 checks, head `9f519d7f`); not merged on `main`; not deployed; not activated |
 
 
 ## COMMUNITY-SCREEN-WEB-04 (Owner authorization 2026-12-11, "Option A: Live-API browser acceptance testing"; development only)
@@ -450,4 +450,16 @@ Authorization: complete the Community moderation journey in real browsers agains
 | WEB-04-2 | Negative paths verified live: anonymous 401, unverified customer 403 (no row), support role and business owner refused on the moderator routes, repeat approval refused, another business gets 404 on the notice and appeal and sees no notices, header spoofing refused, blank appeal refused, duplicate appeal 409, original reviewer refused on the appeal (403), Feed off or distribution off gives 404 on reports, publishing off gives 404 on post creation while notices stay readable | tested locally; not merged |
 | WEB-04-3 | Defect fixed: the report confirm, dismiss and hide audit rows were lost because the 22-character post handle was passed as the uuid `audit_log.entity_id`; the handle now goes in the audit details (`apps/api/src/platform/network-moderation.routes.ts`) | implemented; tested locally (live spec asserts the row and its handle); not merged |
 | WEB-04-4 | Not covered by this block: the customer report is not written to `audit_log` (it is in `business_post_reports`); level-2 appeal needing administrator, report rate limit and hide-pending-review are covered by the existing PostgreSQL integration suite, not re-driven in a browser; mobile viewport not re-run live; business-user reporters, reinstatement route and registered-contact notices remain unbuilt | recorded |
-| WEB-04-CI | Hosted CI | pending: workflows trigger only for pull requests based on `main`; this branch is stacked; not merged; not deployed; not activated |
+| WEB-04-CI | Hosted CI | CI verified (27 of 27 checks, head `9f519d7f`); PR #861 is a draft based on `main`; not merged; not deployed; not activated |
+
+## COMMUNITY-SCREEN FINAL RELEASE READINESS (Owner directive 2026-12-11; preparation only)
+
+Directive: verify the latest remote commit and hosted CI, confirm WEB-02/03/04 are in the diff against `main`, check the stacked merges lost nothing, prepare the production migration assessment, inventory deployable work, keep unapproved features inactive. No merge, no shared-database migration, no deployment.
+
+| ID | Item | Status |
+|---|---|---|
+| REL-0161-1 | Head `9f519d7f` of #861 verified remote; hosted CI 27 of 27 green; diff against `main` is 15 files containing WEB-02, WEB-03 and WEB-04; every file of the stacked branches is present, nothing deleted against `main` (`main` holds WEB-01 only: the stacked merges of #859 and #860 landed in their base branches) | CI verified; not merged |
+| REL-0161-2 | Pending range on production and staging is 0154-0161 (8 migrations), not 0155-0161: ledger is 154 rows (0000-0153) on both, read-only `SELECT` only | verified (read-only) |
+| REL-0161-3 | Migration assessment `RELEASE_PREPARATION_0154_0161_2026-12-11.md` with sequential-upgrade rehearsal from ledger 154, clean-replay schema equality, rollback script `rollback/0154_0161_rollback.sql` (single transaction, data-loss guard), rollback-to-schema equality, re-apply | prepared and tested locally (disposable PostgreSQL 16); NOT executed against any shared environment; no restore point taken |
+| REL-0161-4 | Inventory of the 34 commits on `main` since the last production deploy (`305bd376`), their controls and posture on deploy | recorded; nothing deployed or activated |
+| REL-0161-5 | Open questions for the Owner: restore point and staging first; whether Report Post, Notices and the queues need their own control (they follow the already-enabled Feed controls); reinstatement route, business-user reporters, registered-contact notices; legal text and draft-locale approval | open |
