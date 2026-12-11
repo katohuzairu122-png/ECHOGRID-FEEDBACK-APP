@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1523,
+  "sourceKeysInNamespaces": 1615,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,14 +35,14 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1455,
+  "inScope": 1547,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 556,
     "b3-branches": 63,
     "b4-landing": 297,
     "b5-platform": 256,
-    "b6-legal": 98
+    "b6-legal": 190
   },
   "keys": [
     {
@@ -7267,6 +7267,466 @@
     },
     {
       "key": "legal.otherVariants",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.channel.email",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.channel.sms",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.channel.whatsapp",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.empty",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.granted",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.help",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.off",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.withdraw",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.business.withdrawn",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.help",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.hidden",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.hiddenSaved",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.hide",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.manage",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.noProfile",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.community.visible",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.active",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.date",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.empty",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.ended",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.expired",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.on",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purpose",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.community_membership",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.join_loyalty",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.marketing",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.platform_marketing",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.privacy_notice_presented",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.survey_participation",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.purposes.terms_acceptance",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.status",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.used",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.version",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.history.withdrawn",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.intro",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.confirm",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.empty",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.help",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.left",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.unknownBusiness",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.loyalty.withdraw",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.agree",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.failed",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.granted",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.none",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.platformMarketing",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.platformMarketingHelp",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.saved",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.stale",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.withdraw",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.optional.withdrawn",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.required.none",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.required.note",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.required.privacy",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.required.recorded",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.required.terms",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.required.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.access",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.cancel",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.cancelled",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.correction",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.deletion",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.deletionHelp",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.details",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.editProfile",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.failed",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.help",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.myRequests",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.noRequests",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.objection",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.open",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.portability",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.received",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.restriction",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.send",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.state.cancelled",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.state.completed",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.state.declined",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.state.in_progress",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.state.received",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.rights.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.tracking.body",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.tracking.policy",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.tracking.title",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.translationNotice",
+      "namespace": "legal",
+      "batch": "b6-legal"
+    },
+    {
+      "key": "legal.privacyCenter.unavailable",
       "namespace": "legal",
       "batch": "b6-legal"
     },

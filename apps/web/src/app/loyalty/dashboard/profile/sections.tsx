@@ -1,5 +1,8 @@
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { isPrivacyCenterWebEnabled } from '@/lib/privacy-center';
+import { loadPrivacyCenter } from '@/lib/privacy-center-api';
+import { PrivacyCenterUnavailable, PrivacyCenterView } from '@/components/privacy-center/privacy-center-view';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import type { CustomerProfileDto } from '@/lib/customer-profile';
 import { LanguageSelector } from '@/components/language-selector';
@@ -122,6 +125,11 @@ export async function SecuritySection() {
 }
 
 export async function PrivacySection() {
+  // LEGAL-CENTER-01H: when enabled, this tab is the Privacy and Consent Preferences page; otherwise it is exactly what it was.
+  if (isPrivacyCenterWebEnabled()) {
+    const [data, locale] = await Promise.all([loadPrivacyCenter(), getLocale()]);
+    return data ? <PrivacyCenterView data={data} translated={locale !== 'en'} /> : <PrivacyCenterUnavailable />;
+  }
   const profileT = await getTranslations('loyalty.customer.profile');
   return (
     <section aria-labelledby="privacy-permissions-title" className="flex flex-col gap-3">

@@ -217,6 +217,7 @@ DECLARE
     ['password_reset_tokens', 'INSERT, SELECT, UPDATE'],
     ['permissions', 'INSERT, SELECT'],
     ['platform_messaging_policy', 'INSERT, SELECT, UPDATE'],
+    ['privacy_rights_requests', 'INSERT, SELECT, UPDATE'],
     ['promotion_award_records', 'INSERT, SELECT, UPDATE'],
     ['promotions', 'INSERT, SELECT, UPDATE'],
     ['qr_codes', 'INSERT, SELECT, UPDATE'],
