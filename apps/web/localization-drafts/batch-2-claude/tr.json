@@ -1445,5 +1445,13 @@
   "legal.communityTerms.identical": "Bu, Hukuk Merkezi'nin {version} sürümüyle aynı metindir.",
   "legal.communityTerms.different": "Hukuk Merkezi şu anda {version} sürümünü gösteriyor; bu, kabule açık metin değil. Kabul ettiğiniz metin, katılırken gösterilen metindir.",
   "legal.communityTerms.notInLegalCenter": "Bu şartlar bu dil için Hukuk Merkezi'nde henüz gösterilmiyor.",
-  "legal.communityTerms.readLegalCenter": "Hukuk Merkezi sürümünü okuyun"
+  "legal.communityTerms.readLegalCenter": "Hukuk Merkezi sürümünü okuyun",
+  "legal.businessAgreement.label": "Bu işletme için <agreement>İşletme Hizmetleri Sözleşmesi</agreement>'ni (sürüm {version}) kabul ediyorum.",
+  "legal.businessAgreement.required": "İşletmenizi oluşturmak için İşletme Hizmetleri Sözleşmesi'ni kabul edin.",
+  "legal.businessAgreement.stale": "İşletme Hizmetleri Sözleşmesi değişti. Aşağıdaki güncel sürümü inceleyin ve devam etmek için kabul edin.",
+  "legal.b2bTerms.title": "B2B katılım şartları",
+  "legal.b2bTerms.noPublished": "B2B katılım şartları henüz kullanılamıyor.",
+  "legal.b2bTerms.awaiting": "B2B katılım şartları Hukuk Merkezi'nde yayımlandı (sürüm {version}) ancak henüz kabule açık değil. B2B katılımı henüz kullanılamıyor.",
+  "legal.b2bTerms.available": "B2B katılım şartları (sürüm {version}, yürürlük {date}) kabule açıktır.",
+  "legal.b2bTerms.different": "Hukuk Merkezi şu anda {version} sürümünü gösteriyor; bu, kabule açık metin değil. Kabul ettiğiniz metin, kabul adımında gösterilen metindir."
 }

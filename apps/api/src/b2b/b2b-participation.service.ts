@@ -37,7 +37,7 @@ export const B2B_ACCEPTANCE_AUTHORITY_KEY = 'b2b:manage';
 const deny = (status: 403 | 404 | 409 | 422, code: string, message: string) =>
   new AppError(message, status, code);
 
-async function digestTerms(text: string): Promise<string> {
+export async function digestTerms(text: string): Promise<string> {
   const bytes = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');

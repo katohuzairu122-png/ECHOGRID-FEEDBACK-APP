@@ -229,6 +229,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_agreement_acceptances": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "LEGAL-CENTER-01G: version-bound Business Services Agreement acceptance at business creation; insert-only evidence, never updated or deleted by the runtime"
+    },
     "business_appearance": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

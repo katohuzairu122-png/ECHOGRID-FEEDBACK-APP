@@ -1445,5 +1445,13 @@
   "legal.communityTerms.identical": "Kino kyekimu n’ekiwandiiko ky’ekyokulabirako {version} eky’Ekifo ky’Amateeka.",
   "legal.communityTerms.different": "Ekifo ky’Amateeka kiraga kati ekyokulabirako {version}, ekitali kiwandiiko ekiggule okukkirizibwa. Ekiwandiiko ky’okkiriza kye kiragibwa ng’weegatta.",
   "legal.communityTerms.notInLegalCenter": "Obukwakkulizo buno tebunnalagibwa mu Kifo ky’Amateeka ku lulimi luno.",
-  "legal.communityTerms.readLegalCenter": "Soma ekyokulabirako ky’Ekifo ky’Amateeka"
+  "legal.communityTerms.readLegalCenter": "Soma ekyokulabirako ky’Ekifo ky’Amateeka",
+  "legal.businessAgreement.label": "Nzikiriza <agreement>Endagaano y’Empeereza z’Bizinensi</agreement> (ekyokulabirako {version}) ku bizinensi eno.",
+  "legal.businessAgreement.required": "Kkiriza Endagaano y’Empeereza z’Bizinensi okutondawo bizinensi yo.",
+  "legal.businessAgreement.stale": "Endagaano y’Empeereza z’Bizinensi ekyuse. Weekebejje ekyokulabirako eky’essaawa eno wansi okikkirize okugenda mu maaso.",
+  "legal.b2bTerms.title": "Obukwakkulizo bw’okwenyigira mu B2B",
+  "legal.b2bTerms.noPublished": "Obukwakkulizo bw’okwenyigira mu B2B tebunnaba kuliwo.",
+  "legal.b2bTerms.awaiting": "Obukwakkulizo bw’okwenyigira mu B2B bufulumiziddwa mu Kifo ky’Amateeka (ekyokulabirako {version}) naye tebunnaggulwawo kukkirizibwa. Okwenyigira mu B2B tekunnaba kuliwo.",
+  "legal.b2bTerms.available": "Obukwakkulizo bw’okwenyigira mu B2B (ekyokulabirako {version}, obutandika okukola nga {date}) buggule okukkirizibwa.",
+  "legal.b2bTerms.different": "Ekifo ky’Amateeka kiraga kati ekyokulabirako {version}, ekitali kiwandiiko ekiggule okukkirizibwa. Ekiwandiiko ky’okkiriza kye kiragibwa mu mutendera gw’okukkiriza."
 }

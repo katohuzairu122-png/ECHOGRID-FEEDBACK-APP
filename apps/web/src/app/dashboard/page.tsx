@@ -3,6 +3,7 @@ import { getActiveBusiness } from '@/lib/business';
 import { canViewCommunityHub, getMyAccess } from '@/lib/permissions';
 import { COMMUNITY_HOME, OVERVIEW_HOME, managementGate } from '@/lib/workspace-guard';
 import { CreateBusinessForm } from './create-business-form';
+import { loadBusinessAgreementRequirement } from '@/lib/legal/business-agreement-api';
 
 /**
  * The stable business entry. Every existing sign-in path, bounce and link already targets /dashboard, so this is where the role-specific home is
@@ -16,7 +17,8 @@ import { CreateBusinessForm } from './create-business-form';
  */
 export default async function DashboardEntryPage() {
   const business = await getActiveBusiness();
-  if (!business) return <CreateBusinessForm />;
+  // LEGAL-CENTER-01G: null (gate off, nothing published, or any failure) leaves onboarding exactly as it is; the API enforces regardless.
+  if (!business) return <CreateBusinessForm agreement={await loadBusinessAgreementRequirement()} />;
   const blocked = await managementGate();
   if (blocked) return blocked;
   redirect(canViewCommunityHub(await getMyAccess()) ? COMMUNITY_HOME : OVERVIEW_HOME);

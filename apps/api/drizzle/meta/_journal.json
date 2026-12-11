@@ -1100,6 +1100,13 @@
       "when": 1796903719420,
       "tag": "0156_legal_acceptance_purposes",
       "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1796921897080,
+      "tag": "0157_business_agreement_acceptances",
+      "breakpoints": true
     }
   ]
 }

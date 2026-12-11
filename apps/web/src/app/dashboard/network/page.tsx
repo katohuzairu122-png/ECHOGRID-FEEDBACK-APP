@@ -5,6 +5,8 @@ import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
+import { loadB2bTermsBridge } from '@/lib/legal/business-agreement-api';
+import { B2bTermsBridgeNote } from '@/components/legal-center/b2b-terms-bridge-note';
 import { CommercialOverview, type Overview } from './commercial-overview';
 import {
   createB2bRequestAction,
@@ -147,6 +149,7 @@ export default async function BusinessNetworkPage({
   if (!access.permissions.has('b2b:view'))
     return <p role="alert">Business Network access is not available for your role.</p>;
   const t = await getTranslations('b2b.dashboard');
+  const b2bBridge = await loadB2bTermsBridge();
   const [commercial, catalogue, catalogueT, engagement, engagementT, overview, overviewT] = await Promise.all([
     maybe<{ allowed: boolean }>('/b2b/commercial-access', business.id),
     maybe<{ version: number }>('/b2b/catalogue/profile', business.id, { allowNotFound: true }),
@@ -216,6 +219,8 @@ export default async function BusinessNetworkPage({
   const unread = unreadRead.data;
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 p-4 md:p-8">
+      {/* LEGAL-CENTER-01G: an accurate status about B2B participation terms; the existing terms section below owns acceptance. */}
+      {b2bBridge ? <B2bTermsBridgeNote status={b2bBridge} /> : null}
       <header>
         <h1 className="text-3xl font-semibold">{t('title')}</h1>
         <p className="mt-2 text-neutral-600">{t('description')}</p>

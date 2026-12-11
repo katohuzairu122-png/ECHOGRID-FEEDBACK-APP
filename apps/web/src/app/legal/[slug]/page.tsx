@@ -8,6 +8,9 @@ import { loadLegalIndex, loadPublishedSelection } from '@/lib/legal/legal-center
 import { findLegalDocument, parseJurisdiction } from '@/lib/legal/legal-center';
 import { COMMUNITY_TERMS_SLUG } from '@/lib/legal/community-terms-bridge';
 import { loadCommunityTermsBridge } from '@/lib/legal/community-terms-bridge-api';
+import { B2B_TERMS_SLUG } from '@/lib/legal/business-agreement';
+import { loadB2bTermsBridge } from '@/lib/legal/business-agreement-api';
+import { B2bTermsBridgeNote } from '@/components/legal-center/b2b-terms-bridge-note';
 import { CommunityTermsBridgeNote } from '@/components/legal-center/community-terms-bridge-note';
 
 export const dynamic = 'force-dynamic';
@@ -32,7 +35,10 @@ export default async function LegalDocumentPage({ params, searchParams }: Props)
   const [selection, index] = await Promise.all([loadPublishedSelection(slug, locale, jurisdiction), loadLegalIndex()]);
   // LEGAL-CENTER-01F: publishing this document here does not by itself open Community joining; say so accurately.
   const bridge = slug === COMMUNITY_TERMS_SLUG ? await loadCommunityTermsBridge() : null;
-  const bridgeNote = bridge ? <div className="mt-6"><CommunityTermsBridgeNote status={bridge} /></div> : null;
+  // LEGAL-CENTER-01G: the same honesty for B2B participation terms, whose acceptance stays with the B2B terms authority.
+  const b2bBridge = slug === B2B_TERMS_SLUG ? await loadB2bTermsBridge() : null;
+  const bridgeNote = bridge ? <div className="mt-6"><CommunityTermsBridgeNote status={bridge} /></div>
+    : b2bBridge ? <div className="mt-6"><B2bTermsBridgeNote status={b2bBridge} /></div> : null;
 
   if (selection.state === 'error') {
     return <LegalShell activeSlug={slug}><h1 className="text-2xl font-bold text-neutral-950">{t(`docs.${doc.key}`)}</h1><p role="status" className="mt-4 rounded-md bg-white p-4 text-neutral-700">{t('loadError')}</p></LegalShell>;

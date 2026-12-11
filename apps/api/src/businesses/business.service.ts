@@ -5,6 +5,7 @@ import { RoleProvisioningService } from '../rbac/role-provisioning.service';
 import { SubscriptionProvisioningService } from '../billing/subscription-provisioning.service';
 import { AppError } from '../lib/errors';
 import { allocateSlug, CREATION_REPLAY_WINDOW_SECONDS } from '../lib/slug-allocation';
+import { BusinessAgreementService } from '../legal/business-agreement.service';
 import type { CreateBusinessInput, UpdateBusinessInput } from '@echo-grid-feedback/shared-types';
 
 export interface CreateBusinessResult {
@@ -25,7 +26,7 @@ export interface CreateBusinessResult {
  * is simply handed transaction-scoped repositories to work with.
  */
 export class BusinessService {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Database, private readonly options: { agreementEnabled?: boolean } = {}) {}
 
   async createBusiness(
     input: CreateBusinessInput,
@@ -49,6 +50,10 @@ export class BusinessService {
           return { businessId: replay.id, ownerRoleId: ownerGrant.roleId, slug: replay.slug, replayed: true };
         }
       }
+
+      // LEGAL-CENTER-01G: inert unless the gate is on and an agreement is published; refused before any write otherwise.
+      const agreements = new BusinessAgreementService(tx, { enabled: this.options.agreementEnabled === true });
+      const agreement = await agreements.validate(input.agreement, input.agreement?.locale ?? 'en');
 
       const category = input.categoryKey
         ? await repos.businessCategories.findByKey(input.categoryKey)
@@ -108,6 +113,8 @@ export class BusinessService {
       // but earns nothing until its Owner activates a programme: no earning policy is applied silently. (Businesses that existed before
       // programmes keep earning through their backfilled legacy programme.)
       await tx.insert(loyaltyProgramSetup).values({ businessId: business.id, state: 'pending' }).onConflictDoNothing();
+
+      if (agreement) await agreements.recordInTx(tx, { businessId: business.id, userId: ownerId, versionId: agreement.versionId }, new Date());
 
       return { businessId: business.id, ownerRoleId, slug: business.slug, replayed: false };
     });

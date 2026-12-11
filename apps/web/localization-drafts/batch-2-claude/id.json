@@ -1445,5 +1445,13 @@
   "legal.communityTerms.identical": "Ini adalah teks yang sama dengan versi {version} di Pusat Hukum.",
   "legal.communityTerms.different": "Pusat Hukum saat ini menampilkan versi {version}, yang bukan teks yang dibuka untuk persetujuan. Teks yang Anda setujui adalah yang ditampilkan saat bergabung.",
   "legal.communityTerms.notInLegalCenter": "Ketentuan ini belum ditampilkan di Pusat Hukum untuk bahasa ini.",
-  "legal.communityTerms.readLegalCenter": "Baca versi di Pusat Hukum"
+  "legal.communityTerms.readLegalCenter": "Baca versi di Pusat Hukum",
+  "legal.businessAgreement.label": "Saya menyetujui <agreement>Perjanjian Layanan Bisnis</agreement> (versi {version}) untuk bisnis ini.",
+  "legal.businessAgreement.required": "Setujui Perjanjian Layanan Bisnis untuk membuat bisnis Anda.",
+  "legal.businessAgreement.stale": "Perjanjian Layanan Bisnis telah berubah. Tinjau versi terbaru di bawah dan setujui untuk melanjutkan.",
+  "legal.b2bTerms.title": "Ketentuan partisipasi B2B",
+  "legal.b2bTerms.noPublished": "Ketentuan partisipasi B2B belum tersedia.",
+  "legal.b2bTerms.awaiting": "Ketentuan partisipasi B2B telah diterbitkan di Pusat Hukum (versi {version}), tetapi belum dibuka untuk persetujuan. Partisipasi B2B belum tersedia.",
+  "legal.b2bTerms.available": "Ketentuan partisipasi B2B (versi {version}, berlaku sejak {date}) dibuka untuk persetujuan.",
+  "legal.b2bTerms.different": "Pusat Hukum saat ini menampilkan versi {version}, yang bukan teks yang dibuka untuk persetujuan. Teks yang Anda setujui adalah yang ditampilkan pada langkah persetujuan."
 }

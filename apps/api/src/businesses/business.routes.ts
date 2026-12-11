@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { isBusinessAgreementEnabled } from '../legal/business-agreement.service';
 import { createBusinessSchema, updateBusinessSchema } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import { createDb } from '../db/client';
@@ -109,7 +110,7 @@ businessRoutes.post('/', authenticate, async (c) => {
   const body = await parseJsonBody(c.req.raw, createBusinessSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const service = new BusinessService(db);
+    const service = new BusinessService(db, { agreementEnabled: isBusinessAgreementEnabled(c.env) });
     const result = await service.createBusiness(body, c.get('userId'));
 
     c.set('businessId', result.businessId);

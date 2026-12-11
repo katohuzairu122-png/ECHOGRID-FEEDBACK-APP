@@ -1445,5 +1445,13 @@
   "legal.communityTerms.identical": "यह लीगल सेंटर के संस्करण {version} जैसा ही पाठ है।",
   "legal.communityTerms.different": "लीगल सेंटर अभी संस्करण {version} दिखा रहा है, जो स्वीकृति के लिए खुला पाठ नहीं है। आप जो पाठ स्वीकार करते हैं वही है जो शामिल होते समय दिखाया जाता है।",
   "legal.communityTerms.notInLegalCenter": "ये शर्तें अभी इस भाषा के लिए लीगल सेंटर में नहीं दिखाई गई हैं।",
-  "legal.communityTerms.readLegalCenter": "लीगल सेंटर का संस्करण पढ़ें"
+  "legal.communityTerms.readLegalCenter": "लीगल सेंटर का संस्करण पढ़ें",
+  "legal.businessAgreement.label": "मैं इस व्यवसाय के लिए <agreement>व्यावसायिक सेवा अनुबंध</agreement> (संस्करण {version}) स्वीकार करता/करती हूँ।",
+  "legal.businessAgreement.required": "अपना व्यवसाय बनाने के लिए व्यावसायिक सेवा अनुबंध स्वीकार करें।",
+  "legal.businessAgreement.stale": "व्यावसायिक सेवा अनुबंध बदल गया है। नीचे वर्तमान संस्करण देखें और जारी रखने के लिए स्वीकार करें।",
+  "legal.b2bTerms.title": "B2B भागीदारी की शर्तें",
+  "legal.b2bTerms.noPublished": "B2B भागीदारी की शर्तें अभी उपलब्ध नहीं हैं।",
+  "legal.b2bTerms.awaiting": "B2B भागीदारी की शर्तें लीगल सेंटर में प्रकाशित हैं (संस्करण {version}), लेकिन अभी स्वीकृति के लिए खुली नहीं हैं। B2B भागीदारी अभी उपलब्ध नहीं है।",
+  "legal.b2bTerms.available": "B2B भागीदारी की शर्तें (संस्करण {version}, प्रभावी {date}) स्वीकृति के लिए खुली हैं।",
+  "legal.b2bTerms.different": "लीगल सेंटर अभी संस्करण {version} दिखा रहा है, जो स्वीकृति के लिए खुला पाठ नहीं है। आप जो पाठ स्वीकार करते हैं वही है जो स्वीकृति चरण में दिखाया जाता है।"
 }
