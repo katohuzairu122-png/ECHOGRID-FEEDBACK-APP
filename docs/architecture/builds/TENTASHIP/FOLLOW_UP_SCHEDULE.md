@@ -336,3 +336,12 @@ Full reconciliation, conflicts, required changes and roadmap: `COMMUNITY_SCREEN_
 | SCREEN-01F | Reports on business posts, reassessment, suspension | not started |
 | SCREEN-01G | Appeals and administrator policy/enforcement console | not started |
 | SCREEN-01H | Browser and regression acceptance in a disposable environment | not started |
+
+## SCREEN-01B closure and SCREEN-01C readiness (Owner directive, validation and release preparation only)
+
+Directive: confirm required hosted checks on the latest heads of #847, #848 and #850, investigate failures, reconcile with `main`, verify no conflicts, no missing migration dependency, no duplicated stacked commits, no change to publication authority and no activation of `COMMUNITY_SCREENING_ENABLED`; preserve the existing moderation system as authoritative; prepare the SCREEN-01C plan (`COMMUNITY_SCREEN_01C_IMPLEMENTATION_PLAN.md`); no new development block, merge, deploy, shared migration, activation or legal publication.
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| SCREEN-01B closure | CI on latest heads of #847, #848, #850; mergeability and stack checks | in progress (see PR) |
+| SCREEN-01C plan | Implementation plan for the live checklist in My Posts | implemented (documentation only, draft PR); implementation not authorized |
