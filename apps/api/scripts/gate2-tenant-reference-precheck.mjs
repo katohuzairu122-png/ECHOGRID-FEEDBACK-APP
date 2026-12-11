@@ -18,6 +18,7 @@ export const SPEC = [
   ['ai_usage_log', 'branches', 'branch_id', 'STRAIGHT'],
   ['automation_runs', 'automation_workflows', 'workflow_id', 'GUARDED_BY_TRIGGER'], // CONT-07: automation_runs_tenant_check_trg rejects a run whose workflow belongs to another business
   ['b2b_commercial_listings', 'business_assets', 'image_asset_id', 'STRAIGHT'], // B2B-EXT-03: optional, same-business reviewed image; catalogue verifies ownership on mutation and again on disclosure
+  ['business_post_reports', 'network_posts', 'post_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01F (0161): business_post_report_guard requires a business post of the stated business
   ['business_profile_revision_presentation', 'business_assets', 'cover_asset_id', 'STRAIGHT'], // A11 (0134): nullable asset reference, ON DELETE RESTRICT; assertPresentationAssets requires the asset to belong to the same business and have the right kind before it is stored
   ['business_profile_revision_presentation', 'business_assets', 'logo_asset_id', 'STRAIGHT'], // A11 (0134): same
   ['communication_deliveries', 'communication_campaigns', 'campaign_id', 'GUARDED_BY_TRIGGER'], // CONT-12: communication_deliveries_tenant_check_trg rejects a delivery whose campaign belongs to another business
@@ -27,10 +28,14 @@ export const SPEC = [
   ['kiosk_checkins', 'kiosk_terminals', 'terminal_id', 'GUARDED_BY_TRIGGER'], // CONT-16: kiosk_checkins_tenant_check_trg rejects a check-in whose terminal is another business/branch or not active
   ['kiosk_checkins', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // CONT-16: same trigger pins the check-in branch to the terminal's branch
   ['community_review_responses', 'community_business_reviews', 'review_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-11 (0146): community_review_responses_verify_trg requires the review to belong to the same business and be published
+  ['community_appeals', 'community_enforcement_actions', 'action_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01G (0161): community_appeal_check requires the notice and its action to belong to the appeal's business
+  ['community_appeals', 'community_moderation_notices', 'notice_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01G (0161): same trigger
   ['community_business_reviews', 'loyalty_purchase_events', 'purchase_event_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-10 (0143): community_business_reviews_verify_purchase_trg requires the purchase to exist, belong to the reviewer and the same business, and be confirmed
   ['community_business_reviews', 'branches', 'branch_id', 'GUARDED_BY_TRIGGER'], // COM-LIVE-10 (0143): the same trigger overwrites branch_id with the purchase event's own branch, so it can never name another business's branch
   ['community_enforcement_actions', 'community_enforcement_actions', 'voids_action_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01E (0160): community_enforcement_tenant_check_trg requires the voided action to belong to the same business
   ['community_enforcement_actions', 'network_posts', 'post_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01E (0160): the same trigger requires the post (and the revision) to belong to the same business
+  ['community_moderation_notices', 'community_enforcement_actions', 'action_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01G (0161): community_moderation_notice_check requires the action to belong to the same business
+  ['community_moderation_notices', 'network_posts', 'post_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01G (0161): same trigger requires the post to belong to the same business
   ['community_point_transactions', 'branches', 'branch_id', 'NULLABLE_TENANT_DECISION'],
   ['community_point_transactions', 'community_point_transactions', 'reversal_of', 'SELF_REFERENCE'],
   ['critical_incidents', 'branches', 'branch_id', 'STRAIGHT'],

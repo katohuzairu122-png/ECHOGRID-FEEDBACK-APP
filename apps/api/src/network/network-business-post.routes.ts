@@ -13,6 +13,7 @@ import { AppError } from '../lib/errors';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
 import { isBusinessPublishingEnabled, isCommunityDirectPublicationEnabled, isCommunityScreeningEnabled, isPostImagesEnabled } from './network-flag';
 import { CommunityScreeningService } from './community-screening.service';
+import { CommunityModerationService } from './community-moderation.service';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { ingestBusinessImage, readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
 import { R2AssetStore } from '../assets/r2-asset-store';
@@ -147,6 +148,34 @@ networkBusinessPostRoutes.get('/eligibility', (c) =>
     c.header('Cache-Control', 'private, no-store');
     return ok(c, await service.eligibility(c.get('businessId')));
   }));
+
+/**
+ * COMMUNITY-SCREEN-01G: the business's statements of reasons and its appeals. Declared before '/:handle' so "notices" is never read as a post handle.
+ * Notices carry a code-owned reason and effect, never post text and never the reporter. Appeals stay available while publishing is closed: a business must be
+ * able to challenge a decision even when it cannot post. An impersonation session can read but not appeal.
+ */
+async function withModeration<T>(c: Context<Env>, work: (service: CommunityModerationService) => Promise<T>): Promise<T> {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return await work(new CommunityModerationService(db)); } finally { c.executionCtx.waitUntil(close()); }
+}
+networkBusinessPostRoutes.get('/notices', (c) =>
+  withModeration(c, async (service) => {
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, await service.listNotices(c.get('businessId')));
+  }));
+
+const appealSchema = z.object({ statement: z.string().min(1).max(1000) }).strict();
+networkBusinessPostRoutes.post('/notices/:id/appeal', async (c) => {
+  if (c.get('impersonatedBy')) throw new AppError('An impersonation session cannot file an appeal.', 403, 'IMPERSONATION_READ_ONLY');
+  const id = z.string().uuid().safeParse(c.req.param('id'));
+  if (!id.success) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+  const body = await parseJsonBody(c.req.raw, appealSchema);
+  return withModeration(c, async (service) => {
+    const { appealId } = await service.fileAppeal(c.get('businessId'), c.get('userId'), id.data, body.statement);
+    c.set('auditMetadata', { action: 'network.business_appeal_filed', entityType: 'community_appeal', entityId: appealId });
+    return ok(c, { appealId }, 201);
+  });
+});
 
 networkBusinessPostRoutes.get('/:handle', (c) =>
   withService(c, async (service) => {
