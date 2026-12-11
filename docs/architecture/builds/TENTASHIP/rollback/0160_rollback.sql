@@ -116,3 +116,5 @@ DROP FUNCTION community_publication_decision_check();
 DROP FUNCTION publication_policy_bundle_guard();
 --> statement-breakpoint
 DROP FUNCTION community_publication_append_only();
+--> statement-breakpoint
+DROP FUNCTION community_enforcement_tenant_check();

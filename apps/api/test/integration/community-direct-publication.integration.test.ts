@@ -379,6 +379,10 @@ describe.skipIf(!databaseUrl)('community direct publication (real HTTP, real Pos
     const voided = computeEnforcementLevel(after, new Date());
     expect(voided.counted).not.toContain(added.id); expect(voided.level).toBeLessThan(2);
     await expect(svc.void({ businessId: biz.B!, actionId: added.id, recordedBy: id.mod2! })).rejects.toThrow(/Failed query/); // one reversal per event (unique index)
+    // tenant integrity: another business cannot void this business's action, nor cite its post or revision
+    await expect(svc.void({ businessId: biz.A!, actionId: added.id, recordedBy: id.mod2! })).rejects.toThrow(/Failed query/);
+    await expect(q(`insert into community_enforcement_actions(business_id, kind, severity, post_id, recorded_by) values ($1,'post_removal','S3',$2,$3)`, [biz.A, r.post_id, id.mod1])).rejects.toThrow(/post of the same business/);
+    await expect(q(`insert into community_enforcement_actions(business_id, kind, severity, revision_id, recorded_by) values ($1,'post_removal','S3',$2,$3)`, [biz.A, r.id, id.mod1])).rejects.toThrow(/revision of the same business/);
     void handle;
   });
 

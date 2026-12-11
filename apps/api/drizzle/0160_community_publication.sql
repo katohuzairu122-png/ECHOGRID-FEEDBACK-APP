@@ -289,3 +289,23 @@ ALTER TABLE community_enforcement_actions ENABLE ALWAYS TRIGGER community_enforc
 ALTER TABLE business_posting_acknowledgements ENABLE ALWAYS TRIGGER business_posting_acknowledgements_no_truncate;
 --> statement-breakpoint
 ALTER TABLE community_publication_decisions ENABLE ALWAYS TRIGGER community_publication_decisions_no_truncate;
+--> statement-breakpoint
+-- Tenant integrity of the ledger: a void, a post and a revision named by a ledger row must belong to the SAME business (guards the foreign keys the tenant-reference specification classifies as GUARDED_BY_TRIGGER).
+CREATE OR REPLACE FUNCTION community_enforcement_tenant_check() RETURNS trigger AS $$
+BEGIN
+  IF NEW.voids_action_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM community_enforcement_actions a WHERE a.id = NEW.voids_action_id AND a.business_id = NEW.business_id) THEN
+    RAISE EXCEPTION 'a void must name an action of the same business' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF NEW.post_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM network_posts p WHERE p.id = NEW.post_id AND p.business_id = NEW.business_id) THEN
+    RAISE EXCEPTION 'an enforcement action must name a post of the same business' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF NEW.revision_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM network_post_revisions r JOIN network_posts p ON p.id = r.post_id WHERE r.id = NEW.revision_id AND p.business_id = NEW.business_id) THEN
+    RAISE EXCEPTION 'an enforcement action must name a revision of the same business' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+--> statement-breakpoint
+CREATE TRIGGER community_enforcement_tenant_check_trg BEFORE INSERT ON community_enforcement_actions FOR EACH ROW EXECUTE FUNCTION community_enforcement_tenant_check();
+--> statement-breakpoint
+ALTER TABLE community_enforcement_actions ENABLE ALWAYS TRIGGER community_enforcement_tenant_check_trg;

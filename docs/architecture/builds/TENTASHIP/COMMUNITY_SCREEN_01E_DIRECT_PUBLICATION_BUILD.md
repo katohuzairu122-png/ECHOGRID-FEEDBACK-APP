@@ -66,6 +66,7 @@ Outcomes: `correction_required` aborts the submission (422 `NETWORK_CORRECTION_R
 - Real PostgreSQL integration: `community-direct-publication.integration.test.ts` 21 tests passed on a fresh database. Regression on the same database: community-screening 10, network-business-posts 16, network-posts 31, network-business-distribution 13, network-draft-publication 30 (21 skipped by the suite), network-engagement-insights 8, network-moderation-history 2, network-saved-drafts 2, runtime-role-security 16, legal-document-governance 13: all passed.
 - API unit suite: 5580 passed; one test (`migration-governance`, journal count) reads the committed journal with `git show HEAD:` and cannot pass until the migration is committed.
 - Rollback rehearsal on two disposable databases: schema dump of (0159 baseline) identical to (0160 applied, then `0160_rollback.sql`).
+- Tenant-reference precheck (Gate 2 R21) failed in hosted CI on the first push (two ledger foreign keys unclassified). Fixed: `community_enforcement_tenant_check_trg` (a void, post or revision must belong to the same business, tested) and both keys classified GUARDED_BY_TRIGGER; precheck now `NO_TENANT_MISMATCH_FOUND`, specification covers the catalog.
 - `tsc --noEmit` clean; ESLint 0 errors; runtime-role generator `--check` clean.
 
 ## 7. Not done, by decision
