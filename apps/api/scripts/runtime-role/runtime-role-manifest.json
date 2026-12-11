@@ -269,6 +269,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_post_reports": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "COMMUNITY-SCREEN-01F: customer reports of business posts; the only mutable moderation table (open to resolved once, enforced by a guard trigger). No post text."
+    },
     "business_posting_acknowledgements": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
@@ -349,6 +354,16 @@
       "verbs": ["INSERT", "SELECT"],
       "reason": "CONT-12 opt-outs and bounces, append-only (trigger): no UPDATE or DELETE is granted"
     },
+    "community_appeal_decisions": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01G: append-only appeal decisions; reviewer separation enforced by a trigger."
+    },
+    "community_appeals": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01G: append-only appeals by businesses; never updated or deleted."
+    },
     "community_business_reviews": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
@@ -418,6 +433,11 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "community_moderation_notices": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "COMMUNITY-SCREEN-01G: append-only statements of reasons to businesses; never updated or deleted."
     },
     "community_notification_preferences": {
       "class": "RUNTIME",
