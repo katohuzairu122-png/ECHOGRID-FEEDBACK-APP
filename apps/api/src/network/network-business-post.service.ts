@@ -43,6 +43,11 @@ export type BusinessPostView = {
   publishedAt: string | null;
   expiresAt: string | null;
   createdAt: string;
+  /**
+   * COMMUNITY-SCREEN-WEB-01: the server's own publication decision for the latest revision (code-owned reason codes only, never wording), or null when none was
+   * recorded (the control was off, or migration 0160 is not applied). The browser only displays it; it never decides anything.
+   */
+  publication: { outcome: 'publish_direct' | 'route_to_review' | 'correction_required'; reasons: string[] } | null;
 };
 
 export type PostEligibility = {
@@ -81,25 +86,44 @@ export class NetworkBusinessPostService {
   async list(businessId: string, limit = 50): Promise<BusinessPostView[]> {
     const rows = await this.db.execute(sql`
       SELECT p.handle, p.state, p.published_at, p.expires_at, p.created_at,
-             r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
+             r.id AS revision_id, r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
         FROM network_posts p
         JOIN LATERAL (SELECT * FROM network_post_revisions WHERE post_id = p.id ORDER BY revision_no DESC LIMIT 1) r ON true
        WHERE p.business_id = ${businessId} AND p.content_class = 'business'
        ORDER BY p.created_at DESC, p.id DESC
        LIMIT ${Math.min(Math.max(limit, 1), 100)}`);
-    return (rows.rows as Record<string, unknown>[]).map((row) => toView(row));
+    const list = rows.rows as Record<string, unknown>[];
+    const decisions = await this.decisionsFor(list.map((r) => String(r.revision_id)));
+    return list.map((row) => toView(row, decisions.get(String(row.revision_id)) ?? null));
   }
 
   async get(businessId: string, handle: string): Promise<BusinessPostView> {
     const rows = await this.db.execute(sql`
       SELECT p.handle, p.state, p.published_at, p.expires_at, p.created_at,
-             r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
+             r.id AS revision_id, r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
         FROM network_posts p
         JOIN LATERAL (SELECT * FROM network_post_revisions WHERE post_id = p.id ORDER BY revision_no DESC LIMIT 1) r ON true
        WHERE p.handle = ${handle} AND p.business_id = ${businessId} AND p.content_class = 'business'`);
     const row = (rows.rows as Record<string, unknown>[])[0];
     if (!row) throw notFound();
-    return toView(row);
+    return toView(row, (await this.decisionsFor([String(row.revision_id)])).get(String(row.revision_id)) ?? null);
+  }
+
+  /** Latest recorded publication decision per revision. Reads nothing when migration 0160 is absent (a missing table is "no decision", never an error). */
+  private async decisionsFor(revisionIds: string[]): Promise<Map<string, NonNullable<BusinessPostView['publication']>>> {
+    const out = new Map<string, NonNullable<BusinessPostView['publication']>>();
+    if (revisionIds.length === 0) return out;
+    const exists = await this.db.execute(sql`select to_regclass('public.community_publication_decisions') is not null as ok`);
+    if (!(exists.rows as { ok: boolean }[])[0]?.ok) return out;
+    const rows = await this.db.execute(sql`
+      select distinct on (revision_id) revision_id, outcome, reasons from community_publication_decisions
+       where revision_id = any(${sql.raw(`ARRAY[${revisionIds.map((id) => `'${id.replace(/[^0-9a-f-]/gi, '')}'::uuid`).join(',')}]`)})
+       order by revision_id, decided_at desc`);
+    for (const r of rows.rows as { revision_id: string; outcome: string; reasons: unknown }[]) {
+      if (r.outcome !== 'publish_direct' && r.outcome !== 'route_to_review' && r.outcome !== 'correction_required') continue;
+      out.set(r.revision_id, { outcome: r.outcome, reasons: Array.isArray(r.reasons) ? r.reasons.filter((x): x is string => typeof x === 'string') : [] });
+    }
+    return out;
   }
 
   /**
@@ -277,7 +301,7 @@ export class NetworkBusinessPostService {
   }
 }
 
-function toView(row: Record<string, unknown>): BusinessPostView {
+function toView(row: Record<string, unknown>, publication: BusinessPostView['publication'] = null): BusinessPostView {
   const state = row.state as BusinessPostView['state'];
   const latestStatus = row.status as BusinessPostView['latestStatus'];
   const stage: BusinessPostView['stage'] =
@@ -293,6 +317,6 @@ function toView(row: Record<string, unknown>): BusinessPostView {
     handle: String(row.handle), state, stage, latestRevisionNo: Number(row.revision_no), latestStatus,
     reasonCode: latestStatus === 'rejected' ? (row.reason_code as string | null) : null,
     body: String(row.body), linkUrl: (row.link_url as string | null) ?? null, contentLocale: String(row.content_locale), imageAssetId: (row.image_asset_id as string | null) ?? null,
-    publishedAt: iso(row.published_at), expiresAt: iso(row.expires_at), createdAt: iso(row.created_at)!,
+    publishedAt: iso(row.published_at), expiresAt: iso(row.expires_at), createdAt: iso(row.created_at)!, publication,
   };
 }
