@@ -5,16 +5,16 @@ import Link from 'next/link';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import type { BranchDto } from '@echo-grid-feedback/shared-types';
 import { buttonVariants, Card, CardContent, CardHeader, CardTitle, Input, Label } from '@/components/ui';
-import { branchLocation } from './branch-location';
+import { branchLocation, branchStatusClass } from './branch-location';
 import { QrCodeDialog } from './qr-code-dialog';
 import { Button } from '@/components/ui';
 
 const statuses = ['active', 'inactive', 'archived'] as const;
 const fieldClass = 'h-10 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900';
 
-export function BranchStatus({ status }: { status: BranchDto['status'] }) {
+function BranchStatus({ status }: { status: BranchDto['status'] }) {
   const t = useTranslations('branches.workspace');
-  return <span className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${status === 'active' ? 'border-brand-400 text-brand-800' : 'border-neutral-300 text-neutral-700'}`}>
+  return <span className={branchStatusClass(status)}>
     {t(`status.${status}`)}
   </span>;
 }

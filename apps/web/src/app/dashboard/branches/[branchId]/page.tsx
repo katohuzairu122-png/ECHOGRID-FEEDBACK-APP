@@ -12,8 +12,7 @@ import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { Button, buttonVariants, Card, CardContent, CardHeader } from '@/components/ui';
 import { BranchFormDialog } from '../branch-form-dialog';
 import { BranchStatusControl } from '../branch-status-control';
-import { BranchStatus } from '../branch-directory';
-import { branchLocation } from '../branch-location';
+import { branchLocation, branchStatusClass } from '../branch-location';
 import { loadBranchActivity, loadBranchAdministration, loadBranchAssignments, loadWorkspacePermissions } from '../branch-workspace-data';
 import { DeleteBranchButton } from '../delete-branch-button';
 import { QrCodeDialog } from '../qr-code-dialog';
@@ -92,7 +91,7 @@ export default async function BranchWorkspace({ params, searchParams }: {
     <Link href="/dashboard/branches" className="w-fit text-sm font-semibold text-brand-700 hover:underline">{t('back')}</Link>
     <header className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6">
       <p className="text-sm font-medium text-neutral-600"><bdi>{business.name}</bdi></p>
-      <div className="mt-1 flex flex-wrap items-center gap-3"><h1 className="break-words text-2xl font-semibold text-neutral-900"><bdi>{branch.name}</bdi></h1><BranchStatus status={branch.status} /></div>
+      <div className="mt-1 flex flex-wrap items-center gap-3"><h1 className="break-words text-2xl font-semibold text-neutral-900"><bdi>{branch.name}</bdi></h1><span className={branchStatusClass(branch.status)}>{t(`status.${branch.status}`)}</span></div>
       <p className="mt-2 break-all font-mono text-sm text-neutral-600"><bdi>/{branch.slug}</bdi></p>
     </header>
     <nav aria-label={t('sections')} className="flex flex-wrap gap-2">{sections.map((section) => <a href={`#${section}`} key={section} className={buttonVariants({ variant: 'outline', size: 'sm' })}>{t(section)}</a>)}</nav>
