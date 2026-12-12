@@ -9,6 +9,7 @@ import {
   markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, type SocialState,
 } from '@/lib/actions/community-social';
 import { POST_KINDS, REPORT_REASONS } from '@/lib/community-social-constants';
+import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
 import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { RichContent } from '@/components/rich-content/rich-content';
 import styles from './social.module.css';
@@ -61,7 +62,7 @@ export function PersonActions({ id, name, following }: { id: string; name: strin
   );
 }
 
-export function ComposeForm({ locale }: { locale: string }) {
+export function ComposeForm({ locale, displayName }: { locale: string; displayName?: string | null }) {
   const t = useTranslations('loyalty.customer.community.social.compose');
   const te = useTranslations('loyalty.richEditor');
   const { state, run, pending } = useAct(createPostAction);
@@ -71,6 +72,7 @@ export function ComposeForm({ locale }: { locale: string }) {
   return (
     <form action={run} className={styles.panel} encType="multipart/form-data">
       <h2>{t('title')}</h2>
+      {displayName ? <PublisherIdentity kind="customer" name={displayName} roleLabel={te('identityCustomer')} publishingAs={te('publishingAs')} /> : null}
       <p className={styles.muted}>{t('review')}</p>
       <div className={styles.field}><label htmlFor="cp-kind">{t('kind')}</label>
         <select id="cp-kind" name="kind" className={styles.select} defaultValue="status">{POST_KINDS.map((k) => <option key={k} value={k}>{t(`kinds.${k}`)}</option>)}</select></div>

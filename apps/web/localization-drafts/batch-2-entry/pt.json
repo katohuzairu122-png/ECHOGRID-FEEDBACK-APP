@@ -2690,7 +2690,12 @@
         "education": "Educação",
         "recruitment": "Recrutamento"
       },
-      "businessRules": "Hashtags e formatação são suportadas. Sem menções a outras contas, e-mails ou telefones. Uma categoria é apenas uma etiqueta: não cria recompensa, oferta nem reserva. Toda publicação passa pela mesma revisão."
+      "businessRules": "Hashtags e formatação são suportadas. Sem menções a outras contas, e-mails ou telefones. Uma categoria é apenas uma etiqueta: não cria recompensa, oferta nem reserva. Toda publicação passa pela mesma revisão.",
+      "createPost": "Criar publicação",
+      "publishingAs": "Publicar como",
+      "identityOfficial": "Publicador oficial",
+      "identityBusiness": "Conta empresarial",
+      "identityCustomer": "Membro da comunidade"
     }
   },
   "messaging": {

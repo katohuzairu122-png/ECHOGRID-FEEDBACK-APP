@@ -2690,7 +2690,12 @@
         "education": "Eğitim",
         "recruitment": "İşe alım"
       },
-      "businessRules": "Etiketler ve biçimlendirme desteklenir. Başka hesaplardan söz edilemez, e-posta adresi veya telefon numarası yazılamaz. Kategori yalnızca bir etikettir: ödül, teklif veya rezervasyon oluşturmaz. Her gönderi aynı incelemeden geçer."
+      "businessRules": "Etiketler ve biçimlendirme desteklenir. Başka hesaplardan söz edilemez, e-posta adresi veya telefon numarası yazılamaz. Kategori yalnızca bir etikettir: ödül, teklif veya rezervasyon oluşturmaz. Her gönderi aynı incelemeden geçer.",
+      "createPost": "Gönderi oluştur",
+      "publishingAs": "Şu kimlikle yayınla",
+      "identityOfficial": "Resmi yayıncı",
+      "identityBusiness": "İşletme hesabı",
+      "identityCustomer": "Topluluk üyesi"
     }
   },
   "messaging": {

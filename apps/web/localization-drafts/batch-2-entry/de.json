@@ -2690,7 +2690,12 @@
         "education": "Bildung",
         "recruitment": "Personalsuche"
       },
-      "businessRules": "Hashtags und Formatierung werden unterstützt. Keine Erwähnungen anderer Konten, E-Mail-Adressen oder Telefonnummern. Eine Kategorie ist nur eine Bezeichnung: Sie erzeugt keine Prämie, kein Angebot und keine Buchung. Jeder Beitrag durchläuft dieselbe Prüfung."
+      "businessRules": "Hashtags und Formatierung werden unterstützt. Keine Erwähnungen anderer Konten, E-Mail-Adressen oder Telefonnummern. Eine Kategorie ist nur eine Bezeichnung: Sie erzeugt keine Prämie, kein Angebot und keine Buchung. Jeder Beitrag durchläuft dieselbe Prüfung.",
+      "createPost": "Beitrag erstellen",
+      "publishingAs": "Veröffentlichen als",
+      "identityOfficial": "Offizieller Herausgeber",
+      "identityBusiness": "Geschäftskonto",
+      "identityCustomer": "Community-Mitglied"
     }
   },
   "messaging": {

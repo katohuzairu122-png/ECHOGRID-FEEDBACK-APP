@@ -2690,7 +2690,12 @@
         "education": "Edukasi",
         "recruitment": "Rekrutmen"
       },
-      "businessRules": "Tagar dan pemformatan didukung. Tidak boleh menyebut akun lain, alamat email, atau nomor telepon. Kategori hanyalah label: tidak membuat hadiah, penawaran, atau pemesanan. Setiap kiriman melalui peninjauan yang sama."
+      "businessRules": "Tagar dan pemformatan didukung. Tidak boleh menyebut akun lain, alamat email, atau nomor telepon. Kategori hanyalah label: tidak membuat hadiah, penawaran, atau pemesanan. Setiap kiriman melalui peninjauan yang sama.",
+      "createPost": "Buat kiriman",
+      "publishingAs": "Memublikasikan sebagai",
+      "identityOfficial": "Penerbit resmi",
+      "identityBusiness": "Akun bisnis",
+      "identityCustomer": "Anggota komunitas"
     }
   },
   "messaging": {

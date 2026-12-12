@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 import { publicationView, type PublicationView } from '@/lib/community-publication-view';
+import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
 import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { BUSINESS_POST_CATEGORIES } from '@echo-grid-feedback/shared-types';
 import { CATEGORY_ICON } from '@/components/rich-content/category-icons';
@@ -31,7 +32,7 @@ const CAN_EDIT: readonly PostStage[] = ['draft', 'rejected', 'live'];
 const CAN_SUBMIT: readonly PostStage[] = ['draft'];
 const CAN_ARCHIVE: readonly PostStage[] = ['draft', 'rejected', 'awaiting_review', 'live', 'suspended'];
 
-export function PostComposer({ editing, onDone, defaultLocale }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string }) {
+export function PostComposer({ editing, onDone, defaultLocale, businessName }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string; businessName?: string }) {
   const t = useTranslations('businessCommunity.posts');
   const tp = useTranslations('dashboard.communityPosts');
   const router = useRouter();
@@ -76,7 +77,8 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   }, [state, router, onDone]);
   return (
     <form action={action} className="space-y-3" aria-labelledby="post-composer-title" data-testid="post-composer">
-      <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : t('composer.newTitle')}</h3>
+      <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : te('createPost')}</h3>
+      {businessName ? <PublisherIdentity kind="business" name={businessName} roleLabel={te('identityBusiness')} publishingAs={te('publishingAs')} /> : null}
       {savedHandle ? <input type="hidden" name="handle" value={savedHandle} /> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
@@ -209,8 +211,8 @@ const STAGE_VARIANT: Record<PostStage, 'neutral' | 'success' | 'warning' | 'dang
   draft: 'neutral', awaiting_review: 'warning', rejected: 'danger', live: 'success', suspended: 'danger', archived: 'neutral',
 };
 
-export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
-  posts: BusinessPost[]; writable: boolean; defaultLocale: string; formatDate: Record<string, string>;
+export function PostsManager({ posts, writable, defaultLocale, formatDate, businessName }: {
+  posts: BusinessPost[]; writable: boolean; defaultLocale: string; formatDate: Record<string, string>; businessName?: string;
 }) {
   const t = useTranslations('businessCommunity.posts');
   const te = useTranslations('loyalty.richEditor');
@@ -224,7 +226,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
     <div className="space-y-5" data-testid="community-posts">
       {writable ? (
         composer ? (
-          <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} key={composer.editing?.handle ?? 'new'} />
+          <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} {...(businessName ? { businessName } : {})} key={composer.editing?.handle ?? 'new'} />
         ) : (
           <Button type="button" onClick={() => setComposer({ editing: null })}>{t('composer.new')}</Button>
         )

@@ -7,6 +7,7 @@ import { Badge, Button, Input, Label } from '@/components/ui';
 import { RichContent } from '@/components/rich-content/rich-content';
 import { locales, moderationPath } from '../moderation';
 import { manageAction, publishingAction, type PublishingState } from './actions';
+import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
 import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { describeFinding, describePublish } from './status';
 
@@ -47,6 +48,7 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
       </div>
       <p className="flex flex-wrap items-center gap-2 text-sm"><span className="font-medium">Post as</span><Badge>Tentaship Media (Official)</Badge>
         <span className="text-neutral-600">Audience: all signed-in customers in the Community Feed. Publishing is {`immediate only when screening passes`}.</span></p>
+      <PublisherIdentity kind="official" name="Tentaship Media" roleLabel="Official publisher" publishingAs="Publishing as" />
       <form action={act} className="space-y-4" noValidate>
         <input type="hidden" name="handle" value={handle} />
         <div className="space-y-1">

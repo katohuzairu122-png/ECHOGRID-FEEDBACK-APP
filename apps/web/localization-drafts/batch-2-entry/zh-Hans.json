@@ -2690,7 +2690,12 @@
         "education": "教育",
         "recruitment": "招聘"
       },
-      "businessRules": "支持话题标签和格式。不得提及其他账户，不得包含电子邮件地址或电话号码。类别只是标签：不会创建奖励、优惠或预订。每篇帖子都经过相同的审核。"
+      "businessRules": "支持话题标签和格式。不得提及其他账户，不得包含电子邮件地址或电话号码。类别只是标签：不会创建奖励、优惠或预订。每篇帖子都经过相同的审核。",
+      "createPost": "创建帖子",
+      "publishingAs": "发布身份",
+      "identityOfficial": "官方发布者",
+      "identityBusiness": "商家账户",
+      "identityCustomer": "社区成员"
     }
   },
   "messaging": {

@@ -2690,7 +2690,12 @@
         "education": "Edukasyon",
         "recruitment": "Pagkuha ng empleyado"
       },
-      "businessRules": "Sinusuportahan ang mga hashtag at pag-format. Bawal banggitin ang ibang account, email address o numero ng telepono. Label lang ang kategorya: hindi ito lumilikha ng gantimpala, alok o reserbasyon. Ang bawat post ay dumadaan sa parehong pagsusuri."
+      "businessRules": "Sinusuportahan ang mga hashtag at pag-format. Bawal banggitin ang ibang account, email address o numero ng telepono. Label lang ang kategorya: hindi ito lumilikha ng gantimpala, alok o reserbasyon. Ang bawat post ay dumadaan sa parehong pagsusuri.",
+      "createPost": "Gumawa ng post",
+      "publishingAs": "Nagpa-publish bilang",
+      "identityOfficial": "Opisyal na tagapaglathala",
+      "identityBusiness": "Account ng negosyo",
+      "identityCustomer": "Miyembro ng komunidad"
     }
   },
   "messaging": {

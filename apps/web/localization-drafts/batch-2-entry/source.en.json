@@ -2690,7 +2690,12 @@
         "education": "Education",
         "recruitment": "Recruitment"
       },
-      "businessRules": "Hashtags and formatting are supported. No mentions of other accounts, email addresses or phone numbers. A category is only a label: it does not create a reward, an offer or a booking. Every post follows the same review."
+      "businessRules": "Hashtags and formatting are supported. No mentions of other accounts, email addresses or phone numbers. A category is only a label: it does not create a reward, an offer or a booking. Every post follows the same review.",
+      "createPost": "Create post",
+      "publishingAs": "Publishing as",
+      "identityOfficial": "Official publisher",
+      "identityBusiness": "Business account",
+      "identityCustomer": "Community member"
     }
   },
   "messaging": {

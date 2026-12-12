@@ -2524,6 +2524,11 @@
       "education": "Éducation",
       "recruitment": "Recrutement"
     },
-    "businessRules": "Les hashtags et la mise en forme sont pris en charge. Aucune mention d'autres comptes, adresse e-mail ou numéro de téléphone. Une catégorie n'est qu'une étiquette : elle ne crée ni récompense, ni offre, ni réservation. Chaque publication suit la même vérification."
+    "businessRules": "Les hashtags et la mise en forme sont pris en charge. Aucune mention d'autres comptes, adresse e-mail ou numéro de téléphone. Une catégorie n'est qu'une étiquette : elle ne crée ni récompense, ni offre, ni réservation. Chaque publication suit la même vérification.",
+    "createPost": "Créer une publication",
+    "publishingAs": "Publier en tant que",
+    "identityOfficial": "Éditeur officiel",
+    "identityBusiness": "Compte professionnel",
+    "identityCustomer": "Membre de la communauté"
   }
 }

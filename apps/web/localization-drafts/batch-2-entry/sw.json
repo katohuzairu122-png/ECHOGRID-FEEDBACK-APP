@@ -2690,7 +2690,12 @@
         "education": "Elimu",
         "recruitment": "Kuajiri"
       },
-      "businessRules": "Hashtag na uumbizaji vinaungwa mkono. Hairuhusiwi kutaja akaunti nyingine, barua pepe au namba za simu. Kategoria ni lebo tu: haiundi zawadi, ofa wala uhifadhi. Kila chapisho hupitia mapitio yale yale."
+      "businessRules": "Hashtag na uumbizaji vinaungwa mkono. Hairuhusiwi kutaja akaunti nyingine, barua pepe au namba za simu. Kategoria ni lebo tu: haiundi zawadi, ofa wala uhifadhi. Kila chapisho hupitia mapitio yale yale.",
+      "createPost": "Unda chapisho",
+      "publishingAs": "Unachapisha kama",
+      "identityOfficial": "Mchapishaji rasmi",
+      "identityBusiness": "Akaunti ya biashara",
+      "identityCustomer": "Mwanajamii"
     }
   },
   "messaging": {
