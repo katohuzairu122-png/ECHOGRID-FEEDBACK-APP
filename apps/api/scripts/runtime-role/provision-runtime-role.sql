@@ -202,6 +202,7 @@ DECLARE
     ['messages', 'INSERT, SELECT, UPDATE'],
     ['network_engagement_events', 'INSERT, SELECT'],
     ['network_follows', 'DELETE, INSERT, SELECT'],
+    ['network_official_publications', 'INSERT, SELECT'],
     ['network_post_revisions', 'INSERT, SELECT, UPDATE'],
     ['network_posts', 'INSERT, SELECT, UPDATE'],
     ['network_revision_approvals', 'INSERT, SELECT'],
