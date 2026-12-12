@@ -56,7 +56,7 @@ export default async function CommunityPostsPage() {
             <PostsManager
               posts={posts.posts}
               writable={publishingOpen}
-              defaultLocale={locale}
+              defaultLocale={['en', 'fr', 'es', 'ar'].includes(business.defaultLocale ?? '') ? business.defaultLocale! : locale}
               formatDate={Object.fromEntries(posts.posts.map((p) => [p.handle, format.dateTime(new Date(p.publishedAt ?? p.createdAt), { dateStyle: 'medium' })]))}
             />
           </div>

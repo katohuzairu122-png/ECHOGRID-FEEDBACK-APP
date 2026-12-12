@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Открыть профиль",
   "landing.lp.directory.back": "На главную",
   "landing.lp.directory.joinNote": "Присутствие в каталоге не делает вас участником. Чтобы вступить в программу лояльности компании, отсканируйте собственный QR-код этой компании и дайте согласие.",
-  "landing.lp.directory.walletLink": "Уже участник? Откройте кошелёк"
+  "landing.lp.directory.walletLink": "Уже участник? Откройте кошелёк",
+  "dashboard.publicProfile.required": "Обязательно",
+  "dashboard.publicProfile.optional": "Необязательно",
+  "dashboard.publicProfile.requiredLegend": "Поля с пометкой «Обязательно» нужно заполнить, прежде чем отправлять запись на проверку. Всё остальное необязательно.",
+  "dashboard.publicProfile.defaultLanguageNote": "Ваш язык по умолчанию, выбранный при открытии аккаунта. Название, краткое описание и описание здесь обязательны.",
+  "dashboard.publicProfile.optionalTranslation": "Необязательный перевод. Оставьте пустым, чтобы показывать только язык по умолчанию.",
+  "dashboard.publicProfile.fieldMissing": "Обязательно: заполните перед отправкой на проверку.",
+  "dashboard.publicProfile.fieldMissingSummary": "Не хватает некоторых обязательных сведений. Они выделены ниже."
 }

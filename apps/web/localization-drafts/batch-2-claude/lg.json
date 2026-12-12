@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Laba ebikwata",
   "landing.lp.directory.back": "Ddayo ku lupapula olusooka",
   "landing.lp.directory.joinNote": "Okuteekebwa ku lukalala tekukuwandiisa. Okwegatta ku pulogulaamu y’obwesigwa ey’ebizinensi, soma koodi ya QR ey’ebizinensi eyo era owe okukkiriza kwo.",
-  "landing.lp.directory.walletLink": "Oli mmemba dda? Ggulawo ensawo yo"
+  "landing.lp.directory.walletLink": "Oli mmemba dda? Ggulawo ensawo yo",
+  "dashboard.publicProfile.required": "Kyetaagisa",
+  "dashboard.publicProfile.optional": "Si kya buwaze",
+  "dashboard.publicProfile.requiredLegend": "Ebitundu ebiriko akabonero Kyetaagisa birina okujjuzibwa nga tonnatuma lukalala lwo kutunulwamu. Ebirala byonna si bya buwaze.",
+  "dashboard.publicProfile.defaultLanguageNote": "Olulimi lwo olusookerwako, lwe walonda ng’oggulawo akaawunti. Erinnya, ennyonyola ennyimpi n’ennyonyola byetaagisa wano.",
+  "dashboard.publicProfile.optionalTranslation": "Okuvvuunula okutali kwa buwaze. Kireke nga kikalu okulaga olulimi lwo olusookerwako lwokka.",
+  "dashboard.publicProfile.fieldMissing": "Kyetaagisa: kijjuze nga tonnatuma kutunulwamu.",
+  "dashboard.publicProfile.fieldMissingSummary": "Ebimu ku byetaagisa tebiriiwo. Biragiddwa wansi."
 }

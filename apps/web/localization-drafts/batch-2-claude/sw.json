@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Tazama wasifu",
   "landing.lp.directory.back": "Rudi mwanzo",
   "landing.lp.directory.joinNote": "Kuorodheshwa hakukusajili. Ili kujiunga na programu ya uaminifu ya biashara, changanua msimbo wa QR wa biashara hiyo na utoe ridhaa yako.",
-  "landing.lp.directory.walletLink": "Tayari ni mwanachama? Fungua pochi yako"
+  "landing.lp.directory.walletLink": "Tayari ni mwanachama? Fungua pochi yako",
+  "dashboard.publicProfile.required": "Inahitajika",
+  "dashboard.publicProfile.optional": "Hiari",
+  "dashboard.publicProfile.requiredLegend": "Sehemu zilizowekwa alama ya Inahitajika lazima zijazwe kabla ya kutuma orodha yako ikaguliwe. Mengine yote ni hiari.",
+  "dashboard.publicProfile.defaultLanguageNote": "Lugha yako chaguomsingi, uliyochagua ulipofungua akaunti. Jina, muhtasari na maelezo vinahitajika hapa.",
+  "dashboard.publicProfile.optionalTranslation": "Tafsiri ya hiari. Iache wazi ili kuonyesha lugha yako chaguomsingi pekee.",
+  "dashboard.publicProfile.fieldMissing": "Inahitajika: jaza hii kabla ya kutuma ikaguliwe.",
+  "dashboard.publicProfile.fieldMissingSummary": "Baadhi ya maelezo yanayohitajika hayapo. Yameangaziwa hapa chini."
 }

@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "प्रोफ़ाइल देखें",
   "landing.lp.directory.back": "होम पर वापस जाएँ",
   "landing.lp.directory.joinNote": "सूची में होने से आप सदस्य नहीं बनते। किसी व्यवसाय के लॉयल्टी कार्यक्रम से जुड़ने के लिए उस व्यवसाय का अपना QR कोड स्कैन करें और सहमति दें।",
-  "landing.lp.directory.walletLink": "पहले से सदस्य हैं? अपना वॉलेट खोलें"
+  "landing.lp.directory.walletLink": "पहले से सदस्य हैं? अपना वॉलेट खोलें",
+  "dashboard.publicProfile.required": "ज़रूरी",
+  "dashboard.publicProfile.optional": "वैकल्पिक",
+  "dashboard.publicProfile.requiredLegend": "\"ज़रूरी\" चिह्नित फ़ील्ड भरने के बाद ही आप अपनी लिस्टिंग समीक्षा के लिए भेज सकते हैं। बाकी सब वैकल्पिक है।",
+  "dashboard.publicProfile.defaultLanguageNote": "आपकी डिफ़ॉल्ट भाषा, जो खाता खोलते समय चुनी गई थी। यहाँ नाम, सारांश और विवरण ज़रूरी हैं।",
+  "dashboard.publicProfile.optionalTranslation": "वैकल्पिक अनुवाद। केवल अपनी डिफ़ॉल्ट भाषा दिखाने के लिए इसे खाली छोड़ें।",
+  "dashboard.publicProfile.fieldMissing": "ज़रूरी: समीक्षा के लिए भेजने से पहले इसे भरें।",
+  "dashboard.publicProfile.fieldMissingSummary": "कुछ ज़रूरी जानकारी छूटी है। उसे नीचे चिह्नित किया गया है।"
 }

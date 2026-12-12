@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "প্রোফাইল দেখুন",
   "landing.lp.directory.back": "হোমে ফিরে যান",
   "landing.lp.directory.joinNote": "তালিকাভুক্ত হলে আপনি সদস্য হন না। কোনো ব্যবসার লয়্যালটি প্রোগ্রামে যোগ দিতে সেই ব্যবসার নিজস্ব QR কোড স্ক্যান করুন এবং সম্মতি দিন।",
-  "landing.lp.directory.walletLink": "ইতিমধ্যে সদস্য? আপনার ওয়ালেট খুলুন"
+  "landing.lp.directory.walletLink": "ইতিমধ্যে সদস্য? আপনার ওয়ালেট খুলুন",
+  "dashboard.publicProfile.required": "আবশ্যক",
+  "dashboard.publicProfile.optional": "ঐচ্ছিক",
+  "dashboard.publicProfile.requiredLegend": "\"আবশ্যক\" চিহ্নিত ঘরগুলো পূরণ না করলে আপনি আপনার তালিকা পর্যালোচনার জন্য পাঠাতে পারবেন না। বাকি সবকিছু ঐচ্ছিক।",
+  "dashboard.publicProfile.defaultLanguageNote": "আপনার ডিফল্ট ভাষা, যা অ্যাকাউন্ট খোলার সময় বেছে নেওয়া হয়েছিল। এখানে নাম, সারাংশ ও বিবরণ আবশ্যক।",
+  "dashboard.publicProfile.optionalTranslation": "ঐচ্ছিক অনুবাদ। শুধু ডিফল্ট ভাষা দেখাতে এটি খালি রাখুন।",
+  "dashboard.publicProfile.fieldMissing": "আবশ্যক: পর্যালোচনার জন্য পাঠানোর আগে এটি পূরণ করুন।",
+  "dashboard.publicProfile.fieldMissingSummary": "কিছু আবশ্যক তথ্য নেই। সেগুলো নিচে চিহ্নিত করা হয়েছে।"
 }

@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "پروفائل دیکھیں",
   "landing.lp.directory.back": "ہوم پر واپس جائیں",
   "landing.lp.directory.joinNote": "فہرست میں آنے سے آپ رکن نہیں بنتے۔ کسی کاروبار کے لائلٹی پروگرام میں شامل ہونے کے لیے اسی کاروبار کا اپنا QR کوڈ اسکین کریں اور رضامندی دیں۔",
-  "landing.lp.directory.walletLink": "پہلے سے رکن ہیں؟ اپنا والیٹ کھولیں"
+  "landing.lp.directory.walletLink": "پہلے سے رکن ہیں؟ اپنا والیٹ کھولیں",
+  "dashboard.publicProfile.required": "لازمی",
+  "dashboard.publicProfile.optional": "اختیاری",
+  "dashboard.publicProfile.requiredLegend": "\"لازمی\" نشان زدہ خانے بھرنے کے بعد ہی آپ اپنی لسٹنگ جائزے کے لیے بھیج سکتے ہیں۔ باقی سب اختیاری ہے۔",
+  "dashboard.publicProfile.defaultLanguageNote": "آپ کی ڈیفالٹ زبان، جو اکاؤنٹ کھولتے وقت چنی گئی تھی۔ یہاں نام، خلاصہ اور تفصیل لازمی ہیں۔",
+  "dashboard.publicProfile.optionalTranslation": "اختیاری ترجمہ۔ صرف اپنی ڈیفالٹ زبان دکھانے کے لیے اسے خالی چھوڑ دیں۔",
+  "dashboard.publicProfile.fieldMissing": "لازمی: جائزے کے لیے بھیجنے سے پہلے اسے بھریں۔",
+  "dashboard.publicProfile.fieldMissingSummary": "کچھ لازمی تفصیلات رہ گئی ہیں۔ انہیں نیچے نمایاں کیا گیا ہے۔"
 }
