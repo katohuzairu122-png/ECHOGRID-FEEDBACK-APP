@@ -754,7 +754,43 @@
     },
     "publishProgramme": "Show my active loyalty programme on my public page",
     "publishProgrammeHint": "Shows the programme's terms and card look. Never any customer's balance or details.",
-    "mediaNote": "Logo and cover images will be available here once media storage is enabled. Until then your page uses a generated look."
+    "mediaNote": "Logo and cover images will be available here once media storage is enabled. Until then your page uses a generated look.",
+    "stage": {
+      "draft": "Draft",
+      "incomplete": "Incomplete",
+      "ready_to_publish": "Ready to publish",
+      "published": "Published",
+      "unpublished": "Unpublished",
+      "restricted": "Restricted"
+    },
+    "stageHelp": {
+      "draft": "Nothing is saved yet. Start with the details below.",
+      "incomplete": "Your draft is missing required details. Fix the items below, then send it for review.",
+      "ready_to_publish": "Your draft meets the requirements. Send it for review to appear in the directory.",
+      "published": "Your business profile is visible in the public directory.",
+      "unpublished": "You withdrew the profile. You can republish it without a new review.",
+      "restricted": "The platform restricted this listing. Only the platform can lift it."
+    },
+    "missingTitle": "Still needed before you can publish",
+    "missingNone": "Everything required is filled in.",
+    "missing": {
+      "category": "Choose a business category.",
+      "locations": "Add at least one location.",
+      "name": "Add your business name in your default language.",
+      "summary": "Add a short summary in your default language.",
+      "description": "Add a description in your default language.",
+      "other": "Check the highlighted details."
+    },
+    "previewLink": "Preview public profile",
+    "previewTitle": "Public profile preview",
+    "previewNote": "This is how your saved draft will look. It is not public until it is approved and published.",
+    "previewEmpty": "Save a draft first to see a preview.",
+    "previewBack": "Back to public listing",
+    "previewHours": "Opening hours",
+    "previewLocations": "Locations",
+    "previewContact": "Contact",
+    "previewWebsite": "Website",
+    "previewSocial": "Links"
   },
   "verification": {
     "back": "Back to profile",

@@ -754,7 +754,43 @@
     },
     "publishProgramme": "Mostrar mi programa de lealtad activo en mi página pública",
     "publishProgrammeHint": "Muestra las condiciones del programa y el aspecto de la tarjeta. Nunca el saldo ni los datos de un cliente.",
-    "mediaNote": "El logotipo y la imagen de portada estarán disponibles cuando se active el almacenamiento de medios. Mientras tanto tu página usa un aspecto generado."
+    "mediaNote": "El logotipo y la imagen de portada estarán disponibles cuando se active el almacenamiento de medios. Mientras tanto tu página usa un aspecto generado.",
+    "stage": {
+      "draft": "Borrador",
+      "incomplete": "Incompleto",
+      "ready_to_publish": "Listo para publicar",
+      "published": "Publicado",
+      "unpublished": "No publicado",
+      "restricted": "Restringido"
+    },
+    "stageHelp": {
+      "draft": "Todavía no hay nada guardado. Empiece con los datos de abajo.",
+      "incomplete": "Faltan datos obligatorios. Corrija los puntos de abajo y envíelo a revisión.",
+      "ready_to_publish": "Su borrador cumple los requisitos. Envíelo a revisión para aparecer en el directorio.",
+      "published": "El perfil de su negocio es visible en el directorio público.",
+      "unpublished": "Retiró el perfil. Puede volver a publicarlo sin una nueva revisión.",
+      "restricted": "La plataforma restringió esta ficha. Solo la plataforma puede levantar la restricción."
+    },
+    "missingTitle": "Aún falta antes de publicar",
+    "missingNone": "Todo lo necesario está completo.",
+    "missing": {
+      "category": "Elija una categoría de negocio.",
+      "locations": "Añada al menos una ubicación.",
+      "name": "Añada el nombre de su negocio en su idioma predeterminado.",
+      "summary": "Añada un resumen breve en su idioma predeterminado.",
+      "description": "Añada una descripción en su idioma predeterminado.",
+      "other": "Revise los datos señalados."
+    },
+    "previewLink": "Vista previa del perfil público",
+    "previewTitle": "Vista previa del perfil público",
+    "previewNote": "Así se verá su borrador guardado. No es público hasta que se apruebe y publique.",
+    "previewEmpty": "Guarde primero un borrador para ver la vista previa.",
+    "previewBack": "Volver a la ficha pública",
+    "previewHours": "Horario",
+    "previewLocations": "Ubicaciones",
+    "previewContact": "Contacto",
+    "previewWebsite": "Sitio web",
+    "previewSocial": "Enlaces"
   },
   "verification": {
     "back": "Volver al perfil",

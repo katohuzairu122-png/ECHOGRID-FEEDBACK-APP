@@ -754,7 +754,43 @@
     },
     "publishProgramme": "Afficher mon programme de fidélité actif sur ma page publique",
     "publishProgrammeHint": "Affiche les conditions du programme et l'aspect de la carte. Jamais le solde ni les données d'un client.",
-    "mediaNote": "Le logo et l'image de couverture seront disponibles une fois le stockage des médias activé. D'ici là, votre page utilise un aspect généré."
+    "mediaNote": "Le logo et l'image de couverture seront disponibles une fois le stockage des médias activé. D'ici là, votre page utilise un aspect généré.",
+    "stage": {
+      "draft": "Brouillon",
+      "incomplete": "Incomplet",
+      "ready_to_publish": "Prêt à publier",
+      "published": "Publié",
+      "unpublished": "Non publié",
+      "restricted": "Restreint"
+    },
+    "stageHelp": {
+      "draft": "Rien n’est encore enregistré. Commencez par les informations ci-dessous.",
+      "incomplete": "Il manque des informations obligatoires. Corrigez les points ci-dessous, puis envoyez en vérification.",
+      "ready_to_publish": "Votre brouillon respecte les exigences. Envoyez-le en vérification pour apparaître dans l’annuaire.",
+      "published": "Votre profil d’entreprise est visible dans l’annuaire public.",
+      "unpublished": "Vous avez retiré le profil. Vous pouvez le republier sans nouvelle vérification.",
+      "restricted": "La plateforme a restreint cette fiche. Seule la plateforme peut lever la restriction."
+    },
+    "missingTitle": "Encore nécessaire avant publication",
+    "missingNone": "Tout le nécessaire est renseigné.",
+    "missing": {
+      "category": "Choisissez une catégorie d’entreprise.",
+      "locations": "Ajoutez au moins un lieu.",
+      "name": "Ajoutez le nom de votre entreprise dans votre langue par défaut.",
+      "summary": "Ajoutez un court résumé dans votre langue par défaut.",
+      "description": "Ajoutez une description dans votre langue par défaut.",
+      "other": "Vérifiez les informations signalées."
+    },
+    "previewLink": "Aperçu du profil public",
+    "previewTitle": "Aperçu du profil public",
+    "previewNote": "Voici l’aspect de votre brouillon enregistré. Il n’est pas public tant qu’il n’est pas approuvé et publié.",
+    "previewEmpty": "Enregistrez d’abord un brouillon pour voir un aperçu.",
+    "previewBack": "Retour à la fiche publique",
+    "previewHours": "Horaires d’ouverture",
+    "previewLocations": "Lieux",
+    "previewContact": "Contact",
+    "previewWebsite": "Site web",
+    "previewSocial": "Liens"
   },
   "verification": {
     "back": "Retour au profil",
