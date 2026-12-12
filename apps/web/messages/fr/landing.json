@@ -450,6 +450,29 @@
       },
       "verifiedBadge": "Entreprise vérifiée",
       "verifiedHint": "Identité et immatriculation vérifiées par Tentaship."
+    },
+    "directory": {
+      "title": "Trouver une entreprise sur Tentaship",
+      "metaTitle": "Annuaire des entreprises | Tentaship",
+      "metaDescription": "Trouvez des entreprises locales sur Tentaship, découvrez leurs offres et rejoignez leurs programmes de fidélité avec votre compte Tentaship.",
+      "intro": "Recherchez les entreprises qui ont choisi d’être listées. Rejoindre un programme de fidélité commence toujours par le code QR de l’entreprise et votre consentement.",
+      "searchLabel": "Nom de l’entreprise",
+      "searchPlaceholder": "Rechercher par nom",
+      "categoryLabel": "Catégorie",
+      "allCategories": "Toutes les catégories",
+      "countryLabel": "Pays",
+      "allCountries": "Tous les pays",
+      "cityLabel": "Ville",
+      "allCities": "Toutes les villes",
+      "submit": "Rechercher",
+      "reset": "Effacer les filtres",
+      "count": "{count, plural, =0 {Aucune entreprise} one {1 entreprise} other {# entreprises}}",
+      "empty": "Aucune entreprise listée ne correspond à votre recherche.",
+      "loadError": "L’annuaire est indisponible pour le moment. Réessayez plus tard.",
+      "verified": "Vérifiée",
+      "joinable": "Programme de fidélité",
+      "openProfile": "Voir le profil",
+      "back": "Retour à l’accueil"
     }
   }
 }

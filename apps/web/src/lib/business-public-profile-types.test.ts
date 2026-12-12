@@ -14,7 +14,7 @@ describe('BP-01 owner publication stage (web contract)', () => {
   });
 
   it('has an owner message for every stage and every missing-item key in the English catalogue', () => {
-    const pp = en.publicProfile as Record<string, Record<string, string>>;
+    const pp = en.publicProfile as unknown as Record<string, Record<string, string>>;
     for (const stage of PROFILE_STAGES) {
       expect(pp.stage?.[stage]).toBeTruthy();
       expect(pp.stageHelp?.[stage]).toBeTruthy();
