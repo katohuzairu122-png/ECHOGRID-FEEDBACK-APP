@@ -264,3 +264,7 @@ export function evaluateScreening(input: ScreeningInput, context: ScreeningConte
 export function screeningResultCanonical(r: ScreeningResult): string {
   return JSON.stringify({ v: r.policyVersion, verdict: r.verdict, checks: r.checks.map((c) => [c.id, c.status, c.applicable, c.reasonCode ?? null, c.ruleId ?? null]) });
 }
+
+/** MEDIA-01D reuses the same deterministic helpers for official content; exported so the rules are not duplicated. */
+export const screeningSpamHit = spamHit;
+export const screeningWordsOf = wordsOf;
