@@ -19,8 +19,8 @@ export default async function CommunityPostsPage() {
   if (blocked) return blocked;
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
-  const [t, rollout, posts, eligibility, locale, format] = await Promise.all([
-    getTranslations('businessCommunity.posts'), getBusinessCommunityStatus(business.id), getBusinessPosts(business.id), getPostEligibility(business.id), getLocale(), getFormatter(),
+  const [t, tp, rollout, posts, eligibility, locale, format] = await Promise.all([
+    getTranslations('businessCommunity.posts'), getTranslations('dashboard.communityPosts'), getBusinessCommunityStatus(business.id), getBusinessPosts(business.id), getPostEligibility(business.id), getLocale(), getFormatter(),
   ]);
   const publishingOpen = rollout.state === 'ready' && rollout.status.publishing === 'open';
   return (
@@ -51,6 +51,7 @@ export default async function CommunityPostsPage() {
             </section>
           ) : null}
           <p className="mt-2 text-xs text-neutral-600">{t('moderationNote')}</p>
+          <p className="mt-1 text-xs"><Link href="/dashboard/community/notices" className="font-medium underline underline-offset-4">{tp('noticesLink')}</Link></p>
           <div className="mt-3">
             <PostsManager
               posts={posts.posts}

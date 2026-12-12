@@ -29,6 +29,7 @@ const CAN_ARCHIVE: readonly PostStage[] = ['draft', 'rejected', 'awaiting_review
 
 export function PostComposer({ editing, onDone, defaultLocale }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string }) {
   const t = useTranslations('businessCommunity.posts');
+  const tp = useTranslations('dashboard.communityPosts');
   const router = useRouter();
   const [state, action, pending] = useActionState(savePostAction, EMPTY);
   const [body, setBody] = useState(editing?.body ?? '');
@@ -105,6 +106,17 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
         <p id="post-image-help" className="text-xs text-neutral-600">{t('composer.imageHelp')}</p>
         {imageError ? <p role="alert" className="text-sm text-danger">{t(`errors.${imageError}`)}</p> : null}
       </div>
+      <section aria-labelledby="post-preview-title" className="rounded-md border border-dashed border-neutral-300 p-3" data-testid="post-preview">
+        <h4 id="post-preview-title" className="text-xs font-semibold uppercase tracking-wide text-neutral-600">{tp('previewTitle')}</h4>
+        {body.trim() || imageId ? (
+          <div className="mt-2 space-y-2">
+            <p className="whitespace-pre-wrap text-sm" dir="auto">{body}</p>
+            {imageId ? <img src={imageSrc(imageId)} alt="" className="max-h-40 rounded-md border border-neutral-200" /> : null}
+            {link.trim() ? <p className="break-all text-xs text-neutral-600" dir="ltr">{link}</p> : null}
+          </div>
+        ) : <p className="mt-2 text-xs text-neutral-600">{tp('previewEmpty')}</p>}
+        <p className="mt-2 text-xs text-neutral-600">{tp('previewNote')}</p>
+      </section>
       <p className="text-xs text-neutral-600">{t('composer.rules')}</p>
       <CommunityRulesChecklist body={body} linkUrl={link} contentLocale={locale} imageAssetId={imageId} maxChars={MAX} />
       {state.error ? <PostError error={state.error} /> : null}

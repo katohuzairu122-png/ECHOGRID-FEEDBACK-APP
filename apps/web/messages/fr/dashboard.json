@@ -831,5 +831,11 @@
       "identity_document": "Pièce d'identité",
       "other": "Autre document"
     }
+  },
+  "communityPosts": {
+    "previewTitle": "Aperçu",
+    "previewNote": "Voici l'aspect de votre publication pour les clients après approbation. Elle n'est pas publiée tant que la plateforme ne l'a pas approuvée.",
+    "previewEmpty": "Votre aperçu apparaît ici pendant la saisie.",
+    "noticesLink": "Voir les avis de modération et les recours"
   }
 }

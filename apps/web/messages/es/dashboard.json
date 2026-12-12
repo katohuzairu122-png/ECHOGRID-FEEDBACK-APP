@@ -831,5 +831,11 @@
       "identity_document": "Documento de identidad",
       "other": "Otro documento"
     }
+  },
+  "communityPosts": {
+    "previewTitle": "Vista previa",
+    "previewNote": "Así verán los clientes su publicación una vez aprobada. No se publica hasta que la plataforma la apruebe.",
+    "previewEmpty": "Su vista previa aparece aquí mientras escribe.",
+    "noticesLink": "Ver avisos de moderación y apelaciones"
   }
 }

@@ -831,5 +831,11 @@
       "identity_document": "Identity document",
       "other": "Other document"
     }
+  },
+  "communityPosts": {
+    "previewTitle": "Preview",
+    "previewNote": "How your post will look to customers once approved. It is not published until the platform approves it.",
+    "previewEmpty": "Your preview appears here as you type.",
+    "noticesLink": "View moderation notices and appeals"
   }
 }
