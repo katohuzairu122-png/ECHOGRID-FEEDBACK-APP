@@ -1,3 +1,5 @@
+import { readActiveRedemptionAvailability, programmeRedemptionSchedule, redemptionSchedulingEnabled, saveProgrammeRedemptionSchedule } from './redemption-schedule.service';
+import { evaluateRedemptionSchedule, redemptionScheduleSchema } from './redemption-schedule';
 import { Hono, type Context } from 'hono';
 import {
   recordPurchaseSchema,
@@ -91,7 +93,7 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
     // LPC-06: the card also lists the programme rewards this member has earned and not yet received, so the cashier can hand them over.
     if (result.card && result.loyaltyAccountId) {
       const earned = await listAvailableEntitlements(db, {
-        businessId: c.get('businessId'), accountId: result.loyaltyAccountId, branchId: c.get('branchId'),
+        businessId: c.get('businessId'), accountId: result.loyaltyAccountId, branchId: c.get('branchId'), enforceSchedule: redemptionSchedulingEnabled(c.env),
       });
       // Use the verified cashier business, never the QR or a caller-supplied programme. Do not
       // expose drafts, media asset IDs, or any card design before the existing membership gate.
@@ -101,7 +103,12 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
       const imageSlots = design && programme?.kind === 'programme' && c.get('cashier') && isBusinessAssetsEnabled(c.env) && c.env.ASSET_BUCKET
         ? (await readyImageSlots(db, businessId, programme.programId)).filter(isCashierCardMediaSlot)
         : [];
-      return ok(c, { ...result, card: { ...result.card, design, imageSlots, earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt })) } });
+      const policy = redemptionSchedulingEnabled(c.env) ? await readActiveRedemptionAvailability(db, businessId) : undefined;
+      return ok(c, { ...result, card: { ...result.card, design, imageSlots,
+        ...(policy ? { redemptionAvailability: policy } : {}),
+        earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt,
+          ...(e.redemptionAvailability ? { redemptionAvailability: e.redemptionAvailability } : {}),
+        })) } });
     }
     return ok(c, result);
   });
@@ -277,7 +284,7 @@ loyaltyRoutes.post('/accounts/:id/entitlements/:entitlementId/redeem', requirePe
   const entitlementId = z.uuid().parse(c.req.param('entitlementId'));
   return withDb(c, async (db) => {
     const redeemed = await redeemAccountEntitlement(db, {
-      businessId: c.get('businessId'), accountId, entitlementId, redeemedBy: c.get('userId'), branchId: c.get('branchId'),
+      businessId: c.get('businessId'), accountId, entitlementId, redeemedBy: c.get('userId'), branchId: c.get('branchId'), enforceSchedule: redemptionSchedulingEnabled(c.env),
     });
     c.set('auditMetadata', { action: 'loyalty.entitlement_redeemed', entityType: 'loyalty_account', entityId: accountId, details: { entitlementId, rewardId: redeemed.rewardId } });
     // REWARD-NOTIFY-01: after commit, derive the customer's "Redeemed successfully" row from the persisted entitlement.
@@ -543,6 +550,33 @@ loyaltyRoutes.get('/programmes/:id/history', requirePermission('loyalty:view'), 
   return withDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).history(c.get('businessId'), id)));
 });
 
+loyaltyRoutes.get('/programmes/:id/redemption-schedule', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
+  if (!redemptionSchedulingEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const id = programmeIdParam.parse(c.req.param('id'));
+  return withDb(c, async (db) => ok(c, await programmeRedemptionSchedule(db, c.get('businessId'), id)));
+});
+
+loyaltyRoutes.post('/programmes/:id/redemption-schedule/preview', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  if (!redemptionSchedulingEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const id = programmeIdParam.parse(c.req.param('id'));
+  const schedule = await parseJsonBody(c.req.raw, redemptionScheduleSchema);
+  return withDb(c, async (db) => {
+    await programmeRedemptionSchedule(db, c.get('businessId'), id);
+    return ok(c, evaluateRedemptionSchedule(schedule, new Date()));
+  });
+});
+
+loyaltyRoutes.put('/programmes/:id/redemption-schedule', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  if (!redemptionSchedulingEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const id = programmeIdParam.parse(c.req.param('id'));
+  const schedule = await parseJsonBody(c.req.raw, redemptionScheduleSchema);
+  return withDb(c, async (db) => {
+    const updated = await db.transaction((tx) => saveProgrammeRedemptionSchedule(tx, c.get('businessId'), id, schedule));
+    c.set('auditMetadata', { action: 'loyalty.redemption_schedule_saved', entityType: 'loyalty_program', entityId: id, details: { mode: schedule.mode } });
+    return ok(c, updated);
+  });
+});
+
 loyaltyRoutes.put('/programmes/:id/config', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
   const body = await parseJsonBody(c.req.raw, saveProgrammeConfigSchema);
@@ -722,7 +756,7 @@ loyaltyRoutes.post('/redemptions/:code/confirm', requirePermission('loyalty:serv
   // comment for why this belongs here and not on redeem()/issue().
   const branchId = c.get('branchId');
   return withDb(c, async (db) => {
-    const transaction = await new LoyaltyRedemptionService(db).confirmRedemption(businessId, c.req.param('code'), branchId, sessionBindingOf(c).cashierSession);
+    const transaction = await new LoyaltyRedemptionService(db, redemptionSchedulingEnabled(c.env)).confirmRedemption(businessId, c.req.param('code'), branchId, sessionBindingOf(c).cashierSession);
     c.set('auditMetadata', { action: 'loyalty.redemption_confirmed', entityType: 'loyalty_transaction', entityId: transaction.id });
 
     // Same "after commit, not inside the service's transaction" ordering as

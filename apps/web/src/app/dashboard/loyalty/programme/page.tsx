@@ -1,11 +1,12 @@
+import { RedemptionScheduleForm } from '@/components/loyalty-programmes/redemption-schedule-form';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import type { LoyaltyRewardDto } from '@echo-grid-feedback/shared-types';
+import type { LoyaltyRewardDto, ProgrammeRedemptionScheduleView } from '@echo-grid-feedback/shared-types';
 import { isProgramAvailable, type LoyaltyProgramType } from '@echo-grid-feedback/shared-types';
 import { getActiveBusiness } from '@/lib/business';
 import { programmeGate } from '@/lib/workspace-guard';
-import { apiFetch } from '@/lib/api-client';
+import { apiFetch, ApiError } from '@/lib/api-client';
 import type { ProgrammeTemplateDto } from '@/lib/programme-templates';
 import { TemplateStarter } from '@/components/loyalty-programmes/template-starter';
 import { eligiblePrizeRewards, type ProgrammeHistoryDto, type ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
@@ -37,6 +38,13 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
   const formType: LoyaltyProgramType | undefined = editing?.type ?? (typeParam && isProgramAvailable(typeParam) ? typeParam : undefined);
   const history = active ? await apiFetch<ProgrammeHistoryDto>(`/loyalty/programmes/${active.id}/history`, { businessId: business.id }) : undefined;
   const isSetup = setup === '1';
+  const redemptionSchedule = active && !isSetup
+    ? await apiFetch<ProgrammeRedemptionScheduleView>(`/loyalty/programmes/${active.id}/redemption-schedule`, { businessId: business.id })
+        .catch((error) => {
+          if (error instanceof ApiError && [403, 404].includes(error.status)) return undefined;
+          throw error;
+        })
+    : undefined;
 
   return (
     <div className="flex flex-col gap-6">
@@ -49,6 +57,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
       {isSetup ? null : <LoyaltySubnav />}
 
       <ActiveProgrammePanel active={active} />
+      {active && redemptionSchedule ? <RedemptionScheduleForm programmeId={active.id} initial={redemptionSchedule} /> : null}
 
       <section aria-labelledby="choose-title" className="flex flex-col gap-3">
         <h2 id="choose-title" className="font-semibold">{active ? t('switch.title') : t('choose.title')}</h2>

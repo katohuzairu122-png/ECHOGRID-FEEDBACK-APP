@@ -2497,5 +2497,42 @@
         "UNKNOWN": "unknown"
       }
     }
+  },
+  "redemptionSchedule": {
+    "title": "Redemption schedule",
+    "earningContinues": "Customers still earn points on eligible activity when redemption is closed.",
+    "mode": "Redemption mode",
+    "anytime": "Anytime",
+    "scheduled": "Scheduled",
+    "timeZone": "Time zone (for example, Asia/Kuwait)",
+    "windowNumber": "Window {number}",
+    "frequency": "Repeat",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "opens": "Opens",
+    "closes": "Closes",
+    "starts": "Start date (optional)",
+    "ends": "End date (optional)",
+    "weekday0": "Sun",
+    "weekday1": "Mon",
+    "weekday2": "Tue",
+    "weekday3": "Wed",
+    "weekday4": "Thu",
+    "weekday5": "Fri",
+    "weekday6": "Sat",
+    "monthDay": "Day of month (−1 means last day)",
+    "removeWindow": "Remove window",
+    "addWindow": "Add window",
+    "preview": "Preview window",
+    "save": "Save schedule",
+    "previewReady": "Preview updated.",
+    "saved": "Schedule saved.",
+    "saveFailed": "Could not save or preview this schedule. Check the fields and your permissions.",
+    "open": "Redemption available now",
+    "closed": "Redemption is currently closed",
+    "window": "{from} to {until} ({zone})",
+    "noWindow": "No upcoming redemption window is configured.",
+    "expiryConflict": "This reward may expire before the next redemption window. Its expiration has not changed."
   }
 }

@@ -1,3 +1,4 @@
+import { programmeAvailability, readActiveRedemptionAvailability } from './redemption-schedule.service';
 import { and, asc, desc, eq, ne, or, sql } from 'drizzle-orm';
 import type {
   CustomerRewardWalletDto,
@@ -72,6 +73,7 @@ async function walletBusiness(
   logoAssetId: string | undefined,
   businessHours: PublicHoursDay[],
   now: Date,
+  enforceSchedule = false,
 ): Promise<RewardWalletBusiness> {
   const { account, business, membership } = row;
   const businessId = business.id;
@@ -119,6 +121,7 @@ async function walletBusiness(
       )).orderBy(desc(loyaltyPrograms.deactivatedAt), asc(loyaltyPrograms.id)),
     db.select({
       status: loyaltyProgramEntitlements.status,
+      programId: loyaltyProgramEntitlements.programId,
       earnedAt: loyaltyProgramEntitlements.earnedAt,
       expiresAt: loyaltyProgramEntitlements.expiresAt,
       redeemedAt: loyaltyProgramEntitlements.redeemedAt,
@@ -169,11 +172,21 @@ async function walletBusiness(
     });
   }
 
+  const activeAvailability = enforceSchedule ? await readActiveRedemptionAvailability(db, businessId) : undefined;
+  const entitlementSchedules = new Map<string, Awaited<ReturnType<typeof programmeAvailability>>>();
+  if (enforceSchedule) {
+    for (const row of entitlementRows) {
+      if (row.status !== 'available' || entitlementSchedules.has(row.programId)) continue;
+      entitlementSchedules.set(row.programId, await programmeAvailability(db, businessId, row.programId));
+    }
+  }
   const records: RewardWalletRecord[] = [
     ...entitlementRows.slice(0, HISTORY_LIMIT).map((row): RewardWalletRecord => {
       const state = rewardWalletRecordState('programme', row.status, row.redeemedAt, row.expiresAt, false, now);
       const places = row.deleted || state !== 'available' ? noPlaces() : rewardWalletPlaces(row.branchId, branchesForWallet);
+      const availability = state === 'available' ? entitlementSchedules.get(row.programId) : undefined;
       return {
+        ...(availability ? { redemptionAvailability: availability } : {}),
         source: 'programme', state, name: row.name, description: row.description, programmeType: row.programType,
         earnedAt: date(row.earnedAt), issuedAt: null, redeemedAt: date(row.redeemedAt), expiresAt: date(row.expiresAt),
         pointsUsed: null, places, canVisit: canRedeem && state === 'available' && places.scope !== 'unavailable',
@@ -216,6 +229,7 @@ async function walletBusiness(
   return {
     businessId, name: business.isDeleted ? null : business.name, logoAssetId: logoAssetId ?? null,
     points: account.points, canRedeem, businessAvailable, businessHours,
+    ...(activeAvailability ? { redemptionAvailability: activeAvailability } : {}),
     programme: card ? {
       ...card,
       // Wallet records show eligible entitlements independently, including ones earned under
@@ -232,12 +246,12 @@ async function walletBusiness(
 
 /** Session-derived identity only. Every subsequent query is rooted in this customer's own account
  * and uses an explicit business scope; there is no arbitrary customer, account or business input. */
-export async function customerRewardWallet(db: Database, customerId: string, offset: number): Promise<CustomerRewardWalletDto> {
+export async function customerRewardWallet(db: Database, customerId: string, offset: number, enforceSchedule = false): Promise<CustomerRewardWalletDto> {
   // A single coherent snapshot makes a preview honest, but never spends or reserves anything.
-  return db.transaction((tx) => readRewardWallet(tx, customerId, offset), { isolationLevel: 'repeatable read', accessMode: 'read only' });
+  return db.transaction((tx) => readRewardWallet(tx, customerId, offset, enforceSchedule), { isolationLevel: 'repeatable read', accessMode: 'read only' });
 }
 
-async function readRewardWallet(db: Db, customerId: string, offset: number): Promise<CustomerRewardWalletDto> {
+async function readRewardWallet(db: Db, customerId: string, offset: number, enforceSchedule: boolean): Promise<CustomerRewardWalletDto> {
   const rows = await db.select({
     account: loyaltyAccounts,
     business: { id: businesses.id, name: businesses.name, status: businesses.status, isDeleted: businesses.isDeleted, defaultCurrency: businesses.defaultCurrency },
@@ -258,6 +272,6 @@ async function readRewardWallet(db: Db, customerId: string, offset: number): Pro
   ]);
   const now = new Date();
   const entries: RewardWalletBusiness[] = [];
-  for (const row of page) entries.push(await walletBusiness(db, row, logos.get(row.business.id), hours.get(row.business.id) ?? [], now));
+  for (const row of page) entries.push(await walletBusiness(db, row, logos.get(row.business.id), hours.get(row.business.id) ?? [], now, enforceSchedule));
   return { businesses: entries, hasMore: rows.length > CUSTOMER_REWARD_WALLET_PAGE_SIZE };
 }

@@ -1,6 +1,6 @@
 import { and, eq, sql } from 'drizzle-orm';
 import { applyStamp, stampStateFrom, type PurchaseFact } from '@echo-grid-feedback/shared-types';
-import type { Database } from '../../db/client';
+import type { Database, Db } from '../../db/client';
 import { loyaltyProgramEntitlements, loyaltyProgramProgress, loyaltyProgramProgressEvents } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 
@@ -99,7 +99,7 @@ export async function recordPurchaseStamp(
 
 /** Atomically uses an earned entitlement: it can be redeemed once, by this business only, and never after it has been used, expired or reversed. */
 export async function consumeEntitlement(
-  db: Database,
+  db: Db,
   input: { businessId: string; entitlementId: string; redeemedBy: string; loyaltyAccountId?: string },
 ): Promise<{ id: string; rewardId: string; loyaltyAccountId: string }> {
   const [row] = await db

@@ -1,3 +1,5 @@
+import { loyaltyPrograms, loyaltyProgramVersions } from '../../src/db/schema';
+import { programmeRedemptionSchedule, saveProgrammeRedemptionSchedule } from '../../src/loyalty/redemption-schedule.service';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { Client } from 'pg';
 import { buildDb } from '../../src/db/client';
@@ -104,6 +106,46 @@ describe.skipIf(!process.env.DATABASE_URL)('LoyaltyRedemptionService (integratio
     await repos.businesses.softDelete(businessA, businessA);
     await repos.businesses.softDelete(businessB, businessB);
     await client.end();
+  });
+
+  it('keeps earning open, blocks closed redemption without spending points, and protects pre-change codes', async () => {
+    const db = buildDb(client);
+    const runtimeDb = appDbOf(db);
+    const scheduled = new LoyaltyRedemptionService(runtimeDb, true);
+    const customer = await repos.customers.create({ phone: `+1566${Date.now()}` });
+    const account = await enrollMember(customer.id, businessB);
+    await accountService.adjustPoints(businessB, account.id, 100, 'synthetic schedule credits', STAFF_ACTOR_ID);
+    const reward = await repos.loyaltyRewards.create({ businessId: businessB, name: 'Scheduled reward', pointsCost: 5 });
+    const [programme] = await db.insert(loyaltyPrograms).values({ businessId: businessB, type: 'LP-02', status: 'draft' }).returning();
+    await db.insert(loyaltyProgramVersions).values({
+      programId: programme!.id, businessId: businessB, version: 1, config: { pointsPerPurchase: 10, minimumPurchaseAmount: '1.00' }, configHash: 'schedule-fixture',
+    });
+    await client.query("update loyalty_programs set status='validated' where id=$1", [programme!.id]);
+    await client.query("update loyalty_programs set status='active' where id=$1", [programme!.id]);
+    const save = (schedule: import('@echo-grid-feedback/shared-types').RedemptionSchedule) =>
+      runtimeDb.transaction((tx) => saveProgrammeRedemptionSchedule(tx, businessB, programme!.id, schedule));
+    const closed = {
+      mode: 'scheduled', timeZone: 'UTC', windows: [{ opens: '10:00', closes: '12:00',
+        recurrence: { kind: 'daily' }, startsOn: '2090-01-01', endsOn: '2090-01-02' }],
+    } as const;
+    expect(await programmeRedemptionSchedule(runtimeDb, businessB, programme!.id)).toMatchObject({ availability: { open: true } });
+    await expect(programmeRedemptionSchedule(runtimeDb, businessA, programme!.id)).rejects.toMatchObject({ status: 404 });
+    const committed = await scheduled.redeem(customer.id, businessB, reward.id);
+    // Ensure a different millisecond from issuance when checking the pre-change timestamp.
+    await client.query('select pg_sleep(0.015)');
+    await save({ ...closed, windows: [...closed.windows] });
+    await expect(scheduled.redeem(customer.id, businessB, reward.id)).rejects.toMatchObject({
+      code: 'REDEMPTION_WINDOW_CLOSED', details: { open: false, window: { opensAt: '2090-01-01T10:00:00.000Z' } },
+    });
+    expect((await repos.loyaltyAccounts.findById(account.id, businessB))?.points).toBe(committed.remainingBalance);
+    const purchase = await accountService.recordPurchase({
+      businessId: businessB, accountId: account.id, purchaseAmount: '10.00', idempotencyKey: crypto.randomUUID(),
+      channel: 'branch', staffUserId: STAFF_ACTOR_ID,
+    });
+    expect(purchase.account.points).toBe(committed.remainingBalance + 10);
+    await expect(scheduled.confirmRedemption(businessB, committed.redemptionCode)).resolves.toMatchObject({ redemptionConfirmedAt: expect.any(Date) });
+    await save({ mode: 'anytime' });
+    await expect(scheduled.redeem(customer.id, businessB, reward.id)).resolves.toMatchObject({ pointsSpent: 5 });
   });
 
   it('redeem deducts the reward\'s points cost and returns a unique redemption code', async () => {

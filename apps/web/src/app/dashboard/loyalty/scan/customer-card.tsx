@@ -1,5 +1,6 @@
 'use client';
 
+import { RedemptionScheduleNotice } from '@/components/loyalty-programmes/redemption-schedule-notice';
 import { useEffect, useState } from 'react';
 import { LoyaltyCardFace, type CardFaceImages } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
@@ -39,6 +40,7 @@ export function CustomerCard({
             <div className="space-y-3">
               <p className="break-words text-xl font-semibold"><bdi>{card.displayName}</bdi></p>
               <p><span className="font-semibold" data-testid="card-points">{format.number(card.points)}</span> {t('points')}{card.tier ? <> · <bdi>{card.tier.name}</bdi></> : null}</p>
+              {card.redemptionAvailability ? <RedemptionScheduleNotice availability={card.redemptionAvailability} /> : null}
               <div>
                 <h3 className="text-sm font-semibold">{t('rewardsTitle')}</h3>
                 {card.rewards.length === 0 && !card.earnedRewards?.length ? (

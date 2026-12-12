@@ -2497,5 +2497,42 @@
         "UNKNOWN": "desconocido"
       }
     }
+  },
+  "redemptionSchedule": {
+    "title": "Horario de canje",
+    "earningContinues": "Los clientes siguen ganando puntos en actividades elegibles aunque el canje esté cerrado.",
+    "mode": "Modo de canje",
+    "anytime": "En cualquier momento",
+    "scheduled": "Programado",
+    "timeZone": "Zona horaria (por ejemplo, Asia/Kuwait)",
+    "windowNumber": "Horario {number}",
+    "frequency": "Repetir",
+    "daily": "Diario",
+    "weekly": "Semanal",
+    "monthly": "Mensual",
+    "opens": "Abre",
+    "closes": "Cierra",
+    "starts": "Fecha de inicio (opcional)",
+    "ends": "Fecha de fin (opcional)",
+    "weekday0": "Dom",
+    "weekday1": "Lun",
+    "weekday2": "Mar",
+    "weekday3": "Mié",
+    "weekday4": "Jue",
+    "weekday5": "Vie",
+    "weekday6": "Sáb",
+    "monthDay": "Día del mes (−1 significa último día)",
+    "removeWindow": "Eliminar horario",
+    "addWindow": "Añadir horario",
+    "preview": "Previsualizar horario",
+    "save": "Guardar horario",
+    "previewReady": "Vista previa actualizada.",
+    "saved": "Horario guardado.",
+    "saveFailed": "No se pudo guardar ni previsualizar el horario. Revisa los campos y tus permisos.",
+    "open": "Canje disponible ahora",
+    "closed": "El canje está cerrado",
+    "window": "De {from} a {until} ({zone})",
+    "noWindow": "No hay un próximo horario de canje configurado.",
+    "expiryConflict": "La recompensa puede vencer antes del próximo horario de canje. Su vencimiento no ha cambiado."
   }
 }

@@ -1,3 +1,4 @@
+import { assertRedemptionWindow, programmeAvailability } from '../redemption-schedule.service';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import type { Database, Db } from '../../db/client';
 import { loyaltyAccounts, loyaltyProgramEntitlements, loyaltyRewards } from '../../db/schema';
@@ -11,6 +12,8 @@ export interface AvailableEntitlement {
   rewardType: string;
   earnedAt: Date;
   expiresAt: Date | null;
+  redemptionAvailability?: import('@echo-grid-feedback/shared-types').RedemptionAvailability;
+
 }
 
 /** The account must belong to this business and not be suspended; anything else is a uniform 404 (no cross-tenant probing). */
@@ -27,12 +30,13 @@ async function requireServableAccount(db: Db, businessId: string, accountId: str
 /** Earned, unused, unexpired programme rewards a cashier can hand over for this account. Branch-limited rewards show only at their branch. */
 export async function listAvailableEntitlements(
   db: Db,
-  input: { businessId: string; accountId: string; branchId?: string | undefined },
+  input: { businessId: string; accountId: string; branchId?: string | undefined; enforceSchedule?: boolean | undefined },
 ): Promise<AvailableEntitlement[]> {
   await requireServableAccount(db, input.businessId, input.accountId);
-  return db
+  const rows = await db
     .select({
       id: loyaltyProgramEntitlements.id,
+      programId: loyaltyProgramEntitlements.programId,
       rewardId: loyaltyProgramEntitlements.rewardId,
       rewardName: loyaltyRewards.name,
       rewardType: loyaltyRewards.type,
@@ -53,6 +57,18 @@ export async function listAvailableEntitlements(
       ),
     )
     .orderBy(asc(loyaltyProgramEntitlements.earnedAt), asc(loyaltyProgramEntitlements.id));
+  const schedules = new Map<string, Awaited<ReturnType<typeof programmeAvailability>>>();
+  const available: AvailableEntitlement[] = [];
+  for (const { programId, ...row } of rows) {
+    if (!input.enforceSchedule) { available.push(row); continue; }
+    let schedule = schedules.get(programId);
+    if (!schedule) {
+      schedule = await programmeAvailability(db, input.businessId, programId);
+      schedules.set(programId, schedule);
+    }
+    available.push({ ...row, redemptionAvailability: schedule });
+  }
+  return available;
 }
 
 /**
@@ -61,25 +77,27 @@ export async function listAvailableEntitlements(
  */
 export async function redeemAccountEntitlement(
   db: Database,
-  input: { businessId: string; accountId: string; entitlementId: string; redeemedBy: string; branchId?: string | undefined },
+  input: { businessId: string; accountId: string; entitlementId: string; redeemedBy: string; branchId?: string | undefined; enforceSchedule?: boolean | undefined },
 ) {
-  const account = await requireServableAccount(db, input.businessId, input.accountId);
-  if (account.status === 'suspended') throw new AppError('This loyalty account is suspended.', 409, 'LOYALTY_ACCOUNT_SUSPENDED');
-  if (input.branchId) {
-    const [row] = await db
-      .select({ branchId: loyaltyRewards.branchId })
+  return db.transaction(async (tx) => {
+    const account = await requireServableAccount(tx, input.businessId, input.accountId);
+    if (account.status === 'suspended') throw new AppError('This loyalty account is suspended.', 409, 'LOYALTY_ACCOUNT_SUSPENDED');
+    const [row] = await tx
+      .select({ branchId: loyaltyRewards.branchId, programId: loyaltyProgramEntitlements.programId })
       .from(loyaltyProgramEntitlements)
-      .innerJoin(loyaltyRewards, eq(loyaltyRewards.id, loyaltyProgramEntitlements.rewardId))
-      .where(and(eq(loyaltyProgramEntitlements.id, input.entitlementId), eq(loyaltyProgramEntitlements.loyaltyAccountId, input.accountId)))
-      .limit(1);
-    if (row?.branchId && row.branchId !== input.branchId) {
-      throw new AppError('This reward is not available at this branch.', 409, 'ENTITLEMENT_NOT_AVAILABLE');
+      .innerJoin(loyaltyRewards, and(eq(loyaltyRewards.id, loyaltyProgramEntitlements.rewardId), eq(loyaltyRewards.businessId, input.businessId)))
+      .where(and(eq(loyaltyProgramEntitlements.id, input.entitlementId), eq(loyaltyProgramEntitlements.businessId, input.businessId),
+        eq(loyaltyProgramEntitlements.loyaltyAccountId, input.accountId), eq(loyaltyProgramEntitlements.status, 'available')))
+      .for('update', { of: loyaltyProgramEntitlements }).limit(1);
+    if (!row || (input.branchId && row.branchId && row.branchId !== input.branchId)) {
+      throw new AppError('This reward is not available.', 409, 'ENTITLEMENT_NOT_AVAILABLE');
     }
-  }
-  return consumeEntitlement(db, {
-    businessId: input.businessId,
-    entitlementId: input.entitlementId,
-    redeemedBy: input.redeemedBy,
-    loyaltyAccountId: input.accountId,
+    if (input.enforceSchedule) await assertRedemptionWindow(tx, { businessId: input.businessId, programId: row.programId });
+    return consumeEntitlement(tx, {
+      businessId: input.businessId,
+      entitlementId: input.entitlementId,
+      redeemedBy: input.redeemedBy,
+      loyaltyAccountId: input.accountId,
+    });
   });
 }

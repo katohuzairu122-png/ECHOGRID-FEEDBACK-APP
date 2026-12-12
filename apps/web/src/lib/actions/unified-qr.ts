@@ -28,7 +28,8 @@ export interface StaffCustomerCardDto {
   lastVisitAt: string | null;
   rewards: { id: string; name: string; pointsCost: number; enoughPoints: boolean; pointsNeeded: number }[];
   /** Programme rewards the member has earned and not yet received (LPC-06). Absent from an API that predates them. */
-  earnedRewards?: { id: string; name: string; expiresAt: string | null }[];
+  redemptionAvailability?: import('@echo-grid-feedback/shared-types').RedemptionAvailability;
+  earnedRewards?: { id: string; name: string; expiresAt: string | null; redemptionAvailability?: import('@echo-grid-feedback/shared-types').RedemptionAvailability }[];
   /** Published visual settings for the scanning business only. No draft, asset references, or QR. */
   design?: CardFaceDesign | null;
   imageSlots?: ('logo' | 'background' | 'product')[];
