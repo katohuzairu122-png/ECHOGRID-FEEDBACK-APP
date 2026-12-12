@@ -559,3 +559,18 @@ Owner decision D1 is RESOLVED and mandatory: official direct publishing belongs 
 | MEDIA-02H | Activation governance matrix | implemented as a document; live values UNKNOWN |
 | MEDIA-02-ACCEPT | Signed-in browser acceptance with eight roles | not run |
 
+
+### BUSINESS-PUBLISH-01 — release record (2026-12-12)
+
+Owner merged #864 (main `d713793f`) and instructed staging, then production migration and deploy, with each environment approval gate approved by the Owner. No new controls were activated. No migration was part of #864; production took REL-0161 migrations 0154 to 0161.
+
+| ID | Item | Status |
+|---|---|---|
+| BUSINESS-PUBLISH-01-R1 | #864 (BP-01, BP-02, CP-01, BP-03, BP-04, BP-05, 12-locale drafts) hosted CI on head `00bb66ae`: 26 of 26 checks passed | CI verified |
+| BUSINESS-PUBLISH-01-R2 | #864 merged by the Owner as `d713793f` | merged |
+| BUSINESS-PUBLISH-01-R3 | Staging deploy run `48975374186` on `d713793f`, all steps succeeded | deployed (staging) |
+| REL-0161-15 | Production restore point `snap-square-morning-atpfb3ag` taken at ledger 154, then production migration run `48979652122` on `d713793f` succeeded; ledger read back 162 rows, last created_at 1796982243311, equal to staging | deployed (production, database) |
+| REL-0161-16 | Production deploy run `48980244343` on `d713793f`: CI gate, API, web and blocks 2E to 2H (including production deployment smoke) succeeded. An earlier dispatch used a wrong confirmation phrase and stopped at its first guard without effect | deployed (production) |
+| REL-0161-17 | Read-only production probes after deploy: public directory API 200 with the places field (no businesses published yet); `/businesses`, `/loyalty/join` and sitemap 200; `/dashboard/publishing` redirects signed-out visitors. Authenticated journeys not run on production | tested (unauthenticated only) |
+| REL-0161-18 | Report Post, Notices and moderator queues are open on production through the already-true Feed and distribution controls (decision B5). The four Community and legal controls are absent from every wrangler config and not activated | deployed; not activated |
+| BUSINESS-PUBLISH-01-R4 | `/businesses` page title carried the brand twice ("| Tentaship · Tentaship"); fixed with an absolute title | implemented, tested (local); awaiting PR CI and merge |
