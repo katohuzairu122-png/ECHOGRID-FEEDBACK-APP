@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
+import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl as render } from '@/test-utils';
 
@@ -68,7 +69,8 @@ describe('StaffQrMenu (cashier Serve customers)', () => {
     const card = await screen.findByTestId('customer-card');
     await user.click(screen.getByRole('button', { name: /^Redeem$/ }));
     const section = await screen.findByTestId('earned-rewards');
-    expect(card).toContainElement(section);
+    expect(card).not.toContainElement(section);
+    expect(card).not.toContainElement(screen.getByRole('button', { name: /^Redeem$/ }));
     expect(section).toHaveTextContent('Free coffee');
     await user.click(screen.getByTestId('hand-over'));
     const form = serveAction.mock.calls.at(-1)![1];
@@ -354,6 +356,33 @@ describe('StaffQrMenu (cashier Serve customers)', () => {
 });
 
 describe('Dedicated counter presentation', () => {
+  it.each([true, false])('shows a read-only, business-specific membership card (custom design: %s)', async (published) => {
+    const serveAction = vi.fn<typeof staffUnifiedQrAction>().mockResolvedValue({
+      businessId: 'business', branchId: 'branch-7', token: 'signed.customer.qr',
+      result: {
+        customerId: 'customer', loyaltyAccountId: 'account', membershipStatus: 'active',
+        actions: ['VIEW_ALLOWED_MEMBERSHIP_STATE', 'VALIDATE_PURCHASE', 'GRANT_LOYALTY_PROGRESS', 'REDEEM_REWARD'],
+        card: {
+          displayName: 'Amina', points: 25, tier: null, visitCount: 3, lastVisitAt: null,
+          rewards: [{ id: 'loyalty-reward', name: 'Coffee', pointsCost: 100, enoughPoints: false, pointsNeeded: 75 }],
+          earnedRewards: [{ id: 'entitlement', name: 'Free cake', expiresAt: null }],
+          design: published ? { ...DEFAULT_CARD_FACE, programmeName: 'Harbor Coffee Club', layout: 'banner', showQr: true } : null,
+        },
+      },
+    });
+    const user = userEvent.setup();
+    render(<StaffQrMenu presentation="cashier" contexts={[{ branchId: 'branch-7', branchName: 'Harbor' }]} serveAction={serveAction} />);
+    await user.type(screen.getByLabelText(/Find customer/i, { selector: 'input' }), 'signed.customer.qr{Enter}');
+    const card = await screen.findByTestId('customer-card');
+    expect(within(card).getByTestId('loyalty-card-face')).toHaveAttribute('data-layout', published ? 'banner' : 'classic');
+    if (published) expect(within(card).getByText('Harbor Coffee Club')).toBeVisible();
+    expect(within(card).getByText('75 more points needed')).toBeVisible();
+    expect(within(card).getByTestId('card-earned-ready')).toHaveTextContent('Free cake');
+    expect(within(card).queryByTestId('card-qr')).toBeNull();
+    expect(within(card).queryAllByRole('button')).toHaveLength(0);
+    expect(screen.getByRole('button', { name: /^Redeem$/ })).toBeEnabled();
+    expect(serveAction.mock.calls[0]?.[1].get('branchId')).toBe('branch-7');
+  });
   it('does not assume a country; handles international paste, an explicit local prefix, and keyboard-emulated QR', async () => {
     const serveAction = vi.fn<typeof staffUnifiedQrAction>().mockResolvedValue({ error: 'Not found', errorKind: 'memberNotFound' });
     const user = userEvent.setup();

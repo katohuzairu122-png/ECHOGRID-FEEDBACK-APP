@@ -30,10 +30,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.qrcode.QRCodeWriter
-import java.text.NumberFormat
-import java.time.Instant
 import kotlin.math.abs
 
 class FloatingCardService : Service() {
@@ -46,9 +42,7 @@ class FloatingCardService : Service() {
     private var expanded = false
     private var reading = false
     private var lifecycle = 0L
-    private var offset = 0
-    private var selection: String? = null
-    private var page: CardPage? = null
+    private var ready = false
     private var qrBitmap: Bitmap? = null
     private var qrImage: ImageView? = null
     private var x = 12
@@ -161,7 +155,6 @@ class FloatingCardService : Service() {
         filterTouchesWhenObscured = true
         setOnClickListener {
             expanded = true
-            offset = 0
             load(false)
         }
         setOnLongClickListener { moveAlternately(); true }
@@ -183,42 +176,21 @@ class FloatingCardService : Service() {
         buttons.addView(button(R.string.minimize) { minimize() }, LinearLayout.LayoutParams(0, -2, 1f))
         buttons.addView(button(R.string.move) { moveAlternately() }, LinearLayout.LayoutParams(0, -2, 1f))
         buttons.addView(button(R.string.close) { quit() }, LinearLayout.LayoutParams(0, -2, 1f))
-        val card = page
-        if (card == null) {
+        if (!ready) {
             column.addView(label(getString(R.string.loading)))
             return boundHeight(scroll)
         }
-        if (card.businesses.isEmpty()) column.addView(label(getString(R.string.empty)))
-        val chosen = card.businesses.firstOrNull { it.id == selection } ?: card.businesses.firstOrNull()
-        if (chosen != null) {
-            column.addView(label(chosen.name ?: getString(R.string.business), 19f))
-            column.addView(label(getString(R.string.points, NumberFormat.getIntegerInstance().format(chosen.points))))
-            column.addView(label(resources.getQuantityString(R.plurals.rewards, chosen.ready, chosen.ready)))
-            if (qrBitmap != null) {
-                val edge = minOf(196.dp(this), screenWidth() / 2)
-                qrImage = ImageView(this).apply {
-                    setImageBitmap(qrBitmap); contentDescription = getString(R.string.qr_label)
-                }
-                column.addView(qrImage, LinearLayout.LayoutParams(edge, edge).also { it.gravity = Gravity.CENTER })
-                column.addView(button(R.string.hide_qr) { clearQr(); render() })
-            } else column.addView(button(R.string.show_qr) { load(true) })
-        }
-        for (business in card.businesses) {
-            if (business.id == chosen?.id) continue
-            column.addView(Button(this).apply {
-                text = business.name ?: getString(R.string.business)
-                filterTouchesWhenObscured = true
-                setOnClickListener {
-                    selection = business.id
-                    clearQr()
-                    load(false)
-                }
-            })
-        }
-        if (offset > 0) column.addView(button(R.string.first_page) { offset = 0; selection = null; load(false) })
-        card.nextOffset?.let { next ->
-            column.addView(button(R.string.next_page) { offset = next; selection = null; load(false) })
-        }
+        column.addView(label(getString(R.string.title), 19f))
+        val bitmap = qrBitmap
+        if (bitmap != null) {
+            val edge = minOf(256.dp(this), (screenWidth() - 64.dp(this)).coerceAtLeast(56.dp(this)))
+            qrImage = ImageView(this).apply {
+                setImageBitmap(bitmap)
+                contentDescription = getString(R.string.qr_label)
+            }
+            column.addView(qrImage, LinearLayout.LayoutParams(edge, edge).also { it.gravity = Gravity.CENTER })
+            column.addView(button(R.string.hide_qr) { clearQr(); render() })
+        } else column.addView(button(R.string.show_qr) { load(true) })
         return boundHeight(scroll)
     }
 
@@ -257,37 +229,26 @@ class FloatingCardService : Service() {
         reading = true
         ui.removeCallbacks(refresh)
         clearQr()
-        page = null
+        ready = false
         render()
         val epoch = ++lifecycle
-        current.read(offset, showQr, scope) { data ->
+        current.read(showQr, scope) { data ->
             if (epoch != lifecycle || !expanded) return@read
             reading = false
             if (data == null || !safeToShow() || data.scope != scope) { quit(); return@read }
-            // Never retain the raw signed payload in a rendered page or window state.
-            page = data.copy(qr = null)
+            ready = true
             if (showQr && data.qr != null) {
-                qrBitmap = runCatching { makeQr(data.qr.value) }.getOrNull()
-                val duration = (data.qr.expiresAt.toEpochMilli() - Instant.now().toEpochMilli()).coerceIn(0L, 15_000L)
-                ui.postDelayed(expiresQr, duration)
+                qrBitmap = runCatching { makeCustomerQr(data.qr.value) }.getOrNull()
+                ui.postDelayed(expiresQr, qrDisplayTime(data.qr))
             }
             render()
             ui.postDelayed(refresh, 20_000L)
         }
     }
 
-    private fun makeQr(value: String): Bitmap {
-        val size = 480
-        val matrix = QRCodeWriter().encode(value, BarcodeFormat.QR_CODE, size, size)
-        val pixels = IntArray(size * size) { i -> if (matrix[i % size, i / size]) Color.BLACK else Color.WHITE }
-        return Bitmap.createBitmap(pixels, size, size, Bitmap.Config.ARGB_8888)
-    }
-
     private fun minimize() {
         invalidateCard()
         expanded = false
-        offset = 0
-        selection = null
         render()
     }
 
@@ -303,7 +264,7 @@ class FloatingCardService : Service() {
         reading = false
         ui.removeCallbacks(refresh)
         clearQr()
-        page = null
+        ready = false
         source?.close()
     }
 

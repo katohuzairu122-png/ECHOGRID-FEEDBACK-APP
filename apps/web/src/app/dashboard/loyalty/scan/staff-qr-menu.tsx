@@ -283,9 +283,9 @@ function ResolvedMenu({
   return (
     <div className="space-y-4">
       {result.membershipStatus === 'none' ? <NotAMemberNotice /> : null}
-      {result.card ? <CustomerCard card={result.card} cashierPresentation={cashierPresentation}>{controls}</CustomerCard> : (
-        cashierPresentation ? <div className={taskStyles.continuation}>{controls}</div> : controls
-      )}
+      {result.card ? <CustomerCard card={result.card} cashierPresentation={cashierPresentation}
+        mediaScope={state.token && state.businessId ? { token: state.token, businessId: state.businessId, branchId: state.branchId || null } : undefined} /> : null}
+      {cashierPresentation ? <div className={taskStyles.continuation}>{controls}</div> : controls}
     </div>
   );
 }

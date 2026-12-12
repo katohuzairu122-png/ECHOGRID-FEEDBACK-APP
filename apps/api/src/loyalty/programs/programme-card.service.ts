@@ -4,7 +4,7 @@ import type { Database, Db } from '../../db/client';
 import { businesses, loyaltyAccounts, loyaltyCardDesigns, loyaltyProgramProgress, loyaltyRewards } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 import { businessAssets } from '../../db/schema';
-import { MEDIA_SLOTS, mediaAssetIdFor, type MediaSlot } from './programme-media';
+import { CASHIER_CARD_MEDIA_KINDS, MEDIA_SLOTS, mediaAssetIdFor, type CashierCardMediaSlot, type MediaSlot } from './programme-media';
 import { listAvailableEntitlements } from './entitlement.service';
 import { resolveActiveProgramme } from './program.service';
 
@@ -94,7 +94,7 @@ function rewardIdsOf(view: ProgrammeCardView): string[] {
 const FACE_KEYS = ['programmeName', 'backgroundColor', 'textColor', 'accentColor', 'stampIcon', 'progressStyle', 'layout', 'typography', 'showRewardAvailability', 'showQr', 'termsText'] as const;
 
 /** The programme's published design reduced to the allowlisted visual keys the customer card needs. Asset references are never exposed here. */
-async function publishedFace(db: Db, businessId: string, programId: string): Promise<CardFaceDesign | null> {
+export async function publishedFace(db: Db, businessId: string, programId: string): Promise<CardFaceDesign | null> {
   const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
     .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
   if (!row) return null;
@@ -105,7 +105,7 @@ async function publishedFace(db: Db, businessId: string, programId: string): Pro
 }
 
 /** The published design's image slots whose asset is a ready asset of THIS business (the same check the publish gate made, repeated at read time so a removed asset disappears). */
-async function readyImageSlots(db: Db, businessId: string, programId: string): Promise<MediaSlot[]> {
+export async function readyImageSlots(db: Db, businessId: string, programId: string): Promise<MediaSlot[]> {
   const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
     .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
   if (!row) return [];
@@ -117,6 +117,22 @@ async function readyImageSlots(db: Db, businessId: string, programId: string): P
   const slots = MEDIA_SLOTS.filter((slot) => { const id = mediaAssetIdFor(design, slot); return id !== null && readyIds.has(id); });
   // Custom stamp art is all-or-nothing: if either image is missing or removed, neither is offered and the card falls back to its stamp icon.
   return slots.includes('earned_stamp') && slots.includes('unearned_stamp') ? slots : slots.filter((s) => s !== 'earned_stamp' && s !== 'unearned_stamp');
+}
+
+/**
+ * A serve handler calls this only after a fresh authorized scan of an active member. This never accepts
+ * an asset ID from the caller or grants the cashier access to the underlying asset management API.
+ */
+export async function publishedCashierCardAsset(db: Db, businessId: string, slot: CashierCardMediaSlot) {
+  const resolved = await resolveActiveProgramme(db, businessId);
+  if (resolved.kind !== 'programme') return null;
+  const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
+    .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, resolved.programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
+  const id = row ? mediaAssetIdFor(row.design as Record<string, unknown>, slot) : null;
+  if (!id) return null;
+  const [asset] = await db.select().from(businessAssets)
+    .where(and(eq(businessAssets.id, id), eq(businessAssets.businessId, businessId), eq(businessAssets.status, 'ready'), eq(businessAssets.kind, CASHIER_CARD_MEDIA_KINDS[slot]))).limit(1);
+  return asset ?? null;
 }
 
 /** The ready asset behind one image slot of the business's published design for its active programme, or null. Used only by the customer media route. */

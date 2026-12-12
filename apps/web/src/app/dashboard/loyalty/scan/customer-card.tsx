@@ -1,8 +1,9 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import { LoyaltyCardFace, type CardFaceImages } from '@/components/loyalty-card/loyalty-card-face';
+import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { useFormatter, useTranslations } from 'next-intl';
-import styles from '@/components/cashier/cashier-task.module.css';
 import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
 
 /**
@@ -11,21 +12,66 @@ import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
  */
 export function CustomerCard({
   card,
-  children,
   cashierPresentation = false,
+  mediaScope,
 }: {
   card: StaffCustomerCardDto;
-  children?: ReactNode;
   cashierPresentation?: boolean;
+  mediaScope?: { token: string; businessId: string; branchId: string | null } | undefined;
 }) {
   const t = useTranslations('loyalty.staff.serve.card');
   const format = useFormatter();
+  const programme = useTranslations('loyalty.customer.businessDashboard.programme');
+  const images = useCashierCardImages(cashierPresentation ? card.imageSlots : undefined, mediaScope);
+  if (cashierPresentation) {
+    const face = card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') };
+    return (
+      <section aria-label={t('title')} data-testid="customer-card">
+        <LoyaltyCardFace
+          design={{ ...face, showQr: false }}
+          images={images}
+          state="in_progress"
+          stamps={0}
+          threshold={1}
+          hideProgress
+          labels={{ count: '', reward: '', state: '', poweredBy: programme('poweredBy') }}
+          details={
+            <div className="space-y-3">
+              <p className="break-words text-xl font-semibold"><bdi>{card.displayName}</bdi></p>
+              <p><span className="font-semibold" data-testid="card-points">{format.number(card.points)}</span> {t('points')}{card.tier ? <> · <bdi>{card.tier.name}</bdi></> : null}</p>
+              <div>
+                <h3 className="text-sm font-semibold">{t('rewardsTitle')}</h3>
+                {card.rewards.length === 0 && !card.earnedRewards?.length ? (
+                  <p className="text-sm">{t('noRewards')}</p>
+                ) : (
+                  <ul className="space-y-2 text-sm">
+                    {card.rewards.map((reward) => (
+                      <li key={reward.id} className="flex flex-wrap justify-between gap-x-3" data-testid={`card-reward-${reward.enoughPoints ? 'ready' : 'locked'}`}>
+                        <bdi>{reward.name}</bdi>
+                        <span>{reward.enoughPoints ? t('ready') : t('needMore', { count: format.number(reward.pointsNeeded) })}</span>
+                      </li>
+                    ))}
+                    {card.earnedRewards?.map((reward) => (
+                      <li key={reward.id} className="flex flex-wrap justify-between gap-x-3" data-testid="card-earned-ready">
+                        <bdi>{reward.name}</bdi>
+                        <span>{t('ready')}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          }
+        />
+      </section>
+    );
+  }
   return (
-    <section aria-label={t('title')} className={cashierPresentation ? styles.continuation : 'space-y-4 rounded-xl border bg-white p-5'} data-testid="customer-card">
-      <div className={cashierPresentation ? 'flex flex-wrap items-start justify-between gap-3' : 'flex items-start justify-between gap-3'}>
+    <section aria-label={t('title')} className="space-y-4 rounded-xl border bg-white p-5" data-testid="customer-card">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">{t('title')}</p>
-          <p className={cashierPresentation ? 'break-words text-xl font-semibold text-neutral-900' : 'truncate text-lg font-semibold text-neutral-900'}><bdi>{card.displayName}</bdi></p>
+          <p className="truncate text-lg font-semibold text-neutral-900"><bdi>{card.displayName}</bdi></p>
         </div>
         {card.tier ? (
           <span className="shrink-0 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800">{card.tier.name}</span>
@@ -55,11 +101,11 @@ export function CustomerCard({
             {card.rewards.map((reward) => (
               <li
                 key={reward.id}
-                className={cashierPresentation ? 'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 px-3 py-3' : 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2'}
+                className="flex items-center justify-between gap-3 rounded-lg border px-3 py-2"
                 data-testid={`card-reward-${reward.enoughPoints ? 'ready' : 'locked'}`}
               >
                 <div className="min-w-0">
-                  <p className={cashierPresentation ? 'break-words text-sm font-medium text-neutral-900' : 'truncate text-sm font-medium text-neutral-900'}><bdi>{reward.name}</bdi></p>
+                  <p className="truncate text-sm font-medium text-neutral-900"><bdi>{reward.name}</bdi></p>
                   <p className="text-xs text-neutral-500">{t('cost', { count: format.number(reward.pointsCost) })}</p>
                 </div>
                 <span
@@ -76,9 +122,52 @@ export function CustomerCard({
           </ul>
         )}
       </div>
-      {children}
     </section>
   );
+}
+
+function useCashierCardImages(
+  slots: StaffCustomerCardDto['imageSlots'],
+  scope: { token: string; businessId: string; branchId: string | null } | undefined,
+): CardFaceImages | undefined {
+  const [loaded, setLoaded] = useState<{ key: string; images: CardFaceImages }>();
+  const token = scope?.token;
+  const businessId = scope?.businessId;
+  const branchId = scope?.branchId ?? null;
+  const requested = (['logo', 'background', 'product'] as const).filter((slot) => slots?.includes(slot)).join(',');
+  const key = JSON.stringify([requested, token, businessId, branchId]);
+  useEffect(() => {
+    if (!token || !businessId || !requested) return;
+    const controller = new AbortController();
+    const urls: string[] = [];
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    void Promise.all((['logo', 'background', 'product'] as const).filter((slot) => requested.split(',').includes(slot)).map(async (slot) => {
+      try {
+        const response = await fetch(`/cashier/card-media/${slot}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin', redirect: 'manual', cache: 'no-store', signal: controller.signal,
+          body: JSON.stringify({ customerQrToken: token, businessId, branchId }),
+        });
+        if (response.type === 'opaqueredirect' || !response.ok) return null;
+        const image = await response.blob();
+        if (controller.signal.aborted || !['image/png', 'image/jpeg', 'image/webp'].includes(image.type)) return null;
+        const url = URL.createObjectURL(image);
+        urls.push(url);
+        return [slot, url] as const;
+      } catch {
+        return null; // A missing image never blocks the authorized cashier checkout.
+      }
+    })).then((entries) => {
+      window.clearTimeout(timeout);
+      if (!controller.signal.aborted) setLoaded({ key, images: Object.fromEntries(entries.filter((entry) => entry !== null)) });
+    });
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [requested, token, businessId, branchId, key]);
+  return loaded?.key === key ? loaded.images : undefined;
 }
 
 /** Shown instead of the card when the scanned customer has no active membership at this business. */
