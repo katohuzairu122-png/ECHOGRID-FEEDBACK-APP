@@ -225,7 +225,7 @@ test('My Posts: with publishing open the composer is offered; an unpublished bus
   await expect(composer.getByLabel('Post text')).toBeVisible();
   await expect(composer.getByLabel('Link (optional, https only)')).toBeVisible();
   await expect(composer.getByLabel('Language of the post')).toBeVisible();
-  await expect(composer.getByText(/No formatting, mentions, hashtags/)).toBeVisible();
+  await expect(composer.getByText(/Hashtags and formatting are supported\. No mentions/)).toBeVisible();
 
   // A DRAFT only needs an active business: an unpublished business can prepare its text. SUBMITTING for review still needs a published profile,
   // and the error names that exact requirement. Nothing is ever public from here (moderation and the database go-live rule are unchanged).
