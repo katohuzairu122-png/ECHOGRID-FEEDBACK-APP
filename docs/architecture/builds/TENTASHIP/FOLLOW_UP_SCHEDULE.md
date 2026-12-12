@@ -514,3 +514,17 @@ Reconciliation (existing capability validated and extended, nothing rebuilt):
 | BP-I18N | 12-locale offline draft translations for the new copy (batch b7a, 81 keys); drafts are not approved translations | implemented, tested (local) |
 | BP-FOLLOWUP-1 | Handle-scoped "already a member" state on `/b/[handle]` (needs a new API) | open, not authorized |
 | BP-FOLLOWUP-2 | Opt-in live browser acceptance spec for Journeys A to E | open, not authorized |
+
+### BP-06 — Public listing form: required and optional markers, and the account-opening language (Owner directive 2026-12-12)
+
+Owner report, with a screenshot of the production Public listing page: the form does not show which fields are required and which are optional, skipped required fields are not highlighted, and the publisher should adopt the language chosen when the account was opened. Development only; no migration, no control change.
+
+| ID | Design or requirement | Status |
+|---|---|---|
+| BP-06-1 | Every section of the Public listing form carries a Required or Optional tag; a legend explains the rule | implemented, tested (local) |
+| BP-06-2 | Required fields are exactly the API's submission rules: name, summary and description in the default language, and a city and country for each place; category is shown in the status checklist | implemented, tested (local) |
+| BP-06-3 | Send for review with a required field skipped is blocked on the client, the skipped fields are highlighted (red border, inline message, summary banner) and focus moves to the first one; Save draft is never blocked; the API still enforces every rule | implemented, tested (local) |
+| BP-06-4 | The listing form lists the business default language (set at account opening) first and marks it Required; other languages are Optional translations | implemented, tested (local) |
+| BP-06-5 | The Community post composer opens in the business default language when it is one of the supported publishing languages | implemented, tested (local) |
+| BP-06-6 | 12-locale offline drafts for the 7 new strings (batch b7b); fr, es and ar added to the live catalogue | implemented, tested (local) |
+| BP-06-7 | Hosted CI, Owner merge, staging and production deployment | open; not done |

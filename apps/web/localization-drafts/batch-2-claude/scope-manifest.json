@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1703,
+  "sourceKeysInNamespaces": 1710,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1635,
+  "inScope": 1642,
   "byBatch": {
     "b1-shared-ui": 185,
-    "b2-dashboard": 614,
+    "b2-dashboard": 621,
     "b3-branches": 63,
     "b4-landing": 320,
     "b5-platform": 256,
@@ -2061,6 +2061,11 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.publicProfile.defaultLanguageNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.publicProfile.description",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -2112,6 +2117,16 @@
     },
     {
       "key": "dashboard.publicProfile.errors.UNAVAILABLE",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldMissing",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldMissingSummary",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2212,6 +2227,16 @@
     },
     {
       "key": "dashboard.publicProfile.opens",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.optional",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.optionalTranslation",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2332,6 +2357,16 @@
     },
     {
       "key": "dashboard.publicProfile.republish",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.required",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.requiredLegend",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

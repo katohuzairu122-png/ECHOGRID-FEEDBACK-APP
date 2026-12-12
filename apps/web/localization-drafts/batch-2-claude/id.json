@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Lihat profil",
   "landing.lp.directory.back": "Kembali ke beranda",
   "landing.lp.directory.joinNote": "Masuk daftar tidak mendaftarkan Anda. Untuk bergabung ke program loyalitas suatu bisnis, pindai kode QR milik bisnis itu dan berikan persetujuan Anda.",
-  "landing.lp.directory.walletLink": "Sudah menjadi anggota? Buka dompet Anda"
+  "landing.lp.directory.walletLink": "Sudah menjadi anggota? Buka dompet Anda",
+  "dashboard.publicProfile.required": "Wajib",
+  "dashboard.publicProfile.optional": "Opsional",
+  "dashboard.publicProfile.requiredLegend": "Kolom bertanda Wajib harus diisi sebelum Anda dapat mengirim listing untuk ditinjau. Selebihnya opsional.",
+  "dashboard.publicProfile.defaultLanguageNote": "Bahasa default Anda, yang dipilih saat membuka akun. Nama, ringkasan, dan deskripsi wajib diisi di sini.",
+  "dashboard.publicProfile.optionalTranslation": "Terjemahan opsional. Biarkan kosong agar hanya bahasa default yang tampil.",
+  "dashboard.publicProfile.fieldMissing": "Wajib: isi sebelum dikirim untuk ditinjau.",
+  "dashboard.publicProfile.fieldMissingSummary": "Beberapa detail wajib belum diisi. Ditandai di bawah."
 }

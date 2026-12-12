@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Profil ansehen",
   "landing.lp.directory.back": "Zurück zur Startseite",
   "landing.lp.directory.joinNote": "Ein Eintrag meldet Sie nicht an. Um dem Treueprogramm eines Unternehmens beizutreten, scannen Sie den eigenen QR-Code dieses Unternehmens und erteilen Sie Ihre Einwilligung.",
-  "landing.lp.directory.walletLink": "Schon Mitglied? Wallet öffnen"
+  "landing.lp.directory.walletLink": "Schon Mitglied? Wallet öffnen",
+  "dashboard.publicProfile.required": "Pflicht",
+  "dashboard.publicProfile.optional": "Freiwillig",
+  "dashboard.publicProfile.requiredLegend": "Als Pflicht markierte Felder müssen ausgefüllt sein, bevor Sie Ihren Eintrag zur Prüfung senden können. Alles andere ist freiwillig.",
+  "dashboard.publicProfile.defaultLanguageNote": "Ihre Standardsprache, die Sie bei der Kontoeröffnung gewählt haben. Name, Zusammenfassung und Beschreibung sind hier Pflicht.",
+  "dashboard.publicProfile.optionalTranslation": "Freiwillige Übersetzung. Lassen Sie das Feld leer, um nur Ihre Standardsprache anzuzeigen.",
+  "dashboard.publicProfile.fieldMissing": "Pflichtfeld: Bitte vor dem Senden zur Prüfung ausfüllen.",
+  "dashboard.publicProfile.fieldMissingSummary": "Einige Pflichtangaben fehlen. Sie sind unten markiert."
 }

@@ -791,7 +791,14 @@
     "previewContact": "Contacto",
     "previewWebsite": "Sitio web",
     "previewSocial": "Enlaces",
-    "publishingLink": "Ver todo el estado de publicación"
+    "publishingLink": "Ver todo el estado de publicación",
+    "required": "Obligatorio",
+    "optional": "Opcional",
+    "requiredLegend": "Los campos marcados como Obligatorio deben completarse antes de enviar su ficha a revisión. Todo lo demás es opcional.",
+    "defaultLanguageNote": "Su idioma predeterminado, elegido al abrir su cuenta. Aquí el nombre, el resumen y la descripción son obligatorios.",
+    "optionalTranslation": "Traducción opcional. Déjela vacía para mostrar solo su idioma predeterminado.",
+    "fieldMissing": "Obligatorio: complételo antes de enviar a revisión.",
+    "fieldMissingSummary": "Faltan algunos datos obligatorios. Están resaltados abajo."
   },
   "verification": {
     "back": "Volver al perfil",

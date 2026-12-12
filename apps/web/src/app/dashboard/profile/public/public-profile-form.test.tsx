@@ -59,4 +59,30 @@ describe('PublicProfileForm', () => {
       publishProgramme: true,
     });
   });
+
+  it('puts the account-opening language first and marks required and optional fields (BP-06)', () => {
+    const { container } = wrap(<PublicProfileForm content={empty} version={1} canSubmit publicationState="unpublished" defaultLocale="fr" />);
+    const langs = [...container.querySelectorAll('fieldset[lang]')].map((f) => f.getAttribute('lang'));
+    expect(langs[0]).toBe('fr');
+    expect(screen.getByTestId('required-legend')).toBeInTheDocument();
+    expect(screen.getAllByTestId('tag-required').length).toBeGreaterThanOrEqual(6); // 3 default-language fields + language + places
+    expect(screen.getAllByTestId('tag-optional').length).toBeGreaterThanOrEqual(5); // other languages, website, hours, contact, links
+    expect(screen.getByText(/Your default language, chosen when you opened your account/)).toBeInTheDocument();
+  });
+
+  it('falls back to English when the default language is unknown', () => {
+    const { container } = wrap(<PublicProfileForm content={empty} version={1} canSubmit publicationState="unpublished" defaultLocale="zz" />);
+    expect(container.querySelector('fieldset[lang]')!.getAttribute('lang')).toBe('en');
+  });
+
+  it('highlights skipped required fields and blocks send-for-review, but still lets a draft be saved', async () => {
+    wrap(<PublicProfileForm content={empty} version={1} canSubmit publicationState="unpublished" defaultLocale="en" />);
+    expect(document.querySelector('[aria-invalid="true"]')).toBeNull(); // nothing flagged before the first attempt
+    await userEvent.click(screen.getByRole('button', { name: 'Send for review' }));
+    expect(screen.getByText('Some required details are missing. They are highlighted below.')).toBeInTheDocument();
+    for (const id of ['pp-name-en', 'pp-summary-en', 'pp-desc-en']) expect(document.getElementById(id)).toHaveAttribute('aria-invalid', 'true');
+    expect(document.getElementById('pp-name-fr')).not.toHaveAttribute('aria-invalid'); // optional translations are never flagged
+    await userEvent.type(document.getElementById('pp-name-en')!, 'Cafe');
+    expect(document.getElementById('pp-name-en')).not.toHaveAttribute('aria-invalid');
+  });
 });
