@@ -790,7 +790,8 @@
     "previewLocations": "Lieux",
     "previewContact": "Contact",
     "previewWebsite": "Site web",
-    "previewSocial": "Liens"
+    "previewSocial": "Liens",
+    "publishingLink": "Voir tout le statut de publication"
   },
   "verification": {
     "back": "Retour au profil",
@@ -837,5 +838,32 @@
     "previewNote": "Voici l'aspect de votre publication pour les clients après approbation. Elle n'est pas publiée tant que la plateforme ne l'a pas approuvée.",
     "previewEmpty": "Votre aperçu apparaît ici pendant la saisie.",
     "noticesLink": "Voir les avis de modération et les recours"
+  },
+  "publishing": {
+    "title": "Publication",
+    "subtitle": "Votre profil public, la mention de votre programme de fidélité et vos publications Communauté sont distincts. Chacun a son propre statut.",
+    "profileTitle": "Profil public du commerce",
+    "profileHelp": "Votre fiche dans l'annuaire des commerces Tentaship.",
+    "profileDenied": "Votre rôle ne permet pas de voir le profil public.",
+    "manageProfile": "Gérer le profil public",
+    "unavailable": "Ces informations sont indisponibles pour le moment.",
+    "loyaltyTitle": "Programme de fidélité sur votre fiche",
+    "loyaltyHelp": "Indique si votre fiche mentionne un programme de fidélité.",
+    "loyaltyShown": "Affiché sur votre fiche (d'après votre dernier brouillon enregistré).",
+    "loyaltyHidden": "Non affiché sur votre fiche.",
+    "loyaltyUnknown": "Non défini. Choisissez-le dans votre profil public.",
+    "loyaltyJoinNote": "Figurer dans l'annuaire n'inscrit personne. Les clients rejoignent votre programme avec votre propre code QR, avec leur consentement.",
+    "postsTitle": "Publications Communauté",
+    "postsHelp": "Vos publications, par statut. Elles ne sont visibles des clients qu'après approbation par la plateforme.",
+    "postsDenied": "Votre rôle ne permet pas de voir les publications Communauté.",
+    "managePosts": "Ouvrir Mes publications",
+    "postStage": {
+      "draft": "Brouillon",
+      "awaiting_review": "En attente de revue",
+      "live": "En ligne",
+      "rejected": "Refusée",
+      "suspended": "Suspendue",
+      "archived": "Retirée"
+    }
   }
 }

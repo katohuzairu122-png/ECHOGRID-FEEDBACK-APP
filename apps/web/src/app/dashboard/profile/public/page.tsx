@@ -93,6 +93,7 @@ export default async function PublicListingPage() {
               </ul>
             </div>
           ) : null}
+          <p className="text-sm"><Link href="/dashboard/publishing" className="underline underline-offset-4">{t('publishingLink')}</Link></p>
           {readiness && state.open ? (
             <p className="text-sm"><Link href="/dashboard/profile/public/preview" className="underline underline-offset-4">{t('previewLink')}</Link></p>
           ) : null}

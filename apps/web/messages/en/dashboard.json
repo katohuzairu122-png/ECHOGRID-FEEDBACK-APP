@@ -790,7 +790,8 @@
     "previewLocations": "Locations",
     "previewContact": "Contact",
     "previewWebsite": "Website",
-    "previewSocial": "Links"
+    "previewSocial": "Links",
+    "publishingLink": "See all publishing status"
   },
   "verification": {
     "back": "Back to profile",
@@ -837,5 +838,32 @@
     "previewNote": "How your post will look to customers once approved. It is not published until the platform approves it.",
     "previewEmpty": "Your preview appears here as you type.",
     "noticesLink": "View moderation notices and appeals"
+  },
+  "publishing": {
+    "title": "Publishing",
+    "subtitle": "Your public profile, your loyalty programme listing and your Community posts are separate. Each has its own status.",
+    "profileTitle": "Public business profile",
+    "profileHelp": "Your listing in the Tentaship business directory.",
+    "profileDenied": "Your role cannot view the public profile.",
+    "manageProfile": "Manage public profile",
+    "unavailable": "This information is unavailable right now.",
+    "loyaltyTitle": "Loyalty programme on your listing",
+    "loyaltyHelp": "Whether your listing shows that you run a loyalty programme.",
+    "loyaltyShown": "Shown on your listing (from your latest saved draft).",
+    "loyaltyHidden": "Not shown on your listing.",
+    "loyaltyUnknown": "Not set yet. Choose it in your public profile.",
+    "loyaltyJoinNote": "Being listed never enrols anyone. Customers join your programme from your own QR code, with their consent.",
+    "postsTitle": "Community posts",
+    "postsHelp": "Posts you wrote, by status. Posts are visible to customers only after platform approval.",
+    "postsDenied": "Your role cannot view Community posts.",
+    "managePosts": "Open My Posts",
+    "postStage": {
+      "draft": "Draft",
+      "awaiting_review": "Awaiting review",
+      "live": "Live",
+      "rejected": "Rejected",
+      "suspended": "Suspended",
+      "archived": "Withdrawn"
+    }
   }
 }

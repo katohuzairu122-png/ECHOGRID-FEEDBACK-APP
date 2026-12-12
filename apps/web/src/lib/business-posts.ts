@@ -95,3 +95,10 @@ export async function getPostEligibility(businessId: string): Promise<PostEligib
     return null;
   }
 }
+
+/** BP-03: counts of the business's own posts by stage, for the unified publishing overview. Counts only; no content. */
+export function summarisePosts(posts: readonly Pick<BusinessPost, 'stage'>[]): Record<PostStage, number> & { total: number } {
+  const counts = { draft: 0, awaiting_review: 0, live: 0, rejected: 0, suspended: 0, archived: 0, total: posts.length } as Record<PostStage, number> & { total: number };
+  for (const p of posts) counts[p.stage] = (counts[p.stage] ?? 0) + 1;
+  return counts;
+}

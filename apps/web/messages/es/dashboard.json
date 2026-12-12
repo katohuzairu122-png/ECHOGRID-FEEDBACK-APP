@@ -790,7 +790,8 @@
     "previewLocations": "Ubicaciones",
     "previewContact": "Contacto",
     "previewWebsite": "Sitio web",
-    "previewSocial": "Enlaces"
+    "previewSocial": "Enlaces",
+    "publishingLink": "Ver todo el estado de publicación"
   },
   "verification": {
     "back": "Volver al perfil",
@@ -837,5 +838,32 @@
     "previewNote": "Así verán los clientes su publicación una vez aprobada. No se publica hasta que la plataforma la apruebe.",
     "previewEmpty": "Su vista previa aparece aquí mientras escribe.",
     "noticesLink": "Ver avisos de moderación y apelaciones"
+  },
+  "publishing": {
+    "title": "Publicación",
+    "subtitle": "Su perfil público, la mención de su programa de fidelidad y sus publicaciones de Comunidad son independientes. Cada uno tiene su propio estado.",
+    "profileTitle": "Perfil público del negocio",
+    "profileHelp": "Su ficha en el directorio de negocios de Tentaship.",
+    "profileDenied": "Su rol no puede ver el perfil público.",
+    "manageProfile": "Gestionar perfil público",
+    "unavailable": "Esta información no está disponible ahora.",
+    "loyaltyTitle": "Programa de fidelidad en su ficha",
+    "loyaltyHelp": "Si su ficha indica que tiene un programa de fidelidad.",
+    "loyaltyShown": "Se muestra en su ficha (según su último borrador guardado).",
+    "loyaltyHidden": "No se muestra en su ficha.",
+    "loyaltyUnknown": "Sin definir. Elíjalo en su perfil público.",
+    "loyaltyJoinNote": "Aparecer en el directorio no inscribe a nadie. Los clientes se unen a su programa con su propio código QR, con su consentimiento.",
+    "postsTitle": "Publicaciones de Comunidad",
+    "postsHelp": "Sus publicaciones, por estado. Los clientes solo las ven tras la aprobación de la plataforma.",
+    "postsDenied": "Su rol no puede ver las publicaciones de Comunidad.",
+    "managePosts": "Abrir Mis publicaciones",
+    "postStage": {
+      "draft": "Borrador",
+      "awaiting_review": "En revisión",
+      "live": "Publicada",
+      "rejected": "Rechazada",
+      "suspended": "Suspendida",
+      "archived": "Retirada"
+    }
   }
 }

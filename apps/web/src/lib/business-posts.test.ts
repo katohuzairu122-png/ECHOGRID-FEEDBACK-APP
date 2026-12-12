@@ -24,3 +24,13 @@ describe('parseBusinessPost / parseBusinessPosts (BCOMM-03)', () => {
     expect(parseBusinessPosts({})).toEqual({ state: 'unavailable' });
   });
 });
+
+describe('summarisePosts (BP-03)', () => {
+  it('counts posts per stage and ignores nothing', async () => {
+    const { summarisePosts } = await import('./business-posts');
+    expect(summarisePosts([{ stage: 'live' }, { stage: 'live' }, { stage: 'draft' }, { stage: 'rejected' }])).toEqual({
+      draft: 1, awaiting_review: 0, live: 2, rejected: 1, suspended: 0, archived: 0, total: 4,
+    });
+    expect(summarisePosts([]).total).toBe(0);
+  });
+});
