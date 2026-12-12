@@ -1,4 +1,4 @@
-import { readActiveRedemptionAvailability, programmeRedemptionSchedule, redemptionSchedulingEnabled, redemptionScopeSchema, saveProgrammeRedemptionSchedule } from './redemption-schedule.service';
+import { prepareRedemptionAvailability, programmeRedemptionSchedule, redemptionSchedulingEnabled, redemptionScopeSchema, saveProgrammeRedemptionSchedule } from './redemption-schedule.service';
 import { evaluateRedemptionSchedule, redemptionScheduleSchema } from './redemption-schedule';
 import { Hono, type Context } from 'hono';
 import {
@@ -103,9 +103,13 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
       const imageSlots = design && programme?.kind === 'programme' && c.get('cashier') && isBusinessAssetsEnabled(c.env) && c.env.ASSET_BUCKET
         ? (await readyImageSlots(db, businessId, programme.programId)).filter(isCashierCardMediaSlot)
         : [];
-      const policy = redemptionSchedulingEnabled(c.env) ? await readActiveRedemptionAvailability(db, businessId, { branchId: c.get('branchId') }) : undefined;
+      const branchId = c.get('branchId');
+      const schedule = redemptionSchedulingEnabled(c.env) ? await prepareRedemptionAvailability(db, businessId) : undefined;
       return ok(c, { ...result, card: { ...result.card, design, imageSlots,
-        ...(policy ? { redemptionAvailability: policy } : {}),
+        ...(schedule ? {
+          redemptionAvailability: schedule({ branchId }),
+          rewards: result.card.rewards.map((reward) => ({ ...reward, redemptionAvailability: schedule({ branchId, rewardId: reward.id }) })),
+        } : {}),
         earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt,
           ...(e.redemptionAvailability ? { redemptionAvailability: e.redemptionAvailability } : {}),
         })) } });

@@ -7,6 +7,7 @@ import type {
   LookupCustomerResultDto,
 } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
+import type { RedemptionAvailability } from '@echo-grid-feedback/shared-types';
 import { redemptionCodeSegment } from '@/lib/redemption-code';
 import { getActiveBusiness } from '@/lib/business';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
@@ -26,10 +27,10 @@ export interface StaffCustomerCardDto {
   tier: { name: string } | null;
   visitCount: number;
   lastVisitAt: string | null;
-  rewards: { id: string; name: string; pointsCost: number; enoughPoints: boolean; pointsNeeded: number }[];
+  rewards: { id: string; name: string; pointsCost: number; enoughPoints: boolean; pointsNeeded: number; redemptionAvailability?: RedemptionAvailability }[];
   /** Programme rewards the member has earned and not yet received (LPC-06). Absent from an API that predates them. */
-  redemptionAvailability?: import('@echo-grid-feedback/shared-types').RedemptionAvailability;
-  earnedRewards?: { id: string; name: string; expiresAt: string | null; redemptionAvailability?: import('@echo-grid-feedback/shared-types').RedemptionAvailability }[];
+  redemptionAvailability?: RedemptionAvailability;
+  earnedRewards?: { id: string; name: string; expiresAt: string | null; redemptionAvailability?: RedemptionAvailability }[];
   /** Published visual settings for the scanning business only. No draft, asset references, or QR. */
   design?: CardFaceDesign | null;
   imageSlots?: ('logo' | 'background' | 'product')[];

@@ -48,15 +48,22 @@ export function CustomerCard({
                 ) : (
                   <ul className="space-y-2 text-sm">
                     {card.rewards.map((reward) => (
-                      <li key={reward.id} className="flex flex-wrap justify-between gap-x-3" data-testid={`card-reward-${reward.enoughPoints ? 'ready' : 'locked'}`}>
-                        <bdi>{reward.name}</bdi>
-                        <span>{reward.enoughPoints ? t('ready') : t('needMore', { count: format.number(reward.pointsNeeded) })}</span>
+                      <li key={reward.id} className="space-y-1" data-testid={`card-reward-${!reward.enoughPoints ? 'locked' : reward.redemptionAvailability?.open === false ? 'waiting' : 'ready'}`}>
+                        <div className="flex flex-wrap justify-between gap-x-3">
+                          <bdi>{reward.name}</bdi>
+                          {!reward.enoughPoints ? <span>{t('needMore', { count: format.number(reward.pointsNeeded) })}</span>
+                            : reward.redemptionAvailability?.open !== false ? <span>{t('ready')}</span> : null}
+                        </div>
+                        {reward.enoughPoints && reward.redemptionAvailability?.mode === 'scheduled' ? <RedemptionScheduleNotice availability={reward.redemptionAvailability} /> : null}
                       </li>
                     ))}
                     {card.earnedRewards?.map((reward) => (
-                      <li key={reward.id} className="flex flex-wrap justify-between gap-x-3" data-testid="card-earned-ready">
-                        <bdi>{reward.name}</bdi>
-                        <span>{t('ready')}</span>
+                      <li key={reward.id} className="space-y-1" data-testid={reward.redemptionAvailability?.open === false ? 'card-earned-waiting' : 'card-earned-ready'}>
+                        <div className="flex flex-wrap justify-between gap-x-3">
+                          <bdi>{reward.name}</bdi>
+                          {reward.redemptionAvailability?.open !== false ? <span>{t('ready')}</span> : null}
+                        </div>
+                        {reward.redemptionAvailability?.mode === 'scheduled' ? <RedemptionScheduleNotice availability={reward.redemptionAvailability} expiry={reward.expiresAt} /> : null}
                       </li>
                     ))}
                   </ul>

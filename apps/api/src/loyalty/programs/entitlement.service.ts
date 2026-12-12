@@ -1,3 +1,4 @@
+import type { RedemptionAvailability } from '@echo-grid-feedback/shared-types';
 import { assertRedemptionWindow, prepareRedemptionAvailability } from '../redemption-schedule.service';
 import { and, asc, eq, sql } from 'drizzle-orm';
 import type { Database, Db } from '../../db/client';
@@ -12,7 +13,7 @@ export interface AvailableEntitlement {
   rewardType: string;
   earnedAt: Date;
   expiresAt: Date | null;
-  redemptionAvailability?: import('@echo-grid-feedback/shared-types').RedemptionAvailability;
+  redemptionAvailability?: RedemptionAvailability;
 
 }
 

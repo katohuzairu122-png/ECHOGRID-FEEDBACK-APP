@@ -1,3 +1,4 @@
+import type { RedemptionSchedule, RedemptionScheduleScope } from '@echo-grid-feedback/shared-types';
 import { loyaltyPrograms, loyaltyProgramVersions } from '../../src/db/schema';
 import { programmeRedemptionSchedule, saveProgrammeRedemptionSchedule } from '../../src/loyalty/redemption-schedule.service';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
@@ -122,7 +123,7 @@ describe.skipIf(!process.env.DATABASE_URL)('LoyaltyRedemptionService (integratio
     });
     await client.query("update loyalty_programs set status='validated' where id=$1", [programme!.id]);
     await client.query("update loyalty_programs set status='active' where id=$1", [programme!.id]);
-    const save = (schedule: import('@echo-grid-feedback/shared-types').RedemptionSchedule) =>
+    const save = (schedule: RedemptionSchedule) =>
       runtimeDb.transaction((tx) => saveProgrammeRedemptionSchedule(tx, businessB, programme!.id, schedule));
     const closed = {
       mode: 'scheduled', timeZone: 'UTC', windows: [{ opens: '10:00', closes: '12:00',
@@ -148,8 +149,8 @@ describe.skipIf(!process.env.DATABASE_URL)('LoyaltyRedemptionService (integratio
     await expect(scheduled.redeem(customer.id, businessB, reward.id)).resolves.toMatchObject({ pointsSpent: 5 });
     const branch = await repos.branches.create({ businessId: businessB, name: 'Scheduled branch', slug: `scope-${crypto.randomUUID()}` });
     const foreign = await repos.branches.create({ businessId: businessA, name: 'Unrelated branch', slug: `scope-${crypto.randomUUID()}` });
-    const scoped = (schedule: import('@echo-grid-feedback/shared-types').RedemptionSchedule | null,
-      scope: import('@echo-grid-feedback/shared-types').RedemptionScheduleScope) =>
+    const scoped = (schedule: RedemptionSchedule | null,
+      scope: RedemptionScheduleScope) =>
       runtimeDb.transaction((tx) => saveProgrammeRedemptionSchedule(tx, businessB, programme!.id, schedule, scope));
     await expect(scoped({ mode: 'anytime' }, { branchId: foreign.id })).rejects.toMatchObject({ status: 404 });
     await scoped({ ...closed, windows: [...closed.windows] }, { branchId: branch.id });

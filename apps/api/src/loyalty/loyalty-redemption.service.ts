@@ -1,6 +1,6 @@
 import { assertRedemptionWindow } from './redemption-schedule.service';
 import type { RewardWalletOfferState } from '@echo-grid-feedback/shared-types';
-import type { Db } from '../db/client';
+import type { Db, Transaction } from '../db/client';
 import { createRepositories } from '../repositories';
 import type { LoyaltyAccount, LoyaltyTransaction, LoyaltyReward } from '../repositories';
 import { AppError } from '../lib/errors';
@@ -786,7 +786,7 @@ export class LoyaltyRedemptionService {
     businessId: string,
     code: string,
     branchId?: string,
-    tx?: import('../db/client').Transaction,
+    tx?: Transaction,
   ): Promise<LoyaltyTransaction> {
 
     const transaction = await repos.loyaltyTransactions.findByRedemptionCode(code.toUpperCase());
