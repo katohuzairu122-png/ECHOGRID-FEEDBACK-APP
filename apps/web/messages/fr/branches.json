@@ -151,6 +151,19 @@
     "backToForm": "Revenir aux détails",
     "createdHelp": "{name} a été créé. Ouvrez son espace pour terminer la configuration.",
     "teamFiltered": "Affectations directes à l’établissement {name}.",
-    "clearTeamFilter": "Voir toute l’équipe"
+    "clearTeamFilter": "Voir toute l’équipe",
+    "assignedOnly": "Seuls les établissements qui vous sont attribués sont affichés.",
+    "directions": "Itinéraire",
+    "activity": "Activité de caisse enregistrée",
+    "activityHint": "Événements de caisse récents explicitement attribués à cet établissement.",
+    "noActivity": "Aucun événement de caisse enregistré dans cet établissement.",
+    "recordedEvent": "Événement enregistré",
+    "fullActivity": "Voir toute l’activité de l’établissement",
+    "administration": "Historique administratif",
+    "noAdministration": "Aucun événement administratif enregistré pour cet établissement.",
+    "qrRegenerated": "Code QR de l’établissement régénéré",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "coordinates": "Coordonnées"
   }
 }

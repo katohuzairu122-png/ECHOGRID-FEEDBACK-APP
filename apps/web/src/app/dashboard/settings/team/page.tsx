@@ -15,11 +15,11 @@ type TeamData = {
   branches: Array<{ id: string; name: string }>;
 };
 
-export default async function TeamSettingsPage({ searchParams }: { searchParams?: Promise<{ branch?: string }> } = {}) {
+export default async function TeamSettingsPage({ searchParams }: { searchParams: Promise<{ branch?: string }> }) {
   const business = await getActiveBusiness(); if (!business) redirect('/dashboard');
   const data = await apiFetch<TeamData>('/team', { businessId: business.id });
   const t = await getTranslations('branches.workspace');
-  const requested = (await searchParams)?.branch;
+  const requested = (await searchParams).branch;
   const selected = requested ? data.branches.find((branch) => branch.id === requested) : null;
   const visibleMembers = selected ? data.members.filter((member) => member.branchId === selected.id) : data.members;
   const visibleInvites = selected ? data.invitations.filter((invite) => invite.branchId === selected.id) : data.invitations;

@@ -39,6 +39,11 @@ describe('readBranchForm', () => {
     expect(result.countryCode).toBe('US');
   });
 
+  it('preserves zero and decimal coordinates without inventing a blank coordinate', () => {
+    expect(readBranchForm(formDataFrom({ name: 'Main', latitude: '0', longitude: '32.58' }))).toMatchObject({ latitude: 0, longitude: 32.58 });
+    expect(readBranchForm(formDataFrom({ name: 'Main', latitude: '' }))).not.toHaveProperty('latitude');
+  });
+
   it('defaults required fields to an empty string rather than throwing when absent -- server-side Zod validation is what actually rejects them', () => {
     const result = readBranchForm(formDataFrom({}));
     expect(result.name).toBe('');

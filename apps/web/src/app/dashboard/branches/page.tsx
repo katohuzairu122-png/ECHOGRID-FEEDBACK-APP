@@ -1,32 +1,48 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
-import { getMyAccess } from '@/lib/permissions';
-import { managementGate } from '@/lib/workspace-guard';
+import { ApiError } from '@/lib/api-client';
+import { classifyWorkspace } from '@/lib/workspace-access';
+import { CASHIER_HOME } from '@/lib/workspace-guard';
 import { classifyReadFailure } from '@/lib/read-failure';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { Button } from '@/components/ui';
 import { BranchFormDialog } from './branch-form-dialog';
 import { BranchDirectory } from './branch-directory';
-import { loadBranchDirectory } from './branch-workspace-data';
+import { loadAssignedBranchDirectory, loadBranchDirectory, loadWorkspacePermissions } from './branch-workspace-data';
 
 export default async function BranchesPage() {
-  const blocked = await managementGate();
-  if (blocked) return blocked;
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
-  const [t, access] = await Promise.all([getTranslations('branches.workspace'), getMyAccess()]);
-  if (!access.permissions.has('branches:view')) return <RestrictedPanel variant="forbidden" />;
-
+  const t = await getTranslations('branches.workspace');
+  let permissions: ReadonlySet<string> = new Set();
+  let assignedOnly = false;
   let data: Awaited<ReturnType<typeof loadBranchDirectory>>;
   try {
-    data = await loadBranchDirectory(business.id);
+    try {
+      permissions = await loadWorkspacePermissions(business.id);
+    } catch (error) {
+      if (!(error instanceof ApiError) || error.code !== 'BRANCH_CONTEXT_REQUIRED') throw error;
+      assignedOnly = true;
+    }
+    if (assignedOnly) {
+      const assigned = await loadAssignedBranchDirectory(business.id);
+      if (!assigned.managed && assigned.complete) return <RestrictedPanel variant="forbidden" />;
+      data = assigned;
+    } else {
+      data = permissions.has('branches:view') && classifyWorkspace({ known: true, permissions }) === 'management'
+        ? await loadBranchDirectory(business.id) : { branches: [], complete: true };
+    }
   } catch (error) {
     const failure = classifyReadFailure(error);
     if (failure === 'login') redirect('/login');
     return <RestrictedPanel variant={failure === 'forbidden' ? 'forbidden' : 'unavailable'} />;
   }
-  const canManage = access.permissions.has('branches:manage');
+  if (!assignedOnly) {
+    if (classifyWorkspace({ known: true, permissions }) === 'cashier') redirect(CASHIER_HOME);
+    if (!permissions.has('branches:view')) return <RestrictedPanel variant="forbidden" />;
+  }
+  const canManage = !assignedOnly && permissions.has('branches:manage');
 
   return (
     <div className="flex flex-col gap-5">
@@ -36,9 +52,10 @@ export default async function BranchesPage() {
           <h1 className="mt-1 text-2xl font-semibold text-neutral-900">{t('title')}</h1>
           <p className="mt-1 text-sm text-neutral-600">{t('subtitle')}</p>
         </div>
-        {canManage && <BranchFormDialog professional canManageCashiers={access.permissions.has('cashier:manage')} trigger={<Button type="button">{t('create')}</Button>} />}
+        {canManage && <BranchFormDialog professional canManageCashiers={permissions.has('cashier:manage')} trigger={<Button type="button">{t('create')}</Button>} />}
       </header>
-      <BranchDirectory {...data} businessName={business.name} canManage={canManage} canSeeAnalytics={access.permissions.has('analytics:view')} />
+      {assignedOnly && <p className="text-sm text-neutral-600">{t('assignedOnly')}</p>}
+      <BranchDirectory {...data} businessName={business.name} canManage={canManage} canSeeAnalytics={permissions.has('analytics:view')} />
     </div>
   );
 }

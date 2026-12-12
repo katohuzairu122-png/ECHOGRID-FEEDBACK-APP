@@ -151,6 +151,19 @@
     "backToForm": "Back to details",
     "createdHelp": "{name} was created. Open its workspace to finish setup.",
     "teamFiltered": "Showing direct branch assignments for {name}.",
-    "clearTeamFilter": "View the whole team"
+    "clearTeamFilter": "View the whole team",
+    "assignedOnly": "Showing only the branches assigned to you.",
+    "directions": "Directions",
+    "activity": "Recorded counter activity",
+    "activityHint": "Recent cashier events with an explicit branch attribution.",
+    "noActivity": "No recorded cashier events at this branch.",
+    "recordedEvent": "Recorded event",
+    "fullActivity": "View full branch activity",
+    "administration": "Administrative history",
+    "noAdministration": "No branch administration events recorded.",
+    "qrRegenerated": "Branch QR regenerated",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "coordinates": "Coordinates"
   }
 }

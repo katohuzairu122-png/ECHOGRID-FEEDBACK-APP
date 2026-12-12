@@ -61,6 +61,8 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false, p
     postalCode: branch?.postalCode ?? '',
     countryCode: branch?.countryCode ?? '',
     timezone: branch?.timezone ?? '',
+    latitude: branch?.latitude?.toString() ?? '',
+    longitude: branch?.longitude?.toString() ?? '',
   });
   const setField =
     (key: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -182,6 +184,10 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false, p
               />
             </div>
           </div>
+          {(professional || branch) && <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-1.5"><Label htmlFor="branch-latitude">{w('latitude')}</Label><Input id="branch-latitude" name="latitude" type="number" step="any" min={-90} max={90} value={values.latitude} onChange={setField('latitude')} /></div>
+            <div className="flex flex-col gap-1.5"><Label htmlFor="branch-longitude">{w('longitude')}</Label><Input id="branch-longitude" name="longitude" type="number" step="any" min={-180} max={180} value={values.longitude} onChange={setField('longitude')} /></div>
+          </div>}
           </div>
           </div>
           {needsReview && review && <section aria-label={w('review')} className="space-y-2 rounded-md border p-4 text-sm">
@@ -189,6 +195,7 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false, p
             <p><bdi>{values.name}</bdi></p>
             <p><bdi>{[values.addressLine1, values.addressLine2, values.city, values.stateProvince, values.postalCode, values.countryCode].filter(Boolean).join(', ') || w('notConfigured')}</bdi></p>
             <p>{w('timezone')}: <bdi>{values.timezone || 'UTC'}</bdi></p>
+            {values.latitude && values.longitude && <p>{w('coordinates')}: <bdi>{values.latitude}, {values.longitude}</bdi></p>}
             <p>{w('setupLater')}</p>
           </section>}
           {state.error && (

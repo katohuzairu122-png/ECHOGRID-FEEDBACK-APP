@@ -62,6 +62,7 @@ export async function updateBranchAction(
     await apiFetch(`/branches/${branchId}`, {
       method: 'PATCH',
       businessId: business.id,
+      branchId,
       body: JSON.stringify(readBranchForm(formData)),
     });
   } catch (err) {
@@ -85,6 +86,7 @@ export async function deleteBranchAction(branchId: string): Promise<void> {
   await apiFetch(`/branches/${branchId}`, {
     method: 'DELETE',
     businessId: business.id,
+    branchId,
   });
 
   revalidatePath('/dashboard/branches');

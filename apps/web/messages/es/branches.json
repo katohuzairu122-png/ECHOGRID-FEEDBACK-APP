@@ -151,6 +151,19 @@
     "backToForm": "Volver a los datos",
     "createdHelp": "Se creó {name}. Abre su espacio de trabajo para terminar la configuración.",
     "teamFiltered": "Asignaciones directas de la sucursal {name}.",
-    "clearTeamFilter": "Ver todo el equipo"
+    "clearTeamFilter": "Ver todo el equipo",
+    "assignedOnly": "Solo se muestran las sucursales que tienes asignadas.",
+    "directions": "Cómo llegar",
+    "activity": "Actividad de caja registrada",
+    "activityHint": "Eventos recientes de caja atribuidos expresamente a la sucursal.",
+    "noActivity": "No hay eventos de caja registrados en esta sucursal.",
+    "recordedEvent": "Evento registrado",
+    "fullActivity": "Ver toda la actividad de la sucursal",
+    "administration": "Historial administrativo",
+    "noAdministration": "No hay eventos administrativos registrados para esta sucursal.",
+    "qrRegenerated": "Código QR de la sucursal regenerado",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "coordinates": "Coordenadas"
   }
 }

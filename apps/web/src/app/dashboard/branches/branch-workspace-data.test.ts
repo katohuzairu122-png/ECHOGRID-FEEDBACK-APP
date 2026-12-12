@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BranchDto } from '@echo-grid-feedback/shared-types';
 import { apiFetch } from '@/lib/api-client';
-import { loadBranchAssignments, loadBranchDirectory } from './branch-workspace-data';
+import { loadAssignedBranchDirectory, loadBranchActivity, loadBranchAssignments, loadBranchDirectory } from './branch-workspace-data';
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/api-client', () => ({ apiFetch: vi.fn() }));
+vi.mock('@/lib/api-client', async () => ({ apiFetch: vi.fn(), ApiError: (await import('@/lib/api-error')).ApiError }));
 const api = vi.mocked(apiFetch);
 const branch = {
   id: 'branch-a', businessId: 'business-a', name: 'North', slug: 'north', status: 'active',
@@ -26,6 +26,25 @@ describe('branch workspace scope and authoritative projections', () => {
     const got = await loadBranchDirectory('business-a');
     expect(got.complete).toBe(false);
     expect(api).toHaveBeenCalledTimes(5);
+  });
+
+  it('scoped management reads only each discovered authorized branch with its exact selector', async () => {
+    api.mockImplementation(async (path, opts) => {
+      if (path.endsWith('/action-contexts')) return [{ branchId: 'branch-a' }, { branchId: 'branch-b' }, { branchId: 'branch-a' }];
+      if (path === '/businesses/me') return { permissions: opts?.branchId === 'branch-a' ? ['branches:view', 'branches:manage'] : ['loyalty:serve', 'branches:view'] };
+      if (path === '/branches/branch-a') return branch;
+      throw new Error('unscoped call');
+    });
+    expect(await loadAssignedBranchDirectory('business-a')).toEqual({ complete: true, managed: true, branches: [branch] });
+    expect(api).toHaveBeenCalledWith('/branches/branch-a', { businessId: 'business-a', branchId: 'branch-a', cache: 'no-store' });
+    expect(api).not.toHaveBeenCalledWith('/branches/branch-b', expect.anything());
+  });
+
+  it('projects only same-tenant history with explicit matching branch attribution', async () => {
+    const item = { correlationId: 'event', timestamp: '2026-12-01', businessId: 'business-a', branchId: 'branch-a', action: 'purchase', outcome: 'success' };
+    api.mockResolvedValueOnce({ items: [item, { ...item, branchId: null }, { ...item, businessId: 'business-b' }] });
+    expect(await loadBranchActivity('business-a', 'branch-a')).toEqual([item]);
+    expect(api).toHaveBeenCalledWith('/cashier-activity?branchId=branch-a&limit=8', { businessId: 'business-a', branchId: 'branch-a', cache: 'no-store' });
   });
 
   it('does not fetch restricted team or cashier data and never fabricates an historical creator', async () => {

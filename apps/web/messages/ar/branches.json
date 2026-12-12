@@ -151,6 +151,19 @@
     "backToForm": "العودة إلى التفاصيل",
     "createdHelp": "تم إنشاء {name}. افتح مساحة عمله لإكمال الإعداد.",
     "teamFiltered": "عرض التعيينات المباشرة للفرع {name}.",
-    "clearTeamFilter": "عرض الفريق بالكامل"
+    "clearTeamFilter": "عرض الفريق بالكامل",
+    "assignedOnly": "تظهر فقط الفروع المعيّنة لك.",
+    "directions": "الاتجاهات",
+    "activity": "نشاط الصندوق المسجّل",
+    "activityHint": "الأحداث الأخيرة للصندوق المرتبطة صراحةً بهذا الفرع.",
+    "noActivity": "لا توجد أحداث صندوق مسجّلة في هذا الفرع.",
+    "recordedEvent": "حدث مسجّل",
+    "fullActivity": "عرض كامل نشاط الفرع",
+    "administration": "السجل الإداري",
+    "noAdministration": "لا توجد أحداث إدارية مسجّلة لهذا الفرع.",
+    "qrRegenerated": "أُعيد إنشاء رمز QR للفرع",
+    "latitude": "خط العرض",
+    "longitude": "خط الطول",
+    "coordinates": "الإحداثيات"
   }
 }

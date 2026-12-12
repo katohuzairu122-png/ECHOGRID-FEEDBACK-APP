@@ -1,6 +1,7 @@
 import 'server-only';
 import type { BranchDto } from '@echo-grid-feedback/shared-types';
-import { apiFetch } from '@/lib/api-client';
+import { apiFetch, ApiError } from '@/lib/api-client';
+import { classifyWorkspace } from '@/lib/workspace-access';
 import type { CashierAccountDto } from '@/lib/cashier-accounts-types';
 
 const PAGE = 100;
@@ -50,4 +51,55 @@ export async function loadBranchAssignments(
     creatorRecorded: Boolean(branch.createdBy),
     cashiers: cashiers ? cashiers.filter((account) => account.status === 'active' && !account.locked && account.branches.some((assignment) => assignment.id === branch.id)).length : null,
   };
+}
+
+/**
+ * Existing context discovery only. Branch-only staff never call GET /branches to list the
+ * tenant and every individual read validates the exact branch selector again.
+ */
+export async function loadAssignedBranchDirectory(businessId: string) {
+  const contexts = await apiFetch<Array<{ branchId: string | null }>>(`/businesses/${encodeURIComponent(businessId)}/action-contexts`, { cache: 'no-store' });
+  const ids = [...new Set(contexts.flatMap((c) => c.branchId ? [c.branchId] : []))];
+  const branches: BranchDto[] = [];
+  let complete = ids.length <= 50;
+  let managed = false;
+  for (let offset = 0; offset < Math.min(ids.length, 50); offset += 8) {
+    await Promise.all(ids.slice(offset, Math.min(offset + 8, 50)).map(async (branchId) => {
+      try {
+        const permissions = await loadWorkspacePermissions(businessId, branchId);
+        if (classifyWorkspace({ known: true, permissions }) !== 'management' || !permissions.has('branches:view')) return;
+        managed = true;
+        const branch = await apiFetch<BranchDto>(`/branches/${encodeURIComponent(branchId)}`, { businessId, branchId, cache: 'no-store' });
+        if (branch.id === branchId && branch.businessId === businessId) branches.push(branch);
+        else complete = false;
+      } catch (error) {
+        if (!(error instanceof ApiError) || (error.status !== 403 && error.status !== 404)) complete = false;
+      }
+    }));
+  }
+  return { branches, complete, managed };
+}
+
+export async function loadWorkspacePermissions(businessId: string, branchId?: string) {
+  const scope = await apiFetch<{ permissions: string[] }>('/businesses/me', {
+    businessId, ...(branchId ? { branchId } : {}), cache: 'no-store',
+  });
+  return new Set(scope.permissions);
+}
+
+type BranchActivity = { correlationId: string; timestamp: string; businessId: string; branchId: string | null; action: string; outcome: 'success' | 'failure' };
+
+export async function loadBranchActivity(businessId: string, branchId: string) {
+  const params = new URLSearchParams({ branchId, limit: '8' });
+  const response = await apiFetch<{ items: BranchActivity[] }>(`/cashier-activity?${params}`, {
+    businessId, branchId, cache: 'no-store',
+  }).catch(() => null);
+  return response?.items.filter((item) => item.businessId === businessId && item.branchId === branchId) ?? null;
+}
+
+export async function loadBranchAdministration(businessId: string, branchId: string) {
+  return apiFetch<Array<{ id: string; action: string; timestamp: string }>>(
+    `/branches/${encodeURIComponent(branchId)}/administration-history`,
+    { businessId, branchId, cache: 'no-store' },
+  ).catch(() => null);
 }
