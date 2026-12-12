@@ -568,7 +568,10 @@ export class LoyaltyRedemptionService {
         code = generateRedemptionCode();
         const existing = await repos.loyaltyTransactions.findByRedemptionCode(code);
         if (existing) continue;
-        const issuedAt = this.enforceSchedule ? await assertRedemptionWindow(tx, { businessId }) : undefined;
+        const branchId = this.enforceSchedule && (reward.branchId || (references.branchId && await repos.branches.findById(references.branchId, businessId) ? references.branchId : undefined));
+        const issuedAt = this.enforceSchedule ? await assertRedemptionWindow(tx, {
+          businessId, rewardId: reward.id, branchId: branchId || undefined,
+        }) : undefined;
 
         updatedAccount = await repos.loyaltyAccounts.applyPointsDelta(account.id, -reward.pointsCost);
         created = await repos.loyaltyTransactions.create({
@@ -703,7 +706,10 @@ export class LoyaltyRedemptionService {
         code = generateRedemptionCode();
         const existing = await repos.loyaltyTransactions.findByRedemptionCode(code);
         if (existing) continue;
-        const issuedAt = this.enforceSchedule ? await assertRedemptionWindow(tx, { businessId }) : undefined;
+        const branchId = this.enforceSchedule && (reward.branchId || (references.branchId && await repos.branches.findById(references.branchId, businessId) ? references.branchId : undefined));
+        const issuedAt = this.enforceSchedule ? await assertRedemptionWindow(tx, {
+          businessId, rewardId: reward.id, branchId: branchId || undefined,
+        }) : undefined;
 
         created = await repos.loyaltyTransactions.create({
           loyaltyAccountId: account.id,
@@ -815,7 +821,7 @@ export class LoyaltyRedemptionService {
     // two concurrent requests can both pass that read before either writes.
     // "Not found" was already ruled out by the transaction/account lookups
     // above, so undefined here can only mean another request won the race.
-    if (this.enforceSchedule && tx) await assertRedemptionWindow(tx, { businessId, previouslyIssuedAt: transaction.createdAt });
+    if (this.enforceSchedule && tx) await assertRedemptionWindow(tx, { businessId, branchId, rewardId: transaction.relatedRewardId ?? undefined, previouslyIssuedAt: transaction.createdAt });
     const confirmed = await repos.loyaltyTransactions.confirmRedemption(transaction.id);
     if (!confirmed) {
       throw new AppError('This redemption has already been confirmed.', 409, 'REDEMPTION_ALREADY_CONFIRMED');

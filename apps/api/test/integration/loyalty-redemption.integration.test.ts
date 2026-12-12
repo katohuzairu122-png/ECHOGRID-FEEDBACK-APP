@@ -146,6 +146,24 @@ describe.skipIf(!process.env.DATABASE_URL)('LoyaltyRedemptionService (integratio
     await expect(scheduled.confirmRedemption(businessB, committed.redemptionCode)).resolves.toMatchObject({ redemptionConfirmedAt: expect.any(Date) });
     await save({ mode: 'anytime' });
     await expect(scheduled.redeem(customer.id, businessB, reward.id)).resolves.toMatchObject({ pointsSpent: 5 });
+    const branch = await repos.branches.create({ businessId: businessB, name: 'Scheduled branch', slug: `scope-${crypto.randomUUID()}` });
+    const foreign = await repos.branches.create({ businessId: businessA, name: 'Unrelated branch', slug: `scope-${crypto.randomUUID()}` });
+    const scoped = (schedule: import('@echo-grid-feedback/shared-types').RedemptionSchedule | null,
+      scope: import('@echo-grid-feedback/shared-types').RedemptionScheduleScope) =>
+      runtimeDb.transaction((tx) => saveProgrammeRedemptionSchedule(tx, businessB, programme!.id, schedule, scope));
+    await expect(scoped({ mode: 'anytime' }, { branchId: foreign.id })).rejects.toMatchObject({ status: 404 });
+    await scoped({ ...closed, windows: [...closed.windows] }, { branchId: branch.id });
+    await expect(scheduled.redeem(customer.id, businessB, reward.id, { branchId: branch.id })).rejects.toMatchObject({ code: 'REDEMPTION_WINDOW_CLOSED' });
+    await scoped({ mode: 'anytime' }, { rewardId: reward.id });
+    expect(await programmeRedemptionSchedule(runtimeDb, businessB, programme!.id, { rewardId: reward.id, branchId: branch.id }))
+      .toMatchObject({ source: 'reward', availability: { open: true } });
+    await scoped({ ...closed, windows: [...closed.windows] }, { rewardId: reward.id, branchId: branch.id });
+    const combined = await programmeRedemptionSchedule(runtimeDb, businessB, programme!.id, { rewardId: reward.id, branchId: branch.id });
+    expect(combined).toMatchObject({ source: 'rewardBranch', overridden: true, availability: { open: false } });
+    await scoped(null, { rewardId: reward.id, branchId: branch.id });
+    expect(await programmeRedemptionSchedule(runtimeDb, businessB, programme!.id, { rewardId: reward.id, branchId: branch.id }))
+      .toMatchObject({ source: 'reward', overridden: false, availability: { open: true } });
+
   });
 
   it('redeem deducts the reward\'s points cost and returns a unique redemption code', async () => {

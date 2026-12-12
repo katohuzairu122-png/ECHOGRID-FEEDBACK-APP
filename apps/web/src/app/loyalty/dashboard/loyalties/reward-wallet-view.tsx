@@ -113,6 +113,7 @@ function WalletOffer({ offer, points, businessId }: { offer: RewardWalletOffer; 
       {offer.state === 'ready' ? (
         <details className="space-y-2 text-sm">
           <summary className="cursor-pointer font-medium text-brand-700">{t('viewOptions')}</summary>
+          {offer.redemptionAvailability ? <RedemptionScheduleNotice availability={offer.redemptionAvailability} expiry={offer.expiresAt} /> : null}
           <Places places={offer.places} />
           <p>{t('pointsMethod')}</p>
           <Link prefetch={false} href={`/loyalty/dashboard/${encodeURIComponent(businessId)}#loyalty-reward-${encodeURIComponent(offer.id)}`} className="font-medium text-brand-700 underline">{t('openOffer')}</Link>

@@ -1,4 +1,4 @@
-import { readActiveRedemptionAvailability, programmeRedemptionSchedule, redemptionSchedulingEnabled, saveProgrammeRedemptionSchedule } from './redemption-schedule.service';
+import { readActiveRedemptionAvailability, programmeRedemptionSchedule, redemptionSchedulingEnabled, redemptionScopeSchema, saveProgrammeRedemptionSchedule } from './redemption-schedule.service';
 import { evaluateRedemptionSchedule, redemptionScheduleSchema } from './redemption-schedule';
 import { Hono, type Context } from 'hono';
 import {
@@ -103,7 +103,7 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
       const imageSlots = design && programme?.kind === 'programme' && c.get('cashier') && isBusinessAssetsEnabled(c.env) && c.env.ASSET_BUCKET
         ? (await readyImageSlots(db, businessId, programme.programId)).filter(isCashierCardMediaSlot)
         : [];
-      const policy = redemptionSchedulingEnabled(c.env) ? await readActiveRedemptionAvailability(db, businessId) : undefined;
+      const policy = redemptionSchedulingEnabled(c.env) ? await readActiveRedemptionAvailability(db, businessId, { branchId: c.get('branchId') }) : undefined;
       return ok(c, { ...result, card: { ...result.card, design, imageSlots,
         ...(policy ? { redemptionAvailability: policy } : {}),
         earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt,
@@ -553,15 +553,17 @@ loyaltyRoutes.get('/programmes/:id/history', requirePermission('loyalty:view'), 
 loyaltyRoutes.get('/programmes/:id/redemption-schedule', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   if (!redemptionSchedulingEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   const id = programmeIdParam.parse(c.req.param('id'));
-  return withDb(c, async (db) => ok(c, await programmeRedemptionSchedule(db, c.get('businessId'), id)));
+  const scope = redemptionScopeSchema.parse(c.req.query());
+  return withDb(c, async (db) => ok(c, await programmeRedemptionSchedule(db, c.get('businessId'), id, scope)));
 });
 
 loyaltyRoutes.post('/programmes/:id/redemption-schedule/preview', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   if (!redemptionSchedulingEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   const id = programmeIdParam.parse(c.req.param('id'));
+  const scope = redemptionScopeSchema.parse(c.req.query());
   const schedule = await parseJsonBody(c.req.raw, redemptionScheduleSchema);
   return withDb(c, async (db) => {
-    await programmeRedemptionSchedule(db, c.get('businessId'), id);
+    await programmeRedemptionSchedule(db, c.get('businessId'), id, scope);
     return ok(c, evaluateRedemptionSchedule(schedule, new Date()));
   });
 });
@@ -569,10 +571,12 @@ loyaltyRoutes.post('/programmes/:id/redemption-schedule/preview', requirePermiss
 loyaltyRoutes.put('/programmes/:id/redemption-schedule', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   if (!redemptionSchedulingEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   const id = programmeIdParam.parse(c.req.param('id'));
-  const schedule = await parseJsonBody(c.req.raw, redemptionScheduleSchema);
+  const scope = redemptionScopeSchema.parse(c.req.query());
+  const schedule = await parseJsonBody(c.req.raw, redemptionScheduleSchema.nullable());
   return withDb(c, async (db) => {
-    const updated = await db.transaction((tx) => saveProgrammeRedemptionSchedule(tx, c.get('businessId'), id, schedule));
-    c.set('auditMetadata', { action: 'loyalty.redemption_schedule_saved', entityType: 'loyalty_program', entityId: id, details: { mode: schedule.mode } });
+    const updated = await db.transaction((tx) => saveProgrammeRedemptionSchedule(tx, c.get('businessId'), id, schedule, scope));
+    c.set('auditMetadata', { action: 'loyalty.redemption_schedule_saved', entityType: 'loyalty_program', entityId: id,
+      details: { mode: schedule?.mode ?? 'inherit', ...scope } });
     return ok(c, updated);
   });
 });

@@ -1,4 +1,4 @@
-import { redemptionSchedulingEnabled } from './redemption-schedule.service';
+import { readActiveRedemptionAvailability, redemptionSchedulingEnabled } from './redemption-schedule.service';
 import { isStarterCapacityEnforced } from '../entitlements/customer-capacity';
 import { Hono, type Context } from 'hono';
 import {
@@ -200,7 +200,12 @@ loyaltyCustomerRoutes.get('/accounts/:businessId', async (c) => {
 // LPC-07: the customer's own view of this business's active programme (progress, public terms, rewards earned and waiting).
 loyaltyCustomerRoutes.get('/accounts/:businessId/programme', async (c) => {
   const businessId = z.uuid().parse(c.req.param('businessId'));
-  return withDb(c, async (db) => ok(c, await customerProgrammeCard(db, { customerId: c.get('customerId'), businessId })));
+  return withDb(c, async (db) => {
+    const card = await customerProgrammeCard(db, { customerId: c.get('customerId'), businessId });
+    return ok(c, redemptionSchedulingEnabled(c.env)
+      ? { ...card, redemptionAvailability: await readActiveRedemptionAvailability(db, businessId) }
+      : card);
+  });
 });
 
 /**

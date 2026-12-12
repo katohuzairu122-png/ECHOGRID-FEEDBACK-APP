@@ -25,6 +25,7 @@ export interface RewardWalletOffer {
   startsAt: string | null;
   expiresAt: string | null;
   places: RewardWalletPlaces;
+  redemptionAvailability?: RedemptionAvailability;
 }
 
 export interface RewardWalletRecord {

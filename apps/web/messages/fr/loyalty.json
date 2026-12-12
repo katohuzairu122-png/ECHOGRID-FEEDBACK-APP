@@ -2499,6 +2499,7 @@
     }
   },
   "redemptionSchedule": {
+    "announce": "Ouvrir l’éditeur Communauté pour annoncer un créneau",
     "title": "Horaires d’utilisation des récompenses",
     "earningContinues": "Les activités éligibles continuent de rapporter des points même hors des horaires d’utilisation.",
     "mode": "Mode d’utilisation",
@@ -2533,6 +2534,19 @@
     "closed": "Utilisation actuellement indisponible",
     "window": "Du {from} au {until} ({zone})",
     "noWindow": "Aucun prochain créneau n’est configuré.",
-    "expiryConflict": "La récompense peut expirer avant le prochain créneau. Sa date d’expiration n’a pas changé."
+    "expiryConflict": "La récompense peut expirer avant le prochain créneau. Sa date d’expiration n’a pas changé.",
+    "branchScope": "Succursale",
+    "allBranches": "Toutes les succursales",
+    "rewardScope": "Récompense",
+    "allRewards": "Toutes les récompenses",
+    "allDay": "Toute la journée",
+    "inherit": "Supprimer la dérogation",
+    "source": {
+      "rewardBranch": "Dérogation de la récompense et de la succursale.",
+      "reward": "Dérogation de la récompense.",
+      "branch": "Dérogation de la succursale.",
+      "programme": "Horaires par défaut du programme.",
+      "anytime": "Aucun horaire configuré."
+    }
   }
 }

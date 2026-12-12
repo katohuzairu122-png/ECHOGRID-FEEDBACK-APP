@@ -31,6 +31,11 @@ describe('programme redemption calendar', () => {
     expect(check({ opens: '01:10', closes: '01:45', recurrence }, '2026-11-01T06:35Z', 'America/New_York'))
       .toMatchObject({ open: true, window: { opensAt: '2026-11-01T05:10:00.000Z', closesAt: '2026-11-01T06:45:00.000Z' } });
   });
+  it('allows a full scheduled day, including the entire repeated-hour day', () => {
+    const sunday = { recurrence: { kind: 'weekly', weekdays: [0] }, opens: '00:00', closes: '00:00', allDay: true };
+    expect(check(sunday, '2026-11-01T06:35Z', 'America/New_York'))
+      .toMatchObject({ open: true, window: { opensAt: '2026-11-01T04:00:00.000Z', closesAt: '2026-11-02T05:00:00.000Z' } });
+  });
   it('rejects unknown zones, impossible dates, inverted ranges and ambiguous all-day windows', () => {
     const parse = (w: unknown, zone = 'UTC') => redemptionScheduleSchema.safeParse({ mode: 'scheduled', timeZone: zone, windows: [w] }).success;
     expect(parse(friday, '+04:00')).toBe(false);

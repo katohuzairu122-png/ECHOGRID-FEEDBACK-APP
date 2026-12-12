@@ -10,6 +10,7 @@ const time = z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/);
 const window = z.strictObject({
   opens: time,
   closes: time,
+  allDay: z.boolean().optional(),
   startsOn: date.optional(),
   endsOn: date.optional(),
   recurrence: z.discriminatedUnion('kind', [
@@ -18,7 +19,7 @@ const window = z.strictObject({
     z.strictObject({ kind: z.literal('monthly'), day: z.number().int().min(-31).max(31).refine((v) => v !== 0) }),
   ]),
 }).superRefine((v, ctx) => {
-  if (v.opens === v.closes) ctx.addIssue({ code: 'custom', path: ['closes'], message: 'Opening and closing times must differ' });
+  if (!v.allDay && v.opens === v.closes) ctx.addIssue({ code: 'custom', path: ['closes'], message: 'Opening and closing times must differ' });
   if (v.startsOn && v.endsOn && v.startsOn > v.endsOn) ctx.addIssue({ code: 'custom', path: ['endsOn'], message: 'Date range must be in order' });
 });
 
@@ -74,8 +75,10 @@ export function evaluateRedemptionSchedule(schedule: RedemptionSchedule, now: Da
         const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
         if (d.getUTCDate() !== (n > 0 ? n : last + n + 1)) continue;
       }
-      const opens = Math.min(...matches(day + mins(w.opens) * 60_000));
-      const closes = Math.max(...matches(day + (mins(w.closes) * 60_000) + (w.closes < w.opens ? DAY : 0)));
+      const openingTime = w.allDay ? day : day + mins(w.opens) * 60_000;
+      const closingTime = w.allDay ? day + DAY : day + mins(w.closes) * 60_000 + (w.closes < w.opens ? DAY : 0);
+      const opens = Math.min(...matches(openingTime));
+      const closes = Math.max(...matches(closingTime));
       if (!Number.isFinite(opens) || !Number.isFinite(closes) || closes <= opens || closes <= current) continue;
       if (opens <= current) {
         if (!active || closes > active.closes) active = { opens, closes };

@@ -2499,6 +2499,7 @@
     }
   },
   "redemptionSchedule": {
+    "announce": "Open Community composer to announce a window",
     "title": "Redemption schedule",
     "earningContinues": "Customers still earn points on eligible activity when redemption is closed.",
     "mode": "Redemption mode",
@@ -2533,6 +2534,19 @@
     "closed": "Redemption is currently closed",
     "window": "{from} to {until} ({zone})",
     "noWindow": "No upcoming redemption window is configured.",
-    "expiryConflict": "This reward may expire before the next redemption window. Its expiration has not changed."
+    "expiryConflict": "This reward may expire before the next redemption window. Its expiration has not changed.",
+    "branchScope": "Branch",
+    "allBranches": "All branches",
+    "rewardScope": "Reward",
+    "allRewards": "All rewards",
+    "allDay": "All day",
+    "inherit": "Remove override and inherit",
+    "source": {
+      "rewardBranch": "Using the reward and branch override.",
+      "reward": "Using the reward override.",
+      "branch": "Using the branch override.",
+      "programme": "Using the programme default.",
+      "anytime": "No schedule is configured."
+    }
   }
 }

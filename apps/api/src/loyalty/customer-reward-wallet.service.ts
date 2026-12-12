@@ -1,4 +1,4 @@
-import { programmeAvailability, readActiveRedemptionAvailability } from './redemption-schedule.service';
+import { prepareRedemptionAvailability } from './redemption-schedule.service';
 import { and, asc, desc, eq, ne, or, sql } from 'drizzle-orm';
 import type {
   CustomerRewardWalletDto,
@@ -121,6 +121,7 @@ async function walletBusiness(
       )).orderBy(desc(loyaltyPrograms.deactivatedAt), asc(loyaltyPrograms.id)),
     db.select({
       status: loyaltyProgramEntitlements.status,
+      rewardId: loyaltyProgramEntitlements.rewardId,
       programId: loyaltyProgramEntitlements.programId,
       earnedAt: loyaltyProgramEntitlements.earnedAt,
       expiresAt: loyaltyProgramEntitlements.expiresAt,
@@ -152,6 +153,10 @@ async function walletBusiness(
     id, name, address: Object.values(address).filter((v): v is string => Boolean(v?.trim())),
   }));
   const redemption = new LoyaltyRedemptionService(db);
+  const redemptionAvailability = enforceSchedule
+    ? await prepareRedemptionAvailability(db, businessId, [...new Set(entitlementRows
+      .filter((row) => row.status === 'available').map((row) => row.programId))])
+    : undefined;
   const offers: RewardWalletOffer[] = [];
   // Bounded account-page concurrency and no per-offer connection fan-out. Existing rule checks
   // need zero queries for ordinary catalogue rows and their original small reads for capped ones.
@@ -165,26 +170,21 @@ async function walletBusiness(
   });
   for (const r of rewardDefinitions) {
     const places = rewardWalletPlaces(r.branchId, branchesForWallet);
+    const availability = redemptionAvailability?.({ rewardId: r.id, branchId: r.branchId ?? undefined });
     offers.push({
+      ...(availability ? { redemptionAvailability: availability } : {}),
       id: r.id, name: r.name, description: r.description, pointsCost: r.pointsCost,
       startsAt: date(r.startDate), expiresAt: date(r.expiryDate), places,
       state: await redemption.previewPointsReward(r, account, canRedeem && places.scope !== 'unavailable', now),
     });
   }
 
-  const activeAvailability = enforceSchedule ? await readActiveRedemptionAvailability(db, businessId) : undefined;
-  const entitlementSchedules = new Map<string, Awaited<ReturnType<typeof programmeAvailability>>>();
-  if (enforceSchedule) {
-    for (const row of entitlementRows) {
-      if (row.status !== 'available' || entitlementSchedules.has(row.programId)) continue;
-      entitlementSchedules.set(row.programId, await programmeAvailability(db, businessId, row.programId));
-    }
-  }
+  const activeAvailability = redemptionAvailability?.();
   const records: RewardWalletRecord[] = [
     ...entitlementRows.slice(0, HISTORY_LIMIT).map((row): RewardWalletRecord => {
       const state = rewardWalletRecordState('programme', row.status, row.redeemedAt, row.expiresAt, false, now);
       const places = row.deleted || state !== 'available' ? noPlaces() : rewardWalletPlaces(row.branchId, branchesForWallet);
-      const availability = state === 'available' ? entitlementSchedules.get(row.programId) : undefined;
+      const availability = state === 'available' ? redemptionAvailability?.({ rewardId: row.rewardId, branchId: row.branchId ?? undefined }, row.programId) : undefined;
       return {
         ...(availability ? { redemptionAvailability: availability } : {}),
         source: 'programme', state, name: row.name, description: row.description, programmeType: row.programType,

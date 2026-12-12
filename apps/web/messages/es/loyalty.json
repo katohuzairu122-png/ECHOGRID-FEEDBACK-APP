@@ -2499,6 +2499,7 @@
     }
   },
   "redemptionSchedule": {
+    "announce": "Abrir el editor de Comunidad para anunciar un horario",
     "title": "Horario de canje",
     "earningContinues": "Los clientes siguen ganando puntos en actividades elegibles aunque el canje esté cerrado.",
     "mode": "Modo de canje",
@@ -2533,6 +2534,19 @@
     "closed": "El canje está cerrado",
     "window": "De {from} a {until} ({zone})",
     "noWindow": "No hay un próximo horario de canje configurado.",
-    "expiryConflict": "La recompensa puede vencer antes del próximo horario de canje. Su vencimiento no ha cambiado."
+    "expiryConflict": "La recompensa puede vencer antes del próximo horario de canje. Su vencimiento no ha cambiado.",
+    "branchScope": "Sucursal",
+    "allBranches": "Todas las sucursales",
+    "rewardScope": "Recompensa",
+    "allRewards": "Todas las recompensas",
+    "allDay": "Todo el día",
+    "inherit": "Quitar el ajuste y heredar",
+    "source": {
+      "rewardBranch": "Se usa el ajuste de recompensa y sucursal.",
+      "reward": "Se usa el ajuste de recompensa.",
+      "branch": "Se usa el ajuste de sucursal.",
+      "programme": "Se usa el valor predeterminado del programa.",
+      "anytime": "No hay un horario configurado."
+    }
   }
 }
