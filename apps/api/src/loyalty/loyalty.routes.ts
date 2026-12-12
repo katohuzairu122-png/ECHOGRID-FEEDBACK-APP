@@ -32,7 +32,9 @@ import { LoyaltyRedemptionService } from './loyalty-redemption.service';
 import { NotificationService } from '../notifications/notification.service';
 import { syncRewardNotifications } from './reward-notifications.service';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
-import { LoyaltyProgramService } from './programs/program.service';
+import { LoyaltyProgramService, resolveActiveProgramme } from './programs/program.service';
+import { isCardDesignsEnabled } from './card-design/card-design-flag';
+import { publishedFace } from './programs/programme-card.service';
 import { listAvailableEntitlements, redeemAccountEntitlement } from './programs/entitlement.service';
 import { moneyScaleFor } from './money-storage';
 import { assertRewardCanChange } from './programs/reward-usage.service';
@@ -85,7 +87,12 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
       const earned = await listAvailableEntitlements(db, {
         businessId: c.get('businessId'), accountId: result.loyaltyAccountId, branchId: c.get('branchId'),
       });
-      result.card = { ...result.card, earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt })) };
+      // Use the verified cashier business, never the QR or a caller-supplied programme. Do not
+      // expose drafts, media asset IDs, or any card design before the existing membership gate.
+      const businessId = c.get('businessId');
+      const programme = isCardDesignsEnabled(c.env) ? await resolveActiveProgramme(db, businessId) : null;
+      const design = programme?.kind === 'programme' ? await publishedFace(db, businessId, programme.programId) : null;
+      return ok(c, { ...result, card: { ...result.card, design, earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt })) } });
     }
     return ok(c, result);
   });

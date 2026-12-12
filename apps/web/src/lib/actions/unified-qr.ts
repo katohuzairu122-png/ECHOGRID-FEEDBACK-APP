@@ -1,6 +1,7 @@
 'use server';
 
 import type {
+  CardFaceDesign,
   LoyaltyResolvedActionDto,
   LoyaltyTransactionDto,
   LookupCustomerResultDto,
@@ -28,6 +29,8 @@ export interface StaffCustomerCardDto {
   rewards: { id: string; name: string; pointsCost: number; enoughPoints: boolean; pointsNeeded: number }[];
   /** Programme rewards the member has earned and not yet received (LPC-06). Absent from an API that predates them. */
   earnedRewards?: { id: string; name: string; expiresAt: string | null }[];
+  /** Published visual settings for the scanning business only. No draft, asset references, or QR. */
+  design?: CardFaceDesign | null;
 }
 export interface StaffQrResult {
   customerId: string;

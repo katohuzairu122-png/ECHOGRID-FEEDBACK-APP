@@ -1,4 +1,3 @@
-import type { CustomerRewardWalletDto } from '@echo-grid-feedback/shared-types';
 import { API_BASE_URL, ApiError, parseEnvelope } from '@/lib/api-client';
 import { getCompatibleCustomerCredentials } from '@/lib/customer-session';
 
@@ -24,10 +23,9 @@ export async function GET(request: Request) {
       request.headers.get('x-tentaship-floating-card') !== '1') return result(404);
   const p = new URL(request.url).searchParams;
   const nonce = request.headers.get('x-tentaship-card-nonce') ?? '';
-  const offset = p.get('offset') ?? '0';
   const showQr = p.get('qr') === '1';
   if (p.has('qr') && !['0', '1'].includes(p.get('qr') ?? '')) return result(400);
-  if (!/^[0-9a-f]{32}$/.test(nonce) || !/^\d{1,5}$/.test(offset)) return result(400);
+  if (!/^[0-9a-f]{32}$/.test(nonce)) return result(400);
   const session = await getCompatibleCustomerCredentials();
   if (session.kind !== 'rotating' || !session.accessToken) return result(401);
   const token = session.accessToken;
@@ -49,18 +47,13 @@ export async function GET(request: Request) {
     return parseEnvelope<T>(response);
   }
   try {
-    const wallet = await fetchCustomer<CustomerRewardWalletDto>(`/reward-wallet?offset=${offset}`);
-    const businesses = wallet.businesses.map((b) => ({
-      id: b.businessId, name: b.name, points: b.points,
-      readyRewards: b.offers.filter((offer) => offer.state === 'ready').length,
-    }));
-    const qr = showQr && businesses.length > 0
-      ? await fetchCustomer<{ token: string; expiresAt: string }>('/customer-qr')
-      : null;
-    return result(200, {
-      scope, businesses, qr,
-      nextOffset: wallet.hasMore && businesses.length ? Number(offset) + businesses.length : null,
-    });
+    // Profile is only used to confirm the account is still authoritative. Do not return profile or business data.
+    if (!showQr) {
+      await fetchCustomer<unknown>('/profile');
+      return result(200, { scope, qr: null });
+    }
+    const issued = await fetchCustomer<{ token: string; expiresAt: string }>('/customer-qr');
+    return result(200, { scope, qr: { token: issued.token, expiresAt: issued.expiresAt } });
   } catch (error) {
     return result(error instanceof ApiError && [401, 403, 423].includes(error.status) ? 401 : 503);
   }

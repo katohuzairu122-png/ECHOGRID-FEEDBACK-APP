@@ -19,14 +19,9 @@ function request(qr = false, scope?: string, companion = true) {
   const headers = new Headers({ 'x-tentaship-card-nonce': 'ab'.repeat(16) });
   if (companion) headers.set('x-tentaship-floating-card', '1');
   if (scope !== undefined) headers.set('x-tentaship-card-scope', scope);
-  return new Request(`https://test/loyalty/floating-card/data?offset=0&qr=${qr ? 1 : 0}`, { headers });
+  return new Request(`https://test/loyalty/floating-card/data?qr=${qr ? 1 : 0}`, { headers });
 }
 
-const business = {
-  businessId: 'own-business', name: '</pre><img src=x>', points: 120,
-  offers: [{ state: 'ready', name: 'secret-extra-detail' }, { state: 'locked' }],
-  records: [{ internal: 'not-overlay-data' }],
-};
 const reply = (data: unknown) => Response.json({ success: true, data });
 
 describe('Android floating-card read boundary', () => {
@@ -53,23 +48,21 @@ describe('Android floating-card read boundary', () => {
     expect(network).not.toHaveBeenCalled();
   });
 
-  it('projects business status only, escapes markup, and never exposes credentials', async () => {
-    network.mockResolvedValueOnce(reply({ businesses: [business], hasMore: true }));
+  it('checks the account without projecting profile or business data', async () => {
+    network.mockResolvedValueOnce(reply({ email: 'private@email.test', name: 'Private Name', points: 120 }));
     const response = await GET(request());
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('private, no-store');
     expect(response.headers.get('content-security-policy')).toContain("default-src 'none'");
     const html = await response.text();
-    expect(html).toContain('&lt;/pre&gt;&lt;img');
-    expect(html).toContain('"nextOffset":1');
-    expect(html).toContain('"readyRewards":1');
-    expect(html).not.toMatch(/<img|customer-bearer|secret-extra-detail|not-overlay-data/);
-    expect(network.mock.calls[0]?.[0]).toContain('/reward-wallet?offset=0');
+    expect(html).toMatch(/"scope":"[a-f0-9]{64}","qr":null/);
+    expect(html).not.toMatch(/Private Name|private@email.test|customer-bearer|businesses|points|rewards/);
+    expect(network.mock.calls[0]?.[0]).toContain('/profile');
     expect(network).toHaveBeenCalledTimes(1);
   });
 
   it('rejects an account change before reading and never issues QR after revocation', async () => {
-    network.mockResolvedValueOnce(reply({ businesses: [business], hasMore: false }));
+    network.mockResolvedValueOnce(reply({}));
     const html = await (await GET(request())).text();
     const scope = /"scope":"([a-f0-9]+)"/.exec(html)?.[1] ?? 'missing';
     credentials.mockResolvedValueOnce({ kind: 'rotating', accessToken: 'another-account' });
@@ -91,13 +84,15 @@ describe('Android floating-card read boundary', () => {
   });
 
   it('uses the existing signed QR endpoint on explicit reveal only', async () => {
-    network.mockResolvedValueOnce(reply({ businesses: [business], hasMore: false }));
+    network.mockResolvedValueOnce(reply({}));
     const html = await (await GET(request())).text();
     const scope = /"scope":"([a-f0-9]+)"/.exec(html)?.[1] ?? 'missing';
-    network.mockResolvedValueOnce(reply({ businesses: [business], hasMore: false }));
-    network.mockResolvedValueOnce(reply({ token: 'signed-demo', expiresAt: '2026-12-13T00:00:00.000Z' }));
-    expect(await (await GET(request(true, scope))).text()).toContain('signed-demo');
-    expect(network.mock.calls[2]?.[0]).toContain('/customer-qr');
-    expect(new Headers(network.mock.calls[2]?.[1]?.headers).get('authorization')).toBe('Bearer customer-bearer');
+    network.mockResolvedValueOnce(reply({ token: 'signed-demo', expiresAt: '2026-12-13T00:00:00.000Z', business: 'do-not-project' }));
+    const rendered = await (await GET(request(true, scope))).text();
+    expect(rendered).toContain('signed-demo');
+    expect(rendered).not.toContain('do-not-project');
+    expect(network).toHaveBeenCalledTimes(2);
+    expect(network.mock.calls[1]?.[0]).toContain('/customer-qr');
+    expect(new Headers(network.mock.calls[1]?.[1]?.headers).get('authorization')).toBe('Bearer customer-bearer');
   });
 });

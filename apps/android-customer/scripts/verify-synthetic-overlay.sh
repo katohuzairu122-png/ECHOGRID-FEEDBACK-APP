@@ -69,3 +69,58 @@ if grep -A10 -F " $app}" "$evidence/permission-revoked.txt" | grep -q 'ty=APPLIC
   exit 1
 fi
 echo 'Synthetic bubble and expanded FLAG_SECURE panel verified above Android Home; permission withdrawal removed overlay.'
+
+# Check the same activity entry used by a pinned shortcut while overlay permission is denied.
+adb_e shell am force-stop "$app"
+adb_e shell am start -W -a "$app.OPEN_CARD" -n "$app/.MainActivity"
+dump_standalone() {
+  adb_e shell uiautomator dump /sdcard/standalone-card.xml >/dev/null
+  adb_e pull /sdcard/standalone-card.xml "$evidence/$1.xml" >/dev/null
+}
+assert_card() {
+  python3 - "$evidence/$1.xml" "$2" <<'PY'
+import re, sys
+from xml.etree import ElementTree
+nodes = [n for n in ElementTree.parse(sys.argv[1]).iter('node') if n.get('package') == 'com.tentaship.customerfloat']
+labels = [n.get('text','').strip().casefold() for n in nodes]
+assert not any('points' in t or 'reward' in t or 'business' in t for t in labels), labels
+showing = any(n.get('content-desc') == 'Customer identification QR for the cashier' for n in nodes)
+assert showing == (sys.argv[2] == 'visible'), labels
+for n in nodes:
+    if n.get('clickable') == 'true' and n.get('text','').strip().casefold() == 'display my card':
+        x, y, right, bottom = map(int, re.findall(r'\d+', n.get('bounds')))
+        print((x+right)//2, (y+bottom)//2)
+        break
+else:
+    assert showing, labels
+PY
+}
+dump_standalone shortcut-entry
+assert_card shortcut-entry hidden >/dev/null
+# Debug fixture is a distinct launcher control. The production shortcut never accepts demo or reveal parameters.
+adb_e shell am force-stop "$app"
+adb_e shell am start -W -n "$app/.MainActivity"
+dump_standalone standalone-controls
+read -r demo_x demo_y < <(python3 - "$evidence/standalone-controls.xml" <<'PY'
+import re, sys
+from xml.etree import ElementTree
+for n in ElementTree.parse(sys.argv[1]).iter('node'):
+    if (n.get('package') == 'com.tentaship.customerfloat' and n.get('clickable') == 'true'
+            and n.get('text','').strip().casefold() == 'open synthetic standalone card'):
+        x, y, right, bottom = map(int, re.findall(r'\d+', n.get('bounds')))
+        print((x+right)//2, (y+bottom)//2)
+        break
+else: raise SystemExit('Standalone fixture control not found')
+PY
+)
+adb_e shell input tap "$demo_x" "$demo_y"
+dump_standalone standalone-hidden
+read -r reveal_x reveal_y < <(assert_card standalone-hidden hidden)
+adb_e shell input tap "$reveal_x" "$reveal_y"
+dump_standalone standalone-revealed
+assert_card standalone-revealed visible
+adb_e shell input keyevent KEYCODE_HOME
+adb_e shell am start -W -n "$app/.MainActivity" -f 0x10200000 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER
+dump_standalone standalone-returned
+assert_card standalone-returned hidden >/dev/null
+echo 'Standalone shortcut entry required explicit reveal without overlay permission; backgrounding cleared synthetic QR.'

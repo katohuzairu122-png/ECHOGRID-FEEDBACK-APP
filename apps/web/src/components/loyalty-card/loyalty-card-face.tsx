@@ -109,11 +109,13 @@ export interface LoyaltyCardFaceProps {
   figure?: string | undefined;
   /** Programmes with no per-customer progress (off-peak) render no progress indicator. */
   hideProgress?: boolean | undefined;
+  /** Optional read-only membership details for a cashier scan, not actions or privileges. */
+  details?: ReactNode;
   /** True when this is a sample (the business preview). */
   sample?: boolean | undefined;
 }
 
-export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, qrAction, figure, hideProgress, sample }: LoyaltyCardFaceProps) {
+export function LoyaltyCardFace({ design, state, stamps, threshold, labels, images, qr, qrAction, figure, hideProgress, details, sample }: LoyaltyCardFaceProps) {
   const fraction = threshold > 0 ? Math.min(1, stamps / threshold) : 0;
   const ready = state === 'reward_ready';
   const redeemed = state === 'redeemed';
@@ -134,15 +136,15 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
   );
   const product = images?.product ? <img src={images.product} alt="" className="h-20 w-20 rounded-lg object-cover" data-testid="card-product" /> : null;
   const figureEl = figure ? <p className={`${layout === 'split' || figure.length > 14 ? 'text-xl' : 'text-4xl'} font-bold leading-none`} data-testid="card-figure" dir="auto">{figure}</p> : null;
-  const status = (
+  const status = labels.state ? (
     <p className="w-fit rounded-full px-3 py-1 text-xs font-semibold" style={{ backgroundColor: ready ? design.accentColor : `${design.accentColor}33`, color: ready ? design.backgroundColor : design.textColor }} data-testid="card-state">{labels.state}</p>
-  );
+  ) : null;
   const qrTile = design.showQr && (qr || sample) ? (
     <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-white p-1" data-testid="card-qr" aria-label={labels.qr}>
       {qr ?? <span className="block h-full w-full" style={{ background: 'repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 8px 8px' }} aria-hidden="true" />}
     </div>
   ) : null;
-  const rewardLine = design.showRewardAvailability ? <p className="text-sm" style={{ opacity: 0.92 }} data-testid="card-reward">{labels.reward}</p> : null;
+  const rewardLine = design.showRewardAvailability && labels.reward ? <p className="text-sm" style={{ opacity: 0.92 }} data-testid="card-reward">{labels.reward}</p> : null;
   const foot = (
     <div className="flex items-end justify-between gap-3">
       <p className="flex items-center gap-1 text-[10px] opacity-70"><LogoMark size={12} className="shrink-0" />{labels.poweredBy}</p>
@@ -175,10 +177,13 @@ export function LoyaltyCardFace({ design, state, stamps, threshold, labels, imag
       className="relative flex w-full max-w-md flex-col gap-3 overflow-hidden rounded-2xl p-5 shadow-sm"
       style={{ backgroundColor: design.backgroundColor, color: design.textColor, ...FONT[design.typography], ...(images?.background ? { backgroundImage: `url("${images.background.replace(/"/g, '%22')}")`, backgroundSize: 'cover' } : {}), ...(ready ? { boxShadow: `0 0 0 3px ${design.accentColor}` } : {}) }}
       data-testid="loyalty-card-face" data-layout={layout} data-state={state} data-typography={design.typography}
-      role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(fraction * 100)} aria-valuetext={`${labels.count}. ${labels.state}`} aria-label={design.programmeName}
+      {...(details ? { role: 'group' } : {
+        role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100,
+        'aria-valuenow': Math.round(fraction * 100), 'aria-valuetext': `${labels.count}. ${labels.state}`,
+      })} aria-label={design.programmeName}
     >
       {body}
-      <p className="text-xs" style={{ opacity: 0.9 }} data-testid="card-count">{labels.count}</p>
+      {details ?? <p className="text-xs" style={{ opacity: 0.9 }} data-testid="card-count">{labels.count}</p>}
       {design.termsText ? <p className="text-[11px] leading-4" style={{ opacity: 0.75 }} data-testid="card-terms" dir="auto">{design.termsText}</p> : null}
     </div>
   );

@@ -467,3 +467,8 @@ Directive: verify the latest remote commit and hosted CI, confirm WEB-02/03/04 a
 ### CUSTOMER-FLOAT-ANDROID-01 — Native Android floating customer card
 
 Owner authorized isolated development and emulator testing on 2026-12-11. Baseline `e8edcf7`: installable web app, no Android wrapper. A standalone native Android companion reuses first-party rotating customer sessions, wallet and signed identity QR. Scope: opt-in overlay, minimize/move/stop, business and reward status, explicit QR reveal, screen-lock and permission cleanup, no customer transaction authority. Track implementation, host gate, Android checks and release readiness independently. No merge, deployment, shared migration, activation or publication authorized.
+
+
+#### CUSTOMER-FLOAT-ANDROID-01 follow-up — Universal customer card at the counter (2026-12-12)
+
+Owner approved a QR-only presentation: the optional Android bubble and standalone home-screen entry both require explicit reveal of the same Tentaship customer identity. No merchant chooser, balance, or reward status on either native entry. The authorized cashier’s own business/branch determines the scanned membership; show only that business’s read-only card with its published design or default and its reward status. Keep points and redemption in their existing authorized cashier controls and never enroll by scanning alone. Retain the existing off-by-default Android control and existing feature/authorization gates. Separate synthetic emulator evidence from signed-in physical acceptance; no merge, deployment, activation, or publication.

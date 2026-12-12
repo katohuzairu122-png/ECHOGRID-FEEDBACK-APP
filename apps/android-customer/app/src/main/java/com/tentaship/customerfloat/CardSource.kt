@@ -38,11 +38,10 @@ internal fun secureWebView(view: WebView) {
     CookieManager.getInstance().setAcceptThirdPartyCookies(view, false)
 }
 
-internal data class Business(val id: String, val name: String?, val points: Long, val ready: Int)
 internal data class CustomerQr(val value: String, val expiresAt: Instant)
-internal data class CardPage(val scope: String, val businesses: List<Business>, val nextOffset: Int?, val qr: CustomerQr?)
+internal data class CardRead(val scope: String, val qr: CustomerQr?)
 internal interface CardSource {
-    fun read(offset: Int, qr: Boolean, scope: String?, done: (CardPage?) -> Unit)
+    fun read(qr: Boolean, scope: String?, done: (CardRead?) -> Unit)
     fun close()
 }
 
@@ -52,16 +51,15 @@ internal class SessionCardSource(private val context: Context, private val nonce
     private var timeout: Runnable? = null
     private var generation = 0L
 
-    override fun read(offset: Int, qr: Boolean, scope: String?, done: (CardPage?) -> Unit) {
+    override fun read(qr: Boolean, scope: String?, done: (CardRead?) -> Unit) {
         close()
         val epoch = generation
         val url = officialOrigin.buildUpon().path(CARD_PATH)
-            .appendQueryParameter("offset", offset.toString())
             .appendQueryParameter("qr", if (qr) "1" else "0").build().toString()
         val view = WebView(context)
         browser = view
         secureWebView(view)
-        fun finish(page: CardPage?) {
+        fun finish(page: CardRead?) {
             if (generation != epoch) return
             close()
             done(page)
@@ -85,7 +83,7 @@ internal class SessionCardSource(private val context: Context, private val nonce
                     finish(runCatching {
                         val content = JSONTokener(encoded).nextValue() as String
                         require(content.length <= 24_000)
-                        parseCard(JSONObject(content), scope, offset, qr)
+                        parseCard(JSONObject(content), scope, qr)
                     }.getOrNull())
                 }
             }
@@ -112,20 +110,9 @@ internal class SessionCardSource(private val context: Context, private val nonce
 internal fun newNonce(): String = ByteArray(16).apply { SecureRandom().nextBytes(this) }
     .joinToString("") { "%02x".format(it.toInt() and 255) }
 
-internal fun parseCard(data: JSONObject, expectedScope: String?, offset: Int, wantsQr: Boolean): CardPage {
+internal fun parseCard(data: JSONObject, expectedScope: String?, wantsQr: Boolean): CardRead {
     val scope = data.getString("scope")
     require(scope.matches(Regex("[a-f0-9]{64}")) && (expectedScope == null || expectedScope == scope))
-    val list = data.getJSONArray("businesses")
-    require(list.length() <= 12)
-    val businesses = (0 until list.length()).map {
-        val b = list.getJSONObject(it)
-        val id = b.getString("id")
-        val name = if (b.isNull("name")) null else b.getString("name")
-        require(id.length in 1..64 && (name?.length ?: 0) <= 300)
-        Business(id, name, b.getLong("points"), b.getInt("readyRewards").also { count -> require(count >= 0) })
-    }
-    val next = if (data.isNull("nextOffset")) null else data.getInt("nextOffset")
-    require(next == null || (businesses.isNotEmpty() && next == offset + businesses.size))
     val qr = data.optJSONObject("qr")?.let {
         require(wantsQr)
         val value = it.getString("token")
@@ -133,5 +120,6 @@ internal fun parseCard(data: JSONObject, expectedScope: String?, offset: Int, wa
         require(value.length in 1..2048 && expiry.isAfter(Instant.now()))
         CustomerQr(value, expiry)
     }
-    return CardPage(scope, businesses, next, qr)
+    require(wantsQr == (qr != null))
+    return CardRead(scope, qr)
 }

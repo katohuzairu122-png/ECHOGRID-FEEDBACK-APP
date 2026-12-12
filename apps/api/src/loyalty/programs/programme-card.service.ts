@@ -94,7 +94,7 @@ function rewardIdsOf(view: ProgrammeCardView): string[] {
 const FACE_KEYS = ['programmeName', 'backgroundColor', 'textColor', 'accentColor', 'stampIcon', 'progressStyle', 'layout', 'typography', 'showRewardAvailability', 'showQr', 'termsText'] as const;
 
 /** The programme's published design reduced to the allowlisted visual keys the customer card needs. Asset references are never exposed here. */
-async function publishedFace(db: Db, businessId: string, programId: string): Promise<CardFaceDesign | null> {
+export async function publishedFace(db: Db, businessId: string, programId: string): Promise<CardFaceDesign | null> {
   const [row] = await db.select({ design: loyaltyCardDesigns.design }).from(loyaltyCardDesigns)
     .where(and(eq(loyaltyCardDesigns.businessId, businessId), eq(loyaltyCardDesigns.programId, programId), eq(loyaltyCardDesigns.status, 'published'))).limit(1);
   if (!row) return null;

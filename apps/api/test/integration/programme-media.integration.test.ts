@@ -4,7 +4,7 @@ import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
 import { BusinessService } from '../../src/businesses/business.service';
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
-import { customerProgrammeCard, programmeMediaAsset } from '../../src/loyalty/programs/programme-card.service';
+import { customerProgrammeCard, programmeMediaAsset, publishedFace } from '../../src/loyalty/programs/programme-card.service';
 import { appDbOf } from '../helpers/runtime-db';
 
 /** OD-37: customer delivery of the published design's images resolves from the business's own ready assets only (disposable PostgreSQL). Synthetic data. */
@@ -49,6 +49,13 @@ describe.skipIf(!process.env.DATABASE_URL)('programme media resolution (integrat
     const card = await customerProgrammeCard(db, { customerId, businessId });
     expect(card.imageSlots).toEqual(['logo']);
     expect(JSON.stringify(card)).not.toContain(own);
+  });
+  it('projects only the published appearance for the authorized business and never the asset identifiers', async () => {
+    await admin.query(`insert into loyalty_card_designs (business_id, program_id, version, status, design) values ($1,$2,2,'draft',$3)`,
+      [businessId, programId, JSON.stringify({ programmeName: 'Unpublished look' })]);
+    const face = await publishedFace(db, businessId, programId);
+    expect(face).toEqual({ programmeName: 'x', layout: 'classic', typography: 'sans' });
+    expect(await publishedFace(db, otherBusinessId, programId)).toBeNull();
   });
   it('a removed asset disappears from the card and the route', async () => {
     await admin.query(`update business_assets set status='removed', removed_at=now() where id=$1`, [own]);
