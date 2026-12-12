@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Tentaship Floating Card</string>
+    <string name="title">Floating loyalty card</string>
+    <string name="description">Keep a small Tentaship bubble above eligible apps. Open it to see your loyalty points and customer QR. You can stop it at any time.</string>
+    <string name="enable">Enable floating card</string>
+    <string name="stop">Stop floating card</string>
+    <string name="disconnect">Disconnect this app</string>
+    <string name="permission_needed">Allow Tentaship to display over other apps, then tap Enable again.</string>
+    <string name="notification_needed">Allow notifications so you can stop the floating card from the notification.</string>
+    <string name="screen_unavailable">The floating card is unavailable. Check your connection or sign in again.</string>
+    <string name="signed_out">Sign in again to see your card.</string>
+    <string name="channel_name">Floating card</string>
+    <string name="notification_body">Floating card is on</string>
+    <string name="bubble_label">Open Tentaship loyalty card</string>
+    <string name="minimize">Minimize</string>
+    <string name="move">Move</string>
+    <string name="close">Close</string>
+    <string name="loading">Checking your loyalty cards…</string>
+    <string name="empty">No enrolled businesses on this page.</string>
+    <string name="first_page">First page</string>
+    <string name="next_page">More businesses</string>
+    <string name="business">Loyalty business</string>
+    <string name="points">%1\$s points</string>
+    <plurals name="rewards"><item quantity="one">%d reward ready</item><item quantity="other">%d rewards ready</item></plurals>
+    <string name="show_qr">Show customer QR</string>
+    <string name="hide_qr">Hide customer QR</string>
+    <string name="qr_label">Customer identification QR for the cashier</string>
+    <string name="qr_unavailable">Customer QR unavailable</string>
+</resources>
