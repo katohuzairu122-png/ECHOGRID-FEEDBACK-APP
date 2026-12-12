@@ -10,7 +10,6 @@ import { AppError } from '../lib/errors';
 import { CommunityScreeningService } from './community-screening.service';
 import { computeContentDigest, normalizeOfficialContent, NetworkContentError, type NetworkContentInput } from './network-post';
 
-type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 type Queryable = Pick<Database, 'execute'>;
 
 export type PublishDirectOutcome =

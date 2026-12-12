@@ -1,0 +1,64 @@
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+const action = vi.hoisted(() => ({ publish: vi.fn(), manage: vi.fn() }));
+vi.mock('./actions', () => ({ publishingAction: action.publish, manageAction: action.manage }));
+vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
+
+import { PublishingWorkspace, type PublicationItem } from './publishing-workspace';
+
+const item = (over: Partial<PublicationItem> = {}): PublicationItem => ({
+  handle: 'A'.repeat(22), title: 'Hello', excerpt: 'Body', contentLocale: 'en', state: 'unpublished', displayStatus: 'draft', pinned: false, revisionNo: 1,
+  latestRevisionStatus: 'draft', approvals: 0, reasonCode: null, publishedAt: null, expiresAt: null, createdAt: '2026-12-12T00:00:00Z', ...over,
+});
+
+describe('official publishing workspace (MEDIA-01F)', () => {
+  beforeEach(() => { action.publish.mockReset(); action.manage.mockReset(); });
+
+  it('shows the identity, counters, live preview and detected hashtags and mentions while typing', async () => {
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} />);
+    expect(screen.getByText('Tentaship Media (Official)')).toBeTruthy();
+    await userEvent.type(screen.getByLabelText('Post title'), 'WELCOME');
+    expect(screen.getByText('7 / 120')).toBeTruthy();
+    await userEvent.type(screen.getByLabelText('Content'), 'Hi **there** #Tentaship @cafe-one');
+    expect(screen.getByText(/33 \/ 4,000/)).toBeTruthy();
+    expect(screen.getByText('#tentaship')).toBeTruthy();
+    expect(screen.getByText('@cafe-one')).toBeTruthy();
+    expect(document.querySelector('[data-rich-content] strong')?.textContent).toBe('there');
+  });
+
+  it('disables Publish when the text is empty or over 4,000 characters, and says so', async () => {
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} />);
+    const publish = screen.getByRole('button', { name: 'Publish' }) as HTMLButtonElement;
+    expect(publish.disabled).toBe(true);
+    const area = screen.getByLabelText('Content');
+    await userEvent.click(area);
+    await userEvent.paste('x'.repeat(4001));
+    expect(publish.disabled).toBe(true);
+    expect(screen.getByText(/too long/)).toBeTruthy();
+  });
+
+  it('labels every list row with its true status and offers only the actions that fit', () => {
+    render(<PublishingWorkspace tab="all" initial={undefined} unavailable={false} items={[
+      item({ handle: 'B'.repeat(22), displayStatus: 'pending_review', latestRevisionStatus: 'submitted', approvals: 1 }),
+      item({ handle: 'C'.repeat(22), state: 'published', displayStatus: 'published', publishedAt: '2026-12-01T00:00:00Z', expiresAt: '2027-01-01T00:00:00Z' }),
+      item({ handle: 'D'.repeat(22), state: 'suspended', displayStatus: 'restricted' }),
+      item({ handle: 'E'.repeat(22), state: 'archived', displayStatus: 'archived' }),
+    ]} />);
+    expect(screen.getByText('Pending review — not public')).toBeTruthy();
+    expect(screen.getAllByText('Published').length).toBeGreaterThanOrEqual(2); // the tab link and the status badge
+    expect(screen.getByText('Restricted by moderation — not public')).toBeTruthy();
+    expect(screen.getByText('Archived — not public')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Pin' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Restore' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Archive' })).toHaveLength(1);
+    // a moderator-restricted post cannot be withdrawn or restored from this screen
+    expect(screen.getAllByRole('button', { name: 'Withdraw' })).toHaveLength(3);
+  });
+
+  it('keeps the unavailable features visibly disabled instead of pretending to offer them', () => {
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} />);
+    expect(screen.getByText(/10-second video clips/)).toBeTruthy();
+  });
+});

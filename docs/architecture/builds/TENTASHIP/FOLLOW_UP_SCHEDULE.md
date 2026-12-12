@@ -514,3 +514,20 @@ Reconciliation (existing capability validated and extended, nothing rebuilt):
 | BP-I18N | 12-locale offline draft translations for the new copy (batch b7a, 81 keys); drafts are not approved translations | implemented, tested (local) |
 | BP-FOLLOWUP-1 | Handle-scoped "already a member" state on `/b/[handle]` (needs a new API) | open, not authorized |
 | BP-FOLLOWUP-2 | Opt-in live browser acceptance spec for Journeys A to E | open, not authorized |
+
+## MEDIA-01 / MEDIA-01-UNIFIED — Unified publishing and content governance (Owner directives 2026-12-12; development only)
+
+Architecture amendment: `MEDIA_01_UNIFIED_PUBLISHING_AMENDMENT.md`. Branch `claude/media-01`. Owner authorization: development only; no merge, shared migration, production deployment, production data change or feature activation. Acceptance fixture "WELCOME TO TENTASHIP" is used in disposable test databases only and is never published to production.
+
+| ID | Design or requirement | Status |
+|---|---|---|
+| MEDIA-01-0 | Reconciliation of main, open PRs, NETWORK-01, Community screening, RBAC, triggers, controls and migration journal | implemented (recorded in the amendment) |
+| MEDIA-01A | Official direct publication: permission `network:publish_direct`, screening-gated, append-only evidence, narrow trigger amendment (migration 0162), edit, withdraw, archive, restore, pin, history | implemented, tested (unit and PostgreSQL integration, local) |
+| MEDIA-01B/E | Hashtags (Unicode, normalised, limited) and controlled business mentions, official posts | implemented, tested (local) |
+| MEDIA-01C/D | Structured content format, safe renderer, 4,000-character limit across editor, API, validator and database | implemented, tested (local) |
+| MEDIA-01F/K | Official publishing workspace: composer, preview, honest status, lists by status | implemented, tested (component and unit, local) |
+| MEDIA-01-DESIGN | Owner mobile Create Post mock-up (Post as, category, title 0/120, toolbar editor 0/4,000, media, hashtag and mention chips, audience, schedule, guidelines, Save Draft, Publish). Implemented parts listed in the amendment section 7; media, scheduling, audience targeting and category are designed and shown as switched off | partly implemented; remainder open, not authorised |
+| MEDIA-01-VIDEO | Owner constraint: videos are **10-second clips only**; video is a separately controlled capability and is not built | recorded; open, not authorised (cost decision) |
+| MEDIA-01-UNIFIED-GROUP2 | Business publishing extension (hashtags, categories, delegated roles) | open, not authorised (MEDIA-02) |
+| MEDIA-01-UNIFIED-CUSTOMER | Customer risk-based direct publication | open, not authorised (MEDIA-03) |
+| MEDIA-01-UNIFIED-MODERATION | Automated rescreening and proportionate enforcement for official content beyond existing report, suspend and appeal services | open, not authorised |

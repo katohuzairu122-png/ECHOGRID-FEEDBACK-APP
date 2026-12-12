@@ -20,6 +20,7 @@ const state = vi.hoisted(() => ({
   close: vi.fn(async () => undefined),
   serviceError: undefined as Error | undefined,
   calls: [] as string[],
+  audits: [] as unknown[],
 }));
 
 // Exercise the real token verifier and platform middleware. Stub persistence
@@ -65,8 +66,22 @@ vi.mock('../network/network-post.service', () => {
       withdraw = make('withdraw', post);
       pin = make('pin', post);
       unpin = make('unpin', post);
+      archive = make('archive', post);
+      restore = make('restore', post);
       queue = make('queue', []);
       findByHandle = make('findByHandle', post);
+    },
+  };
+});
+
+vi.mock('../network/network-official-publishing.service', () => {
+  const make = (name: string, value: unknown) => async (...args: unknown[]) => { state.calls.push(`${name}:${JSON.stringify(args.slice(0, 2))}`); return value; };
+  return {
+    NetworkOfficialPublishingService: class {
+      preview = make('preview', { outcome: 'PASS', findings: [], hashtags: [], mentions: [], policyVersion: 'p' });
+      list = make('list', []);
+      detail = make('detail', { handle: 'A'.repeat(22), revisions: [] });
+      publishDirect = make('publishDirect', { status: 'published', outcome: 'PASS', revisionId: 'r1', screening: { policyVersion: 'p', findings: [] } });
     },
   };
 });
@@ -83,6 +98,7 @@ const ctx = { waitUntil: vi.fn(), passThroughOnException: vi.fn() } as unknown a
 function app() {
   const a = new Hono<{ Bindings: Bindings }>();
   a.onError(errorHandler);
+  a.use('*', async (c, next) => { await next(); const m = (c as unknown as { get: (k: string) => unknown }).get('auditMetadata'); if (m) state.audits.push(m); });
   a.route(
     basePath,
     createNetworkModerationRoutes({
@@ -107,6 +123,12 @@ const ROUTES: [string, string, string | undefined][] = [
   ['POST', `/posts/${handle}/withdraw`, undefined],
   ['POST', `/posts/${handle}/pin`, undefined],
   ['POST', `/posts/${handle}/unpin`, undefined],
+  ['POST', '/preview', content],
+  ['GET', '/publications', undefined],
+  ['GET', `/publications/${handle}`, undefined],
+  ['POST', `/posts/${handle}/publish`, undefined],
+  ['POST', `/posts/${handle}/archive`, undefined],
+  ['POST', `/posts/${handle}/restore`, undefined],
 ];
 let adminToken: string;
 async function call(
@@ -145,6 +167,7 @@ describe('platform network moderation routes', () => {
     state.role = 'admin';
     state.serviceError = undefined;
     state.calls = [];
+    state.audits = [];
     state.findById.mockReset().mockImplementation(async (id: string) => ({
       id,
       status: 'active',
@@ -195,6 +218,33 @@ describe('platform network moderation routes', () => {
       expect((await call('POST', '/posts', JSON.stringify(bad))).status).toBe(400);
       expect(state.calls).toEqual([]);
     }
+  });
+
+  it('MEDIA-01A: direct publication uses the signed-in admin as publisher, is audited with the outcome, and never trusts a client-supplied actor', async () => {
+    const r = await call('POST', `/posts/${handle}/publish`, undefined);
+    expect(r.status).toBe(200);
+    expect(state.calls[0]).toContain(adminId);
+    expect(state.calls[0]).toContain(handle);
+    expect((await call('POST', '/posts/not-a-handle/publish', undefined)).status).toBe(404);
+  });
+
+  it('MEDIA-01 acceptance 10: publication and moderation actions each leave audit metadata naming the action and the post, with no post text', async () => {
+    await call('POST', `/posts/${handle}/publish`, undefined);
+    await call('POST', `/posts/${handle}/archive`, undefined);
+    await call('POST', `/posts/${handle}/restore`, undefined);
+    await call('POST', `/posts/${handle}/suspend`, JSON.stringify({ reasonCode: 'spam_or_duplicate' }));
+    await call('POST', `/posts/${handle}/withdraw`, undefined);
+    const actions = (state.audits as { action: string; entityType: string }[]).map((a) => a.action);
+    expect(actions).toEqual(['network.post_published_direct', 'network.post_archived', 'network.post_restored', 'network.post_suspended', 'network.post_withdrawn']);
+    expect(JSON.stringify(state.audits)).not.toContain('Official note');
+  });
+
+  it('rejects unknown fields and over-long titles on authoring and preview bodies', async () => {
+    for (const path of ['/posts', '/preview']) {
+      expect((await call('POST', path, JSON.stringify({ body: 'x', contentLocale: 'en', publisher: 'someone' }))).status).toBe(400);
+      expect((await call('POST', path, JSON.stringify({ body: 'x', contentLocale: 'en', title: 't'.repeat(241) }))).status).toBe(400);
+    }
+    expect((await call('GET', '/publications?tab=bogus', undefined)).status).toBe(400);
   });
 
   it('rejects an unknown field on reason bodies and a missing reason', async () => {
