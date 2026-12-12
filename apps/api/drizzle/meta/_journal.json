@@ -1149,6 +1149,13 @@
       "when": 1797089714787,
       "tag": "0163_media_01_rbac_owner_delegation",
       "breakpoints": true
+    },
+    {
+      "idx": 164,
+      "version": "7",
+      "when": 1797092003099,
+      "tag": "0164_media_02e_customer_direct_publication",
+      "breakpoints": true
     }
   ]
 }

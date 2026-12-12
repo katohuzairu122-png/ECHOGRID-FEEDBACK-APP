@@ -414,6 +414,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
+    "community_customer_publications": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "MEDIA-02E: append-only evidence of a screened customer direct publication (finding codes and a text digest, never the text). Behind the default-off COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED control; triggers forbid update, delete and truncate."
+    },
     "community_customer_reshares": {
       "class": "RUNTIME",
       "verbs": ["DELETE", "INSERT", "SELECT"],

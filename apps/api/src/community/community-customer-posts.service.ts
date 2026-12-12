@@ -6,6 +6,8 @@ import { newNetworkHandle, isNetworkReasonCode } from '../network/network-post';
 import { CUSTOMER_POST_KINDS, CUSTOMER_POST_MAX_BODY } from '../db/schema/community-customer-posts';
 import { NETWORK_LOCALES, type NetworkReasonCode } from '../db/schema/network-posts';
 import { emitCommunityNotification } from './community-notifications.service';
+import { evaluateOfficialScreening, type OfficialScreeningResult } from '@echo-grid-feedback/shared-types';
+import { CommunityScreeningService } from '../network/community-screening.service';
 
 type Executor = Pick<Database, 'execute'>;
 const NOT_FOUND = () => new AppError('Not found.', 404, 'COMMUNITY_NOT_FOUND');
@@ -39,10 +41,61 @@ const handleOf = (h: string) => { if (!HANDLE.test(h)) throw NOT_FOUND(); return
  * COM-LIVE-02/03/04: customer-authored posts (AMD-COM-01..03). Pre-moderated: a revision is pending until a platform moderator
  * approves it, and only the approved live revision is ever returned to other customers. Ownership always comes from the session.
  */
-export class CommunityCustomerPostsService {
-  constructor(private readonly db: Executor) {}
+export type CustomerPostOutcome = { handle: string; state: 'pending' | 'published'; outcome?: 'PASS' | 'REVIEW_REQUIRED' };
 
-  async create(customerId: string, input: CreatePostInput): Promise<{ handle: string; state: 'pending' }> {
+export class CommunityCustomerPostsService {
+  /** `direct` is MEDIA-02E and comes only from the server-side control, never from the client. */
+  constructor(private readonly db: Executor, private readonly options: { direct?: boolean } = {}) {}
+
+  /**
+   * MEDIA-02E. The MEDIA-01 screening contract applied to a customer text. CORRECTION_REQUIRED and BLOCKED store nothing and say why; SCREENING_UNAVAILABLE fails safely
+   * (503, nothing stored); REVIEW_REQUIRED keeps the existing moderator queue; PASS may publish. A customer text may not mention businesses (the business association is
+   * the explicit `businessId` field), so any @mention is a correction.
+   */
+  async screen(body: string, locale: string, excludePostId: string | null = null): Promise<OfficialScreeningResult> {
+    let policy;
+    try { policy = await new CommunityScreeningService(this.db as never).activePolicy(); } catch { throw new AppError('Screening is temporarily unavailable.', 503, 'SCREENING_UNAVAILABLE'); }
+    let recent: string[] | undefined;
+    try {
+      const rows = (await this.db.execute(sql`
+        select r.body from community_customer_post_revisions r
+         where r.created_at > now() - interval '14 days' and r.status <> 'superseded' ${excludePostId ? sql`and r.post_id <> ${excludePostId}::uuid` : sql``}
+         order by r.created_at desc limit 200`)).rows as { body: string }[];
+      recent = rows.map((r) => r.body);
+    } catch { recent = undefined; }
+    const result = evaluateOfficialScreening({ body, contentLocale: locale }, { resolvedMentions: [], ...(recent ? { recentBodies: recent } : {}) }, policy);
+    const findings = result.mentions.length > 0 ? [...result.findings.filter((f) => f.code !== 'mention_unknown'), { code: 'mention_not_allowed', severity: 'correction' as const, field: 'body' as const }] : result.findings;
+    const has = (s: string) => findings.some((f) => f.severity === s);
+    const outcome = has('unavailable') ? 'SCREENING_UNAVAILABLE' : has('block') ? 'BLOCKED' : has('correction') ? 'CORRECTION_REQUIRED' : has('review') ? 'REVIEW_REQUIRED' : 'PASS';
+    return { ...result, findings, outcome };
+  }
+
+  private refuse(result: OfficialScreeningResult): never {
+    if (result.outcome === 'SCREENING_UNAVAILABLE') throw new AppError('Screening could not be completed. Nothing was posted; try again.', 503, 'SCREENING_UNAVAILABLE');
+    throw new AppError(result.outcome === 'BLOCKED' ? 'This post cannot be published under the Community rules.' : 'Please correct your post before it can be published.', 422, 'COMMUNITY_POST_SCREENING',
+      { outcome: result.outcome, findings: result.findings.map((f) => ({ code: f.code, field: f.field })) });
+  }
+
+  /** Publishes a freshly written pending revision directly: evidence first (database-checked), then approval, then the post goes live. Any failure leaves it pending for a moderator. */
+  private async publishPending(revisionId: string, postId: string, authorId: string, screening: OfficialScreeningResult): Promise<boolean> {
+    try {
+      const ev = await this.db.execute(sql`
+        insert into community_customer_publications (revision_id, post_id, author_customer_id, content_digest, screening_outcome, policy_version, findings)
+        select r.id, r.post_id, ${authorId}::uuid, encode(sha256(convert_to(r.body || chr(1) || r.content_locale, 'UTF8')), 'hex'), 'PASS', ${screening.policyVersion},
+               ${JSON.stringify(screening.findings.map((f) => f.code))}::jsonb
+          from community_customer_post_revisions r where r.id = ${revisionId}::uuid and r.status = 'pending' returning id`);
+      const evidenceId = (ev.rows[0] as { id: string } | undefined)?.id;
+      if (!evidenceId) return false;
+      await this.db.execute(sql`update community_customer_post_revisions set status = 'superseded' where post_id = ${postId}::uuid and status = 'approved'`);
+      await this.db.execute(sql`update community_customer_post_revisions set status = 'approved', decided_at = now(), decision_basis = 'direct', publication_id = ${evidenceId}::uuid where id = ${revisionId}::uuid`);
+      await this.db.execute(sql`update community_customer_posts set state = 'published', live_revision_id = ${revisionId}::uuid, published_at = coalesce(published_at, now()), state_changed_at = now() where id = ${postId}::uuid`);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async create(customerId: string, input: CreatePostInput): Promise<CustomerPostOutcome> {
     const p = createPostSchema.parse(input);
     // Posting is public presence: it needs an explicit, discoverable Community profile (opt-in), and an active account.
     const prof = await this.db.execute(sql`
@@ -63,32 +116,46 @@ export class CommunityCustomerPostsService {
          where la.customer_id = ${customerId}::uuid and la.business_id = ${p.businessId}::uuid and la.status = 'active' and la.deleted_at is null`);
       if (ok.rows.length === 0) throw new AppError('You can only mention a business you take part in.', 403, 'COMMUNITY_BUSINESS_NOT_ELIGIBLE');
     }
+    const screening = this.options.direct ? await this.screen(p.body, p.contentLocale) : null;
+    if (screening && screening.outcome !== 'PASS' && screening.outcome !== 'REVIEW_REQUIRED') this.refuse(screening);
     const handle = newNetworkHandle();
-    await this.db.execute(sql`
+    const created = await this.db.execute(sql`
       with post as (
         insert into community_customer_posts (handle, author_customer_id, kind, business_id)
-        values (${handle}, ${customerId}::uuid, ${p.kind}, ${p.businessId ?? null}::uuid) returning id)
-      insert into community_customer_post_revisions (post_id, revision_no, body, content_locale)
-      select id, 1, ${p.body}, ${p.contentLocale} from post`);
-    return { handle, state: 'pending' };
+        values (${handle}, ${customerId}::uuid, ${p.kind}, ${p.businessId ?? null}::uuid) returning id),
+      rev as (
+        insert into community_customer_post_revisions (post_id, revision_no, body, content_locale)
+        select id, 1, ${p.body}, ${p.contentLocale} from post returning id, post_id)
+      select id, post_id from rev`);
+    const row = created.rows[0] as { id: string; post_id: string } | undefined;
+    if (screening?.outcome === 'PASS' && row && (await this.publishPending(row.id, row.post_id, customerId, screening))) return { handle, state: 'published', outcome: 'PASS' };
+    return { handle, state: 'pending', ...(screening ? { outcome: 'REVIEW_REQUIRED' as const } : {}) };
   }
 
   /** An edit never changes what is live: it creates a new pending revision (replacing any earlier unreviewed one). */
-  async edit(customerId: string, handle: string, input: z.infer<typeof editPostSchema>): Promise<{ handle: string; state: 'pending_revision' }> {
+  async edit(customerId: string, handle: string, input: z.infer<typeof editPostSchema>): Promise<{ handle: string; state: 'pending_revision' | 'published'; outcome?: 'PASS' | 'REVIEW_REQUIRED' }> {
     const p = editPostSchema.parse(input);
     const h = handleOf(handle);
     const post = await this.db.execute(sql`
       select id, state from community_customer_posts where handle = ${h} and author_customer_id = ${customerId}::uuid for update`);
     const row = post.rows[0] as { id: string; state: string } | undefined;
     if (!row || !['pending', 'published'].includes(row.state)) throw NOT_FOUND();
+    let screening: OfficialScreeningResult | null = null;
+    if (this.options.direct) {
+      const loc = p.contentLocale ?? String(((await this.db.execute(sql`select content_locale from community_customer_post_revisions where post_id = ${row.id}::uuid order by revision_no desc limit 1`)).rows[0] as { content_locale: string }).content_locale);
+      screening = await this.screen(p.body, loc, row.id);
+      if (screening.outcome !== 'PASS' && screening.outcome !== 'REVIEW_REQUIRED') this.refuse(screening);
+    }
     await this.db.execute(sql`
       update community_customer_post_revisions set status = 'superseded' where post_id = ${row.id}::uuid and status = 'pending'`);
-    await this.db.execute(sql`
+    const added = await this.db.execute(sql`
       insert into community_customer_post_revisions (post_id, revision_no, body, content_locale)
       select ${row.id}::uuid, coalesce(max(revision_no), 0) + 1, ${p.body},
              coalesce(${p.contentLocale ?? null}, (select content_locale from community_customer_post_revisions where post_id = ${row.id}::uuid order by revision_no desc limit 1))
-        from community_customer_post_revisions where post_id = ${row.id}::uuid`);
-    return { handle: h, state: 'pending_revision' };
+        from community_customer_post_revisions where post_id = ${row.id}::uuid returning id`);
+    const revId = (added.rows[0] as { id: string } | undefined)?.id;
+    if (screening?.outcome === 'PASS' && revId && (await this.publishPending(revId, row.id, customerId, screening))) return { handle: h, state: 'published', outcome: 'PASS' };
+    return { handle: h, state: 'pending_revision', ...(screening ? { outcome: 'REVIEW_REQUIRED' as const } : {}) };
   }
 
   /** Author deletes their own post: it disappears everywhere at once; revisions stay for moderation evidence until account deletion. */
