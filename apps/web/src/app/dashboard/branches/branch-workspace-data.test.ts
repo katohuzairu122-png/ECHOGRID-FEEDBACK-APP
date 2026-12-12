@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BranchDto } from '@echo-grid-feedback/shared-types';
 import { apiFetch } from '@/lib/api-client';
-import { loadAssignedBranchDirectory, loadBranchActivity, loadBranchAssignments, loadBranchDirectory } from './branch-workspace-data';
+import { loadAssignedBranchDirectory, loadBranchActivity, loadBranchAssignments, loadBranchDirectory, loadDirectoryAssignments, toDirectoryCard } from './branch-workspace-data';
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/api-client', async () => ({ apiFetch: vi.fn(), ApiError: (await import('@/lib/api-error')).ApiError }));
@@ -45,6 +45,19 @@ describe('branch workspace scope and authoritative projections', () => {
     api.mockResolvedValueOnce({ items: [item, { ...item, branchId: null }, { ...item, businessId: 'business-b' }] });
     expect(await loadBranchActivity('business-a', 'branch-a')).toEqual([item]);
     expect(api).toHaveBeenCalledWith('/cashier-activity?branchId=branch-a&limit=8', { businessId: 'business-a', branchId: 'branch-a', cache: 'no-store' });
+  });
+
+  it('loads card assignment sources once and omits internal audit identities from client props', async () => {
+    const raw = { ...branch, createdBy: 'hidden-actor-id', updatedBy: 'other-hidden-id' };
+    const other = { ...branch, id: 'branch-b' };
+    api.mockResolvedValueOnce({ members: [{ userId: 'hidden-actor-id', userFullName: 'Creator', roleName: 'Manager', branchId: 'branch-a' }] });
+    api.mockResolvedValueOnce([]);
+    const data = await loadDirectoryAssignments('business-a', [raw, other], new Set(['team:view', 'cashier:manage']));
+    expect(data['branch-a']).toMatchObject({ creator: 'Creator', managers: ['Creator'], people: 1, cashiers: 0 });
+    expect(data['branch-b']).toMatchObject({ creator: null, managers: [], people: 0, cashiers: 0 });
+    expect(api).toHaveBeenCalledTimes(2);
+    expect(toDirectoryCard(raw)).toEqual(branch);
+    expect(JSON.stringify(data)).not.toContain('hidden-actor-id');
   });
 
   it('does not fetch restricted team or cashier data and never fabricates an historical creator', async () => {

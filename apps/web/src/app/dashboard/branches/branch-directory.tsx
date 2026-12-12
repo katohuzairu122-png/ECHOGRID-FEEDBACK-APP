@@ -19,8 +19,17 @@ export function BranchStatus({ status }: { status: BranchDto['status'] }) {
   </span>;
 }
 
-export function BranchDirectory({ branches, businessName, complete, canManage, canSeeAnalytics }: {
+interface AssignmentSummary {
+  managers: string[] | null;
+  creator: string | null;
+  creatorRecorded: boolean;
+  people: number | null;
+  cashiers: number | null;
+}
+
+export function BranchDirectory({ branches, businessName, complete, canManage, canSeeAnalytics, assignments = {} }: {
   branches: BranchDto[]; businessName: string; complete: boolean; canManage: boolean; canSeeAnalytics: boolean;
+  assignments?: Record<string, AssignmentSummary>;
 }) {
   const t = useTranslations('branches.workspace');
   const fmt = useFormatter();
@@ -64,6 +73,10 @@ export function BranchDirectory({ branches, businessName, complete, canManage, c
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {list.map((branch) => {
           const href = `/dashboard/branches/${encodeURIComponent(branch.id)}`;
+          const assignment = assignments[branch.id];
+          const created = new Date(branch.createdAt);
+          const updated = new Date(branch.updatedAt);
+          const date = (value: Date) => Number.isNaN(value.valueOf()) ? t('notRecorded') : fmt.dateTime(value, { dateStyle: 'medium' });
           return <li key={branch.id}>
             <Card className="h-full overflow-hidden rounded-xl border-neutral-200 shadow-none">
               <CardHeader className="border-b border-neutral-200 bg-brand-50/60">
@@ -80,6 +93,14 @@ export function BranchDirectory({ branches, businessName, complete, canManage, c
                 <dl className="space-y-2 text-sm">
                   <div><dt className="font-medium text-neutral-800">{t('location')}</dt><dd className="text-neutral-600"><bdi>{branchLocation(branch) || t('notConfigured')}</bdi></dd></div>
                   <div><dt className="font-medium text-neutral-800">{t('timezone')}</dt><dd className="text-neutral-600"><bdi>{branch.timezone}</bdi></dd></div>
+                </dl>
+                <dl className="grid grid-cols-2 gap-2 border-t pt-3 text-sm">
+                  <div className="min-w-0"><dt className="font-medium">{t('managers')}</dt><dd className="break-words text-neutral-600">{!assignment?.managers ? t('unavailable') : assignment.managers.length ? assignment.managers.map((manager, i) => <bdi className="block" key={i}>{manager}</bdi>) : t('notAssigned')}</dd></div>
+                  <div className="min-w-0"><dt className="font-medium">{t('creator')}</dt><dd className="break-words text-neutral-600">{assignment?.creator ? <bdi>{assignment.creator}</bdi> : t(!assignment || assignment.creatorRecorded ? 'unavailable' : 'notRecorded')}</dd></div>
+                  <div><dt className="font-medium">{t('created')}</dt><dd className="text-neutral-600">{date(created)}</dd></div>
+                  <div><dt className="font-medium">{t('updated')}</dt><dd className="text-neutral-600">{date(updated)}</dd></div>
+                  {assignment?.people !== null && assignment?.people !== undefined && <div><dt className="font-medium">{t('people')}</dt><dd className="text-neutral-600">{fmt.number(assignment.people)}</dd></div>}
+                  {assignment?.cashiers !== null && assignment?.cashiers !== undefined && <div><dt className="font-medium">{t('cashiers')}</dt><dd className="text-neutral-600">{fmt.number(assignment.cashiers)}</dd></div>}
                 </dl>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link href={href} className={buttonVariants({ variant: 'primary', size: 'sm' })} aria-label={t('manageNamed', { name: branch.name })}>{t('manage')}</Link>

@@ -22,6 +22,17 @@ describe('professional branch directory', () => {
     expect(screen.getByText('No branches match these filters.')).toBeInTheDocument();
   });
 
+  it('renders only the projected management and creator labels for that card', () => {
+    renderWithIntl(<BranchDirectory branches={[north, south]} businessName="Test business" complete canManage canSeeAnalytics={false} assignments={{
+      north: { managers: ['North manager'], creator: 'Recorded creator', creatorRecorded: true, people: 1, cashiers: 0 },
+      south: { managers: [], creator: null, creatorRecorded: false, people: 0, cashiers: 0 },
+    }} />);
+    expect(screen.getAllByText('North manager')).toHaveLength(1);
+    expect(screen.getAllByText('Recorded creator')).toHaveLength(1);
+    expect(screen.getByText('Not assigned')).toBeInTheDocument();
+    expect(screen.getByText('Not recorded')).toBeInTheDocument();
+  });
+
   it('labels bounded totals and only offers analytics if authorized', () => {
     renderWithIntl(<BranchDirectory branches={[north]} businessName="Test business" complete={false} canManage={false} canSeeAnalytics={false} />);
     expect(screen.getByText(/filters below cover these results only/)).toBeInTheDocument();

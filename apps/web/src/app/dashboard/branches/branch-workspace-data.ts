@@ -8,9 +8,9 @@ const PAGE = 100;
 const MAX_PAGES = 5;
 
 export async function loadBranchDirectory(businessId: string) {
-  const rows = new Map<string, BranchDto>();
+  const rows = new Map<string, BranchRecord>();
   for (let page = 0; page < MAX_PAGES; page++) {
-    const batch = await apiFetch<BranchDto[]>(`/branches?limit=${PAGE}&offset=${page * PAGE}`, {
+    const batch = await apiFetch<BranchRecord[]>(`/branches?limit=${PAGE}&offset=${page * PAGE}`, {
       businessId,
       cache: 'no-store',
     });
@@ -25,14 +25,11 @@ export async function loadBranchDirectory(businessId: string) {
 type TeamGrant = { userId: string; userFullName: string; roleName: string; branchId: string | null };
 type Team = { members: TeamGrant[] };
 type BranchAudit = { createdBy?: string | null };
+type BranchRecord = BranchDto & BranchAudit;
 
-export async function loadBranchAssignments(
-  businessId: string,
-  branch: BranchDto & BranchAudit,
-  permissions: ReadonlySet<string>,
-) {
-  // Both existing endpoints remain business-wide and permission-gated. Never project the raw
-  // team payload, business codes or emails into a branch card or into a client component.
+async function loadAssignmentSources(businessId: string, permissions: ReadonlySet<string>) {
+  // The existing endpoints remain business-wide and permission-gated. Never serialize their
+  // raw responses, account credentials or emails into a directory or detail Client Component.
   const [team, cashiers] = await Promise.all([
     permissions.has('team:view')
       ? apiFetch<Team>('/team', { businessId, cache: 'no-store' }).catch(() => null)
@@ -41,6 +38,10 @@ export async function loadBranchAssignments(
       ? apiFetch<CashierAccountDto[]>('/cashier-accounts', { businessId, cache: 'no-store' }).catch(() => null)
       : null,
   ]);
+  return { team, cashiers };
+}
+
+function projectAssignments(branch: BranchRecord, { team, cashiers }: Awaited<ReturnType<typeof loadAssignmentSources>>) {
   const assigned = team?.members.filter((grant) => grant.branchId === branch.id);
   return {
     managers: assigned
@@ -51,6 +52,24 @@ export async function loadBranchAssignments(
     creatorRecorded: Boolean(branch.createdBy),
     cashiers: cashiers ? cashiers.filter((account) => account.status === 'active' && !account.locked && account.branches.some((assignment) => assignment.id === branch.id)).length : null,
   };
+}
+
+export async function loadBranchAssignments(businessId: string, branch: BranchRecord, permissions: ReadonlySet<string>) {
+  return projectAssignments(branch, await loadAssignmentSources(businessId, permissions));
+}
+
+export async function loadDirectoryAssignments(businessId: string, branches: BranchRecord[], permissions: ReadonlySet<string>) {
+  const sources = await loadAssignmentSources(businessId, permissions);
+  return Object.fromEntries(branches.map((branch) => [branch.id, projectAssignments(branch, sources)]));
+}
+
+// The Branch API currently returns audit columns in addition to BranchDto. Keep a strictly
+// selected presentation payload at the React Server Component boundary, even if that API grows.
+export function toDirectoryCard(branch: BranchDto): BranchDto {
+  const { id, businessId, name, slug, addressLine1, addressLine2, city, stateProvince, postalCode, countryCode,
+    timezone, latitude, longitude, status, createdAt, updatedAt } = branch;
+  return { id, businessId, name, slug, addressLine1, addressLine2, city, stateProvince, postalCode, countryCode,
+    timezone, latitude, longitude, status, createdAt, updatedAt };
 }
 
 /**
