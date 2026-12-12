@@ -33,12 +33,18 @@ test('signup, create a business, create a branch, see it listed', async ({ page 
   await page.getByRole('link', { name: 'View branches' }).click();
   await expect(page).toHaveURL('/dashboard/branches');
 
-  await page.getByRole('button', { name: '+ New branch' }).click();
+  await page.getByRole('button', { name: 'Create branch' }).click();
   await page.getByLabel('Name').fill('Main');
+  await page.getByRole('button', { name: 'Review branch details' }).click();
   await page.getByRole('button', { name: 'Create branch' }).click();
   // CASH-D01: an owner is offered the cashier next step; dismiss it to continue with the branch list.
   await page.getByRole('button', { name: 'Not now' }).click();
 
   await expect(page.getByText('Main').first()).toBeVisible();
   await expect(page.getByText('/main')).toBeVisible();
+  await page.getByRole('link', { name: 'Manage branch: Main' }).click();
+  await expect(page.getByRole('heading', { name: 'Main', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'QR codes', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
 });

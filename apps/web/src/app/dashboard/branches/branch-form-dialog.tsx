@@ -27,6 +27,7 @@ interface BranchFormDialogProps {
   branch?: BranchDto;
   /** CASH-D01: offer "create a cashier" after a new branch is created (needs cashier:manage). */
   canManageCashiers?: boolean;
+  professional?: boolean;
   /**
    * A single element, not arbitrary ReactNode -- Base UI's Dialog.Trigger
    * uses a `render` prop (not Radix's asChild) that clones this element and
@@ -37,13 +38,15 @@ interface BranchFormDialogProps {
   trigger: React.ReactElement<Record<string, unknown>>;
 }
 
-export function BranchFormDialog({ branch, trigger, canManageCashiers = false }: BranchFormDialogProps) {
+export function BranchFormDialog({ branch, trigger, canManageCashiers = false, professional = false }: BranchFormDialogProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [review, setReview] = useState(false);
   const action = branch ? updateBranchAction.bind(null, branch.id) : createBranchAction;
   const [state, formAction, pending] = useActionState(action, initialState);
   // i18n & Multi-Currency Block 5.
   const t = useTranslations('branches.form');
+  const w = useTranslations('branches.workspace');
 
   // Controlled inputs (seeded from the branch in edit mode). React 19 resets
   // an uncontrolled `<form action>` once the action resolves -- on a failed
@@ -68,37 +71,40 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
   // explicit flag -- see BranchFormState in lib/actions/branches.ts.
   // CASH-D01: a newly created branch keeps the dialog open on a "next step" panel when the user can manage cashiers.
   const [dismissed, setDismissed] = useState<BranchFormState | null>(null);
-  const nextStep = !branch && canManageCashiers && state.success && state.createdBranchId && dismissed !== state;
+  const nextStep = !branch && (professional || canManageCashiers) && state.success && state.createdBranchId && dismissed !== state;
   useEffect(() => {
     if (state.success) {
       if (!nextStep) setOpen(false);
       router.refresh();
     }
   }, [router, state.success, nextStep]);
+  const needsReview = professional && !branch;
 
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        if (!next) setDismissed(state);
+        if (!next) { setDismissed(state); setReview(false); }
         setOpen(next);
       }}
     >
       <DialogTrigger render={trigger} />
-      <DialogContent>
+      <DialogContent className="max-h-[85dvh] overflow-y-auto">
         {nextStep ? (
           <div className="flex flex-col gap-4" data-testid="branch-next-step">
             <DialogTitle>{t('nextStep.title')}</DialogTitle>
-            <DialogDescription>{t('nextStep.description', { name: state.createdBranchName ?? '' })}</DialogDescription>
+            <DialogDescription>{professional ? w('createdHelp', { name: state.createdBranchName ?? '' }) : t('nextStep.description', { name: state.createdBranchName ?? '' })}</DialogDescription>
             <div className="flex flex-wrap gap-2">
-              <Link
+              {professional && <Link href={`/dashboard/branches/${encodeURIComponent(state.createdBranchId as string)}`} className={buttonVariants({ variant: 'primary' })}>{w('manage')}</Link>}
+              {canManageCashiers && <Link
                 href={`/dashboard/loyalty/cashiers?branch=${encodeURIComponent(state.createdBranchId as string)}`}
                 className={buttonVariants({ variant: 'primary' })}
               >
                 {t('nextStep.createCashier')}
-              </Link>
+              </Link>}
               <Button type="button" variant="outline" onClick={() => {
                   setDismissed(state);
+                  setReview(false);
                   setOpen(false);
                 }}>
                 {t('nextStep.notNow')}
@@ -111,7 +117,12 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
         <DialogDescription>
           {branch ? t('descriptionEdit', { name: branch.name }) : t('descriptionNew')}
         </DialogDescription>
-        <form action={formAction} className="mt-4 flex flex-col gap-4">
+        <form action={formAction} className="mt-4 flex flex-col gap-4" onSubmit={(event) => {
+          if (needsReview && !review) { event.preventDefault(); setReview(true); }
+        }}>
+          <div hidden={needsReview && review}>
+          <div className="flex flex-col gap-4">
+          {needsReview && <h3 className="text-sm font-semibold">{w('identityStep')}</h3>}
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="name">{t('nameLabel')}</Label>
             <Input id="name" name="name" value={values.name} onChange={setField('name')} required />
@@ -122,7 +133,8 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
               <span className="block text-xs text-neutral-500">{t('slugFixedHint')}</span>
             </p>
           )}
-          <div className="grid grid-cols-2 gap-4">
+          {needsReview && <h3 className="border-t pt-3 text-sm font-semibold">{w('location')}</h3>}
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="addressLine1">{t('addressLine1Label')}</Label>
               <Input id="addressLine1" name="addressLine1" value={values.addressLine1} onChange={setField('addressLine1')} />
@@ -132,7 +144,7 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
               <Input id="addressLine2" name="addressLine2" value={values.addressLine2} onChange={setField('addressLine2')} />
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="city">{t('cityLabel')}</Label>
               <Input id="city" name="city" value={values.city} onChange={setField('city')} />
@@ -146,7 +158,7 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
               <Input id="postalCode" name="postalCode" value={values.postalCode} onChange={setField('postalCode')} />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="countryCode">{t('countryCodeLabel')}</Label>
               <Input
@@ -170,6 +182,15 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
               />
             </div>
           </div>
+          </div>
+          </div>
+          {needsReview && review && <section aria-label={w('review')} className="space-y-2 rounded-md border p-4 text-sm">
+            <h3 className="font-semibold">{w('review')}</h3>
+            <p><bdi>{values.name}</bdi></p>
+            <p><bdi>{[values.addressLine1, values.addressLine2, values.city, values.stateProvince, values.postalCode, values.countryCode].filter(Boolean).join(', ') || w('notConfigured')}</bdi></p>
+            <p>{w('timezone')}: <bdi>{values.timezone || 'UTC'}</bdi></p>
+            <p>{w('setupLater')}</p>
+          </section>}
           {state.error && (
             <p role="alert" className="text-sm text-danger">
               {state.error}
@@ -177,8 +198,9 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false }:
           )}
           <div className="flex justify-end gap-2 pt-2">
             <DialogClose render={<Button type="button" variant="ghost" />}>{t('cancel')}</DialogClose>
+            {needsReview && review && <Button type="button" variant="outline" onClick={() => setReview(false)} disabled={pending}>{w('backToForm')}</Button>}
             <Button type="submit" disabled={pending}>
-              {pending ? t('saving') : branch ? t('saveChanges') : t('create')}
+              {pending ? t('saving') : needsReview && !review ? w('review') : branch ? t('saveChanges') : t('create')}
             </Button>
           </div>
         </form>

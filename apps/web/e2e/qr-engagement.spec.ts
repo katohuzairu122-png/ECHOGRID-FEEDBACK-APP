@@ -29,14 +29,15 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Community', exact: true })).toBeVisible();
   await page.goto('/dashboard/overview');
   await page.getByRole('link', { name: 'View branches' }).click();
-  await page.getByRole('button', { name: '+ New branch' }).click();
+  await page.getByRole('button', { name: 'Create branch' }).click();
   await page.getByLabel('Name').fill('Main');
+  await page.getByRole('button', { name: 'Review branch details' }).click();
   await page.getByRole('button', { name: 'Create branch' }).click();
   // CASH-D01: an owner is offered the cashier next step; dismiss it to continue with the branch list.
   await page.getByRole('button', { name: 'Not now' }).click();
   await expect(page.getByText('Main').first()).toBeVisible();
 
-  await page.getByRole('button', { name: 'QR code' }).click();
+  await page.getByRole('button', { name: 'Branch QR codes' }).click();
   const feedbackUrl = (await page.getByText(/\/feedback\//).textContent())?.trim();
   expect(feedbackUrl).toBeTruthy();
   await page.getByRole('button', { name: 'Close' }).click();
