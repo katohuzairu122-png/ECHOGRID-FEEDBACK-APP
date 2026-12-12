@@ -4,7 +4,7 @@ import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
 import { BusinessService } from '../../src/businesses/business.service';
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
-import { customerProgrammeCard, programmeMediaAsset, publishedFace } from '../../src/loyalty/programs/programme-card.service';
+import { customerProgrammeCard, programmeMediaAsset, publishedCashierCardAsset, publishedFace } from '../../src/loyalty/programs/programme-card.service';
 import { appDbOf } from '../helpers/runtime-db';
 
 /** OD-37: customer delivery of the published design's images resolves from the business's own ready assets only (disposable PostgreSQL). Synthetic data. */
@@ -41,6 +41,10 @@ describe.skipIf(!process.env.DATABASE_URL)('programme media resolution (integrat
     expect((await programmeMediaAsset(db, { customerId, businessId, slot: 'logo' }))?.id).toBe(own);
     expect(await programmeMediaAsset(db, { customerId, businessId, slot: 'background' })).toBeNull(); // another business's asset
     expect(await programmeMediaAsset(db, { customerId, businessId, slot: 'product' })).toBeNull(); // not ready
+    expect((await publishedCashierCardAsset(db, businessId, 'logo'))?.id).toBe(own);
+    expect(await publishedCashierCardAsset(db, businessId, 'background')).toBeNull();
+    expect(await publishedCashierCardAsset(db, businessId, 'product')).toBeNull();
+    expect(await publishedCashierCardAsset(db, otherBusinessId, 'logo')).toBeNull();
   });
   it('refuses a customer who is not a member of this business', async () => {
     await expect(programmeMediaAsset(db, { customerId: strangerId, businessId, slot: 'logo' })).rejects.toMatchObject({ code: 'LOYALTY_ACCOUNT_NOT_FOUND' });

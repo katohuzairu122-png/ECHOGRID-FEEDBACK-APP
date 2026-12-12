@@ -34,7 +34,11 @@ import { syncRewardNotifications } from './reward-notifications.service';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
 import { LoyaltyProgramService, resolveActiveProgramme } from './programs/program.service';
 import { isCardDesignsEnabled } from './card-design/card-design-flag';
-import { publishedFace } from './programs/programme-card.service';
+import { publishedCashierCardAsset, publishedFace, readyImageSlots } from './programs/programme-card.service';
+import { isCashierCardMediaSlot } from './programs/programme-media';
+import { isBusinessAssetsEnabled } from '../assets/business-asset-flag';
+import { IMAGE_TYPES } from '../assets/image-validation';
+import { R2AssetStore } from '../assets/r2-asset-store';
 import { listAvailableEntitlements, redeemAccountEntitlement } from './programs/entitlement.service';
 import { moneyScaleFor } from './money-storage';
 import { assertRewardCanChange } from './programs/reward-usage.service';
@@ -92,9 +96,36 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
       const businessId = c.get('businessId');
       const programme = isCardDesignsEnabled(c.env) ? await resolveActiveProgramme(db, businessId) : null;
       const design = programme?.kind === 'programme' ? await publishedFace(db, businessId, programme.programId) : null;
-      return ok(c, { ...result, card: { ...result.card, design, earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt })) } });
+      const imageSlots = design && programme?.kind === 'programme' && c.get('cashier') && isBusinessAssetsEnabled(c.env) && c.env.ASSET_BUCKET
+        ? (await readyImageSlots(db, businessId, programme.programId)).filter(isCashierCardMediaSlot)
+        : [];
+      return ok(c, { ...result, card: { ...result.card, design, imageSlots, earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt })) } });
     }
     return ok(c, result);
+  });
+});
+
+// The customer's signed QR stays in the POST body, never the URL or an image source. No generic asset lookup.
+loyaltyRoutes.post('/actions/resolve-customer/media/:slot', requirePermission('loyalty:serve'), async (c) => {
+  const slot = c.req.param('slot');
+  const bucket = c.env.ASSET_BUCKET;
+  const missing = () => new AppError('Not found.', 404, 'NOT_FOUND');
+  if (!c.get('cashier') || !isCashierCardMediaSlot(slot) || !isCardDesignsEnabled(c.env) || !isBusinessAssetsEnabled(c.env) || !bucket) throw missing();
+  const { customerQrToken } = await parseJsonBody(c.req.raw, z.strictObject({ customerQrToken: z.string().min(1).max(4096) }));
+  const businessId = c.get('businessId');
+  const asset = await withDb(c, async (db) => {
+    const member = await new LoyaltyActionResolver(createRepositories(db), {
+      QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET, QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
+    }).resolveCustomerForStaff({ customerQrToken, businessId, permissions: c.get('permissions'), branchId: c.get('branchId') });
+    if (!member.card || member.membershipStatus !== 'active') return null;
+    return publishedCashierCardAsset(db, businessId, slot);
+  });
+  if (!asset || !(IMAGE_TYPES as readonly string[]).includes(asset.contentType)) throw missing();
+  const object = await new R2AssetStore(bucket).get({ businessId: asset.businessId, assetId: asset.id }).catch(() => null);
+  if (!object || object.checksum !== asset.sha256) throw missing();
+  return c.body(object.bytes as unknown as ArrayBuffer, 200, {
+    'Content-Type': asset.contentType, 'Cache-Control': 'private, no-store',
+    'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; sandbox",
   });
 });
 

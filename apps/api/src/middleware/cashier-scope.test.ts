@@ -41,6 +41,7 @@ const EXPECTED_ALLOWED = [
   'POST /api/v1/loyalty/actions/lookup-customer',
   'POST /api/v1/loyalty/actions/lookup-purchase',
   'POST /api/v1/loyalty/actions/resolve-customer',
+  'POST /api/v1/loyalty/actions/resolve-customer/media/:slot',
   'POST /api/v1/loyalty/redemptions/:code/confirm',
 ].sort();
 
@@ -52,7 +53,7 @@ describe('cashier route allow-list (exact, default deny)', () => {
     ] as const) expect(isCashierRouteAllowed(method, path), `${method} ${path}`).toBe(false);
   });
 
-  it('has exactly the nine counter routes (the onboarding-invite issuer is NOT a cashier function)', () => {
+  it('has exactly the approved counter routes (the onboarding-invite issuer is NOT a cashier function)', () => {
     expect(CASHIER_ALLOWED_ROUTES.map((r) => r.label).sort()).toEqual(
       EXPECTED_ALLOWED.map((s) => s.replace('/api/v1', '')).sort(),
     );
@@ -66,6 +67,18 @@ describe('cashier route allow-list (exact, default deny)', () => {
     expect(isCashierRouteAllowed('POST', '/loyalty/redemptions/CODE1/confirm')).toBe(true);
     expect(isCashierRouteAllowed('GET', '/businesses/me')).toBe(true);
     expect(isCashierRouteAllowed('GET', '/auth/me')).toBe(true);
+  });
+
+  it('allows only POST on the three published cashier design slots, never generic asset retrieval', () => {
+    const prefix = '/loyalty/actions/resolve-customer/media/';
+    for (const slot of ['logo', 'background', 'product']) {
+      expect(isCashierRouteAllowed('POST', prefix + slot)).toBe(true);
+      expect(isCashierRouteAllowed('GET', prefix + slot)).toBe(false);
+    }
+    for (const slot of ['LOGO', 'logo/', 'earned_stamp', 'arbitrary-id', 'logo/extra']) {
+      expect(isCashierRouteAllowed('POST', prefix + slot)).toBe(false);
+    }
+    expect(isCashierRouteAllowed('GET', '/business-assets/anything/content')).toBe(false);
   });
 
   it('refuses a wrong method on a listed path (including HEAD, PUT, PATCH, DELETE, OPTIONS)', () => {
@@ -173,12 +186,12 @@ describe('route introspection: no registered route is reachable by a cashier tok
     expect(routes.some((r) => r.path.startsWith('/api/v1/billing'))).toBe(true);
   });
 
-  it('allows exactly the nine listed routes and nothing else', () => {
+  it('allows exactly the approved routes and nothing else', () => {
     const allowed = routes
       .filter((r) =>
         isCashierRouteAllowed(
           r.method,
-          toApiPath(r.path.replace(/:[A-Za-z0-9_]+(\{[^}]*\})?/g, 'x')) ?? '',
+          toApiPath(r.path.replace('/resolve-customer/media/:slot', '/resolve-customer/media/logo').replace(/:[A-Za-z0-9_]+(\{[^}]*\})?/g, 'x')) ?? '',
         ),
       )
       .map((r) => `${r.method} ${r.path}`);

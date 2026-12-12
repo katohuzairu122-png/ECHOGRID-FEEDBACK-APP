@@ -1,6 +1,7 @@
 'use client';
 
-import { LoyaltyCardFace } from '@/components/loyalty-card/loyalty-card-face';
+import { useEffect, useState } from 'react';
+import { LoyaltyCardFace, type CardFaceImages } from '@/components/loyalty-card/loyalty-card-face';
 import { DEFAULT_CARD_FACE } from '@/components/loyalty-card/default-card-face';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
@@ -12,19 +13,23 @@ import type { StaffCustomerCardDto } from '@/lib/actions/unified-qr';
 export function CustomerCard({
   card,
   cashierPresentation = false,
+  mediaScope,
 }: {
   card: StaffCustomerCardDto;
   cashierPresentation?: boolean;
+  mediaScope?: { token: string; businessId: string; branchId: string | null } | undefined;
 }) {
   const t = useTranslations('loyalty.staff.serve.card');
   const format = useFormatter();
   const programme = useTranslations('loyalty.customer.businessDashboard.programme');
+  const images = useCashierCardImages(cashierPresentation ? card.imageSlots : undefined, mediaScope);
   if (cashierPresentation) {
     const face = card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') };
     return (
       <section aria-label={t('title')} data-testid="customer-card">
         <LoyaltyCardFace
           design={{ ...face, showQr: false }}
+          images={images}
           state="in_progress"
           stamps={0}
           threshold={1}
@@ -119,6 +124,50 @@ export function CustomerCard({
       </div>
     </section>
   );
+}
+
+function useCashierCardImages(
+  slots: StaffCustomerCardDto['imageSlots'],
+  scope: { token: string; businessId: string; branchId: string | null } | undefined,
+): CardFaceImages | undefined {
+  const [loaded, setLoaded] = useState<{ key: string; images: CardFaceImages }>();
+  const token = scope?.token;
+  const businessId = scope?.businessId;
+  const branchId = scope?.branchId ?? null;
+  const requested = (['logo', 'background', 'product'] as const).filter((slot) => slots?.includes(slot)).join(',');
+  const key = JSON.stringify([requested, token, businessId, branchId]);
+  useEffect(() => {
+    if (!token || !businessId || !requested) return;
+    const controller = new AbortController();
+    const urls: string[] = [];
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    void Promise.all((['logo', 'background', 'product'] as const).filter((slot) => requested.split(',').includes(slot)).map(async (slot) => {
+      try {
+        const response = await fetch(`/cashier/card-media/${slot}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin', redirect: 'error', cache: 'no-store', signal: controller.signal,
+          body: JSON.stringify({ customerQrToken: token, businessId, branchId }),
+        });
+        if (!response.ok) return null;
+        const image = await response.blob();
+        if (controller.signal.aborted || !['image/png', 'image/jpeg', 'image/webp'].includes(image.type)) return null;
+        const url = URL.createObjectURL(image);
+        urls.push(url);
+        return [slot, url] as const;
+      } catch {
+        return null; // A missing image never blocks the authorized cashier checkout.
+      }
+    })).then((entries) => {
+      window.clearTimeout(timeout);
+      if (!controller.signal.aborted) setLoaded({ key, images: Object.fromEntries(entries.filter((entry) => entry !== null)) });
+    });
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [requested, token, businessId, branchId, key]);
+  return loaded?.key === key ? loaded.images : undefined;
 }
 
 /** Shown instead of the card when the scanned customer has no active membership at this business. */

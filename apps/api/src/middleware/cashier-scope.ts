@@ -31,6 +31,11 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
   },
   {
     method: 'POST',
+    pattern: /^\/loyalty\/actions\/resolve-customer\/media\/(?:logo|background|product)$/,
+    label: 'POST /loyalty/actions/resolve-customer/media/:slot',
+  },
+  {
+    method: 'POST',
     pattern: /^\/loyalty\/actions\/lookup-customer$/,
     label: 'POST /loyalty/actions/lookup-customer',
   },

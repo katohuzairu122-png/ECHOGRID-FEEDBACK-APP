@@ -31,6 +31,7 @@ export interface StaffCustomerCardDto {
   earnedRewards?: { id: string; name: string; expiresAt: string | null }[];
   /** Published visual settings for the scanning business only. No draft, asset references, or QR. */
   design?: CardFaceDesign | null;
+  imageSlots?: ('logo' | 'background' | 'product')[];
 }
 export interface StaffQrResult {
   customerId: string;
