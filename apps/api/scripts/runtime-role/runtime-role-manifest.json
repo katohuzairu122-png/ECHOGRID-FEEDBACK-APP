@@ -871,6 +871,11 @@
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "network_publishing_delegations": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "reason": "MEDIA-01-RBAC-01: Owner-controlled official-publishing delegations. The API inserts and updates them only through the owner-gated routes; the database guard rejects any writer that is not the verified owner, revocation is terminal, and rows are never deleted or truncated."
+    },
     "network_revision_approvals": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
@@ -1000,6 +1005,11 @@
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],
       "reason": "A8 singleton platform messaging policy (id = 1): read on every new-conversation check and upserted by the admin-only route; no customer data; never deleted so DELETE is not granted"
+    },
+    "platform_owner_designations": {
+      "class": "RUNTIME",
+      "verbs": ["SELECT"],
+      "reason": "MEDIA-01-RBAC-01: the trusted platform-owner identity. Read-only for the API; the owner is designated only by the migrator through the governed runbook, so no request can create or change ownership."
     },
     "privacy_request_transitions": {
       "class": "NO_ACCESS",

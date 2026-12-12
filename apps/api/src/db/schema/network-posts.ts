@@ -134,6 +134,9 @@ export const networkOfficialPublications = pgTable('network_official_publication
   contentDigest: text('content_digest').notNull(),
   screeningOutcome: text('screening_outcome').notNull(),
   policyVersion: text('policy_version').notNull(),
+  /** MEDIA-01-RBAC-01: the authority the publisher held at publication: the verified platform owner or an active Owner delegation. Enforced by the database guard. */
+  authorityBasis: text('authority_basis'),
+  delegationId: uuid('delegation_id').references((): AnyPgColumn => networkPublishingDelegations.id, { onDelete: 'restrict' }),
   /** Stable finding codes only (never post text). */
   findings: jsonb('findings').notNull().default(sql`'[]'::jsonb`),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -142,6 +145,60 @@ export const networkOfficialPublications = pgTable('network_official_publication
   index('network_official_publications_post_idx').on(t.postId, t.createdAt),
   check('network_official_publications_pass_only', sql`${t.screeningOutcome} = 'PASS'`),
   check('network_official_publications_digest_valid', sql`${t.contentDigest} ~ '^[0-9a-f]{64}$'`),
+  check('network_official_publications_authority_valid', sql`${t.authorityBasis} IS NULL OR ${t.authorityBasis} IN ('owner','delegation')`),
+]);
+
+/**
+ * MEDIA-01-RBAC-01. The single trusted source of the platform owner identity. Rows are INSERTED only by the database migrator through the governed
+ * runbook (scripts/ownership/designate-platform-owner.sql); the application's runtime role has SELECT only, so no API call, role or permission can
+ * create, change or transfer ownership. Never derived from an e-mail address, an environment value, a profile field or a client-supplied identifier.
+ * Append-only except for ending a designation (ended_at/ended_reference). At most one open designation exists.
+ */
+export const platformOwnerDesignations = pgTable('platform_owner_designations', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'restrict' }),
+  designatedAt: timestamp('designated_at', { withTimezone: true }).notNull().defaultNow(),
+  /** The Owner's own reference for the designation (a decision record or ticket); never a credential. */
+  designationReference: text('designation_reference').notNull(),
+  endedAt: timestamp('ended_at', { withTimezone: true }),
+  endedReference: text('ended_reference'),
+}, (t) => [
+  uniqueIndex('platform_owner_one_open_uq').on(sql`(1)`).where(sql`${t.endedAt} IS NULL`),
+  check('platform_owner_reference_valid', sql`char_length(${t.designationReference}) BETWEEN 8 AND 200`),
+  check('platform_owner_end_evidence', sql`(${t.endedAt} IS NULL) = (${t.endedReference} IS NULL)`),
+]);
+
+/**
+ * MEDIA-01-RBAC-01. Explicit, Owner-controlled official-publishing delegations. The platform administrator role alone never confers direct publishing.
+ * `network:delegate_publisher` is never a delegable scope. Revocation is terminal and never deletes history; rows are never deleted.
+ */
+export const networkPublishingDelegations = pgTable('network_publishing_delegations', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  granteeUserId: uuid('grantee_user_id').notNull().references(() => users.id, { onDelete: 'restrict' }),
+  canAuthor: boolean('can_author').notNull().default(false),
+  canPublishDirect: boolean('can_publish_direct').notNull().default(false),
+  canManageOfficial: boolean('can_manage_official').notNull().default(false),
+  canViewAudit: boolean('can_view_audit').notNull().default(false),
+  status: text('status').notNull().default('active'),
+  grantedByUserId: uuid('granted_by_user_id').notNull().references(() => users.id, { onDelete: 'restrict' }),
+  grantedAt: timestamp('granted_at', { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }),
+  /** The Owner who made the latest change; the database guard requires it to be the verified owner. */
+  updatedByUserId: uuid('updated_by_user_id').notNull().references(() => users.id, { onDelete: 'restrict' }),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  suspendedAt: timestamp('suspended_at', { withTimezone: true }),
+  revokedAt: timestamp('revoked_at', { withTimezone: true }),
+  reasonCode: text('reason_code'),
+  auditRef: uuid('audit_ref').notNull().defaultRandom(),
+}, (t) => [
+  uniqueIndex('network_publishing_delegations_open_uq').on(t.granteeUserId).where(sql`${t.status} <> 'revoked'`),
+  index('network_publishing_delegations_status_idx').on(t.status, t.grantedAt),
+  check('network_pub_deleg_status_valid', sql`${t.status} IN ('active','suspended','revoked')`),
+  check('network_pub_deleg_any_scope', sql`${t.canAuthor} OR ${t.canPublishDirect} OR ${t.canManageOfficial} OR ${t.canViewAudit}`),
+  check('network_pub_deleg_publish_needs_author', sql`NOT ${t.canPublishDirect} OR ${t.canAuthor}`),
+  check('network_pub_deleg_expiry_after_grant', sql`${t.expiresAt} IS NULL OR ${t.expiresAt} > ${t.grantedAt}`),
+  check('network_pub_deleg_status_evidence', sql`(${t.status} = 'revoked') = (${t.revokedAt} IS NOT NULL) AND (${t.status} <> 'suspended' OR ${t.suspendedAt} IS NOT NULL)`),
+  check('network_pub_deleg_reason_valid', sql`${t.reasonCode} IS NULL OR ${t.reasonCode} ~ '^[a-z][a-z0-9_]{2,59}$'`),
 ]);
 
 /** One row per distinct approver of a submitted revision. Two are required before a post can be published. */

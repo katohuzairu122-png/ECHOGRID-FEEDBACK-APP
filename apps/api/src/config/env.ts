@@ -307,6 +307,8 @@ export interface Bindings {
   LOYALTY_JOIN_DISCLOSURE_ENABLED?: string | undefined;
   /** NETWORK-01: Network Feed feature flag. Disabled unless exactly "true". Not set in wrangler.toml. */
   NETWORK_FEED_ENABLED?: string;
+  /** MEDIA-01-RBAC-01: official direct publishing for the verified platform owner and Owner-delegated publishers. Disabled unless exactly "true"; independent of NETWORK_FEED_ENABLED. Needs migrations 0162 and 0163. Not set in wrangler.toml; activation is the Owner's decision. */
+  NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED?: string | undefined;
   /** TSH-03: Tentaship Shuffle control. Disabled unless exactly "true" (independent of Badges, Drops and Community). Not set in wrangler.toml. */
   TENTASHIP_SHUFFLE_ENABLED?: string | undefined;
   /** CCP-04: loyalty card-design routes. Disabled unless exactly "true" (independent of every other control). Needs migration 0123. Not set in wrangler.toml. */

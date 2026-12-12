@@ -21,6 +21,8 @@ const state = vi.hoisted(() => ({
   serviceError: undefined as Error | undefined,
   calls: [] as string[],
   audits: [] as unknown[],
+  /** MEDIA-01-RBAC-01: the authority the (mocked) database resolves. Default: the verified owner when the role is admin, otherwise the bare role. */
+  authority: null as null | { isOwner: boolean; delegation: { canAuthor: boolean; canPublishDirect: boolean; canManageOfficial: boolean; canViewAudit: boolean } | null },
 }));
 
 // Exercise the real token verifier and platform middleware. Stub persistence
@@ -28,6 +30,16 @@ const state = vi.hoisted(() => ({
 vi.mock('../db/client', () => ({
   createDb: async () => ({ db: {}, close: state.close }),
 }));
+vi.mock('./network-authority', async (orig) => {
+  const actual = await orig<typeof import('./network-authority')>();
+  return {
+    ...actual,
+    resolveNetworkAuthority: async (_db: unknown, userId: string, role: PlatformRole) => {
+      const a = state.authority ?? { isOwner: role === 'admin', delegation: null };
+      return { userId, isOwner: a.isOwner, delegationId: a.delegation ? 'd1' : null, permissions: actual.permissionsFor(role, a.isOwner, a.delegation) };
+    },
+  };
+});
 vi.mock('../repositories', () => ({
   createRepositories: () => ({ users: { findById: state.findById } }),
 }));
@@ -86,11 +98,18 @@ vi.mock('../network/network-official-publishing.service', () => {
   };
 });
 
+vi.mock('../network/network-publishing-access.service', () => {
+  const d = { id: 'd1', grantee: { userId: 'u2' }, scopes: ['author'], auditRef: 'a1', status: 'active', expiresAt: null };
+  const make = (name: string) => async (...args: unknown[]) => { state.calls.push(`${name}:${JSON.stringify(args.slice(0, 3))}`); return d; };
+  return { NetworkPublishingAccessService: class { list = async () => { state.calls.push('list'); return []; }; grant = make('grant'); modify = make('modify'); suspend = make('suspend'); resume = make('resume'); revoke = make('revoke'); activity = async () => ({ evidence: [], audit: [] }); } };
+});
+
 import { createNetworkModerationRoutes } from './network-moderation.routes';
 
-const env = (flag: string | null) =>
+const env = (flag: string | null, direct: string | null = 'true') =>
   ({
     JWT_ACCESS_SECRET: jwtSecret,
+    ...(direct !== null ? { NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED: direct } : {}),
     PLATFORM_IMPERSONATION_ENABLED: 'true',
     ...(flag !== null ? { NETWORK_FEED_ENABLED: flag } : {}),
   }) as Bindings;
@@ -137,10 +156,12 @@ async function call(
   body: string | undefined,
   {
     flag = 'true',
+    direct = 'true',
     token = adminToken,
     business,
   }: {
     flag?: string | null;
+    direct?: string | null;
     token?: string | null;
     business?: string;
   } = {},
@@ -151,7 +172,7 @@ async function call(
   return app().request(
     basePath + path,
     { method, headers, ...(body ? { body } : {}) },
-    env(flag),
+    env(flag, direct),
     ctx,
   );
 }
@@ -165,6 +186,7 @@ async function expectDenial(response: Response, status: number, code: string) {
 describe('platform network moderation routes', () => {
   beforeEach(async () => {
     state.role = 'admin';
+    state.authority = null;
     state.serviceError = undefined;
     state.calls = [];
     state.audits = [];
@@ -237,6 +259,85 @@ describe('platform network moderation routes', () => {
     const actions = (state.audits as { action: string; entityType: string }[]).map((a) => a.action);
     expect(actions).toEqual(['network.post_published_direct', 'network.post_archived', 'network.post_restored', 'network.post_suspended', 'network.post_withdrawn']);
     expect(JSON.stringify(state.audits)).not.toContain('Official note');
+  });
+
+  describe('MEDIA-01-RBAC-01 (Owner D1): official authority is the verified owner or an explicit delegation, never the administrator role', () => {
+    const delegation = (o: Partial<{ canAuthor: boolean; canPublishDirect: boolean; canManageOfficial: boolean; canViewAudit: boolean }>) =>
+      ({ isOwner: false, delegation: { canAuthor: false, canPublishDirect: false, canManageOfficial: false, canViewAudit: false, ...o } });
+    const uuid = '55555555-5555-4555-8555-555555555555';
+
+    it('SEC-MEDIA-02: an ordinary administrator cannot publish directly, delegate or read the publication audit, but keeps authoring and moderation', async () => {
+      state.authority = { isOwner: false, delegation: null };
+      await expectDenial(await call('POST', `/posts/${handle}/publish`, undefined), 403, 'PLATFORM_PERMISSION_DENIED');
+      await expectDenial(await call('POST', '/access/delegations', JSON.stringify({ email: 'a@b.co', scopes: ['publish_direct'] })), 403, 'PLATFORM_PERMISSION_DENIED');
+      await expectDenial(await call('GET', '/access/delegations', undefined), 403, 'PLATFORM_PERMISSION_DENIED');
+      await expectDenial(await call('GET', '/access/activity', undefined), 403, 'PLATFORM_PERMISSION_DENIED');
+      expect((await call('POST', '/posts', content)).status).toBe(201);
+      expect((await call('GET', '/queue', undefined)).status).toBe(200);
+    });
+
+    it('SEC-MEDIA-03/04: a delegated publisher publishes; an editor drafts and submits but cannot publish', async () => {
+      state.authority = delegation({ canAuthor: true, canPublishDirect: true });
+      expect((await call('POST', `/posts/${handle}/publish`, undefined)).status).toBe(200);
+      state.authority = delegation({ canAuthor: true });
+      state.calls = [];
+      await expectDenial(await call('POST', `/posts/${handle}/publish`, undefined), 403, 'PLATFORM_PERMISSION_DENIED');
+      expect((await call('POST', '/posts', content)).status).toBe(201);
+      expect((await call('POST', `/posts/${handle}/submit`, undefined)).status).toBeLessThan(300);
+    });
+
+    it('SEC-MEDIA-05: moderation alone never publishes (a moderator-only account has no publish authority)', async () => {
+      state.role = 'admin';
+      state.authority = { isOwner: false, delegation: null };
+      expect((await call('POST', `/posts/${handle}/suspend`, JSON.stringify({ reasonCode: 'spam_or_duplicate' }))).status).toBeLessThan(300);
+      state.calls = [];
+      await expectDenial(await call('POST', `/posts/${handle}/publish`, undefined), 403, 'PLATFORM_PERMISSION_DENIED');
+    });
+
+    it('SEC-MEDIA-07: a delegated publisher, even holding every scope, cannot grant, modify or revoke delegations', async () => {
+      state.authority = delegation({ canAuthor: true, canPublishDirect: true, canManageOfficial: true, canViewAudit: true });
+      for (const [m, path, body] of [['GET', '/access/delegations', undefined], ['POST', '/access/delegations', JSON.stringify({ email: 'a@b.co', scopes: ['author'] })], ['PATCH', `/access/delegations/${uuid}`, JSON.stringify({ scopes: ['author'] })], ['POST', `/access/delegations/${uuid}/revoke`, undefined]] as const) {
+        state.calls = [];
+        await expectDenial(await call(m, path, body), 403, 'PLATFORM_PERMISSION_DENIED');
+      }
+    });
+
+    it('SEC-MEDIA-08/19: the owner grants, modifies, suspends, resumes and revokes, each leaving audit metadata with the affected account and no credentials', async () => {
+      state.authority = { isOwner: true, delegation: null };
+      expect((await call('POST', '/access/delegations', JSON.stringify({ email: 'a@b.co', scopes: ['publish_direct'] }))).status).toBe(201);
+      expect((await call('PATCH', `/access/delegations/${uuid}`, JSON.stringify({ scopes: ['author'], expiresAt: '2099-01-01T00:00:00.000Z' }))).status).toBe(200);
+      for (const p of ['suspend', 'resume', 'revoke']) expect((await call('POST', `/access/delegations/${uuid}/${p}`, JSON.stringify({ reasonCode: 'left_team' }))).status).toBe(200);
+      const actions = (state.audits as { action: string; details: { affectedUserId: string } }[]);
+      expect(actions.map((a) => a.action)).toEqual(['network.publishing_delegation_granted', 'network.publishing_delegation_modified', 'network.publishing_delegation_suspended', 'network.publishing_delegation_resumed', 'network.publishing_delegation_revoked']);
+      expect(actions.every((a) => a.details.affectedUserId === 'u2')).toBe(true);
+    });
+
+    it('rejects a client-supplied owner or unknown scopes on delegation bodies, including delegate_publisher itself', async () => {
+      state.authority = { isOwner: true, delegation: null };
+      for (const bad of [{ email: 'a@b.co', scopes: ['delegate_publisher'] }, { email: 'a@b.co', scopes: [] }, { email: 'a@b.co', scopes: ['author'], grantedBy: adminId }, { email: 'nope', scopes: ['author'] }]) {
+        state.calls = [];
+        expect((await call('POST', '/access/delegations', JSON.stringify(bad))).status).toBe(400);
+        expect(state.calls).toEqual([]);
+      }
+    });
+
+    it('SEC-MEDIA-17: with the activation control closed no direct publication occurs, drafts and review submission still work', async () => {
+      state.authority = { isOwner: true, delegation: null };
+      for (const direct of [null, 'false', 'TRUE', '1', ' true']) {
+        state.calls = [];
+        await expectDenial(await call('POST', `/posts/${handle}/publish`, undefined, { direct }), 403, 'OFFICIAL_DIRECT_PUBLISHING_DISABLED');
+      }
+      expect((await call('POST', '/posts', content, { direct: null })).status).toBe(201);
+      expect((await call('POST', `/posts/${handle}/submit`, undefined, { direct: null })).status).toBeLessThan(300);
+    });
+
+    it('SEC-MEDIA-14: an impersonated session never reaches official publishing', async () => {
+      state.authority = { isOwner: true, delegation: null };
+      const { token } = await signImpersonationToken(adminId, supportId, jwtSecret);
+      state.calls = [];
+      expect((await call('POST', `/posts/${handle}/publish`, undefined, { token })).status).toBe(403);
+      expect(state.calls).toEqual([]);
+    });
   });
 
   it('rejects unknown fields and over-long titles on authoring and preview bodies', async () => {

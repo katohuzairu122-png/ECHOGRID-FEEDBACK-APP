@@ -14,6 +14,7 @@ export interface PublicationItem {
   handle: string; title: string | null; excerpt: string; contentLocale: string; state: string; displayStatus: string; pinned: boolean;
   revisionNo: number; latestRevisionStatus: string; approvals: number; reasonCode: string | null; publishedAt: string | null; expiresAt: string | null; createdAt: string;
 }
+export interface PublishingCapabilities { canPublish: boolean; directEnabled: boolean }
 export interface EditorInitial { handle: string; title: string; body: string; locale: string; basedOn: string }
 
 const TABS: Array<[string, string]> = [['all', 'All'], ['drafts', 'Drafts'], ['published', 'Published'], ['pending', 'Pending review'], ['restricted', 'Restricted'], ['rejected', 'Rejected'], ['archived', 'Archived / expired'], ['withdrawn', 'Withdrawn']];
@@ -25,7 +26,8 @@ const STATUS_LABEL: Record<string, string> = {
 const field = 'w-full rounded-md border border-neutral-300 bg-neutral-50 p-2 text-sm text-neutral-900';
 const TOOLS: Array<[FormatKind, string, string]> = [['heading', 'H', 'Heading'], ['bold', 'B', 'Bold'], ['italic', 'I', 'Italic'], ['bullet', '•', 'Bulleted list'], ['numbered', '1.', 'Numbered list'], ['quote', '❝', 'Quotation'], ['link', '🔗', 'Link']];
 
-function Composer({ initial }: { initial: EditorInitial | undefined }) {
+function Composer({ initial, capabilities }: { initial: EditorInitial | undefined; capabilities: PublishingCapabilities }) {
+  const direct = capabilities.canPublish && capabilities.directEnabled;
   const [state, act, pending] = useActionState<PublishingState, FormData>(publishingAction, {});
   const [title, setTitle] = useState(initial?.title ?? '');
   const [body, setBody] = useState(initial?.body ?? '');
@@ -83,6 +85,13 @@ function Composer({ initial }: { initial: EditorInitial | undefined }) {
             <p><span className="font-medium">Mentions ({parsed.mentions.length}/5): </span>{parsed.mentions.map((m) => <Badge key={m} className="mr-1">@{m}</Badge>)}</p>
           </div>
         )}
+        {!direct && (
+          <p role="note" className="rounded-md border border-neutral-300 bg-neutral-100 p-2 text-sm text-neutral-800">
+            {capabilities.canPublish
+              ? 'Official direct publishing is not switched on yet. Your drafts are saved and can be submitted for the independent two-approver review.'
+              : 'Your account holds no official publishing authority. You can draft and submit for the independent two-approver review; only the platform owner, or a publisher the owner has authorized, can publish directly.'}
+          </p>
+        )}
         <fieldset className="space-y-1 text-sm text-neutral-600" disabled>
           <legend className="font-medium text-neutral-900">Not available yet</legend>
           <p>Images and 10-second video clips, scheduling and audience targeting are designed but switched off until the Owner approves them. This post goes to all Feed viewers.</p>
@@ -90,11 +99,14 @@ function Composer({ initial }: { initial: EditorInitial | undefined }) {
         <div className="flex flex-wrap gap-2">
           <Button type="submit" name="operation" value="preview" variant="outline" disabled={pending}>Check content</Button>
           <Button type="submit" name="operation" value="save" variant="outline" disabled={pending}>Save draft</Button>
-          <Button type="submit" name="operation" value="publish" disabled={pending || over || body.trim() === ''}>{pending ? 'Working…' : 'Publish'}</Button>
+          {direct
+            ? <Button type="submit" name="operation" value="publish" disabled={pending || over || body.trim() === ''}>{pending ? 'Working…' : 'Publish'}</Button>
+            : <Button type="submit" name="operation" value="submit" disabled={pending || over || body.trim() === ''}>{pending ? 'Working…' : 'Submit for review'}</Button>}
         </div>
       </form>
       <div role="status" aria-live="polite" className="space-y-2 text-sm">
         {state.error && <p role="alert" className="text-red-600">{state.error}</p>}
+        {state.submitted && <p>Submitted for review at {state.at ? state.at.slice(11, 19) : ''} UTC. It is not public until two other approvers approve it.</p>}
         {state.saved && !state.result && <p>Draft saved{state.at ? ` at ${state.at.slice(11, 19)} UTC` : ''}. It is not public.</p>}
         {verdict && (
           <p className={verdict.tone === 'success' ? 'font-medium text-green-700' : verdict.tone === 'pending' ? 'font-medium text-amber-700' : 'font-medium text-red-700'}>
@@ -147,11 +159,11 @@ function Row({ item }: { item: PublicationItem }) {
   );
 }
 
-export function PublishingWorkspace({ items, tab, initial, unavailable }: { items: PublicationItem[]; tab: string; initial: EditorInitial | undefined; unavailable: boolean }) {
+export function PublishingWorkspace({ items, tab, initial, unavailable, capabilities }: { items: PublicationItem[]; tab: string; initial: EditorInitial | undefined; unavailable: boolean; capabilities: PublishingCapabilities }) {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Official publishing</h1>
-      <Composer key={initial?.handle ?? 'new'} initial={initial} />
+      <Composer key={initial?.handle ?? 'new'} initial={initial} capabilities={capabilities} />
       <section aria-labelledby="pubs-title" className="space-y-3">
         <h2 id="pubs-title" className="text-lg font-semibold">Your publications</h2>
         <nav aria-label="Publication lists" className="flex flex-wrap gap-3 text-sm">

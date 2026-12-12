@@ -1,3 +1,5 @@
+import { resolveNetworkAuthority } from '../platform/network-authority';
+import type { PlatformRole } from '../db/schema/users';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import {
   evaluateOfficialScreening, type OfficialScreeningContext, type OfficialScreeningOutcome, type OfficialScreeningResult, type ScreeningPolicy,
@@ -68,8 +70,14 @@ export class NetworkOfficialPublishingService {
     return evaluateOfficialScreening({ title: input.title, body: input.body, contentLocale: input.contentLocale }, await this.context(db, probe.mentions, excludePostId), policy);
   }
 
-  async publishDirect(handle: string, actorId: string): Promise<PublishDirectOutcome> {
+  async publishDirect(handle: string, actorId: string, role: PlatformRole): Promise<PublishDirectOutcome> {
     return this.db.transaction(async (tx) => {
+      // MEDIA-01-RBAC-01: authority is re-resolved INSIDE the transaction with row locks, so a revocation either commits first (and is seen here) or
+      // waits for this publication to finish; a stale session, token or previously opened form can never publish. A compliant screening never substitutes for this.
+      const authority = await resolveNetworkAuthority(tx as unknown as Parameters<typeof resolveNetworkAuthority>[0], actorId, role, { lock: true });
+      if (!authority.permissions.has('network:publish_direct')) {
+        throw new AppError('Official publishing authority is required.', 403, 'PLATFORM_PERMISSION_DENIED', { requiredPermission: 'network:publish_direct' });
+      }
       const [found] = await tx.select({ id: networkPosts.id }).from(networkPosts).where(eq(networkPosts.handle, handle));
       if (!found) throw notFound();
       const [post] = await tx.select().from(networkPosts).where(eq(networkPosts.id, found.id)).for('update');
@@ -112,6 +120,7 @@ export class NetworkOfficialPublishingService {
       const [evidence] = await tx.insert(networkOfficialPublications).values({
         revisionId: draft.id, postId: post.id, publisherUserId: actorId, contentDigest: draft.contentDigest,
         screeningOutcome: 'PASS', policyVersion: screening.policyVersion, findings: screening.findings.map((f) => f.code),
+        authorityBasis: authority.isOwner ? 'owner' : 'delegation', delegationId: authority.isOwner ? null : authority.delegationId,
       }).returning({ id: networkOfficialPublications.id });
       if (post.liveRevisionId) await tx.update(networkPostRevisions).set({ status: 'superseded' }).where(eq(networkPostRevisions.id, post.liveRevisionId));
       await tx.update(networkPostRevisions).set({ status: 'approved', decidedAt: sql`now()`, decisionBasis: 'official_direct', officialPublicationId: evidence!.id })

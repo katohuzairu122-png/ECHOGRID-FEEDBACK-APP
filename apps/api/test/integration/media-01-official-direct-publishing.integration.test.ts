@@ -33,6 +33,9 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     await client.query("UPDATE network_posts SET state = 'withdrawn' WHERE state IN ('published','suspended','archived')").catch(() => undefined);
     owner = await user('owner', 'admin'); otherAdmin = await user('admin', 'admin'); support = await user('support', 'support');
     approver1 = await user('approver1', 'admin'); approver2 = await user('approver2', 'admin');
+    // MEDIA-01-RBAC-01: the owner is designated by the migrator runbook (this superuser session stands in for it); `otherAdmin` is an ordinary administrator.
+    await client.query("UPDATE platform_owner_designations SET ended_at = now(), ended_reference = 'test-reset' WHERE ended_at IS NULL");
+    await client.query("INSERT INTO platform_owner_designations(user_id, designation_reference) VALUES ($1, 'integration-test-designation')", [owner]);
   });
   afterAll(async () => { await client.end(); await other.end(); });
 
@@ -44,7 +47,7 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     expect(preview.hashtags).toHaveLength(6);
     expect(await visible()).toHaveLength(0); // a draft is never visible
 
-    const result = await publishing.publishDirect(post.handle, owner);
+    const result = await publishing.publishDirect(post.handle, owner, 'admin');
     expect(result.status).toBe('published');
     const [row] = await q('select state, live_revision_id, expires_at > now() as live from network_posts where id=$1', [post.id]);
     expect(row.state).toBe('published'); expect(row.live).toBe(true);
@@ -65,26 +68,26 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
 
   it('duplicate submission is idempotent and concurrent publication publishes exactly once', async () => {
     const { post } = await draft('Concurrent publication check number one.');
-    const results = await Promise.allSettled([publishing.publishDirect(post.handle, owner), publishing2.publishDirect(post.handle, owner)]);
+    const results = await Promise.allSettled([publishing.publishDirect(post.handle, owner, 'admin'), publishing2.publishDirect(post.handle, owner, 'admin')]);
     const statuses = results.map((r) => (r.status === 'fulfilled' ? r.value.status : 'rejected'));
     expect(JSON.stringify(results.map((r) => (r.status === 'rejected' ? String(r.reason) : r.value.status)))).toContain('published');
     expect(statuses.filter((s) => s === 'published')).toHaveLength(1);
     expect(statuses.every((s) => ['published', 'already_published'].includes(s))).toBe(true);
     expect((await q('select count(*)::int n from network_official_publications where post_id=$1', [post.id]))[0].n).toBe(1);
-    expect((await publishing.publishDirect(post.handle, owner)).status).toBe('already_published');
+    expect((await publishing.publishDirect(post.handle, owner, 'admin')).status).toBe('already_published');
   });
 
   it('screening outcomes: correction and block change nothing, review hands off to the two-approver path, unavailable is a 503 never a pass', async () => {
     await expect(draft('Please write to me@example.com today')).rejects.toMatchObject({ code: 'NETWORK_CONTENT_INVALID' }); // personal data is refused already when the draft is saved
     const correction = await draft('Hello @unknown-shop-one');
-    expect((await publishing.publishDirect(correction.post.handle, owner)).status).toBe('draft');
+    expect((await publishing.publishDirect(correction.post.handle, owner, 'admin')).status).toBe('draft');
     const blocked = await draft('We will kill you');
-    const b = await publishing.publishDirect(blocked.post.handle, owner);
+    const b = await publishing.publishDirect(blocked.post.handle, owner, 'admin');
     expect(b).toMatchObject({ status: 'draft', outcome: 'BLOCKED' });
     for (const h of [correction.post.handle, blocked.post.handle]) expect((await q('select state from network_posts where handle=$1', [h]))[0].state).toBe('unpublished');
 
     const review = await draft('Guaranteed returns for every member');
-    const r = await publishing.publishDirect(review.post.handle, owner);
+    const r = await publishing.publishDirect(review.post.handle, owner, 'admin');
     expect(r).toMatchObject({ status: 'pending_review', outcome: 'REVIEW_REQUIRED' });
     expect((await q('select status from network_post_revisions where id=$1', [review.revision.id]))[0].status).toBe('submitted');
     expect(await visible().then((i) => i.some((x) => x.body.startsWith('Guaranteed')))).toBe(false);
@@ -94,17 +97,17 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     expect((await posts.approve(review.revision.id, approver2)).status).toBe('published');
 
     const mention = await draft('Hello @not-a-real-business');
-    expect(await publishing.publishDirect(mention.post.handle, owner)).toMatchObject({ status: 'draft', outcome: 'CORRECTION_REQUIRED' });
+    expect(await publishing.publishDirect(mention.post.handle, owner, 'admin')).toMatchObject({ status: 'draft', outcome: 'CORRECTION_REQUIRED' });
   });
 
   it('an edit publishes as a new revision, supersedes the old one only when it goes live, and a declined edit never replaces live content', async () => {
     const { post, revision } = await draft('Edit lifecycle original text.');
-    await publishing.publishDirect(post.handle, owner);
+    await publishing.publishDirect(post.handle, owner, 'admin');
     await posts.saveDraft(post.id, owner, { body: 'Edit with @unknown-shop-two', contentLocale: 'en' });
-    expect((await publishing.publishDirect(post.handle, owner)).status).toBe('draft');
+    expect((await publishing.publishDirect(post.handle, owner, 'admin')).status).toBe('draft');
     expect((await q('select live_revision_id from network_posts where id=$1', [post.id]))[0].live_revision_id).toBe(revision.id);
     const second = await posts.saveDraft(post.id, owner, { body: 'Edit lifecycle revised text.', contentLocale: 'en' });
-    const out = await publishing.publishDirect(post.handle, owner);
+    const out = await publishing.publishDirect(post.handle, owner, 'admin');
     expect(out.status).toBe('published');
     expect((await q('select status from network_post_revisions where id=$1', [revision.id]))[0].status).toBe('superseded');
     expect((await q('select live_revision_id from network_posts where id=$1', [post.id]))[0].live_revision_id).toBe(second.id);
@@ -112,7 +115,7 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
 
   it('archive, restore, pin, unpin and withdraw keep their guards', async () => {
     const { post } = await draft('Lifecycle management post.');
-    await publishing.publishDirect(post.handle, owner);
+    await publishing.publishDirect(post.handle, owner, 'admin');
     expect((await posts.pin(post.id)).pinned).toBe(true);
     expect((await posts.archive(post.id)).state).toBe('archived');
     expect((await q('select pinned from network_posts where id=$1', [post.id]))[0].pinned).toBe(false);
@@ -128,22 +131,25 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
 
   it('only the author can publish: another admin and a support user are refused by the service and the database', async () => {
     const { post } = await draft('Someone else tries to publish this.');
-    await expect(publishing.publishDirect(post.handle, otherAdmin)).rejects.toMatchObject({ code: 'NETWORK_NOT_FOUND' });
+    await expect(publishing.publishDirect(post.handle, otherAdmin, 'admin')).rejects.toMatchObject({ code: 'PLATFORM_PERMISSION_DENIED' });
     const { post: p2, revision } = await draft('Direct SQL forgery attempt one.');
     await posts.submit(p2.id, owner);
     const forge = (publisher: string, digest = 'x') => client.query(
-      'INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version) VALUES($1,$2,$3,$4,$5,$6)',
-      [revision.id, p2.id, publisher, digest === 'x' ? revision.contentDigest : digest, 'PASS', 'test']);
+      'INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version,authority_basis) VALUES($1,$2,$3,$4,$5,$6,$7)',
+      [revision.id, p2.id, publisher, digest === 'x' ? revision.contentDigest : digest, 'PASS', 'test', 'owner']);
     await expect(forge(otherAdmin)).rejects.toThrow(/only the author/);
     await expect(forge(owner, 'a'.repeat(64))).rejects.toThrow(/must match/);
-    await expect(client.query("INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version) VALUES($1,$2,$3,$4,'REVIEW_REQUIRED','t')", [revision.id, p2.id, owner, revision.contentDigest]))
+    // evidence that names no authority is refused, even for the owner
+    await expect(client.query("INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version) VALUES($1,$2,$3,$4,'PASS','t')", [revision.id, p2.id, owner, revision.contentDigest]))
+      .rejects.toThrow(/must name its authority/);
+    await expect(client.query("INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version,authority_basis) VALUES($1,$2,$3,$4,'REVIEW_REQUIRED','t','owner')", [revision.id, p2.id, owner, revision.contentDigest]))
       .rejects.toThrow(/network_official_publications_pass_only/);
     // a demoted publisher cannot be recorded as a direct publisher
     const demoted = await user('demoted', 'support');
     const { post: p3, revision: r3 } = await posts.createDraft(demoted, { body: 'Demoted author.', contentLocale: 'en' });
     await posts.submit(p3.id, demoted);
-    await expect(client.query('INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version) VALUES($1,$2,$3,$4,$5,$6)',
-      [r3.id, p3.id, demoted, r3.contentDigest, 'PASS', 't'])).rejects.toThrow(/platform admin role/);
+    await expect(client.query("INSERT INTO network_official_publications(revision_id,post_id,publisher_user_id,content_digest,screening_outcome,policy_version,authority_basis) VALUES($1,$2,$3,$4,$5,$6,'owner')",
+      [r3.id, p3.id, demoted, r3.contentDigest, 'PASS', 't'])).rejects.toThrow(/verified platform owner/);
     void support;
   });
 

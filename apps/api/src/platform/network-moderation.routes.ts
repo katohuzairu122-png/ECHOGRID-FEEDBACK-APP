@@ -13,15 +13,17 @@ import { NETWORK_LOCALES } from '../db/schema/network-posts';
 import { NetworkPostService, type NetworkPostRow } from '../network/network-post.service';
 import { CommunityModerationService } from '../network/community-moderation.service';
 import { listNetworkModerationHistory } from '../network/network-moderation-history';
-import { isNetworkFeedEnabled } from '../network/network-flag';
+import { isNetworkFeedEnabled, isOfficialDirectPublishingEnabled } from '../network/network-flag';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
 import { R2AssetStore } from '../assets/r2-asset-store';
-import { requireNetworkPlatformPermission, requireAnyNetworkPlatformPermission } from './network-permissions';
+import { requireNetworkPlatformPermission } from './network-permissions';
+import { networkAuthorityGuard, resolveNetworkAuthority, DELEGABLE_SCOPES, type AuthorityResolver, type NetworkAuthority } from './network-authority';
+import { NetworkPublishingAccessService } from '../network/network-publishing-access.service';
 import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
-type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables };
+type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables & { networkAuthority: NetworkAuthority } };
 
 const contentSchema = z.object({
   title: z.string().max(240).nullish(),
@@ -46,7 +48,7 @@ const present = (post: NetworkPostRow) => ({
  * moderation are separate code-owned permissions; separation of duties (author never approves; two distinct
  * approvers) is enforced in the service and again by database triggers. Audit rows record actor, action and entity.
  */
-export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>) => Promise<{ db: Database; release: () => void }> } = {}) {
+export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>) => Promise<{ db: Database; release: () => void }>; resolveAuthority?: AuthorityResolver } = {}) {
   const routes = new Hono<Env>();
   const open = options.open ?? (async (c: Context<Env>) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -58,6 +60,14 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     await next();
   });
   routes.use('*', authenticate, requirePlatformRole(['support', 'billing', 'admin']));
+
+  // MEDIA-01-RBAC-01 (Owner D1): official authorities are re-resolved from the database on EVERY request (verified owner or an active Owner delegation),
+  // never from the token, the client or the environment, so a revocation applies to the next request of an already authenticated session.
+  const resolveAuthority: AuthorityResolver = options.resolveAuthority ?? (async (c) => {
+    const handle = await open(c);
+    try { return await resolveNetworkAuthority(handle.db as unknown as Parameters<typeof resolveNetworkAuthority>[0], c.get('userId') as string, c.get('platformRole')); } finally { handle.release(); }
+  });
+  const needs = (...permissions: Parameters<typeof networkAuthorityGuard>[1][]) => networkAuthorityGuard(resolveAuthority, ...permissions);
 
   async function run<T>(c: Context<Env>, work: (service: NetworkPostService) => Promise<T>): Promise<T> {
     const handle = await open(c);
@@ -164,7 +174,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     }
   });
 
-  routes.post('/posts', requireNetworkPlatformPermission('network:author'), async (c) => {
+  routes.post('/posts', needs('network:author'), async (c) => {
     const body = await parseJsonBody(c.req.raw, contentSchema);
     return run(c, async (service) => {
       const { post, revision } = await service.createDraft(c.get('userId') as string, body);
@@ -173,7 +183,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     });
   });
 
-  routes.put('/posts/:handle/draft', requireNetworkPlatformPermission('network:author'), async (c) => {
+  routes.put('/posts/:handle/draft', needs('network:author'), async (c) => {
     const body = await parseJsonBody(c.req.raw, contentSchema);
     return run(c, async (service) => {
       const post = await postByHandle(service, c);
@@ -183,7 +193,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     });
   });
 
-  routes.post('/posts/:handle/submit', requireNetworkPlatformPermission('network:author'), async (c) =>
+  routes.post('/posts/:handle/submit', needs('network:author'), async (c) =>
     run(c, async (service) => {
       const post = await postByHandle(service, c);
       const revision = await service.submit(post.id, c.get('userId') as string);
@@ -225,30 +235,32 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   }
   const TABS = ['drafts', 'published', 'pending', 'restricted', 'rejected', 'archived', 'withdrawn', 'all'] as const;
 
-  routes.post('/preview', requireNetworkPlatformPermission('network:author'), async (c) => {
+  routes.post('/preview', needs('network:author'), async (c) => {
     const body = await parseJsonBody(c.req.raw, contentSchema);
     c.header('Cache-Control', 'private, no-store');
     return publishing(c, async (service) => ok(c, await service.preview(c.get('userId') as string, body)));
   });
 
-  routes.get('/publications', requireNetworkPlatformPermission('network:author'), async (c) => {
+  routes.get('/publications', needs('network:author'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const tab = new URL(c.req.url).searchParams.get('tab') ?? 'all';
     if (!(TABS as readonly string[]).includes(tab)) throw new AppError('Unknown list.', 400, 'INVALID_TAB');
     return publishing(c, async (service) => ok(c, { items: await service.list(c.get('userId') as string, tab as (typeof TABS)[number]) }));
   });
 
-  routes.get('/publications/:handle', requireNetworkPlatformPermission('network:author'), async (c) => {
+  routes.get('/publications/:handle', needs('network:author'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const handle = handleOf(c);
     return publishing(c, async (service) => ok(c, await service.detail(c.get('userId') as string, handle)));
   });
 
-  routes.post('/posts/:handle/publish', requireNetworkPlatformPermission('network:publish_direct'), async (c) => {
+  routes.post('/posts/:handle/publish', needs('network:publish_direct'), async (c) => {
+    // Independent activation control (closed by default; deploying never opens it). Checked after authorization, so the answer reveals nothing to the unauthorized.
+    if (!isOfficialDirectPublishingEnabled(c.env)) throw new AppError('Official direct publishing is not enabled. Submit the draft for review instead.', 403, 'OFFICIAL_DIRECT_PUBLISHING_DISABLED');
     const handle = handleOf(c);
     c.header('Cache-Control', 'private, no-store');
     return publishing(c, async (service) => {
-      const result = await service.publishDirect(handle, c.get('userId') as string);
+      const result = await service.publishDirect(handle, c.get('userId') as string, c.get('platformRole'));
       const action = result.status === 'published' ? 'network.post_published_direct' : result.status === 'pending_review' ? 'network.post_submitted_for_review'
         : result.status === 'already_published' ? 'network.post_publish_repeated' : 'network.post_publish_declined';
       audit(c, action, handle, { outcome: result.outcome, revisionId: result.revisionId, ...('screening' in result ? { policyVersion: result.screening.policyVersion, findings: result.screening.findings.map((f) => f.code) } : {}) });
@@ -256,14 +268,14 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     });
   });
 
-  routes.post('/posts/:handle/archive', requireAnyNetworkPlatformPermission('network:publish_direct', 'network:moderate'), async (c) =>
+  routes.post('/posts/:handle/archive', needs('network:manage_official', 'network:moderate'), async (c) =>
     run(c, async (service) => {
       const post = await service.archive((await postByHandle(service, c)).id);
       audit(c, 'network.post_archived', post.id);
       return ok(c, present(post));
     }));
 
-  routes.post('/posts/:handle/restore', requireAnyNetworkPlatformPermission('network:publish_direct', 'network:moderate'), async (c) =>
+  routes.post('/posts/:handle/restore', needs('network:manage_official', 'network:moderate'), async (c) =>
     run(c, async (service) => {
       const post = await service.restore((await postByHandle(service, c)).id);
       audit(c, 'network.post_restored', post.id);
@@ -274,7 +286,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     ['lift', 'network.post_lifted', 'lift'], ['withdraw', 'network.post_withdrawn', 'withdraw'],
     ['pin', 'network.post_pinned', 'pin'], ['unpin', 'network.post_unpinned', 'unpin'],
   ] as const) {
-    routes.post(`/posts/:handle/${path}`, path === 'lift' ? requireNetworkPlatformPermission('network:moderate') : requireAnyNetworkPlatformPermission('network:publish_direct', 'network:moderate'), async (c) =>
+    routes.post(`/posts/:handle/${path}`, path === 'lift' ? needs('network:moderate') : needs('network:manage_official', 'network:moderate'), async (c) =>
       run(c, async (service) => {
         const found = await postByHandle(service, c);
         const post = await service[method](found.id);
@@ -321,6 +333,66 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     } finally {
       release();
     }
+  });
+
+  // ---- MEDIA-01-RBAC-01 Official Media Access. `network:delegate_publisher` exists only for the verified platform owner and is never delegable. ----
+  const scopeList = z.array(z.enum(DELEGABLE_SCOPES)).min(1).max(4);
+  const expiresSchema = z.iso.datetime({ offset: true }).transform((v) => new Date(v)).nullish();
+  const reasonOnly = z.object({ reasonCode: z.string().max(60).nullish() }).strict();
+  const access = async <T>(c: Context<Env>, work: (service: NetworkPublishingAccessService) => Promise<T>): Promise<T> => {
+    const handle = await open(c);
+    try { return await work(new NetworkPublishingAccessService(handle.db)); } finally { handle.release(); }
+  };
+  const idOf = (c: Context<Env>) => {
+    const parsed = z.uuid().safeParse(c.req.param('id'));
+    if (!parsed.success) throw new AppError('Not found.', 404, 'DELEGATION_NOT_FOUND');
+    return parsed.data;
+  };
+  const auditAccess = (c: Context<Env>, action: string, delegation: { id: string; grantee: { userId: string }; scopes: string[]; auditRef: string }, extra?: Record<string, unknown>) =>
+    c.set('auditMetadata', { action, entityType: 'network_publishing_delegation', entityId: delegation.id,
+      details: { affectedUserId: delegation.grantee.userId, scopes: delegation.scopes, auditRef: delegation.auditRef, outcome: 'success', ...extra } });
+
+  routes.get('/access/me', async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    const authority = await resolveAuthority(c);
+    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env) });
+  });
+  routes.get('/access/delegations', needs('network:delegate_publisher'), async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    return access(c, async (service) => ok(c, { items: await service.list() }));
+  });
+  routes.post('/access/delegations', needs('network:delegate_publisher'), async (c) => {
+    const body = await parseJsonBody(c.req.raw, z.object({ email: z.string().email().max(320), scopes: scopeList, expiresAt: expiresSchema }).strict());
+    return access(c, async (service) => {
+      const d = await service.grant(c.get('userId') as string, { email: body.email, scopes: body.scopes, expiresAt: body.expiresAt ?? null });
+      auditAccess(c, 'network.publishing_delegation_granted', d, { expiresAt: d.expiresAt });
+      return ok(c, d, 201);
+    });
+  });
+  routes.patch('/access/delegations/:id', needs('network:delegate_publisher'), async (c) => {
+    const id = idOf(c);
+    const body = await parseJsonBody(c.req.raw, z.object({ scopes: scopeList.optional(), expiresAt: expiresSchema }).strict());
+    return access(c, async (service) => {
+      const d = await service.modify(id, c.get('userId') as string, { ...(body.scopes ? { scopes: body.scopes } : {}), ...(body.expiresAt !== undefined ? { expiresAt: body.expiresAt } : {}) });
+      auditAccess(c, 'network.publishing_delegation_modified', d, { expiresAt: d.expiresAt });
+      return ok(c, d);
+    });
+  });
+  for (const [path, action] of [['suspend', 'network.publishing_delegation_suspended'], ['resume', 'network.publishing_delegation_resumed'], ['revoke', 'network.publishing_delegation_revoked']] as const) {
+    routes.post(`/access/delegations/:id/${path}`, needs('network:delegate_publisher'), async (c) => {
+      const id = idOf(c);
+      const body = await parseJsonBody(c.req.raw, reasonOnly);
+      return access(c, async (service) => {
+        const owner = c.get('userId') as string;
+        const d = path === 'suspend' ? await service.suspend(id, owner, body.reasonCode ?? null) : path === 'resume' ? await service.resume(id, owner) : await service.revoke(id, owner, body.reasonCode ?? null);
+        auditAccess(c, action, d, { reasonCode: body.reasonCode ?? null });
+        return ok(c, d);
+      });
+    });
+  }
+  routes.get('/access/activity', needs('network:view_publication_audit'), async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    return access(c, async (service) => ok(c, await service.activity()));
   });
 
   return routes;

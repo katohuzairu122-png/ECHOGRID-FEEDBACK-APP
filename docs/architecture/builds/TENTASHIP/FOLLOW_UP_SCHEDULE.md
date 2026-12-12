@@ -531,3 +531,16 @@ Architecture amendment: `MEDIA_01_UNIFIED_PUBLISHING_AMENDMENT.md`. Branch `clau
 | MEDIA-01-UNIFIED-GROUP2 | Business publishing extension (hashtags, categories, delegated roles) | open, not authorised (MEDIA-02) |
 | MEDIA-01-UNIFIED-CUSTOMER | Customer risk-based direct publication | open, not authorised (MEDIA-03) |
 | MEDIA-01-UNIFIED-MODERATION | Automated rescreening and proportionate enforcement for official content beyond existing report, suspend and appeal services | open, not authorised |
+
+## MEDIA-01-RBAC-01 - Official publishing authority and delegation governance (Owner directive 2026-12-12; development only)
+
+Owner decision D1 is RESOLVED and mandatory: official direct publishing belongs only to the verified platform owner and explicitly delegated official media publishers; administrator, moderator, support, billing and technical access never confer it.
+
+| Id | Item | Status |
+| --- | --- | --- |
+| MEDIA-01-RBAC-01-A | Authority reconciliation: no trusted owner mechanism existed (gap recorded); admin no longer inherits `network:publish_direct` | implemented, tested (unit and PostgreSQL integration, local) |
+| MEDIA-01-RBAC-01-B | `platform_owner_designations` (migrator-only) and `network_publishing_delegations` (owner-only, terminal revocation, never deleted), migration 0163 | implemented, tested (local clean replay and integration) |
+| MEDIA-01-RBAC-01-C | Per-request and in-transaction authority resolution, evidence bound to an authorized actor, activation control `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED` (closed) | implemented, tested (local, including concurrent revocation) |
+| MEDIA-01-RBAC-01-D | Official Media Access screen (owner-only management, audit reader) and capability-aware publishing workspace | implemented, tested (component, local); signed-in browser acceptance not run |
+| MEDIA-01-RBAC-01-OWNER | Owner designation: run `scripts/ownership/designate-platform-owner.sql` per environment on the Owner's instruction | not performed; Owner action required before anyone can publish directly |
+| MEDIA-01-RBAC-01-E | Hosted CI, signed-in browser acceptance, staging rehearsal | open |
