@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Tingnan ang profile",
   "landing.lp.directory.back": "Bumalik sa home",
   "landing.lp.directory.joinNote": "Hindi ka ine-enrol ng pagkakalista. Para sumali sa loyalty programme ng isang negosyo, i-scan ang sariling QR code ng negosyong iyon at ibigay ang iyong pahintulot.",
-  "landing.lp.directory.walletLink": "Miyembro ka na? Buksan ang iyong wallet"
+  "landing.lp.directory.walletLink": "Miyembro ka na? Buksan ang iyong wallet",
+  "dashboard.publicProfile.required": "Kinakailangan",
+  "dashboard.publicProfile.optional": "Opsyonal",
+  "dashboard.publicProfile.requiredLegend": "Dapat mapunan ang mga field na may markang Kinakailangan bago mo maipadala ang iyong listing para sa pagsusuri. Opsyonal ang lahat ng iba pa.",
+  "dashboard.publicProfile.defaultLanguageNote": "Ang iyong default na wika, na pinili noong binuksan mo ang account. Kinakailangan dito ang pangalan, buod at paglalarawan.",
+  "dashboard.publicProfile.optionalTranslation": "Opsyonal na salin. Iwanang walang laman para ipakita lang ang iyong default na wika.",
+  "dashboard.publicProfile.fieldMissing": "Kinakailangan: punan ito bago ipadala para sa pagsusuri.",
+  "dashboard.publicProfile.fieldMissingSummary": "May kulang na ilang kinakailangang detalye. Naka-highlight ang mga ito sa ibaba."
 }

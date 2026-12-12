@@ -791,7 +791,14 @@
     "previewContact": "Contact",
     "previewWebsite": "Website",
     "previewSocial": "Links",
-    "publishingLink": "See all publishing status"
+    "publishingLink": "See all publishing status",
+    "required": "Required",
+    "optional": "Optional",
+    "requiredLegend": "Fields marked Required must be filled in before you can send your listing for review. Everything else is optional.",
+    "defaultLanguageNote": "Your default language, chosen when you opened your account. Name, summary and description are required here.",
+    "optionalTranslation": "Optional translation. Leave it empty to show your default language only.",
+    "fieldMissing": "Required: fill this in before sending for review.",
+    "fieldMissingSummary": "Some required details are missing. They are highlighted below."
   },
   "verification": {
     "back": "Back to profile",

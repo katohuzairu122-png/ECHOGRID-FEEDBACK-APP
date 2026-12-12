@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Profili görüntüle",
   "landing.lp.directory.back": "Ana sayfaya dön",
   "landing.lp.directory.joinNote": "Listelenmek sizi üye yapmaz. Bir işletmenin sadakat programına katılmak için o işletmenin kendi QR kodunu tarayın ve onay verin.",
-  "landing.lp.directory.walletLink": "Zaten üye misiniz? Cüzdanınızı açın"
+  "landing.lp.directory.walletLink": "Zaten üye misiniz? Cüzdanınızı açın",
+  "dashboard.publicProfile.required": "Zorunlu",
+  "dashboard.publicProfile.optional": "İsteğe bağlı",
+  "dashboard.publicProfile.requiredLegend": "Zorunlu işaretli alanlar doldurulmadan kaydınızı incelemeye gönderemezsiniz. Diğer her şey isteğe bağlıdır.",
+  "dashboard.publicProfile.defaultLanguageNote": "Hesabınızı açarken seçtiğiniz varsayılan diliniz. Burada ad, özet ve açıklama zorunludur.",
+  "dashboard.publicProfile.optionalTranslation": "İsteğe bağlı çeviri. Yalnızca varsayılan dilinizi göstermek için boş bırakın.",
+  "dashboard.publicProfile.fieldMissing": "Zorunlu: incelemeye göndermeden önce doldurun.",
+  "dashboard.publicProfile.fieldMissingSummary": "Bazı zorunlu bilgiler eksik. Aşağıda vurgulandı."
 }

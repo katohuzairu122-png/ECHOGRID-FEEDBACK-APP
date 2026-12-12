@@ -8,6 +8,7 @@ import {
   PROFILE_LOCALES,
   SOCIAL_PLATFORMS,
   WEEKDAYS,
+  type ProfileLocale,
   type PublicProfileContent,
   type PublicProfileLocation,
   type PublicationState,
@@ -29,11 +30,14 @@ export function PublicProfileForm({
   version,
   canSubmit,
   publicationState,
+  defaultLocale,
 }: {
   content: PublicProfileContent;
   version: number;
   canSubmit: boolean;
   publicationState: PublicationState;
+  /** The language chosen when the business account was opened. Its name, summary and description are the required ones. */
+  defaultLocale?: string;
 }) {
   const t = useTranslations('dashboard.publicProfile');
   const [state, formAction, pending] = useActionState(businessPublicProfileAction, initial);
@@ -94,6 +98,24 @@ export function PublicProfileForm({
     return JSON.stringify(body);
   }, [rows, website, locations, days, social, email, phone, publishProgramme]);
 
+  // Required content (the API's submission rules): name, summary and description in the default language, and a city and country for each place.
+  const primary: ProfileLocale = (PROFILE_LOCALES as readonly string[]).includes(defaultLocale ?? 'en') ? ((defaultLocale ?? 'en') as ProfileLocale) : 'en';
+  const orderedLocales = [primary, ...PROFILE_LOCALES.filter((l) => l !== primary)];
+  const [attempted, setAttempted] = useState(false);
+  const missingText = (field: keyof TextRow) => rows[primary]![field].trim() === '';
+  const filledLocations = locations.filter((l) => (l.label ?? '').trim() !== '' || (l.city ?? '').trim() !== '');
+  const placeMissing = (l: PublicProfileLocation, field: 'city' | 'countryCode') => ((l[field] ?? '').trim().length < (field === 'countryCode' ? 2 : 1));
+  const noLocation = filledLocations.length === 0;
+  const anyMissing = missingText('displayName') || missingText('summary') || missingText('description') || noLocation
+    || filledLocations.some((l) => placeMissing(l, 'city') || placeMissing(l, 'countryCode'));
+  const flag = (bad: boolean) => (attempted && bad ? { 'aria-invalid': true, className: 'border-danger ring-1 ring-danger' } : {});
+  const Tag = ({ required }: { required: boolean }) => (
+    <span className={`ms-2 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${required ? 'bg-amber-100 text-amber-900' : 'bg-neutral-100 text-neutral-600'}`} data-testid={required ? 'tag-required' : 'tag-optional'}>
+      {required ? t('required') : t('optional')}
+    </span>
+  );
+  const Missing = ({ show }: { show: boolean }) => (attempted && show ? <p role="alert" className="text-xs font-medium text-danger">{t('fieldMissing')}</p> : null);
+
   const setRow = (locale: string, patch: Partial<TextRow>) => setRows((current) => ({ ...current, [locale]: { ...current[locale]!, ...patch } }));
   const setLocation = (index: number, patch: Partial<PublicProfileLocation>) =>
     setLocations((current) => current.map((l, i) => (i === index ? { ...l, ...patch } : l)));
@@ -103,32 +125,40 @@ export function PublicProfileForm({
       <input type="hidden" name="content" value={payload} />
       <input type="hidden" name="version" value={version} />
 
-      {PROFILE_LOCALES.map((locale) => (
+      <p className="text-sm text-neutral-700" data-testid="required-legend">{t('requiredLegend')}</p>
+      {attempted && anyMissing ? <p role="alert" className="rounded-md border border-danger p-3 text-sm font-medium text-danger">{t('fieldMissingSummary')}</p> : null}
+
+      {orderedLocales.map((locale) => (
         <fieldset key={locale} className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4" lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
-          <legend className="px-1 text-sm font-semibold text-neutral-800">{t(`locales.${locale}`)}</legend>
+          <legend className="px-1 text-sm font-semibold text-neutral-800">{t(`locales.${locale}`)} <Tag required={locale === primary} /></legend>
+          <p className="text-xs text-neutral-600">{locale === primary ? t('defaultLanguageNote') : t('optionalTranslation')}</p>
           <div className="flex flex-col gap-1">
-            <Label htmlFor={`pp-name-${locale}`}>{t('displayName')}</Label>
-            <Input id={`pp-name-${locale}`} value={rows[locale]!.displayName} maxLength={80} onChange={(e) => setRow(locale, { displayName: e.target.value })} />
+            <Label htmlFor={`pp-name-${locale}`}>{t('displayName')}{locale === primary ? <Tag required /> : <Tag required={false} />}</Label>
+            <Input id={`pp-name-${locale}`} {...(locale === primary ? flag(missingText('displayName')) : {})} value={rows[locale]!.displayName} maxLength={80} onChange={(e) => setRow(locale, { displayName: e.target.value })} />
+            {locale === primary ? <Missing show={missingText('displayName')} /> : null}
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor={`pp-summary-${locale}`}>{t('summary')}</Label>
-            <Input id={`pp-summary-${locale}`} value={rows[locale]!.summary} maxLength={160} onChange={(e) => setRow(locale, { summary: e.target.value })} />
+            <Label htmlFor={`pp-summary-${locale}`}>{t('summary')}{locale === primary ? <Tag required /> : <Tag required={false} />}</Label>
+            <Input id={`pp-summary-${locale}`} {...(locale === primary ? flag(missingText('summary')) : {})} value={rows[locale]!.summary} maxLength={160} onChange={(e) => setRow(locale, { summary: e.target.value })} />
+            {locale === primary ? <Missing show={missingText('summary')} /> : null}
           </div>
           <div className="flex flex-col gap-1">
-            <Label htmlFor={`pp-desc-${locale}`}>{t('description')}</Label>
-            <Textarea id={`pp-desc-${locale}`} rows={4} value={rows[locale]!.description} maxLength={1000} onChange={(e) => setRow(locale, { description: e.target.value })} />
+            <Label htmlFor={`pp-desc-${locale}`}>{t('description')}{locale === primary ? <Tag required /> : <Tag required={false} />}</Label>
+            <Textarea id={`pp-desc-${locale}`} {...(locale === primary ? flag(missingText('description')) : {})} rows={4} value={rows[locale]!.description} maxLength={1000} onChange={(e) => setRow(locale, { description: e.target.value })} />
+            {locale === primary ? <Missing show={missingText('description')} /> : null}
           </div>
         </fieldset>
       ))}
 
       <div className="flex flex-col gap-1">
-        <Label htmlFor="pp-website">{t('website')}</Label>
+        <Label htmlFor="pp-website">{t('website')}<Tag required={false} /></Label>
         <Input id="pp-website" type="url" inputMode="url" placeholder="https://" value={website} onChange={(e) => setWebsite(e.target.value)} />
         <p className="text-xs text-neutral-500">{t('websiteHint')}</p>
       </div>
 
       <div className="flex flex-col gap-3">
-        <h3 className="text-sm font-semibold text-neutral-800">{t('locationsTitle')}</h3>
+        <h3 className="text-sm font-semibold text-neutral-800">{t('locationsTitle')}<Tag required /></h3>
+        <Missing show={noLocation} />
         <p className="text-xs text-neutral-500">{t('locationsHint')}</p>
         {locations.map((location, index) => (
           <div key={index} className="grid gap-3 rounded-lg border border-neutral-200 p-4 sm:grid-cols-2">
@@ -137,12 +167,12 @@ export function PublicProfileForm({
               <Input id={`pp-loc-label-${index}`} value={location.label} maxLength={100} onChange={(e) => setLocation(index, { label: e.target.value })} />
             </div>
             <div className="flex flex-col gap-1">
-              <Label htmlFor={`pp-loc-city-${index}`}>{t('city')}</Label>
-              <Input id={`pp-loc-city-${index}`} value={location.city ?? ''} maxLength={80} onChange={(e) => setLocation(index, { city: e.target.value })} />
+              <Label htmlFor={`pp-loc-city-${index}`}>{t('city')}<Tag required /></Label>
+              <Input id={`pp-loc-city-${index}`} {...flag(filledLocations.includes(location) && placeMissing(location, 'city'))} value={location.city ?? ''} maxLength={80} onChange={(e) => setLocation(index, { city: e.target.value })} />
             </div>
             <div className="flex flex-col gap-1">
-              <Label htmlFor={`pp-loc-country-${index}`}>{t('country')}</Label>
-              <Input id={`pp-loc-country-${index}`} value={location.countryCode ?? ''} maxLength={2} placeholder="GB" autoCapitalize="characters" onChange={(e) => setLocation(index, { countryCode: e.target.value.toUpperCase() })} />
+              <Label htmlFor={`pp-loc-country-${index}`}>{t('country')}<Tag required /></Label>
+              <Input id={`pp-loc-country-${index}`} {...flag(filledLocations.includes(location) && placeMissing(location, 'countryCode'))} value={location.countryCode ?? ''} maxLength={2} placeholder="GB" autoCapitalize="characters" onChange={(e) => setLocation(index, { countryCode: e.target.value.toUpperCase() })} />
             </div>
             {locations.length > 1 ? (
               <div className="sm:col-span-2">
@@ -163,7 +193,7 @@ export function PublicProfileForm({
       </div>
 
       <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
-        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('hoursTitle')}</legend>
+        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('hoursTitle')}<Tag required={false} /></legend>
         <p className="text-xs text-neutral-500">{t('hoursHint')}</p>
         {WEEKDAYS.map((d) => (
           <div key={d} className="grid grid-cols-[5rem_1fr_1fr_auto] items-center gap-2 text-sm">
@@ -179,7 +209,7 @@ export function PublicProfileForm({
       </fieldset>
 
       <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
-        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('contactTitle')}</legend>
+        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('contactTitle')}<Tag required={false} /></legend>
         <p className="text-xs text-neutral-500">{t('contactHint')}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
@@ -194,7 +224,7 @@ export function PublicProfileForm({
       </fieldset>
 
       <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
-        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('socialTitle')}</legend>
+        <legend className="px-1 text-sm font-semibold text-neutral-800">{t('socialTitle')}<Tag required={false} /></legend>
         <p className="text-xs text-neutral-500">{t('socialHint')}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {SOCIAL_PLATFORMS.map((p) => (
@@ -226,7 +256,8 @@ export function PublicProfileForm({
           {t('saveDraft')}
         </Button>
         {canSubmit ? (
-          <Button type="submit" name="intent" value="saveSubmit" disabled={pending}>
+          <Button type="submit" name="intent" value="saveSubmit" disabled={pending}
+            onClick={(e) => { if (anyMissing) { e.preventDefault(); setAttempted(true); document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); } }}>
             {publicationState === 'published' ? t('sendUpdateForReview') : t('sendForReview')}
           </Button>
         ) : null}

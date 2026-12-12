@@ -113,7 +113,7 @@ export default async function PublicListingPage() {
             <CardDescription>{pendingReview ? t('editWhilePending') : t('editHelp')}</CardDescription>
           </CardHeader>
           <CardContent>
-            <PublicProfileForm content={content} version={state.version} canSubmit={canSubmit} publicationState={state.publicationState} />
+            <PublicProfileForm content={content} version={state.version} canSubmit={canSubmit} publicationState={state.publicationState} defaultLocale={business.defaultLocale ?? 'en'} />
           </CardContent>
         </Card>
       )}
