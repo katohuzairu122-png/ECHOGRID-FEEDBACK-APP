@@ -11,6 +11,7 @@ import { CASHIER_HOME } from '@/lib/workspace-guard';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { Button, buttonVariants, Card, CardContent, CardHeader } from '@/components/ui';
 import { BranchFormDialog } from '../branch-form-dialog';
+import { BranchStatusControl } from '../branch-status-control';
 import { BranchStatus } from '../branch-directory';
 import { branchLocation } from '../branch-location';
 import { loadBranchActivity, loadBranchAdministration, loadBranchAssignments, loadWorkspacePermissions } from '../branch-workspace-data';
@@ -167,6 +168,7 @@ export default async function BranchWorkspace({ params, searchParams }: {
       <CardHeader><h2 className="text-lg font-semibold">{t('settings')}</h2></CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div><BranchFormDialog branch={branch} trigger={<Button type="button" variant="outline">{t('edit')}</Button>} /></div>
+        <BranchStatusControl branchId={branch.id} status={branch.status} />
         <div className="border-t border-neutral-200 pt-4"><p className="text-sm font-medium text-danger">{t('destructive')}</p><p className="mb-2 text-sm text-neutral-600">{t('deleteHint')}</p><DeleteBranchButton branchId={branch.id} branchName={branch.name} returnToDirectory /></div>
       </CardContent>
     </Card>}

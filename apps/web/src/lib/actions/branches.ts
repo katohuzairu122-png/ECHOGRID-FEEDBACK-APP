@@ -91,3 +91,22 @@ export async function deleteBranchAction(branchId: string): Promise<void> {
 
   revalidatePath('/dashboard/branches');
 }
+
+/** Only existing active/inactive states; no QR rotation, session write, or loyalty side effect is added here. */
+export async function changeBranchStatusAction(branchId: string, status: 'active' | 'inactive'): Promise<boolean> {
+  if (status !== 'active' && status !== 'inactive') return false;
+  const business = await getActiveBusiness();
+  if (!business) return false;
+
+  try {
+    await apiFetch(`/branches/${encodeURIComponent(branchId)}`, {
+      method: 'PATCH',
+      businessId: business.id,
+      branchId,
+      body: JSON.stringify({ status }),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}

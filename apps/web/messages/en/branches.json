@@ -164,6 +164,13 @@
     "qrRegenerated": "Branch QR regenerated",
     "latitude": "Latitude",
     "longitude": "Longitude",
-    "coordinates": "Coordinates"
+    "coordinates": "Coordinates",
+    "statusEffect": "Inactive branches are excluded from active location lists and cannot accept some branch-specific enrolments or invitations. Setting a status does not end open cashier sessions or turn off the business loyalty programme.",
+    "confirmInactive": "Mark this branch inactive? Review the enrolment and location effects above before continuing.",
+    "confirmActive": "Mark this branch active? This does not indicate that the branch is serving customers now.",
+    "setInactive": "Mark inactive",
+    "setActive": "Mark active",
+    "changingStatus": "Updating status…",
+    "statusError": "The branch status could not be changed."
   }
 }

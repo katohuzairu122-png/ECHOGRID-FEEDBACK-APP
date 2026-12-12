@@ -164,6 +164,13 @@
     "qrRegenerated": "Código QR de la sucursal regenerado",
     "latitude": "Latitud",
     "longitude": "Longitud",
-    "coordinates": "Coordenadas"
+    "coordinates": "Coordenadas",
+    "statusEffect": "Las sucursales inactivas no aparecen en las listas de ubicaciones activas y no pueden aceptar algunas inscripciones o invitaciones específicas. Cambiar el estado no finaliza las sesiones abiertas de caja ni desactiva el programa de fidelización.",
+    "confirmInactive": "¿Marcar esta sucursal como inactiva? Revisa primero los efectos sobre las inscripciones y las listas de ubicaciones.",
+    "confirmActive": "¿Marcar esta sucursal como activa? Esto no indica que esté atendiendo a clientes en este momento.",
+    "setInactive": "Marcar como inactiva",
+    "setActive": "Marcar como activa",
+    "changingStatus": "Actualizando el estado…",
+    "statusError": "No se pudo cambiar el estado de la sucursal."
   }
 }
