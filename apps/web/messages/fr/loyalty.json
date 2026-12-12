@@ -2507,6 +2507,23 @@
     "numbered": "Liste numérotée",
     "quote": "Citation",
     "link": "Lien",
-    "help": "Utilisez la barre d'outils pour les titres, le gras, l'italique, les listes, les citations et les liens. Les hashtags sont pris en charge. Le HTML n'est jamais autorisé."
+    "help": "Utilisez la barre d'outils pour les titres, le gras, l'italique, les listes, les citations et les liens. Les hashtags sont pris en charge. Le HTML n'est jamais autorisé.",
+    "title": "Titre (facultatif)",
+    "category": "Catégorie",
+    "categoryNone": "Aucune catégorie",
+    "categories": {
+      "announcement": "Annonce",
+      "business_update": "Actualité de l'entreprise",
+      "product": "Produit",
+      "service": "Prestation",
+      "special_offer": "Offre spéciale",
+      "loyalty_reward": "Récompense de fidélité",
+      "event": "Événement",
+      "customer_appreciation": "Remerciement aux clients",
+      "branch_announcement": "Annonce de succursale",
+      "education": "Éducation",
+      "recruitment": "Recrutement"
+    },
+    "businessRules": "Les hashtags et la mise en forme sont pris en charge. Aucune mention d'autres comptes, adresse e-mail ou numéro de téléphone. Une catégorie n'est qu'une étiquette : elle ne crée ni récompense, ni offre, ni réservation. Chaque publication suit la même vérification."
   }
 }

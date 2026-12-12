@@ -2673,7 +2673,24 @@
       "numbered": "Lista numerada",
       "quote": "Citação",
       "link": "Ligação",
-      "help": "Use a barra de ferramentas para títulos, negrito, itálico, listas, citações e links. Hashtags são suportadas. HTML nunca é permitido."
+      "help": "Use a barra de ferramentas para títulos, negrito, itálico, listas, citações e links. Hashtags são suportadas. HTML nunca é permitido.",
+      "title": "Título (opcional)",
+      "category": "Categoria",
+      "categoryNone": "Sem categoria",
+      "categories": {
+        "announcement": "Anúncio",
+        "business_update": "Novidade da empresa",
+        "product": "Produto",
+        "service": "Serviço",
+        "special_offer": "Oferta especial",
+        "loyalty_reward": "Recompensa de fidelidade",
+        "event": "Evento",
+        "customer_appreciation": "Agradecimento aos clientes",
+        "branch_announcement": "Anúncio da filial",
+        "education": "Educação",
+        "recruitment": "Recrutamento"
+      },
+      "businessRules": "Hashtags e formatação são suportadas. Sem menções a outras contas, e-mails ou telefones. Uma categoria é apenas uma etiqueta: não cria recompensa, oferta nem reserva. Toda publicação passa pela mesma revisão."
     }
   },
   "messaging": {

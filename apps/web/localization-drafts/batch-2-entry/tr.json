@@ -2673,7 +2673,24 @@
       "numbered": "Numaralı liste",
       "quote": "Alıntı",
       "link": "Bağlantı",
-      "help": "Başlıklar, kalın, italik, listeler, alıntılar ve bağlantılar için araç çubuğunu kullanın. Etiketler desteklenir. HTML hiçbir zaman izin verilmez."
+      "help": "Başlıklar, kalın, italik, listeler, alıntılar ve bağlantılar için araç çubuğunu kullanın. Etiketler desteklenir. HTML hiçbir zaman izin verilmez.",
+      "title": "Başlık (isteğe bağlı)",
+      "category": "Kategori",
+      "categoryNone": "Kategori yok",
+      "categories": {
+        "announcement": "Duyuru",
+        "business_update": "İşletme güncellemesi",
+        "product": "Ürün",
+        "service": "Hizmet",
+        "special_offer": "Özel teklif",
+        "loyalty_reward": "Sadakat ödülü",
+        "event": "Etkinlik",
+        "customer_appreciation": "Müşteri teşekkürü",
+        "branch_announcement": "Şube duyurusu",
+        "education": "Eğitim",
+        "recruitment": "İşe alım"
+      },
+      "businessRules": "Etiketler ve biçimlendirme desteklenir. Başka hesaplardan söz edilemez, e-posta adresi veya telefon numarası yazılamaz. Kategori yalnızca bir etikettir: ödül, teklif veya rezervasyon oluşturmaz. Her gönderi aynı incelemeden geçer."
     }
   },
   "messaging": {

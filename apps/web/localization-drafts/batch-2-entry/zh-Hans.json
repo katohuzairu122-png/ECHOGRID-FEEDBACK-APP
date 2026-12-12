@@ -2673,7 +2673,24 @@
       "numbered": "编号列表",
       "quote": "引用",
       "link": "链接",
-      "help": "使用工具栏添加标题、粗体、斜体、列表、引用和链接。支持话题标签。绝不允许使用 HTML。"
+      "help": "使用工具栏添加标题、粗体、斜体、列表、引用和链接。支持话题标签。绝不允许使用 HTML。",
+      "title": "标题（可选）",
+      "category": "类别",
+      "categoryNone": "无类别",
+      "categories": {
+        "announcement": "公告",
+        "business_update": "商家动态",
+        "product": "产品",
+        "service": "服务",
+        "special_offer": "特别优惠",
+        "loyalty_reward": "忠诚奖励",
+        "event": "活动",
+        "customer_appreciation": "客户感谢",
+        "branch_announcement": "分店公告",
+        "education": "教育",
+        "recruitment": "招聘"
+      },
+      "businessRules": "支持话题标签和格式。不得提及其他账户，不得包含电子邮件地址或电话号码。类别只是标签：不会创建奖励、优惠或预订。每篇帖子都经过相同的审核。"
     }
   },
   "messaging": {

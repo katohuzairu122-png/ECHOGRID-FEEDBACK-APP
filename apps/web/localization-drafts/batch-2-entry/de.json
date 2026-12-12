@@ -2673,7 +2673,24 @@
       "numbered": "Nummerierte Liste",
       "quote": "Zitat",
       "link": "Verknüpfung",
-      "help": "Nutzen Sie die Symbolleiste für Überschriften, Fett, Kursiv, Listen, Zitate und Links. Hashtags werden unterstützt. HTML ist nie erlaubt."
+      "help": "Nutzen Sie die Symbolleiste für Überschriften, Fett, Kursiv, Listen, Zitate und Links. Hashtags werden unterstützt. HTML ist nie erlaubt.",
+      "title": "Titel (optional)",
+      "category": "Kategorie",
+      "categoryNone": "Keine Kategorie",
+      "categories": {
+        "announcement": "Ankündigung",
+        "business_update": "Neuigkeit des Unternehmens",
+        "product": "Produkt",
+        "service": "Dienstleistung",
+        "special_offer": "Sonderangebot",
+        "loyalty_reward": "Treueprämie",
+        "event": "Veranstaltung",
+        "customer_appreciation": "Kundendank",
+        "branch_announcement": "Filialankündigung",
+        "education": "Bildung",
+        "recruitment": "Personalsuche"
+      },
+      "businessRules": "Hashtags und Formatierung werden unterstützt. Keine Erwähnungen anderer Konten, E-Mail-Adressen oder Telefonnummern. Eine Kategorie ist nur eine Bezeichnung: Sie erzeugt keine Prämie, kein Angebot und keine Buchung. Jeder Beitrag durchläuft dieselbe Prüfung."
     }
   },
   "messaging": {

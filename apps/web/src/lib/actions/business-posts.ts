@@ -73,7 +73,11 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
   const locale = String(formData.get('contentLocale') ?? 'en');
   const link = String(formData.get('linkUrl') ?? '').trim();
   const imageId = String(formData.get('imageAssetId') ?? '');
+  const title = String(formData.get('title') ?? '').trim();
+  const category = String(formData.get('category') ?? '');
   const body = {
+    title: title === '' ? null : title,
+    category: category === '' ? null : category,
     body: String(formData.get('body') ?? ''),
     linkUrl: link === '' ? null : link,
     contentLocale: LOCALES.includes(locale) ? locale : 'en',
@@ -122,7 +126,7 @@ export async function archivePostAction(_prev: PostFormState, formData: FormData
   return simple('archive', formData);
 }
 
-export interface ScreeningPreviewInput { body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null }
+export interface ScreeningPreviewInput { title?: string | undefined; body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null }
 
 /**
  * COMMUNITY-SCREEN-01C: the live rules checklist. Read-only: the API re-evaluates the text on every call (stateless, nothing stored) and the browser
@@ -138,6 +142,7 @@ export async function previewScreeningAction(input: ScreeningPreviewInput): Prom
     const answer = await apiFetch<unknown>('/network/business-posts/screening/preview', {
       method: 'POST', businessId: business.id, signal: AbortSignal.timeout(8000),
       body: JSON.stringify({
+        title: input.title ? String(input.title).slice(0, 200) : null,
         body: String(input.body ?? '').slice(0, 10000), linkUrl: link === '' ? null : link.slice(0, 4096), contentLocale: locale,
         imageAssetId: input.imageAssetId && UUID.test(input.imageAssetId) ? input.imageAssetId : null,
       }),

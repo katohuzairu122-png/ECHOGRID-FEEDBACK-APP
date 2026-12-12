@@ -122,3 +122,14 @@ describe('parity with the publication content rules', () => {
     expect(objective.some((c) => c.status === 'needs_correction')).toBe(refused);
   });
 });
+
+describe('MEDIA-02F titles are screened with the body', () => {
+  const ctx = { ...server, allowedLinkHost: 'cafe.example' };
+  it('a title with contact details, markup or a mention needs correction; a clean title passes', () => {
+    const verdict = (title: string) => evaluateScreening({ title, body: 'Fresh bread today', contentLocale: 'en' }, ctx).verdict;
+    expect(verdict('Morning bakes')).toBe('eligible');
+    expect(verdict('Call +44 20 7946 0958')).toBe('correction_required');
+    expect(verdict('<b>Sale</b>')).toBe('correction_required');
+    expect(verdict('Thanks @someone')).toBe('correction_required');
+  });
+});

@@ -109,6 +109,7 @@ export const networkPostRevisions = pgTable('network_post_revisions', {
   check('network_rev_body_length', sql`char_length(${t.body}) BETWEEN 1 AND ${sql.raw(String(NETWORK_DB_MAX_BODY_CHARS))}`),
   check('network_rev_body_plain_text', sql`${t.body} !~ '<' AND ${t.body} !~ '[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]'`),
   check('network_rev_title_plain', sql`${t.title} IS NULL OR (char_length(${t.title}) BETWEEN 1 AND ${sql.raw(String(NETWORK_MAX_TITLE_CHARS))} AND ${t.title} !~ '[<>]' AND ${t.title} !~ '[\\x00-\\x1F\\x7F]')`),
+  check('network_rev_category_valid', sql`${t.category} IS NULL OR ${t.category} IN ('announcement','business_update','product','service','special_offer','loyalty_reward','event','customer_appreciation','branch_announcement','education','recruitment')`),
   check('network_rev_link_https', sql`${t.linkUrl} IS NULL OR (${t.linkUrl} ~ '^https://[^[:space:]<>"]+$' AND char_length(${t.linkUrl}) <= 2048)`),
   check('network_rev_locale', sql`${t.contentLocale} IN (${localeList})`),
   check('network_rev_digest_format', sql`${t.contentDigest} ~ '^[0-9a-f]{64}$'`),

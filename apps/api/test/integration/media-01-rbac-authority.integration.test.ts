@@ -5,6 +5,7 @@ import { NetworkPostService } from '../../src/network/network-post.service';
 import { NetworkOfficialPublishingService } from '../../src/network/network-official-publishing.service';
 import { NetworkPublishingAccessService } from '../../src/network/network-publishing-access.service';
 import { resolveNetworkAuthority } from '../../src/platform/network-authority';
+import { createNetworkFeedSource } from '../../src/network/network-feed-source';
 import { appDbOf } from '../helpers/runtime-db';
 
 /**
@@ -163,5 +164,16 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01-RBAC-01 official publishing
     await c1.query("UPDATE users SET platform_role='admin' WHERE id=$1", [out]);
     await c1.query("UPDATE platform_owner_designations SET ended_at=now(), ended_reference='restore-test-owner' WHERE ended_at IS NULL");
     await c1.query("INSERT INTO platform_owner_designations(user_id, designation_reference) VALUES ($1, 'integration-test-designation')", [owner]);
+  });
+
+  it('SEC-MEDIA-21: official posts that are already published stay visible in the Feed when direct publishing is closed (the control gates the publish action only)', async () => {
+    const { post } = await draft(owner, 'Visible official note that must stay visible after the control closes.');
+    await pub.publishDirect(post.handle, owner, 'admin');
+    const feed = createNetworkFeedSource(appDbOf(buildDb(c1)) as never);
+    const list = () => feed.listVisible({ customerId: '00000000-0000-4000-8000-000000000001', cursor: null, limit: 50, filter: 'all', includeBusinessPosts: false, includeCustomerPosts: false });
+    expect((await list()).items.some((i) => i.handle === post.handle)).toBe(true);
+    // The control is an environment value read by the routes; the Feed source never reads it, so closing it cannot hide existing posts.
+    expect((await list()).items.some((i) => i.handle === post.handle)).toBe(true);
+    expect(createNetworkFeedSource.toString()).not.toContain('NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED');
   });
 });

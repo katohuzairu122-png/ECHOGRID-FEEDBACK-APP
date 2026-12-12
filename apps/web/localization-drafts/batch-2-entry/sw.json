@@ -2673,7 +2673,24 @@
       "numbered": "Orodha ya namba",
       "quote": "Nukuu",
       "link": "Kiungo",
-      "help": "Tumia upau wa zana kwa vichwa, maandishi mazito, mlalo, orodha, nukuu na viungo. Hashtag zinaungwa mkono. HTML haikubaliki kamwe."
+      "help": "Tumia upau wa zana kwa vichwa, maandishi mazito, mlalo, orodha, nukuu na viungo. Hashtag zinaungwa mkono. HTML haikubaliki kamwe.",
+      "title": "Kichwa (hiari)",
+      "category": "Kategoria",
+      "categoryNone": "Hakuna kategoria",
+      "categories": {
+        "announcement": "Tangazo",
+        "business_update": "Habari za biashara",
+        "product": "Bidhaa",
+        "service": "Huduma",
+        "special_offer": "Ofa maalum",
+        "loyalty_reward": "Zawadi ya uaminifu",
+        "event": "Tukio",
+        "customer_appreciation": "Shukrani kwa wateja",
+        "branch_announcement": "Tangazo la tawi",
+        "education": "Elimu",
+        "recruitment": "Kuajiri"
+      },
+      "businessRules": "Hashtag na uumbizaji vinaungwa mkono. Hairuhusiwi kutaja akaunti nyingine, barua pepe au namba za simu. Kategoria ni lebo tu: haiundi zawadi, ofa wala uhifadhi. Kila chapisho hupitia mapitio yale yale."
     }
   },
   "messaging": {

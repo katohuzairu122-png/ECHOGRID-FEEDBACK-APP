@@ -2673,7 +2673,24 @@
       "numbered": "Daftar bernomor",
       "quote": "Kutipan",
       "link": "Tautan",
-      "help": "Gunakan bilah alat untuk judul, tebal, miring, daftar, kutipan, dan tautan. Tagar didukung. HTML tidak pernah diizinkan."
+      "help": "Gunakan bilah alat untuk judul, tebal, miring, daftar, kutipan, dan tautan. Tagar didukung. HTML tidak pernah diizinkan.",
+      "title": "Judul (opsional)",
+      "category": "Kategori",
+      "categoryNone": "Tanpa kategori",
+      "categories": {
+        "announcement": "Pengumuman",
+        "business_update": "Kabar bisnis",
+        "product": "Produk",
+        "service": "Layanan",
+        "special_offer": "Penawaran khusus",
+        "loyalty_reward": "Hadiah loyalitas",
+        "event": "Acara",
+        "customer_appreciation": "Apresiasi pelanggan",
+        "branch_announcement": "Pengumuman cabang",
+        "education": "Edukasi",
+        "recruitment": "Rekrutmen"
+      },
+      "businessRules": "Tagar dan pemformatan didukung. Tidak boleh menyebut akun lain, alamat email, atau nomor telepon. Kategori hanyalah label: tidak membuat hadiah, penawaran, atau pemesanan. Setiap kiriman melalui peninjauan yang sama."
     }
   },
   "messaging": {

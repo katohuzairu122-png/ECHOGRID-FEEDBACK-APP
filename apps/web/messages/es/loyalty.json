@@ -2507,6 +2507,23 @@
     "numbered": "Lista numerada",
     "quote": "Cita",
     "link": "Enlace",
-    "help": "Use la barra de herramientas para títulos, negrita, cursiva, listas, citas y enlaces. Se admiten hashtags. Nunca se permite HTML."
+    "help": "Use la barra de herramientas para títulos, negrita, cursiva, listas, citas y enlaces. Se admiten hashtags. Nunca se permite HTML.",
+    "title": "Título (opcional)",
+    "category": "Categoría",
+    "categoryNone": "Sin categoría",
+    "categories": {
+      "announcement": "Anuncio",
+      "business_update": "Novedad del negocio",
+      "product": "Producto",
+      "service": "Servicio",
+      "special_offer": "Oferta especial",
+      "loyalty_reward": "Recompensa de fidelidad",
+      "event": "Evento",
+      "customer_appreciation": "Agradecimiento a clientes",
+      "branch_announcement": "Anuncio de sucursal",
+      "education": "Educación",
+      "recruitment": "Contratación"
+    },
+    "businessRules": "Se admiten hashtags y formato. No se permiten menciones de otras cuentas, correos electrónicos ni teléfonos. Una categoría es solo una etiqueta: no crea recompensa, oferta ni reserva. Toda publicación sigue la misma revisión."
   }
 }

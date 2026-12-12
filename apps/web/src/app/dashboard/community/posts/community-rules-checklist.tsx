@@ -15,8 +15,8 @@ const STATUS_MARK = { passed: 'âœ“', needs_correction: '!', review_required: 'â€
  * the server (read-only preview, nothing stored); this component computes no verdict and cannot submit, approve or publish. While the control is
  * closed it renders nothing. If the check fails or times out it says so and never shows a pass. Manual platform approval is unchanged.
  */
-export function CommunityRulesChecklist({ body, linkUrl, contentLocale, imageAssetId, maxChars }: {
-  body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null; maxChars: number;
+export function CommunityRulesChecklist({ title, body, linkUrl, contentLocale, imageAssetId, maxChars }: {
+  title?: string; body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null; maxChars: number;
 }) {
   const t = useTranslations('businessCommunity.posts.screening');
   const tPost = useTranslations('businessCommunity.posts');
@@ -28,12 +28,12 @@ export function CommunityRulesChecklist({ body, linkUrl, contentLocale, imageAss
     const mine = ++sequence.current;
     setBusy(true);
     const timer = setTimeout(() => {
-      previewScreeningAction({ body, linkUrl, contentLocale, imageAssetId })
+      previewScreeningAction({ title, body, linkUrl, contentLocale, imageAssetId })
         .then((next) => { if (mine === sequence.current) { setAnswer(next); setBusy(false); } })
         .catch(() => { if (mine === sequence.current) { setAnswer({ state: 'unavailable' }); setBusy(false); } });
     }, SCREENING_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [body, linkUrl, contentLocale, imageAssetId]);
+  }, [title, body, linkUrl, contentLocale, imageAssetId]);
 
   if (answer === null || answer.state === 'closed') return null;
 

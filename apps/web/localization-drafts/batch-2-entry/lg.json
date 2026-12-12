@@ -2673,7 +2673,24 @@
       "numbered": "Olukalala olw'ennamba",
       "quote": "Ekigambo ekikwatiddwa",
       "link": "Ekiyungo",
-      "help": "Kozesa olukalala lw'ebikozesebwa ku mitwe, ekizito, ekikutte, ennyiriri, ebigambo ebikwatiddwa n'ebiyungo. Hashtag zikkirizibwa. HTML tekkirizibwa ddala."
+      "help": "Kozesa olukalala lw'ebikozesebwa ku mitwe, ekizito, ekikutte, ennyiriri, ebigambo ebikwatiddwa n'ebiyungo. Hashtag zikkirizibwa. HTML tekkirizibwa ddala.",
+      "title": "Omutwe (si kya ŋŋanda)",
+      "category": "Ekibinja",
+      "categoryNone": "Tewali kibinja",
+      "categories": {
+        "announcement": "Ekirango",
+        "business_update": "Amawulire g'obusuubuzi",
+        "product": "Ekintu",
+        "service": "Obuweereza",
+        "special_offer": "Ekiweebwa ekyenjawulo",
+        "loyalty_reward": "Ekirabo ky'obwesigwa",
+        "event": "Omukolo",
+        "customer_appreciation": "Okwebaza bakasitoma",
+        "branch_announcement": "Ekirango ky'ettabi",
+        "education": "Okusomesa",
+        "recruitment": "Okukozesa abakozi"
+      },
+      "businessRules": "Hashtag n'okukola ennyiriri bikkirizibwa. Tekirina kukozesa akawunti endala, endagiriro ya email oba nnamba ya ssimu. Ekibinja kiba kitambi kyokka: tekikola kirabo, kiweebwa wadde okuteekayo. Buli kiwandiiko kiyita mu kwekenneenya kumu."
     }
   },
   "messaging": {

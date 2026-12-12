@@ -169,6 +169,20 @@ export function createNetworkFeedSource(db: Database): FeedSource {
         contentLocale: row.content_locale,
         publishedAt: new Date(row.published_at).toISOString(),
       }));
+      // MEDIA-02F: a business post's optional headline and category (label only) from its approved live revision, for the business handles on THIS page only.
+      const businessHandles = page.filter((r) => r.content_class === 'business').map((r) => r.handle);
+      if (businessHandles.length > 0) {
+        const extra = await db.execute(sql`
+          select p.handle, r.title, r.category from network_posts p join network_post_revisions r on r.id = p.live_revision_id
+           where p.content_class = 'business' and p.handle in (${sql.join(businessHandles.map((h) => sql`${h}`), sql`, `)})`);
+        const byBusiness = new Map((extra.rows as { handle: string; title: string | null; category: string | null }[]).map((r) => [r.handle, r]));
+        for (const item of items) {
+          if (item.contentClass !== 'business_post') continue;
+          const row = byBusiness.get(item.handle);
+          if (row?.title) item.title = row.title;
+          if (row?.category) item.category = row.category as NonNullable<typeof item.category>;
+        }
+      }
       // MEDIA-01: official extras (headline and resolved mentions) read for the official handles on THIS page only; business and customer items are untouched.
       const officialHandles = page.filter((r) => r.content_class === 'official').map((r) => r.handle);
       if (officialHandles.length > 0) {

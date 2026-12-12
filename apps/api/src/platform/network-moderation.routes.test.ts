@@ -340,6 +340,38 @@ describe('platform network moderation routes', () => {
     });
   });
 
+  describe('MEDIA-02 security acceptance: other publisher identities can never act as Tentaship Media', () => {
+    const officialRoutes: [string, string, string | undefined][] = [
+      ['POST', '/posts', JSON.stringify({ body: 'Official impersonation attempt', contentLocale: 'en' })],
+      ['POST', `/posts/${handle}/submit`, undefined],
+      ['POST', `/posts/${handle}/publish`, undefined],
+    ];
+    it('SEC-MEDIA-11: a business identity (an ordinary account with no platform role) cannot author, submit or publish official content', async () => {
+      state.role = null;
+      for (const [method, path, body] of officialRoutes) {
+        state.calls = [];
+        await expectDenial(await call(method, path, body), 403, 'PLATFORM_ACCESS_DENIED');
+        expect(state.calls).toEqual([]);
+      }
+    });
+    it('SEC-MEDIA-12: a customer identity cannot author, submit or publish official content', async () => {
+      const customerToken = await signCustomerAccessToken(adminId, jwtSecret);
+      for (const [method, path, body] of officialRoutes) {
+        state.calls = [];
+        await expectDenial(await call(method, path, body, { token: customerToken }), 401, 'UNAUTHENTICATED');
+        expect(state.calls).toEqual([]);
+      }
+    });
+    it('SEC-MEDIA-13: a cashier identity cannot author, submit or publish official content', async () => {
+      const cashier = await signCashierAccessToken(adminId, jwtSecret, { businessId, sessionId: '55555555-5555-4555-8555-555555555555' });
+      for (const [method, path, body] of officialRoutes) {
+        state.calls = [];
+        await expectDenial(await call(method, path, body, { token: cashier, business: businessId }), 403, 'CASHIER_ROUTE_DENIED');
+        expect(state.calls).toEqual([]);
+      }
+    });
+  });
+
   it('rejects unknown fields and over-long titles on authoring and preview bodies', async () => {
     for (const path of ['/posts', '/preview']) {
       expect((await call('POST', path, JSON.stringify({ body: 'x', contentLocale: 'en', publisher: 'someone' }))).status).toBe(400);
