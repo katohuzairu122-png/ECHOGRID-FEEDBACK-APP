@@ -4,7 +4,7 @@ import { renderWithIntl } from '@/test-utils';
 
 const nav = vi.hoisted(() => ({ pathname: '/loyalty/dashboard/community' }));
 vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }));
-vi.mock('@/lib/community-social', () => ({ getUnreadCount: vi.fn(async () => ({ status: 'off' })) }));
+vi.mock('@/lib/community-social', () => ({ getCommunityCapabilities: vi.fn(async () => ({ people: 'off', compose: 'off', notifications: 'off', journeys: 'off' })) }));
 
 import { CommunitySectionNav } from './community-section-nav';
 
@@ -73,5 +73,15 @@ describe('CommunityLayout', () => {
     renderWithIntl(await CommunityLayout({ children: <p>Only points</p> }));
     expect(screen.queryByRole('navigation', { name: 'Community sections' })).not.toBeInTheDocument();
     expect(screen.getByText('Only points')).toBeInTheDocument();
+  });
+
+  it('MEDIA-02B: each section derives from its own capability; a closed or failing notifications service never hides New post, People or Journeys', () => {
+    renderWithIntl(<CommunitySectionNav showFeed capabilities={{ people: 'open', compose: 'open', notifications: 'off', journeys: 'unavailable' }} />);
+    expect(screen.getAllByRole('link').map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed', 'People', 'New post', 'Journeys']);
+  });
+
+  it('MEDIA-02B: an account that is not yet eligible still sees New post (the destination explains); a closed control hides only its own section', () => {
+    renderWithIntl(<CommunitySectionNav showFeed capabilities={{ people: 'off', compose: 'ineligible', notifications: 'off', journeys: 'off' }} />);
+    expect(screen.getAllByRole('link').map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed', 'New post']);
   });
 });

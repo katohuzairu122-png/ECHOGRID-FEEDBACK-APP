@@ -33,6 +33,30 @@ async function load<T>(path: string, parse: (raw: unknown) => T): Promise<Loaded
   }
 }
 
+/**
+ * MEDIA-02B: availability of ONE Community capability, read from that capability's own endpoint (never inferred from another capability).
+ * 404 = its control is closed (hide it); 403 = the control is open but this account is not yet eligible (show it; the destination explains);
+ * anything else = a transient failure (keep it visible: a failing service must never hide an available feature).
+ */
+export type Capability = 'open' | 'off' | 'ineligible' | 'unavailable';
+async function probe(path: string): Promise<Capability> {
+  try {
+    await customerApiFetch<unknown>(path, { cache: 'no-store' });
+    return 'open';
+  } catch (error) {
+    rethrowControlFlow(error);
+    if (error instanceof ApiError) return error.status === 404 ? 'off' : error.status === 403 ? 'ineligible' : 'unavailable';
+    return 'unavailable';
+  }
+}
+export type CommunityCapabilities = { people: Capability; compose: Capability; notifications: Capability; journeys: Capability };
+export const getCommunityCapabilities = async (): Promise<CommunityCapabilities> => {
+  const [people, compose, notifications, journeys] = await Promise.all([
+    probe('/community/social/profile'), probe('/community/posts/mine'), probe('/community/notifications/unread-count'), probe('/community/journeys/mine?locale=en'),
+  ]);
+  return { people, compose, notifications, journeys };
+};
+
 const people = (raw: unknown): { items: PersonDto[]; nextCursor: string | null } => {
   const r = raw as { items?: unknown[]; nextCursor?: unknown } | null;
   if (!r || !Array.isArray(r.items) || r.items.length > 50) throw new Error('Invalid people');

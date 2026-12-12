@@ -544,3 +544,18 @@ Owner decision D1 is RESOLVED and mandatory: official direct publishing belongs 
 | MEDIA-01-RBAC-01-D | Official Media Access screen (owner-only management, audit reader) and capability-aware publishing workspace | implemented, tested (component, local); signed-in browser acceptance not run |
 | MEDIA-01-RBAC-01-OWNER | Owner designation: run `scripts/ownership/designate-platform-owner.sql` per environment on the Owner's instruction | not performed; Owner action required before anyone can publish directly |
 | MEDIA-01-RBAC-01-E | Hosted CI, signed-in browser acceptance, staging rehearsal | open |
+
+## MEDIA-02 - Business and customer publishing, navigation and professional content experience (Owner directive 2026-12-12; development only)
+
+| Id | Item | Status |
+| --- | --- | --- |
+| MEDIA-02A | Customer publishing visibility: cause analysis and activation matrix (`MEDIA_02_ACTIVATION_MATRIX.md`); live production values not verifiable from the session | analysed in code; production blocker unverified, evidence needed |
+| MEDIA-02B | Community sections decoupled from the notifications request; per-capability probes | implemented, tested (component, local) |
+| MEDIA-02C | New post and My posts entry on the Feed | implemented, tested (type and component, local); signed-in browser check not run |
+| MEDIA-02D | Customer profile reconciliation | open, not started |
+| MEDIA-02E | Customer risk-based direct publication | open, not started (needs MEDIA-03 contract and D5) |
+| MEDIA-02F | Business publishing integration (categories, hashtags, mentions, rich text, preview) | open, not started |
+| MEDIA-02G | Shared editor for official, business and customer publishers | open, not started |
+| MEDIA-02H | Activation governance matrix | implemented as a document; live values UNKNOWN |
+| MEDIA-02-ACCEPT | Signed-in browser acceptance with eight roles | not run |
+

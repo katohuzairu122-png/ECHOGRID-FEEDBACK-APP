@@ -1,5 +1,5 @@
 import { getNetworkFeedEnabled } from '@/lib/network-status';
-import { getUnreadCount } from '@/lib/community-social';
+import { getCommunityCapabilities } from '@/lib/community-social';
 import { CommunitySectionNav } from './community-section-nav';
 import styles from './community-sections.module.css';
 
@@ -10,11 +10,12 @@ import styles from './community-sections.module.css';
  */
 export default async function CommunityLayout({ children }: { children: React.ReactNode }) {
   const showFeed = await getNetworkFeedEnabled();
-  // The social tabs exist only while the API says a social control is open (its notifications endpoint answers 404 otherwise).
-  const showPeople = showFeed && (await getUnreadCount()).status === 'ready';
+  // MEDIA-02B: each social section derives from ITS OWN capability probe. A closed control hides only that section; a failing notifications service
+  // can no longer hide New post, People or Journeys (they were all keyed to the notifications unread-count before).
+  const capabilities = showFeed ? await getCommunityCapabilities() : null;
   return (
     <div className={styles.frame}>
-      <CommunitySectionNav showFeed={showFeed} showPeople={showPeople} />
+      <CommunitySectionNav showFeed={showFeed} capabilities={capabilities} />
       {children}
     </div>
   );
