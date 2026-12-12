@@ -443,6 +443,8 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
        ('loyalty_programs', 'UPDATE'),
        ('loyalty_purchase_events', 'INSERT'),
        ('loyalty_purchase_events', 'SELECT'),
+       ('loyalty_redemption_schedules', 'INSERT'),
+       ('loyalty_redemption_schedules', 'SELECT'),
        ('loyalty_rewards', 'INSERT'),
        ('loyalty_rewards', 'SELECT'),
        ('loyalty_rewards', 'UPDATE'),
@@ -895,6 +897,7 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('loyalty_programs', 'INSERT', ''),
        ('loyalty_programs', 'UPDATE', ''),
        ('loyalty_purchase_events', 'INSERT', ''),
+       ('loyalty_redemption_schedules', 'INSERT', ''),
        ('loyalty_rewards', 'INSERT', ''),
        ('loyalty_rewards', 'UPDATE', ''),
        ('loyalty_settings', 'INSERT', ''),
@@ -1020,7 +1023,9 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('b2b_inquiries', 'UPDATE', 'closed_at'),
        ('b2b_inquiry_preferences', 'UPDATE', 'updated_at'),
        ('customer_referrals', 'UPDATE', 'attributed_at'),
-       ('loyalty_purchase_events', 'UPDATE', 'payment_status')
+       ('loyalty_purchase_events', 'UPDATE', 'payment_status'),
+       ('loyalty_redemption_schedules', 'UPDATE', 'configuration'),
+       ('loyalty_redemption_schedules', 'UPDATE', 'updated_at')
      ) allowed(tbl, verb, col) WHERE allowed.tbl = c.relname AND allowed.verb = v.verb AND (allowed.col = '' OR allowed.col = a.attname));
 
 -- V6 no privileged definer function is executable by the runtime (EXECUTE via PUBLIC counts).

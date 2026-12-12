@@ -130,8 +130,8 @@ ALTER TABLE network_publishing_delegations ENABLE ALWAYS TRIGGER network_publish
 ALTER TABLE network_publishing_delegations ENABLE ALWAYS TRIGGER network_publishing_delegations_no_truncate;
 --> statement-breakpoint
 -- 3. The direct-publication evidence is now bound to an AUTHORIZED actor at the moment of insert (row locks serialize it with revocation):
---    the verified owner, or the holder of an active, unexpired delegation that includes direct publishing. The 0162 rule "platform admin role" is
---    removed: the administrator role alone no longer suffices. Everything else in 0162 (append-only, digest and revision binding, author-only) stays.
+--    the verified owner, or the holder of an active, unexpired delegation that includes direct publishing. The 0163 rule "platform admin role" is
+--    removed: the administrator role alone no longer suffices. Everything else in 0163 (append-only, digest and revision binding, author-only) stays.
 CREATE OR REPLACE FUNCTION network_official_publication_check() RETURNS trigger LANGUAGE plpgsql AS $fn$
 DECLARE rev network_post_revisions%ROWTYPE; post network_posts%ROWTYPE; deleg network_publishing_delegations%ROWTYPE;
 BEGIN

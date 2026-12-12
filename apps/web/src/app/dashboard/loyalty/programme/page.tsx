@@ -1,11 +1,13 @@
+import { getMyAccess } from '@/lib/permissions';
+import { RedemptionScheduleForm } from '@/components/loyalty-programmes/redemption-schedule-form';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import type { LoyaltyRewardDto } from '@echo-grid-feedback/shared-types';
+import type { BranchDto, LoyaltyRewardDto, ProgrammeRedemptionScheduleView, RedemptionScheduleScope } from '@echo-grid-feedback/shared-types';
 import { isProgramAvailable, type LoyaltyProgramType } from '@echo-grid-feedback/shared-types';
 import { getActiveBusiness } from '@/lib/business';
 import { programmeGate } from '@/lib/workspace-guard';
-import { apiFetch } from '@/lib/api-client';
+import { apiFetch, ApiError } from '@/lib/api-client';
 import type { ProgrammeTemplateDto } from '@/lib/programme-templates';
 import { TemplateStarter } from '@/components/loyalty-programmes/template-starter';
 import { eligiblePrizeRewards, type ProgrammeHistoryDto, type ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
@@ -19,13 +21,13 @@ import { ActiveProgrammePanel, OtherProgrammesPanel, ProgrammeHistoryPanel } fro
  * "Configure later" exit) and ongoing management: the business's primary programme, the eight programme cards, one configuration form per type,
  * programme switching with an explicit confirmation, and the configuration history. A cashier has no route here.
  */
-export default async function LoyaltyProgrammePage({ searchParams }: { searchParams: Promise<{ type?: string; edit?: string; setup?: string }> }) {
+export default async function LoyaltyProgrammePage({ searchParams }: { searchParams: Promise<{ type?: string; edit?: string; setup?: string; scheduleBranch?: string }> }) {
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
   const blocked = await programmeGate();
   if (blocked) return blocked;
 
-  const { type: typeParam, edit, setup } = await searchParams;
+  const { type: typeParam, edit, setup, scheduleBranch } = await searchParams;
   const [overview, rewards, templates] = await Promise.all([
     apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id }),
     apiFetch<LoyaltyRewardDto[]>('/loyalty/rewards', { businessId: business.id }),
@@ -37,6 +39,17 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
   const formType: LoyaltyProgramType | undefined = editing?.type ?? (typeParam && isProgramAvailable(typeParam) ? typeParam : undefined);
   const history = active ? await apiFetch<ProgrammeHistoryDto>(`/loyalty/programmes/${active.id}/history`, { businessId: business.id }) : undefined;
   const isSetup = setup === '1';
+  const scope: RedemptionScheduleScope = /^[0-9a-f-]{36}$/i.test(scheduleBranch ?? '') ? { branchId: scheduleBranch } : {};
+  const redemptionSchedule = active && !isSetup
+    ? await apiFetch<ProgrammeRedemptionScheduleView>(`/loyalty/programmes/${active.id}/redemption-schedule${scope.branchId ? `?branchId=${encodeURIComponent(scope.branchId)}` : ''}`, { businessId: business.id })
+        .catch((error) => {
+          if (error instanceof ApiError && [403, 404].includes(error.status)) return undefined;
+          throw error;
+        })
+    : undefined;
+  const scheduleAccess = redemptionSchedule ? await getMyAccess() : undefined;
+  const redemptionLocale = redemptionSchedule ? await getTranslations('loyalty.redemptionSchedule') : undefined;
+  const redemptionBranches = redemptionSchedule ? await apiFetch<BranchDto[]>('/branches', { businessId: business.id }).catch(() => []) : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -49,6 +62,12 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
       {isSetup ? null : <LoyaltySubnav />}
 
       <ActiveProgrammePanel active={active} />
+      {active && redemptionSchedule && scheduleAccess?.permissions.has('rewards:manage') ? <RedemptionScheduleForm programmeId={active.id} initial={redemptionSchedule} initialScope={scope}
+        branches={redemptionBranches.map((b) => ({ id: b.id, name: b.name }))}
+        rewards={rewards.map((r) => ({ id: r.id, name: r.name }))} /> : null}
+      {redemptionLocale && redemptionSchedule?.schedule.mode === 'scheduled' && scheduleAccess?.permissions.has('network:post') ? (
+        <Link href="/dashboard/community/posts" className="self-start text-sm font-medium underline">{redemptionLocale('announce')}</Link>
+      ) : null}
 
       <section aria-labelledby="choose-title" className="flex flex-col gap-3">
         <h2 id="choose-title" className="font-semibold">{active ? t('switch.title') : t('choose.title')}</h2>

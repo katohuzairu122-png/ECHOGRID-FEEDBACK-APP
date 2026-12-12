@@ -1,3 +1,4 @@
+import { readActiveRedemptionAvailability, redemptionSchedulingEnabled } from './redemption-schedule.service';
 import { isStarterCapacityEnforced } from '../entitlements/customer-capacity';
 import { Hono, type Context } from 'hono';
 import {
@@ -176,7 +177,7 @@ loyaltyCustomerRoutes.get('/reward-wallet', async (c) => {
   const offset = z.string().regex(/^\d{1,6}$/).transform(Number)
     .pipe(z.number().int().min(0).max(CUSTOMER_REWARD_WALLET_MAX_OFFSET)).safeParse(c.req.query('offset') ?? '0');
   if (!offset.success) throw new AppError('Invalid wallet page.', 400, 'VALIDATION_ERROR');
-  return withDb(c, async (db) => ok(c, await customerRewardWallet(db, c.get('customerId'), offset.data)));
+  return withDb(c, async (db) => ok(c, await customerRewardWallet(db, c.get('customerId'), offset.data, redemptionSchedulingEnabled(c.env))));
 });
 
 loyaltyCustomerRoutes.get('/accounts', async (c) => {
@@ -199,7 +200,12 @@ loyaltyCustomerRoutes.get('/accounts/:businessId', async (c) => {
 // LPC-07: the customer's own view of this business's active programme (progress, public terms, rewards earned and waiting).
 loyaltyCustomerRoutes.get('/accounts/:businessId/programme', async (c) => {
   const businessId = z.uuid().parse(c.req.param('businessId'));
-  return withDb(c, async (db) => ok(c, await customerProgrammeCard(db, { customerId: c.get('customerId'), businessId })));
+  return withDb(c, async (db) => {
+    const card = await customerProgrammeCard(db, { customerId: c.get('customerId'), businessId });
+    return ok(c, redemptionSchedulingEnabled(c.env)
+      ? { ...card, redemptionAvailability: await readActiveRedemptionAvailability(db, businessId) }
+      : card);
+  });
 });
 
 /**
@@ -425,7 +431,7 @@ loyaltyCustomerRoutes.post('/accounts/:businessId/redeem', async (c) => {
     // all optional (RedemptionReferenceInput's own default {} covers a
     // request that sends none of them), so this widening is backward
     // compatible with every existing caller.
-    const result = await new LoyaltyRedemptionService(db).redeem(c.get('customerId'), businessId, body.rewardId, {
+    const result = await new LoyaltyRedemptionService(db, redemptionSchedulingEnabled(c.env)).redeem(c.get('customerId'), businessId, body.rewardId, {
       feedbackId: body.feedbackId,
       visitProof: body.visitProof,
       branchId: body.branchId,
@@ -483,7 +489,7 @@ loyaltyCustomerRoutes.post('/accounts/:businessId/issue', async (c) => {
   const body = await parseJsonBody(c.req.raw, issueRewardSchema);
   const businessId = c.req.param('businessId');
   return withDb(c, async (db) => {
-    const result = await new LoyaltyRedemptionService(db).issue(c.get('customerId'), businessId, body.rewardId, {
+    const result = await new LoyaltyRedemptionService(db, redemptionSchedulingEnabled(c.env)).issue(c.get('customerId'), businessId, body.rewardId, {
       feedbackId: body.feedbackId,
       visitProof: body.visitProof,
       branchId: body.branchId,

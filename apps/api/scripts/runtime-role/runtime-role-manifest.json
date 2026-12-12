@@ -826,6 +826,12 @@
       "updateColumns": ["payment_status"],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it). STG-DB-02: purchase reversal flips payment_status (loyalty-account.service.ts reversePurchaseIn), so UPDATE is granted on that ONE column only"
     },
+    "loyalty_redemption_schedules": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "updateColumns": ["configuration", "updated_at"],
+      "reason": "LOYALTY-REDEEM-SCHEDULE-01: read scheduling policy and upsert only its configuration and timestamp. Reset preserves the row; tenant/programme identity cannot be updated and DELETE is not granted."
+    },
     "loyalty_rewards": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

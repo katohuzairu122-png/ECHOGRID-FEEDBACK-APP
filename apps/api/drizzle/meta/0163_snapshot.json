@@ -1,6 +1,6 @@
 {
-  "id": "3c4dcfb0-1fcb-49ee-97de-29449ef147fe",
-  "prevId": "f90544d3-4181-46c0-9855-16f1309d66e5",
+  "id": "f90544d3-4181-46c0-9855-16f1309d66e5",
+  "prevId": "e402f2bf-5fad-4405-8e4f-b246a27ce24c",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -23505,18 +23505,6 @@
           "primaryKey": false,
           "notNull": true
         },
-        "authority_basis": {
-          "name": "authority_basis",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "delegation_id": {
-          "name": "delegation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
         "findings": {
           "name": "findings",
           "type": "jsonb",
@@ -23609,19 +23597,6 @@
           ],
           "onDelete": "restrict",
           "onUpdate": "no action"
-        },
-        "network_official_publications_delegation_id_network_publishing_delegations_id_fk": {
-          "name": "network_official_publications_delegation_id_network_publishing_delegations_id_fk",
-          "tableFrom": "network_official_publications",
-          "tableTo": "network_publishing_delegations",
-          "columnsFrom": [
-            "delegation_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -23635,10 +23610,6 @@
         "network_official_publications_digest_valid": {
           "name": "network_official_publications_digest_valid",
           "value": "\"network_official_publications\".\"content_digest\" ~ '^[0-9a-f]{64}$'"
-        },
-        "network_official_publications_authority_valid": {
-          "name": "network_official_publications_authority_valid",
-          "value": "\"network_official_publications\".\"authority_basis\" IS NULL OR \"network_official_publications\".\"authority_basis\" IN ('owner','delegation')"
         }
       },
       "isRLSEnabled": false
@@ -24232,227 +24203,6 @@
       },
       "isRLSEnabled": false
     },
-    "public.network_publishing_delegations": {
-      "name": "network_publishing_delegations",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "grantee_user_id": {
-          "name": "grantee_user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "can_author": {
-          "name": "can_author",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "can_publish_direct": {
-          "name": "can_publish_direct",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "can_manage_official": {
-          "name": "can_manage_official",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "can_view_audit": {
-          "name": "can_view_audit",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'active'"
-        },
-        "granted_by_user_id": {
-          "name": "granted_by_user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "granted_at": {
-          "name": "granted_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_by_user_id": {
-          "name": "updated_by_user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "suspended_at": {
-          "name": "suspended_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "revoked_at": {
-          "name": "revoked_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "reason_code": {
-          "name": "reason_code",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "audit_ref": {
-          "name": "audit_ref",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        }
-      },
-      "indexes": {
-        "network_publishing_delegations_open_uq": {
-          "name": "network_publishing_delegations_open_uq",
-          "columns": [
-            {
-              "expression": "grantee_user_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"network_publishing_delegations\".\"status\" <> 'revoked'",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "network_publishing_delegations_status_idx": {
-          "name": "network_publishing_delegations_status_idx",
-          "columns": [
-            {
-              "expression": "status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "granted_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "network_publishing_delegations_grantee_user_id_users_id_fk": {
-          "name": "network_publishing_delegations_grantee_user_id_users_id_fk",
-          "tableFrom": "network_publishing_delegations",
-          "tableTo": "users",
-          "columnsFrom": [
-            "grantee_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "network_publishing_delegations_granted_by_user_id_users_id_fk": {
-          "name": "network_publishing_delegations_granted_by_user_id_users_id_fk",
-          "tableFrom": "network_publishing_delegations",
-          "tableTo": "users",
-          "columnsFrom": [
-            "granted_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "network_publishing_delegations_updated_by_user_id_users_id_fk": {
-          "name": "network_publishing_delegations_updated_by_user_id_users_id_fk",
-          "tableFrom": "network_publishing_delegations",
-          "tableTo": "users",
-          "columnsFrom": [
-            "updated_by_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "network_pub_deleg_status_valid": {
-          "name": "network_pub_deleg_status_valid",
-          "value": "\"network_publishing_delegations\".\"status\" IN ('active','suspended','revoked')"
-        },
-        "network_pub_deleg_any_scope": {
-          "name": "network_pub_deleg_any_scope",
-          "value": "\"network_publishing_delegations\".\"can_author\" OR \"network_publishing_delegations\".\"can_publish_direct\" OR \"network_publishing_delegations\".\"can_manage_official\" OR \"network_publishing_delegations\".\"can_view_audit\""
-        },
-        "network_pub_deleg_publish_needs_author": {
-          "name": "network_pub_deleg_publish_needs_author",
-          "value": "NOT \"network_publishing_delegations\".\"can_publish_direct\" OR \"network_publishing_delegations\".\"can_author\""
-        },
-        "network_pub_deleg_expiry_after_grant": {
-          "name": "network_pub_deleg_expiry_after_grant",
-          "value": "\"network_publishing_delegations\".\"expires_at\" IS NULL OR \"network_publishing_delegations\".\"expires_at\" > \"network_publishing_delegations\".\"granted_at\""
-        },
-        "network_pub_deleg_status_evidence": {
-          "name": "network_pub_deleg_status_evidence",
-          "value": "(\"network_publishing_delegations\".\"status\" = 'revoked') = (\"network_publishing_delegations\".\"revoked_at\" IS NOT NULL) AND (\"network_publishing_delegations\".\"status\" <> 'suspended' OR \"network_publishing_delegations\".\"suspended_at\" IS NOT NULL)"
-        },
-        "network_pub_deleg_reason_valid": {
-          "name": "network_pub_deleg_reason_valid",
-          "value": "\"network_publishing_delegations\".\"reason_code\" IS NULL OR \"network_publishing_delegations\".\"reason_code\" ~ '^[a-z][a-z0-9_]{2,59}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "public.network_revision_approvals": {
       "name": "network_revision_approvals",
       "schema": "",
@@ -24518,97 +24268,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.platform_owner_designations": {
-      "name": "platform_owner_designations",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "user_id": {
-          "name": "user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "designated_at": {
-          "name": "designated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "designation_reference": {
-          "name": "designation_reference",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "ended_at": {
-          "name": "ended_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "ended_reference": {
-          "name": "ended_reference",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "platform_owner_one_open_uq": {
-          "name": "platform_owner_one_open_uq",
-          "columns": [
-            {
-              "expression": "(1)",
-              "asc": true,
-              "isExpression": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"platform_owner_designations\".\"ended_at\" IS NULL",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "platform_owner_designations_user_id_users_id_fk": {
-          "name": "platform_owner_designations_user_id_users_id_fk",
-          "tableFrom": "platform_owner_designations",
-          "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "platform_owner_reference_valid": {
-          "name": "platform_owner_reference_valid",
-          "value": "char_length(\"platform_owner_designations\".\"designation_reference\") BETWEEN 8 AND 200"
-        },
-        "platform_owner_end_evidence": {
-          "name": "platform_owner_end_evidence",
-          "value": "(\"platform_owner_designations\".\"ended_at\" IS NULL) = (\"platform_owner_designations\".\"ended_reference\" IS NULL)"
-        }
-      },
       "isRLSEnabled": false
     },
     "public.community_screening_decisions": {
@@ -42850,6 +42509,59 @@
           "value": "char_length(\"community_moderation_notices\".\"effect_code\") BETWEEN 1 AND 64"
         }
       },
+      "isRLSEnabled": false
+    },
+    "public.loyalty_redemption_schedules": {
+      "name": "loyalty_redemption_schedules",
+      "schema": "",
+      "columns": {
+        "program_id": {
+          "name": "program_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "business_id": {
+          "name": "business_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration": {
+          "name": "configuration",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "loyalty_redemption_schedule_program_business_fk": {
+          "name": "loyalty_redemption_schedule_program_business_fk",
+          "tableFrom": "loyalty_redemption_schedules",
+          "tableTo": "loyalty_programs",
+          "columnsFrom": [
+            "program_id",
+            "business_id"
+          ],
+          "columnsTo": [
+            "id",
+            "business_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     }
   },

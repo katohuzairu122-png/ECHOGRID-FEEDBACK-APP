@@ -1,5 +1,6 @@
 'use client';
 
+import { RedemptionScheduleNotice } from '@/components/loyalty-programmes/redemption-schedule-notice';
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import taskStyles from '@/components/cashier/cashier-task.module.css';
@@ -309,6 +310,7 @@ function EarnedRewards({ state, action, pending, cashierPresentation = false }: 
           <li key={reward.id} className={cashierPresentation ? 'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 px-3 py-2' : 'flex items-center justify-between gap-3 rounded-lg border px-3 py-2'}>
             <div className="min-w-0">
               <p className={cashierPresentation ? 'break-words text-sm font-medium text-neutral-900' : 'truncate text-sm font-medium text-neutral-900'}><bdi>{reward.name}</bdi></p>
+              {reward.redemptionAvailability ? <RedemptionScheduleNotice availability={reward.redemptionAvailability} expiry={reward.expiresAt} /> : null}
               {reward.expiresAt ? (
                 <p className="text-xs text-neutral-500">{t('expires', { date: format.dateTime(new Date(reward.expiresAt), { dateStyle: 'medium' }) })}</p>
               ) : null}
@@ -317,7 +319,7 @@ function EarnedRewards({ state, action, pending, cashierPresentation = false }: 
               <QrContextFields state={state} />
               <input type="hidden" name="operation" value="redeem-entitlement" />
               <input type="hidden" name="entitlementId" value={reward.id} />
-              <Button className={cashierPresentation ? taskStyles.taskAction : undefined} disabled={pending || state.success} data-testid="hand-over">{t('handOver')}</Button>
+              <Button className={cashierPresentation ? taskStyles.taskAction : undefined} disabled={pending || state.success || reward.redemptionAvailability?.open === false} data-testid="hand-over">{t('handOver')}</Button>
             </form>
           </li>
         ))}

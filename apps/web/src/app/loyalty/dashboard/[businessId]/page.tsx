@@ -1,3 +1,4 @@
+import { RedemptionScheduleNotice } from '@/components/loyalty-programmes/redemption-schedule-notice';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getFormatter, getTranslations } from 'next-intl/server';
@@ -140,6 +141,7 @@ export default async function LoyaltyBusinessPage({ params }: LoyaltyBusinessPag
         </CardContent>
       </Card>
 
+      {programmeCard?.redemptionAvailability ? <RedemptionScheduleNotice availability={programmeCard.redemptionAvailability} /> : null}
       {pointsProgramme && programmeCard ? (
         <PointsProgrammeCard
           design={programmeCard.design}

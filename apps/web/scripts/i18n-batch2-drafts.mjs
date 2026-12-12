@@ -26,6 +26,8 @@ const customer = 'loyalty.customer';
 const community = `${customer}.community`;
 const staffServe = 'loyalty.staff.serve';
 const deviceReferences = new Map([
+  ['loyalty.redemptionSchedule.timeZone', ['Asia/Kuwait']],
+  ['loyalty.redemptionSchedule.monthDay', ['−1']],
   ['dashboard.overview.scanCustomer', ['QR']],
   ...['businessSettingsDescription', 'settings.smsLabel', 'settings.smsAriaLabel', 'settings.smsDescription',
     'settings.maxSmsPerDayLabel', 'settings.maxSmsPerDayHint'].map((key) => [`notifications.staff.${key}`, ['SMS']]),
@@ -111,6 +113,8 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.redemptionSchedule.windowNumber', ['number']],
+  ['loyalty.redemptionSchedule.window', ['from', 'until', 'zone']],
   ['businessCommunity.moderation.appeal.available', ['date']],
   ['analytics.page.searchFeedback', 'forwardArrow'],
   ...['backToOverview', 'newer'].map((key) => [`analytics.search.${key}`, 'backArrow']),
@@ -613,6 +617,7 @@ export function readEntryReview() {
     integrationsCentre: messages.loyalty.integrationsCentre,
     kioskTerminals: messages.loyalty.kioskTerminals, kioskOperational: messages.loyalty.kioskOperational,
     loyaltyAnalytics: messages.loyalty.loyaltyAnalytics, directory: messages.loyalty.directory,
+    redemptionSchedule: messages.loyalty.redemptionSchedule,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,

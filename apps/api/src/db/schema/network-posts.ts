@@ -125,7 +125,7 @@ export const networkPostRevisions = pgTable('network_post_revisions', {
 
 /**
  * MEDIA-01A: append-only evidence that an AUTHORISED platform publisher published their own official revision directly after the authoritative screening
- * returned PASS. Exactly one row per revision. The database guards (migration 0162) accept `official_direct` only for an official post, only for the post's
+ * returned PASS. Exactly one row per revision. The database guards (migration 0163) accept `official_direct` only for an official post, only for the post's
  * own author holding the platform `admin` role, only for the exact content digest recorded here, and only with outcome PASS. It never replaces moderation:
  * a published post can still be reported, restricted, suspended, withdrawn and appealed.
  */

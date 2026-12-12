@@ -26,7 +26,7 @@ const notFound = () => new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
  * MEDIA-01A/D. Official direct publication. The route has already required `network:publish_direct` (code-owned, re-resolved per request; impersonation
  * refused). This service then: re-validates the stored draft, runs the AUTHORITATIVE risk-based screening from facts read here (never anything the browser
  * claims), and publishes ONLY on PASS, in one transaction under row locks, by writing the append-only official-publication evidence that the database
- * guards (migration 0162) re-check. REVIEW_REQUIRED hands the revision to the existing two-approver queue; CORRECTION_REQUIRED and BLOCKED change nothing;
+ * guards (migration 0163) re-check. REVIEW_REQUIRED hands the revision to the existing two-approver queue; CORRECTION_REQUIRED and BLOCKED change nothing;
  * a screening that cannot be completed is a 503, never an implied pass. Edits publish as new revisions; the previous live revision is superseded only
  * together with the new one going live, so a failed or rejected revision never replaces approved content.
  */

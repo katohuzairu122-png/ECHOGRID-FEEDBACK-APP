@@ -1,6 +1,6 @@
 {
-  "id": "2059a124-eb25-4cb9-8711-7cbaf7dd9262",
-  "prevId": "3c4dcfb0-1fcb-49ee-97de-29449ef147fe",
+  "id": "3c4dcfb0-1fcb-49ee-97de-29449ef147fe",
+  "prevId": "f90544d3-4181-46c0-9855-16f1309d66e5",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -25947,19 +25947,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "decision_basis": {
-          "name": "decision_basis",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'human'"
-        },
-        "publication_id": {
-          "name": "publication_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -26054,19 +26041,6 @@
           ],
           "onDelete": "restrict",
           "onUpdate": "no action"
-        },
-        "community_customer_post_revisions_publication_id_community_customer_publications_id_fk": {
-          "name": "community_customer_post_revisions_publication_id_community_customer_publications_id_fk",
-          "tableFrom": "community_customer_post_revisions",
-          "tableTo": "community_customer_publications",
-          "columnsFrom": [
-            "publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -26095,15 +26069,7 @@
         },
         "community_customer_rev_decision_evidence": {
           "name": "community_customer_rev_decision_evidence",
-          "value": "\"community_customer_post_revisions\".\"status\" NOT IN ('approved','rejected') OR (\"community_customer_post_revisions\".\"decided_at\" IS NOT NULL AND (\"community_customer_post_revisions\".\"decided_by\" IS NOT NULL OR (\"community_customer_post_revisions\".\"status\" = 'approved' AND \"community_customer_post_revisions\".\"decision_basis\" = 'direct' AND \"community_customer_post_revisions\".\"publication_id\" IS NOT NULL)))"
-        },
-        "community_customer_rev_basis_valid": {
-          "name": "community_customer_rev_basis_valid",
-          "value": "\"community_customer_post_revisions\".\"decision_basis\" IN ('human','direct')"
-        },
-        "community_customer_rev_direct_evidence": {
-          "name": "community_customer_rev_direct_evidence",
-          "value": "\"community_customer_post_revisions\".\"decision_basis\" = 'human' OR (\"community_customer_post_revisions\".\"publication_id\" IS NOT NULL AND \"community_customer_post_revisions\".\"decided_by\" IS NULL)"
+          "value": "\"community_customer_post_revisions\".\"status\" NOT IN ('approved','rejected') OR (\"community_customer_post_revisions\".\"decided_at\" IS NOT NULL AND \"community_customer_post_revisions\".\"decided_by\" IS NOT NULL)"
         },
         "community_customer_rev_rejection_reason": {
           "name": "community_customer_rev_rejection_reason",
@@ -26303,162 +26269,6 @@
         "community_customer_posts_published_evidence": {
           "name": "community_customer_posts_published_evidence",
           "value": "\"community_customer_posts\".\"state\" <> 'published' OR (\"community_customer_posts\".\"live_revision_id\" IS NOT NULL AND \"community_customer_posts\".\"published_at\" IS NOT NULL)"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "public.community_customer_publications": {
-      "name": "community_customer_publications",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "revision_id": {
-          "name": "revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "post_id": {
-          "name": "post_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author_customer_id": {
-          "name": "author_customer_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_digest": {
-          "name": "content_digest",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "screening_outcome": {
-          "name": "screening_outcome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "policy_version": {
-          "name": "policy_version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "findings": {
-          "name": "findings",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "community_customer_publications_revision_uq": {
-          "name": "community_customer_publications_revision_uq",
-          "columns": [
-            {
-              "expression": "revision_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "community_customer_publications_post_idx": {
-          "name": "community_customer_publications_post_idx",
-          "columns": [
-            {
-              "expression": "post_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "community_customer_publications_revision_id_community_customer_post_revisions_id_fk": {
-          "name": "community_customer_publications_revision_id_community_customer_post_revisions_id_fk",
-          "tableFrom": "community_customer_publications",
-          "tableTo": "community_customer_post_revisions",
-          "columnsFrom": [
-            "revision_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "community_customer_publications_post_id_community_customer_posts_id_fk": {
-          "name": "community_customer_publications_post_id_community_customer_posts_id_fk",
-          "tableFrom": "community_customer_publications",
-          "tableTo": "community_customer_posts",
-          "columnsFrom": [
-            "post_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "community_customer_publications_author_customer_id_customers_id_fk": {
-          "name": "community_customer_publications_author_customer_id_customers_id_fk",
-          "tableFrom": "community_customer_publications",
-          "tableTo": "customers",
-          "columnsFrom": [
-            "author_customer_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "community_customer_publications_pass_only": {
-          "name": "community_customer_publications_pass_only",
-          "value": "\"community_customer_publications\".\"screening_outcome\" = 'PASS'"
-        },
-        "community_customer_publications_digest_valid": {
-          "name": "community_customer_publications_digest_valid",
-          "value": "\"community_customer_publications\".\"content_digest\" ~ '^[0-9a-f]{64}$'"
         }
       },
       "isRLSEnabled": false
@@ -43040,6 +42850,59 @@
           "value": "char_length(\"community_moderation_notices\".\"effect_code\") BETWEEN 1 AND 64"
         }
       },
+      "isRLSEnabled": false
+    },
+    "public.loyalty_redemption_schedules": {
+      "name": "loyalty_redemption_schedules",
+      "schema": "",
+      "columns": {
+        "program_id": {
+          "name": "program_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "business_id": {
+          "name": "business_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration": {
+          "name": "configuration",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "loyalty_redemption_schedule_program_business_fk": {
+          "name": "loyalty_redemption_schedule_program_business_fk",
+          "tableFrom": "loyalty_redemption_schedules",
+          "tableTo": "loyalty_programs",
+          "columnsFrom": [
+            "program_id",
+            "business_id"
+          ],
+          "columnsTo": [
+            "id",
+            "business_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     }
   },

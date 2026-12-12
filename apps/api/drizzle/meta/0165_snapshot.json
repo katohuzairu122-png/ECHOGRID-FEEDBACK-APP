@@ -1,6 +1,6 @@
 {
-  "id": "af01cca2-e384-4d9c-9746-af4212e97e4f",
-  "prevId": "2059a124-eb25-4cb9-8711-7cbaf7dd9262",
+  "id": "2059a124-eb25-4cb9-8711-7cbaf7dd9262",
+  "prevId": "3c4dcfb0-1fcb-49ee-97de-29449ef147fe",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -23672,12 +23672,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "category": {
-          "name": "category",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
         "body": {
           "name": "body",
           "type": "text",
@@ -23934,10 +23928,6 @@
         "network_rev_title_plain": {
           "name": "network_rev_title_plain",
           "value": "\"network_post_revisions\".\"title\" IS NULL OR (char_length(\"network_post_revisions\".\"title\") BETWEEN 1 AND 120 AND \"network_post_revisions\".\"title\" !~ '[<>]' AND \"network_post_revisions\".\"title\" !~ '[\\x00-\\x1F\\x7F]')"
-        },
-        "network_rev_category_valid": {
-          "name": "network_rev_category_valid",
-          "value": "\"network_post_revisions\".\"category\" IS NULL OR \"network_post_revisions\".\"category\" IN ('announcement','business_update','product','service','special_offer','loyalty_reward','event','customer_appreciation','branch_announcement','education','recruitment')"
         },
         "network_rev_link_https": {
           "name": "network_rev_link_https",
@@ -43050,6 +43040,59 @@
           "value": "char_length(\"community_moderation_notices\".\"effect_code\") BETWEEN 1 AND 64"
         }
       },
+      "isRLSEnabled": false
+    },
+    "public.loyalty_redemption_schedules": {
+      "name": "loyalty_redemption_schedules",
+      "schema": "",
+      "columns": {
+        "program_id": {
+          "name": "program_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "business_id": {
+          "name": "business_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration": {
+          "name": "configuration",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "loyalty_redemption_schedule_program_business_fk": {
+          "name": "loyalty_redemption_schedule_program_business_fk",
+          "tableFrom": "loyalty_redemption_schedules",
+          "tableTo": "loyalty_programs",
+          "columnsFrom": [
+            "program_id",
+            "business_id"
+          ],
+          "columnsTo": [
+            "id",
+            "business_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     }
   },

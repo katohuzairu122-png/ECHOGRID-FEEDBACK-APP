@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 3354\/\d+ source keys each; 40248 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 3401\/\d+ source keys each; 40812 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
       expect(localeSchema.safeParse(code).success).toBe(false);
@@ -883,7 +883,7 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     ], { encoding: 'utf8' });
     const coverage = JSON.parse(out);
     expect(coverage.expected).toBe(12 * coverage.sourceKeys);
-    expect(coverage.translated).toBe(12 * 3354);
+    expect(coverage.translated).toBe(12 * 3401);
     expect(coverage.remaining).toBe(coverage.expected - coverage.translated);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('loyalty.programmes.'))).toBe(false);
     expect(coverage.gaps.some((gap: { key: string }) => gap.key.startsWith('feedback.'))).toBe(false);
@@ -931,6 +931,23 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     expect(coverage.allDrafted).toBe(false);
     const combined = execFileSync(process.execPath, ['--experimental-strip-types', review, '--require-complete'], { encoding: 'utf8' });
     expect(combined).toContain(`Combined full-app draft coverage: ${coverage.expected}/${coverage.expected}; 0 missing.`);
+  });
+
+  it('preserves the schedule range arguments, time zone example, and last-day marker', () => {
+    const out = execFileSync(process.execPath, [
+      '--experimental-strip-types', '--input-type=module', '-e',
+      `import {validateDraft} from ${JSON.stringify(pathToFileURL(review).href)};
+      const doc=(window, timeZone, monthDay)=>({loyalty:{redemptionSchedule:{window,timeZone,monthDay}}});
+      const source=doc('{from} to {until} ({zone})','Time zone (for example, Asia/Kuwait)','Day of month (−1 means last day)');
+      const good=doc('{from} bis {until} ({zone})','Zeitzone (zum Beispiel Asia/Kuwait)','Tag des Monats (−1 bedeutet letzter Tag)');
+      const bad=doc('{from} bis {from}','Zeitzone (zum Beispiel Kuwait)','Tag des Monats (1 bedeutet letzter Tag)');
+      process.stdout.write(JSON.stringify([validateDraft('de',good,source),validateDraft('de',bad,source)]));`,
+    ], { encoding: 'utf8' });
+    expect(JSON.parse(out)).toEqual([[], [
+      'de:loyalty.redemptionSchedule.window: invalid structured message',
+      'de:loyalty.redemptionSchedule.timeZone: device or browser reference changed',
+      'de:loyalty.redemptionSchedule.monthDay: device or browser reference changed',
+    ]]);
   });
 
   it('requires the analytics customer plural and the independently formatted total', () => {

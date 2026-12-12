@@ -1,5 +1,5 @@
 {
-  "id": "f90544d3-4181-46c0-9855-16f1309d66e5",
+  "id": "e402f2bf-5fad-4405-8e4f-b246a27ce24c",
   "prevId": "075f0b2b-898a-4fd5-9294-073831fde7a4",
   "version": "7",
   "dialect": "postgresql",
@@ -23458,162 +23458,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.network_official_publications": {
-      "name": "network_official_publications",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "revision_id": {
-          "name": "revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "post_id": {
-          "name": "post_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "publisher_user_id": {
-          "name": "publisher_user_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "content_digest": {
-          "name": "content_digest",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "screening_outcome": {
-          "name": "screening_outcome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "policy_version": {
-          "name": "policy_version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "findings": {
-          "name": "findings",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "network_official_publications_revision_uq": {
-          "name": "network_official_publications_revision_uq",
-          "columns": [
-            {
-              "expression": "revision_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "network_official_publications_post_idx": {
-          "name": "network_official_publications_post_idx",
-          "columns": [
-            {
-              "expression": "post_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "network_official_publications_revision_id_network_post_revisions_id_fk": {
-          "name": "network_official_publications_revision_id_network_post_revisions_id_fk",
-          "tableFrom": "network_official_publications",
-          "tableTo": "network_post_revisions",
-          "columnsFrom": [
-            "revision_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "network_official_publications_post_id_network_posts_id_fk": {
-          "name": "network_official_publications_post_id_network_posts_id_fk",
-          "tableFrom": "network_official_publications",
-          "tableTo": "network_posts",
-          "columnsFrom": [
-            "post_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "network_official_publications_publisher_user_id_users_id_fk": {
-          "name": "network_official_publications_publisher_user_id_users_id_fk",
-          "tableFrom": "network_official_publications",
-          "tableTo": "users",
-          "columnsFrom": [
-            "publisher_user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "network_official_publications_pass_only": {
-          "name": "network_official_publications_pass_only",
-          "value": "\"network_official_publications\".\"screening_outcome\" = 'PASS'"
-        },
-        "network_official_publications_digest_valid": {
-          "name": "network_official_publications_digest_valid",
-          "value": "\"network_official_publications\".\"content_digest\" ~ '^[0-9a-f]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "public.network_post_revisions": {
       "name": "network_post_revisions",
       "schema": "",
@@ -23636,12 +23480,6 @@
           "type": "integer",
           "primaryKey": false,
           "notNull": true
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
         },
         "body": {
           "name": "body",
@@ -23719,12 +23557,6 @@
         },
         "publication_decision_id": {
           "name": "publication_decision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "official_publication_id": {
-          "name": "official_publication_id",
           "type": "uuid",
           "primaryKey": false,
           "notNull": false
@@ -23865,19 +23697,6 @@
           ],
           "onDelete": "restrict",
           "onUpdate": "no action"
-        },
-        "network_post_revisions_official_publication_id_network_official_publications_id_fk": {
-          "name": "network_post_revisions_official_publication_id_network_official_publications_id_fk",
-          "tableFrom": "network_post_revisions",
-          "tableTo": "network_official_publications",
-          "columnsFrom": [
-            "official_publication_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -23890,15 +23709,11 @@
         },
         "network_rev_body_length": {
           "name": "network_rev_body_length",
-          "value": "char_length(\"network_post_revisions\".\"body\") BETWEEN 1 AND 4000"
+          "value": "char_length(\"network_post_revisions\".\"body\") BETWEEN 1 AND 2000"
         },
         "network_rev_body_plain_text": {
           "name": "network_rev_body_plain_text",
-          "value": "\"network_post_revisions\".\"body\" !~ '<' AND \"network_post_revisions\".\"body\" !~ '[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]'"
-        },
-        "network_rev_title_plain": {
-          "name": "network_rev_title_plain",
-          "value": "\"network_post_revisions\".\"title\" IS NULL OR (char_length(\"network_post_revisions\".\"title\") BETWEEN 1 AND 120 AND \"network_post_revisions\".\"title\" !~ '[<>]' AND \"network_post_revisions\".\"title\" !~ '[\\x00-\\x1F\\x7F]')"
+          "value": "\"network_post_revisions\".\"body\" !~ '[<>]' AND \"network_post_revisions\".\"body\" !~ '[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]'"
         },
         "network_rev_link_https": {
           "name": "network_rev_link_https",
@@ -23922,15 +23737,15 @@
         },
         "network_rev_decision_evidence": {
           "name": "network_rev_decision_evidence",
-          "value": "\"network_post_revisions\".\"status\" NOT IN ('approved','rejected') OR (\"network_post_revisions\".\"decided_at\" IS NOT NULL AND (\"network_post_revisions\".\"decided_by\" IS NOT NULL OR (\"network_post_revisions\".\"status\" = 'approved' AND \"network_post_revisions\".\"decision_basis\" IN ('direct_publication','official_direct'))))"
+          "value": "\"network_post_revisions\".\"status\" NOT IN ('approved','rejected') OR (\"network_post_revisions\".\"decided_at\" IS NOT NULL AND (\"network_post_revisions\".\"decided_by\" IS NOT NULL OR (\"network_post_revisions\".\"status\" = 'approved' AND \"network_post_revisions\".\"decision_basis\" = 'direct_publication')))"
         },
         "network_rev_decision_basis_valid": {
           "name": "network_rev_decision_basis_valid",
-          "value": "\"network_post_revisions\".\"decision_basis\" IN ('human','direct_publication','official_direct')"
+          "value": "\"network_post_revisions\".\"decision_basis\" IN ('human','direct_publication')"
         },
         "network_rev_direct_evidence": {
           "name": "network_rev_direct_evidence",
-          "value": "\"network_post_revisions\".\"decision_basis\" = 'human' OR (\"network_post_revisions\".\"decision_basis\" = 'direct_publication' AND \"network_post_revisions\".\"publication_decision_id\" IS NOT NULL AND \"network_post_revisions\".\"official_publication_id\" IS NULL AND \"network_post_revisions\".\"decided_by\" IS NULL AND \"network_post_revisions\".\"status\" IN ('approved','superseded')) OR (\"network_post_revisions\".\"decision_basis\" = 'official_direct' AND \"network_post_revisions\".\"official_publication_id\" IS NOT NULL AND \"network_post_revisions\".\"publication_decision_id\" IS NULL AND \"network_post_revisions\".\"decided_by\" IS NULL AND \"network_post_revisions\".\"status\" IN ('approved','superseded'))"
+          "value": "\"network_post_revisions\".\"decision_basis\" = 'human' OR (\"network_post_revisions\".\"publication_decision_id\" IS NOT NULL AND \"network_post_revisions\".\"decided_by\" IS NULL AND \"network_post_revisions\".\"status\" IN ('approved','superseded'))"
         },
         "network_rev_rejection_reason": {
           "name": "network_rev_rejection_reason",
@@ -24186,7 +24001,7 @@
         },
         "network_posts_state_valid": {
           "name": "network_posts_state_valid",
-          "value": "\"network_posts\".\"state\" IN ('unpublished','published','suspended','withdrawn','archived')"
+          "value": "\"network_posts\".\"state\" IN ('unpublished','published','suspended','withdrawn')"
         },
         "network_posts_pin_requires_published": {
           "name": "network_posts_pin_requires_published",
@@ -24194,7 +24009,7 @@
         },
         "network_posts_published_has_evidence": {
           "name": "network_posts_published_has_evidence",
-          "value": "\"network_posts\".\"state\" NOT IN ('published','suspended','archived') OR (\"network_posts\".\"live_revision_id\" IS NOT NULL AND \"network_posts\".\"published_at\" IS NOT NULL AND \"network_posts\".\"expires_at\" IS NOT NULL)"
+          "value": "\"network_posts\".\"state\" NOT IN ('published','suspended') OR (\"network_posts\".\"live_revision_id\" IS NOT NULL AND \"network_posts\".\"published_at\" IS NOT NULL AND \"network_posts\".\"expires_at\" IS NOT NULL)"
         },
         "network_posts_expiry_after_publish": {
           "name": "network_posts_expiry_after_publish",
@@ -42509,6 +42324,59 @@
           "value": "char_length(\"community_moderation_notices\".\"effect_code\") BETWEEN 1 AND 64"
         }
       },
+      "isRLSEnabled": false
+    },
+    "public.loyalty_redemption_schedules": {
+      "name": "loyalty_redemption_schedules",
+      "schema": "",
+      "columns": {
+        "program_id": {
+          "name": "program_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "business_id": {
+          "name": "business_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration": {
+          "name": "configuration",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "loyalty_redemption_schedule_program_business_fk": {
+          "name": "loyalty_redemption_schedule_program_business_fk",
+          "tableFrom": "loyalty_redemption_schedules",
+          "tableTo": "loyalty_programs",
+          "columnsFrom": [
+            "program_id",
+            "business_id"
+          ],
+          "columnsTo": [
+            "id",
+            "business_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     }
   },
