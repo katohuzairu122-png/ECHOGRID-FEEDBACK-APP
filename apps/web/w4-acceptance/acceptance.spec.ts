@@ -179,6 +179,10 @@ for (const locale of ['en', 'ar'] as const) {
       await expect(dismiss).not.toBeFocused();
       await page.keyboard.press('Tab');
       await expect(dismiss).toBeFocused();
+      await dialog.getByRole('button', { name: branches.workspace.review, exact: true }).tap();
+      await expect(dialog.getByRole('region', { name: branches.workspace.review, exact: true })).toContainText('فرع W5 North');
+      await dialog.getByRole('button', { name: branches.workspace.backToForm, exact: true }).tap();
+      await expect(name).toHaveValue('فرع W5 North');
       await page.keyboard.press('Escape');
       await expect(sheet).toHaveCount(0);
       await expect(trigger).toBeFocused();
@@ -207,7 +211,7 @@ for (const locale of ['en', 'ar'] as const) {
 
     await test.step('W5 touch form dialog and keyboard focus restoration', async () => {
       await page.goto('/dashboard/branches');
-      const trigger = page.getByRole('button', { name: branches.newButton, exact: true });
+      const trigger = page.getByRole('button', { name: branches.workspace.create, exact: true });
       const dialog = page.getByRole('dialog', { name: branches.form.titleNew, exact: true });
       await expect(async () => {
         await trigger.tap();
@@ -219,6 +223,10 @@ for (const locale of ['en', 'ar'] as const) {
       await page.keyboard.press('Tab');
       await expect(dialog.getByLabel(branches.form.addressLine1Label, { exact: true })).toBeFocused();
       await expect.poll(() => dialog.evaluate((node) => getComputedStyle(node).direction)).toBe(rtl ? 'rtl' : 'ltr');
+      await dialog.getByRole('button', { name: branches.workspace.review, exact: true }).tap();
+      await expect(dialog.getByRole('region', { name: branches.workspace.review, exact: true })).toContainText('فرع W5 North');
+      await dialog.getByRole('button', { name: branches.workspace.backToForm, exact: true }).tap();
+      await expect(name).toHaveValue('فرع W5 North');
       await page.keyboard.press('Escape');
       await expect(dialog).toBeHidden();
       await expect(trigger).toBeFocused();

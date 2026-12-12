@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1703,
+  "sourceKeysInNamespaces": 1794,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,11 +35,11 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1635,
+  "inScope": 1726,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 614,
-    "b3-branches": 63,
+    "b3-branches": 154,
     "b4-landing": 320,
     "b5-platform": 256,
     "b6-legal": 197
@@ -4352,6 +4352,461 @@
     },
     {
       "key": "branches.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.activity",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.activityHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.administration",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.allCountries",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.allStatuses",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.analytics",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.assignedOnly",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.attentionHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.back",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.backToForm",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.cashiers",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.changingStatus",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.clearTeamFilter",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.codes",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.confirmActive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.confirmInactive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.confirmedCustomers",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.confirmedPurchases",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.coordinates",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.country",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.create",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.created",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.createdHelp",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.creator",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.deleteHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.destructive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.directions",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.edit",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.empty",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.emptyHelp",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.fullActivity",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.identityStep",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.latitude",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.location",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.longitude",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.manage",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.manageCashiers",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.manageNamed",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.manageTeam",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.managers",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.noActivity",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.noAdministration",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.noMatches",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.notAssigned",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.notConfigured",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.notRecorded",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.overview",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.partial",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.people",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.performance",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.performanceHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.performanceUnavailable",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.period",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.periodRange",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.periods.1",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.periods.30",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.periods.7",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.qr",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.qrHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.qrRegenerated",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.recordedEvent",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.results",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.review",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.search",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.sections",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.setActive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.setInactive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.settings",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.setupLater",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.sort",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.sortName",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.sortRecent",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.status.active",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.status.archived",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.status.inactive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.statusEffect",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.statusError",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.statusHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.statusLabel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.subtitle",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.summary.active",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.summary.attention",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.summary.inactive",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.summary.total",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.team",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.teamFiltered",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.teamHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.timezone",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.unavailable",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.updated",
       "namespace": "branches",
       "batch": "b3-branches"
     },
