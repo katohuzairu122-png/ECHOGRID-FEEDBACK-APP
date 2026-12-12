@@ -17,9 +17,14 @@ Posting itself needs `COMMUNITY_CUSTOMER_POSTS_ENABLED` AND `NETWORK_FEED_ENABLE
 * Each Community section is now derived from its own capability probe (people: profile, New post: own posts, notifications: unread count, journeys: own journeys). A closed control hides only its own section; a 403 (not yet eligible) keeps the section visible so its page can explain; a transient failure never hides a section.
 * The Feed now carries a "New post" and "My posts" entry (existing translated labels) while the posting capability exists, so a customer no longer has to pass through People.
 
-## 3. Not built in this change (open, recorded in the register)
+## 3. MEDIA-02D/E (development only)
 
-MEDIA-02D profile reconciliation; MEDIA-02E customer risk-based direct publication; MEDIA-02F business integration (categories, hashtags, mentions, rich text, preview); MEDIA-02G shared editor across the three publishers; actionable "not yet eligible" explanations (need twelve-locale drafts); signed-in browser acceptance of the eight roles. These need Owner decisions D2 to D6 and a customer-side screening contract; none is started.
+* 02E: customer direct publication on the shared MEDIA-01 screening contract, behind the NEW closed control `COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED` (needs `COMMUNITY_CUSTOMER_POSTS_ENABLED` and migration 0164). PASS publishes at once with append-only evidence and no human decider; CORRECTION_REQUIRED and BLOCKED store nothing and answer 422 with the rule codes; REVIEW_REQUIRED uses the existing moderator queue; SCREENING_UNAVAILABLE answers 503 and stores nothing. A customer text may not contain @mentions (the business association stays the explicit `businessId`). Moderator removal, reports, appeals, sanctions and the pending-post limit are unchanged. Database guards bind the evidence to the exact revision text (digest), its author and a still-eligible account; evidence is append-only. Not built: customer images or video and rich formatting (existing media control and the 10-second video decision), customer-specific numeric limits (D5).
+* 02D: the existing approved rule stays: posting needs an explicit, discoverable Community profile (opt-in). Nothing is made discoverable automatically and no private identity is copied. The composer now sends a customer with a missing or non-discoverable profile to the profile form (People) instead of showing a form the API would refuse. Reusing the account display name or avatar as a suggestion needs an Owner privacy decision and is open.
+
+## 3b. Not built in this change (open, recorded in the register)
+
+MEDIA-02F business integration (categories, hashtags, mentions, rich text, preview); MEDIA-02G shared editor across the three publishers; actionable "not yet eligible" explanations (need twelve-locale drafts); signed-in browser acceptance of the eight roles. These need Owner decisions D2 to D6 and a customer-side screening contract; none is started.
 
 ## 4. Activation matrix
 
@@ -28,6 +33,7 @@ MEDIA-02D profile reconciliation; MEDIA-02E customer risk-based direct publicati
 | `NETWORK_FEED_ENABLED` | Community Feed and every official post route | none | network (0160 and earlier) | UNKNOWN | true (per release record) | customer session | already open |
 | `COMMUNITY_PROFILES_DISCOVERY_ENABLED` | Community profiles and People | Feed | community social tables | UNKNOWN | UNKNOWN | verified phone | yes, per environment |
 | `COMMUNITY_CUSTOMER_POSTS_ENABLED` | Customer posts (pre-moderated) | Feed | community customer posts | UNKNOWN | UNKNOWN | verified phone, participation | yes |
+| `COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED` | Customer direct publication after a screening PASS | customer posts, Feed | 0164 | closed (not set) | closed (not set) | verified phone, discoverable profile | yes |
 | `COMMUNITY_CUSTOMER_MEDIA_ENABLED` | Customer post media | Feed, posts | community media | UNKNOWN | UNKNOWN | as posts | yes |
 | `COMMUNITY_INTERACTIONS_ENABLED` | Comments and reactions | Feed | community interactions | UNKNOWN | UNKNOWN | as posts | yes |
 | `NETWORK_BUSINESS_PUBLISHING_ENABLED` | Business post authoring | Feed | 0160 | UNKNOWN | UNKNOWN | business role permissions | yes |

@@ -552,8 +552,8 @@ Owner decision D1 is RESOLVED and mandatory: official direct publishing belongs 
 | MEDIA-02A | Customer publishing visibility: cause analysis and activation matrix (`MEDIA_02_ACTIVATION_MATRIX.md`); live production values not verifiable from the session | analysed in code; production blocker unverified, evidence needed |
 | MEDIA-02B | Community sections decoupled from the notifications request; per-capability probes | implemented, tested (component, local) |
 | MEDIA-02C | New post and My posts entry on the Feed | implemented, tested (type and component, local); signed-in browser check not run |
-| MEDIA-02D | Customer profile reconciliation | open, not started |
-| MEDIA-02E | Customer risk-based direct publication | open, not started (needs MEDIA-03 contract and D5) |
+| MEDIA-02D | Customer profile reconciliation: the discoverable-profile rule is kept; the composer routes to the profile form; account-name or avatar reuse needs an Owner privacy decision | implemented (routing only), tested (local); identity reuse open |
+| MEDIA-02E | Customer direct publication on the shared screening contract, closed control `COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED`, migration 0164, append-only evidence | implemented, tested (unit and PostgreSQL integration, local); customer numeric limits (D5), media and rich formatting open |
 | MEDIA-02F | Business publishing integration (categories, hashtags, mentions, rich text, preview) | open, not started |
 | MEDIA-02G | Shared editor for official, business and customer publishers | open, not started |
 | MEDIA-02H | Activation governance matrix | implemented as a document; live values UNKNOWN |
