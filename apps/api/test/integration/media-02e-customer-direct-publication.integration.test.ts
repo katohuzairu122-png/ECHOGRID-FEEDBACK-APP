@@ -104,4 +104,16 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-02E customer direct publicatio
     await closed.decide(moderator, otherRev, { approve: true });
     expect((await q('select decision_basis from community_customer_post_revisions where id=$1', [otherRev]))[0].decision_basis).toBe('human');
   });
+
+  it('erasing a customer removes their posts and direct-publication evidence together (no orphan, no blocked erasure), while direct evidence deletion is refused', async () => {
+    const id = (await q("INSERT INTO customers (status) VALUES ('active') RETURNING id"))[0].id as string;
+    await new CommunityProfilesService(buildDb(admin) as never).upsertOwn(id, { displayName: `erase ${run}`, discoverable: true });
+    const r = await direct.create(id, { kind: 'status', body: `A post that will be erased with its owner ${run}`, contentLocale: 'en' });
+    expect(r.state).toBe('published');
+    const [{ id: evId }] = await q('select e.id from community_customer_publications e join community_customer_posts p on p.id=e.post_id where p.handle=$1', [r.handle]);
+    await expect(admin.query('delete from community_customer_publications where id=$1', [evId])).rejects.toThrow(/append-only/);
+    await admin.query('delete from customers where id=$1', [id]);
+    expect((await q('select count(*)::int n from community_customer_publications where id=$1', [evId]))[0].n).toBe(0);
+    expect((await q('select count(*)::int n from community_customer_posts where handle=$1', [r.handle]))[0].n).toBe(0);
+  });
 });

@@ -15,21 +15,29 @@ CREATE TABLE "community_customer_publications" (
 ALTER TABLE "community_customer_post_revisions" DROP CONSTRAINT "community_customer_rev_decision_evidence";--> statement-breakpoint
 ALTER TABLE "community_customer_post_revisions" ADD COLUMN "decision_basis" text DEFAULT 'human' NOT NULL;--> statement-breakpoint
 ALTER TABLE "community_customer_post_revisions" ADD COLUMN "publication_id" uuid;--> statement-breakpoint
-ALTER TABLE "community_customer_publications" ADD CONSTRAINT "community_customer_publications_revision_id_community_customer_post_revisions_id_fk" FOREIGN KEY ("revision_id") REFERENCES "public"."community_customer_post_revisions"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "community_customer_publications" ADD CONSTRAINT "community_customer_publications_post_id_community_customer_posts_id_fk" FOREIGN KEY ("post_id") REFERENCES "public"."community_customer_posts"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "community_customer_publications" ADD CONSTRAINT "community_customer_publications_author_customer_id_customers_id_fk" FOREIGN KEY ("author_customer_id") REFERENCES "public"."customers"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "community_customer_publications" ADD CONSTRAINT "community_customer_publications_revision_id_community_customer_post_revisions_id_fk" FOREIGN KEY ("revision_id") REFERENCES "public"."community_customer_post_revisions"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "community_customer_publications" ADD CONSTRAINT "community_customer_publications_post_id_community_customer_posts_id_fk" FOREIGN KEY ("post_id") REFERENCES "public"."community_customer_posts"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "community_customer_publications" ADD CONSTRAINT "community_customer_publications_author_customer_id_customers_id_fk" FOREIGN KEY ("author_customer_id") REFERENCES "public"."customers"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
 CREATE UNIQUE INDEX "community_customer_publications_revision_uq" ON "community_customer_publications" USING btree ("revision_id");--> statement-breakpoint
 CREATE INDEX "community_customer_publications_post_idx" ON "community_customer_publications" USING btree ("post_id","created_at");--> statement-breakpoint
-ALTER TABLE "community_customer_post_revisions" ADD CONSTRAINT "community_customer_post_revisions_publication_id_community_customer_publications_id_fk" FOREIGN KEY ("publication_id") REFERENCES "public"."community_customer_publications"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "community_customer_post_revisions" ADD CONSTRAINT "community_customer_post_revisions_publication_id_community_customer_publications_id_fk" FOREIGN KEY ("publication_id") REFERENCES "public"."community_customer_publications"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "community_customer_post_revisions" ADD CONSTRAINT "community_customer_rev_basis_valid" CHECK ("community_customer_post_revisions"."decision_basis" IN ('human','direct'));--> statement-breakpoint
 ALTER TABLE "community_customer_post_revisions" ADD CONSTRAINT "community_customer_rev_direct_evidence" CHECK ("community_customer_post_revisions"."decision_basis" = 'human' OR ("community_customer_post_revisions"."publication_id" IS NOT NULL AND "community_customer_post_revisions"."decided_by" IS NULL));--> statement-breakpoint
 ALTER TABLE "community_customer_post_revisions" ADD CONSTRAINT "community_customer_rev_decision_evidence" CHECK ("community_customer_post_revisions"."status" NOT IN ('approved','rejected') OR ("community_customer_post_revisions"."decided_at" IS NOT NULL AND ("community_customer_post_revisions"."decided_by" IS NOT NULL OR ("community_customer_post_revisions"."status" = 'approved' AND "community_customer_post_revisions"."decision_basis" = 'direct' AND "community_customer_post_revisions"."publication_id" IS NOT NULL))));
+
 --> statement-breakpoint
 -- MEDIA-02E hand-written guards. Customer direct publication is evidence-bound: a revision may be approved WITHOUT a human decider only when an append-only
 -- PASS evidence row exists for exactly that revision, its text digest, its author and a still-eligible account. Human moderation (decided_by) is unchanged.
 CREATE OR REPLACE FUNCTION community_customer_publication_check() RETURNS trigger LANGUAGE plpgsql AS $fn$
 DECLARE rev community_customer_post_revisions%ROWTYPE; post community_customer_posts%ROWTYPE;
 BEGIN
+  IF TG_OP = 'DELETE' THEN
+    -- Only the erasure cascade (the parent post is already gone) may remove evidence; no direct delete.
+    IF EXISTS (SELECT 1 FROM community_customer_posts WHERE id = OLD.post_id) THEN
+      RAISE EXCEPTION 'customer publication evidence is append-only' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+    RETURN OLD;
+  END IF;
   IF TG_OP <> 'INSERT' THEN
     RAISE EXCEPTION 'customer publication evidence is append-only' USING ERRCODE = 'integrity_constraint_violation';
   END IF;
@@ -80,3 +88,8 @@ CREATE TRIGGER community_customer_revision_direct_guard_trg BEFORE UPDATE ON com
   FOR EACH ROW EXECUTE FUNCTION community_customer_revision_direct_guard();
 --> statement-breakpoint
 ALTER TABLE community_customer_post_revisions ENABLE ALWAYS TRIGGER community_customer_revision_direct_guard_trg;
+--> statement-breakpoint
+CREATE TRIGGER community_customer_post_revisions_no_truncate BEFORE TRUNCATE ON community_customer_post_revisions
+  FOR EACH STATEMENT EXECUTE FUNCTION network_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE community_customer_post_revisions ENABLE ALWAYS TRIGGER community_customer_post_revisions_no_truncate;

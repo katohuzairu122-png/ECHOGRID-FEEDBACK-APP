@@ -53,7 +53,7 @@ export const communityCustomerPostRevisions = pgTable('community_customer_post_r
   reasonCode: text('reason_code'),
   /** MEDIA-02E: `human` (a moderator decided) or `direct` (the shared screening returned PASS; evidence row required, no human decider). */
   decisionBasis: text('decision_basis').notNull().default('human'),
-  publicationId: uuid('publication_id').references((): AnyPgColumn => communityCustomerPublications.id, { onDelete: 'restrict' }),
+  publicationId: uuid('publication_id').references((): AnyPgColumn => communityCustomerPublications.id, { onDelete: 'no action' }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   uniqueIndex('community_customer_post_revisions_no_uq').on(t.postId, t.revisionNo),
@@ -77,9 +77,9 @@ export const communityCustomerPostRevisions = pgTable('community_customer_post_r
  */
 export const communityCustomerPublications = pgTable('community_customer_publications', {
   id: uuid('id').primaryKey().defaultRandom(),
-  revisionId: uuid('revision_id').notNull().references((): AnyPgColumn => communityCustomerPostRevisions.id, { onDelete: 'restrict' }),
-  postId: uuid('post_id').notNull().references(() => communityCustomerPosts.id, { onDelete: 'restrict' }),
-  authorCustomerId: uuid('author_customer_id').notNull().references(() => customers.id, { onDelete: 'restrict' }),
+  revisionId: uuid('revision_id').notNull().references((): AnyPgColumn => communityCustomerPostRevisions.id, { onDelete: 'cascade' }),
+  postId: uuid('post_id').notNull().references(() => communityCustomerPosts.id, { onDelete: 'cascade' }),
+  authorCustomerId: uuid('author_customer_id').notNull().references(() => customers.id, { onDelete: 'cascade' }),
   contentDigest: text('content_digest').notNull(),
   screeningOutcome: text('screening_outcome').notNull(),
   policyVersion: text('policy_version').notNull(),

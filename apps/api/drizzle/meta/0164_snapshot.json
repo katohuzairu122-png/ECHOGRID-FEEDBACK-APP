@@ -1,5 +1,5 @@
 {
-  "id": "cfbd80e3-2046-4de7-8b10-87196902b253",
+  "id": "2059a124-eb25-4cb9-8711-7cbaf7dd9262",
   "prevId": "3c4dcfb0-1fcb-49ee-97de-29449ef147fe",
   "version": "7",
   "dialect": "postgresql",
@@ -26065,7 +26065,7 @@
           "columnsTo": [
             "id"
           ],
-          "onDelete": "restrict",
+          "onDelete": "no action",
           "onUpdate": "no action"
         }
       },
@@ -26418,7 +26418,7 @@
           "columnsTo": [
             "id"
           ],
-          "onDelete": "restrict",
+          "onDelete": "cascade",
           "onUpdate": "no action"
         },
         "community_customer_publications_post_id_community_customer_posts_id_fk": {
@@ -26431,7 +26431,7 @@
           "columnsTo": [
             "id"
           ],
-          "onDelete": "restrict",
+          "onDelete": "cascade",
           "onUpdate": "no action"
         },
         "community_customer_publications_author_customer_id_customers_id_fk": {
@@ -26444,7 +26444,7 @@
           "columnsTo": [
             "id"
           ],
-          "onDelete": "restrict",
+          "onDelete": "cascade",
           "onUpdate": "no action"
         }
       },
