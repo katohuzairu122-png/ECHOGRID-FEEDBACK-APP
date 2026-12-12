@@ -88,8 +88,10 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     if (!NETWORK_DRAFT_HANDLE.test(h)) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
     return h;
   };
+  // WEB-04: audit_log.entity_id is a uuid column and the report routes address a post by its opaque 22-character handle, so the handle goes in the
+  // details (the entity id stays empty). Passing the handle as the entity id made the audit insert fail and lose the row.
   const auditReport = (c: Context<Env>, action: string, handle: string, details?: unknown) =>
-    c.set('auditMetadata', { action, entityType: 'network_post', entityId: handle, ...(details !== undefined ? { details } : {}) });
+    c.set('auditMetadata', { action, entityType: 'network_post', details: { handle, ...(details && typeof details === 'object' ? details : {}) } });
 
   routes.get('/reports', requireNetworkPlatformPermission('network:moderate'), (c) =>
     moderation(c, async (service) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await service.reportQueue()); }));

@@ -414,9 +414,55 @@ Directive: web experience for direct publication (SCREEN-01E-W), reports (01F-W)
 | WEB-01-6 | Responsibility notice in My Posts and Notices (Owner's exact principle; no claim that the platform has no responsibility) | implemented; tested locally; CI verified (30/30 on `d05c8a34`); not merged |
 | WEB-01-7 | Copy: 77 keys in en, fr, es, ar and the 12 draft locales (hi, ur, fil, bn, sw, lg, tr, de, pt, ru, id, zh-Hans); i18n gate pinned to 3325 keys and 39900 strings | implemented; tested locally; CI verified (30/30 on `d05c8a34`); machine-assisted drafts, NOT legally approved, NOT activated |
 | WEB-01-8 | Real-Chromium acceptance: en, fr, es, ar, Day and Night, desktop and mobile (static fixtures; the open Report form and the live appeal submission are covered by jsdom component tests, not by the browser spec) | tested locally (16 specs); CI verified (30/30 on `d05c8a34`) |
-| WEB-01-9 | Moderator triage and appeal queues in the platform console | NOT BUILT: not requested in the brief's phases; API routes exist (`/platform/network`). Needs authorization |
+| WEB-01-9 | Moderator triage and appeal queues in the platform console | superseded by COMMUNITY-SCREEN-WEB-02 below |
 | WEB-01-10 | Reinstatement route, business-user reporters, registered-contact notices | NOT BUILT: need a ruling or authorization |
 | WEB-01-CI | Hosted CI on the draft PR (#858) | CI verified (30/30 on head `d05c8a34`); not merged; not deployed; not activated |
+
+## COMMUNITY-SCREEN-WEB-02 (Owner authorization 2026-12-11; development only)
+
+Authorization: "Authorize COMMUNITY-SCREEN-WEB-02". Scope as proposed in the WEB-01 report: the English-only platform moderator queues for reports and appeals on business posts. Stacked on the WEB-01 branch (#858). No API change. Do not merge, deploy, activate or apply migrations.
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| WEB-02-1 | Reports queue (`/platform/network-moderation/reports`): urgent first, reasons, counts, re-screen with the current policy, hide pending review (urgent only, no enforcement recorded), dismiss, confirm violation and remove; confirmation required; no reporter or post text | implemented; tested locally; not merged |
+| WEB-02-2 | Appeals queue (`/platform/network-moderation/appeals`): statement, original reason, required reviewer, uphold, overturn or modify (replacement reason), reason shown to the business, confirmation; reviewer separation and the administrator rule stay server-enforced | implemented; tested locally; not merged |
+| WEB-02-3 | English only, like the rest of the platform console (no translation keys added) | implemented |
+| WEB-02-CI | Hosted CI (carried by #861) | CI verified (27 of 27 checks, head `9f519d7f`, PR #861 based on `main`); not merged on `main`; not deployed; not activated |
+
+## COMMUNITY-SCREEN-WEB-03 (Owner authorization 2026-12-11; development only)
+
+Authorization: "Authorize COMMUNITY-SCREEN-WEB-03". Scope as proposed in the WEB-02 report: a real-browser acceptance spec for the platform moderator queues. Test-only; no product change. Stacked on WEB-02 (#859).
+
+| ID | Item | Status (strict) |
+|---|---|---|
+| WEB-03-1 | Real-Chromium spec of the reports and appeals queues (static fixtures, desktop and mobile): groups and urgency, conditional Hide control, labelled controls, decision fieldset, long and bidirectional text, empty states, no overflow | implemented; tested locally (6 specs); not merged |
+| WEB-03-2 | Live-API and submit-flow browser run of the console (needs wrangler, Next dev server, seeded Postgres) | NOT RUN: not part of this block |
+| WEB-03-CI | Hosted CI (carried by #861) | CI verified (27 of 27 checks, head `9f519d7f`); not merged on `main`; not deployed; not activated |
+
+
+## COMMUNITY-SCREEN-WEB-04 (Owner authorization 2026-12-11, "Option A: Live-API browser acceptance testing"; development only)
+
+Authorization: complete the Community moderation journey in real browsers against a live local API and a disposable PostgreSQL database (migrations 0160 and 0161 applied to that disposable database only); verify persistence, authorization, tenant isolation, audit and disabled controls; fix demonstrated defects; run regression tests. Restrictions recorded: no production customer data; no shared-database migration; direct publication not activated; no merge or deployment. Stacked on WEB-03 (#860).
+
+| ID | Item | Status |
+|---|---|---|
+| WEB-04-1 | Live journey spec `apps/web/e2e/acceptance/community-moderation-live.spec.ts` (opt-in) and disposable seed `apps/api/scripts/community-moderation-live-seed.ts` (refuses any non-local, non-`e2e*` database): owner posts, one platform approval (a business post needs one), verified customer reports, moderator confirms removal, notice, appeal, independent administrator overturns, post restored | implemented; tested locally (7 of 7, desktop Chromium, live API, disposable DB); not merged |
+| WEB-04-2 | Negative paths verified live: anonymous 401, unverified customer 403 (no row), support role and business owner refused on the moderator routes, repeat approval refused, another business gets 404 on the notice and appeal and sees no notices, header spoofing refused, blank appeal refused, duplicate appeal 409, original reviewer refused on the appeal (403), Feed off or distribution off gives 404 on reports, publishing off gives 404 on post creation while notices stay readable | tested locally; not merged |
+| WEB-04-3 | Defect fixed: the report confirm, dismiss and hide audit rows were lost because the 22-character post handle was passed as the uuid `audit_log.entity_id`; the handle now goes in the audit details (`apps/api/src/platform/network-moderation.routes.ts`) | implemented; tested locally (live spec asserts the row and its handle); not merged |
+| WEB-04-4 | Not covered by this block: the customer report is not written to `audit_log` (it is in `business_post_reports`); level-2 appeal needing administrator, report rate limit and hide-pending-review are covered by the existing PostgreSQL integration suite, not re-driven in a browser; mobile viewport not re-run live; business-user reporters, reinstatement route and registered-contact notices remain unbuilt | recorded |
+| WEB-04-CI | Hosted CI | CI verified (27 of 27 checks, head `9f519d7f`); PR #861 is a draft based on `main`; not merged; not deployed; not activated |
+
+## COMMUNITY-SCREEN FINAL RELEASE READINESS (Owner directive 2026-12-11; preparation only)
+
+Directive: verify the latest remote commit and hosted CI, confirm WEB-02/03/04 are in the diff against `main`, check the stacked merges lost nothing, prepare the production migration assessment, inventory deployable work, keep unapproved features inactive. No merge, no shared-database migration, no deployment.
+
+| ID | Item | Status |
+|---|---|---|
+| REL-0161-1 | Head `9f519d7f` of #861 verified remote; hosted CI 27 of 27 green; diff against `main` is 15 files containing WEB-02, WEB-03 and WEB-04; every file of the stacked branches is present, nothing deleted against `main` (`main` holds WEB-01 only: the stacked merges of #859 and #860 landed in their base branches) | CI verified; not merged |
+| REL-0161-2 | Pending range on production and staging is 0154-0161 (8 migrations), not 0155-0161: ledger is 154 rows (0000-0153) on both, read-only `SELECT` only | verified (read-only) |
+| REL-0161-3 | Migration assessment `RELEASE_PREPARATION_0154_0161_2026-12-11.md` with sequential-upgrade rehearsal from ledger 154, clean-replay schema equality, rollback script `rollback/0154_0161_rollback.sql` (single transaction, data-loss guard), rollback-to-schema equality, re-apply | prepared and tested locally (disposable PostgreSQL 16); NOT executed against any shared environment; no restore point taken |
+| REL-0161-4 | Inventory of the 34 commits on `main` since the last production deploy (`305bd376`), their controls and posture on deploy | recorded; nothing deployed or activated |
+| REL-0161-5 | Open questions for the Owner: restore point and staging first; whether Report Post, Notices and the queues need their own control (they follow the already-enabled Feed controls); reinstatement route, business-user reporters, registered-contact notices; legal text and draft-locale approval | open |
 
 ### CUSTOMER-FLOAT-ANDROID-01 — Native Android floating customer card
 
