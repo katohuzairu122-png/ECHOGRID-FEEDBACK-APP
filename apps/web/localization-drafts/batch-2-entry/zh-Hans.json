@@ -2663,6 +2663,17 @@
         "closed": "已关闭"
       },
       "unavailable": "您的商家暂不能使用客户目录。"
+    },
+    "richEditor": {
+      "formatting": "格式",
+      "heading": "标题",
+      "bold": "粗体",
+      "italic": "斜体",
+      "bullet": "项目符号列表",
+      "numbered": "编号列表",
+      "quote": "引用",
+      "link": "链接",
+      "help": "使用工具栏添加标题、粗体、斜体、列表、引用和链接。支持话题标签。绝不允许使用 HTML。"
     }
   },
   "messaging": {

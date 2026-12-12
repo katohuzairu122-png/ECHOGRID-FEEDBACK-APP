@@ -78,8 +78,8 @@ describe('resolveDailyPostCap (BCOMM-03)', () => {
 
 describe('MEDIA-02F normalizeBusinessContent', () => {
   const base = { contentLocale: 'en' };
-  it('accepts hashtags, formatting and up to 4,000 characters', () => {
-    const out = normalizeBusinessContent({ ...base, body: `**Fresh** bread today #bakery ${'a'.repeat(2500)}` });
+  it('accepts hashtags, formatting and up to the 2,000-character policy length', () => {
+    const out = normalizeBusinessContent({ ...base, body: `**Fresh** bread today #bakery ${'a'.repeat(1900)}` });
     expect(out.body).toContain('#bakery');
     expect(out.title ?? null).toBeNull();
   });
@@ -87,6 +87,6 @@ describe('MEDIA-02F normalizeBusinessContent', () => {
     expect(() => normalizeBusinessContent({ ...base, body: 'Hello @someone' })).toThrow(/mention/i);
     expect(() => normalizeBusinessContent({ ...base, body: '<b>x</b>' })).toThrow();
     expect(() => normalizeBusinessContent({ ...base, body: 'Call 555 123 4567 now' })).toThrow();
-    expect(() => normalizeBusinessContent({ ...base, body: 'a'.repeat(4001) })).toThrow();
+    expect(() => normalizeBusinessContent({ ...base, body: 'a'.repeat(2001) })).toThrow();
   });
 });

@@ -4,7 +4,7 @@ import {
   type ScreeningCheckId, type ScreeningContext,
 } from '@echo-grid-feedback/shared-types';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
-import { normalizeNetworkContent, NetworkContentError } from './network-post';
+import { normalizeBusinessContent, NetworkContentError } from './network-post';
 
 const server: ScreeningContext = { businessActive: true, profilePublished: true, allowedLinkHost: 'cafe.example', recentBodies: [], postsInLast24h: 0, dailyCap: 5 };
 const status = (r: ReturnType<typeof evaluateScreening>, id: ScreeningCheckId) => r.checks.find((c) => c.id === id)!;
@@ -115,7 +115,7 @@ describe('parity with the publication content rules', () => {
   ];
   it.each(corpus.map((c, i) => [i, c] as const))('case %i agrees', (_i, input) => {
     let refused = false;
-    try { normalizeNetworkContent(input); } catch (e) { if (e instanceof NetworkContentError) refused = true; else throw e; }
+    try { normalizeBusinessContent(input); } catch (e) { if (e instanceof NetworkContentError) refused = true; else throw e; }
     const host = input.linkUrl ? (() => { try { return new URL(input.linkUrl!).hostname.toLowerCase().replace(/^www\./, ''); } catch { return 'cafe.example'; } })() : 'cafe.example';
     const r = evaluateScreening(input, { ...server, allowedLinkHost: host });
     const objective = r.checks.filter((c) => ['body_length', 'language_format', 'contact_info', 'link'].includes(c.id));

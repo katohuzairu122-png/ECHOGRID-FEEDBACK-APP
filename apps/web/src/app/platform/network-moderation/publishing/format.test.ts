@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyFormat } from './format';
+import { applyFormat } from '@/components/rich-content/format';
 import { describeFinding, describePublish } from './status';
 
 describe('editor toolbar transforms', () => {

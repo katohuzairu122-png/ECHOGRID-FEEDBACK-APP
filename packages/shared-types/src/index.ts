@@ -44,6 +44,7 @@ export * from './partner-credits';
 export * from './network-drafts';
 
 export * from './network-feed';
+export * from './network-categories';
 export * from './loyalty-money';
 export * from './loyalty-programs';
 export * from './loyalty-engines';

@@ -2663,6 +2663,17 @@
         "closed": "Encerrada"
       },
       "unavailable": "A lista de clientes ainda não está disponível para sua empresa."
+    },
+    "richEditor": {
+      "formatting": "Formatação",
+      "heading": "Título",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "bullet": "Lista com marcadores",
+      "numbered": "Lista numerada",
+      "quote": "Citação",
+      "link": "Ligação",
+      "help": "Use a barra de ferramentas para títulos, negrito, itálico, listas, citações e links. Hashtags são suportadas. HTML nunca é permitido."
     }
   },
   "messaging": {

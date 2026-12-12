@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useEffect, useRef, type ReactNode } from 'react';
+import { useActionState, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -9,6 +9,8 @@ import {
   markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, type SocialState,
 } from '@/lib/actions/community-social';
 import { POST_KINDS, REPORT_REASONS } from '@/lib/community-social-constants';
+import { FormatToolbar } from '@/components/rich-content/format-toolbar';
+import { RichContent } from '@/components/rich-content/rich-content';
 import styles from './social.module.css';
 
 const INITIAL: SocialState = {};
@@ -61,14 +63,21 @@ export function PersonActions({ id, name, following }: { id: string; name: strin
 
 export function ComposeForm({ locale }: { locale: string }) {
   const t = useTranslations('loyalty.customer.community.social.compose');
+  const te = useTranslations('loyalty.richEditor');
   const { state, run, pending } = useAct(createPostAction);
+  const [body, setBody] = useState('');
+  const area = useRef<HTMLTextAreaElement>(null);
+  const labels = { formatting: te('formatting'), heading: te('heading'), bold: te('bold'), italic: te('italic'), bullet: te('bullet'), numbered: te('numbered'), quote: te('quote'), link: te('link') };
   return (
     <form action={run} className={styles.panel} encType="multipart/form-data">
       <h2>{t('title')}</h2>
       <p className={styles.muted}>{t('review')}</p>
       <div className={styles.field}><label htmlFor="cp-kind">{t('kind')}</label>
         <select id="cp-kind" name="kind" className={styles.select} defaultValue="status">{POST_KINDS.map((k) => <option key={k} value={k}>{t(`kinds.${k}`)}</option>)}</select></div>
-      <div className={styles.field}><label htmlFor="cp-body">{t('body')}</label><textarea id="cp-body" name="body" className={styles.textarea} maxLength={2000} required /></div>
+      <div className={styles.field}><label htmlFor="cp-body">{t('body')}</label><FormatToolbar area={area} value={body} onChange={setBody} labels={labels} />
+        <textarea id="cp-body" name="body" ref={area} value={body} onChange={(e) => setBody(e.target.value)} className={styles.textarea} maxLength={2000} required aria-describedby="cp-body-help" />
+        <span id="cp-body-help" className={styles.muted}>{te('help')} {[...body].length}/2000</span></div>
+      {body.trim() ? <div className={styles.field} data-testid="customer-post-preview"><RichContent body={body} /></div> : null}
       <div className={styles.field}><label htmlFor="cp-image">{t('image')}</label><input id="cp-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" className={styles.input} /><span className={styles.muted}>{t('imageHelp')}</span></div>
       <input type="hidden" name="contentLocale" value={locale} />
       <div className={styles.row}><button className={`${styles.button} ${styles.primary}`} disabled={pending}>{pending ? t('sending') : t('send')}</button>{state.ok ? <span role="status">{t('sent')}</span> : null}<ErrorLine state={state} /></div>

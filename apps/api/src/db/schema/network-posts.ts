@@ -78,6 +78,8 @@ export const networkPostRevisions = pgTable('network_post_revisions', {
   revisionNo: integer('revision_no').notNull(),
   /** MEDIA-01C: optional official headline (plain text, at most 120 characters). Part of the content digest when present. */
   title: text('title'),
+  /** MEDIA-02F: business publication category (closed set, label only). Part of the content digest when present; immutable once submitted. */
+  category: text('category'),
   body: text('body').notNull(),
   linkUrl: text('link_url'),
   contentLocale: text('content_locale').notNull(),

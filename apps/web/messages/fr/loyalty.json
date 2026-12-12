@@ -2497,5 +2497,16 @@
         "UNKNOWN": "inconnu"
       }
     }
+  },
+  "richEditor": {
+    "formatting": "Mise en forme",
+    "heading": "Titre",
+    "bold": "Gras",
+    "italic": "Italique",
+    "bullet": "Liste à puces",
+    "numbered": "Liste numérotée",
+    "quote": "Citation",
+    "link": "Lien",
+    "help": "Utilisez la barre d'outils pour les titres, le gras, l'italique, les listes, les citations et les liens. Les hashtags sont pris en charge. Le HTML n'est jamais autorisé."
   }
 }

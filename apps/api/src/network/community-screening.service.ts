@@ -94,7 +94,7 @@ export class CommunityScreeningService {
     if (!revision) throw new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
     const policy = await this.activePolicy();
     const result = evaluateScreening(
-      { body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale, hasImage: revision.imageAssetId !== null },
+      { title: revision.title, body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale, hasImage: revision.imageAssetId !== null },
       await this.context(businessId, post.id, policy), policy,
     );
     if (result.verdict === 'checking') throw new AppError('Screening could not be completed. Try again.', 503, 'SCREENING_UNAVAILABLE');

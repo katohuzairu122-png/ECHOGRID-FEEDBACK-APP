@@ -2497,5 +2497,16 @@
         "UNKNOWN": "desconocido"
       }
     }
+  },
+  "richEditor": {
+    "formatting": "Formato",
+    "heading": "Título",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "bullet": "Lista con viñetas",
+    "numbered": "Lista numerada",
+    "quote": "Cita",
+    "link": "Enlace",
+    "help": "Use la barra de herramientas para títulos, negrita, cursiva, listas, citas y enlaces. Se admiten hashtags. Nunca se permite HTML."
   }
 }

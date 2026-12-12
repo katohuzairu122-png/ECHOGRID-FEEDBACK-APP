@@ -2663,6 +2663,17 @@
         "closed": "Kapatıldı"
       },
       "unavailable": "Müşteri dizini işletmeniz için henüz kullanılamıyor."
+    },
+    "richEditor": {
+      "formatting": "Biçimlendirme",
+      "heading": "Başlık",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "bullet": "Madde işaretli liste",
+      "numbered": "Numaralı liste",
+      "quote": "Alıntı",
+      "link": "Bağlantı",
+      "help": "Başlıklar, kalın, italik, listeler, alıntılar ve bağlantılar için araç çubuğunu kullanın. Etiketler desteklenir. HTML hiçbir zaman izin verilmez."
     }
   },
   "messaging": {

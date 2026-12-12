@@ -7,7 +7,7 @@ import { Badge, Button, Input, Label } from '@/components/ui';
 import { RichContent } from '@/components/rich-content/rich-content';
 import { locales, moderationPath } from '../moderation';
 import { manageAction, publishingAction, type PublishingState } from './actions';
-import { applyFormat, type FormatKind } from './format';
+import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { describeFinding, describePublish } from './status';
 
 export interface PublicationItem {
@@ -24,7 +24,6 @@ const STATUS_LABEL: Record<string, string> = {
   expired: 'Expired — not public', withdrawn: 'Withdrawn — not public',
 };
 const field = 'w-full rounded-md border border-neutral-300 bg-neutral-50 p-2 text-sm text-neutral-900';
-const TOOLS: Array<[FormatKind, string, string]> = [['heading', 'H', 'Heading'], ['bold', 'B', 'Bold'], ['italic', 'I', 'Italic'], ['bullet', '•', 'Bulleted list'], ['numbered', '1.', 'Numbered list'], ['quote', '❝', 'Quotation'], ['link', '🔗', 'Link']];
 
 function Composer({ initial, capabilities }: { initial: EditorInitial | undefined; capabilities: PublishingCapabilities }) {
   const direct = capabilities.canPublish && capabilities.directEnabled;
@@ -39,12 +38,6 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
   const over = count > OFFICIAL_MAX_BODY_CHARS;
   const verdict = state.result ? describePublish(state.result) : null;
 
-  const format = (kind: FormatKind) => {
-    const el = area.current; if (!el) return;
-    const edit = applyFormat(body, el.selectionStart, el.selectionEnd, kind);
-    setBody(edit.value);
-    requestAnimationFrame(() => { el.focus(); el.setSelectionRange(edit.selectionStart, edit.selectionEnd); });
-  };
 
   return (
     <section aria-labelledby="compose-title" className="min-w-0 space-y-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4">
@@ -69,11 +62,7 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
         </div>
         <div className="space-y-1">
           <Label htmlFor="pub-body">Content</Label>
-          <div role="toolbar" aria-label="Formatting" className="flex flex-wrap gap-1">
-            {TOOLS.map(([kind, glyph, label]) => (
-              <Button key={kind} type="button" variant="outline" aria-label={label} title={label} onClick={() => format(kind)}>{glyph}</Button>
-            ))}
-          </div>
+          <FormatToolbar area={area} value={body} onChange={setBody} labels={{ formatting: 'Formatting', heading: 'Heading', bold: 'Bold', italic: 'Italic', bullet: 'Bulleted list', numbered: 'Numbered list', quote: 'Quotation', link: 'Link' }} />
           <textarea id="pub-body" name="body" ref={area} value={body} onChange={(e) => setBody(e.target.value)} rows={12} className={field}
             placeholder="Write your post here… You can use bold, italic, lists, links, hashtags and mentions." aria-describedby="pub-body-count pub-body-help" aria-invalid={over || undefined} />
           <p id="pub-body-count" aria-live="polite" className={`text-right text-xs ${over ? 'font-semibold text-red-600' : 'text-neutral-600'}`}>{count} / {OFFICIAL_MAX_BODY_CHARS.toLocaleString('en')}{over ? ' — too long' : ''}</p>

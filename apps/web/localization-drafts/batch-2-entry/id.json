@@ -2663,6 +2663,17 @@
         "closed": "Ditutup"
       },
       "unavailable": "Direktori pelanggan belum tersedia untuk bisnis Anda."
+    },
+    "richEditor": {
+      "formatting": "Pemformatan",
+      "heading": "Judul",
+      "bold": "Tebal",
+      "italic": "Miring",
+      "bullet": "Daftar berpoin",
+      "numbered": "Daftar bernomor",
+      "quote": "Kutipan",
+      "link": "Tautan",
+      "help": "Gunakan bilah alat untuk judul, tebal, miring, daftar, kutipan, dan tautan. Tagar didukung. HTML tidak pernah diizinkan."
     }
   },
   "messaging": {

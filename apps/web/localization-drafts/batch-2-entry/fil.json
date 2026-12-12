@@ -2663,6 +2663,17 @@
         "closed": "Isinara"
       },
       "unavailable": "Hindi pa magagamit ng negosyo mo ang direktoryo ng customer."
+    },
+    "richEditor": {
+      "formatting": "Pag-format",
+      "heading": "Pamagat",
+      "bold": "Makapal",
+      "italic": "Pahilig",
+      "bullet": "May bullet na listahan",
+      "numbered": "May numerong listahan",
+      "quote": "Sipi",
+      "link": "Kawing",
+      "help": "Gamitin ang toolbar para sa pamagat, bold, italic, listahan, sipi at link. Sinusuportahan ang mga hashtag. Hindi kailanman pinapayagan ang HTML."
     }
   },
   "messaging": {

@@ -2663,6 +2663,17 @@
         "closed": "Closed"
       },
       "unavailable": "The customer directory is not available for your business yet."
+    },
+    "richEditor": {
+      "formatting": "Formatting",
+      "heading": "Heading",
+      "bold": "Bold",
+      "italic": "Italic",
+      "bullet": "Bulleted list",
+      "numbered": "Numbered list",
+      "quote": "Quotation",
+      "link": "Link",
+      "help": "Use the toolbar for headings, bold, italic, lists, quotations and links. Hashtags are supported. HTML is never allowed."
     }
   },
   "messaging": {

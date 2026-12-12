@@ -2663,6 +2663,17 @@
         "closed": "Umefungwa"
       },
       "unavailable": "Orodha ya wateja bado haipatikani kwa biashara yako."
+    },
+    "richEditor": {
+      "formatting": "Uumbizaji",
+      "heading": "Kichwa",
+      "bold": "Nzito",
+      "italic": "Mlalo",
+      "bullet": "Orodha ya vitone",
+      "numbered": "Orodha ya namba",
+      "quote": "Nukuu",
+      "link": "Kiungo",
+      "help": "Tumia upau wa zana kwa vichwa, maandishi mazito, mlalo, orodha, nukuu na viungo. Hashtag zinaungwa mkono. HTML haikubaliki kamwe."
     }
   },
   "messaging": {

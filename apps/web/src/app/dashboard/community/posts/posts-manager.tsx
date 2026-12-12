@@ -13,6 +13,8 @@ import { Badge } from '@/components/ui/badge';
 import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 import { publicationView, type PublicationView } from '@/lib/community-publication-view';
+import { FormatToolbar } from '@/components/rich-content/format-toolbar';
+import { RichContent } from '@/components/rich-content/rich-content';
 import { CommunityRulesChecklist } from './community-rules-checklist';
 
 const LOCALES = ['en', 'fr', 'es', 'ar'] as const;
@@ -32,6 +34,9 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   const tp = useTranslations('dashboard.communityPosts');
   const router = useRouter();
   const [state, action, pending] = useActionState(savePostAction, EMPTY);
+  const te = useTranslations('loyalty.richEditor');
+  const area = useRef<HTMLTextAreaElement>(null);
+  const labels = { formatting: te('formatting'), heading: te('heading'), bold: te('bold'), italic: te('italic'), bullet: te('bullet'), numbered: te('numbered'), quote: te('quote'), link: te('link') };
   const [body, setBody] = useState(editing?.body ?? '');
   // Link and language are controlled so the live rules check sees the same values the form will submit.
   const [link, setLink] = useState(editing?.linkUrl ?? '');
@@ -71,8 +76,9 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
       {savedHandle ? <input type="hidden" name="handle" value={savedHandle} /> : null}
       <div className="space-y-1">
         <Label htmlFor="post-body">{t('composer.body')}</Label>
+        <FormatToolbar area={area} value={body} onChange={setBody} labels={labels} />
         <Textarea
-          id="post-body" name="body" required maxLength={MAX} rows={5} value={body} onChange={(e) => setBody(e.target.value)}
+          ref={area} id="post-body" name="body" required maxLength={MAX} rows={5} value={body} onChange={(e) => setBody(e.target.value)}
           aria-describedby="post-body-help" aria-invalid={state.error === 'invalid' ? true : undefined}
         />
         <p id="post-body-help" className="text-xs text-neutral-600">{t('composer.bodyHelp', { max: MAX })} <span aria-live="polite">{[...body].length}/{MAX}</span></p>
@@ -110,7 +116,7 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
         <h4 id="post-preview-title" className="text-xs font-semibold uppercase tracking-wide text-neutral-600">{tp('previewTitle')}</h4>
         {body.trim() || imageId ? (
           <div className="mt-2 space-y-2">
-            <p className="whitespace-pre-wrap text-sm" dir="auto">{body}</p>
+            <div className="space-y-2 text-sm" dir="auto" data-testid="post-preview-rich"><RichContent body={body} /></div>
             {imageId ? <img src={imageSrc(imageId)} alt="" className="max-h-40 rounded-md border border-neutral-200" /> : null}
             {link.trim() ? <p className="break-all text-xs text-neutral-600" dir="ltr">{link}</p> : null}
           </div>

@@ -593,7 +593,7 @@ export function readEntryReview() {
       },
     },
     qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
-  }, staff: {
+  }, richEditor: messages.loyalty.richEditor, staff: {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
     accounts: messages.loyalty.staff.accounts,
     accountDialog: messages.loyalty.staff.accountDialog, settings: messages.loyalty.staff.settings,

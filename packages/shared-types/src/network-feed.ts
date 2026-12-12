@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { NETWORK_DRAFT_HANDLE } from './network-drafts';
+import { BUSINESS_POST_CATEGORIES } from './network-categories';
 
 /** Read-only Feed contract. `customer_post` items (COM-LIVE-04) exist only while the customer-posts control is open and only for approved posts of discoverable, active, unblocked authors. `business_post` items exist only while business distribution is open (BCOMM-04) and the business is published and active. */
 export const NETWORK_FEED_CONTENT_CLASSES = ['official', 'business_post', 'customer_post'] as const;
@@ -32,7 +33,9 @@ export const networkFeedItemSchema = z.object({
   imageHandle: z.string().regex(NETWORK_DRAFT_HANDLE).optional(),
   sharedById: z.string().uuid().nullable().optional(),
   sharedByName: z.string().nullable().optional(),
-  /** MEDIA-01: official headline (official items only). */
+  /** MEDIA-02F: the business post's category identifier (a label only). Absent for official and customer items and for untitled or uncategorised history. */
+  category: z.enum(BUSINESS_POST_CATEGORIES).optional(),
+  /** MEDIA-01: official headline; MEDIA-02F: also an optional business headline. */
   title: z.string().max(120).nullable().optional(),
   /** MEDIA-01: resolved, currently PUBLISHED businesses named with @ in an official post: public url name, opaque profile handle and display name only. Anything else stays plain text. */
   mentions: z.array(z.object({ slug: z.string().max(60), handle: z.string().regex(NETWORK_DRAFT_HANDLE), name: z.string().max(200) })).max(5).optional(),

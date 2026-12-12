@@ -2663,6 +2663,17 @@
         "closed": "Bwaggalwa"
       },
       "unavailable": "Olukalala lwa bakasitoma terunnabaawo eri bizinensi yo."
+    },
+    "richEditor": {
+      "formatting": "Okukola ennyiriri",
+      "heading": "Omutwe",
+      "bold": "Ekizito",
+      "italic": "Ekikutte",
+      "bullet": "Olukalala lw'obutonde",
+      "numbered": "Olukalala olw'ennamba",
+      "quote": "Ekigambo ekikwatiddwa",
+      "link": "Ekiyungo",
+      "help": "Kozesa olukalala lw'ebikozesebwa ku mitwe, ekizito, ekikutte, ennyiriri, ebigambo ebikwatiddwa n'ebiyungo. Hashtag zikkirizibwa. HTML tekkirizibwa ddala."
     }
   },
   "messaging": {

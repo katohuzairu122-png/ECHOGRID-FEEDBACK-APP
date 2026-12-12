@@ -1,4 +1,4 @@
-import { validateOfficialContent } from '@echo-grid-feedback/shared-types';
+import { isBusinessPostCategory, validateOfficialContent } from '@echo-grid-feedback/shared-types';
 import {
   NETWORK_LOCALES, NETWORK_MAX_BODY_CHARS, NETWORK_OFFICIAL_MAX_BODY_CHARS, NETWORK_REASON_CODES,
   type NetworkReasonCode,
@@ -9,8 +9,8 @@ import {
  * approves or rejects content by itself. Plain text; one optional https link; no markup, mentions or hashtags;
  * no obvious personal data.
  */
-export type NetworkContentInput = { title?: string | null | undefined; body: string; linkUrl?: string | null | undefined; contentLocale: string; imageAssetId?: string | null | undefined };
-export type NetworkContent = { title?: string | null; body: string; linkUrl: string | null; contentLocale: (typeof NETWORK_LOCALES)[number]; imageAssetId?: string | null };
+export type NetworkContentInput = { title?: string | null | undefined; category?: string | null | undefined; body: string; linkUrl?: string | null | undefined; contentLocale: string; imageAssetId?: string | null | undefined };
+export type NetworkContent = { title?: string | null; category?: string | null; body: string; linkUrl: string | null; contentLocale: (typeof NETWORK_LOCALES)[number]; imageAssetId?: string | null };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export class NetworkContentError extends Error {
@@ -76,18 +76,29 @@ export function normalizeOfficialContent(input: NetworkContentInput): NetworkCon
 }
 
 /**
- * MEDIA-02F: BUSINESS post content uses the same shared parser and limits as the editor preview and the Feed renderer (4,000 characters, hashtags,
- * the closed formatting subset, links in the text). A business post may NOT mention other accounts (a mention is a correction, as for customers),
+ * MEDIA-02F: BUSINESS post content uses the same shared parser and limits as the editor preview and the Feed renderer (hashtags,
+ * the closed formatting subset; the length stays at the screening policy's 2,000 characters until the Owner approves a different value, D5, links in the text). A business post may NOT mention other accounts (a mention is a correction, as for customers),
  * and the shared personal-data rule applies. Business posts carry no title.
  */
 export function normalizeBusinessContent(input: NetworkContentInput): NetworkContent {
-  const { problems, parsed } = validateOfficialContent({ title: null, body: input.body, contentLocale: input.contentLocale }, NETWORK_LOCALES);
+  const rawTitle = input.title?.normalize('NFC').trim() ?? '';
+  const { problems, parsed } = validateOfficialContent({ title: rawTitle === '' ? null : rawTitle, body: input.body, contentLocale: input.contentLocale }, NETWORK_LOCALES);
   const first = problems[0];
   if (first) throw new NetworkContentError(first.code, `Business content rule failed: ${first.code}.`);
+  if ([...input.body.normalize('NFC').trim()].length > NETWORK_MAX_BODY_CHARS) {
+    throw new NetworkContentError('body_length', `A post must be 1 to ${NETWORK_MAX_BODY_CHARS} characters.`);
+  }
   if (parsed.mentions.length > 0 || /(^|\s)@[\p{L}\p{N}_]/u.test(input.body)) {
     throw new NetworkContentError('mention_not_allowed', 'Business posts cannot mention other accounts.');
   }
-  return normalizeNetworkContent({ ...input, title: null }, { official: true });
+  if (/@/.test(rawTitle)) throw new NetworkContentError('mention_not_allowed', 'Business posts cannot mention other accounts.');
+  let category: string | null = null;
+  if (input.category !== undefined && input.category !== null && input.category !== '') {
+    if (!isBusinessPostCategory(input.category)) throw new NetworkContentError('category_invalid', 'Choose one of the listed categories.');
+    category = input.category;
+  }
+  const base = normalizeNetworkContent({ ...input, title: null, category: null }, { official: true });
+  return { ...base, title: rawTitle === '' ? null : rawTitle, category };
 }
 
 /** https only, parseable, no credentials, bounded length. The normalized href is what is stored and shown. */
@@ -111,7 +122,7 @@ export function normalizeHttpsLink(raw: string): string {
 /** SHA-256 over the canonical text, so "approved" always equals "shown" (NT-01). */
 export async function computeContentDigest(content: NetworkContent): Promise<string> {
   // The image id is appended ONLY when present, so every existing text-only digest stays valid; an attached image is bound to the approval.
-  const canonical = `${content.body}\n${content.linkUrl ?? ''}\n${content.contentLocale}${content.imageAssetId ? `\n${content.imageAssetId}` : ''}${content.title ? `\n\u0001title:${content.title}` : ''}`.normalize('NFC');
+  const canonical = `${content.body}\n${content.linkUrl ?? ''}\n${content.contentLocale}${content.imageAssetId ? `\n${content.imageAssetId}` : ''}${content.title ? `\n\u0001title:${content.title}` : ''}${content.category ? `\n\u0002category:${content.category}` : ''}`.normalize('NFC');
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

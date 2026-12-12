@@ -82,6 +82,8 @@ export const BUILTIN_SCREENING_POLICY: ScreeningPolicy = {
 };
 
 export interface ScreeningInput {
+  /** MEDIA-02F: optional publication title (at most 120 characters). Screened with the body for markup, contact details, spam and prohibited content. */
+  title?: string | null | undefined;
   body: string;
   linkUrl?: string | null | undefined;
   contentLocale: string;
@@ -132,7 +134,8 @@ declare const URL: new (input: string) => ParsedUrl;
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
 const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 const PHONE = /(?:\+?\d[\s().-]?){7,}/;
-const MENTION_OR_HASHTAG = /(^|\s)[#@][\p{L}\p{N}_]/u;
+// MEDIA-02F: hashtags are allowed in business posts (the shared parser renders them); mentions of other accounts stay a correction.
+const MENTION_OR_HASHTAG = /(^|\s)@[\p{L}\p{N}_]/u;
 
 const result = (id: ScreeningCheckId, status: ScreeningStatus, extra: Partial<ScreeningCheckResult> = {}): ScreeningCheckResult => ({ id, status, applicable: true, ...extra });
 
@@ -183,6 +186,8 @@ function spamHit(body: string, p: ScreeningPolicy['spam']): boolean {
 
 export function evaluateScreening(input: ScreeningInput, context: ScreeningContext = {}, policy: ScreeningPolicy = BUILTIN_SCREENING_POLICY): ScreeningResult {
   const body = input.body.normalize('NFC').trim();
+  const title = input.title?.normalize('NFC').trim() ?? '';
+  const text = title === '' ? body : `${title}\n${body}`;
   const length = [...body].length;
   const checks: ScreeningCheckResult[] = [];
 
@@ -191,11 +196,11 @@ export function evaluateScreening(input: ScreeningInput, context: ScreeningConte
       : result('body_length', 'passed'));
 
   checks.push(!policy.supportedLocales.includes(input.contentLocale) ? result('language_format', 'needs_correction', { reasonCode: 'locale_unsupported' })
-    : (/[<>]/.test(body) || CONTROL.test(body)) ? result('language_format', 'needs_correction', { reasonCode: 'markup_or_control' })
+    : (/[<>]/.test(text) || CONTROL.test(text)) ? result('language_format', 'needs_correction', { reasonCode: 'markup_or_control' })
       : result('language_format', 'passed'));
 
-  checks.push(MENTION_OR_HASHTAG.test(body) ? result('contact_info', 'needs_correction', { reasonCode: 'mention_or_hashtag' })
-    : (EMAIL.test(body) || PHONE.test(body)) ? result('contact_info', 'needs_correction', { reasonCode: 'email_or_phone' })
+  checks.push(MENTION_OR_HASHTAG.test(text) ? result('contact_info', 'needs_correction', { reasonCode: 'mention_or_hashtag' })
+    : (EMAIL.test(text) || PHONE.test(text)) ? result('contact_info', 'needs_correction', { reasonCode: 'email_or_phone' })
       : result('contact_info', 'passed'));
 
   // Link: syntax is checked everywhere; the destination rule needs the server's knowledge of the published website.
@@ -210,7 +215,7 @@ export function evaluateScreening(input: ScreeningInput, context: ScreeningConte
   }
 
   // Duplicate and spam. Exact copies of a recent post need a change; near copies and spam patterns go to a person.
-  const spam = spamHit(body, policy.spam);
+  const spam = spamHit(text, policy.spam);
   let dup: 'none' | 'exact' | 'similar' | 'unknown' = 'none';
   if (context.recentBodies === undefined) dup = 'unknown';
   else {
@@ -231,7 +236,7 @@ export function evaluateScreening(input: ScreeningInput, context: ScreeningConte
   if (policy.lexiconLocales.includes(input.contentLocale)) {
     for (const rule of policy.lexicon) {
       if (!rule.locales.includes(input.contentLocale)) continue;
-      if (rule.patterns.some((p) => new RegExp(p, 'iu').test(body))) { prohibited = result('prohibited_content', 'review_required', { reasonCode: 'rule_match', ruleId: rule.id }); break; }
+      if (rule.patterns.some((p) => new RegExp(p, 'iu').test(text))) { prohibited = result('prohibited_content', 'review_required', { reasonCode: 'rule_match', ruleId: rule.id }); break; }
     }
   } else {
     prohibited = result('prohibited_content', 'review_required', { reasonCode: 'coverage_limited' });

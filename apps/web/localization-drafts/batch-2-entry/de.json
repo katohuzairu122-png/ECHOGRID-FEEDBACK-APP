@@ -2663,6 +2663,17 @@
         "closed": "Geschlossen"
       },
       "unavailable": "Die Kundenliste ist für Ihr Unternehmen noch nicht verfügbar."
+    },
+    "richEditor": {
+      "formatting": "Formatierung",
+      "heading": "Überschrift",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "bullet": "Aufzählung",
+      "numbered": "Nummerierte Liste",
+      "quote": "Zitat",
+      "link": "Verknüpfung",
+      "help": "Nutzen Sie die Symbolleiste für Überschriften, Fett, Kursiv, Listen, Zitate und Links. Hashtags werden unterstützt. HTML ist nie erlaubt."
     }
   },
   "messaging": {
