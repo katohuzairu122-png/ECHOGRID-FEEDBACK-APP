@@ -63,6 +63,14 @@ describe('middleware — public business profile (A11)', () => {
   });
 });
 
+describe('middleware — public business directory (BP-02)', () => {
+  it('serves /businesses to a signed-out visitor but keeps the business dashboard private', async () => {
+    expect(redirectTarget(await middleware(request('/businesses')))).toBeNull();
+    expect(redirectTarget(await middleware(request('/businesses?q=cafe&country=GB')))).toBeNull();
+    expect(redirectTarget(await middleware(request('/dashboard/profile/public')))).toBe('/login');
+  });
+});
+
 describe('middleware — account recovery paths', () => {
   it.each([
     '/forgot-password',

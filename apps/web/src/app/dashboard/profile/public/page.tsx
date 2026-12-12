@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { getMyAccess } from '@/lib/permissions';
-import type { PublicProfileState } from '@/lib/business-public-profile-types';
+import { missingMessageKey, type PublicProfileState, type ProfileStage } from '@/lib/business-public-profile-types';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { PublicProfileForm } from './public-profile-form';
 import { PublicProfileStatusActions } from './status-actions';
@@ -12,6 +12,9 @@ import { PublicProfileStatusActions } from './status-actions';
 export const dynamic = 'force-dynamic';
 
 const BADGE = { published: 'success', suspended: 'danger', withdrawn: 'warning', unpublished: 'neutral' } as const;
+const STAGE_BADGE: Record<ProfileStage, 'success' | 'danger' | 'warning' | 'neutral' | 'accent'> = {
+  draft: 'neutral', incomplete: 'warning', ready_to_publish: 'accent', published: 'success', unpublished: 'neutral', restricted: 'danger',
+};
 
 /**
  * A11: "Public listing", a sub-page of the dedicated Business Profile (NAV-D01). It is the business's explicit opt-in to public discovery, built on the
@@ -58,6 +61,7 @@ export default async function PublicListingPage() {
 
   const canSubmit = access.permissions.has('profile:submit');
   const pendingReview = state.open?.status === 'submitted';
+  const readiness = state.readiness;
   const content = state.open?.input ?? { websiteUrl: null, translations: [], locations: [] };
 
   return (
@@ -71,12 +75,28 @@ export default async function PublicListingPage() {
         <CardHeader>
           <CardTitle className="flex flex-wrap items-center gap-2">
             {t('statusTitle')}
-            <Badge variant={BADGE[state.publicationState]}>{t(`state.${state.publicationState}`)}</Badge>
+            {readiness ? (
+              <Badge variant={STAGE_BADGE[readiness.stage]} data-testid="publication-stage" data-stage={readiness.stage}>{t(`stage.${readiness.stage}`)}</Badge>
+            ) : (
+              <Badge variant={BADGE[state.publicationState]}>{t(`state.${state.publicationState}`)}</Badge>
+            )}
             {pendingReview ? <Badge variant="accent">{t('pendingReview')}</Badge> : null}
           </CardTitle>
-          <CardDescription>{t(`stateHelp.${state.publicationState}`)}</CardDescription>
+          <CardDescription>{readiness ? t(`stageHelp.${readiness.stage}`) : t(`stateHelp.${state.publicationState}`)}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
+          {readiness && readiness.missing.length > 0 ? (
+            <div role="status" data-testid="publication-missing">
+              <p className="text-sm font-medium text-neutral-900">{t('missingTitle')}</p>
+              <ul className="mt-1 list-disc ps-5 text-sm text-neutral-700">
+                {[...new Set(readiness.missing.map((m) => missingMessageKey(m.field)))].map((key) => <li key={key}>{t(`missing.${key}`)}</li>)}
+              </ul>
+            </div>
+          ) : null}
+          <p className="text-sm"><Link href="/dashboard/publishing" className="underline underline-offset-4">{t('publishingLink')}</Link></p>
+          {readiness && state.open ? (
+            <p className="text-sm"><Link href="/dashboard/profile/public/preview" className="underline underline-offset-4">{t('previewLink')}</Link></p>
+          ) : null}
           {state.lastRejection ? (
             <p role="status" className="text-sm text-neutral-700">{t('rejected')}</p>
           ) : null}

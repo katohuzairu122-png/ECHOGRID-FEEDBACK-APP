@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1622,
+  "sourceKeysInNamespaces": 1703,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,12 +35,12 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1554,
+  "inScope": 1635,
   "byBatch": {
     "b1-shared-ui": 185,
-    "b2-dashboard": 556,
+    "b2-dashboard": 614,
     "b3-branches": 63,
-    "b4-landing": 297,
+    "b4-landing": 320,
     "b5-platform": 256,
     "b6-legal": 197
   },
@@ -1751,6 +1751,26 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.communityPosts.noticesLink",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.previewEmpty",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.previewNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.previewTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.overview.allBranches",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -2146,6 +2166,46 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.publicProfile.missing.category",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missing.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missing.locations",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missing.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missing.other",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missing.summary",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missingNone",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.missingTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.publicProfile.notAllowed",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -2191,6 +2251,56 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.publicProfile.previewBack",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewContact",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewEmpty",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewHours",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewLink",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewLocations",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewSocial",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.previewWebsite",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.publicProfile.privacyNote",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -2202,6 +2312,11 @@
     },
     {
       "key": "dashboard.publicProfile.publishProgrammeHint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.publishingLink",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2247,6 +2362,66 @@
     },
     {
       "key": "dashboard.publicProfile.socialTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stage.draft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stage.incomplete",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stage.published",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stage.ready_to_publish",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stage.restricted",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stage.unpublished",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stageHelp.draft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stageHelp.incomplete",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stageHelp.published",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stageHelp.ready_to_publish",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stageHelp.restricted",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.stageHelp.unpublished",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2332,6 +2507,121 @@
     },
     {
       "key": "dashboard.publicProfile.withdraw",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.loyaltyHelp",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.loyaltyHidden",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.loyaltyJoinNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.loyaltyShown",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.loyaltyTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.loyaltyUnknown",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.managePosts",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.manageProfile",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postStage.archived",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postStage.awaiting_review",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postStage.draft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postStage.live",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postStage.rejected",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postStage.suspended",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postsDenied",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postsHelp",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.postsTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.profileDenied",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.profileHelp",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.profileTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.subtitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publishing.unavailable",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -4432,6 +4722,121 @@
     },
     {
       "key": "landing.lp.community.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.allCategories",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.allCities",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.allCountries",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.back",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.categoryLabel",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.cityLabel",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.count",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.countryLabel",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.empty",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.intro",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.joinNote",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.joinable",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.loadError",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.metaDescription",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.metaTitle",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.openProfile",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.reset",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.searchLabel",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.searchPlaceholder",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.submit",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.title",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.verified",
+      "namespace": "landing",
+      "batch": "b4-landing"
+    },
+    {
+      "key": "landing.lp.directory.walletLink",
       "namespace": "landing",
       "batch": "b4-landing"
     },

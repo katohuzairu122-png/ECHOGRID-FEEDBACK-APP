@@ -40,6 +40,21 @@ export interface PublicProfileContent {
 
 export type PublicationState = 'unpublished' | 'published' | 'suspended' | 'withdrawn';
 
+/** BP-01: owner-facing stage derived by the API from the existing state; `missing` carries field and rule codes only. */
+export const PROFILE_STAGES = ['draft', 'incomplete', 'ready_to_publish', 'published', 'unpublished', 'restricted'] as const;
+export type ProfileStage = (typeof PROFILE_STAGES)[number];
+export interface ProfileReadiness { stage: ProfileStage; pendingReview: boolean; missing: { field: string; rule: string }[] }
+
+/** Maps an API field code to the owner-facing "still needed" message key (never shows content). */
+export function missingMessageKey(field: string): 'category' | 'locations' | 'name' | 'summary' | 'description' | 'other' {
+  if (field === 'category') return 'category';
+  if (field === 'locations') return 'locations';
+  if (field === 'translations.default_locale' || field.endsWith('.displayName')) return 'name';
+  if (field.endsWith('.summary')) return 'summary';
+  if (field.endsWith('.description')) return 'description';
+  return 'other';
+}
+
 export interface PublicProfileState {
   publicationState: PublicationState;
   version: number;
@@ -47,4 +62,5 @@ export interface PublicProfileState {
   suspended: boolean;
   open: { revisionId: string; revisionNo: number; status: 'draft' | 'submitted'; input: PublicProfileContent } | null;
   lastRejection: { revisionId: string; reasonCode: string | null } | null;
+  readiness?: ProfileReadiness;
 }

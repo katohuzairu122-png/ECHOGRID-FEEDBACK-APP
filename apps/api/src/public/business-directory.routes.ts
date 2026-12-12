@@ -4,7 +4,7 @@ import { createDb } from '../db/client';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { rateLimit } from '../middleware/rate-limit';
-import { getPublishedProfile, listPublishedProfiles } from '../business-profile/public-profile.read';
+import { getPublishedProfile, listPublishedPlaces, listPublishedProfiles } from '../business-profile/public-profile.read';
 import { isCardDesignsEnabled } from '../loyalty/card-design/card-design-flag';
 import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 
@@ -28,11 +28,13 @@ publicBusinessDirectoryRoutes.get('/', async (c) => {
   const category = /^[a-z0-9_]{2,80}$/.test(rawCategory) ? rawCategory : undefined;
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    const list = await listPublishedProfiles(db, { locale: resolveSupportedLocale(c.req.query('locale')), search: q, category });
+    const city = (c.req.query('city') ?? '').slice(0, MAX_SEARCH_LENGTH);
+    const country = (c.req.query('country') ?? '').trim().slice(0, 2);
+    const list = await listPublishedProfiles(db, { locale: resolveSupportedLocale(c.req.query('locale')), search: q, category, city, country });
     // Categories present in this result (from the authoritative taxonomy), so the landing page never invents a classification.
     const categories = [...new Map(list.flatMap((b) => (b.category ? [[b.category.key, b.category] as const] : []))).values()];
     c.header('Cache-Control', 'public, max-age=60');
-    return ok(c, { businesses: list, categories });
+    return ok(c, { businesses: list, categories, places: await listPublishedPlaces(db) });
   } finally {
     c.executionCtx.waitUntil(close());
   }

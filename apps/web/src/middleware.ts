@@ -73,6 +73,8 @@ const PUBLIC_PATHS = [
   '/invite',
   // A11: a business's public profile page (/b/<handle>) is for anonymous visitors. The trailing slash keeps this from matching other /b... paths.
   '/b/',
+  // BP-02: the public business directory is for anonymous visitors (it reads only the anonymous public directory API).
+  '/businesses',
   // CCP-FINAL-04: the kiosk terminal screen authenticates with its own terminal credential, not a staff session.
   '/kiosk',
   ...STAFF_AUTH_PATHS,

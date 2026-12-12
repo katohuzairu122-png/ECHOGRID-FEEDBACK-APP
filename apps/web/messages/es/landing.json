@@ -450,6 +450,31 @@
       },
       "verifiedBadge": "Negocio verificado",
       "verifiedHint": "Identidad y registro comprobados por Tentaship."
+    },
+    "directory": {
+      "title": "Encuentre un negocio en Tentaship",
+      "metaTitle": "Directorio de negocios | Tentaship",
+      "metaDescription": "Encuentre negocios locales en Tentaship, vea lo que ofrecen y únase a sus programas de fidelidad con su cuenta de Tentaship.",
+      "intro": "Busque negocios que eligieron aparecer en el directorio. Unirse a un programa de fidelidad siempre empieza con el código QR del negocio y su consentimiento.",
+      "searchLabel": "Nombre del negocio",
+      "searchPlaceholder": "Buscar por nombre",
+      "categoryLabel": "Categoría",
+      "allCategories": "Todas las categorías",
+      "countryLabel": "País",
+      "allCountries": "Todos los países",
+      "cityLabel": "Ciudad",
+      "allCities": "Todas las ciudades",
+      "submit": "Buscar",
+      "reset": "Borrar filtros",
+      "count": "{count, plural, =0 {Ningún negocio} one {1 negocio} other {# negocios}}",
+      "empty": "Ningún negocio listado coincide con su búsqueda.",
+      "loadError": "El directorio no está disponible en este momento. Inténtelo más tarde.",
+      "verified": "Verificado",
+      "joinable": "Programa de fidelidad",
+      "openProfile": "Ver perfil",
+      "back": "Volver al inicio",
+      "joinNote": "Aparecer en el directorio no le inscribe. Para unirse al programa de fidelidad de un negocio, escanee su propio código QR y dé su consentimiento.",
+      "walletLink": "¿Ya es miembro? Abra su cartera"
     }
   }
 }

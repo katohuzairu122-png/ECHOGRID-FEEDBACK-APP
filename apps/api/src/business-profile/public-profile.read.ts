@@ -275,14 +275,55 @@ async function hydrate(db: Database, rows: Row[], locale: string, withLocations:
   });
 }
 
+/** BP-02: public place filters. `country` is an ISO 3166-1 alpha-2 code; `city` is a case- and accent-insensitive match on a published place. */
+export type DirectoryPlaceFilter = { city?: string | undefined; country?: string | undefined };
+
+const COUNTRY_CODE = /^[A-Za-z]{2}$/;
+
+/** Keeps only the published revisions that have at least one PUBLISHED place matching the filter (private data is never read). */
+async function filterByPlace<T extends { revisionId: string }>(db: Database, rows: T[], filter: DirectoryPlaceFilter): Promise<T[]> {
+  const country = filter.country && COUNTRY_CODE.test(filter.country) ? filter.country.toUpperCase() : undefined;
+  const cityNeedle = filter.city ? normalizeDisplayNameForSearch(filter.city) : '';
+  if ((!country && !cityNeedle) || rows.length === 0) return rows;
+  const places = await db
+    .select({ revisionId: businessProfileRevisionLocations.revisionId, city: businessProfileRevisionLocations.city, countryCode: businessProfileRevisionLocations.countryCode })
+    .from(businessProfileRevisionLocations)
+    .where(inArray(businessProfileRevisionLocations.revisionId, rows.map((r) => r.revisionId)));
+  const hit = new Set(places
+    .filter((p) => (!country || p.countryCode === country) && (!cityNeedle || (p.city !== null && normalizeDisplayNameForSearch(p.city).includes(cityNeedle))))
+    .map((p) => p.revisionId));
+  return rows.filter((r) => hit.has(r.revisionId));
+}
+
+/** Distinct published countries and cities, so the directory offers only places that exist. Bounded; no business ids. */
+export async function listPublishedPlaces(db: Database): Promise<{ countryCode: string; cities: string[] }[]> {
+  const rows = await publishedBase(db).where(publishedWhere).limit(500);
+  if (rows.length === 0) return [];
+  const places = await db
+    .select({ city: businessProfileRevisionLocations.city, countryCode: businessProfileRevisionLocations.countryCode })
+    .from(businessProfileRevisionLocations)
+    .where(inArray(businessProfileRevisionLocations.revisionId, rows.map((r) => r.revisionId)));
+  const byCountry = new Map<string, Set<string>>();
+  for (const p of places) {
+    if (!p.countryCode) continue;
+    const set = byCountry.get(p.countryCode) ?? new Set<string>();
+    if (p.city) set.add(p.city);
+    byCountry.set(p.countryCode, set);
+  }
+  return [...byCountry.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([countryCode, cities]) => ({ countryCode, cities: [...cities].sort((a, b) => a.localeCompare(b)).slice(0, 50) }));
+}
+
 export async function listPublishedProfiles(
   db: Database,
-  options: { locale: string; search?: string | undefined; category?: string | undefined; limit?: number | undefined },
+  options: { locale: string; search?: string | undefined; category?: string | undefined; limit?: number | undefined } & DirectoryPlaceFilter,
 ): Promise<PublicProfileCard[]> {
-  const rows = await publishedBase(db)
+  const base = await publishedBase(db)
     .where(and(publishedWhere, options.category ? eq(businessCategories.key, options.category) : undefined))
     .orderBy(businessPublicProfiles.publishedAt)
     .limit(500);
+  const rows = await filterByPlace(db, base, options);
   const needle = options.search ? normalizeDisplayNameForSearch(options.search) : '';
   const full = await hydrate(db, rows, options.locale, false);
   const matched = needle ? full.filter((p) => normalizeDisplayNameForSearch(p.name).includes(needle)) : full;

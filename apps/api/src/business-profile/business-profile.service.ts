@@ -12,6 +12,7 @@ import {
   validateProfileContent, type NormalizedProfileContent, type ProfileContentInput, type ProfileFieldError,
 } from './profile-content';
 import { computeProfileDigest } from './profile-digest';
+import { deriveProfileReadiness } from './profile-readiness';
 import { newProfileHandle } from './profile-handle';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -293,13 +294,24 @@ export class BusinessProfileService {
         .from(businessProfileRevisions)
         .where(and(eq(businessProfileRevisions.businessId, businessId), eq(businessProfileRevisions.status, 'rejected')))
         .orderBy(desc(businessProfileRevisions.revisionNo)).limit(1);
+      const [business] = await tx.select({ categoryId: businesses.categoryId, defaultLocale: businesses.defaultLocale })
+        .from(businesses).where(eq(businesses.id, businessId));
+      const openState = open ? { revisionId: open.id, revisionNo: open.revisionNo, status: open.status, ...(await this.loadContent(tx, open)) } : null;
+      const publicationState = profile?.publicationState ?? 'unpublished';
       return {
-        publicationState: profile?.publicationState ?? 'unpublished',
+        publicationState,
         version: profile?.version ?? 0,
         profileHandle: profile?.profileHandle ?? null,
-        suspended: profile?.publicationState === 'suspended',
-        open: open ? { revisionId: open.id, revisionNo: open.revisionNo, status: open.status, ...(await this.loadContent(tx, open)) } : null,
+        suspended: publicationState === 'suspended',
+        open: openState,
         lastRejection: latestRejected && !open ? { revisionId: latestRejected.id, reasonCode: latestRejected.code } : null,
+        /** BP-01: derived owner-facing stage and the exact fields still missing for submission. Nothing here is stored. */
+        readiness: deriveProfileReadiness({
+          publicationState,
+          hasCategory: business?.categoryId != null,
+          defaultLocale: business?.defaultLocale ?? 'en',
+          open: openState ? { status: openState.status === 'submitted' ? 'submitted' : 'draft', input: openState.input } : null,
+        }),
       };
     });
   }

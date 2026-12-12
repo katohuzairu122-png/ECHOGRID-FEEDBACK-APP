@@ -754,7 +754,44 @@
     },
     "publishProgramme": "Afficher mon programme de fidélité actif sur ma page publique",
     "publishProgrammeHint": "Affiche les conditions du programme et l'aspect de la carte. Jamais le solde ni les données d'un client.",
-    "mediaNote": "Le logo et l'image de couverture seront disponibles une fois le stockage des médias activé. D'ici là, votre page utilise un aspect généré."
+    "mediaNote": "Le logo et l'image de couverture seront disponibles une fois le stockage des médias activé. D'ici là, votre page utilise un aspect généré.",
+    "stage": {
+      "draft": "Brouillon",
+      "incomplete": "Incomplet",
+      "ready_to_publish": "Prêt à publier",
+      "published": "Publié",
+      "unpublished": "Non publié",
+      "restricted": "Restreint"
+    },
+    "stageHelp": {
+      "draft": "Rien n’est encore enregistré. Commencez par les informations ci-dessous.",
+      "incomplete": "Il manque des informations obligatoires. Corrigez les points ci-dessous, puis envoyez en vérification.",
+      "ready_to_publish": "Votre brouillon respecte les exigences. Envoyez-le en vérification pour apparaître dans l’annuaire.",
+      "published": "Votre profil d’entreprise est visible dans l’annuaire public.",
+      "unpublished": "Vous avez retiré le profil. Vous pouvez le republier sans nouvelle vérification.",
+      "restricted": "La plateforme a restreint cette fiche. Seule la plateforme peut lever la restriction."
+    },
+    "missingTitle": "Encore nécessaire avant publication",
+    "missingNone": "Tout le nécessaire est renseigné.",
+    "missing": {
+      "category": "Choisissez une catégorie d’entreprise.",
+      "locations": "Ajoutez au moins un lieu.",
+      "name": "Ajoutez le nom de votre entreprise dans votre langue par défaut.",
+      "summary": "Ajoutez un court résumé dans votre langue par défaut.",
+      "description": "Ajoutez une description dans votre langue par défaut.",
+      "other": "Vérifiez les informations signalées."
+    },
+    "previewLink": "Aperçu du profil public",
+    "previewTitle": "Aperçu du profil public",
+    "previewNote": "Voici l’aspect de votre brouillon enregistré. Il n’est pas public tant qu’il n’est pas approuvé et publié.",
+    "previewEmpty": "Enregistrez d’abord un brouillon pour voir un aperçu.",
+    "previewBack": "Retour à la fiche publique",
+    "previewHours": "Horaires d’ouverture",
+    "previewLocations": "Lieux",
+    "previewContact": "Contact",
+    "previewWebsite": "Site web",
+    "previewSocial": "Liens",
+    "publishingLink": "Voir tout le statut de publication"
   },
   "verification": {
     "back": "Retour au profil",
@@ -794,6 +831,39 @@
       "representative_authorisation": "Autorisation de représenter l'entreprise",
       "identity_document": "Pièce d'identité",
       "other": "Autre document"
+    }
+  },
+  "communityPosts": {
+    "previewTitle": "Aperçu",
+    "previewNote": "Voici l'aspect de votre publication pour les clients après approbation. Elle n'est pas publiée tant que la plateforme ne l'a pas approuvée.",
+    "previewEmpty": "Votre aperçu apparaît ici pendant la saisie.",
+    "noticesLink": "Voir les avis de modération et les recours"
+  },
+  "publishing": {
+    "title": "Publication",
+    "subtitle": "Votre profil public, la mention de votre programme de fidélité et vos publications Communauté sont distincts. Chacun a son propre statut.",
+    "profileTitle": "Profil public du commerce",
+    "profileHelp": "Votre fiche dans l'annuaire des commerces Tentaship.",
+    "profileDenied": "Votre rôle ne permet pas de voir le profil public.",
+    "manageProfile": "Gérer le profil public",
+    "unavailable": "Ces informations sont indisponibles pour le moment.",
+    "loyaltyTitle": "Programme de fidélité sur votre fiche",
+    "loyaltyHelp": "Indique si votre fiche mentionne un programme de fidélité.",
+    "loyaltyShown": "Affiché sur votre fiche (d'après votre dernier brouillon enregistré).",
+    "loyaltyHidden": "Non affiché sur votre fiche.",
+    "loyaltyUnknown": "Non défini. Choisissez-le dans votre profil public.",
+    "loyaltyJoinNote": "Figurer dans l'annuaire n'inscrit personne. Les clients rejoignent votre programme avec votre propre code QR, avec leur consentement.",
+    "postsTitle": "Publications Communauté",
+    "postsHelp": "Vos publications, par statut. Elles ne sont visibles des clients qu'après approbation par la plateforme.",
+    "postsDenied": "Votre rôle ne permet pas de voir les publications Communauté.",
+    "managePosts": "Ouvrir Mes publications",
+    "postStage": {
+      "draft": "Brouillon",
+      "awaiting_review": "En attente de revue",
+      "live": "En ligne",
+      "rejected": "Refusée",
+      "suspended": "Suspendue",
+      "archived": "Retirée"
     }
   }
 }
