@@ -76,6 +76,8 @@ async function withDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Pro
 
 loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve'), async (c) => {
   const body = await parseJsonBody(c.req.raw, resolveCustomerQrSchema);
+  const mediaSlot = c.req.query('cardMediaSlot');
+  if (mediaSlot !== undefined) return readCashierCardMedia(c, mediaSlot, body.customerQrToken);
   return withDb(c, async (db) => {
     const result = await new LoyaltyActionResolver(createRepositories(db), {
       QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET,
@@ -106,12 +108,11 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
 });
 
 // The customer's signed QR stays in the POST body, never the URL or an image source. No generic asset lookup.
-loyaltyRoutes.post('/actions/resolve-customer/media/:slot', requirePermission('loyalty:serve'), async (c) => {
-  const slot = c.req.param('slot');
+async function readCashierCardMedia(c: Context<Env>, slot: string, customerQrToken: string) {
   const bucket = c.env.ASSET_BUCKET;
   const missing = () => new AppError('Not found.', 404, 'NOT_FOUND');
   if (!c.get('cashier') || !isCashierCardMediaSlot(slot) || !isCardDesignsEnabled(c.env) || !isBusinessAssetsEnabled(c.env) || !bucket) throw missing();
-  const { customerQrToken } = await parseJsonBody(c.req.raw, z.strictObject({ customerQrToken: z.string().min(1).max(4096) }));
+  if (customerQrToken.length > 4096) throw missing();
   const businessId = c.get('businessId');
   const asset = await withDb(c, async (db) => {
     const member = await new LoyaltyActionResolver(createRepositories(db), {
@@ -127,7 +128,7 @@ loyaltyRoutes.post('/actions/resolve-customer/media/:slot', requirePermission('l
     'Content-Type': asset.contentType, 'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; sandbox",
   });
-});
+}
 
 // CASHIER-FINAL-RECONCILIATION: the cashier-issued onboarding-invite route was withdrawn (Invite Customers is not a cashier function).
 // Customer acceptance of an invitation (customer-memberships/join-assisted) is unchanged.

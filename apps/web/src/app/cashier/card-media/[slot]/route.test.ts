@@ -30,7 +30,7 @@ describe('cashier published card images', () => {
     expect(result.status).toBe(200);
     expect(result.headers.get('cache-control')).toBe('private, no-store');
     expect(result.headers.get('x-content-type-options')).toBe('nosniff');
-    expect(fetcher).toHaveBeenCalledWith('https://api.example.test/api/v1/loyalty/actions/resolve-customer/media/logo', expect.objectContaining({
+    expect(fetcher).toHaveBeenCalledWith('https://api.example.test/api/v1/loyalty/actions/resolve-customer?cardMediaSlot=logo', expect.objectContaining({
       method: 'POST', redirect: 'manual', cache: 'no-store', body: '{"customerQrToken":"signed-qr"}',
       headers: expect.objectContaining({ Authorization: 'Bearer session-token', 'X-Business-Id': 'business', 'X-Branch-Id': 'branch' }),
     }));

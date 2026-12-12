@@ -68,17 +68,24 @@ describe('cashier app stays inside the nine-route allow-list', () => {
 });
 
 describe('CASHIER-FINAL-RECONCILIATION: the cashier interface exposes only Serve, Redeem and essential utilities', () => {
-  it('the cashier route tree contains no page other than Serve, Redeem, sign-in, account, session refresh and the PWA manifest (no Invite, customers, reports or settings)', () => {
+  it('the cashier route tree contains only approved pages and narrowly scoped utilities', () => {
     const root = resolve(__dirname, '..', '..', 'app', 'cashier');
     const pages: string[] = [];
+    const utilities: string[] = [];
     const walk = (dir: string, rel: string) => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
         if (e.isDirectory()) walk(resolve(dir, e.name), `${rel}/${e.name}`);
-        else if (/^(page|route)\.tsx?$/.test(e.name)) pages.push(rel || '/');
+        else if (/^page\.tsx?$/.test(e.name)) pages.push(rel || '/');
+        else if (/^route\.tsx?$/.test(e.name)) utilities.push(rel || '/');
       }
     };
     walk(root, '');
-    expect(pages.sort()).toEqual(['/', '/account', '/login', '/manifest.webmanifest', '/redeem', '/session/refresh'].sort());
+    expect(pages.sort()).toEqual(['/', '/account', '/login', '/redeem']);
+    expect(utilities.sort()).toEqual(['/card-media/[slot]', '/manifest.webmanifest', '/session/refresh']);
+    const media = read('app/cashier/card-media/[slot]/route.ts');
+    expect(media).toMatch(/export async function POST\(/);
+    expect(media).not.toMatch(/export async function (GET|PUT|PATCH|DELETE)\(/);
+    expect(media).toContain('/loyalty/actions/resolve-customer?cardMediaSlot=');
     expect(existsSync(resolve(root, 'invite'))).toBe(false);
   });
 });

@@ -145,10 +145,10 @@ function useCashierCardImages(
       try {
         const response = await fetch(`/cashier/card-media/${slot}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          credentials: 'same-origin', redirect: 'error', cache: 'no-store', signal: controller.signal,
+          credentials: 'same-origin', redirect: 'manual', cache: 'no-store', signal: controller.signal,
           body: JSON.stringify({ customerQrToken: token, businessId, branchId }),
         });
-        if (!response.ok) return null;
+        if (response.type === 'opaqueredirect' || !response.ok) return null;
         const image = await response.blob();
         if (controller.signal.aborted || !['image/png', 'image/jpeg', 'image/webp'].includes(image.type)) return null;
         const url = URL.createObjectURL(image);

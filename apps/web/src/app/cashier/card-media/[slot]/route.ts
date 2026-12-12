@@ -25,7 +25,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     || businessId !== context.businessId || branchId !== context.branchId) return notFound();
 
   try {
-    const upstream = await fetch(`${API_BASE_URL}/api/v1/loyalty/actions/resolve-customer/media/${slot}`, {
+    const upstream = await fetch(`${API_BASE_URL}/api/v1/loyalty/actions/resolve-customer?cardMediaSlot=${slot}`, {
       method: 'POST', redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(7000),
       headers: {
         ...await signedAttributionHeadersSafe(),
