@@ -119,8 +119,12 @@ read -r reveal_x reveal_y < <(assert_card standalone-hidden hidden)
 adb_e shell input tap "$reveal_x" "$reveal_y"
 dump_standalone standalone-revealed
 assert_card standalone-revealed visible
-adb_e shell input keyevent KEYCODE_HOME
-adb_e shell am start -W -n "$app/.MainActivity" -f 0x10200000 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER
+# Cover the existing Activity with Settings, then return via Back. A launcher intent can
+# create a new Activity here, which does not test clearing on pause/resume.
+adb_e shell am start -W -a android.settings.SETTINGS
+adb_e shell dumpsys window >"$evidence/standalone-backgrounded.txt"
+grep 'mCurrentFocus' "$evidence/standalone-backgrounded.txt" | grep -F com.android.settings
+adb_e shell input keyevent KEYCODE_BACK
 dump_standalone standalone-returned
 assert_card standalone-returned hidden >/dev/null
 echo 'Standalone shortcut entry required explicit reveal without overlay permission; backgrounding cleared synthetic QR.'
