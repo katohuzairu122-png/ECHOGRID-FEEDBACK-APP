@@ -1,3 +1,4 @@
+import { RedemptionScheduleNotice } from '@/components/loyalty-programmes/redemption-schedule-notice';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
@@ -112,6 +113,7 @@ function WalletOffer({ offer, points, businessId }: { offer: RewardWalletOffer; 
       {offer.state === 'ready' ? (
         <details className="space-y-2 text-sm">
           <summary className="cursor-pointer font-medium text-brand-700">{t('viewOptions')}</summary>
+          {offer.redemptionAvailability ? <RedemptionScheduleNotice availability={offer.redemptionAvailability} expiry={offer.expiresAt} /> : null}
           <Places places={offer.places} />
           <p>{t('pointsMethod')}</p>
           <Link prefetch={false} href={`/loyalty/dashboard/${encodeURIComponent(businessId)}#loyalty-reward-${encodeURIComponent(offer.id)}`} className="font-medium text-brand-700 underline">{t('openOffer')}</Link>
@@ -131,6 +133,7 @@ function WalletRecord({ record }: { record: RewardWalletRecord }) {
         <h4 className="break-words font-medium"><bdi>{record.name ?? t('rewardFallback')}</bdi></h4>
         <Badge variant={record.canVisit ? 'brand' : 'accent'}>{t(`recordState.${record.state}`)}</Badge>
       </div>
+      {record.redemptionAvailability ? <RedemptionScheduleNotice availability={record.redemptionAvailability} expiry={record.expiresAt} /> : null}
       <p className="text-xs text-neutral-600">{record.programmeType ? t(`programmeTypes.${record.programmeType}`) : t(`recordType.${record.source}`)}</p>
       {record.description ? <p dir="auto" className="break-words text-sm text-neutral-600">{record.description}</p> : null}
       {record.earnedAt ? <p className="text-xs">{t('earned', { date: date(record.earnedAt) })}</p> : null}
@@ -189,6 +192,7 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
           <p>{t('pointsBalance', { count: entry.points })}</p>
           <p>{t(entry.moreHistory ? 'couponCountShown' : 'couponCount', { count })}</p>
         </div>
+        {entry.redemptionAvailability ? <RedemptionScheduleNotice availability={entry.redemptionAvailability} /> : null}
         {showProgress && entry.programme ? (
           <>
             {v?.kind === 'points' ? (

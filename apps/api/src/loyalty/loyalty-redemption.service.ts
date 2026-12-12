@@ -1,5 +1,6 @@
+import { assertRedemptionWindow } from './redemption-schedule.service';
 import type { RewardWalletOfferState } from '@echo-grid-feedback/shared-types';
-import type { Db } from '../db/client';
+import type { Db, Transaction } from '../db/client';
 import { createRepositories } from '../repositories';
 import type { LoyaltyAccount, LoyaltyTransaction, LoyaltyReward } from '../repositories';
 import { AppError } from '../lib/errors';
@@ -58,7 +59,7 @@ const REDEMPTION_CODE_MAX_ATTEMPTS = 5;
  * points engine mutations) even though both write loyalty_transactions.
  */
 export class LoyaltyRedemptionService {
-  constructor(private readonly db: Db) {}
+  constructor(private readonly db: Db, private readonly enforceSchedule = false) {}
 
   /**
    * Continuing Development Block 6.4 (S5.8 "maximum rewards per day" /
@@ -567,6 +568,10 @@ export class LoyaltyRedemptionService {
         code = generateRedemptionCode();
         const existing = await repos.loyaltyTransactions.findByRedemptionCode(code);
         if (existing) continue;
+        const branchId = this.enforceSchedule && (reward.branchId || (references.branchId && await repos.branches.findById(references.branchId, businessId) ? references.branchId : undefined));
+        const issuedAt = this.enforceSchedule ? await assertRedemptionWindow(tx, {
+          businessId, rewardId: reward.id, branchId: branchId || undefined,
+        }) : undefined;
 
         updatedAccount = await repos.loyaltyAccounts.applyPointsDelta(account.id, -reward.pointsCost);
         created = await repos.loyaltyTransactions.create({
@@ -575,6 +580,7 @@ export class LoyaltyRedemptionService {
           points: -reward.pointsCost,
           relatedRewardId: reward.id,
           redemptionCode: code,
+          ...(issuedAt ? { createdAt: issuedAt } : {}),
           feedbackId: refs.feedbackId,
           visitSessionId: refs.visitSessionId,
         });
@@ -700,6 +706,10 @@ export class LoyaltyRedemptionService {
         code = generateRedemptionCode();
         const existing = await repos.loyaltyTransactions.findByRedemptionCode(code);
         if (existing) continue;
+        const branchId = this.enforceSchedule && (reward.branchId || (references.branchId && await repos.branches.findById(references.branchId, businessId) ? references.branchId : undefined));
+        const issuedAt = this.enforceSchedule ? await assertRedemptionWindow(tx, {
+          businessId, rewardId: reward.id, branchId: branchId || undefined,
+        }) : undefined;
 
         created = await repos.loyaltyTransactions.create({
           loyaltyAccountId: account.id,
@@ -708,6 +718,7 @@ export class LoyaltyRedemptionService {
           relatedRewardId: reward.id,
           redemptionCode: code,
           issuanceStatus: 'issued',
+          ...(issuedAt ? { createdAt: issuedAt } : {}),
           feedbackId: refs.feedbackId,
           visitSessionId: refs.visitSessionId,
         });
@@ -760,11 +771,11 @@ export class LoyaltyRedemptionService {
     /** CASHIER-AUTH-02C: for a cashier token, the session binding the request was authorised under (see session-binding.ts). */
     cashierSession?: CashierSessionBinding,
   ): Promise<LoyaltyTransaction> {
-    if (cashierSession) {
+    if (cashierSession || this.enforceSchedule) {
       // Own transaction, so the shared session lock is held until the confirmation commits: it serialises with a branch switch.
       return this.db.transaction(async (tx) => {
-        await assertCashierSessionBound(tx, cashierSession);
-        return this.confirmWithRepos(createRepositories(tx), businessId, code, branchId);
+        if (cashierSession) await assertCashierSessionBound(tx, cashierSession);
+        return this.confirmWithRepos(createRepositories(tx), businessId, code, branchId, tx);
       });
     }
     return this.confirmWithRepos(createRepositories(this.db), businessId, code, branchId);
@@ -775,6 +786,7 @@ export class LoyaltyRedemptionService {
     businessId: string,
     code: string,
     branchId?: string,
+    tx?: Transaction,
   ): Promise<LoyaltyTransaction> {
 
     const transaction = await repos.loyaltyTransactions.findByRedemptionCode(code.toUpperCase());
@@ -809,6 +821,7 @@ export class LoyaltyRedemptionService {
     // two concurrent requests can both pass that read before either writes.
     // "Not found" was already ruled out by the transaction/account lookups
     // above, so undefined here can only mean another request won the race.
+    if (this.enforceSchedule && tx) await assertRedemptionWindow(tx, { businessId, branchId, rewardId: transaction.relatedRewardId ?? undefined, previouslyIssuedAt: transaction.createdAt });
     const confirmed = await repos.loyaltyTransactions.confirmRedemption(transaction.id);
     if (!confirmed) {
       throw new AppError('This redemption has already been confirmed.', 409, 'REDEMPTION_ALREADY_CONFIRMED');

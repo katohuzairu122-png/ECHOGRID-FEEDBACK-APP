@@ -1,3 +1,4 @@
+import type { RedemptionAvailability } from './redemption-schedule';
 import { formatMoney, parseMoney } from './loyalty-money';
 import { milestoneStateFrom, missionStateFrom, streakStateFrom } from './loyalty-engines';
 import { stampStateFrom, type LoyaltyProgramType } from './loyalty-programs';
@@ -181,4 +182,5 @@ export interface CustomerProgrammeCardDto {
   /** Which image slots of the published design have a ready image to show (fetched via the programme media route; never an asset id). */
   imageSlots?: ('logo' | 'background' | 'product' | 'earned_stamp' | 'unearned_stamp')[];
   earnedRewards: { rewardName: string; expiresAt: string | null }[];
+  redemptionAvailability?: RedemptionAvailability;
 }

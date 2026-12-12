@@ -1,3 +1,4 @@
+import type { RedemptionAvailability } from './redemption-schedule';
 import type { CustomerProgrammeCardDto } from './loyalty-programme-card';
 import type { LoyaltyProgramType } from './loyalty-programs';
 
@@ -24,6 +25,7 @@ export interface RewardWalletOffer {
   startsAt: string | null;
   expiresAt: string | null;
   places: RewardWalletPlaces;
+  redemptionAvailability?: RedemptionAvailability;
 }
 
 export interface RewardWalletRecord {
@@ -41,6 +43,7 @@ export interface RewardWalletRecord {
   pointsUsed: number | null;
   places: RewardWalletPlaces;
   canVisit: boolean;
+  redemptionAvailability?: RedemptionAvailability;
 }
 
 export interface RewardWalletBusiness {
@@ -49,6 +52,7 @@ export interface RewardWalletBusiness {
   logoAssetId: string | null;
   points: number;
   canRedeem: boolean;
+  redemptionAvailability?: RedemptionAvailability;
   businessAvailable: boolean;
   /** Explicitly published at business level; a branch's own operating hours are not inferred. */
   businessHours?: { day: string; closed: boolean; intervals: { open: string; close: string }[] }[];

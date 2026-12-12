@@ -195,6 +195,7 @@ DECLARE
     ['loyalty_program_versions', 'INSERT, SELECT'],
     ['loyalty_programs', 'INSERT, SELECT, UPDATE'],
     ['loyalty_purchase_events', 'INSERT, SELECT'],
+    ['loyalty_redemption_schedules', 'INSERT, SELECT'],
     ['loyalty_rewards', 'INSERT, SELECT, UPDATE'],
     ['loyalty_settings', 'INSERT, SELECT, UPDATE'],
     ['loyalty_tiers', 'INSERT, SELECT, UPDATE'],
@@ -293,7 +294,8 @@ DECLARE
     ['b2b_inquiries', 'status, closed_by, closed_at'],
     ['b2b_inquiry_preferences', 'updated_at'],
     ['customer_referrals', 'attributed_at'],
-    ['loyalty_purchase_events', 'payment_status']
+    ['loyalty_purchase_events', 'payment_status'],
+    ['loyalty_redemption_schedules', 'configuration, updated_at']
   ];
   i int;
 BEGIN

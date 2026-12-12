@@ -310,6 +310,26 @@ const ROUTES: Route[] = [
     allowedFor: 'programmeRead',
   },
   {
+    label: 'redemption schedule read',
+    method: 'GET',
+    path: '/loyalty/programmes/6f0f1c5e-0000-4000-8000-000000000001/redemption-schedule',
+    allowedFor: 'programmeRead',
+  },
+  {
+    label: 'redemption schedule preview',
+    method: 'POST',
+    path: '/loyalty/programmes/6f0f1c5e-0000-4000-8000-000000000001/redemption-schedule/preview',
+    body: { schedule: { mode: 'anytime' } },
+    allowedFor: 'programmeWrite',
+  },
+  {
+    label: 'redemption schedule save',
+    method: 'PUT',
+    path: '/loyalty/programmes/6f0f1c5e-0000-4000-8000-000000000001/redemption-schedule',
+    body: { schedule: { mode: 'anytime' } },
+    allowedFor: 'programmeWrite',
+  },
+  {
     label: 'programme create',
     method: 'POST',
     path: '/loyalty/programmes',
@@ -653,7 +673,10 @@ describe('tenant, branch, session and failure behaviour', () => {
   it('branch-scoped users cannot use business-wide administrative routes even with the permission', async () => {
     mocks.membership.mockResolvedValue([{ branchId: 'branch-a' }]);
     mocks.permissions.mockResolvedValue(new Set(personas.Manager));
-    for (const label of ['account directory', 'manual adjustment', 'tiers read']) {
+    for (const label of [
+      'account directory', 'manual adjustment', 'tiers read',
+      'redemption schedule read', 'redemption schedule preview', 'redemption schedule save',
+    ]) {
       const r = ROUTES.find((x) => x.label === label)!;
       expect(
         (await call('m', r.method, r.path, r.body, 'business-a', 'branch-a')).status,
@@ -707,6 +730,8 @@ describe('no customer-directory or enumeration route exists', () => {
         '/programmes',
         '/programmes/:id',
         '/programmes/:id/history',
+        // LOYALTY-REDEEM-SCHEDULE-01: configuration for one owned programme, not a customer lookup; business-wide loyalty:view.
+        '/programmes/:id/redemption-schedule',
         // CCP-03 (CONT-02, Owner ruling CCP-D01): the static programme-template catalogue (suggested values only; no customer data). Reviewed: loyalty:view plus business-wide access.
         '/programme-templates',
         // LPC-10: the Owner's purchase history for reversals. Reviewed: loyalty:adjust plus business-wide access (never a cashier), always scoped to the
