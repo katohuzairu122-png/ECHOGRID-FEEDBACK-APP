@@ -486,3 +486,31 @@ Owner authorized isolated development and emulator testing on 2026-12-11. Baseli
 #### CUSTOMER-FLOAT-ANDROID-01 follow-up — Universal customer card at the counter (2026-12-12)
 
 Owner approved a QR-only presentation: the optional Android bubble and standalone home-screen entry both require explicit reveal of the same Tentaship customer identity. No merchant chooser, balance, or reward status on either native entry. The authorized cashier’s own business/branch determines the scanned membership; show only that business’s read-only card with its published design or default and its reward status. Keep points and redemption in their existing authorized cashier controls and never enroll by scanning alone. Retain the existing off-by-default Android control and existing feature/authorization gates. Separate synthetic emulator evidence from signed-in physical acceptance; no merge, deployment, activation, or publication.
+
+## BUSINESS-PUBLISH-01 — Business publication and Community publishing (Owner directive 2026-12-12; development only)
+
+Principle recorded verbatim: "One registered business, one authoritative business identity, multiple publication channels." Owner authorization: development only; no merge, shared migration, production deployment or unapproved feature activation. Branch `claude/business-publish-01` from main `cae52084`. No database migration was created (journal stays at 162 entries). No control was added or activated.
+
+Reconciliation (existing capability validated and extended, nothing rebuilt):
+
+| Area | Existing on main | Gap closed here | Still absent / out of scope |
+|---|---|---|---|
+| Business profile publication | BDPN draft, submit, pre-moderation approval, withdraw, republish, suspend; profile:edit and profile:submit; en/fr/es/ar | BP-01 derived owner stage (Draft, Incomplete, Ready to publish, Published, Unpublished, Restricted), missing-field checklist, owner preview of the saved draft | Logo and cover upload depends on media storage controls (unchanged) |
+| Public directory | `GET /public/businesses` (published, approved, unsuspended only), `/b/[handle]`, category filter | BP-02 city and country filters, places facet, `/businesses` page with SEO metadata, sitemap entry, noindex on filtered views | Directory visibility never authorizes enrollment (unchanged) |
+| Community business publishing | Composer, image, submit, edit, archive, publication notices, moderation notices and appeals, screening and direct-publication controls (closed) | CP-01 live post preview in the composer; link from My Posts to notices and appeals | Direct publication stays closed; no moderation bypass |
+| Unified dashboard | Separate profile and Community pages | BP-03 `/dashboard/publishing`: profile stage, loyalty-listing choice and post counts as three separate states | No new nav item (reached from the profile and publishing links) |
+| Customer discovery and enrollment | Join hub, business QR plus consent, universal identity, wallet | BP-04 directory copy and wallet link; listing never enrolls | Per-handle "already a member" state needs a new handle-to-membership API; not built, recorded as follow-up |
+| Security and acceptance | Cashier denial tests, profile permission integration tests | BP-05 lifecycle, restriction and audit integration test; directory privacy tests (BP-02) | Opt-in live acceptance spec for Journeys A to E not written; hosted CI pending |
+
+| ID | Design or requirement | Status |
+|---|---|---|
+| BUSINESS-PUBLISH-01-0 | Reconciliation of main, branches, PR #861 (merged as `fdffb85d`), migration journal (162) and the matrix above | implemented (recorded here) |
+| BP-01 | Business Profile Publication: derived stage, missing-field checklist, owner preview | implemented, tested (unit, local) |
+| BP-02 | Public Business Directory: place filters, places facet, `/businesses`, SEO, sitemap | implemented, tested (unit, PostgreSQL integration, local) |
+| CP-01 | Community Business Publishing: composer preview, notices and appeals link | implemented, tested (local) |
+| BP-03 | Unified Publishing Dashboard `/dashboard/publishing` | implemented, tested (local) |
+| BP-04 | Customer discovery and enrollment: no new enrollment path, wallet link, QR plus consent copy | implemented, tested (local) |
+| BP-05 | Security and acceptance: lifecycle, restriction and audit integration test | implemented, tested (PostgreSQL integration, local) |
+| BP-I18N | 12-locale offline draft translations for the new copy (batch b7a, 81 keys); drafts are not approved translations | implemented, tested (local) |
+| BP-FOLLOWUP-1 | Handle-scoped "already a member" state on `/b/[handle]` (needs a new API) | open, not authorized |
+| BP-FOLLOWUP-2 | Opt-in live browser acceptance spec for Journeys A to E | open, not authorized |
