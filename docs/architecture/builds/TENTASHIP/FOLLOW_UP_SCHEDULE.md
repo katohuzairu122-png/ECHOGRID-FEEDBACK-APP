@@ -417,3 +417,7 @@ Directive: web experience for direct publication (SCREEN-01E-W), reports (01F-W)
 | WEB-01-9 | Moderator triage and appeal queues in the platform console | NOT BUILT: not requested in the brief's phases; API routes exist (`/platform/network`). Needs authorization |
 | WEB-01-10 | Reinstatement route, business-user reporters, registered-contact notices | NOT BUILT: need a ruling or authorization |
 | WEB-01-CI | Hosted CI on the draft PR (#858) | CI verified (30/30 on head `d05c8a34`); not merged; not deployed; not activated |
+
+### CUSTOMER-FLOAT-ANDROID-01 — Native Android floating customer card
+
+Owner authorized isolated development and emulator testing on 2026-12-11. Baseline `e8edcf7`: installable web app, no Android wrapper. A standalone native Android companion reuses first-party rotating customer sessions, wallet and signed identity QR. Scope: opt-in overlay, minimize/move/stop, business and reward status, explicit QR reveal, screen-lock and permission cleanup, no customer transaction authority. Track implementation, host gate, Android checks and release readiness independently. No merge, deployment, shared migration, activation or publication authorized.
