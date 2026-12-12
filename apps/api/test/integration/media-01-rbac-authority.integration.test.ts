@@ -134,8 +134,10 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01-RBAC-01 official publishing
       const ev = await q1('select created_at from network_official_publications where post_id=$1', [post.id]);
       const [rev] = await q1('select revoked_at from network_publishing_delegations where id=$1', [d.id]);
       if (published!.status === 'fulfilled') {
-        expect(ev).toHaveLength(1); // authorised first: the publication committed strictly before the revocation became visible
-        expect(new Date(ev[0].created_at).getTime()).toBeLessThanOrEqual(new Date(rev.revoked_at).getTime());
+        // Authorised first: the row lock made the revocation wait for the publication, so the evidence names a delegation that was active when it was recorded.
+        // (Timestamps are NOT comparable: now() is each transaction's start time, and the waiting revocation may have started earlier.)
+        expect(ev).toHaveLength(1);
+        expect(rev.revoked_at).not.toBeNull();
       } else {
         expect(ev).toHaveLength(0);
         expect(String((published as PromiseRejectedResult).reason?.code ?? (published as PromiseRejectedResult).reason)).toMatch(/PLATFORM_PERMISSION_DENIED|NETWORK_STATE|SCREENING|deadlock/);
