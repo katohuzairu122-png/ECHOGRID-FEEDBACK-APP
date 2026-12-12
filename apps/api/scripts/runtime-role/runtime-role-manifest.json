@@ -856,6 +856,11 @@
       "verbs": ["DELETE", "INSERT", "SELECT"],
       "reason": "BCOMM-04 voluntary follow: customer-owned rows, created and removed by the customer through the Feed API, read for the Following filter"
     },
+    "network_official_publications": {
+      "class": "RUNTIME",
+      "verbs": ["INSERT", "SELECT"],
+      "reason": "MEDIA-01A: append-only evidence of a screened official direct publication (stable finding codes, no post text). Inserted by the API in the publish transaction; database triggers forbid update, delete and truncate."
+    },
     "network_post_revisions": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

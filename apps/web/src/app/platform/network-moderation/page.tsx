@@ -23,6 +23,9 @@ export default async function NetworkModerationPage() {
       <Link className="underline" href={`${moderationPath}/history`}>
         Moderation history
       </Link>
+      <Link className="underline" href={`${moderationPath}/publishing`}>
+        Official publishing
+      </Link>
       <nav aria-label="Community moderation sections" className="flex gap-4">
         <Link className="underline" href={`${moderationPath}/reports`}>Reports on business posts</Link>
         <Link className="underline" href={`${moderationPath}/appeals`}>Appeals</Link>

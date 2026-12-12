@@ -8,7 +8,7 @@ import {
 import { AppError } from '../lib/errors';
 import { CommunityModerationService } from './community-moderation.service';
 import {
-  computeContentDigest, isNetworkReasonCode, newNetworkHandle, normalizeNetworkContent,
+  computeContentDigest, isNetworkReasonCode, newNetworkHandle, normalizeOfficialContent,
   NetworkContentError, type NetworkContentInput,
 } from './network-post';
 
@@ -167,7 +167,24 @@ export class NetworkPostService {
 
   /** Author or moderator ends a post for good. */
   async withdraw(postId: string) {
-    return this.transition(postId, ['unpublished', 'published', 'suspended'], 'withdrawn');
+    return this.transition(postId, ['unpublished', 'published', 'suspended', 'archived'], 'withdrawn');
+  }
+
+  /** MEDIA-01A: a published post leaves the Feed but stays in the publisher's records (reversible, unlike withdrawal). */
+  async archive(postId: string) {
+    return this.transition(postId, ['published'], 'archived');
+  }
+
+  /** MEDIA-01A: returns an archived post to the Feed with a fresh expiry. The live revision's own approval evidence is re-checked by the database guard. */
+  async restore(postId: string) {
+    return this.db.transaction(async (tx) => {
+      const post = await this.lockPost(tx, postId);
+      if (post.state !== 'archived') throw new AppError('Only an archived post can be restored.', 409, 'NETWORK_STATE_CONFLICT');
+      const [row] = await tx.update(networkPosts).set({
+        state: 'published', stateChangedAt: sql`now()`, expiresAt: sql`now() + make_interval(days => ${this.expiryDays})`,
+      }).where(eq(networkPosts.id, postId)).returning();
+      return row!;
+    });
   }
 
   /** Pins a currently visible post; any previously pinned post is unpinned in the same transaction. */
@@ -222,15 +239,17 @@ export class NetworkPostService {
   // ---- internals ----
   private validate(input: NetworkContentInput) {
     try {
-      return normalizeNetworkContent(input);
+      return normalizeOfficialContent(input);
     } catch (error) {
       return contentError(error);
     }
   }
 
+  async assertDigestFor(revision: NetworkRevisionRow) { return this.assertDigest(revision); }
+
   private async assertDigest(revision: NetworkRevisionRow) {
     const digest = await computeContentDigest({
-      body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale as 'en', imageAssetId: revision.imageAssetId,
+      body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale as 'en', imageAssetId: revision.imageAssetId, title: revision.title,
     });
     if (digest !== revision.contentDigest) throw new AppError('The content changed after it was prepared.', 409, 'NETWORK_DIGEST_MISMATCH');
   }

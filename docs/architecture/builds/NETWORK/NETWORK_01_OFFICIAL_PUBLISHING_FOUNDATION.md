@@ -1,5 +1,7 @@
 # NETWORK-01 — Official publishing foundation (development only)
 
+> **Amended by MEDIA-01 (2026-12-12):** the two-approver rule is retained for restricted publishers and for content needing review; an authorised platform admin holding `network:publish_direct` may publish compliant (screening PASS) official content directly. Body limit, hashtags, mentions and formatting changed for official posts. See `../TENTASHIP/MEDIA_01_UNIFIED_PUBLISHING_AMENDMENT.md`.
+
 **Status:** development and testing. Not deployed, not activated, migration `0077` applied to disposable PostgreSQL only. Baseline `origin/main` @ `341e15a`. Builds on `NETWORK_00_*` (design proposals); every value below marked *provisional* comes from the owner's development dispatch of 2026-11-16 and is **not** a final approval.
 
 ## 1. Scope actually implemented

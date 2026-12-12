@@ -32,7 +32,11 @@ export const networkFeedItemSchema = z.object({
   imageHandle: z.string().regex(NETWORK_DRAFT_HANDLE).optional(),
   sharedById: z.string().uuid().nullable().optional(),
   sharedByName: z.string().nullable().optional(),
-  body: z.string().min(1).max(2000),
+  /** MEDIA-01: official headline (official items only). */
+  title: z.string().max(120).nullable().optional(),
+  /** MEDIA-01: resolved, currently PUBLISHED businesses named with @ in an official post: public url name, opaque profile handle and display name only. Anything else stays plain text. */
+  mentions: z.array(z.object({ slug: z.string().max(60), handle: z.string().regex(NETWORK_DRAFT_HANDLE), name: z.string().max(200) })).max(5).optional(),
+  body: z.string().min(1).max(4000),
   // Validate without normalizing the already published string.
   linkUrl: z
     .string()

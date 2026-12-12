@@ -169,6 +169,29 @@ export function createNetworkFeedSource(db: Database): FeedSource {
         contentLocale: row.content_locale,
         publishedAt: new Date(row.published_at).toISOString(),
       }));
+      // MEDIA-01: official extras (headline and resolved mentions) read for the official handles on THIS page only; business and customer items are untouched.
+      const officialHandles = page.filter((r) => r.content_class === 'official').map((r) => r.handle);
+      if (officialHandles.length > 0) {
+        const extra = await db.execute(sql`
+          select p.handle, r.title, r.body from network_posts p join network_post_revisions r on r.id = p.live_revision_id
+           where p.content_class = 'official' and p.handle in (${sql.join(officialHandles.map((h) => sql`${h}`), sql`, `)})`);
+        const byHandle = new Map((extra.rows as { handle: string; title: string | null; body: string }[]).map((r) => [r.handle, r]));
+        const slugs = new Set<string>();
+        for (const r of byHandle.values()) for (const m of r.body.matchAll(/(?<![\p{L}\p{N}_@./-])@([a-z0-9]+(?:-[a-z0-9]+)*)/gu)) slugs.add(m[1]!);
+        const resolved = slugs.size === 0 ? [] : (await db.execute(sql`
+          select b.slug, p.profile_handle as handle, coalesce(t.display_name, b.name) as name
+            from businesses b join business_public_profiles p on p.business_id = b.id
+            left join business_profile_revision_translations t on t.revision_id = p.published_revision_id and t.locale = b.default_locale
+           where p.publication_state = 'published' and b.status = 'active' and not b.is_deleted and b.deleted_at is null and b.slug in (${sql.join([...slugs].map((x) => sql`${x}`), sql`, `)})`)).rows as { slug: string; handle: string; name: string }[];
+        for (const item of items) {
+          if (item.contentClass !== 'official') continue;
+          const row = byHandle.get(item.handle);
+          if (!row) continue;
+          if (row.title) item.title = row.title;
+          const named = resolved.filter((m) => new RegExp(`(?<![\\p{L}\\p{N}_@./-])@${m.slug}(?![\\p{L}\\p{N}_@-])`, 'u').test(row.body)).slice(0, 5);
+          if (named.length > 0) item.mentions = named;
+        }
+      }
       const last = page[page.length - 1];
       const nextCursor = rows.length > input.limit && last
         ? encodeFeedCursor({ p: last.pinned ? 1 : 0, t: last.cursor_time, i: last.id })

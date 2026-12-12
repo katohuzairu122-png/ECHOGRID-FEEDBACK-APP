@@ -1,5 +1,6 @@
+import { validateOfficialContent } from '@echo-grid-feedback/shared-types';
 import {
-  NETWORK_LOCALES, NETWORK_MAX_BODY_CHARS, NETWORK_REASON_CODES,
+  NETWORK_LOCALES, NETWORK_MAX_BODY_CHARS, NETWORK_OFFICIAL_MAX_BODY_CHARS, NETWORK_REASON_CODES,
   type NetworkReasonCode,
 } from '../db/schema/network-posts';
 
@@ -8,8 +9,8 @@ import {
  * approves or rejects content by itself. Plain text; one optional https link; no markup, mentions or hashtags;
  * no obvious personal data.
  */
-export type NetworkContentInput = { body: string; linkUrl?: string | null | undefined; contentLocale: string; imageAssetId?: string | null | undefined };
-export type NetworkContent = { body: string; linkUrl: string | null; contentLocale: (typeof NETWORK_LOCALES)[number]; imageAssetId?: string | null };
+export type NetworkContentInput = { title?: string | null | undefined; body: string; linkUrl?: string | null | undefined; contentLocale: string; imageAssetId?: string | null | undefined };
+export type NetworkContent = { title?: string | null; body: string; linkUrl: string | null; contentLocale: (typeof NETWORK_LOCALES)[number]; imageAssetId?: string | null };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export class NetworkContentError extends Error {
@@ -26,19 +27,24 @@ const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 const PHONE = /(?:\+?\d[\s().-]?){7,}/;
 const MENTION_OR_HASHTAG = /(^|\s)[#@][\p{L}\p{N}_]/u;
 
-export function normalizeNetworkContent(input: NetworkContentInput): NetworkContent {
+export function normalizeNetworkContent(input: NetworkContentInput, mode: { official?: boolean } = {}): NetworkContent {
+  const official = mode.official === true;
   const body = input.body.normalize('NFC').trim();
   const length = [...body].length;
-  if (length < 1 || length > NETWORK_MAX_BODY_CHARS) {
-    throw new NetworkContentError('body_length', `A post must be 1 to ${NETWORK_MAX_BODY_CHARS} characters.`);
+  const max = official ? NETWORK_OFFICIAL_MAX_BODY_CHARS : NETWORK_MAX_BODY_CHARS;
+  if (length < 1 || length > max) {
+    throw new NetworkContentError('body_length', `A post must be 1 to ${max} characters.`);
   }
-  if (/[<>]/.test(body) || CONTROL.test(body)) {
+  if (/[<>]/.test(body) && !official) {
     throw new NetworkContentError('body_characters', 'Posts are plain text: no markup or control characters.');
   }
-  if (MENTION_OR_HASHTAG.test(body)) {
+  if (CONTROL.test(body)) {
+    throw new NetworkContentError('body_characters', 'Posts are plain text: no markup or control characters.');
+  }
+  if (MENTION_OR_HASHTAG.test(body) && !official) {
     throw new NetworkContentError('body_mentions', 'Mentions and hashtags are not supported.');
   }
-  if (EMAIL.test(body) || PHONE.test(body)) {
+  if (!official && (EMAIL.test(body) || PHONE.test(body))) {
     throw new NetworkContentError('personal_data', 'A post may not contain an email address or phone number.');
   }
   if (!(NETWORK_LOCALES as readonly string[]).includes(input.contentLocale)) {
@@ -54,6 +60,19 @@ export function normalizeNetworkContent(input: NetworkContentInput): NetworkCont
     imageAssetId = input.imageAssetId.toLowerCase();
   }
   return { body, linkUrl, contentLocale: input.contentLocale as NetworkContent['contentLocale'], imageAssetId };
+}
+
+/**
+ * MEDIA-01: OFFICIAL post content (title, 4,000 characters, hashtags, controlled mentions, the closed formatting subset and links in the text) is validated by
+ * the SAME shared module the editor preview and the Feed renderer use. Business and customer posts keep `normalizeNetworkContent` above.
+ */
+export function normalizeOfficialContent(input: NetworkContentInput): NetworkContent {
+  const { problems } = validateOfficialContent({ title: input.title, body: input.body, contentLocale: input.contentLocale }, NETWORK_LOCALES);
+  const first = problems[0];
+  if (first) throw new NetworkContentError(first.code, `Official content rule failed: ${first.code}.`);
+  const base = normalizeNetworkContent({ ...input, body: input.body, linkUrl: input.linkUrl }, { official: true });
+  const title = input.title?.normalize('NFC').trim() ?? '';
+  return { ...base, title: title === '' ? null : title };
 }
 
 /** https only, parseable, no credentials, bounded length. The normalized href is what is stored and shown. */
@@ -77,7 +96,7 @@ export function normalizeHttpsLink(raw: string): string {
 /** SHA-256 over the canonical text, so "approved" always equals "shown" (NT-01). */
 export async function computeContentDigest(content: NetworkContent): Promise<string> {
   // The image id is appended ONLY when present, so every existing text-only digest stays valid; an attached image is bound to the approval.
-  const canonical = `${content.body}\n${content.linkUrl ?? ''}\n${content.contentLocale}${content.imageAssetId ? `\n${content.imageAssetId}` : ''}`.normalize('NFC');
+  const canonical = `${content.body}\n${content.linkUrl ?? ''}\n${content.contentLocale}${content.imageAssetId ? `\n${content.imageAssetId}` : ''}${content.title ? `\n\u0001title:${content.title}` : ''}`.normalize('NFC');
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
   return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

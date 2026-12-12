@@ -1,3 +1,4 @@
+import { RichContent } from '@/components/rich-content/rich-content';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { CommunityFeedResult } from '@/lib/community-feed-types';
@@ -110,7 +111,14 @@ export function CommunityFeedView({
                         })}
                       </time>
                     </div>
-                    <p className={styles.cardBody}>{item.body}</p>
+                    {item.contentClass === 'official' ? (
+                      <div className={styles.cardBody}>
+                        {item.title ? <h3 className="text-lg font-semibold">{item.title}</h3> : null}
+                        <RichContent body={item.body} mentions={item.mentions ?? []} />
+                      </div>
+                    ) : (
+                      <p className={styles.cardBody}>{item.body}</p>
+                    )}
                     {item.contentClass === 'business_post' && item.imageHandle ? (
                       <PostImage handle={item.imageHandle} className={styles.cardImage} alt={t('social.post.imageAlt', { name: item.businessName ?? t('feed.business') })} />
                     ) : null}

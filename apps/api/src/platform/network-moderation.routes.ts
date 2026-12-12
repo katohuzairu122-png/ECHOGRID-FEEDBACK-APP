@@ -17,13 +17,15 @@ import { isNetworkFeedEnabled } from '../network/network-flag';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
 import { R2AssetStore } from '../assets/r2-asset-store';
-import { requireNetworkPlatformPermission } from './network-permissions';
+import { requireNetworkPlatformPermission, requireAnyNetworkPlatformPermission } from './network-permissions';
+import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables };
 
 const contentSchema = z.object({
-  body: z.string().max(4000),
+  title: z.string().max(240).nullish(),
+  body: z.string().max(8000),
   linkUrl: z.string().max(4096).nullish(),
   contentLocale: z.enum(NETWORK_LOCALES),
 }).strict();
@@ -216,11 +218,63 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     });
   });
 
+  // ---- MEDIA-01A official direct publishing (permission network:publish_direct; author-only; screening PASS required; database-guarded) ----
+  async function publishing<T>(c: Context<Env>, work: (service: NetworkOfficialPublishingService) => Promise<T>): Promise<T> {
+    const handle = await open(c);
+    try { return await work(new NetworkOfficialPublishingService(handle.db)); } finally { handle.release(); }
+  }
+  const TABS = ['drafts', 'published', 'pending', 'restricted', 'rejected', 'archived', 'withdrawn', 'all'] as const;
+
+  routes.post('/preview', requireNetworkPlatformPermission('network:author'), async (c) => {
+    const body = await parseJsonBody(c.req.raw, contentSchema);
+    c.header('Cache-Control', 'private, no-store');
+    return publishing(c, async (service) => ok(c, await service.preview(c.get('userId') as string, body)));
+  });
+
+  routes.get('/publications', requireNetworkPlatformPermission('network:author'), async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    const tab = new URL(c.req.url).searchParams.get('tab') ?? 'all';
+    if (!(TABS as readonly string[]).includes(tab)) throw new AppError('Unknown list.', 400, 'INVALID_TAB');
+    return publishing(c, async (service) => ok(c, { items: await service.list(c.get('userId') as string, tab as (typeof TABS)[number]) }));
+  });
+
+  routes.get('/publications/:handle', requireNetworkPlatformPermission('network:author'), async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    const handle = handleOf(c);
+    return publishing(c, async (service) => ok(c, await service.detail(c.get('userId') as string, handle)));
+  });
+
+  routes.post('/posts/:handle/publish', requireNetworkPlatformPermission('network:publish_direct'), async (c) => {
+    const handle = handleOf(c);
+    c.header('Cache-Control', 'private, no-store');
+    return publishing(c, async (service) => {
+      const result = await service.publishDirect(handle, c.get('userId') as string);
+      const action = result.status === 'published' ? 'network.post_published_direct' : result.status === 'pending_review' ? 'network.post_submitted_for_review'
+        : result.status === 'already_published' ? 'network.post_publish_repeated' : 'network.post_publish_declined';
+      audit(c, action, handle, { outcome: result.outcome, revisionId: result.revisionId, ...('screening' in result ? { policyVersion: result.screening.policyVersion, findings: result.screening.findings.map((f) => f.code) } : {}) });
+      return ok(c, result);
+    });
+  });
+
+  routes.post('/posts/:handle/archive', requireAnyNetworkPlatformPermission('network:publish_direct', 'network:moderate'), async (c) =>
+    run(c, async (service) => {
+      const post = await service.archive((await postByHandle(service, c)).id);
+      audit(c, 'network.post_archived', post.id);
+      return ok(c, present(post));
+    }));
+
+  routes.post('/posts/:handle/restore', requireAnyNetworkPlatformPermission('network:publish_direct', 'network:moderate'), async (c) =>
+    run(c, async (service) => {
+      const post = await service.restore((await postByHandle(service, c)).id);
+      audit(c, 'network.post_restored', post.id);
+      return ok(c, present(post));
+    }));
+
   for (const [path, action, method] of [
     ['lift', 'network.post_lifted', 'lift'], ['withdraw', 'network.post_withdrawn', 'withdraw'],
     ['pin', 'network.post_pinned', 'pin'], ['unpin', 'network.post_unpinned', 'unpin'],
   ] as const) {
-    routes.post(`/posts/:handle/${path}`, requireNetworkPlatformPermission('network:moderate'), async (c) =>
+    routes.post(`/posts/:handle/${path}`, path === 'lift' ? requireNetworkPlatformPermission('network:moderate') : requireAnyNetworkPlatformPermission('network:publish_direct', 'network:moderate'), async (c) =>
       run(c, async (service) => {
         const found = await postByHandle(service, c);
         const post = await service[method](found.id);

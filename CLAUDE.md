@@ -24,6 +24,10 @@ Continue the existing development roadmap without restarting completed work.
 
 Details, protected identifiers and the registered workstreams: `docs/architecture/builds/TENTASHIP/TENTASHIP_00_BRAND_POLICY_AND_ROADMAP.md`.
 
+## Unified publishing (MEDIA-01)
+
+Official, business and customer publishing share one content, screening and moderation foundation with separate publisher identities. Official direct publication needs the code-owned platform permission `network:publish_direct`, a screening PASS and the append-only evidence enforced by database triggers; the independent two-approver path remains for everything else. Details and open Owner decisions: `docs/architecture/builds/TENTASHIP/MEDIA_01_UNIFIED_PUBLISHING_AMENDMENT.md`.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.

@@ -44,12 +44,15 @@ describe('existing closed Network Feed response contract', () => {
     { businessName: { private: true } },
     { body: null },
     { body: '' },
-    { body: 'a'.repeat(2001) },
+    { body: 'a'.repeat(4001) },
     { linkUrl: 'javascript:alert(1)' },
     { linkUrl: 'http://example.test' },
     { contentLocale: { private: true } },
     { publishedAt: 'not-a-date' },
     { publishedAt: null },
+    { title: 't'.repeat(121) },
+    { mentions: [{ slug: 'a', handle: 'bad', name: 'x' }] },
+    { mentions: Array.from({ length: 6 }, () => ({ slug: 'a', handle: 'A'.repeat(22), name: 'x' })) },
   ])('rejects invalid rendering fields: %j', (patch) => {
     expect(networkFeedItemSchema.safeParse({ ...item, ...patch }).success).toBe(false);
   });

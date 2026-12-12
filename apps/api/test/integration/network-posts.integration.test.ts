@@ -130,8 +130,6 @@ describe.skipIf(!process.env.DATABASE_URL)('network official posts (integration)
   describe('content rules', () => {
     it.each([
       ['markup', content('<b>bold</b>')],
-      ['a mention', content('hello @everyone')],
-      ['a hashtag', content('great #deal')],
       ['an email address', content('write to me@example.com')],
       ['a phone number', content('call 555 123 4567 now')],
       ['an http link', content('ok', { linkUrl: 'http://example.test/x' })],
@@ -139,14 +137,19 @@ describe.skipIf(!process.env.DATABASE_URL)('network official posts (integration)
       ['a javascript link', content('ok', { linkUrl: 'javascript:alert(1)' })],
       ['an unsupported language', content('ok', { contentLocale: 'xx' })],
       ['an empty body', content('   ')],
-      ['a body over 2,000 characters', content('x'.repeat(2001))],
+      ['a body over 4,000 characters (MEDIA-01C)', content('x'.repeat(4001))],
     ])('rejects %s before anything is stored', async (_label, input) => {
       await expect(service.createDraft(author, input)).rejects.toMatchObject({ code: 'NETWORK_CONTENT_INVALID' });
     });
 
-    it('accepts exactly 2,000 characters and normalizes the link', async () => {
-      const { revision } = await service.createDraft(author, content('é'.repeat(2000), { linkUrl: 'https://Example.com/a b' }));
-      expect([...revision.body].length).toBe(2000);
+    it('MEDIA-01B: hashtags and a controlled mention are accepted by the validator (resolution and screening happen at publication)', async () => {
+      const { revision } = await service.createDraft(author, content('great #deal #Fidélité for @some-cafe'));
+      expect(revision.body).toContain('#deal');
+    });
+
+    it('accepts exactly 4,000 characters and normalizes the link', async () => {
+      const { revision } = await service.createDraft(author, content('é'.repeat(4000), { linkUrl: 'https://Example.com/a b' }));
+      expect([...revision.body].length).toBe(4000);
       expect(revision.linkUrl).toBe('https://example.com/a%20b');
     });
   });
@@ -204,7 +207,7 @@ describe.skipIf(!process.env.DATABASE_URL)('network official posts (integration)
       await client.query('ROLLBACK');
     });
 
-    it('enforces plain text, https links, locale, digest format and the 2,000 limit at the table', async () => {
+    it('enforces plain text, https links, locale, digest format and the 4,000 limit at the table', async () => {
       const post = (await client.query("INSERT INTO network_posts(handle, author_user_id) VALUES($1,$2) RETURNING id", [`R${RUN}`.padEnd(22, 'x').slice(0, 22), author])).rows[0].id;
       const ins = (body: string, link: string | null, locale = 'en', digest = 'a'.repeat(64), no = 1) =>
         client.query('INSERT INTO network_post_revisions(post_id,revision_no,body,link_url,content_locale,content_digest,created_by) VALUES($1,$2,$3,$4,$5,$6,$7)',
@@ -213,7 +216,7 @@ describe.skipIf(!process.env.DATABASE_URL)('network official posts (integration)
       await expect(ins('x', 'http://x.test')).rejects.toThrow(/network_rev_link_https/);
       await expect(ins('x', null, 'zz')).rejects.toThrow(/network_rev_locale/);
       await expect(ins('x', null, 'en', 'nothex')).rejects.toThrow(/network_rev_digest_format/);
-      await expect(ins('y'.repeat(2001), null)).rejects.toThrow(/network_rev_body_length/);
+      await expect(ins('y'.repeat(4001), null)).rejects.toThrow(/network_rev_body_length/);
       await expect(client.query("INSERT INTO network_posts(handle, author_user_id, content_class) VALUES($1,$2,'business_post')", ['B'.repeat(22), author]))
         .rejects.toThrow(/network_posts_class_valid/); // BCOMM-03 widened the class list to official | business; any other class is still refused
       await expect(client.query("INSERT INTO network_posts(handle, author_user_id, state) VALUES($1,$2,'published')", ['C'.repeat(22), author]))
