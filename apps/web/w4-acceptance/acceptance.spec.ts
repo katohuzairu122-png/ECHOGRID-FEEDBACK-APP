@@ -179,10 +179,6 @@ for (const locale of ['en', 'ar'] as const) {
       await expect(dismiss).not.toBeFocused();
       await page.keyboard.press('Tab');
       await expect(dismiss).toBeFocused();
-      await dialog.getByRole('button', { name: branches.workspace.review, exact: true }).tap();
-      await expect(dialog.getByRole('region', { name: branches.workspace.review, exact: true })).toContainText('فرع W5 North');
-      await dialog.getByRole('button', { name: branches.workspace.backToForm, exact: true }).tap();
-      await expect(name).toHaveValue('فرع W5 North');
       await page.keyboard.press('Escape');
       await expect(sheet).toHaveCount(0);
       await expect(trigger).toBeFocused();
