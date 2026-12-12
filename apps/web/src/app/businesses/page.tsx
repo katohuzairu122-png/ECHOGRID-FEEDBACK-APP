@@ -17,7 +17,8 @@ export async function generateMetadata({ searchParams }: SearchParams): Promise<
   const t = await getTranslations('landing.lp.directory');
   const filtered = hasDirectoryFilters(parseDirectoryFilters(await searchParams));
   return {
-    title: t('metaTitle'),
+    // absolute: the catalogue title already carries the brand; the layout template would append it a second time.
+    title: { absolute: t('metaTitle') },
     description: t('metaDescription'),
     alternates: { canonical: '/businesses' },
     openGraph: { title: t('metaTitle'), description: t('metaDescription'), type: 'website', url: '/businesses' },

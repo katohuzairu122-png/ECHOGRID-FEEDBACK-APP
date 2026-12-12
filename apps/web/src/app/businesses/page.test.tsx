@@ -62,6 +62,6 @@ describe('/businesses public directory (BP-02)', () => {
     expect(plain.robots).toEqual({ index: true, follow: true });
     const filtered = await generateMetadata({ searchParams: Promise.resolve({ q: 'cafe' }) });
     expect(filtered.robots).toEqual({ index: false, follow: true });
-    expect(plain.title).toBe('Business directory | Tentaship');
+    expect(plain.title).toEqual({ absolute: 'Business directory | Tentaship' });
   });
 });
