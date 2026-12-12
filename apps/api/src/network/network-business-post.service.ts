@@ -8,7 +8,7 @@ import { AppError } from '../lib/errors';
 import { CommunityPublicationService } from './community-publication.service';
 import { newProfileHandle } from '../business-profile/profile-handle';
 import {
-  computeContentDigest, newNetworkHandle, normalizeNetworkContent, NetworkContentError, type NetworkContentInput,
+  computeContentDigest, newNetworkHandle, normalizeBusinessContent, NetworkContentError, type NetworkContentInput,
 } from './network-post';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -286,7 +286,7 @@ export class NetworkBusinessPostService {
 
   private validate(input: NetworkContentInput) {
     try {
-      return normalizeNetworkContent(input);
+      return normalizeBusinessContent(input);
     } catch (error) {
       return contentError(error);
     }

@@ -75,6 +75,21 @@ export function normalizeOfficialContent(input: NetworkContentInput): NetworkCon
   return { ...base, title: title === '' ? null : title };
 }
 
+/**
+ * MEDIA-02F: BUSINESS post content uses the same shared parser and limits as the editor preview and the Feed renderer (4,000 characters, hashtags,
+ * the closed formatting subset, links in the text). A business post may NOT mention other accounts (a mention is a correction, as for customers),
+ * and the shared personal-data rule applies. Business posts carry no title.
+ */
+export function normalizeBusinessContent(input: NetworkContentInput): NetworkContent {
+  const { problems, parsed } = validateOfficialContent({ title: null, body: input.body, contentLocale: input.contentLocale }, NETWORK_LOCALES);
+  const first = problems[0];
+  if (first) throw new NetworkContentError(first.code, `Business content rule failed: ${first.code}.`);
+  if (parsed.mentions.length > 0 || /(^|\s)@[\p{L}\p{N}_]/u.test(input.body)) {
+    throw new NetworkContentError('mention_not_allowed', 'Business posts cannot mention other accounts.');
+  }
+  return normalizeNetworkContent({ ...input, title: null }, { official: true });
+}
+
 /** https only, parseable, no credentials, bounded length. The normalized href is what is stored and shown. */
 export function normalizeHttpsLink(raw: string): string {
   let url: URL;
