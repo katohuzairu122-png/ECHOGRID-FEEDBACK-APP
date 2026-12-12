@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "Ver perfil",
   "landing.lp.directory.back": "Voltar ao início",
   "landing.lp.directory.joinNote": "Estar listada não inscreve você. Para entrar no programa de fidelidade de uma empresa, escaneie o código QR da própria empresa e dê seu consentimento.",
-  "landing.lp.directory.walletLink": "Já é membro? Abra sua carteira"
+  "landing.lp.directory.walletLink": "Já é membro? Abra sua carteira",
+  "dashboard.publicProfile.required": "Obrigatório",
+  "dashboard.publicProfile.optional": "Opcional",
+  "dashboard.publicProfile.requiredLegend": "Os campos marcados como Obrigatório devem ser preenchidos antes de enviar sua listagem para análise. Todo o resto é opcional.",
+  "dashboard.publicProfile.defaultLanguageNote": "Seu idioma padrão, escolhido ao abrir a conta. Nome, resumo e descrição são obrigatórios aqui.",
+  "dashboard.publicProfile.optionalTranslation": "Tradução opcional. Deixe em branco para mostrar apenas o idioma padrão.",
+  "dashboard.publicProfile.fieldMissing": "Obrigatório: preencha antes de enviar para análise.",
+  "dashboard.publicProfile.fieldMissingSummary": "Faltam alguns dados obrigatórios. Eles estão destacados abaixo."
 }

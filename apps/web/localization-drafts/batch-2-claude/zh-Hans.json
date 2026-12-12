@@ -1633,5 +1633,12 @@
   "landing.lp.directory.openProfile": "查看资料",
   "landing.lp.directory.back": "返回首页",
   "landing.lp.directory.joinNote": "上架不会让您入会。要加入某商家的会员计划，请扫描该商家自己的二维码 QR 并表示同意。",
-  "landing.lp.directory.walletLink": "已经是会员？打开您的钱包"
+  "landing.lp.directory.walletLink": "已经是会员？打开您的钱包",
+  "dashboard.publicProfile.required": "必填",
+  "dashboard.publicProfile.optional": "选填",
+  "dashboard.publicProfile.requiredLegend": "标记为“必填”的字段必须填写后，才能将您的列表提交审核。其余内容均为选填。",
+  "dashboard.publicProfile.defaultLanguageNote": "您的默认语言，即开通账户时所选的语言。此处的名称、摘要和描述为必填。",
+  "dashboard.publicProfile.optionalTranslation": "选填翻译。留空则仅显示您的默认语言。",
+  "dashboard.publicProfile.fieldMissing": "必填：请在提交审核前填写。",
+  "dashboard.publicProfile.fieldMissingSummary": "缺少一些必填信息，已在下方高亮显示。"
 }
