@@ -472,7 +472,9 @@
       "verified": "Verified",
       "joinable": "Loyalty programme",
       "openProfile": "View profile",
-      "back": "Back to home"
+      "back": "Back to home",
+      "joinNote": "Listing never enrols you. To join a business's loyalty programme, scan that business's own QR code and give your consent.",
+      "walletLink": "Already a member? Open your wallet"
     }
   }
 }

@@ -124,7 +124,11 @@ export default async function BusinessDirectoryPage({ searchParams }: SearchPara
           )}
         </section>
       )}
-      <p className="text-sm"><Link href="/" className="font-medium text-brand-700 hover:underline">{t('back')}</Link></p>
+      <p className="text-xs text-neutral-600">{t('joinNote')}</p>
+      <p className="flex flex-wrap gap-4 text-sm">
+        <Link href="/loyalty/dashboard" className="font-medium text-brand-700 hover:underline">{t('walletLink')}</Link>
+        <Link href="/" className="font-medium text-brand-700 hover:underline">{t('back')}</Link>
+      </p>
     </main>
   );
 }

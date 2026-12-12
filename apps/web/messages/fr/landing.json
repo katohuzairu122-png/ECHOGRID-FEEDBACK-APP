@@ -472,7 +472,9 @@
       "verified": "Vérifiée",
       "joinable": "Programme de fidélité",
       "openProfile": "Voir le profil",
-      "back": "Retour à l’accueil"
+      "back": "Retour à l’accueil",
+      "joinNote": "Figurer dans l'annuaire ne vous inscrit pas. Pour rejoindre le programme de fidélité d'un commerce, scannez son propre code QR et donnez votre consentement.",
+      "walletLink": "Déjà membre ? Ouvrir votre portefeuille"
     }
   }
 }

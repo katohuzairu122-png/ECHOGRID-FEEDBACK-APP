@@ -472,7 +472,9 @@
       "verified": "Verificado",
       "joinable": "Programa de fidelidad",
       "openProfile": "Ver perfil",
-      "back": "Volver al inicio"
+      "back": "Volver al inicio",
+      "joinNote": "Aparecer en el directorio no le inscribe. Para unirse al programa de fidelidad de un negocio, escanee su propio código QR y dé su consentimiento.",
+      "walletLink": "¿Ya es miembro? Abra su cartera"
     }
   }
 }

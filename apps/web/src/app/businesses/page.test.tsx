@@ -36,6 +36,10 @@ describe('/businesses public directory (BP-02)', () => {
     expect(within(list).getByText('Verified')).toBeInTheDocument();
     expect(within(list).getAllByText('Loyalty programme')).toHaveLength(1);
     expect(screen.getByRole('heading', { name: '2 businesses' })).toBeInTheDocument();
+    // BP-04: listing never enrols; the only paths are the business's own QR + consent and the existing wallet.
+    expect(screen.getByText(/Listing never enrols you/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Already a member? Open your wallet' })).toHaveAttribute('href', '/loyalty/dashboard');
+    expect(document.querySelector('a[href^="/loyalty/join"], form[action*="join"]')).toBeNull();
   });
 
   it('forwards only validated filters to the API and offers a way to clear them', async () => {
