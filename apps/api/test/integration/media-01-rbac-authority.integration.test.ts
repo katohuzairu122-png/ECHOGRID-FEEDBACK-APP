@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import { Client } from 'pg';
 import { buildDb } from '../../src/db/client';
 import { NetworkPostService } from '../../src/network/network-post.service';
@@ -37,6 +37,12 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01-RBAC-01 official publishing
     await c1.query("INSERT INTO platform_owner_designations(user_id, designation_reference) VALUES ($1, 'integration-test-designation')", [owner]);
   });
   afterAll(async () => { await c1.end(); await c2.end(); });
+  // MEDIA-D11b caps open delegations at two; each journey here grants its own, so free every open slot first (guard disabled only for this housekeeping).
+  beforeEach(async () => {
+    await c1.query('ALTER TABLE network_publishing_delegations DISABLE TRIGGER network_publishing_delegation_guard_trg');
+    await c1.query("UPDATE network_publishing_delegations SET status='revoked', revoked_at=now() WHERE status<>'revoked'");
+    await c1.query('ALTER TABLE network_publishing_delegations ENABLE ALWAYS TRIGGER network_publishing_delegation_guard_trg');
+  });
 
   it('SEC-MEDIA-01/02: the verified owner publishes (basis owner); an ordinary administrator is refused by the service and by the database', async () => {
     const { post } = await draft(owner, 'Owner official note number one for the platform.');
