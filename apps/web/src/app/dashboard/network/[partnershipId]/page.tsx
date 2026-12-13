@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { BusinessNetworkRoleDenied } from '../role-denied';
 import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
@@ -37,10 +38,10 @@ export default async function PartnershipWorkspacePage({
   if (blocked) return blocked;
   const access = await getMyAccess();
   if (!access.permissions.has('b2b:view'))
-    return <p role="alert">Business Network access is not available for your role.</p>;
+    return <BusinessNetworkRoleDenied />;
   const { partnershipId } = await params;
   const t = await getTranslations('b2b.conversation');
-  const dashboard = await getTranslations('b2b.dashboard');
+  const [dashboard, catalogue] = await Promise.all([getTranslations('b2b.dashboard'), getTranslations('b2b.catalogue')]);
   const canManage = access.permissions.has('b2b:manage');
   const filter = await searchParams;
   let messages: Message[] = [];
@@ -92,8 +93,8 @@ export default async function PartnershipWorkspacePage({
   }
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 md:p-8">
-      <Link href="/dashboard/network" className="text-sm underline">
-        ← Business Network
+      <Link href="/dashboard/network" className="inline-flex items-center gap-1 self-start text-sm underline">
+        <span aria-hidden="true" className="rtl:rotate-180">←</span>{catalogue('back')}
       </Link>
       <header>
         <h1 className="text-3xl font-semibold">{t('title')}</h1>

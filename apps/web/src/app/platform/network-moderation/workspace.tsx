@@ -284,18 +284,24 @@ function ExistingPost() {
   );
 }
 
-export function ModerationWorkspace({ queue }: { queue: PendingRevision[] }) {
+export function ModerationWorkspace({
+  queue,
+  labels,
+}: {
+  queue: PendingRevision[];
+  labels: Readonly<{ title: string; pending: string; savedDrafts: string }>;
+}) {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold">Community moderation</h1>
+        <h1 className="text-2xl font-semibold">{labels.title}</h1>
         <p className="text-sm text-neutral-600">
           Official posts require two distinct approvers. Authors cannot approve their own revisions.
         </p>
       </header>
       <section aria-labelledby="queue-heading" className="space-y-3">
         <h2 id="queue-heading" className="text-lg font-semibold">
-          Pending approval
+          {labels.pending}
         </h2>
         {queue.length === 0 && <p className="text-sm">No revisions are awaiting review.</p>}
         {queue.map((revision) => (
@@ -303,7 +309,7 @@ export function ModerationWorkspace({ queue }: { queue: PendingRevision[] }) {
         ))}
       </section>
       <Link className="underline" href={`${moderationPath}/drafts`}>
-        Saved drafts
+        {labels.savedDrafts}
       </Link>
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <Authoring />

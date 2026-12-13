@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { BusinessNetworkRoleDenied } from './role-denied';
 import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
@@ -147,7 +148,7 @@ export default async function BusinessNetworkPage({
   if (blocked) return blocked;
   const access = await getMyAccess();
   if (!access.permissions.has('b2b:view'))
-    return <p role="alert">Business Network access is not available for your role.</p>;
+    return <BusinessNetworkRoleDenied />;
   const t = await getTranslations('b2b.dashboard');
   const b2bBridge = await loadB2bTermsBridge();
   const [commercial, catalogue, catalogueT, engagement, engagementT, overview, overviewT] = await Promise.all([
@@ -568,11 +569,11 @@ export default async function BusinessNetworkPage({
                     className="rounded border px-2 py-1 text-sm"
                     defaultValue="other"
                   >
-                    <option value="spam">spam</option>
-                    <option value="misrepresentation">misrepresentation</option>
-                    <option value="unauthorized_content">unauthorized content</option>
-                    <option value="harassment">harassment</option>
-                    <option value="other">other</option>
+                    <option value="spam">{engagementT('reportReason.spam')}</option>
+                    <option value="misrepresentation">{engagementT('reportReason.misrepresentation')}</option>
+                    <option value="unauthorized_content">{engagementT('reportReason.unauthorized_content')}</option>
+                    <option value="harassment">{engagementT('reportReason.harassment')}</option>
+                    <option value="other">{engagementT('reportReason.other')}</option>
                   </select>
                   <button className="text-sm underline">{t('report')}</button>
                 </form>

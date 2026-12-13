@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { B2B_AUDIT_TIMESTAMP } from '@/app/platform/business-network/audit-timestamp';
 import { apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { OversightPurposeForm } from '../../oversight-purpose-form';
@@ -82,7 +83,7 @@ export default async function PlatformPartnershipHistoryPage({
     requestedModerationOffset <= 10_000
       ? requestedModerationOffset
       : 0;
-  const t = await getTranslations('b2b.moderation');
+  const [t, format] = await Promise.all([getTranslations('b2b.moderation'), getFormatter()]);
   if (
     queryParams.purpose !== 'partnership_investigation' ||
     purposeDetails.length < 10 ||
@@ -91,7 +92,7 @@ export default async function PlatformPartnershipHistoryPage({
     return (
       <main className="mx-auto flex max-w-4xl flex-col gap-5 p-4 md:p-8">
         <Link href="/platform/business-network" className="text-sm underline">
-          ← {t('title')}
+          <span aria-hidden className="inline-block rtl:rotate-180">←</span>{' '}{t('title')}
         </Link>
         <h1 className="text-2xl font-semibold">{t('partnershipHistory')}</h1>
         {user.platformRole === 'support' && (
@@ -129,7 +130,7 @@ export default async function PlatformPartnershipHistoryPage({
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-5 p-4 md:p-8">
       <Link href="/platform/business-network" className="text-sm underline">
-        ← {t('title')}
+        <span aria-hidden className="inline-block rtl:rotate-180">←</span>{' '}{t('title')}
       </Link>
       <header>
         <h1 className="text-2xl font-semibold">{t('partnershipHistory')}</h1>
@@ -159,7 +160,7 @@ export default async function PlatformPartnershipHistoryPage({
           </div>
           <div>
             <dt className="inline text-neutral-500">{t('createdAt')}: </dt>
-            <dd className="inline">{new Date(history.partnership.createdAt).toLocaleString()}</dd>
+            <dd className="inline"><time dateTime={history.partnership.createdAt}>{format.dateTime(new Date(history.partnership.createdAt), B2B_AUDIT_TIMESTAMP)}</time></dd>
           </div>
           <div>
             <dt className="inline text-neutral-500">{t('businessA')}: </dt>
@@ -200,7 +201,7 @@ export default async function PlatformPartnershipHistoryPage({
                 {typeof event.metadata.reason === 'string' && <p>{event.metadata.reason}</p>}
                 <p className="text-neutral-600">
                   {event.actorRole} · {event.actorUserId ?? t('systemActor')} ·{' '}
-                  {new Date(event.createdAt).toLocaleString()}
+                  <time dateTime={event.createdAt}>{format.dateTime(new Date(event.createdAt), B2B_AUDIT_TIMESTAMP)}</time>
                 </p>
               </li>
             ))}
@@ -238,7 +239,7 @@ export default async function PlatformPartnershipHistoryPage({
                 </p>
                 <p className="whitespace-pre-wrap">{action.reason}</p>
                 <p className="text-neutral-600">
-                  {action.actorUserId} · {new Date(action.createdAt).toLocaleString()}
+                  <bdi dir="ltr">{action.actorUserId}</bdi> · <time dateTime={action.createdAt}>{format.dateTime(new Date(action.createdAt), B2B_AUDIT_TIMESTAMP)}</time>
                 </p>
               </li>
             ))}

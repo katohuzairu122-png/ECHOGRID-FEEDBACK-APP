@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
+import { loyaltyPurchaseChannelSchema } from '@echo-grid-feedback/shared-types';
 import { useFormatter, useTranslations } from 'next-intl';
 import { reversePurchaseAction, type ReversalFormState } from '@/lib/actions/loyalty-purchases';
 import type { PurchaseDto, ReversalPreviewDto, RewardImpactDto } from '@/lib/loyalty-purchases';
@@ -30,6 +31,8 @@ export function ReversalPanel({ purchase, currency, preview, previewError }: { p
   const format = useFormatter();
   const [state, action, pending] = useActionState<ReversalFormState, FormData>(reversePurchaseAction, {});
   const done = state.result;
+  const channel = loyaltyPurchaseChannelSchema.safeParse(purchase.channel);
+  const refunded = purchase.status === 'refunded';
 
   return (
     <div className="space-y-4">
@@ -39,7 +42,7 @@ export function ReversalPanel({ purchase, currency, preview, previewError }: { p
           <dt className="text-neutral-500">{t('columns.customer')}</dt><dd>{purchase.customerName ?? t('unnamed')}</dd>
           <dt className="text-neutral-500">{t('columns.date')}</dt><dd>{format.dateTime(new Date(purchase.occurredAt), { dateStyle: 'medium', timeStyle: 'short' })}</dd>
           <dt className="text-neutral-500">{t('columns.amount')}</dt><dd className="tabular-nums">{purchase.amount} {currency}</dd>
-          <dt className="text-neutral-500">{t('detail.channel')}</dt><dd>{purchase.channel}</dd>
+          <dt className="text-neutral-500">{t('detail.channel')}</dt><dd>{t(channel.success ? `detail.channels.${channel.data}` : 'detail.channels.unknown')}</dd>
           <dt className="text-neutral-500">{t('detail.pointsEarned')}</dt><dd className="tabular-nums">{purchase.pointsEarned}</dd>
           <dt className="text-neutral-500">{t('columns.status')}</dt><dd>{t(`status.${purchase.status}`)}</dd>
         </dl>
@@ -55,7 +58,7 @@ export function ReversalPanel({ purchase, currency, preview, previewError }: { p
         </section>
       ) : purchase.status !== 'confirmed' || previewError === 'ALREADY_REVERSED' ? (
         <section className="space-y-2 rounded-xl border bg-neutral-50 p-5" data-testid="already-reversed">
-          <h2 className="font-semibold">{t('reversedRecord.title')}</h2>
+          <h2 className="font-semibold">{t(refunded ? 'refundedRecord.title' : 'reversedRecord.title')}</h2>
           {purchase.reversal ? (
             <>
               <p className="text-sm">{t('reversedRecord.when', { date: format.dateTime(new Date(purchase.reversal.reversedAt), { dateStyle: 'medium', timeStyle: 'short' }) })}</p>
@@ -63,7 +66,7 @@ export function ReversalPanel({ purchase, currency, preview, previewError }: { p
               {purchase.reversal.pointsShortfall > 0 ? <p className="text-sm font-medium text-amber-800">{t('result.shortfall', { count: purchase.reversal.pointsShortfall })}</p> : null}
             </>
           ) : null}
-          <p className="text-sm text-neutral-600">{t('reversedRecord.final')}</p>
+          <p className="text-sm text-neutral-600">{t(refunded ? 'refundedRecord.final' : 'reversedRecord.final')}</p>
         </section>
       ) : (
         <>

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { canonicalSlugSchema } from './slug';
-import { localeSchema } from './i18n';
+import { localeSchema, storedInterfaceLocaleSchema } from './i18n';
 import { businessCategoryKeySchema } from './business-categories';
 
 /**
@@ -61,7 +61,7 @@ export const businessSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   slug: z.string(),
-  defaultLocale: localeSchema,
+  defaultLocale: storedInterfaceLocaleSchema,
   defaultCurrency: z.string(),
   defaultTimezone: z.string(),
   status: z.enum(['active', 'suspended', 'archived']),
@@ -81,7 +81,7 @@ export type BusinessDto = z.infer<typeof businessSchema>;
 export const businessPublicSchema = z.object({
   id: z.uuid(),
   name: z.string(),
-  defaultLocale: localeSchema,
+  defaultLocale: storedInterfaceLocaleSchema,
   defaultCurrency: z.string(),
   defaultTimezone: z.string(),
   categoryKey: businessCategoryKeySchema.nullable().optional(),

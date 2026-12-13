@@ -7,17 +7,28 @@ import { apiFetch, ApiError } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { ACTIVE_BUSINESS_COOKIE } from '@/lib/cookies';
 
-export type TeamActionState = { error?: string; success?: string };
+type TeamError = 'noBusiness' | 'invalid' | 'notAllowed' | 'limitReached' | 'notFound' | 'failed';
+type TeamSuccess = 'invited' | 'resent' | 'cancelled' | 'revoked';
+export type TeamActionState = { error?: TeamError; success?: TeamSuccess };
+
+function teamError(error: unknown): TeamError {
+  if (!(error instanceof ApiError)) return 'failed';
+  if (error.code === 'TEAM_LIMIT_REACHED') return 'limitReached';
+  if (error.status === 401 || error.status === 403) return 'notAllowed';
+  if (error.status === 404) return 'notFound';
+  if (error.status === 400 || error.status === 422) return 'invalid';
+  return 'failed';
+}
 const teamPath = '/dashboard/settings/team';
 
 export async function inviteTeamMemberAction(_state: TeamActionState, formData: FormData): Promise<TeamActionState> {
   const business = await getActiveBusiness();
-  if (!business) return { error: 'No active business.' };
+  if (!business) return { error: 'noBusiness' };
   try {
     await apiFetch('/team/invitations', { method: 'POST', businessId: business.id, body: JSON.stringify({ email: String(formData.get('email') ?? ''), roleId: String(formData.get('roleId') ?? ''), branchId: String(formData.get('branchId') ?? '') || null }) });
     revalidatePath(teamPath);
-    return { success: 'Invitation sent.' };
-  } catch (error) { return { error: error instanceof ApiError ? error.message : 'Could not send invitation.' }; }
+    return { success: 'invited' };
+  } catch (error) { return { error: teamError(error) }; }
 }
 
 async function mutate(path: string, method: 'POST' | 'PATCH' | 'DELETE', body?: unknown) {
@@ -30,34 +41,34 @@ async function mutate(path: string, method: 'POST' | 'PATCH' | 'DELETE', body?: 
 async function mutateWithState(
   path: string,
   method: 'POST' | 'DELETE',
-  success: string,
+  success: TeamSuccess,
 ): Promise<TeamActionState> {
   try {
     await mutate(path, method);
     return { success };
   } catch (error) {
-    return {
-      error: error instanceof ApiError ? error.message : 'The action could not be completed. Please try again.',
-    };
+    return { error: teamError(error) };
   }
 }
 
 export async function resendInvitationAction(id: string, _state: TeamActionState) {
-  return mutateWithState(`/team/invitations/${id}/resend`, 'POST', 'Invitation resent.');
+  return mutateWithState(`/team/invitations/${id}/resend`, 'POST', 'resent');
 }
 export async function cancelInvitationAction(id: string, _state: TeamActionState) {
-  return mutateWithState(`/team/invitations/${id}`, 'DELETE', 'Invitation cancelled.');
+  return mutateWithState(`/team/invitations/${id}`, 'DELETE', 'cancelled');
 }
 export async function revokeTeamAccessAction(id: string, _state: TeamActionState) {
-  return mutateWithState(`/team/members/${id}`, 'DELETE', 'Access revoked.');
+  return mutateWithState(`/team/members/${id}`, 'DELETE', 'revoked');
 }
 export async function updateTeamAccessAction(id: string, formData: FormData) {
   await mutate(`/team/members/${id}`, 'PATCH', { roleId: String(formData.get('roleId') ?? ''), branchId: String(formData.get('branchId') ?? '') || null });
 }
+export type AcceptInvitationState = { errorCode?: 'emailMismatch' | 'invalid' | 'unavailable' };
+
 export async function acceptInvitationAction(
   token: string,
-  _prevState: TeamActionState,
-): Promise<TeamActionState> {
+  _prevState: AcceptInvitationState,
+): Promise<AcceptInvitationState> {
   let accepted: { businessId: string };
   try {
     accepted = await apiFetch<{ businessId: string }>('/team/invitations/accept', {
@@ -65,11 +76,13 @@ export async function acceptInvitationAction(
       body: JSON.stringify({ token }),
     });
   } catch (error) {
-    return {
-      error: error instanceof ApiError
-        ? error.message
-        : 'Could not accept the invitation. Please try again.',
-    };
+    if (error instanceof ApiError) {
+      if (error.code === 'INVITATION_EMAIL_MISMATCH') return { errorCode: 'emailMismatch' };
+      if (error.code === 'INVITATION_INVALID' || error.code === 'INVITATION_ALREADY_USED' || error.status === 400) {
+        return { errorCode: 'invalid' };
+      }
+    }
+    return { errorCode: 'unavailable' };
   }
 
   (await cookies()).set(ACTIVE_BUSINESS_COOKIE, accepted.businessId, {

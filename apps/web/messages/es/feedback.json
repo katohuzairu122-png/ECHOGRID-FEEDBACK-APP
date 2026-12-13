@@ -1,4 +1,30 @@
 {
+  "formWorkspace": {
+    "title": "Formularios de opinión",
+    "description": "Publica conjuntos fijos de preguntas y asígnalos a los códigos QR de las sucursales.",
+    "newVersion": "Crear una versión nueva",
+    "assign": "Asignar a {name}",
+    "assigning": "Asignando…",
+    "assigned": "Formulario asignado.",
+    "errors": {
+      "noBusiness": "Selecciona primero una empresa.",
+      "forbidden": "No tienes permiso para asignar este formulario.",
+      "failed": "No se pudo asignar el formulario. Inténtalo otra vez."
+    }
+  },
+  "branchQr": {
+    "activities": "Actividades de la sucursal",
+    "authorizedActivities": "Actividades autorizadas de la sucursal",
+    "feedback": "Dejar una opinión",
+    "enterAccount": "Acceder a tu cuenta de fidelización",
+    "join": "Unirse al programa de fidelización",
+    "account": "Mi cuenta de fidelización",
+    "rewards": "Ver recompensas",
+    "customerQr": "Abrir QR del cliente",
+    "survey": "Responder a la encuesta: {name}",
+    "section": "Acciones del QR de la sucursal",
+    "heading": "Tentaship · Actividades de la sucursal"
+  },
   "staff": {
     "title": "Comentarios",
     "emptyTitle": "Aún no hay comentarios",
@@ -97,6 +123,11 @@
     "ratingOutOf": "{rating} de 5"
   },
   "submit": {
+    "choice": {
+      "select": "Selecciona una opción",
+      "yes": "Sí",
+      "no": "No"
+    },
     "thankYouTitle": "¡Gracias!",
     "thankYouDescription": "Hemos recibido tu comentario para {branchName}.",
     "heading": "¿Cómo fue tu visita?",

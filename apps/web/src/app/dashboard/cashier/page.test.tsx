@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 
 vi.mock('server-only', () => ({}));
 const m = vi.hoisted(() => ({ access: vi.fn(), api: vi.fn(), business: vi.fn(), url: vi.fn() }));
-vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }));
+vi.mock('next-intl/server', () => ({ getLocale: async () => 'fr', getTranslations: async () => (k: string) => k }));
 vi.mock('@/lib/permissions', () => ({ getMyAccess: m.access }));
 vi.mock('@/lib/api-client', () => ({ apiFetch: m.api }));
 vi.mock('@/lib/business', () => ({ getActiveBusiness: m.business }));
@@ -27,7 +27,7 @@ describe('dashboard cashier app entry', () => {
     as('loyalty:serve', 'business:manage_settings');
     render(await CashierAppPage());
     const link = screen.getByRole('link', { name: 'open' });
-    expect(link).toHaveAttribute('href', 'https://cashier.echo-grid.uk/cashier');
+    expect(link).toHaveAttribute('href', 'https://cashier.echo-grid.uk/cashier/login#cashier-language=fr');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.getByText('ownerNote')).toBeInTheDocument();
     expect(screen.getByText('sessions:1')).toBeInTheDocument();

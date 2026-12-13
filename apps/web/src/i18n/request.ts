@@ -1,9 +1,9 @@
 import 'server-only';
 import { getRequestConfig } from 'next-intl/server';
-import { DEFAULT_LOCALE, DEFAULT_TIMEZONE, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { DEFAULT_LOCALE, DEFAULT_TIMEZONE, hasReleasedPriorityLocales, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 import { getActiveBusinessQuiet } from '@/lib/business';
 import { hasSession } from '@/lib/session';
-import { getLocaleOverride } from '@/lib/customer-language';
+import { getLocaleOverride, readCookieLocale } from '@/lib/customer-language';
 import { loadMessages } from './load-messages';
 import { readLocalPreviewLocale } from './local-preview';
 import type { RuntimeLocale } from './runtime-locales';
@@ -58,6 +58,8 @@ export default getRequestConfig(async () => {
   // over the English default. Staff stay on their business's language.
   if (!staffResolved) {
     locale = (await getLocaleOverride()) ?? locale;
+  } else if (hasReleasedPriorityLocales()) {
+    locale = (await readCookieLocale()) ?? locale;
   }
 
   const preview = await readLocalPreviewLocale();

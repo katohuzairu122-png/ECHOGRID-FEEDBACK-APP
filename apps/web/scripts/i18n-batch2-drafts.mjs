@@ -156,6 +156,12 @@ const structuredCopy = new Map([
     ...['Recency', 'Frequency', 'Monetary'].flatMap((dimension) => ['Min', 'Max'].map((bound) => `form.range.${dimension}${bound}`)),
   ].map((key) => [`loyalty.rfmSegments.${key}`, ['n']]),
   ['feedback.submit.thankYouDescription', 'branchName'],
+  ['feedback.branchQr.survey', 'name'],
+  ['feedback.formWorkspace.assign', 'name'],
+  ['auth.signup.verificationExpiry', 'minutes'],
+  ['auth.teamAccess.description', 'name'],
+  ['auth.teamAccess.inviteHint', 'days'],
+  ['auth.teamAccess.expires', 'date'],
   ['feedback.staff.newer', 'backArrow'],
   ['feedback.staff.older', 'forwardArrow'],
   ['feedback.staff.showingCount', 'countPlural'],
@@ -561,7 +567,7 @@ export function readEntryReview() {
     (dashboard[section] ??= {})[key] = messages.dashboard[section][key];
   }
   const scoped = { analytics: messages.analytics, notifications: messages.notifications, dashboard, businessCommunity: messages.businessCommunity, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
-    staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
+    staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder, branchQr: messages.feedback.branchQr, formWorkspace: messages.feedback.formWorkspace,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,
@@ -569,6 +575,7 @@ export function readEntryReview() {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
     signup: messages.auth.signup, chooser: messages.auth.chooser,
     forgotPassword: messages.auth.forgotPassword, resetPassword: messages.auth.resetPassword,
+    teamInvitation: messages.auth.teamInvitation, businessVerification: messages.auth.businessVerification, teamAccess: messages.auth.teamAccess,
   }, loyalty: { customer: {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,

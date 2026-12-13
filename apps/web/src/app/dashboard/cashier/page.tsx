@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { getMyAccess } from '@/lib/permissions';
 import { cashierAppUrl } from '@/lib/cashier/host';
+import { cashierLaunchWithLanguage } from '@/lib/cashier/language-handoff';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { buttonVariants } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -21,7 +22,7 @@ export default async function CashierAppPage() {
   if (!access.known) return <RestrictedPanel variant="unavailable" />;
   const canServe = access.permissions.has('loyalty:serve');
   const canManage = access.permissions.has('business:manage_settings');
-  const url = cashierAppUrl();
+  const url = canServe ? cashierLaunchWithLanguage(cashierAppUrl(), await getLocale()) : null;
 
   let sessions: CashierSessionView[] | null = null;
   if (canManage) {

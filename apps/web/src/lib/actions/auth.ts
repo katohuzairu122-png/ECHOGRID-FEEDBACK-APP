@@ -126,7 +126,7 @@ export async function signupAction(
 async function callEmptyBodyAuthEndpoint(
   path: string,
   body: Record<string, string>,
-): Promise<{ error?: string }> {
+): Promise<{ error?: string; code?: string; status?: number }> {
   // H3-1: the recovery calls carry the signed real client too, so the API throttles per source instead of per web Worker.
   const response = await fetch(`${API_BASE_URL}/api/v1/auth/${path}`, {
     method: 'POST',
@@ -139,36 +139,60 @@ async function callEmptyBodyAuthEndpoint(
   // Only read a body on failure -- a success has none, and calling .json()
   // on an empty 204 throws.
   const result = (await response.json().catch(() => null)) as {
-    error?: { message?: string };
+    error?: { message?: string; code?: string };
   } | null;
 
   return {
+    status: response.status,
+    ...(result?.error?.code ? { code: result.error.code } : {}),
     error: result?.error?.message ?? 'Something went wrong. Please try again.',
   };
 }
 
+export type ResendVerificationActionState = {
+  errorCode?: 'rateLimited' | 'unavailable';
+  verificationSent?: boolean;
+};
+
 export async function requestEmailVerificationAction(
-  _prevState: AuthActionState,
+  _prevState: ResendVerificationActionState,
   formData: FormData,
-): Promise<AuthActionState> {
+): Promise<ResendVerificationActionState> {
   await refuseOnCashierHost();
   const email = String(formData.get('email') ?? '');
   const next = safeInternalPath(String(formData.get('next') ?? '/dashboard'), '/dashboard');
-  const result = await callEmptyBodyAuthEndpoint('email-verification/request', { email, next });
-  if (result.error) return { error: result.error, email, next };
-  return { verificationSent: true, email, next };
+  try {
+    const result = await callEmptyBodyAuthEndpoint('email-verification/request', { email, next });
+    if (!result.error) return { verificationSent: true };
+    if (result.status === 429) return { errorCode: 'rateLimited' };
+  } catch {
+    // Keep provider and transport details out of customer-facing copy.
+  }
+  return { errorCode: 'unavailable' };
 }
 
+export type VerifyEmailActionState = {
+  errorCode?: 'invalid' | 'rateLimited' | 'unavailable';
+  success?: boolean;
+  next?: string;
+};
+
 export async function verifyEmailAction(
-  _prevState: PasswordResetActionState,
+  _prevState: VerifyEmailActionState,
   formData: FormData,
-): Promise<PasswordResetActionState> {
+): Promise<VerifyEmailActionState> {
   await refuseOnCashierHost();
   const token = String(formData.get('token') ?? '');
   const next = safeInternalPath(String(formData.get('next') ?? '/dashboard'), '/dashboard');
-  const result = await callEmptyBodyAuthEndpoint('email-verification/confirm', { token });
-  if (result.error) return { error: result.error, next };
-  return { success: true, next };
+  try {
+    const result = await callEmptyBodyAuthEndpoint('email-verification/confirm', { token });
+    if (!result.error) return { success: true, next };
+    if (result.status === 429) return { errorCode: 'rateLimited', next };
+    if (result.code === 'INVALID_RESET_TOKEN' || result.status === 400) return { errorCode: 'invalid', next };
+  } catch {
+    // Network failures use the same retry message as other unknown failures.
+  }
+  return { errorCode: 'unavailable', next };
 }
 
 /**

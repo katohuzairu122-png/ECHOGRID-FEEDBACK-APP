@@ -199,12 +199,12 @@ export function FeedbackForm({ token, branchName, businessName, submissionKey, f
                       {question.type === 'textarea' && <Textarea id={`answer-${question.id}`} name={`answer:${question.id}:${question.type}`} required={question.required} maxLength={2000} />}
                       {question.type === 'boolean' && (
                         <select id={`answer-${question.id}`} name={`answer:${question.id}:boolean`} required={question.required} className="h-10 rounded-md border border-neutral-300 bg-white px-3">
-                          <option value="">Select</option><option value="true">Yes</option><option value="false">No</option>
+                          <option value="">{t('choice.select')}</option><option value="true">{t('choice.yes')}</option><option value="false">{t('choice.no')}</option>
                         </select>
                       )}
                       {question.type === 'single_choice' && (
                         <select id={`answer-${question.id}`} name={`answer:${question.id}:single_choice`} required={question.required} className="h-10 rounded-md border border-neutral-300 bg-white px-3">
-                          <option value="">Select</option>{question.options?.map((option) => <option key={option} value={option}>{option}</option>)}
+                          <option value="">{t('choice.select')}</option>{question.options?.map((option) => <option key={option} value={option}>{option}</option>)}
                         </select>
                       )}
                       {question.type === 'multi_choice' && question.options?.map((option) => (

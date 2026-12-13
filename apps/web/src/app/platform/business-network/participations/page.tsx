@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { B2B_AUDIT_TIMESTAMP } from '@/app/platform/business-network/audit-timestamp';
 import { apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { OversightPurposeForm } from '../oversight-purpose-form';
@@ -41,7 +42,7 @@ export default async function ParticipationOversightPage({
     Number.isSafeInteger(requestedOffset) && requestedOffset >= 0 && requestedOffset <= 10_000
       ? requestedOffset
       : 0;
-  const t = await getTranslations('b2b.moderation');
+  const [t, format] = await Promise.all([getTranslations('b2b.moderation'), getFormatter()]);
   if (
     params.purpose !== 'participation_oversight' ||
     purposeDetails.length < 10 ||
@@ -123,7 +124,7 @@ export default async function ParticipationOversightPage({
                   </div>
                   <div>
                     <dt className="inline text-neutral-500">{t('enrolledAt')}: </dt>
-                    <dd className="inline">{new Date(item.enrolledAt).toLocaleString()}</dd>
+                    <dd className="inline"><time dateTime={item.enrolledAt}>{format.dateTime(new Date(item.enrolledAt), B2B_AUDIT_TIMESTAMP)}</time></dd>
                   </div>
                 </dl>
               </div>

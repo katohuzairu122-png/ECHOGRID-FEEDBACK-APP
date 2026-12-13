@@ -52,6 +52,75 @@
     "homeLink": "Tentaship-Startseite"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Teamverwaltung",
+      "description": "Laden Sie Personen ein und verwalten Sie deren Rollen und Filialzugriffe für {name}.",
+      "inviteTitle": "Teammitglied einladen",
+      "inviteHint": "Der Einladungslink läuft nach {days} Tagen ab. Offene Einladungen zählen zum Limit Ihres Tarifs.",
+      "membersTitle": "Teammitglieder",
+      "membersHint": "Jede Zeile zeigt eine Zugriffsberechtigung. Eine Person kann Berechtigungen für mehrere Filialen haben.",
+      "membersEmpty": "Noch keine Teammitglieder.",
+      "selectedBranch": "Ausgewählte Filiale",
+      "allBranches": "Alle Filialen",
+      "save": "Zugriff speichern",
+      "pendingTitle": "Offene Einladungen",
+      "pendingEmpty": "Keine offenen Einladungen.",
+      "expires": "Läuft am {date} ab",
+      "revoke": "Zugriff entziehen",
+      "revoking": "Zugriff wird entzogen…",
+      "resend": "Erneut senden",
+      "resending": "Wird erneut gesendet…",
+      "cancel": "Abbrechen",
+      "cancelling": "Wird abgebrochen…",
+      "email": "E-Mail-Adresse",
+      "role": "Rolle",
+      "access": "Zugriff",
+      "sending": "Wird gesendet…",
+      "invite": "Person einladen",
+      "success": {
+        "invited": "Einladung gesendet.",
+        "resent": "Einladung erneut gesendet.",
+        "cancelled": "Einladung zurückgezogen.",
+        "revoked": "Zugriff entzogen."
+      },
+      "errors": {
+        "noBusiness": "Wählen Sie zuerst ein Unternehmen aus.",
+        "invalid": "Überprüfen Sie die Felder und versuchen Sie es erneut.",
+        "notAllowed": "Sie sind zu dieser Aktion nicht berechtigt.",
+        "limitReached": "Das Teamlimit Ihres Tarifs wurde erreicht.",
+        "notFound": "Die angeforderte Rolle, Filiale oder Einladung wurde nicht gefunden.",
+        "failed": "Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
+      }
+    },
+    "teamInvitation": {
+      "title": "Diesem Tentaship-Team beitreten",
+      "description": "Nehmen Sie die Einladung mit dem Konto an, dessen E-Mail-Adresse die Einladung erhalten hat.",
+      "login": "Zum Annehmen anmelden",
+      "signup": "Konto erstellen",
+      "accept": "Einladung annehmen",
+      "accepting": "Einladung wird angenommen…",
+      "errors": {
+        "emailMismatch": "Melden Sie sich mit der eingeladenen E-Mail-Adresse an.",
+        "invalid": "Diese Einladung ist ungültig oder abgelaufen.",
+        "unavailable": "Die Einladung konnte nicht angenommen werden. Versuchen Sie es erneut."
+      }
+    },
+    "businessVerification": {
+      "title": "Geschäftliche E-Mail-Adresse bestätigen",
+      "description": "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Geschäftskonto zu aktivieren.",
+      "missingToken": "Dieser Link enthält keinen Bestätigungscode.",
+      "requestAgain": "Fordern Sie auf der Registrierungsseite einen neuen Bestätigungslink an.",
+      "back": "Zurück zur Unternehmensregistrierung",
+      "success": "Ihre E-Mail-Adresse wurde bestätigt. Melden Sie sich an, um die Einrichtung Ihres Unternehmens fortzusetzen.",
+      "login": "Weiter zur Anmeldung",
+      "verifying": "Wird bestätigt…",
+      "verify": "E-Mail-Adresse bestätigen",
+      "errors": {
+        "invalid": "Dieser Bestätigungslink ist ungültig oder abgelaufen.",
+        "rateLimited": "Zu viele Versuche. Warten Sie einen Moment und versuchen Sie es erneut.",
+        "unavailable": "Die E-Mail-Bestätigung ist derzeit nicht verfügbar. Versuchen Sie es erneut."
+      }
+    },
     "loginChooser": {
       "title": "Anmeldeart auswählen",
       "description": "Wählen Sie Ihr Konto aus. Geschäfts- und Kundenkonten sind getrennt.",
@@ -65,6 +134,7 @@
       "createAccount": "Konto erstellen"
     },
     "accountChooser": {
+      "switchBusiness": "Unternehmen wechseln",
       "title": "Wählen Sie, wie Sie fortfahren möchten",
       "description": "Mit dieser E-Mail-Adresse sind ein Kundenkonto und ein Geschäftskonto verknüpft.",
       "customer": "Als Kunde fortfahren",
@@ -107,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Rufen Sie unter dieser Adresse den Bestätigungslink ab:",
+      "verificationExpiry": "Der Link läuft nach {minutes} Minuten ab. Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Geschäftskonto zu aktivieren.",
+      "resendAccepted": "Falls für diese Adresse ein Konto auf Bestätigung wartet, wird ein neuer Link versendet.",
+      "resendingVerification": "Anfrage wird gesendet…",
+      "resendVerification": "Neuen Bestätigungslink senden",
       "title": "Geschäftskonto erstellen",
       "description": "Verwalten Sie das Feedback für Ihre Filialen.",
       "fullNameLabel": "Vollständiger Name",
@@ -2355,6 +2430,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Dieser Kauf wurde erstattet",
+        "final": "Erstattete Käufe können hier nicht rückgängig gemacht werden."
+      },
       "title": "Käufe und Stornierungen",
       "subtitle": "Prüfen Sie einen Kauf und stornieren Sie den Eintrag, wenn der Betrag erstattet oder der Kauf versehentlich erfasst wurde. Eine Stornierung löscht nichts; der Verlauf bleibt erhalten.",
       "empty": "Keine Käufe vorhanden.",
@@ -2385,6 +2464,15 @@
         "reversed": "Storniert (Verlauf)"
       },
       "detail": {
+        "channels": {
+          "branch": "In der Filiale",
+          "online": "Onlinekauf",
+          "delivery": "Lieferung",
+          "whatsapp": "Bestellung per WhatsApp",
+          "phone": "Telefonische Bestellung",
+          "other": "Anderer Kanal",
+          "unknown": "Unbekannter Kanal"
+        },
         "title": "Ursprünglicher Kauf",
         "channel": "Kanal",
         "pointsEarned": "Gesammelte Punkte"
@@ -3551,7 +3639,38 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Feedbackformulare",
+      "description": "Veröffentlichen Sie feste Fragensätze und verknüpfen Sie diese mit den QR-Codes der Filialen.",
+      "newVersion": "Neue Version erstellen",
+      "assign": "{name} zuordnen",
+      "assigning": "Wird zugeordnet…",
+      "assigned": "Formular zugeordnet.",
+      "errors": {
+        "noBusiness": "Wählen Sie zuerst ein Unternehmen aus.",
+        "forbidden": "Sie dürfen dieses Formular nicht zuordnen.",
+        "failed": "Das Formular konnte nicht zugeordnet werden. Versuchen Sie es erneut."
+      }
+    },
+    "branchQr": {
+      "activities": "Filialaktivitäten",
+      "authorizedActivities": "Autorisierte Filialaktivitäten",
+      "feedback": "Feedback geben",
+      "enterAccount": "Zum Treuekonto",
+      "join": "Am Treueprogramm teilnehmen",
+      "account": "Mein Treuekonto",
+      "rewards": "Prämien ansehen",
+      "customerQr": "Kunden-QR-Code öffnen",
+      "survey": "An der Umfrage teilnehmen: {name}",
+      "section": "Aktionen zum Filial-QR-Code",
+      "heading": "Tentaship · Filialaktivitäten"
+    },
     "submit": {
+      "choice": {
+        "select": "Option auswählen",
+        "yes": "Ja",
+        "no": "Nein"
+      },
       "thankYouTitle": "Vielen Dank!",
       "thankYouDescription": "Ihre Rückmeldung zu {branchName} ist eingegangen.",
       "heading": "Wie war Ihr Besuch?",

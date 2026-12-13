@@ -10,6 +10,7 @@ import { createRequire } from 'node:module';
 import tailwind from '@tailwindcss/postcss';
 import { ReportQueue } from '../../src/app/platform/network-moderation/reports/report-queue';
 import { AppealQueue } from '../../src/app/platform/network-moderation/appeals/appeal-queue';
+import englishPlatform from '../../messages/en/platform.json';
 
 /** Static pages for the real-Chromium spec of the platform moderator queues (English only). Synthetic data only; the app's OWN compiled Tailwind CSS. */
 export const FIXTURE_DIR = path.resolve(__dirname, '../../node_modules/.cache/moderator-queue-fixtures');
@@ -32,8 +33,8 @@ describe('render moderator queue fixtures', () => {
     expect(css.length).toBeGreaterThan(1000);
     mkdirSync(FIXTURE_DIR, { recursive: true });
     const page = (body: React.ReactElement) => `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body style="margin:0;background:#fff;color:#111"><main class="mx-auto max-w-3xl p-4">${renderToStaticMarkup(body)}</main></body></html>`;
-    writeFileSync(path.join(FIXTURE_DIR, 'reports.html'), page(createElement(ReportQueue, { groups })));
-    writeFileSync(path.join(FIXTURE_DIR, 'reports-empty.html'), page(createElement(ReportQueue, { groups: [] })));
+    writeFileSync(path.join(FIXTURE_DIR, 'reports.html'), page(createElement(ReportQueue, { groups, labels: englishPlatform.communityModeration })));
+    writeFileSync(path.join(FIXTURE_DIR, 'reports-empty.html'), page(createElement(ReportQueue, { groups: [], labels: englishPlatform.communityModeration })));
     writeFileSync(path.join(FIXTURE_DIR, 'appeals.html'), page(createElement(AppealQueue, { rows: appeals })));
     writeFileSync(path.join(FIXTURE_DIR, 'appeals-empty.html'), page(createElement(AppealQueue, { rows: [] })));
   });
