@@ -134,6 +134,7 @@
       "createAccount": "Konto erstellen"
     },
     "accountChooser": {
+      "switchBusiness": "Unternehmen wechseln",
       "title": "Wählen Sie, wie Sie fortfahren möchten",
       "description": "Mit dieser E-Mail-Adresse sind ein Kundenkonto und ein Geschäftskonto verknüpft.",
       "customer": "Als Kunde fortfahren",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Rufen Sie unter dieser Adresse den Bestätigungslink ab:",
+      "verificationExpiry": "Der Link läuft nach {minutes} Minuten ab. Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Geschäftskonto zu aktivieren.",
+      "resendAccepted": "Falls für diese Adresse ein Konto auf Bestätigung wartet, wird ein neuer Link versendet.",
+      "resendingVerification": "Anfrage wird gesendet…",
+      "resendVerification": "Neuen Bestätigungslink senden",
       "title": "Geschäftskonto erstellen",
       "description": "Verwalten Sie das Feedback für Ihre Filialen.",
       "fullNameLabel": "Vollständiger Name",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Feedbackformulare",
+      "description": "Veröffentlichen Sie feste Fragensätze und verknüpfen Sie diese mit den QR-Codes der Filialen.",
+      "newVersion": "Neue Version erstellen",
+      "assign": "{name} zuordnen",
+      "assigning": "Wird zugeordnet…",
+      "assigned": "Formular zugeordnet.",
+      "errors": {
+        "noBusiness": "Wählen Sie zuerst ein Unternehmen aus.",
+        "forbidden": "Sie dürfen dieses Formular nicht zuordnen.",
+        "failed": "Das Formular konnte nicht zugeordnet werden. Versuchen Sie es erneut."
+      }
+    },
     "branchQr": {
       "activities": "Filialaktivitäten",
       "authorizedActivities": "Autorisierte Filialaktivitäten",

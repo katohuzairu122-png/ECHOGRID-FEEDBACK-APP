@@ -134,6 +134,7 @@
       "createAccount": "Fungua akaunti"
     },
     "accountChooser": {
+      "switchBusiness": "Badilisha biashara",
       "title": "Chagua jinsi ya kuendelea",
       "description": "Anwani hii ya barua pepe inahusishwa na akaunti ya mteja na pia akaunti ya biashara.",
       "customer": "Endelea kama mteja",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Angalia anwani hii ili upate kiungo cha uthibitishaji:",
+      "verificationExpiry": "Kiungo kinaisha baada ya dakika {minutes}. Thibitisha barua pepe yako ili kuwezesha akaunti ya biashara.",
+      "resendAccepted": "Iwapo anwani hii ina akaunti inayosubiri, kiungo kipya kitatumwa.",
+      "resendingVerification": "Inatuma ombi…",
+      "resendVerification": "Tuma kiungo kingine cha uthibitishaji",
       "title": "Fungua akaunti ya biashara yako",
       "description": "Anza kusimamia maoni ya wateja katika matawi yako yote.",
       "fullNameLabel": "Jina kamili",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Fomu za maoni",
+      "description": "Chapisha seti za maswali zisizobadilika na uzihusishe na misimbo ya QR ya matawi.",
+      "newVersion": "Unda toleo jipya",
+      "assign": "Unganisha na {name}",
+      "assigning": "Inaunganisha fomu…",
+      "assigned": "Fomu imeunganishwa.",
+      "errors": {
+        "noBusiness": "Chagua biashara kwanza.",
+        "forbidden": "Huna ruhusa ya kuunganisha fomu hii.",
+        "failed": "Imeshindikana kuunganisha fomu hii. Jaribu tena."
+      }
+    },
     "branchQr": {
       "activities": "Shughuli za tawi",
       "authorizedActivities": "Shughuli zilizoidhinishwa za tawi",

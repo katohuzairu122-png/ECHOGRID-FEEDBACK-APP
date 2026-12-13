@@ -71,7 +71,7 @@ export function LanguageSelector({ className, browserOnly = false }: { className
           setFailed(false);
           startTransition(async () => {
             try {
-              const result = await setLanguageAction(next, browserOnly);
+              const result = browserOnly ? await setLanguageAction(next, true) : await setLanguageAction(next);
               if (!result.ok) {
                 setFailed(true);
                 return;

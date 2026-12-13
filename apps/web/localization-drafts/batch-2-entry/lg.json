@@ -134,6 +134,7 @@
       "createAccount": "Tondawo akawunti"
     },
     "accountChooser": {
+      "switchBusiness": "Kyusa bizinensi",
       "title": "Londa engeri gy’oyagala okweyongerayo",
       "description": "Endagiriro eno eya imeyiri eriko akawunti y’omuguzi n’ey’omusuubuzi.",
       "customer": "Weeyongereyo ng’omuguzi",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Kebera endagiriro eno okulaba enkolagana ey’okukakasa:",
+      "verificationExpiry": "Enkolagana eggwaako mu ddakiika {minutes}. Kakasa imeyili yo okusobozesa akawunti ya bizinensi.",
+      "resendAccepted": "Endagiriro eno bw’eba n’akawunti ekyalindiridde, enkolagana empya ejja kusindikibwa.",
+      "resendingVerification": "Okusaba kusindikibwa…",
+      "resendVerification": "Sindika enkolagana endala ey’okukakasa",
       "title": "Tonda akawunti ya bizinensi yo",
       "description": "Tandika okuddukanya endowooza za bakasitoma mu matabi go gonna.",
       "fullNameLabel": "Erinnya mu bujjuvu",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Foomu z’okuwa endowooza",
+      "description": "Fulumya ebibuuzo ebitegekeddwa obutabikyusa, obiyunge ku koodi za QR ez’amatabi.",
+      "newVersion": "Tondawo enkola empya",
+      "assign": "Yunga ku {name}",
+      "assigning": "Eyungibwa…",
+      "assigned": "Foomu eyungiddwa.",
+      "errors": {
+        "noBusiness": "Sooka olonde bizinensi.",
+        "forbidden": "Tolina lukusa kuyunga foomu eno.",
+        "failed": "Foomu eno teyayinza kuyungibwa. Gezaako nate."
+      }
+    },
     "branchQr": {
       "activities": "Emirimu gy’ettabi",
       "authorizedActivities": "Emirimu gy’ettabi egikkiriziddwa",

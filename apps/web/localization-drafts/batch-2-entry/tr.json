@@ -134,6 +134,7 @@
       "createAccount": "Hesap oluşturun"
     },
     "accountChooser": {
+      "switchBusiness": "İşletmeyi değiştir",
       "title": "Nasıl devam edeceğinizi seçin",
       "description": "Bu e-posta adresine hem müşteri hem de işletme hesabı bağlı.",
       "customer": "Müşteri olarak devam edin",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Doğrulama bağlantısı için bu adresi kontrol edin:",
+      "verificationExpiry": "Bağlantının süresi {minutes} dakika sonra dolar. İşletme hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.",
+      "resendAccepted": "Bu adresle ilişkili bekleyen bir hesap varsa yeni bir bağlantı gönderilecektir.",
+      "resendingVerification": "İstek gönderiliyor…",
+      "resendVerification": "Yeni bir doğrulama bağlantısı gönder",
       "title": "İşletme hesabınızı oluşturun",
       "description": "Tüm şubelerinizden gelen geri bildirimleri yönetmeye başlayın.",
       "fullNameLabel": "Ad soyad",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Geri bildirim formları",
+      "description": "Sabit soru grupları yayınlayın ve bunları şube QR kodlarına atayın.",
+      "newVersion": "Yeni bir sürüm oluştur",
+      "assign": "{name} için ata",
+      "assigning": "Atanıyor…",
+      "assigned": "Form atandı.",
+      "errors": {
+        "noBusiness": "Önce bir işletme seçin.",
+        "forbidden": "Bu formu atama yetkiniz yok.",
+        "failed": "Form atanamadı. Tekrar deneyin."
+      }
+    },
     "branchQr": {
       "activities": "Şube etkinlikleri",
       "authorizedActivities": "Yetkili şube etkinlikleri",

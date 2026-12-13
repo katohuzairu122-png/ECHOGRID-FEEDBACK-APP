@@ -59,6 +59,7 @@ import {
   resetPasswordAction,
   signupAction,
   verifyEmailAction,
+  requestEmailVerificationAction,
   loginAction,
 } from './auth';
 
@@ -526,5 +527,24 @@ describe('verifyEmailAction localized error contract', () => {
   it('retains the same verification success state for a bodyless response', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
     expect(await verifyEmailAction({}, form())).toEqual({ success: true, next: '/dashboard' });
+  });
+});
+
+
+describe('email verification resend response', () => {
+  it.each([
+    [202, null, { verificationSent: true }],
+    [429, '{"error":{"message":"internal text"}}', { errorCode: 'rateLimited' }],
+    [503, '{"error":{"message":"internal text"}}', { errorCode: 'unavailable' }],
+  ])('keeps the existing endpoint and returns only an opaque outcome for HTTP %i', async (status, body, expected) => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status })));
+    const form = new FormData();
+    form.set('email', 'owner@example.test');
+    form.set('next', 'https://elsewhere.example.test');
+    expect(await requestEmailVerificationAction({}, form)).toEqual(expected);
+    expect(fetch).toHaveBeenCalledWith('https://api.example.test/api/v1/auth/email-verification/request', expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ email: 'owner@example.test', next: '/dashboard' }),
+    }));
   });
 });

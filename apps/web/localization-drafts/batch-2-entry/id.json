@@ -134,6 +134,7 @@
       "createAccount": "Buat akun"
     },
     "accountChooser": {
+      "switchBusiness": "Ganti bisnis",
       "title": "Pilih cara melanjutkan",
       "description": "Alamat email ini terhubung dengan akun pelanggan dan akun bisnis.",
       "customer": "Lanjutkan sebagai pelanggan",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Periksa alamat ini untuk menemukan tautan verifikasi:",
+      "verificationExpiry": "Tautan kedaluwarsa setelah {minutes} menit. Verifikasi email Anda untuk mengaktifkan akun bisnis.",
+      "resendAccepted": "Jika ada akun yang masih tertunda pada alamat ini, tautan baru akan dikirim.",
+      "resendingVerification": "Sedang meminta…",
+      "resendVerification": "Kirim tautan verifikasi lagi",
       "title": "Buat akun bisnis Anda",
       "description": "Mulai kelola masukan pelanggan dari seluruh cabang Anda.",
       "fullNameLabel": "Nama lengkap",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Formulir masukan",
+      "description": "Terbitkan rangkaian pertanyaan tetap dan tetapkan ke kode QR cabang.",
+      "newVersion": "Buat versi baru",
+      "assign": "Tetapkan ke {name}",
+      "assigning": "Sedang menetapkan…",
+      "assigned": "Formulir telah ditetapkan.",
+      "errors": {
+        "noBusiness": "Pilih bisnis terlebih dahulu.",
+        "forbidden": "Anda tidak memiliki izin untuk menetapkan formulir ini.",
+        "failed": "Formulir ini tidak dapat ditetapkan. Coba lagi."
+      }
+    },
     "branchQr": {
       "activities": "Aktivitas cabang",
       "authorizedActivities": "Aktivitas cabang yang diizinkan",

@@ -134,6 +134,7 @@
       "createAccount": "Criar uma conta"
     },
     "accountChooser": {
+      "switchBusiness": "Mudar de empresa",
       "title": "Escolha como continuar",
       "description": "Este endereço de e-mail está associado a uma conta de cliente e a uma conta de negócio.",
       "customer": "Continuar como cliente",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Procure nesta caixa de correio a ligação de verificação:",
+      "verificationExpiry": "A ligação expira em {minutes} minutos. Verifique o seu e-mail para ativar a conta da empresa.",
+      "resendAccepted": "Se este endereço tiver uma conta pendente, será enviada uma nova ligação.",
+      "resendingVerification": "A pedir…",
+      "resendVerification": "Enviar outra ligação de verificação",
       "title": "Crie a sua conta de empresa",
       "description": "Comece a gerir o feedback de todas as suas filiais.",
       "fullNameLabel": "Nome completo",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Formulários de feedback",
+      "description": "Publique conjuntos fixos de perguntas e associe-os aos códigos QR das filiais.",
+      "newVersion": "Criar uma nova versão",
+      "assign": "Associar a {name}",
+      "assigning": "A associar…",
+      "assigned": "Formulário associado.",
+      "errors": {
+        "noBusiness": "Selecione primeiro uma empresa.",
+        "forbidden": "Não tem permissão para associar este formulário.",
+        "failed": "Não foi possível associar o formulário. Tente novamente."
+      }
+    },
     "branchQr": {
       "activities": "Atividades da filial",
       "authorizedActivities": "Atividades autorizadas da filial",

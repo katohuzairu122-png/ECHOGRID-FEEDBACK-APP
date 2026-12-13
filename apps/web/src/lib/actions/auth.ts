@@ -149,16 +149,26 @@ async function callEmptyBodyAuthEndpoint(
   };
 }
 
+export type ResendVerificationActionState = {
+  errorCode?: 'rateLimited' | 'unavailable';
+  verificationSent?: boolean;
+};
+
 export async function requestEmailVerificationAction(
-  _prevState: AuthActionState,
+  _prevState: ResendVerificationActionState,
   formData: FormData,
-): Promise<AuthActionState> {
+): Promise<ResendVerificationActionState> {
   await refuseOnCashierHost();
   const email = String(formData.get('email') ?? '');
   const next = safeInternalPath(String(formData.get('next') ?? '/dashboard'), '/dashboard');
-  const result = await callEmptyBodyAuthEndpoint('email-verification/request', { email, next });
-  if (result.error) return { error: result.error, email, next };
-  return { verificationSent: true, email, next };
+  try {
+    const result = await callEmptyBodyAuthEndpoint('email-verification/request', { email, next });
+    if (!result.error) return { verificationSent: true };
+    if (result.status === 429) return { errorCode: 'rateLimited' };
+  } catch {
+    // Keep provider and transport details out of customer-facing copy.
+  }
+  return { errorCode: 'unavailable' };
 }
 
 export type VerifyEmailActionState = {

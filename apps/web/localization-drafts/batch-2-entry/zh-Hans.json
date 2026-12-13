@@ -134,6 +134,7 @@
       "createAccount": "创建账户"
     },
     "accountChooser": {
+      "switchBusiness": "切换企业",
       "title": "选择如何继续",
       "description": "此电子邮箱同时关联了顾客账户和商家账户。",
       "customer": "以顾客身份继续",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "请在此邮箱中查找验证链接：",
+      "verificationExpiry": "链接将在 {minutes} 分钟后过期。请验证邮箱以激活企业账户。",
+      "resendAccepted": "如果此邮箱关联待验证的账户，系统会发送新的验证链接。",
+      "resendingVerification": "正在请求…",
+      "resendVerification": "再次发送验证链接",
       "title": "创建您的企业账户",
       "description": "开始管理各分店的客户反馈。",
       "fullNameLabel": "姓名",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "反馈表单",
+      "description": "发布固定的题目集，并将其分配给各门店的二维码。",
+      "newVersion": "创建新版本",
+      "assign": "分配给 {name}",
+      "assigning": "正在分配…",
+      "assigned": "表单已分配。",
+      "errors": {
+        "noBusiness": "请先选择一家企业。",
+        "forbidden": "您无权分配此表单。",
+        "failed": "无法分配此表单，请重试。"
+      }
+    },
     "branchQr": {
       "activities": "门店活动",
       "authorizedActivities": "已获授权的门店活动",

@@ -1,4 +1,17 @@
 {
+  "formWorkspace": {
+    "title": "Formularios de opinión",
+    "description": "Publica conjuntos fijos de preguntas y asígnalos a los códigos QR de las sucursales.",
+    "newVersion": "Crear una versión nueva",
+    "assign": "Asignar a {name}",
+    "assigning": "Asignando…",
+    "assigned": "Formulario asignado.",
+    "errors": {
+      "noBusiness": "Selecciona primero una empresa.",
+      "forbidden": "No tienes permiso para asignar este formulario.",
+      "failed": "No se pudo asignar el formulario. Inténtalo otra vez."
+    }
+  },
   "branchQr": {
     "activities": "Actividades de la sucursal",
     "authorizedActivities": "Actividades autorizadas de la sucursal",

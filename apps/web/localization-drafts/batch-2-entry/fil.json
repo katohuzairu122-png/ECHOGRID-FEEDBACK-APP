@@ -134,6 +134,7 @@
       "createAccount": "Gumawa ng account"
     },
     "accountChooser": {
+      "switchBusiness": "Lumipat ng negosyo",
       "title": "Piliin kung paano magpatuloy",
       "description": "May account ng customer at account ng negosyo na nakaugnay sa email na ito.",
       "customer": "Magpatuloy bilang customer",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Tingnan ang address na ito para sa link sa pag-verify:",
+      "verificationExpiry": "Mag-e-expire ang link pagkalipas ng {minutes} minuto. I-verify ang email para ma-activate ang account ng negosyo.",
+      "resendAccepted": "Kung may nakabinbing account para sa address na ito, magpapadala ng bagong link.",
+      "resendingVerification": "Humihiling…",
+      "resendVerification": "Magpadala ng isa pang link sa pag-verify",
       "title": "Gumawa ng account para sa negosyo mo",
       "description": "Simulan ang pamamahala sa feedback mula sa lahat ng branch mo.",
       "fullNameLabel": "Buong pangalan",
@@ -3586,6 +3592,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Mga form para sa feedback",
+      "description": "Mag-publish ng mga nakatakdang hanay ng tanong at italaga ang mga ito sa mga QR code ng sangay.",
+      "newVersion": "Gumawa ng bagong bersyon",
+      "assign": "Italaga sa {name}",
+      "assigning": "Itinatalaga…",
+      "assigned": "Naitalaga ang form.",
+      "errors": {
+        "noBusiness": "Pumili muna ng negosyo.",
+        "forbidden": "Wala kang pahintulot na italaga ang form na ito.",
+        "failed": "Hindi maitalaga ang form. Subukang muli."
+      }
+    },
     "branchQr": {
       "activities": "Mga aktibidad ng sangay",
       "authorizedActivities": "Mga awtorisadong aktibidad ng sangay",
