@@ -4,6 +4,10 @@
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
+## LOY-CAM-01 — Comprehensive Customer Account Management
+
+Owner directive 2026-12-13: expand Business Account → Loyalty → Accounts → Manage through LOY-CAM-01A–G, preserving purchase/adjustment, the existing loyalty and consent systems, business scope and permission gates. First slice (01A, parts of 01B/F): business-scoped workspace read, membership state, existing purchase/adjustment actions and paginated ledger history; regression tests authored, execution and hosted CI pending. Remaining: reward eligibility and authorized redemption; membership warnings, restrictions, revocation and consent-safe restoration; business reports, notices/appeals and administrative audit; browser/mobile/RTL and cross-tenant acceptance. No policy activation, migration, merge or deployment. Do not assume new enforcement authority.
+
 ## BRANCH-PRO-01 — Professional Branch Management and Operational Workspace
 
 Owner supplied the BRANCH-PRO-01 brief on 2026-12-12 and authorized implementation via “Implement both.” First independent slice: professional tenant branch directory and detail, explicit branch location/status, staged creation review, scope-safe team and cashier summaries, branch reporting and existing QR/settings controls. [Authoritative implementation scope and outstanding work](BRANCH-PRO-01_WORKSPACE.md). No merge, deploy, shared migration or feature activation.
