@@ -3,7 +3,7 @@ import { isDraftLocale } from '@/i18n/runtime-locales';
 import { ApiError } from '@/lib/api-error';
 import { publicApiFetch } from '@/lib/public-api-client';
 import {
-  selectPublishedVersion, type LegalSelection, type PublicLegalListEntry, type PublicLegalVersion,
+  LEGAL_STATUS_LOCALES, selectPublishedVersion, type LegalSelection, type PublicLegalListEntry, type PublicLegalVersion,
 } from './legal-center';
 
 /** Reads ONLY the LC-01A public API; a draft is never reachable from here. Network failure is reported as 'error', never as "unavailable". */
@@ -25,6 +25,13 @@ export async function loadPublishedSelection(slug: string, locale: string, juris
   if (isDraftLocale(locale)) {
     const en = await read<{ published: PublicLegalVersion | null }>(q('en'));
     return en.state === 'error' ? en : { state: 'ok', value: selectPublishedVersion(locale, null, en.value.published) };
+  }
+  // Interface preview locales are not necessarily registered legal-document locales.
+  // Ask only for an admissible legal locale; preserve the user's requested language for the fallback notice.
+  if (!LEGAL_STATUS_LOCALES.some((item) => item.code === locale)) {
+    const en = await read<{ published: PublicLegalVersion | null }>(q('en'));
+    if (en.state === 'error') return en;
+    return { state: 'ok', value: selectPublishedVersion(locale, null, en.value.published) };
   }
   const requested = await read<{ published: PublicLegalVersion | null }>(q(locale));
   if (requested.state === 'error') return requested;

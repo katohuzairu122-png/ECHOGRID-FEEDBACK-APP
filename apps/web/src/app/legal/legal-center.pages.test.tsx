@@ -6,6 +6,8 @@ import en from '../../../messages/en/legal.json';
 import { publicApiFetch } from '@/lib/public-api-client';
 import { ApiError } from '@/lib/api-error';
 import LegalCenterPage from './page';
+import { redirectToPublishedLegalDocument } from '@/lib/legal/legacy-legal-route';
+import { loadPublishedSelection } from '@/lib/legal/legal-center-api';
 import LegalDocumentPage from './[slug]/page';
 import LegalHistoryPage from './[slug]/history/page';
 import LegalVersionPage from './[slug]/versions/[id]/page';
@@ -14,7 +16,7 @@ import { GET as download } from './[slug]/versions/[id]/download/route';
 const locale = vi.hoisted(() => ({ current: 'en' }));
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/public-api-client', () => ({ publicApiFetch: vi.fn() }));
-vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND'); } }));
+vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND'); }, redirect: (href: string) => { throw new Error(`NEXT_REDIRECT:${href}`); } }));
 vi.mock('next-intl/server', () => ({
   getLocale: async () => locale.current,
   getTranslations: async (namespace: string) => createTranslator({ locale: 'en', messages: { legal: en }, namespace: namespace as never }),
@@ -198,5 +200,36 @@ describe('/legal (LEGAL-CENTER-01B)', () => {
     const { container } = renderWithIntl(await LegalCenterPage());
     expect(container.querySelector('main')).toHaveAttribute('data-ws-root', '');
     expect(container.innerHTML).not.toMatch(/\b(?:pl|pr|ml|mr|text-left|text-right)-/);
+  });
+});
+
+describe('I18N-LEGAL-01: legacy routing and separate locale domains', () => {
+  beforeEach(() => { vi.mocked(publicApiFetch).mockReset(); locale.current = 'en'; });
+
+  it('redirects the old terms URL when a published replacement is available', async () => {
+    locale.current = 'ar';
+    api({
+      '/public/legal/terms-of-service?locale=ar': { published: version({ locale: 'ar', translationStatus: 'approved', governingLocale: 'en' }) },
+      '/public/legal/terms-of-service?locale=en': { published: version() },
+    });
+    await expect(redirectToPublishedLegalDocument('terms-of-service')).rejects.toThrow('NEXT_REDIRECT:/legal/terms-of-service');
+  });
+
+  it('keeps the interim privacy page reachable when no replacement is published', async () => {
+    api({ '/public/legal/privacy-policy?': { published: null } });
+    await expect(redirectToPublishedLegalDocument('privacy-policy')).resolves.toBeUndefined();
+  });
+
+  it('keeps the interim cookie page reachable on an API failure', async () => {
+    api({ '/public/legal/cookie-notice?': new Error('network unavailable') });
+    await expect(redirectToPublishedLegalDocument('cookie-notice')).resolves.toBeUndefined();
+  });
+
+  it('does not send an unapproved interface preview locale to the legal API', async () => {
+    api({ '/public/legal/terms-of-service?locale=en': { published: version() } });
+    const selected = await loadPublishedSelection('terms-of-service', 'lg', 'GLOBAL');
+    expect(selected).toMatchObject({ state: 'ok', value: { state: 'published', translationUnavailableFor: 'lg', version: { locale: 'en' } } });
+    expect(vi.mocked(publicApiFetch)).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(publicApiFetch)).toHaveBeenCalledWith('/public/legal/terms-of-service?locale=en&jurisdiction=GLOBAL');
   });
 });
