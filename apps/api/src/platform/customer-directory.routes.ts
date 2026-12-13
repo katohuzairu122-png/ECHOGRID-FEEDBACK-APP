@@ -132,7 +132,7 @@ platformCustomerRoutes.get('/reports/queue', requirePlatformRole(['admin']), asy
   if (c.env.LOYALTY_ACCOUNT_REPORTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
   c.header('Cache-Control', 'private, no-store');
   const { db, close } = await createDb(c.env.HYPERDRIVE);
-  try { return ok(c, await listOpenAccountReports(db)); }
+  try { return ok(c, await listOpenAccountReports(db, c.get('userId'))); }
   finally { c.executionCtx.waitUntil(close()); }
 });
 platformCustomerRoutes.get('/reports/:reportId', requirePlatformRole(['admin']), async (c) => {
