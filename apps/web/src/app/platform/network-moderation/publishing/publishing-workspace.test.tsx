@@ -59,7 +59,7 @@ describe('official publishing workspace (MEDIA-01F)', () => {
 
   it('keeps the unavailable features visibly disabled instead of pretending to offer them', () => {
     render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: true, directEnabled: true }} />);
-    expect(screen.getByText(/Media attachments, scheduling and audience targeting are not enabled for publication/)).toBeTruthy();
+    expect(screen.getByText(/Scheduling and audience targeting are not enabled for publication/)).toBeTruthy();
   });
 
   it('MEDIA-01-RBAC-01: without publishing authority (or while the control is closed) the screen offers Submit for review, never Publish, and says why', () => {
