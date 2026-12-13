@@ -66,6 +66,40 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     expect((await publishing.list(owner, 'published')).map((i) => i.handle)).toContain(post.handle);
   });
 
+  it('MEDIA-04BD quarantine binds own editable official revision, exact digest and checksum; evidence is immutable', async () => {
+    const { post, revision } = await draft('Private media quarantine evidence.');
+    const digest = revision.contentDigest;
+    const checksum = 'a'.repeat(64);
+    const insert = (author: string, textDigest: string, hash: string, type = 'image/png', bytes = 1024) => client.query(
+      'INSERT INTO network_official_media(revision_id,author_user_id,content_digest,checksum,content_type,byte_size) VALUES($1,$2,$3,$4,$5,$6) RETURNING id',
+      [revision.id, author, textDigest, hash, type, bytes],
+    );
+
+    await expect(insert(otherAdmin, digest, checksum)).rejects.toThrow(/requires own editable official post/);
+    await expect(insert(owner, 'b'.repeat(64), checksum)).rejects.toThrow(/requires current own draft digest/);
+    await expect(insert(owner, digest, 'invalid')).rejects.toThrow(/network_official_media_digest_check/);
+    await expect(insert(owner, digest, checksum, 'image/svg+xml')).rejects.toThrow(/network_official_media_type_size_check/);
+    await expect(insert(owner, digest, checksum, 'image/png', 3145729)).rejects.toThrow(/network_official_media_type_size_check/);
+    await expect(insert(owner, digest, checksum, 'video/mp4', 5242881)).rejects.toThrow(/network_official_media_type_size_check/);
+
+    const id = (await insert(owner, digest, checksum)).rows[0].id;
+    await expect(insert(owner, digest, checksum)).rejects.toThrow(/network_official_media_scope_uq/);
+    await expect(client.query('UPDATE network_official_media SET checksum=$1 WHERE id=$2', ['c'.repeat(64), id])).rejects.toThrow(/immutable/);
+    await expect(client.query('DELETE FROM network_official_media WHERE id=$1', [id])).rejects.toThrow(/immutable/);
+
+    const edited = await posts.saveDraft(post.id, owner, { body: 'Edited private media draft.', contentLocale: 'en' });
+    expect(edited.id).toBe(revision.id);
+    expect(edited.contentDigest).not.toBe(digest);
+    await expect(insert(owner, digest, 'd'.repeat(64))).rejects.toThrow(/requires current own draft digest/);
+    await insert(owner, edited.contentDigest, 'd'.repeat(64));
+    await posts.submit(post.id, owner);
+    await expect(insert(owner, edited.contentDigest, 'e'.repeat(64))).rejects.toThrow(/requires current own draft digest/);
+    // Quarantine evidence cannot itself publish, approve or expose a post.
+    expect((await q('select state,live_revision_id from network_posts where id=$1', [post.id]))[0]).toMatchObject({ state: 'unpublished', live_revision_id: null });
+    expect((await q('select status from network_post_revisions where id=$1', [revision.id]))[0].status).toBe('submitted');
+    expect((await q('select count(*)::int n from network_official_media where revision_id=$1', [revision.id]))[0].n).toBe(2);
+  });
+
   it('duplicate submission is idempotent and concurrent publication publishes exactly once', async () => {
     const { post } = await draft('Concurrent publication check number one.');
     const results = await Promise.allSettled([publishing.publishDirect(post.handle, owner, 'admin'), publishing2.publishDirect(post.handle, owner, 'admin')]);
