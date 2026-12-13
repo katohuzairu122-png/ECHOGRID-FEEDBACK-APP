@@ -1,3 +1,4 @@
+import { AppError } from '../lib/errors';
 import { prepareRedemptionAvailability } from './redemption-schedule.service';
 import { and, asc, desc, eq, ne, or, sql } from 'drizzle-orm';
 import type {
@@ -274,4 +275,26 @@ async function readRewardWallet(db: Db, customerId: string, offset: number, enfo
   const entries: RewardWalletBusiness[] = [];
   for (const row of page) entries.push(await walletBusiness(db, row, logos.get(row.business.id), hours.get(row.business.id) ?? [], now, enforceSchedule));
   return { businesses: entries, hasMore: rows.length > CUSTOMER_REWARD_WALLET_PAGE_SIZE };
+}
+
+// LOY-CAM-01B: an authenticated management route supplies the tenant and account.
+// Never call the multi-business customer wallet and filter its result afterwards.
+export async function businessAccountRewards(db: Database, businessId: string, accountId: string, enforceSchedule = false) {
+  return db.transaction(async (tx) => {
+    const [row] = await tx.select({
+      account: loyaltyAccounts,
+      business: { id: businesses.id, name: businesses.name, status: businesses.status, isDeleted: businesses.isDeleted, defaultCurrency: businesses.defaultCurrency },
+      membership: { id: businessCustomerMemberships.id, status: businessCustomerMemberships.status },
+    }).from(loyaltyAccounts)
+      .innerJoin(businesses, eq(businesses.id, loyaltyAccounts.businessId))
+      .innerJoin(businessCustomerMemberships, and(
+        eq(businessCustomerMemberships.businessId, businessId),
+        eq(businessCustomerMemberships.customerId, loyaltyAccounts.customerId),
+      ))
+      .where(and(eq(loyaltyAccounts.id, accountId), eq(loyaltyAccounts.businessId, businessId), eq(loyaltyAccounts.isDeleted, false)))
+      .limit(1);
+    if (!row) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
+    const wallet = await walletBusiness(tx, row, undefined, [], new Date(), enforceSchedule);
+    return { accountId, businessId, canRedeem: wallet.canRedeem, offers: wallet.offers, records: wallet.records, moreHistory: wallet.moreHistory };
+  }, { isolationLevel: 'repeatable read', accessMode: 'read only' });
 }
