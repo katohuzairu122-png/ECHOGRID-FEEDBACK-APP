@@ -52,6 +52,46 @@
     "homeLink": "Tentaship-Startseite"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Teamverwaltung",
+      "description": "Laden Sie Personen ein und verwalten Sie deren Rollen und Filialzugriffe für {name}.",
+      "inviteTitle": "Teammitglied einladen",
+      "inviteHint": "Der Einladungslink läuft nach {days} Tagen ab. Offene Einladungen zählen zum Limit Ihres Tarifs.",
+      "membersTitle": "Teammitglieder",
+      "membersHint": "Jede Zeile zeigt eine Zugriffsberechtigung. Eine Person kann Berechtigungen für mehrere Filialen haben.",
+      "membersEmpty": "Noch keine Teammitglieder.",
+      "selectedBranch": "Ausgewählte Filiale",
+      "allBranches": "Alle Filialen",
+      "save": "Zugriff speichern",
+      "pendingTitle": "Offene Einladungen",
+      "pendingEmpty": "Keine offenen Einladungen.",
+      "expires": "Läuft am {date} ab",
+      "revoke": "Zugriff entziehen",
+      "revoking": "Zugriff wird entzogen…",
+      "resend": "Erneut senden",
+      "resending": "Wird erneut gesendet…",
+      "cancel": "Abbrechen",
+      "cancelling": "Wird abgebrochen…",
+      "email": "E-Mail-Adresse",
+      "role": "Rolle",
+      "access": "Zugriff",
+      "sending": "Wird gesendet…",
+      "invite": "Person einladen",
+      "success": {
+        "invited": "Einladung gesendet.",
+        "resent": "Einladung erneut gesendet.",
+        "cancelled": "Einladung zurückgezogen.",
+        "revoked": "Zugriff entzogen."
+      },
+      "errors": {
+        "noBusiness": "Wählen Sie zuerst ein Unternehmen aus.",
+        "invalid": "Überprüfen Sie die Felder und versuchen Sie es erneut.",
+        "notAllowed": "Sie sind zu dieser Aktion nicht berechtigt.",
+        "limitReached": "Das Teamlimit Ihres Tarifs wurde erreicht.",
+        "notFound": "Die angeforderte Rolle, Filiale oder Einladung wurde nicht gefunden.",
+        "failed": "Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
+      }
+    },
     "teamInvitation": {
       "title": "Diesem Tentaship-Team beitreten",
       "description": "Nehmen Sie die Einladung mit dem Konto an, dessen E-Mail-Adresse die Einladung erhalten hat.",

@@ -52,6 +52,46 @@
     "homeLink": "Página inicial da Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Gestão da equipa",
+      "description": "Convide pessoas e faça a gestão das suas funções e do acesso às filiais de {name}.",
+      "inviteTitle": "Convidar um membro da equipa",
+      "inviteHint": "A ligação do convite expira após {days} dias. Os convites pendentes contam para o limite do seu plano.",
+      "membersTitle": "Membros da equipa",
+      "membersHint": "Cada linha representa uma autorização de acesso. Uma pessoa pode ter acesso a mais do que uma filial.",
+      "membersEmpty": "Ainda não há membros na equipa.",
+      "selectedBranch": "Filial selecionada",
+      "allBranches": "Todas as filiais",
+      "save": "Guardar acesso",
+      "pendingTitle": "Convites pendentes",
+      "pendingEmpty": "Não existem convites pendentes.",
+      "expires": "Expira a {date}",
+      "revoke": "Revogar acesso",
+      "revoking": "A revogar…",
+      "resend": "Reenviar convite",
+      "resending": "A reenviar…",
+      "cancel": "Cancelar convite",
+      "cancelling": "A cancelar…",
+      "email": "Endereço de e-mail",
+      "role": "Função",
+      "access": "Acesso",
+      "sending": "A enviar…",
+      "invite": "Convidar pessoa",
+      "success": {
+        "invited": "Convite enviado.",
+        "resent": "Convite reenviado.",
+        "cancelled": "Convite cancelado.",
+        "revoked": "Acesso revogado."
+      },
+      "errors": {
+        "noBusiness": "Selecione primeiro uma empresa.",
+        "invalid": "Verifique os campos e tente novamente.",
+        "notAllowed": "Não tem permissão para esta ação.",
+        "limitReached": "O limite de membros no seu plano foi atingido.",
+        "notFound": "Não foi possível encontrar a função, filial ou convite.",
+        "failed": "Não foi possível concluir a ação. Tente novamente."
+      }
+    },
     "teamInvitation": {
       "title": "Junte-se a esta equipa do Tentaship",
       "description": "Aceite o convite com a conta que usa o endereço de e-mail que o recebeu.",

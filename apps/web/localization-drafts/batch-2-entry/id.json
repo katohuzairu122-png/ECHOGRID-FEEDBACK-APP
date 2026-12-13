@@ -52,6 +52,46 @@
     "homeLink": "Beranda Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Pengelolaan tim",
+      "description": "Undang orang dan kelola peran serta akses mereka ke cabang {name}.",
+      "inviteTitle": "Undang anggota tim",
+      "inviteHint": "Tautan undangan kedaluwarsa setelah {days} hari. Undangan tertunda termasuk dalam batas paket Anda.",
+      "membersTitle": "Anggota tim",
+      "membersHint": "Setiap baris menunjukkan satu izin akses. Seseorang dapat memiliki izin untuk beberapa cabang.",
+      "membersEmpty": "Belum ada anggota tim.",
+      "selectedBranch": "Cabang terpilih",
+      "allBranches": "Semua cabang",
+      "save": "Simpan akses",
+      "pendingTitle": "Undangan tertunda",
+      "pendingEmpty": "Tidak ada undangan tertunda.",
+      "expires": "Kedaluwarsa pada {date}",
+      "revoke": "Cabut akses",
+      "revoking": "Sedang mencabut akses…",
+      "resend": "Kirim ulang",
+      "resending": "Sedang mengirim ulang…",
+      "cancel": "Batalkan",
+      "cancelling": "Sedang membatalkan…",
+      "email": "Alamat email",
+      "role": "Peran",
+      "access": "Hak akses",
+      "sending": "Sedang mengirim…",
+      "invite": "Undang pengguna",
+      "success": {
+        "invited": "Undangan terkirim.",
+        "resent": "Undangan dikirim ulang.",
+        "cancelled": "Undangan dibatalkan.",
+        "revoked": "Akses dicabut."
+      },
+      "errors": {
+        "noBusiness": "Pilih bisnis terlebih dahulu.",
+        "invalid": "Periksa kolom dan coba lagi.",
+        "notAllowed": "Anda tidak memiliki izin untuk melakukan ini.",
+        "limitReached": "Batas jumlah anggota tim pada paket Anda telah tercapai.",
+        "notFound": "Peran, cabang, atau undangan yang diminta tidak ditemukan.",
+        "failed": "Tindakan tidak dapat diselesaikan. Coba lagi."
+      }
+    },
     "teamInvitation": {
       "title": "Bergabunglah dengan tim Tentaship ini",
       "description": "Terima undangan dengan akun yang menggunakan alamat email penerima undangan tersebut.",

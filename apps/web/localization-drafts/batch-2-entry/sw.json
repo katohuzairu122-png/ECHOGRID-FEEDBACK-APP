@@ -52,6 +52,46 @@
     "homeLink": "Ukurasa mkuu wa Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Usimamizi wa timu",
+      "description": "Alika watu na udhibiti majukumu yao na ruhusa za kufikia matawi ya {name}.",
+      "inviteTitle": "Alika mwanachama wa timu",
+      "inviteHint": "Kiungo cha mwaliko kinaisha baada ya siku {days}. Mialiko inayosubiri inahesabiwa katika kikomo cha mpango wako.",
+      "membersTitle": "Wanachama wa timu",
+      "membersHint": "Kila safu inaonyesha ruhusa moja ya kufikia. Mtu anaweza kupewa ruhusa katika zaidi ya tawi moja.",
+      "membersEmpty": "Hakuna wanachama wa timu bado.",
+      "selectedBranch": "Tawi lililochaguliwa",
+      "allBranches": "Matawi yote",
+      "save": "Hifadhi ruhusa za kufikia",
+      "pendingTitle": "Mialiko inayosubiri",
+      "pendingEmpty": "Hakuna mialiko inayosubiri.",
+      "expires": "Inaisha tarehe {date}",
+      "revoke": "Ondoa ruhusa ya kufikia",
+      "revoking": "Inaondoa ruhusa…",
+      "resend": "Tuma tena",
+      "resending": "Inatuma tena…",
+      "cancel": "Ghairi",
+      "cancelling": "Inaghairi…",
+      "email": "Barua pepe",
+      "role": "Jukumu",
+      "access": "Ruhusa ya kufikia",
+      "sending": "Inatuma…",
+      "invite": "Alika mtu",
+      "success": {
+        "invited": "Mwaliko umetumwa.",
+        "resent": "Mwaliko umetumwa tena.",
+        "cancelled": "Mwaliko umeghairiwa.",
+        "revoked": "Ruhusa ya kufikia imeondolewa."
+      },
+      "errors": {
+        "noBusiness": "Chagua biashara kwanza.",
+        "invalid": "Kagua taarifa na ujaribu tena.",
+        "notAllowed": "Huna ruhusa ya kufanya kitendo hiki.",
+        "limitReached": "Umefikia kikomo cha wanachama wa timu katika mpango wako.",
+        "notFound": "Jukumu, tawi au mwaliko ulioombwa haukupatikana.",
+        "failed": "Kitendo hakikuweza kukamilika. Jaribu tena."
+      }
+    },
     "teamInvitation": {
       "title": "Jiunge na timu hii ya Tentaship",
       "description": "Kubali mwaliko kwa kutumia akaunti yenye anwani ya barua pepe iliyopokea mwaliko huo.",

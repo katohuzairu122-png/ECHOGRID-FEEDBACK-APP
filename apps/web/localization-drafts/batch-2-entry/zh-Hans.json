@@ -52,6 +52,46 @@
     "homeLink": "Tentaship 首页"
   },
   "auth": {
+    "teamAccess": {
+      "title": "团队管理",
+      "description": "邀请成员，并管理他们在 {name} 的角色和分店访问权限。",
+      "inviteTitle": "邀请团队成员",
+      "inviteHint": "邀请链接将在 {days} 天后过期。待接受的邀请计入套餐人数上限。",
+      "membersTitle": "团队成员",
+      "membersHint": "每行代表一项访问授权。同一人可以获准访问多家分店。",
+      "membersEmpty": "当前没有团队成员。",
+      "selectedBranch": "已选分店",
+      "allBranches": "所有分店",
+      "save": "保存访问权限",
+      "pendingTitle": "待接受的邀请",
+      "pendingEmpty": "没有待接受的邀请。",
+      "expires": "有效期至 {date}",
+      "revoke": "撤销访问权限",
+      "revoking": "正在撤销…",
+      "resend": "重新发送",
+      "resending": "正在重新发送…",
+      "cancel": "取消",
+      "cancelling": "正在取消…",
+      "email": "电子邮件",
+      "role": "角色",
+      "access": "访问权限",
+      "sending": "正在发送…",
+      "invite": "邀请用户",
+      "success": {
+        "invited": "邀请已发送。",
+        "resent": "邀请已重新发送。",
+        "cancelled": "邀请已取消。",
+        "revoked": "访问权限已撤销。"
+      },
+      "errors": {
+        "noBusiness": "请先选择一家企业。",
+        "invalid": "请检查所填内容后重试。",
+        "notAllowed": "您无权执行此操作。",
+        "limitReached": "已达到您套餐的团队人数上限。",
+        "notFound": "无法找到所请求的角色、分店或邀请。",
+        "failed": "无法完成此操作，请重试。"
+      }
+    },
     "teamInvitation": {
       "title": "加入此 Tentaship 团队",
       "description": "请用与收到邀请的电子邮件地址相同的账户接受邀请。",

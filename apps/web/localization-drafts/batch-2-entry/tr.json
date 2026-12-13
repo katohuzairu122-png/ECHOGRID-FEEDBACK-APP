@@ -52,6 +52,46 @@
     "homeLink": "Tentaship ana sayfası"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Ekip yönetimi",
+      "description": "Kişileri davet edin ve {name} için rollerini ve şube erişimlerini yönetin.",
+      "inviteTitle": "Bir ekip üyesini davet edin",
+      "inviteHint": "Davet bağlantısının süresi {days} gün sonra dolar. Bekleyen davetler plan sınırınıza dahildir.",
+      "membersTitle": "Ekip üyeleri",
+      "membersHint": "Her satır bir erişim yetkisini gösterir. Bir kişinin birden çok şubeye erişimi olabilir.",
+      "membersEmpty": "Henüz ekip üyesi yok.",
+      "selectedBranch": "Seçili şube",
+      "allBranches": "Tüm şubeler",
+      "save": "Erişimi kaydet",
+      "pendingTitle": "Bekleyen davetler",
+      "pendingEmpty": "Bekleyen davet yok.",
+      "expires": "Son geçerlilik tarihi: {date}",
+      "revoke": "Erişimi kaldır",
+      "revoking": "Erişim kaldırılıyor…",
+      "resend": "Yeniden gönder",
+      "resending": "Yeniden gönderiliyor…",
+      "cancel": "İptal et",
+      "cancelling": "İptal ediliyor…",
+      "email": "E-posta",
+      "role": "Rol",
+      "access": "Erişim",
+      "sending": "Gönderiliyor…",
+      "invite": "Kullanıcıyı davet et",
+      "success": {
+        "invited": "Davet gönderildi.",
+        "resent": "Davet yeniden gönderildi.",
+        "cancelled": "Davet iptal edildi.",
+        "revoked": "Erişim kaldırıldı."
+      },
+      "errors": {
+        "noBusiness": "Önce bir işletme seçin.",
+        "invalid": "Alanları kontrol edip tekrar deneyin.",
+        "notAllowed": "Bu işlemi yapma yetkiniz yok.",
+        "limitReached": "Planınızın ekip üyesi sınırına ulaşıldı.",
+        "notFound": "İstenen rol, şube veya davet bulunamadı.",
+        "failed": "İşlem tamamlanamadı. Tekrar deneyin."
+      }
+    },
     "teamInvitation": {
       "title": "Bu Tentaship ekibine katılın",
       "description": "Davetiyeyi, davetin gönderildiği e-posta adresine bağlı hesapla kabul edin.",

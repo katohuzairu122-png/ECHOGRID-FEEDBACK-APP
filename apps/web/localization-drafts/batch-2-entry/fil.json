@@ -52,6 +52,46 @@
     "homeLink": "Home ng Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Pamamahala ng team",
+      "description": "Mag-imbita ng mga tao at pamahalaan ang kanilang tungkulin at access sa mga sangay ng {name}.",
+      "inviteTitle": "Mag-imbita ng miyembro ng team",
+      "inviteHint": "Mag-e-expire ang link ng imbitasyon pagkalipas ng {days} araw. Kasama sa limitasyon ng plano ang mga nakabinbing imbitasyon.",
+      "membersTitle": "Mga miyembro ng team",
+      "membersHint": "Ang bawat row ay isang pahintulot sa access. Maaaring may access ang isang tao sa higit sa isang sangay.",
+      "membersEmpty": "Wala pang miyembro ng team.",
+      "selectedBranch": "Napiling sangay",
+      "allBranches": "Lahat ng sangay",
+      "save": "I-save ang access",
+      "pendingTitle": "Mga nakabinbing imbitasyon",
+      "pendingEmpty": "Walang nakabinbing imbitasyon.",
+      "expires": "Mag-e-expire sa {date}",
+      "revoke": "Bawiin ang access",
+      "revoking": "Binabawi ang access…",
+      "resend": "Ipadala muli",
+      "resending": "Ipinapadala muli…",
+      "cancel": "Kanselahin",
+      "cancelling": "Kinakansela…",
+      "email": "Email address",
+      "role": "Tungkulin",
+      "access": "Pahintulot sa access",
+      "sending": "Ipinapadala…",
+      "invite": "Mag-imbita ng tao",
+      "success": {
+        "invited": "Naipadala ang imbitasyon.",
+        "resent": "Naipadala muli ang imbitasyon.",
+        "cancelled": "Nakansela ang imbitasyon.",
+        "revoked": "Nabawi ang access."
+      },
+      "errors": {
+        "noBusiness": "Pumili muna ng negosyo.",
+        "invalid": "Suriin ang mga field at subukang muli.",
+        "notAllowed": "Wala kang pahintulot na gawin ito.",
+        "limitReached": "Naabot na ang limitasyon ng team sa plano mo.",
+        "notFound": "Hindi makita ang hiniling na tungkulin, sangay o imbitasyon.",
+        "failed": "Hindi natapos ang aksyon. Subukang muli."
+      }
+    },
     "teamInvitation": {
       "title": "Sumali sa team na ito sa Tentaship",
       "description": "Tanggapin ang imbitasyon gamit ang account na may email address na pinagpadalhan nito.",
