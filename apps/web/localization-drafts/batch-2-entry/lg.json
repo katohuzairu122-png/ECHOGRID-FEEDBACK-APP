@@ -52,6 +52,35 @@
     "homeLink": "Olupapula olusooka olwa Tentaship"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Yeegatte ku ttiimu eno eya Tentaship",
+      "description": "Kkiriza okuyitibwa ng’okozesa akawunti erina endagiriro ya imeyili eyafuna okuyitibwa okwo.",
+      "login": "Yingira okukkiriza",
+      "signup": "Tondawo akawunti",
+      "accept": "Kkiriza okuyitibwa",
+      "accepting": "Kukkirizibwa…",
+      "errors": {
+        "emailMismatch": "Yingira n’endabiriro ya imeyili eyafuna okuyitibwa.",
+        "invalid": "Okuyitibwa kuno si kutuufu oba kwaggwaako.",
+        "unavailable": "Okuyitibwa tekukkiriziddwa. Gezaako nate."
+      }
+    },
+    "businessVerification": {
+      "title": "Kakasa imeyili ya bizinensi yo",
+      "description": "Kakasa endagiriro ya imeyili yo akawunti ya bizinensi esobole okukola.",
+      "missingToken": "Enkolagana eno terina kabonero ka kukakasa.",
+      "requestAgain": "Saba enkolagana empya ey’okukakasa ku lupapula lw’okwewandiisa.",
+      "back": "Ddayo ku kwewandiisa kwa bizinensi",
+      "success": "Imeyili yo ekakasiddwa. Osobola okuyingira kati okugenda mu maaso n’okuteekateeka bizinensi yo.",
+      "login": "Genda ku kuyingira",
+      "verifying": "Kukakasibwa…",
+      "verify": "Kakasa imeyili",
+      "errors": {
+        "invalid": "Enkolagana eno ey’okukakasa si ntuufu oba yaggwaako.",
+        "rateLimited": "Ogezezzaako emirundi mingi. Linda katono ogezeeko nate.",
+        "unavailable": "Okukakasa imeyili tekusoboka kati. Gezaako nate."
+      }
+    },
     "loginChooser": {
       "title": "Londa engeri gy’oyagala okuyingira",
       "description": "Londa akawunti gy’olina. Akawunti z’abasuubuzi n’ez’abaguzi za njawulo.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Emirimu gy’ettabi"
     },
     "submit": {
+      "choice": {
+        "select": "Londako",
+        "yes": "Yee",
+        "no": "Nedda"
+      },
       "thankYouTitle": "Webale!",
       "thankYouDescription": "Tufunye endowooza yo ku {branchName}.",
       "heading": "Okukyalira kwo kwabadde kutya?",

@@ -568,6 +568,7 @@ export function readEntryReview() {
     loginChooser: messages.auth.loginChooser, accountChooser: messages.auth.accountChooser, login: messages.auth.login,
     signup: messages.auth.signup, chooser: messages.auth.chooser,
     forgotPassword: messages.auth.forgotPassword, resetPassword: messages.auth.resetPassword,
+    teamInvitation: messages.auth.teamInvitation, businessVerification: messages.auth.businessVerification,
   }, loyalty: { customer: {
     emailAuth: messages.loyalty.customer.emailAuth, accountRecovery: messages.loyalty.customer.accountRecovery,
     login: messages.loyalty.customer.login, phoneVerify: messages.loyalty.customer.phoneVerify,

@@ -110,6 +110,11 @@
     "ratingOutOf": "{rating} من 5"
   },
   "submit": {
+    "choice": {
+      "select": "اختر خيارًا",
+      "yes": "نعم",
+      "no": "لا"
+    },
     "thankYouTitle": "شكرًا لك!",
     "thankYouDescription": "تم استلام ملاحظاتك حول {branchName}.",
     "heading": "كيف كانت زيارتك؟",

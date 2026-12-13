@@ -110,6 +110,11 @@
     "ratingOutOf": "{rating} de 5"
   },
   "submit": {
+    "choice": {
+      "select": "Selecciona una opción",
+      "yes": "Sí",
+      "no": "No"
+    },
     "thankYouTitle": "¡Gracias!",
     "thankYouDescription": "Hemos recibido tu comentario para {branchName}.",
     "heading": "¿Cómo fue tu visita?",

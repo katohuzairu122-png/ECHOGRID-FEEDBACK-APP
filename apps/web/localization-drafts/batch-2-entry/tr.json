@@ -52,6 +52,35 @@
     "homeLink": "Tentaship ana sayfası"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Bu Tentaship ekibine katılın",
+      "description": "Davetiyeyi, davetin gönderildiği e-posta adresine bağlı hesapla kabul edin.",
+      "login": "Kabul etmek için giriş yapın",
+      "signup": "Hesap oluşturun",
+      "accept": "Daveti kabul et",
+      "accepting": "Kabul ediliyor…",
+      "errors": {
+        "emailMismatch": "Davet edilen e-posta adresiyle giriş yapın.",
+        "invalid": "Bu davet geçersiz veya süresi dolmuş.",
+        "unavailable": "Davet kabul edilemedi. Tekrar deneyin."
+      }
+    },
+    "businessVerification": {
+      "title": "İşletme e-postanızı doğrulayın",
+      "description": "İşletme hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.",
+      "missingToken": "Bu bağlantıda doğrulama bilgisi eksik.",
+      "requestAgain": "Kayıt sayfasından yeni bir doğrulama bağlantısı isteyin.",
+      "back": "İşletme kaydına dön",
+      "success": "E-posta adresiniz doğrulandı. İşletme kurulumuna devam etmek için giriş yapabilirsiniz.",
+      "login": "Girişe devam et",
+      "verifying": "Doğrulanıyor…",
+      "verify": "E-posta adresini doğrula",
+      "errors": {
+        "invalid": "Bu doğrulama bağlantısı geçersiz veya süresi dolmuş.",
+        "rateLimited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+        "unavailable": "E-posta doğrulaması şu anda kullanılamıyor. Tekrar deneyin."
+      }
+    },
     "loginChooser": {
       "title": "Nasıl giriş yapacağınızı seçin",
       "description": "Sahip olduğunuz hesabı seçin. İşletme ve müşteri hesapları ayrıdır.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Şube etkinlikleri"
     },
     "submit": {
+      "choice": {
+        "select": "Bir seçenek belirleyin",
+        "yes": "Evet",
+        "no": "Hayır"
+      },
       "thankYouTitle": "Teşekkürler!",
       "thankYouDescription": "{branchName} için geri bildiriminiz alındı.",
       "heading": "Ziyaretiniz nasıldı?",

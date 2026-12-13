@@ -52,6 +52,35 @@
     "homeLink": "Página inicial da Tentaship"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Junte-se a esta equipa do Tentaship",
+      "description": "Aceite o convite com a conta que usa o endereço de e-mail que o recebeu.",
+      "login": "Inicie sessão para aceitar",
+      "signup": "Crie uma conta",
+      "accept": "Aceitar convite",
+      "accepting": "A aceitar…",
+      "errors": {
+        "emailMismatch": "Inicie sessão com o endereço de e-mail que recebeu o convite.",
+        "invalid": "Este convite é inválido ou expirou.",
+        "unavailable": "Não foi possível aceitar o convite. Tente novamente."
+      }
+    },
+    "businessVerification": {
+      "title": "Verifique o e-mail da sua empresa",
+      "description": "Confirme o seu endereço de e-mail para ativar a conta da empresa.",
+      "missingToken": "Falta o código de verificação nesta ligação.",
+      "requestAgain": "Peça uma nova ligação de verificação na página de registo.",
+      "back": "Voltar ao registo de empresas",
+      "success": "O seu e-mail foi verificado. Já pode iniciar sessão para continuar a configuração da sua empresa.",
+      "login": "Continuar para iniciar sessão",
+      "verifying": "A verificar…",
+      "verify": "Verificar e-mail",
+      "errors": {
+        "invalid": "Esta ligação de verificação é inválida ou expirou.",
+        "rateLimited": "Demasiadas tentativas. Aguarde um momento e tente novamente.",
+        "unavailable": "A verificação de e-mail está indisponível neste momento. Tente novamente."
+      }
+    },
     "loginChooser": {
       "title": "Escolha como iniciar sessão",
       "description": "Escolha a conta que tem. As contas de negócio e de cliente são distintas.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Atividades da filial"
     },
     "submit": {
+      "choice": {
+        "select": "Selecione uma opção",
+        "yes": "Sim",
+        "no": "Não"
+      },
       "thankYouTitle": "Obrigado!",
       "thankYouDescription": "Recebemos seu feedback sobre {branchName}.",
       "heading": "Como foi sua visita?",

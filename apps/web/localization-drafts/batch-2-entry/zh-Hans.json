@@ -52,6 +52,35 @@
     "homeLink": "Tentaship 首页"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "加入此 Tentaship 团队",
+      "description": "请用与收到邀请的电子邮件地址相同的账户接受邀请。",
+      "login": "登录以接受邀请",
+      "signup": "创建账户",
+      "accept": "接受邀请",
+      "accepting": "正在接受邀请…",
+      "errors": {
+        "emailMismatch": "请使用收到邀请的电子邮件地址登录。",
+        "invalid": "此邀请无效或已过期。",
+        "unavailable": "无法接受邀请，请重试。"
+      }
+    },
+    "businessVerification": {
+      "title": "验证企业邮箱",
+      "description": "确认您的电子邮件地址以激活企业账户。",
+      "missingToken": "此链接缺少验证令牌。",
+      "requestAgain": "请在注册页面申请新的验证链接。",
+      "back": "返回企业注册",
+      "success": "您的邮箱已验证。现在可以登录并继续设置企业账户。",
+      "login": "前往登录",
+      "verifying": "正在验证…",
+      "verify": "验证邮箱",
+      "errors": {
+        "invalid": "此验证链接无效或已过期。",
+        "rateLimited": "尝试次数过多。请稍候再试。",
+        "unavailable": "目前无法验证邮箱，请重试。"
+      }
+    },
     "loginChooser": {
       "title": "选择登录方式",
       "description": "请选择您拥有的账户。商家账户和顾客账户是分开的。",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · 门店活动"
     },
     "submit": {
+      "choice": {
+        "select": "请选择",
+        "yes": "是",
+        "no": "否"
+      },
       "thankYouTitle": "谢谢！",
       "thankYouDescription": "我们已收到您对 {branchName} 的反馈。",
       "heading": "这次到访体验怎么样？",

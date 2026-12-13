@@ -52,6 +52,35 @@
     "homeLink": "Tentaship-Startseite"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Diesem Tentaship-Team beitreten",
+      "description": "Nehmen Sie die Einladung mit dem Konto an, dessen E-Mail-Adresse die Einladung erhalten hat.",
+      "login": "Zum Annehmen anmelden",
+      "signup": "Konto erstellen",
+      "accept": "Einladung annehmen",
+      "accepting": "Einladung wird angenommen…",
+      "errors": {
+        "emailMismatch": "Melden Sie sich mit der eingeladenen E-Mail-Adresse an.",
+        "invalid": "Diese Einladung ist ungültig oder abgelaufen.",
+        "unavailable": "Die Einladung konnte nicht angenommen werden. Versuchen Sie es erneut."
+      }
+    },
+    "businessVerification": {
+      "title": "Geschäftliche E-Mail-Adresse bestätigen",
+      "description": "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Geschäftskonto zu aktivieren.",
+      "missingToken": "Dieser Link enthält keinen Bestätigungscode.",
+      "requestAgain": "Fordern Sie auf der Registrierungsseite einen neuen Bestätigungslink an.",
+      "back": "Zurück zur Unternehmensregistrierung",
+      "success": "Ihre E-Mail-Adresse wurde bestätigt. Melden Sie sich an, um die Einrichtung Ihres Unternehmens fortzusetzen.",
+      "login": "Weiter zur Anmeldung",
+      "verifying": "Wird bestätigt…",
+      "verify": "E-Mail-Adresse bestätigen",
+      "errors": {
+        "invalid": "Dieser Bestätigungslink ist ungültig oder abgelaufen.",
+        "rateLimited": "Zu viele Versuche. Warten Sie einen Moment und versuchen Sie es erneut.",
+        "unavailable": "Die E-Mail-Bestätigung ist derzeit nicht verfügbar. Versuchen Sie es erneut."
+      }
+    },
     "loginChooser": {
       "title": "Anmeldeart auswählen",
       "description": "Wählen Sie Ihr Konto aus. Geschäfts- und Kundenkonten sind getrennt.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Filialaktivitäten"
     },
     "submit": {
+      "choice": {
+        "select": "Option auswählen",
+        "yes": "Ja",
+        "no": "Nein"
+      },
       "thankYouTitle": "Vielen Dank!",
       "thankYouDescription": "Ihre Rückmeldung zu {branchName} ist eingegangen.",
       "heading": "Wie war Ihr Besuch?",

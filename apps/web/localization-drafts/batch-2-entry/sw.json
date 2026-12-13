@@ -52,6 +52,35 @@
     "homeLink": "Ukurasa mkuu wa Tentaship"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Jiunge na timu hii ya Tentaship",
+      "description": "Kubali mwaliko kwa kutumia akaunti yenye anwani ya barua pepe iliyopokea mwaliko huo.",
+      "login": "Ingia ili ukubali",
+      "signup": "Fungua akaunti",
+      "accept": "Kubali mwaliko",
+      "accepting": "Inakubali…",
+      "errors": {
+        "emailMismatch": "Ingia ukitumia anwani ya barua pepe iliyotumiwa kukualika.",
+        "invalid": "Mwaliko huu si halali au muda wake umeisha.",
+        "unavailable": "Imeshindikana kukubali mwaliko. Jaribu tena."
+      }
+    },
+    "businessVerification": {
+      "title": "Thibitisha barua pepe ya biashara yako",
+      "description": "Thibitisha anwani yako ya barua pepe ili kuwezesha akaunti yako ya biashara.",
+      "missingToken": "Kiungo hiki hakina tokeni ya uthibitishaji.",
+      "requestAgain": "Omba kiungo kipya cha uthibitishaji kwenye ukurasa wa kujisajili.",
+      "back": "Rudi kwenye usajili wa biashara",
+      "success": "Barua pepe yako imethibitishwa. Sasa unaweza kuingia ili uendelee kusanidi akaunti ya biashara.",
+      "login": "Endelea kuingia",
+      "verifying": "Inathibitisha…",
+      "verify": "Thibitisha barua pepe",
+      "errors": {
+        "invalid": "Kiungo hiki cha uthibitishaji si halali au muda wake umeisha.",
+        "rateLimited": "Umejaribu mara nyingi sana. Subiri kidogo ujaribu tena.",
+        "unavailable": "Kwa sasa haiwezekani kuthibitisha barua pepe. Jaribu tena."
+      }
+    },
     "loginChooser": {
       "title": "Chagua jinsi ya kuingia",
       "description": "Chagua akaunti uliyo nayo. Akaunti za biashara na za wateja zimetenganishwa.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Shughuli za tawi"
     },
     "submit": {
+      "choice": {
+        "select": "Chagua chaguo",
+        "yes": "Ndiyo",
+        "no": "Hapana"
+      },
       "thankYouTitle": "Asante!",
       "thankYouDescription": "Tumepokea maoni yako kuhusu {branchName}.",
       "heading": "Ziara yako ilikuwaje?",

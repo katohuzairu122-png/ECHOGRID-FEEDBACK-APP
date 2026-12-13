@@ -52,6 +52,35 @@
     "homeLink": "Tentaship home"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Join this Tentaship team",
+      "description": "Accept the invitation using the account with the same email address that received it.",
+      "login": "Log in to accept",
+      "signup": "Create an account",
+      "accept": "Accept invitation",
+      "accepting": "Accepting…",
+      "errors": {
+        "emailMismatch": "Sign in with the invited email address.",
+        "invalid": "This invitation is invalid or has expired.",
+        "unavailable": "Could not accept the invitation. Please try again."
+      }
+    },
+    "businessVerification": {
+      "title": "Verify your business email",
+      "description": "Confirm your email address to activate your business account.",
+      "missingToken": "This link is missing its verification token.",
+      "requestAgain": "Request a new verification link from the signup page.",
+      "back": "Return to business signup",
+      "success": "Your email is verified. You can now sign in to continue business onboarding.",
+      "login": "Continue to login",
+      "verifying": "Verifying…",
+      "verify": "Verify email",
+      "errors": {
+        "invalid": "This verification link is invalid or has expired.",
+        "rateLimited": "Too many attempts. Wait a moment and try again.",
+        "unavailable": "Email verification is unavailable right now. Try again."
+      }
+    },
     "loginChooser": {
       "title": "Choose how to sign in",
       "description": "Pick the account you have. Business and customer accounts are separate.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Branch engagement"
     },
     "submit": {
+      "choice": {
+        "select": "Select an option",
+        "yes": "Yes",
+        "no": "No"
+      },
       "thankYouTitle": "Thank you!",
       "thankYouDescription": "Your feedback for {branchName} has been received.",
       "heading": "How was your visit?",

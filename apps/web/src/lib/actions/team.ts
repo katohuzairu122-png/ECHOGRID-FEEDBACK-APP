@@ -54,10 +54,12 @@ export async function revokeTeamAccessAction(id: string, _state: TeamActionState
 export async function updateTeamAccessAction(id: string, formData: FormData) {
   await mutate(`/team/members/${id}`, 'PATCH', { roleId: String(formData.get('roleId') ?? ''), branchId: String(formData.get('branchId') ?? '') || null });
 }
+export type AcceptInvitationState = { errorCode?: 'emailMismatch' | 'invalid' | 'unavailable' };
+
 export async function acceptInvitationAction(
   token: string,
-  _prevState: TeamActionState,
-): Promise<TeamActionState> {
+  _prevState: AcceptInvitationState,
+): Promise<AcceptInvitationState> {
   let accepted: { businessId: string };
   try {
     accepted = await apiFetch<{ businessId: string }>('/team/invitations/accept', {
@@ -65,11 +67,13 @@ export async function acceptInvitationAction(
       body: JSON.stringify({ token }),
     });
   } catch (error) {
-    return {
-      error: error instanceof ApiError
-        ? error.message
-        : 'Could not accept the invitation. Please try again.',
-    };
+    if (error instanceof ApiError) {
+      if (error.code === 'INVITATION_EMAIL_MISMATCH') return { errorCode: 'emailMismatch' };
+      if (error.code === 'INVITATION_INVALID' || error.code === 'INVITATION_ALREADY_USED' || error.status === 400) {
+        return { errorCode: 'invalid' };
+      }
+    }
+    return { errorCode: 'unavailable' };
   }
 
   (await cookies()).set(ACTIVE_BUSINESS_COOKIE, accepted.businessId, {

@@ -52,6 +52,35 @@
     "homeLink": "Beranda Tentaship"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Bergabunglah dengan tim Tentaship ini",
+      "description": "Terima undangan dengan akun yang menggunakan alamat email penerima undangan tersebut.",
+      "login": "Masuk untuk menerima",
+      "signup": "Buat akun",
+      "accept": "Terima undangan",
+      "accepting": "Sedang menerima…",
+      "errors": {
+        "emailMismatch": "Masuk dengan alamat email yang menerima undangan.",
+        "invalid": "Undangan ini tidak valid atau sudah kedaluwarsa.",
+        "unavailable": "Undangan tidak dapat diterima. Coba lagi."
+      }
+    },
+    "businessVerification": {
+      "title": "Verifikasikan email bisnis Anda",
+      "description": "Konfirmasikan alamat email Anda untuk mengaktifkan akun bisnis.",
+      "missingToken": "Tautan ini tidak berisi token verifikasi.",
+      "requestAgain": "Minta tautan verifikasi baru dari halaman pendaftaran.",
+      "back": "Kembali ke pendaftaran bisnis",
+      "success": "Email Anda telah diverifikasi. Kini Anda dapat masuk untuk melanjutkan penyiapan bisnis.",
+      "login": "Lanjutkan ke halaman masuk",
+      "verifying": "Sedang memverifikasi…",
+      "verify": "Verifikasi email",
+      "errors": {
+        "invalid": "Tautan verifikasi ini tidak valid atau sudah kedaluwarsa.",
+        "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+        "unavailable": "Verifikasi email sedang tidak tersedia. Coba lagi."
+      }
+    },
     "loginChooser": {
       "title": "Pilih cara masuk",
       "description": "Pilih akun yang Anda miliki. Akun bisnis dan akun pelanggan terpisah.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Aktivitas cabang"
     },
     "submit": {
+      "choice": {
+        "select": "Pilih opsi",
+        "yes": "Ya",
+        "no": "Tidak"
+      },
       "thankYouTitle": "Terima kasih!",
       "thankYouDescription": "Masukan Anda untuk {branchName} telah diterima.",
       "heading": "Bagaimana kunjungan Anda?",

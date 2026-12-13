@@ -52,6 +52,35 @@
     "homeLink": "Home ng Tentaship"
   },
   "auth": {
+    "teamInvitation": {
+      "title": "Sumali sa team na ito sa Tentaship",
+      "description": "Tanggapin ang imbitasyon gamit ang account na may email address na pinagpadalhan nito.",
+      "login": "Mag-sign in para tanggapin",
+      "signup": "Gumawa ng account",
+      "accept": "Tanggapin ang imbitasyon",
+      "accepting": "Tinatanggap…",
+      "errors": {
+        "emailMismatch": "Mag-sign in gamit ang email address na nakatanggap ng imbitasyon.",
+        "invalid": "Hindi wasto o nag-expire na ang imbitasyong ito.",
+        "unavailable": "Hindi matanggap ang imbitasyon. Subukang muli."
+      }
+    },
+    "businessVerification": {
+      "title": "I-verify ang email ng negosyo",
+      "description": "Kumpirmahin ang iyong email address para ma-activate ang account ng negosyo.",
+      "missingToken": "Walang verification token ang link na ito.",
+      "requestAgain": "Humiling ng bagong link sa pag-verify sa pahina ng pagpaparehistro.",
+      "back": "Bumalik sa pagpaparehistro ng negosyo",
+      "success": "Na-verify na ang email mo. Maaari ka nang mag-sign in para ipagpatuloy ang pag-set up ng negosyo.",
+      "login": "Magpatuloy sa pag-sign in",
+      "verifying": "Vini-verify…",
+      "verify": "I-verify ang email",
+      "errors": {
+        "invalid": "Hindi wasto o nag-expire na ang link na ito sa pag-verify.",
+        "rateLimited": "Napakaraming pagtatangka. Sandaling maghintay at subukang muli.",
+        "unavailable": "Hindi available ngayon ang pag-verify ng email. Subukang muli."
+      }
+    },
     "loginChooser": {
       "title": "Piliin kung paano mag-sign in",
       "description": "Piliin ang account na mayroon ka. Hiwalay ang account ng negosyo sa account ng customer.",
@@ -3531,6 +3560,11 @@
       "heading": "Tentaship · Mga aktibidad ng sangay"
     },
     "submit": {
+      "choice": {
+        "select": "Pumili ng opsyon",
+        "yes": "Oo",
+        "no": "Hindi"
+      },
       "thankYouTitle": "Salamat!",
       "thankYouDescription": "Natanggap na ang puna mo para sa {branchName}.",
       "heading": "Kumusta ang pagbisita mo?",
