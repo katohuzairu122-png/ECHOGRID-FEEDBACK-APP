@@ -1,0 +1,10 @@
+# Separate, not part of the public API/web deployment workflow.
+name = "tentaship-engineering-private"
+main = "engineering-worker.ts"
+compatibility_date = "2026-07-08"
+workers_dev = false
+preview_urls = false
+
+[vars]
+TECC_ENABLED = "false"
+TECC_ACCESS_POLICY_ATTESTED = "false"
