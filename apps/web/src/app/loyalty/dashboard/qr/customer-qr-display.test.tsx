@@ -28,6 +28,19 @@ describe('CustomerQrDisplay', () => {
     expect(mocks.refresh).not.toHaveBeenCalled();
   });
 
+  it('uses the server expiry label for the initial QR and formats the next expiry after rotation', async () => {
+    const initial = inHours(24);
+    const rotated = inHours(48);
+    mocks.refresh.mockResolvedValue({ token: 'tok-rotated', expiresAt: rotated });
+    const { container } = render(<CustomerQrDisplay token="tok-1" expiresAt={initial} initialExpiryLabel="Server ICU label" />);
+    expect(container.querySelector('time')).toHaveTextContent('Server ICU label');
+    expect(container.querySelector('time')).toHaveAttribute('dateTime', initial);
+    await userEvent.click(screen.getByRole('button', { name: /renew qr/i }));
+    await waitFor(() => expect(container.querySelector('time')).toHaveAttribute('dateTime', rotated));
+    expect(container.querySelector('time')).not.toHaveTextContent('Server ICU label');
+    expect(screen.getByTestId('qr')).toHaveTextContent('tok-rotated');
+  });
+
   it('renews immediately when the credential is already inside the renewal window', async () => {
     mocks.refresh.mockResolvedValue({ token: 'tok-new', expiresAt: inHours(24) });
     render(<CustomerQrDisplay token="tok-old" expiresAt={inHours(0.2)} />);
