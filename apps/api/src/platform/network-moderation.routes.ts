@@ -363,7 +363,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.get('/access/me', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const authority = await resolveAuthority(c);
-    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env) });
+    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
   });
   routes.get('/access/delegations', needs('network:delegate_publisher'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
