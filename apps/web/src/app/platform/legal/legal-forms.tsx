@@ -176,7 +176,7 @@ export function TranslationPanel({ version, allowed }: Readonly<{ version: Legal
         <label className={labelCls}>Translation status
           <select name="status" defaultValue={version.translationStatus === 'not_applicable' ? 'draft' : version.translationStatus} className={control}>
             {allowed.map((s) => <option key={s} value={s}>{labels[s]}</option>)}</select></label>
-        <Status state={state} /><Button type="submit" variant="outline" disabled={pending}>{pending ? ui('saving') : 'Record translation status'}</Button></form>
+        <Status state={state} /><Button type="submit" variant="outline" disabled={pending}>{pending ? 'Saving…' : 'Record translation status'}</Button></form>
     </Panel>
   );
 }
