@@ -99,7 +99,17 @@ export class CustomerMembershipRepository extends BaseRepository {
     return row;
   }
 
-  async reactivate(id: string, onboardingSource?: string, onboardingReference?: string): Promise<BusinessCustomerMembership> {
+  /** Customer rejoin is only a left -> active transition, for the exact relationship.
+   * Refuse a stale read if an administrative state change has intervened.
+   * Caller must hold the relationship lock and record fresh join consent in the same transaction.
+   */
+  async reactivateLeft(
+    id: string,
+    customerId: string,
+    businessId: string,
+    onboardingSource?: string,
+    onboardingReference?: string,
+  ): Promise<BusinessCustomerMembership | undefined> {
     const [row] = await this.db
       .update(businessCustomerMemberships)
       .set({
@@ -112,9 +122,14 @@ export class CustomerMembershipRepository extends BaseRepository {
         ...(onboardingReference !== undefined ? { onboardingReference } : {}),
         updatedAt: new Date(),
       })
-      .where(and(eq(businessCustomerMemberships.id, id), eq(businessCustomerMemberships.isDeleted, false)))
+      .where(and(
+        eq(businessCustomerMemberships.id, id),
+        eq(businessCustomerMemberships.customerId, customerId),
+        eq(businessCustomerMemberships.businessId, businessId),
+        eq(businessCustomerMemberships.status, 'left'),
+        eq(businessCustomerMemberships.isDeleted, false),
+      ))
       .returning();
-    if (!row) throw new Error('Membership not found');
     return row;
   }
 }
