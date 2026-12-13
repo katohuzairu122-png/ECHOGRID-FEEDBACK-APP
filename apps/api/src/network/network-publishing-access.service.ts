@@ -58,6 +58,7 @@ export class NetworkPublishingAccessService {
   private mapDbError(error: unknown): unknown {
     const text = `${(error as { message?: string })?.message ?? ''} ${(error as { cause?: { message?: string } })?.cause?.message ?? ''}`;
     if (/network_publishing_delegations_open_uq/.test(text)) return new AppError('That account already has a delegation; modify or revoke it instead.', 409, 'DELEGATION_EXISTS');
+    if (/at most two official publishing delegations/.test(text)) return new AppError('Two delegated publishers are already open. Revoke one before granting another.', 409, 'DELEGATION_LIMIT_REACHED');
     if (/active platform staff/.test(text)) return new AppError('The grantee must be an active platform staff account.', 422, 'DELEGATION_GRANTEE_INELIGIBLE');
     if (/verified platform owner/.test(text)) return new AppError('Only the verified platform owner can change official publishing authority.', 403, 'PLATFORM_PERMISSION_DENIED');
     return error;
