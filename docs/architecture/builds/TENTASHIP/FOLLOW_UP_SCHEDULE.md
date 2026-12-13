@@ -586,7 +586,7 @@ Rulings registered. Status words below are strict.
 | MEDIA-FINAL-01B | Moderation experience (corrective-action guidance, appeal tracker) | implemented, tested (local) |
 | MEDIA-FINAL-01C | Publishing eligibility (server-derived state and identity in the existing eligibility route) | implemented, tested (local) |
 | MEDIA-FINAL-01D | Customer privacy (regression coverage; no new exposure) | implemented (tests only), tested (PostgreSQL integration, local) |
-| MEDIA-FINAL-01E | Browser acceptance | not started |
+| MEDIA-FINAL-01E | Browser acceptance (disposable local stack, `e2e-local/media-02-publishing.local.spec.ts`, 10 of 10 journeys): platform owner, delegated publisher then revoked, administrator, moderator, business owner (eligible state, initials fallback, verified badge only while the authoritative record confirms it, restricted state after profile suspension), customer Feed identity link on mobile, Arabic RTL, customer without profile. Not executed: cashier and business-manager browser journeys (need staff provisioning; covered at API level by SEC-MEDIA-13), installed PWA, a live logo image (public media storage unbound) | tested (local browser); hosted CI pending |
 | MEDIA-FINAL-01F | Integration and regression | not started |
 
 ### BP-06 — Public listing form: required and optional markers, and the account-opening language (Owner directive 2026-12-12)
