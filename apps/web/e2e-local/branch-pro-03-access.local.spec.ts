@@ -100,8 +100,11 @@ test('a cashier session cannot reach the credential-management routes', async ({
   const login = await request.post(`${API}/auth/cashier/managed-login`, { data: { businessCode: code, username, password: 'second-till-pass-2' } });
   expect(login.status()).toBe(200);
   const token = ((await login.json()) as { data: { accessToken: string } }).data.accessToken;
-  for (const path of ['/cashier-accounts', '/cashier-accounts/business-code']) {
+  // D6: a cashier has no credential-management, publishing or moderation-management authority (server-side, whatever the UI shows)
+  for (const path of ['/cashier-accounts', '/cashier-accounts/business-code', '/network/business-posts', '/network/business-posts/eligibility', '/network/business-posts/notices']) {
     const res = await request.get(`${API}${path}`, { headers: { authorization: `Bearer ${token}` } });
-    expect([401, 403]).toContain(res.status());
+    expect([401, 403, 404], path).toContain(res.status());
   }
+  const post = await request.post(`${API}/network/business-posts`, { headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, data: { body: 'cashier attempt' } });
+  expect([401, 403, 404]).toContain(post.status());
 });
