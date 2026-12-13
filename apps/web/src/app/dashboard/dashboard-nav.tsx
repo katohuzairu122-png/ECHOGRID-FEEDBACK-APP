@@ -5,6 +5,7 @@ import { PwaInstallButton } from '@/components/pwa-install-button';
 import {
   WorkspaceNavigation,
   type WorkspaceNavItem,
+  type WorkspaceNavGroup,
 } from '@/components/workspace/workspace-navigation';
 import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { CASHIER_HOME, COMMUNITY_HOME, OVERVIEW_HOME } from '@/lib/workspace-guard';
@@ -27,7 +28,7 @@ const REQUIRED: Record<string, string | undefined> = {
   '/dashboard/network': 'b2b:view',
 };
 
-export async function DashboardNav({ platformConsole = false }: { platformConsole?: boolean } = {}) {
+export async function DashboardNav({ platformConsole = false, businessName }: { platformConsole?: boolean; businessName?: string } = {}) {
   const t = await getTranslations('dashboard');
   const access = await getMyAccess();
   const kind = classifyWorkspace(access);
@@ -82,8 +83,19 @@ export async function DashboardNav({ platformConsole = false }: { platformConsol
             return !need || access.permissions.has(need);
           });
 
+  const groups: WorkspaceNavGroup[] = [
+    { id: 'business', label: t('overview.workspace'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settings/team'] },
+    { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty/scan', '/dashboard/loyalty', '/dashboard/settlements'] },
+    { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
+    { id: 'insights', label: t('overview.trend'), hrefs: ['/dashboard/feedback', '/dashboard/analytics', '/dashboard/surveys'] },
+    { id: 'settings', label: t('nav.settings'), hrefs: ['/dashboard/settings', '/dashboard/billing', '/platform', '/support'] },
+  ];
+
   return (
     <WorkspaceNavigation
+      {...(kind === 'management' ? { groups, ...(businessName ? {
+        menuHeader: <div className="px-3 py-2"><p className="text-base font-semibold break-words">{businessName}</p><p className="text-xs opacity-80">{t('overview.workspace')}</p></div>,
+      } : {}) } : {})}
       home={
         kind === 'cashier'
           ? CASHIER_HOME
