@@ -9,6 +9,7 @@ import { resolveTenantContext, type TenantVariables } from '../middleware/tenant
 import { requireBusinessWideAccess } from '../middleware/require-business-wide-access';
 import { requirePlatformRole, type PlatformVariables } from '../middleware/require-platform-role';
 import type { AuditVariables } from '../middleware/audit';
+import { rateLimitByCustomer } from '../middleware/rate-limit';
 import { AppError } from '../lib/errors';
 import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
@@ -36,7 +37,7 @@ async function useDb<T>(c: Pick<Context<{ Bindings: Bindings }>, 'env' | 'execut
   try { return await fn(db); } finally { c.executionCtx.waitUntil(close()); }
 }
 export const customerSupportRoutes = new Hono<{ Bindings: Bindings; Variables: CustomerAuthVariables }>();
-customerSupportRoutes.use('*', gate, customerAuthenticate);
+customerSupportRoutes.use('*', gate, customerAuthenticate, rateLimitByCustomer());
 customerSupportRoutes.post('/cases', async (c) => {
   const body = await parseJsonBody(c.req.raw,ticketInput);
   return ok(c, await useDb(c, (db) => submitSupportTicket(db,{ kind:'customer', id:c.get('customerId') },body)), 201);
