@@ -1169,7 +1169,8 @@
               "recommendation": "Recomendação",
               "loyalty_journey": "Jornada de fidelidade"
             },
-            "mine": "Minhas publicações"
+            "mine": "Minhas publicações",
+            "imageFailedPostSaved": "A sua publicação foi guardada, mas não foi possível anexar a imagem. Abra As minhas publicações para tentar anexá-la novamente."
           },
           "post": {
             "like": "Curtir",

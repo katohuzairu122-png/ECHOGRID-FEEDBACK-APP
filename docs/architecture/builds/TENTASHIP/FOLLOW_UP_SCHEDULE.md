@@ -1,5 +1,10 @@
 # Tentaship follow-up schedule and design register
 
+## UX-BUSINESS-PRO-01 — grouped navigation, profile and settings increment
+
+Owner instruction (2026-12-13): group related unfinished developments to reduce integration time. This increment groups already-permitted business navigation destinations across desktop and mobile, preserves mobile primary pins and cashier restrictions, displays authoritative business name in menu, and keeps unmatched destinations reachable. Settings separates business configuration from personal account/security with permission-filtered Team/Billing links; Profile displays existing business identity and regional defaults before the existing listing, verification and account controls. Existing translation keys, forms, routes, RBAC and brand tokens reused. Two navigation regression tests authored. Implementation committed; hosted CI and browser acceptance pending. No schema change, deployment or activation. Full profile assets, wider settings categories and final mockup fidelity remain open.
+
+
 **Standing rule (Owner, 2026-12-05):** every new design, directive or requirement the Owner gives is recorded here the same session, with its date and source, before or as work on it starts. The schedule below is ordered from the present state of development. This file is a register, not a release: nothing here is merged, deployed or activated unless its status says so. Status words are used strictly: **implemented** (code written) · **tested** (local suites pass) · **CI verified** (exact-head hosted CI green) · **merged** · **deployed** · **activated** · **accepted** (operational acceptance).
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
@@ -605,7 +610,7 @@ Rulings registered. Status words below are strict.
 | MEDIA-D9 | Localization on the established architecture; en, fr, es, ar published; 12 draft locales stay offline drafts | approved (Owner); implemented, tested (i18n suite) for the new strings; drafts not approved and not active |
 | MEDIA-D10 | Platform-owner designation: the Owner named the account in-session on 2026-12-13 (staging and production; the address is kept out of the repository). Runbook prepared in `D10_PLATFORM_OWNER_DESIGNATION_RUNBOOK.md`; read-only checks show the account is the only active platform administrator and the owner table does not yet exist (migrations 0163–0168 not applied). Nothing executed | account named (Owner); runbook prepared; designation not performed, awaiting migration authorization |
 | MEDIA-D11 | Numeric limits: no new or increased limits introduced; none required by this block | approved (Owner); preserved |
-| MEDIA-D11b | Owner directive 2026-12-13: "one administrator and two delegates" (owner + max 2 active official-publishing delegations). Delegation cap ready to build (migration 0169); administrator cap of one conflicts with the two-approver path and is held for an Owner decision | requirement recorded; not implemented |
+| MEDIA-D11b | Owner directive 2026-12-13: "one administrator and two delegates"; Owner confirmed: cap delegates only (max 2 non-revoked official-publishing delegations, revocation frees a slot); administrator count NOT capped (would disable the two-approver path). Migration 0169 trigger + service error DELEGATION_LIMIT_REACHED + integration tests | implemented; tested locally (disposable PostgreSQL); CI pending; not merged; migration not applied to any shared database |
 | MEDIA-D12 | Release governance: no merge, shared migration, deployment or unapproved activation by the agent | approved (Owner); observed |
 | MEDIA-FINAL-01A | Business identity (logo, verified status, fallback, consistent identity on Feed, composer, eligibility) | implemented, tested (local); no migration |
 | MEDIA-FINAL-01B | Moderation experience (corrective-action guidance, appeal tracker) | implemented, tested (local) |
@@ -654,6 +659,10 @@ Owner instruction (2026-12-13, “Next”): independent first enforcement-safety
 ## I18N-LEGAL-01A/G — Footer and legacy legal route reconciliation
 
 Owner instruction (2026-12-13): continue unfinished post-deployment developments. Independent first slice: localize shared footer and legacy legal navigation via existing catalogue keys, distinguish English interim text from approved translations, route the existing Terms/Privacy/Cookie URLs to a published Legal Center replacement only when available, and prevent unsupported interface preview languages from being passed to the legal document API. Preserve English contractual wording, existing fallback URLs, legal approval/consent authority, jurisdiction and legal locale constraints. Regression cases authored for published replacement, absent replacement, API error and unsupported preview locale. Implementation committed; local test execution and hosted CI pending. No migration, translation publication, deployment, or language activation. Remaining: complete support localization, approved full legal document translations, language registry extension and end-to-end acceptance.
+
+## MEDIA-04C — customer post image management and recovery
+
+Owner directive (2026-12-13): continue grouped media development. Implement private session-owned media listing (up to 100 live images associated with own pending/published posts), preview, attach/replace/remove from My Posts using the existing per-post endpoints and moderation. Fix the partial-create journey: when a text post exists but the image fails, the composer shows the saved-post recovery message and links to My Posts instead of allowing a duplicate submit. All attachments remain post-scoped and replacement is reviewed anew; no cross-post reuse, storage key disclosure, new bucket, schema change, approval bypass or live activation. Added API route, integration and web action regression cases; execution and browser acceptance pending. Recovery copy translated in en/fr/es/ar; twelve preview-language drafts require translation review. Official attachments, video and publication scheduling remain open.
 
 ## MEDIA-04A — reusable business post images
 

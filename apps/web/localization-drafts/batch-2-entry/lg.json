@@ -1169,7 +1169,8 @@
               "recommendation": "Okuteesa ku kirungi",
               "loyalty_journey": "Olugendo mu nteekateeka y’obwesigwa"
             },
-            "mine": "Ebiwandiiko byange"
+            "mine": "Ebiwandiiko byange",
+            "imageFailedPostSaved": "Ekyowandiiko kyo kiterekeddwa, naye ekifaananyi tekisobodde kugattibwako. Ggulawo Ebyowandiiko byange ogezeeko okuddamu okugattako ekifaananyi."
           },
           "post": {
             "like": "Yagala",
