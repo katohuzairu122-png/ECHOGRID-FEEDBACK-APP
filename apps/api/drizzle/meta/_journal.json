@@ -1170,6 +1170,13 @@
       "when": 1797094132351,
       "tag": "0166_media_02f_business_post_category",
       "breakpoints": true
+    },
+    {
+      "idx": 167,
+      "version": "7",
+      "when": 1797094132352,
+      "tag": "0167_loyalty_account_reports",
+      "breakpoints": true
     }
   ]
 }

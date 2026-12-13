@@ -319,6 +319,8 @@ export interface Bindings {
   LOYALTY_REDEMPTION_SCHEDULE_ENABLED?: string | undefined;
   /** CCP-03: CRM customer directory. Exact "true" enables; default off. */
   CRM_DIRECTORY_ENABLED?: string | undefined;
+  /** LOY-CAM-01DE: disabled unless explicitly enabled after privacy and policy acceptance. */
+  LOYALTY_ACCOUNT_REPORTS_ENABLED?: string | undefined;
   /** CONT-04: RFM customer intelligence. Exact "true" enables; default off. Needs migration 0125. */
   CUSTOMER_INTELLIGENCE_ENABLED?: string | undefined;
   /** CONT-05: promotion preview routes (calculation only, no storage). Exact "true" enables; default off. */
