@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
   activeWorkspaceHref,
+  groupWorkspaceItems,
   WorkspaceNavigation,
   type WorkspaceNavItem,
 } from './workspace-navigation';
@@ -128,5 +129,36 @@ describe('shared workspace navigation', () => {
     expect(
       within(screen.getByRole('navigation', { name: 'Customer' })).getAllByRole('link'),
     ).toHaveLength(2);
+  });
+});
+
+
+describe('grouped business navigation', () => {
+  const groups = [
+    { id: 'loyalty', label: 'Customer operations', hrefs: ['/dashboard/loyalty/scan', '/dashboard/loyalty', '/dashboard/settings/team'] },
+    { id: 'admin', label: 'Configuration', hrefs: ['/dashboard/settings', '/dashboard/loyalty'] },
+    { id: 'empty', label: 'Unavailable group', hrefs: ['/dashboard/billing'] },
+  ];
+  it('groups only permitted items once and keeps unmapped destinations', () => {
+    const result = groupWorkspaceItems(items, groups);
+    expect(result.sections.map((g) => [g.id, g.items.map((item) => item.href)])).toEqual([
+      ['loyalty', ['/dashboard/loyalty/scan', '/dashboard/loyalty']],
+      ['admin', ['/dashboard/settings']],
+    ]);
+    expect(result.remaining.map((item) => item.href)).toEqual(['/dashboard', '/dashboard/feedback']);
+  });
+  it('uses the same groups on desktop and mobile without duplicating pinned links', async () => {
+    const { container } = render(<WorkspaceNavigation items={items} groups={groups}
+      home="/dashboard" label="Business" menuLabel="Menu" moreLabel="More"
+      primaryHrefs={['/dashboard/loyalty']} utilities={<button>Log out</button>} />);
+    const sidebar = within(container.querySelector('aside')!);
+    expect(sidebar.getByRole('region', { name: 'Customer operations' })).toBeInTheDocument();
+    expect(sidebar.getAllByRole('link', { name: 'Loyalty' })).toHaveLength(1);
+    await userEvent.setup().click(screen.getByRole('button', { name: 'More' }));
+    const menu = within(screen.getByRole('dialog'));
+    expect(menu.getByRole('link', { name: 'Scan' })).toHaveAttribute('aria-current', 'page');
+    expect(menu.queryByRole('link', { name: 'Loyalty' })).toBeNull();
+    expect(menu.queryByRole('region', { name: 'Unavailable group' })).toBeNull();
+    expect(menu.getByRole('button', { name: 'Log out' })).toBeInTheDocument();
   });
 });

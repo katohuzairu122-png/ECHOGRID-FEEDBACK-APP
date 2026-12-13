@@ -771,7 +771,8 @@
             "recommendation": "Recommendation",
             "loyalty_journey": "Loyalty journey"
           },
-          "mine": "My posts"
+          "mine": "My posts",
+          "imageFailedPostSaved": "Your post was saved, but the picture could not be attached. Open My posts to try the picture again."
         },
         "post": {
           "like": "Like",

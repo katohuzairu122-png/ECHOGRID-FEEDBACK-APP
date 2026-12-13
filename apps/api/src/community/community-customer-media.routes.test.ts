@@ -12,6 +12,7 @@ const ME = '11111111-1111-4111-8111-111111111111';
 const H = 'A'.repeat(22);
 function app(enabled: boolean) {
   const service = {
+    listOwn: vi.fn(async () => [{ postHandle: H, handle: H, state: 'pending' }]),
     upload: vi.fn(async () => ({ handle: H, state: 'pending' })), removeOwn: vi.fn(async () => ({ removed: true })),
     content: vi.fn(async () => ({ bytes: new Uint8Array([1, 2, 3]), contentType: 'image/png' })),
   };
@@ -28,7 +29,16 @@ describe('customer media routes', () => {
     const { a, service } = app(false);
     expect((await put(a, `/posts/${H}`, new Uint8Array([1]))).status).toBe(404);
     expect((await a.fetch(new Request(`https://t/m/${H}/content`), {} as never, {} as never)).status).toBe(404);
+    expect((await a.fetch(new Request('https://t/m/mine'), {} as never, {} as never)).status).toBe(404);
+    expect(service.listOwn).not.toHaveBeenCalled();
     expect(service.upload).not.toHaveBeenCalled();
+  });
+  it('lists only via the session customer, ignoring client identity parameters', async () => {
+    const { a, service } = app(true);
+    const response = await a.fetch(new Request('https://t/m/mine?customerId=other'), {} as never, {} as never);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    expect(service.listOwn).toHaveBeenCalledWith(ME);
   });
   it('uploads as the session customer and serves content with hardened headers', async () => {
     const { a, service } = app(true);

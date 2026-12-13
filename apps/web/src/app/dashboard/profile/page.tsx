@@ -27,10 +27,21 @@ export default async function BusinessProfilePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{t('subtitle')}</p>
-      </div>
+      <header className="rounded-2xl border border-neutral-200 bg-white p-5 sm:p-6">
+        <p className="text-xs font-medium text-neutral-500">{t('title')}</p>
+        <div className="mt-3 flex items-center gap-4">
+          <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-lg font-semibold text-brand-700">{Array.from(business.name.trim())[0]?.toLocaleUpperCase() ?? '—'}</span>
+          <div className="min-w-0">
+            <h1 className="break-words text-2xl font-semibold text-neutral-900">{business.name}</h1>
+            <p className="text-sm text-neutral-500">{t('subtitle')}</p>
+          </div>
+        </div>
+        <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-neutral-200 pt-4 text-sm sm:grid-cols-3">
+          <div><dt className="text-neutral-500">{t('language')}</dt><dd>{LOCALE_LABELS[business.defaultLocale]}</dd></div>
+          <div><dt className="text-neutral-500">{t('currency')}</dt><dd>{business.defaultCurrency}</dd></div>
+          <div><dt className="text-neutral-500">{t('timezone')}</dt><dd>{business.defaultTimezone}</dd></div>
+        </dl>
+      </header>
 
       <Card>
         <CardHeader>
@@ -48,16 +59,6 @@ export default async function BusinessProfilePage() {
               <div><dt className="text-neutral-500">{t('timezone')}</dt><dd>{business.defaultTimezone}</dd></div>
             </dl>
           )}
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('accountTitle')}</CardTitle>
-          <CardDescription>{t('accountDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ProfileForm user={user} />
         </CardContent>
       </Card>
 
@@ -88,6 +89,16 @@ export default async function BusinessProfilePage() {
           </CardContent>
         </Card>
       ) : null}
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('accountTitle')}</CardTitle>
+          <CardDescription>{t('accountDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ProfileForm user={user} />
+        </CardContent>
+      </Card>
 
       <p className="text-sm">
         <Link href="/dashboard/settings" className="underline underline-offset-4">

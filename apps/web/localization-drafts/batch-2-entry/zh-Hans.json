@@ -1169,7 +1169,8 @@
               "recommendation": "推荐",
               "loyalty_journey": "会员忠诚度历程"
             },
-            "mine": "我的帖子"
+            "mine": "我的帖子",
+            "imageFailedPostSaved": "你的帖子已保存，但无法附加图片。请打开我的帖子，再次尝试添加图片。"
           },
           "post": {
             "like": "点赞",

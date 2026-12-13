@@ -771,7 +771,8 @@
             "recommendation": "Recommandation",
             "loyalty_journey": "Parcours de fidélité"
           },
-          "mine": "Mes publications"
+          "mine": "Mes publications",
+          "imageFailedPostSaved": "Votre publication a été enregistrée, mais l’image n’a pas pu être jointe. Ouvrez Mes publications pour réessayer."
         },
         "post": {
           "like": "J’aime",

@@ -46,5 +46,5 @@ test('signup, create a business, create a branch, see it listed', async ({ page 
   await expect(page.getByRole('heading', { name: 'Main', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'QR codes', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
 });

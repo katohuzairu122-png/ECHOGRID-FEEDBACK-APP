@@ -26,6 +26,27 @@ export interface WorkspaceNavItem {
   hardNavigation?: boolean;
 }
 
+export interface WorkspaceNavGroup {
+  id: string;
+  label: string;
+  hrefs: string[];
+}
+
+/** Only group already-authorized items. Unmapped items remain accessible, and no route is duplicated. */
+export function groupWorkspaceItems(items: WorkspaceNavItem[], groups: WorkspaceNavGroup[]) {
+  const seen = new Set<string>();
+  const sections = groups.flatMap((group) => {
+    const members = group.hrefs.flatMap((href) => {
+      const item = items.find((entry) => entry.href === href);
+      if (!item || seen.has(href)) return [];
+      seen.add(href);
+      return [item];
+    });
+    return members.length ? [{ id: group.id, label: group.label, items: members }] : [];
+  });
+  return { sections, remaining: items.filter((item) => !seen.has(item.href)) };
+}
+
 export function activeWorkspaceHref(pathname: string, items: WorkspaceNavItem[]) {
   return items
     .filter((item) =>
@@ -83,6 +104,7 @@ export function WorkspaceNavigation({
   closeLabel = 'Close',
   primaryCount = 4,
   primaryHrefs,
+  groups,
   menuHeader,
   persistentDarkChrome = false,
   utilities,
@@ -96,6 +118,8 @@ export function WorkspaceNavigation({
   primaryCount?: number;
   /** Pins specific destinations to the mobile bar (in this order); the rest go to the Menu sheet. */
   primaryHrefs?: string[];
+  /** Optional presentation groups shared by desktop and mobile overflow. */
+  groups?: WorkspaceNavGroup[];
   menuHeader?: ReactNode;
   /** Use the existing dark foreground tokens where the navigation chrome stays dark in Day mode. */
   persistentDarkChrome?: boolean;
@@ -191,6 +215,22 @@ export function WorkspaceNavigation({
       );
     });
 
+  const groupedLinks = (subset: WorkspaceNavItem[], onNavigate?: () => void) => {
+    if (!groups?.length) return links(subset, onNavigate);
+    const { sections, remaining } = groupWorkspaceItems(subset, groups);
+    return (
+      <>
+        {sections.map((group) => (
+          <section key={group.id} className={styles.navGroup} aria-label={group.label}>
+            <h3 className={styles.navGroupLabel}>{group.label}</h3>
+            {links(group.items, onNavigate)}
+          </section>
+        ))}
+        {links(remaining, onNavigate)}
+      </>
+    );
+  };
+
   return (
     <>
       <aside className={styles.sidebar} {...chromeTheme}>
@@ -199,7 +239,7 @@ export function WorkspaceNavigation({
         </HomeLink>
         <p className={styles.workspaceLabel}>{label}</p>
         {menuHeader && <div className="mb-4 border-b border-neutral-200 pb-4">{menuHeader}</div>}
-        <nav aria-label={menuLabel}>{links(items)}</nav>
+        <nav aria-label={menuLabel}>{groupedLinks(items)}</nav>
         <div className={styles.utilities}>{utilities}</div>
       </aside>
       <header className={styles.mobileHeader} {...chromeTheme}>
@@ -256,7 +296,7 @@ export function WorkspaceNavigation({
               {menuHeader && (
                 <div className="mb-3 border-b border-neutral-200 pb-3">{menuHeader}</div>
               )}
-              {links(overflow, () => setOpen(false))}
+              {groupedLinks(overflow, () => setOpen(false))}
             </nav>
             <div className={styles.sheetUtilities}>{utilities}</div>
           </div>

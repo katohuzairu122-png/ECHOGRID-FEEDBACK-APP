@@ -48,6 +48,8 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer media (integration)', () =>
     const { handle } = await media.upload(c.owner, post, png(200, 200, [exif]), 'image/png');
     const row = (await q('SELECT storage_key, state FROM community_customer_media WHERE handle=$1', [handle]))[0];
     expect(row.state).toBe('pending');
+    expect(await media.listOwn(c.owner)).toEqual(expect.arrayContaining([{ postHandle: post, handle, state: 'pending' }]));
+    expect(await media.listOwn(c.reader)).toEqual([]);
     expect(row.storage_key.startsWith(`cm-${c.owner}/`)).toBe(true);
     const stored = await store.get({ businessId: `cm-${c.owner}`, assetId: row.storage_key.split('/')[1] });
     expect(new TextDecoder('latin1').decode(stored!.bytes)).not.toContain('GPS');
@@ -58,6 +60,8 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer media (integration)', () =>
     expect((await media.moderatorContent(handle)).bytes.byteLength).toBeGreaterThan(0);
     expect(JSON.stringify(queued)).not.toMatch(/owner|customer|email|phone/i);
     await media.decide(moderator, queued.media_id, { approve: true });
+    expect(await media.listOwn(c.owner)).toEqual(expect.arrayContaining([{ postHandle: post, handle, state: 'approved' }]));
+    expect(await media.listOwn(c.reader)).toEqual([]);
     expect((await feedItem(c.reader, tag))?.mediaHandle).toBe(handle);
     expect((await media.content(c.reader, handle)).bytes.byteLength).toBeGreaterThan(0);
     await expect(media.decide(moderator, queued.media_id, { approve: true })).rejects.toMatchObject({ code: 'COMMUNITY_NOT_FOUND' });
