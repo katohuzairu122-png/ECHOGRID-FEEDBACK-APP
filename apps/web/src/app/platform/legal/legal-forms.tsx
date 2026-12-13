@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import { LegalTextBlocks } from '@/components/legal-center/legal-text-blocks';
 import { parseLegalText } from '@/lib/legal/legal-center';
@@ -33,27 +34,29 @@ const LanguageOptions = () => <>{LEGAL_ADMIN_LOCALES.map((l) => <option key={l} 
 
 /** Starts a new draft for one fixed document, language and jurisdiction. Nothing is published by creating a draft. */
 export function CreateDraftForm({ slug, documentTitle }: Readonly<{ slug: string; documentTitle: string }>) {
+  const ui = useTranslations('platform.legalAdmin');
   const [state, action, pending] = useActionState(createDraftAction, {});
   return (
     <form action={action} className="space-y-4" aria-label={`Create a draft of ${documentTitle}`}>
       <input type="hidden" name="slug" value={slug} />
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className={labelCls}>Language<select name="locale" defaultValue="en" className={control}><LanguageOptions /></select></label>
-        <label className={labelCls}>Jurisdiction<input name="jurisdiction" defaultValue="GLOBAL" maxLength={6} className={control} aria-describedby="jur-help" />
+        <label className={labelCls}>{ui('language')}<select name="locale" defaultValue="en" className={control}><LanguageOptions /></select></label>
+        <label className={labelCls}>{ui('jurisdiction')}<input name="jurisdiction" defaultValue="GLOBAL" maxLength={6} className={control} aria-describedby="jur-help" />
           <span id="jur-help" className="mt-1 block text-xs text-neutral-600">GLOBAL or a region code such as GB, US-CA.</span></label>
-        <label className={labelCls}>Governing language<select name="governingLocale" defaultValue="en" className={control}><option value="">Not set</option><LanguageOptions /></select></label>
+        <label className={labelCls}>{ui('governingLanguage')}<select name="governingLocale" defaultValue="en" className={control}><option value="">{ui('notSet')}</option><LanguageOptions /></select></label>
       </div>
-      <label className={labelCls}>Title<input name="title" required maxLength={200} className={control} /></label>
-      <label className={labelCls}>Legal text (plain text)<textarea name="body" required rows={8} maxLength={LEGAL_MAX_BODY_CHARS} className={`${control} font-mono`} />
+      <label className={labelCls}>{ui('title')}<input name="title" required maxLength={200} className={control} /></label>
+      <label className={labelCls}>{ui('plainText')}<textarea name="body" required rows={8} maxLength={LEGAL_MAX_BODY_CHARS} className={`${control} font-mono`} />
         <span className="mt-1 block text-xs text-neutral-600"># Heading, ## Subheading, - list item; blank line between paragraphs. HTML is never interpreted.</span></label>
       <Status state={state} />
-      <Button type="submit" disabled={pending}>{pending ? 'Creating…' : 'Create draft'}</Button>
+      <Button type="submit" disabled={pending}>{pending ? ui('creating') : ui('createDraft')}</Button>
     </form>
   );
 }
 
 /** Editor + live preview for the author's draft, with validation messages and unsaved-change protection. */
 export function DraftEditor({ version }: Readonly<{ version: LegalAdminVersion }>) {
+  const ui = useTranslations('platform.legalAdmin');
   const [state, action, pending] = useActionState(saveDraftAction, {});
   const saved = useMemo(() => ({ title: version.title, body: version.body, governing: version.governingLocale ?? '' }), [version.title, version.body, version.governingLocale]);
   const [title, setTitle] = useState(saved.title);
@@ -72,7 +75,7 @@ export function DraftEditor({ version }: Readonly<{ version: LegalAdminVersion }
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form action={action} className="space-y-4" aria-label="Edit draft">
+      <form action={action} className="space-y-4" aria-label={ui('editDraft')}>
         <input type="hidden" name="id" value={version.id} />
         <dl className="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
           <div className="flex gap-2"><dt className="font-medium text-neutral-600">Version:</dt><dd>{version.versionNo}</dd></div>
@@ -80,27 +83,27 @@ export function DraftEditor({ version }: Readonly<{ version: LegalAdminVersion }
           <div className="flex gap-2"><dt className="font-medium text-neutral-600">Jurisdiction:</dt><dd>{version.jurisdiction}</dd></div>
           <div className="flex gap-2"><dt className="font-medium text-neutral-600">Effective date:</dt><dd>Set at publication</dd></div>
         </dl>
-        <label className={labelCls}>Title<input name="title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} className={control} /></label>
-        <label className={labelCls}>Governing language
-          <select name="governingLocale" value={governing} onChange={(e) => setGoverning(e.target.value)} className={control}><option value="">Not set</option><LanguageOptions /></select></label>
-        <label className={labelCls}>Legal text (plain text)
+        <label className={labelCls}>{ui('title')}<input name="title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} className={control} /></label>
+        <label className={labelCls}>{ui('governingLanguage')}
+          <select name="governingLocale" value={governing} onChange={(e) => setGoverning(e.target.value)} className={control}><option value="">{ui('notSet')}</option><LanguageOptions /></select></label>
+        <label className={labelCls}>{ui('plainText')}
           <textarea name="body" value={body} onChange={(e) => setBody(e.target.value)} rows={18} className={`${control} font-mono`} dir={version.locale === 'ar' ? 'rtl' : 'ltr'} lang={version.locale} /></label>
         <p className="text-xs text-neutral-600">{body.length.toLocaleString('en-US')} / {LEGAL_MAX_BODY_CHARS.toLocaleString('en-US')} characters</p>
         {problems.length > 0 ? <ul role="alert" className="list-disc ps-8 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900">{problems.map((p) => <li key={p}>{p}</li>)}</ul> : null}
         <p className="text-xs text-neutral-600">Last saved {version.updatedAt.replace('T', ' ').slice(0, 19)} UTC</p>
-        {dirty ? <p role="status" className="rounded-md border border-amber-400 bg-amber-50 p-2 text-sm font-medium text-amber-900">You have unsaved changes.</p> : null}
+        {dirty ? <p role="status" className="rounded-md border border-amber-400 bg-amber-50 p-2 text-sm font-medium text-amber-900">{ui('unsaved')}</p> : null}
         <Status state={state} />
-        <Button type="submit" disabled={pending || problems.length > 0 || !dirty}>{pending ? 'Saving…' : 'Save draft'}</Button>
+        <Button type="submit" disabled={pending || problems.length > 0 || !dirty}>{pending ? ui('saving') : ui('saveDraft')}</Button>
       </form>
       <section aria-labelledby="preview-title" className="space-y-3">
-        <h2 id="preview-title" className="text-base font-semibold text-neutral-950">Draft preview</h2>
+        <h2 id="preview-title" className="text-base font-semibold text-neutral-950">{ui('preview')}</h2>
         <p role="note" className="rounded-md border-2 border-amber-500 bg-amber-50 p-3 text-sm font-semibold text-amber-900">
           UNPUBLISHED DRAFT — not visible to the public and not legally effective. Not reviewed by independent legal counsel.
         </p>
         <article className="rounded-xl border border-dashed border-neutral-400 bg-white p-4 sm:p-5">
-          <h3 className="text-xl font-bold text-neutral-950">{title || 'Untitled'}</h3>
+          <h3 className="text-xl font-bold text-neutral-950">{title || ui('untitled')}</h3>
           <div lang={version.locale} dir={version.locale === 'ar' ? 'rtl' : 'ltr'} className="mt-4 max-w-[72ch] space-y-4 text-base leading-7 text-neutral-800">
-            {body.trim() ? <LegalTextBlocks blocks={blocks} /> : <p className="text-neutral-600">Nothing to preview yet.</p>}
+            {body.trim() ? <LegalTextBlocks blocks={blocks} /> : <p className="text-neutral-600">{ui('previewEmpty')}</p>}
           </div>
         </article>
       </section>

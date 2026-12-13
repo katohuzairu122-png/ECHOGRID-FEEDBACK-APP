@@ -4,6 +4,8 @@ import { cookies } from 'next/headers';
 import { customerLanguageSchema, localeSchema, type Locale } from '@echo-grid-feedback/shared-types';
 import { API_BASE_URL, parseEnvelope } from './api-client';
 import { getCustomerToken } from './customer-session';
+import { readLocalPreviewLocale } from '@/i18n/local-preview';
+import type { RuntimeLocale } from '@/i18n/runtime-locales';
 import { LOCALE_COOKIE } from './locale-cookie';
 
 /**
@@ -37,6 +39,6 @@ async function readCookieLocale(): Promise<Locale | null> {
  * the business default and finally DEFAULT_LOCALE. Memoized per request
  * (request.ts and the nested layouts all ask).
  */
-export const getLocaleOverride = cache(async (): Promise<Locale | null> => {
-  return (await fetchSavedLocale()) ?? (await readCookieLocale());
+export const getLocaleOverride = cache(async (): Promise<RuntimeLocale | null> => {
+  return (await readLocalPreviewLocale()) ?? (await fetchSavedLocale()) ?? (await readCookieLocale());
 });

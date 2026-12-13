@@ -1,7 +1,7 @@
-// v2 (CX-16/24): the offline page gained a dark variant; the activate step deletes every other cache name, so installed apps
-// replace the old page on their next update without reinstalling. Only the offline page is ever cached here.
-// BRAND-01A: the changed fallback also triggers the existing install lifecycle to refresh that same cache.
-const CACHE_NAME = 'echo-grid-shell-v2';
+// The version bump updates existing installations in place. Only the static
+// offline page is cached; similarly named third-party caches are untouched.
+const CACHE_NAME = 'echo-grid-shell-v3';
+const OLD_OFFLINE_SHELL_CACHES = new Set(['echo-grid-shell-v0', 'echo-grid-shell-v1', 'echo-grid-shell-v2']);
 // Cloudflare's static-asset serving 307-redirects this to the extension-
 // less /offline in production (its default html_handling behavior) -- kept
 // as /offline.html anyway since that's the one path that resolves in both
@@ -20,7 +20,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => OLD_OFFLINE_SHELL_CACHES.has(key)).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -48,8 +48,32 @@ font:16px/1.5 system-ui,sans-serif;color:#1f2937;background:#f9fafb;padding:24px
 main{text-align:center;max-width:32rem}h1{font-size:1.25rem;margin:0 0 .5rem}
 p{margin:0;color:#6b7280}
 @media (prefers-color-scheme:dark){body{color:#eef7fb;background:#031824}p{color:#a3bfcd}}</style></head>
-<body><main><h1>You're offline</h1>
-<p>Reconnect to use Tentaship.</p></main></body></html>`;
+<body><main><h1 data-offline-heading>You're offline</h1>
+<p data-offline-message>Tentaship needs a connection. Reconnect and try again.</p></main>
+<!-- BEGIN GENERATED OFFLINE LANGUAGE -->
+<script data-tentaship-offline-language>
+(() => {
+  const messages = {"en":["ltr","You're offline","Tentaship needs a connection. Reconnect and try again.","Retry"],"es":["ltr","Sin conexión","Tentaship necesita conexión. Vuelve a conectarte e inténtalo de nuevo.","Reintentar"],"fr":["ltr","Vous êtes hors ligne","Tentaship a besoin d’une connexion. Reconnectez-vous, puis réessayez.","Réessayer"],"ar":["rtl","أنت غير متصل بالإنترنت","يحتاج Tentaship إلى اتصال بالإنترنت. أعد الاتصال وحاول مرة أخرى.","إعادة المحاولة"]};
+  let candidate;
+  try {
+    const preference = document.cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith("ff_locale="));
+    candidate = preference?.slice("ff_locale=".length);
+  } catch {
+    // Storage may be blocked. Leave a usable English shell.
+  }
+  const locale = Object.prototype.hasOwnProperty.call(messages, candidate) ? candidate : 'en';
+  const [direction, heading, description, retry] = messages[locale];
+  document.documentElement.lang = locale;
+  document.documentElement.dir = direction;
+  document.title = heading + ' · Tentaship';
+  for (const [name, text] of [['heading', heading], ['message', description], ['retry', retry]]) {
+    const node = document.querySelector('[data-offline-' + name + ']');
+    if (node) node.textContent = text;
+  }
+})();
+</script>
+<!-- END GENERATED OFFLINE LANGUAGE -->
+</body></html>`;
 
 self.addEventListener('fetch', (event) => {
   if (event.request.mode !== 'navigate') return;
@@ -59,8 +83,14 @@ self.addEventListener('fetch', (event) => {
       // Scoped to this worker's own cache rather than caches.match()'s
       // all-caches search, so a stale shell left by an older CACHE_NAME can
       // never be what gets served here.
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(OFFLINE_URL);
+      let cached;
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        cached = await cache.match(OFFLINE_URL);
+      } catch {
+        // CacheStorage can fail entirely under storage restrictions. The
+        // inline shell still works and reads only the existing locale choice.
+      }
 
       // The `??` is the whole point of this handler's shape. A cache miss
       // resolves undefined, and respondWith(undefined) is a TypeError, which

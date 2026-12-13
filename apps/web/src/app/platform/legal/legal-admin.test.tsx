@@ -3,6 +3,9 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ApiError } from '@/lib/api-error';
 import { renderWithIntl } from '@/test-utils';
+import { NextIntlClientProvider } from 'next-intl';
+import arPlatform from '../../../../messages/ar/platform.json';
+import frPlatform from '../../../../messages/fr/platform.json';
 
 const mocks = vi.hoisted(() => ({
   api: vi.fn(), user: vi.fn(), revalidate: vi.fn(),
@@ -15,12 +18,13 @@ vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidate }));
 vi.mock('next/navigation', () => ({ notFound: mocks.notFound, redirect: mocks.redirect, useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('next-intl/server', async () => {
   const en = (await import('../../../../messages/en/legal.json')).default as { docs: Record<string, string> };
-  return { getTranslations: async () => (key: string) => (key.startsWith('docs.') ? en.docs[key.slice(5)] : en.docs[key] ?? key) };
+  const platform = (await import('../../../../messages/en/platform.json')).default;
+  return { getTranslations: async (namespace: string) => (key: string) => (namespace === 'platform.legalAdmin' ? platform.legalAdmin[key as keyof typeof platform.legalAdmin] : en.docs[key] ?? key) };
 });
 
 import LegalAdministrationPage from './page';
 import { approveAction, createDraftAction, publishAction, returnAction, saveDraftAction, submitAction, translationStatusAction } from './actions';
-import { ApprovePanel, DraftEditor, PublishPanel } from './legal-forms';
+import { ApprovePanel, CreateDraftForm, DraftEditor, PublishPanel } from './legal-forms';
 
 const ID = '12345678-1234-1234-1234-123456789abc';
 const admin = { id: 'u-admin', platformRole: 'admin', impersonatedBy: null };
@@ -100,6 +104,19 @@ describe('server actions validate, then defer to the API', () => {
 });
 
 describe('editor, approval and publication panels', () => {
+  it.each([['ar', arPlatform, 'اللغة', 'إنشاء مسودة'], ['fr', frPlatform, 'Langue', 'Créer un brouillon']] as const)(
+    'localizes administrative draft controls in %s without changing document languages',
+    (locale, platform, languageLabel, createLabel) => {
+      render(<NextIntlClientProvider locale={locale} messages={{ platform }} timeZone="UTC">
+        <CreateDraftForm slug="terms-of-service" documentTitle="Fixture" />
+      </NextIntlClientProvider>);
+      const language = screen.getByLabelText(languageLabel) as HTMLSelectElement;
+      expect(Array.from(language.options, (o) => o.value)).toEqual(['en', 'fr', 'es', 'ar']);
+      expect(language.value).toBe('en');
+      expect(screen.getByRole('button', { name: createLabel })).toBeTruthy();
+    },
+  );
+
   it('previews the draft as unpublished, as plain text, with validation and unsaved-change protection', async () => {
     const user = userEvent.setup();
     renderWithIntl(<DraftEditor version={version()} />);

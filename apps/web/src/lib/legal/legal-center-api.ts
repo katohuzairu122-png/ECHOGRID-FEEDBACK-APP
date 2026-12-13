@@ -1,4 +1,5 @@
 import 'server-only';
+import { isDraftLocale } from '@/i18n/runtime-locales';
 import { ApiError } from '@/lib/api-error';
 import { publicApiFetch } from '@/lib/public-api-client';
 import {
@@ -20,6 +21,11 @@ export const loadLegalIndex = () => read<PublicLegalListEntry[]>('/public/legal'
 
 export async function loadPublishedSelection(slug: string, locale: string, jurisdiction: string): Promise<Loaded<LegalSelection>> {
   const q = (l: string) => `/public/legal/${slug}?locale=${encodeURIComponent(l)}&jurisdiction=${encodeURIComponent(jurisdiction)}`;
+  // A local interface draft never requests an unapproved document locale.
+  if (isDraftLocale(locale)) {
+    const en = await read<{ published: PublicLegalVersion | null }>(q('en'));
+    return en.state === 'error' ? en : { state: 'ok', value: selectPublishedVersion(locale, null, en.value.published) };
+  }
   const requested = await read<{ published: PublicLegalVersion | null }>(q(locale));
   if (requested.state === 'error') return requested;
   let governing: PublicLegalVersion | null = null;
