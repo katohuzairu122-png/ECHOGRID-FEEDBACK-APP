@@ -13,7 +13,7 @@ import { rateLimitByCustomer } from '../middleware/rate-limit';
 import { AppError } from '../lib/errors';
 import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
-import { ticketInput, transitionInput, submitSupportTicket, ownSupportTicket, listSupportQueue, advanceSupportTicket } from './support.service';
+import { ticketInput, transitionInput, submitSupportTicket, ownSupportTicket, listSupportQueue, advanceSupportTicket, listOwnSupportTickets, ownSupportHistory } from './support.service';
 
 export function supportEnabled(env: Pick<Bindings, 'ENVIRONMENT' | 'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'>): boolean {
   return env.ENVIRONMENT === 'development' && env.GOV_ENG_SUPPORT_SYNTHETIC_ENABLED === 'true';
@@ -43,6 +43,8 @@ customerSupportRoutes.post('/cases', async (c) => {
   return ok(c, await useDb(c, (db) => submitSupportTicket(db,{ kind:'customer', id:c.get('customerId') },body)), 201);
 });
 customerSupportRoutes.get('/cases/:id', async (c) => ok(c,await useDb(c,(db)=>ownSupportTicket(db,{kind:'customer',id:c.get('customerId')},caseId(c.req.param('id'))))));
+customerSupportRoutes.get('/cases', async (c) => ok(c, await useDb(c, (db) => listOwnSupportTickets(db, {kind:'customer',id:c.get('customerId')}))));
+customerSupportRoutes.get('/cases/:id/history', async (c) => ok(c, await useDb(c, (db) => ownSupportHistory(db, {kind:'customer',id:c.get('customerId')},caseId(c.req.param('id'))))));
 export const businessSupportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables }>();
 businessSupportRoutes.use('*', gate, authenticate, noImpersonation, resolveTenantContext, requireBusinessWideAccess);
 businessSupportRoutes.post('/cases', async (c) => {
@@ -51,12 +53,14 @@ businessSupportRoutes.post('/cases', async (c) => {
   return ok(c,await useDb(c,(db)=>submitSupportTicket(db,{kind:'business',id:c.get('userId')},{...body,businessId:c.get('businessId')})),201);
 });
 businessSupportRoutes.get('/cases/:id',async(c)=>ok(c,await useDb(c,(db)=>ownSupportTicket(db,{kind:'business',id:c.get('userId')},caseId(c.req.param('id')),c.get('businessId')))));
+businessSupportRoutes.get('/cases', async(c)=>ok(c,await useDb(c,(db)=>listOwnSupportTickets(db,{kind:'business',id:c.get('userId')},c.get('businessId')))));
+businessSupportRoutes.get('/cases/:id/history',async(c)=>ok(c,await useDb(c,(db)=>ownSupportHistory(db,{kind:'business',id:c.get('userId')},caseId(c.req.param('id')),c.get('businessId')))));
 export const platformSupportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables }>();
 platformSupportRoutes.use('*',gate,authenticate,requirePlatformRole(['admin']));
 platformSupportRoutes.get('/cases',async(c)=>ok(c,await useDb(c,(db)=>listSupportQueue(db,c.get('userId')))));
 platformSupportRoutes.post('/cases/:id/transition',async(c)=>{
   const body=await parseJsonBody(c.req.raw,transitionInput);
-  const result=await useDb(c,(db)=>advanceSupportTicket(db,c.get('userId'),caseId(c.req.param('id')),body.next));
+  const result=await useDb(c,(db)=>advanceSupportTicket(db,c.get('userId'),caseId(c.req.param('id')),body.next,body.expectedRevision));
   c.set('auditAlreadyRecorded',true);
   return ok(c,result);
 });

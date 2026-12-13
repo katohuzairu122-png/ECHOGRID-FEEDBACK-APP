@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ticketInput, canTransition, incidentProjection } from './support.service';
+import { ticketInput, canTransition, incidentProjection, transitionInput } from './support.service';
 import { supportEnabled } from './support.routes';
 const id = '123e4567-e89b-42d3-a456-426614174000';
 describe('GOV-ENG-08 synthetic support contract',()=>{
@@ -12,6 +12,12 @@ describe('GOV-ENG-08 synthetic support contract',()=>{
   it('allows only defined forward transitions',()=>{
     for(const [from,to] of [['open','triaged'],['triaged','escalated'],['triaged','resolved'],['escalated','resolved']] as const) expect(canTransition(from,to)).toBe(true);
     for(const [from,to] of [['open','resolved'],['resolved','open'],['escalated','triaged'],['open','open'],['unknown','triaged']] as const) expect(canTransition(from,to)).toBe(false);
+  });
+  it('requires a bounded expected revision and rejects client identity overrides',()=>{
+    expect(transitionInput.safeParse({next:'triaged',expectedRevision:0}).success).toBe(true);
+    for (const input of [{next:'triaged'},{next:'triaged',expectedRevision:-1},{next:'triaged',expectedRevision:4},{next:'triaged',expectedRevision:0.5},{next:'triaged',expectedRevision:0,actorId:id}]) {
+      expect(transitionInput.safeParse(input).success).toBe(false);
+    }
   });
   it('projects only case metadata and explicitly unverified trace reference',()=>{
     const input={id,category:'technical_issue',status:'escalated',traceId:id,actorId:'private',businessId:'private'};
