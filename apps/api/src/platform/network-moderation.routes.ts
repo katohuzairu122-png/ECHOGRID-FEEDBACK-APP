@@ -21,6 +21,7 @@ import { requireNetworkPlatformPermission } from './network-permissions';
 import { networkAuthorityGuard, resolveNetworkAuthority, DELEGABLE_SCOPES, type AuthorityResolver, type NetworkAuthority } from './network-authority';
 import { NetworkPublishingAccessService } from '../network/network-publishing-access.service';
 import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
+import { preflightOfficialMedia } from '../network/official-media-preflight';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables & { networkAuthority: NetworkAuthority } };
@@ -172,6 +173,13 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     } finally {
       release();
     }
+  });
+
+  // MEDIA-04B/D preflight only: ordinary authoring permission, no storage or publication side effect.
+  routes.post('/media/preflight', needs('network:author'), async (c) => {
+    if (c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, await preflightOfficialMedia(c.req.raw));
   });
 
   routes.post('/posts', needs('network:author'), async (c) => {
