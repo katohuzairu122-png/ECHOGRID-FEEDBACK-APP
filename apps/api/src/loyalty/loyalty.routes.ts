@@ -30,6 +30,7 @@ import { LoyaltyAccountService } from './loyalty-account.service';
 import { listTemplates } from './templates/programme-templates';
 import { LoyaltyTierService } from './loyalty-tier.service';
 import { LoyaltyRewardService } from './loyalty-reward.service';
+import { businessAccountRewards } from './customer-reward-wallet.service';
 import { LoyaltyRedemptionService } from './loyalty-redemption.service';
 import { NotificationService } from '../notifications/notification.service';
 import { syncRewardNotifications } from './reward-notifications.service';
@@ -183,6 +184,14 @@ loyaltyRoutes.get('/accounts/:id/workspace', requirePermission('loyalty:accounts
       customerName: customer?.fullName ?? null,
     });
   });
+});
+
+// LOY-CAM-01B: read-only reward preview, no reservation or redemption credential.
+loyaltyRoutes.get('/accounts/:id/rewards', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const id = z.uuid().safeParse(c.req.param('id'));
+  if (!id.success) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, async (db) => ok(c, await businessAccountRewards(db, c.get('businessId'), id.data, redemptionSchedulingEnabled(c.env))));
 });
 
 loyaltyRoutes.get('/accounts/:id/transactions', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
