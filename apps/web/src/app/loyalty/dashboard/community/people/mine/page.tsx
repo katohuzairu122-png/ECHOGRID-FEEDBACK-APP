@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { getOwnPosts, getOwnProfile } from '@/lib/community-social';
-import { WithdrawPostButton } from '../social-forms';
+import { getOwnPosts, getOwnProfile, getOwnPostMedia } from '@/lib/community-social';
+import { WithdrawPostButton, OwnPostImageControls } from '../social-forms';
+import { RichContent } from '@/components/rich-content/rich-content';
 import styles from '../social.module.css';
 
 const KNOWN = new Set(['pending', 'published', 'rejected', 'removed']);
@@ -10,10 +11,12 @@ const KNOWN = new Set(['pending', 'published', 'rejected', 'removed']);
 export default async function MyPostsPage() {
   const profile = await getOwnProfile();
   if (profile.status === 'off') notFound();
-  const [t, posts] = await Promise.all([getTranslations('loyalty.customer.community.social'), getOwnPosts()]);
+  const [t, posts, media] = await Promise.all([getTranslations('loyalty.customer.community.social'), getOwnPosts(), getOwnPostMedia()]);
+  const pictures = media.status === 'ready' ? new Map(media.data.map((m) => [m.postHandle, m])) : new Map();
   return (
     <section className={styles.stack} aria-labelledby="mine-title">
       <header><h1 id="mine-title">{t('mine.title')}</h1><p>{t('mine.description')}</p></header>
+      {media.status === 'unavailable' ? <p role="status" className={styles.muted}>{t('errors.unavailable')}</p> : null}
       {posts.status !== 'ready' ? <p role="status" className={styles.muted}>{t('mine.error')}</p>
         : posts.data.length === 0 ? <p className={styles.muted}>{t('mine.empty')}</p>
         : (
@@ -21,7 +24,8 @@ export default async function MyPostsPage() {
             {posts.data.map((p) => (
               <li key={p.handle} className={styles.panel}>
                 <p className={styles.muted} data-testid="my-post-state">{KNOWN.has(p.state) ? t(`mine.states.${p.state}`) : p.state}</p>
-                <p>{p.body}</p>
+                <RichContent body={p.body} />
+                {(p.state === 'pending' || p.state === 'published') && media.status === 'ready' ? <OwnPostImageControls handle={p.handle} media={pictures.get(p.handle)} /> : null}
                 {p.state === 'pending' || p.state === 'published' ? <WithdrawPostButton handle={p.handle} /> : null}
               </li>
             ))}
