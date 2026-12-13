@@ -5,6 +5,7 @@ import LoadingSavedDrafts from './loading';
 import SavedDraftsPage from './page';
 
 const mocks = vi.hoisted(() => ({
+  locale: 'en',
   api: vi.fn(),
   refresh: vi.fn(),
   user: vi.fn(),
@@ -13,6 +14,7 @@ const mocks = vi.hoisted(() => ({
     throw new Error('NOT_FOUND');
   }),
 }));
+vi.mock('next-intl/server', async () => (await import('../test-locale')).moderationIntl(() => mocks.locale));
 vi.mock('@/lib/api-client', async () => ({
   ...(await import('@/lib/api-error')),
   apiFetch: mocks.api,

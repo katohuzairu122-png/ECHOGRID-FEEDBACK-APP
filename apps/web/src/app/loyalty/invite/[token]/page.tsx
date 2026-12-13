@@ -1,3 +1,4 @@
+import { canPreviewLanguages } from '@/i18n/local-preview';
 import { notFound, redirect } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { resolveSupportedLocale, type AssistedInvitePreviewDto } from '@echo-grid-feedback/shared-types';
@@ -41,8 +42,8 @@ export default async function LoyaltyInvitePage({ params }: { params: Promise<{ 
 
   // LEGAL-CENTER-01E: the programme disclosure for a joinable invitation; null (and the screen unchanged) while the API gate is off.
   const disclosure = preview?.status === 'ready' ? await loadJoinDisclosure({ inviteToken: token }, `/loyalty/invite/${token}`) : null;
-  const locale = resolveSupportedLocale(await getLocaleOverride());
-  const messages = await loadMessages(locale);
+  const locale = (await getLocaleOverride()) ?? resolveSupportedLocale(null);
+  const messages = await loadMessages(locale, await canPreviewLanguages());
   return (
     <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
       <div className="mx-auto flex w-full max-w-2xl justify-end px-4 pt-4">

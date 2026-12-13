@@ -60,8 +60,31 @@
         <line x1="14" y1="8" x2="10" y2="14" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.7" />
       </svg>
     </div>
-    <h1>You're offline</h1>
-    <p>Tentaship needs a connection to load your dashboard. Reconnect and try again.</p>
-    <button onclick="location.reload()">Retry</button>
+    <h1 data-offline-heading>You're offline</h1>
+    <p data-offline-message>Tentaship needs a connection. Reconnect and try again.</p>
+    <button data-offline-retry onclick="location.reload()">Retry</button>
+<!-- BEGIN GENERATED OFFLINE LANGUAGE -->
+<script data-tentaship-offline-language>
+(() => {
+  const messages = {"en":["ltr","You're offline","Tentaship needs a connection. Reconnect and try again.","Retry"],"es":["ltr","Sin conexión","Tentaship necesita conexión. Vuelve a conectarte e inténtalo de nuevo.","Reintentar"],"fr":["ltr","Vous êtes hors ligne","Tentaship a besoin d’une connexion. Reconnectez-vous, puis réessayez.","Réessayer"],"ar":["rtl","أنت غير متصل بالإنترنت","يحتاج Tentaship إلى اتصال بالإنترنت. أعد الاتصال وحاول مرة أخرى.","إعادة المحاولة"]};
+  let candidate;
+  try {
+    const preference = document.cookie.split(';').map((part) => part.trim()).find((part) => part.startsWith("ff_locale="));
+    candidate = preference?.slice("ff_locale=".length);
+  } catch {
+    // Storage may be blocked. Leave a usable English shell.
+  }
+  const locale = Object.prototype.hasOwnProperty.call(messages, candidate) ? candidate : 'en';
+  const [direction, heading, description, retry] = messages[locale];
+  document.documentElement.lang = locale;
+  document.documentElement.dir = direction;
+  document.title = heading + ' · Tentaship';
+  for (const [name, text] of [['heading', heading], ['message', description], ['retry', retry]]) {
+    const node = document.querySelector('[data-offline-' + name + ']');
+    if (node) node.textContent = text;
+  }
+})();
+</script>
+<!-- END GENERATED OFFLINE LANGUAGE -->
   </body>
 </html>

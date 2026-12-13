@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -42,6 +43,7 @@ export function NoticeList({ notices, now, dates }: { notices: BusinessNotice[];
   const t = useTranslations('businessCommunity.moderation');
   const tAppeal = useTranslations('businessCommunity.moderation.appeal');
   const tReasons = useTranslations('businessCommunity.posts.reasons');
+  const tm = useTranslations('loyalty.richEditor.moderation');
   const [openId, setOpenId] = useState<string | null>(null);
   return (
     <ul className="space-y-3" aria-label={t('title')} data-testid="community-notices">
@@ -60,6 +62,20 @@ export function NoticeList({ notices, now, dates }: { notices: BusinessNotice[];
               {rule ? <div><dt className="inline font-medium">{t('fields.rule')}: </dt><dd className="inline">{rule}</dd></div> : null}
               <div><dt className="inline font-medium">{t('fields.statement')}: </dt><dd className="inline">{t(`effects.${effect}`)} {n.automatedChecksContributed ? t('fields.automatedYes') : t('fields.automatedNo')}</dd></div>
             </dl>
+            {/* MEDIA-FINAL-01B (MEDIA-D5): what the business can do next, per decision. Guidance only: nothing here reinstates anything or overrides a restriction. */}
+            <div className="mt-2 rounded-md bg-neutral-50 p-2" data-testid="notice-guidance">
+              <p className="font-medium">{tm('nextTitle')}</p>
+              <p>{tm(`next.${effect}`)}</p>
+              {n.postHandle && (effect === 'revision_rejected' || effect === 'post_removed') ? <Link href={`/dashboard/community/posts#post-${n.postHandle}`} className="mt-1 inline-block font-medium underline underline-offset-4">{tm('viewPost')}</Link> : null}
+            </div>
+            {/* The appeal's progress: decision, then appeal received, then the final decision. Derived only from what the server returned. */}
+            {view !== 'none' ? (
+              <ol className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs" aria-label={tm('trackLabel')} data-testid="appeal-track" data-step={view === 'decided' ? 'final' : view === 'pending' ? 'appeal' : 'decision'}>
+                <li className="font-medium">{tm('stepDecision')}</li>
+                <li className={view === 'pending' || view === 'decided' ? 'font-medium' : 'text-neutral-500'} aria-current={view === 'pending' ? 'step' : undefined}>{tm('stepAppeal')}</li>
+                <li className={view === 'decided' ? 'font-medium' : 'text-neutral-500'} aria-current={view === 'decided' ? 'step' : undefined}>{tm('stepFinal')}</li>
+              </ol>
+            ) : null}
             <div className="mt-2" data-testid="notice-appeal">
               {view === 'decided' && n.appealOutcome ? <p role="status">{tAppeal(n.appealOutcome)}</p> : null}
               {view === 'pending' ? <p role="status">{tAppeal('pending')}</p> : null}

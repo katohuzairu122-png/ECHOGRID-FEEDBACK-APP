@@ -1,4 +1,17 @@
 {
+  "formWorkspace": {
+    "title": "Formulaires de retour",
+    "description": "Publiez des ensembles de questions fixes et associez-les aux codes QR des points de vente.",
+    "newVersion": "Créer une nouvelle version",
+    "assign": "Associer à {name}",
+    "assigning": "Association en cours…",
+    "assigned": "Formulaire associé.",
+    "errors": {
+      "noBusiness": "Sélectionnez d’abord une entreprise.",
+      "forbidden": "Vous n’avez pas l’autorisation d’associer ce formulaire.",
+      "failed": "Impossible d’associer le formulaire. Réessayez."
+    }
+  },
   "branchQr": {
     "activities": "Activités du point de vente",
     "authorizedActivities": "Activités autorisées du point de vente",

@@ -4,6 +4,8 @@ import { cookies } from 'next/headers';
 import { customerLanguageSchema, localeSchema, type Locale } from '@echo-grid-feedback/shared-types';
 import { API_BASE_URL, parseEnvelope } from './api-client';
 import { getCustomerToken } from './customer-session';
+import { readLocalPreviewLocale } from '@/i18n/local-preview';
+import type { RuntimeLocale } from '@/i18n/runtime-locales';
 import { LOCALE_COOKIE } from './locale-cookie';
 
 /**
@@ -20,13 +22,15 @@ async function fetchSavedLocale(): Promise<Locale | null> {
       cache: 'no-store',
     });
     const data = customerLanguageSchema.safeParse(await parseEnvelope<unknown>(response));
-    return data.success ? data.data.locale : null;
+    if (!data.success) return null;
+    const released = localeSchema.safeParse(data.data.locale);
+    return released.success ? released.data : null;
   } catch {
     return null;
   }
 }
 
-async function readCookieLocale(): Promise<Locale | null> {
+export async function readCookieLocale(): Promise<Locale | null> {
   const parsed = localeSchema.safeParse((await cookies()).get(LOCALE_COOKIE)?.value);
   return parsed.success ? parsed.data : null;
 }
@@ -37,6 +41,6 @@ async function readCookieLocale(): Promise<Locale | null> {
  * the business default and finally DEFAULT_LOCALE. Memoized per request
  * (request.ts and the nested layouts all ask).
  */
-export const getLocaleOverride = cache(async (): Promise<Locale | null> => {
-  return (await fetchSavedLocale()) ?? (await readCookieLocale());
+export const getLocaleOverride = cache(async (): Promise<RuntimeLocale | null> => {
+  return (await readLocalPreviewLocale()) ?? (await fetchSavedLocale()) ?? (await readCookieLocale());
 });

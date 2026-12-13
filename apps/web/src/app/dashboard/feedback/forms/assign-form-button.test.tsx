@@ -15,7 +15,7 @@ describe('AssignFormButton', () => {
   it('shows confirmation after assigning a form', async () => {
     const user = userEvent.setup();
     vi.mocked(assignFeedbackFormAction).mockResolvedValue({
-      success: 'Assigned successfully.',
+      success: true,
     });
 
     render(
@@ -27,13 +27,14 @@ describe('AssignFormButton', () => {
     );
 
     await user.click(screen.getByRole('button', { name: 'Assign to Main branch' }));
-    expect(await screen.findByRole('status')).toHaveTextContent('Assigned successfully.');
+    expect(await screen.findByRole('status')).toHaveTextContent('Form assigned.');
+    expect(assignFeedbackFormAction).toHaveBeenCalledWith('branch-1', 'version-1', expect.any(Object), expect.any(FormData));
   });
 
   it('shows the assignment failure instead of appearing unresponsive', async () => {
     const user = userEvent.setup();
     vi.mocked(assignFeedbackFormAction).mockResolvedValue({
-      error: 'You do not have permission to manage feedback forms.',
+      error: 'forbidden',
     });
 
     render(

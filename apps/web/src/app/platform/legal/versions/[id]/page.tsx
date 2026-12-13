@@ -32,7 +32,7 @@ export default async function LegalVersionPage({ params }: Readonly<{ params: Pr
     if (error instanceof ApiError && [401, 403, 404].includes(error.status)) notFound();
     throw error;
   }
-  const t = await getTranslations('legal.docs');
+  const [t, ui] = await Promise.all([getTranslations('legal.docs'), getTranslations('platform.legalAdmin')]);
   const slug = version.slug;
   const key = LEGAL_DOCUMENTS.find((d) => d.slug === slug)?.key;
   const documentTitle = key ? t(key) : version.title;
@@ -52,7 +52,7 @@ export default async function LegalVersionPage({ params }: Readonly<{ params: Pr
           ? <p role="note" className="rounded-md border-2 border-amber-500 bg-amber-50 p-3 text-sm font-semibold text-amber-900">UNPUBLISHED — this version is not visible to the public.</p> : null}
       </header>
 
-      <ol aria-label="Lifecycle" className="flex flex-wrap gap-2 text-xs">
+      <ol aria-label={ui('lifecycle')} className="flex flex-wrap gap-2 text-xs">
         {(['draft', 'in_review', 'approved', 'published', 'superseded'] as const).map((s) => (
           <li key={s} aria-current={version.status === s ? 'step' : undefined} className={`rounded-full border px-3 py-1 ${version.status === s ? 'border-brand-700 bg-brand-50 font-semibold text-brand-700' : 'border-neutral-300 text-neutral-600'}`}>{STATUS_LABEL[s]}</li>
         ))}
@@ -62,7 +62,7 @@ export default async function LegalVersionPage({ params }: Readonly<{ params: Pr
 
       {plan.actions.includes('edit') ? <DraftEditor key={`${version.id}:${version.updatedAt}`} version={version} /> : (
         <section aria-labelledby="text-title" className="space-y-3">
-          <h2 id="text-title" className="text-base font-semibold">Text of this version</h2>
+          <h2 id="text-title" className="text-base font-semibold">{ui('versionText')}</h2>
           <article className="rounded-xl border border-neutral-200 bg-white p-4 sm:p-5">
             <div lang={version.locale} dir={version.locale === 'ar' ? 'rtl' : 'ltr'} className="max-w-[72ch] space-y-4 text-base leading-7 text-neutral-800"><LegalTextBlocks blocks={blocks} /></div>
           </article>
@@ -80,7 +80,7 @@ export default async function LegalVersionPage({ params }: Readonly<{ params: Pr
 
       {version.approvedAt || version.publishedAt ? (
         <section aria-labelledby="approval-title" className="space-y-2 rounded-xl border border-neutral-200 bg-white p-4 text-sm">
-          <h2 id="approval-title" className="text-base font-semibold">Approval record</h2>
+          <h2 id="approval-title" className="text-base font-semibold">{ui('approvalRecord')}</h2>
           {version.approvedAt ? <p>Internal approval recorded {when(version.approvedAt)} by administrator {short(version.approvedBy)}. <strong>This is not proof of independent legal-counsel review.</strong></p> : null}
           <p>External legal-review reference (entered by the approver, not verified by the system): {version.legalReviewReference ?? 'none recorded'}</p>
           {version.publishedAt ? <p>Published {when(version.publishedAt)} by administrator {short(version.publishedBy)}; effective {version.effectiveDate ?? '—'}.</p> : null}
@@ -88,7 +88,7 @@ export default async function LegalVersionPage({ params }: Readonly<{ params: Pr
       ) : null}
 
       <section aria-labelledby="audit-title" className="space-y-2">
-        <h2 id="audit-title" className="text-base font-semibold">Audit history</h2>
+        <h2 id="audit-title" className="text-base font-semibold">{ui('auditHistory')}</h2>
         <p className="text-xs text-neutral-600">Append-only: entries cannot be edited or deleted.</p>
         <ol className="space-y-2">
           {events.map((e) => (

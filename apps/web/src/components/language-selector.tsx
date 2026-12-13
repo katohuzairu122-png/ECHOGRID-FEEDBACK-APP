@@ -3,8 +3,10 @@
 import { useId, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { LOCALE_LABELS, resolveSupportedLocale, searchSupportedLocales, SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
+import { DEFAULT_LOCALE, LOCALE_REGISTRY, textDirection } from '@echo-grid-feedback/shared-types';
 import { Input, Select } from '@/components/ui';
+import { runtimeLocaleChoices, searchRuntimeLocales, selectRuntimeLocale } from '@/i18n/runtime-locales';
+import { useLanguagePreview } from './language-runtime-context';
 import { setLanguageAction } from '@/lib/actions/language';
 
 /**
@@ -12,18 +14,20 @@ import { setLanguageAction } from '@/lib/actions/language';
  * Each language is shown in its own name (not translated). Choosing one saves
  * it (cookie, plus the customer's account when signed in) and refreshes.
  */
-export function LanguageSelector({ className }: { className?: string }) {
+export function LanguageSelector({ className, browserOnly = false }: { className?: string; browserOnly?: boolean }) {
   const t = useTranslations('common.language');
-  const locale = resolveSupportedLocale(useLocale());
+  const preview = useLanguagePreview();
+  const locale = selectRuntimeLocale(useLocale(), preview) ?? DEFAULT_LOCALE;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const id = useId();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
   const [failed, setFailed] = useState(false);
-  const matches = searchSupportedLocales(query);
+  const available = runtimeLocaleChoices(preview);
+  const matches = searchRuntimeLocales(available, query);
   // Keep the currently saved choice visible while the user searches.
-  const choices = SUPPORTED_LOCALES.filter((code) => code === locale || matches.includes(code));
+  const choices = available.filter((code) => code === locale || matches.includes(code));
 
   return (
     <div className={className}>
@@ -67,7 +71,7 @@ export function LanguageSelector({ className }: { className?: string }) {
           setFailed(false);
           startTransition(async () => {
             try {
-              const result = await setLanguageAction(next);
+              const result = browserOnly ? await setLanguageAction(next, true) : await setLanguageAction(next);
               if (!result.ok) {
                 setFailed(true);
                 return;
@@ -82,8 +86,8 @@ export function LanguageSelector({ className }: { className?: string }) {
         }}
       >
         {choices.map((code) => (
-          <option key={code} value={code} lang={code}>
-            {LOCALE_LABELS[code]}
+          <option key={code} value={code} lang={code} dir={textDirection(code)}>
+            {LOCALE_REGISTRY[code].nativeName}
           </option>
         ))}
       </Select>

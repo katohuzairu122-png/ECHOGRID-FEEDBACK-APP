@@ -134,6 +134,7 @@
       "createAccount": "Criar uma conta"
     },
     "accountChooser": {
+      "switchBusiness": "Mudar de empresa",
       "title": "Escolha como continuar",
       "description": "Este endereço de e-mail está associado a uma conta de cliente e a uma conta de negócio.",
       "customer": "Continuar como cliente",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Procure nesta caixa de correio a ligação de verificação:",
+      "verificationExpiry": "A ligação expira em {minutes} minutos. Verifique o seu e-mail para ativar a conta da empresa.",
+      "resendAccepted": "Se este endereço tiver uma conta pendente, será enviada uma nova ligação.",
+      "resendingVerification": "A pedir…",
+      "resendVerification": "Enviar outra ligação de verificação",
       "title": "Crie a sua conta de empresa",
       "description": "Comece a gerir o feedback de todas as suas filiais.",
       "fullNameLabel": "Nome completo",
@@ -2777,7 +2783,54 @@
       "publishingAs": "Publicar como",
       "identityOfficial": "Publicador oficial",
       "identityBusiness": "Conta empresarial",
-      "identityCustomer": "Membro da comunidade"
+      "identityCustomer": "Membro da comunidade",
+      "logoAlt": "Logótipo de {name}",
+      "profileLink": "Ver o perfil público de {name}",
+      "verified": "Empresa verificada",
+      "verifiedHint": "Verificada pela Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Pronto para publicar",
+          "body": "O perfil da sua empresa está publicado e a empresa está ativa. As publicações que enviar são verificadas e analisadas segundo as regras da Comunidade."
+        },
+        "missing_requirements": {
+          "title": "Requisitos a cumprir",
+          "body": "Já pode escrever e guardar rascunhos. Para enviar uma publicação para análise, cumpra o seguinte."
+        },
+        "pending_review": {
+          "title": "Perfil a aguardar análise",
+          "body": "O perfil da sua empresa aguarda a análise da plataforma. Pode escrever e guardar rascunhos; o envio abre quando o perfil for publicado."
+        },
+        "restricted": {
+          "title": "A publicação está restringida",
+          "body": "A publicação está restringida para esta empresa. O histórico das suas publicações continua legível. Abra os seus avisos para ver o que pode fazer a seguir.",
+          "next": "Abrir avisos de moderação"
+        },
+        "unavailable": {
+          "title": "Publicação indisponível",
+          "body": "A publicação na Comunidade não está disponível segundo a política atual. Os seus rascunhos e o histórico continuam legíveis."
+        }
+      },
+      "moderation": {
+        "nextTitle": "O que pode fazer a seguir",
+        "viewPost": "Ver a publicação",
+        "trackLabel": "Progresso do recurso",
+        "stepDecision": "Decisão",
+        "stepAppeal": "Recurso recebido",
+        "stepFinal": "Decisão final",
+        "next": {
+          "revision_rejected": "Edite a publicação para cumprir a regra indicada e envie-a novamente. Uma versão rejeitada nunca é publicada.",
+          "post_removed": "Leia a regra indicada e prepare uma nova publicação que a cumpra. Se discordar da decisão, pode recorrer enquanto o prazo de recurso estiver aberto.",
+          "post_removed_after_report": "Leia a regra indicada e prepare uma nova publicação que a cumpra. Se discordar da decisão, pode recorrer enquanto o prazo de recurso estiver aberto.",
+          "level_1": "As suas publicações são analisadas por uma pessoa antes de serem publicadas. Cumpra as Normas da Comunidade para que as suas publicações possam ser aprovadas.",
+          "level_2": "A publicação está suspensa para a sua empresa, por isso não podem ser publicadas novas entradas. Se o prazo de recurso estiver aberto, pode recorrer. Uma restrição só é levantada por decisão da plataforma, nunca automaticamente.",
+          "appeal_upheld": "A decisão original mantém-se e o recurso fica encerrado. Prepare qualquer nova publicação cumprindo a regra indicada.",
+          "appeal_overturned": "A decisão foi revertida. Não precisa de fazer nada.",
+          "appeal_overturned_post_restored": "A decisão foi revertida e a publicação voltou a estar ativa. Não precisa de fazer nada.",
+          "appeal_modified": "A decisão foi alterada após o seu recurso. Leia a decisão atualizada acima.",
+          "severity_modified": "A decisão foi alterada após o seu recurso. Leia a decisão atualizada acima."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Abrir o editor da Comunidade para anunciar um período de resgate",
@@ -3586,6 +3639,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Formulários de feedback",
+      "description": "Publique conjuntos fixos de perguntas e associe-os aos códigos QR das filiais.",
+      "newVersion": "Criar uma nova versão",
+      "assign": "Associar a {name}",
+      "assigning": "A associar…",
+      "assigned": "Formulário associado.",
+      "errors": {
+        "noBusiness": "Selecione primeiro uma empresa.",
+        "forbidden": "Não tem permissão para associar este formulário.",
+        "failed": "Não foi possível associar o formulário. Tente novamente."
+      }
+    },
     "branchQr": {
       "activities": "Atividades da filial",
       "authorizedActivities": "Atividades autorizadas da filial",

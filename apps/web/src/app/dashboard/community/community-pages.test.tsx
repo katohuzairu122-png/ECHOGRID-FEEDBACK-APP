@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import en from '../../../../messages/en/businessCommunity.json';
 import dashboardEn from '../../../../messages/en/dashboard.json';
+import loyaltyEn from '../../../../messages/en/loyalty.json';
 
 vi.mock('server-only', () => ({}));
 const m = vi.hoisted(() => ({ access: vi.fn(), business: vi.fn(), api: vi.fn() }));
@@ -12,7 +13,7 @@ vi.mock('next/navigation', () => ({
 }));
 // The REAL English copy, so the wording the Owner specified is what is asserted.
 const resolve = (namespace: string, key: string, values?: Record<string, unknown>) => {
-  const root: Record<string, unknown> = { businessCommunity: en, dashboard: dashboardEn };
+  const root: Record<string, unknown> = { businessCommunity: en, dashboard: dashboardEn, loyalty: loyaltyEn };
   const value = [...namespace.split('.'), ...key.split('.')].reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], root);
   if (typeof value !== 'string') throw new Error(`missing message ${namespace}.${key}`);
   return value.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? `{${name}}`));

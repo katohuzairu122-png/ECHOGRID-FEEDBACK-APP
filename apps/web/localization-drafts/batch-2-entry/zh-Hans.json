@@ -134,6 +134,7 @@
       "createAccount": "创建账户"
     },
     "accountChooser": {
+      "switchBusiness": "切换企业",
       "title": "选择如何继续",
       "description": "此电子邮箱同时关联了顾客账户和商家账户。",
       "customer": "以顾客身份继续",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "请在此邮箱中查找验证链接：",
+      "verificationExpiry": "链接将在 {minutes} 分钟后过期。请验证邮箱以激活企业账户。",
+      "resendAccepted": "如果此邮箱关联待验证的账户，系统会发送新的验证链接。",
+      "resendingVerification": "正在请求…",
+      "resendVerification": "再次发送验证链接",
       "title": "创建您的企业账户",
       "description": "开始管理各分店的客户反馈。",
       "fullNameLabel": "姓名",
@@ -2777,7 +2783,54 @@
       "publishingAs": "发布身份",
       "identityOfficial": "官方发布者",
       "identityBusiness": "商家账户",
-      "identityCustomer": "社区成员"
+      "identityCustomer": "社区成员",
+      "logoAlt": "{name} 的标志",
+      "profileLink": "查看 {name} 的公开主页",
+      "verified": "已验证商家",
+      "verifiedHint": "已由 Tentaship 验证。",
+      "eligibility": {
+        "eligible": {
+          "title": "可以发布",
+          "body": "您的商家主页已发布，商家处于活跃状态。您提交的帖子会按社区规则进行检查和审核。"
+        },
+        "missing_requirements": {
+          "title": "需要完成的条件",
+          "body": "您现在可以撰写并保存草稿。要提交帖子进行审核，请先完成以下事项。"
+        },
+        "pending_review": {
+          "title": "主页等待审核",
+          "body": "您的商家主页正在等待平台审核。您现在可以撰写并保存草稿；主页发布后即可提交。"
+        },
+        "restricted": {
+          "title": "发布受到限制",
+          "body": "此商家的发布功能受到限制。您的帖子历史仍可查看。请打开通知，了解接下来可以怎么做。",
+          "next": "打开审核通知"
+        },
+        "unavailable": {
+          "title": "暂时无法发布",
+          "body": "根据当前政策，社区发布暂不可用。您的草稿和历史记录仍可查看。"
+        }
+      },
+      "moderation": {
+        "nextTitle": "接下来可以做什么",
+        "viewPost": "查看帖子",
+        "trackLabel": "申诉进度",
+        "stepDecision": "决定",
+        "stepAppeal": "已收到申诉",
+        "stepFinal": "最终决定",
+        "next": {
+          "revision_rejected": "请修改帖子，使其符合所示规则，然后重新提交。被拒绝的版本不会被发布。",
+          "post_removed": "请阅读所示规则，并准备一篇符合规则的新帖子。如果您不同意该决定，可在申诉期开放期间提出申诉。",
+          "post_removed_after_report": "请阅读所示规则，并准备一篇符合规则的新帖子。如果您不同意该决定，可在申诉期开放期间提出申诉。",
+          "level_1": "您的帖子在发布前会由专人审核。请遵守社区准则，以便您的帖子获得批准。",
+          "level_2": "您的商家已被暂停发布，因此无法发布新帖子。如果申诉期开放，您可以提出申诉。限制只能由平台决定解除，绝不会自动解除。",
+          "appeal_upheld": "原决定维持不变，申诉已结束。请让任何新帖子都符合所示规则。",
+          "appeal_overturned": "该决定已被撤销，您无需采取任何操作。",
+          "appeal_overturned_post_restored": "该决定已被撤销，帖子已重新上线，您无需采取任何操作。",
+          "appeal_modified": "该决定在您申诉后已被更改。请阅读上方更新后的决定。",
+          "severity_modified": "该决定在您申诉后已被更改。请阅读上方更新后的决定。"
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "前往社区发帖，公布兑换时段",
@@ -3586,6 +3639,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "反馈表单",
+      "description": "发布固定的题目集，并将其分配给各门店的二维码。",
+      "newVersion": "创建新版本",
+      "assign": "分配给 {name}",
+      "assigning": "正在分配…",
+      "assigned": "表单已分配。",
+      "errors": {
+        "noBusiness": "请先选择一家企业。",
+        "forbidden": "您无权分配此表单。",
+        "failed": "无法分配此表单，请重试。"
+      }
+    },
     "branchQr": {
       "activities": "门店活动",
       "authorizedActivities": "已获授权的门店活动",

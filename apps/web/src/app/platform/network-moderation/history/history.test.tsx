@@ -5,6 +5,7 @@ import LoadingModerationHistory from './loading';
 import ModerationHistoryPage from './page';
 
 const mocks = vi.hoisted(() => ({
+  locale: 'en',
   api: vi.fn(),
   refresh: vi.fn(),
   user: vi.fn(),
@@ -12,6 +13,7 @@ const mocks = vi.hoisted(() => ({
     throw new Error('NOT_FOUND');
   }),
 }));
+vi.mock('next-intl/server', async () => (await import('../test-locale')).moderationIntl(() => mocks.locale));
 vi.mock('@/lib/api-client', async () => ({
   ...(await import('@/lib/api-error')),
   apiFetch: mocks.api,
@@ -30,6 +32,7 @@ const page = (params: { cursor?: string | string[] } = {}) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.locale = 'en';
   mocks.api.mockReset();
   mocks.user.mockResolvedValue(admin);
 });
@@ -74,6 +77,21 @@ describe('platform moderation history page', () => {
       'href',
       historyPath,
     );
+  });
+
+  it('localizes Arabic audit labels, keeping the timestamp, handle and actor ID as evidence', async () => {
+    mocks.locale = 'ar';
+    const occurredAt = '2026-11-17T12:01:02.000Z';
+    mocks.api.mockResolvedValue({
+      entries: [{ occurredAt, action: 'network.revision_approved', status: 'approval_recorded', postHandle: 'A'.repeat(22), actorUserId: cursor }],
+      nextCursor: null,
+    });
+    const { container } = render(await page());
+    expect(screen.getByRole('table', { name: 'سجلات الإشراف، الأحدث أولاً' })).toBeVisible();
+    expect(screen.getByText('تمت الموافقة على النسخة المعدّلة')).toBeVisible();
+    expect(screen.getByText(cursor)).toHaveAttribute('dir', 'ltr');
+    expect(screen.getByText('A'.repeat(22))).toHaveAttribute('dir', 'ltr');
+    expect(container.querySelector('time')).toHaveAttribute('datetime', occurredAt);
   });
 
   it('renders loading and empty states without advertising a next page', async () => {

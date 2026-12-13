@@ -164,6 +164,19 @@ describe('CommunityFeedView follows (BCOMM-04)', () => {
     expect(screen.queryByRole('button', { name: /ollow/ })).toBeNull(); // unknown state: no control that could lie
   });
 
+  it('MEDIA-FINAL-01A: a business post is identified by the business record: logo or initials, a link to its public profile, and the verified badge only when the server says so', () => {
+    const { unmount } = renderWithIntl(<CommunityFeedView result={page([business({ businessVerified: true })])} followed={new Set()} logoUrls={{ abcdefghijklmnopqrstuv: 'https://media.example/logo' }} />);
+    const identity = screen.getByTestId('feed-business-identity');
+    expect(within(identity).getByRole('link', { name: 'View the public profile of Cafe Aroma' })).toHaveAttribute('href', expect.stringMatching(/^\/b\/[A-Za-z0-9_-]{22}$/));
+    expect(within(identity).getByTestId('verified-badge')).toHaveTextContent('Verified business');
+    expect(within(identity).getByAltText('Cafe Aroma logo')).toHaveAttribute('src', 'https://media.example/logo');
+    unmount();
+    renderWithIntl(<CommunityFeedView result={page([business()])} followed={new Set()} />);
+    expect(screen.queryByTestId('verified-badge')).toBeNull(); // payment, plan and completeness confer nothing: absent unless reported
+    expect(screen.getByTestId('business-avatar')).toHaveAttribute('data-fallback', 'true');
+    expect(screen.getByTestId('business-avatar')).toHaveTextContent('CA');
+  });
+
   it('MEDIA-02F: a business post shows its category label, headline, hashtags and formatting through the structured renderer, never as raw markup', () => {
     renderWithIntl(<CommunityFeedView result={page([business({ category: 'special_offer', title: 'Morning bakes', body: '**Fresh** bread #bakery' })])} followed={new Set()} />);
     expect(screen.getByTestId('feed-category')).toHaveAttribute('data-category', 'special_offer');

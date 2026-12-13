@@ -1,10 +1,12 @@
 import 'server-only';
 import { getRequestConfig } from 'next-intl/server';
-import { DEFAULT_LOCALE, DEFAULT_TIMEZONE, resolveSupportedLocale, type Locale } from '@echo-grid-feedback/shared-types';
+import { DEFAULT_LOCALE, DEFAULT_TIMEZONE, hasReleasedPriorityLocales, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 import { getActiveBusinessQuiet } from '@/lib/business';
 import { hasSession } from '@/lib/session';
-import { getLocaleOverride } from '@/lib/customer-language';
+import { getLocaleOverride, readCookieLocale } from '@/lib/customer-language';
 import { loadMessages } from './load-messages';
+import { readLocalPreviewLocale } from './local-preview';
+import type { RuntimeLocale } from './runtime-locales';
 import { formats } from './formats';
 
 /**
@@ -27,7 +29,7 @@ import { formats } from './formats';
  * never break the page it has nothing to do with.
  */
 export default getRequestConfig(async () => {
-  let locale: Locale = DEFAULT_LOCALE;
+  let locale: RuntimeLocale = DEFAULT_LOCALE;
   let timeZone = DEFAULT_TIMEZONE;
 
   // hasSession() is a cookie-presence check only, no network call (see
@@ -56,12 +58,17 @@ export default getRequestConfig(async () => {
   // over the English default. Staff stay on their business's language.
   if (!staffResolved) {
     locale = (await getLocaleOverride()) ?? locale;
+  } else if (hasReleasedPriorityLocales()) {
+    locale = (await readCookieLocale()) ?? locale;
   }
+
+  const preview = await readLocalPreviewLocale();
+  if (preview) locale = preview;
 
   return {
     locale,
     timeZone,
-    messages: await loadMessages(locale),
+    messages: await loadMessages(locale, preview !== null),
     // Named presets (i18n & Multi-Currency Block 3) so every date-rendering
     // call site shares one definition instead of repeating raw Intl options.
     // Lives in ./formats.ts rather than inline here so the test harness can

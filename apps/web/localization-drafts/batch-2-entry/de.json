@@ -134,6 +134,7 @@
       "createAccount": "Konto erstellen"
     },
     "accountChooser": {
+      "switchBusiness": "Unternehmen wechseln",
       "title": "Wählen Sie, wie Sie fortfahren möchten",
       "description": "Mit dieser E-Mail-Adresse sind ein Kundenkonto und ein Geschäftskonto verknüpft.",
       "customer": "Als Kunde fortfahren",
@@ -176,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Rufen Sie unter dieser Adresse den Bestätigungslink ab:",
+      "verificationExpiry": "Der Link läuft nach {minutes} Minuten ab. Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Geschäftskonto zu aktivieren.",
+      "resendAccepted": "Falls für diese Adresse ein Konto auf Bestätigung wartet, wird ein neuer Link versendet.",
+      "resendingVerification": "Anfrage wird gesendet…",
+      "resendVerification": "Neuen Bestätigungslink senden",
       "title": "Geschäftskonto erstellen",
       "description": "Verwalten Sie das Feedback für Ihre Filialen.",
       "fullNameLabel": "Vollständiger Name",
@@ -2777,7 +2783,54 @@
       "publishingAs": "Veröffentlichen als",
       "identityOfficial": "Offizieller Herausgeber",
       "identityBusiness": "Geschäftskonto",
-      "identityCustomer": "Community-Mitglied"
+      "identityCustomer": "Community-Mitglied",
+      "logoAlt": "Logo von {name}",
+      "profileLink": "Öffentliches Profil von {name} ansehen",
+      "verified": "Verifiziertes Unternehmen",
+      "verifiedHint": "Von Tentaship verifiziert.",
+      "eligibility": {
+        "eligible": {
+          "title": "Bereit zum Veröffentlichen",
+          "body": "Ihr Unternehmensprofil ist veröffentlicht und Ihr Unternehmen ist aktiv. Beiträge, die Sie einreichen, werden nach den Community-Regeln geprüft und begutachtet."
+        },
+        "missing_requirements": {
+          "title": "Noch zu erfüllende Voraussetzungen",
+          "body": "Sie können jetzt Entwürfe schreiben und speichern. Um einen Beitrag zur Prüfung einzureichen, erfüllen Sie Folgendes."
+        },
+        "pending_review": {
+          "title": "Profil wartet auf Prüfung",
+          "body": "Ihr Unternehmensprofil wartet auf die Prüfung durch die Plattform. Sie können jetzt Entwürfe schreiben und speichern; das Einreichen ist möglich, sobald das Profil veröffentlicht ist."
+        },
+        "restricted": {
+          "title": "Veröffentlichen ist eingeschränkt",
+          "body": "Das Veröffentlichen ist für dieses Unternehmen eingeschränkt. Ihr Beitragsverlauf bleibt lesbar. Öffnen Sie Ihre Hinweise, um zu sehen, was Sie als Nächstes tun können.",
+          "next": "Moderationshinweise öffnen"
+        },
+        "unavailable": {
+          "title": "Veröffentlichen nicht verfügbar",
+          "body": "Das Veröffentlichen in der Community ist nach der aktuellen Richtlinie nicht verfügbar. Ihre Entwürfe und Ihr Verlauf bleiben lesbar."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Was Sie als Nächstes tun können",
+        "viewPost": "Beitrag ansehen",
+        "trackLabel": "Fortschritt des Einspruchs",
+        "stepDecision": "Entscheidung",
+        "stepAppeal": "Einspruch eingegangen",
+        "stepFinal": "Endgültige Entscheidung",
+        "next": {
+          "revision_rejected": "Bearbeiten Sie den Beitrag so, dass er die angezeigte Regel einhält, und reichen Sie ihn erneut ein. Eine abgelehnte Fassung wird nie veröffentlicht.",
+          "post_removed": "Lesen Sie die angezeigte Regel und bereiten Sie einen neuen Beitrag vor, der sie einhält. Wenn Sie der Entscheidung nicht zustimmen, können Sie Einspruch einlegen, solange die Einspruchsfrist läuft.",
+          "post_removed_after_report": "Lesen Sie die angezeigte Regel und bereiten Sie einen neuen Beitrag vor, der sie einhält. Wenn Sie der Entscheidung nicht zustimmen, können Sie Einspruch einlegen, solange die Einspruchsfrist läuft.",
+          "level_1": "Ihre Beiträge werden vor der Veröffentlichung von einer Person geprüft. Halten Sie die Community-Standards ein, damit Ihre Beiträge genehmigt werden können.",
+          "level_2": "Das Veröffentlichen ist für Ihr Unternehmen ausgesetzt, daher können keine neuen Beiträge erscheinen. Wenn die Einspruchsfrist läuft, können Sie Einspruch einlegen. Eine Einschränkung wird nur durch eine Entscheidung der Plattform aufgehoben, nie automatisch.",
+          "appeal_upheld": "Die ursprüngliche Entscheidung bleibt bestehen und der Einspruch ist abgeschlossen. Bereiten Sie neue Beiträge so vor, dass sie die angezeigte Regel einhalten.",
+          "appeal_overturned": "Die Entscheidung wurde aufgehoben. Sie müssen nichts tun.",
+          "appeal_overturned_post_restored": "Die Entscheidung wurde aufgehoben und der Beitrag ist wieder online. Sie müssen nichts tun.",
+          "appeal_modified": "Die Entscheidung wurde nach Ihrem Einspruch geändert. Lesen Sie die aktualisierte Entscheidung oben.",
+          "severity_modified": "Die Entscheidung wurde nach Ihrem Einspruch geändert. Lesen Sie die aktualisierte Entscheidung oben."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Community-Editor öffnen und einen Einlösezeitraum ankündigen",
@@ -3586,6 +3639,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Feedbackformulare",
+      "description": "Veröffentlichen Sie feste Fragensätze und verknüpfen Sie diese mit den QR-Codes der Filialen.",
+      "newVersion": "Neue Version erstellen",
+      "assign": "{name} zuordnen",
+      "assigning": "Wird zugeordnet…",
+      "assigned": "Formular zugeordnet.",
+      "errors": {
+        "noBusiness": "Wählen Sie zuerst ein Unternehmen aus.",
+        "forbidden": "Sie dürfen dieses Formular nicht zuordnen.",
+        "failed": "Das Formular konnte nicht zugeordnet werden. Versuchen Sie es erneut."
+      }
+    },
     "branchQr": {
       "activities": "Filialaktivitäten",
       "authorizedActivities": "Autorisierte Filialaktivitäten",
