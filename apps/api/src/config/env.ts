@@ -311,6 +311,10 @@ export interface Bindings {
   NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED?: string | undefined;
   /** Stateless official image/video validation only; default closed, no attachment storage or publishing. */
   NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED?: string | undefined;
+  NETWORK_OFFICIAL_ATTACHMENTS_ENABLED?: string | undefined;
+  OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES?: string | undefined;
+  OFFICIAL_MEDIA_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
+  OFFICIAL_MEDIA_PROCESSOR?: import('../network/official-media-provider').OfficialMediaServiceBinding | undefined;
   /** MEDIA-02E: customer direct publication after a screening PASS. Disabled unless exactly "true" and only while customer posts are open. Needs migration 0165. Not set in wrangler.toml; activation is the Owner's decision. */
   COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED?: string | undefined;
   /** TSH-03: Tentaship Shuffle control. Disabled unless exactly "true" (independent of Badges, Drops and Community). Not set in wrangler.toml. */

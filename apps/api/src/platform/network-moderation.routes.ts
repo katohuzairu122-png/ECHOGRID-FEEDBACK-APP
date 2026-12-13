@@ -21,6 +21,7 @@ import { requireNetworkPlatformPermission } from './network-permissions';
 import { networkAuthorityGuard, resolveNetworkAuthority, DELEGABLE_SCOPES, type AuthorityResolver, type NetworkAuthority } from './network-authority';
 import { NetworkPublishingAccessService } from '../network/network-publishing-access.service';
 import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
+import { OfficialAttachmentService, officialMediaEnabled, readOfficialAttachment } from '../network/official-media-attachments';
 import { preflightOfficialMedia } from '../network/official-media-preflight';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
@@ -180,6 +181,35 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     if (c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
     c.header('Cache-Control', 'private, no-store');
     return ok(c, await preflightOfficialMedia(c.req.raw));
+  });
+
+  routes.get('/posts/:handle/media', needs('network:author'), async c => {
+    if (!officialMediaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const h = await open(c);
+    try { c.header('Cache-Control', 'private, no-store'); return ok(c, await new OfficialAttachmentService(h.db,c.env).get(handleOf(c), c.get('userId') as string)); }
+    finally { h.release(); }
+  });
+  routes.post('/posts/:handle/media', needs('network:author'), async c => {
+    if (!officialMediaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const h = await open(c);
+    try { c.header('Cache-Control', 'private, no-store'); return ok(c, await new OfficialAttachmentService(h.db,c.env).attach(handleOf(c), c.get('userId') as string,c.get('platformRole'),c.req.raw), 201); }
+    finally { h.release(); }
+  });
+  routes.delete('/posts/:handle/media', needs('network:author'), async c => {
+    if (c.env.NETWORK_OFFICIAL_ATTACHMENTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const h = await open(c);
+    try { return ok(c, await new OfficialAttachmentService(h.db,c.env).detach(handleOf(c),c.get('userId') as string,c.get('platformRole'))); }
+    finally { h.release(); }
+  });
+  routes.get('/media/:id/preview', needs('network:author', 'network:moderate'), async c => {
+    const id = z.string().uuid().safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h = await open(c);
+    try {
+      const authority = c.get('networkAuthority');
+      const media = await readOfficialAttachment(h.db,c.env,id.data,authority.permissions.has('network:moderate') ? 'moderator' : { author: c.get('userId') as string });
+      return c.body(media.bytes as unknown as ArrayBuffer,200,{...IMAGE_RESPONSE_HEADERS(media.contentType)});
+    } finally { h.release(); }
   });
 
   routes.post('/posts', needs('network:author'), async (c) => {
@@ -363,7 +393,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.get('/access/me', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const authority = await resolveAuthority(c);
-    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
+    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaAttachmentsEnabled: officialMediaEnabled(c.env) && authority.permissions.has('network:author'), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
   });
   routes.get('/access/delegations', needs('network:delegate_publisher'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
