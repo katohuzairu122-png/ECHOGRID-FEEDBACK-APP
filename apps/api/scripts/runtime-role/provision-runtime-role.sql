@@ -206,6 +206,7 @@ DECLARE
     ['network_follows', 'DELETE, INSERT, SELECT'],
     ['network_official_attachments', 'INSERT, SELECT, UPDATE'],
     ['network_official_media', 'INSERT, SELECT'],
+    ['network_official_media_jobs', 'INSERT, SELECT, UPDATE'],
     ['network_official_publications', 'INSERT, SELECT'],
     ['network_post_revisions', 'INSERT, SELECT, UPDATE'],
     ['network_posts', 'INSERT, SELECT, UPDATE'],

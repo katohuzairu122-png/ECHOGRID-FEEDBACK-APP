@@ -136,3 +136,5 @@ export * from './loyalty-account-reports';
 export * from './network-official-media';
 
 export * from './network-official-attachments';
+
+export * from './network-official-media-jobs';

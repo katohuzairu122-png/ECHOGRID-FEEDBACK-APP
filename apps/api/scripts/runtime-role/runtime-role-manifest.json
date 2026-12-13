@@ -1510,6 +1510,15 @@
       ],
       "reason": "MEDIA-04BD: immutable input screening evidence for controlled official attachment workflow."
     },
+    "network_official_media_jobs": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "MEDIA-04BD: durable input reservation, processing leases, retry and cancellation; immutable evidence and submitted revision guarded by SQL."
+    },
     "network_official_publications": {
       "class": "RUNTIME",
       "verbs": [
