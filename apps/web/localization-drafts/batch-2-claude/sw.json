@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Maandishi ya toleo hili",
   "platform.legalAdmin.approvalRecord": "Rekodi ya idhini",
   "platform.legalAdmin.auditHistory": "Historia ya ukaguzi",
-  "platform.legalAdmin.lifecycle": "Mzunguko wa hati"
+  "platform.legalAdmin.lifecycle": "Mzunguko wa hati",
+  "platform.networkReportDetail.reason": "Sababu",
+  "platform.networkReportDetail.reporterBusiness": "Biashara iliyowasilisha ripoti",
+  "platform.networkReportDetail.targetBusiness": "Biashara iliyoripotiwa"
 }

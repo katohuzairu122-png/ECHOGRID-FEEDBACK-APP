@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Teks versi ini",
   "platform.legalAdmin.approvalRecord": "Catatan persetujuan",
   "platform.legalAdmin.auditHistory": "Riwayat audit",
-  "platform.legalAdmin.lifecycle": "Siklus dokumen"
+  "platform.legalAdmin.lifecycle": "Siklus dokumen",
+  "platform.networkReportDetail.reason": "Alasan",
+  "platform.networkReportDetail.reporterBusiness": "Bisnis pelapor",
+  "platform.networkReportDetail.targetBusiness": "Bisnis yang dilaporkan"
 }

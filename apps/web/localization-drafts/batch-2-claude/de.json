@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Text dieser Fassung",
   "platform.legalAdmin.approvalRecord": "Genehmigungsprotokoll",
   "platform.legalAdmin.auditHistory": "Prüfverlauf",
-  "platform.legalAdmin.lifecycle": "Lebenszyklus"
+  "platform.legalAdmin.lifecycle": "Lebenszyklus",
+  "platform.networkReportDetail.reason": "Grund",
+  "platform.networkReportDetail.reporterBusiness": "Meldendes Unternehmen",
+  "platform.networkReportDetail.targetBusiness": "Gemeldetes Unternehmen"
 }

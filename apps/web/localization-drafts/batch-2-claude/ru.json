@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Текст этой версии",
   "platform.legalAdmin.approvalRecord": "Запись об утверждении",
   "platform.legalAdmin.auditHistory": "История аудита",
-  "platform.legalAdmin.lifecycle": "Жизненный цикл"
+  "platform.legalAdmin.lifecycle": "Жизненный цикл",
+  "platform.networkReportDetail.reason": "Причина",
+  "platform.networkReportDetail.reporterBusiness": "Компания, подавшая жалобу",
+  "platform.networkReportDetail.targetBusiness": "Компания, на которую подана жалоба"
 }

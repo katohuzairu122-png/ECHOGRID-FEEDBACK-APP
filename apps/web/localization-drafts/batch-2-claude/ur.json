@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "اس ورژن کا متن",
   "platform.legalAdmin.approvalRecord": "منظوری کا ریکارڈ",
   "platform.legalAdmin.auditHistory": "آڈٹ کی تاریخ",
-  "platform.legalAdmin.lifecycle": "زندگی کا چکر"
+  "platform.legalAdmin.lifecycle": "زندگی کا چکر",
+  "platform.networkReportDetail.reason": "وجہ",
+  "platform.networkReportDetail.reporterBusiness": "رپورٹ کرنے والا کاروبار",
+  "platform.networkReportDetail.targetBusiness": "وہ کاروبار جس کے خلاف رپورٹ ہے"
 }

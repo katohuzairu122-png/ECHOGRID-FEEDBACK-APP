@@ -342,5 +342,10 @@
     "approvalRecord": "سجل الموافقة",
     "auditHistory": "سجل التدقيق",
     "lifecycle": "دورة الحياة"
+  },
+  "networkReportDetail": {
+    "reason": "السبب",
+    "reporterBusiness": "النشاط التجاري المُبلّغ",
+    "targetBusiness": "النشاط التجاري المُبلّغ عنه"
   }
 }

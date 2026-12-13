@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Bu sürümün metni",
   "platform.legalAdmin.approvalRecord": "Onay kaydı",
   "platform.legalAdmin.auditHistory": "Denetim geçmişi",
-  "platform.legalAdmin.lifecycle": "Yaşam döngüsü"
+  "platform.legalAdmin.lifecycle": "Yaşam döngüsü",
+  "platform.networkReportDetail.reason": "Neden",
+  "platform.networkReportDetail.reporterBusiness": "Bildiren işletme",
+  "platform.networkReportDetail.targetBusiness": "Bildirilen işletme"
 }

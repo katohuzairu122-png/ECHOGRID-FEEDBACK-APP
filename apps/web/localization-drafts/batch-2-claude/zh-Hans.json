@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "此版本的文本",
   "platform.legalAdmin.approvalRecord": "审批记录",
   "platform.legalAdmin.auditHistory": "审计历史",
-  "platform.legalAdmin.lifecycle": "生命周期"
+  "platform.legalAdmin.lifecycle": "生命周期",
+  "platform.networkReportDetail.reason": "原因",
+  "platform.networkReportDetail.reporterBusiness": "举报企业",
+  "platform.networkReportDetail.targetBusiness": "被举报企业"
 }

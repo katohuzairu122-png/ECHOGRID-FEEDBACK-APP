@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "এই সংস্করণের পাঠ",
   "platform.legalAdmin.approvalRecord": "অনুমোদনের রেকর্ড",
   "platform.legalAdmin.auditHistory": "নিরীক্ষার ইতিহাস",
-  "platform.legalAdmin.lifecycle": "জীবনচক্র"
+  "platform.legalAdmin.lifecycle": "জীবনচক্র",
+  "platform.networkReportDetail.reason": "কারণ",
+  "platform.networkReportDetail.reporterBusiness": "প্রতিবেদনকারী ব্যবসা",
+  "platform.networkReportDetail.targetBusiness": "অভিযোগের লক্ষ্য ব্যবসা"
 }

@@ -342,5 +342,10 @@
     "approvalRecord": "Registre d’approbation",
     "auditHistory": "Historique d’audit",
     "lifecycle": "Cycle de vie"
+  },
+  "networkReportDetail": {
+    "reason": "Motif",
+    "reporterBusiness": "Entreprise à l’origine du signalement",
+    "targetBusiness": "Entreprise signalée"
   }
 }

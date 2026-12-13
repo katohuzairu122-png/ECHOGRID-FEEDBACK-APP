@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1831,
+  "sourceKeysInNamespaces": 1834,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1763,
+  "inScope": 1766,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 621,
     "b3-branches": 154,
     "b4-landing": 320,
-    "b5-platform": 286,
+    "b5-platform": 289,
     "b6-legal": 197
   },
   "keys": [
@@ -7577,6 +7577,21 @@
     },
     {
       "key": "platform.nav.verification",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.networkReportDetail.reason",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.networkReportDetail.reporterBusiness",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.networkReportDetail.targetBusiness",
       "namespace": "platform",
       "batch": "b5-platform"
     },

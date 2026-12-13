@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "इस संस्करण का पाठ",
   "platform.legalAdmin.approvalRecord": "अनुमोदन रिकॉर्ड",
   "platform.legalAdmin.auditHistory": "ऑडिट इतिहास",
-  "platform.legalAdmin.lifecycle": "जीवन चक्र"
+  "platform.legalAdmin.lifecycle": "जीवन चक्र",
+  "platform.networkReportDetail.reason": "कारण",
+  "platform.networkReportDetail.reporterBusiness": "रिपोर्ट करने वाला व्यवसाय",
+  "platform.networkReportDetail.targetBusiness": "जिस व्यवसाय की रिपोर्ट की गई"
 }

@@ -342,5 +342,10 @@
     "approvalRecord": "Approval record",
     "auditHistory": "Audit history",
     "lifecycle": "Lifecycle"
+  },
+  "networkReportDetail": {
+    "reason": "Reason",
+    "reporterBusiness": "Reporter business",
+    "targetBusiness": "Target business"
   }
 }

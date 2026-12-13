@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Ebigambo by’enkyusa eno",
   "platform.legalAdmin.approvalRecord": "Ekiwandiiko ky’okukkiriza",
   "platform.legalAdmin.auditHistory": "Ebyafaayo by’okukebera",
-  "platform.legalAdmin.lifecycle": "Emitendera gy’ekiwandiiko"
+  "platform.legalAdmin.lifecycle": "Emitendera gy’ekiwandiiko",
+  "platform.networkReportDetail.reason": "Ensonga",
+  "platform.networkReportDetail.reporterBusiness": "Bizinensi eyawaayo alipoota",
+  "platform.networkReportDetail.targetBusiness": "Bizinensi eyaloopwa"
 }

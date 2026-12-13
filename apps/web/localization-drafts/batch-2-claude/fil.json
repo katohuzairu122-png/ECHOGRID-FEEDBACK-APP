@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Teksto ng bersyong ito",
   "platform.legalAdmin.approvalRecord": "Talaan ng pag-apruba",
   "platform.legalAdmin.auditHistory": "Kasaysayan ng pag-audit",
-  "platform.legalAdmin.lifecycle": "Siklo ng dokumento"
+  "platform.legalAdmin.lifecycle": "Siklo ng dokumento",
+  "platform.networkReportDetail.reason": "Dahilan",
+  "platform.networkReportDetail.reporterBusiness": "Negosyong nag-ulat",
+  "platform.networkReportDetail.targetBusiness": "Negosyong iniulat"
 }

@@ -1761,5 +1761,8 @@
   "platform.legalAdmin.versionText": "Texto desta versão",
   "platform.legalAdmin.approvalRecord": "Registo de aprovação",
   "platform.legalAdmin.auditHistory": "Histórico de auditoria",
-  "platform.legalAdmin.lifecycle": "Ciclo de vida"
+  "platform.legalAdmin.lifecycle": "Ciclo de vida",
+  "platform.networkReportDetail.reason": "Motivo",
+  "platform.networkReportDetail.reporterBusiness": "Empresa denunciante",
+  "platform.networkReportDetail.targetBusiness": "Empresa denunciada"
 }
