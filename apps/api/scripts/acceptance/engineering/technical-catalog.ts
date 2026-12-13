@@ -1,0 +1,17 @@
+export const technicalCatalog = [
+  { id: 'source-control', provider: 'GitHub', evidence: '.github/workflows', owner: 'engineering' },
+  { id: 'api-runtime', provider: 'Cloudflare', evidence: 'apps/api/wrangler.toml', owner: 'engineering' },
+  { id: 'web-runtime', provider: 'Cloudflare', evidence: 'apps/web/wrangler.toml', owner: 'engineering' },
+  { id: 'customer-android', provider: 'Android application', evidence: 'apps/android-customer', owner: 'engineering' },
+  { id: 'database', provider: 'Neon PostgreSQL', evidence: 'apps/api/src/db/client.ts', owner: 'engineering' },
+  { id: 'migrations', provider: 'Drizzle', evidence: 'docs/MIGRATION-GOVERNANCE.md', owner: 'engineering' },
+  { id: 'payments', provider: 'Stripe', evidence: 'apps/api/src/billing/stripe-client.ts', owner: 'commercial-and-engineering' },
+  { id: 'payment-verifier', provider: 'Stripe verification', evidence: 'apps/private-stripe-verifier', owner: 'engineering' },
+  { id: 'mail-receiver', provider: 'Mail component', evidence: 'apps/mail-receiver', owner: 'engineering' },
+  { id: 'operational-alerts', provider: 'Ops alert integration', evidence: 'apps/api/src/lib/ops-alert.ts', owner: 'engineering' },
+  { id: 'platform-governance', provider: 'Tentaship', evidence: 'apps/api/src/platform/governance.routes.ts', owner: 'administration' },
+  { id: 'loyalty', provider: 'Tentaship', evidence: 'apps/api/src/loyalty', owner: 'business-and-engineering' },
+  { id: 'customer-auth', provider: 'Tentaship', evidence: 'apps/api/src/customer-auth', owner: 'engineering' },
+  { id: 'release-governance', provider: 'GitHub', evidence: 'docs/RELEASE-OWNERSHIP.md', owner: 'ownership' },
+  { id: 'recovery-runbook', provider: 'Operations', evidence: 'docs/OPERATIONS.md', owner: 'ownership-and-engineering' },
+] as const;
