@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
-import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
+import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, loadPostImageLibraryAction, type PostImageLibrary, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 import { publicationView, type PublicationView } from '@/lib/community-publication-view';
 import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
@@ -52,6 +52,19 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
   const [imageId, setImageId] = useState<string | null>(editing?.imageAssetId ?? null);
   const [imageError, setImageError] = useState<NonNullable<PostImageState['error']> | null>(null);
   const [uploading, setUploading] = useState(false);
+  const assets = useTranslations('loyalty.cardDesigner.assets');
+  const common = useTranslations('common.actions');
+  const [library, setLibrary] = useState<PostImageLibrary | null>(null);
+  const [libraryLoading, setLibraryLoading] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
+  async function openLibrary() {
+    setLibraryOpen(true);
+    setLibraryLoading(true);
+    setLibrary(null);
+    try { setLibrary(await loadPostImageLibraryAction()); }
+    catch { setLibrary({ state: 'unavailable' }); }
+    finally { setLibraryLoading(false); }
+  }
   async function chooseImage(file: File | undefined) {
     if (!file) return;
     setImageError(null);
@@ -61,7 +74,7 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
       const body = new FormData();
       body.set('file', file);
       const result = await uploadPostImageAction(body);
-      if (result.assetId) setImageId(result.assetId); else setImageError(result.error ?? 'failed');
+      if (result.assetId) { setImageId(result.assetId); setLibrary(null); setLibraryOpen(false); } else setImageError(result.error ?? 'failed');
     } catch {
       setImageError('failed');
     } finally {
@@ -127,6 +140,37 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
           />
           {imageId ? <Button type="button" size="sm" variant="outline" onClick={() => { setImageId(null); setImageError(null); }}>{t('composer.imageRemove')}</Button> : null}
           {uploading ? <span role="status" className="text-xs text-neutral-600">{t('composer.imageUploading')}</span> : null}
+        </div>
+        <div className="rounded-lg border border-neutral-200 p-3">
+          <Button type="button" size="sm" variant="outline" disabled={uploading || pending || libraryLoading}
+            aria-expanded={libraryOpen} aria-controls="post-image-library"
+            onClick={() => { if (libraryOpen) setLibraryOpen(false); else void openLibrary(); }}>
+            {assets('title')}
+          </Button>
+          {libraryOpen && (
+            <div id="post-image-library" className="mt-3 space-y-2">
+              {libraryLoading ? <p role="status" className="text-xs">{common('loading')}</p> :
+                library?.state === 'unavailable' ? (
+                  <div className="space-y-2"><p role="status" className="text-xs">{t('errors.imageUnavailable')}</p>
+                    <Button type="button" size="sm" variant="outline" disabled={uploading || pending} onClick={() => { void openLibrary(); }}>{common('retry')}</Button>
+                  </div>
+                ) : library?.state === 'ready' && (
+                  library.images.length === 0 ? <p className="text-xs">{assets('none')}</p> :
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label={assets('title')}>
+                      {library.images.map((image) => (
+                        <button key={image.id} type="button" disabled={uploading || pending}
+                          aria-pressed={imageId === image.id}
+                          aria-label={assets('option', { kind: t('composer.image'), width: image.width, height: image.height })}
+                          className="overflow-hidden rounded-lg border border-neutral-300 p-1 aria-pressed:border-brand-600 aria-pressed:ring-2 aria-pressed:ring-brand-600"
+                          onClick={() => { setImageId(image.id); setImageError(null); setLibraryOpen(false); }}>
+                          <img src={imageSrc(image.id)} alt="" loading="lazy" className="aspect-square w-full rounded object-cover" />
+                          <span className="block py-1 text-xs">{image.width}×{image.height}</span>
+                        </button>
+                      ))}
+                    </div>
+                )}
+            </div>
+          )}
         </div>
         <p id="post-image-help" className="text-xs text-neutral-600">{t('composer.imageHelp')}</p>
         {imageError ? <p role="alert" className="text-sm text-danger">{t(`errors.${imageError}`)}</p> : null}

@@ -1,0 +1,83 @@
+import { authorizeEngineering } from './engineering-auth';
+import type { EngineeringEnv } from './engineering-auth';
+import { technicalCatalog } from './technical-catalog';
+import { inspectInfrastructure } from './infrastructure-diagnostics';
+import type { InfrastructureEnv } from './infrastructure-diagnostics';
+import { readDatabase } from './database-diagnostics';
+import type { DatabaseEnv } from './database-diagnostics';
+type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv;
+
+const sections = [
+  ['/', 'Overview', 'Read-only engineering workspace'],
+  ['/architecture', 'Architecture', 'Source components and technical ownership domains'],
+  ['/development', 'Development', 'Repository and development evidence'],
+  ['/infrastructure', 'Infrastructure', 'Runtime and service inventory'],
+  ['/database', 'Database', 'Database and migration evidence'],
+  ['/diagnostics', 'Diagnostics', 'Operational alerts and future request tracing'],
+  ['/incidents', 'Incidents', 'Incident workflow planned in GOV-ENG-08'],
+  ['/releases', 'Releases', 'Existing release governance'],
+  ['/security', 'Security', 'Independent engineering access'],
+  ['/integrations', 'Integrations', 'Payment and communication components'],
+  ['/recovery', 'Recovery', 'Recovery procedures and evidence'],
+  ['/audit', 'Audit', 'Access events; durable audit integration pending'],
+] as const;
+const groups: Record<string, readonly string[]> = {
+  '/architecture': technicalCatalog.map((item) => item.id),
+  '/development': ['source-control', 'customer-android'],
+  '/infrastructure': ['api-runtime', 'web-runtime', 'mail-receiver'],
+  '/database': ['database', 'migrations'],
+  '/diagnostics': ['operational-alerts'],
+  '/releases': ['release-governance'],
+  '/integrations': ['payments', 'payment-verifier', 'mail-receiver'],
+  '/recovery': ['recovery-runbook'],
+};
+const headers = {
+  'Cache-Control': 'private, no-store, max-age=0',
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+};
+const plain = (status: number) => new Response('Not found', { status, headers: { ...headers, 'Content-Type': 'text/plain; charset=utf-8' } });
+const styles = 'html{color-scheme:light dark}body{font:16px system-ui,sans-serif;margin:0;background:Canvas;color:CanvasText}header{padding:1rem 1.5rem;border-bottom:1px solid GrayText}header p{margin:.3rem 0}a{color:LinkText}main{max-width:78rem;margin:auto;padding:1.5rem;display:grid;grid-template-columns:15rem 1fr;gap:2rem}nav a{display:block;padding:.55rem;border-radius:.35rem}nav a[aria-current=page]{font-weight:700;background:ButtonFace}section{min-width:0}article{border:1px solid GrayText;border-radius:.6rem;padding:1rem;margin:.7rem 0}code{overflow-wrap:anywhere}small{display:block;margin:.5rem 0}h1,h2,h3{line-height:1.2}@media(max-width:700px){main{grid-template-columns:1fr;gap:1rem}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}';
+function render(path: string, diagnostics: string) {
+  const section = sections.find((item) => item[0] === path);
+  if (!section) return null;
+  const navigation = sections.map(([href, name]) => '<a href="' + href + '"' + (href === path ? ' aria-current="page"' : '') + '>' + name + '</a>').join('');
+  const inventory = technicalCatalog.filter((item) => groups[path]?.includes(item.id)).map((item) => '<article><h3>' + item.id + '</h3><p>' + item.provider + ' · ' + item.owner + '</p><code>' + item.evidence + '</code><small>Live health: unknown · provider ownership: unverified</small></article>').join('');
+  const content = path === '/' ? '<article><h3>Technical catalogue</h3><p>' + technicalCatalog.length + ' registered source components. Source catalogue only; live status is unknown.</p></article><article><h3>Authority</h3><p>Engineering read access only. No database writes, release actions, credentials or operational moderation.</p></article>' : inventory || '<article><p>Not yet connected. No live data or privileged operation is available in this development slice.</p></article>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tentaship Engineering</title><style>' + styles + '</style></head><body><header><strong>TENTASHIP / ENGINEERING</strong><p>Private technical control centre · read-only</p></header><main><nav aria-label="Engineering navigation">' + navigation + '</nav><section><h1>' + section[1] + '</h1><p>' + section[2] + '</p>' + diagnostics + content + '</section></main></body></html>';
+}
+type Audit = (event: { event: 'tecc.access'; result: 'denied' | 'allowed'; subject?: string }) => void;
+export async function handleEngineering(request: Request, env: WorkspaceEnv, audit: Audit = (event) => console.info(JSON.stringify(event))) {
+  const authority = await authorizeEngineering(request, env);
+  if (!authority) {
+    audit({ event: 'tecc.access', result: 'denied' });
+    return plain(404);
+  }
+  audit({ event: 'tecc.access', result: 'allowed', subject: authority.subject });
+  if (request.method !== 'GET') return plain(405);
+  const path = new URL(request.url).pathname;
+  let diagnostics = '';
+  if (path === '/infrastructure') {
+    const report = await inspectInfrastructure(env);
+    const metrics = [
+      ['API deployment records returned', report.apiDeployments],
+      ['Web deployment records returned', report.webDeployments],
+      ['API cron schedules', report.apiSchedules],
+      ['Web cron schedules', report.webSchedules],
+      ['Configured queues observed on first page', report.configuredQueuesSeen],
+    ] as const;
+    diagnostics = '<article><h3>Cloudflare metadata</h3>' + metrics.map(([label, metric]) => '<p>' + label + ': ' + (metric.count ?? 'unknown') + ' (' + metric.status + ')</p>').join('') + '<small>Service uptime and queue backlog: unknown. Metadata is not a health proof.</small></article>';
+  }
+  if (path === '/database') {
+    const report = await readDatabase(env);
+    diagnostics = '<article><h3>Read-only database diagnostics</h3><p>Status: ' + report.status + '</p><p>Identity: ' + report.identity + '</p><p>Public tables: ' + (report.publicTableCount ?? 'unknown') + '</p><p>Migration entries: ' + (report.appliedMigrations ?? 'unknown') + ' / ' + report.expectedMigrations + '</p><p>Missing: ' + (report.missingMigrations ?? 'unknown') + ' · unexpected: ' + (report.unexpectedMigrations ?? 'unknown') + ' · duplicates: ' + (report.duplicateMigrationEntries ?? 'unknown') + '</p><small>Recovery readiness: unverified. Ledger identities are not proof of schema integrity or restore readiness.</small></article>';
+  }
+  const html = render(path, diagnostics);
+  if (!html) return plain(404);
+  return new Response(html, { headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
+}
+export default { fetch: (request: Request, env: WorkspaceEnv) => handleEngineering(request, env) };

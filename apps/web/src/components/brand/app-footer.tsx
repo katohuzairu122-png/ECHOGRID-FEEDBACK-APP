@@ -9,11 +9,12 @@ import { cn } from '@/lib/utils';
  */
 export function AppFooter({ className }: { className?: string | undefined }) {
   const t = useTranslations('legal.footer');
+  const footer = useTranslations('landing.marketing.footer');
   const link = 'hover:text-neutral-600';
   return (
     <footer className={cn('space-y-2 py-6 text-center text-xs text-neutral-400', className)}>
       <p>
-        An <span className="font-medium text-neutral-500">INFINICUS</span> Company
+        {footer('company')}
       </p>
       <nav aria-label={t('nav')} className="flex flex-wrap justify-center gap-x-4 gap-y-1">
         <Link href="/legal" className={link}>{t('center')}</Link>
@@ -23,8 +24,8 @@ export function AppFooter({ className }: { className?: string | undefined }) {
         <Link href="/legal/community-standards" className={link}>{t('community')}</Link>
         <Link href="/legal/business-services-agreement" className={link}>{t('business')}</Link>
         <Link href="/legal/legal-contact-notices" className={link}>{t('contact')}</Link>
-        <Link href="/support" className={link}>Support</Link>
-        <Link href="/refunds" className={link}>Refunds</Link>
+        <Link href="/support" className={link}>{footer('support')}</Link>
+        <Link href="/refunds" className={link}>{footer('refunds')}</Link>
       </nav>
     </footer>
   );

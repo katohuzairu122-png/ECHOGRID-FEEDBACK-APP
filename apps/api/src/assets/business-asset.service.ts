@@ -78,6 +78,16 @@ export class BusinessAssetService {
     return this.db.select().from(businessAssets).where(where).orderBy(desc(businessAssets.createdAt));
   }
 
+  /** Bounded, metadata-only library projection for the business's own ready post images. */
+  async listReadyPostImages(businessId: string) {
+    return this.db.select({
+      id: businessAssets.id, contentType: businessAssets.contentType,
+      width: businessAssets.width, height: businessAssets.height, byteSize: businessAssets.byteSize,
+    }).from(businessAssets).where(and(
+      eq(businessAssets.businessId, businessId), eq(businessAssets.kind, 'post_image'), eq(businessAssets.status, 'ready'),
+    )).orderBy(desc(businessAssets.createdAt), desc(businessAssets.id)).limit(50);
+  }
+
   /** Called once the bytes are safely stored. Only a pending asset can become ready. */
   async markReady(businessId: string, id: string): Promise<BusinessAssetRow> {
     const [row] = await this.db.update(businessAssets).set({ status: 'ready', readyAt: new Date() })
