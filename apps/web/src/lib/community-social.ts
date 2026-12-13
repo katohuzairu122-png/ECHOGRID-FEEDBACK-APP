@@ -129,6 +129,19 @@ export const getOwnPosts = () => load('/community/posts/mine', (raw): OwnPostIte
   });
 });
 
+export type OwnPostMedia = { postHandle: string; handle: string; state: 'pending' | 'approved' };
+export const getOwnPostMedia = () => load('/community/media/mine', (raw): OwnPostMedia[] => {
+  if (!Array.isArray(raw) || raw.length > 100) throw new Error('Invalid media list');
+  const valid = /^[A-Za-z0-9_-]{22}$/;
+  return raw.map((x) => {
+    const p = x as Record<string, unknown>;
+    if (!p || typeof p.postHandle !== 'string' || !valid.test(p.postHandle) ||
+        typeof p.handle !== 'string' || !valid.test(p.handle) ||
+        (p.state !== 'pending' && p.state !== 'approved')) throw new Error('Invalid media');
+    return { postHandle: p.postHandle, handle: p.handle, state: p.state };
+  });
+});
+
 export const getNotifications = () => load('/community/notifications?limit=30', (raw): { items: NotificationItem[] } => {
   const r = raw as { items?: unknown[] } | null;
   if (!r || !Array.isArray(r.items) || r.items.length > 50) throw new Error('Invalid notifications');
