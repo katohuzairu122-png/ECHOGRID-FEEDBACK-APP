@@ -4,6 +4,10 @@ import { buildDb } from '../../src/db/client';
 import { NetworkPostService } from '../../src/network/network-post.service';
 import { NetworkOfficialPublishingService } from '../../src/network/network-official-publishing.service';
 import { createNetworkFeedSource } from '../../src/network/network-feed-source';
+import { OfficialAttachmentService, readOfficialAttachment } from '../../src/network/official-media-attachments';
+import { FakeR2Bucket } from '../../src/assets/r2-asset-store';
+import { sha256Hex } from '../../src/assets/asset-store';
+import type { Bindings } from '../../src/config/env';
 import { appDbOf } from '../helpers/runtime-db';
 import { WELCOME_BODY, WELCOME_TITLE } from '../fixtures/welcome-to-tentaship';
 
@@ -98,6 +102,68 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     expect((await q('select state,live_revision_id from network_posts where id=$1', [post.id]))[0]).toMatchObject({ state: 'unpublished', live_revision_id: null });
     expect((await q('select status from network_post_revisions where id=$1', [revision.id]))[0].status).toBe('submitted');
     expect((await q('select count(*)::int n from network_official_media where revision_id=$1', [revision.id]))[0].n).toBe(2);
+  });
+
+  it('MEDIA-04BD: screened attachment follows the exact draft and approved live revision; quota, failed writes and scope fail closed', async () => {
+    // Real PostgreSQL and service lifecycle, synthetic image fixture and mock trusted provider/storage.
+    // This does NOT certify actual image decoding, malware scanning, or a deployed processing service.
+    const bucket = new FakeR2Bucket();
+    const u32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+    const chunk = (type: string, data: number[]) => [...u32(data.length), ...[...type].map(c=>c.charCodeAt(0)), ...data, 0,0,0,0];
+    const png = new Uint8Array([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,...chunk('IHDR',[...u32(300),...u32(300),8,6,0,0,0]),...chunk('IDAT',[1,2,3]),...chunk('IEND',[])]);
+    const upload = () => new Request('https://test.invalid', {method:'POST',body:png as unknown as BodyInit,headers:{'Content-Type':'image/png'}});
+    let screen = 'PASS';
+    const env = {
+      NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true', OFFICIAL_MEDIA_BUCKET:bucket, OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000',
+      OFFICIAL_MEDIA_PROCESSOR:{async fetch(request:Request) {
+        const bytes = new Uint8Array(await request.arrayBuffer());
+        const hash = await sha256Hex(bytes);
+        if (new URL(request.url).pathname === '/normalize') return new Response(bytes as unknown as BodyInit, {headers:{
+          'content-type':'image/png','x-decoded':'true','x-metadata-removed':'true','x-input-sha256':hash,'x-output-sha256':hash,
+        }});
+        return Response.json({checksum:hash,policyVersion:'test-only',malware:'PASS',content:screen});
+      }},
+    } as unknown as Bindings;
+    const db = appDbOf(buildDb(client));
+    const svc = new OfficialAttachmentService(db,env);
+    const {post,revision}=await draft('Official media integration image.');
+    await expect(svc.attach(post.handle,otherAdmin,'admin',upload())).rejects.toMatchObject({status:404});
+    screen='REVIEW_REQUIRED';
+    await expect(svc.attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_SCREENING_NOT_PASSED'});
+    expect(await svc.get(post.handle,owner)).toBeNull();
+    screen='PASS';
+    const lowQuota=new OfficialAttachmentService(db,{...env,OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1'});
+    await expect(lowQuota.attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_QUOTA_REACHED'});
+    bucket.failNext=true;
+    await expect(svc.attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_UNAVAILABLE'});
+    const pending=(await svc.get(post.handle,owner))!;
+    expect(pending.stored).toBe(false);
+    await expect(posts.submit(post.id,owner)).rejects.toThrow();
+    await expect(readOfficialAttachment(db,env,pending.id,'feed')).rejects.toMatchObject({status:404});
+    await svc.detach(post.handle,owner,'admin');
+    const media=await svc.attach(post.handle,owner,'admin',upload());
+    expect(media.stored).toBe(true);
+    await expect(svc.attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_ATTACHMENT_CONFLICT'});
+    await expect(readOfficialAttachment(db,env,media.id,{author:otherAdmin})).rejects.toMatchObject({status:404});
+    expect((await readOfficialAttachment(db,env,media.id,{author:owner})).contentType).toBe('image/png');
+    await expect(readOfficialAttachment(db,env,media.id,'feed')).rejects.toMatchObject({status:404});
+    await expect(posts.saveDraft(post.id,owner,{body:'Changed attachment text.',contentLocale:'en'})).rejects.toThrow();
+    await posts.submit(post.id,owner);
+    expect((await readOfficialAttachment(db,env,media.id,'moderator')).contentType).toBe('image/png');
+    await expect(client.query('UPDATE network_official_attachments SET detached_at=now() WHERE id=$1',[media.id])).rejects.toThrow();
+    await posts.approve(revision.id,approver1);
+    await expect(readOfficialAttachment(db,env,media.id,'feed')).rejects.toMatchObject({status:404});
+    await posts.approve(revision.id,approver2);
+    expect((await readOfficialAttachment(db,env,media.id,'feed')).contentType).toBe('image/png');
+    const withMedia=await feed.listVisible({customerId:customer,cursor:null,limit:50,includeOfficialMedia:true});
+    expect(withMedia.items.find(i=>i.handle===post.handle)?.officialMedia).toEqual({id:media.id,contentType:'image/png'});
+    expect((await visible()).find(i=>i.handle===post.handle)?.officialMedia).toBeUndefined();
+    await expect(readOfficialAttachment(db,{...env,NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'false'},media.id,'feed')).rejects.toMatchObject({status:404});
+    const stored=[...bucket.objects.values()][0]!;
+    stored.bytes[0]=0;
+    await expect(readOfficialAttachment(db,env,media.id,'feed')).rejects.toMatchObject({status:404});
+    await posts.withdraw(post.id);
+    await expect(readOfficialAttachment(db,env,media.id,'feed')).rejects.toMatchObject({status:404});
   });
 
   it('duplicate submission is idempotent and concurrent publication publishes exactly once', async () => {
