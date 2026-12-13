@@ -130,3 +130,5 @@ export * from './b2b-inquiries';
 export * from './privacy-rights-requests';
 export * from './community-moderation';
 export * from './loyalty-redemption-schedules';
+
+export * from './loyalty-account-reports';
