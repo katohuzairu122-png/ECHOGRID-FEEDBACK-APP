@@ -34,6 +34,7 @@ const id = 'aaaaaaaa-1111-4111-8111-111111111111';
 const workspace = {
   account: { id, businessId: 'business-1', customerId: 'customer-1', points: 42, visitCount: 2, lastVisitAt: null, status: 'active' },
   membershipStatus: 'active', customerName: 'Test customer',
+  membershipDates: { joined: '2026-12-01T00:00:00Z', left: null, suspended: null, business_exited: null, closed: null },
 };
 const transaction = { id: 'tx-1', loyaltyAccountId: id, type: 'adjustment', points: 5, notes: 'Correction', purchaseAmount: null, createdAt: '2026-12-01T00:00:00Z' };
 const access = (...permissions: string[]) => m.access.mockResolvedValue({ known: true, permissions: new Set(permissions) });
@@ -99,6 +100,18 @@ describe('LOY-CAM-01A customer workspace', () => {
   it('rejects transaction records for another account', async () => {
     m.api.mockImplementation(async (path: string) => path.endsWith('/workspace') ? workspace : [{ ...transaction, loyaltyAccountId: 'foreign' }]);
     await expect(page()).rejects.toThrow('NOT_FOUND');
+  });
+
+  it('renders persisted suspension date and suppresses purchases without removing adjustment authority', async () => {
+    m.api.mockImplementation(async (path: string) => path.endsWith('/workspace')
+      ? { ...workspace, membershipStatus: 'suspended', membershipDates: { ...workspace.membershipDates, suspended: '2026-12-02T00:00:00Z' } }
+      : [transaction]);
+    render(await page());
+    expect(screen.getByText('operations:false:true')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('customer.rewardWallet.membershipUnavailable');
+    expect(screen.getByText('directory.columns.joined')).toBeInTheDocument();
+    expect(screen.getAllByText('directory.status.suspended')).toHaveLength(2);
+    expect(screen.getByText('Correction')).toBeInTheDocument();
   });
 
   it('bounds pagination and uses a lookahead row', async () => {
