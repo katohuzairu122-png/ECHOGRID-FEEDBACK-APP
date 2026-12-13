@@ -1,3 +1,4 @@
+import { canPreviewLanguages } from '@/i18n/local-preview';
 import { notFound, redirect } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { resolveSupportedLocale, type QrResolveDto } from '@echo-grid-feedback/shared-types';
@@ -40,8 +41,8 @@ export default async function LoyaltyCheckinPage({ params, searchParams }: Loyal
   // LEGAL-CENTER-01E: the programme disclosure, only for a signed-in customer who can join; null (and the screen unchanged) while the API gate is off.
   const canJoin = Boolean(resolved?.actions.includes('JOIN_LOYALTY'));
   const disclosure = canJoin ? await loadJoinDisclosure({ qrToken: token }, `/loyalty/${encodeURIComponent(token)}`) : null;
-  const locale = resolveSupportedLocale((await getLocaleOverride()) ?? qr.defaultLocale);
-  const messages = await loadMessages(locale);
+  const locale = (await getLocaleOverride()) ?? resolveSupportedLocale(qr.defaultLocale);
+  const messages = await loadMessages(locale, await canPreviewLanguages());
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>

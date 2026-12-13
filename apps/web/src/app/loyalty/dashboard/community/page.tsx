@@ -1,3 +1,4 @@
+import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 import { getCommunityHub } from '@/lib/community-hub';
 import { getLocale } from 'next-intl/server';
 import { getCommunityPhoneEligibility, getCommunityTermsOffer } from '@/lib/community-membership';
@@ -23,7 +24,7 @@ export default async function CommunityPage({ searchParams }: CommunityPageProps
   const parsed = Number(Array.isArray(raw) ? raw[0] : raw);
   const offset = Number.isInteger(parsed) && parsed > 0 && parsed <= 100_000 ? parsed : 0;
   const locale = await getLocale();
-  const [data, phone, offer, badges, bridge] = await Promise.all([getCommunityHub(offset), getCommunityPhoneEligibility(), getCommunityTermsOffer(locale), getMyBadges(), loadCommunityTermsBridge()]);
+  const [data, phone, offer, badges, bridge] = await Promise.all([getCommunityHub(offset), getCommunityPhoneEligibility(), getCommunityTermsOffer(resolveSupportedLocale(locale)), getMyBadges(), loadCommunityTermsBridge()]);
   const controls = data.membership.status === 'ready'
     ? <>
         {/* LEGAL-CENTER-01F: an honest status about the Community terms; it never opens or closes joining (the offer above owns that). */}

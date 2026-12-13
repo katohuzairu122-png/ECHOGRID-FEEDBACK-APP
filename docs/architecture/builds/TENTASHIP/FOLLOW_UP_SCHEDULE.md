@@ -4,6 +4,10 @@
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
+## I18N-GLOBAL-FINAL — Controlled global-language runtime
+
+Owner directive, 2026-12-13: integrate the twelve existing priority drafts beside English, Spanish, French and Arabic; preserve the established locale preferences, legal documents, and business safeguards; and keep all new production choices off pending technical, native-language and Owner approval. [Runtime preparation and per-language evidence](I18N_GLOBAL_FINAL_RUNTIME.md). No merge, deploy, activation or shared migration authorized.
+
 ## BRANCH-PRO-01 — Professional Branch Management and Operational Workspace
 
 Owner supplied the BRANCH-PRO-01 brief on 2026-12-12 and authorized implementation via “Implement both.” First independent slice: professional tenant branch directory and detail, explicit branch location/status, staged creation review, scope-safe team and cashier summaries, branch reporting and existing QR/settings controls. [Authoritative implementation scope and outstanding work](BRANCH-PRO-01_WORKSPACE.md). No merge, deploy, shared migration or feature activation.

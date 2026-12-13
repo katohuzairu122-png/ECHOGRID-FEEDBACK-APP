@@ -1,3 +1,4 @@
+import { canPreviewLanguages } from '@/i18n/local-preview';
 import { notFound } from 'next/navigation';
 import { CustomerQrActions } from '@/components/customer-qr-actions';
 import { SettlementQrEntry } from '@/components/settlement-qr-entry';
@@ -48,8 +49,8 @@ export default async function FeedbackLandingPage({ params, searchParams }: Feed
   // business's locale from -- qr already carries defaultLocale (i18n &
   // Multi-Currency Block 2), so this overrides the root layout's
   // staff-resolved default with the scanned branch's own business locale.
-  const locale = resolveSupportedLocale((await getLocaleOverride()) ?? qr.defaultLocale);
-  const messages = await loadMessages(locale);
+  const locale = (await getLocaleOverride()) ?? resolveSupportedLocale(qr.defaultLocale);
+  const messages = await loadMessages(locale, await canPreviewLanguages());
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
