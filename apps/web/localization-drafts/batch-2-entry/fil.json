@@ -2695,7 +2695,54 @@
       "publishingAs": "Nagpa-publish bilang",
       "identityOfficial": "Opisyal na tagapaglathala",
       "identityBusiness": "Account ng negosyo",
-      "identityCustomer": "Miyembro ng komunidad"
+      "identityCustomer": "Miyembro ng komunidad",
+      "logoAlt": "Logo ng {name}",
+      "profileLink": "Tingnan ang pampublikong profile ng {name}",
+      "verified": "Na-verify na negosyo",
+      "verifiedHint": "Na-verify ng Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Handa nang i-publish",
+          "body": "Naka-publish ang profile ng iyong negosyo at aktibo ang iyong negosyo. Ang mga post na isinusumite mo ay sinusuri at nirerepaso ayon sa mga patakaran ng Komunidad."
+        },
+        "missing_requirements": {
+          "title": "Mga kailangang kumpletuhin",
+          "body": "Maaari ka nang magsulat at mag-save ng mga draft. Para magsumite ng post para sa pagsusuri, kumpletuhin ang mga sumusunod."
+        },
+        "pending_review": {
+          "title": "Naghihintay ng pagsusuri ang profile",
+          "body": "Naghihintay ng pagsusuri ng platform ang profile ng iyong negosyo. Maaari kang magsulat at mag-save ng mga draft; magbubukas ang pagsusumite kapag na-publish na ang profile."
+        },
+        "restricted": {
+          "title": "Limitado ang pag-publish",
+          "body": "Limitado ang pag-publish para sa negosyong ito. Mababasa pa rin ang kasaysayan ng iyong mga post. Buksan ang iyong mga abiso para makita ang susunod mong magagawa.",
+          "next": "Buksan ang mga abiso sa moderasyon"
+        },
+        "unavailable": {
+          "title": "Hindi available ang pag-publish",
+          "body": "Hindi available ang pag-publish sa Komunidad sa ilalim ng kasalukuyang patakaran. Mababasa pa rin ang iyong mga draft at kasaysayan."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Ang magagawa mo sa susunod",
+        "viewPost": "Tingnan ang post",
+        "trackLabel": "Pag-usad ng apela",
+        "stepDecision": "Desisyon",
+        "stepAppeal": "Natanggap ang apela",
+        "stepFinal": "Pinal na desisyon",
+        "next": {
+          "revision_rejected": "I-edit ang post para sundin ang ipinakitang patakaran, saka isumite muli. Ang tinanggihang bersyon ay hindi kailanman ipa-publish.",
+          "post_removed": "Basahin ang ipinakitang patakaran at maghanda ng bagong post na sumusunod dito. Kung hindi ka sang-ayon sa desisyon, maaari kang umapela habang bukas ang panahon ng apela.",
+          "post_removed_after_report": "Basahin ang ipinakitang patakaran at maghanda ng bagong post na sumusunod dito. Kung hindi ka sang-ayon sa desisyon, maaari kang umapela habang bukas ang panahon ng apela.",
+          "level_1": "Sinusuri ng isang tao ang iyong mga post bago i-publish. Sundin ang Mga Pamantayan ng Komunidad para maaprubahan ang iyong mga post.",
+          "level_2": "Suspendido ang pag-publish para sa iyong negosyo, kaya walang bagong post na mapa-publish. Kung bukas ang panahon ng apela, maaari kang umapela. Inaalis lamang ang restriksyon sa pamamagitan ng desisyon ng platform, hindi awtomatiko.",
+          "appeal_upheld": "Nananatili ang orihinal na desisyon at sarado na ang apela. Ihanda ang anumang bagong post alinsunod sa ipinakitang patakaran.",
+          "appeal_overturned": "Binawi ang desisyon. Walang kailangang gawin.",
+          "appeal_overturned_post_restored": "Binawi ang desisyon at live na muli ang post. Walang kailangang gawin.",
+          "appeal_modified": "Binago ang desisyon matapos ang iyong apela. Basahin ang na-update na desisyon sa itaas.",
+          "severity_modified": "Binago ang desisyon matapos ang iyong apela. Basahin ang na-update na desisyon sa itaas."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Buksan ang editor ng Komunidad para mag-anunsiyo ng panahon ng pagpapalit",

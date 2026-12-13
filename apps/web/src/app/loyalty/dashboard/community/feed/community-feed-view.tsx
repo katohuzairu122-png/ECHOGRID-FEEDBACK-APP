@@ -1,5 +1,6 @@
 import { RichContent } from '@/components/rich-content/rich-content';
 import { CATEGORY_ICON } from '@/components/rich-content/category-icons';
+import { BusinessAvatar, VerifiedBadge } from '@/components/rich-content/business-avatar';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { CommunityFeedResult } from '@/lib/community-feed-types';
@@ -29,12 +30,15 @@ export function CommunityFeedView({
   cursor = null,
   filter = 'all',
   followed = null,
+  logoUrls,
 }: {
   result: CommunityFeedResult;
   /** BCOMM-04: the current view. `following` shows only businesses the customer chose to follow. */
   filter?: 'all' | 'following';
   /** The customer's own followed business handles, or null when unknown (no follow control is then shown). */
   followed?: Set<string> | null;
+  /** MEDIA-FINAL-01A: resolved public logo URL per business-post handle (only where public media is bound); absent = initials fallback. */
+  logoUrls?: Record<string, string>;
   /** The cursor this page was loaded with (null on the first page); only used to offer a way back to the start. */
   cursor?: string | null;
 }) {
@@ -105,7 +109,14 @@ export function CommunityFeedView({
                           ? t('feed.official')
                           : item.contentClass === 'customer_post'
                             ? (item.sharedByName ? t('social.post.sharedBy', { name: item.sharedByName, author: item.authorName ?? t('social.post.someone') }) : (item.authorName ?? t('social.post.someone')))
-                            : (item.businessName ?? t('feed.business'))}
+                            : (
+                              // MEDIA-FINAL-01A: a business post is identified by the business's authoritative record: its logo (or the initials fallback), its name linked to its public profile, and the verified badge only while the platform verification is current.
+                              <span className="inline-flex flex-wrap items-center gap-2" data-testid="feed-business-identity">
+                                <BusinessAvatar name={item.businessName ?? t('feed.business')} logoUrl={logoUrls?.[item.handle] ?? null} size={28} alt={tr('logoAlt', { name: item.businessName ?? t('feed.business') })} />
+                                {item.businessHandle ? <Link href={`/b/${item.businessHandle}`} className="underline underline-offset-2" aria-label={tr('profileLink', { name: item.businessName ?? t('feed.business') })}>{item.businessName ?? t('feed.business')}</Link> : (item.businessName ?? t('feed.business'))}
+                                {item.businessVerified ? <VerifiedBadge label={tr('verified')} hint={tr('verifiedHint')} /> : null}
+                              </span>
+                            )}
                       </span>
                       <time dateTime={item.publishedAt}>
                         {t('feed.publishedOn', {
