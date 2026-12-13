@@ -113,6 +113,8 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['loyalty.richEditor.logoAlt', ['name']],
+  ['loyalty.richEditor.profileLink', ['name']],
   ['loyalty.redemptionSchedule.windowNumber', ['number']],
   ['loyalty.redemptionSchedule.window', ['from', 'until', 'zone']],
   ['businessCommunity.moderation.appeal.available', ['date']],

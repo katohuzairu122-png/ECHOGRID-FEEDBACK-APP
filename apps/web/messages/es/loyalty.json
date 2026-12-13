@@ -2529,7 +2529,54 @@
     "publishingAs": "Publicar como",
     "identityOfficial": "Editor oficial",
     "identityBusiness": "Cuenta de negocio",
-    "identityCustomer": "Miembro de la comunidad"
+    "identityCustomer": "Miembro de la comunidad",
+    "logoAlt": "Logotipo de {name}",
+    "profileLink": "Ver el perfil público de {name}",
+    "verified": "Negocio verificado",
+    "verifiedHint": "Verificado por Tentaship.",
+    "eligibility": {
+      "eligible": {
+        "title": "Listo para publicar",
+        "body": "El perfil de su negocio está publicado y el negocio está activo. Las publicaciones que envíe se comprueban y se revisan según las normas de la Comunidad."
+      },
+      "missing_requirements": {
+        "title": "Requisitos pendientes",
+        "body": "Ya puede escribir y guardar borradores. Para enviar una publicación a revisión, complete lo siguiente."
+      },
+      "pending_review": {
+        "title": "Perfil pendiente de revisión",
+        "body": "El perfil de su negocio espera la revisión de la plataforma. Puede escribir y guardar borradores; el envío se abre cuando el perfil esté publicado."
+      },
+      "restricted": {
+        "title": "La publicación está restringida",
+        "body": "La publicación está restringida para este negocio. El historial de sus publicaciones sigue siendo legible. Abra sus avisos para ver qué puede hacer a continuación.",
+        "next": "Abrir avisos de moderación"
+      },
+      "unavailable": {
+        "title": "Publicación no disponible",
+        "body": "La publicación en la Comunidad no está disponible según la política actual. Sus borradores y su historial siguen siendo legibles."
+      }
+    },
+    "moderation": {
+      "nextTitle": "Qué puede hacer ahora",
+      "viewPost": "Ver la publicación",
+      "trackLabel": "Progreso de la apelación",
+      "stepDecision": "Decisión",
+      "stepAppeal": "Apelación recibida",
+      "stepFinal": "Decisión final",
+      "next": {
+        "revision_rejected": "Edite la publicación para que cumpla la norma indicada y envíela de nuevo. Una versión rechazada nunca se publica.",
+        "post_removed": "Lea la norma indicada y prepare una publicación nueva que la cumpla. Si no está de acuerdo con la decisión, puede apelar mientras el plazo de apelación esté abierto.",
+        "post_removed_after_report": "Lea la norma indicada y prepare una publicación nueva que la cumpla. Si no está de acuerdo con la decisión, puede apelar mientras el plazo de apelación esté abierto.",
+        "level_1": "Una persona revisa sus publicaciones antes de publicarlas. Cumpla las Normas de la Comunidad para que sus publicaciones puedan aprobarse.",
+        "level_2": "La publicación está suspendida para su negocio, por lo que no se pueden publicar entradas nuevas. Si el plazo de apelación está abierto, puede apelar. Una restricción solo se levanta por decisión de la plataforma, nunca de forma automática.",
+        "appeal_upheld": "La decisión original se mantiene y la apelación queda cerrada. Prepare cualquier publicación nueva cumpliendo la norma indicada.",
+        "appeal_overturned": "La decisión se revocó. No necesita hacer nada.",
+        "appeal_overturned_post_restored": "La decisión se revocó y la publicación vuelve a estar activa. No necesita hacer nada.",
+        "appeal_modified": "La decisión se modificó tras su apelación. Lea la decisión actualizada más arriba.",
+        "severity_modified": "La decisión se modificó tras su apelación. Lea la decisión actualizada más arriba."
+      }
+    }
   },
   "redemptionSchedule": {
     "announce": "Abrir el editor de Comunidad para anunciar un horario",

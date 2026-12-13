@@ -564,6 +564,31 @@ Owner decision D1 is RESOLVED and mandatory: official direct publishing belongs 
 | MEDIA-02-ACCEPT | Signed-in browser acceptance | partly executed locally (disposable stack): platform owner, delegated publisher then revoked, ordinary administrator, moderator, business owner, eligible customer, customer without profile. Not executed: cashier and business manager in a browser (API-level SEC-MEDIA-13 covers cashier), installed PWA, RTL browser run, staging; W4 community browser journeys (en, ar) pass after the capability-probe memo fix; hosted CI verified on 48b858b4 |
 
 
+## MEDIA-FINAL-01 - Media series final development and Owner rulings (Owner directive 2026-12-13; development only; no merge, shared migration, deployment or unapproved activation)
+
+Rulings registered. Status words below are strict.
+
+| Id | Ruling or block | Status |
+| --- | --- | --- |
+| MEDIA-D1 | Authoritative business identity: every business Community publication identifies the business through its existing Tentaship business account (name, logo where available, existing verified status, link to the public profile). No independent publisher identities, no impersonation | approved (Owner); implemented, tested (unit, PostgreSQL integration, local) in 01A |
+| MEDIA-D2 | Existing business logo everywhere with one initials fallback; the badge only when the authoritative verification record (`business_verifications`, state verified, unexpired) confirms; payment, subscription or profile completion never confers it | approved (Owner); implemented, tested (local). Public media storage is not bound (`PUBLIC_MEDIA_BASE_URL` unset), so the initials fallback is what shows until storage is approved |
+| MEDIA-D3 | Customer avatars private by default; the existing public-profile visibility and consent rules; no new public-avatar opt-in | approved (Owner); preserved; tested (PostgreSQL integration, 01D); no new avatar rendering added |
+| MEDIA-D4 | Five server-derived publishing-eligibility states (eligible, missing requirements, pending review, restricted, unavailable) with no enforcement details, risk scores or thresholds | approved (Owner); implemented, tested (unit, PostgreSQL integration, local) in 01C |
+| MEDIA-D5 | Moderation and appeals: post status, permitted explanation, corrective-action guidance, appeal progress; reviewer separation, deadlines and audit unchanged; no automatic reinstatement | approved (Owner); implemented, tested (unit, local) in 01B |
+| MEDIA-D6 | Authority: owners and authorized managers per existing permissions; cashiers none; moderators by assigned permission; nothing auto-granted | approved (Owner); preserved, no change |
+| MEDIA-D7 | Business profile publication and Community post publication stay separate; a post never enrolls customers | approved (Owner); preserved |
+| MEDIA-D8 | Official direct publication unchanged, closed control, human review where disabled; AI screening never overrides deterministic policy | approved (Owner); preserved; not activated |
+| MEDIA-D9 | Localization on the established architecture; en, fr, es, ar published; 12 draft locales stay offline drafts | approved (Owner); implemented, tested (i18n suite) for the new strings; drafts not approved and not active |
+| MEDIA-D10 | Platform-owner designation | deferred (Owner); no account designated; needs a separate explicit instruction |
+| MEDIA-D11 | Numeric limits: no new or increased limits introduced; none required by this block | approved (Owner); preserved |
+| MEDIA-D12 | Release governance: no merge, shared migration, deployment or unapproved activation by the agent | approved (Owner); observed |
+| MEDIA-FINAL-01A | Business identity (logo, verified status, fallback, consistent identity on Feed, composer, eligibility) | implemented, tested (local); no migration |
+| MEDIA-FINAL-01B | Moderation experience (corrective-action guidance, appeal tracker) | implemented, tested (local) |
+| MEDIA-FINAL-01C | Publishing eligibility (server-derived state and identity in the existing eligibility route) | implemented, tested (local) |
+| MEDIA-FINAL-01D | Customer privacy (regression coverage; no new exposure) | implemented (tests only), tested (PostgreSQL integration, local) |
+| MEDIA-FINAL-01E | Browser acceptance | not started |
+| MEDIA-FINAL-01F | Integration and regression | not started |
+
 ### BP-06 — Public listing form: required and optional markers, and the account-opening language (Owner directive 2026-12-12)
 
 Owner report, with a screenshot of the production Public listing page: the form does not show which fields are required and which are optional, skipped required fields are not highlighted, and the publisher should adopt the language chosen when the account was opened. Development only; no migration, no control change.
