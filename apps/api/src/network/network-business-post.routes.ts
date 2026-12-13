@@ -96,6 +96,13 @@ networkBusinessPostRoutes.post('/images', async (c) => {
   return ok(c, { id: row.id, contentType: row.contentType, width: row.width, height: row.height, byteSize: row.byteSize }, created ? 201 : 200);
 });
 
+/** Recent reusable post pictures. Same tenant, scope, permission and image control as the existing upload/preview routes. */
+networkBusinessPostRoutes.get('/images', async (c) => {
+  imageStore(c);
+  c.header('Cache-Control', 'private, no-store');
+  return withAssets(c, async (service) => ok(c, await service.listReadyPostImages(c.get('businessId'))));
+});
+
 /** The business's OWN preview of one of its post images (tenant-scoped; never served to customers by this route). */
 networkBusinessPostRoutes.get('/images/:id', async (c) => {
   const id = z.string().uuid().safeParse(c.req.param('id'));
