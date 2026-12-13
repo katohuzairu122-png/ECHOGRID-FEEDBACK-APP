@@ -76,6 +76,22 @@ export async function listOpenAccountReports(db: Database) {
   return result.rows;
 }
 
+// A case-specific read, never a global customer lookup or an unrestricted export.
+export async function getAccountReportForReview(db: Database, reportId: string, reviewerId: string) {
+  return db.transaction(async (tx) => {
+    const result = await tx.execute(sql`select id,business_id as "businessId",account_id as "accountId",reason_code as "reasonCode",
+      reason,purchase_event_id as "purchaseEventId",status,created_at as "createdAt",reviewed_at as "reviewedAt",review_reason as "reviewReason"
+      from loyalty_account_reports r where id=${reportId}::uuid and reporter_user_id<>${reviewerId}::uuid
+      and not exists (select 1 from user_business_roles g where g.business_id=r.business_id
+        and g.user_id=${reviewerId}::uuid and g.deleted_at is null)`);
+    const row = result.rows[0] as ({ businessId: string } & Record<string, unknown>) | undefined;
+    if (!row) throw missing();
+    await createRepositories(tx).auditLog.record({ businessId: row.businessId, actorUserId: reviewerId,
+      action: 'loyalty.account_report_viewed', entityType: 'loyalty_account_report', entityId: reportId });
+    return row;
+  });
+}
+
 export async function reviewAccountReport(db: Database, reportId: string, reviewerId: string, input: ReviewInput) {
   const body = reviewAccountReportSchema.parse(input);
   return db.transaction(async (tx) => {
