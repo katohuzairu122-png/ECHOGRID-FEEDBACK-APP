@@ -82,6 +82,7 @@ export default async function CustomerAccountWorkspace({ params, searchParams }:
           {account.status === 'suspended' && <p>{t('staff.accounts.suspended')}</p>}
         </CardContent>
       </Card>
+      <Link className="underline" href={href + '/rewards'}>{t('customer.rewardWallet.businessRewards')}</Link>
       {(canPurchase || canAdjust) && (
         <Card>
           <CardContent className="flex flex-col items-start gap-3 p-4">
