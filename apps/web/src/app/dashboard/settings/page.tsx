@@ -30,6 +30,8 @@ export default async function BusinessSettingsPage() {
   if (!business) redirect('/dashboard');
 
   const t = await getTranslations('dashboard.settings');
+  const nav = await getTranslations('dashboard.nav');
+  const profile = await getTranslations('dashboard.profile');
 
   return (
     <div className="flex flex-col gap-6">
@@ -38,16 +40,15 @@ export default async function BusinessSettingsPage() {
         <p className="text-sm text-neutral-500">{business.name}</p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('profileTitle')}</CardTitle>
-          <CardDescription>{t('profileDescription')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ProfileForm user={user} />
-        </CardContent>
-      </Card>
+      <nav aria-label={t('title')} className="flex flex-wrap gap-2 rounded-xl border border-neutral-200 p-3">
+        <a href="#business-settings" className="rounded-lg px-3 py-2 text-sm font-medium underline underline-offset-4">{profile('businessTitle')}</a>
+        <a href="#account-settings" className="rounded-lg px-3 py-2 text-sm font-medium underline underline-offset-4">{profile('accountTitle')}</a>
+        {access.known && access.permissions.has('team:view') && <Link href="/dashboard/settings/team" className="rounded-lg px-3 py-2 text-sm font-medium underline underline-offset-4">{nav('team')}</Link>}
+        {access.known && access.permissions.has('billing:view') && <Link href="/dashboard/billing" className="rounded-lg px-3 py-2 text-sm font-medium underline underline-offset-4">{nav('billing')}</Link>}
+      </nav>
 
+      <section id="business-settings" aria-labelledby="business-settings-heading" className="flex scroll-mt-4 flex-col gap-3">
+        <h2 id="business-settings-heading" className="text-lg font-semibold">{profile('businessTitle')}</h2>
       <Card>
         <CardHeader>
           <CardTitle>{t('generalTitle')}</CardTitle>
@@ -57,7 +58,19 @@ export default async function BusinessSettingsPage() {
           <SettingsForm business={business} />
         </CardContent>
       </Card>
+      </section>
 
+      <section id="account-settings" aria-labelledby="account-settings-heading" className="flex scroll-mt-4 flex-col gap-3">
+        <h2 id="account-settings-heading" className="text-lg font-semibold">{profile('accountTitle')}</h2>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('profileTitle')}</CardTitle>
+          <CardDescription>{t('profileDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ProfileForm user={user} />
+        </CardContent>
+      </Card>
       <Card>
         <CardHeader>
           <CardTitle>{t('securityTitle')}</CardTitle>
@@ -67,8 +80,8 @@ export default async function BusinessSettingsPage() {
           <ChangePasswordForm />
         </CardContent>
       </Card>
-
-      {linkStatus ? <LinkedAccountsCard side="business" status={linkStatus} /> : null}
+        {linkStatus ? <LinkedAccountsCard side="business" status={linkStatus} /> : null}
+      </section>
 
       {access.known && access.permissions.has('business:delete') && (
         <Card>

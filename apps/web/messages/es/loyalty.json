@@ -771,7 +771,8 @@
             "recommendation": "Recomendación",
             "loyalty_journey": "Trayecto de lealtad"
           },
-          "mine": "Mis publicaciones"
+          "mine": "Mis publicaciones",
+          "imageFailedPostSaved": "Tu publicación se guardó, pero no se pudo adjuntar la imagen. Abre Mis publicaciones para volver a intentarlo."
         },
         "post": {
           "like": "Me gusta",

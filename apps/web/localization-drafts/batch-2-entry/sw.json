@@ -1169,7 +1169,8 @@
               "recommendation": "Pendekezo",
               "loyalty_journey": "Safari ya uaminifu"
             },
-            "mine": "Machapisho yangu"
+            "mine": "Machapisho yangu",
+            "imageFailedPostSaved": "Chapisho lako limehifadhiwa, lakini picha haikuweza kuambatishwa. Fungua Machapisho yangu ili ujaribu kuambatisha picha tena."
           },
           "post": {
             "like": "Penda",
