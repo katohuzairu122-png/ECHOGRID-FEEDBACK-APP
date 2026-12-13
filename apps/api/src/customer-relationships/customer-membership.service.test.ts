@@ -25,7 +25,7 @@ vi.mock('../repositories', () => ({
       findByCustomerAndBusiness: mocks.findMembership,
       listForCustomer: mocks.listMemberships,
       create: mocks.createMembership,
-      reactivate: mocks.reactivate,
+      reactivateLeft: mocks.reactivate,
       markLeft: mocks.markLeft,
     },
     consentGrants: {
@@ -182,6 +182,34 @@ describe('CustomerMembershipService.join: consent idempotency', () => {
       loyaltyAccount: account,
     });
     expect(mocks.reactivate).toHaveBeenCalledOnce();
+  });
+
+  it('refuses a stale left-state read before withdrawing or creating consent', async () => {
+    mocks.findMembership.mockResolvedValueOnce(membership('left'));
+    mocks.reactivate.mockResolvedValueOnce(undefined);
+    await expect(service().join(input)).rejects.toMatchObject({ status: 409, code: 'MEMBERSHIP_NOT_REACTIVATABLE' });
+    expect(mocks.reactivate).toHaveBeenCalledExactlyOnceWith('membership-1', CUSTOMER, BUSINESS, input.onboardingSource, input.onboardingReference);
+    expect(mocks.revokeActiveForPurpose).not.toHaveBeenCalled();
+    expect(mocks.createConsent).not.toHaveBeenCalled();
+    expect(mocks.findAccount).not.toHaveBeenCalled();
+  });
+
+  it('revokes stale join consent before recording fresh consent for a returning member', async () => {
+    mocks.findMembership.mockResolvedValueOnce(membership('left'));
+    mocks.findActiveConsent.mockResolvedValueOnce({ id: 'stale-grant', status: 'active' });
+    mocks.createConsent.mockResolvedValueOnce({ id: 'fresh-grant', status: 'active' });
+    await expect(service().join(input)).resolves.toMatchObject({ loyaltyAccount: account });
+    expect(mocks.revokeActiveForPurpose).toHaveBeenCalledExactlyOnceWith(CUSTOMER, BUSINESS, 'join_loyalty');
+    expect(firstCall(mocks.revokeActiveForPurpose)).toBeLessThan(firstCall(mocks.createConsent));
+    expect(mocks.findActiveConsent).not.toHaveBeenCalled();
+  });
+
+  it.each(['pending', 'suspended', 'business_exited', 'closed'])('does not reopen a %s membership or write consent', async (status) => {
+    mocks.findMembership.mockResolvedValueOnce(membership(status));
+    await expect(service().join(input)).rejects.toMatchObject({ status: 409, code: 'MEMBERSHIP_NOT_REACTIVATABLE' });
+    expect(mocks.reactivate).not.toHaveBeenCalled();
+    expect(mocks.revokeActiveForPurpose).not.toHaveBeenCalled();
+    expect(mocks.createConsent).not.toHaveBeenCalled();
   });
 
   it('records no new consent for a member who already has a live one', async () => {
