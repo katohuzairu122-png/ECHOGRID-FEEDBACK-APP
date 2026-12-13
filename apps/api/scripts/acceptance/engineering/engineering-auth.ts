@@ -21,7 +21,11 @@ function decode(value: string) {
   return Uint8Array.from(bytes, (c) => c.charCodeAt(0));
 }
 function json(value: string): unknown {
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(decode(value)));
+  const bytes = decode(value);
+  const decoded = new TextDecoder('utf-8').decode(bytes);
+  const encoded = new TextEncoder().encode(decoded);
+  if (encoded.length !== bytes.length || encoded.some((byte, i) => byte !== bytes[i])) throw new Error('invalid utf8');
+  return JSON.parse(decoded);
 }
 export const MAX_SESSION_SECONDS = 900;
 
