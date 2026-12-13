@@ -129,6 +129,17 @@ describe.skipIf(!databaseUrl)('Community post image: full-stack journey (disposa
     // 3. replace, then remove, then attach again
     const imgB = (await upload(png(800, 600, 22))).data.id;
     expect(imgB).not.toBe(imgA);
+    // The media library reuses the exact post images, never discloses storage keys or crosses tenant boundaries.
+    const library = await req(`${BP}/images`, own());
+    expect(library.status).toBe(200);
+    expect(library.headers.get('cache-control')).toBe('private, no-store');
+    const listing = ((await library.json()) as { data: Record<string, unknown>[] }).data;
+    expect(listing.map((row) => row.id)).toEqual(expect.arrayContaining([imgA, imgB]));
+    expect(listing.every((row) => Object.keys(row).sort().join(',') === 'byteSize,contentType,height,id,width')).toBe(true);
+    expect((await req(`${BP}/images`, { token: tok.other!, businessId: biz })).status).toBe(403);
+    expect((await req(`${BP}/images`)).status).toBe(401);
+    expect((await req(`${BP}/images`, { ...own(), env: { COMMUNITY_POST_IMAGES_ENABLED: 'false' } })).status).toBe(404);
+    expect((await req(`${BP}/images`, { ...own(), env: { ASSET_BUCKET: undefined } })).status).toBe(503);
     expect((await save(post.handle, 'Journey post one', imgB)).imageAssetId).toBe(imgB);
     expect((await save(post.handle, 'Journey post one', null)).imageAssetId).toBeNull();
     expect((await save(post.handle, 'Journey post one', imgB)).imageAssetId).toBe(imgB);
