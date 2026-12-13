@@ -872,6 +872,11 @@
       "verbs": ["DELETE", "INSERT", "SELECT"],
       "reason": "BCOMM-04 voluntary follow: customer-owned rows, created and removed by the customer through the Feed API, read for the Following filter"
     },
+    "network_official_media": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "MEDIA-04BD: private immutable quarantine evidence; runtime access withheld until storage quotas, retention and authorized attachment lifecycle are reviewed."
+    },
     "network_official_publications": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT"],
