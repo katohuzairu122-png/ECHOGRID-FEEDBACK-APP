@@ -39,6 +39,7 @@ export async function screenQuarantinedOfficialMedia(
   source: Quarantined,
   processor?: OfficialMediaProcessor,
   moderator?: OfficialMediaModerator,
+  beforeModeration?: () => Promise<void>,
 ): Promise<ScreenedOfficialMedia> {
   if (!processor || !moderator) throw unavailable();
   const bound = cap(source.contentType);
@@ -64,6 +65,7 @@ export async function screenQuarantinedOfficialMedia(
     if (!checked.ok || processed.durationMs !== null || await sha256Hex(checked.bytes) !== processed.outputSha256) throw invalid();
   }
 
+  await beforeModeration?.();
   let screening: Awaited<ReturnType<OfficialMediaModerator['screen']>>;
   try { screening = await moderator.screen({ bytes: bytes.slice(), checksum: processed.outputSha256, contentType: processed.contentType }); }
   catch { throw unavailable(); }

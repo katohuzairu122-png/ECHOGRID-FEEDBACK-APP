@@ -70,3 +70,11 @@ export async function DELETE(request:Request,{params}:{params:Promise<{handle:st
   try {return reply({result:await apiFetch<unknown>(`${moderationPath}/posts/${handle}/media`,{method:'DELETE'})});}
   catch(error){return reply({error:'Removal could not be confirmed.'},error instanceof ApiError && [401,403,404,409].includes(error.status)?error.status:503);}
 }
+
+export async function PATCH(request:Request,{params}:{params:Promise<{handle:string}>}){
+  const {handle}=await params;
+  if(request.headers.get('origin')!==new URL(request.url).origin||request.headers.get('sec-fetch-site')==='cross-site')return reply({error:'Request refused.'},403);
+  if(!/^[A-Za-z0-9_-]{22}$/.test(handle)||!canUsePlatform(await getCurrentUser()))return reply({error:'Not found.'},404);
+  try{return reply({result:await apiFetch<unknown>(`${moderationPath}/posts/${handle}/media/retry`,{method:'POST'})});}
+  catch(error){return reply({error:'Retry could not be confirmed.'},error instanceof ApiError&&[401,403,404,409].includes(error.status)?error.status:503);}
+}

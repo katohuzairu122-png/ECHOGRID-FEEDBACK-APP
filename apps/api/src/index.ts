@@ -95,6 +95,7 @@ import { platformNetworkModerationRoutes } from './platform/network-moderation.r
 import { platformLegalDocumentRoutes } from './platform/legal-documents.routes';
 import { publicLegalDocumentRoutes } from './public/legal-documents.routes';
 import { networkBusinessPostRoutes } from './network/network-business-post.routes';
+import { OfficialMediaJobService } from './network/official-media-jobs';
 import { officialMediaFeedRoutes } from './network/official-media-feed.routes';
 import { networkPostImageRoutes } from './network/network-post-image.routes';
 import { networkFollowRoutes } from './network/network-follow.routes';
@@ -502,6 +503,8 @@ async function queue(batch: MessageBatch<PlatformJob>, env: Bindings, ctx: Execu
           // Notifications Block 2 -- same "shares this consumer, not a new
           // queue" reasoning as generate_summary above.
           await notificationDelivery.deliver(message.body);
+        } else if (message.body.type === 'process_official_media') {
+          await new OfficialMediaJobService(db,env).process(message.body.jobId);
         } else if (message.body.type === 'escalate_critical_incident') {
           // Automated Feedback Sorting -- the per-incident half of critical
           // escalation; the sweep that decides WHICH incidents qualify runs

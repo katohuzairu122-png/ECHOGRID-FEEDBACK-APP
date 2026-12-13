@@ -11,7 +11,7 @@ export function describeQueueFailure(body: unknown, attempts: unknown): {
   const type = body !== null && typeof body === 'object' && !Array.isArray(body)
     ? (body as Record<string, unknown>).type : undefined;
   const jobType = type === 'classify_feedback' || type === 'generate_summary' ||
-    type === 'send_notification' || type === 'escalate_critical_incident' ? type : 'unknown';
+    type === 'send_notification' || type === 'escalate_critical_incident' || type === 'process_official_media' ? type : 'unknown';
   const payloadValid = isPlatformJob(body);
   return {
     jobType,

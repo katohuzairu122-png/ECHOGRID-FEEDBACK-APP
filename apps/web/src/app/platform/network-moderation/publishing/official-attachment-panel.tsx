@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui';
 import { moderationPath } from '../moderation';
 
-type Attachment={id:string;contentType:string;stored:boolean;durationMs:number|null};
+type Attachment={id:string;contentType:string;stored:boolean;durationMs:number|null;state?:string;canRetry?:boolean;errorCode?:string|null};
 export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refreshKey:string}) {
   const [attachment,setAttachment]=useState<Attachment|null>(null);
   const [file,setFile]=useState<File|null>(null);
@@ -23,7 +23,13 @@ export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refre
     }).catch(()=>{if(!controller.signal.aborted)setEditable(false);});
     return ()=>controller.abort();
   },[handle,path,refreshKey]);
-  async function change(method:'POST'|'DELETE') {
+  const jobState=attachment?.state;
+  useEffect(()=>{
+    if(!editable||!jobState||!['VALIDATING','UPLOADED','PROCESSING','MODERATION_PENDING'].includes(jobState))return;
+    const timer=setInterval(()=>{fetch(path,{cache:'no-store'}).then(async r=>{if(r.ok){const j=await r.json();setAttachment(j.result);}}).catch(()=>undefined);},3000);
+    return ()=>clearInterval(timer);
+  },[editable,path,jobState]);
+  async function change(method:'POST'|'DELETE'|'PATCH') {
     if(busy||!editable||(!file&&method==='POST'))return;
     if(method==='POST'&&file&&(!['image/jpeg','image/png','image/webp','video/mp4'].includes(file.type)||file.size<1||file.size>(file.type==='video/mp4'?5:3)*1024*1024)){setMessage('Choose a supported file within 3 MiB (image) or 5 MiB (video).');return;}
     setBusy(true);setMessage('');
@@ -33,7 +39,7 @@ export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refre
       if(!r.ok)throw new Error(typeof j.error==='string'?j.error:'The change could not be confirmed.');
       setAttachment(method==='DELETE'?null:j.result);
       setFile(null);
-      setMessage(method==='DELETE'?'Attachment removed from this draft.':'Media screened and stored on the saved draft. It is not published.');
+      setMessage(method==='DELETE'?'Attachment removed from this draft.':j.result?.stored?'Media screened and stored on the saved draft. It is not published.':'Media job recorded. Publication remains blocked until it is ready.');
     }catch(error){
       setMessage(error instanceof Error&&error.message.length<=220?error.message:'The change could not be confirmed. Refresh the draft to check its status.');
       const r=await fetch(path,{cache:'no-store'}).catch(()=>null);
@@ -44,10 +50,11 @@ export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refre
     <h3 id="official-attachment-title" className="font-medium">Add media to saved draft</h3>
     <p className="text-sm">Save the current text before attaching. One screened image or MP4 clip up to ten seconds per revision. Remove the attachment before editing the text. Media is not visible until the post is published.</p>
     {!editable?<p>Save or open an editable draft first.</p>:attachment?<div className="space-y-2">
-      <p>{attachment.stored?'Screened and stored':'Storage not confirmed — remove before publishing'}</p>
+      <p>{attachment.stored?'Screened and stored':attachment.state==='REJECTED'?'Media did not pass screening. Remove it or contact moderation.':attachment.state==='FAILED'?'Processing failed. Retry if available or remove the file.':attachment.state==='MODERATION_PENDING'?'Moderation pending':attachment.state==='PROCESSING'?'Processing media':attachment.state==='UPLOADED'?'Uploaded — waiting for processing':'Storage not confirmed — remove before publishing'}</p>
       {attachment.stored&&(attachment.contentType==='video/mp4'
         ?<video src={`${moderationPath}/media-preview/${attachment.id}?draft=1`} controls playsInline preload="none" className="max-w-full" aria-label="Draft video preview"/>
         :<img src={`${moderationPath}/media-preview/${attachment.id}?draft=1`} className="max-w-full" alt="Draft media preview"/>)}
+      {attachment.canRetry&&<Button type="button" variant="outline" disabled={busy} onClick={()=>void change('PATCH')}>Retry processing</Button>}
       <Button type="button" variant="outline" disabled={busy} onClick={()=>void change('DELETE')}>Remove attachment</Button>
     </div>:<div className="space-y-2">
       <label htmlFor="official-attach-file">JPEG, PNG, WebP or MP4</label>

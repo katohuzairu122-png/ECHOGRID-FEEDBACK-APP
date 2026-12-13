@@ -52,6 +52,8 @@ export function isPlatformJob(value: unknown): value is PlatformJob {
         optionalText(value.subject) && typeof value.body === 'string' && value.body.length <= 100000;
     case 'escalate_critical_incident':
       return hasKeys(value,['type','incidentId','businessId']) && validId(value.incidentId) && validId(value.businessId);
+    case 'process_official_media':
+      return hasKeys(value,['type','jobId']) && typeof value.jobId==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.jobId);
     default:
       return false;
   }

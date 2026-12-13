@@ -13,7 +13,7 @@ import type { EscalateCriticalIncidentJob } from '../feedback/critical-alert-job
  * parameter types via normal contravariant function-parameter typing, so
  * nothing at the call sites needs to change as this union grows.
  */
-export type PlatformJob = SentimentJob | SendNotificationJob | EscalateCriticalIncidentJob;
+export type PlatformJob = SentimentJob | SendNotificationJob | EscalateCriticalIncidentJob | {type:'process_official_media';jobId:string};
 
 /**
  * Wrangler resource + secret bindings available on `c.env` for every request.
@@ -313,6 +313,7 @@ export interface Bindings {
   NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED?: string | undefined;
   NETWORK_OFFICIAL_ATTACHMENTS_ENABLED?: string | undefined;
   OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES?: string | undefined;
+  OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?: string | undefined;
   OFFICIAL_MEDIA_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   OFFICIAL_MEDIA_PROCESSOR?: import('../network/official-media-provider').OfficialMediaServiceBinding | undefined;
   /** MEDIA-02E: customer direct publication after a screening PASS. Disabled unless exactly "true" and only while customer posts are open. Needs migration 0165. Not set in wrangler.toml; activation is the Owner's decision. */

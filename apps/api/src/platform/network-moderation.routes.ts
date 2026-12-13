@@ -22,6 +22,7 @@ import { requireNetworkPlatformPermission } from './network-permissions';
 import { networkAuthorityGuard, resolveNetworkAuthority, DELEGABLE_SCOPES, type AuthorityResolver, type NetworkAuthority } from './network-authority';
 import { NetworkPublishingAccessService } from '../network/network-publishing-access.service';
 import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
+import { OfficialMediaJobService, officialMediaJobsEnabled } from '../network/official-media-jobs';
 import { OfficialAttachmentService, officialMediaEnabled, readOfficialAttachment } from '../network/official-media-attachments';
 import { preflightOfficialMedia } from '../network/official-media-preflight';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
@@ -198,19 +199,24 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.get('/posts/:handle/media', needs('network:author'), async c => {
     if (!officialMediaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
     const h = await open(c);
-    try { c.header('Cache-Control', 'private, no-store'); return ok(c, await new OfficialAttachmentService(h.db,c.env).get(handleOf(c), c.get('userId') as string)); }
+    try { c.header('Cache-Control', 'private, no-store'); return ok(c, await new OfficialMediaJobService(h.db,c.env).get(handleOf(c), c.get('userId') as string)); }
     finally { h.release(); }
   });
   routes.post('/posts/:handle/media', needs('network:author'), async c => {
-    if (!officialMediaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    if (!officialMediaJobsEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
     const h = await open(c);
     try {
       c.header('Cache-Control', 'private, no-store');
-      const result = await new OfficialAttachmentService(h.db,c.env).attach(handleOf(c), c.get('userId') as string,c.get('platformRole'),c.req.raw);
-      c.set('auditMetadata',{action:'network.official_media_stored',entityType:'network_official_attachment',entityId:result.id,details:{contentType:result.contentType,byteSize:result.byteSize,durationMs:result.durationMs}});
-      return ok(c,result,201);
+      const result=await new OfficialMediaJobService(h.db,c.env).start(handleOf(c),c.get('userId') as string,c.get('platformRole'),c.req.raw);
+      c.set('auditAlreadyRecorded',true);
+      return ok(c,result,202);
     }
     finally { h.release(); }
+  });
+  routes.post('/posts/:handle/media/retry', needs('network:author'), async c=>{
+    if(!officialMediaJobsEnabled(c.env))throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try{const result=await new OfficialMediaJobService(h.db,c.env).retry(handleOf(c),c.get('userId') as string,c.get('platformRole'));c.set('auditAlreadyRecorded',true);return ok(c,result,202);}finally{h.release();}
   });
   routes.delete('/posts/:handle/media', needs('network:author'), async c => {
     if (c.env.NETWORK_OFFICIAL_ATTACHMENTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
@@ -233,7 +239,9 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
         count(*) filter(where detached_at is not null)::int as detached,
         count(*) filter(where stored_at is null and detached_at is null)::int as pending,
         coalesce(sum(byte_size),0)::text as reserved_bytes,
-        coalesce(sum(byte_size) filter(where stored_at is not null),0)::text as stored_bytes
+        coalesce(sum(byte_size) filter(where stored_at is not null),0)::text as stored_bytes,
+        (select coalesce(sum(m.byte_size),0)::text from network_official_media_jobs j join network_official_media m on m.id=j.input_id) as input_reserved_bytes,
+        (select coalesce(sum(attempts),0)::int from network_official_media_jobs) as processing_attempts
         from network_official_attachments`);
       return ok(c,result.rows[0]);
     } finally {h.release();}
@@ -439,7 +447,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.get('/access/me', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const authority = await resolveAuthority(c);
-    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaAttachmentsEnabled: officialMediaEnabled(c.env) && authority.permissions.has('network:author'), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
+    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaAttachmentsEnabled: officialMediaJobsEnabled(c.env) && authority.permissions.has('network:author'), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
   });
   routes.get('/access/delegations', needs('network:delegate_publisher'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
