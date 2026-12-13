@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { INTENDED_UI_LOCALES, isRegisteredLocale, LOCALE_REGISTRY, SUPPORTED_LOCALES } from './locale-registry';
+import { INTENDED_UI_LOCALES, isRegisteredLocale, LOCALE_REGISTRY } from './locale-registry';
 
 export * from './locale-registry';
 
@@ -14,7 +14,7 @@ export function textDirection(locale: string | null | undefined): 'rtl' | 'ltr' 
   return isRtlLocale(locale) ? 'rtl' : 'ltr';
 }
 
-export const DEFAULT_LOCALE = 'en' satisfies (typeof SUPPORTED_LOCALES)[number];
+export const DEFAULT_LOCALE = 'en' satisfies (typeof INTENDED_UI_LOCALES)[number];
 
 /**
  * Matches businesses.defaultTimezone's DB default exactly (see
