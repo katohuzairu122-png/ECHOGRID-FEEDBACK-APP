@@ -25,10 +25,11 @@ export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refre
   },[handle,path,refreshKey]);
   const jobState=attachment?.state;
   useEffect(()=>{
-    if(!editable||!jobState||!['VALIDATING','UPLOADED','PROCESSING','MODERATION_PENDING'].includes(jobState))return;
-    const timer=setInterval(()=>{fetch(path,{cache:'no-store'}).then(async r=>{if(r.ok){const j=await r.json();setAttachment(j.result);}}).catch(()=>undefined);},3000);
-    return ()=>clearInterval(timer);
-  },[editable,path,jobState]);
+    if(busy||!editable||!jobState||!['VALIDATING','UPLOADED','PROCESSING','MODERATION_PENDING'].includes(jobState))return;
+    const controller=new AbortController();
+    const timer=setInterval(()=>{fetch(path,{cache:'no-store',signal:controller.signal}).then(async r=>{if(r.ok){const j=await r.json();if(!controller.signal.aborted)setAttachment(j.result);}}).catch(()=>undefined);},3000);
+    return ()=>{clearInterval(timer);controller.abort();};
+  },[busy,editable,path,jobState]);
   async function change(method:'POST'|'DELETE'|'PATCH') {
     if(busy||!editable||(!file&&method==='POST'))return;
     if(method==='POST'&&file&&(!['image/jpeg','image/png','image/webp','video/mp4'].includes(file.type)||file.size<1||file.size>(file.type==='video/mp4'?5:3)*1024*1024)){setMessage('Choose a supported file within 3 MiB (image) or 5 MiB (video).');return;}

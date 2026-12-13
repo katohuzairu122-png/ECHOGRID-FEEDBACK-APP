@@ -4,6 +4,7 @@ import { buildDb } from '../../src/db/client';
 import { NetworkPostService } from '../../src/network/network-post.service';
 import { NetworkOfficialPublishingService } from '../../src/network/network-official-publishing.service';
 import { createNetworkFeedSource } from '../../src/network/network-feed-source';
+import { OfficialMediaJobService } from '../../src/network/official-media-jobs';
 import { OfficialAttachmentService, readOfficialAttachment } from '../../src/network/official-media-attachments';
 import { FakeR2Bucket } from '../../src/assets/r2-asset-store';
 import { sha256Hex } from '../../src/assets/asset-store';
@@ -164,6 +165,62 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     await expect(readOfficialAttachment(db,env,media.id,'feed')).rejects.toMatchObject({status:404});
     await posts.withdraw(post.id);
     await expect(readOfficialAttachment(db,env,media.id,'feed')).rejects.toMatchObject({status:404});
+  });
+
+  it('MEDIA-04BD durable job: input private before enqueue, draft blocked, retry, one ready output and duplicate delivery', async () => {
+    const bucket=new FakeR2Bucket();
+    const u32=(n:number)=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255];
+    const chunk=(type:string,data:number[])=>[...u32(data.length),...[...type].map(c=>c.charCodeAt(0)),...data,0,0,0,0];
+    const png=new Uint8Array([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a,...chunk('IHDR',[...u32(300),...u32(300),8,6,0,0,0]),...chunk('IDAT',[1,2,3]),...chunk('IEND',[])]);
+    const upload=()=>new Request('https://test.invalid',{method:'POST',body:png as unknown as BodyInit,headers:{'Content-Type':'image/png'}});
+    const queued:string[]=[];
+    let available=false;
+    let normalizeCalls=0;
+    const env={
+      NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true',OFFICIAL_MEDIA_BUCKET:bucket,OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000',OFFICIAL_MEDIA_RETENTION_POLICY_VERSION:'disposable-policy',
+      JOBS:{send:async (job:{jobId:string})=>{queued.push(job.jobId);}},
+      OFFICIAL_MEDIA_PROCESSOR:{async fetch(request:Request){
+        const bytes=new Uint8Array(await request.arrayBuffer());const hash=await sha256Hex(bytes);
+        if(new URL(request.url).pathname==='/normalize'){
+          normalizeCalls++;
+          if(!available)return new Response(null,{status:503});
+          return new Response(bytes as unknown as BodyInit,{headers:{'content-type':'image/png','x-decoded':'true','x-metadata-removed':'true','x-input-sha256':hash,'x-output-sha256':hash}});
+        }
+        return Response.json({checksum:hash,policyVersion:'synthetic',malware:'PASS',content:'PASS'});
+      }},
+    } as unknown as Bindings;
+    const db=appDbOf(buildDb(client));
+    const svc=new OfficialMediaJobService(db,env);
+    const {post,revision}=await draft('Official queued attachment.');
+    await expect(svc.start(post.handle,otherAdmin,'admin',upload())).rejects.toMatchObject({status:404});
+    await expect(new OfficialMediaJobService(db,{...env,OFFICIAL_MEDIA_RETENTION_POLICY_VERSION:undefined}).start(post.handle,owner,'admin',upload())).rejects.toMatchObject({status:404});
+    const first=await svc.start(post.handle,owner,'admin',upload());
+    expect(first.state).toBe('UPLOADED');
+    expect(bucket.objects.has('official/input/'+first.jobId)).toBe(true);
+    expect(queued).toEqual([first.jobId]);
+    expect((await svc.start(post.handle,owner,'admin',upload())).jobId).toBe(first.jobId);
+    expect(queued).toHaveLength(1);
+    await expect(posts.submit(post.id,owner)).rejects.toThrow();
+    await expect(publishing.publishDirect(post.handle,owner,'admin')).rejects.toThrow();
+    await expect(readOfficialAttachment(db,env,first.jobId,'feed')).rejects.toMatchObject({status:404});
+    await svc.process(first.jobId);
+    expect(await svc.get(post.handle,owner)).toMatchObject({state:'FAILED',canRetry:true});
+    await svc.retry(post.handle,owner,'admin');
+    expect(queued).toEqual([first.jobId,first.jobId]);
+    available=true;
+    await svc.process(first.jobId);
+    const ready=await svc.get(post.handle,owner);
+    expect(ready).toMatchObject({state:'READY',stored:true});
+    expect(normalizeCalls).toBe(2);
+    await svc.process(first.jobId);
+    expect(normalizeCalls).toBe(2);
+    expect((await q('select count(*)::int n from network_official_attachments where revision_id=$1 and detached_at is null',[revision.id]))[0].n).toBe(1);
+    await posts.submit(post.id,owner);
+    await posts.approve(revision.id,approver1);await posts.approve(revision.id,approver2);
+    expect((await readOfficialAttachment(db,env,ready!.id,'feed')).contentType).toBe('image/png');
+    await expect(client.query("update network_official_media_jobs set cancelled_at=now() where id=$1",[first.jobId])).rejects.toThrow();
+    await posts.withdraw(post.id);
+    await expect(readOfficialAttachment(db,env,ready!.id,'feed')).rejects.toMatchObject({status:404});
   });
 
   it('duplicate submission is idempotent and concurrent publication publishes exactly once', async () => {

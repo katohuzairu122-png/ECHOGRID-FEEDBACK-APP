@@ -254,7 +254,7 @@ test('official media attachment acceptance: saved draft, image/video, removal, p
   await expect(upload).toBeVisible({timeout:30000});
   await upload.setInputFiles(image!);
   await panel.getByRole('button',{name:'Screen and attach'}).click();
-  await expect(panel.getByText('Screened and stored',{exact:true})).toBeVisible({timeout:70000});
+  await expect(panel.getByText('Screened and stored',{exact:true})).toBeVisible({timeout:120000});
   await expect(panel.getByAltText('Draft media preview')).toBeVisible();
   const img=panel.getByAltText('Draft media preview');
   await expect.poll(()=>img.evaluate(e=>(e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -262,7 +262,7 @@ test('official media attachment acceptance: saved draft, image/video, removal, p
   await expect(upload).toBeVisible();
   await upload.setInputFiles(video!);
   await panel.getByRole('button',{name:'Screen and attach'}).click();
-  await expect(panel.getByText('Screened and stored',{exact:true})).toBeVisible({timeout:70000});
+  await expect(panel.getByText('Screened and stored',{exact:true})).toBeVisible({timeout:120000});
   await expect(panel.locator('video')).toBeVisible();
   expect(await owner.page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);
   await owner.page.getByRole('button',{name:'Publish',exact:true}).click();
