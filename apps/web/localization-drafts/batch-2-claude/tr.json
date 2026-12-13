@@ -1797,5 +1797,17 @@
   "platform.communityModeration.suspensionLifted": "Askıya alma kaldırıldı",
   "platform.communityModeration.postWithdrawn": "Gönderi geri çekildi",
   "platform.communityModeration.postPinned": "Gönderi sabitlendi",
-  "platform.communityModeration.postUnpinned": "Gönderinin sabiti kaldırıldı"
+  "platform.communityModeration.postUnpinned": "Gönderinin sabiti kaldırıldı",
+  "platform.communityModeration.appealLoadError": "İtiraz kuyruğu yüklenemedi.",
+  "platform.communityModeration.noAppeals": "Açık itiraz yok.",
+  "platform.communityModeration.openAppeals": "Açık itirazlar",
+  "platform.communityModeration.decideAppeal": "Bu itirazı karara bağla",
+  "platform.communityModeration.decision": "Karar",
+  "platform.communityModeration.uphold": "Kararı onayla",
+  "platform.communityModeration.overturn": "Kararı boz",
+  "platform.communityModeration.modify": "Kararı değiştir",
+  "platform.communityModeration.decisionReason": "Kararın gerekçesi (işletmeye gösterilir)",
+  "platform.communityModeration.recordDecision": "Kararı kaydet",
+  "platform.communityModeration.rescreenPolicy": "Geçerli politikaya göre yeniden incele",
+  "platform.communityModeration.confirmViolation": "İhlali doğrula ve kaldır"
 }

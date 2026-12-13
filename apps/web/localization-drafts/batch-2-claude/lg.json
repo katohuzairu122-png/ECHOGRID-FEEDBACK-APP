@@ -1797,5 +1797,17 @@
   "platform.communityModeration.suspensionLifted": "Okuyimiriza kuggyiddwawo",
   "platform.communityModeration.postWithdrawn": "Ekiwandiiko kiggyiddwayo",
   "platform.communityModeration.postPinned": "Ekiwandiiko kiteekeddwa waggulu",
-  "platform.communityModeration.postUnpinned": "Ekiwandiiko kiggyiddwa waggulu"
+  "platform.communityModeration.postUnpinned": "Ekiwandiiko kiggyiddwa waggulu",
+  "platform.communityModeration.appealLoadError": "Olukalala lw’okujulira terugguddwawo.",
+  "platform.communityModeration.noAppeals": "Tewali kujulira kutannasalibwawo.",
+  "platform.communityModeration.openAppeals": "Okujulira okutannasalibwawo",
+  "platform.communityModeration.decideAppeal": "Salawo ku kujulira kuno",
+  "platform.communityModeration.decision": "Okusalawo",
+  "platform.communityModeration.uphold": "Kuuma ekyasalibwawo",
+  "platform.communityModeration.overturn": "Sazaamu ekyasalibwawo",
+  "platform.communityModeration.modify": "Kyusa ekyasalibwawo",
+  "platform.communityModeration.decisionReason": "Ensonga lwaki osazeewo (bizinesi ejja kugiraba)",
+  "platform.communityModeration.recordDecision": "Wandiika ekyasalibwawo",
+  "platform.communityModeration.rescreenPolicy": "Kebera nate ng’ogoberera enkola eriwo",
+  "platform.communityModeration.confirmViolation": "Kakasa nti amateeka gamenyeddwa era oggyewo"
 }

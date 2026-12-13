@@ -381,6 +381,18 @@
     "suspensionLifted": "Suspensión levantada",
     "postWithdrawn": "Publicación retirada",
     "postPinned": "Publicación fijada",
-    "postUnpinned": "Publicación desfijada"
+    "postUnpinned": "Publicación desfijada",
+    "appealLoadError": "No se pudo cargar la cola de apelaciones.",
+    "noAppeals": "No hay apelaciones abiertas.",
+    "openAppeals": "Apelaciones abiertas",
+    "decideAppeal": "Resolver esta apelación",
+    "decision": "Decisión",
+    "uphold": "Ratificar",
+    "overturn": "Revocar",
+    "modify": "Modificar",
+    "decisionReason": "Motivo de la decisión (visible para el negocio)",
+    "recordDecision": "Registrar decisión",
+    "rescreenPolicy": "Volver a revisar con la política vigente",
+    "confirmViolation": "Confirmar infracción y retirar"
   }
 }

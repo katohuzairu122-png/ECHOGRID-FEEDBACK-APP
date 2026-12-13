@@ -381,6 +381,18 @@
     "suspensionLifted": "Suspension levée",
     "postWithdrawn": "Publication retirée",
     "postPinned": "Publication épinglée",
-    "postUnpinned": "Publication désépinglée"
+    "postUnpinned": "Publication désépinglée",
+    "appealLoadError": "Impossible de charger la file des recours.",
+    "noAppeals": "Aucun recours n’est en cours.",
+    "openAppeals": "Recours en cours",
+    "decideAppeal": "Statuer sur ce recours",
+    "decision": "Décision",
+    "uphold": "Maintenir",
+    "overturn": "Annuler",
+    "modify": "Modifier",
+    "decisionReason": "Motif de la décision (visible par l’entreprise)",
+    "recordDecision": "Enregistrer la décision",
+    "rescreenPolicy": "Réexaminer selon la politique en vigueur",
+    "confirmViolation": "Confirmer l’infraction et retirer"
   }
 }

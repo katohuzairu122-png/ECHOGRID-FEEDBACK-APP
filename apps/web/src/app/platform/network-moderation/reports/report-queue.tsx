@@ -6,7 +6,7 @@ import { POLICY_REASON_LABEL, REPORT_REASON_LABEL, type ReportGroup } from '../t
 import { reasons } from '../moderation';
 
 const EMPTY: TriageState = {};
-type ReportLabels = Readonly<{ openReports: string; noReports: string; hidePending: string; dismissReports: string }>;
+type ReportLabels = Readonly<{ openReports: string; noReports: string; hidePending: string; dismissReports: string; rescreenPolicy: string; confirmViolation: string }>;
 
 function Row({ group, labels }: { group: ReportGroup; labels: ReportLabels }) {
   const [state, action, pending] = useActionState(triageReportAction, EMPTY);
@@ -21,7 +21,7 @@ function Row({ group, labels }: { group: ReportGroup; labels: ReportLabels }) {
       <form action={action} className="flex flex-wrap items-center gap-2" aria-labelledby={`${id}-t`}>
         <span id={`${id}-t`} className="sr-only">Actions for this post</span>
         <input type="hidden" name="handle" value={group.postHandle} />
-        <button type="submit" name="operation" value="rescreen" disabled={pending} className="rounded border px-3 py-2">Re-screen with current policy</button>
+        <button type="submit" name="operation" value="rescreen" disabled={pending} className="rounded border px-3 py-2">{labels.rescreenPolicy}</button>
         <label className="text-sm"><input type="checkbox" name="confirm" /> Confirm the action below</label>
         {group.urgent && !group.hiddenPending ? <button type="submit" name="operation" value="hide" disabled={pending} className="rounded border px-3 py-2">{labels.hidePending}</button> : null}
         <button type="submit" name="operation" value="dismiss" disabled={pending} className="rounded border px-3 py-2">{labels.dismissReports}</button>
@@ -31,7 +31,7 @@ function Row({ group, labels }: { group: ReportGroup; labels: ReportLabels }) {
             {reasons.map((r) => <option key={r} value={r}>{POLICY_REASON_LABEL[r]}</option>)}
           </select>
         </label>
-        <button type="submit" name="operation" value="confirm" disabled={pending} className="rounded border px-3 py-2">Confirm violation and remove</button>
+        <button type="submit" name="operation" value="confirm" disabled={pending} className="rounded border px-3 py-2">{labels.confirmViolation}</button>
       </form>
       {state.error ? <p role="alert">{state.error}</p> : null}
       {state.notice ? <p role="status">{state.notice}</p> : null}

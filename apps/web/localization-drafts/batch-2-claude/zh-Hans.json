@@ -1797,5 +1797,17 @@
   "platform.communityModeration.suspensionLifted": "暂停已解除",
   "platform.communityModeration.postWithdrawn": "帖子已撤回",
   "platform.communityModeration.postPinned": "帖子已置顶",
-  "platform.communityModeration.postUnpinned": "帖子已取消置顶"
+  "platform.communityModeration.postUnpinned": "帖子已取消置顶",
+  "platform.communityModeration.appealLoadError": "无法加载申诉列表。",
+  "platform.communityModeration.noAppeals": "没有待处理的申诉。",
+  "platform.communityModeration.openAppeals": "待处理的申诉",
+  "platform.communityModeration.decideAppeal": "裁定此申诉",
+  "platform.communityModeration.decision": "决定",
+  "platform.communityModeration.uphold": "维持原决定",
+  "platform.communityModeration.overturn": "撤销原决定",
+  "platform.communityModeration.modify": "修改原决定",
+  "platform.communityModeration.decisionReason": "作出决定的理由（商家可见）",
+  "platform.communityModeration.recordDecision": "记录决定",
+  "platform.communityModeration.rescreenPolicy": "按现行政策重新审查",
+  "platform.communityModeration.confirmViolation": "确认违规并移除"
 }

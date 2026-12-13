@@ -381,6 +381,18 @@
     "suspensionLifted": "Suspension lifted",
     "postWithdrawn": "Post withdrawn",
     "postPinned": "Post pinned",
-    "postUnpinned": "Post unpinned"
+    "postUnpinned": "Post unpinned",
+    "appealLoadError": "The appeals queue could not be loaded.",
+    "noAppeals": "There are no open appeals.",
+    "openAppeals": "Open appeals",
+    "decideAppeal": "Decide this appeal",
+    "decision": "Decision",
+    "uphold": "Uphold",
+    "overturn": "Overturn",
+    "modify": "Modify",
+    "decisionReason": "Reason for the decision (shown to the business)",
+    "recordDecision": "Record decision",
+    "rescreenPolicy": "Re-screen with current policy",
+    "confirmViolation": "Confirm violation and remove"
   }
 }
