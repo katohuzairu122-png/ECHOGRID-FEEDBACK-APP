@@ -63,6 +63,24 @@ describe('isolated language runtime', () => {
     expect(onError).not.toHaveBeenCalled();
   });
 
+  it('allows only exact operational admin labels, never legal acceptance or document copy', () => {
+    const english = {
+      platform: { legalAdmin: { heading: 'Legal administration', versionCaption: 'Versions of {title}', attestation: 'Binding', nested: { heading: 'Document heading' } } },
+      legal: { heading: 'Governing text' },
+    };
+    const independent = {
+      'platform.legalAdmin.heading': 'Administración',
+      'platform.legalAdmin.versionCaption': 'Versiones de {title}',
+      'platform.legalAdmin.attestation': 'Not approved',
+      'platform.legalAdmin.nested.heading': 'Not an approved leaf',
+      'legal.heading': 'Not approved',
+    };
+    expect(composeDraftMessages(english, {}, independent)).toEqual({
+      platform: { legalAdmin: { heading: 'Administración', versionCaption: 'Versiones de {title}', attestation: 'Binding', nested: { heading: 'Document heading' } } },
+      legal: { heading: 'Governing text' },
+    });
+  });
+
   it('does not overlay undeclared keys or protected copy', () => {
     const english = { base: { one: 'One', two: 'Two', notice: 'Notice', contactConsent: 'Binding', rows: ['A', 'B'] } };
     const canonical = { base: { one: 'uno', unknown: 'ignore', contactConsent: 'not approved', rows: ['a'] } };

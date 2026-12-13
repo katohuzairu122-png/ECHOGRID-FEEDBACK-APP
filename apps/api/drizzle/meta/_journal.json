@@ -1174,8 +1174,15 @@
     {
       "idx": 167,
       "version": "7",
-      "when": 1797094132352,
-      "tag": "0167_loyalty_account_reports",
+      "when": 1797130078355,
+      "tag": "0167_i18n_interface_locale_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 168,
+      "version": "7",
+      "when": 1797130078356,
+      "tag": "0168_loyalty_account_reports",
       "breakpoints": true
     }
   ]

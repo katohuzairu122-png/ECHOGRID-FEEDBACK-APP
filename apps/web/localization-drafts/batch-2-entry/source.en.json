@@ -52,6 +52,75 @@
     "homeLink": "Tentaship home"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Team management",
+      "description": "Invite people and control their role and branch access for {name}.",
+      "inviteTitle": "Invite a team member",
+      "inviteHint": "The invitation link expires after {days} days. Pending invitations count toward your plan limit.",
+      "membersTitle": "Team members",
+      "membersHint": "Each row is one access grant. A person can have more than one branch grant.",
+      "membersEmpty": "No team members yet.",
+      "selectedBranch": "Selected branch",
+      "allBranches": "All branches",
+      "save": "Save access",
+      "pendingTitle": "Pending invitations",
+      "pendingEmpty": "No pending invitations.",
+      "expires": "Expires {date}",
+      "revoke": "Revoke access",
+      "revoking": "Revoking…",
+      "resend": "Resend",
+      "resending": "Resending…",
+      "cancel": "Cancel",
+      "cancelling": "Cancelling…",
+      "email": "Email",
+      "role": "Role",
+      "access": "Access",
+      "sending": "Sending…",
+      "invite": "Invite user",
+      "success": {
+        "invited": "Invitation sent.",
+        "resent": "Invitation resent.",
+        "cancelled": "Invitation cancelled.",
+        "revoked": "Access revoked."
+      },
+      "errors": {
+        "noBusiness": "Select a business first.",
+        "invalid": "Check the fields and try again.",
+        "notAllowed": "You don’t have permission to do this.",
+        "limitReached": "Your plan’s team limit has been reached.",
+        "notFound": "The requested role, branch or invitation could not be found.",
+        "failed": "The action could not be completed. Try again."
+      }
+    },
+    "teamInvitation": {
+      "title": "Join this Tentaship team",
+      "description": "Accept the invitation using the account with the same email address that received it.",
+      "login": "Log in to accept",
+      "signup": "Create an account",
+      "accept": "Accept invitation",
+      "accepting": "Accepting…",
+      "errors": {
+        "emailMismatch": "Sign in with the invited email address.",
+        "invalid": "This invitation is invalid or has expired.",
+        "unavailable": "Could not accept the invitation. Please try again."
+      }
+    },
+    "businessVerification": {
+      "title": "Verify your business email",
+      "description": "Confirm your email address to activate your business account.",
+      "missingToken": "This link is missing its verification token.",
+      "requestAgain": "Request a new verification link from the signup page.",
+      "back": "Return to business signup",
+      "success": "Your email is verified. You can now sign in to continue business onboarding.",
+      "login": "Continue to login",
+      "verifying": "Verifying…",
+      "verify": "Verify email",
+      "errors": {
+        "invalid": "This verification link is invalid or has expired.",
+        "rateLimited": "Too many attempts. Wait a moment and try again.",
+        "unavailable": "Email verification is unavailable right now. Try again."
+      }
+    },
     "loginChooser": {
       "title": "Choose how to sign in",
       "description": "Pick the account you have. Business and customer accounts are separate.",
@@ -65,6 +134,7 @@
       "createAccount": "Create an account"
     },
     "accountChooser": {
+      "switchBusiness": "Switch business",
       "title": "Choose how to continue",
       "description": "This email has both a customer account and a business account.",
       "customer": "Continue as a customer",
@@ -107,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Check this address for a verification link:",
+      "verificationExpiry": "The link expires in {minutes} minutes. Verify your email to activate your business account.",
+      "resendAccepted": "If this address has a pending account, a new link will be sent.",
+      "resendingVerification": "Requesting…",
+      "resendVerification": "Send another verification link",
       "title": "Create your business account",
       "description": "Start managing feedback across your branches.",
       "fullNameLabel": "Full name",
@@ -2355,6 +2430,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "This purchase was refunded",
+        "final": "Refunded purchases cannot be reversed here."
+      },
       "title": "Purchases and reversals",
       "subtitle": "Review a purchase and reverse it if it was refunded or recorded by mistake. Reversals never delete anything: the history stays.",
       "empty": "No purchases to show.",
@@ -2385,6 +2464,15 @@
         "reversed": "Reversed (history)"
       },
       "detail": {
+        "channels": {
+          "branch": "In branch",
+          "online": "Online purchase",
+          "delivery": "Delivery",
+          "whatsapp": "WhatsApp order",
+          "phone": "Phone order",
+          "other": "Other channel",
+          "unknown": "Unknown channel"
+        },
         "title": "Original purchase",
         "channel": "Channel",
         "pointsEarned": "Points earned"
@@ -3551,7 +3639,38 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Feedback forms",
+      "description": "Publish fixed sets of questions and assign them to branch QR codes.",
+      "newVersion": "Create a new version",
+      "assign": "Assign to {name}",
+      "assigning": "Assigning…",
+      "assigned": "Form assigned.",
+      "errors": {
+        "noBusiness": "Select a business first.",
+        "forbidden": "You don’t have permission to assign this form.",
+        "failed": "Could not assign this form. Try again."
+      }
+    },
+    "branchQr": {
+      "activities": "Branch activities",
+      "authorizedActivities": "Authorized branch activities",
+      "feedback": "Leave feedback",
+      "enterAccount": "Enter your loyalty account",
+      "join": "Join loyalty",
+      "account": "My loyalty account",
+      "rewards": "View rewards",
+      "customerQr": "Open customer QR",
+      "survey": "Take survey: {name}",
+      "section": "Branch QR actions",
+      "heading": "Tentaship · Branch engagement"
+    },
     "submit": {
+      "choice": {
+        "select": "Select an option",
+        "yes": "Yes",
+        "no": "No"
+      },
       "thankYouTitle": "Thank you!",
       "thankYouDescription": "Your feedback for {branchName} has been received.",
       "heading": "How was your visit?",

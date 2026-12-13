@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { B2B_AUDIT_TIMESTAMP } from '@/app/platform/business-network/audit-timestamp';
 import { apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { OversightPurposeForm } from './oversight-purpose-form';
@@ -45,7 +46,7 @@ export default async function BusinessNetworkReportsPage({
     Number.isSafeInteger(requestedOffset) && requestedOffset >= 0 && requestedOffset <= 10_000
       ? requestedOffset
       : 0;
-  const t = await getTranslations('b2b.moderation');
+  const [t, format] = await Promise.all([getTranslations('b2b.moderation'), getFormatter()]);
   const catalogueT = await getTranslations('b2b.catalogue');
   const catalogueAvailable = user.platformRole === 'admin' && await apiFetch('/platform/b2b/catalogue/review?limit=1', { cache: 'no-store' }).then(() => true, () => false);
   if (
@@ -134,11 +135,11 @@ export default async function BusinessNetworkReportsPage({
             <li key={report.id} className="flex flex-wrap items-center justify-between gap-4 p-4">
               <div>
                 <p className="font-medium">
-                  {report.reasonCode} · {report.resourceType}
+                  <bdi dir="ltr">{report.reasonCode}</bdi> · <bdi dir="ltr">{report.resourceType}</bdi>
                 </p>
                 <p className="text-sm text-neutral-600">
                   {report.details || report.targetBusinessId} ·{' '}
-                  {new Date(report.createdAt).toLocaleString()}
+                  <time dateTime={report.createdAt}>{format.dateTime(new Date(report.createdAt), B2B_AUDIT_TIMESTAMP)}</time>
                 </p>
               </div>
               <Link

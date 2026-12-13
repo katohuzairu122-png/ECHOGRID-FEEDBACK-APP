@@ -58,6 +58,8 @@ import {
   requestPasswordResetAction,
   resetPasswordAction,
   signupAction,
+  verifyEmailAction,
+  requestEmailVerificationAction,
   loginAction,
 } from './auth';
 
@@ -497,5 +499,52 @@ describe('changePasswordAction', () => {
 
     expect(clearSessionMock).not.toHaveBeenCalled();
     expect(redirectMock).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('verifyEmailAction localized error contract', () => {
+  const form = () => {
+    const value = new FormData();
+    value.set('token', 'v'.repeat(64));
+    value.set('next', 'https://outside.example.test');
+    return value;
+  };
+
+  it.each([
+    [400, 'INVALID_RESET_TOKEN', 'invalid'],
+    [429, 'RATE_LIMIT_EXCEEDED', 'rateLimited'],
+    [503, 'UNKNOWN', 'unavailable'],
+  ])('maps HTTP %i without exposing API text', async (status, code, errorCode) => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: { code, message: 'provider detail' } }), { status })));
+    expect(await verifyEmailAction({}, form())).toEqual({ errorCode, next: '/dashboard' });
+    expect(fetch).toHaveBeenCalledWith('https://api.example.test/api/v1/auth/email-verification/confirm', expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ token: 'v'.repeat(64) }),
+    }));
+  });
+
+  it('retains the same verification success state for a bodyless response', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 204 })));
+    expect(await verifyEmailAction({}, form())).toEqual({ success: true, next: '/dashboard' });
+  });
+});
+
+
+describe('email verification resend response', () => {
+  it.each([
+    [202, null, { verificationSent: true }],
+    [429, '{"error":{"message":"internal text"}}', { errorCode: 'rateLimited' }],
+    [503, '{"error":{"message":"internal text"}}', { errorCode: 'unavailable' }],
+  ])('keeps the existing endpoint and returns only an opaque outcome for HTTP %i', async (status, body, expected) => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status })));
+    const form = new FormData();
+    form.set('email', 'owner@example.test');
+    form.set('next', 'https://elsewhere.example.test');
+    expect(await requestEmailVerificationAction({}, form)).toEqual(expected);
+    expect(fetch).toHaveBeenCalledWith('https://api.example.test/api/v1/auth/email-verification/request', expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ email: 'owner@example.test', next: '/dashboard' }),
+    }));
   });
 });

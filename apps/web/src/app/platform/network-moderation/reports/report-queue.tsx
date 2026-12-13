@@ -6,8 +6,9 @@ import { POLICY_REASON_LABEL, REPORT_REASON_LABEL, type ReportGroup } from '../t
 import { reasons } from '../moderation';
 
 const EMPTY: TriageState = {};
+type ReportLabels = Readonly<{ openReports: string; noReports: string; hidePending: string; dismissReports: string }>;
 
-function Row({ group }: { group: ReportGroup }) {
+function Row({ group, labels }: { group: ReportGroup; labels: ReportLabels }) {
   const [state, action, pending] = useActionState(triageReportAction, EMPTY);
   const id = `report-${group.postHandle}`;
   return (
@@ -22,8 +23,8 @@ function Row({ group }: { group: ReportGroup }) {
         <input type="hidden" name="handle" value={group.postHandle} />
         <button type="submit" name="operation" value="rescreen" disabled={pending} className="rounded border px-3 py-2">Re-screen with current policy</button>
         <label className="text-sm"><input type="checkbox" name="confirm" /> Confirm the action below</label>
-        {group.urgent && !group.hiddenPending ? <button type="submit" name="operation" value="hide" disabled={pending} className="rounded border px-3 py-2">Hide pending review</button> : null}
-        <button type="submit" name="operation" value="dismiss" disabled={pending} className="rounded border px-3 py-2">Dismiss reports</button>
+        {group.urgent && !group.hiddenPending ? <button type="submit" name="operation" value="hide" disabled={pending} className="rounded border px-3 py-2">{labels.hidePending}</button> : null}
+        <button type="submit" name="operation" value="dismiss" disabled={pending} className="rounded border px-3 py-2">{labels.dismissReports}</button>
         <label className="text-sm">Reason
           <select name="reason" defaultValue="" className="ms-1 rounded border p-1">
             <option value="">Use the reported reason</option>
@@ -46,7 +47,7 @@ function Row({ group }: { group: ReportGroup }) {
   );
 }
 
-export function ReportQueue({ groups }: { groups: ReportGroup[] }) {
-  if (groups.length === 0) return <p data-testid="reports-empty">There are no open reports.</p>;
-  return <ul className="space-y-3" aria-label="Open reports">{groups.map((g) => <Row key={g.postHandle} group={g} />)}</ul>;
+export function ReportQueue({ groups, labels }: { groups: ReportGroup[]; labels: ReportLabels }) {
+  if (groups.length === 0) return <p data-testid="reports-empty">{labels.noReports}</p>;
+  return <ul className="space-y-3" aria-label={labels.openReports}>{groups.map((g) => <Row key={g.postHandle} group={g} labels={labels} />)}</ul>;
 }

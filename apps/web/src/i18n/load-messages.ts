@@ -1,5 +1,5 @@
 import { isDraftLocale } from './runtime-locales';
-import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { LOCALE_REGISTRY, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 
 /**
  * Namespace files to load for every request (i18n & Multi-Currency Block 2).
@@ -42,7 +42,7 @@ type Messages = Record<string, unknown>;
 const draftBundles = new Map<string, Promise<Messages>>();
 
 export async function loadMessages(candidate: string, preview = false): Promise<Messages> {
-  if (preview && isDraftLocale(candidate)) {
+  if (isDraftLocale(candidate) && (preview || LOCALE_REGISTRY[candidate].available)) {
     const cached = draftBundles.get(candidate);
     if (cached) return cached;
     const pending = Promise.all([import('./draft-messages'), loadMessages('en')])

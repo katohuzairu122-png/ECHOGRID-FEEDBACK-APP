@@ -1,4 +1,8 @@
-import type { Locale } from '@echo-grid-feedback/shared-types';
+import type { EXISTING_UI_LOCALES } from '@echo-grid-feedback/shared-types';
+
+// Summary generation and the original comments sent to its existing provider
+// remain in the separately supported content domain, never expanded by UI settings.
+type SummaryContentLocale = (typeof EXISTING_UI_LOCALES)[number];
 
 /** Shared shape for both categoryBreakdown and urgencyBreakdown below --
  * the two are structurally identical (a label plus a count), so one type
@@ -54,7 +58,7 @@ export interface LoyaltyActivitySummary {
 }
 
 export interface SummaryGenerationInput {
-  locale: Locale;
+  locale: SummaryContentLocale;
   businessName: string;
   branchName?: string | undefined;
   periodLabel: string;
@@ -168,13 +172,13 @@ export function calculateCostUsd(model: string, inputTokens: number, outputToken
 
 const SUMMARY_MARKER = 'SUMMARY:';
 const RECOMMENDATIONS_MARKER = 'RECOMMENDATIONS:';
-const OUTPUT_LANGUAGE: Record<Locale, string> = {
+const OUTPUT_LANGUAGE: Record<SummaryContentLocale, string> = {
   en: 'English',
   es: 'Spanish',
   fr: 'French',
   ar: 'Modern Standard Arabic',
 };
-const PARSE_FAILURE_MESSAGE: Record<Locale, string> = {
+const PARSE_FAILURE_MESSAGE: Record<SummaryContentLocale, string> = {
   en: '(The AI response could not be parsed into recommendations. See summary above.)',
   es: '(No se pudieron separar las recomendaciones de la respuesta. Consulta el resumen anterior.)',
   fr: '(Les recommandations n’ont pas pu être extraites de la réponse. Voir le résumé ci-dessus.)',
@@ -268,7 +272,7 @@ export function buildPrompt(input: SummaryGenerationInput): string {
  * SummaryGenerationResult separately once it also has data.usage in hand). */
 function parseModelOutput(
   text: string,
-  locale: Locale,
+  locale: SummaryContentLocale,
 ): Pick<SummaryGenerationResult, 'summary' | 'recommendations'> {
   const recIndex = text.indexOf(RECOMMENDATIONS_MARKER);
   const summaryIndex = text.indexOf(SUMMARY_MARKER);

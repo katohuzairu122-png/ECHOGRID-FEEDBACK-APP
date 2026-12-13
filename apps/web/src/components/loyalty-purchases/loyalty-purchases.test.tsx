@@ -30,6 +30,7 @@ describe('ReversalPanel (LPC-10)', () => {
   it('shows the original purchase, the exact impact (including shortfall and a used reward warning), a mandatory reason and an explicit confirmation', () => {
     render(<ReversalPanel purchase={confirmed} currency="KWD" preview={preview} />);
     expect(screen.getByTestId('purchase-detail')).toHaveTextContent('12.500 KWD');
+    expect(screen.getByTestId('purchase-detail')).toHaveTextContent('In branch');
     const impact = screen.getByTestId('reversal-preview');
     expect(impact).toHaveTextContent('Take back 5 points');
     expect(impact).toHaveTextContent('7 points cannot be taken back');
@@ -49,6 +50,14 @@ describe('ReversalPanel (LPC-10)', () => {
     expect(screen.getByTestId('already-reversed')).toHaveTextContent('cannot be repeated');
     expect(screen.getByTestId('already-reversed')).toHaveTextContent('7 points could not be taken back');
     expect(screen.queryByTestId('reversal-form')).toBeNull();
+  });
+  it('describes a refund accurately without showing raw channel codes or a reversal form', () => {
+    render(<ReversalPanel purchase={{ ...confirmed, status: 'refunded', channel: 'test-unrecognized-channel' }} currency="KWD" preview={null} />);
+    expect(screen.getByTestId('purchase-detail')).toHaveTextContent('Unknown channel');
+    expect(screen.getByRole('heading', {name: 'This purchase was refunded'})).toBeInTheDocument();
+    expect(screen.queryByText('This purchase was reversed')).not.toBeInTheDocument();
+    expect(screen.queryByText('test-unrecognized-channel')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('reversal-form')).not.toBeInTheDocument();
   });
   it('treats a duplicate reported by the preview the same way', () => {
     render(<ReversalPanel purchase={confirmed} currency="KWD" preview={null} previewError="ALREADY_REVERSED" />);

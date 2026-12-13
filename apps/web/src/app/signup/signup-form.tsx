@@ -2,13 +2,14 @@
 
 import { useActionState, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import { signupAction, requestEmailVerificationAction, type AuthActionState } from '@/lib/actions/auth';
+import { useFormatter, useTranslations } from 'next-intl';
+import { signupAction, requestEmailVerificationAction, type AuthActionState, type ResendVerificationActionState } from '@/lib/actions/auth';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from '@/components/ui';
 import { LogoMark, HomeLogoLink } from '@/components/brand';
 import { safeInternalPath } from '@/lib/safe-redirect';
 
 const initialState: AuthActionState = {};
+const initialResendState: ResendVerificationActionState = {};
 
 export function SignupForm() {
   const [next, setNext] = useState('/dashboard');
@@ -17,10 +18,12 @@ export function SignupForm() {
     setNext(safeInternalPath(requested, '/dashboard'));
   }, []);
   const [state, formAction, pending] = useActionState(signupAction, initialState);
-  const [resendState, resendAction, resendPending] = useActionState(requestEmailVerificationAction, initialState);
+  const [resendState, resendAction, resendPending] = useActionState(requestEmailVerificationAction, initialResendState);
   // i18n & Multi-Currency Block 4 -- see login/page.tsx's identical note on
   // state.error staying untranslated.
   const t = useTranslations('auth.signup');
+  const verification = useTranslations('auth.businessVerification');
+  const format = useFormatter();
 
   return (
     <main data-ws-root="" className="relative isolate flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden bg-neutral-50 px-4 py-8 sm:px-8">
@@ -38,21 +41,22 @@ export function SignupForm() {
           {state.verificationSent ? (
             <div className="flex flex-col gap-4">
               <p role="status" className="text-sm text-neutral-700">
-                Check <strong>{state.email}</strong> for a verification link. It expires in 60 minutes. Your business account becomes active after you verify your email.
+                {t('verificationDelivery')} {state.email && <bdi dir="ltr" className="font-semibold">{state.email}</bdi>}{' '}
+                {t('verificationExpiry', { minutes: format.number(60) })}
               </p>
               {resendState.verificationSent ? (
-                <p role="status" className="text-sm text-neutral-600">If this address has a pending account, a new link will be sent.</p>
+                <p role="status" className="text-sm text-neutral-600">{t('resendAccepted')}</p>
               ) : (
                 <form action={resendAction} className="flex flex-col gap-3">
                   <input type="hidden" name="email" value={state.email ?? ''} />
                   <input type="hidden" name="next" value={state.next ?? '/dashboard'} />
-                  {resendState.error && <p role="alert" className="text-sm text-danger">{resendState.error}</p>}
+                  {resendState.errorCode && <p role="alert" className="text-sm text-danger">{verification(`errors.${resendState.errorCode}`)}</p>}
                   <Button type="submit" variant="outline" disabled={resendPending} className="w-full">
-                    {resendPending ? 'Requesting…' : 'Send another verification link'}
+                    {resendPending ? t('resendingVerification') : t('resendVerification')}
                   </Button>
                 </form>
               )}
-              <Link href={`/login?next=${encodeURIComponent(state.next ?? '/dashboard')}`} className="text-center text-sm font-medium text-brand-700 hover:underline">Return to login</Link>
+              <Link href={`/login?next=${encodeURIComponent(state.next ?? '/dashboard')}`} className="text-center text-sm font-medium text-brand-700 hover:underline">{verification('login')}</Link>
             </div>
           ) : (
           <form action={formAction} className="flex flex-col gap-4">

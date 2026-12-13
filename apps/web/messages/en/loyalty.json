@@ -1756,6 +1756,10 @@
     }
   },
   "purchases": {
+    "refundedRecord": {
+      "title": "This purchase was refunded",
+      "final": "Refunded purchases cannot be reversed here."
+    },
     "title": "Purchases and reversals",
     "subtitle": "Review a purchase and reverse it if it was refunded or recorded by mistake. Reversals never delete anything: the history stays.",
     "empty": "No purchases to show.",
@@ -1786,6 +1790,15 @@
       "reversed": "Reversed (history)"
     },
     "detail": {
+      "channels": {
+        "branch": "In branch",
+        "online": "Online purchase",
+        "delivery": "Delivery",
+        "whatsapp": "WhatsApp order",
+        "phone": "Phone order",
+        "other": "Other channel",
+        "unknown": "Unknown channel"
+      },
       "title": "Original purchase",
       "channel": "Channel",
       "pointsEarned": "Points earned"

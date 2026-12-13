@@ -2,6 +2,17 @@ import type { DraftLocale } from './runtime-locales';
 
 type Messages = Record<string, unknown>;
 
+// #871 team's operational management labels only. Keep a closed exact-leaf
+// allowlist: wording for an attestation, acceptance, document body, or new
+// unknown legal-admin field must not inherit preview translation permission.
+const OPERATIONAL_LEGAL_LABELS: ReadonlySet<string> = new Set([
+  'heading', 'documentList', 'versions', 'language', 'jurisdiction', 'version', 'status',
+  'translation', 'effective', 'newDraft', 'title', 'editDraft', 'preview', 'createDraft',
+  'saveDraft', 'registryLoadError', 'versionsLoadError', 'versionCaption', 'governingLanguage',
+  'notSet', 'plainText', 'creating', 'saving', 'unsaved', 'untitled', 'previewEmpty',
+  'versionText', 'approvalRecord', 'auditHistory', 'lifecycle',
+].map((name) => 'platform.legalAdmin.' + name));
+
 /** The legal/consent copy is not approved in any draft; use its existing English presentation. */
 function isGoverningCopy(path: string): boolean {
   return /(?:^|\.)(?:\w*(?:legal|consent|terms|privacy|disclosure|responsibility)\w*|accountDeletion|selfService|leavePrompt)(?:\.|$)/i.test(path);
@@ -14,8 +25,8 @@ function isGoverningCopy(path: string): boolean {
  */
 export function composeDraftMessages(english: Messages, canonical: Messages, independent: Record<string, string>): Messages {
   function walk(value: unknown, local: unknown, path: string): unknown {
-    if (isGoverningCopy(path)) return value;
     if (typeof value === 'string') {
+      if (isGoverningCopy(path) && !OPERATIONAL_LEGAL_LABELS.has(path)) return value;
       if (typeof local === 'string') return local;
       return Object.hasOwn(independent, path) && typeof independent[path] === 'string' ? independent[path] : value;
     }

@@ -52,6 +52,75 @@
     "homeLink": "Olupapula olusooka olwa Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Okuddukanya ttiimu",
+      "description": "Yita abantu era oddukanye obuvunaanyizibwa bwabwe n’olukusa lw’okuyingira mu matabi ga {name}.",
+      "inviteTitle": "Yita omuntu mu ttiimu",
+      "inviteHint": "Enkolagana ey’okuyita eggwaako oluvannyuma lw’ennaku {days}. Okuyitibwa okukyalindiridde kubalibwa mu kkomo ly’enteekateeka yo.",
+      "membersTitle": "Abantu ba ttiimu",
+      "membersHint": "Buli lunyiriri lwa lukusa lumu. Omuntu asobola okufuna olukusa mu matabi agasukka mu limu.",
+      "membersEmpty": "Tewali muntu wa ttiimu kati.",
+      "selectedBranch": "Ettabi erirondeddwa",
+      "allBranches": "Amatabi gonna",
+      "save": "Tereka olukusa",
+      "pendingTitle": "Okuyitibwa okukyalindiridde",
+      "pendingEmpty": "Tewali kuyitibwa kukyalindiridde.",
+      "expires": "Kiggwaako nga {date}",
+      "revoke": "Ggyawo olukusa",
+      "revoking": "Olukusa luggibwawo…",
+      "resend": "Ddamu okusindika",
+      "resending": "Kiddamu okusindikibwa…",
+      "cancel": "Sazaamu",
+      "cancelling": "Kisazibwamu…",
+      "email": "Imeyili",
+      "role": "Obuvunaanyizibwa",
+      "access": "Olukusa lw’okuyingira",
+      "sending": "Kisindikibwa…",
+      "invite": "Yita omuntu",
+      "success": {
+        "invited": "Okuyitibwa kusindikiddwa.",
+        "resent": "Okuyitibwa kuddamu okusindikibwa.",
+        "cancelled": "Okuyitibwa kusaziddwamu.",
+        "revoked": "Olukusa luggiddwawo."
+      },
+      "errors": {
+        "noBusiness": "Sooka olonde bizinensi.",
+        "invalid": "Kebera by’owandiise ogezeeko nate.",
+        "notAllowed": "Tolina lukusa kukola kino.",
+        "limitReached": "Otuuse ku kkomo ly’abantu ba ttiimu mu nteekateeka yo.",
+        "notFound": "Obuvunaanyizibwa, ettabi oba okuyitibwa kwe wasabye tebyazuuliddwa.",
+        "failed": "Tetusobodde kumaliriza kikolwa kino. Gezaako nate."
+      }
+    },
+    "teamInvitation": {
+      "title": "Yeegatte ku ttiimu eno eya Tentaship",
+      "description": "Kkiriza okuyitibwa ng’okozesa akawunti erina endagiriro ya imeyili eyafuna okuyitibwa okwo.",
+      "login": "Yingira okukkiriza",
+      "signup": "Tondawo akawunti",
+      "accept": "Kkiriza okuyitibwa",
+      "accepting": "Kukkirizibwa…",
+      "errors": {
+        "emailMismatch": "Yingira n’endabiriro ya imeyili eyafuna okuyitibwa.",
+        "invalid": "Okuyitibwa kuno si kutuufu oba kwaggwaako.",
+        "unavailable": "Okuyitibwa tekukkiriziddwa. Gezaako nate."
+      }
+    },
+    "businessVerification": {
+      "title": "Kakasa imeyili ya bizinensi yo",
+      "description": "Kakasa endagiriro ya imeyili yo akawunti ya bizinensi esobole okukola.",
+      "missingToken": "Enkolagana eno terina kabonero ka kukakasa.",
+      "requestAgain": "Saba enkolagana empya ey’okukakasa ku lupapula lw’okwewandiisa.",
+      "back": "Ddayo ku kwewandiisa kwa bizinensi",
+      "success": "Imeyili yo ekakasiddwa. Osobola okuyingira kati okugenda mu maaso n’okuteekateeka bizinensi yo.",
+      "login": "Genda ku kuyingira",
+      "verifying": "Kukakasibwa…",
+      "verify": "Kakasa imeyili",
+      "errors": {
+        "invalid": "Enkolagana eno ey’okukakasa si ntuufu oba yaggwaako.",
+        "rateLimited": "Ogezezzaako emirundi mingi. Linda katono ogezeeko nate.",
+        "unavailable": "Okukakasa imeyili tekusoboka kati. Gezaako nate."
+      }
+    },
     "loginChooser": {
       "title": "Londa engeri gy’oyagala okuyingira",
       "description": "Londa akawunti gy’olina. Akawunti z’abasuubuzi n’ez’abaguzi za njawulo.",
@@ -65,6 +134,7 @@
       "createAccount": "Tondawo akawunti"
     },
     "accountChooser": {
+      "switchBusiness": "Kyusa bizinensi",
       "title": "Londa engeri gy’oyagala okweyongerayo",
       "description": "Endagiriro eno eya imeyiri eriko akawunti y’omuguzi n’ey’omusuubuzi.",
       "customer": "Weeyongereyo ng’omuguzi",
@@ -107,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Kebera endagiriro eno okulaba enkolagana ey’okukakasa:",
+      "verificationExpiry": "Enkolagana eggwaako mu ddakiika {minutes}. Kakasa imeyili yo okusobozesa akawunti ya bizinensi.",
+      "resendAccepted": "Endagiriro eno bw’eba n’akawunti ekyalindiridde, enkolagana empya ejja kusindikibwa.",
+      "resendingVerification": "Okusaba kusindikibwa…",
+      "resendVerification": "Sindika enkolagana endala ey’okukakasa",
       "title": "Tonda akawunti ya bizinensi yo",
       "description": "Tandika okuddukanya endowooza za bakasitoma mu matabi go gonna.",
       "fullNameLabel": "Erinnya mu bujjuvu",
@@ -2355,6 +2430,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Ssente z’ekyagulwa kino zaazzibwa",
+        "final": "Ebyagulwa ebyazzibwamu ssente tebisobola kusazibwamu wano."
+      },
       "title": "Okugula n’okusazaamu ebiwandiiko",
       "subtitle": "Kebera okugula. Sazaamu ekiwandiiko kyakwo singa ssente zaddizibwa oba okugula kwawandiikibwa mu nsobi. Okusazaamu tekusangula kintu; ebyafaayo bisigala.",
       "empty": "Tewali kugula kwa kulaga.",
@@ -2385,6 +2464,15 @@
         "reversed": "Ebisaziddwamu (ebyafaayo)"
       },
       "detail": {
+        "channels": {
+          "branch": "Ku ttandiikiro ly’ettabi",
+          "online": "Okugula ku mutimbagano",
+          "delivery": "Okutuusa ebintu",
+          "whatsapp": "Oda ku WhatsApp",
+          "phone": "Oda ku ssimu",
+          "other": "Engeri endala",
+          "unknown": "Engeri etamanyiddwa"
+        },
         "title": "Okugula okw’olubereberye",
         "channel": "Omukutu gw’okugula",
         "pointsEarned": "Obubonero obwafunibwa"
@@ -3551,7 +3639,38 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Foomu z’okuwa endowooza",
+      "description": "Fulumya ebibuuzo ebitegekeddwa obutabikyusa, obiyunge ku koodi za QR ez’amatabi.",
+      "newVersion": "Tondawo enkola empya",
+      "assign": "Yunga ku {name}",
+      "assigning": "Eyungibwa…",
+      "assigned": "Foomu eyungiddwa.",
+      "errors": {
+        "noBusiness": "Sooka olonde bizinensi.",
+        "forbidden": "Tolina lukusa kuyunga foomu eno.",
+        "failed": "Foomu eno teyayinza kuyungibwa. Gezaako nate."
+      }
+    },
+    "branchQr": {
+      "activities": "Emirimu gy’ettabi",
+      "authorizedActivities": "Emirimu gy’ettabi egikkiriziddwa",
+      "feedback": "Wa endowooza yo",
+      "enterAccount": "Yingira mu akawunti yo ey’obwammemba",
+      "join": "Weegatte ku pulogulaamu y’obwammemba",
+      "account": "Akawunti yange ey’obwammemba",
+      "rewards": "Laba empeera",
+      "customerQr": "Ggulawo koodi ya QR eya kasitoma",
+      "survey": "Ddamu okunoonyereza: {name}",
+      "section": "Ebikolwa bya koodi ya QR y’ettabi",
+      "heading": "Tentaship · Emirimu gy’ettabi"
+    },
     "submit": {
+      "choice": {
+        "select": "Londako",
+        "yes": "Yee",
+        "no": "Nedda"
+      },
       "thankYouTitle": "Webale!",
       "thankYouDescription": "Tufunye endowooza yo ku {branchName}.",
       "heading": "Okukyalira kwo kwabadde kutya?",

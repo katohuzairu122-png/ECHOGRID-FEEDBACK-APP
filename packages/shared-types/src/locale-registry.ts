@@ -15,15 +15,52 @@ interface LocaleDefinition {
 export const BATCH_2_DRAFT_LOCALES = [
   'hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans',
 ] as const;
+export const EXISTING_UI_LOCALES = ['en', 'es', 'fr', 'ar'] as const;
+export const INTENDED_UI_LOCALES = [...EXISTING_UI_LOCALES, ...BATCH_2_DRAFT_LOCALES] as const;
+export type InterfaceLocale = (typeof INTENDED_UI_LOCALES)[number];
+export type PriorityLocale = (typeof BATCH_2_DRAFT_LOCALES)[number];
+
+interface LocaleApprovalEvidence {
+  /** Immutable revision of the two reviewed catalogue shards plus governing fallback inventory. */
+  revision: string;
+  technical: { revision: string; evidence: string };
+  linguistic: { revision: string; reviewer: string; evidence: string };
+  owner: { revision: string; authorization: string; active: boolean };
+}
+
+/** Empty by policy. A reviewed, explicit Owner activation record is a subsequent release change. */
+const RELEASE_APPROVALS: Readonly<Partial<Record<PriorityLocale, LocaleApprovalEvidence>>> = Object.freeze({});
+const present = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
+
+export function isLocaleReleaseApproved(record: Partial<LocaleApprovalEvidence> | null | undefined): boolean {
+  if (!record || !present(record.revision) || !/^sha256:[a-f0-9]{64}$/.test(record.revision)) return false;
+  const { revision, technical, linguistic, owner } = record;
+  return technical?.revision === revision && present(technical.evidence)
+    && linguistic?.revision === revision && present(linguistic.reviewer) && present(linguistic.evidence)
+    && owner?.revision === revision && present(owner.authorization) && owner.active === true;
+}
+
+/** Used by the release CI to detect edits after the recorded catalogue review. */
+export function getReviewedLocaleRevision(locale: PriorityLocale): string | null {
+  return RELEASE_APPROVALS[locale]?.revision ?? null;
+}
+
+/** Legal documents and Community content never derive eligibility from this approval record. */
+export function resolveExistingContentLocale(code: string | null | undefined): (typeof EXISTING_UI_LOCALES)[number] {
+  return EXISTING_UI_LOCALES.find((entry) => entry === code) ?? 'en';
+}
+
 const batch2DraftLocales: ReadonlySet<string> = new Set(BATCH_2_DRAFT_LOCALES);
 
-function language<const A extends boolean>(
-  tag: string, englishName: string, nativeName: string, script: string, fontRequirement: string, available: A,
+function language(
+  tag: string, englishName: string, nativeName: string, script: string, fontRequirement: string, alreadyAvailable: boolean,
   direction: LocaleDefinition['direction'] = 'ltr',
-): LocaleDefinition & { readonly available: A } {
+): LocaleDefinition {
+  const priority = batch2DraftLocales.has(tag);
+  const available = alreadyAvailable || (priority && isLocaleReleaseApproved(RELEASE_APPROVALS[tag as PriorityLocale]));
   return {
     englishName, nativeName, script, fontRequirement, available, direction,
-    formattingLocale: tag, fallbackLocale: 'en', readiness: available ? 'existing' : batch2DraftLocales.has(tag) ? 'translation-in-development' : 'registered',
+    formattingLocale: tag, fallbackLocale: 'en', readiness: alreadyAvailable ? 'existing' : available ? 'approved' : priority ? 'translation-in-development' : 'registered',
   };
 }
 
@@ -72,14 +109,11 @@ export const LOCALE_REGISTRY = {
 } as const satisfies Readonly<Record<string, LocaleDefinition>>;
 
 export type RegisteredLocale = keyof typeof LOCALE_REGISTRY;
-type AvailableLocale = {
-  [Code in RegisteredLocale]: (typeof LOCALE_REGISTRY)[Code]['available'] extends true ? Code : never
-}[RegisteredLocale];
-
 export const REGISTERED_LOCALES: readonly RegisteredLocale[] = Object.keys(LOCALE_REGISTRY) as RegisteredLocale[];
-export const SUPPORTED_LOCALES: readonly AvailableLocale[] = REGISTERED_LOCALES.filter(
-  (code): code is AvailableLocale => LOCALE_REGISTRY[code].available,
+export const SUPPORTED_LOCALES: readonly InterfaceLocale[] = INTENDED_UI_LOCALES.filter(
+  (code) => LOCALE_REGISTRY[code].available,
 );
+export const hasReleasedPriorityLocales = (): boolean => SUPPORTED_LOCALES.length > EXISTING_UI_LOCALES.length;
 export const RTL_LOCALES: readonly RegisteredLocale[] = REGISTERED_LOCALES.filter(
   (code) => LOCALE_REGISTRY[code].direction === 'rtl',
 );
@@ -89,7 +123,7 @@ export function isRegisteredLocale(value: string | null | undefined): value is R
 }
 
 /** Search only currently selectable choices; labels may be typed with or without accents. */
-export function searchSupportedLocales(query: string): readonly AvailableLocale[] {
+export function searchSupportedLocales(query: string): readonly InterfaceLocale[] {
   const normalize = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
   const term = normalize(query);
   if (!term) return SUPPORTED_LOCALES;

@@ -1,4 +1,4 @@
-import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { resolveExistingContentLocale } from '@echo-grid-feedback/shared-types';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -14,7 +14,7 @@ export default async function ComposePage() {
   return (
     <section className={styles.stack} aria-labelledby="compose-title">
       <header><h1 id="compose-title">{t('pageTitle')}</h1><Link className={styles.button} href="/loyalty/dashboard/community/people/mine">{t('mine')}</Link></header>
-      {hasProfile ? <ComposeForm locale={resolveSupportedLocale(locale)} displayName={profile.status === 'ready' ? profile.data.displayName : null} /> : <p role="status" className={styles.muted}><Link href="/loyalty/dashboard/community/people">{t('needProfile')}</Link></p>}
+      {hasProfile ? <ComposeForm locale={resolveExistingContentLocale(locale)} displayName={profile.status === 'ready' ? profile.data.displayName : null} /> : <p role="status" className={styles.muted}><Link href="/loyalty/dashboard/community/people">{t('needProfile')}</Link></p>}
     </section>
   );
 }
