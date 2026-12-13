@@ -4,6 +4,8 @@ import { and, asc, eq, sql } from 'drizzle-orm';
 import type { Database, Db } from '../../db/client';
 import { loyaltyAccounts, loyaltyProgramEntitlements, loyaltyRewards } from '../../db/schema';
 import { AppError } from '../../lib/errors';
+import { evaluateMembershipGate } from '../../customer-relationships/membership-gate';
+import { createRepositories } from '../../repositories';
 import { consumeEntitlement } from './stamp.service';
 
 export interface AvailableEntitlement {
@@ -20,9 +22,9 @@ export interface AvailableEntitlement {
 /** The account must belong to this business and not be suspended; anything else is a uniform 404 (no cross-tenant probing). */
 async function requireServableAccount(db: Db, businessId: string, accountId: string) {
   const [account] = await db
-    .select({ id: loyaltyAccounts.id, status: loyaltyAccounts.status })
+    .select({ id: loyaltyAccounts.id, status: loyaltyAccounts.status, customerId: loyaltyAccounts.customerId })
     .from(loyaltyAccounts)
-    .where(and(eq(loyaltyAccounts.id, accountId), eq(loyaltyAccounts.businessId, businessId)))
+    .where(and(eq(loyaltyAccounts.id, accountId), eq(loyaltyAccounts.businessId, businessId), eq(loyaltyAccounts.isDeleted, false)))
     .limit(1);
   if (!account) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
   return account;
@@ -76,8 +78,16 @@ export async function redeemAccountEntitlement(
   input: { businessId: string; accountId: string; entitlementId: string; redeemedBy: string; branchId?: string | undefined; enforceSchedule?: boolean | undefined },
 ) {
   return db.transaction(async (tx) => {
-    const account = await requireServableAccount(tx, input.businessId, input.accountId);
+    const reference = await requireServableAccount(tx, input.businessId, input.accountId);
+    const repos = createRepositories(tx);
+    // Existing membership gate and membership-first lock order: a concurrent leave
+    // or restriction must be ordered against the actual reward handover.
+    const membership = await repos.customerMemberships.findByCustomerAndBusinessForShare(reference.customerId, input.businessId);
+    const account = await repos.loyaltyAccounts.lockForUpdate(input.accountId, input.businessId);
+    if (!account || account.customerId !== reference.customerId) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
     if (account.status === 'suspended') throw new AppError('This loyalty account is suspended.', 409, 'LOYALTY_ACCOUNT_SUSPENDED');
+    const decision = evaluateMembershipGate(membership, account, 'redeem');
+    if (!decision.ok) throw new AppError(decision.refusal.message, decision.refusal.status, decision.refusal.code);
     const [row] = await tx
       .select({ rewardId: loyaltyRewards.id, branchId: loyaltyRewards.branchId, programId: loyaltyProgramEntitlements.programId })
       .from(loyaltyProgramEntitlements)
