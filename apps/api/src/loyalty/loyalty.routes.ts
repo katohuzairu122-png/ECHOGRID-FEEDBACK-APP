@@ -175,12 +175,23 @@ loyaltyRoutes.get('/accounts/:id/workspace', requirePermission('loyalty:accounts
     const repos = createRepositories(db);
     const membership = await repos.customerMemberships.findByCustomerAndBusiness(account.customerId, businessId);
     if (!membership) throw new AppError('Membership not found.', 404, 'CUSTOMER_MEMBERSHIP_NOT_FOUND');
+    if (account.membershipId && account.membershipId !== membership.id) {
+      throw new AppError('Loyalty membership mapping is inconsistent.', 409, 'MEMBERSHIP_MAPPING_CONFLICT');
+    }
     const customer = await repos.customers.findById(account.customerId);
     return ok(c, {
       account: { id: account.id, businessId: account.businessId, customerId: account.customerId,
         points: account.points, visitCount: account.visitCount, lastVisitAt: account.lastVisitAt,
         status: account.status },
       membershipStatus: membership.status,
+      // Existing lifecycle timestamps, not a complete transition/audit log.
+      membershipDates: {
+        joined: membership.joinedAt.toISOString(),
+        left: membership.leftAt?.toISOString() ?? null,
+        suspended: membership.suspendedAt?.toISOString() ?? null,
+        business_exited: membership.businessExitedAt?.toISOString() ?? null,
+        closed: membership.closedAt?.toISOString() ?? null,
+      },
       customerName: customer?.fullName ?? null,
     });
   });

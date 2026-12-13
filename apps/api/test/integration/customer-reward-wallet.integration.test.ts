@@ -266,6 +266,24 @@ describe.skipIf(!DATABASE_URL)('customer reward wallet (real HTTP and PostgreSQL
     }
   });
 
+  it('refuses earned reward handover for every inactive membership without consuming the reward', async () => {
+    const db = buildDb(client);
+    for (const status of ['pending', 'left', 'suspended', 'business_exited', 'closed']) {
+      await client.query('update business_customer_memberships set status=$1 where id=$2', [status, memberA]);
+      try {
+        await expect(redeemAccountEntitlement(db, {
+          businessId: businessA, accountId: accountA, entitlementId: earnedId, redeemedBy: ownerId, branchId: branchA,
+        })).rejects.toMatchObject({
+          code: status === 'left' ? 'MEMBERSHIP_REQUIRED' : status === 'suspended' ? 'MEMBERSHIP_SUSPENDED' : 'MEMBERSHIP_UNAVAILABLE',
+        });
+        expect((await client.query('select status from loyalty_program_entitlements where id=$1', [earnedId])).rows[0]?.status).toBe('available');
+        expect((await repos.loyaltyAccounts.findById(accountA, businessA))?.points).toBe(40);
+      } finally {
+        await client.query("update business_customer_memberships set status='active' where id=$1", [memberA]);
+      }
+    }
+  });
+
   it('keeps the existing single-use cashier guard with independent connections and shows confirmation afterward', async () => {
     const workers = [new Client({ connectionString: DATABASE_URL }), new Client({ connectionString: DATABASE_URL })];
     await Promise.all(workers.map((w) => w.connect()));
