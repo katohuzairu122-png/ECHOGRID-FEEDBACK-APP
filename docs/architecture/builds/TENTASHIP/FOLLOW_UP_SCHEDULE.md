@@ -515,6 +515,51 @@ Reconciliation (existing capability validated and extended, nothing rebuilt):
 | BP-FOLLOWUP-1 | Handle-scoped "already a member" state on `/b/[handle]` (needs a new API) | open, not authorized |
 | BP-FOLLOWUP-2 | Opt-in live browser acceptance spec for Journeys A to E | open, not authorized |
 
+## MEDIA-01 / MEDIA-01-UNIFIED — Unified publishing and content governance (Owner directives 2026-12-12; development only)
+
+Architecture amendment: `MEDIA_01_UNIFIED_PUBLISHING_AMENDMENT.md`. Branch `claude/media-01`. Owner authorization: development only; no merge, shared migration, production deployment, production data change or feature activation. Acceptance fixture "WELCOME TO TENTASHIP" is used in disposable test databases only and is never published to production.
+
+| ID | Design or requirement | Status |
+|---|---|---|
+| MEDIA-01-0 | Reconciliation of main, open PRs, NETWORK-01, Community screening, RBAC, triggers, controls and migration journal | implemented (recorded in the amendment) |
+| MEDIA-01A | Official direct publication: permission `network:publish_direct`, screening-gated, append-only evidence, narrow trigger amendment (migration 0163), edit, withdraw, archive, restore, pin, history | implemented, tested (unit and PostgreSQL integration, local) |
+| MEDIA-01B/E | Hashtags (Unicode, normalised, limited) and controlled business mentions, official posts | implemented, tested (local) |
+| MEDIA-01C/D | Structured content format, safe renderer, 4,000-character limit across editor, API, validator and database | implemented, tested (local) |
+| MEDIA-01F/K | Official publishing workspace: composer, preview, honest status, lists by status | implemented, tested (component and unit, local) |
+| MEDIA-01-DESIGN | Owner mobile Create Post mock-up (Post as, category, title 0/120, toolbar editor 0/4,000, media, hashtag and mention chips, audience, schedule, guidelines, Save Draft, Publish). Implemented parts listed in the amendment section 7; media, scheduling, audience targeting and category are designed and shown as switched off | partly implemented; remainder open, not authorised |
+| MEDIA-01-VIDEO | Owner constraint: videos are **10-second clips only**; video is a separately controlled capability and is not built | recorded; open, not authorised (cost decision) |
+| MEDIA-01-UNIFIED-GROUP2 | Business publishing extension (hashtags, categories, delegated roles) | open, not authorised (MEDIA-02) |
+| MEDIA-01-UNIFIED-CUSTOMER | Customer risk-based direct publication | open, not authorised (MEDIA-03) |
+| MEDIA-01-UNIFIED-MODERATION | Automated rescreening and proportionate enforcement for official content beyond existing report, suspend and appeal services | open, not authorised |
+
+## MEDIA-01-RBAC-01 - Official publishing authority and delegation governance (Owner directive 2026-12-12; development only)
+
+Owner decision D1 is RESOLVED and mandatory: official direct publishing belongs only to the verified platform owner and explicitly delegated official media publishers; administrator, moderator, support, billing and technical access never confer it.
+
+| Id | Item | Status |
+| --- | --- | --- |
+| MEDIA-01-RBAC-01-A | Authority reconciliation: no trusted owner mechanism existed (gap recorded); admin no longer inherits `network:publish_direct` | implemented, tested (unit and PostgreSQL integration, local) |
+| MEDIA-01-RBAC-01-B | `platform_owner_designations` (migrator-only) and `network_publishing_delegations` (owner-only, terminal revocation, never deleted), migration 0164 | implemented, tested (local clean replay and integration) |
+| MEDIA-01-RBAC-01-C | Per-request and in-transaction authority resolution, evidence bound to an authorized actor, activation control `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED` (closed) | implemented, tested (local, including concurrent revocation) |
+| MEDIA-01-RBAC-01-D | Official Media Access screen (owner-only management, audit reader) and capability-aware publishing workspace | implemented, tested (component, local); signed-in browser acceptance not run |
+| MEDIA-01-RBAC-01-OWNER | Owner designation: run `scripts/ownership/designate-platform-owner.sql` per environment on the Owner's instruction | not performed; Owner action required before anyone can publish directly |
+| MEDIA-01-RBAC-01-E | Hosted CI, signed-in browser acceptance, staging rehearsal | open |
+
+## MEDIA-02 - Business and customer publishing, navigation and professional content experience (Owner directive 2026-12-12; development only)
+
+| Id | Item | Status |
+| --- | --- | --- |
+| MEDIA-02A | Customer publishing visibility: cause analysis and activation matrix (`MEDIA_02_ACTIVATION_MATRIX.md`); live production values not verifiable from the session | analysed in code; production blocker unverified, evidence needed |
+| MEDIA-02B | Community sections decoupled from the notifications request; per-capability probes | implemented, tested (component, local) |
+| MEDIA-02C | New post and My posts entry on the Feed | implemented, tested (type and component, local); signed-in browser check not run |
+| MEDIA-02D | Customer profile reconciliation: the discoverable-profile rule is kept; the composer routes to the profile form; account-name or avatar reuse needs an Owner privacy decision | implemented (routing only), tested (local); identity reuse open |
+| MEDIA-02E | Customer direct publication on the shared screening contract, closed control `COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED`, migration 0165, append-only evidence | implemented, tested (unit and PostgreSQL integration, local); customer numeric limits (D5), media and rich formatting open |
+| MEDIA-02F | Business publishing integration (categories, titles, hashtags, rich text, preview) | implemented, tested (unit, PostgreSQL integration, local browser); migration 0166 (additive `network_post_revisions.category`, closed 11-value CHECK, category immutable after submission); business titles (120) and categories bound to the content digest and screened with the body; Feed shows category label and icon, headline and rich text for business and customer posts; mentions still refused (D2); body stays at the 2,000-character policy length until D5; CI verified on head 48b858b4 (30/30 hosted checks, PR mergeable); migrations renumbered 0163-0166 after main took 0162 (not applied anywhere shared); not merged, deployed or activated |
+| MEDIA-02G | Shared editor for official, business and customer publishers | implemented, tested (unit, local browser): one formatting toolbar and one publisher-identity card (Tentaship Media only on the official screen, business name on the business screen, Community display name on the customer screen, initials never invented pictures); 16-locale editor strings (4 published, 12 offline drafts); scheduling, video, audience options and mentions omitted because they do not exist; CI verified on head 48b858b4 (30/30 hosted checks, PR mergeable); migrations renumbered 0163-0166 after main took 0162 (not applied anywhere shared); not merged, deployed or activated |
+| MEDIA-02H | Activation governance matrix | implemented as a document; live values UNKNOWN |
+| MEDIA-02-ACCEPT | Signed-in browser acceptance | partly executed locally (disposable stack): platform owner, delegated publisher then revoked, ordinary administrator, moderator, business owner, eligible customer, customer without profile. Not executed: cashier and business manager in a browser (API-level SEC-MEDIA-13 covers cashier), installed PWA, RTL browser run, staging; W4 community browser journeys (en, ar) pass after the capability-probe memo fix; hosted CI verified on 48b858b4 |
+
+
 ### BP-06 — Public listing form: required and optional markers, and the account-opening language (Owner directive 2026-12-12)
 
 Owner report, with a screenshot of the production Public listing page: the form does not show which fields are required and which are optional, skipped required fields are not highlighted, and the publisher should adopt the language chosen when the account was opened. Development only; no migration, no control change.

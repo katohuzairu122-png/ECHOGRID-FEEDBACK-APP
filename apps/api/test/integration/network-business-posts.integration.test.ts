@@ -160,12 +160,41 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
 
   it('content rules: plain text only, no markup, no personal data, https links only', async () => {
     for (const bad of [
-      { ...body('<b>hi</b>') }, { ...body('Call +44 20 7946 0958 now') }, { ...body('Mail us a@b.co') }, { ...body('#sale today') },
+      { ...body('<b>hi</b>') }, { ...body('Call +44 20 7946 0958 now') }, { ...body('Mail us a@b.co') }, { ...body('Hello @someone') },
       { ...body('ok'), linkUrl: 'http://insecure.example' }, { ...body(''), contentLocale: 'en' }, { body: 'x', contentLocale: 'de' },
     ]) {
       const res = await call({ method: 'POST', body: bad, ...own() });
       expect([400, 422], JSON.stringify(bad)).toContain(res.status);
     }
+  });
+
+  it('MEDIA-02F: a business post carries an optional title and a category label; both are validated, bound to the revision digest, immutable once submitted, and shown in the Feed', async () => {
+    const rewardsBefore = Number((await q(`select count(*)::int n from loyalty_rewards`))[0].n);
+    const created = await call({ method: 'POST', body: { ...body('Fresh bread every morning #bakery'), title: 'Morning bakes', category: 'product' }, ...own() });
+    expect(created.status).toBe(201);
+    const handle = created.data.handle as string;
+    expect(created.data).toMatchObject({ title: 'Morning bakes', category: 'product' });
+    for (const bad of [{ category: 'free_money' }, { title: 'x'.repeat(121) }, { title: 'Hi <b>' }, { title: 'Mail a@b.co' }]) {
+      expect([400, 422], JSON.stringify(bad)).toContain((await call({ method: 'POST', body: { ...body('Ok text'), ...bad }, ...own() })).status);
+    }
+    // History that predates titles and categories stays valid and untitled.
+    const plain = await call({ method: 'POST', body: body('Plain post without extras'), ...own() });
+    expect(plain.data).toMatchObject({ title: null, category: null });
+    await call({ method: 'POST', path: `/${handle}/submit`, ...own() });
+    const rev = (await q(`select r.id, r.content_digest from network_post_revisions r join network_posts p on p.id=r.post_id where p.handle=$1 and r.status='submitted'`, [handle]))[0];
+    await expect(client.query(`update network_post_revisions set category='event' where id=$1`, [rev.id])).rejects.toThrow(/immutable/);
+    await expect(client.query(`update network_post_revisions set title='Other' where id=$1`, [rev.id])).rejects.toThrow(/immutable/);
+    const draftRev = (await q(`select r.id from network_post_revisions r join network_posts p on p.id=r.post_id where p.handle=$1`, [plain.data.handle]))[0].id as string;
+    await expect(client.query(`update network_post_revisions set category='free_money' where id=$1`, [draftRev])).rejects.toThrow(/network_rev_category_valid/);
+    const approved = await moderation.approve(rev.id as string, id.mod2!);
+    expect(approved.status).toBe('published');
+    const feed = createNetworkFeedSource(buildDb(client));
+    const item = (await feed.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeBusinessImages: true, includeCustomerPosts: false })).items.find((i) => i.handle === handle);
+    expect(item).toMatchObject({ contentClass: 'business_post', title: 'Morning bakes', category: 'product', body: 'Fresh bread every morning #bakery' });
+    // SEC-MEDIA-20: business publishing needs no official authority: this whole lifecycle ran with no platform owner designated and no delegation.
+    expect(Number((await q(`select count(*)::int n from platform_owner_designations where ended_at is null`))[0].n)).toBe(0);
+    // A category is a label only: publishing a special offer or loyalty reward post creates no reward record.
+    expect(Number((await q(`select count(*)::int n from loyalty_rewards`))[0].n)).toBe(rewardsBefore);
   });
 
   it('a post may link only to the business\'s own published website (or its subdomains); lookalike hosts and a business with no published profile cannot link', async () => {

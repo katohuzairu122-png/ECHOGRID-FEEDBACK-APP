@@ -39,3 +39,11 @@ export function isCommunitySocialEnabled(env: CommunitySocialEnv, area: Communit
 export function communitySocialStatus(env: CommunitySocialEnv): Record<CommunitySocialArea, boolean> {
   return Object.fromEntries(COMMUNITY_SOCIAL_CONTROLS.map((c) => [c.area, isCommunitySocialEnabled(env, c.area)])) as Record<CommunitySocialArea, boolean>;
 }
+
+/**
+ * MEDIA-02E: customer DIRECT publication (a screened post goes live without a moderator) is its OWN control, independent of the posts control and the Feed, and closed
+ * by default. Exact "true" only, and only while customer posts themselves are open. Closed: every post waits for a moderator exactly as before.
+ */
+export function isCustomerDirectPublicationEnabled(env: CommunitySocialEnv & { COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED?: string | undefined }): boolean {
+  return on(env.COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED) && isCommunitySocialEnabled(env, 'customer_posts');
+}

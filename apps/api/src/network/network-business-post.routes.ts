@@ -22,6 +22,8 @@ import { NetworkBusinessPostService, resolveDailyPostCap } from './network-busin
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables };
 
 const contentSchema = z.object({
+  title: z.string().max(200).nullish(),
+  category: z.string().max(40).nullish(),
   body: z.string().max(4000),
   linkUrl: z.string().max(4096).nullish(),
   contentLocale: z.enum(NETWORK_LOCALES),
@@ -128,6 +130,7 @@ async function withScreening<T>(c: Context<Env>, work: (service: CommunityScreen
   }
 }
 const previewSchema = z.object({
+  title: z.string().max(200).nullish(),
   body: z.string().max(10000),
   linkUrl: z.string().max(4096).nullish(),
   contentLocale: z.string().min(2).max(10),
@@ -139,7 +142,7 @@ networkBusinessPostRoutes.post('/screening/preview', async (c) => {
   screeningOpen(c);
   const body = await parseJsonBody(c.req.raw, previewSchema);
   c.header('Cache-Control', 'private, no-store');
-  return withScreening(c, async (service) => ok(c, await service.preview(c.get('businessId'), { body: body.body, linkUrl: body.linkUrl, contentLocale: body.contentLocale, hasImage: Boolean(body.imageAssetId) })));
+  return withScreening(c, async (service) => ok(c, await service.preview(c.get('businessId'), { title: body.title, body: body.body, linkUrl: body.linkUrl, contentLocale: body.contentLocale, hasImage: Boolean(body.imageAssetId) })));
 });
 
 // Declared before '/:handle' so "eligibility" is never read as a post handle.

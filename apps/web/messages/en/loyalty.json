@@ -2498,6 +2498,39 @@
       }
     }
   },
+  "richEditor": {
+    "formatting": "Formatting",
+    "heading": "Heading",
+    "bold": "Bold",
+    "italic": "Italic",
+    "bullet": "Bulleted list",
+    "numbered": "Numbered list",
+    "quote": "Quotation",
+    "link": "Link",
+    "help": "Use the toolbar for headings, bold, italic, lists, quotations and links. Hashtags are supported. HTML is never allowed.",
+    "title": "Title (optional)",
+    "category": "Category",
+    "categoryNone": "No category",
+    "categories": {
+      "announcement": "Announcement",
+      "business_update": "Business update",
+      "product": "Product",
+      "service": "Service",
+      "special_offer": "Special offer",
+      "loyalty_reward": "Loyalty reward",
+      "event": "Event",
+      "customer_appreciation": "Customer appreciation",
+      "branch_announcement": "Branch announcement",
+      "education": "Education",
+      "recruitment": "Recruitment"
+    },
+    "businessRules": "Hashtags and formatting are supported. No mentions of other accounts, email addresses or phone numbers. A category is only a label: it does not create a reward, an offer or a booking. Every post follows the same review.",
+    "createPost": "Create post",
+    "publishingAs": "Publishing as",
+    "identityOfficial": "Official publisher",
+    "identityBusiness": "Business account",
+    "identityCustomer": "Community member"
+  },
   "redemptionSchedule": {
     "announce": "Open Community composer to announce a window",
     "title": "Redemption schedule",

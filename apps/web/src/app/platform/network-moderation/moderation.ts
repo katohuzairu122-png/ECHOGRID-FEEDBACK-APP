@@ -22,6 +22,11 @@ export function canModerate(user: Pick<CurrentUserDto, 'platformRole' | 'imperso
   return user?.platformRole === 'admin' && user.impersonatedBy === null;
 }
 
+/** MEDIA-01-RBAC-01: any signed-in platform staff account (not impersonated) may OPEN the official-media screens; what each may do is decided by the API from the verified owner or an Owner delegation, never here. */
+export function canUsePlatform(user: Pick<CurrentUserDto, 'platformRole' | 'impersonatedBy'> | null) {
+  return user?.platformRole != null && user.impersonatedBy === null;
+}
+
 export interface PendingRevision {
   revisionId: string;
   postHandle: string;

@@ -51,3 +51,13 @@ export function isCommunityScreeningEnabled(env: { COMMUNITY_SCREENING_ENABLED?:
 export function isCommunityDirectPublicationEnabled(env: { COMMUNITY_DIRECT_PUBLICATION_ENABLED?: string | undefined }): boolean {
   return env.COMMUNITY_DIRECT_PUBLICATION_ENABLED === 'true';
 }
+
+/**
+ * MEDIA-01-RBAC-01: official DIRECT publishing (the screened, single-actor route for the verified platform owner and Owner-delegated publishers) is its OWN
+ * control, independent of NETWORK_FEED_ENABLED (already open in production) and of business and customer publishing. Exact "true" only; absent (the default
+ * everywhere, deliberately NOT set in wrangler [vars]) means closed. Closed: no direct publication; drafts, previews, the two-approver workflow, moderation,
+ * existing published posts and every audit record are untouched. Deploying never opens it.
+ */
+export function isOfficialDirectPublishingEnabled(env: { NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED?: string | undefined }): boolean {
+  return env.NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED === 'true';
+}

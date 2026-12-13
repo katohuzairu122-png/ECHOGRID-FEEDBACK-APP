@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation';
 import { getCommunityFeed, sanitizeFeedCursor, sanitizeFeedFilter } from '@/lib/community-feed';
 import { getFollowedHandles } from '@/lib/community-follows';
 import { getNetworkFeedEnabled } from '@/lib/network-status';
+import { getCommunityCapabilities } from '@/lib/community-social';
 import { CommunityFeedView } from './community-feed-view';
+import { ComposerEntry } from './composer-entry';
 
 interface CommunityFeedPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -18,6 +20,11 @@ export default async function CommunityFeedPage({ searchParams }: CommunityFeedP
   const params = await searchParams;
   const cursor = sanitizeFeedCursor(params.cursor);
   const filter = sanitizeFeedFilter(params.filter);
-  const [result, followed] = await Promise.all([getCommunityFeed(cursor, filter), getFollowedHandles()]);
-  return <CommunityFeedView result={result} cursor={cursor} filter={filter} followed={followed} />;
+  const [result, followed, capabilities] = await Promise.all([getCommunityFeed(cursor, filter), getFollowedHandles(), getCommunityCapabilities()]);
+  return (
+    <>
+      {capabilities.compose !== 'off' && <ComposerEntry />}
+      <CommunityFeedView result={result} cursor={cursor} filter={filter} followed={followed} />
+    </>
+  );
 }

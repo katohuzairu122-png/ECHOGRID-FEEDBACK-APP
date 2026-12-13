@@ -124,7 +124,8 @@ describe.skipIf(!databaseUrl)('community screening (real HTTP, real PostgreSQL)'
   it('correctable violations name the rule with an actionable reason code', async () => {
     expect(check(await preview(body('Call us on +44 20 7946 0958')), 'contact_info')).toMatchObject({ status: 'needs_correction', reasonCode: 'email_or_phone' });
     expect(check(await preview(body('Write to hello@cafe.example')), 'contact_info')).toMatchObject({ status: 'needs_correction' });
-    expect(check(await preview(body('Hello #sale')), 'contact_info')).toMatchObject({ reasonCode: 'mention_or_hashtag' });
+    expect(check(await preview(body('Hello @friend')), 'contact_info')).toMatchObject({ reasonCode: 'mention_or_hashtag' });
+    expect(check(await preview(body('Hello #sale')), 'contact_info')).toMatchObject({ status: 'passed' }); // MEDIA-02F: hashtags are allowed in business posts
     expect(check(await preview(body('<b>bold</b>')), 'language_format')).toMatchObject({ status: 'needs_correction', reasonCode: 'markup_or_control' });
     expect(check(await preview({ body: 'Bonjour', contentLocale: 'de' }), 'language_format')).toMatchObject({ reasonCode: 'locale_unsupported' });
     expect(check(await preview(body('')), 'body_length')).toMatchObject({ reasonCode: 'body_empty' });

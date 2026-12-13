@@ -164,6 +164,16 @@ describe('CommunityFeedView follows (BCOMM-04)', () => {
     expect(screen.queryByRole('button', { name: /ollow/ })).toBeNull(); // unknown state: no control that could lie
   });
 
+  it('MEDIA-02F: a business post shows its category label, headline, hashtags and formatting through the structured renderer, never as raw markup', () => {
+    renderWithIntl(<CommunityFeedView result={page([business({ category: 'special_offer', title: 'Morning bakes', body: '**Fresh** bread #bakery' })])} followed={new Set()} />);
+    expect(screen.getByTestId('feed-category')).toHaveAttribute('data-category', 'special_offer');
+    expect(screen.getByTestId('feed-category')).toHaveTextContent('Special offer');
+    expect(screen.getByRole('heading', { name: 'Morning bakes' })).toBeInTheDocument();
+    expect(screen.getByText('Fresh').tagName).toBe('STRONG');
+    expect(document.querySelector('[data-hashtag="bakery"]')).not.toBeNull();
+    expect(screen.queryByText(/\*\*/)).toBeNull();
+  });
+
   it('has an All / Following switch with the current view marked; the Following view says plainly that a follow is not a membership', () => {
     renderWithIntl(<CommunityFeedView result={page([])} filter="following" followed={new Set()} />);
     const nav = screen.getByRole('navigation', { name: 'Feed view' });

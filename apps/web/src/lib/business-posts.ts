@@ -1,4 +1,5 @@
 import 'server-only';
+import { isBusinessPostCategory } from '@echo-grid-feedback/shared-types';
 import { ApiError, apiFetch } from './api-client';
 import { parsePublication, type PostPublication } from './community-publication-view';
 
@@ -15,6 +16,9 @@ export interface BusinessPost {
   stage: PostStage;
   latestRevisionNo: number;
   reasonCode: string | null;
+  /** MEDIA-02F: optional headline and category identifier (null for history that predates them). */
+  title: string | null;
+  category: string | null;
   body: string;
   linkUrl: string | null;
   contentLocale: string;
@@ -40,12 +44,15 @@ export function parseBusinessPost(value: unknown): BusinessPost | null {
   if (!str(v.body) || !str(v.contentLocale) || !str(v.createdAt)) return null;
   if (typeof v.latestRevisionNo !== 'number' || !Number.isInteger(v.latestRevisionNo) || v.latestRevisionNo < 1) return null;
   if (v.linkUrl !== null && !str(v.linkUrl)) return null;
+  const title = v.title ?? null; const category = v.category ?? null; // older API responses carry neither
+  if (title !== null && (!str(title) || [...title].length > 120)) return null;
+  if (category !== null && !isBusinessPostCategory(category)) return null;
   const image = v.imageAssetId ?? null; // older API responses carry no image field
   if (image !== null && (!str(image) || !UUID.test(image))) return null;
   if (v.reasonCode !== null && !str(v.reasonCode)) return null;
   if (v.publishedAt !== null && !str(v.publishedAt)) return null;
   return {
-    handle: v.handle, stage: v.stage as PostStage, latestRevisionNo: v.latestRevisionNo, reasonCode: v.reasonCode as string | null,
+    handle: v.handle, stage: v.stage as PostStage, latestRevisionNo: v.latestRevisionNo, reasonCode: v.reasonCode as string | null, title: title as string | null, category: category as string | null,
     body: v.body, linkUrl: v.linkUrl as string | null, contentLocale: v.contentLocale, imageAssetId: image as string | null, publishedAt: v.publishedAt as string | null, createdAt: v.createdAt,
     publication: parsePublication(v.publication),
   };

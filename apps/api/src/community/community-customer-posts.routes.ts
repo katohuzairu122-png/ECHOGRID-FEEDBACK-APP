@@ -8,7 +8,7 @@ import { parseJsonBody } from '../lib/validate';
 import { createDb } from '../db/client';
 import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
-import { isCommunitySocialEnabled } from './community-social-controls';
+import { isCommunitySocialEnabled, isCustomerDirectPublicationEnabled } from './community-social-controls';
 import { CommunityCustomerPostsService, createPostSchema, editPostSchema } from './community-customer-posts.service';
 
 type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
@@ -70,6 +70,6 @@ export const communityCustomerPostRoutes = createCustomerPostRoutes({
   },
   open: async (c) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
-    return { service: new CommunityCustomerPostsService(db as never), release: () => c.executionCtx.waitUntil(close()) };
+    return { service: new CommunityCustomerPostsService(db as never, { direct: isCustomerDirectPublicationEnabled(c.env) }), release: () => c.executionCtx.waitUntil(close()) };
   },
 });

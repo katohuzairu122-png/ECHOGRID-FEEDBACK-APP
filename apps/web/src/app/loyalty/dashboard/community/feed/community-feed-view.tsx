@@ -1,3 +1,5 @@
+import { RichContent } from '@/components/rich-content/rich-content';
+import { CATEGORY_ICON } from '@/components/rich-content/category-icons';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { CommunityFeedResult } from '@/lib/community-feed-types';
@@ -37,6 +39,7 @@ export function CommunityFeedView({
   cursor?: string | null;
 }) {
   const t = useTranslations('loyalty.customer.community');
+  const tr = useTranslations('loyalty.richEditor');
   const format = useFormatter();
 
   // Fixed account route and Feed-only return path. Never accept a client-supplied destination or verification flag.
@@ -110,7 +113,22 @@ export function CommunityFeedView({
                         })}
                       </time>
                     </div>
-                    <p className={styles.cardBody}>{item.body}</p>
+                    {item.contentClass === 'official' ? (
+                      <div className={styles.cardBody}>
+                        {item.title ? <h3 className="text-lg font-semibold">{item.title}</h3> : null}
+                        <RichContent body={item.body} mentions={item.mentions ?? []} />
+                      </div>
+                    ) : (
+                      <div className={styles.cardBody}>
+                        {item.contentClass === 'business_post' && item.category ? (
+                          <p className="text-xs font-medium" data-testid="feed-category" data-category={item.category}>
+                            <span aria-hidden="true">{CATEGORY_ICON[item.category]} </span>{tr(`categories.${item.category}`)}
+                          </p>
+                        ) : null}
+                        {item.contentClass === 'business_post' && item.title ? <h3 className="text-lg font-semibold">{item.title}</h3> : null}
+                        <RichContent body={item.body} />
+                      </div>
+                    )}
                     {item.contentClass === 'business_post' && item.imageHandle ? (
                       <PostImage handle={item.imageHandle} className={styles.cardImage} alt={t('social.post.imageAlt', { name: item.businessName ?? t('feed.business') })} />
                     ) : null}

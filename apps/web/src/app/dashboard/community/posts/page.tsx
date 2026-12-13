@@ -54,6 +54,7 @@ export default async function CommunityPostsPage() {
           <p className="mt-1 text-xs"><Link href="/dashboard/community/notices" className="font-medium underline underline-offset-4">{tp('noticesLink')}</Link></p>
           <div className="mt-3">
             <PostsManager
+              businessName={business.name}
               posts={posts.posts}
               writable={publishingOpen}
               defaultLocale={['en', 'fr', 'es', 'ar'].includes(business.defaultLocale ?? '') ? business.defaultLocale! : locale}

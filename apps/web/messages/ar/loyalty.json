@@ -2498,6 +2498,39 @@
       }
     }
   },
+  "richEditor": {
+    "formatting": "التنسيق",
+    "heading": "عنوان",
+    "bold": "غامق",
+    "italic": "مائل",
+    "bullet": "قائمة نقطية",
+    "numbered": "قائمة مرقمة",
+    "quote": "اقتباس",
+    "link": "رابط",
+    "help": "استخدم شريط الأدوات للعناوين والخط الغامق والمائل والقوائم والاقتباسات والروابط. الوسوم مدعومة. لا يُسمح بـ HTML إطلاقاً.",
+    "title": "العنوان (اختياري)",
+    "category": "الفئة",
+    "categoryNone": "بدون فئة",
+    "categories": {
+      "announcement": "إعلان",
+      "business_update": "تحديث النشاط التجاري",
+      "product": "منتج",
+      "service": "خدمة",
+      "special_offer": "عرض خاص",
+      "loyalty_reward": "مكافأة الولاء",
+      "event": "فعالية",
+      "customer_appreciation": "شكر العملاء",
+      "branch_announcement": "إعلان الفرع",
+      "education": "تعليم",
+      "recruitment": "توظيف"
+    },
+    "businessRules": "الوسوم والتنسيق مدعومان. لا يُسمح بذكر حسابات أخرى أو عناوين بريد إلكتروني أو أرقام هاتف. الفئة مجرد تصنيف ولا تنشئ مكافأة أو عرضاً أو حجزاً. تخضع كل مشاركة للمراجعة نفسها.",
+    "createPost": "إنشاء منشور",
+    "publishingAs": "النشر باسم",
+    "identityOfficial": "ناشر رسمي",
+    "identityBusiness": "حساب نشاط تجاري",
+    "identityCustomer": "عضو في المجتمع"
+  },
   "redemptionSchedule": {
     "announce": "فتح محرر المجتمع للإعلان عن فترة الاستبدال",
     "title": "جدول استبدال المكافآت",

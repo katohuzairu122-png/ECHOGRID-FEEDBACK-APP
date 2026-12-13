@@ -13,6 +13,11 @@ import { Badge } from '@/components/ui/badge';
 import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 import { publicationView, type PublicationView } from '@/lib/community-publication-view';
+import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
+import { FormatToolbar } from '@/components/rich-content/format-toolbar';
+import { BUSINESS_POST_CATEGORIES } from '@echo-grid-feedback/shared-types';
+import { CATEGORY_ICON } from '@/components/rich-content/category-icons';
+import { RichContent } from '@/components/rich-content/rich-content';
 import { CommunityRulesChecklist } from './community-rules-checklist';
 
 const LOCALES = ['en', 'fr', 'es', 'ar'] as const;
@@ -27,11 +32,16 @@ const CAN_EDIT: readonly PostStage[] = ['draft', 'rejected', 'live'];
 const CAN_SUBMIT: readonly PostStage[] = ['draft'];
 const CAN_ARCHIVE: readonly PostStage[] = ['draft', 'rejected', 'awaiting_review', 'live', 'suspended'];
 
-export function PostComposer({ editing, onDone, defaultLocale }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string }) {
+export function PostComposer({ editing, onDone, defaultLocale, businessName }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string; businessName?: string }) {
   const t = useTranslations('businessCommunity.posts');
   const tp = useTranslations('dashboard.communityPosts');
   const router = useRouter();
   const [state, action, pending] = useActionState(savePostAction, EMPTY);
+  const te = useTranslations('loyalty.richEditor');
+  const area = useRef<HTMLTextAreaElement>(null);
+  const labels = { formatting: te('formatting'), heading: te('heading'), bold: te('bold'), italic: te('italic'), bullet: te('bullet'), numbered: te('numbered'), quote: te('quote'), link: te('link') };
+  const [title, setTitle] = useState(editing?.title ?? '');
+  const [category, setCategory] = useState(editing?.category ?? '');
   const [body, setBody] = useState(editing?.body ?? '');
   // Link and language are controlled so the live rules check sees the same values the form will submit.
   const [link, setLink] = useState(editing?.linkUrl ?? '');
@@ -67,15 +77,30 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
   }, [state, router, onDone]);
   return (
     <form action={action} className="space-y-3" aria-labelledby="post-composer-title" data-testid="post-composer">
-      <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : t('composer.newTitle')}</h3>
+      <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : te('createPost')}</h3>
+      {businessName ? <PublisherIdentity kind="business" name={businessName} roleLabel={te('identityBusiness')} publishingAs={te('publishingAs')} /> : null}
       {savedHandle ? <input type="hidden" name="handle" value={savedHandle} /> : null}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
+          <Label htmlFor="post-category">{te('category')}</Label>
+          <Select id="post-category" name="category" value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option value="">{te('categoryNone')}</option>
+            {BUSINESS_POST_CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_ICON[c]} {te(`categories.${c}`)}</option>)}
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="post-title">{te('title')}</Label>
+          <Input id="post-title" name="title" maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} />
+        </div>
+      </div>
       <div className="space-y-1">
         <Label htmlFor="post-body">{t('composer.body')}</Label>
+        <FormatToolbar area={area} value={body} onChange={setBody} labels={labels} />
         <Textarea
-          id="post-body" name="body" required maxLength={MAX} rows={5} value={body} onChange={(e) => setBody(e.target.value)}
+          ref={area} id="post-body" name="body" required maxLength={MAX} rows={5} value={body} onChange={(e) => setBody(e.target.value)}
           aria-describedby="post-body-help" aria-invalid={state.error === 'invalid' ? true : undefined}
         />
-        <p id="post-body-help" className="text-xs text-neutral-600">{t('composer.bodyHelp', { max: MAX })} <span aria-live="polite">{[...body].length}/{MAX}</span></p>
+        <p id="post-body-help" className="text-xs text-neutral-600">{te('help')} <span aria-live="polite">{[...body].length}/{MAX}</span></p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
@@ -110,15 +135,19 @@ export function PostComposer({ editing, onDone, defaultLocale }: { editing: Busi
         <h4 id="post-preview-title" className="text-xs font-semibold uppercase tracking-wide text-neutral-600">{tp('previewTitle')}</h4>
         {body.trim() || imageId ? (
           <div className="mt-2 space-y-2">
-            <p className="whitespace-pre-wrap text-sm" dir="auto">{body}</p>
+            <div className="space-y-2 text-sm" dir="auto" data-testid="post-preview-rich">
+              {category ? <p className="text-xs font-medium"><span aria-hidden="true">{CATEGORY_ICON[category as keyof typeof CATEGORY_ICON]} </span>{te(`categories.${category as 'product'}`)}</p> : null}
+              {title.trim() ? <h4 className="text-lg font-semibold">{title}</h4> : null}
+              <RichContent body={body} />
+            </div>
             {imageId ? <img src={imageSrc(imageId)} alt="" className="max-h-40 rounded-md border border-neutral-200" /> : null}
             {link.trim() ? <p className="break-all text-xs text-neutral-600" dir="ltr">{link}</p> : null}
           </div>
         ) : <p className="mt-2 text-xs text-neutral-600">{tp('previewEmpty')}</p>}
         <p className="mt-2 text-xs text-neutral-600">{tp('previewNote')}</p>
       </section>
-      <p className="text-xs text-neutral-600">{t('composer.rules')}</p>
-      <CommunityRulesChecklist body={body} linkUrl={link} contentLocale={locale} imageAssetId={imageId} maxChars={MAX} />
+      <p className="text-xs text-neutral-600">{te('businessRules')}</p>
+      <CommunityRulesChecklist title={title} body={body} linkUrl={link} contentLocale={locale} imageAssetId={imageId} maxChars={MAX} />
       {state.error ? <PostError error={state.error} /> : null}
       {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
@@ -182,10 +211,11 @@ const STAGE_VARIANT: Record<PostStage, 'neutral' | 'success' | 'warning' | 'dang
   draft: 'neutral', awaiting_review: 'warning', rejected: 'danger', live: 'success', suspended: 'danger', archived: 'neutral',
 };
 
-export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
-  posts: BusinessPost[]; writable: boolean; defaultLocale: string; formatDate: Record<string, string>;
+export function PostsManager({ posts, writable, defaultLocale, formatDate, businessName }: {
+  posts: BusinessPost[]; writable: boolean; defaultLocale: string; formatDate: Record<string, string>; businessName?: string;
 }) {
   const t = useTranslations('businessCommunity.posts');
+  const te = useTranslations('loyalty.richEditor');
   const [composer, setComposer] = useState<{ editing: BusinessPost | null } | null>(null);
   const close = () => setComposer(null);
   const groups: { key: 'drafts' | 'review' | 'live' | 'rejected' | 'suspended' | 'archived'; stages: PostStage[] }[] = [
@@ -196,7 +226,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
     <div className="space-y-5" data-testid="community-posts">
       {writable ? (
         composer ? (
-          <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} key={composer.editing?.handle ?? 'new'} />
+          <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} {...(businessName ? { businessName } : {})} key={composer.editing?.handle ?? 'new'} />
         ) : (
           <Button type="button" onClick={() => setComposer({ editing: null })}>{t('composer.new')}</Button>
         )
@@ -215,7 +245,9 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate }: {
                     <Badge variant={STAGE_VARIANT[post.stage]}>{t(`stages.${post.stage}`)}</Badge>
                     <span className="text-xs text-neutral-600">{t(`languages.${post.contentLocale as 'en'}`)} · {formatDate[post.handle] ?? ''}</span>
                   </div>
-                  <p className="mt-2 whitespace-pre-wrap text-sm" dir="auto">{post.body}</p>
+                  {post.category ? <p className="mt-2 text-xs font-medium" data-testid="post-category"><span aria-hidden="true">{CATEGORY_ICON[post.category as keyof typeof CATEGORY_ICON]} </span>{te(`categories.${post.category as 'product'}`)}</p> : null}
+                  {post.title ? <h4 className="mt-1 text-base font-semibold" dir="auto">{post.title}</h4> : null}
+                  <div className="mt-2 space-y-2 text-sm" dir="auto"><RichContent body={post.body} /></div>
                   {post.imageAssetId ? (
                     <img src={imageSrc(post.imageAssetId)} alt={t('composer.imageAlt')} loading="lazy" className="mt-2 max-h-40 rounded-md border border-neutral-200" />
                   ) : null}

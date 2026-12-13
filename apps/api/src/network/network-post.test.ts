@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeContentDigest, newNetworkHandle, normalizeNetworkContent, NetworkContentError } from './network-post';
+import { computeContentDigest, newNetworkHandle, normalizeBusinessContent, normalizeNetworkContent, NetworkContentError } from './network-post';
 
 const base = { body: 'Hello community', contentLocale: 'en' };
 
@@ -73,5 +73,20 @@ describe('resolveDailyPostCap (BCOMM-03)', () => {
     for (const bad of ['', '0', '101', '-1', '5.5', 'abc', ' 7', 7, null]) expect(resolveDailyPostCap(bad), String(bad)).toBe(NETWORK_BUSINESS_DAILY_POST_CAP);
     expect(resolveDailyPostCap('1')).toBe(1);
     expect(resolveDailyPostCap('100')).toBe(100);
+  });
+});
+
+describe('MEDIA-02F normalizeBusinessContent', () => {
+  const base = { contentLocale: 'en' };
+  it('accepts hashtags, formatting and up to the 2,000-character policy length', () => {
+    const out = normalizeBusinessContent({ ...base, body: `**Fresh** bread today #bakery ${'a'.repeat(1900)}` });
+    expect(out.body).toContain('#bakery');
+    expect(out.title ?? null).toBeNull();
+  });
+  it('refuses mentions, markup, personal data and over-length', () => {
+    expect(() => normalizeBusinessContent({ ...base, body: 'Hello @someone' })).toThrow(/mention/i);
+    expect(() => normalizeBusinessContent({ ...base, body: '<b>x</b>' })).toThrow();
+    expect(() => normalizeBusinessContent({ ...base, body: 'Call 555 123 4567 now' })).toThrow();
+    expect(() => normalizeBusinessContent({ ...base, body: 'a'.repeat(2001) })).toThrow();
   });
 });

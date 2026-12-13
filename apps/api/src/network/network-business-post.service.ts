@@ -8,7 +8,7 @@ import { AppError } from '../lib/errors';
 import { CommunityPublicationService } from './community-publication.service';
 import { newProfileHandle } from '../business-profile/profile-handle';
 import {
-  computeContentDigest, newNetworkHandle, normalizeNetworkContent, NetworkContentError, type NetworkContentInput,
+  computeContentDigest, newNetworkHandle, normalizeBusinessContent, NetworkContentError, type NetworkContentInput,
 } from './network-post';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -23,8 +23,8 @@ export function resolveDailyPostCap(raw: unknown): number {
   return n >= 1 && n <= 100 ? n : NETWORK_BUSINESS_DAILY_POST_CAP;
 }
 
-/** Business post categories (BCOMM-03 section 4.3). Display grouping only; moderation applies to every category the same way. */
-export const BUSINESS_POST_CATEGORIES = ['update', 'announcement', 'event', 'education', 'loyalty', 'offer', 'story', 'engagement'] as const;
+/** MEDIA-02F: the closed category set now lives in the shared package (identifier only; labels and icons are presentation). The earlier unused 8-name list is superseded. */
+export { BUSINESS_POST_CATEGORIES } from '@echo-grid-feedback/shared-types';
 
 export type BusinessPostView = {
   handle: string;
@@ -35,6 +35,9 @@ export type BusinessPostView = {
   latestStatus: 'draft' | 'submitted' | 'approved' | 'rejected' | 'superseded';
   /** The reason a moderator gave when rejecting (a code from the shared list), only for a rejected revision. */
   reasonCode: string | null;
+  /** MEDIA-02F: optional headline (at most 120 characters) and category identifier; null for untitled or uncategorised history. */
+  title: string | null;
+  category: string | null;
   body: string;
   linkUrl: string | null;
   contentLocale: string;
@@ -86,7 +89,7 @@ export class NetworkBusinessPostService {
   async list(businessId: string, limit = 50): Promise<BusinessPostView[]> {
     const rows = await this.db.execute(sql`
       SELECT p.handle, p.state, p.published_at, p.expires_at, p.created_at,
-             r.id AS revision_id, r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
+             r.id AS revision_id, r.revision_no, r.status, r.reason_code, r.title, r.category, r.body, r.link_url, r.content_locale, r.image_asset_id
         FROM network_posts p
         JOIN LATERAL (SELECT * FROM network_post_revisions WHERE post_id = p.id ORDER BY revision_no DESC LIMIT 1) r ON true
        WHERE p.business_id = ${businessId} AND p.content_class = 'business'
@@ -100,7 +103,7 @@ export class NetworkBusinessPostService {
   async get(businessId: string, handle: string): Promise<BusinessPostView> {
     const rows = await this.db.execute(sql`
       SELECT p.handle, p.state, p.published_at, p.expires_at, p.created_at,
-             r.id AS revision_id, r.revision_no, r.status, r.reason_code, r.body, r.link_url, r.content_locale, r.image_asset_id
+             r.id AS revision_id, r.revision_no, r.status, r.reason_code, r.title, r.category, r.body, r.link_url, r.content_locale, r.image_asset_id
         FROM network_posts p
         JOIN LATERAL (SELECT * FROM network_post_revisions WHERE post_id = p.id ORDER BY revision_no DESC LIMIT 1) r ON true
        WHERE p.handle = ${handle} AND p.business_id = ${businessId} AND p.content_class = 'business'`);
@@ -244,7 +247,7 @@ export class NetworkBusinessPostService {
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (!draft) throw conflict('There is no draft to submit.');
       await this.assertImage(tx, businessId, draft.imageAssetId);
-      const digest = await computeContentDigest({ body: draft.body, linkUrl: draft.linkUrl, contentLocale: draft.contentLocale as 'en', imageAssetId: draft.imageAssetId });
+      const digest = await computeContentDigest({ title: draft.title, category: draft.category, body: draft.body, linkUrl: draft.linkUrl, contentLocale: draft.contentLocale as 'en', imageAssetId: draft.imageAssetId });
       if (digest !== draft.contentDigest) throw new AppError('The content changed after it was prepared.', 409, 'NETWORK_DIGEST_MISMATCH');
       const [submitted] = await tx.update(networkPostRevisions).set({ status: 'submitted', submittedAt: sql`now()` }).where(eq(networkPostRevisions.id, draft.id)).returning();
       // COMMUNITY-SCREEN-01E: with the control closed this returns `skipped` without reading anything. Otherwise an eligible post is published by rule; every other
@@ -286,7 +289,7 @@ export class NetworkBusinessPostService {
 
   private validate(input: NetworkContentInput) {
     try {
-      return normalizeNetworkContent(input);
+      return normalizeBusinessContent(input);
     } catch (error) {
       return contentError(error);
     }
@@ -316,6 +319,7 @@ function toView(row: Record<string, unknown>, publication: BusinessPostView['pub
   return {
     handle: String(row.handle), state, stage, latestRevisionNo: Number(row.revision_no), latestStatus,
     reasonCode: latestStatus === 'rejected' ? (row.reason_code as string | null) : null,
+    title: (row.title as string | null) ?? null, category: (row.category as string | null) ?? null,
     body: String(row.body), linkUrl: (row.link_url as string | null) ?? null, contentLocale: String(row.content_locale), imageAssetId: (row.image_asset_id as string | null) ?? null,
     publishedAt: iso(row.published_at), expiresAt: iso(row.expires_at), createdAt: iso(row.created_at)!, publication,
   };

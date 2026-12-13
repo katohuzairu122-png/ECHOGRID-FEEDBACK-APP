@@ -175,7 +175,7 @@ describe('moderation server boundary', () => {
   });
 
   it.each([
-    { ...draftFields, body: 'a'.repeat(2001) },
+    { ...draftFields, body: 'a'.repeat(4001) },
     { ...draftFields, link: 'http://example.test' },
     { operation: 'approve', target: '../posts' },
     { operation: 'reject', target: revisionId, reason: 'private note' },

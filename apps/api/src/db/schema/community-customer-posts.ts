@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, integer, index, uniqueIndex, check } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp, integer, jsonb, index, uniqueIndex, check, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { customers } from './customers';
 import { users } from './users';
@@ -51,6 +51,9 @@ export const communityCustomerPostRevisions = pgTable('community_customer_post_r
   decidedBy: uuid('decided_by').references(() => users.id, { onDelete: 'restrict' }),
   decidedAt: timestamp('decided_at', { withTimezone: true }),
   reasonCode: text('reason_code'),
+  /** MEDIA-02E: `human` (a moderator decided) or `direct` (the shared screening returned PASS; evidence row required, no human decider). */
+  decisionBasis: text('decision_basis').notNull().default('human'),
+  publicationId: uuid('publication_id').references((): AnyPgColumn => communityCustomerPublications.id, { onDelete: 'no action' }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [
   uniqueIndex('community_customer_post_revisions_no_uq').on(t.postId, t.revisionNo),
@@ -61,7 +64,31 @@ export const communityCustomerPostRevisions = pgTable('community_customer_post_r
   check('community_customer_rev_body_plain_text', sql`${t.body} !~ '[<>]' AND ${t.body} !~ '[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\x7F]'`),
   check('community_customer_rev_locale', sql`${t.contentLocale} IN (${list(NETWORK_LOCALES)})`),
   check('community_customer_rev_status_valid', sql`${t.status} IN (${list(CUSTOMER_REVISION_STATUSES)})`),
-  check('community_customer_rev_decision_evidence', sql`${t.status} NOT IN ('approved','rejected') OR (${t.decidedAt} IS NOT NULL AND ${t.decidedBy} IS NOT NULL)`),
+  check('community_customer_rev_decision_evidence', sql`${t.status} NOT IN ('approved','rejected') OR (${t.decidedAt} IS NOT NULL AND (${t.decidedBy} IS NOT NULL OR (${t.status} = 'approved' AND ${t.decisionBasis} = 'direct' AND ${t.publicationId} IS NOT NULL)))`),
+  check('community_customer_rev_basis_valid', sql`${t.decisionBasis} IN ('human','direct')`),
+  check('community_customer_rev_direct_evidence', sql`${t.decisionBasis} = 'human' OR (${t.publicationId} IS NOT NULL AND ${t.decidedBy} IS NULL)`),
   check('community_customer_rev_rejection_reason', sql`(${t.status} = 'rejected') = (${t.reasonCode} IS NOT NULL)`),
   check('community_customer_rev_reason_valid', sql`${t.reasonCode} IS NULL OR ${t.reasonCode} IN (${list(NETWORK_REASON_CODES)})`),
+]);
+
+/**
+ * MEDIA-02E. Append-only evidence that a customer revision was published directly because the shared screening (the MEDIA-01 contract) returned PASS.
+ * Database guards bind it to the exact revision, its author and a sealed digest; moderators keep full authority to remove the post afterwards.
+ */
+export const communityCustomerPublications = pgTable('community_customer_publications', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  revisionId: uuid('revision_id').notNull().references((): AnyPgColumn => communityCustomerPostRevisions.id, { onDelete: 'cascade' }),
+  postId: uuid('post_id').notNull().references(() => communityCustomerPosts.id, { onDelete: 'cascade' }),
+  authorCustomerId: uuid('author_customer_id').notNull().references(() => customers.id, { onDelete: 'cascade' }),
+  contentDigest: text('content_digest').notNull(),
+  screeningOutcome: text('screening_outcome').notNull(),
+  policyVersion: text('policy_version').notNull(),
+  /** Stable finding codes only, never the text. */
+  findings: jsonb('findings').notNull().default(sql`'[]'::jsonb`),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex('community_customer_publications_revision_uq').on(t.revisionId),
+  index('community_customer_publications_post_idx').on(t.postId, t.createdAt),
+  check('community_customer_publications_pass_only', sql`${t.screeningOutcome} = 'PASS'`),
+  check('community_customer_publications_digest_valid', sql`${t.contentDigest} ~ '^[0-9a-f]{64}$'`),
 ]);

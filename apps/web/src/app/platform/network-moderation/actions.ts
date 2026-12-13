@@ -36,8 +36,8 @@ export async function moderatePost(
       const content = String(form.get('body') ?? '');
       const contentLocale = locales.find((locale) => locale === form.get('locale'));
       const linkUrl = String(form.get('link') ?? '').trim();
-      if (!content.trim() || [...content.normalize('NFC').trim()].length > 2000 || !contentLocale) {
-        return { error: 'Enter 1–2,000 characters of plain text and choose a language.' };
+      if (!content.trim() || [...content.normalize('NFC').trim()].length > 4000 || !contentLocale) {
+        return { error: 'Enter 1–4,000 characters and choose a language.' };
       }
       if (linkUrl && (linkUrl.length > 2048 || !linkUrl.startsWith('https://'))) {
         return { error: 'Enter an HTTPS link up to 2,048 characters.' };

@@ -1,5 +1,9 @@
 import 'server-only';
+import { createHash } from 'node:crypto';
+import { cache } from 'react';
+import { cookies } from 'next/headers';
 import { ApiError } from './api-error';
+import { CUSTOMER_TOKEN_COOKIE } from './customer-cookies';
 import { customerApiFetch } from './customer-api-client';
 import { rethrowControlFlow } from './rethrow-control-flow';
 
@@ -32,6 +36,52 @@ async function load<T>(path: string, parse: (raw: unknown) => T): Promise<Loaded
     return { status: 'unavailable' };
   }
 }
+
+/**
+ * MEDIA-02B: availability of ONE Community capability, read from that capability's own endpoint (never inferred from another capability).
+ * 404 = its control is closed (hide it); 403 = the control is open but this account is not yet eligible (show it; the destination explains);
+ * anything else = a transient failure (keep it visible: a failing service must never hide an available feature).
+ */
+export type Capability = 'open' | 'off' | 'ineligible' | 'unavailable';
+async function probe(path: string): Promise<Capability> {
+  try {
+    await customerApiFetch<unknown>(path, { cache: 'no-store' });
+    return 'open';
+  } catch (error) {
+    rethrowControlFlow(error);
+    if (error instanceof ApiError) return error.status === 404 ? 'off' : error.status === 403 ? 'ineligible' : 'unavailable';
+    return 'unavailable';
+  }
+}
+export type CommunityCapabilities = { people: Capability; compose: Capability; notifications: Capability; journeys: Capability };
+/**
+ * The probes are presentation only (authorization stays in each endpoint) and the per-customer API limit counts every one of them, so a short per-customer
+ * memo keeps navigation from spending that budget: at most four probe calls per customer per CAPABILITY_TTL_MS, shared by the layout and the Feed page.
+ * The key is a hash of the session token (never stored or logged); a control or eligibility change shows in the navigation within the TTL.
+ */
+const CAPABILITY_TTL_MS = 30_000;
+const CAPABILITY_MAX = 500;
+const capabilityMemo = new Map<string, { at: number; value: CommunityCapabilities }>();
+const probeAll = async (): Promise<CommunityCapabilities> => {
+  const [people, compose, notifications, journeys] = await Promise.all([
+    probe('/community/social/profile'), probe('/community/posts/mine'), probe('/community/notifications/unread-count'), probe('/community/journeys/mine?locale=en'),
+  ]);
+  return { people, compose, notifications, journeys };
+};
+export const getCommunityCapabilities = cache(async (): Promise<CommunityCapabilities> => {
+  const token = (await cookies()).get(CUSTOMER_TOKEN_COOKIE)?.value;
+  if (!token) return probeAll();
+  const key = createHash('sha256').update(token).digest('hex');
+  const hit = capabilityMemo.get(key);
+  if (hit && Date.now() - hit.at < CAPABILITY_TTL_MS) return hit.value;
+  const value = await probeAll();
+  // A failed probe is transient: do not memoize it, so a recovered service shows on the next navigation.
+  if (Object.values(value).every((c) => c !== 'unavailable')) {
+    if (capabilityMemo.size >= CAPABILITY_MAX) capabilityMemo.delete(capabilityMemo.keys().next().value as string);
+    capabilityMemo.set(key, { at: Date.now(), value });
+  }
+  return value;
+});
 
 const people = (raw: unknown): { items: PersonDto[]; nextCursor: string | null } => {
   const r = raw as { items?: unknown[]; nextCursor?: unknown } | null;
