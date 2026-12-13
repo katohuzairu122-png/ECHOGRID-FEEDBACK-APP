@@ -1,13 +1,13 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import { managementGate } from '@/lib/workspace-guard';
 import { apiFetch } from '@/lib/api-client';
 import type { LoyaltyAccountWithCustomerDto } from '@echo-grid-feedback/shared-types';
-import { Button } from '@/components/ui';
+import { Button, buttonVariants } from '@/components/ui';
 import { LoyaltySubnav } from './loyalty-subnav';
 import { LoyaltyAccountCard } from './loyalty-account-card';
-import { AccountDialog } from './account-dialog';
 import { startConversationAction } from '@/lib/actions/messaging';
 import styles from './loyalty-visual.module.css';
 
@@ -77,7 +77,9 @@ export default async function LoyaltyDashboardPage() {
                             {t('accounts.message')}
                           </Button>
                         </form>
-                        <AccountDialog accountId={account.id} customerLabel={customer} />
+                        <Link className={buttonVariants({ variant: 'outline', size: 'sm' })} href={`/dashboard/loyalty/accounts/${encodeURIComponent(account.id)}`}>
+                          {t('accountDialog.manageTrigger')}
+                        </Link>
                       </>
                     }
                   />
