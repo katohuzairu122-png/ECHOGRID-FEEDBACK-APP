@@ -1,12 +1,14 @@
 'use client';
 
 import { useActionState } from 'react';
-import { acceptInvitationAction, type TeamActionState } from '@/lib/actions/team';
+import { useTranslations } from 'next-intl';
+import { acceptInvitationAction, type AcceptInvitationState } from '@/lib/actions/team';
 import { Button } from '@/components/ui';
 
-const initialState: TeamActionState = {};
+const initialState: AcceptInvitationState = {};
 
 export function AcceptInvitationForm({ token }: { token: string }) {
+  const t = useTranslations('auth.teamInvitation');
   const [state, action, pending] = useActionState(
     acceptInvitationAction.bind(null, token),
     initialState,
@@ -15,11 +17,11 @@ export function AcceptInvitationForm({ token }: { token: string }) {
   return (
     <form action={action} className="flex flex-col gap-3">
       <Button className="w-full" type="submit" disabled={pending}>
-        {pending ? 'Accepting…' : 'Accept invitation'}
+        {pending ? t('accepting') : t('accept')}
       </Button>
-      {state.error && (
+      {state.errorCode && (
         <p role="alert" className="text-sm text-danger">
-          {state.error}
+          {t(`errors.${state.errorCode}`)}
         </p>
       )}
     </form>

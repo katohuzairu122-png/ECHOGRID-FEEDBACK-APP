@@ -1756,6 +1756,10 @@
     }
   },
   "purchases": {
+    "refundedRecord": {
+      "title": "Esta compra se reembolsó",
+      "final": "Las compras reembolsadas no pueden revertirse aquí."
+    },
     "title": "Compras y reversiones",
     "subtitle": "Revisa una compra y revócala si fue reembolsada o registrada por error. Las reversiones nunca borran nada: el historial se conserva.",
     "empty": "No hay compras que mostrar.",
@@ -1786,6 +1790,15 @@
       "reversed": "Revertidas (historial)"
     },
     "detail": {
+      "channels": {
+        "branch": "En sucursal",
+        "online": "Compra en línea",
+        "delivery": "Entrega a domicilio",
+        "whatsapp": "Pedido por WhatsApp",
+        "phone": "Pedido por teléfono",
+        "other": "Otro canal",
+        "unknown": "Canal desconocido"
+      },
       "title": "Compra original",
       "channel": "Canal",
       "pointsEarned": "Puntos ganados"

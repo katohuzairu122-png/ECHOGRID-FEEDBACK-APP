@@ -1,4 +1,17 @@
 {
+  "branchQr": {
+    "activities": "Activités du point de vente",
+    "authorizedActivities": "Activités autorisées du point de vente",
+    "feedback": "Donner un avis",
+    "enterAccount": "Accéder à votre compte de fidélité",
+    "join": "Rejoindre le programme de fidélité",
+    "account": "Mon compte de fidélité",
+    "rewards": "Voir les récompenses",
+    "customerQr": "Ouvrir le QR client",
+    "survey": "Répondre au sondage : {name}",
+    "section": "Actions du QR du point de vente",
+    "heading": "Tentaship · Activités du point de vente"
+  },
   "staff": {
     "title": "Avis",
     "emptyTitle": "Aucun avis pour le moment",
@@ -97,6 +110,11 @@
     "ratingOutOf": "{rating} sur 5"
   },
   "submit": {
+    "choice": {
+      "select": "Sélectionnez une option",
+      "yes": "Oui",
+      "no": "Non"
+    },
     "thankYouTitle": "Merci !",
     "thankYouDescription": "Votre avis pour {branchName} a bien été reçu.",
     "heading": "Comment s'est passée votre visite ?",

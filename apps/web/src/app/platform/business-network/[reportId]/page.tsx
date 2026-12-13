@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { B2B_AUDIT_TIMESTAMP } from '@/app/platform/business-network/audit-timestamp';
 import { apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { OversightPurposeForm } from '../oversight-purpose-form';
@@ -65,7 +66,7 @@ export default async function BusinessNetworkReportDetailPage({
   const queueOffset = Number.isSafeInteger(requestedQueueOffset) && requestedQueueOffset >= 0 && requestedQueueOffset <= 10_000 ? requestedQueueOffset : 0;
   const requestedAuditOffset = typeof queryParams.auditOffset === 'string' ? Number(queryParams.auditOffset) : 0;
   const auditOffset = Number.isSafeInteger(requestedAuditOffset) && requestedAuditOffset >= 0 && requestedAuditOffset <= 10_000 ? requestedAuditOffset : 0;
-  const t = await getTranslations('b2b.moderation');
+  const [t, format, labels] = await Promise.all([getTranslations('b2b.moderation'), getFormatter(), getTranslations('platform.networkReportDetail')]);
   if (
     queryParams.purpose !== 'abuse_report_review' ||
     purposeDetails.length < 10 ||
@@ -74,7 +75,7 @@ export default async function BusinessNetworkReportDetailPage({
     return (
       <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
         <Link href={reportQueueHref(purposeDetails, reportStatus, queueOffset)} className="text-sm underline">
-          ← {t('title')}
+          <span aria-hidden className="inline-block rtl:rotate-180">←</span>{' '}{t('title')}
         </Link>
         <h1 className="text-2xl font-semibold">{t('details')}</h1>
         {user.platformRole === 'support' && (
@@ -102,7 +103,7 @@ export default async function BusinessNetworkReportDetailPage({
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
       <Link href="/platform/business-network" className="text-sm underline">
-        ← {t('title')}
+        <span aria-hidden className="inline-block rtl:rotate-180">←</span>{' '}{t('title')}
       </Link>
       <h1 className="text-2xl font-semibold">{t('details')}</h1>
       {user.platformRole === 'support' && (
@@ -123,20 +124,20 @@ export default async function BusinessNetworkReportDetailPage({
       <section className="rounded-xl border p-5">
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
-            <dt className="text-sm text-neutral-500">Reason</dt>
-            <dd>{detail.report.reasonCode}</dd>
+            <dt className="text-sm text-neutral-500">{labels('reason')}</dt>
+            <dd><bdi dir="ltr">{detail.report.reasonCode}</bdi></dd>
           </div>
           <div>
-            <dt className="text-sm text-neutral-500">Status</dt>
-            <dd>{detail.report.status}</dd>
+            <dt className="text-sm text-neutral-500">{t('status')}</dt>
+            <dd><bdi dir="ltr">{detail.report.status}</bdi></dd>
           </div>
           <div>
-            <dt className="text-sm text-neutral-500">Reporter business</dt>
-            <dd>{detail.report.reporterBusinessId}</dd>
+            <dt className="text-sm text-neutral-500">{labels('reporterBusiness')}</dt>
+            <dd><bdi dir="ltr">{detail.report.reporterBusinessId}</bdi></dd>
           </div>
           <div>
-            <dt className="text-sm text-neutral-500">Target business</dt>
-            <dd>{detail.report.targetBusinessId}</dd>
+            <dt className="text-sm text-neutral-500">{labels('targetBusiness')}</dt>
+            <dd><bdi dir="ltr">{detail.report.targetBusinessId}</bdi></dd>
           </div>
         </dl>
         {detail.report.details && (
@@ -175,7 +176,7 @@ export default async function BusinessNetworkReportDetailPage({
                   {item.metadata?.status} · {item.metadata?.reason}
                 </p>
                 <p className="text-neutral-600">
-                  {item.actorUserId} · {new Date(item.createdAt).toLocaleString()}
+                  <bdi dir="ltr">{item.actorUserId}</bdi> · <time dateTime={item.createdAt}>{format.dateTime(new Date(item.createdAt), B2B_AUDIT_TIMESTAMP)}</time>
                 </p>
               </li>
             ))}

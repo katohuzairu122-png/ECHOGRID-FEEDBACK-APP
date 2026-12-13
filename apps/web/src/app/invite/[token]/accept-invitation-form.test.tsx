@@ -17,7 +17,7 @@ describe('AcceptInvitationForm', () => {
   it('shows an API acceptance error without replacing the page with Retry', async () => {
     const user = userEvent.setup();
     vi.mocked(acceptInvitationAction).mockResolvedValue({
-      error: 'Sign in with the invited email address.',
+      errorCode: 'emailMismatch',
     });
 
     render(<AcceptInvitationForm token="invitation-token" />);

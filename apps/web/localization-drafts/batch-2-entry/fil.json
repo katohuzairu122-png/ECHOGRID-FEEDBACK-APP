@@ -52,6 +52,75 @@
     "homeLink": "Home ng Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Pamamahala ng team",
+      "description": "Mag-imbita ng mga tao at pamahalaan ang kanilang tungkulin at access sa mga sangay ng {name}.",
+      "inviteTitle": "Mag-imbita ng miyembro ng team",
+      "inviteHint": "Mag-e-expire ang link ng imbitasyon pagkalipas ng {days} araw. Kasama sa limitasyon ng plano ang mga nakabinbing imbitasyon.",
+      "membersTitle": "Mga miyembro ng team",
+      "membersHint": "Ang bawat row ay isang pahintulot sa access. Maaaring may access ang isang tao sa higit sa isang sangay.",
+      "membersEmpty": "Wala pang miyembro ng team.",
+      "selectedBranch": "Napiling sangay",
+      "allBranches": "Lahat ng sangay",
+      "save": "I-save ang access",
+      "pendingTitle": "Mga nakabinbing imbitasyon",
+      "pendingEmpty": "Walang nakabinbing imbitasyon.",
+      "expires": "Mag-e-expire sa {date}",
+      "revoke": "Bawiin ang access",
+      "revoking": "Binabawi ang access…",
+      "resend": "Ipadala muli",
+      "resending": "Ipinapadala muli…",
+      "cancel": "Kanselahin",
+      "cancelling": "Kinakansela…",
+      "email": "Email address",
+      "role": "Tungkulin",
+      "access": "Pahintulot sa access",
+      "sending": "Ipinapadala…",
+      "invite": "Mag-imbita ng tao",
+      "success": {
+        "invited": "Naipadala ang imbitasyon.",
+        "resent": "Naipadala muli ang imbitasyon.",
+        "cancelled": "Nakansela ang imbitasyon.",
+        "revoked": "Nabawi ang access."
+      },
+      "errors": {
+        "noBusiness": "Pumili muna ng negosyo.",
+        "invalid": "Suriin ang mga field at subukang muli.",
+        "notAllowed": "Wala kang pahintulot na gawin ito.",
+        "limitReached": "Naabot na ang limitasyon ng team sa plano mo.",
+        "notFound": "Hindi makita ang hiniling na tungkulin, sangay o imbitasyon.",
+        "failed": "Hindi natapos ang aksyon. Subukang muli."
+      }
+    },
+    "teamInvitation": {
+      "title": "Sumali sa team na ito sa Tentaship",
+      "description": "Tanggapin ang imbitasyon gamit ang account na may email address na pinagpadalhan nito.",
+      "login": "Mag-sign in para tanggapin",
+      "signup": "Gumawa ng account",
+      "accept": "Tanggapin ang imbitasyon",
+      "accepting": "Tinatanggap…",
+      "errors": {
+        "emailMismatch": "Mag-sign in gamit ang email address na nakatanggap ng imbitasyon.",
+        "invalid": "Hindi wasto o nag-expire na ang imbitasyong ito.",
+        "unavailable": "Hindi matanggap ang imbitasyon. Subukang muli."
+      }
+    },
+    "businessVerification": {
+      "title": "I-verify ang email ng negosyo",
+      "description": "Kumpirmahin ang iyong email address para ma-activate ang account ng negosyo.",
+      "missingToken": "Walang verification token ang link na ito.",
+      "requestAgain": "Humiling ng bagong link sa pag-verify sa pahina ng pagpaparehistro.",
+      "back": "Bumalik sa pagpaparehistro ng negosyo",
+      "success": "Na-verify na ang email mo. Maaari ka nang mag-sign in para ipagpatuloy ang pag-set up ng negosyo.",
+      "login": "Magpatuloy sa pag-sign in",
+      "verifying": "Vini-verify…",
+      "verify": "I-verify ang email",
+      "errors": {
+        "invalid": "Hindi wasto o nag-expire na ang link na ito sa pag-verify.",
+        "rateLimited": "Napakaraming pagtatangka. Sandaling maghintay at subukang muli.",
+        "unavailable": "Hindi available ngayon ang pag-verify ng email. Subukang muli."
+      }
+    },
     "loginChooser": {
       "title": "Piliin kung paano mag-sign in",
       "description": "Piliin ang account na mayroon ka. Hiwalay ang account ng negosyo sa account ng customer.",
@@ -2355,6 +2424,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Naibalik na ang bayad sa pagbiling ito",
+        "final": "Hindi na maaaring bawiin dito ang pagbiling naibalik na ang bayad."
+      },
       "title": "Mga pagbili at pagbaligtad ng tala",
       "subtitle": "Suriin ang pagbili at baligtarin ang tala kung na-refund ito o maling naitala. Walang binubura sa pagbaligtad; nananatili ang kasaysayan.",
       "empty": "Walang maipapakitang pagbili.",
@@ -2385,6 +2458,15 @@
         "reversed": "Binaligtad (kasaysayan)"
       },
       "detail": {
+        "channels": {
+          "branch": "Sa sangay",
+          "online": "Pagbili online",
+          "delivery": "Pagpapadala",
+          "whatsapp": "Order sa WhatsApp",
+          "phone": "Order sa telepono",
+          "other": "Ibang paraan",
+          "unknown": "Hindi kilalang paraan"
+        },
         "title": "Orihinal na pagbili",
         "channel": "Paraan ng pagbili",
         "pointsEarned": "Mga nakuhang puntos"
@@ -3504,7 +3586,25 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Mga aktibidad ng sangay",
+      "authorizedActivities": "Mga awtorisadong aktibidad ng sangay",
+      "feedback": "Magbigay ng puna",
+      "enterAccount": "Pumunta sa iyong loyalty account",
+      "join": "Sumali sa loyalty program",
+      "account": "Ang aking loyalty account",
+      "rewards": "Tingnan ang mga gantimpala",
+      "customerQr": "Buksan ang QR ng customer",
+      "survey": "Sagutan ang survey: {name}",
+      "section": "Mga aksyon sa QR ng sangay",
+      "heading": "Tentaship · Mga aktibidad ng sangay"
+    },
     "submit": {
+      "choice": {
+        "select": "Pumili ng opsyon",
+        "yes": "Oo",
+        "no": "Hindi"
+      },
       "thankYouTitle": "Salamat!",
       "thankYouDescription": "Natanggap na ang puna mo para sa {branchName}.",
       "heading": "Kumusta ang pagbisita mo?",

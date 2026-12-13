@@ -52,6 +52,75 @@
     "homeLink": "Tentaship 首页"
   },
   "auth": {
+    "teamAccess": {
+      "title": "团队管理",
+      "description": "邀请成员，并管理他们在 {name} 的角色和分店访问权限。",
+      "inviteTitle": "邀请团队成员",
+      "inviteHint": "邀请链接将在 {days} 天后过期。待接受的邀请计入套餐人数上限。",
+      "membersTitle": "团队成员",
+      "membersHint": "每行代表一项访问授权。同一人可以获准访问多家分店。",
+      "membersEmpty": "当前没有团队成员。",
+      "selectedBranch": "已选分店",
+      "allBranches": "所有分店",
+      "save": "保存访问权限",
+      "pendingTitle": "待接受的邀请",
+      "pendingEmpty": "没有待接受的邀请。",
+      "expires": "有效期至 {date}",
+      "revoke": "撤销访问权限",
+      "revoking": "正在撤销…",
+      "resend": "重新发送",
+      "resending": "正在重新发送…",
+      "cancel": "取消",
+      "cancelling": "正在取消…",
+      "email": "电子邮件",
+      "role": "角色",
+      "access": "访问权限",
+      "sending": "正在发送…",
+      "invite": "邀请用户",
+      "success": {
+        "invited": "邀请已发送。",
+        "resent": "邀请已重新发送。",
+        "cancelled": "邀请已取消。",
+        "revoked": "访问权限已撤销。"
+      },
+      "errors": {
+        "noBusiness": "请先选择一家企业。",
+        "invalid": "请检查所填内容后重试。",
+        "notAllowed": "您无权执行此操作。",
+        "limitReached": "已达到您套餐的团队人数上限。",
+        "notFound": "无法找到所请求的角色、分店或邀请。",
+        "failed": "无法完成此操作，请重试。"
+      }
+    },
+    "teamInvitation": {
+      "title": "加入此 Tentaship 团队",
+      "description": "请用与收到邀请的电子邮件地址相同的账户接受邀请。",
+      "login": "登录以接受邀请",
+      "signup": "创建账户",
+      "accept": "接受邀请",
+      "accepting": "正在接受邀请…",
+      "errors": {
+        "emailMismatch": "请使用收到邀请的电子邮件地址登录。",
+        "invalid": "此邀请无效或已过期。",
+        "unavailable": "无法接受邀请，请重试。"
+      }
+    },
+    "businessVerification": {
+      "title": "验证企业邮箱",
+      "description": "确认您的电子邮件地址以激活企业账户。",
+      "missingToken": "此链接缺少验证令牌。",
+      "requestAgain": "请在注册页面申请新的验证链接。",
+      "back": "返回企业注册",
+      "success": "您的邮箱已验证。现在可以登录并继续设置企业账户。",
+      "login": "前往登录",
+      "verifying": "正在验证…",
+      "verify": "验证邮箱",
+      "errors": {
+        "invalid": "此验证链接无效或已过期。",
+        "rateLimited": "尝试次数过多。请稍候再试。",
+        "unavailable": "目前无法验证邮箱，请重试。"
+      }
+    },
     "loginChooser": {
       "title": "选择登录方式",
       "description": "请选择您拥有的账户。商家账户和顾客账户是分开的。",
@@ -2355,6 +2424,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "此笔购买已退款",
+        "final": "已退款的购买不能在此撤销。"
+      },
       "title": "购买记录与冲销",
       "subtitle": "核查购买记录。如已退款或误记，可冲销该笔记录。冲销不会删除任何内容，历史记录会保留。",
       "empty": "暂无购买记录。",
@@ -2385,6 +2458,15 @@
         "reversed": "已冲销（历史）"
       },
       "detail": {
+        "channels": {
+          "branch": "在门店",
+          "online": "线上购买",
+          "delivery": "配送",
+          "whatsapp": "通过 WhatsApp 下单",
+          "phone": "电话下单",
+          "other": "其他渠道",
+          "unknown": "未知渠道"
+        },
         "title": "原购买记录",
         "channel": "渠道",
         "pointsEarned": "获得的积分"
@@ -3504,7 +3586,25 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "门店活动",
+      "authorizedActivities": "已获授权的门店活动",
+      "feedback": "提供反馈",
+      "enterAccount": "进入您的会员账户",
+      "join": "加入会员计划",
+      "account": "我的会员账户",
+      "rewards": "查看奖励",
+      "customerQr": "打开客户二维码",
+      "survey": "填写问卷：{name}",
+      "section": "门店二维码操作",
+      "heading": "Tentaship · 门店活动"
+    },
     "submit": {
+      "choice": {
+        "select": "请选择",
+        "yes": "是",
+        "no": "否"
+      },
       "thankYouTitle": "谢谢！",
       "thankYouDescription": "我们已收到您对 {branchName} 的反馈。",
       "heading": "这次到访体验怎么样？",

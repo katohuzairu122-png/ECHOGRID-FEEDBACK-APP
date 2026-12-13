@@ -1,4 +1,17 @@
 {
+  "branchQr": {
+    "activities": "Branch activities",
+    "authorizedActivities": "Authorized branch activities",
+    "feedback": "Leave feedback",
+    "enterAccount": "Enter your loyalty account",
+    "join": "Join loyalty",
+    "account": "My loyalty account",
+    "rewards": "View rewards",
+    "customerQr": "Open customer QR",
+    "survey": "Take survey: {name}",
+    "section": "Branch QR actions",
+    "heading": "Tentaship · Branch engagement"
+  },
   "staff": {
     "title": "Feedback",
     "emptyTitle": "No feedback yet",
@@ -97,6 +110,11 @@
     "ratingOutOf": "{rating} of 5"
   },
   "submit": {
+    "choice": {
+      "select": "Select an option",
+      "yes": "Yes",
+      "no": "No"
+    },
     "thankYouTitle": "Thank you!",
     "thankYouDescription": "Your feedback for {branchName} has been received.",
     "heading": "How was your visit?",

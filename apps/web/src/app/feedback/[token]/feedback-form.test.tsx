@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import esFeedback from '../../../../messages/es/feedback.json';
+import esLegal from '../../../../messages/es/legal.json';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl } from '@/test-utils';
 import { FeedbackForm } from './feedback-form';
@@ -148,6 +151,31 @@ describe('FeedbackForm', () => {
     await user.click(complaint);
     expect(complaint).toBeChecked();
     expect(compliment).not.toBeChecked();
+  });
+
+  it('localizes built-in choices without altering business options or submitted values', async () => {
+    const user = userEvent.setup();
+    vi.mocked(generateFollowUpQuestionAction).mockResolvedValue({ ready: true, rating: 5 });
+    render(
+      <NextIntlClientProvider locale="es" messages={{ feedback: esFeedback, legal: esLegal }} timeZone="UTC">
+        <FeedbackForm token="tok123" branchName="Downtown" businessName="Fixture" submissionKey={crypto.randomUUID()} feedbackForm={{
+          formId: 'form-fixture', versionId: 'v1', version: 1, name: 'Fixture',
+          questions: [
+            { id: 'a', key: 'would_return', position: 0, label: 'Would return?', type: 'boolean', required: true, options: null },
+            { id: 'b', key: 'kind', position: 1, label: 'Kind?', type: 'single_choice', required: false, options: ['Owner-authored option'] },
+          ],
+        }} />
+      </NextIntlClientProvider>,
+    );
+    const rating = document.querySelector<HTMLInputElement>('input[name="rating"][value="5"]');
+    expect(rating).not.toBeNull();
+    await user.click(rating!);
+    await user.click(screen.getByRole('button', { name: esFeedback.submit.continue }));
+    expect(await screen.findByRole('combobox', { name: 'Would return?' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Sí' })).toHaveValue('true');
+    expect(screen.getByRole('option', { name: 'No' })).toHaveValue('false');
+    expect(screen.getAllByRole('option', { name: 'Selecciona una opción' })).toHaveLength(2);
+    expect(screen.getByRole('option', { name: 'Owner-authored option' })).toHaveValue('Owner-authored option');
   });
 
   it('keeps the extra suggestion and advice fields inside a collapsed section', () => {

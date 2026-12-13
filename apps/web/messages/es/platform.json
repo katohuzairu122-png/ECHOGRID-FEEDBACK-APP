@@ -310,5 +310,42 @@
       "sole_trader": "Autónomo",
       "nonprofit": "Organización sin ánimo de lucro"
     }
+  },
+  "legalAdmin": {
+    "heading": "Administración jurídica",
+    "documentList": "Documentos jurídicos",
+    "versions": "Versiones",
+    "language": "Idioma",
+    "jurisdiction": "Jurisdicción",
+    "version": "Versión",
+    "status": "Estado",
+    "translation": "Traducción",
+    "effective": "Fecha de entrada en vigor",
+    "newDraft": "Nuevo borrador",
+    "title": "Título",
+    "editDraft": "Editar borrador",
+    "preview": "Vista previa del borrador",
+    "createDraft": "Crear borrador",
+    "saveDraft": "Guardar borrador",
+    "registryLoadError": "No se pudo cargar el registro jurídico. Vuelve a cargar la página para reintentar.",
+    "versionsLoadError": "No se pudieron cargar las versiones. Vuelve a cargar la página para reintentar.",
+    "versionCaption": "Versiones de {title}",
+    "governingLanguage": "Idioma prevalente",
+    "notSet": "Sin configurar",
+    "plainText": "Texto jurídico (texto sin formato)",
+    "creating": "Creando…",
+    "saving": "Guardando…",
+    "unsaved": "Tienes cambios sin guardar.",
+    "untitled": "Sin título",
+    "previewEmpty": "Aún no hay nada para previsualizar.",
+    "versionText": "Texto de esta versión",
+    "approvalRecord": "Registro de aprobación",
+    "auditHistory": "Historial de auditoría",
+    "lifecycle": "Ciclo de vida"
+  },
+  "networkReportDetail": {
+    "reason": "Motivo",
+    "reporterBusiness": "Empresa denunciante",
+    "targetBusiness": "Empresa denunciada"
   }
 }

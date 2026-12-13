@@ -52,6 +52,75 @@
     "homeLink": "Tentaship ana sayfası"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Ekip yönetimi",
+      "description": "Kişileri davet edin ve {name} için rollerini ve şube erişimlerini yönetin.",
+      "inviteTitle": "Bir ekip üyesini davet edin",
+      "inviteHint": "Davet bağlantısının süresi {days} gün sonra dolar. Bekleyen davetler plan sınırınıza dahildir.",
+      "membersTitle": "Ekip üyeleri",
+      "membersHint": "Her satır bir erişim yetkisini gösterir. Bir kişinin birden çok şubeye erişimi olabilir.",
+      "membersEmpty": "Henüz ekip üyesi yok.",
+      "selectedBranch": "Seçili şube",
+      "allBranches": "Tüm şubeler",
+      "save": "Erişimi kaydet",
+      "pendingTitle": "Bekleyen davetler",
+      "pendingEmpty": "Bekleyen davet yok.",
+      "expires": "Son geçerlilik tarihi: {date}",
+      "revoke": "Erişimi kaldır",
+      "revoking": "Erişim kaldırılıyor…",
+      "resend": "Yeniden gönder",
+      "resending": "Yeniden gönderiliyor…",
+      "cancel": "İptal et",
+      "cancelling": "İptal ediliyor…",
+      "email": "E-posta",
+      "role": "Rol",
+      "access": "Erişim",
+      "sending": "Gönderiliyor…",
+      "invite": "Kullanıcıyı davet et",
+      "success": {
+        "invited": "Davet gönderildi.",
+        "resent": "Davet yeniden gönderildi.",
+        "cancelled": "Davet iptal edildi.",
+        "revoked": "Erişim kaldırıldı."
+      },
+      "errors": {
+        "noBusiness": "Önce bir işletme seçin.",
+        "invalid": "Alanları kontrol edip tekrar deneyin.",
+        "notAllowed": "Bu işlemi yapma yetkiniz yok.",
+        "limitReached": "Planınızın ekip üyesi sınırına ulaşıldı.",
+        "notFound": "İstenen rol, şube veya davet bulunamadı.",
+        "failed": "İşlem tamamlanamadı. Tekrar deneyin."
+      }
+    },
+    "teamInvitation": {
+      "title": "Bu Tentaship ekibine katılın",
+      "description": "Davetiyeyi, davetin gönderildiği e-posta adresine bağlı hesapla kabul edin.",
+      "login": "Kabul etmek için giriş yapın",
+      "signup": "Hesap oluşturun",
+      "accept": "Daveti kabul et",
+      "accepting": "Kabul ediliyor…",
+      "errors": {
+        "emailMismatch": "Davet edilen e-posta adresiyle giriş yapın.",
+        "invalid": "Bu davet geçersiz veya süresi dolmuş.",
+        "unavailable": "Davet kabul edilemedi. Tekrar deneyin."
+      }
+    },
+    "businessVerification": {
+      "title": "İşletme e-postanızı doğrulayın",
+      "description": "İşletme hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.",
+      "missingToken": "Bu bağlantıda doğrulama bilgisi eksik.",
+      "requestAgain": "Kayıt sayfasından yeni bir doğrulama bağlantısı isteyin.",
+      "back": "İşletme kaydına dön",
+      "success": "E-posta adresiniz doğrulandı. İşletme kurulumuna devam etmek için giriş yapabilirsiniz.",
+      "login": "Girişe devam et",
+      "verifying": "Doğrulanıyor…",
+      "verify": "E-posta adresini doğrula",
+      "errors": {
+        "invalid": "Bu doğrulama bağlantısı geçersiz veya süresi dolmuş.",
+        "rateLimited": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+        "unavailable": "E-posta doğrulaması şu anda kullanılamıyor. Tekrar deneyin."
+      }
+    },
     "loginChooser": {
       "title": "Nasıl giriş yapacağınızı seçin",
       "description": "Sahip olduğunuz hesabı seçin. İşletme ve müşteri hesapları ayrıdır.",
@@ -2355,6 +2424,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Bu alışverişin ücreti iade edildi",
+        "final": "Ücreti iade edilen alışverişler burada geri alınamaz."
+      },
       "title": "Satın alımlar ve ters kayıtlar",
       "subtitle": "Bir satın alımı inceleyin. Ücret iade edildiyse veya işlem yanlışlıkla kaydedildiyse ters kayıt oluşturun. Ters kayıt hiçbir şeyi silmez; geçmiş korunur.",
       "empty": "Gösterilecek satın alım yok.",
@@ -2385,6 +2458,15 @@
         "reversed": "Ters kayıt oluşturulanlar (geçmiş)"
       },
       "detail": {
+        "channels": {
+          "branch": "Şubede",
+          "online": "Çevrimiçi alışveriş",
+          "delivery": "Teslimat",
+          "whatsapp": "WhatsApp siparişi",
+          "phone": "Telefon siparişi",
+          "other": "Diğer kanal",
+          "unknown": "Bilinmeyen kanal"
+        },
         "title": "İlk satın alım kaydı",
         "channel": "Kanal",
         "pointsEarned": "Kazanılan puan"
@@ -3504,7 +3586,25 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Şube etkinlikleri",
+      "authorizedActivities": "Yetkili şube etkinlikleri",
+      "feedback": "Geri bildirim bırak",
+      "enterAccount": "Sadakat hesabına gir",
+      "join": "Sadakat programına katıl",
+      "account": "Sadakat hesabım",
+      "rewards": "Ödülleri görüntüle",
+      "customerQr": "Müşteri QR kodunu aç",
+      "survey": "Anketi yanıtla: {name}",
+      "section": "Şube QR kodu işlemleri",
+      "heading": "Tentaship · Şube etkinlikleri"
+    },
     "submit": {
+      "choice": {
+        "select": "Bir seçenek belirleyin",
+        "yes": "Evet",
+        "no": "Hayır"
+      },
       "thankYouTitle": "Teşekkürler!",
       "thankYouDescription": "{branchName} için geri bildiriminiz alındı.",
       "heading": "Ziyaretiniz nasıldı?",
