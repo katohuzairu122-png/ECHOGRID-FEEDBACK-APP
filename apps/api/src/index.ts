@@ -95,6 +95,7 @@ import { platformNetworkModerationRoutes } from './platform/network-moderation.r
 import { platformLegalDocumentRoutes } from './platform/legal-documents.routes';
 import { publicLegalDocumentRoutes } from './public/legal-documents.routes';
 import { networkBusinessPostRoutes } from './network/network-business-post.routes';
+import { officialMediaFeedRoutes } from './network/official-media-feed.routes';
 import { networkPostImageRoutes } from './network/network-post-image.routes';
 import { networkFollowRoutes } from './network/network-follow.routes';
 import { networkEngagementRoutes } from './network/network-engagement.routes';
@@ -314,6 +315,7 @@ api.route('/network/business-posts', networkBusinessPostRoutes);
 api.route('/network/follows', networkFollowRoutes);
 // CP2-03: customer-facing bytes of approved business post images; visibility re-checked per request. Mounted before the feed router.
 api.route('/network/post-images', networkPostImageRoutes);
+api.route('/network/official-media', officialMediaFeedRoutes);
 // BCOMM-05: a customer's explicit engagement with a visible business post (link opened). Customer-authenticated; no business role can write here.
 api.route('/network/engagement', networkEngagementRoutes);
 api.route('/network/reports', networkReportRoutes);
