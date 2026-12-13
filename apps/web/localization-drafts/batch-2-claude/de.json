@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "Sperre aufgehoben",
   "platform.communityModeration.postWithdrawn": "Beitrag zurückgezogen",
   "platform.communityModeration.postPinned": "Beitrag angeheftet",
-  "platform.communityModeration.postUnpinned": "Beitrag nicht mehr angeheftet"
+  "platform.communityModeration.postUnpinned": "Beitrag nicht mehr angeheftet",
+  "platform.communityModeration.appealLoadError": "Die Liste der Einsprüche konnte nicht geladen werden.",
+  "platform.communityModeration.noAppeals": "Es gibt keine offenen Einsprüche.",
+  "platform.communityModeration.openAppeals": "Offene Einsprüche",
+  "platform.communityModeration.decideAppeal": "Über diesen Einspruch entscheiden",
+  "platform.communityModeration.decision": "Entscheidung",
+  "platform.communityModeration.uphold": "Entscheidung bestätigen",
+  "platform.communityModeration.overturn": "Entscheidung aufheben",
+  "platform.communityModeration.modify": "Entscheidung ändern",
+  "platform.communityModeration.decisionReason": "Begründung der Entscheidung (für das Unternehmen sichtbar)",
+  "platform.communityModeration.recordDecision": "Entscheidung erfassen",
+  "platform.communityModeration.rescreenPolicy": "Erneut nach der geltenden Richtlinie prüfen",
+  "platform.communityModeration.confirmViolation": "Verstoß bestätigen und entfernen"
 }

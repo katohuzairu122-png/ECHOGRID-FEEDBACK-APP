@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1900,
+  "sourceKeysInNamespaces": 1912,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1832,
+  "inScope": 1844,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 621,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 322,
+    "b5-platform": 334,
     "b6-legal": 197
   },
   "keys": [
@@ -7251,12 +7251,37 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.communityModeration.appealLoadError",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.communityModeration.appeals",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.communityModeration.back",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.confirmViolation",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.decideAppeal",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.decision",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.decisionReason",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7311,6 +7336,16 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.communityModeration.modify",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.noAppeals",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.communityModeration.noReports",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -7321,7 +7356,17 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.communityModeration.openAppeals",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.communityModeration.openReports",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.overturn",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7366,12 +7411,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.communityModeration.recordDecision",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.communityModeration.reportError",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.communityModeration.reports",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.rescreenPolicy",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7412,6 +7467,11 @@
     },
     {
       "key": "platform.communityModeration.timeUtc",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.uphold",
       "namespace": "platform",
       "batch": "b5-platform"
     },

@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "निलंबन हटाया गया",
   "platform.communityModeration.postWithdrawn": "पोस्ट वापस ली गई",
   "platform.communityModeration.postPinned": "पोस्ट पिन की गई",
-  "platform.communityModeration.postUnpinned": "पोस्ट का पिन हटाया गया"
+  "platform.communityModeration.postUnpinned": "पोस्ट का पिन हटाया गया",
+  "platform.communityModeration.appealLoadError": "अपीलों की सूची लोड नहीं हो सकी।",
+  "platform.communityModeration.noAppeals": "कोई खुली अपील नहीं है।",
+  "platform.communityModeration.openAppeals": "खुली अपीलें",
+  "platform.communityModeration.decideAppeal": "इस अपील पर निर्णय लें",
+  "platform.communityModeration.decision": "निर्णय",
+  "platform.communityModeration.uphold": "निर्णय कायम रखें",
+  "platform.communityModeration.overturn": "निर्णय रद्द करें",
+  "platform.communityModeration.modify": "निर्णय बदलें",
+  "platform.communityModeration.decisionReason": "निर्णय का कारण (व्यवसाय को दिखेगा)",
+  "platform.communityModeration.recordDecision": "निर्णय दर्ज करें",
+  "platform.communityModeration.rescreenPolicy": "वर्तमान नीति के अनुसार फिर से जाँचें",
+  "platform.communityModeration.confirmViolation": "उल्लंघन की पुष्टि करें और हटाएँ"
 }

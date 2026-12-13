@@ -20,7 +20,7 @@ const group = { postHandle: H, postState: 'published', businessName: 'Cafe', urg
 const appeal = { id: ID, filedAt: '2026-01-02T00:00:00.000Z', statement: 'Please look again.', businessName: 'Cafe', postHandle: H, decisionKind: 'post_removal', severity: 'S2', reasonCode: 'spam_or_duplicate', requiredReviewer: 'moderator' };
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
 
-beforeEach(() => { m.api.mockReset(); m.user.mockResolvedValue(admin); });
+beforeEach(() => { m.locale = 'en'; m.api.mockReset(); m.user.mockResolvedValue(admin); });
 afterEach(cleanup);
 
 describe('triage parsers', () => {
@@ -56,6 +56,17 @@ describe('queue pages', () => {
     m.api.mockResolvedValue([]);
     render(await AppealsPage());
     expect(screen.getByTestId('appeals-empty')).toBeTruthy();
+  });
+  it('uses Arabic action labels without changing the moderation values or appeal statement', async () => {
+    m.locale = 'ar';
+    m.api.mockResolvedValueOnce([appeal]).mockResolvedValueOnce([group]);
+    render(await AppealsPage());
+    expect(screen.getByRole('button', { name: 'تسجيل القرار' })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'تأييد القرار' }).getAttribute('value')).toBe('upheld');
+    expect(screen.getByText(appeal.statement).getAttribute('dir')).toBe('auto');
+    cleanup();
+    render(await ReportsPage());
+    expect(screen.getByRole('button', { name: 'تأكيد المخالفة والإزالة' }).getAttribute('value')).toBe('confirm');
   });
   it('a 404 from the API (control closed) is a not-found page, a 500 is an alert', async () => {
     m.api.mockRejectedValueOnce(new ApiError('x', 404, 'NOT_FOUND'));

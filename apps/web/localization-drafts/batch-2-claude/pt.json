@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "Suspensão levantada",
   "platform.communityModeration.postWithdrawn": "Publicação retirada",
   "platform.communityModeration.postPinned": "Publicação fixada",
-  "platform.communityModeration.postUnpinned": "Publicação desafixada"
+  "platform.communityModeration.postUnpinned": "Publicação desafixada",
+  "platform.communityModeration.appealLoadError": "Não foi possível carregar a fila de recursos.",
+  "platform.communityModeration.noAppeals": "Não há recursos em aberto.",
+  "platform.communityModeration.openAppeals": "Recursos em aberto",
+  "platform.communityModeration.decideAppeal": "Decidir este recurso",
+  "platform.communityModeration.decision": "Decisão",
+  "platform.communityModeration.uphold": "Manter a decisão",
+  "platform.communityModeration.overturn": "Anular a decisão",
+  "platform.communityModeration.modify": "Alterar a decisão",
+  "platform.communityModeration.decisionReason": "Motivo da decisão (visível para a empresa)",
+  "platform.communityModeration.recordDecision": "Registar decisão",
+  "platform.communityModeration.rescreenPolicy": "Reavaliar segundo a política atual",
+  "platform.communityModeration.confirmViolation": "Confirmar a infração e remover"
 }

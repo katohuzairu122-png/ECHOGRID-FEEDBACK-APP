@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "স্থগিতাদেশ প্রত্যাহার হয়েছে",
   "platform.communityModeration.postWithdrawn": "পোস্ট প্রত্যাহার করা হয়েছে",
   "platform.communityModeration.postPinned": "পোস্ট পিন করা হয়েছে",
-  "platform.communityModeration.postUnpinned": "পোস্ট আনপিন করা হয়েছে"
+  "platform.communityModeration.postUnpinned": "পোস্ট আনপিন করা হয়েছে",
+  "platform.communityModeration.appealLoadError": "আপিলের তালিকা লোড করা যায়নি।",
+  "platform.communityModeration.noAppeals": "কোনো আপিল খোলা নেই।",
+  "platform.communityModeration.openAppeals": "খোলা আপিল",
+  "platform.communityModeration.decideAppeal": "এই আপিলের সিদ্ধান্ত নিন",
+  "platform.communityModeration.decision": "সিদ্ধান্ত",
+  "platform.communityModeration.uphold": "সিদ্ধান্ত বহাল রাখুন",
+  "platform.communityModeration.overturn": "সিদ্ধান্ত বাতিল করুন",
+  "platform.communityModeration.modify": "সিদ্ধান্ত পরিবর্তন করুন",
+  "platform.communityModeration.decisionReason": "সিদ্ধান্তের কারণ (ব্যবসাকে দেখানো হবে)",
+  "platform.communityModeration.recordDecision": "সিদ্ধান্ত নথিভুক্ত করুন",
+  "platform.communityModeration.rescreenPolicy": "বর্তমান নীতি অনুযায়ী আবার পরীক্ষা করুন",
+  "platform.communityModeration.confirmViolation": "লঙ্ঘন নিশ্চিত করে সরিয়ে দিন"
 }

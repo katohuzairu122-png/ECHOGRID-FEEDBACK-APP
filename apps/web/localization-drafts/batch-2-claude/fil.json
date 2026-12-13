@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "Inalis ang suspensiyon",
   "platform.communityModeration.postWithdrawn": "Binawi ang post",
   "platform.communityModeration.postPinned": "Na-pin ang post",
-  "platform.communityModeration.postUnpinned": "Inalis ang pagka-pin ng post"
+  "platform.communityModeration.postUnpinned": "Inalis ang pagka-pin ng post",
+  "platform.communityModeration.appealLoadError": "Hindi ma-load ang pila ng mga apela.",
+  "platform.communityModeration.noAppeals": "Walang bukas na apela.",
+  "platform.communityModeration.openAppeals": "Mga bukas na apela",
+  "platform.communityModeration.decideAppeal": "Pagpasiyahan ang apeláng ito",
+  "platform.communityModeration.decision": "Pasya",
+  "platform.communityModeration.uphold": "Panatilihin ang pasya",
+  "platform.communityModeration.overturn": "Baligtarin ang pasya",
+  "platform.communityModeration.modify": "Baguhin ang pasya",
+  "platform.communityModeration.decisionReason": "Dahilan ng pasya (makikita ng negosyo)",
+  "platform.communityModeration.recordDecision": "Itala ang pasya",
+  "platform.communityModeration.rescreenPolicy": "Suriin muli ayon sa kasalukuyang patakaran",
+  "platform.communityModeration.confirmViolation": "Kumpirmahin ang paglabag at alisin"
 }

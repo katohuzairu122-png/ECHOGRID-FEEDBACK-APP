@@ -381,6 +381,18 @@
     "suspensionLifted": "تم رفع التعليق",
     "postWithdrawn": "تم سحب المنشور",
     "postPinned": "تم تثبيت المنشور",
-    "postUnpinned": "تم إلغاء تثبيت المنشور"
+    "postUnpinned": "تم إلغاء تثبيت المنشور",
+    "appealLoadError": "تعذر تحميل قائمة الالتماسات.",
+    "noAppeals": "لا توجد التماسات مفتوحة.",
+    "openAppeals": "الالتماسات المفتوحة",
+    "decideAppeal": "البت في هذا الالتماس",
+    "decision": "القرار",
+    "uphold": "تأييد القرار",
+    "overturn": "إلغاء القرار",
+    "modify": "تعديل القرار",
+    "decisionReason": "سبب القرار (يظهر للنشاط التجاري)",
+    "recordDecision": "تسجيل القرار",
+    "rescreenPolicy": "إعادة الفحص وفق السياسة الحالية",
+    "confirmViolation": "تأكيد المخالفة والإزالة"
   }
 }

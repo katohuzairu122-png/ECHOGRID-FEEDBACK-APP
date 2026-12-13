@@ -30,6 +30,8 @@ export default async function ReportsPage() {
           noReports: t('noReports'),
           hidePending: t('hidePending'),
           dismissReports: t('dismissReports'),
+          rescreenPolicy: t('rescreenPolicy'),
+          confirmViolation: t('confirmViolation'),
         }} />
       )}
     </div>

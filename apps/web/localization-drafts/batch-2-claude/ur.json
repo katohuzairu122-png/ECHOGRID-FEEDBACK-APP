@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "معطلی ختم ہو گئی",
   "platform.communityModeration.postWithdrawn": "پوسٹ واپس لے لی گئی",
   "platform.communityModeration.postPinned": "پوسٹ پن کر دی گئی",
-  "platform.communityModeration.postUnpinned": "پوسٹ ان پن کر دی گئی"
+  "platform.communityModeration.postUnpinned": "پوسٹ ان پن کر دی گئی",
+  "platform.communityModeration.appealLoadError": "اپیلوں کی فہرست لوڈ نہیں ہو سکی۔",
+  "platform.communityModeration.noAppeals": "کوئی اپیل زیر التوا نہیں ہے۔",
+  "platform.communityModeration.openAppeals": "زیر التوا اپیلیں",
+  "platform.communityModeration.decideAppeal": "اس اپیل کا فیصلہ کریں",
+  "platform.communityModeration.decision": "فیصلہ",
+  "platform.communityModeration.uphold": "فیصلہ برقرار رکھیں",
+  "platform.communityModeration.overturn": "فیصلہ منسوخ کریں",
+  "platform.communityModeration.modify": "فیصلے میں ترمیم کریں",
+  "platform.communityModeration.decisionReason": "فیصلے کی وجہ (کاروبار کو دکھائی جائے گی)",
+  "platform.communityModeration.recordDecision": "فیصلہ درج کریں",
+  "platform.communityModeration.rescreenPolicy": "موجودہ پالیسی کے تحت دوبارہ جانچیں",
+  "platform.communityModeration.confirmViolation": "خلاف ورزی کی تصدیق کریں اور ہٹائیں"
 }

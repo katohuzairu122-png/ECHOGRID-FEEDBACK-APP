@@ -7,7 +7,18 @@ import { reasons } from '../moderation';
 
 const EMPTY: TriageState = {};
 
-function Row({ row }: { row: AppealRow }) {
+const OUTCOMES = ['upheld', 'overturned', 'modified'] as const;
+type AppealLabels = Readonly<{
+  openAppeals: string;
+  noAppeals: string;
+  decideAppeal: string;
+  decision: string;
+  outcomes: Readonly<Record<(typeof OUTCOMES)[number], string>>;
+  decisionReason: string;
+  recordDecision: string;
+}>;
+
+function Row({ row, labels }: { row: AppealRow; labels: AppealLabels }) {
   const [state, action, pending] = useActionState(decideAppealAction, EMPTY);
   const id = `appeal-${row.id}`;
   return (
@@ -16,12 +27,12 @@ function Row({ row }: { row: AppealRow }) {
       <p className="text-sm">Original reason: {row.reasonCode ? (POLICY_REASON_LABEL[row.reasonCode as (typeof reasons)[number]] ?? row.reasonCode) : 'none recorded'} · Reviewer needed: {row.requiredReviewer}</p>
       <blockquote className="whitespace-pre-wrap border-s-4 ps-3 text-sm" dir="auto">{row.statement}</blockquote>
       <form action={action} className="space-y-2" aria-labelledby={`${id}-t`}>
-        <span id={`${id}-t`} className="sr-only">Decide this appeal</span>
+        <span id={`${id}-t`} className="sr-only">{labels.decideAppeal}</span>
         <input type="hidden" name="id" value={row.id} />
         <fieldset>
-          <legend className="text-sm font-medium">Decision</legend>
-          {(['upheld', 'overturned', 'modified'] as const).map((o) => (
-            <label key={o} className="me-3 text-sm"><input type="radio" name="outcome" value={o} required /> {o === 'upheld' ? 'Uphold' : o === 'overturned' ? 'Overturn' : 'Modify'}</label>
+          <legend className="text-sm font-medium">{labels.decision}</legend>
+          {OUTCOMES.map((o) => (
+            <label key={o} className="me-3 text-sm"><input type="radio" name="outcome" value={o} required /> {labels.outcomes[o]}</label>
           ))}
         </fieldset>
         <label className="block text-sm">Replacement reason (modify only)
@@ -30,10 +41,10 @@ function Row({ row }: { row: AppealRow }) {
             {reasons.map((r) => <option key={r} value={r}>{POLICY_REASON_LABEL[r]}</option>)}
           </select>
         </label>
-        <label className="block text-sm" htmlFor={`${id}-reason`}>Reason for the decision (shown to the business)</label>
+        <label className="block text-sm" htmlFor={`${id}-reason`}>{labels.decisionReason}</label>
         <textarea id={`${id}-reason`} name="reason" required maxLength={1000} rows={3} className="w-full rounded border p-2" disabled={pending} />
         <label className="block text-sm"><input type="checkbox" name="confirm" /> Confirm this decision</label>
-        <button type="submit" disabled={pending} className="rounded border px-3 py-2">Record decision</button>
+        <button type="submit" disabled={pending} className="rounded border px-3 py-2">{labels.recordDecision}</button>
       </form>
       {state.error ? <p role="alert">{state.error}</p> : null}
       {state.notice ? <p role="status">{state.notice}</p> : null}
@@ -41,7 +52,7 @@ function Row({ row }: { row: AppealRow }) {
   );
 }
 
-export function AppealQueue({ rows }: { rows: AppealRow[] }) {
-  if (rows.length === 0) return <p data-testid="appeals-empty">There are no open appeals.</p>;
-  return <ul className="space-y-3" aria-label="Open appeals">{rows.map((r) => <Row key={r.id} row={r} />)}</ul>;
+export function AppealQueue({ rows, labels }: { rows: AppealRow[]; labels: AppealLabels }) {
+  if (rows.length === 0) return <p data-testid="appeals-empty">{labels.noAppeals}</p>;
+  return <ul className="space-y-3" aria-label={labels.openAppeals}>{rows.map((r) => <Row key={r.id} row={r} labels={labels} />)}</ul>;
 }

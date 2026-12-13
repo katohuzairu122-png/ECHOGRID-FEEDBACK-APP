@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "Kusimamishwa kumeondolewa",
   "platform.communityModeration.postWithdrawn": "Chapisho limeondolewa",
   "platform.communityModeration.postPinned": "Chapisho limebandikwa juu",
-  "platform.communityModeration.postUnpinned": "Chapisho limeondolewa juu"
+  "platform.communityModeration.postUnpinned": "Chapisho limeondolewa juu",
+  "platform.communityModeration.appealLoadError": "Orodha ya rufaa haikuweza kupakiwa.",
+  "platform.communityModeration.noAppeals": "Hakuna rufaa zilizo wazi.",
+  "platform.communityModeration.openAppeals": "Rufaa zilizo wazi",
+  "platform.communityModeration.decideAppeal": "Amua kuhusu rufaa hii",
+  "platform.communityModeration.decision": "Uamuzi",
+  "platform.communityModeration.uphold": "Dumisha uamuzi",
+  "platform.communityModeration.overturn": "Batilisha uamuzi",
+  "platform.communityModeration.modify": "Badilisha uamuzi",
+  "platform.communityModeration.decisionReason": "Sababu ya uamuzi (itaonyeshwa kwa biashara)",
+  "platform.communityModeration.recordDecision": "Rekodi uamuzi",
+  "platform.communityModeration.rescreenPolicy": "Kagua tena kwa kutumia sera ya sasa",
+  "platform.communityModeration.confirmViolation": "Thibitisha ukiukaji na uondoe"
 }

@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "Приостановка отменена",
   "platform.communityModeration.postWithdrawn": "Публикация отозвана",
   "platform.communityModeration.postPinned": "Публикация закреплена",
-  "platform.communityModeration.postUnpinned": "Публикация откреплена"
+  "platform.communityModeration.postUnpinned": "Публикация откреплена",
+  "platform.communityModeration.appealLoadError": "Не удалось загрузить очередь апелляций.",
+  "platform.communityModeration.noAppeals": "Нет открытых апелляций.",
+  "platform.communityModeration.openAppeals": "Открытые апелляции",
+  "platform.communityModeration.decideAppeal": "Рассмотреть эту апелляцию",
+  "platform.communityModeration.decision": "Решение",
+  "platform.communityModeration.uphold": "Оставить решение в силе",
+  "platform.communityModeration.overturn": "Отменить решение",
+  "platform.communityModeration.modify": "Изменить решение",
+  "platform.communityModeration.decisionReason": "Причина решения (видна компании)",
+  "platform.communityModeration.recordDecision": "Зафиксировать решение",
+  "platform.communityModeration.rescreenPolicy": "Проверить повторно по действующей политике",
+  "platform.communityModeration.confirmViolation": "Подтвердить нарушение и удалить"
 }

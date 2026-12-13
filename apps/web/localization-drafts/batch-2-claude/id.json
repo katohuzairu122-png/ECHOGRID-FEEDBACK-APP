@@ -1830,5 +1830,17 @@
   "platform.communityModeration.suspensionLifted": "Penangguhan dicabut",
   "platform.communityModeration.postWithdrawn": "Postingan ditarik",
   "platform.communityModeration.postPinned": "Postingan disematkan",
-  "platform.communityModeration.postUnpinned": "Sematan postingan dilepas"
+  "platform.communityModeration.postUnpinned": "Sematan postingan dilepas",
+  "platform.communityModeration.appealLoadError": "Antrean banding tidak dapat dimuat.",
+  "platform.communityModeration.noAppeals": "Tidak ada banding yang terbuka.",
+  "platform.communityModeration.openAppeals": "Banding terbuka",
+  "platform.communityModeration.decideAppeal": "Putuskan banding ini",
+  "platform.communityModeration.decision": "Keputusan",
+  "platform.communityModeration.uphold": "Pertahankan keputusan",
+  "platform.communityModeration.overturn": "Batalkan keputusan",
+  "platform.communityModeration.modify": "Ubah keputusan",
+  "platform.communityModeration.decisionReason": "Alasan keputusan (ditampilkan kepada bisnis)",
+  "platform.communityModeration.recordDecision": "Catat keputusan",
+  "platform.communityModeration.rescreenPolicy": "Periksa ulang sesuai kebijakan yang berlaku",
+  "platform.communityModeration.confirmViolation": "Konfirmasi pelanggaran dan hapus"
 }
