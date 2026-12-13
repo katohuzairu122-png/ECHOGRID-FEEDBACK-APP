@@ -4,6 +4,10 @@
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
+## BRANCH-PRO-01 — Professional Branch Management and Operational Workspace
+
+Owner supplied the BRANCH-PRO-01 brief on 2026-12-12 and authorized implementation via “Implement both.” First independent slice: professional tenant branch directory and detail, explicit branch location/status, staged creation review, scope-safe team and cashier summaries, branch reporting and existing QR/settings controls. [Authoritative implementation scope and outstanding work](BRANCH-PRO-01_WORKSPACE.md). No merge, deploy, shared migration or feature activation.
+
 ## B2B-REL-04 — Commercial migration and RBAC release validation
 
 Owner directive, 2026-12-08. Validate commercial upgrades in order through Drizzle, test authorization and entitlements, and keep deployment and merge under Owner control. Disposable Neon child `br-still-cloud-ata71git` of `br-blue-paper-atrcoge1` in project `divine-voice-54333763` reported its own branch ID in PostgreSQL. Ledger baseline 150 entries. RBAC-FIX-02 tested there twice: three permissions and eighteen grants added on the first execution, zero on the second. Synthetic exclusion-matrix and sequential disposable PostgreSQL CI gates implemented. The Owner completed the sequential Drizzle rehearsal on the disposable child. Read-only verification confirmed 153 ledger entries through 0152 (timestamp 1796551661301), six commercial/inquiry tables and both inquiry reference columns. Commercial functional and security regressions passed in hosted CI. Merge and deployment remain Owner-controlled.

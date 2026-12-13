@@ -22,6 +22,7 @@ interface QrCodeDialogProps {
   branchName: string;
   /** QR-UX-04: printed on the branded A6 card. */
   businessName: string;
+  canRegenerate?: boolean;
   /** See BranchFormDialog's identical prop -- Base UI's Trigger clones this element. */
   trigger: React.ReactElement<Record<string, unknown>>;
 }
@@ -40,7 +41,7 @@ interface QrCodeDialogProps {
  * the SAME Next.js deployment, so wherever this page is being served from
  * is, by definition, the correct host for the customer-facing URL too.
  */
-export function QrCodeDialog({ branchId, branchName, businessName, trigger }: QrCodeDialogProps) {
+export function QrCodeDialog({ branchId, branchName, businessName, canRegenerate = true, trigger }: QrCodeDialogProps) {
   const [open, setOpen] = useState(false);
   const [qrCode, setQrCode] = useState<QrCodeDto | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -171,7 +172,7 @@ export function QrCodeDialog({ branchId, branchName, businessName, trigger }: Qr
                 <Button type="button" variant="outline" size="sm" onClick={handleDownload}>
                   {t('downloadButton')}
                 </Button>
-                <Button
+                {canRegenerate && (<Button
                   type="button"
                   variant="outline"
                   size="sm"
@@ -179,7 +180,7 @@ export function QrCodeDialog({ branchId, branchName, businessName, trigger }: Qr
                   disabled={pending}
                 >
                   {pending ? t('working') : t('regenerateButton')}
-                </Button>
+                </Button>)}
               </div>
             </>
           )}

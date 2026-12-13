@@ -52,7 +52,7 @@ export class BranchRepository extends BaseRepository {
       where: and(eq(branches.businessId, businessId), eq(branches.isDeleted, false)),
       limit,
       offset,
-      orderBy: (b, { desc }) => [desc(b.createdAt)],
+      orderBy: (b, { desc }) => [desc(b.createdAt), desc(b.id)],
     });
   }
 

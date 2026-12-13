@@ -66,6 +66,23 @@ describe('BranchFormDialog', () => {
     expect(updateBranchAction).not.toHaveBeenCalled();
   });
 
+  it('professional creation reviews real values before saving and opens the new workspace', async () => {
+    const user = userEvent.setup();
+    vi.mocked(createBranchAction).mockResolvedValue({ success: true, createdBranchId: 'branch-9', createdBranchName: 'Kampala Road' });
+    renderWithIntl(<BranchFormDialog professional trigger={<button>Create branch</button>} />);
+    await user.click(screen.getByRole('button', { name: 'Create branch' }));
+    await user.type(screen.getByLabelText('Name'), 'Kampala Road');
+    await user.type(screen.getByLabelText('City'), 'Kampala');
+    await user.click(screen.getByRole('button', { name: 'Review branch details' }));
+    expect(createBranchAction).not.toHaveBeenCalled();
+    expect(screen.getByRole('region', { name: 'Review branch details' })).toHaveTextContent('Kampala Road');
+    await user.click(screen.getByRole('button', { name: 'Create branch' }));
+    expect(await screen.findByRole('link', { name: 'Manage branch' })).toHaveAttribute('href', '/dashboard/branches/branch-9');
+    expect(screen.queryByRole('link', { name: 'Create cashier' })).not.toBeInTheDocument();
+    const submitted = vi.mocked(createBranchAction).mock.calls[0]![1] as FormData;
+    expect(submitted.get('city')).toBe('Kampala');
+  });
+
   it('edit mode: pre-fills every field from the branch prop', async () => {
     const user = userEvent.setup();
 

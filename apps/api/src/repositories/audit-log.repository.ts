@@ -63,6 +63,20 @@ export class AuditLogRepository extends BaseRepository {
     });
   }
 
+  /** BRANCH-PRO-01: bounded administrative projection. Never expose raw audit metadata or user identifiers. */
+  async listBranchAdministration(businessId: string, branchId: string) {
+    return this.db.select({ id: auditLog.id, action: auditLog.action, timestamp: auditLog.createdAt })
+      .from(auditLog)
+      .where(and(
+        eq(auditLog.businessId, businessId),
+        or(
+          and(eq(auditLog.entityType, 'branch'), eq(auditLog.entityId, branchId), inArray(auditLog.action, ['branch.created', 'branch.updated'])),
+          and(eq(auditLog.entityType, 'qr_code'), eq(auditLog.action, 'qr_code.regenerated'), sql`${auditLog.metadata}->>'branchId' = ${branchId}`),
+        ),
+      ))
+      .orderBy(desc(auditLog.createdAt), desc(auditLog.id)).limit(8);
+  }
+
   async listForEntity(entityType: string, entityId: string): Promise<AuditLogEntry[]> {
     return this.db.query.auditLog.findMany({
       where: and(eq(auditLog.entityType, entityType), eq(auditLog.entityId, entityId)),

@@ -15,9 +15,11 @@ import { Button } from '@/components/ui';
 export function DeleteBranchButton({
   branchId,
   branchName,
+  returnToDirectory = false,
 }: {
   branchId: string;
   branchName: string;
+  returnToDirectory?: boolean;
 }) {
   const [pending, startTransition] = useTransition();
   // i18n & Multi-Currency Block 5.
@@ -30,6 +32,7 @@ export function DeleteBranchButton({
     startTransition(async () => {
       try {
         await deleteBranchAction(branchId);
+        if (returnToDirectory) window.location.assign('/dashboard/branches');
       } catch {
         alert(t('failedAlert'));
       }

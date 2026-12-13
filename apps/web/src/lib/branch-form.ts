@@ -7,6 +7,8 @@ export interface BranchMutationInput {
   postalCode?: string | undefined;
   countryCode?: string | undefined;
   timezone?: string | undefined;
+  latitude?: number | undefined;
+  longitude?: number | undefined;
 }
 
 /**
@@ -32,6 +34,8 @@ export function readBranchForm(formData: FormData): BranchMutationInput {
     return typeof value === 'string' && value.trim() !== '' ? value : undefined;
   };
 
+  const latitude = optional('latitude');
+  const longitude = optional('longitude');
   return {
     name: String(formData.get('name') ?? ''),
     addressLine1: optional('addressLine1'),
@@ -41,5 +45,7 @@ export function readBranchForm(formData: FormData): BranchMutationInput {
     postalCode: optional('postalCode'),
     countryCode: optional('countryCode'),
     timezone: optional('timezone'),
+    ...(latitude !== undefined ? { latitude: Number(latitude) } : {}),
+    ...(longitude !== undefined ? { longitude: Number(longitude) } : {}),
   };
 }

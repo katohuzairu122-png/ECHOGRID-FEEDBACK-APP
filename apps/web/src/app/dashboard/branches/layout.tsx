@@ -1,5 +1,7 @@
-import { managementGate } from '@/lib/workspace-guard';
+import type { ReactNode } from 'react';
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  return (await managementGate()) ?? children;
+// The directory and detail guard separately. A branch grant cannot resolve
+// business-wide permissions; apply its exact branch guard in the detail page.
+export default function Layout({ children }: { children: ReactNode }) {
+  return children;
 }

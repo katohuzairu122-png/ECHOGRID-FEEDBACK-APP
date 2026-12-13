@@ -87,6 +87,21 @@ branchRoutes.get('/:id', requireAuthorizedBranchParam(), requirePermission('bran
   }
 });
 
+// BRANCH-PRO-01: use the existing business-wide audit permission, with a narrower branch-only projection.
+branchRoutes.get('/:id/administration-history', requireBusinessWideAccess, requireAuthorizedBranchParam(), requirePermission('audit:view'), async (c) => {
+  const businessId = c.get('businessId');
+  const id = c.req.param('id');
+  c.header('Cache-Control', 'private, no-store');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const repos = createRepositories(db);
+    await new BranchService(repos).getBranch(id, businessId);
+    return ok(c, await repos.auditLog.listBranchAdministration(businessId, id));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
 branchRoutes.patch('/:id', requireAuthorizedBranchParam(), requirePermission('branches:manage'), async (c) => {
   const body = await parseJsonBody(c.req.raw, updateBranchSchema);
   const { db, close } = await createDb(c.env.HYPERDRIVE);

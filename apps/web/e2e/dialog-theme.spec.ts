@@ -27,7 +27,7 @@ test('dialogs in the dark workspace have a dark surface and readable title text'
     // The button is server-rendered before the page's JavaScript has hydrated, and a click before hydration does
     // nothing. Retry the click until the dialog appears instead of assuming hydration finished.
     await expect(async () => {
-      await page.getByRole('button', { name: /new branch/i }).click();
+      await page.getByRole('button', { name: /create branch/i }).click();
       await expect(dialog).toBeVisible({ timeout: 1500 });
     }).toPass({ timeout: 20_000 });
   } catch (error) {

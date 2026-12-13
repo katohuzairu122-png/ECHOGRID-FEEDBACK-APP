@@ -19,7 +19,7 @@ export async function getQrCodeAction(branchId: string): Promise<QrCodeDto> {
   const business = await getActiveBusiness();
   if (!business) throw new Error('No active business.');
 
-  return apiFetch<QrCodeDto>(`/branches/${branchId}/qr-code`, { businessId: business.id });
+  return apiFetch<QrCodeDto>(`/branches/${branchId}/qr-code`, { businessId: business.id, branchId });
 }
 
 export async function regenerateQrCodeAction(branchId: string): Promise<QrCodeDto> {
@@ -29,5 +29,6 @@ export async function regenerateQrCodeAction(branchId: string): Promise<QrCodeDt
   return apiFetch<QrCodeDto>(`/branches/${branchId}/qr-code/regenerate`, {
     method: 'POST',
     businessId: business.id,
+    branchId,
   });
 }
