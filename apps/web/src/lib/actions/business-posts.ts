@@ -48,6 +48,30 @@ export async function uploadPostImageAction(formData: FormData): Promise<PostIma
   }
 }
 
+export type PostLibraryImage = { id: string; width: number; height: number };
+export type PostImageLibrary = { state: 'ready'; images: PostLibraryImage[] } | { state: 'unavailable' };
+
+/** Read-only, on demand. Never accept a tenant or storage URL from the browser. */
+export async function loadPostImageLibraryAction(): Promise<PostImageLibrary> {
+  const business = await getActiveBusiness();
+  if (!business) return { state: 'unavailable' };
+  try {
+    const answer = await apiFetch<unknown>('/network/business-posts/images', { businessId: business.id });
+    if (!Array.isArray(answer) || answer.length > 50) return { state: 'unavailable' };
+    const images: PostLibraryImage[] = [];
+    for (const item of answer) {
+      if (!item || typeof item !== 'object') return { state: 'unavailable' };
+      const { id, width, height } = item as Record<string, unknown>;
+      if (typeof id !== 'string' || !UUID.test(id) || typeof width !== 'number' || !Number.isInteger(width) || width <= 0 ||
+          typeof height !== 'number' || !Number.isInteger(height) || height <= 0) return { state: 'unavailable' };
+      images.push({ id, width, height });
+    }
+    return { state: 'ready', images };
+  } catch {
+    return { state: 'unavailable' };
+  }
+}
+
 function errorKey(error: unknown): NonNullable<PostFormState['error']> {
   if (!(error instanceof ApiError)) return 'failed';
   if (error.code === 'NETWORK_CORRECTION_REQUIRED') return 'correction';

@@ -1,0 +1,83 @@
+import { beforeAll, describe, expect, it } from 'vitest';
+import { generateKeyPairSync, sign } from 'node:crypto';
+import { authorizeEngineering } from './engineering-auth';
+import type { EngineeringEnv } from './engineering-auth';
+import { handleEngineering } from './engineering-worker';
+
+const now = Math.floor(Date.now() / 1000);
+const issuer = 'https://synthetic.cloudflareaccess.com';
+const audience = 'a'.repeat(64);
+const subject = 'synthetic-engineer';
+const keyId = 'synthetic-key';
+let keys: { publicKey: import('node:crypto').KeyObject; privateKey: import('node:crypto').KeyObject };
+let env: EngineeringEnv;
+const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
+beforeAll(() => {
+  keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const jwk = keys.publicKey.export({ format: 'jwk' });
+  env = {
+    TECC_ENABLED: 'true', TECC_ACCESS_POLICY_ATTESTED: 'true',
+    TECC_ACCESS_ISSUER: issuer, TECC_ACCESS_AUDIENCE: audience,
+    TECC_ACCESS_PUBLIC_JWKS: JSON.stringify({ keys: [{ ...jwk, kid: keyId, alg: 'RS256', use: 'sig' }] }),
+    TECC_READ_GRANTS: JSON.stringify([{ subject, permission: 'engineering:read', expiresAt: now + 3600, revoked: false }]),
+  };
+});
+function token(overrides: Record<string, unknown> = {}, header: Record<string, unknown> = {}) {
+  const data = encode({ alg: 'RS256', kid: keyId, ...header }) + '.' + encode({ iss: issuer, aud: [audience], type: 'app', sub: subject, email: 'engineer@example.invalid', iat: now - 5, nbf: now - 5, exp: now + 600, ...overrides });
+  return data + '.' + sign('RSA-SHA256', Buffer.from(data), keys.privateKey).toString('base64url');
+}
+function request(assertion?: string, path = '/', method = 'GET') {
+  return new Request('https://engineering.example.invalid' + path, { method, headers: assertion ? { 'cf-access-jwt-assertion': assertion } : { authorization: 'Bearer ordinary-platform-token', cookie: 'session=ordinary', 'cf-access-authenticated-user-email': 'engineer@example.invalid' } });
+}
+describe('GOV-ENG-03/04 engineering boundary', () => {
+  it('denies disabled or unattested configuration and ordinary platform sessions', async () => {
+    expect(await authorizeEngineering(request(token()), { ...env, TECC_ENABLED: 'false' }, now)).toBeNull();
+    expect(await authorizeEngineering(request(token()), { ...env, TECC_ACCESS_POLICY_ATTESTED: 'false' }, now)).toBeNull();
+    expect(await authorizeEngineering(request(), env, now)).toBeNull();
+    expect(await authorizeEngineering(request(token()), {}, now)).toBeNull();
+  });
+  it('accepts only a signed assertion for the granted subject', async () => {
+    expect(await authorizeEngineering(request(token()), env, now)).toEqual({ subject, permission: 'engineering:read' });
+    expect(await authorizeEngineering(request(token({ sub: 'other' })), env, now)).toBeNull();
+  });
+  it('denies wrong issuer, audience, global and service tokens and invalid times', async () => {
+    for (const claim of [{ iss: 'https://other.cloudflareaccess.com' }, { aud: ['other'] }, { type: 'org' }, { sub: '' }, { service_token_status: true }, { exp: now }, { iat: now + 1 }, { nbf: now + 1 }, { exp: now + 3600 }]) {
+      expect(await authorizeEngineering(request(token(claim)), env, now)).toBeNull();
+    }
+  });
+  it('denies tampering, unknown keys and algorithm substitutions', async () => {
+    const [h, p, s] = token().split('.');
+    expect(await authorizeEngineering(request(h + '.' + encode({ sub: subject }) + '.' + s), env, now)).toBeNull();
+    expect(await authorizeEngineering(request(h + '.' + p + '.' + 'A'.repeat(342)), env, now)).toBeNull();
+    expect(await authorizeEngineering(request(token({}, { kid: 'unknown' })), env, now)).toBeNull();
+    expect(await authorizeEngineering(request(token({}, { alg: 'none' })), env, now)).toBeNull();
+  });
+  it('denies revoked, expired, malformed and duplicate grants on subsequent requests', async () => {
+    const active = { subject, permission: 'engineering:read', expiresAt: now + 600, revoked: false };
+    for (const grants of [[{ ...active, revoked: true }], [{ ...active, expiresAt: now }], [{ ...active, permission: 'admin' }], [active, active], []]) {
+      expect(await authorizeEngineering(request(token()), { ...env, TECC_READ_GRANTS: JSON.stringify(grants) }, now)).toBeNull();
+    }
+    expect(await authorizeEngineering(request(token()), { ...env, TECC_READ_GRANTS: '{' }, now)).toBeNull();
+  });
+  it('protects every page, returns no cached private content and exposes no write routes', async () => {
+    const audit = () => {};
+    for (const path of ['/', '/architecture', '/development', '/infrastructure', '/database', '/diagnostics', '/incidents', '/releases', '/security', '/integrations', '/recovery', '/audit']) {
+      const denied = await handleEngineering(request(undefined, path), env, audit);
+      expect(denied.status).toBe(404);
+      expect(await denied.text()).toBe('Not found');
+      const ok = await handleEngineering(request(token(), path), env, audit);
+      expect(ok.status).toBe(200);
+      expect(ok.headers.get('Cache-Control')).toContain('no-store');
+      expect(ok.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'");
+      expect(await ok.text()).toContain('TENTASHIP / ENGINEERING');
+    }
+    expect((await handleEngineering(request(token(), '/database', 'POST'), env, audit)).status).toBe(405);
+    expect((await handleEngineering(request(token(), '/api/secret'), env, audit)).status).toBe(404);
+  });
+  it('audits only fixed outcomes and authorized subject, not assertions or credentials', async () => {
+    const events: unknown[] = [];
+    await handleEngineering(request(), env, (event) => events.push(event));
+    await handleEngineering(request(token()), env, (event) => events.push(event));
+    expect(events).toEqual([{ event: 'tecc.access', result: 'denied' }, { event: 'tecc.access', result: 'allowed', subject }]);
+  });
+});
