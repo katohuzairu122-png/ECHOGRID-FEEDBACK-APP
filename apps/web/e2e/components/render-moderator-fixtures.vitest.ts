@@ -11,8 +11,13 @@ import tailwind from '@tailwindcss/postcss';
 import { ReportQueue } from '../../src/app/platform/network-moderation/reports/report-queue';
 import { AppealQueue } from '../../src/app/platform/network-moderation/appeals/appeal-queue';
 import englishPlatform from '../../messages/en/platform.json';
+import arabicPlatform from '../../messages/ar/platform.json';
 
-/** Static pages for the real-Chromium spec of the platform moderator queues (English only). Synthetic data only; the app's OWN compiled Tailwind CSS. */
+function appealLabels(copy: typeof englishPlatform.communityModeration) {
+  return { ...copy, outcomes: { upheld: copy.uphold, overturned: copy.overturn, modified: copy.modify } };
+}
+
+/** Static pages for the real-Chromium spec of the platform moderator queues (English and Arabic). Synthetic data only; the app's OWN compiled Tailwind CSS. */
 export const FIXTURE_DIR = path.resolve(__dirname, '../../node_modules/.cache/moderator-queue-fixtures');
 const postcss = createRequire(createRequire(__filename).resolve('@tailwindcss/postcss'))('postcss') as (plugins: unknown[]) => { process(css: string, o: { from: string }): Promise<{ css: string }> };
 const H = (n: number) => `AbCdEfGhIjKlMnOpQrSt${String(n).padStart(2, '0')}`;
@@ -32,10 +37,11 @@ describe('render moderator queue fixtures', () => {
     const css = (await postcss([tailwind({ base: path.resolve(__dirname, '../..') })]).process(readFileSync(from, 'utf8'), { from })).css;
     expect(css.length).toBeGreaterThan(1000);
     mkdirSync(FIXTURE_DIR, { recursive: true });
-    const page = (body: React.ReactElement) => `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body style="margin:0;background:#fff;color:#111"><main class="mx-auto max-w-3xl p-4">${renderToStaticMarkup(body)}</main></body></html>`;
+    const page = (body: React.ReactElement, locale: 'en' | 'ar' = 'en') => `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head><body style="margin:0;background:#fff;color:#111"><main class="mx-auto max-w-3xl p-4">${renderToStaticMarkup(body)}</main></body></html>`;
     writeFileSync(path.join(FIXTURE_DIR, 'reports.html'), page(createElement(ReportQueue, { groups, labels: englishPlatform.communityModeration })));
     writeFileSync(path.join(FIXTURE_DIR, 'reports-empty.html'), page(createElement(ReportQueue, { groups: [], labels: englishPlatform.communityModeration })));
-    writeFileSync(path.join(FIXTURE_DIR, 'appeals.html'), page(createElement(AppealQueue, { rows: appeals })));
-    writeFileSync(path.join(FIXTURE_DIR, 'appeals-empty.html'), page(createElement(AppealQueue, { rows: [] })));
+    writeFileSync(path.join(FIXTURE_DIR, 'appeals.html'), page(createElement(AppealQueue, { rows: appeals, labels: appealLabels(englishPlatform.communityModeration) })));
+    writeFileSync(path.join(FIXTURE_DIR, 'appeals-empty.html'), page(createElement(AppealQueue, { rows: [], labels: appealLabels(englishPlatform.communityModeration) })));
+    writeFileSync(path.join(FIXTURE_DIR, 'appeals-ar.html'), page(createElement(AppealQueue, { rows: appeals, labels: appealLabels(arabicPlatform.communityModeration) }), 'ar'));
   });
 });

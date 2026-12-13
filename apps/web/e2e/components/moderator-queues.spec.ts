@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 /**
  * Real-Chromium acceptance of the platform moderator queues (COMMUNITY-SCREEN-WEB-03): reports and appeals, desktop and mobile. Static pages rendered by
- * render-moderator-fixtures.vitest.ts; no server, API or database. English only, like the rest of the platform console.
+ * render-moderator-fixtures.vitest.ts; no server, API or database. English LTR and Arabic RTL.
  */
 const FIXTURE_DIR = path.resolve(__dirname, '../../node_modules/.cache/moderator-queue-fixtures');
 async function open(page: Page, name: string) { await page.goto(pathToFileURL(path.join(FIXTURE_DIR, `${name}.html`)).href); await page.evaluate(() => document.fonts.ready); }
@@ -48,4 +48,14 @@ test('empty queues say so plainly', async ({ page }) => {
   await expect(page.getByTestId('reports-empty')).toHaveText('There are no open reports.');
   await open(page, 'appeals-empty');
   await expect(page.getByTestId('appeals-empty')).toHaveText('There are no open appeals.');
+});
+
+
+test('Arabic appeals keep translated action labels and valid form values without overflow', async ({ page }) => {
+  await open(page, 'appeals-ar');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByRole('button', { name: 'تسجيل القرار' })).toHaveCount(2);
+  await expect(page.getByRole('radio', { name: 'تأييد القرار' }).first()).toHaveAttribute('value', 'upheld');
+  await expect(page.locator('blockquote').first()).toHaveAttribute('dir', 'auto');
+  expect(await noOverflow(page)).toBe(true);
 });
