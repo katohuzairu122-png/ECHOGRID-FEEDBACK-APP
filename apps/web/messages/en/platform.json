@@ -310,5 +310,37 @@
       "sole_trader": "Sole trader",
       "nonprofit": "Non-profit"
     }
+  },
+  "legalAdmin": {
+    "heading": "Legal administration",
+    "documentList": "Legal documents",
+    "versions": "Versions",
+    "language": "Language",
+    "jurisdiction": "Jurisdiction",
+    "version": "Version",
+    "status": "Status",
+    "translation": "Translation",
+    "effective": "Effective date",
+    "newDraft": "New draft",
+    "title": "Title",
+    "editDraft": "Edit draft",
+    "preview": "Draft preview",
+    "createDraft": "Create draft",
+    "saveDraft": "Save draft",
+    "registryLoadError": "The legal registry could not be loaded. Reload the page to retry.",
+    "versionsLoadError": "Versions could not be loaded. Reload the page to retry.",
+    "versionCaption": "Versions of {title}",
+    "governingLanguage": "Governing language",
+    "notSet": "Not set",
+    "plainText": "Legal text (plain text)",
+    "creating": "Creating…",
+    "saving": "Saving…",
+    "unsaved": "You have unsaved changes.",
+    "untitled": "Untitled",
+    "previewEmpty": "Nothing to preview yet.",
+    "versionText": "Text of this version",
+    "approvalRecord": "Approval record",
+    "auditHistory": "Audit history",
+    "lifecycle": "Lifecycle"
   }
 }
