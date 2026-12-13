@@ -204,6 +204,8 @@ DECLARE
     ['messages', 'INSERT, SELECT, UPDATE'],
     ['network_engagement_events', 'INSERT, SELECT'],
     ['network_follows', 'DELETE, INSERT, SELECT'],
+    ['network_official_attachments', 'INSERT, SELECT, UPDATE'],
+    ['network_official_media', 'INSERT, SELECT'],
     ['network_official_publications', 'INSERT, SELECT'],
     ['network_post_revisions', 'INSERT, SELECT, UPDATE'],
     ['network_posts', 'INSERT, SELECT, UPDATE'],
@@ -315,7 +317,7 @@ $$;
 DO $$
 DECLARE t text;
 BEGIN
-  FOREACH t IN ARRAY ARRAY['business_category_translations', 'legal_holds', 'loyalty_account_reports', 'network_official_media', 'onboarding_erasure_operations', 'partner_credit_multiunit_lot_allocations', 'partner_credit_multiunit_movements', 'partner_credit_settlement_authorizations', 'privacy_request_transitions', 'privacy_requests', 'retention_policies', 'retention_runs', 'settlement_custody_authorization_links', 'signed_evidence_events', 'signed_evidence_records', 'stripe_read_authorization_events', 'stripe_read_authorization_policy', 'stripe_read_authorizations', 'stripe_read_policy_changes', 'stripe_read_policy_events'] LOOP
+  FOREACH t IN ARRAY ARRAY['business_category_translations', 'legal_holds', 'loyalty_account_reports', 'onboarding_erasure_operations', 'partner_credit_multiunit_lot_allocations', 'partner_credit_multiunit_movements', 'partner_credit_settlement_authorizations', 'privacy_request_transitions', 'privacy_requests', 'retention_policies', 'retention_runs', 'settlement_custody_authorization_links', 'signed_evidence_events', 'signed_evidence_records', 'stripe_read_authorization_events', 'stripe_read_authorization_policy', 'stripe_read_authorizations', 'stripe_read_policy_changes', 'stripe_read_policy_events'] LOOP
     IF to_regclass('public.' || t) IS NOT NULL THEN
       EXECUTE format('REVOKE ALL ON TABLE public.%I FROM echogrid_app_runtime', t);
     END IF;

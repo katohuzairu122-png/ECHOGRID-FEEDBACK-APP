@@ -1198,6 +1198,13 @@
       "when": 1797186000000,
       "tag": "0170_media_04bd_official_quarantine",
       "breakpoints": true
+    },
+    {
+      "idx": 171,
+      "version": "7",
+      "when": 1797192000000,
+      "tag": "0171_media_04bd_official_attachments",
+      "breakpoints": true
     }
   ]
 }
