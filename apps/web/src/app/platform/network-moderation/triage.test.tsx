@@ -6,7 +6,8 @@ import AppealsPage from './appeals/page';
 import { parseAppealQueue, parseReportQueue, parseRescreen } from './triage';
 import { decideAppealAction, triageReportAction } from './triage-actions';
 
-const m = vi.hoisted(() => ({ api: vi.fn(), user: vi.fn(), notFound: vi.fn(() => { throw new Error('NOT_FOUND'); }) }));
+const m = vi.hoisted(() => ({ locale: 'en', api: vi.fn(), user: vi.fn(), notFound: vi.fn(() => { throw new Error('NOT_FOUND'); }) }));
+vi.mock('next-intl/server', async () => (await import('./test-locale')).moderationIntl(() => m.locale));
 vi.mock('@/lib/api-client', async () => ({ ...(await import('@/lib/api-error')), apiFetch: m.api }));
 vi.mock('@/lib/platform', () => ({ getCurrentUser: m.user }));
 vi.mock('next/navigation', () => ({ notFound: m.notFound, redirect: vi.fn(), useRouter: () => ({ refresh: vi.fn() }) }));

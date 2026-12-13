@@ -1,4 +1,17 @@
 {
+  "formWorkspace": {
+    "title": "Feedback forms",
+    "description": "Publish fixed sets of questions and assign them to branch QR codes.",
+    "newVersion": "Create a new version",
+    "assign": "Assign to {name}",
+    "assigning": "Assigning…",
+    "assigned": "Form assigned.",
+    "errors": {
+      "noBusiness": "Select a business first.",
+      "forbidden": "You don’t have permission to assign this form.",
+      "failed": "Could not assign this form. Try again."
+    }
+  },
   "branchQr": {
     "activities": "Branch activities",
     "authorizedActivities": "Authorized branch activities",

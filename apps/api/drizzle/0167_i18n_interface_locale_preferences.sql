@@ -1,0 +1,4 @@
+ALTER TABLE "businesses" DROP CONSTRAINT "businesses_default_locale_check";--> statement-breakpoint
+ALTER TABLE "customers" DROP CONSTRAINT "customers_preferred_locale_check";--> statement-breakpoint
+ALTER TABLE "businesses" ADD CONSTRAINT "businesses_default_locale_check" CHECK ("businesses"."default_locale" IN ('en', 'es', 'fr', 'ar', 'hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans'));--> statement-breakpoint
+ALTER TABLE "customers" ADD CONSTRAINT "customers_preferred_locale_check" CHECK ("customers"."preferred_locale" IS NULL OR "customers"."preferred_locale" IN ('en', 'es', 'fr', 'ar', 'hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans'));

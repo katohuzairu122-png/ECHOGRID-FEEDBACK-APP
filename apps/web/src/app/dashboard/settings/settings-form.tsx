@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   SUPPORTED_LOCALES,
+  LOCALE_REGISTRY,
   LOCALE_LABELS,
   type BusinessDto,
 } from '@echo-grid-feedback/shared-types';
@@ -43,6 +44,11 @@ export function SettingsForm({ business }: { business: BusinessDto }) {
             defaultValue={business.defaultLocale}
             required
           >
+            {!LOCALE_REGISTRY[business.defaultLocale].available && (
+              <option value={business.defaultLocale} disabled lang={business.defaultLocale}>
+                {LOCALE_LABELS[business.defaultLocale]}
+              </option>
+            )}
             {SUPPORTED_LOCALES.map((locale) => (
               <option key={locale} value={locale}>
                 {LOCALE_LABELS[locale]}

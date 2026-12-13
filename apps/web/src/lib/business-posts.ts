@@ -82,6 +82,10 @@ export interface PostEligibility {
   canPrepareDrafts: boolean;
   canSubmit: boolean;
   missing: ('business_active' | 'profile_published')[];
+  /** MEDIA-FINAL-01C: derived by the API, never by the page. Absent only when talking to an older API. */
+  state?: 'eligible' | 'missing_requirements' | 'pending_review' | 'restricted';
+  /** MEDIA-FINAL-01A: the business's authoritative publisher identity. */
+  identity?: { logoAssetId: string | null; verified: boolean };
 }
 
 const STATES = ['none', 'unpublished', 'published', 'withdrawn', 'suspended'];
@@ -92,7 +96,10 @@ export function parsePostEligibility(value: unknown): PostEligibility | null {
   if (typeof v.businessActive !== 'boolean' || typeof v.profilePublished !== 'boolean' || typeof v.canPrepareDrafts !== 'boolean' || typeof v.canSubmit !== 'boolean') return null;
   if (typeof v.publicationState !== 'string' || !STATES.includes(v.publicationState)) return null;
   if (!Array.isArray(v.missing) || v.missing.some((m) => m !== 'business_active' && m !== 'profile_published')) return null;
-  return v as unknown as PostEligibility;
+  const state = typeof v.state === 'string' && ['eligible', 'missing_requirements', 'pending_review', 'restricted'].includes(v.state) ? v.state : undefined;
+  const id = v.identity as { logoAssetId?: unknown; verified?: unknown } | undefined;
+  const identity = id && typeof id.verified === 'boolean' && (id.logoAssetId === null || typeof id.logoAssetId === 'string') ? { logoAssetId: id.logoAssetId as string | null, verified: id.verified } : undefined;
+  return { ...(v as unknown as PostEligibility), state, identity } as PostEligibility;
 }
 
 export async function getPostEligibility(businessId: string): Promise<PostEligibility | null> {
@@ -108,4 +115,18 @@ export function summarisePosts(posts: readonly Pick<BusinessPost, 'stage'>[]): R
   const counts = { draft: 0, awaiting_review: 0, live: 0, rejected: 0, suspended: 0, archived: 0, total: posts.length } as Record<PostStage, number> & { total: number };
   for (const p of posts) counts[p.stage] = (counts[p.stage] ?? 0) + 1;
   return counts;
+}
+
+/**
+ * MEDIA-FINAL-01C (MEDIA-D4): the single presentation state of a business's publishing eligibility. The ELIGIBILITY itself is derived by the API
+ * (`state`, from the business, its public profile and its review queue); the only input added here is the server-reported rollout (is publishing open
+ * at all under current policy). The page never grants permission: it only chooses which explanation to show. Unknown or missing server data resolves to
+ * the cautious `unavailable`, never to `eligible`.
+ */
+export type EligibilityView = 'eligible' | 'missing_requirements' | 'pending_review' | 'restricted' | 'unavailable';
+export function deriveEligibilityView(eligibility: PostEligibility | null, publishingOpen: boolean): EligibilityView {
+  if (!eligibility || !eligibility.state) return 'unavailable';
+  if (eligibility.state === 'restricted') return 'restricted';
+  if (!publishingOpen) return 'unavailable';
+  return eligibility.state;
 }

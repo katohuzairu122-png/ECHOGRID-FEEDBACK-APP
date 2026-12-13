@@ -1,3 +1,4 @@
+import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import { keepStaffSurfacesOffCashierHost } from '@/lib/cashier/host-guard';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -39,6 +40,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
       <WorkspaceThemeRoot className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 sm:px-6">
         <div className="max-w-sm text-center">
           <h1 className="text-lg font-semibold text-neutral-900">{t('title')}</h1>
+          <PreviewLanguageSelector />
           <p className="mt-2 text-sm text-neutral-500">{t('description')}</p>
           <Link href="/dashboard" className={cn(buttonVariants({ variant: 'outline' }), 'mt-6')}>
             {t('backToDashboard')}

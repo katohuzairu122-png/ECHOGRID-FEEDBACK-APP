@@ -52,6 +52,46 @@
     "homeLink": "Beranda Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Pengelolaan tim",
+      "description": "Undang orang dan kelola peran serta akses mereka ke cabang {name}.",
+      "inviteTitle": "Undang anggota tim",
+      "inviteHint": "Tautan undangan kedaluwarsa setelah {days} hari. Undangan tertunda termasuk dalam batas paket Anda.",
+      "membersTitle": "Anggota tim",
+      "membersHint": "Setiap baris menunjukkan satu izin akses. Seseorang dapat memiliki izin untuk beberapa cabang.",
+      "membersEmpty": "Belum ada anggota tim.",
+      "selectedBranch": "Cabang terpilih",
+      "allBranches": "Semua cabang",
+      "save": "Simpan akses",
+      "pendingTitle": "Undangan tertunda",
+      "pendingEmpty": "Tidak ada undangan tertunda.",
+      "expires": "Kedaluwarsa pada {date}",
+      "revoke": "Cabut akses",
+      "revoking": "Sedang mencabut akses…",
+      "resend": "Kirim ulang",
+      "resending": "Sedang mengirim ulang…",
+      "cancel": "Batalkan",
+      "cancelling": "Sedang membatalkan…",
+      "email": "Alamat email",
+      "role": "Peran",
+      "access": "Hak akses",
+      "sending": "Sedang mengirim…",
+      "invite": "Undang pengguna",
+      "success": {
+        "invited": "Undangan terkirim.",
+        "resent": "Undangan dikirim ulang.",
+        "cancelled": "Undangan dibatalkan.",
+        "revoked": "Akses dicabut."
+      },
+      "errors": {
+        "noBusiness": "Pilih bisnis terlebih dahulu.",
+        "invalid": "Periksa kolom dan coba lagi.",
+        "notAllowed": "Anda tidak memiliki izin untuk melakukan ini.",
+        "limitReached": "Batas jumlah anggota tim pada paket Anda telah tercapai.",
+        "notFound": "Peran, cabang, atau undangan yang diminta tidak ditemukan.",
+        "failed": "Tindakan tidak dapat diselesaikan. Coba lagi."
+      }
+    },
     "teamInvitation": {
       "title": "Bergabunglah dengan tim Tentaship ini",
       "description": "Terima undangan dengan akun yang menggunakan alamat email penerima undangan tersebut.",
@@ -94,6 +134,7 @@
       "createAccount": "Buat akun"
     },
     "accountChooser": {
+      "switchBusiness": "Ganti bisnis",
       "title": "Pilih cara melanjutkan",
       "description": "Alamat email ini terhubung dengan akun pelanggan dan akun bisnis.",
       "customer": "Lanjutkan sebagai pelanggan",
@@ -136,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Periksa alamat ini untuk menemukan tautan verifikasi:",
+      "verificationExpiry": "Tautan kedaluwarsa setelah {minutes} menit. Verifikasi email Anda untuk mengaktifkan akun bisnis.",
+      "resendAccepted": "Jika ada akun yang masih tertunda pada alamat ini, tautan baru akan dikirim.",
+      "resendingVerification": "Sedang meminta…",
+      "resendVerification": "Kirim tautan verifikasi lagi",
       "title": "Buat akun bisnis Anda",
       "description": "Mulai kelola masukan pelanggan dari seluruh cabang Anda.",
       "fullNameLabel": "Nama lengkap",
@@ -2737,7 +2783,54 @@
       "publishingAs": "Memublikasikan sebagai",
       "identityOfficial": "Penerbit resmi",
       "identityBusiness": "Akun bisnis",
-      "identityCustomer": "Anggota komunitas"
+      "identityCustomer": "Anggota komunitas",
+      "logoAlt": "Logo {name}",
+      "profileLink": "Lihat profil publik {name}",
+      "verified": "Bisnis terverifikasi",
+      "verifiedHint": "Diverifikasi oleh Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Siap diterbitkan",
+          "body": "Profil bisnis Anda sudah diterbitkan dan bisnis Anda aktif. Kiriman yang Anda ajukan diperiksa dan ditinjau sesuai aturan Komunitas."
+        },
+        "missing_requirements": {
+          "title": "Persyaratan yang perlu dipenuhi",
+          "body": "Anda dapat menulis dan menyimpan draf sekarang. Untuk mengajukan kiriman agar ditinjau, penuhi hal berikut."
+        },
+        "pending_review": {
+          "title": "Profil menunggu peninjauan",
+          "body": "Profil bisnis Anda menunggu peninjauan platform. Anda dapat menulis dan menyimpan draf sekarang; pengajuan dibuka setelah profil diterbitkan."
+        },
+        "restricted": {
+          "title": "Penerbitan dibatasi",
+          "body": "Penerbitan dibatasi untuk bisnis ini. Riwayat kiriman Anda tetap dapat dibaca. Buka pemberitahuan Anda untuk melihat langkah selanjutnya.",
+          "next": "Buka pemberitahuan moderasi"
+        },
+        "unavailable": {
+          "title": "Penerbitan tidak tersedia",
+          "body": "Penerbitan di Komunitas tidak tersedia berdasarkan kebijakan saat ini. Draf dan riwayat Anda tetap dapat dibaca."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Yang dapat Anda lakukan selanjutnya",
+        "viewPost": "Lihat kiriman",
+        "trackLabel": "Kemajuan banding",
+        "stepDecision": "Keputusan",
+        "stepAppeal": "Banding diterima",
+        "stepFinal": "Keputusan akhir",
+        "next": {
+          "revision_rejected": "Ubah kiriman agar sesuai dengan aturan yang ditampilkan, lalu ajukan lagi. Versi yang ditolak tidak pernah diterbitkan.",
+          "post_removed": "Baca aturan yang ditampilkan dan siapkan kiriman baru yang sesuai. Jika Anda tidak setuju dengan keputusan ini, Anda dapat mengajukan banding selama masa banding masih terbuka.",
+          "post_removed_after_report": "Baca aturan yang ditampilkan dan siapkan kiriman baru yang sesuai. Jika Anda tidak setuju dengan keputusan ini, Anda dapat mengajukan banding selama masa banding masih terbuka.",
+          "level_1": "Kiriman Anda ditinjau oleh seseorang sebelum diterbitkan. Ikuti Standar Komunitas agar kiriman Anda dapat disetujui.",
+          "level_2": "Penerbitan ditangguhkan untuk bisnis Anda, sehingga tidak ada kiriman baru yang dapat diterbitkan. Jika masa banding terbuka, Anda dapat mengajukan banding. Pembatasan hanya dicabut melalui keputusan platform, tidak pernah otomatis.",
+          "appeal_upheld": "Keputusan awal tetap berlaku dan banding ditutup. Siapkan kiriman baru yang sesuai dengan aturan yang ditampilkan.",
+          "appeal_overturned": "Keputusan dibatalkan. Anda tidak perlu melakukan apa pun.",
+          "appeal_overturned_post_restored": "Keputusan dibatalkan dan kiriman tayang kembali. Anda tidak perlu melakukan apa pun.",
+          "appeal_modified": "Keputusan diubah setelah banding Anda. Baca keputusan terbaru di atas.",
+          "severity_modified": "Keputusan diubah setelah banding Anda. Baca keputusan terbaru di atas."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Buka editor Komunitas untuk mengumumkan periode penukaran",
@@ -3546,6 +3639,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Formulir masukan",
+      "description": "Terbitkan rangkaian pertanyaan tetap dan tetapkan ke kode QR cabang.",
+      "newVersion": "Buat versi baru",
+      "assign": "Tetapkan ke {name}",
+      "assigning": "Sedang menetapkan…",
+      "assigned": "Formulir telah ditetapkan.",
+      "errors": {
+        "noBusiness": "Pilih bisnis terlebih dahulu.",
+        "forbidden": "Anda tidak memiliki izin untuk menetapkan formulir ini.",
+        "failed": "Formulir ini tidak dapat ditetapkan. Coba lagi."
+      }
+    },
     "branchQr": {
       "activities": "Aktivitas cabang",
       "authorizedActivities": "Aktivitas cabang yang diizinkan",

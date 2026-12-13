@@ -4,6 +4,8 @@ import type {
 } from '@echo-grid-feedback/shared-types';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getFormatter, getTranslations } from 'next-intl/server';
+import { B2B_AUDIT_TIMESTAMP } from '@/app/platform/business-network/audit-timestamp';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
@@ -12,19 +14,19 @@ import { isTemporaryReadFailure } from '../read-failure';
 import { ModerationReadRetry } from '../read-retry';
 
 const historyPath = `${moderationPath}/history`;
-const actionLabels: Record<NetworkModerationHistoryAction, string> = {
-  'network.post_draft_created': 'Draft created',
-  'network.post_draft_saved': 'Draft saved',
-  'network.revision_submitted': 'Revision submitted',
-  'network.revision_approved': 'Revision approved',
-  'network.post_published': 'Post published',
-  'network.revision_rejected': 'Revision rejected',
-  'network.post_suspended': 'Post suspended',
-  'network.post_lifted': 'Suspension lifted',
-  'network.post_withdrawn': 'Post withdrawn',
-  'network.post_pinned': 'Post pinned',
-  'network.post_unpinned': 'Post unpinned',
-};
+const actionLabels = {
+  'network.post_draft_created': 'draftCreated',
+  'network.post_draft_saved': 'draftSaved',
+  'network.revision_submitted': 'revisionSubmitted',
+  'network.revision_approved': 'revisionApproved',
+  'network.post_published': 'postPublished',
+  'network.revision_rejected': 'revisionRejected',
+  'network.post_suspended': 'postSuspended',
+  'network.post_lifted': 'suspensionLifted',
+  'network.post_withdrawn': 'postWithdrawn',
+  'network.post_pinned': 'postPinned',
+  'network.post_unpinned': 'postUnpinned',
+} as const satisfies Record<NetworkModerationHistoryAction, string>;
 
 export default async function ModerationHistoryPage({
   searchParams,
@@ -49,31 +51,37 @@ export default async function ModerationHistoryPage({
     }
   }
 
+  const [t, audit, status, format] = await Promise.all([
+    getTranslations('platform.communityModeration'),
+    getTranslations('platform.auditLog.filters'),
+    getTranslations('b2b.moderation'),
+    getFormatter(),
+  ]);
   return (
     <section className="min-w-0 space-y-4">
       <Link className="underline" href={moderationPath}>
-        Back to moderation
+        {t('back')}
       </Link>
-      <h1 className="text-xl font-semibold">Moderation history</h1>
+      <h1 className="text-xl font-semibold">{t('history')}</h1>
       {!history ? (
         <p role="alert">
-          Moderation history could not be loaded.{' '}
+          {t('historyError')}{' '}
           <Link className="underline" href={historyPath}>
-            Return to latest records
+            {t('returnLatest')}
           </Link>
           .{retryable && <ModerationReadRetry />}
         </p>
       ) : history.entries.length === 0 ? (
-        <p>No moderation records on this page.</p>
+        <p>{t('historyEmpty')}</p>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-neutral-200">
           <table
             className="w-full text-start text-sm"
-            aria-label="Moderation records, newest first"
+            aria-label={t('historyTable')}
           >
             <thead>
               <tr>
-                {['Time (UTC)', 'Action', 'Status', 'Post handle', 'Moderator ID'].map((label) => (
+                {[t('timeUtc'), audit('actionLabel'), status('status'), t('postHandle'), t('moderatorId')].map((label) => (
                   <th key={label} scope="col" className="p-3 text-start">
                     {label}
                   </th>
@@ -84,15 +92,15 @@ export default async function ModerationHistoryPage({
               {history.entries.map((entry, index) => (
                 <tr key={index} className="border-t border-neutral-200">
                   <td className="whitespace-nowrap p-3">
-                    <time dateTime={entry.occurredAt}>{entry.occurredAt}</time>
+                    <time dateTime={entry.occurredAt}>{format.dateTime(new Date(entry.occurredAt), B2B_AUDIT_TIMESTAMP)}</time>
                   </td>
-                  <td className="p-3">{actionLabels[entry.action]}</td>
-                  <td className="p-3 capitalize">{entry.status.replaceAll('_', ' ')}</td>
+                  <td className="p-3">{t(actionLabels[entry.action])}</td>
+                  <td className="p-3 capitalize"><bdi dir="ltr">{entry.status.replaceAll('_', ' ')}</bdi></td>
                   <td className="p-3">
-                    <code>{entry.postHandle ?? '—'}</code>
+                    <code dir="ltr">{entry.postHandle ?? '—'}</code>
                   </td>
                   <td className="p-3">
-                    <code>{entry.actorUserId ?? '—'}</code>
+                    <code dir="ltr">{entry.actorUserId ?? '—'}</code>
                   </td>
                 </tr>
               ))}
@@ -101,10 +109,10 @@ export default async function ModerationHistoryPage({
         </div>
       )}
       {(cursor !== undefined || history?.nextCursor) && (
-        <nav className="flex flex-wrap gap-4" aria-label="Moderation history pages">
+        <nav className="flex flex-wrap gap-4" aria-label={t('history')}>
           {cursor !== undefined && history && (
             <Link className="underline" href={historyPath}>
-              Latest records
+              {t('latest')}
             </Link>
           )}
           {history?.nextCursor && (
@@ -112,7 +120,7 @@ export default async function ModerationHistoryPage({
               className="underline"
               href={`${historyPath}?${new URLSearchParams({ cursor: history.nextCursor })}`}
             >
-              Older records
+              {t('older')}
             </Link>
           )}
         </nav>

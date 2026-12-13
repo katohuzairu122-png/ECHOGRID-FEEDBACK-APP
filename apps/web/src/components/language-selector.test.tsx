@@ -45,6 +45,14 @@ describe('LanguageSelector', () => {
     expect(setLanguageAction).toHaveBeenCalledWith('fr');
   });
 
+  it('passes the explicit browser-only option without changing the default account save signature', async () => {
+    vi.mocked(setLanguageAction).mockResolvedValue({ ok: true });
+    render(<LanguageSelector browserOnly />);
+    await userEvent.setup().selectOptions(screen.getByLabelText('Language'), 'fr');
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(setLanguageAction).toHaveBeenCalledWith('fr', true);
+  });
+
   it('does not refresh when the save is rejected', async () => {
     vi.mocked(setLanguageAction).mockResolvedValue({ ok: false });
     render(<LanguageSelector />);

@@ -32,7 +32,7 @@ const CAN_EDIT: readonly PostStage[] = ['draft', 'rejected', 'live'];
 const CAN_SUBMIT: readonly PostStage[] = ['draft'];
 const CAN_ARCHIVE: readonly PostStage[] = ['draft', 'rejected', 'awaiting_review', 'live', 'suspended'];
 
-export function PostComposer({ editing, onDone, defaultLocale, businessName }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string; businessName?: string }) {
+export function PostComposer({ editing, onDone, defaultLocale, businessName, identity }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string; businessName?: string; identity?: { logoUrl: string | null; verified: boolean } }) {
   const t = useTranslations('businessCommunity.posts');
   const tp = useTranslations('dashboard.communityPosts');
   const router = useRouter();
@@ -78,7 +78,7 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName }: {
   return (
     <form action={action} className="space-y-3" aria-labelledby="post-composer-title" data-testid="post-composer">
       <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : te('createPost')}</h3>
-      {businessName ? <PublisherIdentity kind="business" name={businessName} roleLabel={te('identityBusiness')} publishingAs={te('publishingAs')} /> : null}
+      {businessName ? <PublisherIdentity kind="business" name={businessName} roleLabel={te('identityBusiness')} publishingAs={te('publishingAs')} business={{ logoUrl: identity?.logoUrl ?? null, verified: identity?.verified === true, logoAlt: te('logoAlt', { name: businessName }), verifiedLabel: te('verified'), verifiedHint: te('verifiedHint') }} /> : null}
       {savedHandle ? <input type="hidden" name="handle" value={savedHandle} /> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
@@ -211,8 +211,8 @@ const STAGE_VARIANT: Record<PostStage, 'neutral' | 'success' | 'warning' | 'dang
   draft: 'neutral', awaiting_review: 'warning', rejected: 'danger', live: 'success', suspended: 'danger', archived: 'neutral',
 };
 
-export function PostsManager({ posts, writable, defaultLocale, formatDate, businessName }: {
-  posts: BusinessPost[]; writable: boolean; defaultLocale: string; formatDate: Record<string, string>; businessName?: string;
+export function PostsManager({ posts, writable, defaultLocale, formatDate, businessName, identity }: {
+  posts: BusinessPost[]; writable: boolean; defaultLocale: string; formatDate: Record<string, string>; businessName?: string; identity?: { logoUrl: string | null; verified: boolean };
 }) {
   const t = useTranslations('businessCommunity.posts');
   const te = useTranslations('loyalty.richEditor');
@@ -226,7 +226,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
     <div className="space-y-5" data-testid="community-posts">
       {writable ? (
         composer ? (
-          <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} {...(businessName ? { businessName } : {})} key={composer.editing?.handle ?? 'new'} />
+          <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} {...(businessName ? { businessName } : {})} {...(identity ? { identity } : {})} key={composer.editing?.handle ?? 'new'} />
         ) : (
           <Button type="button" onClick={() => setComposer({ editing: null })}>{t('composer.new')}</Button>
         )
@@ -240,7 +240,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
             <h3 id={`posts-${key}`} className="text-sm font-semibold">{t(`groups.${key}`)} <span className="text-neutral-500">({rows.length})</span></h3>
             <ul className="space-y-2">
               {rows.map((post) => (
-                <li key={post.handle} className="rounded-md border border-neutral-200 p-3" data-testid="community-post" data-stage={post.stage}>
+                <li key={post.handle} id={`post-${post.handle}`} className="rounded-md border border-neutral-200 p-3" data-testid="community-post" data-stage={post.stage}>
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={STAGE_VARIANT[post.stage]}>{t(`stages.${post.stage}`)}</Badge>
                     <span className="text-xs text-neutral-600">{t(`languages.${post.contentLocale as 'en'}`)} · {formatDate[post.handle] ?? ''}</span>

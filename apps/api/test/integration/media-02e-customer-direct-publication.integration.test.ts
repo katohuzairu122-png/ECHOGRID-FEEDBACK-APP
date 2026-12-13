@@ -7,7 +7,8 @@ import { createNetworkFeedSource } from '../../src/network/network-feed-source';
 
 /** MEDIA-02E against REAL PostgreSQL: customer direct publication on the shared screening contract, behind the default-off control. Synthetic customers only. */
 describe.skipIf(!process.env.DATABASE_URL)('MEDIA-02E customer direct publication (integration)', () => {
-  const run = crypto.randomUUID().slice(0, 8);
+  // letters only: a digit-heavy random suffix reads as a phone number to the contact-pattern screening rule and made this test intermittent
+  const run = crypto.randomUUID().replace(/-/g, '').slice(0, 8).replace(/[0-9]/g, (d) => 'ghijklmnop'[Number(d)]!);
   let admin: Client; let direct: CommunityCustomerPostsService; let closed: CommunityCustomerPostsService; let feed: ReturnType<typeof createNetworkFeedSource>;
   let author: string; let viewer: string; let hidden: string; let moderator: string;
   const q = async (text: string, values: unknown[] = []) => (await admin.query(text, values)).rows;

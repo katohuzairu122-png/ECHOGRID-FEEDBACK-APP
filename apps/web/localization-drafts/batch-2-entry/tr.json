@@ -52,6 +52,46 @@
     "homeLink": "Tentaship ana sayfası"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Ekip yönetimi",
+      "description": "Kişileri davet edin ve {name} için rollerini ve şube erişimlerini yönetin.",
+      "inviteTitle": "Bir ekip üyesini davet edin",
+      "inviteHint": "Davet bağlantısının süresi {days} gün sonra dolar. Bekleyen davetler plan sınırınıza dahildir.",
+      "membersTitle": "Ekip üyeleri",
+      "membersHint": "Her satır bir erişim yetkisini gösterir. Bir kişinin birden çok şubeye erişimi olabilir.",
+      "membersEmpty": "Henüz ekip üyesi yok.",
+      "selectedBranch": "Seçili şube",
+      "allBranches": "Tüm şubeler",
+      "save": "Erişimi kaydet",
+      "pendingTitle": "Bekleyen davetler",
+      "pendingEmpty": "Bekleyen davet yok.",
+      "expires": "Son geçerlilik tarihi: {date}",
+      "revoke": "Erişimi kaldır",
+      "revoking": "Erişim kaldırılıyor…",
+      "resend": "Yeniden gönder",
+      "resending": "Yeniden gönderiliyor…",
+      "cancel": "İptal et",
+      "cancelling": "İptal ediliyor…",
+      "email": "E-posta",
+      "role": "Rol",
+      "access": "Erişim",
+      "sending": "Gönderiliyor…",
+      "invite": "Kullanıcıyı davet et",
+      "success": {
+        "invited": "Davet gönderildi.",
+        "resent": "Davet yeniden gönderildi.",
+        "cancelled": "Davet iptal edildi.",
+        "revoked": "Erişim kaldırıldı."
+      },
+      "errors": {
+        "noBusiness": "Önce bir işletme seçin.",
+        "invalid": "Alanları kontrol edip tekrar deneyin.",
+        "notAllowed": "Bu işlemi yapma yetkiniz yok.",
+        "limitReached": "Planınızın ekip üyesi sınırına ulaşıldı.",
+        "notFound": "İstenen rol, şube veya davet bulunamadı.",
+        "failed": "İşlem tamamlanamadı. Tekrar deneyin."
+      }
+    },
     "teamInvitation": {
       "title": "Bu Tentaship ekibine katılın",
       "description": "Davetiyeyi, davetin gönderildiği e-posta adresine bağlı hesapla kabul edin.",
@@ -94,6 +134,7 @@
       "createAccount": "Hesap oluşturun"
     },
     "accountChooser": {
+      "switchBusiness": "İşletmeyi değiştir",
       "title": "Nasıl devam edeceğinizi seçin",
       "description": "Bu e-posta adresine hem müşteri hem de işletme hesabı bağlı.",
       "customer": "Müşteri olarak devam edin",
@@ -136,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Doğrulama bağlantısı için bu adresi kontrol edin:",
+      "verificationExpiry": "Bağlantının süresi {minutes} dakika sonra dolar. İşletme hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.",
+      "resendAccepted": "Bu adresle ilişkili bekleyen bir hesap varsa yeni bir bağlantı gönderilecektir.",
+      "resendingVerification": "İstek gönderiliyor…",
+      "resendVerification": "Yeni bir doğrulama bağlantısı gönder",
       "title": "İşletme hesabınızı oluşturun",
       "description": "Tüm şubelerinizden gelen geri bildirimleri yönetmeye başlayın.",
       "fullNameLabel": "Ad soyad",
@@ -2737,7 +2783,54 @@
       "publishingAs": "Şu kimlikle yayınla",
       "identityOfficial": "Resmi yayıncı",
       "identityBusiness": "İşletme hesabı",
-      "identityCustomer": "Topluluk üyesi"
+      "identityCustomer": "Topluluk üyesi",
+      "logoAlt": "{name} logosu",
+      "profileLink": "{name} herkese açık profilini görüntüle",
+      "verified": "Doğrulanmış işletme",
+      "verifiedHint": "Tentaship tarafından doğrulandı.",
+      "eligibility": {
+        "eligible": {
+          "title": "Yayına hazır",
+          "body": "İşletme profiliniz yayında ve işletmeniz etkin. Gönderdiğiniz paylaşımlar Topluluk kurallarına göre denetlenir ve incelenir."
+        },
+        "missing_requirements": {
+          "title": "Tamamlanması gereken koşullar",
+          "body": "Şimdi taslak yazıp kaydedebilirsiniz. Bir paylaşımı incelemeye göndermek için aşağıdakileri tamamlayın."
+        },
+        "pending_review": {
+          "title": "Profil inceleme bekliyor",
+          "body": "İşletme profiliniz platform incelemesini bekliyor. Şimdi taslak yazıp kaydedebilirsiniz; profil yayınlanınca gönderme açılır."
+        },
+        "restricted": {
+          "title": "Yayınlama kısıtlandı",
+          "body": "Bu işletme için yayınlama kısıtlandı. Paylaşım geçmişiniz okunabilir kalır. Sonraki adımları görmek için bildirimlerinizi açın.",
+          "next": "Moderasyon bildirimlerini aç"
+        },
+        "unavailable": {
+          "title": "Yayınlama kullanılamıyor",
+          "body": "Topluluk yayınlama şu anki politikaya göre kullanılamıyor. Taslaklarınız ve geçmişiniz okunabilir kalır."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Sonra yapabilecekleriniz",
+        "viewPost": "Paylaşımı görüntüle",
+        "trackLabel": "İtiraz ilerlemesi",
+        "stepDecision": "Karar",
+        "stepAppeal": "İtiraz alındı",
+        "stepFinal": "Nihai karar",
+        "next": {
+          "revision_rejected": "Paylaşımı gösterilen kurala uyacak şekilde düzenleyin ve yeniden gönderin. Reddedilen sürüm asla yayınlanmaz.",
+          "post_removed": "Gösterilen kuralı okuyun ve ona uyan yeni bir paylaşım hazırlayın. Karara katılmıyorsanız itiraz süresi açıkken itiraz edebilirsiniz.",
+          "post_removed_after_report": "Gösterilen kuralı okuyun ve ona uyan yeni bir paylaşım hazırlayın. Karara katılmıyorsanız itiraz süresi açıkken itiraz edebilirsiniz.",
+          "level_1": "Paylaşımlarınız yayınlanmadan önce bir kişi tarafından incelenir. Paylaşımlarınızın onaylanabilmesi için Topluluk Standartlarına uyun.",
+          "level_2": "İşletmeniz için yayınlama askıya alındı, bu nedenle yeni paylaşım yayınlanamaz. İtiraz süresi açıksa itiraz edebilirsiniz. Kısıtlama yalnızca platform kararıyla kaldırılır, asla otomatik olarak değil.",
+          "appeal_upheld": "İlk karar geçerliliğini korur ve itiraz kapanır. Yeni paylaşımları gösterilen kurala uygun hazırlayın.",
+          "appeal_overturned": "Karar geri alındı. Herhangi bir işlem gerekmez.",
+          "appeal_overturned_post_restored": "Karar geri alındı ve paylaşım yeniden yayında. Herhangi bir işlem gerekmez.",
+          "appeal_modified": "Karar itirazınızdan sonra değiştirildi. Yukarıdaki güncel kararı okuyun.",
+          "severity_modified": "Karar itirazınızdan sonra değiştirildi. Yukarıdaki güncel kararı okuyun."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Bir kullanma dönemi duyurmak için Topluluk gönderi düzenleyicisini aç",
@@ -3546,6 +3639,19 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Geri bildirim formları",
+      "description": "Sabit soru grupları yayınlayın ve bunları şube QR kodlarına atayın.",
+      "newVersion": "Yeni bir sürüm oluştur",
+      "assign": "{name} için ata",
+      "assigning": "Atanıyor…",
+      "assigned": "Form atandı.",
+      "errors": {
+        "noBusiness": "Önce bir işletme seçin.",
+        "forbidden": "Bu formu atama yetkiniz yok.",
+        "failed": "Form atanamadı. Tekrar deneyin."
+      }
+    },
     "branchQr": {
       "activities": "Şube etkinlikleri",
       "authorizedActivities": "Yetkili şube etkinlikleri",

@@ -3,6 +3,7 @@ import { getCommunityFeed, sanitizeFeedCursor, sanitizeFeedFilter } from '@/lib/
 import { getFollowedHandles } from '@/lib/community-follows';
 import { getNetworkFeedEnabled } from '@/lib/network-status';
 import { getCommunityCapabilities } from '@/lib/community-social';
+import { publicMediaUrl } from '@/lib/public-media';
 import { CommunityFeedView } from './community-feed-view';
 import { ComposerEntry } from './composer-entry';
 
@@ -21,10 +22,17 @@ export default async function CommunityFeedPage({ searchParams }: CommunityFeedP
   const cursor = sanitizeFeedCursor(params.cursor);
   const filter = sanitizeFeedFilter(params.filter);
   const [result, followed, capabilities] = await Promise.all([getCommunityFeed(cursor, filter), getFollowedHandles(), getCommunityCapabilities()]);
+  const logoUrls: Record<string, string> = {};
+  if (result.status === 'ready') {
+    for (const item of result.data.items) {
+      const url = item.contentClass === 'business_post' ? publicMediaUrl(item.businessLogoAssetId) : null;
+      if (url) logoUrls[item.handle] = url;
+    }
+  }
   return (
     <>
       {capabilities.compose !== 'off' && <ComposerEntry />}
-      <CommunityFeedView result={result} cursor={cursor} filter={filter} followed={followed} />
+      <CommunityFeedView result={result} cursor={cursor} filter={filter} followed={followed} logoUrls={logoUrls} />
     </>
   );
 }

@@ -163,3 +163,77 @@ test('6 eligible customer: Feed entry, Create Post with identity, toolbar and pr
   await expect(bare.page.getByTestId('publisher-identity')).toHaveCount(0);
   await bare.ctx.close();
 });
+
+/* ---- MEDIA-FINAL-01E: identity, eligibility, Arabic RTL, mobile (local database only) ---- */
+const sql = (statement: string) => execFileSync('psql', [process.env.DATABASE_URL!, '-Atq', '-c', statement], { encoding: 'utf8' }).trim();
+const bizId = () => sql(`select b.id from businesses b join user_business_roles r on r.business_id=b.id join users u on u.id=r.user_id where u.email='${email('biz')}' limit 1`);
+const setVerification = (on: boolean) => {
+  const id = bizId();
+  sql(`alter table business_verifications disable trigger business_verifications_guard_trg`);
+  try {
+    sql(`delete from business_verifications where business_id='${id}'`);
+    if (on) sql(`insert into business_verifications (business_id, state, verified_at, version) values ('${id}','verified', now(), 1)`);
+  } finally { sql(`alter table business_verifications enable always trigger business_verifications_guard_trg`); }
+};
+
+test('7 business owner: eligibility explained as eligible; initials fallback; no verified badge until the authoritative record confirms it', async ({ browser }) => {
+  const { ctx, page, errors } = await signedIn(browser, 'biz');
+  await page.goto('/dashboard/community/posts'); await collapseDevelopmentBadge(page);
+  await expect(page.getByTestId('eligibility-state')).toHaveAttribute('data-state', 'eligible');
+  await page.getByRole('button', { name: 'New post' }).click();
+  await expect(page.getByTestId('business-avatar').first()).toHaveAttribute('data-fallback', 'true');
+  await expect(page.getByTestId('verified-badge')).toHaveCount(0);
+  await page.screenshot({ path: `${SHOTS}/09-business-eligible-no-badge.png`, fullPage: true });
+  setVerification(true);
+  await page.reload(); await page.getByRole('button', { name: 'New post' }).click();
+  await expect(page.getByTestId('verified-badge').first()).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/10-business-verified-badge.png`, fullPage: true });
+  expect(errors).toEqual([]); await ctx.close();
+});
+
+test('8 customer Feed: the business is identified by name, initials and a public-profile link; the badge follows the verification record and disappears when it is revoked', async ({ browser }) => {
+  const mk = async (viewport: { width: number; height: number }, extra: { name: string; value: string; url: string }[] = []) => {
+    const ctx = await browser.newContext({ viewport, ...(viewport.width < 500 ? { isMobile: true, hasTouch: true } : {}) });
+    await ctx.addCookies([{ name: 'ff_customer_token', value: customerToken, url: 'http://localhost:3000' }, ...extra]);
+    return { ctx, page: await ctx.newPage() };
+  };
+  const { ctx, page } = await mk({ width: 390, height: 844 });
+  await page.goto('/loyalty/dashboard/community/feed'); await collapseDevelopmentBadge(page);
+  const post = page.locator('article', { hasText: `Morning bakes ${tag}` });
+  await expect(post).toBeVisible({ timeout: 45_000 });
+  await expect(post.getByTestId('business-avatar')).toHaveAttribute('data-fallback', 'true');
+  await expect(post.getByTestId('verified-badge')).toBeVisible();
+  await expect(post.getByRole('link', { name: /public profile/i })).toHaveAttribute('href', /^\/b\//);
+  await page.screenshot({ path: `${SHOTS}/11-feed-identity-mobile.png` });
+  setVerification(false);
+  await page.reload();
+  await expect(page.locator('article', { hasText: `Morning bakes ${tag}` }).getByTestId('verified-badge')).toHaveCount(0);
+  // the avatar of the customer is never rendered on the Feed (D3)
+  await expect(page.locator('article img')).toHaveCount(0);
+  await ctx.close();
+  const ar = await mk({ width: 390, height: 844 }, [{ name: 'ff_locale', value: 'ar', url: 'http://localhost:3000' }]);
+  await ar.page.goto('/loyalty/dashboard/community/feed'); await collapseDevelopmentBadge(ar.page);
+  await expect(ar.page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(ar.page.locator('article', { hasText: `Morning bakes ${tag}` })).toBeVisible({ timeout: 45_000 });
+  await expect(ar.page.getByTestId('business-avatar').first()).toBeVisible();
+  expect(await ar.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await ar.page.screenshot({ path: `${SHOTS}/12-feed-arabic-rtl-mobile.png` });
+  await ar.ctx.close();
+});
+
+test('9 business owner: a suspended public profile shows the restricted explanation (no enforcement detail) and the notices route; mobile has no horizontal overflow; a suspended business is denied the dashboard', async ({ browser }) => {
+  const id = bizId();
+  sql(`update business_public_profiles set publication_state='suspended', suspended_at=now(), suspension_reason_code='ACCEPTANCE_FIXTURE', version=version+1 where business_id='${id}'`);
+  try {
+    const { ctx, page, errors } = await signedIn(browser, 'biz', { width: 390, height: 844 });
+    await page.goto('/dashboard/community/posts'); await collapseDevelopmentBadge(page);
+    await expect(page.getByTestId('eligibility-state')).toHaveAttribute('data-state', 'restricted');
+    await expect(page.getByTestId('eligibility-state')).not.toContainText(/score|threshold|risk/i);
+    await expect(page.getByTestId('eligibility-state').getByRole('link').first()).toHaveAttribute('href', '/dashboard/community/notices');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await page.screenshot({ path: `${SHOTS}/13-business-restricted-mobile.png`, fullPage: true });
+    await page.goto('/dashboard/community/notices'); await collapseDevelopmentBadge(page);
+    await expect(page.getByRole('heading').first()).toBeVisible();
+    expect(errors).toEqual([]); await ctx.close();
+  } finally { /* suspension is one-way by design (database guard); this is the last journey on a disposable database */ }
+});

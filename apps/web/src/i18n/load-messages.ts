@@ -1,4 +1,5 @@
-import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { isDraftLocale } from './runtime-locales';
+import { LOCALE_REGISTRY, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 
 /**
  * Namespace files to load for every request (i18n & Multi-Currency Block 2).
@@ -38,7 +39,21 @@ type Messages = Record<string, unknown>;
  * a context module (every matching messages/<locale>/<namespace>.json file
  * gets bundled), not an arbitrary runtime path.
  */
-export async function loadMessages(candidate: string): Promise<Messages> {
+const draftBundles = new Map<string, Promise<Messages>>();
+
+export async function loadMessages(candidate: string, preview = false): Promise<Messages> {
+  if (isDraftLocale(candidate) && (preview || LOCALE_REGISTRY[candidate].available)) {
+    const cached = draftBundles.get(candidate);
+    if (cached) return cached;
+    const pending = Promise.all([import('./draft-messages'), loadMessages('en')])
+      .then(([{ loadDraftMessages }, english]) => loadDraftMessages(candidate, english))
+      .catch((error: unknown) => {
+        draftBundles.delete(candidate);
+        throw error;
+      });
+    draftBundles.set(candidate, pending);
+    return pending;
+  }
   const locale = resolveSupportedLocale(candidate);
   const entries = await Promise.all(
     NAMESPACES.map(async (namespace) => {

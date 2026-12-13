@@ -85,7 +85,7 @@ export async function updateBusinessSettingsAction(
       businessId: business.id,
       body: JSON.stringify({
         name: String(formData.get('name') ?? ''),
-        defaultLocale: String(formData.get('defaultLocale') ?? ''),
+        defaultLocale: formData.has('defaultLocale') ? String(formData.get('defaultLocale')) : undefined,
         defaultCurrency: String(formData.get('defaultCurrency') ?? ''),
         defaultTimezone: String(formData.get('defaultTimezone') ?? ''),
       }),
