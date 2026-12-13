@@ -1,4 +1,6 @@
 import { Hono } from 'hono';
+import { z } from 'zod';
+import { getAccountReportForReview, listOpenAccountReports, reviewAccountReport, reviewAccountReportSchema } from '../loyalty/account-report.service';
 import {
   applyCustomerSanctionSchema,
   MAX_CUSTOMER_SUSPENSION_DAYS,
@@ -123,6 +125,34 @@ platformCustomerRoutes.get('/', requirePlatformRole(['support', 'admin']), async
   } finally {
     c.executionCtx.waitUntil(close());
   }
+});
+
+// LOY-CAM-01DE: report review is independent of platform customer sanctions.
+platformCustomerRoutes.get('/reports/queue', requirePlatformRole(['admin']), async (c) => {
+  if (c.env.LOYALTY_ACCOUNT_REPORTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control', 'private, no-store');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return ok(c, await listOpenAccountReports(db, c.get('userId'))); }
+  finally { c.executionCtx.waitUntil(close()); }
+});
+platformCustomerRoutes.get('/reports/:reportId', requirePlatformRole(['admin']), async (c) => {
+  if (c.env.LOYALTY_ACCOUNT_REPORTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const id = z.uuid().parse(c.req.param('reportId'));
+  c.header('Cache-Control', 'private, no-store');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return ok(c, await getAccountReportForReview(db, id, c.get('userId'))); }
+  finally { c.executionCtx.waitUntil(close()); }
+});
+platformCustomerRoutes.post('/reports/:reportId/review', requirePlatformRole(['admin']), async (c) => {
+  if (c.env.LOYALTY_ACCOUNT_REPORTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const id = z.uuid().parse(c.req.param('reportId'));
+  const body = await parseJsonBody(c.req.raw, reviewAccountReportSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await reviewAccountReport(db, id, c.get('userId'), body);
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, result);
+  } finally { c.executionCtx.waitUntil(close()); }
 });
 
 platformCustomerRoutes.get('/:id', requirePlatformRole(['support', 'admin']), async (c) => {

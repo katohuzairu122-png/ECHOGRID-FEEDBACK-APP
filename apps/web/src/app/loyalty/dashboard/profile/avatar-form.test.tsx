@@ -45,12 +45,13 @@ describe('My profile avatar', () => {
 
     // The alert can render before React finishes the pending transition.
     const retry = await screen.findByRole('button', { name: 'Save avatar' });
-    expect(retry).toBeEnabled();
+    await waitFor(() => expect(retry).toBeEnabled());
     fireEvent.click(retry);
     await waitFor(() => expect(toggle()).toHaveAttribute('aria-expanded', 'false'));
     expect(screen.queryAllByRole('radio')).toHaveLength(0);
     expect(screen.getByRole('status')).toHaveTextContent('Avatar saved.');
     expect(screen.getByRole('img', { name: 'Current avatar: Sun' })).toBeVisible();
+    await waitFor(() => expect(toggle()).toHaveAttribute('aria-disabled', 'false'));
     open();
     expect(screen.getByRole('radio', { name: 'Sun' })).toBeChecked();
   });

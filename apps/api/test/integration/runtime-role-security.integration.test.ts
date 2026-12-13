@@ -106,6 +106,7 @@ describe.skipIf(!databaseUrl)('R8-G non-owner application runtime role (real Pos
       };
       expect(await held('audit_log')).toEqual(['INSERT', 'SELECT']);
       expect(await held('onboarding_erasure_operations')).toEqual([]);
+      expect(await held('loyalty_account_reports')).toEqual([]);
       expect(await held('customer_onboarding_events')).toEqual(expect.not.arrayContaining(['UPDATE', 'DELETE']));
       for (const t of Object.keys(manifest.tables)) expect(await held(t), t).toEqual(expect.not.arrayContaining(['TRUNCATE', 'REFERENCES', 'TRIGGER']));
     });

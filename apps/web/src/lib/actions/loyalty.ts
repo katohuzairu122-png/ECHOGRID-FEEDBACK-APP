@@ -42,6 +42,7 @@ export async function recordPurchaseAction(
   }
 
   revalidatePath(LOYALTY_PATH);
+  revalidatePath(`${LOYALTY_PATH}/accounts/${accountId}`);
   return { success: true };
 }
 
@@ -67,6 +68,7 @@ export async function adjustPointsAction(
   }
 
   revalidatePath(LOYALTY_PATH);
+  revalidatePath(`${LOYALTY_PATH}/accounts/${accountId}`);
   return { success: true };
 }
 

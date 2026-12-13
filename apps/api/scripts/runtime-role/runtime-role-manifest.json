@@ -775,6 +775,11 @@
       "verbs": [],
       "reason": "privacy-operator only (0086); the application runtime must never read or write the privacy workflow, holds or retention registry"
     },
+    "loyalty_account_reports": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "LOY-CAM-01DE report evidence stays inaccessible to the application runtime pending the separate authorization and grant review; reporting remains disabled."
+    },
     "loyalty_accounts": {
       "class": "RUNTIME",
       "verbs": ["INSERT", "SELECT", "UPDATE"],

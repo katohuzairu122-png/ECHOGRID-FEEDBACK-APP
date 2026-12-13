@@ -30,6 +30,8 @@ import { LoyaltyAccountService } from './loyalty-account.service';
 import { listTemplates } from './templates/programme-templates';
 import { LoyaltyTierService } from './loyalty-tier.service';
 import { LoyaltyRewardService } from './loyalty-reward.service';
+import { accountReportSchema, listAccountReports, submitAccountReport } from './account-report.service';
+import { businessAccountRewards } from './customer-reward-wallet.service';
 import { LoyaltyRedemptionService } from './loyalty-redemption.service';
 import { NotificationService } from '../notifications/notification.service';
 import { syncRewardNotifications } from './reward-notifications.service';
@@ -161,6 +163,65 @@ loyaltyRoutes.get('/accounts/:id', requirePermission('loyalty:accounts:view'), r
     const account = await new LoyaltyAccountService(db).getAccount(c.req.param('id'), c.get('businessId'));
     return ok(c, account);
   });
+});
+
+// LOY-CAM-01A: account management is business-wide, never a cashier lookup.
+loyaltyRoutes.get('/accounts/:id/workspace', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const id = z.uuid().safeParse(c.req.param('id'));
+  if (!id.success) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, async (db) => {
+    const businessId = c.get('businessId');
+    const account = await new LoyaltyAccountService(db).getAccount(id.data, businessId);
+    const repos = createRepositories(db);
+    const membership = await repos.customerMemberships.findByCustomerAndBusiness(account.customerId, businessId);
+    if (!membership) throw new AppError('Membership not found.', 404, 'CUSTOMER_MEMBERSHIP_NOT_FOUND');
+    if (account.membershipId && account.membershipId !== membership.id) {
+      throw new AppError('Loyalty membership mapping is inconsistent.', 409, 'MEMBERSHIP_MAPPING_CONFLICT');
+    }
+    const customer = await repos.customers.findById(account.customerId);
+    return ok(c, {
+      account: { id: account.id, businessId: account.businessId, customerId: account.customerId,
+        points: account.points, visitCount: account.visitCount, lastVisitAt: account.lastVisitAt,
+        status: account.status },
+      membershipStatus: membership.status,
+      // Existing lifecycle timestamps, not a complete transition/audit log.
+      membershipDates: {
+        joined: membership.joinedAt.toISOString(),
+        left: membership.leftAt?.toISOString() ?? null,
+        suspended: membership.suspendedAt?.toISOString() ?? null,
+        business_exited: membership.businessExitedAt?.toISOString() ?? null,
+        closed: membership.closedAt?.toISOString() ?? null,
+      },
+      customerName: customer?.fullName ?? null,
+    });
+  });
+});
+
+// LOY-CAM-01B: read-only reward preview, no reservation or redemption credential.
+loyaltyRoutes.get('/accounts/:id/rewards', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const id = z.uuid().safeParse(c.req.param('id'));
+  if (!id.success) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, async (db) => ok(c, await businessAccountRewards(db, c.get('businessId'), id.data, redemptionSchedulingEnabled(c.env))));
+});
+
+// LOY-CAM-01DE: an allegation is not a sanction. No global identity or loyalty balance changes.
+loyaltyRoutes.get('/accounts/:id/reports', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  if (c.env.LOYALTY_ACCOUNT_REPORTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+  if (c.get('impersonatedBy') || c.get('cashier')) throw new AppError('Not permitted.', 403, 'PERMISSION_DENIED');
+  const id = z.uuid().parse(c.req.param('id'));
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await listAccountReports(db, c.get('businessId'), id)));
+});
+loyaltyRoutes.post('/accounts/:id/reports', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  if (c.env.LOYALTY_ACCOUNT_REPORTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+  if (c.get('impersonatedBy') || c.get('cashier')) throw new AppError('Not permitted.', 403, 'PERMISSION_DENIED');
+  const id = z.uuid().parse(c.req.param('id'));
+  const body = await parseJsonBody(c.req.raw, accountReportSchema);
+  const result = await withDb(c, (db) => submitAccountReport(db, { ...body, businessId: c.get('businessId'), accountId: id, actorId: c.get('userId') }));
+  c.set('auditAlreadyRecorded', true);
+  return ok(c, result);
 });
 
 loyaltyRoutes.get('/accounts/:id/transactions', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {

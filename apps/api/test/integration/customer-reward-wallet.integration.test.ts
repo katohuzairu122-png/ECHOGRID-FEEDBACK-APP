@@ -10,6 +10,8 @@ import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
 import { buildDb } from '../../src/db/client';
 import { errorHandler } from '../../src/lib/error-handler';
 import { loyaltyCustomerRoutes } from '../../src/loyalty/loyalty-customer.routes';
+import { submitAccountReport, reviewAccountReport, listAccountReports, getAccountReportForReview } from '../../src/loyalty/account-report.service';
+import { businessAccountRewards } from '../../src/loyalty/customer-reward-wallet.service';
 import { LoyaltyRedemptionService } from '../../src/loyalty/loyalty-redemption.service';
 import { redeemAccountEntitlement } from '../../src/loyalty/programs/entitlement.service';
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
@@ -230,6 +232,85 @@ describe.skipIf(!DATABASE_URL)('customer reward wallet (real HTTP and PostgreSQL
       await client.query(`update business_customer_memberships set status='active' where id=$1`, [memberA]);
       await client.query(`update businesses set status='active' where id=$1`, [businessB]);
     }
+  });
+
+  it('business account reward preview reuses eligibility without leaking foreign accounts or redemption codes', async () => {
+    const db = buildDb(client);
+    const preview = await businessAccountRewards(db, businessA, accountA);
+    expect(preview).toMatchObject({ businessId: businessA, accountId: accountA, canRedeem: true });
+    expect(preview.offers).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'At threshold', state: 'ready' }),
+      expect.objectContaining({ name: 'Proof applies', state: 'affordable' }),
+      expect.objectContaining({ name: 'Not enough', state: 'locked' }),
+    ]));
+    expect(preview.records).toEqual(expect.arrayContaining([
+      expect.objectContaining({ source: 'programme', state: 'available' }),
+      expect.objectContaining({ source: 'coupon', state: 'issued' }),
+    ]));
+    expect(JSON.stringify(preview)).not.toContain('Foreign shop');
+    expect(JSON.stringify(preview)).not.toContain(couponCode);
+    expect(JSON.stringify(preview)).not.toContain(earnedId);
+    await expect(businessAccountRewards(db, businessA, accountB)).rejects.toMatchObject({ status: 404 });
+    await expect(businessAccountRewards(db, businessB, accountA)).rejects.toMatchObject({ status: 404 });
+    expect((await repos.loyaltyAccounts.findById(accountA, businessA))?.points).toBe(40);
+  });
+
+  it('business account preview refuses readiness for suspended membership', async () => {
+    await client.query(`update business_customer_memberships set status='suspended' where id=$1`, [memberA]);
+    try {
+      const preview = await businessAccountRewards(buildDb(client), businessA, accountA);
+      expect(preview.canRedeem).toBe(false);
+      expect(preview.offers.some((r) => r.state === 'ready')).toBe(false);
+      expect(preview.records.some((r) => r.canVisit)).toBe(false);
+    } finally {
+      await client.query(`update business_customer_memberships set status='active' where id=$1`, [memberA]);
+    }
+  });
+
+  it('refuses earned reward handover for every inactive membership without consuming the reward', async () => {
+    const db = buildDb(client);
+    for (const status of ['pending', 'left', 'suspended', 'business_exited', 'closed']) {
+      await client.query('update business_customer_memberships set status=$1 where id=$2', [status, memberA]);
+      try {
+        await expect(redeemAccountEntitlement(db, {
+          businessId: businessA, accountId: accountA, entitlementId: earnedId, redeemedBy: ownerId, branchId: branchA,
+        })).rejects.toMatchObject({
+          code: status === 'left' ? 'MEMBERSHIP_REQUIRED' : status === 'suspended' ? 'MEMBERSHIP_SUSPENDED' : 'MEMBERSHIP_UNAVAILABLE',
+        });
+        expect((await client.query('select status from loyalty_program_entitlements where id=$1', [earnedId])).rows[0]?.status).toBe('available');
+        expect((await repos.loyaltyAccounts.findById(accountA, businessA))?.points).toBe(40);
+      } finally {
+        await client.query("update business_customer_memberships set status='active' where id=$1", [memberA]);
+      }
+    }
+  });
+
+  it('scopes report intake, evidence and review; preserves membership and value', async () => {
+    const db = buildDb(client);
+    const requestId = randomUUID();
+    const body = { requestId, reasonCode: 'fraud_or_scam' as const, reason: 'Synthetic test report', actorId: ownerId, businessId: businessA, accountId: accountA };
+    const reviewerId = (await repos.users.create({ email: `${tag}-report-review@example.test`, passwordHash: 'fixture-only', fullName: 'Test reviewer', status: 'active' })).id;
+    await expect(submitAccountReport(db, { ...body, accountId: accountB })).rejects.toMatchObject({ status: 404 });
+    await expect(submitAccountReport(db, { ...body, purchaseEventId: randomUUID() })).rejects.toMatchObject({ status: 404 });
+    await expect(submitAccountReport(db, { ...body, actorId: reviewerId })).rejects.toMatchObject({ status: 403 });
+    const report = await submitAccountReport(db, body);
+    expect(report.status).toBe('open');
+    expect(await submitAccountReport(db, body)).toEqual(report);
+    await expect(submitAccountReport(db, { ...body, reason: 'Changed' })).rejects.toMatchObject({ status: 409 });
+    expect(await listAccountReports(db, businessA, accountA)).toEqual([expect.objectContaining({ id: report.id, status: 'open' })]);
+    await expect(listAccountReports(db, businessB, accountA)).rejects.toMatchObject({ status: 404 });
+    await expect(getAccountReportForReview(db, report.id, ownerId)).rejects.toMatchObject({ status: 404 });
+    expect(await getAccountReportForReview(db, report.id, reviewerId)).toMatchObject({ id: report.id, reason: body.reason });
+    await expect(reviewAccountReport(db, report.id, ownerId, { outcome: 'reviewed', reason: 'Conflict' })).rejects.toMatchObject({ status: 409 });
+    expect(await reviewAccountReport(db, report.id, reviewerId, { outcome: 'dismissed', reason: 'Synthetic review' })).toEqual({ id: report.id, status: 'dismissed' });
+    await expect(reviewAccountReport(db, report.id, reviewerId, { outcome: 'reviewed', reason: 'Duplicate' })).rejects.toMatchObject({ status: 409 });
+    expect(await listAccountReports(db, businessA, accountA)).toEqual([expect.objectContaining({ id: report.id, status: 'dismissed' })]);
+    expect((await repos.customerMemberships.findByCustomerAndBusiness(customerId, businessA))?.status).toBe('active');
+    expect((await repos.loyaltyAccounts.findById(accountA, businessA))?.points).toBe(40);
+    const audit = (await client.query('select action,metadata from audit_log where entity_id=$1 order by created_at', [report.id])).rows;
+    expect(audit.map(row => row.action)).toEqual(['loyalty.account_report_submitted', 'loyalty.account_report_viewed', 'loyalty.account_report_reviewed']);
+    expect(JSON.stringify(audit)).not.toContain(body.reason);
+    await expect(client.query("update loyalty_account_reports set reason='rewrite' where id=$1", [report.id])).rejects.toThrow();
   });
 
   it('keeps the existing single-use cashier guard with independent connections and shows confirmation afterward', async () => {
