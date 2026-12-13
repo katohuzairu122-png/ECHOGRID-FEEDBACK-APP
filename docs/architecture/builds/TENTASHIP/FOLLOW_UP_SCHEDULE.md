@@ -8,6 +8,16 @@ Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
 Owner supplied the BRANCH-PRO-01 brief on 2026-12-12 and authorized implementation via “Implement both.” First independent slice: professional tenant branch directory and detail, explicit branch location/status, staged creation review, scope-safe team and cashier summaries, branch reporting and existing QR/settings controls. [Authoritative implementation scope and outstanding work](BRANCH-PRO-01_WORKSPACE.md). No merge, deploy, shared migration or feature activation.
 
+## BRANCH-PRO-03 — Branch access details and cashier credential management (Owner directive 2026-12-13; development and testing only)
+
+Persistent, owner-accessible Access Details on every authorized branch card and the branch workspace: the existing business access code and the cashier usernames assigned to that branch, masked by default with Show, Hide and Copy, fetched only after the section is opened (never in the initial page payload), plus Set new password. It reuses the existing `/cashier-accounts` API unchanged (`cashier:manage`, business-wide access, the 5-minute administrator password proof, audit without secrets, session revocation on reset); no branch-level shared credential exists or was invented, and no password is stored in recoverable form or returned. Replacing a password keeps the account, its branch assignments and its history. Dependency note: no BRANCH-PRO-02 work is present on main; this block builds on BRANCH-PRO-01 and CASHIER-AUTH-02. No migration, no runtime-role change. Nothing merged, deployed or migrated on a shared database.
+
+| Id | Item | Status |
+| --- | --- | --- |
+| BRANCH-PRO-03-A | `AccessDetails` component on the branch card and workspace, shown only with `cashier:manage`; web server actions forward to the existing API; en, fr, es, ar and the 12 offline drafts | implemented, tested (unit, local) |
+| BRANCH-PRO-03-B | Authorization and tenant isolation, reauthentication, audit without secrets: covered by the existing managed-cashier integration suite; new test that a replacement keeps the account, assignments and history | implemented, tested (PostgreSQL integration, local) |
+| BRANCH-PRO-03-C | Browser acceptance (owner journey, Show/Hide/Copy, set password, cashier signs in with the new password, Arabic RTL, mobile) | see release record |
+
 ## B2B-REL-04 — Commercial migration and RBAC release validation
 
 Owner directive, 2026-12-08. Validate commercial upgrades in order through Drizzle, test authorization and entitlements, and keep deployment and merge under Owner control. Disposable Neon child `br-still-cloud-ata71git` of `br-blue-paper-atrcoge1` in project `divine-voice-54333763` reported its own branch ID in PostgreSQL. Ledger baseline 150 entries. RBAC-FIX-02 tested there twice: three permissions and eighteen grants added on the first execution, zero on the second. Synthetic exclusion-matrix and sequential disposable PostgreSQL CI gates implemented. The Owner completed the sequential Drizzle rehearsal on the disposable child. Read-only verification confirmed 153 ledger entries through 0152 (timestamp 1796551661301), six commercial/inquiry tables and both inquiry reference columns. Commercial functional and security regressions passed in hosted CI. Merge and deployment remain Owner-controlled.

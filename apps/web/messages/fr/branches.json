@@ -171,6 +171,45 @@
     "setInactive": "Marquer comme inactif",
     "setActive": "Marquer comme actif",
     "changingStatus": "Mise à jour du statut…",
-    "statusError": "Impossible de modifier le statut de l’établissement."
+    "statusError": "Impossible de modifier le statut de l’établissement.",
+    "access": {
+      "title": "Détails d'accès",
+      "loading": "Chargement des détails d'accès…",
+      "loadFailed": "Les détails d'accès n'ont pas pu être chargés. Réessayez.",
+      "forbidden": "Vous n'avez pas l'autorisation de voir les détails d'accès.",
+      "intro": "Les caissiers se connectent avec le code d'accès de l'entreprise, leur nom d'utilisateur et leur propre mot de passe. Les valeurs restent masquées jusqu'à ce que vous choisissiez Afficher.",
+      "businessCode": "Code d'accès de l'entreprise",
+      "noCode": "Aucun code d'accès n'a encore été émis. Il est créé avec le premier compte de caissier.",
+      "username": "Nom d'utilisateur",
+      "cashiers": "Caissiers de cette succursale",
+      "noCashiers": "Aucun compte de caissier n'est affecté à cette succursale.",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "copy": "Copier",
+      "copied": "Copié",
+      "setPassword": "Définir un nouveau mot de passe",
+      "setPasswordFor": "Définir un nouveau mot de passe pour {name}",
+      "ownerPassword": "Votre mot de passe",
+      "newPassword": "Nouveau mot de passe du caissier",
+      "passwordHint": "8 à 128 caractères. Transmettez-le vous-même au caissier ; il ne pourra plus être affiché.",
+      "save": "Enregistrer le mot de passe",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "passwordChanged": "Le mot de passe de {name} a été modifié. Ses autres connexions ont été fermées ; le compte et l'accès à la succursale sont inchangés.",
+      "noRecovery": "Les mots de passe ne sont jamais conservés sous une forme lisible et ne peuvent donc pas être affichés. Définissez-en un nouveau si un caissier oublie le sien.",
+      "status": {
+        "disabled": "Désactivé",
+        "revoked": "Révoqué",
+        "active": "Actif"
+      },
+      "errors": {
+        "generic": "Le mot de passe n'a pas pu être modifié.",
+        "CASHIER_PASSWORD_INVALID": "Utilisez 8 à 128 caractères différents du nom d'utilisateur.",
+        "CASHIER_ACCOUNT_STATE_CONFLICT": "Seul un compte actif peut voir son mot de passe modifié.",
+        "CASHIER_ACCOUNT_NOT_FOUND": "Ce compte de caissier n'existe plus.",
+        "INVALID_CREDENTIALS": "Votre mot de passe est incorrect.",
+        "PERMISSION_DENIED": "Vous n'avez pas l'autorisation d'effectuer cette action."
+      }
+    }
   }
 }
