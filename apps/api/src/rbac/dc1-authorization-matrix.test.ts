@@ -255,6 +255,12 @@ const ROUTES: Route[] = [
     allowedFor: 'accounts',
   },
   {
+    label: 'account workspace',
+    method: 'GET',
+    path: '/loyalty/accounts/6f0f1c5e-0000-4000-8000-000000000002/workspace',
+    allowedFor: 'accounts',
+  },
+  {
     label: 'account history',
     method: 'GET',
     path: '/loyalty/accounts/acct-1/transactions',
@@ -674,7 +680,7 @@ describe('tenant, branch, session and failure behaviour', () => {
     mocks.membership.mockResolvedValue([{ branchId: 'branch-a' }]);
     mocks.permissions.mockResolvedValue(new Set(personas.Manager));
     for (const label of [
-      'account directory', 'manual adjustment', 'tiers read',
+      'account directory', 'account workspace', 'manual adjustment', 'tiers read',
       'redemption schedule read', 'redemption schedule preview', 'redemption schedule save',
     ]) {
       const r = ROUTES.find((x) => x.label === label)!;
@@ -726,6 +732,8 @@ describe('no customer-directory or enumeration route exists', () => {
         // LPC-05: one account's earned rewards, reached by an account id the cashier already holds (scan/lookup); not an enumeration.
         '/accounts/:id/entitlements',
         '/accounts/:id/transactions',
+        // LOY-CAM-01A: Owner-authorized, single account read; business-wide accounts:view, never cashier enumeration.
+        '/accounts/:id/workspace',
         // LOYALTY-PROGRAMME-COMPLETION: the business's OWN programme configuration (no customer data). Reviewed: loyalty:view plus business-wide access.
         '/programmes',
         '/programmes/:id',
