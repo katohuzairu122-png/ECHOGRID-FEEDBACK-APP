@@ -10,6 +10,7 @@ import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
 import { buildDb } from '../../src/db/client';
 import { errorHandler } from '../../src/lib/error-handler';
 import { loyaltyCustomerRoutes } from '../../src/loyalty/loyalty-customer.routes';
+import { businessAccountRewards } from '../../src/loyalty/customer-reward-wallet.service';
 import { LoyaltyRedemptionService } from '../../src/loyalty/loyalty-redemption.service';
 import { redeemAccountEntitlement } from '../../src/loyalty/programs/entitlement.service';
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
@@ -229,6 +230,39 @@ describe.skipIf(!DATABASE_URL)('customer reward wallet (real HTTP and PostgreSQL
     } finally {
       await client.query(`update business_customer_memberships set status='active' where id=$1`, [memberA]);
       await client.query(`update businesses set status='active' where id=$1`, [businessB]);
+    }
+  });
+
+  it('business account reward preview reuses eligibility without leaking foreign accounts or redemption codes', async () => {
+    const db = buildDb(client);
+    const preview = await businessAccountRewards(db, businessA, accountA);
+    expect(preview).toMatchObject({ businessId: businessA, accountId: accountA, canRedeem: true });
+    expect(preview.offers).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'At threshold', state: 'ready' }),
+      expect.objectContaining({ name: 'Proof applies', state: 'affordable' }),
+      expect.objectContaining({ name: 'Not enough', state: 'locked' }),
+    ]));
+    expect(preview.records).toEqual(expect.arrayContaining([
+      expect.objectContaining({ source: 'programme', state: 'available' }),
+      expect.objectContaining({ source: 'coupon', state: 'issued' }),
+    ]));
+    expect(JSON.stringify(preview)).not.toContain('Foreign shop');
+    expect(JSON.stringify(preview)).not.toContain(couponCode);
+    expect(JSON.stringify(preview)).not.toContain(earnedId);
+    await expect(businessAccountRewards(db, businessA, accountB)).rejects.toMatchObject({ status: 404 });
+    await expect(businessAccountRewards(db, businessB, accountA)).rejects.toMatchObject({ status: 404 });
+    expect((await repos.loyaltyAccounts.findById(accountA, businessA))?.points).toBe(40);
+  });
+
+  it('business account preview refuses readiness for suspended membership', async () => {
+    await client.query(`update business_customer_memberships set status='suspended' where id=$1`, [memberA]);
+    try {
+      const preview = await businessAccountRewards(buildDb(client), businessA, accountA);
+      expect(preview.canRedeem).toBe(false);
+      expect(preview.offers.some((r) => r.state === 'ready')).toBe(false);
+      expect(preview.records.some((r) => r.canVisit)).toBe(false);
+    } finally {
+      await client.query(`update business_customer_memberships set status='active' where id=$1`, [memberA]);
     }
   });
 
