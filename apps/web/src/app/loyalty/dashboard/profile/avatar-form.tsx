@@ -71,6 +71,7 @@ export function GlobalAvatarForm({
             size="sm"
             className="mt-2"
             aria-expanded={open}
+            aria-disabled={pending}
             aria-controls={pickerId}
             onClick={() => {
               if (pending) return;
