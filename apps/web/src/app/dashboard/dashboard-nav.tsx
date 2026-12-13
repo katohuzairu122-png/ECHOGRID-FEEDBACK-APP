@@ -84,9 +84,9 @@ export async function DashboardNav({ platformConsole = false, businessName }: { 
           });
 
   const groups: WorkspaceNavGroup[] = [
+    { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
     { id: 'business', label: t('overview.workspace'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settings/team'] },
     { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty/scan', '/dashboard/loyalty', '/dashboard/settlements'] },
-    { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
     { id: 'insights', label: t('overview.trend'), hrefs: ['/dashboard/feedback', '/dashboard/analytics', '/dashboard/surveys'] },
     { id: 'settings', label: t('nav.settings'), hrefs: ['/dashboard/settings', '/dashboard/billing', '/platform', '/support'] },
   ];
