@@ -204,14 +204,39 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.post('/posts/:handle/media', needs('network:author'), async c => {
     if (!officialMediaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
     const h = await open(c);
-    try { c.header('Cache-Control', 'private, no-store'); return ok(c, await new OfficialAttachmentService(h.db,c.env).attach(handleOf(c), c.get('userId') as string,c.get('platformRole'),c.req.raw), 201); }
+    try {
+      c.header('Cache-Control', 'private, no-store');
+      const result = await new OfficialAttachmentService(h.db,c.env).attach(handleOf(c), c.get('userId') as string,c.get('platformRole'),c.req.raw);
+      c.set('auditMetadata',{action:'network.official_media_stored',entityType:'network_official_attachment',entityId:result.id,details:{contentType:result.contentType,byteSize:result.byteSize,durationMs:result.durationMs}});
+      return ok(c,result,201);
+    }
     finally { h.release(); }
   });
   routes.delete('/posts/:handle/media', needs('network:author'), async c => {
     if (c.env.NETWORK_OFFICIAL_ATTACHMENTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
     const h = await open(c);
-    try { return ok(c, await new OfficialAttachmentService(h.db,c.env).detach(handleOf(c),c.get('userId') as string,c.get('platformRole'))); }
+    try {
+      const result=await new OfficialAttachmentService(h.db,c.env).detach(handleOf(c),c.get('userId') as string,c.get('platformRole'));
+      c.set('auditMetadata',{action:'network.official_media_detached',entityType:'network_official_attachment',details:{postHandle:handleOf(c)}});
+      return ok(c,result);
+    }
     finally { h.release(); }
+  });
+  // Measurement only, not an entitlement or a deletion policy. No identities or object keys exposed.
+  routes.get('/media/usage', needs('network:view_publication_audit'), async c => {
+    if (!officialMediaEnabled(c.env)) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try {
+      c.header('Cache-Control','private, no-store');
+      const result=await h.db.execute(sql`select count(*)::int as reservations,
+        count(*) filter(where stored_at is not null)::int as stored,
+        count(*) filter(where detached_at is not null)::int as detached,
+        count(*) filter(where stored_at is null and detached_at is null)::int as pending,
+        coalesce(sum(byte_size),0)::text as reserved_bytes,
+        coalesce(sum(byte_size) filter(where stored_at is not null),0)::text as stored_bytes
+        from network_official_attachments`);
+      return ok(c,result.rows[0]);
+    } finally {h.release();}
   });
   routes.get('/media/:id/preview', needs('network:moderate'), async c => {
     const id = z.string().uuid().safeParse(c.req.param('id'));

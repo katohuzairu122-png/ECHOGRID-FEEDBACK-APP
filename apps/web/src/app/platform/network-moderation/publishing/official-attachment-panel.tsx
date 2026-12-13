@@ -25,16 +25,17 @@ export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refre
   },[handle,path,refreshKey]);
   async function change(method:'POST'|'DELETE') {
     if(busy||!editable||(!file&&method==='POST'))return;
+    if(method==='POST'&&file&&(!['image/jpeg','image/png','image/webp','video/mp4'].includes(file.type)||file.size<1||file.size>(file.type==='video/mp4'?5:3)*1024*1024)){setMessage('Choose a supported file within 3 MiB (image) or 5 MiB (video).');return;}
     setBusy(true);setMessage('');
     try{
       const r=await fetch(path,{method,...(method==='POST'&&file?{body:file,headers:{'Content-Type':file.type}}:{}),signal:AbortSignal.timeout(70000)});
-      if(!r.ok)throw new Error('refused');
       const j=await r.json();
+      if(!r.ok)throw new Error(typeof j.error==='string'?j.error:'The change could not be confirmed.');
       setAttachment(method==='DELETE'?null:j.result);
       setFile(null);
       setMessage(method==='DELETE'?'Attachment removed from this draft.':'Media screened and stored on the saved draft. It is not published.');
-    }catch{
-      setMessage('The change could not be confirmed. Refresh the draft to check its status.');
+    }catch(error){
+      setMessage(error instanceof Error&&error.message.length<=220?error.message:'The change could not be confirmed. Refresh the draft to check its status.');
       const r=await fetch(path,{cache:'no-store'}).catch(()=>null);
       if(r?.ok){const j=await r.json().catch(()=>null);if(j)setAttachment(j.result);}
     }finally{setBusy(false);}

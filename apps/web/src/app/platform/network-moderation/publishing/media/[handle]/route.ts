@@ -51,9 +51,9 @@ export async function POST(request: Request, {params}: {params:Promise<{handle:s
     return reply({ result });
   } catch (error) {
     if (error instanceof ApiError && [401, 403, 404, 409, 413, 415, 422].includes(error.status)) {
-      return reply({ error: error.status === 422 ? 'The media failed validation. Choose a supported file; MP4 clips must be ten seconds or shorter.' : 'Media attachment was refused; check draft status or storage allowance.' }, error.status);
+      return reply({ error: error.code === 'MEDIA_SCREENING_NOT_PASSED' ? 'Media did not pass screening. It was not attached. Choose another file or contact moderation.' : error.code === 'MEDIA_QUOTA_REACHED' ? 'The configured storage allowance is exhausted.' : error.status === 422 ? 'The media failed validation. Choose a supported file; MP4 clips must be ten seconds or shorter.' : 'Media attachment was refused; check draft status or storage allowance.' }, error.status);
     }
-    return reply({ error: 'Media checking could not be confirmed.' }, 503);
+    return reply({ error: 'Processing or storage could not be confirmed. No unverified media can be published.' }, 503);
   }
 }
 
