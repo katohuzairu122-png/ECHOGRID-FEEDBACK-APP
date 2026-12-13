@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  followAction, blockAction, createPostAction, likeAction, commentAction, reportAction, deleteCommentAction, withdrawPostAction, reshareAction, markReadAction, setNotificationPreferenceAction, shareJourneyAction, saveProfileAction,
+  followAction, blockAction, createPostAction, likeAction, commentAction, reportAction, deleteCommentAction, withdrawPostAction, reshareAction, markReadAction, setNotificationPreferenceAction, shareJourneyAction, saveProfileAction, replacePostImageAction, removePostImageAction,
 } from './community-social';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { ApiError } from '@/lib/api-error';
@@ -63,6 +63,22 @@ describe('social Server Actions never trust the client', () => {
     expect(fetcher.mock.calls[0]![0]).toBe('/community/posts');
     expect(fetcher.mock.calls[1]![0]).toBe(`/community/media/posts/${HANDLE}`);
     expect(fetcher.mock.calls[1]![1]?.method).toBe('PUT');
+  });
+
+  it('recovers a failed picture on the same existing post without creating a second post', async () => {
+    const f = form({ handle: HANDLE });
+    const picture = new File([new Uint8Array([1, 2, 3])], 'a.png', { type: 'image/png' });
+    Object.defineProperty(picture, 'arrayBuffer', { value: async () => new ArrayBuffer(3) });
+    f.set('image', picture);
+    fetcher.mockResolvedValue(undefined);
+    expect(await replacePostImageAction({}, f)).toEqual({ ok: true });
+    expect(fetcher.mock.calls[0]![0]).toBe(`/community/media/posts/${HANDLE}`);
+    expect(fetcher.mock.calls[0]![1]?.method).toBe('PUT');
+    expect(await removePostImageAction({}, form({ handle: HANDLE }))).toEqual({ ok: true });
+    expect(fetcher.mock.calls[1]![0]).toBe(`/community/media/posts/${HANDLE}`);
+    expect(fetcher.mock.calls[1]![1]?.method).toBe('DELETE');
+    expect(await removePostImageAction({}, form({ handle: HANDLE, customerId: ID }))).toEqual({ error: 'invalid' });
+    expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
   it('refuses a non-image or oversized picture without creating the post', async () => {
