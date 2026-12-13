@@ -141,4 +141,4 @@ These decisions are not silently approved by registering this plan. Start GOV-EN
 
 ## 11. Current status
 
-Development plan drafted 2026-12-13. All GOV-ENG-01 through GOV-ENG-14 runtime implementation remains pending under this new programme. Existing related functionality is not erased or reclassified as unimplemented. No code, migration, provider configuration, production deployment, feature activation or constitutional publication is authorized by this document.
+Development plan drafted 2026-12-13. GOV-ENG-01 constitutional draft and GOV-ENG-02 offline registry first slice are prepared; tests and CI pending. See [constitution](GOV_ENG_01_CONSTITUTION_V0_1.md) and [technical access runbook](GOV_ENG_02_TECHNICAL_ACCESS_RUNBOOK.md). GOV-ENG-03–14 runtime implementation remains pending. No new runtime authorization is granted. Existing related functionality is not erased or reclassified as unimplemented. No code, migration, provider configuration, production deployment, feature activation or constitutional publication is authorized by this document.

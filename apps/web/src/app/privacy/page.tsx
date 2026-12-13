@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { redirectToPublishedLegalDocument } from '@/lib/legal/legacy-legal-route';
 import { LEGAL_CONTACT_EMAIL, LegalPage } from '@/components/legal/legal-page';
 
 export const metadata: Metadata = { title: 'Privacy Policy' };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  await redirectToPublishedLegalDocument('privacy-policy');
   return (
     <LegalPage title="Privacy Policy">
       <section>
