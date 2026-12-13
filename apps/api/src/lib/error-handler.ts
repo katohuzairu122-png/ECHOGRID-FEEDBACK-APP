@@ -20,7 +20,8 @@ export const errorHandler: ErrorHandler<{ Bindings: Bindings }> = (err, c) => {
     );
   }
 
-  console.error('Unhandled error:', err);
+  // GOV-ENG-07 emits a correlated, redacted failure event in root middleware.
+  if (c.env?.GOV_ENG_TRACE_ENABLED !== 'true') console.error('Unhandled error:', err);
   return c.json(
     { success: false, error: { code: 'INTERNAL_ERROR', message: 'Something went wrong.' } },
     500,

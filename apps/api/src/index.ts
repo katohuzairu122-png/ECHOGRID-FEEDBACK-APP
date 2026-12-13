@@ -8,6 +8,8 @@ import { isPlatformJob } from './queue/platform-job-validation';
 import { handleDeadLetterBatch } from './queue/dead-letter-consumer';
 import { describeQueueFailure } from './queue/queue-failure-metadata';
 import { errorHandler } from './lib/error-handler';
+import { requestTrace, TRACE_HEADER } from './lib/request-trace';
+import { customerSupportRoutes, businessSupportRoutes, platformSupportRoutes } from './support/support.routes';
 import { parseAllowedOrigins } from './lib/allowed-origins';
 import { globalApiRateLimit } from './middleware/rate-limit';
 import { auditTrail } from './middleware/audit';
@@ -159,6 +161,7 @@ app.onError(errorHandler);
 // health probe and Stripe webhook. Keeping this at the root prevents new
 // routes from silently shipping without the baseline policy.
 app.use('*', secureHeaders());
+app.use('*', requestTrace);
 
 app.get('/health', (c) =>
   c.json({
@@ -201,6 +204,7 @@ api.use(
     },
     allowHeaders: ['Content-Type', 'Authorization', 'X-Business-Id', 'X-Branch-Id'],
     allowMethods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    exposeHeaders: [TRACE_HEADER],
   }),
 );
 api.use('*', globalApiRateLimit());
@@ -374,6 +378,9 @@ api.route('/tentaship-badges/business', businessTentashipBadgeRoutes);
 // WRITES nothing and READS nothing. See ops.routes.ts for why it is gated
 // tighter than audit-log (which admits all three roles).
 api.route('/platform/ops', platformOpsRoutes);
+api.route('/customer-support', customerSupportRoutes);
+api.route('/business-support', businessSupportRoutes);
+api.route('/platform/support', platformSupportRoutes);
 // DEV-12: internal Stripe-read administrator API. Absent (404) unless explicitly enabled AND presented with the gateway token; always behind administrator-session authentication. See the route module.
 api.route('/internal/stripe-read', internalStripeReadAdminRoutes);
 
