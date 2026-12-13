@@ -10,7 +10,7 @@ vi.mock('@/lib/api-client', () => {
 });
 
 import { ApiError } from '@/lib/api-client';
-import { savePostAction, uploadPostImageAction } from './business-posts';
+import { savePostAction, uploadPostImageAction, loadPostImageLibraryAction } from './business-posts';
 
 const form = (intent: string, handle = '') => {
   const f = new FormData();
@@ -91,5 +91,24 @@ describe('post image', () => {
   it('reports storage trouble as unavailable, not as a bad picture', async () => {
     m.api.mockRejectedValueOnce(new ApiError('x', 503, 'STORAGE_NOT_CONFIGURED'));
     expect(await uploadPostImageAction(file('image/png'))).toEqual({ error: 'imageUnavailable' });
+  });
+});
+
+
+describe('business post image library', () => {
+  beforeEach(() => m.api.mockReset());
+  const id = '3f2b8c1e-5d4a-4b7e-9c10-1a2b3c4d5e6f';
+  it('loads only the active business and projects image metadata', async () => {
+    m.api.mockResolvedValueOnce([{ id, width: 640, height: 480, storageKey: 'private' }]);
+    expect(await loadPostImageLibraryAction()).toEqual({ state: 'ready', images: [{ id, width: 640, height: 480 }] });
+    expect(m.api).toHaveBeenCalledWith('/network/business-posts/images', { businessId: 'biz-1' });
+  });
+  it('distinguishes an empty library from a closed or malformed response', async () => {
+    m.api.mockResolvedValueOnce([]);
+    expect(await loadPostImageLibraryAction()).toEqual({ state: 'ready', images: [] });
+    m.api.mockResolvedValueOnce([{ id: 'foreign-url', width: 640, height: 480 }]);
+    expect(await loadPostImageLibraryAction()).toEqual({ state: 'unavailable' });
+    m.api.mockRejectedValueOnce(new ApiError('closed', 404));
+    expect(await loadPostImageLibraryAction()).toEqual({ state: 'unavailable' });
   });
 });
