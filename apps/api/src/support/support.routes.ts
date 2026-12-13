@@ -31,7 +31,7 @@ const caseId = (value: string | undefined) => {
   if (!result.success) throw new AppError('Case unavailable.', 404, 'SUPPORT_CASE_NOT_FOUND');
   return result.data;
 };
-async function useDb<T>(c: Context<{ Bindings: Bindings }>, fn: (db: Database) => Promise<T>): Promise<T> {
+async function useDb<T>(c: Pick<Context<{ Bindings: Bindings }>, 'env' | 'executionCtx'>, fn: (db: Database) => Promise<T>): Promise<T> {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try { return await fn(db); } finally { c.executionCtx.waitUntil(close()); }
 }
