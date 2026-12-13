@@ -29,9 +29,9 @@ export function advanceCase(c: SupportCase, actor: Actor, next: CaseState, expec
   const triager = c.kind === 'staff-complaint' ? 'independent-review' : c.kind === 'security' ? 'security' : 'support';
   let assigned = c.assignee;
   if (c.state === 'submitted' && next === 'triaged' && actor.role === triager && assignee && assignee !== c.reporter.id) assigned = assignee;
-  else if (c.state === 'triaged' && next === 'investigating' && actor.role === reviewer(c.kind) && actor.id === assigned) {}
-  else if (c.state === 'investigating' && next === 'resolved' && actor.role === reviewer(c.kind) && actor.id === assigned) {}
-  else if (c.state === 'resolved' && next === 'closed' && actor.role === triager && (triager === 'support' || actor.id === assigned)) {}
+  else if (c.state === 'triaged' && next === 'investigating' && actor.role === reviewer(c.kind) && actor.id === assigned) { /* Authorized transition preserves current assignment. */ }
+  else if (c.state === 'investigating' && next === 'resolved' && actor.role === reviewer(c.kind) && actor.id === assigned) { /* Authorized transition preserves current assignment. */ }
+  else if (c.state === 'resolved' && next === 'closed' && actor.role === triager && (triager === 'support' || actor.id === assigned)) { /* Authorized transition preserves current assignment. */ }
   else throw new Error('denied');
   return { ...c, state: next, assignee: assigned, revision: c.revision + 1 };
 }
