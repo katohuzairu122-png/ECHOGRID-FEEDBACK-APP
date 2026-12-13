@@ -163,6 +163,28 @@ loyaltyRoutes.get('/accounts/:id', requirePermission('loyalty:accounts:view'), r
   });
 });
 
+// LOY-CAM-01A: account management is business-wide, never a cashier lookup.
+loyaltyRoutes.get('/accounts/:id/workspace', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const id = z.uuid().safeParse(c.req.param('id'));
+  if (!id.success) throw new AppError('Loyalty account not found.', 404, 'LOYALTY_ACCOUNT_NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, async (db) => {
+    const businessId = c.get('businessId');
+    const account = await new LoyaltyAccountService(db).getAccount(id.data, businessId);
+    const repos = createRepositories(db);
+    const membership = await repos.customerMemberships.findByCustomerAndBusiness(account.customerId, businessId);
+    if (!membership) throw new AppError('Membership not found.', 404, 'CUSTOMER_MEMBERSHIP_NOT_FOUND');
+    const customer = await repos.customers.findById(account.customerId);
+    return ok(c, {
+      account: { id: account.id, businessId: account.businessId, customerId: account.customerId,
+        points: account.points, visitCount: account.visitCount, lastVisitAt: account.lastVisitAt,
+        status: account.status },
+      membershipStatus: membership.status,
+      customerName: customer?.fullName ?? null,
+    });
+  });
+});
+
 loyaltyRoutes.get('/accounts/:id/transactions', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
   const url = new URL(c.req.url);
   const limit = Number(url.searchParams.get('limit')) || undefined;
