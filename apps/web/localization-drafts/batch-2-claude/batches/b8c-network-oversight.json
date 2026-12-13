@@ -1,0 +1,44 @@
+{
+ "platform.networkReportDetail.reason": [
+  "कारण",
+  "وجہ",
+  "Dahilan",
+  "কারণ",
+  "Sababu",
+  "Ensonga",
+  "Neden",
+  "Grund",
+  "Motivo",
+  "Причина",
+  "Alasan",
+  "原因"
+ ],
+ "platform.networkReportDetail.reporterBusiness": [
+  "रिपोर्ट करने वाला व्यवसाय",
+  "رپورٹ کرنے والا کاروبار",
+  "Negosyong nag-ulat",
+  "প্রতিবেদনকারী ব্যবসা",
+  "Biashara iliyowasilisha ripoti",
+  "Bizinensi eyawaayo alipoota",
+  "Bildiren işletme",
+  "Meldendes Unternehmen",
+  "Empresa denunciante",
+  "Компания, подавшая жалобу",
+  "Bisnis pelapor",
+  "举报企业"
+ ],
+ "platform.networkReportDetail.targetBusiness": [
+  "जिस व्यवसाय की रिपोर्ट की गई",
+  "وہ کاروبار جس کے خلاف رپورٹ ہے",
+  "Negosyong iniulat",
+  "অভিযোগের লক্ষ্য ব্যবসা",
+  "Biashara iliyoripotiwa",
+  "Bizinensi eyaloopwa",
+  "Bildirilen işletme",
+  "Gemeldetes Unternehmen",
+  "Empresa denunciada",
+  "Компания, на которую подана жалоба",
+  "Bisnis yang dilaporkan",
+  "被举报企业"
+ ]
+}

@@ -1,5 +1,6 @@
 import {
   BATCH_2_DRAFT_LOCALES,
+  INTENDED_UI_LOCALES,
   LOCALE_REGISTRY,
   SUPPORTED_LOCALES,
   type Locale,
@@ -15,7 +16,7 @@ export function isDraftLocale(value: string | null | undefined): value is DraftL
 }
 
 export function runtimeLocaleChoices(preview: boolean): readonly RuntimeLocale[] {
-  return preview ? [...SUPPORTED_LOCALES, ...BATCH_2_DRAFT_LOCALES] : SUPPORTED_LOCALES;
+  return preview ? INTENDED_UI_LOCALES : SUPPORTED_LOCALES;
 }
 
 export function selectRuntimeLocale(value: string | null | undefined, preview: boolean): RuntimeLocale | null {

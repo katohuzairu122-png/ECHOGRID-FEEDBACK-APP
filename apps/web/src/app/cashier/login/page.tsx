@@ -3,6 +3,8 @@ import { getCashierAccessToken, getCashierRefreshToken } from '@/lib/cashier/ses
 import { canPromoteCashierInstall } from '@/lib/cashier/host';
 import { CashierLoginForm } from './cashier-login-form';
 import { Logo } from '@/components/brand';
+import { canOfferCashierLanguage } from '@/lib/cashier/language-handoff-server';
+import { CashierLanguageOffer } from '@/components/cashier/cashier-language-offer';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 /**
@@ -22,6 +24,7 @@ export default async function CashierLoginPage({ searchParams }: { searchParams:
         <Logo iconSize={28} />
         <ThemeToggle />
       </div>
+      {await canOfferCashierLanguage() && <CashierLanguageOffer />}
       <CashierLoginForm showInstall={canPromoteCashierInstall()} />
     </>
   );

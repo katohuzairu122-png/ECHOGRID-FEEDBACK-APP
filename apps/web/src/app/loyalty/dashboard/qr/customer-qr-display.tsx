@@ -15,7 +15,7 @@ import { isQrExpired, msUntilRotation, QR_ROTATE_RETRY_MS } from '@/lib/customer
  * expires, including when the tab returns to the foreground. A successful transaction never invalidates it. The
  * "Replace QR" action revokes every earlier code server-side and shows a fresh one.
  */
-export function CustomerQrDisplay({ token, expiresAt }: CustomerQrCredential) {
+export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: CustomerQrCredential & { initialExpiryLabel?: string }) {
   const t = useTranslations('loyalty.customer.qrPage');
   const format = useFormatter();
   const [qr, setQr] = useState<CustomerQrCredential>({ token, expiresAt });
@@ -87,7 +87,12 @@ export function CustomerQrDisplay({ token, expiresAt }: CustomerQrCredential) {
           <p className="flex flex-wrap gap-x-1 text-sm">
             <span>{t('validUntil')}</span>
             <time dateTime={qr.expiresAt}>
-              {format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
+              {/* SSR and browser ICU coverage can differ (for example Luganda).
+                  Reuse the server's initial label; only a later client rotation
+                  needs to format a new expiry on the device. */}
+              {qr.expiresAt === expiresAt && initialExpiryLabel !== undefined
+                ? initialExpiryLabel
+                : format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
             </time>
             <span>({t('autoRenew')})</span>
           </p>

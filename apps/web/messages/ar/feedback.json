@@ -1,4 +1,30 @@
 {
+  "formWorkspace": {
+    "title": "نماذج الملاحظات",
+    "description": "انشر مجموعات أسئلة ثابتة وعيّنها لرموز QR الخاصة بالفروع.",
+    "newVersion": "إنشاء إصدار جديد",
+    "assign": "التعيين إلى {name}",
+    "assigning": "جارٍ التعيين…",
+    "assigned": "تم تعيين النموذج.",
+    "errors": {
+      "noBusiness": "اختر نشاطًا تجاريًا أولًا.",
+      "forbidden": "ليست لديك صلاحية تعيين هذا النموذج.",
+      "failed": "تعذّر تعيين هذا النموذج. حاول مرة أخرى."
+    }
+  },
+  "branchQr": {
+    "activities": "أنشطة الفرع",
+    "authorizedActivities": "أنشطة الفرع المصرّح بها",
+    "feedback": "إرسال ملاحظات",
+    "enterAccount": "الدخول إلى حساب الولاء",
+    "join": "الانضمام إلى برنامج الولاء",
+    "account": "حساب الولاء الخاص بي",
+    "rewards": "عرض المكافآت",
+    "customerQr": "فتح رمز QR للعميل",
+    "survey": "الإجابة عن الاستبيان: {name}",
+    "section": "إجراءات رمز QR للفرع",
+    "heading": "Tentaship · أنشطة الفرع"
+  },
   "staff": {
     "title": "الملاحظات",
     "emptyTitle": "لا توجد ملاحظات بعد",
@@ -97,6 +123,11 @@
     "ratingOutOf": "{rating} من 5"
   },
   "submit": {
+    "choice": {
+      "select": "اختر خيارًا",
+      "yes": "نعم",
+      "no": "لا"
+    },
     "thankYouTitle": "شكرًا لك!",
     "thankYouDescription": "تم استلام ملاحظاتك حول {branchName}.",
     "heading": "كيف كانت زيارتك؟",

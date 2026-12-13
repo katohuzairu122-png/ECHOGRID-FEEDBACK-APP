@@ -39,7 +39,7 @@ export default async function PurchaseReversalPage({ params }: { params: Promise
     <div className="flex flex-col gap-6">
       <header>
         <p className="text-sm text-neutral-500">{business.name}</p>
-        <h1 className="text-2xl font-semibold text-neutral-900">{t('reverseTitle')}</h1>
+        <h1 className="text-2xl font-semibold text-neutral-900">{t(purchase.status === 'refunded' ? 'status.refunded' : 'reverseTitle')}</h1>
         <Link className="text-sm text-brand-700 hover:underline" href="/dashboard/loyalty/purchases">{t('back')}</Link>
       </header>
       <LoyaltySubnav />

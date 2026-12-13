@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { BusinessNetworkRoleDenied } from '../../role-denied';
 import { getActiveBusiness } from '@/lib/business';
 import { apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
@@ -36,7 +37,7 @@ export default async function BusinessNetworkProfilePage({
   if (blocked) return blocked;
   const access = await getMyAccess();
   if (!access.permissions.has('b2b:view'))
-    return <p role="alert">Business Network access is not available for your role.</p>;
+    return <BusinessNetworkRoleDenied />;
   const { handle } = await params;
   let profile: Profile;
   try {
@@ -47,16 +48,18 @@ export default async function BusinessNetworkProfilePage({
     notFound();
   }
   const plan = await apiFetch<{ allowed: boolean }>('/b2b/commercial-access', { businessId: business.id }).catch(() => null);
-  const [t, catalogueT, catalogue, inquiry] = await Promise.all([
+  const [t, catalogueT, profileT, reasons, catalogue, inquiry] = await Promise.all([
     getTranslations('b2b.dashboard'),
     getTranslations('b2b.catalogue'),
+    getTranslations('dashboard.publicProfile'),
+    getTranslations('b2b.engagement'),
     apiFetch<{ version: number }>('/b2b/catalogue/profile', { businessId: business.id }).catch(() => null),
     apiFetch('/b2b/inquiries/preference', { businessId: business.id }).catch(() => null),
   ]);
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-5 p-4 md:p-8">
-      <Link href="/dashboard/network" className="text-sm underline">
-        ← {t('title')}
+      <Link href="/dashboard/network" className="inline-flex items-center gap-1 self-start text-sm underline">
+        <span aria-hidden="true" className="rtl:rotate-180">←</span>{catalogueT('back')}
       </Link>
       <article className="rounded-xl border p-6">
         <h1 className="text-3xl font-semibold">{profile.displayName}</h1>
@@ -66,7 +69,7 @@ export default async function BusinessNetworkProfilePage({
         {profile.description && <p className="mt-4 whitespace-pre-wrap">{profile.description}</p>}
         {profile.locations.length > 0 && (
           <section className="mt-5">
-            <h2 className="font-semibold">Locations</h2>
+            <h2 className="font-semibold">{profileT('locationsTitle')}</h2>
             <ul className="mt-2 list-inside list-disc">
               {profile.locations.map((location, index) => (
                 <li key={`${location.label}-${index}`}>
@@ -84,6 +87,7 @@ export default async function BusinessNetworkProfilePage({
             <a
               href={profile.websiteUrl}
               rel="noopener noreferrer"
+              dir="ltr"
               target="_blank"
               className="underline"
             >
@@ -128,11 +132,11 @@ export default async function BusinessNetworkProfilePage({
             defaultValue="other"
             className="rounded border p-2"
           >
-            <option value="spam">spam</option>
-            <option value="harassment">harassment</option>
-            <option value="misrepresentation">misrepresentation</option>
-            <option value="unauthorized_content">unauthorized content</option>
-            <option value="other">other</option>
+            <option value="spam">{reasons('reportReason.spam')}</option>
+            <option value="harassment">{reasons('reportReason.harassment')}</option>
+            <option value="misrepresentation">{reasons('reportReason.misrepresentation')}</option>
+            <option value="unauthorized_content">{reasons('reportReason.unauthorized_content')}</option>
+            <option value="other">{reasons('reportReason.other')}</option>
           </select>
           <button className="rounded border px-4 py-2">{t('report')}</button>
         </form>

@@ -52,6 +52,75 @@
     "homeLink": "Beranda Tentaship"
   },
   "auth": {
+    "teamAccess": {
+      "title": "Pengelolaan tim",
+      "description": "Undang orang dan kelola peran serta akses mereka ke cabang {name}.",
+      "inviteTitle": "Undang anggota tim",
+      "inviteHint": "Tautan undangan kedaluwarsa setelah {days} hari. Undangan tertunda termasuk dalam batas paket Anda.",
+      "membersTitle": "Anggota tim",
+      "membersHint": "Setiap baris menunjukkan satu izin akses. Seseorang dapat memiliki izin untuk beberapa cabang.",
+      "membersEmpty": "Belum ada anggota tim.",
+      "selectedBranch": "Cabang terpilih",
+      "allBranches": "Semua cabang",
+      "save": "Simpan akses",
+      "pendingTitle": "Undangan tertunda",
+      "pendingEmpty": "Tidak ada undangan tertunda.",
+      "expires": "Kedaluwarsa pada {date}",
+      "revoke": "Cabut akses",
+      "revoking": "Sedang mencabut akses…",
+      "resend": "Kirim ulang",
+      "resending": "Sedang mengirim ulang…",
+      "cancel": "Batalkan",
+      "cancelling": "Sedang membatalkan…",
+      "email": "Alamat email",
+      "role": "Peran",
+      "access": "Hak akses",
+      "sending": "Sedang mengirim…",
+      "invite": "Undang pengguna",
+      "success": {
+        "invited": "Undangan terkirim.",
+        "resent": "Undangan dikirim ulang.",
+        "cancelled": "Undangan dibatalkan.",
+        "revoked": "Akses dicabut."
+      },
+      "errors": {
+        "noBusiness": "Pilih bisnis terlebih dahulu.",
+        "invalid": "Periksa kolom dan coba lagi.",
+        "notAllowed": "Anda tidak memiliki izin untuk melakukan ini.",
+        "limitReached": "Batas jumlah anggota tim pada paket Anda telah tercapai.",
+        "notFound": "Peran, cabang, atau undangan yang diminta tidak ditemukan.",
+        "failed": "Tindakan tidak dapat diselesaikan. Coba lagi."
+      }
+    },
+    "teamInvitation": {
+      "title": "Bergabunglah dengan tim Tentaship ini",
+      "description": "Terima undangan dengan akun yang menggunakan alamat email penerima undangan tersebut.",
+      "login": "Masuk untuk menerima",
+      "signup": "Buat akun",
+      "accept": "Terima undangan",
+      "accepting": "Sedang menerima…",
+      "errors": {
+        "emailMismatch": "Masuk dengan alamat email yang menerima undangan.",
+        "invalid": "Undangan ini tidak valid atau sudah kedaluwarsa.",
+        "unavailable": "Undangan tidak dapat diterima. Coba lagi."
+      }
+    },
+    "businessVerification": {
+      "title": "Verifikasikan email bisnis Anda",
+      "description": "Konfirmasikan alamat email Anda untuk mengaktifkan akun bisnis.",
+      "missingToken": "Tautan ini tidak berisi token verifikasi.",
+      "requestAgain": "Minta tautan verifikasi baru dari halaman pendaftaran.",
+      "back": "Kembali ke pendaftaran bisnis",
+      "success": "Email Anda telah diverifikasi. Kini Anda dapat masuk untuk melanjutkan penyiapan bisnis.",
+      "login": "Lanjutkan ke halaman masuk",
+      "verifying": "Sedang memverifikasi…",
+      "verify": "Verifikasi email",
+      "errors": {
+        "invalid": "Tautan verifikasi ini tidak valid atau sudah kedaluwarsa.",
+        "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+        "unavailable": "Verifikasi email sedang tidak tersedia. Coba lagi."
+      }
+    },
     "loginChooser": {
       "title": "Pilih cara masuk",
       "description": "Pilih akun yang Anda miliki. Akun bisnis dan akun pelanggan terpisah.",
@@ -65,6 +134,7 @@
       "createAccount": "Buat akun"
     },
     "accountChooser": {
+      "switchBusiness": "Ganti bisnis",
       "title": "Pilih cara melanjutkan",
       "description": "Alamat email ini terhubung dengan akun pelanggan dan akun bisnis.",
       "customer": "Lanjutkan sebagai pelanggan",
@@ -107,6 +177,11 @@
       }
     },
     "signup": {
+      "verificationDelivery": "Periksa alamat ini untuk menemukan tautan verifikasi:",
+      "verificationExpiry": "Tautan kedaluwarsa setelah {minutes} menit. Verifikasi email Anda untuk mengaktifkan akun bisnis.",
+      "resendAccepted": "Jika ada akun yang masih tertunda pada alamat ini, tautan baru akan dikirim.",
+      "resendingVerification": "Sedang meminta…",
+      "resendVerification": "Kirim tautan verifikasi lagi",
       "title": "Buat akun bisnis Anda",
       "description": "Mulai kelola masukan pelanggan dari seluruh cabang Anda.",
       "fullNameLabel": "Nama lengkap",
@@ -2355,6 +2430,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Dana pembelian ini telah dikembalikan",
+        "final": "Pembelian yang dananya sudah dikembalikan tidak dapat dibatalkan di sini."
+      },
       "title": "Pembelian dan pembalikan",
       "subtitle": "Tinjau pembelian dan balikkan catatannya jika dana sudah dikembalikan atau pembelian salah dicatat. Pembalikan tidak menghapus apa pun; riwayat tetap tersimpan.",
       "empty": "Tidak ada pembelian untuk ditampilkan.",
@@ -2385,6 +2464,15 @@
         "reversed": "Dibalik (riwayat)"
       },
       "detail": {
+        "channels": {
+          "branch": "Di cabang",
+          "online": "Pembelian daring",
+          "delivery": "Pengantaran",
+          "whatsapp": "Pesanan lewat WhatsApp",
+          "phone": "Pesanan lewat telepon",
+          "other": "Saluran lainnya",
+          "unknown": "Saluran tidak diketahui"
+        },
         "title": "Pembelian awal",
         "channel": "Kanal",
         "pointsEarned": "Poin yang diperoleh"
@@ -3551,7 +3639,38 @@
     }
   },
   "feedback": {
+    "formWorkspace": {
+      "title": "Formulir masukan",
+      "description": "Terbitkan rangkaian pertanyaan tetap dan tetapkan ke kode QR cabang.",
+      "newVersion": "Buat versi baru",
+      "assign": "Tetapkan ke {name}",
+      "assigning": "Sedang menetapkan…",
+      "assigned": "Formulir telah ditetapkan.",
+      "errors": {
+        "noBusiness": "Pilih bisnis terlebih dahulu.",
+        "forbidden": "Anda tidak memiliki izin untuk menetapkan formulir ini.",
+        "failed": "Formulir ini tidak dapat ditetapkan. Coba lagi."
+      }
+    },
+    "branchQr": {
+      "activities": "Aktivitas cabang",
+      "authorizedActivities": "Aktivitas cabang yang diizinkan",
+      "feedback": "Berikan masukan",
+      "enterAccount": "Masuk ke akun loyalitas Anda",
+      "join": "Ikuti program loyalitas",
+      "account": "Akun loyalitas saya",
+      "rewards": "Lihat hadiah",
+      "customerQr": "Buka kode QR pelanggan",
+      "survey": "Isi survei: {name}",
+      "section": "Tindakan kode QR cabang",
+      "heading": "Tentaship · Aktivitas cabang"
+    },
     "submit": {
+      "choice": {
+        "select": "Pilih opsi",
+        "yes": "Ya",
+        "no": "Tidak"
+      },
       "thankYouTitle": "Terima kasih!",
       "thankYouDescription": "Masukan Anda untuk {branchName} telah diterima.",
       "heading": "Bagaimana kunjungan Anda?",

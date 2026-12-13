@@ -1,0 +1,43 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { describe, expect, it, vi } from 'vitest';
+import es from '../../../../../messages/es/auth.json';
+import { InviteForm } from './invite-form';
+import { TeamActionButton } from './team-action-button';
+import { inviteTeamMemberAction } from '@/lib/actions/team';
+
+vi.mock('@/lib/actions/team', () => ({ inviteTeamMemberAction: vi.fn() }));
+
+describe('staff Team localization', () => {
+  it('submits unchanged branch and role identifiers with Spanish labels and typed status', async () => {
+    vi.mocked(inviteTeamMemberAction).mockResolvedValueOnce({ success: 'invited' });
+    render(
+      <NextIntlClientProvider locale="es" messages={{ auth: es }}>
+        <InviteForm roles={[{ id: 'role-1', name: 'Business role' }]} branches={[{ id: 'branch-1', name: 'Business branch' }]} defaultBranchId="branch-1" />
+      </NextIntlClientProvider>,
+    );
+    const user = userEvent.setup();
+    const email = screen.getByRole('textbox', { name: 'Correo electrónico' });
+    expect(email).toHaveAttribute('dir', 'ltr');
+    await user.type(email, 'member@example.test');
+    expect(screen.getByLabelText('Función')).toHaveValue('role-1');
+    expect(screen.getByLabelText('Acceso')).toHaveValue('branch-1');
+    expect(screen.getByRole('option', { name: 'Business branch' })).toHaveValue('branch-1');
+    await user.click(screen.getByRole('button', { name: 'Invitar a una persona' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Invitación enviada.');
+    const sent = vi.mocked(inviteTeamMemberAction).mock.calls[0]?.[1];
+    expect(sent?.get('branchId')).toBe('branch-1');
+    expect(sent?.get('roleId')).toBe('role-1');
+  });
+
+  it('localizes a denied action rather than rendering a raw API message', async () => {
+    render(
+      <NextIntlClientProvider locale="es" messages={{ auth: es }}>
+        <TeamActionButton action={async () => ({ error: 'notAllowed' })} label="Revocar acceso" pendingLabel="Revocando…" />
+      </NextIntlClientProvider>,
+    );
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Revocar acceso' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('No tienes permiso para esta acción.');
+  });
+});

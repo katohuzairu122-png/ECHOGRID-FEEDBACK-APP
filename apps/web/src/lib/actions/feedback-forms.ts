@@ -20,8 +20,8 @@ export async function createFeedbackFormVersionAction(formId: string, payload: {
 }
 
 export interface AssignFeedbackFormState {
-  error?: string;
-  success?: string;
+  error?: 'noBusiness' | 'forbidden' | 'failed';
+  success?: true;
 }
 
 export async function assignFeedbackFormAction(
@@ -30,7 +30,7 @@ export async function assignFeedbackFormAction(
   _state: AssignFeedbackFormState,
 ): Promise<AssignFeedbackFormState> {
   const business = await getActiveBusiness();
-  if (!business) return { error: 'No active business.' };
+  if (!business) return { error: 'noBusiness' };
 
   try {
     const qr = await apiFetch<QrCodeDto>(`/branches/${branchId}/qr-code`, { businessId: business.id });
@@ -39,10 +39,10 @@ export async function assignFeedbackFormAction(
       body: JSON.stringify({ qrCodeId: qr.id, versionId }),
     });
     revalidatePath('/dashboard/feedback/forms');
-    return { success: 'Assigned successfully.' };
+    return { success: true };
   } catch (error) {
     return {
-      error: error instanceof ApiError ? error.message : 'Could not assign this form. Please try again.',
+      error: error instanceof ApiError && (error.status === 401 || error.status === 403) ? 'forbidden' : 'failed',
     };
   }
 }

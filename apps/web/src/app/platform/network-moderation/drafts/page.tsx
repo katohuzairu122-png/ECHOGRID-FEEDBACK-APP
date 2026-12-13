@@ -5,6 +5,7 @@ import {
 } from '@echo-grid-feedback/shared-types';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
@@ -58,12 +59,13 @@ export default async function SavedDraftsPage({
     }
   }
 
+  const t = await getTranslations('platform.communityModeration');
   return (
     <section className="space-y-5">
       <Link className="underline" href={moderationPath}>
-        Back to moderation
+        {t('back')}
       </Link>
-      <h1 className="text-2xl font-semibold">Saved drafts</h1>
+      <h1 className="text-2xl font-semibold">{t('savedDrafts')}</h1>
       {!page ? (
         <p role="alert">
           Saved drafts could not be loaded.{' '}
@@ -88,7 +90,7 @@ export default async function SavedDraftsPage({
                     href={draftPageHref(position, entry.handle)}
                     aria-current={selected?.handle === entry.handle ? 'true' : undefined}
                   >
-                    Open draft <code>{entry.handle}</code>
+                    Open draft <code dir="ltr">{entry.handle}</code>
                   </Link>
                   <p className="break-words">{entry.preview}</p>
                   <p className="text-sm text-neutral-600">

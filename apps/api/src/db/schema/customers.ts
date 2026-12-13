@@ -57,7 +57,7 @@ export const customers = pgTable(
     check('customers_status_check', sql`${table.status} IN ('active', 'suspended', 'banned')`),
     check(
       'customers_preferred_locale_check',
-      sql`${table.preferredLocale} IS NULL OR ${table.preferredLocale} IN ('en', 'es', 'fr', 'ar')`,
+      sql`${table.preferredLocale} IS NULL OR ${table.preferredLocale} IN ('en', 'es', 'fr', 'ar', 'hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans')`,
     ),
   ],
 );

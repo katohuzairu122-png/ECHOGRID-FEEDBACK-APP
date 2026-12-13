@@ -8,6 +8,7 @@ import NetworkModerationPage from './page';
 import { ModerationWorkspace } from './workspace';
 
 const mocks = vi.hoisted(() => ({
+  locale: 'en',
   api: vi.fn(),
   refresh: vi.fn(),
   user: vi.fn(),
@@ -19,6 +20,7 @@ const mocks = vi.hoisted(() => ({
     throw Error('NOT_FOUND');
   }),
 }));
+vi.mock('next-intl/server', async () => (await import('./test-locale')).moderationIntl(() => mocks.locale));
 vi.mock('@/lib/api-client', async () => ({
   ...(await import('@/lib/api-error')),
   apiFetch: mocks.api,
@@ -31,6 +33,7 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ refresh: mocks.refresh }),
 }));
 
+const labels = { title: 'Community moderation', pending: 'Pending approval', savedDrafts: 'Saved drafts' };
 const admin = { platformRole: 'admin', impersonatedBy: null };
 const handle = 'a'.repeat(22);
 const revisionId = '12345678-1234-1234-1234-123456789abc';
@@ -274,7 +277,7 @@ describe('moderation server boundary', () => {
 
 describe('moderation workspace', () => {
   it('presents the queue, visible progress, labels, and keyboard access without activating proposed links', async () => {
-    render(<ModerationWorkspace queue={[pendingRevision]} />);
+    render(<ModerationWorkspace labels={labels} queue={[pendingRevision]} />);
     expect(screen.getByRole('heading', { name: 'Pending approval' })).toBeVisible();
     expect(screen.getByText('1 of 2 approvals')).toBeVisible();
     expect(screen.getByText('https://example.test')).toBeVisible();
@@ -289,7 +292,7 @@ describe('moderation workspace', () => {
 
   it('submits the selected pending revision by keyboard and announces the result', async () => {
     mocks.api.mockResolvedValue({ status: 'recorded', approvals: 1, required: 2 });
-    render(<ModerationWorkspace queue={[pendingRevision]} />);
+    render(<ModerationWorkspace labels={labels} queue={[pendingRevision]} />);
     const user = userEvent.setup();
     await user.tab();
     await user.keyboard('{Enter}');
@@ -301,12 +304,12 @@ describe('moderation workspace', () => {
   });
 
   it('presents an empty queue and keeps authoring independently available', () => {
-    render(<ModerationWorkspace queue={[]} />);
+    render(<ModerationWorkspace labels={labels} queue={[]} />);
     expect(screen.getByText('No revisions are awaiting review.')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Create draft' })).toBeEnabled();
   });
   it('resets confirmation when pin action or post handle changes', async () => {
-    render(<ModerationWorkspace queue={[]} />);
+    render(<ModerationWorkspace labels={labels} queue={[]} />);
     const user = userEvent.setup();
     await user.selectOptions(screen.getByLabelText('Action', { exact: true }), 'pin');
     await user.type(screen.getByLabelText('Post handle', { exact: true }), handle);
@@ -327,7 +330,7 @@ describe('moderator image preview (CP2-04)', () => {
   const IMG = '3f2b8c1e-5d4a-4b7e-9c10-1a2b3c4d5e6f';
 
   it('shows the picture of a submitted revision beside its text, with approve and reject still available', () => {
-    render(<ModerationWorkspace queue={[{ ...pendingRevision, imageAssetId: IMG, requiredApprovals: 1 }]} />);
+    render(<ModerationWorkspace labels={labels} queue={[{ ...pendingRevision, imageAssetId: IMG, requiredApprovals: 1 }]} />);
     const img = screen.getByRole('img', { name: /picture attached to this post/i });
     expect(img).toHaveAttribute('src', `/platform/network-moderation/image/${revisionId}`);
     expect(screen.getByText('1 of 1 approvals')).toBeInTheDocument();
@@ -336,14 +339,14 @@ describe('moderator image preview (CP2-04)', () => {
   });
 
   it('shows no picture area for a text-only revision (unchanged)', () => {
-    render(<ModerationWorkspace queue={[pendingRevision]} />);
+    render(<ModerationWorkspace labels={labels} queue={[pendingRevision]} />);
     expect(screen.queryByRole('img')).not.toBeInTheDocument();
     expect(screen.queryByTestId('review-image')).not.toBeInTheDocument();
     expect(screen.getByText('1 of 2 approvals')).toBeInTheDocument();
   });
 
   it('tells the moderator plainly when the picture cannot be loaded, instead of hiding the gap', () => {
-    render(<ModerationWorkspace queue={[{ ...pendingRevision, imageAssetId: IMG }]} />);
+    render(<ModerationWorkspace labels={labels} queue={[{ ...pendingRevision, imageAssetId: IMG }]} />);
     fireEvent.error(screen.getByRole('img'));
     expect(screen.getByRole('alert')).toHaveTextContent(/could not be loaded/i);
     expect(screen.getByText('Official news')).toBeInTheDocument();
