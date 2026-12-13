@@ -1,5 +1,10 @@
 # Tentaship follow-up schedule and design register
 
+## UX-BUSINESS-PRO-01 — grouped navigation, profile and settings increment
+
+Owner instruction (2026-12-13): group related unfinished developments to reduce integration time. This increment groups already-permitted business navigation destinations across desktop and mobile, preserves mobile primary pins and cashier restrictions, displays authoritative business name in menu, and keeps unmatched destinations reachable. Settings separates business configuration from personal account/security with permission-filtered Team/Billing links; Profile displays existing business identity and regional defaults before the existing listing, verification and account controls. Existing translation keys, forms, routes, RBAC and brand tokens reused. Two navigation regression tests authored. Implementation committed; hosted CI and browser acceptance pending. No schema change, deployment or activation. Full profile assets, wider settings categories and final mockup fidelity remain open.
+
+
 **Standing rule (Owner, 2026-12-05):** every new design, directive or requirement the Owner gives is recorded here the same session, with its date and source, before or as work on it starts. The schedule below is ordered from the present state of development. This file is a register, not a release: nothing here is merged, deployed or activated unless its status says so. Status words are used strictly: **implemented** (code written) · **tested** (local suites pass) · **CI verified** (exact-head hosted CI green) · **merged** · **deployed** · **activated** · **accepted** (operational acceptance).
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.

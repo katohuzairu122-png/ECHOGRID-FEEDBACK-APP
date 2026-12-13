@@ -47,7 +47,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <WorkspaceShell
-      navigation={<DashboardNav platformConsole={platformConsole} />}
+      navigation={<DashboardNav platformConsole={platformConsole} {...(business ? { businessName: business.name } : {})} />}
       back={{ home, label: t('back') }}
       skipLabel={t('skip')}
       context={

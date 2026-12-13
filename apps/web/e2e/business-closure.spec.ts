@@ -62,7 +62,7 @@ test('the owner reviews the blocked state, confirms, files, sees it pending, wit
 
   // The business keeps operating: the dashboard is still reachable.
   await page.goto('/dashboard/settings');
-  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
+  await expect(page.getByRole('main').getByRole('heading', { name: 'Settings' })).toBeVisible();
   await page.goto('/dashboard/settings/closure');
 
   // Mobile: no horizontal overflow, controls reachable.
