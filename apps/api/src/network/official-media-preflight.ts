@@ -33,19 +33,24 @@ async function boundedBody(request: Request, limit: number): Promise<Uint8Array>
   return bytes;
 }
 
-/** Stateless official media preparation. No bytes stored or returned; never grants attachment or publishing authority. */
-export async function preflightOfficialMedia(request: Request) {
+/** Shared bounded preparation for preflight and private quarantine. Never grants attachment or publication authority. */
+export async function prepareOfficialMedia(request: Request) {
   const contentType = (request.headers.get('content-type') ?? '').split(';')[0]!.trim().toLowerCase();
   if (contentType === 'video/mp4') {
     const bytes = await boundedBody(request, MAX_VIDEO_PREFLIGHT_BYTES);
     const verdict = preflightVideo(bytes, contentType);
     if (!verdict.ok) throw new AppError('Video preflight failed.', 422, 'MEDIA_INVALID', { problem: verdict.problem });
-    return { ...verdict, kind: 'video' as const, sha256: await sha256Hex(bytes), readyForPublication: false as const };
+    return { bytes, verdict: { ...verdict, kind: 'video' as const, sha256: await sha256Hex(bytes), readyForPublication: false as const } };
   }
   if (!(IMAGE_TYPES as readonly string[]).includes(contentType))
     throw new AppError('Unsupported media type.', 415, 'MEDIA_INVALID');
   const bytes = await boundedBody(request, maxBytesFor('post_image'));
   const prepared = prepareImageUpload(bytes, contentType, 'post_image');
   if (!prepared.ok) throw new AppError('Image preflight failed.', 422, 'MEDIA_INVALID', { problem: prepared.problem });
-  return { kind: 'image' as const, ...prepared.verdict, sha256: await sha256Hex(prepared.bytes), readyForPublication: false as const };
+  return { bytes: prepared.bytes, verdict: { kind: 'image' as const, ...prepared.verdict, sha256: await sha256Hex(prepared.bytes), readyForPublication: false as const } };
+}
+
+/** The HTTP preflight response never exposes or persists the prepared bytes. */
+export async function preflightOfficialMedia(request: Request) {
+  return (await prepareOfficialMedia(request)).verdict;
 }
