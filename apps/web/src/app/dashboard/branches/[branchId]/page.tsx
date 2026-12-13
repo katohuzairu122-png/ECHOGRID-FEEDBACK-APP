@@ -16,6 +16,7 @@ import { branchLocation, branchStatusClass } from '../branch-location';
 import { loadBranchActivity, loadBranchAdministration, loadBranchAssignments, loadWorkspacePermissions } from '../branch-workspace-data';
 import { DeleteBranchButton } from '../delete-branch-button';
 import { QrCodeDialog } from '../qr-code-dialog';
+import { AccessDetails } from '../access-details';
 
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -120,6 +121,7 @@ export default async function BranchWorkspace({ params, searchParams }: {
           {canSeeTeam && assignments.people !== null && <Link href={`/dashboard/settings/team?branch=${encodeURIComponent(branch.id)}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>{t('manageTeam')}</Link>}
           {canManageCashiers && assignments.cashiers !== null && <Link href={`/dashboard/loyalty/cashiers?branch=${encodeURIComponent(branch.id)}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>{t('manageCashiers')}</Link>}
         </div>
+        {canManageCashiers && <AccessDetails branchId={branch.id} />}
       </CardContent>
     </Card>
 

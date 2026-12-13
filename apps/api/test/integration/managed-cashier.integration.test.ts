@@ -484,6 +484,22 @@ describe.skipIf(!databaseUrl)('CASHIER-AUTH-02A managed cashier identity (real H
       expect(audit[0].m).not.toContain(fresh);
     });
 
+    it('BRANCH-PRO-03: a password replacement keeps the account, its branch assignments and its history', async () => {
+      const before = await adminCall('GET', '/cashier-accounts');
+      const mine = (before.data as { id: string; branches: { id: string }[]; createdAt: string }[]).find((x) => x.id === id)!;
+      expect(mine.branches.length).toBeGreaterThan(0);
+      const next = 'owner-chosen-fresh-2';
+      expect((await adminCall('POST', `/cashier-accounts/${id}/reset-credential`, { password: next })).status).toBe(200);
+      const after = await adminCall('GET', '/cashier-accounts');
+      const kept = (after.data as { id: string; branches: { id: string }[]; createdAt: string; status: string }[]).find((x) => x.id === id)!;
+      expect(kept.branches.map((b) => b.id)).toEqual(mine.branches.map((b) => b.id));
+      expect(kept.createdAt).toBe(mine.createdAt);
+      expect(kept.status).toBe('active');
+      expect(JSON.stringify(after.data)).not.toContain(next);
+      expect((await signIn(codeA, 'life1', next)).status).toBe(200);
+      password = next;
+    });
+
     it('disabling revokes sessions immediately and blocks sign-in; enabling restores it; revoking is terminal', async () => {
       const live = (await signIn(codeA, 'life1', password)).data;
       expect((await adminCall('POST', `/cashier-accounts/${id}/disable`)).data.status).toBe('disabled');

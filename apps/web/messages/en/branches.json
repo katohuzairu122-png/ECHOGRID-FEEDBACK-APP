@@ -171,6 +171,45 @@
     "setInactive": "Mark inactive",
     "setActive": "Mark active",
     "changingStatus": "Updating status…",
-    "statusError": "The branch status could not be changed."
+    "statusError": "The branch status could not be changed.",
+    "access": {
+      "title": "Access Details",
+      "loading": "Loading access details…",
+      "loadFailed": "Access details could not be loaded. Try again.",
+      "forbidden": "You do not have permission to view access details.",
+      "intro": "Cashiers sign in with the business access code, their own username and their own password. Values stay hidden until you choose Show.",
+      "businessCode": "Business access code",
+      "noCode": "No access code has been issued yet. It is created with the first cashier account.",
+      "username": "Username",
+      "cashiers": "Cashiers on this branch",
+      "noCashiers": "No cashier accounts are assigned to this branch.",
+      "show": "Show",
+      "hide": "Hide",
+      "copy": "Copy",
+      "copied": "Copied",
+      "setPassword": "Set new password",
+      "setPasswordFor": "Set a new password for {name}",
+      "ownerPassword": "Your password",
+      "newPassword": "New cashier password",
+      "passwordHint": "8 to 128 characters. Share it with the cashier yourself; it cannot be shown again.",
+      "save": "Save password",
+      "cancel": "Cancel",
+      "close": "Close",
+      "passwordChanged": "The password for {name} was changed. Their other sign-ins were ended; the account and branch access are unchanged.",
+      "noRecovery": "Passwords are never stored in a readable form, so they cannot be shown. Set a new one if a cashier forgets theirs.",
+      "status": {
+        "disabled": "Disabled",
+        "revoked": "Revoked",
+        "active": "Active"
+      },
+      "errors": {
+        "generic": "The password could not be changed.",
+        "CASHIER_PASSWORD_INVALID": "Use 8 to 128 characters that differ from the username.",
+        "CASHIER_ACCOUNT_STATE_CONFLICT": "Only an active account can have its password changed.",
+        "CASHIER_ACCOUNT_NOT_FOUND": "That cashier account no longer exists.",
+        "INVALID_CREDENTIALS": "Your password is incorrect.",
+        "PERMISSION_DENIED": "You do not have permission to do this."
+      }
+    }
   }
 }

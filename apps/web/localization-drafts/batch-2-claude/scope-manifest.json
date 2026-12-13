@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1879,
+  "sourceKeysInNamespaces": 1912,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,11 +35,11 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1811,
+  "inScope": 1844,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 621,
-    "b3-branches": 154,
+    "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 334,
     "b6-legal": 197
@@ -4387,6 +4387,171 @@
     },
     {
       "key": "branches.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.businessCode",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.cancel",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.cashiers",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.close",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.copied",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.copy",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.errors.CASHIER_ACCOUNT_NOT_FOUND",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.errors.CASHIER_ACCOUNT_STATE_CONFLICT",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.errors.CASHIER_PASSWORD_INVALID",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.errors.INVALID_CREDENTIALS",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.errors.PERMISSION_DENIED",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.errors.generic",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.forbidden",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.hide",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.intro",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.loadFailed",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.loading",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.newPassword",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.noCashiers",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.noCode",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.noRecovery",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.ownerPassword",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.passwordChanged",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.passwordHint",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.save",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.setPassword",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.setPasswordFor",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.show",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.status.active",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.status.disabled",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.status.revoked",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.title",
+      "namespace": "branches",
+      "batch": "b3-branches"
+    },
+    {
+      "key": "branches.workspace.access.username",
       "namespace": "branches",
       "batch": "b3-branches"
     },
