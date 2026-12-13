@@ -30,11 +30,11 @@ export default async function LegalDocumentAdminPage({ params }: Readonly<{ para
       <header><h1 className="text-2xl font-semibold">{title}</h1><p className="break-all text-xs text-neutral-600">{slug}</p></header>
       <section aria-labelledby="versions-title" className="space-y-3">
         <h2 id="versions-title" className="text-lg font-semibold">{ui('versions')}</h2>
-        {versions === undefined ? <p role="alert">Versions could not be loaded. Reload the page to retry.</p>
+        {versions === undefined ? <p role="alert">{ui('versionsLoadError')}</p>
           : versions.length === 0 ? <p className="text-sm text-neutral-700">No version has been created. The public page shows “not yet available”.</p> : (
           <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
             <table className="w-full min-w-[34rem] text-start text-sm">
-              <caption className="sr-only">Versions of {title}</caption>
+              <caption className="sr-only">{ui('versionCaption', { title })}</caption>
               <thead><tr className="border-b border-neutral-200 text-start"><th scope="col" className="p-2 text-start">{ui('language')}</th><th scope="col" className="p-2 text-start">{ui('jurisdiction')}</th><th scope="col" className="p-2 text-start">{ui('version')}</th><th scope="col" className="p-2 text-start">{ui('status')}</th><th scope="col" className="p-2 text-start">{ui('translation')}</th><th scope="col" className="p-2 text-start">{ui('effective')}</th></tr></thead>
               <tbody>
                 {versions.map((v) => (

@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "Edit draf",
   "platform.legalAdmin.preview": "Pratinjau draf",
   "platform.legalAdmin.createDraft": "Buat draf",
-  "platform.legalAdmin.saveDraft": "Simpan draf"
+  "platform.legalAdmin.saveDraft": "Simpan draf",
+  "platform.legalAdmin.registryLoadError": "Daftar dokumen hukum tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+  "platform.legalAdmin.versionsLoadError": "Versi tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi.",
+  "platform.legalAdmin.versionCaption": "Versi {title}",
+  "platform.legalAdmin.governingLanguage": "Bahasa yang berlaku",
+  "platform.legalAdmin.notSet": "Belum diatur",
+  "platform.legalAdmin.plainText": "Teks hukum (teks biasa)",
+  "platform.legalAdmin.creating": "Sedang membuat…",
+  "platform.legalAdmin.saving": "Sedang menyimpan…",
+  "platform.legalAdmin.unsaved": "Ada perubahan yang belum Anda simpan.",
+  "platform.legalAdmin.untitled": "Tanpa judul",
+  "platform.legalAdmin.previewEmpty": "Belum ada yang bisa dipratinjau.",
+  "platform.legalAdmin.versionText": "Teks versi ini",
+  "platform.legalAdmin.approvalRecord": "Catatan persetujuan",
+  "platform.legalAdmin.auditHistory": "Riwayat audit",
+  "platform.legalAdmin.lifecycle": "Siklus dokumen"
 }

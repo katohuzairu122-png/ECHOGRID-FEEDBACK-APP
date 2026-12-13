@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "编辑草稿",
   "platform.legalAdmin.preview": "草稿预览",
   "platform.legalAdmin.createDraft": "创建草稿",
-  "platform.legalAdmin.saveDraft": "保存草稿"
+  "platform.legalAdmin.saveDraft": "保存草稿",
+  "platform.legalAdmin.registryLoadError": "无法加载法律文档登记册。请重新加载页面后重试。",
+  "platform.legalAdmin.versionsLoadError": "无法加载版本。请重新加载页面后重试。",
+  "platform.legalAdmin.versionCaption": "{title}的各个版本",
+  "platform.legalAdmin.governingLanguage": "约定优先适用的语言",
+  "platform.legalAdmin.notSet": "未设置",
+  "platform.legalAdmin.plainText": "法律文本（纯文本）",
+  "platform.legalAdmin.creating": "正在创建…",
+  "platform.legalAdmin.saving": "正在保存…",
+  "platform.legalAdmin.unsaved": "您有尚未保存的更改。",
+  "platform.legalAdmin.untitled": "无标题",
+  "platform.legalAdmin.previewEmpty": "暂无可预览内容。",
+  "platform.legalAdmin.versionText": "此版本的文本",
+  "platform.legalAdmin.approvalRecord": "审批记录",
+  "platform.legalAdmin.auditHistory": "审计历史",
+  "platform.legalAdmin.lifecycle": "生命周期"
 }

@@ -326,6 +326,21 @@
     "editDraft": "تعديل المسودة",
     "preview": "معاينة المسودة",
     "createDraft": "إنشاء مسودة",
-    "saveDraft": "حفظ المسودة"
+    "saveDraft": "حفظ المسودة",
+    "registryLoadError": "تعذّر تحميل السجل القانوني. أعد تحميل الصفحة للمحاولة مجددًا.",
+    "versionsLoadError": "تعذّر تحميل الإصدارات. أعد تحميل الصفحة للمحاولة مجددًا.",
+    "versionCaption": "إصدارات {title}",
+    "governingLanguage": "اللغة المعتمدة",
+    "notSet": "غير محدّد",
+    "plainText": "النص القانوني (نص عادي)",
+    "creating": "جارٍ الإنشاء…",
+    "saving": "جارٍ الحفظ…",
+    "unsaved": "لديك تغييرات غير محفوظة.",
+    "untitled": "بلا عنوان",
+    "previewEmpty": "لا يوجد شيء لمعاينته بعد.",
+    "versionText": "نص هذا الإصدار",
+    "approvalRecord": "سجل الموافقة",
+    "auditHistory": "سجل التدقيق",
+    "lifecycle": "دورة الحياة"
   }
 }

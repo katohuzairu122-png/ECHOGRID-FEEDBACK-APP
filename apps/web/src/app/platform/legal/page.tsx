@@ -26,7 +26,7 @@ export default async function LegalAdministrationPage() {
           Authoring, review, approval and publication of the fourteen fixed legal documents. Drafts are never public. A recorded internal approval is not independent legal-counsel review, and publishing a real legal agreement needs independent legal approval and the Owner’s authorization.
         </p>
       </header>
-      {registry === undefined ? <p role="alert">The legal registry could not be loaded. Reload the page to retry.</p> : (
+      {registry === undefined ? <p role="alert">{ui('registryLoadError')}</p> : (
         <ul className="grid gap-3 md:grid-cols-2" aria-label={ui('documentList')}>
           {LEGAL_DOCUMENTS.map((doc) => {
             const entry = registry.find((e) => e.slug === doc.slug);

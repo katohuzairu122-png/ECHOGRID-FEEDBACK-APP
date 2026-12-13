@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "Editar rascunho",
   "platform.legalAdmin.preview": "Prévia do rascunho",
   "platform.legalAdmin.createDraft": "Criar rascunho",
-  "platform.legalAdmin.saveDraft": "Guardar rascunho"
+  "platform.legalAdmin.saveDraft": "Guardar rascunho",
+  "platform.legalAdmin.registryLoadError": "Não foi possível carregar o registo jurídico. Recarregue a página para tentar novamente.",
+  "platform.legalAdmin.versionsLoadError": "Não foi possível carregar as versões. Recarregue a página para tentar novamente.",
+  "platform.legalAdmin.versionCaption": "Versões de {title}",
+  "platform.legalAdmin.governingLanguage": "Idioma prevalecente",
+  "platform.legalAdmin.notSet": "Não definido",
+  "platform.legalAdmin.plainText": "Texto jurídico (texto simples)",
+  "platform.legalAdmin.creating": "A criar…",
+  "platform.legalAdmin.saving": "A guardar…",
+  "platform.legalAdmin.unsaved": "Tem alterações não guardadas.",
+  "platform.legalAdmin.untitled": "Sem título",
+  "platform.legalAdmin.previewEmpty": "Ainda não há conteúdo para pré-visualizar.",
+  "platform.legalAdmin.versionText": "Texto desta versão",
+  "platform.legalAdmin.approvalRecord": "Registo de aprovação",
+  "platform.legalAdmin.auditHistory": "Histórico de auditoria",
+  "platform.legalAdmin.lifecycle": "Ciclo de vida"
 }

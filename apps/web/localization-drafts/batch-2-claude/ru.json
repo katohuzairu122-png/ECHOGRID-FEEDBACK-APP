@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "Редактировать черновик",
   "platform.legalAdmin.preview": "Предпросмотр черновика",
   "platform.legalAdmin.createDraft": "Создать черновик",
-  "platform.legalAdmin.saveDraft": "Сохранить черновик"
+  "platform.legalAdmin.saveDraft": "Сохранить черновик",
+  "platform.legalAdmin.registryLoadError": "Не удалось загрузить правовой реестр. Чтобы повторить попытку, перезагрузите страницу.",
+  "platform.legalAdmin.versionsLoadError": "Не удалось загрузить версии. Чтобы повторить попытку, перезагрузите страницу.",
+  "platform.legalAdmin.versionCaption": "Версии документа «{title}»",
+  "platform.legalAdmin.governingLanguage": "Определяющий язык",
+  "platform.legalAdmin.notSet": "Не задано",
+  "platform.legalAdmin.plainText": "Правовой текст (обычный текст)",
+  "platform.legalAdmin.creating": "Создание…",
+  "platform.legalAdmin.saving": "Сохранение…",
+  "platform.legalAdmin.unsaved": "У вас есть несохранённые изменения.",
+  "platform.legalAdmin.untitled": "Без заголовка",
+  "platform.legalAdmin.previewEmpty": "Пока нет содержимого для предпросмотра.",
+  "platform.legalAdmin.versionText": "Текст этой версии",
+  "platform.legalAdmin.approvalRecord": "Запись об утверждении",
+  "platform.legalAdmin.auditHistory": "История аудита",
+  "platform.legalAdmin.lifecycle": "Жизненный цикл"
 }

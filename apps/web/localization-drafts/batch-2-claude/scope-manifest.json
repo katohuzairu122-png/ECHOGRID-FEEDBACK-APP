@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1816,
+  "sourceKeysInNamespaces": 1831,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1748,
+  "inScope": 1763,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 621,
     "b3-branches": 154,
     "b4-landing": 320,
-    "b5-platform": 271,
+    "b5-platform": 286,
     "b6-legal": 197
   },
   "keys": [
@@ -7346,7 +7346,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.legalAdmin.approvalRecord",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.auditHistory",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.legalAdmin.createDraft",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.creating",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7366,6 +7381,11 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.legalAdmin.governingLanguage",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.legalAdmin.heading",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -7381,7 +7401,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.legalAdmin.lifecycle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.legalAdmin.newDraft",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.notSet",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.plainText",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7391,7 +7426,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.legalAdmin.previewEmpty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.registryLoadError",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.legalAdmin.saveDraft",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.saving",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7411,12 +7461,37 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.legalAdmin.unsaved",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.untitled",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.legalAdmin.version",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
+      "key": "platform.legalAdmin.versionCaption",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.versionText",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.legalAdmin.versions",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.legalAdmin.versionsLoadError",
       "namespace": "platform",
       "batch": "b5-platform"
     },

@@ -43,13 +43,13 @@ export function CreateDraftForm({ slug, documentTitle }: Readonly<{ slug: string
         <label className={labelCls}>{ui('language')}<select name="locale" defaultValue="en" className={control}><LanguageOptions /></select></label>
         <label className={labelCls}>{ui('jurisdiction')}<input name="jurisdiction" defaultValue="GLOBAL" maxLength={6} className={control} aria-describedby="jur-help" />
           <span id="jur-help" className="mt-1 block text-xs text-neutral-600">GLOBAL or a region code such as GB, US-CA.</span></label>
-        <label className={labelCls}>Governing language<select name="governingLocale" defaultValue="en" className={control}><option value="">Not set</option><LanguageOptions /></select></label>
+        <label className={labelCls}>{ui('governingLanguage')}<select name="governingLocale" defaultValue="en" className={control}><option value="">{ui('notSet')}</option><LanguageOptions /></select></label>
       </div>
       <label className={labelCls}>{ui('title')}<input name="title" required maxLength={200} className={control} /></label>
-      <label className={labelCls}>Legal text (plain text)<textarea name="body" required rows={8} maxLength={LEGAL_MAX_BODY_CHARS} className={`${control} font-mono`} />
+      <label className={labelCls}>{ui('plainText')}<textarea name="body" required rows={8} maxLength={LEGAL_MAX_BODY_CHARS} className={`${control} font-mono`} />
         <span className="mt-1 block text-xs text-neutral-600"># Heading, ## Subheading, - list item; blank line between paragraphs. HTML is never interpreted.</span></label>
       <Status state={state} />
-      <Button type="submit" disabled={pending}>{pending ? 'Creating…' : ui('createDraft')}</Button>
+      <Button type="submit" disabled={pending}>{pending ? ui('creating') : ui('createDraft')}</Button>
     </form>
   );
 }
@@ -84,16 +84,16 @@ export function DraftEditor({ version }: Readonly<{ version: LegalAdminVersion }
           <div className="flex gap-2"><dt className="font-medium text-neutral-600">Effective date:</dt><dd>Set at publication</dd></div>
         </dl>
         <label className={labelCls}>{ui('title')}<input name="title" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} className={control} /></label>
-        <label className={labelCls}>Governing language
-          <select name="governingLocale" value={governing} onChange={(e) => setGoverning(e.target.value)} className={control}><option value="">Not set</option><LanguageOptions /></select></label>
-        <label className={labelCls}>Legal text (plain text)
+        <label className={labelCls}>{ui('governingLanguage')}
+          <select name="governingLocale" value={governing} onChange={(e) => setGoverning(e.target.value)} className={control}><option value="">{ui('notSet')}</option><LanguageOptions /></select></label>
+        <label className={labelCls}>{ui('plainText')}
           <textarea name="body" value={body} onChange={(e) => setBody(e.target.value)} rows={18} className={`${control} font-mono`} dir={version.locale === 'ar' ? 'rtl' : 'ltr'} lang={version.locale} /></label>
         <p className="text-xs text-neutral-600">{body.length.toLocaleString('en-US')} / {LEGAL_MAX_BODY_CHARS.toLocaleString('en-US')} characters</p>
         {problems.length > 0 ? <ul role="alert" className="list-disc ps-8 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900">{problems.map((p) => <li key={p}>{p}</li>)}</ul> : null}
         <p className="text-xs text-neutral-600">Last saved {version.updatedAt.replace('T', ' ').slice(0, 19)} UTC</p>
-        {dirty ? <p role="status" className="rounded-md border border-amber-400 bg-amber-50 p-2 text-sm font-medium text-amber-900">You have unsaved changes.</p> : null}
+        {dirty ? <p role="status" className="rounded-md border border-amber-400 bg-amber-50 p-2 text-sm font-medium text-amber-900">{ui('unsaved')}</p> : null}
         <Status state={state} />
-        <Button type="submit" disabled={pending || problems.length > 0 || !dirty}>{pending ? 'Saving…' : ui('saveDraft')}</Button>
+        <Button type="submit" disabled={pending || problems.length > 0 || !dirty}>{pending ? ui('saving') : ui('saveDraft')}</Button>
       </form>
       <section aria-labelledby="preview-title" className="space-y-3">
         <h2 id="preview-title" className="text-base font-semibold text-neutral-950">{ui('preview')}</h2>
@@ -101,9 +101,9 @@ export function DraftEditor({ version }: Readonly<{ version: LegalAdminVersion }
           UNPUBLISHED DRAFT — not visible to the public and not legally effective. Not reviewed by independent legal counsel.
         </p>
         <article className="rounded-xl border border-dashed border-neutral-400 bg-white p-4 sm:p-5">
-          <h3 className="text-xl font-bold text-neutral-950">{title || 'Untitled'}</h3>
+          <h3 className="text-xl font-bold text-neutral-950">{title || ui('untitled')}</h3>
           <div lang={version.locale} dir={version.locale === 'ar' ? 'rtl' : 'ltr'} className="mt-4 max-w-[72ch] space-y-4 text-base leading-7 text-neutral-800">
-            {body.trim() ? <LegalTextBlocks blocks={blocks} /> : <p className="text-neutral-600">Nothing to preview yet.</p>}
+            {body.trim() ? <LegalTextBlocks blocks={blocks} /> : <p className="text-neutral-600">{ui('previewEmpty')}</p>}
           </div>
         </article>
       </section>
@@ -176,7 +176,7 @@ export function TranslationPanel({ version, allowed }: Readonly<{ version: Legal
         <label className={labelCls}>Translation status
           <select name="status" defaultValue={version.translationStatus === 'not_applicable' ? 'draft' : version.translationStatus} className={control}>
             {allowed.map((s) => <option key={s} value={s}>{labels[s]}</option>)}</select></label>
-        <Status state={state} /><Button type="submit" variant="outline" disabled={pending}>{pending ? 'Saving…' : 'Record translation status'}</Button></form>
+        <Status state={state} /><Button type="submit" variant="outline" disabled={pending}>{pending ? ui('saving') : 'Record translation status'}</Button></form>
     </Panel>
   );
 }

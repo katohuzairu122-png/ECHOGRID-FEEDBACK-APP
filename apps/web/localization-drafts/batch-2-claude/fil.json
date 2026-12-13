@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "I-edit ang burador",
   "platform.legalAdmin.preview": "Silipin ang burador",
   "platform.legalAdmin.createDraft": "Gumawa ng burador",
-  "platform.legalAdmin.saveDraft": "I-save ang burador"
+  "platform.legalAdmin.saveDraft": "I-save ang burador",
+  "platform.legalAdmin.registryLoadError": "Hindi na-load ang legal na rehistro. I-reload ang pahina para subukan muli.",
+  "platform.legalAdmin.versionsLoadError": "Hindi na-load ang mga bersyon. I-reload ang pahina para subukan muli.",
+  "platform.legalAdmin.versionCaption": "Mga bersyon ng {title}",
+  "platform.legalAdmin.governingLanguage": "Umiiral na wika",
+  "platform.legalAdmin.notSet": "Hindi nakatakda",
+  "platform.legalAdmin.plainText": "Legal na teksto (payak na teksto)",
+  "platform.legalAdmin.creating": "Ginagawa…",
+  "platform.legalAdmin.saving": "Sine-save…",
+  "platform.legalAdmin.unsaved": "May mga pagbabago kang hindi pa nai-save.",
+  "platform.legalAdmin.untitled": "Walang pamagat",
+  "platform.legalAdmin.previewEmpty": "Wala pang masisilip.",
+  "platform.legalAdmin.versionText": "Teksto ng bersyong ito",
+  "platform.legalAdmin.approvalRecord": "Talaan ng pag-apruba",
+  "platform.legalAdmin.auditHistory": "Kasaysayan ng pag-audit",
+  "platform.legalAdmin.lifecycle": "Siklo ng dokumento"
 }

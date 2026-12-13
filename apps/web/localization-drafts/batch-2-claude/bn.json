@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "খসড়া সম্পাদনা করুন",
   "platform.legalAdmin.preview": "খসড়ার পূর্বরূপ",
   "platform.legalAdmin.createDraft": "খসড়া তৈরি করুন",
-  "platform.legalAdmin.saveDraft": "খসড়া সংরক্ষণ করুন"
+  "platform.legalAdmin.saveDraft": "খসড়া সংরক্ষণ করুন",
+  "platform.legalAdmin.registryLoadError": "আইনি নিবন্ধন তালিকা লোড করা যায়নি। আবার চেষ্টা করতে পৃষ্ঠাটি পুনরায় লোড করুন।",
+  "platform.legalAdmin.versionsLoadError": "সংস্করণগুলো লোড করা যায়নি। আবার চেষ্টা করতে পৃষ্ঠাটি পুনরায় লোড করুন।",
+  "platform.legalAdmin.versionCaption": "{title}-এর সংস্করণসমূহ",
+  "platform.legalAdmin.governingLanguage": "প্রামাণ্য ভাষা",
+  "platform.legalAdmin.notSet": "নির্ধারণ করা হয়নি",
+  "platform.legalAdmin.plainText": "আইনি পাঠ (সাধারণ টেক্সট)",
+  "platform.legalAdmin.creating": "তৈরি হচ্ছে…",
+  "platform.legalAdmin.saving": "সংরক্ষণ হচ্ছে…",
+  "platform.legalAdmin.unsaved": "আপনার কিছু পরিবর্তন এখনো সংরক্ষিত হয়নি।",
+  "platform.legalAdmin.untitled": "শিরোনামহীন",
+  "platform.legalAdmin.previewEmpty": "পূর্বরূপ দেখার মতো কিছু নেই।",
+  "platform.legalAdmin.versionText": "এই সংস্করণের পাঠ",
+  "platform.legalAdmin.approvalRecord": "অনুমোদনের রেকর্ড",
+  "platform.legalAdmin.auditHistory": "নিরীক্ষার ইতিহাস",
+  "platform.legalAdmin.lifecycle": "জীবনচক্র"
 }

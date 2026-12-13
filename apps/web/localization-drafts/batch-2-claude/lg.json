@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "Kyusa ekibago",
   "platform.legalAdmin.preview": "Laba ekibago nga tekinnaterekebwa",
   "platform.legalAdmin.createDraft": "Tondawo ekibago",
-  "platform.legalAdmin.saveDraft": "Tereka ekibago"
+  "platform.legalAdmin.saveDraft": "Tereka ekibago",
+  "platform.legalAdmin.registryLoadError": "Olukalala lw’ebiwandiiko by’amateeka terugguddwawo. Ggulawo omuko nate ogezeeko.",
+  "platform.legalAdmin.versionsLoadError": "Enkyusa tezigguddwawo. Ggulawo omuko nate ogezeeko.",
+  "platform.legalAdmin.versionCaption": "Enkyusa za {title}",
+  "platform.legalAdmin.governingLanguage": "Olulimi olukulembera",
+  "platform.legalAdmin.notSet": "Tekiteekeddwawo",
+  "platform.legalAdmin.plainText": "Ebigambo by’amateeka (ebigambo ebitalina nteekateeka ey’enjawulo)",
+  "platform.legalAdmin.creating": "Kitondebwawo…",
+  "platform.legalAdmin.saving": "Kiterekebwa…",
+  "platform.legalAdmin.unsaved": "Waliwo enkyukakyuka z’otannatereka.",
+  "platform.legalAdmin.untitled": "Tekirina mutwe",
+  "platform.legalAdmin.previewEmpty": "Tewali kya kulaba nga tekinnaterekebwa.",
+  "platform.legalAdmin.versionText": "Ebigambo by’enkyusa eno",
+  "platform.legalAdmin.approvalRecord": "Ekiwandiiko ky’okukkiriza",
+  "platform.legalAdmin.auditHistory": "Ebyafaayo by’okukebera",
+  "platform.legalAdmin.lifecycle": "Emitendera gy’ekiwandiiko"
 }

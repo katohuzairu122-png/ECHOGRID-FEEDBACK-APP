@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "Taslağı düzenle",
   "platform.legalAdmin.preview": "Taslak önizlemesi",
   "platform.legalAdmin.createDraft": "Taslak oluştur",
-  "platform.legalAdmin.saveDraft": "Taslağı kaydet"
+  "platform.legalAdmin.saveDraft": "Taslağı kaydet",
+  "platform.legalAdmin.registryLoadError": "Hukuki belge sicili yüklenemedi. Yeniden denemek için sayfayı tekrar yükleyin.",
+  "platform.legalAdmin.versionsLoadError": "Sürümler yüklenemedi. Yeniden denemek için sayfayı tekrar yükleyin.",
+  "platform.legalAdmin.versionCaption": "{title} sürümleri",
+  "platform.legalAdmin.governingLanguage": "Esas alınan dil",
+  "platform.legalAdmin.notSet": "Ayarlanmadı",
+  "platform.legalAdmin.plainText": "Hukuki metin (düz metin)",
+  "platform.legalAdmin.creating": "Oluşturuluyor…",
+  "platform.legalAdmin.saving": "Kaydediliyor…",
+  "platform.legalAdmin.unsaved": "Kaydedilmemiş değişiklikleriniz var.",
+  "platform.legalAdmin.untitled": "Başlıksız",
+  "platform.legalAdmin.previewEmpty": "Henüz önizlenecek içerik yok.",
+  "platform.legalAdmin.versionText": "Bu sürümün metni",
+  "platform.legalAdmin.approvalRecord": "Onay kaydı",
+  "platform.legalAdmin.auditHistory": "Denetim geçmişi",
+  "platform.legalAdmin.lifecycle": "Yaşam döngüsü"
 }

@@ -326,6 +326,21 @@
     "editDraft": "Modifier le brouillon",
     "preview": "Aperçu du brouillon",
     "createDraft": "Créer un brouillon",
-    "saveDraft": "Enregistrer le brouillon"
+    "saveDraft": "Enregistrer le brouillon",
+    "registryLoadError": "Le registre juridique n’a pas pu être chargé. Rechargez la page pour réessayer.",
+    "versionsLoadError": "Impossible de charger les versions. Rechargez la page pour réessayer.",
+    "versionCaption": "Versions de {title}",
+    "governingLanguage": "Langue faisant foi",
+    "notSet": "Non défini",
+    "plainText": "Texte juridique (texte brut)",
+    "creating": "Création…",
+    "saving": "Enregistrement…",
+    "unsaved": "Vous avez des modifications non enregistrées.",
+    "untitled": "Sans titre",
+    "previewEmpty": "Rien à prévisualiser pour le moment.",
+    "versionText": "Texte de cette version",
+    "approvalRecord": "Registre d’approbation",
+    "auditHistory": "Historique d’audit",
+    "lifecycle": "Cycle de vie"
   }
 }

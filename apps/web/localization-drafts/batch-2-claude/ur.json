@@ -1746,5 +1746,20 @@
   "platform.legalAdmin.editDraft": "مسودے میں ترمیم کریں",
   "platform.legalAdmin.preview": "مسودے کا پیش منظر",
   "platform.legalAdmin.createDraft": "مسودہ بنائیں",
-  "platform.legalAdmin.saveDraft": "مسودہ محفوظ کریں"
+  "platform.legalAdmin.saveDraft": "مسودہ محفوظ کریں",
+  "platform.legalAdmin.registryLoadError": "قانونی رجسٹر لوڈ نہیں ہو سکا۔ دوبارہ کوشش کے لیے صفحہ ری لوڈ کریں۔",
+  "platform.legalAdmin.versionsLoadError": "ورژن لوڈ نہیں ہو سکے۔ دوبارہ کوشش کے لیے صفحہ ری لوڈ کریں۔",
+  "platform.legalAdmin.versionCaption": "{title} کے ورژن",
+  "platform.legalAdmin.governingLanguage": "حاکم زبان",
+  "platform.legalAdmin.notSet": "مقرر نہیں",
+  "platform.legalAdmin.plainText": "قانونی متن (سادہ متن)",
+  "platform.legalAdmin.creating": "بنایا جا رہا ہے…",
+  "platform.legalAdmin.saving": "محفوظ کیا جا رہا ہے…",
+  "platform.legalAdmin.unsaved": "آپ کی کچھ تبدیلیاں ابھی محفوظ نہیں ہوئیں۔",
+  "platform.legalAdmin.untitled": "بلا عنوان",
+  "platform.legalAdmin.previewEmpty": "ابھی پیش منظر کے لیے کچھ نہیں ہے۔",
+  "platform.legalAdmin.versionText": "اس ورژن کا متن",
+  "platform.legalAdmin.approvalRecord": "منظوری کا ریکارڈ",
+  "platform.legalAdmin.auditHistory": "آڈٹ کی تاریخ",
+  "platform.legalAdmin.lifecycle": "زندگی کا چکر"
 }
