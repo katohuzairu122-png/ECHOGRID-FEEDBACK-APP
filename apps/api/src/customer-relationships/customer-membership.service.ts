@@ -147,18 +147,26 @@ export class CustomerMembershipService {
         if (membership.status !== 'left') {
           throw new AppError('This membership cannot be reactivated by the customer.', 409, 'MEMBERSHIP_NOT_REACTIVATABLE');
         }
-        membership = await repos.customerMemberships.reactivate(
+        const restored = await repos.customerMemberships.reactivateLeft(
           membership.id,
+          input.customerId,
+          input.businessId,
           input.onboardingSource,
           input.onboardingReference,
         );
+        if (!restored) {
+          throw new AppError('This membership cannot be reactivated by the customer.', 409, 'MEMBERSHIP_NOT_REACTIVATABLE');
+        }
+        membership = restored;
+        // A left membership never inherits a stale grant, even if a legacy
+        // import or an interrupted historical process left it marked active.
+        // Revocation and the new explicit consent are in this transaction.
+        await repos.consentGrants.revokeActiveForPurpose(input.customerId, input.businessId, 'join_loyalty');
       }
 
-      const existingJoinConsent = await repos.consentGrants.findActive(
-        input.customerId,
-        input.businessId,
-        'join_loyalty',
-      );
+      const existingJoinConsent = isNewOccurrence && isRejoin
+        ? undefined
+        : await repos.consentGrants.findActive(input.customerId, input.businessId, 'join_loyalty');
       let joinConsentId: string | undefined = existingJoinConsent?.id;
       if (!existingJoinConsent) {
         const grant = await repos.consentGrants.create({
