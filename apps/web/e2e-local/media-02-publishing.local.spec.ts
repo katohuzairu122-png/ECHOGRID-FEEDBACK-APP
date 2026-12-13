@@ -237,3 +237,45 @@ test('9 business owner: a suspended public profile shows the restricted explanat
     expect(errors).toEqual([]); await ctx.close();
   } finally { /* suspension is one-way by design (database guard); this is the last journey on a disposable database */ }
 });
+
+
+// MEDIA-04BD: explicitly selected disposable stack with authorized synthetic provider and private bucket.
+test('official media attachment acceptance: saved draft, image/video, removal, publication and customer access', async ({browser}) => {
+  test.skip(process.env.MEDIA04BD_ACCEPTANCE !== 'true','requires dedicated disposable media-enabled stack');
+  const image = process.env.MEDIA04BD_IMAGE;
+  const video = process.env.MEDIA04BD_VIDEO;
+  expect(image).toBeTruthy(); expect(video).toBeTruthy();
+  const owner = await signedIn(browser,'owner',{width:390,height:844});
+  await owner.page.goto('/platform/network-moderation/publishing'); await collapseDevelopmentBadge(owner.page);
+  await owner.page.getByLabel('Content').fill('Disposable official media acceptance '+tag);
+  await owner.page.getByRole('button',{name:'Save draft'}).click();
+  const panel=owner.page.getByRole('region',{name:'Add media to saved draft'});
+  const upload=panel.locator('input[type=file]');
+  await expect(upload).toBeVisible({timeout:30000});
+  await upload.setInputFiles(image!);
+  await panel.getByRole('button',{name:'Screen and attach'}).click();
+  await expect(panel.getByText('Screened and stored',{exact:true})).toBeVisible({timeout:70000});
+  await expect(panel.getByAltText('Draft media preview')).toBeVisible();
+  const img=panel.getByAltText('Draft media preview');
+  await expect.poll(()=>img.evaluate(e=>(e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await panel.getByRole('button',{name:'Remove attachment'}).click();
+  await expect(upload).toBeVisible();
+  await upload.setInputFiles(video!);
+  await panel.getByRole('button',{name:'Screen and attach'}).click();
+  await expect(panel.getByText('Screened and stored',{exact:true})).toBeVisible({timeout:70000});
+  await expect(panel.locator('video')).toBeVisible();
+  expect(await owner.page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)).toBe(true);
+  await owner.page.getByRole('button',{name:'Publish',exact:true}).click();
+  await expect(owner.page.getByText(/published/i).first()).toBeVisible({timeout:30000});
+  const customer=await browser.newContext({viewport:{width:390,height:844}});
+  await customer.addCookies([{name:'ff_customer_token',value:customerToken,url:'http://localhost:3000'}]);
+  const page=await customer.newPage();
+  await page.goto('/loyalty/dashboard/community/feed'); await collapseDevelopmentBadge(page);
+  const card=page.locator('article').filter({hasText:'Disposable official media acceptance '+tag});
+  await expect(card.locator('video')).toBeVisible({timeout:30000});
+  const src=await card.locator('video').getAttribute('src');
+  expect(src).toMatch(/^\/api\/official-media\//);
+  const anonymous=await browser.newContext();
+  expect((await anonymous.request.get('http://localhost:3000'+src)).status()).toBe(404);
+  await anonymous.close(); await customer.close(); await owner.ctx.close();
+});

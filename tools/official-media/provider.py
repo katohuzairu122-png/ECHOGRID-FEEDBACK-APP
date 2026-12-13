@@ -103,6 +103,9 @@ class RekognitionModeration:
         # this implementation does not delete evidence or invent a retention duration.
         checksum = digest(data)
         key = "tentaship-official-moderation/" + checksum + ".mp4"
+        public = self.s3.get_public_access_block(Bucket=self.bucket).get("PublicAccessBlockConfiguration", {})
+        if not all(public.get(k) is True for k in ("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets")):
+            return "UNAVAILABLE"
         self.s3.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=mime,
                            Metadata={"sha256": checksum}, ServerSideEncryption="AES256")
         token = hashlib.sha256((checksum + ":" + self.policy_version + ":" + str(self.threshold)).encode()).hexdigest()
@@ -160,6 +163,12 @@ def screen_media(data, mime, checksum, moderator, scanner=malware_scan):
             "malware": malware if malware in ("PASS", "BLOCKED") else "UNAVAILABLE",
             "content": content if content in ("PASS", "BLOCKED", "REVIEW_REQUIRED") else "UNAVAILABLE"}
 
+class PrivateServer(HTTPServer):
+    def get_request(self):
+        sock, address = super().get_request()
+        sock.settimeout(15)
+        return sock, address
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_args):
         pass
@@ -192,6 +201,11 @@ class Handler(BaseHTTPRequestHandler):
             if len(data) != length:
                 raise ValueError("incomplete body")
             if self.path == "/normalize":
+                checked(data, mime, checksum)
+                scan = malware_scan(data)
+                if scan != "PASS":
+                    self.response(422 if scan == "BLOCKED" else 503, b"media refused", "text/plain")
+                    return
                 output, duration = normalize_media(data, mime, checksum)
                 headers = {"X-Decoded": "true", "X-Metadata-Removed": "true",
                            "X-Input-Sha256": checksum, "X-Output-Sha256": digest(output)}
@@ -210,5 +224,5 @@ if __name__ == "__main__":
     if len(os.environ.get("OFFICIAL_MEDIA_SERVICE_TOKEN", "")) < 32:
         raise SystemExit("private service authentication required")
     # Explicit deployment configuration is required to bind anything except loopback.
-    HTTPServer((os.environ.get("OFFICIAL_MEDIA_LISTEN_HOST", "127.0.0.1"),
+    PrivateServer((os.environ.get("OFFICIAL_MEDIA_LISTEN_HOST", "127.0.0.1"),
                 int(os.environ.get("OFFICIAL_MEDIA_PORT", "8080"))), Handler).serve_forever()
