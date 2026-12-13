@@ -1,5 +1,8 @@
+import { execFileSync } from 'node:child_process';
+import { LOCALE_REGISTRY, SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 import { describe, it, expect, vi } from 'vitest';
 import swSource from '../public/sw.js?raw';
+import offlineSource from '../public/offline.html?raw';
 
 /**
  * Regression tests for public/sw.js -- the PWA service worker.
@@ -35,7 +38,7 @@ import swSource from '../public/sw.js?raw';
  * `UNDEFINED -> TypeError`.
  */
 
-const CACHE_NAME = 'echo-grid-shell-v2';
+const CACHE_NAME = 'echo-grid-shell-v3';
 const OFFLINE_URL = '/offline.html';
 
 /** Minimal stand-in for the Response constructor the worker calls. Records
@@ -74,6 +77,7 @@ function loadServiceWorker(
     existingCacheKeys?: string[];
     cachedOfflineShell?: unknown;
     fetchImpl?: () => Promise<unknown>;
+    cacheUnavailable?: boolean;
   } = {},
 ) {
   const handlers = new Map<string, Handler>();
@@ -84,7 +88,10 @@ function loadServiceWorker(
   };
 
   const caches = {
-    open: vi.fn(async () => cache),
+    open: vi.fn(async () => {
+      if (options.cacheUnavailable) throw new Error('Storage unavailable');
+      return cache;
+    }),
     keys: vi.fn(async () => options.existingCacheKeys ?? []),
     delete: vi.fn(async () => true),
     // Deliberately present and deliberately never expected to be called:
@@ -150,9 +157,9 @@ describe('service worker: install', () => {
 });
 
 describe('service worker: activate', () => {
-  it('deletes caches from older versions and keeps the current one', async () => {
+  it('deletes only older Tentaship offline shells and keeps the current one', async () => {
     const { handlers, caches } = loadServiceWorker({
-      existingCacheKeys: ['echo-grid-shell-v0', 'echo-grid-shell-v1', CACHE_NAME, 'some-other-cache'],
+      existingCacheKeys: ['echo-grid-shell-v0', 'echo-grid-shell-v1', 'echo-grid-shell-v2', CACHE_NAME, 'some-other-cache', 'echo-grid-shell-v2-unrelated', 'echo-grid-shell-v4'],
     });
 
     await runLifecycle(handlers.get('activate'));
@@ -160,7 +167,10 @@ describe('service worker: activate', () => {
     expect(caches.delete).toHaveBeenCalledWith('echo-grid-shell-v0');
     // Installed apps still holding the v1 shell replace it on update (no reinstall needed).
     expect(caches.delete).toHaveBeenCalledWith('echo-grid-shell-v1');
-    expect(caches.delete).toHaveBeenCalledWith('some-other-cache');
+    expect(caches.delete).toHaveBeenCalledWith('echo-grid-shell-v2');
+    expect(caches.delete).not.toHaveBeenCalledWith('some-other-cache');
+    expect(caches.delete).not.toHaveBeenCalledWith('echo-grid-shell-v2-unrelated');
+    expect(caches.delete).not.toHaveBeenCalledWith('echo-grid-shell-v4');
     // The one that must survive: deleting it here would evict the shell
     // install() just wrote, leaving the worker with nothing to fall back to.
     expect(caches.delete).not.toHaveBeenCalledWith(CACHE_NAME);
@@ -259,3 +269,44 @@ describe('service worker: private-data boundary (CX-16)', () => {
   });
 });
 
+
+
+/** Execute only the self-contained presentation bootstrap in a fake document. */
+function applyOfflineLocale(html: string, storedLocale: string) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  Object.defineProperty(doc, 'cookie', { value: 'ff_locale=' + storedLocale });
+  const script = doc.querySelector('script[data-tentaship-offline-language]')?.textContent;
+  expect(script).toBeTruthy();
+  new Function('document', script!)(doc);
+  return doc;
+}
+
+describe('service worker: existing language on cached and last-resort offline screens', () => {
+  const headings = {
+    en: "You're offline", es: 'Sin conexión', fr: 'Vous êtes hors ligne', ar: 'أنت غير متصل بالإنترنت',
+  } as Record<string, string>;
+
+  it('keeps both embedded scripts synchronized with the public registry and reviewed offline copy', () => {
+    expect(() => execFileSync(process.execPath, ['--experimental-strip-types', 'scripts/generate-offline-localization.mjs', '--check'], { stdio: 'pipe' })).not.toThrow();
+  });
+
+  it.each(SUPPORTED_LOCALES)('uses selected %s even without CacheStorage', async (locale) => {
+    const { handlers } = loadServiceWorker({
+      cacheUnavailable: true,
+      fetchImpl: async () => { throw new TypeError('Network unavailable'); },
+    });
+    const missing = (await runFetch(handlers.get('fetch'), 'navigate')) as FakeResponse;
+    expect(missing.status).toBe(503);
+    for (const shell of [offlineSource, missing.body]) {
+      const doc = applyOfflineLocale(shell, locale);
+      expect(doc.documentElement.lang).toBe(locale);
+      expect(doc.documentElement.dir).toBe(LOCALE_REGISTRY[locale].direction);
+      expect(doc.querySelector('h1')?.textContent).toBe(headings[locale]);
+      expect(doc.title).toContain('Tentaship');
+    }
+  });
+
+  it.each(['ur', 'zh-Hans', 'constructor', 'unknown'])('does not activate draft or unrecognized %s from a cookie', (value) => {
+    expect(applyOfflineLocale(offlineSource, value).documentElement.lang).toBe('en');
+  });
+});

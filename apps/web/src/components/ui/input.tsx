@@ -11,9 +11,11 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
  * never drift apart.
  */
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, ...props }, ref) => (
+  ({ className, dir, type, ...props }, ref) => (
     <input
       ref={ref}
+      type={type}
+      dir={dir ?? (type === 'email' || type === 'tel' || type === 'url' ? 'ltr' : undefined)}
       className={cn(
         'flex h-10 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900',
         'placeholder:text-neutral-400',

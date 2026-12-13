@@ -1,3 +1,4 @@
+import { publishedLogoAssetIdSql, verifiedBusinessSql, type BusinessIdentity } from './network-business-identity';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { networkPosts, networkPostRevisions } from '../db/schema/network-posts';
@@ -61,6 +62,10 @@ export type PostEligibility = {
   canPrepareDrafts: boolean;
   canSubmit: boolean;
   missing: ('business_active' | 'profile_published')[];
+  /** MEDIA-FINAL-01C: server-derived. `restricted` = the business or its public profile is suspended; `pending_review` = the profile is awaiting platform review. The page never decides this. */
+  state?: 'eligible' | 'missing_requirements' | 'pending_review' | 'restricted';
+  /** MEDIA-FINAL-01A: the business's authoritative publisher identity (logo asset id and verified status). */
+  identity?: BusinessIdentity;
 };
 
 const notFound = () => new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
@@ -216,7 +221,20 @@ export class NetworkBusinessPostService {
    * publication state; Business Network (B2B) participation, terms, verification and plan are separate and are NOT consulted here.
    */
   async eligibility(businessId: string): Promise<PostEligibility> {
-    return this.readEligibility(this.db, businessId);
+    const base = await this.readEligibility(this.db, businessId);
+    // MEDIA-FINAL-01A/01C: the five-way state and the authoritative identity are derived HERE, from the database, never by the page.
+    const res = await this.db.execute(sql`
+      select b.status as business_status,
+             exists (select 1 from business_profile_revisions r where r.business_id = b.id and r.status = 'submitted') as profile_pending,
+             ${publishedLogoAssetIdSql(sql`b.id`)} as logo_asset_id,
+             ${verifiedBusinessSql(sql`b.id`)} as verified
+        from businesses b where b.id = ${businessId}::uuid`);
+    const x = (res.rows as { business_status: string; profile_pending: boolean; logo_asset_id: string | null; verified: boolean }[])[0];
+    const restricted = x?.business_status === 'suspended' || base.publicationState === 'suspended';
+    const state: PostEligibility['state'] = restricted ? 'restricted'
+      : base.canSubmit ? 'eligible'
+        : base.businessActive && x?.profile_pending ? 'pending_review' : 'missing_requirements';
+    return { ...base, state, identity: { logoAssetId: x?.logo_asset_id ?? null, verified: x?.verified === true } };
   }
 
   private async readEligibility(runner: Pick<Database, 'select'>, businessId: string): Promise<PostEligibility> {

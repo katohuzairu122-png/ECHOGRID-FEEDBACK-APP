@@ -9,6 +9,7 @@ import { RoleProvisioningService } from '../../src/rbac/role-provisioning.servic
 import { errorHandler } from '../../src/lib/error-handler';
 import { auditTrail } from '../../src/middleware/audit';
 import { networkBusinessPostRoutes } from '../../src/network/network-business-post.routes';
+import { NetworkBusinessPostService } from '../../src/network/network-business-post.service';
 import { NetworkPostService } from '../../src/network/network-post.service';
 import { BusinessProfileService } from '../../src/business-profile/business-profile.service';
 import { signAccessToken, signImpersonationToken } from '../../src/auth/jwt';
@@ -195,6 +196,70 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
     expect(Number((await q(`select count(*)::int n from platform_owner_designations where ended_at is null`))[0].n)).toBe(0);
     // A category is a label only: publishing a special offer or loyalty reward post creates no reward record.
     expect(Number((await q(`select count(*)::int n from loyalty_rewards`))[0].n)).toBe(rewardsBefore);
+  });
+
+  it('MEDIA-FINAL-01A/01C: the publisher identity is the business\'s authoritative record (logo, verified status) and eligibility is a server-derived state', async () => {
+    const svc = new NetworkBusinessPostService(buildDb(client));
+    const feed = createNetworkFeedSource(buildDb(client));
+    const inFeed = async (h: string) => (await feed.listVisible({ customerId: randomUUID(), cursor: null, limit: 50, filter: 'all', includeBusinessPosts: true, includeBusinessImages: true, includeCustomerPosts: false })).items.find((i) => i.handle === h);
+    // A fresh business D with a published profile that has a ready logo asset of its own.
+    const admin = createRepositories(buildDb(client));
+    const owner = (await admin.users.create({ email: `bp3-ownerD-${run}@example.test`, fullName: 'ownerD', passwordHash: await pbkdf2Hash('unused-password-1', 1000), status: 'active' })).id;
+    const bizD = (await admin.businesses.create({ name: 'Post D', slug: `bp3-d-${run}` })).id;
+    const catalog = (await q('select id from business_categories limit 1'))[0]?.id as string | undefined;
+    if (catalog) await q('update businesses set category_id=$2 where id=$1', [bizD, catalog]);
+    const logo = (await q(`insert into business_assets (business_id, kind, storage_key, content_type, byte_size, sha256, width, height, status, ready_at)
+      values ($1,'profile_logo',$2,'image/png',1000,$3,64,64,'ready',now()) returning id`, [bizD, `d-${run}`, 'a'.repeat(64)]))[0].id as string;
+    const profiles = new BusinessProfileService(buildDb(client));
+    const draft = await profiles.saveDraft(bizD, { userId: owner, role: 'business' }, {
+      websiteUrl: 'https://cafe.example',
+      translations: [{ locale: 'en', displayName: `Dcafe ${tag}`, summary: 'Coffee', description: 'Fresh coffee daily.' }],
+      locations: [{ kind: 'place', label: 'Main shop', countryCode: 'GB', city: 'London' }],
+      presentation: { logoAssetId: logo },
+    } as never);
+    // pending review: the profile is submitted and waiting
+    expect(await svc.eligibility(bizD)).toMatchObject({ state: 'missing_requirements', canSubmit: false });
+    const sub = await profiles.submit(bizD, { userId: owner, role: 'business' }, draft.revisionId!);
+    expect(await svc.eligibility(bizD)).toMatchObject({ state: 'pending_review', canSubmit: false, identity: { logoAssetId: null, verified: false } });
+    await profiles.approve(draft.revisionId!, { userId: id.mod1!, role: 'platform_admin' }, sub.digest);
+    // eligible; the logo is the published profile's ready asset; not verified
+    expect(await svc.eligibility(bizD)).toMatchObject({ state: 'eligible', canSubmit: true, identity: { logoAssetId: logo, verified: false } });
+
+    // a published business post for D appears in the Feed with the logo asset id and NO badge
+    const roles = await new RoleProvisioningService(admin).seedDefaultRoles(bizD, owner);
+    await admin.userBusinessRoles.grant({ userId: owner, businessId: bizD, branchId: null, roleId: roles.Owner, createdBy: owner });
+    const ownerTok = await signAccessToken(owner, SECRET);
+    const post = await call({ method: 'POST', body: body('Identity check post'), token: ownerTok, businessId: bizD });
+    expect(post.status, post.text).toBe(201);
+    await call({ method: 'POST', path: `/${post.data.handle}/submit`, token: ownerTok, businessId: bizD });
+    const rev = (await q(`select r.id from network_post_revisions r join network_posts p on p.id=r.post_id where p.handle=$1 and r.status='submitted'`, [post.data.handle]))[0].id as string;
+    await moderation.approve(rev, id.mod2!);
+    const plain = await inFeed(post.data.handle);
+    expect(plain).toMatchObject({ contentClass: 'business_post', businessName: `Dcafe ${tag}`, businessLogoAssetId: logo });
+    expect(plain?.businessVerified).toBeUndefined();
+
+    // verification comes ONLY from the platform's verification record, and only while current. Subscription, plan or profile completeness confer nothing.
+    // (Seeding only: the verification lifecycle and its triggers have their own suite; this test exercises the READ path, so the row is written directly.)
+    await client.query('alter table business_verifications disable trigger business_verifications_guard_trg');
+    try {
+      await q(`insert into business_verifications (business_id, state, version, verified_at, expires_at) values ($1,'verified',1, now(), now() + interval '30 days')`, [bizD]);
+      expect(await svc.eligibility(bizD)).toMatchObject({ identity: { verified: true } });
+      expect((await inFeed(post.data.handle))?.businessVerified).toBe(true);
+      await q(`update business_verifications set expires_at = now() - interval '1 minute' where business_id=$1`, [bizD]);
+      expect((await svc.eligibility(bizD)).identity?.verified).toBe(false);
+      expect((await inFeed(post.data.handle))?.businessVerified).toBeUndefined();
+      await q(`update business_verifications set state='revoked', expires_at = null where business_id=$1`, [bizD]);
+      expect((await inFeed(post.data.handle))?.businessVerified).toBeUndefined();
+    } finally { await client.query('alter table business_verifications enable always trigger business_verifications_guard_trg'); }
+    // another business never borrows this identity
+    const other = await inFeed(post.data.handle);
+    expect(other?.businessLogoAssetId).toBe(logo);
+    expect((await svc.eligibility(bizA)).identity?.logoAssetId).toBeNull();
+
+    // restricted: a suspended business, or a suspended public profile, is shown as restricted (no detail beyond that)
+    await q(`update businesses set status='suspended' where id=$1`, [bizD]);
+    try { expect(await svc.eligibility(bizD)).toMatchObject({ state: 'restricted', canSubmit: false }); } finally { await q(`update businesses set status='active' where id=$1`, [bizD]); }
+    expect((await svc.eligibility(bizD)).state).toBe('eligible');
   });
 
   it('a post may link only to the business\'s own published website (or its subdomains); lookalike hosts and a business with no published profile cannot link', async () => {

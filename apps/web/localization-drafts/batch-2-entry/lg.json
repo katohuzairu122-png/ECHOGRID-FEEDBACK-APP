@@ -2695,7 +2695,54 @@
       "publishingAs": "Okukuba ng'",
       "identityOfficial": "Omuwandiisi owa mateeka",
       "identityBusiness": "Akawunti y'obusuubuzi",
-      "identityCustomer": "Memba w'ekitundu"
+      "identityCustomer": "Memba w'ekitundu",
+      "logoAlt": "Akabonero ka {name}",
+      "profileLink": "Laba ku profayiro ya {name} eri bonna",
+      "verified": "Bizinensi eyakakasibwa",
+      "verifiedHint": "Ekakasiddwa Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Etegekedde okufulumizibwa",
+          "body": "Profayiro ya bizinensi yo efulumiziddwa era bizinensi yo ekola. Ebiwandiiko by'oweereza bibalirirwa ne bisengekebwa ng'amateeka g'Ekibiina bwe gali."
+        },
+        "missing_requirements": {
+          "title": "Ebyetaagisa okumaliriza",
+          "body": "Osobola okuwandiika n'okutereka ebiwandiiko ebitannaweebwayo kati. Okuweereza ekiwandiiko okukigeraageranya, maliriza bino wammanga."
+        },
+        "pending_review": {
+          "title": "Profayiro erindiridde okugeraageranyizibwa",
+          "body": "Profayiro ya bizinensi yo erindiridde okugeraageranyizibwa ekifo. Osobola okuwandiika n'okutereka ebiwandiiko ebitannaweebwayo kati; okuweereza kujja kuggulwawo profayiro bw'efulumizibwa."
+        },
+        "restricted": {
+          "title": "Okufulumya kuziyiziddwa",
+          "body": "Okufulumya kuziyiziddwa ku bizinensi eno. Ebyafaayo by'ebiwandiiko byo bisigala nga bisobola okusomebwa. Ggulawo ebirango byo olabe by'osobola okukola oluvannyuma.",
+          "next": "Ggulawo ebirango by'okulondoola"
+        },
+        "unavailable": {
+          "title": "Okufulumya tekuliiwo",
+          "body": "Okufulumya mu Kibiina tekuliiwo wansi w'enkola eriwo kati. Ebiwandiiko byo ebitannaweebwayo n'ebyafaayo bisigala nga bisobola okusomebwa."
+        }
+      },
+      "moderation": {
+        "nextTitle": "By'osobola okukola oluvannyuma",
+        "viewPost": "Laba ekiwandiiko",
+        "trackLabel": "Enkulaakulana y'okujulira",
+        "stepDecision": "Ekyasalibwawo",
+        "stepAppeal": "Okujulira kufunyiddwa",
+        "stepFinal": "Ekyasalibwawo ekisembayo",
+        "next": {
+          "revision_rejected": "Kyusa ekiwandiiko kigoberere etteeka eryolesebwa, olyoke okiweereze nate. Enkyusa egaanibwa tefulumizibwa ne wadde.",
+          "post_removed": "Soma etteeka eryolesebwa otegeke ekiwandiiko ekipya ekigoberera. Bw'otakkiriziganya n'ekyasalibwawo, osobola okujulira ng'ekiseera ky'okujulira kikyali kyaggule.",
+          "post_removed_after_report": "Soma etteeka eryolesebwa otegeke ekiwandiiko ekipya ekigoberera. Bw'otakkiriziganya n'ekyasalibwawo, osobola okujulira ng'ekiseera ky'okujulira kikyali kyaggule.",
+          "level_1": "Omuntu ayiga ebiwandiiko byo nga tebinnafulumizibwa. Goberera Omutindo gw'Ekibiina ebiwandiiko byo bisobole okukkirizibwa.",
+          "level_2": "Okufulumya kuyimiriziddwa ku bizinensi yo, n'olwekyo ebiwandiiko ebipya tebisobola kufulumizibwa. Ekiseera ky'okujulira bwe kiba kyaggule osobola okujulira. Okuziyiza kuggyibwawo kwokka ekifo bwe kisazeewo, so si bwangu bwokka.",
+          "appeal_upheld": "Ekyasalibwawo ekyasooka kisigalawo era okujulira kuggaddwa. Tegeka ebiwandiiko ebipya bigoberere etteeka eryolesebwa.",
+          "appeal_overturned": "Ekyasalibwawo kyaggyibwawo. Tewali kikolwa kyetaagisa.",
+          "appeal_overturned_post_restored": "Ekyasalibwawo kyaggyibwawo era ekiwandiiko kikomyewo. Tewali kikolwa kyetaagisa.",
+          "appeal_modified": "Ekyasalibwawo kyakyusibwa oluvannyuma lw'okujulira kwo. Soma ekyasalibwawo ekipya waggulu.",
+          "severity_modified": "Ekyasalibwawo kyakyusibwa oluvannyuma lw'okujulira kwo. Soma ekyasalibwawo ekipya waggulu."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Ggulawo ekiwandiikiro kya Tentaship Community okulangirira ekiseera ky’okufuna empeera",

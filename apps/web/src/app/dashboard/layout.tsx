@@ -1,3 +1,4 @@
+import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import { keepStaffSurfacesOffCashierHost } from '@/lib/cashier/host-guard';
 import { redirect } from 'next/navigation';
 import { hasSession, isImpersonating } from '@/lib/session';
@@ -51,6 +52,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       skipLabel={t('skip')}
       context={
         <>
+          <PreviewLanguageSelector />
           <p className="text-sm font-semibold">{business?.name ?? t('business')}</p>
           {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
           {kind === 'management' && (

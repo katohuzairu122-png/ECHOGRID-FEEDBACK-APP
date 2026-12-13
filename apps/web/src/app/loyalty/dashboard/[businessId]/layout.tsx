@@ -1,3 +1,4 @@
+import { canPreviewLanguages } from '@/i18n/local-preview';
 import { NextIntlClientProvider } from 'next-intl';
 import { resolveSupportedLocale, type BusinessPublicDto } from '@echo-grid-feedback/shared-types';
 import { publicApiFetch } from '@/lib/public-api-client';
@@ -43,8 +44,8 @@ export default async function LoyaltyBusinessLayout({
   }
 
   // Customer's own choice (saved preference, then cookie) > business default > English.
-  const locale = resolveSupportedLocale((await getLocaleOverride()) ?? business?.defaultLocale);
-  const messages = await loadMessages(locale);
+  const locale = (await getLocaleOverride()) ?? resolveSupportedLocale(business?.defaultLocale);
+  const messages = await loadMessages(locale, await canPreviewLanguages());
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>

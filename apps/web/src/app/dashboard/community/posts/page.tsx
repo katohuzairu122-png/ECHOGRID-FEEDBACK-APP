@@ -1,12 +1,15 @@
+import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 import { redirect } from 'next/navigation';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import { getBusinessCommunityStatus } from '@/lib/business-community';
-import { getBusinessPosts, getPostEligibility } from '@/lib/business-posts';
+import { deriveEligibilityView, getBusinessPosts, getPostEligibility } from '@/lib/business-posts';
 import { communityHubGate } from '@/lib/workspace-guard';
 import { OverviewPanel, WorkspaceState } from '@/components/workspace/overview-components';
 import Link from 'next/link';
 import { ResponsibilityNotice } from '../responsibility-notice';
+import { publicMediaUrl } from '@/lib/public-media';
+import { EligibilityPanel } from './eligibility-panel';
 import { PostsManager } from './posts-manager';
 
 /**
@@ -33,31 +36,16 @@ export default async function CommunityPostsPage() {
       ) : (
         <>
           {!publishingOpen ? <WorkspaceState>{rollout.state === 'ready' ? t('closed') : t('statusUnknown')}</WorkspaceState> : null}
-          {eligibility ? (
-            <section aria-labelledby="post-eligibility" className="mt-3 rounded-md border border-neutral-200 p-3 text-sm">
-              <h2 id="post-eligibility" className="font-medium">{t('eligibility.title')}</h2>
-              <p className="mt-1" role="status">{t(eligibility.canSubmit ? 'eligibility.ready' : 'eligibility.draftsOnly')}</p>
-              {eligibility.missing.length > 0 ? (
-                <ul className="mt-2 list-disc ps-5">
-                  {eligibility.missing.map((m) => (
-                    <li key={m}>{m === 'profile_published' ? t(`eligibility.profile.${eligibility.publicationState}`) : t('eligibility.inactive')}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {!eligibility.profilePublished ? (
-                <Link href="/dashboard/profile/public" className="mt-2 inline-block font-medium underline underline-offset-4">{t('eligibility.manageProfile')}</Link>
-              ) : null}
-              <p className="mt-2 text-xs text-neutral-600">{t('eligibility.b2bNote')}</p>
-            </section>
-          ) : null}
+          <EligibilityPanel view={deriveEligibilityView(eligibility, publishingOpen)} eligibility={eligibility} />
           <p className="mt-2 text-xs text-neutral-600">{t('moderationNote')}</p>
           <p className="mt-1 text-xs"><Link href="/dashboard/community/notices" className="font-medium underline underline-offset-4">{tp('noticesLink')}</Link></p>
           <div className="mt-3">
             <PostsManager
               businessName={business.name}
+              identity={{ logoUrl: publicMediaUrl(eligibility?.identity?.logoAssetId), verified: eligibility?.identity?.verified === true }}
               posts={posts.posts}
               writable={publishingOpen}
-              defaultLocale={['en', 'fr', 'es', 'ar'].includes(business.defaultLocale ?? '') ? business.defaultLocale! : locale}
+              defaultLocale={['en', 'fr', 'es', 'ar'].includes(business.defaultLocale ?? '') ? business.defaultLocale! : resolveSupportedLocale(locale)}
               formatDate={Object.fromEntries(posts.posts.map((p) => [p.handle, format.dateTime(new Date(p.publishedAt ?? p.createdAt), { dateStyle: 'medium' })]))}
             />
           </div>

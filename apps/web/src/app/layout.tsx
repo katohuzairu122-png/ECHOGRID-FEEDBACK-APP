@@ -5,6 +5,8 @@ import { getLocale, getMessages } from 'next-intl/server';
 import { textDirection } from '@echo-grid-feedback/shared-types';
 import { APP_URL } from '@/lib/app-url';
 import { PwaServiceWorkerRegistration } from '@/components/pwa-service-worker-registration';
+import { canPreviewLanguages } from '@/i18n/local-preview';
+import { LanguagePreviewProvider } from '@/components/language-runtime-context';
 import { formats } from '@/i18n/formats';
 import './globals.css';
 import { cookies } from 'next/headers';
@@ -68,7 +70,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [locale, messages] = await Promise.all([getLocale(), getMessages()]);
+  const [locale, messages, languagePreview] = await Promise.all([getLocale(), getMessages(), canPreviewLanguages()]);
   const themePreference = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value);
 
   return (
@@ -91,7 +93,10 @@ export default async function RootLayout({
             across 18 call sites, and the prop costs nothing. */}
         <ThemeProvider initialPreference={themePreference}>
           <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
-            {children}
+            <LanguagePreviewProvider enabled={languagePreview}>
+              {languagePreview && <p lang="en" dir="ltr" className="px-3 py-1 text-center text-xs" role="status">Local language preview. Drafts are not approved for release.</p>}
+              {children}
+            </LanguagePreviewProvider>
           </NextIntlClientProvider>
         </ThemeProvider>
         <PwaServiceWorkerRegistration />
