@@ -70,10 +70,17 @@ export async function listAccountReports(db: Database, businessId: string, accou
   return result.rows;
 }
 
-export async function listOpenAccountReports(db: Database) {
-  const result = await db.execute(sql`select id,business_id as "businessId",reason_code as "reasonCode",created_at as "createdAt"
-    from loyalty_account_reports where status='open' order by created_at,id limit 50`);
-  return result.rows;
+export async function listOpenAccountReports(db: Database, reviewerId: string) {
+  return db.transaction(async (tx) => {
+    const result = await tx.execute(sql`select id,business_id as "businessId",reason_code as "reasonCode",created_at as "createdAt"
+      from loyalty_account_reports r where status='open' and reporter_user_id<>${reviewerId}::uuid
+      and not exists (select 1 from user_business_roles g where g.business_id=r.business_id
+        and g.user_id=${reviewerId}::uuid and g.deleted_at is null)
+      order by created_at,id limit 50`);
+    await createRepositories(tx).auditLog.record({ actorUserId: reviewerId, action: 'loyalty.account_report_queue_viewed',
+      entityType: 'loyalty_account_report', metadata: { resultCount: result.rows.length } });
+    return result.rows;
+  });
 }
 
 // A case-specific read, never a global customer lookup or an unrestricted export.
