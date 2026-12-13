@@ -1,0 +1,61 @@
+import { Hono, type Context } from 'hono';
+import { createMiddleware } from 'hono/factory';
+import { z } from 'zod';
+import type { Bindings } from '../config/env';
+import { createDb, type Database } from '../db/client';
+import { customerAuthenticate, type CustomerAuthVariables } from '../middleware/customer-authenticate';
+import { authenticate, type AuthVariables } from '../middleware/authenticate';
+import { resolveTenantContext, type TenantVariables } from '../middleware/tenant-context';
+import { requireBusinessWideAccess } from '../middleware/require-business-wide-access';
+import { requirePlatformRole, type PlatformVariables } from '../middleware/require-platform-role';
+import type { AuditVariables } from '../middleware/audit';
+import { AppError } from '../lib/errors';
+import { parseJsonBody } from '../lib/validate';
+import { ok } from '../lib/response';
+import { ticketInput, transitionInput, submitSupportTicket, ownSupportTicket, listSupportQueue, advanceSupportTicket } from './support.service';
+
+export function supportEnabled(env: Pick<Bindings, 'ENVIRONMENT' | 'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'>): boolean {
+  return env.ENVIRONMENT === 'development' && env.GOV_ENG_SUPPORT_SYNTHETIC_ENABLED === 'true';
+}
+const gate = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
+  if (!supportEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control','no-store');
+  await next();
+});
+const noImpersonation = createMiddleware<{ Bindings: Bindings; Variables: AuthVariables }>(async (c, next) => {
+  if (c.get('impersonatedBy') || c.get('cashier')) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  await next();
+});
+const caseId = (value: string | undefined) => {
+  const result = z.uuid().safeParse(value);
+  if (!result.success) throw new AppError('Case unavailable.', 404, 'SUPPORT_CASE_NOT_FOUND');
+  return result.data;
+};
+async function useDb<T>(c: Context<{ Bindings: Bindings }>, fn: (db: Database) => Promise<T>): Promise<T> {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return await fn(db); } finally { c.executionCtx.waitUntil(close()); }
+}
+export const customerSupportRoutes = new Hono<{ Bindings: Bindings; Variables: CustomerAuthVariables }>();
+customerSupportRoutes.use('*', gate, customerAuthenticate);
+customerSupportRoutes.post('/cases', async (c) => {
+  const body = await parseJsonBody(c.req.raw,ticketInput);
+  return ok(c, await useDb(c, (db) => submitSupportTicket(db,{ kind:'customer', id:c.get('customerId') },body)), 201);
+});
+customerSupportRoutes.get('/cases/:id', async (c) => ok(c,await useDb(c,(db)=>ownSupportTicket(db,{kind:'customer',id:c.get('customerId')},caseId(c.req.param('id'))))));
+export const businessSupportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables }>();
+businessSupportRoutes.use('*', gate, authenticate, noImpersonation, resolveTenantContext, requireBusinessWideAccess);
+businessSupportRoutes.post('/cases', async (c) => {
+  const body = await parseJsonBody(c.req.raw,ticketInput);
+  if (body.businessId && body.businessId !== c.get('businessId')) throw new AppError('Case unavailable.',404,'SUPPORT_CASE_NOT_FOUND');
+  return ok(c,await useDb(c,(db)=>submitSupportTicket(db,{kind:'business',id:c.get('userId')},{...body,businessId:c.get('businessId')})),201);
+});
+businessSupportRoutes.get('/cases/:id',async(c)=>ok(c,await useDb(c,(db)=>ownSupportTicket(db,{kind:'business',id:c.get('userId')},caseId(c.req.param('id')),c.get('businessId')))));
+export const platformSupportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables }>();
+platformSupportRoutes.use('*',gate,authenticate,requirePlatformRole(['admin']));
+platformSupportRoutes.get('/cases',async(c)=>ok(c,await useDb(c,(db)=>listSupportQueue(db,c.get('userId')))));
+platformSupportRoutes.post('/cases/:id/transition',async(c)=>{
+  const body=await parseJsonBody(c.req.raw,transitionInput);
+  const result=await useDb(c,(db)=>advanceSupportTicket(db,c.get('userId'),caseId(c.req.param('id')),body.next));
+  c.set('auditAlreadyRecorded',true);
+  return ok(c,result);
+});
