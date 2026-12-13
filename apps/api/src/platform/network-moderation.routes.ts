@@ -1,6 +1,7 @@
 import { APPEAL_OUTCOMES, NETWORK_DRAFT_HANDLE } from '@echo-grid-feedback/shared-types';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
+import { sql } from 'drizzle-orm';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
@@ -154,7 +155,18 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     run(c, async (service) => {
       const rows = await service.queue();
       c.header('Cache-Control', 'private, no-store');
-      return ok(c, rows.map((r) => ({ ...r, authorUserId: undefined, submittedAt: r.submittedAt?.toISOString() ?? null })));
+      const attachments = new Map<string,{id:string;contentType:string}>();
+      if (officialMediaEnabled(c.env) && rows.length) {
+        const h = await open(c);
+        try {
+          const refs = await h.db.execute(sql`select a.revision_id,a.id,a.content_type from network_official_attachments a
+            join network_post_revisions r on r.id=a.revision_id and r.status='submitted'
+            join network_official_media m on m.id=a.input_id and m.content_digest=r.content_digest
+            where a.detached_at is null and a.stored_at is not null and a.revision_id in (${sql.join(rows.map(r=>sql`${r.revisionId}::uuid`),sql`, `)})`);
+          for (const ref of refs.rows as {revision_id:string;id:string;content_type:string}[]) attachments.set(ref.revision_id,{id:ref.id,contentType:ref.content_type});
+        } finally { h.release(); }
+      }
+      return ok(c, rows.map((r) => ({ ...r, authorUserId: undefined, submittedAt: r.submittedAt?.toISOString() ?? null, ...(attachments.has(r.revisionId)?{officialMedia:attachments.get(r.revisionId)}:{}) })));
     }));
 
   /** Moderator preview of the image on a revision awaiting review. Only SUBMITTED revisions are viewable; nothing else is exposed through this route. */
@@ -201,14 +213,23 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     try { return ok(c, await new OfficialAttachmentService(h.db,c.env).detach(handleOf(c),c.get('userId') as string,c.get('platformRole'))); }
     finally { h.release(); }
   });
-  routes.get('/media/:id/preview', needs('network:author', 'network:moderate'), async c => {
+  routes.get('/media/:id/preview', needs('network:moderate'), async c => {
     const id = z.string().uuid().safeParse(c.req.param('id'));
     if (!id.success) throw new AppError('Not found.',404,'NOT_FOUND');
     const h = await open(c);
     try {
-      const authority = c.get('networkAuthority');
-      const media = await readOfficialAttachment(h.db,c.env,id.data,authority.permissions.has('network:moderate') ? 'moderator' : { author: c.get('userId') as string });
+      const media = await readOfficialAttachment(h.db,c.env,id.data,'moderator');
       return c.body(media.bytes as unknown as ArrayBuffer,200,{...IMAGE_RESPONSE_HEADERS(media.contentType)});
+    } finally { h.release(); }
+  });
+
+  routes.get('/media/:id/author-preview', needs('network:author'), async c => {
+    const id = z.string().uuid().safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h = await open(c);
+    try {
+      const media = await readOfficialAttachment(h.db,c.env,id.data,{author:c.get('userId') as string});
+      return c.body(media.bytes as unknown as ArrayBuffer,200,IMAGE_RESPONSE_HEADERS(media.contentType));
     } finally { h.release(); }
   });
 

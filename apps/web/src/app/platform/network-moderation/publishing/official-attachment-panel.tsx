@@ -1,0 +1,58 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui';
+import { moderationPath } from '../moderation';
+
+type Attachment={id:string;contentType:string;stored:boolean;durationMs:number|null};
+export function OfficialAttachmentPanel({handle,refreshKey}:{handle:string;refreshKey:string}) {
+  const [attachment,setAttachment]=useState<Attachment|null>(null);
+  const [file,setFile]=useState<File|null>(null);
+  const [busy,setBusy]=useState(false);
+  const [editable,setEditable]=useState(false);
+  const [message,setMessage]=useState('');
+  const path=`${moderationPath}/publishing/media/${handle}`;
+  useEffect(()=>{
+    if(!handle) return;
+    const controller=new AbortController();
+    setEditable(false); setAttachment(null);
+    fetch(path,{cache:'no-store',signal:controller.signal}).then(async r=>{
+      const j=await r.json();
+      if(controller.signal.aborted)return;
+      setEditable(r.ok);
+      setAttachment(r.ok?j.result:null);
+    }).catch(()=>{if(!controller.signal.aborted)setEditable(false);});
+    return ()=>controller.abort();
+  },[handle,path,refreshKey]);
+  async function change(method:'POST'|'DELETE') {
+    if(busy||!editable||(!file&&method==='POST'))return;
+    setBusy(true);setMessage('');
+    try{
+      const r=await fetch(path,{method,...(method==='POST'&&file?{body:file,headers:{'Content-Type':file.type}}:{}),signal:AbortSignal.timeout(70000)});
+      if(!r.ok)throw new Error('refused');
+      const j=await r.json();
+      setAttachment(method==='DELETE'?null:j.result);
+      setFile(null);
+      setMessage(method==='DELETE'?'Attachment removed from this draft.':'Media screened and stored on the saved draft. It is not published.');
+    }catch{
+      setMessage('The change could not be confirmed. Refresh the draft to check its status.');
+      const r=await fetch(path,{cache:'no-store'}).catch(()=>null);
+      if(r?.ok){const j=await r.json().catch(()=>null);if(j)setAttachment(j.result);}
+    }finally{setBusy(false);}
+  }
+  return <section aria-labelledby="official-attachment-title" className="space-y-2 rounded-lg border border-neutral-200 bg-white p-3">
+    <h3 id="official-attachment-title" className="font-medium">Add media to saved draft</h3>
+    <p className="text-sm">Save the current text before attaching. One screened image or MP4 clip up to ten seconds per revision. Remove the attachment before editing the text. Media is not visible until the post is published.</p>
+    {!editable?<p>Save or open an editable draft first.</p>:attachment?<div className="space-y-2">
+      <p>{attachment.stored?'Screened and stored':'Storage not confirmed — remove before publishing'}</p>
+      {attachment.stored&&(attachment.contentType==='video/mp4'
+        ?<video src={`${moderationPath}/media-preview/${attachment.id}?draft=1`} controls playsInline preload="none" className="max-w-full" aria-label="Draft video preview"/>
+        :<img src={`${moderationPath}/media-preview/${attachment.id}?draft=1`} className="max-w-full" alt="Draft media preview"/>)}
+      <Button type="button" variant="outline" disabled={busy} onClick={()=>void change('DELETE')}>Remove attachment</Button>
+    </div>:<div className="space-y-2">
+      <label htmlFor="official-attach-file">JPEG, PNG, WebP or MP4</label>
+      <input id="official-attach-file" className="block w-full" type="file" accept="image/jpeg,image/png,image/webp,video/mp4" disabled={busy} onChange={e=>setFile(e.target.files?.[0]??null)}/>
+      <Button type="button" disabled={!file||busy} onClick={()=>void change('POST')}>{busy?'Processing…':'Screen and attach'}</Button>
+    </div>}
+    <p role="status" aria-live="polite">{message}</p>
+  </section>;
+}

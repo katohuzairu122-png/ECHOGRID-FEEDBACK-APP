@@ -10,13 +10,14 @@ import { manageAction, publishingAction, type PublishingState } from './actions'
 import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
 import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { describeFinding, describePublish } from './status';
+import { OfficialAttachmentPanel } from './official-attachment-panel';
 import { MediaPreflightPanel } from './media-preflight-panel';
 
 export interface PublicationItem {
   handle: string; title: string | null; excerpt: string; contentLocale: string; state: string; displayStatus: string; pinned: boolean;
   revisionNo: number; latestRevisionStatus: string; approvals: number; reasonCode: string | null; publishedAt: string | null; expiresAt: string | null; createdAt: string;
 }
-export interface PublishingCapabilities { canPublish: boolean; directEnabled: boolean; mediaPreflightEnabled?: boolean }
+export interface PublishingCapabilities { canPublish: boolean; directEnabled: boolean; mediaPreflightEnabled?: boolean; mediaAttachmentsEnabled?: boolean }
 export interface EditorInitial { handle: string; title: string; body: string; locale: string; basedOn: string }
 
 const TABS: Array<[string, string]> = [['all', 'All'], ['drafts', 'Drafts'], ['published', 'Published'], ['pending', 'Pending review'], ['restricted', 'Restricted'], ['rejected', 'Rejected'], ['archived', 'Archived / expired'], ['withdrawn', 'Withdrawn']];
@@ -86,7 +87,7 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
         )}
         <fieldset className="space-y-1 text-sm text-neutral-600" disabled>
           <legend className="font-medium text-neutral-900">Not available yet</legend>
-          <p>Media attachments, scheduling and audience targeting are not enabled for publication. This post goes to all Feed viewers.</p>
+          <p>Scheduling and audience targeting are not enabled for publication. This post goes to all Feed viewers.</p>
         </fieldset>
         <div className="flex flex-wrap gap-2">
           <Button type="submit" name="operation" value="preview" variant="outline" disabled={pending}>Check content</Button>
@@ -96,7 +97,8 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
             : <Button type="submit" name="operation" value="submit" disabled={pending || over || body.trim() === ''}>{pending ? 'Working…' : 'Submit for review'}</Button>}
         </div>
       </form>
-      {capabilities.mediaPreflightEnabled && <MediaPreflightPanel />}
+      {capabilities.mediaAttachmentsEnabled && <OfficialAttachmentPanel key={handle} handle={handle} refreshKey={state.at ?? ''} />}
+      {capabilities.mediaPreflightEnabled && !capabilities.mediaAttachmentsEnabled && <MediaPreflightPanel />}
       <div role="status" aria-live="polite" className="space-y-2 text-sm">
         {state.error && <p role="alert" className="text-red-600">{state.error}</p>}
         {state.submitted && <p>Submitted for review at {state.at ? state.at.slice(11, 19) : ''} UTC. It is not public until two other approvers approve it.</p>}
