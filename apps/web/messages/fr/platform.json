@@ -310,5 +310,22 @@
       "sole_trader": "Entrepreneur individuel",
       "nonprofit": "Organisation à but non lucratif"
     }
+  },
+  "legalAdmin": {
+    "heading": "Administration juridique",
+    "documentList": "Documents juridiques",
+    "versions": "Versions",
+    "language": "Langue",
+    "jurisdiction": "Juridiction",
+    "version": "Version",
+    "status": "Statut",
+    "translation": "Traduction",
+    "effective": "Date d’entrée en vigueur",
+    "newDraft": "Nouveau brouillon",
+    "title": "Titre",
+    "editDraft": "Modifier le brouillon",
+    "preview": "Aperçu du brouillon",
+    "createDraft": "Créer un brouillon",
+    "saveDraft": "Enregistrer le brouillon"
   }
 }

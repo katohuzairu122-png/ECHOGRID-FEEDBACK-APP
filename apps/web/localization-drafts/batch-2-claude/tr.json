@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "Hesabınızı açarken seçtiğiniz varsayılan diliniz. Burada ad, özet ve açıklama zorunludur.",
   "dashboard.publicProfile.optionalTranslation": "İsteğe bağlı çeviri. Yalnızca varsayılan dilinizi göstermek için boş bırakın.",
   "dashboard.publicProfile.fieldMissing": "Zorunlu: incelemeye göndermeden önce doldurun.",
-  "dashboard.publicProfile.fieldMissingSummary": "Bazı zorunlu bilgiler eksik. Aşağıda vurgulandı."
+  "dashboard.publicProfile.fieldMissingSummary": "Bazı zorunlu bilgiler eksik. Aşağıda vurgulandı.",
+  "platform.legalAdmin.heading": "Hukuk yönetimi",
+  "platform.legalAdmin.documentList": "Hukuki belgeler",
+  "platform.legalAdmin.versions": "Sürümler",
+  "platform.legalAdmin.language": "Dil",
+  "platform.legalAdmin.jurisdiction": "Yargı alanı",
+  "platform.legalAdmin.version": "Sürüm",
+  "platform.legalAdmin.status": "Durum",
+  "platform.legalAdmin.translation": "Çeviri",
+  "platform.legalAdmin.effective": "Yürürlük tarihi",
+  "platform.legalAdmin.newDraft": "Yeni taslak",
+  "platform.legalAdmin.title": "Başlık",
+  "platform.legalAdmin.editDraft": "Taslağı düzenle",
+  "platform.legalAdmin.preview": "Taslak önizlemesi",
+  "platform.legalAdmin.createDraft": "Taslak oluştur",
+  "platform.legalAdmin.saveDraft": "Taslağı kaydet"
 }

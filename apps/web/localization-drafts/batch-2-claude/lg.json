@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "Olulimi lwo olusookerwako, lwe walonda ng’oggulawo akaawunti. Erinnya, ennyonyola ennyimpi n’ennyonyola byetaagisa wano.",
   "dashboard.publicProfile.optionalTranslation": "Okuvvuunula okutali kwa buwaze. Kireke nga kikalu okulaga olulimi lwo olusookerwako lwokka.",
   "dashboard.publicProfile.fieldMissing": "Kyetaagisa: kijjuze nga tonnatuma kutunulwamu.",
-  "dashboard.publicProfile.fieldMissingSummary": "Ebimu ku byetaagisa tebiriiwo. Biragiddwa wansi."
+  "dashboard.publicProfile.fieldMissingSummary": "Ebimu ku byetaagisa tebiriiwo. Biragiddwa wansi.",
+  "platform.legalAdmin.heading": "Okuddukanya ebiwandiiko by’amateeka",
+  "platform.legalAdmin.documentList": "Ebiwandiiko by’amateeka",
+  "platform.legalAdmin.versions": "Enkyusa",
+  "platform.legalAdmin.language": "Olulimi",
+  "platform.legalAdmin.jurisdiction": "Obuyinza bw’amateeka",
+  "platform.legalAdmin.version": "Enkyusa",
+  "platform.legalAdmin.status": "Embeera",
+  "platform.legalAdmin.translation": "Enkyusa mu lulimi olulala",
+  "platform.legalAdmin.effective": "Olunaku lwe kitandika okukola",
+  "platform.legalAdmin.newDraft": "Ekibago ekipya",
+  "platform.legalAdmin.title": "Omutwe",
+  "platform.legalAdmin.editDraft": "Kyusa ekibago",
+  "platform.legalAdmin.preview": "Laba ekibago nga tekinnaterekebwa",
+  "platform.legalAdmin.createDraft": "Tondawo ekibago",
+  "platform.legalAdmin.saveDraft": "Tereka ekibago"
 }

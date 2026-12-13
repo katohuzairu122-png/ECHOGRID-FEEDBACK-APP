@@ -310,5 +310,22 @@
       "sole_trader": "تاجر فردي",
       "nonprofit": "منظمة غير ربحية"
     }
+  },
+  "legalAdmin": {
+    "heading": "الإدارة القانونية",
+    "documentList": "الوثائق القانونية",
+    "versions": "الإصدارات",
+    "language": "اللغة",
+    "jurisdiction": "الاختصاص القضائي",
+    "version": "الإصدار",
+    "status": "الحالة",
+    "translation": "الترجمة",
+    "effective": "تاريخ السريان",
+    "newDraft": "مسودة جديدة",
+    "title": "العنوان",
+    "editDraft": "تعديل المسودة",
+    "preview": "معاينة المسودة",
+    "createDraft": "إنشاء مسودة",
+    "saveDraft": "حفظ المسودة"
   }
 }

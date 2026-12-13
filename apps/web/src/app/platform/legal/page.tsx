@@ -17,17 +17,17 @@ export default async function LegalAdministrationPage() {
     rethrowControlFlow(error);
     if (error instanceof ApiError && [401, 403, 404].includes(error.status)) notFound();
   }
-  const t = await getTranslations('legal.docs');
+  const [t, ui] = await Promise.all([getTranslations('legal.docs'), getTranslations('platform.legalAdmin')]);
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold">Legal administration</h1>
+        <h1 className="text-2xl font-semibold">{ui('heading')}</h1>
         <p className="max-w-3xl text-sm text-neutral-700">
           Authoring, review, approval and publication of the fourteen fixed legal documents. Drafts are never public. A recorded internal approval is not independent legal-counsel review, and publishing a real legal agreement needs independent legal approval and the Owner’s authorization.
         </p>
       </header>
       {registry === undefined ? <p role="alert">The legal registry could not be loaded. Reload the page to retry.</p> : (
-        <ul className="grid gap-3 md:grid-cols-2" aria-label="Legal documents">
+        <ul className="grid gap-3 md:grid-cols-2" aria-label={ui('documentList')}>
           {LEGAL_DOCUMENTS.map((doc) => {
             const entry = registry.find((e) => e.slug === doc.slug);
             const groups = latestPerGroup(entry?.versions ?? []);

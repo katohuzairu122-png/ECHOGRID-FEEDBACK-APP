@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "Ang iyong default na wika, na pinili noong binuksan mo ang account. Kinakailangan dito ang pangalan, buod at paglalarawan.",
   "dashboard.publicProfile.optionalTranslation": "Opsyonal na salin. Iwanang walang laman para ipakita lang ang iyong default na wika.",
   "dashboard.publicProfile.fieldMissing": "Kinakailangan: punan ito bago ipadala para sa pagsusuri.",
-  "dashboard.publicProfile.fieldMissingSummary": "May kulang na ilang kinakailangang detalye. Naka-highlight ang mga ito sa ibaba."
+  "dashboard.publicProfile.fieldMissingSummary": "May kulang na ilang kinakailangang detalye. Naka-highlight ang mga ito sa ibaba.",
+  "platform.legalAdmin.heading": "Pangangasiwang legal",
+  "platform.legalAdmin.documentList": "Mga legal na dokumento",
+  "platform.legalAdmin.versions": "Mga bersyon",
+  "platform.legalAdmin.language": "Wika",
+  "platform.legalAdmin.jurisdiction": "Hurisdiksiyon",
+  "platform.legalAdmin.version": "Bersyon",
+  "platform.legalAdmin.status": "Kalagayan",
+  "platform.legalAdmin.translation": "Salin",
+  "platform.legalAdmin.effective": "Petsa ng bisa",
+  "platform.legalAdmin.newDraft": "Bagong burador",
+  "platform.legalAdmin.title": "Pamagat",
+  "platform.legalAdmin.editDraft": "I-edit ang burador",
+  "platform.legalAdmin.preview": "Silipin ang burador",
+  "platform.legalAdmin.createDraft": "Gumawa ng burador",
+  "platform.legalAdmin.saveDraft": "I-save ang burador"
 }

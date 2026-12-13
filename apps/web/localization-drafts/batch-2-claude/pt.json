@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "Seu idioma padrão, escolhido ao abrir a conta. Nome, resumo e descrição são obrigatórios aqui.",
   "dashboard.publicProfile.optionalTranslation": "Tradução opcional. Deixe em branco para mostrar apenas o idioma padrão.",
   "dashboard.publicProfile.fieldMissing": "Obrigatório: preencha antes de enviar para análise.",
-  "dashboard.publicProfile.fieldMissingSummary": "Faltam alguns dados obrigatórios. Eles estão destacados abaixo."
+  "dashboard.publicProfile.fieldMissingSummary": "Faltam alguns dados obrigatórios. Eles estão destacados abaixo.",
+  "platform.legalAdmin.heading": "Administração jurídica",
+  "platform.legalAdmin.documentList": "Documentos jurídicos",
+  "platform.legalAdmin.versions": "Versões",
+  "platform.legalAdmin.language": "Idioma",
+  "platform.legalAdmin.jurisdiction": "Jurisdição",
+  "platform.legalAdmin.version": "Versão",
+  "platform.legalAdmin.status": "Situação",
+  "platform.legalAdmin.translation": "Tradução",
+  "platform.legalAdmin.effective": "Data de entrada em vigor",
+  "platform.legalAdmin.newDraft": "Novo rascunho",
+  "platform.legalAdmin.title": "Título",
+  "platform.legalAdmin.editDraft": "Editar rascunho",
+  "platform.legalAdmin.preview": "Prévia do rascunho",
+  "platform.legalAdmin.createDraft": "Criar rascunho",
+  "platform.legalAdmin.saveDraft": "Guardar rascunho"
 }

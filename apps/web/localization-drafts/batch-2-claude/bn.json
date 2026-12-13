@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "আপনার ডিফল্ট ভাষা, যা অ্যাকাউন্ট খোলার সময় বেছে নেওয়া হয়েছিল। এখানে নাম, সারাংশ ও বিবরণ আবশ্যক।",
   "dashboard.publicProfile.optionalTranslation": "ঐচ্ছিক অনুবাদ। শুধু ডিফল্ট ভাষা দেখাতে এটি খালি রাখুন।",
   "dashboard.publicProfile.fieldMissing": "আবশ্যক: পর্যালোচনার জন্য পাঠানোর আগে এটি পূরণ করুন।",
-  "dashboard.publicProfile.fieldMissingSummary": "কিছু আবশ্যক তথ্য নেই। সেগুলো নিচে চিহ্নিত করা হয়েছে।"
+  "dashboard.publicProfile.fieldMissingSummary": "কিছু আবশ্যক তথ্য নেই। সেগুলো নিচে চিহ্নিত করা হয়েছে।",
+  "platform.legalAdmin.heading": "আইনি প্রশাসন",
+  "platform.legalAdmin.documentList": "আইনি নথি",
+  "platform.legalAdmin.versions": "সংস্করণসমূহ",
+  "platform.legalAdmin.language": "ভাষা",
+  "platform.legalAdmin.jurisdiction": "এখতিয়ার",
+  "platform.legalAdmin.version": "সংস্করণ",
+  "platform.legalAdmin.status": "অবস্থা",
+  "platform.legalAdmin.translation": "অনুবাদ",
+  "platform.legalAdmin.effective": "কার্যকর হওয়ার তারিখ",
+  "platform.legalAdmin.newDraft": "নতুন খসড়া",
+  "platform.legalAdmin.title": "শিরোনাম",
+  "platform.legalAdmin.editDraft": "খসড়া সম্পাদনা করুন",
+  "platform.legalAdmin.preview": "খসড়ার পূর্বরূপ",
+  "platform.legalAdmin.createDraft": "খসড়া তৈরি করুন",
+  "platform.legalAdmin.saveDraft": "খসড়া সংরক্ষণ করুন"
 }

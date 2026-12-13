@@ -310,5 +310,22 @@
       "sole_trader": "Sole trader",
       "nonprofit": "Non-profit"
     }
+  },
+  "legalAdmin": {
+    "heading": "Legal administration",
+    "documentList": "Legal documents",
+    "versions": "Versions",
+    "language": "Language",
+    "jurisdiction": "Jurisdiction",
+    "version": "Version",
+    "status": "Status",
+    "translation": "Translation",
+    "effective": "Effective date",
+    "newDraft": "New draft",
+    "title": "Title",
+    "editDraft": "Edit draft",
+    "preview": "Draft preview",
+    "createDraft": "Create draft",
+    "saveDraft": "Save draft"
   }
 }

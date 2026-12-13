@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "Lugha yako chaguomsingi, uliyochagua ulipofungua akaunti. Jina, muhtasari na maelezo vinahitajika hapa.",
   "dashboard.publicProfile.optionalTranslation": "Tafsiri ya hiari. Iache wazi ili kuonyesha lugha yako chaguomsingi pekee.",
   "dashboard.publicProfile.fieldMissing": "Inahitajika: jaza hii kabla ya kutuma ikaguliwe.",
-  "dashboard.publicProfile.fieldMissingSummary": "Baadhi ya maelezo yanayohitajika hayapo. Yameangaziwa hapa chini."
+  "dashboard.publicProfile.fieldMissingSummary": "Baadhi ya maelezo yanayohitajika hayapo. Yameangaziwa hapa chini.",
+  "platform.legalAdmin.heading": "Usimamizi wa hati za kisheria",
+  "platform.legalAdmin.documentList": "Hati za kisheria",
+  "platform.legalAdmin.versions": "Matoleo",
+  "platform.legalAdmin.language": "Lugha",
+  "platform.legalAdmin.jurisdiction": "Mamlaka ya kisheria",
+  "platform.legalAdmin.version": "Toleo",
+  "platform.legalAdmin.status": "Hali",
+  "platform.legalAdmin.translation": "Tafsiri",
+  "platform.legalAdmin.effective": "Tarehe ya kuanza kutumika",
+  "platform.legalAdmin.newDraft": "Rasimu mpya",
+  "platform.legalAdmin.title": "Kichwa",
+  "platform.legalAdmin.editDraft": "Hariri rasimu",
+  "platform.legalAdmin.preview": "Hakiki rasimu",
+  "platform.legalAdmin.createDraft": "Unda rasimu",
+  "platform.legalAdmin.saveDraft": "Hifadhi rasimu"
 }

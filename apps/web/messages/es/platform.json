@@ -310,5 +310,22 @@
       "sole_trader": "Autónomo",
       "nonprofit": "Organización sin ánimo de lucro"
     }
+  },
+  "legalAdmin": {
+    "heading": "Administración jurídica",
+    "documentList": "Documentos jurídicos",
+    "versions": "Versiones",
+    "language": "Idioma",
+    "jurisdiction": "Jurisdicción",
+    "version": "Versión",
+    "status": "Estado",
+    "translation": "Traducción",
+    "effective": "Fecha de entrada en vigor",
+    "newDraft": "Nuevo borrador",
+    "title": "Título",
+    "editDraft": "Editar borrador",
+    "preview": "Vista previa del borrador",
+    "createDraft": "Crear borrador",
+    "saveDraft": "Guardar borrador"
   }
 }

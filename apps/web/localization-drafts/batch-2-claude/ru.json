@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "Ваш язык по умолчанию, выбранный при открытии аккаунта. Название, краткое описание и описание здесь обязательны.",
   "dashboard.publicProfile.optionalTranslation": "Необязательный перевод. Оставьте пустым, чтобы показывать только язык по умолчанию.",
   "dashboard.publicProfile.fieldMissing": "Обязательно: заполните перед отправкой на проверку.",
-  "dashboard.publicProfile.fieldMissingSummary": "Не хватает некоторых обязательных сведений. Они выделены ниже."
+  "dashboard.publicProfile.fieldMissingSummary": "Не хватает некоторых обязательных сведений. Они выделены ниже.",
+  "platform.legalAdmin.heading": "Управление правовыми документами",
+  "platform.legalAdmin.documentList": "Правовые документы",
+  "platform.legalAdmin.versions": "Версии",
+  "platform.legalAdmin.language": "Язык",
+  "platform.legalAdmin.jurisdiction": "Юрисдикция",
+  "platform.legalAdmin.version": "Версия",
+  "platform.legalAdmin.status": "Состояние",
+  "platform.legalAdmin.translation": "Перевод",
+  "platform.legalAdmin.effective": "Дата вступления в силу",
+  "platform.legalAdmin.newDraft": "Новый черновик",
+  "platform.legalAdmin.title": "Заголовок",
+  "platform.legalAdmin.editDraft": "Редактировать черновик",
+  "platform.legalAdmin.preview": "Предпросмотр черновика",
+  "platform.legalAdmin.createDraft": "Создать черновик",
+  "platform.legalAdmin.saveDraft": "Сохранить черновик"
 }

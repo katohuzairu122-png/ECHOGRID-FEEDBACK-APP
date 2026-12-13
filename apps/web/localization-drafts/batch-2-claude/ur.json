@@ -1731,5 +1731,20 @@
   "dashboard.publicProfile.defaultLanguageNote": "آپ کی ڈیفالٹ زبان، جو اکاؤنٹ کھولتے وقت چنی گئی تھی۔ یہاں نام، خلاصہ اور تفصیل لازمی ہیں۔",
   "dashboard.publicProfile.optionalTranslation": "اختیاری ترجمہ۔ صرف اپنی ڈیفالٹ زبان دکھانے کے لیے اسے خالی چھوڑ دیں۔",
   "dashboard.publicProfile.fieldMissing": "لازمی: جائزے کے لیے بھیجنے سے پہلے اسے بھریں۔",
-  "dashboard.publicProfile.fieldMissingSummary": "کچھ لازمی تفصیلات رہ گئی ہیں۔ انہیں نیچے نمایاں کیا گیا ہے۔"
+  "dashboard.publicProfile.fieldMissingSummary": "کچھ لازمی تفصیلات رہ گئی ہیں۔ انہیں نیچے نمایاں کیا گیا ہے۔",
+  "platform.legalAdmin.heading": "قانونی انتظام",
+  "platform.legalAdmin.documentList": "قانونی دستاویزات",
+  "platform.legalAdmin.versions": "ورژن",
+  "platform.legalAdmin.language": "زبان",
+  "platform.legalAdmin.jurisdiction": "دائرہ اختیار",
+  "platform.legalAdmin.version": "ورژن",
+  "platform.legalAdmin.status": "حالت",
+  "platform.legalAdmin.translation": "ترجمہ",
+  "platform.legalAdmin.effective": "نفاذ کی تاریخ",
+  "platform.legalAdmin.newDraft": "نیا مسودہ",
+  "platform.legalAdmin.title": "عنوان",
+  "platform.legalAdmin.editDraft": "مسودے میں ترمیم کریں",
+  "platform.legalAdmin.preview": "مسودے کا پیش منظر",
+  "platform.legalAdmin.createDraft": "مسودہ بنائیں",
+  "platform.legalAdmin.saveDraft": "مسودہ محفوظ کریں"
 }
