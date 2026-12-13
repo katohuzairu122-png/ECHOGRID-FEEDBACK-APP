@@ -267,6 +267,19 @@ const ROUTES: Route[] = [
     allowedFor: 'accounts',
   },
   {
+    label: 'account reports read',
+    method: 'GET',
+    path: '/loyalty/accounts/6f0f1c5e-0000-4000-8000-000000000002/reports',
+    allowedFor: 'accounts',
+  },
+  {
+    label: 'account report intake (flag off in matrix)',
+    method: 'POST',
+    path: '/loyalty/accounts/6f0f1c5e-0000-4000-8000-000000000002/reports',
+    allowedFor: 'accounts',
+    body: {},
+  },
+  {
     label: 'account history',
     method: 'GET',
     path: '/loyalty/accounts/acct-1/transactions',
@@ -686,7 +699,7 @@ describe('tenant, branch, session and failure behaviour', () => {
     mocks.membership.mockResolvedValue([{ branchId: 'branch-a' }]);
     mocks.permissions.mockResolvedValue(new Set(personas.Manager));
     for (const label of [
-      'account directory', 'account workspace', 'account reward preview', 'manual adjustment', 'tiers read',
+      'account directory', 'account workspace', 'account reward preview', 'account reports read', 'account report intake (flag off in matrix)', 'manual adjustment', 'tiers read',
       'redemption schedule read', 'redemption schedule preview', 'redemption schedule save',
     ]) {
       const r = ROUTES.find((x) => x.label === label)!;
@@ -739,6 +752,8 @@ describe('no customer-directory or enumeration route exists', () => {
         '/accounts/:id/entitlements',
         // LOY-CAM-01B: one tenant account's read-only reward preflight, no code or reservation.
         '/accounts/:id/rewards',
+        // LOY-CAM-01DE: exact account report status only; feature defaults off, no customer enumeration.
+        '/accounts/:id/reports',
         '/accounts/:id/transactions',
         // LOY-CAM-01A: Owner-authorized, single account read; business-wide accounts:view, never cashier enumeration.
         '/accounts/:id/workspace',
