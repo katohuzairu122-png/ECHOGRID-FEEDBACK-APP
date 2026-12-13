@@ -39,7 +39,7 @@ describe('BRAND-01A presentation', () => {
     });
     expect(read('public/offline.html')).toContain('Tentaship');
     expect(read('public/offline.html')).not.toMatch(oldBrand);
-    expect(read('public/sw.js')).toContain("'echo-grid-shell-v2'");
+    expect(read('public/sw.js')).toContain("'echo-grid-shell-v3'");
     expect(read('public/sw.js')).toContain('Offline · Tentaship');
   });
 });
