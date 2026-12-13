@@ -46,6 +46,10 @@ export function createCustomerMediaRoutes(options: MediaRouteOptions) {
     const h = await options.open(c);
     try { return await fn(h.service, c.get('customerId')); } catch (e) { return storageFailure(e); } finally { h.release?.(); }
   };
+  routes.get('/mine', async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, await withSvc(c, (s, me) => s.listOwn(me)));
+  });
   routes.put('/posts/:handle', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const declared = (c.req.header('content-type') ?? '').split(';')[0]!.trim().toLowerCase();

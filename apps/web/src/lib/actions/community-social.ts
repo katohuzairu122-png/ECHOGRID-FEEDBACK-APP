@@ -10,7 +10,7 @@ import { IMAGE_TYPES, POST_KINDS, REPORT_REASONS } from '@/lib/community-social-
  * COM-LIVE web writes. Every action accepts ONLY the fields it names (anything else, including a forged customer id, is refused before any request),
  * and the customer always comes from the session. The API owns every rule; a 404 means the control is off.
  */
-export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify'; handle?: string };
+export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify'; handle?: string; published?: true };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 const BASE = '/loyalty/dashboard/community';
@@ -63,18 +63,48 @@ export async function createPostAction(_p: SocialState, form: FormData): Promise
   const image = form.get('image');
   if (image instanceof File && image.size > 0 && (!(IMAGE_TYPES as readonly string[]).includes(image.type) || image.size > 3 * 1024 * 1024)) return { error: 'invalid' };
   let handle: string;
+  let published = false;
   try {
-    const created = await customerApiFetch<{ handle?: unknown }>('/community/posts', { method: 'POST', body: JSON.stringify({ kind, body, contentLocale }) }, `${BASE}/people/compose`);
+    const created = await customerApiFetch<{ handle?: unknown; state?: unknown }>('/community/posts', { method: 'POST', body: JSON.stringify({ kind, body, contentLocale }) }, `${BASE}/people/compose`);
     if (typeof created?.handle !== 'string' || !HANDLE.test(created.handle)) return { error: 'unavailable' };
     handle = created.handle;
+    published = created.state === 'published';
   } catch (error) { return fail(error); }
   if (image instanceof File && image.size > 0) {
     try {
       await customerApiFetch(`/community/media/posts/${handle}`, { method: 'PUT', body: new Uint8Array(await image.arrayBuffer()), headers: { 'Content-Type': image.type } }, `${BASE}/people/compose`);
-    } catch (error) { const f = fail(error); return { ...f, handle }; } // the post exists (pending review); only the picture failed
+    } catch (error) {
+      const f = fail(error);
+      revalidatePath(`${BASE}/people/mine`);
+      return { ...f, handle }; // Text already exists; recover the image from My Posts without creating a duplicate.
+    }
   }
   revalidatePath(`${BASE}/people/compose`);
-  return { ok: true, handle };
+  return { ok: true, handle, ...(published ? { published: true as const } : {}) };
+}
+
+/** Existing post media endpoint rechecks session ownership and moderation. */
+export async function replacePostImageAction(_p: SocialState, form: FormData): Promise<SocialState> {
+  const handle = String(form.get('handle') ?? '');
+  const image = form.get('image');
+  if (!only(form, ['handle', 'image']) || !HANDLE.test(handle) ||
+      !(image instanceof File) || image.size < 1 || image.size > 3 * 1024 * 1024 ||
+      !(IMAGE_TYPES as readonly string[]).includes(image.type)) return { error: 'invalid' };
+  try {
+    await customerApiFetch(`/community/media/posts/${handle}`, {
+      method: 'PUT', body: new Uint8Array(await image.arrayBuffer()), headers: { 'Content-Type': image.type },
+    }, `${BASE}/people/mine`);
+    revalidatePath(`${BASE}/people/mine`);
+    revalidatePath(`${BASE}/feed`);
+    return { ok: true };
+  } catch (error) { return fail(error); }
+}
+export async function removePostImageAction(_p: SocialState, form: FormData): Promise<SocialState> {
+  const handle = String(form.get('handle') ?? '');
+  if (!only(form, ['handle']) || !HANDLE.test(handle)) return { error: 'invalid' };
+  const result = await call(`/community/media/posts/${handle}`, 'DELETE', null, `${BASE}/people/mine`);
+  if (result.ok) revalidatePath(`${BASE}/feed`);
+  return result;
 }
 
 export async function likeAction(_p: SocialState, form: FormData): Promise<SocialState> {

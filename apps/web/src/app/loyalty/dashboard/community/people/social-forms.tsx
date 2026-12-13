@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import {
   saveProfileAction, followAction, blockAction, createPostAction, likeAction, reshareAction, commentAction, reportAction,
-  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, type SocialState,
+  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, replacePostImageAction, removePostImageAction, type SocialState,
 } from '@/lib/actions/community-social';
 import { POST_KINDS, REPORT_REASONS } from '@/lib/community-social-constants';
 import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
@@ -66,9 +66,18 @@ export function ComposeForm({ locale, displayName }: { locale: string; displayNa
   const t = useTranslations('loyalty.customer.community.social.compose');
   const te = useTranslations('loyalty.richEditor');
   const { state, run, pending } = useAct(createPostAction);
+  const common = useTranslations('common.status');
   const [body, setBody] = useState('');
   const area = useRef<HTMLTextAreaElement>(null);
   const labels = { formatting: te('formatting'), heading: te('heading'), bold: te('bold'), italic: te('italic'), bullet: te('bullet'), numbered: te('numbered'), quote: te('quote'), link: te('link') };
+  // A successful text creation is terminal for this form, even if the separate picture upload failed.
+  if (state.handle) return (
+    <section className={styles.panel} data-testid="customer-post-created">
+      <p role="status">{state.error ? t('imageFailedPostSaved') : state.published ? common('success') : t('sent')}</p>
+      <ErrorLine state={state} />
+      <Link className={styles.button} href="/loyalty/dashboard/community/people/mine">{t('mine')}</Link>
+    </section>
+  );
   return (
     <form action={run} className={styles.panel} encType="multipart/form-data">
       <h2>{t('title')}</h2>
@@ -152,6 +161,37 @@ export function ConnectionButton({ id, mode, name }: { id: string; mode: 'follow
   return (
     <form action={a.run}><Hidden values={mode === 'follow' ? { id, follow: 'no' } : { id, block: 'no' }} />
       <button className={styles.button} disabled={a.pending} aria-label={`${mode === 'follow' ? t('unfollow') : t('unblock')}: ${name}`}>{mode === 'follow' ? t('unfollow') : t('unblock')}</button><ErrorLine state={a.state} /></form>
+  );
+}
+
+/** Pictures remain post-scoped and every replacement enters the existing moderation queue. */
+export function OwnPostImageControls({ handle, media }: { handle: string; media?: { handle: string; state: 'pending' | 'approved' } | undefined }) {
+  const t = useTranslations('loyalty.customer.community.social');
+  const common = useTranslations('common.actions');
+  const copy = useTranslations('businessCommunity.posts.composer');
+  const put = useAct(replacePostImageAction);
+  const remove = useAct(removePostImageAction);
+  const busy = put.pending || remove.pending;
+  return (
+    <section className={styles.stack} aria-label={t('compose.image')}>
+      {media && (
+        <div className={styles.field}>
+          <img src={`/api/community-media/${media.handle}`} alt={copy('imageAlt')} loading="lazy" className={styles.media} />
+          <p className={styles.muted}>{media.state === 'approved' ? t('notifications.kinds.moderation_outcome', { subject: 'media', outcome: 'approved' }) : t('mine.states.pending')}</p>
+        </div>
+      )}
+      <form action={put.run} className={styles.field}>
+        <Hidden values={{ handle }} />
+        <label htmlFor={`own-image-${handle}`}>{media ? copy('imageReplace') : t('compose.image')}</label>
+        <input id={`own-image-${handle}`} name="image" type="file" accept="image/jpeg,image/png,image/webp" required disabled={busy} className={styles.input} />
+        <span className={styles.muted}>{t('compose.imageHelp')}</span>
+        <button className={styles.button} disabled={busy}>{common('save')}</button>
+        <ErrorLine state={put.state} />
+      </form>
+      {media && <form action={remove.run}><Hidden values={{ handle }} />
+        <button className={styles.button} disabled={busy}>{copy('imageRemove')}</button><ErrorLine state={remove.state} />
+      </form>}
+    </section>
   );
 }
 

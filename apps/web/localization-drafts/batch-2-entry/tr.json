@@ -1169,7 +1169,8 @@
               "recommendation": "Öneri",
               "loyalty_journey": "Sadakat yolculuğu"
             },
-            "mine": "Gönderilerim"
+            "mine": "Gönderilerim",
+            "imageFailedPostSaved": "Gönderiniz kaydedildi ancak görsel eklenemedi. Görseli yeniden eklemek için Gönderilerim bölümünü açın."
           },
           "post": {
             "like": "Beğen",

@@ -74,6 +74,19 @@ export class CommunityCustomerMediaService {
     return { handle, state: 'pending' };
   }
 
+  /** Only the session owner's live pictures on their own editable posts. No storage keys or foreign identities. */
+  async listOwn(customerId: string) {
+    const r = await this.db.execute(sql`
+      select p.handle as "postHandle", m.handle, m.state
+        from community_customer_media m
+        join community_customer_posts p on p.id = m.post_id and p.author_customer_id = m.owner_customer_id
+        join customers c on c.id = m.owner_customer_id and c.status = 'active' and c.anonymized_at is null
+       where m.owner_customer_id = ${customerId}::uuid and m.state in ('pending','approved')
+         and p.state in ('pending','published')
+       order by m.created_at desc, m.id desc limit 100`);
+    return r.rows;
+  }
+
   async removeOwn(customerId: string, postHandle: string): Promise<{ removed: true }> {
     const r = await this.db.execute(sql`
       update community_customer_media m set state = 'removed', decided_at = now()

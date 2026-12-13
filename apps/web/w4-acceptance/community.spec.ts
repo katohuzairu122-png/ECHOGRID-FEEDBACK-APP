@@ -122,7 +122,7 @@ for (const locale of ['en', 'ar'] as const) {
       await page.getByLabel(social.compose.body).fill(`Synthetic review-me ${run}`);
       await page.getByRole('button', { name: social.compose.send, exact: true }).click();
       await expect(page.getByRole('status').filter({ hasText: social.compose.sent })).toBeVisible();
-      await page.getByRole('link', { name: social.compose.mine }).click();
+      await page.getByTestId('customer-post-created').getByRole('link', { name: social.compose.mine }).click();
       await expect(page.getByTestId('my-post-state')).toHaveText(social.mine.states.pending);
       await page.getByRole('button', { name: social.mine.withdraw }).click();
       await expect(page.getByText(social.mine.empty)).toBeVisible();
