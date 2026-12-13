@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "此笔购买已退款",
+        "final": "已退款的购买不能在此撤销。"
+      },
       "title": "购买记录与冲销",
       "subtitle": "核查购买记录。如已退款或误记，可冲销该笔记录。冲销不会删除任何内容，历史记录会保留。",
       "empty": "暂无购买记录。",
@@ -2385,6 +2389,15 @@
         "reversed": "已冲销（历史）"
       },
       "detail": {
+        "channels": {
+          "branch": "在门店",
+          "online": "线上购买",
+          "delivery": "配送",
+          "whatsapp": "通过 WhatsApp 下单",
+          "phone": "电话下单",
+          "other": "其他渠道",
+          "unknown": "未知渠道"
+        },
         "title": "原购买记录",
         "channel": "渠道",
         "pointsEarned": "获得的积分"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "门店活动",
+      "authorizedActivities": "已获授权的门店活动",
+      "feedback": "提供反馈",
+      "enterAccount": "进入您的会员账户",
+      "join": "加入会员计划",
+      "account": "我的会员账户",
+      "rewards": "查看奖励",
+      "customerQr": "打开客户二维码",
+      "survey": "填写问卷：{name}",
+      "section": "门店二维码操作",
+      "heading": "Tentaship · 门店活动"
+    },
     "submit": {
       "thankYouTitle": "谢谢！",
       "thankYouDescription": "我们已收到您对 {branchName} 的反馈。",

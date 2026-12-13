@@ -154,6 +154,7 @@ const structuredCopy = new Map([
     ...['Recency', 'Frequency', 'Monetary'].flatMap((dimension) => ['Min', 'Max'].map((bound) => `form.range.${dimension}${bound}`)),
   ].map((key) => [`loyalty.rfmSegments.${key}`, ['n']]),
   ['feedback.submit.thankYouDescription', 'branchName'],
+  ['feedback.branchQr.survey', 'name'],
   ['feedback.staff.newer', 'backArrow'],
   ['feedback.staff.older', 'forwardArrow'],
   ['feedback.staff.showingCount', 'countPlural'],
@@ -559,7 +560,7 @@ export function readEntryReview() {
     (dashboard[section] ??= {})[key] = messages.dashboard[section][key];
   }
   const scoped = { analytics: messages.analytics, notifications: messages.notifications, dashboard, businessCommunity: messages.businessCommunity, feedback: { submit: messages.feedback.submit, notFound: messages.feedback.notFound,
-    staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder,
+    staff: messages.feedback.staff, formBuilder: messages.feedback.formBuilder, branchQr: messages.feedback.branchQr,
   }, common: {
     language: messages.common.language, actions: messages.common.actions, error: messages.common.error,
     status: messages.common.status, workspace: messages.common.workspace, theme: messages.common.theme, homeLink: messages.common.homeLink,

@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Ssente z’ekyagulwa kino zaazzibwa",
+        "final": "Ebyagulwa ebyazzibwamu ssente tebisobola kusazibwamu wano."
+      },
       "title": "Okugula n’okusazaamu ebiwandiiko",
       "subtitle": "Kebera okugula. Sazaamu ekiwandiiko kyakwo singa ssente zaddizibwa oba okugula kwawandiikibwa mu nsobi. Okusazaamu tekusangula kintu; ebyafaayo bisigala.",
       "empty": "Tewali kugula kwa kulaga.",
@@ -2385,6 +2389,15 @@
         "reversed": "Ebisaziddwamu (ebyafaayo)"
       },
       "detail": {
+        "channels": {
+          "branch": "Ku ttandiikiro ly’ettabi",
+          "online": "Okugula ku mutimbagano",
+          "delivery": "Okutuusa ebintu",
+          "whatsapp": "Oda ku WhatsApp",
+          "phone": "Oda ku ssimu",
+          "other": "Engeri endala",
+          "unknown": "Engeri etamanyiddwa"
+        },
         "title": "Okugula okw’olubereberye",
         "channel": "Omukutu gw’okugula",
         "pointsEarned": "Obubonero obwafunibwa"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Emirimu gy’ettabi",
+      "authorizedActivities": "Emirimu gy’ettabi egikkiriziddwa",
+      "feedback": "Wa endowooza yo",
+      "enterAccount": "Yingira mu akawunti yo ey’obwammemba",
+      "join": "Weegatte ku pulogulaamu y’obwammemba",
+      "account": "Akawunti yange ey’obwammemba",
+      "rewards": "Laba empeera",
+      "customerQr": "Ggulawo koodi ya QR eya kasitoma",
+      "survey": "Ddamu okunoonyereza: {name}",
+      "section": "Ebikolwa bya koodi ya QR y’ettabi",
+      "heading": "Tentaship · Emirimu gy’ettabi"
+    },
     "submit": {
       "thankYouTitle": "Webale!",
       "thankYouDescription": "Tufunye endowooza yo ku {branchName}.",

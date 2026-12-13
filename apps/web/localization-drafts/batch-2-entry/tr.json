@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Bu alışverişin ücreti iade edildi",
+        "final": "Ücreti iade edilen alışverişler burada geri alınamaz."
+      },
       "title": "Satın alımlar ve ters kayıtlar",
       "subtitle": "Bir satın alımı inceleyin. Ücret iade edildiyse veya işlem yanlışlıkla kaydedildiyse ters kayıt oluşturun. Ters kayıt hiçbir şeyi silmez; geçmiş korunur.",
       "empty": "Gösterilecek satın alım yok.",
@@ -2385,6 +2389,15 @@
         "reversed": "Ters kayıt oluşturulanlar (geçmiş)"
       },
       "detail": {
+        "channels": {
+          "branch": "Şubede",
+          "online": "Çevrimiçi alışveriş",
+          "delivery": "Teslimat",
+          "whatsapp": "WhatsApp siparişi",
+          "phone": "Telefon siparişi",
+          "other": "Diğer kanal",
+          "unknown": "Bilinmeyen kanal"
+        },
         "title": "İlk satın alım kaydı",
         "channel": "Kanal",
         "pointsEarned": "Kazanılan puan"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Şube etkinlikleri",
+      "authorizedActivities": "Yetkili şube etkinlikleri",
+      "feedback": "Geri bildirim bırak",
+      "enterAccount": "Sadakat hesabına gir",
+      "join": "Sadakat programına katıl",
+      "account": "Sadakat hesabım",
+      "rewards": "Ödülleri görüntüle",
+      "customerQr": "Müşteri QR kodunu aç",
+      "survey": "Anketi yanıtla: {name}",
+      "section": "Şube QR kodu işlemleri",
+      "heading": "Tentaship · Şube etkinlikleri"
+    },
     "submit": {
       "thankYouTitle": "Teşekkürler!",
       "thankYouDescription": "{branchName} için geri bildiriminiz alındı.",

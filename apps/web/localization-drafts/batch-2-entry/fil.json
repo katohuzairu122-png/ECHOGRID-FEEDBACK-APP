@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Naibalik na ang bayad sa pagbiling ito",
+        "final": "Hindi na maaaring bawiin dito ang pagbiling naibalik na ang bayad."
+      },
       "title": "Mga pagbili at pagbaligtad ng tala",
       "subtitle": "Suriin ang pagbili at baligtarin ang tala kung na-refund ito o maling naitala. Walang binubura sa pagbaligtad; nananatili ang kasaysayan.",
       "empty": "Walang maipapakitang pagbili.",
@@ -2385,6 +2389,15 @@
         "reversed": "Binaligtad (kasaysayan)"
       },
       "detail": {
+        "channels": {
+          "branch": "Sa sangay",
+          "online": "Pagbili online",
+          "delivery": "Pagpapadala",
+          "whatsapp": "Order sa WhatsApp",
+          "phone": "Order sa telepono",
+          "other": "Ibang paraan",
+          "unknown": "Hindi kilalang paraan"
+        },
         "title": "Orihinal na pagbili",
         "channel": "Paraan ng pagbili",
         "pointsEarned": "Mga nakuhang puntos"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Mga aktibidad ng sangay",
+      "authorizedActivities": "Mga awtorisadong aktibidad ng sangay",
+      "feedback": "Magbigay ng puna",
+      "enterAccount": "Pumunta sa iyong loyalty account",
+      "join": "Sumali sa loyalty program",
+      "account": "Ang aking loyalty account",
+      "rewards": "Tingnan ang mga gantimpala",
+      "customerQr": "Buksan ang QR ng customer",
+      "survey": "Sagutan ang survey: {name}",
+      "section": "Mga aksyon sa QR ng sangay",
+      "heading": "Tentaship · Mga aktibidad ng sangay"
+    },
     "submit": {
       "thankYouTitle": "Salamat!",
       "thankYouDescription": "Natanggap na ang puna mo para sa {branchName}.",

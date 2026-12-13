@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Fedha za ununuzi huu zimerejeshwa",
+        "final": "Ununuzi uliorejeshewa fedha hauwezi kutenguliwa hapa."
+      },
       "title": "Manunuzi na ubatilishaji",
       "subtitle": "Kagua ununuzi na ubatilishe rekodi yake ikiwa pesa zilirejeshwa au ununuzi ulirekodiwa kimakosa. Ubatilishaji haufuti chochote; historia inabaki.",
       "empty": "Hakuna manunuzi ya kuonyesha.",
@@ -2385,6 +2389,15 @@
         "reversed": "Yaliyobatilishwa (historia)"
       },
       "detail": {
+        "channels": {
+          "branch": "Tawini",
+          "online": "Ununuzi mtandaoni",
+          "delivery": "Usafirishaji",
+          "whatsapp": "Agizo kupitia WhatsApp",
+          "phone": "Agizo kwa simu",
+          "other": "Njia nyingine",
+          "unknown": "Njia isiyojulikana"
+        },
         "title": "Ununuzi wa awali",
         "channel": "Njia ya ununuzi",
         "pointsEarned": "Pointi zilizopatikana"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Shughuli za tawi",
+      "authorizedActivities": "Shughuli zilizoidhinishwa za tawi",
+      "feedback": "Toa maoni",
+      "enterAccount": "Ingia kwenye akaunti yako ya uaminifu",
+      "join": "Jiunge na mpango wa uaminifu",
+      "account": "Akaunti yangu ya uaminifu",
+      "rewards": "Angalia zawadi",
+      "customerQr": "Fungua msimbo wa QR wa mteja",
+      "survey": "Jibu utafiti: {name}",
+      "section": "Vitendo vya msimbo wa QR wa tawi",
+      "heading": "Tentaship · Shughuli za tawi"
+    },
     "submit": {
       "thankYouTitle": "Asante!",
       "thankYouDescription": "Tumepokea maoni yako kuhusu {branchName}.",

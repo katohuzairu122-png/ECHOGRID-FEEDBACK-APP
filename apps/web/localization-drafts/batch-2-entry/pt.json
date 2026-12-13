@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Esta compra foi reembolsada",
+        "final": "Compras reembolsadas não podem ser revertidas aqui."
+      },
       "title": "Compras e reversões",
       "subtitle": "Confira a compra e reverta o registro se o valor tiver sido reembolsado ou se ela tiver sido registrada por engano. Reverter não apaga nada: o histórico é mantido.",
       "empty": "Nenhuma compra para exibir.",
@@ -2385,6 +2389,15 @@
         "reversed": "Revertidas (histórico)"
       },
       "detail": {
+        "channels": {
+          "branch": "Na filial",
+          "online": "Compra pela internet",
+          "delivery": "Entrega ao domicílio",
+          "whatsapp": "Pedido por WhatsApp",
+          "phone": "Pedido por telefone",
+          "other": "Outro canal",
+          "unknown": "Canal desconhecido"
+        },
         "title": "Compra original",
         "channel": "Canal",
         "pointsEarned": "Pontos ganhos"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Atividades da filial",
+      "authorizedActivities": "Atividades autorizadas da filial",
+      "feedback": "Enviar feedback",
+      "enterAccount": "Entrar na sua conta de fidelidade",
+      "join": "Participar do programa de fidelidade",
+      "account": "Minha conta de fidelidade",
+      "rewards": "Ver recompensas",
+      "customerQr": "Abrir o QR do cliente",
+      "survey": "Responder à pesquisa: {name}",
+      "section": "Ações do QR da filial",
+      "heading": "Tentaship · Atividades da filial"
+    },
     "submit": {
       "thankYouTitle": "Obrigado!",
       "thankYouDescription": "Recebemos seu feedback sobre {branchName}.",

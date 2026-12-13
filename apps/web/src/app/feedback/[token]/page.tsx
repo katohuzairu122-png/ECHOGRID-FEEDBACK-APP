@@ -2,9 +2,10 @@ import { notFound } from 'next/navigation';
 import { CustomerQrActions } from '@/components/customer-qr-actions';
 import { SettlementQrEntry } from '@/components/settlement-qr-entry';
 import { NextIntlClientProvider } from 'next-intl';
-import { resolveSupportedLocale, type QrResolveDto } from '@echo-grid-feedback/shared-types';
+import { LOCALE_REGISTRY, resolveSupportedLocale, type QrResolveDto } from '@echo-grid-feedback/shared-types';
 import { publicApiFetch } from '@/lib/public-api-client';
 import { ApiError } from '@/lib/api-client';
+import { createBranchQrTranslator } from '@/i18n/branch-qr';
 import { loadMessages } from '@/i18n/load-messages';
 import { getLocaleOverride } from '@/lib/customer-language';
 import { LanguageSelector } from '@/components/language-selector';
@@ -50,6 +51,7 @@ export default async function FeedbackLandingPage({ params, searchParams }: Feed
   // staff-resolved default with the scanned branch's own business locale.
   const locale = resolveSupportedLocale((await getLocaleOverride()) ?? qr.defaultLocale);
   const messages = await loadMessages(locale);
+  const t = createBranchQrTranslator(locale, messages);
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
@@ -57,18 +59,18 @@ export default async function FeedbackLandingPage({ params, searchParams }: Feed
       <div className="mx-auto flex w-full max-w-2xl justify-end px-4 pt-4">
         <LanguageSelector className="w-40" />
       </div>
-      <section aria-label="Branch QR actions" className="mx-auto w-full max-w-2xl px-4 pt-8">
+      <section lang={locale} dir={LOCALE_REGISTRY[locale].direction} aria-label={t('section')} className="mx-auto w-full max-w-2xl px-4 pt-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-600">
-          Tentaship · Branch engagement
+          {t('heading')}
         </p>
         <h1 className="mt-2 text-2xl font-bold">{qr.businessName}</h1>
         <p className="mt-1 text-sm text-neutral-600">{qr.branchName}</p>
-        <p className="mt-5 text-sm text-neutral-700">
+        <p lang="en" dir="ltr" className="mt-5 text-sm text-neutral-700">
           Choose how you want to engage. Loyalty participation requires customer sign-in and
           server-side eligibility checks. Scanning alone does not authorize points, rewards or
           settlement.
         </p>
-        <CustomerQrActions token={token} />
+        <CustomerQrActions token={token} locale={locale} messages={messages} />
         <SettlementQrEntry token={token} />
       </section>
       {showFeedback && <div id="feedback-form">

@@ -1,4 +1,17 @@
 {
+  "branchQr": {
+    "activities": "أنشطة الفرع",
+    "authorizedActivities": "أنشطة الفرع المصرّح بها",
+    "feedback": "إرسال ملاحظات",
+    "enterAccount": "الدخول إلى حساب الولاء",
+    "join": "الانضمام إلى برنامج الولاء",
+    "account": "حساب الولاء الخاص بي",
+    "rewards": "عرض المكافآت",
+    "customerQr": "فتح رمز QR للعميل",
+    "survey": "الإجابة عن الاستبيان: {name}",
+    "section": "إجراءات رمز QR للفرع",
+    "heading": "Tentaship · أنشطة الفرع"
+  },
   "staff": {
     "title": "الملاحظات",
     "emptyTitle": "لا توجد ملاحظات بعد",

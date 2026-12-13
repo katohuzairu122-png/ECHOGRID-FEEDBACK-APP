@@ -1756,6 +1756,10 @@
     }
   },
   "purchases": {
+    "refundedRecord": {
+      "title": "Cet achat a été remboursé",
+      "final": "Les achats remboursés ne peuvent pas être annulés ici."
+    },
     "title": "Achats et annulations",
     "subtitle": "Consultez un achat et annulez-le s'il a été remboursé ou saisi par erreur. Une annulation ne supprime jamais rien : l'historique est conservé.",
     "empty": "Aucun achat à afficher.",
@@ -1786,6 +1790,15 @@
       "reversed": "Annulés (historique)"
     },
     "detail": {
+      "channels": {
+        "branch": "En agence",
+        "online": "Achat en ligne",
+        "delivery": "Livraison",
+        "whatsapp": "Commande par WhatsApp",
+        "phone": "Commande par téléphone",
+        "other": "Autre canal",
+        "unknown": "Canal inconnu"
+      },
       "title": "Achat d'origine",
       "channel": "Canal",
       "pointsEarned": "Points gagnés"

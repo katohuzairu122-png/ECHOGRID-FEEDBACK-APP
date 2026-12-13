@@ -2355,6 +2355,10 @@
       }
     },
     "purchases": {
+      "refundedRecord": {
+        "title": "Dana pembelian ini telah dikembalikan",
+        "final": "Pembelian yang dananya sudah dikembalikan tidak dapat dibatalkan di sini."
+      },
       "title": "Pembelian dan pembalikan",
       "subtitle": "Tinjau pembelian dan balikkan catatannya jika dana sudah dikembalikan atau pembelian salah dicatat. Pembalikan tidak menghapus apa pun; riwayat tetap tersimpan.",
       "empty": "Tidak ada pembelian untuk ditampilkan.",
@@ -2385,6 +2389,15 @@
         "reversed": "Dibalik (riwayat)"
       },
       "detail": {
+        "channels": {
+          "branch": "Di cabang",
+          "online": "Pembelian daring",
+          "delivery": "Pengantaran",
+          "whatsapp": "Pesanan lewat WhatsApp",
+          "phone": "Pesanan lewat telepon",
+          "other": "Saluran lainnya",
+          "unknown": "Saluran tidak diketahui"
+        },
         "title": "Pembelian awal",
         "channel": "Kanal",
         "pointsEarned": "Poin yang diperoleh"
@@ -3504,6 +3517,19 @@
     }
   },
   "feedback": {
+    "branchQr": {
+      "activities": "Aktivitas cabang",
+      "authorizedActivities": "Aktivitas cabang yang diizinkan",
+      "feedback": "Berikan masukan",
+      "enterAccount": "Masuk ke akun loyalitas Anda",
+      "join": "Ikuti program loyalitas",
+      "account": "Akun loyalitas saya",
+      "rewards": "Lihat hadiah",
+      "customerQr": "Buka kode QR pelanggan",
+      "survey": "Isi survei: {name}",
+      "section": "Tindakan kode QR cabang",
+      "heading": "Tentaship · Aktivitas cabang"
+    },
     "submit": {
       "thankYouTitle": "Terima kasih!",
       "thankYouDescription": "Masukan Anda untuk {branchName} telah diterima.",

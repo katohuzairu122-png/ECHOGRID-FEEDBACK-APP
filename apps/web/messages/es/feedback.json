@@ -1,4 +1,17 @@
 {
+  "branchQr": {
+    "activities": "Actividades de la sucursal",
+    "authorizedActivities": "Actividades autorizadas de la sucursal",
+    "feedback": "Dejar una opinión",
+    "enterAccount": "Acceder a tu cuenta de fidelización",
+    "join": "Unirse al programa de fidelización",
+    "account": "Mi cuenta de fidelización",
+    "rewards": "Ver recompensas",
+    "customerQr": "Abrir QR del cliente",
+    "survey": "Responder a la encuesta: {name}",
+    "section": "Acciones del QR de la sucursal",
+    "heading": "Tentaship · Actividades de la sucursal"
+  },
   "staff": {
     "title": "Comentarios",
     "emptyTitle": "Aún no hay comentarios",
