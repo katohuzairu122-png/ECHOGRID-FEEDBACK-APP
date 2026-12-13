@@ -23,6 +23,8 @@ const initialState: LoyaltyFormState = {};
 interface AccountDialogProps {
   accountId: string;
   customerLabel: string;
+  canPurchase?: boolean;
+  canAdjust?: boolean;
 }
 
 /**
@@ -34,9 +36,9 @@ interface AccountDialogProps {
  * (Base UI's Dialog is uncontrolled by default; controlling `open` here is
  * what lets a successful submission dismiss it programmatically).
  */
-export function AccountDialog({ accountId, customerLabel }: AccountDialogProps) {
+export function AccountDialog({ accountId, customerLabel, canPurchase = true, canAdjust = true }: AccountDialogProps) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<'purchase' | 'adjust'>('purchase');
+  const [mode, setMode] = useState<'purchase' | 'adjust'>(canPurchase ? 'purchase' : 'adjust');
   const [purchaseIdempotencyKey, setPurchaseIdempotencyKey] = useState(() => crypto.randomUUID());
 
   const [purchaseState, purchaseAction, purchasePending] = useActionState(
@@ -62,35 +64,37 @@ export function AccountDialog({ accountId, customerLabel }: AccountDialogProps) 
     }
   }, [purchaseState, adjustState]);
 
+  if (!canPurchase && !canAdjust) return null;
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button type="button" variant="outline" size="sm" />}>
-        {t('manageTrigger')}
+        {canPurchase && canAdjust ? t('manageTrigger') : canPurchase ? t('purchaseTab') : t('adjustTab')}
       </DialogTrigger>
       <DialogContent>
         <DialogTitle>{customerLabel}</DialogTitle>
         <DialogDescription>{t('description')}</DialogDescription>
 
         <div className="mt-4 flex gap-2">
-          <Button
+          {canPurchase && <Button
             type="button"
             size="sm"
             variant={mode === 'purchase' ? 'primary' : 'outline'}
             onClick={() => setMode('purchase')}
           >
             {t('purchaseTab')}
-          </Button>
-          <Button
+          </Button>}
+          {canAdjust && <Button
             type="button"
             size="sm"
             variant={mode === 'adjust' ? 'primary' : 'outline'}
             onClick={() => setMode('adjust')}
           >
             {t('adjustTab')}
-          </Button>
+          </Button>}
         </div>
 
-        {mode === 'purchase' ? (
+        {(canPurchase && (!canAdjust || mode === 'purchase')) ? (
           <form action={purchaseAction} className="mt-4 flex flex-col gap-3">
             <input type="hidden" name="idempotencyKey" value={purchaseIdempotencyKey} />
             <div className="flex flex-col gap-1.5">
