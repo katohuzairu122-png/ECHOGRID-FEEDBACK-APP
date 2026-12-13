@@ -73,7 +73,7 @@ export function ComposeForm({ locale, displayName }: { locale: string; displayNa
   // A successful text creation is terminal for this form, even if the separate picture upload failed.
   if (state.handle) return (
     <section className={styles.panel} data-testid="customer-post-created">
-      <p role="status">{state.error ? t('imageFailedPostSaved') : common('success')}</p>
+      <p role="status">{state.error ? t('imageFailedPostSaved') : state.published ? common('success') : t('sent')}</p>
       <ErrorLine state={state} />
       <Link className={styles.button} href="/loyalty/dashboard/community/people/mine">{t('mine')}</Link>
     </section>

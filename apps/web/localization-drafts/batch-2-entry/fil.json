@@ -1169,7 +1169,8 @@
               "recommendation": "Rekomendasyon",
               "loyalty_journey": "Karanasan sa loyalty program"
             },
-            "mine": "Aking mga post"
+            "mine": "Aking mga post",
+            "imageFailedPostSaved": "Na-save ang iyong post, pero hindi naidagdag ang larawan. Buksan ang Aking mga post para subukang idagdag muli ang larawan."
           },
           "post": {
             "like": "Mag-like",

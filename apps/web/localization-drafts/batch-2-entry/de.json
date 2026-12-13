@@ -1169,7 +1169,8 @@
               "recommendation": "Empfehlung",
               "loyalty_journey": "Erfahrungen mit Treueprogrammen"
             },
-            "mine": "Meine Beiträge"
+            "mine": "Meine Beiträge",
+            "imageFailedPostSaved": "Dein Beitrag wurde gespeichert, aber das Bild konnte nicht angehängt werden. Öffne Meine Beiträge, um das Bild erneut anzuhängen."
           },
           "post": {
             "like": "Gefällt mir",

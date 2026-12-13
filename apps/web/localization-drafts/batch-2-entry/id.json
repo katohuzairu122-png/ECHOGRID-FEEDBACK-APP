@@ -1169,7 +1169,8 @@
               "recommendation": "Rekomendasi",
               "loyalty_journey": "Perjalanan loyalitas"
             },
-            "mine": "Postingan saya"
+            "mine": "Postingan saya",
+            "imageFailedPostSaved": "Postingan Anda telah disimpan, tetapi gambar tidak dapat dilampirkan. Buka Postingan saya untuk mencoba melampirkan gambar lagi."
           },
           "post": {
             "like": "Sukai",
