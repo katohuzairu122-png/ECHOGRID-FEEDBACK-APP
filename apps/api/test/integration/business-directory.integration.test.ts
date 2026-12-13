@@ -19,7 +19,7 @@ if (databaseUrl && !['localhost', '127.0.0.1'].includes(new URL(databaseUrl).hos
 const app = new Hono<{ Bindings: Bindings }>();
 app.route('/api/v1/public/businesses', publicBusinessDirectoryRoutes);
 app.onError(errorHandler);
-const tag = randomUUID().replace(/-/g, '').slice(0, 8);
+const tag = randomUUID().replace(/-/g, '').slice(0, 8).replace(/[0-9]/g, (d) => 'ghijklmnop'[Number(d)]!); // letters only: digit-heavy suffixes read as phone numbers to the profile contact-pattern rule
 
 type Card = { handle: string; name: string; city: string | null; countryCode: string | null; [k: string]: unknown };
 async function get(path: string): Promise<{ status: number; data?: { businesses: Card[]; categories: unknown[]; places: { countryCode: string; cities: string[] }[] } & Record<string, unknown> }> {

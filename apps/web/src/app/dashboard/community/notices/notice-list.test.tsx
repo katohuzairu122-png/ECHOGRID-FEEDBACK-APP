@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import en from '../../../../../messages/en/businessCommunity.json';
+import loyaltyEn from '../../../../../messages/en/loyalty.json';
 import type { BusinessNotice } from '@/lib/business-notices-view';
 
 vi.mock('server-only', () => ({}));
 const m = vi.hoisted(() => ({ appeal: vi.fn(), refresh: vi.fn() }));
 const resolve = (namespace: string, key: string, values?: Record<string, unknown>) => {
-  const value = [...namespace.split('.'), ...key.split('.')].reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], { businessCommunity: en });
+  const value = [...namespace.split('.'), ...key.split('.')].reduce<unknown>((node, part) => (node as Record<string, unknown> | undefined)?.[part], { businessCommunity: en, loyalty: loyaltyEn });
   if (typeof value !== 'string') throw new Error(`missing message ${namespace}.${key}`);
   return value.replace(/\{(\w+)\}/g, (_, name: string) => String(values?.[name] ?? `{${name}}`));
 };
@@ -36,6 +37,22 @@ describe('NoticeList', () => {
     expect(card.textContent).toContain('Automated checks contributed. A person made the decision.');
     expect(card.textContent).toContain('You can appeal this decision until 31 Jan 2026.');
     expect(card.dataset.appeal).toBe('available');
+  });
+
+  it('MEDIA-FINAL-01B: gives corrective-action guidance and tracks the appeal from decision to final decision, never offering reinstatement', () => {
+    render(<NoticeList notices={[notice({ kind: 'rejection', effectCode: 'revision_rejected' })]} now={NOW} dates={dates} />);
+    expect(screen.getByTestId('notice-guidance').textContent).toContain('Edit the post so that it follows the rule shown');
+    expect(screen.getByRole('link', { name: 'View the post' }).getAttribute('href')).toBe('/dashboard/community/posts#post-AbCdEfGhIjKlMnOpQrStUv');
+    expect(screen.getByTestId('appeal-track').dataset.step).toBe('decision');
+    cleanup();
+    render(<NoticeList notices={[notice({ kind: 'level_change', effectCode: 'level_2', postHandle: null, appealed: true })]} now={NOW} dates={dates} />);
+    expect(screen.getByTestId('notice-guidance').textContent).toContain('never automatically');
+    expect(screen.queryByRole('link', { name: 'View the post' })).toBeNull();
+    expect(screen.getByTestId('appeal-track').dataset.step).toBe('appeal');
+    cleanup();
+    render(<NoticeList notices={[notice({ appealed: true, appealOutcome: 'upheld' })]} now={NOW} dates={dates} />);
+    expect(screen.getByTestId('appeal-track').dataset.step).toBe('final');
+    expect(screen.getByText('Appeal decided: the original decision stands.')).toBeTruthy();
   });
 
   it('offers no appeal form after the deadline, after an appeal, or when the server gave no deadline', () => {

@@ -2542,7 +2542,54 @@
     "publishingAs": "Publier en tant que",
     "identityOfficial": "Éditeur officiel",
     "identityBusiness": "Compte professionnel",
-    "identityCustomer": "Membre de la communauté"
+    "identityCustomer": "Membre de la communauté",
+    "logoAlt": "Logo de {name}",
+    "profileLink": "Voir le profil public de {name}",
+    "verified": "Entreprise vérifiée",
+    "verifiedHint": "Vérifiée par Tentaship.",
+    "eligibility": {
+      "eligible": {
+        "title": "Prêt à publier",
+        "body": "Votre profil d'entreprise est publié et votre entreprise est active. Les publications que vous soumettez sont contrôlées et examinées selon les règles de la Communauté."
+      },
+      "missing_requirements": {
+        "title": "Conditions à remplir",
+        "body": "Vous pouvez rédiger et enregistrer des brouillons dès maintenant. Pour soumettre une publication à examen, remplissez les conditions suivantes."
+      },
+      "pending_review": {
+        "title": "Profil en attente d'examen",
+        "body": "Votre profil d'entreprise attend l'examen de la plateforme. Vous pouvez rédiger et enregistrer des brouillons ; la soumission s'ouvre dès que le profil est publié."
+      },
+      "restricted": {
+        "title": "La publication est restreinte",
+        "body": "La publication est restreinte pour cette entreprise. L'historique de vos publications reste consultable. Ouvrez vos avis pour voir ce que vous pouvez faire ensuite.",
+        "next": "Ouvrir les avis de modération"
+      },
+      "unavailable": {
+        "title": "Publication indisponible",
+        "body": "La publication dans la Communauté n'est pas disponible selon la politique actuelle. Vos brouillons et votre historique restent consultables."
+      }
+    },
+    "moderation": {
+      "nextTitle": "Que faire ensuite",
+      "viewPost": "Voir la publication",
+      "trackLabel": "Progression de l'appel",
+      "stepDecision": "Décision",
+      "stepAppeal": "Appel reçu",
+      "stepFinal": "Décision finale",
+      "next": {
+        "revision_rejected": "Modifiez la publication pour qu'elle respecte la règle indiquée, puis soumettez-la de nouveau. Une version rejetée n'est jamais publiée.",
+        "post_removed": "Lisez la règle indiquée et préparez une nouvelle publication qui la respecte. Si vous n'êtes pas d'accord avec la décision, vous pouvez faire appel tant que le délai d'appel est ouvert.",
+        "post_removed_after_report": "Lisez la règle indiquée et préparez une nouvelle publication qui la respecte. Si vous n'êtes pas d'accord avec la décision, vous pouvez faire appel tant que le délai d'appel est ouvert.",
+        "level_1": "Vos publications sont examinées par une personne avant d'être publiées. Respectez les Normes de la Communauté pour que vos publications puissent être approuvées.",
+        "level_2": "La publication est suspendue pour votre entreprise : aucune nouvelle publication ne peut être mise en ligne. Si le délai d'appel est ouvert, vous pouvez faire appel. Une restriction n'est levée que par une décision de la plateforme, jamais automatiquement.",
+        "appeal_upheld": "La décision initiale est maintenue et l'appel est clos. Préparez toute nouvelle publication en respectant la règle indiquée.",
+        "appeal_overturned": "La décision a été annulée. Aucune action n'est nécessaire.",
+        "appeal_overturned_post_restored": "La décision a été annulée et la publication est de nouveau en ligne. Aucune action n'est nécessaire.",
+        "appeal_modified": "La décision a été modifiée après votre appel. Lisez la décision mise à jour ci-dessus.",
+        "severity_modified": "La décision a été modifiée après votre appel. Lisez la décision mise à jour ci-dessus."
+      }
+    }
   },
   "redemptionSchedule": {
     "announce": "Ouvrir l’éditeur Communauté pour annoncer un créneau",

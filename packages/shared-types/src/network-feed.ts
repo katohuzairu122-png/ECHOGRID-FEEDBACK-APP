@@ -35,6 +35,9 @@ export const networkFeedItemSchema = z.object({
   sharedByName: z.string().nullable().optional(),
   /** MEDIA-02F: the business post's category identifier (a label only). Absent for official and customer items and for untitled or uncategorised history. */
   category: z.enum(BUSINESS_POST_CATEGORIES).optional(),
+  /** MEDIA-FINAL-01A: a business post's authoritative identity. The logo is the published profile's ready logo asset id (opaque; the web resolves it only when public media is bound). `businessVerified` is present ONLY while the platform verification is current; it is never inferred from payment, plan or profile completeness. */
+  businessLogoAssetId: z.string().uuid().optional(),
+  businessVerified: z.literal(true).optional(),
   /** MEDIA-01: official headline; MEDIA-02F: also an optional business headline. */
   title: z.string().max(120).nullable().optional(),
   /** MEDIA-01: resolved, currently PUBLISHED businesses named with @ in an official post: public url name, opaque profile handle and display name only. Anything else stays plain text. */

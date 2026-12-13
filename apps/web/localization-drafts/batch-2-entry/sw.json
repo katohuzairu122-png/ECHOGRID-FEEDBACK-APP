@@ -2783,7 +2783,54 @@
       "publishingAs": "Unachapisha kama",
       "identityOfficial": "Mchapishaji rasmi",
       "identityBusiness": "Akaunti ya biashara",
-      "identityCustomer": "Mwanajamii"
+      "identityCustomer": "Mwanajamii",
+      "logoAlt": "Nembo ya {name}",
+      "profileLink": "Tazama wasifu wa umma wa {name}",
+      "verified": "Biashara iliyothibitishwa",
+      "verifiedHint": "Imethibitishwa na Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Tayari kuchapisha",
+          "body": "Wasifu wa biashara yako umechapishwa na biashara yako inatumika. Machapisho unayowasilisha hukaguliwa na kupitiwa kwa kanuni za Jumuiya."
+        },
+        "missing_requirements": {
+          "title": "Mahitaji ya kukamilisha",
+          "body": "Unaweza kuandika na kuhifadhi rasimu sasa. Ili kuwasilisha chapisho kwa ukaguzi, kamilisha yafuatayo."
+        },
+        "pending_review": {
+          "title": "Wasifu unasubiri ukaguzi",
+          "body": "Wasifu wa biashara yako unasubiri ukaguzi wa jukwaa. Unaweza kuandika na kuhifadhi rasimu sasa; kuwasilisha kunafunguliwa wasifu ukishachapishwa."
+        },
+        "restricted": {
+          "title": "Uchapishaji umewekewa kikomo",
+          "body": "Uchapishaji umewekewa kikomo kwa biashara hii. Historia ya machapisho yako inabaki kusomeka. Fungua arifa zako kuona unachoweza kufanya baadaye.",
+          "next": "Fungua arifa za usimamizi"
+        },
+        "unavailable": {
+          "title": "Uchapishaji haupatikani",
+          "body": "Uchapishaji wa Jumuiya haupatikani chini ya sera ya sasa. Rasimu na historia yako zinabaki kusomeka."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Unachoweza kufanya baadaye",
+        "viewPost": "Tazama chapisho",
+        "trackLabel": "Maendeleo ya rufaa",
+        "stepDecision": "Uamuzi",
+        "stepAppeal": "Rufaa imepokelewa",
+        "stepFinal": "Uamuzi wa mwisho",
+        "next": {
+          "revision_rejected": "Hariri chapisho lifuate kanuni iliyoonyeshwa kisha liwasilishe tena. Toleo lililokataliwa halichapishwi kamwe.",
+          "post_removed": "Soma kanuni iliyoonyeshwa na uandae chapisho jipya linalofuata kanuni hiyo. Ukipinga uamuzi, unaweza kukata rufaa wakati muda wa rufaa umefunguliwa.",
+          "post_removed_after_report": "Soma kanuni iliyoonyeshwa na uandae chapisho jipya linalofuata kanuni hiyo. Ukipinga uamuzi, unaweza kukata rufaa wakati muda wa rufaa umefunguliwa.",
+          "level_1": "Machapisho yako hukaguliwa na mtu kabla ya kuchapishwa. Fuata Viwango vya Jumuiya ili machapisho yako yaidhinishwe.",
+          "level_2": "Uchapishaji umesitishwa kwa biashara yako, kwa hivyo machapisho mapya hayawezi kuchapishwa. Muda wa rufaa ukiwa wazi unaweza kukata rufaa. Kizuizi huondolewa kwa uamuzi wa jukwaa pekee, si kiotomatiki.",
+          "appeal_upheld": "Uamuzi wa awali unabaki na rufaa imefungwa. Andaa machapisho mapya yafuate kanuni iliyoonyeshwa.",
+          "appeal_overturned": "Uamuzi ulibatilishwa. Hakuna hatua inayohitajika.",
+          "appeal_overturned_post_restored": "Uamuzi ulibatilishwa na chapisho limerudi hewani. Hakuna hatua inayohitajika.",
+          "appeal_modified": "Uamuzi ulibadilishwa baada ya rufaa yako. Soma uamuzi uliosasishwa hapo juu.",
+          "severity_modified": "Uamuzi ulibadilishwa baada ya rufaa yako. Soma uamuzi uliosasishwa hapo juu."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Fungua kihariri cha Tentaship Community utangaze kipindi cha kudai zawadi",

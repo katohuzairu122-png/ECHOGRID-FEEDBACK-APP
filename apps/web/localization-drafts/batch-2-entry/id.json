@@ -2783,7 +2783,54 @@
       "publishingAs": "Memublikasikan sebagai",
       "identityOfficial": "Penerbit resmi",
       "identityBusiness": "Akun bisnis",
-      "identityCustomer": "Anggota komunitas"
+      "identityCustomer": "Anggota komunitas",
+      "logoAlt": "Logo {name}",
+      "profileLink": "Lihat profil publik {name}",
+      "verified": "Bisnis terverifikasi",
+      "verifiedHint": "Diverifikasi oleh Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Siap diterbitkan",
+          "body": "Profil bisnis Anda sudah diterbitkan dan bisnis Anda aktif. Kiriman yang Anda ajukan diperiksa dan ditinjau sesuai aturan Komunitas."
+        },
+        "missing_requirements": {
+          "title": "Persyaratan yang perlu dipenuhi",
+          "body": "Anda dapat menulis dan menyimpan draf sekarang. Untuk mengajukan kiriman agar ditinjau, penuhi hal berikut."
+        },
+        "pending_review": {
+          "title": "Profil menunggu peninjauan",
+          "body": "Profil bisnis Anda menunggu peninjauan platform. Anda dapat menulis dan menyimpan draf sekarang; pengajuan dibuka setelah profil diterbitkan."
+        },
+        "restricted": {
+          "title": "Penerbitan dibatasi",
+          "body": "Penerbitan dibatasi untuk bisnis ini. Riwayat kiriman Anda tetap dapat dibaca. Buka pemberitahuan Anda untuk melihat langkah selanjutnya.",
+          "next": "Buka pemberitahuan moderasi"
+        },
+        "unavailable": {
+          "title": "Penerbitan tidak tersedia",
+          "body": "Penerbitan di Komunitas tidak tersedia berdasarkan kebijakan saat ini. Draf dan riwayat Anda tetap dapat dibaca."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Yang dapat Anda lakukan selanjutnya",
+        "viewPost": "Lihat kiriman",
+        "trackLabel": "Kemajuan banding",
+        "stepDecision": "Keputusan",
+        "stepAppeal": "Banding diterima",
+        "stepFinal": "Keputusan akhir",
+        "next": {
+          "revision_rejected": "Ubah kiriman agar sesuai dengan aturan yang ditampilkan, lalu ajukan lagi. Versi yang ditolak tidak pernah diterbitkan.",
+          "post_removed": "Baca aturan yang ditampilkan dan siapkan kiriman baru yang sesuai. Jika Anda tidak setuju dengan keputusan ini, Anda dapat mengajukan banding selama masa banding masih terbuka.",
+          "post_removed_after_report": "Baca aturan yang ditampilkan dan siapkan kiriman baru yang sesuai. Jika Anda tidak setuju dengan keputusan ini, Anda dapat mengajukan banding selama masa banding masih terbuka.",
+          "level_1": "Kiriman Anda ditinjau oleh seseorang sebelum diterbitkan. Ikuti Standar Komunitas agar kiriman Anda dapat disetujui.",
+          "level_2": "Penerbitan ditangguhkan untuk bisnis Anda, sehingga tidak ada kiriman baru yang dapat diterbitkan. Jika masa banding terbuka, Anda dapat mengajukan banding. Pembatasan hanya dicabut melalui keputusan platform, tidak pernah otomatis.",
+          "appeal_upheld": "Keputusan awal tetap berlaku dan banding ditutup. Siapkan kiriman baru yang sesuai dengan aturan yang ditampilkan.",
+          "appeal_overturned": "Keputusan dibatalkan. Anda tidak perlu melakukan apa pun.",
+          "appeal_overturned_post_restored": "Keputusan dibatalkan dan kiriman tayang kembali. Anda tidak perlu melakukan apa pun.",
+          "appeal_modified": "Keputusan diubah setelah banding Anda. Baca keputusan terbaru di atas.",
+          "severity_modified": "Keputusan diubah setelah banding Anda. Baca keputusan terbaru di atas."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Buka editor Komunitas untuk mengumumkan periode penukaran",

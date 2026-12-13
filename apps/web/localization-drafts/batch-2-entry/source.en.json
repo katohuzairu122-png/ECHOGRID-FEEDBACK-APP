@@ -2783,7 +2783,54 @@
       "publishingAs": "Publishing as",
       "identityOfficial": "Official publisher",
       "identityBusiness": "Business account",
-      "identityCustomer": "Community member"
+      "identityCustomer": "Community member",
+      "logoAlt": "{name} logo",
+      "profileLink": "View the public profile of {name}",
+      "verified": "Verified business",
+      "verifiedHint": "Verified by Tentaship.",
+      "eligibility": {
+        "eligible": {
+          "title": "Ready to publish",
+          "body": "Your business profile is published and your business is active. Posts you submit are checked and reviewed under the Community rules."
+        },
+        "missing_requirements": {
+          "title": "Requirements to complete",
+          "body": "You can write and save drafts now. To submit a post for review, complete the following."
+        },
+        "pending_review": {
+          "title": "Profile waiting for review",
+          "body": "Your business profile is waiting for platform review. You can write and save drafts now; submitting opens once the profile is published."
+        },
+        "restricted": {
+          "title": "Publishing is restricted",
+          "body": "Publishing is restricted for this business. Your post history stays readable. Open your notices to see what you can do next.",
+          "next": "Open moderation notices"
+        },
+        "unavailable": {
+          "title": "Publishing unavailable",
+          "body": "Community publishing is not available under current policy. Your drafts and history stay readable."
+        }
+      },
+      "moderation": {
+        "nextTitle": "What you can do next",
+        "viewPost": "View the post",
+        "trackLabel": "Appeal progress",
+        "stepDecision": "Decision",
+        "stepAppeal": "Appeal received",
+        "stepFinal": "Final decision",
+        "next": {
+          "revision_rejected": "Edit the post so that it follows the rule shown, then submit it again. A rejected version is never published.",
+          "post_removed": "Read the rule shown and prepare a new post that follows it. If you disagree with the decision, you can appeal while the appeal period is open.",
+          "post_removed_after_report": "Read the rule shown and prepare a new post that follows it. If you disagree with the decision, you can appeal while the appeal period is open.",
+          "level_1": "Your posts are reviewed by a person before they are published. Follow the Community Standards so that your posts can be approved.",
+          "level_2": "Publishing is suspended for your business, so no new posts can be published. If the appeal period is open you can appeal. A restriction is lifted only by a platform decision, never automatically.",
+          "appeal_upheld": "The original decision stands and the appeal is closed. Prepare any new post so that it follows the rule shown.",
+          "appeal_overturned": "The decision was reversed. No action is needed.",
+          "appeal_overturned_post_restored": "The decision was reversed and the post is live again. No action is needed.",
+          "appeal_modified": "The decision was changed after your appeal. Read the updated decision above.",
+          "severity_modified": "The decision was changed after your appeal. Read the updated decision above."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Open Community composer to announce a window",

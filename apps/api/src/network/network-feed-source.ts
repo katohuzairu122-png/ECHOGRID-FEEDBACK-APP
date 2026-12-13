@@ -3,6 +3,7 @@ import { commentVisibleTo, customerPostVisibleTo, resharerVisibleTo } from '../c
 import type { Database } from '../db/client';
 import type { FeedItemDto, FeedListInput, FeedPageDto, FeedSource } from '../community/community-feed';
 import { isUuid } from '../lib/uuid';
+import { publishedLogoAssetIdSql, verifiedBusinessSql } from './network-business-identity';
 
 /**
  * The restricted, read-only FeedSource over `network_*` (NETWORK-00 section 4 visibility predicate, official posts):
@@ -173,14 +174,19 @@ export function createNetworkFeedSource(db: Database): FeedSource {
       const businessHandles = page.filter((r) => r.content_class === 'business').map((r) => r.handle);
       if (businessHandles.length > 0) {
         const extra = await db.execute(sql`
-          select p.handle, r.title, r.category from network_posts p join network_post_revisions r on r.id = p.live_revision_id
+          select p.handle, r.title, r.category,
+                 ${publishedLogoAssetIdSql(sql`p.business_id`)} as logo_asset_id, ${verifiedBusinessSql(sql`p.business_id`)} as verified
+            from network_posts p join network_post_revisions r on r.id = p.live_revision_id
            where p.content_class = 'business' and p.handle in (${sql.join(businessHandles.map((h) => sql`${h}`), sql`, `)})`);
-        const byBusiness = new Map((extra.rows as { handle: string; title: string | null; category: string | null }[]).map((r) => [r.handle, r]));
+        const byBusiness = new Map((extra.rows as { handle: string; title: string | null; category: string | null; logo_asset_id: string | null; verified: boolean }[]).map((r) => [r.handle, r]));
         for (const item of items) {
           if (item.contentClass !== 'business_post') continue;
           const row = byBusiness.get(item.handle);
           if (row?.title) item.title = row.title;
           if (row?.category) item.category = row.category as NonNullable<typeof item.category>;
+          // MEDIA-FINAL-01A: the publisher identity is the business's authoritative record. The badge exists only while the platform verification is current.
+          if (row?.logo_asset_id) item.businessLogoAssetId = row.logo_asset_id;
+          if (row?.verified === true) item.businessVerified = true;
         }
       }
       // MEDIA-01: official extras (headline and resolved mentions) read for the official handles on THIS page only; business and customer items are untouched.

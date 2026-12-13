@@ -2783,7 +2783,54 @@
       "publishingAs": "Şu kimlikle yayınla",
       "identityOfficial": "Resmi yayıncı",
       "identityBusiness": "İşletme hesabı",
-      "identityCustomer": "Topluluk üyesi"
+      "identityCustomer": "Topluluk üyesi",
+      "logoAlt": "{name} logosu",
+      "profileLink": "{name} herkese açık profilini görüntüle",
+      "verified": "Doğrulanmış işletme",
+      "verifiedHint": "Tentaship tarafından doğrulandı.",
+      "eligibility": {
+        "eligible": {
+          "title": "Yayına hazır",
+          "body": "İşletme profiliniz yayında ve işletmeniz etkin. Gönderdiğiniz paylaşımlar Topluluk kurallarına göre denetlenir ve incelenir."
+        },
+        "missing_requirements": {
+          "title": "Tamamlanması gereken koşullar",
+          "body": "Şimdi taslak yazıp kaydedebilirsiniz. Bir paylaşımı incelemeye göndermek için aşağıdakileri tamamlayın."
+        },
+        "pending_review": {
+          "title": "Profil inceleme bekliyor",
+          "body": "İşletme profiliniz platform incelemesini bekliyor. Şimdi taslak yazıp kaydedebilirsiniz; profil yayınlanınca gönderme açılır."
+        },
+        "restricted": {
+          "title": "Yayınlama kısıtlandı",
+          "body": "Bu işletme için yayınlama kısıtlandı. Paylaşım geçmişiniz okunabilir kalır. Sonraki adımları görmek için bildirimlerinizi açın.",
+          "next": "Moderasyon bildirimlerini aç"
+        },
+        "unavailable": {
+          "title": "Yayınlama kullanılamıyor",
+          "body": "Topluluk yayınlama şu anki politikaya göre kullanılamıyor. Taslaklarınız ve geçmişiniz okunabilir kalır."
+        }
+      },
+      "moderation": {
+        "nextTitle": "Sonra yapabilecekleriniz",
+        "viewPost": "Paylaşımı görüntüle",
+        "trackLabel": "İtiraz ilerlemesi",
+        "stepDecision": "Karar",
+        "stepAppeal": "İtiraz alındı",
+        "stepFinal": "Nihai karar",
+        "next": {
+          "revision_rejected": "Paylaşımı gösterilen kurala uyacak şekilde düzenleyin ve yeniden gönderin. Reddedilen sürüm asla yayınlanmaz.",
+          "post_removed": "Gösterilen kuralı okuyun ve ona uyan yeni bir paylaşım hazırlayın. Karara katılmıyorsanız itiraz süresi açıkken itiraz edebilirsiniz.",
+          "post_removed_after_report": "Gösterilen kuralı okuyun ve ona uyan yeni bir paylaşım hazırlayın. Karara katılmıyorsanız itiraz süresi açıkken itiraz edebilirsiniz.",
+          "level_1": "Paylaşımlarınız yayınlanmadan önce bir kişi tarafından incelenir. Paylaşımlarınızın onaylanabilmesi için Topluluk Standartlarına uyun.",
+          "level_2": "İşletmeniz için yayınlama askıya alındı, bu nedenle yeni paylaşım yayınlanamaz. İtiraz süresi açıksa itiraz edebilirsiniz. Kısıtlama yalnızca platform kararıyla kaldırılır, asla otomatik olarak değil.",
+          "appeal_upheld": "İlk karar geçerliliğini korur ve itiraz kapanır. Yeni paylaşımları gösterilen kurala uygun hazırlayın.",
+          "appeal_overturned": "Karar geri alındı. Herhangi bir işlem gerekmez.",
+          "appeal_overturned_post_restored": "Karar geri alındı ve paylaşım yeniden yayında. Herhangi bir işlem gerekmez.",
+          "appeal_modified": "Karar itirazınızdan sonra değiştirildi. Yukarıdaki güncel kararı okuyun.",
+          "severity_modified": "Karar itirazınızdan sonra değiştirildi. Yukarıdaki güncel kararı okuyun."
+        }
+      }
     },
     "redemptionSchedule": {
       "announce": "Bir kullanma dönemi duyurmak için Topluluk gönderi düzenleyicisini aç",
