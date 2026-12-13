@@ -14,7 +14,7 @@ import { setLanguageAction } from '@/lib/actions/language';
  * Each language is shown in its own name (not translated). Choosing one saves
  * it (cookie, plus the customer's account when signed in) and refreshes.
  */
-export function LanguageSelector({ className }: { className?: string }) {
+export function LanguageSelector({ className, browserOnly = false }: { className?: string; browserOnly?: boolean }) {
   const t = useTranslations('common.language');
   const preview = useLanguagePreview();
   const locale = selectRuntimeLocale(useLocale(), preview) ?? DEFAULT_LOCALE;
@@ -71,7 +71,7 @@ export function LanguageSelector({ className }: { className?: string }) {
           setFailed(false);
           startTransition(async () => {
             try {
-              const result = await setLanguageAction(next);
+              const result = await setLanguageAction(next, browserOnly);
               if (!result.ok) {
                 setFailed(true);
                 return;

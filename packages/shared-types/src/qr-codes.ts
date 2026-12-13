@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { localeSchema } from './i18n';
+import { storedInterfaceLocaleSchema } from './i18n';
 import { publicFeedbackFormSchema } from './feedback-forms';
 
 export const qrCodeSchema = z.object({
@@ -27,7 +27,7 @@ export const qrResolveSchema = z.object({
   branchId: z.uuid(),
   branchName: z.string(),
   businessName: z.string(),
-  defaultLocale: localeSchema,
+  defaultLocale: storedInterfaceLocaleSchema,
   defaultCurrency: z.string(),
   defaultTimezone: z.string(),
   feedbackForm: publicFeedbackFormSchema.nullable().optional(),

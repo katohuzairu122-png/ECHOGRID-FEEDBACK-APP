@@ -1,9 +1,10 @@
 'use client';
 
+import { hasReleasedPriorityLocales } from '@echo-grid-feedback/shared-types';
 import { useLanguagePreview } from './language-runtime-context';
 import { LanguageSelector } from './language-selector';
 
-/** Staff, cashier and platform QA expose the same selector only in local preview. */
+/** Workspace selector changes only this browser, never a business or customer account. */
 export function PreviewLanguageSelector() {
-  return useLanguagePreview() ? <LanguageSelector className="w-full max-w-44" /> : null;
+  return useLanguagePreview() || hasReleasedPriorityLocales() ? <LanguageSelector browserOnly className="w-full max-w-44" /> : null;
 }

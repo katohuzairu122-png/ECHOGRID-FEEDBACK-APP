@@ -12,13 +12,13 @@ export interface LanguageActionResult {
 }
 
 /** Save the authenticated preference first; visitors keep a cookie-only preference. */
-export async function setLanguageAction(candidate: string): Promise<LanguageActionResult> {
+export async function setLanguageAction(candidate: string, browserOnly = false): Promise<LanguageActionResult> {
   const preview = await canPreviewLanguages();
   const locale = selectRuntimeLocale(candidate, preview);
   if (!locale) return { ok: false };
 
   // Isolated preview uses the existing cookie; never write an account preference.
-  const token = preview ? null : await getCustomerToken();
+  const token = preview || browserOnly === true ? null : await getCustomerToken();
   if (token) {
     try {
       const response = await fetch(`${API_BASE_URL}/api/v1/customer-language`, {

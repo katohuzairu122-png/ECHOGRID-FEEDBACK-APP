@@ -22,13 +22,15 @@ async function fetchSavedLocale(): Promise<Locale | null> {
       cache: 'no-store',
     });
     const data = customerLanguageSchema.safeParse(await parseEnvelope<unknown>(response));
-    return data.success ? data.data.locale : null;
+    if (!data.success) return null;
+    const released = localeSchema.safeParse(data.data.locale);
+    return released.success ? released.data : null;
   } catch {
     return null;
   }
 }
 
-async function readCookieLocale(): Promise<Locale | null> {
+export async function readCookieLocale(): Promise<Locale | null> {
   const parsed = localeSchema.safeParse((await cookies()).get(LOCALE_COOKIE)?.value);
   return parsed.success ? parsed.data : null;
 }

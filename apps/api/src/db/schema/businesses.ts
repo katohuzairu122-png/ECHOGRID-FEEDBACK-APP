@@ -35,18 +35,19 @@ export const businesses = pgTable(
       sql`${table.status} IN ('active', 'suspended', 'archived')`,
     ),
     // Restricts default_locale to languages the platform actually has
-    // translation files for (i18n & Multi-Currency Block 1/2 --
-    // @echo-grid-feedback/shared-types SUPPORTED_LOCALES, messages/<locale>).
+    // registered for storage in INTENDED_UI_LOCALES. API settings writes
+    // separately require active release authorization. Legal, content and
+    // business-profile language domains are intentionally not expanded.
     // defaultCurrency/defaultTimezone deliberately have NO matching CHECK:
     // they only feed Intl formatting (which handles any real-world value),
     // not UI string lookup, so constraining them would be an arbitrary
     // limit rather than a reflection of what the platform supports. Keep
-    // this constraint's value list in lockstep with SUPPORTED_LOCALES --
+    // this constraint's value list in lockstep with INTENDED_UI_LOCALES --
     // it is enforced independently at the DB layer for defense in depth.
     index('businesses_category_id_idx').on(table.categoryId),
     check(
       'businesses_default_locale_check',
-      sql`${table.defaultLocale} IN ('en', 'es', 'fr', 'ar')`,
+      sql`${table.defaultLocale} IN ('en', 'es', 'fr', 'ar', 'hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans')`,
     ),
   ],
 );

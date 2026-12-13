@@ -1,4 +1,4 @@
-import { resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { resolveExistingContentLocale } from '@echo-grid-feedback/shared-types';
 import { redirect } from 'next/navigation';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
@@ -58,7 +58,7 @@ export default async function CommunityPostsPage() {
               businessName={business.name}
               posts={posts.posts}
               writable={publishingOpen}
-              defaultLocale={['en', 'fr', 'es', 'ar'].includes(business.defaultLocale ?? '') ? business.defaultLocale! : resolveSupportedLocale(locale)}
+              defaultLocale={['en', 'fr', 'es', 'ar'].includes(business.defaultLocale ?? '') ? business.defaultLocale! : resolveExistingContentLocale(locale)}
               formatDate={Object.fromEntries(posts.posts.map((p) => [p.handle, format.dateTime(new Date(p.publishedAt ?? p.createdAt), { dateStyle: 'medium' })]))}
             />
           </div>

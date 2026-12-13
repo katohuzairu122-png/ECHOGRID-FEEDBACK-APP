@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isRegisteredLocale, LOCALE_REGISTRY, SUPPORTED_LOCALES } from './locale-registry';
+import { INTENDED_UI_LOCALES, isRegisteredLocale, LOCALE_REGISTRY, SUPPORTED_LOCALES } from './locale-registry';
 
 export * from './locale-registry';
 
@@ -25,12 +25,17 @@ export const DEFAULT_LOCALE = 'en' satisfies (typeof SUPPORTED_LOCALES)[number];
  */
 export const DEFAULT_TIMEZONE = 'UTC';
 
-export const localeSchema = z.enum(SUPPORTED_LOCALES);
+// Reading or rolling back must tolerate any stored approved-scope value. Only
+// active choices may be written. Never reuse this schema for legal/content locales.
+export const storedInterfaceLocaleSchema = z.enum(INTENDED_UI_LOCALES);
+export const localeSchema = storedInterfaceLocaleSchema.refine((code) => LOCALE_REGISTRY[code].available, {
+  message: 'This interface language is not available.',
+});
 
 export type Locale = z.infer<typeof localeSchema>;
 
 export const LOCALE_LABELS = Object.fromEntries(
-  SUPPORTED_LOCALES.map((code) => [code, LOCALE_REGISTRY[code].nativeName]),
+  INTENDED_UI_LOCALES.map((code) => [code, LOCALE_REGISTRY[code].nativeName]),
 ) as Record<Locale, string>;
 
 export function resolveSupportedLocale(candidate: string | null | undefined): Locale {
@@ -43,7 +48,7 @@ export function resolveSupportedLocale(candidate: string | null | undefined): Lo
  * "no saved choice": the web falls back to the locale cookie, then the
  * business default, then DEFAULT_LOCALE. Staff locale stays business-configured.
  */
-export const customerLanguageSchema = z.object({ locale: localeSchema.nullable() });
+export const customerLanguageSchema = z.object({ locale: storedInterfaceLocaleSchema.nullable() });
 export const updateCustomerLanguageSchema = z.object({ locale: localeSchema });
 
 export type CustomerLanguageDto = z.infer<typeof customerLanguageSchema>;
