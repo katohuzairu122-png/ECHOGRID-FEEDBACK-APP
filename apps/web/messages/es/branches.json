@@ -171,6 +171,45 @@
     "setInactive": "Marcar como inactiva",
     "setActive": "Marcar como activa",
     "changingStatus": "Actualizando el estado…",
-    "statusError": "No se pudo cambiar el estado de la sucursal."
+    "statusError": "No se pudo cambiar el estado de la sucursal.",
+    "access": {
+      "title": "Detalles de acceso",
+      "loading": "Cargando los detalles de acceso…",
+      "loadFailed": "No se pudieron cargar los detalles de acceso. Inténtelo de nuevo.",
+      "forbidden": "No tiene permiso para ver los detalles de acceso.",
+      "intro": "Los cajeros inician sesión con el código de acceso del negocio, su nombre de usuario y su propia contraseña. Los valores permanecen ocultos hasta que elija Mostrar.",
+      "businessCode": "Código de acceso del negocio",
+      "noCode": "Todavía no se ha emitido ningún código de acceso. Se crea con la primera cuenta de cajero.",
+      "username": "Nombre de usuario",
+      "cashiers": "Cajeros de esta sucursal",
+      "noCashiers": "No hay cuentas de cajero asignadas a esta sucursal.",
+      "show": "Mostrar",
+      "hide": "Ocultar",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "setPassword": "Establecer nueva contraseña",
+      "setPasswordFor": "Establecer una nueva contraseña para {name}",
+      "ownerPassword": "Su contraseña",
+      "newPassword": "Nueva contraseña del cajero",
+      "passwordHint": "De 8 a 128 caracteres. Compártala usted mismo con el cajero; no se podrá volver a mostrar.",
+      "save": "Guardar contraseña",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "passwordChanged": "Se cambió la contraseña de {name}. Se cerraron sus demás sesiones; la cuenta y el acceso a la sucursal no cambian.",
+      "noRecovery": "Las contraseñas nunca se guardan en un formato legible, por lo que no se pueden mostrar. Establezca una nueva si un cajero olvida la suya.",
+      "status": {
+        "disabled": "Desactivada",
+        "revoked": "Revocada",
+        "active": "Activa"
+      },
+      "errors": {
+        "generic": "No se pudo cambiar la contraseña.",
+        "CASHIER_PASSWORD_INVALID": "Use de 8 a 128 caracteres distintos del nombre de usuario.",
+        "CASHIER_ACCOUNT_STATE_CONFLICT": "Solo una cuenta activa puede cambiar su contraseña.",
+        "CASHIER_ACCOUNT_NOT_FOUND": "Esa cuenta de cajero ya no existe.",
+        "INVALID_CREDENTIALS": "Su contraseña es incorrecta.",
+        "PERMISSION_DENIED": "No tiene permiso para hacer esto."
+      }
+    }
   }
 }

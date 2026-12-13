@@ -58,7 +58,7 @@ export default async function BranchesPage() {
         {canManage && <BranchFormDialog professional canManageCashiers={permissions.has('cashier:manage')} trigger={<Button type="button">{t('create')}</Button>} />}
       </header>
       {assignedOnly && <p className="text-sm text-neutral-600">{t('assignedOnly')}</p>}
-      <BranchDirectory complete={data.complete} branches={data.branches.map(toDirectoryCard)} assignments={assignments} businessName={business.name} canManage={canManage} canSeeAnalytics={permissions.has('analytics:view')} />
+      <BranchDirectory complete={data.complete} branches={data.branches.map(toDirectoryCard)} assignments={assignments} businessName={business.name} canManage={canManage} canSeeAnalytics={permissions.has('analytics:view')} canManageCashiers={!assignedOnly && permissions.has('cashier:manage')} />
     </div>
   );
 }

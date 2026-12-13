@@ -7,6 +7,7 @@ import type { BranchDto } from '@echo-grid-feedback/shared-types';
 import { buttonVariants, Card, CardContent, CardHeader, CardTitle, Input, Label } from '@/components/ui';
 import { branchLocation, branchStatusClass } from './branch-location';
 import { QrCodeDialog } from './qr-code-dialog';
+import { AccessDetails } from './access-details';
 import { Button } from '@/components/ui';
 
 const statuses = ['active', 'inactive', 'archived'] as const;
@@ -27,8 +28,8 @@ interface AssignmentSummary {
   cashiers: number | null;
 }
 
-export function BranchDirectory({ branches, businessName, complete, canManage, canSeeAnalytics, assignments = {} }: {
-  branches: BranchDto[]; businessName: string; complete: boolean; canManage: boolean; canSeeAnalytics: boolean;
+export function BranchDirectory({ branches, businessName, complete, canManage, canSeeAnalytics, canManageCashiers = false, assignments = {} }: {
+  branches: BranchDto[]; businessName: string; complete: boolean; canManage: boolean; canSeeAnalytics: boolean; canManageCashiers?: boolean;
   assignments?: Record<string, AssignmentSummary>;
 }) {
   const t = useTranslations('branches.workspace');
@@ -107,6 +108,7 @@ export function BranchDirectory({ branches, businessName, complete, canManage, c
                   <QrCodeDialog branchId={branch.id} branchName={branch.name} businessName={businessName} canRegenerate={canManage} trigger={<Button type="button" variant="outline" size="sm">{t('qr')}</Button>} />
                   {canSeeAnalytics && <Link href={`/dashboard/analytics?branchId=${encodeURIComponent(branch.id)}`} className={buttonVariants({ variant: 'ghost', size: 'sm' })}>{t('analytics')}</Link>}
                 </div>
+                {canManageCashiers && <AccessDetails branchId={branch.id} />}
               </CardContent>
             </Card>
           </li>;

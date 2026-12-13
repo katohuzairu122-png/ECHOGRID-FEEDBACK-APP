@@ -6,6 +6,7 @@ import { renderWithIntl } from '@/test-utils';
 import { BranchDirectory } from './branch-directory';
 
 vi.mock('./qr-code-dialog', () => ({ QrCodeDialog: ({ trigger }: { trigger: React.ReactNode }) => trigger }));
+vi.mock('@/lib/actions/branch-access', () => ({ loadBranchAccessAction: vi.fn(), branchAccessReauthAction: vi.fn(), branchSetCashierPasswordAction: vi.fn() }));
 const north = { id: 'north', businessId: 'company', name: 'Central', slug: 'central', addressLine1: 'Main Street', addressLine2: null, city: 'Kampala', stateProvince: null, postalCode: null, countryCode: 'UG', timezone: 'Africa/Kampala', latitude: null, longitude: null, status: 'active', createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z' } satisfies BranchDto;
 const south = { ...north, id: 'south', name: 'Market office', slug: 'market', addressLine1: null, city: 'Kuwait City', countryCode: 'KW', status: 'inactive' } satisfies BranchDto;
 
@@ -37,5 +38,13 @@ describe('professional branch directory', () => {
     renderWithIntl(<BranchDirectory branches={[north]} businessName="Test business" complete={false} canManage={false} canSeeAnalytics={false} />);
     expect(screen.getByText(/filters below cover these results only/)).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Branch feedback analytics' })).not.toBeInTheDocument();
+  });
+
+  it('BRANCH-PRO-03: Access Details appears on each card only for people allowed to manage cashiers', () => {
+    const { unmount } = renderWithIntl(<BranchDirectory branches={[north, south]} businessName="Company" complete canManage canSeeAnalytics={false} canManageCashiers />);
+    expect(screen.getAllByTestId('access-details')).toHaveLength(2);
+    unmount();
+    renderWithIntl(<BranchDirectory branches={[north, south]} businessName="Company" complete canManage canSeeAnalytics={false} />);
+    expect(screen.queryByTestId('access-details')).toBeNull();
   });
 });
