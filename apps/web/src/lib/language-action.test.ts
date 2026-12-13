@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 const set = vi.fn();
+const preview = vi.fn();
+vi.mock('@/i18n/local-preview', () => ({ canPreviewLanguages: () => preview() }));
 vi.mock('next/headers', () => ({ cookies: async () => ({ set }) }));
 const getCustomerToken = vi.fn();
 vi.mock('@/lib/customer-session', () => ({ getCustomerToken: () => getCustomerToken() }));
@@ -13,12 +15,22 @@ describe('setLanguageAction', () => {
   const fetchMock = vi.fn();
   beforeEach(() => {
     vi.clearAllMocks();
+    preview.mockResolvedValue(false);
     vi.stubGlobal('fetch', fetchMock);
   });
 
   it('rejects an unsupported locale without side effects', async () => {
     expect(await setLanguageAction('de')).toEqual({ ok: false });
     expect(set).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('local Urdu selection writes only the existing cookie, even if an account is signed in', async () => {
+    preview.mockResolvedValue(true);
+    getCustomerToken.mockResolvedValue('test-token');
+    expect(await setLanguageAction('ur')).toEqual({ ok: true });
+    expect(set).toHaveBeenCalledWith('ff_locale', 'ur', expect.objectContaining({ path: '/', sameSite: 'lax' }));
+    expect(getCustomerToken).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
