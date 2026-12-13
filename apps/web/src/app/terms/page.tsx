@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { redirectToPublishedLegalDocument } from '@/lib/legal/legacy-legal-route';
 import { LEGAL_CONTACT_EMAIL, LegalPage } from '@/components/legal/legal-page';
 
 export const metadata: Metadata = { title: 'Terms of Service' };
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  await redirectToPublishedLegalDocument('terms-of-service');
   return (
     <LegalPage title="Terms of Service">
       <section>
