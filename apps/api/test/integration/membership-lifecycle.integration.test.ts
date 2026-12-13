@@ -252,6 +252,36 @@ describe.skipIf(!databaseUrl)('Membership lifecycle (real HTTP and disposable Po
       expect(redeemed.data?.remainingBalance).toBe(30);
     });
 
+    it('rejoins a historical left membership with a new consent instead of reusing its stale grant', async () => {
+      const member = await memberWithPoints(35);
+      const oldConsent = await activeJoinConsentId(member.id);
+      const oldMembership = await membershipRow(member.id);
+      const before = await ledgerCount(member.accountId);
+      // Model an inconsistent historical import without using the ordinary leave flow.
+      await setMembershipStatus(member.id, 'left');
+      expect(await joinConsentStates(member.id)).toEqual(['active']);
+      expect((await join(member)).status).toBe(201);
+      expect((await membershipRow(member.id))).toMatchObject({ id: oldMembership.id, status: 'active' });
+      expect(await activeJoinConsentId(member.id)).not.toBe(oldConsent);
+      expect(await joinConsentStates(member.id)).toEqual(['revoked', 'active']);
+      expect(await accountRow(member.id)).toMatchObject({ id: member.accountId, points: 35 });
+      expect(await ledgerCount(member.accountId)).toBe(before);
+    });
+
+    it('repository reactivation cannot bypass a business restriction or act on another relationship', async () => {
+      const member = await memberWithPoints(25);
+      const other = await memberWithPoints(5);
+      const row = await membershipRow(member.id);
+      await setMembershipStatus(member.id, 'suspended');
+      expect(await repos.customerMemberships.reactivateLeft(row.id, member.id, businessId)).toBeUndefined();
+      expect((await membershipRow(member.id)).status).toBe('suspended');
+      await setMembershipStatus(member.id, 'left');
+      expect(await repos.customerMemberships.reactivateLeft(row.id, other.id, businessId)).toBeUndefined();
+      expect(await repos.customerMemberships.reactivateLeft(row.id, member.id, randomUUID())).toBeUndefined();
+      expect((await membershipRow(member.id)).status).toBe('left');
+      expect(await accountRow(member.id)).toMatchObject({ id: member.accountId, points: 25 });
+    });
+
     it('is idempotent: leaving twice is the same as leaving once', async () => {
       const member = await memberWithPoints(0);
 
