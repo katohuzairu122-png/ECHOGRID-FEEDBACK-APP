@@ -13,6 +13,7 @@ import { AccountDialog } from '../../account-dialog';
 type Workspace = {
   account: Pick<LoyaltyAccountDto, 'id' | 'businessId' | 'customerId' | 'points' | 'visitCount' | 'lastVisitAt' | 'status'>;
   membershipStatus: 'pending' | 'active' | 'suspended' | 'left' | 'business_exited' | 'closed';
+  membershipDates: Record<'joined' | 'left' | 'suspended' | 'business_exited' | 'closed', string | null>;
   customerName: string | null;
 };
 const PAGE_SIZE = 20;
@@ -60,7 +61,7 @@ export default async function CustomerAccountWorkspace({ params, searchParams }:
     birthday_bonus: t('staff.settings.birthdayBonusLabel'),
     adjustment: t('staff.accountDialog.adjustTab'),
   };
-  const canPurchase = access.permissions.has('loyalty:serve');
+  const canPurchase = access.permissions.has('loyalty:serve') && membershipStatus === 'active' && account.status === 'active';
   const canAdjust = access.permissions.has('loyalty:adjust');
 
   return (
@@ -80,6 +81,23 @@ export default async function CustomerAccountWorkspace({ params, searchParams }:
             <div><dt>{account.lastVisitAt ? t('staff.serve.card.lastVisit', { date: format.dateTime(new Date(account.lastVisitAt), 'short') }) : t('staff.accounts.noVisits')}</dt></div>
           </dl>
           {account.status === 'suspended' && <p>{t('staff.accounts.suspended')}</p>}
+        </CardContent>
+      </Card>
+      <Card>
+        <CardContent className="flex flex-col gap-3 p-4">
+          <h2 className="text-lg font-semibold">{t('directory.columns.status')}</h2>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {(['joined', 'left', 'suspended', 'business_exited', 'closed'] as const).map((event) => {
+              const at = workspace.membershipDates?.[event];
+              return at ? (
+                <div key={event}>
+                  <dt>{event === 'joined' ? t('directory.columns.joined') : t('directory.status.' + event)}</dt>
+                  <dd><time dateTime={at}>{format.dateTime(new Date(at), 'short')}</time></dd>
+                </div>
+              ) : null;
+            })}
+          </dl>
+          {membershipStatus !== 'active' && <p role="status">{t('customer.rewardWallet.membershipUnavailable')}</p>}
         </CardContent>
       </Card>
       <Link className="underline" href={href + '/rewards'}>{t('customer.rewardWallet.businessRewards')}</Link>
