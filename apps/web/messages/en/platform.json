@@ -418,6 +418,38 @@
     "departmentsTitle": "Departments",
     "departmentsDescription": "Open a department to see its workspaces. What you can open follows your administrative role.",
     "notYet": "No workspace is available in this department yet. It is scheduled in the console programme.",
-    "limitedNote": "Partial: this workspace covers only part of the department's capability."
+    "limitedNote": "Partial: this workspace covers only part of the department's capability.",
+    "cc": {
+      "title": "Operational overview",
+      "businesses": "Businesses",
+      "activeBusinesses": "Active businesses",
+      "customers": "Registered customers",
+      "restricted": "Restricted customers",
+      "subscriptions": "Active subscriptions",
+      "billingAttention": "Subscriptions needing attention",
+      "accountReports": "Open account reports",
+      "verifications": "Verifications to review",
+      "postsAwaiting": "Posts awaiting review",
+      "contentReports": "Open content reports",
+      "unavailable": "Live figures are unavailable right now."
+    },
+    "customer": {
+      "title": "Account overview",
+      "phoneVerified": "Phone verified",
+      "phoneUnverified": "Phone not verified",
+      "language": "Preferred language",
+      "languageNone": "Not set",
+      "reportsOpen": "Open reports against this account",
+      "reportsTotal": "Reports in total"
+    },
+    "business": {
+      "title": "Participation overview",
+      "branches": "Branches",
+      "members": "Customer members",
+      "verification": "Verification",
+      "subscription": "Subscription",
+      "livePosts": "Published posts",
+      "none": "None"
+    }
   }
 }

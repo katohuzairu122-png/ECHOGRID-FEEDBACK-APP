@@ -18,7 +18,7 @@ Legend: **E** existing workspace (UI + API), **P** partial (API only, or UI cove
 | Department | Capability | State | Evidence (API / page) |
 |---|---|---|---|
 | Command Centre | Landing, department directory | E (this batch) | `/platform`, `/platform/departments/[id]` |
-| Command Centre | Real platform statistics, action centre, alerts | M | no summary endpoint (PCC-04) |
+| Command Centre | Real platform statistics, action centre | E (PCC-04) | `GET /platform/command-centre/summary` (counts only, role-scoped); alerts/incident feed remain M (PCC-13) |
 | Participants | Business directory, status | E | `/platform/businesses`, `platform/business-directory.routes.ts` |
 | Participants | Business verification | E | `/platform/business-verifications` |
 | Participants | Customer directory, detail, sanctions, account reports | P | `platform/customer-directory.routes.ts` (list/detail/sanctions/reports queue); no UI for report review, memberships, referrals, appeals, language (OPS-COR-01D / PCC-05) |

@@ -225,5 +225,8 @@
  },
  "platform.console.status.available": {
   "fil": "Available"
+ },
+ "platform.console.business.subscription": {
+  "fil": "Subscription"
  }
 }

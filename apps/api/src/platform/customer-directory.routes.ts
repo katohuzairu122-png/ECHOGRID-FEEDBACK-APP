@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { getAccountReportForReview, listOpenAccountReports, reviewAccountReport, reviewAccountReportSchema } from '../loyalty/account-report.service';
 import {
@@ -176,10 +177,13 @@ platformCustomerRoutes.get('/:id', requirePlatformRole(['support', 'admin']), as
       entityId: id,
       metadata: {},
     });
+    const reports = (await db.execute(sql`select count(*)::int as total, count(*) filter (where r.status = 'open')::int as open
+      from loyalty_account_reports r join loyalty_accounts a on a.id = r.account_id where a.customer_id = ${id}::uuid`)).rows[0] as { total: number; open: number } | undefined;
     const detail: PlatformCustomerDetailDto = {
       ...toDto(customer, businessCount),
       warningCount,
       history: history.map(toEntry),
+      management: { phoneVerified: customer.phoneVerifiedAt != null, preferredLocale: customer.preferredLocale ?? null, reportsOpen: Number(reports?.open ?? 0), reportsTotal: Number(reports?.total ?? 0) },
     };
     return ok(c, detail);
   } finally {
