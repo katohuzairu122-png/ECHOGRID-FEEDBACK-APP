@@ -212,6 +212,21 @@ export function createNetworkFeedSource(db: Database): FeedSource {
           if (named.length > 0) item.mentions = named;
         }
       }
+      if (input.includeOfficialMedia === true && officialHandles.length > 0) {
+        const media = await db.execute(sql`
+          select p.handle,a.id,a.content_type from network_posts p
+          join network_post_revisions r on r.id=p.live_revision_id and r.status='approved'
+          join network_official_attachments a on a.revision_id=r.id and a.detached_at is null and a.stored_at is not null
+          join network_official_media m on m.id=a.input_id and m.content_digest=r.content_digest
+          where p.content_class='official' and p.state='published' and p.expires_at>now()
+          and p.handle in (${sql.join(officialHandles.map(h => sql`${h}`),sql`, `)})`);
+        const refs = new Map((media.rows as {handle:string;id:string;content_type:'image/png'|'image/jpeg'|'image/webp'|'video/mp4'}[]).map(r=>[r.handle,r]));
+        for (const item of items) {
+          if (item.contentClass !== 'official') continue;
+          const ref = refs.get(item.handle);
+          if (ref) item.officialMedia = {id:ref.id,contentType:ref.content_type};
+        }
+      }
       const last = page[page.length - 1];
       const nextCursor = rows.length > input.limit && last
         ? encodeFeedCursor({ p: last.pinned ? 1 : 0, t: last.cursor_time, i: last.id })

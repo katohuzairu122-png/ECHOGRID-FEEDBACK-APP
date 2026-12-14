@@ -196,6 +196,9 @@ function ReviewCard({ revision }: { revision: PendingRevision }) {
         {revision.body}
       </p>
       {revision.imageAssetId ? <ReviewImage revisionId={revision.revisionId} /> : null}
+      {revision.officialMedia && (revision.officialMedia.contentType==='video/mp4'
+        ? <video controls playsInline preload="none" className="max-w-full" aria-label="Official video awaiting review" src={`${moderationPath}/media-preview/${revision.officialMedia.id}`}/>
+        : <img className="max-w-full" alt="Official media awaiting review" src={`${moderationPath}/media-preview/${revision.officialMedia.id}`}/>)} 
       {revision.linkUrl && (
         <p className="break-all text-sm">
           Proposed link <code>{revision.linkUrl}</code>

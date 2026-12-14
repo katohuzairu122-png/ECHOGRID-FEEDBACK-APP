@@ -8,6 +8,8 @@ import { isPlatformJob } from './queue/platform-job-validation';
 import { handleDeadLetterBatch } from './queue/dead-letter-consumer';
 import { describeQueueFailure } from './queue/queue-failure-metadata';
 import { errorHandler } from './lib/error-handler';
+import { requestTrace, TRACE_HEADER } from './lib/request-trace';
+import { customerSupportRoutes, businessSupportRoutes, platformSupportRoutes } from './support/support.routes';
 import { parseAllowedOrigins } from './lib/allowed-origins';
 import { globalApiRateLimit } from './middleware/rate-limit';
 import { auditTrail } from './middleware/audit';
@@ -95,6 +97,8 @@ import { platformNetworkModerationRoutes } from './platform/network-moderation.r
 import { platformLegalDocumentRoutes } from './platform/legal-documents.routes';
 import { publicLegalDocumentRoutes } from './public/legal-documents.routes';
 import { networkBusinessPostRoutes } from './network/network-business-post.routes';
+import { OfficialMediaJobService } from './network/official-media-jobs';
+import { officialMediaFeedRoutes } from './network/official-media-feed.routes';
 import { networkPostImageRoutes } from './network/network-post-image.routes';
 import { networkFollowRoutes } from './network/network-follow.routes';
 import { networkEngagementRoutes } from './network/network-engagement.routes';
@@ -159,6 +163,7 @@ app.onError(errorHandler);
 // health probe and Stripe webhook. Keeping this at the root prevents new
 // routes from silently shipping without the baseline policy.
 app.use('*', secureHeaders());
+app.use('*', requestTrace);
 
 app.get('/health', (c) =>
   c.json({
@@ -201,6 +206,7 @@ api.use(
     },
     allowHeaders: ['Content-Type', 'Authorization', 'X-Business-Id', 'X-Branch-Id'],
     allowMethods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    exposeHeaders: [TRACE_HEADER],
   }),
 );
 api.use('*', globalApiRateLimit());
@@ -314,6 +320,7 @@ api.route('/network/business-posts', networkBusinessPostRoutes);
 api.route('/network/follows', networkFollowRoutes);
 // CP2-03: customer-facing bytes of approved business post images; visibility re-checked per request. Mounted before the feed router.
 api.route('/network/post-images', networkPostImageRoutes);
+api.route('/network/official-media', officialMediaFeedRoutes);
 // BCOMM-05: a customer's explicit engagement with a visible business post (link opened). Customer-authenticated; no business role can write here.
 api.route('/network/engagement', networkEngagementRoutes);
 api.route('/network/reports', networkReportRoutes);
@@ -374,6 +381,9 @@ api.route('/tentaship-badges/business', businessTentashipBadgeRoutes);
 // WRITES nothing and READS nothing. See ops.routes.ts for why it is gated
 // tighter than audit-log (which admits all three roles).
 api.route('/platform/ops', platformOpsRoutes);
+api.route('/customer-support', customerSupportRoutes);
+api.route('/business-support', businessSupportRoutes);
+api.route('/platform/support', platformSupportRoutes);
 // DEV-12: internal Stripe-read administrator API. Absent (404) unless explicitly enabled AND presented with the gateway token; always behind administrator-session authentication. See the route module.
 api.route('/internal/stripe-read', internalStripeReadAdminRoutes);
 
@@ -500,6 +510,8 @@ async function queue(batch: MessageBatch<PlatformJob>, env: Bindings, ctx: Execu
           // Notifications Block 2 -- same "shares this consumer, not a new
           // queue" reasoning as generate_summary above.
           await notificationDelivery.deliver(message.body);
+        } else if (message.body.type === 'process_official_media') {
+          await new OfficialMediaJobService(db,env).process(message.body.jobId);
         } else if (message.body.type === 'escalate_critical_incident') {
           // Automated Feedback Sorting -- the per-incident half of critical
           // escalation; the sweep that decides WHICH incidents qualify runs

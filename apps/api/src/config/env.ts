@@ -13,7 +13,7 @@ import type { EscalateCriticalIncidentJob } from '../feedback/critical-alert-job
  * parameter types via normal contravariant function-parameter typing, so
  * nothing at the call sites needs to change as this union grows.
  */
-export type PlatformJob = SentimentJob | SendNotificationJob | EscalateCriticalIncidentJob;
+export type PlatformJob = SentimentJob | SendNotificationJob | EscalateCriticalIncidentJob | {type:'process_official_media';jobId:string};
 
 /**
  * Wrangler resource + secret bindings available on `c.env` for every request.
@@ -32,6 +32,10 @@ export interface Bindings {
    * the exact string 'true'. V1 owner ruling D1 does NOT authorize opt-in.
    * Keep optional to preserve old environments; absent means disabled. */
   PLATFORM_IMPERSONATION_ENABLED?: string | undefined;
+  /** GOV-ENG-07/08 default-off; support is hard-limited to disposable development. */
+  GOV_ENG_TRACE_ENABLED?: string | undefined;
+  GOV_ENG_RELEASE_SHA?: string | undefined;
+  GOV_ENG_SUPPORT_SYNTHETIC_ENABLED?: string | undefined;
 
   /** D2-FINAL (R4): OPTIONAL. When set to an integer >= 2, the onboarding analytics route suppresses groups smaller than this. Unset keeps the
    * existing behaviour. No value is chosen by the repository: the threshold is an Owner decision. An invalid value makes the route fail closed. */
@@ -309,6 +313,13 @@ export interface Bindings {
   NETWORK_FEED_ENABLED?: string;
   /** MEDIA-01-RBAC-01: official direct publishing for the verified platform owner and Owner-delegated publishers. Disabled unless exactly "true"; independent of NETWORK_FEED_ENABLED. Needs migrations 0163 and 0164. Not set in wrangler.toml; activation is the Owner's decision. */
   NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED?: string | undefined;
+  /** Stateless official image/video validation only; default closed, no attachment storage or publishing. */
+  NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED?: string | undefined;
+  NETWORK_OFFICIAL_ATTACHMENTS_ENABLED?: string | undefined;
+  OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES?: string | undefined;
+  OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?: string | undefined;
+  OFFICIAL_MEDIA_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
+  OFFICIAL_MEDIA_PROCESSOR?: import('../network/official-media-provider').OfficialMediaServiceBinding | undefined;
   /** MEDIA-02E: customer direct publication after a screening PASS. Disabled unless exactly "true" and only while customer posts are open. Needs migration 0165. Not set in wrangler.toml; activation is the Owner's decision. */
   COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED?: string | undefined;
   /** TSH-03: Tentaship Shuffle control. Disabled unless exactly "true" (independent of Badges, Drops and Community). Not set in wrangler.toml. */

@@ -40,6 +40,7 @@ export interface PendingRevision {
   requiredApprovals?: number;
   /** The attached picture of the revision (registry asset id), or null/absent. Bytes come from the moderator image route. */
   imageAssetId?: string | null;
+  officialMedia?: { id: string; contentType: string };
 }
 
 export interface PostState {

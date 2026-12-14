@@ -1,6 +1,7 @@
 import { APPEAL_OUTCOMES, NETWORK_DRAFT_HANDLE } from '@echo-grid-feedback/shared-types';
 import { Hono, type Context } from 'hono';
 import { z } from 'zod';
+import { sql } from 'drizzle-orm';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
@@ -21,6 +22,9 @@ import { requireNetworkPlatformPermission } from './network-permissions';
 import { networkAuthorityGuard, resolveNetworkAuthority, DELEGABLE_SCOPES, type AuthorityResolver, type NetworkAuthority } from './network-authority';
 import { NetworkPublishingAccessService } from '../network/network-publishing-access.service';
 import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
+import { OfficialMediaJobService, officialMediaJobsEnabled } from '../network/official-media-jobs';
+import { OfficialAttachmentService, officialMediaEnabled, readOfficialAttachment } from '../network/official-media-attachments';
+import { preflightOfficialMedia } from '../network/official-media-preflight';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables & { networkAuthority: NetworkAuthority } };
@@ -152,7 +156,18 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     run(c, async (service) => {
       const rows = await service.queue();
       c.header('Cache-Control', 'private, no-store');
-      return ok(c, rows.map((r) => ({ ...r, authorUserId: undefined, submittedAt: r.submittedAt?.toISOString() ?? null })));
+      const attachments = new Map<string,{id:string;contentType:string}>();
+      if (officialMediaEnabled(c.env) && rows.length) {
+        const h = await open(c);
+        try {
+          const refs = await h.db.execute(sql`select a.revision_id,a.id,a.content_type from network_official_attachments a
+            join network_post_revisions r on r.id=a.revision_id and r.status='submitted'
+            join network_official_media m on m.id=a.input_id and m.content_digest=r.content_digest
+            where a.detached_at is null and a.stored_at is not null and a.revision_id in (${sql.join(rows.map(r=>sql`${r.revisionId}::uuid`),sql`, `)})`);
+          for (const ref of refs.rows as {revision_id:string;id:string;content_type:string}[]) attachments.set(ref.revision_id,{id:ref.id,contentType:ref.content_type});
+        } finally { h.release(); }
+      }
+      return ok(c, rows.map((r) => ({ ...r, authorUserId: undefined, submittedAt: r.submittedAt?.toISOString() ?? null, ...(attachments.has(r.revisionId)?{officialMedia:attachments.get(r.revisionId)}:{}) })));
     }));
 
   /** Moderator preview of the image on a revision awaiting review. Only SUBMITTED revisions are viewable; nothing else is exposed through this route. */
@@ -172,6 +187,83 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     } finally {
       release();
     }
+  });
+
+  // MEDIA-04B/D preflight only: ordinary authoring permission, no storage or publication side effect.
+  routes.post('/media/preflight', needs('network:author'), async (c) => {
+    if (c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, await preflightOfficialMedia(c.req.raw));
+  });
+
+  routes.get('/posts/:handle/media', needs('network:author'), async c => {
+    if (!officialMediaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const h = await open(c);
+    try { c.header('Cache-Control', 'private, no-store'); return ok(c, await new OfficialMediaJobService(h.db,c.env).get(handleOf(c), c.get('userId') as string)); }
+    finally { h.release(); }
+  });
+  routes.post('/posts/:handle/media', needs('network:author'), async c => {
+    if (!officialMediaJobsEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const h = await open(c);
+    try {
+      c.header('Cache-Control', 'private, no-store');
+      const result=await new OfficialMediaJobService(h.db,c.env).start(handleOf(c),c.get('userId') as string,c.get('platformRole'),c.req.raw);
+      c.set('auditAlreadyRecorded',true);
+      return ok(c,result,202);
+    }
+    finally { h.release(); }
+  });
+  routes.post('/posts/:handle/media/retry', needs('network:author'), async c=>{
+    if(!officialMediaJobsEnabled(c.env))throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try{const result=await new OfficialMediaJobService(h.db,c.env).retry(handleOf(c),c.get('userId') as string,c.get('platformRole'));c.set('auditAlreadyRecorded',true);return ok(c,result,202);}finally{h.release();}
+  });
+  routes.delete('/posts/:handle/media', needs('network:author'), async c => {
+    if (c.env.NETWORK_OFFICIAL_ATTACHMENTS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const h = await open(c);
+    try {
+      const result=await new OfficialAttachmentService(h.db,c.env).detach(handleOf(c),c.get('userId') as string,c.get('platformRole'));
+      c.set('auditMetadata',{action:'network.official_media_detached',entityType:'network_official_attachment',details:{postHandle:handleOf(c)}});
+      return ok(c,result);
+    }
+    finally { h.release(); }
+  });
+  // Measurement only, not an entitlement or a deletion policy. No identities or object keys exposed.
+  routes.get('/media/usage', needs('network:view_publication_audit'), async c => {
+    if (!officialMediaEnabled(c.env)) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try {
+      c.header('Cache-Control','private, no-store');
+      const result=await h.db.execute(sql`select count(*)::int as reservations,
+        count(*) filter(where stored_at is not null)::int as stored,
+        count(*) filter(where detached_at is not null)::int as detached,
+        count(*) filter(where stored_at is null and detached_at is null)::int as pending,
+        coalesce(sum(byte_size),0)::text as reserved_bytes,
+        coalesce(sum(byte_size) filter(where stored_at is not null),0)::text as stored_bytes,
+        (select coalesce(sum(m.byte_size),0)::text from network_official_media_jobs j join network_official_media m on m.id=j.input_id) as input_reserved_bytes,
+        (select coalesce(sum(attempts),0)::int from network_official_media_jobs) as processing_attempts
+        from network_official_attachments`);
+      return ok(c,result.rows[0]);
+    } finally {h.release();}
+  });
+  routes.get('/media/:id/preview', needs('network:moderate'), async c => {
+    const id = z.string().uuid().safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h = await open(c);
+    try {
+      const media = await readOfficialAttachment(h.db,c.env,id.data,'moderator');
+      return c.body(media.bytes as unknown as ArrayBuffer,200,{...IMAGE_RESPONSE_HEADERS(media.contentType)});
+    } finally { h.release(); }
+  });
+
+  routes.get('/media/:id/author-preview', needs('network:author'), async c => {
+    const id = z.string().uuid().safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h = await open(c);
+    try {
+      const media = await readOfficialAttachment(h.db,c.env,id.data,{author:c.get('userId') as string});
+      return c.body(media.bytes as unknown as ArrayBuffer,200,IMAGE_RESPONSE_HEADERS(media.contentType));
+    } finally { h.release(); }
   });
 
   routes.post('/posts', needs('network:author'), async (c) => {
@@ -355,7 +447,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.get('/access/me', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const authority = await resolveAuthority(c);
-    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env) });
+    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaAttachmentsEnabled: officialMediaJobsEnabled(c.env) && authority.permissions.has('network:author'), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
   });
   routes.get('/access/delegations', needs('network:delegate_publisher'), async (c) => {
     c.header('Cache-Control', 'private, no-store');

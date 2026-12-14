@@ -104,6 +104,18 @@ export default [
     },
   },
   {
+    // The official-media private gateway is a Cloudflare Worker module (service-binding gateway), not a Node script: it uses the
+    // Workers runtime's fetch API globals. Scoped to that one file, following the sw.js precedent above.
+    files: ['tools/official-media/private-gateway.mjs'],
+    languageOptions: {
+      globals: {
+        fetch: 'readonly',
+        Response: 'readonly',
+        AbortSignal: 'readonly',
+      },
+    },
+  },
+  {
     /**
      * HETA-01-F1 import boundary (design T24, B5). The six Stripe evidence tables may be imported only by the evidence
      * module, the schema itself, and tests; the decrypt primitives only by the modules that need them. Enforced here for
