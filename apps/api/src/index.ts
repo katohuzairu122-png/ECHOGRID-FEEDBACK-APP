@@ -10,6 +10,7 @@ import { describeQueueFailure } from './queue/queue-failure-metadata';
 import { errorHandler } from './lib/error-handler';
 import { requestTrace, TRACE_HEADER } from './lib/request-trace';
 import { customerSupportRoutes, businessSupportRoutes, platformSupportRoutes } from './support/support.routes';
+import { customerComplaintRoutes, staffComplaintRoutes, independentGovernanceRoutes } from './support/confidential.routes';
 import { parseAllowedOrigins } from './lib/allowed-origins';
 import { globalApiRateLimit } from './middleware/rate-limit';
 import { auditTrail } from './middleware/audit';
@@ -384,6 +385,9 @@ api.route('/platform/ops', platformOpsRoutes);
 api.route('/customer-support', customerSupportRoutes);
 api.route('/business-support', businessSupportRoutes);
 api.route('/platform/support', platformSupportRoutes);
+api.route('/customer-complaints', customerComplaintRoutes);
+api.route('/staff-complaints', staffComplaintRoutes);
+api.route('/independent-governance', independentGovernanceRoutes);
 // DEV-12: internal Stripe-read administrator API. Absent (404) unless explicitly enabled AND presented with the gateway token; always behind administrator-session authentication. See the route module.
 api.route('/internal/stripe-read', internalStripeReadAdminRoutes);
 

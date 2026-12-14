@@ -24,7 +24,7 @@ describe('GOV-ENG-FINAL-06 offline release evidence',()=>{
   const journal=JSON.parse(read('apps/api/drizzle/meta/_journal.json'));
   // Future journal extensions require a refreshed observed-prefix assessment, not a frozen global count.
   expect(journal.entries[manifest.migration.candidateCount-1]?.tag).toBe(manifest.migration.lastTag);
-  expect(journal.entries.some((e:{tag:string})=>e.tag.includes('support_appeal'))).toBe(false);
+  expect(journal.entries.filter((e:{tag:string})=>e.tag==='0174_gov_ops_confidential_review')).toHaveLength(1);
   expect(manifest.authorization).toBe('none');
   const config=read('apps/api/scripts/acceptance/engineering/wrangler.engineering.toml');
   for(const name of manifest.flags.engineering as string[])expect(config).toContain(name+' = "false"');

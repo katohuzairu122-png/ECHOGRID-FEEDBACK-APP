@@ -22,7 +22,7 @@ BEGIN
       ROW(NEW.id,NEW.case_id,NEW.reason,NEW.created_at) IS DISTINCT FROM ROW(OLD.id,OLD.case_id,OLD.reason,OLD.created_at)
       OR EXISTS(SELECT 1 FROM gov_eng_support_cases c WHERE c.id=NEW.case_id AND c.actor_id=NEW.reviewed_by)
       OR EXISTS(SELECT 1 FROM audit_log WHERE entity_type='support_case' AND entity_id=NEW.case_id AND action='support.case_transitioned' AND (actor_user_id IS NULL OR actor_user_id=NEW.reviewed_by))
-      OR NOT EXISTS(SELECT 1 FROM audit_log WHERE entity_type='support_case' AND entity_id=NEW.case_id AND action='support.case_transitioned')
+      OR (SELECT count(*) FROM audit_log WHERE entity_type='support_case' AND entity_id=NEW.case_id AND action='support.case_transitioned')<>(SELECT revision FROM gov_eng_support_cases WHERE id=NEW.case_id)
       OR EXISTS(SELECT 1 FROM user_business_roles g JOIN gov_eng_support_cases c ON c.business_id=g.business_id WHERE c.id=NEW.case_id AND g.user_id=NEW.reviewed_by AND g.deleted_at IS NULL)
    THEN RAISE EXCEPTION 'independent appeal transition required'; END IF;
  END IF;

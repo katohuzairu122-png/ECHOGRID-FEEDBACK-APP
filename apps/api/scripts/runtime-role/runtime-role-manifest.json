@@ -1173,6 +1173,21 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "gov_eng_complaint_events": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "GOV-OPS confidential review storage; dormant until approved restricted runtime, retention and live acceptance."
+    },
+    "gov_eng_complaints": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "GOV-OPS confidential review storage; dormant until approved restricted runtime, retention and live acceptance."
+    },
+    "gov_eng_support_appeals": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "GOV-OPS confidential review storage; dormant until approved restricted runtime, retention and live acceptance."
+    },
     "gov_eng_support_case_events": {
       "class": "NO_ACCESS",
       "verbs": [],
