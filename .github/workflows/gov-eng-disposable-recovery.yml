@@ -1,0 +1,86 @@
+name: GOV-ENG disposable recovery acceptance
+
+# No provider credentials, remote DB, resource provisioning, deployment or workflow dispatch.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gov-eng-disposable-recovery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_ci_gov_eng
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_ci_gov_eng
+      PGPASSWORD: echogrid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - name: Local audit schema and backup restore
+        run: python3 apps/api/scripts/acceptance/engineering/audit-restore.py
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check isolated database identity and complete migration chain
+        run: |
+          set -euo pipefail
+          test "$DATABASE_URL" = 'postgresql://echogrid:echogrid@localhost:5432/echogrid_ci_gov_eng'
+          test "$(psql -h localhost -U echogrid -d echogrid_ci_gov_eng -Atc "SELECT current_setting('server_version_num')::int / 10000")" = '18'
+          pnpm --filter @echo-grid-feedback/api db:check
+          pnpm --filter @echo-grid-feedback/api db:migrate
+      - name: Apply appeal fixture and seed synthetic support history
+        run: |
+          set -euo pipefail
+          psql -h localhost -U echogrid -d echogrid_ci_gov_eng -v ON_ERROR_STOP=1 -f docs/architecture/builds/TENTASHIP/GOV_ENG_13_APPEALS_DISPOSABLE_SCHEMA.sql
+          psql -h localhost -U echogrid -d echogrid_ci_gov_eng -v ON_ERROR_STOP=1 -f apps/api/scripts/acceptance/engineering/restore-fixture.sql
+      - name: Backup and restore to a different disposable database
+        run: |
+          set -euo pipefail
+          PG_CONTAINER="${{ job.services.postgres.id }}"
+          test -n "$PG_CONTAINER"
+          docker exec "$PG_CONTAINER" sh -ec '
+            pg_dump --version | grep -q "18\."
+            pg_dump -U echogrid -d echogrid_ci_gov_eng -Fc -f /tmp/gov-eng-synthetic.dump
+            test -s /tmp/gov-eng-synthetic.dump
+            createdb -U echogrid -T template0 echogrid_ci_gov_eng_restored
+            pg_restore -U echogrid -d echogrid_ci_gov_eng_restored --exit-on-error /tmp/gov-eng-synthetic.dump
+          '
+      - name: Verify both databases and compare synthetic fingerprints
+        run: |
+          set -euo pipefail
+          expected="$(node apps/api/scripts/lib/migration-journal.mjs count)"
+          for db in echogrid_ci_gov_eng echogrid_ci_gov_eng_restored; do
+            test "$(psql -h localhost -U echogrid -d "$db" -Atc 'SELECT count(*) FROM drizzle.__drizzle_migrations')" = "$expected"
+            psql -h localhost -U echogrid -d "$db" -qAt -v ON_ERROR_STOP=1 -f apps/api/scripts/acceptance/engineering/restore-verify.sql > "$RUNNER_TEMP/$db.digest"
+            if psql -h localhost -U echogrid -d "$db" -v ON_ERROR_STOP=1 -c "DELETE FROM gov_eng_support_case_events WHERE case_id='10000000-0000-4000-8000-000000000004'"; then
+              echo 'append-only support event guard failed'; exit 1
+            fi
+            if psql -h localhost -U echogrid -d "$db" -v ON_ERROR_STOP=1 -c "UPDATE gov_eng_support_appeals SET status='upheld' WHERE id='10000000-0000-4000-8000-000000000006'"; then
+              echo 'one-time appeal guard failed'; exit 1
+            fi
+          done
+          cmp "$RUNNER_TEMP/echogrid_ci_gov_eng.digest" "$RUNNER_TEMP/echogrid_ci_gov_eng_restored.digest"
+          echo 'PASS: full journal, support history, appeal decision, audit records and mutation denials preserved'

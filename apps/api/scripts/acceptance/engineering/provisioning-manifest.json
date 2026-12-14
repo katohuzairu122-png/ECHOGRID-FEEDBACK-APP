@@ -1,0 +1,117 @@
+{
+  "status": "proposal-only",
+  "environments": [
+    "staging",
+    "production"
+  ],
+  "resources": [
+    {
+      "id": "private-worker",
+      "provider": "Cloudflare",
+      "binding": "TECC_ENABLED",
+      "purpose": "Isolated private engineering Worker",
+      "approval": [
+        "GE-D06",
+        "GE-D11",
+        "GE-D12",
+        "GE-D13"
+      ]
+    },
+    {
+      "id": "private-access",
+      "provider": "Cloudflare",
+      "binding": "TECC_ACCESS_POLICY_ATTESTED",
+      "purpose": "Independent Access application, MFA, 15-minute session",
+      "approval": [
+        "GE-D06",
+        "GE-D11",
+        "GE-D12"
+      ]
+    },
+    {
+      "id": "metadata-read",
+      "provider": "Cloudflare",
+      "binding": "TECC_CF_METADATA_TOKEN",
+      "purpose": "Separate GET-only metadata credential",
+      "approval": [
+        "GE-D06",
+        "GE-D11"
+      ]
+    },
+    {
+      "id": "diagnostic-hyperdrive",
+      "provider": "Cloudflare/Neon",
+      "binding": "TECC_DIAGNOSTICS_HYPERDRIVE",
+      "purpose": "Dedicated branch-specific metadata/ledger read role",
+      "approval": [
+        "GE-D06",
+        "GE-D11"
+      ]
+    },
+    {
+      "id": "failure-evidence",
+      "provider": "Cloudflare",
+      "binding": "TECC_FAILURE_EVIDENCE",
+      "purpose": "Environment-specific KV, API write/engineering logical read",
+      "approval": [
+        "GE-D07",
+        "GE-D11"
+      ]
+    },
+    {
+      "id": "release-read",
+      "provider": "GitHub",
+      "binding": "TECC_GITHUB_READ_TOKEN",
+      "purpose": "Fine-grained repository read credential",
+      "approval": [
+        "GE-D06",
+        "GE-D10",
+        "GE-D11"
+      ]
+    },
+    {
+      "id": "engineering-audit",
+      "provider": "Cloudflare",
+      "binding": "TECC_AUDIT_DB",
+      "purpose": "Separate D1 with 0001 and 0002 audit migrations",
+      "approval": [
+        "GE-D08",
+        "GE-D11"
+      ]
+    },
+    {
+      "id": "audit-key",
+      "provider": "Owner secret custody",
+      "binding": "TECC_AUDIT_HMAC_KEY",
+      "purpose": "Environment-specific pseudonym HMAC key",
+      "approval": [
+        "GE-D06",
+        "GE-D08"
+      ]
+    },
+    {
+      "id": "recovery-evidence",
+      "provider": "Neon",
+      "binding": "TECC_RECOVERY_OBSERVATIONS",
+      "purpose": "Verified metadata projection, manual refresh",
+      "approval": [
+        "GE-D09",
+        "GE-D11"
+      ]
+    },
+    {
+      "id": "support-grants",
+      "provider": "Neon",
+      "binding": "GOV_ENG_SUPPORT_SYNTHETIC_ENABLED",
+      "purpose": "Support and appeal DB roles, approved retention, development only until separate production implementation",
+      "approval": [
+        "GE-D02",
+        "GE-D03",
+        "GE-D04",
+        "GE-D11",
+        "GE-D12",
+        "GE-D13"
+      ]
+    }
+  ]
+}
