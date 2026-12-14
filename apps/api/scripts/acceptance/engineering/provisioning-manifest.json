@@ -126,6 +126,18 @@
         "GE-D12",
         "GE-D13"
       ]
+    },
+    {
+      "id": "governance-evidence",
+      "provider": "Cloudflare R2",
+      "binding": "GOV_OPS_TEXT_EVIDENCE_BUCKET",
+      "purpose": "Private isolated development-only immutable text evidence; no public URL, arbitrary documents or live activation",
+      "approval": [
+        "GE-D04",
+        "GE-D06",
+        "GE-D11",
+        "GE-D13"
+      ]
     }
   ]
 }

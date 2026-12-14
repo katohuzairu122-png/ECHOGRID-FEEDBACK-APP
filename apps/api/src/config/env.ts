@@ -42,6 +42,9 @@ export interface Bindings {
   GOV_ENG_SUPPORT_SYNTHETIC_ENABLED?: string | undefined;
   GOV_OPS_CONFIDENTIAL_ENABLED?: string | undefined;
   GOV_OPS_REVIEW_GRANTS?: string | undefined;
+  GOV_OPS_IDENTITY_ATTESTATIONS?: string | undefined;
+  GOV_OPS_TEXT_EVIDENCE_ENABLED?: string | undefined;
+  GOV_OPS_TEXT_EVIDENCE_BUCKET?: R2Bucket | undefined;
   GOV_OPS_LIVE_SUPPORT_ENABLED?: string | undefined;
   GOV_OPS_LIVE_APPEALS_ENABLED?: string | undefined;
   GOV_OPS_LIVE_CONFIDENTIAL_ENABLED?: string | undefined;

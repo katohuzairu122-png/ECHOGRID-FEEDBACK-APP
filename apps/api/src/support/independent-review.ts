@@ -2,11 +2,13 @@
 import type { Bindings } from '../config/env';
 import {liveGovernanceEnabled} from './ops-runtime';
 import type {GovernanceRuntimeEnv} from './ops-runtime';
-export type AppealEnv=GovernanceRuntimeEnv & Pick<Bindings,'ENVIRONMENT'|'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'|'GOV_ENG_APPEALS_SYNTHETIC_ENABLED'|'GOV_ENG_INDEPENDENT_REVIEW_GRANTS'>;
+import {mappedStaff} from './identity-conflicts';
+import type {IdentityEnv} from './identity-conflicts';
+export type AppealEnv=GovernanceRuntimeEnv & IdentityEnv & Pick<Bindings,'ENVIRONMENT'|'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'|'GOV_ENG_APPEALS_SYNTHETIC_ENABLED'|'GOV_ENG_INDEPENDENT_REVIEW_GRANTS'>;
 export const appealsEnabled=(env:AppealEnv)=>(env.ENVIRONMENT==='development'&&env.GOV_ENG_SUPPORT_SYNTHETIC_ENABLED==='true'&&env.GOV_ENG_APPEALS_SYNTHETIC_ENABLED==='true')||liveGovernanceEnabled(env,'appeals');
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function hasIndependentReviewGrant(env:AppealEnv,actorId:string,now=Math.floor(Date.now()/1000)):boolean{
-  if(!appealsEnabled(env)||!uuid.test(actorId))return false;
+  if(!appealsEnabled(env)||!uuid.test(actorId)||!mappedStaff(env,actorId,false,now))return false;
   try{
     const raw=env.GOV_ENG_INDEPENDENT_REVIEW_GRANTS;
     if(!raw||raw.length>32768)return false;
