@@ -1,4 +1,5 @@
 import {notFound,redirect} from 'next/navigation';
+import {getLocale} from 'next-intl/server';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import {ApiError} from '@/lib/api-client';
 import {supportUuid} from '@/lib/support-workspace';
@@ -16,5 +17,5 @@ export default async function ComplaintPage(){
  if(process.env.GOV_OPS_CONFIDENTIAL_WEB_ENABLED!=='true')notFound();
  let cases:Complaint[];
  try{cases=await customerApiFetch<Complaint[]>(endpoint,{cache:'no-store'},base);}catch(err){if(err instanceof ApiError&&(err.status===403||err.status===404))notFound();throw err;}
- return <ConfidentialReport cases={cases} base={base} submit={submit}/>;
+ return <ConfidentialReport cases={cases} base={base} locale={await getLocale()} submit={submit}/>;
 }

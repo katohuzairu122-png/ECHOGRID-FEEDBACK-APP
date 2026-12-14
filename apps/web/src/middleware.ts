@@ -98,6 +98,7 @@ const ROOT_PATH = '/';
 // Exact public information/asset paths: never make all /landing or all '/' public.
 const PUBLIC_INFORMATION_PATHS = new Set([
   '/support',
+  '/support/account-access',
   '/privacy',
   '/terms',
   '/refunds',
