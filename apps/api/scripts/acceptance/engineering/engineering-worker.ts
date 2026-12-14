@@ -5,7 +5,9 @@ import { inspectInfrastructure } from './infrastructure-diagnostics';
 import type { InfrastructureEnv } from './infrastructure-diagnostics';
 import { readDatabase } from './database-diagnostics';
 import type { DatabaseEnv } from './database-diagnostics';
-type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv;
+import { lookupFailure } from './incident-evidence';
+import type { IncidentEnv } from './incident-evidence';
+type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv & IncidentEnv;
 
 const sections = [
   ['/', 'Overview', 'Read-only engineering workspace'],
@@ -14,7 +16,7 @@ const sections = [
   ['/infrastructure', 'Infrastructure', 'Runtime and service inventory'],
   ['/database', 'Database', 'Database and migration evidence'],
   ['/diagnostics', 'Diagnostics', 'Operational alerts and future request tracing'],
-  ['/incidents', 'Incidents', 'Incident workflow planned in GOV-ENG-08'],
+  ['/incidents', 'Incidents', 'Exact-reference API failure lookup'],
   ['/releases', 'Releases', 'Existing release governance'],
   ['/security', 'Security', 'Independent engineering access'],
   ['/integrations', 'Integrations', 'Payment and communication components'],
@@ -33,7 +35,7 @@ const groups: Record<string, readonly string[]> = {
 };
 const headers = {
   'Cache-Control': 'private, no-store, max-age=0',
-  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -75,6 +77,19 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
   if (path === '/database') {
     const report = await readDatabase(env);
     diagnostics = '<article><h3>Read-only database diagnostics</h3><p>Status: ' + report.status + '</p><p>Identity: ' + report.identity + '</p><p>Public tables: ' + (report.publicTableCount ?? 'unknown') + '</p><p>Migration entries: ' + (report.appliedMigrations ?? 'unknown') + ' / ' + report.expectedMigrations + '</p><p>Missing: ' + (report.missingMigrations ?? 'unknown') + ' · unexpected: ' + (report.unexpectedMigrations ?? 'unknown') + ' · duplicates: ' + (report.duplicateMigrationEntries ?? 'unknown') + '</p><small>Recovery readiness: unverified. Ledger identities are not proof of schema integrity or restore readiness.</small></article>';
+  }
+  if (path === '/incidents') {
+    const refs = new URL(request.url).searchParams.getAll('trace');
+    diagnostics = '<article><h3>API failure evidence</h3><form method="get" action="/incidents"><label for="trace">Trace reference</label> <input id="trace" name="trace" required maxlength="36" autocomplete="off"> <button type="submit">Find evidence</button></form><small>Exact server trace only; no raw log search or customer records.</small></article>';
+    if (refs.length === 1 && refs[0]) {
+      const result = await lookupFailure(env, refs[0]);
+      diagnostics += '<article><p>Status: ' + result.status + '</p>';
+      if (result.evidence) {
+        const e = result.evidence;
+        diagnostics += '<p>Module: ' + e.module + '</p><p>HTTP status: ' + e.status + '</p><p>Environment: ' + e.environment + '</p><p>Release: ' + e.release + '</p><p>Trace: ' + e.traceId + '</p>';
+      }
+      diagnostics += '<small>Observed failure evidence is not proof of case ownership or root cause. Missing evidence is not proof of success.</small></article>';
+    }
   }
   const html = render(path, diagnostics);
   if (!html) return plain(404);

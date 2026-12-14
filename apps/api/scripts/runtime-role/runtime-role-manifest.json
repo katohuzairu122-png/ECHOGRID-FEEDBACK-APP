@@ -1173,6 +1173,16 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "gov_eng_support_case_events": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "GOV-ENG-08B durable case evidence; no runtime grants until approved retention, access review and release acceptance."
+    },
+    "gov_eng_support_cases": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "GOV-ENG-08B durable case evidence; no runtime grants until approved retention, access review and release acceptance."
+    },
     "governance_case_evidence": {
       "class": "RUNTIME",
       "verbs": [

@@ -34,6 +34,8 @@ export interface Bindings {
   PLATFORM_IMPERSONATION_ENABLED?: string | undefined;
   /** GOV-ENG-07/08 default-off; support is hard-limited to disposable development. */
   GOV_ENG_TRACE_ENABLED?: string | undefined;
+  GOV_ENG_FAILURE_EVIDENCE_ENABLED?: string | undefined;
+  GOV_ENG_FAILURE_EVIDENCE?: KVNamespace | undefined;
   GOV_ENG_RELEASE_SHA?: string | undefined;
   GOV_ENG_SUPPORT_SYNTHETIC_ENABLED?: string | undefined;
 
