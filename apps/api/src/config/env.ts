@@ -45,6 +45,7 @@ export interface Bindings {
   GOV_OPS_IDENTITY_ATTESTATIONS?: string | undefined;
   GOV_OPS_TEXT_EVIDENCE_ENABLED?: string | undefined;
   GOV_OPS_TEXT_EVIDENCE_BUCKET?: R2Bucket | undefined;
+  GOV_OPS_EVIDENCE_AUDIT_KEY?: string | undefined;
   GOV_OPS_LIVE_SUPPORT_ENABLED?: string | undefined;
   GOV_OPS_LIVE_APPEALS_ENABLED?: string | undefined;
   GOV_OPS_LIVE_CONFIDENTIAL_ENABLED?: string | undefined;

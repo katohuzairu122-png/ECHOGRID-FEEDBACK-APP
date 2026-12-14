@@ -57,8 +57,8 @@ export async function advanceComplaint(db:Database,env:ConfidentialEnv,actor:str
  });
 }
 export async function listTechnicalHandoffs(db:Database,env:ConfidentialEnv,actor:string){
- if(!confidentialGrant(env,actor,'incident:read'))throw missing();
- const result=await db.execute(sql`select id as "caseId",trace_id as "reportedTraceId",false as "traceVerified",revision from gov_eng_support_cases where category='technical_issue' and status='escalated' and not (source_kind='business' and actor_id=${actor}::uuid) and not exists(select 1 from user_business_roles g where g.user_id=${actor}::uuid and g.business_id=gov_eng_support_cases.business_id and g.deleted_at is null) order by updated_at,id limit 50`);return result.rows;
+ const related=relatedIdentities(env,actor);if(!confidentialGrant(env,actor,'incident:read')||!related)throw missing();
+ const result=await db.execute(sql`select id as "caseId",trace_id as "reportedTraceId",false as "traceVerified",revision from gov_eng_support_cases where category='technical_issue' and status='escalated' and actor_id not in (${identitySqlList(related)}) and not exists(select 1 from user_business_roles g where g.user_id in (${identitySqlList(related)}) and g.business_id=gov_eng_support_cases.business_id and g.deleted_at is null) order by updated_at,id limit 50`);return result.rows;
 }
 
 /** In-app updates only; no delivery of complaint content to general notifications or email. */

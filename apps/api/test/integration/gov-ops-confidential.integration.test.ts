@@ -11,6 +11,8 @@ import type {Database} from '../../src/db/client';
 import {makeFixtures} from './helpers/tentaship-fixtures';
 import {reportComplaint,ownComplaints,ownComplaintHistory,reviewComplaints,assignComplaint,advanceComplaint} from '../../src/support/confidential.service';
 import type {ConfidentialEnv} from '../../src/support/confidential-policy';
+import {storeEvidence,readEvidence} from '../../src/support/confidential-evidence';
+import {ownComplaintUpdates} from '../../src/support/confidential.service';
 const url=process.env.DATABASE_URL;
 const safe=url!==undefined&&['localhost','127.0.0.1'].includes(new URL(url).hostname)&&new URL(url).pathname==='/echogrid_test';
 describe.skipIf(!safe)('GOV-OPS migrated confidential complaint workflow',()=>{
@@ -67,6 +69,41 @@ describe.skipIf(!safe)('GOV-OPS migrated confidential complaint workflow',()=>{
  expect((await http('POST','/independent-governance/advance',rt,{id,next:'investigating',expectedRevision:1})).status).toBe(200);
  expect((await http('POST','/independent-governance/advance',rt,{id,next:'resolved',expectedRevision:2,outcome:'not_substantiated'})).status).toBe(200);
  expect((await http('GET','/customer-complaints/'+id+'/history',ct)).body.data).toHaveLength(4);
+ });
+ it('stores immutable private text and refuses unrelated or previously assigned reviewers',async()=>{
+ const actor={kind:'customer' as const,id:reporter};
+ const input={requestId:crypto.randomUUID(),targetUserId:target,targetKind:'platform_admin' as const,reason:'other' as const};
+ const {id}=await reportComplaint(db,actor,input) as {id:string};
+ const objects=new Map<string,{bytes:Uint8Array;customMetadata?:Record<string,string>}>();
+ let failAudit=false;
+ const bucket={
+  put:async(key:string,value:Uint8Array,options?:{customMetadata?:Record<string,string>})=>{
+   if(failAudit&&key.startsWith('governance-audit/'))throw Error('audit unavailable');
+   if(objects.has(key))return null;
+   objects.set(key,{bytes:value.slice(),...(options?.customMetadata?{customMetadata:options.customMetadata}:{})});return {key};
+  },
+  get:async(key:string)=>{const o=objects.get(key);return o?{size:o.bytes.length,customMetadata:o.customMetadata,arrayBuffer:async()=>o.bytes.slice().buffer}:null;}
+ };
+ const bindings={...env,GOV_OPS_TEXT_EVIDENCE_ENABLED:'true',GOV_OPS_TEXT_EVIDENCE_BUCKET:bucket,GOV_OPS_EVIDENCE_AUDIT_KEY:'synthetic-private-evidence-key-32-characters'} as unknown as Bindings;
+ const req=()=>new Request('https://test.invalid',{method:'POST',headers:{'content-type':'text/plain'},body:'synthetic evidence'});
+ await expect(storeEvidence(db,bindings,{kind:'customer',id:crypto.randomUUID()},id,req())).rejects.toMatchObject({code:'NOT_FOUND'});
+ expect(await storeEvidence(db,bindings,actor,id,req())).toMatchObject({size:18,contentType:'text/plain'});
+ await expect(storeEvidence(db,bindings,actor,id,req())).rejects.toMatchObject({code:'EVIDENCE_EXISTS'});
+ expect(await readEvidence(db,bindings,actor,id)).toMatchObject({text:'synthetic evidence'});
+ await expect(readEvidence(db,bindings,{kind:'reviewer',id:reviewer},id)).rejects.toMatchObject({code:'NOT_FOUND'});
+ await assignComplaint(db,env,assigner,{id,assignee:reviewer,expectedRevision:0});
+ expect(await readEvidence(db,bindings,{kind:'reviewer',id:reviewer},id)).toMatchObject({text:'synthetic evidence'});
+ await assignComplaint(db,env,assigner,{id,assignee:alternate,expectedRevision:1});
+ await expect(readEvidence(db,bindings,{kind:'reviewer',id:reviewer},id)).rejects.toMatchObject({code:'NOT_FOUND'});
+ expect(await readEvidence(db,bindings,{kind:'reviewer',id:alternate},id)).toMatchObject({text:'synthetic evidence'});
+ failAudit=true;
+ await expect(readEvidence(db,bindings,actor,id)).rejects.toMatchObject({code:'EVIDENCE_UNAVAILABLE'});
+ failAudit=false;
+ expect(await ownComplaintUpdates(db,actor)).toContainEqual(expect.objectContaining({complaintId:id,action:'reassigned'}));
+ expect(await ownComplaintUpdates(db,{kind:'customer',id:crypto.randomUUID()})).toHaveLength(0);
+ const auditEvents=[...objects].filter(([k])=>k.startsWith('governance-audit/')).map(([,v])=>new TextDecoder().decode(v.bytes));
+ expect(auditEvents.length).toBeGreaterThan(0);
+ for(const event of auditEvents){expect(event).not.toContain('synthetic evidence');expect(event).not.toContain(reporter);expect(event).not.toContain(reviewer);}
  });
  it('rejects unpaired raw insert at commit through deferred event guard',async()=>{
  await expect(client.query("INSERT INTO gov_eng_complaints(reporter_kind,reporter_id,request_id,target_user_id,target_kind,reason) VALUES('customer',$1,$2,$3,'platform_admin','other')",[reporter,crypto.randomUUID(),target])).rejects.toThrow('complaint event required');

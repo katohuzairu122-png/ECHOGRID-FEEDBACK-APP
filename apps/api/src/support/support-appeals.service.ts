@@ -39,7 +39,7 @@ export async function listIndependentAppeals(db:Database,env:AppealEnv,reviewerI
   return db.transaction(async tx=>{
     const rows=await tx.execute(sql`select a.id,a.case_id as "caseId",a.reason,a.status,a.revision from gov_eng_support_appeals a join gov_eng_support_cases c on c.id=a.case_id
       where a.status='submitted' and c.status='resolved' and c.actor_id not in (${identitySqlList(related)})
-      and not exists(select 1 from user_business_roles g where g.user_id=${reviewerId}::uuid and g.business_id=c.business_id and g.deleted_at is null)
+      and not exists(select 1 from user_business_roles g where g.user_id in (${identitySqlList(related)}) and g.business_id=c.business_id and g.deleted_at is null)
       and (select count(*) from gov_eng_support_audit l where l.entity_type='support_case' and l.entity_id=c.id and l.action='support.case_transitioned')=c.revision
       and not exists(select 1 from gov_eng_support_audit l where l.entity_type='support_case' and l.entity_id=c.id and l.action='support.case_transitioned' and (l.actor_user_id is null or l.actor_user_id in (${identitySqlList(related)})))
       order by a.created_at,a.id limit 50`);
@@ -48,10 +48,10 @@ export async function listIndependentAppeals(db:Database,env:AppealEnv,reviewerI
   });
 }
 export async function decideCustomerAppeal(db:Database,env:AppealEnv,reviewerId:string,caseId:string,input:z.infer<typeof appealDecisionInput>){
-  const body=appealDecisionInput.parse(input);
-  if(!hasIndependentReviewGrant(env,reviewerId))throw missing();
+  const body=appealDecisionInput.parse(input),related=relatedIdentities(env,reviewerId);
+  if(!hasIndependentReviewGrant(env,reviewerId)||!related)throw missing();
   return db.transaction(async tx=>{
-    const parent=await tx.execute(sql`select c.id,c.revision,c.actor_id::text as "reporter",exists(select 1 from user_business_roles g where g.user_id=${reviewerId}::uuid and g.business_id=c.business_id and g.deleted_at is null) as "tenantConflict" from gov_eng_support_cases c where c.id=${caseId}::uuid and c.status='resolved' for update of c`);
+    const parent=await tx.execute(sql`select c.id,c.revision,c.actor_id::text as "reporter",exists(select 1 from user_business_roles g where g.user_id in (${identitySqlList(related)}) and g.business_id=c.business_id and g.deleted_at is null) as "tenantConflict" from gov_eng_support_cases c where c.id=${caseId}::uuid and c.status='resolved' for update of c`);
     const row=parent.rows[0] as {reporter:string;tenantConflict:boolean;revision:number}|undefined;
     if(!row)throw missing();
     const prior=await tx.execute(sql`select actor_user_id::text as "reviewer" from gov_eng_support_audit where entity_type='support_case' and entity_id=${caseId}::uuid and action='support.case_transitioned'`);
