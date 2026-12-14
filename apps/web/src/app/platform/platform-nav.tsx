@@ -3,11 +3,23 @@ import type { CurrentUserDto } from '@echo-grid-feedback/shared-types';
 import { logoutAction } from '@/lib/actions/auth';
 import { Badge, Button } from '@/components/ui';
 import { WorkspaceNavigation } from '@/components/workspace/workspace-navigation';
-import { moderationPath } from './network-moderation/moderation';
+import { DEPARTMENT_IDS, workspacesFor, type ConsoleControls } from '@/lib/platform-console';
+
+/** Deployment controls that gate a workspace's listing (the API and page still enforce their own gates). */
+export const consoleControls = (): ConsoleControls => ({ GOV_ENG_SUPPORT_WEB_ENABLED: process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true' });
 
 type PlatformRole = NonNullable<CurrentUserDto['platformRole']>;
 export async function PlatformNav({ role }: { role: PlatformRole }) {
   const t = await getTranslations('platform.nav');
+  const tc = await getTranslations('platform.console');
+  const ts = await getTranslations('common.tentashipCampaign');
+  const controls = consoleControls();
+  const labelOf = (key: string) => (key === 'console:shuffle' ? ts('title') : key.startsWith('console:') ? tc(`workspaces.${key.slice(8)}` as 'workspaces.support') : t(key as 'directory'));
+  const items = DEPARTMENT_IDS.flatMap((id) => workspacesFor(id, role, controls).map((w) => ({ href: w.href, label: labelOf(w.label), icon: w.icon })));
+  const groups = DEPARTMENT_IDS.flatMap((id) => {
+    const hrefs = workspacesFor(id, role, controls).map((w) => w.href);
+    return hrefs.length ? [{ id, label: tc(`departments.${id}`), hrefs }] : [];
+  });
   return (
     <WorkspaceNavigation
       home="/platform"
@@ -15,35 +27,8 @@ export async function PlatformNav({ role }: { role: PlatformRole }) {
       menuLabel={t('menu')}
       moreLabel={t('more')}
       closeLabel={t('close')}
-      items={[
-        { href: '/platform', label: t('brand'), icon: 'shield' },
-        { href: '/platform/businesses', label: t('directory'), icon: 'store' },
-        ...(role === 'billing'
-          ? []
-          : [{ href: '/platform/customers', label: t('customers'), icon: 'users' as const }]),
-        ...(role === 'admin'
-          ? [{ href: moderationPath, label: t('networkModeration'), icon: 'shield' as const }]
-          : []),
-        ...(role === 'admin'
-          ? [{ href: '/platform/legal', label: t('legalAdmin'), icon: 'shield' as const }]
-          : []),
-        ...(role === 'support' || role === 'admin'
-          ? [
-              {
-                href: '/platform/business-network',
-                label: t('businessNetwork'),
-                icon: 'users' as const,
-              },
-            ]
-          : []),
-        ...(role === 'admin'
-          ? [{ href: '/platform/business-verifications', label: t('verification'), icon: 'shield' as const }]
-          : []),
-        ...(role==='admin'&&process.env.GOV_ENG_SUPPORT_WEB_ENABLED==='true'?[{href:'/platform/support',label:'Support',icon:'chat' as const}]:[]),
-        { href: '/platform/audit-log', label: t('auditLog'), icon: 'chart' },
-        { href: '/platform/billing', label: t('billing'), icon: 'settings' },
-        { href: '/dashboard', label: t('backToDashboard'), icon: 'arrow' },
-      ]}
+      groups={groups}
+      items={[...items, { href: '/dashboard', label: t('backToDashboard'), icon: 'arrow' }]}
       utilities={
         <>
           <Badge variant="accent">{t('roleLabels.' + role)}</Badge>

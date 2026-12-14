@@ -394,5 +394,30 @@
     "recordDecision": "Registrar decisión",
     "rescreenPolicy": "Volver a revisar con la política vigente",
     "confirmViolation": "Confirmar infracción y retirar"
+  },
+  "console": {
+    "departments": {
+      "commandCentre": "Centro de mando",
+      "participants": "Gestión de participantes",
+      "network": "Gestión de la red",
+      "publishing": "Publicación y medios",
+      "commercial": "Gestión comercial",
+      "governance": "Gobernanza y cumplimiento",
+      "communications": "Comunicaciones y soporte",
+      "access": "Acceso administrativo y seguridad",
+      "systemOperations": "Operaciones del sistema",
+      "configuration": "Configuración de la plataforma"
+    },
+    "workspaces": {
+      "support": "Casos de soporte"
+    },
+    "status": {
+      "available": "Disponible",
+      "limited": "Parcial"
+    },
+    "departmentsTitle": "Departamentos",
+    "departmentsDescription": "Abra un departamento para ver sus espacios de trabajo. Lo que puede abrir depende de su rol administrativo.",
+    "notYet": "Todavía no hay ningún espacio de trabajo en este departamento. Está previsto en el programa de la consola.",
+    "limitedNote": "Parcial: este espacio solo cubre una parte de la capacidad del departamento."
   }
 }

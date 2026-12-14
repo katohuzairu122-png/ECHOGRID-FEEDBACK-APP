@@ -1842,5 +1842,22 @@
   "platform.communityModeration.decisionReason": "সিদ্ধান্তের কারণ (ব্যবসাকে দেখানো হবে)",
   "platform.communityModeration.recordDecision": "সিদ্ধান্ত নথিভুক্ত করুন",
   "platform.communityModeration.rescreenPolicy": "বর্তমান নীতি অনুযায়ী আবার পরীক্ষা করুন",
-  "platform.communityModeration.confirmViolation": "লঙ্ঘন নিশ্চিত করে সরিয়ে দিন"
+  "platform.communityModeration.confirmViolation": "লঙ্ঘন নিশ্চিত করে সরিয়ে দিন",
+  "platform.console.departments.commandCentre": "কমান্ড সেন্টার",
+  "platform.console.departments.participants": "অংশগ্রহণকারী ব্যবস্থাপনা",
+  "platform.console.departments.network": "নেটওয়ার্ক ব্যবস্থাপনা",
+  "platform.console.departments.publishing": "প্রকাশনা ও মিডিয়া",
+  "platform.console.departments.commercial": "বাণিজ্যিক ব্যবস্থাপনা",
+  "platform.console.departments.governance": "শাসন ও প্রয়োগ",
+  "platform.console.departments.communications": "যোগাযোগ ও সহায়তা",
+  "platform.console.departments.access": "প্রশাসনিক প্রবেশাধিকার ও নিরাপত্তা",
+  "platform.console.departments.systemOperations": "সিস্টেম পরিচালনা",
+  "platform.console.departments.configuration": "প্ল্যাটফর্ম কনফিগারেশন",
+  "platform.console.workspaces.support": "সহায়তা কেস",
+  "platform.console.status.available": "উপলব্ধ",
+  "platform.console.status.limited": "আংশিক",
+  "platform.console.departmentsTitle": "বিভাগসমূহ",
+  "platform.console.departmentsDescription": "কোনো বিভাগ খুলে তার কর্মক্ষেত্র দেখুন। আপনি কী খুলতে পারবেন তা আপনার প্রশাসনিক ভূমিকার উপর নির্ভর করে।",
+  "platform.console.notYet": "এই বিভাগে এখনও কোনো কর্মক্ষেত্র উপলব্ধ নেই। এটি কনসোল কর্মসূচিতে নির্ধারিত আছে।",
+  "platform.console.limitedNote": "আংশিক: এই কর্মক্ষেত্র বিভাগের সক্ষমতার কেবল একটি অংশ কভার করে।"
 }

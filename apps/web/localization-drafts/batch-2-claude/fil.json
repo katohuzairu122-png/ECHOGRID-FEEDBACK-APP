@@ -1842,5 +1842,22 @@
   "platform.communityModeration.decisionReason": "Dahilan ng pasya (makikita ng negosyo)",
   "platform.communityModeration.recordDecision": "Itala ang pasya",
   "platform.communityModeration.rescreenPolicy": "Suriin muli ayon sa kasalukuyang patakaran",
-  "platform.communityModeration.confirmViolation": "Kumpirmahin ang paglabag at alisin"
+  "platform.communityModeration.confirmViolation": "Kumpirmahin ang paglabag at alisin",
+  "platform.console.departments.commandCentre": "Command Centre",
+  "platform.console.departments.participants": "Pamamahala ng mga Kalahok",
+  "platform.console.departments.network": "Pamamahala ng Network",
+  "platform.console.departments.publishing": "Pag-publish at Media",
+  "platform.console.departments.commercial": "Pamamahalang Komersyal",
+  "platform.console.departments.governance": "Pamamahala at Pagpapatupad",
+  "platform.console.departments.communications": "Komunikasyon at Suporta",
+  "platform.console.departments.access": "Administratibong Access at Seguridad",
+  "platform.console.departments.systemOperations": "Operasyon ng Sistema",
+  "platform.console.departments.configuration": "Konpigurasyon ng Platform",
+  "platform.console.workspaces.support": "Mga kaso ng suporta",
+  "platform.console.status.available": "Available",
+  "platform.console.status.limited": "Bahagya",
+  "platform.console.departmentsTitle": "Mga departamento",
+  "platform.console.departmentsDescription": "Buksan ang isang departamento para makita ang mga workspace nito. Ang mabubuksan mo ay batay sa iyong administratibong tungkulin.",
+  "platform.console.notYet": "Wala pang available na workspace sa departamentong ito. Nakaiskedyul ito sa programa ng console.",
+  "platform.console.limitedNote": "Bahagya: sakop lamang ng workspace na ito ang bahagi ng kakayahan ng departamento."
 }

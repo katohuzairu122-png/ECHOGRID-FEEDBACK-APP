@@ -1842,5 +1842,22 @@
   "platform.communityModeration.decisionReason": "Ensonga lwaki osazeewo (bizinesi ejja kugiraba)",
   "platform.communityModeration.recordDecision": "Wandiika ekyasalibwawo",
   "platform.communityModeration.rescreenPolicy": "Kebera nate ng’ogoberera enkola eriwo",
-  "platform.communityModeration.confirmViolation": "Kakasa nti amateeka gamenyeddwa era oggyewo"
+  "platform.communityModeration.confirmViolation": "Kakasa nti amateeka gamenyeddwa era oggyewo",
+  "platform.console.departments.commandCentre": "Ekifo ky'Okulagira",
+  "platform.console.departments.participants": "Okuddukanya Abeetabyemu",
+  "platform.console.departments.network": "Okuddukanya Omukutu",
+  "platform.console.departments.publishing": "Okufulumya n'Emikutu gy'Amawulire",
+  "platform.console.departments.commercial": "Okuddukanya Eby'Obusuubuzi",
+  "platform.console.departments.governance": "Obukulembeze n'Okussa mu Nkola",
+  "platform.console.departments.communications": "Empuliziganya n'Obuyambi",
+  "platform.console.departments.access": "Okuyingira mu by'Obuvunaanyizibwa n'Obukuumi",
+  "platform.console.departments.systemOperations": "Emirimu gy'Enkola",
+  "platform.console.departments.configuration": "Okutegeka Pulatifomu",
+  "platform.console.workspaces.support": "Emisango gy'obuyambi",
+  "platform.console.status.available": "Kiriwo",
+  "platform.console.status.limited": "Kitundu",
+  "platform.console.departmentsTitle": "Amatendekero",
+  "platform.console.departmentsDescription": "Ggulawo ekitongole olabe ebifo byakyo eby'emirimu. By'oyinza okuggulawo bisinziira ku buvunaanyizibwa bwo.",
+  "platform.console.notYet": "Tewannaba kubaawo kifo kya mirimu mu kitongole kino. Kitegekeddwa mu pulogulaamu y'ekiraamu.",
+  "platform.console.limitedNote": "Kitundu: ekifo kino eky'emirimu kikwata ku kitundu kyokka eky'obusobozi bw'ekitongole."
 }

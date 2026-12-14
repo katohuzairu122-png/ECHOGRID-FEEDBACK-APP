@@ -1842,5 +1842,22 @@
   "platform.communityModeration.decisionReason": "فیصلے کی وجہ (کاروبار کو دکھائی جائے گی)",
   "platform.communityModeration.recordDecision": "فیصلہ درج کریں",
   "platform.communityModeration.rescreenPolicy": "موجودہ پالیسی کے تحت دوبارہ جانچیں",
-  "platform.communityModeration.confirmViolation": "خلاف ورزی کی تصدیق کریں اور ہٹائیں"
+  "platform.communityModeration.confirmViolation": "خلاف ورزی کی تصدیق کریں اور ہٹائیں",
+  "platform.console.departments.commandCentre": "کمانڈ سینٹر",
+  "platform.console.departments.participants": "شرکا کا انتظام",
+  "platform.console.departments.network": "نیٹ ورک کا انتظام",
+  "platform.console.departments.publishing": "اشاعت اور میڈیا",
+  "platform.console.departments.commercial": "تجارتی انتظام",
+  "platform.console.departments.governance": "گورننس اور نفاذ",
+  "platform.console.departments.communications": "مواصلات اور معاونت",
+  "platform.console.departments.access": "انتظامی رسائی اور سلامتی",
+  "platform.console.departments.systemOperations": "سسٹم آپریشنز",
+  "platform.console.departments.configuration": "پلیٹ فارم کی ترتیب",
+  "platform.console.workspaces.support": "معاونتی کیسز",
+  "platform.console.status.available": "دستیاب",
+  "platform.console.status.limited": "جزوی",
+  "platform.console.departmentsTitle": "شعبے",
+  "platform.console.departmentsDescription": "کسی شعبے کو کھول کر اس کے ورک اسپیس دیکھیں۔ آپ کیا کھول سکتے ہیں اس کا انحصار آپ کے انتظامی کردار پر ہے۔",
+  "platform.console.notYet": "اس شعبے میں ابھی کوئی ورک اسپیس دستیاب نہیں۔ یہ کنسول پروگرام میں طے شدہ ہے۔",
+  "platform.console.limitedNote": "جزوی: یہ ورک اسپیس شعبے کی صلاحیت کا صرف ایک حصہ احاطہ کرتا ہے۔"
 }

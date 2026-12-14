@@ -1,6 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 import type { PlatformBusinessDto } from '@echo-grid-feedback/shared-types';
+import Link from 'next/link';
 import { apiFetch } from '@/lib/api-client';
+import { getCurrentUser } from '@/lib/platform';
+import { DEPARTMENT_IDS, departmentPath, workspacesFor } from '@/lib/platform-console';
+import { consoleControls } from './platform-nav';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 
 const STATUS_BADGE_VARIANT: Record<PlatformBusinessDto['status'], 'success' | 'danger' | 'neutral'> = {
@@ -27,6 +31,9 @@ const STATUS_LABEL_KEYS: Record<PlatformBusinessDto['status'], string> = {
  */
 export default async function PlatformHomePage() {
   const t = await getTranslations('platform.home');
+  const tc = await getTranslations('platform.console');
+  const user = await getCurrentUser();
+  const role = user?.platformRole ?? null;
   const recent = await apiFetch<PlatformBusinessDto[]>('/platform/businesses?limit=5');
 
   return (
@@ -35,6 +42,22 @@ export default async function PlatformHomePage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-500">{t('description')}</p>
       </div>
+      {role ? (
+        <section aria-labelledby="departments-title" data-testid="departments">
+          <h2 id="departments-title" className="text-lg font-semibold text-neutral-900">{tc('departmentsTitle')}</h2>
+          <p className="text-sm text-neutral-500">{tc('departmentsDescription')}</p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {DEPARTMENT_IDS.map((id) => (
+              <li key={id}>
+                <Link href={departmentPath(id)} className="flex items-center justify-between gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-medium text-neutral-900 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                  <span>{tc(`departments.${id}`)}</span>
+                  <span className="text-xs font-normal text-neutral-500">{workspacesFor(id, role, consoleControls()).length}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <Card>
         <CardHeader>
           <CardTitle>{t('recentBusinessesTitle')}</CardTitle>

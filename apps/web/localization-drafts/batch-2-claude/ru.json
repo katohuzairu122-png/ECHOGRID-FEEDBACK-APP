@@ -1842,5 +1842,22 @@
   "platform.communityModeration.decisionReason": "Причина решения (видна компании)",
   "platform.communityModeration.recordDecision": "Зафиксировать решение",
   "platform.communityModeration.rescreenPolicy": "Проверить повторно по действующей политике",
-  "platform.communityModeration.confirmViolation": "Подтвердить нарушение и удалить"
+  "platform.communityModeration.confirmViolation": "Подтвердить нарушение и удалить",
+  "platform.console.departments.commandCentre": "Центр управления",
+  "platform.console.departments.participants": "Управление участниками",
+  "platform.console.departments.network": "Управление сетью",
+  "platform.console.departments.publishing": "Публикации и медиа",
+  "platform.console.departments.commercial": "Коммерческое управление",
+  "platform.console.departments.governance": "Управление и обеспечение соблюдения правил",
+  "platform.console.departments.communications": "Коммуникации и поддержка",
+  "platform.console.departments.access": "Административный доступ и безопасность",
+  "platform.console.departments.systemOperations": "Эксплуатация системы",
+  "platform.console.departments.configuration": "Конфигурация платформы",
+  "platform.console.workspaces.support": "Обращения в поддержку",
+  "platform.console.status.available": "Доступно",
+  "platform.console.status.limited": "Частично",
+  "platform.console.departmentsTitle": "Отделы",
+  "platform.console.departmentsDescription": "Откройте отдел, чтобы увидеть его рабочие области. Доступное вам зависит от вашей административной роли.",
+  "platform.console.notYet": "В этом отделе пока нет доступных рабочих областей. Они запланированы в программе консоли.",
+  "platform.console.limitedNote": "Частично: эта рабочая область охватывает лишь часть возможностей отдела."
 }

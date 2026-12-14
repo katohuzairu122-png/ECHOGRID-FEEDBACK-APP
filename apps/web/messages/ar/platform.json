@@ -394,5 +394,30 @@
     "recordDecision": "تسجيل القرار",
     "rescreenPolicy": "إعادة الفحص وفق السياسة الحالية",
     "confirmViolation": "تأكيد المخالفة والإزالة"
+  },
+  "console": {
+    "departments": {
+      "commandCentre": "مركز القيادة",
+      "participants": "إدارة المشاركين",
+      "network": "إدارة الشبكة",
+      "publishing": "النشر والإعلام",
+      "commercial": "الإدارة التجارية",
+      "governance": "الحوكمة والإنفاذ",
+      "communications": "الاتصالات والدعم",
+      "access": "الوصول الإداري والأمان",
+      "systemOperations": "عمليات النظام",
+      "configuration": "إعدادات المنصة"
+    },
+    "workspaces": {
+      "support": "حالات الدعم"
+    },
+    "status": {
+      "available": "متاح",
+      "limited": "جزئي"
+    },
+    "departmentsTitle": "الأقسام",
+    "departmentsDescription": "افتح قسمًا لعرض مساحات العمل فيه. ما يمكنك فتحه يتبع دورك الإداري.",
+    "notYet": "لا توجد مساحة عمل متاحة في هذا القسم بعد. وهي مجدولة ضمن برنامج وحدة التحكم.",
+    "limitedNote": "جزئي: تغطي مساحة العمل هذه جزءًا فقط من قدرات القسم."
   }
 }

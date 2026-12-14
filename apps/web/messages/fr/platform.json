@@ -394,5 +394,30 @@
     "recordDecision": "Enregistrer la décision",
     "rescreenPolicy": "Réexaminer selon la politique en vigueur",
     "confirmViolation": "Confirmer l’infraction et retirer"
+  },
+  "console": {
+    "departments": {
+      "commandCentre": "Centre de commandement",
+      "participants": "Gestion des participants",
+      "network": "Gestion du réseau",
+      "publishing": "Publication et médias",
+      "commercial": "Gestion commerciale",
+      "governance": "Gouvernance et application des règles",
+      "communications": "Communications et assistance",
+      "access": "Accès administratif et sécurité",
+      "systemOperations": "Opérations système",
+      "configuration": "Configuration de la plateforme"
+    },
+    "workspaces": {
+      "support": "Dossiers d'assistance"
+    },
+    "status": {
+      "available": "Disponible",
+      "limited": "Partiel"
+    },
+    "departmentsTitle": "Départements",
+    "departmentsDescription": "Ouvrez un département pour voir ses espaces de travail. Ce que vous pouvez ouvrir dépend de votre rôle administratif.",
+    "notYet": "Aucun espace de travail n'est encore disponible dans ce département. Il est prévu dans le programme de la console.",
+    "limitedNote": "Partiel : cet espace ne couvre qu'une partie des capacités du département."
   }
 }
