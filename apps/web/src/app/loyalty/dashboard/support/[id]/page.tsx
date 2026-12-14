@@ -1,9 +1,29 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { ApiError } from '@/lib/api-client';
 import { customerApiFetch } from '@/lib/customer-api-client';
+import { supportUuid,supportFormReason,supportLabel } from '@/lib/support-workspace';
+import type { SupportCase,SupportEvent,SupportAppeal } from '@/lib/support-workspace';
+import { AppealPanel } from '@/components/support/appeal-panel';
+const base='/loyalty/dashboard/support';
+const endpoint='/customer-support/cases/';
+async function call<T>(id:string,suffix='',init:RequestInit={}){
+  return customerApiFetch<T>(endpoint+encodeURIComponent(id)+suffix,{...init,cache:'no-store'},base+'/'+id);
+}
 export default async function CaseHistory({params}:{params:Promise<{id:string}>}){
-  const {id}=await params;
-  if(process.env.GOV_ENG_SUPPORT_WEB_ENABLED!=='true'||!(/^[a-f0-9-]{36}$/i.test(id)))notFound();
-  const rows=await customerApiFetch<{revision:number;from:string|null;to:string;createdAt:string}[]>('/customer-support/cases/'+encodeURIComponent(id)+'/history',{cache:'no-store'},'/loyalty/dashboard/support');
-  return <section className="space-y-3"><Link href="/loyalty/dashboard/support">Back to cases</Link><h1 className="text-xl font-semibold">Case history</h1>{rows.map(row=><article key={row.revision} className="border rounded p-3"><p>{row.to}</p><time>{row.createdAt}</time></article>)}</section>;
+ const {id}=await params;
+ if(process.env.GOV_ENG_SUPPORT_WEB_ENABLED!=='true'||!supportUuid(id))notFound();
+ const ticket=await call<SupportCase>(id);
+ const rows=await call<SupportEvent[]>(id,'/history');
+ const enabled=process.env.GOV_ENG_APPEALS_WEB_ENABLED==='true'&&ticket.status==='resolved';
+ let appeal:SupportAppeal|null=null;
+ if(enabled){try{appeal=await call<SupportAppeal>(id,'/appeal');}catch(err){if(!(err instanceof ApiError&&err.status===404))throw err;}}
+ async function submit(form:FormData){
+   'use server';
+   if(process.env.GOV_ENG_SUPPORT_WEB_ENABLED!=='true'||process.env.GOV_ENG_APPEALS_WEB_ENABLED!=='true'||!supportUuid(id))notFound();
+   const reason=supportFormReason(form.get('reason'));if(!reason)redirect(base+'/'+id);
+   await call(id,'/appeal',{method:'POST',body:JSON.stringify({reason})});
+   redirect(base+'/'+id);
+ }
+ return <section className="space-y-3"><Link href={base}>Back to cases</Link><h1 className="text-xl font-semibold">Case history</h1><p>{supportLabel(ticket.category)} · {supportLabel(ticket.status)}</p>{rows.map(row=><article key={row.revision} className="border rounded p-3"><p>{supportLabel(row.to)}</p><time>{row.createdAt}</time></article>)}{enabled&&<AppealPanel appeal={appeal} action={submit}/>}</section>;
 }
