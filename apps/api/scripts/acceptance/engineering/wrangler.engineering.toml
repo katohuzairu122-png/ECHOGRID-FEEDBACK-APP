@@ -20,3 +20,6 @@ TECC_EMERGENCY_LOCKDOWN = "false"
 
 TECC_RECOVERY_REVIEW_ENABLED = "false"
 TECC_AUDIT_ENABLED = "false"
+
+# Shared private deployment must also carry environment-bound operational evidence.
+TECC_OPS_ACTIVATION_REQUIRED = "true"

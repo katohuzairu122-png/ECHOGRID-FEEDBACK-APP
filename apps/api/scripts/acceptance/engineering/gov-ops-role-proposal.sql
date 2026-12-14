@@ -17,9 +17,7 @@ GRANT SELECT (id,status,is_deleted,managed_business_id,platform_role) ON TABLE u
 GRANT SELECT (user_id,business_id,role_id,branch_id,deleted_at) ON TABLE user_business_roles TO :"governance_role";
 GRANT SELECT (id,business_id,is_system,name,is_deleted) ON TABLE roles TO :"governance_role";
 GRANT SELECT (customer_id,business_id) ON TABLE business_customer_memberships TO :"governance_role";
--- This read grant exposes audit actor/entity IDs across domains; must be replaced with
--- a scoped support-transition view or independently approved as a residual risk before live use.
-GRANT SELECT (actor_user_id,action,entity_type,entity_id) ON TABLE audit_log TO :"governance_role";
-GRANT INSERT ON TABLE audit_log TO :"governance_role";
+-- The 0174 view filters and checks every row; never grant direct audit_log access.
+GRANT SELECT, INSERT ON TABLE gov_eng_support_audit TO :"governance_role";
 COMMIT;
 -- No DELETE, TRUNCATE, ownership, role membership or provider tokens.

@@ -1,0 +1,10 @@
+import {describe,it,expect} from 'vitest';
+import {inspectOpsEvidence,permitsEngineeringActivation,proofKinds} from './ops-readiness';
+const commit='a'.repeat(40);
+const evidence={environment:'staging',commit,expiresAt:1000,custody:{primary:'synthetic-primary',recovery:'synthetic-recovery',recoveryTested:true},proofs:proofKinds.map(kind=>({kind,status:['engineering-access','governance-access','operational-acceptance'].includes(kind)?'pending':'verified',reference:'synthetic-'+kind,commit}))};
+const env={TECC_OPS_ACTIVATION_REQUIRED:'true',TECC_OPS_ENVIRONMENT:'staging',TECC_OPS_RELEASE_SHA:commit,TECC_AUDIT_ENABLED:'true',TECC_OPS_READINESS_EVIDENCE:JSON.stringify(evidence)};
+describe('GOV-OPS operational evidence',()=>{
+ it('separates engineering activation preconditions from later operational evidence',()=>{expect(permitsEngineeringActivation(env,999)).toBe(true);expect(inspectOpsEvidence(env,999).complete).toBe(false);expect(inspectOpsEvidence(env,999).executionAuthorized).toBe(false);});
+ it('fails closed on stale or wrong-environment evidence, missing audit or conflicted recovery custody',()=>{for(const e of [{TECC_OPS_ENVIRONMENT:'production'},{TECC_OPS_RELEASE_SHA:'b'.repeat(40)},{TECC_AUDIT_ENABLED:'false'},{TECC_OPS_READINESS_EVIDENCE:undefined},{TECC_OPS_READINESS_EVIDENCE:JSON.stringify({...evidence,custody:{...evidence.custody,recovery:evidence.custody.primary}})}])expect(permitsEngineeringActivation({...env,...e},999)).toBe(false);expect(permitsEngineeringActivation(env,1000)).toBe(false);});
+ it('rejects duplicate or missing proof entries and never claims authorization',()=>{const bad={...evidence,proofs:[...evidence.proofs.slice(1),evidence.proofs[1]]};expect(inspectOpsEvidence({...env,TECC_OPS_READINESS_EVIDENCE:JSON.stringify(bad)},999).state).toBe('unconfigured');const complete={...evidence,proofs:evidence.proofs.map(p=>({...p,status:'verified'}))};expect(inspectOpsEvidence({...env,TECC_OPS_READINESS_EVIDENCE:JSON.stringify(complete)},999)).toMatchObject({complete:true,executionAuthorized:false});});
+});

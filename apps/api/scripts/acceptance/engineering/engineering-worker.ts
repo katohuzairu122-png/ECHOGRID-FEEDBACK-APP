@@ -1,4 +1,5 @@
 import { authorizeEngineering } from './engineering-auth';
+import {inspectOpsEvidence} from './ops-readiness';
 import type { EngineeringEnv } from './engineering-auth';
 import { technicalCatalog } from './technical-catalog';
 import { inspectInfrastructure } from './infrastructure-diagnostics';
@@ -107,8 +108,10 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
       diagnostics = '<article><p>Additional release review permission required.</p></article>';
     } else {
       const report = await inspectRelease(env);
+      const operations=inspectOpsEvidence(env);
       const observations = [['Main CI',report.ci],['Production release workflow',report.deployment],['Production migration workflow',report.migration]] as const;
       diagnostics = '<article><h3>Repository release evidence</h3><p>Observation: '+report.status+'</p><p>Main commit: '+(report.mainSha??'unknown')+'</p>'+observations.map(([label,item])=>'<p>'+label+': '+item.status+(item.run?' · '+item.run.status+' · '+(item.run.conclusion??'pending')+' · '+item.run.commit:'')+'</p>').join('')+'<small>Workflow result is not proof of deployed version, database compatibility or complete release readiness.</small></article>';
+      diagnostics+='<article><h3>Operational readiness evidence</h3><p>State: '+operations.state+'</p>'+operations.checks.map(c=>'<p>'+c.kind+': '+c.status+'</p>').join('')+'<small>Operator attestations only; not independent provider verification or execution authority.</small></article>';
       const protection=report.protection;
       diagnostics += '<article><h3>Production approval settings</h3><p>Observation: '+protection.status+'</p><p>Required reviewers: '+(protection.status==='observed'?(protection.reviewersConfigured?'configured':'not observed'):'unknown')+'</p><p>Prevent self-review: '+(protection.status==='observed'?(protection.preventSelfReview?'configured':'not observed'):'unknown')+'</p><small>Main-only branch rules and actual enforcement remain unverified.</small></article>';
     }

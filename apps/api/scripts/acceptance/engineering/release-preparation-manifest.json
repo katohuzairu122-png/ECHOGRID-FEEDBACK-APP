@@ -16,7 +16,7 @@
       "0173_gov_eng_support_cases",
       "0174_gov_ops_confidential_review"
     ],
-    "fullPrefixHashVerification": "pending",
+    "fullPrefixHashVerification": "offline comparator implemented; full shared verification pending",
     "appeals": "journaled-dormant-no-runtime-grants",
     "auditSchema": "separate-d1-not-postgresql"
   },
@@ -133,5 +133,6 @@
       "TECC_AUDIT_ENABLED"
     ]
   },
-  "verification": "No approval inferred from manifest. Never executes provider calls."
+  "verification": "No approval inferred from manifest. Never executes provider calls.",
+  "engineeringActivationRequirement": "TECC_OPS_ACTIVATION_REQUIRED=true"
 }
