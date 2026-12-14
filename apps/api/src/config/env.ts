@@ -32,6 +32,10 @@ export interface Bindings {
    * the exact string 'true'. V1 owner ruling D1 does NOT authorize opt-in.
    * Keep optional to preserve old environments; absent means disabled. */
   PLATFORM_IMPERSONATION_ENABLED?: string | undefined;
+  /** GOV-ENG-07/08 default-off; support is hard-limited to disposable development. */
+  GOV_ENG_TRACE_ENABLED?: string | undefined;
+  GOV_ENG_RELEASE_SHA?: string | undefined;
+  GOV_ENG_SUPPORT_SYNTHETIC_ENABLED?: string | undefined;
 
   /** D2-FINAL (R4): OPTIONAL. When set to an integer >= 2, the onboarding analytics route suppresses groups smaller than this. Unset keeps the
    * existing behaviour. No value is chosen by the repository: the threshold is an Owner decision. An invalid value makes the route fail closed. */
