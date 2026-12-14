@@ -2,7 +2,10 @@
  * No staff/customer credentials, cookies, database roles or caller-supplied identity headers.
  * Public signing keys are provisioned from the approved Access tenant, never from JWT URLs.
  */
-export type EngineeringEnv = {
+import { permitsEngineeringSubject } from './security-governance';
+import type { SecurityEnv } from './security-governance';
+
+export type EngineeringEnv = SecurityEnv & {
   TECC_ENABLED?: string;
   TECC_ACCESS_POLICY_ATTESTED?: string;
   TECC_ACCESS_ISSUER?: string;
@@ -46,6 +49,7 @@ export async function authorizeEngineering(request: Request, env: EngineeringEnv
     if (!object(header) || header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid || header.crit !== undefined || !object(claims)) return null;
     if (claims.iss !== issuer || claims.type !== 'app' || !Array.isArray(claims.aud) || claims.aud.length !== 1 || claims.aud[0] !== audience) return null;
     if (typeof claims.sub !== 'string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(claims.sub) || typeof claims.email !== 'string' || !claims.email.includes('@') || claims.service_token_status === true) return null;
+    if (!permitsEngineeringSubject(env, claims.sub)) return null;
     const { iat, exp, nbf } = claims;
     if (!timestamp(iat) || !timestamp(exp) || !timestamp(nbf) || iat > now || nbf > now || exp <= now || exp <= iat || exp <= nbf || exp - iat > MAX_SESSION_SECONDS) return null;
     const jwks: unknown = JSON.parse(env.TECC_ACCESS_PUBLIC_JWKS ?? 'null');

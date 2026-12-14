@@ -7,7 +7,10 @@ import { readDatabase } from './database-diagnostics';
 import type { DatabaseEnv } from './database-diagnostics';
 import { lookupFailure } from './incident-evidence';
 import type { IncidentEnv } from './incident-evidence';
-type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv & IncidentEnv;
+import { inspectRelease } from './release-governance';
+import type { ReleaseEnv } from './release-governance';
+import { hasReviewScope, securityInventory } from './security-governance';
+type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv & IncidentEnv & ReleaseEnv;
 
 const sections = [
   ['/', 'Overview', 'Read-only engineering workspace'],
@@ -89,6 +92,27 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
         diagnostics += '<p>Module: ' + e.module + '</p><p>HTTP status: ' + e.status + '</p><p>Environment: ' + e.environment + '</p><p>Release: ' + e.release + '</p><p>Trace: ' + e.traceId + '</p>';
       }
       diagnostics += '<small>Observed failure evidence is not proof of case ownership or root cause. Missing evidence is not proof of success.</small></article>';
+    }
+  }
+  if (path === '/releases') {
+    if (!hasReviewScope(env, authority.subject, 'release:review')) {
+      diagnostics = '<article><p>Additional release review permission required.</p></article>';
+    } else {
+      const report = await inspectRelease(env);
+      const observations = [['Main CI',report.ci],['Production release workflow',report.deployment],['Production migration workflow',report.migration]] as const;
+      diagnostics = '<article><h3>Repository release evidence</h3><p>Observation: '+report.status+'</p><p>Main commit: '+(report.mainSha??'unknown')+'</p>'+observations.map(([label,item])=>'<p>'+label+': '+item.status+(item.run?' · '+item.run.status+' · '+(item.run.conclusion??'pending')+' · '+item.run.commit:'')+'</p>').join('')+'<small>Workflow result is not proof of deployed version, database compatibility or complete release readiness.</small></article>';
+      const protection=report.protection;
+      diagnostics += '<article><h3>Production approval settings</h3><p>Observation: '+protection.status+'</p><p>Required reviewers: '+(protection.status==='observed'?(protection.reviewersConfigured?'configured':'not observed'):'unknown')+'</p><p>Prevent self-review: '+(protection.status==='observed'?(protection.preventSelfReview?'configured':'not observed'):'unknown')+'</p><small>Main-only branch rules and actual enforcement remain unverified.</small></article>';
+    }
+    diagnostics += '<article><h3>Release and rollback authority</h3><p>Exact reviewed main SHA, fresh CI and Owner-authorized protected workflow. Database migration is independently authorized.</p><p>Worker rollback requires the designated operator and confirmed target version; database changes require reviewed forward repair. This console cannot dispatch, approve, deploy or roll back.</p></article>';
+  }
+  if (path === '/security') {
+    if (!hasReviewScope(env, authority.subject, 'security:review')) {
+      diagnostics = '<article><p>Additional security review permission required.</p></article>';
+    } else {
+      const report=securityInventory(env);
+      const counts=[['Engineering read grants',report.base],['Review grants',report.review]] as const;
+      diagnostics='<article><h3>Privileged-access configuration</h3>'+counts.map(([label,count])=>'<p>'+label+': '+(count?count.total+' total · '+count.active+' active · '+count.revoked+' revoked or denied · '+count.expired+' expired · '+count.expiringWithin24h+' expiring within 24h':'invalid or unavailable')+'</p>').join('')+'<p>Revocation overlay entries: '+(report.denyCount??'unknown')+'</p><p>Pinned public keys: '+(report.pinnedKeyCount??'unknown')+'</p><p>Policy attestation: '+(report.policyAttested?'present':'absent')+'</p><small>Configuration metadata only. Provider MFA, actual revocation and credential rotation remain unverified. No identities, keys or tokens displayed.</small></article>';
     }
   }
   const html = render(path, diagnostics);
