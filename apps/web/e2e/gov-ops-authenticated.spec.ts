@@ -48,7 +48,7 @@ test('signed reporter, independent assignment, immutable evidence, reassignment 
   stage('reporter history and immutable attachment');
   await history.click();
   await reporter.locator('input[type=file]').setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('Synthetic governance evidence only')});
-  await reporter.getByRole('button',{name:'Attach text file'}).click();
+  await reporter.getByRole('button',{name:'Attach text file',exact:true}).click();
   await expect(reporter.getByText('Synthetic governance evidence only',{exact:true})).toBeVisible();
   await expect(reporter.locator('input[type=file]')).toHaveCount(0);
   stage('unrelated reporter and target exclusions');
