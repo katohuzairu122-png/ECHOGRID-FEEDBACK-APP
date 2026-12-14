@@ -42,6 +42,8 @@ describe('official media trusted-adapter contract', () => {
       [{ ...base, malware: 'BLOCKED' as const }, 'MEDIA_SCREENING_NOT_PASSED'],
       [{ ...base, content: 'REVIEW_REQUIRED' as const }, 'MEDIA_SCREENING_NOT_PASSED'],
       [{ ...base, content: 'UNAVAILABLE' as const }, 'MEDIA_PROCESSING_UNAVAILABLE'],
+      [{ ...base, content: 'PENDING' as const }, 'MEDIA_MODERATION_PENDING'],
+      [{ ...base, malware: 'BLOCKED' as const, content: 'PENDING' as const }, 'MEDIA_SCREENING_NOT_PASSED'],
     ] as const) {
       await expect(screenQuarantinedOfficialMedia(scope, staged, processor, { screen: async () => decision })).rejects.toMatchObject({ code });
     }

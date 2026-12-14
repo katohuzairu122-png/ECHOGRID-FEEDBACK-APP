@@ -241,7 +241,10 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
         coalesce(sum(byte_size),0)::text as reserved_bytes,
         coalesce(sum(byte_size) filter(where stored_at is not null),0)::text as stored_bytes,
         (select coalesce(sum(m.byte_size),0)::text from network_official_media_jobs j join network_official_media m on m.id=j.input_id) as input_reserved_bytes,
-        (select coalesce(sum(attempts),0)::int from network_official_media_jobs) as processing_attempts
+        (select coalesce(sum(attempts),0)::int from network_official_media_jobs) as processing_attempts,
+        (select count(*)::int from network_official_media_jobs where state='FAILED' or cancelled_at is not null) as failed_or_cancelled_jobs,
+        (select coalesce(sum(m.byte_size),0)::text from network_official_media_jobs j join network_official_media m on m.id=j.input_id where j.state='FAILED' or j.cancelled_at is not null) as failed_or_cancelled_input_reserved_bytes,
+        coalesce(sum(byte_size) filter(where detached_at is not null),0)::text as detached_output_reserved_bytes
         from network_official_attachments`);
       return ok(c,result.rows[0]);
     } finally {h.release();}

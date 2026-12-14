@@ -3,9 +3,9 @@ import type {Database,Db} from '../db/client';
 import type {Bindings} from '../config/env';
 import type {PlatformRole} from '../db/schema/users';
 import {AppError} from '../lib/errors';
-import {sha256Hex} from '../assets/asset-store';
+import {readVerifiedOfficialObject} from './official-media-storage';
 import {prepareOfficialMedia} from './official-media-preflight';
-import {OfficialAttachmentService,officialMediaEnabled,officialMediaQuota,officialReservedBytes,ownDraft,assertAuthor} from './official-media-attachments';
+import {OfficialAttachmentService,officialMediaEnabled,officialMediaPolicyVersion,officialMediaQuota,officialReservedBytes,ownDraft,assertAuthor} from './official-media-attachments';
 
 type State='VALIDATING'|'UPLOADED'|'PROCESSING'|'MODERATION_PENDING'|'READY'|'REJECTED'|'FAILED';
 type Job={id:string;revision_id:string;input_id:string;state:State;attempts:number;lease_id:string|null;lease_until:Date|null;uploaded_at:Date|null;attachment_id:string|null;error_code:string|null;cancelled_at:Date|null;author_user_id:string;content_digest:string;checksum:string;content_type:string;byte_size:number;handle:string;role:PlatformRole|null;duration_ms:number|null;output_size:number|null};
@@ -13,7 +13,7 @@ const absent=()=>new AppError('Not found.',404,'NOT_FOUND');
 const conflict=()=>new AppError('Remove the existing media or refresh the draft.',409,'MEDIA_ATTACHMENT_CONFLICT');
 const rawKey=(id:string)=>'official/input/'+id;
 /** Raw input storage requires a separately configured retention policy reference. No default policy or deletion period. */
-export const officialMediaJobsEnabled=(env:Bindings)=>officialMediaEnabled(env)&&!!env.OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?.trim();
+export const officialMediaJobsEnabled=(env:Bindings)=>officialMediaEnabled(env)&&!!officialMediaPolicyVersion(env)&&!!env.OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?.trim();
 
 const selectJob=sql`select j.*,m.author_user_id,m.content_digest,m.checksum,m.content_type,m.byte_size,p.handle,u.platform_role as role,
   a.duration_ms,a.byte_size as output_size
@@ -33,9 +33,9 @@ async function event(db:Db,job:Job,action:string,code?:string){
   await db.execute(sql`insert into audit_log(actor_user_id,action,entity_type,entity_id,metadata)
     values(${job.author_user_id}::uuid,${action},'network_official_media_job',${job.id}::uuid,${JSON.stringify({...(code?{code}:{}),attempt:job.attempts})}::jsonb)`);
 }
-async function enqueue(env:Bindings,id:string){
+async function enqueue(env:Bindings,id:string,delaySeconds?:number){
   // DB reservation exists before enqueue; a lost enqueue can be recovered from the author retry action.
-  await env.JOBS.send({type:'process_official_media',jobId:id});
+  await env.JOBS.send({type:'process_official_media',jobId:id},delaySeconds===undefined?undefined:{delaySeconds});
 }
 export class OfficialMediaJobService{
   constructor(private db:Database,private env:Bindings){}
@@ -131,24 +131,37 @@ export class OfficialMediaJobService{
     });
     if(!claimed)return;
     try{
-      const obj=await this.env.OFFICIAL_MEDIA_BUCKET!.get(rawKey(id));
-      if(!obj||obj.customMetadata?.sha256!==claimed.checksum||obj.httpMetadata?.contentType!==claimed.content_type)throw new AppError('Input storage unavailable.',503,'MEDIA_UNAVAILABLE');
-      const bytes=new Uint8Array(await obj.arrayBuffer());
-      if(bytes.byteLength!==claimed.byte_size||await sha256Hex(bytes)!==claimed.checksum)throw new AppError('Input integrity failed.',422,'MEDIA_PROCESSING_INVALID');
+      const bytes=await readVerifiedOfficialObject(this.env.OFFICIAL_MEDIA_BUCKET!,rawKey(id),{
+        checksum:claimed.checksum,contentType:claimed.content_type,byteSize:claimed.byte_size,
+      });
+      if(!bytes)throw new AppError('Input integrity or storage unavailable.',503,'MEDIA_UNAVAILABLE');
       await new OfficialAttachmentService(this.db,this.env).attach(claimed.handle,claimed.author_user_id,claimed.role!,new Request('https://official-media.internal/input',{method:'POST',body:bytes as unknown as BodyInit,headers:{'Content-Type':claimed.content_type}}),{id,leaseId});
     }catch(error){
-      const code=error instanceof AppError&&['MEDIA_SCREENING_NOT_PASSED','MEDIA_PROCESSING_INVALID','MEDIA_QUOTA_REACHED','MEDIA_UNAVAILABLE','MEDIA_PROCESSING_UNAVAILABLE','PLATFORM_PERMISSION_DENIED'].includes(error.code)?error.code:'MEDIA_PROCESSING_UNAVAILABLE';
+      const code=error instanceof AppError&&['MEDIA_SCREENING_NOT_PASSED','MEDIA_PROCESSING_INVALID','MEDIA_QUOTA_REACHED','MEDIA_UNAVAILABLE','MEDIA_PROCESSING_UNAVAILABLE','MEDIA_MODERATION_PENDING','PLATFORM_PERMISSION_DENIED'].includes(error.code)?error.code:'MEDIA_PROCESSING_UNAVAILABLE';
       const rejected=['MEDIA_SCREENING_NOT_PASSED','MEDIA_PROCESSING_INVALID'].includes(code);
-      await this.db.transaction(async tx=>{
+      const shouldPoll=await this.db.transaction(async tx=>{
         // A cancellation or changed post is terminal: never resurrect it.
         const j=await byId(tx,id);
-        if(!j||j.cancelled_at||j.lease_id!==leaseId)return;
+        if(!j||j.cancelled_at||j.lease_id!==leaseId)return false;
         await ownDraft(tx,j.handle,j.author_user_id,true);
         const current=await byId(tx,id);
-        if(!current||current.cancelled_at||current.lease_id!==leaseId)return;
-        await tx.execute(sql`update network_official_media_jobs set state=${rejected?'REJECTED':'FAILED'},error_code=${code},lease_id=null,lease_until=null,updated_at=now() where id=${id}::uuid`);
-        await event(tx,current,'network.official_media_failed',code);
+        if(!current||current.cancelled_at||current.lease_id!==leaseId)return false;
+        if(code==='MEDIA_MODERATION_PENDING'&&current.state==='MODERATION_PENDING'&&current.attempts<3){
+          // Retain the durable pending state and lease fence. The next delivery reclaims only
+          // after expiry; the provider must use the exact output hash/policy idempotency token.
+          await event(tx,current,'network.official_media_provider_pending',code);
+          return true;
+        }
+        const terminalCode=code==='MEDIA_MODERATION_PENDING'?'MEDIA_MODERATION_TIMEOUT':code;
+        await tx.execute(sql`update network_official_media_jobs set state=${rejected?'REJECTED':'FAILED'},error_code=${terminalCode},lease_id=null,lease_until=null,updated_at=now() where id=${id}::uuid`);
+        await event(tx,current,'network.official_media_failed',terminalCode);
+        return false;
       });
+      if(shouldPoll){
+        // Delay beyond the 180-second lease. Lost enqueue leaves a durable recoverable
+        // MODERATION_PENDING row; the author can retry after lease expiry.
+        try{await enqueue(this.env,id,180);}catch{/* no publication or premature approval */}
+      }
     }
   }
 }
