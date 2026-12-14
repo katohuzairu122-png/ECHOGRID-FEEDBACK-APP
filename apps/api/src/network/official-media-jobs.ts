@@ -3,9 +3,9 @@ import type {Database,Db} from '../db/client';
 import type {Bindings} from '../config/env';
 import type {PlatformRole} from '../db/schema/users';
 import {AppError} from '../lib/errors';
-import {sha256Hex} from '../assets/asset-store';
+import {readVerifiedOfficialObject} from './official-media-storage';
 import {prepareOfficialMedia} from './official-media-preflight';
-import {OfficialAttachmentService,officialMediaEnabled,officialMediaQuota,officialReservedBytes,ownDraft,assertAuthor} from './official-media-attachments';
+import {OfficialAttachmentService,officialMediaEnabled,officialMediaPolicyVersion,officialMediaQuota,officialReservedBytes,ownDraft,assertAuthor} from './official-media-attachments';
 
 type State='VALIDATING'|'UPLOADED'|'PROCESSING'|'MODERATION_PENDING'|'READY'|'REJECTED'|'FAILED';
 type Job={id:string;revision_id:string;input_id:string;state:State;attempts:number;lease_id:string|null;lease_until:Date|null;uploaded_at:Date|null;attachment_id:string|null;error_code:string|null;cancelled_at:Date|null;author_user_id:string;content_digest:string;checksum:string;content_type:string;byte_size:number;handle:string;role:PlatformRole|null;duration_ms:number|null;output_size:number|null};
@@ -13,7 +13,7 @@ const absent=()=>new AppError('Not found.',404,'NOT_FOUND');
 const conflict=()=>new AppError('Remove the existing media or refresh the draft.',409,'MEDIA_ATTACHMENT_CONFLICT');
 const rawKey=(id:string)=>'official/input/'+id;
 /** Raw input storage requires a separately configured retention policy reference. No default policy or deletion period. */
-export const officialMediaJobsEnabled=(env:Bindings)=>officialMediaEnabled(env)&&!!env.OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?.trim();
+export const officialMediaJobsEnabled=(env:Bindings)=>officialMediaEnabled(env)&&!!officialMediaPolicyVersion(env)&&!!env.OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?.trim();
 
 const selectJob=sql`select j.*,m.author_user_id,m.content_digest,m.checksum,m.content_type,m.byte_size,p.handle,u.platform_role as role,
   a.duration_ms,a.byte_size as output_size
@@ -131,10 +131,10 @@ export class OfficialMediaJobService{
     });
     if(!claimed)return;
     try{
-      const obj=await this.env.OFFICIAL_MEDIA_BUCKET!.get(rawKey(id));
-      if(!obj||obj.customMetadata?.sha256!==claimed.checksum||obj.httpMetadata?.contentType!==claimed.content_type)throw new AppError('Input storage unavailable.',503,'MEDIA_UNAVAILABLE');
-      const bytes=new Uint8Array(await obj.arrayBuffer());
-      if(bytes.byteLength!==claimed.byte_size||await sha256Hex(bytes)!==claimed.checksum)throw new AppError('Input integrity failed.',422,'MEDIA_PROCESSING_INVALID');
+      const bytes=await readVerifiedOfficialObject(this.env.OFFICIAL_MEDIA_BUCKET!,rawKey(id),{
+        checksum:claimed.checksum,contentType:claimed.content_type,byteSize:claimed.byte_size,
+      });
+      if(!bytes)throw new AppError('Input integrity or storage unavailable.',503,'MEDIA_UNAVAILABLE');
       await new OfficialAttachmentService(this.db,this.env).attach(claimed.handle,claimed.author_user_id,claimed.role!,new Request('https://official-media.internal/input',{method:'POST',body:bytes as unknown as BodyInit,headers:{'Content-Type':claimed.content_type}}),{id,leaseId});
     }catch(error){
       const code=error instanceof AppError&&['MEDIA_SCREENING_NOT_PASSED','MEDIA_PROCESSING_INVALID','MEDIA_QUOTA_REACHED','MEDIA_UNAVAILABLE','MEDIA_PROCESSING_UNAVAILABLE','PLATFORM_PERMISSION_DENIED'].includes(error.code)?error.code:'MEDIA_PROCESSING_UNAVAILABLE';

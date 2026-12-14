@@ -3,11 +3,11 @@ import type { Database, Db } from '../db/client';
 import type { Bindings } from '../config/env';
 import type { PlatformRole } from '../db/schema/users';
 import { resolveNetworkAuthority } from '../platform/network-authority';
-import { sha256Hex } from '../assets/asset-store';
 import { AppError } from '../lib/errors';
 import { prepareOfficialMedia } from './official-media-preflight';
 import { screenQuarantinedOfficialMedia } from './official-media-processing';
 import { officialMediaAdapters } from './official-media-provider';
+import { readVerifiedOfficialObject } from './official-media-storage';
 
 const missing = () => new AppError('Not found.', 404, 'NOT_FOUND');
 const conflict = () => new AppError('Remove the existing attachment or refresh the draft.', 409, 'MEDIA_ATTACHMENT_CONFLICT');
@@ -17,6 +17,10 @@ type Attachment = { id: string; content_type: string; checksum: string; byte_siz
 export function officialMediaQuota(env: Bindings): number | null {
   const n = Number(env.OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES);
   return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+export function officialMediaPolicyVersion(env: Bindings): string | null {
+  const value = env.OFFICIAL_MEDIA_MODERATION_POLICY_VERSION;
+  return value && value === value.trim() && value.length <= 128 ? value : null;
 }
 export function officialMediaEnabled(env: Bindings): boolean {
   return env.NETWORK_OFFICIAL_ATTACHMENTS_ENABLED === 'true' && !!env.OFFICIAL_MEDIA_BUCKET &&
@@ -60,14 +64,14 @@ export class OfficialAttachmentService {
     return a ? dto(a) : null;
   }
   async attach(handle: string, actor: string, role: PlatformRole, request: Request, job?:OfficialProcessingLease) {
-    if (!officialMediaEnabled(this.env)) throw unavailable();
+    if (!officialMediaEnabled(this.env) || !officialMediaPolicyVersion(this.env)) throw unavailable();
     const quota = officialMediaQuota(this.env)!;
     const draft = await ownDraft(this.db, handle, actor, false);
     await assertMediaLease(this.db,draft.revision_id,job);
     if (await selected(this.db, draft.revision_id)) throw conflict();
     const { bytes, verdict } = await prepareOfficialMedia(request);
     const scope = { revisionId: draft.revision_id, authorUserId: actor, contentDigest: draft.content_digest };
-    const { processor, moderator } = officialMediaAdapters(this.env.OFFICIAL_MEDIA_PROCESSOR!);
+    const { processor, moderator } = officialMediaAdapters(this.env.OFFICIAL_MEDIA_PROCESSOR!, officialMediaPolicyVersion(this.env)!);
     const screened = await screenQuarantinedOfficialMedia(scope, {
       bytes, checksum: verdict.sha256, contentType: verdict.contentType, byteSize: bytes.byteLength, readyForPublication: false,
     }, processor, moderator, job ? async () => {
@@ -138,14 +142,18 @@ export async function readOfficialAttachment(db: Database, env: Bindings, id: st
     ? sql`p.state='published' and p.expires_at>now() and p.live_revision_id=r.id and r.status='approved'`
     : audience === 'moderator' ? sql`r.status='submitted' and p.state in ('unpublished','published')`
       : sql`r.status='draft' and p.author_user_id=${audience.author}::uuid and p.state in ('unpublished','published')`;
-  const a = (await db.execute(sql`select a.id,a.content_type,a.checksum,a.byte_size,a.duration_ms,a.stored_at
+  const query = sql`select a.id,a.content_type,a.checksum,a.byte_size,a.duration_ms,a.stored_at
     from network_official_attachments a join network_post_revisions r on r.id=a.revision_id
     join network_posts p on p.id=r.post_id join network_official_media m on m.id=a.input_id and m.content_digest=r.content_digest
-    where a.id=${id}::uuid and a.detached_at is null and a.stored_at is not null and p.content_class='official' and ${visibility}`)).rows[0] as Attachment | undefined;
+    where a.id=${id}::uuid and a.detached_at is null and a.stored_at is not null and p.content_class='official' and ${visibility}`;
+  const a = (await db.execute(query)).rows[0] as Attachment | undefined;
   if (!a) throw missing();
-  const object = await env.OFFICIAL_MEDIA_BUCKET!.get(objectKey(a.id));
-  if (!object || object.customMetadata?.sha256 !== a.checksum || object.httpMetadata?.contentType !== a.content_type) throw missing();
-  const bytes = new Uint8Array(await object.arrayBuffer());
-  if (bytes.byteLength !== a.byte_size || await sha256Hex(bytes) !== a.checksum) throw missing();
+  const bytes = await readVerifiedOfficialObject(env.OFFICIAL_MEDIA_BUCKET!, objectKey(a.id), {
+    checksum:a.checksum,contentType:a.content_type,byteSize:a.byte_size,
+  });
+  if (!bytes) throw missing();
+  // Re-check the authoritative visibility after the external storage operation. A concurrent
+  // suspension, withdrawal, replacement or expiry must not release the previously fetched bytes.
+  if (!(await db.execute(query)).rows.length) throw missing();
   return { bytes, contentType: a.content_type };
 }
