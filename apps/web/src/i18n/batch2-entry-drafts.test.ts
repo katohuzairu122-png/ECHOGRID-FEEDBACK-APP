@@ -16,10 +16,11 @@ describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
     expect(out).toMatch(/12 draft locales: 3526\/\d+ source keys each; 42312 checked strings\. No locale activated\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
-      expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
-      expect(localeSchema.safeParse(code).success).toBe(false);
-      expect(resolveSupportedLocale(code)).toBe('en');
-      expect(searchSupportedLocales(code)).not.toContain(code);
+      const active = LOCALE_REGISTRY[code].available;
+      expect(LOCALE_REGISTRY[code].readiness).toBe(active ? 'approved' : 'translation-in-development');
+      expect(localeSchema.safeParse(code).success).toBe(active);
+      expect(resolveSupportedLocale(code)).toBe(active ? code : 'en');
+      expect(searchSupportedLocales(code).includes(code)).toBe(active);
       expect(existsSync(resolve(__dirname, '../../messages', code))).toBe(false);
     }
   });

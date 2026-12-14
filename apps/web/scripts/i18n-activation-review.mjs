@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, getReviewedLocaleRevision } from '../../../packages/shared-types/src/locale-registry.ts';
-import { composeDraftMessages } from '../src/i18n/draft-messages.ts';
+import { composeDraftMessages, isProtectedDraftCopy } from '../src/i18n/draft-messages.ts';
 
 const web = fileURLToPath(new URL('../', import.meta.url));
 const sourcePaths = readdirSync(resolve(web, 'messages/en')).filter(name => name.endsWith('.json')).sort().map(name => 'messages/en/' + name);
@@ -34,16 +34,19 @@ for (const locale of BATCH_2_DRAFT_LOCALES) {
   const rows = leaves(english).map(([key, source]) => {
     if (!rendered.has(key)) throw Error('Missing composed key: ' + key);
     const translation = rendered.get(key);
-    return { key, source, rendered: translation, equalsEnglish: source === translation };
+    const category = isProtectedDraftCopy(key) ? 'governing-fallback' : source === translation ? 'unchanged-review-required' : 'translated-review-required';
+    return { key, source, rendered: translation, equalsEnglish: source === translation, category };
   });
   if (rows.length !== rendered.size) throw Error('Unexpected composed keys: ' + locale);
   const info = { locale, language: LOCALE_REGISTRY[locale].englishName, direction: LOCALE_REGISTRY[locale].direction,
     commit, revision, catalogueKeys: rows.length, equalToEnglish: rows.filter(row => row.equalsEnglish).length,
+    governingFallbacks: rows.filter(row => row.category === 'governing-fallback').length,
+    unchangedReviewRequired: rows.filter(row => row.category === 'unchanged-review-required').length,
     active: LOCALE_REGISTRY[locale].available, recordedReviewRevision: getReviewedLocaleRevision(locale),
     linguisticReview: 'not established by this packet', scope: 'catalogued rendered interface only; includes unchanged English copy; excludes hard-coded prose, legal documents and original content' };
   if (info.active && info.recordedReviewRevision !== revision) throw Error('Active locale revision mismatch: ' + locale);
   writeFileSync(resolve(output, locale + '.json'), JSON.stringify({ ...info, reviewer: null, reviewDate: null, reviewDecision: null, reviewEvidence: null, rows }, null, 2) + '\n', { flag: 'wx' });
   summary.push(info);
-  console.log('I18N_REVIEW ' + locale + ' ' + revision + ' keys=' + info.catalogueKeys + ' equalEnglish=' + info.equalToEnglish);
+  console.log('I18N_REVIEW ' + locale + ' ' + revision + ' keys=' + info.catalogueKeys + ' equalEnglish=' + info.equalToEnglish + ' governing=' + info.governingFallbacks + ' unchangedReview=' + info.unchangedReviewRequired);
 }
 writeFileSync(resolve(output, 'manifest.json'), JSON.stringify({ commit, scope: 'offline review candidates; no activation or certification', locales: summary }, null, 2) + '\n', { flag: 'wx' });

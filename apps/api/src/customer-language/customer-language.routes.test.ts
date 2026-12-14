@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import { signCustomerAccessToken } from '../customer-auth/customer-jwt';
 
@@ -65,7 +66,18 @@ describe('customer language preference routes', () => {
     expect(mocks.setPreferredLocale).toHaveBeenCalledWith(customerId, 'ar');
   });
 
-  it.each([{ locale: 'de' }, { locale: '' }, {}, { locale: null }])('rejects invalid body %j', async (body) => {
+  it.each(BATCH_2_DRAFT_LOCALES)('enforces release eligibility for authenticated %s writes', async locale => {
+    const res = await call('PUT', { locale });
+    if (LOCALE_REGISTRY[locale].available) {
+      expect(res.status).toBe(200);
+      expect(mocks.setPreferredLocale).toHaveBeenCalledWith(customerId, locale);
+    } else {
+      expect(res.status).toBe(400);
+      expect(mocks.setPreferredLocale).not.toHaveBeenCalled();
+    }
+  });
+
+  it.each([{ locale: 'ja' }, { locale: '' }, {}, { locale: null }])('rejects invalid body %j', async (body) => {
     const res = await call('PUT', body);
     expect(res.status).toBe(400);
     expect(mocks.setPreferredLocale).not.toHaveBeenCalled();

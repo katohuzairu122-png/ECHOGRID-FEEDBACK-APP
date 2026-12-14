@@ -60,6 +60,6 @@ describe('loadMessages', () => {
   });
 });
 
-it.each(['ur', 'zh-Hans', '../ar', '__proto__'])('loads the English bundle for unavailable or invalid locale %s', async (locale) => {
+it.each(['ja', 'tl', '../ar', '__proto__'])('loads the English bundle for unavailable or invalid locale %s', async (locale) => {
   expect(await loadMessages(locale)).toEqual(await loadMessages('en'));
 });

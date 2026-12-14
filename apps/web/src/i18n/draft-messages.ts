@@ -18,6 +18,11 @@ function isGoverningCopy(path: string): boolean {
   return /(?:^|\.)(?:\w*(?:legal|consent|terms|privacy|disclosure|responsibility)\w*|accountDeletion|selfService|leavePrompt)(?:\.|$)/i.test(path);
 }
 
+/** Shared by the composition and offline audit; does not authorize new legal translations. */
+export function isProtectedDraftCopy(path: string): boolean {
+  return isGoverningCopy(path) && !OPERATIONAL_LEGAL_LABELS.has(path);
+}
+
 /**
  * Overlay only declared English leaves. The independently owned shard uses
  * flat paths, the canonical shard uses nested paths. No translations or
@@ -26,7 +31,7 @@ function isGoverningCopy(path: string): boolean {
 export function composeDraftMessages(english: Messages, canonical: Messages, independent: Record<string, string>): Messages {
   function walk(value: unknown, local: unknown, path: string): unknown {
     if (typeof value === 'string') {
-      if (isGoverningCopy(path) && !OPERATIONAL_LEGAL_LABELS.has(path)) return value;
+      if (isProtectedDraftCopy(path)) return value;
       if (typeof local === 'string') return local;
       return Object.hasOwn(independent, path) && typeof independent[path] === 'string' ? independent[path] : value;
     }

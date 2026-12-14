@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
+import { loadMessages } from './load-messages';
+import { isProtectedDraftCopy } from './draft-messages';
+import { EXISTING_UI_LOCALES, BATCH_2_DRAFT_LOCALES } from '@echo-grid-feedback/shared-types';
 
 /**
  * CCP-FINAL-07 (CONT-22): every message file exists in all four locales with the same keys, and each message keeps the same ICU arguments ({name}, plural
@@ -9,7 +11,7 @@ import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
  */
 const root = join(__dirname, '../../messages');
 // I18N-D01: derived from the published contract, so a language added to SUPPORTED_LOCALES is held to full parity automatically.
-const LOCALES = SUPPORTED_LOCALES;
+const LOCALES = EXISTING_UI_LOCALES;
 type Tree = { [k: string]: string | Tree };
 
 function leaves(value: unknown, path: string[] = []): Array<[string, string]> {
@@ -66,5 +68,23 @@ describe('icuArgs', () => {
     expect(icuArgs('{count, plural, one {# visit} other {# visits}}')).toEqual(['count']);
     expect(icuArgs('{n, plural, one {{x} item} other {# items}} for {who}')).toEqual(['n', 'who']);
     expect(icuArgs('No arguments')).toEqual([]);
+  });
+});
+
+// Priority languages are composed from two shards, not standalone messages directories.
+// Check the actual rendering input even before a release is approved.
+describe('priority composed interface parity', () => {
+  it.each(BATCH_2_DRAFT_LOCALES)('%s preserves the complete key set, arguments and protected copy', async locale => {
+    const reference = new Map(leaves(await loadMessages('en')));
+    const candidate = new Map(leaves(await loadMessages(locale, true)));
+    expect([...candidate.keys()].sort()).toEqual([...reference.keys()].sort());
+    const bad = [...reference].flatMap(([key, source]) => {
+      const translated = candidate.get(key);
+      if (translated === undefined || !translated.trim()) return [key + ':missing'];
+      if (isProtectedDraftCopy(key) && translated !== source) return [key + ':protected'];
+      if (icuArgs(source).join() !== icuArgs(translated).join()) return [key + ':arguments'];
+      return [];
+    });
+    expect(bad.slice(0, 30)).toEqual([]);
   });
 });
