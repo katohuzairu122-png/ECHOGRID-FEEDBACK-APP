@@ -16,7 +16,7 @@ export interface PostFormState {
   ok?: boolean;
   /** One of the keys under `businessCommunity.posts.errors`. */
   error?: 'closed' | 'forbidden' | 'invalid' | 'link' | 'conflict' | 'cap' | 'profile' | 'inactive' | 'image' | 'imageUnavailable' | 'failed'
-    | 'correction' | 'unavailable';
+    | 'correction' | 'unavailable' | 'editClosed';
   handle?: string;
   /** What the server did with a submission (COMMUNITY-SCREEN-WEB-01). Absent unless a post was submitted. The server's answer, never computed here. */
   outcome?: PublicationView | undefined;
@@ -74,6 +74,7 @@ export async function loadPostImageLibraryAction(): Promise<PostImageLibrary> {
 
 function errorKey(error: unknown): NonNullable<PostFormState['error']> {
   if (!(error instanceof ApiError)) return 'failed';
+  if (error.code === 'NETWORK_EDIT_WINDOW_CLOSED') return 'editClosed';
   if (error.code === 'NETWORK_CORRECTION_REQUIRED') return 'correction';
   if (error.code === 'NETWORK_BUSINESS_INACTIVE') return 'inactive';
   if (error.code === 'NETWORK_IMAGE_INVALID' || error.code === 'ASSET_INVALID' || error.code === 'ASSET_TOO_LARGE') return 'image';
@@ -128,7 +129,7 @@ export async function savePostAction(_prev: PostFormState, formData: FormData): 
   }
 }
 
-async function simple(action: 'submit' | 'archive', formData: FormData): Promise<PostFormState> {
+async function simple(action: 'submit' | 'archive' | 'restore', formData: FormData): Promise<PostFormState> {
   const business = await getActiveBusiness();
   if (!business) return { error: 'failed' };
   const handle = String(formData.get('handle') ?? '');
@@ -148,6 +149,10 @@ export async function submitPostAction(_prev: PostFormState, formData: FormData)
 
 export async function archivePostAction(_prev: PostFormState, formData: FormData): Promise<PostFormState> {
   return simple('archive', formData);
+}
+
+export async function restorePostAction(_prev: PostFormState, formData: FormData): Promise<PostFormState> {
+  return simple('restore', formData);
 }
 
 export interface ScreeningPreviewInput { title?: string | undefined; body: string; linkUrl: string; contentLocale: string; imageAssetId: string | null }

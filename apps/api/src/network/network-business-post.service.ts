@@ -1,12 +1,13 @@
 import { publishedLogoAssetIdSql, verifiedBusinessSql, type BusinessIdentity } from './network-business-identity';
 import { and, desc, eq, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
-import { networkPosts, networkPostRevisions } from '../db/schema/network-posts';
+import { networkPosts, networkPostRevisions, NETWORK_DEFAULT_EXPIRY_DAYS } from '../db/schema/network-posts';
 import { businessPublicProfiles } from '../db/schema/business-profiles';
 import { businesses } from '../db/schema/businesses';
 import { businessAssets } from '../db/schema/business-assets';
 import { AppError } from '../lib/errors';
 import { CommunityPublicationService } from './community-publication.service';
+import { assertEditWindowOpen, editWindowFor } from './network-edit-window';
 import { newProfileHandle } from '../business-profile/profile-handle';
 import {
   computeContentDigest, newNetworkHandle, normalizeBusinessContent, NetworkContentError, type NetworkContentInput,
@@ -29,7 +30,7 @@ export { BUSINESS_POST_CATEGORIES } from '@echo-grid-feedback/shared-types';
 
 export type BusinessPostView = {
   handle: string;
-  state: 'unpublished' | 'published' | 'suspended' | 'withdrawn';
+  state: 'unpublished' | 'published' | 'suspended' | 'withdrawn' | 'archived';
   /** The customer-visible lifecycle in one word: draft, awaiting_review, changes_rejected, live, suspended or archived. */
   stage: 'draft' | 'awaiting_review' | 'rejected' | 'live' | 'suspended' | 'archived';
   latestRevisionNo: number;
@@ -44,7 +45,16 @@ export type BusinessPostView = {
   contentLocale: string;
   /** The attached image (a registry asset id), or null. Bytes are served by the dedicated image routes, never by this id alone. */
   imageAssetId: string | null;
+  /** The ORIGINAL publication time (set once; an edit, re-approval, archive or restore never moves it), or null when never published. */
   publishedAt: string | null;
+  /** OPS-COR-01B: original publication + 24 hours, or null for a post that was never published. Display only; the server re-checks on every change. */
+  editableUntil: string | null;
+  /** Whole seconds of editing time left at the moment of this response (0 when closed). */
+  editRemainingSeconds: number;
+  /** True when an edit would be accepted right now. */
+  editable: boolean;
+  canArchive: boolean;
+  canRestore: boolean;
   expiresAt: string | null;
   createdAt: string;
   /**
@@ -197,6 +207,7 @@ export class NetworkBusinessPostService {
     await this.db.transaction(async (tx) => {
       const post = await this.lockOwn(tx, businessId, handle);
       if (post.state === 'withdrawn') throw conflict('An archived post cannot be edited.');
+      await assertEditWindowOpen(tx, post.id);
       await this.assertImage(tx, businessId, content.imageAssetId ?? null);
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');
@@ -254,6 +265,7 @@ export class NetworkBusinessPostService {
     await this.db.transaction(async (tx) => {
       const post = await this.lockOwn(tx, businessId, handle);
       if (post.state === 'withdrawn') throw conflict('An archived post cannot be submitted.');
+      await assertEditWindowOpen(tx, post.id);
       const requirements = await this.readEligibility(tx, businessId);
       if (!requirements.businessActive) {
         throw conflict('Your business is not active, so posts cannot be submitted.', 'NETWORK_BUSINESS_INACTIVE');
@@ -279,17 +291,51 @@ export class NetworkBusinessPostService {
     return this.get(businessId, handle);
   }
 
-  /** Archive (terminal): ends the post for good. It leaves the feed at once; every revision and audit record stays. */
+  /**
+   * OPS-COR-01B. Archiving is NOT deletion. A published post leaves the feed at once and moves to the Archived section; its revisions, engagement
+   * records and original publication time stay, and it can be restored (see `restore`). A never-published draft is discarded (`withdrawn`, as before).
+   * A suspended post is a moderation matter and cannot be archived by its publisher. Archiving is allowed at any time; it is editing that expires.
+   */
   async archive(businessId: string, handle: string): Promise<BusinessPostView> {
     await this.db.transaction(async (tx) => {
       const post = await this.lockOwn(tx, businessId, handle);
-      if (post.state === 'withdrawn') return;
-      await tx.update(networkPosts).set({ state: 'withdrawn', pinned: false, stateChangedAt: sql`now()` }).where(eq(networkPosts.id, post.id));
+      if (post.state === 'withdrawn' || post.state === 'archived') return;
+      if (post.state === 'suspended') throw conflict('A suspended post is held by moderation and cannot be archived.', 'NETWORK_POST_SUSPENDED');
+      const next = post.state === 'published' ? 'archived' : 'withdrawn';
+      await tx.update(networkPosts).set({ state: next, pinned: false, stateChangedAt: sql`now()` }).where(eq(networkPosts.id, post.id));
     });
     return this.get(businessId, handle);
   }
 
-  /** The internal id, used ONLY for the audit row (never returned to a client). Refuses another business's post with the same generic not-found. */
+  /** Returns an archived post to the feed with a fresh expiry. The business and its public profile must still be eligible; the original publication time is untouched. */
+  async restore(businessId: string, handle: string): Promise<BusinessPostView> {
+    await this.db.transaction(async (tx) => {
+      const post = await this.lockOwn(tx, businessId, handle);
+      if (post.state === 'published') return;
+      if (post.state !== 'archived') throw conflict('Only an archived post can be restored.', 'NETWORK_STATE_CONFLICT');
+      const requirements = await this.readEligibility(tx, businessId);
+      if (!requirements.businessActive) throw conflict('Your business is not active, so posts cannot be restored.', 'NETWORK_BUSINESS_INACTIVE');
+      if (!requirements.profilePublished) {
+        throw new AppError('Your business profile must be published before a post can be restored.', 409, 'NETWORK_PROFILE_NOT_PUBLISHED', { publicationState: requirements.publicationState });
+      }
+      const days = this.directPublication.expiryDays ?? NETWORK_DEFAULT_EXPIRY_DAYS;
+      await tx.update(networkPosts).set({ state: 'published', stateChangedAt: sql`now()`, expiresAt: sql`now() + make_interval(days => ${days})` }).where(eq(networkPosts.id, post.id));
+    });
+    return this.get(businessId, handle);
+  }
+
+  /** The post's full revision history for its owner (read-only, newest first). Platform audit reads the same rows through moderation history. */
+  async revisions(businessId: string, handle: string) {
+    const post = await this.db.select({ id: networkPosts.id }).from(networkPosts)
+      .where(and(eq(networkPosts.handle, handle), eq(networkPosts.businessId, businessId), eq(networkPosts.contentClass, 'business')));
+    if (!post[0]) throw notFound();
+    const rows = await this.db.select().from(networkPostRevisions).where(eq(networkPostRevisions.postId, post[0].id)).orderBy(desc(networkPostRevisions.revisionNo));
+    return rows.map((r) => ({
+      revisionNo: r.revisionNo, status: r.status, title: r.title, body: r.body, contentLocale: r.contentLocale, contentDigest: r.contentDigest,
+      createdAt: r.createdAt.toISOString(), submittedAt: r.submittedAt?.toISOString() ?? null, decidedAt: r.decidedAt?.toISOString() ?? null, decisionBasis: r.decisionBasis,
+    }));
+  }
+
   async idOf(businessId: string, handle: string): Promise<string> {
     const [row] = await this.db.select({ id: networkPosts.id }).from(networkPosts)
       .where(and(eq(networkPosts.handle, handle), eq(networkPosts.businessId, businessId), eq(networkPosts.contentClass, 'business')));
@@ -326,7 +372,7 @@ function toView(row: Record<string, unknown>, publication: BusinessPostView['pub
   const state = row.state as BusinessPostView['state'];
   const latestStatus = row.status as BusinessPostView['latestStatus'];
   const stage: BusinessPostView['stage'] =
-    state === 'withdrawn' ? 'archived'
+    state === 'withdrawn' || state === 'archived' ? 'archived'
     : state === 'suspended' ? 'suspended'
     : state === 'published' && latestStatus !== 'submitted' && latestStatus !== 'draft' ? 'live'
     : latestStatus === 'submitted' ? 'awaiting_review'
@@ -334,11 +380,15 @@ function toView(row: Record<string, unknown>, publication: BusinessPostView['pub
     : state === 'published' ? 'live'
     : 'draft';
   const iso = (v: unknown) => (v instanceof Date ? v.toISOString() : typeof v === 'string' ? new Date(v).toISOString() : null);
+  const windowState = editWindowFor(iso(row.published_at));
   return {
     handle: String(row.handle), state, stage, latestRevisionNo: Number(row.revision_no), latestStatus,
     reasonCode: latestStatus === 'rejected' ? (row.reason_code as string | null) : null,
     title: (row.title as string | null) ?? null, category: (row.category as string | null) ?? null,
     body: String(row.body), linkUrl: (row.link_url as string | null) ?? null, contentLocale: String(row.content_locale), imageAssetId: (row.image_asset_id as string | null) ?? null,
-    publishedAt: iso(row.published_at), expiresAt: iso(row.expires_at), createdAt: iso(row.created_at)!, publication,
+    publishedAt: iso(row.published_at), editableUntil: windowState.editableUntil, editRemainingSeconds: windowState.remainingSeconds,
+    editable: windowState.open && state !== 'withdrawn' && state !== 'suspended' && latestStatus !== 'submitted',
+    canArchive: state === 'published', canRestore: state === 'archived',
+    expiresAt: iso(row.expires_at), createdAt: iso(row.created_at)!, publication,
   };
 }

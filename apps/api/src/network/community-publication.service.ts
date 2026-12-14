@@ -150,7 +150,7 @@ export class CommunityPublicationService {
     await this.db.update(networkPostRevisions).set({ status: 'approved', decidedAt: sql`now()`, decidedBy: null, decisionBasis: 'direct_publication', publicationDecisionId: inserted.id })
       .where(eq(networkPostRevisions.id, revision.id));
     await this.db.update(networkPosts).set({
-      state: 'published', liveRevisionId: revision.id, publishedAt: sql`now()`,
+      state: post.state === 'archived' ? 'archived' : 'published', liveRevisionId: revision.id, publishedAt: sql`coalesce(${networkPosts.publishedAt}, now())`,
       expiresAt: sql`now() + make_interval(days => ${this.options.expiryDays ?? 30})`, stateChangedAt: sql`now()`, pinned: false,
     }).where(eq(networkPosts.id, post.id));
     return { kind: 'published', decisionId: inserted.id };

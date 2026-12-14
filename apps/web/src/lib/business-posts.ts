@@ -26,6 +26,12 @@ export interface BusinessPost {
   imageAssetId: string | null;
   publishedAt: string | null;
   createdAt: string;
+  /** OPS-COR-01B: the 24-hour editing period, always computed by the server from the ORIGINAL publication time. */
+  editableUntil: string | null;
+  editRemainingSeconds: number;
+  editable: boolean;
+  canArchive: boolean;
+  canRestore: boolean;
   /** The server's publication decision (codes only), or null when none was recorded or the API predates it. */
   publication: PostPublication | null;
 }
@@ -51,7 +57,15 @@ export function parseBusinessPost(value: unknown): BusinessPost | null {
   if (image !== null && (!str(image) || !UUID.test(image))) return null;
   if (v.reasonCode !== null && !str(v.reasonCode)) return null;
   if (v.publishedAt !== null && !str(v.publishedAt)) return null;
+  // Older API responses carry no lifecycle fields: fall back to what the stage allows, never to "unlimited editing time".
+  const until = v.editableUntil ?? null;
+  if (until !== null && !str(until)) return null;
+  const remaining = typeof v.editRemainingSeconds === 'number' && Number.isFinite(v.editRemainingSeconds) ? Math.max(0, Math.floor(v.editRemainingSeconds)) : 0;
   return {
+    editableUntil: until as string | null, editRemainingSeconds: remaining,
+    editable: typeof v.editable === 'boolean' ? v.editable : v.stage === 'draft' || v.stage === 'rejected',
+    canArchive: typeof v.canArchive === 'boolean' ? v.canArchive : v.stage === 'live',
+    canRestore: typeof v.canRestore === 'boolean' ? v.canRestore : false,
     handle: v.handle, stage: v.stage as PostStage, latestRevisionNo: v.latestRevisionNo, reasonCode: v.reasonCode as string | null, title: title as string | null, category: category as string | null,
     body: v.body, linkUrl: v.linkUrl as string | null, contentLocale: v.contentLocale, imageAssetId: image as string | null, publishedAt: v.publishedAt as string | null, createdAt: v.createdAt,
     publication: parsePublication(v.publication),

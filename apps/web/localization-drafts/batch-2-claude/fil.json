@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "Dahilan ng pasya (makikita ng negosyo)",
   "platform.communityModeration.recordDecision": "Itala ang pasya",
   "platform.communityModeration.rescreenPolicy": "Suriin muli ayon sa kasalukuyang patakaran",
-  "platform.communityModeration.confirmViolation": "Kumpirmahin ang paglabag at alisin"
+  "platform.communityModeration.confirmViolation": "Kumpirmahin ang paglabag at alisin",
+  "dashboard.communityPosts.groupPublished": "Nai-publish",
+  "dashboard.communityPosts.restore": "Ibalik",
+  "dashboard.communityPosts.editClosed": "Tapos na ang 24-oras na panahon ng pag-edit ng post na ito, kaya hindi na ito mababago.",
+  "dashboard.communityPosts.editClosedNote": "Tapos na ang 24-oras na panahon ng pag-edit. Hindi na ma-e-edit ang post na ito.",
+  "dashboard.communityPosts.editRemaining": "Magsasara ang pag-edit sa loob ng {hours}o {minutes}m (24 oras pagkatapos ng unang pag-publish)."
 }

@@ -10,6 +10,7 @@ import {
 } from '../db/schema/network-posts';
 import { AppError } from '../lib/errors';
 import { CommunityScreeningService } from './community-screening.service';
+import { assertEditWindowOpen } from './network-edit-window';
 import { computeContentDigest, normalizeOfficialContent, NetworkContentError, type NetworkContentInput } from './network-post';
 
 type Queryable = Pick<Database, 'execute'>;
@@ -83,6 +84,7 @@ export class NetworkOfficialPublishingService {
       const [post] = await tx.select().from(networkPosts).where(eq(networkPosts.id, found.id)).for('update');
       if (!post || post.contentClass !== 'official' || post.authorUserId !== actorId) throw notFound();
       if (!['unpublished', 'published'].includes(post.state)) throw new AppError('This post cannot be published from its current state.', 409, 'NETWORK_STATE_CONFLICT');
+      await assertEditWindowOpen(tx, post.id);
 
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');

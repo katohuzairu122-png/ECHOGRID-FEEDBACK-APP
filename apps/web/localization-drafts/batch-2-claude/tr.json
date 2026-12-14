@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "Kararın gerekçesi (işletmeye gösterilir)",
   "platform.communityModeration.recordDecision": "Kararı kaydet",
   "platform.communityModeration.rescreenPolicy": "Geçerli politikaya göre yeniden incele",
-  "platform.communityModeration.confirmViolation": "İhlali doğrula ve kaldır"
+  "platform.communityModeration.confirmViolation": "İhlali doğrula ve kaldır",
+  "dashboard.communityPosts.groupPublished": "Yayımlandı",
+  "dashboard.communityPosts.restore": "Geri yükle",
+  "dashboard.communityPosts.editClosed": "Bu gönderinin 24 saatlik düzenleme süresi sona erdi, bu nedenle artık değiştirilemez.",
+  "dashboard.communityPosts.editClosedNote": "24 saatlik düzenleme süresi sona erdi. Bu gönderi artık düzenlenemez.",
+  "dashboard.communityPosts.editRemaining": "Düzenleme {hours} sa {minutes} dk içinde kapanır (ilk yayından 24 saat sonra)."
 }

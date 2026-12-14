@@ -240,6 +240,17 @@ networkBusinessPostRoutes.post('/:handle/submit', async (c) => {
   });
 });
 
+networkBusinessPostRoutes.post('/:handle/restore', async (c) => {
+  writable(c);
+  return withService(c, async (service) => {
+    const handle = handleParam(c);
+    const post = await service.restore(c.get('businessId'), handle);
+    await audit(c, service, 'network.business_post_restored', handle);
+    return ok(c, post);
+  });
+});
+networkBusinessPostRoutes.get('/:handle/revisions', (c) =>
+  withService(c, async (service) => ok(c, await service.revisions(c.get('businessId'), handleParam(c)))));
 networkBusinessPostRoutes.post('/:handle/archive', async (c) => {
   writable(c);
   return withService(c, async (service) => {
