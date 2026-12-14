@@ -1,0 +1,72 @@
+{
+  "dashboard.communityPosts.groupPublished": [
+    "प्रकाशित",
+    "شائع شدہ",
+    "Nai-publish",
+    "প্রকাশিত",
+    "Imechapishwa",
+    "Kifulumiziddwa",
+    "Yayımlandı",
+    "Veröffentlicht",
+    "Publicadas",
+    "Опубликованные",
+    "Dipublikasikan",
+    "已发布"
+  ],
+  "dashboard.communityPosts.restore": [
+    "पुनर्स्थापित करें",
+    "بحال کریں",
+    "Ibalik",
+    "পুনরুদ্ধার করুন",
+    "Rejesha",
+    "Azzaawo",
+    "Geri yükle",
+    "Wiederherstellen",
+    "Restaurar",
+    "Восстановить",
+    "Pulihkan",
+    "恢复"
+  ],
+  "dashboard.communityPosts.editClosed": [
+    "इस पोस्ट की 24 घंटे की संपादन अवधि समाप्त हो चुकी है, इसलिए इसे अब बदला नहीं जा सकता।",
+    "اس پوسٹ کی 24 گھنٹے کی ترمیم کی مدت ختم ہو چکی ہے، اس لیے اب اسے تبدیل نہیں کیا جا سکتا۔",
+    "Tapos na ang 24-oras na panahon ng pag-edit ng post na ito, kaya hindi na ito mababago.",
+    "এই পোস্টের 24 ঘণ্টার সম্পাদনার সময় শেষ হয়েছে, তাই এটি আর পরিবর্তন করা যাবে না।",
+    "Muda wa saa 24 wa kuhariri chapisho hili umeisha, kwa hiyo haliwezi kubadilishwa tena.",
+    "Obudde bw'okukyusa bwa ssaawa 24 ku post eno buyise, kale tekyyinza kukyusibwa nate.",
+    "Bu gönderinin 24 saatlik düzenleme süresi sona erdi, bu nedenle artık değiştirilemez.",
+    "Der 24-stündige Bearbeitungszeitraum für diesen Beitrag ist abgelaufen, er kann daher nicht mehr geändert werden.",
+    "O período de edição de 24 horas desta publicação terminou, por isso ela não pode mais ser alterada.",
+    "24-часовой период редактирования этой публикации закончился, поэтому её больше нельзя изменить.",
+    "Masa penyuntingan 24 jam untuk kiriman ini telah berakhir, sehingga tidak dapat diubah lagi.",
+    "此帖子的 24 小时编辑期已结束，因此无法再更改。"
+  ],
+  "dashboard.communityPosts.editClosedNote": [
+    "24 घंटे की संपादन अवधि समाप्त हो चुकी है। इस पोस्ट को अब संपादित नहीं किया जा सकता।",
+    "24 گھنٹے کی ترمیم کی مدت ختم ہو چکی ہے۔ اس پوسٹ میں اب ترمیم نہیں کی جا سکتی۔",
+    "Tapos na ang 24-oras na panahon ng pag-edit. Hindi na ma-e-edit ang post na ito.",
+    "24 ঘণ্টার সম্পাদনার সময় শেষ হয়েছে। এই পোস্টটি আর সম্পাদনা করা যাবে না।",
+    "Muda wa saa 24 wa kuhariri umeisha. Chapisho hili haliwezi kuhaririwa tena.",
+    "Obudde bw'okukyusa bwa ssaawa 24 buyise. Post eno tekyyinza kukyusibwa nate.",
+    "24 saatlik düzenleme süresi sona erdi. Bu gönderi artık düzenlenemez.",
+    "Der 24-stündige Bearbeitungszeitraum ist abgelaufen. Dieser Beitrag kann nicht mehr bearbeitet werden.",
+    "O período de edição de 24 horas terminou. Esta publicação não pode mais ser editada.",
+    "24-часовой период редактирования закончился. Эту публикацию больше нельзя редактировать.",
+    "Masa penyuntingan 24 jam telah berakhir. Kiriman ini tidak dapat disunting lagi.",
+    "24 小时编辑期已结束。此帖子无法再编辑。"
+  ],
+  "dashboard.communityPosts.editRemaining": [
+    "संपादन {hours} घं {minutes} मि में बंद होगा (पहले प्रकाशन के 24 घंटे बाद)।",
+    "ترمیم {hours} گھنٹے {minutes} منٹ میں بند ہو جائے گی (پہلی اشاعت کے 24 گھنٹے بعد)۔",
+    "Magsasara ang pag-edit sa loob ng {hours}o {minutes}m (24 oras pagkatapos ng unang pag-publish).",
+    "সম্পাদনা {hours} ঘণ্টা {minutes} মিনিটে বন্ধ হবে (প্রথম প্রকাশের 24 ঘণ্টা পরে)।",
+    "Kuhariri kutafungwa baada ya saa {hours} dakika {minutes} (saa 24 baada ya kuchapishwa kwa mara ya kwanza).",
+    "Okukyusa kujja kuggalwa mu ssaawa {hours} eddakiika {minutes} (ssaawa 24 oluvannyuma lw'okufulumizibwa okwasooka).",
+    "Düzenleme {hours} sa {minutes} dk içinde kapanır (ilk yayından 24 saat sonra).",
+    "Die Bearbeitung endet in {hours} Std. {minutes} Min. (24 Stunden nach der ersten Veröffentlichung).",
+    "A edição fecha em {hours} h {minutes} min (24 horas após a primeira publicação).",
+    "Редактирование закроется через {hours} ч {minutes} мин (через 24 часа после первой публикации).",
+    "Penyuntingan ditutup dalam {hours} j {minutes} m (24 jam setelah publikasi pertama).",
+    "编辑将在 {hours} 小时 {minutes} 分钟后关闭（首次发布后 24 小时）。"
+  ]
+}

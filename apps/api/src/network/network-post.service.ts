@@ -11,6 +11,7 @@ import {
   computeContentDigest, isNetworkReasonCode, newNetworkHandle, normalizeOfficialContent,
   NetworkContentError, type NetworkContentInput,
 } from './network-post';
+import { assertEditWindowOpen } from './network-edit-window';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 export type NetworkPostRow = typeof networkPosts.$inferSelect;
@@ -57,6 +58,7 @@ export class NetworkPostService {
       const post = await this.lockPost(tx, postId);
       if (post.authorUserId !== actorId) throw notFound();
       if (post.state === 'withdrawn') throw new AppError('A withdrawn post cannot be edited.', 409, 'NETWORK_STATE_CONFLICT');
+      await assertEditWindowOpen(tx, postId);
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, postId), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (draft) {
@@ -80,6 +82,7 @@ export class NetworkPostService {
     return this.db.transaction(async (tx) => {
       const post = await this.lockPost(tx, postId);
       if (post.authorUserId !== actorId) throw notFound();
+      await assertEditWindowOpen(tx, postId);
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, postId), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (!draft) throw new AppError('There is no draft to submit.', 409, 'NETWORK_STATE_CONFLICT');
@@ -116,7 +119,7 @@ export class NetworkPostService {
       await tx.update(networkPostRevisions).set({ status: 'approved', decidedAt: sql`now()`, decidedBy: approverId })
         .where(eq(networkPostRevisions.id, revisionId));
       const [published] = await tx.update(networkPosts).set({
-        state: 'published', liveRevisionId: revisionId, publishedAt: sql`now()`,
+        state: post.state === 'archived' ? 'archived' : 'published', liveRevisionId: revisionId, publishedAt: sql`coalesce(${networkPosts.publishedAt}, now())`,
         expiresAt: sql`now() + make_interval(days => ${this.expiryDays})`, stateChangedAt: sql`now()`, pinned: false,
       }).where(eq(networkPosts.id, post.id)).returning();
       return { status: 'published' as const, approvals: n, post: published! };

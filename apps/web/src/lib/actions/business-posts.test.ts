@@ -112,3 +112,16 @@ describe('business post image library', () => {
     expect(await loadPostImageLibraryAction()).toEqual({ state: 'unavailable' });
   });
 });
+
+describe('OPS-COR-01B restore and the closed editing period', () => {
+  beforeEach(() => m.api.mockReset());
+  it('restores through the API and maps NETWORK_EDIT_WINDOW_CLOSED to its own message key', async () => {
+    const { restorePostAction } = await import('./business-posts');
+    const fd = new FormData(); fd.set('handle', 'AbCdEfGhIjKlMnOpQrStUv');
+    m.api.mockResolvedValueOnce({});
+    expect(await restorePostAction({}, fd)).toMatchObject({ ok: true });
+    expect(String(m.api.mock.calls[0]![0])).toBe('/network/business-posts/AbCdEfGhIjKlMnOpQrStUv/restore');
+    m.api.mockRejectedValueOnce(new ApiError('closed', 409, 'NETWORK_EDIT_WINDOW_CLOSED'));
+    expect(await restorePostAction({}, fd)).toEqual({ error: 'editClosed' });
+  });
+});

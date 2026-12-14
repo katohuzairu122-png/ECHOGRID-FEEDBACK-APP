@@ -844,7 +844,12 @@
     "previewTitle": "Preview",
     "previewNote": "How your post will look to customers once approved. It is not published until the platform approves it.",
     "previewEmpty": "Your preview appears here as you type.",
-    "noticesLink": "View moderation notices and appeals"
+    "noticesLink": "View moderation notices and appeals",
+    "restore": "Restore",
+    "editClosed": "The 24-hour editing period for this post has ended, so it can no longer be changed.",
+    "editRemaining": "Editing closes in {hours}h {minutes}m (24 hours after first publication).",
+    "editClosedNote": "The 24-hour editing period has ended. This post can no longer be edited.",
+    "groupPublished": "Published"
   },
   "publishing": {
     "title": "Publishing",

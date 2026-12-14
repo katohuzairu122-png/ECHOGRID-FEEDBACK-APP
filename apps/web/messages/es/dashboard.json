@@ -844,7 +844,12 @@
     "previewTitle": "Vista previa",
     "previewNote": "Así verán los clientes su publicación una vez aprobada. No se publica hasta que la plataforma la apruebe.",
     "previewEmpty": "Su vista previa aparece aquí mientras escribe.",
-    "noticesLink": "Ver avisos de moderación y apelaciones"
+    "noticesLink": "Ver avisos de moderación y apelaciones",
+    "restore": "Restaurar",
+    "editClosed": "El periodo de edición de 24 horas de esta publicación ha terminado, por lo que ya no se puede modificar.",
+    "editRemaining": "La edición se cierra en {hours} h {minutes} min (24 horas tras la primera publicación).",
+    "editClosedNote": "El periodo de edición de 24 horas ha terminado. Esta publicación ya no se puede editar.",
+    "groupPublished": "Publicadas"
   },
   "publishing": {
     "title": "Publicación",
