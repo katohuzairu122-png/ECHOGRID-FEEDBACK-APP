@@ -141,8 +141,8 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
       await expect(faces).toHaveCount(5);
       await expect(page.locator('[data-testid="loyalty-card-face"] img')).not.toHaveCount(0);
       await expect(page.getByTestId('card-product')).not.toHaveCount(0);
-      // every image really decoded in the browser
-      expect(await page.locator('[data-testid="loyalty-card-face"] img').evaluateAll((els) => els.every((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
+      // every image really decoded in the browser (poll: the elements exist before their bytes finish loading)
+      await expect.poll(() => page.locator('[data-testid="loyalty-card-face"] img').evaluateAll((els) => els.every((e) => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0)), { timeout: 10_000 }).toBe(true);
       expect(await faces.first().evaluate((e) => getComputedStyle(e).backgroundImage)).toContain('url(');
       await expect(page.locator('button:not([data-testid="card-show-qr"]), input, select, textarea, [contenteditable]')).toHaveCount(0);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `images-customer-${locale}-${info.project.name}.png`), fullPage: true });
