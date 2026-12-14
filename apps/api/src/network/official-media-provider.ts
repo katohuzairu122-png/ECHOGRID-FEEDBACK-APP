@@ -26,7 +26,8 @@ export function officialMediaAdapters(binding: OfficialMediaServiceBinding, appr
   if (!approvedPolicyVersion || approvedPolicyVersion !== approvedPolicyVersion.trim() || approvedPolicyVersion.length > 128) throw new Error('approved visual policy required');
   const call = (path: string, input: { bytes: Uint8Array; checksum: string; contentType: string }) => binding.fetch(new Request('https://official-media.internal' + path, {
     method: 'POST', body: input.bytes as unknown as BodyInit, headers: { 'Content-Type': input.contentType, 'X-Input-Sha256': input.checksum },
-    signal: AbortSignal.timeout(25000),
+    // The async visual provider has a separate bounded poll budget; no indefinite request.
+    signal: AbortSignal.timeout(path === '/screen' ? 58000 : 25000),
   }));
   return {
     processor: { async normalize(input) {

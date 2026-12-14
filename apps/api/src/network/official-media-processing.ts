@@ -15,7 +15,7 @@ export interface OfficialMediaProcessor {
   normalize(input: ProcessingInput): Promise<ProcessedMedia>;
 }
 export interface OfficialMediaModerator {
-  screen(input: ProcessingInput): Promise<{ checksum: string; policyVersion: string; malware: 'PASS' | 'BLOCKED' | 'UNAVAILABLE'; content: 'PASS' | 'BLOCKED' | 'REVIEW_REQUIRED' | 'UNAVAILABLE' }>;
+  screen(input: ProcessingInput): Promise<{ checksum: string; policyVersion: string; malware: 'PASS' | 'BLOCKED' | 'UNAVAILABLE'; content: 'PASS' | 'BLOCKED' | 'REVIEW_REQUIRED' | 'PENDING' | 'UNAVAILABLE' }>;
 }
 export type ScreenedOfficialMedia = {
   scope: OfficialDraftScope; inputSha256: string; outputSha256: string; contentType: string;
@@ -72,6 +72,9 @@ export async function screenQuarantinedOfficialMedia(
   if (!screening || screening.checksum !== processed.outputSha256 || typeof screening.policyVersion !== 'string' ||
       !screening.policyVersion.trim() || screening.policyVersion.length > 128) throw invalid();
   if (screening.malware === 'UNAVAILABLE' || screening.content === 'UNAVAILABLE') throw unavailable();
+  if (screening.malware === 'PASS' && screening.content === 'PENDING') {
+    throw new AppError('Visual moderation is still processing.', 503, 'MEDIA_MODERATION_PENDING');
+  }
   if (screening.malware !== 'PASS' || screening.content !== 'PASS') {
     throw new AppError('Media has not passed screening.', 422, 'MEDIA_SCREENING_NOT_PASSED');
   }

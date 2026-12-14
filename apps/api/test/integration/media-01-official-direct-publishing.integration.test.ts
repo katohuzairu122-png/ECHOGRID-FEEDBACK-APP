@@ -178,10 +178,12 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     const upload=()=>new Request('https://test.invalid',{method:'POST',body:png as unknown as BodyInit,headers:{'Content-Type':'image/png'}});
     const queued:string[]=[];
     let available=false;
+    let moderationState='PASS';
+    const delays:(number|undefined)[]=[];
     let normalizeCalls=0;
     const env={
       NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true',OFFICIAL_MEDIA_BUCKET:bucket,OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000',OFFICIAL_MEDIA_RETENTION_POLICY_VERSION:'disposable-policy',OFFICIAL_MEDIA_MODERATION_POLICY_VERSION:'synthetic',
-      JOBS:{send:async (job:{jobId:string})=>{queued.push(job.jobId);}},
+      JOBS:{send:async (job:{jobId:string},options?:{delaySeconds?:number})=>{queued.push(job.jobId);delays.push(options?.delaySeconds);}},
       OFFICIAL_MEDIA_PROCESSOR:{async fetch(request:Request){
         const bytes=new Uint8Array(await request.arrayBuffer());const hash=await sha256Hex(bytes);
         if(new URL(request.url).pathname==='/normalize'){
@@ -189,7 +191,7 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
           if(!available)return new Response(null,{status:503});
           return new Response(bytes as unknown as BodyInit,{headers:{'content-type':'image/png','x-decoded':'true','x-metadata-removed':'true','x-input-sha256':hash,'x-output-sha256':hash}});
         }
-        return Response.json({checksum:hash,policyVersion:'synthetic',malware:'PASS',content:'PASS'});
+        return Response.json({checksum:hash,policyVersion:'synthetic',malware:'PASS',content:moderationState});
       }},
     } as unknown as Bindings;
     const db=appDbOf(buildDb(client));
@@ -225,6 +227,21 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     await expect(client.query("update network_official_media_jobs set cancelled_at=now() where id=$1",[first.jobId])).rejects.toThrow();
     await posts.withdraw(post.id);
     await expect(readOfficialAttachment(db,env,ready!.id,'feed')).rejects.toMatchObject({status:404});
+
+    // Explicit provider PENDING cannot be mistaken for PASS or rejection. It retains a
+    // fenced pending job and schedules a bounded delayed poll. Cancellation wins over replay.
+    const second=await draft('Official media provider still processing.');
+    moderationState='PENDING';
+    const pending=await svc.start(second.post.handle,owner,'admin',upload());
+    await svc.process(pending.jobId);
+    expect(await svc.get(second.post.handle,owner)).toMatchObject({state:'MODERATION_PENDING',stored:false});
+    expect(queued.at(-1)).toBe(pending.jobId);
+    expect(delays.at(-1)).toBe(180);
+    await expect(posts.submit(second.post.id,owner)).rejects.toThrow();
+    await expect(publishing.publishDirect(second.post.handle,owner,'admin')).rejects.toThrow();
+    await new OfficialAttachmentService(db,env).detach(second.post.handle,owner,'admin');
+    await svc.process(pending.jobId);
+    expect(await svc.get(second.post.handle,owner)).toBeNull();
   });
 
   it('duplicate submission is idempotent and concurrent publication publishes exactly once', async () => {

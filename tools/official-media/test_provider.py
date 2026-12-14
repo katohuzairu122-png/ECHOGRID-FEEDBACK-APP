@@ -3,7 +3,7 @@ import unittest
 import subprocess
 import tempfile
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from PIL import Image
 from provider import digest, normalize_media, screen_media, RekognitionModeration
 
@@ -45,6 +45,22 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(m.screen(b"synthetic-video", "video/mp4"), "UNAVAILABLE")
         self.assertNotIn("ACL", s3.put_object.call_args.kwargs)
         self.assertEqual(s3.put_object.call_args.kwargs["ServerSideEncryption"], "AES256")
+
+    def test_pending_video_never_passes_and_reuses_provider_token(self):
+        rek, s3 = Mock(), Mock()
+        m = RekognitionModeration(rek, s3, "disposable-private", 90, "synthetic-policy", 120)
+        s3.get_public_access_block.return_value = {"PublicAccessBlockConfiguration": {k: True for k in ("BlockPublicAcls", "IgnorePublicAcls", "BlockPublicPolicy", "RestrictPublicBuckets")}}
+        rek.start_content_moderation.return_value = {"JobId": "synthetic"}
+        rek.get_content_moderation.return_value = {"JobStatus": "IN_PROGRESS"}
+        raw = b"synthetic-video"
+        with patch("provider.time.monotonic", side_effect=[0, 0, 5, 5]), patch("provider.time.sleep"):
+            first = screen_media(raw, "video/mp4", digest(raw), m, lambda _: "PASS")
+        self.assertEqual(first["content"], "PENDING")
+        token = rek.start_content_moderation.call_args.kwargs["ClientRequestToken"]
+        rek.get_content_moderation.return_value = {"JobStatus": "SUCCEEDED", "ModerationModelVersion": "test", "ModerationLabels": []}
+        second = screen_media(raw, "video/mp4", digest(raw), m, lambda _: "PASS")
+        self.assertEqual(second["content"], "PASS")
+        self.assertEqual(rek.start_content_moderation.call_args.kwargs["ClientRequestToken"], token)
 
     def test_real_video_decode_and_duration_rejection(self):
         with tempfile.TemporaryDirectory() as directory:
