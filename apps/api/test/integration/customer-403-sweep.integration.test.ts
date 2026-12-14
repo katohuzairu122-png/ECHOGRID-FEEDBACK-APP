@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { Client } from 'pg';
 import worker from '../../src/index';
 import type { Bindings } from '../../src/config/env';
@@ -31,7 +32,7 @@ const ROUTES = [
 const PHONE_GATED = ['/network/feed', '/network/follows'];
 
 function productionVars(): Record<string, string> {
-  const lines = readFileSync(new URL('../../wrangler.toml', import.meta.url), 'utf8').split('\n');
+  const lines = readFileSync(join(process.cwd(), 'wrangler.toml'), 'utf8').split('\n');
   const vars: Record<string, string> = {};
   let inVars = false;
   for (const line of lines) {
@@ -46,7 +47,7 @@ const kv = { get: async () => null, put: async () => {}, delete: async () => {},
 
 describe.skipIf(!process.env.DATABASE_URL)('Customer 403 sweep (integration)', () => {
   let admin: Client; const ids = {} as Record<'noPhone' | 'phone' | 'deleting', string>;
-  const results: Record<string, Array<{ route: string; status: number; code?: string }>> = { noPhone: [], phone: [], deleting: [] };
+  const results: Record<string, Array<{ route: string; status: number; code?: string | undefined }>> = { noPhone: [], phone: [], deleting: [] };
 
   async function call(customerId: string, path: string) {
     const token = await signCustomerAccessToken(customerId, SECRET);
