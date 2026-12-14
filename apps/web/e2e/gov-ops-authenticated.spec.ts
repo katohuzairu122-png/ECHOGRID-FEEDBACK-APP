@@ -35,7 +35,12 @@ test('signed reporter, independent assignment, immutable evidence, reassignment 
   await navigate(reporter,complaints);
   await expect(reporter.getByRole('heading',{name:'Confidential governance complaint'})).toBeVisible();
   await reporter.getByLabel('Reported staff reference').fill(ids.target);
-  await reporter.getByLabel('Reason',{exact:true}).selectOption('abuse_of_authority');
+  // Explicitly named controls must remain discoverable by accessible name.
+  await expect(reporter.getByRole('combobox',{name:'Reported authority',exact:true})).toBeVisible();
+  const reason=reporter.getByRole('combobox',{name:'Reason',exact:true});
+  await expect(reason).toBeVisible();
+  await reason.selectOption('abuse_of_authority');
+  await expect(reason).toHaveValue('abuse_of_authority');
   await reporter.getByRole('button',{name:'Submit complaint'}).click();
   const history=reporter.getByRole('link',{name:'View history',exact:true});
   await expect(history).toHaveCount(1);const href=await history.getAttribute('href');expect(href).toMatch(/\/complaints\/[0-9a-f-]{36}$/);
@@ -73,7 +78,10 @@ test('signed reporter, independent assignment, immutable evidence, reassignment 
   stage('alternate reviewer finding');
   const alternate=await actor('alternate');await navigate(alternate,review);
   await alternate.getByRole('button',{name:'Begin investigation'}).click();
-  await alternate.getByLabel('Finding',{exact:true}).selectOption('further_review');
+  const finding=alternate.getByRole('combobox',{name:'Finding',exact:true});
+  await expect(finding).toBeVisible();
+  await finding.selectOption('further_review');
+  await expect(finding).toHaveValue('further_review');
   await alternate.getByRole('button',{name:'Record finding'}).click();
   await expect(alternate.getByText('No complaints yet',{exact:true})).toBeVisible();
   stage('reporter updates and Arabic direction');
