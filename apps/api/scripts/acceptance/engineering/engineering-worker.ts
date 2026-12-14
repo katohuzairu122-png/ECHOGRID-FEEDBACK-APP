@@ -5,7 +5,16 @@ import { inspectInfrastructure } from './infrastructure-diagnostics';
 import type { InfrastructureEnv } from './infrastructure-diagnostics';
 import { readDatabase } from './database-diagnostics';
 import type { DatabaseEnv } from './database-diagnostics';
-type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv;
+import { lookupFailure } from './incident-evidence';
+import type { IncidentEnv } from './incident-evidence';
+import { inspectRelease } from './release-governance';
+import type { ReleaseEnv } from './release-governance';
+import { hasReviewScope, securityInventory } from './security-governance';
+import { inspectRecovery } from './recovery-governance';
+import type { RecoveryEnv } from './recovery-governance';
+import { inspectAudit, recordAccess } from './engineering-audit';
+import type { AuditEnv, AuditDecision } from './engineering-audit';
+type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv & IncidentEnv & ReleaseEnv & RecoveryEnv & AuditEnv;
 
 const sections = [
   ['/', 'Overview', 'Read-only engineering workspace'],
@@ -14,12 +23,12 @@ const sections = [
   ['/infrastructure', 'Infrastructure', 'Runtime and service inventory'],
   ['/database', 'Database', 'Database and migration evidence'],
   ['/diagnostics', 'Diagnostics', 'Operational alerts and future request tracing'],
-  ['/incidents', 'Incidents', 'Incident workflow planned in GOV-ENG-08'],
+  ['/incidents', 'Incidents', 'Exact-reference API failure lookup'],
   ['/releases', 'Releases', 'Existing release governance'],
   ['/security', 'Security', 'Independent engineering access'],
   ['/integrations', 'Integrations', 'Payment and communication components'],
   ['/recovery', 'Recovery', 'Recovery procedures and evidence'],
-  ['/audit', 'Audit', 'Access events; durable audit integration pending'],
+  ['/audit', 'Audit', 'Engineering access evidence and accountability'],
 ] as const;
 const groups: Record<string, readonly string[]> = {
   '/architecture': technicalCatalog.map((item) => item.id),
@@ -33,7 +42,7 @@ const groups: Record<string, readonly string[]> = {
 };
 const headers = {
   'Cache-Control': 'private, no-store, max-age=0',
-  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -58,8 +67,12 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
     return plain(404);
   }
   audit({ event: 'tecc.access', result: 'allowed', subject: authority.subject });
-  if (request.method !== 'GET') return plain(405);
   const path = new URL(request.url).pathname;
+  const requiredScope = path==='/releases'?'release:review':path==='/security'?'security:review':path==='/recovery'?'recovery:review':path==='/audit'?'audit:review':null;
+  const decision:AuditDecision = request.method!=='GET'?'method-denied':!sections.some(s=>s[0]===path)?'unknown-route':requiredScope&&!hasReviewScope(env,authority.subject,requiredScope)?'scope-denied':'allowed';
+  const persisted=await recordAccess(env,authority.subject,path,decision);
+  if (persisted==='unavailable') return plain(503);
+  if (request.method !== 'GET') return plain(405);
   let diagnostics = '';
   if (path === '/infrastructure') {
     const report = await inspectInfrastructure(env);
@@ -75,6 +88,56 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
   if (path === '/database') {
     const report = await readDatabase(env);
     diagnostics = '<article><h3>Read-only database diagnostics</h3><p>Status: ' + report.status + '</p><p>Identity: ' + report.identity + '</p><p>Public tables: ' + (report.publicTableCount ?? 'unknown') + '</p><p>Migration entries: ' + (report.appliedMigrations ?? 'unknown') + ' / ' + report.expectedMigrations + '</p><p>Missing: ' + (report.missingMigrations ?? 'unknown') + ' · unexpected: ' + (report.unexpectedMigrations ?? 'unknown') + ' · duplicates: ' + (report.duplicateMigrationEntries ?? 'unknown') + '</p><small>Recovery readiness: unverified. Ledger identities are not proof of schema integrity or restore readiness.</small></article>';
+  }
+  if (path === '/incidents') {
+    const refs = new URL(request.url).searchParams.getAll('trace');
+    diagnostics = '<article><h3>API failure evidence</h3><form method="get" action="/incidents"><label for="trace">Trace reference</label> <input id="trace" name="trace" required maxlength="36" autocomplete="off"> <button type="submit">Find evidence</button></form><small>Exact server trace only; no raw log search or customer records.</small></article>';
+    if (refs.length === 1 && refs[0]) {
+      const result = await lookupFailure(env, refs[0]);
+      diagnostics += '<article><p>Status: ' + result.status + '</p>';
+      if (result.evidence) {
+        const e = result.evidence;
+        diagnostics += '<p>Module: ' + e.module + '</p><p>HTTP status: ' + e.status + '</p><p>Environment: ' + e.environment + '</p><p>Release: ' + e.release + '</p><p>Trace: ' + e.traceId + '</p>';
+      }
+      diagnostics += '<small>Observed failure evidence is not proof of case ownership or root cause. Missing evidence is not proof of success.</small></article>';
+    }
+  }
+  if (path === '/releases') {
+    if (!hasReviewScope(env, authority.subject, 'release:review')) {
+      diagnostics = '<article><p>Additional release review permission required.</p></article>';
+    } else {
+      const report = await inspectRelease(env);
+      const observations = [['Main CI',report.ci],['Production release workflow',report.deployment],['Production migration workflow',report.migration]] as const;
+      diagnostics = '<article><h3>Repository release evidence</h3><p>Observation: '+report.status+'</p><p>Main commit: '+(report.mainSha??'unknown')+'</p>'+observations.map(([label,item])=>'<p>'+label+': '+item.status+(item.run?' · '+item.run.status+' · '+(item.run.conclusion??'pending')+' · '+item.run.commit:'')+'</p>').join('')+'<small>Workflow result is not proof of deployed version, database compatibility or complete release readiness.</small></article>';
+      const protection=report.protection;
+      diagnostics += '<article><h3>Production approval settings</h3><p>Observation: '+protection.status+'</p><p>Required reviewers: '+(protection.status==='observed'?(protection.reviewersConfigured?'configured':'not observed'):'unknown')+'</p><p>Prevent self-review: '+(protection.status==='observed'?(protection.preventSelfReview?'configured':'not observed'):'unknown')+'</p><small>Main-only branch rules and actual enforcement remain unverified.</small></article>';
+    }
+    diagnostics += '<article><h3>Release and rollback authority</h3><p>Exact reviewed main SHA, fresh CI and Owner-authorized protected workflow. Database migration is independently authorized.</p><p>Worker rollback requires the designated operator and confirmed target version; database changes require reviewed forward repair. This console cannot dispatch, approve, deploy or roll back.</p></article>';
+  }
+  if (path === '/security') {
+    if (!hasReviewScope(env, authority.subject, 'security:review')) {
+      diagnostics = '<article><p>Additional security review permission required.</p></article>';
+    } else {
+      const report=securityInventory(env);
+      const counts=[['Engineering read grants',report.base],['Review grants',report.review]] as const;
+      diagnostics='<article><h3>Privileged-access configuration</h3>'+counts.map(([label,count])=>'<p>'+label+': '+(count?count.total+' total · '+count.active+' active · '+count.revoked+' revoked or denied · '+count.expired+' expired · '+count.expiringWithin24h+' expiring within 24h':'invalid or unavailable')+'</p>').join('')+'<p>Revocation overlay entries: '+(report.denyCount??'unknown')+'</p><p>Pinned public keys: '+(report.pinnedKeyCount??'unknown')+'</p><p>Policy attestation: '+(report.policyAttested?'present':'absent')+'</p><small>Configuration metadata only. Provider MFA, actual revocation and credential rotation remain unverified. No identities, keys or tokens displayed.</small></article>';
+    }
+  }
+  if (path === '/recovery') {
+    if (!hasReviewScope(env,authority.subject,'recovery:review')) diagnostics='<article><p>Additional recovery review permission required.</p></article>';
+    else {
+      const report=inspectRecovery(env);
+      diagnostics='<article><h3>Recovery inventory</h3><p>Configured observation: '+report.status+'</p><small>Owner-supplied observations, not direct live backup verification.</small></article>';
+      for(const p of report.projects) diagnostics+='<article><h3>'+p.environment+'</h3><p>History window (seconds): '+p.historyRetentionSeconds+'</p><p>Reported snapshots: '+p.snapshotCount+'</p><p>Latest snapshot created: '+(p.latestSnapshotAt??'none observed')+'</p><p>Observation time: '+p.observedAt+' · '+p.freshness+'</p><p>Default branch protected: '+(p.defaultBranchProtected?'yes':'no')+'</p><p>Recovery window assessment: '+p.windowAssessment+'</p></article>';
+      diagnostics+='<article><h3>Restoration readiness: unverified</h3><p>Restore to an isolated branch, verify migration ledger and business invariants, measure recovery time, obtain Owner approval before any cutover. Never restore production in place from this interface.</p></article>';
+    }
+  }
+  if(path==='/audit'){
+    if(!hasReviewScope(env,authority.subject,'audit:review')) diagnostics='<article><p>Additional audit review permission required.</p></article>';
+    else {
+      const report=await inspectAudit(env);
+      diagnostics='<article><h3>Engineering access events — last 24 hours</h3><p>Observation: '+report.status+'</p>'+(report.counts?Object.entries(report.counts).map(([key,value])=>'<p>'+key+': '+value+'</p>').join(''):'')+'<small>Authenticated access decisions only. Unauthenticated denials remain in existing provider logs. Counts are not proof of successful operations or complete audit coverage.</small></article>';
+    }
   }
   const html = render(path, diagnostics);
   if (!html) return plain(404);

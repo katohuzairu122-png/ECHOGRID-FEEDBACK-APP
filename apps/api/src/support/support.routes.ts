@@ -15,6 +15,9 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { ticketInput, transitionInput, submitSupportTicket, ownSupportTicket, listSupportQueue, advanceSupportTicket, listOwnSupportTickets, ownSupportHistory } from './support.service';
 
+import { appealsEnabled } from './independent-review';
+import { appealInput, appealDecisionInput, submitCustomerAppeal, ownCustomerAppeal, decideCustomerAppeal } from './support-appeals.service';
+
 export function supportEnabled(env: Pick<Bindings, 'ENVIRONMENT' | 'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'>): boolean {
   return env.ENVIRONMENT === 'development' && env.GOV_ENG_SUPPORT_SYNTHETIC_ENABLED === 'true';
 }
@@ -45,6 +48,15 @@ customerSupportRoutes.post('/cases', async (c) => {
 customerSupportRoutes.get('/cases/:id', async (c) => ok(c,await useDb(c,(db)=>ownSupportTicket(db,{kind:'customer',id:c.get('customerId')},caseId(c.req.param('id'))))));
 customerSupportRoutes.get('/cases', async (c) => ok(c, await useDb(c, (db) => listOwnSupportTickets(db, {kind:'customer',id:c.get('customerId')}))));
 customerSupportRoutes.get('/cases/:id/history', async (c) => ok(c, await useDb(c, (db) => ownSupportHistory(db, {kind:'customer',id:c.get('customerId')},caseId(c.req.param('id'))))));
+customerSupportRoutes.post('/cases/:id/appeal',async c=>{
+  if(!appealsEnabled(c.env))throw new AppError('Not found.',404,'NOT_FOUND');
+  const body=await parseJsonBody(c.req.raw,appealInput);
+  return ok(c,await useDb(c,db=>submitCustomerAppeal(db,c.get('customerId'),caseId(c.req.param('id')),body)),201);
+});
+customerSupportRoutes.get('/cases/:id/appeal',async c=>{
+  if(!appealsEnabled(c.env))throw new AppError('Not found.',404,'NOT_FOUND');
+  return ok(c,await useDb(c,db=>ownCustomerAppeal(db,c.get('customerId'),caseId(c.req.param('id')))));
+});
 export const businessSupportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables }>();
 businessSupportRoutes.use('*', gate, authenticate, noImpersonation, resolveTenantContext, requireBusinessWideAccess);
 businessSupportRoutes.post('/cases', async (c) => {
@@ -61,6 +73,14 @@ platformSupportRoutes.get('/cases',async(c)=>ok(c,await useDb(c,(db)=>listSuppor
 platformSupportRoutes.post('/cases/:id/transition',async(c)=>{
   const body=await parseJsonBody(c.req.raw,transitionInput);
   const result=await useDb(c,(db)=>advanceSupportTicket(db,c.get('userId'),caseId(c.req.param('id')),body.next,body.expectedRevision));
+  c.set('auditAlreadyRecorded',true);
+  return ok(c,result);
+});
+
+platformSupportRoutes.post('/cases/:id/appeal/decision',async c=>{
+  if(!appealsEnabled(c.env)||c.get('cashier')||c.get('impersonatedBy'))throw new AppError('Not found.',404,'NOT_FOUND');
+  const body=await parseJsonBody(c.req.raw,appealDecisionInput);
+  const result=await useDb(c,db=>decideCustomerAppeal(db,c.env,c.get('userId'),caseId(c.req.param('id')),body));
   c.set('auditAlreadyRecorded',true);
   return ok(c,result);
 });
