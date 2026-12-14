@@ -2,7 +2,8 @@ import {Hono,type Context} from 'hono';
 import {z} from 'zod';
 import {createMiddleware} from 'hono/factory';
 import type {Bindings} from '../config/env';
-import {createDb,type Database} from '../db/client';
+import type {Database} from '../db/client';
+import {openGovernanceDb} from './ops-runtime';
 import {customerAuthenticate,type CustomerAuthVariables} from '../middleware/customer-authenticate';
 import {authenticate,type AuthVariables} from '../middleware/authenticate';
 import type {AuditVariables} from '../middleware/audit';
@@ -15,7 +16,7 @@ import {reportComplaint,ownComplaints,ownComplaintHistory,reviewComplaints,assig
 const historyId=(value:string)=>{const parsed=z.uuid().safeParse(value);if(!parsed.success)throw new AppError('Not found.',404,'NOT_FOUND');return parsed.data;};
 const gate=createMiddleware<{Bindings:Bindings}>(async(c,next)=>{if(!confidentialEnabled(c.env))throw new AppError('Not found.',404,'NOT_FOUND');c.header('Cache-Control','no-store');await next();});
 const staffOnly=createMiddleware<{Bindings:Bindings;Variables:AuthVariables}>(async(c,next)=>{if(c.get('cashier')||c.get('impersonatedBy'))throw new AppError('Not found.',404,'NOT_FOUND');await next();});
-async function useDb<T>(c:Pick<Context<{Bindings:Bindings}>,'env'|'executionCtx'>,fn:(db:Database)=>Promise<T>){const {db,close}=await createDb(c.env.HYPERDRIVE);try{return await fn(db);}finally{c.executionCtx.waitUntil(close());}}
+async function useDb<T>(c:Pick<Context<{Bindings:Bindings}>,'env'|'executionCtx'>,fn:(db:Database)=>Promise<T>){const {db,close}=await openGovernanceDb(c.env,'confidential');try{return await fn(db);}finally{c.executionCtx.waitUntil(close());}}
 export const customerComplaintRoutes=new Hono<{Bindings:Bindings;Variables:CustomerAuthVariables}>();
 customerComplaintRoutes.use('*',gate,customerAuthenticate,rateLimitByCustomer());
 customerComplaintRoutes.get('/',async c=>ok(c,await useDb(c,db=>ownComplaints(db,{kind:'customer',id:c.get('customerId')}))));

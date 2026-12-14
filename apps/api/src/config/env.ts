@@ -42,6 +42,13 @@ export interface Bindings {
   GOV_ENG_SUPPORT_SYNTHETIC_ENABLED?: string | undefined;
   GOV_OPS_CONFIDENTIAL_ENABLED?: string | undefined;
   GOV_OPS_REVIEW_GRANTS?: string | undefined;
+  GOV_OPS_LIVE_SUPPORT_ENABLED?: string | undefined;
+  GOV_OPS_LIVE_APPEALS_ENABLED?: string | undefined;
+  GOV_OPS_LIVE_CONFIDENTIAL_ENABLED?: string | undefined;
+  GOV_OPS_ACTIVATION_APPROVAL?: string | undefined;
+  GOV_OPS_HYPERDRIVE?: Hyperdrive | undefined;
+  GOV_OPS_EXPECTED_BRANCH?: string | undefined;
+  GOV_OPS_EXPECTED_DATABASE?: string | undefined;
 
   /** D2-FINAL (R4): OPTIONAL. When set to an integer >= 2, the onboarding analytics route suppresses groups smaller than this. Unset keeps the
    * existing behaviour. No value is chosen by the repository: the threshold is an Owner decision. An invalid value makes the route fail closed. */

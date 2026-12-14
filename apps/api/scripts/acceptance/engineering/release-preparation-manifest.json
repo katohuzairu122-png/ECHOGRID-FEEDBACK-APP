@@ -91,7 +91,10 @@
         "explicit-activation-authorization",
         "approved-production-runtime-implementation",
         "live-acceptance",
-        "GE-D13"
+        "GE-D13",
+        "dedicated-governance-connection",
+        "explicit-feature-approval",
+        "owner-attested-release-identity"
       ]
     }
   ],
@@ -109,7 +112,10 @@
       "GOV_ENG_FAILURE_EVIDENCE_ENABLED",
       "GOV_ENG_SUPPORT_SYNTHETIC_ENABLED",
       "GOV_ENG_APPEALS_SYNTHETIC_ENABLED",
-      "GOV_OPS_CONFIDENTIAL_ENABLED"
+      "GOV_OPS_CONFIDENTIAL_ENABLED",
+      "GOV_OPS_LIVE_SUPPORT_ENABLED",
+      "GOV_OPS_LIVE_APPEALS_ENABLED",
+      "GOV_OPS_LIVE_CONFIDENTIAL_ENABLED"
     ],
     "web": [
       "GOV_ENG_SUPPORT_WEB_ENABLED",

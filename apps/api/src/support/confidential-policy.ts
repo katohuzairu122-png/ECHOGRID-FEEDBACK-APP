@@ -1,7 +1,9 @@
 import type {Bindings} from '../config/env';
 import {z} from 'zod';
-export type ConfidentialEnv=Pick<Bindings,'ENVIRONMENT'|'GOV_OPS_CONFIDENTIAL_ENABLED'|'GOV_OPS_REVIEW_GRANTS'>;
-export const confidentialEnabled=(env:ConfidentialEnv)=>env.ENVIRONMENT==='development'&&env.GOV_OPS_CONFIDENTIAL_ENABLED==='true';
+import {liveGovernanceEnabled} from './ops-runtime';
+import type {GovernanceRuntimeEnv} from './ops-runtime';
+export type ConfidentialEnv=GovernanceRuntimeEnv & Pick<Bindings,'ENVIRONMENT'|'GOV_OPS_CONFIDENTIAL_ENABLED'|'GOV_OPS_REVIEW_GRANTS'>;
+export const confidentialEnabled=(env:ConfidentialEnv)=>(env.ENVIRONMENT==='development'&&env.GOV_OPS_CONFIDENTIAL_ENABLED==='true')||liveGovernanceEnabled(env,'confidential');
 export const complaintInput=z.strictObject({requestId:z.uuid(),targetUserId:z.uuid(),targetKind:z.enum(['platform_admin','engineering']),reason:z.enum(['abuse_of_authority','conflict_of_interest','security_concern','other']),evidenceRef:z.uuid().optional()});
 export const assignmentInput=z.strictObject({id:z.uuid(),assignee:z.uuid(),expectedRevision:z.number().int().min(0).max(99)});
 export const decisionInput=z.strictObject({id:z.uuid(),next:z.enum(['investigating','resolved']),expectedRevision:z.number().int().min(1).max(99),outcome:z.enum(['substantiated','not_substantiated','further_review']).optional()}).refine(v=>(v.next==='resolved')===!!v.outcome);

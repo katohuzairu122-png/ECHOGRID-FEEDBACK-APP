@@ -112,6 +112,20 @@
         "GE-D12",
         "GE-D13"
       ]
+    },
+    {
+      "id": "governance-runtime",
+      "provider": "Cloudflare/Neon",
+      "binding": "GOV_OPS_HYPERDRIVE",
+      "purpose": "Separate environment-specific least-privilege governance login, no public runtime or owner fallback; proposed SQL requires further privilege review",
+      "approval": [
+        "GE-D02",
+        "GE-D04",
+        "GE-D06",
+        "GE-D11",
+        "GE-D12",
+        "GE-D13"
+      ]
     }
   ]
 }
