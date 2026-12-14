@@ -138,7 +138,7 @@ describe('BranchFormDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Create branch' }));
 
     const link = await screen.findByRole('link', { name: 'Create cashier' });
-    expect(link).toHaveAttribute('href', '/dashboard/loyalty/cashiers?branch=branch-9');
+    expect(link).toHaveAttribute('href', '/dashboard/branches/cashiers?branch=branch-9');
     expect(screen.getByTestId('branch-next-step')).toBeInTheDocument();
   });
 

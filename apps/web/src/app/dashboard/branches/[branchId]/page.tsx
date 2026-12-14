@@ -119,7 +119,7 @@ export default async function BranchWorkspace({ params, searchParams }: {
         </dl>
         <div className="flex flex-wrap gap-2">
           {canSeeTeam && assignments.people !== null && <Link href={`/dashboard/settings/team?branch=${encodeURIComponent(branch.id)}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>{t('manageTeam')}</Link>}
-          {canManageCashiers && assignments.cashiers !== null && <Link href={`/dashboard/loyalty/cashiers?branch=${encodeURIComponent(branch.id)}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>{t('manageCashiers')}</Link>}
+          {canManageCashiers && assignments.cashiers !== null && <Link href={`/dashboard/branches/cashiers?branch=${encodeURIComponent(branch.id)}`} className={buttonVariants({ variant: 'outline', size: 'sm' })}>{t('manageCashiers')}</Link>}
         </div>
         {canManageCashiers && <AccessDetails branchId={branch.id} />}
       </CardContent>
@@ -161,7 +161,7 @@ export default async function BranchWorkspace({ params, searchParams }: {
             })}</ul>
           )}
         </section>}
-        {activity !== null && <Link href={`/dashboard/cashier/activity?branchId=${encodeURIComponent(branch.id)}`} className="text-sm font-medium text-brand-700 hover:underline">{t('fullActivity')}</Link>}
+        {activity !== null && <Link href={`/dashboard/branches/cashiers/activity?branchId=${encodeURIComponent(branch.id)}`} className="text-sm font-medium text-brand-700 hover:underline">{t('fullActivity')}</Link>}
       </CardContent>
     </Card>}
 

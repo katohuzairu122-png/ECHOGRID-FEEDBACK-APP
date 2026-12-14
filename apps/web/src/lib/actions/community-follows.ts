@@ -5,7 +5,7 @@ import { customerApiFetch } from '@/lib/customer-api-client';
 import { ApiError } from '@/lib/api-error';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 
-export type FollowState = { ok?: true; following?: boolean; error?: 'unavailable' | 'limit' | 'gone' };
+export type FollowState = { ok?: true; following?: boolean; error?: 'unavailable' | 'limit' | 'gone' | 'verify' };
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 
 /**
@@ -23,6 +23,7 @@ export async function setFollowAction(_previous: FollowState, form: FormData): P
   } catch (error) {
     rethrowControlFlow(error);
     if (error instanceof ApiError) {
+      if (error.code === 'PHONE_VERIFICATION_REQUIRED') return { error: 'verify' };
       if (error.code === 'NETWORK_FOLLOW_LIMIT') return { error: 'limit' };
       if (error.status === 404) return { error: 'gone' };
     }

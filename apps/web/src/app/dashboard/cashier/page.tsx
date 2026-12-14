@@ -72,19 +72,19 @@ export default async function CashierAppPage() {
       )}
 
       {(canManage || access.permissions.has('audit:view') || access.permissions.has('loyalty:accounts:view')) && (
-        <Link href="/dashboard/cashier/activity" className="inline-block text-sm underline">
+        <Link href="/dashboard/branches/cashiers/activity" className="inline-block text-sm underline">
           {t('activity.open')}
         </Link>
       )}
 
       {access.permissions.has('cashier:manage') && (
-        <Link href="/dashboard/cashier/accounts" className="inline-block text-sm underline">
+        <Link href="/dashboard/branches/cashiers" className="inline-block text-sm underline">
           {t('accounts.link')}
         </Link>
       )}
 
       {access.permissions.has('cashier:manage') && (
-        <Link href="/dashboard/cashier/invitations" className="inline-block text-sm underline">
+        <Link href="/dashboard/branches/cashiers/invitations" className="inline-block text-sm underline">
           {t('invitations.link')}
         </Link>
       )}

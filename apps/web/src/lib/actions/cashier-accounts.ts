@@ -18,7 +18,7 @@ export interface CashierAccountsActionState {
   credential?: { username?: string; cashierCode?: string };
 }
 
-const PAGE = '/dashboard/cashier/accounts';
+const PAGE = '/dashboard/branches/cashiers';
 const REAUTH_TTL_SECONDS = 300;
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
 
@@ -54,7 +54,7 @@ export async function cashierReauthAction(_prev: CashierAccountsActionState, for
   return run(async (businessId) => {
     const res = await apiFetch<{ proof: string }>('/cashier-accounts/reauth', { method: 'POST', businessId, body: JSON.stringify({ password }) });
     (await cookies()).set(CASHIER_ADMIN_REAUTH_COOKIE, res.proof, {
-      httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/dashboard/cashier', maxAge: REAUTH_TTL_SECONDS,
+      httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/dashboard/branches', maxAge: REAUTH_TTL_SECONDS,
     });
     return { status: 'reauthenticated' };
   });

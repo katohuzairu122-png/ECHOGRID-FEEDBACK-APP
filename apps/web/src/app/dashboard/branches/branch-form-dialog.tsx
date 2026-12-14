@@ -99,7 +99,7 @@ export function BranchFormDialog({ branch, trigger, canManageCashiers = false, p
             <div className="flex flex-wrap gap-2">
               {professional && <Link href={`/dashboard/branches/${encodeURIComponent(state.createdBranchId as string)}`} className={buttonVariants({ variant: 'primary' })}>{w('manage')}</Link>}
               {canManageCashiers && <Link
-                href={`/dashboard/loyalty/cashiers?branch=${encodeURIComponent(state.createdBranchId as string)}`}
+                href={`/dashboard/branches/cashiers?branch=${encodeURIComponent(state.createdBranchId as string)}`}
                 className={buttonVariants({ variant: 'primary' })}
               >
                 {t('nextStep.createCashier')}
