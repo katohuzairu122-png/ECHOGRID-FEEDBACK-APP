@@ -1,3 +1,6 @@
+// @vitest-environment node
+
+// This Route Handler uses the server runtime's native Request and FormData pair.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/lib/api-error';
 
