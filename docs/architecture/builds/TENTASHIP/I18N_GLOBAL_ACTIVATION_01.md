@@ -1,0 +1,10 @@
+# I18N-GLOBAL-ACTIVATION-01 — conditional owner authorization
+
+Owner instruction (2026-12-14): "proceed as approved", following the activation-preparation proposal. Scope: the existing four and twelve priority interface languages. This records permission to prepare activation; it is not a qualified linguistic review or a deployment approval. The existing per-locale release gate remains authoritative and empty.
+
+## Candidate evidence
+The PR-only workflow runs strict combined draft coverage, guarded runtime and preference tests, and emits twelve revision-bound review packets from the actual composed interface. Each includes the English source, rendered text, unchanged-English indicator, and the exact revision calculated using the existing approval contract. Equal English may be intentional (brand, invariant, governing copy) or an untranslated label; it is not automatically a defect or approval. No personal or production data enters the workflow.
+
+For each packet, a qualified reviewer must record identity, date, review evidence, findings/corrections, exact revision and outcome. The technical report must be matched to the same reviewed revision. Signed-in browser, installed device, cashier, PWA, notification and hard-coded copy acceptance remain separate. The workflow is not linguistic review or legal approval. The existing release registry is only populated with genuine evidence; after any catalogue change regenerate and re-review the affected revision.
+
+Activation should use the existing shared registry in an owner-reviewed PR and be tested in staging before a separately authorized production release. Existing legal and original-content eligibility remain en/es/fr/ar. Migration 0167 is already applied according to the preceding migration-ledger reconciliation; verify the actual two CHECK definitions before release. No new migration planned. Keep the current 4 live languages until their additional counterparts meet the required approvals. No merge, live deployment or activation performed.
