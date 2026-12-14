@@ -31,6 +31,7 @@ export const networkFeedItemSchema = z.object({
   mediaHandle: z.string().regex(/^[A-Za-z0-9_-]{22}$/).optional(),
   /** CP2-03: a business post whose approved live revision has a picture. Equal to the post handle; fetch the bytes from /network/post-images/:handle/content, which re-checks visibility on every request. Absent for text-only posts. */
   imageHandle: z.string().regex(NETWORK_DRAFT_HANDLE).optional(),
+  officialMedia: z.object({ id: z.string().uuid(), contentType: z.enum(['image/png','image/jpeg','image/webp','video/mp4']) }).optional(),
   sharedById: z.string().uuid().nullable().optional(),
   sharedByName: z.string().nullable().optional(),
   /** MEDIA-02F: the business post's category identifier (a label only). Absent for official and customer items and for untitled or uncategorised history. */

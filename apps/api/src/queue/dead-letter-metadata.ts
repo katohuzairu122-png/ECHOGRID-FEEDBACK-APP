@@ -16,7 +16,7 @@ export function describeDeadLetterPayload(body: unknown): DeadLetterPayloadMetad
   const type = body !== null && typeof body === 'object' && !Array.isArray(body)
     ? (body as Record<string, unknown>).type : undefined;
   const jobType = type === 'classify_feedback' || type === 'generate_summary' ||
-    type === 'send_notification' || type === 'escalate_critical_incident' ? type : 'unknown';
+    type === 'send_notification' || type === 'escalate_critical_incident' || type === 'process_official_media' ? type : 'unknown';
 
   return { jobType, payloadValid: isPlatformJob(body) };
 }

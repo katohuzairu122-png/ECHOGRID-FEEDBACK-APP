@@ -132,3 +132,9 @@ export * from './community-moderation';
 export * from './loyalty-redemption-schedules';
 
 export * from './loyalty-account-reports';
+
+export * from './network-official-media';
+
+export * from './network-official-attachments';
+
+export * from './network-official-media-jobs';

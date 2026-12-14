@@ -1,252 +1,433 @@
 {
   "role": "echogrid_app_runtime",
-  "sequences": ["benefit_application_transitions_seq_seq", "community_pilot_eligibility_events_seq_seq", "partner_credit_dispute_events_seq_seq", "stripe_evidence_control_events_seq_seq", "stripe_provider_event_dispositions_seq_seq"],
+  "sequences": [
+    "benefit_application_transitions_seq_seq",
+    "community_pilot_eligibility_events_seq_seq",
+    "partner_credit_dispute_events_seq_seq",
+    "stripe_evidence_control_events_seq_seq",
+    "stripe_provider_event_dispositions_seq_seq"
+  ],
   "tables": {
     "ai_usage_log": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "audit_log": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "automation_ingest_checkpoints": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CCP-FINAL-01 durable per-business automation ingest cursor, lease and failure evidence: no customer data; the cursor never moves backwards and rows are never deleted (trigger) so DELETE is not granted"
     },
     "automation_run_steps": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "CONT-07 per-step record, append-only (trigger): one row per (run, step) makes each action happen at most once; no UPDATE or DELETE is granted"
     },
     "automation_runs": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-07 automation runs: inserted on a trigger event (idempotent), advanced by status/step updates until finished; finished runs and identity are immutable and rows are never deleted (trigger)"
     },
     "automation_workflows": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-07 automation workflows: drafts are inserted, enable/pause/archive are status updates; the definition is immutable after draft and rows are never deleted (trigger) so DELETE is not granted"
     },
     "b2b_abuse_reports": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_commercial_blocks": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "B2B commercial blocks are created and checked, not edited or deleted."
     },
     "b2b_commercial_contacts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "B2B per-field publication consent and contact revocation by update; no runtime deletion."
     },
     "b2b_commercial_listings": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "B2B catalogue draft creation, search and lifecycle updates; archive is a state transition, not a deletion."
     },
     "b2b_commercial_profiles": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "B2B commercial profile settings and discoverability consent; no runtime deletion."
     },
     "b2b_inquiries": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "B2B inquiry creation, lookup and row locking; only closure fields may be updated and history is retained.",
-      "updateColumns": ["status", "closed_by", "closed_at"]
+      "updateColumns": [
+        "status",
+        "closed_by",
+        "closed_at"
+      ]
     },
     "b2b_inquiry_preferences": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "B2B inquiry opt-in is inserted or withdrawn by deletion; a single timestamp column permits the FOR SHARE consent lock without table-wide UPDATE.",
-      "updateColumns": ["updated_at"]
+      "updateColumns": [
+        "updated_at"
+      ]
     },
     "b2b_message_reads": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_messages": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_moderation_actions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_notification_reads": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_notifications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_participation_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_participations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "b2b_partner_marketing_consent_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 partnership-scoped non-financial marketing consent evidence; append-only records are not editable by the runtime role"
     },
     "b2b_partner_marketing_preferences": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 partnership-scoped non-financial marketing consent preference; guarded by active partnership and business-wide b2b:manage authorization"
     },
     "b2b_partnership_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_partnership_request_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_partnership_requests": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_partnerships": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_proposal_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_proposals": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 B2B network: service-layer access under business-level authorization; append-only records remain database-guarded"
     },
     "b2b_research_consent_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 opt-in research invitation consent evidence; append-only records are not editable by the runtime role"
     },
     "b2b_research_participations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 business research invitation preference; guarded by business-wide b2b:view/b2b:manage authorization"
     },
     "b2b_research_request_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 append-only research request lifecycle and aggregate release evidence; response contents are excluded"
     },
     "b2b_research_requests": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
     },
     "b2b_research_responses": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 confidential opt-in research: platform-managed request lifecycle, business response storage with erasure on withdrawal, and aggregate-only reports behind the disabled-by-default disclosure gate"
     },
     "b2b_terms_acceptance_receipts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Split 09 participation acceptance receipts; actor/business/version binding and single-use 24-hour lifecycle are database-guarded"
     },
     "b2b_terms_documents": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 immutable terms text; write-once document history is database-guarded"
     },
     "b2b_terms_lifecycle_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 append-only terms draft, submission and independent review evidence"
     },
     "b2b_terms_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Split 09 terms drafts are inserted by authorized platform-admin service code; activation and version updates remain unavailable to the runtime role"
     },
     "benefit_application_compensations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "benefit_application_intents": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "benefit_application_transitions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "benefit_provider_attempts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "benefit_provider_observations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "benefit_reconciliation_attempts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "billing_partner_credit_applications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "branches": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_agreement_acceptances": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "LEGAL-CENTER-01G: version-bound Business Services Agreement acceptance at business creation; insert-only evidence, never updated or deleted by the runtime"
     },
     "business_appearance": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_assets": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CCP-04 asset registry metadata: pending rows are inserted, validation marks them ready or removed (updates); rows are never deleted (trigger) so DELETE is not granted"
     },
     "business_categories": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_category_translations": {
@@ -256,518 +437,887 @@
     },
     "business_closure_requests": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "BIZ-CLOSE-01: owner closure requests; UPDATE is pending->cancelled only, enforced by a database guard; no DELETE/TRUNCATE; closure processing is blocked and not implemented"
     },
     "business_customer_memberships": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_notification_settings": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_post_reports": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COMMUNITY-SCREEN-01F: customer reports of business posts; the only mutable moderation table (open to resolved once, enforced by a guard trigger). No post text."
     },
     "business_posting_acknowledgements": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01E: append-only record that a business acknowledged a published Community Standards version (SCR-D8). Enforcement is off until the terms are approved."
     },
     "business_profile_revision_locations": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_profile_revision_presentation": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "draft presentation rows are replaced on save (same pattern as translations and locations); frozen once submitted by trigger"
     },
     "business_profile_revision_translations": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_profile_revisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_public_profiles": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_rfm_configs": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CCP-07 RFM configuration versions: drafts are inserted, activation and archiving are status updates; content is immutable and rows are never deleted (trigger) so DELETE is not granted"
     },
     "business_subscriptions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "business_verification_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "OD-33 append-only decision history: rows are inserted by the verification service and read for review; UPDATE and DELETE are refused by trigger so they are not granted"
     },
     "business_verification_evidence": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "OD-33 private document registry metadata: pending rows are inserted, validation marks them ready or removed (updates); rows are never deleted (trigger) so DELETE is not granted"
     },
     "business_verifications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "OD-33 current verification state: created lazily, advanced by the verification service under the transition guard; rows are never deleted (trigger) so DELETE is not granted"
     },
     "businesses": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "communication_campaigns": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-12 campaigns: drafts inserted, status advances by update; content immutable after draft, finished campaigns immutable and rows never deleted (trigger) so DELETE is not granted"
     },
     "communication_deliveries": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-12 per-recipient delivery audit history: queued then finished once (identity immutable, finished rows immutable, never deleted by trigger) so DELETE is not granted"
     },
     "communication_policies": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-12 per-business frequency limit and enabled channels: inserted once, updated in place; ownership immutable and rows never deleted (trigger) so DELETE is not granted"
     },
     "communication_suppressions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "CONT-12 opt-outs and bounces, append-only (trigger): no UPDATE or DELETE is granted"
     },
     "community_appeal_decisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01G: append-only appeal decisions; reviewer separation enforced by a trigger."
     },
     "community_appeals": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01G: append-only appeals by businesses; never updated or deleted."
     },
     "community_business_reviews": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_content_reports": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_blocks": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_follows": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_media": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_post_comments": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_post_likes": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_post_revisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_posts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_profiles": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_customer_publications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "MEDIA-02E: append-only evidence of a screened customer direct publication (finding codes and a text digest, never the text). Behind the default-off COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED control; triggers forbid update, delete and truncate."
     },
     "community_customer_reshares": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_enforcement_actions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01E: append-only enforcement ledger (levels are computed, never stored). Inserted by the platform moderation service; never updated or deleted."
     },
     "community_journey_shares": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_memberships": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "community_moderation_notices": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01G: append-only statements of reasons to businesses; never updated or deleted."
     },
     "community_notification_preferences": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_notifications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_pilot_eligibility_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "Community pilot allowlist event history: append-only (database guard); the runtime inserts grants/revokes through the platform route and reads eligibility; no UPDATE/DELETE/TRUNCATE"
     },
     "community_point_accounts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "community_point_award_decisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "community_point_rules": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "community_point_transactions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "community_publication_decisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01E: append-only publication decisions with a facts snapshot (no post text). Inserted by the API at submission."
     },
     "community_review_responses": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "COM-LIVE controlled social network: service-layer access under customer/platform authorization behind default-off controls; DELETE only where the service unfollows, unblocks, unlikes or unshares"
     },
     "community_screening_decisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01B: append-only record of screening decisions (digest, policy version, check statuses and reason codes; no post text). Written by the API when a business screens a saved draft."
     },
     "community_screening_policies": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01B: versioned screening policies, read by the API. Written only through reviewed migrations or the later administrator console; immutable once written."
     },
     "community_terms_current": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "Community-only terms authority reads; runtime cannot approve, publish or mutate terms."
     },
     "community_terms_publications": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "Community-only terms authority reads; runtime cannot approve, publish or mutate terms."
     },
     "consent_grants": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "conversations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "critical_incidents": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_action_authorizations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_auth_challenges": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_auth_events": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_credentials": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_deletion_requests": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CUST-DEL-01: customer deletion requests; UPDATE is cancel-only, enforced by a database guard; no DELETE/TRUNCATE"
     },
     "customer_invitations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "OWNER-INVITE-01: owner-issued customer invitations; UPDATE is the one-time revocation only, enforced by a database guard; no DELETE/TRUNCATE"
     },
     "customer_onboarding_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_recovery_attempts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_recovery_code_sets": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_recovery_codes": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_referral_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-02: append-only referral lifecycle with database-validated transitions; verified needs an approved rule; no UPDATE/DELETE/TRUNCATE"
     },
     "customer_referrals": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "updateColumns": ["attributed_at"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "attributed_at"
+      ],
       "reason": "TSH-02: immutable referral attribution, one per referred customer; no UPDATE/DELETE/TRUNCATE. STG-DB-02: the drops service takes SELECT ... FOR SHARE, which PostgreSQL authorizes only with UPDATE on at least one column. The column grant is a LOCK grant: the customer_referrals_append_only_trigger still rejects every actual UPDATE"
     },
     "customer_refresh_tokens": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_reward_notifications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "REWARD-NOTIFY-01 customer loyalty inbox: rows are derived from committed ledger and entitlement rows (INSERT ... ON CONFLICT DO NOTHING), read and marked read by the owning customer only; no DELETE (cascade on customer removal)"
     },
     "customer_sanctions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customer_sessions": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "customers": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "drop_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TDP-02: hash-chained append-only evidence; linkage enforced by trigger"
     },
     "drop_fulfilment_policies": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "G6: Owner-approved fulfilment policy versions (read by the runtime; authored by privileged tooling only)"
     },
     "drop_inventory": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TDP-02: single authoritative inventory row; counters change only via the reservation trigger (no runtime UPDATE grant)"
     },
     "drop_reservations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TDP-02: allocation state machine; UPDATE is the guarded unit status; atomic inventory via trigger; no DELETE/TRUNCATE"
     },
     "drop_sponsorship_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TDP-02: immutable descriptive sponsorship versions (draft only); no price/payment fields"
     },
     "drop_sponsorships": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TDP-02: synthetic-only sponsorship; UPDATE is the guarded offer status machine with independent review; no DELETE/TRUNCATE"
     },
     "email_verification_tokens": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "Business signup email verification: issue, look up, invalidate and consume hashed one-time tokens; no DELETE"
     },
     "feedback": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "feedback_answers": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "feedback_form_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "feedback_forms": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "feedback_questions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "feedback_summaries": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "fraud_signals": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "governance_case_evidence": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-08: append-only case evidence"
     },
     "governance_cases": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TSH-08: synthetic-only fraud/dispute cases; UPDATE is the guarded status machine; decisions never rewritten; no DELETE/TRUNCATE"
     },
     "governance_decision_policies": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "G5: Owner-approved decision policy versions (read by the runtime; authored and approved by privileged tooling only)"
     },
     "governance_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-08: hash-chained append-only case log; linkage enforced by trigger"
     },
     "governance_operator_events": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "G5: append-only operator assignment/revocation audit (read by the runtime; written by privileged tooling only)"
     },
     "governance_operators": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "TSH-08: operator assignments are an Owner grant; runtime READ only (no INSERT/UPDATE grant); empty by default so review/decision/override stay disabled"
     },
     "governance_overrides": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TSH-08: two-person override machine; UPDATE is the guarded status; no DELETE/TRUNCATE"
     },
     "heta_provenance_comparisons": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "heta_reconciliation_work": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "heta_record_revisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "identity_links": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "integration_connection_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "CCP-FINAL-05 append-only integration connection history (state changes, synthetic tests, refusals); the detail column is a reason code only (check) so no credential or provider response is stored; no UPDATE or DELETE is granted"
     },
     "integration_connections": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-17 integration connection state per business and provider: a credential REFERENCE NAME only (never a secret); state changes by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
     },
     "kiosk_checkins": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "CONT-16 kiosk visit records, append-only (trigger): the (terminal, nonce) unique index is the replay protection; no UPDATE or DELETE is granted"
     },
     "kiosk_terminals": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CONT-16 kiosk terminals: registered once, revoked by status update; identity and credential hash immutable, a revoked terminal is final and rows are never deleted (trigger) so DELETE is not granted"
     },
     "legal_document_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "LEGAL-CENTER-01A: governed legal versions and append-only audit events"
     },
     "legal_document_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "LEGAL-CENTER-01A: governed legal versions and append-only audit events"
     },
     "legal_documents": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "LEGAL-CENTER-01A: read-only fixed document list"
     },
     "legal_holds": {
@@ -782,129 +1332,252 @@
     },
     "loyalty_accounts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "loyalty_card_designs": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CCP-04 card design versions: drafts are written and updated, publish and archive are updates; rows are never deleted (trigger) so DELETE is not granted"
     },
     "loyalty_program_entitlements": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: earned single-use programme rewards; only the status moves, once; never deleted"
     },
     "loyalty_program_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only programme lifecycle and activation history"
     },
     "loyalty_program_progress": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: per-account programme counters, updated under a row lock; frozen when the programme is paused; never deleted"
     },
     "loyalty_program_progress_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only progress history with a unique source key (duplicate prevention)"
     },
     "loyalty_program_setup": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: pending (Configure Later) or configured marker per business"
     },
     "loyalty_program_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: append-only immutable configuration versions; earning reads the current version"
     },
     "loyalty_programs": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "LOYALTY-PROGRAMME-COMPLETION: the business primary programme (one active per business, enforced by the database); a programme is retired, never deleted"
     },
     "loyalty_purchase_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "updateColumns": ["payment_status"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "payment_status"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it). STG-DB-02: purchase reversal flips payment_status (loyalty-account.service.ts reversePurchaseIn), so UPDATE is granted on that ONE column only"
     },
     "loyalty_redemption_schedules": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
-      "updateColumns": ["configuration", "updated_at"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "configuration",
+        "updated_at"
+      ],
       "reason": "LOYALTY-REDEEM-SCHEDULE-01: read scheduling policy and upsert only its configuration and timestamp. Reset preserves the row; tenant/programme identity cannot be updated and DELETE is not granted."
     },
     "loyalty_rewards": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "loyalty_settings": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "loyalty_tiers": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "loyalty_transactions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "messages": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "network_engagement_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "BCOMM-05 append-only engagement evidence: the server inserts impression/engagement/follow/unfollow events for a signed-in customer and reads thresholded aggregates for the owning business; no UPDATE (database guard) and no DELETE except the customer-account cascade"
     },
     "network_follows": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "BCOMM-04 voluntary follow: customer-owned rows, created and removed by the customer through the Feed API, read for the Following filter"
+    },
+    "network_official_attachments": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "MEDIA-04BD: reserve screened output, mark stored or detach own draft; SQL guards freeze evidence and submitted attachments."
+    },
+    "network_official_media": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MEDIA-04BD: immutable input screening evidence for controlled official attachment workflow."
+    },
+    "network_official_media_jobs": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "MEDIA-04BD: durable input reservation, processing leases, retry and cancellation; immutable evidence and submitted revision guarded by SQL."
     },
     "network_official_publications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "MEDIA-01A: append-only evidence of a screened official direct publication (stable finding codes, no post text). Inserted by the API in the publish transaction; database triggers forbid update, delete and truncate."
     },
     "network_post_revisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "network_posts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "network_publishing_delegations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "MEDIA-01-RBAC-01: Owner-controlled official-publishing delegations. The API inserts and updates them only through the owner-gated routes; the database guard rejects any writer that is not the verified owner, revocation is terminal, and rows are never deleted or truncated."
     },
     "network_revision_approvals": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "notification_preferences": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "notifications": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "onboarding_erasure_operations": {
@@ -914,62 +1587,109 @@
     },
     "orphan_reward_claims": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "orphan_settlement_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "orphan_settlements": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "otp_codes": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "otp_request_cooldowns": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_accounts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_award_decisions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_award_disputes": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_corrections": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_dispute_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_ledger": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_lots": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_multiunit_lot_allocations": {
@@ -984,17 +1704,27 @@
     },
     "partner_credit_policies": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_recovery_obligations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_reservations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "partner_credit_settlement_authorizations": {
@@ -1004,27 +1734,43 @@
     },
     "partner_program_enrollments": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "password_reset_tokens": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "permissions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "platform_messaging_policy": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "A8 singleton platform messaging policy (id = 1): read on every new-conversation check and upserted by the admin-only route; no customer data; never deleted so DELETE is not granted"
     },
     "platform_owner_designations": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "MEDIA-01-RBAC-01: the trusted platform-owner identity. Read-only for the API; the owner is designated only by the migrator through the governed runbook, so no request can create or change ownership."
     },
     "privacy_request_transitions": {
@@ -1039,47 +1785,80 @@
     },
     "privacy_rights_requests": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "LEGAL-CENTER-01H: customer privacy rights requests (intake): created by the owner, cancelled by the owner while received; never deleted by the runtime (customer FK is RESTRICT)"
     },
     "promotion_award_records": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CCP-FINAL-02 promotion award attribution: unique per award key and per (promotion, purchase); UPDATE only reverses a record (trigger), rows are never deleted so DELETE is not granted"
     },
     "promotions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "CCP-FINAL-02 promotion definitions: immutable once out of draft, status moves by UPDATE, rows are never deleted (trigger) so DELETE is not granted"
     },
     "publication_policy_bundles": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "COMMUNITY-SCREEN-01E: versioned publication policy bundles, read by the API. Written only through reviewed migrations or the later administrator console; immutable once written."
     },
     "qr_codes": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "qr_scan_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "qualification_evidence_consumptions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-02: append-only record of evidence consumed by a qualification; no UPDATE/DELETE/TRUNCATE"
     },
     "qualification_rule_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
     },
     "refresh_tokens": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "retention_policies": {
@@ -1094,22 +1873,36 @@
     },
     "role_permissions": {
       "class": "RUNTIME",
-      "verbs": ["DELETE", "INSERT", "SELECT"],
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "roles": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "s08_allocation_freeze_items": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "s08_allocation_freezes": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "settlement_custody_authorization_links": {
@@ -1119,57 +1912,93 @@
     },
     "shuffle_allocation_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-04/08: hash-chained append-only evidence; chain linkage enforced by trigger"
     },
     "shuffle_campaign_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-03: immutable campaign configuration versions; release_state is always not_released; no UPDATE/DELETE/TRUNCATE"
     },
     "shuffle_campaigns": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TSH-03: campaign shell; UPDATE is the controlled status move only (database guard); no DELETE/TRUNCATE; no participation or publication exists"
     },
     "shuffle_drop_allocations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-04: append-only provenance linking a SELECTED entry to its Drops allocation (synthetic only); the unit state and inventory stay on drop_reservations/drop_inventory"
     },
     "shuffle_eligibility_snapshots": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-03: append-only eligibility snapshots; admits nobody; no UPDATE/DELETE/TRUNCATE"
     },
     "shuffle_entries": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TSH-05: synthetic-only entries; UPDATE is the guarded status machine with capacity check; no DELETE/TRUNCATE"
     },
     "shuffle_invitation_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-05: append-only invitation transition log"
     },
     "shuffle_invitations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TSH-05: synthetic-only invitation; UPDATE is the guarded status machine; no DELETE/TRUNCATE"
     },
     "shuffle_notification_deliveries": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "G2: append-only synthetic delivery-decision history for held Shuffle notification intents"
     },
     "shuffle_notification_intents": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-05: informational in-app intents held (never delivered); append-only"
     },
     "shuffle_selection_results": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TSH-04: one append-only synthetic selection record per version with replay-verifiable transcript"
     },
     "signed_evidence_events": {
@@ -1184,42 +2013,64 @@
     },
     "sponsor_application_events": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "G6: append-only sponsor application audit (read by the runtime)"
     },
     "sponsor_applications": {
       "class": "RUNTIME",
-      "verbs": ["SELECT"],
+      "verbs": [
+        "SELECT"
+      ],
       "reason": "G6: synthetic sponsor application state (read by the runtime; written by privileged tooling only; no route)"
     },
     "stripe_evidence_control_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "stripe_evidence_keys": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "stripe_provider_event_conflicts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "stripe_provider_event_dispositions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "stripe_provider_events": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "stripe_provider_malformed_receipts": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "stripe_read_authorization_events": {
@@ -1249,82 +2100,140 @@
     },
     "stripe_subscription_tier_observations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "subscription_plans": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "survey_answers": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "survey_campaigns": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "survey_participations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "survey_questions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "survey_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "surveys": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "team_invitations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "tentaship_badge_awards": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TB-03: append-only award ledger with evidence; no UPDATE/DELETE/TRUNCATE"
     },
     "tentaship_badge_definition_versions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "TB-02: immutable versioned content; UPDATE is lifecycle-only (draft->active->retired), enforced by a database guard; no DELETE/TRUNCATE"
     },
     "tentaship_badge_definitions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TB-02: canonical badge identity; append-only, no UPDATE/DELETE/TRUNCATE"
     },
     "tentaship_badge_revocations": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT"],
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
       "reason": "TB-03: append-only approved revocations; no UPDATE/DELETE/TRUNCATE"
     },
     "user_business_roles": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "users": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
     "visit_sessions": {
       "class": "RUNTIME",
-      "verbs": ["INSERT", "SELECT", "UPDATE"],
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     }
   }

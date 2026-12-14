@@ -140,6 +140,9 @@ export function CommunityFeedView({
                         <RichContent body={item.body} />
                       </div>
                     )}
+                    {item.contentClass === 'official' && item.officialMedia && (item.officialMedia.contentType === 'video/mp4'
+                      ? <video src={`/api/official-media/${item.officialMedia.id}`} controls playsInline preload="none" className={styles.cardImage} aria-label="Official video clip" />
+                      : <img src={`/api/official-media/${item.officialMedia.id}`} alt="Official post attachment" className={styles.cardImage} loading="lazy" />)}
                     {item.contentClass === 'business_post' && item.imageHandle ? (
                       <PostImage handle={item.imageHandle} className={styles.cardImage} alt={t('social.post.imageAlt', { name: item.businessName ?? t('feed.business') })} />
                     ) : null}

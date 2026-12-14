@@ -228,6 +228,21 @@ describe('platform network moderation routes', () => {
     expect(state.calls.length).toBeGreaterThan(0);
   });
 
+  it('MEDIA-04B/D: preflight is default-closed and requires author authority without any publication call', async () => {
+    const headers = { 'authorization': `Bearer ${adminToken}`, 'content-type': 'video/mp4' };
+    const request = (enabled: string | undefined) => app().request(basePath + '/media/preflight',
+      { method: 'POST', headers, body: 'not an MP4' },
+      { ...env('true'), NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED: enabled }, ctx);
+    expect((await request(undefined)).status).toBe(404);
+    expect((await request('TRUE')).status).toBe(404);
+    expect((await request('true')).status).toBe(422);
+    state.role = 'support';
+    state.authority = { isOwner: false, delegation: null };
+    expect((await request('true')).status).toBe(403);
+    expect(state.calls).toEqual([]);
+    expect(state.audits).toEqual([]);
+  });
+
   it('passes the authenticated admin as actor and never a client-supplied id', async () => {
     await call('POST', '/posts', JSON.stringify({ body: 'x', contentLocale: 'en' }));
     expect(state.calls[0]).toContain('11111111-1111-4111-8111-111111111111');

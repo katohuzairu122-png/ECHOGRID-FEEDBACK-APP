@@ -11,6 +11,7 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { createDb } from '../db/client';
 import type { FeedSource } from './community-feed';
+import { officialMediaEnabled } from '../network/official-media-attachments';
 import { createNetworkFeedSource } from '../network/network-feed-source';
 import { NetworkEngagementService } from '../network/network-engagement.service';
 import { isBusinessDistributionEnabled, isNetworkFeedEnabled, isPostImagesEnabled } from '../network/network-flag';
@@ -78,6 +79,7 @@ export function createCommunityFeedRoutes(options: {
         // BCOMM-04: business posts reach customers only while the independent distribution control is open; the Feed flag above still gates everything.
         includeBusinessPosts: isBusinessDistributionEnabled(c.env),
         includeBusinessImages: isPostImagesEnabled(c.env),
+        includeOfficialMedia: officialMediaEnabled(c.env),
         includeCustomerPosts: options.isCustomerPostsEnabled?.(c.env) === true,
         filter: parsed.data.filter ?? 'all',
       });
