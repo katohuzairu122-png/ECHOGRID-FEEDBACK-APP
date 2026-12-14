@@ -31,7 +31,9 @@ export default function SupportPage() {
         </div>
         {process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true' && <Link href="/loyalty/dashboard/support" className={buttonVariants({ className: 'mt-5' })}>Open customer support cases</Link>}
         {process.env.GOV_ENG_SUPPORT_WEB_ENABLED==='true'&&<Link href="/dashboard/support" className={buttonVariants({className:'mt-5'})}>Open business support cases</Link>}
+        {process.env.GOV_OPS_CONFIDENTIAL_WEB_ENABLED==='true'&&<nav className="mt-5 flex flex-wrap gap-3"><Link href="/loyalty/dashboard/support/complaints">Customer confidential complaint</Link><Link href="/governance-complaints">Staff confidential complaint</Link><Link href="/independent-governance">Authorized independent review</Link></nav>}
         <SupportChannels heading="Chat and follow us" className="mt-6 rounded-xl border border-neutral-200 p-5" />
+        <Link href="/support/account-access" className="mt-4 inline-block text-brand-700 underline">Account access and restrictions</Link>
         <nav aria-label="Support links" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <Link href="/privacy" className="text-brand-700 underline">Privacy</Link>
           <Link href="/terms" className="text-brand-700 underline">Terms</Link>

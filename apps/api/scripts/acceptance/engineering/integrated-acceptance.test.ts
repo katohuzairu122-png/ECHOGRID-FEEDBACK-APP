@@ -30,6 +30,6 @@ describe('GOV-ENG-14 integrated source acceptance',()=>{
    expect(manifest.tables.gov_eng_support_case_events.class).toBe('NO_ACCESS');
    const journal=JSON.parse(source('apps/api/drizzle/meta/_journal.json'));
    expect(journal.entries.filter((e:{tag:string})=>e.tag==='0173_gov_eng_support_cases')).toHaveLength(1);
-   expect(journal.entries.some((e:{tag:string})=>e.tag.includes('support_appeal'))).toBe(false);
+   expect(journal.entries.filter((e:{tag:string})=>e.tag==='0174_gov_ops_confidential_review')).toHaveLength(1);
  });
 });

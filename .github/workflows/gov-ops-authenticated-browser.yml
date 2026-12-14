@@ -1,0 +1,92 @@
+name: GOV-OPS authenticated disposable browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/gov-ops-authenticated-browser.yml'
+      - 'apps/api/src/support/**'
+      - 'apps/api/src/middleware/**'
+      - 'apps/api/drizzle/**'
+      - 'apps/api/scripts/gov-ops-browser-fixture.ts'
+      - 'apps/web/src/**'
+      - 'apps/web/e2e/gov-ops-authenticated.spec.ts'
+      - 'apps/web/playwright.gov-ops.config.ts'
+permissions:
+  contents: read
+concurrency:
+  group: gov-ops-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  migration-digests:
+    name: Committed migration SHA-256 evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Emit committed migration digests
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          root = pathlib.Path('apps/api/drizzle')
+          journal = json.loads((root / 'meta/_journal.json').read_bytes())
+          entries = journal['entries']
+          assert len({e['when'] for e in entries}) == len(entries)
+          assert [e['idx'] for e in entries] == list(range(len(entries)))
+          print('MIGRATION_DIGEST_BEGIN ' + subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip())
+          for e in entries:
+              # Read the exact git blob, independent of checkout line-ending settings.
+              raw = subprocess.check_output(['git', 'show', 'HEAD:apps/api/drizzle/' + e['tag'] + '.sql'])
+              lf = raw.replace(b'\r\n', b'\n')
+              crlf = lf.replace(b'\n', b'\r\n')
+              hashes = [hashlib.sha256(x).hexdigest() for x in (raw, lf, crlf)]
+              print('MIGRATION_DIGEST ' + str(e['when']) + ' ' + e['tag'] + ' ' + ' '.join(hashes))
+          print('MIGRATION_DIGEST_END ' + str(len(entries)))
+          PY
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_gov_ops_browser_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U echogrid -d echogrid_gov_ops_browser_test" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      CI: 'true'
+      GOV_OPS_BROWSER_TEST_ONLY: 'true'
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_gov_ops_browser_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify disposable identity and migrate
+        run: |
+          set -euo pipefail
+          test "$(psql "$DATABASE_URL" -Atc 'select current_database()')" = echogrid_gov_ops_browser_test
+          git rev-parse HEAD
+          pnpm --filter @echo-grid-feedback/api db:migrate
+      - name: Generate per-run synthetic proof
+        run: |
+          key="$(openssl rand -hex 48)"
+          echo "::add-mask::$key"
+          echo "GOV_OPS_BROWSER_FIXTURE_KEY=$key" >> "$GITHUB_ENV"
+      - name: Install Chromium
+        run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium
+      - name: Run authenticated local browser journey
+        run: pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.gov-ops.config.ts

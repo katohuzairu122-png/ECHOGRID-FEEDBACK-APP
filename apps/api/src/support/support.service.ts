@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
-import { createRepositories } from '../repositories';
+import {recordSupportAudit} from './support-audit';
 
 export const ticketInput = z.strictObject({
   requestId: z.uuid(),
@@ -96,7 +96,7 @@ export async function listSupportQueue(db: Database, reviewer: string) {
   return db.transaction(async (tx) => {
     const result = await tx.execute(sql`select id,category,status,trace_id as "traceId",revision,created_at as "createdAt" from gov_eng_support_cases
       where status<>'resolved' and ${independent(reviewer)} order by created_at,id limit 50`);
-    await createRepositories(tx).auditLog.record({ actorUserId: reviewer, action: 'support.queue_viewed', entityType: 'support_case', metadata: { resultCount: result.rows.length } });
+    await recordSupportAudit(tx,{ actorUserId: reviewer, action: 'support.queue_viewed', entityType: 'support_case', metadata: { resultCount: result.rows.length } });
     return result.rows;
   });
 }
@@ -112,7 +112,7 @@ export async function advanceSupportTicket(db: Database, reviewer: string, id: s
     const result = updated.rows[0] as TicketRow | undefined;
     if (!result) throw conflict();
     await tx.execute(sql`insert into gov_eng_support_case_events (case_id,revision,from_status,to_status) values (${id}::uuid,${result.revision},${row.status},${to})`);
-    await createRepositories(tx).auditLog.record({ actorUserId: reviewer, action: 'support.case_transitioned', entityType: 'support_case', entityId: id, metadata: { from: row.status, to } });
+    await recordSupportAudit(tx,{ actorUserId: reviewer, action: 'support.case_transitioned', entityType: 'support_case', entityId: id, metadata: { from: row.status, to } });
     return { ...incidentProjection(result), revision: result.revision };
   });
 }

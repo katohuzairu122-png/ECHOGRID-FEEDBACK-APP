@@ -6,17 +6,17 @@
     "journal": "apps/api/drizzle/meta/_journal.json",
     "observed": {
       "date": "2026-12-14",
-      "stagingCount": 173,
-      "productionCount": 173,
-      "latestTimestamp": "1797200000000"
+      "stagingCount": 174,
+      "productionCount": 174,
+      "latestTimestamp": "1797200000001"
     },
-    "candidateCount": 174,
-    "lastTag": "0173_gov_eng_support_cases",
+    "candidateCount": 175,
+    "lastTag": "0174_gov_ops_confidential_review",
     "expectedPending": [
-      "0173_gov_eng_support_cases"
+      "0174_gov_ops_confidential_review"
     ],
-    "fullPrefixHashVerification": "pending",
-    "appeals": "disposable-fixture-only",
+    "fullPrefixHashVerification": "174 distinct ledger count/timestamp observed; full SQL hash/prefix reconciliation remains required",
+    "appeals": "journaled-dormant-no-runtime-grants",
     "auditSchema": "separate-d1-not-postgresql"
   },
   "sequence": [
@@ -90,7 +90,10 @@
         "explicit-activation-authorization",
         "approved-production-runtime-implementation",
         "live-acceptance",
-        "GE-D13"
+        "GE-D13",
+        "dedicated-governance-connection",
+        "explicit-feature-approval",
+        "owner-attested-release-identity"
       ]
     }
   ],
@@ -107,11 +110,18 @@
       "GOV_ENG_TRACE_ENABLED",
       "GOV_ENG_FAILURE_EVIDENCE_ENABLED",
       "GOV_ENG_SUPPORT_SYNTHETIC_ENABLED",
-      "GOV_ENG_APPEALS_SYNTHETIC_ENABLED"
+      "GOV_ENG_APPEALS_SYNTHETIC_ENABLED",
+      "GOV_OPS_CONFIDENTIAL_ENABLED",
+      "GOV_OPS_LIVE_SUPPORT_ENABLED",
+      "GOV_OPS_LIVE_APPEALS_ENABLED",
+      "GOV_OPS_LIVE_CONFIDENTIAL_ENABLED",
+      "GOV_OPS_TEXT_EVIDENCE_ENABLED"
     ],
     "web": [
       "GOV_ENG_SUPPORT_WEB_ENABLED",
-      "GOV_ENG_APPEALS_WEB_ENABLED"
+      "GOV_ENG_APPEALS_WEB_ENABLED",
+      "GOV_OPS_CONFIDENTIAL_WEB_ENABLED",
+      "GOV_OPS_TEXT_EVIDENCE_WEB_ENABLED"
     ],
     "engineering": [
       "TECC_ENABLED",
@@ -124,5 +134,6 @@
       "TECC_AUDIT_ENABLED"
     ]
   },
-  "verification": "No approval inferred from manifest. Never executes provider calls."
+  "verification": "No approval inferred from manifest. Never executes provider calls.",
+  "engineeringActivationRequirement": "TECC_OPS_ACTIVATION_REQUIRED=true"
 }

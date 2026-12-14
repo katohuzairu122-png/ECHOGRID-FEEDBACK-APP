@@ -1,0 +1,1 @@
+export function compareLedger(journal:{entries:{when:number;tag:string}[]},rows:readonly {ts?:string;created_at?:string;hash:string}[],read:(file:string)=>Buffer):{status:string;matched:number;lineEndingMatches:string[];pending:string[];different:string[];issues:string[];executionAuthorized:false};

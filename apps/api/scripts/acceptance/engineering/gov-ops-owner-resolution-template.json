@@ -1,0 +1,93 @@
+{
+  "status": "proposal-only",
+  "authority": "INFINICUS LLC Owner",
+  "decisions": [
+    {
+      "id": "GE-D01",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D02",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D03",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D04",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D05",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D06",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D07",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D08",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D09",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D10",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D11",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D12",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D13",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    },
+    {
+      "id": "GE-D14",
+      "status": "pending",
+      "reference": null,
+      "conditions": null
+    }
+  ],
+  "executionAuthorized": false,
+  "activationAuthorized": false,
+  "stagingProvisioningAuthorized": false
+}
