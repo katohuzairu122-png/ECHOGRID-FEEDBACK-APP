@@ -6,7 +6,8 @@ import { classifyWorkspace } from '@/lib/workspace-access';
 import { CASHIER_HOME } from '@/lib/workspace-guard';
 import { classifyReadFailure } from '@/lib/read-failure';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
-import { Button } from '@/components/ui';
+import Link from 'next/link';
+import { Button, buttonVariants } from '@/components/ui';
 import { BranchFormDialog } from './branch-form-dialog';
 import { BranchDirectory } from './branch-directory';
 import { loadAssignedBranchDirectory, loadBranchDirectory, loadDirectoryAssignments, loadWorkspacePermissions, toDirectoryCard } from './branch-workspace-data';
@@ -15,6 +16,7 @@ export default async function BranchesPage() {
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
   const t = await getTranslations('branches.workspace');
+  const tNav = await getTranslations('loyalty.staff.subnav');
   let permissions: ReadonlySet<string> = new Set();
   let assignedOnly = false;
   let data: Awaited<ReturnType<typeof loadBranchDirectory>>;
@@ -55,6 +57,7 @@ export default async function BranchesPage() {
           <h1 className="mt-1 text-2xl font-semibold text-neutral-900">{t('title')}</h1>
           <p className="mt-1 text-sm text-neutral-600">{t('subtitle')}</p>
         </div>
+        {!assignedOnly && permissions.has('cashier:manage') && <Link href="/dashboard/branches/cashiers" className={buttonVariants({ variant: 'outline' })}>{tNav('cashiers')}</Link>}
         {canManage && <BranchFormDialog professional canManageCashiers={permissions.has('cashier:manage')} trigger={<Button type="button">{t('create')}</Button>} />}
       </header>
       {assignedOnly && <p className="text-sm text-neutral-600">{t('assignedOnly')}</p>}

@@ -35,9 +35,9 @@ test('owner creates, shares and revokes a customer invitation inside the Cashier
 
   // The entry lives INSIDE the Cashier App page.
   await page.goto('/dashboard/cashier');
-  await expect(page.getByRole('link', { name: 'Invite customers' })).toHaveAttribute('href', '/dashboard/cashier/invitations');
+  await expect(page.getByRole('link', { name: 'Invite customers' })).toHaveAttribute('href', '/dashboard/branches/cashiers/invitations');
 
-  await page.goto('/dashboard/cashier/invitations');
+  await page.goto('/dashboard/branches/cashiers/invitations');
   await expect(page.getByRole('heading', { name: 'Invite customers', level: 1 })).toBeVisible();
   await expect(page.getByText(/does not enrol anyone/)).toBeVisible();
   await page.getByRole('button', { name: 'Create invitation' }).click();
@@ -65,7 +65,7 @@ test('owner creates, shares and revokes a customer invitation inside the Cashier
   // Arabic, right-to-left.
   const patched = await page.request.patch(`${API}/businesses/me`, { headers: { ...auth, 'x-business-id': businessId, 'content-type': 'application/json' }, data: { defaultLocale: 'ar' } });
   expect(patched.ok()).toBe(true);
-  await page.goto('/dashboard/cashier/invitations');
+  await page.goto('/dashboard/branches/cashiers/invitations');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByRole('heading', { name: 'دعوة العملاء', level: 1 })).toBeVisible();

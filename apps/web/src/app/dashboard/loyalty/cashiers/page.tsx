@@ -1,4 +1,7 @@
-// CASH-D01: cashier creation is reachable from inside Loyalty. This is the SAME page and engine as
-// /dashboard/cashier/accounts (identity, branch assignment, business code and the reauthentication step are unchanged);
-// it is only mounted here so the Loyalty sub-navigation stays visible and the owner never leaves the loyalty area.
-export { default } from '../../cashier/accounts/page';
+import { redirect } from 'next/navigation';
+
+// OPS-COR-01A: cashier management is no longer part of Loyalty. Old links and bookmarks land on Branch Management > Cashiers.
+export default async function LoyaltyCashiersMoved({ searchParams }: { searchParams: Promise<{ branch?: string }> }) {
+  const { branch } = await searchParams;
+  redirect(branch ? `/dashboard/branches/cashiers?branch=${encodeURIComponent(branch)}` : '/dashboard/branches/cashiers');
+}

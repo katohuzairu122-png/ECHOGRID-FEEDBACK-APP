@@ -42,7 +42,7 @@ describe('re-authentication proof (D-5)', () => {
     expect(state).toEqual({ status: 'reauthenticated' });
     expect(JSON.stringify(state)).not.toContain('fresh-proof');
     expect(m.cookieSet).toHaveBeenCalledWith(CASHIER_ADMIN_REAUTH_COOKIE, 'fresh-proof', expect.objectContaining({
-      httpOnly: true, sameSite: 'strict', path: '/dashboard/cashier', maxAge: 300,
+      httpOnly: true, sameSite: 'strict', path: '/dashboard/branches', maxAge: 300,
     }));
     expect(m.api).toHaveBeenCalledWith('/cashier-accounts/reauth', expect.objectContaining({ method: 'POST', businessId: 'biz-1' }));
   });
@@ -79,7 +79,7 @@ describe('create', () => {
     // The password is sent exactly as typed (spaces are legal characters) and is never read back.
     expect(JSON.parse(init.body)).toEqual({ username: 'till1', displayName: 'Till', accessMode: 'multiple', branchIds: ['b1', 'b2'], password: ' my own pass 1 ' });
     expect(JSON.stringify(state)).not.toContain('my own pass');
-    expect(m.revalidate).toHaveBeenCalledWith('/dashboard/cashier/accounts');
+    expect(m.revalidate).toHaveBeenCalledWith('/dashboard/branches/cashiers');
   });
 
   it('an invalid chosen password is reported by its API code, never swallowed or replaced by a generated one', async () => {

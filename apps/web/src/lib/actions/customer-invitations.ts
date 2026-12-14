@@ -13,7 +13,7 @@ export interface InvitationActionState {
   error?: string;
 }
 
-const PAGE = '/dashboard/cashier/invitations';
+const PAGE = '/dashboard/branches/cashiers/invitations';
 
 /**
  * OWNER-INVITE-01, dashboard side: ordinary staff-session calls to `/customer-invitations`. The API enforces membership, `cashier:manage`,

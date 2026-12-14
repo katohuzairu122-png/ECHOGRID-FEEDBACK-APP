@@ -38,7 +38,7 @@ export function InvitationsView({ list, branches }: { list: InvitationListDto; b
       <header className="space-y-1">
         <h1 className="text-2xl font-bold">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('intro')}</p>
-        <p className="text-sm"><Link href="/dashboard/cashier" className="underline">{t('back')}</Link></p>
+        <p className="text-sm"><Link href="/dashboard/branches/cashiers" className="underline">{t('back')}</Link></p>
       </header>
 
       <form action={createAction} className="space-y-3 rounded-md border border-neutral-200 bg-white p-4">
