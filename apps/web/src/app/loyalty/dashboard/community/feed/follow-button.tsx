@@ -25,7 +25,7 @@ export function FollowButton({ handle, following, name }: { handle: string; foll
         aria-label={following ? t('unfollowLabel', { name }) : t('followLabel', { name })}>
         {following ? t('following') : t('follow')}
       </button>
-      {state.error ? <span role="alert">{t(`followErrors.${state.error}`)}</span> : null}
+      {state.error ? <span role="alert">{state.error === 'verify' ? t('verificationRequired') : t(`followErrors.${state.error}`)}</span> : null}
     </form>
   );
 }
