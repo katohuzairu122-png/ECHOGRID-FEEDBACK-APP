@@ -6,7 +6,7 @@ type ProofKind=typeof proofKinds[number];
 const ref=/^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$/;
 const sha=/^[a-f0-9]{40}$/;
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
-export type OpsEvidenceEnv={TECC_OPS_ACTIVATION_REQUIRED?:string;TECC_OPS_ENVIRONMENT?:string;TECC_OPS_RELEASE_SHA?:string;TECC_OPS_READINESS_EVIDENCE?:string;TECC_AUDIT_ENABLED?:string};
+export type OpsEvidenceEnv={TECC_OPS_ACTIVATION_REQUIRED?:string;TECC_OPS_ENVIRONMENT?:string;TECC_OPS_RELEASE_SHA?:string;TECC_OPS_READINESS_EVIDENCE?:string|undefined;TECC_AUDIT_ENABLED?:string};
 export function inspectOpsEvidence(env:OpsEvidenceEnv,now=Math.floor(Date.now()/1000)){
  const absent=()=>({state:'unconfigured' as const,checks:proofKinds.map(kind=>({kind,status:'pending' as const})),complete:false,executionAuthorized:false as const});
  if(!env.TECC_OPS_RELEASE_SHA||!sha.test(env.TECC_OPS_RELEASE_SHA)||!['staging','production'].includes(env.TECC_OPS_ENVIRONMENT??'')||!env.TECC_OPS_READINESS_EVIDENCE||env.TECC_OPS_READINESS_EVIDENCE.length>32768)return absent();

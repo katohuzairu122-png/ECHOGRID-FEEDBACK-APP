@@ -8,7 +8,7 @@ BEGIN
  IF (SELECT count(*) FROM gov_eng_complaints WHERE id='10000000-0000-4000-8000-000000000007' AND status='open' AND revision=0)<>1 THEN RAISE EXCEPTION 'confidential case not restored'; END IF;
  IF (SELECT count(*) FROM gov_eng_complaint_events WHERE complaint_id='10000000-0000-4000-8000-000000000007' AND action='submitted' AND revision=0)<>1 THEN RAISE EXCEPTION 'confidential event not restored'; END IF;
 END;
-$;
+$$;
 SELECT md5(string_agg(created_at::text, ',' ORDER BY id)) FROM drizzle.__drizzle_migrations;
 SELECT md5(row_to_json(c)::text) FROM gov_eng_support_cases c WHERE id='10000000-0000-4000-8000-000000000004';
 SELECT md5(string_agg(row_to_json(e)::text, ',' ORDER BY revision)) FROM gov_eng_support_case_events e WHERE case_id='10000000-0000-4000-8000-000000000004';
