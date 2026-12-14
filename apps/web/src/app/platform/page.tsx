@@ -5,6 +5,7 @@ import { apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { DEPARTMENT_IDS, departmentPath, workspacesFor } from '@/lib/platform-console';
 import { consoleControls } from './platform-nav';
+import { CommandCentreStats } from './command-centre-stats';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 
 const STATUS_BADGE_VARIANT: Record<PlatformBusinessDto['status'], 'success' | 'danger' | 'neutral'> = {
@@ -42,6 +43,7 @@ export default async function PlatformHomePage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-500">{t('description')}</p>
       </div>
+      <CommandCentreStats />
       {role ? (
         <section aria-labelledby="departments-title" data-testid="departments">
           <h2 id="departments-title" className="text-lg font-semibold text-neutral-900">{tc('departmentsTitle')}</h2>

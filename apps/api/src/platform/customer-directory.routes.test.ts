@@ -30,12 +30,13 @@ const mocks = vi.hoisted(() => ({
     createdAt: new Date('2026-11-13T00:00:00Z'),
   })),
   auditRecord: vi.fn(async (_i: unknown) => undefined),
+  execute: vi.fn(async (_q: unknown) => ({ rows: [{ total: 3, open: 1 }] })),
   close: vi.fn(async () => undefined),
 }));
 
 vi.mock('../db/client', () => ({
   createDb: vi.fn(async () => ({
-    db: { transaction: async (fn: (tx: unknown) => unknown) => fn({}) },
+    db: { transaction: async (fn: (tx: unknown) => unknown) => fn({}), execute: mocks.execute },
     close: mocks.close,
   })),
 }));
@@ -381,7 +382,9 @@ describe('GET /platform/customers/:id', () => {
     mocks.countWarnings.mockResolvedValue(1);
     const r = await call(`/${CUSTOMER_ID}`);
     expect(r.status).toBe(200);
-    expect(await r.text()).not.toContain(FULL_PHONE);
+    const text = await r.text();
+    expect(text).not.toContain(FULL_PHONE);
+    expect(JSON.parse(text).data.management).toMatchObject({ reportsOpen: 1, reportsTotal: 3 });
     expect((mocks.auditRecord.mock.calls[0]?.[0] as { action: string }).action).toBe(
       'platform.customer_viewed',
     );
