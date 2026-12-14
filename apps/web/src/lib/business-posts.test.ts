@@ -34,3 +34,13 @@ describe('summarisePosts (BP-03)', () => {
     expect(summarisePosts([]).total).toBe(0);
   });
 });
+
+describe('OPS-COR-01B lifecycle fields', () => {
+  it('carries the server-computed 24-hour window and never invents editing time for an older API', () => {
+    const view = parseBusinessPost({ ...valid, stage: 'archived', editableUntil: '2026-01-03T10:00:00.000Z', editRemainingSeconds: 3725.9, editable: true, canArchive: false, canRestore: true });
+    expect(view).toMatchObject({ editableUntil: '2026-01-03T10:00:00.000Z', editRemainingSeconds: 3725, editable: true, canRestore: true, canArchive: false });
+    expect(parseBusinessPost({ ...valid, stage: 'live' })).toMatchObject({ editableUntil: null, editRemainingSeconds: 0, editable: false, canArchive: true, canRestore: false });
+    expect(parseBusinessPost({ ...valid, stage: 'draft' })).toMatchObject({ editable: true });
+    expect(parseBusinessPost({ ...valid, editableUntil: 5 })).toBeNull();
+  });
+});

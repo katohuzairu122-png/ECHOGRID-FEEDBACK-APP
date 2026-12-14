@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "作出决定的理由（商家可见）",
   "platform.communityModeration.recordDecision": "记录决定",
   "platform.communityModeration.rescreenPolicy": "按现行政策重新审查",
-  "platform.communityModeration.confirmViolation": "确认违规并移除"
+  "platform.communityModeration.confirmViolation": "确认违规并移除",
+  "dashboard.communityPosts.groupPublished": "已发布",
+  "dashboard.communityPosts.restore": "恢复",
+  "dashboard.communityPosts.editClosed": "此帖子的 24 小时编辑期已结束，因此无法再更改。",
+  "dashboard.communityPosts.editClosedNote": "24 小时编辑期已结束。此帖子无法再编辑。",
+  "dashboard.communityPosts.editRemaining": "编辑将在 {hours} 小时 {minutes} 分钟后关闭（首次发布后 24 小时）。"
 }

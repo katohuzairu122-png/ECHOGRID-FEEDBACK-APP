@@ -140,8 +140,9 @@ describe.skipIf(!databaseUrl)('business posts (real HTTP, real PostgreSQL)', () 
     expect((await q(`select state from network_posts where handle=$1`, [handle]))[0].state).toBe('published');
 
     const archived = await call({ method: 'POST', path: `/${handle}/archive`, ...own() });
-    expect(archived.data).toMatchObject({ stage: 'archived', state: 'withdrawn' });
-    expect((await call({ method: 'PUT', path: `/${handle}/draft`, body: body('x'), ...own() })).status).toBe(409);
+    expect(archived.data).toMatchObject({ stage: 'archived', state: 'archived' });
+    // OPS-COR-01B: an archived post stays editable inside its ORIGINAL 24 h window (archiving is not deletion); it is refused after it (see ops-cor-01b test).
+    expect((await call({ method: 'PUT', path: `/${handle}/draft`, body: body('x'), ...own() })).status).toBe(200);
     // Archiving never deletes: every revision is still there.
     expect(Number((await q(`select count(*)::int n from network_post_revisions r join network_posts p on p.id=r.post_id where p.handle=$1`, [handle]))[0].n)).toBe(2);
   });

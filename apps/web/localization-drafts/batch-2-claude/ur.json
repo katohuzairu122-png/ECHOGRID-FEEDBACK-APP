@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "فیصلے کی وجہ (کاروبار کو دکھائی جائے گی)",
   "platform.communityModeration.recordDecision": "فیصلہ درج کریں",
   "platform.communityModeration.rescreenPolicy": "موجودہ پالیسی کے تحت دوبارہ جانچیں",
-  "platform.communityModeration.confirmViolation": "خلاف ورزی کی تصدیق کریں اور ہٹائیں"
+  "platform.communityModeration.confirmViolation": "خلاف ورزی کی تصدیق کریں اور ہٹائیں",
+  "dashboard.communityPosts.groupPublished": "شائع شدہ",
+  "dashboard.communityPosts.restore": "بحال کریں",
+  "dashboard.communityPosts.editClosed": "اس پوسٹ کی 24 گھنٹے کی ترمیم کی مدت ختم ہو چکی ہے، اس لیے اب اسے تبدیل نہیں کیا جا سکتا۔",
+  "dashboard.communityPosts.editClosedNote": "24 گھنٹے کی ترمیم کی مدت ختم ہو چکی ہے۔ اس پوسٹ میں اب ترمیم نہیں کی جا سکتی۔",
+  "dashboard.communityPosts.editRemaining": "ترمیم {hours} گھنٹے {minutes} منٹ میں بند ہو جائے گی (پہلی اشاعت کے 24 گھنٹے بعد)۔"
 }

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 1912,
+  "sourceKeysInNamespaces": 1917,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1844,
+  "inScope": 1849,
   "byBatch": {
     "b1-shared-ui": 185,
-    "b2-dashboard": 621,
+    "b2-dashboard": 626,
     "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 334,
@@ -1751,6 +1751,26 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.communityPosts.editClosed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.editClosedNote",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.editRemaining",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.groupPublished",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.communityPosts.noticesLink",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -1767,6 +1787,11 @@
     },
     {
       "key": "dashboard.communityPosts.previewTitle",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.communityPosts.restore",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

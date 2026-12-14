@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "Alasan keputusan (ditampilkan kepada bisnis)",
   "platform.communityModeration.recordDecision": "Catat keputusan",
   "platform.communityModeration.rescreenPolicy": "Periksa ulang sesuai kebijakan yang berlaku",
-  "platform.communityModeration.confirmViolation": "Konfirmasi pelanggaran dan hapus"
+  "platform.communityModeration.confirmViolation": "Konfirmasi pelanggaran dan hapus",
+  "dashboard.communityPosts.groupPublished": "Dipublikasikan",
+  "dashboard.communityPosts.restore": "Pulihkan",
+  "dashboard.communityPosts.editClosed": "Masa penyuntingan 24 jam untuk kiriman ini telah berakhir, sehingga tidak dapat diubah lagi.",
+  "dashboard.communityPosts.editClosedNote": "Masa penyuntingan 24 jam telah berakhir. Kiriman ini tidak dapat disunting lagi.",
+  "dashboard.communityPosts.editRemaining": "Penyuntingan ditutup dalam {hours} j {minutes} m (24 jam setelah publikasi pertama)."
 }

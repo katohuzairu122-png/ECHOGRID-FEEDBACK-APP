@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
-import { archivePostAction, savePostAction, submitPostAction, uploadPostImageAction, loadPostImageLibraryAction, type PostImageLibrary, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
+import { archivePostAction, restorePostAction, savePostAction, submitPostAction, uploadPostImageAction, loadPostImageLibraryAction, type PostImageLibrary, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 import { publicationView, type PublicationView } from '@/lib/community-publication-view';
 import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
@@ -28,9 +28,31 @@ const IMAGE_MAX_BYTES = 3 * 1024 * 1024;
 const imageSrc = (id: string) => `/dashboard/community/posts/image/${id}`;
 
 /** Which post stages a business can still act on. The server re-checks every one of these; this only decides what to offer. */
-const CAN_EDIT: readonly PostStage[] = ['draft', 'rejected', 'live'];
+const CAN_EDIT: readonly PostStage[] = ['draft', 'rejected', 'live', 'archived'];
 const CAN_SUBMIT: readonly PostStage[] = ['draft'];
 const CAN_ARCHIVE: readonly PostStage[] = ['draft', 'rejected', 'awaiting_review', 'live', 'suspended'];
+
+/**
+ * OPS-COR-01B: the 24-hour editing period, counted from the ORIGINAL publication time (an edit never restarts it). The deadline comes from the server;
+ * this only counts down to it and refreshes the page when it passes. The API refuses late edits whatever this shows.
+ */
+export function EditWindowNote({ post }: { post: BusinessPost }) {
+  const t = useTranslations('dashboard.communityPosts');
+  const router = useRouter();
+  const deadline = post.editableUntil ? Date.parse(post.editableUntil) : NaN;
+  const [left, setLeft] = useState(post.editRemainingSeconds);
+  useEffect(() => {
+    if (Number.isNaN(deadline)) return;
+    const tick = () => setLeft(Math.max(0, Math.floor((deadline - Date.now()) / 1000)));
+    tick();
+    const id = setInterval(() => { tick(); if (deadline <= Date.now()) { clearInterval(id); router.refresh(); } }, 30_000);
+    return () => clearInterval(id);
+  }, [deadline, router]);
+  if (!post.editableUntil || post.stage === 'rejected' || post.stage === 'draft') return null;
+  return left > 0
+    ? <p className="mt-2 text-xs text-neutral-700" data-testid="edit-window" data-open="true">{t('editRemaining', { hours: Math.floor(left / 3600), minutes: Math.floor((left % 3600) / 60) })}</p>
+    : <p className="mt-2 text-xs text-neutral-700" data-testid="edit-window" data-open="false">{t('editClosedNote')}</p>;
+}
 
 export function PostComposer({ editing, onDone, defaultLocale, businessName, identity }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string; businessName?: string; identity?: { logoUrl: string | null; verified: boolean } }) {
   const t = useTranslations('businessCommunity.posts');
@@ -208,7 +230,8 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
 /** Server refusals. A correction or an unavailable service has its own state copy; every other code uses the existing error messages. */
 export function PostError({ error, compact }: { error: NonNullable<PostFormState['error']>; compact?: boolean }) {
   const t = useTranslations('businessCommunity.posts');
-  const text = error === 'correction' ? t('states.correction') : error === 'unavailable' ? t('states.unavailable') : t(`errors.${error}`);
+  const tp = useTranslations('dashboard.communityPosts');
+  const text = error === 'correction' ? t('states.correction') : error === 'unavailable' ? t('states.unavailable') : error === 'editClosed' ? tp('editClosed') : t(`errors.${error}`);
   return <p role="alert" className={compact ? 'text-xs text-danger' : 'text-sm text-danger'} data-testid="post-error" data-error={error}>{text}</p>;
 }
 
@@ -260,6 +283,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
 }) {
   const t = useTranslations('businessCommunity.posts');
   const te = useTranslations('loyalty.richEditor');
+  const tp = useTranslations('dashboard.communityPosts');
   const [composer, setComposer] = useState<{ editing: BusinessPost | null } | null>(null);
   const close = () => setComposer(null);
   const groups: { key: 'drafts' | 'review' | 'live' | 'rejected' | 'suspended' | 'archived'; stages: PostStage[] }[] = [
@@ -281,7 +305,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
         if (rows.length === 0) return null;
         return (
           <section key={key} aria-labelledby={`posts-${key}`} className="space-y-2">
-            <h3 id={`posts-${key}`} className="text-sm font-semibold">{t(`groups.${key}`)} <span className="text-neutral-500">({rows.length})</span></h3>
+            <h3 id={`posts-${key}`} className="text-sm font-semibold">{key === 'live' ? tp('groupPublished') : t(`groups.${key}`)} <span className="text-neutral-500">({rows.length})</span></h3>
             <ul className="space-y-2">
               {rows.map((post) => (
                 <li key={post.handle} id={`post-${post.handle}`} className="rounded-md border border-neutral-200 p-3" data-testid="community-post" data-stage={post.stage}>
@@ -299,13 +323,15 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
                   {post.stage === 'rejected' && post.reasonCode ? (
                     <p className="mt-2 text-sm text-danger">{t('rejectedBecause', { reason: t(`reasons.${post.reasonCode as 'spam_or_duplicate'}`) })}</p>
                   ) : null}
+                  <EditWindowNote post={post} />
                   {post.stage === 'awaiting_review' || post.stage === 'live' ? <PublicationNotice view={post.stage === 'awaiting_review' && !post.publication ? { kind: 'standard' } : publicationView(post.stage, post.publication)} /> : null}
                   {writable ? (
                     <div className="mt-3 flex flex-wrap items-start gap-2">
-                      {CAN_EDIT.includes(post.stage) ? (
+                      {CAN_EDIT.includes(post.stage) && post.editable ? (
                         <Button type="button" size="sm" variant="outline" onClick={() => setComposer({ editing: post })}>{t('actions.edit')}</Button>
                       ) : null}
                       {CAN_SUBMIT.includes(post.stage) ? <PostAction handle={post.handle} action={submitPostAction} label={t('actions.submit')} variant="primary" /> : null}
+                      {post.canRestore ? <PostAction handle={post.handle} action={restorePostAction} label={tp('restore')} variant="primary" /> : null}
                       {CAN_ARCHIVE.includes(post.stage) ? <PostAction handle={post.handle} action={archivePostAction} label={t('actions.archive')} variant="outline" /> : null}
                     </div>
                   ) : null}

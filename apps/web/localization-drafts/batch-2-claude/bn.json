@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "সিদ্ধান্তের কারণ (ব্যবসাকে দেখানো হবে)",
   "platform.communityModeration.recordDecision": "সিদ্ধান্ত নথিভুক্ত করুন",
   "platform.communityModeration.rescreenPolicy": "বর্তমান নীতি অনুযায়ী আবার পরীক্ষা করুন",
-  "platform.communityModeration.confirmViolation": "লঙ্ঘন নিশ্চিত করে সরিয়ে দিন"
+  "platform.communityModeration.confirmViolation": "লঙ্ঘন নিশ্চিত করে সরিয়ে দিন",
+  "dashboard.communityPosts.groupPublished": "প্রকাশিত",
+  "dashboard.communityPosts.restore": "পুনরুদ্ধার করুন",
+  "dashboard.communityPosts.editClosed": "এই পোস্টের 24 ঘণ্টার সম্পাদনার সময় শেষ হয়েছে, তাই এটি আর পরিবর্তন করা যাবে না।",
+  "dashboard.communityPosts.editClosedNote": "24 ঘণ্টার সম্পাদনার সময় শেষ হয়েছে। এই পোস্টটি আর সম্পাদনা করা যাবে না।",
+  "dashboard.communityPosts.editRemaining": "সম্পাদনা {hours} ঘণ্টা {minutes} মিনিটে বন্ধ হবে (প্রথম প্রকাশের 24 ঘণ্টা পরে)।"
 }

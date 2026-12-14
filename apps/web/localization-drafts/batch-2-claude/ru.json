@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "Причина решения (видна компании)",
   "platform.communityModeration.recordDecision": "Зафиксировать решение",
   "platform.communityModeration.rescreenPolicy": "Проверить повторно по действующей политике",
-  "platform.communityModeration.confirmViolation": "Подтвердить нарушение и удалить"
+  "platform.communityModeration.confirmViolation": "Подтвердить нарушение и удалить",
+  "dashboard.communityPosts.groupPublished": "Опубликованные",
+  "dashboard.communityPosts.restore": "Восстановить",
+  "dashboard.communityPosts.editClosed": "24-часовой период редактирования этой публикации закончился, поэтому её больше нельзя изменить.",
+  "dashboard.communityPosts.editClosedNote": "24-часовой период редактирования закончился. Эту публикацию больше нельзя редактировать.",
+  "dashboard.communityPosts.editRemaining": "Редактирование закроется через {hours} ч {minutes} мин (через 24 часа после первой публикации)."
 }

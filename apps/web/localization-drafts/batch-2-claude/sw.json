@@ -1842,5 +1842,10 @@
   "platform.communityModeration.decisionReason": "Sababu ya uamuzi (itaonyeshwa kwa biashara)",
   "platform.communityModeration.recordDecision": "Rekodi uamuzi",
   "platform.communityModeration.rescreenPolicy": "Kagua tena kwa kutumia sera ya sasa",
-  "platform.communityModeration.confirmViolation": "Thibitisha ukiukaji na uondoe"
+  "platform.communityModeration.confirmViolation": "Thibitisha ukiukaji na uondoe",
+  "dashboard.communityPosts.groupPublished": "Imechapishwa",
+  "dashboard.communityPosts.restore": "Rejesha",
+  "dashboard.communityPosts.editClosed": "Muda wa saa 24 wa kuhariri chapisho hili umeisha, kwa hiyo haliwezi kubadilishwa tena.",
+  "dashboard.communityPosts.editClosedNote": "Muda wa saa 24 wa kuhariri umeisha. Chapisho hili haliwezi kuhaririwa tena.",
+  "dashboard.communityPosts.editRemaining": "Kuhariri kutafungwa baada ya saa {hours} dakika {minutes} (saa 24 baada ya kuchapishwa kwa mara ya kwanza)."
 }
