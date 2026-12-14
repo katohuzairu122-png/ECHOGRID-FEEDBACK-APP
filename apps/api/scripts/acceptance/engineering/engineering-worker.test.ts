@@ -76,6 +76,16 @@ describe('GOV-ENG-03/04 engineering boundary', () => {
     const result=await handleEngineering(request(token(),'/database'),{...env,TECC_AUDIT_ENABLED:'true'},()=>{});
     expect(result.status).toBe(503);
   });
+  it('exercises scoped recovery and audit review, then revocation, without provider access',async()=>{
+    const scoped={...env,TECC_REVIEW_GRANTS:JSON.stringify(['recovery:review','audit:review'].map(permission=>({subject,permission,expiresAt:now+600,revoked:false})))};
+    const audit=()=>{};
+    const recovery=await handleEngineering(request(token(),'/recovery'),scoped,audit);
+    expect(recovery.status).toBe(200);expect(await recovery.text()).toContain('Restoration readiness: unverified');
+    const auditPage=await handleEngineering(request(token(),'/audit'),scoped,audit);
+    expect(auditPage.status).toBe(200);expect(await auditPage.text()).toContain('last 24 hours');
+    expect(await (await handleEngineering(request(token(),'/releases'),scoped,audit)).text()).toContain('Additional release review permission required');
+    expect((await handleEngineering(request(token(),'/audit'),{...scoped,TECC_REVOKED_SUBJECTS:JSON.stringify([subject])},audit)).status).toBe(404);
+  });
   it('protects every page, returns no cached private content and exposes no write routes', async () => {
     const audit = () => {};
     for (const path of ['/', '/architecture', '/development', '/infrastructure', '/database', '/diagnostics', '/incidents', '/releases', '/security', '/integrations', '/recovery', '/audit']) {
