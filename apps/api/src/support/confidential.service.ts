@@ -24,9 +24,13 @@ export async function reportComplaint(db:Database,actor:Reporter,input:z.infer<t
 export async function ownComplaints(db:Database,actor:Reporter){
  const rows=await db.execute(sql`select id,target_kind as "targetKind",reason,status,revision,outcome,created_at as "createdAt",updated_at as "updatedAt" from gov_eng_complaints where reporter_kind=${actor.kind} and reporter_id=${actor.id}::uuid order by created_at desc,id desc limit 50`);return rows.rows;
 }
+export async function ownComplaintHistory(db:Database,actor:Reporter,id:string){
+ const rows=await db.execute(sql`select e.revision,e.action,e.status,e.outcome,e.created_at as "createdAt" from gov_eng_complaint_events e join gov_eng_complaints c on c.id=e.complaint_id where c.id=${id}::uuid and c.reporter_kind=${actor.kind} and c.reporter_id=${actor.id}::uuid order by e.revision limit 101`);
+ if(!rows.rows.length)throw missing();return rows.rows;
+}
 export async function reviewComplaints(db:Database,env:ConfidentialEnv,actor:string){
  const assign=confidentialGrant(env,actor,'complaint:assign'),review=confidentialGrant(env,actor,'complaint:review');if(!assign&&!review)throw missing();
- const rows=await db.execute(sql`select id,target_kind as "targetKind",reason,evidence_ref as "reportedEvidenceRef",status,revision,assigned_to as "assignedTo",outcome from gov_eng_complaints where reporter_id<>${actor}::uuid and target_user_id<>${actor}::uuid and status<>'resolved' and (${assign} or (${review} and assigned_to=${actor}::uuid)) order by created_at,id limit 50`);return rows.rows;
+ const rows=await db.execute(sql`select id,target_kind as "targetKind",target_user_id as "targetUserId",reason,evidence_ref as "reportedEvidenceRef",status,revision,assigned_to as "assignedTo",outcome,${assign} as "canAssign",(${review} and assigned_to=${actor}::uuid) as "canReview" from gov_eng_complaints where reporter_id<>${actor}::uuid and target_user_id<>${actor}::uuid and status<>'resolved' and (${assign} or (${review} and assigned_to=${actor}::uuid)) order by created_at,id limit 50`);return rows.rows;
 }
 export async function assignComplaint(db:Database,env:ConfidentialEnv,actor:string,input:z.infer<typeof assignmentInput>){
  const b=assignmentInput.parse(input);if(!confidentialGrant(env,actor,'complaint:assign')||!confidentialGrant(env,b.assignee,'complaint:review')||actor.toLowerCase()===b.assignee.toLowerCase())throw missing();

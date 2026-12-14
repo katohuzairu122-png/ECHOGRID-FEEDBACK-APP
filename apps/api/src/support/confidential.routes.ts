@@ -1,4 +1,5 @@
 import {Hono,type Context} from 'hono';
+import {z} from 'zod';
 import {createMiddleware} from 'hono/factory';
 import type {Bindings} from '../config/env';
 import {createDb,type Database} from '../db/client';
@@ -10,17 +11,20 @@ import {AppError} from '../lib/errors';
 import {parseJsonBody} from '../lib/validate';
 import {ok} from '../lib/response';
 import {confidentialEnabled,complaintInput,assignmentInput,decisionInput} from './confidential-policy';
-import {reportComplaint,ownComplaints,reviewComplaints,assignComplaint,advanceComplaint,listTechnicalHandoffs} from './confidential.service';
+import {reportComplaint,ownComplaints,ownComplaintHistory,reviewComplaints,assignComplaint,advanceComplaint,listTechnicalHandoffs} from './confidential.service';
+const historyId=(value:string)=>{const parsed=z.uuid().safeParse(value);if(!parsed.success)throw new AppError('Not found.',404,'NOT_FOUND');return parsed.data;};
 const gate=createMiddleware<{Bindings:Bindings}>(async(c,next)=>{if(!confidentialEnabled(c.env))throw new AppError('Not found.',404,'NOT_FOUND');c.header('Cache-Control','no-store');await next();});
 const staffOnly=createMiddleware<{Bindings:Bindings;Variables:AuthVariables}>(async(c,next)=>{if(c.get('cashier')||c.get('impersonatedBy'))throw new AppError('Not found.',404,'NOT_FOUND');await next();});
 async function useDb<T>(c:Pick<Context<{Bindings:Bindings}>,'env'|'executionCtx'>,fn:(db:Database)=>Promise<T>){const {db,close}=await createDb(c.env.HYPERDRIVE);try{return await fn(db);}finally{c.executionCtx.waitUntil(close());}}
 export const customerComplaintRoutes=new Hono<{Bindings:Bindings;Variables:CustomerAuthVariables}>();
 customerComplaintRoutes.use('*',gate,customerAuthenticate,rateLimitByCustomer());
 customerComplaintRoutes.get('/',async c=>ok(c,await useDb(c,db=>ownComplaints(db,{kind:'customer',id:c.get('customerId')}))));
+customerComplaintRoutes.get('/:id/history',async c=>ok(c,await useDb(c,db=>ownComplaintHistory(db,{kind:'customer',id:c.get('customerId')},historyId(c.req.param('id'))))));
 customerComplaintRoutes.post('/',async c=>{const body=await parseJsonBody(c.req.raw,complaintInput);return ok(c,await useDb(c,db=>reportComplaint(db,{kind:'customer',id:c.get('customerId')},body)),201);});
 export const staffComplaintRoutes=new Hono<{Bindings:Bindings;Variables:AuthVariables&AuditVariables}>();
 staffComplaintRoutes.use('*',gate,authenticate,staffOnly);
 staffComplaintRoutes.get('/',async c=>ok(c,await useDb(c,db=>ownComplaints(db,{kind:'staff',id:c.get('userId')}))));
+staffComplaintRoutes.get('/:id/history',async c=>ok(c,await useDb(c,db=>ownComplaintHistory(db,{kind:'staff',id:c.get('userId')},historyId(c.req.param('id'))))));
 staffComplaintRoutes.post('/',async c=>{const body=await parseJsonBody(c.req.raw,complaintInput);const result=await useDb(c,db=>reportComplaint(db,{kind:'staff',id:c.get('userId')},body));c.set('auditAlreadyRecorded',true);return ok(c,result,201);});
 export const independentGovernanceRoutes=new Hono<{Bindings:Bindings;Variables:AuthVariables&AuditVariables}>();
 independentGovernanceRoutes.use('*',gate,authenticate,staffOnly);

@@ -10,13 +10,14 @@
       "productionCount": 173,
       "latestTimestamp": "1797200000000"
     },
-    "candidateCount": 174,
-    "lastTag": "0173_gov_eng_support_cases",
+    "candidateCount": 175,
+    "lastTag": "0174_gov_ops_confidential_review",
     "expectedPending": [
-      "0173_gov_eng_support_cases"
+      "0173_gov_eng_support_cases",
+      "0174_gov_ops_confidential_review"
     ],
     "fullPrefixHashVerification": "pending",
-    "appeals": "disposable-fixture-only",
+    "appeals": "journaled-dormant-no-runtime-grants",
     "auditSchema": "separate-d1-not-postgresql"
   },
   "sequence": [
@@ -107,11 +108,13 @@
       "GOV_ENG_TRACE_ENABLED",
       "GOV_ENG_FAILURE_EVIDENCE_ENABLED",
       "GOV_ENG_SUPPORT_SYNTHETIC_ENABLED",
-      "GOV_ENG_APPEALS_SYNTHETIC_ENABLED"
+      "GOV_ENG_APPEALS_SYNTHETIC_ENABLED",
+      "GOV_OPS_CONFIDENTIAL_ENABLED"
     ],
     "web": [
       "GOV_ENG_SUPPORT_WEB_ENABLED",
-      "GOV_ENG_APPEALS_WEB_ENABLED"
+      "GOV_ENG_APPEALS_WEB_ENABLED",
+      "GOV_OPS_CONFIDENTIAL_WEB_ENABLED"
     ],
     "engineering": [
       "TECC_ENABLED",
