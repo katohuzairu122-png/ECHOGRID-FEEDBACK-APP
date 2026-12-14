@@ -1,6 +1,6 @@
 import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
-import { BATCH_2_DRAFT_LOCALES, SUPPORTED_LOCALES, textDirection } from '@echo-grid-feedback/shared-types';
+import { BATCH_2_DRAFT_LOCALES, INTENDED_UI_LOCALES, SUPPORTED_LOCALES, textDirection } from '@echo-grid-feedback/shared-types';
 import { composeDraftMessages } from './draft-messages';
 import { loadMessages } from './load-messages';
 import { isLocalLanguagePreview } from './local-preview';
@@ -17,7 +17,7 @@ const nestedLeaves = (value: unknown, prefix = ''): string[] => typeof value ===
 describe('isolated language runtime', () => {
   it('keeps the stable choices and exact approved preview order separate', () => {
     expect(runtimeLocaleChoices(false)).toEqual(SUPPORTED_LOCALES);
-    expect(runtimeLocaleChoices(true)).toEqual([...SUPPORTED_LOCALES, ...BATCH_2_DRAFT_LOCALES]);
+    expect(runtimeLocaleChoices(true)).toEqual(INTENDED_UI_LOCALES);
     expect(textDirection('ur')).toBe('rtl');
     expect(searchRuntimeLocales(runtimeLocaleChoices(true), 'اردو')).toEqual(['ur']);
     expect(searchRuntimeLocales(runtimeLocaleChoices(true), 'espanol')).toEqual(['es']);
@@ -42,10 +42,10 @@ describe('isolated language runtime', () => {
     }
   });
 
-  it.each(BATCH_2_DRAFT_LOCALES)('loads and renders %s only when preview is enabled while keeping governing copy unchanged', async (locale) => {
+  it.each(BATCH_2_DRAFT_LOCALES)('loads and renders %s under preview or approved release while keeping governing copy unchanged', async (locale) => {
     const english = await loadMessages('en');
-    expect(await loadMessages(locale)).toEqual(english);
     const messages = await loadMessages(locale, true);
+    expect(await loadMessages(locale)).toEqual(SUPPORTED_LOCALES.includes(locale) ? messages : english);
     expect(nestedLeaves(messages).sort()).toEqual(nestedLeaves(english).sort());
     expect(messages.legal).toEqual(english.legal);
     expect(messages).toHaveProperty('auth.signup.acceptTermsPrefix', 'I agree to the');

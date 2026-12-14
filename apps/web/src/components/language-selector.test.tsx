@@ -1,3 +1,4 @@
+import { SUPPORTED_LOCALES, LOCALE_REGISTRY } from '@echo-grid-feedback/shared-types';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -16,8 +17,9 @@ describe('LanguageSelector', () => {
     render(<LanguageSelector />);
     const select = screen.getByLabelText('Language');
     expect(select).toHaveValue('en');
-    for (const name of ['English', 'Español', 'Français', 'العربية']) {
-      expect(screen.getByRole('option', { name })).toBeInTheDocument();
+    expect(screen.getAllByRole('option').map(option => option.getAttribute('value'))).toEqual(SUPPORTED_LOCALES);
+    for (const locale of SUPPORTED_LOCALES) {
+      expect(screen.getByRole('option', { name: LOCALE_REGISTRY[locale].nativeName })).toBeInTheDocument();
     }
   });
 
@@ -33,8 +35,12 @@ describe('LanguageSelector', () => {
     expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual(['English', 'Español']);
     await user.clear(search);
     await user.type(search, 'Urdu');
-    expect(screen.getByRole('status')).toHaveTextContent('No available languages match');
-    expect(screen.queryByRole('option', { name: 'اردو' })).not.toBeInTheDocument();
+    if (SUPPORTED_LOCALES.includes('ur')) {
+      expect(screen.getByRole('option', { name: 'اردو' })).toBeInTheDocument();
+    } else {
+      expect(screen.getByRole('status')).toHaveTextContent('No available languages match');
+      expect(screen.queryByRole('option', { name: 'اردو' })).not.toBeInTheDocument();
+    }
   });
 
   it('saves the choice then refreshes the page', async () => {
