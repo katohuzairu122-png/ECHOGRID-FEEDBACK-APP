@@ -23,7 +23,7 @@ export default async function PlatformCustomerDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [t, format] = await Promise.all([getTranslations('platform.customers'), getFormatter()]);
+  const [t, tc, format] = await Promise.all([getTranslations('platform.customers'), getTranslations('platform.console'), getFormatter()]);
 
   let customer: PlatformCustomerDetailDto;
   try {
@@ -45,6 +45,20 @@ export default async function PlatformCustomerDetailPage({
         <h1 className="mt-2 text-2xl font-semibold text-neutral-900">{customer.maskedPhone}</h1>
         <p className="text-sm text-neutral-500">{t('detail.privacyNote')}</p>
       </div>
+
+      {customer.management ? (
+        <Card data-testid="customer-overview">
+          <CardHeader>
+            <CardTitle>{tc('customer.title')}</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-3 text-sm sm:grid-cols-2">
+            <p>{customer.management.phoneVerified ? tc('customer.phoneVerified') : tc('customer.phoneUnverified')}</p>
+            <p>{tc('customer.language')}: {customer.management.preferredLocale ?? tc('customer.languageNone')}</p>
+            <p>{tc('customer.reportsOpen')}: {customer.management.reportsOpen}</p>
+            <p>{tc('customer.reportsTotal')}: {customer.management.reportsTotal}</p>
+          </CardContent>
+        </Card>
+      ) : null}
 
       <Card>
         <CardHeader>

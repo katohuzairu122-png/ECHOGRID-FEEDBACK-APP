@@ -262,9 +262,19 @@ export const customerSanctionEntrySchema = z.object({
 
 export type CustomerSanctionEntryDto = z.infer<typeof customerSanctionEntrySchema>;
 
+/** PCC-05: management facts about an account. Facts and counts only: never names, contact details, content or activity ("present, not exposed"). */
+export const platformCustomerManagementSchema = z.object({
+  phoneVerified: z.boolean(),
+  preferredLocale: z.string().nullable(),
+  reportsOpen: z.number().int().nonnegative(),
+  reportsTotal: z.number().int().nonnegative(),
+});
+export type PlatformCustomerManagementDto = z.infer<typeof platformCustomerManagementSchema>;
+
 export const platformCustomerDetailSchema = platformCustomerSchema.extend({
   warningCount: z.number().int().nonnegative(),
   history: z.array(customerSanctionEntrySchema),
+  management: platformCustomerManagementSchema.optional(),
 });
 
 export type PlatformCustomerDetailDto = z.infer<typeof platformCustomerDetailSchema>;

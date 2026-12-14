@@ -4,6 +4,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import type { PlatformBusinessDto, PlatformTeamMemberDto } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
+import { ParticipationOverview } from './participation-overview';
 import { StatusForm } from './status-form';
 import { ImpersonateButton } from './impersonate-button';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -96,6 +97,8 @@ export default async function BusinessDetailPage({ params }: BusinessDetailPageP
           />
         </CardContent>
       </Card>
+
+      <ParticipationOverview businessId={business.id} />
 
       {user?.platformRole === 'admin' && (
         <Card>

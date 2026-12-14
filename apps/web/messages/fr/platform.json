@@ -418,6 +418,38 @@
     "departmentsTitle": "Départements",
     "departmentsDescription": "Ouvrez un département pour voir ses espaces de travail. Ce que vous pouvez ouvrir dépend de votre rôle administratif.",
     "notYet": "Aucun espace de travail n'est encore disponible dans ce département. Il est prévu dans le programme de la console.",
-    "limitedNote": "Partiel : cet espace ne couvre qu'une partie des capacités du département."
+    "limitedNote": "Partiel : cet espace ne couvre qu'une partie des capacités du département.",
+    "cc": {
+      "title": "Vue d'ensemble opérationnelle",
+      "businesses": "Entreprises",
+      "activeBusinesses": "Entreprises actives",
+      "customers": "Clients inscrits",
+      "restricted": "Clients restreints",
+      "subscriptions": "Abonnements actifs",
+      "billingAttention": "Abonnements à traiter",
+      "accountReports": "Signalements de comptes ouverts",
+      "verifications": "Vérifications à examiner",
+      "postsAwaiting": "Publications en attente de revue",
+      "contentReports": "Signalements de contenu ouverts",
+      "unavailable": "Les chiffres en direct sont indisponibles pour le moment."
+    },
+    "customer": {
+      "title": "Aperçu du compte",
+      "phoneVerified": "Téléphone vérifié",
+      "phoneUnverified": "Téléphone non vérifié",
+      "language": "Langue préférée",
+      "languageNone": "Non définie",
+      "reportsOpen": "Signalements ouverts contre ce compte",
+      "reportsTotal": "Signalements au total"
+    },
+    "business": {
+      "title": "Aperçu de la participation",
+      "branches": "Succursales",
+      "members": "Clients membres",
+      "verification": "Vérification",
+      "subscription": "Abonnement",
+      "livePosts": "Publications publiées",
+      "none": "Aucun"
+    }
   }
 }
