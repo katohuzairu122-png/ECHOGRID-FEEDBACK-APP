@@ -37,10 +37,14 @@ jobs:
         env:
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}
           CONFIRMATION: ${{ inputs.confirmation }}
+          DISPATCH_REF: ${{ github.ref }}
+          RUN_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           test "$CONFIRMATION" = "MIGRATE_PRODUCTION"
+          test "$DISPATCH_REF" = "refs/heads/main"
+          test "$RUN_SHA" = "$EXPECTED_COMMIT"
           test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
           test -n "${DATABASE_URL}"
 

@@ -1,0 +1,128 @@
+{
+  "status": "preparation-only",
+  "repository": "katohuzairu122-png/ECHOGRID-FEEDBACK-APP",
+  "authorization": "none",
+  "migration": {
+    "journal": "apps/api/drizzle/meta/_journal.json",
+    "observed": {
+      "date": "2026-12-14",
+      "stagingCount": 173,
+      "productionCount": 173,
+      "latestTimestamp": "1797200000000"
+    },
+    "candidateCount": 174,
+    "lastTag": "0173_gov_eng_support_cases",
+    "expectedPending": [
+      "0173_gov_eng_support_cases"
+    ],
+    "fullPrefixHashVerification": "pending",
+    "appeals": "disposable-fixture-only",
+    "auditSchema": "separate-d1-not-postgresql"
+  },
+  "sequence": [
+    {
+      "id": "owner-policy",
+      "requires": [
+        "GE-D01",
+        "GE-D02",
+        "GE-D03",
+        "GE-D04",
+        "GE-D06",
+        "GE-D07",
+        "GE-D08",
+        "GE-D09",
+        "GE-D10",
+        "GE-D11",
+        "GE-D12"
+      ]
+    },
+    {
+      "id": "merge-review",
+      "requires": [
+        "exact-head-ci",
+        "owner-merge"
+      ]
+    },
+    {
+      "id": "main-verification",
+      "requires": [
+        "exact-current-main-ci",
+        "migration-prefix-verification",
+        "environment-protection",
+        "backup-evidence",
+        "rollback-evidence"
+      ]
+    },
+    {
+      "id": "migration",
+      "requires": [
+        "explicit-migration-authorization",
+        "protected-environment-review"
+      ]
+    },
+    {
+      "id": "paired-deployment",
+      "requires": [
+        "migration-verification",
+        "explicit-deployment-authorization",
+        "protected-environment-review"
+      ]
+    },
+    {
+      "id": "post-deployment",
+      "requires": [
+        "api-web-provenance",
+        "runtime-smoke",
+        "dormant-feature-verification"
+      ]
+    },
+    {
+      "id": "private-engineering-staging",
+      "requires": [
+        "separate-provider-provisioning",
+        "independent-live-access",
+        "authenticated-browser-acceptance"
+      ]
+    },
+    {
+      "id": "activation",
+      "requires": [
+        "explicit-activation-authorization",
+        "approved-production-runtime-implementation",
+        "live-acceptance",
+        "GE-D13"
+      ]
+    }
+  ],
+  "excluded": [
+    "production appeal fixture",
+    "new runtime grants",
+    "TECC automatic deployment",
+    "automatic activation",
+    "unrestricted provider proxy",
+    "database rollback by destructive down migration"
+  ],
+  "flags": {
+    "api": [
+      "GOV_ENG_TRACE_ENABLED",
+      "GOV_ENG_FAILURE_EVIDENCE_ENABLED",
+      "GOV_ENG_SUPPORT_SYNTHETIC_ENABLED",
+      "GOV_ENG_APPEALS_SYNTHETIC_ENABLED"
+    ],
+    "web": [
+      "GOV_ENG_SUPPORT_WEB_ENABLED",
+      "GOV_ENG_APPEALS_WEB_ENABLED"
+    ],
+    "engineering": [
+      "TECC_ENABLED",
+      "TECC_ACCESS_POLICY_ATTESTED",
+      "TECC_INFRA_DIAGNOSTICS_ENABLED",
+      "TECC_DATABASE_DIAGNOSTICS_ENABLED",
+      "TECC_FAILURE_EVIDENCE_ENABLED",
+      "TECC_RELEASE_REVIEW_ENABLED",
+      "TECC_RECOVERY_REVIEW_ENABLED",
+      "TECC_AUDIT_ENABLED"
+    ]
+  },
+  "verification": "No approval inferred from manifest. Never executes provider calls."
+}

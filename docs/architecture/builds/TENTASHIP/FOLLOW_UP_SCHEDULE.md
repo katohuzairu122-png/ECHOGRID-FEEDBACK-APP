@@ -11,6 +11,8 @@ Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
 ## GOV-ENG — Platform governance and engineering control
 
+Owner follow-up 2026-12-14: FINAL-06 preparation: read-only production/staging ledger observation 173 each vs candidate 174 (0173 support schema apparently pending; full prefix verification pending), offline fail-closed release evidence evaluator/manifest, migration dispatch ref/run SHA hardening, separate migration/deployment/activation sequence and rollback matrix. Exact-head CI, actual protections, provider readiness and Owner authorization pending. No merge, shared migration, deployment, provisioning or activation. [Release preparation](GOV_ENG_FINAL_06_RELEASE_PREPARATION.md).
+
 Owner follow-up 2026-12-14: FINAL-05 extends real signed HTTP support/appeal acceptance against disposable PostgreSQL, scoped TECC recovery/audit review and contained Chromium appeal-panel states. Fixed nondeterministic Stripe minute-bucket integration test via existing injectable clock (runtime unchanged). Prior dedicated recovery workflow passed; exact-head CI and live authenticated operational acceptance pending. FINAL-06 excluded. [Acceptance](GOV_ENG_FINAL_05_ACCEPTANCE.md).
 
 Owner follow-up 2026-12-14: FINAL-03/04 added to #901 after 26/26 previous head workflows and both appeal integration tests passed. Read-only Neon default-branch snapshots verified; Cloudflare inventory unavailable. Separate resource/approval manifest, local SQLite backup/restore proof and append-only replacement guard, disposable PG18 full journal/appeal fixture backup and restoration CI authored. No live provisioning, shared migration, restore or deployment. Hosted execution and Owner policy decisions pending. [Readiness](GOV_ENG_FINAL_03_04_READINESS.md).
