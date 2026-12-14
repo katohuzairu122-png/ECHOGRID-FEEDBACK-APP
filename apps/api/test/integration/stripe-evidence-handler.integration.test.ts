@@ -48,12 +48,12 @@ describe.skipIf(!process.env.DATABASE_URL)('stripe evidence capture handler (int
     JSON.stringify({ id, type: 'customer.subscription.updated', created: 1700000000, livemode: false, data: { object: { id: 'sub_h1', object: 'subscription', customer: 'cus_h1' } }, ...over });
   const sign = (b: string, secret = SECRET) => Stripe.webhooks.generateTestHeaderStringAsync({ payload: b, secret, timestamp: Math.floor(Date.now() / 1000), cryptoProvider: Stripe.createSubtleCryptoProvider() });
 
-  type Opts = { env?: CaptureEnv; header?: string | null; openDb?: typeof openDb; legacy?: (e: Stripe.Event) => Promise<void>; contentLength?: number | null };
+  type Opts = { env?: CaptureEnv; header?: string | null; openDb?: typeof openDb; legacy?: (e: Stripe.Event) => Promise<void>; contentLength?: number | null; now?: () => Date };
   const call = async (a: string, b: string, o: Opts = {}) => {
     const legacy = vi.fn(o.legacy ?? (async () => undefined));
     const open = vi.fn(o.openDb ?? openDb);
     const header = o.header === undefined ? await sign(b) : o.header;
-    const run = () => handleEnforcedCapture({ rawBody: b, signatureHeader: header, contentLength: o.contentLength ?? null, env: o.env ?? baseEnv(a), openDb: open, runLegacy: async (e) => legacy(e) });
+    const run = () => handleEnforcedCapture({ rawBody: b, signatureHeader: header, contentLength: o.contentLength ?? null, env: o.env ?? baseEnv(a), ...(o.now ? { now: o.now } : {}), openDb: open, runLegacy: async (e) => legacy(e) });
     return { run, legacy, open };
   };
   const exec = async (a: string, b: string, o: Opts = {}) => {
@@ -85,14 +85,21 @@ describe.skipIf(!process.env.DATABASE_URL)('stripe evidence capture handler (int
     const a = acct();
     const env = { ...baseEnv(a), EVIDENCE_MAX_BODY_BYTES: '200' };
     const big = body(evtId(), { pad: 'x'.repeat(500) });
-    const r1 = await exec(a, big, { env, header: 'garbage' });
-    const r2 = await exec(a, big, { env, header: await sign(big) });
-    const r3 = await exec(a, '', { env, header: null, contentLength: 5000 });
+    const at = new Date(Math.floor(Date.now() / 60000) * 60000 + 1000);
+    const now = () => at;
+    const r1 = await exec(a, big, { env, header: 'garbage', now });
+    const r2 = await exec(a, big, { env, header: await sign(big), now });
+    const r3 = await exec(a, '', { env, header: null, contentLength: 5000, now });
     for (const r of [r1, r2, r3]) { expect(r.result.status).toBe(413); expect(r.legacy).not.toHaveBeenCalled(); }
     expect(await inbox(a)).toBe(0);
     const b = await buckets(a, 'oversize_rejected');
     expect(b.length).toBe(1); // same minute, deterministic dedupe key
     expect(JSON.stringify(b[0].details)).not.toContain('xxxxx'); // no payload content in the bucket
+    // A genuine next-minute rejection must create a distinct bucket.
+    const next = await exec(a, big, { env, header: 'garbage', now: () => new Date(at.getTime() + 60000) });
+    expect(next.result.status).toBe(413);
+    expect(await buckets(a, 'oversize_rejected')).toHaveLength(2);
+    expect(await inbox(a)).toBe(0);
   });
 
   it.each([

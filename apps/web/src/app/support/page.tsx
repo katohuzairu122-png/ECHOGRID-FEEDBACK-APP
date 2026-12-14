@@ -29,7 +29,8 @@ export default function SupportPage() {
             Email {SUPPORT_EMAIL}
           </a>
         </div>
-        {process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true' && <Link href="/loyalty/dashboard/support" className={buttonVariants({ className: 'mt-5' })}>Open support cases</Link>}
+        {process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true' && <Link href="/loyalty/dashboard/support" className={buttonVariants({ className: 'mt-5' })}>Open customer support cases</Link>}
+        {process.env.GOV_ENG_SUPPORT_WEB_ENABLED==='true'&&<Link href="/dashboard/support" className={buttonVariants({className:'mt-5'})}>Open business support cases</Link>}
         <SupportChannels heading="Chat and follow us" className="mt-6 rounded-xl border border-neutral-200 p-5" />
         <nav aria-label="Support links" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <Link href="/privacy" className="text-brand-700 underline">Privacy</Link>

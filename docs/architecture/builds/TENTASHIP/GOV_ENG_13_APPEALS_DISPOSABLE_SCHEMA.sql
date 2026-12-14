@@ -14,12 +14,13 @@ CREATE TABLE gov_eng_support_appeals (
 CREATE FUNCTION gov_eng_appeal_guard() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF TG_OP='DELETE' THEN RAISE EXCEPTION 'appeal deletion requires approved policy'; END IF;
- IF NOT EXISTS(SELECT 1 FROM gov_eng_support_cases c WHERE c.id=NEW.case_id AND c.source_kind='customer' AND c.status='resolved') THEN RAISE EXCEPTION 'appeal requires resolved customer case'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM gov_eng_support_cases c WHERE c.id=NEW.case_id AND c.source_kind IN ('customer','business') AND c.status='resolved') THEN RAISE EXCEPTION 'appeal requires resolved support case'; END IF;
  IF TG_OP='INSERT' THEN
    IF NEW.status<>'submitted' OR NEW.revision<>0 THEN RAISE EXCEPTION 'invalid appeal state'; END IF;
  ELSE
    IF OLD.status<>'submitted' OR NEW.status NOT IN ('upheld','review_required') OR
       ROW(NEW.id,NEW.case_id,NEW.reason,NEW.created_at) IS DISTINCT FROM ROW(OLD.id,OLD.case_id,OLD.reason,OLD.created_at)
+      OR EXISTS(SELECT 1 FROM gov_eng_support_cases c WHERE c.id=NEW.case_id AND c.actor_id=NEW.reviewed_by)
       OR EXISTS(SELECT 1 FROM audit_log WHERE entity_type='support_case' AND entity_id=NEW.case_id AND action='support.case_transitioned' AND (actor_user_id IS NULL OR actor_user_id=NEW.reviewed_by))
       OR NOT EXISTS(SELECT 1 FROM audit_log WHERE entity_type='support_case' AND entity_id=NEW.case_id AND action='support.case_transitioned')
       OR EXISTS(SELECT 1 FROM user_business_roles g JOIN gov_eng_support_cases c ON c.business_id=g.business_id WHERE c.id=NEW.case_id AND g.user_id=NEW.reviewed_by AND g.deleted_at IS NULL)

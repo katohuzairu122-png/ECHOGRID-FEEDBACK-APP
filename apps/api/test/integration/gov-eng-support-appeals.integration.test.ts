@@ -1,0 +1,105 @@
+import { afterAll,beforeAll,describe,expect,it } from 'vitest';
+import { Client } from 'pg';
+import { Hono } from 'hono';
+import type { Bindings } from '../../src/config/env';
+import { errorHandler } from '../../src/lib/error-handler';
+import { signAccessToken } from '../../src/auth/jwt';
+import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
+import { customerSupportRoutes,businessSupportRoutes,platformSupportRoutes } from '../../src/support/support.routes';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { buildDb } from '../../src/db/client';
+import type { Database } from '../../src/db/client';
+import { submitSupportTicket,advanceSupportTicket } from '../../src/support/support.service';
+import { submitAppeal,ownAppeal,listIndependentAppeals,decideCustomerAppeal } from '../../src/support/support-appeals.service';
+import type { AppealEnv } from '../../src/support/independent-review';
+import { makeFixtures } from './helpers/tentaship-fixtures';
+const url=process.env.DATABASE_URL;
+const safe=url!==undefined&&['localhost','127.0.0.1'].includes(new URL(url).hostname)&&new URL(url).pathname==='/echogrid_test';
+describe.skipIf(!safe)('GOV-ENG-FINAL-01 disposable appeal persistence',()=>{
+ const schema='appeals_'+crypto.randomUUID().replaceAll('-','');
+ let client:Client,db:Database,prior:string,reviewer:string,owner:string,customer:string,business:string;
+ const app=new Hono<{Bindings:Bindings}>();
+ app.route('/api/v1/customer-support',customerSupportRoutes);
+ app.route('/api/v1/business-support',businessSupportRoutes);
+ app.route('/api/v1/platform/support',platformSupportRoutes);
+ app.onError(errorHandler);
+ const staffSecret='synthetic-gov-eng-staff-secret';
+ const customerSecret='synthetic-gov-eng-customer-secret';
+ async function http(method:string,path:string,token:string|null,flags:Partial<Bindings>={},body?:unknown,businessId?:string){
+   const connection=new URL(url!);connection.searchParams.set('options','-c search_path='+schema+',public');
+   const env={HYPERDRIVE:{connectionString:connection.toString()},JWT_ACCESS_SECRET:staffSecret,CUSTOMER_JWT_SECRET:customerSecret,CUSTOMER_API_RATE_LIMITER:{limit:async()=>({success:true})},...grant(reviewer),...flags} as unknown as Bindings;
+   const headers=new Headers();if(token)headers.set('Authorization','Bearer '+token);if(businessId)headers.set('X-Business-Id',businessId);if(body!==undefined)headers.set('Content-Type','application/json');
+   const pending:Promise<unknown>[]=[];
+   const response=await app.request('/api/v1'+path,{method,headers,...(body!==undefined?{body:JSON.stringify(body)}:{})},env,{waitUntil:(p:Promise<unknown>)=>{pending.push(p);},passThroughOnException:()=>{},props:{}});
+   await Promise.all(pending);return {status:response.status,body:await response.json() as {data?:{id:string;status?:string}|{caseId:string}[];error?:{code:string}},cache:response.headers.get('cache-control')};
+ }
+ const grant=(id:string):AppealEnv=>({ENVIRONMENT:'development',GOV_ENG_SUPPORT_SYNTHETIC_ENABLED:'true',GOV_ENG_APPEALS_SYNTHETIC_ENABLED:'true',GOV_ENG_INDEPENDENT_REVIEW_GRANTS:JSON.stringify([{userId:id,permission:'support:independent-review',expiresAt:Math.floor(Date.now()/1000)+600,revoked:false}])});
+ beforeAll(async()=>{
+  client=new Client({connectionString:url});await client.connect();
+  await client.query('CREATE SCHEMA '+schema);
+  await client.query('SET search_path TO '+schema+', public');
+  await client.query(readFileSync(resolve(__dirname,'../../../../docs/architecture/builds/TENTASHIP/GOV_ENG_13_APPEALS_DISPOSABLE_SCHEMA.sql'),'utf8'));
+  db=buildDb(client);const f=makeFixtures(client);
+  prior=(await f.user('appeal-prior')).id;reviewer=(await f.user('appeal-reviewer')).id;owner=(await f.user('appeal-owner',false)).id;
+  customer=await f.customer();business=await f.business('appeal-business');
+  const role=(await client.query("INSERT INTO roles(business_id,name,is_system) VALUES($1,'Owner',true) ON CONFLICT(business_id,name) DO UPDATE SET is_system=true RETURNING id",[business])).rows[0].id;
+  await client.query('INSERT INTO user_business_roles(user_id,business_id,role_id) VALUES($1,$2,$3)',[owner,business,role]);
+ });
+ afterAll(async()=>{if(client){await client.query('SET search_path TO public').catch(()=>undefined);await client.query('DROP SCHEMA IF EXISTS '+schema+' CASCADE').catch(()=>undefined);await client.end();}});
+ async function resolveCase(actor:{kind:'customer'|'business';id:string},businessId?:string){
+  const c=await submitSupportTicket(db,actor,{requestId:crypto.randomUUID(),category:'technical_issue',...(businessId?{businessId}:{})});
+  await advanceSupportTicket(db,prior,c.id,'triaged',0);await advanceSupportTicket(db,prior,c.id,'resolved',1);return c.id;
+ }
+ it('allows only the reporter to submit and an eligible independent reviewer to decide',async()=>{
+  const id=await resolveCase({kind:'customer',id:customer});
+  const actor={kind:'customer' as const,id:customer};
+  const appeal=await submitAppeal(db,actor,id,{reason:'decision_error'});
+  expect((await submitAppeal(db,actor,id,{reason:'decision_error'})).id).toBe(appeal.id);
+  await expect(submitAppeal(db,actor,id,{reason:'missing_evidence'})).rejects.toMatchObject({code:'SUPPORT_APPEAL_CONFLICT'});
+  await expect(ownAppeal(db,{kind:'customer',id:crypto.randomUUID()},id)).rejects.toMatchObject({code:'NOT_FOUND'});
+  expect(await listIndependentAppeals(db,grant(prior),prior)).not.toContainEqual(expect.objectContaining({caseId:id}));
+  await expect(decideCustomerAppeal(db,grant(prior),prior,id,{outcome:'upheld',expectedRevision:0})).rejects.toMatchObject({code:'NOT_FOUND'});
+  expect(await listIndependentAppeals(db,grant(reviewer),reviewer)).toContainEqual(expect.objectContaining({caseId:id}));
+  await expect(client.query("UPDATE gov_eng_support_appeals SET status='upheld',revision=1,reviewed_by=$1,reviewed_at=now() WHERE case_id=$2",[prior,id])).rejects.toThrow();
+  expect(await decideCustomerAppeal(db,grant(reviewer),reviewer,id,{outcome:'review_required',expectedRevision:0})).toMatchObject({status:'review_required',revision:1});
+  await expect(decideCustomerAppeal(db,grant(reviewer),reviewer,id,{outcome:'upheld',expectedRevision:0})).rejects.toMatchObject({code:'SUPPORT_APPEAL_CONFLICT'});
+ });
+ it('exercises signed HTTP customer and independent reviewer journeys with live DB checks',async()=>{
+  const ct=await signCustomerAccessToken(customer,customerSecret);
+  const f=makeFixtures(client);
+  const other=await f.customer();
+  const ot=await signCustomerAccessToken(other,customerSecret);
+  const pt=await signAccessToken(prior,staffSecret), rt=await signAccessToken(reviewer,staffSecret),bt=await signAccessToken(owner,staffSecret);
+  expect((await http('GET','/customer-support/cases',null)).status).toBe(401);
+  expect((await http('GET','/customer-support/cases',pt)).status).toBe(401);
+  expect((await http('GET','/platform/support/appeals',ct)).status).toBe(401);
+  expect((await http('GET','/platform/support/appeals',bt)).status).toBe(403);
+  for(const ENVIRONMENT of ['production','staging'] as const)expect((await http('GET','/customer-support/cases',ct,{ENVIRONMENT})).status).toBe(404);
+  const opened=await http('POST','/customer-support/cases',ct,{}, {requestId:crypto.randomUUID(),category:'technical_issue'});
+  expect(opened.status).toBe(201);expect(opened.cache).toContain('no-store');
+  const id=(opened.body.data as {id:string}).id;
+  expect((await http('GET','/customer-support/cases/'+id,ot)).status).toBe(404);
+  expect((await http('POST','/customer-support/cases/'+id+'/appeal',ct,{}, {reason:'decision_error'})).status).toBe(404);
+  for(const [next,expectedRevision] of [['triaged',0],['resolved',1]] as const)expect((await http('POST','/platform/support/cases/'+id+'/transition',pt,{}, {next,expectedRevision})).status).toBe(200);
+  expect((await http('POST','/customer-support/cases/'+id+'/appeal',ct,{}, {reason:'decision_error'})).status).toBe(201);
+  expect((await http('GET','/customer-support/cases/'+id+'/appeal',ot)).status).toBe(404);
+  expect((await http('GET','/platform/support/appeals',pt,grant(prior))).body.data).not.toContainEqual(expect.objectContaining({caseId:id}));
+  expect((await http('GET','/platform/support/appeals',rt)).body.data).toContainEqual(expect.objectContaining({caseId:id}));
+  expect((await http('POST','/platform/support/cases/'+id+'/appeal/decision',pt,grant(prior),{outcome:'upheld',expectedRevision:0})).status).toBe(404);
+  expect((await http('POST','/platform/support/cases/'+id+'/appeal/decision',rt,{}, {outcome:'review_required',expectedRevision:0})).status).toBe(200);
+  expect((await http('GET','/customer-support/cases/'+id+'/appeal',ct)).body.data).toMatchObject({status:'review_required'});
+  expect((await http('POST','/platform/support/cases/'+id+'/appeal/decision',rt,{}, {outcome:'upheld',expectedRevision:0})).status).toBe(409);
+  expect((await http('GET','/platform/support/appeals',rt,{GOV_ENG_INDEPENDENT_REVIEW_GRANTS:'[]'})).status).toBe(404);
+ });
+ it('binds a business appeal to the original reporter and current business-wide Owner grant',async()=>{
+  const id=await resolveCase({kind:'business',id:owner},business);
+  const actor={kind:'business' as const,id:owner,businessId:business};
+  await expect(submitAppeal(db,{...actor,businessId:crypto.randomUUID()},id,{reason:'conflict_of_interest'})).rejects.toMatchObject({code:'NOT_FOUND'});
+  expect(await submitAppeal(db,actor,id,{reason:'conflict_of_interest'})).toMatchObject({status:'submitted'});
+  expect(await listIndependentAppeals(db,grant(owner),owner)).not.toContainEqual(expect.objectContaining({caseId:id}));
+  expect(await decideCustomerAppeal(db,grant(reviewer),reviewer,id,{outcome:'upheld',expectedRevision:0})).toMatchObject({status:'upheld'});
+  await client.query('UPDATE user_business_roles SET deleted_at=now() WHERE user_id=$1 AND business_id=$2',[owner,business]);
+  await expect(ownAppeal(db,actor,id)).rejects.toMatchObject({code:'NOT_FOUND'});
+ });
+});
