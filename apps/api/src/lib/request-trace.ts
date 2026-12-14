@@ -1,5 +1,6 @@
 import { createMiddleware } from 'hono/factory';
 import type { Bindings } from '../config/env';
+import { traceKey, parseFailureEvidence, validTrace } from './engineering-failure-evidence';
 
 export const TRACE_HEADER = 'X-Tentaship-Trace-Id';
 const modules = ['auth','customer-auth','customer-session','customer-account','loyalty','b2b','billing','platform','branches','cashier-sessions','feedback','network','customer-support','business-support'] as const;
@@ -16,13 +17,21 @@ export function releaseFor(value: unknown): string {
 export function createRequestTrace(emit: (event: TraceEvent) => void = (event) => console.error(JSON.stringify(event))) {
   return createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
     if (c.env?.GOV_ENG_TRACE_ENABLED !== 'true') return next();
-    const traceId = crypto.randomUUID();
+    const generated = crypto.randomUUID();
     await next();
+    const reference = c.res.headers.get('X-Tentaship-Error-Reference');
+    const traceId = reference && validTrace(reference) ? reference : generated;
     c.header(TRACE_HEADER, traceId);
     if (c.res.status < 500) return;
     const environment = ['production','staging','development'].includes(c.env.ENVIRONMENT) ? c.env.ENVIRONMENT : 'unknown';
     try {
-      emit({ event: 'tentaship.api.failure', traceId, service: 'api', module: moduleFor(c.req.path), status: c.res.status, release: releaseFor(c.env.GOV_ENG_RELEASE_SHA), environment });
+      const evidence = parseFailureEvidence({ event: 'tentaship.api.failure', traceId, service: 'api', module: moduleFor(c.req.path), status: c.res.status, release: releaseFor(c.env.GOV_ENG_RELEASE_SHA), environment }, traceId);
+      if (!evidence) return;
+      emit(evidence);
+      if (c.env.GOV_ENG_FAILURE_EVIDENCE_ENABLED === 'true' && c.env.GOV_ENG_FAILURE_EVIDENCE) {
+        // Dedicated namespace only. Provisional 24h TTL; activation requires retention approval.
+        c.executionCtx.waitUntil(c.env.GOV_ENG_FAILURE_EVIDENCE.put(traceKey(traceId), JSON.stringify(evidence), { expirationTtl: 86400 }).catch(() => undefined));
+      }
     } catch {
       // Diagnostic delivery must never replace a response.
     }

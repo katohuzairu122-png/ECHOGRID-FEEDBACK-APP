@@ -59,6 +59,23 @@ describe('GOV-ENG-03/04 engineering boundary', () => {
     }
     expect(await authorizeEngineering(request(token()), { ...env, TECC_READ_GRANTS: '{' }, now)).toBeNull();
   });
+  it('enforces emergency lockdown and subject revocation on signed sessions', async () => {
+    expect(await authorizeEngineering(request(token()), {...env,TECC_EMERGENCY_LOCKDOWN:'true'}, now)).toBeNull();
+    expect(await authorizeEngineering(request(token()), {...env,TECC_EMERGENCY_LOCKDOWN:'TRUE'}, now)).toBeNull();
+    expect(await authorizeEngineering(request(token()), {...env,TECC_REVOKED_SUBJECTS:JSON.stringify([subject])}, now)).toBeNull();
+    expect(await authorizeEngineering(request(token()), {...env,TECC_REVOKED_SUBJECTS:'invalid'}, now)).toBeNull();
+  });
+  it('does not expose review data through ordinary engineering grants', async () => {
+    const audit=()=>{};
+    for(const path of ['/releases','/security']){
+      const response=await handleEngineering(request(token(),path),env,audit);
+      expect(await response.text()).toContain('Additional');
+    }
+  });
+  it('fails closed when required audit storage is unavailable',async()=>{
+    const result=await handleEngineering(request(token(),'/database'),{...env,TECC_AUDIT_ENABLED:'true'},()=>{});
+    expect(result.status).toBe(503);
+  });
   it('protects every page, returns no cached private content and exposes no write routes', async () => {
     const audit = () => {};
     for (const path of ['/', '/architecture', '/development', '/infrastructure', '/database', '/diagnostics', '/incidents', '/releases', '/security', '/integrations', '/recovery', '/audit']) {
