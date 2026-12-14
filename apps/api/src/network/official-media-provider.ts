@@ -22,7 +22,8 @@ async function bounded(response: Response, cap: number): Promise<Uint8Array> {
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   return bytes;
 }
-export function officialMediaAdapters(binding: OfficialMediaServiceBinding): { processor: OfficialMediaProcessor; moderator: OfficialMediaModerator } {
+export function officialMediaAdapters(binding: OfficialMediaServiceBinding, approvedPolicyVersion: string): { processor: OfficialMediaProcessor; moderator: OfficialMediaModerator } {
+  if (!approvedPolicyVersion || approvedPolicyVersion !== approvedPolicyVersion.trim() || approvedPolicyVersion.length > 128) throw new Error('approved visual policy required');
   const call = (path: string, input: { bytes: Uint8Array; checksum: string; contentType: string }) => binding.fetch(new Request('https://official-media.internal' + path, {
     method: 'POST', body: input.bytes as unknown as BodyInit, headers: { 'Content-Type': input.contentType, 'X-Input-Sha256': input.checksum },
     signal: AbortSignal.timeout(25000),
@@ -39,6 +40,7 @@ export function officialMediaAdapters(binding: OfficialMediaServiceBinding): { p
     moderator: { async screen(input) {
       const r = await call('/screen', input);
       const j = JSON.parse(new TextDecoder().decode(await bounded(r, 8192))) as Awaited<ReturnType<OfficialMediaModerator['screen']>>;
+      if (!j || j.policyVersion !== approvedPolicyVersion) throw new Error('unapproved visual policy evidence');
       return j;
     } },
   };

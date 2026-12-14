@@ -115,7 +115,7 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     const upload = () => new Request('https://test.invalid', {method:'POST',body:png as unknown as BodyInit,headers:{'Content-Type':'image/png'}});
     let screen = 'PASS';
     const env = {
-      NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true', OFFICIAL_MEDIA_BUCKET:bucket, OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000',
+      NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true', OFFICIAL_MEDIA_BUCKET:bucket, OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000', OFFICIAL_MEDIA_MODERATION_POLICY_VERSION:'test-only',
       OFFICIAL_MEDIA_PROCESSOR:{async fetch(request:Request) {
         const bytes = new Uint8Array(await request.arrayBuffer());
         const hash = await sha256Hex(bytes);
@@ -133,6 +133,9 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     await expect(svc.attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_SCREENING_NOT_PASSED'});
     expect(await svc.get(post.handle,owner)).toBeNull();
     screen='PASS';
+    await expect(new OfficialAttachmentService(db,{...env,OFFICIAL_MEDIA_MODERATION_POLICY_VERSION:undefined}).attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_UNAVAILABLE'});
+    await expect(new OfficialAttachmentService(db,{...env,OFFICIAL_MEDIA_MODERATION_POLICY_VERSION:'wrong-version'}).attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_PROCESSING_UNAVAILABLE'});
+    expect(await svc.get(post.handle,owner)).toBeNull();
     const lowQuota=new OfficialAttachmentService(db,{...env,OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1'});
     await expect(lowQuota.attach(post.handle,owner,'admin',upload())).rejects.toMatchObject({code:'MEDIA_QUOTA_REACHED'});
     bucket.failNext=true;
@@ -177,7 +180,7 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     let available=false;
     let normalizeCalls=0;
     const env={
-      NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true',OFFICIAL_MEDIA_BUCKET:bucket,OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000',OFFICIAL_MEDIA_RETENTION_POLICY_VERSION:'disposable-policy',
+      NETWORK_OFFICIAL_ATTACHMENTS_ENABLED:'true',OFFICIAL_MEDIA_BUCKET:bucket,OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES:'1000000',OFFICIAL_MEDIA_RETENTION_POLICY_VERSION:'disposable-policy',OFFICIAL_MEDIA_MODERATION_POLICY_VERSION:'synthetic',
       JOBS:{send:async (job:{jobId:string})=>{queued.push(job.jobId);}},
       OFFICIAL_MEDIA_PROCESSOR:{async fetch(request:Request){
         const bytes=new Uint8Array(await request.arrayBuffer());const hash=await sha256Hex(bytes);
@@ -194,6 +197,7 @@ describe.skipIf(!process.env.DATABASE_URL)('MEDIA-01 official direct publishing 
     const {post,revision}=await draft('Official queued attachment.');
     await expect(svc.start(post.handle,otherAdmin,'admin',upload())).rejects.toMatchObject({status:404});
     await expect(new OfficialMediaJobService(db,{...env,OFFICIAL_MEDIA_RETENTION_POLICY_VERSION:undefined}).start(post.handle,owner,'admin',upload())).rejects.toMatchObject({status:404});
+    await expect(new OfficialMediaJobService(db,{...env,OFFICIAL_MEDIA_MODERATION_POLICY_VERSION:undefined}).start(post.handle,owner,'admin',upload())).rejects.toMatchObject({status:404});
     const first=await svc.start(post.handle,owner,'admin',upload());
     expect(first.state).toBe('UPLOADED');
     expect(bucket.objects.has('official/input/'+first.jobId)).toBe(true);
