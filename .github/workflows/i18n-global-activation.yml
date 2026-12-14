@@ -8,6 +8,10 @@ on:
       - 'apps/web/src/i18n/**'
       - 'apps/web/src/components/language-selector*'
       - 'apps/web/scripts/i18n-activation-review.mjs'
+      - 'apps/web/e2e/i18n-global-activation.spec.ts'
+      - 'apps/web/playwright.i18n-global-activation.config.ts'
+      - 'apps/api/scripts/customer-auth-r5-browser-fixture.ts'
+      - 'apps/api/src/customer-language/**'
       - 'packages/shared-types/src/locale-registry.ts'
       - 'apps/api/test/integration/interface-locale-preferences.integration.test.ts'
       - '.github/workflows/i18n-global-activation.yml'
@@ -47,3 +51,48 @@ jobs:
           path: ${{ runner.temp }}/i18n-review/
           retention-days: 7
           if-no-files-found: error
+
+  authenticated-browser:
+    name: Isolated global-language Chromium acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_customer_auth_r5_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U echogrid -d echogrid_customer_auth_r5_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: 'true'
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_customer_auth_r5_test
+      CUSTOMER_AUTH_R5_TEST_ONLY: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare isolated credentials
+        run: node tools/prepare-customer-auth-r5-env.mjs
+      - name: Verify disposable identity and migrate
+        run: |
+          test "$DATABASE_URL" = 'postgresql://echogrid:echogrid@localhost:5432/echogrid_customer_auth_r5_test'
+          test "$(psql "$DATABASE_URL" -Atc "select current_setting('server_version_num')::int / 10000")" = '18'
+          pnpm --filter @echo-grid-feedback/api db:migrate
+      - run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium
+      - name: Real signed-in release-gated preference persistence
+        run: TENTASHIP_I18N_LOCAL_PREVIEW=false pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.i18n-global-activation.config.ts
+      - name: Isolated preview all 16 languages without account writes
+        run: TENTASHIP_I18N_LOCAL_PREVIEW=true pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.i18n-global-activation.config.ts
