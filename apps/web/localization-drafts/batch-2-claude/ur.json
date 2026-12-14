@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "بحال کریں",
   "dashboard.communityPosts.editClosed": "اس پوسٹ کی 24 گھنٹے کی ترمیم کی مدت ختم ہو چکی ہے، اس لیے اب اسے تبدیل نہیں کیا جا سکتا۔",
   "dashboard.communityPosts.editClosedNote": "24 گھنٹے کی ترمیم کی مدت ختم ہو چکی ہے۔ اس پوسٹ میں اب ترمیم نہیں کی جا سکتی۔",
-  "dashboard.communityPosts.editRemaining": "ترمیم {hours} گھنٹے {minutes} منٹ میں بند ہو جائے گی (پہلی اشاعت کے 24 گھنٹے بعد)۔"
+  "dashboard.communityPosts.editRemaining": "ترمیم {hours} گھنٹے {minutes} منٹ میں بند ہو جائے گی (پہلی اشاعت کے 24 گھنٹے بعد)۔",
+  "platform.console.departments.commandCentre": "کمانڈ سینٹر",
+  "platform.console.departments.participants": "شرکا کا انتظام",
+  "platform.console.departments.network": "نیٹ ورک کا انتظام",
+  "platform.console.departments.publishing": "اشاعت اور میڈیا",
+  "platform.console.departments.commercial": "تجارتی انتظام",
+  "platform.console.departments.governance": "گورننس اور نفاذ",
+  "platform.console.departments.communications": "مواصلات اور معاونت",
+  "platform.console.departments.access": "انتظامی رسائی اور سلامتی",
+  "platform.console.departments.systemOperations": "سسٹم آپریشنز",
+  "platform.console.departments.configuration": "پلیٹ فارم کی ترتیب",
+  "platform.console.workspaces.support": "معاونتی کیسز",
+  "platform.console.status.available": "دستیاب",
+  "platform.console.status.limited": "جزوی",
+  "platform.console.departmentsTitle": "شعبے",
+  "platform.console.departmentsDescription": "کسی شعبے کو کھول کر اس کے ورک اسپیس دیکھیں۔ آپ کیا کھول سکتے ہیں اس کا انحصار آپ کے انتظامی کردار پر ہے۔",
+  "platform.console.notYet": "اس شعبے میں ابھی کوئی ورک اسپیس دستیاب نہیں۔ یہ کنسول پروگرام میں طے شدہ ہے۔",
+  "platform.console.limitedNote": "جزوی: یہ ورک اسپیس شعبے کی صلاحیت کا صرف ایک حصہ احاطہ کرتا ہے۔"
 }

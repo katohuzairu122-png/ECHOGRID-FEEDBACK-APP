@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "Restaurar",
   "dashboard.communityPosts.editClosed": "O período de edição de 24 horas desta publicação terminou, por isso ela não pode mais ser alterada.",
   "dashboard.communityPosts.editClosedNote": "O período de edição de 24 horas terminou. Esta publicação não pode mais ser editada.",
-  "dashboard.communityPosts.editRemaining": "A edição fecha em {hours} h {minutes} min (24 horas após a primeira publicação)."
+  "dashboard.communityPosts.editRemaining": "A edição fecha em {hours} h {minutes} min (24 horas após a primeira publicação).",
+  "platform.console.departments.commandCentre": "Centro de Comando",
+  "platform.console.departments.participants": "Gestão de Participantes",
+  "platform.console.departments.network": "Gestão da Rede",
+  "platform.console.departments.publishing": "Publicação e Mídia",
+  "platform.console.departments.commercial": "Gestão Comercial",
+  "platform.console.departments.governance": "Governança e Fiscalização",
+  "platform.console.departments.communications": "Comunicações e Suporte",
+  "platform.console.departments.access": "Acesso Administrativo e Segurança",
+  "platform.console.departments.systemOperations": "Operações do Sistema",
+  "platform.console.departments.configuration": "Configuração da Plataforma",
+  "platform.console.workspaces.support": "Casos de suporte",
+  "platform.console.status.available": "Disponível",
+  "platform.console.status.limited": "Parcial",
+  "platform.console.departmentsTitle": "Departamentos",
+  "platform.console.departmentsDescription": "Abra um departamento para ver os seus espaços de trabalho. O que você pode abrir depende do seu papel administrativo.",
+  "platform.console.notYet": "Ainda não há espaço de trabalho disponível neste departamento. Ele está previsto no programa do console.",
+  "platform.console.limitedNote": "Parcial: este espaço de trabalho cobre apenas parte da capacidade do departamento."
 }

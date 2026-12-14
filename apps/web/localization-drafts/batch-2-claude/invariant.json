@@ -219,5 +219,11 @@
  },
  "legal.privacyCenter.history.version": {
   "de": "Version"
+ },
+ "platform.console.departments.commandCentre": {
+  "fil": "Command Centre"
+ },
+ "platform.console.status.available": {
+  "fil": "Available"
  }
 }

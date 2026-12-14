@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "पुनर्स्थापित करें",
   "dashboard.communityPosts.editClosed": "इस पोस्ट की 24 घंटे की संपादन अवधि समाप्त हो चुकी है, इसलिए इसे अब बदला नहीं जा सकता।",
   "dashboard.communityPosts.editClosedNote": "24 घंटे की संपादन अवधि समाप्त हो चुकी है। इस पोस्ट को अब संपादित नहीं किया जा सकता।",
-  "dashboard.communityPosts.editRemaining": "संपादन {hours} घं {minutes} मि में बंद होगा (पहले प्रकाशन के 24 घंटे बाद)।"
+  "dashboard.communityPosts.editRemaining": "संपादन {hours} घं {minutes} मि में बंद होगा (पहले प्रकाशन के 24 घंटे बाद)।",
+  "platform.console.departments.commandCentre": "कमांड सेंटर",
+  "platform.console.departments.participants": "प्रतिभागी प्रबंधन",
+  "platform.console.departments.network": "नेटवर्क प्रबंधन",
+  "platform.console.departments.publishing": "प्रकाशन और मीडिया",
+  "platform.console.departments.commercial": "वाणिज्यिक प्रबंधन",
+  "platform.console.departments.governance": "शासन और प्रवर्तन",
+  "platform.console.departments.communications": "संचार और सहायता",
+  "platform.console.departments.access": "प्रशासनिक पहुँच और सुरक्षा",
+  "platform.console.departments.systemOperations": "सिस्टम संचालन",
+  "platform.console.departments.configuration": "प्लेटफ़ॉर्म कॉन्फ़िगरेशन",
+  "platform.console.workspaces.support": "सहायता मामले",
+  "platform.console.status.available": "उपलब्ध",
+  "platform.console.status.limited": "आंशिक",
+  "platform.console.departmentsTitle": "विभाग",
+  "platform.console.departmentsDescription": "किसी विभाग को खोलकर उसके कार्यक्षेत्र देखें। आप क्या खोल सकते हैं, यह आपकी प्रशासनिक भूमिका पर निर्भर है।",
+  "platform.console.notYet": "इस विभाग में अभी कोई कार्यक्षेत्र उपलब्ध नहीं है। यह कंसोल कार्यक्रम में निर्धारित है।",
+  "platform.console.limitedNote": "आंशिक: यह कार्यक्षेत्र विभाग की क्षमता का केवल एक हिस्सा कवर करता है।"
 }

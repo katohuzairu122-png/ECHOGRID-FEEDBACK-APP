@@ -394,5 +394,30 @@
     "recordDecision": "Record decision",
     "rescreenPolicy": "Re-screen with current policy",
     "confirmViolation": "Confirm violation and remove"
+  },
+  "console": {
+    "departments": {
+      "commandCentre": "Command Centre",
+      "participants": "Participant Management",
+      "network": "Network Management",
+      "publishing": "Publishing and Media",
+      "commercial": "Commercial Management",
+      "governance": "Governance and Enforcement",
+      "communications": "Communications and Support",
+      "access": "Administrative Access and Security",
+      "systemOperations": "System Operations",
+      "configuration": "Platform Configuration"
+    },
+    "workspaces": {
+      "support": "Support cases"
+    },
+    "status": {
+      "available": "Available",
+      "limited": "Partial"
+    },
+    "departmentsTitle": "Departments",
+    "departmentsDescription": "Open a department to see its workspaces. What you can open follows your administrative role.",
+    "notYet": "No workspace is available in this department yet. It is scheduled in the console programme.",
+    "limitedNote": "Partial: this workspace covers only part of the department's capability."
   }
 }

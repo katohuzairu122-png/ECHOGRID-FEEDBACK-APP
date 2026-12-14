@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "恢复",
   "dashboard.communityPosts.editClosed": "此帖子的 24 小时编辑期已结束，因此无法再更改。",
   "dashboard.communityPosts.editClosedNote": "24 小时编辑期已结束。此帖子无法再编辑。",
-  "dashboard.communityPosts.editRemaining": "编辑将在 {hours} 小时 {minutes} 分钟后关闭（首次发布后 24 小时）。"
+  "dashboard.communityPosts.editRemaining": "编辑将在 {hours} 小时 {minutes} 分钟后关闭（首次发布后 24 小时）。",
+  "platform.console.departments.commandCentre": "指挥中心",
+  "platform.console.departments.participants": "参与者管理",
+  "platform.console.departments.network": "网络管理",
+  "platform.console.departments.publishing": "发布与媒体",
+  "platform.console.departments.commercial": "商务管理",
+  "platform.console.departments.governance": "治理与执行",
+  "platform.console.departments.communications": "沟通与支持",
+  "platform.console.departments.access": "管理访问与安全",
+  "platform.console.departments.systemOperations": "系统运维",
+  "platform.console.departments.configuration": "平台配置",
+  "platform.console.workspaces.support": "支持案例",
+  "platform.console.status.available": "可用",
+  "platform.console.status.limited": "部分",
+  "platform.console.departmentsTitle": "部门",
+  "platform.console.departmentsDescription": "打开一个部门以查看其工作区。您可打开的内容取决于您的管理角色。",
+  "platform.console.notYet": "此部门尚无可用的工作区。它已列入控制台计划。",
+  "platform.console.limitedNote": "部分：此工作区仅涵盖该部门的一部分能力。"
 }

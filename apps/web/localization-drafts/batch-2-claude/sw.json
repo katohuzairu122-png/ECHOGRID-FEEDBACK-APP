@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "Rejesha",
   "dashboard.communityPosts.editClosed": "Muda wa saa 24 wa kuhariri chapisho hili umeisha, kwa hiyo haliwezi kubadilishwa tena.",
   "dashboard.communityPosts.editClosedNote": "Muda wa saa 24 wa kuhariri umeisha. Chapisho hili haliwezi kuhaririwa tena.",
-  "dashboard.communityPosts.editRemaining": "Kuhariri kutafungwa baada ya saa {hours} dakika {minutes} (saa 24 baada ya kuchapishwa kwa mara ya kwanza)."
+  "dashboard.communityPosts.editRemaining": "Kuhariri kutafungwa baada ya saa {hours} dakika {minutes} (saa 24 baada ya kuchapishwa kwa mara ya kwanza).",
+  "platform.console.departments.commandCentre": "Kituo cha Amri",
+  "platform.console.departments.participants": "Usimamizi wa Washiriki",
+  "platform.console.departments.network": "Usimamizi wa Mtandao",
+  "platform.console.departments.publishing": "Uchapishaji na Vyombo vya Habari",
+  "platform.console.departments.commercial": "Usimamizi wa Kibiashara",
+  "platform.console.departments.governance": "Utawala na Utekelezaji",
+  "platform.console.departments.communications": "Mawasiliano na Msaada",
+  "platform.console.departments.access": "Ufikiaji wa Kiutawala na Usalama",
+  "platform.console.departments.systemOperations": "Uendeshaji wa Mfumo",
+  "platform.console.departments.configuration": "Usanidi wa Jukwaa",
+  "platform.console.workspaces.support": "Kesi za msaada",
+  "platform.console.status.available": "Inapatikana",
+  "platform.console.status.limited": "Sehemu",
+  "platform.console.departmentsTitle": "Idara",
+  "platform.console.departmentsDescription": "Fungua idara ili kuona maeneo yake ya kazi. Unachoweza kufungua kinategemea nafasi yako ya kiutawala.",
+  "platform.console.notYet": "Hakuna eneo la kazi linalopatikana katika idara hii bado. Limepangwa katika programu ya kiweko.",
+  "platform.console.limitedNote": "Sehemu: eneo hili la kazi linashughulikia sehemu tu ya uwezo wa idara."
 }

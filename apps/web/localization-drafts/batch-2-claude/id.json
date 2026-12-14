@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "Pulihkan",
   "dashboard.communityPosts.editClosed": "Masa penyuntingan 24 jam untuk kiriman ini telah berakhir, sehingga tidak dapat diubah lagi.",
   "dashboard.communityPosts.editClosedNote": "Masa penyuntingan 24 jam telah berakhir. Kiriman ini tidak dapat disunting lagi.",
-  "dashboard.communityPosts.editRemaining": "Penyuntingan ditutup dalam {hours} j {minutes} m (24 jam setelah publikasi pertama)."
+  "dashboard.communityPosts.editRemaining": "Penyuntingan ditutup dalam {hours} j {minutes} m (24 jam setelah publikasi pertama).",
+  "platform.console.departments.commandCentre": "Pusat Komando",
+  "platform.console.departments.participants": "Manajemen Peserta",
+  "platform.console.departments.network": "Manajemen Jaringan",
+  "platform.console.departments.publishing": "Publikasi dan Media",
+  "platform.console.departments.commercial": "Manajemen Komersial",
+  "platform.console.departments.governance": "Tata Kelola dan Penegakan",
+  "platform.console.departments.communications": "Komunikasi dan Dukungan",
+  "platform.console.departments.access": "Akses Administratif dan Keamanan",
+  "platform.console.departments.systemOperations": "Operasi Sistem",
+  "platform.console.departments.configuration": "Konfigurasi Platform",
+  "platform.console.workspaces.support": "Kasus dukungan",
+  "platform.console.status.available": "Tersedia",
+  "platform.console.status.limited": "Sebagian",
+  "platform.console.departmentsTitle": "Departemen",
+  "platform.console.departmentsDescription": "Buka departemen untuk melihat ruang kerjanya. Apa yang dapat Anda buka bergantung pada peran administratif Anda.",
+  "platform.console.notYet": "Belum ada ruang kerja yang tersedia di departemen ini. Ruang kerja ini dijadwalkan dalam program konsol.",
+  "platform.console.limitedNote": "Sebagian: ruang kerja ini hanya mencakup sebagian kemampuan departemen."
 }

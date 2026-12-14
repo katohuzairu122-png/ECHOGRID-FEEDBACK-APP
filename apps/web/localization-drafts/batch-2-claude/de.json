@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "Wiederherstellen",
   "dashboard.communityPosts.editClosed": "Der 24-stündige Bearbeitungszeitraum für diesen Beitrag ist abgelaufen, er kann daher nicht mehr geändert werden.",
   "dashboard.communityPosts.editClosedNote": "Der 24-stündige Bearbeitungszeitraum ist abgelaufen. Dieser Beitrag kann nicht mehr bearbeitet werden.",
-  "dashboard.communityPosts.editRemaining": "Die Bearbeitung endet in {hours} Std. {minutes} Min. (24 Stunden nach der ersten Veröffentlichung)."
+  "dashboard.communityPosts.editRemaining": "Die Bearbeitung endet in {hours} Std. {minutes} Min. (24 Stunden nach der ersten Veröffentlichung).",
+  "platform.console.departments.commandCentre": "Kommandozentrale",
+  "platform.console.departments.participants": "Teilnehmerverwaltung",
+  "platform.console.departments.network": "Netzwerkverwaltung",
+  "platform.console.departments.publishing": "Veröffentlichung und Medien",
+  "platform.console.departments.commercial": "Kommerzielle Verwaltung",
+  "platform.console.departments.governance": "Governance und Durchsetzung",
+  "platform.console.departments.communications": "Kommunikation und Support",
+  "platform.console.departments.access": "Administrativer Zugriff und Sicherheit",
+  "platform.console.departments.systemOperations": "Systembetrieb",
+  "platform.console.departments.configuration": "Plattformkonfiguration",
+  "platform.console.workspaces.support": "Support-Fälle",
+  "platform.console.status.available": "Verfügbar",
+  "platform.console.status.limited": "Teilweise",
+  "platform.console.departmentsTitle": "Abteilungen",
+  "platform.console.departmentsDescription": "Öffnen Sie eine Abteilung, um ihre Arbeitsbereiche zu sehen. Was Sie öffnen können, richtet sich nach Ihrer administrativen Rolle.",
+  "platform.console.notYet": "In dieser Abteilung ist noch kein Arbeitsbereich verfügbar. Er ist im Konsolenprogramm eingeplant.",
+  "platform.console.limitedNote": "Teilweise: Dieser Arbeitsbereich deckt nur einen Teil der Fähigkeiten der Abteilung ab."
 }

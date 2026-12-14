@@ -28,6 +28,10 @@ Details, protected identifiers and the registered workstreams: `docs/architectur
 
 Official, business and customer publishing share one content, screening and moderation foundation with separate publisher identities. Official direct publication (Owner decision D1, resolved and mandatory; MEDIA-01-RBAC-01) belongs ONLY to the verified platform owner (the open row of `platform_owner_designations`, written only by the migrator runbook) and to explicitly Owner-delegated publishers (`network_publishing_delegations`). The administrator role, moderation, support, billing and technical access never confer it; `network:delegate_publisher` is the owner's alone and is never delegable. Authority is re-resolved from the database on every request and again under row locks at publication, needs a screening PASS and the append-only evidence enforced by database triggers, and stays closed behind its own control `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED`; the independent two-approver path remains for everything else. Details and open Owner decisions: `docs/architecture/builds/TENTASHIP/MEDIA_01_UNIFIED_PUBLISHING_AMENDMENT.md`.
 
+## Platform Control Console (PCC)
+
+The Platform Console is organised into ten departments (`apps/web/src/lib/platform-console.ts`), a presentation layer over the existing platform API. The registry never grants access: every workspace keeps its own server-side role check. Only real backend data is shown. Capability matrix and dependencies: `docs/architecture/builds/TENTASHIP/PCC_01_CAPABILITY_MATRIX.md`. OPS-COR-01D (customer management) is delivered as PCC-05.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.

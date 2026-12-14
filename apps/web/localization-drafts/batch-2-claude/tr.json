@@ -1847,5 +1847,22 @@
   "dashboard.communityPosts.restore": "Geri yükle",
   "dashboard.communityPosts.editClosed": "Bu gönderinin 24 saatlik düzenleme süresi sona erdi, bu nedenle artık değiştirilemez.",
   "dashboard.communityPosts.editClosedNote": "24 saatlik düzenleme süresi sona erdi. Bu gönderi artık düzenlenemez.",
-  "dashboard.communityPosts.editRemaining": "Düzenleme {hours} sa {minutes} dk içinde kapanır (ilk yayından 24 saat sonra)."
+  "dashboard.communityPosts.editRemaining": "Düzenleme {hours} sa {minutes} dk içinde kapanır (ilk yayından 24 saat sonra).",
+  "platform.console.departments.commandCentre": "Komuta Merkezi",
+  "platform.console.departments.participants": "Katılımcı Yönetimi",
+  "platform.console.departments.network": "Ağ Yönetimi",
+  "platform.console.departments.publishing": "Yayın ve Medya",
+  "platform.console.departments.commercial": "Ticari Yönetim",
+  "platform.console.departments.governance": "Yönetişim ve Uygulama",
+  "platform.console.departments.communications": "İletişim ve Destek",
+  "platform.console.departments.access": "Yönetsel Erişim ve Güvenlik",
+  "platform.console.departments.systemOperations": "Sistem Operasyonları",
+  "platform.console.departments.configuration": "Platform Yapılandırması",
+  "platform.console.workspaces.support": "Destek talepleri",
+  "platform.console.status.available": "Kullanılabilir",
+  "platform.console.status.limited": "Kısmi",
+  "platform.console.departmentsTitle": "Departmanlar",
+  "platform.console.departmentsDescription": "Çalışma alanlarını görmek için bir departman açın. Açabilecekleriniz yönetim rolünüze göre belirlenir.",
+  "platform.console.notYet": "Bu departmanda henüz kullanılabilir bir çalışma alanı yok. Konsol programında planlanmıştır.",
+  "platform.console.limitedNote": "Kısmi: Bu çalışma alanı, departmanın yeteneklerinin yalnızca bir bölümünü kapsar."
 }
