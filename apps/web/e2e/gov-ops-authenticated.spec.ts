@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import type {BrowserContext} from '@playwright/test';
+import type {BrowserContext,Page} from '@playwright/test';
 const base='http://localhost:3000',api='http://127.0.0.1:8795';
 const complaints='/loyalty/dashboard/support/complaints',review='/independent-governance';
 const fixtureKey=process.env.GOV_OPS_BROWSER_FIXTURE_KEY??'';
@@ -11,17 +11,28 @@ async function attachSession(context:BrowserContext,actor:Actor,token:string){
  else await context.addCookies([{...cookie,name:'ff_access_token',value:token},{...cookie,name:'ff_refresh_token',value:'synthetic-presence-only-no-refresh'}]);
 }
 test('signed reporter, independent assignment, immutable evidence, reassignment and finding across real pages',async({browser,request})=>{
- const fixture=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey}});
+ console.info('[GOV-OPS] obtain disposable signed identities');
+ const fixture=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey},timeout:20000});
  expect(fixture.ok()).toBe(true);
  const {ids,tokens}=await fixture.json() as {ids:Record<Actor,string>;tokens:Record<Actor,string>};
  const contexts:BrowserContext[]=[];
- async function actor(kind:Actor){const context=await browser.newContext({baseURL:base});contexts.push(context);await attachSession(context,kind,tokens[kind]);return context.newPage();}
+ // Manually created contexts do not inherit Playwright's test-use settings.
+ async function contextForJourney(){
+  const context=await browser.newContext({baseURL:base,serviceWorkers:'block'});
+  contexts.push(context);context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(60000);
+  return context;
+ }
+ async function actor(kind:Actor){const context=await contextForJourney();await attachSession(context,kind,tokens[kind]);return context.newPage();}
+ async function navigate(page:Page,path:string){await page.goto(path,{waitUntil:'domcontentloaded'});}
+ function stage(name:string){console.info('[GOV-OPS] '+name);}
  try{
-  const anonymous=await browser.newContext({baseURL:base});contexts.push(anonymous);const visitor=await anonymous.newPage();
-  await visitor.goto(complaints);await expect(visitor).toHaveURL(/\/loyalty\/login/);
-  await visitor.goto('/support/account-access');await expect(visitor.getByRole('heading',{name:'Account access help'})).toBeVisible();
+  stage('anonymous access and account-access help');
+  const anonymous=await contextForJourney();const visitor=await anonymous.newPage();
+  await navigate(visitor,complaints);await expect(visitor).toHaveURL(/\/loyalty\/login/);
+  await navigate(visitor,'/support/account-access');await expect(visitor.getByRole('heading',{name:'Account access help'})).toBeVisible();
+  stage('reporter session and complaint submission');
   const reporter=await actor('reporter');await reporter.setViewportSize({width:390,height:844});
-  await reporter.goto(complaints);
+  await navigate(reporter,complaints);
   await expect(reporter.getByRole('heading',{name:'Confidential governance complaint'})).toBeVisible();
   await reporter.getByLabel('Reported staff reference').fill(ids.target);
   await reporter.getByLabel('Reason',{exact:true}).selectOption('abuse_of_authority');
@@ -29,41 +40,51 @@ test('signed reporter, independent assignment, immutable evidence, reassignment 
   const history=reporter.getByRole('link',{name:'View history',exact:true});
   await expect(history).toHaveCount(1);const href=await history.getAttribute('href');expect(href).toMatch(/\/complaints\/[0-9a-f-]{36}$/);
   const id=href!.split('/').at(-1)!;
+  stage('reporter history and immutable attachment');
   await history.click();
   await reporter.locator('input[type=file]').setInputFiles({name:'synthetic.txt',mimeType:'text/plain',buffer:Buffer.from('Synthetic governance evidence only')});
   await reporter.getByRole('button',{name:'Attach text file'}).click();
   await expect(reporter.getByText('Synthetic governance evidence only',{exact:true})).toBeVisible();
   await expect(reporter.locator('input[type=file]')).toHaveCount(0);
+  stage('unrelated reporter and target exclusions');
   const outsider=await actor('otherCustomer');
-  await outsider.goto(complaints);
+  await navigate(outsider,complaints);
   await expect(outsider.getByText('No complaints yet',{exact:true})).toBeVisible();
-  const denied=await request.get(api+'/api/v1/customer-complaints/'+id+'/evidence',{headers:{Authorization:'Bearer '+tokens.otherCustomer}});
+  const denied=await request.get(api+'/api/v1/customer-complaints/'+id+'/evidence',{headers:{Authorization:'Bearer '+tokens.otherCustomer},timeout:20000});
   expect(denied.status()).toBe(404);
-  const target=await actor('target');await target.goto(review);
+  const target=await actor('target');await navigate(target,review);
   await expect(target.getByText('No complaints yet',{exact:true})).toBeVisible();
-  const assigner=await actor('assigner');await assigner.goto(review);
+  stage('independent assignment');
+  const assigner=await actor('assigner');await navigate(assigner,review);
   await assigner.getByLabel('Independent reviewer reference').fill(ids.reviewer);
   await assigner.getByRole('button',{name:'Assign',exact:true}).click();
   await expect(assigner.getByRole('button',{name:'Reassigned',exact:true})).toBeVisible();
-  const investigator=await actor('reviewer');await investigator.goto(review);
+  stage('assigned reviewer evidence and investigation');
+  const investigator=await actor('reviewer');await navigate(investigator,review);
   await investigator.getByRole('link',{name:'Private text evidence'}).click();
   await expect(investigator.getByText('Synthetic governance evidence only',{exact:true})).toBeVisible();
-  await investigator.goto(review);await investigator.getByRole('button',{name:'Begin investigation'}).click();
+  await navigate(investigator,review);await investigator.getByRole('button',{name:'Begin investigation'}).click();
   await expect(investigator.getByRole('button',{name:'Record finding'})).toBeVisible();
-  await assigner.reload();await assigner.getByLabel('Independent reviewer reference').fill(ids.alternate);
+  stage('reassignment and prior-reviewer revocation');
+  await assigner.reload({waitUntil:'domcontentloaded'});await assigner.getByLabel('Independent reviewer reference').fill(ids.alternate);
   await assigner.getByRole('button',{name:'Reassigned',exact:true}).click();
-  await expect.poll(async()=>{const res=await request.get(api+'/api/v1/independent-governance/complaints/'+id+'/evidence',{headers:{Authorization:'Bearer '+tokens.reviewer}});return res.status();}).toBe(404);
-  await investigator.goto(review);await expect(investigator.getByText('No complaints yet',{exact:true})).toBeVisible();
-  const alternate=await actor('alternate');await alternate.goto(review);
+  await expect.poll(async()=>{const res=await request.get(api+'/api/v1/independent-governance/complaints/'+id+'/evidence',{headers:{Authorization:'Bearer '+tokens.reviewer},timeout:10000});return res.status();}).toBe(404);
+  await navigate(investigator,review);await expect(investigator.getByText('No complaints yet',{exact:true})).toBeVisible();
+  stage('alternate reviewer finding');
+  const alternate=await actor('alternate');await navigate(alternate,review);
   await alternate.getByRole('button',{name:'Begin investigation'}).click();
   await alternate.getByLabel('Finding',{exact:true}).selectOption('further_review');
   await alternate.getByRole('button',{name:'Record finding'}).click();
   await expect(alternate.getByText('No complaints yet',{exact:true})).toBeVisible();
-  await reporter.goto(complaints+'/updates');
+  stage('reporter updates and Arabic direction');
+  await navigate(reporter,complaints+'/updates');
   await expect(reporter.getByText('Resolved · Resolved · Further review',{exact:true})).toBeVisible();
   await reporter.context().addCookies([{url:base,name:'ff_locale',value:'ar'}]);
-  await reporter.goto(complaints);
+  await navigate(reporter,complaints);
   await expect(reporter.getByRole('heading',{name:'شكوى حوكمة سرية'})).toBeVisible();
   await expect(reporter.locator('html')).toHaveAttribute('dir','rtl');
- }finally{for(const context of contexts)await context.close();}
+ }finally{
+  // A browser closed by a test timeout must not replace the underlying failure.
+  if(browser.isConnected())await Promise.allSettled(contexts.map(context=>context.close()));
+ }
 });
