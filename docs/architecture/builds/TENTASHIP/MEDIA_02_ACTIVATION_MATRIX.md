@@ -41,5 +41,5 @@ MEDIA-02F business integration (categories, hashtags, mentions, rich text, previ
 | `COMMUNITY_SCREENING_ENABLED` | Community rules checker | none | screening tables | UNKNOWN | UNKNOWN | business role permissions | yes |
 | `COMMUNITY_DIRECT_PUBLICATION_ENABLED` | Business direct publication | screening, publishing | 0160 | UNKNOWN | UNKNOWN | business role plus approved bundle | yes |
 | `COMMUNITY_POST_IMAGES_ENABLED` | Post pictures | publishing | assets | UNKNOWN | UNKNOWN | as posts | yes |
-| `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED` | Official direct publishing (owner and delegates) | Feed, an owner designation | 0163 and 0164 | closed (not set) | closed (not set) | `network:publish_direct` from owner or delegation | yes, and the owner designation runbook first |
+| `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED` | Official direct publishing (owner and delegates) | Feed, an owner designation | 0163 and 0164 | `true` (Owner instruction 2026-12-14, effective at next staging deploy) | `true` (Owner instruction 2026-12-14, effective at next production deploy) | `network:publish_direct` from owner or delegation | yes, and the owner designation runbook first |
 | `COMMUNITY_MEMBERSHIP_PILOT_REQUIRED` | Pilot eligibility for membership | none | pilot events | UNKNOWN | UNKNOWN | pilot grant | yes |
