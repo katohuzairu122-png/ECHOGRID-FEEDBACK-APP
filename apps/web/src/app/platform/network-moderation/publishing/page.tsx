@@ -1,7 +1,10 @@
 import Link from 'next/link';
+import { getLocale } from 'next-intl/server';
+import { resolveExistingContentLocale } from '@echo-grid-feedback/shared-types';
 import { notFound } from 'next/navigation';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
+import { readCookieLocale } from '@/lib/customer-language';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { canUsePlatform, moderationPath } from '../moderation';
 import { PublishingWorkspace, type PublicationItem, type EditorInitial } from './publishing-workspace';
@@ -29,13 +32,14 @@ export default async function OfficialPublishingPage({ searchParams }: { searchP
     if (error instanceof ApiError && [401, 403, 404].includes(error.status)) notFound();
     unavailable = true;
   }
+  const contentLocale = resolveExistingContentLocale((await readCookieLocale()) ?? (await getLocale()));
   return (
     <div className="space-y-4">
       <Link className="underline" href={moderationPath}>Community moderation</Link>
       {access && (access.isOwner || access.permissions.includes('network:view_publication_audit')) && (
         <Link className="ml-4 underline" href={`${moderationPath}/access`}>Official Media Access</Link>
       )}
-      <PublishingWorkspace items={items} tab={tab} initial={initial} unavailable={unavailable}
+      <PublishingWorkspace items={items} tab={tab} initial={initial} defaultLocale={contentLocale} unavailable={unavailable}
         capabilities={{ canPublish: !!access?.permissions.includes('network:publish_direct'), directEnabled: access?.directPublishingEnabled ?? false, mediaPreflightEnabled: access?.mediaPreflightEnabled === true, mediaAttachmentsEnabled: access?.mediaAttachmentsEnabled === true }} />
     </div>
   );

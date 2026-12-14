@@ -28,12 +28,13 @@ const STATUS_LABEL: Record<string, string> = {
 };
 const field = 'w-full rounded-md border border-neutral-300 bg-neutral-50 p-2 text-sm text-neutral-900';
 
-function Composer({ initial, capabilities }: { initial: EditorInitial | undefined; capabilities: PublishingCapabilities }) {
+function Composer({ initial, defaultLocale, capabilities }: { initial: EditorInitial | undefined; defaultLocale: (typeof locales)[number]; capabilities: PublishingCapabilities }) {
   const direct = capabilities.canPublish && capabilities.directEnabled;
   const [state, act, pending] = useActionState<PublishingState, FormData>(publishingAction, {});
   const [title, setTitle] = useState(initial?.title ?? '');
   const [body, setBody] = useState(initial?.body ?? '');
-  const [locale, setLocale] = useState(initial?.locale ?? 'en');
+  const [locale, setLocale] = useState(initial?.locale ?? defaultLocale);
+  const contentDirection = locale === 'ar' ? 'rtl' : 'ltr';
   const area = useRef<HTMLTextAreaElement>(null);
   const handle = state.handle ?? initial?.handle ?? '';
   const parsed = useMemo(() => parseOfficialContent(body), [body]);
@@ -55,7 +56,7 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
         <input type="hidden" name="handle" value={handle} />
         <div className="space-y-1">
           <Label htmlFor="pub-title">Post title</Label>
-          <Input id="pub-title" name="title" value={title} maxLength={OFFICIAL_MAX_TITLE_CHARS} onChange={(e) => setTitle(e.target.value)} placeholder="Enter a clear and engaging title" aria-describedby="pub-title-count" />
+          <Input id="pub-title" name="title" lang={locale} dir={contentDirection} value={title} maxLength={OFFICIAL_MAX_TITLE_CHARS} onChange={(e) => setTitle(e.target.value)} placeholder="Enter a clear and engaging title" aria-describedby="pub-title-count" />
           <p id="pub-title-count" className="text-right text-xs text-neutral-600">{[...title].length} / {OFFICIAL_MAX_TITLE_CHARS}</p>
         </div>
         <div className="space-y-1">
@@ -67,7 +68,7 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
         <div className="space-y-1">
           <Label htmlFor="pub-body">Content</Label>
           <FormatToolbar area={area} value={body} onChange={setBody} labels={{ formatting: 'Formatting', heading: 'Heading', bold: 'Bold', italic: 'Italic', bullet: 'Bulleted list', numbered: 'Numbered list', quote: 'Quotation', link: 'Link' }} />
-          <textarea id="pub-body" name="body" ref={area} value={body} onChange={(e) => setBody(e.target.value)} rows={12} className={field}
+          <textarea id="pub-body" name="body" lang={locale} dir={contentDirection} ref={area} value={body} onChange={(e) => setBody(e.target.value)} rows={12} className={field}
             placeholder="Write your post here… You can use bold, italic, lists, links, hashtags and mentions." aria-describedby="pub-body-count pub-body-help" aria-invalid={over || undefined} />
           <p id="pub-body-count" aria-live="polite" className={`text-right text-xs ${over ? 'font-semibold text-red-600' : 'text-neutral-600'}`}>{count} / {OFFICIAL_MAX_BODY_CHARS.toLocaleString('en')}{over ? ' — too long' : ''}</p>
           <p id="pub-body-help" className="text-xs text-neutral-600">Formatting: # heading, **bold**, *italic*, - bullets, 1. numbers, &gt; quotation, [text](https://link), #hashtag, @business-url-name. HTML is never allowed.</p>
@@ -116,8 +117,10 @@ function Composer({ initial, capabilities }: { initial: EditorInitial | undefine
       </div>
       <section aria-labelledby="preview-title" className="space-y-2 rounded-lg border border-neutral-200 bg-white p-3">
         <h3 id="preview-title" className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Preview — as customers will see it</h3>
-        {title.trim() && <p className="text-lg font-semibold">{title}</p>}
-        {body.trim() ? <RichContent body={body} /> : <p className="text-sm text-neutral-600">Nothing to preview yet.</p>}
+        <div lang={locale} dir={contentDirection}>
+          {title.trim() && <p className="text-lg font-semibold">{title}</p>}
+          {body.trim() ? <RichContent body={body} /> : <p className="text-sm text-neutral-600">Nothing to preview yet.</p>}
+        </div>
       </section>
     </section>
   );
@@ -154,11 +157,11 @@ function Row({ item }: { item: PublicationItem }) {
   );
 }
 
-export function PublishingWorkspace({ items, tab, initial, unavailable, capabilities }: { items: PublicationItem[]; tab: string; initial: EditorInitial | undefined; unavailable: boolean; capabilities: PublishingCapabilities }) {
+export function PublishingWorkspace({ items, tab, initial, defaultLocale, unavailable, capabilities }: { items: PublicationItem[]; tab: string; initial: EditorInitial | undefined; defaultLocale: (typeof locales)[number]; unavailable: boolean; capabilities: PublishingCapabilities }) {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Official publishing</h1>
-      <Composer key={initial?.handle ?? 'new'} initial={initial} capabilities={capabilities} />
+      <Composer key={initial?.handle ?? 'new'} initial={initial} defaultLocale={defaultLocale} capabilities={capabilities} />
       <section aria-labelledby="pubs-title" className="space-y-3">
         <h2 id="pubs-title" className="text-lg font-semibold">Your publications</h2>
         <nav aria-label="Publication lists" className="flex flex-wrap gap-3 text-sm">
