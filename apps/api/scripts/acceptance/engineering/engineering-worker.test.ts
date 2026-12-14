@@ -72,6 +72,10 @@ describe('GOV-ENG-03/04 engineering boundary', () => {
       expect(await response.text()).toContain('Additional');
     }
   });
+  it('fails closed when required audit storage is unavailable',async()=>{
+    const result=await handleEngineering(request(token(),'/database'),{...env,TECC_AUDIT_ENABLED:'true'},()=>{});
+    expect(result.status).toBe(503);
+  });
   it('protects every page, returns no cached private content and exposes no write routes', async () => {
     const audit = () => {};
     for (const path of ['/', '/architecture', '/development', '/infrastructure', '/database', '/diagnostics', '/incidents', '/releases', '/security', '/integrations', '/recovery', '/audit']) {

@@ -10,7 +10,11 @@ import type { IncidentEnv } from './incident-evidence';
 import { inspectRelease } from './release-governance';
 import type { ReleaseEnv } from './release-governance';
 import { hasReviewScope, securityInventory } from './security-governance';
-type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv & IncidentEnv & ReleaseEnv;
+import { inspectRecovery } from './recovery-governance';
+import type { RecoveryEnv } from './recovery-governance';
+import { inspectAudit, recordAccess } from './engineering-audit';
+import type { AuditEnv, AuditDecision } from './engineering-audit';
+type WorkspaceEnv = EngineeringEnv & InfrastructureEnv & DatabaseEnv & IncidentEnv & ReleaseEnv & RecoveryEnv & AuditEnv;
 
 const sections = [
   ['/', 'Overview', 'Read-only engineering workspace'],
@@ -24,7 +28,7 @@ const sections = [
   ['/security', 'Security', 'Independent engineering access'],
   ['/integrations', 'Integrations', 'Payment and communication components'],
   ['/recovery', 'Recovery', 'Recovery procedures and evidence'],
-  ['/audit', 'Audit', 'Access events; durable audit integration pending'],
+  ['/audit', 'Audit', 'Engineering access evidence and accountability'],
 ] as const;
 const groups: Record<string, readonly string[]> = {
   '/architecture': technicalCatalog.map((item) => item.id),
@@ -63,8 +67,12 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
     return plain(404);
   }
   audit({ event: 'tecc.access', result: 'allowed', subject: authority.subject });
-  if (request.method !== 'GET') return plain(405);
   const path = new URL(request.url).pathname;
+  const requiredScope = path==='/releases'?'release:review':path==='/security'?'security:review':path==='/recovery'?'recovery:review':path==='/audit'?'audit:review':null;
+  const decision:AuditDecision = request.method!=='GET'?'method-denied':!sections.some(s=>s[0]===path)?'unknown-route':requiredScope&&!hasReviewScope(env,authority.subject,requiredScope)?'scope-denied':'allowed';
+  const persisted=await recordAccess(env,authority.subject,path,decision);
+  if (persisted==='unavailable') return plain(503);
+  if (request.method !== 'GET') return plain(405);
   let diagnostics = '';
   if (path === '/infrastructure') {
     const report = await inspectInfrastructure(env);
@@ -113,6 +121,22 @@ export async function handleEngineering(request: Request, env: WorkspaceEnv, aud
       const report=securityInventory(env);
       const counts=[['Engineering read grants',report.base],['Review grants',report.review]] as const;
       diagnostics='<article><h3>Privileged-access configuration</h3>'+counts.map(([label,count])=>'<p>'+label+': '+(count?count.total+' total · '+count.active+' active · '+count.revoked+' revoked or denied · '+count.expired+' expired · '+count.expiringWithin24h+' expiring within 24h':'invalid or unavailable')+'</p>').join('')+'<p>Revocation overlay entries: '+(report.denyCount??'unknown')+'</p><p>Pinned public keys: '+(report.pinnedKeyCount??'unknown')+'</p><p>Policy attestation: '+(report.policyAttested?'present':'absent')+'</p><small>Configuration metadata only. Provider MFA, actual revocation and credential rotation remain unverified. No identities, keys or tokens displayed.</small></article>';
+    }
+  }
+  if (path === '/recovery') {
+    if (!hasReviewScope(env,authority.subject,'recovery:review')) diagnostics='<article><p>Additional recovery review permission required.</p></article>';
+    else {
+      const report=inspectRecovery(env);
+      diagnostics='<article><h3>Recovery inventory</h3><p>Configured observation: '+report.status+'</p><small>Owner-supplied observations, not direct live backup verification.</small></article>';
+      for(const p of report.projects) diagnostics+='<article><h3>'+p.environment+'</h3><p>History window (seconds): '+p.historyRetentionSeconds+'</p><p>Reported snapshots: '+p.snapshotCount+'</p><p>Latest snapshot created: '+(p.latestSnapshotAt??'none observed')+'</p><p>Observation time: '+p.observedAt+' · '+p.freshness+'</p><p>Default branch protected: '+(p.defaultBranchProtected?'yes':'no')+'</p><p>Recovery window assessment: '+p.windowAssessment+'</p></article>';
+      diagnostics+='<article><h3>Restoration readiness: unverified</h3><p>Restore to an isolated branch, verify migration ledger and business invariants, measure recovery time, obtain Owner approval before any cutover. Never restore production in place from this interface.</p></article>';
+    }
+  }
+  if(path==='/audit'){
+    if(!hasReviewScope(env,authority.subject,'audit:review')) diagnostics='<article><p>Additional audit review permission required.</p></article>';
+    else {
+      const report=await inspectAudit(env);
+      diagnostics='<article><h3>Engineering access events — last 24 hours</h3><p>Observation: '+report.status+'</p>'+(report.counts?Object.entries(report.counts).map(([key,value])=>'<p>'+key+': '+value+'</p>').join(''):'')+'<small>Authenticated access decisions only. Unauthenticated denials remain in existing provider logs. Counts are not proof of successful operations or complete audit coverage.</small></article>';
     }
   }
   const html = render(path, diagnostics);

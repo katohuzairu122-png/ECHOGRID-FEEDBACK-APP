@@ -7,7 +7,7 @@ export type SecurityEnv = {
   TECC_ACCESS_PUBLIC_JWKS?: string;
   TECC_ACCESS_POLICY_ATTESTED?: string;
 };
-export type ReviewScope = 'release:review' | 'security:review';
+export type ReviewScope = 'release:review' | 'security:review' | 'recovery:review' | 'audit:review';
 const subjectPattern = /^[a-zA-Z0-9_-]{1,128}$/;
 const object = (v: unknown): v is Record<string,unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const time = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v > 0;
@@ -38,7 +38,7 @@ function readGrants(value: string | undefined, review: boolean): Grant[] | null 
     for (const row of list) {
       if (!object(row) || typeof row.subject !== 'string' || !subjectPattern.test(row.subject) || !time(row.expiresAt) || typeof row.revoked !== 'boolean') return null;
       const permission = row.permission;
-      if (review ? permission !== 'release:review' && permission !== 'security:review' : permission !== 'engineering:read') return null;
+      if (review ? permission !== 'release:review' && permission !== 'security:review' && permission !== 'recovery:review' && permission !== 'audit:review' : permission !== 'engineering:read') return null;
       const k = row.subject + ':' + permission;
       if (seen.has(k)) return null;
       seen.add(k);
