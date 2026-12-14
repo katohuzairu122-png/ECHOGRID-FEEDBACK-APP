@@ -106,12 +106,14 @@ export default [
   {
     // The official-media private gateway is a Cloudflare Worker module (service-binding gateway), not a Node script: it uses the
     // Workers runtime's fetch API globals. Scoped to that one file, following the sw.js precedent above.
-    files: ['tools/official-media/private-gateway.mjs'],
+    files: ['tools/official-media/private-gateway.mjs', 'tools/official-media/private-gateway.test.mjs'],
     languageOptions: {
       globals: {
         fetch: 'readonly',
         Response: 'readonly',
         AbortSignal: 'readonly',
+        crypto: 'readonly',
+        Request: 'readonly',
       },
     },
   },

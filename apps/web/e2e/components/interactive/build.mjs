@@ -9,7 +9,7 @@ const { build } = await import(viteEntry);
 /** Bundles the interactive QR and reward-notification fixtures for the browser spec: `node e2e/components/interactive/build.mjs`. Output goes to the fixture cache directory only. */
 const here = path.dirname(fileURLToPath(import.meta.url));
 const web = path.resolve(here, '../../..');
-for (const [entry, name, file] of [['qr-entry.tsx', 'QrEntry', 'qr-entry.js'], ['reward-notify-entry.tsx', 'RewardNotifyEntry', 'reward-notify-entry.js']]) await build({
+for (const [entry, name, file] of [['qr-entry.tsx', 'QrEntry', 'qr-entry.js'], ['reward-notify-entry.tsx', 'RewardNotifyEntry', 'reward-notify-entry.js'], ['official-attachment-entry.tsx', 'OfficialAttachmentEntry', 'official-attachment-entry.js']]) await build({
   root: web,
   logLevel: 'warn',
   configFile: false,

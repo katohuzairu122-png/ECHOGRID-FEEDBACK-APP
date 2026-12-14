@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Hono } from 'hono';
+import { errorHandler } from './error-handler';
 import type { Bindings } from '../config/env';
 import { createRequestTrace, TRACE_HEADER, moduleFor, releaseFor } from './request-trace';
 
@@ -28,6 +29,18 @@ describe('GOV-ENG-07 server-owned trace correlation', () => {
     expect((await app.request('/health', {}, enabled)).headers.get(TRACE_HEADER)).toBeTruthy();
     expect((await app.request('/api/v1/loyalty/id', {}, { ...enabled, GOV_ENG_TRACE_ENABLED: 'false' })).headers.get(TRACE_HEADER)).toBeNull();
     expect(events).toEqual([]);
+  });
+  it('correlates the merged error reference and failure telemetry',async()=>{
+    const events:unknown[]=[];
+    const app=new Hono<{Bindings:Bindings}>();
+    app.use('*',createRequestTrace(event=>events.push(event)));
+    app.onError(errorHandler);
+    app.get('/failure',()=>{throw Error('private exception');});
+    const response=await app.request('/failure',{},enabled);
+    const reference=response.headers.get('X-Tentaship-Error-Reference');
+    expect(response.headers.get(TRACE_HEADER)).toBe(reference);
+    expect((await response.json() as {error:{reference:string}}).error.reference).toBe(reference);
+    expect(events[0]).toMatchObject({traceId:reference,status:500});
   });
   it('does not trust arbitrary paths or release strings', () => {
     expect(moduleFor('/api/v1/secret-customer')).toBe('other');

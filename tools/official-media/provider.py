@@ -115,7 +115,10 @@ class RekognitionModeration:
         job = started.get("JobId")
         if not job:
             return "UNAVAILABLE"
-        until = time.monotonic() + self.deadline
+        # A queue delivery polls only briefly. The same hash/policy idempotency token
+        # resumes the provider job on a later authorized delivery; no webhook trust.
+        until = time.monotonic() + min(self.deadline, 5.0)
+        pending = False
         while time.monotonic() < until:
             result = self.rekognition.get_content_moderation(JobId=job, MaxResults=100)
             status = result.get("JobStatus")
@@ -130,8 +133,9 @@ class RekognitionModeration:
                 return "PASS"
             if status != "IN_PROGRESS":
                 return "UNAVAILABLE"
+            pending = True
             time.sleep(min(1, max(0, until-time.monotonic())))
-        return "UNAVAILABLE"
+        return "PENDING" if pending else "UNAVAILABLE"
 
 def configured_moderator():
     if os.environ.get("OFFICIAL_MEDIA_AWS_AUTHORIZED") != "true":
@@ -161,7 +165,7 @@ def screen_media(data, mime, checksum, moderator, scanner=malware_scan):
             content = "UNAVAILABLE"
     return {"checksum": checksum, "policyVersion": version,
             "malware": malware if malware in ("PASS", "BLOCKED") else "UNAVAILABLE",
-            "content": content if content in ("PASS", "BLOCKED", "REVIEW_REQUIRED") else "UNAVAILABLE"}
+            "content": content if content in ("PASS", "BLOCKED", "REVIEW_REQUIRED", "PENDING") else "UNAVAILABLE"}
 
 class PrivateServer(HTTPServer):
     def get_request(self):

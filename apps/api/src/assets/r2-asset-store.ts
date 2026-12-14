@@ -7,6 +7,8 @@
 import { AssetStoreError, checkPut, objectPath, sha256Hex, type AssetKey, type AssetStore, type StoredMeta, type StoredObject } from './asset-store';
 
 export interface R2ObjectBodyLike {
+  /** Cloudflare R2 provides size; older structural adapters may omit it. */
+  size?: number | undefined;
   arrayBuffer(): Promise<ArrayBuffer>;
   httpMetadata?: { contentType?: string | undefined } | undefined;
   customMetadata?: Record<string, string> | undefined;
@@ -73,7 +75,7 @@ export class FakeR2Bucket implements R2BucketLike {
     this.maybeFail();
     const o = this.objects.get(key);
     if (!o) return null;
-    return { arrayBuffer: async () => o.bytes.slice().buffer as ArrayBuffer, httpMetadata: { contentType: o.contentType }, customMetadata: o.custom };
+    return { size: o.bytes.byteLength, arrayBuffer: async () => o.bytes.slice().buffer as ArrayBuffer, httpMetadata: { contentType: o.contentType }, customMetadata: o.custom };
   }
   async head(key: string) { this.maybeFail(); return this.objects.has(key) ? {} : null; }
   async delete(key: string) { this.maybeFail(); this.objects.delete(key); }

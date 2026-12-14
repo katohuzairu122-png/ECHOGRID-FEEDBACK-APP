@@ -13,7 +13,9 @@ export default {
     try {for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>cap){await reader.cancel();return new Response(null,{status:413});}parts.push(value);}}finally{reader.releaseLock();}
     if(!size)return new Response(null,{status:422});
     const body=new Uint8Array(size);let offset=0;for(const part of parts){body.set(part,offset);offset+=part.byteLength;}
+    const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',body))).map(v=>v.toString(16).padStart(2,'0')).join('');
+    if(actual!==checksum)return new Response(null,{status:422});
     const url=new URL(new URL(request.url).pathname,origin);
-    return fetch(url,{method:'POST',body,headers:{Authorization:'Bearer '+env.OFFICIAL_MEDIA_SERVICE_TOKEN,'Content-Type':type,'X-Input-Sha256':checksum},redirect:'error',signal:AbortSignal.timeout(24000)});
+    return fetch(url,{method:'POST',body,headers:{Authorization:'Bearer '+env.OFFICIAL_MEDIA_SERVICE_TOKEN,'Content-Type':type,'X-Input-Sha256':checksum},redirect:'error',signal:AbortSignal.timeout(url.pathname==='/screen'?55000:24000)});
   }
 };

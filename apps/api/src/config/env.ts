@@ -36,6 +36,8 @@ export interface Bindings {
   GOV_ENG_TRACE_ENABLED?: string | undefined;
   GOV_ENG_FAILURE_EVIDENCE_ENABLED?: string | undefined;
   GOV_ENG_FAILURE_EVIDENCE?: KVNamespace | undefined;
+  GOV_ENG_APPEALS_SYNTHETIC_ENABLED?: string | undefined;
+  GOV_ENG_INDEPENDENT_REVIEW_GRANTS?: string | undefined;
   GOV_ENG_RELEASE_SHA?: string | undefined;
   GOV_ENG_SUPPORT_SYNTHETIC_ENABLED?: string | undefined;
 
@@ -320,6 +322,8 @@ export interface Bindings {
   NETWORK_OFFICIAL_ATTACHMENTS_ENABLED?: string | undefined;
   OFFICIAL_MEDIA_STORAGE_LIMIT_BYTES?: string | undefined;
   OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?: string | undefined;
+  /** Exact Owner-approved visual policy version; missing configuration never permits new attachments. */
+  OFFICIAL_MEDIA_MODERATION_POLICY_VERSION?: string | undefined;
   OFFICIAL_MEDIA_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   OFFICIAL_MEDIA_PROCESSOR?: import('../network/official-media-provider').OfficialMediaServiceBinding | undefined;
   /** MEDIA-02E: customer direct publication after a screening PASS. Disabled unless exactly "true" and only while customer posts are open. Needs migration 0165. Not set in wrangler.toml; activation is the Owner's decision. */
