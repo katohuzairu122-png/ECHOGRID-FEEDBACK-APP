@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Client } from 'pg';
-import { INTENDED_UI_LOCALES, SUPPORTED_LOCALES, localeSchema } from '@echo-grid-feedback/shared-types';
+import { EXISTING_UI_LOCALES, INTENDED_UI_LOCALES, SUPPORTED_LOCALES, LOCALE_REGISTRY, BATCH_2_DRAFT_LOCALES, localeSchema } from '@echo-grid-feedback/shared-types';
 
 describe.skipIf(!process.env.DATABASE_URL)('interface locale persistence boundary', () => {
   let client: Client;
@@ -20,8 +20,10 @@ describe.skipIf(!process.env.DATABASE_URL)('interface locale persistence boundar
       const accepted = [...definition.matchAll(/'([^']+)'::text/g)].map((v) => v[1]);
       expect(accepted.sort()).toEqual([...INTENDED_UI_LOCALES].sort());
     }
-    expect(SUPPORTED_LOCALES).toEqual(['en', 'es', 'fr', 'ar']);
-    expect(localeSchema.safeParse('ur').success).toBe(false);
+    expect(SUPPORTED_LOCALES.slice(0, EXISTING_UI_LOCALES.length)).toEqual(EXISTING_UI_LOCALES);
+    for (const locale of BATCH_2_DRAFT_LOCALES) {
+      expect(localeSchema.safeParse(locale).success).toBe(LOCALE_REGISTRY[locale].available);
+    }
   });
 
   it('round-trips exact tags and rejects aliases and unrelated languages on real rows', async () => {

@@ -10,6 +10,7 @@ import { describeQueueFailure } from './queue/queue-failure-metadata';
 import { errorHandler } from './lib/error-handler';
 import { requestTrace, TRACE_HEADER } from './lib/request-trace';
 import { customerSupportRoutes, businessSupportRoutes, platformSupportRoutes } from './support/support.routes';
+import { customerComplaintRoutes, staffComplaintRoutes, independentGovernanceRoutes } from './support/confidential.routes';
 import { parseAllowedOrigins } from './lib/allowed-origins';
 import { globalApiRateLimit } from './middleware/rate-limit';
 import { auditTrail } from './middleware/audit';
@@ -67,6 +68,7 @@ import { notificationsRoutes } from './notifications/notifications.routes';
 import { platformBusinessRoutes } from './platform/business-directory.routes';
 import { platformB2bRoutes } from './platform/b2b.routes';
 import { platformCustomerRoutes } from './platform/customer-directory.routes';
+import { platformCommandCentreRoutes } from './platform/command-centre.routes';
 import { platformAuditLogRoutes } from './platform/audit-log.routes';
 import { platformBillingPlansRoutes } from './platform/billing-plans.routes';
 import { platformBillingSubscriptionsRoutes } from './platform/billing-subscriptions.routes';
@@ -341,6 +343,7 @@ api.route('/platform/businesses', platformBusinessRoutes);
 // SPLIT 09: platform-admin read-only enrollment oversight; no terms activation or moderation writes are exposed here.
 api.route('/platform/b2b', platformB2bRoutes);
 api.route('/platform/customers', platformCustomerRoutes);
+api.route('/platform/command-centre', platformCommandCentreRoutes);
 api.route('/platform/audit-log', platformAuditLogRoutes);
 // MSG-A8: platform-admin control of the new-conversation limit.
 api.route('/platform/messaging-policy', platformMessagingPolicyRoutes);
@@ -384,6 +387,9 @@ api.route('/platform/ops', platformOpsRoutes);
 api.route('/customer-support', customerSupportRoutes);
 api.route('/business-support', businessSupportRoutes);
 api.route('/platform/support', platformSupportRoutes);
+api.route('/customer-complaints', customerComplaintRoutes);
+api.route('/staff-complaints', staffComplaintRoutes);
+api.route('/independent-governance', independentGovernanceRoutes);
 // DEV-12: internal Stripe-read administrator API. Absent (404) unless explicitly enabled AND presented with the gateway token; always behind administrator-session authentication. See the route module.
 api.route('/internal/stripe-read', internalStripeReadAdminRoutes);
 

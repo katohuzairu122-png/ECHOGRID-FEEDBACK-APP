@@ -3,6 +3,8 @@ import { generateKeyPairSync, sign } from 'node:crypto';
 import { authorizeEngineering } from './engineering-auth';
 import type { EngineeringEnv } from './engineering-auth';
 import { handleEngineering } from './engineering-worker';
+import {proofKinds} from './ops-readiness';
+import {AUDIT_RECENT} from './engineering-audit';
 
 const now = Math.floor(Date.now() / 1000);
 const issuer = 'https://synthetic.cloudflareaccess.com';
@@ -10,13 +12,17 @@ const audience = 'a'.repeat(64);
 const subject = 'synthetic-engineer';
 const keyId = 'synthetic-key';
 let keys: { publicKey: import('node:crypto').KeyObject; privateKey: import('node:crypto').KeyObject };
-let env: EngineeringEnv;
+let env: EngineeringEnv & {TECC_AUDIT_DB:D1Database;TECC_AUDIT_HMAC_KEY:string};
 const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
 beforeAll(() => {
   keys = generateKeyPairSync('rsa', { modulusLength: 2048 });
   const jwk = keys.publicKey.export({ format: 'jwk' });
   env = {
     TECC_ENABLED: 'true', TECC_ACCESS_POLICY_ATTESTED: 'true',
+    TECC_OPS_ACTIVATION_REQUIRED:'true',TECC_OPS_ENVIRONMENT:'staging',TECC_OPS_RELEASE_SHA:'a'.repeat(40),TECC_AUDIT_ENABLED:'true',
+    TECC_OPS_READINESS_EVIDENCE:JSON.stringify({environment:'staging',commit:'a'.repeat(40),expiresAt:now+3600,custody:{primary:'synthetic-primary',recovery:'synthetic-recovery',recoveryTested:true},proofs:proofKinds.map(kind=>({kind,status:'verified',reference:'synthetic-'+kind,commit:'a'.repeat(40)}))}),
+    TECC_AUDIT_HMAC_KEY:'synthetic-only-hmac-key-at-least-32-bytes',
+    TECC_AUDIT_DB:{prepare:(sql:string)=>({bind:()=>({run:async()=>({success:true}),all:async()=>({success:sql===AUDIT_RECENT,results:[]})})})} as unknown as D1Database,
     TECC_ACCESS_ISSUER: issuer, TECC_ACCESS_AUDIENCE: audience,
     TECC_ACCESS_PUBLIC_JWKS: JSON.stringify({ keys: [{ ...jwk, kid: keyId, alg: 'RS256', use: 'sig' }] }),
     TECC_READ_GRANTS: JSON.stringify([{ subject, permission: 'engineering:read', expiresAt: now + 3600, revoked: false }]),
@@ -35,6 +41,10 @@ describe('GOV-ENG-03/04 engineering boundary', () => {
     expect(await authorizeEngineering(request(token()), { ...env, TECC_ACCESS_POLICY_ATTESTED: 'false' }, now)).toBeNull();
     expect(await authorizeEngineering(request(), env, now)).toBeNull();
     expect(await authorizeEngineering(request(token()), {}, now)).toBeNull();
+  });
+  it('refuses missing mandatory activation evidence even with a valid signature',async()=>{
+    const {TECC_OPS_ACTIVATION_REQUIRED: omitted,...missing}=env;void omitted;
+    expect(await authorizeEngineering(request(token()),missing,now)).toBeNull();
   });
   it('accepts only a signed assertion for the granted subject', async () => {
     expect(await authorizeEngineering(request(token()), env, now)).toEqual({ subject, permission: 'engineering:read' });
@@ -73,7 +83,7 @@ describe('GOV-ENG-03/04 engineering boundary', () => {
     }
   });
   it('fails closed when required audit storage is unavailable',async()=>{
-    const result=await handleEngineering(request(token(),'/database'),{...env,TECC_AUDIT_ENABLED:'true'},()=>{});
+    const result=await handleEngineering(request(token(),'/database'),{...env,TECC_AUDIT_DB:{prepare:()=>{throw Error('synthetic unavailable');}} as unknown as D1Database},()=>{});
     expect(result.status).toBe(503);
   });
   it('exercises scoped recovery and audit review, then revocation, without provider access',async()=>{

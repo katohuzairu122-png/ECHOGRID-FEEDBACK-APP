@@ -1,0 +1,47 @@
+name: I18N global activation candidate evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/web/messages/**'
+      - 'apps/web/localization-drafts/**'
+      - 'apps/web/src/i18n/**'
+      - 'apps/web/src/components/language-selector*'
+      - 'apps/web/scripts/i18n-activation-review.mjs'
+      - 'packages/shared-types/src/locale-registry.ts'
+      - 'apps/api/test/integration/interface-locale-preferences.integration.test.ts'
+      - '.github/workflows/i18n-global-activation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: i18n-activation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Validate all priority catalogues
+        run: node --experimental-strip-types apps/web/scripts/i18n-batch2-drafts.mjs --require-complete
+      - name: Validate interface runtime and approval boundaries
+        run: pnpm --filter @echo-grid-feedback/web exec vitest run src/i18n/locale-release-policy.test.ts src/i18n/runtime-locales.test.ts src/i18n/integrated-locale-slices.test.ts src/components/language-selector.test.tsx
+      - name: Produce revision-bound review packets
+        run: node --experimental-strip-types apps/web/scripts/i18n-activation-review.mjs "$RUNNER_TEMP/i18n-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i18n-candidate-review-packets
+          path: ${{ runner.temp }}/i18n-review/
+          retention-days: 7
+          if-no-files-found: error

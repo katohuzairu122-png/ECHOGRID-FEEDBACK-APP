@@ -2,7 +2,9 @@ import { Hono, type Context } from 'hono';
 import { createMiddleware } from 'hono/factory';
 import { z } from 'zod';
 import type { Bindings } from '../config/env';
-import { createDb, type Database } from '../db/client';
+import type { Database } from '../db/client';
+import {liveGovernanceEnabled,openGovernanceDb} from './ops-runtime';
+import type {GovernanceRuntimeEnv,GovernanceFeature} from './ops-runtime';
 import { customerAuthenticate, type CustomerAuthVariables } from '../middleware/customer-authenticate';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
 import { resolveTenantContext, type TenantVariables } from '../middleware/tenant-context';
@@ -18,8 +20,8 @@ import { ticketInput, transitionInput, submitSupportTicket, ownSupportTicket, li
 import { appealsEnabled } from './independent-review';
 import { appealInput, appealDecisionInput, submitCustomerAppeal, ownCustomerAppeal, decideCustomerAppeal, submitAppeal, ownAppeal, listIndependentAppeals } from './support-appeals.service';
 
-export function supportEnabled(env: Pick<Bindings, 'ENVIRONMENT' | 'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'>): boolean {
-  return env.ENVIRONMENT === 'development' && env.GOV_ENG_SUPPORT_SYNTHETIC_ENABLED === 'true';
+export function supportEnabled(env: GovernanceRuntimeEnv & Pick<Bindings, 'GOV_ENG_SUPPORT_SYNTHETIC_ENABLED'>): boolean {
+  return (env.ENVIRONMENT === 'development' && env.GOV_ENG_SUPPORT_SYNTHETIC_ENABLED === 'true') || liveGovernanceEnabled(env,'support');
 }
 const gate = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   if (!supportEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
@@ -35,8 +37,8 @@ const caseId = (value: string | undefined) => {
   if (!result.success) throw new AppError('Case unavailable.', 404, 'SUPPORT_CASE_NOT_FOUND');
   return result.data;
 };
-async function useDb<T>(c: Pick<Context<{ Bindings: Bindings }>, 'env' | 'executionCtx'>, fn: (db: Database) => Promise<T>): Promise<T> {
-  const { db, close } = await createDb(c.env.HYPERDRIVE);
+async function useDb<T>(c: Pick<Context<{ Bindings: Bindings }>, 'env' | 'executionCtx'>, fn: (db: Database) => Promise<T>, feature:GovernanceFeature='support'): Promise<T> {
+  const { db, close } = await openGovernanceDb(c.env,feature);
   try { return await fn(db); } finally { c.executionCtx.waitUntil(close()); }
 }
 export const customerSupportRoutes = new Hono<{ Bindings: Bindings; Variables: CustomerAuthVariables }>();

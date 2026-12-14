@@ -18,4 +18,6 @@ INSERT INTO gov_eng_support_appeals(id,case_id,reason) VALUES ('10000000-0000-40
 UPDATE gov_eng_support_appeals SET status='review_required',revision=1,reviewed_by='10000000-0000-4000-8000-000000000002',reviewed_at=now() WHERE id='10000000-0000-4000-8000-000000000006';
 INSERT INTO audit_log(actor_user_id,action,entity_type,entity_id,metadata) VALUES
  ('10000000-0000-4000-8000-000000000002','support.appeal_decided','support_case','10000000-0000-4000-8000-000000000004','{"outcome":"review_required"}');
+INSERT INTO gov_eng_complaints(id,reporter_kind,reporter_id,request_id,target_user_id,target_kind,reason) VALUES ('10000000-0000-4000-8000-000000000007','customer','10000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000008','10000000-0000-4000-8000-000000000001','platform_admin','other');
+INSERT INTO gov_eng_complaint_events(complaint_id,revision,actor_id,action,status) VALUES ('10000000-0000-4000-8000-000000000007',0,'10000000-0000-4000-8000-000000000003','submitted','open');
 COMMIT;

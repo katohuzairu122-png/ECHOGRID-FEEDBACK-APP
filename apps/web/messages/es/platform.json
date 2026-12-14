@@ -418,6 +418,38 @@
     "departmentsTitle": "Departamentos",
     "departmentsDescription": "Abra un departamento para ver sus espacios de trabajo. Lo que puede abrir depende de su rol administrativo.",
     "notYet": "Todavía no hay ningún espacio de trabajo en este departamento. Está previsto en el programa de la consola.",
-    "limitedNote": "Parcial: este espacio solo cubre una parte de la capacidad del departamento."
+    "limitedNote": "Parcial: este espacio solo cubre una parte de la capacidad del departamento.",
+    "cc": {
+      "title": "Resumen operativo",
+      "businesses": "Empresas",
+      "activeBusinesses": "Empresas activas",
+      "customers": "Clientes registrados",
+      "restricted": "Clientes restringidos",
+      "subscriptions": "Suscripciones activas",
+      "billingAttention": "Suscripciones que requieren atención",
+      "accountReports": "Denuncias de cuentas abiertas",
+      "verifications": "Verificaciones por revisar",
+      "postsAwaiting": "Publicaciones pendientes de revisión",
+      "contentReports": "Denuncias de contenido abiertas",
+      "unavailable": "Las cifras en vivo no están disponibles ahora."
+    },
+    "customer": {
+      "title": "Resumen de la cuenta",
+      "phoneVerified": "Teléfono verificado",
+      "phoneUnverified": "Teléfono no verificado",
+      "language": "Idioma preferido",
+      "languageNone": "Sin definir",
+      "reportsOpen": "Denuncias abiertas contra esta cuenta",
+      "reportsTotal": "Denuncias en total"
+    },
+    "business": {
+      "title": "Resumen de participación",
+      "branches": "Sucursales",
+      "members": "Clientes miembros",
+      "verification": "Verificación",
+      "subscription": "Suscripción",
+      "livePosts": "Publicaciones publicadas",
+      "none": "Ninguna"
+    }
   }
 }

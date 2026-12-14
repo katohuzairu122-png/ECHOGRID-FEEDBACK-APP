@@ -51,11 +51,15 @@ jobs:
           test "$(psql -h localhost -U echogrid -d echogrid_ci_gov_eng -Atc "SELECT current_setting('server_version_num')::int / 10000")" = '18'
           pnpm --filter @echo-grid-feedback/api db:check
           pnpm --filter @echo-grid-feedback/api db:migrate
-      - name: Apply appeal fixture and seed synthetic support history
+      - name: Seed migrated support and appeal history
         run: |
           set -euo pipefail
-          psql -h localhost -U echogrid -d echogrid_ci_gov_eng -v ON_ERROR_STOP=1 -f docs/architecture/builds/TENTASHIP/GOV_ENG_13_APPEALS_DISPOSABLE_SCHEMA.sql
           psql -h localhost -U echogrid -d echogrid_ci_gov_eng -v ON_ERROR_STOP=1 -f apps/api/scripts/acceptance/engineering/restore-fixture.sql
+      - name: Prove dedicated governance privilege denials in local PG18
+        run: |
+          set -euo pipefail
+          test "$DATABASE_URL" = 'postgresql://echogrid:echogrid@localhost:5432/echogrid_ci_gov_eng'
+          psql -h localhost -U echogrid -d echogrid_ci_gov_eng -v ON_ERROR_STOP=1 -f apps/api/scripts/acceptance/engineering/gov-ops-role-acceptance.sql
       - name: Backup and restore to a different disposable database
         run: |
           set -euo pipefail

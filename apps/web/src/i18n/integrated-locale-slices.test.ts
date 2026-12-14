@@ -1,4 +1,4 @@
-import { BATCH_2_DRAFT_LOCALES } from '@echo-grid-feedback/shared-types';
+import { BATCH_2_DRAFT_LOCALES, SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
 import { describe, expect, it } from 'vitest';
 import { createBranchQrTranslator } from './branch-qr';
 import { loadMessages } from './load-messages';
@@ -21,7 +21,7 @@ describe('integrated runtime and offline catalogue ownership', () => {
       );
       expect(preview.legal).toEqual(english.legal);
       expect(preview).toHaveProperty('auth.signup.acceptTermsPrefix', 'I agree to the');
-      expect(activeGate).toEqual(english);
+      expect(activeGate).toEqual(SUPPORTED_LOCALES.includes(locale) ? preview : english);
     },
   );
 });

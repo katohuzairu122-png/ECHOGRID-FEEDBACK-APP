@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { sql } from 'drizzle-orm';
 import {
   updateBusinessStatusSchema,
   impersonateSchema,
@@ -20,6 +21,8 @@ type Env = {
   Bindings: Bindings;
   Variables: AuthVariables & PlatformVariables & AuditVariables;
 };
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const platformBusinessRoutes = new Hono<Env>();
 
@@ -76,6 +79,30 @@ platformBusinessRoutes.get('/', requirePlatformRole(['support', 'billing', 'admi
       offset,
     });
     return ok(c, businesses.map(toPlatformBusinessDto));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
+ * PCC-06: participation overview for one business. COUNTS and STATES only (no customer or staff identities, no content), the same data the other platform
+ * routes already expose in aggregate. Open to every platform role, like the business read above; registered before '/:id' so it is not shadowed.
+ */
+platformBusinessRoutes.get('/:id/overview', requirePlatformRole(['support', 'billing', 'admin']), async (c) => {
+  const id = c.req.param('id');
+  if (!UUID_RE.test(id)) throw new AppError('Business not found.', 404, 'BUSINESS_NOT_FOUND');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const row = (await db.execute(sql`select
+      (select count(*) from branches where business_id = b.id)::int as branches,
+      (select count(*) from business_customer_memberships where business_id = b.id and status = 'active')::int as members,
+      coalesce((select state from business_verifications where business_id = b.id), 'unverified') as verification,
+      (select status from business_subscriptions where business_id = b.id) as subscription,
+      (select count(*) from network_posts where business_id = b.id and state = 'published')::int as live_posts
+      from businesses b where b.id = ${id}::uuid`)).rows[0] as { branches: number; members: number; verification: string; subscription: string | null; live_posts: number } | undefined;
+    if (!row) throw new AppError('Business not found.', 404, 'BUSINESS_NOT_FOUND');
+    c.header('Cache-Control', 'no-store');
+    return ok(c, { branches: row.branches, members: row.members, verification: row.verification, subscription: row.subscription, livePosts: row.live_posts });
   } finally {
     c.executionCtx.waitUntil(close());
   }

@@ -3,9 +3,11 @@
  * Public signing keys are provisioned from the approved Access tenant, never from JWT URLs.
  */
 import { permitsEngineeringSubject } from './security-governance';
+import {permitsEngineeringActivation} from './ops-readiness';
+import type {OpsEvidenceEnv} from './ops-readiness';
 import type { SecurityEnv } from './security-governance';
 
-export type EngineeringEnv = SecurityEnv & {
+export type EngineeringEnv = SecurityEnv & OpsEvidenceEnv & {
   TECC_ENABLED?: string;
   TECC_ACCESS_POLICY_ATTESTED?: string;
   TECC_ACCESS_ISSUER?: string;
@@ -34,7 +36,7 @@ export const MAX_SESSION_SECONDS = 900;
 
 export async function authorizeEngineering(request: Request, env: EngineeringEnv, now = Math.floor(Date.now() / 1000)): Promise<{ subject: string; permission: 'engineering:read' } | null> {
   try {
-    if (env.TECC_ENABLED !== 'true' || env.TECC_ACCESS_POLICY_ATTESTED !== 'true') return null;
+    if (env.TECC_ENABLED !== 'true' || env.TECC_ACCESS_POLICY_ATTESTED !== 'true' || !permitsEngineeringActivation(env,now)) return null;
     const issuer = env.TECC_ACCESS_ISSUER;
     const audience = env.TECC_ACCESS_AUDIENCE;
     if (!issuer || !/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer) || !audience || !/^[a-f0-9]{64}$/.test(audience)) return null;
