@@ -11,6 +11,8 @@ Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
 ## GOV-ENG — Platform governance and engineering control
 
+GOV-OPS-FINAL-06/07: dedicated real local signed-session Chromium journey, staged offline provisioning evaluator, fail-closed missing TECC activation requirement, read-only Cloudflare inventory and observed Neon ledger 174/175. 0174 apparently pending. Exact-head CI, policy, provider ownership/provisioning and live certification pending. [Acceptance and readiness](GOV_OPS_FINAL_06_07_ACCEPTANCE.md).
+
 GOV-OPS-FINAL-01–05 continuation: immutable development-only private UTF-8 text evidence, mapped staff/customer conflict exclusion for complaints and appeals, reporter-only update feed, public account-access guidance (no auth bypass), core confidential workspace labels in 16 locales. Arbitrary files, access audit/retention, external notifications, authenticated restricted-account submission, remaining prose/localization and live acceptance pending. Same PR #903; no provisioning or production activation.
 
 Owner follow-up 2026-12-14: GOV-OPS-01–08 consolidated continuation in PR #903. 0174 journaled dormant appeals/confidential review, complaint history and independent assignments, scoped audit view, dedicated shared-runtime approval/identity/effective-grant controls, operational/custody evidence gate and offline migration-prefix comparator. No real infrastructure, grants, policy ratification, shared migration, deployment or activation. Live acceptance, full localization, restricted-account support and evidence/notification policy remain outstanding. [Closure](GOV_OPS_01_08_CLOSURE.md).

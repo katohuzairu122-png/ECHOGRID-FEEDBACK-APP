@@ -20,8 +20,7 @@ export function inspectOpsEvidence(env:OpsEvidenceEnv,now=Math.floor(Date.now()/
  }catch{return absent();}
 }
 export function permitsEngineeringActivation(env:OpsEvidenceEnv,now=Math.floor(Date.now()/1000)){
- // Existing isolated unit fixtures omit this setting; the committed private Worker configuration requires it.
- if(env.TECC_OPS_ACTIVATION_REQUIRED===undefined)return true;
+ // Missing settings never waive the production activation boundary.
  if(env.TECC_OPS_ACTIVATION_REQUIRED!=='true'||env.TECC_AUDIT_ENABLED!=='true')return false;
  const evidence=inspectOpsEvidence(env,now);
  // Engineering access and final operational certification are subsequent evidence, not circular preconditions.

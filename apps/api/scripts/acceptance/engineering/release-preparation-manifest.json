@@ -6,17 +6,16 @@
     "journal": "apps/api/drizzle/meta/_journal.json",
     "observed": {
       "date": "2026-12-14",
-      "stagingCount": 173,
-      "productionCount": 173,
-      "latestTimestamp": "1797200000000"
+      "stagingCount": 174,
+      "productionCount": 174,
+      "latestTimestamp": "1797200000001"
     },
     "candidateCount": 175,
     "lastTag": "0174_gov_ops_confidential_review",
     "expectedPending": [
-      "0173_gov_eng_support_cases",
       "0174_gov_ops_confidential_review"
     ],
-    "fullPrefixHashVerification": "offline comparator implemented; full shared verification pending",
+    "fullPrefixHashVerification": "174 distinct ledger count/timestamp observed; full SQL hash/prefix reconciliation remains required",
     "appeals": "journaled-dormant-no-runtime-grants",
     "auditSchema": "separate-d1-not-postgresql"
   },
