@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  BATCH_2_DRAFT_LOCALES, EXISTING_UI_LOCALES, INTENDED_UI_LOCALES, SUPPORTED_LOCALES, customerLanguageSchema, isLocaleReleaseApproved, localeSchema,
+  BATCH_2_DRAFT_LOCALES, EXISTING_UI_LOCALES, INTENDED_UI_LOCALES, LOCALE_REGISTRY, SUPPORTED_LOCALES, customerLanguageSchema, isLocaleReleaseApproved, localeSchema,
   getReviewedLocaleRevision, resolveExistingContentLocale, storedInterfaceLocaleSchema, updateBusinessSchema, updateCustomerLanguageSchema,
 } from '@echo-grid-feedback/shared-types';
 
@@ -23,11 +23,9 @@ describe('per-language release gate', () => {
   });
 
   it.each(BATCH_2_DRAFT_LOCALES)('locks any %s activation to the exact reviewed catalogue files', (locale) => {
-    const reviewed = getReviewedLocaleRevision(locale);
-    if (!SUPPORTED_LOCALES.includes(locale)) {
-      expect(reviewed).toBeNull();
-      return;
-    }
+    // Inactive records may be retained for audit and rollback; only active
+    // approvals must match the current reviewed bytes.
+    if (!SUPPORTED_LOCALES.includes(locale)) return;
     const web = resolve(__dirname, '../..');
     const messagePaths = readdirSync(resolve(web, 'messages/en')).filter((name) => name.endsWith('.json')).sort()
       .map((name) => 'messages/en/' + name);
@@ -48,10 +46,7 @@ describe('per-language release gate', () => {
   it('reads known persisted tags but rejects new writes before activation; content domains stay separate', () => {
     expect(INTENDED_UI_LOCALES).toHaveLength(16);
     expect(SUPPORTED_LOCALES.slice(0, EXISTING_UI_LOCALES.length)).toEqual(EXISTING_UI_LOCALES);
-    expect(SUPPORTED_LOCALES).toEqual(INTENDED_UI_LOCALES.filter(locale =>
-      (EXISTING_UI_LOCALES as readonly string[]).includes(locale) ||
-      (BATCH_2_DRAFT_LOCALES as readonly string[]).includes(locale) && getReviewedLocaleRevision(locale as (typeof BATCH_2_DRAFT_LOCALES)[number]) !== null,
-    ));
+    expect(SUPPORTED_LOCALES).toEqual(INTENDED_UI_LOCALES.filter(locale => LOCALE_REGISTRY[locale].available));
     for (const locale of INTENDED_UI_LOCALES) {
       expect(storedInterfaceLocaleSchema.parse(locale)).toBe(locale);
       expect(customerLanguageSchema.parse({ locale })).toEqual({ locale });
