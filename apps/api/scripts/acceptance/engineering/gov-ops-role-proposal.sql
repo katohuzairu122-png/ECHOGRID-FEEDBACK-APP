@@ -4,6 +4,7 @@
 -- psql -v governance_role=<approved dedicated role> ...; never include credentials.
 -- The ordinary echogrid_app_runtime remains NO_ACCESS to governance tables.
 BEGIN;
+SET LOCAL search_path=pg_catalog,public;
 GRANT USAGE ON SCHEMA public TO :"governance_role";
 GRANT SELECT, INSERT ON TABLE gov_eng_support_cases TO :"governance_role";
 GRANT UPDATE (status,revision,updated_at) ON TABLE gov_eng_support_cases TO :"governance_role";

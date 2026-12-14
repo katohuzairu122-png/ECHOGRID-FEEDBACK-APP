@@ -18,3 +18,6 @@ Migration 0174 includes tables and scoped audit view; NO_ACCESS retained in ordi
 
 ## Owner resolution
 All GE-D01–14 remain unratified. Separate approvals for staging provisioning, recovery, migration, deployment, per-feature activation and production certification remain mandatory. No merge, activation, deployment, credential change or provider writes performed.
+
+## Additional acceptance coverage
+The dedicated disposable PG18 recovery workflow applies the proposed governance grants to a synthetic non-login role, tests denial of audit_log, passwords, customer records and destructive verbs, verifies scoped audit view check-option enforcement, revokes only the disposable role's grants before backup, and fingerprints confidential case/event evidence on restore. Signed HTTP tests added for reporter scope, non-admin assignment, reviewer exclusion, revocation and decisions. Test execution remains pending exact-head CI. A proposal-only Owner resolution template preserves all 14 decisions as pending.

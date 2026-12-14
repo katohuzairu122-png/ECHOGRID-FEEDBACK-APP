@@ -34,7 +34,8 @@ export const roleColumnPermissions:Record<string,Record<string,readonly string[]
 };
 export function grantsMatch(tables:readonly Record<string,unknown>[],columns:readonly Record<string,unknown>[]){
  if(tables.length>100||columns.length>500)return false;
- const tk=new Set(tables.map(r=>r.tableName+':'+r.verb)),ck=new Set(columns.map(r=>r.tableName+':'+r.verb+':'+r.columnName));
+ if(tables.some(r=>typeof r.tableName!=='string'||typeof r.verb!=='string')||columns.some(r=>typeof r.tableName!=='string'||typeof r.verb!=='string'||typeof r.columnName!=='string'))return false;
+ const tk=new Set(tables.map(r=>String(r.tableName)+':'+String(r.verb))),ck=new Set(columns.map(r=>String(r.tableName)+':'+String(r.verb)+':'+String(r.columnName)));
  if(tk.size!==tables.length||ck.size!==columns.length)return false;
  const expectedTables=Object.entries(roleTablePermissions).flatMap(([name,verbs])=>verbs.map(v=>name+':'+v));
  const expectedColumns=Object.entries(roleColumnPermissions).flatMap(([name,groups])=>Object.entries(groups).flatMap(([verb,cols])=>cols.map(c=>name+':'+verb+':'+c)));
