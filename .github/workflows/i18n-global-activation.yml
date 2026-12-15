@@ -8,6 +8,7 @@ on:
       - 'apps/web/src/i18n/**'
       - 'apps/web/src/components/language-selector*'
       - 'apps/web/scripts/i18n-activation-review.mjs'
+      - 'apps/web/scripts/i18n-review-intake*.mjs'
       - 'apps/web/e2e/i18n-global-activation.spec.ts'
       - 'apps/web/playwright.i18n-global-activation.config.ts'
       - 'apps/api/scripts/customer-auth-r5-browser-fixture.ts'
@@ -43,6 +44,8 @@ jobs:
         run: pnpm --filter @echo-grid-feedback/web exec vitest run src/i18n/locale-release-policy.test.ts src/i18n/runtime-locales.test.ts src/i18n/integrated-locale-slices.test.ts src/components/language-selector.test.tsx src/i18n/locale-publication.test.ts src/i18n/locale-parity.test.ts src/i18n/namespace-resolution.test.ts src/i18n/load-messages.test.ts src/i18n/resolve-supported-locale.test.ts src/lib/language-action.test.ts src/lib/customer-language.test.ts
       - name: Verify authenticated customer language API contract
         run: pnpm --filter @echo-grid-feedback/api exec vitest run src/customer-language/customer-language.routes.test.ts
+      - name: Test offline review intake and rejection boundaries
+        run: node --test apps/web/scripts/i18n-review-intake.test.mjs
       - name: Produce revision-bound review packets
         run: node --experimental-strip-types apps/web/scripts/i18n-activation-review.mjs "$RUNNER_TEMP/i18n-review"
       - uses: actions/upload-artifact@v4
