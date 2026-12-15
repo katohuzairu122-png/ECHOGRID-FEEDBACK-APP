@@ -3,8 +3,12 @@ import { renderWithIntl as render, screen, waitFor, within } from '@/test-utils'
 import userEvent from '@testing-library/user-event';
 import { SUPPORTED_LOCALES, type LoyaltyTransactionDto } from '@echo-grid-feedback/shared-types';
 import { render as renderRaw } from '@testing-library/react';
-import { NextIntlClientProvider, createTranslator, type AbstractIntlMessages } from 'next-intl';
+import { NextIntlClientProvider, createTranslator } from 'next-intl';
 import { loadMessages } from '@/i18n/load-messages';
+import type enLoyalty from '../../../../../messages/en/loyalty.json';
+import type enCashier from '../../../../../messages/en/cashier.json';
+
+type RedemptionMessages = { loyalty: typeof enLoyalty; cashier: typeof enCashier };
 
 vi.mock('@/lib/actions/loyalty', () => ({
   lookupRedemptionAction: vi.fn(),
@@ -31,7 +35,7 @@ function transaction(id: string, code: string, redeemedAt: string | null = null)
 
 describe('cashier redemption presentation', () => {
   it.each(SUPPORTED_LOCALES)('renders the released %s redemption controls with an invariant machine code', async (locale) => {
-    const messages = await loadMessages(locale) as AbstractIntlMessages;
+    const messages = await loadMessages(locale) as RedemptionMessages;
     const t = createTranslator({ locale, messages });
     renderRaw(<NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC"><RedeemLookupForm presentation="cashier" /></NextIntlClientProvider>);
     const code = screen.getByRole('textbox', { name: t('loyalty.staff.redeemForm.codeLabel') });
@@ -43,7 +47,7 @@ describe('cashier redemption presentation', () => {
 
   it('formats the reviewed points in Urdu while preserving the exact code and separate confirmation', async () => {
     const locale = 'ur';
-    const messages = await loadMessages(locale) as AbstractIntlMessages;
+    const messages = await loadMessages(locale) as RedemptionMessages;
     const t = createTranslator({ locale, messages });
     const lookup = vi.fn().mockResolvedValue({ transaction: { ...transaction('first', 'ABCD2345'), points: -12345 } });
     const confirm = vi.fn();
