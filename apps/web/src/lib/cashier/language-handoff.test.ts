@@ -23,9 +23,15 @@ describe('cashier language launch contract', () => {
     expect(isTrustedCashierLanguageHost(staging + '/invalid', new URL(staging).host)).toBe(false);
   });
 
+  it.each(['ur', 'lg', 'zh-Hans'])('offers the owner-activated %s locale', (locale) => {
+    const result = cashierLaunchWithLanguage(production + '/cashier', locale);
+    expect(result).toBe(production + '/cashier/login#cashier-language=' + locale);
+    expect(readCashierLanguageOffer(new URL(result!).hash)).toBe(locale);
+  });
+
   it('rejects aliases, extra values, and unreleased locales without changing direct or PWA links', () => {
     const target = production + '/cashier';
-    for (const candidate of ['ur', 'lg', 'tl', 'zh', '../ar', 'ar&next=bad', 'AR', 'ar%20']) {
+    for (const candidate of ['ja', 'zh-Hant', 'tl', 'zh', '../ar', 'ar&next=bad', 'AR', 'ar%20']) {
       expect(cashierLaunchWithLanguage(target, candidate)).toBe(target);
       expect(readCashierLanguageOffer('#cashier-language=' + candidate)).toBeNull();
     }
