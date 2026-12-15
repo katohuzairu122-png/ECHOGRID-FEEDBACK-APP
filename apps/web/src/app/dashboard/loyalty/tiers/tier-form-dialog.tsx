@@ -47,7 +47,7 @@ export function TierFormDialog({ tier, trigger }: TierFormDialogProps) {
         <form action={formAction} className="mt-4 flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="name">{t('nameLabel')}</Label>
-            <Input id="name" name="name" defaultValue={tier?.name} placeholder="Gold" required />
+            <Input id="name" name="name" defaultValue={tier?.name} placeholder={t('nameLabel')} required />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="minPoints">{t('minPointsLabel')}</Label>
