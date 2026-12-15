@@ -36,8 +36,8 @@ for (const [label, mutate] of [
   ['ordinary acceptance of governing fallback', (p,r) => { r.rows[2].decision = 'accept'; }],
   ['fallback treatment of unchanged review copy', (p,r) => { r.rows[1].decision = 'accept-governing-fallback'; }],
   ['correction without note', (p,r) => { r.rows[0].decision = 'changes-required'; }],
-  ['duplicate candidate key', (p,r) => { p.rows[1] = p.rows[0]; }],
-  ['invalid candidate count', (p,r) => { p.catalogueKeys = 2; }],
+  ['duplicate candidate key', (p) => { p.rows[1] = p.rows[0]; }],
+  ['invalid candidate count', (p) => { p.catalogueKeys = 2; }],
 ]) test('rejects ' + label, () => {
   const { packet, review } = fixture();
   mutate(packet, review);
