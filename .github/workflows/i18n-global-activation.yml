@@ -16,6 +16,10 @@ on:
       - 'apps/web/scripts/i18n-prepare-publication*.mjs'
       - 'apps/web/scripts/i18n-deployed-smoke*.mjs'
       - 'apps/web/scripts/i18n-release-closure*.mjs'
+      - 'apps/web/scripts/i18n-final-reconciliation*.mjs'
+      - 'apps/web/src/app/platform/network-moderation/**'
+      - 'apps/web/src/app/dashboard/notifications/**'
+      - 'apps/web/src/lib/actions/notifications*'
       - 'apps/web/e2e/i18n-global-activation.spec.ts'
       - 'apps/web/playwright.i18n-global-activation.config.ts'
       - 'apps/api/scripts/customer-auth-r5-browser-fixture.ts'
@@ -71,6 +75,19 @@ jobs:
           if-no-files-found: error
       - name: Produce revision-bound review packets
         run: node --experimental-strip-types apps/web/scripts/i18n-activation-review.mjs "$RUNNER_TEMP/i18n-review"
+      - name: Verify official publishing and moderation regression
+        run: pnpm --filter @echo-grid-feedback/web exec vitest run src/app/platform/network-moderation
+      - name: Reconcile exact-head residual and catalogue evidence
+        run: |
+          node --experimental-strip-types --test apps/web/scripts/i18n-final-reconciliation.test.mjs
+          node --experimental-strip-types apps/web/scripts/i18n-final-reconciliation.mjs "$RUNNER_TEMP/i18n-outside-catalogue.json" "$RUNNER_TEMP/i18n-review/manifest.json" > "$RUNNER_TEMP/i18n-reconciliation.json"
+          cat "$RUNNER_TEMP/i18n-reconciliation.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: i18n-final-reconciliation
+          path: ${{ runner.temp }}/i18n-reconciliation.json
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: i18n-candidate-review-packets
