@@ -42,10 +42,12 @@ async function storedLocale(page: Page) {
 async function selectLocale(page: Page, locale: string) {
   const select = page.locator('select:visible').filter({ has: page.locator('option[value="en"]') }).first();
   await expect(select).toBeVisible();
+  await expect(select).toBeEnabled();
   await select.selectOption(locale);
   await expect(page.locator('html')).toHaveAttribute('lang', locale, { timeout: 30_000 });
   await expect(page.locator('html')).toHaveAttribute('dir', textDirection(locale));
   await expect(select).toHaveValue(locale);
+  await expect(select).toBeEnabled();
 }
 
 test('signed-in locale selection uses real browser actions and the existing preference API', async ({ page, context }) => {
