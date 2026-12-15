@@ -8,6 +8,9 @@ on:
       - 'apps/api/src/middleware/**'
       - 'apps/api/scripts/pcc-browser-fixture.ts'
       - 'apps/web/src/app/platform/**'
+      - 'apps/web/src/app/globals.css'
+      - 'apps/web/src/components/**'
+      - 'pnpm-lock.yaml'
       - 'apps/web/src/lib/platform-console.ts'
       - 'apps/web/messages/**'
       - 'apps/web/e2e/platform-console.spec.ts'
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   chromium:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:18
@@ -60,7 +63,9 @@ jobs:
           key="$(openssl rand -hex 48)"
           echo "::add-mask::$key"
           echo "PCC_BROWSER_FIXTURE_KEY=$key" >> "$GITHUB_ENV"
-      - name: Install Chromium
-        run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium
-      - name: Run console browser acceptance
+      - name: Install browsers (Chromium, Firefox, WebKit)
+        run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium firefox webkit
+      - name: Run console browser acceptance (Chromium, Firefox, WebKit)
+        env:
+          PCC_BROWSERS: chromium,firefox,webkit
         run: pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.pcc.config.ts

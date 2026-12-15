@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';
 import type {BrowserContext,Page} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+const THEME_COOKIE='tentaship-theme';
 const base='http://localhost:3000',api='http://127.0.0.1:8796';
 const fixtureKey=process.env.PCC_BROWSER_FIXTURE_KEY??'';
 type Actor='support'|'billing'|'admin'|'noRole';
@@ -93,4 +95,100 @@ test('console overviews: role scoping, no personal data, controls closed, respon
    await noHorizontalOverflow(phone);
   }
  }finally{for(const c of contexts)await c.close().catch(()=>undefined);}
+});
+
+// Authoritative active UI locales (packages/shared-types locale-registry SUPPORTED_LOCALES): 4 live + 12 owner-activated unreviewed drafts.
+const LOCALES=['en','es','fr','ar','hi','ur','fil','bn','sw','lg','tr','de','pt','ru','id','zh-Hans'] as const;
+const RTL=new Set(['ar','ur']);
+test('console in every active language: direction, language attribute, translated text, no raw keys, RTL fits a phone',async({browser,request})=>{
+ const res=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey},timeout:20000});
+ const {tokens}=await res.json() as {tokens:Record<Actor,string>};
+ const english:Record<string,string>={};
+ for(const locale of LOCALES){
+  const context=await browser.newContext({baseURL:base,serviceWorkers:'block',viewport:{width:locale==='ar'||locale==='ur'?390:1280,height:900}});
+  try{
+   context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(60000);
+   await attach(context,tokens.admin);
+   await context.addCookies([{url:base,name:'ff_locale',value:locale,sameSite:'Lax'}]);
+   const page=await context.newPage();
+   for(const href of ['/platform/loyalty','/platform/configuration','/platform/access']){
+    await page.goto(href,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('html')).toHaveAttribute('dir',RTL.has(locale)?'rtl':'ltr');
+    await expect(page.locator('html')).toHaveAttribute('lang',locale);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const text=await page.locator('main').innerText();
+    // Untranslated message paths (next-intl fallbacks) must never reach the screen.
+    expect(text,locale+' '+href).not.toMatch(/\bplatform\.console\b|\bworkspaces\.\w+|\boverview\.\w+\b|MISSING_MESSAGE/);
+    if(locale==='en')english[href]=text;
+    else expect(text,locale+' '+href+' must be translated, not the English text').not.toBe(english[href]);
+    if(RTL.has(locale))await noHorizontalOverflow(page);
+   }
+  }finally{await context.close();}
+ }
+});
+
+// ---- PCC-17C/17D: accessibility (WCAG 2.2 AA via axe-core), keyboard, themes and responsive widths ----
+const PAGES=['/platform',...OVERVIEWS.map(o=>o.href)];
+const WIDTHS=[320,390,768,1024,1440,1920];
+test('accessibility: WCAG 2.2 AA scan in Day and Night, keyboard focus and skip link, status region',async({browser,request})=>{
+ const res=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey},timeout:20000});
+ const {tokens}=await res.json() as {tokens:Record<Actor,string>};
+ const seen=new Set<string>();
+ for(const theme of ['light','dark'] as const){
+  const context=await browser.newContext({baseURL:base,serviceWorkers:'block',viewport:{width:1280,height:900},colorScheme:theme});
+  try{
+   context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(60000);
+   await attach(context,tokens.admin);
+   await context.addCookies([{url:base,name:THEME_COOKIE,value:theme,sameSite:'Lax'}]);
+   const page=await context.newPage();
+   for(const href of PAGES){
+    await page.goto(href,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('h1')).toHaveCount(1);
+    // The server renders dark and settles to the chosen theme after hydration; scan only the settled state (no running colour transitions).
+    await expect(page.locator('[data-ws-root]').first()).toHaveAttribute('data-ws-theme',theme);
+    await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'));
+    seen.add(await page.locator('[data-ws-root]').first().getAttribute('data-ws-theme')??'');
+    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+    const summary=result.violations.map(v=>`${v.id} (${v.impact}) x${v.nodes.length}: ${v.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' | ')}`);
+    expect(summary,`axe ${theme} ${href}`).toEqual([]);
+   }
+   // Keyboard: the first Tab stop is a visible skip link; Tab keeps moving through visible, focus-ringed controls.
+   const page2=await context.newPage();await page2.goto('/platform/loyalty',{waitUntil:'domcontentloaded'});
+   for(let i=0;i<6;i++){
+    await page2.keyboard.press('Tab');
+    const info=await page2.evaluate(()=>{
+     const el=document.activeElement as HTMLElement|null;if(!el||el===document.body)return null;
+     const r=el.getBoundingClientRect();const cs=getComputedStyle(el);
+     const ring=(parseFloat(cs.outlineWidth)>0&&cs.outlineStyle!=='none')||(cs.boxShadow&&cs.boxShadow!=='none');
+     return {visible:r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight,ring:!!ring,name:(el.getAttribute('aria-label')||el.textContent||'').trim().slice(0,40)};
+    });
+    expect(info,`Tab ${i+1} (${theme})`).not.toBeNull();
+    expect(info!.visible,`Tab ${i+1} visible (${theme})`).toBe(true);
+    expect(info!.ring,`Tab ${i+1} focus indicator (${theme}): ${info!.name}`).toBe(true);
+    expect(info!.name.length,`Tab ${i+1} has an accessible name (${theme})`).toBeGreaterThan(0);
+   }
+  }finally{await context.close();}
+ }
+ expect([...seen].sort(),'both Day and Night presentations were exercised').toEqual(['dark','light']);
+});
+test('responsive: no horizontal overflow or clipped navigation from 320 px to 1920 px',async({browser,request})=>{
+ const res=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey},timeout:20000});
+ const {tokens}=await res.json() as {tokens:Record<Actor,string>};
+ for(const width of WIDTHS){
+  const context=await browser.newContext({baseURL:base,serviceWorkers:'block',viewport:{width,height:900}});
+  try{
+   context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(60000);
+   await attach(context,tokens.admin);
+   const page=await context.newPage();
+   for(const href of PAGES){
+    await page.goto(href,{waitUntil:'domcontentloaded'});
+    await expect(page.locator('h1'),`${width}px ${href}`).toHaveCount(1);
+    await noHorizontalOverflow(page);
+    // Navigation is reachable at every width: either inline links or a labelled menu control.
+    const inline=await page.getByRole('link',{name:'Loyalty'}).first().isVisible().catch(()=>false);
+    const menu=await page.getByRole('button',{name:/Admin navigation|More|Menu/i}).first().isVisible().catch(()=>false);
+    expect(inline||menu,`${width}px ${href}: navigation reachable`).toBe(true);
+   }
+  }finally{await context.close();}
+ }
 });

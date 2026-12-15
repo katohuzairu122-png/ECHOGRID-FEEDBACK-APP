@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils';
 export function AppFooter({ className }: { className?: string | undefined }) {
   const t = useTranslations('legal.footer');
   const footer = useTranslations('landing.marketing.footer');
-  const link = 'hover:text-neutral-600';
+  const link = 'underline-offset-2 hover:text-neutral-900 hover:underline';
   return (
-    <footer className={cn('space-y-2 py-6 text-center text-xs text-neutral-400', className)}>
+    <footer className={cn('space-y-2 py-6 text-center text-xs text-neutral-500', className)}>
       <p>
         {footer('company')}
       </p>

@@ -203,6 +203,11 @@ html[data-theme='light'] [data-ws-root] {
   --ws-focus: #0891b2;
   --ws-glow: 0 3px 14px #16375305;
   --ws-chart-neutral: #cbd5e1;
+
+  /* WCAG 2.2 AA (PCC-17C): text on the Day canvas and on tinted status badges. Small, text-only darkening; palette hues unchanged. */
+  --color-neutral-500: #5b6b80;
+  --color-success: #136f33;
+  --color-warning: #9a5b06;
 }
 
 /* Surfaces that hardcode bg-white become the themed input/card surface, except

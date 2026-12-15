@@ -782,3 +782,21 @@
   scrollbar-color: var(--ws-border) transparent;
 }
 .sheetNav svg { flex-shrink: 0; }
+
+/* WCAG 2.2 AA (PCC-17C): in Day mode the workspace chrome intentionally stays dark navy (--ws-chrome), but its text
+   used the Day-mode tokens meant for light surfaces (about 2.4:1 on the navy). Inside the chrome surfaces only, re-point the
+   text, accent, border and focus tokens to the Night-mode values (brand palette unchanged), so contrast matches Night mode. */
+:global([data-ws-theme='light']) .sidebar,
+:global([data-ws-theme='light']) .mobileHeader,
+:global([data-ws-theme='light']) .bottomNav {
+  --ws-text: #eef7fb;
+  --ws-text-muted: #a3bfcd;
+  --ws-text-faint: #86a6b8;
+  --ws-accent-text: #25e9b0;
+  --ws-surface-2: #0a2a3c;
+  --ws-border: #1a4157;
+  --ws-border-soft: #123448;
+  --ws-focus: #22d3ee;
+  --color-accent-700: #67e8f9;
+  --color-neutral-500: #8fb0c2;
+}
