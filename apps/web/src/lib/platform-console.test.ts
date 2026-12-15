@@ -19,6 +19,9 @@ describe('platform console department registry (PCC-02/03)', () => {
     expect(labels('support')).toContain('/platform/business-network');
     expect(labels('admin')).toContain('/platform/legal');
     expect(labels('admin')).not.toContain('/platform/support'); // closed by default
+    expect(labels('support')).not.toEqual(expect.arrayContaining(['/platform/operations']));
+    expect(labels('billing')).not.toEqual(expect.arrayContaining(['/platform/configuration']));
+    expect(labels('admin')).toEqual(expect.arrayContaining(['/platform/operations', '/platform/configuration']));
   });
   it('lists a control-gated workspace only when the control is enabled, and only for its role', () => {
     expect(workspacesFor('communications', 'admin', { GOV_ENG_SUPPORT_WEB_ENABLED: true }).map((w) => w.href)).toEqual(['/platform/support', '/platform/communications']);
@@ -38,6 +41,8 @@ describe('platform console department registry (PCC-02/03)', () => {
     expect(departmentOf('/platform/enforcement')).toBe('governance');
     expect(departmentOf('/platform/communications')).toBe('communications');
     expect(departmentOf('/platform/access')).toBe('access');
+    expect(departmentOf('/platform/operations')).toBe('systemOperations');
+    expect(departmentOf('/platform/configuration')).toBe('configuration');
     expect(departmentOf('/platform/unknown')).toBeNull();
     expect(isDepartmentId('network')).toBe(true);
     expect(isDepartmentId('nope')).toBe(false);

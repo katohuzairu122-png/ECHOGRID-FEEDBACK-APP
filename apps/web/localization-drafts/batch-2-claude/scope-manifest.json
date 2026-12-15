@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2041,
+  "sourceKeysInNamespaces": 2060,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1973,
+  "inScope": 1992,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 626,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 458,
+    "b5-platform": 477,
     "b6-legal": 197
   },
   "keys": [
@@ -7726,6 +7726,11 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.overview.alertDelivery",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.overview.approved",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -7801,7 +7806,27 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.overview.configured",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.conflicts",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.conflicts7",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.overview.controls",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.controlsNote",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7816,12 +7841,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.overview.database",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.overview.decided30",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.console.overview.delegations",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.deliveriesFailed24",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7837,6 +7872,11 @@
     },
     {
       "key": "platform.console.overview.drops",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.environment",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7881,6 +7921,11 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.overview.jobs",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.overview.legalDocs",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -7896,12 +7941,32 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.overview.mediaFailed7",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.mediaStalled",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.overview.messagingLimits",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.console.overview.networkPosts",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.noControls",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.notConfigured",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7932,6 +7997,11 @@
     },
     {
       "key": "platform.console.overview.ownerNotDesignated",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.payments",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -7976,7 +8046,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.overview.reachable",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.overview.redeemed",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.release",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.overview.releaseUnknown",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -8101,12 +8186,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.workspaces.configuration",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.workspaces.enforcement",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.console.workspaces.loyalty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.workspaces.operations",
       "namespace": "platform",
       "batch": "b5-platform"
     },

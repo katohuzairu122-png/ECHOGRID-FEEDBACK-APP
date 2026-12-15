@@ -235,5 +235,13 @@
  },
  "platform.console.overview.supportStaff": {
   "de": "Support"
+ },
+ "platform.console.overview.release": {
+  "fil": "Release",
+  "de": "Release"
+ },
+ "platform.console.overview.database": {
+  "fil": "Database",
+  "lg": "Database"
  }
 }

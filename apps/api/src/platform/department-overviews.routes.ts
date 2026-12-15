@@ -243,3 +243,64 @@ platformDepartmentOverviewRoutes.get('/access', requirePlatformRole(['admin']), 
     c.executionCtx.waitUntil(close());
   }
 });
+
+export interface OperationsOverview {
+  generatedAt: string;
+  environment: string;
+  release: string | null;
+  database: 'reachable';
+  alertDeliveryConfigured: boolean;
+  jobs: { mediaFailedLast7Days: number; mediaStalled: number; shuffleDeliveriesFailedLast24Hours: number };
+  payments: { providerEventConflicts: number; providerEventConflictsLast7Days: number };
+}
+
+export interface ConfigurationOverview {
+  generatedAt: string;
+  environment: string;
+  controls: Array<{ key: string; enabled: boolean }>;
+}
+
+/**
+ * PCC-13: read-only operations signals, admin-only. `database` is "reachable" because this very response was produced by a successful query; there is no
+ * synthetic health probe and no uptime figure (none is recorded). Queue dead letters raise an operator alert at the time they happen and are not stored, so
+ * they are not counted here. Nothing here triggers an action: the existing test-alert route stays the only way to exercise alert delivery.
+ */
+platformDepartmentOverviewRoutes.get('/operations', requirePlatformRole(['admin']), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const r = await db.execute(sql`select
+      (select count(*) from network_official_media_jobs where state = 'FAILED' and updated_at > now() - interval '7 days')::int as media_failed,
+      (select count(*) from network_official_media_jobs where state in ('PROCESSING','MODERATION_PENDING') and lease_until < now())::int as media_stalled,
+      (select count(*) from shuffle_notification_deliveries where state = 'failed' and created_at > now() - interval '24 hours')::int as deliveries_failed,
+      (select count(*) from stripe_provider_event_conflicts)::int as conflicts,
+      (select count(*) from stripe_provider_event_conflicts where detected_at > now() - interval '7 days')::int as conflicts7`);
+    const body: OperationsOverview = {
+      generatedAt: new Date().toISOString(),
+      environment: String(c.env.ENVIRONMENT ?? 'unknown'),
+      release: c.env.GOV_ENG_RELEASE_SHA ? String(c.env.GOV_ENG_RELEASE_SHA).slice(0, 12) : null,
+      database: 'reachable',
+      alertDeliveryConfigured: Boolean(c.env.OPS_ALERT_WEBHOOK_URL),
+      jobs: { mediaFailedLast7Days: n(r, 'media_failed'), mediaStalled: n(r, 'media_stalled'), shuffleDeliveriesFailedLast24Hours: n(r, 'deliveries_failed') },
+      payments: { providerEventConflicts: n(r, 'conflicts'), providerEventConflictsLast7Days: n(r, 'conflicts7') },
+    };
+    c.header('Cache-Control', 'no-store');
+    return ok(c, body);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
+ * PCC-14: the feature controls exactly as deployed, read-only, admin-only. Only variables named `*_ENABLED` whose value is the literal "true" or "false" are
+ * listed, so no secret, URL or free-text setting can appear. Runtime changes are NOT offered: controls change only through governed deployments until the
+ * Owner decides which keys may be runtime-changeable and under which approval.
+ */
+platformDepartmentOverviewRoutes.get('/configuration', requirePlatformRole(['admin']), async (c) => {
+  const controls = Object.entries(c.env as unknown as Record<string, unknown>)
+    .filter(([key, value]) => /^[A-Z][A-Z0-9_]*_ENABLED$/.test(key) && (value === 'true' || value === 'false'))
+    .map(([key, value]) => ({ key, enabled: value === 'true' }))
+    .sort((a, b) => a.key.localeCompare(b.key));
+  const body: ConfigurationOverview = { generatedAt: new Date().toISOString(), environment: String(c.env.ENVIRONMENT ?? 'unknown'), controls };
+  c.header('Cache-Control', 'no-store');
+  return ok(c, body);
+});
