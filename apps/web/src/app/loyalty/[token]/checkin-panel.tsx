@@ -31,6 +31,7 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
   const [phoneRequired, setPhoneRequired] = useState(false);
   const t = useTranslations('loyalty.customer.checkin');
   const join = useTranslations('loyalty.customer.join');
+  const activity = useTranslations('loyalty.customer.qrActivity');
   const invite = useTranslations('loyalty.customer.invite');
   const d = useTranslations('legal.joinDisclosure');
   const here = `/loyalty/${encodeURIComponent(token)}`;
@@ -77,7 +78,7 @@ export function CheckinPanel({ token, branchName, businessName, signedIn, canJoi
               {phoneRequired && <div role="alert"><p>{t('phoneRequired')}</p><Link href={`/loyalty/dashboard/phone?next=${encodeURIComponent(here)}`}>{t('verifyPhoneLink')}</Link></div>}
             </>
           ) : <p role="alert">{join('error')}</p>}
-          {signedIn && <Link href="/loyalty/dashboard/community">Community</Link>}
+          {signedIn && <Link href="/loyalty/dashboard/community">{activity('community')}</Link>}
         </CardContent>
       </Card>
       <PoweredByFooter />
