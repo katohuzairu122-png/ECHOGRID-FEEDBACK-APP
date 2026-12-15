@@ -16,6 +16,7 @@ async function ServeScreen() {
         contexts={[{ branchId: ctx.branchId, branchName: ctx.branchName }]}
         serveAction={cashierServeAction}
         presentation="cashier"
+        branchCountryCode={ctx.branchCountryCode ?? null}
       />
     </section>
   );

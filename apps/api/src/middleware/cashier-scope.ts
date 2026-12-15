@@ -35,6 +35,13 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
     label: 'POST /loyalty/actions/lookup-customer',
   },
   {
+    // CASHIER-CX-02C (Owner directive): a read-only preview of what a purchase would earn, so the cashier confirms against the real programme rules.
+    // It writes nothing, consumes no cap, and runs the same eligibility, branch and session checks as the purchase.
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/purchase-preview$/,
+    label: 'POST /loyalty/actions/purchase-preview',
+  },
+  {
     method: 'POST',
     pattern: /^\/loyalty\/actions\/lookup-purchase$/,
     label: 'POST /loyalty/actions/lookup-purchase',

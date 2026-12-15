@@ -46,6 +46,7 @@ export * from './network-drafts';
 export * from './network-feed';
 export * from './network-categories';
 export * from './loyalty-money';
+export * from './phone-numbers';
 export * from './loyalty-programs';
 export * from './loyalty-engines';
 export * from './loyalty-programme-card';

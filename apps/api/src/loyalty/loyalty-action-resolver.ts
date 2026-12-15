@@ -132,6 +132,27 @@ export class LoyaltyActionResolver {
     };
   }
 
+  /**
+   * CASHIER-CX-02B: the same business-scoped card for a member identified by phone (the lookup token already proved
+   * business, staff and customer). Returns null unless the customer is an active member with a usable account.
+   */
+  async cardForMember(input: { customerId: string; businessId: string; branchId?: string | undefined }): Promise<{
+    loyaltyAccountId: string;
+    card: StaffCustomerCard;
+  } | null> {
+    const customer = await this.repos.customers.findById(input.customerId);
+    if (!customer || customer.status !== 'active') return null;
+    const membership = await this.repos.customerMemberships.findActive(customer.id, input.businessId);
+    const account = membership
+      ? await this.repos.loyaltyAccounts.findByCustomerAndBusiness(customer.id, input.businessId)
+      : undefined;
+    if (!membership || !account) return null;
+    return {
+      loyaltyAccountId: account.id,
+      card: await this.buildStaffCard(customer.fullName, account, input.businessId, input.branchId),
+    };
+  }
+
   private async buildStaffCard(
     fullName: string | null | undefined,
     account: { points: number; tierId: string | null; visitCount: number; lastVisitAt: Date | null; status: string },

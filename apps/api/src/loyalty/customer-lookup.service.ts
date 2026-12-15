@@ -134,6 +134,24 @@ export class CustomerLookupService {
         : undefined;
 
     if (!customer || !membership || !account) {
+      // CASHIER-CX-02A: a registered customer who has not joined THIS business is shown the existing "not a member yet" path instead of a miss. Only an
+      // unambiguous single active holder qualifies; no name is returned, the attempt counts toward the miss throttle and is audited as a miss.
+      const activeHolders = holders.filter((h) => h.status === 'active');
+      const verifiedHolders = activeHolders.filter((h) => h.phoneVerifiedAt);
+      const registered = verifiedHolders.length === 1 ? verifiedHolders[0] : activeHolders.length === 1 ? activeHolders[0] : undefined;
+      if (registered && !membership) {
+        await this.repos.auditLog.record({
+          businessId: input.businessId,
+          actorUserId: input.staffUserId,
+          action: LOOKUP_AUDIT_MISS,
+          entityType: 'customer_lookup',
+          entityId: null,
+          metadata: { phoneHash, nonMember: true, ...cashierMark },
+          ipAddress: input.ipAddress ?? null,
+          userAgent: input.userAgent ?? null,
+        });
+        return { lookupToken: null, displayName: '', phoneMasked: maskPhone(input.phone), phoneVerified: hasVerifiedPhone(registered), membershipStatus: 'none', actions: [] };
+      }
       await this.repos.auditLog.record({
         businessId: input.businessId,
         actorUserId: input.staffUserId,
