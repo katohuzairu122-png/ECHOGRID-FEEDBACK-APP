@@ -1,6 +1,6 @@
 # PCC-16 — Platform Control Console: security and release validation
 
-Status: validation record for PCC-01 to PCC-16 as of the batch 5/6 branch. Browser acceptance has NOT been run (see "Not run").
+Status: validation record for PCC-01 to PCC-16 as of the batch 5/6 branch. Browser acceptance: implemented and run locally (see "Browser acceptance"); hosted CI result pending.
 
 ## What the console is
 
@@ -38,9 +38,17 @@ Ten departments (`apps/web/src/lib/platform-console.ts`) over the existing platf
 - Web vitest (full suite): 2854 passing before the route-integrity test; web tsc and eslint clean.
 - i18n: draft coverage complete for every added message; language revision records renewed for the added strings.
 
+## Browser acceptance
+
+Fixture: `apps/api/scripts/pcc-browser-fixture.ts` mounts the REAL `authenticate` and `requirePlatformRole` middleware and the real console routers (auth `/me`, business and customer directories, both Command Centre routers) on a disposable database (`echogrid_pcc_browser_test`, localhost only, CI-only, per-run proof key, random signing secret). It seeds four synthetic identities (support, billing, admin, no role) and three customers. No production index, secret or provider is touched. Spec: `apps/web/e2e/platform-console.spec.ts`; config: `apps/web/playwright.pcc.config.ts`; workflow: `.github/workflows/pcc-console-browser.yml`.
+
+Covers: anonymous redirect to sign-in; no-role account refused; per-role access to all eight overview pages (allowed roles see the page, others see the explicit unavailable state, never invented figures); no email addresses, fixture names, digests or connection strings in page text; navigation hides workspaces the role cannot use; exactly one `h1`, one `main` and a navigation landmark per page; the Tentaship badge, shuffle, drops and network-feed controls reported closed; every console page fits a 390 px viewport with no horizontal scroll.
+
+Local result (disposable database cloned from the migrated test template, Chromium): 1 test, PASSED (33 s). Not a substitute for the hosted run. No automated colour-contrast or screen-reader audit (axe is not a project dependency); that remains NOT RUN.
+
 ## Not run
 
-- Browser acceptance (Playwright), responsive and accessibility checks of the new console pages: NOT RUN. The existing e2e harness needs a disposable API, database and web stack with seeded platform identities; none of the console overview pages has a fixture yet. This is the first item to schedule before any activation.
+- Hosted CI run of the browser acceptance workflow: PENDING (see "Browser acceptance"). Authenticated cross-browser (Firefox/WebKit) runs and a screen-reader pass: NOT RUN.
 - Hosted CI on the batch branches: see the pull requests.
 - Deployment: NOT PERFORMED. Production deployment and any control activation need the Owner's explicit instruction.
 
