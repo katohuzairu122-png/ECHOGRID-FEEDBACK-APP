@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useActionState, useMemo, useRef, useState } from 'react';
 import { parseOfficialContent, OFFICIAL_MAX_BODY_CHARS, OFFICIAL_MAX_TITLE_CHARS } from '@echo-grid-feedback/shared-types';
 import { Badge, Button, Input, Label } from '@/components/ui';
@@ -29,6 +30,9 @@ const STATUS_LABEL: Record<string, string> = {
 const field = 'w-full rounded-md border border-neutral-300 bg-neutral-50 p-2 text-sm text-neutral-900';
 
 function Composer({ initial, defaultLocale, capabilities }: { initial: EditorInitial | undefined; defaultLocale: (typeof locales)[number]; capabilities: PublishingCapabilities }) {
+  const editor = useTranslations('loyalty.richEditor');
+  const common = useTranslations('common');
+  const draft = useTranslations('platform.legalAdmin');
   const direct = capabilities.canPublish && capabilities.directEnabled;
   const [state, act, pending] = useActionState<PublishingState, FormData>(publishingAction, {});
   const [title, setTitle] = useState(initial?.title ?? '');
@@ -46,12 +50,12 @@ function Composer({ initial, defaultLocale, capabilities }: { initial: EditorIni
   return (
     <section aria-labelledby="compose-title" className="min-w-0 space-y-4 rounded-xl border border-neutral-200 bg-neutral-50 p-4">
       <div>
-        <h2 id="compose-title" className="text-xl font-semibold">Create post</h2>
+        <h2 id="compose-title" className="text-xl font-semibold">{editor('createPost')}</h2>
         <p className="text-sm text-neutral-600">Share updates, offers, stories or announcements with the Tentaship community.</p>
       </div>
       <p className="flex flex-wrap items-center gap-2 text-sm"><span className="font-medium">Post as</span><Badge>Tentaship Media (Official)</Badge>
         <span className="text-neutral-600">Audience: all signed-in customers in the Community Feed. Publishing is {`immediate only when screening passes`}.</span></p>
-      <PublisherIdentity kind="official" name="Tentaship Media" roleLabel="Official publisher" publishingAs="Publishing as" />
+      <PublisherIdentity kind="official" name="Tentaship Media" roleLabel={editor('identityOfficial')} publishingAs={editor('publishingAs')} />
       <form action={act} className="space-y-4" noValidate>
         <input type="hidden" name="handle" value={handle} />
         <div className="space-y-1">
@@ -60,14 +64,14 @@ function Composer({ initial, defaultLocale, capabilities }: { initial: EditorIni
           <p id="pub-title-count" className="text-right text-xs text-neutral-600">{[...title].length} / {OFFICIAL_MAX_TITLE_CHARS}</p>
         </div>
         <div className="space-y-1">
-          <Label htmlFor="pub-lang">Language</Label>
+          <Label htmlFor="pub-lang">{common('language.label')}</Label>
           <select id="pub-lang" name="locale" className={field} value={locale} onChange={(e) => setLocale(e.target.value)}>
             {locales.map((l) => <option key={l} value={l}>{l}</option>)}
           </select>
         </div>
         <div className="space-y-1">
           <Label htmlFor="pub-body">Content</Label>
-          <FormatToolbar area={area} value={body} onChange={setBody} labels={{ formatting: 'Formatting', heading: 'Heading', bold: 'Bold', italic: 'Italic', bullet: 'Bulleted list', numbered: 'Numbered list', quote: 'Quotation', link: 'Link' }} />
+          <FormatToolbar area={area} value={body} onChange={setBody} labels={{ formatting: editor('formatting'), heading: editor('heading'), bold: editor('bold'), italic: editor('italic'), bullet: editor('bullet'), numbered: editor('numbered'), quote: editor('quote'), link: editor('link') }} />
           <textarea id="pub-body" name="body" lang={locale} dir={contentDirection} ref={area} value={body} onChange={(e) => setBody(e.target.value)} rows={12} className={field}
             placeholder="Write your post here… You can use bold, italic, lists, links, hashtags and mentions." aria-describedby="pub-body-count pub-body-help" aria-invalid={over || undefined} />
           <p id="pub-body-count" aria-live="polite" className={`text-right text-xs ${over ? 'font-semibold text-red-600' : 'text-neutral-600'}`}>{count} / {OFFICIAL_MAX_BODY_CHARS.toLocaleString('en')}{over ? ' — too long' : ''}</p>
@@ -92,7 +96,7 @@ function Composer({ initial, defaultLocale, capabilities }: { initial: EditorIni
         </fieldset>
         <div className="flex flex-wrap gap-2">
           <Button type="submit" name="operation" value="preview" variant="outline" disabled={pending}>Check content</Button>
-          <Button type="submit" name="operation" value="save" variant="outline" disabled={pending}>Save draft</Button>
+          <Button type="submit" name="operation" value="save" variant="outline" disabled={pending}>{draft('saveDraft')}</Button>
           {direct
             ? <Button type="submit" name="operation" value="publish" disabled={pending || over || body.trim() === ''}>{pending ? 'Working…' : 'Publish'}</Button>
             : <Button type="submit" name="operation" value="submit" disabled={pending || over || body.trim() === ''}>{pending ? 'Working…' : 'Submit for review'}</Button>}
