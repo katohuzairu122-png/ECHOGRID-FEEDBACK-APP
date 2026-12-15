@@ -9,6 +9,10 @@ Owner instruction (2026-12-13): group related unfinished developments to reduce 
 
 Last updated: 2026-12-06. Main at last inspection: `d2f6183`.
 
+## ACTIVATION-PLAN-01 — Activation of controls not set in deployed config
+
+Owner instruction 2026-12-15 ("Plan feature activation", then "Start Block 1"): 43 controls read by code are absent from the API and web wrangler.toml (7 TECC controls belong to the engineering Worker only). 13 are unblocked and ordered in six blocks: 1 diagnostics and checks, 2 redemption calendar, 3 reviews and platform feedback, 4 Community feed social layer, 5 business post images, 6 direct publication. 30 remain blocked on legal publication, GE-D01–14, storage/processor bindings, B2B terms, the billing decision or an Android release. Block 1 (`GOV_ENG_TRACE_ENABLED`, `NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED`, `COMMUNITY_SCREENING_ENABLED`) set in `[env.staging.vars]` only: implemented, not merged, not deployed, not activated. Production unchanged. Open Owner question: whether production now has live customers (OD-38 premise), which gates Blocks 3–6.
+
 ## GOV-ENG — Platform governance and engineering control
 
 GOV-OPS-FINAL-06/07: dedicated real local signed-session Chromium journey, staged offline provisioning evaluator, fail-closed missing TECC activation requirement, read-only Cloudflare inventory and observed Neon ledger 174/175. 0174 apparently pending. Exact-head CI, policy, provider ownership/provisioning and live certification pending. [Acceptance and readiness](GOV_OPS_FINAL_06_07_ACCEPTANCE.md).
