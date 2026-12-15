@@ -55,7 +55,7 @@ export default async function PublishingOverviewPage() {
           {profileDenied ? <p role="status">{t('profileDenied')}</p> : !profile ? <p role="alert">{t('unavailable')}</p> : (
             <>
               {missing.length > 0 ? (
-                <ul className="list-disc ps-5 text-neutral-700">{missing.map((k) => <li key={k}>{tp(`missing.${k}`)}</li>)}</ul>
+                <ul className="list-disc ps-5 text-neutral-700">{missing.map((k) => <li key={k}>{k === 'category' ? <Link href="/dashboard/profile#categoryKey" className="underline underline-offset-4">{tp(`missing.${k}`)}</Link> : tp(`missing.${k}`)}</li>)}</ul>
               ) : null}
               <p><Link href="/dashboard/profile/public" className="font-medium underline underline-offset-4">{t('manageProfile')}</Link></p>
             </>

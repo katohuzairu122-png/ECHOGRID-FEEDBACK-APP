@@ -13,9 +13,9 @@ const body0 = (container: HTMLElement) => JSON.parse((container.querySelector('i
 const payload = (container: HTMLElement) => JSON.parse((container.querySelector('input[name="content"]') as HTMLInputElement).value);
 
 describe('PublicProfileForm', () => {
-  it('offers every supported language and builds the draft from the filled fields only', async () => {
+  it('shows only the primary language and builds the draft from the filled fields only', async () => {
     const { container } = wrap(<PublicProfileForm content={empty} version={2} canSubmit publicationState="unpublished" />);
-    expect(container.querySelectorAll('fieldset[lang]')).toHaveLength(4); // one fieldset per language
+    expect(container.querySelectorAll('fieldset[lang]')).toHaveLength(1); // only the primary language is editable
     expect(body0(container).presentation).toBeNull(); // nothing optional filled: nothing published
     await userEvent.type(document.getElementById('pp-name-en')!, '  Cafe Aroma ');
     await userEvent.type(document.getElementById('pp-loc-label-0')!, 'Main shop');
@@ -63,11 +63,19 @@ describe('PublicProfileForm', () => {
   it('puts the account-opening language first and marks required and optional fields (BP-06)', () => {
     const { container } = wrap(<PublicProfileForm content={empty} version={1} canSubmit publicationState="unpublished" defaultLocale="fr" />);
     const langs = [...container.querySelectorAll('fieldset[lang]')].map((f) => f.getAttribute('lang'));
-    expect(langs[0]).toBe('fr');
+    expect(langs).toEqual(['fr']);
     expect(screen.getByTestId('required-legend')).toBeInTheDocument();
     expect(screen.getAllByTestId('tag-required').length).toBeGreaterThanOrEqual(6); // 3 default-language fields + language + places
-    expect(screen.getAllByTestId('tag-optional').length).toBeGreaterThanOrEqual(5); // other languages, website, hours, contact, links
+    expect(screen.getAllByTestId('tag-optional').length).toBeGreaterThanOrEqual(4); // website, hours, contact, links
     expect(screen.getByText(/Your default language, chosen when you opened your account/)).toBeInTheDocument();
+  });
+
+  it('preserves an existing hidden translation when editing the primary language', async () => {
+    const fr = { locale: 'fr', displayName: 'Cafe Bleu', summary: 'Cafe', description: 'Description' };
+    const { container } = wrap(<PublicProfileForm content={{ ...empty, translations: [fr] }} version={1} canSubmit publicationState="unpublished" />);
+    await userEvent.type(document.getElementById('pp-name-en')!, 'Blue Cafe');
+    expect(payload(container).translations).toContainEqual(fr);
+    expect(document.getElementById('pp-name-fr')).toBeNull();
   });
 
   it('falls back to English when the default language is unknown', () => {
@@ -81,7 +89,7 @@ describe('PublicProfileForm', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Send for review' }));
     expect(screen.getByText('Some required details are missing. They are highlighted below.')).toBeInTheDocument();
     for (const id of ['pp-name-en', 'pp-summary-en', 'pp-desc-en']) expect(document.getElementById(id)).toHaveAttribute('aria-invalid', 'true');
-    expect(document.getElementById('pp-name-fr')).not.toHaveAttribute('aria-invalid'); // optional translations are never flagged
+    expect(document.getElementById('pp-name-fr')).toBeNull(); // optional translations are not displayed
     await userEvent.type(document.getElementById('pp-name-en')!, 'Cafe');
     expect(document.getElementById('pp-name-en')).not.toHaveAttribute('aria-invalid');
   });

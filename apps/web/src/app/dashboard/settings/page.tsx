@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation';
-import type { CurrentUserDto } from '@echo-grid-feedback/shared-types';
+import type { BusinessCategoryDto, CurrentUserDto } from '@echo-grid-feedback/shared-types';
 import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import Link from 'next/link';
@@ -28,6 +28,9 @@ export default async function BusinessSettingsPage() {
     loadBusinessLinkStatus(),
   ]);
   if (!business) redirect('/dashboard');
+  const categories = access.permissions.has('business:manage_settings')
+    ? await apiFetch<BusinessCategoryDto[]>('/business-categories').catch(() => undefined)
+    : undefined;
 
   const t = await getTranslations('dashboard.settings');
   const nav = await getTranslations('dashboard.nav');
@@ -55,7 +58,7 @@ export default async function BusinessSettingsPage() {
           <CardDescription>{t('generalDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <SettingsForm business={business} />
+          <SettingsForm business={business} categories={categories} />
         </CardContent>
       </Card>
       </section>

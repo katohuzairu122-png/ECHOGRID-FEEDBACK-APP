@@ -85,6 +85,7 @@ export async function updateBusinessSettingsAction(
       businessId: business.id,
       body: JSON.stringify({
         name: String(formData.get('name') ?? ''),
+        categoryKey: String(formData.get('categoryKey') ?? '').trim() || undefined,
         defaultLocale: formData.has('defaultLocale') ? String(formData.get('defaultLocale')) : undefined,
         defaultCurrency: String(formData.get('defaultCurrency') ?? ''),
         defaultTimezone: String(formData.get('defaultTimezone') ?? ''),
@@ -96,6 +97,9 @@ export async function updateBusinessSettingsAction(
   }
 
   revalidatePath(SETTINGS_PATH);
+  revalidatePath('/dashboard/profile');
+  revalidatePath('/dashboard/profile/public');
+  revalidatePath('/dashboard/publishing');
   return { success: true };
 }
 

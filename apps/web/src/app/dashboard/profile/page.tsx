@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import type { CurrentUserDto } from '@echo-grid-feedback/shared-types';
+import type { BusinessCategoryDto, CurrentUserDto } from '@echo-grid-feedback/shared-types';
 import { LOCALE_LABELS } from '@echo-grid-feedback/shared-types';
 import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
@@ -22,6 +22,9 @@ export default async function BusinessProfilePage() {
     getMyAccess(),
   ]);
   if (!business) redirect('/dashboard');
+  const categories = access.permissions.has('business:manage_settings')
+    ? await apiFetch<BusinessCategoryDto[]>('/business-categories').catch(() => undefined)
+    : undefined;
   const t = await getTranslations('dashboard.profile');
   const canEdit = access.permissions.has('business:manage_settings');
 
@@ -50,7 +53,7 @@ export default async function BusinessProfilePage() {
         </CardHeader>
         <CardContent>
           {canEdit ? (
-            <SettingsForm business={business} />
+            <SettingsForm business={business} categories={categories} />
           ) : (
             <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div><dt className="text-neutral-500">{t('name')}</dt><dd>{business.name}</dd></div>
