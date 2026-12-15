@@ -4,7 +4,7 @@ import { runPublicLocaleSmoke, verifyLocaleDocument } from './i18n-deployed-smok
 import { SUPPORTED_LOCALES, INTENDED_UI_LOCALES, RTL_LOCALES } from '../../../packages/shared-types/src/locale-registry.ts';
 
 const html = locale => '<html lang="' + locale + '" dir="' + (RTL_LOCALES.includes(locale) ? 'rtl' : 'ltr') + '"><body>Test</body></html>';
-const response = (body, status = 200) => new Response(body, { status, headers: { 'content-type': 'text/html' } });
+const response = (body, status = 200) => new globalThis.Response(body, { status, headers: { 'content-type': 'text/html' } });
 
 test('staging probes all intended locales and invalid fallback with anonymous GET only', async () => {
   const seen = [];
@@ -46,5 +46,5 @@ test('fails closed on HTTP errors', async () => {
   await assert.rejects(runPublicLocaleSmoke('staging', async () => response('Unavailable', 503)), /Non-200 status/);
 });
 test('fails closed on non-HTML', async () => {
-  await assert.rejects(runPublicLocaleSmoke('staging', async () => new Response('{}', { headers: { 'content-type': 'application/json' } })), /Expected HTML/);
+  await assert.rejects(runPublicLocaleSmoke('staging', async () => new globalThis.Response('{}', { headers: { 'content-type': 'application/json' } })), /Expected HTML/);
 });
