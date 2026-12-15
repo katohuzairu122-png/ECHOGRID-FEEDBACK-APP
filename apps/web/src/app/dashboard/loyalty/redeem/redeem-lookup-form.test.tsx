@@ -32,29 +32,27 @@ function transaction(id: string, code: string, redeemedAt: string | null = null)
 describe('cashier redemption presentation', () => {
   it.each(SUPPORTED_LOCALES)('renders the released %s redemption controls with an invariant machine code', async (locale) => {
     const messages = await loadMessages(locale) as AbstractIntlMessages;
-    const t = createTranslator({ locale, messages, namespace: 'loyalty.staff.redeemForm' });
-    const cashier = createTranslator({ locale, messages, namespace: 'cashier.redeem' });
+    const t = createTranslator({ locale, messages });
     renderRaw(<NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC"><RedeemLookupForm presentation="cashier" /></NextIntlClientProvider>);
-    const code = screen.getByRole('textbox', { name: t('codeLabel') });
+    const code = screen.getByRole('textbox', { name: t('loyalty.staff.redeemForm.codeLabel') });
     expect(code).toHaveAttribute('dir', 'ltr');
     expect(code).toHaveAttribute('name', 'code');
-    expect(screen.getByRole('heading', { name: cashier('entryTitle') })).toBeVisible();
-    expect(screen.getByRole('button', { name: t('lookUp') })).toBeEnabled();
+    expect(screen.getByRole('heading', { name: t('cashier.redeem.entryTitle') })).toBeVisible();
+    expect(screen.getByRole('button', { name: t('loyalty.staff.redeemForm.lookUp') })).toBeEnabled();
   });
 
   it('formats the reviewed points in Urdu while preserving the exact code and separate confirmation', async () => {
     const locale = 'ur';
     const messages = await loadMessages(locale) as AbstractIntlMessages;
-    const t = createTranslator({ locale, messages, namespace: 'loyalty.staff.redeemForm' });
-    const cashier = createTranslator({ locale, messages, namespace: 'cashier.redeem' });
+    const t = createTranslator({ locale, messages });
     const lookup = vi.fn().mockResolvedValue({ transaction: { ...transaction('first', 'ABCD2345'), points: -12345 } });
     const confirm = vi.fn();
     const user = userEvent.setup();
     renderRaw(<NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC"><RedeemLookupForm presentation="cashier" lookupAction={lookup} confirmAction={confirm} /></NextIntlClientProvider>);
-    await user.type(screen.getByRole('textbox', { name: t('codeLabel') }), 'ABCD2345{Enter}');
-    expect(await screen.findByText(cashier('reviewPoints', { points: new Intl.NumberFormat(locale).format(12345) }))).toBeVisible();
+    await user.type(screen.getByRole('textbox', { name: t('loyalty.staff.redeemForm.codeLabel') }), 'ABCD2345{Enter}');
+    expect(await screen.findByText(t('cashier.redeem.reviewPoints', { points: new Intl.NumberFormat(locale).format(12345) }))).toBeVisible();
     expect(lookup.mock.calls[0]?.[1].get('code')).toBe('ABCD2345');
-    expect(screen.getByRole('button', { name: t('confirmHandoff') })).toBeVisible();
+    expect(screen.getByRole('button', { name: t('loyalty.staff.redeemForm.confirmHandoff') })).toBeVisible();
     expect(confirm).not.toHaveBeenCalled();
   });
   it('prefills a scan but only reviews and confirms on two explicit actions', async () => {
