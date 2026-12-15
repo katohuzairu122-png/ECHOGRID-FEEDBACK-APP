@@ -56,7 +56,7 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   // users and screen readers interact with the label/input pair natively,
   // but Playwright's actionability check clicks the input's own (now
   // off-screen) box and sees the label geometrically on top of it.
-  await customerPage.getByRole('radio', { name: '5 stars' }).click({ force: true });
+  await customerPage.getByRole('radio', { name: '5 of 5' }).click({ force: true });
   await customerPage.getByRole('radio', { name: 'Compliment' }).click({ force: true }); // optional quick-pick chip, same hidden-radio pattern as the stars
   await customerPage.getByLabel('Comments (optional)').fill('Excellent service, E2E test.');
   await customerPage.getByRole('button', { name: 'Continue' }).click();
