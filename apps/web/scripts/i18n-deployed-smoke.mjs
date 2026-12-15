@@ -20,7 +20,7 @@ export function verifyLocaleDocument(html, expected, rtl) {
   assert(!html.includes('Local language preview. Drafts are not approved for release.'), 'Draft preview leaked into deployed response');
 }
 
-export async function runPublicLocaleSmoke(environment, request = fetch) {
+export async function runPublicLocaleSmoke(environment, request = globalThis.fetch) {
   assert(Object.hasOwn(origins, environment), 'Only staging or production is permitted');
   const origin = origins[environment];
   const results = [];
@@ -33,7 +33,7 @@ export async function runPublicLocaleSmoke(environment, request = fetch) {
       const response = await request(origin + route, {
         method: 'GET', redirect: 'error', cache: 'no-store',
         headers: { Cookie: 'ff_locale=' + requested, Accept: 'text/html' },
-        signal: AbortSignal.timeout(20_000),
+        signal: globalThis.AbortSignal.timeout(20_000),
       });
       assert(response.status === 200, 'Non-200 status: ' + route + ' ' + response.status);
       assert(response.headers.get('content-type')?.includes('text/html'), 'Expected HTML: ' + route);
