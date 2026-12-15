@@ -4,7 +4,7 @@ vi.mock('next-intl/server', () => ({ getTranslations: vi.fn() }));
 vi.mock('next/link', () => ({ default: () => null }));
 
 import type { Overview } from './commercial-overview';
-import { readinessSteps } from './participation-readiness';
+import { readinessSteps, type ReadinessStep } from './participation-readiness';
 
 const base: Overview = {
   participation: 'not_enrolled',
@@ -19,7 +19,7 @@ const base: Overview = {
   terms: { active: false, version: null, acceptedCurrent: false, awaitingEnrollment: false },
 };
 const byKey = (overview: Overview, canManage = true) =>
-  Object.fromEntries(readinessSteps(overview, canManage).map((step) => [step.key, step]));
+  Object.fromEntries(readinessSteps(overview, canManage).map((step) => [step.key, step])) as Record<ReadinessStep['key'], ReadinessStep>;
 
 describe('Business Network participation readiness (B2B-ACTIVATION-01)', () => {
   it('names every missing prerequisite with who acts and where, before terms exist', () => {
@@ -42,7 +42,8 @@ describe('Business Network participation readiness (B2B-ACTIVATION-01)', () => {
   });
 
   it('never reports a pass the API did not report, and tolerates an older overview without terms', () => {
-    const older = { ...base, terms: undefined, verification: 'under_review' as const };
+    const older: Overview = { ...base, verification: 'under_review' };
+    delete older.terms;
     const steps = byKey(older);
     expect(steps.terms.status).toBe('waiting');
     expect(steps.verification).toMatchObject({ status: 'waiting', detail: 'inReview' });
