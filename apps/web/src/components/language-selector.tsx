@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, useTransition } from 'react';
+import { useId, useState, useSyncExternalStore, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { DEFAULT_LOCALE, LOCALE_REGISTRY, textDirection } from '@echo-grid-feedback/shared-types';
@@ -8,6 +8,11 @@ import { Input, Select } from '@/components/ui';
 import { runtimeLocaleChoices, searchRuntimeLocales, selectRuntimeLocale } from '@/i18n/runtime-locales';
 import { useLanguagePreview } from './language-runtime-context';
 import { setLanguageAction } from '@/lib/actions/language';
+
+// Server-rendered controls must not accept changes until React attaches handlers.
+const subscribeHydration = () => () => {};
+const clientHydrated = () => true;
+const serverHydrated = () => false;
 
 /**
  * The single shared language selector for customer and public surfaces.
@@ -20,6 +25,8 @@ export function LanguageSelector({ className, browserOnly = false }: { className
   const locale = selectRuntimeLocale(useLocale(), preview) ?? DEFAULT_LOCALE;
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const hydrated = useSyncExternalStore(subscribeHydration, clientHydrated, serverHydrated);
+  const disabled = !hydrated || pending;
   const id = useId();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
@@ -39,7 +46,7 @@ export function LanguageSelector({ className, browserOnly = false }: { className
         className="mt-1 text-sm underline underline-offset-2 focus-visible:outline-2"
         aria-expanded={searching}
         aria-controls={searching ? `${id}-search` : undefined}
-        disabled={pending}
+        disabled={disabled}
         onClick={() => {
           setQuery('');
           setSearching(!searching);
@@ -56,7 +63,7 @@ export function LanguageSelector({ className, browserOnly = false }: { className
             value={query}
             placeholder={t('search')}
             onChange={(event) => setQuery(event.target.value)}
-            disabled={pending}
+            disabled={disabled}
           />
           {!matches.length && <p role="status" className="mt-1 text-xs">{t('noMatches')}</p>}
         </div>
@@ -64,8 +71,8 @@ export function LanguageSelector({ className, browserOnly = false }: { className
       <Select
         id={id}
         value={locale}
-        disabled={pending}
-        aria-busy={pending}
+        disabled={disabled}
+        aria-busy={disabled}
         onChange={(event) => {
           const next = event.target.value;
           setFailed(false);
