@@ -11,6 +11,7 @@ on:
       - 'apps/web/scripts/i18n-review-intake*.mjs'
       - 'apps/web/scripts/i18n-prepare-publication*.mjs'
       - 'apps/web/scripts/i18n-deployed-smoke*.mjs'
+      - 'apps/web/scripts/i18n-release-closure*.mjs'
       - 'apps/web/e2e/i18n-global-activation.spec.ts'
       - 'apps/web/playwright.i18n-global-activation.config.ts'
       - 'apps/api/scripts/customer-auth-r5-browser-fixture.ts'
@@ -52,6 +53,8 @@ jobs:
         run: node --experimental-strip-types --test apps/web/scripts/i18n-prepare-publication.test.mjs
       - name: Test deployed smoke boundaries without network access
         run: node --experimental-strip-types --test apps/web/scripts/i18n-deployed-smoke.test.mjs
+      - name: Test final closure evidence rejection boundaries
+        run: node --experimental-strip-types --test apps/web/scripts/i18n-release-closure.test.mjs
       - name: Produce revision-bound review packets
         run: node --experimental-strip-types apps/web/scripts/i18n-activation-review.mjs "$RUNNER_TEMP/i18n-review"
       - uses: actions/upload-artifact@v4
