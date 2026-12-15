@@ -4,6 +4,8 @@ import { ApiError } from '@/lib/api-error';
 import LoadingModerationHistory from './loading';
 import ModerationHistoryPage from './page';
 
+import { moderationClientIntl } from '../test-locale';
+
 const mocks = vi.hoisted(() => ({
   locale: 'en',
   api: vi.fn(),
@@ -12,6 +14,10 @@ const mocks = vi.hoisted(() => ({
   notFound: vi.fn(() => {
     throw new Error('NOT_FOUND');
   }),
+}));
+vi.mock('next-intl', async (importOriginal) => ({
+  ...await importOriginal<typeof import('next-intl')>(),
+  useTranslations: (namespace: Parameters<ReturnType<typeof moderationClientIntl>['useTranslations']>[0]) => moderationClientIntl(() => mocks.locale).useTranslations(namespace),
 }));
 vi.mock('next-intl/server', async () => (await import('../test-locale')).moderationIntl(() => mocks.locale));
 vi.mock('@/lib/api-client', async () => ({
@@ -125,7 +131,7 @@ describe('platform moderation history page', () => {
     async (error) => {
       mocks.api.mockRejectedValue(error);
       render(await page({ cursor }));
-      fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
       expect(mocks.refresh).toHaveBeenCalledOnce();
       expect(mocks.api).toHaveBeenCalledExactlyOnceWith(`${historyPath}?cursor=${cursor}`, {
         cache: 'no-store',
@@ -139,7 +145,7 @@ describe('platform moderation history page', () => {
     async (status) => {
       mocks.api.mockRejectedValue(new ApiError('private', status));
       render(await page({ cursor }));
-      expect(screen.queryByRole('button', { name: 'Retry loading' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Return to latest records' })).toHaveAttribute(
         'href',
         historyPath,
