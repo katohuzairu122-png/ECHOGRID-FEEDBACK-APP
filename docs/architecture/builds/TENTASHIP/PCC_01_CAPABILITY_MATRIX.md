@@ -24,10 +24,13 @@ Legend: **E** existing workspace (UI + API), **P** partial (API only, or UI cove
 | Participants | Customer directory, detail, sanctions, account reports | P | `platform/customer-directory.routes.ts` (list/detail/sanctions/reports queue); no UI for report review, memberships, referrals, appeals, language (OPS-COR-01D / PCC-05) |
 | Participants | Business closure, profile moderation, orphan settlement | P | `business-closure`, `business-profiles`, `orphan-settlements` routes; no console UI |
 | Network | B2B network, participations, partnerships, catalogue | E | `/platform/business-network` |
+| Network | Loyalty points, B2B and feature-control overview | P (PCC-07, API; UI held) | `GET /platform/command-centre/loyalty` |
 | Network | Tentaship Shuffle, Drops, Badges, shuffle-drop link | P | `/platform/tentaship` (Shuffle only); drops, badges, shuffle-drops API only, all behind `TENTASHIP_*` controls |
 | Publishing | Network moderation, drafts, history, access, reports, appeals | E | `/platform/network-moderation/*` |
+| Publishing | Publishing, customer post and media, report and delegation counts | P (PCC-08, API merged-ready; UI held) | `GET /platform/command-centre/publishing` |
 | Publishing | Customer community posts and media moderation | P | `/platform/community-posts`, `/platform/community-media` API only |
 | Publishing | Owner delegation of official publishing | P | `network_publishing_delegations`; no console UI |
+| Commercial | Plan and subscription counts by status and plan | P (PCC-09, API; UI held) | `GET /platform/command-centre/commercial` |
 | Commercial | Billing plans, subscriptions | E | `/platform/billing`, `/platform/billing/plans` |
 | Governance | Legal documents and versions | E | `/platform/legal` |
 | Governance | GOV-ENG cases, evidence, overrides, signals | P | `/platform/governance` API only; no UI |
