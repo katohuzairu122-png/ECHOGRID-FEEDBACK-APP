@@ -46,7 +46,7 @@ describe('getLocaleOverride precedence', () => {
   });
 
   it('anonymous: cookie only, no API call; unsupported cookie ignored', async () => {
-    cookieValue = 'de';
+    cookieValue = 'ja';
     expect(await getLocaleOverride()).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();
     cookieValue = 'fr';

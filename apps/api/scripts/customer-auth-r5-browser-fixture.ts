@@ -8,6 +8,7 @@ import { createCustomerEmailTrustedSource } from '../src/customer-auth/customer-
 import { CustomerAuthService } from '../src/customer-auth/customer-auth.service';
 import { TwilioVerifyService } from '../src/customer-auth/twilio-verify.service';
 import { customerAuthRoutes } from '../src/customer-auth/customer-auth.routes';
+import { customerLanguageRoutes } from '../src/customer-language/customer-language.routes';
 import { loyaltyCustomerRoutes } from '../src/loyalty/loyalty-customer.routes';
 import { customerMembershipRoutes } from '../src/customer-relationships/customer-membership.routes';
 import { qrRoutes } from '../src/qr/qr.routes';
@@ -624,6 +625,7 @@ app.route('/api/v1/customer-auth', customerAuthRoutes);
 app.route('/api/v1/customer-auth', emailLinkRoutes);
 app.route('/api/v1/customer-auth', emailAuth);
 app.route('/api/v1/customer-session', lifecycle);
+app.route('/api/v1/customer-language', customerLanguageRoutes);
 app.route('/api/v1/customer-account', deletionRoutes);
 app.route('/api/v1/customer-recovery', recoveryRoutes);
 app.route('/api/v1/loyalty/me', loyaltyCustomerRoutes);

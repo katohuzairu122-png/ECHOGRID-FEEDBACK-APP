@@ -21,7 +21,7 @@ describe('resolveSupportedLocale', () => {
   });
 
   it('falls back to the default locale for an unsupported language tag', () => {
-    expect(resolveSupportedLocale('de')).toBe(DEFAULT_LOCALE);
+    expect(resolveSupportedLocale('ja')).toBe(DEFAULT_LOCALE);
     expect(resolveSupportedLocale('en-US')).toBe(DEFAULT_LOCALE);
   });
 

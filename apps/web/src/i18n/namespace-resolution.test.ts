@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadMessages } from './load-messages';
+import { INTENDED_UI_LOCALES } from '@echo-grid-feedback/shared-types';
 
 /**
  * CCP-FINAL-08: every literal namespace passed to useTranslations()/getTranslations() must resolve in the messages the APP actually loads (loadMessages nests each
@@ -26,9 +27,9 @@ describe('translation namespaces resolve in the loaded messages', () => {
     for (const m of text.matchAll(/\b(?:useTranslations|getTranslations)\(\s*'([^'`$]+)'\s*\)/g)) uses.push({ file: file.slice(SRC.length + 1), ns: m[1]! });
   }
   it('finds namespace uses to check', () => { expect(uses.length).toBeGreaterThan(50); });
-  for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
+  for (const locale of INTENDED_UI_LOCALES) {
     it(`${locale}: every namespace exists`, async () => {
-      const messages = await loadMessages(locale);
+      const messages = await loadMessages(locale, true);
       const missing = uses.filter((u) => { const v = resolvePath(messages, u.ns); return !v || typeof v !== 'object'; }).map((u) => `${u.file}: ${u.ns}`);
       expect(missing).toEqual([]);
     });

@@ -10,6 +10,7 @@ vi.mock('@/lib/customer-session', () => ({ getCustomerToken: () => getCustomerTo
 vi.mock('@/lib/api-client', () => ({ API_BASE_URL: 'https://api.test' }));
 
 import { setLanguageAction } from './actions/language';
+import { BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY } from '@echo-grid-feedback/shared-types';
 
 describe('setLanguageAction', () => {
   const fetchMock = vi.fn();
@@ -20,7 +21,7 @@ describe('setLanguageAction', () => {
   });
 
   it('rejects an unsupported locale without side effects', async () => {
-    expect(await setLanguageAction('de')).toEqual({ ok: false });
+    expect(await setLanguageAction('ja')).toEqual({ ok: false });
     expect(set).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -32,6 +33,20 @@ describe('setLanguageAction', () => {
     expect(set).toHaveBeenCalledWith('ff_locale', 'ur', expect.objectContaining({ path: '/', sameSite: 'lax' }));
     expect(getCustomerToken).not.toHaveBeenCalled();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each(BATCH_2_DRAFT_LOCALES)('honors the real release gate for signed-in %s preferences', async locale => {
+    getCustomerToken.mockResolvedValue('synthetic-token');
+    fetchMock.mockResolvedValue(new Response('{}'));
+    const active = LOCALE_REGISTRY[locale].available;
+    expect(await setLanguageAction(locale)).toEqual({ ok: active });
+    if (active) {
+      expect(fetchMock).toHaveBeenCalledWith('https://api.test/api/v1/customer-language', expect.objectContaining({ method: 'PUT', body: JSON.stringify({ locale }) }));
+      expect(set).toHaveBeenCalledWith('ff_locale', locale, expect.any(Object));
+    } else {
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(set).not.toHaveBeenCalled();
+    }
   });
 
   it('anonymous visitor: sets the cookie only', async () => {

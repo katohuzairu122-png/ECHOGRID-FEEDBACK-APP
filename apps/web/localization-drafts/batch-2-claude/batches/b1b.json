@@ -520,7 +520,7 @@
  "common.tentashipDropsReport.inventory.available": [
   "उपलब्ध",
   "دستیاب",
-  "Available",
+  "Magagamit",
   "উপলব্ধ",
   "Inapatikana",
   "Ebiriwo",
@@ -660,7 +660,7 @@
  "common.tentashipDropsReport.overview.status.available": [
   "उपलब्ध",
   "دستیاب",
-  "Available",
+  "Magagamit",
   "উপলব্ধ",
   "Inapatikana",
   "Kiriwo",
@@ -688,7 +688,7 @@
  "common.tentashipDropsReport.overview.status.draft": [
   "ड्राफ़्ट",
   "ڈرافٹ",
-  "Draft",
+  "Burador",
   "খসড়া",
   "Rasimu",
   "Ensengeka",
