@@ -33,12 +33,15 @@ Legend: **E** existing workspace (UI + API), **P** partial (API only, or UI cove
 | Commercial | Plan and subscription counts by status and plan | P (PCC-09, API; UI held) | `GET /platform/command-centre/commercial` |
 | Commercial | Billing plans, subscriptions | E | `/platform/billing`, `/platform/billing/plans` |
 | Governance | Legal documents and versions | E | `/platform/legal` |
+| Governance | Case, override and sanction counts | P (PCC-10) | `GET /platform/command-centre/governance`, page `/platform/enforcement` |
 | Governance | GOV-ENG cases, evidence, overrides, signals | P | `/platform/governance` API only; no UI |
 | Governance | Community point rules, ledger, adjustments, pilot | P | `/platform/community-point-*`, `/platform/community-pilot` API only |
+| Communications | Support case, appeal counts and messaging limits | P (PCC-11) | `GET /platform/command-centre/communications`, page `/platform/communications` |
 | Communications | Support cases, appeals | P | `/platform/support` (control `GOV_ENG_SUPPORT_WEB_ENABLED`, off), `support/appeals` |
 | Communications | Messaging policy | P | `/platform/messaging-policy` API only |
 | Access & Security | Audit log | E | `/platform/audit-log` |
-| Access & Security | Staff accounts, granular RBAC, sessions | M | only the three platform roles exist (PCC-12) |
+| Access & Security | Staff counts by role, owner designation fact, audit activity | P (PCC-12) | `GET /platform/command-centre/access`, page `/platform/access` |
+| Access & Security | Staff accounts, granular RBAC, sessions | M | only the three platform roles exist; needs the Owner's permission-model decision (PCC-12 remainder) |
 | System Operations | Health, incidents, deploy state | P | `/platform/ops` (test alert only); no UI (PCC-13) |
 | Configuration | Runtime configuration management | M | configuration is `wrangler.toml` vars changed by governed deploys; a runtime store with approval and audit is PCC-14 |
 

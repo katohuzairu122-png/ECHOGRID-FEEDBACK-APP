@@ -228,5 +228,12 @@
  },
  "platform.console.business.subscription": {
   "fil": "Subscription"
+ },
+ "platform.console.overview.drops": "Tentaship Drops",
+ "platform.console.overview.govOverrides": {
+  "de": "Overrides"
+ },
+ "platform.console.overview.supportStaff": {
+  "de": "Support"
  }
 }
