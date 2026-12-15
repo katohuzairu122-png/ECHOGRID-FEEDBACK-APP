@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { StarIcon } from './star-icon';
 
@@ -11,7 +12,7 @@ export interface StarRatingProps {
   className?: string;
 }
 
-const STAR_LABELS = ['1 star', '2 stars', '3 stars', '4 stars', '5 stars'];
+const STAR_VALUES = [1, 2, 3, 4, 5];
 
 export function StarRating({
   name,
@@ -19,6 +20,8 @@ export function StarRating({
   required,
   className,
 }: StarRatingProps) {
+  const form = useTranslations('feedback.formBuilder.types');
+  const rating = useTranslations('feedback.staff');
   const [value, setValue] = React.useState(defaultValue);
   const [hovered, setHovered] = React.useState<number | null>(null);
   const displayValue = hovered ?? value;
@@ -26,11 +29,11 @@ export function StarRating({
   return (
     <div
       role="radiogroup"
-      aria-label="Rating"
+      aria-label={form('rating')}
       className={cn('flex gap-1', className)}
     >
-      {STAR_LABELS.map((label, index) => {
-        const starValue = index + 1;
+      {STAR_VALUES.map((starValue) => {
+        const label = rating('ratingOutOf', { rating: starValue });
         const inputId = `${name}-${starValue}`;
 
         return (
