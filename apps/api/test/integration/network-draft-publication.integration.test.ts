@@ -944,7 +944,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
         await page.goto(webUrl + '/platform/network-moderation/drafts?draft=' + draft.handle);
         await browserExpect(page.getByLabel('Post text')).toHaveValue('Browser initial text');
         await page.getByLabel('Post text').fill('Browser edited text');
-        await page.getByRole('button', { name: 'Save draft revision', exact: true }).click();
+        await page.getByRole('button', { name: 'Save draft', exact: true }).click();
         await browserExpect(page.getByRole('status')).toContainText('Draft saved.');
         await page.getByRole('button', { name: 'Submit for approval', exact: true }).click();
         await browserExpect(page).toHaveURL(webUrl + '/platform/network-moderation');
@@ -1406,7 +1406,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           ).toContainText('Moderation history could not be loaded');
           await browserExpect(page.getByText('private synthetic upstream detail')).toHaveCount(0);
           outage = false;
-          await page.getByRole('button', { name: 'Retry loading', exact: true }).click();
+          await page.getByRole('button', { name: 'Retry', exact: true }).click();
           await browserExpect(page.getByRole('table')).toBeVisible();
           await browserExpect(page).toHaveURL(target);
           await browserExpect(
@@ -1417,18 +1417,18 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           outage = true;
           await page.reload();
           await browserExpect(
-            page.getByRole('button', { name: 'Retry loading', exact: true }),
+            page.getByRole('button', { name: 'Retry', exact: true }),
           ).toBeVisible();
           await client.query("update users set platform_role='support' where id=$1", [moderatorB]);
           try {
             outage = false;
-            await page.getByRole('button', { name: 'Retry loading', exact: true }).click();
+            await page.getByRole('button', { name: 'Retry', exact: true }).click();
             await browserExpect(
               page.getByRole('heading', { name: 'Moderation history', exact: true }),
             ).toHaveCount(0);
             await browserExpect(page.getByRole('table')).toHaveCount(0);
             await browserExpect(
-              page.getByRole('button', { name: 'Retry loading', exact: true }),
+              page.getByRole('button', { name: 'Retry', exact: true }),
             ).toHaveCount(0);
           } finally {
             await client.query("update users set platform_role='admin' where id=$1", [moderatorB]);
@@ -1481,7 +1481,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           ).toContainText('Saved drafts could not be loaded');
           await browserExpect(page.getByText('private synthetic upstream detail')).toHaveCount(0);
           failedPath = null;
-          await page.getByRole('button', { name: 'Retry loading', exact: true }).click();
+          await page.getByRole('button', { name: 'Retry', exact: true }).click();
           await browserExpect(page.getByLabel('Post text')).toHaveValue(
             'NETWORK-09 retained saved draft',
           );
@@ -1499,7 +1499,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           ).toBeVisible();
           await browserExpect(page.getByLabel('Post text')).toHaveCount(0);
           failedPath = null;
-          await page.getByRole('button', { name: 'Retry loading', exact: true }).click();
+          await page.getByRole('button', { name: 'Retry', exact: true }).click();
           await browserExpect(page.getByLabel('Post text')).toHaveValue(
             'NETWORK-09 retained saved draft',
           );
@@ -1566,7 +1566,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           ).toBeVisible();
           await page.goto(target);
           outage = false;
-          await page.getByRole('button', { name: 'Retry loading', exact: true }).click();
+          await page.getByRole('button', { name: 'Retry', exact: true }).click();
           await browserExpect(page.getByRole('article').filter({ hasText: body })).toBeVisible();
           await browserExpect(page).toHaveURL(target);
           expect(await snapshot()).toEqual(before);
@@ -1575,7 +1575,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           outage = true;
           await page.reload();
           await browserExpect(
-            page.getByRole('button', { name: 'Retry loading', exact: true }),
+            page.getByRole('button', { name: 'Retry', exact: true }),
           ).toBeVisible();
           await client.query("update users set platform_role='support' where id=$1", [moderatorB]);
           try {
@@ -1583,13 +1583,13 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
             expect(
               (await request(base + '/queue', await signAccessToken(moderatorB, secret))).status,
             ).toBe(403);
-            await page.getByRole('button', { name: 'Retry loading', exact: true }).click();
+            await page.getByRole('button', { name: 'Retry', exact: true }).click();
             await browserExpect(
               page.getByRole('heading', { name: 'Community moderation', exact: true }),
             ).toHaveCount(0);
             await browserExpect(page.getByText(body, { exact: true })).toHaveCount(0);
             await browserExpect(
-              page.getByRole('button', { name: 'Retry loading', exact: true }),
+              page.getByRole('button', { name: 'Retry', exact: true }),
             ).toHaveCount(0);
           } finally {
             await client.query("update users set platform_role='admin' where id=$1", [moderatorB]);
@@ -1611,7 +1611,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
             page.getByRole('heading', { name: 'Community moderation', exact: true }),
           ).toHaveCount(0);
           await browserExpect(
-            page.getByRole('button', { name: 'Retry loading', exact: true }),
+            page.getByRole('button', { name: 'Retry', exact: true }),
           ).toHaveCount(0);
           expect(await snapshot()).toEqual(before);
         },
