@@ -4,6 +4,7 @@
 //   node localization-drafts/batch-2-claude/inventory.mjs <out.json>  also write every finding
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const root = new URL('../../src/', import.meta.url).pathname;
 const walk = (d, out = []) => {
@@ -75,4 +76,4 @@ const summary = {
   topAreas: Object.entries(counts(missing)).sort((a, b) => b[1] - a[1]).slice(0, 25),
 };
 console.log(JSON.stringify(summary, null, 1));
-if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify({ summary, findings }, null, 1) + '\n');
+if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify({ commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), summary, findings }, null, 1) + '\n');

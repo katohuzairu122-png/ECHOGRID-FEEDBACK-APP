@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { renderWithIntl as render, screen } from '@/test-utils';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
