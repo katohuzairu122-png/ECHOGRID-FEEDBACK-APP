@@ -5,8 +5,10 @@ import {
   BATCH_2_DRAFT_LOCALES,
   EXISTING_UI_LOCALES,
   HISTORICAL_LOCALE_ALIASES,
+  isOwnerActivatedUnreviewed,
   isRegisteredLocale,
   LOCALE_REGISTRY,
+  type PriorityLocale,
   REGISTERED_LOCALES,
   SUPPORTED_LOCALES,
   localeSchema,
@@ -42,7 +44,7 @@ describe('I18N-GLOBAL locale publication gate', () => {
     for (const tag of REGISTERED_LOCALES) {
       expect(localeSchema.safeParse(tag).success).toBe(LOCALE_REGISTRY[tag].available);
       expect(LOCALE_REGISTRY[tag].readiness).toBe(
-        LOCALE_REGISTRY[tag].available ? drafting.has(tag) ? 'approved' : 'existing' : drafting.has(tag) ? 'translation-in-development' : 'registered',
+        LOCALE_REGISTRY[tag].available ? drafting.has(tag) ? (isOwnerActivatedUnreviewed(tag as PriorityLocale) ? 'owner-activated-unreviewed' : 'approved') : 'existing' : drafting.has(tag) ? 'translation-in-development' : 'registered',
       );
     }
   });

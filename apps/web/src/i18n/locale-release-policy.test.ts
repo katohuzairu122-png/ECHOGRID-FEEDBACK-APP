@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   BATCH_2_DRAFT_LOCALES, EXISTING_UI_LOCALES, INTENDED_UI_LOCALES, LOCALE_REGISTRY, SUPPORTED_LOCALES, customerLanguageSchema, isLocaleReleaseApproved, localeSchema,
   getReviewedLocaleRevision, resolveExistingContentLocale, storedInterfaceLocaleSchema, updateBusinessSchema, updateCustomerLanguageSchema,
+  OWNER_UNREVIEWED_WAIVER, isLocaleLinguisticallyReviewed, isOwnerActivatedUnreviewed,
 } from '@echo-grid-feedback/shared-types';
 
 describe('per-language release gate', () => {
@@ -20,6 +21,52 @@ describe('per-language release gate', () => {
     expect(isLocaleReleaseApproved({ revision, technical, linguistic: { ...linguistic, revision: 'stale' }, owner })).toBe(false);
     expect(isLocaleReleaseApproved({ revision, technical, linguistic, owner: { ...owner, active: false } })).toBe(false);
     expect(isLocaleReleaseApproved({ technical, linguistic, owner })).toBe(false);
+  });
+
+  it('accepts an explicit Owner waiver only as a recorded unreviewed activation, never as a review', () => {
+    const revision = 'sha256:' + 'b'.repeat(64);
+    const technical = { revision, evidence: 'synthetic test report' };
+    const owner = { revision, authorization: 'synthetic owner decision', active: true };
+    const waiver = { revision, waiver: OWNER_UNREVIEWED_WAIVER, evidence: 'Unreviewed AI draft' };
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: waiver, owner })).toBe(true);
+    expect(isLocaleLinguisticallyReviewed({ revision, technical, linguistic: waiver, owner })).toBe(false);
+    expect(isLocaleLinguisticallyReviewed({ revision, technical, linguistic: { revision, reviewer: 'Synthetic qualified reviewer', evidence: 'synthetic review record' }, owner })).toBe(true);
+    // Every other release condition still applies to a waiver.
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: waiver })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: waiver, owner: { ...owner, active: false } })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: waiver, owner: { ...owner, authorization: ' ' } })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, linguistic: waiver, owner })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: { ...waiver, revision: 'stale' }, owner })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: { ...waiver, evidence: '' }, owner })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: { ...waiver, waiver: 'reviewed' } as never, owner })).toBe(false);
+    expect(isLocaleReleaseApproved({ revision, technical, linguistic: { ...waiver, reviewer: 'Someone' } as never, owner })).toBe(false);
+  });
+
+  it('records all twelve priority languages as Owner-activated unreviewed drafts while the four existing ones stay unchanged', () => {
+    for (const locale of BATCH_2_DRAFT_LOCALES) {
+      expect(LOCALE_REGISTRY[locale]).toMatchObject({ available: true, readiness: 'owner-activated-unreviewed' });
+      expect(isOwnerActivatedUnreviewed(locale)).toBe(true);
+    }
+    for (const locale of EXISTING_UI_LOCALES) expect(LOCALE_REGISTRY[locale]).toMatchObject({ available: true, readiness: 'existing' });
+    expect(SUPPORTED_LOCALES).toEqual(INTENDED_UI_LOCALES);
+  });
+
+  it('allows preference saves for every activated language and still rejects unreleased or invalid tags', () => {
+    for (const locale of INTENDED_UI_LOCALES) {
+      expect(updateCustomerLanguageSchema.safeParse({ locale }).success).toBe(true);
+      expect(updateBusinessSchema.safeParse({ defaultLocale: locale }).success).toBe(true);
+      expect(localeSchema.safeParse(locale).success).toBe(true);
+    }
+    for (const raw of ['ja', 'zh-Hant', 'it', 'ko', 'zh', 'tl', 'de-DE', 'UR', '../hi', 'constructor', '']) {
+      expect(updateCustomerLanguageSchema.safeParse({ locale: raw }).success).toBe(false);
+      expect(updateBusinessSchema.safeParse({ defaultLocale: raw }).success).toBe(false);
+      expect(localeSchema.safeParse(raw).success).toBe(false);
+    }
+  });
+
+  it('keeps legal and Community content on the four existing locales after activation', () => {
+    for (const locale of BATCH_2_DRAFT_LOCALES) expect(resolveExistingContentLocale(locale)).toBe('en');
+    for (const locale of EXISTING_UI_LOCALES) expect(resolveExistingContentLocale(locale)).toBe(locale);
   });
 
   it.each(BATCH_2_DRAFT_LOCALES)('locks any %s activation to the exact reviewed catalogue files', (locale) => {
