@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import {
-  BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, localeSchema, resolveSupportedLocale, searchSupportedLocales,
+  BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, isOwnerActivatedUnreviewed, localeSchema, resolveSupportedLocale, searchSupportedLocales,
 } from '@echo-grid-feedback/shared-types';
 
 const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
@@ -14,10 +14,10 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 3526\/\d+ source keys each; 42312 checked strings\. No locale activated\./);
+    expect(out).toMatch(/12 draft locales: 3526\/\d+ source keys each; 42312 checked strings\. This check activates no locale\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       const active = LOCALE_REGISTRY[code].available;
-      expect(LOCALE_REGISTRY[code].readiness).toBe(active ? 'approved' : 'translation-in-development');
+      expect(LOCALE_REGISTRY[code].readiness).toBe(active ? (isOwnerActivatedUnreviewed(code) ? 'owner-activated-unreviewed' : 'approved') : 'translation-in-development');
       expect(localeSchema.safeParse(code).success).toBe(active);
       expect(resolveSupportedLocale(code)).toBe(active ? code : 'en');
       expect(searchSupportedLocales(code).includes(code)).toBe(active);

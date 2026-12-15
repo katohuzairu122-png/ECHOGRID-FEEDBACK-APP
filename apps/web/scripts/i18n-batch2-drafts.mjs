@@ -1098,12 +1098,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error(report.errors.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log(`${report.dossiers.length} draft locales: ${report.scopedKeys}/${report.totalSourceKeys} source keys each; ${report.dossiers.length * report.scopedKeys} checked strings. No locale activated.`);
+    console.log(`${report.dossiers.length} draft locales: ${report.scopedKeys}/${report.totalSourceKeys} source keys each; ${report.dossiers.length * report.scopedKeys} checked strings. This check activates no locale.`);
     const command = process.argv[2];
     if (['--coverage', '--combined-coverage', '--require-complete'].includes(command)) {
       const combined = command !== '--coverage';
       const coverage = combined ? reportCombinedCoverage(report) : reportFullCoverage(report);
-      console.log(`${combined ? 'Combined full-app' : 'Full-app'} draft coverage: ${coverage.translated}/${coverage.expected}; ${coverage.remaining} missing. Drafts are not approved or active.`);
+      console.log(`${combined ? 'Combined full-app' : 'Full-app'} draft coverage: ${coverage.translated}/${coverage.expected}; ${coverage.remaining} missing. This check approves and activates nothing; availability comes only from the registry release records.`);
       if (command !== '--require-complete') {
         if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(coverage, null, 2) + '\n', { flag: 'wx' });
       } else if (!coverage.allDrafted) {

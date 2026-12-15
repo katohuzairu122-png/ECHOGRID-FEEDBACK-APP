@@ -40,7 +40,7 @@ describe('cashier handoff offer', () => {
   });
 
   it('does not offer an inactive language', () => {
-    open('#cashier-language=ur');
+    open('#cashier-language=ja');
     expect(screen.queryByRole('region', { name: 'Language' })).not.toBeInTheDocument();
     expect(m.save).not.toHaveBeenCalled();
   });

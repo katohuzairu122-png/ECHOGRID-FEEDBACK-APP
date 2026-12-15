@@ -13,6 +13,21 @@ const offlineCopy = {
   es: ['Sin conexión', 'Tentaship necesita conexión. Vuelve a conectarte e inténtalo de nuevo.', 'Reintentar'],
   fr: ['Vous êtes hors ligne', 'Tentaship a besoin d’une connexion. Reconnectez-vous, puis réessayez.', 'Réessayer'],
   ar: ['أنت غير متصل بالإنترنت', 'يحتاج Tentaship إلى اتصال بالإنترنت. أعد الاتصال وحاول مرة أخرى.', 'إعادة المحاولة'],
+  // Unreviewed AI drafts, published by Owner decision on 15 Dec 2026 with the
+  // locales themselves. Headings and Retry reuse the catalogue drafts
+  // (cashier.offline.title, common.actions.retry); replace after qualified review.
+  hi: ['आप ऑफ़लाइन हैं', 'Tentaship को इंटरनेट कनेक्शन चाहिए। फिर से कनेक्ट करें और दोबारा कोशिश करें।', 'फिर से कोशिश करें'],
+  ur: ['آپ آف لائن ہیں', 'Tentaship کو انٹرنیٹ کنکشن درکار ہے۔ دوبارہ کنیکٹ کریں اور پھر کوشش کریں۔', 'دوبارہ کوشش کریں'],
+  fil: ['Offline ka', 'Kailangan ng Tentaship ng koneksyon. Kumonekta ulit at subukang muli.', 'Subukan ulit'],
+  bn: ['আপনি অফলাইনে আছেন', 'Tentaship-এর জন্য ইন্টারনেট সংযোগ প্রয়োজন। আবার সংযোগ করে চেষ্টা করুন।', 'আবার চেষ্টা করুন'],
+  sw: ['Hujaunganishwa kwenye intaneti', 'Tentaship inahitaji muunganisho wa intaneti. Unganisha tena kisha ujaribu tena.', 'Jaribu tena'],
+  lg: ['Toli ku yintaneeti', 'Tentaship yeetaaga yintaneeti. Ddamu okwegatta ku yintaneeti ogezeeko nate.', 'Ddamu ogezeeko'],
+  tr: ['Çevrimdışısınız', 'Tentaship için bağlantı gerekiyor. Yeniden bağlanıp tekrar deneyin.', 'Tekrar dene'],
+  de: ['Du bist offline', 'Tentaship braucht eine Verbindung. Verbinde dich erneut und versuche es noch einmal.', 'Erneut versuchen'],
+  pt: ['Você está sem conexão', 'O Tentaship precisa de conexão. Conecte-se novamente e tente outra vez.', 'Tentar novamente'],
+  ru: ['Нет подключения к интернету', 'Для работы Tentaship нужно подключение. Подключитесь снова и повторите попытку.', 'Повторить попытку'],
+  id: ['Anda sedang offline', 'Tentaship memerlukan koneksi. Sambungkan kembali lalu coba lagi.', 'Coba lagi'],
+  'zh-Hans': ['你已离线', 'Tentaship 需要网络连接。请重新连接后重试。', '重试'],
 };
 
 const copy = Object.fromEntries(SUPPORTED_LOCALES.map((locale) => {

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
-import { BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, localeSchema, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
+import { BATCH_2_DRAFT_LOCALES, LOCALE_REGISTRY, isOwnerActivatedUnreviewed, localeSchema, resolveSupportedLocale } from '@echo-grid-feedback/shared-types';
 // @ts-expect-error plain ESM tooling (not part of the application)
 import { build, DOT_OWNED, NAMESPACES } from './scope.mjs';
 // @ts-expect-error plain ESM tooling (not part of the application)
@@ -14,12 +14,13 @@ const json = (name: string) => JSON.parse(readFileSync(resolve(dir, name), 'utf8
 const result = validateAll() as { problems: string[]; shards: Record<string, Record<string, string>>; manifest: Array<{ key: string; batch: string }>; merged: Record<string, string[]> };
 
 describe('Batch 2 Part B offline drafts (batch-2-claude)', () => {
-  it('uses exactly the twelve draft locales, none activated', () => {
+  it('uses exactly the twelve draft locales, available only through the registry release gate', () => {
     expect([...LOCALES]).toEqual([...BATCH_2_DRAFT_LOCALES]);
     for (const code of BATCH_2_DRAFT_LOCALES) {
-      expect(LOCALE_REGISTRY[code]).toMatchObject({ available: false, readiness: 'translation-in-development' });
-      expect(localeSchema.safeParse(code).success).toBe(false);
-      expect(resolveSupportedLocale(code)).toBe('en');
+      const active = LOCALE_REGISTRY[code].available;
+      expect(LOCALE_REGISTRY[code].readiness).toBe(active ? (isOwnerActivatedUnreviewed(code) ? 'owner-activated-unreviewed' : 'approved') : 'translation-in-development');
+      expect(localeSchema.safeParse(code).success).toBe(active);
+      expect(resolveSupportedLocale(code)).toBe(active ? code : 'en');
       expect(existsSync(resolve(__dirname, '../../messages', code))).toBe(false);
     }
   });

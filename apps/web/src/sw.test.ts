@@ -284,6 +284,9 @@ function applyOfflineLocale(html: string, storedLocale: string) {
 describe('service worker: existing language on cached and last-resort offline screens', () => {
   const headings = {
     en: "You're offline", es: 'Sin conexión', fr: 'Vous êtes hors ligne', ar: 'أنت غير متصل بالإنترنت',
+    hi: 'आप ऑफ़लाइन हैं', ur: 'آپ آف لائن ہیں', fil: 'Offline ka', bn: 'আপনি অফলাইনে আছেন', sw: 'Hujaunganishwa kwenye intaneti',
+    lg: 'Toli ku yintaneeti', tr: 'Çevrimdışısınız', de: 'Du bist offline', pt: 'Você está sem conexão', ru: 'Нет подключения к интернету',
+    id: 'Anda sedang offline', 'zh-Hans': '你已离线',
   } as Record<string, string>;
 
   it('keeps both embedded scripts synchronized with the public registry and reviewed offline copy', () => {
@@ -306,7 +309,7 @@ describe('service worker: existing language on cached and last-resort offline sc
     }
   });
 
-  it.each(['ur', 'zh-Hans', 'constructor', 'unknown'])('does not activate draft or unrecognized %s from a cookie', (value) => {
+  it.each(['zh-Hant', 'ja', 'it', 'constructor', 'unknown'])('does not activate unavailable or unrecognized %s from a cookie', (value) => {
     expect(applyOfflineLocale(offlineSource, value).documentElement.lang).toBe('en');
   });
 });

@@ -8,7 +8,15 @@ import { SUPPORTED_LOCALES } from '@echo-grid-feedback/shared-types';
  * Kuwaiti dinar keeps its three decimals in every locale; zero-decimal currencies keep none; a date is shown in the BUSINESS timezone, not the browser's.
  */
 const LOCALES = SUPPORTED_LOCALES;
-const digits = (s: string) => s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+// Normalise any native decimal digits (Arabic-Indic, Devanagari, Bengali, ...) to ASCII;
+// locales such as bn correctly format with their own digits.
+const NATIVE_ZEROS = [0x0660, 0x06f0, 0x0966, 0x09e6];
+const digits = (s: string) =>
+  s.replace(/\p{Nd}/gu, (d) => {
+    const c = d.codePointAt(0)!;
+    const zero = NATIVE_ZEROS.find((z) => c >= z && c <= z + 9);
+    return zero === undefined ? d : String(c - zero);
+  });
 
 describe('currency fraction digits', () => {
   for (const locale of LOCALES) {

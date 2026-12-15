@@ -36,7 +36,7 @@ describe('fresh terminal language offer', () => {
     expect(await acceptCashierLanguageOffer('fr')).toBe(false);
     m.refresh.mockResolvedValueOnce('synthetic-credential');
     expect(await acceptCashierLanguageOffer('fr')).toBe(false);
-    expect(await acceptCashierLanguageOffer('ur')).toBe(false);
+    expect(await acceptCashierLanguageOffer('ja')).toBe(false);
     expect(m.set).not.toHaveBeenCalled();
   });
 
