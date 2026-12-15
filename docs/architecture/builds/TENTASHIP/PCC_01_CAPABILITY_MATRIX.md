@@ -42,7 +42,7 @@ Legend: **E** existing workspace (UI + API), **P** partial (API only, or UI cove
 | Access & Security | Audit log | E | `/platform/audit-log` |
 | Access & Security | Staff counts by role, owner designation fact, audit activity | P (PCC-12) | `GET /platform/command-centre/access`, page `/platform/access` |
 | Access & Security | Staff accounts, granular RBAC, sessions | M | only the three platform roles exist; needs the Owner's permission-model decision (PCC-12 remainder) |
-| System Operations | Environment, release, failed and stalled jobs, payment-event conflicts (read-only) | P (PCC-13) | `GET /platform/command-centre/operations`, page `/platform/operations` |
+| System Operations | Environment, release, failed and stalled jobs (read-only) | P (PCC-13) | `GET /platform/command-centre/operations`, page `/platform/operations` |
 | System Operations | Health, incidents, deploy state | P | `/platform/ops` (test alert only); no UI (PCC-13) |
 | Configuration | Feature controls as deployed (read-only) | P (PCC-14) | `GET /platform/command-centre/configuration`, page `/platform/configuration` |
 | Configuration | Runtime configuration management | M | configuration is `wrangler.toml` vars changed by governed deploys; a runtime store with approval and audit is PCC-14 |

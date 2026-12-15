@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "Konfiguriert",
   "platform.console.overview.notConfigured": "Nicht konfiguriert",
   "platform.console.overview.jobs": "Hintergrundaufgaben",
-  "platform.console.overview.payments": "Ereignisse des Zahlungsanbieters",
   "platform.console.overview.mediaFailed7": "Fehlgeschlagene Medienjobs, 7 Tage",
   "platform.console.overview.mediaStalled": "Hängende Medienjobs",
   "platform.console.overview.deliveriesFailed24": "Fehlgeschlagene Benachrichtigungen, 24 Stunden",
-  "platform.console.overview.conflicts": "Ereigniskonflikte, gesamt",
-  "platform.console.overview.conflicts7": "Ereigniskonflikte, 7 Tage",
   "platform.console.overview.controlsNote": "Steuerungen ändern sich nur durch kontrollierte Deployments. Änderungen zur Laufzeit sind nicht verfügbar.",
   "platform.console.overview.noControls": "Keine Funktionssteuerungen konfiguriert."
 }

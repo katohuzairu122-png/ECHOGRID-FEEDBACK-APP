@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "Настроено",
   "platform.console.overview.notConfigured": "Не настроено",
   "platform.console.overview.jobs": "Фоновые задачи",
-  "platform.console.overview.payments": "События платёжного провайдера",
   "platform.console.overview.mediaFailed7": "Неудачные медиазадачи, 7 дней",
   "platform.console.overview.mediaStalled": "Зависшие медиазадачи",
   "platform.console.overview.deliveriesFailed24": "Неудачные доставки уведомлений, 24 часа",
-  "platform.console.overview.conflicts": "Конфликты событий, всего",
-  "platform.console.overview.conflicts7": "Конфликты событий, 7 дней",
   "platform.console.overview.controlsNote": "Параметры меняются только через управляемые развёртывания. Изменения во время работы недоступны.",
   "platform.console.overview.noControls": "Управление функциями не настроено."
 }

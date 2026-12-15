@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "Configurado",
   "platform.console.overview.notConfigured": "Não configurado",
   "platform.console.overview.jobs": "Tarefas em segundo plano",
-  "platform.console.overview.payments": "Eventos do prestador de pagamentos",
   "platform.console.overview.mediaFailed7": "Tarefas de média falhadas, 7 dias",
   "platform.console.overview.mediaStalled": "Tarefas de média paradas",
   "platform.console.overview.deliveriesFailed24": "Entregas de notificações falhadas, 24 horas",
-  "platform.console.overview.conflicts": "Conflitos de eventos, total",
-  "platform.console.overview.conflicts7": "Conflitos de eventos, 7 dias",
   "platform.console.overview.controlsNote": "Os controlos só mudam através de implementações governadas. Alterações em tempo de execução não estão disponíveis.",
   "platform.console.overview.noControls": "Nenhum controlo de funcionalidade configurado."
 }

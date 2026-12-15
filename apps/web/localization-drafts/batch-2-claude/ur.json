@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "ترتیب دیا گیا",
   "platform.console.overview.notConfigured": "ترتیب نہیں دیا گیا",
   "platform.console.overview.jobs": "پس منظر کے کام",
-  "platform.console.overview.payments": "ادائیگی فراہم کنندہ کے واقعات",
   "platform.console.overview.mediaFailed7": "ناکام میڈیا کام، 7 دن",
   "platform.console.overview.mediaStalled": "رکے ہوئے میڈیا کام",
   "platform.console.overview.deliveriesFailed24": "ناکام اطلاعی ترسیل، 24 گھنٹے",
-  "platform.console.overview.conflicts": "واقعات کے تضادات، کل",
-  "platform.console.overview.conflicts7": "واقعات کے تضادات، 7 دن",
   "platform.console.overview.controlsNote": "کنٹرولز صرف منظم ڈیپلائمنٹ کے ذریعے بدلتے ہیں۔ رن ٹائم تبدیلیاں دستیاب نہیں۔",
   "platform.console.overview.noControls": "کوئی فیچر کنٹرول ترتیب نہیں دیا گیا۔"
 }

@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "Kitegekeddwa",
   "platform.console.overview.notConfigured": "Tekitegekeddwa",
   "platform.console.overview.jobs": "Emirimu egy'emabega",
-  "platform.console.overview.payments": "Ebikolebwa ku musuubuzi w'okusasula",
   "platform.console.overview.mediaFailed7": "Emirimu gya mikutu egyalemye, nnaku 7",
   "platform.console.overview.mediaStalled": "Emirimu gya mikutu egyagaana",
   "platform.console.overview.deliveriesFailed24": "Okutuusa okumanyisa okwalemye, ssaawa 24",
-  "platform.console.overview.conflicts": "Okuyomba kw'ebikolebwa, omugatte",
-  "platform.console.overview.conflicts7": "Okuyomba kw'ebikolebwa, nnaku 7",
   "platform.console.overview.controlsNote": "Ebiragiro bikyuka mu kutuusa okufugibwa kwokka. Enkyukakyuka mu kiseera ky'okukola tezifunika.",
   "platform.console.overview.noControls": "Tewali biragiro by'ebikozesebwa bitegekeddwa."
 }

@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "已配置",
   "platform.console.overview.notConfigured": "未配置",
   "platform.console.overview.jobs": "后台任务",
-  "platform.console.overview.payments": "支付服务商事件",
   "platform.console.overview.mediaFailed7": "媒体任务失败，7 天",
   "platform.console.overview.mediaStalled": "媒体任务停滞",
   "platform.console.overview.deliveriesFailed24": "通知投递失败，24 小时",
-  "platform.console.overview.conflicts": "事件冲突，总计",
-  "platform.console.overview.conflicts7": "事件冲突，7 天",
   "platform.console.overview.controlsNote": "开关仅通过受管控的部署变更。不提供运行时更改。",
   "platform.console.overview.noControls": "未配置任何功能开关。"
 }

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2060,
+  "sourceKeysInNamespaces": 2057,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 1992,
+  "inScope": 1989,
   "byBatch": {
     "b1-shared-ui": 185,
     "b2-dashboard": 626,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 477,
+    "b5-platform": 474,
     "b6-legal": 197
   },
   "keys": [
@@ -7811,16 +7811,6 @@
       "batch": "b5-platform"
     },
     {
-      "key": "platform.console.overview.conflicts",
-      "namespace": "platform",
-      "batch": "b5-platform"
-    },
-    {
-      "key": "platform.console.overview.conflicts7",
-      "namespace": "platform",
-      "batch": "b5-platform"
-    },
-    {
       "key": "platform.console.overview.controls",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -7997,11 +7987,6 @@
     },
     {
       "key": "platform.console.overview.ownerNotDesignated",
-      "namespace": "platform",
-      "batch": "b5-platform"
-    },
-    {
-      "key": "platform.console.overview.payments",
       "namespace": "platform",
       "batch": "b5-platform"
     },

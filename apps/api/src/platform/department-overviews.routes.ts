@@ -251,7 +251,6 @@ export interface OperationsOverview {
   database: 'reachable';
   alertDeliveryConfigured: boolean;
   jobs: { mediaFailedLast7Days: number; mediaStalled: number; shuffleDeliveriesFailedLast24Hours: number };
-  payments: { providerEventConflicts: number; providerEventConflictsLast7Days: number };
 }
 
 export interface ConfigurationOverview {
@@ -262,7 +261,7 @@ export interface ConfigurationOverview {
 
 /**
  * PCC-13: read-only operations signals, admin-only. `database` is "reachable" because this very response was produced by a successful query; there is no
- * synthetic health probe and no uptime figure (none is recorded). Queue dead letters raise an operator alert at the time they happen and are not stored, so
+ * synthetic health probe and no uptime figure (none is recorded). Payment-provider evidence tables are deliberately NOT read here: they are reachable only through the Stripe evidence module (import-boundary test T24). Queue dead letters raise an operator alert at the time they happen and are not stored, so
  * they are not counted here. Nothing here triggers an action: the existing test-alert route stays the only way to exercise alert delivery.
  */
 platformDepartmentOverviewRoutes.get('/operations', requirePlatformRole(['admin']), async (c) => {
@@ -271,9 +270,7 @@ platformDepartmentOverviewRoutes.get('/operations', requirePlatformRole(['admin'
     const r = await db.execute(sql`select
       (select count(*) from network_official_media_jobs where state = 'FAILED' and updated_at > now() - interval '7 days')::int as media_failed,
       (select count(*) from network_official_media_jobs where state in ('PROCESSING','MODERATION_PENDING') and lease_until < now())::int as media_stalled,
-      (select count(*) from shuffle_notification_deliveries where state = 'failed' and created_at > now() - interval '24 hours')::int as deliveries_failed,
-      (select count(*) from stripe_provider_event_conflicts)::int as conflicts,
-      (select count(*) from stripe_provider_event_conflicts where detected_at > now() - interval '7 days')::int as conflicts7`);
+      (select count(*) from shuffle_notification_deliveries where state = 'failed' and created_at > now() - interval '24 hours')::int as deliveries_failed`);
     const body: OperationsOverview = {
       generatedAt: new Date().toISOString(),
       environment: String(c.env.ENVIRONMENT ?? 'unknown'),
@@ -281,7 +278,6 @@ platformDepartmentOverviewRoutes.get('/operations', requirePlatformRole(['admin'
       database: 'reachable',
       alertDeliveryConfigured: Boolean(c.env.OPS_ALERT_WEBHOOK_URL),
       jobs: { mediaFailedLast7Days: n(r, 'media_failed'), mediaStalled: n(r, 'media_stalled'), shuffleDeliveriesFailedLast24Hours: n(r, 'deliveries_failed') },
-      payments: { providerEventConflicts: n(r, 'conflicts'), providerEventConflictsLast7Days: n(r, 'conflicts7') },
     };
     c.header('Cache-Control', 'no-store');
     return ok(c, body);

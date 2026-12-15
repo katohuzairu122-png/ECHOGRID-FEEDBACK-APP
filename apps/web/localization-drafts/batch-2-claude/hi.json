@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "कॉन्फ़िगर किया गया",
   "platform.console.overview.notConfigured": "कॉन्फ़िगर नहीं",
   "platform.console.overview.jobs": "पृष्ठभूमि कार्य",
-  "platform.console.overview.payments": "भुगतान प्रदाता घटनाएँ",
   "platform.console.overview.mediaFailed7": "विफल मीडिया कार्य, 7 दिन",
   "platform.console.overview.mediaStalled": "अटके मीडिया कार्य",
   "platform.console.overview.deliveriesFailed24": "विफल सूचना डिलीवरी, 24 घंटे",
-  "platform.console.overview.conflicts": "इवेंट टकराव, कुल",
-  "platform.console.overview.conflicts7": "इवेंट टकराव, 7 दिन",
   "platform.console.overview.controlsNote": "नियंत्रण केवल शासित तैनाती से बदलते हैं। रनटाइम परिवर्तन उपलब्ध नहीं हैं।",
   "platform.console.overview.noControls": "कोई फ़ीचर नियंत्रण कॉन्फ़िगर नहीं है।"
 }

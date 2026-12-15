@@ -544,12 +544,9 @@
       "configured": "Configured",
       "notConfigured": "Not configured",
       "jobs": "Background jobs",
-      "payments": "Payment provider events",
       "mediaFailed7": "Media jobs failed, 7 days",
       "mediaStalled": "Media jobs stalled",
       "deliveriesFailed24": "Failed notification deliveries, 24 hours",
-      "conflicts": "Event conflicts, total",
-      "conflicts7": "Event conflicts, 7 days",
       "controlsNote": "Controls change only through governed deployments. Runtime changes are not available.",
       "noControls": "No feature controls are configured."
     }

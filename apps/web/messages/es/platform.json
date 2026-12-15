@@ -544,12 +544,9 @@
       "configured": "Configurado",
       "notConfigured": "No configurado",
       "jobs": "Tareas en segundo plano",
-      "payments": "Eventos del proveedor de pagos",
       "mediaFailed7": "Tareas de medios fallidas, 7 días",
       "mediaStalled": "Tareas de medios detenidas",
       "deliveriesFailed24": "Envíos de notificaciones fallidos, 24 horas",
-      "conflicts": "Conflictos de eventos, total",
-      "conflicts7": "Conflictos de eventos, 7 días",
       "controlsNote": "Los controles solo cambian mediante despliegues gobernados. No hay cambios en tiempo de ejecución.",
       "noControls": "No hay controles de funciones configurados."
     }

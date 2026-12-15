@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "কনফিগার করা",
   "platform.console.overview.notConfigured": "কনফিগার করা নেই",
   "platform.console.overview.jobs": "ব্যাকগ্রাউন্ড কাজ",
-  "platform.console.overview.payments": "পেমেন্ট প্রদানকারীর ঘটনা",
   "platform.console.overview.mediaFailed7": "ব্যর্থ মিডিয়া কাজ, 7 দিন",
   "platform.console.overview.mediaStalled": "আটকে থাকা মিডিয়া কাজ",
   "platform.console.overview.deliveriesFailed24": "ব্যর্থ বিজ্ঞপ্তি সরবরাহ, 24 ঘণ্টা",
-  "platform.console.overview.conflicts": "ইভেন্ট দ্বন্দ্ব, মোট",
-  "platform.console.overview.conflicts7": "ইভেন্ট দ্বন্দ্ব, 7 দিন",
   "platform.console.overview.controlsNote": "নিয়ন্ত্রণ কেবল পরিচালিত ডিপ্লয়মেন্টের মাধ্যমে বদলায়। রানটাইম পরিবর্তন উপলব্ধ নয়।",
   "platform.console.overview.noControls": "কোনো ফিচার নিয়ন্ত্রণ কনফিগার করা নেই।"
 }

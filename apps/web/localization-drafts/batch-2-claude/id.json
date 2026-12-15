@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "Dikonfigurasi",
   "platform.console.overview.notConfigured": "Belum dikonfigurasi",
   "platform.console.overview.jobs": "Tugas latar belakang",
-  "platform.console.overview.payments": "Peristiwa penyedia pembayaran",
   "platform.console.overview.mediaFailed7": "Tugas media gagal, 7 hari",
   "platform.console.overview.mediaStalled": "Tugas media macet",
   "platform.console.overview.deliveriesFailed24": "Pengiriman notifikasi gagal, 24 jam",
-  "platform.console.overview.conflicts": "Konflik peristiwa, total",
-  "platform.console.overview.conflicts7": "Konflik peristiwa, 7 hari",
   "platform.console.overview.controlsNote": "Kontrol hanya berubah melalui deployment terkelola. Perubahan saat runtime tidak tersedia.",
   "platform.console.overview.noControls": "Tidak ada kontrol fitur yang dikonfigurasi."
 }

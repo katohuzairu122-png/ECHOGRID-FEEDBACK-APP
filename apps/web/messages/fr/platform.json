@@ -544,12 +544,9 @@
       "configured": "Configuré",
       "notConfigured": "Non configuré",
       "jobs": "Tâches en arrière-plan",
-      "payments": "Événements du prestataire de paiement",
       "mediaFailed7": "Tâches média échouées, 7 jours",
       "mediaStalled": "Tâches média bloquées",
       "deliveriesFailed24": "Envois de notifications échoués, 24 heures",
-      "conflicts": "Conflits d'événements, total",
-      "conflicts7": "Conflits d'événements, 7 jours",
       "controlsNote": "Les contrôles ne changent que par des déploiements encadrés. Les modifications à l'exécution ne sont pas disponibles.",
       "noControls": "Aucun contrôle de fonctionnalité n'est configuré."
     }

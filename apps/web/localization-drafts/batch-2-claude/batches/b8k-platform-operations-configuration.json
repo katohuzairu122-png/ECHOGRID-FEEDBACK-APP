@@ -153,20 +153,6 @@
     "Tugas latar belakang",
     "后台任务"
   ],
-  "platform.console.overview.payments": [
-    "भुगतान प्रदाता घटनाएँ",
-    "ادائیگی فراہم کنندہ کے واقعات",
-    "Mga kaganapan ng payment provider",
-    "পেমেন্ট প্রদানকারীর ঘটনা",
-    "Matukio ya mtoa huduma wa malipo",
-    "Ebikolebwa ku musuubuzi w'okusasula",
-    "Ödeme sağlayıcı olayları",
-    "Ereignisse des Zahlungsanbieters",
-    "Eventos do prestador de pagamentos",
-    "События платёжного провайдера",
-    "Peristiwa penyedia pembayaran",
-    "支付服务商事件"
-  ],
   "platform.console.overview.mediaFailed7": [
     "विफल मीडिया कार्य, 7 दिन",
     "ناکام میڈیا کام، 7 دن",
@@ -208,34 +194,6 @@
     "Неудачные доставки уведомлений, 24 часа",
     "Pengiriman notifikasi gagal, 24 jam",
     "通知投递失败，24 小时"
-  ],
-  "platform.console.overview.conflicts": [
-    "इवेंट टकराव, कुल",
-    "واقعات کے تضادات، کل",
-    "Mga banggaan ng event, kabuuan",
-    "ইভেন্ট দ্বন্দ্ব, মোট",
-    "Migongano ya matukio, jumla",
-    "Okuyomba kw'ebikolebwa, omugatte",
-    "Olay çakışmaları, toplam",
-    "Ereigniskonflikte, gesamt",
-    "Conflitos de eventos, total",
-    "Конфликты событий, всего",
-    "Konflik peristiwa, total",
-    "事件冲突，总计"
-  ],
-  "platform.console.overview.conflicts7": [
-    "इवेंट टकराव, 7 दिन",
-    "واقعات کے تضادات، 7 دن",
-    "Mga banggaan ng event, 7 araw",
-    "ইভেন্ট দ্বন্দ্ব, 7 দিন",
-    "Migongano ya matukio, siku 7",
-    "Okuyomba kw'ebikolebwa, nnaku 7",
-    "Olay çakışmaları, 7 gün",
-    "Ereigniskonflikte, 7 Tage",
-    "Conflitos de eventos, 7 dias",
-    "Конфликты событий, 7 дней",
-    "Konflik peristiwa, 7 hari",
-    "事件冲突，7 天"
   ],
   "platform.console.overview.controlsNote": [
     "नियंत्रण केवल शासित तैनाती से बदलते हैं। रनटाइम परिवर्तन उपलब्ध नहीं हैं।",

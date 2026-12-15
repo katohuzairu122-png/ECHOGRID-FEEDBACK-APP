@@ -22,7 +22,7 @@ Ten departments (`apps/web/src/lib/platform-console.ts`) over the existing platf
 - Customer privacy: the customer view stays "present, not exposed" (ACCESS_MODEL_01 D3). The overviews return counts only; tests assert no email, phone or name appears.
 - Confidential complaints about platform staff are not counted anywhere (a count would reveal one exists to a complained-about administrator).
 - Secrets: the configuration route lists only variables named `*_ENABLED` with the literal value `true` or `false`; a test proves a secret key, a URL and a free-text setting never appear. The operations route reports only whether alert delivery is configured, never the URL.
-- Financial integrity: no revenue or forecast is derived; plan and subscription figures are counts. Payment-provider event conflicts are shown as counts for follow-up.
+- Financial integrity: no revenue or forecast is derived; plan and subscription figures are counts. Payment-provider evidence tables are deliberately not read by any overview: they are reachable only through the Stripe evidence module (import-boundary test T24).
 - Tenant isolation: the overviews are platform-wide by design and platform-role gated; no business-scoped data crosses a tenant boundary and no business-controlled loyalty balance is exposed. Per-business routes keep their own checks.
 - Accountability: no overview mutates anything, so there is nothing to audit beyond the existing audit-log entries of the underlying workspaces. Every existing sanction and moderation action keeps its audit row.
 - Controls: `TENTASHIP_BADGES_ENABLED`, `TENTASHIP_SHUFFLE_ENABLED` and `TENTASHIP_DROPS_ENABLED` are reported as configured and never changed here.

@@ -37,8 +37,8 @@ describe('department overview groups (PCC-07/08/09)', () => {
     expect(JSON.stringify([g, a])).not.toMatch(/complaint|email|name/i);
   });
   it('maps operations signals and never invents a health or uptime figure', () => {
-    const g = operationsGroups({ environment: 'production', release: 'abc123', alertDeliveryConfigured: true, jobs: { mediaFailedLast7Days: 2, mediaStalled: 1, shuffleDeliveriesFailedLast24Hours: 0 }, payments: { providerEventConflicts: 3, providerEventConflictsLast7Days: 1 } });
-    expect(g.map((x) => x.key)).toEqual(['jobs', 'payments']);
+    const g = operationsGroups({ environment: 'production', release: 'abc123', alertDeliveryConfigured: true, jobs: { mediaFailedLast7Days: 2, mediaStalled: 1, shuffleDeliveriesFailedLast24Hours: 0 } });
+    expect(g.map((x) => x.key)).toEqual(['jobs']);
     expect(g[0]!.rows).toEqual([{ key: 'mediaFailed7', value: 2 }, { key: 'mediaStalled', value: 1 }, { key: 'deliveriesFailed24', value: 0 }]);
     expect(JSON.stringify(g)).not.toMatch(/uptime|health|percent/i);
   });

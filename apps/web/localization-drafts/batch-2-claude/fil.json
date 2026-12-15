@@ -1983,12 +1983,9 @@
   "platform.console.overview.configured": "Naka-configure",
   "platform.console.overview.notConfigured": "Hindi naka-configure",
   "platform.console.overview.jobs": "Mga background job",
-  "platform.console.overview.payments": "Mga kaganapan ng payment provider",
   "platform.console.overview.mediaFailed7": "Bigong media job, 7 araw",
   "platform.console.overview.mediaStalled": "Nakabinbing media job",
   "platform.console.overview.deliveriesFailed24": "Bigong paghahatid ng abiso, 24 oras",
-  "platform.console.overview.conflicts": "Mga banggaan ng event, kabuuan",
-  "platform.console.overview.conflicts7": "Mga banggaan ng event, 7 araw",
   "platform.console.overview.controlsNote": "Nagbabago lang ang mga kontrol sa pamamagitan ng pinamamahalaang deployment. Hindi available ang mga pagbabago sa runtime.",
   "platform.console.overview.noControls": "Walang naka-configure na kontrol ng feature."
 }

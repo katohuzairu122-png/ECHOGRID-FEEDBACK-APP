@@ -72,13 +72,12 @@ export function accessGroups(d: AccessData): OverviewGroup[] {
   ];
 }
 
-export interface OperationsData { environment: string; release: string | null; alertDeliveryConfigured: boolean; jobs: Record<string, number>; payments: Record<string, number> }
+export interface OperationsData { environment: string; release: string | null; alertDeliveryConfigured: boolean; jobs: Record<string, number> }
 export interface ConfigurationData { environment: string; controls: Array<{ key: string; enabled: boolean }> }
 
 export function operationsGroups(d: OperationsData): OverviewGroup[] {
   return [
     { key: 'jobs', rows: rows(d.jobs, [['mediaFailed7', 'mediaFailedLast7Days'], ['mediaStalled', 'mediaStalled'], ['deliveriesFailed24', 'shuffleDeliveriesFailedLast24Hours']]) },
-    { key: 'payments', rows: rows(d.payments, [['conflicts', 'providerEventConflicts'], ['conflicts7', 'providerEventConflictsLast7Days']]) },
   ];
 }
 
