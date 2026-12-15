@@ -88,3 +88,119 @@ describe('B2B participation terms lifecycle', () => {
     }
   });
 });
+
+type ActivationState = {
+  terms: { id: string; version: string; termsDigest: string; state: string } | null;
+  current: { id: string; version: string; termsDigest: string; state: string } | null;
+  text: string;
+  events: string[];
+};
+
+function activationDb(state: ActivationState) {
+  const writes: Array<{ kind: 'insert' | 'update'; table: unknown; values: Record<string, unknown> }> = [];
+  const admin = { id: 'admin-2', status: 'active', platformRole: 'admin' };
+  let selects = 0;
+  const tx = {
+    query: {
+      users: { findFirst: async () => admin },
+      b2bTermsDocuments: { findFirst: async () => (state.terms ? { termsText: state.text, authoredByUserId: 'admin-1' } : null) },
+      b2bTermsLifecycleEvents: { findMany: async () => state.events.map((eventType) => ({ eventType })) },
+    },
+    select: () => ({
+      from: () => ({
+        where: () => ({
+          for: () => ({
+            limit: async () => {
+              selects += 1;
+              const row = selects === 1 ? state.terms : state.current;
+              return row ? [row] : [];
+            },
+          }),
+        }),
+      }),
+    }),
+    update: (table: unknown) => ({
+      set: (values: Record<string, unknown>) => {
+        writes.push({ kind: 'update', table, values });
+        const chain = { returning: async () => [{ effectiveAt: new Date('2027-01-01T00:00:00Z') }] };
+        return { where: () => Object.assign(Promise.resolve(), chain) };
+      },
+    }),
+    insert: (table: unknown) => ({
+      values: async (values: Record<string, unknown>) => {
+        writes.push({ kind: 'insert', table, values });
+      },
+    }),
+  };
+  const db = {
+    query: { users: { findFirst: async () => admin } },
+    transaction: async (run: (t: unknown) => unknown) => run(tx),
+  };
+  return { db: db as unknown as Database, writes };
+}
+
+async function sha(text: string) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+describe('B2B participation terms activation (B2B-ACTIVATION-01)', () => {
+  it('activates only an approved draft whose digest is restated, and audits it', async () => {
+    const digest = await sha('Approved terms');
+    const { db, writes } = activationDb({
+      terms: { id: 't-2', version: 'v2', termsDigest: digest, state: 'draft' },
+      current: null,
+      text: 'Approved terms',
+      events: ['draft_created', 'submitted', 'approved'],
+    });
+    const result = await new B2bParticipationService(db).activateTerms({
+      platformAdminId: 'admin-2', version: 'v2', confirmDigest: digest, supersedesVersion: null, reason: 'Owner approved',
+    });
+    expect(result).toMatchObject({ version: 'v2', state: 'active', retiredVersion: null });
+    expect(writes.filter((w) => w.kind === 'update')).toHaveLength(1);
+    expect(writes.find((w) => w.kind === 'update')?.values.state).toBe('active');
+    expect(writes.find((w) => w.table === auditLog)?.values.action).toBe('b2b.terms_activated');
+  });
+
+  it('retires the active version only when the caller names it', async () => {
+    const digest = await sha('Approved terms');
+    const base = {
+      terms: { id: 't-2', version: 'v2', termsDigest: digest, state: 'draft' },
+      current: { id: 't-1', version: 'v1', termsDigest: 'a'.repeat(64), state: 'active' },
+      text: 'Approved terms',
+      events: ['draft_created', 'submitted', 'approved'],
+    };
+    const denied = activationDb(base);
+    await expect(new B2bParticipationService(denied.db).activateTerms({
+      platformAdminId: 'admin-2', version: 'v2', confirmDigest: digest, supersedesVersion: null, reason: 'Owner approved',
+    })).rejects.toMatchObject({ code: 'B2B_TERMS_SUPERSEDE_MISMATCH' });
+    expect(denied.writes).toHaveLength(0);
+
+    const allowed = activationDb(base);
+    const result = await new B2bParticipationService(allowed.db).activateTerms({
+      platformAdminId: 'admin-2', version: 'v2', confirmDigest: digest, supersedesVersion: 'v1', reason: 'Owner approved',
+    });
+    expect(result.retiredVersion).toBe('v1');
+    expect(allowed.writes.filter((w) => w.kind === 'update').map((w) => w.values.state)).toEqual(['retired', 'active']);
+  });
+
+  it('refuses unapproved, rejected or digest-mismatched versions without writing', async () => {
+    const digest = await sha('Approved terms');
+    for (const [events, confirm, code] of [
+      [['draft_created', 'submitted'], digest, 'B2B_TERMS_NOT_APPROVED'],
+      [['draft_created', 'submitted', 'rejected'], digest, 'B2B_TERMS_NOT_APPROVED'],
+      [['draft_created', 'submitted', 'approved'], 'b'.repeat(64), 'B2B_TERMS_DIGEST_MISMATCH'],
+    ] as const) {
+      const { db, writes } = activationDb({
+        terms: { id: 't-2', version: 'v2', termsDigest: digest, state: 'draft' },
+        current: null,
+        text: 'Approved terms',
+        events: [...events],
+      });
+      await expect(new B2bParticipationService(db).activateTerms({
+        platformAdminId: 'admin-2', version: 'v2', confirmDigest: confirm, supersedesVersion: null, reason: 'Owner approved',
+      })).rejects.toMatchObject({ code });
+      expect(writes).toHaveLength(0);
+    }
+  });
+});

@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { getMyAccess } from '@/lib/permissions';
 import { publicMediaUrl } from '@/lib/public-media';
+import { countryOptions } from '@/lib/countries';
 import { managementGate } from '@/lib/workspace-guard';
 import { InquiryForm } from '../../inquiry-form';
 import { classes, kinds, type Listing } from '../catalogue-options';
@@ -45,8 +46,12 @@ export default async function CommercialDiscoveryPage({ searchParams }: { search
     if (error instanceof ApiError && error.status === 404) notFound();
   }
   const engagement = result?.full && access.permissions.has('b2b:message') && await apiFetch('/b2b/inquiries/preference', { businessId: business.id }).then(() => true, () => false);
-  const categories = await apiFetch<{ categories: { id: string; name: string }[] }>('/b2b/directory?limit=1', { businessId: business.id })
-    .then((response) => response.categories).catch(() => []);
+  // B2B-ACTIVATION-01 (01E): the authoritative category catalogue (readable before enrollment), with the directory list as fallback.
+  const categories = await apiFetch<{ data: { id: string; name: string }[] }>('/b2b/categories', { businessId: business.id })
+    .then((response) => response.data)
+    .catch(() => apiFetch<{ categories: { id: string; name: string }[] }>('/b2b/directory?limit=1', { businessId: business.id })
+      .then((response) => response.categories).catch(() => []));
+  const countries = countryOptions(await getLocale());
   const allowedKinds = result?.full ? kinds : kinds.filter((kind) => !['material_required', 'product_required', 'procurement_opportunity'].includes(kind));
   return <main className="mx-auto grid max-w-5xl gap-5 p-4 md:p-8">
     <nav className="flex flex-wrap gap-4 text-sm">
@@ -67,7 +72,8 @@ export default async function CommercialDiscoveryPage({ searchParams }: { search
       <label>{t('category')}<select className="block w-full rounded border p-2" name="categoryId" defaultValue={query.get('categoryId') ?? ''}>
         <option value="">{t('all')}</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
       </select></label>
-      <label>{t('country')}<input className="block w-full rounded border p-2" name="country" maxLength={2} pattern="[A-Za-z]{2}" defaultValue={query.get('country') ?? ''} /></label>
+      <label>{t('country')}<input className="block w-full rounded border p-2" name="country" list="catalogue-country-options" autoComplete="country" maxLength={2} pattern="[A-Za-z]{2}" defaultValue={query.get('country') ?? ''} />
+        <datalist id="catalogue-country-options">{countries.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}</datalist></label>
       <label>{t('city')}<input className="block w-full rounded border p-2" name="city" maxLength={80} defaultValue={query.get('city') ?? ''} /></label>
       {result?.full && <label>{t('coverage')}<input className="block w-full rounded border p-2" name="coverage" maxLength={80} defaultValue={query.get('coverage') ?? ''} /></label>}
       <button className="w-fit self-end rounded border px-4 py-2">{t('search')}</button>
