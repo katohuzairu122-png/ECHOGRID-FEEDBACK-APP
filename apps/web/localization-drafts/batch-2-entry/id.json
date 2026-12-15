@@ -3637,6 +3637,160 @@
       "status_resolved": "Diselesaikan",
       "status_dismissed": "Ditolak",
       "status_all": "Semua status"
+    },
+    "networkStatus": {
+      "allCategories": "Semua kategori",
+      "countryPlaceholder": "Ketik nama negara",
+      "unreadCount": "{count} belum dibaca",
+      "readUnavailableSections": "Kami tidak dapat memuat: {sections}. Bagian ini mungkin tampak kosong karena permintaan gagal, bukan karena memang tidak ada isinya.",
+      "section": {
+        "commercialAccess": "Akses sesuai paket",
+        "terms": "Ketentuan partisipasi",
+        "unread": "Pesan belum dibaca"
+      },
+      "state": {
+        "unavailable": "Bagian ini tidak dapat dimuat saat ini.",
+        "participationRequired": "Ini akan terbuka setelah bisnis Anda terdaftar di Jejaring Bisnis.",
+        "participationCta": "Lihat yang masih diperlukan",
+        "verificationRequired": "Ini akan terbuka setelah bisnis Anda terverifikasi.",
+        "verificationCta": "Buka verifikasi bisnis",
+        "planRequired": "Paket Anda saat ini tidak mencakup bagian Jejaring Bisnis ini."
+      },
+      "category": "Kategori bisnis",
+      "country": "Negara"
+    },
+    "readiness": {
+      "title": "Memasukkan bisnis Anda ke jejaring",
+      "description": "Setiap langkah di bawah menunjukkan posisi Anda dan apa yang perlu dilakukan berikutnya. Pendaftaran dilakukan setelah semua langkah wajib selesai.",
+      "optional": "Opsional",
+      "status": {
+        "done": "Selesai",
+        "action": "Tindakan Anda",
+        "waiting": "Dalam tinjauan",
+        "blocked": "Belum tersedia"
+      },
+      "terms": {
+        "title": "Ketentuan jejaring diterbitkan",
+        "published": "Ketentuan Jejaring Bisnis yang berlaku sudah diterbitkan.",
+        "notPublished": "Platform belum menerbitkan ketentuan Jejaring Bisnis. Pendaftaran dibuka setelah ketentuan disetujui dan diterbitkan."
+      },
+      "verification": {
+        "title": "Verifikasi bisnis",
+        "verified": "Bisnis Anda sudah terverifikasi.",
+        "inReview": "Verifikasi Anda sedang ditinjau oleh tim platform.",
+        "start": "Kirim detail dan dokumen bisnis Anda untuk verifikasi.",
+        "resolve": "Verifikasi Anda perlu ditindaklanjuti. Buka untuk melihat alasannya dan apa yang perlu dikirim ulang.",
+        "cta": "Buka verifikasi bisnis"
+      },
+      "profile": {
+        "title": "Profil bisnis publik",
+        "published": "Profil publik Anda sudah diterbitkan.",
+        "publish": "Terbitkan profil publik Anda agar bisnis lain dapat menemukan Anda.",
+        "cta": "Buka profil publik"
+      },
+      "acceptance": {
+        "title": "Setujui ketentuan jejaring",
+        "accepted": "Bisnis Anda telah menyetujui ketentuan yang berlaku.",
+        "waitingForTerms": "Anda dapat menyetujuinya setelah ketentuan diterbitkan.",
+        "accept": "Baca dan setujui ketentuan yang berlaku di bawah.",
+        "askManager": "Pemilik atau manajer dengan izin Jejaring Bisnis perlu menyetujui ketentuan ini.",
+        "cta": "Baca ketentuan"
+      },
+      "enrollment": {
+        "title": "Pendaftaran",
+        "active": "Bisnis Anda sudah terdaftar.",
+        "suspended": "Partisipasi ditangguhkan. Tim platform akan menghubungi Anda terkait alasannya.",
+        "withdrawn": "Bisnis Anda telah keluar dari jejaring.",
+        "inReview": "Persetujuan Anda sedang diproses tim platform untuk pendaftaran.",
+        "afterPrerequisites": "Pendaftaran dimulai setelah langkah di atas selesai."
+      },
+      "plan": {
+        "title": "Fitur komersial",
+        "included": "Paket Anda mencakup permintaan kemitraan, pesan, dan riset.",
+        "upgrade": "Permintaan kemitraan, pesan, dan riset memerlukan paket yang mencakupnya.",
+        "cta": "Lihat paket"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "Jejaring Bisnis",
+      "back": "Kembali ke pengawasan Jejaring Bisnis",
+      "title": "Ketentuan partisipasi",
+      "description": "Buat draf, ajukan, tinjau, dan aktifkan ketentuan partisipasi Jejaring Bisnis. Setiap versi tidak dapat diubah setelah dibuat, dan administrator lain harus meninjaunya.",
+      "failed": "Tidak berhasil. Periksa detailnya lalu coba lagi.",
+      "updated": "Tersimpan.",
+      "loadFailed": "Ketentuan tidak dapat dimuat saat ini.",
+      "retry": "Coba lagi",
+      "statusHeading": "Status saat ini",
+      "activeVersion": "Versi aktif: {version}",
+      "noActiveVersion": "Tidak ada versi yang aktif. Bisnis tidak dapat mendaftar sampai ada versi yang aktif.",
+      "activationOn": "Kontrol aktivasi menyala: versi yang disetujui dapat diaktifkan di sini.",
+      "activationOff": "Kontrol aktivasi mati. Versi yang disetujui tetap berstatus disetujui sampai Pemilik menyalakan kontrol.",
+      "empty": "Belum ada versi ketentuan.",
+      "stage": {
+        "draft": "Draf",
+        "submitted": "Diajukan untuk ditinjau",
+        "approved": "Disetujui",
+        "rejected": "Ditolak",
+        "active": "Aktif",
+        "retired": "Dihentikan permanen"
+      },
+      "digest": "Ringkasan SHA-256",
+      "author": "Penyusun",
+      "authorYou": "Anda",
+      "authorOther": "administrator lain",
+      "created": "Waktu pembuatan",
+      "effective": "Berlaku sejak",
+      "history": "Riwayat",
+      "event": {
+        "draft_created": "Draf dibuat",
+        "submitted": "Terkirim",
+        "approved": "Disetujui",
+        "rejected": "Ditolak"
+      },
+      "showText": "Tampilkan teks lengkap",
+      "submit": "Ajukan untuk ditinjau",
+      "independentReviewNeeded": "Versi ini harus ditinjau oleh administrator lain.",
+      "reviewReason": "Catatan tinjauan",
+      "approve": "Setujui",
+      "reject": "Tolak",
+      "confirmActivationSupersedes": "Saya mengonfirmasi bahwa mulai sekarang versi {version} menggantikan versi {previous} untuk setiap bisnis.",
+      "confirmActivation": "Saya mengonfirmasi bahwa mulai sekarang versi {version} menjadi ketentuan yang aktif.",
+      "activationReason": "Alasan aktivasi",
+      "activate": "Aktifkan versi ini",
+      "approvedAwaitingActivation": "Disetujui dan menunggu aktivasi.",
+      "newDraft": "Draf baru",
+      "newDraftHint": "Gunakan label versi baru setiap kali. Teks tidak dapat diubah setelah disimpan.",
+      "versionLabel": "Label versi",
+      "textLabel": "Teks lengkap ketentuan",
+      "createDraft": "Simpan draf",
+      "setupNavigation": "Penyiapan Jejaring Bisnis"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "Jejaring Bisnis",
+      "back": "Kembali ke pengawasan Jejaring Bisnis",
+      "title": "Antrean pendaftaran",
+      "description": "Bisnis yang menyetujui ketentuan aktif dalam 24 jam terakhir dan menunggu didaftarkan. Hanya bisnis terverifikasi yang dapat didaftarkan.",
+      "failed": "Pendaftaran tidak berhasil.",
+      "updated": "Bisnis didaftarkan.",
+      "loadFailed": "Antrean tidak dapat dimuat saat ini.",
+      "retry": "Coba lagi",
+      "empty": "Tidak ada bisnis yang menunggu.",
+      "termsVersion": "Versi ketentuan",
+      "verification": "Verifikasi",
+      "verificationState": {
+        "unverified": "Belum terverifikasi",
+        "pending": "Terkirim",
+        "under_review": "Sedang ditinjau",
+        "verified": "Terverifikasi",
+        "restricted": "Dibatasi",
+        "rejected": "Ditolak",
+        "revoked": "Dicabut"
+      },
+      "acceptedAt": "Disetujui pada",
+      "expiresAt": "Persetujuan berakhir",
+      "enroll": "Daftarkan",
+      "verificationFirst": "Verifikasi bisnis ini sebelum mendaftarkannya.",
+      "openVerification": "Buka antrean verifikasi"
     }
   },
   "feedback": {

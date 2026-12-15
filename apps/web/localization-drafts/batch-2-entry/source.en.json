@@ -3637,6 +3637,160 @@
       "status_resolved": "Resolved",
       "status_dismissed": "Dismissed",
       "status_all": "All statuses"
+    },
+    "networkStatus": {
+      "allCategories": "All categories",
+      "countryPlaceholder": "Type a country",
+      "unreadCount": "{count} unread",
+      "readUnavailableSections": "We could not load: {sections}. These sections may look empty because the request failed, not because there is nothing there.",
+      "section": {
+        "commercialAccess": "Plan access",
+        "terms": "Participation terms",
+        "unread": "Unread messages"
+      },
+      "state": {
+        "unavailable": "This section could not be loaded just now.",
+        "participationRequired": "This opens once your business is enrolled in the Business Network.",
+        "participationCta": "See what is still needed",
+        "verificationRequired": "This opens once your business is verified.",
+        "verificationCta": "Go to business verification",
+        "planRequired": "Your current plan does not include this part of the Business Network."
+      },
+      "category": "Business category",
+      "country": "Country"
+    },
+    "readiness": {
+      "title": "Getting your business into the network",
+      "description": "Each step below shows where you stand and what to do next. Enrollment happens after every required step is done.",
+      "optional": "Optional",
+      "status": {
+        "done": "Done",
+        "action": "Your action",
+        "waiting": "In review",
+        "blocked": "Not yet available"
+      },
+      "terms": {
+        "title": "Network terms published",
+        "published": "The current Business Network terms are published.",
+        "notPublished": "The platform has not published Business Network terms yet. Enrollment opens once they are approved and published."
+      },
+      "verification": {
+        "title": "Business verification",
+        "verified": "Your business is verified.",
+        "inReview": "Your verification is being reviewed by the platform team.",
+        "start": "Submit your business details and documents for verification.",
+        "resolve": "Your verification needs attention. Open it to see the reason and what to send again.",
+        "cta": "Open business verification"
+      },
+      "profile": {
+        "title": "Public business profile",
+        "published": "Your public profile is published.",
+        "publish": "Publish your public profile so other businesses can find you.",
+        "cta": "Open public profile"
+      },
+      "acceptance": {
+        "title": "Accept the network terms",
+        "accepted": "Your business accepted the current terms.",
+        "waitingForTerms": "You can accept once the terms are published.",
+        "accept": "Read and accept the current terms below.",
+        "askManager": "An owner or manager with Business Network permission needs to accept the terms.",
+        "cta": "Read the terms"
+      },
+      "enrollment": {
+        "title": "Enrollment",
+        "active": "Your business is enrolled.",
+        "suspended": "Participation is suspended. The platform team will contact you about the reason.",
+        "withdrawn": "Your business withdrew from the network.",
+        "inReview": "Your acceptance is with the platform team for enrollment.",
+        "afterPrerequisites": "Enrollment starts after the steps above are done."
+      },
+      "plan": {
+        "title": "Commercial features",
+        "included": "Your plan includes partnership requests, messaging and research.",
+        "upgrade": "Partnership requests, messaging and research need a plan that includes them.",
+        "cta": "See plans"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "Business Network",
+      "back": "Back to Business Network oversight",
+      "title": "Participation terms",
+      "description": "Draft, submit, review and activate the Business Network participation terms. Each version is fixed once drafted, and a different administrator must review it.",
+      "failed": "That did not go through. Check the details and try again.",
+      "updated": "Saved.",
+      "loadFailed": "The terms could not be loaded just now.",
+      "retry": "Try again",
+      "statusHeading": "Current status",
+      "activeVersion": "Active version: {version}",
+      "noActiveVersion": "No version is active. Businesses cannot enroll until one is.",
+      "activationOn": "The activation control is on: an approved version can be made active here.",
+      "activationOff": "The activation control is off. An approved version stays approved until the Owner turns the control on.",
+      "empty": "No terms versions yet.",
+      "stage": {
+        "draft": "Draft",
+        "submitted": "Submitted for review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "active": "Active",
+        "retired": "Retired"
+      },
+      "digest": "SHA-256",
+      "author": "Author",
+      "authorYou": "you",
+      "authorOther": "another administrator",
+      "created": "Created",
+      "effective": "Effective from",
+      "history": "History",
+      "event": {
+        "draft_created": "Drafted",
+        "submitted": "Submitted",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "showText": "Show the full text",
+      "submit": "Submit for review",
+      "independentReviewNeeded": "A different administrator must review this version.",
+      "reviewReason": "Review note",
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirmActivationSupersedes": "I confirm version {version} replaces version {previous} for every business from now on.",
+      "confirmActivation": "I confirm version {version} becomes the active terms from now on.",
+      "activationReason": "Reason for activation",
+      "activate": "Activate this version",
+      "approvedAwaitingActivation": "Approved and waiting for activation.",
+      "newDraft": "New draft",
+      "newDraftHint": "Use a new version label each time. The text cannot be changed after it is saved.",
+      "versionLabel": "Version label",
+      "textLabel": "Full terms text",
+      "createDraft": "Save draft",
+      "setupNavigation": "Business Network setup"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "Business Network",
+      "back": "Back to Business Network oversight",
+      "title": "Enrollment queue",
+      "description": "Businesses that accepted the active terms in the last 24 hours and are waiting to be enrolled. Only verified businesses can be enrolled.",
+      "failed": "Enrollment did not go through.",
+      "updated": "Business enrolled.",
+      "loadFailed": "The queue could not be loaded just now.",
+      "retry": "Try again",
+      "empty": "No businesses are waiting.",
+      "termsVersion": "Terms version",
+      "verification": "Verification",
+      "verificationState": {
+        "unverified": "Not verified",
+        "pending": "Submitted",
+        "under_review": "Under review",
+        "verified": "Verified",
+        "restricted": "Restricted",
+        "rejected": "Rejected",
+        "revoked": "Revoked"
+      },
+      "acceptedAt": "Accepted",
+      "expiresAt": "Acceptance expires",
+      "enroll": "Enroll",
+      "verificationFirst": "Verify this business before enrolling it.",
+      "openVerification": "Open verification queue"
     }
   },
   "feedback": {

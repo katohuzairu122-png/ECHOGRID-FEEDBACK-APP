@@ -3637,6 +3637,160 @@
       "status_resolved": "已解决",
       "status_dismissed": "已驳回",
       "status_all": "全部状态"
+    },
+    "networkStatus": {
+      "allCategories": "所有类别",
+      "countryPlaceholder": "输入国家或地区",
+      "unreadCount": "{count} 条未读",
+      "readUnavailableSections": "无法加载：{sections}。这些部分可能显示为空，是因为请求失败，而不是因为其中没有内容。",
+      "section": {
+        "commercialAccess": "套餐权限",
+        "terms": "参与条款",
+        "unread": "未读消息"
+      },
+      "state": {
+        "unavailable": "此部分暂时无法加载。",
+        "participationRequired": "您的企业加入商业网络后即可使用此功能。",
+        "participationCta": "查看待完成事项",
+        "verificationRequired": "您的企业通过认证后即可使用此功能。",
+        "verificationCta": "前往企业认证",
+        "planRequired": "您当前的套餐不包含商业网络的这部分功能。"
+      },
+      "category": "企业类别",
+      "country": "国家或地区"
+    },
+    "readiness": {
+      "title": "让您的企业加入网络",
+      "description": "下面每一步都会显示您当前的进度和下一步操作。所有必需步骤完成后才会进行加入登记。",
+      "optional": "选填",
+      "status": {
+        "done": "已完成",
+        "action": "需要您操作",
+        "waiting": "审核中",
+        "blocked": "暂不可用"
+      },
+      "terms": {
+        "title": "网络条款已发布",
+        "published": "商业网络的现行条款已发布。",
+        "notPublished": "平台尚未发布商业网络条款。条款获批并发布后即可开放加入登记。"
+      },
+      "verification": {
+        "title": "企业认证",
+        "verified": "您的企业已通过认证。",
+        "inReview": "平台团队正在审核您的认证。",
+        "start": "提交企业信息和证明文件以进行认证。",
+        "resolve": "您的认证需要处理。请打开查看原因以及需要重新提交的内容。",
+        "cta": "打开企业认证"
+      },
+      "profile": {
+        "title": "企业公开资料",
+        "published": "您的公开资料已发布。",
+        "publish": "发布您的公开资料，让其他企业能找到您。",
+        "cta": "打开公开资料"
+      },
+      "acceptance": {
+        "title": "接受网络条款",
+        "accepted": "您的企业已接受现行条款。",
+        "waitingForTerms": "条款发布后您即可接受。",
+        "accept": "请阅读并接受下方的现行条款。",
+        "askManager": "需要具有商业网络权限的所有者或经理接受条款。",
+        "cta": "阅读条款"
+      },
+      "enrollment": {
+        "title": "加入登记",
+        "active": "您的企业已加入。",
+        "suspended": "参与已暂停。平台团队会就原因与您联系。",
+        "withdrawn": "您的企业已退出网络。",
+        "inReview": "您的接受记录已交由平台团队办理加入登记。",
+        "afterPrerequisites": "完成上述步骤后即开始加入登记。"
+      },
+      "plan": {
+        "title": "商业功能",
+        "included": "您的套餐包含合作请求、消息和调研。",
+        "upgrade": "合作请求、消息和调研需要包含这些功能的套餐。",
+        "cta": "查看套餐"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "商业网络",
+      "back": "返回商业网络监管",
+      "title": "参与条款",
+      "description": "起草、提交、审核并启用商业网络参与条款。每个版本起草后即固定不变，且必须由另一位管理员审核。",
+      "failed": "操作未成功。请检查信息后重试。",
+      "updated": "已保存。",
+      "loadFailed": "暂时无法加载条款。",
+      "retry": "重试",
+      "statusHeading": "当前状态",
+      "activeVersion": "当前生效版本：{version}",
+      "noActiveVersion": "目前没有生效版本。在有版本生效之前，企业无法加入。",
+      "activationOn": "启用开关已打开：可在此启用已批准的版本。",
+      "activationOff": "启用开关已关闭。在所有者打开开关之前，已批准的版本将保持已批准状态。",
+      "empty": "暂无条款版本。",
+      "stage": {
+        "draft": "草稿",
+        "submitted": "已提交审核",
+        "approved": "已批准",
+        "rejected": "未通过",
+        "active": "有效",
+        "retired": "已永久停用"
+      },
+      "digest": "SHA-256 摘要",
+      "author": "起草人",
+      "authorYou": "您",
+      "authorOther": "另一位管理员",
+      "created": "创建时间",
+      "effective": "生效日期",
+      "history": "历史记录",
+      "event": {
+        "draft_created": "已起草",
+        "submitted": "已提交",
+        "approved": "已批准",
+        "rejected": "未通过"
+      },
+      "showText": "显示全文",
+      "submit": "提交审核",
+      "independentReviewNeeded": "此版本必须由另一位管理员审核。",
+      "reviewReason": "审核意见",
+      "approve": "批准",
+      "reject": "拒绝",
+      "confirmActivationSupersedes": "我确认自即日起，版本 {version} 将对所有企业取代版本 {previous}。",
+      "confirmActivation": "我确认自即日起，版本 {version} 成为生效条款。",
+      "activationReason": "启用原因",
+      "activate": "启用此版本",
+      "approvedAwaitingActivation": "已批准，等待启用。",
+      "newDraft": "新草稿",
+      "newDraftHint": "每次请使用新的版本标签。保存后文本无法更改。",
+      "versionLabel": "版本标签",
+      "textLabel": "条款全文",
+      "createDraft": "保存草稿",
+      "setupNavigation": "商业网络设置"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "商业网络",
+      "back": "返回商业网络监管",
+      "title": "加入登记队列",
+      "description": "过去 24 小时内接受了现行条款、正在等待加入登记的企业。只有已认证的企业才能登记加入。",
+      "failed": "登记加入未成功。",
+      "updated": "企业已登记加入。",
+      "loadFailed": "暂时无法加载队列。",
+      "retry": "重试",
+      "empty": "暂无等待中的企业。",
+      "termsVersion": "条款版本",
+      "verification": "认证",
+      "verificationState": {
+        "unverified": "未认证",
+        "pending": "已提交",
+        "under_review": "审核中",
+        "verified": "已认证",
+        "restricted": "受限",
+        "rejected": "未通过",
+        "revoked": "已撤销"
+      },
+      "acceptedAt": "接受时间",
+      "expiresAt": "接受记录到期时间",
+      "enroll": "登记加入",
+      "verificationFirst": "登记加入前请先认证该企业。",
+      "openVerification": "打开认证队列"
     }
   },
   "feedback": {
