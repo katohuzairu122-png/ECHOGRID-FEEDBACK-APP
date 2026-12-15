@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "تصدیق",
   "platform.console.business.subscription": "رکنیت",
   "platform.console.business.livePosts": "شائع شدہ پوسٹس",
-  "platform.console.business.none": "کوئی نہیں"
+  "platform.console.business.none": "کوئی نہیں",
+  "platform.console.customer.integrityTitle": "تاریخ کی سالمیت",
+  "platform.console.customer.integrityVerified": "تصدیق شدہ: تاریخ کی زنجیر برقرار ہے۔ اندراجات: {count}۔",
+  "platform.console.customer.integrityBroken": "تاریخ کی زنجیر اندراج {sequence} پر ٹوٹ جاتی ہے۔ اس ریکارڈ کو تبدیل شدہ سمجھیں اور پلیٹ فارم کے مالک کو اطلاع دیں۔",
+  "platform.console.customer.integrityTail": "تاریخ میں موجود اندراجات سے زیادہ اقدامات آڈٹ میں درج ہیں۔ ممکن ہے تازہ ترین اندراج حذف کر دیا گیا ہو۔ پلیٹ فارم کے مالک کو اطلاع دیں۔",
+  "platform.console.customer.integrityUnavailable": "سالمیت کی جانچ دستیاب نہیں ہے۔"
 }

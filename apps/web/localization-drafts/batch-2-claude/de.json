@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Verifizierung",
   "platform.console.business.subscription": "Abonnement",
   "platform.console.business.livePosts": "Veröffentlichte Beiträge",
-  "platform.console.business.none": "Keine"
+  "platform.console.business.none": "Keine",
+  "platform.console.customer.integrityTitle": "Verlaufsintegrität",
+  "platform.console.customer.integrityVerified": "Geprüft: Die Verlaufskette ist intakt. Einträge: {count}.",
+  "platform.console.customer.integrityBroken": "Die Verlaufskette bricht bei Eintrag {sequence}. Behandeln Sie diesen Datensatz als verändert und eskalieren Sie an den Plattformeigentümer.",
+  "platform.console.customer.integrityTail": "Es wurden mehr Aktionen auditiert, als der Verlauf enthält. Der neueste Eintrag wurde möglicherweise entfernt. Eskalieren Sie an den Plattformeigentümer.",
+  "platform.console.customer.integrityUnavailable": "Integritätsprüfung nicht verfügbar."
 }

@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "验证",
   "platform.console.business.subscription": "订阅",
   "platform.console.business.livePosts": "已发布的帖子",
-  "platform.console.business.none": "无"
+  "platform.console.business.none": "无",
+  "platform.console.customer.integrityTitle": "历史记录完整性",
+  "platform.console.customer.integrityVerified": "已验证：历史记录链完好。条目数：{count}。",
+  "platform.console.customer.integrityBroken": "历史记录链在第 {sequence} 条处中断。请将该记录视为已被篡改，并上报给平台所有者。",
+  "platform.console.customer.integrityTail": "审计记录的操作多于历史记录所含条目。最新一条可能已被删除。请上报给平台所有者。",
+  "platform.console.customer.integrityUnavailable": "完整性检查不可用。"
 }

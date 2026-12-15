@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Uthibitishaji",
   "platform.console.business.subscription": "Usajili",
   "platform.console.business.livePosts": "Machapisho yaliyochapishwa",
-  "platform.console.business.none": "Hakuna"
+  "platform.console.business.none": "Hakuna",
+  "platform.console.customer.integrityTitle": "Uadilifu wa historia",
+  "platform.console.customer.integrityVerified": "Imethibitishwa: mnyororo wa historia uko sawa. Ingizo: {count}.",
+  "platform.console.customer.integrityBroken": "Mnyororo wa historia unakatika kwenye ingizo {sequence}. Chukulia rekodi hii kuwa imebadilishwa na uwasilishe kwa mmiliki wa jukwaa.",
+  "platform.console.customer.integrityTail": "Hatua nyingi zaidi zilikaguliwa kuliko zilizomo kwenye historia. Ingizo jipya zaidi huenda limeondolewa. Wasilisha kwa mmiliki wa jukwaa.",
+  "platform.console.customer.integrityUnavailable": "Ukaguzi wa uadilifu haupatikani."
 }

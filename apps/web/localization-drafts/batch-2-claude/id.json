@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Verifikasi",
   "platform.console.business.subscription": "Langganan",
   "platform.console.business.livePosts": "Kiriman yang diterbitkan",
-  "platform.console.business.none": "Tidak ada"
+  "platform.console.business.none": "Tidak ada",
+  "platform.console.customer.integrityTitle": "Integritas riwayat",
+  "platform.console.customer.integrityVerified": "Terverifikasi: rantai riwayat utuh. Entri: {count}.",
+  "platform.console.customer.integrityBroken": "Rantai riwayat terputus pada entri {sequence}. Anggap catatan ini telah diubah dan eskalasikan kepada pemilik platform.",
+  "platform.console.customer.integrityTail": "Lebih banyak tindakan yang diaudit daripada yang ada di riwayat. Entri terbaru mungkin telah dihapus. Eskalasikan kepada pemilik platform.",
+  "platform.console.customer.integrityUnavailable": "Pemeriksaan integritas tidak tersedia."
 }

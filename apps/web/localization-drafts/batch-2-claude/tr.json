@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Doğrulama",
   "platform.console.business.subscription": "Abonelik",
   "platform.console.business.livePosts": "Yayımlanan gönderiler",
-  "platform.console.business.none": "Yok"
+  "platform.console.business.none": "Yok",
+  "platform.console.customer.integrityTitle": "Geçmiş bütünlüğü",
+  "platform.console.customer.integrityVerified": "Doğrulandı: geçmiş zinciri bozulmamış. Kayıt sayısı: {count}.",
+  "platform.console.customer.integrityBroken": "Geçmiş zinciri {sequence}. kayıtta kopuyor. Bu kaydı değiştirilmiş sayın ve platform sahibine bildirin.",
+  "platform.console.customer.integrityTail": "Denetlenen eylem sayısı geçmişteki kayıt sayısından fazla. En yeni kayıt silinmiş olabilir. Platform sahibine bildirin.",
+  "platform.console.customer.integrityUnavailable": "Bütünlük denetimi kullanılamıyor."
 }

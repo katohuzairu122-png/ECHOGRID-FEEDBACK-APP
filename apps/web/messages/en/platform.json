@@ -440,7 +440,12 @@
       "language": "Preferred language",
       "languageNone": "Not set",
       "reportsOpen": "Open reports against this account",
-      "reportsTotal": "Reports in total"
+      "reportsTotal": "Reports in total",
+      "integrityTitle": "History integrity",
+      "integrityVerified": "Verified: the history chain is intact. Entries: {count}.",
+      "integrityBroken": "The history chain breaks at entry {sequence}. Treat this record as altered and escalate to the platform owner.",
+      "integrityTail": "More actions were audited than the history holds. The newest entry may have been removed. Escalate to the platform owner.",
+      "integrityUnavailable": "Integrity check unavailable."
     },
     "business": {
       "title": "Participation overview",

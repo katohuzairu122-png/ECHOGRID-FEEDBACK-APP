@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Verificação",
   "platform.console.business.subscription": "Assinatura",
   "platform.console.business.livePosts": "Publicações publicadas",
-  "platform.console.business.none": "Nenhuma"
+  "platform.console.business.none": "Nenhuma",
+  "platform.console.customer.integrityTitle": "Integridade do histórico",
+  "platform.console.customer.integrityVerified": "Verificado: a cadeia do histórico está intacta. Entradas: {count}.",
+  "platform.console.customer.integrityBroken": "A cadeia do histórico quebra na entrada {sequence}. Trate este registo como alterado e escale ao proprietário da plataforma.",
+  "platform.console.customer.integrityTail": "Foram auditadas mais ações do que o histórico contém. A entrada mais recente pode ter sido removida. Escale ao proprietário da plataforma.",
+  "platform.console.customer.integrityUnavailable": "Verificação de integridade indisponível."
 }

@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Проверка",
   "platform.console.business.subscription": "Подписка",
   "platform.console.business.livePosts": "Опубликованные публикации",
-  "platform.console.business.none": "Нет"
+  "platform.console.business.none": "Нет",
+  "platform.console.customer.integrityTitle": "Целостность истории",
+  "platform.console.customer.integrityVerified": "Проверено: цепочка истории не нарушена. Записей: {count}.",
+  "platform.console.customer.integrityBroken": "Цепочка истории прерывается на записи {sequence}. Считайте эту запись изменённой и сообщите владельцу платформы.",
+  "platform.console.customer.integrityTail": "В аудите зафиксировано больше действий, чем содержит история. Самая новая запись могла быть удалена. Сообщите владельцу платформы.",
+  "platform.console.customer.integrityUnavailable": "Проверка целостности недоступна."
 }

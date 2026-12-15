@@ -440,7 +440,12 @@
       "language": "Idioma preferido",
       "languageNone": "Sin definir",
       "reportsOpen": "Denuncias abiertas contra esta cuenta",
-      "reportsTotal": "Denuncias en total"
+      "reportsTotal": "Denuncias en total",
+      "integrityTitle": "Integridad del historial",
+      "integrityVerified": "Verificado: la cadena del historial está intacta. Entradas: {count}.",
+      "integrityBroken": "La cadena del historial se rompe en la entrada {sequence}. Considere este registro como alterado y escale al propietario de la plataforma.",
+      "integrityTail": "Se auditaron más acciones de las que contiene el historial. La entrada más reciente pudo haberse eliminado. Escale al propietario de la plataforma.",
+      "integrityUnavailable": "Verificación de integridad no disponible."
     },
     "business": {
       "title": "Resumen de participación",

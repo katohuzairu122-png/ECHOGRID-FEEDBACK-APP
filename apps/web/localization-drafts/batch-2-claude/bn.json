@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "যাচাই",
   "platform.console.business.subscription": "সাবস্ক্রিপশন",
   "platform.console.business.livePosts": "প্রকাশিত পোস্ট",
-  "platform.console.business.none": "কোনোটি নয়"
+  "platform.console.business.none": "কোনোটি নয়",
+  "platform.console.customer.integrityTitle": "ইতিহাসের অখণ্ডতা",
+  "platform.console.customer.integrityVerified": "যাচাইকৃত: ইতিহাসের শৃঙ্খল অক্ষুণ্ণ আছে। এন্ট্রি: {count}।",
+  "platform.console.customer.integrityBroken": "ইতিহাসের শৃঙ্খল এন্ট্রি {sequence}-এ ভেঙে গেছে। এই রেকর্ডকে পরিবর্তিত হিসেবে গণ্য করুন এবং প্ল্যাটফর্ম মালিককে জানান।",
+  "platform.console.customer.integrityTail": "ইতিহাসে থাকা এন্ট্রির চেয়ে বেশি পদক্ষেপ অডিট করা হয়েছে। সর্বশেষ এন্ট্রি মুছে ফেলা হয়ে থাকতে পারে। প্ল্যাটফর্ম মালিককে জানান।",
+  "platform.console.customer.integrityUnavailable": "অখণ্ডতা যাচাই উপলব্ধ নয়।"
 }

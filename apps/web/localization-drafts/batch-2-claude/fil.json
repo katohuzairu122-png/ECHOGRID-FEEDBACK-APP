@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Beripikasyon",
   "platform.console.business.subscription": "Subscription",
   "platform.console.business.livePosts": "Mga nai-publish na post",
-  "platform.console.business.none": "Wala"
+  "platform.console.business.none": "Wala",
+  "platform.console.customer.integrityTitle": "Integridad ng kasaysayan",
+  "platform.console.customer.integrityVerified": "Napatunayan: buo ang chain ng kasaysayan. Mga entry: {count}.",
+  "platform.console.customer.integrityBroken": "Naputol ang chain ng kasaysayan sa entry {sequence}. Ituring na binago ang talang ito at i-escalate sa may-ari ng platform.",
+  "platform.console.customer.integrityTail": "Mas maraming aksyon ang na-audit kaysa sa laman ng kasaysayan. Maaaring natanggal ang pinakabagong entry. I-escalate sa may-ari ng platform.",
+  "platform.console.customer.integrityUnavailable": "Hindi available ang pagsusuri ng integridad."
 }

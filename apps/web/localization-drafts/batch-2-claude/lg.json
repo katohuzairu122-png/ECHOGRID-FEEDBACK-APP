@@ -1890,5 +1890,10 @@
   "platform.console.business.verification": "Okukakasa",
   "platform.console.business.subscription": "Okwewandiisa",
   "platform.console.business.livePosts": "Ebiwandiiko ebifulumiziddwa",
-  "platform.console.business.none": "Tewali"
+  "platform.console.business.none": "Tewali",
+  "platform.console.customer.integrityTitle": "Obutuufu bw'ebyafaayo",
+  "platform.console.customer.integrityVerified": "Kikakasiddwa: olujegere lw'ebyafaayo luli bulungi. Ebiwandiikiddwa: {count}.",
+  "platform.console.customer.integrityBroken": "Olujegere lw'ebyafaayo lukutuka ku kiwandiiko {sequence}. Kitwale nti kikyusiddwa era kimanyise nnannyini mukutu.",
+  "platform.console.customer.integrityTail": "Ebikolwa bingi byekebejjeddwa okusinga ebiri mu byafaayo. Ekiwandiikiddwa ekisembyeyo kiyinza okuba nga kyaggyibwawo. Kimanyise nnannyini mukutu.",
+  "platform.console.customer.integrityUnavailable": "Okukebera obutuufu tekuliiwo."
 }

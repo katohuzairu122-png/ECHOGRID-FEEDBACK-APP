@@ -440,7 +440,12 @@
       "language": "Langue préférée",
       "languageNone": "Non définie",
       "reportsOpen": "Signalements ouverts contre ce compte",
-      "reportsTotal": "Signalements au total"
+      "reportsTotal": "Signalements au total",
+      "integrityTitle": "Intégrité de l'historique",
+      "integrityVerified": "Vérifié : la chaîne de l'historique est intacte. Entrées : {count}.",
+      "integrityBroken": "La chaîne de l'historique est rompue à l'entrée {sequence}. Considérez ce dossier comme modifié et escaladez au propriétaire de la plateforme.",
+      "integrityTail": "Plus d'actions ont été auditées que l'historique n'en contient. L'entrée la plus récente a peut-être été supprimée. Escaladez au propriétaire de la plateforme.",
+      "integrityUnavailable": "Vérification d'intégrité indisponible."
     },
     "business": {
       "title": "Aperçu de la participation",
