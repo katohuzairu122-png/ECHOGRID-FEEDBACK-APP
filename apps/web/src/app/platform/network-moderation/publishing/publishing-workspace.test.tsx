@@ -17,7 +17,7 @@ describe('official publishing workspace (MEDIA-01F)', () => {
   beforeEach(() => { action.publish.mockReset(); action.manage.mockReset(); });
 
   it('shows the identity, counters, live preview and detected hashtags and mentions while typing', async () => {
-    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: true, directEnabled: true }} />);
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: true, directEnabled: true }} />);
     expect(screen.getByText('Tentaship Media (Official)')).toBeTruthy();
     await userEvent.type(screen.getByLabelText('Post title'), 'WELCOME');
     expect(screen.getByText('7 / 120')).toBeTruthy();
@@ -28,8 +28,29 @@ describe('official publishing workspace (MEDIA-01F)', () => {
     expect(document.querySelector('[data-rich-content] strong')?.textContent).toBe('there');
   });
 
+  it('uses the selected account language on a single new form; switching content language leaves the draft intact', async () => {
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="ar" capabilities={{ canPublish: true, directEnabled: true }} />);
+    const select = screen.getByLabelText('Language');
+    const content = screen.getByLabelText('Content');
+    expect(screen.getAllByRole('heading', { name: 'Create post' })).toHaveLength(1);
+    expect(select).toHaveValue('ar');
+    expect(content).toHaveAttribute('dir', 'rtl');
+    await userEvent.type(content, 'Draft copy');
+    await userEvent.selectOptions(select, 'fr');
+    expect(select).toHaveValue('fr');
+    expect(content).toHaveValue('Draft copy');
+    expect(content).toHaveAttribute('lang', 'fr');
+    expect(content).toHaveAttribute('dir', 'ltr');
+  });
+
+  it('preserves the language of an existing revision instead of re-tagging it with the account language', () => {
+    render(<PublishingWorkspace items={[]} tab="all" initial={{ handle: 'x', title: 'Title', body: 'Draft', locale: 'es', basedOn: 'draft' }} unavailable={false} defaultLocale="ar" capabilities={{ canPublish: true, directEnabled: true }} />);
+    expect(screen.getByLabelText('Language')).toHaveValue('es');
+    expect(screen.getByLabelText('Content')).toHaveAttribute('lang', 'es');
+  });
+
   it('disables Publish when the text is empty or over 4,000 characters, and says so', async () => {
-    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: true, directEnabled: true }} />);
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: true, directEnabled: true }} />);
     const publish = screen.getByRole('button', { name: 'Publish' }) as HTMLButtonElement;
     expect(publish.disabled).toBe(true);
     const area = screen.getByLabelText('Content');
@@ -40,7 +61,7 @@ describe('official publishing workspace (MEDIA-01F)', () => {
   });
 
   it('labels every list row with its true status and offers only the actions that fit', () => {
-    render(<PublishingWorkspace tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: true, directEnabled: true }} items={[
+    render(<PublishingWorkspace tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: true, directEnabled: true }} items={[
       item({ handle: 'B'.repeat(22), displayStatus: 'pending_review', latestRevisionStatus: 'submitted', approvals: 1 }),
       item({ handle: 'C'.repeat(22), state: 'published', displayStatus: 'published', publishedAt: '2026-12-01T00:00:00Z', expiresAt: '2027-01-01T00:00:00Z' }),
       item({ handle: 'D'.repeat(22), state: 'suspended', displayStatus: 'restricted' }),
@@ -58,17 +79,17 @@ describe('official publishing workspace (MEDIA-01F)', () => {
   });
 
   it('keeps the unavailable features visibly disabled instead of pretending to offer them', () => {
-    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: true, directEnabled: true }} />);
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: true, directEnabled: true }} />);
     expect(screen.getByText(/Scheduling and audience targeting are not enabled for publication/)).toBeTruthy();
   });
 
   it('MEDIA-01-RBAC-01: without publishing authority (or while the control is closed) the screen offers Submit for review, never Publish, and says why', () => {
-    const { unmount } = render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: false, directEnabled: true }} />);
+    const { unmount } = render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: false, directEnabled: true }} />);
     expect(screen.queryByRole('button', { name: 'Publish' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Submit for review' })).toBeTruthy();
     expect(screen.getByRole('note').textContent).toMatch(/no official publishing authority/);
     unmount();
-    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} capabilities={{ canPublish: true, directEnabled: false }} />);
+    render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: true, directEnabled: false }} />);
     expect(screen.queryByRole('button', { name: 'Publish' })).toBeNull();
     expect(screen.getByRole('note').textContent).toMatch(/not switched on/);
   });
