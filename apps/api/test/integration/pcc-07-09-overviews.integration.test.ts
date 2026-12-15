@@ -16,14 +16,21 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.route('/api/v1/platform/command-centre', platformDepartmentOverviewRoutes);
 app.onError(errorHandler);
 
+interface Overview {
+  controls: { badges: boolean; shuffle: boolean; drops: boolean };
+  communityPoints: { issuedLast30Days: number };
+  plans: { active: number; inactive: number };
+  subscriptions: { active: number };
+  byPlan: Array<{ key: string; name: string; subscriptions: number }>;
+}
 async function get(path: string, token: string, extra: Record<string, string> = {}) {
   const pending: Promise<unknown>[] = [];
   const env = { HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl }, JWT_ACCESS_SECRET: SECRET, API_RATE_LIMITER: { limit: async () => ({ success: true }) }, ...extra } as unknown as Bindings;
   const res = await app.request(`/api/v1/platform/command-centre/${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} }, env,
     { waitUntil: (p: Promise<unknown>) => { pending.push(p); }, passThroughOnException: () => {}, props: {} });
   await Promise.all(pending);
-  const json = (await res.json().catch(() => ({}))) as { data?: Record<string, any> };
-  return { status: res.status, cache: res.headers.get('cache-control'), data: json.data as Record<string, any> };
+  const json = (await res.json().catch(() => ({}))) as { data?: Partial<Overview> };
+  return { status: res.status, cache: res.headers.get('cache-control'), data: json.data as Overview };
 }
 
 describe.skipIf(!databaseUrl)('PCC-07/08/09 department overviews (real HTTP, real PostgreSQL)', () => {
