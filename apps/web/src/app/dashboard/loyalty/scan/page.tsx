@@ -7,7 +7,10 @@ import { getCurrentUser } from '@/lib/platform';
 
 export default async function StaffQrPage() {
   const business = await getActiveBusiness();
-  if (!business) return <p>Select a business to continue.</p>;
+  if (!business) {
+    const errors = await getTranslations('dashboard.surveys.errors');
+    return <p>{errors('noBusiness')}</p>;
+  }
   const t = await getTranslations('loyalty.staff.serve');
   const user = await getCurrentUser();
   const contexts = await apiFetch<{ branchId: string | null; branchName: string | null }[]>(
