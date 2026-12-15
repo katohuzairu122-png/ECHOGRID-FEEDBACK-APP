@@ -169,7 +169,7 @@ describe('FeedbackForm', () => {
       </NextIntlClientProvider>,
     );
     expect(screen.getByRole('radiogroup', { name: esFeedback.formBuilder.types.rating })).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: '5 de 5' })).toHaveValue('5');
+    expect(screen.getByRole('radio', { name: '5 de 5' })).toHaveAttribute('value', '5');
     expect(screen.getByText(esLoyalty.customer.businessDashboard.programme.poweredBy)).toBeInTheDocument();
     const rating = document.querySelector<HTMLInputElement>('input[name="rating"][value="5"]');
     expect(rating).not.toBeNull();
