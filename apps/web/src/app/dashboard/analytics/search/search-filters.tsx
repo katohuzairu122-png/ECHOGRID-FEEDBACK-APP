@@ -78,7 +78,7 @@ export function SearchFilters({ branches, branchId, sentiment, rating, keyword, 
         <input
           value={keywordInput}
           onChange={(e) => setKeywordInput(e.target.value)}
-          placeholder="e.g. slow service"
+          placeholder={t('keywordLabel')}
           className="h-9 w-48 rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
         />
       </Field>
