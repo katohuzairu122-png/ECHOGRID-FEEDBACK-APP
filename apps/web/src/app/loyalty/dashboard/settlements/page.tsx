@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import type { OrphanClaimView } from '@/lib/settlement-types';
 import { SettlementAccessForm } from './settlement-access-form';
@@ -9,6 +10,7 @@ export default async function CustomerSettlementsPage({
   searchParams: Promise<{ offset?: string; businessQrToken?: string }>;
 }) {
   const query = await searchParams;
+  const [workspace, paginationText] = await Promise.all([getTranslations('common.workspace'), getTranslations('loyalty.purchases')]);
   const offset = Math.max(0, Number(query.offset) || 0);
   const { claims, pagination } = await customerApiFetch<{
     claims: OrphanClaimView[];
@@ -20,7 +22,7 @@ export default async function CustomerSettlementsPage({
   }>(`/orphan-settlements?limit=20&offset=${offset}`, { cache: 'no-store' });
   return (
     <section className="space-y-5">
-      <h1 className="text-2xl font-semibold">Orphan reward settlement</h1>
+      <h1 className="text-2xl font-semibold">{workspace('settlements')}</h1>
       <p>
         Only eligible issued rewards can be settled. This does not transfer a loyalty balance, grant
         Community Points or issue Partner Credits.
@@ -38,14 +40,14 @@ export default async function CustomerSettlementsPage({
           )}
         </article>
       ))}
-      <nav aria-label="Claim pages" className="flex gap-4">
+      <nav aria-label={workspace('settlements')} className="flex gap-4">
         {offset > 0 && (
           <Link href={`/loyalty/dashboard/settlements?offset=${Math.max(0, offset - 20)}`}>
-            Previous
+            {paginationText('previous')}
           </Link>
         )}
         {(pagination.returned === 20 || requests.pagination.returned === 20) && (
-          <Link href={`/loyalty/dashboard/settlements?offset=${offset + 20}`}>Next</Link>
+          <Link href={`/loyalty/dashboard/settlements?offset=${offset + 20}`}>{paginationText('next')}</Link>
         )}
       </nav>
       <h2 className="text-xl font-semibold">My settlement requests</h2>

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { LogoMark } from './logo';
 
@@ -10,12 +11,12 @@ import { LogoMark } from './logo';
  * with the business they visited, not with Echo Grid directly.
  */
 export function PoweredByFooter({ className }: { className?: string | undefined }) {
+  const t = useTranslations('loyalty.customer.businessDashboard.programme');
   return (
     <p className={cn('flex items-center justify-center gap-1.5 text-xs text-neutral-400', className)}>
-      Powered by
       <span className="inline-flex items-center gap-1 font-medium text-neutral-500">
         <LogoMark size={14} />
-        Tentaship
+        {t('poweredBy')}
       </span>
     </p>
   );
