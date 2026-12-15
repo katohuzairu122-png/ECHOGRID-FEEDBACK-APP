@@ -7,6 +7,7 @@ import {
   LOCALE_REGISTRY,
   LOCALE_LABELS,
   type BusinessDto,
+  type BusinessCategoryDto,
 } from '@echo-grid-feedback/shared-types';
 import {
   updateBusinessSettingsAction,
@@ -17,7 +18,7 @@ import { Button, Input, Label, Select, TimezoneSelect } from '@/components/ui';
 
 const initialState: BusinessSettingsFormState = {};
 
-export function SettingsForm({ business }: { business: BusinessDto }) {
+export function SettingsForm({ business, categories }: { business: BusinessDto; categories?: BusinessCategoryDto[] }) {
   const [state, formAction, pending] = useActionState(updateBusinessSettingsAction, initialState);
   // i18n & Multi-Currency Block 4. LOCALE_LABELS is deliberately NOT run
   // through t() -- each language's name is shown in that language's own
@@ -26,6 +27,7 @@ export function SettingsForm({ business }: { business: BusinessDto }) {
   // string this component owns.
   const t = useTranslations('dashboard.settings');
   const locale = useLocale();
+  const publicT = useTranslations('dashboard.publicProfile');
   const currencies = getCurrencyOptions(locale, business.defaultCurrency);
 
   return (
@@ -35,6 +37,16 @@ export function SettingsForm({ business }: { business: BusinessDto }) {
         <Input id="name" name="name" defaultValue={business.name} required />
       </div>
 
+      {categories && categories.length > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="categoryKey">{publicT('missing.category')}</Label>
+          <Select id="categoryKey" name="categoryKey" defaultValue={business.categoryKey ?? ''}>
+            <option value="">—</option>
+            {business.categoryKey && !categories.some((c) => c.key === business.categoryKey) && <option value={business.categoryKey} disabled>{business.categoryKey}</option>}
+            {categories.map((c) => <option key={c.key} value={c.key}>{c.name}</option>)}
+          </Select>
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="defaultLocale">{t('languageLabel')}</Label>

@@ -92,12 +92,12 @@ export function validateProfilePresentation(input: PresentationInput | null | un
         }
         for (const [j, interval] of raw.entries()) {
           const ok = interval && typeof interval.open === 'string' && typeof interval.close === 'string' && TIME.test(interval.open) && TIME.test(interval.close);
-          // An interval must close after it opens (overnight hours are entered as two days, which keeps the display unambiguous).
-          if (!ok || interval.open >= interval.close) return fail(`${base}.intervals[${j}]`, 'invalid_time');
+          // Midnight (00:00) is the end of the opening day when the opening time is later than midnight. Other overnight intervals must be split.
+          if (!ok || (interval.open >= interval.close && !(interval.close === '00:00' && interval.open !== '00:00'))) return fail(`${base}.intervals[${j}]`, 'invalid_time');
           intervals.push({ open: interval.open, close: interval.close });
         }
         intervals.sort((a, b) => (a.open < b.open ? -1 : 1));
-        if (intervals.length === 2 && intervals[0]!.close > intervals[1]!.open) return fail(`${base}.intervals`, 'overlap');
+        if (intervals.length === 2 && (intervals[0]!.close === '00:00' || intervals[0]!.close > intervals[1]!.open)) return fail(`${base}.intervals`, 'overlap');
         value.hours.push({ day: entry.day as ProfileWeekday, closed, intervals });
       });
       value.hours.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));

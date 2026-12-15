@@ -89,7 +89,7 @@ export default async function PublicListingPage() {
             <div role="status" data-testid="publication-missing">
               <p className="text-sm font-medium text-neutral-900">{t('missingTitle')}</p>
               <ul className="mt-1 list-disc ps-5 text-sm text-neutral-700">
-                {[...new Set(readiness.missing.map((m) => missingMessageKey(m.field)))].map((key) => <li key={key}>{t(`missing.${key}`)}</li>)}
+                {[...new Set(readiness.missing.map((m) => missingMessageKey(m.field)))].map((key) => <li key={key}>{key === 'category' && access.permissions.has('business:manage_settings') ? <Link href="/dashboard/profile#categoryKey" className="font-medium underline underline-offset-4">{t(`missing.${key}`)}</Link> : t(`missing.${key}`)}</li>)}
               </ul>
             </div>
           ) : null}
