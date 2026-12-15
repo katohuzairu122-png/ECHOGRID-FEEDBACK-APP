@@ -3,6 +3,7 @@
 import type { NetworkSavedDraftDto } from '@echo-grid-feedback/shared-types';
 import Link from 'next/link';
 import { useActionState, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Badge, Button, Input, Label, Textarea } from '@/components/ui';
 import { moderatePost } from './actions';
 import {
@@ -23,14 +24,16 @@ function Target({ value }: { value: string }) {
 }
 
 function Reason({ id }: { id: string }) {
+  const platform = useTranslations('platform.verification');
+  const reasonsText = useTranslations('businessCommunity.posts.reasons');
   return (
     <div className="space-y-1">
       <Label htmlFor={id}>Moderation reason</Label>
       <select className={selectStyle} id={id} name="reason" required defaultValue="">
-        <option value="">Choose a reason</option>
+        <option value="">{platform('reasonNone')}</option>
         {reasons.map((reason) => (
           <option key={reason} value={reason}>
-            {reason.replaceAll('_', ' ')}
+            {reasonsText(reason)}
           </option>
         ))}
       </select>
@@ -39,6 +42,7 @@ function Reason({ id }: { id: string }) {
 }
 
 function Result({ result }: { result: ModerationResult }) {
+  const t = useTranslations('platform.communityModeration');
   return (
     <>
       {result.error && (
@@ -51,7 +55,7 @@ function Result({ result }: { result: ModerationResult }) {
           <p>{result.notice}</p>
           {result.handle && (
             <p>
-              Post handle <code>{result.handle}</code>
+              {t('postHandle')} <code dir="ltr">{result.handle}</code>
             </p>
           )}
           {result.post && (
@@ -75,6 +79,8 @@ function Result({ result }: { result: ModerationResult }) {
 }
 
 export function Authoring({ initialDraft }: { initialDraft?: NetworkSavedDraftDto } = {}) {
+  const composer = useTranslations('businessCommunity.posts.composer');
+  const legalAdmin = useTranslations('platform.legalAdmin');
   const [draft, save, saving] = useActionState(moderatePost, {});
   const [submitted, submit, submitting] = useActionState(moderatePost, {});
   const [body, setBody] = useState(initialDraft?.body ?? '');
@@ -105,7 +111,7 @@ export function Authoring({ initialDraft }: { initialDraft?: NetworkSavedDraftDt
           </div>
           <input type="hidden" name="operation" value={handle.trim() ? 'save' : 'create'} />
           <div>
-            <Label htmlFor="post-body">Post text</Label>
+            <Label htmlFor="post-body">{composer('body')}</Label>
             <Textarea
               id="post-body"
               name="body"
@@ -146,7 +152,7 @@ export function Authoring({ initialDraft }: { initialDraft?: NetworkSavedDraftDt
             />
           </div>
           <Button type="submit">
-            {saving ? 'Saving…' : handle.trim() ? 'Save draft revision' : 'Create draft'}
+            {saving ? composer('saving') : handle.trim() ? composer('save') : legalAdmin('createDraft')}
           </Button>
         </fieldset>
       </form>
@@ -232,6 +238,9 @@ function ReviewCard({ revision }: { revision: PendingRevision }) {
 
 function ExistingPost() {
   const [result, action, pending] = useActionState(moderatePost, {});
+  const t = useTranslations('platform.communityModeration');
+  const audit = useTranslations('platform.auditLog.filters');
+  const apply = useTranslations('b2b.moderation');
   const [operation, setOperation] = useState('suspend');
   return (
     <section aria-labelledby="manage-heading" className={panelStyle}>
@@ -244,7 +253,7 @@ function ExistingPost() {
       <form action={action} aria-busy={pending}>
         <fieldset disabled={pending} className="space-y-3">
           <div>
-            <Label htmlFor="manage-handle">Post handle</Label>
+            <Label htmlFor="manage-handle">{t('postHandle')}</Label>
             <Input
               id="manage-handle"
               name="target"
@@ -257,7 +266,7 @@ function ExistingPost() {
             />
           </div>
           <div>
-            <Label htmlFor="manage-action">Action</Label>
+            <Label htmlFor="manage-action">{audit('actionLabel')}</Label>
             <select
               className={selectStyle}
               name="operation"
@@ -278,7 +287,7 @@ function ExistingPost() {
             Apply this action to the specified post
           </label>
           <Button type="submit" disabled={pending}>
-            {pending ? 'Applying…' : 'Apply action'}
+            {pending ? 'Applying…' : apply('applyModeration')}
           </Button>
         </fieldset>
       </form>
