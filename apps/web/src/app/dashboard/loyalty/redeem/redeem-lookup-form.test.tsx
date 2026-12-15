@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl as render, screen, waitFor, within } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
-import type { LoyaltyTransactionDto } from '@echo-grid-feedback/shared-types';
+import { SUPPORTED_LOCALES, type LoyaltyTransactionDto } from '@echo-grid-feedback/shared-types';
+import { render as renderRaw } from '@testing-library/react';
+import { NextIntlClientProvider, createTranslator, type AbstractIntlMessages } from 'next-intl';
+import { loadMessages } from '@/i18n/load-messages';
 
 vi.mock('@/lib/actions/loyalty', () => ({
   lookupRedemptionAction: vi.fn(),
@@ -27,6 +30,33 @@ function transaction(id: string, code: string, redeemedAt: string | null = null)
 }
 
 describe('cashier redemption presentation', () => {
+  it.each(SUPPORTED_LOCALES)('renders the released %s redemption controls with an invariant machine code', async (locale) => {
+    const messages = await loadMessages(locale) as AbstractIntlMessages;
+    const t = createTranslator({ locale, messages, namespace: 'loyalty.staff.redeemForm' });
+    const cashier = createTranslator({ locale, messages, namespace: 'cashier.redeem' });
+    renderRaw(<NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC"><RedeemLookupForm presentation="cashier" /></NextIntlClientProvider>);
+    const code = screen.getByRole('textbox', { name: t('codeLabel') });
+    expect(code).toHaveAttribute('dir', 'ltr');
+    expect(code).toHaveAttribute('name', 'code');
+    expect(screen.getByRole('heading', { name: cashier('entryTitle') })).toBeVisible();
+    expect(screen.getByRole('button', { name: t('lookUp') })).toBeEnabled();
+  });
+
+  it('formats the reviewed points in Urdu while preserving the exact code and separate confirmation', async () => {
+    const locale = 'ur';
+    const messages = await loadMessages(locale) as AbstractIntlMessages;
+    const t = createTranslator({ locale, messages, namespace: 'loyalty.staff.redeemForm' });
+    const cashier = createTranslator({ locale, messages, namespace: 'cashier.redeem' });
+    const lookup = vi.fn().mockResolvedValue({ transaction: { ...transaction('first', 'ABCD2345'), points: -12345 } });
+    const confirm = vi.fn();
+    const user = userEvent.setup();
+    renderRaw(<NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC"><RedeemLookupForm presentation="cashier" lookupAction={lookup} confirmAction={confirm} /></NextIntlClientProvider>);
+    await user.type(screen.getByRole('textbox', { name: t('codeLabel') }), 'ABCD2345{Enter}');
+    expect(await screen.findByText(cashier('reviewPoints', { points: new Intl.NumberFormat(locale).format(12345) }))).toBeVisible();
+    expect(lookup.mock.calls[0]?.[1].get('code')).toBe('ABCD2345');
+    expect(screen.getByRole('button', { name: t('confirmHandoff') })).toBeVisible();
+    expect(confirm).not.toHaveBeenCalled();
+  });
   it('prefills a scan but only reviews and confirms on two explicit actions', async () => {
     const reward = transaction('first', 'ABCD2345');
     const lookup = vi.fn().mockResolvedValue({ transaction: reward });
