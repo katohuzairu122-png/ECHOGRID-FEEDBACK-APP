@@ -37,6 +37,12 @@ describe('A11 profile presentation', () => {
     ]) expect(validateProfilePresentation({ hours }).ok).toBe(false);
   });
 
+  it('accepts closing at midnight without allowing overlapping hours or zero duration', () => {
+    expect(validateProfilePresentation({ hours: [{ day: 'mon', intervals: [{ open: '05:00', close: '00:00' }] }] }).ok).toBe(true);
+    expect(validateProfilePresentation({ hours: [{ day: 'mon', intervals: [{ open: '00:00', close: '00:00' }] }] }).ok).toBe(false);
+    expect(validateProfilePresentation({ hours: [{ day: 'mon', intervals: [{ open: '05:00', close: '00:00' }, { open: '18:00', close: '20:00' }] }] }).ok).toBe(false);
+  });
+
   it('binds each social platform to its own hosts and normalizes the link', () => {
     const ok = validateProfilePresentation({ social: [{ platform: 'instagram', url: 'https://www.instagram.com/bluecafe/?utm_source=x' }] });
     expect(ok.ok && ok.value.social[0]!.url).toBe('https://www.instagram.com/bluecafe/');

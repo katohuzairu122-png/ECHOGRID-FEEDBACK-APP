@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState, useMemo, useState } from 'react';
+import { useActionState, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, Input, Label, Textarea } from '@/components/ui';
 import { businessPublicProfileAction, type PublicProfileFormState } from '@/lib/actions/business-public-profile';
@@ -100,14 +100,18 @@ export function PublicProfileForm({
 
   // Required content (the API's submission rules): name, summary and description in the default language, and a city and country for each place.
   const primary: ProfileLocale = (PROFILE_LOCALES as readonly string[]).includes(defaultLocale ?? 'en') ? ((defaultLocale ?? 'en') as ProfileLocale) : 'en';
-  const orderedLocales = [primary, ...PROFILE_LOCALES.filter((l) => l !== primary)];
+  const orderedLocales = [primary];
+  const formRef = useRef<HTMLFormElement>(null);
   const [attempted, setAttempted] = useState(false);
   const missingText = (field: keyof TextRow) => rows[primary]![field].trim() === '';
   const filledLocations = locations.filter((l) => (l.label ?? '').trim() !== '' || (l.city ?? '').trim() !== '');
-  const placeMissing = (l: PublicProfileLocation, field: 'city' | 'countryCode') => ((l[field] ?? '').trim().length < (field === 'countryCode' ? 2 : 1));
+  const placeMissing = (l: PublicProfileLocation, field: 'city' | 'countryCode') => (field === 'countryCode' ? !/^[A-Za-z]{2}$/.test((l[field] ?? '').trim()) : !(l[field] ?? '').trim());
   const noLocation = filledLocations.length === 0;
   const anyMissing = missingText('displayName') || missingText('summary') || missingText('description') || noLocation
-    || filledLocations.some((l) => placeMissing(l, 'city') || placeMissing(l, 'countryCode'));
+    || filledLocations.some((l) => !l.label.trim() || placeMissing(l, 'city') || placeMissing(l, 'countryCode'));
+  useEffect(() => {
+    if (attempted && anyMissing) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [attempted, anyMissing]);
   const flag = (bad: boolean) => (attempted && bad ? { 'aria-invalid': true, className: 'border-danger ring-1 ring-danger' } : {});
   const Tag = ({ required }: { required: boolean }) => (
     <span className={`ms-2 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${required ? 'bg-amber-100 text-amber-900' : 'bg-neutral-100 text-neutral-600'}`} data-testid={required ? 'tag-required' : 'tag-optional'}>
@@ -121,7 +125,7 @@ export function PublicProfileForm({
     setLocations((current) => current.map((l, i) => (i === index ? { ...l, ...patch } : l)));
 
   return (
-    <form action={formAction} className="flex flex-col gap-6" aria-busy={pending}>
+    <form ref={formRef} action={formAction} className="flex flex-col gap-6" aria-busy={pending}>
       <input type="hidden" name="content" value={payload} />
       <input type="hidden" name="version" value={version} />
 
@@ -163,8 +167,8 @@ export function PublicProfileForm({
         {locations.map((location, index) => (
           <div key={index} className="grid gap-3 rounded-lg border border-neutral-200 p-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1 sm:col-span-2">
-              <Label htmlFor={`pp-loc-label-${index}`}>{t('locationLabel')}</Label>
-              <Input id={`pp-loc-label-${index}`} value={location.label} maxLength={100} onChange={(e) => setLocation(index, { label: e.target.value })} />
+              <Label htmlFor={`pp-loc-label-${index}`}>{t('locationLabel')}<Tag required /></Label>
+              <Input id={`pp-loc-label-${index}`} {...flag(filledLocations.includes(location) && !location.label.trim())} value={location.label} maxLength={100} onChange={(e) => setLocation(index, { label: e.target.value })} />
             </div>
             <div className="flex flex-col gap-1">
               <Label htmlFor={`pp-loc-city-${index}`}>{t('city')}<Tag required /></Label>
@@ -257,7 +261,7 @@ export function PublicProfileForm({
         </Button>
         {canSubmit ? (
           <Button type="submit" name="intent" value="saveSubmit" disabled={pending}
-            onClick={(e) => { if (anyMissing) { e.preventDefault(); setAttempted(true); document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); } }}>
+            onClick={(e) => { if (anyMissing) { e.preventDefault(); setAttempted(true); formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); } }}>
             {publicationState === 'published' ? t('sendUpdateForReview') : t('sendForReview')}
           </Button>
         ) : null}

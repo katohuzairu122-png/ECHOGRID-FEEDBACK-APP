@@ -443,6 +443,14 @@ CUSTOMER_RECOVERY_ENABLED = "true"
 # OD-29 (owner-authorized 2026-12-03, STAGING ONLY): kiosk terminals. Needs the dedicated KIOSK_CREDENTIAL_PEPPER secret (provisioned by the
 # staging-customer-auth-secrets workflow) and migration 0128 (applied on staging). Production stays off.
 KIOSK_ENABLED = "true"
+# ACTIVATION BLOCK 1 (Owner-authorized 2026-12-15, "Start Block 1", STAGING ONLY). Three controls that publish nothing and store no customer data:
+# GOV_ENG_TRACE_ENABLED adds X-Tentaship-Trace-Id and logs 5xx failure events (module, status, release) to Workers Logs; the KV failure-evidence store stays off.
+# NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED: stateless official image/video validation for owner and delegated authors; no storage, no publishing.
+# COMMUNITY_SCREENING_ENABLED: the business Community rules checker preview; it never changes who may publish (posts still await approval).
+# Production stays off. Rollback: remove these lines (or set "false") and redeploy staging.
+GOV_ENG_TRACE_ENABLED = "true"
+NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED = "true"
+COMMUNITY_SCREENING_ENABLED = "true"
 
 [env.staging.secrets]
 required = [
