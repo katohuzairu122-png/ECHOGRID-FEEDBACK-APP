@@ -21,8 +21,12 @@ describe('platform console department registry (PCC-02/03)', () => {
     expect(labels('admin')).not.toContain('/platform/support'); // closed by default
   });
   it('lists a control-gated workspace only when the control is enabled, and only for its role', () => {
-    expect(workspacesFor('communications', 'admin', { GOV_ENG_SUPPORT_WEB_ENABLED: true }).map((w) => w.href)).toEqual(['/platform/support']);
+    expect(workspacesFor('communications', 'admin', { GOV_ENG_SUPPORT_WEB_ENABLED: true }).map((w) => w.href)).toEqual(['/platform/support', '/platform/communications']);
+    expect(workspacesFor('communications', 'admin').map((w) => w.href)).toEqual(['/platform/communications']);
     expect(workspacesFor('communications', 'support', { GOV_ENG_SUPPORT_WEB_ENABLED: true })).toEqual([]);
+    for (const id of ['governance', 'communications', 'access'] as const) {
+      expect(workspacesFor(id, 'billing').map((w) => w.href)).not.toEqual(expect.arrayContaining(['/platform/enforcement', '/platform/communications', '/platform/access']));
+    }
   });
   it('maps a path to its department, deepest match first', () => {
     expect(departmentOf('/platform/customers/abc')).toBe('participants');
@@ -31,6 +35,9 @@ describe('platform console department registry (PCC-02/03)', () => {
     expect(departmentOf('/platform/loyalty')).toBe('network');
     expect(departmentOf('/platform/publishing')).toBe('publishing');
     expect(departmentOf('/platform/commercial')).toBe('commercial');
+    expect(departmentOf('/platform/enforcement')).toBe('governance');
+    expect(departmentOf('/platform/communications')).toBe('communications');
+    expect(departmentOf('/platform/access')).toBe('access');
     expect(departmentOf('/platform/unknown')).toBeNull();
     expect(isDepartmentId('network')).toBe(true);
     expect(isDepartmentId('nope')).toBe(false);

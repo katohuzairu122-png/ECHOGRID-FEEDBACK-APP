@@ -43,6 +43,35 @@ export function publishingGroups(d: PublishingData): OverviewGroup[] {
   ];
 }
 
+export interface GovernanceData { cases: Record<string, number>; overrides: Record<string, number>; customerSanctionsLast30Days: Record<string, number>; legal: Record<string, number> }
+export interface CommunicationsData { supportCases: Record<string, number>; supportAppeals: Record<string, number>; messagingPolicy: { newConversationsPerStaffPerHour: number; newConversationsPerBusinessPerHour: number } | null }
+export interface AccessData { staff: Record<string, number>; ownerDesignated: boolean; activity: Record<string, number> }
+
+export function governanceGroups(d: GovernanceData): OverviewGroup[] {
+  return [
+    { key: 'govCases', rows: rows(d.cases, [['open', 'open'], ['escalated', 'escalated'], ['underReview', 'underReview'], ['decided30', 'decidedLast30Days']]) },
+    { key: 'govOverrides', rows: rows(d.overrides, [['requested', 'requested'], ['approved', 'approved'], ['executed30', 'executedLast30Days']]) },
+    { key: 'sanctions', rows: rows(d.customerSanctionsLast30Days, [['warning', 'warning'], ['limit', 'limit'], ['suspend', 'suspend'], ['ban', 'ban'], ['lift', 'lift']]), href: '/platform/customers', hrefLabelKey: 'customers' },
+    { key: 'legalDocs', rows: rows(d.legal, [['documents', 'documents']]), href: '/platform/legal', hrefLabelKey: 'legalAdmin' },
+  ];
+}
+
+export function communicationsGroups(d: CommunicationsData): OverviewGroup[] {
+  const groups: OverviewGroup[] = [
+    { key: 'supportCases', rows: rows(d.supportCases, [['open', 'open'], ['triaged', 'triaged'], ['escalated', 'escalated'], ['resolved30', 'resolvedLast30Days']]) },
+    { key: 'supportAppeals', rows: rows(d.supportAppeals, [['submitted', 'submitted'], ['reviewRequired', 'reviewRequired']]) },
+  ];
+  if (d.messagingPolicy) groups.push({ key: 'messagingLimits', rows: [{ key: 'perStaff', value: d.messagingPolicy.newConversationsPerStaffPerHour }, { key: 'perBusiness', value: d.messagingPolicy.newConversationsPerBusinessPerHour }] });
+  return groups;
+}
+
+export function accessGroups(d: AccessData): OverviewGroup[] {
+  return [
+    { key: 'staff', rows: rows(d.staff, [['admins', 'admin'], ['supportStaff', 'support'], ['billingStaff', 'billing'], ['inactiveStaff', 'suspended']]) },
+    { key: 'activity', rows: rows(d.activity, [['audit24', 'auditEventsLast24Hours'], ['audit7', 'auditEventsLast7Days'], ['staffActions7', 'staffActionsLast7Days']]), href: '/platform/audit-log', hrefLabelKey: 'auditLog' },
+  ];
+}
+
 export function commercialGroups(d: CommercialData): OverviewGroup[] {
   return [
     { key: 'plans', rows: rows(d.plans, [['active', 'active'], ['inactive', 'inactive']]), href: '/platform/billing/plans', hrefLabelKey: 'billing' },
@@ -60,7 +89,7 @@ export async function loadOverview<T>(path: string): Promise<T | null> {
   }
 }
 
-export async function OverviewPage({ titleKey, groups, children }: { titleKey: 'loyalty' | 'publishing' | 'commercial'; groups: OverviewGroup[] | null; children?: React.ReactNode }) {
+export async function OverviewPage({ titleKey, groups, children }: { titleKey: 'loyalty' | 'publishing' | 'commercial' | 'enforcement' | 'communications' | 'access'; groups: OverviewGroup[] | null; children?: React.ReactNode }) {
   const [tw, t, tn, tc] = await Promise.all([
     getTranslations('platform.console.workspaces'), getTranslations('platform.console.overview'), getTranslations('platform.nav'), getTranslations('platform.console.cc'),
   ]);
@@ -106,5 +135,12 @@ export async function ControlsCard({ controls }: { controls: LoyaltyData['contro
         ))}
       </CardContent>
     </Card>
+  );
+}
+
+export async function OwnerCard({ designated }: { designated: boolean }) {
+  const t = await getTranslations('platform.console.overview');
+  return (
+    <Card data-testid="owner-designation"><CardContent className="pt-4 text-sm"><Badge variant={designated ? 'success' : 'warning'}>{designated ? t('ownerDesignated') : t('ownerNotDesignated')}</Badge></CardContent></Card>
   );
 }

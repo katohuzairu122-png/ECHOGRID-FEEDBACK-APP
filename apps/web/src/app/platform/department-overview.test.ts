@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 import { describe, expect, it } from 'vitest';
-import { commercialGroups, loyaltyGroups, publishingGroups } from './department-overview';
+import { accessGroups, commercialGroups, communicationsGroups, governanceGroups, loyaltyGroups, publishingGroups } from './department-overview';
 
 describe('department overview groups (PCC-07/08/09)', () => {
   it('maps loyalty and B2B figures straight from the API fields, defaulting only an absent field to 0', () => {
@@ -24,5 +24,16 @@ describe('department overview groups (PCC-07/08/09)', () => {
     expect(g.map((x) => x.key)).toEqual(['plans', 'subscriptions']);
     expect(g[1]!.rows.map((r) => r.key)).toEqual(['active', 'trialing', 'attention', 'canceled', 'canceling']);
     expect(JSON.stringify(g)).not.toMatch(/revenue|mrr|cents/i);
+  });
+  it('maps governance, communications and access figures, and omits messaging limits when no policy exists', () => {
+    const g = governanceGroups({ cases: { open: 2, escalated: 1, underReview: 0, decidedLast30Days: 5 }, overrides: { requested: 1 }, customerSanctionsLast30Days: { warning: 3, ban: 1 }, legal: { documents: 4 } });
+    expect(g.find((x) => x.key === 'sanctions')!.rows.map((r) => r.value)).toEqual([3, 0, 0, 1, 0]);
+    const noPolicy = communicationsGroups({ supportCases: { open: 1 }, supportAppeals: {}, messagingPolicy: null });
+    expect(noPolicy.map((x) => x.key)).toEqual(['supportCases', 'supportAppeals']);
+    const withPolicy = communicationsGroups({ supportCases: {}, supportAppeals: {}, messagingPolicy: { newConversationsPerStaffPerHour: 20, newConversationsPerBusinessPerHour: 50 } });
+    expect(withPolicy.at(-1)!.rows).toEqual([{ key: 'perStaff', value: 20 }, { key: 'perBusiness', value: 50 }]);
+    const a = accessGroups({ staff: { admin: 2, support: 1, billing: 1, suspended: 0 }, ownerDesignated: true, activity: { auditEventsLast24Hours: 9 } });
+    expect(a[0]!.rows.map((r) => r.key)).toEqual(['admins', 'supportStaff', 'billingStaff', 'inactiveStaff']);
+    expect(JSON.stringify([g, a])).not.toMatch(/complaint|email|name/i);
   });
 });
