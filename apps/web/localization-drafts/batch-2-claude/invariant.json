@@ -235,5 +235,9 @@
  },
  "platform.console.overview.supportStaff": {
   "de": "Support"
+ },
+ "platform.console.staff.status": {
+  "de": "Status",
+  "id": "Status"
  }
 }
