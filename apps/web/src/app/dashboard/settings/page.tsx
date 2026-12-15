@@ -58,7 +58,7 @@ export default async function BusinessSettingsPage() {
           <CardDescription>{t('generalDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <SettingsForm business={business} categories={categories} />
+          <SettingsForm business={business} {...(categories === undefined ? {} : { categories })} />
         </CardContent>
       </Card>
       </section>
