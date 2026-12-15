@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import esFeedback from '../../../../messages/es/feedback.json';
 import esLegal from '../../../../messages/es/legal.json';
+import esLoyalty from '../../../../messages/es/loyalty.json';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl } from '@/test-utils';
 import { FeedbackForm } from './feedback-form';
@@ -41,7 +42,7 @@ describe('FeedbackForm', () => {
     renderWithIntl(<FeedbackForm token="tok123" branchName="Downtown" businessName="Echo Grid" submissionKey={crypto.randomUUID()} />);
 
     await user.click(screen.getByRole('radio', { name: 'Other' }));
-    await user.click(screen.getByRole('radio', { name: '5 stars' }));
+    await user.click(screen.getByRole('radio', { name: '5 of 5' }));
     await user.type(screen.getByLabelText('Comments (optional)'), 'Loved it');
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
@@ -61,7 +62,7 @@ describe('FeedbackForm', () => {
     renderWithIntl(<FeedbackForm token="tok123" branchName="Downtown" businessName="Echo Grid" submissionKey={crypto.randomUUID()} />);
 
     await user.click(screen.getByRole('radio', { name: 'Compliment' }));
-    await user.click(screen.getByRole('radio', { name: '5 stars' }));
+    await user.click(screen.getByRole('radio', { name: '5 of 5' }));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(await screen.findByText('What made this great?')).toBeInTheDocument();
@@ -84,7 +85,7 @@ describe('FeedbackForm', () => {
     renderWithIntl(<FeedbackForm token="tok123" branchName="Downtown" businessName="Echo Grid" submissionKey={crypto.randomUUID()} />);
 
     await user.click(screen.getByRole('radio', { name: 'Suggestion' }));
-    await user.click(screen.getByRole('radio', { name: '4 stars' }));
+    await user.click(screen.getByRole('radio', { name: '4 of 5' }));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'Submit feedback' })).toBeInTheDocument());
@@ -103,7 +104,7 @@ describe('FeedbackForm', () => {
     renderWithIntl(<FeedbackForm token="tok123" branchName="Downtown" businessName="Echo Grid" submissionKey={crypto.randomUUID()} />);
 
     await user.click(screen.getByRole('radio', { name: 'Compliment' }));
-    await user.click(screen.getByRole('radio', { name: '5 stars' }));
+    await user.click(screen.getByRole('radio', { name: '5 of 5' }));
     await user.click(screen.getByRole('button', { name: 'Continue' }));
     await user.click(await screen.findByRole('button', { name: 'Submit feedback' }));
 
@@ -133,7 +134,7 @@ describe('FeedbackForm', () => {
     }
     expect(screen.getByLabelText('Comments (optional)')).not.toBeRequired();
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('radio', { name: '5 stars' }));
+    await user.click(screen.getByRole('radio', { name: '5 of 5' }));
     expect(form.checkValidity()).toBe(true); // rating alone is enough
     expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
   });
@@ -157,7 +158,7 @@ describe('FeedbackForm', () => {
     const user = userEvent.setup();
     vi.mocked(generateFollowUpQuestionAction).mockResolvedValue({ ready: true, rating: 5 });
     render(
-      <NextIntlClientProvider locale="es" messages={{ feedback: esFeedback, legal: esLegal }} timeZone="UTC">
+      <NextIntlClientProvider locale="es" messages={{ feedback: esFeedback, legal: esLegal, loyalty: esLoyalty }} timeZone="UTC">
         <FeedbackForm token="tok123" branchName="Downtown" businessName="Fixture" submissionKey={crypto.randomUUID()} feedbackForm={{
           formId: 'form-fixture', versionId: 'v1', version: 1, name: 'Fixture',
           questions: [
@@ -167,6 +168,9 @@ describe('FeedbackForm', () => {
         }} />
       </NextIntlClientProvider>,
     );
+    expect(screen.getByRole('radiogroup', { name: esFeedback.formBuilder.types.rating })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: '5 de 5' })).toHaveValue('5');
+    expect(screen.getByText(esLoyalty.customer.businessDashboard.programme.poweredBy)).toBeInTheDocument();
     const rating = document.querySelector<HTMLInputElement>('input[name="rating"][value="5"]');
     expect(rating).not.toBeNull();
     await user.click(rating!);
