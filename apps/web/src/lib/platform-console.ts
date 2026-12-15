@@ -27,6 +27,7 @@ export interface PlatformWorkspace {
 const ALL: readonly PlatformRole[] = ['support', 'billing', 'admin'];
 const SUPPORT_UP: readonly PlatformRole[] = ['support', 'admin'];
 const ADMIN: readonly PlatformRole[] = ['admin'];
+const BILLING_UP: readonly PlatformRole[] = ['billing', 'admin'];
 
 export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
   commandCentre: [{ href: '/platform', label: 'brand', icon: 'shield', roles: ALL, status: 'limited' }],
@@ -38,9 +39,16 @@ export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
   network: [
     { href: '/platform/business-network', label: 'businessNetwork', icon: 'users', roles: SUPPORT_UP, status: 'available' },
     { href: '/platform/tentaship', label: 'console:shuffle', icon: 'chart', roles: ADMIN, status: 'limited' },
+    { href: '/platform/loyalty', label: 'console:loyalty', icon: 'chart', roles: ALL, status: 'limited' },
   ],
-  publishing: [{ href: '/platform/network-moderation', label: 'networkModeration', icon: 'shield', roles: ADMIN, status: 'available' }],
-  commercial: [{ href: '/platform/billing', label: 'billing', icon: 'settings', roles: ALL, status: 'available' }],
+  publishing: [
+    { href: '/platform/network-moderation', label: 'networkModeration', icon: 'shield', roles: ADMIN, status: 'available' },
+    { href: '/platform/publishing', label: 'console:publishing', icon: 'chart', roles: ADMIN, status: 'limited' },
+  ],
+  commercial: [
+    { href: '/platform/billing', label: 'billing', icon: 'settings', roles: ALL, status: 'available' },
+    { href: '/platform/commercial', label: 'console:commercial', icon: 'chart', roles: BILLING_UP, status: 'limited' },
+  ],
   governance: [{ href: '/platform/legal', label: 'legalAdmin', icon: 'shield', roles: ADMIN, status: 'limited' }],
   communications: [{ href: '/platform/support', label: 'console:support', icon: 'chat', roles: ADMIN, status: 'limited', enabledWhen: 'GOV_ENG_SUPPORT_WEB_ENABLED' }],
   access: [{ href: '/platform/audit-log', label: 'auditLog', icon: 'chart', roles: ALL, status: 'limited' }],

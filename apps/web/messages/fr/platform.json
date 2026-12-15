@@ -409,7 +409,10 @@
       "configuration": "Configuration de la plateforme"
     },
     "workspaces": {
-      "support": "Dossiers d'assistance"
+      "support": "Dossiers d'assistance",
+      "loyalty": "Fidélité et B2B",
+      "publishing": "Aperçu publication et médias",
+      "commercial": "Aperçu commercial"
     },
     "status": {
       "available": "Disponible",
@@ -450,6 +453,47 @@
       "subscription": "Abonnement",
       "livePosts": "Publications publiées",
       "none": "Aucun"
+    },
+    "overview": {
+      "note": "Chiffres en direct issus des enregistrements de la plateforme. Les actions s'ouvrent dans les espaces liés.",
+      "controls": "Contrôles des fonctionnalités",
+      "on": "Activé",
+      "off": "Désactivé",
+      "pointAccounts": "Comptes de points communautaires",
+      "pointRules": "Règles de points communautaires",
+      "pointFlow": "Points des 30 derniers jours",
+      "b2bParticipations": "Participations B2B",
+      "b2bPartnerships": "Partenariats B2B",
+      "b2bOpen": "Éléments B2B ouverts",
+      "networkPosts": "Publications du réseau",
+      "customerPosts": "Publications des clients",
+      "customerMedia": "Médias des clients",
+      "reports": "Signalements ouverts",
+      "delegations": "Délégations de publication",
+      "plans": "Forfaits",
+      "subscriptions": "Abonnements",
+      "byPlan": "Abonnements par forfait",
+      "active": "Actifs",
+      "suspended": "Suspendus",
+      "draftPaused": "Brouillon ou en pause",
+      "issued": "Attribués",
+      "redeemed": "Utilisés",
+      "adjustments": "Ajustements",
+      "inquiries": "Demandes ouvertes",
+      "abuse": "Signalements d'abus",
+      "published": "Publiés",
+      "awaiting": "En attente de revue",
+      "pending": "En attente",
+      "removed": "Retirés",
+      "approved": "Approuvés",
+      "community": "Contenu communautaire",
+      "businessPosts": "Publications des entreprises",
+      "inactive": "Inactifs",
+      "trialing": "En essai",
+      "attention": "À surveiller",
+      "canceled": "Annulés",
+      "canceling": "Se terminent à l'échéance",
+      "drops": "Tentaship Drops"
     }
   }
 }

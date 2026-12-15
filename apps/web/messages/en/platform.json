@@ -409,7 +409,10 @@
       "configuration": "Platform Configuration"
     },
     "workspaces": {
-      "support": "Support cases"
+      "support": "Support cases",
+      "loyalty": "Loyalty and B2B",
+      "publishing": "Publishing and media overview",
+      "commercial": "Commercial overview"
     },
     "status": {
       "available": "Available",
@@ -450,6 +453,47 @@
       "subscription": "Subscription",
       "livePosts": "Published posts",
       "none": "None"
+    },
+    "overview": {
+      "note": "Live counts from platform records. Actions open in the linked workspaces.",
+      "controls": "Feature controls",
+      "on": "Enabled",
+      "off": "Disabled",
+      "pointAccounts": "Community point accounts",
+      "pointRules": "Community point rules",
+      "pointFlow": "Points in the last 30 days",
+      "b2bParticipations": "B2B participations",
+      "b2bPartnerships": "B2B partnerships",
+      "b2bOpen": "B2B open items",
+      "networkPosts": "Network posts",
+      "customerPosts": "Customer posts",
+      "customerMedia": "Customer media",
+      "reports": "Open reports",
+      "delegations": "Publishing delegations",
+      "plans": "Plans",
+      "subscriptions": "Subscriptions",
+      "byPlan": "Subscriptions by plan",
+      "active": "Active",
+      "suspended": "Suspended",
+      "draftPaused": "Draft or paused",
+      "issued": "Issued",
+      "redeemed": "Redeemed",
+      "adjustments": "Adjustments",
+      "inquiries": "Open inquiries",
+      "abuse": "Abuse reports",
+      "published": "Published",
+      "awaiting": "Awaiting review",
+      "pending": "Pending",
+      "removed": "Removed",
+      "approved": "Approved",
+      "community": "Community content",
+      "businessPosts": "Business posts",
+      "inactive": "Inactive",
+      "trialing": "Trialing",
+      "attention": "Needs attention",
+      "canceled": "Canceled",
+      "canceling": "Ending at period end",
+      "drops": "Tentaship Drops"
     }
   }
 }

@@ -10,7 +10,11 @@ describe('platform console department registry (PCC-02/03)', () => {
   it('mirrors, never widens, the existing role visibility', () => {
     const labels = (role: 'support' | 'billing' | 'admin') => DEPARTMENT_IDS.flatMap((d) => workspacesFor(d, role).map((w) => w.href));
     expect(labels('billing')).not.toContain('/platform/customers');
-    expect(labels('billing')).toEqual(['/platform', '/platform/businesses', '/platform/billing', '/platform/audit-log']);
+    expect(labels('billing')).toEqual(['/platform', '/platform/businesses', '/platform/loyalty', '/platform/billing', '/platform/commercial', '/platform/audit-log']);
+    expect(labels('billing')).not.toContain('/platform/publishing');
+    expect(labels('support')).not.toContain('/platform/commercial');
+    expect(labels('support')).not.toContain('/platform/publishing');
+    expect(labels('admin')).toEqual(expect.arrayContaining(['/platform/loyalty', '/platform/publishing', '/platform/commercial']));
     expect(labels('support')).not.toContain('/platform/network-moderation');
     expect(labels('support')).toContain('/platform/business-network');
     expect(labels('admin')).toContain('/platform/legal');
@@ -24,6 +28,9 @@ describe('platform console department registry (PCC-02/03)', () => {
     expect(departmentOf('/platform/customers/abc')).toBe('participants');
     expect(departmentOf('/platform/network-moderation/appeals')).toBe('publishing');
     expect(departmentOf('/platform')).toBe('commandCentre');
+    expect(departmentOf('/platform/loyalty')).toBe('network');
+    expect(departmentOf('/platform/publishing')).toBe('publishing');
+    expect(departmentOf('/platform/commercial')).toBe('commercial');
     expect(departmentOf('/platform/unknown')).toBeNull();
     expect(isDepartmentId('network')).toBe(true);
     expect(isDepartmentId('nope')).toBe(false);

@@ -409,7 +409,10 @@
       "configuration": "Configuración de la plataforma"
     },
     "workspaces": {
-      "support": "Casos de soporte"
+      "support": "Casos de soporte",
+      "loyalty": "Fidelidad y B2B",
+      "publishing": "Resumen de publicación y medios",
+      "commercial": "Resumen comercial"
     },
     "status": {
       "available": "Disponible",
@@ -450,6 +453,47 @@
       "subscription": "Suscripción",
       "livePosts": "Publicaciones publicadas",
       "none": "Ninguna"
+    },
+    "overview": {
+      "note": "Cifras en vivo de los registros de la plataforma. Las acciones se abren en los espacios vinculados.",
+      "controls": "Controles de funciones",
+      "on": "Activado",
+      "off": "Desactivado",
+      "pointAccounts": "Cuentas de puntos comunitarios",
+      "pointRules": "Reglas de puntos comunitarios",
+      "pointFlow": "Puntos de los últimos 30 días",
+      "b2bParticipations": "Participaciones B2B",
+      "b2bPartnerships": "Alianzas B2B",
+      "b2bOpen": "Elementos B2B abiertos",
+      "networkPosts": "Publicaciones de la red",
+      "customerPosts": "Publicaciones de clientes",
+      "customerMedia": "Medios de clientes",
+      "reports": "Informes abiertos",
+      "delegations": "Delegaciones de publicación",
+      "plans": "Planes",
+      "subscriptions": "Suscripciones",
+      "byPlan": "Suscripciones por plan",
+      "active": "Activos",
+      "suspended": "Suspendidos",
+      "draftPaused": "Borrador o en pausa",
+      "issued": "Emitidos",
+      "redeemed": "Canjeados",
+      "adjustments": "Ajustes",
+      "inquiries": "Consultas abiertas",
+      "abuse": "Informes de abuso",
+      "published": "Publicados",
+      "awaiting": "Pendientes de revisión",
+      "pending": "Pendientes",
+      "removed": "Eliminados",
+      "approved": "Aprobados",
+      "community": "Contenido comunitario",
+      "businessPosts": "Publicaciones de negocios",
+      "inactive": "Inactivos",
+      "trialing": "En prueba",
+      "attention": "Requieren atención",
+      "canceled": "Cancelados",
+      "canceling": "Terminan al final del periodo",
+      "drops": "Tentaship Drops"
     }
   }
 }

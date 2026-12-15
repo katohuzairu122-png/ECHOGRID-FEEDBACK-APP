@@ -409,7 +409,10 @@
       "configuration": "إعدادات المنصة"
     },
     "workspaces": {
-      "support": "حالات الدعم"
+      "support": "حالات الدعم",
+      "loyalty": "الولاء وB2B",
+      "publishing": "نظرة عامة على النشر والوسائط",
+      "commercial": "نظرة عامة تجارية"
     },
     "status": {
       "available": "متاح",
@@ -450,6 +453,47 @@
       "subscription": "الاشتراك",
       "livePosts": "المنشورات المنشورة",
       "none": "لا يوجد"
+    },
+    "overview": {
+      "note": "أرقام مباشرة من سجلات المنصة. تُفتح الإجراءات في مساحات العمل المرتبطة.",
+      "controls": "عناصر التحكم في الميزات",
+      "on": "مفعّل",
+      "off": "معطّل",
+      "pointAccounts": "حسابات نقاط المجتمع",
+      "pointRules": "قواعد نقاط المجتمع",
+      "pointFlow": "النقاط خلال آخر 30 يومًا",
+      "b2bParticipations": "مشاركات B2B",
+      "b2bPartnerships": "شراكات B2B",
+      "b2bOpen": "عناصر B2B المفتوحة",
+      "networkPosts": "منشورات الشبكة",
+      "customerPosts": "منشورات العملاء",
+      "customerMedia": "وسائط العملاء",
+      "reports": "البلاغات المفتوحة",
+      "delegations": "تفويضات النشر",
+      "plans": "الخطط",
+      "subscriptions": "الاشتراكات",
+      "byPlan": "الاشتراكات حسب الخطة",
+      "active": "نشط",
+      "suspended": "موقوف",
+      "draftPaused": "مسودة أو متوقفة",
+      "issued": "الممنوحة",
+      "redeemed": "المستبدلة",
+      "adjustments": "التعديلات",
+      "inquiries": "الاستفسارات المفتوحة",
+      "abuse": "بلاغات إساءة",
+      "published": "منشور",
+      "awaiting": "بانتظار المراجعة",
+      "pending": "قيد الانتظار",
+      "removed": "محذوف",
+      "approved": "موافق عليه",
+      "community": "محتوى المجتمع",
+      "businessPosts": "منشورات الأعمال",
+      "inactive": "غير نشط",
+      "trialing": "في الفترة التجريبية",
+      "attention": "تحتاج إلى انتباه",
+      "canceled": "ملغاة",
+      "canceling": "تنتهي في نهاية الفترة",
+      "drops": "Tentaship Drops"
     }
   }
 }
