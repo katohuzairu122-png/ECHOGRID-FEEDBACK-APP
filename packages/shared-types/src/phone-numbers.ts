@@ -61,7 +61,7 @@ export type PhoneParseResult =
   | { ok: false; reason: 'empty' | 'needsCountry' | 'unknownCountryCode' | 'tooShort' | 'tooLong' | 'invalidCharacters' };
 
 function digitsOnly(value: string): string | null {
-  const stripped = value.replace(/[\s().\- ‎‏‪-‮]/g, '');
+  const stripped = value.replace(/[\s().\-\u00A0\u200E\u200F\u202A-\u202E]/g, '');
   return /^\+?\d*$/.test(stripped) ? stripped : null;
 }
 
