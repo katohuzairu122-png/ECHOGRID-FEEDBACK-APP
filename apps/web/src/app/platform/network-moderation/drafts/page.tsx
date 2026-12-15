@@ -59,7 +59,7 @@ export default async function SavedDraftsPage({
     }
   }
 
-  const t = await getTranslations('platform.communityModeration');
+  const [t, pagination] = await Promise.all([getTranslations('platform.communityModeration'), getTranslations('b2b.moderation')]);
   return (
     <section className="space-y-5">
       <Link className="underline" href={moderationPath}>
@@ -112,7 +112,7 @@ export default async function SavedDraftsPage({
               )}
               {page.nextCursor && (
                 <Link className="underline" href={draftPageHref(page.nextCursor, selected?.handle)}>
-                  Next page
+                  {pagination('nextPage')}
                 </Link>
               )}
             </nav>

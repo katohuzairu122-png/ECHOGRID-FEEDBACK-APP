@@ -1,5 +1,10 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render as renderRaw, screen } from '@testing-library/react';
+import { renderWithIntl as render } from '@/test-utils';
+import { NextIntlClientProvider } from 'next-intl';
+import arCommon from '../../../../../messages/ar/common.json';
+import arLoyalty from '../../../../../messages/ar/loyalty.json';
+import arPlatform from '../../../../../messages/ar/platform.json';
 import userEvent from '@testing-library/user-event';
 
 const action = vi.hoisted(() => ({ publish: vi.fn(), manage: vi.fn() }));
@@ -15,6 +20,16 @@ const item = (over: Partial<PublicationItem> = {}): PublicationItem => ({
 
 describe('official publishing workspace (MEDIA-01F)', () => {
   beforeEach(() => { action.publish.mockReset(); action.manage.mockReset(); });
+
+  it('renders Arabic publisher controls without expanding content-language permissions', () => {
+    renderRaw(<NextIntlClientProvider locale="ar" timeZone="UTC" messages={{ common: arCommon, loyalty: arLoyalty, platform: arPlatform }}><PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="ar" capabilities={{ canPublish: false, directEnabled: true }} /></NextIntlClientProvider>);
+    expect(screen.getByRole('heading', { name: arLoyalty.richEditor.createPost })).toBeVisible();
+    expect(screen.getByRole('button', { name: arPlatform.legalAdmin.saveDraft })).toBeVisible();
+    const select = screen.getByLabelText(arCommon.language.label) as HTMLSelectElement;
+    expect(Array.from(select.options, option => option.value)).toEqual(['en', 'fr', 'es', 'ar']);
+    expect(select).toHaveValue('ar');
+    expect(screen.queryByRole('button', { name: 'Publish' })).toBeNull();
+  });
 
   it('shows the identity, counters, live preview and detected hashtags and mentions while typing', async () => {
     render(<PublishingWorkspace items={[]} tab="all" initial={undefined} unavailable={false} defaultLocale="en" capabilities={{ canPublish: true, directEnabled: true }} />);
