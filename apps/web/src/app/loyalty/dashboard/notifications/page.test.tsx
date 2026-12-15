@@ -18,7 +18,7 @@ vi.mock('next-intl/server', async () => {
   const ar = (await import('../../../../../messages/ar/loyalty.json')).default;
   return {
     getTranslations: async (ns: string) => create({ locale: locale.current, messages: { loyalty: locale.current === 'ar' ? ar : en }, namespace: ns } as never),
-    getFormatter: async () => ({ dateTime: (d: Date) => d.toISOString().slice(0, 16) }),
+    getFormatter: async () => ({ dateTime: (d: Date) => d.toISOString().slice(0, 16), number: (n: number) => new Intl.NumberFormat(locale.current).format(n) }),
   };
 });
 

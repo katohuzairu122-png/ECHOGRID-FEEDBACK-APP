@@ -7,6 +7,8 @@ import { moderationPath } from './moderation';
 import NetworkModerationPage from './page';
 import { ModerationWorkspace } from './workspace';
 
+import { moderationClientIntl } from './test-locale';
+
 const mocks = vi.hoisted(() => ({
   locale: 'en',
   api: vi.fn(),
@@ -19,6 +21,10 @@ const mocks = vi.hoisted(() => ({
   notFound: vi.fn(() => {
     throw Error('NOT_FOUND');
   }),
+}));
+vi.mock('next-intl', async (importOriginal) => ({
+  ...await importOriginal<typeof import('next-intl')>(),
+  useTranslations: (namespace: Parameters<ReturnType<typeof moderationClientIntl>['useTranslations']>[0]) => moderationClientIntl(() => mocks.locale).useTranslations(namespace),
 }));
 vi.mock('next-intl/server', async () => (await import('./test-locale')).moderationIntl(() => mocks.locale));
 vi.mock('@/lib/api-client', async () => ({
@@ -56,6 +62,7 @@ function form(fields: Record<string, string>) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.locale = 'en';
   mocks.user.mockResolvedValue(admin);
   mocks.api.mockReset();
 });
@@ -110,7 +117,7 @@ describe('moderation server boundary', () => {
         'href',
         moderationPath + '/drafts',
       );
-      fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
       expect(mocks.refresh).toHaveBeenCalledOnce();
       expect(mocks.api).toHaveBeenCalledExactlyOnceWith(moderationPath + '/queue', {
         cache: 'no-store',
@@ -142,7 +149,7 @@ describe('moderation server boundary', () => {
     mocks.api.mockResolvedValueOnce([]);
     render(await NetworkModerationPage());
     expect(screen.getByText('No revisions are awaiting review.')).toBeVisible();
-    expect(screen.queryByRole('button', { name: 'Retry loading' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Create draft' })).toBeEnabled();
   });
 
@@ -276,6 +283,14 @@ describe('moderation server boundary', () => {
 });
 
 describe('moderation workspace', () => {
+  it('localizes rejection reason labels without changing submitted reason codes', () => {
+    mocks.locale = 'ar';
+    render(<ModerationWorkspace labels={labels} queue={[pendingRevision]} />);
+    const reason = moderationClientIntl(() => 'ar').useTranslations('businessCommunity.posts.reasons');
+    expect(screen.getAllByRole('option', { name: reason('unsafe_link') })[0]).toHaveValue('unsafe_link');
+    expect(screen.getByLabelText(moderationClientIntl(() => 'ar').useTranslations('platform.communityModeration')('postHandle'))).toHaveAttribute('name', 'target');
+    expect(mocks.api).not.toHaveBeenCalled();
+  });
   it('presents the queue, visible progress, labels, and keyboard access without activating proposed links', async () => {
     render(<ModerationWorkspace labels={labels} queue={[pendingRevision]} />);
     expect(screen.getByRole('heading', { name: 'Pending approval' })).toBeVisible();

@@ -4,6 +4,8 @@ import { ApiError } from '@/lib/api-error';
 import LoadingSavedDrafts from './loading';
 import SavedDraftsPage from './page';
 
+import { moderationClientIntl } from '../test-locale';
+
 const mocks = vi.hoisted(() => ({
   locale: 'en',
   api: vi.fn(),
@@ -13,6 +15,10 @@ const mocks = vi.hoisted(() => ({
   notFound: vi.fn(() => {
     throw new Error('NOT_FOUND');
   }),
+}));
+vi.mock('next-intl', async (importOriginal) => ({
+  ...await importOriginal<typeof import('next-intl')>(),
+  useTranslations: (namespace: Parameters<ReturnType<typeof moderationClientIntl>['useTranslations']>[0]) => moderationClientIntl(() => mocks.locale).useTranslations(namespace),
 }));
 vi.mock('next-intl/server', async () => (await import('../test-locale')).moderationIntl(() => mocks.locale));
 vi.mock('@/lib/api-client', async () => ({
@@ -121,7 +127,7 @@ describe('saved drafts workspace', () => {
   it('retries a temporary listing failure without saving or submitting', async () => {
     mocks.api.mockRejectedValue(new ApiError('private list detail', 503));
     render(await page({ cursor: 'position', draft: handle }));
-    fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
     expect(mocks.refresh).toHaveBeenCalledOnce();
     expect(mocks.api).toHaveBeenCalledExactlyOnceWith(path + '?cursor=position', {
       cache: 'no-store',
@@ -136,7 +142,7 @@ describe('saved drafts workspace', () => {
       .mockRejectedValueOnce(new Error('private upstream detail'));
     render(await page({ cursor: 'position', draft: handle }));
     expect(screen.getByText('Saved preview')).toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
     expect(mocks.refresh).toHaveBeenCalledOnce();
     expect(mocks.action).not.toHaveBeenCalled();
     expect(screen.queryByLabelText('Post text')).not.toBeInTheDocument();
@@ -150,7 +156,7 @@ describe('saved drafts workspace', () => {
         .mockResolvedValueOnce(listing)
         .mockRejectedValueOnce(new ApiError('private', status));
       render(await page({ draft: handle }));
-      expect(screen.queryByRole('button', { name: 'Retry loading' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
     },
   );
 
@@ -163,7 +169,7 @@ describe('saved drafts workspace', () => {
   it('does not retry a repeated cursor or swallow a redirect', async () => {
     render(await page({ cursor: ['one', 'two'] }));
     expect(mocks.api).not.toHaveBeenCalled();
-    expect(screen.queryByRole('button', { name: 'Retry loading' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Retry' })).not.toBeInTheDocument();
     const error = Object.assign(new Error('NEXT_REDIRECT'), {
       digest: 'NEXT_REDIRECT;replace;/login;307;',
     });

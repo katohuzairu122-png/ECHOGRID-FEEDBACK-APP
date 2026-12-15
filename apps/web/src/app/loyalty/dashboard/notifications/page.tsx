@@ -29,7 +29,7 @@ export default async function RewardNotificationsPage({ searchParams }: { search
                 item={item}
                 action={openRewardNotificationAction}
                 title={t(`kinds.${item.kind}`)}
-                points={item.points ? t('points', { points: item.points }) : null}
+                points={item.points ? t('points', { points: format.number(item.points) }) : null}
                 unreadLabel={t('unread')}
                 when={format.dateTime(new Date(item.occurredAt), 'shortDateTime')}
               />
