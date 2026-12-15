@@ -53,7 +53,7 @@ export default async function BusinessProfilePage() {
         </CardHeader>
         <CardContent>
           {canEdit ? (
-            <SettingsForm business={business} categories={categories} />
+            <SettingsForm business={business} {...(categories === undefined ? {} : { categories })} />
           ) : (
             <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div><dt className="text-neutral-500">{t('name')}</dt><dd>{business.name}</dd></div>
