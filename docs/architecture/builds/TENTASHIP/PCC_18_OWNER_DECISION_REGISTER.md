@@ -11,8 +11,8 @@ Naming note: the PR titled PCC-18 (customer history integrity, migration 0175) i
 | ID | Subject | State | Blocks |
 |---|---|---|---|
 | D-1 | PCC-05 access-management scope | CONDITIONALLY_APPROVED: option A (inside D3) approved by the Owner; B and C not approved | staff-account administration is under D-2 |
-| D-2 | Permission architecture | PROPOSED | PCC-18C |
-| D-3 | Runtime configuration authority | PROPOSED | PCC-18D |
+| D-2 | Permission architecture | APPROVED (Owner, 2026-12-15, option B as proposed in the directive) | implemented as PCC-18C, see below |
+| D-3 | Runtime configuration authority | CONDITIONALLY_APPROVED (Owner, 2026-12-15: the mechanism and the classes; no key has been named for runtime change) | PCC-18D built with an EMPTY write allow-list; the Owner must name keys before any runtime write exists |
 | D-4 | OPS-COR-01C publisher language | PROPOSED (official composer done) | business/customer composers |
 | D-5 | E-series follow-ups | PROPOSED, per item below | per item |
 
@@ -115,3 +115,10 @@ Acceptance tests: E-2 a route-by-route sweep asserting only PHONE_VERIFICATION_R
 1. Owner answers D-2, D-3 (and D-4, D-5 items) in the fields above.
 2. PCC-18C then PCC-18D, each starting with a migration that the Owner approves before any shared-database apply.
 3. Release instrument `TENTASHIP-PCC-FINAL-RELEASE-AUTHORIZATION.md` carries the final status.
+
+## Resolution record, 2026-12-15 (Owner: "Approve D-2 and D-3")
+
+- D-2 APPROVED as option B. Built as PCC-18C on branch `claude/pcc-18-governance`: migration 0176 (`platform_staff_grants`, append-only), catalogue `platform-permissions.ts` (eight named permissions over the three roles; the ten domains are labels), routes `/platform/staff` (directory, history, role, status, session revocation, grant, revoke grant). Rules enforced and tested: owner-only grants and role changes (re-resolved under row locks), no self change, owner protected, last-administrator guard, suspension open to administrators for non-admin staff only, immediate session revocation, reasons mandatory, audit of previous and new values. No existing route consumes a grant yet.
+- Deferred inside D-2 (not built, no authority to invent): staff invitation and activation by email (needs an email and acceptance flow and your decision on the acceptance policy); access expiry for roles (grants can expire; roles cannot); a web workspace for staff and configuration (PCC-18C3, PCC-18D2: the API is ready; strings need the 16-locale batch).
+- D-3 CONDITIONALLY_APPROVED. Built as PCC-18D: `config-registry.ts` classifies all 63 `*_ENABLED` controls the source reads (a drift test fails if a control is added without a class), `GET /platform/configuration` (admin, read-only state), `PUT /platform/configuration/:key` which refuses every change (`CONFIG_NOT_RUNTIME_WRITABLE`) and audits the attempt, because the allow-list is empty. To make any key writable the Owner names it; the persisted change history, approval and rollback tables will be added then, with their own migration.
+- Migration 0176 is additive. It has NOT been applied to any shared database.
