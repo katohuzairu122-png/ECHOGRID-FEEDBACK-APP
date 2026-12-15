@@ -28,8 +28,8 @@ describe('BRAND-01A presentation', () => {
     for (const file of ['common', 'cashier', 'dashboard', 'businessCommunity', 'b2b']) {
       expect(JSON.stringify(messages[file]), `${locale}/${file}`).not.toMatch(oldBrand);
     }
-    expect(messages.common.appName).toBe('Tentaship');
-    expect(String(messages.cashier.brand)).toContain('Tentaship');
+    expect(messages.common?.appName).toBe('Tentaship');
+    expect(String(messages.cashier?.brand)).toContain('Tentaship');
   });
 
   it('rebrands the install and offline copy without changing the installed app identity', () => {
