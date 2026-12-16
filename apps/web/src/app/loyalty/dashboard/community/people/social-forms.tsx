@@ -3,10 +3,10 @@
 import { useActionState, useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import {
   saveProfileAction, followAction, blockAction, createPostAction, likeAction, reshareAction, commentAction, reportAction,
-  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, replacePostImageAction, removePostImageAction, type SocialState,
+  markReadAction, markAllReadAction, setNotificationPreferenceAction, shareJourneyAction, deleteCommentAction, withdrawPostAction, editPostAction, replacePostImageAction, removePostImageAction, type SocialState,
 } from '@/lib/actions/community-social';
 import { POST_KINDS, REPORT_REASONS } from '@/lib/community-social-constants';
 import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
@@ -198,6 +198,36 @@ export function OwnPostImageControls({ handle, media }: { handle: string; media?
         <button className={styles.button} disabled={busy}>{copy('imageRemove')}</button><ErrorLine state={remove.state} />
       </form>}
     </section>
+  );
+}
+
+/** E-5: edit an own post while the server-stated window is open. The remaining time is informational; the server decides and a closed window is explained. */
+export function EditOwnPost({ handle, body, editableUntil }: { handle: string; body: string; editableUntil: string }) {
+  const t = useTranslations('loyalty.customer.community.social.mine');
+  const format = useFormatter();
+  const [open, setOpen] = useState(false);
+  const { run, pending, state } = useAct(editPostAction);
+  const until = new Date(editableUntil);
+  const [now] = useState(() => new Date());
+  const expired = until.getTime() <= now.getTime() || state.error === 'closed';
+  if (expired && !open && state.error !== 'closed') return null;
+  return (
+    <div>
+      {!open ? <button type="button" className={styles.button} onClick={() => setOpen(true)}>{t('edit')}</button> : null}
+      {open ? (
+        <form action={run} className={styles.stack}>
+          <Hidden values={{ handle }} />
+          <label htmlFor={`edit-${handle}`}>{t('editLabel')}</label>
+          <textarea id={`edit-${handle}`} name="body" defaultValue={body} maxLength={2000} required rows={4} className={styles.textarea} />
+          <p className={styles.muted} data-testid="edit-countdown">
+            {expired ? t('editClosed') : <>{t('editCloses')}: <time dateTime={editableUntil}>{format.dateTime(until, { dateStyle: 'medium', timeStyle: 'short' })}</time> ({format.relativeTime(until, now)})</>}
+          </p>
+          <button className={styles.button} disabled={pending || expired}>{t('editSave')}</button>
+          {state.ok ? <span role="status">{t('editSaved')}</span> : null}
+          <ErrorLine state={state} />
+        </form>
+      ) : null}
+    </div>
   );
 }
 

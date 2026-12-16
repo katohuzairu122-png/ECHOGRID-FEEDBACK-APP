@@ -20,7 +20,7 @@ export type NotificationPref = { kind: string; enabled: boolean; locked: boolean
 export type JourneyItem = { awardId: string; name: string; description: string | null; shared: boolean };
 export type CommentItem = { handle: string; authorName: string; body: string; mine: boolean; createdAt: string };
 export type ConnectionDto = { customerId: string; displayName: string | null };
-export type OwnPostItem = { handle: string; kind: string; state: string; body: string };
+export type OwnPostItem = { handle: string; kind: string; state: string; body: string; editableUntil: string | null };
 type Paged<T> = { items: T[]; nextCursor: string | null };
 const CURSOR = /^[A-Za-z0-9_-]{1,300}$/;
 /** A cursor from the address bar is passed on only when it has the shape the API issues. */
@@ -125,7 +125,8 @@ export const getOwnPosts = () => load('/community/posts/mine', (raw): OwnPostIte
     const handle = typeof p.handle === 'string' && /^[A-Za-z0-9_-]{22}$/.test(p.handle) ? p.handle : null;
     if (!handle) throw new Error('Invalid post');
     const body = typeof p.live_body === 'string' ? p.live_body : typeof p.latest_body === 'string' ? p.latest_body : '';
-    return { handle, kind: str(p.kind, 40), state: str(p.state, 20), body: str(body, 2000) };
+    const until = typeof p.editable_until === 'string' && !Number.isNaN(Date.parse(p.editable_until)) ? new Date(p.editable_until).toISOString() : null;
+    return { handle, kind: str(p.kind, 40), state: str(p.state, 20), body: str(body, 2000), editableUntil: until };
   });
 });
 

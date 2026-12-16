@@ -1149,7 +1149,8 @@
             "unavailable": "出了点问题，请重试。",
             "off": "目前无法使用此功能。",
             "rate": "尝试次数过多，请稍等片刻。",
-            "verify": "请先验证手机号码。"
+            "verify": "请先验证手机号码。",
+            "closed": "此帖子 24 小时的编辑期限已结束。"
           },
           "compose": {
             "title": "撰写帖子",
@@ -1271,7 +1272,13 @@
               "published": "已发布",
               "rejected": "未通过",
               "removed": "已移除"
-            }
+            },
+            "edit": "编辑",
+            "editLabel": "你的帖子",
+            "editSave": "保存更改",
+            "editCloses": "你可以编辑至",
+            "editClosed": "24 小时编辑期限已结束。",
+            "editSaved": "你的编辑已保存。"
           },
           "comments": {
             "title": "评论",

@@ -99,6 +99,13 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer posts and feed composition 
     // Just inside the window still works.
     await admin.query("update community_customer_posts set published_at = now() - interval '23 hours 59 minutes' where handle = $1", [handle]);
     await expect(posts.edit(c.author, handle, { body: `e4 ${tag}` })).resolves.toMatchObject({ handle });
+    // The boundary: a few seconds inside is allowed, a few seconds outside is refused.
+    await admin.query("update community_customer_posts set published_at = now() - interval '24 hours' + interval '30 seconds' where handle = $1", [handle]);
+    await expect(posts.edit(c.author, handle, { body: `e5 ${tag}` })).resolves.toMatchObject({ handle });
+    await admin.query("update community_customer_posts set published_at = now() - interval '24 hours' - interval '2 seconds' where handle = $1", [handle]);
+    await expect(posts.edit(c.author, handle, { body: `e6 ${tag}` })).rejects.toMatchObject({ code: 'EDIT_WINDOW_CLOSED', status: 409 });
+    // Someone else's post cannot be edited, and the answer does not reveal that it exists.
+    await expect(posts.edit(c.other, handle, { body: `x ${tag}` })).rejects.toMatchObject({ status: 404 });
   });
 
   it('blocks, suspension, opt-out and deletion remove the post from the feed', async () => {

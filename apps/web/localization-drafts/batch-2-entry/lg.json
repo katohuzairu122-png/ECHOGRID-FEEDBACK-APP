@@ -1149,7 +1149,8 @@
             "unavailable": "Waliwo ekigenze obubi. Nsaba ogezeeko nate.",
             "off": "Kino tekiriwo kati.",
             "rate": "Ogezezzaako emirundi mingi nnyo. Linda katono.",
-            "verify": "Sooka okakase ennamba yo ey’essimu."
+            "verify": "Sooka okakase ennamba yo ey’essimu.",
+            "closed": "Obudde bw'okukyusa bwa ssaawa 24 ku kiwandiiko kino bukomye."
           },
           "compose": {
             "title": "Wandiika ekiwandiiko",
@@ -1271,7 +1272,13 @@
               "published": "Kyatuumiddwa",
               "rejected": "Tekikkiriziddwa",
               "removed": "Kiggiddwawo"
-            }
+            },
+            "edit": "Kyusa",
+            "editLabel": "Ekiwandiiko kyo",
+            "editSave": "Tereka enkyukakyuka",
+            "editCloses": "Osobola okukyusa okutuuka ku",
+            "editClosed": "Obudde bw'okukyusa bwa ssaawa 24 bukomye.",
+            "editSaved": "Enkyukakyuka zo zitereddwa."
           },
           "comments": {
             "title": "Ebigambo",

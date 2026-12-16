@@ -1149,7 +1149,8 @@
             "unavailable": "Algo deu errado. Tente novamente.",
             "off": "Isto não está disponível no momento.",
             "rate": "Muitas tentativas. Aguarde um pouco.",
-            "verify": "Verifique primeiro seu número de telefone."
+            "verify": "Verifique primeiro seu número de telefone.",
+            "closed": "O prazo de edição de 24 horas desta publicação terminou."
           },
           "compose": {
             "title": "Escrever uma publicação",
@@ -1271,7 +1272,13 @@
               "published": "Publicada",
               "rejected": "Não aprovada",
               "removed": "Removida"
-            }
+            },
+            "edit": "Editar",
+            "editLabel": "A sua publicação",
+            "editSave": "Guardar alterações",
+            "editCloses": "Pode editar até",
+            "editClosed": "O prazo de edição de 24 horas terminou.",
+            "editSaved": "A sua edição foi guardada."
           },
           "comments": {
             "title": "Comentários",

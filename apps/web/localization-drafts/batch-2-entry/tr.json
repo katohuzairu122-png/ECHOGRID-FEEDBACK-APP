@@ -1149,7 +1149,8 @@
             "unavailable": "Bir sorun oluştu. Lütfen tekrar deneyin.",
             "off": "Bu özellik şu anda kullanılamıyor.",
             "rate": "Çok fazla deneme yapıldı. Lütfen biraz bekleyin.",
-            "verify": "Önce telefon numaranızı doğrulayın."
+            "verify": "Önce telefon numaranızı doğrulayın.",
+            "closed": "Bu gönderinin 24 saatlik düzenleme süresi doldu."
           },
           "compose": {
             "title": "Gönderi yaz",
@@ -1271,7 +1272,13 @@
               "published": "Yayında",
               "rejected": "Onaylanmadı",
               "removed": "Kaldırıldı"
-            }
+            },
+            "edit": "Düzenle",
+            "editLabel": "Gönderiniz",
+            "editSave": "Değişiklikleri kaydet",
+            "editCloses": "Şu zamana kadar düzenleyebilirsiniz",
+            "editClosed": "24 saatlik düzenleme süresi doldu.",
+            "editSaved": "Düzenlemeniz kaydedildi."
           },
           "comments": {
             "title": "Yorumlar",

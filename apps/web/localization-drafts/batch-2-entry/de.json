@@ -1149,7 +1149,8 @@
             "unavailable": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
             "off": "Das ist derzeit nicht verfügbar.",
             "rate": "Zu viele Versuche. Bitte warten Sie einen Moment.",
-            "verify": "Bestätigen Sie zuerst Ihre Telefonnummer."
+            "verify": "Bestätigen Sie zuerst Ihre Telefonnummer.",
+            "closed": "Die 24-stündige Bearbeitungsfrist für diesen Beitrag ist abgelaufen."
           },
           "compose": {
             "title": "Beitrag schreiben",
@@ -1271,7 +1272,13 @@
               "published": "Veröffentlicht",
               "rejected": "Nicht genehmigt",
               "removed": "Entfernt"
-            }
+            },
+            "edit": "Bearbeiten",
+            "editLabel": "Ihr Beitrag",
+            "editSave": "Änderungen speichern",
+            "editCloses": "Bearbeitung möglich bis",
+            "editClosed": "Die 24-stündige Bearbeitungsfrist ist abgelaufen.",
+            "editSaved": "Ihre Änderung wurde gespeichert."
           },
           "comments": {
             "title": "Kommentare",

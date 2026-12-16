@@ -1149,7 +1149,8 @@
             "unavailable": "Hitilafu imetokea. Tafadhali jaribu tena.",
             "off": "Huduma hii haipatikani kwa sasa.",
             "rate": "Umejaribu mara nyingi sana. Tafadhali subiri kidogo.",
-            "verify": "Thibitisha nambari yako ya simu kwanza."
+            "verify": "Thibitisha nambari yako ya simu kwanza.",
+            "closed": "Muda wa saa 24 wa kuhariri chapisho hili umeisha."
           },
           "compose": {
             "title": "Andika chapisho",
@@ -1271,7 +1272,13 @@
               "published": "Imechapishwa",
               "rejected": "Haijaidhinishwa",
               "removed": "Imeondolewa"
-            }
+            },
+            "edit": "Hariri",
+            "editLabel": "Chapisho lako",
+            "editSave": "Hifadhi mabadiliko",
+            "editCloses": "Unaweza kuhariri hadi",
+            "editClosed": "Muda wa saa 24 wa kuhariri umeisha.",
+            "editSaved": "Marekebisho yako yamehifadhiwa."
           },
           "comments": {
             "title": "Maoni",

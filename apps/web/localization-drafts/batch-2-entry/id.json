@@ -1149,7 +1149,8 @@
             "unavailable": "Terjadi kesalahan. Silakan coba lagi.",
             "off": "Ini tidak tersedia saat ini.",
             "rate": "Terlalu banyak percobaan. Tunggu sebentar.",
-            "verify": "Verifikasi nomor telepon Anda terlebih dahulu."
+            "verify": "Verifikasi nomor telepon Anda terlebih dahulu.",
+            "closed": "Batas waktu pengeditan 24 jam untuk kiriman ini telah berakhir."
           },
           "compose": {
             "title": "Tulis postingan",
@@ -1271,7 +1272,13 @@
               "published": "Dipublikasikan",
               "rejected": "Tidak disetujui",
               "removed": "Dihapus"
-            }
+            },
+            "edit": "Ubah",
+            "editLabel": "Kiriman Anda",
+            "editSave": "Simpan perubahan",
+            "editCloses": "Anda dapat mengedit hingga",
+            "editClosed": "Batas waktu pengeditan 24 jam telah berakhir.",
+            "editSaved": "Hasil edit Anda tersimpan."
           },
           "comments": {
             "title": "Komentar",

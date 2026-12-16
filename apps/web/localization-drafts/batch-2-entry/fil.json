@@ -1149,7 +1149,8 @@
             "unavailable": "May nangyaring problema. Pakisubukan ulit.",
             "off": "Hindi ito magagamit sa ngayon.",
             "rate": "Napakarami nang pagsubok. Sandali lang, pakihintay.",
-            "verify": "Kumpirmahin muna ang numero ng iyong telepono."
+            "verify": "Kumpirmahin muna ang numero ng iyong telepono.",
+            "closed": "Tapos na ang 24-oras na panahon ng pag-edit sa post na ito."
           },
           "compose": {
             "title": "Sumulat ng post",
@@ -1271,7 +1272,13 @@
               "published": "Nailathala",
               "rejected": "Hindi naaprubahan",
               "removed": "Inalis"
-            }
+            },
+            "edit": "I-edit",
+            "editLabel": "Ang iyong post",
+            "editSave": "I-save ang mga pagbabago",
+            "editCloses": "Maaari kang mag-edit hanggang",
+            "editClosed": "Tapos na ang 24-oras na panahon ng pag-edit.",
+            "editSaved": "Na-save ang iyong pag-edit."
           },
           "comments": {
             "title": "Mga komento",

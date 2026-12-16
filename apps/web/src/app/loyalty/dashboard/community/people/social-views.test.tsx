@@ -9,7 +9,7 @@ import ar from '../../../../../../messages/ar/loyalty.json';
 import { PeopleView } from './people-view';
 import { NotificationsView } from './notifications/notifications-view';
 import { JourneysView } from './journeys/journeys-view';
-import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton, ComposeForm } from './social-forms';
+import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton, EditOwnPost, ComposeForm } from './social-forms';
 import { fireEvent, render } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import bcEn from '../../../../../../messages/en/businessCommunity.json';
@@ -18,7 +18,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/lib/actions/community-social', async () => {
   const noop = vi.fn(async () => ({}));
   return { saveProfileAction: noop, followAction: noop, blockAction: noop, createPostAction: noop, likeAction: noop, reshareAction: noop, commentAction: noop, reportAction: noop,
-    markReadAction: noop, markAllReadAction: noop, setNotificationPreferenceAction: noop, shareJourneyAction: noop, deleteCommentAction: noop, withdrawPostAction: noop,
+    markReadAction: noop, markAllReadAction: noop, setNotificationPreferenceAction: noop, shareJourneyAction: noop, deleteCommentAction: noop, withdrawPostAction: noop, editPostAction: noop,
     POST_KINDS: ['status', 'purchase_experience', 'recommendation', 'loyalty_journey'],
     REPORT_REASONS: ['hate_or_harassment', 'threats', 'sexual_content', 'illegal_goods_services', 'fraud_or_scam', 'impersonation', 'personal_data', 'misleading_claim', 'competitor_disparagement', 'unsafe_link', 'spam_or_duplicate'] };
 });
@@ -110,6 +110,19 @@ describe('COMMUNITY-FINAL-01 controls', () => {
     renderWithIntl(<CommentActions post={H} handle={H} mine={false} />);
     expect(screen.getByRole('button', { name: 'Report' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
+  });
+  it('E-5: an open window shows Edit, a prefilled form and the time left; it never resets the window', () => {
+    const until = new Date(Date.now() + 5 * 3600_000).toISOString();
+    renderWithIntl(<EditOwnPost handle={H} body="Original words" editableUntil={until} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(screen.getByLabelText('Your post')).toHaveValue('Original words');
+    expect(screen.getByTestId('edit-countdown')).toHaveTextContent(/You can edit until/);
+    expect(screen.getByTestId('edit-countdown')).toHaveTextContent(/in 5 hours/);
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled();
+  });
+  it('E-5: once the window has passed there is no Edit control at all', () => {
+    renderWithIntl(<EditOwnPost handle={H} body="Old" editableUntil={new Date(Date.now() - 1000).toISOString()} />);
+    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull();
   });
   it('withdrawing a post is a labelled button', () => {
     renderWithIntl(<WithdrawPostButton handle={H} />);
