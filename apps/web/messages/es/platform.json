@@ -415,7 +415,9 @@
       "commercial": "Resumen comercial",
       "enforcement": "Resumen de cumplimiento",
       "communications": "Resumen de comunicaciones",
-      "access": "Resumen de acceso y seguridad"
+      "access": "Resumen de acceso y seguridad",
+      "operations": "Resumen de operaciones",
+      "configuration": "Resumen de configuración"
     },
     "status": {
       "available": "Disponible",
@@ -532,7 +534,21 @@
       "audit7": "Eventos de auditoría, 7 días",
       "staffActions7": "Acciones del personal, 7 días",
       "ownerDesignated": "Propietario de la plataforma designado",
-      "ownerNotDesignated": "Sin propietario de plataforma designado"
+      "ownerNotDesignated": "Sin propietario de plataforma designado",
+      "environment": "Entorno",
+      "release": "Versión",
+      "releaseUnknown": "No informado",
+      "database": "Base de datos",
+      "reachable": "Accesible",
+      "alertDelivery": "Envío de alertas",
+      "configured": "Configurado",
+      "notConfigured": "No configurado",
+      "jobs": "Tareas en segundo plano",
+      "mediaFailed7": "Tareas de medios fallidas, 7 días",
+      "mediaStalled": "Tareas de medios detenidas",
+      "deliveriesFailed24": "Envíos de notificaciones fallidos, 24 horas",
+      "controlsNote": "Los controles solo cambian mediante despliegues gobernados. No hay cambios en tiempo de ejecución.",
+      "noControls": "No hay controles de funciones configurados."
     }
   }
 }

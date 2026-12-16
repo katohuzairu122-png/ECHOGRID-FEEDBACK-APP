@@ -1,0 +1,71 @@
+name: PCC console disposable browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pcc-console-browser.yml'
+      - 'apps/api/src/platform/**'
+      - 'apps/api/src/middleware/**'
+      - 'apps/api/scripts/pcc-browser-fixture.ts'
+      - 'apps/web/src/app/platform/**'
+      - 'apps/web/src/app/globals.css'
+      - 'apps/web/src/components/**'
+      - 'pnpm-lock.yaml'
+      - 'apps/web/src/lib/platform-console.ts'
+      - 'apps/web/messages/**'
+      - 'apps/web/e2e/platform-console.spec.ts'
+      - 'apps/web/playwright.pcc.config.ts'
+permissions:
+  contents: read
+concurrency:
+  group: pcc-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_pcc_browser_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U echogrid -d echogrid_pcc_browser_test" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      CI: 'true'
+      PCC_BROWSER_TEST_ONLY: 'true'
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_pcc_browser_test
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify disposable identity and migrate
+        run: |
+          set -euo pipefail
+          test "$(psql "$DATABASE_URL" -Atc 'select current_database()')" = echogrid_pcc_browser_test
+          git rev-parse HEAD
+          pnpm --filter @echo-grid-feedback/api db:migrate
+      - name: Generate per-run synthetic proof
+        run: |
+          key="$(openssl rand -hex 48)"
+          echo "::add-mask::$key"
+          echo "PCC_BROWSER_FIXTURE_KEY=$key" >> "$GITHUB_ENV"
+      - name: Install browsers (Chromium, Firefox, WebKit)
+        run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium firefox webkit
+      - name: Run console browser acceptance (Chromium, Firefox, WebKit)
+        env:
+          PCC_BROWSERS: chromium,firefox,webkit
+        run: pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.pcc.config.ts

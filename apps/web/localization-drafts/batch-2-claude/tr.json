@@ -1971,5 +1971,21 @@
   "platform.console.overview.audit7": "Denetim olayları, 7 gün",
   "platform.console.overview.staffActions7": "Personel işlemleri, 7 gün",
   "platform.console.overview.ownerDesignated": "Platform sahibi atandı",
-  "platform.console.overview.ownerNotDesignated": "Platform sahibi atanmadı"
+  "platform.console.overview.ownerNotDesignated": "Platform sahibi atanmadı",
+  "platform.console.workspaces.operations": "İşlem özeti",
+  "platform.console.workspaces.configuration": "Yapılandırma özeti",
+  "platform.console.overview.environment": "Ortam",
+  "platform.console.overview.release": "Sürüm",
+  "platform.console.overview.releaseUnknown": "Bildirilmedi",
+  "platform.console.overview.database": "Veritabanı",
+  "platform.console.overview.reachable": "Erişilebilir",
+  "platform.console.overview.alertDelivery": "Uyarı iletimi",
+  "platform.console.overview.configured": "Yapılandırıldı",
+  "platform.console.overview.notConfigured": "Yapılandırılmadı",
+  "platform.console.overview.jobs": "Arka plan işleri",
+  "platform.console.overview.mediaFailed7": "Başarısız medya işleri, 7 gün",
+  "platform.console.overview.mediaStalled": "Takılan medya işleri",
+  "platform.console.overview.deliveriesFailed24": "Başarısız bildirim teslimleri, 24 saat",
+  "platform.console.overview.controlsNote": "Denetimler yalnızca yönetilen dağıtımlarla değişir. Çalışma zamanı değişiklikleri kullanılamaz.",
+  "platform.console.overview.noControls": "Yapılandırılmış özellik denetimi yok."
 }
