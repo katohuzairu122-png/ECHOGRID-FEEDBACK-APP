@@ -419,7 +419,8 @@
       "staff": "Staff access",
       "configuration": "Configuration overview",
       "operations": "Operations overview",
-      "quality": "Quality & Feedback"
+      "quality": "Quality & Feedback",
+      "translation": "Translation governance"
     },
     "status": {
       "available": "Available",
@@ -626,6 +627,43 @@
       },
       "revisionLabel": "Language version",
       "appVersionLabel": "App version"
+    },
+    "translation": {
+      "description": "Release class and evidence of each drafted language, and corrections proposed for its text. A language is shown as human-reviewed only when a record says so.",
+      "colLanguage": "Language",
+      "colClass": "Class",
+      "colRevision": "Recorded revision",
+      "colCorrections": "Open corrections",
+      "colReports": "Open text reports",
+      "evidence": "Validation records: {ai}. Community review records: {community}.",
+      "queueTitle": "Proposed corrections",
+      "empty": "No corrections match.",
+      "class": {
+        "AI_TRANSLATED": "Machine-drafted, unreviewed",
+        "AI_VALIDATED": "AI-validated (not a native-speaker review)",
+        "COMMUNITY_REVIEWED": "Community-reviewed",
+        "PROFESSIONALLY_REVIEWED": "Professionally reviewed"
+      },
+      "statuses": {
+        "REPORTED": "Reported",
+        "VALIDATION": "In validation",
+        "REVIEW": "In review",
+        "APPROVED": "Approved",
+        "CORRECTED": "Corrected",
+        "RELEASED": "Released",
+        "REJECTED": "Not accepted"
+      },
+      "createTitle": "Propose a correction",
+      "createKey": "Text identifier",
+      "createText": "Proposed text",
+      "createSubmit": "Propose",
+      "proposedLabel": "Proposed text",
+      "releaseLabel": "Release reference",
+      "formRelease": "Reference of the governed change that regenerated the revision",
+      "errAdmin": "Only a platform administrator can do this.",
+      "errApprover": "The person who proposed a correction cannot approve it.",
+      "errRevision": "This language's revision has not changed since the proposal. Release the governed change first.",
+      "back": "Back to translation governance"
     }
   }
 }

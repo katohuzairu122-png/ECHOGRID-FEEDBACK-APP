@@ -406,5 +406,11 @@
     "translationKeyLabel": "Text identifier (optional)",
     "translationKeyHint": "Only for staff and reviewers who were given a text identifier. Leave it empty otherwise.",
     "contextVersions": "The app version and the language version are also sent when they are known."
+  },
+  "translationNotice": {
+    "title": "Automatic translation",
+    "body": "This language was translated automatically and has not been reviewed by a person. Some text may be wrong or unclear.",
+    "understood": "Understood",
+    "chooseLanguage": "Choose another language"
   }
 }

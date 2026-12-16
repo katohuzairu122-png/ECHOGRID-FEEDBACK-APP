@@ -1268,6 +1268,13 @@
       "when": 1797444248779,
       "tag": "0180_quality_report_lifecycle",
       "breakpoints": true
+    },
+    {
+      "idx": 181,
+      "version": "7",
+      "when": 1797447673090,
+      "tag": "0181_translation_governance",
+      "breakpoints": true
     }
   ]
 }
