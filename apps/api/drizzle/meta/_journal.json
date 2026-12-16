@@ -1226,6 +1226,20 @@
       "when": 1797200000002,
       "tag": "0174_gov_ops_confidential_review",
       "breakpoints": true
+    },
+    {
+      "idx": 175,
+      "version": "7",
+      "when": 1797362751495,
+      "tag": "0175_customer_sanctions_tamper_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 176,
+      "version": "7",
+      "when": 1797363903638,
+      "tag": "0176_platform_staff_grants",
+      "breakpoints": true
     }
   ]
 }

@@ -1798,6 +1798,19 @@
       ],
       "reason": "MEDIA-01-RBAC-01: the trusted platform-owner identity. Read-only for the API; the owner is designated only by the migrator through the governed runbook, so no request can create or change ownership."
     },
+    "platform_staff_grants": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "PCC-18C: named platform permissions granted by the verified owner only; the application inserts grants and may update only the one-time revocation columns (a database trigger forbids any other change or deletion).",
+      "updateColumns": [
+        "revoke_reason",
+        "revoked_at",
+        "revoked_by_user_id"
+      ]
+    },
     "privacy_request_transitions": {
       "class": "NO_ACCESS",
       "verbs": [],

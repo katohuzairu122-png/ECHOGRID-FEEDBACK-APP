@@ -15,7 +15,7 @@ const e = (table: string, column: string, category: CustomerDataCategory, append
 export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('customer_credentials', 'customer_id', 'identity_authentication'), e('customer_sessions', 'customer_id', 'identity_authentication'), e('customer_auth_challenges', 'customer_id', 'identity_authentication'),
   e('customer_auth_events', 'customer_id', 'identity_authentication', true), e('customer_recovery_attempts', 'customer_id', 'identity_authentication', true), e('customer_recovery_code_sets', 'customer_id', 'identity_authentication'),
-  e('customer_recovery_codes', 'customer_id', 'identity_authentication'), e('customer_action_authorizations', 'customer_id', 'identity_authentication'), e('customer_sanctions', 'customer_id', 'identity_authentication'),
+  e('customer_recovery_codes', 'customer_id', 'identity_authentication'), e('customer_action_authorizations', 'customer_id', 'identity_authentication'), e('customer_sanctions', 'customer_id', 'identity_authentication', true),
   e('business_customer_memberships', 'customer_id', 'relationship_consent'), e('community_memberships', 'customer_id', 'relationship_consent'), e('network_follows', 'customer_id', 'relationship_consent'),
   e('conversations', 'customer_id', 'relationship_consent'), e('notification_preferences', 'customer_id', 'relationship_consent'), e('consent_grants', 'customer_id', 'relationship_consent'),
   e('loyalty_accounts', 'customer_id', 'loyalty_financial_ledger'), e('loyalty_accounts', 'referred_by_customer_id', 'loyalty_financial_ledger'), e('loyalty_purchase_events', 'customer_id', 'loyalty_financial_ledger', true),

@@ -1,0 +1,72 @@
+{
+  "platform.console.customer.integrityTitle": [
+    "इतिहास की अखंडता",
+    "تاریخ کی سالمیت",
+    "Integridad ng kasaysayan",
+    "ইতিহাসের অখণ্ডতা",
+    "Uadilifu wa historia",
+    "Obutuufu bw'ebyafaayo",
+    "Geçmiş bütünlüğü",
+    "Verlaufsintegrität",
+    "Integridade do histórico",
+    "Целостность истории",
+    "Integritas riwayat",
+    "历史记录完整性"
+  ],
+  "platform.console.customer.integrityVerified": [
+    "सत्यापित: इतिहास की श्रृंखला अक्षुण्ण है। प्रविष्टियाँ: {count}।",
+    "تصدیق شدہ: تاریخ کی زنجیر برقرار ہے۔ اندراجات: {count}۔",
+    "Napatunayan: buo ang chain ng kasaysayan. Mga entry: {count}.",
+    "যাচাইকৃত: ইতিহাসের শৃঙ্খল অক্ষুণ্ণ আছে। এন্ট্রি: {count}।",
+    "Imethibitishwa: mnyororo wa historia uko sawa. Ingizo: {count}.",
+    "Kikakasiddwa: olujegere lw'ebyafaayo luli bulungi. Ebiwandiikiddwa: {count}.",
+    "Doğrulandı: geçmiş zinciri bozulmamış. Kayıt sayısı: {count}.",
+    "Geprüft: Die Verlaufskette ist intakt. Einträge: {count}.",
+    "Verificado: a cadeia do histórico está intacta. Entradas: {count}.",
+    "Проверено: цепочка истории не нарушена. Записей: {count}.",
+    "Terverifikasi: rantai riwayat utuh. Entri: {count}.",
+    "已验证：历史记录链完好。条目数：{count}。"
+  ],
+  "platform.console.customer.integrityBroken": [
+    "इतिहास की श्रृंखला प्रविष्टि {sequence} पर टूटती है। इस रिकॉर्ड को बदला हुआ मानें और प्लेटफ़ॉर्म स्वामी को सूचित करें।",
+    "تاریخ کی زنجیر اندراج {sequence} پر ٹوٹ جاتی ہے۔ اس ریکارڈ کو تبدیل شدہ سمجھیں اور پلیٹ فارم کے مالک کو اطلاع دیں۔",
+    "Naputol ang chain ng kasaysayan sa entry {sequence}. Ituring na binago ang talang ito at i-escalate sa may-ari ng platform.",
+    "ইতিহাসের শৃঙ্খল এন্ট্রি {sequence}-এ ভেঙে গেছে। এই রেকর্ডকে পরিবর্তিত হিসেবে গণ্য করুন এবং প্ল্যাটফর্ম মালিককে জানান।",
+    "Mnyororo wa historia unakatika kwenye ingizo {sequence}. Chukulia rekodi hii kuwa imebadilishwa na uwasilishe kwa mmiliki wa jukwaa.",
+    "Olujegere lw'ebyafaayo lukutuka ku kiwandiiko {sequence}. Kitwale nti kikyusiddwa era kimanyise nnannyini mukutu.",
+    "Geçmiş zinciri {sequence}. kayıtta kopuyor. Bu kaydı değiştirilmiş sayın ve platform sahibine bildirin.",
+    "Die Verlaufskette bricht bei Eintrag {sequence}. Behandeln Sie diesen Datensatz als verändert und eskalieren Sie an den Plattformeigentümer.",
+    "A cadeia do histórico quebra na entrada {sequence}. Trate este registo como alterado e escale ao proprietário da plataforma.",
+    "Цепочка истории прерывается на записи {sequence}. Считайте эту запись изменённой и сообщите владельцу платформы.",
+    "Rantai riwayat terputus pada entri {sequence}. Anggap catatan ini telah diubah dan eskalasikan kepada pemilik platform.",
+    "历史记录链在第 {sequence} 条处中断。请将该记录视为已被篡改，并上报给平台所有者。"
+  ],
+  "platform.console.customer.integrityTail": [
+    "इतिहास में मौजूद प्रविष्टियों से अधिक कार्रवाइयाँ ऑडिट में दर्ज हैं। सबसे नई प्रविष्टि हटाई गई हो सकती है। प्लेटफ़ॉर्म स्वामी को सूचित करें।",
+    "تاریخ میں موجود اندراجات سے زیادہ اقدامات آڈٹ میں درج ہیں۔ ممکن ہے تازہ ترین اندراج حذف کر دیا گیا ہو۔ پلیٹ فارم کے مالک کو اطلاع دیں۔",
+    "Mas maraming aksyon ang na-audit kaysa sa laman ng kasaysayan. Maaaring natanggal ang pinakabagong entry. I-escalate sa may-ari ng platform.",
+    "ইতিহাসে থাকা এন্ট্রির চেয়ে বেশি পদক্ষেপ অডিট করা হয়েছে। সর্বশেষ এন্ট্রি মুছে ফেলা হয়ে থাকতে পারে। প্ল্যাটফর্ম মালিককে জানান।",
+    "Hatua nyingi zaidi zilikaguliwa kuliko zilizomo kwenye historia. Ingizo jipya zaidi huenda limeondolewa. Wasilisha kwa mmiliki wa jukwaa.",
+    "Ebikolwa bingi byekebejjeddwa okusinga ebiri mu byafaayo. Ekiwandiikiddwa ekisembyeyo kiyinza okuba nga kyaggyibwawo. Kimanyise nnannyini mukutu.",
+    "Denetlenen eylem sayısı geçmişteki kayıt sayısından fazla. En yeni kayıt silinmiş olabilir. Platform sahibine bildirin.",
+    "Es wurden mehr Aktionen auditiert, als der Verlauf enthält. Der neueste Eintrag wurde möglicherweise entfernt. Eskalieren Sie an den Plattformeigentümer.",
+    "Foram auditadas mais ações do que o histórico contém. A entrada mais recente pode ter sido removida. Escale ao proprietário da plataforma.",
+    "В аудите зафиксировано больше действий, чем содержит история. Самая новая запись могла быть удалена. Сообщите владельцу платформы.",
+    "Lebih banyak tindakan yang diaudit daripada yang ada di riwayat. Entri terbaru mungkin telah dihapus. Eskalasikan kepada pemilik platform.",
+    "审计记录的操作多于历史记录所含条目。最新一条可能已被删除。请上报给平台所有者。"
+  ],
+  "platform.console.customer.integrityUnavailable": [
+    "अखंडता जाँच उपलब्ध नहीं है।",
+    "سالمیت کی جانچ دستیاب نہیں ہے۔",
+    "Hindi available ang pagsusuri ng integridad.",
+    "অখণ্ডতা যাচাই উপলব্ধ নয়।",
+    "Ukaguzi wa uadilifu haupatikani.",
+    "Okukebera obutuufu tekuliiwo.",
+    "Bütünlük denetimi kullanılamıyor.",
+    "Integritätsprüfung nicht verfügbar.",
+    "Verificação de integridade indisponível.",
+    "Проверка целостности недоступна.",
+    "Pemeriksaan integritas tidak tersedia.",
+    "完整性检查不可用。"
+  ]
+}

@@ -68,6 +68,8 @@ import { notificationsRoutes } from './notifications/notifications.routes';
 import { platformBusinessRoutes } from './platform/business-directory.routes';
 import { platformB2bRoutes } from './platform/b2b.routes';
 import { platformCustomerRoutes } from './platform/customer-directory.routes';
+import { platformStaffAccessRoutes } from './platform/staff-access.routes';
+import { platformConfigGovernanceRoutes } from './platform/config-governance.routes';
 import { platformCommandCentreRoutes } from './platform/command-centre.routes';
 import { platformDepartmentOverviewRoutes } from './platform/department-overviews.routes';
 import { platformAuditLogRoutes } from './platform/audit-log.routes';
@@ -344,6 +346,8 @@ api.route('/platform/businesses', platformBusinessRoutes);
 // SPLIT 09: platform-admin read-only enrollment oversight; no terms activation or moderation writes are exposed here.
 api.route('/platform/b2b', platformB2bRoutes);
 api.route('/platform/customers', platformCustomerRoutes);
+api.route('/platform/staff', platformStaffAccessRoutes);
+api.route('/platform/configuration', platformConfigGovernanceRoutes);
 api.route('/platform/command-centre', platformCommandCentreRoutes);
 api.route('/platform/command-centre', platformDepartmentOverviewRoutes);
 api.route('/platform/audit-log', platformAuditLogRoutes);

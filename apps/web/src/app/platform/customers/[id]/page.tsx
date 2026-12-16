@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
-import type { PlatformCustomerDetailDto } from '@echo-grid-feedback/shared-types';
+import type { CustomerHistoryIntegrityDto, PlatformCustomerDetailDto } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { SanctionForm } from './sanction-form';
@@ -33,6 +33,11 @@ export default async function PlatformCustomerDetailPage({
     throw err;
   }
   const user = await getCurrentUser();
+  // PCC-18: tamper-evidence check of the moderation history. Never blocks the page: if it cannot be read, say so instead of claiming it is fine.
+  const integrity = await apiFetch<CustomerHistoryIntegrityDto>(`/platform/customers/${id}/history-integrity`, { cache: 'no-store' }).catch((err: unknown) => {
+    if (err instanceof ApiError) return null;
+    throw err;
+  });
   const when = (iso: string) =>
     format.dateTime(new Date(iso), { dateStyle: 'medium', timeStyle: 'short' });
 
@@ -104,6 +109,23 @@ export default async function PlatformCustomerDetailPage({
           </CardContent>
         </Card>
       )}
+
+      <Card data-testid="customer-history-integrity">
+        <CardHeader>
+          <CardTitle>{tc('customer.integrityTitle')}</CardTitle>
+        </CardHeader>
+        <CardContent className="text-sm">
+          {integrity === null ? (
+            <p role="status" className="text-neutral-600">{tc('customer.integrityUnavailable')}</p>
+          ) : !integrity.valid ? (
+            <p role="alert" className="font-medium text-danger">{tc('customer.integrityBroken', { sequence: integrity.firstBrokenSequence ?? 0 })}</p>
+          ) : integrity.tailTruncationSuspected ? (
+            <p role="alert" className="font-medium text-danger">{tc('customer.integrityTail')}</p>
+          ) : (
+            <p role="status" className="text-neutral-700">{tc('customer.integrityVerified', { count: integrity.entries })}</p>
+          )}
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

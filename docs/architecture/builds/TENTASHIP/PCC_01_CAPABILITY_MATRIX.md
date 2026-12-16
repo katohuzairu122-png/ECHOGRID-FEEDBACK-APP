@@ -21,6 +21,7 @@ Legend: **E** existing workspace (UI + API), **P** partial (API only, or UI cove
 | Command Centre | Real platform statistics, action centre | E (PCC-04) | `GET /platform/command-centre/summary` (counts only, role-scoped); alerts/incident feed remain M (PCC-13) |
 | Participants | Business directory, status | E | `/platform/businesses`, `platform/business-directory.routes.ts` |
 | Participants | Business verification | E | `/platform/business-verifications` |
+| Participants | Customer moderation history integrity (hash chain, append-only guard, verifier) | P (PCC-18) | migration 0175, `GET /platform/customers/:id/history-integrity`, indicator on the customer detail page; migration not applied to shared databases |
 | Participants | Customer directory, detail, sanctions, account reports | P | `platform/customer-directory.routes.ts` (list/detail/sanctions/reports queue); no UI for report review, memberships, referrals, appeals, language (OPS-COR-01D / PCC-05) |
 | Participants | Business closure, profile moderation, orphan settlement | P | `business-closure`, `business-profiles`, `orphan-settlements` routes; no console UI |
 | Network | B2B network, participations, partnerships, catalogue | E | `/platform/business-network` |
