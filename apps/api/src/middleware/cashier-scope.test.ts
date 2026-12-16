@@ -43,6 +43,7 @@ const EXPECTED_ALLOWED = [
   'POST /api/v1/loyalty/actions/purchase-preview',
   'POST /api/v1/loyalty/actions/resolve-customer',
   'POST /api/v1/loyalty/redemptions/:code/confirm',
+  'POST /api/v1/staff-quality-reports',
 ].sort();
 
 describe('cashier route allow-list (exact, default deny)', () => {
@@ -53,7 +54,7 @@ describe('cashier route allow-list (exact, default deny)', () => {
     ] as const) expect(isCashierRouteAllowed(method, path), `${method} ${path}`).toBe(false);
   });
 
-  it('has exactly the ten counter routes (nine plus the CX-02C read-only purchase preview) (the onboarding-invite issuer is NOT a cashier function)', () => {
+  it('has exactly the eleven listed routes (nine counter routes, the CX-02C read-only purchase preview, and the QUALITY-01 report submission) (the onboarding-invite issuer is NOT a cashier function)', () => {
     expect(CASHIER_ALLOWED_ROUTES.map((r) => r.label).sort()).toEqual(
       EXPECTED_ALLOWED.map((s) => s.replace('/api/v1', '')).sort(),
     );
@@ -67,6 +68,14 @@ describe('cashier route allow-list (exact, default deny)', () => {
     expect(isCashierRouteAllowed('POST', '/loyalty/redemptions/CODE1/confirm')).toBe(true);
     expect(isCashierRouteAllowed('GET', '/businesses/me')).toBe(true);
     expect(isCashierRouteAllowed('GET', '/auth/me')).toBe(true);
+    expect(isCashierRouteAllowed('POST', '/staff-quality-reports')).toBe(true);
+  });
+
+  it('allows ONLY the report submission, not its history, reopen or the platform workspace', () => {
+    const id = '6f0f1c5e-0000-4000-8000-000000000009';
+    for (const [m, p] of [['GET', '/staff-quality-reports'], ['POST', `/staff-quality-reports/${id}/reopen`], ['GET', '/platform/quality-reports'], ['POST', `/platform/quality-reports/${id}/transition`], ['PUT', '/staff-quality-reports'], ['DELETE', '/staff-quality-reports'], ['POST', '/customer-quality-reports']] as const) {
+      expect(isCashierRouteAllowed(m, p), `${m} ${p}`).toBe(false);
+    }
   });
 
   it('refuses a wrong method on a listed path (including HEAD, PUT, PATCH, DELETE, OPTIONS)', () => {
@@ -174,7 +183,7 @@ describe('route introspection: no registered route is reachable by a cashier tok
     expect(routes.some((r) => r.path.startsWith('/api/v1/billing'))).toBe(true);
   });
 
-  it('allows exactly the ten listed routes and nothing else', () => {
+  it('allows exactly the eleven listed routes and nothing else', () => {
     const allowed = routes
       .filter((r) =>
         isCashierRouteAllowed(

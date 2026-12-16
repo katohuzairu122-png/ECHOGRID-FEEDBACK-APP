@@ -67,6 +67,14 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
     pattern: new RegExp(`^/loyalty/redemptions/${PARAM}/confirm$`),
     label: 'POST /loyalty/redemptions/:code/confirm',
   },
+  {
+    // QUALITY-01 batch 5 (Owner-approved allow-list addition): a cashier may SUBMIT a product-problem report, nothing else. History and reopen stay off the
+    // cashier surface. The route keeps its own authentication, the feature gate (404 while QUALITY_REPORTS_ENABLED is off) and rate limit, tags the
+    // reporter as 'cashier' from the token, and a cashier panel exists only on the Account screen, never on a transaction screen.
+    method: 'POST',
+    pattern: /^\/staff-quality-reports$/,
+    label: 'POST /staff-quality-reports',
+  },
   { method: 'GET', pattern: /^\/businesses\/me$/, label: 'GET /businesses/me' },
   { method: 'GET', pattern: /^\/auth\/me$/, label: 'GET /auth/me' },
 ];
