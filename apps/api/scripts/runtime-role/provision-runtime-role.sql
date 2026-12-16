@@ -248,6 +248,7 @@ DECLARE
     ['qr_scan_events', 'INSERT, SELECT'],
     ['qualification_evidence_consumptions', 'INSERT, SELECT'],
     ['qualification_rule_versions', 'INSERT, SELECT, UPDATE'],
+    ['quality_reports', 'INSERT, SELECT'],
     ['refresh_tokens', 'DELETE, INSERT, SELECT, UPDATE'],
     ['role_permissions', 'DELETE, INSERT, SELECT'],
     ['roles', 'INSERT, SELECT, UPDATE'],

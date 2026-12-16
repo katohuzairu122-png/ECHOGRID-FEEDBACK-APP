@@ -347,5 +347,37 @@
         "lockedBody": "Opened, follow and per-mode results are included with plans that have advanced analytics."
       }
     }
+  },
+  "reportIssue": {
+    "title": "Report an issue",
+    "intro": "Tell us what is wrong. Your report goes to the Tentaship team and is never shown publicly.",
+    "categoryLabel": "What kind of issue is it?",
+    "categories": {
+      "SPELLING_ERROR": "Spelling error",
+      "WRONG_TRANSLATION": "Wrong translation",
+      "UNCLEAR_WORDING": "Unclear wording",
+      "DISPLAY_PROBLEM": "Display problem",
+      "FEATURE_NOT_WORKING": "Something is not working",
+      "SLOW_OR_ERROR": "Slow or error message",
+      "ACCESSIBILITY_PROBLEM": "Accessibility problem",
+      "SECURITY_VULNERABILITY": "Security concern",
+      "SUGGESTION": "Suggestion",
+      "OTHER": "Something else"
+    },
+    "descriptionLabel": "Describe the issue",
+    "descriptionHint": "Do not include passwords, card numbers or other private details.",
+    "contextTitle": "Sent with your report",
+    "contextBody": "The page, your language, your device type, your role and the time. Nothing else is attached.",
+    "submit": "Send report",
+    "sending": "Sending…",
+    "close": "Close",
+    "success": "Thank you. Your report was received.",
+    "duplicate": "You have already sent this report. It is still open.",
+    "confidential": "Security concerns are handled privately. Please use the confidential report form.",
+    "confidentialLink": "Open the confidential report form",
+    "limit": "You have reached today's report limit. Please try again tomorrow.",
+    "invalid": "Check the issue type and description (5 to 2000 characters), then try again.",
+    "unavailable": "The report could not be sent. Please try again.",
+    "characters": "{count} of {max} characters"
   }
 }

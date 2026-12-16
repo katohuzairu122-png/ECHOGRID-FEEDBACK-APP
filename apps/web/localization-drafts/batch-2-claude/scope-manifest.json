@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2187,
+  "sourceKeysInNamespaces": 2215,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,9 +35,9 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2119,
+  "inScope": 2147,
   "byBatch": {
-    "b1-shared-ui": 272,
+    "b1-shared-ui": 300,
     "b2-dashboard": 640,
     "b3-branches": 187,
     "b4-landing": 320,
@@ -597,6 +597,146 @@
     },
     {
       "key": "common.linkedAccounts.unlinkHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.ACCESSIBILITY_PROBLEM",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.DISPLAY_PROBLEM",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.FEATURE_NOT_WORKING",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.OTHER",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.SECURITY_VULNERABILITY",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.SLOW_OR_ERROR",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.SPELLING_ERROR",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.SUGGESTION",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.UNCLEAR_WORDING",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.WRONG_TRANSLATION",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categoryLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.characters",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.close",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.confidential",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.confidentialLink",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.contextBody",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.contextTitle",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.descriptionHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.descriptionLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.duplicate",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.intro",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.invalid",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.limit",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.sending",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.submit",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.success",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.unavailable",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },

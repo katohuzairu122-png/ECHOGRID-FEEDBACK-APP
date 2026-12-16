@@ -347,5 +347,37 @@
         "lockedBody": "Les résultats d’ouverture, de suivi et par mode sont inclus dans les offres disposant des analyses avancées."
       }
     }
+  },
+  "reportIssue": {
+    "title": "Signaler un problème",
+    "intro": "Dites-nous ce qui ne va pas. Votre signalement est transmis à l’équipe Tentaship et n’est jamais affiché publiquement.",
+    "categoryLabel": "De quel type de problème s’agit-il ?",
+    "categories": {
+      "SPELLING_ERROR": "Faute d’orthographe",
+      "WRONG_TRANSLATION": "Mauvaise traduction",
+      "UNCLEAR_WORDING": "Formulation peu claire",
+      "DISPLAY_PROBLEM": "Problème d’affichage",
+      "FEATURE_NOT_WORKING": "Une fonction ne marche pas",
+      "SLOW_OR_ERROR": "Lenteur ou message d’erreur",
+      "ACCESSIBILITY_PROBLEM": "Problème d’accessibilité",
+      "SECURITY_VULNERABILITY": "Problème de sécurité",
+      "SUGGESTION": "Suggestion d’amélioration",
+      "OTHER": "Autre chose"
+    },
+    "descriptionLabel": "Décrivez le problème",
+    "descriptionHint": "N’indiquez ni mots de passe, ni numéros de carte, ni autres données privées.",
+    "contextTitle": "Envoyé avec votre signalement",
+    "contextBody": "La page, votre langue, le type d’appareil, votre rôle et l’heure. Rien d’autre n’est joint.",
+    "submit": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "close": "Fermer",
+    "success": "Merci. Votre signalement a bien été reçu.",
+    "duplicate": "Vous avez déjà envoyé ce signalement. Il est toujours ouvert.",
+    "confidential": "Les problèmes de sécurité sont traités de façon confidentielle. Utilisez le formulaire de signalement confidentiel.",
+    "confidentialLink": "Ouvrir le formulaire de signalement confidentiel",
+    "limit": "Vous avez atteint la limite de signalements du jour. Réessayez demain.",
+    "invalid": "Vérifiez le type de problème et la description (5 à 2000 caractères), puis réessayez.",
+    "unavailable": "Le signalement n’a pas pu être envoyé. Veuillez réessayer.",
+    "characters": "{count} sur {max} caractères"
   }
 }

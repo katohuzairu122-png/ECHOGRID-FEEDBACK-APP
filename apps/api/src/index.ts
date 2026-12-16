@@ -46,6 +46,7 @@ import { customerDeletionComposition } from './customer-account/customer-deletio
 import { customerMembershipRoutes } from './customer-relationships/customer-membership.routes';
 import { customerLanguageRoutes } from './customer-language/customer-language.routes';
 import { customerDiscoveryRoutes, businessDiscoveryRoutes } from './shuffle-discovery/discovery.routes';
+import { customerQualityReportRoutes, staffQualityReportRoutes } from './quality/quality-report.routes';
 import { customerProfileRoutes } from './customer-profile/customer-profile.routes';
 import { businessAppearanceRoutes } from './business-appearance/business-appearance.routes';
 import { customerIdentityLinkRoutes, staffIdentityLinkRoutes } from './identity-links/identity-link.routes';
@@ -265,6 +266,9 @@ api.route('/customer-language', customerLanguageRoutes);
 // TSH-OD-02: redesigned Tentaship Shuffle (non-prize discovery). DISABLED BY DEFAULT: generic 404 unless TENTASHIP_SHUFFLE_DISCOVERY_ENABLED is exactly "true".
 api.route('/customer-discovery', customerDiscoveryRoutes);
 api.route('/business-discovery', businessDiscoveryRoutes);
+// QUALITY-01: platform "Report an issue". DISABLED BY DEFAULT: generic 404 unless QUALITY_REPORTS_ENABLED is exactly "true".
+api.route('/customer-quality-reports', customerQualityReportRoutes);
+api.route('/staff-quality-reports', staffQualityReportRoutes);
 api.route('/customer-profile', customerProfileRoutes);
 api.route('/business-appearance', businessAppearanceRoutes);
 // A11: business side of the BDPN public profile workflow (draft, submit, withdraw, republish).

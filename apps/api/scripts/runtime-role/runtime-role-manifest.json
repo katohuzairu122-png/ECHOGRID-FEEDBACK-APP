@@ -1957,6 +1957,14 @@
       ],
       "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
     },
+    "quality_reports": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "QUALITY-01 batch 1: a person's report of a product problem. The application inserts a report and reads it back (duplicate detection, daily cap). No update or delete in batch 1; the lifecycle (batch 2) will add its own audited, history-keeping verbs. Deletion happens through the reporter's account erasure (foreign-key cascade)."
+    },
     "refresh_tokens": {
       "class": "RUNTIME",
       "verbs": [

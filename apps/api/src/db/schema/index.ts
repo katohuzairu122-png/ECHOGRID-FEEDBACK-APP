@@ -27,6 +27,7 @@ export * from './customers';
 export * from './customer-sanctions';
 export * from './platform-staff-grants';
 export * from './platform-staff-invitations';
+export * from './quality-reports';
 export * from './customer-deletion-requests';
 export * from './business-closure-requests';
 export * from './tentaship-badges';

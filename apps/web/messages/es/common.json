@@ -347,5 +347,37 @@
         "lockedBody": "Los resultados de aperturas, seguimientos y por modo se incluyen en los planes con analítica avanzada."
       }
     }
+  },
+  "reportIssue": {
+    "title": "Informar de un problema",
+    "intro": "Cuéntanos qué falla. Tu informe llega al equipo de Tentaship y nunca se muestra públicamente.",
+    "categoryLabel": "¿Qué tipo de problema es?",
+    "categories": {
+      "SPELLING_ERROR": "Error ortográfico",
+      "WRONG_TRANSLATION": "Traducción incorrecta",
+      "UNCLEAR_WORDING": "Redacción poco clara",
+      "DISPLAY_PROBLEM": "Problema de visualización",
+      "FEATURE_NOT_WORKING": "Algo no funciona",
+      "SLOW_OR_ERROR": "Lentitud o mensaje de error",
+      "ACCESSIBILITY_PROBLEM": "Problema de accesibilidad",
+      "SECURITY_VULNERABILITY": "Problema de seguridad",
+      "SUGGESTION": "Sugerencia",
+      "OTHER": "Otro asunto"
+    },
+    "descriptionLabel": "Describe el problema",
+    "descriptionHint": "No incluyas contraseñas, números de tarjeta ni otros datos privados.",
+    "contextTitle": "Se envía con tu informe",
+    "contextBody": "La página, tu idioma, el tipo de dispositivo, tu rol y la hora. No se adjunta nada más.",
+    "submit": "Enviar informe",
+    "sending": "Enviando…",
+    "close": "Cerrar",
+    "success": "Gracias. Hemos recibido tu informe.",
+    "duplicate": "Ya enviaste este informe. Sigue abierto.",
+    "confidential": "Los problemas de seguridad se tratan de forma privada. Usa el formulario de informe confidencial.",
+    "confidentialLink": "Abrir el formulario de informe confidencial",
+    "limit": "Has alcanzado el límite de informes de hoy. Inténtalo de nuevo mañana.",
+    "invalid": "Revisa el tipo de problema y la descripción (de 5 a 2000 caracteres) e inténtalo de nuevo.",
+    "unavailable": "No se pudo enviar el informe. Inténtalo de nuevo.",
+    "characters": "{count} de {max} caracteres"
   }
 }
