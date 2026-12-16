@@ -19,15 +19,19 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 - Not covered: DELETE/UPDATE guard on `platform_staff_grants` and the revocation path (covered by the repository's integration suite on a local database, not re-run on the branch); the application test suites against the branch (no connection string was handled); a rehearsal on a copy of PRODUCTION data (staging was used to avoid copying production customer data).
 - Rollback: both migrations are additive. Recovery options, in order: (1) leave the objects unused and redeploy the previous Worker; (2) restore the pre-migration snapshot/branch (take one immediately before each environment's migration); (3) a forward fix. The immutability triggers deliberately block row-level reversal of the sanctions chain; dropping the three `customer_sanctions` triggers and the added columns is possible only for the table owner and must be an Owner-authorized, audited action.
 
-## 2. Open pull requests and what each carries
+## 2. Pull requests (refreshed 2026-12-16, after the final-completion batches)
 
 | PR | Content | Migration | State |
 |---|---|---|---|
-| #927 | CASHIER-CX-02 | none known; will conflict with batch 3 on `CURRENCY_EXPONENTS` (resolve by taking batch 3's table) | draft, CI pending |
-| #929 | PCC-18E accessibility part 1 + browser acceptance | none | draft, CI pending |
-| #930 | PCC-OD-03 batch 2: composer language, E-4 cashier rename + history, E-5 24-hour edit window | none | draft, CI pending |
-| #931 | Batch 3: E-2 sweep, REWARD-01, BDPN-FIX-03C | none | draft, CI pending |
-| #928 | `claude/b2b-activation-01` | not inspected | not mine |
+| #927 | CASHIER-CX-02 | none known | merged by the Owner |
+| #928 | `claude/b2b-activation-01` | not mine, not inspected | merged by the Owner |
+| #929 | PCC-18E accessibility part 1 + browser acceptance | none | merged by the Owner |
+| #930 | Batch 2: composer language, E-4 rename + history, E-5 24-hour edit window (API + web) | none | merged by the Owner (final head CI 30/30) |
+| #931 | Batch 3 + batches 8 and 12: E-2 sweep, REWARD-01, BDPN-FIX-03C, role-expiry tests, D-3 preparation | none | merged by the Owner (final head CI 30/30) |
+| #932 | PCC-18E cross-browser acceptance record and screen-reader requirement | none | merged by the Owner |
+| #933 | BDPN-FIX-03C real-browser validation (16 languages); phone overflow fix in the opening-hours rows | none | merged by the Owner (hosted CI 27/27 on head 2bc0b1ad; one runner-setup failure, one re-run) |
+| #934 | E-2 role-by-role matrix (63 tests); an Admin could make themselves Owner: Owner-role assignment now Owner-only | none | ready for review; hosted CI 26/26 on head 6abe5e83 (main merged in afterwards); Owner decision to confirm |
+| #935 | TSH-REDESIGN-01 execution-order and dependency assessment | none | draft; CI pending when written |
 
 ## 3. Proposed sequence (each step needs the Owner's explicit instruction naming the environment)
 
@@ -50,28 +54,32 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 
 ## 6. Known gaps and risks
 
-- Hosted CI for all four PRs is pending; Firefox and WebKit accessibility runs happen only in the hosted workflow.
-- Screen-reader checklist (`PCC_18E_SCREEN_READER_CHECKLIST.md`): 12 rows, all NOT RUN; no manual claim is made.
-- No web UI yet for E-4 rename and E-5 customer edit countdown (API only).
-- CLF/UYW unsupported until a storage migration.
-- D-3 runtime writes not built; allow-list awaits the Owner (see `PCC_OD03_D3_ALLOWLIST_PROPOSAL.md`).
+- Hosted CI: green on the final heads of #930, #931, #933 and #934; #935 pending at the time of writing. Chromium, Firefox and WebKit acceptance for the platform console ran locally 15/15 (#932).
+- Screen-reader checklist (`PCC_18E_SCREEN_READER_CHECKLIST.md`): 12 rows, all NOT RUN; no manual claim is made. Needs an external tester (NVDA+Firefox, VoiceOver+Safari, TalkBack+Chrome).
+- E-4 and E-5 web screens exist (component-tested); no browser journey on the deployed screens (no business-dashboard or customer-community fixture).
+- CLF/UYW unsupported until a storage migration (design: `REWARD_01_CLF_UYW_PRECISION_DESIGN.md`).
+- D-3 runtime writes not built; allow-list is empty and awaits the Owner (`PCC_OD03_D3_ALLOWLIST_PROPOSAL.md`).
+- Migration 0175/0176 runner path and application tests against Neon not rehearsed; the rehearsal branch `br-shy-queen-aueufksu` still exists.
 - Earlier "Both" deployment reply was ambiguous and has not been acted on.
 
-## 6a. Workstream classification (2026-12-16, after final-completion batches)
+## 6a. Workstream classification (refreshed 2026-12-16)
+
+Classes: **Implemented** (code exists, tested locally or in CI, not independently validated end to end), **Validated** (exercised in a real browser, real database or hosted CI beyond unit tests), **Blocked by external dependency**, **Awaiting Owner approval**. Merge, deployment and activation are separate and none has been performed for any row.
 
 | Workstream | Class | Evidence / precise cause |
 |---|---|---|
-| E-4 cashier rename + history (API + web) | Implemented; locally tested | Component 25/25, action 15/15; no browser journey (no business-dashboard browser harness exists) |
-| E-5 customer post edit (API + web) | Implemented; locally tested | Integration incl. boundary and foreign post; no browser journey (no customer-community harness) |
-| PCC-18E accessibility | Partly validated | Chromium axe on platform pages passed in CI (#929 merged). Firefox/WebKit ran in hosted CI only. Screen-reader pass: BLOCKED by an external dependency (no screen reader in this environment) |
-| Staff invitations / role expiry | Validated for existing capability | Business team invitations and platform grant expiry already exist; new expiry/duplicate/cross-business tests pass. Platform-staff EMAIL invitation: awaiting Owner policy approval |
-| E-2 authorization | Validated at two layers | Route sweep + role-less foreign-business test. Extended role-by-role cases not added in this pass |
-| REWARD-01 minor units | Implemented; locally tested | Shared table, display, ledger tests incl. JPY and JOD. CLF/UYW: awaiting Owner approval of a storage migration |
-| D-3 allow-list | Proposal only | Awaiting Owner selection of exact keys; no runtime-write code |
-| BDPN-FIX-03C | Implemented; Validated (component-level browser run) | Component and mapping tests; 16-catalogue gate; real-browser run of the hydrated form in 16 languages on Chromium (desktop, phone), Firefox, WebKit with a stubbed action; a phone overflow defect was found and fixed. Not run against the deployed page or real API (needs a business-dashboard fixture) |
-| Migrations 0175/0176 | Rehearsed on a disposable branch | Section 1a; not applied to shared environments |
-| Hosted CI on final commits | Pending / verify per PR | #930 final head green at time of writing; #931 re-running |
+| E-4 cashier rename + history | Implemented (merged) | API integration and component tests (25 + 15); hosted CI green on #930. No browser journey on the deployed screen: Validated is not claimed |
+| E-5 customer post edit + countdown | Implemented (merged) | Integration (boundary 30 s inside / 2 s outside, foreign post 404) and component tests; hosted CI green. No browser journey |
+| PCC-18E accessibility (platform console) | Validated, with one Blocked part | Chromium + Firefox + WebKit 15/15 (axe WCAG 2.2 AA Day/Night, RTL, responsive). Screen-reader pass: **Blocked by external dependency** (no screen reader available; named in the checklist) |
+| Staff invitations / role expiry | Validated for existing capability; extension Awaiting Owner approval | Business invitation and platform grant expiry integration tests pass. Platform-staff email invitation needs an Owner policy and a migration |
+| E-2 authorization | Validated at three layers | Route sweep, role-less foreign-business test, and the 63-test role-by-role matrix (#934). Finding: Admin could self-promote to Owner; fixed in #934, **Awaiting Owner approval** of the rule |
+| REWARD-01 minor units | Implemented; CLF/UYW Awaiting Owner approval | Shared table, ledger and display tests incl. JPY and JOD. CLF/UYW need a `numeric(12,4)` storage migration |
+| D-3 allow-list | Implemented (preparation); Awaiting Owner approval | Registry, proposed keys and an evaluator that refuses everything while the allow-list is empty. Exact keys and the runtime write path await the Owner |
+| BDPN-FIX-03C | Validated (component level), merged in #933 | 16 languages x 34 tests in Chromium (desktop and phone), Firefox and WebKit with a stubbed action; a phone overflow defect was found and fixed in #933. Not run against the deployed page or real API responses |
+| Migrations 0175/0176 | Validated on a disposable Neon branch; shared environments Awaiting Owner approval | Section 1a; runner path not rehearsed; nothing applied to staging or production |
+| Hosted CI on final commits | Validated | #930, #931 final heads 30/30; #933 27/27; #934 26/26; #935 pending |
+| TSH-REDESIGN-01 | Assessment only; Awaiting Owner approval | `TSH_REDESIGN_01_EXECUTION_ORDER_ASSESSMENT.md`: 9 Owner decisions before the blocks start |
 
 ## 7. Release readiness verdict
 
-NOT READY to deploy: CI on final commits unverified, nothing merged, runner-path rehearsal outstanding. READY to begin step 1 on the Owner's instruction.
+Code complete and CI verified for everything merged; #933 merged; #934 CI verified and open (ready for review); #935 pending. Merge: #933 merged by the Owner; #934 awaits the Owner (it also needs the Owner-role rule confirmed). Deployment authorized: NO. Shared-database migration authorized: NO. Production activated: NO. NOT READY to deploy: the real 0175/0176 migration needs the Owner's instruction naming the environment, plus a pre-migration snapshot; a screen-reader pass remains an external requirement. READY to begin step 1 of section 3 on the Owner's instruction.
