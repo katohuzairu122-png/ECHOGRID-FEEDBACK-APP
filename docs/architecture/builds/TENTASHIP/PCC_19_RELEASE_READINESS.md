@@ -30,7 +30,7 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 | #931 | Batch 3 + batches 8 and 12: E-2 sweep, REWARD-01, BDPN-FIX-03C, role-expiry tests, D-3 preparation | none | merged by the Owner (final head CI 30/30) |
 | #932 | PCC-18E cross-browser acceptance record and screen-reader requirement | none | merged by the Owner |
 | #933 | BDPN-FIX-03C real-browser validation (16 languages); phone overflow fix in the opening-hours rows | none | merged by the Owner (hosted CI 27/27 on head 2bc0b1ad; one runner-setup failure, one re-run) |
-| #934 | E-2 role-by-role matrix (63 tests); an Admin could make themselves Owner: Owner-role assignment now Owner-only | none | draft; hosted CI 26/26 on head 6abe5e83; Owner decision to confirm |
+| #934 | E-2 role-by-role matrix (63 tests); an Admin could make themselves Owner: Owner-role assignment now Owner-only | none | ready for review; hosted CI 26/26 on head 6abe5e83 (main merged in afterwards); Owner decision to confirm |
 | #935 | TSH-REDESIGN-01 execution-order and dependency assessment | none | draft; CI pending when written |
 
 ## 3. Proposed sequence (each step needs the Owner's explicit instruction naming the environment)
@@ -82,4 +82,4 @@ Classes: **Implemented** (code exists, tested locally or in CI, not independentl
 
 ## 7. Release readiness verdict
 
-Code complete and CI verified for everything merged; #933 merged; #934 CI verified and open (ready for review); #935 pending. Merge authorized: #933 and #934 await the Owner (#934 also needs the Owner-role rule confirmed). Deployment authorized: NO. Shared-database migration authorized: NO. Production activated: NO. NOT READY to deploy: the real 0175/0176 migration needs the Owner's instruction naming the environment, plus a pre-migration snapshot; a screen-reader pass remains an external requirement. READY to begin step 1 of section 3 on the Owner's instruction.
+Code complete and CI verified for everything merged; #933 merged; #934 CI verified and open (ready for review); #935 pending. Merge: #933 merged by the Owner; #934 awaits the Owner (it also needs the Owner-role rule confirmed). Deployment authorized: NO. Shared-database migration authorized: NO. Production activated: NO. NOT READY to deploy: the real 0175/0176 migration needs the Owner's instruction naming the environment, plus a pre-migration snapshot; a screen-reader pass remains an external requirement. READY to begin step 1 of section 3 on the Owner's instruction.
