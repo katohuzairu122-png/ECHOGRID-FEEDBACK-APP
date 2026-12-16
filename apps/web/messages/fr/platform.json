@@ -418,7 +418,8 @@
       "access": "Aperçu accès et sécurité",
       "staff": "Accès du personnel",
       "configuration": "Aperçu de la configuration",
-      "operations": "Aperçu des opérations"
+      "operations": "Aperçu des opérations",
+      "quality": "Qualité et retours"
     },
     "status": {
       "available": "Disponible",
@@ -582,6 +583,49 @@
       "classOperational": "Opérationnel",
       "classRestricted": "Restreint",
       "classProhibited": "Jamais modifiable"
+    },
+    "quality": {
+      "description": "Signalements sur l’orthographe, les traductions, l’affichage et le comportement. L’auteur n’est jamais affiché.",
+      "filterStatus": "Statut",
+      "filterCategory": "Catégorie",
+      "filterLanguage": "Langue",
+      "filterAll": "Tous",
+      "apply": "Filtrer",
+      "empty": "Aucun signalement ne correspond.",
+      "colReport": "Signalements",
+      "colRole": "Rôle de l’auteur",
+      "colReceived": "Reçu",
+      "oldest": "Plus ancien signalement non trié : {date}",
+      "back": "Retour aux signalements",
+      "descriptionLabel": "Signalement",
+      "pageLabel": "Page",
+      "deviceLabel": "Appareil",
+      "keyLabel": "Clé du texte",
+      "duplicateOf": "Doublon de",
+      "historyTitle": "Historique",
+      "noHistory": "Aucun changement pour l’instant.",
+      "internalNote": "Note interne",
+      "publicMessageLabel": "Message à l’auteur",
+      "formTitle": "Changer le statut",
+      "formTo": "Nouveau statut",
+      "formNote": "Note interne (jamais montrée à l’auteur)",
+      "formPublicMessage": "Message à l’auteur (facultatif)",
+      "formDuplicateOf": "ID du signalement d’origine",
+      "formSubmit": "Enregistrer le changement",
+      "saved": "Statut mis à jour.",
+      "errIllegal": "Ce changement n’est pas permis depuis le statut actuel.",
+      "errVerifier": "Une autre personne que celle qui l’a résolu doit le vérifier.",
+      "errInvalid": "Vérifiez les champs et réessayez.",
+      "errConflict": "Un signalement ouvert identique existe déjà.",
+      "errUnavailable": "Le changement n’a pas pu être enregistré.",
+      "roles": {
+        "customer": "Client",
+        "business_staff": "Personnel de l’entreprise",
+        "cashier": "Caissier",
+        "platform_staff": "Personnel de la plateforme"
+      },
+      "revisionLabel": "Version de la langue",
+      "appVersionLabel": "Version de l’application"
     }
   }
 }

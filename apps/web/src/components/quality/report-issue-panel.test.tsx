@@ -79,3 +79,19 @@ it('closes with Escape and returns focus to the trigger', async () => {
   await user.keyboard('{Escape}');
   expect(screen.getByRole('button', { name: 'Report an issue' })).toHaveFocus();
 });
+
+it('offers the optional text identifier only for the wording categories, and sends it with the report', async () => {
+  const user = await open();
+  const select = screen.getByLabelText('What kind of issue is it?', { selector: 'select' });
+  expect(screen.queryByLabelText('Text identifier (optional)')).toBeNull();
+  await user.selectOptions(select, 'FEATURE_NOT_WORKING');
+  expect(screen.queryByLabelText('Text identifier (optional)')).toBeNull();
+  await user.selectOptions(select, 'WRONG_TRANSLATION');
+  await user.type(screen.getByLabelText('Text identifier (optional)'), 'common.reportIssue.title');
+  expect(screen.getByText(/Only for staff and reviewers/)).toBeVisible();
+  await user.type(screen.getByLabelText('Describe the issue'), 'The title is wrong');
+  await user.click(screen.getByRole('button', { name: 'Send report' }));
+  await waitFor(() => expect(h.submit).toHaveBeenCalledTimes(1));
+  expect((h.submit.mock.calls[0]![1] as FormData).get('translationKey')).toBe('common.reportIssue.title');
+  expect(screen.queryByText(/app version and the language version/)).not.toBeNull();
+});

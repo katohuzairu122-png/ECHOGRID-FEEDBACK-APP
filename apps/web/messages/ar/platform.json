@@ -418,7 +418,8 @@
       "access": "نظرة عامة على الوصول والأمان",
       "staff": "وصول الموظفين",
       "configuration": "نظرة عامة على الإعدادات",
-      "operations": "نظرة عامة على العمليات"
+      "operations": "نظرة عامة على العمليات",
+      "quality": "الجودة والملاحظات"
     },
     "status": {
       "available": "متاح",
@@ -582,6 +583,49 @@
       "classOperational": "تشغيلي",
       "classRestricted": "مقيّد",
       "classProhibited": "غير قابل للتعديل أبدًا"
+    },
+    "quality": {
+      "description": "بلاغات عن الإملاء والترجمات والعرض والسلوك. لا يُعرض اسم المُبلِّغ أبدًا.",
+      "filterStatus": "الحالة",
+      "filterCategory": "الفئة",
+      "filterLanguage": "اللغة",
+      "filterAll": "الكل",
+      "apply": "تصفية",
+      "empty": "لا توجد بلاغات مطابقة.",
+      "colReport": "البلاغات",
+      "colRole": "دور المُبلِّغ",
+      "colReceived": "تاريخ الاستلام",
+      "oldest": "أقدم بلاغ لم يُفرز: {date}",
+      "back": "العودة إلى البلاغات",
+      "descriptionLabel": "البلاغ",
+      "pageLabel": "الصفحة",
+      "deviceLabel": "الجهاز",
+      "keyLabel": "مفتاح النص",
+      "duplicateOf": "مكرر لـ",
+      "historyTitle": "السجل",
+      "noHistory": "لا تغييرات بعد.",
+      "internalNote": "ملاحظة داخلية",
+      "publicMessageLabel": "رسالة إلى المُبلِّغ",
+      "formTitle": "تغيير الحالة",
+      "formTo": "الحالة الجديدة",
+      "formNote": "ملاحظة داخلية (لا تُعرض للمُبلِّغ أبدًا)",
+      "formPublicMessage": "رسالة إلى المُبلِّغ (اختياري)",
+      "formDuplicateOf": "معرّف البلاغ الأصلي",
+      "formSubmit": "حفظ التغيير",
+      "saved": "تم تحديث الحالة.",
+      "errIllegal": "هذا التغيير غير مسموح من الحالة الحالية.",
+      "errVerifier": "يجب أن يتحقق منه شخص غير الذي حلّه.",
+      "errInvalid": "تحقق من الحقول وحاول مرة أخرى.",
+      "errConflict": "يوجد بلاغ مفتوح مطابق بالفعل.",
+      "errUnavailable": "تعذّر حفظ التغيير.",
+      "roles": {
+        "customer": "عميل",
+        "business_staff": "موظف النشاط التجاري",
+        "cashier": "أمين الصندوق",
+        "platform_staff": "موظف المنصة"
+      },
+      "revisionLabel": "إصدار اللغة",
+      "appVersionLabel": "إصدار التطبيق"
     }
   }
 }

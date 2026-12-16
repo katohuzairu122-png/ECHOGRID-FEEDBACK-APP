@@ -50,3 +50,25 @@ await build({
   },
 });
 
+
+// QUALITY-01 batch 3: the report panel needs next/navigation and the report server action replaced by browser stand-ins (separate build so no other fixture changes).
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: '@/lib/actions/quality-report', replacement: path.join(here, 'stub-quality-report.ts') },
+    { find: 'next/link', replacement: path.join(here, 'stub-link.tsx') },
+    { find: 'next/navigation', replacement: path.join(here, 'stub-navigation.ts') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures'),
+    emptyOutDir: false,
+    minify: false,
+    rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'quality-panel-entry.tsx'), formats: ['iife'], name: 'QualityPanelEntry', fileName: () => 'quality-panel-entry.js' },
+  },
+});

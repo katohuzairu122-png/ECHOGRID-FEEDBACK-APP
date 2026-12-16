@@ -378,6 +378,33 @@
     "limit": "Has alcanzado el límite de informes de hoy. Inténtalo de nuevo mañana.",
     "invalid": "Revisa el tipo de problema y la descripción (de 5 a 2000 caracteres) e inténtalo de nuevo.",
     "unavailable": "No se pudo enviar el informe. Inténtalo de nuevo.",
-    "characters": "{count} de {max} caracteres"
+    "characters": "{count} de {max} caracteres",
+    "statuses": {
+      "SUBMITTED": "Recibido",
+      "TRIAGED": "Clasificado",
+      "UNDER_REVIEW": "En revisión",
+      "IN_PROGRESS": "En curso",
+      "RESOLVED": "Resuelto",
+      "VERIFIED": "Verificado",
+      "CLOSED": "Cerrado",
+      "DUPLICATE": "Duplicado",
+      "REJECTED": "No aceptado",
+      "REOPENED": "Reabierto"
+    },
+    "history": {
+      "title": "Mis informes",
+      "empty": "No has enviado ningún informe.",
+      "sent": "Enviado el {date}",
+      "teamMessage": "Mensaje del equipo",
+      "reopen": "Reabrir",
+      "reopenNote": "¿Por qué lo reabres?",
+      "reopenSend": "Reabrir informe",
+      "reopened": "El informe se reabrió.",
+      "reopenFailed": "No se pudo reabrir el informe.",
+      "link": "Ver mis informes"
+    },
+    "translationKeyLabel": "Identificador del texto (opcional)",
+    "translationKeyHint": "Solo para personal y revisores a quienes se les dio un identificador de texto. Si no, déjalo vacío.",
+    "contextVersions": "También se envían la versión de la aplicación y la del idioma cuando se conocen."
   }
 }

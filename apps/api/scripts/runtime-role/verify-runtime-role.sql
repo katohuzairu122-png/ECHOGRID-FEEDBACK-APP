@@ -580,6 +580,8 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
        ('qualification_rule_versions', 'INSERT'),
        ('qualification_rule_versions', 'SELECT'),
        ('qualification_rule_versions', 'UPDATE'),
+       ('quality_report_events', 'INSERT'),
+       ('quality_report_events', 'SELECT'),
        ('quality_reports', 'INSERT'),
        ('quality_reports', 'SELECT'),
        ('refresh_tokens', 'DELETE'),
@@ -1001,6 +1003,7 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('qualification_evidence_consumptions', 'INSERT', ''),
        ('qualification_rule_versions', 'INSERT', ''),
        ('qualification_rule_versions', 'UPDATE', ''),
+       ('quality_report_events', 'INSERT', ''),
        ('quality_reports', 'INSERT', ''),
        ('refresh_tokens', 'INSERT', ''),
        ('refresh_tokens', 'UPDATE', ''),
@@ -1082,7 +1085,11 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('platform_staff_invitations', 'UPDATE', 'accepted_by_user_id'),
        ('platform_staff_invitations', 'UPDATE', 'revoke_reason'),
        ('platform_staff_invitations', 'UPDATE', 'revoked_at'),
-       ('platform_staff_invitations', 'UPDATE', 'revoked_by_user_id')
+       ('platform_staff_invitations', 'UPDATE', 'revoked_by_user_id'),
+       ('quality_reports', 'UPDATE', 'duplicate_of_id'),
+       ('quality_reports', 'UPDATE', 'public_message'),
+       ('quality_reports', 'UPDATE', 'status'),
+       ('quality_reports', 'UPDATE', 'updated_at')
      ) allowed(tbl, verb, col) WHERE allowed.tbl = c.relname AND allowed.verb = v.verb AND (allowed.col = '' OR allowed.col = a.attname));
 
 -- V6 no privileged definer function is executable by the runtime (EXECUTE via PUBLIC counts).

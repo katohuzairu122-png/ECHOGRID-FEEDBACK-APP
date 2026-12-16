@@ -7,7 +7,10 @@ import { rateLimit, rateLimitByCustomer } from '../middleware/rate-limit';
 import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
-import { qualityReportInputSchema } from '@echo-grid-feedback/shared-types';
+import { qualityReportInputSchema, qualityReopenInputSchema, qualityTransitionInputSchema, qualityQueueQuerySchema } from '@echo-grid-feedback/shared-types';
+import { requirePlatformRole, type PlatformVariables } from '../middleware/require-platform-role';
+import { getQualityReport, listOwnQualityReports, listQualityQueue, qualitySummary, reopenOwnQualityReport, transitionQualityReport } from './quality-lifecycle.service';
+import { z } from 'zod';
 import { qualityReportsGate } from './quality-flag';
 import { resolveStaffReporterRole, submitQualityReport } from './quality-report.service';
 
@@ -15,6 +18,12 @@ async function withDb<T>(c: { env: Bindings; executionCtx: { waitUntil(p: Promis
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try { return await fn(db); } finally { c.executionCtx.waitUntil(close()); }
 }
+
+const reportId = (value: string): string => {
+  const parsed = z.string().uuid().safeParse(value);
+  if (!parsed.success) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  return parsed.data;
+};
 
 /** Customers. A generic 404 while the control is off; the reporter is the authenticated customer, never a body field. */
 export function createCustomerQualityReportRoutes(customerAuthenticate = defaultCustomerAuthenticate) {
@@ -25,6 +34,13 @@ export function createCustomerQualityReportRoutes(customerAuthenticate = default
     c.header('Cache-Control', 'private, no-store');
     const result = await withDb(c, (db) => submitQualityReport(db, { kind: 'customer', id: c.get('customerId'), role: 'customer' }, input));
     return ok(c, result, result.duplicate ? 200 : 201);
+  });
+  r.get('/', async (c) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await withDb(c, (db) => listOwnQualityReports(db, { kind: 'customer', id: c.get('customerId') }))); });
+  r.post('/:id/reopen', async (c) => {
+    const id = reportId(c.req.param('id'));
+    const input = await parseJsonBody(c.req.raw, qualityReopenInputSchema);
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, await withDb(c, (db) => reopenOwnQualityReport(db, { kind: 'customer', id: c.get('customerId') }, id, input.note)));
   });
   return r;
 }
@@ -42,4 +58,41 @@ staffQualityReportRoutes.post('/', async (c) => {
     return submitQualityReport(db, { kind: 'user', id: c.get('userId'), role }, input);
   });
   return ok(c, result, result.duplicate ? 200 : 201);
+});
+staffQualityReportRoutes.get('/', async (c) => {
+  if (c.get('impersonatedBy')) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, await withDb(c, (db) => listOwnQualityReports(db, { kind: 'user', id: c.get('userId') })));
+});
+staffQualityReportRoutes.post('/:id/reopen', async (c) => {
+  if (c.get('impersonatedBy')) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const id = reportId(c.req.param('id'));
+  const input = await parseJsonBody(c.req.raw, qualityReopenInputSchema);
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, await withDb(c, (db) => reopenOwnQualityReport(db, { kind: 'user', id: c.get('userId') }, id, input.note)));
+});
+
+/**
+ * Platform "Quality & Feedback" workspace. Support and admin only (the role is re-read from the database on every request). The reporter is never
+ * identified (role only); internal notes are shown to staff only; every transition is atomic, append-only and audited without the report text.
+ */
+export const platformQualityReportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables & PlatformVariables }>();
+platformQualityReportRoutes.use('*', qualityReportsGate as never, authenticate, requirePlatformRole(['support', 'admin']));
+platformQualityReportRoutes.get('/summary', async (c) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await withDb(c, (db) => qualitySummary(db))); });
+platformQualityReportRoutes.get('/', async (c) => {
+  const parsed = qualityQueueQuerySchema.safeParse(Object.fromEntries(new URL(c.req.url).searchParams));
+  if (!parsed.success) throw new AppError('Invalid filter.', 400, 'VALIDATION_ERROR');
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, await withDb(c, (db) => listQualityQueue(db, parsed.data)));
+});
+platformQualityReportRoutes.get('/:id', async (c) => {
+  const id = reportId(c.req.param('id'));
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, await withDb(c, (db) => getQualityReport(db, id)));
+});
+platformQualityReportRoutes.post('/:id/transition', async (c) => {
+  const id = reportId(c.req.param('id'));
+  const input = await parseJsonBody(c.req.raw, qualityTransitionInputSchema);
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, await withDb(c, (db) => transitionQualityReport(db, c.get('userId'), id, input)));
 });

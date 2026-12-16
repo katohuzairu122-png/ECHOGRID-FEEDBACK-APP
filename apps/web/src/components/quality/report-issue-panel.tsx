@@ -4,7 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { QUALITY_DESCRIPTION_MAX, QUALITY_REPORT_CATEGORIES, QUALITY_CONFIDENTIAL_CATEGORY, type QualityDeviceCategory } from '@echo-grid-feedback/shared-types';
+import { QUALITY_DESCRIPTION_MAX, QUALITY_REPORT_CATEGORIES, QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_TEXT_CATEGORIES, type QualityDeviceCategory } from '@echo-grid-feedback/shared-types';
 import { Button, Select, Textarea } from '@/components/ui';
 import { isReportPanelExcludedRoute } from '@/lib/quality-report-routes';
 import { submitQualityReportAction, type QualityReportState } from '@/lib/actions/quality-report';
@@ -30,6 +30,7 @@ export function ReportIssuePanel() {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
+  const [textKey, setTextKey] = useState('');
   const [device, setDevice] = useState<QualityDeviceCategory>('unknown');
   const [epoch, setEpoch] = useState(0);
   const [state, action, pending] = useActionState(submitQualityReportAction, INITIAL);
@@ -42,7 +43,7 @@ export function ReportIssuePanel() {
   // Focus returns to the trigger after the panel closes (the trigger is not mounted while the panel is open).
   useEffect(() => { if (!open && wasOpen.current) triggerRef.current?.focus(); wasOpen.current = open; }, [open]);
   useEffect(() => {
-    if (state.ok) { setCategory(''); setDescription(''); }
+    if (state.ok) { setCategory(''); setDescription(''); setTextKey(''); }
     setEpoch((n) => n + 1);
   }, [state]);
 
@@ -91,14 +92,25 @@ export function ReportIssuePanel() {
                   <p id={`${id}-hint`} className="mt-1 text-xs text-neutral-700">{t('descriptionHint')}</p>
                   <p id={`${id}-count`} className="text-xs text-neutral-700">{t('characters', { count: description.length, max: QUALITY_DESCRIPTION_MAX })}</p>
                 </div>
+                {(QUALITY_TEXT_CATEGORIES as readonly string[]).includes(category) && (
+                  <div>
+                    <label htmlFor={`${id}-key`} className="mb-1 block text-sm font-medium">{t('translationKeyLabel')}</label>
+                    <input id={`${id}-key`} name="translationKey" value={textKey} maxLength={160} dir="ltr" autoComplete="off" spellCheck={false}
+                      onChange={(e) => setTextKey(e.target.value)} aria-describedby={`${id}-key-hint`}
+                      className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" />
+                    <p id={`${id}-key-hint`} className="mt-1 text-xs text-neutral-700">{t('translationKeyHint')}</p>
+                  </div>
+                )}
                 <div className="rounded-md bg-neutral-50 p-3 text-xs text-neutral-800">
                   <p className="font-medium">{t('contextTitle')}</p>
                   <p className="mt-1">{t('contextBody')}</p>
+                  <p className="mt-1">{t('contextVersions')}</p>
                 </div>
                 <Button type="submit" disabled={pending || category === ''} className="w-full">{pending ? t('sending') : t('submit')}</Button>
               </>
             )}
           </form>
+          <Link href={pathname.startsWith('/loyalty') ? '/loyalty/dashboard/reports' : '/dashboard/reports'} className="mt-2 inline-block text-sm font-medium underline">{t('history.link')}</Link>
           {/* Outside the remounted form so the live region persists and the announcement is not lost. */}
           <div aria-live="polite" role="status" className="mt-2 min-h-5 text-sm">{message}</div>
         </section>

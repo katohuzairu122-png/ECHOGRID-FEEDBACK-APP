@@ -1957,13 +1957,27 @@
       ],
       "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
     },
+    "quality_report_events": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "QUALITY-01 batch 2: append-only history of report status changes. A database trigger forbids updates (except anonymising an actor) and deletes (except with the parent report) and denies TRUNCATE."
+    },
     "quality_reports": {
       "class": "RUNTIME",
       "verbs": [
         "INSERT",
         "SELECT"
       ],
-      "reason": "QUALITY-01 batch 1: a person's report of a product problem. The application inserts a report and reads it back (duplicate detection, daily cap). No update or delete in batch 1; the lifecycle (batch 2) will add its own audited, history-keeping verbs. Deletion happens through the reporter's account erasure (foreign-key cascade)."
+      "reason": "QUALITY-01: a person's report of a product problem. The application inserts a report, reads it back and, in batch 2, moves it through the lifecycle. A database trigger freezes every content column; only the status, public message, duplicate link and update time may change. Deletion happens through the reporter's account erasure (foreign-key cascade).",
+      "updateColumns": [
+        "duplicate_of_id",
+        "public_message",
+        "status",
+        "updated_at"
+      ]
     },
     "refresh_tokens": {
       "class": "RUNTIME",

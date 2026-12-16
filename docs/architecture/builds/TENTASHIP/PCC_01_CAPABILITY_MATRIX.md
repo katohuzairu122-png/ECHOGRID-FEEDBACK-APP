@@ -38,6 +38,7 @@ Legend: **E** existing workspace (UI + API), **P** partial (API only, or UI cove
 | Governance | GOV-ENG cases, evidence, overrides, signals | P | `/platform/governance` API only; no UI |
 | Governance | Community point rules, ledger, adjustments, pilot | P | `/platform/community-point-*`, `/platform/community-pilot` API only |
 | Communications | Support case, appeal counts and messaging limits | P (PCC-11) | `GET /platform/command-centre/communications`, page `/platform/communications` |
+| Communications | Quality & Feedback: report queue, detail, audited lifecycle (QUALITY-01 batch 2); support and admin; reporter shown by role only | Full workspace, listed only while `QUALITY_REPORTS_ENABLED` is "true" | `/platform/quality-reports`, pages `/platform/quality`, `/platform/quality/[id]` |
 | Communications | Support cases, appeals | P | `/platform/support` (control `GOV_ENG_SUPPORT_WEB_ENABLED`, off), `support/appeals` |
 | Communications | Messaging policy | P | `/platform/messaging-policy` API only |
 | Access & Security | Audit log | E | `/platform/audit-log` |

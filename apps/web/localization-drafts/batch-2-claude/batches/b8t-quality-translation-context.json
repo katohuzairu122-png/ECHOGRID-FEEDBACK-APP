@@ -1,0 +1,44 @@
+{
+  "common.reportIssue.translationKeyLabel": [
+    "टेक्स्ट पहचानकर्ता (वैकल्पिक)",
+    "متن کا شناختی نام (اختیاری)",
+    "Tagapagkilala ng teksto (opsyonal)",
+    "টেক্সট শনাক্তকারী (ঐচ্ছিক)",
+    "Kitambulisho cha maandishi (si lazima)",
+    "Ekiraga ky’ekiwandiiko (si kya buwaze)",
+    "Metin tanımlayıcısı (isteğe bağlı)",
+    "Text-Kennung (optional)",
+    "Identificador do texto (opcional)",
+    "Идентификатор текста (необязательно)",
+    "Pengenal teks (opsional)",
+    "文本标识符（可选）"
+  ],
+  "common.reportIssue.translationKeyHint": [
+    "केवल उन कर्मचारियों और समीक्षकों के लिए जिन्हें टेक्स्ट पहचानकर्ता दिया गया है। अन्यथा इसे खाली छोड़ें।",
+    "صرف ان عملے اور جائزہ کاروں کے لیے جنہیں متن کا شناختی نام دیا گیا ہو۔ ورنہ اسے خالی چھوڑ دیں۔",
+    "Para lamang sa staff at tagasuri na binigyan ng tagapagkilala ng teksto. Kung wala, iwanang blangko.",
+    "শুধু সেইসব কর্মী ও পর্যালোচকের জন্য যাঁদের টেক্সট শনাক্তকারী দেওয়া হয়েছে। অন্যথায় ফাঁকা রাখুন।",
+    "Kwa wafanyakazi na wakaguzi waliopewa kitambulisho cha maandishi pekee. Vinginevyo acha wazi.",
+    "Eri abakozi n’abakebera abaweereddwa ekiraga ky’ekiwandiiko bokka. Bwe kitaba bwe kityo, kireke nga kikalu.",
+    "Yalnızca metin tanımlayıcısı verilen personel ve gözden geçirenler içindir. Aksi halde boş bırakın.",
+    "Nur für Mitarbeitende und Prüfende, denen eine Text-Kennung genannt wurde. Sonst leer lassen.",
+    "Apenas para a equipa e revisores a quem foi dado um identificador de texto. Caso contrário, deixe vazio.",
+    "Только для сотрудников и проверяющих, которым выдали идентификатор текста. Иначе оставьте поле пустым.",
+    "Hanya untuk staf dan peninjau yang diberi pengenal teks. Jika tidak, biarkan kosong.",
+    "仅供获得文本标识符的员工和审核人员填写。否则请留空。"
+  ],
+  "common.reportIssue.contextVersions": [
+    "ऐप संस्करण और भाषा संस्करण भी भेजे जाते हैं, जब वे ज्ञात हों।",
+    "ایپ ورژن اور زبان ورژن بھی بھیجے جاتے ہیں جب وہ معلوم ہوں۔",
+    "Ipinapadala rin ang bersyon ng app at bersyon ng wika kapag alam ang mga ito.",
+    "অ্যাপের সংস্করণ ও ভাষার সংস্করণ জানা থাকলে সেগুলোও পাঠানো হয়।",
+    "Toleo la programu na toleo la lugha pia hutumwa vinapojulikana.",
+    "Enkyusa y’app n’eya olulimi nazo ziweerezebwa bwe zimanyiddwa.",
+    "Biliniyorsa uygulama sürümü ve dil sürümü de gönderilir.",
+    "Die App-Version und die Sprachversion werden ebenfalls gesendet, sofern bekannt.",
+    "A versão da aplicação e a do idioma também são enviadas quando conhecidas.",
+    "Версия приложения и версия языка также отправляются, если они известны.",
+    "Versi aplikasi dan versi bahasa juga dikirim bila diketahui.",
+    "若已知，应用版本和语言版本也会一并发送。"
+  ]
+}

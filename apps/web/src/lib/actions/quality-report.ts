@@ -2,6 +2,7 @@
 
 import { getLocale } from 'next-intl/server';
 import { qualityReportInputSchema, QUALITY_CONFIDENTIAL_CATEGORY } from '@echo-grid-feedback/shared-types';
+import { qualityContextExtras } from '@/lib/quality-report-context';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { hasCustomerSession } from '@/lib/customer-session';
@@ -21,10 +22,11 @@ export async function submitQualityReportAction(_previous: QualityReportState, f
   const category = String(form.get('category') ?? '');
   if (category === QUALITY_CONFIDENTIAL_CATEGORY) return { error: 'confidential' };
   const route = String(form.get('route') ?? '');
+  const locale = await getLocale();
   const parsed = qualityReportInputSchema.safeParse({
     category,
     description: String(form.get('description') ?? ''),
-    context: { route, locale: await getLocale(), deviceCategory: String(form.get('deviceCategory') ?? 'unknown') },
+    context: { route, locale, deviceCategory: String(form.get('deviceCategory') ?? 'unknown'), ...qualityContextExtras({ category, locale, translationKey: String(form.get('translationKey') ?? ''), appVersion: process.env.APP_VERSION }) },
   });
   if (!parsed.success) return { error: 'invalid' };
 
