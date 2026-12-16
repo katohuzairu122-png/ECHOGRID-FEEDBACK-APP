@@ -72,3 +72,26 @@ await build({
     lib: { entry: path.join(here, 'quality-panel-entry.tsx'), formats: ['iife'], name: 'QualityPanelEntry', fileName: () => 'quality-panel-entry.js' },
   },
 });
+
+// I18N-GOV-02I: the translation notice and the governance workspace parts need the router, link, language action and governance actions replaced by browser stand-ins.
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: '@/lib/actions/translation-governance', replacement: path.join(here, 'stub-translation-governance.ts') },
+    { find: '@/lib/actions/language', replacement: path.join(here, 'stub-language.ts') },
+    { find: 'next/link', replacement: path.join(here, 'stub-link.tsx') },
+    { find: 'next/navigation', replacement: path.join(here, 'stub-navigation.ts') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures'),
+    emptyOutDir: false,
+    minify: false,
+    rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'translation-entry.tsx'), formats: ['iife'], name: 'TranslationEntry', fileName: () => 'translation-entry.js' },
+  },
+});

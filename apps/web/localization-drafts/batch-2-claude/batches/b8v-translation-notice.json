@@ -1,0 +1,58 @@
+{
+  "common.translationNotice.title": [
+    "स्वचालित अनुवाद",
+    "خودکار ترجمہ",
+    "Awtomatikong salin",
+    "স্বয়ংক্রিয় অনুবাদ",
+    "Tafsiri ya kiotomatiki",
+    "Okuvvunula okw’otoma",
+    "Otomatik çeviri",
+    "Automatische Übersetzung",
+    "Tradução automática",
+    "Автоматический перевод",
+    "Terjemahan otomatis",
+    "自动翻译"
+  ],
+  "common.translationNotice.body": [
+    "इस भाषा का अनुवाद स्वचालित रूप से किया गया है और किसी व्यक्ति ने इसकी समीक्षा नहीं की है। कुछ पाठ गलत या अस्पष्ट हो सकते हैं।",
+    "اس زبان کا ترجمہ خودکار طریقے سے ہوا ہے اور کسی شخص نے اس کا جائزہ نہیں لیا۔ کچھ متن غلط یا غیر واضح ہو سکتا ہے۔",
+    "Awtomatikong isinalin ang wikang ito at hindi pa ito nasusuri ng tao. Maaaring mali o malabo ang ilang teksto.",
+    "এই ভাষাটি স্বয়ংক্রিয়ভাবে অনুবাদ করা হয়েছে এবং কোনো ব্যক্তি এটি পর্যালোচনা করেননি। কিছু লেখা ভুল বা অস্পষ্ট হতে পারে।",
+    "Lugha hii imetafsiriwa kiotomatiki na haijakaguliwa na mtu. Baadhi ya maandishi yanaweza kuwa si sahihi au si wazi.",
+    "Olulimi luno lwavvuunulwa mu ngeri ey’otoma era tewali muntu aluzzeemu kulwekebejja. Ebimu ku biwandiiko bisobola obutaba bituufu oba obutategeerekeka.",
+    "Bu dil otomatik olarak çevrilmiştir ve bir kişi tarafından gözden geçirilmemiştir. Bazı metinler yanlış veya belirsiz olabilir.",
+    "Diese Sprache wurde automatisch übersetzt und nicht von einer Person geprüft. Manche Texte können falsch oder unklar sein.",
+    "Este idioma foi traduzido automaticamente e não foi revisto por uma pessoa. Alguns textos podem estar errados ou pouco claros.",
+    "Этот язык переведён автоматически и не проверялся человеком. Некоторые тексты могут быть неверными или неясными.",
+    "Bahasa ini diterjemahkan secara otomatis dan belum ditinjau oleh seseorang. Beberapa teks mungkin salah atau tidak jelas.",
+    "此语言为自动翻译，尚未经人工审核。部分文字可能有误或不清楚。"
+  ],
+  "common.translationNotice.understood": [
+    "समझ गया",
+    "سمجھ گیا",
+    "Naunawaan",
+    "বুঝেছি",
+    "Nimeelewa",
+    "Nkitegedde",
+    "Anladım",
+    "Verstanden",
+    "Percebi",
+    "Понятно",
+    "Mengerti",
+    "知道了"
+  ],
+  "common.translationNotice.chooseLanguage": [
+    "दूसरी भाषा चुनें",
+    "دوسری زبان چنیں",
+    "Pumili ng ibang wika",
+    "অন্য ভাষা বেছে নিন",
+    "Chagua lugha nyingine",
+    "Londa olulimi olulala",
+    "Başka bir dil seçin",
+    "Andere Sprache wählen",
+    "Escolher outro idioma",
+    "Выбрать другой язык",
+    "Pilih bahasa lain",
+    "选择其他语言"
+  ]
+}
