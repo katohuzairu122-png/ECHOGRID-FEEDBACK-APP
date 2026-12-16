@@ -46,7 +46,7 @@ import { customerDeletionComposition } from './customer-account/customer-deletio
 import { customerMembershipRoutes } from './customer-relationships/customer-membership.routes';
 import { customerLanguageRoutes } from './customer-language/customer-language.routes';
 import { customerDiscoveryRoutes, businessDiscoveryRoutes } from './shuffle-discovery/discovery.routes';
-import { customerQualityReportRoutes, staffQualityReportRoutes, platformQualityReportRoutes } from './quality/quality-report.routes';
+import { customerQualityReportRoutes, publicQualityReportRoutes, staffQualityReportRoutes, platformQualityReportRoutes } from './quality/quality-report.routes';
 import { customerTranslationNoticeRoutes, staffTranslationNoticeRoutes, platformTranslationGovernanceRoutes } from './translation/translation-governance.routes';
 import { customerProfileRoutes } from './customer-profile/customer-profile.routes';
 import { businessAppearanceRoutes } from './business-appearance/business-appearance.routes';
@@ -270,6 +270,7 @@ api.route('/business-discovery', businessDiscoveryRoutes);
 // QUALITY-01: platform "Report an issue". DISABLED BY DEFAULT: generic 404 unless QUALITY_REPORTS_ENABLED is exactly "true".
 api.route('/customer-quality-reports', customerQualityReportRoutes);
 api.route('/staff-quality-reports', staffQualityReportRoutes);
+api.route('/public-quality-reports', publicQualityReportRoutes);
 api.route('/platform/quality-reports', platformQualityReportRoutes);
 // I18N-GOV-02C/02E/02F: translation notice and governance. DISABLED BY DEFAULT: generic 404 unless TRANSLATION_NOTICE_ENABLED / TRANSLATION_GOVERNANCE_ENABLED is exactly "true".
 api.route('/customer-translation-notice', customerTranslationNoticeRoutes);

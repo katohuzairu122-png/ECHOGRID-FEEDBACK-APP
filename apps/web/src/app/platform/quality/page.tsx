@@ -20,7 +20,7 @@ export default async function PlatformQualityPage({ searchParams }: PageProps) {
   const offset = Math.max(0, Math.min(10000, Number(sp.offset) || 0));
   const query = new URLSearchParams({ ...(status ? { status } : {}), ...(category ? { category } : {}), ...(locale ? { locale } : {}), limit: String(PAGE), offset: String(offset) });
   const [summary, queue] = await Promise.all([loadQuality<QualitySummary>('/platform/quality-reports/summary'), loadQuality<QualityQueue>(`/platform/quality-reports?${query}`)]);
-  const roleLabel = (r: string) => (['customer', 'business_staff', 'cashier', 'platform_staff'].includes(r) ? t(`roles.${r}` as 'roles.customer') : r);
+  const roleLabel = (r: string) => (['customer', 'business_staff', 'cashier', 'platform_staff', 'anonymous'].includes(r) ? t(`roles.${r}` as 'roles.customer') : r);
   const href = (o: number) => { const q = new URLSearchParams(query); q.set('offset', String(o)); return `/platform/quality?${q}`; };
 
   return (

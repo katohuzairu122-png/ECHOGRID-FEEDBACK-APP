@@ -623,7 +623,8 @@
         "customer": "Client",
         "business_staff": "Personnel de l’entreprise",
         "cashier": "Caissier",
-        "platform_staff": "Personnel de la plateforme"
+        "platform_staff": "Personnel de la plateforme",
+        "anonymous": "Visiteur anonyme"
       },
       "revisionLabel": "Version de la langue",
       "appVersionLabel": "Version de l’application"

@@ -27,6 +27,7 @@ vi.mock('../middleware/rate-limit', () => ({
   passwordChangeRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   managedCashierLoginRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   adminReauthRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
+  anonymousReportRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   cashierAuthRateLimit: (kind: string) => {
     mocks.limiterKinds.push(kind);
     return async (_c: unknown, next: () => Promise<void>) => next();

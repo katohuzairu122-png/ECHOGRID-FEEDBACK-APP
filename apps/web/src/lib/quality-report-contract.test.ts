@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { QUALITY_REPORT_CATEGORIES, QUALITY_REPORT_STATUSES, cleanReportText, normalizeReportRoute, qualityReportInputSchema } from '@echo-grid-feedback/shared-types';
-import { isReportPanelExcludedRoute } from './quality-report-routes';
+import { isAnonymousReportRoute, isReportPanelExcludedRoute } from './quality-report-routes';
 
 const ctx = { route: '/dashboard', locale: 'en' };
 describe('QUALITY-01 shared contract', () => {
@@ -36,5 +36,12 @@ describe('QUALITY-01 shared contract', () => {
   it('keeps the panel off sign-in, cashier and kiosk routes', () => {
     for (const p of ['/cashier', '/cashier/x', '/kiosk/y', '/login', '/loyalty/login', '/signup']) expect(isReportPanelExcludedRoute(p)).toBe(true);
     for (const p of ['/dashboard', '/loyalty/dashboard', '/platform']) expect(isReportPanelExcludedRoute(p)).toBe(false);
+  });
+});
+
+describe('QUALITY-01 batch 6: anonymous report routes', () => {
+  it('allows only the public-page allow-list, never sign-in, recovery, cashier, kiosk or signed-in areas', () => {
+    for (const p of ['/', '/legal/terms', '/terms', '/privacy', '/refunds', '/support', '/b/some-shop']) expect(isAnonymousReportRoute(p), p).toBe(true);
+    for (const p of ['/login', '/signup', '/forgot-password', '/reset-password', '/cashier', '/cashier/account', '/kiosk/x', '/invite/y', '/dashboard', '/platform', '/loyalty/dashboard', '/account', '/verify-email', '/business']) expect(isAnonymousReportRoute(p), p).toBe(false);
   });
 });

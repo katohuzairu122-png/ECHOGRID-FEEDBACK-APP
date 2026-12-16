@@ -1,0 +1,5 @@
+ALTER TABLE "quality_reports" DROP CONSTRAINT "quality_reports_one_reporter";--> statement-breakpoint
+ALTER TABLE "quality_reports" DROP CONSTRAINT "quality_reports_role_valid";--> statement-breakpoint
+CREATE UNIQUE INDEX "quality_reports_open_anonymous_uq" ON "quality_reports" USING btree ("dedupe_key") WHERE "quality_reports"."reporter_role" = 'anonymous' AND "quality_reports"."status" IN ('SUBMITTED','TRIAGED','UNDER_REVIEW','IN_PROGRESS','REOPENED');--> statement-breakpoint
+ALTER TABLE "quality_reports" ADD CONSTRAINT "quality_reports_one_reporter" CHECK (("quality_reports"."reporter_customer_id" IS NOT NULL)::int + ("quality_reports"."reporter_user_id" IS NOT NULL)::int = (CASE WHEN "quality_reports"."reporter_role" = 'anonymous' THEN 0 ELSE 1 END));--> statement-breakpoint
+ALTER TABLE "quality_reports" ADD CONSTRAINT "quality_reports_role_valid" CHECK ("quality_reports"."reporter_role" IN ('customer','business_staff','cashier','platform_staff','anonymous'));

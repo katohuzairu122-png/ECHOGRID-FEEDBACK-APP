@@ -17,7 +17,7 @@ export default async function PlatformQualityDetailPage({ params }: { params: Pr
   const r = await loadQuality<QualityDetail>(`/platform/quality-reports/${id}`);
   if (r === null) return <p role="status" className="text-sm text-neutral-700">{t('errUnavailable')}</p>;
   const when = (v: string) => format.dateTime(new Date(v), { dateStyle: 'medium', timeStyle: 'short' });
-  const roleLabel = (x: string) => (['customer', 'business_staff', 'cashier', 'platform_staff'].includes(x) ? t(`roles.${x}` as 'roles.customer') : x);
+  const roleLabel = (x: string) => (['customer', 'business_staff', 'cashier', 'platform_staff', 'anonymous'].includes(x) ? t(`roles.${x}` as 'roles.customer') : x);
   const options = QUALITY_TRANSITIONS[r.status as QualityReportStatus].filter((s) => s !== 'REOPENED');
 
   return (

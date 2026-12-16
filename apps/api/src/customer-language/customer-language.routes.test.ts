@@ -26,6 +26,7 @@ vi.mock('../middleware/rate-limit', () => ({
   cashierAuthRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   managedCashierLoginRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   adminReauthRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
+  anonymousReportRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
 }));
 vi.mock('../middleware/audit', () => ({ auditTrail: async (_c: unknown, next: () => Promise<void>) => next() }));
 
