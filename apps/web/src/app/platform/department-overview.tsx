@@ -72,6 +72,15 @@ export function accessGroups(d: AccessData): OverviewGroup[] {
   ];
 }
 
+export interface OperationsData { environment: string; release: string | null; alertDeliveryConfigured: boolean; jobs: Record<string, number> }
+export interface ConfigurationData { environment: string; controls: Array<{ key: string; enabled: boolean }> }
+
+export function operationsGroups(d: OperationsData): OverviewGroup[] {
+  return [
+    { key: 'jobs', rows: rows(d.jobs, [['mediaFailed7', 'mediaFailedLast7Days'], ['mediaStalled', 'mediaStalled'], ['deliveriesFailed24', 'shuffleDeliveriesFailedLast24Hours']]) },
+  ];
+}
+
 export function commercialGroups(d: CommercialData): OverviewGroup[] {
   return [
     { key: 'plans', rows: rows(d.plans, [['active', 'active'], ['inactive', 'inactive']]), href: '/platform/billing/plans', hrefLabelKey: 'billing' },
@@ -89,7 +98,7 @@ export async function loadOverview<T>(path: string): Promise<T | null> {
   }
 }
 
-export async function OverviewPage({ titleKey, groups, children }: { titleKey: 'loyalty' | 'publishing' | 'commercial' | 'enforcement' | 'communications' | 'access'; groups: OverviewGroup[] | null; children?: React.ReactNode }) {
+export async function OverviewPage({ titleKey, groups, children }: { titleKey: 'loyalty' | 'publishing' | 'commercial' | 'enforcement' | 'communications' | 'access' | 'operations' | 'configuration'; groups: OverviewGroup[] | null; children?: React.ReactNode }) {
   const [tw, t, tn, tc] = await Promise.all([
     getTranslations('platform.console.workspaces'), getTranslations('platform.console.overview'), getTranslations('platform.nav'), getTranslations('platform.console.cc'),
   ]);
@@ -142,5 +151,38 @@ export async function OwnerCard({ designated }: { designated: boolean }) {
   const t = await getTranslations('platform.console.overview');
   return (
     <Card data-testid="owner-designation"><CardContent className="pt-4 text-sm"><Badge variant={designated ? 'success' : 'warning'}>{designated ? t('ownerDesignated') : t('ownerNotDesignated')}</Badge></CardContent></Card>
+  );
+}
+
+export async function StatusCard({ data }: { data: OperationsData }) {
+  const t = await getTranslations('platform.console.overview');
+  const lines: Array<[string, string]> = [
+    [t('environment'), data.environment], [t('release'), data.release ?? t('releaseUnknown')], [t('database'), t('reachable')],
+    [t('alertDelivery'), data.alertDeliveryConfigured ? t('configured') : t('notConfigured')],
+  ];
+  return (
+    <Card data-testid="operations-status"><CardContent className="grid grid-cols-2 gap-3 pt-4 text-sm sm:grid-cols-4">
+      {lines.map(([label, value]) => (<div key={label}><p className="text-xs font-medium text-neutral-500">{label}</p><p className="text-neutral-900">{value}</p></div>))}
+    </CardContent></Card>
+  );
+}
+
+export async function ControlsList({ data }: { data: ConfigurationData }) {
+  const t = await getTranslations('platform.console.overview');
+  return (
+    <Card data-testid="configuration-controls">
+      <CardHeader><CardTitle>{t('controls')}</CardTitle><CardDescription>{t('controlsNote')}</CardDescription></CardHeader>
+      <CardContent>
+        {data.controls.length === 0 ? <p className="text-sm text-neutral-600">{t('noControls')}</p> : (
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {data.controls.map((c) => (
+              <li key={c.key} className="flex items-center justify-between gap-3 text-sm" data-testid={`config-${c.key}`}>
+                <code className="break-all text-xs text-neutral-700">{c.key}</code><Badge variant={c.enabled ? 'success' : 'neutral'}>{c.enabled ? t('on') : t('off')}</Badge>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }

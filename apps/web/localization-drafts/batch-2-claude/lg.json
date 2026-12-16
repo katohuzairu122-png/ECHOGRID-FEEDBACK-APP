@@ -1971,5 +1971,21 @@
   "platform.console.overview.audit7": "Ebikolebwa eby'okuyigga, nnaku 7",
   "platform.console.overview.staffActions7": "Ebikoleddwa abakozi, nnaku 7",
   "platform.console.overview.ownerDesignated": "Nnannyini kifo ateereddwawo",
-  "platform.console.overview.ownerNotDesignated": "Tewali nnannyini kifo ateereddwawo"
+  "platform.console.overview.ownerNotDesignated": "Tewali nnannyini kifo ateereddwawo",
+  "platform.console.workspaces.operations": "Okulaba emirimu",
+  "platform.console.workspaces.configuration": "Okulaba entegeka",
+  "platform.console.overview.environment": "Embeera",
+  "platform.console.overview.release": "Ekyafulumizibwa",
+  "platform.console.overview.releaseUnknown": "Tekirippoddwa",
+  "platform.console.overview.database": "Database",
+  "platform.console.overview.reachable": "Etuukirirwa",
+  "platform.console.overview.alertDelivery": "Okutuusa okulabula",
+  "platform.console.overview.configured": "Kitegekeddwa",
+  "platform.console.overview.notConfigured": "Tekitegekeddwa",
+  "platform.console.overview.jobs": "Emirimu egy'emabega",
+  "platform.console.overview.mediaFailed7": "Emirimu gya mikutu egyalemye, nnaku 7",
+  "platform.console.overview.mediaStalled": "Emirimu gya mikutu egyagaana",
+  "platform.console.overview.deliveriesFailed24": "Okutuusa okumanyisa okwalemye, ssaawa 24",
+  "platform.console.overview.controlsNote": "Ebiragiro bikyuka mu kutuusa okufugibwa kwokka. Enkyukakyuka mu kiseera ky'okukola tezifunika.",
+  "platform.console.overview.noControls": "Tewali biragiro by'ebikozesebwa bitegekeddwa."
 }

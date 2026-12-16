@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 vi.mock('server-only', () => ({}));
 import { describe, expect, it } from 'vitest';
-import { accessGroups, commercialGroups, communicationsGroups, governanceGroups, loyaltyGroups, publishingGroups } from './department-overview';
+import { accessGroups, commercialGroups, communicationsGroups, governanceGroups, loyaltyGroups, operationsGroups, publishingGroups } from './department-overview';
 
 describe('department overview groups (PCC-07/08/09)', () => {
   it('maps loyalty and B2B figures straight from the API fields, defaulting only an absent field to 0', () => {
@@ -35,5 +35,11 @@ describe('department overview groups (PCC-07/08/09)', () => {
     const a = accessGroups({ staff: { admin: 2, support: 1, billing: 1, suspended: 0 }, ownerDesignated: true, activity: { auditEventsLast24Hours: 9 } });
     expect(a[0]!.rows.map((r) => r.key)).toEqual(['admins', 'supportStaff', 'billingStaff', 'inactiveStaff']);
     expect(JSON.stringify([g, a])).not.toMatch(/complaint|email|name/i);
+  });
+  it('maps operations signals and never invents a health or uptime figure', () => {
+    const g = operationsGroups({ environment: 'production', release: 'abc123', alertDeliveryConfigured: true, jobs: { mediaFailedLast7Days: 2, mediaStalled: 1, shuffleDeliveriesFailedLast24Hours: 0 } });
+    expect(g.map((x) => x.key)).toEqual(['jobs']);
+    expect(g[0]!.rows).toEqual([{ key: 'mediaFailed7', value: 2 }, { key: 'mediaStalled', value: 1 }, { key: 'deliveriesFailed24', value: 0 }]);
+    expect(JSON.stringify(g)).not.toMatch(/uptime|health|percent/i);
   });
 });

@@ -1971,5 +1971,21 @@
   "platform.console.overview.audit7": "Mga kaganapan sa audit, 7 araw",
   "platform.console.overview.staffActions7": "Mga aksyon ng kawani, 7 araw",
   "platform.console.overview.ownerDesignated": "May itinalagang may-ari ng platform",
-  "platform.console.overview.ownerNotDesignated": "Walang itinalagang may-ari ng platform"
+  "platform.console.overview.ownerNotDesignated": "Walang itinalagang may-ari ng platform",
+  "platform.console.workspaces.operations": "Pangkalahatang-ideya ng operasyon",
+  "platform.console.workspaces.configuration": "Pangkalahatang-ideya ng configuration",
+  "platform.console.overview.environment": "Kapaligiran",
+  "platform.console.overview.release": "Release",
+  "platform.console.overview.releaseUnknown": "Hindi iniulat",
+  "platform.console.overview.database": "Database",
+  "platform.console.overview.reachable": "Maaabot",
+  "platform.console.overview.alertDelivery": "Paghahatid ng alerto",
+  "platform.console.overview.configured": "Naka-configure",
+  "platform.console.overview.notConfigured": "Hindi naka-configure",
+  "platform.console.overview.jobs": "Mga background job",
+  "platform.console.overview.mediaFailed7": "Bigong media job, 7 araw",
+  "platform.console.overview.mediaStalled": "Nakabinbing media job",
+  "platform.console.overview.deliveriesFailed24": "Bigong paghahatid ng abiso, 24 oras",
+  "platform.console.overview.controlsNote": "Nagbabago lang ang mga kontrol sa pamamagitan ng pinamamahalaang deployment. Hindi available ang mga pagbabago sa runtime.",
+  "platform.console.overview.noControls": "Walang naka-configure na kontrol ng feature."
 }
