@@ -1,13 +1,13 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, eq, isNull, sql } from 'drizzle-orm';
 import type { Bindings } from '../config/env';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
 import { resolveTenantContext, type TenantVariables } from '../middleware/tenant-context';
 import { requireBusinessWideAccess } from '../middleware/require-business-wide-access';
 import { requirePermission } from '../middleware/require-permission';
 import { createDb } from '../db/client';
-import { b2bParticipations, businessPublicProfiles, businesses } from '../db/schema';
+import { b2bParticipations, businessCategories, businessPublicProfiles, businesses } from '../db/schema';
 import { ok } from '../lib/response';
 import { parseJsonBody } from '../lib/validate';
 import { parseListPagination } from '../lib/list-pagination';
@@ -52,6 +52,25 @@ b2bRoutes.get('/overview', requirePermission('b2b:view'), async (c) => {
       canMessage: c.get('permissions').has('b2b:message'),
     }));
   } finally { c.executionCtx.waitUntil(close()); }
+});
+
+/**
+ * B2B-ACTIVATION-01 (01E): the authoritative business category catalogue for the discovery filters, readable before enrollment
+ * so the filter shows real category names (never raw identifiers). Category names only; no business data.
+ */
+b2bRoutes.get('/categories', requirePermission('b2b:view'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const data = await db
+      .select({ id: businessCategories.id, name: businessCategories.name, groupKey: businessCategories.groupKey })
+      .from(businessCategories)
+      .where(eq(businessCategories.isActive, true))
+      .orderBy(asc(businessCategories.sortOrder), asc(businessCategories.name));
+    c.header('Cache-Control', 'private, max-age=300');
+    return ok(c, { data });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
 });
 
 b2bRoutes.get('/commercial-access', requirePermission('b2b:view'), async (c) => {

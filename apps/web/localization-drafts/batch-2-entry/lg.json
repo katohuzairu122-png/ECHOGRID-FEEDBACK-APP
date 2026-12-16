@@ -3682,6 +3682,160 @@
       "status_resolved": "Kumaze okukolebwako",
       "status_dismissed": "Kugobeddwa",
       "status_all": "Embeera zonna"
+    },
+    "networkStatus": {
+      "allCategories": "Ebiti byonna",
+      "countryPlaceholder": "Wandiika erinnya ly'ensi",
+      "unreadCount": "Obutasomeddwa: {count}",
+      "readUnavailableSections": "Tetusobodde kuggulawo: {sections}. Ebitundu bino biyinza okulabika nga tebirina kantu olw'okuba okusaba kulemye, so si nti tewali kantu.",
+      "section": {
+        "commercialAccess": "By’osobola okukozesa ku pulaani yo",
+        "terms": "Amateeka g'okwetaba",
+        "unread": "Obubaka obutasomeddwa"
+      },
+      "state": {
+        "unavailable": "Ekitundu kino tekisobodde kuggulwawo kati.",
+        "participationRequired": "Kino kijja kuggulwawo bizinesi yo bw'eneewandiikibwa ku Mukutu gwa Bizinesi.",
+        "participationCta": "Laba ebikyetaagisa",
+        "verificationRequired": "Kino kijja kuggulwawo bizinesi yo bw'eneekakasibwa.",
+        "verificationCta": "Genda ku kukakasa bizinesi",
+        "planRequired": "Pulaani yo ey'kaakano terimu kitundu kino eky'Omukutu gwa Bizinesi."
+      },
+      "category": "Ekika kya bizinesi",
+      "country": "Ensi"
+    },
+    "readiness": {
+      "title": "Okuyingiza bizinesi yo mu mukutu",
+      "description": "Buli ddaala wansi wano liraga w'otuuse n'ekiddako okukola. Okuwandiisibwa kubaawo ng'amadaala gonna ageetaagisa gawedde.",
+      "optional": "Si kya buwaze",
+      "status": {
+        "done": "Kiwedde",
+        "action": "Ggwe okola",
+        "waiting": "Kikebejjebwa",
+        "blocked": "Tekinnaba kufunika"
+      },
+      "terms": {
+        "title": "Amateeka g'omukutu gafulumiziddwa",
+        "published": "Amateeka agaliwo ag'Omukutu gwa Bizinesi gafulumiziddwa.",
+        "notPublished": "Pulatifomu tennaba kufulumya mateeka g'Omukutu gwa Bizinesi. Okuwandiisibwa kujja kuggulwawo nga gakkiriziddwa era nga gafulumiziddwa."
+      },
+      "verification": {
+        "title": "Okukakasa bizinesi",
+        "verified": "Bizinesi yo ekakasiddwa.",
+        "inReview": "Ttiimu ya pulatifomu ekebera okukakasa kwo.",
+        "start": "Weereza ebikwata ku bizinesi yo n'ebiwandiiko okukakasibwa.",
+        "resolve": "Okukakasa kwo kwetaaga okulongoosebwa. Kiggulewo olabe ensonga n'ky'olina okuddamu okuweereza.",
+        "cta": "Ggulawo okukakasa bizinesi"
+      },
+      "profile": {
+        "title": "Ebikwata ku bizinesi eby'olukale",
+        "published": "Ebikwata ku bizinesi yo eby'olukale bifulumiziddwa.",
+        "publish": "Fulumya ebikwata ku bizinesi yo eby'olukale bizinesi endala zikuzuule.",
+        "cta": "Ggulawo ebikwata ku bizinesi eby'olukale"
+      },
+      "acceptance": {
+        "title": "Kkiriza amateeka g'omukutu",
+        "accepted": "Bizinesi yo ekkirizza amateeka agaliwo.",
+        "waitingForTerms": "Osobola okukkiriza ng'amateeka gamaze okufulumizibwa.",
+        "accept": "Soma era okkirize amateeka agaliwo wansi wano.",
+        "askManager": "Nannyini bizinesi oba maneja alina olukusa ku Mukutu gwa Bizinesi y'alina okukkiriza amateeka.",
+        "cta": "Soma amateeka"
+      },
+      "enrollment": {
+        "title": "Okuwandiisibwa",
+        "active": "Bizinesi yo ewandiisiddwa.",
+        "suspended": "Okwetaba kuyimiriziddwa. Ttiimu ya pulatifomu ejja kukutuukirira ku nsonga.",
+        "withdrawn": "Bizinesi yo yeggya ku mukutu.",
+        "inReview": "Okukkiriza kwo kuli eri ttiimu ya pulatifomu okuwandiisibwa.",
+        "afterPrerequisites": "Okuwandiisibwa kutandika ng'amadaala agali waggulu gawedde."
+      },
+      "plan": {
+        "title": "Ebikozesebwa eby'obusuubuzi",
+        "included": "Pulaani yo erimu okusaba obukolagana, obubaka n'okunoonyereza.",
+        "upgrade": "Okusaba obukolagana, obubaka n'okunoonyereza byetaaga pulaani ebirimu.",
+        "cta": "Laba pulaani"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "Omukutu gwa Bizinesi",
+      "back": "Ddayo ku kulondoola Omukutu gwa Bizinesi",
+      "title": "Amateeka g'okwetaba",
+      "description": "Teekateeka, weereza, kebera era otandike amateeka g'okwetaba mu Mukutu gwa Bizinesi. Buli nkyusa tekyusibwa ng'emaze okuteekebwateekebwa, era omuddukanya omulala y'alina okugikebera.",
+      "failed": "Tekiyiseemu. Kebera ebikwatako oddemu ogezeeko.",
+      "updated": "Kiterekeddwa.",
+      "loadFailed": "Amateeka tegasobodde kuggulwawo kati.",
+      "retry": "Ddamu ogezeeko",
+      "statusHeading": "Embeera eriwo",
+      "activeVersion": "Enkyusa ekola: {version}",
+      "noActiveVersion": "Tewali nkyusa ekola. Bizinesi tezisobola kuwandiisibwa okutuusa ng'emu ekola.",
+      "activationOn": "Ekifuga okutandika kikoleddwa: enkyusa ekkiriziddwa esobola okutandikibwa wano.",
+      "activationOff": "Ekifuga okutandika kiggaddwa. Enkyusa ekkiriziddwa esigala nga bwetyo okutuusa Nannyini lw'akikoleeza.",
+      "empty": "Tewannaba nkyusa ya mateeka.",
+      "stage": {
+        "draft": "Tekinnamalirizibwa",
+        "submitted": "Kuweereddwa okukeberebwa",
+        "approved": "Kikkiriziddwa",
+        "rejected": "Kigaanyiddwa",
+        "active": "Kikola",
+        "retired": "Egaddwa ddala"
+      },
+      "digest": "Akabonero ka SHA-256",
+      "author": "Omuwandiisi",
+      "authorYou": "ggwe",
+      "authorOther": "omuddukanya omulala",
+      "created": "Ekiseera we kyateekerwawo",
+      "effective": "Etandika okukola",
+      "history": "Ebyafaayo",
+      "event": {
+        "draft_created": "Enteekateeka ekoleddwa",
+        "submitted": "Kuwereddwayo",
+        "approved": "Kikkiriziddwa",
+        "rejected": "Kigaanyiddwa"
+      },
+      "showText": "Laga ebiwandiiko byonna",
+      "submit": "Sindika okukeberebwa",
+      "independentReviewNeeded": "Omuddukanya omulala y'alina okukebera enkyusa eno.",
+      "reviewReason": "Ebyawandiikibwa mu kukebera",
+      "approve": "Kkiriza",
+      "reject": "Gaana",
+      "confirmActivationSupersedes": "Nkakasa nti okuva kati enkyusa {version} edda mu kifo ky'enkyusa {previous} eri buli bizinesi.",
+      "confirmActivation": "Nkakasa nti okuva kati enkyusa {version} y'eba amateeka agakola.",
+      "activationReason": "Ensonga y'okutandika",
+      "activate": "Tandika enkyusa eno",
+      "approvedAwaitingActivation": "Kikkiriziddwa era kirindiridde okutandikibwa.",
+      "newDraft": "Enteekateeka empya",
+      "newDraftHint": "Kozesa akabonero k'enkyusa akapya buli mulundi. Ebiwandiiko tebisobola kukyusibwa nga bimaze okuterekebwa.",
+      "versionLabel": "Akabonero k'enkyusa",
+      "textLabel": "Ebiwandiiko byonna eby'amateeka",
+      "createDraft": "Kuuma enteekateeka etannaggwa",
+      "setupNavigation": "Okuteekateeka Omukutu gwa Bizinesi"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "Omukutu gwa Bizinesi",
+      "back": "Ddayo ku kulondoola Omukutu gwa Bizinesi",
+      "title": "Olukalala lw'abalindirira okuwandiisibwa",
+      "description": "Bizinesi ezikkirizza amateeka agakola mu ssaawa 24 eziyise era nga zirindiridde okuwandiisibwa. Bizinesi ezikakasiddwa zokka ze ziyinza okuwandiisibwa.",
+      "failed": "Okuwandiisa tekuyiseemu.",
+      "updated": "Bizinesi ewandiisiddwa.",
+      "loadFailed": "Olukalala telusobodde kuggulwawo kati.",
+      "retry": "Ddamu ogezeeko",
+      "empty": "Tewali bizinesi erindiridde.",
+      "termsVersion": "Enkyusa y'amateeka",
+      "verification": "Okukakasa",
+      "verificationState": {
+        "unverified": "Tekikakasiddwa",
+        "pending": "Kuweereddwayo",
+        "under_review": "Kyekenneenyezebwa",
+        "verified": "Kikakasiddwa",
+        "restricted": "Kikugiddwa",
+        "rejected": "Kigaanyiddwa",
+        "revoked": "Kisaziddwamu"
+      },
+      "acceptedAt": "Yakkiriza",
+      "expiresAt": "Okukkiriza kuggwaako",
+      "enroll": "Wandiisa",
+      "verificationFirst": "Kakasa bizinesi eno nga tonnagiwandiisa.",
+      "openVerification": "Ggulawo olukalala lw'okukakasa"
     }
   },
   "feedback": {

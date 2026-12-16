@@ -1,7 +1,8 @@
-import { and, eq, isNull, or, sql } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import { requireAuthoritativeB2bVerification } from './b2b-verification';
+import { readVerificationStatus } from '../business-verification/business-verification.service';
 import {
   auditLog,
   b2bModerationActions,
@@ -26,8 +27,9 @@ import {
  *
  * Fail-closed: with no active terms version (none is owner-approved yet) nothing can be accepted or enrolled.
  * The approved B2B permission model uses business-wide `b2b:manage` for terms acceptance. This is independent of
- * platform terms activation, which is intentionally not exposed here. Participation never touches loyalty, points,
- * credits, billing or customer data.
+ * platform terms activation. Participation never touches loyalty, points,
+ * credits, billing or customer data. B2B-ACTIVATION-01 adds `activateTerms`, reachable only while the platform
+ * activation control is on (B2B_TERMS_ACTIVATION_ENABLED).
  */
 export const B2B_ACCEPTANCE_ACTION = 'b2b.terms_accepted';
 const RECEIPT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
@@ -247,6 +249,129 @@ export class B2bParticipationService {
       });
       return { id: terms.id, version: terms.version, decision: input.decision };
     });
+  }
+
+  /**
+   * B2B-ACTIVATION-01: makes an independently approved draft the one active terms version. The caller must restate the exact
+   * SHA-256 digest of the text being activated and, when another version is active, the version it supersedes, so nothing is
+   * activated or retired by accident. Approval alone never activates terms; this step is separate and audited.
+   */
+  async activateTerms(input: {
+    platformAdminId: string;
+    version: string;
+    confirmDigest: string;
+    supersedesVersion?: string | null;
+    reason: string;
+  }) {
+    await this.requireActivePlatformAdmin(this.db, input.platformAdminId);
+    const reason = input.reason.trim();
+    if (reason.length < 1 || reason.length > REASON_MAX) {
+      throw deny(422, 'B2B_REASON_INVALID', `A reason of 1 to ${REASON_MAX} characters is required.`);
+    }
+    return this.db.transaction(async (tx) => {
+      const [terms] = await tx
+        .select()
+        .from(b2bTermsVersions)
+        .where(eq(b2bTermsVersions.version, input.version))
+        .for('update')
+        .limit(1);
+      if (!terms) throw deny(404, 'B2B_TERMS_VERSION_NOT_FOUND', 'Terms version not found.');
+      const document = await tx.query.b2bTermsDocuments.findFirst({
+        where: eq(b2bTermsDocuments.termsVersionId, terms.id),
+      });
+      const events = await tx.query.b2bTermsLifecycleEvents.findMany({
+        where: eq(b2bTermsLifecycleEvents.termsVersionId, terms.id),
+      });
+      const approved = events.some((event) => event.eventType === 'approved');
+      const rejected = events.some((event) => event.eventType === 'rejected');
+      if (terms.state !== 'draft' || !document || !approved || rejected) {
+        throw deny(409, 'B2B_TERMS_NOT_APPROVED', 'Only an independently approved draft can be activated.');
+      }
+      if ((await digestTerms(document.termsText)) !== terms.termsDigest || input.confirmDigest !== terms.termsDigest) {
+        throw deny(409, 'B2B_TERMS_DIGEST_MISMATCH', 'The confirmed digest does not match the approved terms text.');
+      }
+      const [current] = await tx
+        .select()
+        .from(b2bTermsVersions)
+        .where(eq(b2bTermsVersions.state, 'active'))
+        .for('update')
+        .limit(1);
+      if ((current?.version ?? null) !== (input.supersedesVersion ?? null)) {
+        throw deny(409, 'B2B_TERMS_SUPERSEDE_MISMATCH', 'Confirm the currently active version that this activation retires.');
+      }
+      if (current) {
+        await tx
+          .update(b2bTermsVersions)
+          .set({ state: 'retired', retiredAt: sql`now()` })
+          .where(and(eq(b2bTermsVersions.id, current.id), eq(b2bTermsVersions.state, 'active')));
+        await tx.insert(auditLog).values({
+          businessId: null,
+          actorUserId: input.platformAdminId,
+          action: 'b2b.terms_retired',
+          entityType: 'b2b_terms_version',
+          entityId: current.id,
+          metadata: { version: current.version, termsDigest: current.termsDigest, supersededBy: terms.version, reason },
+        });
+      }
+      const [activated] = await tx
+        .update(b2bTermsVersions)
+        .set({ state: 'active', effectiveAt: sql`now()` })
+        .where(and(eq(b2bTermsVersions.id, terms.id), eq(b2bTermsVersions.state, 'draft')))
+        .returning({ effectiveAt: b2bTermsVersions.effectiveAt });
+      if (!activated) throw deny(409, 'B2B_TERMS_STATE_CONFLICT', 'This terms version changed during activation.');
+      await tx.insert(auditLog).values({
+        businessId: null,
+        actorUserId: input.platformAdminId,
+        action: 'b2b.terms_activated',
+        entityType: 'b2b_terms_version',
+        entityId: terms.id,
+        metadata: { version: terms.version, termsDigest: terms.termsDigest, supersedes: current?.version ?? null, reason },
+      });
+      return {
+        id: terms.id,
+        version: terms.version,
+        termsDigest: terms.termsDigest,
+        state: 'active' as const,
+        effectiveAt: activated.effectiveAt,
+        retiredVersion: current?.version ?? null,
+      };
+    });
+  }
+
+  /**
+   * B2B-ACTIVATION-01 (01D/01I): fresh, unconsumed acceptances of the active terms that are waiting for platform enrollment, with
+   * each business's current verification state, so a platform admin can enroll within the receipt's validity window. Read-only.
+   */
+  async listPendingEnrollments(platformAdminId: string) {
+    await this.requireActivePlatformAdmin(this.db, platformAdminId);
+    const rows = await this.db
+      .select({
+        acceptanceRef: b2bTermsAcceptanceReceipts.id,
+        businessId: b2bTermsAcceptanceReceipts.businessId,
+        businessName: businesses.name,
+        consentingUserId: b2bTermsAcceptanceReceipts.actorUserId,
+        termsVersion: b2bTermsVersions.version,
+        acceptedAt: b2bTermsAcceptanceReceipts.acceptedAt,
+        expiresAt: b2bTermsAcceptanceReceipts.expiresAt,
+      })
+      .from(b2bTermsAcceptanceReceipts)
+      .innerJoin(b2bTermsVersions, and(eq(b2bTermsVersions.id, b2bTermsAcceptanceReceipts.termsVersionId), eq(b2bTermsVersions.state, 'active')))
+      .innerJoin(businesses, and(eq(businesses.id, b2bTermsAcceptanceReceipts.businessId), eq(businesses.status, 'active'), isNull(businesses.deletedAt)))
+      .where(and(isNull(b2bTermsAcceptanceReceipts.consumedAt), gt(b2bTermsAcceptanceReceipts.expiresAt, sql`now()`)))
+      .orderBy(desc(b2bTermsAcceptanceReceipts.acceptedAt))
+      .limit(100);
+    if (!rows.length) return [];
+    const enrolled = await this.db
+      .select({ businessId: b2bParticipations.businessId })
+      .from(b2bParticipations)
+      .where(inArray(b2bParticipations.businessId, [...new Set(rows.map((row) => row.businessId))]));
+    const skip = new Set(enrolled.map((row) => row.businessId));
+    const latest = new Map<string, (typeof rows)[number]>();
+    for (const row of rows) if (!skip.has(row.businessId) && !latest.has(row.businessId)) latest.set(row.businessId, row);
+    return Promise.all([...latest.values()].map(async (row) => ({
+      ...row,
+      verification: (await readVerificationStatus(this.db, row.businessId)).state,
+    })));
   }
 
   /** Business-side acceptance. Writes an audit receipt bound to the terms version and digest. */

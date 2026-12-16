@@ -3682,6 +3682,160 @@
       "status_resolved": "Imetatuliwa",
       "status_dismissed": "Imetupiliwa mbali",
       "status_all": "Hali zote"
+    },
+    "networkStatus": {
+      "allCategories": "Aina zote",
+      "countryPlaceholder": "Andika jina la nchi",
+      "unreadCount": "{count} haijasomwa",
+      "readUnavailableSections": "Hatukuweza kupakia: {sections}. Sehemu hizi zinaweza kuonekana tupu kwa sababu ombi lilishindwa, si kwa sababu hakuna kitu.",
+      "section": {
+        "commercialAccess": "Ufikiaji kulingana na kifurushi",
+        "terms": "Masharti ya ushiriki",
+        "unread": "Ujumbe ambao haujasomwa"
+      },
+      "state": {
+        "unavailable": "Sehemu hii haikuweza kupakiwa kwa sasa.",
+        "participationRequired": "Hii itafunguka biashara yako ikishasajiliwa katika Mtandao wa Biashara.",
+        "participationCta": "Angalia kinachohitajika bado",
+        "verificationRequired": "Hii itafunguka biashara yako ikishathibitishwa.",
+        "verificationCta": "Nenda kwenye uthibitishaji wa biashara",
+        "planRequired": "Kifurushi chako cha sasa hakijumuishi sehemu hii ya Mtandao wa Biashara."
+      },
+      "category": "Kategoria ya biashara",
+      "country": "Nchi"
+    },
+    "readiness": {
+      "title": "Kuingiza biashara yako kwenye mtandao",
+      "description": "Kila hatua hapa chini inaonyesha ulipo na unachopaswa kufanya baadaye. Usajili hufanyika baada ya hatua zote zinazohitajika kukamilika.",
+      "optional": "Si lazima",
+      "status": {
+        "done": "Imekamilika",
+        "action": "Hatua yako",
+        "waiting": "Inakaguliwa",
+        "blocked": "Bado haipatikani"
+      },
+      "terms": {
+        "title": "Masharti ya mtandao yamechapishwa",
+        "published": "Masharti ya sasa ya Mtandao wa Biashara yamechapishwa.",
+        "notPublished": "Jukwaa bado halijachapisha masharti ya Mtandao wa Biashara. Usajili utafunguliwa yakishaidhinishwa na kuchapishwa."
+      },
+      "verification": {
+        "title": "Uthibitishaji wa biashara",
+        "verified": "Biashara yako imethibitishwa.",
+        "inReview": "Timu ya jukwaa inakagua uthibitishaji wako.",
+        "start": "Wasilisha maelezo na nyaraka za biashara yako kwa uthibitishaji.",
+        "resolve": "Uthibitishaji wako unahitaji kushughulikiwa. Ufungue uone sababu na unachopaswa kutuma tena.",
+        "cta": "Fungua uthibitishaji wa biashara"
+      },
+      "profile": {
+        "title": "Wasifu wa umma wa biashara",
+        "published": "Wasifu wako wa umma umechapishwa.",
+        "publish": "Chapisha wasifu wako wa umma ili biashara nyingine zikupate.",
+        "cta": "Fungua wasifu wa umma"
+      },
+      "acceptance": {
+        "title": "Kubali masharti ya mtandao",
+        "accepted": "Biashara yako imekubali masharti ya sasa.",
+        "waitingForTerms": "Unaweza kukubali masharti yakishachapishwa.",
+        "accept": "Soma na ukubali masharti ya sasa hapa chini.",
+        "askManager": "Mmiliki au meneja mwenye ruhusa ya Mtandao wa Biashara anahitaji kukubali masharti.",
+        "cta": "Soma masharti"
+      },
+      "enrollment": {
+        "title": "Usajili",
+        "active": "Biashara yako imesajiliwa.",
+        "suspended": "Ushiriki umesimamishwa. Timu ya jukwaa itawasiliana nawe kuhusu sababu.",
+        "withdrawn": "Biashara yako imejiondoa kwenye mtandao.",
+        "inReview": "Ukubali wako uko kwa timu ya jukwaa kwa ajili ya usajili.",
+        "afterPrerequisites": "Usajili huanza baada ya hatua zilizo juu kukamilika."
+      },
+      "plan": {
+        "title": "Vipengele vya kibiashara",
+        "included": "Kifurushi chako kinajumuisha maombi ya ushirikiano, ujumbe na utafiti.",
+        "upgrade": "Maombi ya ushirikiano, ujumbe na utafiti yanahitaji kifurushi kinachoyajumuisha.",
+        "cta": "Angalia vifurushi"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "Mtandao wa Biashara",
+      "back": "Rudi kwenye usimamizi wa Mtandao wa Biashara",
+      "title": "Masharti ya ushiriki",
+      "description": "Andaa rasimu, wasilisha, kagua na uamilishe masharti ya ushiriki ya Mtandao wa Biashara. Kila toleo hubaki lilivyo baada ya kuandaliwa, na msimamizi mwingine lazima alikague.",
+      "failed": "Haikufanikiwa. Kagua maelezo kisha ujaribu tena.",
+      "updated": "Imehifadhiwa.",
+      "loadFailed": "Masharti hayakuweza kupakiwa kwa sasa.",
+      "retry": "Jaribu tena",
+      "statusHeading": "Hali ya sasa",
+      "activeVersion": "Toleo linalotumika: {version}",
+      "noActiveVersion": "Hakuna toleo linalotumika. Biashara haziwezi kusajiliwa hadi toleo moja litumike.",
+      "activationOn": "Kidhibiti cha kuamilisha kimewashwa: toleo lililoidhinishwa linaweza kuamilishwa hapa.",
+      "activationOff": "Kidhibiti cha kuamilisha kimezimwa. Toleo lililoidhinishwa hubaki limeidhinishwa hadi Mmiliki akiwashe.",
+      "empty": "Bado hakuna matoleo ya masharti.",
+      "stage": {
+        "draft": "Rasimu",
+        "submitted": "Imewasilishwa kwa ukaguzi",
+        "approved": "Imeidhinishwa",
+        "rejected": "Imekataliwa",
+        "active": "Inatumika",
+        "retired": "Umeondolewa kabisa"
+      },
+      "digest": "Alama ya SHA-256",
+      "author": "Mwandishi",
+      "authorYou": "wewe",
+      "authorOther": "msimamizi mwingine",
+      "created": "Wakati wa kuundwa",
+      "effective": "Inaanza kutumika",
+      "history": "Historia",
+      "event": {
+        "draft_created": "Rasimu imeandaliwa",
+        "submitted": "Imewasilishwa",
+        "approved": "Imeidhinishwa",
+        "rejected": "Imekataliwa"
+      },
+      "showText": "Onyesha maandishi yote",
+      "submit": "Wasilisha kwa ukaguzi",
+      "independentReviewNeeded": "Msimamizi mwingine lazima akague toleo hili.",
+      "reviewReason": "Maelezo ya ukaguzi",
+      "approve": "Idhinisha",
+      "reject": "Kataa",
+      "confirmActivationSupersedes": "Ninathibitisha kuwa toleo {version} linachukua nafasi ya toleo {previous} kwa kila biashara kuanzia sasa.",
+      "confirmActivation": "Ninathibitisha kuwa toleo {version} linakuwa masharti yanayotumika kuanzia sasa.",
+      "activationReason": "Sababu ya kuamilisha",
+      "activate": "Amilisha toleo hili",
+      "approvedAwaitingActivation": "Imeidhinishwa na inasubiri kuamilishwa.",
+      "newDraft": "Rasimu mpya",
+      "newDraftHint": "Tumia lebo mpya ya toleo kila mara. Maandishi hayawezi kubadilishwa baada ya kuhifadhiwa.",
+      "versionLabel": "Lebo ya toleo",
+      "textLabel": "Maandishi kamili ya masharti",
+      "createDraft": "Hifadhi rasimu",
+      "setupNavigation": "Mipangilio ya Mtandao wa Biashara"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "Mtandao wa Biashara",
+      "back": "Rudi kwenye usimamizi wa Mtandao wa Biashara",
+      "title": "Foleni ya usajili",
+      "description": "Biashara zilizokubali masharti yanayotumika katika saa 24 zilizopita na zinasubiri kusajiliwa. Ni biashara zilizothibitishwa tu zinazoweza kusajiliwa.",
+      "failed": "Usajili haukufanikiwa.",
+      "updated": "Biashara imesajiliwa.",
+      "loadFailed": "Foleni haikuweza kupakiwa kwa sasa.",
+      "retry": "Jaribu tena",
+      "empty": "Hakuna biashara zinazosubiri.",
+      "termsVersion": "Toleo la masharti",
+      "verification": "Uthibitishaji",
+      "verificationState": {
+        "unverified": "Haijathibitishwa",
+        "pending": "Imewasilishwa",
+        "under_review": "Inakaguliwa",
+        "verified": "Imethibitishwa",
+        "restricted": "Imewekewa vikwazo",
+        "rejected": "Imekataliwa",
+        "revoked": "Imebatilishwa"
+      },
+      "acceptedAt": "Imekubaliwa",
+      "expiresAt": "Ukubali unaisha",
+      "enroll": "Sajili",
+      "verificationFirst": "Thibitisha biashara hii kabla ya kuisajili.",
+      "openVerification": "Fungua foleni ya uthibitishaji"
     }
   },
   "feedback": {

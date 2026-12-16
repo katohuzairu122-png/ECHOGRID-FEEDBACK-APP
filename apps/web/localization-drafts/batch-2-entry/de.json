@@ -3682,6 +3682,160 @@
       "status_resolved": "Abgeschlossen",
       "status_dismissed": "Abgewiesen",
       "status_all": "Alle Statuswerte"
+    },
+    "networkStatus": {
+      "allCategories": "Alle Kategorien",
+      "countryPlaceholder": "Land eingeben",
+      "unreadCount": "{count} ungelesen",
+      "readUnavailableSections": "Nicht geladen werden konnte: {sections}. Diese Bereiche wirken eventuell leer, weil die Anfrage fehlgeschlagen ist, nicht weil dort nichts vorhanden ist.",
+      "section": {
+        "commercialAccess": "Zugriff nach Tarif",
+        "terms": "Teilnahmebedingungen",
+        "unread": "Ungelesene Nachrichten"
+      },
+      "state": {
+        "unavailable": "Dieser Bereich konnte gerade nicht geladen werden.",
+        "participationRequired": "Dieser Bereich öffnet sich, sobald Ihr Unternehmen im Unternehmensnetzwerk aufgenommen ist.",
+        "participationCta": "Offene Schritte ansehen",
+        "verificationRequired": "Dieser Bereich öffnet sich, sobald Ihr Unternehmen verifiziert ist.",
+        "verificationCta": "Zur Unternehmensverifizierung",
+        "planRequired": "Ihr aktueller Tarif umfasst diesen Teil des Unternehmensnetzwerks nicht."
+      },
+      "category": "Branche",
+      "country": "Land"
+    },
+    "readiness": {
+      "title": "Ihr Unternehmen ins Netzwerk bringen",
+      "description": "Jeder Schritt unten zeigt, wo Sie stehen und was als Nächstes zu tun ist. Die Aufnahme erfolgt, sobald alle erforderlichen Schritte erledigt sind.",
+      "optional": "Freiwillig",
+      "status": {
+        "done": "Erledigt",
+        "action": "Ihr Schritt",
+        "waiting": "In Prüfung",
+        "blocked": "Noch nicht verfügbar"
+      },
+      "terms": {
+        "title": "Netzwerkbedingungen veröffentlicht",
+        "published": "Die aktuellen Bedingungen des Unternehmensnetzwerks sind veröffentlicht.",
+        "notPublished": "Die Plattform hat noch keine Bedingungen für das Unternehmensnetzwerk veröffentlicht. Die Aufnahme ist möglich, sobald sie genehmigt und veröffentlicht sind."
+      },
+      "verification": {
+        "title": "Unternehmensverifizierung",
+        "verified": "Ihr Unternehmen ist verifiziert.",
+        "inReview": "Ihre Verifizierung wird vom Plattformteam geprüft.",
+        "start": "Reichen Sie Ihre Unternehmensangaben und Dokumente zur Verifizierung ein.",
+        "resolve": "Ihre Verifizierung erfordert Ihr Handeln. Öffnen Sie sie, um den Grund zu sehen und was Sie erneut senden müssen.",
+        "cta": "Unternehmensverifizierung öffnen"
+      },
+      "profile": {
+        "title": "Öffentliches Unternehmensprofil",
+        "published": "Ihr öffentliches Profil ist veröffentlicht.",
+        "publish": "Veröffentlichen Sie Ihr öffentliches Profil, damit andere Unternehmen Sie finden.",
+        "cta": "Öffentliches Profil öffnen"
+      },
+      "acceptance": {
+        "title": "Netzwerkbedingungen annehmen",
+        "accepted": "Ihr Unternehmen hat die aktuellen Bedingungen angenommen.",
+        "waitingForTerms": "Sie können annehmen, sobald die Bedingungen veröffentlicht sind.",
+        "accept": "Lesen Sie die aktuellen Bedingungen unten und nehmen Sie sie an.",
+        "askManager": "Eine Inhaberin, ein Inhaber oder eine Führungskraft mit Berechtigung für das Unternehmensnetzwerk muss die Bedingungen annehmen.",
+        "cta": "Bedingungen lesen"
+      },
+      "enrollment": {
+        "title": "Aufnahme",
+        "active": "Ihr Unternehmen ist aufgenommen.",
+        "suspended": "Die Teilnahme ist ausgesetzt. Das Plattformteam meldet sich wegen des Grundes bei Ihnen.",
+        "withdrawn": "Ihr Unternehmen ist aus dem Netzwerk ausgetreten.",
+        "inReview": "Ihre Annahme liegt dem Plattformteam zur Aufnahme vor.",
+        "afterPrerequisites": "Die Aufnahme beginnt, sobald die Schritte oben erledigt sind."
+      },
+      "plan": {
+        "title": "Kommerzielle Funktionen",
+        "included": "Ihr Tarif umfasst Partnerschaftsanfragen, Nachrichten und Marktforschung.",
+        "upgrade": "Für Partnerschaftsanfragen, Nachrichten und Marktforschung brauchen Sie einen Tarif, der sie enthält.",
+        "cta": "Tarife ansehen"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "Unternehmensnetzwerk",
+      "back": "Zurück zur Aufsicht über das Unternehmensnetzwerk",
+      "title": "Teilnahmebedingungen",
+      "description": "Teilnahmebedingungen des Unternehmensnetzwerks entwerfen, einreichen, prüfen und aktivieren. Jede Version ist nach dem Entwurf unveränderlich und muss von einer anderen Administratorin oder einem anderen Administrator geprüft werden.",
+      "failed": "Das hat nicht geklappt. Prüfen Sie die Angaben und versuchen Sie es erneut.",
+      "updated": "Gespeichert.",
+      "loadFailed": "Die Bedingungen konnten gerade nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "statusHeading": "Aktueller Stand",
+      "activeVersion": "Aktive Version: {version}",
+      "noActiveVersion": "Keine Version ist aktiv. Unternehmen können erst aufgenommen werden, wenn eine aktiv ist.",
+      "activationOn": "Die Aktivierungssteuerung ist eingeschaltet: Eine genehmigte Version kann hier aktiviert werden.",
+      "activationOff": "Die Aktivierungssteuerung ist ausgeschaltet. Eine genehmigte Version bleibt genehmigt, bis der Owner die Steuerung einschaltet.",
+      "empty": "Noch keine Versionen der Bedingungen.",
+      "stage": {
+        "draft": "Entwurf",
+        "submitted": "Zur Prüfung eingereicht",
+        "approved": "Genehmigt",
+        "rejected": "Abgelehnt",
+        "active": "Aktiv",
+        "retired": "Dauerhaft eingestellt"
+      },
+      "digest": "SHA-256-Prüfsumme",
+      "author": "Verfasst von",
+      "authorYou": "Sie",
+      "authorOther": "jemand anderes aus der Administration",
+      "created": "Erstellt am",
+      "effective": "Gültig ab",
+      "history": "Verlauf",
+      "event": {
+        "draft_created": "Entwurf erstellt",
+        "submitted": "Eingereicht",
+        "approved": "Genehmigt",
+        "rejected": "Abgelehnt"
+      },
+      "showText": "Vollständigen Text anzeigen",
+      "submit": "Zur Prüfung einreichen",
+      "independentReviewNeeded": "Diese Version muss von einer anderen Person aus der Administration geprüft werden.",
+      "reviewReason": "Prüfvermerk",
+      "approve": "Genehmigen",
+      "reject": "Ablehnen",
+      "confirmActivationSupersedes": "Ich bestätige, dass Version {version} ab sofort für alle Unternehmen Version {previous} ersetzt.",
+      "confirmActivation": "Ich bestätige, dass Version {version} ab sofort die aktiven Bedingungen sind.",
+      "activationReason": "Grund für die Aktivierung",
+      "activate": "Diese Version aktivieren",
+      "approvedAwaitingActivation": "Genehmigt und wartet auf Aktivierung.",
+      "newDraft": "Neuer Entwurf",
+      "newDraftHint": "Verwenden Sie jedes Mal eine neue Versionsbezeichnung. Der Text lässt sich nach dem Speichern nicht mehr ändern.",
+      "versionLabel": "Versionsbezeichnung",
+      "textLabel": "Vollständiger Text der Bedingungen",
+      "createDraft": "Entwurf speichern",
+      "setupNavigation": "Einrichtung des Unternehmensnetzwerks"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "Unternehmensnetzwerk",
+      "back": "Zurück zur Aufsicht über das Unternehmensnetzwerk",
+      "title": "Aufnahmewarteschlange",
+      "description": "Unternehmen, die die aktiven Bedingungen in den letzten 24 Stunden angenommen haben und auf die Aufnahme warten. Nur verifizierte Unternehmen können aufgenommen werden.",
+      "failed": "Die Aufnahme hat nicht geklappt.",
+      "updated": "Unternehmen aufgenommen.",
+      "loadFailed": "Die Warteschlange konnte gerade nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "empty": "Keine Unternehmen warten.",
+      "termsVersion": "Version der Bedingungen",
+      "verification": "Verifizierung",
+      "verificationState": {
+        "unverified": "Nicht verifiziert",
+        "pending": "Eingereicht",
+        "under_review": "In Prüfung",
+        "verified": "Verifiziert",
+        "restricted": "Eingeschränkt",
+        "rejected": "Abgelehnt",
+        "revoked": "Widerrufen"
+      },
+      "acceptedAt": "Angenommen am",
+      "expiresAt": "Annahme gültig bis",
+      "enroll": "Aufnehmen",
+      "verificationFirst": "Verifizieren Sie dieses Unternehmen vor der Aufnahme.",
+      "openVerification": "Verifizierungswarteschlange öffnen"
     }
   },
   "feedback": {

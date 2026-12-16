@@ -3682,6 +3682,160 @@
       "status_resolved": "Nalutas",
       "status_dismissed": "Ibinasura",
       "status_all": "Lahat ng katayuan"
+    },
+    "networkStatus": {
+      "allCategories": "Lahat ng kategorya",
+      "countryPlaceholder": "Mag-type ng bansa",
+      "unreadCount": "{count} hindi pa nababasa",
+      "readUnavailableSections": "Hindi namin na-load ang: {sections}. Maaaring mukhang walang laman ang mga seksyong ito dahil pumalya ang kahilingan, hindi dahil wala talagang laman.",
+      "section": {
+        "commercialAccess": "Access ayon sa plan",
+        "terms": "Mga tuntunin sa paglahok",
+        "unread": "Mga hindi pa nababasang mensahe"
+      },
+      "state": {
+        "unavailable": "Hindi ma-load ang seksyong ito sa ngayon.",
+        "participationRequired": "Magbubukas ito kapag naka-enroll na ang negosyo mo sa Network ng Negosyo.",
+        "participationCta": "Tingnan kung ano pa ang kailangan",
+        "verificationRequired": "Magbubukas ito kapag beripikado na ang negosyo mo.",
+        "verificationCta": "Pumunta sa beripikasyon ng negosyo",
+        "planRequired": "Hindi kasama sa kasalukuyang plan mo ang bahaging ito ng Network ng Negosyo."
+      },
+      "category": "Kategorya ng negosyo",
+      "country": "Bansa"
+    },
+    "readiness": {
+      "title": "Pagpasok ng negosyo mo sa network",
+      "description": "Ipinapakita ng bawat hakbang sa ibaba kung nasaan ka na at ano ang susunod na gagawin. Nangyayari ang enrollment kapag tapos na ang lahat ng kailangang hakbang.",
+      "optional": "Puwedeng laktawan",
+      "status": {
+        "done": "Tapos na",
+        "action": "Ikaw ang kikilos",
+        "waiting": "Sinusuri",
+        "blocked": "Hindi pa available"
+      },
+      "terms": {
+        "title": "Nailathala ang mga tuntunin ng network",
+        "published": "Nailathala na ang kasalukuyang mga tuntunin ng Network ng Negosyo.",
+        "notPublished": "Hindi pa naglalathala ang platform ng mga tuntunin ng Network ng Negosyo. Magbubukas ang enrollment kapag naaprubahan at nailathala na ang mga ito."
+      },
+      "verification": {
+        "title": "Beripikasyon ng negosyo",
+        "verified": "Beripikado na ang negosyo mo.",
+        "inReview": "Sinusuri ng platform team ang beripikasyon mo.",
+        "start": "Isumite ang detalye at mga dokumento ng negosyo mo para sa beripikasyon.",
+        "resolve": "May kailangang ayusin sa beripikasyon mo. Buksan ito para makita ang dahilan at ang dapat ipadala ulit.",
+        "cta": "Buksan ang beripikasyon ng negosyo"
+      },
+      "profile": {
+        "title": "Pampublikong profile ng negosyo",
+        "published": "Nailathala na ang pampublikong profile mo.",
+        "publish": "Ilathala ang pampublikong profile mo para mahanap ka ng ibang negosyo.",
+        "cta": "Buksan ang pampublikong profile"
+      },
+      "acceptance": {
+        "title": "Tanggapin ang mga tuntunin ng network",
+        "accepted": "Tinanggap na ng negosyo mo ang kasalukuyang mga tuntunin.",
+        "waitingForTerms": "Puwede mo itong tanggapin kapag nailathala na ang mga tuntunin.",
+        "accept": "Basahin at tanggapin ang kasalukuyang mga tuntunin sa ibaba.",
+        "askManager": "Kailangang tanggapin ng may-ari o manager na may pahintulot sa Network ng Negosyo ang mga tuntunin.",
+        "cta": "Basahin ang mga tuntunin"
+      },
+      "enrollment": {
+        "title": "Enrollment sa network",
+        "active": "Naka-enroll na ang negosyo mo.",
+        "suspended": "Suspendido ang paglahok. Kokontakin ka ng platform team tungkol sa dahilan.",
+        "withdrawn": "Umalis na ang negosyo mo sa network.",
+        "inReview": "Nasa platform team na ang pagtanggap mo para sa enrollment.",
+        "afterPrerequisites": "Magsisimula ang enrollment kapag tapos na ang mga hakbang sa itaas."
+      },
+      "plan": {
+        "title": "Mga komersyal na feature",
+        "included": "Kasama sa plan mo ang mga kahilingan sa partnership, pagmemensahe at pananaliksik.",
+        "upgrade": "Kailangan ng plan na may kasamang mga kahilingan sa partnership, pagmemensahe at pananaliksik.",
+        "cta": "Tingnan ang mga plan"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "Network ng Negosyo",
+      "back": "Bumalik sa pangangasiwa ng Network ng Negosyo",
+      "title": "Mga tuntunin sa paglahok",
+      "description": "Gumawa ng burador, isumite, suriin at i-activate ang mga tuntunin sa paglahok ng Network ng Negosyo. Hindi na nababago ang bawat bersyon kapag na-draft na, at ibang administrator ang dapat sumuri rito.",
+      "failed": "Hindi ito natuloy. Suriin ang mga detalye at subukan ulit.",
+      "updated": "Na-save na.",
+      "loadFailed": "Hindi ma-load ang mga tuntunin sa ngayon.",
+      "retry": "Subukan ulit",
+      "statusHeading": "Kasalukuyang kalagayan",
+      "activeVersion": "Aktibong bersyon: {version}",
+      "noActiveVersion": "Walang aktibong bersyon. Hindi makakapag-enroll ang mga negosyo hangga't walang aktibo.",
+      "activationOn": "Naka-on ang kontrol sa activation: puwedeng gawing aktibo rito ang naaprubahang bersyon.",
+      "activationOff": "Naka-off ang kontrol sa activation. Mananatiling aprubado ang naaprubahang bersyon hanggang i-on ng May-ari ang kontrol.",
+      "empty": "Wala pang bersyon ng mga tuntunin.",
+      "stage": {
+        "draft": "Burador",
+        "submitted": "Naisumite para sa pagsusuri",
+        "approved": "Naaprubahan",
+        "rejected": "Tinanggihan",
+        "active": "Aktibo",
+        "retired": "Hindi na ginagamit"
+      },
+      "digest": "Digest na SHA-256",
+      "author": "May-akda",
+      "authorYou": "ikaw",
+      "authorOther": "ibang administrator",
+      "created": "Petsa ng paggawa",
+      "effective": "Epektibo mula",
+      "history": "Kasaysayan",
+      "event": {
+        "draft_created": "Ginawang burador",
+        "submitted": "Naisumite",
+        "approved": "Inaprubahan",
+        "rejected": "Tinanggihan"
+      },
+      "showText": "Ipakita ang buong teksto",
+      "submit": "Isumite para sa pagsusuri",
+      "independentReviewNeeded": "Ibang administrator ang dapat sumuri sa bersyong ito.",
+      "reviewReason": "Tala sa pagsusuri",
+      "approve": "Aprubahan",
+      "reject": "Tanggihan",
+      "confirmActivationSupersedes": "Kinukumpirma kong papalitan ng bersyon {version} ang bersyon {previous} para sa bawat negosyo simula ngayon.",
+      "confirmActivation": "Kinukumpirma kong ang bersyon {version} na ang magiging aktibong mga tuntunin simula ngayon.",
+      "activationReason": "Dahilan ng pag-activate",
+      "activate": "I-activate ang bersyong ito",
+      "approvedAwaitingActivation": "Naaprubahan at naghihintay ng activation.",
+      "newDraft": "Bagong burador",
+      "newDraftHint": "Gumamit ng bagong label ng bersyon sa bawat pagkakataon. Hindi na mababago ang teksto pagkatapos itong i-save.",
+      "versionLabel": "Label ng bersyon",
+      "textLabel": "Buong teksto ng mga tuntunin",
+      "createDraft": "I-save ang burador",
+      "setupNavigation": "Pag-set up ng Network ng Negosyo"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "Network ng Negosyo",
+      "back": "Bumalik sa pangangasiwa ng Network ng Negosyo",
+      "title": "Pila ng enrollment",
+      "description": "Mga negosyong tumanggap ng aktibong mga tuntunin sa nakaraang 24 na oras at naghihintay ma-enroll. Ang mga beripikadong negosyo lang ang puwedeng i-enroll.",
+      "failed": "Hindi natuloy ang enrollment.",
+      "updated": "Na-enroll na ang negosyo.",
+      "loadFailed": "Hindi ma-load ang pila sa ngayon.",
+      "retry": "Subukan ulit",
+      "empty": "Walang negosyong naghihintay.",
+      "termsVersion": "Bersyon ng mga tuntunin",
+      "verification": "Beripikasyon",
+      "verificationState": {
+        "unverified": "Hindi beripikado",
+        "pending": "Naisumite",
+        "under_review": "Sinusuri",
+        "verified": "Beripikado",
+        "restricted": "Pinaghigpitan",
+        "rejected": "Tinanggihan",
+        "revoked": "Binawi"
+      },
+      "acceptedAt": "Tinanggap",
+      "expiresAt": "Mag-e-expire ang pagtanggap",
+      "enroll": "I-enroll",
+      "verificationFirst": "I-verify muna ang negosyong ito bago i-enroll.",
+      "openVerification": "Buksan ang pila ng beripikasyon"
     }
   },
   "feedback": {
