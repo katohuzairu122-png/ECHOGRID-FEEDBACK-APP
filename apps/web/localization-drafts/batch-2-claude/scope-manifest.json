@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2314,
+  "sourceKeysInNamespaces": 2316,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2246,
+  "inScope": 2248,
   "byBatch": {
-    "b1-shared-ui": 327,
+    "b1-shared-ui": 328,
     "b2-dashboard": 640,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 575,
+    "b5-platform": 576,
     "b6-legal": 197
   },
   "keys": [
@@ -597,6 +597,11 @@
     },
     {
       "key": "common.linkedAccounts.unlinkHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.anonymousNote",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
@@ -9182,6 +9187,11 @@
     },
     {
       "key": "platform.console.quality.revisionLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.roles.anonymous",
       "namespace": "platform",
       "batch": "b5-platform"
     },

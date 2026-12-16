@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "یہ صرف پلیٹ فارم ایڈمن کر سکتا ہے۔",
   "platform.console.translation.errApprover": "جس نے اصلاح تجویز کی وہ اسے منظور نہیں کر سکتا۔",
   "platform.console.translation.errRevision": "تجویز کے بعد اس زبان کا ورژن نہیں بدلا۔ پہلے زیر نگرانی تبدیلی جاری کریں۔",
-  "platform.console.translation.back": "ترجمہ کی نگرانی پر واپس"
+  "platform.console.translation.back": "ترجمہ کی نگرانی پر واپس",
+  "common.reportIssue.anonymousNote": "آپ سائن اِن نہیں ہیں، اس لیے ہم اس اطلاع کا جواب نہیں دے سکتے۔ براہ کرم اپنا نام، رابطے کی تفصیلات یا دیگر ذاتی معلومات شامل نہ کریں۔",
+  "platform.console.quality.roles.anonymous": "گمنام وزیٹر"
 }

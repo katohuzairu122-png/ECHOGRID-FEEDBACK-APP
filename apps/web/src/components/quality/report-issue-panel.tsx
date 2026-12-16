@@ -4,9 +4,9 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { QUALITY_DESCRIPTION_MAX, QUALITY_REPORT_CATEGORIES, QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_TEXT_CATEGORIES, type QualityDeviceCategory } from '@echo-grid-feedback/shared-types';
+import { QUALITY_ANONYMOUS_DESCRIPTION_MAX, QUALITY_DESCRIPTION_MAX, QUALITY_REPORT_CATEGORIES, QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_TEXT_CATEGORIES, type QualityDeviceCategory } from '@echo-grid-feedback/shared-types';
 import { Button, Select, Textarea } from '@/components/ui';
-import { isReportPanelExcludedRoute } from '@/lib/quality-report-routes';
+import { isAnonymousReportRoute, isReportPanelExcludedRoute } from '@/lib/quality-report-routes';
 import { submitQualityReportAction, type QualityReportState } from '@/lib/actions/quality-report';
 
 const INITIAL: QualityReportState = {};
@@ -24,7 +24,7 @@ function detectDevice(): QualityDeviceCategory {
  * is doing: it opens only when asked and the page stays usable. Fields are controlled and the form remounts after each completed action (React 19 resets
  * uncontrolled fields after an action, which would lose what the person typed after a failure). The panel only shows what will be sent.
  */
-export function ReportIssuePanel() {
+export function ReportIssuePanel({ anonymous = false }: { anonymous?: boolean } = {}) {
   const t = useTranslations('common.reportIssue');
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
@@ -47,7 +47,8 @@ export function ReportIssuePanel() {
     setEpoch((n) => n + 1);
   }, [state]);
 
-  if (isReportPanelExcludedRoute(pathname)) return null;
+  if (isReportPanelExcludedRoute(pathname) || (anonymous && !isAnonymousReportRoute(pathname))) return null;
+  const maxChars = anonymous ? QUALITY_ANONYMOUS_DESCRIPTION_MAX : QUALITY_DESCRIPTION_MAX;
   const confidential = category === QUALITY_CONFIDENTIAL_CATEGORY || state.error === 'confidential';
   const message = state.ok === 'sent' ? t('success') : state.ok === 'duplicate' ? t('duplicate')
     : state.error === 'invalid' ? t('invalid') : state.error === 'limit' ? t('limit') : state.error === 'unavailable' ? t('unavailable') : null;
@@ -71,6 +72,15 @@ export function ReportIssuePanel() {
           <form key={epoch} action={action} className="mt-3 space-y-3">
             <input type="hidden" name="route" value={pathname} />
             <input type="hidden" name="deviceCategory" value={device} />
+            {anonymous && (
+              <>
+                {/* Honeypot: invisible and unreachable for people; a bot that fills every field is answered with a quiet success and nothing is stored. */}
+                <div aria-hidden="true" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', opacity: 0, pointerEvents: 'none' }}>
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+                </div>
+                <p role="note" className="rounded-md bg-neutral-50 p-3 text-xs text-neutral-800">{t('anonymousNote')}</p>
+              </>
+            )}
             <div>
               <label htmlFor={`${id}-category`} className="mb-1 block text-sm font-medium">{t('categoryLabel')}</label>
               <Select id={`${id}-category`} name="category" value={category} required onChange={(e) => setCategory(e.target.value)}>
@@ -87,10 +97,10 @@ export function ReportIssuePanel() {
               <>
                 <div>
                   <label htmlFor={`${id}-description`} className="mb-1 block text-sm font-medium">{t('descriptionLabel')}</label>
-                  <Textarea id={`${id}-description`} name="description" value={description} required minLength={5} maxLength={QUALITY_DESCRIPTION_MAX}
+                  <Textarea id={`${id}-description`} name="description" value={description} required minLength={5} maxLength={maxChars}
                     onChange={(e) => setDescription(e.target.value)} aria-describedby={`${id}-hint ${id}-count`} />
                   <p id={`${id}-hint`} className="mt-1 text-xs text-neutral-700">{t('descriptionHint')}</p>
-                  <p id={`${id}-count`} className="text-xs text-neutral-700">{t('characters', { count: description.length, max: QUALITY_DESCRIPTION_MAX })}</p>
+                  <p id={`${id}-count`} className="text-xs text-neutral-700">{t('characters', { count: description.length, max: maxChars })}</p>
                 </div>
                 {(QUALITY_TEXT_CATEGORIES as readonly string[]).includes(category) && (
                   <div>
@@ -110,7 +120,7 @@ export function ReportIssuePanel() {
               </>
             )}
           </form>
-          <Link href={pathname.startsWith('/loyalty') ? '/loyalty/dashboard/reports' : '/dashboard/reports'} className="mt-2 inline-block text-sm font-medium underline">{t('history.link')}</Link>
+          {!anonymous && <Link href={pathname.startsWith('/loyalty') ? '/loyalty/dashboard/reports' : '/dashboard/reports'} className="mt-2 inline-block text-sm font-medium underline">{t('history.link')}</Link>}
           {/* Outside the remounted form so the live region persists and the announcement is not lost. */}
           <div aria-live="polite" role="status" className="mt-2 min-h-5 text-sm">{message}</div>
         </section>

@@ -405,7 +405,8 @@
     },
     "translationKeyLabel": "Text identifier (optional)",
     "translationKeyHint": "Only for staff and reviewers who were given a text identifier. Leave it empty otherwise.",
-    "contextVersions": "The app version and the language version are also sent when they are known."
+    "contextVersions": "The app version and the language version are also sent when they are known.",
+    "anonymousNote": "You are not signed in, so we cannot reply to this report. Please do not include your name, contact details or other personal information."
   },
   "translationNotice": {
     "title": "Automatic translation",

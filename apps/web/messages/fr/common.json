@@ -405,7 +405,8 @@
     },
     "translationKeyLabel": "Identifiant du texte (facultatif)",
     "translationKeyHint": "Réservé au personnel et aux relecteurs à qui un identifiant de texte a été communiqué. Sinon, laissez vide.",
-    "contextVersions": "La version de l’application et celle de la langue sont aussi envoyées lorsqu’elles sont connues."
+    "contextVersions": "La version de l’application et celle de la langue sont aussi envoyées lorsqu’elles sont connues.",
+    "anonymousNote": "Vous n’êtes pas connecté ; nous ne pouvons donc pas répondre à ce signalement. N’indiquez pas votre nom, vos coordonnées ni d’autres informations personnelles."
   },
   "translationNotice": {
     "title": "Traduction automatique",
