@@ -23,3 +23,4 @@ Approve the notice wording (and decide whether legal must see it); decide whethe
 - Notice wording `draft-1`: approved by the Owner as product copy. No legal approval is claimed; activation of `TRANSLATION_NOTICE_ENABLED` still needs the Owner's explicit instruction naming the environment.
 - QUALITY-01 defaults confirmed (10 categories, 730 days, 20/day, 30-day reopen, support and admin triage); reporter notifications: none.
 - Independent validation: the Owner's reply did not name a path. No validation was performed and no record was created; a Claude-family self-review does not satisfy 02B.
+- Independent validation: the Owner chose to DEFER it. No validation has run; all 12 drafted languages stay AI_TRANSLATED.
