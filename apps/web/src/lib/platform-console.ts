@@ -60,6 +60,7 @@ export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
   access: [
     { href: '/platform/audit-log', label: 'auditLog', icon: 'chart', roles: ALL, status: 'limited' },
     { href: '/platform/access', label: 'console:access', icon: 'shield', roles: ADMIN, status: 'limited' },
+    { href: '/platform/staff', label: 'console:staff', icon: 'shield', roles: ADMIN, status: 'limited' },
   ],
   systemOperations: [{ href: '/platform/operations', label: 'console:operations', icon: 'chart', roles: ADMIN, status: 'limited' }],
   configuration: [{ href: '/platform/configuration', label: 'console:configuration', icon: 'settings', roles: ADMIN, status: 'limited' }],

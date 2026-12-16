@@ -37,6 +37,16 @@ export class CustomerSanctionRepository extends BaseRepository {
       .limit(limit);
   }
 
+  /** Verifies the customer's hash chain in the database (migration 0175). Read-only. */
+  async chainStatus(customerId: string): Promise<{ valid: boolean; entries: number; firstBrokenSequence: number | null }> {
+    const result = await this.db.execute(
+      sql`select valid, entries::int as entries, first_broken_seq::int as first_broken_seq from customer_sanctions_chain_status(${customerId}::uuid)`,
+    );
+    const row = result.rows[0] as { valid: boolean; entries: number; first_broken_seq: number | null } | undefined;
+    if (!row) throw new Error('Chain status returned no row');
+    return { valid: row.valid, entries: Number(row.entries), firstBrokenSequence: row.first_broken_seq == null ? null : Number(row.first_broken_seq) };
+  }
+
   async countWarnings(customerId: string): Promise<number> {
     const [row] = await this.db
       .select({ n: sql<number>`count(*)::int` })

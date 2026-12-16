@@ -1,15 +1,4 @@
 {
- "branches.form.nameLabel": {
-  "de": "Name"
- },
- "branches.qr.title": {
-  "fil": "QR code",
-  "pt": "QR code"
- },
- "branches.qrButton": {
-  "fil": "QR code",
-  "pt": "QR code"
- },
  "common.appName": "Tentaship",
  "common.tentashipBadges.title": "Tentaship Badges",
  "common.tentashipCampaign.title": "Tentaship Shuffle",
@@ -30,6 +19,20 @@
  "common.tentashipGovernance.policyVersion": {
   "de": "Version {version}"
  },
+ "dashboard.nav.menuTitle": {
+  "fil": "Menu",
+  "pt": "Menu",
+  "id": "Menu"
+ },
+ "dashboard.nav.profile": {
+  "fil": "Profile"
+ },
+ "dashboard.nav.support": {
+  "de": "Support"
+ },
+ "dashboard.nav.team": {
+  "de": "Team"
+ },
  "dashboard.billing.entitlements.features.sandbox.name": {
   "fil": "Sandbox",
   "sw": "Sandbox",
@@ -44,19 +47,10 @@
  "dashboard.billing.plans.catalog.free.name": "Free",
  "dashboard.billing.plans.catalog.growth.name": "Growth",
  "dashboard.billing.plans.catalog.starter.name": "Starter",
- "dashboard.nav.menuTitle": {
-  "fil": "Menu",
-  "pt": "Menu",
-  "id": "Menu"
- },
- "dashboard.nav.profile": {
-  "fil": "Profile"
- },
- "dashboard.nav.support": {
-  "de": "Support"
- },
- "dashboard.nav.team": {
-  "de": "Team"
+ "dashboard.settings.profileEmailLabel": {
+  "fil": "Email",
+  "lg": "Email",
+  "id": "Email"
  },
  "dashboard.publicProfile.locales.ar": "العربية",
  "dashboard.publicProfile.locales.en": "English",
@@ -77,10 +71,16 @@
   "fil": "Website",
   "de": "Website"
  },
- "dashboard.settings.profileEmailLabel": {
-  "fil": "Email",
-  "lg": "Email",
-  "id": "Email"
+ "branches.form.nameLabel": {
+  "de": "Name"
+ },
+ "branches.qr.title": {
+  "fil": "QR code",
+  "pt": "QR code"
+ },
+ "branches.qrButton": {
+  "fil": "QR code",
+  "pt": "QR code"
  },
  "dashboard.surveys.builder.desktop": {
   "fil": "Desktop",
@@ -102,30 +102,6 @@
  },
  "dashboard.surveys.templates.postVisit.options.service": {
   "de": "Service"
- },
- "landing.lp.acquisition.visual.bronze": {
-  "de": "Bronze",
-  "pt": "Bronze"
- },
- "landing.lp.acquisition.visual.gold": {
-  "de": "Gold"
- },
- "landing.lp.community.items.badges.title": "Tentaship Badges",
- "landing.lp.community.items.drops.title": "Tentaship Drops",
- "landing.lp.community.items.shuffle.title": "Tentaship Shuffle",
- "landing.lp.community.title": {
-  "de": "Tentaship Community"
- },
- "landing.lp.live.plusOne": {
-  "fil": "+1 stamp"
- },
- "landing.lp.profilePage.email": {
-  "fil": "Email",
-  "lg": "Email",
-  "id": "Email"
- },
- "landing.lp.wallet.demoBadge": {
-  "de": "Demonstration"
  },
  "landing.marketing.footer.cookies": {
   "de": "Cookies",
@@ -153,26 +129,41 @@
   "de": "Feedback",
   "pt": "Feedback"
  },
- "legal.privacyCenter.business.channel.email": {
+ "landing.lp.community.items.badges.title": "Tentaship Badges",
+ "landing.lp.community.items.drops.title": "Tentaship Drops",
+ "landing.lp.community.items.shuffle.title": "Tentaship Shuffle",
+ "landing.lp.acquisition.visual.bronze": {
+  "de": "Bronze",
+  "pt": "Bronze"
+ },
+ "landing.lp.acquisition.visual.gold": {
+  "de": "Gold"
+ },
+ "landing.lp.community.title": {
+  "de": "Tentaship Community"
+ },
+ "landing.lp.live.plusOne": {
+  "fil": "+1 stamp"
+ },
+ "landing.lp.wallet.demoBadge": {
+  "de": "Demonstration"
+ },
+ "landing.lp.profilePage.email": {
   "fil": "Email",
-  "lg": "Email"
- },
- "legal.privacyCenter.business.channel.sms": "SMS",
- "legal.privacyCenter.business.channel.whatsapp": "WhatsApp",
- "legal.privacyCenter.history.status": {
-  "de": "Status",
-  "id": "Status"
- },
- "legal.privacyCenter.history.version": {
-  "de": "Version"
- },
- "legal.privacyCenter.rights.details": {
-  "de": "Details (optional)"
+  "lg": "Email",
+  "id": "Email"
  },
  "platform.auditLog.filters.actorUserIdPlaceholder": "UUID",
  "platform.auditLog.filters.businessIdPlaceholder": "UUID",
  "platform.auditLog.systemActor": {
   "de": "System"
+ },
+ "platform.nav.roleLabels.admin": {
+  "de": "Admin",
+  "id": "Admin"
+ },
+ "platform.nav.roleLabels.support": {
+  "de": "Support"
  },
  "platform.billing.planForm.nameLabel": {
   "de": "Name"
@@ -193,55 +184,68 @@
   "pt": "Status",
   "id": "Status"
  },
- "platform.businesses.detail.teamTitle": {
-  "fil": "Team",
-  "de": "Team"
- },
  "platform.businesses.filters.statusLabel": {
   "de": "Status",
   "pt": "Status",
   "id": "Status"
- },
- "platform.console.business.subscription": {
-  "fil": "Subscription"
- },
- "platform.console.departments.commandCentre": {
-  "fil": "Command Centre"
- },
- "platform.console.overview.database": {
-  "fil": "Database",
-  "lg": "Database"
- },
- "platform.console.overview.drops": "Tentaship Drops",
- "platform.console.overview.govOverrides": {
-  "de": "Overrides"
- },
- "platform.console.overview.release": {
-  "fil": "Release",
-  "de": "Release"
- },
- "platform.console.overview.supportStaff": {
-  "de": "Support"
- },
- "platform.console.status.available": {
-  "fil": "Available"
- },
- "platform.customers.detail.summary": {
-  "fil": "Customer"
  },
  "platform.customers.statusLabel": {
   "de": "Status",
   "pt": "Status",
   "id": "Status"
  },
- "platform.nav.roleLabels.admin": {
-  "de": "Admin",
-  "id": "Admin"
+ "platform.businesses.detail.teamTitle": {
+  "fil": "Team",
+  "de": "Team"
  },
- "platform.nav.roleLabels.support": {
-  "de": "Support"
+ "platform.customers.detail.summary": {
+  "fil": "Customer"
  },
  "platform.verification.entity.nonprofit": {
   "fil": "Non-profit"
+ },
+ "legal.privacyCenter.business.channel.sms": "SMS",
+ "legal.privacyCenter.business.channel.whatsapp": "WhatsApp",
+ "legal.privacyCenter.business.channel.email": {
+  "fil": "Email",
+  "lg": "Email"
+ },
+ "legal.privacyCenter.rights.details": {
+  "de": "Details (optional)"
+ },
+ "legal.privacyCenter.history.status": {
+  "de": "Status",
+  "id": "Status"
+ },
+ "legal.privacyCenter.history.version": {
+  "de": "Version"
+ },
+ "platform.console.departments.commandCentre": {
+  "fil": "Command Centre"
+ },
+ "platform.console.status.available": {
+  "fil": "Available"
+ },
+ "platform.console.business.subscription": {
+  "fil": "Subscription"
+ },
+ "platform.console.overview.drops": "Tentaship Drops",
+ "platform.console.overview.govOverrides": {
+  "de": "Overrides"
+ },
+ "platform.console.overview.supportStaff": {
+  "de": "Support"
+ },
+ "platform.console.staff.status": {
+  "de": "Status",
+  "id": "Status"
+ },
+ "platform.console.overview.database": {
+  "fil": "Database",
+  "lg": "Database"
+ },
+ "platform.console.overview.release": {
+  "fil": "Release",
+  "de": "Release"
  }
 }

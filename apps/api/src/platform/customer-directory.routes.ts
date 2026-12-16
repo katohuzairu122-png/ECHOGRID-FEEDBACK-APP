@@ -5,6 +5,7 @@ import { getAccountReportForReview, listOpenAccountReports, reviewAccountReport,
 import {
   applyCustomerSanctionSchema,
   MAX_CUSTOMER_SUSPENSION_DAYS,
+  type CustomerHistoryIntegrityDto,
   type CustomerSanctionEntryDto,
   type PlatformCustomerDetailDto,
   type PlatformCustomerDto,
@@ -192,6 +193,36 @@ platformCustomerRoutes.get('/:id', requirePlatformRole(['support', 'admin']), as
 });
 
 /**
+ * PCC-18: verifies the tamper-evident moderation history of one customer. Read-only, counts and a flag only (no entry content). The chain
+ * proves edits and gaps; a removed newest entry is caught by comparing with the immutable audit trail of applied sanctions.
+ */
+platformCustomerRoutes.get('/:id/history-integrity', requirePlatformRole(['support', 'admin']), async (c) => {
+  const id = c.req.param('id');
+  if (!UUID_RE.test(id)) throw new AppError('Customer not found.', 404, 'CUSTOMER_NOT_FOUND');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const repos = createRepositories(db);
+    const customer = await repos.customers.findById(id);
+    if (!customer) throw new AppError('Customer not found.', 404, 'CUSTOMER_NOT_FOUND');
+    const chain = await repos.customerSanctions.chainStatus(id);
+    const audited = (await db.execute(sql`select count(*)::int as n from audit_log where action = 'customer.sanction_applied_by_platform' and entity_type = 'customer' and entity_id = ${id}::uuid`)).rows[0] as { n: number } | undefined;
+    const auditedEntries = Number(audited?.n ?? 0);
+    await repos.auditLog.record({
+      actorUserId: c.get('userId'),
+      action: 'platform.customer_history_verified',
+      entityType: 'customer',
+      entityId: id,
+      metadata: { valid: chain.valid },
+    });
+    const body: CustomerHistoryIntegrityDto = { ...chain, auditedEntries, tailTruncationSuspected: auditedEntries > chain.entries };
+    c.header('Cache-Control', 'no-store');
+    return ok(c, body);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
  * Warn, suspend (timed), ban or lift. Admin only. A suspension or ban must
  * follow at least one recorded warning unless the admin sets skipWarning (for
  * severe fraud); the reason is mandatory and the choice is audited. A
@@ -282,6 +313,7 @@ platformCustomerRoutes.post('/:id/sanctions', requirePlatformRole(['admin']), as
         suspendedUntil: until ? until.toISOString() : null,
         skipWarning: body.skipWarning ?? false,
         sanctionId: result.entry.id,
+        entryHash: result.entry.entryHash,
       },
     });
 

@@ -234,6 +234,7 @@ DECLARE
     ['permissions', 'INSERT, SELECT'],
     ['platform_messaging_policy', 'INSERT, SELECT, UPDATE'],
     ['platform_owner_designations', 'SELECT'],
+    ['platform_staff_grants', 'INSERT, SELECT'],
     ['privacy_rights_requests', 'INSERT, SELECT, UPDATE'],
     ['promotion_award_records', 'INSERT, SELECT, UPDATE'],
     ['promotions', 'INSERT, SELECT, UPDATE'],
@@ -302,7 +303,8 @@ DECLARE
     ['b2b_inquiry_preferences', 'updated_at'],
     ['customer_referrals', 'attributed_at'],
     ['loyalty_purchase_events', 'payment_status'],
-    ['loyalty_redemption_schedules', 'configuration, updated_at']
+    ['loyalty_redemption_schedules', 'configuration, updated_at'],
+    ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id']
   ];
   i int;
 BEGIN

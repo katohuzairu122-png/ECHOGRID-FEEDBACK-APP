@@ -262,6 +262,17 @@ export const customerSanctionEntrySchema = z.object({
 
 export type CustomerSanctionEntryDto = z.infer<typeof customerSanctionEntrySchema>;
 
+/** PCC-18: verification of a customer's moderation history hash chain (see migration 0175). Counts and a flag only: never entry content. */
+export const customerHistoryIntegritySchema = z.object({
+  valid: z.boolean(),
+  entries: z.number().int().nonnegative(),
+  firstBrokenSequence: z.number().int().positive().nullable(),
+  auditedEntries: z.number().int().nonnegative(),
+  /** More sanctions were audited than the chain holds: the newest entry may have been removed. */
+  tailTruncationSuspected: z.boolean(),
+});
+export type CustomerHistoryIntegrityDto = z.infer<typeof customerHistoryIntegritySchema>;
+
 /** PCC-05: management facts about an account. Facts and counts only: never names, contact details, content or activity ("present, not exposed"). */
 export const platformCustomerManagementSchema = z.object({
   phoneVerified: z.boolean(),

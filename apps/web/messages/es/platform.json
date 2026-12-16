@@ -416,8 +416,9 @@
       "enforcement": "Resumen de cumplimiento",
       "communications": "Resumen de comunicaciones",
       "access": "Resumen de acceso y seguridad",
-      "operations": "Resumen de operaciones",
-      "configuration": "Resumen de configuración"
+      "staff": "Acceso del personal",
+      "configuration": "Resumen de configuración",
+      "operations": "Resumen de operaciones"
     },
     "status": {
       "available": "Disponible",
@@ -448,7 +449,12 @@
       "language": "Idioma preferido",
       "languageNone": "Sin definir",
       "reportsOpen": "Denuncias abiertas contra esta cuenta",
-      "reportsTotal": "Denuncias en total"
+      "reportsTotal": "Denuncias en total",
+      "integrityTitle": "Integridad del historial",
+      "integrityVerified": "Verificado: la cadena del historial está intacta. Entradas: {count}.",
+      "integrityBroken": "La cadena del historial se rompe en la entrada {sequence}. Considere este registro como alterado y escale al propietario de la plataforma.",
+      "integrityTail": "Se auditaron más acciones de las que contiene el historial. La entrada más reciente pudo haberse eliminado. Escale al propietario de la plataforma.",
+      "integrityUnavailable": "Verificación de integridad no disponible."
     },
     "business": {
       "title": "Resumen de participación",
@@ -549,6 +555,33 @@
       "deliveriesFailed24": "Envíos de notificaciones fallidos, 24 horas",
       "controlsNote": "Los controles solo cambian mediante despliegues gobernados. No hay cambios en tiempo de ejecución.",
       "noControls": "No hay controles de funciones configurados."
+    },
+    "staff": {
+      "note": "Cuentas de la plataforma, roles y permisos con nombre. Solo el propietario de la plataforma puede cambiarlos y cada cambio queda auditado.",
+      "role": "Rol",
+      "status": "Estado",
+      "owner": "Propietario de la plataforma",
+      "permissions": "Permisos",
+      "none": "Ninguno",
+      "lastSignIn": "Último inicio de sesión",
+      "never": "Nunca",
+      "deactivated": "Desactivado",
+      "invited": "Invitado"
+    },
+    "config": {
+      "note": "Cada control y quién puede cambiarlo. Todavía no se puede cambiar ningún control en ejecución.",
+      "control": "Control",
+      "class": "Autoridad",
+      "state": "Estado",
+      "runtimeChange": "Cambio en ejecución",
+      "notPermitted": "No permitido",
+      "allowListEmpty": "Ningún control ha sido aprobado para cambiarse en ejecución.",
+      "classReadOnly": "Solo supervisión",
+      "classOwnerApproval": "Aprobación del propietario, mediante despliegue",
+      "classDeployment": "Solo mediante despliegue",
+      "classOperational": "Operativo",
+      "classRestricted": "Restringido",
+      "classProhibited": "Nunca editable"
     }
   }
 }

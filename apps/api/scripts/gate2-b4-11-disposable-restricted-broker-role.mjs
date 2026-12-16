@@ -79,11 +79,13 @@ try {
     AND has_function_privilege($1, p.oid, 'EXECUTE') AND NOT EXISTS (SELECT 1 FROM pg_depend d WHERE d.objid=p.oid AND d.deptype='e') ORDER BY 1`, [BROKER.name]);
   // FINDING: two existing application functions carry the default PUBLIC EXECUTE, so every login (the broker included) can call them. Both run with invoker rights and touch no table: a pure digest, and an advisory-lock
   // acquirer (a lock-holding nuisance bounded by the transaction and the role's idle timeout). The set is pinned: anything new that becomes callable fails this check and must be reviewed.
-  const KNOWN_PUBLIC_EXECUTE = ['public.partner_credit_settlement_auth_digest', 'public.pc_multiunit_month_lock'];
+  // Reviewed and Owner-approved addition (migration 0175, PCC-18): customer_sanction_entry_hash is a pure digest and customer_sanctions_chain_status is an invoker-rights read verifier; the broker holds no table
+  // privilege, so the verifier is denied at the table. Both are asserted to be invoker rights below. The list is sorted.
+  const KNOWN_PUBLIC_EXECUTE = ['public.customer_sanction_entry_hash', 'public.customer_sanctions_chain_status', 'public.partner_credit_settlement_auth_digest', 'public.pc_multiunit_month_lock'];
   const extra = callable.map(r => r.fn).filter(f => f !== 'gate2_b411.branch_read');
   check(JSON.stringify(extra) === JSON.stringify(KNOWN_PUBLIC_EXECUTE), 'BROKER_CALLABLE_FUNCTIONS_' + JSON.stringify(extra.slice(0, 8)));
-  const knownMeta = await q("SELECT p.proname, p.prosecdef, p.prosrc ~* '(from|join|into|update|delete)\\s+(public\\.)?[a-z_]+\\s' AS reads FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.proname = ANY($1)", [['partner_credit_settlement_auth_digest', 'pc_multiunit_month_lock']]);
-  check(knownMeta.length === 2 && knownMeta.every(r => r.prosecdef === false), 'KNOWN_PUBLIC_FUNCTIONS_ARE_INVOKER_RIGHTS');
+  const knownMeta = await q("SELECT p.proname, p.prosecdef, p.prosrc ~* '(from|join|into|update|delete)\\s+(public\\.)?[a-z_]+\\s' AS reads FROM pg_proc p WHERE p.pronamespace='public'::regnamespace AND p.proname = ANY($1)", [['customer_sanction_entry_hash', 'customer_sanctions_chain_status', 'partner_credit_settlement_auth_digest', 'pc_multiunit_month_lock']]);
+  check(knownMeta.length === 4 && knownMeta.every(r => r.prosecdef === false), 'KNOWN_PUBLIC_FUNCTIONS_ARE_INVOKER_RIGHTS');
   const attr = (await q('SELECT rolcanlogin,rolbypassrls,rolsuper,rolcreaterole,rolcreatedb,rolreplication,rolinherit FROM pg_roles WHERE rolname=$1', [BROKER.name]))[0];
   check(attr.rolcanlogin && !attr.rolbypassrls && !attr.rolsuper && !attr.rolcreaterole && !attr.rolcreatedb && !attr.rolreplication && !attr.rolinherit, 'BROKER_ROLE_ATTRIBUTES');
   check((await q('SELECT count(*)::int n FROM pg_auth_members WHERE member=$1::regrole', [BROKER.name]))[0].n === 0, 'BROKER_HAS_NO_ROLE_MEMBERSHIPS');
