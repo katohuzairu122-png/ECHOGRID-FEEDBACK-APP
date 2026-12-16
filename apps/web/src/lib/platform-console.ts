@@ -49,11 +49,20 @@ export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
     { href: '/platform/billing', label: 'billing', icon: 'settings', roles: ALL, status: 'available' },
     { href: '/platform/commercial', label: 'console:commercial', icon: 'chart', roles: BILLING_UP, status: 'limited' },
   ],
-  governance: [{ href: '/platform/legal', label: 'legalAdmin', icon: 'shield', roles: ADMIN, status: 'limited' }],
-  communications: [{ href: '/platform/support', label: 'console:support', icon: 'chat', roles: ADMIN, status: 'limited', enabledWhen: 'GOV_ENG_SUPPORT_WEB_ENABLED' }],
-  access: [{ href: '/platform/audit-log', label: 'auditLog', icon: 'chart', roles: ALL, status: 'limited' }],
-  systemOperations: [],
-  configuration: [],
+  governance: [
+    { href: '/platform/legal', label: 'legalAdmin', icon: 'shield', roles: ADMIN, status: 'limited' },
+    { href: '/platform/enforcement', label: 'console:enforcement', icon: 'chart', roles: ADMIN, status: 'limited' },
+  ],
+  communications: [
+    { href: '/platform/support', label: 'console:support', icon: 'chat', roles: ADMIN, status: 'limited', enabledWhen: 'GOV_ENG_SUPPORT_WEB_ENABLED' },
+    { href: '/platform/communications', label: 'console:communications', icon: 'chart', roles: ADMIN, status: 'limited' },
+  ],
+  access: [
+    { href: '/platform/audit-log', label: 'auditLog', icon: 'chart', roles: ALL, status: 'limited' },
+    { href: '/platform/access', label: 'console:access', icon: 'shield', roles: ADMIN, status: 'limited' },
+  ],
+  systemOperations: [{ href: '/platform/operations', label: 'console:operations', icon: 'chart', roles: ADMIN, status: 'limited' }],
+  configuration: [{ href: '/platform/configuration', label: 'console:configuration', icon: 'settings', roles: ADMIN, status: 'limited' }],
 };
 
 export type ConsoleControls = Partial<Record<NonNullable<PlatformWorkspace['enabledWhen']>, boolean>>;

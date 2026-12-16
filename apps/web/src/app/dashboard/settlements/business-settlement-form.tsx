@@ -1,5 +1,6 @@
 'use client';
 import { useActionState } from 'react';
+import { useTranslations } from 'next-intl';
 import { businessSettlementAction } from '@/lib/actions/settlements';
 import { Button, Input, Label, Select } from '@/components/ui';
 
@@ -14,6 +15,8 @@ export function BusinessSettlementForm({
   contexts: { branchId: string | null; branchName: string | null }[];
 }) {
   const [state, action, pending] = useActionState(businessSettlementAction, {});
+  const serve = useTranslations('loyalty.staff.serve');
+  const reward = useTranslations('loyalty.staff.rewardForm');
   const allowed = new Set(state.allowedActions ?? []);
   return (
     <div className="space-y-5">
@@ -27,7 +30,7 @@ export function BusinessSettlementForm({
           >
             {contexts.map((context) => (
               <option key={context.branchId ?? 'business'} value={context.branchId ?? ''}>
-                {context.branchName ?? 'Business-wide access'}
+                {context.branchName ?? serve('businessWide')}
               </option>
             ))}
           </Select>
@@ -77,9 +80,9 @@ export function BusinessSettlementForm({
               <div className="space-y-2">
                 <Label htmlFor="benefitType">Concrete benefit to fulfill</Label>
                 <Select id="benefitType" name="benefitType">
-                  <option value="discount">Discount</option>
-                  <option value="free_item">Free item</option>
-                  <option value="voucher">Voucher</option>
+                  <option value="discount">{reward('typeDiscount')}</option>
+                  <option value="free_item">{reward('typeFreeItem')}</option>
+                  <option value="voucher">{reward('typeVoucher')}</option>
                 </Select>
               </div>
               <div className="space-y-2">

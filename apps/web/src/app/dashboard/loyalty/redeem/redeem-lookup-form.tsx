@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState, useRef, useState, useSyncExternalStore, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import styles from '@/components/cashier/cashier-task.module.css';
 import { QrCameraScanner } from '@/components/qr-camera-scanner';
 import {
@@ -48,6 +48,7 @@ export function RedeemLookupForm({
   const confirming = useRef(false);
   const t = useTranslations('loyalty.staff.redeemForm');
   const cashier = useTranslations('cashier.redeem');
+  const format = useFormatter();
   const isCashier = presentation === 'cashier';
   const busy = lookupPending || confirmPending;
 
@@ -142,8 +143,8 @@ export function RedeemLookupForm({
           {isCashier ? <h3 className="font-semibold">{cashier('reviewTitle')}</h3> : null}
           <p className="font-medium text-neutral-900">
             {isCashier
-              ? cashier('reviewPoints', { points: Math.abs(transaction.points) })
-              : t('pointsRedeemed', { points: Math.abs(transaction.points) })}
+              ? cashier('reviewPoints', { points: format.number(Math.abs(transaction.points)) })
+              : t('pointsRedeemed', { points: format.number(Math.abs(transaction.points)) })}
           </p>
           <p className="text-xs text-neutral-500">
             {t('codePrefix', { code: `\u2066${transaction.redemptionCode ?? ''}\u2069` })}

@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import type {
   MaterializedNotificationPreferenceDto,
   BusinessNotificationSettingsDto,
@@ -41,6 +42,7 @@ export async function updateNotificationPreferencesAction(
 
 export interface NotificationSettingsFormState {
   error?: string;
+  errorKind?: 'noBusiness' | 'forbidden' | 'other';
   success?: boolean;
 }
 
@@ -59,7 +61,7 @@ export async function updateNotificationSettingsAction(
   formData: FormData,
 ): Promise<NotificationSettingsFormState> {
   const business = await getActiveBusiness();
-  if (!business) return { error: 'No active business.' };
+  if (!business) return { error: 'No active business.', errorKind: 'noBusiness' };
 
   try {
     await apiFetch<BusinessNotificationSettingsDto>('/notifications/settings', {
@@ -72,8 +74,8 @@ export async function updateNotificationSettingsAction(
       }),
     });
   } catch (err) {
-    if (err instanceof ApiError) return { error: err.message };
-    return { error: 'Something went wrong. Please try again.' };
+    rethrowControlFlow(err);
+    return { error: 'Could not save settings.', errorKind: err instanceof ApiError && err.status === 403 ? 'forbidden' : 'other' };
   }
 
   revalidatePath(NOTIFICATIONS_PATH);

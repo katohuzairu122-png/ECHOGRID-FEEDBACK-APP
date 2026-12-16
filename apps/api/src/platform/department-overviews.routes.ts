@@ -136,3 +136,167 @@ platformDepartmentOverviewRoutes.get('/commercial', requirePlatformRole(['billin
     c.executionCtx.waitUntil(close());
   }
 });
+
+export interface GovernanceOverview {
+  generatedAt: string;
+  cases: { open: number; escalated: number; underReview: number; decidedLast30Days: number };
+  overrides: { requested: number; approved: number; executedLast30Days: number };
+  customerSanctionsLast30Days: { warning: number; limit: number; suspend: number; ban: number; lift: number };
+  legal: { documents: number };
+}
+
+export interface CommunicationsOverview {
+  generatedAt: string;
+  supportCases: { open: number; triaged: number; escalated: number; resolvedLast30Days: number };
+  supportAppeals: { submitted: number; reviewRequired: number };
+  messagingPolicy: { newConversationsPerStaffPerHour: number; newConversationsPerBusinessPerHour: number; version: number } | null;
+}
+
+export interface AccessOverview {
+  generatedAt: string;
+  staff: { admin: number; support: number; billing: number; suspended: number };
+  ownerDesignated: boolean;
+  activity: { auditEventsLast24Hours: number; auditEventsLast7Days: number; staffActionsLast7Days: number };
+}
+
+/**
+ * Governance, communications and access overviews are ADMIN-ONLY, like the workspaces they summarise. Confidential complaints about platform staff are
+ * deliberately NOT counted here: even a count would tell a complained-about administrator that a complaint exists (independent-governance design).
+ */
+platformDepartmentOverviewRoutes.get('/governance', requirePlatformRole(['admin']), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const r = await db.execute(sql`select
+      (select count(*) from governance_cases where status = 'open')::int as c_open,
+      (select count(*) from governance_cases where status = 'escalated')::int as c_escalated,
+      (select count(*) from governance_cases where status = 'under_review')::int as c_review,
+      (select count(*) from governance_cases where status = 'decided' and decided_at > now() - interval '30 days')::int as c_decided,
+      (select count(*) from governance_overrides where status = 'requested')::int as o_requested,
+      (select count(*) from governance_overrides where status = 'approved')::int as o_approved,
+      (select count(*) from governance_overrides where status = 'executed' and status_changed_at > now() - interval '30 days')::int as o_executed,
+      (select count(*) from customer_sanctions where action = 'warning' and created_at > now() - interval '30 days')::int as s_warning,
+      (select count(*) from customer_sanctions where action = 'limit' and created_at > now() - interval '30 days')::int as s_limit,
+      (select count(*) from customer_sanctions where action = 'suspend' and created_at > now() - interval '30 days')::int as s_suspend,
+      (select count(*) from customer_sanctions where action = 'ban' and created_at > now() - interval '30 days')::int as s_ban,
+      (select count(*) from customer_sanctions where action = 'lift' and created_at > now() - interval '30 days')::int as s_lift,
+      (select count(*) from legal_documents)::int as docs`);
+    const body: GovernanceOverview = {
+      generatedAt: new Date().toISOString(),
+      cases: { open: n(r, 'c_open'), escalated: n(r, 'c_escalated'), underReview: n(r, 'c_review'), decidedLast30Days: n(r, 'c_decided') },
+      overrides: { requested: n(r, 'o_requested'), approved: n(r, 'o_approved'), executedLast30Days: n(r, 'o_executed') },
+      customerSanctionsLast30Days: { warning: n(r, 's_warning'), limit: n(r, 's_limit'), suspend: n(r, 's_suspend'), ban: n(r, 's_ban'), lift: n(r, 's_lift') },
+      legal: { documents: n(r, 'docs') },
+    };
+    c.header('Cache-Control', 'no-store');
+    return ok(c, body);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+platformDepartmentOverviewRoutes.get('/communications', requirePlatformRole(['admin']), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const r = await db.execute(sql`select
+      (select count(*) from gov_eng_support_cases where status = 'open')::int as s_open,
+      (select count(*) from gov_eng_support_cases where status = 'triaged')::int as s_triaged,
+      (select count(*) from gov_eng_support_cases where status = 'escalated')::int as s_escalated,
+      (select count(*) from gov_eng_support_cases where status = 'resolved' and updated_at > now() - interval '30 days')::int as s_resolved,
+      (select count(*) from gov_eng_support_appeals where status = 'submitted')::int as a_submitted,
+      (select count(*) from gov_eng_support_appeals where status = 'review_required')::int as a_review`);
+    const policy = (await db.execute(sql`select new_conversations_per_staff_per_hour as staff, new_conversations_per_business_per_hour as business, version
+      from platform_messaging_policy order by updated_at desc limit 1`)).rows[0] as { staff: number; business: number; version: number } | undefined;
+    const body: CommunicationsOverview = {
+      generatedAt: new Date().toISOString(),
+      supportCases: { open: n(r, 's_open'), triaged: n(r, 's_triaged'), escalated: n(r, 's_escalated'), resolvedLast30Days: n(r, 's_resolved') },
+      supportAppeals: { submitted: n(r, 'a_submitted'), reviewRequired: n(r, 'a_review') },
+      messagingPolicy: policy ? { newConversationsPerStaffPerHour: Number(policy.staff), newConversationsPerBusinessPerHour: Number(policy.business), version: Number(policy.version) } : null,
+    };
+    c.header('Cache-Control', 'no-store');
+    return ok(c, body);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+platformDepartmentOverviewRoutes.get('/access', requirePlatformRole(['admin']), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const r = await db.execute(sql`select
+      (select count(*) from users where platform_role = 'admin' and status = 'active')::int as admins,
+      (select count(*) from users where platform_role = 'support' and status = 'active')::int as support,
+      (select count(*) from users where platform_role = 'billing' and status = 'active')::int as billing,
+      (select count(*) from users where platform_role is not null and status <> 'active')::int as suspended,
+      exists (select 1 from platform_owner_designations where ended_at is null) as owner_designated,
+      (select count(*) from audit_log where created_at > now() - interval '24 hours')::int as a24,
+      (select count(*) from audit_log where created_at > now() - interval '7 days')::int as a7,
+      (select count(*) from audit_log a join users u on u.id = a.actor_user_id where u.platform_role is not null and a.created_at > now() - interval '7 days')::int as staff7`);
+    const body: AccessOverview = {
+      generatedAt: new Date().toISOString(),
+      staff: { admin: n(r, 'admins'), support: n(r, 'support'), billing: n(r, 'billing'), suspended: n(r, 'suspended') },
+      ownerDesignated: r.rows[0]?.owner_designated === true,
+      activity: { auditEventsLast24Hours: n(r, 'a24'), auditEventsLast7Days: n(r, 'a7'), staffActionsLast7Days: n(r, 'staff7') },
+    };
+    c.header('Cache-Control', 'no-store');
+    return ok(c, body);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+export interface OperationsOverview {
+  generatedAt: string;
+  environment: string;
+  release: string | null;
+  database: 'reachable';
+  alertDeliveryConfigured: boolean;
+  jobs: { mediaFailedLast7Days: number; mediaStalled: number; shuffleDeliveriesFailedLast24Hours: number };
+}
+
+export interface ConfigurationOverview {
+  generatedAt: string;
+  environment: string;
+  controls: Array<{ key: string; enabled: boolean }>;
+}
+
+/**
+ * PCC-13: read-only operations signals, admin-only. `database` is "reachable" because this very response was produced by a successful query; there is no
+ * synthetic health probe and no uptime figure (none is recorded). Payment-provider evidence tables are deliberately NOT read here: they are reachable only through the Stripe evidence module (import-boundary test T24). Queue dead letters raise an operator alert at the time they happen and are not stored, so
+ * they are not counted here. Nothing here triggers an action: the existing test-alert route stays the only way to exercise alert delivery.
+ */
+platformDepartmentOverviewRoutes.get('/operations', requirePlatformRole(['admin']), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const r = await db.execute(sql`select
+      (select count(*) from network_official_media_jobs where state = 'FAILED' and updated_at > now() - interval '7 days')::int as media_failed,
+      (select count(*) from network_official_media_jobs where state in ('PROCESSING','MODERATION_PENDING') and lease_until < now())::int as media_stalled,
+      (select count(*) from shuffle_notification_deliveries where state = 'failed' and created_at > now() - interval '24 hours')::int as deliveries_failed`);
+    const body: OperationsOverview = {
+      generatedAt: new Date().toISOString(),
+      environment: String(c.env.ENVIRONMENT ?? 'unknown'),
+      release: c.env.GOV_ENG_RELEASE_SHA ? String(c.env.GOV_ENG_RELEASE_SHA).slice(0, 12) : null,
+      database: 'reachable',
+      alertDeliveryConfigured: Boolean(c.env.OPS_ALERT_WEBHOOK_URL),
+      jobs: { mediaFailedLast7Days: n(r, 'media_failed'), mediaStalled: n(r, 'media_stalled'), shuffleDeliveriesFailedLast24Hours: n(r, 'deliveries_failed') },
+    };
+    c.header('Cache-Control', 'no-store');
+    return ok(c, body);
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/**
+ * PCC-14: the feature controls exactly as deployed, read-only, admin-only. Only variables named `*_ENABLED` whose value is the literal "true" or "false" are
+ * listed, so no secret, URL or free-text setting can appear. Runtime changes are NOT offered: controls change only through governed deployments until the
+ * Owner decides which keys may be runtime-changeable and under which approval.
+ */
+platformDepartmentOverviewRoutes.get('/configuration', requirePlatformRole(['admin']), async (c) => {
+  const controls = Object.entries(c.env as unknown as Record<string, unknown>)
+    .filter(([key, value]) => /^[A-Z][A-Z0-9_]*_ENABLED$/.test(key) && (value === 'true' || value === 'false'))
+    .map(([key, value]) => ({ key, enabled: value === 'true' }))
+    .sort((a, b) => a.key.localeCompare(b.key));
+  const body: ConfigurationOverview = { generatedAt: new Date().toISOString(), environment: String(c.env.ENVIRONMENT ?? 'unknown'), controls };
+  c.header('Cache-Control', 'no-store');
+  return ok(c, body);
+});

@@ -30,8 +30,8 @@ describe('PCC-03 department workspace page', () => {
     expect(links).toContain('/platform/businesses');
     expect(links).not.toContain('/platform/business-verifications');
   });
-  it('shows the scheduled-department message for a department with no workspace yet', async () => {
-    m.user = { platformRole: 'admin' };
+  it('shows the empty-department message when the role may open no workspace in it', async () => {
+    m.user = { platformRole: 'support' };
     await show('systemOperations');
     expect(screen.getByTestId('department-empty').textContent).toContain('scheduled');
   });

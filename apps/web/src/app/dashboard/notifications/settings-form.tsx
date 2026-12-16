@@ -19,6 +19,9 @@ export function SettingsForm({ settings }: { settings: BusinessNotificationSetti
   const [state, formAction, pending] = useActionState(updateNotificationSettingsAction, initialState);
   // i18n & Multi-Currency Block 7.
   const t = useTranslations('notifications.staff.settings');
+  const errors = useTranslations('common.status');
+  const selection = useTranslations('dashboard.surveys.errors');
+  const access = useTranslations('dashboard.publicProfile.errors');
 
   return (
     <form action={formAction} className="flex flex-col gap-5">
@@ -52,7 +55,7 @@ export function SettingsForm({ settings }: { settings: BusinessNotificationSetti
       </div>
       {state.error && (
         <p role="alert" className="text-sm text-danger">
-          {state.error}
+          {state.errorKind === 'forbidden' ? access('NOT_ALLOWED') : state.errorKind === 'noBusiness' ? selection('noBusiness') : errors('error')}
         </p>
       )}
       {state.success && <p className="text-sm text-success">{t('saved')}</p>}

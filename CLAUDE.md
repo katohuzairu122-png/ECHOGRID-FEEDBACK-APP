@@ -30,7 +30,7 @@ Official, business and customer publishing share one content, screening and mode
 
 ## Platform Control Console (PCC)
 
-The Platform Console is organised into ten departments (`apps/web/src/lib/platform-console.ts`), a presentation layer over the existing platform API. The registry never grants access: every workspace keeps its own server-side role check. Only real backend data is shown. Capability matrix and dependencies: `docs/architecture/builds/TENTASHIP/PCC_01_CAPABILITY_MATRIX.md`. OPS-COR-01D (customer management) is delivered as PCC-05.
+The Platform Console is organised into ten departments (`apps/web/src/lib/platform-console.ts`), a presentation layer over the existing platform API. The registry never grants access: every workspace keeps its own server-side role check. Only real backend data is shown. Capability matrix and dependencies: `docs/architecture/builds/TENTASHIP/PCC_01_CAPABILITY_MATRIX.md`. OPS-COR-01D (customer management) is delivered as PCC-05. The overview routes under `/platform/command-centre/*` are read-only, counts only, with an explicit role row in the authorization matrix test; validation record: `docs/architecture/builds/TENTASHIP/PCC_16_RELEASE_VALIDATION.md`.
 
 ## Standing release rules
 
