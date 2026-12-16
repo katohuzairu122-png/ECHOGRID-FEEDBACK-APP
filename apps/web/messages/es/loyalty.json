@@ -743,7 +743,8 @@
           "unavailable": "Algo salió mal. Inténtalo de nuevo.",
           "off": "Esto no está disponible ahora.",
           "rate": "Demasiados intentos. Espera un momento.",
-          "verify": "Primero verifica tu número de teléfono."
+          "verify": "Primero verifica tu número de teléfono.",
+          "closed": "El plazo de edición de 24 horas de esta publicación ha terminado."
         },
         "profile": {
           "title": "Tu perfil de Comunidad",
@@ -893,7 +894,13 @@
             "published": "Publicada",
             "rejected": "No aprobada",
             "removed": "Eliminada"
-          }
+          },
+          "edit": "Editar",
+          "editLabel": "Tu publicación",
+          "editSave": "Guardar cambios",
+          "editCloses": "Puedes editar hasta",
+          "editClosed": "El plazo de edición de 24 horas ha terminado.",
+          "editSaved": "Tu edición se guardó."
         },
         "comments": {
           "title": "Comentarios",

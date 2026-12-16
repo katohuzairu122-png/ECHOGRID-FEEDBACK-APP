@@ -1149,7 +1149,8 @@
             "unavailable": "出了点问题，请重试。",
             "off": "目前无法使用此功能。",
             "rate": "尝试次数过多，请稍等片刻。",
-            "verify": "请先验证手机号码。"
+            "verify": "请先验证手机号码。",
+            "closed": "此帖子 24 小时的编辑期限已结束。"
           },
           "compose": {
             "title": "撰写帖子",
@@ -1271,7 +1272,13 @@
               "published": "已发布",
               "rejected": "未通过",
               "removed": "已移除"
-            }
+            },
+            "edit": "编辑",
+            "editLabel": "你的帖子",
+            "editSave": "保存更改",
+            "editCloses": "你可以编辑至",
+            "editClosed": "24 小时编辑期限已结束。",
+            "editSaved": "你的编辑已保存。"
           },
           "comments": {
             "title": "评论",
@@ -3310,7 +3317,8 @@
           "changePasswordHint": "设置新密码。收银员将在所有设备上退出登录。",
           "newPassword": "新密码",
           "changePasswordSubmit": "更改密码",
-          "changePasswordDone": "密码已更改。{name} 已退出所有设备的登录。请将新密码告知对方。"
+          "changePasswordDone": "密码已更改。{name} 已退出所有设备的登录。请将新密码告知对方。",
+          "editName": "编辑名称"
         },
         "errors": {
           "generic": "无法完成此操作，请重试。",
@@ -3327,6 +3335,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "收银员账户暂不可用。请联系支持团队。",
           "CASHIER_ACCOUNT_NOT_FOUND": "该账户已不存在。",
           "PERMISSION_DENIED": "你没有权限执行此操作。"
+        },
+        "rename": {
+          "title": "编辑显示名称",
+          "hint": "仅更改员工看到的名称。登录用户名、密码和分店保持不变。",
+          "label": "显示名称",
+          "submit": "保存名称",
+          "done": "显示名称已更新。",
+          "needs": "请输入 1 至 120 个字符的名称，不含尖括号。"
+        },
+        "history": {
+          "show": "名称历史",
+          "hide": "隐藏历史",
+          "title": "账户历史",
+          "loading": "正在加载历史…",
+          "empty": "暂无记录的更改。",
+          "nameChanged": "显示名称已更改",
+          "other": "账户已更改"
         }
       }
     }

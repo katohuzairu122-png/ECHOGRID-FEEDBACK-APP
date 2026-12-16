@@ -1149,7 +1149,8 @@
             "unavailable": "Algo deu errado. Tente novamente.",
             "off": "Isto não está disponível no momento.",
             "rate": "Muitas tentativas. Aguarde um pouco.",
-            "verify": "Verifique primeiro seu número de telefone."
+            "verify": "Verifique primeiro seu número de telefone.",
+            "closed": "O prazo de edição de 24 horas desta publicação terminou."
           },
           "compose": {
             "title": "Escrever uma publicação",
@@ -1271,7 +1272,13 @@
               "published": "Publicada",
               "rejected": "Não aprovada",
               "removed": "Removida"
-            }
+            },
+            "edit": "Editar",
+            "editLabel": "A sua publicação",
+            "editSave": "Guardar alterações",
+            "editCloses": "Pode editar até",
+            "editClosed": "O prazo de edição de 24 horas terminou.",
+            "editSaved": "A sua edição foi guardada."
           },
           "comments": {
             "title": "Comentários",
@@ -3310,7 +3317,8 @@
           "changePasswordHint": "Escolha uma nova senha. As sessões do operador de caixa serão encerradas em todos os dispositivos.",
           "newPassword": "Nova senha",
           "changePasswordSubmit": "Alterar senha",
-          "changePasswordDone": "Senha alterada. As sessões de {name} foram encerradas em todos os dispositivos. Informe a nova senha."
+          "changePasswordDone": "Senha alterada. As sessões de {name} foram encerradas em todos os dispositivos. Informe a nova senha.",
+          "editName": "Editar nome"
         },
         "errors": {
           "generic": "Não foi possível concluir. Tente novamente.",
@@ -3327,6 +3335,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "As contas de caixa ainda não estão disponíveis. Entre em contato com o suporte.",
           "CASHIER_ACCOUNT_NOT_FOUND": "Essa conta não existe mais.",
           "PERMISSION_DENIED": "Você não tem permissão para fazer isso."
+        },
+        "rename": {
+          "title": "Editar o nome de exibição",
+          "hint": "Só muda o nome mostrado à equipa. O utilizador de acesso, a palavra-passe e as filiais ficam iguais.",
+          "label": "Nome de exibição",
+          "submit": "Guardar nome",
+          "done": "O nome de exibição foi atualizado.",
+          "needs": "Introduza um nome de 1 a 120 caracteres sem colchetes angulares."
+        },
+        "history": {
+          "show": "Histórico do nome",
+          "hide": "Ocultar histórico",
+          "title": "Histórico da conta",
+          "loading": "A carregar o histórico…",
+          "empty": "Ainda não há alterações registadas.",
+          "nameChanged": "Nome de exibição alterado",
+          "other": "Conta alterada"
         }
       }
     }

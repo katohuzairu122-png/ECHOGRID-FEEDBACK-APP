@@ -1,13 +1,13 @@
 'use client';
 
-import { useActionState, useState, type FormEvent } from 'react';
+import { useActionState, useEffect, useState, type FormEvent } from 'react';
 import { useTranslations, useFormatter } from 'next-intl';
 import {
-  cashierAccountStatusAction, cashierReauthAction, createCashierAccountAction, resetCashierCredentialAction,
+  cashierAccountStatusAction, cashierHistoryAction, cashierReauthAction, createCashierAccountAction, renameCashierAction, resetCashierCredentialAction,
   setCashierBranchesAction, type CashierAccountsActionState,
 } from '@/lib/actions/cashier-accounts';
 import {
-  assignmentProblem, type CashierAccessMode, type CashierAccountDto, type CashierBranchOption, type CashierBusinessCodeDto,
+  assignmentProblem, displayNameProblem, type CashierAccessMode, type CashierHistoryEntry, type CashierAccountDto, type CashierBranchOption, type CashierBusinessCodeDto,
 } from '@/lib/cashier-accounts-types';
 import { Badge, Button, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Label } from '@/components/ui';
 import { suggestCashierUsername } from '@/lib/cashier-username';
@@ -370,6 +370,101 @@ function ChangePasswordDialog({ account, onDone, onClose }: { account: CashierAc
   );
 }
 
+/** E-4: edit only the display name. The owner confirms with their own password (the same proof the other account changes need). */
+function RenameDialog({ account, onDone, onClose }: { account: CashierAccountDto; onDone: () => void; onClose: () => void }) {
+  const t = useTranslations('cashier.dashboard.accounts');
+  const create = useTranslations('cashier.dashboard.accounts.create');
+  const errors = useTranslations('cashier.dashboard.accounts.errors');
+  const [name, setName] = useState(account.displayName);
+  const [ownerPassword, setOwnerPassword] = useState('');
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const invalid = displayNameProblem(name);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (pending) return;
+    if (invalid) return setError(t('rename.needs'));
+    setPending(true);
+    setError(null);
+    try {
+      const reauthForm = new FormData();
+      reauthForm.set('password', ownerPassword);
+      const reauth = await cashierReauthAction({}, reauthForm);
+      if (reauth.status !== 'reauthenticated') return setError(reauth.status === 'failed' ? create('confirmWrong') : errors('generic'));
+      const form = new FormData();
+      form.set('accountId', account.id);
+      form.set('displayName', name.trim());
+      const result = await renameCashierAction({}, form);
+      if (result.status === 'renamed') { setOwnerPassword(''); onDone(); return; }
+      if (result.status === 'failed' && result.error === 'CASHIER_DISPLAY_NAME_INVALID') return setError(t('rename.needs'));
+      setError(result.status === 'failed' && result.error && KNOWN_ERRORS.has(result.error) ? errors(result.error) : errors('generic'));
+    } finally {
+      setPending(false);
+    }
+  };
+
+  return (
+    <Dialog open onOpenChange={(next) => { if (!next && !pending) onClose(); }}>
+      <DialogContent>
+        <DialogTitle>{t('rename.title')}</DialogTitle>
+        <DialogDescription>{t('rename.hint')}</DialogDescription>
+        <form onSubmit={submit} className="mt-4 space-y-3" noValidate>
+          <div className="space-y-1">
+            <Label htmlFor={`rename-${account.id}`}>{t('rename.label')}</Label>
+            <Input
+              id={`rename-${account.id}`} value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoFocus required className="max-w-sm"
+              aria-invalid={error && invalid ? true : undefined} aria-describedby={error ? `rename-error-${account.id}` : undefined}
+            />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor={`rename-owner-${account.id}`}>{create('confirmPassword')}</Label>
+            <Input id={`rename-owner-${account.id}`} type="password" autoComplete="current-password" required value={ownerPassword} onChange={(e) => setOwnerPassword(e.target.value)} className="max-w-sm" />
+          </div>
+          {error && <p id={`rename-error-${account.id}`} role="alert" className="text-sm text-red-700">{error}</p>}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={pending || ownerPassword.length === 0}>{t('rename.submit')}</Button>
+            <Button type="button" variant="outline" disabled={pending} onClick={onClose}>{create('cancel')}</Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** E-4: the recorded changes of one account. Loaded on demand; names are shown as text, never as markup. */
+function HistoryPanel({ accountId }: { accountId: string }) {
+  const t = useTranslations('cashier.dashboard.accounts');
+  const format = useFormatter();
+  const [rows, setRows] = useState<CashierHistoryEntry[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void cashierHistoryAction(accountId).then((r) => { if (!live) return; if ('entries' in r) setRows(r.entries); else setFailed(true); });
+    return () => { live = false; };
+  }, [accountId]);
+  return (
+    <div className="space-y-2 rounded-md border border-neutral-200 bg-neutral-50 p-3" data-testid="cashier-history">
+      <h3 className="text-sm font-semibold">{t('history.title')}</h3>
+      {failed && <p role="alert" className="text-red-700">{t('errors.generic')}</p>}
+      {!failed && rows === null && <p role="status" className="text-neutral-600">{t('history.loading')}</p>}
+      {rows && rows.length === 0 && <p className="text-neutral-600">{t('history.empty')}</p>}
+      {rows && rows.length > 0 && (
+        <ol className="space-y-1">
+          {rows.map((r, i) => (
+            <li key={`${r.at}-${i}`}>
+              <time dateTime={r.at} className="text-neutral-500">{format.dateTime(new Date(r.at), { dateStyle: 'medium', timeStyle: 'short' })}</time>{' '}
+              {r.action === 'display_name_changed'
+                ? <span>{t('history.nameChanged')}: <span dir="auto">{r.from}</span> <span aria-hidden="true">→</span> <span dir="auto">{r.to}</span></span>
+                : <span>{t('history.other')}</span>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
+
 function AccountRow({ account, branches }: {
   account: CashierAccountDto; branches: CashierBranchOption[];
 }) {
@@ -379,6 +474,9 @@ function AccountRow({ account, branches }: {
   const [message, setMessage] = useState<CashierAccountsActionState>({});
   const revoked = account.status === 'revoked';
   const [changing, setChanging] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  const [renamed, setRenamed] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   const [changed, setChanged] = useState(false);
   const [saveState, saveAction, savePending] = useActionState(async (prev: CashierAccountsActionState, form: FormData) => {
     const next = await setCashierBranchesAction(prev, form);
@@ -391,7 +489,7 @@ function AccountRow({ account, branches }: {
     <li className="space-y-3 p-4 text-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-0.5">
-          <p className="font-medium">{account.displayName} <span className="font-mono text-neutral-600">({account.username})</span></p>
+          <p className="font-medium" data-testid="cashier-display-name">{account.displayName} <span className="font-mono text-neutral-600">({account.username})</span></p>
           <p className="flex flex-wrap items-center gap-2">
             <Badge variant={STATUS_VARIANT[account.status]}>{t(`list.status.${account.status}`)}</Badge>
             {account.locked && <Badge variant="danger">{t('list.locked')}</Badge>}
@@ -404,6 +502,7 @@ function AccountRow({ account, branches }: {
         </div>
         {!revoked && (
           <div className="flex flex-wrap gap-2">
+            <Button type="button" variant="outline" size="sm" onClick={() => { setRenamed(false); setRenaming(true); }}>{t('actions.editName')}</Button>
             <Button type="button" variant="outline" size="sm" onClick={() => setEditing((v) => !v)}>{t('actions.editBranches')}</Button>
             <Button type="button" variant="outline" size="sm" onClick={() => { setChanged(false); setChanging(true); }}>{t('actions.resetCredential')}</Button>
             {account.status === 'active'
@@ -414,6 +513,8 @@ function AccountRow({ account, branches }: {
           </div>
         )}
       </div>
+      <Button type="button" variant="outline" size="sm" aria-expanded={showHistory} onClick={() => setShowHistory((v) => !v)}>{showHistory ? t('history.hide') : t('history.show')}</Button>
+      {showHistory && <HistoryPanel accountId={account.id} />}
       {editing && !revoked && (
         <form action={saveAction} className="space-y-3 rounded-md border border-neutral-200 bg-neutral-50 p-3">
           <input type="hidden" name="accountId" value={account.id} />
@@ -425,6 +526,8 @@ function AccountRow({ account, branches }: {
           </div>
         </form>
       )}
+      {renaming && <RenameDialog account={account} onClose={() => setRenaming(false)} onDone={() => { setRenaming(false); setRenamed(true); setShowHistory(false); }} />}
+      {renamed && <p role="status" className="text-sm text-green-800">{t('rename.done')}</p>}
       {changing && <ChangePasswordDialog account={account} onClose={() => setChanging(false)} onDone={() => { setChanging(false); setChanged(true); }} />}
       <Outcome state={saveState.status ? saveState : message} {...(changed ? { success: t('actions.changePasswordDone', { name: account.displayName }) } : {})} />
     </li>

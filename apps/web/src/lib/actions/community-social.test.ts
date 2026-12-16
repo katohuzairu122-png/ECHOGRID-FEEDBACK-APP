@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  followAction, blockAction, createPostAction, likeAction, commentAction, reportAction, deleteCommentAction, withdrawPostAction, reshareAction, markReadAction, setNotificationPreferenceAction, shareJourneyAction, saveProfileAction, replacePostImageAction, removePostImageAction,
+  followAction, blockAction, createPostAction, likeAction, commentAction, reportAction, deleteCommentAction, withdrawPostAction, editPostAction, reshareAction, markReadAction, setNotificationPreferenceAction, shareJourneyAction, saveProfileAction, replacePostImageAction, removePostImageAction,
 } from './community-social';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { ApiError } from '@/lib/api-error';
@@ -109,5 +109,21 @@ describe('social Server Actions never trust the client', () => {
     expect(fetcher.mock.calls[2]![0]).toBe(`/community/posts/${HANDLE}`); expect(fetcher.mock.calls[2]![1]?.method).toBe('DELETE');
     await reshareAction({}, form({ handle: HANDLE, share: 'no' }));
     expect(fetcher.mock.calls[3]![0]).toBe(`/community/interactions/posts/${HANDLE}/share`); expect(fetcher.mock.calls[3]![1]?.method).toBe('DELETE');
+  });
+
+  it('E-5: edit sends only the body to PATCH, rejects forged fields and markup, and maps a closed window to its own error', async () => {
+    fetcher.mockResolvedValue(undefined);
+    expect(await editPostAction({}, form({ handle: HANDLE, body: '  Better text  ' }))).toEqual({ ok: true });
+    expect(fetcher.mock.calls[0]![0]).toBe(`/community/posts/${HANDLE}`);
+    expect(fetcher.mock.calls[0]![1]?.method).toBe('PATCH');
+    expect(JSON.parse(String(fetcher.mock.calls[0]![1]?.body))).toEqual({ body: 'Better text' });
+    expect(await editPostAction({}, form({ handle: HANDLE, body: 'x', publishedAt: '2020-01-01' }))).toEqual({ error: 'invalid' });
+    expect(await editPostAction({}, form({ handle: HANDLE, body: '<b>x</b>' }))).toEqual({ error: 'invalid' });
+    expect(await editPostAction({}, form({ handle: 'short', body: 'x' }))).toEqual({ error: 'invalid' });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    fetcher.mockRejectedValueOnce(new ApiError('closed', 409, 'EDIT_WINDOW_CLOSED'));
+    expect(await editPostAction({}, form({ handle: HANDLE, body: 'late' }))).toEqual({ error: 'closed' });
+    fetcher.mockRejectedValueOnce(new ApiError('nf', 404, 'NOT_FOUND'));
+    expect(await editPostAction({}, form({ handle: HANDLE, body: 'not mine' }))).toEqual({ error: 'off' });
   });
 });

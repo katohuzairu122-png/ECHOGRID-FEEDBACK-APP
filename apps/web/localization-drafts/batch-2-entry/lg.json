@@ -1149,7 +1149,8 @@
             "unavailable": "Waliwo ekigenze obubi. Nsaba ogezeeko nate.",
             "off": "Kino tekiriwo kati.",
             "rate": "Ogezezzaako emirundi mingi nnyo. Linda katono.",
-            "verify": "Sooka okakase ennamba yo ey’essimu."
+            "verify": "Sooka okakase ennamba yo ey’essimu.",
+            "closed": "Obudde bw'okukyusa bwa ssaawa 24 ku kiwandiiko kino bukomye."
           },
           "compose": {
             "title": "Wandiika ekiwandiiko",
@@ -1271,7 +1272,13 @@
               "published": "Kyatuumiddwa",
               "rejected": "Tekikkiriziddwa",
               "removed": "Kiggiddwawo"
-            }
+            },
+            "edit": "Kyusa",
+            "editLabel": "Ekiwandiiko kyo",
+            "editSave": "Tereka enkyukakyuka",
+            "editCloses": "Osobola okukyusa okutuuka ku",
+            "editClosed": "Obudde bw'okukyusa bwa ssaawa 24 bukomye.",
+            "editSaved": "Enkyukakyuka zo zitereddwa."
           },
           "comments": {
             "title": "Ebigambo",
@@ -3310,7 +3317,8 @@
           "changePasswordHint": "Londa ekigambo ekipya eky’ekyama. Omukozi ku kkeesi afulumizibwa ku byuma byonna.",
           "newPassword": "Ekigambo ekipya eky’ekyama",
           "changePasswordSubmit": "Kyusa ekigambo eky’ekyama",
-          "changePasswordDone": "Ekigambo eky’ekyama kikyusiddwa. {name} afulumiziddwa ku byuma byonna. Mubuulire ekigambo ekipya eky’ekyama."
+          "changePasswordDone": "Ekigambo eky’ekyama kikyusiddwa. {name} afulumiziddwa ku byuma byonna. Mubuulire ekigambo ekipya eky’ekyama.",
+          "editName": "Kyusa erinnya"
         },
         "errors": {
           "generic": "Ekyo tekisobodde kukolebwa. Gezaako nate.",
@@ -3327,6 +3335,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "Akawunti z’abakola ku kkeesi tezinnaba kubeerawo. Tuukirira ab’obuyambi.",
           "CASHIER_ACCOUNT_NOT_FOUND": "Akawunti eyo tekyaliwo.",
           "PERMISSION_DENIED": "Tolina lukusa kukola ekyo."
+        },
+        "rename": {
+          "title": "Kyusa erinnya eryolesebwa",
+          "hint": "Erinnya abakozi lye balaba lyokka lye likyuka. Erinnya ly'okuyingira, ekigambo ky'ekyama n'amatabi bisigala nga bwe biri.",
+          "label": "Erinnya eryolesebwa",
+          "submit": "Tereka erinnya",
+          "done": "Erinnya eryolesebwa liddiddwamu.",
+          "needs": "Wandiika erinnya ly'ennukuta 1 okutuuka ku 120 nga tolina bakkeeti ez'obuyinza."
+        },
+        "history": {
+          "show": "Ebyafaayo by'erinnya",
+          "hide": "Kweka ebyafaayo",
+          "title": "Ebyafaayo bya akawunti",
+          "loading": "Ebyafaayo biri mu kutikka…",
+          "empty": "Tewali nkyukakyuka ezikyali zaawandiikibwa.",
+          "nameChanged": "Erinnya eryolesebwa likyusiddwa",
+          "other": "Akawunti ekyusiddwa"
         }
       }
     }

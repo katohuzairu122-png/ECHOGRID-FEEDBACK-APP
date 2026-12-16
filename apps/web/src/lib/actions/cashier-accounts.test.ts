@@ -19,7 +19,7 @@ import { ApiError } from '@/lib/api-client';
 import { CASHIER_ADMIN_REAUTH_COOKIE } from '@/lib/cookies';
 import {
   cashierAccountStatusAction, cashierReauthAction, createCashierAccountAction, resetCashierCredentialAction,
-  setCashierBranchesAction,
+  setCashierBranchesAction, renameCashierAction, cashierHistoryAction,
 } from './cashier-accounts';
 
 const form = (entries: Record<string, string | string[]>) => {
@@ -137,5 +137,29 @@ describe('branches, reset and status', () => {
     expect(await cashierAccountStatusAction({}, form({ accountId: 'a1', action: 'reset-credential/../x' }))).toEqual({ status: 'failed' });
     expect(await cashierAccountStatusAction({}, form({ accountId: 'a1', action: '' }))).toEqual({ status: 'failed' });
     expect(m.api).not.toHaveBeenCalled();
+  });
+});
+
+describe('E-4 display name and history', () => {
+  it('renames through the PATCH route with the proof, sending only the name', async () => {
+    expect(await renameCashierAction({}, form({ accountId: 'a/1', displayName: ' Counter 2 ', password: 'never-forwarded' }))).toEqual({ status: 'renamed' });
+    expect(m.api).toHaveBeenCalledWith('/cashier-accounts/a%2F1/display-name', {
+      method: 'PATCH', businessId: 'biz-1', headers: { 'X-Reauth-Proof': 'proof-token' }, body: JSON.stringify({ displayName: 'Counter 2' }),
+    });
+  });
+
+  it('reports the API code for a refused rename and asks for a fresh proof when needed', async () => {
+    m.api.mockRejectedValueOnce(new ApiError('bad', 422, 'CASHIER_DISPLAY_NAME_INVALID'));
+    expect(await renameCashierAction({}, form({ accountId: 'a1', displayName: 'x' }))).toEqual({ status: 'failed', error: 'CASHIER_DISPLAY_NAME_INVALID' });
+    m.api.mockRejectedValueOnce(new ApiError('re-enter', 403, 'REAUTH_REQUIRED'));
+    expect(await renameCashierAction({}, form({ accountId: 'a1', displayName: 'x' }))).toEqual({ status: 'reauthRequired' });
+  });
+
+  it('reads the history for the active business and never throws raw errors to the client', async () => {
+    m.api.mockResolvedValueOnce([{ at: '2026-12-10T10:00:00Z', action: 'display_name_changed', actorUserId: 'u1', from: 'a', to: 'b' }]);
+    expect(await cashierHistoryAction('a1')).toEqual({ entries: [expect.objectContaining({ action: 'display_name_changed' })] });
+    expect(m.api).toHaveBeenCalledWith('/cashier-accounts/a1/history', { businessId: 'biz-1', cache: 'no-store' });
+    m.api.mockRejectedValueOnce(new ApiError('no', 403, 'PERMISSION_DENIED'));
+    expect(await cashierHistoryAction('a1')).toEqual({ error: true });
   });
 });

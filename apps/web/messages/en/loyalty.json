@@ -743,7 +743,8 @@
           "unavailable": "Something went wrong. Please try again.",
           "off": "This is not available right now.",
           "rate": "Too many attempts. Please wait a moment.",
-          "verify": "Verify your phone number first."
+          "verify": "Verify your phone number first.",
+          "closed": "The 24-hour editing period for this post has ended."
         },
         "profile": {
           "title": "Your Community profile",
@@ -893,7 +894,13 @@
             "published": "Published",
             "rejected": "Not approved",
             "removed": "Removed"
-          }
+          },
+          "edit": "Edit",
+          "editLabel": "Your post",
+          "editSave": "Save changes",
+          "editCloses": "You can edit until",
+          "editClosed": "The 24-hour editing period has ended.",
+          "editSaved": "Your edit was saved."
         },
         "comments": {
           "title": "Comments",

@@ -1149,7 +1149,8 @@
             "unavailable": "Terjadi kesalahan. Silakan coba lagi.",
             "off": "Ini tidak tersedia saat ini.",
             "rate": "Terlalu banyak percobaan. Tunggu sebentar.",
-            "verify": "Verifikasi nomor telepon Anda terlebih dahulu."
+            "verify": "Verifikasi nomor telepon Anda terlebih dahulu.",
+            "closed": "Batas waktu pengeditan 24 jam untuk kiriman ini telah berakhir."
           },
           "compose": {
             "title": "Tulis postingan",
@@ -1271,7 +1272,13 @@
               "published": "Dipublikasikan",
               "rejected": "Tidak disetujui",
               "removed": "Dihapus"
-            }
+            },
+            "edit": "Ubah",
+            "editLabel": "Kiriman Anda",
+            "editSave": "Simpan perubahan",
+            "editCloses": "Anda dapat mengedit hingga",
+            "editClosed": "Batas waktu pengeditan 24 jam telah berakhir.",
+            "editSaved": "Hasil edit Anda tersimpan."
           },
           "comments": {
             "title": "Komentar",
@@ -3310,7 +3317,8 @@
           "changePasswordHint": "Pilih kata sandi baru. Kasir akan dikeluarkan dari semua perangkat.",
           "newPassword": "Kata sandi baru",
           "changePasswordSubmit": "Ubah kata sandi",
-          "changePasswordDone": "Kata sandi telah diubah. {name} telah dikeluarkan dari semua perangkat. Sampaikan kata sandi baru kepadanya."
+          "changePasswordDone": "Kata sandi telah diubah. {name} telah dikeluarkan dari semua perangkat. Sampaikan kata sandi baru kepadanya.",
+          "editName": "Ubah nama"
         },
         "errors": {
           "generic": "Tindakan tidak dapat diselesaikan. Coba lagi.",
@@ -3327,6 +3335,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "Akun kasir belum tersedia. Hubungi dukungan.",
           "CASHIER_ACCOUNT_NOT_FOUND": "Akun tersebut sudah tidak ada.",
           "PERMISSION_DENIED": "Anda tidak memiliki izin untuk melakukan itu."
+        },
+        "rename": {
+          "title": "Ubah nama tampilan",
+          "hint": "Hanya nama yang dilihat staf yang berubah. Nama pengguna, kata sandi, dan cabang tetap sama.",
+          "label": "Nama tampilan",
+          "submit": "Simpan nama",
+          "done": "Nama tampilan telah diperbarui.",
+          "needs": "Masukkan nama 1 sampai 120 karakter tanpa tanda kurung siku."
+        },
+        "history": {
+          "show": "Riwayat nama",
+          "hide": "Sembunyikan riwayat",
+          "title": "Riwayat akun",
+          "loading": "Memuat riwayat…",
+          "empty": "Belum ada perubahan tercatat.",
+          "nameChanged": "Nama tampilan diubah",
+          "other": "Akun diubah"
         }
       }
     }

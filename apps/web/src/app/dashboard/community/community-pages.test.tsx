@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import en from '../../../../messages/en/businessCommunity.json';
 import dashboardEn from '../../../../messages/en/dashboard.json';
 import loyaltyEn from '../../../../messages/en/loyalty.json';
 
 vi.mock('server-only', () => ({}));
-const m = vi.hoisted(() => ({ access: vi.fn(), business: vi.fn(), api: vi.fn() }));
+const m = vi.hoisted(() => ({ access: vi.fn(), business: vi.fn(), api: vi.fn(), cookie: vi.fn() }));
 vi.mock('next/navigation', () => ({
   redirect: (to: string) => { throw Object.assign(new Error('NEXT_REDIRECT'), { to }); },
   usePathname: () => '/dashboard/community',
@@ -20,6 +20,8 @@ const resolve = (namespace: string, key: string, values?: Record<string, unknown
 };
 vi.mock('next-intl/server', () => ({ getLocale: async () => 'en', getFormatter: async () => ({ dateTime: () => 'Jan 1, 2026' }), getTranslations: async (namespace: string) => (key: string, values?: Record<string, unknown>) => resolve(namespace, key, values) }));
 vi.mock('next-intl', () => ({ useTranslations: (namespace: string) => (key: string, values?: Record<string, unknown>) => resolve(namespace, key, values) }));
+vi.mock('@/components/legal-center/legal-context-link', () => ({ LegalContextLink: () => null }));
+vi.mock('@/lib/customer-language', () => ({ readCookieLocale: m.cookie }));
 vi.mock('@/lib/business', () => ({ getActiveBusiness: m.business }));
 vi.mock('@/lib/permissions', async () => ({
   ...(await vi.importActual<object>('@/lib/workspace-access')),
@@ -67,6 +69,7 @@ beforeEach(() => {
   postsFailure = null;
   owner();
   m.business.mockResolvedValue({ id: 'biz-1', name: 'Buddy Coffee' });
+  m.cookie.mockResolvedValue(null);
   status('closed', 'closed');
 });
 
@@ -194,6 +197,16 @@ describe('the other internal sections (explicit unavailable states, no data requ
     expect(m.api).toHaveBeenCalledWith('/network/business-posts', { businessId: 'biz-1' });
   });
 
+  it('My Posts composer starts in the explicit language selection, not the business account language (PCC-OD-03 D-4), and the author can still change it', async () => {
+    status('closed', 'closed', 'open');
+    m.cookie.mockResolvedValue('fr');
+    m.business.mockResolvedValue({ id: 'biz-1', name: 'Buddy Coffee', defaultLocale: 'es' });
+    render(await CommunityPostsPage());
+    fireEvent.click(screen.getByRole('button', { name: 'New post' }));
+    const select = await screen.findByLabelText('Language of the post');
+    expect((select as HTMLSelectElement).value).toBe('fr');
+    expect(select.querySelectorAll('option')).toHaveLength(4);
+  });
   it('My Posts (publishing open): the composer and per-stage actions are offered; every other call is a read', async () => {
     status('closed', 'closed', 'open');
     postsAnswer = [post(), post({ handle: 'BbCdEfGhIjKlMnOpQrStUv', stage: 'awaiting_review' }),
