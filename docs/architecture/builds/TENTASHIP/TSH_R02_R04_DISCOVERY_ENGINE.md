@@ -33,10 +33,16 @@ Customer (`/api/v1/customer-discovery`): `GET /categories`, `GET|PUT|DELETE /pre
 ## R09 data governance (implemented part)
 Location is voluntary text (ISO country, city, optional region; unknown keys such as coordinates are rejected; DB checks enforce shape). Interests come from the active business category catalogue. Nothing is inferred. Customers can change or remove everything (`DELETE /preferences` also clears exposure history) and all rows cascade with the customer. The three tables are registered in `customer-data-inventory.ts` (machine-checked against the live catalogue). **Gap, stated plainly:** the repository has no automated account-export builder (privacy rights requests are manual records); `GET /preferences` is the in-product access path. Privacy notice wording and legal reconciliation (R10, L-1 to L-6) are NOT done here and need Owner/legal input.
 
+## R05 / R06 screens (Batch 3)
+Customer: `/loyalty/dashboard/discover` (modes as links, cards with the reason a business is shown, voluntary location and interests form, one-button removal, plain "how it works" and fairness text). Business: `/dashboard/discovery` (participation status with eligibility problems, unticked acknowledgement before opt-in, one-click withdrawal, B2B list). Both show "Not available yet" while the API answers its generic 404, so nothing appears until the Owner activates `TENTASHIP_SHUFFLE_DISCOVERY_ENABLED`. **No navigation entry is added yet**: the links are added at release preparation (R14) so a disabled feature is not advertised. No prize, draw, entry or winner wording appears anywhere. Interest and country choices come from the authoritative category catalogue and `Intl.DisplayNames`.
+
+Localization: 69 new keys under `common.discovery.*` (customer, business, shared) in en, fr, es, ar plus 12 machine-drafted locales (`b8q-shuffle-discovery.json`). The 12 drafts and the fr/es/ar texts are NOT human reviewed; the Luganda, Swahili and Urdu drafts in particular need review before any activation claim. The business disclosure paragraph and the acknowledgement sentence are product copy, not Owner-approved legal text, and must be reviewed with the legal reconciliation (R10). Locale revision hashes were regenerated.
+
 ## Status
 | Item | Status |
 |---|---|
 | Engine, routes, migration 0177 | implemented, tested locally (unit 5904 pass; integration 10 pass) |
+| R05/R06 screens and 69 localized keys | implemented; unit and component tests pass locally; no real-browser, RTL, Day/Night or screen-reader pass yet |
 | Hosted CI | pending |
 | Merged / deployed / activated / accepted | no |
 | Migration 0177 on shared databases | NOT applied |

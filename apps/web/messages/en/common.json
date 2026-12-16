@@ -236,5 +236,94 @@
     },
     "note": "Decisions are made by assigned reviewers under an approved policy. This page cannot decide, override or change a case."
   },
-  "homeLink": "Tentaship home"
+  "homeLink": "Tentaship home",
+  "discovery": {
+    "shared": {
+      "viewProfile": "View profile",
+      "viewProfileFor": "View profile of {name}",
+      "unavailableTitle": "Not available yet",
+      "unavailableBody": "This feature is not switched on yet. Please check again later.",
+      "loadErrorTitle": "We couldn’t load this page",
+      "loadErrorBody": "Please try again in a moment."
+    },
+    "customer": {
+      "title": "Discover businesses",
+      "intro": "Tentaship Shuffle suggests businesses you may like. There are no prizes, draws or winners.",
+      "modesLabel": "Discovery mode",
+      "modes": {
+        "business": "All businesses",
+        "local": "Near me",
+        "interest": "My interests",
+        "network": "From my network"
+      },
+      "needsCountryTitle": "Choose a country first",
+      "needsCountryBody": "“Near me” uses the country you choose below. We never use your device location.",
+      "emptyTitle": "No suggestions right now",
+      "emptyBody": "Try another mode or check back later.",
+      "whyShown": "Why you see this:",
+      "reasons": {
+        "CATEGORY_MATCH": "Matches an interest you chose",
+        "LOCAL_CITY": "In the city you chose",
+        "LOCAL_COUNTRY": "In the country you chose",
+        "RELATIONSHIP": "You already follow it or belong to it",
+        "NEWCOMER": "New to Tentaship",
+        "EXPLORE": "Something new to explore"
+      },
+      "howTitle": "How suggestions work",
+      "howBody": "Suggestions use the interests and place you choose, businesses you already know, and what you saw recently. Choosing nothing is fine: you will still see businesses to explore.",
+      "howFairness": "Businesses cannot pay for a higher position. New businesses get a fair chance to appear, and some variety is added.",
+      "prefs": {
+        "title": "Your discovery choices",
+        "note": "Optional. We use only what you enter here, never your device location or address. You can change or remove it at any time.",
+        "country": "Country",
+        "none": "Not chosen",
+        "city": "City (optional)",
+        "region": "Region (optional)",
+        "interests": "Interests",
+        "interestsHint": "Pick up to 12. Leave empty to explore everything.",
+        "save": "Save choices",
+        "clear": "Remove all my choices",
+        "saved": "Your choices were saved.",
+        "cleared": "Your choices were removed.",
+        "invalid": "Please check your entries and try again.",
+        "unavailable": "We couldn’t save that. Please try again."
+      }
+    },
+    "business": {
+      "title": "Tentaship Shuffle discovery",
+      "intro": "Choose whether customers can discover your business through Tentaship Shuffle. Taking part is free and optional.",
+      "statusTitle": "Participation",
+      "status": {
+        "participating": "Taking part",
+        "withdrawn": "Withdrawn",
+        "not_participating": "Not taking part"
+      },
+      "since": "Since {date}",
+      "notEligible": "Your business can’t take part yet:",
+      "problems": {
+        "BUSINESS_NOT_ACTIVE": "The business account is not active.",
+        "PROFILE_NOT_PUBLISHED": "Your public profile is not published.",
+        "CATEGORY_MISSING": "Your business has no category."
+      },
+      "disclosureTitle": "What taking part means",
+      "disclosureBody": "Your published profile name, summary and category may be suggested to customers. Only information already on your public profile is shown. You can withdraw at any time.",
+      "noPaidRanking": "Taking part does not buy a higher position. Rankings cannot be paid for.",
+      "acknowledge": "I understand what taking part means and I am allowed to decide this for my business.",
+      "optIn": "Start taking part",
+      "withdraw": "Stop taking part",
+      "optedIn": "Your business can now be suggested to customers.",
+      "withdrawnDone": "Your business is no longer suggested.",
+      "errors": {
+        "invalid": "Please check your entries and try again.",
+        "unavailable": "We couldn’t complete that. Please try again.",
+        "acknowledge": "Please confirm the acknowledgement first.",
+        "not_eligible": "Your business isn’t eligible to take part yet."
+      },
+      "b2bTitle": "Businesses to work with",
+      "b2bIntro": "Other participating businesses that accept business partnerships.",
+      "b2bEmpty": "No suggestions right now.",
+      "forbiddenTitle": "You don’t have access",
+      "forbiddenBody": "Ask the business owner or an administrator to manage this setting."
+    }
+  }
 }

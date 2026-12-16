@@ -236,5 +236,94 @@
     },
     "note": "Las decisiones las toman revisores asignados conforme a una política aprobada. Esta página no puede decidir, anular ni modificar un caso."
   },
-  "homeLink": "Inicio de Tentaship"
+  "homeLink": "Inicio de Tentaship",
+  "discovery": {
+    "shared": {
+      "viewProfile": "Ver perfil",
+      "viewProfileFor": "Ver el perfil de {name}",
+      "unavailableTitle": "Aún no disponible",
+      "unavailableBody": "Esta función aún no está activada. Vuelve a comprobarlo más tarde.",
+      "loadErrorTitle": "No pudimos cargar esta página",
+      "loadErrorBody": "Inténtalo de nuevo en un momento."
+    },
+    "customer": {
+      "title": "Descubre negocios",
+      "intro": "Tentaship Shuffle te sugiere negocios que pueden gustarte. No hay premios, sorteos ni ganadores.",
+      "modesLabel": "Modo de descubrimiento",
+      "modes": {
+        "business": "Todos los negocios",
+        "local": "Cerca de mí",
+        "interest": "Mis intereses",
+        "network": "De mi red"
+      },
+      "needsCountryTitle": "Elige primero un país",
+      "needsCountryBody": "«Cerca de mí» usa el país que elijas abajo. Nunca usamos la ubicación de tu dispositivo.",
+      "emptyTitle": "No hay sugerencias por ahora",
+      "emptyBody": "Prueba otro modo o vuelve más tarde.",
+      "whyShown": "Por qué lo ves:",
+      "reasons": {
+        "CATEGORY_MATCH": "Coincide con un interés que elegiste",
+        "LOCAL_CITY": "En la ciudad que elegiste",
+        "LOCAL_COUNTRY": "En el país que elegiste",
+        "RELATIONSHIP": "Ya lo sigues o eres miembro",
+        "NEWCOMER": "Nuevo en Tentaship",
+        "EXPLORE": "Algo nuevo para explorar"
+      },
+      "howTitle": "Cómo funcionan las sugerencias",
+      "howBody": "Las sugerencias usan los intereses y el lugar que elijas, los negocios que ya conoces y lo que viste hace poco. No elegir nada también está bien: seguirás viendo negocios para explorar.",
+      "howFairness": "Los negocios no pueden pagar por una mejor posición. Los negocios nuevos tienen una oportunidad justa de aparecer y se añade algo de variedad.",
+      "prefs": {
+        "title": "Tus opciones de descubrimiento",
+        "note": "Opcional. Solo usamos lo que introduces aquí, nunca la ubicación ni la dirección de tu dispositivo. Puedes cambiarlo o quitarlo en cualquier momento.",
+        "country": "País",
+        "none": "Sin elegir",
+        "city": "Ciudad (opcional)",
+        "region": "Región (opcional)",
+        "interests": "Intereses",
+        "interestsHint": "Elige hasta 12. Déjalo vacío para explorar todo.",
+        "save": "Guardar opciones",
+        "clear": "Quitar todas mis opciones",
+        "saved": "Se guardaron tus opciones.",
+        "cleared": "Se quitaron tus opciones.",
+        "invalid": "Revisa los datos e inténtalo de nuevo.",
+        "unavailable": "No pudimos guardarlo. Inténtalo de nuevo."
+      }
+    },
+    "business": {
+      "title": "Descubrimiento de Tentaship Shuffle",
+      "intro": "Elige si los clientes pueden descubrir tu negocio mediante Tentaship Shuffle. Participar es gratis y opcional.",
+      "statusTitle": "Participación",
+      "status": {
+        "participating": "Participando",
+        "withdrawn": "Retirado",
+        "not_participating": "No participa"
+      },
+      "since": "Desde el {date}",
+      "notEligible": "Tu negocio aún no puede participar:",
+      "problems": {
+        "BUSINESS_NOT_ACTIVE": "La cuenta del negocio no está activa.",
+        "PROFILE_NOT_PUBLISHED": "Tu perfil público no está publicado.",
+        "CATEGORY_MISSING": "Tu negocio no tiene categoría."
+      },
+      "disclosureTitle": "Qué significa participar",
+      "disclosureBody": "El nombre, el resumen y la categoría de tu perfil publicado pueden sugerirse a los clientes. Solo se muestra información que ya está en tu perfil público. Puedes retirarte en cualquier momento.",
+      "noPaidRanking": "Participar no compra una mejor posición. Las posiciones no se pueden comprar.",
+      "acknowledge": "Entiendo lo que significa participar y tengo autorización para decidirlo por mi negocio.",
+      "optIn": "Empezar a participar",
+      "withdraw": "Dejar de participar",
+      "optedIn": "Tu negocio ya puede sugerirse a los clientes.",
+      "withdrawnDone": "Tu negocio ya no se sugiere.",
+      "errors": {
+        "invalid": "Revisa los datos e inténtalo de nuevo.",
+        "unavailable": "No pudimos completarlo. Inténtalo de nuevo.",
+        "acknowledge": "Confirma primero la declaración.",
+        "not_eligible": "Tu negocio aún no es apto para participar."
+      },
+      "b2bTitle": "Negocios con los que colaborar",
+      "b2bIntro": "Otros negocios participantes que aceptan asociaciones comerciales.",
+      "b2bEmpty": "No hay sugerencias por ahora.",
+      "forbiddenTitle": "No tienes acceso",
+      "forbiddenBody": "Pide al propietario del negocio o a un administrador que gestione este ajuste."
+    }
+  }
 }
