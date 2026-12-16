@@ -17,3 +17,6 @@ Loyalty money is stored as `numeric(11,3)` (migration 0108) in four columns: `lo
 
 ## Decision requested from the Owner
 Approve or decline: (a) the migration in step 1 for a future release, (b) enabling CLF and UYW only after step 2 and 3 are verified. Until then no code change is made.
+
+## Correction (PCC-OD04-E, 2026-12-16)
+Rehearsal on real rows showed the widening alone breaks reads: stored text becomes `100.5000`, which `toMilli` refuses. The migration must be applied only after the tolerant code is live (not "in the same release"). Sequence, evidence and scripts: `PCC_OD04_E_CLF_UYW_PRECISION_ASSESSMENT.md`.

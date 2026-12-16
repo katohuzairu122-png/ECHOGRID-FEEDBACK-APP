@@ -1,4 +1,5 @@
 import { Hono, type Context } from 'hono';
+import { retiredPrizeExecution } from '../shuffle/legacy-containment';
 import { z } from 'zod';
 import type { Bindings } from '../config/env';
 import { createDb } from '../db/client';
@@ -22,6 +23,7 @@ type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & 
  */
 export const platformShuffleRoutes = new Hono<Env>();
 platformShuffleRoutes.use('*', tentashipShuffleGate, authenticate, requirePlatformRole(['admin']));
+platformShuffleRoutes.use('*', retiredPrizeExecution); // TSH-D03: prize-era state changes are retired (reads stay available)
 
 const iso = z.string().datetime();
 const contentShape = {

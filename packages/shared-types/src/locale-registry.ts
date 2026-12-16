@@ -54,18 +54,18 @@ const unreviewed = (revision: string): LocaleApprovalEvidence => ({
  * and fails CI until the record is renewed.
  */
 const RELEASE_APPROVALS: Readonly<Partial<Record<PriorityLocale, LocaleApprovalEvidence>>> = Object.freeze({
-  hi: unreviewed('sha256:0d31ad18fbb011c2a2218a1314da408b657812873b5b1c9c234a67c673a1d16f'),
-  ur: unreviewed('sha256:beefd9329f437927fc2102b9368b1a4c2e1f5230f14181689ee79cd285139e8c'),
-  fil: unreviewed('sha256:cb2b408e51b94c4803393cf5d94412c79852b9977024e399a68da76aef9ec1bc'),
-  bn: unreviewed('sha256:edad2966b34e292e6635721492133908208edbb914f302180c029ef1dd5541b7'),
-  sw: unreviewed('sha256:228ade0941889280fce71345b97c5471d333624d6fea142b505f6020d502d20d'),
-  lg: unreviewed('sha256:942908b51147a92b1526e55eaa9cbedaa647daee161c0a813b8118a95e71c9f0'),
-  tr: unreviewed('sha256:affad051d0b4524c7d901251fdf9cfe9a7c18232bcdd25f24d387e6206c29086'),
-  de: unreviewed('sha256:44129e3075852cf0544d823ee61956bdcdb4fe5ea3233fe82eb1402ef912e14c'),
-  pt: unreviewed('sha256:1a76b40002235098c651588f4d959b1162e84d207f6054948bb6f8b882b91b88'),
-  ru: unreviewed('sha256:988190027749fc96a6eac4709fcffd98967996b59a1b144a9c32ff1d84f4e66d'),
-  id: unreviewed('sha256:e2d884e8b61df985a92c1ecb1af468cfaa11dca7d4418abd70a089fbe0a2d59d'),
-  'zh-Hans': unreviewed('sha256:fe99837a6d39dae2e538ed29c0a566533c3136a1aae796f3234a2328822ff6fb'),
+  hi: unreviewed('sha256:2d746c8d4b3ffb0d2bb605f7d1e6ba6529dd20a88345f319496e099c53c5c4c7'),
+  ur: unreviewed('sha256:19e0085e0289c5221ff5f8530da50c2bb74fb8a6da6a466d31fa638a24292946'),
+  fil: unreviewed('sha256:b112bb5fa01d884f673571bc1fd33d172d8bcca636b77b6dfe2f0e5c06e2d566'),
+  bn: unreviewed('sha256:d92e705ec81d995c5428e9d5f513db9485e256512fc600cc82d3b5c518c4a88c'),
+  sw: unreviewed('sha256:deb938743720385a5aef3867a011641766c5c3af4f7d5e9adc51dc077966e895'),
+  lg: unreviewed('sha256:2990893ab647995ee0d92a51484e06a7073a3a7b39ac1cc83bebc59bd0ba6f3a'),
+  tr: unreviewed('sha256:56423df373bcf2cb4dd63b52df4a655bd31eb412a3afb42dc550dafea93c7b41'),
+  de: unreviewed('sha256:44b69b2029558f40588c0862e35a26f45071f228f2945ae45f6a6b67e40a92a3'),
+  pt: unreviewed('sha256:600c9b3beec3f97e977ed9cbf361c364a592b6165e60028bc4823ed4171c4148'),
+  ru: unreviewed('sha256:b40b5de56f21300217d94143a7679a01d730dbc858c724e35b9c78eaaa7d868a'),
+  id: unreviewed('sha256:bb79acba350d473d3cb5f0612f0623351db55e9ea0fbcee4a6db84945d33b3ff'),
+  'zh-Hans': unreviewed('sha256:098d71ca86c5efb3d7f41e0a29b48c04267329efc89ab91bdb9c09fd6c260961'),
 });
 const present = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 
@@ -92,6 +92,13 @@ export function isLocaleLinguisticallyReviewed(record: Partial<LocaleApprovalEvi
 export function isOwnerActivatedUnreviewed(locale: PriorityLocale): boolean {
   const record = RELEASE_APPROVALS[locale];
   return isLocaleReleaseApproved(record) && !isLocaleLinguisticallyReviewed(record);
+}
+
+/** What the recorded release evidence of a priority locale rests on. A waiver is never a review. */
+export function getLocaleLinguisticBasis(locale: PriorityLocale): 'qualified-review' | 'owner-waiver' | 'none' {
+  const record = RELEASE_APPROVALS[locale];
+  if (!isLocaleReleaseApproved(record)) return 'none';
+  return isLocaleLinguisticallyReviewed(record) ? 'qualified-review' : 'owner-waiver';
 }
 
 /** Used by the release CI to detect edits after the recorded catalogue review. */

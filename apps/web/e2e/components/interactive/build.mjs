@@ -28,3 +28,25 @@ for (const [entry, name, file] of [['qr-entry.tsx', 'QrEntry', 'qr-entry.js'], [
     lib: { entry: path.join(here, entry), formats: ['iife'], name, fileName: () => file },
   },
 });
+
+// TSH-OD-02 Group 5: the discovery forms need next/navigation and the discovery server actions replaced by browser stand-ins (separate build so no other fixture changes).
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: '@/lib/actions/discovery', replacement: path.join(here, 'stub-discovery.ts') },
+    { find: 'next/navigation', replacement: path.join(here, 'stub-navigation.ts') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures'),
+    emptyOutDir: false,
+    minify: false,
+    rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'discovery-entry.tsx'), formats: ['iife'], name: 'DiscoveryEntry', fileName: () => 'discovery-entry.js' },
+  },
+});
+

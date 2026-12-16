@@ -236,5 +236,148 @@
     },
     "note": "Les décisions sont prises par des examinateurs désignés selon une politique approuvée. Cette page ne peut ni décider, ni passer outre, ni modifier un dossier."
   },
-  "homeLink": "Accueil Tentaship"
+  "homeLink": "Accueil Tentaship",
+  "discovery": {
+    "shared": {
+      "viewProfile": "Voir le profil",
+      "viewProfileFor": "Voir le profil de {name}",
+      "unavailableTitle": "Pas encore disponible",
+      "unavailableBody": "Cette fonctionnalité n’est pas encore activée. Revenez plus tard.",
+      "loadErrorTitle": "Nous n’avons pas pu charger cette page",
+      "loadErrorBody": "Veuillez réessayer dans un instant."
+    },
+    "customer": {
+      "title": "Découvrir des entreprises",
+      "intro": "Tentaship Shuffle vous suggère des entreprises susceptibles de vous plaire. Il n’y a ni prix, ni tirage, ni gagnant.",
+      "modesLabel": "Mode de découverte",
+      "modes": {
+        "business": "Toutes les entreprises",
+        "local": "Près de moi",
+        "interest": "Mes centres d’intérêt",
+        "network": "De mon réseau"
+      },
+      "needsCountryTitle": "Choisissez d’abord un pays",
+      "needsCountryBody": "« Près de moi » utilise le pays que vous choisissez ci-dessous. Nous n’utilisons jamais la position de votre appareil.",
+      "emptyTitle": "Aucune suggestion pour le moment",
+      "emptyBody": "Essayez un autre mode ou revenez plus tard.",
+      "whyShown": "Pourquoi vous voyez ceci :",
+      "reasons": {
+        "CATEGORY_MATCH": "Correspond à un centre d’intérêt choisi",
+        "LOCAL_CITY": "Dans la ville choisie",
+        "LOCAL_COUNTRY": "Dans le pays choisi",
+        "RELATIONSHIP": "Vous le suivez déjà ou en êtes membre",
+        "NEWCOMER": "Nouveau sur Tentaship",
+        "EXPLORE": "Une nouveauté à découvrir"
+      },
+      "howTitle": "Comment fonctionnent les suggestions",
+      "howBody": "Les suggestions s’appuient sur les centres d’intérêt et le lieu que vous choisissez, les entreprises que vous connaissez déjà et ce que vous avez vu récemment. Ne rien choisir est possible : vous verrez quand même des entreprises à découvrir.",
+      "howFairness": "Les entreprises ne peuvent pas payer pour être mieux placées. Les nouvelles entreprises ont une chance équitable d’apparaître, et une certaine variété est ajoutée.",
+      "prefs": {
+        "title": "Vos choix de découverte",
+        "note": "Facultatif. Nous n’utilisons que ce que vous saisissez ici, jamais la position ni l’adresse de votre appareil. Vous pouvez le modifier ou le supprimer à tout moment.",
+        "country": "Pays",
+        "none": "Non choisi",
+        "city": "Ville (facultatif)",
+        "region": "Région (facultatif)",
+        "interests": "Centres d’intérêt",
+        "interestsHint": "Choisissez-en jusqu’à 12. Laissez vide pour tout explorer.",
+        "save": "Enregistrer les choix",
+        "clear": "Supprimer tous mes choix",
+        "saved": "Vos choix ont été enregistrés.",
+        "cleared": "Vos choix ont été supprimés.",
+        "invalid": "Vérifiez votre saisie et réessayez.",
+        "unavailable": "Nous n’avons pas pu enregistrer. Veuillez réessayer."
+      }
+    },
+    "business": {
+      "title": "Découverte Tentaship Shuffle",
+      "intro": "Choisissez si les clients peuvent découvrir votre entreprise via Tentaship Shuffle. La participation est gratuite et facultative.",
+      "statusTitle": "Participation",
+      "status": {
+        "participating": "Participe",
+        "withdrawn": "Retiré",
+        "not_participating": "Ne participe pas"
+      },
+      "since": "Depuis le {date}",
+      "notEligible": "Votre entreprise ne peut pas encore participer :",
+      "problems": {
+        "BUSINESS_NOT_ACTIVE": "Le compte de l’entreprise n’est pas actif.",
+        "PROFILE_NOT_PUBLISHED": "Votre profil public n’est pas publié.",
+        "CATEGORY_MISSING": "Votre entreprise n’a pas de catégorie."
+      },
+      "disclosureTitle": "Ce que signifie participer",
+      "disclosureBody": "Le nom, le résumé et la catégorie de votre profil publié peuvent être suggérés aux clients. Seules les informations déjà présentes sur votre profil public sont affichées. Vous pouvez vous retirer à tout moment.",
+      "noPaidRanking": "Participer n’achète pas une meilleure position. Le classement ne peut pas être acheté.",
+      "acknowledge": "Je comprends ce que signifie participer et je suis autorisé à en décider pour mon entreprise.",
+      "optIn": "Commencer à participer",
+      "withdraw": "Cesser de participer",
+      "optedIn": "Votre entreprise peut désormais être suggérée aux clients.",
+      "withdrawnDone": "Votre entreprise n’est plus suggérée.",
+      "errors": {
+        "invalid": "Vérifiez votre saisie et réessayez.",
+        "unavailable": "Nous n’avons pas pu terminer l’opération. Veuillez réessayer.",
+        "acknowledge": "Veuillez d’abord confirmer la déclaration.",
+        "not_eligible": "Votre entreprise n’est pas encore éligible à la participation."
+      },
+      "b2bTitle": "Entreprises avec qui collaborer",
+      "b2bIntro": "D’autres entreprises participantes qui acceptent des partenariats.",
+      "b2bEmpty": "Aucune suggestion pour le moment.",
+      "forbiddenTitle": "Vous n’y avez pas accès",
+      "forbiddenBody": "Demandez au propriétaire de l’entreprise ou à un administrateur de gérer ce réglage.",
+      "analytics": {
+        "title": "Résultats de la découverte",
+        "intro": "Les totaux comptent des personnes, jamais des noms. Les chiffres portant sur moins de {k} personnes sont masqués pour protéger la vie privée.",
+        "range": "Période",
+        "days": "{days} derniers jours",
+        "reach": "Personnes à qui votre entreprise a été montrée",
+        "impressions": "Nombre d’affichages de votre entreprise",
+        "opened": "Personnes ayant ouvert votre profil",
+        "followed": "Personnes ayant suivi dans les {days} jours",
+        "followRate": "Taux de suivi",
+        "byMode": "Personnes touchées par mode",
+        "mode": {
+          "business": "Toutes les entreprises",
+          "local": "Près de moi",
+          "interest": "Mes centres d’intérêt",
+          "network": "De mon réseau",
+          "b2b": "Partenaires commerciaux"
+        },
+        "hidden": "Masqué (moins de {k} personnes)",
+        "lockedTitle": "Résultats de découverte avancés",
+        "lockedBody": "Les résultats d’ouverture, de suivi et par mode sont inclus dans les offres disposant des analyses avancées."
+      }
+    }
+  },
+  "reportIssue": {
+    "title": "Signaler un problème",
+    "intro": "Dites-nous ce qui ne va pas. Votre signalement est transmis à l’équipe Tentaship et n’est jamais affiché publiquement.",
+    "categoryLabel": "De quel type de problème s’agit-il ?",
+    "categories": {
+      "SPELLING_ERROR": "Faute d’orthographe",
+      "WRONG_TRANSLATION": "Mauvaise traduction",
+      "UNCLEAR_WORDING": "Formulation peu claire",
+      "DISPLAY_PROBLEM": "Problème d’affichage",
+      "FEATURE_NOT_WORKING": "Une fonction ne marche pas",
+      "SLOW_OR_ERROR": "Lenteur ou message d’erreur",
+      "ACCESSIBILITY_PROBLEM": "Problème d’accessibilité",
+      "SECURITY_VULNERABILITY": "Problème de sécurité",
+      "SUGGESTION": "Suggestion d’amélioration",
+      "OTHER": "Autre chose"
+    },
+    "descriptionLabel": "Décrivez le problème",
+    "descriptionHint": "N’indiquez ni mots de passe, ni numéros de carte, ni autres données privées.",
+    "contextTitle": "Envoyé avec votre signalement",
+    "contextBody": "La page, votre langue, le type d’appareil, votre rôle et l’heure. Rien d’autre n’est joint.",
+    "submit": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "close": "Fermer",
+    "success": "Merci. Votre signalement a bien été reçu.",
+    "duplicate": "Vous avez déjà envoyé ce signalement. Il est toujours ouvert.",
+    "confidential": "Les problèmes de sécurité sont traités de façon confidentielle. Utilisez le formulaire de signalement confidentiel.",
+    "confidentialLink": "Ouvrir le formulaire de signalement confidentiel",
+    "limit": "Vous avez atteint la limite de signalements du jour. Réessayez demain.",
+    "invalid": "Vérifiez le type de problème et la description (5 à 2000 caractères), puis réessayez.",
+    "unavailable": "Le signalement n’a pas pu être envoyé. Veuillez réessayer.",
+    "characters": "{count} sur {max} caractères"
+  }
 }

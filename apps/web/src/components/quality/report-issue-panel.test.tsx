@@ -1,0 +1,81 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { renderWithIntl } from '@/test-utils';
+import { ReportIssuePanel } from './report-issue-panel';
+
+const h = vi.hoisted(() => ({ submit: vi.fn(), path: { value: '/dashboard' } }));
+vi.mock('@/lib/actions/quality-report', () => ({ submitQualityReportAction: h.submit }));
+vi.mock('next/navigation', () => ({ usePathname: () => h.path.value }));
+beforeEach(() => { vi.clearAllMocks(); h.path.value = '/dashboard'; h.submit.mockResolvedValue({ ok: 'sent' }); });
+
+const open = async () => { const user = userEvent.setup(); renderWithIntl(<ReportIssuePanel />); await user.click(screen.getByRole('button', { name: 'Report an issue' })); return user; };
+
+it('is closed until asked, is not modal, and shows exactly what is sent with the report', async () => {
+  const user = userEvent.setup();
+  renderWithIntl(<ReportIssuePanel />);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.queryByLabelText('Describe the issue')).toBeNull();
+  await user.click(screen.getByRole('button', { name: 'Report an issue' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByText(/The page, your language, your device type, your role and the time/)).toBeVisible();
+  expect(screen.getByText(/Do not include passwords/)).toBeVisible();
+});
+
+it('offers the ten categories, localized', async () => {
+  await open();
+  const options = screen.getAllByRole('option').map((o) => o.textContent);
+  expect(options).toHaveLength(11);
+  expect(options).toContain('Spelling error');
+  expect(options).toContain('Something else');
+});
+
+it('submits the route, device and the typed values; success is announced', async () => {
+  const user = await open();
+  await user.selectOptions(screen.getByLabelText('What kind of issue is it?', { selector: 'select' }), 'WRONG_TRANSLATION');
+  await user.type(screen.getByLabelText('Describe the issue'), 'The French label is wrong here');
+  await user.click(screen.getByRole('button', { name: 'Send report' }));
+  await waitFor(() => expect(h.submit).toHaveBeenCalledTimes(1));
+  const form = h.submit.mock.calls[0]![1] as FormData;
+  expect(form.get('category')).toBe('WRONG_TRANSLATION');
+  expect(form.get('description')).toBe('The French label is wrong here');
+  expect(form.get('route')).toBe('/dashboard');
+  expect(['phone', 'tablet', 'desktop', 'installed_app', 'unknown']).toContain(form.get('deviceCategory'));
+  expect(await screen.findByRole('status', { name: '' })).toBeDefined();
+  expect(await screen.findByText('Thank you. Your report was received.')).toBeVisible();
+});
+
+it('keeps what was typed when the send fails', async () => {
+  h.submit.mockResolvedValue({ error: 'unavailable' });
+  const user = await open();
+  await user.selectOptions(screen.getByLabelText('What kind of issue is it?', { selector: 'select' }), 'OTHER');
+  await user.type(screen.getByLabelText('Describe the issue'), 'Typed text that must survive');
+  await user.click(screen.getByRole('button', { name: 'Send report' }));
+  expect(await screen.findByText('The report could not be sent. Please try again.')).toBeVisible();
+  expect(screen.getByLabelText('Describe the issue')).toHaveValue('Typed text that must survive');
+  expect(screen.getByLabelText('What kind of issue is it?', { selector: 'select' })).toHaveValue('OTHER');
+});
+
+it('sends a security concern nowhere: it points to the confidential form instead', async () => {
+  const user = await open();
+  await user.selectOptions(screen.getByLabelText('What kind of issue is it?', { selector: 'select' }), 'SECURITY_VULNERABILITY');
+  expect(screen.queryByLabelText('Describe the issue')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Send report' })).toBeNull();
+  expect(screen.getByRole('link', { name: 'Open the confidential report form' })).toHaveAttribute('href', '/support');
+  expect(h.submit).not.toHaveBeenCalled();
+});
+
+it('never appears on sign-in, cashier or kiosk surfaces', () => {
+  for (const path of ['/cashier/session', '/kiosk/x', '/login', '/loyalty/login', '/signup']) {
+    h.path.value = path;
+    const { unmount } = renderWithIntl(<ReportIssuePanel />);
+    expect(screen.queryByRole('button', { name: 'Report an issue' })).toBeNull();
+    unmount();
+  }
+});
+
+it('closes with Escape and returns focus to the trigger', async () => {
+  const user = await open();
+  await user.keyboard('{Escape}');
+  expect(screen.getByRole('button', { name: 'Report an issue' })).toHaveFocus();
+});

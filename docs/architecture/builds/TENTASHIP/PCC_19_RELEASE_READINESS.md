@@ -4,8 +4,8 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 
 ## 1. Evidence (read-only, 2026-12-16)
 
-- Journal: 177 entries, last `0176_platform_staff_grants`.
-- Production (Neon `divine-voice-54333763`) and staging (`lucky-glitter-47218268`): 175 migrations applied, latest 0174 (`created_at` 1797200000002). Pending in BOTH: 0175 `customer_sanctions_tamper_evidence`, 0176 `platform_staff_grants`. Nothing was modified.
+- Journal: 179 entries on branch `claude/pcc-od04-tsh-od02` (PR #937), last `0178_platform_staff_invitations`; main has 177 entries, last 0176. Migrations 0177 `shuffle_discovery` and 0178 `platform_staff_invitations` exist only on #937 and are unmerged.
+- Production (Neon `divine-voice-54333763`) and staging (`lucky-glitter-47218268`): 175 migrations applied, latest 0174 (`created_at` 1797200000002). Pending in BOTH (as of that read-only inspection, not re-read since): 0175 `customer_sanctions_tamper_evidence`, 0176 `platform_staff_grants`, and, once #937 merges, 0177 and 0178. Nothing was modified.
 - Both pending migrations were rehearsed on disposable local databases and, now, on a disposable Neon branch of staging (section 1a). They have NOT been rehearsed through the drizzle runner against Neon, nor on production data.
 
 ## 1a. Migration rehearsal on a disposable Neon branch (executed 2026-12-16)
@@ -30,8 +30,10 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 | #931 | Batch 3 + batches 8 and 12: E-2 sweep, REWARD-01, BDPN-FIX-03C, role-expiry tests, D-3 preparation | none | merged by the Owner (final head CI 30/30) |
 | #932 | PCC-18E cross-browser acceptance record and screen-reader requirement | none | merged by the Owner |
 | #933 | BDPN-FIX-03C real-browser validation (16 languages); phone overflow fix in the opening-hours rows | none | merged by the Owner (hosted CI 27/27 on head 2bc0b1ad; one runner-setup failure, one re-run) |
-| #934 | E-2 role-by-role matrix (63 tests); an Admin could make themselves Owner: Owner-role assignment now Owner-only | none | ready for review; hosted CI 26/26 on head 6abe5e83 (main merged in afterwards); Owner decision to confirm |
-| #935 | TSH-REDESIGN-01 execution-order and dependency assessment | none | draft; CI pending when written |
+| #934 | E-2 role-by-role matrix (64 tests); Owner-role assignment, change and removal are Owner-only (an Admin could make themselves Owner) | none | open, mergeable; hosted CI 26/26 on head 28129569; awaits the Owner's review and rule confirmation |
+| #935 | TSH-REDESIGN-01 execution-order and dependency assessment | none | merged by the Owner |
+| #936 | PCC-19 refresh (documents) | none | merged by the Owner |
+| #937 | PCC-OD-04 / TSH-OD-02: Shuffle discovery engine (R01 to R08, R11 to R14), staff invitations, allow-list per-key assessment, CLF/UYW assessment | 0177, 0178 (additive, local only) | draft, mergeable; hosted CI on head 2b38dc88 running at the time of writing (5 passed, 30 queued or in progress); earlier heads finished with nothing failing |
 
 ## 3. Proposed sequence (each step needs the Owner's explicit instruction naming the environment)
 
@@ -80,6 +82,35 @@ Classes: **Implemented** (code exists, tested locally or in CI, not independentl
 | Hosted CI on final commits | Validated | #930, #931 final heads 30/30; #933 27/27; #934 26/26; #935 pending |
 | TSH-REDESIGN-01 | Assessment only; Awaiting Owner approval | `TSH_REDESIGN_01_EXECUTION_ORDER_ASSESSMENT.md`: 9 Owner decisions before the blocks start |
 
-## 7. Release readiness verdict
+## 6b. Refreshed classification (2026-12-16, after PCC-OD-04)
 
-Code complete and CI verified for everything merged; #933 merged; #934 CI verified and open (ready for review); #935 pending. Merge: #933 merged by the Owner; #934 awaits the Owner (it also needs the Owner-role rule confirmed). Deployment authorized: NO. Shared-database migration authorized: NO. Production activated: NO. NOT READY to deploy: the real 0175/0176 migration needs the Owner's instruction naming the environment, plus a pre-migration snapshot; a screen-reader pass remains an external requirement. READY to begin step 1 of section 3 on the Owner's instruction.
+Eight distinct levels. A level is claimed only with its evidence; a higher level never implies a lower one, and an incomplete workstream is never listed as production-ready. "Yes" means evidence exists in this repository; "No" means not achieved; "n/a" means the level does not apply.
+
+Levels: **L1** implementation complete; **L2** local validation complete; **L3** hosted CI verified (final head); **L4** merge ready; **L5** migration rehearsed (real runner on an isolated Neon branch); **L6** staging ready; **L7** production deployment ready; **L8** activated and operational.
+
+| Workstream | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 | Precise limiting factor |
+|---|---|---|---|---|---|---|---|---|---|
+| Owner-role authority (#934) | Yes | Yes (64 tests) | Yes (26/26 on 28129569) | Yes, awaiting Owner review | n/a (no migration) | No | No | No | Owner must confirm the rule and merge; deployment not authorized |
+| Merged work #927 to #936 | Yes | Yes | Yes | Merged | 0175/0176: statement-level on a Neon branch only | No | No | No | Not deployed; shared migration 0175/0176 not authorized |
+| Migrations 0175, 0176 | Yes | Yes | Yes | Merged | Partly: applied by statement on a disposable Neon branch; the drizzle runner path is NOT rehearsed there (Neon host not reachable from the build environment) | No | No | No | Owner instruction naming the environment; snapshot; runner rehearsal |
+| Shuffle discovery engine (#937) | Yes | Yes (API unit and integration, web component tests, i18n gates) | Pending on head 2b38dc88 | No: CI pending, Owner review needed | No: 0177 applied to local disposable databases only | No | No | No: control `TENTASHIP_SHUFFLE_DISCOVERY_ENABLED` is off and absent from `wrangler.toml` | Open Owner decisions (entitlement reuse, disclosure wording, legal L-1 to L-6); no browser, RTL or Day/Night pass on the discovery screens; 12 locales machine-drafted and unreviewed; no navigation links by design; prize-era Shuffle/Badges/Drops controls are still "true" in `wrangler.toml` |
+| Prize-era Shuffle containment (R01) | Yes | Yes | Pending (#937) | No | n/a | No | No | n/a | State changes answer 409 `SHUFFLE_PRIZE_RETIRED`; historical records preserved; awaits merge and the Owner's decision on the production controls |
+| Staff invitations (OD04-D) | Yes (API only) | Yes (7 integration tests) | Pending (#937) | No | No: 0178 local only | No | No | No | No web screens, no email delivery (no provider authorized), no role expiry; migration after 0177 needs Owner authorization |
+| D-3 configuration allow-list | Preparation only (decision function; allow-list EMPTY) | Yes | Yes (merged) | Merged | n/a | No | No | No | Runtime write path not built; awaits the Owner's key selection (`PCC_OD03_D3_ALLOWLIST_PROPOSAL.md` section 2A) |
+| REWARD-01 minor units (JPY, JOD, KWD) | Yes | Yes | Yes (merged) | Merged | n/a | No | No | No | Not deployed |
+| CLF/UYW | No (assessment and rehearsal only) | Rehearsed locally: data preserved, application incompatible without code first | n/a | n/a | No | No | No | No | Three Owner-authorized steps in `PCC_OD04_E_CLF_UYW_PRECISION_ASSESSMENT.md`; code must precede the migration |
+| Platform Console departments and overviews | Yes | Yes | Yes (merged) | Merged | n/a | No | No | No | Not deployed; discovery card is in #937 |
+| PCC-18E accessibility | Yes | Yes (Chromium, Firefox, WebKit 15/15) | Yes (merged) | Merged | n/a | No | No | No | Human screen-reader pass NOT RUN (external requirement); no fixtures yet for the business dashboard, Customer Community, loyalty, cashier or Shuffle screens (Group 5) |
+| BDPN-FIX-03C | Yes | Yes (16 locales, 3 engines, stubbed action) | Yes (merged) | Merged | n/a | No | No | No | Not run against the deployed page |
+| TSH-REDESIGN-01 | Assessment only | n/a | Yes (merged) | Merged | n/a | n/a | n/a | n/a | Nine Owner decisions before any build block |
+| I18N-GOV-02 and QUALITY-01 | No (recorded only) | n/a | n/a | n/a | n/a | n/a | n/a | n/a | Queued; not started |
+
+Platform-wide: L6, L7 and L8 are **No** for every workstream. Nothing has been deployed to staging or production by this programme, no shared-database migration has been run, and no feature has been activated.
+
+Deployment-readiness blockers, all outside the code: Owner instruction naming each environment; pre-migration snapshots; a real Neon runner rehearsal of 0175 to 0178 (needs the Neon network path); the Owner's decisions listed above; an external screen-reader pass; human review of the 12 machine-drafted locales (never claimed).
+
+## 7. Release readiness verdict (refreshed 2026-12-16)
+
+Merged: #927 to #936. Open: #934 (CI 26/26, mergeable, awaits the Owner) and #937 (draft, CI running). Deployment authorized: NO. Shared-database migration authorized: NO. Activation authorized: NO. Production activated: NO.
+
+NOT READY to deploy: pending migrations 0175 and 0176 (and 0177, 0178 once merged) have not been through the drizzle runner against Neon, the Shuffle discovery and staff-invitation work is unmerged, and the external accessibility and linguistic reviews have not happened. READY to begin section 3 step 1 on the Owner's instruction. See section 6b for the per-workstream levels.

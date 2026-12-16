@@ -31,3 +31,8 @@ Illustrative record structure (not real evidence; rows must cover the entire can
 5. Resolve corrections and regenerate and re-review the changed revision before release. Register only genuinely approved records in a separate activation PR. Protected legal/content locale boundaries remain unchanged.
 
 No production or shared staging actions, approval record insertion, or changes to selectable locales are included.
+
+## Addendum (I18N-GOV-02H, 2026-12-16): proposed amendment, awaiting Owner approval
+
+Professional linguistic review is OPTIONAL for ordinary interface languages (navigation, labels, buttons, help text, operational copy) and remains MANDATORY where law or protected content requires it (legal, privacy, consent, financial and contractual text, and anything the legal owner designates). Recorded assurance classes (AI_TRANSLATED, AI_VALIDATED, COMMUNITY_REVIEWED, PROFESSIONALLY_REVIEWED) are defined in `I18N_GOV_02_FOUNDATION.md`. This addendum changes no existing activation record: the Owner's 15 Dec 2026 waiver for the 12 machine-drafted locales stands exactly as recorded, and the procedure above still governs any review that is performed.
+

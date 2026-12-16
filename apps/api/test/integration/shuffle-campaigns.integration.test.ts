@@ -11,6 +11,9 @@ import { cashierScopeGuard } from '../../src/middleware/cashier-scope';
 import { platformShuffleRoutes } from '../../src/platform/shuffle.routes';
 import { signAccessToken, signCashierAccessToken } from '../../src/auth/jwt';
 import { hashSpec, parseQualificationSpec } from '../../src/qualification/qualification-spec';
+import { allowRetiredPrizeExecutionForHistoricalTests } from '../../src/shuffle/legacy-containment';
+// TSH-D03: this suite verifies the RETIRED prize-era behaviour; the lift below only works under the test runner.
+allowRetiredPrizeExecutionForHistoricalTests();
 
 /**
  * TSH-03 against real PostgreSQL: runtime containment, authorization, immutable configuration (D-3 mode, D-6 limits, D-4 disclosure), controlled

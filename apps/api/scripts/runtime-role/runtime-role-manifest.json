@@ -1057,6 +1057,59 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "discovery_business_participation": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TSH-OD-02: a business's explicit opt-in to and withdrawal from discovery; rows are never deleted, only moved between participating and withdrawn.",
+      "updateColumns": [
+        "consented_at",
+        "consented_by",
+        "disclosure_version",
+        "status",
+        "updated_at",
+        "withdrawn_at",
+        "withdrawn_by"
+      ]
+    },
+    "discovery_customer_interests": {
+      "class": "RUNTIME",
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TSH-OD-02: the customer's voluntary interests from the business category catalogue; replaced or removed by the customer only."
+    },
+    "discovery_customer_preferences": {
+      "class": "RUNTIME",
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TSH-OD-02: the customer's voluntary country, city and region; written and removed only by the customer through the discovery API (upsert), never read by other roles.",
+      "updateColumns": [
+        "city",
+        "country_code",
+        "region",
+        "updated_at"
+      ]
+    },
+    "discovery_exposures": {
+      "class": "RUNTIME",
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TSH-OD-02: which businesses were shown to a customer (rotation and aggregated analytics); the customer may mark one opened; deletion is the customer's clear action and the retention purge.",
+      "updateColumns": [
+        "opened_at"
+      ]
+    },
     "drop_events": {
       "class": "RUNTIME",
       "verbs": [
@@ -1811,6 +1864,21 @@
         "revoked_by_user_id"
       ]
     },
+    "platform_staff_invitations": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "PCC-OD04-D: owner-issued staff invitations; only the SHA-256 token hash is stored. The application inserts an invitation and may update only the one-time acceptance and revocation columns (a database trigger forbids any other change or deletion).",
+      "updateColumns": [
+        "accepted_at",
+        "accepted_by_user_id",
+        "revoke_reason",
+        "revoked_at",
+        "revoked_by_user_id"
+      ]
+    },
     "privacy_request_transitions": {
       "class": "NO_ACCESS",
       "verbs": [],
@@ -1888,6 +1956,14 @@
         "UPDATE"
       ],
       "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
+    },
+    "quality_reports": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "QUALITY-01 batch 1: a person's report of a product problem. The application inserts a report and reads it back (duplicate detection, daily cap). No update or delete in batch 1; the lifecycle (batch 2) will add its own audited, history-keeping verbs. Deletion happens through the reporter's account erasure (foreign-key cascade)."
     },
     "refresh_tokens": {
       "class": "RUNTIME",

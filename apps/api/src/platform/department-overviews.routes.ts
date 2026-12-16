@@ -22,7 +22,7 @@ const flag = (value: unknown) => value === 'true';
 
 export interface LoyaltyOverview {
   generatedAt: string;
-  controls: { badges: boolean; shuffle: boolean; drops: boolean };
+  controls: { badges: boolean; shuffle: boolean; drops: boolean; discovery: boolean };
   communityPoints: { accountsActive: number; accountsSuspended: number; rulesActive: number; rulesDraftOrPaused: number; issuedLast30Days: number; redeemedLast30Days: number; adjustmentsLast30Days: number };
   b2b: { participationsActive: number; participationsSuspended: number; partnershipsActive: number; partnershipsSuspended: number; openInquiries: number; openAbuseReports: number };
 }
@@ -63,7 +63,7 @@ platformDepartmentOverviewRoutes.get('/loyalty', requirePlatformRole(['support',
       (select count(*) from b2b_abuse_reports where status in ('open','reviewing'))::int as abuse`);
     const body: LoyaltyOverview = {
       generatedAt: new Date().toISOString(),
-      controls: { badges: flag(c.env.TENTASHIP_BADGES_ENABLED), shuffle: flag(c.env.TENTASHIP_SHUFFLE_ENABLED), drops: flag(c.env.TENTASHIP_DROPS_ENABLED) },
+      controls: { badges: flag(c.env.TENTASHIP_BADGES_ENABLED), shuffle: flag(c.env.TENTASHIP_SHUFFLE_ENABLED), drops: flag(c.env.TENTASHIP_DROPS_ENABLED), discovery: flag(c.env.TENTASHIP_SHUFFLE_DISCOVERY_ENABLED) },
       communityPoints: {
         accountsActive: n(points, 'accounts_active'), accountsSuspended: n(points, 'accounts_suspended'), rulesActive: n(points, 'rules_active'),
         rulesDraftOrPaused: n(points, 'rules_other'), issuedLast30Days: n(points, 'issued'), redeemedLast30Days: n(points, 'redeemed'), adjustmentsLast30Days: n(points, 'adjustments'),

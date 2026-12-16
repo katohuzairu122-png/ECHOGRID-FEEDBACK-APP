@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { INTENDED_UI_LOCALES, isRegisteredLocale, LOCALE_REGISTRY } from './locale-registry';
 
 export * from './locale-registry';
+export * from './translation-classification';
 
 /** The earlier I18N-D01 plan is historical only; never use aliases as interface or persistence codes. */
 export const HISTORICAL_LOCALE_ALIASES = { tl: 'fil', zh: 'zh-Hans' } as const;

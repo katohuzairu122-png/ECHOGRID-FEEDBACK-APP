@@ -233,3 +233,121 @@ platformStaffAccessRoutes.post('/grants/:grantId/revoke', requirePlatformRole(['
     return ok(c, result);
   } finally { c.executionCtx.waitUntil(close()); }
 });
+
+/**
+ * PCC-OD04-D: staff invitations. An invitation is issued ONLY by the verified platform owner, binds one email to one explicit role (support or billing:
+ * never admin, never the owner designation, so an invitation can never create an owner) and lives at most 72 hours. Only the SHA-256 hash of the single-use
+ * token is stored; the raw token is returned once to the owner and delivered out of band (no email provider is configured or used here). Acceptance needs an
+ * authenticated, active account whose VERIFIED email equals the invited email; every refusal for a bad token is the same generic 404. Revocation is the
+ * owner's. Everything is audited; rows are never deleted.
+ */
+const invitationSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(320),
+  role: z.enum(['support', 'billing']),
+  reason,
+  ttlHours: z.number().int().min(1).max(72).optional(),
+}).strict();
+const acceptSchema = z.object({ token: z.string().trim().regex(/^psi_[A-Za-z0-9_-]{43}$/) }).strict();
+
+function newInvitationToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return `psi_${btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+}
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function auditInvitation(tx: Tx, actor: string, action: string, invitationId: string, metadata: Record<string, unknown>) {
+  await tx.execute(sql`insert into audit_log(actor_user_id, action, entity_type, entity_id, metadata) values (${actor}::uuid, ${action}, 'platform_staff_invitation', ${invitationId}::uuid, ${JSON.stringify(metadata)}::jsonb)`);
+}
+const invalidInvitation = () => new AppError('This invitation is not valid.', 404, 'INVITATION_INVALID');
+
+/** Admin-only list. Never returns a token or its hash. */
+platformStaffAccessRoutes.get('/invitations', requirePlatformRole(['admin']), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const rows = (await db.execute(sql`
+      select id, email, role, reason, invited_by_user_id, created_at, expires_at, accepted_at, revoked_at,
+             case when accepted_at is not null then 'accepted' when revoked_at is not null then 'revoked' when expires_at <= now() then 'expired' else 'pending' end as state
+        from platform_staff_invitations order by created_at desc, id desc limit 200`)).rows as Record<string, unknown>[];
+    c.header('Cache-Control', 'no-store');
+    return ok(c, { invitations: rows.map((r) => ({ id: r.id, email: r.email, role: r.role, reason: r.reason, invitedByUserId: r.invited_by_user_id, createdAt: r.created_at, expiresAt: r.expires_at, acceptedAt: r.accepted_at, revokedAt: r.revoked_at, state: r.state })) });
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+/** Owner only: issue an invitation. The raw token is in this response and nowhere else, ever. */
+platformStaffAccessRoutes.post('/invitations', requirePlatformRole(['admin']), async (c) => {
+  const body = await parseJsonBody(c.req.raw, invitationSchema);
+  const actor = c.get('userId');
+  const token = newInvitationToken();
+  const tokenHash = await sha256Hex(token);
+  const ttl = body.ttlHours ?? 72;
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await db.transaction(async (tx) => {
+      await requireOwner(tx, actor, c.get('platformRole'));
+      const holder = (await tx.execute(sql`select 1 from users where lower(email) = ${body.email} and platform_role is not null and deleted_at is null`)).rows.length > 0;
+      if (holder) throw new AppError('This person already has platform access.', 409, 'ALREADY_STAFF');
+      // An expired, unanswered invitation would block the one-pending-per-email index: close it first so the history stays complete.
+      await tx.execute(sql`update platform_staff_invitations set revoked_at = now(), revoked_by_user_id = ${actor}::uuid, revoke_reason = 'Expired invitation closed on re-issue' where email = ${body.email} and accepted_at is null and revoked_at is null and expires_at <= now()`);
+      const pending = (await tx.execute(sql`select 1 from platform_staff_invitations where email = ${body.email} and accepted_at is null and revoked_at is null`)).rows.length > 0;
+      if (pending) throw new AppError('A pending invitation already exists for this email. Revoke it first.', 409, 'INVITATION_PENDING');
+      const row = (await tx.execute(sql`insert into platform_staff_invitations(email, role, token_hash, reason, invited_by_user_id, expires_at)
+        values (${body.email}, ${body.role}, ${tokenHash}, ${body.reason}, ${actor}::uuid, now() + (${ttl} * interval '1 hour')) returning id, expires_at`)).rows[0] as { id: string; expires_at: string };
+      await auditInvitation(tx, actor, 'platform.staff_invitation_issued', row.id, { role: body.role, ttlHours: ttl, reason: body.reason });
+      return { id: row.id, role: body.role, expiresAt: row.expires_at, token };
+    });
+    c.header('Cache-Control', 'no-store');
+    return ok(c, result, 201);
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+/** Owner only: revoke a pending invitation. A revoked token can never be accepted. */
+platformStaffAccessRoutes.post('/invitations/:invitationId/revoke', requirePlatformRole(['admin']), async (c) => {
+  const invitationId = c.req.param('invitationId'); idOr404(invitationId);
+  const body = await parseJsonBody(c.req.raw, reasonOnly);
+  const actor = c.get('userId');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await db.transaction(async (tx) => {
+      await requireOwner(tx, actor, c.get('platformRole'));
+      const inv = (await tx.execute(sql`select id, accepted_at, revoked_at from platform_staff_invitations where id = ${invitationId}::uuid for update`)).rows[0] as { id: string; accepted_at: string | null; revoked_at: string | null } | undefined;
+      if (!inv) throw new AppError('Invitation not found.', 404, 'INVITATION_NOT_FOUND');
+      if (inv.accepted_at) throw new AppError('The invitation was already accepted.', 409, 'INVITATION_ACCEPTED');
+      if (inv.revoked_at) throw new AppError('The invitation is already revoked.', 409, 'INVITATION_REVOKED');
+      await tx.execute(sql`update platform_staff_invitations set revoked_at = now(), revoked_by_user_id = ${actor}::uuid, revoke_reason = ${body.reason} where id = ${invitationId}::uuid`);
+      await auditInvitation(tx, actor, 'platform.staff_invitation_revoked', invitationId, { reason: body.reason });
+      return { id: invitationId, revoked: true };
+    });
+    c.header('Cache-Control', 'no-store');
+    return ok(c, result);
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+/**
+ * Accept an invitation. Any authenticated account may TRY; it succeeds only for an active, non-business, non-staff account whose verified email equals the
+ * invited email. Unknown, used, revoked, expired and mismatched invitations all answer the same generic 404 (no oracle).
+ */
+platformStaffAccessRoutes.post('/invitations/accept', async (c) => {
+  const body = await parseJsonBody(c.req.raw, acceptSchema);
+  const actor = c.get('userId');
+  const tokenHash = await sha256Hex(body.token);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await db.transaction(async (tx) => {
+      const inv = (await tx.execute(sql`select id, email, role from platform_staff_invitations where token_hash = ${tokenHash} and accepted_at is null and revoked_at is null and expires_at > now() for update`)).rows[0] as { id: string; email: string; role: 'support' | 'billing' } | undefined;
+      if (!inv) throw invalidInvitation();
+      const me = (await tx.execute(sql`select id, status, platform_role, managed_business_id, lower(email) as email, email_verified_at is not null as verified, (deleted_at is not null) as deleted from users where id = ${actor}::uuid for update`)).rows[0] as
+        { id: string; status: string; platform_role: string | null; managed_business_id: string | null; email: string | null; verified: boolean; deleted: boolean } | undefined;
+      if (!me || me.deleted || me.status !== 'active' || !me.verified || me.email !== inv.email || me.managed_business_id) throw invalidInvitation();
+      if (me.platform_role) throw new AppError('This account already has platform access.', 409, 'ALREADY_STAFF');
+      await tx.execute(sql`update users set platform_role = ${inv.role}, updated_at = now() where id = ${actor}::uuid`);
+      await tx.execute(sql`update platform_staff_invitations set accepted_at = now(), accepted_by_user_id = ${actor}::uuid where id = ${inv.id}::uuid`);
+      await auditInvitation(tx, actor, 'platform.staff_invitation_accepted', inv.id, { role: inv.role });
+      await audit(tx, actor, 'platform.staff_role_changed', actor, { previousRole: null, newRole: inv.role, via: 'invitation', invitationId: inv.id });
+      return { role: inv.role };
+    });
+    c.header('Cache-Control', 'no-store');
+    return ok(c, result);
+  } finally { c.executionCtx.waitUntil(close()); }
+});

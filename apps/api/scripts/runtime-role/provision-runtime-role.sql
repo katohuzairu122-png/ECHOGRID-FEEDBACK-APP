@@ -154,6 +154,10 @@ DECLARE
     ['customer_sanctions', 'INSERT, SELECT'],
     ['customer_sessions', 'DELETE, INSERT, SELECT, UPDATE'],
     ['customers', 'INSERT, SELECT, UPDATE'],
+    ['discovery_business_participation', 'INSERT, SELECT'],
+    ['discovery_customer_interests', 'DELETE, INSERT, SELECT'],
+    ['discovery_customer_preferences', 'DELETE, INSERT, SELECT'],
+    ['discovery_exposures', 'DELETE, INSERT, SELECT'],
     ['drop_events', 'INSERT, SELECT'],
     ['drop_fulfilment_policies', 'SELECT'],
     ['drop_inventory', 'INSERT, SELECT'],
@@ -235,6 +239,7 @@ DECLARE
     ['platform_messaging_policy', 'INSERT, SELECT, UPDATE'],
     ['platform_owner_designations', 'SELECT'],
     ['platform_staff_grants', 'INSERT, SELECT'],
+    ['platform_staff_invitations', 'INSERT, SELECT'],
     ['privacy_rights_requests', 'INSERT, SELECT, UPDATE'],
     ['promotion_award_records', 'INSERT, SELECT, UPDATE'],
     ['promotions', 'INSERT, SELECT, UPDATE'],
@@ -243,6 +248,7 @@ DECLARE
     ['qr_scan_events', 'INSERT, SELECT'],
     ['qualification_evidence_consumptions', 'INSERT, SELECT'],
     ['qualification_rule_versions', 'INSERT, SELECT, UPDATE'],
+    ['quality_reports', 'INSERT, SELECT'],
     ['refresh_tokens', 'DELETE, INSERT, SELECT, UPDATE'],
     ['role_permissions', 'DELETE, INSERT, SELECT'],
     ['roles', 'INSERT, SELECT, UPDATE'],
@@ -302,9 +308,13 @@ DECLARE
     ['b2b_inquiries', 'status, closed_by, closed_at'],
     ['b2b_inquiry_preferences', 'updated_at'],
     ['customer_referrals', 'attributed_at'],
+    ['discovery_business_participation', 'consented_at, consented_by, disclosure_version, status, updated_at, withdrawn_at, withdrawn_by'],
+    ['discovery_customer_preferences', 'city, country_code, region, updated_at'],
+    ['discovery_exposures', 'opened_at'],
     ['loyalty_purchase_events', 'payment_status'],
     ['loyalty_redemption_schedules', 'configuration, updated_at'],
-    ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id']
+    ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id'],
+    ['platform_staff_invitations', 'accepted_at, accepted_by_user_id, revoke_reason, revoked_at, revoked_by_user_id']
   ];
   i int;
 BEGIN

@@ -17,7 +17,7 @@ app.route('/api/v1/platform/command-centre', platformDepartmentOverviewRoutes);
 app.onError(errorHandler);
 
 interface Overview {
-  controls: { badges: boolean; shuffle: boolean; drops: boolean };
+  controls: { badges: boolean; shuffle: boolean; drops: boolean; discovery: boolean };
   communityPoints: { issuedLast30Days: number };
   plans: { active: number; inactive: number };
   subscriptions: { active: number };
@@ -62,9 +62,11 @@ describe.skipIf(!databaseUrl)('PCC-07/08/09 department overviews (real HTTP, rea
 
   it('reports the independent controls exactly as configured and carries no personal data', async () => {
     const off = (await get('loyalty', tokens.admin!)).data;
-    expect(off.controls).toEqual({ badges: false, shuffle: false, drops: false });
+    expect(off.controls).toEqual({ badges: false, shuffle: false, drops: false, discovery: false });
     const on = (await get('loyalty', tokens.admin!, { TENTASHIP_BADGES_ENABLED: 'true', TENTASHIP_DROPS_ENABLED: 'yes' })).data;
-    expect(on.controls).toEqual({ badges: true, shuffle: false, drops: false });
+    expect(on.controls).toEqual({ badges: true, shuffle: false, drops: false, discovery: false });
+    const disc = (await get('loyalty', tokens.admin!, { TENTASHIP_SHUFFLE_DISCOVERY_ENABLED: 'true' })).data;
+    expect(disc.controls).toEqual({ badges: false, shuffle: false, drops: false, discovery: true });
     const text = JSON.stringify([off, (await get('publishing', tokens.admin!)).data, (await get('commercial', tokens.admin!)).data]);
     expect(text).not.toMatch(/@|email|phone|\+\d{6,}/i);
     expect(off.communityPoints.issuedLast30Days).toBeGreaterThanOrEqual(0);
