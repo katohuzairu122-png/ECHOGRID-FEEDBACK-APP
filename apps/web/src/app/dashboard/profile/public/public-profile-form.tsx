@@ -223,15 +223,15 @@ export function PublicProfileForm({
         ) : null}
       </div>
 
-      <fieldset className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4">
+      <fieldset className="flex min-w-0 flex-col gap-3 rounded-lg border border-neutral-200 p-4">
         <legend className="px-1 text-sm font-semibold text-neutral-800">{t('hoursTitle')}<Tag required={false} /></legend>
         <p className="text-xs text-neutral-500">{t('hoursHint')}</p>
         {WEEKDAYS.map((d) => (
-          <div key={d} className="flex flex-col gap-1"><div className="grid grid-cols-[5rem_1fr_1fr_auto] items-center gap-2 text-sm">
+          <div key={d} className="flex flex-col gap-1"><div className="grid grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center sm:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 text-sm">
             <span>{t(`days.${d}`)}</span>
             <Input id={`pp-hours-${d}-open`} {...serverProps(`pp-hours-${d}-open`)} type="time" aria-label={`${t(`days.${d}`)} ${t('opens')}`} disabled={days[d]!.closed} value={days[d]!.open} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, open: e.target.value } }))} />
             <Input type="time" aria-label={`${t(`days.${d}`)} ${t('closes')}`} disabled={days[d]!.closed} value={days[d]!.close} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, close: e.target.value } }))} />
-            <label className="flex items-center gap-1 text-xs">
+            <label className="col-span-3 flex items-center gap-1 text-xs sm:col-span-1">
               <input type="checkbox" checked={days[d]!.closed} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, closed: e.target.checked } }))} />
               {t('closedLabel')}
             </label>

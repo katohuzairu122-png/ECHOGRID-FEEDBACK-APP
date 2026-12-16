@@ -29,7 +29,7 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 | #930 | Batch 2: composer language, E-4 rename + history, E-5 24-hour edit window (API + web) | none | merged by the Owner (final head CI 30/30) |
 | #931 | Batch 3 + batches 8 and 12: E-2 sweep, REWARD-01, BDPN-FIX-03C, role-expiry tests, D-3 preparation | none | merged by the Owner (final head CI 30/30) |
 | #932 | PCC-18E cross-browser acceptance record and screen-reader requirement | none | merged by the Owner |
-| #933 | BDPN-FIX-03C real-browser validation (16 languages); phone overflow fix in the opening-hours rows | none | draft; hosted CI 27/27 on head 2bc0b1ad (one runner-setup failure, one re-run) |
+| #933 | BDPN-FIX-03C real-browser validation (16 languages); phone overflow fix in the opening-hours rows | none | merged by the Owner (hosted CI 27/27 on head 2bc0b1ad; one runner-setup failure, one re-run) |
 | #934 | E-2 role-by-role matrix (63 tests); an Admin could make themselves Owner: Owner-role assignment now Owner-only | none | draft; hosted CI 26/26 on head 6abe5e83; Owner decision to confirm |
 | #935 | TSH-REDESIGN-01 execution-order and dependency assessment | none | draft; CI pending when written |
 
@@ -75,13 +75,11 @@ Classes: **Implemented** (code exists, tested locally or in CI, not independentl
 | E-2 authorization | Validated at three layers | Route sweep, role-less foreign-business test, and the 63-test role-by-role matrix (#934). Finding: Admin could self-promote to Owner; fixed in #934, **Awaiting Owner approval** of the rule |
 | REWARD-01 minor units | Implemented; CLF/UYW Awaiting Owner approval | Shared table, ledger and display tests incl. JPY and JOD. CLF/UYW need a `numeric(12,4)` storage migration |
 | D-3 allow-list | Implemented (preparation); Awaiting Owner approval | Registry, proposed keys and an evaluator that refuses everything while the allow-list is empty. Exact keys and the runtime write path await the Owner |
-| BDPN-FIX-03C | Validated (component level), pending merge of #933 | 16 languages x 34 tests in Chromium (desktop and phone), Firefox and WebKit with a stubbed action; a phone overflow defect was found and fixed in #933. Not run against the deployed page or real API responses |
+| BDPN-FIX-03C | Validated (component level), merged in #933 | 16 languages x 34 tests in Chromium (desktop and phone), Firefox and WebKit with a stubbed action; a phone overflow defect was found and fixed in #933. Not run against the deployed page or real API responses |
 | Migrations 0175/0176 | Validated on a disposable Neon branch; shared environments Awaiting Owner approval | Section 1a; runner path not rehearsed; nothing applied to staging or production |
 | Hosted CI on final commits | Validated | #930, #931 final heads 30/30; #933 27/27; #934 26/26; #935 pending |
 | TSH-REDESIGN-01 | Assessment only; Awaiting Owner approval | `TSH_REDESIGN_01_EXECUTION_ORDER_ASSESSMENT.md`: 9 Owner decisions before the blocks start |
 
-Note: PR #933 also edits the BDPN-FIX-03C row of this table's previous version; the row above supersedes it.
-
 ## 7. Release readiness verdict
 
-Code complete and CI verified for everything merged; #933 and #934 CI verified and unmerged; #935 pending. Merge authorized: #933 and #934 await the Owner (#934 also needs the Owner-role rule confirmed). Deployment authorized: NO. Shared-database migration authorized: NO. Production activated: NO. NOT READY to deploy: the real 0175/0176 migration needs the Owner's instruction naming the environment, plus a pre-migration snapshot; a screen-reader pass remains an external requirement. READY to begin step 1 of section 3 on the Owner's instruction.
+Code complete and CI verified for everything merged; #933 merged; #934 CI verified and open (ready for review); #935 pending. Merge authorized: #933 and #934 await the Owner (#934 also needs the Owner-role rule confirmed). Deployment authorized: NO. Shared-database migration authorized: NO. Production activated: NO. NOT READY to deploy: the real 0175/0176 migration needs the Owner's instruction naming the environment, plus a pre-migration snapshot; a screen-reader pass remains an external requirement. READY to begin step 1 of section 3 on the Owner's instruction.
