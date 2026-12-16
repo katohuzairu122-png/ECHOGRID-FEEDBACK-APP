@@ -68,7 +68,7 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 | E-2 authorization | Validated at two layers | Route sweep + role-less foreign-business test. Extended role-by-role cases not added in this pass |
 | REWARD-01 minor units | Implemented; locally tested | Shared table, display, ledger tests incl. JPY and JOD. CLF/UYW: awaiting Owner approval of a storage migration |
 | D-3 allow-list | Proposal only | Awaiting Owner selection of exact keys; no runtime-write code |
-| BDPN-FIX-03C | Implemented; locally tested | Component and mapping tests; 16-catalogue completeness gate passes; no browser run |
+| BDPN-FIX-03C | Implemented; Validated (component-level browser run) | Component and mapping tests; 16-catalogue gate; real-browser run of the hydrated form in 16 languages on Chromium (desktop, phone), Firefox, WebKit with a stubbed action; a phone overflow defect was found and fixed. Not run against the deployed page or real API (needs a business-dashboard fixture) |
 | Migrations 0175/0176 | Rehearsed on a disposable branch | Section 1a; not applied to shared environments |
 | Hosted CI on final commits | Pending / verify per PR | #930 final head green at time of writing; #931 re-running |
 
