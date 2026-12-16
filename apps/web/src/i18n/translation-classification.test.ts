@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { BATCH_2_DRAFT_LOCALES} from '@echo-grid-feedback/shared-types';
 import {
-  AI_VALIDATION_AREAS, AI_VALIDATION_RECORDS, BATCH_2_DRAFT_LOCALES, COMMUNITY_REVIEW_RECORDS, COMMUNITY_MIN_DISTINCT_REVIEWERS, classifyAllPriorityLocales, classifyTranslation,
+  AI_VALIDATION_AREAS, AI_VALIDATION_RECORDS, COMMUNITY_REVIEW_RECORDS, COMMUNITY_MIN_DISTINCT_REVIEWERS, classifyAllPriorityLocales, classifyTranslation,
   getReviewedLocaleRevision, isGovernedLegalNamespace, type AiValidationRecord,
 } from '@echo-grid-feedback/shared-types';
 
