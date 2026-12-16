@@ -6,9 +6,10 @@ import { apiFetch, ApiError } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { CASHIER_ADMIN_REAUTH_COOKIE } from '@/lib/cookies';
+import type { CashierHistoryEntry } from '@/lib/cashier-accounts-types';
 
 export type CashierAccountsStatus =
-  | 'reauthenticated' | 'created' | 'updated' | 'credentialReset' | 'failed' | 'reauthRequired';
+  | 'reauthenticated' | 'created' | 'updated' | 'renamed' | 'credentialReset' | 'failed' | 'reauthRequired';
 
 export interface CashierAccountsActionState {
   status?: CashierAccountsStatus;
@@ -108,4 +109,29 @@ export async function cashierAccountStatusAction(_prev: CashierAccountsActionSta
     await apiFetch(`/cashier-accounts/${encodeURIComponent(id)}/${action}`, { method: 'POST', businessId, headers: proof });
     return { status: 'updated' };
   });
+}
+
+/** E-4: change only the name shown to staff. Identity, username, credentials and branch assignments are untouched; the API audits the change. */
+export async function renameCashierAction(_prev: CashierAccountsActionState, form: FormData): Promise<CashierAccountsActionState> {
+  const id = text(form, 'accountId');
+  const displayName = text(form, 'displayName');
+  return run(async (businessId, proof) => {
+    await apiFetch(`/cashier-accounts/${encodeURIComponent(id)}/display-name`, {
+      method: 'PATCH', businessId, headers: proof, body: JSON.stringify({ displayName }),
+    });
+    return { status: 'renamed' };
+  });
+}
+
+/** E-4: the recorded changes of one account, newest first. Read-only; the API applies the same permission and business scope as the list. */
+export async function cashierHistoryAction(accountId: string): Promise<{ entries: CashierHistoryEntry[] } | { error: true }> {
+  try {
+    const business = await getActiveBusiness();
+    if (!business) return { error: true };
+    const rows = await apiFetch<CashierHistoryEntry[]>(`/cashier-accounts/${encodeURIComponent(accountId)}/history`, { businessId: business.id, cache: 'no-store' });
+    return { entries: rows };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return { error: true };
+  }
 }

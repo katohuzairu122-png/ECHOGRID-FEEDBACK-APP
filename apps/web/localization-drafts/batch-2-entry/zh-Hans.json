@@ -3310,7 +3310,8 @@
           "changePasswordHint": "设置新密码。收银员将在所有设备上退出登录。",
           "newPassword": "新密码",
           "changePasswordSubmit": "更改密码",
-          "changePasswordDone": "密码已更改。{name} 已退出所有设备的登录。请将新密码告知对方。"
+          "changePasswordDone": "密码已更改。{name} 已退出所有设备的登录。请将新密码告知对方。",
+          "editName": "编辑名称"
         },
         "errors": {
           "generic": "无法完成此操作，请重试。",
@@ -3327,6 +3328,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "收银员账户暂不可用。请联系支持团队。",
           "CASHIER_ACCOUNT_NOT_FOUND": "该账户已不存在。",
           "PERMISSION_DENIED": "你没有权限执行此操作。"
+        },
+        "rename": {
+          "title": "编辑显示名称",
+          "hint": "仅更改员工看到的名称。登录用户名、密码和分店保持不变。",
+          "label": "显示名称",
+          "submit": "保存名称",
+          "done": "显示名称已更新。",
+          "needs": "请输入 1 至 120 个字符的名称，不含尖括号。"
+        },
+        "history": {
+          "show": "名称历史",
+          "hide": "隐藏历史",
+          "title": "账户历史",
+          "loading": "正在加载历史…",
+          "empty": "暂无记录的更改。",
+          "nameChanged": "显示名称已更改",
+          "other": "账户已更改"
         }
       }
     }

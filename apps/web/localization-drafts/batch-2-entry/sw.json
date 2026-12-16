@@ -3310,7 +3310,8 @@
           "changePasswordHint": "Chagua nenosiri jipya. Mhudumu wa malipo atatolewa kwenye vifaa vyote.",
           "newPassword": "Nenosiri jipya",
           "changePasswordSubmit": "Badilisha nenosiri",
-          "changePasswordDone": "Nenosiri limebadilishwa. {name} ameondolewa kwenye vifaa vyote. Mweleze nenosiri jipya."
+          "changePasswordDone": "Nenosiri limebadilishwa. {name} ameondolewa kwenye vifaa vyote. Mweleze nenosiri jipya.",
+          "editName": "Hariri jina"
         },
         "errors": {
           "generic": "Hatua hiyo haikuweza kukamilika. Jaribu tena.",
@@ -3327,6 +3328,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "Akaunti za wahudumu wa malipo bado hazipatikani. Wasiliana na huduma kwa wateja.",
           "CASHIER_ACCOUNT_NOT_FOUND": "Akaunti hiyo haipo tena.",
           "PERMISSION_DENIED": "Huna ruhusa ya kufanya hivyo."
+        },
+        "rename": {
+          "title": "Hariri jina linaloonyeshwa",
+          "hint": "Ni jina linaloonekana kwa wafanyakazi pekee linalobadilika. Jina la kuingia, nenosiri na matawi hubaki vilevile.",
+          "label": "Jina linaloonyeshwa",
+          "submit": "Hifadhi jina",
+          "done": "Jina linaloonyeshwa limesasishwa.",
+          "needs": "Weka jina la herufi 1 hadi 120 bila mabano ya pembe."
+        },
+        "history": {
+          "show": "Historia ya jina",
+          "hide": "Ficha historia",
+          "title": "Historia ya akaunti",
+          "loading": "Inapakia historia…",
+          "empty": "Hakuna mabadiliko yaliyorekodiwa bado.",
+          "nameChanged": "Jina linaloonyeshwa limebadilishwa",
+          "other": "Akaunti imebadilishwa"
         }
       }
     }

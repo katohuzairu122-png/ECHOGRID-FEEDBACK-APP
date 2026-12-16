@@ -3310,7 +3310,8 @@
           "changePasswordHint": "Wählen Sie ein neues Passwort. Die Kassenkraft wird auf allen Geräten abgemeldet.",
           "newPassword": "Neues Passwort",
           "changePasswordSubmit": "Passwort ändern",
-          "changePasswordDone": "Passwort geändert. {name} wurde auf allen Geräten abgemeldet. Teilen Sie das neue Passwort mit."
+          "changePasswordDone": "Passwort geändert. {name} wurde auf allen Geräten abgemeldet. Teilen Sie das neue Passwort mit.",
+          "editName": "Namen bearbeiten"
         },
         "errors": {
           "generic": "Das war nicht möglich. Versuchen Sie es erneut.",
@@ -3327,6 +3328,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "Kassenkonten sind noch nicht verfügbar. Wenden Sie sich an den Support.",
           "CASHIER_ACCOUNT_NOT_FOUND": "Dieses Konto existiert nicht mehr.",
           "PERMISSION_DENIED": "Sie haben keine Berechtigung für diese Aktion."
+        },
+        "rename": {
+          "title": "Anzeigenamen bearbeiten",
+          "hint": "Nur der dem Personal angezeigte Name ändert sich. Benutzername, Passwort und Filialen bleiben unverändert.",
+          "label": "Anzeigename",
+          "submit": "Namen speichern",
+          "done": "Der Anzeigename wurde aktualisiert.",
+          "needs": "Geben Sie einen Namen mit 1 bis 120 Zeichen ohne spitze Klammern ein."
+        },
+        "history": {
+          "show": "Namensverlauf",
+          "hide": "Verlauf ausblenden",
+          "title": "Kontoverlauf",
+          "loading": "Verlauf wird geladen…",
+          "empty": "Noch keine Änderungen erfasst.",
+          "nameChanged": "Anzeigename geändert",
+          "other": "Konto geändert"
         }
       }
     }

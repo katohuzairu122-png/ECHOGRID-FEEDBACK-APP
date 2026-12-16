@@ -281,7 +281,8 @@
         "changePasswordHint": "Choisissez un nouveau mot de passe. Le caissier sera déconnecté de tous ses appareils.",
         "newPassword": "Nouveau mot de passe",
         "changePasswordSubmit": "Changer le mot de passe",
-        "changePasswordDone": "Mot de passe modifié. {name} a été déconnecté de tous ses appareils. Communiquez-lui le nouveau mot de passe."
+        "changePasswordDone": "Mot de passe modifié. {name} a été déconnecté de tous ses appareils. Communiquez-lui le nouveau mot de passe.",
+        "editName": "Modifier le nom"
       },
       "credential": {
         "title": "Compte caissier prêt",
@@ -309,6 +310,23 @@
         "CASHIER_CATALOG_NOT_SEEDED": "Les comptes caissiers ne sont pas encore disponibles. Contactez le support.",
         "CASHIER_ACCOUNT_NOT_FOUND": "Ce compte n'existe plus.",
         "PERMISSION_DENIED": "Vous n'avez pas l'autorisation de faire cela."
+      },
+      "rename": {
+        "title": "Modifier le nom affiché",
+        "hint": "Seul le nom affiché au personnel change. L'identifiant, le mot de passe et les succursales restent identiques.",
+        "label": "Nom affiché",
+        "submit": "Enregistrer le nom",
+        "done": "Le nom affiché a été mis à jour.",
+        "needs": "Saisissez un nom de 1 à 120 caractères sans chevrons."
+      },
+      "history": {
+        "show": "Historique du nom",
+        "hide": "Masquer l'historique",
+        "title": "Historique du compte",
+        "loading": "Chargement de l'historique…",
+        "empty": "Aucune modification enregistrée.",
+        "nameChanged": "Nom affiché modifié",
+        "other": "Compte modifié"
       }
     },
     "invitations": {
