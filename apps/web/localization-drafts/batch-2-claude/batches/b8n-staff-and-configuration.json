@@ -13,20 +13,6 @@
     "Akses staf",
     "员工访问"
   ],
-  "platform.console.workspaces.configuration": [
-    "रनटाइम कॉन्फ़िगरेशन",
-    "رن ٹائم کنفیگریشن",
-    "Configuration sa runtime",
-    "রানটাইম কনফিগারেশন",
-    "Usanidi wa wakati wa utendaji",
-    "Enteekateeka mu kiseera ky'okukola",
-    "Çalışma zamanı yapılandırması",
-    "Laufzeitkonfiguration",
-    "Configuração em tempo de execução",
-    "Конфигурация во время работы",
-    "Konfigurasi saat berjalan",
-    "运行时配置"
-  ],
   "platform.console.staff.note": [
     "प्लेटफ़ॉर्म खाते, भूमिकाएँ और नामित अनुमतियाँ। इन्हें केवल प्लेटफ़ॉर्म स्वामी बदल सकता है और हर बदलाव का ऑडिट होता है।",
     "پلیٹ فارم اکاؤنٹس، کردار اور نامزد اجازتیں۔ انہیں صرف پلیٹ فارم کا مالک بدل سکتا ہے اور ہر تبدیلی کا آڈٹ ہوتا ہے۔",

@@ -22,7 +22,7 @@ vi.mock('next-intl/server', () => ({
     return v;
   },
 }));
-import ConfigurationPage from './page';
+import { ControlCatalogue as ConfigurationPage } from './control-catalogue';
 
 describe('PCC-18D configuration page (read-only)', () => {
   afterEach(() => { cleanup(); m.fail = false; });

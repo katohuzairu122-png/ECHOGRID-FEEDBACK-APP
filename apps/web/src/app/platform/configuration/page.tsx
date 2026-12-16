@@ -1,54 +1,13 @@
-import { getTranslations } from 'next-intl/server';
-import { ApiError, apiFetch } from '@/lib/api-client';
-import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { Badge } from '@/components/ui';
+import { ControlsList, loadOverview, OverviewPage, type ConfigurationData } from '../department-overview';
+import { ControlCatalogue } from './control-catalogue';
 
-/** PCC-18D: read-only catalogue of runtime controls and who may change them. It never changes a control. */
-interface ControlRow { key: string; class: string; enabled: boolean; runtimeWritable: boolean }
-const CLASS_KEY = {
-  READ_ONLY: 'classReadOnly', OWNER_APPROVAL_REQUIRED: 'classOwnerApproval', DEPLOYMENT_ONLY: 'classDeployment', OPERATIONAL: 'classOperational', RESTRICTED: 'classRestricted', PROHIBITED_RUNTIME_WRITE: 'classProhibited',
-} as const;
-
-export default async function ConfigurationPage() {
-  const [t, to, tc, tw] = await Promise.all([
-    getTranslations('platform.console.config'), getTranslations('platform.console.overview'), getTranslations('platform.console.cc'), getTranslations('platform.console.workspaces'),
-  ]);
-  let data: { runtimeWriteAllowList: string[]; controls: ControlRow[] } | null = null;
-  try {
-    data = await apiFetch<{ runtimeWriteAllowList: string[]; controls: ControlRow[] }>('/platform/configuration', { cache: 'no-store' });
-  } catch (error) {
-    rethrowControlFlow(error);
-    if (!(error instanceof ApiError)) throw error;
-  }
+export default async function ConfigurationOverviewPage() {
+  const data = await loadOverview<ConfigurationData>('configuration');
   return (
-    <div className="flex flex-col gap-6" data-testid="configuration">
-      <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">{tw('configuration')}</h1>
-        <p className="text-sm text-neutral-600">{t('note')}</p>
-      </div>
-      {data === null ? (
-        <p role="status" className="text-sm text-neutral-600" data-testid="configuration-unavailable">{tc('unavailable')}</p>
-      ) : (
-        <>
-          {data.runtimeWriteAllowList.length === 0 ? <p className="text-sm font-medium text-neutral-800" data-testid="allow-list-empty">{t('allowListEmpty')}</p> : null}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-left text-sm">
-              <caption className="sr-only">{tw('configuration')}</caption>
-              <thead><tr className="border-b border-neutral-200 text-neutral-600"><th scope="col" className="py-2 pe-3">{t('control')}</th><th scope="col" className="py-2 pe-3">{t('class')}</th><th scope="col" className="py-2 pe-3">{t('state')}</th><th scope="col" className="py-2">{t('runtimeChange')}</th></tr></thead>
-              <tbody>
-                {data.controls.map((c) => (
-                  <tr key={c.key} className="border-b border-neutral-100" data-testid="control-row">
-                    <th scope="row" className="py-2 pe-3 font-mono text-xs font-normal text-neutral-900" dir="ltr">{c.key}</th>
-                    <td className="py-2 pe-3">{t((CLASS_KEY[c.class as keyof typeof CLASS_KEY] ?? 'classReadOnly'))}</td>
-                    <td className="py-2 pe-3"><Badge variant={c.enabled ? 'success' : 'neutral'}>{c.enabled ? to('on') : to('off')}</Badge></td>
-                    <td className="py-2">{c.runtimeWritable ? '' : t('notPermitted')}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
-    </div>
+    <>
+      <OverviewPage titleKey="configuration" groups={data ? [] : null}>{data ? <ControlsList data={data} /> : null}</OverviewPage>
+      {/* PCC-18D: the read-only catalogue of every control and who may change it (nothing is runtime-writable). */}
+      <div className="mt-8"><ControlCatalogue /></div>
+    </>
   );
 }

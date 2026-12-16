@@ -239,5 +239,13 @@
  "platform.console.staff.status": {
   "de": "Status",
   "id": "Status"
+ },
+ "platform.console.overview.database": {
+  "fil": "Database",
+  "lg": "Database"
+ },
+ "platform.console.overview.release": {
+  "fil": "Release",
+  "de": "Release"
  }
 }

@@ -417,7 +417,8 @@
       "communications": "Communications overview",
       "access": "Access and security overview",
       "staff": "Staff access",
-      "configuration": "Runtime configuration"
+      "configuration": "Configuration overview",
+      "operations": "Operations overview"
     },
     "status": {
       "available": "Available",
@@ -539,7 +540,21 @@
       "audit7": "Audit events, 7 days",
       "staffActions7": "Staff actions, 7 days",
       "ownerDesignated": "Platform owner designated",
-      "ownerNotDesignated": "No platform owner designated"
+      "ownerNotDesignated": "No platform owner designated",
+      "environment": "Environment",
+      "release": "Release",
+      "releaseUnknown": "Not reported",
+      "database": "Database",
+      "reachable": "Reachable",
+      "alertDelivery": "Alert delivery",
+      "configured": "Configured",
+      "notConfigured": "Not configured",
+      "jobs": "Background jobs",
+      "mediaFailed7": "Media jobs failed, 7 days",
+      "mediaStalled": "Media jobs stalled",
+      "deliveriesFailed24": "Failed notification deliveries, 24 hours",
+      "controlsNote": "Controls change only through governed deployments. Runtime changes are not available.",
+      "noControls": "No feature controls are configured."
     },
     "staff": {
       "note": "Platform accounts, roles and named permissions. Changes are made only by the platform owner and are audited.",

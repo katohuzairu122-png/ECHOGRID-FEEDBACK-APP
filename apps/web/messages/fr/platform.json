@@ -417,7 +417,8 @@
       "communications": "Aperçu des communications",
       "access": "Aperçu accès et sécurité",
       "staff": "Accès du personnel",
-      "configuration": "Configuration à l'exécution"
+      "configuration": "Aperçu de la configuration",
+      "operations": "Aperçu des opérations"
     },
     "status": {
       "available": "Disponible",
@@ -539,7 +540,21 @@
       "audit7": "Événements d'audit, 7 jours",
       "staffActions7": "Actions du personnel, 7 jours",
       "ownerDesignated": "Propriétaire de la plateforme désigné",
-      "ownerNotDesignated": "Aucun propriétaire de plateforme désigné"
+      "ownerNotDesignated": "Aucun propriétaire de plateforme désigné",
+      "environment": "Environnement",
+      "release": "Version déployée",
+      "releaseUnknown": "Non communiqué",
+      "database": "Base de données",
+      "reachable": "Joignable",
+      "alertDelivery": "Envoi des alertes",
+      "configured": "Configuré",
+      "notConfigured": "Non configuré",
+      "jobs": "Tâches en arrière-plan",
+      "mediaFailed7": "Tâches média échouées, 7 jours",
+      "mediaStalled": "Tâches média bloquées",
+      "deliveriesFailed24": "Envois de notifications échoués, 24 heures",
+      "controlsNote": "Les contrôles ne changent que par des déploiements encadrés. Les modifications à l'exécution ne sont pas disponibles.",
+      "noControls": "Aucun contrôle de fonctionnalité n'est configuré."
     },
     "staff": {
       "note": "Comptes de la plateforme, rôles et autorisations nommées. Seul le propriétaire de la plateforme peut les modifier, et chaque changement est audité.",

@@ -62,10 +62,8 @@ export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
     { href: '/platform/access', label: 'console:access', icon: 'shield', roles: ADMIN, status: 'limited' },
     { href: '/platform/staff', label: 'console:staff', icon: 'shield', roles: ADMIN, status: 'limited' },
   ],
-  systemOperations: [],
-  configuration: [
-    { href: '/platform/configuration', label: 'console:configuration', icon: 'chart', roles: ADMIN, status: 'limited' },
-  ],
+  systemOperations: [{ href: '/platform/operations', label: 'console:operations', icon: 'chart', roles: ADMIN, status: 'limited' }],
+  configuration: [{ href: '/platform/configuration', label: 'console:configuration', icon: 'settings', roles: ADMIN, status: 'limited' }],
 };
 
 export type ConsoleControls = Partial<Record<NonNullable<PlatformWorkspace['enabledWhen']>, boolean>>;
