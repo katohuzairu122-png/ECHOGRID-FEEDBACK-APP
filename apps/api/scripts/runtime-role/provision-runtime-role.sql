@@ -248,6 +248,7 @@ DECLARE
     ['qr_scan_events', 'INSERT, SELECT'],
     ['qualification_evidence_consumptions', 'INSERT, SELECT'],
     ['qualification_rule_versions', 'INSERT, SELECT, UPDATE'],
+    ['quality_report_events', 'INSERT, SELECT'],
     ['quality_reports', 'INSERT, SELECT'],
     ['refresh_tokens', 'DELETE, INSERT, SELECT, UPDATE'],
     ['role_permissions', 'DELETE, INSERT, SELECT'],
@@ -314,7 +315,8 @@ DECLARE
     ['loyalty_purchase_events', 'payment_status'],
     ['loyalty_redemption_schedules', 'configuration, updated_at'],
     ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id'],
-    ['platform_staff_invitations', 'accepted_at, accepted_by_user_id, revoke_reason, revoked_at, revoked_by_user_id']
+    ['platform_staff_invitations', 'accepted_at, accepted_by_user_id, revoke_reason, revoked_at, revoked_by_user_id'],
+    ['quality_reports', 'duplicate_of_id, public_message, status, updated_at']
   ];
   i int;
 BEGIN
