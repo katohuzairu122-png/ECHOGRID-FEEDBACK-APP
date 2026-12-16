@@ -16,7 +16,7 @@ const write = (key: string) => { try { window.localStorage.setItem(key, '1'); } 
 /**
  * I18N-GOV-02C. A calm, non-modal notice shown once per language and notice version for a language that is machine-drafted and not professionally reviewed.
  * It never covers a transaction screen (same excluded routes as the report panel), always offers another language, and an acknowledgement is recorded server-side
- * only for a signed-in person. The wording is a DRAFT pending the Owner's approval; the control that renders this stays off until then.
+ * only for a signed-in person. The wording (draft-1) is Owner-approved product copy; no legal approval is claimed, and the control that renders this stays off until the Owner activates it.
  */
 export function TranslationNotice() {
   const t = useTranslations('common.translationNotice');

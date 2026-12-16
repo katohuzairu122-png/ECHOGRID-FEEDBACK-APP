@@ -18,3 +18,8 @@ Status: implemented; tested locally; not CI verified; not merged; not deployed; 
 
 ## Owner decisions still open
 Approve the notice wording (and decide whether legal must see it); decide whether to run the independent validation (which model or tool, which drafted languages first) and the community-review threshold (engineering default 2); whether notice acknowledgements need a retention period; activation of the two controls per environment; applying migration 0181 per environment.
+
+## Owner decisions recorded
+- Notice wording `draft-1`: approved by the Owner as product copy. No legal approval is claimed; activation of `TRANSLATION_NOTICE_ENABLED` still needs the Owner's explicit instruction naming the environment.
+- QUALITY-01 defaults confirmed (10 categories, 730 days, 20/day, 30-day reopen, support and admin triage); reporter notifications: none.
+- Independent validation: the Owner's reply did not name a path. No validation was performed and no record was created; a Claude-family self-review does not satisfy 02B.
