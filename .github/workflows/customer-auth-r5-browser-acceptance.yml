@@ -37,7 +37,7 @@ jobs:
         postgres: ['16', '18']
     services:
       postgres:
-        image: postgres:${{ matrix.postgres }}
+        image: public.ecr.aws/docker/library/postgres:${{ matrix.postgres }}
         env:
           POSTGRES_USER: echogrid
           POSTGRES_PASSWORD: echogrid
