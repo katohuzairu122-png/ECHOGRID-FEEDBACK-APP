@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Deployment lang",
   "platform.console.config.classOperational": "Operasyonal",
   "platform.console.config.classRestricted": "Pinaghihigpitan",
-  "platform.console.config.classProhibited": "Hindi kailanman mae-edit"
+  "platform.console.config.classProhibited": "Hindi kailanman mae-edit",
+  "dashboard.publicProfile.fieldErrors.required": "Kailangan ang field na ito.",
+  "dashboard.publicProfile.fieldErrors.length": "Masyadong maikli o masyadong mahaba ang tekstong ito. Tingnan ang limitasyon ng haba para sa field na ito.",
+  "dashboard.publicProfile.fieldErrors.characters": "Alisin ang mga hindi suportado, nakatago o control na character.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Alisin ang mga web address, email address at numero ng telepono sa tekstong ito. Gamitin na lang ang mga field ng website, contact o social.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Hindi wasto ang value na ito.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Maglagay ng buong https:// address na walang port, username o password.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Maglagay ng wastong dalawang-letrang country code, halimbawa GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Maglagay ng wastong oras ng pagbubukas at pagsasara.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Hindi kabilang ang address na ito sa napiling social network.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Nagamit na ang entry na ito. Alisin ang duplicate.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Nagsasapawan ang mga oras ng pagbubukas na ito. Ayusin ang mga ito.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Masyadong maraming entry o linya rito. Mag-alis ng ilan.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Hindi ito pinapayagan para sa entry na ito.",
+  "dashboard.publicProfile.fieldErrors.summary": "May ilang detalyeng kailangang itama. Naka-highlight sa ibaba ang una."
 }

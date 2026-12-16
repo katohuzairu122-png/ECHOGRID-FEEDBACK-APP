@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Usambazaji tu",
   "platform.console.config.classOperational": "Uendeshaji",
   "platform.console.config.classRestricted": "Umewekewa vikwazo",
-  "platform.console.config.classProhibited": "Haubadilishwi kamwe"
+  "platform.console.config.classProhibited": "Haubadilishwi kamwe",
+  "dashboard.publicProfile.fieldErrors.required": "Sehemu hii ni ya lazima.",
+  "dashboard.publicProfile.fieldErrors.length": "Maandishi haya ni mafupi mno au marefu mno. Angalia kikomo cha urefu kwa sehemu hii.",
+  "dashboard.publicProfile.fieldErrors.characters": "Ondoa herufi zisizotumika, zilizofichwa au za kudhibiti.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Ondoa anwani za wavuti, barua pepe na namba za simu kwenye maandishi haya. Tumia sehemu za tovuti, mawasiliano au mitandao ya kijamii badala yake.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Thamani hii si sahihi.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Weka anwani kamili ya https:// bila bandari, jina la mtumiaji au nenosiri.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Weka msimbo halali wa nchi wenye herufi mbili, kwa mfano GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Weka muda halali wa kufungua na kufunga.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Anwani hii si ya mtandao wa kijamii uliochaguliwa.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Ingizo hili tayari limetumika. Ondoa nakala.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Saa hizi za kufungua zinaingiliana. Zirekebishe.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Kuna maingizo au mistari mingi mno hapa. Ondoa baadhi.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Hili haliruhusiwi kwa ingizo hili.",
+  "dashboard.publicProfile.fieldErrors.summary": "Baadhi ya maelezo yanahitaji kusahihishwa. La kwanza limeangaziwa hapa chini."
 }

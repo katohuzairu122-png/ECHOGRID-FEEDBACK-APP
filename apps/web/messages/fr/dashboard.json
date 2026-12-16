@@ -798,7 +798,23 @@
     "defaultLanguageNote": "Votre langue par défaut, choisie à l'ouverture de votre compte. Le nom, le résumé et la description y sont obligatoires.",
     "optionalTranslation": "Traduction facultative. Laissez vide pour n'afficher que votre langue par défaut.",
     "fieldMissing": "Obligatoire : à remplir avant l'envoi en revue.",
-    "fieldMissingSummary": "Certaines informations obligatoires manquent. Elles sont surlignées ci-dessous."
+    "fieldMissingSummary": "Certaines informations obligatoires manquent. Elles sont surlignées ci-dessous.",
+    "fieldErrors": {
+      "required": "Ce champ est obligatoire.",
+      "length": "Ce texte est trop court ou trop long. Vérifiez la limite de longueur indiquée pour ce champ.",
+      "characters": "Supprimez les caractères non pris en charge, masqués ou de contrôle.",
+      "contactPattern": "Supprimez les adresses web, adresses e-mail et numéros de téléphone de ce texte. Utilisez plutôt les champs site web, contact ou réseaux sociaux.",
+      "invalid": "Cette valeur n’est pas valide.",
+      "invalidUrl": "Saisissez une adresse complète en https:// sans port, nom d’utilisateur ni mot de passe.",
+      "invalidCountry": "Saisissez un code pays valide à deux lettres, par exemple GB.",
+      "invalidTime": "Saisissez une heure d’ouverture et de fermeture valide.",
+      "wrongHost": "Cette adresse n’appartient pas au réseau social sélectionné.",
+      "duplicate": "Cette entrée est déjà utilisée. Supprimez le doublon.",
+      "overlap": "Ces horaires d’ouverture se chevauchent. Ajustez-les.",
+      "tooMany": "Il y a trop d’entrées ou de lignes ici. Supprimez-en quelques-unes.",
+      "notAllowed": "Ce n’est pas autorisé pour cette entrée.",
+      "summary": "Certains éléments doivent être corrigés. Le premier est mis en évidence ci-dessous."
+    }
   },
   "verification": {
     "back": "Retour au profil",

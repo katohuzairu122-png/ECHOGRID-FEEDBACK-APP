@@ -10,6 +10,8 @@ export class ApiError extends Error {
     message: string,
     public readonly status: number,
     public readonly code?: string,
+    /** The API's structured error details (for example field-level validation errors), when it sent any. Never shown raw. */
+    public readonly details?: unknown,
   ) {
     super(message);
     this.name = 'ApiError';

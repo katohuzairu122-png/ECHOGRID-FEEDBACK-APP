@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Hanya deployment",
   "platform.console.config.classOperational": "Operasional",
   "platform.console.config.classRestricted": "Dibatasi",
-  "platform.console.config.classProhibited": "Tidak pernah dapat diedit"
+  "platform.console.config.classProhibited": "Tidak pernah dapat diedit",
+  "dashboard.publicProfile.fieldErrors.required": "Kolom ini wajib diisi.",
+  "dashboard.publicProfile.fieldErrors.length": "Teks ini terlalu pendek atau terlalu panjang. Periksa batas panjang untuk kolom ini.",
+  "dashboard.publicProfile.fieldErrors.characters": "Hapus karakter yang tidak didukung, tersembunyi, atau karakter kontrol.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Hapus alamat web, alamat email, dan nomor telepon dari teks ini. Gunakan kolom situs web, kontak, atau media sosial sebagai gantinya.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Nilai ini tidak valid.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Masukkan alamat https:// lengkap tanpa port, nama pengguna, atau kata sandi.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Masukkan kode negara dua huruf yang valid, misalnya GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Masukkan jam buka dan tutup yang valid.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Alamat ini bukan milik jejaring sosial yang dipilih.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Entri ini sudah digunakan. Hapus duplikatnya.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Jam buka ini tumpang tindih. Sesuaikan jam tersebut.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Terlalu banyak entri atau baris di sini. Hapus beberapa.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Ini tidak diizinkan untuk entri ini.",
+  "dashboard.publicProfile.fieldErrors.summary": "Beberapa detail perlu diperbaiki. Yang pertama disorot di bawah."
 }

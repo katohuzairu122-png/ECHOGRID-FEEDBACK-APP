@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2086,
+  "sourceKeysInNamespaces": 2100,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2018,
+  "inScope": 2032,
   "byBatch": {
     "b1-shared-ui": 185,
-    "b2-dashboard": 626,
+    "b2-dashboard": 640,
     "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 503,
@@ -2142,6 +2142,76 @@
     },
     {
       "key": "dashboard.publicProfile.errors.UNAVAILABLE",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.characters",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.contactPattern",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.duplicate",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.invalid",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.invalidCountry",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.invalidTime",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.invalidUrl",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.length",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.notAllowed",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.overlap",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.required",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.summary",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.tooMany",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.fieldErrors.wrongHost",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Nur per Bereitstellung",
   "platform.console.config.classOperational": "Betrieblich",
   "platform.console.config.classRestricted": "Eingeschränkt",
-  "platform.console.config.classProhibited": "Nie editierbar"
+  "platform.console.config.classProhibited": "Nie editierbar",
+  "dashboard.publicProfile.fieldErrors.required": "Dieses Feld ist erforderlich.",
+  "dashboard.publicProfile.fieldErrors.length": "Dieser Text ist zu kurz oder zu lang. Prüfen Sie die für dieses Feld angezeigte Längenbegrenzung.",
+  "dashboard.publicProfile.fieldErrors.characters": "Entfernen Sie nicht unterstützte, versteckte oder Steuerzeichen.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Entfernen Sie Webadressen, E-Mail-Adressen und Telefonnummern aus diesem Text. Nutzen Sie stattdessen die Felder für Website, Kontakt oder soziale Netzwerke.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Dieser Wert ist ungültig.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Geben Sie eine vollständige https://-Adresse ohne Port, Benutzername oder Passwort ein.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Geben Sie einen gültigen zweistelligen Ländercode ein, zum Beispiel GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Geben Sie eine gültige Öffnungs- und Schließzeit ein.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Diese Adresse gehört nicht zum ausgewählten sozialen Netzwerk.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Dieser Eintrag wird bereits verwendet. Entfernen Sie das Duplikat.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Diese Öffnungszeiten überschneiden sich. Passen Sie sie an.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Hier gibt es zu viele Einträge oder Zeilen. Entfernen Sie einige.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Das ist für diesen Eintrag nicht zulässig.",
+  "dashboard.publicProfile.fieldErrors.summary": "Einige Angaben müssen korrigiert werden. Die erste ist unten hervorgehoben."
 }

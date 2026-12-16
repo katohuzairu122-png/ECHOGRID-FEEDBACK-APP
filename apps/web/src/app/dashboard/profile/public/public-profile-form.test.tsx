@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import messages from '../../../../../messages/en/dashboard.json';
 import { PublicProfileForm } from './public-profile-form';
+import { businessPublicProfileAction } from '@/lib/actions/business-public-profile';
 
 vi.mock('@/lib/actions/business-public-profile', () => ({ businessPublicProfileAction: vi.fn() }));
 
@@ -92,5 +93,34 @@ describe('PublicProfileForm', () => {
     expect(document.getElementById('pp-name-fr')).toBeNull(); // optional translations are not displayed
     await userEvent.type(document.getElementById('pp-name-en')!, 'Cafe');
     expect(document.getElementById('pp-name-en')).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('BDPN-FIX-03C: marks, explains and focuses the exact field the API refused, and keeps what was typed', async () => {
+    vi.mocked(businessPublicProfileAction).mockResolvedValue({
+      errorCode: 'INVALID',
+      fieldErrors: [{ field: 'translations[0].summary', rule: 'contact_pattern' }, { field: 'locations[0].country_code', rule: 'invalid_country' }, { field: 'website_url', rule: 'invalid_host' }],
+    });
+    wrap(<PublicProfileForm content={empty} version={0} canSubmit publicationState="unpublished" />);
+    await userEvent.type(document.getElementById('pp-name-en')!, 'Cafe Aroma');
+    await userEvent.type(document.getElementById('pp-summary-en')!, 'Call 0123 456 7890');
+    await userEvent.type(document.getElementById('pp-loc-label-0')!, 'Main shop');
+    await userEvent.type(document.getElementById('pp-loc-city-0')!, 'London');
+    await userEvent.type(document.getElementById('pp-loc-country-0')!, 'ZZ');
+    await userEvent.type(document.getElementById('pp-website')!, 'https://bad');
+    await userEvent.click(screen.getByRole('button', { name: 'Save draft' }));
+    const summary = document.getElementById('pp-summary-en')!;
+    expect(await screen.findByText(/Remove web addresses, email addresses and phone numbers/)).toBeInTheDocument();
+    expect(summary).toHaveAttribute('aria-invalid', 'true');
+    expect(summary).toHaveAttribute('aria-describedby', 'pp-summary-en-error');
+    const messages3 = screen.getAllByTestId('field-error').map((e) => e.textContent);
+    expect(messages3).toHaveLength(3);
+    expect(messages3[0]).toMatch(/Remove web addresses/);
+    expect(messages3.some((m) => /two-letter country code, for example GB/.test(m ?? ''))).toBe(true);
+    expect(messages3.some((m) => /full https:\/\/ address/.test(m ?? ''))).toBe(true);
+    expect(document.activeElement).toBe(summary); // the first refused field is focused
+    // Nothing the person typed was lost, and fields that were accepted are not marked.
+    expect(summary).toHaveValue('Call 0123 456 7890');
+    expect(document.getElementById('pp-name-en')).not.toHaveAttribute('aria-invalid');
+    expect(document.getElementById('pp-loc-country-0')).toHaveValue('ZZ');
   });
 });
