@@ -6,7 +6,18 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 
 - Journal: 177 entries, last `0176_platform_staff_grants`.
 - Production (Neon `divine-voice-54333763`) and staging (`lucky-glitter-47218268`): 175 migrations applied, latest 0174 (`created_at` 1797200000002). Pending in BOTH: 0175 `customer_sanctions_tamper_evidence`, 0176 `platform_staff_grants`. Nothing was modified.
-- Both pending migrations were rehearsed on disposable local databases (`it_rr3` + 0176 applied; integration suites pass). They have NOT been rehearsed on a Neon branch of production; that rehearsal is the first step below.
+- Both pending migrations were rehearsed on disposable local databases and, now, on a disposable Neon branch of staging (section 1a). They have NOT been rehearsed through the drizzle runner against Neon, nor on production data.
+
+## 1a. Migration rehearsal on a disposable Neon branch (executed 2026-12-16)
+
+- Branch: `pcc19-rehearsal-0175-0176-2026-12-16`, id `br-shy-queen-aueufksu`, project `lucky-glitter-47218268` (the STAGING project), forked from its default branch at LSN 0/D6B0C28. The shared staging and production databases were NOT touched. The branch is still present; the Owner may delete it (deletion was not performed without instruction).
+- Baseline: 175 migrations applied, latest 1797200000002 (0174); `customer_sanctions` 0 rows, no `platform_staff_grants`.
+- Data preservation test: 6 synthetic sanctions rows (2 customers x warning/suspend/lift) were inserted on the branch BEFORE migrating, row digest `47823be3361da2053b8b0e4d8c4c5f98`. After 0175 the digest of the original columns is identical (6 rows, unchanged); backfill produced chain_seq 1-3 per customer, first row with null prev_hash; `customer_sanctions_chain_status` returned valid=true, entries=3 for both customers.
+- 0175 applied as one transaction (16 statements), 0176 as one transaction (12 statements); both committed with no error. (Applied by statement through the Neon SQL interface, not through the drizzle runner, so the `__drizzle_migrations` bookkeeping rows were NOT written on the branch: the runner path itself is still unrehearsed.)
+- Objects present afterwards: indexes `customer_sanctions_chain_uq`, `platform_staff_grants_active_uq`, `platform_staff_grants_user_idx`; all `platform_staff_grants` constraints (permission, reason and revocation checks, three foreign keys); five triggers, all enabled ALWAYS.
+- Behaviour: UPDATE of a sanction refused (`CUSTOMER_SANCTIONS_IMMUTABLE (UPDATE)`); TRUNCATE refused (`CUSTOMER_SANCTIONS_TRUNCATE_DENIED`); a new sanction after migration received chain_seq 4, linked to the previous hash, chain still valid; a second active grant for the same user and permission refused by `platform_staff_grants_active_uq` (23505).
+- Not covered: DELETE/UPDATE guard on `platform_staff_grants` and the revocation path (covered by the repository's integration suite on a local database, not re-run on the branch); the application test suites against the branch (no connection string was handled); a rehearsal on a copy of PRODUCTION data (staging was used to avoid copying production customer data).
+- Rollback: both migrations are additive. Recovery options, in order: (1) leave the objects unused and redeploy the previous Worker; (2) restore the pre-migration snapshot/branch (take one immediately before each environment's migration); (3) a forward fix. The immutability triggers deliberately block row-level reversal of the sanctions chain; dropping the three `customer_sanctions` triggers and the added columns is possible only for the table owner and must be an Owner-authorized, audited action.
 
 ## 2. Open pull requests and what each carries
 
@@ -48,4 +59,4 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 
 ## 7. Release readiness verdict
 
-NOT READY to deploy: CI unverified, no merge, no Neon rehearsal of 0175/0176. READY to begin step 1 on the Owner's instruction.
+NOT READY to deploy: CI on final commits unverified, nothing merged, runner-path rehearsal outstanding. READY to begin step 1 on the Owner's instruction.
