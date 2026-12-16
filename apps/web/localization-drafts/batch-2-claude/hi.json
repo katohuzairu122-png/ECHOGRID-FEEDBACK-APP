@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "यह केवल प्लेटफ़ॉर्म प्रशासक कर सकता है।",
   "platform.console.translation.errApprover": "जिसने सुधार प्रस्तावित किया वह उसे स्वीकृत नहीं कर सकता।",
   "platform.console.translation.errRevision": "प्रस्ताव के बाद इस भाषा का संस्करण नहीं बदला है। पहले नियंत्रित परिवर्तन जारी करें।",
-  "platform.console.translation.back": "अनुवाद प्रशासन पर वापस"
+  "platform.console.translation.back": "अनुवाद प्रशासन पर वापस",
+  "common.reportIssue.anonymousNote": "आप साइन इन नहीं हैं, इसलिए हम इस रिपोर्ट का उत्तर नहीं दे सकते। कृपया अपना नाम, संपर्क विवरण या अन्य व्यक्तिगत जानकारी न लिखें।",
+  "platform.console.quality.roles.anonymous": "अनाम आगंतुक"
 }

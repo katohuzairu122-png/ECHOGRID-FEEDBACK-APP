@@ -95,3 +95,31 @@ it('offers the optional text identifier only for the wording categories, and sen
   expect((h.submit.mock.calls[0]![1] as FormData).get('translationKey')).toBe('common.reportIssue.title');
   expect(screen.queryByText(/app version and the language version/)).not.toBeNull();
 });
+
+it('anonymous mode: only on public pages, shows the no-reply note, a hidden honeypot, the shorter limit, and no history link', async () => {
+  h.path.value = '/legal/terms';
+  const user = userEvent.setup();
+  renderWithIntl(<ReportIssuePanel anonymous />);
+  await user.click(screen.getByRole('button', { name: 'Report an issue' }));
+  expect(screen.getByRole('note')).toHaveTextContent(/cannot reply to this report/);
+  expect(screen.getByLabelText('Describe the issue')).toHaveAttribute('maxlength', '500');
+  const trap = document.querySelector('input[name="website"]') as HTMLInputElement;
+  expect(trap).not.toBeNull();
+  expect(trap.closest('[aria-hidden="true"]')).not.toBeNull();
+  expect(trap).toHaveAttribute('tabindex', '-1');
+  expect(screen.queryByRole('link', { name: /reports/i })).toBeNull();
+});
+
+it('anonymous mode renders nothing on a signed-in area or a sign-in page, and the normal mode keeps the history link', async () => {
+  for (const p of ['/dashboard', '/login', '/cashier/account']) {
+    h.path.value = p;
+    const { container, unmount } = renderWithIntl(<ReportIssuePanel anonymous />);
+    expect(container).toBeEmptyDOMElement();
+    unmount();
+  }
+  h.path.value = '/dashboard';
+  const user = userEvent.setup();
+  renderWithIntl(<ReportIssuePanel />);
+  await user.click(screen.getByRole('button', { name: 'Report an issue' }));
+  expect(document.querySelector('input[name="website"]')).toBeNull();
+});

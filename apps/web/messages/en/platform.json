@@ -623,7 +623,8 @@
         "customer": "Customer",
         "business_staff": "Business staff",
         "cashier": "Cashier",
-        "platform_staff": "Platform staff"
+        "platform_staff": "Platform staff",
+        "anonymous": "Anonymous visitor"
       },
       "revisionLabel": "Language version",
       "appVersionLabel": "App version"

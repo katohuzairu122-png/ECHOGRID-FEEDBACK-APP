@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Das kann nur eine Plattformadministration tun.",
   "platform.console.translation.errApprover": "Wer eine Korrektur vorgeschlagen hat, kann sie nicht genehmigen.",
   "platform.console.translation.errRevision": "Die Version dieser Sprache hat sich seit dem Vorschlag nicht geändert. Veröffentlichen Sie zuerst die gesteuerte Änderung.",
-  "platform.console.translation.back": "Zurück zur Übersetzungs-Governance"
+  "platform.console.translation.back": "Zurück zur Übersetzungs-Governance",
+  "common.reportIssue.anonymousNote": "Sie sind nicht angemeldet, daher können wir auf diese Meldung nicht antworten. Bitte geben Sie weder Ihren Namen noch Kontaktdaten oder andere persönliche Angaben an.",
+  "platform.console.quality.roles.anonymous": "Anonymer Besucher"
 }

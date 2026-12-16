@@ -7,6 +7,6 @@ const locale = document.documentElement.lang;
 const messages = (window as unknown as { __MESSAGES__: Record<string, unknown> }).__MESSAGES__;
 createRoot(document.getElementById('root')!).render(
   <NextIntlClientProvider locale={locale} timeZone="UTC" messages={messages as never}>
-    <ReportIssuePanel />
+    <ReportIssuePanel anonymous={new URLSearchParams(location.search).get('anonymous') === '1'} />
   </NextIntlClientProvider>,
 );

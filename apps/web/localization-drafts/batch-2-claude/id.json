@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Hanya administrator platform yang dapat melakukannya.",
   "platform.console.translation.errApprover": "Orang yang mengusulkan koreksi tidak dapat menyetujuinya.",
   "platform.console.translation.errRevision": "Versi bahasa ini belum berubah sejak usulan. Rilis dulu perubahan terkelola.",
-  "platform.console.translation.back": "Kembali ke tata kelola terjemahan"
+  "platform.console.translation.back": "Kembali ke tata kelola terjemahan",
+  "common.reportIssue.anonymousNote": "Anda belum masuk, jadi kami tidak dapat membalas laporan ini. Jangan sertakan nama, detail kontak, atau informasi pribadi lainnya.",
+  "platform.console.quality.roles.anonymous": "Pengunjung anonim"
 }

@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Ni msimamizi wa jukwaa pekee anayeweza kufanya hivi.",
   "platform.console.translation.errApprover": "Aliyependekeza marekebisho hawezi kuyaidhinisha.",
   "platform.console.translation.errRevision": "Toleo la lugha hii halijabadilika tangu pendekezo. Toa kwanza badiliko lililosimamiwa.",
-  "platform.console.translation.back": "Rudi kwenye usimamizi wa tafsiri"
+  "platform.console.translation.back": "Rudi kwenye usimamizi wa tafsiri",
+  "common.reportIssue.anonymousNote": "Hujaingia, kwa hivyo hatuwezi kujibu ripoti hii. Tafadhali usiweke jina lako, maelezo ya mawasiliano au taarifa nyingine za kibinafsi.",
+  "platform.console.quality.roles.anonymous": "Mgeni asiyejulikana"
 }

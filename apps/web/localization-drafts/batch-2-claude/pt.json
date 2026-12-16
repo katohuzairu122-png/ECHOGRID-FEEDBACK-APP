@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Só um administrador da plataforma pode fazer isto.",
   "platform.console.translation.errApprover": "Quem propôs uma correção não a pode aprovar.",
   "platform.console.translation.errRevision": "A versão deste idioma não mudou desde a proposta. Publique primeiro a alteração controlada.",
-  "platform.console.translation.back": "Voltar à governação das traduções"
+  "platform.console.translation.back": "Voltar à governação das traduções",
+  "common.reportIssue.anonymousNote": "Não iniciou sessão, por isso não podemos responder a este relatório. Não inclua o seu nome, contactos ou outras informações pessoais.",
+  "platform.console.quality.roles.anonymous": "Visitante anónimo"
 }

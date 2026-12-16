@@ -3,16 +3,16 @@ import type { Bindings } from '../config/env';
 import { createDb } from '../db/client';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
 import { customerAuthenticate as defaultCustomerAuthenticate, type CustomerAuthVariables } from '../middleware/customer-authenticate';
-import { rateLimit, rateLimitByCustomer } from '../middleware/rate-limit';
+import { anonymousReportRateLimit, rateLimit, rateLimitByCustomer } from '../middleware/rate-limit';
 import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
-import { qualityReportInputSchema, qualityReopenInputSchema, qualityTransitionInputSchema, qualityQueueQuerySchema } from '@echo-grid-feedback/shared-types';
+import { qualityAnonymousReportInputSchema, qualityReportInputSchema, qualityReopenInputSchema, qualityTransitionInputSchema, qualityQueueQuerySchema } from '@echo-grid-feedback/shared-types';
 import { requirePlatformRole, type PlatformVariables } from '../middleware/require-platform-role';
 import { getQualityReport, listOwnQualityReports, listQualityQueue, qualitySummary, reopenOwnQualityReport, transitionQualityReport } from './quality-lifecycle.service';
 import { z } from 'zod';
 import { qualityReportsGate } from './quality-flag';
-import { resolveStaffReporterRole, submitQualityReport } from './quality-report.service';
+import { resolveStaffReporterRole, submitAnonymousQualityReport, submitQualityReport } from './quality-report.service';
 
 async function withDb<T>(c: { env: Bindings; executionCtx: { waitUntil(p: Promise<unknown>): void } }, fn: (db: Awaited<ReturnType<typeof createDb>>['db']) => Promise<T>): Promise<T> {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -45,6 +45,20 @@ export function createCustomerQualityReportRoutes(customerAuthenticate = default
   return r;
 }
 export const customerQualityReportRoutes = createCustomerQualityReportRoutes();
+
+/**
+ * QUALITY-01 batch 6: signed-out visitors. NO authentication and NO identity: the gate answers a generic 404 first while the control is off, then the
+ * per-source rate limit, then the closed body. The body never carries a role, an identifier or contact details, and the response never reveals another report.
+ * A cashier-scoped token is refused here by the cashier allow-list (this route is not on it). Submit only: there is no read, list or reopen.
+ */
+export const publicQualityReportRoutes = new Hono<{ Bindings: Bindings }>();
+publicQualityReportRoutes.use('*', qualityReportsGate as never, anonymousReportRateLimit());
+publicQualityReportRoutes.post('/', async (c) => {
+  const input = await parseJsonBody(c.req.raw, qualityAnonymousReportInputSchema);
+  c.header('Cache-Control', 'no-store');
+  const result = await withDb(c, (db) => submitAnonymousQualityReport(db, input));
+  return ok(c, result, result.duplicate ? 200 : 201);
+});
 
 /** Business staff, cashiers and platform staff. An impersonated session cannot file a report in the impersonated person's name. */
 export const staffQualityReportRoutes = new Hono<{ Bindings: Bindings; Variables: AuthVariables }>();

@@ -120,7 +120,7 @@ async function digest(value: string): Promise<string> {
 
 type CashierAuthKind = 'login' | 'session' | 'refresh' | 'logout' | 'managed-login' | 'switch' | 'branches';
 /** H3: the staff recovery and account endpoints that share the attributed throttle. */
-type StaffAuthKind = 'signup' | 'reset-request' | 'reset-confirm' | 'password-change' | 'admin-reauth';
+type StaffAuthKind = 'signup' | 'reset-request' | 'reset-confirm' | 'password-change' | 'admin-reauth' | 'anonymous-report';
 type AuthKind = CashierAuthKind | StaffAuthKind;
 
 /**
@@ -274,6 +274,8 @@ export const signupRateLimit = () => attributedAuthRateLimit('staff', 'signup', 
 export const passwordResetRequestRateLimit = () => attributedAuthRateLimit('staff', 'reset-request', true);
 export const passwordResetConfirmRateLimit = () => attributedAuthRateLimit('staff', 'reset-confirm', true);
 export const passwordChangeRateLimit = () => attributedAuthRateLimit('staff', 'password-change', true);
+/** QUALITY-01 batch 6: signed-out report submission (per-source bucket plus a global floor for the kind; there is no account to key by). */
+export const anonymousReportRateLimit = () => attributedAuthRateLimit('staff', 'anonymous-report', true);
 
 /** CASHIER-AUTH-02A: managed cashier sign-in (strict per-IP legacy bucket plus a per business-code/username floor). */
 export const managedCashierLoginRateLimit = () => attributedAuthRateLimit('cashier', 'managed-login', true);

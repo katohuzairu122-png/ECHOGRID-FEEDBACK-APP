@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Это может сделать только администратор платформы.",
   "platform.console.translation.errApprover": "Автор предложения не может его одобрить.",
   "platform.console.translation.errRevision": "Версия этого языка не менялась с момента предложения. Сначала выпустите управляемое изменение.",
-  "platform.console.translation.back": "Назад к управлению переводами"
+  "platform.console.translation.back": "Назад к управлению переводами",
+  "common.reportIssue.anonymousNote": "Вы не вошли в систему, поэтому мы не сможем ответить на это сообщение. Не указывайте имя, контактные данные и другую личную информацию.",
+  "platform.console.quality.roles.anonymous": "Анонимный посетитель"
 }

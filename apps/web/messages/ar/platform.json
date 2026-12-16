@@ -623,7 +623,8 @@
         "customer": "عميل",
         "business_staff": "موظف النشاط التجاري",
         "cashier": "أمين الصندوق",
-        "platform_staff": "موظف المنصة"
+        "platform_staff": "موظف المنصة",
+        "anonymous": "زائر مجهول"
       },
       "revisionLabel": "إصدار اللغة",
       "appVersionLabel": "إصدار التطبيق"
