@@ -229,6 +229,27 @@
     "nextPage": "Página siguiente",
     "directoryPagination": "Páginas del directorio de empresas"
   },
+  "networkStatus": {
+    "allCategories": "Todas las categorías",
+    "countryPlaceholder": "Escribe un país",
+    "unreadCount": "{count} sin leer",
+    "readUnavailableSections": "No pudimos cargar: {sections}. Estas secciones pueden verse vacías porque la solicitud falló, no porque no haya nada.",
+    "section": {
+      "commercialAccess": "Acceso según el plan",
+      "terms": "Términos de participación",
+      "unread": "Mensajes sin leer"
+    },
+    "state": {
+      "unavailable": "Esta sección no se pudo cargar en este momento.",
+      "participationRequired": "Esta sección se abre cuando tu negocio esté inscrito en la Red empresarial.",
+      "participationCta": "Ver lo que falta",
+      "verificationRequired": "Esta sección se abre cuando tu negocio esté verificado.",
+      "verificationCta": "Ir a la verificación del negocio",
+      "planRequired": "Tu plan actual no incluye esta parte de la Red empresarial."
+    },
+    "category": "Categoría de negocio",
+    "country": "País"
+  },
   "conversation": {
     "self": "Tú",
     "partner": "Socio",
@@ -324,5 +345,138 @@
     "status_resolved": "Resuelto",
     "status_dismissed": "Descartado",
     "status_all": "Todos los estados"
+  },
+  "readiness": {
+    "title": "Incorporar tu negocio a la red",
+    "description": "Cada paso muestra en qué punto estás y qué hacer a continuación. La inscripción se realiza cuando todos los pasos obligatorios están completos.",
+    "optional": "Opcional",
+    "status": {
+      "done": "Hecho",
+      "action": "Te toca",
+      "waiting": "En revisión",
+      "blocked": "Aún no disponible"
+    },
+    "terms": {
+      "title": "Términos de la red publicados",
+      "published": "Los términos actuales de la Red empresarial están publicados.",
+      "notPublished": "La plataforma aún no ha publicado los términos de la red. La inscripción se abrirá cuando estén aprobados y publicados."
+    },
+    "verification": {
+      "title": "Verificación del negocio",
+      "verified": "Tu negocio está verificado.",
+      "inReview": "El equipo de la plataforma está revisando tu verificación.",
+      "start": "Envía los datos y documentos de tu negocio para su verificación.",
+      "resolve": "Tu verificación necesita atención. Ábrela para ver el motivo y qué volver a enviar.",
+      "cta": "Abrir la verificación"
+    },
+    "profile": {
+      "title": "Perfil público",
+      "published": "Tu perfil público está publicado.",
+      "publish": "Publica tu perfil público para que otros negocios te encuentren.",
+      "cta": "Abrir el perfil público"
+    },
+    "acceptance": {
+      "title": "Aceptar los términos de la red",
+      "accepted": "Tu negocio aceptó los términos actuales.",
+      "waitingForTerms": "Podrás aceptar cuando los términos estén publicados.",
+      "accept": "Lee y acepta los términos actuales más abajo.",
+      "askManager": "Un propietario o gerente con permiso de Red empresarial debe aceptar los términos.",
+      "cta": "Leer los términos"
+    },
+    "enrollment": {
+      "title": "Inscripción",
+      "active": "Tu negocio está inscrito.",
+      "suspended": "La participación está suspendida. El equipo de la plataforma te contactará sobre el motivo.",
+      "withdrawn": "Tu negocio se retiró de la red.",
+      "inReview": "Tu aceptación está con el equipo de la plataforma para la inscripción.",
+      "afterPrerequisites": "La inscripción comienza cuando los pasos anteriores estén completos."
+    },
+    "plan": {
+      "title": "Funciones comerciales",
+      "included": "Tu plan incluye solicitudes de colaboración, mensajería e investigación.",
+      "upgrade": "Las solicitudes de colaboración, la mensajería y la investigación requieren un plan que las incluya.",
+      "cta": "Ver planes"
+    }
+  },
+  "termsConsole": {
+    "breadcrumb": "Red empresarial",
+    "back": "Volver a la supervisión de la red",
+    "title": "Términos de participación",
+    "description": "Redacta, envía, revisa y activa los términos de participación en la Red empresarial. Cada versión queda fija una vez redactada y otro administrador debe revisarla.",
+    "failed": "No se pudo completar. Revisa los datos e inténtalo de nuevo.",
+    "updated": "Guardado.",
+    "loadFailed": "Los términos no se pudieron cargar en este momento.",
+    "retry": "Reintentar",
+    "statusHeading": "Estado actual",
+    "activeVersion": "Versión activa: {version}",
+    "noActiveVersion": "No hay ninguna versión activa. Los negocios no pueden inscribirse hasta que la haya.",
+    "activationOn": "El control de activación está encendido: una versión aprobada se puede activar aquí.",
+    "activationOff": "El control de activación está apagado. Una versión aprobada sigue aprobada hasta que el propietario encienda el control.",
+    "empty": "Todavía no hay versiones de los términos.",
+    "stage": {
+      "draft": "Borrador",
+      "submitted": "Enviada a revisión",
+      "approved": "Aprobada",
+      "rejected": "Rechazada",
+      "active": "Activa",
+      "retired": "Retirada"
+    },
+    "digest": "SHA-256",
+    "author": "Autor",
+    "authorYou": "tú",
+    "authorOther": "otro administrador",
+    "created": "Creada",
+    "effective": "Vigente desde",
+    "history": "Historial",
+    "event": {
+      "draft_created": "Redactada",
+      "submitted": "Enviada",
+      "approved": "Aprobada",
+      "rejected": "Rechazada"
+    },
+    "showText": "Mostrar el texto completo",
+    "submit": "Enviar a revisión",
+    "independentReviewNeeded": "Otro administrador debe revisar esta versión.",
+    "reviewReason": "Nota de revisión",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "confirmActivationSupersedes": "Confirmo que la versión {version} sustituye a la versión {previous} para todos los negocios desde ahora.",
+    "confirmActivation": "Confirmo que la versión {version} pasa a ser los términos activos desde ahora.",
+    "activationReason": "Motivo de la activación",
+    "activate": "Activar esta versión",
+    "approvedAwaitingActivation": "Aprobada y pendiente de activación.",
+    "newDraft": "Nuevo borrador",
+    "newDraftHint": "Usa una etiqueta de versión nueva cada vez. El texto no se puede cambiar una vez guardado.",
+    "versionLabel": "Etiqueta de versión",
+    "textLabel": "Texto completo de los términos",
+    "createDraft": "Guardar borrador",
+    "setupNavigation": "Configuración de la Red empresarial"
+  },
+  "enrollmentQueue": {
+    "breadcrumb": "Red empresarial",
+    "back": "Volver a la supervisión de la red",
+    "title": "Cola de inscripción",
+    "description": "Negocios que aceptaron los términos activos en las últimas 24 horas y esperan su inscripción. Solo se pueden inscribir negocios verificados.",
+    "failed": "La inscripción no se completó.",
+    "updated": "Negocio inscrito.",
+    "loadFailed": "La cola no se pudo cargar en este momento.",
+    "retry": "Reintentar",
+    "empty": "No hay negocios en espera.",
+    "termsVersion": "Versión de los términos",
+    "verification": "Verificación",
+    "verificationState": {
+      "unverified": "Sin verificar",
+      "pending": "Enviada",
+      "under_review": "En revisión",
+      "verified": "Verificado",
+      "restricted": "Restringido",
+      "rejected": "Rechazada",
+      "revoked": "Revocada"
+    },
+    "acceptedAt": "Aceptado",
+    "expiresAt": "La aceptación vence",
+    "enroll": "Inscribir",
+    "verificationFirst": "Verifica este negocio antes de inscribirlo.",
+    "openVerification": "Abrir la cola de verificación"
   }
 }

@@ -170,6 +170,54 @@ platformB2bRoutes.post('/terms/:version/review', requireB2bAdmin, requireB2bPlat
   }
 });
 
+const b2bTermsActivationSchema = z
+  .object({
+    confirmDigest: z.string().regex(/^[a-f0-9]{64}$/),
+    supersedesVersion: z.string().min(1).max(64).nullable(),
+    reason: z.string().trim().min(1).max(500),
+  })
+  .strict();
+
+/** B2B-ACTIVATION-01: separate, audited activation of an independently approved version. Hidden unless the Owner turns the control on. */
+platformB2bRoutes.post('/terms/:version/activate', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
+  if (c.env.B2B_TERMS_ACTIVATION_ENABLED !== 'true') {
+    throw new AppError('B2B terms activation is not enabled on this deployment.', 404, 'B2B_TERMS_ACTIVATION_DISABLED');
+  }
+  const body = await parseJsonBody(c.req.raw, b2bTermsActivationSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    return ok(
+      c,
+      await new B2bParticipationService(db).activateTerms({
+        platformAdminId: c.get('userId'),
+        version: c.req.param('version'),
+        confirmDigest: body.confirmDigest,
+        supersedesVersion: body.supersedesVersion,
+        reason: body.reason,
+      }),
+    );
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/** B2B-ACTIVATION-01: acceptances waiting for platform enrollment (read-only; enrollment itself stays POST /participations/:businessId/enroll). */
+platformB2bRoutes.get('/enrollments/pending', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    c.header('Cache-Control', 'no-store');
+    return ok(c, await new B2bParticipationService(db).listPendingEnrollments(c.get('userId')));
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
+/** Lets the console show whether the activation step is available, without exposing configuration values. */
+platformB2bRoutes.get('/terms/controls', requireB2bAdmin, requireB2bPlatformPermission('b2b:manage'), async (c) => {
+  c.header('Cache-Control', 'no-store');
+  return ok(c, { activationEnabled: c.env.B2B_TERMS_ACTIVATION_ENABLED === 'true' });
+});
+
 const researchRequestSchema = z
   .object({ surveyVersionId: z.string().uuid(), title: z.string().trim().min(1).max(160) })
   .strict();

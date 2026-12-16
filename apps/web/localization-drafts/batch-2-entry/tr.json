@@ -3657,6 +3657,160 @@
       "status_resolved": "Çözüldü",
       "status_dismissed": "Reddedildi",
       "status_all": "Tüm durumlar"
+    },
+    "networkStatus": {
+      "allCategories": "Tüm kategoriler",
+      "countryPlaceholder": "Bir ülke yazın",
+      "unreadCount": "Okunmamış: {count}",
+      "readUnavailableSections": "Şunlar yüklenemedi: {sections}. Bu bölümler, orada hiçbir şey olmadığı için değil, istek başarısız olduğu için boş görünebilir.",
+      "section": {
+        "commercialAccess": "Plana göre erişim",
+        "terms": "Katılım koşulları",
+        "unread": "Okunmamış mesajlar"
+      },
+      "state": {
+        "unavailable": "Bu bölüm şu anda yüklenemedi.",
+        "participationRequired": "İşletmeniz İş Ağı'na kaydedildiğinde bu bölüm açılır.",
+        "participationCta": "Eksik adımları görün",
+        "verificationRequired": "İşletmeniz doğrulandığında bu bölüm açılır.",
+        "verificationCta": "İşletme doğrulamasına git",
+        "planRequired": "Mevcut planınız İş Ağı'nın bu bölümünü içermiyor."
+      },
+      "category": "İşletme kategorisi",
+      "country": "Ülke"
+    },
+    "readiness": {
+      "title": "İşletmenizi ağa dahil etme",
+      "description": "Aşağıdaki her adım nerede olduğunuzu ve sırada ne yapmanız gerektiğini gösterir. Kayıt, gerekli tüm adımlar tamamlandıktan sonra yapılır.",
+      "optional": "İsteğe bağlı",
+      "status": {
+        "done": "Tamamlandı",
+        "action": "Sizin adımınız",
+        "waiting": "İncelemede",
+        "blocked": "Henüz kullanılamıyor"
+      },
+      "terms": {
+        "title": "Ağ koşulları yayımlandı",
+        "published": "İş Ağı'nın güncel koşulları yayımlandı.",
+        "notPublished": "Platform henüz İş Ağı koşullarını yayımlamadı. Koşullar onaylanıp yayımlandığında kayıt açılır."
+      },
+      "verification": {
+        "title": "İşletme doğrulaması",
+        "verified": "İşletmeniz doğrulandı.",
+        "inReview": "Doğrulamanız platform ekibi tarafından inceleniyor.",
+        "start": "Doğrulama için işletme bilgilerinizi ve belgelerinizi gönderin.",
+        "resolve": "Doğrulamanızla ilgilenmeniz gerekiyor. Nedenini ve neyi yeniden göndermeniz gerektiğini görmek için açın.",
+        "cta": "İşletme doğrulamasını aç"
+      },
+      "profile": {
+        "title": "Herkese açık işletme profili",
+        "published": "Herkese açık profiliniz yayımlandı.",
+        "publish": "Diğer işletmelerin sizi bulabilmesi için herkese açık profilinizi yayımlayın.",
+        "cta": "Herkese açık profili aç"
+      },
+      "acceptance": {
+        "title": "Ağ koşullarını kabul edin",
+        "accepted": "İşletmeniz güncel koşulları kabul etti.",
+        "waitingForTerms": "Koşullar yayımlandığında kabul edebilirsiniz.",
+        "accept": "Aşağıdaki güncel koşulları okuyup kabul edin.",
+        "askManager": "Koşulları, İş Ağı yetkisi olan bir işletme sahibi veya yöneticinin kabul etmesi gerekir.",
+        "cta": "Koşulları okuyun"
+      },
+      "enrollment": {
+        "title": "Kayıt",
+        "active": "İşletmeniz kayıtlı.",
+        "suspended": "Katılım askıya alındı. Platform ekibi nedeni hakkında sizinle iletişime geçecek.",
+        "withdrawn": "İşletmeniz ağdan ayrıldı.",
+        "inReview": "Kabulünüz kayıt için platform ekibinde.",
+        "afterPrerequisites": "Kayıt, yukarıdaki adımlar tamamlandıktan sonra başlar."
+      },
+      "plan": {
+        "title": "Ticari özellikler",
+        "included": "Planınız ortaklık taleplerini, mesajlaşmayı ve araştırmayı içeriyor.",
+        "upgrade": "Ortaklık talepleri, mesajlaşma ve araştırma için bunları içeren bir plan gerekir.",
+        "cta": "Planları görün"
+      }
+    },
+    "termsConsole": {
+      "breadcrumb": "İş Ağı",
+      "back": "İş Ağı denetimine dön",
+      "title": "Katılım koşulları",
+      "description": "İş Ağı katılım koşullarının taslağını oluşturun, gönderin, inceleyin ve etkinleştirin. Her sürüm taslak olarak kaydedildiğinde sabitlenir ve başka bir yöneticinin incelemesi gerekir.",
+      "failed": "İşlem tamamlanamadı. Bilgileri kontrol edip tekrar deneyin.",
+      "updated": "Kaydedildi.",
+      "loadFailed": "Koşullar şu anda yüklenemedi.",
+      "retry": "Tekrar dene",
+      "statusHeading": "Güncel durum",
+      "activeVersion": "Etkin sürüm: {version}",
+      "noActiveVersion": "Etkin sürüm yok. Bir sürüm etkinleşene kadar işletmeler kaydolamaz.",
+      "activationOn": "Etkinleştirme denetimi açık: onaylanan bir sürüm burada etkinleştirilebilir.",
+      "activationOff": "Etkinleştirme denetimi kapalı. Onaylanan sürüm, Sahip denetimi açana kadar onaylı durumda kalır.",
+      "empty": "Henüz koşul sürümü yok.",
+      "stage": {
+        "draft": "Taslak",
+        "submitted": "İncelemeye gönderildi",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi",
+        "active": "Etkin",
+        "retired": "Kalıcı olarak sonlandırıldı"
+      },
+      "digest": "SHA-256 özeti",
+      "author": "Yazar",
+      "authorYou": "siz",
+      "authorOther": "başka bir yönetici",
+      "created": "Oluşturulma zamanı",
+      "effective": "Geçerlilik başlangıcı",
+      "history": "Geçmiş",
+      "event": {
+        "draft_created": "Taslak oluşturuldu",
+        "submitted": "Gönderildi",
+        "approved": "Onaylandı",
+        "rejected": "Reddedildi"
+      },
+      "showText": "Metnin tamamını göster",
+      "submit": "İncelemeye gönder",
+      "independentReviewNeeded": "Bu sürümü başka bir yöneticinin incelemesi gerekir.",
+      "reviewReason": "İnceleme notu",
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "confirmActivationSupersedes": "Bundan sonra her işletme için {version} sürümünün {previous} sürümünün yerini aldığını onaylıyorum.",
+      "confirmActivation": "Bundan sonra {version} sürümünün etkin koşullar olacağını onaylıyorum.",
+      "activationReason": "Etkinleştirme nedeni",
+      "activate": "Bu sürümü etkinleştir",
+      "approvedAwaitingActivation": "Onaylandı ve etkinleştirilmeyi bekliyor.",
+      "newDraft": "Yeni taslak",
+      "newDraftHint": "Her seferinde yeni bir sürüm etiketi kullanın. Metin kaydedildikten sonra değiştirilemez.",
+      "versionLabel": "Sürüm etiketi",
+      "textLabel": "Koşulların tam metni",
+      "createDraft": "Taslağı kaydet",
+      "setupNavigation": "İş Ağı kurulumu"
+    },
+    "enrollmentQueue": {
+      "breadcrumb": "İş Ağı",
+      "back": "İş Ağı denetimine dön",
+      "title": "Kayıt kuyruğu",
+      "description": "Son 24 saatte etkin koşulları kabul eden ve kaydedilmeyi bekleyen işletmeler. Yalnızca doğrulanmış işletmeler kaydedilebilir.",
+      "failed": "Kayıt tamamlanamadı.",
+      "updated": "İşletme kaydedildi.",
+      "loadFailed": "Kuyruk şu anda yüklenemedi.",
+      "retry": "Tekrar dene",
+      "empty": "Bekleyen işletme yok.",
+      "termsVersion": "Koşul sürümü",
+      "verification": "Doğrulama",
+      "verificationState": {
+        "unverified": "Doğrulanmadı",
+        "pending": "Gönderildi",
+        "under_review": "İnceleniyor",
+        "verified": "Doğrulandı",
+        "restricted": "Kısıtlandı",
+        "rejected": "Reddedildi",
+        "revoked": "Geri alındı"
+      },
+      "acceptedAt": "Kabul tarihi",
+      "expiresAt": "Kabulün geçerlilik sonu",
+      "enroll": "Kaydet",
+      "verificationFirst": "Kaydetmeden önce bu işletmeyi doğrulayın.",
+      "openVerification": "Doğrulama kuyruğunu aç"
     }
   },
   "feedback": {

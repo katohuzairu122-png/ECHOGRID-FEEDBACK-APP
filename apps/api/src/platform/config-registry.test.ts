@@ -22,7 +22,7 @@ describe('PCC-18D configuration registry', () => {
   it('the runtime write allow-list is empty, so nothing is writable and restricted controls stay protected', () => {
     expect(RUNTIME_WRITE_ALLOW_LIST).toEqual([]);
     for (const k of CONTROL_KEYS) expect(isRuntimeWritable(k)).toBe(false);
-    for (const k of ['TENTASHIP_BADGES_ENABLED', 'TENTASHIP_SHUFFLE_ENABLED', 'TENTASHIP_DROPS_ENABLED', 'NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED', 'NETWORK_FEED_ENABLED', 'ENTITLEMENT_ENFORCEMENT_ENABLED']) {
+    for (const k of ['TENTASHIP_BADGES_ENABLED', 'TENTASHIP_SHUFFLE_ENABLED', 'TENTASHIP_DROPS_ENABLED', 'NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED', 'NETWORK_FEED_ENABLED', 'ENTITLEMENT_ENFORCEMENT_ENABLED', 'B2B_TERMS_ACTIVATION_ENABLED']) {
       expect(classifyControl(k)).toBe('OWNER_APPROVAL_REQUIRED');
     }
   });

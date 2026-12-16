@@ -11,6 +11,9 @@ export type Overview = {
   publishedListings: number | null;
   activePartnerships: number;
   communications: { incoming: number; outgoing: number; unread: number } | null;
+  /** B2B-ACTIVATION-01; absent from an older API, so readers must not assume it. */
+  terms?: { active: boolean; version: string | null; acceptedCurrent: boolean; awaitingEnrollment: boolean };
+  controls?: { catalogue: boolean; inquiries: boolean };
 };
 
 export async function CommercialOverview({ data }: { data: Overview }) {
