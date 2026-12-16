@@ -94,6 +94,13 @@ export function isOwnerActivatedUnreviewed(locale: PriorityLocale): boolean {
   return isLocaleReleaseApproved(record) && !isLocaleLinguisticallyReviewed(record);
 }
 
+/** What the recorded release evidence of a priority locale rests on. A waiver is never a review. */
+export function getLocaleLinguisticBasis(locale: PriorityLocale): 'qualified-review' | 'owner-waiver' | 'none' {
+  const record = RELEASE_APPROVALS[locale];
+  if (!isLocaleReleaseApproved(record)) return 'none';
+  return isLocaleLinguisticallyReviewed(record) ? 'qualified-review' : 'owner-waiver';
+}
+
 /** Used by the release CI to detect edits after the recorded catalogue review. */
 export function getReviewedLocaleRevision(locale: PriorityLocale): string | null {
   return RELEASE_APPROVALS[locale]?.revision ?? null;
