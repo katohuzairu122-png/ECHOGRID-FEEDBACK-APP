@@ -114,3 +114,37 @@ export function describeAuthority(cls: ConfigClass): string {
     default: return 'Monitoring only.';
   }
 }
+
+/**
+ * Final-completion batch 12 (D-3). The seven keys PROPOSED to the Owner (docs/architecture/builds/TENTASHIP/PCC_OD03_D3_ALLOWLIST_PROPOSAL.md, section 2).
+ * This list is a proposal only: it grants nothing. A key becomes writable only when the Owner approves it, it is added to RUNTIME_WRITE_ALLOW_LIST AND it is
+ * classified OPERATIONAL or RESTRICTED, three independent steps.
+ */
+export const PROPOSED_RUNTIME_KEYS: readonly string[] = [
+  'COMMUNITY_INTERACTIONS_ENABLED', 'COMMUNITY_REVIEWS_ENABLED', 'COMMUNITY_CUSTOMER_FOLLOWING_ENABLED', 'COMMUNITY_POST_IMAGES_ENABLED',
+  'COMMUNITY_CUSTOMER_MEDIA_ENABLED', 'B2B_INQUIRIES_ENABLED', 'B2B_CATALOGUE_ENABLED',
+];
+
+export type ConfigChangeDecision =
+  | { allowed: true }
+  | { allowed: false; code: 'UNKNOWN_KEY' | 'NOT_ALLOW_LISTED' | 'CLASS_NOT_WRITABLE' | 'VALUE_NOT_BOOLEAN' };
+
+/**
+ * The single decision point for a runtime change request (permission, audit, concurrency and rollback are enforced around it by the caller). Deny by default:
+ * unknown key, a key outside the allow-list, a class that is not OPERATIONAL/RESTRICTED, or a value that is not a boolean is refused. With the real (empty)
+ * allow-list every request is refused.
+ */
+export function evaluateConfigChange(
+  key: string,
+  value: unknown,
+  options: { allowList?: readonly string[]; classify?: (k: string) => ConfigClass } = {},
+): ConfigChangeDecision {
+  const allowList = options.allowList ?? RUNTIME_WRITE_ALLOW_LIST;
+  const classify = options.classify ?? classifyControl;
+  if (!CONTROL_KEYS.includes(key)) return { allowed: false, code: 'UNKNOWN_KEY' };
+  if (!allowList.includes(key)) return { allowed: false, code: 'NOT_ALLOW_LISTED' };
+  const cls = classify(key);
+  if (cls !== 'OPERATIONAL' && cls !== 'RESTRICTED') return { allowed: false, code: 'CLASS_NOT_WRITABLE' };
+  if (typeof value !== 'boolean') return { allowed: false, code: 'VALUE_NOT_BOOLEAN' };
+  return { allowed: true };
+}
