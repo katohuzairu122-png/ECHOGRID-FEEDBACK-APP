@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "只有平台管理员可以执行此操作。",
   "platform.console.translation.errApprover": "提议更正的人不能批准该更正。",
   "platform.console.translation.errRevision": "自提议以来，此语言的版本没有变化。请先发布受控变更。",
-  "platform.console.translation.back": "返回翻译治理"
+  "platform.console.translation.back": "返回翻译治理",
+  "common.reportIssue.anonymousNote": "你尚未登录，因此我们无法回复此报告。请勿填写姓名、联系方式或其他个人信息。",
+  "platform.console.quality.roles.anonymous": "匿名访客"
 }

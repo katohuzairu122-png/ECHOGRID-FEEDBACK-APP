@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "এটি শুধু প্ল্যাটফর্ম অ্যাডমিনিস্ট্রেটর করতে পারেন।",
   "platform.console.translation.errApprover": "যিনি সংশোধন প্রস্তাব করেছেন তিনি তা অনুমোদন করতে পারবেন না।",
   "platform.console.translation.errRevision": "প্রস্তাবের পর এই ভাষার সংস্করণ বদলায়নি। আগে নিয়ন্ত্রিত পরিবর্তনটি প্রকাশ করুন।",
-  "platform.console.translation.back": "অনুবাদ পরিচালনায় ফিরুন"
+  "platform.console.translation.back": "অনুবাদ পরিচালনায় ফিরুন",
+  "common.reportIssue.anonymousNote": "আপনি সাইন ইন করেননি, তাই আমরা এই রিপোর্টের উত্তর দিতে পারব না। অনুগ্রহ করে আপনার নাম, যোগাযোগের তথ্য বা অন্য ব্যক্তিগত তথ্য দেবেন না।",
+  "platform.console.quality.roles.anonymous": "অজ্ঞাত দর্শক"
 }

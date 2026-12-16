@@ -43,7 +43,7 @@ export const QUALITY_DEVICE_CATEGORIES = ['phone', 'tablet', 'desktop', 'install
 export type QualityDeviceCategory = (typeof QUALITY_DEVICE_CATEGORIES)[number];
 
 /** Who the server says the reporter is. Derived from the verified session, never from the request body. */
-export const QUALITY_REPORTER_ROLES = ['customer', 'business_staff', 'cashier', 'platform_staff'] as const;
+export const QUALITY_REPORTER_ROLES = ['customer', 'business_staff', 'cashier', 'platform_staff', 'anonymous'] as const;
 export type QualityReporterRole = (typeof QUALITY_REPORTER_ROLES)[number];
 
 export const QUALITY_DESCRIPTION_MIN = 5;
@@ -98,6 +98,17 @@ export const qualityReportInputSchema = z.object({
   context: qualityReportContextSchema,
 }).strict();
 export type QualityReportInput = z.infer<typeof qualityReportInputSchema>;
+
+/** QUALITY-01 batch 6 (Owner-approved): signed-out visitors may report from public pages. No identity, no contact details, no reply; shorter text. */
+export const QUALITY_ANONYMOUS_DESCRIPTION_MAX = 500;
+/** Anonymous reports accepted in one hour across ALL visitors (a circuit breaker: there is no identity to cap by). Engineering default awaiting the Owner. */
+export const QUALITY_ANONYMOUS_HOURLY_CAP = 60;
+export const qualityAnonymousReportInputSchema = z.object({
+  category: z.enum(QUALITY_REPORT_CATEGORIES),
+  description: z.string().max(QUALITY_ANONYMOUS_DESCRIPTION_MAX * 2).transform(cleanReportText)
+    .pipe(z.string().min(QUALITY_DESCRIPTION_MIN).max(QUALITY_ANONYMOUS_DESCRIPTION_MAX)),
+  context: qualityReportContextSchema,
+}).strict();
 
 /** Fields shown to the reporter before sending: the panel lists exactly these, so the person sees what is attached. */
 export const QUALITY_CONTEXT_DISCLOSURE_FIELDS = ['route', 'locale', 'appVersion', 'catalogueRevision', 'translationKey', 'deviceCategory', 'role', 'time'] as const;

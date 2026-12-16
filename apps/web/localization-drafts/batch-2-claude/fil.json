@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Platform administrator lamang ang makakagawa nito.",
   "platform.console.translation.errApprover": "Hindi maaaprubahan ng nagmungkahi ang sarili niyang pagwawasto.",
   "platform.console.translation.errRevision": "Hindi nagbago ang bersyon ng wikang ito mula sa mungkahi. Ilabas muna ang kinontrol na pagbabago.",
-  "platform.console.translation.back": "Bumalik sa pamamahala ng salin"
+  "platform.console.translation.back": "Bumalik sa pamamahala ng salin",
+  "common.reportIssue.anonymousNote": "Hindi ka naka-sign in, kaya hindi namin masasagot ang ulat na ito. Huwag isama ang iyong pangalan, detalye sa pakikipag-ugnayan o iba pang personal na impormasyon.",
+  "platform.console.quality.roles.anonymous": "Anonymous na bisita"
 }

@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Omuddukanya wa pulatifomu yekka y’asobola okukikola.",
   "platform.console.translation.errApprover": "Oyo eyateesa okutereeza tayinza kukikkiriza.",
   "platform.console.translation.errRevision": "Enkyusa y’olulimi luno teyakyuka kasookedde okuteesa. Samba okufulumya enkyukakyuka eyalabirirwa.",
-  "platform.console.translation.back": "Ddayo ku kukuuma okutvunula"
+  "platform.console.translation.back": "Ddayo ku kukuuma okutvunula",
+  "common.reportIssue.anonymousNote": "Toyingidde mu akawunti, kale tetusobola kuddamu lipoota eno. Tosaamu linnya lyo, ebikukwatako oba amawulire amalala g’obuntu.",
+  "platform.console.quality.roles.anonymous": "Omugenyi atamanyiddwa"
 }

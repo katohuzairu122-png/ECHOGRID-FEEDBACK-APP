@@ -2,13 +2,13 @@ import { sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import {
-  QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_DAILY_REPORT_CAP, QUALITY_REPORT_RETENTION_DAYS,
+  QUALITY_ANONYMOUS_HOURLY_CAP, QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_DAILY_REPORT_CAP, QUALITY_REPORT_RETENTION_DAYS,
   type QualityReportInput, type QualityReporterRole,
 } from '@echo-grid-feedback/shared-types';
 
 export type QualityReporter =
   | { kind: 'customer'; id: string; role: 'customer' }
-  | { kind: 'user'; id: string; role: Exclude<QualityReporterRole, 'customer'> };
+  | { kind: 'user'; id: string; role: Exclude<QualityReporterRole, 'customer' | 'anonymous'> };
 
 export type SubmittedReport = { id: string; status: 'SUBMITTED'; duplicate: boolean; createdAt: string };
 
@@ -66,8 +66,36 @@ export async function submitQualityReport(db: Pick<Database, 'execute'>, reporte
   return { id: row.id, status: 'SUBMITTED', duplicate: true, createdAt: new Date(row.created_at).toISOString() };
 }
 
+/**
+ * QUALITY-01 batch 6: an anonymous report (signed-out visitor on a public page). No identity of any kind is stored or derived: no reporter id, no address, no
+ * cookie, no contact detail. Because nothing identifies the sender, abuse is bounded three ways: the per-source rate limit on the route, a global hourly
+ * circuit breaker here (counted from the table itself), and the open-report content dedupe (an identical open report is answered, not duplicated).
+ * The response never reveals another report: it says only whether the content already exists.
+ */
+export async function submitAnonymousQualityReport(db: Pick<Database, 'execute'>, input: QualityReportInput): Promise<{ duplicate: boolean }> {
+  if (input.category === QUALITY_CONFIDENTIAL_CATEGORY) {
+    throw new AppError('Security reports use the confidential path.', 422, 'USE_CONFIDENTIAL_PATH');
+  }
+  const recent = await db.execute(sql`
+    select count(*)::int as n from quality_reports where reporter_role = 'anonymous' and created_at > now() - interval '1 hour'`);
+  if (Number((recent.rows[0] as { n: number }).n) >= QUALITY_ANONYMOUS_HOURLY_CAP) {
+    throw new AppError('Reports are temporarily limited. Please try again later.', 429, 'REPORT_LIMIT_REACHED');
+  }
+  const dedupeKey = await qualityDedupeKey(input);
+  const c = input.context;
+  const inserted = await db.execute(sql`
+    insert into quality_reports (reporter_customer_id, reporter_user_id, reporter_role, category, description, route, locale, app_version,
+                                 catalogue_revision, translation_key, device_category, dedupe_key, expires_at)
+    values (null, null, 'anonymous', ${input.category}, ${input.description}, ${c.route}, ${c.locale}, ${c.appVersion ?? null},
+            ${c.catalogueRevision ?? null}, ${c.translationKey ?? null}, ${c.deviceCategory}, ${dedupeKey},
+            now() + make_interval(days => ${QUALITY_REPORT_RETENTION_DAYS}))
+    on conflict do nothing
+    returning id`);
+  return { duplicate: inserted.rows.length === 0 };
+}
+
 /** The reporter's role for a staff-plane session: a cashier token, a platform staff member (platform role set) or ordinary business staff. */
-export async function resolveStaffReporterRole(db: Pick<Database, 'execute'>, userId: string, cashier: boolean): Promise<Exclude<QualityReporterRole, 'customer'>> {
+export async function resolveStaffReporterRole(db: Pick<Database, 'execute'>, userId: string, cashier: boolean): Promise<Exclude<QualityReporterRole, 'customer' | 'anonymous'>> {
   if (cashier) return 'cashier';
   const r = await db.execute(sql`select platform_role from users where id = ${userId}::uuid limit 1`);
   const role = (r.rows[0] as { platform_role: string | null } | undefined)?.platform_role ?? null;

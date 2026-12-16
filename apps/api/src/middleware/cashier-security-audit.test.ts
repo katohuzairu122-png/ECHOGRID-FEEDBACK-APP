@@ -42,6 +42,7 @@ vi.mock('./rate-limit', () => ({
   cashierAuthRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   managedCashierLoginRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
   adminReauthRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
+  anonymousReportRateLimit: () => async (_c: unknown, next: () => Promise<void>) => next(),
 }));
 
 const { default: worker } = await import('../index');
