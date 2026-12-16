@@ -239,6 +239,7 @@ DECLARE
     ['platform_messaging_policy', 'INSERT, SELECT, UPDATE'],
     ['platform_owner_designations', 'SELECT'],
     ['platform_staff_grants', 'INSERT, SELECT'],
+    ['platform_staff_invitations', 'INSERT, SELECT'],
     ['privacy_rights_requests', 'INSERT, SELECT, UPDATE'],
     ['promotion_award_records', 'INSERT, SELECT, UPDATE'],
     ['promotions', 'INSERT, SELECT, UPDATE'],
@@ -311,7 +312,8 @@ DECLARE
     ['discovery_exposures', 'opened_at'],
     ['loyalty_purchase_events', 'payment_status'],
     ['loyalty_redemption_schedules', 'configuration, updated_at'],
-    ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id']
+    ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id'],
+    ['platform_staff_invitations', 'accepted_at, accepted_by_user_id, revoke_reason, revoked_at, revoked_by_user_id']
   ];
   i int;
 BEGIN

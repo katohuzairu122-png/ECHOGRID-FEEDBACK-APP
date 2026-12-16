@@ -1864,6 +1864,21 @@
         "revoked_by_user_id"
       ]
     },
+    "platform_staff_invitations": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "PCC-OD04-D: owner-issued staff invitations; only the SHA-256 token hash is stored. The application inserts an invitation and may update only the one-time acceptance and revocation columns (a database trigger forbids any other change or deletion).",
+      "updateColumns": [
+        "accepted_at",
+        "accepted_by_user_id",
+        "revoke_reason",
+        "revoked_at",
+        "revoked_by_user_id"
+      ]
+    },
     "privacy_request_transitions": {
       "class": "NO_ACCESS",
       "verbs": [],

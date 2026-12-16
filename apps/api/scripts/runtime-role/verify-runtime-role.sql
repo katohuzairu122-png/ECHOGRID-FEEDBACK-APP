@@ -558,6 +558,8 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
        ('platform_owner_designations', 'SELECT'),
        ('platform_staff_grants', 'INSERT'),
        ('platform_staff_grants', 'SELECT'),
+       ('platform_staff_invitations', 'INSERT'),
+       ('platform_staff_invitations', 'SELECT'),
        ('privacy_rights_requests', 'INSERT'),
        ('privacy_rights_requests', 'SELECT'),
        ('privacy_rights_requests', 'UPDATE'),
@@ -984,6 +986,7 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('platform_messaging_policy', 'INSERT', ''),
        ('platform_messaging_policy', 'UPDATE', ''),
        ('platform_staff_grants', 'INSERT', ''),
+       ('platform_staff_invitations', 'INSERT', ''),
        ('privacy_rights_requests', 'INSERT', ''),
        ('privacy_rights_requests', 'UPDATE', ''),
        ('promotion_award_records', 'INSERT', ''),
@@ -1071,7 +1074,12 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('loyalty_redemption_schedules', 'UPDATE', 'updated_at'),
        ('platform_staff_grants', 'UPDATE', 'revoke_reason'),
        ('platform_staff_grants', 'UPDATE', 'revoked_at'),
-       ('platform_staff_grants', 'UPDATE', 'revoked_by_user_id')
+       ('platform_staff_grants', 'UPDATE', 'revoked_by_user_id'),
+       ('platform_staff_invitations', 'UPDATE', 'accepted_at'),
+       ('platform_staff_invitations', 'UPDATE', 'accepted_by_user_id'),
+       ('platform_staff_invitations', 'UPDATE', 'revoke_reason'),
+       ('platform_staff_invitations', 'UPDATE', 'revoked_at'),
+       ('platform_staff_invitations', 'UPDATE', 'revoked_by_user_id')
      ) allowed(tbl, verb, col) WHERE allowed.tbl = c.relname AND allowed.verb = v.verb AND (allowed.col = '' OR allowed.col = a.attname));
 
 -- V6 no privileged definer function is executable by the runtime (EXECUTE via PUBLIC counts).
