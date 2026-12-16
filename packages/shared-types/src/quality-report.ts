@@ -68,7 +68,7 @@ export function normalizeReportRoute(input: string): string | null {
 /** The text of a report, or any text typed by a person: control characters (except newline) removed and runs of blank lines collapsed. */
 export function cleanReportText(input: string): string {
   // eslint-disable-next-line no-control-regex
-  return input.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  return input.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 const routeField = z.string().max(200).transform((v, ctx) => {
