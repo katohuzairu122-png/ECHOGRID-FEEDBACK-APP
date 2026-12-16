@@ -98,3 +98,62 @@ export type QualityReportInput = z.infer<typeof qualityReportInputSchema>;
 
 /** Fields shown to the reporter before sending: the panel lists exactly these, so the person sees what is attached. */
 export const QUALITY_CONTEXT_DISCLOSURE_FIELDS = ['route', 'locale', 'appVersion', 'catalogueRevision', 'translationKey', 'deviceCategory', 'role', 'time'] as const;
+
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------
+// QUALITY-01 batch 2: lifecycle, staff handling, reporter history.
+// ---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+/** Statuses in which a report is "open" (one open report per reporter and identical content). */
+export const QUALITY_OPEN_STATUSES: readonly QualityReportStatus[] = ['SUBMITTED', 'TRIAGED', 'UNDER_REVIEW', 'IN_PROGRESS', 'REOPENED'];
+
+/**
+ * The only legal status changes. Staff move a report forward; a reporter may only reopen. VERIFIED additionally needs a DIFFERENT person than the one
+ * who recorded RESOLVED (enforced by the service). DUPLICATE needs the id of the report it duplicates.
+ */
+export const QUALITY_TRANSITIONS: Readonly<Record<QualityReportStatus, readonly QualityReportStatus[]>> = {
+  SUBMITTED: ['TRIAGED', 'DUPLICATE', 'REJECTED'],
+  TRIAGED: ['UNDER_REVIEW', 'IN_PROGRESS', 'DUPLICATE', 'REJECTED'],
+  UNDER_REVIEW: ['IN_PROGRESS', 'RESOLVED', 'DUPLICATE', 'REJECTED'],
+  IN_PROGRESS: ['UNDER_REVIEW', 'RESOLVED'],
+  RESOLVED: ['VERIFIED', 'CLOSED', 'REOPENED'],
+  VERIFIED: ['CLOSED', 'REOPENED'],
+  CLOSED: ['REOPENED'],
+  DUPLICATE: ['REOPENED'],
+  REJECTED: ['REOPENED'],
+  REOPENED: ['TRIAGED', 'UNDER_REVIEW', 'IN_PROGRESS', 'DUPLICATE', 'REJECTED'],
+};
+export const isLegalQualityTransition = (from: QualityReportStatus, to: QualityReportStatus): boolean => QUALITY_TRANSITIONS[from].includes(to);
+
+/** Statuses from which the REPORTER may reopen their own report, and for how long after the last change. */
+export const QUALITY_REPORTER_REOPEN_FROM: readonly QualityReportStatus[] = ['RESOLVED', 'CLOSED'];
+export const QUALITY_REPORTER_REOPEN_WINDOW_DAYS = 30;
+
+export const QUALITY_NOTE_MAX = 1000;
+export const QUALITY_PUBLIC_MESSAGE_MAX = 500;
+
+const uuid = z.string().uuid();
+/** Staff transition. `note` is internal and NEVER shown to the reporter; `publicMessage` is the only staff text the reporter sees. */
+export const qualityTransitionInputSchema = z.object({
+  to: z.enum(QUALITY_REPORT_STATUSES),
+  note: z.string().transform(cleanReportText).pipe(z.string().min(1).max(QUALITY_NOTE_MAX)).optional(),
+  publicMessage: z.string().transform(cleanReportText).pipe(z.string().min(1).max(QUALITY_PUBLIC_MESSAGE_MAX)).optional(),
+  duplicateOfId: uuid.optional(),
+}).strict().superRefine((v, ctx) => {
+  if (v.to === 'DUPLICATE' && !v.duplicateOfId) ctx.addIssue({ code: 'custom', path: ['duplicateOfId'], message: 'A duplicate must name the report it duplicates.' });
+  if (v.to !== 'DUPLICATE' && v.duplicateOfId) ctx.addIssue({ code: 'custom', path: ['duplicateOfId'], message: 'Only a duplicate names another report.' });
+  if (v.to === 'REJECTED' && !v.note) ctx.addIssue({ code: 'custom', path: ['note'], message: 'A rejection needs an internal reason.' });
+});
+export type QualityTransitionInput = z.infer<typeof qualityTransitionInputSchema>;
+
+/** The reporter's own reopen. The text is visible to staff only. */
+export const qualityReopenInputSchema = z.object({
+  note: z.string().transform(cleanReportText).pipe(z.string().min(5).max(QUALITY_PUBLIC_MESSAGE_MAX)),
+}).strict();
+
+export const qualityQueueQuerySchema = z.object({
+  status: z.enum(QUALITY_REPORT_STATUSES).optional(),
+  category: z.enum(QUALITY_REPORT_CATEGORIES).optional(),
+  locale: z.enum(INTENDED_UI_LOCALES).optional(),
+  limit: z.coerce.number().int().min(1).max(50).default(25),
+  offset: z.coerce.number().int().min(0).max(10000).default(0),
+}).strict();

@@ -1,8 +1,8 @@
-import { pgTable, uuid, text, timestamp, index, uniqueIndex, check } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp, index, uniqueIndex, check, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { customers } from './customers';
 import { users } from './users';
-import { QUALITY_REPORT_CATEGORIES, QUALITY_REPORT_STATUSES, QUALITY_DEVICE_CATEGORIES, QUALITY_REPORTER_ROLES, QUALITY_DESCRIPTION_MAX } from '@echo-grid-feedback/shared-types';
+import { QUALITY_REPORT_CATEGORIES, QUALITY_REPORT_STATUSES, QUALITY_DEVICE_CATEGORIES, QUALITY_REPORTER_ROLES, QUALITY_DESCRIPTION_MAX, QUALITY_NOTE_MAX, QUALITY_PUBLIC_MESSAGE_MAX } from '@echo-grid-feedback/shared-types';
 
 const list = (xs: readonly string[]) => sql.raw(xs.map((x) => `'${x}'`).join(','));
 
@@ -34,6 +34,10 @@ export const qualityReports = pgTable(
     deviceCategory: text('device_category').notNull().default('unknown'),
     dedupeKey: text('dedupe_key').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    // Batch 2: the only fields staff handling may change (a database trigger freezes everything else).
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    duplicateOfId: uuid('duplicate_of_id').references((): AnyPgColumn => qualityReports.id, { onDelete: 'set null' }),
+    publicMessage: text('public_message'),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
   },
   (t) => [
@@ -47,6 +51,9 @@ export const qualityReports = pgTable(
     check('quality_reports_device_valid', sql`${t.deviceCategory} IN (${list(QUALITY_DEVICE_CATEGORIES)})`),
     check('quality_reports_revision_shape', sql`${t.catalogueRevision} IS NULL OR ${t.catalogueRevision} ~ '^sha256:[0-9a-f]{64}$'`),
     check('quality_reports_dedupe_shape', sql`${t.dedupeKey} ~ '^[0-9a-f]{64}$'`),
+    check('quality_reports_public_message_length', sql`${t.publicMessage} IS NULL OR char_length(${t.publicMessage}) BETWEEN 1 AND ${sql.raw(String(QUALITY_PUBLIC_MESSAGE_MAX))}`),
+    check('quality_reports_duplicate_shape', sql`(${t.status} = 'DUPLICATE') = (${t.duplicateOfId} IS NOT NULL)`),
+    check('quality_reports_not_own_duplicate', sql`${t.duplicateOfId} IS NULL OR ${t.duplicateOfId} <> ${t.id}`),
     check('quality_reports_expiry', sql`${t.expiresAt} > ${t.createdAt}`),
     // One OPEN report per reporter and identical content: a repeat is answered with the existing report, so a queue cannot be inflated.
     uniqueIndex('quality_reports_open_customer_uq').on(t.reporterCustomerId, t.dedupeKey).where(sql`${t.reporterCustomerId} IS NOT NULL AND ${t.status} IN ('SUBMITTED','TRIAGED','UNDER_REVIEW','IN_PROGRESS','REOPENED')`),
@@ -55,5 +62,33 @@ export const qualityReports = pgTable(
     index('quality_reports_customer_idx').on(t.reporterCustomerId, t.createdAt),
     index('quality_reports_user_idx').on(t.reporterUserId, t.createdAt),
     index('quality_reports_expiry_idx').on(t.expiresAt),
+  ],
+);
+
+/**
+ * Append-only history of every status change (QUALITY-01 batch 2). `note` is INTERNAL staff text and is never returned to a reporter; `publicMessage` is
+ * the only staff text a reporter may see. An event is never updated or deleted (database trigger), except that it disappears with its report when the
+ * report is erased with the reporter's account.
+ */
+export const qualityReportEvents = pgTable(
+  'quality_report_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    reportId: uuid('report_id').notNull().references(() => qualityReports.id, { onDelete: 'cascade' }),
+    fromStatus: text('from_status'),
+    toStatus: text('to_status').notNull(),
+    actorKind: text('actor_kind').notNull(),
+    actorUserId: uuid('actor_user_id').references(() => users.id, { onDelete: 'set null' }),
+    actorCustomerId: uuid('actor_customer_id').references(() => customers.id, { onDelete: 'set null' }),
+    note: text('note'),
+    publicMessage: text('public_message'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('quality_events_actor_kind', sql`${t.actorKind} IN ('staff','reporter','system')`),
+    check('quality_events_status_valid', sql`${t.toStatus} IN (${list(QUALITY_REPORT_STATUSES)}) AND (${t.fromStatus} IS NULL OR ${t.fromStatus} IN (${list(QUALITY_REPORT_STATUSES)}))`),
+    check('quality_events_note_length', sql`${t.note} IS NULL OR char_length(${t.note}) BETWEEN 1 AND ${sql.raw(String(QUALITY_NOTE_MAX))}`),
+    check('quality_events_public_length', sql`${t.publicMessage} IS NULL OR char_length(${t.publicMessage}) BETWEEN 1 AND ${sql.raw(String(QUALITY_PUBLIC_MESSAGE_MAX))}`),
+    index('quality_events_report_idx').on(t.reportId, t.createdAt),
   ],
 );
