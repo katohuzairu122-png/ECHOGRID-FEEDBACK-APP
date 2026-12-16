@@ -1,5 +1,8 @@
 import { prepareRedemptionAvailability, programmeRedemptionSchedule, redemptionSchedulingEnabled, redemptionScopeSchema, saveProgrammeRedemptionSchedule } from './redemption-schedule.service';
 import { evaluateRedemptionSchedule, redemptionScheduleSchema } from './redemption-schedule';
+import { eq } from 'drizzle-orm';
+import { businesses } from '../db/schema/businesses';
+import { verifyCustomerLookupToken } from './customer-lookup-token';
 import { Hono, type Context } from 'hono';
 import {
   recordPurchaseSchema,
@@ -12,6 +15,7 @@ import {
   resolveCustomerQrSchema,
   lookupCustomerSchema,
   lookupPurchaseSchema,
+  purchasePreviewSchema,
 } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
@@ -94,31 +98,43 @@ loyaltyRoutes.post('/actions/resolve-customer', requirePermission('loyalty:serve
     });
     // LPC-06: the card also lists the programme rewards this member has earned and not yet received, so the cashier can hand them over.
     if (result.card && result.loyaltyAccountId) {
-      const earned = await listAvailableEntitlements(db, {
-        businessId: c.get('businessId'), accountId: result.loyaltyAccountId, branchId: c.get('branchId'), enforceSchedule: redemptionSchedulingEnabled(c.env),
-      });
-      // Use the verified cashier business, never the QR or a caller-supplied programme. Do not
-      // expose drafts, media asset IDs, or any card design before the existing membership gate.
-      const businessId = c.get('businessId');
-      const programme = isCardDesignsEnabled(c.env) ? await resolveActiveProgramme(db, businessId) : null;
-      const design = programme?.kind === 'programme' ? await publishedFace(db, businessId, programme.programId) : null;
-      const imageSlots = design && programme?.kind === 'programme' && c.get('cashier') && isBusinessAssetsEnabled(c.env) && c.env.ASSET_BUCKET
-        ? (await readyImageSlots(db, businessId, programme.programId)).filter(isCashierCardMediaSlot)
-        : [];
-      const branchId = c.get('branchId');
-      const schedule = redemptionSchedulingEnabled(c.env) ? await prepareRedemptionAvailability(db, businessId) : undefined;
-      return ok(c, { ...result, card: { ...result.card, design, imageSlots,
-        ...(schedule ? {
-          redemptionAvailability: schedule({ branchId }),
-          rewards: result.card.rewards.map((reward) => ({ ...reward, redemptionAvailability: schedule({ branchId, rewardId: reward.id }) })),
-        } : {}),
-        earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt,
-          ...(e.redemptionAvailability ? { redemptionAvailability: e.redemptionAvailability } : {}),
-        })) } });
+      return ok(c, { ...result, card: await decorateStaffCard(c, db, result.card, result.loyaltyAccountId) });
     }
     return ok(c, result);
   });
 });
+
+/**
+ * Adds the business-scoped extras to a staff card: earned rewards, card design, image slots, redemption availability and
+ * (CASHIER-CX-02B) the business currency with its programme view. Shared by the QR and phone identification paths so both
+ * show the same card. The business and branch come from the verified cashier session, never from the request.
+ */
+async function decorateStaffCard<T extends { rewards: Array<{ id: string }> }>(c: Context<Env>, db: Database, card: T, accountId: string) {
+  const businessId = c.get('businessId');
+  const branchId = c.get('branchId');
+  const earned = await listAvailableEntitlements(db, {
+    businessId, accountId, branchId, enforceSchedule: redemptionSchedulingEnabled(c.env),
+  });
+  // Use the verified cashier business, never the QR or a caller-supplied programme. Do not
+  // expose drafts, media asset IDs, or any card design before the existing membership gate.
+  const programme = isCardDesignsEnabled(c.env) ? await resolveActiveProgramme(db, businessId) : null;
+  const design = programme?.kind === 'programme' ? await publishedFace(db, businessId, programme.programId) : null;
+  const imageSlots = design && programme?.kind === 'programme' && c.get('cashier') && isBusinessAssetsEnabled(c.env) && c.env.ASSET_BUCKET
+    ? (await readyImageSlots(db, businessId, programme.programId)).filter(isCashierCardMediaSlot)
+    : [];
+  const schedule = redemptionSchedulingEnabled(c.env) ? await prepareRedemptionAvailability(db, businessId) : undefined;
+  const [business] = await db.select({ name: businesses.name, currency: businesses.defaultCurrency }).from(businesses).where(eq(businesses.id, businessId)).limit(1);
+  return { ...card, design, imageSlots,
+    businessName: business?.name ?? null,
+    currency: business?.currency ?? null,
+    ...(schedule ? {
+      redemptionAvailability: schedule({ branchId }),
+      rewards: card.rewards.map((reward) => ({ ...reward, redemptionAvailability: schedule({ branchId, rewardId: reward.id }) })),
+    } : {}),
+    earnedRewards: earned.map((e) => ({ id: e.id, name: e.rewardName, expiresAt: e.expiresAt,
+      ...(e.redemptionAvailability ? { redemptionAvailability: e.redemptionAvailability } : {}),
+    })) };
+}
 
 // The customer's signed QR stays in the POST body, never the URL or an image source. No generic asset lookup.
 async function readCashierCardMedia(c: Context<Env>, slot: string, customerQrToken: string) {
@@ -387,7 +403,53 @@ loyaltyRoutes.post('/actions/lookup-customer', requirePermission('loyalty:serve'
     });
     // The service wrote the audit row itself (hits and misses), so the generic request audit is skipped.
     c.set('auditAlreadyRecorded', true);
+    // CASHIER-CX-02B: the same business-scoped card as the QR path, so the cashier works from the card on both.
+    if (result.lookupToken) {
+      const payload = await verifyCustomerLookupToken(result.lookupToken, c.env.QR_TOKEN_SECRET, c.env.QR_TOKEN_SECRET_PREVIOUS);
+      const member = await new LoyaltyActionResolver(createRepositories(db), {
+        QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET,
+        QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
+      }).cardForMember({ customerId: payload.sub, businessId: c.get('businessId'), branchId: c.get('branchId') });
+      if (member) return ok(c, { ...result, card: await decorateStaffCard(c, db, member.card, member.loyaltyAccountId) });
+    }
     return ok(c, result);
+  });
+});
+
+// CASHIER-CX-02C: what a purchase would earn, computed by the real purchase rules in a rolled-back transaction. Nothing is written; the cashier
+// never decides points. Same identification, branch and cashier-session checks as the purchase itself; it consumes no purchase cap.
+loyaltyRoutes.post('/actions/purchase-preview', requirePermission('loyalty:serve'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, purchasePreviewSchema);
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, async (db) => {
+    const businessId = c.get('businessId');
+    const secrets = { QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET, QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS };
+    let accountId: string;
+    if (body.lookupToken !== undefined) {
+      ({ accountId } = await new CustomerLookupService(createRepositories(db), secrets).resolvePurchaseTarget({
+        lookupToken: body.lookupToken, businessId, staffUserId: c.get('userId'),
+      }));
+    } else {
+      const resolved = await new LoyaltyActionResolver(createRepositories(db), secrets).resolveCustomerForStaff({
+        customerQrToken: body.customerQrToken as string, businessId, permissions: c.get('permissions'), branchId: c.get('branchId'),
+      });
+      if (!resolved.loyaltyAccountId || !resolved.actions.includes('GRANT_LOYALTY_PROGRESS')) {
+        throw new AppError('This customer cannot earn here.', 404, 'CUSTOMER_QR_NOT_FOUND');
+      }
+      accountId = resolved.loyaltyAccountId;
+    }
+    const [business] = await db.select({ currency: businesses.defaultCurrency }).from(businesses).where(eq(businesses.id, businessId)).limit(1);
+    const preview = await new LoyaltyAccountService(db).previewPurchase({
+      businessId,
+      ...(c.get('branchId') ? { branchId: c.get('branchId') } : {}),
+      accountId,
+      purchaseAmount: body.purchaseAmount,
+      channel: 'other',
+      staffUserId: c.get('userId'),
+      ...sessionBindingOf(c),
+    });
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, { currency: business?.currency ?? null, ...preview });
   });
 });
 
@@ -414,7 +476,18 @@ loyaltyRoutes.post('/actions/lookup-purchase', requirePermission('loyalty:serve'
       },
       { action: LOOKUP_PURCHASE_AUDIT, details: { identifiedBy: 'lookup' } },
     );
-    return ok(c, { success: true });
+    // CASHIER-CX-02E: the updated card, read back from the server after the write (the lookup token is still the only handle).
+    let card: Awaited<ReturnType<typeof decorateStaffCard>> | null = null;
+    try {
+      const payload = await verifyCustomerLookupToken(body.lookupToken, c.env.QR_TOKEN_SECRET, c.env.QR_TOKEN_SECRET_PREVIOUS);
+      const member = await new LoyaltyActionResolver(createRepositories(db), {
+        QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET, QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
+      }).cardForMember({ customerId: payload.sub, businessId: c.get('businessId'), branchId: c.get('branchId') });
+      if (member) card = await decorateStaffCard(c, db, member.card, member.loyaltyAccountId);
+    } catch {
+      card = null; // The purchase is committed; a missing card only means the web asks the cashier to look the customer up again.
+    }
+    return ok(c, { success: true, card });
   });
 });
 

@@ -206,7 +206,9 @@
         "callingCode": "رمز الاتصال الدولي",
         "international": "+",
         "phonePlaceholder": "أدخل رقم هاتف العميل",
-        "finding": "جارٍ البحث عن العميل…"
+        "finding": "جارٍ البحث عن العميل…",
+        "countrySearch": "ابحث عن دولة أو رمز اتصال",
+        "noCountryMatch": "لا توجد دولة تطابق بحثك."
       },
       "scanField": "البحث عن عميل: امسح أو أدخل رقم الهاتف",
       "scanFieldHint": "استخدم قارئًا متصلًا أو الكاميرا، أو اكتب رقم هاتف العميل مع رمز الدولة (مثل +15551234567) ثم اضغط Enter.",
@@ -254,7 +256,8 @@
         "ready": "جاهزة للاستبدال",
         "needMore": "يلزم {count} نقطة إضافية",
         "notMemberTitle": "ليس عضوًا بعد",
-        "notMemberBody": "لم ينضم هذا العميل إلى هذا النشاط التجاري. اطلب منه مسح رمز QR الخاص بالنشاط والانضمام، ثم امسح رمز QR الخاص به مرة أخرى."
+        "notMemberBody": "لم ينضم هذا العميل إلى هذا النشاط التجاري. اطلب منه مسح رمز QR الخاص بالنشاط والانضمام، ثم امسح رمز QR الخاص به مرة أخرى.",
+        "nextReward": "{count} نقطة إضافية للوصول إلى {name}"
       },
       "continuation": {
         "membership": "العضوية في هذا النشاط التجاري: {status}",
@@ -273,7 +276,24 @@
         "status": {
           "active": "نشطة",
           "none": "غير نشطة"
-        }
+        },
+        "review": "مراجعة الشراء",
+        "previewTitle": "تأكيد هذا الشراء",
+        "previewCustomer": "العميل",
+        "previewType": "النوع",
+        "previewTypeValue": "شراء",
+        "previewAmount": "المبلغ",
+        "previewBefore": "النقاط قبل",
+        "previewEarned": "النقاط المكتسبة",
+        "previewAfter": "الرصيد بعد",
+        "previewStamps": "الطوابع",
+        "previewStampsValue": "{before} ← {after} من {total}",
+        "previewRewardsLabel": "المكافآت",
+        "previewRewards": "{count, plural, one {# مكافأة جديدة مكتسبة} other {# مكافآت جديدة مكتسبة}}",
+        "cancel": "إلغاء",
+        "back": "رجوع",
+        "serveNext": "خدمة العميل التالي",
+        "amountInvalid": "أدخل مبلغًا صالحًا بعملة {currency} بعدد المنازل العشرية لهذه العملة."
       },
       "earned": {
         "title": "المكافآت المكتسبة",

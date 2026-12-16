@@ -1408,7 +1408,9 @@
           "callingCode": "Country code ng telepono",
           "phonePlaceholder": "Ilagay ang numero ng telepono ng customer",
           "finding": "Hinahanap ang customer…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Maghanap ng bansa o dial code",
+          "noCountryMatch": "Walang bansang tumutugma sa iyong paghahanap."
         },
         "businessWide": "Access sa buong negosyo",
         "findCustomer": "Hanapin ang customer",
@@ -1456,7 +1458,8 @@
           "ready": "Puwede nang i-redeem",
           "needMore": "Kailangan pa ng {count} na puntos",
           "notMemberTitle": "Hindi pa miyembro",
-          "notMemberBody": "Hindi pa sumasali sa negosyong ito ang customer. Ipaki-scan sa kanya ang QR code ng negosyo at pasalihin siya, saka i-scan ulit ang QR code niya."
+          "notMemberBody": "Hindi pa sumasali sa negosyong ito ang customer. Ipaki-scan sa kanya ang QR code ng negosyo at pasalihin siya, saka i-scan ulit ang QR code niya.",
+          "nextReward": "{count} pang puntos para maabot ang {name}"
         },
         "earned": {
           "title": "Mga nakuhang reward",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "aktibo",
             "none": "hindi aktibo"
-          }
+          },
+          "review": "Suriin ang pagbili",
+          "previewTitle": "Kumpirmahin ang pagbiling ito",
+          "previewCustomer": "Kustomer",
+          "previewType": "Uri",
+          "previewTypeValue": "Pagbili",
+          "previewAmount": "Halaga",
+          "previewBefore": "Mga puntos bago",
+          "previewEarned": "Nakuhang puntos",
+          "previewAfter": "Balanse pagkatapos",
+          "previewStamps": "Mga stamp",
+          "previewStampsValue": "{before} → {after} sa {total}",
+          "previewRewardsLabel": "Mga gantimpala",
+          "previewRewards": "{count, plural, one {# bagong gantimpalang nakuha} other {# bagong gantimpalang nakuha}}",
+          "cancel": "Kanselahin",
+          "back": "Bumalik",
+          "serveNext": "Pagsilbihan ang susunod na customer",
+          "amountInvalid": "Maglagay ng wastong halaga sa {currency} gamit ang decimal places ng currency na iyon."
         }
       },
       "redeem": {

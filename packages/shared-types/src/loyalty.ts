@@ -517,6 +517,19 @@ export const lookupPurchaseSchema = z.object({
   idempotencyKey: z.string().trim().min(8).max(200),
 });
 
+/**
+ * CASHIER-CX-02C: asks what a purchase WOULD do, before the cashier confirms. Exactly one identification handle (the customer's QR token or
+ * the phone-lookup token); nothing is written. The amount follows recordPurchaseSchema (number or decimal text) and is checked against the
+ * business currency's own precision by the server.
+ */
+export const purchasePreviewSchema = z
+  .object({
+    customerQrToken: z.string().min(1).optional(),
+    lookupToken: z.string().min(1).optional(),
+    purchaseAmount: recordPurchaseSchema.shape.purchaseAmount,
+  })
+  .refine((v) => (v.customerQrToken === undefined) !== (v.lookupToken === undefined), 'Provide exactly one identification handle');
+
 export const resolveBusinessQrActionsSchema = z.object({
   businessQrToken: z.string().min(1),
 });
@@ -569,11 +582,12 @@ export type ResolveBusinessQrActionsResultDto = z.infer<typeof resolveBusinessQr
  * customer id, loyalty account id, email, birthday or full phone number is ever returned.
  */
 export interface LookupCustomerResultDto {
-  lookupToken: string;
+  /** Null when the customer is registered but has not joined this business (CASHIER-CX-02A): there is then nothing to act on. */
+  lookupToken: string | null;
   displayName: string;
   phoneMasked: string;
   /** False when the customer never completed phone verification: the cashier should confirm the name in person. */
   phoneVerified: boolean;
-  membershipStatus: 'active';
+  membershipStatus: 'active' | 'none';
   actions: LoyaltyResolvedActionDto[];
 }

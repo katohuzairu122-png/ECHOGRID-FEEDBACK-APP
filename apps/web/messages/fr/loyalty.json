@@ -206,7 +206,9 @@
         "callingCode": "Indicatif téléphonique",
         "international": "+",
         "phonePlaceholder": "Saisissez le numéro du client",
-        "finding": "Recherche du client…"
+        "finding": "Recherche du client…",
+        "countrySearch": "Rechercher un pays ou un indicatif",
+        "noCountryMatch": "Aucun pays ne correspond à votre recherche."
       },
       "scanField": "Trouver un client : scanner ou saisir le numéro de téléphone",
       "scanFieldHint": "Utilisez un lecteur connecté ou la caméra, ou saisissez le numéro de téléphone du client avec l’indicatif du pays (par exemple +15551234567), puis appuyez sur Entrée.",
@@ -254,7 +256,8 @@
         "ready": "Prêt à échanger",
         "needMore": "Encore {count} points nécessaires",
         "notMemberTitle": "Pas encore membre",
-        "notMemberBody": "Ce client n’a pas rejoint ce commerce. Demandez-lui de scanner le code QR du commerce et de s’inscrire, puis scannez de nouveau son code QR."
+        "notMemberBody": "Ce client n’a pas rejoint ce commerce. Demandez-lui de scanner le code QR du commerce et de s’inscrire, puis scannez de nouveau son code QR.",
+        "nextReward": "Encore {count} points pour obtenir {name}"
       },
       "continuation": {
         "membership": "Adhésion à ce commerce : {status}",
@@ -273,7 +276,24 @@
         "status": {
           "active": "active",
           "none": "inactive"
-        }
+        },
+        "review": "Vérifier l’achat",
+        "previewTitle": "Confirmer cet achat",
+        "previewCustomer": "Client",
+        "previewType": "Type",
+        "previewTypeValue": "Achat",
+        "previewAmount": "Montant",
+        "previewBefore": "Points avant",
+        "previewEarned": "Points gagnés",
+        "previewAfter": "Solde après",
+        "previewStamps": "Tampons",
+        "previewStampsValue": "{before} → {after} sur {total}",
+        "previewRewardsLabel": "Récompenses",
+        "previewRewards": "{count, plural, one {# nouvelle récompense gagnée} other {# nouvelles récompenses gagnées}}",
+        "cancel": "Annuler",
+        "back": "Retour",
+        "serveNext": "Servir le client suivant",
+        "amountInvalid": "Saisissez un montant valide en {currency}, avec les décimales de cette devise."
       },
       "earned": {
         "title": "Récompenses gagnées",

@@ -1408,7 +1408,9 @@
           "callingCode": "Kode telepon negara",
           "phonePlaceholder": "Masukkan nomor telepon pelanggan",
           "finding": "Mencari pelanggan…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Cari negara atau kode telepon",
+          "noCountryMatch": "Tidak ada negara yang cocok dengan pencarian Anda."
         },
         "businessWide": "Akses ke seluruh bisnis",
         "findCustomer": "Cari pelanggan",
@@ -1456,7 +1458,8 @@
           "ready": "Siap ditukarkan",
           "needMore": "Perlu {count} poin lagi",
           "notMemberTitle": "Belum menjadi anggota",
-          "notMemberBody": "Pelanggan ini belum bergabung dengan bisnis ini. Minta pelanggan memindai kode QR bisnis dan bergabung, lalu pindai kembali kode QR pelanggan."
+          "notMemberBody": "Pelanggan ini belum bergabung dengan bisnis ini. Minta pelanggan memindai kode QR bisnis dan bergabung, lalu pindai kembali kode QR pelanggan.",
+          "nextReward": "{count} poin lagi untuk mencapai {name}"
         },
         "earned": {
           "title": "Hadiah yang diperoleh",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "aktif",
             "none": "tidak aktif"
-          }
+          },
+          "review": "Tinjau pembelian",
+          "previewTitle": "Konfirmasi pembelian ini",
+          "previewCustomer": "Pelanggan",
+          "previewType": "Jenis",
+          "previewTypeValue": "Pembelian",
+          "previewAmount": "Jumlah",
+          "previewBefore": "Poin sebelumnya",
+          "previewEarned": "Poin diperoleh",
+          "previewAfter": "Saldo setelahnya",
+          "previewStamps": "Stempel",
+          "previewStampsValue": "{before} → {after} dari {total}",
+          "previewRewardsLabel": "Hadiah",
+          "previewRewards": "{count, plural, other {# hadiah baru diperoleh}}",
+          "cancel": "Batal",
+          "back": "Kembali",
+          "serveNext": "Layani pelanggan berikutnya",
+          "amountInvalid": "Masukkan jumlah yang valid dalam {currency} sesuai desimal mata uang tersebut."
         }
       },
       "redeem": {
