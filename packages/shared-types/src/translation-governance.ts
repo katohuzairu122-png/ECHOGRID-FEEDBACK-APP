@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { cleanReportText } from './quality-report';
 import { BATCH_2_DRAFT_LOCALES, INTENDED_UI_LOCALES, type PriorityLocale } from './locale-registry';
 import { AI_VALIDATION_AREAS, classifyTranslation, isValidAiValidation, type AiValidationRecord, type TranslationClass } from './translation-classification';
 
@@ -94,9 +95,8 @@ export const TRANSLATION_TEXT_MAX = 500;
 export const TRANSLATION_NOTE_MAX = 1000;
 const keyShape = z.string().regex(/^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+){1,8}$/).max(160);
 const REF = /^[A-Za-z0-9._:/#@+-]{4,200}$/;
-// Strip control and bidirectional-override characters, collapse whitespace.
-const BAD = new RegExp('[\\u0000-\\u001F\\u007F\\u200E\\u200F\\u202A-\\u202E\\u2066-\\u2069]', 'g');
-const clean = (s: string): string => s.replace(BAD, ' ').replace(/\s+/g, ' ').trim();
+// One line of text: control and bidirectional-override characters removed (shared cleaner), whitespace collapsed.
+const clean = (s: string): string => cleanReportText(s).replace(/\s+/g, ' ').trim();
 
 export const translationCorrectionCreateSchema = z.object({
   locale: z.enum(BATCH_2_DRAFT_LOCALES),

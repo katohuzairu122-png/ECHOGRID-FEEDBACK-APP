@@ -5,7 +5,7 @@ import type { GovernanceLanguage } from '@/lib/translation-governance-types';
 export function GovernanceTable({ languages }: { languages: readonly GovernanceLanguage[] }) {
   const t = useTranslations('platform.console.translation');
   return (
-    <div className="overflow-x-auto rounded-lg border border-neutral-300 bg-white">
+    <div role="region" aria-label={t('description')} tabIndex={0} className="overflow-x-auto rounded-lg border border-neutral-300 bg-white focus-visible:outline-2 focus-visible:outline-offset-2">
       <table className="w-full min-w-[40rem] text-start text-sm">
         <thead><tr className="border-b border-neutral-300 text-neutral-700">
           <th scope="col" className="p-2 text-start font-medium">{t('colLanguage')}</th><th scope="col" className="p-2 text-start font-medium">{t('colClass')}</th>
