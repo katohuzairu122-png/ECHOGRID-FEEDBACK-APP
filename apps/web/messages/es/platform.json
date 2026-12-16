@@ -415,7 +415,9 @@
       "commercial": "Resumen comercial",
       "enforcement": "Resumen de cumplimiento",
       "communications": "Resumen de comunicaciones",
-      "access": "Resumen de acceso y seguridad"
+      "access": "Resumen de acceso y seguridad",
+      "staff": "Acceso del personal",
+      "configuration": "Configuración en ejecución"
     },
     "status": {
       "available": "Disponible",
@@ -538,6 +540,33 @@
       "staffActions7": "Acciones del personal, 7 días",
       "ownerDesignated": "Propietario de la plataforma designado",
       "ownerNotDesignated": "Sin propietario de plataforma designado"
+    },
+    "staff": {
+      "note": "Cuentas de la plataforma, roles y permisos con nombre. Solo el propietario de la plataforma puede cambiarlos y cada cambio queda auditado.",
+      "role": "Rol",
+      "status": "Estado",
+      "owner": "Propietario de la plataforma",
+      "permissions": "Permisos",
+      "none": "Ninguno",
+      "lastSignIn": "Último inicio de sesión",
+      "never": "Nunca",
+      "deactivated": "Desactivado",
+      "invited": "Invitado"
+    },
+    "config": {
+      "note": "Cada control y quién puede cambiarlo. Todavía no se puede cambiar ningún control en ejecución.",
+      "control": "Control",
+      "class": "Autoridad",
+      "state": "Estado",
+      "runtimeChange": "Cambio en ejecución",
+      "notPermitted": "No permitido",
+      "allowListEmpty": "Ningún control ha sido aprobado para cambiarse en ejecución.",
+      "classReadOnly": "Solo supervisión",
+      "classOwnerApproval": "Aprobación del propietario, mediante despliegue",
+      "classDeployment": "Solo mediante despliegue",
+      "classOperational": "Operativo",
+      "classRestricted": "Restringido",
+      "classProhibited": "Nunca editable"
     }
   }
 }
