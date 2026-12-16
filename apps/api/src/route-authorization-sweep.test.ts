@@ -26,6 +26,7 @@ const PUBLIC_BY_DESIGN: Readonly<Record<string, string>> = {
   'POST /api/v1/auth/password-reset/confirm': 'single-use token',
   'POST /api/v1/auth/email-verification/request': 'public verification request',
   'POST /api/v1/auth/email-verification/confirm': 'single-use token',
+  'POST /api/v1/public-quality-reports': 'QUALITY-01 batch 6 (Owner decision): anonymous product-problem report from a public page; behind its own control (404 while off), a per-source rate limit and a closed body schema; stores no identity, writes only a report row, reads nothing',
   'POST /api/v1/auth/cashier/login': 'cashier credential sign-in',
   'POST /api/v1/auth/cashier/managed-login': 'managed cashier credential sign-in',
   'POST /api/v1/auth/cashier/session': 'cashier session open (credential in the body)',
