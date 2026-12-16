@@ -378,6 +378,30 @@
     "limit": "Vous avez atteint la limite de signalements du jour. Réessayez demain.",
     "invalid": "Vérifiez le type de problème et la description (5 à 2000 caractères), puis réessayez.",
     "unavailable": "Le signalement n’a pas pu être envoyé. Veuillez réessayer.",
-    "characters": "{count} sur {max} caractères"
+    "characters": "{count} sur {max} caractères",
+    "statuses": {
+      "SUBMITTED": "Reçu",
+      "TRIAGED": "Trié",
+      "UNDER_REVIEW": "En cours d’examen",
+      "IN_PROGRESS": "En cours de traitement",
+      "RESOLVED": "Résolu",
+      "VERIFIED": "Vérifié",
+      "CLOSED": "Clos",
+      "DUPLICATE": "Doublon",
+      "REJECTED": "Non retenu",
+      "REOPENED": "Rouvert"
+    },
+    "history": {
+      "title": "Mes signalements",
+      "empty": "Vous n’avez envoyé aucun signalement.",
+      "sent": "Envoyé le {date}",
+      "teamMessage": "Message de l’équipe",
+      "reopen": "Rouvrir",
+      "reopenNote": "Pourquoi le rouvrez-vous ?",
+      "reopenSend": "Rouvrir le signalement",
+      "reopened": "Le signalement a été rouvert.",
+      "reopenFailed": "Le signalement n’a pas pu être rouvert.",
+      "link": "Voir mes signalements"
+    }
   }
 }

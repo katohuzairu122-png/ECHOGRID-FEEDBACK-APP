@@ -99,6 +99,7 @@ export function ReportIssuePanel() {
               </>
             )}
           </form>
+          <Link href={pathname.startsWith('/loyalty') ? '/loyalty/dashboard/reports' : '/dashboard/reports'} className="mt-2 inline-block text-sm font-medium underline">{t('history.link')}</Link>
           {/* Outside the remounted form so the live region persists and the announcement is not lost. */}
           <div aria-live="polite" role="status" className="mt-2 min-h-5 text-sm">{message}</div>
         </section>

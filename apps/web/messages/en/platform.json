@@ -418,7 +418,8 @@
       "access": "Access and security overview",
       "staff": "Staff access",
       "configuration": "Configuration overview",
-      "operations": "Operations overview"
+      "operations": "Operations overview",
+      "quality": "Quality & Feedback"
     },
     "status": {
       "available": "Available",
@@ -582,6 +583,47 @@
       "classOperational": "Operational",
       "classRestricted": "Restricted",
       "classProhibited": "Never editable"
+    },
+    "quality": {
+      "description": "Reports about spelling, translations, display and behaviour. The reporter is never shown.",
+      "filterStatus": "Status",
+      "filterCategory": "Category",
+      "filterLanguage": "Language",
+      "filterAll": "All",
+      "apply": "Filter",
+      "empty": "No reports match.",
+      "colReport": "Reports",
+      "colRole": "Reporter role",
+      "colReceived": "Received",
+      "oldest": "Oldest untriaged report: {date}",
+      "back": "Back to reports",
+      "descriptionLabel": "Report",
+      "pageLabel": "Page",
+      "deviceLabel": "Device",
+      "keyLabel": "Text key",
+      "duplicateOf": "Duplicate of",
+      "historyTitle": "History",
+      "noHistory": "No changes yet.",
+      "internalNote": "Internal note",
+      "publicMessageLabel": "Message to the reporter",
+      "formTitle": "Change status",
+      "formTo": "New status",
+      "formNote": "Internal note (never shown to the reporter)",
+      "formPublicMessage": "Message to the reporter (optional)",
+      "formDuplicateOf": "ID of the original report",
+      "formSubmit": "Save change",
+      "saved": "Status updated.",
+      "errIllegal": "That change is not allowed from the current status.",
+      "errVerifier": "Someone other than the person who resolved it must verify it.",
+      "errInvalid": "Check the fields and try again.",
+      "errConflict": "An identical open report already exists.",
+      "errUnavailable": "The change could not be saved.",
+      "roles": {
+        "customer": "Customer",
+        "business_staff": "Business staff",
+        "cashier": "Cashier",
+        "platform_staff": "Platform staff"
+      }
     }
   }
 }

@@ -418,7 +418,8 @@
       "access": "Resumen de acceso y seguridad",
       "staff": "Acceso del personal",
       "configuration": "Resumen de configuración",
-      "operations": "Resumen de operaciones"
+      "operations": "Resumen de operaciones",
+      "quality": "Calidad y comentarios"
     },
     "status": {
       "available": "Disponible",
@@ -582,6 +583,47 @@
       "classOperational": "Operativo",
       "classRestricted": "Restringido",
       "classProhibited": "Nunca editable"
+    },
+    "quality": {
+      "description": "Informes sobre ortografía, traducciones, visualización y comportamiento. Nunca se muestra quién informa.",
+      "filterStatus": "Estado",
+      "filterCategory": "Categoría",
+      "filterLanguage": "Idioma",
+      "filterAll": "Todos",
+      "apply": "Filtrar",
+      "empty": "Ningún informe coincide.",
+      "colReport": "Informes",
+      "colRole": "Rol de quien informa",
+      "colReceived": "Recibido",
+      "oldest": "Informe más antiguo sin clasificar: {date}",
+      "back": "Volver a los informes",
+      "descriptionLabel": "Informe",
+      "pageLabel": "Página",
+      "deviceLabel": "Dispositivo",
+      "keyLabel": "Clave del texto",
+      "duplicateOf": "Duplicado de",
+      "historyTitle": "Historial",
+      "noHistory": "Aún no hay cambios.",
+      "internalNote": "Nota interna",
+      "publicMessageLabel": "Mensaje para quien informa",
+      "formTitle": "Cambiar el estado",
+      "formTo": "Nuevo estado",
+      "formNote": "Nota interna (nunca se muestra a quien informa)",
+      "formPublicMessage": "Mensaje para quien informa (opcional)",
+      "formDuplicateOf": "ID del informe original",
+      "formSubmit": "Guardar el cambio",
+      "saved": "Estado actualizado.",
+      "errIllegal": "Ese cambio no está permitido desde el estado actual.",
+      "errVerifier": "Debe verificarlo alguien distinto de quien lo resolvió.",
+      "errInvalid": "Revisa los campos e inténtalo de nuevo.",
+      "errConflict": "Ya existe un informe abierto idéntico.",
+      "errUnavailable": "No se pudo guardar el cambio.",
+      "roles": {
+        "customer": "Cliente",
+        "business_staff": "Personal del negocio",
+        "cashier": "Cajero",
+        "platform_staff": "Personal de la plataforma"
+      }
     }
   }
 }
