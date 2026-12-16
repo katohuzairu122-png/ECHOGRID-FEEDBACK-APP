@@ -1971,5 +1971,21 @@
   "platform.console.overview.audit7": "审计事件，7 天",
   "platform.console.overview.staffActions7": "员工操作，7 天",
   "platform.console.overview.ownerDesignated": "已指定平台所有者",
-  "platform.console.overview.ownerNotDesignated": "未指定平台所有者"
+  "platform.console.overview.ownerNotDesignated": "未指定平台所有者",
+  "platform.console.workspaces.operations": "运行概览",
+  "platform.console.workspaces.configuration": "配置概览",
+  "platform.console.overview.environment": "环境",
+  "platform.console.overview.release": "发布版本",
+  "platform.console.overview.releaseUnknown": "未报告",
+  "platform.console.overview.database": "数据库",
+  "platform.console.overview.reachable": "可访问",
+  "platform.console.overview.alertDelivery": "告警投递",
+  "platform.console.overview.configured": "已配置",
+  "platform.console.overview.notConfigured": "未配置",
+  "platform.console.overview.jobs": "后台任务",
+  "platform.console.overview.mediaFailed7": "媒体任务失败，7 天",
+  "platform.console.overview.mediaStalled": "媒体任务停滞",
+  "platform.console.overview.deliveriesFailed24": "通知投递失败，24 小时",
+  "platform.console.overview.controlsNote": "开关仅通过受管控的部署变更。不提供运行时更改。",
+  "platform.console.overview.noControls": "未配置任何功能开关。"
 }

@@ -1971,5 +1971,21 @@
   "platform.console.overview.audit7": "Audit-Ereignisse, 7 Tage",
   "platform.console.overview.staffActions7": "Mitarbeiteraktionen, 7 Tage",
   "platform.console.overview.ownerDesignated": "Plattformeigentümer benannt",
-  "platform.console.overview.ownerNotDesignated": "Kein Plattformeigentümer benannt"
+  "platform.console.overview.ownerNotDesignated": "Kein Plattformeigentümer benannt",
+  "platform.console.workspaces.operations": "Betriebsübersicht",
+  "platform.console.workspaces.configuration": "Konfigurationsübersicht",
+  "platform.console.overview.environment": "Umgebung",
+  "platform.console.overview.release": "Release",
+  "platform.console.overview.releaseUnknown": "Nicht gemeldet",
+  "platform.console.overview.database": "Datenbank",
+  "platform.console.overview.reachable": "Erreichbar",
+  "platform.console.overview.alertDelivery": "Alarmzustellung",
+  "platform.console.overview.configured": "Konfiguriert",
+  "platform.console.overview.notConfigured": "Nicht konfiguriert",
+  "platform.console.overview.jobs": "Hintergrundaufgaben",
+  "platform.console.overview.mediaFailed7": "Fehlgeschlagene Medienjobs, 7 Tage",
+  "platform.console.overview.mediaStalled": "Hängende Medienjobs",
+  "platform.console.overview.deliveriesFailed24": "Fehlgeschlagene Benachrichtigungen, 24 Stunden",
+  "platform.console.overview.controlsNote": "Steuerungen ändern sich nur durch kontrollierte Deployments. Änderungen zur Laufzeit sind nicht verfügbar.",
+  "platform.console.overview.noControls": "Keine Funktionssteuerungen konfiguriert."
 }

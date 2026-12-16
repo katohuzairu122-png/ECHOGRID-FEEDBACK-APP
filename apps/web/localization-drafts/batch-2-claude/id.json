@@ -1971,5 +1971,21 @@
   "platform.console.overview.audit7": "Peristiwa audit, 7 hari",
   "platform.console.overview.staffActions7": "Tindakan staf, 7 hari",
   "platform.console.overview.ownerDesignated": "Pemilik platform ditetapkan",
-  "platform.console.overview.ownerNotDesignated": "Tidak ada pemilik platform ditetapkan"
+  "platform.console.overview.ownerNotDesignated": "Tidak ada pemilik platform ditetapkan",
+  "platform.console.workspaces.operations": "Ikhtisar operasi",
+  "platform.console.workspaces.configuration": "Ikhtisar konfigurasi",
+  "platform.console.overview.environment": "Lingkungan",
+  "platform.console.overview.release": "Rilis",
+  "platform.console.overview.releaseUnknown": "Tidak dilaporkan",
+  "platform.console.overview.database": "Basis data",
+  "platform.console.overview.reachable": "Dapat dijangkau",
+  "platform.console.overview.alertDelivery": "Pengiriman peringatan",
+  "platform.console.overview.configured": "Dikonfigurasi",
+  "platform.console.overview.notConfigured": "Belum dikonfigurasi",
+  "platform.console.overview.jobs": "Tugas latar belakang",
+  "platform.console.overview.mediaFailed7": "Tugas media gagal, 7 hari",
+  "platform.console.overview.mediaStalled": "Tugas media macet",
+  "platform.console.overview.deliveriesFailed24": "Pengiriman notifikasi gagal, 24 jam",
+  "platform.console.overview.controlsNote": "Kontrol hanya berubah melalui deployment terkelola. Perubahan saat runtime tidak tersedia.",
+  "platform.console.overview.noControls": "Tidak ada kontrol fitur yang dikonfigurasi."
 }
