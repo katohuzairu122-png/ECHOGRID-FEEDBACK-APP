@@ -12,6 +12,8 @@ import {platformBusinessRoutes} from '../src/platform/business-directory.routes'
 import {platformCustomerRoutes} from '../src/platform/customer-directory.routes';
 import {platformCommandCentreRoutes} from '../src/platform/command-centre.routes';
 import {platformDepartmentOverviewRoutes} from '../src/platform/department-overviews.routes';
+import {platformStaffAccessRoutes} from '../src/platform/staff-access.routes';
+import {platformConfigGovernanceRoutes} from '../src/platform/config-governance.routes';
 import type {Bindings} from '../src/config/env';
 const url=process.env.DATABASE_URL??'';
 const proof=process.env.PCC_BROWSER_FIXTURE_KEY;
@@ -41,6 +43,8 @@ app.route('/api/v1/platform/businesses',platformBusinessRoutes);
 app.route('/api/v1/platform/customers',platformCustomerRoutes);
 app.route('/api/v1/platform/command-centre',platformCommandCentreRoutes);
 app.route('/api/v1/platform/command-centre',platformDepartmentOverviewRoutes);
+app.route('/api/v1/platform/staff',platformStaffAccessRoutes);
+app.route('/api/v1/platform/configuration',platformConfigGovernanceRoutes);
 app.onError(errorHandler);
 const rate={async limit(){return {success:true};}};
 const env={ENVIRONMENT:'development',HYPERDRIVE:{connectionString:url},JWT_ACCESS_SECRET:staffSecret,GOV_ENG_SUPPORT_SYNTHETIC_ENABLED:'false',NETWORK_FEED_ENABLED:'false',TENTASHIP_BADGES_ENABLED:'false',TENTASHIP_SHUFFLE_ENABLED:'false',TENTASHIP_DROPS_ENABLED:'false',AUTH_RATE_LIMITER:rate,API_RATE_LIMITER:rate} as unknown as Bindings;
