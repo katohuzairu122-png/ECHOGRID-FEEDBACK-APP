@@ -9,7 +9,10 @@ import ar from '../../../../../../messages/ar/loyalty.json';
 import { PeopleView } from './people-view';
 import { NotificationsView } from './notifications/notifications-view';
 import { JourneysView } from './journeys/journeys-view';
-import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton } from './social-forms';
+import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton, ComposeForm } from './social-forms';
+import { fireEvent, render } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import bcEn from '../../../../../../messages/en/businessCommunity.json';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/lib/actions/community-social', async () => {
@@ -21,6 +24,22 @@ vi.mock('@/lib/actions/community-social', async () => {
 });
 const ID = '11111111-1111-4111-8111-111111111111';
 const NONE: { status: 'ready'; data: { items: never[]; nextCursor: null } } = { status: 'ready', data: { items: [], nextCursor: null } };
+
+describe('Customer composer language (PCC-OD-03 D-4)', () => {
+  it('starts in the given language, lets the author pick any content language, and sets the text direction from the choice', () => {
+    render(<NextIntlClientProvider locale="en" messages={{ loyalty: en, businessCommunity: bcEn }}><ComposeForm locale="es" displayName="Sam" /></NextIntlClientProvider>);
+    const select = screen.getByLabelText('Language of the post') as HTMLSelectElement;
+    expect(select.value).toBe('es');
+    expect([...select.options].map((o) => o.value)).toEqual(['en', 'fr', 'es', 'ar']);
+    const body = document.getElementById('cp-body') as HTMLTextAreaElement;
+    expect(body.getAttribute('dir')).toBe('ltr');
+    fireEvent.change(select, { target: { value: 'ar' } });
+    expect(select.name).toBe('contentLocale');
+    expect(select.value).toBe('ar');
+    expect(body.getAttribute('dir')).toBe('rtl');
+    expect(body.getAttribute('lang')).toBe('ar');
+  });
+});
 
 describe('People', () => {
   it('asks for a profile first and explains what is shown', () => {

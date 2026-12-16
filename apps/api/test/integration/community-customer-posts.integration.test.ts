@@ -77,6 +77,30 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer posts and feed composition 
     await expect(posts.decide(moderator, q3.revision_id, { approve: false, reasonCode: 'nonsense' as never })).rejects.toThrow();
   });
 
+  it('E-5: edits are allowed for 24 hours from the ORIGINAL publication, never move that anchor, and are refused afterwards', async () => {
+    const tag = `T2E-${run}`;
+    const { handle } = await posts.create(c.author, { kind: 'status', body: `e1 ${tag}`, contentLocale: 'en' });
+    await posts.decide(moderator, (await pendingRev(handle)).revision_id, { approve: true });
+    const stamp = async () => (await admin.query('select published_at, created_at from community_customer_posts where handle = $1', [handle])).rows[0] as { published_at: Date; created_at: Date };
+    const first = await stamp();
+    const own = async () => ((await posts.listOwn(c.author)) as Array<{ handle: string; editable_until: Date }>).find((r) => r.handle === handle)!;
+    expect(new Date((await own()).editable_until).getTime()).toBe(new Date(first.published_at).getTime() + 24 * 3600_000);
+    // An edit inside the window works, and approving it does not reset publication time or the window.
+    await posts.edit(c.author, handle, { body: `e2 ${tag}` });
+    await posts.decide(moderator, (await pendingRev(handle)).revision_id, { approve: true });
+    expect(new Date((await stamp()).published_at).getTime()).toBe(new Date(first.published_at).getTime());
+    expect(new Date((await own()).editable_until).getTime()).toBe(new Date(first.published_at).getTime() + 24 * 3600_000);
+    // 25 hours after the original publication the author can no longer edit; content, ownership and revisions stay as they were.
+    await admin.query("update community_customer_posts set published_at = now() - interval '25 hours' where handle = $1", [handle]);
+    await expect(posts.edit(c.author, handle, { body: `e3 ${tag}` })).rejects.toMatchObject({ code: 'EDIT_WINDOW_CLOSED', status: 409 });
+    expect((await mine(c.reader, tag)).map((i) => i.body)).toEqual([`e2 ${tag}`]);
+    const revisions = Number((await admin.query('select count(*)::int as n from community_customer_post_revisions r join community_customer_posts p on p.id = r.post_id where p.handle = $1', [handle])).rows[0].n);
+    expect(revisions).toBe(2);
+    // Just inside the window still works.
+    await admin.query("update community_customer_posts set published_at = now() - interval '23 hours 59 minutes' where handle = $1", [handle]);
+    await expect(posts.edit(c.author, handle, { body: `e4 ${tag}` })).resolves.toMatchObject({ handle });
+  });
+
   it('blocks, suspension, opt-out and deletion remove the post from the feed', async () => {
     const tag = `T3-${run}`;
     const { handle } = await posts.create(c.author, { kind: 'status', body: `bye ${tag}`, contentLocale: 'en' });

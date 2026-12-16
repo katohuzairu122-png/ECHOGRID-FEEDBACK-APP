@@ -13,6 +13,8 @@ type Executor = Pick<Database, 'execute'>;
 const NOT_FOUND = () => new AppError('Not found.', 404, 'COMMUNITY_NOT_FOUND');
 /** Proposed abuse-prevention safety limit (not an Owner-approved allowance): a customer cannot queue unbounded unreviewed posts. */
 export const MAX_PENDING_POSTS_PER_CUSTOMER = 5;
+/** PCC-OD-03 E-5: an author may edit their own post for 24 hours. The window is anchored on the ORIGINAL publication time (creation time while never published) and no edit moves it. */
+export const CUSTOMER_POST_EDIT_WINDOW_HOURS = 24;
 
 /** True when the text holds a C0 control character other than tab, line feed or carriage return (or DEL). Checked by code point, not by a regex. */
 const hasControlCharacter = (v: string): boolean => {
@@ -137,9 +139,11 @@ export class CommunityCustomerPostsService {
     const p = editPostSchema.parse(input);
     const h = handleOf(handle);
     const post = await this.db.execute(sql`
-      select id, state from community_customer_posts where handle = ${h} and author_customer_id = ${customerId}::uuid for update`);
-    const row = post.rows[0] as { id: string; state: string } | undefined;
+      select id, state, (now() > coalesce(published_at, created_at) + make_interval(hours => ${CUSTOMER_POST_EDIT_WINDOW_HOURS})) as window_closed
+        from community_customer_posts where handle = ${h} and author_customer_id = ${customerId}::uuid for update`);
+    const row = post.rows[0] as { id: string; state: string; window_closed: boolean } | undefined;
     if (!row || !['pending', 'published'].includes(row.state)) throw NOT_FOUND();
+    if (row.window_closed) throw new AppError(`A post can be edited for ${CUSTOMER_POST_EDIT_WINDOW_HOURS} hours after it was first published.`, 409, 'EDIT_WINDOW_CLOSED');
     let screening: OfficialScreeningResult | null = null;
     if (this.options.direct) {
       const loc = p.contentLocale ?? String(((await this.db.execute(sql`select content_locale from community_customer_post_revisions where post_id = ${row.id}::uuid order by revision_no desc limit 1`)).rows[0] as { content_locale: string }).content_locale);
@@ -170,6 +174,7 @@ export class CommunityCustomerPostsService {
   async listOwn(customerId: string) {
     const r = await this.db.execute(sql`
       select p.handle, p.kind, p.state, p.business_id, p.created_at,
+             (coalesce(p.published_at, p.created_at) + make_interval(hours => ${CUSTOMER_POST_EDIT_WINDOW_HOURS})) as editable_until,
              (select r.body from community_customer_post_revisions r where r.id = p.live_revision_id) as live_body,
              (select r.body from community_customer_post_revisions r where r.post_id = p.id order by r.revision_no desc limit 1) as latest_body,
              (select r.status from community_customer_post_revisions r where r.post_id = p.id order by r.revision_no desc limit 1) as latest_status,
