@@ -27,6 +27,8 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('tentaship_badge_awards', 'customer_id', 'tentaship_synthetic'), e('shuffle_eligibility_snapshots', 'customer_id', 'tentaship_synthetic', true), e('shuffle_invitations', 'customer_id', 'tentaship_synthetic'),
   e('shuffle_entries', 'customer_id', 'tentaship_synthetic'), e('shuffle_notification_deliveries', 'customer_id', 'tentaship_synthetic', true), e('shuffle_drop_allocations', 'customer_id', 'tentaship_synthetic', true),
   e('drop_reservations', 'customer_id', 'tentaship_synthetic'),
+  // TSH-OD-02 redesigned Shuffle: voluntary location, interests and a 90-day exposure history. The customer can clear all three (DELETE /customer-discovery/preferences) and they cascade with the customer.
+  e('discovery_customer_preferences', 'customer_id', 'relationship_consent'), e('discovery_customer_interests', 'customer_id', 'relationship_consent'), e('discovery_exposures', 'customer_id', 'evidence_reference'),
   e('legal_holds', 'customer_id', 'governance_hold'), e('privacy_requests', 'customer_id', 'governance_hold'), e('privacy_rights_requests', 'customer_id', 'governance_hold'), // LC-01H: the customer's own access/correction/portability/objection/restriction requests; evidence of a rights request, never deleted by the runtime role; treatment stays an Owner/legal decision
   e('customer_deletion_requests', 'customer_id', 'governance_hold'),
   e('notifications', 'customer_id', 'communications_log', true),
