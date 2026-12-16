@@ -201,11 +201,33 @@ describe.skipIf(!databaseUrl)('Core loyalty acceptance (real HTTP and disposable
   it('preserves business and branch boundaries while earning, issuing and redeeming', async () => {
     const lookupPath = '/loyalty/actions/lookup-customer';
     const purchasePath = '/loyalty/actions/lookup-purchase';
-    const lookup = await request<{ lookupToken: string }>(cashier, lookupPath, { phone: verifiedPhone });
+    const lookup = await request<{ lookupToken: string; card?: { displayName: string; currency: string | null; businessName: string | null; points: number } }>(cashier, lookupPath, { phone: verifiedPhone });
     expect(lookup.status).toBe(200);
     const lookupToken = lookup.data?.lookupToken;
     if (!lookupToken) throw new Error('Expected scoped phone lookup token');
-    await expectDenied(() => request(cashier, lookupPath, { phone: outsiderPhone }), 404);
+    // CASHIER-CX-02B: the phone path returns the same business-scoped card as a QR scan.
+    expect(lookup.data?.card).toMatchObject({ currency: expect.stringMatching(/^[A-Z]{3}$/), businessName: expect.any(String) });
+    // CASHIER-CX-02C: the preview writes nothing, is repeatable, and enforces the same branch, session and token binding as the purchase.
+    const previewPath = '/loyalty/actions/purchase-preview';
+    const before = await snapshot();
+    const preview = await request<{ pointsBefore: number; pointsAfter: number; pointsEarned: number }>(cashier, previewPath, { lookupToken, purchaseAmount: 40 });
+    expect(preview.status).toBe(200);
+    expect(preview.data?.pointsEarned).toBe(40);
+    expect((await request(cashier, previewPath, { lookupToken, purchaseAmount: 40 })).status).toBe(200);
+    const after = await snapshot();
+    expect(after.purchases).toHaveLength(before.purchases.length);
+    expect(after.ledger).toHaveLength(before.ledger.length);
+    await expectDenied(() => request(otherOwner, previewPath, { lookupToken, purchaseAmount: 40 }), 404);
+    await expectDenied(() => request(unauthorized, previewPath, { lookupToken, purchaseAmount: 40 }), 403);
+    await expectDenied(() => request(expiredCashier, previewPath, { lookupToken, purchaseAmount: 40 }), 401);
+    await expectDenied(() => request(cashier, previewPath, { lookupToken, purchaseAmount: -1 }), 400);
+    await expectDenied(() => request(cashier, previewPath, { purchaseAmount: 40 }), 400);
+    // CASHIER-CX-02A: a customer registered elsewhere is only ever "not a member here": no token, no name, no card, nothing of the other business.
+    const outsider = await request<{ lookupToken: string | null; displayName: string; membershipStatus: string; actions: string[]; card?: unknown }>(cashier, lookupPath, { phone: outsiderPhone });
+    expect(outsider.status).toBe(200);
+    expect(outsider.data).toMatchObject({ lookupToken: null, displayName: '', membershipStatus: 'none', actions: [] });
+    expect(outsider.data?.card).toBeUndefined();
+    expect(JSON.stringify(outsider.data)).not.toContain(outsiderPhone);
     await expectDenied(() => request({ ...cashier, branchId: branchA2 }, lookupPath, { phone: verifiedPhone }), 403);
     await expectDenied(() => request(unauthorized, lookupPath, { phone: verifiedPhone }), 403);
     await expectDenied(() => request(expiredCashier, lookupPath, { phone: verifiedPhone }), 401);
@@ -330,8 +352,10 @@ describe.skipIf(!databaseUrl)('Core loyalty acceptance (real HTTP and disposable
     expect(found.data?.actions).not.toContain('REDEEM_REWARD');
     expect(found.data?.phoneMasked).not.toContain(unverifiedPhone);
     expect(JSON.stringify(found.data)).not.toContain(unverifiedPhone);
-    // Still scoped to this business's own members: a number that belongs to no member here is a generic miss.
-    await expectDenied(() => request(cashier, '/loyalty/actions/lookup-customer', { phone: outsiderPhone }), 404);
+    // Still scoped to this business's own members: a customer who is not a member here gets the not-a-member outcome, never their data.
+    const outsider = await request<{ lookupToken: string | null }>(cashier, '/loyalty/actions/lookup-customer', { phone: outsiderPhone });
+    expect(outsider.status).toBe(200);
+    expect(outsider.data?.lookupToken).toBeNull();
   });
 
   it('reports a verified member as verified', async () => {

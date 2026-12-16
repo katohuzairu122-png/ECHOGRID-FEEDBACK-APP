@@ -206,7 +206,9 @@
         "callingCode": "Prefijo internacional",
         "international": "+",
         "phonePlaceholder": "Introduce el teléfono del cliente",
-        "finding": "Buscando cliente…"
+        "finding": "Buscando cliente…",
+        "countrySearch": "Buscar país o prefijo",
+        "noCountryMatch": "Ningún país coincide con su búsqueda."
       },
       "scanField": "Buscar cliente: escanear o introducir el teléfono",
       "scanFieldHint": "Use un lector conectado o la cámara, o escriba el teléfono del cliente con el código de país (por ejemplo +15551234567) y pulse Intro.",
@@ -254,7 +256,8 @@
         "ready": "Listo para canjear",
         "needMore": "Faltan {count} puntos",
         "notMemberTitle": "Aún no es miembro",
-        "notMemberBody": "Este cliente no se ha unido a este negocio. Pídale que escanee el código QR del negocio y se una; luego escanee su código QR de nuevo."
+        "notMemberBody": "Este cliente no se ha unido a este negocio. Pídale que escanee el código QR del negocio y se una; luego escanee su código QR de nuevo.",
+        "nextReward": "{count} puntos más para llegar a {name}"
       },
       "continuation": {
         "membership": "Membresía en este negocio: {status}",
@@ -273,7 +276,24 @@
         "status": {
           "active": "activa",
           "none": "inactiva"
-        }
+        },
+        "review": "Revisar la compra",
+        "previewTitle": "Confirmar esta compra",
+        "previewCustomer": "Cliente",
+        "previewType": "Tipo",
+        "previewTypeValue": "Compra",
+        "previewAmount": "Importe",
+        "previewBefore": "Puntos antes",
+        "previewEarned": "Puntos ganados",
+        "previewAfter": "Saldo después",
+        "previewStamps": "Sellos",
+        "previewStampsValue": "{before} → {after} de {total}",
+        "previewRewardsLabel": "Recompensas",
+        "previewRewards": "{count, plural, one {# recompensa nueva ganada} other {# recompensas nuevas ganadas}}",
+        "cancel": "Cancelar",
+        "back": "Atrás",
+        "serveNext": "Atender al siguiente cliente",
+        "amountInvalid": "Introduzca un importe válido en {currency} con los decimales de esa moneda."
       },
       "earned": {
         "title": "Recompensas ganadas",

@@ -50,6 +50,8 @@ export interface CashierSession {
     /** Display names for the cashier app header (it may not call any route beyond its allow-list to learn them). */
     businessName: string | null;
     branchName: string | null;
+    /** CASHIER-CX-02K: the authorized branch's ISO 3166-1 alpha-2 country, the default for the phone country selector. Null when the branch has none. */
+    branchCountryCode: string | null;
     /** CASHIER-AUTH-02C: true only for a managed identity currently assigned two or more branches. Display only; the server decides every switch. */
     canSwitchBranch: boolean;
   };
@@ -628,7 +630,8 @@ export class CashierAuthService {
   private async names(businessId: string, branchId: string | null) {
     const business = await this.repos.businesses.findById(businessId);
     const branch = branchId ? await this.repos.branches.findById(branchId, businessId) : undefined;
-    return { businessName: business?.name ?? null, branchName: branch?.name ?? null };
+    const country = branch?.countryCode?.trim().toUpperCase() ?? '';
+    return { businessName: business?.name ?? null, branchName: branch?.name ?? null, branchCountryCode: /^[A-Z]{2}$/.test(country) ? country : null };
   }
 
   private async issue(

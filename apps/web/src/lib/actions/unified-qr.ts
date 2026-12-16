@@ -13,7 +13,7 @@ import { getActiveBusiness } from '@/lib/business';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { classifyQrFailure, type StaffQrErrorKind } from '@/lib/qr-failure';
 import { classifyCashierInput } from '@/lib/cashier-identifier';
-import { withCallingCode } from '@/lib/cashier/calling-code';
+import { normalizePhone } from '@echo-grid-feedback/shared-types';
 import { isCashierSurface } from '@/lib/cashier/surface';
 
 export type { StaffQrErrorKind };
@@ -34,7 +34,24 @@ export interface StaffCustomerCardDto {
   /** Published visual settings for the scanning business only. No draft, asset references, or QR. */
   design?: CardFaceDesign | null;
   imageSlots?: ('logo' | 'background' | 'product')[];
+  /** CASHIER-CX-02B/G: the scanning business and its currency (ISO 4217), from the server. Amounts are entered and shown in this currency only. */
+  businessName?: string | null;
+  currency?: string | null;
 }
+
+/** CASHIER-CX-02C: what a purchase would do under the real programme rules (read-only; the cashier never decides points). */
+export interface StaffPurchasePreviewDto {
+  currency: string | null;
+  pointsBefore: number;
+  pointsAfter: number;
+  pointsEarned: number;
+  stampsBefore: number | null;
+  stampsAfter: number | null;
+  stampThreshold: number | null;
+  newRewards: number;
+}
+/** A phone lookup result with the same business-scoped card as a QR scan. */
+export type StaffLookup = LookupCustomerResultDto & { card?: StaffCustomerCardDto | null };
 export interface StaffQrResult {
   customerId: string;
   loyaltyAccountId: string | null;
@@ -54,7 +71,10 @@ export interface StaffQrState {
   errorKind?: StaffQrErrorKind;
   result?: StaffQrResult;
   /** Customer identified by phone lookup (D-C2). The lookup token is the only handle: no ids are ever shown. */
-  lookup?: LookupCustomerResultDto;
+  lookup?: StaffLookup;
+  /** CASHIER-CX-02C: the previewed outcome of the amount just entered, shown for CONFIRM or CANCEL. Never a write. */
+  preview?: StaffPurchasePreviewDto;
+  previewAmount?: string;
   businessId?: string;
   branchId?: string | undefined;
   transaction?: LoyaltyTransactionDto;
@@ -123,12 +143,15 @@ export async function resolveStaffQrAction(
     // Resolve it here under the existing cashier boundary, never by rewriting the input during
     // browser submit. Camera input stays raw, and the classifier never rewrites signed tokens.
     const raw = String(form.get('token') ?? '');
-    const prefix = form.get('callingCode');
-    const input = classifyCashierInput(
-      isCashierSurface() && form.get('identifierSource') === 'manual' && typeof prefix === 'string'
-        ? withCallingCode(raw, prefix)
-        : raw,
-    );
+    // CASHIER-CX-02K: the cashier surface joins the typed number with the selected country (ISO alpha-2) through the shared E.164
+    // normalizer. A pasted international number wins over the selection, a trunk zero is dropped, and nothing is guessed. Camera input
+    // and QR tokens are never rewritten: a value the normalizer cannot read as a phone falls through to the unchanged classifier.
+    const iso = form.get('countryIso');
+    const normalized =
+      isCashierSurface() && form.get('identifierSource') === 'manual' && typeof iso === 'string'
+        ? normalizePhone(raw, iso)
+        : null;
+    const input = classifyCashierInput(normalized?.ok ? normalized.e164 : raw);
     if (input.kind === 'invalid') {
       return {
         error:
@@ -205,7 +228,7 @@ export async function staffLookupPurchaseAction(
   };
   try {
     const scope = await businessScope(branchId, businessId);
-    await apiFetch('/loyalty/actions/lookup-purchase', {
+    const done = await apiFetch<{ success: boolean; card?: StaffCustomerCardDto | null }>('/loyalty/actions/lookup-purchase', {
       ...scope,
       method: 'POST',
       body: JSON.stringify({
@@ -214,7 +237,43 @@ export async function staffLookupPurchaseAction(
         idempotencyKey,
       }),
     });
-    return { ...kept, success: true, purchaseCompleted: true, completed: 'rewarded' };
+    // The card is read back from the server after the write. Without it the old balance is never shown as current.
+    const lookup = _prev.lookup && done.card ? { ..._prev.lookup, card: done.card } : _prev.lookup;
+    return { ...kept, ...(lookup ? { lookup } : {}), success: true, purchaseCompleted: true, completed: 'rewarded', ...(done.card ? {} : { refreshRequired: true }) };
+  } catch (err) {
+    return { ...kept, ...failure(err) };
+  }
+}
+
+/** A purchase amount is a plain positive decimal. The business currency's own precision is enforced by the server, never rounded. */
+function previewAmountOf(form: FormData): string {
+  const amount = String(form.get('purchaseAmount') ?? '').trim();
+  if (!/^\d{1,7}(\.\d{1,3})?$/.test(amount) || Number(amount) <= 0) {
+    throw new ApiError('Enter a valid purchase amount.', 422, 'INVALID_PURCHASE_AMOUNT');
+  }
+  return amount;
+}
+
+/** CASHIER-CX-02C: previews a phone-identified purchase. Read-only; the lookup token is re-verified by the API. */
+export async function staffLookupPreviewAction(_prev: StaffQrState, form: FormData): Promise<StaffQrState> {
+  const businessId = String(form.get('businessId') ?? '');
+  const branchId = String(form.get('branchId') ?? '').trim();
+  const kept: StaffQrState = {
+    ...(_prev.lookup ? { lookup: _prev.lookup } : {}),
+    businessId,
+    branchId: branchId || undefined,
+    purchaseRequestKey: _prev.purchaseRequestKey ?? crypto.randomUUID(),
+    purchaseCompleted: Boolean(_prev.purchaseCompleted),
+  };
+  try {
+    const purchaseAmount = previewAmountOf(form);
+    const scope = await businessScope(branchId, businessId);
+    const preview = await apiFetch<StaffPurchasePreviewDto>('/loyalty/actions/purchase-preview', {
+      ...scope,
+      method: 'POST',
+      body: JSON.stringify({ lookupToken: String(form.get('lookupToken') ?? ''), purchaseAmount }),
+    });
+    return { ...kept, preview, previewAmount: purchaseAmount };
   } catch (err) {
     return { ...kept, ...failure(err) };
   }
@@ -249,6 +308,18 @@ export async function staffQrTransactionAction(
     };
     const operation = String(form.get('operation') ?? '');
     if (!result.loyaltyAccountId) throw new ApiError('No eligible loyalty membership.', 403);
+    if (operation === 'preview') {
+      if (!result.actions.includes('VALIDATE_PURCHASE') || !result.actions.includes('GRANT_LOYALTY_PROGRESS')) {
+        throw new ApiError('Purchase validation is not permitted.', 403);
+      }
+      const purchaseAmount = previewAmountOf(form);
+      const preview = await apiFetch<StaffPurchasePreviewDto>('/loyalty/actions/purchase-preview', {
+        ...scope,
+        method: 'POST',
+        body: JSON.stringify({ customerQrToken: token, purchaseAmount }),
+      });
+      return { ...verifiedState, preview, previewAmount: purchaseAmount };
+    }
     if (operation === 'purchase') {
       if (
         !result.actions.includes('VALIDATE_PURCHASE') ||
@@ -315,6 +386,7 @@ export async function staffUnifiedQrAction(
 ): Promise<StaffQrState> {
   if (form.get('operation') === 'resolve') return resolveStaffQrAction(prev, form);
   if (form.get('operation') === 'lookup-purchase') return staffLookupPurchaseAction(prev, form);
+  if (form.get('operation') === 'lookup-preview') return staffLookupPreviewAction(prev, form);
   return staffQrTransactionAction(
     String(form.get('token') ?? ''),
     String(form.get('branchId') ?? ''),
