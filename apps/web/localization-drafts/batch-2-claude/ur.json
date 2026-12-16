@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "گاہک",
   "platform.console.quality.roles.business_staff": "کاروبار کا عملہ",
   "platform.console.quality.roles.cashier": "کیشیئر",
-  "platform.console.quality.roles.platform_staff": "پلیٹ فارم کا عملہ"
+  "platform.console.quality.roles.platform_staff": "پلیٹ فارم کا عملہ",
+  "common.reportIssue.translationKeyLabel": "متن کا شناختی نام (اختیاری)",
+  "common.reportIssue.translationKeyHint": "صرف ان عملے اور جائزہ کاروں کے لیے جنہیں متن کا شناختی نام دیا گیا ہو۔ ورنہ اسے خالی چھوڑ دیں۔",
+  "common.reportIssue.contextVersions": "ایپ ورژن اور زبان ورژن بھی بھیجے جاتے ہیں جب وہ معلوم ہوں۔",
+  "platform.console.quality.revisionLabel": "زبان ورژن",
+  "platform.console.quality.appVersionLabel": "ایپ ورژن"
 }

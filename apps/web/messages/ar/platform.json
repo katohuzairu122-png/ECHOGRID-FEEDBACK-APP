@@ -623,7 +623,9 @@
         "business_staff": "موظف النشاط التجاري",
         "cashier": "أمين الصندوق",
         "platform_staff": "موظف المنصة"
-      }
+      },
+      "revisionLabel": "إصدار اللغة",
+      "appVersionLabel": "إصدار التطبيق"
     }
   }
 }

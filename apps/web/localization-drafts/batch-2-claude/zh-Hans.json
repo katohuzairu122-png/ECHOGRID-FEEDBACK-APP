@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "客户",
   "platform.console.quality.roles.business_staff": "商家员工",
   "platform.console.quality.roles.cashier": "收银员",
-  "platform.console.quality.roles.platform_staff": "平台员工"
+  "platform.console.quality.roles.platform_staff": "平台员工",
+  "common.reportIssue.translationKeyLabel": "文本标识符（可选）",
+  "common.reportIssue.translationKeyHint": "仅供获得文本标识符的员工和审核人员填写。否则请留空。",
+  "common.reportIssue.contextVersions": "若已知，应用版本和语言版本也会一并发送。",
+  "platform.console.quality.revisionLabel": "语言版本",
+  "platform.console.quality.appVersionLabel": "应用版本"
 }

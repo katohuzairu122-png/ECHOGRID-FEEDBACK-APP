@@ -35,6 +35,8 @@ export default async function PlatformQualityDetailPage({ params }: { params: Pr
           <div><dt className="inline text-neutral-700">{t('filterLanguage')}: </dt><dd className="inline" dir="ltr">{r.locale}</dd></div>
           <div><dt className="inline text-neutral-700">{t('deviceLabel')}: </dt><dd className="inline" dir="ltr">{r.deviceCategory}</dd></div>
           {r.translationKey && <div><dt className="inline text-neutral-700">{t('keyLabel')}: </dt><dd className="inline" dir="ltr">{r.translationKey}</dd></div>}
+          {r.catalogueRevision && <div><dt className="inline text-neutral-700">{t('revisionLabel')}: </dt><dd className="inline" dir="ltr">{r.catalogueRevision.slice(0, 19)}</dd></div>}
+          {r.appVersion && <div><dt className="inline text-neutral-700">{t('appVersionLabel')}: </dt><dd className="inline" dir="ltr">{r.appVersion}</dd></div>}
           <div><dt className="inline text-neutral-700">{t('colReceived')}: </dt><dd className="inline">{when(r.createdAt)}</dd></div>
           {r.duplicateOfId && <div><dt className="inline text-neutral-700">{t('duplicateOf')}: </dt><dd className="inline"><Link href={`/platform/quality/${r.duplicateOfId}`} className="underline" dir="ltr">{r.duplicateOfId}</Link></dd></div>}
         </dl>

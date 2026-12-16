@@ -1,0 +1,30 @@
+{
+  "platform.console.quality.revisionLabel": [
+    "भाषा संस्करण",
+    "زبان ورژن",
+    "Bersyon ng wika",
+    "ভাষার সংস্করণ",
+    "Toleo la lugha",
+    "Enkyusa y’olulimi",
+    "Dil sürümü",
+    "Sprachversion",
+    "Versão do idioma",
+    "Версия языка",
+    "Versi bahasa",
+    "语言版本"
+  ],
+  "platform.console.quality.appVersionLabel": [
+    "ऐप संस्करण",
+    "ایپ ورژن",
+    "Bersyon ng app",
+    "অ্যাপের সংস্করণ",
+    "Toleo la programu",
+    "Enkyusa ya app",
+    "Uygulama sürümü",
+    "App-Version",
+    "Versão da aplicação",
+    "Версия приложения",
+    "Versi aplikasi",
+    "应用版本"
+  ]
+}

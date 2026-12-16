@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "ग्राहक",
   "platform.console.quality.roles.business_staff": "व्यवसाय कर्मचारी",
   "platform.console.quality.roles.cashier": "कैशियर",
-  "platform.console.quality.roles.platform_staff": "प्लेटफ़ॉर्म कर्मचारी"
+  "platform.console.quality.roles.platform_staff": "प्लेटफ़ॉर्म कर्मचारी",
+  "common.reportIssue.translationKeyLabel": "टेक्स्ट पहचानकर्ता (वैकल्पिक)",
+  "common.reportIssue.translationKeyHint": "केवल उन कर्मचारियों और समीक्षकों के लिए जिन्हें टेक्स्ट पहचानकर्ता दिया गया है। अन्यथा इसे खाली छोड़ें।",
+  "common.reportIssue.contextVersions": "ऐप संस्करण और भाषा संस्करण भी भेजे जाते हैं, जब वे ज्ञात हों।",
+  "platform.console.quality.revisionLabel": "भाषा संस्करण",
+  "platform.console.quality.appVersionLabel": "ऐप संस्करण"
 }

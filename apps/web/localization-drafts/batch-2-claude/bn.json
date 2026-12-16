@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "গ্রাহক",
   "platform.console.quality.roles.business_staff": "ব্যবসার কর্মী",
   "platform.console.quality.roles.cashier": "ক্যাশিয়ার",
-  "platform.console.quality.roles.platform_staff": "প্ল্যাটফর্ম কর্মী"
+  "platform.console.quality.roles.platform_staff": "প্ল্যাটফর্ম কর্মী",
+  "common.reportIssue.translationKeyLabel": "টেক্সট শনাক্তকারী (ঐচ্ছিক)",
+  "common.reportIssue.translationKeyHint": "শুধু সেইসব কর্মী ও পর্যালোচকের জন্য যাঁদের টেক্সট শনাক্তকারী দেওয়া হয়েছে। অন্যথায় ফাঁকা রাখুন।",
+  "common.reportIssue.contextVersions": "অ্যাপের সংস্করণ ও ভাষার সংস্করণ জানা থাকলে সেগুলোও পাঠানো হয়।",
+  "platform.console.quality.revisionLabel": "ভাষার সংস্করণ",
+  "platform.console.quality.appVersionLabel": "অ্যাপের সংস্করণ"
 }

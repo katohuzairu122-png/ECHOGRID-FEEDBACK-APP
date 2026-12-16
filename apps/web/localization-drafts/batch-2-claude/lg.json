@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Omuguzi",
   "platform.console.quality.roles.business_staff": "Abakozi b’ebyobusuubuzi",
   "platform.console.quality.roles.cashier": "Omusasulwa",
-  "platform.console.quality.roles.platform_staff": "Abakozi ba pulatifomu"
+  "platform.console.quality.roles.platform_staff": "Abakozi ba pulatifomu",
+  "common.reportIssue.translationKeyLabel": "Ekiraga ky’ekiwandiiko (si kya buwaze)",
+  "common.reportIssue.translationKeyHint": "Eri abakozi n’abakebera abaweereddwa ekiraga ky’ekiwandiiko bokka. Bwe kitaba bwe kityo, kireke nga kikalu.",
+  "common.reportIssue.contextVersions": "Enkyusa y’app n’eya olulimi nazo ziweerezebwa bwe zimanyiddwa.",
+  "platform.console.quality.revisionLabel": "Enkyusa y’olulimi",
+  "platform.console.quality.appVersionLabel": "Enkyusa ya app"
 }

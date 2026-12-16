@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Mteja",
   "platform.console.quality.roles.business_staff": "Wafanyakazi wa biashara",
   "platform.console.quality.roles.cashier": "Mhudumu wa malipo",
-  "platform.console.quality.roles.platform_staff": "Wafanyakazi wa jukwaa"
+  "platform.console.quality.roles.platform_staff": "Wafanyakazi wa jukwaa",
+  "common.reportIssue.translationKeyLabel": "Kitambulisho cha maandishi (si lazima)",
+  "common.reportIssue.translationKeyHint": "Kwa wafanyakazi na wakaguzi waliopewa kitambulisho cha maandishi pekee. Vinginevyo acha wazi.",
+  "common.reportIssue.contextVersions": "Toleo la programu na toleo la lugha pia hutumwa vinapojulikana.",
+  "platform.console.quality.revisionLabel": "Toleo la lugha",
+  "platform.console.quality.appVersionLabel": "Toleo la programu"
 }

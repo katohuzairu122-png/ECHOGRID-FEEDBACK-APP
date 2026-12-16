@@ -402,6 +402,9 @@
       "reopened": "The report was reopened.",
       "reopenFailed": "The report could not be reopened.",
       "link": "View my reports"
-    }
+    },
+    "translationKeyLabel": "Text identifier (optional)",
+    "translationKeyHint": "Only for staff and reviewers who were given a text identifier. Leave it empty otherwise.",
+    "contextVersions": "The app version and the language version are also sent when they are known."
   }
 }

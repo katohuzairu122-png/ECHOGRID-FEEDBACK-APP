@@ -623,7 +623,9 @@
         "business_staff": "Personal del negocio",
         "cashier": "Cajero",
         "platform_staff": "Personal de la plataforma"
-      }
+      },
+      "revisionLabel": "Versión del idioma",
+      "appVersionLabel": "Versión de la aplicación"
     }
   }
 }

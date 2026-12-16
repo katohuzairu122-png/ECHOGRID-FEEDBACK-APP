@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Müşteri",
   "platform.console.quality.roles.business_staff": "İşletme personeli",
   "platform.console.quality.roles.cashier": "Kasiyer",
-  "platform.console.quality.roles.platform_staff": "Platform personeli"
+  "platform.console.quality.roles.platform_staff": "Platform personeli",
+  "common.reportIssue.translationKeyLabel": "Metin tanımlayıcısı (isteğe bağlı)",
+  "common.reportIssue.translationKeyHint": "Yalnızca metin tanımlayıcısı verilen personel ve gözden geçirenler içindir. Aksi halde boş bırakın.",
+  "common.reportIssue.contextVersions": "Biliniyorsa uygulama sürümü ve dil sürümü de gönderilir.",
+  "platform.console.quality.revisionLabel": "Dil sürümü",
+  "platform.console.quality.appVersionLabel": "Uygulama sürümü"
 }

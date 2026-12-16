@@ -402,6 +402,9 @@
       "reopened": "Le signalement a été rouvert.",
       "reopenFailed": "Le signalement n’a pas pu être rouvert.",
       "link": "Voir mes signalements"
-    }
+    },
+    "translationKeyLabel": "Identifiant du texte (facultatif)",
+    "translationKeyHint": "Réservé au personnel et aux relecteurs à qui un identifiant de texte a été communiqué. Sinon, laissez vide.",
+    "contextVersions": "La version de l’application et celle de la langue sont aussi envoyées lorsqu’elles sont connues."
   }
 }

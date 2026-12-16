@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Cliente",
   "platform.console.quality.roles.business_staff": "Equipa do negócio",
   "platform.console.quality.roles.cashier": "Caixa",
-  "platform.console.quality.roles.platform_staff": "Equipa da plataforma"
+  "platform.console.quality.roles.platform_staff": "Equipa da plataforma",
+  "common.reportIssue.translationKeyLabel": "Identificador do texto (opcional)",
+  "common.reportIssue.translationKeyHint": "Apenas para a equipa e revisores a quem foi dado um identificador de texto. Caso contrário, deixe vazio.",
+  "common.reportIssue.contextVersions": "A versão da aplicação e a do idioma também são enviadas quando conhecidas.",
+  "platform.console.quality.revisionLabel": "Versão do idioma",
+  "platform.console.quality.appVersionLabel": "Versão da aplicação"
 }

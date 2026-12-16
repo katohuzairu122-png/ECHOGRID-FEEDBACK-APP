@@ -27,6 +27,9 @@ export type QualityReportCategory = (typeof QUALITY_REPORT_CATEGORIES)[number];
 
 /** The category that must go to the confidential path instead of the ordinary queue. */
 export const QUALITY_CONFIDENTIAL_CATEGORY: QualityReportCategory = 'SECURITY_VULNERABILITY';
+
+/** Shape of an application version the panel may send (also the context schema's own rule). */
+export const QUALITY_APP_VERSION_PATTERN = /^[A-Za-z0-9._+-]{1,32}$/;
 /** Categories whose subject is interface text (they may carry a translation key and, from batch 3, enter translation governance). */
 export const QUALITY_TEXT_CATEGORIES: readonly QualityReportCategory[] = ['SPELLING_ERROR', 'WRONG_TRANSLATION', 'UNCLEAR_WORDING'];
 

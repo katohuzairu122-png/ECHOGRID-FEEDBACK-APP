@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Kunde",
   "platform.console.quality.roles.business_staff": "Unternehmensmitarbeiter",
   "platform.console.quality.roles.cashier": "Kassierer",
-  "platform.console.quality.roles.platform_staff": "Plattformmitarbeiter"
+  "platform.console.quality.roles.platform_staff": "Plattformmitarbeiter",
+  "common.reportIssue.translationKeyLabel": "Text-Kennung (optional)",
+  "common.reportIssue.translationKeyHint": "Nur für Mitarbeitende und Prüfende, denen eine Text-Kennung genannt wurde. Sonst leer lassen.",
+  "common.reportIssue.contextVersions": "Die App-Version und die Sprachversion werden ebenfalls gesendet, sofern bekannt.",
+  "platform.console.quality.revisionLabel": "Sprachversion",
+  "platform.console.quality.appVersionLabel": "App-Version"
 }

@@ -623,7 +623,9 @@
         "business_staff": "Personnel de l’entreprise",
         "cashier": "Caissier",
         "platform_staff": "Personnel de la plateforme"
-      }
+      },
+      "revisionLabel": "Version de la langue",
+      "appVersionLabel": "Version de l’application"
     }
   }
 }

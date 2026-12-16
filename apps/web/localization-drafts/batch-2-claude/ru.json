@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Клиент",
   "platform.console.quality.roles.business_staff": "Сотрудник бизнеса",
   "platform.console.quality.roles.cashier": "Кассир",
-  "platform.console.quality.roles.platform_staff": "Сотрудник платформы"
+  "platform.console.quality.roles.platform_staff": "Сотрудник платформы",
+  "common.reportIssue.translationKeyLabel": "Идентификатор текста (необязательно)",
+  "common.reportIssue.translationKeyHint": "Только для сотрудников и проверяющих, которым выдали идентификатор текста. Иначе оставьте поле пустым.",
+  "common.reportIssue.contextVersions": "Версия приложения и версия языка также отправляются, если они известны.",
+  "platform.console.quality.revisionLabel": "Версия языка",
+  "platform.console.quality.appVersionLabel": "Версия приложения"
 }

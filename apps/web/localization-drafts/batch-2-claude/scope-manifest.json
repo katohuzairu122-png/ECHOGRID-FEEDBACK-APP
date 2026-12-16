@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2273,
+  "sourceKeysInNamespaces": 2278,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2205,
+  "inScope": 2210,
   "byBatch": {
-    "b1-shared-ui": 320,
+    "b1-shared-ui": 323,
     "b2-dashboard": 640,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 541,
+    "b5-platform": 543,
     "b6-legal": 197
   },
   "keys": [
@@ -686,6 +686,11 @@
       "batch": "b1-shared-ui"
     },
     {
+      "key": "common.reportIssue.contextVersions",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
       "key": "common.reportIssue.descriptionHint",
       "namespace": "common",
       "batch": "b1-shared-ui"
@@ -832,6 +837,16 @@
     },
     {
       "key": "common.reportIssue.title",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.translationKeyHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.translationKeyLabel",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
@@ -8981,6 +8996,11 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.appVersionLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.apply",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -9137,6 +9157,11 @@
     },
     {
       "key": "platform.console.quality.publicMessageLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.revisionLabel",
       "namespace": "platform",
       "batch": "b5-platform"
     },

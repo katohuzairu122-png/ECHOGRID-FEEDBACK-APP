@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Pelanggan",
   "platform.console.quality.roles.business_staff": "Staf bisnis",
   "platform.console.quality.roles.cashier": "Kasir",
-  "platform.console.quality.roles.platform_staff": "Staf platform"
+  "platform.console.quality.roles.platform_staff": "Staf platform",
+  "common.reportIssue.translationKeyLabel": "Pengenal teks (opsional)",
+  "common.reportIssue.translationKeyHint": "Hanya untuk staf dan peninjau yang diberi pengenal teks. Jika tidak, biarkan kosong.",
+  "common.reportIssue.contextVersions": "Versi aplikasi dan versi bahasa juga dikirim bila diketahui.",
+  "platform.console.quality.revisionLabel": "Versi bahasa",
+  "platform.console.quality.appVersionLabel": "Versi aplikasi"
 }

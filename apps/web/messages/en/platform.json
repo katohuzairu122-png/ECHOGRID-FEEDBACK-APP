@@ -623,7 +623,9 @@
         "business_staff": "Business staff",
         "cashier": "Cashier",
         "platform_staff": "Platform staff"
-      }
+      },
+      "revisionLabel": "Language version",
+      "appVersionLabel": "App version"
     }
   }
 }

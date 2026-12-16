@@ -2203,5 +2203,10 @@
   "platform.console.quality.roles.customer": "Mamimili",
   "platform.console.quality.roles.business_staff": "Staff ng negosyo",
   "platform.console.quality.roles.cashier": "Kahero",
-  "platform.console.quality.roles.platform_staff": "Staff ng platform"
+  "platform.console.quality.roles.platform_staff": "Staff ng platform",
+  "common.reportIssue.translationKeyLabel": "Tagapagkilala ng teksto (opsyonal)",
+  "common.reportIssue.translationKeyHint": "Para lamang sa staff at tagasuri na binigyan ng tagapagkilala ng teksto. Kung wala, iwanang blangko.",
+  "common.reportIssue.contextVersions": "Ipinapadala rin ang bersyon ng app at bersyon ng wika kapag alam ang mga ito.",
+  "platform.console.quality.revisionLabel": "Bersyon ng wika",
+  "platform.console.quality.appVersionLabel": "Bersyon ng app"
 }
