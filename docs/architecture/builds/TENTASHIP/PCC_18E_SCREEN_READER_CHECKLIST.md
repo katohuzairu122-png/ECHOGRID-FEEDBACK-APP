@@ -22,3 +22,14 @@ Pairs to test: NVDA + Firefox (Windows), VoiceOver + Safari (macOS and iOS), Tal
 | 12 | Machine-drafted locales: spot-check message intelligibility | not claimed as human-reviewed translation | NOT RUN | |
 
 Rule: do not record a row as passed without the tester, device, screen reader, browser and date.
+
+## Cross-browser automated run (2026-12-16, local, disposable stack)
+
+Command (from `apps/web`, with `CI=true PCC_BROWSER_TEST_ONLY=true`, the disposable `echogrid_pcc_browser_test` database with migrations through 0176, a 36-character fixture key and `PCC_BROWSERS=chromium,firefox,webkit`): `npx playwright test --config playwright.pcc.config.ts`.
+Browsers: Chromium (pre-installed build), Firefox 1532 and WebKit 2311 builds from Playwright 1.61.1; host Linux (Ubuntu 24.04) in a container. Result: **15 passed, 0 failed** (5 tests x 3 browsers, 7.6 minutes): console overviews with role scoping, every active language (direction, language attribute, no raw keys, RTL fits a phone), WCAG 2.2 AA axe scan in Day and Night with keyboard focus and skip link, responsive 320-1920 px with no horizontal overflow, and the staff directory and configuration catalogue (RTL, phone width, non-admin refused).
+This is automated evidence only. It does not replace rows 1-12 above, which need a human using a real screen reader.
+
+## Screen-reader acceptance: precise remaining requirement
+
+No screen reader (NVDA, JAWS, VoiceOver, TalkBack, Orca) is available or can be operated in this environment, so rows 1-12 remain NOT RUN and nothing is claimed as passed. External requirement: a tester with NVDA + Firefox (Windows), VoiceOver + Safari (macOS/iOS) and TalkBack + Chrome (Android) runs the 12 rows against a deployed or locally served staging build and records tester, device, screen reader, browser and date in the table.
+Not covered by any browser run so far: the business dashboard (Branch Management, cashier rename dialog) and the customer community (My posts edit form); they have unit tests only.
