@@ -1,6 +1,6 @@
 # I18N-GOV-02: AI-assisted translation and community linguistic governance (foundation block)
 
-Status: PARTIAL. Implemented in this block: 02A (classification model and its derivation), 02G (separation test), 02H (amendment of 04C, section 3), 02J (reconciliation, section 4). Designed only, NOT built: 02B record production, 02C, 02D, 02E, 02F, 02I (section 5). No migration, no shared database, no deployment, no activation. No language is classified above its evidence.
+Status: PARTIAL. Update (I18N-GOV-02 blocks B, C, E, F, I): validation intake tooling (02B, no record produced), 02C notice, 02E workflow, 02F workspace and 02I acceptance are implemented, tested locally, not CI verified, not merged, not activated; see `I18N_GOV_02_BLOCKS_B_C_E_F_I.md`. Original foundation text follows. Implemented in this block: 02A (classification model and its derivation), 02G (separation test), 02H (amendment of 04C, section 3), 02J (reconciliation, section 4). Designed only, NOT built: 02B record production, 02C, 02D, 02E, 02F, 02I (section 5). No migration, no shared database, no deployment, no activation. No language is classified above its evidence.
 
 ## 1. 02A classification (code: `packages/shared-types/src/translation-classification.ts`, tests: `apps/web/src/i18n/translation-classification.test.ts`)
 | Class | Evidence required (all bound to the exact catalogue revision hash) |

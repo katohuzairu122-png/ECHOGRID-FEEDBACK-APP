@@ -287,6 +287,9 @@ DECLARE
     ['tentaship_badge_definition_versions', 'INSERT, SELECT, UPDATE'],
     ['tentaship_badge_definitions', 'INSERT, SELECT'],
     ['tentaship_badge_revocations', 'INSERT, SELECT'],
+    ['translation_correction_events', 'INSERT, SELECT'],
+    ['translation_corrections', 'INSERT, SELECT'],
+    ['translation_notice_acknowledgements', 'INSERT, SELECT'],
     ['user_business_roles', 'INSERT, SELECT, UPDATE'],
     ['users', 'INSERT, SELECT, UPDATE'],
     ['visit_sessions', 'INSERT, SELECT, UPDATE']
@@ -316,7 +319,8 @@ DECLARE
     ['loyalty_redemption_schedules', 'configuration, updated_at'],
     ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id'],
     ['platform_staff_invitations', 'accepted_at, accepted_by_user_id, revoke_reason, revoked_at, revoked_by_user_id'],
-    ['quality_reports', 'duplicate_of_id, public_message, status, updated_at']
+    ['quality_reports', 'duplicate_of_id, public_message, status, updated_at'],
+    ['translation_corrections', 'approved_by_user_id, release_reference, status, updated_at']
   ];
   i int;
 BEGIN

@@ -350,6 +350,10 @@ export interface Bindings {
   TENTASHIP_SHUFFLE_DISCOVERY_ENABLED?: string | undefined;
   /** QUALITY-01: platform "Report an issue". Off unless exactly "true"; the Owner activates it. */
   QUALITY_REPORTS_ENABLED?: string | undefined;
+  /** I18N-GOV-02C: the translation acknowledgement notice. Off unless exactly "true"; the Owner approves the wording and activates it. */
+  TRANSLATION_NOTICE_ENABLED?: string | undefined;
+  /** I18N-GOV-02E/02F: translation correction workflow and workspace. Off unless exactly "true"; the Owner activates it. */
+  TRANSLATION_GOVERNANCE_ENABLED?: string | undefined;
   /** CCP-04: loyalty card-design routes. Disabled unless exactly "true" (independent of every other control). Needs migration 0123. Not set in wrangler.toml. */
   CARD_DESIGNS_ENABLED?: string | undefined;
   /** LOYALTY-REDEEM-SCHEDULE-01: the programme redemption calendar. Exact "true" enables. Requires migration 0162. */
