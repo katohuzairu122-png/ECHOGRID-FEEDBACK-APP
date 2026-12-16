@@ -34,6 +34,12 @@ describe('PCC-18D configuration page (read-only)', () => {
     expect(screen.getAllByText('Not permitted')).toHaveLength(2);
     expect(document.querySelectorAll('button, form, input, select')).toHaveLength(0);
   });
+  it('makes the horizontally scrolling table keyboard reachable and named (PCC-18E)', async () => {
+    render(await ConfigurationPage());
+    const region = screen.getByRole('region');
+    expect(region.getAttribute('tabindex')).toBe('0');
+    expect(region.getAttribute('aria-label')).toBeTruthy();
+  });
   it('reports unavailable rather than an empty catalogue when the API refuses', async () => {
     m.fail = true;
     render(await ConfigurationPage());

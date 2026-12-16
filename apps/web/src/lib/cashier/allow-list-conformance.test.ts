@@ -11,6 +11,7 @@ const ALLOWED = new Set([
   'POST /loyalty/actions/resolve-customer',
   'POST /loyalty/actions/lookup-customer',
   'POST /loyalty/actions/lookup-purchase',
+  'POST /loyalty/actions/purchase-preview',
   'POST /loyalty/accounts/:p/purchase',
   'POST /loyalty/accounts/:p/entitlements/:p/redeem',
   'GET /loyalty/redemptions/:p',

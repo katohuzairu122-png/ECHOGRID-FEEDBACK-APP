@@ -187,14 +187,17 @@ describe('StaffQrMenu (cashier Serve customers)', () => {
     expect(await screen.findByText('Amina')).toBeInTheDocument();
     expect(screen.getByText(/\+•••••••4567/)).toBeInTheDocument();
     expect(screen.getByText(/Identified by phone/)).toBeInTheDocument();
-    expect(screen.getByLabelText('Purchase amount')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Confirm verified purchase' })).toBeInTheDocument();
-    // No redemption, no ids, no full number.
+    // CASHIER-CX-02: no amount field until ADD is chosen.
+    expect(screen.queryByLabelText(/Purchase amount/)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    expect(screen.getByLabelText(/Purchase amount/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Review purchase' })).toBeInTheDocument();
+    // No redemption by phone, no ids, no full number.
     expect(screen.queryByText(/Customer’s reward code/)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Redeem' }));
     expect(screen.getByText(/needs the customer’s QR code/)).toBeInTheDocument();
-    const card = screen.getByText('Amina').closest('.rounded-xl') as HTMLElement;
-    expect(card.textContent).not.toContain('5551234567');
-    expect(card.textContent).not.toContain('lookup.token.value');
+    expect(screen.queryByText(/^\+?15551234567$/)).toBeNull();
+    expect(document.body.textContent).not.toContain('lookup.token.value');
   });
 
   it('warns the cashier to confirm the name when the customer’s phone was never verified (and not when it was)', async () => {
@@ -383,7 +386,7 @@ describe('Dedicated counter presentation', () => {
     expect(screen.getByRole('button', { name: /^Redeem$/ })).toBeEnabled();
     expect(serveAction.mock.calls[0]?.[1].get('branchId')).toBe('branch-7');
   });
-  it('does not assume a country; handles international paste, an explicit local prefix, and keyboard-emulated QR', async () => {
+  it('does not assume a country without a branch country; uses an explicit one; keyboard-emulated QR is untouched', async () => {
     const serveAction = vi.fn<typeof staffUnifiedQrAction>().mockResolvedValue({ error: 'Not found', errorKind: 'memberNotFound' });
     const user = userEvent.setup();
     render(<StaffQrMenu presentation="cashier" contexts={[{ branchId: 'branch-7', branchName: 'Harbor' }]} serveAction={serveAction} />);
@@ -395,16 +398,27 @@ describe('Dedicated counter presentation', () => {
     expect(screen.getByRole('button', { name: 'Scan' })).toBeEnabled();
     await user.type(field, '+971555123456{Enter}');
     await screen.findByRole('alert');
-    await user.selectOptions(code, '256');
+    await user.selectOptions(code, 'UG');
     await user.clear(field);
     await user.type(field, '700123456{Enter}');
     await user.clear(field);
     await user.type(field, 'signed.customer.qr{Enter}');
-    expect(serveAction.mock.calls.map(([, form]) => Object.fromEntries(form))).toEqual([
-      { operation: 'resolve', token: '+971555123456', branchId: 'branch-7', callingCode: '', identifierSource: 'manual' },
-      { operation: 'resolve', token: '700123456', branchId: 'branch-7', callingCode: '256', identifierSource: 'manual' },
-      { operation: 'resolve', token: 'signed.customer.qr', branchId: 'branch-7', callingCode: '', identifierSource: 'manual' },
-    ]);
+    const calls = serveAction.mock.calls.map(([, form]) => Object.fromEntries(form));
+    expect(calls.map((c) => [c.token, c.countryIso])).toEqual([['+971555123456', 'AE'], ['700123456', 'UG'], ['signed.customer.qr', 'UG']]);
+  });
+
+  it('defaults the country to the authorized branch (never the language), and a pasted international number switches it', async () => {
+    const serveAction = vi.fn<typeof staffUnifiedQrAction>().mockResolvedValue({ error: 'Not found', errorKind: 'memberNotFound' });
+    const user = userEvent.setup();
+    render(<StaffQrMenu presentation="cashier" branchCountryCode="KW" contexts={[{ branchId: 'branch-7', branchName: 'Harbor' }]} serveAction={serveAction} />);
+    const code = screen.getByRole('combobox', { name: 'Country calling code' });
+    expect(code).toHaveValue('KW');
+    await user.type(screen.getByLabelText(/Find customer/i, { selector: 'input' }), '+256772123456');
+    expect(code).toHaveValue('UG');
+    // Search by dial code narrows the list.
+    await user.type(screen.getByRole('searchbox', { name: 'Search country or dial code' }), '965');
+    expect(within(code).getByRole('option', { name: /Kuwait/ })).toBeInTheDocument();
+    expect(within(code).queryByRole('option', { name: /Germany/ })).toBeNull();
   });
 
   it('releases the live counter camera on Stop and does not submit a synthetic value', async () => {

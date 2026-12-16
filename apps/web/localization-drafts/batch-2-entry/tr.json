@@ -1408,7 +1408,9 @@
           "callingCode": "Ülke telefon kodu",
           "phonePlaceholder": "Müşterinin telefon numarasını girin",
           "finding": "Müşteri aranıyor…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Ülke veya arama kodu ara",
+          "noCountryMatch": "Aramanızla eşleşen ülke yok."
         },
         "businessWide": "İşletme genelinde erişim",
         "findCustomer": "Müşteriyi bul",
@@ -1456,7 +1458,8 @@
           "ready": "Kullanıma hazır",
           "needMore": "{count} puan daha gerekiyor",
           "notMemberTitle": "Henüz üye değil",
-          "notMemberBody": "Bu müşteri işletmeye henüz katılmamış. İşletmenin QR kodunu tarayıp katılmasını isteyin, ardından müşterinin QR kodunu tekrar tarayın."
+          "notMemberBody": "Bu müşteri işletmeye henüz katılmamış. İşletmenin QR kodunu tarayıp katılmasını isteyin, ardından müşterinin QR kodunu tekrar tarayın.",
+          "nextReward": "{name} için {count} puan daha"
         },
         "earned": {
           "title": "Kazanılan ödüller",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "etkin",
             "none": "etkin değil"
-          }
+          },
+          "review": "Alışverişi gözden geçir",
+          "previewTitle": "Bu alışverişi onayla",
+          "previewCustomer": "Müşteri",
+          "previewType": "Tür",
+          "previewTypeValue": "Alışveriş",
+          "previewAmount": "Tutar",
+          "previewBefore": "Önceki puan",
+          "previewEarned": "Kazanılan puan",
+          "previewAfter": "Sonraki bakiye",
+          "previewStamps": "Pullar",
+          "previewStampsValue": "{total} içinde {before} → {after}",
+          "previewRewardsLabel": "Ödüller",
+          "previewRewards": "{count, plural, one {# yeni ödül kazanıldı} other {# yeni ödül kazanıldı}}",
+          "cancel": "İptal",
+          "back": "Geri",
+          "serveNext": "Sıradaki müşteriye hizmet ver",
+          "amountInvalid": "{currency} cinsinden, o para biriminin ondalık basamaklarına uygun geçerli bir tutar girin."
         }
       },
       "redeem": {

@@ -81,11 +81,32 @@ describe('phone lookup (D-C2)', () => {
   it('applies only the explicitly selected cashier prefix from native form data', async () => {
     mocks.cashier.mockReturnValue(true);
     await resolveStaffQrAction({}, form({
-      token: '(202) 555-0100', callingCode: '1', identifierSource: 'manual', branchId: 'branch',
+      token: '(202) 555-0100', countryIso: 'US', identifierSource: 'manual', branchId: 'branch',
     }));
     expect(mocks.api).toHaveBeenCalledWith('/loyalty/actions/lookup-customer', expect.objectContaining({
       body: JSON.stringify({ phone: '+12025550100' }), businessId: 'business', branchId: 'branch',
     }));
+  });
+
+  // CASHIER-CX-02K: the shared E.164 normaliser decides, not the interface language or the customer's nationality.
+  it.each([
+    ['KW', '9876 5432', '+96598765432'],
+    ['UG', '0772 123456', '+256772123456'],
+    ['GB', '07700 900123', '+447700900123'],
+    ['KW', '+256772123456', '+256772123456'], // a pasted international number wins over the selected country
+    ['KW', '00256772123456', '+256772123456'],
+    ['UG', '256772123456', '+256772123456'], // the selected prefix is never doubled
+  ])('normalises %s %j to %s', async (countryIso, typed, e164) => {
+    mocks.cashier.mockReturnValue(true);
+    await resolveStaffQrAction({}, form({ token: typed, countryIso, identifierSource: 'manual', branchId: 'branch' }));
+    expect(mocks.api).toHaveBeenCalledWith('/loyalty/actions/lookup-customer', expect.objectContaining({ body: JSON.stringify({ phone: e164 }) }));
+  });
+
+  it('rejects a number the selected country cannot form, without a request', async () => {
+    mocks.cashier.mockReturnValue(true);
+    const state = await resolveStaffQrAction({}, form({ token: '123', countryIso: 'KW', identifierSource: 'manual' }));
+    expect(state.error).toBeTruthy();
+    expect(mocks.api).not.toHaveBeenCalled();
   });
 
   it.each([[true, 'camera'], [false, 'manual']] as const)(
@@ -93,7 +114,7 @@ describe('phone lookup (D-C2)', () => {
     async (cashier, identifierSource) => {
       mocks.cashier.mockReturnValue(cashier);
       const state = await resolveStaffQrAction({}, form({
-        token: '2025550100', callingCode: '1', identifierSource,
+        token: '2025550100', countryIso: 'US', identifierSource,
       }));
       expect(state.errorKind).toBe('phoneCountryCode');
       expect(mocks.api).not.toHaveBeenCalled();

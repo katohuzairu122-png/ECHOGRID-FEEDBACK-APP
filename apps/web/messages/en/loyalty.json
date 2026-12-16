@@ -206,7 +206,9 @@
         "callingCode": "Country calling code",
         "international": "+",
         "phonePlaceholder": "Enter customer’s phone number",
-        "finding": "Finding customer…"
+        "finding": "Finding customer…",
+        "countrySearch": "Search country or dial code",
+        "noCountryMatch": "No country matches your search."
       },
       "scanField": "Find customer: scan, or enter phone number",
       "scanFieldHint": "Use a connected scanner or the camera, or type the customer’s phone number with country code (for example +15551234567), then press Enter.",
@@ -254,7 +256,8 @@
         "ready": "Ready to redeem",
         "needMore": "{count} more points needed",
         "notMemberTitle": "Not a member yet",
-        "notMemberBody": "This customer has not joined this business. Ask them to scan the business QR code and join, then scan their QR code again."
+        "notMemberBody": "This customer has not joined this business. Ask them to scan the business QR code and join, then scan their QR code again.",
+        "nextReward": "{count} more points to reach {name}"
       },
       "continuation": {
         "membership": "Membership in this business: {status}",
@@ -273,7 +276,24 @@
         "status": {
           "active": "active",
           "none": "not active"
-        }
+        },
+        "review": "Review purchase",
+        "previewTitle": "Confirm this purchase",
+        "previewCustomer": "Customer",
+        "previewType": "Type",
+        "previewTypeValue": "Purchase",
+        "previewAmount": "Amount",
+        "previewBefore": "Points before",
+        "previewEarned": "Points earned",
+        "previewAfter": "Balance after",
+        "previewStamps": "Stamps",
+        "previewStampsValue": "{before} → {after} of {total}",
+        "previewRewardsLabel": "Rewards",
+        "previewRewards": "{count, plural, one {# new reward earned} other {# new rewards earned}}",
+        "cancel": "Cancel",
+        "back": "Back",
+        "serveNext": "Serve next customer",
+        "amountInvalid": "Enter a valid amount in {currency} using that currency’s decimal places."
       },
       "earned": {
         "title": "Earned rewards",

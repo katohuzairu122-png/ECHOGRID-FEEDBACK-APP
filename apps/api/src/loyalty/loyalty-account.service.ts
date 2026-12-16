@@ -18,7 +18,9 @@ import {
   assertMembershipGate,
   evaluateMembershipGate,
 } from '../customer-relationships/membership-gate';
-import { businesses, loyaltyPurchaseEvents, loyaltyTransactions, type LoyaltyPurchaseChannel } from '../db/schema';
+import { businesses, loyaltyAccounts, loyaltyProgramProgress, loyaltyPurchaseEvents, loyaltyTransactions, type LoyaltyPurchaseChannel } from '../db/schema';
+import { listAvailableEntitlements } from './programs/entitlement.service';
+import { stampStateFrom } from '@echo-grid-feedback/shared-types';
 import { and, eq } from 'drizzle-orm';
 
 export interface EnrollInput {
@@ -55,6 +57,51 @@ class PreviewComplete extends Error {
   constructor(readonly result: PurchaseReversalResult) {
     super('preview complete');
   }
+}
+
+export interface RecordPurchaseInput {
+  businessId: string;
+  branchId?: string;
+  accountId: string;
+  /** A decimal number or, for exactness, its decimal text. */
+  purchaseAmount: number | string;
+  idempotencyKey: string;
+  externalReference?: string;
+  channel: LoyaltyPurchaseChannel;
+  staffUserId: string;
+  /** CASHIER-AUTH-02C: for a cashier token, the session binding the request was authorised under (see session-binding.ts). */
+  cashierSession?: CashierSessionBinding;
+}
+
+/** CASHIER-CX-02C: the outcome of a purchase as the real rules would apply it. Numbers only; no ids. */
+export interface PurchasePreview {
+  pointsBefore: number;
+  pointsAfter: number;
+  pointsEarned: number;
+  stampsBefore: number | null;
+  stampsAfter: number | null;
+  stampThreshold: number | null;
+  newRewards: number;
+}
+class PurchasePreviewComplete extends Error {
+  constructor(readonly result: PurchasePreview) {
+    super('purchase preview complete');
+  }
+}
+type PreviewTx = Parameters<Parameters<Database['transaction']>[0]>[0];
+async function readPreviewState(tx: PreviewTx, businessId: string, accountId: string) {
+  const [account] = await tx.select({ points: loyaltyAccounts.points }).from(loyaltyAccounts).where(and(eq(loyaltyAccounts.id, accountId), eq(loyaltyAccounts.businessId, businessId))).limit(1);
+  const earned = await listAvailableEntitlements(tx as never, { businessId, accountId });
+  const resolved = await resolveActiveProgramme(tx, businessId);
+  let stamps: number | null = null;
+  let stampThreshold: number | null = null;
+  if (resolved.kind === 'programme' && resolved.type === 'LP-01') {
+    const [progress] = await tx.select({ counters: loyaltyProgramProgress.counters }).from(loyaltyProgramProgress)
+      .where(and(eq(loyaltyProgramProgress.programId, resolved.programId), eq(loyaltyProgramProgress.loyaltyAccountId, accountId))).limit(1);
+    stamps = stampStateFrom(progress?.counters as Record<string, unknown> | undefined).stamps;
+    stampThreshold = Number(resolved.config.stampThreshold);
+  }
+  return { points: account?.points ?? 0, earnedRewards: earned.length, stamps, stampThreshold };
 }
 
 export class LoyaltyAccountService {
@@ -225,20 +272,39 @@ export class LoyaltyAccountService {
 
   /** Staff-recorded qualifying purchase. Split 03 gives the purchase its
    * own durable idempotent evidence row before any loyalty value moves. */
-  async recordPurchase(input: {
-    businessId: string;
-    branchId?: string;
-    accountId: string;
-    /** A decimal number or, for exactness, its decimal text. */
-    purchaseAmount: number | string;
-    idempotencyKey: string;
-    externalReference?: string;
-    channel: LoyaltyPurchaseChannel;
-    staffUserId: string;
-    /** CASHIER-AUTH-02C: for a cashier token, the session binding the request was authorised under (see session-binding.ts). */
-    cashierSession?: CashierSessionBinding;
-  }): Promise<{ account: LoyaltyAccount; inserted: boolean }> {
-    return this.db.transaction(async (tx) => {
+  async recordPurchase(input: RecordPurchaseInput): Promise<{ account: LoyaltyAccount; inserted: boolean }> {
+    return this.db.transaction((tx) => this.recordPurchaseIn(tx, input));
+  }
+
+  /**
+   * CASHIER-CX-02C: what a purchase WOULD do, computed by the real purchase path (same eligibility, amount parsing, programme rules and stamp or
+   * milestone progress) inside a transaction that is always rolled back, so the preview can never differ from the result and nothing is written.
+   */
+  async previewPurchase(input: Omit<RecordPurchaseInput, 'idempotencyKey'>): Promise<PurchasePreview> {
+    try {
+      await this.db.transaction(async (tx) => {
+        const before = await readPreviewState(tx, input.businessId, input.accountId);
+        const { account } = await this.recordPurchaseIn(tx, { ...input, idempotencyKey: `preview-${crypto.randomUUID()}` });
+        const after = await readPreviewState(tx, input.businessId, input.accountId);
+        throw new PurchasePreviewComplete({
+          pointsBefore: before.points,
+          pointsAfter: account.points,
+          pointsEarned: account.points - before.points,
+          stampsBefore: before.stamps,
+          stampsAfter: after.stamps,
+          stampThreshold: after.stampThreshold,
+          newRewards: Math.max(0, after.earnedRewards - before.earnedRewards),
+        });
+      });
+    } catch (error) {
+      if (error instanceof PurchasePreviewComplete) return error.result;
+      throw error;
+    }
+    throw new AppError('Preview did not complete.', 500, 'PREVIEW_FAILED');
+  }
+
+  private async recordPurchaseIn(tx: Parameters<Parameters<Database['transaction']>[0]>[0], input: RecordPurchaseInput): Promise<{ account: LoyaltyAccount; inserted: boolean }> {
+    {
       // Ordering against a concurrent branch switch: the shared session lock is taken BEFORE anything is read or written.
       if (input.cashierSession) await assertCashierSessionBound(tx, input.cashierSession);
       const repos = createRepositories(tx);
@@ -330,7 +396,7 @@ export class LoyaltyAccountService {
         ...(earning.note ? { notes: earning.note } : {}),
       });
       return { account: updated, inserted: true };
-    });
+    }
   }
 
   /**

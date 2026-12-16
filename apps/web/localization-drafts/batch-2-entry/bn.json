@@ -1408,7 +1408,9 @@
           "callingCode": "দেশের ফোন কোড",
           "phonePlaceholder": "গ্রাহকের ফোন নম্বর লিখুন",
           "finding": "গ্রাহককে খোঁজা হচ্ছে…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "দেশ বা ডায়াল কোড খুঁজুন",
+          "noCountryMatch": "আপনার অনুসন্ধানের সাথে কোনো দেশ মেলেনি।"
         },
         "businessWide": "পুরো ব্যবসায় প্রবেশাধিকার",
         "findCustomer": "গ্রাহক খুঁজুন",
@@ -1456,7 +1458,8 @@
           "ready": "রিডিমের জন্য প্রস্তুত",
           "needMore": "আরও {count} পয়েন্ট দরকার",
           "notMemberTitle": "এখনো সদস্য নন",
-          "notMemberBody": "এই গ্রাহক এখনো এই ব্যবসায় যোগ দেননি। তাঁকে ব্যবসার QR কোড স্ক্যান করে যোগ দিতে বলুন, তারপর গ্রাহকের QR কোড আবার স্ক্যান করুন।"
+          "notMemberBody": "এই গ্রাহক এখনো এই ব্যবসায় যোগ দেননি। তাঁকে ব্যবসার QR কোড স্ক্যান করে যোগ দিতে বলুন, তারপর গ্রাহকের QR কোড আবার স্ক্যান করুন।",
+          "nextReward": "{name} পেতে আরও {count} পয়েন্ট"
         },
         "earned": {
           "title": "অর্জিত পুরস্কার",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "সক্রিয়",
             "none": "সক্রিয় নয়"
-          }
+          },
+          "review": "ক্রয় পর্যালোচনা করুন",
+          "previewTitle": "এই ক্রয় নিশ্চিত করুন",
+          "previewCustomer": "গ্রাহক",
+          "previewType": "ধরন",
+          "previewTypeValue": "ক্রয়",
+          "previewAmount": "পরিমাণ",
+          "previewBefore": "আগের পয়েন্ট",
+          "previewEarned": "অর্জিত পয়েন্ট",
+          "previewAfter": "পরের ব্যালেন্স",
+          "previewStamps": "স্ট্যাম্প",
+          "previewStampsValue": "{total}-এর মধ্যে {before} → {after}",
+          "previewRewardsLabel": "পুরস্কার",
+          "previewRewards": "{count, plural, one {# নতুন পুরস্কার অর্জিত} other {# নতুন পুরস্কার অর্জিত}}",
+          "cancel": "বাতিল করুন",
+          "back": "ফিরে যান",
+          "serveNext": "পরবর্তী গ্রাহককে সেবা দিন",
+          "amountInvalid": "{currency}-এ সেই মুদ্রার দশমিক স্থান অনুযায়ী একটি বৈধ পরিমাণ লিখুন।"
         }
       },
       "redeem": {

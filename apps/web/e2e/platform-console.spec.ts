@@ -128,7 +128,8 @@ test('console in every active language: direction, language attribute, translate
 });
 
 // ---- PCC-17C/17D: accessibility (WCAG 2.2 AA via axe-core), keyboard, themes and responsive widths ----
-const PAGES=['/platform',...OVERVIEWS.map(o=>o.href)];
+// PCC-18E: the staff directory (PCC-18C) joins the scanned pages; the configuration page already carries the PCC-18D control catalogue.
+const PAGES=['/platform',...OVERVIEWS.map(o=>o.href),'/platform/staff'];
 const WIDTHS=[320,390,768,1024,1440,1920];
 test('accessibility: WCAG 2.2 AA scan in Day and Night, keyboard focus and skip link, status region',async({browser,request})=>{
  const res=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey},timeout:20000});
@@ -189,6 +190,51 @@ test('responsive: no horizontal overflow or clipped navigation from 320 px to 19
     const menu=await page.getByRole('button',{name:/Admin navigation|More|Menu/i}).first().isVisible().catch(()=>false);
     expect(inline||menu,`${width}px ${href}: navigation reachable`).toBe(true);
    }
+  }finally{await context.close();}
+ }
+});
+
+// ---- PCC-18E: the staff directory and the runtime configuration catalogue render REAL data, in both themes, RTL and at phone width ----
+test('staff directory and configuration catalogue: real rows, no change controls, RTL, phone width, non-admin refused',async({browser,request})=>{
+ const res=await request.get(api+'/__test/identities',{headers:{Authorization:'Bearer '+fixtureKey},timeout:20000});
+ const {tokens}=await res.json() as {tokens:Record<Actor,string>};
+ async function open(actor:Actor,width:number,locale?:string,theme?:'light'|'dark'){
+  const context=await browser.newContext({baseURL:base,serviceWorkers:'block',viewport:{width,height:900},...(theme?{colorScheme:theme}:{})});
+  context.setDefaultTimeout(20000);context.setDefaultNavigationTimeout(60000);
+  await attach(context,tokens[actor]);
+  if(locale)await context.addCookies([{url:base,name:'ff_locale',value:locale,sameSite:'Lax'}]);
+  if(theme)await context.addCookies([{url:base,name:THEME_COOKIE,value:theme,sameSite:'Lax'}]);
+  return {context,page:await context.newPage()};
+ }
+ for(const [locale,width,theme] of [['en',1280,'light'],['en',390,'dark'],['ar',390,'light'],['ur',1280,'dark']] as const){
+  const {context,page}=await open('admin',width,locale,theme);
+  try{
+   await page.goto('/platform/staff',{waitUntil:'domcontentloaded'});
+   await expect(page.locator('h1')).toHaveCount(1);
+   // The synthetic accounts that hold a platform role are listed (the no-role account is not staff); the API answered, so no "unavailable" state.
+   await expect(page.getByTestId('staff-unavailable')).toHaveCount(0);
+   expect(await page.getByTestId('staff-card').count(),'support, billing and admin accounts are listed (earlier runs on the same disposable database add more)').toBeGreaterThanOrEqual(3);
+   // Headings are ordered h1 > h2 and the page offers no control that changes access.
+   expect(await page.locator('main h3').count()).toBe(0);
+   expect(await page.locator('main form, main button[type=submit], main select').count()).toBe(0);
+   await noHorizontalOverflow(page);
+   await page.goto('/platform/configuration',{waitUntil:'domcontentloaded'});
+   await expect(page.getByTestId('configuration-unavailable')).toHaveCount(0);
+   expect(await page.getByTestId('control-row').count()).toBeGreaterThanOrEqual(60);
+   await expect(page.getByTestId('allow-list-empty')).toBeVisible();
+   // The catalogue never offers a runtime change while the allow-list is empty.
+   expect(await page.locator('[data-testid=configuration] button, [data-testid=configuration] input, [data-testid=configuration] select').count()).toBe(0);
+   await noHorizontalOverflow(page);
+   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+   expect(result.violations.map(v=>v.id+': '+v.nodes.slice(0,3).map(n=>n.target.join(' ')+' '+(n.any[0]?.message??'')).join(' | ')),`axe ${locale} ${width} ${theme}`).toEqual([]);
+  }finally{await context.close();}
+ }
+ // Non-admin staff are refused by the server: the pages show the unavailable state, never data.
+ for(const actor of ['support','billing'] as const){
+  const {context,page}=await open(actor,1280);
+  try{
+   await page.goto('/platform/staff',{waitUntil:'domcontentloaded'});
+   await expect(page.getByTestId('staff-card')).toHaveCount(0);
   }finally{await context.close();}
  }
 });

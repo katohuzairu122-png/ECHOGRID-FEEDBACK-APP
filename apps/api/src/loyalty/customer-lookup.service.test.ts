@@ -160,10 +160,9 @@ describe('CustomerLookupService.lookup', () => {
     expect(plain.audit[0]!.metadata).not.toHaveProperty('client');
   });
 
-  it('gives an identical response for an unknown number, a non-member, a suspended customer and a member without an account', async () => {
+  it('gives an identical response for an unknown number, a suspended customer and a member without an account', async () => {
     const cases = [
       build({ customer: null }), // unknown number
-      build({ membership: null }), // customer exists but is not a member of this business
       build({ customer: { status: 'suspended' } }),
       build({ account: null }), // membership row but no loyalty account
     ];
@@ -186,10 +185,14 @@ describe('CustomerLookupService.lookup', () => {
     expect(audit[0]).toMatchObject({ action: LOOKUP_AUDIT_HIT });
   });
 
-  it('keeps the lookup business-scoped: an unverified customer who is not a member of this business is still a miss', async () => {
-    const { service } = build({ customer: { phoneVerifiedAt: null }, membership: null });
-    const err = await failure(service.lookup(args));
-    expect(err.code).toBe('MEMBER_NOT_FOUND');
+  it('CX-02A: a registered customer who has not joined this business gets the not-a-member outcome: no token, no name, counted as a miss', async () => {
+    const { service, audit } = build({ customer: { phoneVerifiedAt: null }, membership: null });
+    const result = await service.lookup(args);
+    expect(result).toMatchObject({ lookupToken: null, displayName: '', membershipStatus: 'none', actions: [], phoneMasked: '+•••••••4567' });
+    expect(audit).toHaveLength(1);
+    expect(audit[0]).toMatchObject({ action: LOOKUP_AUDIT_MISS });
+    expect(audit[0]!.metadata).toMatchObject({ nonMember: true });
+    expect(JSON.stringify(audit[0])).not.toContain(PHONE);
   });
 
   it('reports a verified member as verified', async () => {
@@ -234,10 +237,10 @@ describe('CustomerLookupService.lookup', () => {
     });
   });
 
-  it('treats a member of a different business as a miss', async () => {
+  it('a member of a different business is only ever shown as not-a-member here: never their other-business data', async () => {
     const { service } = build();
-    const err = await failure(service.lookup({ ...args, businessId: OTHER_BUSINESS }));
-    expect(err.code).toBe('MEMBER_NOT_FOUND');
+    const result = await service.lookup({ ...args, businessId: OTHER_BUSINESS });
+    expect(result).toMatchObject({ lookupToken: null, displayName: '', membershipStatus: 'none', actions: [] });
   });
 
   it('throttles after too many misses and does not touch the customer table while throttled', async () => {

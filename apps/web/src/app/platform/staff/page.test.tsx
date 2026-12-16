@@ -35,6 +35,12 @@ describe('PCC-18C staff access page (read-only)', () => {
     expect(screen.getByText(/platform:moderation/)).toBeTruthy();
     expect(document.querySelectorAll('button, form, input, select')).toHaveLength(0);
   });
+  it('keeps a valid heading order (h1 page title, h2 per person) and an accessible list name (PCC-18E)', async () => {
+    render(await StaffAccessPage());
+    expect(screen.getAllByRole('heading').map((h) => h.tagName)).toEqual(['H1', 'H2', 'H2']);
+    expect(screen.getByRole('list').getAttribute('aria-label')).toBe(platform.console.workspaces.staff);
+    expect(screen.getByText('platform:moderation').getAttribute('dir')).toBe('ltr');
+  });
   it('says the list is unavailable instead of an empty directory when the API refuses', async () => {
     m.fail = true;
     render(await StaffAccessPage());
