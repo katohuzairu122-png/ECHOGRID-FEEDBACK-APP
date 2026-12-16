@@ -23,6 +23,8 @@ export function CustomerCard({
   const t = useTranslations('loyalty.staff.serve.card');
   const format = useFormatter();
   const programme = useTranslations('loyalty.customer.businessDashboard.programme');
+  // CASHIER-CX-02B: progress toward the nearest reward the balance does not yet cover.
+  const next = card.rewards.filter((reward) => !reward.enoughPoints).sort((a, b) => a.pointsNeeded - b.pointsNeeded)[0];
   const images = useCashierCardImages(cashierPresentation ? card.imageSlots : undefined, mediaScope);
   if (cashierPresentation) {
     const face = card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') };
@@ -38,8 +40,10 @@ export function CustomerCard({
           labels={{ count: '', reward: '', state: '', poweredBy: programme('poweredBy') }}
           details={
             <div className="space-y-3">
+              {card.businessName ? <p className="text-sm font-medium"><bdi>{card.businessName}</bdi></p> : null}
               <p className="break-words text-xl font-semibold"><bdi>{card.displayName}</bdi></p>
               <p><span className="font-semibold" data-testid="card-points">{format.number(card.points)}</span> {t('points')}{card.tier ? <> · <bdi>{card.tier.name}</bdi></> : null}</p>
+              {next ? <p className="text-sm" data-testid="card-next-reward">{t('nextReward', { name: next.name, count: format.number(next.pointsNeeded) })}</p> : null}
               {card.redemptionAvailability ? <RedemptionScheduleNotice availability={card.redemptionAvailability} /> : null}
               <div>
                 <h3 className="text-sm font-semibold">{t('rewardsTitle')}</h3>

@@ -1408,7 +1408,9 @@
           "callingCode": "ملکی فون کوڈ",
           "phonePlaceholder": "گاہک کا فون نمبر درج کریں",
           "finding": "گاہک تلاش کیا جا رہا ہے…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "ملک یا ڈائل کوڈ تلاش کریں",
+          "noCountryMatch": "آپ کی تلاش سے کوئی ملک میل نہیں کھاتا۔"
         },
         "businessWide": "پورے کاروبار تک رسائی",
         "findCustomer": "گاہک تلاش کریں",
@@ -1456,7 +1458,8 @@
           "ready": "استعمال کے لیے تیار",
           "needMore": "مزید {count} پوائنٹس درکار ہیں",
           "notMemberTitle": "ابھی رکن نہیں",
-          "notMemberBody": "یہ گاہک ابھی اس کاروبار میں شامل نہیں ہوا۔ اسے کاروبار کا QR کوڈ اسکین کر کے شامل ہونے کو کہیں، پھر اس کا QR کوڈ دوبارہ اسکین کریں۔"
+          "notMemberBody": "یہ گاہک ابھی اس کاروبار میں شامل نہیں ہوا۔ اسے کاروبار کا QR کوڈ اسکین کر کے شامل ہونے کو کہیں، پھر اس کا QR کوڈ دوبارہ اسکین کریں۔",
+          "nextReward": "{name} تک پہنچنے کے لیے مزید {count} پوائنٹس"
         },
         "earned": {
           "title": "کمائے گئے انعامات",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "فعال",
             "none": "فعال نہیں"
-          }
+          },
+          "review": "خریداری کا جائزہ لیں",
+          "previewTitle": "اس خریداری کی تصدیق کریں",
+          "previewCustomer": "گاہک",
+          "previewType": "قسم",
+          "previewTypeValue": "خریداری",
+          "previewAmount": "رقم",
+          "previewBefore": "پہلے کے پوائنٹس",
+          "previewEarned": "حاصل کردہ پوائنٹس",
+          "previewAfter": "بعد کا بیلنس",
+          "previewStamps": "اسٹیمپ",
+          "previewStampsValue": "{total} میں سے {before} → {after}",
+          "previewRewardsLabel": "انعامات",
+          "previewRewards": "{count, plural, one {# نیا انعام حاصل ہوا} other {# نئے انعامات حاصل ہوئے}}",
+          "cancel": "منسوخ کریں",
+          "back": "واپس",
+          "serveNext": "اگلے گاہک کو سروس دیں",
+          "amountInvalid": "{currency} میں درست رقم درج کریں، اس کرنسی کے اعشاری مقامات کے ساتھ۔"
         }
       },
       "redeem": {

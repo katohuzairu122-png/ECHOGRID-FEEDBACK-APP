@@ -1408,7 +1408,9 @@
           "callingCode": "Código do país",
           "phonePlaceholder": "Digite o telefone do cliente",
           "finding": "Buscando cliente…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Pesquisar país ou indicativo",
+          "noCountryMatch": "Nenhum país corresponde à sua pesquisa."
         },
         "businessWide": "Acesso a toda a empresa",
         "findCustomer": "Buscar cliente",
@@ -1456,7 +1458,8 @@
           "ready": "Disponível para resgate",
           "needMore": "Faltam {count} pontos",
           "notMemberTitle": "Ainda não é membro",
-          "notMemberBody": "Este cliente ainda não aderiu ao programa da empresa. Peça a ele para escanear o código QR da empresa e entrar no programa. Depois escaneie novamente o código do cliente."
+          "notMemberBody": "Este cliente ainda não aderiu ao programa da empresa. Peça a ele para escanear o código QR da empresa e entrar no programa. Depois escaneie novamente o código do cliente.",
+          "nextReward": "Mais {count} pontos para chegar a {name}"
         },
         "earned": {
           "title": "Recompensas conquistadas",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "ativo",
             "none": "inativo"
-          }
+          },
+          "review": "Rever a compra",
+          "previewTitle": "Confirmar esta compra",
+          "previewCustomer": "Cliente",
+          "previewType": "Tipo",
+          "previewTypeValue": "Compra",
+          "previewAmount": "Valor",
+          "previewBefore": "Pontos antes",
+          "previewEarned": "Pontos ganhos",
+          "previewAfter": "Saldo depois",
+          "previewStamps": "Selos",
+          "previewStampsValue": "{before} → {after} de {total}",
+          "previewRewardsLabel": "Recompensas",
+          "previewRewards": "{count, plural, one {# nova recompensa ganha} many {# de recompensas ganhas} other {# novas recompensas ganhas}}",
+          "cancel": "Cancelar",
+          "back": "Voltar",
+          "serveNext": "Atender o próximo cliente",
+          "amountInvalid": "Insira um valor válido em {currency} com as casas decimais dessa moeda."
         }
       },
       "redeem": {

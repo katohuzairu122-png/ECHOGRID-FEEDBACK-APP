@@ -1408,7 +1408,9 @@
           "callingCode": "Телефонный код страны",
           "phonePlaceholder": "Введите номер телефона клиента",
           "finding": "Ищем клиента…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Поиск страны или кода набора",
+          "noCountryMatch": "Нет стран, соответствующих запросу."
         },
         "businessWide": "Доступ ко всей компании",
         "findCustomer": "Найти клиента",
@@ -1456,7 +1458,8 @@
           "ready": "Готово к погашению",
           "needMore": "Не хватает баллов: {count}",
           "notMemberTitle": "Пока не участник",
-          "notMemberBody": "Клиент ещё не присоединился к программе компании. Попросите его отсканировать QR-код компании и вступить, затем снова отсканируйте QR-код клиента."
+          "notMemberBody": "Клиент ещё не присоединился к программе компании. Попросите его отсканировать QR-код компании и вступить, затем снова отсканируйте QR-код клиента.",
+          "nextReward": "Ещё {count} баллов до «{name}»"
         },
         "earned": {
           "title": "Заработанные награды",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "активно",
             "none": "неактивно"
-          }
+          },
+          "review": "Проверить покупку",
+          "previewTitle": "Подтвердить эту покупку",
+          "previewCustomer": "Клиент",
+          "previewType": "Тип",
+          "previewTypeValue": "Покупка",
+          "previewAmount": "Сумма",
+          "previewBefore": "Баллов до",
+          "previewEarned": "Начислено баллов",
+          "previewAfter": "Баланс после",
+          "previewStamps": "Штампы",
+          "previewStampsValue": "{before} → {after} из {total}",
+          "previewRewardsLabel": "Награды",
+          "previewRewards": "{count, plural, one {Получена # новая награда} few {Получено # новые награды} many {Получено # новых наград} other {Получено # новой награды}}",
+          "cancel": "Отмена",
+          "back": "Назад",
+          "serveNext": "Обслужить следующего клиента",
+          "amountInvalid": "Введите допустимую сумму в {currency} с десятичными знаками этой валюты."
         }
       },
       "redeem": {

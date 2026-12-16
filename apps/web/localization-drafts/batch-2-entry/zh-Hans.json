@@ -1408,7 +1408,9 @@
           "callingCode": "国家或地区电话区号",
           "phonePlaceholder": "输入顾客的电话号码",
           "finding": "正在查找顾客…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "搜索国家或区号",
+          "noCountryMatch": "没有符合搜索条件的国家。"
         },
         "businessWide": "商家范围内的访问权限",
         "findCustomer": "查找顾客",
@@ -1456,7 +1458,8 @@
           "ready": "可兑换",
           "needMore": "还需 {count} 积分",
           "notMemberTitle": "尚未成为会员",
-          "notMemberBody": "此顾客尚未加入该商家的会员计划。请让顾客扫描商家二维码并加入，然后重新扫描顾客的二维码。"
+          "notMemberBody": "此顾客尚未加入该商家的会员计划。请让顾客扫描商家二维码并加入，然后重新扫描顾客的二维码。",
+          "nextReward": "再获 {count} 积分即可获得 {name}"
         },
         "earned": {
           "title": "已获得的奖励",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "有效",
             "none": "未生效"
-          }
+          },
+          "review": "核对购买",
+          "previewTitle": "确认此购买",
+          "previewCustomer": "顾客",
+          "previewType": "类型",
+          "previewTypeValue": "购买",
+          "previewAmount": "金额",
+          "previewBefore": "此前积分",
+          "previewEarned": "获得积分",
+          "previewAfter": "之后余额",
+          "previewStamps": "印章",
+          "previewStampsValue": "{before} → {after}（共 {total}）",
+          "previewRewardsLabel": "奖励",
+          "previewRewards": "{count, plural, other {获得 # 个新奖励}}",
+          "cancel": "取消",
+          "back": "返回",
+          "serveNext": "服务下一位顾客",
+          "amountInvalid": "请按该币种的小数位数输入有效的 {currency} 金额。"
         }
       },
       "redeem": {

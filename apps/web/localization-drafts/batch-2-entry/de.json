@@ -1408,7 +1408,9 @@
           "callingCode": "Ländervorwahl",
           "phonePlaceholder": "Telefonnummer des Kunden eingeben",
           "finding": "Kunde wird gesucht…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Land oder Vorwahl suchen",
+          "noCountryMatch": "Kein Land passt zu Ihrer Suche."
         },
         "businessWide": "Zugriff auf das gesamte Unternehmen",
         "findCustomer": "Kunden suchen",
@@ -1456,7 +1458,8 @@
           "ready": "Einlösbar",
           "needMore": "Noch {count} Punkte nötig",
           "notMemberTitle": "Noch kein Mitglied",
-          "notMemberBody": "Dieser Kunde ist dem Unternehmen noch nicht beigetreten. Bitte ihn, den QR-Code des Unternehmens zu scannen und beizutreten. Scanne dann seinen QR-Code erneut."
+          "notMemberBody": "Dieser Kunde ist dem Unternehmen noch nicht beigetreten. Bitte ihn, den QR-Code des Unternehmens zu scannen und beizutreten. Scanne dann seinen QR-Code erneut.",
+          "nextReward": "Noch {count} Punkte bis {name}"
         },
         "earned": {
           "title": "Verdiente Prämien",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "aktiv",
             "none": "nicht aktiv"
-          }
+          },
+          "review": "Kauf prüfen",
+          "previewTitle": "Diesen Kauf bestätigen",
+          "previewCustomer": "Kunde",
+          "previewType": "Art",
+          "previewTypeValue": "Kauf",
+          "previewAmount": "Betrag",
+          "previewBefore": "Punkte vorher",
+          "previewEarned": "Verdiente Punkte",
+          "previewAfter": "Kontostand danach",
+          "previewStamps": "Stempel",
+          "previewStampsValue": "{before} → {after} von {total}",
+          "previewRewardsLabel": "Prämien",
+          "previewRewards": "{count, plural, one {# neue Prämie verdient} other {# neue Prämien verdient}}",
+          "cancel": "Abbrechen",
+          "back": "Zurück",
+          "serveNext": "Nächsten Kunden bedienen",
+          "amountInvalid": "Geben Sie einen gültigen Betrag in {currency} mit den Dezimalstellen dieser Währung ein."
         }
       },
       "redeem": {

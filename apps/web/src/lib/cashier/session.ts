@@ -18,6 +18,8 @@ export interface CashierContext {
   businessName: string | null;
   branchId: string | null;
   branchName: string | null;
+  /** CASHIER-CX-02K: the branch's ISO alpha-2 country; the default for the phone country selector. Absent in a context saved before this field. */
+  branchCountryCode?: string | null;
   deviceLabel: string | null;
   /** CASHIER-AUTH-02C: display only (shows the switch control). The server decides every switch. */
   canSwitchBranch: boolean;
@@ -32,6 +34,7 @@ export interface CashierSessionPayload {
     deviceLabel: string | null;
     businessName?: string | null;
     branchName?: string | null;
+    branchCountryCode?: string | null;
     canSwitchBranch?: boolean;
   };
 }
@@ -54,6 +57,7 @@ export async function setCashierSession(payload: CashierSessionPayload): Promise
     businessName: payload.session.businessName ?? null,
     branchId: payload.session.branchId,
     branchName: payload.session.branchName ?? null,
+    branchCountryCode: payload.session.branchCountryCode ?? null,
     deviceLabel: payload.session.deviceLabel,
     canSwitchBranch: payload.session.canSwitchBranch === true,
   };
@@ -91,6 +95,7 @@ export async function getCashierContext(): Promise<CashierContext | null> {
       businessName: str(v.businessName),
       branchId: str(v.branchId),
       branchName: str(v.branchName),
+      branchCountryCode: typeof v.branchCountryCode === 'string' && /^[A-Z]{2}$/.test(v.branchCountryCode) ? v.branchCountryCode : null,
       deviceLabel: str(v.deviceLabel),
       canSwitchBranch: v.canSwitchBranch === true,
     };

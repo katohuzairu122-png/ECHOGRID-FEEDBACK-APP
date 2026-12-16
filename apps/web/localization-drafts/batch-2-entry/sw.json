@@ -1408,7 +1408,9 @@
           "callingCode": "Msimbo wa simu wa nchi",
           "phonePlaceholder": "Andika nambari ya simu ya mteja",
           "finding": "Inatafuta mteja…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "Tafuta nchi au msimbo wa simu",
+          "noCountryMatch": "Hakuna nchi inayolingana na utafutaji wako."
         },
         "businessWide": "Ufikiaji katika biashara nzima",
         "findCustomer": "Tafuta mteja",
@@ -1456,7 +1458,8 @@
           "ready": "Tayari kutumiwa",
           "needMore": "Pointi {count} zaidi zinahitajika",
           "notMemberTitle": "Bado si mwanachama",
-          "notMemberBody": "Mteja huyu bado hajajiunga na biashara hii. Mwombe achanganue msimbo wa QR wa biashara na ajiunge, kisha changanua tena msimbo wake wa QR."
+          "notMemberBody": "Mteja huyu bado hajajiunga na biashara hii. Mwombe achanganue msimbo wa QR wa biashara na ajiunge, kisha changanua tena msimbo wake wa QR.",
+          "nextReward": "Pointi {count} zaidi kufikia {name}"
         },
         "earned": {
           "title": "Zawadi zilizopatikana",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "unatumika",
             "none": "hautumiki"
-          }
+          },
+          "review": "Kagua ununuzi",
+          "previewTitle": "Thibitisha ununuzi huu",
+          "previewCustomer": "Mteja",
+          "previewType": "Aina",
+          "previewTypeValue": "Ununuzi",
+          "previewAmount": "Kiasi",
+          "previewBefore": "Pointi kabla",
+          "previewEarned": "Pointi zilizopatikana",
+          "previewAfter": "Salio baada ya",
+          "previewStamps": "Mihuri",
+          "previewStampsValue": "{before} → {after} kati ya {total}",
+          "previewRewardsLabel": "Zawadi",
+          "previewRewards": "{count, plural, one {Zawadi # mpya imepatikana} other {Zawadi # mpya zimepatikana}}",
+          "cancel": "Ghairi",
+          "back": "Rudi",
+          "serveNext": "Mhudumie mteja anayefuata",
+          "amountInvalid": "Weka kiasi sahihi kwa {currency} kwa tarakimu za desimali za sarafu hiyo."
         }
       },
       "redeem": {

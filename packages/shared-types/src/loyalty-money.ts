@@ -6,8 +6,11 @@
  * decision, REWARD-01 section 8.5). Input with more fractional digits than the currency allows is REJECTED, never silently rounded.
  */
 
-/** Currencies that do not use two fractional digits. Extending this table is an Owner decision. */
-export const CURRENCY_EXPONENTS: Readonly<Record<string, number>> = Object.freeze({ KWD: 3 });
+/**
+ * Currencies that do not use two fractional digits. Extending this table is an Owner decision. CASHIER-CX-02G (Owner directive): KWD 3,
+ * USD 2 (the default) and UGX 0 (ISO 4217, no minor unit). Every other currency keeps two until the Owner extends the list.
+ */
+export const CURRENCY_EXPONENTS: Readonly<Record<string, number>> = Object.freeze({ KWD: 3, UGX: 0 });
 export const DEFAULT_CURRENCY_EXPONENT = 2;
 /** The largest single amount accepted, in whole currency units (unchanged from the existing API limit). */
 export const MAX_MONEY_MAJOR_UNITS = 1_000_000n;

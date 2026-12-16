@@ -1408,7 +1408,9 @@
           "callingCode": "देश का फ़ोन कोड",
           "phonePlaceholder": "ग्राहक का फ़ोन नंबर दर्ज करें",
           "finding": "ग्राहक खोजा जा रहा है…",
-          "international": "+"
+          "international": "+",
+          "countrySearch": "देश या डायल कोड खोजें",
+          "noCountryMatch": "आपकी खोज से कोई देश मेल नहीं खाता।"
         },
         "businessWide": "पूरे व्यवसाय की पहुँच",
         "findCustomer": "ग्राहक खोजें",
@@ -1456,7 +1458,8 @@
           "ready": "रिडीम करने के लिए तैयार",
           "needMore": "{count} और पॉइंट चाहिए",
           "notMemberTitle": "अभी सदस्य नहीं है",
-          "notMemberBody": "यह ग्राहक अभी इस व्यवसाय से नहीं जुड़ा है। उसे व्यवसाय का QR कोड स्कैन करके जुड़ने को कहें, फिर उसका QR कोड दोबारा स्कैन करें।"
+          "notMemberBody": "यह ग्राहक अभी इस व्यवसाय से नहीं जुड़ा है। उसे व्यवसाय का QR कोड स्कैन करके जुड़ने को कहें, फिर उसका QR कोड दोबारा स्कैन करें।",
+          "nextReward": "{name} तक पहुँचने के लिए {count} और अंक"
         },
         "earned": {
           "title": "कमाए गए इनाम",
@@ -1482,7 +1485,24 @@
           "status": {
             "active": "सक्रिय",
             "none": "सक्रिय नहीं"
-          }
+          },
+          "review": "खरीद की समीक्षा करें",
+          "previewTitle": "इस खरीद की पुष्टि करें",
+          "previewCustomer": "ग्राहक",
+          "previewType": "प्रकार",
+          "previewTypeValue": "खरीद",
+          "previewAmount": "राशि",
+          "previewBefore": "पहले के अंक",
+          "previewEarned": "अर्जित अंक",
+          "previewAfter": "बाद की शेष राशि",
+          "previewStamps": "स्टांप",
+          "previewStampsValue": "{total} में से {before} → {after}",
+          "previewRewardsLabel": "पुरस्कार",
+          "previewRewards": "{count, plural, one {# नया पुरस्कार अर्जित} other {# नए पुरस्कार अर्जित}}",
+          "cancel": "रद्द करें",
+          "back": "वापस",
+          "serveNext": "अगले ग्राहक को सेवा दें",
+          "amountInvalid": "{currency} में मान्य राशि दर्ज करें, उस मुद्रा के दशमलव स्थानों के साथ।"
         }
       },
       "redeem": {
