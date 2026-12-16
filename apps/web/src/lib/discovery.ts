@@ -2,8 +2,8 @@ import 'server-only';
 import { ApiError, apiFetch } from './api-client';
 import { customerApiFetch } from './customer-api-client';
 import {
-  parseDiscoveryCategories, parseDiscoveryItems, parseDiscoveryParticipation, parseDiscoveryPreferences,
-  type DiscoveryCategory, type DiscoveryCustomerMode, type DiscoveryItem, type DiscoveryParticipation, type DiscoveryPreferences,
+  parseDiscoveryAnalytics, parseDiscoveryCategories, parseDiscoveryItems, parseDiscoveryParticipation, parseDiscoveryPreferences,
+  type DiscoveryAnalytics, type DiscoveryCategory, type DiscoveryCustomerMode, type DiscoveryItem, type DiscoveryParticipation, type DiscoveryPreferences,
 } from './discovery-view';
 
 export * from './discovery-view';
@@ -45,6 +45,23 @@ export async function getBusinessDiscovery(businessId: string, locale: string): 
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return { state: 'unavailable' };
     if (error instanceof ApiError && error.status === 403) return { state: 'forbidden' };
+    throw error;
+  }
+}
+
+export type BusinessDiscoveryAnalytics = { state: 'ready'; analytics: DiscoveryAnalytics; advancedLocked: boolean } | { state: 'unavailable' };
+
+/** Basic figures are always loaded; the advanced view is requested too and a 403 ENTITLEMENT_REQUIRED simply means it is locked for this plan. */
+export async function getBusinessDiscoveryAnalytics(businessId: string, range: 7 | 30 | 90): Promise<BusinessDiscoveryAnalytics> {
+  try {
+    const basic = await apiFetch<unknown>(`/business-discovery/analytics?range=${range}`, { businessId, cache: 'no-store' });
+    let advanced: unknown = null;
+    let advancedLocked = false;
+    try { advanced = await apiFetch<unknown>(`/business-discovery/analytics/advanced?range=${range}`, { businessId, cache: 'no-store' }); }
+    catch (error) { if (error instanceof ApiError && error.status === 403) advancedLocked = true; else throw error; }
+    return { state: 'ready', analytics: parseDiscoveryAnalytics(basic, advanced), advancedLocked };
+  } catch (error) {
+    if (error instanceof ApiError && (error.status === 403 || error.status === 404)) return { state: 'unavailable' };
     throw error;
   }
 }

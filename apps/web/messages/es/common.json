@@ -323,7 +323,29 @@
       "b2bIntro": "Otros negocios participantes que aceptan asociaciones comerciales.",
       "b2bEmpty": "No hay sugerencias por ahora.",
       "forbiddenTitle": "No tienes acceso",
-      "forbiddenBody": "Pide al propietario del negocio o a un administrador que gestione este ajuste."
+      "forbiddenBody": "Pide al propietario del negocio o a un administrador que gestione este ajuste.",
+      "analytics": {
+        "title": "Resultados del descubrimiento",
+        "intro": "Los totales cuentan personas, nunca nombres. Las cifras de menos de {k} personas se ocultan para proteger la privacidad.",
+        "range": "Período",
+        "days": "Últimos {days} días",
+        "reach": "Personas a las que se mostró tu negocio",
+        "impressions": "Veces que se mostró tu negocio",
+        "opened": "Personas que abrieron tu perfil",
+        "followed": "Personas que siguieron en {days} días",
+        "followRate": "Tasa de seguimiento",
+        "byMode": "Personas alcanzadas por modo",
+        "mode": {
+          "business": "Todos los negocios",
+          "local": "Cerca de mí",
+          "interest": "Mis intereses",
+          "network": "De mi red",
+          "b2b": "Socios comerciales"
+        },
+        "hidden": "Oculto (menos de {k} personas)",
+        "lockedTitle": "Resultados avanzados del descubrimiento",
+        "lockedBody": "Los resultados de aperturas, seguimientos y por modo se incluyen en los planes con analítica avanzada."
+      }
     }
   }
 }

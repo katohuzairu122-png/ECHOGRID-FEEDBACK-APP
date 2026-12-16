@@ -323,7 +323,29 @@
       "b2bIntro": "D’autres entreprises participantes qui acceptent des partenariats.",
       "b2bEmpty": "Aucune suggestion pour le moment.",
       "forbiddenTitle": "Vous n’y avez pas accès",
-      "forbiddenBody": "Demandez au propriétaire de l’entreprise ou à un administrateur de gérer ce réglage."
+      "forbiddenBody": "Demandez au propriétaire de l’entreprise ou à un administrateur de gérer ce réglage.",
+      "analytics": {
+        "title": "Résultats de la découverte",
+        "intro": "Les totaux comptent des personnes, jamais des noms. Les chiffres portant sur moins de {k} personnes sont masqués pour protéger la vie privée.",
+        "range": "Période",
+        "days": "{days} derniers jours",
+        "reach": "Personnes à qui votre entreprise a été montrée",
+        "impressions": "Nombre d’affichages de votre entreprise",
+        "opened": "Personnes ayant ouvert votre profil",
+        "followed": "Personnes ayant suivi dans les {days} jours",
+        "followRate": "Taux de suivi",
+        "byMode": "Personnes touchées par mode",
+        "mode": {
+          "business": "Toutes les entreprises",
+          "local": "Près de moi",
+          "interest": "Mes centres d’intérêt",
+          "network": "De mon réseau",
+          "b2b": "Partenaires commerciaux"
+        },
+        "hidden": "Masqué (moins de {k} personnes)",
+        "lockedTitle": "Résultats de découverte avancés",
+        "lockedBody": "Les résultats d’ouverture, de suivi et par mode sont inclus dans les offres disposant des analyses avancées."
+      }
     }
   }
 }

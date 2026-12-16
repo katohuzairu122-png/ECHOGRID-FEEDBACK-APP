@@ -3,7 +3,8 @@ import { redirect } from 'next/navigation';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { getActiveBusiness } from '@/lib/business';
-import { getBusinessDiscovery } from '@/lib/discovery';
+import { getBusinessDiscovery, getBusinessDiscoveryAnalytics, normalizeAnalyticsRange } from '@/lib/discovery';
+import { AnalyticsPanel } from './analytics-panel';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { managementGate } from '@/lib/workspace-guard';
 import { ParticipationForm } from './participation-form';
@@ -12,7 +13,8 @@ import { ParticipationForm } from './participation-form';
  * Tentaship Shuffle, business side: explicit consent to be suggested to customers, and the B2B discovery list. Participation is free and never affects
  * ranking position. Disabled by default: the API answers a generic 404 until the Owner activates the control.
  */
-export default async function BusinessDiscoveryPage() {
+export default async function BusinessDiscoveryPage({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
+  const range = normalizeAnalyticsRange((await searchParams).range);
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
   const blocked = await managementGate();
@@ -27,6 +29,10 @@ export default async function BusinessDiscoveryPage() {
     return <Card><CardHeader><CardTitle>{data.state === 'forbidden' ? t('forbiddenTitle') : s('unavailableTitle')}</CardTitle><CardDescription>{data.state === 'forbidden' ? t('forbiddenBody') : s('unavailableBody')}</CardDescription></CardHeader></Card>;
   }
   const { participation, b2b } = data;
+  let results = null;
+  if (participation.status === 'participating') {
+    try { results = await getBusinessDiscoveryAnalytics(business.id, range); } catch (error) { rethrowControlFlow(error); }
+  }
   const participating = participation.status === 'participating';
   return (
     <div className="grid min-w-0 gap-6">
@@ -59,6 +65,7 @@ export default async function BusinessDiscoveryPage() {
           <ParticipationForm participating={participating} eligible={participation.eligible} />
         </CardContent>
       </Card>
+      {results?.state === 'ready' ? <AnalyticsPanel analytics={results.analytics} advancedLocked={results.advancedLocked} range={range} /> : null}
       {participating ? (
         <Card>
           <CardHeader><CardTitle>{t('b2bTitle')}</CardTitle><CardDescription>{t('b2bIntro')}</CardDescription></CardHeader>

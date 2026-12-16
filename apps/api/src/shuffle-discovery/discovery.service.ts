@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
+import { CONVERSION_WINDOW_DAYS, type DiscoveryAnalyticsRange, type RawDiscoveryCounts } from './discovery-analytics';
 import {
   EXPOSURE_RETENTION_DAYS, EXPOSURE_WINDOW_DAYS, rankDiscovery,
   type Candidate, type CustomerSignals, type RankingMode, type ReasonCode,
@@ -213,6 +214,23 @@ export class DiscoveryService {
   async markOpened(customerId: string, exposureId: string): Promise<boolean> {
     const r = await this.db.execute(sql`update discovery_exposures set opened_at = now() where id = ${exposureId}::uuid and customer_id = ${customerId}::uuid and opened_at is null returning id`);
     return rowsOf(r).length > 0;
+  }
+
+  /** R08: raw distinct-customer counts for one business. Aggregates only; suppression is applied by the caller (discovery-analytics.ts). */
+  async analyticsCounts(businessId: string, rangeDays: DiscoveryAnalyticsRange, now: Date): Promise<RawDiscoveryCounts> {
+    const since = new Date(now.getTime() - rangeDays * 86_400_000);
+    const head = rowsOf(await this.db.execute(sql`
+      select count(distinct e.customer_id)::int as reach, count(*)::int as impressions,
+        count(distinct e.customer_id) filter (where e.opened_at is not null)::int as opened,
+        count(distinct e.customer_id) filter (where exists (
+          select 1 from network_follows f where f.customer_id = e.customer_id and f.business_id = e.business_id
+            and f.created_at >= e.shown_at and f.created_at < e.shown_at + make_interval(days => ${CONVERSION_WINDOW_DAYS})))::int as followed
+      from discovery_exposures e where e.business_id = ${businessId}::uuid and e.shown_at >= ${since}`))[0] ?? {};
+    const modes = rowsOf(await this.db.execute(sql`select mode, count(distinct customer_id)::int as n from discovery_exposures
+      where business_id = ${businessId}::uuid and shown_at >= ${since} group by mode`));
+    const byMode: RawDiscoveryCounts['byMode'] = { business: 0, local: 0, interest: 0, network: 0, b2b: 0 };
+    for (const m of modes) { const k = String(m.mode); if (k in byMode) byMode[k as keyof typeof byMode] = Number(m.n); }
+    return { reach: Number(head.reach ?? 0), impressions: Number(head.impressions ?? 0), openedCustomers: Number(head.opened ?? 0), followedCustomers: Number(head.followed ?? 0), byMode };
   }
 
   /** Retention: deletes exposure rows older than the retention window. Returns the number deleted. */

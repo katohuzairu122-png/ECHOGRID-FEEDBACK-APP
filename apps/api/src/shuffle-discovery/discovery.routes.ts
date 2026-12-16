@@ -15,6 +15,9 @@ import { AppError } from '../lib/errors';
 import { shuffleDiscoveryGate } from './discovery-flag';
 import { DiscoveryService, normalizeLocale } from './discovery.service';
 import { MAX_PAGE_SIZE } from './ranking';
+import { normalizeDiscoveryRange, summarizeAdvanced, summarizeBasic } from './discovery-analytics';
+import { requireEntitlement } from '../entitlements/entitlement-enforcement';
+import { resolveMinimumGroupSize } from '../community/community-participation-aggregate';
 
 const CUSTOMER_MODES = ['business', 'local', 'interest', 'network'] as const;
 
@@ -87,6 +90,20 @@ export function createBusinessDiscoveryRoutes() {
   r.get('/b2b', requirePermission('b2b:view'), async (c) => {
     const items = await withService(c, (s) => s.b2bFeed(c.get('businessId'), normalizeLocale(c.req.query('locale')), new Date()));
     return ok(c, { mode: 'b2b', items });
+  });
+  /**
+   * R08 / R07. Basic reach and impressions are part of free participation (no entitlement). The advanced view (opened, follow conversion, per-mode reach)
+   * reuses the existing `analytics_advanced` entitlement; no new price, plan or product exists. Aggregates only, with small-group suppression.
+   */
+  r.get('/analytics', requirePermission('analytics:view'), async (c) => {
+    const range = normalizeDiscoveryRange(c.req.query('range'));
+    const counts = await withService(c, (s) => s.analyticsCounts(c.get('businessId'), range, new Date()));
+    return ok(c, summarizeBasic(counts, range, resolveMinimumGroupSize(c.env.COMMUNITY_AGGREGATE_MIN_GROUP_SIZE)));
+  });
+  r.get('/analytics/advanced', requirePermission('analytics:view'), requireEntitlement('analytics_advanced'), async (c) => {
+    const range = normalizeDiscoveryRange(c.req.query('range'));
+    const counts = await withService(c, (s) => s.analyticsCounts(c.get('businessId'), range, new Date()));
+    return ok(c, summarizeAdvanced(counts, range, resolveMinimumGroupSize(c.env.COMMUNITY_AGGREGATE_MIN_GROUP_SIZE)));
   });
   return r;
 }

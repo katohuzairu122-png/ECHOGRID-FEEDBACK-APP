@@ -64,3 +64,30 @@ export function parseDiscoveryParticipation(raw: unknown): DiscoveryParticipatio
 }
 
 export const normalizeDiscoveryMode = (v: unknown): DiscoveryCustomerMode => ((DISCOVERY_CUSTOMER_MODES as readonly unknown[]).includes(v) ? (v as DiscoveryCustomerMode) : 'business');
+
+/** R08: aggregate figures. A figure is either a shown whole number or suppressed; a malformed figure is treated as suppressed (fail toward privacy). */
+export type DiscoveryFigure = { state: 'shown'; value: number } | { state: 'suppressed' };
+export const DISCOVERY_ANALYTICS_MODES = ['business', 'local', 'interest', 'network', 'b2b'] as const;
+export type DiscoveryAnalytics = {
+  rangeDays: number; minimumGroupSize: number; reach: DiscoveryFigure; impressions: DiscoveryFigure;
+  advanced: null | { opened: DiscoveryFigure; followed: DiscoveryFigure; followRatePercent: DiscoveryFigure; conversionWindowDays: number; byMode: Record<(typeof DISCOVERY_ANALYTICS_MODES)[number], DiscoveryFigure> };
+};
+const figure = (v: unknown): DiscoveryFigure => {
+  const f = v as { state?: unknown; value?: unknown } | null;
+  return f && f.state === 'shown' && typeof f.value === 'number' && Number.isFinite(f.value) && f.value >= 0 ? { state: 'shown', value: f.value } : { state: 'suppressed' };
+};
+export function parseDiscoveryAnalytics(basic: unknown, advanced: unknown | null): DiscoveryAnalytics {
+  const b = basic as Record<string, unknown> | null;
+  if (!b || typeof b.rangeDays !== 'number' || typeof b.minimumGroupSize !== 'number') throw new Error('Invalid analytics');
+  const a = advanced as Record<string, unknown> | null;
+  const modes = (a?.byMode ?? {}) as Record<string, unknown>;
+  return {
+    rangeDays: b.rangeDays, minimumGroupSize: b.minimumGroupSize, reach: figure(b.reach), impressions: figure(b.impressions),
+    advanced: a ? {
+      opened: figure(a.opened), followed: figure(a.followed), followRatePercent: figure(a.followRatePercent),
+      conversionWindowDays: typeof a.conversionWindowDays === 'number' ? a.conversionWindowDays : 7,
+      byMode: Object.fromEntries(DISCOVERY_ANALYTICS_MODES.map((m) => [m, figure(modes[m])])) as Record<(typeof DISCOVERY_ANALYTICS_MODES)[number], DiscoveryFigure>,
+    } : null,
+  };
+}
+export const normalizeAnalyticsRange = (v: unknown): 7 | 30 | 90 => (v === '7' ? 7 : v === '90' ? 90 : 30);

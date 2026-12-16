@@ -36,8 +36,10 @@ app.onError(errorHandler);
 const tag = randomUUID().replace(/-/g, '').slice(0, 8).replace(/[0-9]/g, (d) => 'ghijklmnop'[Number(d)]!);
 
 type Item = { displayName: string; reasons: string[]; exposureId: string; profileHandle: string };
+type Fig = { state: string; value?: number };
+type Analytics = { reach?: Fig; impressions?: Fig; opened?: Fig; followed?: Fig; followRatePercent?: Fig; byMode?: Record<string, Fig>; minimumGroupSize?: number };
 type Data = { items: Item[]; recorded: boolean; removed: boolean; withdrawn: boolean; status: string; countryCode: string | null; city: string | null; region: string | null; interestCategoryIds: string[] };
-type Call = { customer?: string; token?: string; businessId?: string; method?: string; body?: unknown; on?: boolean };
+type Call = { env?: Record<string, string>; customer?: string; token?: string; businessId?: string; method?: string; body?: unknown; on?: boolean };
 async function call(path: string, o: Call = {}) {
   const pending: Promise<unknown>[] = [];
   const headers = new Headers();
@@ -48,13 +50,14 @@ async function call(path: string, o: Call = {}) {
   const env = {
     HYPERDRIVE: { connectionString: databaseUrl }, JWT_ACCESS_SECRET: SECRET,
     ...(o.on === false ? {} : { TENTASHIP_SHUFFLE_DISCOVERY_ENABLED: 'true' }),
+    ...(o.env ?? {}),
     API_RATE_LIMITER: { limit: async () => ({ success: true }) }, CUSTOMER_API_RATE_LIMITER: { limit: async () => ({ success: true }) },
   } as unknown as Bindings;
   const res = await app.request(`/api/v1${path}`, { method: o.method ?? 'GET', headers, ...(o.body === undefined ? {} : { body: JSON.stringify(o.body) }) }, env,
     { waitUntil: (p: Promise<unknown>) => { pending.push(p); }, passThroughOnException: () => undefined, props: {} } as never);
   await Promise.all(pending);
   const text = await res.text();
-  let body: { data: Data; error?: { code: string } } = { data: {} as Data };
+  let body: { data: Data & Analytics; error?: { code: string } } = { data: {} as Data };
   try { body = text ? JSON.parse(text) : {}; } catch { /* empty */ }
   return { status: res.status, body, text };
 }
@@ -205,5 +208,46 @@ describe.skipIf(!databaseUrl)('Tentaship Shuffle discovery (real PostgreSQL)', (
     await q('delete from customers where id=$1', [c2]);
     for (const t of ['discovery_customer_preferences', 'discovery_customer_interests', 'discovery_exposures']) expect((await q(`select count(*)::int n from ${t} where customer_id=$1`, [c2]))[0].n).toBe(0);
     expect((await q('select count(*)::int n from shuffle_drop_allocations'))[0].n).toBe(allocBefore);
+  });
+
+  it('R08/R07: analytics are aggregates only, suppressed below the minimum group, and the advanced view reuses the existing entitlement', async () => {
+    const lo = biz.london!;
+    const small = await call('/business-discovery/analytics?range=30', { token: lo.token, businessId: lo.id });
+    expect(small.status).toBe(200);
+    expect(small.body.data.reach).toEqual({ state: 'suppressed' });
+    // 12 distinct customers are shown London; 10 of them open it and 10 follow it afterwards (a follow BEFORE the exposure must not count).
+    const ids: string[] = [];
+    for (let i = 0; i < 12; i++) ids.push((await q(`insert into customers(status) values ('active') returning id`))[0].id);
+    for (const id of ids) await q(`insert into discovery_exposures (customer_id, business_id, mode, position, shown_at, opened_at) values ($1,$2,'business',0, now() - interval '1 day', $3)`, [id, lo.id, ids.indexOf(id) < 10 ? new Date() : null]);
+    for (const id of ids.slice(0, 10)) await q(`insert into network_follows (customer_id, business_id, created_at) values ($1,$2, now())`, [id, lo.id]);
+    await q(`insert into network_follows (customer_id, business_id, created_at) values ($1,$2, now() - interval '30 days')`, [ids[11], lo.id]);
+    const basic = await call('/business-discovery/analytics?range=30', { token: lo.token, businessId: lo.id });
+    expect(basic.body.data.reach).toEqual({ state: 'shown', value: 12 });
+    expect(basic.body.data.minimumGroupSize).toBeGreaterThanOrEqual(10);
+    expect(basic.text).not.toContain(ids[0]!);
+    // Enforcement ON and no subscription: basic stays free, advanced is refused without naming a plan or price.
+    const env = { ENTITLEMENT_ENFORCEMENT_ENABLED: 'true' };
+    expect((await call('/business-discovery/analytics', { token: lo.token, businessId: lo.id, env })).status).toBe(200);
+    const refused = await call('/business-discovery/analytics/advanced', { token: lo.token, businessId: lo.id, env });
+    expect(refused.status).toBe(403);
+    expect(refused.body.error?.code).toBe('ENTITLEMENT_REQUIRED');
+    expect(refused.text).not.toMatch(/price|\$|plan name/i);
+    // Approved plans: Starter does not include the advanced view; Growth does (existing analytics_advanced mapping, no new plan or price).
+    await q(`insert into business_subscriptions (business_id, plan_id, status) values ($1, (select id from subscription_plans where key = 'starter'), 'active')`, [lo.id]);
+    expect((await call('/business-discovery/analytics/advanced', { token: lo.token, businessId: lo.id, env })).status).toBe(403);
+    await q(`update business_subscriptions set plan_id = (select id from subscription_plans where key = 'growth') where business_id = $1`, [lo.id]);
+    expect((await call('/business-discovery/analytics/advanced', { token: lo.token, businessId: lo.id, env })).status).toBe(200);
+    await q(`delete from business_subscriptions where business_id = $1`, [lo.id]);
+    // Enforcement off (the committed default): the advanced aggregates compute, with per-figure suppression.
+    const adv = await call('/business-discovery/analytics/advanced?range=30', { token: lo.token, businessId: lo.id });
+    expect(adv.status).toBe(200);
+    expect(adv.body.data.opened).toEqual({ state: 'shown', value: 10 });
+    expect(adv.body.data.followed).toEqual({ state: 'shown', value: 10 });
+    expect(adv.body.data.followRatePercent).toEqual({ state: 'shown', value: 83 });
+    expect(adv.body.data.byMode?.business).toEqual({ state: 'shown', value: 12 });
+    expect(adv.body.data.byMode?.local).toEqual({ state: 'suppressed' });
+    // Another business cannot read London's analytics, and a customer token cannot reach the business route.
+    expect((await call('/business-discovery/analytics', { token: biz.kuwait!.token, businessId: lo.id })).status).toBeGreaterThanOrEqual(403);
+    expect((await call('/business-discovery/analytics', { customer: c1 })).status).toBe(401);
   });
 });
