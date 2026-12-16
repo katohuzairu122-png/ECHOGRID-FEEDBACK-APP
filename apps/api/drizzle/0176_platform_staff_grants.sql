@@ -43,3 +43,17 @@ CREATE TRIGGER platform_staff_grants_guard_trg BEFORE UPDATE OR DELETE ON platfo
   FOR EACH ROW EXECUTE FUNCTION platform_staff_grants_guard();
 --> statement-breakpoint
 ALTER TABLE platform_staff_grants ENABLE ALWAYS TRIGGER platform_staff_grants_guard_trg;
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION platform_staff_grants_truncate_denied() RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+  RAISE EXCEPTION 'PLATFORM_STAFF_GRANTS_TRUNCATE_DENIED' USING ERRCODE = 'integrity_constraint_violation';
+END;
+$$;
+--> statement-breakpoint
+CREATE TRIGGER platform_staff_grants_no_truncate BEFORE TRUNCATE ON platform_staff_grants
+  FOR EACH STATEMENT EXECUTE FUNCTION platform_staff_grants_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE platform_staff_grants ENABLE ALWAYS TRIGGER platform_staff_grants_no_truncate;
