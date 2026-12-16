@@ -9,6 +9,9 @@ import { platformShuffleDropRoutes } from '../../src/platform/shuffle-drop-link.
 import { ShuffleDropAllocationService } from '../../src/shuffle/shuffle-drop-allocation.service';
 import { signCashierAccessToken } from '../../src/auth/jwt';
 import { iso, makeFixtures, SECRET } from './helpers/tentaship-fixtures';
+import { allowRetiredPrizeExecutionForHistoricalTests } from '../../src/shuffle/legacy-containment';
+// TSH-D03: this suite verifies the RETIRED prize-era behaviour; the lift below only works under the test runner.
+allowRetiredPrizeExecutionForHistoricalTests();
 
 /** TSH-04: selection -> reservation -> allocation orchestration against real PostgreSQL. Synthetic data only; nothing is collected, fulfilled or returned. */
 const databaseUrl = process.env.DATABASE_URL;

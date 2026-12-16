@@ -9,6 +9,9 @@ import { platformShuffleRoutes } from '../../src/platform/shuffle.routes';
 import { platformDropsRoutes } from '../../src/platform/drops.routes';
 import { DROP_METRIC_DEFINITIONS, SHUFFLE_METRIC_DEFINITIONS, TentashipAnalytics } from '../../src/analytics/tentaship-analytics';
 import { makeFixtures, SECRET } from './helpers/tentaship-fixtures';
+import { allowRetiredPrizeExecutionForHistoricalTests } from '../../src/shuffle/legacy-containment';
+// TSH-D03: this suite verifies the RETIRED prize-era behaviour; the lift below only works under the test runner.
+allowRetiredPrizeExecutionForHistoricalTests();
 
 /** TDP-04 sponsor analytics and TSH-07 aggregate analytics against real PostgreSQL. Synthetic data only; every figure is checked against canonical records. */
 const databaseUrl = process.env.DATABASE_URL;

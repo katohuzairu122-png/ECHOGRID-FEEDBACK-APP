@@ -1,4 +1,5 @@
 import { Hono, type Context } from 'hono';
+import { retiredPrizeExecution } from '../shuffle/legacy-containment';
 import { z } from 'zod';
 import { createMiddleware } from 'hono/factory';
 import type { Bindings } from '../config/env';
@@ -22,6 +23,7 @@ const bothGate = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
 });
 export const platformShuffleDropRoutes = new Hono<Env>();
 platformShuffleDropRoutes.use('*', bothGate, authenticate, requirePlatformRole(['admin']));
+platformShuffleDropRoutes.use('*', retiredPrizeExecution); // TSH-D03: prize-era state changes are retired (reads stay available)
 
 const allocateSchema = z.object({ sponsorshipId: z.uuid(), holdExpiresAt: z.string().datetime() }).strict();
 const idOf = (c: Context<Env>) => {
