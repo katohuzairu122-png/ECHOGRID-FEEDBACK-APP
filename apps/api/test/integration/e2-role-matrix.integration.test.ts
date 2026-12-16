@@ -147,7 +147,7 @@ const PAST_AUTHORIZATION = new Set(['REAUTH_REQUIRED', 'TEAM_GRANT_NOT_FOUND', '
     const lastRemoval = await call('second', 'DELETE', `/api/v1/team/members/${grants.second}`);
     expect(lastRemoval.status).toBe(409); expect(lastRemoval.code).toBe('LAST_OWNER');
     const demote = await call('second', 'PATCH', `/api/v1/team/members/${grants.second}`, { body: { roleId: roles.Manager } });
-    expect(demote.status).toBeGreaterThanOrEqual(400);
+    expect(demote.status).toBe(409); expect(demote.code).toBe('LAST_OWNER');
     expect((await call('owner', 'POST', '/api/v1/team/invitations')).status).toBe(403); // the removed owner lost access immediately
   });
 
@@ -165,5 +165,15 @@ const PAST_AUTHORIZATION = new Set(['REAUTH_REQUIRED', 'TEAM_GRANT_NOT_FOUND', '
     expect((await call('admin', 'PATCH', `/api/v1/team/members/${grants.manager}`, { body: { roleId: roles.Staff } })).status).toBe(200);
     // An Owner can still appoint another Owner.
     expect((await call('second', 'PATCH', `/api/v1/team/members/${grants.staff}`, { body: { roleId: roles.Owner } })).status).toBe(200);
+  });
+
+  it('every authorized change touching the Owner role leaves audit evidence naming the actor, the roles and the Owner flag', async () => {
+    const rows = (await admin.query(`select action, actor_user_id, metadata from audit_log where business_id = $1 and action in ('team.role_changed','team.access_revoked') order by created_at`, [businessA])).rows as Array<{ action: string; actor_user_id: string; metadata: { ownerRoleChange?: boolean; toRole?: string; fromRole?: string } }>;
+    const ownerRows = rows.filter((r) => r.metadata?.ownerRoleChange === true);
+    expect(ownerRows.length).toBeGreaterThanOrEqual(2);
+    expect(ownerRows.some((r) => r.action === 'team.role_changed' && r.actor_user_id === ids.second && r.metadata.toRole === 'Owner')).toBe(true);
+    expect(ownerRows.some((r) => r.action === 'team.access_revoked' && r.actor_user_id === ids.second)).toBe(true);
+    // Refused attempts (the Admin's) wrote no success row.
+    expect(rows.some((r) => r.actor_user_id === ids.admin && r.metadata?.ownerRoleChange === true)).toBe(false);
   });
 });

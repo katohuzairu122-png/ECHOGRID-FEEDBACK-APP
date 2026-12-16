@@ -92,7 +92,7 @@ teamRoutes.post('/invitations', authenticate, resolveTenantContext, requireBusin
     const rawToken = newToken();
     const invitation = await repos.teamInvitations.create({ businessId: c.get('businessId'), email, roleId: body.roleId, branchId: body.branchId ?? null, tokenHash: await hashToken(rawToken), expiresAt: new Date(Date.now() + invitationLifetimeMs), invitedBy: c.get('userId') });
     await sendInvite(c, invitation, rawToken);
-    c.set('auditMetadata', { action: 'team.invited', entityType: 'team_invitation', entityId: invitation.id, details: { email, roleId: body.roleId, branchId: body.branchId ?? null } });
+    c.set('auditMetadata', { action: 'team.invited', entityType: 'team_invitation', entityId: invitation.id, details: { email, roleId: body.roleId, roleName: invitedRole.name, branchId: body.branchId ?? null, ownerRoleChange: invitedRole.name === 'Owner' } });
     const { tokenHash: _token, ...safe } = invitation;
     return ok(c, safe, 201);
   } finally { c.executionCtx.waitUntil(close()); }
@@ -187,6 +187,7 @@ teamRoutes.patch('/members/:grantId', authenticate, resolveTenantContext, requir
     if (currentRole?.name === 'Owner' && current.branchId === null && (nextRole.name !== 'Owner' || body.branchId) && members.filter((m) => m.roleName === 'Owner' && m.branchId === null).length <= 1) throw new AppError('A business must keep at least one owner.', 409, 'LAST_OWNER');
     await repos.userBusinessRoles.revoke(current.id, c.get('userId'));
     const grant = await repos.userBusinessRoles.grant({ userId: current.userId, businessId, roleId: body.roleId, branchId: body.branchId ?? null, createdBy: c.get('userId') });
+    c.set('auditMetadata', { action: 'team.role_changed', entityType: 'user_business_role', entityId: grant.id, details: { userId: current.userId, previousGrantId: current.id, fromRole: currentRole?.name ?? null, toRole: nextRole.name, fromBranchId: current.branchId, toBranchId: body.branchId ?? null, ownerRoleChange: currentRole?.name === 'Owner' || nextRole.name === 'Owner' } });
     return ok(c, grant);
   } finally { c.executionCtx.waitUntil(close()); }
 });
@@ -200,7 +201,7 @@ teamRoutes.delete('/members/:grantId', authenticate, resolveTenantContext, requi
     await assertOwnerRoleAuthority(repos, businessId, c.get('userId'), [role?.name]);
     if (role?.name === 'Owner' && grant.branchId === null && members.filter((m) => m.roleName === 'Owner' && m.branchId === null).length <= 1) throw new AppError('A business must keep at least one owner.', 409, 'LAST_OWNER');
     await repos.userBusinessRoles.revoke(grant.id, c.get('userId'));
-    c.set('auditMetadata', { action: 'team.access_revoked', entityType: 'user_business_role', entityId: grant.id, details: { userId: grant.userId } });
+    c.set('auditMetadata', { action: 'team.access_revoked', entityType: 'user_business_role', entityId: grant.id, details: { userId: grant.userId, roleName: role?.name ?? null, ownerRoleChange: role?.name === 'Owner' } });
     return ok(c, { revoked: true });
   } finally { c.executionCtx.waitUntil(close()); }
 });
