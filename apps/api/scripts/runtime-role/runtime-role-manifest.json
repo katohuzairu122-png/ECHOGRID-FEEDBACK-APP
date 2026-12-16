@@ -2337,6 +2337,36 @@
       ],
       "reason": "TB-03: append-only approved revocations; no UPDATE/DELETE/TRUNCATE"
     },
+    "translation_correction_events": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "I18N-GOV-02E: append-only history of correction status changes; a database trigger forbids updates (except anonymising an actor) and deletes; TRUNCATE is denied"
+    },
+    "translation_corrections": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "approved_by_user_id",
+        "release_reference",
+        "status",
+        "updated_at"
+      ],
+      "reason": "I18N-GOV-02E: proposed corrections of interface text; a database trigger freezes the locale, key, revision and proposed text, forbids DELETE and TRUNCATE; the catalogue is never written"
+    },
+    "translation_notice_acknowledgements": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "I18N-GOV-02C: append-only record that a signed-in person saw the translation notice for a language and version; a database trigger forbids updates and TRUNCATE is denied; erased with the account by the foreign-key cascade; stored apart from every consent"
+    },
     "user_business_roles": {
       "class": "RUNTIME",
       "verbs": [
