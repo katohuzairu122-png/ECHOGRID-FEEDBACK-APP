@@ -43,7 +43,7 @@ export function LanguageSelector({ className, browserOnly = false }: { className
       </label>
       <button
         type="button"
-        className="mt-1 text-sm underline underline-offset-2 focus-visible:outline-2"
+        className="mt-1 inline-flex min-h-6 items-center text-sm underline underline-offset-2 focus-visible:outline-2"
         aria-expanded={searching}
         aria-controls={searching ? `${id}-search` : undefined}
         disabled={disabled}
