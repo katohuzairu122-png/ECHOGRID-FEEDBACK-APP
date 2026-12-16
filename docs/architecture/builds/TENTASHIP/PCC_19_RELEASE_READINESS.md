@@ -57,6 +57,21 @@ Status: PREPARATION ONLY. No deployment, shared migration, activation or merge w
 - D-3 runtime writes not built; allow-list awaits the Owner (see `PCC_OD03_D3_ALLOWLIST_PROPOSAL.md`).
 - Earlier "Both" deployment reply was ambiguous and has not been acted on.
 
+## 6a. Workstream classification (2026-12-16, after final-completion batches)
+
+| Workstream | Class | Evidence / precise cause |
+|---|---|---|
+| E-4 cashier rename + history (API + web) | Implemented; locally tested | Component 25/25, action 15/15; no browser journey (no business-dashboard browser harness exists) |
+| E-5 customer post edit (API + web) | Implemented; locally tested | Integration incl. boundary and foreign post; no browser journey (no customer-community harness) |
+| PCC-18E accessibility | Partly validated | Chromium axe on platform pages passed in CI (#929 merged). Firefox/WebKit ran in hosted CI only. Screen-reader pass: BLOCKED by an external dependency (no screen reader in this environment) |
+| Staff invitations / role expiry | Validated for existing capability | Business team invitations and platform grant expiry already exist; new expiry/duplicate/cross-business tests pass. Platform-staff EMAIL invitation: awaiting Owner policy approval |
+| E-2 authorization | Validated at two layers | Route sweep + role-less foreign-business test. Extended role-by-role cases not added in this pass |
+| REWARD-01 minor units | Implemented; locally tested | Shared table, display, ledger tests incl. JPY and JOD. CLF/UYW: awaiting Owner approval of a storage migration |
+| D-3 allow-list | Proposal only | Awaiting Owner selection of exact keys; no runtime-write code |
+| BDPN-FIX-03C | Implemented; locally tested | Component and mapping tests; 16-catalogue completeness gate passes; no browser run |
+| Migrations 0175/0176 | Rehearsed on a disposable branch | Section 1a; not applied to shared environments |
+| Hosted CI on final commits | Pending / verify per PR | #930 final head green at time of writing; #931 re-running |
+
 ## 7. Release readiness verdict
 
 NOT READY to deploy: CI on final commits unverified, nothing merged, runner-path rehearsal outstanding. READY to begin step 1 on the Owner's instruction.
