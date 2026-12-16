@@ -229,6 +229,27 @@
     "nextPage": "Page suivante",
     "directoryPagination": "Pages de l’annuaire des entreprises"
   },
+  "networkStatus": {
+    "allCategories": "Toutes les catégories",
+    "countryPlaceholder": "Saisissez un pays",
+    "unreadCount": "{count} non lu(s)",
+    "readUnavailableSections": "Impossible de charger : {sections}. Ces sections peuvent sembler vides parce que la demande a échoué, et non parce qu'il n'y a rien.",
+    "section": {
+      "commercialAccess": "Accès selon l'offre",
+      "terms": "Conditions de participation",
+      "unread": "Messages non lus"
+    },
+    "state": {
+      "unavailable": "Cette section n'a pas pu être chargée pour le moment.",
+      "participationRequired": "Cette section s'ouvre une fois votre entreprise inscrite au réseau professionnel.",
+      "participationCta": "Voir ce qui reste à faire",
+      "verificationRequired": "Cette section s'ouvre une fois votre entreprise vérifiée.",
+      "verificationCta": "Aller à la vérification de l'entreprise",
+      "planRequired": "Votre offre actuelle n'inclut pas cette partie du réseau professionnel."
+    },
+    "category": "Catégorie d'activité",
+    "country": "Pays"
+  },
   "conversation": {
     "self": "Vous",
     "partner": "Partenaire",
@@ -324,5 +345,138 @@
     "status_resolved": "Résolu",
     "status_dismissed": "Rejeté",
     "status_all": "Tous les états"
+  },
+  "readiness": {
+    "title": "Inscrire votre entreprise au réseau",
+    "description": "Chaque étape indique où vous en êtes et ce qu'il faut faire ensuite. L'inscription a lieu une fois toutes les étapes requises terminées.",
+    "optional": "Facultatif",
+    "status": {
+      "done": "Terminé",
+      "action": "À faire",
+      "waiting": "En examen",
+      "blocked": "Pas encore disponible"
+    },
+    "terms": {
+      "title": "Conditions du réseau publiées",
+      "published": "Les conditions actuelles du réseau professionnel sont publiées.",
+      "notPublished": "La plateforme n'a pas encore publié les conditions du réseau. L'inscription ouvrira une fois qu'elles seront approuvées et publiées."
+    },
+    "verification": {
+      "title": "Vérification de l'entreprise",
+      "verified": "Votre entreprise est vérifiée.",
+      "inReview": "Votre vérification est en cours d'examen par l'équipe de la plateforme.",
+      "start": "Envoyez les informations et documents de votre entreprise pour vérification.",
+      "resolve": "Votre vérification demande une action. Ouvrez-la pour voir le motif et ce qu’il faut renvoyer.",
+      "cta": "Ouvrir la vérification"
+    },
+    "profile": {
+      "title": "Profil public",
+      "published": "Votre profil public est publié.",
+      "publish": "Publiez votre profil public pour que d'autres entreprises vous trouvent.",
+      "cta": "Ouvrir le profil public"
+    },
+    "acceptance": {
+      "title": "Accepter les conditions du réseau",
+      "accepted": "Votre entreprise a accepté les conditions actuelles.",
+      "waitingForTerms": "Vous pourrez accepter une fois les conditions publiées.",
+      "accept": "Lisez et acceptez les conditions actuelles ci-dessous.",
+      "askManager": "Un propriétaire ou un responsable disposant de la permission Réseau professionnel doit accepter les conditions.",
+      "cta": "Lire les conditions"
+    },
+    "enrollment": {
+      "title": "Inscription",
+      "active": "Votre entreprise est inscrite.",
+      "suspended": "La participation est suspendue. L'équipe de la plateforme vous contactera au sujet du motif.",
+      "withdrawn": "Votre entreprise s'est retirée du réseau.",
+      "inReview": "Votre acceptation est entre les mains de l'équipe de la plateforme pour l'inscription.",
+      "afterPrerequisites": "L'inscription commence une fois les étapes ci-dessus terminées."
+    },
+    "plan": {
+      "title": "Fonctions commerciales",
+      "included": "Votre offre inclut les demandes de partenariat, la messagerie et les études.",
+      "upgrade": "Les demandes de partenariat, la messagerie et les études nécessitent une offre qui les inclut.",
+      "cta": "Voir les offres"
+    }
+  },
+  "termsConsole": {
+    "breadcrumb": "Réseau professionnel",
+    "back": "Retour à la supervision du réseau",
+    "title": "Conditions de participation",
+    "description": "Rédigez, soumettez, examinez et activez les conditions de participation au réseau. Chaque version est figée une fois rédigée, et un autre administrateur doit l’examiner.",
+    "failed": "L'opération n'a pas abouti. Vérifiez les informations et réessayez.",
+    "updated": "Enregistré.",
+    "loadFailed": "Les conditions n'ont pas pu être chargées pour le moment.",
+    "retry": "Réessayer",
+    "statusHeading": "État actuel",
+    "activeVersion": "Version active : {version}",
+    "noActiveVersion": "Aucune version n'est active. Les entreprises ne peuvent pas s'inscrire tant qu'aucune ne l'est.",
+    "activationOn": "Le contrôle d'activation est activé : une version approuvée peut être rendue active ici.",
+    "activationOff": "Le contrôle d'activation est désactivé. Une version approuvée reste approuvée jusqu'à ce que le propriétaire active le contrôle.",
+    "empty": "Aucune version des conditions pour le moment.",
+    "stage": {
+      "draft": "Brouillon",
+      "submitted": "Soumise pour examen",
+      "approved": "Approuvée",
+      "rejected": "Rejetée",
+      "active": "Active",
+      "retired": "Retirée"
+    },
+    "digest": "SHA-256",
+    "author": "Auteur",
+    "authorYou": "vous",
+    "authorOther": "un autre administrateur",
+    "created": "Créée",
+    "effective": "En vigueur depuis",
+    "history": "Historique",
+    "event": {
+      "draft_created": "Rédigée",
+      "submitted": "Soumise",
+      "approved": "Approuvée",
+      "rejected": "Rejetée"
+    },
+    "showText": "Afficher le texte complet",
+    "submit": "Soumettre pour examen",
+    "independentReviewNeeded": "Un autre administrateur doit examiner cette version.",
+    "reviewReason": "Note d'examen",
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "confirmActivationSupersedes": "Je confirme que la version {version} remplace la version {previous} pour toutes les entreprises à partir de maintenant.",
+    "confirmActivation": "Je confirme que la version {version} devient les conditions actives à partir de maintenant.",
+    "activationReason": "Motif de l'activation",
+    "activate": "Activer cette version",
+    "approvedAwaitingActivation": "Approuvée et en attente d’activation.",
+    "newDraft": "Nouveau brouillon",
+    "newDraftHint": "Utilisez un nouveau libellé de version à chaque fois. Le texte ne peut plus être modifié une fois enregistré.",
+    "versionLabel": "Libellé de version",
+    "textLabel": "Texte complet des conditions",
+    "createDraft": "Enregistrer le brouillon",
+    "setupNavigation": "Configuration du réseau professionnel"
+  },
+  "enrollmentQueue": {
+    "breadcrumb": "Réseau professionnel",
+    "back": "Retour à la supervision du réseau",
+    "title": "File d'inscription",
+    "description": "Entreprises ayant accepté les conditions actives au cours des dernières 24 heures et en attente d'inscription. Seules les entreprises vérifiées peuvent être inscrites.",
+    "failed": "L'inscription n'a pas abouti.",
+    "updated": "Entreprise inscrite.",
+    "loadFailed": "La file n'a pas pu être chargée pour le moment.",
+    "retry": "Réessayer",
+    "empty": "Aucune entreprise en attente.",
+    "termsVersion": "Version des conditions",
+    "verification": "Vérification",
+    "verificationState": {
+      "unverified": "Non vérifiée",
+      "pending": "Soumise",
+      "under_review": "En examen",
+      "verified": "Vérifiée",
+      "restricted": "Restreinte",
+      "rejected": "Rejetée",
+      "revoked": "Révoquée"
+    },
+    "acceptedAt": "Acceptée le",
+    "expiresAt": "L'acceptation expire le",
+    "enroll": "Inscrire",
+    "verificationFirst": "Vérifiez cette entreprise avant de l'inscrire.",
+    "openVerification": "Ouvrir la file de vérification"
   }
 }

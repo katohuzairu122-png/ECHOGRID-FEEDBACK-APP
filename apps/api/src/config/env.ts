@@ -66,6 +66,9 @@ export interface Bindings {
   B2B_RESEARCH_PUBLICATION_ENABLED?: string | undefined;
   B2B_CATALOGUE_ENABLED?: string | undefined;
   B2B_INQUIRIES_ENABLED?: string | undefined;
+  /** B2B-ACTIVATION-01: exposes the platform step that makes an independently approved B2B terms version the active one.
+   * Off unless exactly "true"; turning it on is a feature activation that needs the Owner's instruction (CLAUDE.md). */
+  B2B_TERMS_ACTIVATION_ENABLED?: string | undefined;
 
   /**
    * DEV-12 deployment restrictions for the internal Stripe-read administrator API (internal/stripe-read-admin.routes.ts). BOTH must be set for the routes to exist at all; otherwise every

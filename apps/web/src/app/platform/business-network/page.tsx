@@ -49,6 +49,14 @@ export default async function BusinessNetworkReportsPage({
   const [t, format] = await Promise.all([getTranslations('b2b.moderation'), getFormatter()]);
   const catalogueT = await getTranslations('b2b.catalogue');
   const catalogueAvailable = user.platformRole === 'admin' && await apiFetch('/platform/b2b/catalogue/review?limit=1', { cache: 'no-store' }).then(() => true, () => false);
+  // B2B-ACTIVATION-01 (01I): participation set-up workspaces (terms lifecycle and enrollment queue) are platform-admin only.
+  const [termsT, enrollT] = await Promise.all([getTranslations('b2b.termsConsole'), getTranslations('b2b.enrollmentQueue')]);
+  const setupLinks = user.platformRole === 'admin' ? (
+    <nav aria-label={termsT('setupNavigation')} className="flex flex-wrap gap-3">
+      <Link href="/platform/business-network/terms" className="rounded border px-3 py-2 text-sm underline">{termsT('title')}</Link>
+      <Link href="/platform/business-network/enrollments" className="rounded border px-3 py-2 text-sm underline">{enrollT('title')}</Link>
+    </nav>
+  ) : null;
   if (
     params.purpose !== 'abuse_report_review' ||
     purposeDetails.length < 10 ||
@@ -60,6 +68,7 @@ export default async function BusinessNetworkReportsPage({
           <h1 className="text-2xl font-semibold">{t('title')}</h1>
           <p className="mt-2 text-sm text-neutral-600">{t('description')}</p>
         </header>
+        {setupLinks}
         {catalogueAvailable && <Link href="/platform/business-network/catalogue" className="underline">{catalogueT('reviewTitle')}</Link>}
         {user.platformRole === 'support' && (
           <p role="status" className="rounded border p-3">
@@ -93,6 +102,7 @@ export default async function BusinessNetworkReportsPage({
         <h1 className="text-2xl font-semibold">{t('title')}</h1>
         <p className="mt-2 text-sm text-neutral-600">{t('description')}</p>
       </header>
+      {setupLinks}
       <nav aria-label={t('oversightNavigation')} className="flex flex-wrap gap-3">
         <Link
           href="/platform/business-network/participations"

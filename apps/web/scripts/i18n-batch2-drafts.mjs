@@ -75,6 +75,7 @@ const displayNameCharacterCopy = new Set([
 ]);
 const displayNameCharacters = ". ' - _";
 const numericCopy = new Set([
+  'b2b.enrollmentQueue.description',
   'analytics.page.trendDescription', 'analytics.searchFilters.range7', 'analytics.searchFilters.range30',
   'analytics.searchFilters.range90', 'dashboard.overview.period', 'dashboard.overview.classifiedOnly',
   'dashboard.overview.upToFive', 'dashboard.overview.priorityHint',
@@ -113,6 +114,11 @@ const numericCopy = new Set([
 ]);
 const programme = `${customer}.businessDashboard.programme`;
 const structuredCopy = new Map([
+  ['b2b.networkStatus.unreadCount', ['count']],
+  ['b2b.networkStatus.readUnavailableSections', ['sections']],
+  ['b2b.termsConsole.activeVersion', ['version']],
+  ['b2b.termsConsole.confirmActivation', ['version']],
+  ['b2b.termsConsole.confirmActivationSupersedes', ['version', 'previous']],
   ['loyalty.richEditor.logoAlt', ['name']],
   ['loyalty.richEditor.profileLink', ['name']],
   ['loyalty.redemptionSchedule.windowNumber', ['number']],
@@ -650,6 +656,10 @@ export function readEntryReview() {
     catalogue: messages.b2b.catalogue,
     engagement: messages.b2b.engagement,
     moderation: messages.b2b.moderation,
+    networkStatus: messages.b2b.networkStatus,
+    readiness: messages.b2b.readiness,
+    termsConsole: messages.b2b.termsConsole,
+    enrollmentQueue: messages.b2b.enrollmentQueue,
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,

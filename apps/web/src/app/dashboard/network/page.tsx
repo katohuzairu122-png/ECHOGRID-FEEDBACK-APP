@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { BusinessNetworkRoleDenied } from './role-denied';
 import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
@@ -9,6 +10,8 @@ import { managementGate } from '@/lib/workspace-guard';
 import { loadB2bTermsBridge } from '@/lib/legal/business-agreement-api';
 import { B2bTermsBridgeNote } from '@/components/legal-center/b2b-terms-bridge-note';
 import { CommercialOverview, type Overview } from './commercial-overview';
+import { ParticipationReadiness } from './participation-readiness';
+import { countryOptions } from '@/lib/countries';
 import {
   createB2bRequestAction,
   b2bRequestAction,
@@ -84,7 +87,11 @@ type Notice = {
 };
 type Unread = { partnershipId: string; count: number };
 
-type ReadResult<T> = { data: T | null; unavailable: boolean };
+/** `gate` carries the stable 403 code when a read is refused on purpose (participation, verification or plan), so each section can
+ * say what is missing and where to fix it instead of showing an empty list. */
+type ReadResult<T> = { data: T | null; unavailable: boolean; gate: string | null };
+const NOT_READ = { data: null, unavailable: false, gate: null } as const;
+type Category = { id: string; name: string; groupKey: string | null };
 
 function parseOffset(value?: string): number {
   const offset = Number(value ?? 0);
@@ -105,7 +112,7 @@ function pageHref(
   return '/dashboard/network?' + params.toString();
 }
 
-const EXPECTED_GATES = new Set(['B2B_PARTICIPATION_REQUIRED', 'B2B_VERIFICATION_REQUIRED']);
+const EXPECTED_GATES = new Set(['B2B_PARTICIPATION_REQUIRED', 'B2B_VERIFICATION_REQUIRED', 'ENTITLEMENT_REQUIRED']);
 function isExpectedGate(error: unknown): boolean {
   return error instanceof ApiError && error.status === 403 && typeof error.code === 'string' && EXPECTED_GATES.has(error.code);
 }
@@ -116,13 +123,14 @@ async function maybe<T>(
   options: { allowNotFound?: boolean } = {},
 ): Promise<ReadResult<T>> {
   try {
-    return { data: await apiFetch<T>(path, { businessId }), unavailable: false };
+    return { data: await apiFetch<T>(path, { businessId }), unavailable: false, gate: null };
   } catch (error) {
     // A missing current-terms document is an expected pre-activation state.
     const expectedAbsence = options.allowNotFound === true && error instanceof ApiError && error.status === 404;
     // Terms, verification and participation are REQUIRED before most reads; the API answers those with a stable 403 code. That is the
     // restriction working, not a data outage, so it is not reported as "temporarily unavailable" (the restriction itself is shown elsewhere).
-    return { data: null, unavailable: !expectedAbsence && !isExpectedGate(error) };
+    const gate = isExpectedGate(error) ? (error as ApiError).code ?? null : null;
+    return { data: null, unavailable: !expectedAbsence && gate === null, gate };
   }
 }
 
@@ -150,6 +158,8 @@ export default async function BusinessNetworkPage({
   if (!access.permissions.has('b2b:view'))
     return <BusinessNetworkRoleDenied />;
   const t = await getTranslations('b2b.dashboard');
+  const st = await getTranslations('b2b.networkStatus');
+  const locale = await getLocale();
   const b2bBridge = await loadB2bTermsBridge();
   const [commercial, catalogue, catalogueT, engagement, engagementT, overview, overviewT] = await Promise.all([
     maybe<{ allowed: boolean }>('/b2b/commercial-access', business.id),
@@ -179,11 +189,12 @@ export default async function BusinessNetworkPage({
     partnershipsRead,
     notificationsRead,
     unreadRead,
+    categoriesRead,
   ] = await Promise.all([
     maybe<Participation>('/b2b/participation', business.id),
     maybe<CurrentTerms>('/b2b/participation/terms/current', business.id, { allowNotFound: true }),
     maybe<ResearchPreference>('/b2b/research/preference', business.id),
-    hasCommercial ? maybe<ResearchRequest[]>('/b2b/research/requests', business.id) : { data: null, unavailable: false },
+    hasCommercial ? maybe<ResearchRequest[]>('/b2b/research/requests', business.id) : NOT_READ,
     maybe<Directory>(
       `/b2b/directory?limit=20&offset=${directoryOffset}${filters?.q ? `&q=${encodeURIComponent(filters.q)}` : ''}${filters?.categoryId ? `&categoryId=${encodeURIComponent(filters.categoryId)}` : ''}${filters?.city ? `&city=${encodeURIComponent(filters.city)}` : ''}${filters?.countryCode ? `&countryCode=${encodeURIComponent(filters.countryCode)}` : ''}`,
       business.id,
@@ -192,22 +203,40 @@ export default async function BusinessNetworkPage({
     maybe<Page<Request>>(`/b2b/partnership-requests/outgoing?limit=20&offset=${outgoingOffset}`, business.id),
     maybe<Page<Partnership>>(`/b2b/partnerships?limit=20&offset=${partnershipOffset}`, business.id),
     maybe<Page<Notice>>(`/b2b/notifications?limit=20&offset=${notificationOffset}`, business.id),
-    hasCommercial && access.permissions.has('b2b:message') ? maybe<{ data: Unread[] }>('/b2b/unread', business.id) : { data: null, unavailable: false },
+    hasCommercial && access.permissions.has('b2b:message') ? maybe<{ data: Unread[] }>('/b2b/unread', business.id) : NOT_READ,
+    maybe<{ data: Category[] }>('/b2b/categories', business.id),
   ]);
-  const reads = [
-    commercial,
-    participationRead,
-    currentTermsRead,
-    researchPreferenceRead,
-    researchRequestsRead,
-    directoryRead,
-    incomingRead,
-    outgoingRead,
-    partnershipsRead,
-    notificationsRead,
-    unreadRead,
+  // B2B-ACTIVATION-01 (01H): name every section whose read failed, so a failed request is never mistaken for "nothing to show".
+  const reads: Array<[string, ReadResult<unknown>]> = [
+    [overviewT('title'), overview],
+    [st('section.commercialAccess'), commercial],
+    [t('participation'), participationRead],
+    [st('section.terms'), currentTermsRead],
+    [t('researchInvitations'), researchPreferenceRead],
+    [t('researchStudies'), researchRequestsRead],
+    [t('directory'), directoryRead],
+    [t('incoming'), incomingRead],
+    [t('outgoing'), outgoingRead],
+    [t('partnerships'), partnershipsRead],
+    [t('notifications'), notificationsRead],
+    [st('section.unread'), unreadRead],
+    [st('category'), categoriesRead],
   ];
-  const hasUnavailableRead = reads.some((result) => result.unavailable);
+  const unavailableSections = reads.filter(([, result]) => result.unavailable).map(([label]) => label);
+  const hasUnavailableRead = unavailableSections.length > 0;
+  const listFormat = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' });
+  const categories = categoriesRead.data?.data ?? directoryRead.data?.categories ?? [];
+  const countries = countryOptions(locale);
+  const stateLabels = {
+    unavailable: st('state.unavailable'),
+    retry: t('reload'),
+    participation: st('state.participationRequired'),
+    participationCta: st('state.participationCta'),
+    verification: st('state.verificationRequired'),
+    verificationCta: st('state.verificationCta'),
+    plan: st('state.planRequired'),
+    planCta: t('upgradeGrowth'),
+  };
   const participation = participationRead.data;
   const currentTerms = currentTermsRead.data;
   const researchPreference = researchPreferenceRead.data;
@@ -245,6 +274,9 @@ export default async function BusinessNetworkPage({
         </nav>
       </header>
       {overview.data && <CommercialOverview data={overview.data} />}
+      {overview.data && overview.data.participation !== 'active' && (
+        <ParticipationReadiness data={overview.data} canManage={canManage} />
+      )}
       {commercial.data?.allowed === false && (
         <aside className="rounded-xl border p-4">
           <p>{t('commercialLocked')}</p>
@@ -258,7 +290,7 @@ export default async function BusinessNetworkPage({
       )}
       {hasUnavailableRead && (
         <div role="alert" className="rounded-md border border-amber-300 bg-amber-50 text-amber-900 p-3">
-          <p>{t('readUnavailable')}</p>
+          <p>{st('readUnavailableSections', { sections: listFormat.format(unavailableSections) })}</p>
           <a href="/dashboard/network" className="mt-2 inline-block underline">
             {t('reload')}
           </a>
@@ -291,7 +323,9 @@ export default async function BusinessNetworkPage({
             </h3>
             <pre className="mt-3 whitespace-pre-wrap font-sans text-sm">{currentTerms.text}</pre>
             {access.permissions.has('b2b:manage') &&
-              participation?.termsVersionId !== currentTerms.id && (
+              participation?.termsVersionId !== currentTerms.id &&
+              // An acceptance already waiting for platform enrollment is shown in the readiness checklist; do not ask for it again.
+              overview.data?.terms?.awaitingEnrollment !== true && (
                 <form
                   action={acceptB2bParticipationTermsAction.bind(null, currentTerms.version)}
                   className="mt-4 grid gap-3"
@@ -463,14 +497,14 @@ export default async function BusinessNetworkPage({
             />
           </label>
           <label className="grid gap-1 text-sm">
-            {t('category')}
+            {st('category')}
             <select
               name="categoryId"
               defaultValue={filters?.categoryId ?? ''}
               className="rounded border px-3 py-2"
             >
-              <option value="">-</option>
-              {directory?.categories.map((category) => (
+              <option value="">{st('allCategories')}</option>
+              {categories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
@@ -487,20 +521,31 @@ export default async function BusinessNetworkPage({
             />
           </label>
           <label className="grid gap-1 text-sm">
-            {t('country')}
+            {st('country')}
             <input
               name="countryCode"
+              list="b2b-country-options"
               defaultValue={filters?.countryCode}
               maxLength={2}
+              pattern="[A-Za-z]{2}"
+              autoComplete="country"
+              placeholder={st('countryPlaceholder')}
               className="rounded border px-3 py-2"
             />
+            <datalist id="b2b-country-options">
+              {countries.map((country) => (
+                <option key={country.code} value={country.code}>
+                  {country.name}
+                </option>
+              ))}
+            </datalist>
           </label>
           <button className="rounded bg-slate-900 px-4 py-2 text-white sm:col-span-2 lg:col-span-4">
             {t('applyFilters')}
           </button>
         </form>
         {!directory ? (
-          <p className="text-neutral-600">{t('notEnrolled')}</p>
+          <SectionState read={directoryRead} labels={stateLabels} />
         ) : directory.data.length === 0 ? (
           <p>{t('empty')}</p>
         ) : (
@@ -601,7 +646,7 @@ export default async function BusinessNetworkPage({
           title={t('incoming')}
           requests={incoming?.data ?? []}
           direction="incoming"
-          empty={t('empty')}
+          empty={incoming ? t('empty') : <SectionState read={incomingRead} labels={stateLabels} />}
           actionLabels={t}
           canManage={canManage}
           hasCommercial={hasCommercial}
@@ -614,7 +659,7 @@ export default async function BusinessNetworkPage({
           title={t('outgoing')}
           requests={outgoing?.data ?? []}
           direction="outgoing"
-          empty={t('empty')}
+          empty={outgoing ? t('empty') : <SectionState read={outgoingRead} labels={stateLabels} />}
           actionLabels={t}
           canManage={canManage}
           hasCommercial={hasCommercial}
@@ -626,16 +671,18 @@ export default async function BusinessNetworkPage({
       </div>
       <section id="commercial-partnerships" className="rounded-xl border p-5">
         <h2 className="text-xl font-semibold">{t('partnerships')}</h2>
-        {!partnerships?.data.length ? (
+        {!partnerships ? (
+          <SectionState read={partnershipsRead} labels={stateLabels} />
+        ) : !partnerships.data.length ? (
           <p className="mt-3">{t('empty')}</p>
         ) : (
           <ul className="mt-3 divide-y">
             {partnerships.data.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                 <span>
-                  {p.counterpartyBusinessId.slice(0, 8)} � {p.status}
+                  {p.counterpartyBusinessId.slice(0, 8)} · {p.status}
                   {(unread?.data.find((item) => item.partnershipId === p.id)?.count ?? 0) > 0
-                    ? ` � ${unread?.data.find((item) => item.partnershipId === p.id)?.count} unread`
+                    ? ` · ${st('unreadCount', { count: unread?.data.find((item) => item.partnershipId === p.id)?.count ?? 0 })}`
                     : ''}
                 </span>
                 <div className="flex gap-2">
@@ -672,7 +719,9 @@ export default async function BusinessNetworkPage({
       </section>
       <section id="commercial-notifications" className="rounded-xl border p-5">
         <h2 className="text-xl font-semibold">{t('notifications')}</h2>
-        {!notifications?.data.length ? (
+        {!notifications ? (
+          <SectionState read={notificationsRead} labels={stateLabels} />
+        ) : !notifications.data.length ? (
           <p className="mt-3">{t('empty')}</p>
         ) : (
           <>
@@ -728,7 +777,7 @@ function RequestList({
   title: string;
   requests: Request[];
   direction: 'incoming' | 'outgoing';
-  empty: string;
+  empty: ReactNode;
   actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty' | 'previousPage' | 'nextPage') => string;
   canManage: boolean;
   hasCommercial: boolean;
@@ -741,13 +790,13 @@ function RequestList({
     <section className="rounded-xl border p-5">
       <h2 className="text-xl font-semibold">{title}</h2>
       {!requests.length ? (
-        <p className="mt-3">{empty}</p>
+        typeof empty === 'string' ? <p className="mt-3">{empty}</p> : empty
       ) : (
         <ul className="mt-3 divide-y">
           {requests.map((request) => (
             <li key={request.id} className="py-3">
               <p className="font-medium">
-                {request.status} � {request.id.slice(0, 8)}
+                {request.status} · {request.id.slice(0, 8)}
               </p>
               <p className="mt-1 text-sm text-neutral-600">{request.reason}</p>
               {canManage && request.status === 'pending' && (
@@ -775,5 +824,39 @@ function RequestList({
         </nav>
       )}
     </section>
+  );
+}
+
+type StateLabels = {
+  unavailable: string;
+  retry: string;
+  participation: string;
+  participationCta: string;
+  verification: string;
+  verificationCta: string;
+  plan: string;
+  planCta: string;
+};
+
+/**
+ * B2B-ACTIVATION-01 (01H): what a section shows when it has no data — the exact reason and the corrective action — so a refused or
+ * failed read is never presented as an empty list.
+ */
+function SectionState({ read, labels }: { read: ReadResult<unknown>; labels: StateLabels }) {
+  const [message, href, cta] =
+    read.gate === 'B2B_VERIFICATION_REQUIRED'
+      ? [labels.verification, '/dashboard/profile/verification', labels.verificationCta]
+      : read.gate === 'ENTITLEMENT_REQUIRED'
+        ? [labels.plan, '/dashboard/billing', labels.planCta]
+        : read.gate
+          ? [labels.participation, '#participation-readiness', labels.participationCta]
+          : [labels.unavailable, '/dashboard/network', labels.retry];
+  return (
+    <p className="mt-3 text-neutral-600" role={read.unavailable ? 'alert' : undefined}>
+      {message}{' '}
+      <Link href={href} className="underline">
+        {cta}
+      </Link>
+    </p>
   );
 }
