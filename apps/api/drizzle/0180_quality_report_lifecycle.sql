@@ -91,3 +91,17 @@ CREATE TRIGGER quality_report_events_no_truncate BEFORE TRUNCATE ON quality_repo
   FOR EACH STATEMENT EXECUTE FUNCTION quality_report_events_truncate_denied();
 --> statement-breakpoint
 ALTER TABLE quality_report_events ENABLE ALWAYS TRIGGER quality_report_events_no_truncate;
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION quality_reports_truncate_denied() RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+  RAISE EXCEPTION 'QUALITY_REPORTS_TRUNCATE_DENIED' USING ERRCODE = 'integrity_constraint_violation';
+END;
+$$;
+--> statement-breakpoint
+CREATE TRIGGER quality_reports_no_truncate BEFORE TRUNCATE ON quality_reports
+  FOR EACH STATEMENT EXECUTE FUNCTION quality_reports_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE quality_reports ENABLE ALWAYS TRIGGER quality_reports_no_truncate;
