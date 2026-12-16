@@ -346,6 +346,8 @@ export interface Bindings {
   COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED?: string | undefined;
   /** TSH-03: Tentaship Shuffle control. Disabled unless exactly "true" (independent of Badges, Drops and Community). Not set in wrangler.toml. */
   TENTASHIP_SHUFFLE_ENABLED?: string | undefined;
+  /** TSH-D02: the redesigned Tentaship Shuffle (non-prize business discovery). Its OWN control, independent of the retired prize-era TENTASHIP_SHUFFLE_ENABLED, Badges, Drops and Community. Disabled unless exactly "true"; absent from every committed config; activation is the Owner's decision. */
+  TENTASHIP_SHUFFLE_DISCOVERY_ENABLED?: string | undefined;
   /** CCP-04: loyalty card-design routes. Disabled unless exactly "true" (independent of every other control). Needs migration 0123. Not set in wrangler.toml. */
   CARD_DESIGNS_ENABLED?: string | undefined;
   /** LOYALTY-REDEEM-SCHEDULE-01: the programme redemption calendar. Exact "true" enables. Requires migration 0162. */

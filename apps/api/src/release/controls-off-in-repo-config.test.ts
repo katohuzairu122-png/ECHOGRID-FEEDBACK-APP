@@ -7,7 +7,7 @@ import { join } from 'node:path';
  * workflow, so a deployment can never activate Community, Badges, Shuffle or Drops by itself; staging and production are isolated (distinct worker names and Hyperdrive ids).
  */
 const root = join(process.cwd(), '../..');
-const CONTROLS = ['TENTASHIP_BADGES_ENABLED', 'TENTASHIP_SHUFFLE_ENABLED', 'TENTASHIP_DROPS_ENABLED', 'NETWORK_FEED_ENABLED', 'NETWORK_BUSINESS_PUBLISHING_ENABLED', 'NETWORK_BUSINESS_DISTRIBUTION_ENABLED',
+const CONTROLS = ['TENTASHIP_BADGES_ENABLED', 'TENTASHIP_SHUFFLE_ENABLED', 'TENTASHIP_SHUFFLE_DISCOVERY_ENABLED', 'TENTASHIP_DROPS_ENABLED', 'NETWORK_FEED_ENABLED', 'NETWORK_BUSINESS_PUBLISHING_ENABLED', 'NETWORK_BUSINESS_DISTRIBUTION_ENABLED',
   'COMMUNITY_MEMBERSHIP_JOIN_ENABLED', 'COMMUNITY_MEMBERSHIP_REJOIN_ENABLED', 'COMMUNITY_MEMBERSHIP_RESTORE_ENABLED', 'COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED',
   'COMMUNITY_PROFILES_DISCOVERY_ENABLED', 'COMMUNITY_CUSTOMER_FOLLOWING_ENABLED', 'COMMUNITY_CUSTOMER_POSTS_ENABLED', 'COMMUNITY_INTERACTIONS_ENABLED', 'COMMUNITY_REVIEWS_ENABLED', 'COMMUNITY_CUSTOMER_MEDIA_ENABLED', 'COMMUNITY_PLATFORM_FEEDBACK_ENABLED'];
 const configs = [join(root, 'apps/api/wrangler.toml'), join(root, 'apps/api/wrangler.workers-local.toml'), join(root, 'apps/web/wrangler.toml'), join(root, 'apps/mail-receiver/wrangler.toml'), join(root, 'apps/private-stripe-verifier/wrangler.toml')].filter(existsSync);
@@ -27,7 +27,7 @@ describe('G10 deployment configuration keeps every feature control off and envir
       const v = /^\[vars\][\s\S]*?(?=\n\[)/m.exec(text);
       expect(m, f).not.toBeNull();
       expect(v, f).not.toBeNull();
-      expect(text.replace(m![0], '').replace(v![0], '')).not.toMatch(/TENTASHIP_(BADGES|SHUFFLE|DROPS)_ENABLED|NETWORK_FEED_ENABLED/);
+      expect(text.replace(m![0], '').replace(v![0], '')).not.toMatch(/TENTASHIP_(BADGES|SHUFFLE|SHUFFLE_DISCOVERY|DROPS)_ENABLED|NETWORK_FEED_ENABLED/);
     }
   });
   it('staging and production API Workers are isolated: distinct names and distinct Hyperdrive configurations', () => {

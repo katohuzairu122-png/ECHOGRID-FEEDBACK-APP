@@ -3,9 +3,10 @@ import { Hono } from 'hono';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { errorHandler } from '../lib/error-handler';
+import type { Bindings } from '../config/env';
 import { allowRetiredPrizeExecutionForHistoricalTests, isPrizeExecutionRetired, retiredPrizeExecution } from './legacy-containment';
 
-const app = new Hono();
+const app = new Hono<{ Bindings: Bindings }>();
 app.use('*', retiredPrizeExecution);
 app.get('/history', (c) => c.json({ ok: true }));
 app.post('/select', (c) => c.json({ ok: true }));
