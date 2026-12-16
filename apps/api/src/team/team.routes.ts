@@ -35,6 +35,18 @@ async function validateScope(repos: ReturnType<typeof createRepositories>, busin
   return role;
 }
 
+/**
+ * Only an active business-wide Owner may grant, change or remove the Owner role. The Admin role deliberately lacks business deletion and billing management;
+ * without this rule an Admin (who holds team:invite, roles:manage and team:remove) could make themselves an Owner and so obtain both.
+ */
+async function assertOwnerRoleAuthority(repos: ReturnType<typeof createRepositories>, businessId: string, actorId: string, roleNames: ReadonlyArray<string | undefined>) {
+  if (!roleNames.includes('Owner')) return;
+  for (const grant of await repos.userBusinessRoles.listForUserAtBusiness(actorId, businessId)) {
+    if (grant.branchId === null && (await repos.roles.findById(grant.roleId, businessId))?.name === 'Owner') return;
+  }
+  throw new AppError('Only an Owner can grant, change or remove the Owner role.', 403, 'OWNER_ROLE_RESTRICTED');
+}
+
 async function assertSeatAvailable(repos: ReturnType<typeof createRepositories>, businessId: string, email: string) {
   const existingUser = await repos.users.findByEmail(email);
   if (existingUser && (await repos.userBusinessRoles.listForUserAtBusiness(existingUser.id, businessId)).length) return;
@@ -74,12 +86,13 @@ teamRoutes.post('/invitations', authenticate, resolveTenantContext, requireBusin
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const repos = createRepositories(db);
-    await validateScope(repos, c.get('businessId'), body.roleId, body.branchId);
+    const invitedRole = await validateScope(repos, c.get('businessId'), body.roleId, body.branchId);
+    await assertOwnerRoleAuthority(repos, c.get('businessId'), c.get('userId'), [invitedRole.name]);
     await assertSeatAvailable(repos, c.get('businessId'), email);
     const rawToken = newToken();
     const invitation = await repos.teamInvitations.create({ businessId: c.get('businessId'), email, roleId: body.roleId, branchId: body.branchId ?? null, tokenHash: await hashToken(rawToken), expiresAt: new Date(Date.now() + invitationLifetimeMs), invitedBy: c.get('userId') });
     await sendInvite(c, invitation, rawToken);
-    c.set('auditMetadata', { action: 'team.invited', entityType: 'team_invitation', entityId: invitation.id, details: { email, roleId: body.roleId, branchId: body.branchId ?? null } });
+    c.set('auditMetadata', { action: 'team.invited', entityType: 'team_invitation', entityId: invitation.id, details: { email, roleId: body.roleId, roleName: invitedRole.name, branchId: body.branchId ?? null, ownerRoleChange: invitedRole.name === 'Owner' } });
     const { tokenHash: _token, ...safe } = invitation;
     return ok(c, safe, 201);
   } finally { c.executionCtx.waitUntil(close()); }
@@ -169,10 +182,12 @@ teamRoutes.patch('/members/:grantId', authenticate, resolveTenantContext, requir
     if (!current) throw new AppError('Team member grant not found.', 404, 'TEAM_GRANT_NOT_FOUND');
     const nextRole = await validateScope(repos, businessId, body.roleId, body.branchId);
     const currentRole = await repos.roles.findById(current.roleId, businessId);
+    await assertOwnerRoleAuthority(repos, businessId, c.get('userId'), [nextRole.name, currentRole?.name]);
     const members = await repos.userBusinessRoles.listForBusinessWithDetails(businessId);
     if (currentRole?.name === 'Owner' && current.branchId === null && (nextRole.name !== 'Owner' || body.branchId) && members.filter((m) => m.roleName === 'Owner' && m.branchId === null).length <= 1) throw new AppError('A business must keep at least one owner.', 409, 'LAST_OWNER');
     await repos.userBusinessRoles.revoke(current.id, c.get('userId'));
     const grant = await repos.userBusinessRoles.grant({ userId: current.userId, businessId, roleId: body.roleId, branchId: body.branchId ?? null, createdBy: c.get('userId') });
+    c.set('auditMetadata', { action: 'team.role_changed', entityType: 'user_business_role', entityId: grant.id, details: { userId: current.userId, previousGrantId: current.id, fromRole: currentRole?.name ?? null, toRole: nextRole.name, fromBranchId: current.branchId, toBranchId: body.branchId ?? null, ownerRoleChange: currentRole?.name === 'Owner' || nextRole.name === 'Owner' } });
     return ok(c, grant);
   } finally { c.executionCtx.waitUntil(close()); }
 });
@@ -183,9 +198,10 @@ teamRoutes.delete('/members/:grantId', authenticate, resolveTenantContext, requi
     const repos = createRepositories(db); const grant = await repos.userBusinessRoles.findActive(c.req.param('grantId'), businessId);
     if (!grant) throw new AppError('Team member grant not found.', 404, 'TEAM_GRANT_NOT_FOUND');
     const role = await repos.roles.findById(grant.roleId, businessId); const members = await repos.userBusinessRoles.listForBusinessWithDetails(businessId);
+    await assertOwnerRoleAuthority(repos, businessId, c.get('userId'), [role?.name]);
     if (role?.name === 'Owner' && grant.branchId === null && members.filter((m) => m.roleName === 'Owner' && m.branchId === null).length <= 1) throw new AppError('A business must keep at least one owner.', 409, 'LAST_OWNER');
     await repos.userBusinessRoles.revoke(grant.id, c.get('userId'));
-    c.set('auditMetadata', { action: 'team.access_revoked', entityType: 'user_business_role', entityId: grant.id, details: { userId: grant.userId } });
+    c.set('auditMetadata', { action: 'team.access_revoked', entityType: 'user_business_role', entityId: grant.id, details: { userId: grant.userId, roleName: role?.name ?? null, ownerRoleChange: role?.name === 'Owner' } });
     return ok(c, { revoked: true });
   } finally { c.executionCtx.waitUntil(close()); }
 });
