@@ -31,7 +31,8 @@ export async function ControlCatalogue() {
       ) : (
         <>
           {data.runtimeWriteAllowList.length === 0 ? <p className="text-sm font-medium text-neutral-800" data-testid="allow-list-empty">{t('allowListEmpty')}</p> : null}
-          <div className="overflow-x-auto">
+          {/* A scrollable region must be reachable by keyboard (WCAG 2.1.1): focusable, named, with a visible focus ring. */}
+          <div className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" tabIndex={0} role="region" aria-label={tw('configuration')}>
             <table className="w-full min-w-[32rem] text-left text-sm">
               <caption className="sr-only">{tw('configuration')}</caption>
               <thead><tr className="border-b border-neutral-200 text-neutral-600"><th scope="col" className="py-2 pe-3">{t('control')}</th><th scope="col" className="py-2 pe-3">{t('class')}</th><th scope="col" className="py-2 pe-3">{t('state')}</th><th scope="col" className="py-2">{t('runtimeChange')}</th></tr></thead>

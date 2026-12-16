@@ -10,7 +10,8 @@ import { cn } from '@/lib/utils';
 export function AppFooter({ className }: { className?: string | undefined }) {
   const t = useTranslations('legal.footer');
   const footer = useTranslations('landing.marketing.footer');
-  const link = 'underline-offset-2 hover:text-neutral-900 hover:underline';
+  // WCAG 2.2 SC 2.5.8: each footer link keeps a target at least 24 px tall (found by the PCC-18E phone-width scan).
+  const link = 'inline-flex min-h-6 items-center underline-offset-2 hover:text-neutral-900 hover:underline';
   return (
     <footer className={cn('space-y-2 py-6 text-center text-xs text-neutral-500', className)}>
       <p>
