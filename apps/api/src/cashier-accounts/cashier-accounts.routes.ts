@@ -73,6 +73,7 @@ const createSchema = z.object({
 const branchesSchema = z.object({ accessMode: accessModeSchema, branchIds: branchIdsSchema });
 const passwordSchema = z.object({ password: z.string().min(1).max(256) });
 const usernameSchema = z.object({ username: z.string().trim().min(1).max(64) });
+const displayNameSchema = z.object({ displayName: z.string().trim().min(1).max(120) }).strict();
 
 // The re-authentication endpoint. Keyed by the authenticated user (mounted after authenticate), never by a body field.
 cashierAccountRoutes.post('/reauth', authenticate, adminReauthRateLimit(), resolveTenantContext, requireBusinessWideAccess, requirePermission('cashier:manage'), async (c) => {
@@ -120,6 +121,13 @@ cashierAccountRoutes.patch('/:id/username', ...mutate, async (c) => {
   const body = await parseJsonBody(c.req.raw, usernameSchema);
   return ok(c, await withService(c, (s) => s.changeUsername({ businessId: c.get('businessId'), accountId: idParam(c.req.param('id')), actorUserId: c.get('userId'), username: body.username })));
 });
+
+cashierAccountRoutes.patch('/:id/display-name', ...mutate, async (c) => {
+  const body = await parseJsonBody(c.req.raw, displayNameSchema);
+  return ok(c, await withService(c, (s) => s.changeDisplayName({ businessId: c.get('businessId'), accountId: idParam(c.req.param('id')), actorUserId: c.get('userId'), displayName: body.displayName })));
+});
+
+cashierAccountRoutes.get('/:id/history', ...guard, async (c) => ok(c, await withService(c, (s) => s.history(c.get('businessId'), idParam(c.req.param('id'))))));
 
 for (const action of ['disable', 'enable', 'revoke'] as const) {
   cashierAccountRoutes.post(`/:id/${action}`, ...mutate, async (c) =>

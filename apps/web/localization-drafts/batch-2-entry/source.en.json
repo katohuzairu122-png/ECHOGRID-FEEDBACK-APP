@@ -1149,7 +1149,8 @@
             "unavailable": "Something went wrong. Please try again.",
             "off": "This is not available right now.",
             "rate": "Too many attempts. Please wait a moment.",
-            "verify": "Verify your phone number first."
+            "verify": "Verify your phone number first.",
+            "closed": "The 24-hour editing period for this post has ended."
           },
           "compose": {
             "title": "Write a post",
@@ -1271,7 +1272,13 @@
               "published": "Published",
               "rejected": "Not approved",
               "removed": "Removed"
-            }
+            },
+            "edit": "Edit",
+            "editLabel": "Your post",
+            "editSave": "Save changes",
+            "editCloses": "You can edit until",
+            "editClosed": "The 24-hour editing period has ended.",
+            "editSaved": "Your edit was saved."
           },
           "comments": {
             "title": "Comments",
@@ -3299,7 +3306,8 @@
           "changePasswordHint": "Choose a new password. The cashier is signed out of every device.",
           "newPassword": "New password",
           "changePasswordSubmit": "Change password",
-          "changePasswordDone": "Password changed. {name} was signed out of every device. Tell them the new password."
+          "changePasswordDone": "Password changed. {name} was signed out of every device. Tell them the new password.",
+          "editName": "Edit name"
         },
         "credential": {
           "title": "Cashier account ready",
@@ -3327,6 +3335,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "Cashier accounts are not available yet. Contact support.",
           "CASHIER_ACCOUNT_NOT_FOUND": "That account no longer exists.",
           "PERMISSION_DENIED": "You do not have permission to do that."
+        },
+        "rename": {
+          "title": "Edit display name",
+          "hint": "Only the name shown to staff changes. The sign-in username, password and branches stay the same.",
+          "label": "Display name",
+          "submit": "Save name",
+          "done": "The display name was updated.",
+          "needs": "Enter a name of 1 to 120 characters without angle brackets."
+        },
+        "history": {
+          "show": "Name history",
+          "hide": "Hide history",
+          "title": "Account history",
+          "loading": "Loading history…",
+          "empty": "No recorded changes yet.",
+          "nameChanged": "Display name changed",
+          "other": "Account changed"
         }
       }
     }

@@ -1149,7 +1149,8 @@
             "unavailable": "Bir sorun oluştu. Lütfen tekrar deneyin.",
             "off": "Bu özellik şu anda kullanılamıyor.",
             "rate": "Çok fazla deneme yapıldı. Lütfen biraz bekleyin.",
-            "verify": "Önce telefon numaranızı doğrulayın."
+            "verify": "Önce telefon numaranızı doğrulayın.",
+            "closed": "Bu gönderinin 24 saatlik düzenleme süresi doldu."
           },
           "compose": {
             "title": "Gönderi yaz",
@@ -1271,7 +1272,13 @@
               "published": "Yayında",
               "rejected": "Onaylanmadı",
               "removed": "Kaldırıldı"
-            }
+            },
+            "edit": "Düzenle",
+            "editLabel": "Gönderiniz",
+            "editSave": "Değişiklikleri kaydet",
+            "editCloses": "Şu zamana kadar düzenleyebilirsiniz",
+            "editClosed": "24 saatlik düzenleme süresi doldu.",
+            "editSaved": "Düzenlemeniz kaydedildi."
           },
           "comments": {
             "title": "Yorumlar",
@@ -3310,7 +3317,8 @@
           "changePasswordHint": "Yeni bir parola seçin. Kasiyerin tüm cihazlardaki oturumları kapatılır.",
           "newPassword": "Yeni parola",
           "changePasswordSubmit": "Parolayı değiştir",
-          "changePasswordDone": "Parola değiştirildi. {name} için tüm cihazlardaki oturumlar kapatıldı. Yeni parolayı kendisine bildirin."
+          "changePasswordDone": "Parola değiştirildi. {name} için tüm cihazlardaki oturumlar kapatıldı. Yeni parolayı kendisine bildirin.",
+          "editName": "Adı düzenle"
         },
         "errors": {
           "generic": "İşlem yapılamadı. Tekrar deneyin.",
@@ -3327,6 +3335,23 @@
           "CASHIER_CATALOG_NOT_SEEDED": "Kasiyer hesapları henüz kullanılamıyor. Destek ekibiyle iletişime geçin.",
           "CASHIER_ACCOUNT_NOT_FOUND": "Bu hesap artık mevcut değil.",
           "PERMISSION_DENIED": "Bu işlemi yapma izniniz yok."
+        },
+        "rename": {
+          "title": "Görünen adı düzenle",
+          "hint": "Yalnızca personele gösterilen ad değişir. Kullanıcı adı, parola ve şubeler aynı kalır.",
+          "label": "Görünen ad",
+          "submit": "Adı kaydet",
+          "done": "Görünen ad güncellendi.",
+          "needs": "Açılı ayraç olmadan 1 ila 120 karakterlik bir ad girin."
+        },
+        "history": {
+          "show": "Ad geçmişi",
+          "hide": "Geçmişi gizle",
+          "title": "Hesap geçmişi",
+          "loading": "Geçmiş yükleniyor…",
+          "empty": "Henüz kayıtlı değişiklik yok.",
+          "nameChanged": "Görünen ad değiştirildi",
+          "other": "Hesap değiştirildi"
         }
       }
     }

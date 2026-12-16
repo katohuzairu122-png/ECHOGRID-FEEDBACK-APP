@@ -743,7 +743,8 @@
           "unavailable": "Un problème est survenu. Veuillez réessayer.",
           "off": "Indisponible pour le moment.",
           "rate": "Trop de tentatives. Patientez un instant.",
-          "verify": "Vérifiez d’abord votre numéro de téléphone."
+          "verify": "Vérifiez d’abord votre numéro de téléphone.",
+          "closed": "Le délai de modification de 24 heures de cette publication est écoulé."
         },
         "profile": {
           "title": "Votre profil Communauté",
@@ -893,7 +894,13 @@
             "published": "Publiée",
             "rejected": "Non approuvée",
             "removed": "Supprimée"
-          }
+          },
+          "edit": "Modifier",
+          "editLabel": "Votre publication",
+          "editSave": "Enregistrer les modifications",
+          "editCloses": "Vous pouvez modifier jusqu'à",
+          "editClosed": "Le délai de modification de 24 heures est écoulé.",
+          "editSaved": "Votre modification a été enregistrée."
         },
         "comments": {
           "title": "Commentaires",

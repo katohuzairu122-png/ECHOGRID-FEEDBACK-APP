@@ -3,11 +3,12 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderWithIntl } from '@/test-utils';
 
 const m = vi.hoisted(() => ({
-  create: vi.fn(), reauth: vi.fn(), reset: vi.fn(), status: vi.fn(), branches: vi.fn(),
+  create: vi.fn(), rename: vi.fn(), history: vi.fn(), reauth: vi.fn(), reset: vi.fn(), status: vi.fn(), branches: vi.fn(),
 }));
 vi.mock('@/lib/actions/cashier-accounts', () => ({
   createCashierAccountAction: m.create, cashierReauthAction: m.reauth, resetCashierCredentialAction: m.reset,
   cashierAccountStatusAction: m.status, setCashierBranchesAction: m.branches,
+  renameCashierAction: m.rename, cashierHistoryAction: m.history,
 }));
 
 import { CashierAccountsView } from './cashier-accounts-view';
@@ -312,5 +313,69 @@ describe('cashier accounts view', () => {
     expect(screen.getByTestId('business-code')).toHaveTextContent('ABCDEFGHJK');
     expect(screen.getByText(/The code never changes/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /business code/i })).not.toBeInTheDocument();
+  });
+
+  it('E-4: renames through the owner proof, shows the confirmation and never sends credentials or branches', async () => {
+    m.reauth.mockResolvedValue({ status: 'reauthenticated' });
+    m.rename.mockResolvedValue({ status: 'renamed' });
+    view([account({})]);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit name' }));
+    const dialog = await screen.findByRole('dialog');
+    const input = within(dialog).getByLabelText('Display name');
+    expect(input).toHaveValue('Front till');
+    fireEvent.change(input, { target: { value: '  Counter 2  ' } });
+    fireEvent.change(within(dialog).getByLabelText(/password/i), { target: { value: 'owner-secret' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save name' }));
+    await waitFor(() => expect(m.rename).toHaveBeenCalledTimes(1));
+    const sent = m.rename.mock.calls[0]![1] as FormData;
+    expect(sent.get('accountId')).toBe('a1');
+    expect(sent.get('displayName')).toBe('Counter 2');
+    expect([...sent.keys()].sort()).toEqual(['accountId', 'displayName']);
+    expect(await screen.findByText('The display name was updated.')).toBeInTheDocument();
+  });
+
+  it('E-4: refuses an invalid name locally with an announced error and does not call the server', async () => {
+    view([account({})]);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit name' }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('Display name'), { target: { value: 'Bad <name>' } });
+    fireEvent.change(within(dialog).getByLabelText(/password/i), { target: { value: 'x' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save name' }));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('1 to 120 characters');
+    expect(within(dialog).getByLabelText('Display name')).toHaveAttribute('aria-invalid', 'true');
+    expect(m.reauth).not.toHaveBeenCalled();
+    expect(m.rename).not.toHaveBeenCalled();
+  });
+
+  it('E-4: a refused rename (permission) shows a plain message, never raw server text', async () => {
+    m.reauth.mockResolvedValue({ status: 'reauthenticated' });
+    m.rename.mockResolvedValue({ status: 'failed', error: 'PERMISSION_DENIED' });
+    view([account({})]);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit name' }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog).getByLabelText('Display name'), { target: { value: 'New name' } });
+    fireEvent.change(within(dialog).getByLabelText(/password/i), { target: { value: 'x' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save name' }));
+    expect(await within(dialog).findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByText('The display name was updated.')).not.toBeInTheDocument();
+  });
+
+  it('E-4: shows the name history as text, newest first, and an empty state', async () => {
+    m.history.mockResolvedValueOnce({ entries: [
+      { at: '2026-12-10T10:00:00Z', action: 'display_name_changed', actorUserId: 'u1', from: 'Front till', to: '<b>Counter</b>' },
+      { at: '2026-12-01T10:00:00Z', action: 'branches_changed', actorUserId: 'u1', from: null, to: null },
+    ] });
+    view([account({})]);
+    fireEvent.click(screen.getByRole('button', { name: 'Name history' }));
+    const panel = await screen.findByTestId('cashier-history');
+    await waitFor(() => expect(within(panel).getAllByRole('listitem')).toHaveLength(2));
+    expect(within(panel).getByText('<b>Counter</b>')).toBeInTheDocument();
+    expect(panel.querySelector('b')).toBeNull();
+    expect(within(panel).getByText('Account changed')).toBeInTheDocument();
+  });
+
+  it('E-4: a revoked account offers no rename', () => {
+    view([account({ status: 'revoked' })]);
+    expect(screen.queryByRole('button', { name: 'Edit name' })).not.toBeInTheDocument();
   });
 });

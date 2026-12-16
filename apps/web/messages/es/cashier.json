@@ -281,7 +281,8 @@
         "changePasswordHint": "Elija una contraseña nueva. El cajero cerrará sesión en todos sus dispositivos.",
         "newPassword": "Contraseña nueva",
         "changePasswordSubmit": "Cambiar contraseña",
-        "changePasswordDone": "Contraseña cambiada. {name} cerró sesión en todos sus dispositivos. Comuníquele la contraseña nueva."
+        "changePasswordDone": "Contraseña cambiada. {name} cerró sesión en todos sus dispositivos. Comuníquele la contraseña nueva.",
+        "editName": "Editar nombre"
       },
       "credential": {
         "title": "Cuenta de cajero lista",
@@ -309,6 +310,23 @@
         "CASHIER_CATALOG_NOT_SEEDED": "Las cuentas de cajeros aún no están disponibles. Contacte con soporte.",
         "CASHIER_ACCOUNT_NOT_FOUND": "Esa cuenta ya no existe.",
         "PERMISSION_DENIED": "No tiene permiso para hacer eso."
+      },
+      "rename": {
+        "title": "Editar el nombre mostrado",
+        "hint": "Solo cambia el nombre que ve el personal. El usuario, la contraseña y las sucursales no cambian.",
+        "label": "Nombre mostrado",
+        "submit": "Guardar nombre",
+        "done": "Se actualizó el nombre mostrado.",
+        "needs": "Escribe un nombre de 1 a 120 caracteres sin corchetes angulares."
+      },
+      "history": {
+        "show": "Historial del nombre",
+        "hide": "Ocultar historial",
+        "title": "Historial de la cuenta",
+        "loading": "Cargando historial…",
+        "empty": "Aún no hay cambios registrados.",
+        "nameChanged": "Nombre mostrado cambiado",
+        "other": "Cuenta modificada"
       }
     },
     "invitations": {

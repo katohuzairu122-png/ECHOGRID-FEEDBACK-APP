@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNull, like } from 'drizzle-orm';
 import type { Database, Transaction } from '../db/client';
 import { AppError } from '../lib/errors';
 import { PASSWORD_ITERATIONS } from '../auth/password';
@@ -296,6 +296,44 @@ export class ManagedCashierService {
         entityType: 'user', entityId: input.accountId, metadata: { from: before.loginUsername, to: username },
       });
       return this.summarise(row, await this.assignedBranches(tx, input.businessId, input.accountId));
+    });
+  }
+
+  /**
+   * PCC-OD-03 E-4. The display name is a label only: the account id, the login username and every transaction or audit attribution (all keyed by the
+   * immutable user id) never change. Each change is recorded in the append-only audit log with the previous and new name and the acting administrator.
+   */
+  async changeDisplayName(input: { businessId: string; accountId: string; actorUserId: string; displayName: string }): Promise<ManagedCashierSummary> {
+    const displayName = input.displayName.trim();
+    // eslint-disable-next-line no-control-regex
+    if (displayName.length < 1 || displayName.length > 120 || /[\u0000-\u001F\u007F<>]/.test(displayName)) throw new AppError('A display name of 1 to 120 characters is required.', 422, 'CASHIER_DISPLAY_NAME_INVALID');
+    return this.db.transaction(async (tx) => {
+      const before = await createRepositories(tx).users.findManagedById(input.businessId, input.accountId);
+      if (!before) throw notFound();
+      if (before.status === 'deactivated') throw new AppError('A revoked cashier account cannot be changed.', 409, 'CASHIER_ACCOUNT_REVOKED');
+      if (before.fullName === displayName) return this.summarise(before, await this.assignedBranches(tx, input.businessId, input.accountId));
+      const [row] = await tx.update(users).set({ fullName: displayName, updatedBy: input.actorUserId, updatedAt: new Date() })
+        .where(and(eq(users.id, input.accountId), eq(users.managedBusinessId, input.businessId))).returning();
+      if (!row) throw notFound();
+      await tx.insert(auditLog).values({
+        businessId: input.businessId, actorUserId: input.actorUserId, action: 'cashier_account.display_name_changed',
+        entityType: 'user', entityId: input.accountId, metadata: { from: before.fullName, to: displayName },
+      });
+      return this.summarise(row, await this.assignedBranches(tx, input.businessId, input.accountId));
+    });
+  }
+
+  /** The recorded changes of one cashier account of this business, newest first (display name, username, branch, credential and status events). */
+  async history(businessId: string, accountId: string): Promise<Array<{ at: Date; action: string; actorUserId: string | null; from: string | null; to: string | null }>> {
+    const account = await createRepositories(this.db).users.findManagedById(businessId, accountId);
+    if (!account) throw notFound();
+    const rows = await this.db.select().from(auditLog)
+      .where(and(eq(auditLog.businessId, businessId), eq(auditLog.entityType, 'user'), eq(auditLog.entityId, accountId), like(auditLog.action, 'cashier_account.%')))
+      .orderBy(desc(auditLog.createdAt)).limit(100);
+    return rows.map((r) => {
+      const m = (r.metadata ?? {}) as { from?: unknown; to?: unknown };
+      const text = (v: unknown) => (typeof v === 'string' ? v : null);
+      return { at: r.createdAt, action: r.action.slice('cashier_account.'.length), actorUserId: r.actorUserId, from: text(m.from), to: text(m.to) };
     });
   }
 

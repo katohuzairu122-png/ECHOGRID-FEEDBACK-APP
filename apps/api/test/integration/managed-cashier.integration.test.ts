@@ -365,7 +365,7 @@ describe.skipIf(!databaseUrl)('CASHIER-AUTH-02A managed cashier identity (real H
       const token = session.data.accessToken as string;
       const targets: [string, string][] = [
         ['GET', '/cashier-accounts'], ['POST', '/cashier-accounts/reauth'], ['POST', '/cashier-accounts'],
-        ['POST', `/cashier-accounts/${id}/reset-credential`], ['PATCH', `/cashier-accounts/${id}/username`],
+        ['POST', `/cashier-accounts/${id}/reset-credential`], ['PATCH', `/cashier-accounts/${id}/username`], ['PATCH', `/cashier-accounts/${id}/display-name`], ['GET', `/cashier-accounts/${id}/history`],
         ['POST', `/cashier-accounts/${id}/disable`], ['GET', '/cashier-sessions'], ['POST', '/cashier-sessions/revoke-all'],
         ['PATCH', '/auth/me'], ['POST', '/auth/password/change'],
       ];
@@ -531,6 +531,33 @@ describe.skipIf(!databaseUrl)('CASHIER-AUTH-02A managed cashier identity (real H
       expect((await adminCall('PATCH', `/cashier-accounts/${r.data.account.id}/username`, { username: 'rename2' })).data.username).toBe('rename2');
       expect(outcome(await signIn(codeA, 'rename1', 'lifecycle-pass-3'))).toEqual(GENERIC);
       expect((await signIn(codeA, 'rename2', 'lifecycle-pass-3')).status).toBe(200);
+    });
+
+    it('E-4: the display name can be changed with history, while the account id, sign-in name and credentials stay the same', async () => {
+      const r = await create('dname1', a1, { password: 'lifecycle-pass-dn' });
+      const id = r.data.account.id as string;
+      const changed = await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: '  Amina K.  ' });
+      expect(changed.status).toBe(200);
+      expect(changed.data.displayName).toBe('Amina K.');
+      expect(changed.data.id).toBe(id);
+      expect(changed.data.username).toBe('dname1');
+      // The same name again records nothing; a second real change adds a second entry.
+      await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: 'Amina K.' });
+      await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: 'Amina Kato' });
+      const history = await adminCall('GET', `/cashier-accounts/${id}/history`);
+      const names = (history.data as Array<{ action: string; from: string | null; to: string | null }>).filter((h) => h.action === 'display_name_changed');
+      expect(names.map((h) => [h.from, h.to])).toEqual([['Amina K.', 'Amina Kato'], ['Till dname1', 'Amina K.']]);
+      expect(history.data.every((h: { action: string }) => typeof h.action === 'string')).toBe(true);
+      // The cashier still signs in with the unchanged credentials; invalid names and foreign accounts are refused.
+      expect((await signIn(codeA, 'dname1', 'lifecycle-pass-dn')).status).toBe(200);
+      expect((await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: '   ' })).status).toBe(400);
+      expect((await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: 'x'.repeat(121) })).status).toBe(400);
+      expect((await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: 'a<b' })).error?.code).toBe('CASHIER_DISPLAY_NAME_INVALID');
+      expect((await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: 'Intruder' }, 'ownerB')).error?.code).toBe('CASHIER_ACCOUNT_NOT_FOUND');
+      expect((await adminCall('GET', `/cashier-accounts/${id}/history`, undefined, 'ownerB')).error?.code).toBe('CASHIER_ACCOUNT_NOT_FOUND');
+      // A revoked account is terminal.
+      await adminCall('POST', `/cashier-accounts/${id}/revoke`);
+      expect((await adminCall('PATCH', `/cashier-accounts/${id}/display-name`, { displayName: 'After revoke' })).error?.code).toBe('CASHIER_ACCOUNT_REVOKED');
     });
 
     it('concurrent identical status changes resolve to exactly one success', async () => {

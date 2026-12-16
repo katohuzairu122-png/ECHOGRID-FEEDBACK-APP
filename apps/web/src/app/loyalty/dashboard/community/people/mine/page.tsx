@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getOwnPosts, getOwnProfile, getOwnPostMedia } from '@/lib/community-social';
-import { WithdrawPostButton, OwnPostImageControls } from '../social-forms';
+import { WithdrawPostButton, OwnPostImageControls, EditOwnPost } from '../social-forms';
 import { RichContent } from '@/components/rich-content/rich-content';
 import styles from '../social.module.css';
 
@@ -26,6 +26,7 @@ export default async function MyPostsPage() {
                 <p className={styles.muted} data-testid="my-post-state">{KNOWN.has(p.state) ? t(`mine.states.${p.state}`) : p.state}</p>
                 <RichContent body={p.body} />
                 {(p.state === 'pending' || p.state === 'published') && media.status === 'ready' ? <OwnPostImageControls handle={p.handle} media={pictures.get(p.handle)} /> : null}
+                {(p.state === 'pending' || p.state === 'published') && p.editableUntil && Date.parse(p.editableUntil) > Date.now() ? <EditOwnPost handle={p.handle} body={p.body} editableUntil={p.editableUntil} /> : null}
                 {p.state === 'pending' || p.state === 'published' ? <WithdrawPostButton handle={p.handle} /> : null}
               </li>
             ))}

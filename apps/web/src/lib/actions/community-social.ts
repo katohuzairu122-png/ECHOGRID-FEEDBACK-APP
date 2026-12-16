@@ -10,7 +10,7 @@ import { IMAGE_TYPES, POST_KINDS, REPORT_REASONS } from '@/lib/community-social-
  * COM-LIVE web writes. Every action accepts ONLY the fields it names (anything else, including a forged customer id, is refused before any request),
  * and the customer always comes from the session. The API owns every rule; a 404 means the control is off.
  */
-export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify'; handle?: string; published?: true };
+export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify' | 'closed'; handle?: string; published?: true };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 const BASE = '/loyalty/dashboard/community';
@@ -26,6 +26,7 @@ function fail(error: unknown): SocialState {
     if (error.status === 404) return { error: 'off' };
     if (error.status === 429) return { error: 'rate' };
     if (error.code === 'PHONE_VERIFICATION_REQUIRED') return { error: 'verify' };
+    if (error.code === 'EDIT_WINDOW_CLOSED') return { error: 'closed' };
     if (error.status === 400 || error.status === 409) return { error: 'invalid' };
   }
   return { error: 'unavailable' };
@@ -135,6 +136,13 @@ export async function deleteCommentAction(_p: SocialState, form: FormData): Prom
   const handle = String(form.get('handle') ?? ''); const post = String(form.get('post') ?? '');
   if (!only(form, ['handle', 'post']) || !HANDLE.test(handle) || !HANDLE.test(post)) return { error: 'invalid' };
   return call(`/community/interactions/comments/${handle}`, 'DELETE', null, `${BASE}/feed/comments/${post}`);
+}
+/** E-5: edits the customer's OWN post. The 24-hour window is enforced by the server (the countdown on screen is informational); the published time is never changed. */
+export async function editPostAction(_p: SocialState, form: FormData): Promise<SocialState> {
+  const handle = String(form.get('handle') ?? '');
+  const body = String(form.get('body') ?? '').trim();
+  if (!only(form, ['handle', 'body']) || !HANDLE.test(handle) || body.length < 1 || body.length > 2000 || /[<>]/.test(body)) return { error: 'invalid' };
+  return call(`/community/posts/${handle}`, 'PATCH', { body }, `${BASE}/people/mine`);
 }
 /** Withdraws the customer's OWN post (pending or published). */
 export async function withdrawPostAction(_p: SocialState, form: FormData): Promise<SocialState> {

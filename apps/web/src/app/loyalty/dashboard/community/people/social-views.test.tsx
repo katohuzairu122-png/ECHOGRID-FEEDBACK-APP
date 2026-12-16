@@ -9,18 +9,37 @@ import ar from '../../../../../../messages/ar/loyalty.json';
 import { PeopleView } from './people-view';
 import { NotificationsView } from './notifications/notifications-view';
 import { JourneysView } from './journeys/journeys-view';
-import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton } from './social-forms';
+import { PostActions, ConnectionButton, CommentActions, WithdrawPostButton, EditOwnPost, ComposeForm } from './social-forms';
+import { fireEvent, render } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import bcEn from '../../../../../../messages/en/businessCommunity.json';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock('@/lib/actions/community-social', async () => {
   const noop = vi.fn(async () => ({}));
   return { saveProfileAction: noop, followAction: noop, blockAction: noop, createPostAction: noop, likeAction: noop, reshareAction: noop, commentAction: noop, reportAction: noop,
-    markReadAction: noop, markAllReadAction: noop, setNotificationPreferenceAction: noop, shareJourneyAction: noop, deleteCommentAction: noop, withdrawPostAction: noop,
+    markReadAction: noop, markAllReadAction: noop, setNotificationPreferenceAction: noop, shareJourneyAction: noop, deleteCommentAction: noop, withdrawPostAction: noop, editPostAction: noop,
     POST_KINDS: ['status', 'purchase_experience', 'recommendation', 'loyalty_journey'],
     REPORT_REASONS: ['hate_or_harassment', 'threats', 'sexual_content', 'illegal_goods_services', 'fraud_or_scam', 'impersonation', 'personal_data', 'misleading_claim', 'competitor_disparagement', 'unsafe_link', 'spam_or_duplicate'] };
 });
 const ID = '11111111-1111-4111-8111-111111111111';
 const NONE: { status: 'ready'; data: { items: never[]; nextCursor: null } } = { status: 'ready', data: { items: [], nextCursor: null } };
+
+describe('Customer composer language (PCC-OD-03 D-4)', () => {
+  it('starts in the given language, lets the author pick any content language, and sets the text direction from the choice', () => {
+    render(<NextIntlClientProvider locale="en" messages={{ loyalty: en, businessCommunity: bcEn }}><ComposeForm locale="es" displayName="Sam" /></NextIntlClientProvider>);
+    const select = screen.getByLabelText('Language of the post') as HTMLSelectElement;
+    expect(select.value).toBe('es');
+    expect([...select.options].map((o) => o.value)).toEqual(['en', 'fr', 'es', 'ar']);
+    const body = document.getElementById('cp-body') as HTMLTextAreaElement;
+    expect(body.getAttribute('dir')).toBe('ltr');
+    fireEvent.change(select, { target: { value: 'ar' } });
+    expect(select.name).toBe('contentLocale');
+    expect(select.value).toBe('ar');
+    expect(body.getAttribute('dir')).toBe('rtl');
+    expect(body.getAttribute('lang')).toBe('ar');
+  });
+});
 
 describe('People', () => {
   it('asks for a profile first and explains what is shown', () => {
@@ -91,6 +110,19 @@ describe('COMMUNITY-FINAL-01 controls', () => {
     renderWithIntl(<CommentActions post={H} handle={H} mine={false} />);
     expect(screen.getByRole('button', { name: 'Report' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
+  });
+  it('E-5: an open window shows Edit, a prefilled form and the time left; it never resets the window', () => {
+    const until = new Date(Date.now() + 5 * 3600_000).toISOString();
+    renderWithIntl(<EditOwnPost handle={H} body="Original words" editableUntil={until} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(screen.getByLabelText('Your post')).toHaveValue('Original words');
+    expect(screen.getByTestId('edit-countdown')).toHaveTextContent(/You can edit until/);
+    expect(screen.getByTestId('edit-countdown')).toHaveTextContent(/in 5 hours/);
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled();
+  });
+  it('E-5: once the window has passed there is no Edit control at all', () => {
+    renderWithIntl(<EditOwnPost handle={H} body="Old" editableUntil={new Date(Date.now() - 1000).toISOString()} />);
+    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull();
   });
   it('withdrawing a post is a labelled button', () => {
     renderWithIntl(<WithdrawPostButton handle={H} />);
