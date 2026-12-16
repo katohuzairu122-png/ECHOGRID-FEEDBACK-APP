@@ -5,17 +5,23 @@
  * presentation: digit grouping, locale digits and currency placement. KWD keeps three decimals.
  * Rendering never rounds: an amount needing more decimals than the scale is refused.
  */
+import { currencyExponent } from '@echo-grid-feedback/shared-types';
 import { fromMilli, MoneyTextError } from '../loyalty/money-storage';
 
 export type DisplayLocale = 'en' | 'ar';
 
 const ARABIC_INDIC = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-const CURRENCY_SCALE: Readonly<Record<string, number>> = { KWD: 3, BHD: 3, OMR: 3, USD: 2, EUR: 2, GBP: 2, AED: 2, SAR: 2 };
+/** ISO 4217 codes that denote no currency at all; they are never displayed as money. */
+const NOT_A_CURRENCY: ReadonlySet<string> = new Set(['XXX', 'XTS']);
 
+/** PCC-OD-03 REWARD-01: one source of truth for minor units (the shared ISO 4217 table), so display can never disagree with calculation. */
 export const currencyScale = (currency: string): number => {
-  const s = CURRENCY_SCALE[currency];
-  if (s === undefined) throw new MoneyTextError('INVALID_FORMAT', `Unsupported currency ${currency}.`);
-  return s;
+  if (NOT_A_CURRENCY.has(currency)) throw new MoneyTextError('INVALID_FORMAT', `Unsupported currency ${currency}.`);
+  try {
+    return currencyExponent(currency);
+  } catch {
+    throw new MoneyTextError('INVALID_FORMAT', `Unsupported currency ${currency}.`);
+  }
 };
 
 const group = (whole: string, sep: string): string => whole.replace(/\B(?=(\d{3})+(?!\d))/g, sep);

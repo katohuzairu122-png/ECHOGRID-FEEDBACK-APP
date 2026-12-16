@@ -21,5 +21,10 @@ describe('money display', () => {
   it('refuses negatives and unknown currencies', () => {
     expect(() => formatMoney(-1n, 'KWD')).toThrow(MoneyTextError);
     expect(() => currencyScale('XXX')).toThrow(MoneyTextError);
+    expect(() => currencyScale('CLF')).toThrow(MoneyTextError);
+    expect(() => currencyScale('usd')).toThrow(MoneyTextError);
+    expect(currencyScale('JPY')).toBe(0);
+    expect(currencyScale('JOD')).toBe(3);
+    expect(currencyScale('NGN')).toBe(2);
   });
 });

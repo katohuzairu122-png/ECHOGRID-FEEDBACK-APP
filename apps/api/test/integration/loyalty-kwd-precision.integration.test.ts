@@ -85,6 +85,27 @@ describe.skipIf(!process.env.DATABASE_URL)('KWD three-decimal money (integration
     await buy(b, account, 12.34, `u-${run}-2`);
   });
 
+  it('REWARD-01: a zero-decimal currency (JPY) takes whole units only, stores them exactly and earns points from integer arithmetic', async () => {
+    const b = await business('JPY');
+    const account = await member(b.businessId);
+    await activate(b.businessId, 'LP-03', { pointsPerCurrencyUnit: '0.01' });
+    await buy(b, account, 2599, `j-${run}-1`);
+    expect((await admin.query(`select qualifying_amount from loyalty_purchase_events where business_id=$1 and idempotency_key=$2`, [b.businessId, `j-${run}-1`])).rows[0].qualifying_amount).toBe('2599.000');
+    // 2599 yen at 0.01 points per yen: floor(25.99) = 25 points.
+    expect((await admin.query(`select points from loyalty_accounts where id=$1`, [account])).rows[0].points).toBe(25);
+    await expect(buy(b, account, '2599.5', `j-${run}-2`)).rejects.toMatchObject({ code: 'INVALID_PURCHASE_AMOUNT' });
+    await expect(buy(b, account, 12.5, `j-${run}-3`)).rejects.toMatchObject({ code: 'INVALID_PURCHASE_AMOUNT' });
+  });
+
+  it('REWARD-01: a three-decimal currency other than KWD (JOD) behaves like KWD', async () => {
+    const b = await business('JOD');
+    const account = await member(b.businessId);
+    await activate(b.businessId, 'LP-03', { pointsPerCurrencyUnit: '10' });
+    await buy(b, account, '7.125', `d-${run}-1`);
+    expect((await admin.query(`select points from loyalty_accounts where id=$1`, [account])).rows[0].points).toBe(71);
+    await expect(buy(b, account, '7.1255', `d-${run}-2`)).rejects.toMatchObject({ code: 'INVALID_PURCHASE_AMOUNT' });
+  });
+
   it('spend-based milestones in KWD are exact to the fils at the boundary', async () => {
     const b = await business('KWD');
     const reward = (await repos.loyaltyRewards.create({ businessId: b.businessId, name: 'Prize', type: 'free_item', status: 'active', createdBy: ownerId } as never)).id;

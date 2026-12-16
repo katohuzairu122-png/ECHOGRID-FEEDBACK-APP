@@ -127,3 +127,30 @@ describe('percentOf', () => {
     expect(code(() => percentOf(100n, 0.5))).toBe('INVALID_RATE');
   });
 });
+
+describe('REWARD-01: ISO 4217 minor units beyond KWD (PCC-OD-03)', () => {
+  it.each(['BIF', 'CLP', 'DJF', 'GNF', 'ISK', 'JPY', 'KMF', 'KRW', 'PYG', 'RWF', 'UGX', 'UYI', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'])('%s has no fractional digits and refuses any', (c) => {
+    expect(currencyExponent(c)).toBe(0);
+    expect(parseMoney('1500', c)).toBe(1500n);
+    expect(code(() => parseMoney('1500.5', c))).toBe('TOO_MANY_DECIMALS');
+    expect(formatMoney(1500n, c)).toBe('1500');
+  });
+  it.each(['BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'])('%s keeps three decimals', (c) => {
+    expect(currencyExponent(c)).toBe(3);
+    expect(parseMoney('1.005', c)).toBe(1005n);
+    expect(code(() => parseMoney('1.0005', c))).toBe('TOO_MANY_DECIMALS');
+    expect(formatMoney(1005n, c)).toBe('1.005');
+  });
+  it('keeps two decimals for ordinary currencies, including ones with unusual subunits', () => {
+    for (const c of ['USD', 'EUR', 'GBP', 'NGN', 'KES', 'HUF', 'MRU', 'MGA', 'AED']) expect(currencyExponent(c)).toBe(2);
+  });
+  it('refuses the four-digit accounting units instead of rounding them', () => {
+    expect(code(() => currencyExponent('CLF'))).toBe('INVALID_CURRENCY');
+    expect(code(() => parseMoney('1.0001', 'UYW'))).toBe('INVALID_CURRENCY');
+  });
+  it('keeps the maximum amount rule per currency and integer arithmetic for zero-decimal currencies', () => {
+    expect(parseMoney('1000000', 'JPY')).toBe(1_000_000n);
+    expect(code(() => parseMoney('1000001', 'JPY'))).toBe('TOO_LARGE');
+    expect(pointsFor(parseMoney('2500', 'UGX'), 'UGX', parseRate('0.01'))).toBe(25);
+  });
+});
