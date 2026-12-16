@@ -6,7 +6,7 @@ import { WorkspaceNavigation } from '@/components/workspace/workspace-navigation
 import { DEPARTMENT_IDS, workspacesFor, type ConsoleControls } from '@/lib/platform-console';
 
 /** Deployment controls that gate a workspace's listing (the API and page still enforce their own gates). */
-export const consoleControls = (): ConsoleControls => ({ GOV_ENG_SUPPORT_WEB_ENABLED: process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true', QUALITY_REPORTS_ENABLED: process.env.QUALITY_REPORTS_ENABLED === 'true' });
+export const consoleControls = (): ConsoleControls => ({ GOV_ENG_SUPPORT_WEB_ENABLED: process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true', QUALITY_REPORTS_ENABLED: process.env.QUALITY_REPORTS_ENABLED === 'true', TRANSLATION_GOVERNANCE_ENABLED: process.env.TRANSLATION_GOVERNANCE_ENABLED === 'true' });
 
 type PlatformRole = NonNullable<CurrentUserDto['platformRole']>;
 export async function PlatformNav({ role }: { role: PlatformRole }) {

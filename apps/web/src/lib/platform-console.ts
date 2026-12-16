@@ -21,7 +21,7 @@ export interface PlatformWorkspace {
   roles: readonly PlatformRole[];
   status: WorkspaceStatus;
   /** An optional deployment control; the workspace is listed only when it reports enabled. */
-  enabledWhen?: 'GOV_ENG_SUPPORT_WEB_ENABLED' | 'QUALITY_REPORTS_ENABLED';
+  enabledWhen?: 'GOV_ENG_SUPPORT_WEB_ENABLED' | 'QUALITY_REPORTS_ENABLED' | 'TRANSLATION_GOVERNANCE_ENABLED';
 }
 
 const ALL: readonly PlatformRole[] = ['support', 'billing', 'admin'];
@@ -57,6 +57,7 @@ export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
     { href: '/platform/support', label: 'console:support', icon: 'chat', roles: ADMIN, status: 'limited', enabledWhen: 'GOV_ENG_SUPPORT_WEB_ENABLED' },
     { href: '/platform/communications', label: 'console:communications', icon: 'chart', roles: ADMIN, status: 'limited' },
     { href: '/platform/quality', label: 'console:quality', icon: 'chat', roles: SUPPORT_UP, status: 'available', enabledWhen: 'QUALITY_REPORTS_ENABLED' },
+    { href: '/platform/translation', label: 'console:translation', icon: 'settings', roles: SUPPORT_UP, status: 'available', enabledWhen: 'TRANSLATION_GOVERNANCE_ENABLED' },
   ],
   access: [
     { href: '/platform/audit-log', label: 'auditLog', icon: 'chart', roles: ALL, status: 'limited' },

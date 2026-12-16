@@ -419,7 +419,8 @@
       "staff": "Acceso del personal",
       "configuration": "Resumen de configuración",
       "operations": "Resumen de operaciones",
-      "quality": "Calidad y comentarios"
+      "quality": "Calidad y comentarios",
+      "translation": "Gobernanza de traducciones"
     },
     "status": {
       "available": "Disponible",
@@ -626,6 +627,43 @@
       },
       "revisionLabel": "Versión del idioma",
       "appVersionLabel": "Versión de la aplicación"
+    },
+    "translation": {
+      "description": "Clase de publicación y pruebas de cada idioma redactado, y correcciones propuestas para sus textos. Un idioma solo aparece como revisado por personas si un registro lo indica.",
+      "colLanguage": "Idioma",
+      "colClass": "Clase",
+      "colRevision": "Versión registrada",
+      "colCorrections": "Correcciones abiertas",
+      "colReports": "Informes de texto abiertos",
+      "evidence": "Registros de validación: {ai}. Registros de revisión comunitaria: {community}.",
+      "queueTitle": "Correcciones propuestas",
+      "empty": "Ninguna corrección coincide.",
+      "class": {
+        "AI_TRANSLATED": "Redactado por máquina, sin revisar",
+        "AI_VALIDATED": "Validado por IA (no es revisión de un hablante nativo)",
+        "COMMUNITY_REVIEWED": "Revisado por la comunidad",
+        "PROFESSIONALLY_REVIEWED": "Revisado por profesionales"
+      },
+      "statuses": {
+        "REPORTED": "Notificada",
+        "VALIDATION": "En validación",
+        "REVIEW": "En revisión",
+        "APPROVED": "Aprobada",
+        "CORRECTED": "Corregida",
+        "RELEASED": "Publicada",
+        "REJECTED": "No aceptada"
+      },
+      "createTitle": "Proponer una corrección",
+      "createKey": "Identificador del texto",
+      "createText": "Texto propuesto",
+      "createSubmit": "Proponer",
+      "proposedLabel": "Texto propuesto",
+      "releaseLabel": "Referencia de publicación",
+      "formRelease": "Referencia del cambio gobernado que regeneró la versión",
+      "errAdmin": "Solo un administrador de la plataforma puede hacerlo.",
+      "errApprover": "Quien propuso una corrección no puede aprobarla.",
+      "errRevision": "La versión de este idioma no ha cambiado desde la propuesta. Publique primero el cambio gobernado.",
+      "back": "Volver a la gobernanza de traducciones"
     }
   }
 }
