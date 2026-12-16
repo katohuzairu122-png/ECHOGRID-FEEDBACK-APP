@@ -2,15 +2,25 @@
  * Exact-decimal money for loyalty earning (REWARD-02A / RW-D7).
  *
  * Money is held as an integer count of the currency's MINOR units (BigInt), never as a JavaScript float. The Kuwaiti dinar has three
- * fractional digits; every other currency keeps two until the Owner extends CURRENCY_EXPONENTS (the list beyond KWD is an open Owner
- * decision, REWARD-01 section 8.5). Input with more fractional digits than the currency allows is REJECTED, never silently rounded.
+ * fractional digits; the rest of the ISO 4217 table is in CURRENCY_EXPONENTS (Owner approval PCC-OD-03, 2026-12-16). Input with more fractional digits than the currency allows is REJECTED, never silently rounded.
  */
 
 /**
- * Currencies that do not use two fractional digits. Extending this table is an Owner decision. CASHIER-CX-02G (Owner directive): KWD 3,
- * USD 2 (the default) and UGX 0 (ISO 4217, no minor unit). Every other currency keeps two until the Owner extends the list.
+ * ISO 4217 minor-unit exponents for every circulating currency that does NOT use two fractional digits (PCC-OD-03 REWARD-01). Any other 3-letter code keeps
+ * the ISO default of two. Amounts stay integers of the currency's minor unit; the exponent only decides how many decimals the entered text may carry.
+ *  - Zero decimals: the franc, won, yen, dong and similar currencies.
+ *  - Three decimals: the Gulf, Iraqi, Jordanian, Libyan and Tunisian currencies.
+ * Source: ISO 4217 (current list). Funds and accounting units with four minor-unit digits (CLF, UYW) are listed in UNSUPPORTED_PRECISION_CURRENCIES.
  */
-export const CURRENCY_EXPONENTS: Readonly<Record<string, number>> = Object.freeze({ KWD: 3, UGX: 0 });
+export const CURRENCY_EXPONENTS: Readonly<Record<string, number>> = Object.freeze({
+  BIF: 0, CLP: 0, DJF: 0, GNF: 0, ISK: 0, JPY: 0, KMF: 0, KRW: 0, PYG: 0, RWF: 0, UGX: 0, UYI: 0, VND: 0, VUV: 0, XAF: 0, XOF: 0, XPF: 0,
+  BHD: 3, IQD: 3, JOD: 3, KWD: 3, LYD: 3, OMR: 3, TND: 3,
+});
+/**
+ * ISO 4217 codes that need FOUR minor-unit digits. Loyalty storage holds at most three decimals (migration 0108), so these are refused rather than
+ * silently rounded. Supporting them needs a storage migration and an Owner decision.
+ */
+export const UNSUPPORTED_PRECISION_CURRENCIES: ReadonlySet<string> = new Set(['CLF', 'UYW']);
 export const DEFAULT_CURRENCY_EXPONENT = 2;
 /** The largest single amount accepted, in whole currency units (unchanged from the existing API limit). */
 export const MAX_MONEY_MAJOR_UNITS = 1_000_000n;
@@ -38,6 +48,7 @@ const DECIMAL = /^(\d{1,15})(?:\.(\d{1,15}))?$/;
 
 export function currencyExponent(currency: string): number {
   if (!CURRENCY_CODE.test(currency)) throw new MoneyError('INVALID_CURRENCY', 'Currency must be a three-letter ISO 4217 code.');
+  if (UNSUPPORTED_PRECISION_CURRENCIES.has(currency)) throw new MoneyError('INVALID_CURRENCY', `${currency} needs four decimal places, which loyalty storage does not support.`);
   return CURRENCY_EXPONENTS[currency] ?? DEFAULT_CURRENCY_EXPONENT;
 }
 
@@ -81,6 +92,8 @@ export function formatMoney(minor: bigint, currency: string): string {
   const abs = negative ? -minor : minor;
   const unit = pow10(exponent);
   const whole = abs / unit;
+  // A zero-decimal currency (JPY, UGX, ...) has no fractional part at all: "1500", never "1500.0".
+  if (exponent === 0) return `${negative ? '-' : ''}${whole}`;
   const fraction = (abs % unit).toString().padStart(exponent, '0');
   return `${negative ? '-' : ''}${whole}.${fraction}`;
 }

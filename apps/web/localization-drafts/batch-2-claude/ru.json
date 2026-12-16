@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Только развёртывание",
   "platform.console.config.classOperational": "Операционный",
   "platform.console.config.classRestricted": "Ограничен",
-  "platform.console.config.classProhibited": "Никогда не редактируется"
+  "platform.console.config.classProhibited": "Никогда не редактируется",
+  "dashboard.publicProfile.fieldErrors.required": "Это поле обязательно.",
+  "dashboard.publicProfile.fieldErrors.length": "Этот текст слишком короткий или слишком длинный. Проверьте ограничение длины для этого поля.",
+  "dashboard.publicProfile.fieldErrors.characters": "Удалите неподдерживаемые, скрытые или управляющие символы.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Удалите из этого текста веб-адреса, адреса электронной почты и номера телефонов. Используйте вместо этого поля сайта, контактов или соцсетей.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Это значение недопустимо.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Введите полный адрес https:// без порта, имени пользователя и пароля.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Введите допустимый двухбуквенный код страны, например GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Введите допустимое время открытия и закрытия.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Этот адрес не принадлежит выбранной социальной сети.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Эта запись уже используется. Удалите дубликат.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Эти часы работы пересекаются. Измените их.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Здесь слишком много записей или строк. Удалите некоторые.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Для этой записи это недопустимо.",
+  "dashboard.publicProfile.fieldErrors.summary": "Некоторые данные нужно исправить. Первое выделено ниже."
 }

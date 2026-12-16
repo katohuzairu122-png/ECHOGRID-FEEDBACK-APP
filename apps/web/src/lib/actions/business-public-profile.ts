@@ -5,10 +5,13 @@ import { ApiError } from '@/lib/api-error';
 import { apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import type { PublicProfileContent } from '@/lib/business-public-profile-types';
+import { readProfileFieldErrors, type ProfileFieldError } from '@/lib/public-profile-errors';
 
 export interface PublicProfileFormState {
   /** A stable code the screen translates; never raw server text. */
   errorCode?: 'NO_BUSINESS' | 'INVALID' | 'NOT_ALLOWED' | 'CONFLICT' | 'UNAVAILABLE' | 'FAILED';
+  /** BDPN-FIX-03C: the exact fields the API refused and why (rule codes only; the rejected text is never returned). */
+  fieldErrors?: ProfileFieldError[];
   done?: 'saved' | 'submitted' | 'withdrawn' | 'republished';
 }
 
@@ -18,7 +21,10 @@ const PATH = '/dashboard/profile/public';
 function fail(error: unknown): PublicProfileFormState {
   if (error instanceof ApiError) {
     if (error.status === 404) return { errorCode: 'UNAVAILABLE' };
-    if (error.status === 422 || error.status === 400) return { errorCode: 'INVALID' };
+    if (error.status === 422 || error.status === 400) {
+      const fieldErrors = readProfileFieldErrors(error.details);
+      return fieldErrors.length > 0 ? { errorCode: 'INVALID', fieldErrors } : { errorCode: 'INVALID' };
+    }
     if (error.status === 403) return { errorCode: 'NOT_ALLOWED' };
     if (error.status === 409) return { errorCode: 'CONFLICT' };
   }

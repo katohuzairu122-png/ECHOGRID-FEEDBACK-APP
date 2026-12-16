@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button, Input, Label, Textarea } from '@/components/ui';
+import { resolveProfileFieldErrors, type ProfileFormMap } from '@/lib/public-profile-errors';
 import { businessPublicProfileAction, type PublicProfileFormState } from '@/lib/actions/business-public-profile';
 import {
   PROFILE_LOCALES,
@@ -112,6 +113,25 @@ export function PublicProfileForm({
   useEffect(() => {
     if (attempted && anyMissing) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [attempted, anyMissing]);
+  // BDPN-FIX-03C: the API's field-specific refusals, mapped to the exact control (positions follow the payload that was submitted).
+  const formMap = useMemo<ProfileFormMap>(() => ({
+    translationLocales: PROFILE_LOCALES.filter((locale) => rows[locale]!.displayName.trim() !== ''),
+    primary,
+    locationScreenIndexes: locations.flatMap((l, i) => ((l.label ?? '').trim() !== '' || (l.city ?? '').trim() !== '' ? [i] : [])),
+    hourDays: WEEKDAYS.filter((d) => (days[d]!.closed) || (days[d]!.open && days[d]!.close)),
+    socialPlatforms: SOCIAL_PLATFORMS.filter((p) => social[p]!.trim() !== ''),
+  }), [rows, primary, locations, days, social]);
+  const server = useMemo(() => resolveProfileFieldErrors(state.fieldErrors ?? [], formMap), [state.fieldErrors, formMap]);
+  const focusedFor = useRef<unknown>(null);
+  useEffect(() => {
+    if (!state.fieldErrors || focusedFor.current === state.fieldErrors || server.ordered.length === 0) return;
+    focusedFor.current = state.fieldErrors;
+    const target = document.getElementById(server.ordered[0]!.id);
+    target?.scrollIntoView?.({ block: 'center' });
+    target?.focus();
+  }, [state.fieldErrors, server]);
+  const serverProps = (id: string) => (server.byId[id] ? { 'aria-invalid': true as const, 'aria-describedby': `${id}-error`, className: 'border-danger ring-1 ring-danger' } : {});
+  const ServerMessage = ({ id }: { id: string }) => (server.byId[id] ? <p id={`${id}-error`} role="alert" className="text-xs font-medium text-danger" data-testid="field-error">{t(`fieldErrors.${server.byId[id]!.messageKey}`)}</p> : null);
   const flag = (bad: boolean) => (attempted && bad ? { 'aria-invalid': true, className: 'border-danger ring-1 ring-danger' } : {});
   const Tag = ({ required }: { required: boolean }) => (
     <span className={`ms-2 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${required ? 'bg-amber-100 text-amber-900' : 'bg-neutral-100 text-neutral-600'}`} data-testid={required ? 'tag-required' : 'tag-optional'}>
@@ -138,25 +158,29 @@ export function PublicProfileForm({
           <p className="text-xs text-neutral-600">{locale === primary ? t('defaultLanguageNote') : t('optionalTranslation')}</p>
           <div className="flex flex-col gap-1">
             <Label htmlFor={`pp-name-${locale}`}>{t('displayName')}{locale === primary ? <Tag required /> : <Tag required={false} />}</Label>
-            <Input id={`pp-name-${locale}`} {...(locale === primary ? flag(missingText('displayName')) : {})} value={rows[locale]!.displayName} maxLength={80} onChange={(e) => setRow(locale, { displayName: e.target.value })} />
+            <Input id={`pp-name-${locale}`} {...(locale === primary ? flag(missingText('displayName')) : {})} {...serverProps(`pp-name-${locale}`)} value={rows[locale]!.displayName} maxLength={80} onChange={(e) => setRow(locale, { displayName: e.target.value })} />
             {locale === primary ? <Missing show={missingText('displayName')} /> : null}
+            <ServerMessage id={`pp-name-${locale}`} />
           </div>
           <div className="flex flex-col gap-1">
             <Label htmlFor={`pp-summary-${locale}`}>{t('summary')}{locale === primary ? <Tag required /> : <Tag required={false} />}</Label>
-            <Input id={`pp-summary-${locale}`} {...(locale === primary ? flag(missingText('summary')) : {})} value={rows[locale]!.summary} maxLength={160} onChange={(e) => setRow(locale, { summary: e.target.value })} />
+            <Input id={`pp-summary-${locale}`} {...(locale === primary ? flag(missingText('summary')) : {})} {...serverProps(`pp-summary-${locale}`)} value={rows[locale]!.summary} maxLength={160} onChange={(e) => setRow(locale, { summary: e.target.value })} />
             {locale === primary ? <Missing show={missingText('summary')} /> : null}
+            <ServerMessage id={`pp-summary-${locale}`} />
           </div>
           <div className="flex flex-col gap-1">
             <Label htmlFor={`pp-desc-${locale}`}>{t('description')}{locale === primary ? <Tag required /> : <Tag required={false} />}</Label>
-            <Textarea id={`pp-desc-${locale}`} {...(locale === primary ? flag(missingText('description')) : {})} rows={4} value={rows[locale]!.description} maxLength={1000} onChange={(e) => setRow(locale, { description: e.target.value })} />
+            <Textarea id={`pp-desc-${locale}`} {...(locale === primary ? flag(missingText('description')) : {})} {...serverProps(`pp-desc-${locale}`)} rows={4} value={rows[locale]!.description} maxLength={1000} onChange={(e) => setRow(locale, { description: e.target.value })} />
             {locale === primary ? <Missing show={missingText('description')} /> : null}
+            <ServerMessage id={`pp-desc-${locale}`} />
           </div>
         </fieldset>
       ))}
 
       <div className="flex flex-col gap-1">
         <Label htmlFor="pp-website">{t('website')}<Tag required={false} /></Label>
-        <Input id="pp-website" type="url" inputMode="url" placeholder="https://" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        <Input id="pp-website" {...serverProps('pp-website')} type="url" inputMode="url" placeholder="https://" value={website} onChange={(e) => setWebsite(e.target.value)} />
+        <ServerMessage id="pp-website" />
         <p className="text-xs text-neutral-500">{t('websiteHint')}</p>
       </div>
 
@@ -168,15 +192,18 @@ export function PublicProfileForm({
           <div key={index} className="grid gap-3 rounded-lg border border-neutral-200 p-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1 sm:col-span-2">
               <Label htmlFor={`pp-loc-label-${index}`}>{t('locationLabel')}<Tag required /></Label>
-              <Input id={`pp-loc-label-${index}`} {...flag(filledLocations.includes(location) && !location.label.trim())} value={location.label} maxLength={100} onChange={(e) => setLocation(index, { label: e.target.value })} />
+              <Input id={`pp-loc-label-${index}`} {...flag(filledLocations.includes(location) && !location.label.trim())} {...serverProps(`pp-loc-label-${index}`)} value={location.label} maxLength={100} onChange={(e) => setLocation(index, { label: e.target.value })} />
+              <ServerMessage id={`pp-loc-label-${index}`} />
             </div>
             <div className="flex flex-col gap-1">
               <Label htmlFor={`pp-loc-city-${index}`}>{t('city')}<Tag required /></Label>
-              <Input id={`pp-loc-city-${index}`} {...flag(filledLocations.includes(location) && placeMissing(location, 'city'))} value={location.city ?? ''} maxLength={80} onChange={(e) => setLocation(index, { city: e.target.value })} />
+              <Input id={`pp-loc-city-${index}`} {...flag(filledLocations.includes(location) && placeMissing(location, 'city'))} {...serverProps(`pp-loc-city-${index}`)} value={location.city ?? ''} maxLength={80} onChange={(e) => setLocation(index, { city: e.target.value })} />
+              <ServerMessage id={`pp-loc-city-${index}`} />
             </div>
             <div className="flex flex-col gap-1">
               <Label htmlFor={`pp-loc-country-${index}`}>{t('country')}<Tag required /></Label>
-              <Input id={`pp-loc-country-${index}`} {...flag(filledLocations.includes(location) && placeMissing(location, 'countryCode'))} value={location.countryCode ?? ''} maxLength={2} placeholder="GB" autoCapitalize="characters" onChange={(e) => setLocation(index, { countryCode: e.target.value.toUpperCase() })} />
+              <Input id={`pp-loc-country-${index}`} {...flag(filledLocations.includes(location) && placeMissing(location, 'countryCode'))} {...serverProps(`pp-loc-country-${index}`)} value={location.countryCode ?? ''} maxLength={2} placeholder="GB" autoCapitalize="characters" onChange={(e) => setLocation(index, { countryCode: e.target.value.toUpperCase() })} />
+              <ServerMessage id={`pp-loc-country-${index}`} />
             </div>
             {locations.length > 1 ? (
               <div className="sm:col-span-2">
@@ -200,15 +227,15 @@ export function PublicProfileForm({
         <legend className="px-1 text-sm font-semibold text-neutral-800">{t('hoursTitle')}<Tag required={false} /></legend>
         <p className="text-xs text-neutral-500">{t('hoursHint')}</p>
         {WEEKDAYS.map((d) => (
-          <div key={d} className="grid grid-cols-[5rem_1fr_1fr_auto] items-center gap-2 text-sm">
+          <div key={d} className="flex flex-col gap-1"><div className="grid grid-cols-[5rem_1fr_1fr_auto] items-center gap-2 text-sm">
             <span>{t(`days.${d}`)}</span>
-            <Input type="time" aria-label={`${t(`days.${d}`)} ${t('opens')}`} disabled={days[d]!.closed} value={days[d]!.open} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, open: e.target.value } }))} />
+            <Input id={`pp-hours-${d}-open`} {...serverProps(`pp-hours-${d}-open`)} type="time" aria-label={`${t(`days.${d}`)} ${t('opens')}`} disabled={days[d]!.closed} value={days[d]!.open} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, open: e.target.value } }))} />
             <Input type="time" aria-label={`${t(`days.${d}`)} ${t('closes')}`} disabled={days[d]!.closed} value={days[d]!.close} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, close: e.target.value } }))} />
             <label className="flex items-center gap-1 text-xs">
               <input type="checkbox" checked={days[d]!.closed} onChange={(e) => setDays((c) => ({ ...c, [d]: { ...c[d]!, closed: e.target.checked } }))} />
               {t('closedLabel')}
             </label>
-          </div>
+          </div><ServerMessage id={`pp-hours-${d}-open`} /></div>
         ))}
       </fieldset>
 
@@ -218,11 +245,13 @@ export function PublicProfileForm({
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex flex-col gap-1">
             <Label htmlFor="pp-email">{t('contactEmail')}</Label>
-            <Input id="pp-email" type="email" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
+            <Input id="pp-email" {...serverProps('pp-email')} type="email" value={email} maxLength={254} onChange={(e) => setEmail(e.target.value)} />
+            <ServerMessage id={"pp-email"} />
           </div>
           <div className="flex flex-col gap-1">
             <Label htmlFor="pp-phone">{t('contactPhone')}</Label>
-            <Input id="pp-phone" type="tel" inputMode="tel" placeholder="+441134960000" value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value)} />
+            <Input id="pp-phone" {...serverProps('pp-phone')} type="tel" inputMode="tel" placeholder="+441134960000" value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value)} />
+            <ServerMessage id={"pp-phone"} />
           </div>
         </div>
       </fieldset>
@@ -234,7 +263,8 @@ export function PublicProfileForm({
           {SOCIAL_PLATFORMS.map((p) => (
             <div key={p} className="flex flex-col gap-1">
               <Label htmlFor={`pp-social-${p}`}>{t(`platforms.${p}`)}</Label>
-              <Input id={`pp-social-${p}`} type="url" inputMode="url" placeholder="https://" value={social[p]!} onChange={(e) => setSocial((c) => ({ ...c, [p]: e.target.value }))} />
+              <Input id={`pp-social-${p}`} {...serverProps(`pp-social-${p}`)} type="url" inputMode="url" placeholder="https://" value={social[p]!} onChange={(e) => setSocial((c) => ({ ...c, [p]: e.target.value }))} />
+              <ServerMessage id={`pp-social-${p}`} />
             </div>
           ))}
         </div>

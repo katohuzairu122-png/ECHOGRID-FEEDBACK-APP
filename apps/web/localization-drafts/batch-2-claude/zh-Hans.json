@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "仅限部署",
   "platform.console.config.classOperational": "运营",
   "platform.console.config.classRestricted": "受限",
-  "platform.console.config.classProhibited": "永不可编辑"
+  "platform.console.config.classProhibited": "永不可编辑",
+  "dashboard.publicProfile.fieldErrors.required": "此字段为必填项。",
+  "dashboard.publicProfile.fieldErrors.length": "此文本过短或过长。请检查此字段显示的长度限制。",
+  "dashboard.publicProfile.fieldErrors.characters": "请删除不受支持的、隐藏的或控制字符。",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "请从此文本中删除网址、电子邮件地址和电话号码，并改用网站、联系方式或社交媒体字段。",
+  "dashboard.publicProfile.fieldErrors.invalid": "此值无效。",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "请输入完整的 https:// 地址，不含端口、用户名或密码。",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "请输入有效的两位字母国家代码，例如 GB。",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "请输入有效的营业开始和结束时间。",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "此地址不属于所选的社交网络。",
+  "dashboard.publicProfile.fieldErrors.duplicate": "此条目已被使用。请删除重复项。",
+  "dashboard.publicProfile.fieldErrors.overlap": "这些营业时间相互重叠，请进行调整。",
+  "dashboard.publicProfile.fieldErrors.tooMany": "此处的条目或行数过多，请删除一些。",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "此条目不允许这样做。",
+  "dashboard.publicProfile.fieldErrors.summary": "部分内容需要更正，第一处已在下方高亮显示。"
 }

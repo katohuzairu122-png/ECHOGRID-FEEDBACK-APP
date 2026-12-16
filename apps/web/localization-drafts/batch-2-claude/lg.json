@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Okussaawo kwokka",
   "platform.console.config.classOperational": "Okukola",
   "platform.console.config.classRestricted": "Kyaziyizibwa",
-  "platform.console.config.classProhibited": "Tekikyusibwa n'akatono"
+  "platform.console.config.classProhibited": "Tekikyusibwa n'akatono",
+  "dashboard.publicProfile.fieldErrors.required": "Ekitundu kino kyetaagisa.",
+  "dashboard.publicProfile.fieldErrors.length": "Ebigambo bino bimpi nnyo oba bibuuze nnyo. Kebera ekkomo ky'obuwanvu eky'ekitundu kino.",
+  "dashboard.publicProfile.fieldErrors.characters": "Ggyamu ennukuta ezitakkirizibwa, ezikwekeddwa oba ez'okufuga.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Ggyamu endagiriro z'omukutu, email ne nnamba z'essimu mu bigambo bino. Kozesa ebitundu by'omukutu, empuliziganya oba emikutu gy'embuga mu kifo ky'ekyo.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Omuwendo guno si mutuufu.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Teekamu endagiriro enzijuvu eya https:// nga tolina port, linnya lya akozesa oba ekigambo ekikuuma.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Teekamu koodi ya ensi entuufu eya nnukuta bbiri, ng'eya GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Teekamu ekiseera ekituufu eky'okuggulawo n'okugalawo.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Endagiriro eno si ya mukutu gw'embuga ogulonze.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Ekyo kimaze okukozesebwa. Ggyamu eky'obubiri.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Ebiseera bino eby'okuggulawo bikwatagana. Bikyuse.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Wano waliwo ebiyingizibwa oba ennyiriri ebisusse. Ggyamu ebimu.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Kino tekikkirizibwa ku kyo.",
+  "dashboard.publicProfile.fieldErrors.summary": "Ebimu ku bikwata birina okutereezebwa. Ekisooka kiragiddwa wansi."
 }

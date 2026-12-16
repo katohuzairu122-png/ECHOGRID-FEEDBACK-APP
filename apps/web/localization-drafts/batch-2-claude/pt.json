@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Apenas por implantação",
   "platform.console.config.classOperational": "Operacional",
   "platform.console.config.classRestricted": "Restrito",
-  "platform.console.config.classProhibited": "Nunca editável"
+  "platform.console.config.classProhibited": "Nunca editável",
+  "dashboard.publicProfile.fieldErrors.required": "Este campo é obrigatório.",
+  "dashboard.publicProfile.fieldErrors.length": "Este texto é demasiado curto ou demasiado longo. Verifique o limite de comprimento deste campo.",
+  "dashboard.publicProfile.fieldErrors.characters": "Remova os carateres não suportados, ocultos ou de controlo.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Remova endereços web, endereços de email e números de telefone deste texto. Use antes os campos de site, contacto ou redes sociais.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Este valor não é válido.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Introduza um endereço completo https:// sem porta, nome de utilizador ou palavra-passe.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "Introduza um código de país válido de duas letras, por exemplo GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Introduza uma hora de abertura e de fecho válida.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Este endereço não pertence à rede social selecionada.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Esta entrada já está a ser usada. Remova a duplicada.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Estes horários de abertura sobrepõem-se. Ajuste-os.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Há demasiadas entradas ou linhas aqui. Remova algumas.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Isto não é permitido para esta entrada.",
+  "dashboard.publicProfile.fieldErrors.summary": "Alguns dados precisam de correção. O primeiro está destacado abaixo."
 }

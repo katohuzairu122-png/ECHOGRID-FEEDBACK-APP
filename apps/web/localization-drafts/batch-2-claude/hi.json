@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "केवल तैनाती",
   "platform.console.config.classOperational": "परिचालन",
   "platform.console.config.classRestricted": "प्रतिबंधित",
-  "platform.console.config.classProhibited": "कभी संपादित नहीं हो सकता"
+  "platform.console.config.classProhibited": "कभी संपादित नहीं हो सकता",
+  "dashboard.publicProfile.fieldErrors.required": "यह फ़ील्ड आवश्यक है।",
+  "dashboard.publicProfile.fieldErrors.length": "यह पाठ बहुत छोटा या बहुत लंबा है। इस फ़ील्ड के लिए दी गई लंबाई सीमा जाँचें।",
+  "dashboard.publicProfile.fieldErrors.characters": "असमर्थित, छिपे हुए या नियंत्रण वर्ण हटाएँ।",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "इस पाठ से वेब पते, ईमेल पते और फ़ोन नंबर हटाएँ। इसके बजाय वेबसाइट, संपर्क या सोशल फ़ील्ड का उपयोग करें।",
+  "dashboard.publicProfile.fieldErrors.invalid": "यह मान मान्य नहीं है।",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "बिना पोर्ट, उपयोगकर्ता नाम या पासवर्ड के पूरा https:// पता दर्ज करें।",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "दो अक्षरों का मान्य देश कोड दर्ज करें, जैसे GB।",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "मान्य खुलने और बंद होने का समय दर्ज करें।",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "यह पता चुने गए सोशल नेटवर्क का नहीं है।",
+  "dashboard.publicProfile.fieldErrors.duplicate": "यह प्रविष्टि पहले से उपयोग में है। डुप्लिकेट हटाएँ।",
+  "dashboard.publicProfile.fieldErrors.overlap": "ये खुलने के समय आपस में मिलते हैं। उन्हें ठीक करें।",
+  "dashboard.publicProfile.fieldErrors.tooMany": "यहाँ बहुत अधिक प्रविष्टियाँ या पंक्तियाँ हैं। कुछ हटाएँ।",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "इस प्रविष्टि के लिए यह अनुमत नहीं है।",
+  "dashboard.publicProfile.fieldErrors.summary": "कुछ विवरण सुधारने होंगे। पहला नीचे हाइलाइट किया गया है।"
 }

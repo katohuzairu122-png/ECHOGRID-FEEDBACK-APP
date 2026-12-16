@@ -163,4 +163,32 @@ describe.skipIf(!process.env.DATABASE_URL)('team invitation lifecycle (integrati
     expect(await repos.teamInvitations.cancel(cancelledInvitation.id, invitedBusinessId)).toBe(false);
     expect(await repos.teamInvitations.findUsableByHash(await hashToken(cancelledToken), new Date())).toBeUndefined();
   });
+
+  it('final-completion batch 8: an expired or cancelled invitation cannot be used or accepted, a duplicate pending invitation is refused, and a token only ever belongs to its own business', async () => {
+    const email = `team-expiry-${crypto.randomUUID()}@example.test`;
+    const lapsed = `lapsed-${crypto.randomUUID()}`;
+    const inv = await repos.teamInvitations.create({
+      businessId: invitedBusinessId, email, roleId: invitedRoleIds.Staff, branchId: branchAId,
+      tokenHash: await hashToken(lapsed), expiresAt: new Date(Date.now() - 1000), invitedBy: ownerUserId,
+    });
+    expect(await repos.teamInvitations.findUsableByHash(await hashToken(lapsed), new Date())).toBeUndefined();
+    expect(await repos.teamInvitations.accept(inv.id, new Date())).toBe(false);
+    // Resending (rotate) is the owner's renewal: it issues a fresh window and the old token stays dead.
+    const fresh = `fresh-${crypto.randomUUID()}`;
+    await repos.teamInvitations.rotate(inv.id, invitedBusinessId, await hashToken(fresh), new Date(Date.now() + 60_000));
+    expect(await repos.teamInvitations.findUsableByHash(await hashToken(lapsed), new Date())).toBeUndefined();
+    const usable = await repos.teamInvitations.findUsableByHash(await hashToken(fresh), new Date());
+    expect(usable).toMatchObject({ id: inv.id, businessId: invitedBusinessId, branchId: branchAId });
+    // Duplicate pending invitation for the same person, role and scope is refused by the database.
+    await expect(repos.teamInvitations.create({
+      businessId: invitedBusinessId, email, roleId: invitedRoleIds.Staff, branchId: branchAId,
+      tokenHash: await hashToken(`dup-${crypto.randomUUID()}`), expiresAt: new Date(Date.now() + 60_000), invitedBy: ownerUserId,
+    })).rejects.toThrow();
+    // Another business cannot cancel it; the owning business can, once.
+    expect(await repos.teamInvitations.cancel(inv.id, primaryBusinessId)).toBe(false);
+    expect(await repos.teamInvitations.cancel(inv.id, invitedBusinessId)).toBe(true);
+    expect(await repos.teamInvitations.cancel(inv.id, invitedBusinessId)).toBe(false);
+    expect(await repos.teamInvitations.findUsableByHash(await hashToken(fresh), new Date())).toBeUndefined();
+    expect(await repos.teamInvitations.accept(inv.id, new Date())).toBe(false);
+  });
 });

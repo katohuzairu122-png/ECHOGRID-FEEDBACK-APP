@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "صرف تعیناتی",
   "platform.console.config.classOperational": "آپریشنل",
   "platform.console.config.classRestricted": "محدود",
-  "platform.console.config.classProhibited": "کبھی قابلِ ترمیم نہیں"
+  "platform.console.config.classProhibited": "کبھی قابلِ ترمیم نہیں",
+  "dashboard.publicProfile.fieldErrors.required": "یہ فیلڈ لازمی ہے۔",
+  "dashboard.publicProfile.fieldErrors.length": "یہ متن بہت چھوٹا یا بہت لمبا ہے۔ اس فیلڈ کے لیے دی گئی لمبائی کی حد دیکھیں۔",
+  "dashboard.publicProfile.fieldErrors.characters": "غیر معاون، پوشیدہ یا کنٹرول حروف ہٹائیں۔",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "اس متن سے ویب پتے، ای میل پتے اور فون نمبر ہٹائیں۔ اس کے بجائے ویب سائٹ، رابطہ یا سوشل فیلڈز استعمال کریں۔",
+  "dashboard.publicProfile.fieldErrors.invalid": "یہ قدر درست نہیں ہے۔",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "بغیر پورٹ، صارف نام یا پاس ورڈ کے مکمل https:// پتہ درج کریں۔",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "دو حروف کا درست ملکی کوڈ درج کریں، مثلاً GB۔",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "کھلنے اور بند ہونے کا درست وقت درج کریں۔",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "یہ پتہ منتخب سوشل نیٹ ورک کا نہیں ہے۔",
+  "dashboard.publicProfile.fieldErrors.duplicate": "یہ اندراج پہلے سے استعمال میں ہے۔ نقل ہٹائیں۔",
+  "dashboard.publicProfile.fieldErrors.overlap": "کھلنے کے یہ اوقات آپس میں ٹکراتے ہیں۔ انہیں درست کریں۔",
+  "dashboard.publicProfile.fieldErrors.tooMany": "یہاں بہت زیادہ اندراجات یا سطریں ہیں۔ کچھ ہٹائیں۔",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "اس اندراج کے لیے یہ اجازت یافتہ نہیں ہے۔",
+  "dashboard.publicProfile.fieldErrors.summary": "کچھ تفصیلات درست کرنی ہوں گی۔ پہلی نیچے نمایاں کی گئی ہے۔"
 }

@@ -76,6 +76,7 @@ export async function parseEnvelope<T>(response: Response): Promise<T> {
       body?.error?.message ?? 'Request failed.',
       response.status,
       body?.error?.code,
+      body?.error?.details,
     );
   }
   return body.data as T;

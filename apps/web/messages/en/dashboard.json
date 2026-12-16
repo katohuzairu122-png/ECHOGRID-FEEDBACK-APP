@@ -798,7 +798,23 @@
     "defaultLanguageNote": "Your default language, chosen when you opened your account. Name, summary and description are required here.",
     "optionalTranslation": "Optional translation. Leave it empty to show your default language only.",
     "fieldMissing": "Required: fill this in before sending for review.",
-    "fieldMissingSummary": "Some required details are missing. They are highlighted below."
+    "fieldMissingSummary": "Some required details are missing. They are highlighted below.",
+    "fieldErrors": {
+      "required": "This field is required.",
+      "length": "This text is too short or too long. Check the length limit shown for this field.",
+      "characters": "Remove unsupported, hidden or control characters.",
+      "contactPattern": "Remove web addresses, email addresses and phone numbers from this text. Use the website, contact or social fields instead.",
+      "invalid": "This value is not valid.",
+      "invalidUrl": "Enter a full https:// address without a port, username or password.",
+      "invalidCountry": "Enter a valid two-letter country code, for example GB.",
+      "invalidTime": "Enter a valid opening and closing time.",
+      "wrongHost": "This address does not belong to the selected social network.",
+      "duplicate": "This entry is already used. Remove the duplicate.",
+      "overlap": "These opening times overlap. Adjust them.",
+      "tooMany": "There are too many entries or lines here. Remove some.",
+      "notAllowed": "This is not allowed for this entry.",
+      "summary": "Some details need correcting. The first one is highlighted below."
+    }
   },
   "verification": {
     "back": "Back to profile",

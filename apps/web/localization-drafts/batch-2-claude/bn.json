@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "শুধু ডিপ্লয়মেন্ট",
   "platform.console.config.classOperational": "পরিচালনাগত",
   "platform.console.config.classRestricted": "সীমাবদ্ধ",
-  "platform.console.config.classProhibited": "কখনও সম্পাদনাযোগ্য নয়"
+  "platform.console.config.classProhibited": "কখনও সম্পাদনাযোগ্য নয়",
+  "dashboard.publicProfile.fieldErrors.required": "এই ঘরটি আবশ্যক।",
+  "dashboard.publicProfile.fieldErrors.length": "এই লেখাটি খুব ছোট বা খুব বড়। এই ঘরের দৈর্ঘ্যের সীমা দেখুন।",
+  "dashboard.publicProfile.fieldErrors.characters": "অসমর্থিত, লুকানো বা নিয়ন্ত্রণ অক্ষর সরান।",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "এই লেখা থেকে ওয়েব ঠিকানা, ইমেল ঠিকানা এবং ফোন নম্বর সরান। এর বদলে ওয়েবসাইট, যোগাযোগ বা সোশ্যাল ঘর ব্যবহার করুন।",
+  "dashboard.publicProfile.fieldErrors.invalid": "এই মানটি বৈধ নয়।",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "পোর্ট, ইউজারনেম বা পাসওয়ার্ড ছাড়া সম্পূর্ণ https:// ঠিকানা লিখুন।",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "দুই অক্ষরের একটি বৈধ দেশের কোড লিখুন, যেমন GB।",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "একটি বৈধ খোলা ও বন্ধ হওয়ার সময় লিখুন।",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "এই ঠিকানাটি নির্বাচিত সোশ্যাল নেটওয়ার্কের নয়।",
+  "dashboard.publicProfile.fieldErrors.duplicate": "এই এন্ট্রিটি আগেই ব্যবহার করা হয়েছে। ডুপ্লিকেটটি সরান।",
+  "dashboard.publicProfile.fieldErrors.overlap": "এই খোলার সময়গুলো একে অপরের সাথে মিলে যাচ্ছে। এগুলো ঠিক করুন।",
+  "dashboard.publicProfile.fieldErrors.tooMany": "এখানে অনেক বেশি এন্ট্রি বা লাইন আছে। কিছু সরান।",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "এই এন্ট্রির জন্য এটি অনুমোদিত নয়।",
+  "dashboard.publicProfile.fieldErrors.summary": "কিছু তথ্য সংশোধন করতে হবে। প্রথমটি নিচে হাইলাইট করা আছে।"
 }

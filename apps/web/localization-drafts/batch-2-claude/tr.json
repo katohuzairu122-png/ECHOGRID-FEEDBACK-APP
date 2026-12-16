@@ -2016,5 +2016,19 @@
   "platform.console.config.classDeployment": "Yalnızca dağıtım",
   "platform.console.config.classOperational": "Operasyonel",
   "platform.console.config.classRestricted": "Kısıtlı",
-  "platform.console.config.classProhibited": "Asla düzenlenemez"
+  "platform.console.config.classProhibited": "Asla düzenlenemez",
+  "dashboard.publicProfile.fieldErrors.required": "Bu alan zorunludur.",
+  "dashboard.publicProfile.fieldErrors.length": "Bu metin çok kısa veya çok uzun. Bu alan için gösterilen uzunluk sınırını kontrol edin.",
+  "dashboard.publicProfile.fieldErrors.characters": "Desteklenmeyen, gizli veya kontrol karakterlerini kaldırın.",
+  "dashboard.publicProfile.fieldErrors.contactPattern": "Bu metinden web adreslerini, e-posta adreslerini ve telefon numaralarını kaldırın. Bunun yerine web sitesi, iletişim veya sosyal alanlarını kullanın.",
+  "dashboard.publicProfile.fieldErrors.invalid": "Bu değer geçerli değil.",
+  "dashboard.publicProfile.fieldErrors.invalidUrl": "Bağlantı noktası, kullanıcı adı veya parola içermeyen tam bir https:// adresi girin.",
+  "dashboard.publicProfile.fieldErrors.invalidCountry": "İki harfli geçerli bir ülke kodu girin, örneğin GB.",
+  "dashboard.publicProfile.fieldErrors.invalidTime": "Geçerli bir açılış ve kapanış saati girin.",
+  "dashboard.publicProfile.fieldErrors.wrongHost": "Bu adres seçilen sosyal ağa ait değil.",
+  "dashboard.publicProfile.fieldErrors.duplicate": "Bu giriş zaten kullanılıyor. Yinelenen girişi kaldırın.",
+  "dashboard.publicProfile.fieldErrors.overlap": "Bu açılış saatleri çakışıyor. Bunları düzeltin.",
+  "dashboard.publicProfile.fieldErrors.tooMany": "Burada çok fazla giriş veya satır var. Bazılarını kaldırın.",
+  "dashboard.publicProfile.fieldErrors.notAllowed": "Bu giriş için buna izin verilmiyor.",
+  "dashboard.publicProfile.fieldErrors.summary": "Bazı ayrıntıların düzeltilmesi gerekiyor. İlki aşağıda vurgulanmıştır."
 }

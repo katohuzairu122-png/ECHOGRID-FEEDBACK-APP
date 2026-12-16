@@ -125,6 +125,35 @@ describe.skipIf(!databaseUrl)('PCC-18C staff access and PCC-18D configuration go
     expect((await call('staff', `/grants/${g.json.data?.grantId}/revoke`, tok.owner, { method: 'POST', body: { reason: why } })).code).toBe('GRANT_REVOKED');
   });
 
+  it('role expiry: an expired grant confers nothing, is closed (never deleted) when the owner renews it, and past expiries are refused', async () => {
+    await resetAdmin2();
+    const past = new Date(Date.now() + 60_000).toISOString();
+    expect((await call('staff', `/${id.support}/grants`, tok.owner, { method: 'POST', body: { permission: 'platform:audit_read', reason: why, expiresAt: new Date(Date.now() - 60_000).toISOString() } })).status).toBe(400);
+    // A grant whose expiry has passed (inserted directly: the route never creates one) is not part of the effective permissions.
+    const expired = (await client.query(
+      "insert into platform_staff_grants(user_id, permission, reason, granted_by_user_id, expires_at, created_at) values ($1,'platform:audit_read',$2,$3, now() - interval '1 minute', now() - interval '2 days') returning id",
+      [id.support, why, id.owner])).rows[0].id as string;
+    expect((await resolvePlatformPermissions(buildDb(client) as never, id.support as string)).has('platform:audit_read')).toBe(false);
+    // An expired-but-unrevoked grant must not block renewal; renewal closes it and records why.
+    const renewed = await call('staff', `/${id.support}/grants`, tok.owner, { method: 'POST', body: { permission: 'platform:audit_read', reason: why, expiresAt: past } });
+    expect(renewed.status).toBe(200);
+    expect((await resolvePlatformPermissions(buildDb(client) as never, id.support as string)).has('platform:audit_read')).toBe(true);
+    const rows = (await client.query('select id, revoked_at, revoke_reason, expires_at from platform_staff_grants where user_id=$1 and permission=$2 order by created_at', [id.support, 'platform:audit_read'])).rows;
+    expect(rows).toHaveLength(2);
+    expect(rows[0].id).toBe(expired);
+    expect(rows[0].revoke_reason).toBe('Expired grant closed on renewal');
+    expect(rows[1].revoked_at).toBeNull();
+    expect(new Date(rows[1].expires_at).toISOString()).toBe(past);
+    // The privilege lapses by itself: moving the expiry into the past is impossible (immutable), so prove the read path with a second expired row for another permission.
+    await client.query("insert into platform_staff_grants(user_id, permission, reason, granted_by_user_id, expires_at, created_at) values ($1,'platform:security',$2,$3, now() - interval '1 second', now() - interval '1 day')", [id.support, why, id.owner]);
+    expect([...(await resolvePlatformPermissions(buildDb(client) as never, id.support as string))]).toEqual(['platform:audit_read']);
+    // A non-owner administrator cannot renew, and the attempt changes nothing.
+    expect((await call('staff', `/${id.support}/grants`, tok.admin2, { method: 'POST', body: { permission: 'platform:security', reason: why, expiresAt: past } })).code).toBe('OWNER_AUTHORITY_REQUIRED');
+    expect((await client.query("select count(*)::int n from platform_staff_grants where user_id=$1 and permission='platform:security'", [id.support])).rows[0].n).toBe(1);
+    // Cleanup of the grants this test made so later tests start from none.
+    await client.query("update platform_staff_grants set revoked_at=now(), revoked_by_user_id=$2, revoke_reason='test cleanup done' where user_id=$1 and revoked_at is null", [id.support, id.owner]);
+  });
+
   it('history lists the account security events for admins only', async () => {
     await resetAdmin2();
     const r = await call('staff', `/${id.support}/history`, tok.admin2);

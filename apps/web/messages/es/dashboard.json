@@ -798,7 +798,23 @@
     "defaultLanguageNote": "Su idioma predeterminado, elegido al abrir su cuenta. Aquí el nombre, el resumen y la descripción son obligatorios.",
     "optionalTranslation": "Traducción opcional. Déjela vacía para mostrar solo su idioma predeterminado.",
     "fieldMissing": "Obligatorio: complételo antes de enviar a revisión.",
-    "fieldMissingSummary": "Faltan algunos datos obligatorios. Están resaltados abajo."
+    "fieldMissingSummary": "Faltan algunos datos obligatorios. Están resaltados abajo.",
+    "fieldErrors": {
+      "required": "Este campo es obligatorio.",
+      "length": "Este texto es demasiado corto o demasiado largo. Revise el límite de longitud de este campo.",
+      "characters": "Elimine los caracteres no admitidos, ocultos o de control.",
+      "contactPattern": "Elimine las direcciones web, los correos electrónicos y los teléfonos de este texto. Use en su lugar los campos de sitio web, contacto o redes sociales.",
+      "invalid": "Este valor no es válido.",
+      "invalidUrl": "Introduzca una dirección completa con https:// sin puerto, usuario ni contraseña.",
+      "invalidCountry": "Introduzca un código de país válido de dos letras, por ejemplo GB.",
+      "invalidTime": "Introduzca una hora de apertura y de cierre válida.",
+      "wrongHost": "Esta dirección no pertenece a la red social seleccionada.",
+      "duplicate": "Esta entrada ya se usa. Elimine el duplicado.",
+      "overlap": "Estos horarios de apertura se superponen. Ajústelos.",
+      "tooMany": "Hay demasiadas entradas o líneas aquí. Elimine algunas.",
+      "notAllowed": "Esto no está permitido para esta entrada.",
+      "summary": "Hay datos que deben corregirse. El primero está resaltado más abajo."
+    }
   },
   "verification": {
     "back": "Volver al perfil",
