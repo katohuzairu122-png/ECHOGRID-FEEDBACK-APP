@@ -36,6 +36,7 @@ const VALIDATES_FIRST: Readonly<Record<string, string>> = {
   'PATCH /api/v1/auth/me': 'own account', 'POST /api/v1/auth/password/change': 'own account', 'POST /api/v1/identity-links': 'own account', 'POST /api/v1/identity-links/unlink': 'own account',
   'POST /api/v1/businesses': 'any signed-in user may create their own business',
   'POST /api/v1/team/invitations/accept': 'single-use invitation token',
+  'POST /api/v1/platform/staff/invitations/accept': 'single-use staff invitation token bound to the invited verified email (PCC-OD04-D); any other caller gets the same generic 404 after validation, and nothing runs without a matching token',
   'POST /api/v1/staff-complaints': 'any staff member may file a complaint about governance (service resolves the reporter from the session)',
   'POST /api/v1/independent-governance/advance': 'grant checked in the service after validation (environment-configured reviewer grants); nothing runs without it',
   'POST /api/v1/independent-governance/assign': 'grant checked in the service after validation (environment-configured reviewer grants); nothing runs without it',
