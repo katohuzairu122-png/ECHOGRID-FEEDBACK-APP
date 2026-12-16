@@ -11,7 +11,7 @@ export interface OverviewGroup { key: string; rows: OverviewRow[]; href?: string
 const rows = (o: Record<string, number>, pairs: Array<[string, string]>): OverviewRow[] => pairs.map(([key, field]) => ({ key, value: Number(o[field] ?? 0) }));
 
 export interface LoyaltyData {
-  controls: { badges: boolean; shuffle: boolean; drops: boolean };
+  controls: { badges: boolean; shuffle: boolean; drops: boolean; discovery?: boolean };
   communityPoints: Record<string, number>;
   b2b: Record<string, number>;
 }
@@ -133,8 +133,8 @@ export async function OverviewPage({ titleKey, groups, children }: { titleKey: '
 }
 
 export async function ControlsCard({ controls }: { controls: LoyaltyData['controls'] }) {
-  const [t, tb, ts] = await Promise.all([getTranslations('platform.console.overview'), getTranslations('common.tentashipBadges'), getTranslations('common.tentashipCampaign')]);
-  const items: Array<[string, string, boolean]> = [['badges', tb('title'), controls.badges], ['shuffle', ts('title'), controls.shuffle], ['drops', t('drops'), controls.drops]];
+  const [t, tb, ts, td] = await Promise.all([getTranslations('platform.console.overview'), getTranslations('common.tentashipBadges'), getTranslations('common.tentashipCampaign'), getTranslations('common.discovery.business')]);
+  const items: Array<[string, string, boolean]> = [['badges', tb('title'), controls.badges], ['shuffle', ts('title'), controls.shuffle], ['drops', t('drops'), controls.drops], ['discovery', td('title'), controls.discovery === true]];
   return (
     <Card data-testid="group-controls">
       <CardHeader><CardTitle>{t('controls')}</CardTitle><CardDescription>{t('note')}</CardDescription></CardHeader>

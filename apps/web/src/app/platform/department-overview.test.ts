@@ -6,7 +6,7 @@ import { accessGroups, commercialGroups, communicationsGroups, governanceGroups,
 describe('department overview groups (PCC-07/08/09)', () => {
   it('maps loyalty and B2B figures straight from the API fields, defaulting only an absent field to 0', () => {
     const g = loyaltyGroups({
-      controls: { badges: false, shuffle: false, drops: false },
+      controls: { badges: false, shuffle: false, drops: false, discovery: false },
       communityPoints: { accountsActive: 4, accountsSuspended: 1, rulesActive: 2, rulesDraftOrPaused: 3, issuedLast30Days: 120, redeemedLast30Days: 40, adjustmentsLast30Days: 2 },
       b2b: { participationsActive: 5, partnershipsActive: 2, openInquiries: 7, openAbuseReports: 1 },
     });

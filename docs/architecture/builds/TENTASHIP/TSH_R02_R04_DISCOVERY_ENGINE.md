@@ -52,3 +52,12 @@ Localization: 69 new keys under `common.discovery.*` (customer, business, shared
 | Hosted CI | pending |
 | Merged / deployed / activated / accepted | no |
 | Migration 0177 on shared databases | NOT applied |
+
+## Batch 5 — R11 to R14 (status)
+
+| Item | Result |
+|---|---|
+| R11 PCC integration | The existing loyalty/network overview (`/api/v1/platform/command-centre/loyalty`, admin-only, already in the authorization matrix test) now reports `controls.discovery` from `TENTASHIP_SHUFFLE_DISCOVERY_ENABLED` (exactly `"true"`), shown beside Badges, Shuffle and Drops in the controls card, labelled with the existing translated discovery title. No new route, no new role, counts only. Integration test asserts off and on. A dedicated PCC discovery workspace with participation counts is NOT built (needs its own authorization row). |
+| R12 localization | The 87 discovery keys exist in en/fr/es/ar plus 12 machine-drafted locales; the batch-2 gates pass. The 12 are `unreviewed`; no human linguistic review is claimed. No new strings were added in Batch 5. |
+| R13 acceptance | Evidence is the existing suites: ranking and analytics unit tests (no payment input, suppression), 11 real-Postgres integration tests (gate 404, auth, no id/contact leakage, voluntary data, withdrawal, cascade, no `shuffle_drop_allocations` writes, entitlement), runtime-role least privilege (16) and customer-data inventory (2). All pass locally. No browser, RTL, Day/Night or screen-reader pass (Group 5, pending). |
+| R14 release preparation | Navigation links are deliberately NOT added: the pages answer "Not available yet" while the control is off, so a link would advertise an inactive feature, and a gated link needs a server-side control read plus localized nav labels. To add at activation, with the Owner's instruction. The control is not in `wrangler.toml`. Migration 0177 is not applied to any shared database. |
