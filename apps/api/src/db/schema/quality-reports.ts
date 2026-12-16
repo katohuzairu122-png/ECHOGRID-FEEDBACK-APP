@@ -41,7 +41,7 @@ export const qualityReports = pgTable(
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
   },
   (t) => [
-    check('quality_reports_one_reporter', sql`(${t.reporterCustomerId} IS NOT NULL)::int + (${t.reporterUserId} IS NOT NULL)::int = 1`),
+    check('quality_reports_one_reporter', sql`(${t.reporterCustomerId} IS NOT NULL)::int + (${t.reporterUserId} IS NOT NULL)::int = (CASE WHEN ${t.reporterRole} = 'anonymous' THEN 0 ELSE 1 END)`),
     check('quality_reports_role_matches', sql`(${t.reporterRole} = 'customer') = (${t.reporterCustomerId} IS NOT NULL)`),
     check('quality_reports_role_valid', sql`${t.reporterRole} IN (${list(QUALITY_REPORTER_ROLES)})`),
     check('quality_reports_category_valid', sql`${t.category} IN (${list(QUALITY_REPORT_CATEGORIES)}) AND ${t.category} <> 'SECURITY_VULNERABILITY'`),
@@ -58,6 +58,8 @@ export const qualityReports = pgTable(
     // One OPEN report per reporter and identical content: a repeat is answered with the existing report, so a queue cannot be inflated.
     uniqueIndex('quality_reports_open_customer_uq').on(t.reporterCustomerId, t.dedupeKey).where(sql`${t.reporterCustomerId} IS NOT NULL AND ${t.status} IN ('SUBMITTED','TRIAGED','UNDER_REVIEW','IN_PROGRESS','REOPENED')`),
     uniqueIndex('quality_reports_open_user_uq').on(t.reporterUserId, t.dedupeKey).where(sql`${t.reporterUserId} IS NOT NULL AND ${t.status} IN ('SUBMITTED','TRIAGED','UNDER_REVIEW','IN_PROGRESS','REOPENED')`),
+    // Anonymous reports have no reporter, so identical OPEN content is unique across all visitors (a repeat is answered, not stored again).
+    uniqueIndex('quality_reports_open_anonymous_uq').on(t.dedupeKey).where(sql`${t.reporterRole} = 'anonymous' AND ${t.status} IN ('SUBMITTED','TRIAGED','UNDER_REVIEW','IN_PROGRESS','REOPENED')`),
     index('quality_reports_queue_idx').on(t.status, t.createdAt),
     index('quality_reports_customer_idx').on(t.reporterCustomerId, t.createdAt),
     index('quality_reports_user_idx').on(t.reporterUserId, t.createdAt),

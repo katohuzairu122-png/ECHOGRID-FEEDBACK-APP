@@ -22,7 +22,7 @@ describe('render the quality report panel browser fixtures', () => {
       const dir = LOCALE_REGISTRY[locale].direction;
       writeFileSync(path.join(DIR, `quality-messages-${locale}.js`), `window.__MESSAGES__=${JSON.stringify({ common: all.common }).replace(/</g, '\\u003c')};`);
       writeFileSync(path.join(DIR, `quality-${locale}.html`), `<!doctype html><html lang="${locale}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quality fixture</title><style>${css}</style></head><body class="bg-neutral-50 p-4"><main style="min-height:90vh"><p>Page content</p></main><div id="root"></div><script src="./quality-messages-${locale}.js"></script><script src="./quality-panel-entry.js"></script></body></html>`);
-      manifest.push({ locale, dir, title: r.title, categoryLabel: r.categoryLabel, descriptionLabel: r.descriptionLabel, submit: r.submit, close: r.close, success: r.success, invalid: r.invalid, confidential: r.confidential, confidentialLink: r.confidentialLink, wrong: r.categories.WRONG_TRANSLATION, security: r.categories.SECURITY_VULNERABILITY, keyLabel: r.translationKeyLabel });
+      manifest.push({ locale, dir, title: r.title, categoryLabel: r.categoryLabel, descriptionLabel: r.descriptionLabel, submit: r.submit, close: r.close, success: r.success, invalid: r.invalid, confidential: r.confidential, confidentialLink: r.confidentialLink, wrong: r.categories.WRONG_TRANSLATION, security: r.categories.SECURITY_VULNERABILITY, keyLabel: r.translationKeyLabel, anonymousNote: r.anonymousNote });
     }
     expect(manifest).toHaveLength(16);
     writeFileSync(path.join(DIR, 'quality-manifest.json'), JSON.stringify(manifest));

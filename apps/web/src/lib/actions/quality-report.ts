@@ -1,9 +1,11 @@
 'use server';
 
 import { getLocale } from 'next-intl/server';
-import { qualityReportInputSchema, QUALITY_CONFIDENTIAL_CATEGORY } from '@echo-grid-feedback/shared-types';
+import { qualityAnonymousReportInputSchema, qualityReportInputSchema, QUALITY_CONFIDENTIAL_CATEGORY } from '@echo-grid-feedback/shared-types';
 import { qualityContextExtras } from '@/lib/quality-report-context';
 import { ApiError, apiFetch } from '@/lib/api-client';
+import { publicApiFetch } from '@/lib/public-api-client';
+import { isAnonymousReportRoute } from '@/lib/quality-report-routes';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { hasCustomerSession } from '@/lib/customer-session';
 import { hasSession } from '@/lib/session';
@@ -31,6 +33,16 @@ export async function submitQualityReportAction(_previous: QualityReportState, f
   if (!parsed.success) return { error: 'invalid' };
 
   try {
+    // Signed out: an anonymous report. Decided ONLY by the absence of both sessions on the server (never by a form field), only from the public-page allow-list,
+    // with the shorter anonymous contract. A filled honeypot is answered with a quiet success and nothing is stored or sent.
+    if (!(await hasCustomerSession()) && !(await hasSession())) {
+      if (!isAnonymousReportRoute(route)) return { error: 'unavailable' };
+      if (String(form.get('website') ?? '').trim() !== '') return { ok: 'sent' };
+      const anon = qualityAnonymousReportInputSchema.safeParse(parsed.data);
+      if (!anon.success) return { error: 'invalid' };
+      const result = await publicApiFetch<{ duplicate: boolean }>('/public-quality-reports', { method: 'POST', body: JSON.stringify(anon.data) });
+      return { ok: result.duplicate ? 'duplicate' : 'sent' };
+    }
     // A customer area is reported as the customer; everywhere else as the signed-in staff user (a browser can hold both).
     const customerArea = route.startsWith('/loyalty') || route.startsWith('/account');
     const asCustomer = (await hasCustomerSession()) && (customerArea || !(await hasSession()));

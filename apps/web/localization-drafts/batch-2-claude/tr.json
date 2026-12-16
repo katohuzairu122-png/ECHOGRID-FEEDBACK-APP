@@ -2244,5 +2244,7 @@
   "platform.console.translation.errAdmin": "Bunu yalnızca platform yöneticisi yapabilir.",
   "platform.console.translation.errApprover": "Düzeltmeyi öneren kişi onu onaylayamaz.",
   "platform.console.translation.errRevision": "Bu dilin sürümü öneriden beri değişmedi. Önce yönetilen değişikliği yayımlayın.",
-  "platform.console.translation.back": "Çeviri yönetişimine dön"
+  "platform.console.translation.back": "Çeviri yönetişimine dön",
+  "common.reportIssue.anonymousNote": "Oturum açmadınız, bu yüzden bu bildirime yanıt veremeyiz. Lütfen adınızı, iletişim bilgilerinizi veya diğer kişisel bilgilerinizi yazmayın.",
+  "platform.console.quality.roles.anonymous": "Anonim ziyaretçi"
 }

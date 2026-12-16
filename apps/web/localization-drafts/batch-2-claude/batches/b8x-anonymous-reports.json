@@ -1,0 +1,30 @@
+{
+  "common.reportIssue.anonymousNote": [
+    "आप साइन इन नहीं हैं, इसलिए हम इस रिपोर्ट का उत्तर नहीं दे सकते। कृपया अपना नाम, संपर्क विवरण या अन्य व्यक्तिगत जानकारी न लिखें।",
+    "آپ سائن اِن نہیں ہیں، اس لیے ہم اس اطلاع کا جواب نہیں دے سکتے۔ براہ کرم اپنا نام، رابطے کی تفصیلات یا دیگر ذاتی معلومات شامل نہ کریں۔",
+    "Hindi ka naka-sign in, kaya hindi namin masasagot ang ulat na ito. Huwag isama ang iyong pangalan, detalye sa pakikipag-ugnayan o iba pang personal na impormasyon.",
+    "আপনি সাইন ইন করেননি, তাই আমরা এই রিপোর্টের উত্তর দিতে পারব না। অনুগ্রহ করে আপনার নাম, যোগাযোগের তথ্য বা অন্য ব্যক্তিগত তথ্য দেবেন না।",
+    "Hujaingia, kwa hivyo hatuwezi kujibu ripoti hii. Tafadhali usiweke jina lako, maelezo ya mawasiliano au taarifa nyingine za kibinafsi.",
+    "Toyingidde mu akawunti, kale tetusobola kuddamu lipoota eno. Tosaamu linnya lyo, ebikukwatako oba amawulire amalala g’obuntu.",
+    "Oturum açmadınız, bu yüzden bu bildirime yanıt veremeyiz. Lütfen adınızı, iletişim bilgilerinizi veya diğer kişisel bilgilerinizi yazmayın.",
+    "Sie sind nicht angemeldet, daher können wir auf diese Meldung nicht antworten. Bitte geben Sie weder Ihren Namen noch Kontaktdaten oder andere persönliche Angaben an.",
+    "Não iniciou sessão, por isso não podemos responder a este relatório. Não inclua o seu nome, contactos ou outras informações pessoais.",
+    "Вы не вошли в систему, поэтому мы не сможем ответить на это сообщение. Не указывайте имя, контактные данные и другую личную информацию.",
+    "Anda belum masuk, jadi kami tidak dapat membalas laporan ini. Jangan sertakan nama, detail kontak, atau informasi pribadi lainnya.",
+    "你尚未登录，因此我们无法回复此报告。请勿填写姓名、联系方式或其他个人信息。"
+  ],
+  "platform.console.quality.roles.anonymous": [
+    "अनाम आगंतुक",
+    "گمنام وزیٹر",
+    "Anonymous na bisita",
+    "অজ্ঞাত দর্শক",
+    "Mgeni asiyejulikana",
+    "Omugenyi atamanyiddwa",
+    "Anonim ziyaretçi",
+    "Anonymer Besucher",
+    "Visitante anónimo",
+    "Анонимный посетитель",
+    "Pengunjung anonim",
+    "匿名访客"
+  ]
+}
