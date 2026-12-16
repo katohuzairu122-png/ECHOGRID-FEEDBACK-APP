@@ -31,6 +31,8 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('discovery_customer_preferences', 'customer_id', 'relationship_consent'), e('discovery_customer_interests', 'customer_id', 'relationship_consent'), e('discovery_exposures', 'customer_id', 'evidence_reference'),
   // QUALITY-01: a customer's own product-problem report (minimal context, no contact details). Erased with the account by the foreign-key cascade; carries its own retention date.
   e('quality_reports', 'reporter_customer_id', 'evidence_reference'), e('quality_report_events', 'actor_customer_id', 'evidence_reference'),
+  // I18N-GOV-02C: a customer's acknowledgement of the translation notice (language, notice version, time); erased with the account by the foreign-key cascade.
+  e('translation_notice_acknowledgements', 'customer_id', 'evidence_reference'),
   e('legal_holds', 'customer_id', 'governance_hold'), e('privacy_requests', 'customer_id', 'governance_hold'), e('privacy_rights_requests', 'customer_id', 'governance_hold'), // LC-01H: the customer's own access/correction/portability/objection/restriction requests; evidence of a rights request, never deleted by the runtime role; treatment stays an Owner/legal decision
   e('customer_deletion_requests', 'customer_id', 'governance_hold'),
   e('notifications', 'customer_id', 'communications_log', true),

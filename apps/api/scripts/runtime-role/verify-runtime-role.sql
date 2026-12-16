@@ -670,6 +670,12 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
        ('tentaship_badge_definitions', 'SELECT'),
        ('tentaship_badge_revocations', 'INSERT'),
        ('tentaship_badge_revocations', 'SELECT'),
+       ('translation_correction_events', 'INSERT'),
+       ('translation_correction_events', 'SELECT'),
+       ('translation_corrections', 'INSERT'),
+       ('translation_corrections', 'SELECT'),
+       ('translation_notice_acknowledgements', 'INSERT'),
+       ('translation_notice_acknowledgements', 'SELECT'),
        ('user_business_roles', 'INSERT'),
        ('user_business_roles', 'SELECT'),
        ('user_business_roles', 'UPDATE'),
@@ -1052,6 +1058,9 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('tentaship_badge_definition_versions', 'UPDATE', ''),
        ('tentaship_badge_definitions', 'INSERT', ''),
        ('tentaship_badge_revocations', 'INSERT', ''),
+       ('translation_correction_events', 'INSERT', ''),
+       ('translation_corrections', 'INSERT', ''),
+       ('translation_notice_acknowledgements', 'INSERT', ''),
        ('user_business_roles', 'INSERT', ''),
        ('user_business_roles', 'UPDATE', ''),
        ('users', 'INSERT', ''),
@@ -1089,7 +1098,11 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
        ('quality_reports', 'UPDATE', 'duplicate_of_id'),
        ('quality_reports', 'UPDATE', 'public_message'),
        ('quality_reports', 'UPDATE', 'status'),
-       ('quality_reports', 'UPDATE', 'updated_at')
+       ('quality_reports', 'UPDATE', 'updated_at'),
+       ('translation_corrections', 'UPDATE', 'approved_by_user_id'),
+       ('translation_corrections', 'UPDATE', 'release_reference'),
+       ('translation_corrections', 'UPDATE', 'status'),
+       ('translation_corrections', 'UPDATE', 'updated_at')
      ) allowed(tbl, verb, col) WHERE allowed.tbl = c.relname AND allowed.verb = v.verb AND (allowed.col = '' OR allowed.col = a.attname));
 
 -- V6 no privileged definer function is executable by the runtime (EXECUTE via PUBLIC counts).

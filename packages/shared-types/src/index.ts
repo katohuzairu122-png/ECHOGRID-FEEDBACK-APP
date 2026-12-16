@@ -60,3 +60,4 @@ export * from './community-publication';
 export * from './community-moderation';
 export * from './redemption-schedule';
 export * from './quality-report';
+export * from './translation-governance';

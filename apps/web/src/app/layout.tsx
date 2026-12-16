@@ -6,6 +6,7 @@ import { textDirection } from '@echo-grid-feedback/shared-types';
 import { APP_URL } from '@/lib/app-url';
 import { PwaServiceWorkerRegistration } from '@/components/pwa-service-worker-registration';
 import { ReportIssueMount } from '@/components/quality/report-issue-mount';
+import { TranslationNoticeMount } from '@/components/translation/translation-notice-mount';
 import { canPreviewLanguages } from '@/i18n/local-preview';
 import { LanguagePreviewProvider } from '@/components/language-runtime-context';
 import { formats } from '@/i18n/formats';
@@ -96,6 +97,7 @@ export default async function RootLayout({
           <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
             <LanguagePreviewProvider enabled={languagePreview}>
               {languagePreview && <p lang="en" dir="ltr" className="px-3 py-1 text-center text-xs" role="status">Local language preview. Drafts are not approved for release.</p>}
+              <TranslationNoticeMount />
               {children}
               <ReportIssueMount />
             </LanguagePreviewProvider>
