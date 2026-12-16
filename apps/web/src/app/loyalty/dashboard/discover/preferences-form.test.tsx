@@ -44,3 +44,16 @@ it('removes every choice with one button and refreshes', async () => {
   await waitFor(() => expect(h.clear).toHaveBeenCalledTimes(1));
   await waitFor(() => expect(h.router.refresh).toHaveBeenCalled());
 });
+
+it('keeps what was typed when the save fails (found by the Group 5 browser fixture: React resets uncontrolled fields after an action)', async () => {
+  const user = userEvent.setup();
+  h.save.mockResolvedValue({ error: 'unavailable' });
+  renderWithIntl(<PreferencesForm preferences={none} categories={cats} countries={countries} />);
+  await user.type(screen.getByLabelText('City (optional)'), 'Leeds');
+  await user.click(screen.getByLabelText('Food'));
+  await user.click(screen.getByRole('button', { name: 'Save choices' }));
+  await waitFor(() => expect(screen.getByRole('alert')).toBeVisible());
+  expect(screen.getByLabelText('City (optional)')).toHaveValue('Leeds');
+  expect(screen.getByLabelText('Food')).toBeChecked();
+});
+
