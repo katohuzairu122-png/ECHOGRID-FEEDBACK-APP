@@ -378,6 +378,30 @@
     "limit": "You have reached today's report limit. Please try again tomorrow.",
     "invalid": "Check the issue type and description (5 to 2000 characters), then try again.",
     "unavailable": "The report could not be sent. Please try again.",
-    "characters": "{count} of {max} characters"
+    "characters": "{count} of {max} characters",
+    "statuses": {
+      "SUBMITTED": "Received",
+      "TRIAGED": "Sorted",
+      "UNDER_REVIEW": "Under review",
+      "IN_PROGRESS": "In progress",
+      "RESOLVED": "Resolved",
+      "VERIFIED": "Verified",
+      "CLOSED": "Closed",
+      "DUPLICATE": "Duplicate",
+      "REJECTED": "Not accepted",
+      "REOPENED": "Reopened"
+    },
+    "history": {
+      "title": "My reports",
+      "empty": "You have not sent any reports.",
+      "sent": "Sent {date}",
+      "teamMessage": "Message from the team",
+      "reopen": "Reopen",
+      "reopenNote": "Why are you reopening it?",
+      "reopenSend": "Reopen report",
+      "reopened": "The report was reopened.",
+      "reopenFailed": "The report could not be reopened.",
+      "link": "View my reports"
+    }
   }
 }
