@@ -416,8 +416,9 @@
       "enforcement": "Enforcement overview",
       "communications": "Communications overview",
       "access": "Access and security overview",
-      "operations": "Operations overview",
-      "configuration": "Configuration overview"
+      "staff": "Staff access",
+      "configuration": "Configuration overview",
+      "operations": "Operations overview"
     },
     "status": {
       "available": "Available",
@@ -448,7 +449,12 @@
       "language": "Preferred language",
       "languageNone": "Not set",
       "reportsOpen": "Open reports against this account",
-      "reportsTotal": "Reports in total"
+      "reportsTotal": "Reports in total",
+      "integrityTitle": "History integrity",
+      "integrityVerified": "Verified: the history chain is intact. Entries: {count}.",
+      "integrityBroken": "The history chain breaks at entry {sequence}. Treat this record as altered and escalate to the platform owner.",
+      "integrityTail": "More actions were audited than the history holds. The newest entry may have been removed. Escalate to the platform owner.",
+      "integrityUnavailable": "Integrity check unavailable."
     },
     "business": {
       "title": "Participation overview",
@@ -549,6 +555,33 @@
       "deliveriesFailed24": "Failed notification deliveries, 24 hours",
       "controlsNote": "Controls change only through governed deployments. Runtime changes are not available.",
       "noControls": "No feature controls are configured."
+    },
+    "staff": {
+      "note": "Platform accounts, roles and named permissions. Changes are made only by the platform owner and are audited.",
+      "role": "Role",
+      "status": "Status",
+      "owner": "Platform owner",
+      "permissions": "Permissions",
+      "none": "None",
+      "lastSignIn": "Last sign-in",
+      "never": "Never",
+      "deactivated": "Deactivated",
+      "invited": "Invited"
+    },
+    "config": {
+      "note": "Every control and who may change it. No control can be changed at runtime yet.",
+      "control": "Control",
+      "class": "Authority",
+      "state": "State",
+      "runtimeChange": "Runtime change",
+      "notPermitted": "Not permitted",
+      "allowListEmpty": "No control has been approved for runtime change.",
+      "classReadOnly": "Monitoring only",
+      "classOwnerApproval": "Owner approval, through deployment",
+      "classDeployment": "Deployment only",
+      "classOperational": "Operational",
+      "classRestricted": "Restricted",
+      "classProhibited": "Never editable"
     }
   }
 }
