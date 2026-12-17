@@ -37,3 +37,19 @@ Draft being decided: `docs/legal/community/drafts/community-terms.en.md` (fr, es
 
 ## What I have not done
 I have not written, edited or published any terms text, changed the draft files, changed the gate, or checked the live database. If production already holds a published Community terms version, the screen would not have shown "not published"; the code path suggests it does not, but I did not verify.
+
+## Part 4. Owner answers recorded (2026-12-17)
+
+These are the Owner's product decisions, given in chat one question at a time. They are NOT legal approval and NOT terms text. Counsel must confirm each against the law of the home country before anything is published. No draft file, bundle, gate or code was changed.
+
+| # | Owner's answer | Still needed from counsel or engineering |
+|---|---|---|
+| D1 | Informal support review, as the draft says (no committed time, no second-level reviewer). | Counsel confirms an informal review is acceptable in the home country. No code needed. |
+| D2 | The balance is restored when the member rejoins. | Counsel words clause D4 to say so. This matches what the code does today (account closed on leaving, balance kept, same account reactivated on rejoin). No code change. |
+| D3 | Consent evidence is kept for the life of the account plus a tail period. | Counsel sets the tail length in years and the legal basis. |
+| D4 | Keep three record types after a member leaves or deletes their data: consent evidence, points ledger history, and moderation and suspension records. Everything else is deleted. Kept records are identity-free where the system allows. A legal hold is placed or lifted only by the Owner, with a recorded reason and date. | Counsel sets the years for each type and approves the hold procedure. Engineering confirms that identity-free retention is possible for each type (a separate check, not started). |
+| D5 | Only material changes need fresh consent. A member who has not agreed to a new version has new Community activity paused (the Feed, for example) but keeps their membership and points, and can agree or leave at any time. | Counsel defines "material". Engineering must build a new explicit acceptance step that preserves earlier evidence; this is a separate authorised block and is not started. |
+
+Counsel scope (Owner answer): home country first. Counsel covers the home country, and the Community opens only in countries counsel has confirmed; any other country stays closed until it has its own review. The home country itself is not named in the repository and was not asked; Part B of `SQL_REQUEST_PROMPT.md` still lists jurisdiction and notices as open.
+
+Still open after these answers: the brand name in legal text, native-language legal review (fr, es, ar) or English-only publication, the approved version and effective date, counsel's wording and approval, the code block for the D5 acceptance step, publication, and activation.
