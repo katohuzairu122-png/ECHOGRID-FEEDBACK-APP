@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, check, uniqueIndex, index } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp, check, uniqueIndex, index, foreignKey } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { businesses } from './businesses';
 import { users } from './users';
@@ -31,7 +31,7 @@ export const partnerCapabilityApplications = pgTable('partner_capability_applica
   id: uuid('id').primaryKey().defaultRandom(),
   businessId: uuid('business_id').notNull().references(()=>businesses.id,{onDelete:'restrict'}),
   capability: text('capability').$type<PartnerCapability>().notNull(),
-  termsVersion: text('terms_version').notNull().references(()=>partnerCapabilityTerms.version,{onDelete:'restrict'}),
+  termsVersion: text('terms_version').notNull(),
   termsDigest: text('terms_digest').notNull(),
   acceptedBy: uuid('accepted_by').notNull().references(()=>users.id,{onDelete:'restrict'}),
   acceptedAt: timestamp('accepted_at',{withTimezone:true}).notNull().defaultNow(),
@@ -39,6 +39,7 @@ export const partnerCapabilityApplications = pgTable('partner_capability_applica
   updatedAt: timestamp('updated_at',{withTimezone:true}).notNull().defaultNow(),
   updatedBy: uuid('updated_by').notNull().references(()=>users.id,{onDelete:'restrict'}),
 },t=>[
+  foreignKey({name:'partner_cap_app_terms_fk',columns:[t.termsVersion],foreignColumns:[partnerCapabilityTerms.version]}).onDelete('restrict'),
   check('partner_cap_app_capability_check',sql`${t.capability} IN ('settlement','acquisition')`),
   check('partner_cap_app_status_check',sql`${t.status} IN ('pending','active','rejected','suspended','withdrawn')`),
   check('partner_cap_app_digest_check',sql`${t.termsDigest} ~ '^[a-f0-9]{64}$'`),
