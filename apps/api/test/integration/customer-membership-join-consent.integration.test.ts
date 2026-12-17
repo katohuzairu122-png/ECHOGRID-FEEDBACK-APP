@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
 import { Client } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
@@ -47,7 +47,10 @@ describe.skipIf(!databaseUrl)('Join consent contract (real HTTP and disposable P
   const newCustomer = async () => {
     const id = (
       await repos.customers.create({
-        phone: `+1587${Math.floor(Math.random() * 9_000_000 + 1_000_000)}`,
+        // The whole integration run shares one database, and other suites also create verified +1587 customers.
+        // Seven random digits collided with one of them (customers_phone_verified_unique); eleven keep the
+        // number valid E.164 (15 digits) and make a collision negligible.
+        phone: `+1587${randomInt(10_000_000_000, 100_000_000_000)}`,
         phoneVerifiedAt: new Date(),
       })
     ).id;
