@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2316,
+  "sourceKeysInNamespaces": 2318,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2248,
+  "inScope": 2250,
   "byBatch": {
     "b1-shared-ui": 328,
-    "b2-dashboard": 640,
+    "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 576,
@@ -2832,6 +2832,16 @@
     },
     {
       "key": "dashboard.publicProfile.errors.CONFLICT",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.REVIEW_PENDING",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.publicProfile.errors.STATE_CONFLICT",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

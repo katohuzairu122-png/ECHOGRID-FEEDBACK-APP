@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "প্রস্তাবের পর এই ভাষার সংস্করণ বদলায়নি। আগে নিয়ন্ত্রিত পরিবর্তনটি প্রকাশ করুন।",
   "platform.console.translation.back": "অনুবাদ পরিচালনায় ফিরুন",
   "common.reportIssue.anonymousNote": "আপনি সাইন ইন করেননি, তাই আমরা এই রিপোর্টের উত্তর দিতে পারব না। অনুগ্রহ করে আপনার নাম, যোগাযোগের তথ্য বা অন্য ব্যক্তিগত তথ্য দেবেন না।",
-  "platform.console.quality.roles.anonymous": "অজ্ঞাত দর্শক"
+  "platform.console.quality.roles.anonymous": "অজ্ঞাত দর্শক",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "আপনার পরিবর্তনগুলি খসড়া হিসেবে সংরক্ষিত হয়েছে, কিন্তু আগের সংস্করণটি এখনও পর্যালোচনার অপেক্ষায় আছে। সেই পর্যালোচনা শেষ হলে আপনি এটি পাঠাতে পারবেন।",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "তালিকাটি তার বর্তমান অবস্থায় পরিবর্তন করা যাবে না। আবার চেষ্টা করার আগে এর অবস্থা দেখে নিন।"
 }

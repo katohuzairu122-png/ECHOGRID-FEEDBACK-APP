@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "Enkyusa y’olulimi luno teyakyuka kasookedde okuteesa. Samba okufulumya enkyukakyuka eyalabirirwa.",
   "platform.console.translation.back": "Ddayo ku kukuuma okutvunula",
   "common.reportIssue.anonymousNote": "Toyingidde mu akawunti, kale tetusobola kuddamu lipoota eno. Tosaamu linnya lyo, ebikukwatako oba amawulire amalala g’obuntu.",
-  "platform.console.quality.roles.anonymous": "Omugenyi atamanyiddwa"
+  "platform.console.quality.roles.anonymous": "Omugenyi atamanyiddwa",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "Enkyukakyuka zo ziterekeddwa nga kasasiro, naye ekyasooka kikyalindiridde okwekebejjebwa. Oyinza okuweereza kino okwekebejja okwo bwe kuggwa.",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "Lisiti teyinza kukyusibwa mu mbeera yaayo eriwo kati. Kebera embeera yaayo nga tonnaddamu kugezaako."
 }

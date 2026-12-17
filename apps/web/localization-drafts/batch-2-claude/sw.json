@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "Toleo la lugha hii halijabadilika tangu pendekezo. Toa kwanza badiliko lililosimamiwa.",
   "platform.console.translation.back": "Rudi kwenye usimamizi wa tafsiri",
   "common.reportIssue.anonymousNote": "Hujaingia, kwa hivyo hatuwezi kujibu ripoti hii. Tafadhali usiweke jina lako, maelezo ya mawasiliano au taarifa nyingine za kibinafsi.",
-  "platform.console.quality.roles.anonymous": "Mgeni asiyejulikana"
+  "platform.console.quality.roles.anonymous": "Mgeni asiyejulikana",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "Mabadiliko yako yamehifadhiwa kama rasimu, lakini toleo la awali bado linasubiri ukaguzi. Utaweza kutuma hili baada ya ukaguzi huo kukamilika.",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "Orodha haiwezi kubadilishwa katika hali yake ya sasa. Angalia hali yake kabla ya kujaribu tena."
 }
