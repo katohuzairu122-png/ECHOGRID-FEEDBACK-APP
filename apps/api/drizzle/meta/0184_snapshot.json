@@ -46551,8 +46551,8 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "business_exit_evidence_policy_version_business_exit_policies_version_fk": {
-          "name": "business_exit_evidence_policy_version_business_exit_policies_version_fk",
+        "business_exit_evidence_policy_fk": {
+          "name": "business_exit_evidence_policy_fk",
           "tableFrom": "business_exit_evidence",
           "tableTo": "business_exit_policies",
           "columnsFrom": [
@@ -46731,8 +46731,8 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "business_exit_occurrences_evidence_id_business_exit_evidence_id_fk": {
-          "name": "business_exit_occurrences_evidence_id_business_exit_evidence_id_fk",
+        "business_exit_occurrence_evidence_fk": {
+          "name": "business_exit_occurrence_evidence_fk",
           "tableFrom": "business_exit_occurrences",
           "tableTo": "business_exit_evidence",
           "columnsFrom": [
@@ -46804,8 +46804,8 @@
         }
       },
       "foreignKeys": {
-        "business_exit_cohort_occurrence_id_business_exit_occurrences_id_fk": {
-          "name": "business_exit_cohort_occurrence_id_business_exit_occurrences_id_fk",
+        "business_exit_cohort_occurrence_fk": {
+          "name": "business_exit_cohort_occurrence_fk",
           "tableFrom": "business_exit_cohort",
           "tableTo": "business_exit_occurrences",
           "columnsFrom": [
@@ -46817,8 +46817,8 @@
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
-        "business_exit_cohort_membership_id_business_customer_memberships_id_fk": {
-          "name": "business_exit_cohort_membership_id_business_customer_memberships_id_fk",
+        "business_exit_cohort_membership_fk": {
+          "name": "business_exit_cohort_membership_fk",
           "tableFrom": "business_exit_cohort",
           "tableTo": "business_customer_memberships",
           "columnsFrom": [
