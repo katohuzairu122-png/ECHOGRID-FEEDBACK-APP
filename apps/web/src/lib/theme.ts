@@ -12,7 +12,7 @@ export type ResolvedTheme = 'light' | 'dark';
 export const DEFAULT_THEME_PREFERENCE: ThemePreference = 'dark';
 
 /** Browser/PWA chrome colours per resolved theme (the approved navy and the light canvas). */
-export const THEME_CHROME_COLOR: Record<ResolvedTheme, string> = { dark: '#031824', light: '#f4f7fb' };
+export const THEME_CHROME_COLOR: Record<ResolvedTheme, string> = { dark: '#031824', light: '#e8edf3' };
 
 const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
