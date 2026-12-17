@@ -50,6 +50,21 @@
         "pending": "pendiente",
         "failed": "fallido"
       }
+    },
+    "welcomeGift": {
+      "title": "Regalo de bienvenida",
+      "points": "Puntos de bonificación",
+      "help": "Un regalo por cuenta de fidelización. Los puntos se añadirán al saldo del cliente.",
+      "confirm": "Confirmo este regalo único.",
+      "send": "Dar puntos de bienvenida",
+      "sending": "Enviando…",
+      "given": "Regalo de bienvenida entregado: {points} puntos",
+      "errors": {
+        "invalid": "Introduce una cantidad válida y confirma el regalo.",
+        "unavailable": "Este regalo de bienvenida no está disponible.",
+        "alreadyGiven": "Ya se ha entregado un regalo de bienvenida.",
+        "failed": "No se pudo confirmar el estado del regalo. Reintenta con la misma cantidad."
+      }
     }
   },
   "customer": {
