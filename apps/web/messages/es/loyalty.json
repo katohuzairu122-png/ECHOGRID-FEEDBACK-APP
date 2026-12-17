@@ -635,7 +635,12 @@
         },
         "restore": "Restaurar la membresía de la comunidad",
         "restoring": "Restaurando…",
-        "restored": "Membresía restaurada. Recompensas pendientes elegibles liberadas: {count}."
+        "restored": "Membresía restaurada. Recompensas pendientes elegibles liberadas: {count}.",
+        "reacceptTitle": "Términos de la Comunidad actualizados",
+        "reacceptNotice": "Hay una nueva versión de los términos de la Comunidad. Revísala y acéptala para seguir participando. Mientras tanto, puede seguir leyendo la Comunidad, conservar su membresía y sus puntos, y salir cuando quiera, pero la actividad nueva (publicar, comentar, dar «me gusta», compartir, reseñar y seguir) puede quedar en pausa.",
+        "reaccept": "Aceptar los términos actualizados",
+        "reaccepting": "Guardando…",
+        "reaccepted": "Gracias. Ha aceptado los términos actualizados de la Comunidad."
       },
       "membership": {
         "title": "Membresía",
@@ -744,7 +749,8 @@
           "off": "Esto no está disponible ahora.",
           "rate": "Demasiados intentos. Espera un momento.",
           "verify": "Primero verifica tu número de teléfono.",
-          "closed": "El plazo de edición de 24 horas de esta publicación ha terminado."
+          "closed": "El plazo de edición de 24 horas de esta publicación ha terminado.",
+          "terms": "Revise y acepte los términos actualizados de la Comunidad en la página de la Comunidad para continuar."
         },
         "profile": {
           "title": "Tu perfil de Comunidad",

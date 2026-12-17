@@ -635,7 +635,12 @@
         },
         "restore": "Rétablir l’adhésion à la communauté",
         "restoring": "Rétablissement…",
-        "restored": "Adhésion rétablie. Récompenses en attente admissibles débloquées : {count}."
+        "restored": "Adhésion rétablie. Récompenses en attente admissibles débloquées : {count}.",
+        "reacceptTitle": "Conditions de la Communauté mises à jour",
+        "reacceptNotice": "Une nouvelle version des conditions de la Communauté est disponible. Lisez-la et acceptez-la pour continuer à participer. Tant que vous ne l’avez pas fait, vous pouvez toujours lire la Communauté, conserver votre adhésion et vos points, et la quitter à tout moment, mais les nouvelles activités (publier, commenter, aimer, partager, évaluer, suivre) peuvent être suspendues.",
+        "reaccept": "Accepter les conditions mises à jour",
+        "reaccepting": "Enregistrement…",
+        "reaccepted": "Merci. Vous avez accepté les conditions mises à jour de la Communauté."
       },
       "membership": {
         "title": "Adhésion",
@@ -744,7 +749,8 @@
           "off": "Indisponible pour le moment.",
           "rate": "Trop de tentatives. Patientez un instant.",
           "verify": "Vérifiez d’abord votre numéro de téléphone.",
-          "closed": "Le délai de modification de 24 heures de cette publication est écoulé."
+          "closed": "Le délai de modification de 24 heures de cette publication est écoulé.",
+          "terms": "Lisez et acceptez les conditions mises à jour de la Communauté sur la page Communauté pour continuer."
         },
         "profile": {
           "title": "Votre profil Communauté",
