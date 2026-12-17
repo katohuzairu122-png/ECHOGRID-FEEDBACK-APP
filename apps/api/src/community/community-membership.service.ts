@@ -37,8 +37,11 @@ export class CommunityMembershipService {
         await tx.execute(sql`select id from ${customers} where ${customers.id}=${customerId} for update`);
         const membership = await createRepositories(tx).communityMemberships.findByCustomerId(customerId);
         const previous = await latestCommunityTransition(tx, membership?.id);
-        const operation = membership?.status === 'inactive' ? 'restore' as const : membership ? 'rejoin' as const : 'join' as const;
-        const eligible = this.controls.available(operation) && (await communityPilotAllows(tx, customerId, this.pilot)) && !(await customerLifecycleBlocksActivation(tx, customerId));
+        // D5: an active member with no acceptance of the current terms is offered a re-acceptance, which activates nothing.
+        const needsReaccept = membership?.status === 'active' && !(await validCommunityConsent(tx, customerId, membership.id, terms));
+        const operation = needsReaccept ? 'reaccept' as const : membership?.status === 'inactive' ? 'restore' as const : membership ? 'rejoin' as const : 'join' as const;
+        const eligible = operation === 'reaccept' ? !(await customerLifecycleBlocksActivation(tx, customerId))
+          : this.controls.available(operation) && (await communityPilotAllows(tx, customerId, this.pilot)) && !(await customerLifecycleBlocksActivation(tx, customerId));
         return { terms, transitionId: previous?.id ?? null, operation, activationAvailable: eligible };
       });
     } catch (error) {
@@ -68,18 +71,20 @@ export class CommunityMembershipService {
       const terms = await databaseTermsAuthority(tx).resolve(locale || 'en');
       const previous = await latestCommunityTransition(tx, membership?.id);
       const basis = previous?.id ?? null;
-      const operation = membership?.status === 'inactive' ? 'restore' as const : membership ? 'rejoin' as const : 'join' as const;
       const currentGrant = membership?.status === 'active' ? await validCommunityConsent(tx, customerId, membership.id, terms) : undefined;
+      const reaccepting = membership?.status === 'active' && !currentGrant && account?.status === 'active';
+      const operation = reaccepting ? 'reaccept' as const : membership?.status === 'inactive' ? 'restore' as const : membership ? 'rejoin' as const : 'join' as const;
       const expectedBasis = currentGrant ? (currentGrant.metadata?.previousTransitionId as string | null) : basis;
-      const expectedOperation = currentGrant ? currentGrant.metadata?.operation as 'join' | 'rejoin' | 'restore' : operation;
-      if (!['join', 'rejoin', 'restore'].includes(expectedOperation)) communityConsentStale();
-      const permit = this.controls.authorize(tx, customerId, expectedOperation);
+      const expectedOperation = currentGrant ? currentGrant.metadata?.operation as 'join' | 'rejoin' | 'restore' | 'reaccept' : operation;
+      if (!['join', 'rejoin', 'restore', 'reaccept'].includes(expectedOperation)) communityConsentStale();
+      // Re-acceptance activates nothing, so it has no activation control; a replay of an earlier activation still needs its own.
+      const permit = expectedOperation === 'reaccept' ? undefined : this.controls.authorize(tx, customerId, expectedOperation);
       const input = validateCommunityTermsAcceptance(raw, terms, { operation: expectedOperation, transitionId: expectedBasis });
       const key = await communityRequestKey(customerId, input.idempotencyKey);
       const fingerprint = await hashCommunityTermsContent(JSON.stringify([input.operation, terms.publicationId, terms.manifestHash, terms.contentHash, terms.locale, input.expectedTransitionId]));
       const [replay] = await tx.select().from(consentGrants).where(and(eq(consentGrants.customerId, customerId), eq(consentGrants.purpose, 'community_membership'), sql`${consentGrants.metadata}->>'requestKeyDigest'=${key}`)).limit(1);
       if (replay && (replay.customerId !== customerId || replay.metadata?.requestDigest !== fingerprint || replay.status !== 'active' || replay.metadata?.transitionId !== basis)) communityConsentStale();
-      if (membership?.status === 'active') {
+      if (membership?.status === 'active' && !reaccepting) {
         if (!currentGrant || !account || account.status !== 'active' || currentGrant.metadata?.requestDigest !== fingerprint) communityConsentStale();
         return { membership, account, created: false, reactivated: false, consent: { version: currentGrant.consentVersion, acceptedAt: currentGrant.grantedAt.toISOString(), transitionId: String(currentGrant.metadata?.transitionId) } };
       }
@@ -87,12 +92,15 @@ export class CommunityMembershipService {
       if (input.expectedTransitionId !== basis || replay) communityConsentStale();
       // Pilot eligibility is checked only where an activation would actually be written (an already-active replay returned above),
       // inside this transaction and under a shared per-customer lock, so a committed revoke is always honoured.
-      await assertCommunityPilotEligible(tx, customerId, this.pilot);
+      if (!reaccepting) await assertCommunityPilotEligible(tx, customerId, this.pilot);
       const created = !membership;
       const priorMembershipObservation = membership ? { status: membership.status, joinedAt: membership.joinedAt.toISOString(), policyVersion: membership.policyVersion } : null;
       const clock = await tx.execute<{ accepted_at: string }>(sql`select clock_timestamp()::text as accepted_at`);
       const acceptedAt = new Date(clock.rows[0]!.accepted_at);
-      if (!membership) membership = await repos.communityMemberships.create({ customerId, status: 'active', policyVersion: terms.version, joinedAt: acceptedAt, leftAt: null, suspendedAt: null }, permit);
+      if (reaccepting && membership) {
+        // Only the accepted version changes: membership, join date and points are untouched, and no activation permit is involved.
+        membership = await repos.communityMemberships.updateStatus(customerId, { policyVersion: terms.version });
+      } else if (!membership) membership = await repos.communityMemberships.create({ customerId, status: 'active', policyVersion: terms.version, joinedAt: acceptedAt, leftAt: null, suspendedAt: null }, permit);
       else membership = await repos.communityMemberships.updateStatus(customerId, { status: 'active', policyVersion: terms.version, joinedAt: acceptedAt, leftAt: null, suspendedAt: null }, permit);
       if (!membership) throw new AppError('Community membership could not be activated.', 409, 'COMMUNITY_MEMBERSHIP_CONFLICT');
       if (!account) account = await repos.communityPointAccounts.create({ customerId, status: 'active', pointsBalance: 0 });
@@ -108,7 +116,7 @@ export class CommunityMembershipService {
         resourceType: 'community_membership', resourceId: membership.id, consentVersion: terms.version, status: 'active', grantedAt: acceptedAt, metadata });
       await repos.auditLog.recordReturningId({ id: transitionId, businessId: null, actorUserId: null, action: COMMUNITY_CONSENT_ACTION, entityType: 'community_membership', entityId: membership.id,
         metadata: { ...metadata, sequence: Number(previous?.metadata?.sequence ?? 0) + 1, priorMembershipObservation, consentAccepted: true, consentGrantId: grantId, acceptedAt: acceptedAt.toISOString(), auditCorrelationId: transitionId }, ipAddress: null, userAgent: null, createdAt: acceptedAt });
-      return { membership, account, created, reactivated: !created, consent: { version: terms.version, acceptedAt: acceptedAt.toISOString(), transitionId } };
+      return { membership, account, created, reactivated: !created && !reaccepting, consent: { version: terms.version, acceptedAt: acceptedAt.toISOString(), transitionId } };
     });
     recordCommunityMembershipControl('activation', 'permitted');
     return result;
