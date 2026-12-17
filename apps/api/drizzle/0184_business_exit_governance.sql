@@ -79,7 +79,7 @@ BEGIN
      (to_jsonb(NEW)-'revoked_at') IS DISTINCT FROM (to_jsonb(OLD)-'revoked_at')
   THEN RAISE EXCEPTION 'Only one-way exit policy revocation is permitted'; END IF;
   RETURN NEW;
-END $fn$;
+END; $fn$;
 --> statement-breakpoint
 CREATE TRIGGER business_exit_policy_no_mutation BEFORE UPDATE OR DELETE ON business_exit_policies FOR EACH ROW EXECUTE FUNCTION business_exit_policy_guard();
 --> statement-breakpoint
@@ -87,7 +87,7 @@ CREATE TRIGGER business_exit_policy_no_truncate BEFORE TRUNCATE ON business_exit
 --> statement-breakpoint
 -- Evidence is immutable. Only the policy authority can revoke a policy; the app runtime has no grants.
 CREATE FUNCTION business_exit_evidence_immutable() RETURNS trigger LANGUAGE plpgsql AS $fn$
-BEGIN RAISE EXCEPTION 'Exit evidence is immutable'; END $fn$;
+BEGIN RAISE EXCEPTION 'Exit evidence is immutable'; END; $fn$;
 --> statement-breakpoint
 CREATE TRIGGER business_exit_evidence_no_mutation BEFORE UPDATE OR DELETE ON business_exit_evidence FOR EACH ROW EXECUTE FUNCTION business_exit_evidence_immutable();
 --> statement-breakpoint
@@ -110,7 +110,7 @@ BEGIN
      (to_jsonb(NEW)-ARRAY['revoked_at','revoked_by','reversal_digest']) IS DISTINCT FROM (to_jsonb(OLD)-ARRAY['revoked_at','revoked_by','reversal_digest'])
   THEN RAISE EXCEPTION 'Only one-way exit reversal is permitted'; END IF;
   RETURN NEW;
-END $fn$;
+END; $fn$;
 --> statement-breakpoint
 CREATE TRIGGER business_exit_occurrence_write_guard BEFORE INSERT OR UPDATE OR DELETE ON business_exit_occurrences FOR EACH ROW EXECUTE FUNCTION business_exit_occurrence_guard();
 --> statement-breakpoint
@@ -127,7 +127,7 @@ BEGIN
       AND e.effective_at=date_trunc('milliseconds',transaction_timestamp()))
   THEN RAISE EXCEPTION 'Cohort must be captured in the exit transaction from eligible origin memberships'; END IF;
   RETURN NEW;
-END $fn$;
+END; $fn$;
 --> statement-breakpoint
 CREATE TRIGGER business_exit_cohort_write_guard BEFORE INSERT OR UPDATE ON business_exit_cohort FOR EACH ROW EXECUTE FUNCTION business_exit_cohort_guard();
 --> statement-breakpoint
