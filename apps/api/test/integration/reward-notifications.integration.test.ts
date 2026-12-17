@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Hono } from 'hono';
 import { Client } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { CustomerMembershipService } from '../../src/customer-relationships/customer-membership.service';
 import { BusinessService } from '../../src/businesses/business.service';
 import type { Bindings } from '../../src/config/env';
 import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
@@ -191,6 +192,36 @@ describe.skipIf(!DATABASE_URL)('customer reward notifications (real HTTP and Pos
     await db.query(`insert into loyalty_transactions (loyalty_account_id, type, points) values ($1,'checkin',5)`, [acc]);
     expect(await syncRewardNotifications(orm, { customerId: ghost })).toBe(0);
     expect(await rows(ghost)).toEqual([]);
+  });
+
+  it('grants one explicit welcome bonus from a real first enrollment and notifies exactly once', async () => {
+    const newcomer = (await repos.customers.create({ fullName: 'Welcome fixture' })).id;
+    const branch = await repos.branches.create({ businessId: bizB, name: 'Welcome fixture', slug: `${tag}-welcome` });
+    const reference = `qr-${tag}-welcome`;
+    const joined = await new CustomerMembershipService(orm).join({
+      customerId: newcomer, businessId: bizB, onboardingSource: 'business_qr', onboardingReference: reference,
+      consentVersion: 'v1', attribution: { source: 'business_qr', branchId: branch.id, reference },
+    });
+    const eventId = (await db.query('select id from customer_onboarding_events where membership_id=$1', [joined.membership.id])).rows[0]!.id as string;
+    const input = { businessId: bizB, eventId, points: 17, actorUserId: ownerId };
+    await expect(accounts.grantWelcomePoints({ ...input, businessId: bizA })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    await expect(accounts.grantWelcomePoints({ ...input, points: 0 })).rejects.toMatchObject({ code: 'WELCOME_GIFT_INVALID_POINTS' });
+    expect(await accounts.grantWelcomePoints(input)).toMatchObject({ points: 17, replayed: false, accountId: joined.loyaltyAccount.id });
+    expect(await accounts.grantWelcomePoints(input)).toMatchObject({ points: 17, replayed: true });
+    await expect(accounts.grantWelcomePoints({ ...input, points: 18 })).rejects.toMatchObject({ code: 'WELCOME_GIFT_ALREADY_GRANTED' });
+    const account = await repos.loyaltyAccounts.findByCustomerAndBusiness(newcomer, bizB);
+    expect(account?.points).toBe(17);
+    expect(account?.visitCount).toBe(0);
+    const ledger = await repos.loyaltyTransactions.listForAccount(joined.loyaltyAccount.id);
+    expect(ledger).toHaveLength(1);
+    expect(ledger[0]).toMatchObject({ type: 'adjustment', points: 17, notes: 'Welcome gift', createdBy: ownerId });
+    await syncRewardNotifications(orm, { customerId: newcomer, businessId: bizB });
+    await syncRewardNotifications(orm, { customerId: newcomer, businessId: bizB });
+    const newcomerToken = await signCustomerAccessToken(newcomer, secret);
+    expect((await list(newcomerToken)).items).toMatchObject([{ kind: 'points_received', businessId: bizB, points: 17, read: false }]);
+    await accounts.adjustPoints(bizB, joined.loyaltyAccount.id, 5, 'Welcome gift', ownerId);
+    await syncRewardNotifications(orm, { customerId: newcomer, businessId: bizB });
+    expect((await list(newcomerToken)).items).toHaveLength(1); // ordinary adjustments are not welcome grants
   });
 
   it('a notification failure can never break the sync call or the ledger', async () => {
