@@ -1,4 +1,6 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
+import { getMyAccess } from '@/lib/permissions';
 import { getTranslations } from 'next-intl/server';
 import type {
   MaterializedNotificationPreferenceDto,
@@ -41,6 +43,7 @@ export default async function NotificationsPage() {
 
   // i18n & Multi-Currency Block 7.
   const t = await getTranslations('notifications.staff');
+  const access = await getMyAccess();
 
   const [preferences, settings, log] = await Promise.all([
     apiFetch<MaterializedNotificationPreferenceDto[]>('/notifications/preferences', {
@@ -57,6 +60,7 @@ export default async function NotificationsPage() {
         <p className="text-sm text-neutral-500">{business.name}</p>
       </div>
 
+      {access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && <Link href="/dashboard/notifications/inbox" className="text-sm underline">{t('operationalInbox.title')}</Link>}
       <MemberEnrollmentAttention businessId={business.id} />
 
       <Card>
