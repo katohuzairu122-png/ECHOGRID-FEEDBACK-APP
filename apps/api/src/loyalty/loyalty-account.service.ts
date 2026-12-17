@@ -6,7 +6,7 @@ import {
   type LoyaltyAccountWithCustomer,
 } from '../repositories';
 import { AppError } from '../lib/errors';
-import { MoneyError, formatMoney, minorFromStored, currencyExponent, parseMoney } from '@echo-grid-feedback/shared-types';
+import { MoneyError, formatMoney, minorFromStored, currencyExponent, parseMoney, MAX_POINTS_ADJUSTMENT } from '@echo-grid-feedback/shared-types';
 import { resolveActiveProgramme } from './programs/program.service';
 import { recordPurchaseStamp } from './programs/stamp.service';
 import { recordProgrammeProgress } from './programs/progress.service';
@@ -18,10 +18,11 @@ import {
   assertMembershipGate,
   evaluateMembershipGate,
 } from '../customer-relationships/membership-gate';
-import { businesses, loyaltyAccounts, loyaltyProgramProgress, loyaltyPurchaseEvents, loyaltyTransactions, type LoyaltyPurchaseChannel } from '../db/schema';
+import { businesses, customerOnboardingEvents, customers, loyaltyAccounts, loyaltyProgramProgress, loyaltyPurchaseEvents, loyaltyTransactions, type LoyaltyPurchaseChannel } from '../db/schema';
 import { listAvailableEntitlements } from './programs/entitlement.service';
 import { stampStateFrom } from '@echo-grid-feedback/shared-types';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
+import { welcomeGiftLedgerId, WELCOME_GIFT_NOTE } from './welcome-gift-ledger';
 
 export interface EnrollInput {
   customerId: string;
@@ -424,6 +425,58 @@ export class LoyaltyAccountService {
       );
     }
     return minor;
+  }
+
+  /** A manual welcome bonus, once per loyalty account. The source is a real first enrollment,
+   * never a client-supplied customer, programme or account. No purchase or visit is fabricated. */
+  async grantWelcomePoints(input: { businessId: string; eventId: string; points: number; actorUserId: string }) {
+    if (!Number.isSafeInteger(input.points) || input.points < 1 || input.points > MAX_POINTS_ADJUSTMENT) {
+      throw new AppError('Invalid welcome gift points.', 422, 'WELCOME_GIFT_INVALID_POINTS');
+    }
+    return this.db.transaction(async (tx) => {
+      const repos = createRepositories(tx);
+      // Use the same business programme lock as configuration changes. No gift while a programme is pending or inactive.
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${'loyalty-programme:' + input.businessId}, 0))`);
+      const e = customerOnboardingEvents;
+      const source = async () => (await tx.select().from(e).where(and(eq(e.id, input.eventId),
+        eq(e.businessId, input.businessId), eq(e.isRejoin, false), isNull(e.erasedAt))).limit(1))[0];
+      const event = await source();
+      const unavailable = () => new AppError('Welcome gift is not available.', 409, 'WELCOME_GIFT_UNAVAILABLE');
+      if (!event?.customerId || !event.membershipId) throw new AppError('Enrollment not found.', 404, 'NOT_FOUND');
+      // Lock the global customer before membership/account, and re-read history after waiting.
+      // Privacy erasure or suspension cannot cross the grant transaction unnoticed.
+      const [customer] = await tx.select({ id: customers.id, status: customers.status, limitedUntil: customers.limitedUntil })
+        .from(customers).where(and(eq(customers.id, event.customerId), eq(customers.isDeleted, false),
+          sql`anonymized_at is null`)).for('share').limit(1);
+      if (!customer || customer.status !== 'active' || (customer.limitedUntil && customer.limitedUntil > new Date())) throw unavailable();
+      const latest = await source();
+      if (!latest || latest.customerId !== customer.id || latest.membershipId !== event.membershipId) throw unavailable();
+      const reference = await repos.loyaltyAccounts.findByCustomerAndBusiness(customer.id, input.businessId);
+      if (!reference) throw unavailable();
+      const { membership, account } = await this.requireEligibleEarningAccount(repos, reference.id, input.businessId);
+      if (membership.id !== event.membershipId || account.membershipId !== membership.id) throw unavailable();
+      const [key] = await tx.select({ id: welcomeGiftLedgerId(loyaltyAccounts.id) }).from(loyaltyAccounts)
+        .where(and(eq(loyaltyAccounts.id, account.id), eq(loyaltyAccounts.businessId, input.businessId))).limit(1);
+      if (!key) throw unavailable();
+      const previous = await repos.loyaltyTransactions.findById(key.id);
+      if (previous) {
+        if (previous.loyaltyAccountId !== account.id || previous.type !== 'adjustment' || previous.notes !== WELCOME_GIFT_NOTE || previous.points <= 0) {
+          throw new AppError('Welcome gift ledger conflict.', 409, 'WELCOME_GIFT_CONFLICT');
+        }
+        if (previous.points !== input.points) throw new AppError('A welcome gift has already been given.', 409, 'WELCOME_GIFT_ALREADY_GRANTED');
+        return { accountId: account.id, customerId: customer.id, points: previous.points, replayed: true };
+      }
+      const now = new Date();
+      if (latest.occurredAt > now || latest.occurredAt.getTime() < now.getTime() - 86_400_000) throw unavailable();
+      if (!(await repos.consentGrants.findActive(customer.id, input.businessId, 'join_loyalty'))) throw unavailable();
+      const programme = await resolveActiveProgramme(tx, input.businessId);
+      if (programme.kind !== 'programme' || (programme.type !== 'LP-02' && programme.type !== 'LP-03')) throw unavailable();
+      if (account.points > 2_147_483_647 - input.points) throw unavailable();
+      await this.applyEarning(repos, account, 'adjustment', input.points, {
+        id: key.id, notes: WELCOME_GIFT_NOTE, createdBy: input.actorUserId,
+      });
+      return { accountId: account.id, customerId: customer.id, points: input.points, replayed: false };
+    });
   }
 
   /** Manual staff correction (loyalty:manage) -- can be positive or
