@@ -166,6 +166,14 @@ export class BusinessVerificationService {
   }
 
   /** Platform queue: submitted and in-review requests, oldest first. */
+  /** NOTIFY-01B: exact outstanding workload, not unread receipts. Same states as the review queue, without its 200-row cap or personal data. */
+  async reviewQueueCount(): Promise<number> {
+    const [row] = await this.db.select({ pending: sql<number>`count(*)::int` })
+      .from(businessVerifications).innerJoin(businesses, eq(businesses.id, businessVerifications.businessId))
+      .where(inArray(businessVerifications.state, ['pending', 'under_review']));
+    return row!.pending;
+  }
+
   async reviewQueue() {
     return this.db.select({
       businessId: businessVerifications.businessId, state: businessVerifications.state, entityType: businessVerifications.entityType, countryCode: businessVerifications.countryCode,

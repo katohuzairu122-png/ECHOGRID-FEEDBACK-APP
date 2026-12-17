@@ -721,6 +721,8 @@
       "INVALID": "Algunos datos no son válidos. Los nombres y textos no pueden contener enlaces, correos ni teléfonos, el sitio web debe empezar por https:// y cada lugar necesita ciudad y un código de país de dos letras.",
       "NOT_ALLOWED": "No tienes permiso para hacer esto.",
       "CONFLICT": "La ficha cambió mientras tanto. Recarga la página e inténtalo de nuevo.",
+      "REVIEW_PENDING": "Tus cambios se guardaron como borrador, pero una versión anterior sigue pendiente de revisión. Podrás enviar esta cuando termine esa revisión.",
+      "STATE_CONFLICT": "La ficha no se puede cambiar en su estado actual. Comprueba su estado antes de volver a intentarlo.",
       "UNAVAILABLE": "La ficha pública no está disponible ahora.",
       "FAILED": "Algo salió mal. Inténtalo de nuevo."
     },

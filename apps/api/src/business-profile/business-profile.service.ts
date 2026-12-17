@@ -43,6 +43,8 @@ export type ProfileActor = {
 const notFound = () => new AppError('Not found.', 404, 'PROFILE_NOT_FOUND');
 const stateConflict = (message = 'The profile is not in a state that allows this change.') =>
   new AppError(message, 409, 'PROFILE_STATE_CONFLICT');
+/** A second revision cannot enter review while one is already awaiting a decision; the editor shows its own message for this. */
+const reviewPending = () => new AppError('Another revision is already awaiting review.', 409, 'PROFILE_REVIEW_PENDING');
 const versionConflict = () => new AppError('The profile changed since you loaded it.', 409, 'PROFILE_VERSION_CONFLICT');
 const validationFailed = (errors: ProfileFieldError[]) =>
   new AppError('The profile content is not valid.', 422, 'PROFILE_VALIDATION_FAILED', { details: errors });
@@ -91,8 +93,11 @@ export class BusinessProfileService {
     const content = result.content;
     return run(this.db, async (tx) => {
       await this.requireActiveBusiness(tx, businessId);
+      // The editor reports version 0 for a business that has no publication record yet. That record is created below (at version 1), so
+      // the very first save is not a stale write and must not be refused as one.
+      const existed = (await this.lockProfile(tx, businessId)) !== null;
       const profile = await this.lockOrCreateProfile(tx, businessId, actor.userId);
-      this.checkVersion(profile, options.expectedVersion);
+      this.checkVersion(profile, !existed && options.expectedVersion === 0 ? undefined : options.expectedVersion);
       let [draft] = await tx.select().from(businessProfileRevisions)
         .where(and(eq(businessProfileRevisions.businessId, businessId), eq(businessProfileRevisions.status, 'draft'))).for('update');
       if (!draft) {
@@ -124,7 +129,7 @@ export class BusinessProfileService {
       if (revision.status !== 'draft') throw stateConflict('Only a draft can be submitted.');
       const [pending] = await tx.select({ id: businessProfileRevisions.id }).from(businessProfileRevisions)
         .where(and(eq(businessProfileRevisions.businessId, businessId), eq(businessProfileRevisions.status, 'submitted')));
-      if (pending) throw stateConflict('Another revision is already awaiting review.');
+      if (pending) throw reviewPending();
       const stored = await this.loadContent(tx, revision);
       const missing: ProfileFieldError[] = [];
       if (business.categoryId === null) missing.push({ field: 'category', rule: 'required' });

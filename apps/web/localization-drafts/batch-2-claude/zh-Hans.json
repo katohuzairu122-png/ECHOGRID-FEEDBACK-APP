@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "自提议以来，此语言的版本没有变化。请先发布受控变更。",
   "platform.console.translation.back": "返回翻译治理",
   "common.reportIssue.anonymousNote": "你尚未登录，因此我们无法回复此报告。请勿填写姓名、联系方式或其他个人信息。",
-  "platform.console.quality.roles.anonymous": "匿名访客"
+  "platform.console.quality.roles.anonymous": "匿名访客",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "你的更改已保存为草稿，但之前的版本仍在等待审核。审核完成后，你就可以发送这一版。",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "当前状态下无法更改该列表。请先查看其状态，再重试。"
 }

@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "تجویز کے بعد اس زبان کا ورژن نہیں بدلا۔ پہلے زیر نگرانی تبدیلی جاری کریں۔",
   "platform.console.translation.back": "ترجمہ کی نگرانی پر واپس",
   "common.reportIssue.anonymousNote": "آپ سائن اِن نہیں ہیں، اس لیے ہم اس اطلاع کا جواب نہیں دے سکتے۔ براہ کرم اپنا نام، رابطے کی تفصیلات یا دیگر ذاتی معلومات شامل نہ کریں۔",
-  "platform.console.quality.roles.anonymous": "گمنام وزیٹر"
+  "platform.console.quality.roles.anonymous": "گمنام وزیٹر",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "آپ کی تبدیلیاں مسودے کے طور پر محفوظ ہو گئی ہیں، لیکن پچھلا ورژن ابھی جائزے کا منتظر ہے۔ اس جائزے کے مکمل ہونے کے بعد آپ اسے بھیج سکتے ہیں۔",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "لسٹنگ کو اس کی موجودہ حالت میں تبدیل نہیں کیا جا سکتا۔ دوبارہ کوشش کرنے سے پہلے اس کی حیثیت دیکھ لیں۔"
 }
