@@ -4,6 +4,7 @@ import { customerAuthenticate, type CustomerAuthVariables } from '../middleware/
 import { rateLimitByCustomer } from '../middleware/rate-limit';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
+import { assertCommunityTermsCurrentForRequest } from './community-terms-pause';
 import { createDb } from '../db/client';
 import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
@@ -17,6 +18,8 @@ type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
 export type MediaRouteOptions = {
   isEnabled: (env: Bindings) => boolean;
   assertVerifiedPhone: (c: Context<Env>, customerId: string) => Promise<void>;
+  /** D5: refuses NEW activity from a member who has not accepted a material terms version. Optional so test doubles are unaffected. */
+  assertTermsCurrent?: (c: Context<Env>, customerId: string) => Promise<void>;
   open: (c: Context<Env>) => Promise<{ service: CommunityCustomerMediaService; release?: () => void }>;
 };
 
@@ -40,6 +43,7 @@ export function createCustomerMediaRoutes(options: MediaRouteOptions) {
   routes.use('*', async (c, next) => {
     if (!options.isEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
     await options.assertVerifiedPhone(c, c.get('customerId'));
+    await options.assertTermsCurrent?.(c, c.get('customerId'));
     await next();
   });
   const withSvc = async <T>(c: Context<Env>, fn: (s: CommunityCustomerMediaService, me: string) => Promise<T>) => {
@@ -75,6 +79,7 @@ export function createCustomerMediaRoutes(options: MediaRouteOptions) {
 
 export const communityCustomerMediaRoutes = createCustomerMediaRoutes({
   isEnabled: (env) => isCommunitySocialEnabled(env, 'customer_media'),
+  assertTermsCurrent: assertCommunityTermsCurrentForRequest,
   assertVerifiedPhone: async (c, customerId) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try { await assertVerifiedPhone(createRepositories(db), customerId, 'network'); } finally { c.executionCtx.waitUntil(close()); }

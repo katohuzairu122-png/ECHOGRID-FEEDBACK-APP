@@ -21,6 +21,8 @@ const publicationSchema = z.object({
   }).strict(),
   publishedAt: timestampSchema.nullable(),
   effectiveAt: timestampSchema.nullable(),
+  /** D5: set only by counsel-approved publication; true pauses new activity of members who have not accepted it. Absent = false. */
+  materialChange: z.boolean().optional(),
   artifacts: z.array(artifactSchema).min(1).max(4),
   manifestHash: digestSchema,
 }).strict();
