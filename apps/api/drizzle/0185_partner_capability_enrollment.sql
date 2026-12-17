@@ -58,11 +58,26 @@ CREATE TRIGGER partner_cap_terms_no_truncate BEFORE TRUNCATE ON partner_capabili
 CREATE FUNCTION partner_cap_app_guard() RETURNS trigger LANGUAGE plpgsql AS $fn$
 BEGIN
   IF TG_OP IN ('DELETE','TRUNCATE') THEN RAISE EXCEPTION 'Capability application history is immutable'; END IF;
+  IF TG_OP='INSERT' OR NEW.status='withdrawn' THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM user_business_roles ubr JOIN users u ON u.id=ubr.user_id
+      JOIN roles r ON r.id=ubr.role_id AND r.business_id=ubr.business_id
+      JOIN role_permissions rp ON rp.role_id=r.id JOIN permissions p ON p.id=rp.permission_id
+      WHERE ubr.business_id=NEW.business_id AND ubr.user_id=NEW.updated_by
+        AND ubr.branch_id IS NULL AND ubr.deleted_at IS NULL AND r.deleted_at IS NULL
+        AND u.status='active' AND NOT u.is_deleted AND u.managed_business_id IS NULL AND p.key='billing:manage'
+    ) AND NOT (TG_OP='UPDATE' AND NEW.status='withdrawn' AND EXISTS (
+      SELECT 1 FROM users u WHERE u.id=NEW.updated_by AND u.status='active' AND NOT u.is_deleted
+        AND u.platform_role='admin' AND u.id<>NEW.accepted_by
+        AND NOT EXISTS (SELECT 1 FROM user_business_roles r WHERE r.business_id=NEW.business_id AND r.user_id=u.id AND r.deleted_at IS NULL)
+    )) THEN RAISE EXCEPTION 'Direct business-wide capability authority required'; END IF;
+  END IF;
   IF TG_OP='INSERT' THEN
     IF NEW.status <> 'pending' OR NEW.accepted_by<>NEW.updated_by OR NOT EXISTS (
       SELECT 1 FROM partner_capability_terms t WHERE t.version=NEW.terms_version
       AND t.terms_digest=NEW.terms_digest AND t.retired_at IS NULL AND t.effective_at<=NEW.accepted_at
     ) THEN RAISE EXCEPTION 'Capability application requires current terms acceptance'; END IF;
+    IF NOT EXISTS (SELECT 1 FROM businesses b JOIN business_verifications v ON v.business_id=b.id WHERE b.id=NEW.business_id AND b.status='active' AND NOT b.is_deleted AND v.state='verified' AND v.verified_at<=NEW.accepted_at AND (v.expires_at IS NULL OR v.expires_at>NEW.accepted_at)) THEN RAISE EXCEPTION 'Verified active business required'; END IF;
     RETURN NEW;
   END IF;
   IF (to_jsonb(NEW)-ARRAY['status','updated_at','updated_by']) IS DISTINCT FROM (to_jsonb(OLD)-ARRAY['status','updated_at','updated_by'])
@@ -78,7 +93,7 @@ BEGIN
       SELECT 1 FROM user_business_roles r WHERE r.business_id=OLD.business_id AND r.user_id=NEW.updated_by AND r.deleted_at IS NULL
     )
   ) THEN RAISE EXCEPTION 'Independent administrator required'; END IF;
-  IF NEW.status='active' AND NOT EXISTS (
+  IF (TG_OP='INSERT' OR NEW.status='active') AND NOT EXISTS (
     SELECT 1 FROM partner_capability_terms t JOIN businesses b ON b.id=NEW.business_id
       JOIN business_verifications v ON v.business_id=b.id
     WHERE t.version=NEW.terms_version AND t.terms_digest=NEW.terms_digest AND t.retired_at IS NULL
