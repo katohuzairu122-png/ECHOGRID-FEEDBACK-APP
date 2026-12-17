@@ -227,7 +227,12 @@
     "reload": "Actualiser le réseau professionnel",
     "previousPage": "Page précédente",
     "nextPage": "Page suivante",
-    "directoryPagination": "Pages de l’annuaire des entreprises"
+    "directoryPagination": "Pages de l’annuaire des entreprises",
+    "navGroups": {
+      "discover": "Découvrir",
+      "engage": "Échanger",
+      "manage": "Gérer"
+    }
   },
   "networkStatus": {
     "allCategories": "Toutes les catégories",

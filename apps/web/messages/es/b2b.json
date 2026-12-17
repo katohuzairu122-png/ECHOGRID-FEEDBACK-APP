@@ -227,7 +227,12 @@
     "reload": "Recargar la Red empresarial",
     "previousPage": "Página anterior",
     "nextPage": "Página siguiente",
-    "directoryPagination": "Páginas del directorio de empresas"
+    "directoryPagination": "Páginas del directorio de empresas",
+    "navGroups": {
+      "discover": "Descubrir",
+      "engage": "Colaborar",
+      "manage": "Gestionar"
+    }
   },
   "networkStatus": {
     "allCategories": "Todas las categorías",

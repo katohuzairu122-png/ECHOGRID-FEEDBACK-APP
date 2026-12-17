@@ -74,12 +74,17 @@
 .sheetNav a {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding: 11px 14px;
-  border-radius: 10px;
+  gap: 8px;
+  /* NAV-UI-02: compact for a pointer; the touch sheet below keeps a 44px target. */
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.4;
+}
+.sheetNav a {
+  min-height: 44px;
+  padding: 8px 12px;
 }
 .sidebar nav a:hover,
 .sheetNav a:hover {
@@ -448,43 +453,49 @@
   }
   .body {
     margin-inline-start: 0;
-    padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
   .mobileHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 24px;
+    padding: 8px 16px;
     background: var(--ws-chrome);
     border-bottom: 1px solid var(--ws-border-soft);
     position: relative;
     z-index: 40;
   }
+  /* NAV-UI-02: tabs size to their content (no equal-width grid, no minimum width) and share any spare room evenly. */
   .bottomNav {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
     position: fixed;
     bottom: 0;
     inset-inline: 0;
     z-index: 35;
     background: var(--ws-chrome);
     border-top: 1px solid var(--ws-border);
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
     box-shadow: 0 -10px 30px #00000040;
   }
   .bottomNav a,
   .moreButton {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-height: 54px;
-    padding: 4px;
+    gap: 2px;
+    min-width: 0;
+    /* 48px keeps a comfortable touch target while the bar itself is about 14px shorter. */
+    min-height: 48px;
+    padding: 4px clamp(2px, 1vw, 10px);
     color: var(--ws-text-faint);
-    font-size: 10.5px;
+    font-size: 11px;
+    line-height: 1.2;
     text-align: center;
     background: transparent;
     border: 0;
@@ -496,7 +507,14 @@
   .moreButton[aria-expanded='true'] {
     color: var(--ws-accent-text);
     background: color-mix(in srgb, var(--ws-c-mint) 14%, transparent);
-    border-radius: 12px;
+    border-radius: 10px;
+  }
+  /* A long label wraps (and, for a very long single word, breaks) inside its tab instead of being clipped, so no destination name is ever cut off. */
+  .bottomNav a > span:not([class]),
+  .moreButton > span:not([class]) {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
   .sheetLayer {
     position: fixed;

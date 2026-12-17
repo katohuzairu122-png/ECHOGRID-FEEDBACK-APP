@@ -3453,7 +3453,12 @@
       "termsHeading": "Teilnahmebedingungen, Version {version}",
       "termsConsent": "Ich habe diese Teilnahmebedingungen gelesen und stimme ihnen zu.",
       "acceptTerms": "Bedingungen annehmen",
-      "withdrawn": "Zurückgezogen"
+      "withdrawn": "Zurückgezogen",
+      "navGroups": {
+        "discover": "Entdecken",
+        "engage": "Austauschen",
+        "manage": "Verwalten"
+      }
     },
     "conversation": {
       "self": "Sie",

@@ -60,28 +60,28 @@ export default async function CommercialDiscoveryPage({ searchParams }: { search
     </nav>
     <h1 className="text-3xl font-semibold">{t('discover')}</h1>
     {result?.full === false && <p>{b('commercialLocked')} <Link href="/dashboard/billing" className="underline">{b('upgradeGrowth')}</Link></p>}
-    <form action={root} className="grid gap-3 rounded-xl border p-4 sm:grid-cols-2 lg:grid-cols-3">
+    <form action={root} className="grid gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
       {query.has('handle') && <input type="hidden" name="handle" value={query.get('handle') ?? ''} />}
-      <label>{t('search')}<input className="block w-full rounded border p-2" name="q" maxLength={100} defaultValue={query.get('q') ?? ''} /></label>
-      <label>{t('listingType')}<select className="block w-full rounded border p-2" name="kind" defaultValue={query.get('kind') ?? ''}>
+      <label>{t('search')}<input className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="q" maxLength={100} defaultValue={query.get('q') ?? ''} /></label>
+      <label>{t('listingType')}<select className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="kind" defaultValue={query.get('kind') ?? ''}>
         <option value="">{t('all')}</option>{allowedKinds.map((kind) => <option key={kind} value={kind}>{t(`kind.${kind}`)}</option>)}
       </select></label>
-      <label>{t('classifications')}<select className="block w-full rounded border p-2" name="classification" defaultValue={query.get('classification') ?? ''}>
+      <label>{t('classifications')}<select className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="classification" defaultValue={query.get('classification') ?? ''}>
         <option value="">{t('all')}</option>{classes.map((classification) => <option key={classification} value={classification}>{t(`class.${classification}`)}</option>)}
       </select></label>
-      <label>{t('category')}<select className="block w-full rounded border p-2" name="categoryId" defaultValue={query.get('categoryId') ?? ''}>
+      <label>{t('category')}<select className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="categoryId" defaultValue={query.get('categoryId') ?? ''}>
         <option value="">{t('all')}</option>{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
       </select></label>
-      <label>{t('country')}<input className="block w-full rounded border p-2" name="country" list="catalogue-country-options" autoComplete="country" maxLength={2} pattern="[A-Za-z]{2}" defaultValue={query.get('country') ?? ''} />
+      <label>{t('country')}<input className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="country" list="catalogue-country-options" autoComplete="country" maxLength={2} pattern="[A-Za-z]{2}" defaultValue={query.get('country') ?? ''} />
         <datalist id="catalogue-country-options">{countries.map((country) => <option key={country.code} value={country.code}>{country.name}</option>)}</datalist></label>
-      <label>{t('city')}<input className="block w-full rounded border p-2" name="city" maxLength={80} defaultValue={query.get('city') ?? ''} /></label>
-      {result?.full && <label>{t('coverage')}<input className="block w-full rounded border p-2" name="coverage" maxLength={80} defaultValue={query.get('coverage') ?? ''} /></label>}
-      <button className="w-fit self-end rounded border px-4 py-2">{t('search')}</button>
+      <label>{t('city')}<input className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="city" maxLength={80} defaultValue={query.get('city') ?? ''} /></label>
+      {result?.full && <label>{t('coverage')}<input className="block w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" name="coverage" maxLength={80} defaultValue={query.get('coverage') ?? ''} /></label>}
+      <button className="w-fit self-end rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('search')}</button>
     </form>
     {!result ? <p role="alert">{t('error')}</p> : result.data.length === 0 ? <p>{t('noResults')}</p> : <ul className="grid gap-4 sm:grid-cols-2">
       {result.data.map((entry) => {
         const src = result.full ? publicMediaUrl(entry.imageAssetId) : null;
-        return <li key={entry.id} className="grid min-w-0 gap-2 rounded-xl border p-4">
+        return <li key={entry.id} className="grid min-w-0 gap-2 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
           {src && <img src={src} alt="" width={96} height={96} loading="lazy" className="size-24 rounded object-cover" />}
           <h2 className="break-words font-semibold"><bdi>{entry.name}</bdi></h2>
           <Link href={`/dashboard/network/business/${entry.handle}`} className="underline"><bdi>{entry.businessName}</bdi></Link>
