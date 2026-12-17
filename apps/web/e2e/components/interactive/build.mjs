@@ -95,3 +95,24 @@ await build({
     lib: { entry: path.join(here, 'translation-entry.tsx'), formats: ['iife'], name: 'TranslationEntry', fileName: () => 'translation-entry.js' },
   },
 });
+
+// QUALITY-01 batch 5: the cashier Account report card (real CSS module emitted as one named stylesheet; the server action replaced by a browser stand-in).
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: '@/lib/cashier/quality-report-action', replacement: path.join(here, 'stub-cashier-quality-report.ts') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures'),
+    emptyOutDir: false,
+    minify: false,
+    cssCodeSplit: false,
+    rollupOptions: { output: { assetFileNames: 'cashier-report-entry.[ext]' }, onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'cashier-report-entry.tsx'), formats: ['iife'], name: 'CashierReportEntry', fileName: () => 'cashier-report-entry.js' },
+  },
+});
