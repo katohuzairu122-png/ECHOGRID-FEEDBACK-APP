@@ -65,6 +65,33 @@
         "alreadyGiven": "Ya se ha entregado un regalo de bienvenida.",
         "failed": "No se pudo confirmar el estado del regalo. Reintenta con la misma cantidad."
       }
+    },
+    "operationalInbox": {
+      "title": "Notificaciones",
+      "recentActivity": "Actividad reciente de membresías",
+      "unavailable": "No se pudieron cargar las notificaciones.",
+      "unread": "Sin leer",
+      "all": "Todas",
+      "empty": "No hay notificaciones.",
+      "unnamed": "Sin nombre",
+      "read": "Leída",
+      "open": "Abrir",
+      "markUnread": "Marcar como no leída",
+      "markRead": "Marcar como leída",
+      "failed": "No se pudo guardar. Inténtalo de nuevo.",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "preferences": "Preferencias de la bandeja",
+      "preferencesHelp": "Las categorías silenciadas se ocultan de tu bandeja y del contador de no leídas. Al reactivar una categoría se recupera su historial disponible.",
+      "enabled": "Activada",
+      "muted": "Silenciada",
+      "mute": "Silenciar",
+      "enable": "Activar",
+      "kinds": {
+        "business_registered": "Nuevo negocio registrado",
+        "verification_submitted": "Solicitud de verificación de negocio enviada",
+        "member_joined": "Nuevo miembro del programa de fidelización"
+      }
     }
   },
   "customer": {

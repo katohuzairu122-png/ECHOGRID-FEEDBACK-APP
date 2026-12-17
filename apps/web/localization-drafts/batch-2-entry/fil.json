@@ -4580,6 +4580,33 @@
           "alreadyGiven": "Naibigay na ang regalo sa pagsalubong.",
           "failed": "Hindi makumpirma ang status ng regalo. Subukang muli ang parehong halaga para masuri."
         }
+      },
+      "operationalInbox": {
+        "title": "Mga abiso",
+        "recentActivity": "Kamakailang aktibidad ng pagiging miyembro",
+        "unavailable": "Hindi ma-load ang mga abiso.",
+        "unread": "Hindi pa nababasa",
+        "all": "Lahat",
+        "empty": "Walang abiso.",
+        "unnamed": "Walang pangalan",
+        "read": "Nabasa na",
+        "open": "Buksan",
+        "markUnread": "Markahan bilang hindi pa nababasa",
+        "markRead": "Markahan bilang nabasa na",
+        "failed": "Hindi na-save. Subukang muli.",
+        "previous": "Nakaraan",
+        "next": "Susunod",
+        "preferences": "Mga kagustuhan sa inbox",
+        "preferencesHelp": "Nakatago ang mga naka-mute na kategorya sa inbox at bilang ng hindi pa nababasa. Kapag muling pinagana ang isang kategorya, babalik ang available na kasaysayan nito.",
+        "enabled": "Pinagana",
+        "muted": "Naka-mute",
+        "mute": "I-mute",
+        "enable": "Paganahin",
+        "kinds": {
+          "business_registered": "May bagong negosyong nakarehistro",
+          "verification_submitted": "Naisumite ang kahilingan sa pagpapatunay ng negosyo",
+          "member_joined": "May bagong miyembro ng loyalty program"
+        }
       }
     },
     "customer": {

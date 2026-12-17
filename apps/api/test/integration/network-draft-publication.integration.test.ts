@@ -945,7 +945,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
         await browserExpect(page.getByLabel('Post text')).toHaveValue('Browser initial text');
         await page.getByLabel('Post text').fill('Browser edited text');
         await page.getByRole('button', { name: 'Save draft', exact: true }).click();
-        await browserExpect(page.getByRole('status')).toContainText('Draft saved.');
+        await browserExpect(page.getByRole('main').getByRole('status')).toContainText('Draft saved.');
         await page.getByRole('button', { name: 'Submit for approval', exact: true }).click();
         await browserExpect(page).toHaveURL(webUrl + '/platform/network-moderation');
         await browserExpect(
@@ -1061,7 +1061,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
           await page.getByLabel('Action', { exact: true }).selectOption('withdraw');
           await page.getByLabel('Apply this action to the specified post').check();
           await page.getByRole('button', { name: 'Apply action', exact: true }).click();
-          await browserExpect(page.getByRole('status')).toContainText('withdrawn');
+          await browserExpect(page.getByRole('main').getByRole('status')).toContainText('withdrawn');
           expect(await isVisible(draft.handle)).toBe(false);
           const stale = await request(
             base + `/revisions/${draft.revisionId}/approve`,

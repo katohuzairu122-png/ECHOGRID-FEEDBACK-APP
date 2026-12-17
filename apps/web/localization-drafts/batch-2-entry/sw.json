@@ -4580,6 +4580,33 @@
           "alreadyGiven": "Zawadi ya kukaribisha imeshatolewa.",
           "failed": "Hali ya zawadi haikuweza kuthibitishwa. Jaribu tena kiasi kilekile ili kukagua."
         }
+      },
+      "operationalInbox": {
+        "title": "Arifa",
+        "recentActivity": "Shughuli za hivi karibuni za uanachama",
+        "unavailable": "Arifa hazikuweza kupakiwa.",
+        "unread": "Hazijasomwa",
+        "all": "Zote",
+        "empty": "Hakuna arifa.",
+        "unnamed": "Bila jina",
+        "read": "Imesomwa",
+        "open": "Fungua",
+        "markUnread": "Weka kama haijasomwa",
+        "markRead": "Weka kama imesomwa",
+        "failed": "Haikuweza kuhifadhiwa. Jaribu tena.",
+        "previous": "Iliyotangulia",
+        "next": "Ifuatayo",
+        "preferences": "Mapendeleo ya kisanduku cha arifa",
+        "preferencesHelp": "Aina za arifa zilizonyamazishwa hufichwa kwenye kisanduku na idadi ya arifa ambazo hazijasomwa. Ukiwezesha aina tena, historia yake inayopatikana hurejeshwa.",
+        "enabled": "Imewezeshwa",
+        "muted": "Imenyamazishwa",
+        "mute": "Nyamazisha",
+        "enable": "Wezesha",
+        "kinds": {
+          "business_registered": "Biashara mpya imesajiliwa",
+          "verification_submitted": "Ombi la uthibitishaji wa biashara limewasilishwa",
+          "member_joined": "Mwanachama mpya amejiunga na mpango wa uaminifu"
+        }
       }
     },
     "customer": {

@@ -22,8 +22,8 @@ vi.mock('@/lib/api-client', () => ({
   },
 }));
 vi.mock('@/components/workspace/restricted-panel', () => ({ RestrictedPanel: () => <p>unavailable</p> }));
-vi.mock('../../account-dialog', () => ({
-  AccountDialog: ({ canPurchase, canAdjust }: { canPurchase: boolean; canAdjust: boolean }) =>
+vi.mock('./account-operations', () => ({
+  AccountOperations: ({ canPurchase, canAdjust }: { canPurchase: boolean; canAdjust: boolean }) =>
     <p>operations:{String(canPurchase)}:{String(canAdjust)}</p>,
 }));
 
@@ -54,7 +54,9 @@ beforeEach(() => {
 describe('LOY-CAM-01A customer workspace', () => {
   it('renders authorized account, membership, operations and recorded history', async () => {
     render(await page());
-    expect(screen.getByText('Test customer')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Test customer', level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'customer.rewardWallet.businessRewards' })).toHaveAttribute('href', '/dashboard/loyalty/accounts/' + id + '/rewards');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.getByText('42')).toBeInTheDocument();
     expect(screen.getByText('directory.status.active')).toBeInTheDocument();
     expect(screen.getByText('operations:true:true')).toBeInTheDocument();

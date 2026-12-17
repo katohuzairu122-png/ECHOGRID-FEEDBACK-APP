@@ -4580,6 +4580,33 @@
           "alreadyGiven": "欢迎礼已发放过。",
           "failed": "无法确认礼物状态。请使用相同数量重试以进行核查。"
         }
+      },
+      "operationalInbox": {
+        "title": "通知",
+        "recentActivity": "近期会员活动",
+        "unavailable": "无法加载通知。",
+        "unread": "未读",
+        "all": "全部",
+        "empty": "暂无通知。",
+        "unnamed": "未命名",
+        "read": "已读",
+        "open": "打开",
+        "markUnread": "标为未读",
+        "markRead": "标为已读",
+        "failed": "无法保存，请重试。",
+        "previous": "上一页",
+        "next": "下一页",
+        "preferences": "收件箱偏好设置",
+        "preferencesHelp": "已静音的类别不会显示在收件箱及未读计数中。重新启用类别将恢复其可用历史记录。",
+        "enabled": "已启用",
+        "muted": "已静音",
+        "mute": "静音",
+        "enable": "启用",
+        "kinds": {
+          "business_registered": "新商家已注册",
+          "verification_submitted": "商家认证申请已提交",
+          "member_joined": "新会员已加入忠诚度计划"
+        }
       }
     },
     "customer": {
