@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
-import { parseMemberEnrollmentAttention, type MemberEnrollmentAttention } from '@/lib/member-enrollment-attention';
+import { parseMemberEnrollmentAttention, type MemberEnrollmentAttention as MemberEnrollmentAttentionData } from '@/lib/member-enrollment-attention';
 import { welcomeConversation } from './welcome-conversation';
 
 export function MemberEnrollmentAttention({ businessId, compact = false }: { businessId: string; compact?: boolean }) {
@@ -19,7 +19,7 @@ function MemberEnrollmentFeed({ businessId, compact }: { businessId: string; com
   const n = useTranslations('notifications.staff');
   const m = useTranslations('messaging.staff');
   const format = useFormatter();
-  const [state, setState] = useState<{ data: MemberEnrollmentAttention | null; denied: boolean }>({ data: null, denied: false });
+  const [state, setState] = useState<{ data: MemberEnrollmentAttentionData | null; denied: boolean }>({ data: null, denied: false });
 
   useEffect(() => {
     let stopped = false;
