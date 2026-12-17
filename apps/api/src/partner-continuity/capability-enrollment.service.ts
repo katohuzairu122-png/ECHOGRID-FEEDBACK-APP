@@ -58,10 +58,11 @@ export class CapabilityEnrollmentService {
     await authority(this.db,businessId,actor);
     const t=await currentTerms(this.db,new Date());
     const rows=await this.db.select().from(applications).where(and(eq(applications.businessId,businessId),inArray(applications.status,[...liveStates]))).orderBy(desc(applications.acceptedAt));
+    const history=await this.db.select().from(applications).where(eq(applications.businessId,businessId)).orderBy(desc(applications.acceptedAt),desc(applications.id)).limit(50);
     let verified=false;
     try {await requireVerifiedBusiness(this.db,businessId,new Date());verified=true;}catch(e){if(!(e instanceof AppError)||e.code!=='PCA_CAPABILITY_VERIFICATION_REQUIRED')throw e;}
     const effective=(capability:PartnerCapability)=>verified&&!!t&&rows.some(r=>r.capability===capability&&r.status==='active'&&r.termsVersion===t.version&&r.termsDigest===t.termsDigest);
-    return {businessId,termsVersion:t?.version??null,verificationCurrent:verified,applications:rows.map(ownView),
+    return {businessId,termsVersion:t?.version??null,verificationCurrent:verified,applications:rows.map(ownView),history:history.map(ownView),
       effectiveParticipation:{settlement:effective('settlement'),acquisition:effective('acquisition'),continuity:effective('settlement')&&effective('acquisition')},
       economicActivation:false,offerPublicationEnabled:false,customerContinuityEnabled:false};
   }
