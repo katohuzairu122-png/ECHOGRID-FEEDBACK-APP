@@ -64,3 +64,12 @@ Still open after these answers: the brand name in legal text, native-language le
 
 Still open: jurisdiction and applicable Privacy Policy and notices, counsel's wording and approval, the D5 acceptance step, publication, and activation (each needs the Owner's explicit instruction).
 
+### Part 4c. Jurisdiction and privacy answers (2026-12-17)
+
+| Gate | Owner's answer | Still needed |
+|---|---|---|
+| Governing law | The country where most members live. | The country is not named in the repository and was not asked; counsel must identify it from member data (the Owner supplies the figure, no SQL run here) and confirm the operating entity can be regulated or sued there. Counsel may advise a different choice. |
+| Privacy Policy | Link to the existing published policy. | Counsel confirms it covers Community data and the D3/D4 retention; a Community section is added only if needed. |
+
+Still open: counsel's wording and approval, the D5 acceptance step, publication, and activation (each needs the Owner's explicit instruction).
+
