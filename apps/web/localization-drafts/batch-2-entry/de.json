@@ -4579,6 +4579,33 @@
           "alreadyGiven": "Ein Willkommensgeschenk wurde bereits vergeben.",
           "failed": "Der Status des Geschenks konnte nicht bestätigt werden. Versuchen Sie es zur Prüfung mit demselben Betrag erneut."
         }
+      },
+      "operationalInbox": {
+        "title": "Benachrichtigungen",
+        "recentActivity": "Letzte Mitgliedschaftsaktivitäten",
+        "unavailable": "Benachrichtigungen konnten nicht geladen werden.",
+        "unread": "Ungelesen",
+        "all": "Alle",
+        "empty": "Keine Benachrichtigungen.",
+        "unnamed": "Ohne Namen",
+        "read": "Gelesen",
+        "open": "Öffnen",
+        "markUnread": "Als ungelesen markieren",
+        "markRead": "Als gelesen markieren",
+        "failed": "Speichern fehlgeschlagen. Erneut versuchen.",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "preferences": "Posteingangseinstellungen",
+        "preferencesHelp": "Stummgeschaltete Kategorien werden im Posteingang und im Ungelesen-Zähler ausgeblendet. Beim erneuten Aktivieren einer Kategorie wird ihr verfügbarer Verlauf wieder angezeigt.",
+        "enabled": "Aktiviert",
+        "muted": "Stummgeschaltet",
+        "mute": "Stummschalten",
+        "enable": "Aktivieren",
+        "kinds": {
+          "business_registered": "Neues Unternehmen registriert",
+          "verification_submitted": "Antrag auf Unternehmensverifizierung eingereicht",
+          "member_joined": "Neues Mitglied im Treueprogramm"
+        }
       }
     },
     "customer": {

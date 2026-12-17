@@ -4579,6 +4579,33 @@
           "alreadyGiven": "Hoş geldin hediyesi zaten verildi.",
           "failed": "Hediye durumu doğrulanamadı. Kontrol etmek için aynı miktarı yeniden deneyin."
         }
+      },
+      "operationalInbox": {
+        "title": "Bildirimler",
+        "recentActivity": "Son üyelik etkinliği",
+        "unavailable": "Bildirimler yüklenemedi.",
+        "unread": "Okunmamış",
+        "all": "Tümü",
+        "empty": "Bildirim yok.",
+        "unnamed": "İsimsiz",
+        "read": "Okundu",
+        "open": "Aç",
+        "markUnread": "Okunmadı olarak işaretle",
+        "markRead": "Okundu olarak işaretle",
+        "failed": "Kaydedilemedi. Tekrar deneyin.",
+        "previous": "Önceki",
+        "next": "Sonraki",
+        "preferences": "Gelen kutusu tercihleri",
+        "preferencesHelp": "Sessize alınan kategoriler gelen kutunuzdan ve okunmamış sayısından gizlenir. Bir kategoriyi yeniden etkinleştirmek mevcut geçmişini geri getirir.",
+        "enabled": "Etkin",
+        "muted": "Sessize alındı",
+        "mute": "Sessize al",
+        "enable": "Etkinleştir",
+        "kinds": {
+          "business_registered": "Yeni işletme kaydedildi",
+          "verification_submitted": "İşletme doğrulama başvurusu gönderildi",
+          "member_joined": "Yeni sadakat üyesi katıldı"
+        }
       }
     },
     "customer": {

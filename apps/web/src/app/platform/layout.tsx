@@ -12,6 +12,7 @@ import { WorkspaceShell } from '@/components/workspace/workspace-shell';
 import { PlatformNav } from './platform-nav';
 import { ConsoleButton } from '@/components/workspace/console-button';
 import { VerificationAttention } from './verification-attention';
+import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
 
 /**
  * Three layers of gating, same defense-in-depth reasoning as
@@ -63,7 +64,10 @@ export default async function PlatformLayout({ children }: { children: React.Rea
           <p className="text-sm font-semibold">{shell('platform')}</p>
           <ConsoleButton href="/dashboard" label={shell('businessConsole')} />
           {user.platformRole === 'admin' && user.impersonatedBy === null && (
-            <VerificationAttention label={cc('verifications')} unavailableLabel={cc('unavailable')} />
+            <>
+              <OperationalInboxBadge scope="platform" />
+              <VerificationAttention label={cc('verifications')} unavailableLabel={cc('unavailable')} />
+            </>
           )}
         </>
       }

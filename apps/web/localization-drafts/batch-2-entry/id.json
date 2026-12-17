@@ -4579,6 +4579,33 @@
           "alreadyGiven": "Hadiah sambutan sudah diberikan.",
           "failed": "Status hadiah tidak dapat dikonfirmasi. Coba lagi dengan jumlah yang sama untuk memeriksa."
         }
+      },
+      "operationalInbox": {
+        "title": "Notifikasi",
+        "recentActivity": "Aktivitas keanggotaan terkini",
+        "unavailable": "Notifikasi tidak dapat dimuat.",
+        "unread": "Belum dibaca",
+        "all": "Semua",
+        "empty": "Tidak ada notifikasi.",
+        "unnamed": "Tanpa nama",
+        "read": "Sudah dibaca",
+        "open": "Buka",
+        "markUnread": "Tandai belum dibaca",
+        "markRead": "Tandai sudah dibaca",
+        "failed": "Tidak dapat menyimpan. Coba lagi.",
+        "previous": "Sebelumnya",
+        "next": "Berikutnya",
+        "preferences": "Preferensi kotak masuk",
+        "preferencesHelp": "Kategori yang dibisukan disembunyikan dari kotak masuk dan jumlah belum dibaca. Mengaktifkan kembali kategori akan memulihkan riwayatnya yang tersedia.",
+        "enabled": "Aktif",
+        "muted": "Dibisukan",
+        "mute": "Bisukan",
+        "enable": "Aktifkan",
+        "kinds": {
+          "business_registered": "Bisnis baru terdaftar",
+          "verification_submitted": "Permintaan verifikasi bisnis diajukan",
+          "member_joined": "Anggota baru bergabung dengan program loyalitas"
+        }
       }
     },
     "customer": {

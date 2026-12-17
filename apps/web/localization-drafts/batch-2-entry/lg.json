@@ -4579,6 +4579,33 @@
           "alreadyGiven": "Ekirabo eky'okwaniriza kyamala dda okuweebwa.",
           "failed": "Embeera y'ekirabo tesobodde kukakasibwa. Ddamu omuwendo gwe gumu okukebera."
         }
+      },
+      "operationalInbox": {
+        "title": "Obubaka obw'okumanyisa",
+        "recentActivity": "Ebipya ku bwammemba",
+        "unavailable": "Obubaka tebusobodde kutikkibwa.",
+        "unread": "Tebunnasomebwa",
+        "all": "Bwonna",
+        "empty": "Tewali bubaka.",
+        "unnamed": "Talina linnya",
+        "read": "Busomeddwa",
+        "open": "Ggulawo",
+        "markUnread": "Laga nga tebunnasomebwa",
+        "markRead": "Laga nga busomeddwa",
+        "failed": "Tekisobodde kuterekebwa. Gezaako nate.",
+        "previous": "Ebyasooka",
+        "next": "Ebiddako",
+        "preferences": "Enteekateeka z'obubaka",
+        "preferencesHelp": "Emiteeko egisirikiriziddwa tegiragibwa mu bubaka ne mu muwendo gw'obubaka obutannasomebwa. Bw'oggulawo omuteko nate, ebyafaayo byagwo ebiriwo bikomawo.",
+        "enabled": "Kikola",
+        "muted": "Kisirikiriziddwa",
+        "mute": "Sirikiriza",
+        "enable": "Ggulawo",
+        "kinds": {
+          "business_registered": "Bizinesi empya ewandiisiddwa",
+          "verification_submitted": "Okusaba okukakasa bizinesi kuweereddwayo",
+          "member_joined": "Mmemba omupya yeegasse ku nteekateeka y'obwesigwa"
+        }
       }
     },
     "customer": {

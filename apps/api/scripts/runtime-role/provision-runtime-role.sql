@@ -218,6 +218,8 @@ DECLARE
     ['network_revision_approvals', 'INSERT, SELECT'],
     ['notification_preferences', 'INSERT, SELECT, UPDATE'],
     ['notifications', 'INSERT, SELECT, UPDATE'],
+    ['operational_inbox_preferences', 'INSERT, SELECT, UPDATE'],
+    ['operational_inbox_reads', 'INSERT, SELECT, UPDATE'],
     ['orphan_reward_claims', 'INSERT, SELECT, UPDATE'],
     ['orphan_settlement_events', 'INSERT, SELECT'],
     ['orphan_settlements', 'INSERT, SELECT, UPDATE'],
