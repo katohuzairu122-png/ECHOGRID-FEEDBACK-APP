@@ -5,6 +5,7 @@ import { rateLimitByCustomer } from '../middleware/rate-limit';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { parseJsonBody } from '../lib/validate';
+import { assertCommunityTermsCurrentForRequest } from './community-terms-pause';
 import { createDb } from '../db/client';
 import { assertVerifiedPhone } from '../lib/customer-verification';
 import { createRepositories } from '../repositories';
@@ -16,6 +17,8 @@ type Env = { Bindings: Bindings; Variables: CustomerAuthVariables };
 export type CustomerPostRouteOptions = {
   isEnabled: (env: Bindings) => boolean;
   assertVerifiedPhone: (c: Context<Env>, customerId: string) => Promise<void>;
+  /** D5: refuses NEW activity from a member who has not accepted a material terms version. Optional so test doubles are unaffected. */
+  assertTermsCurrent?: (c: Context<Env>, customerId: string) => Promise<void>;
   open: (c: Context<Env>) => Promise<{ service: CommunityCustomerPostsService; release?: () => void }>;
 };
 
@@ -29,6 +32,7 @@ export function createCustomerPostRoutes(options: CustomerPostRouteOptions) {
   routes.use('*', async (c, next) => {
     if (!options.isEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
     await options.assertVerifiedPhone(c, c.get('customerId'));
+    await options.assertTermsCurrent?.(c, c.get('customerId'));
     c.header('Cache-Control', 'private, no-store');
     await next();
   });
@@ -60,6 +64,7 @@ export function createCustomerPostRoutes(options: CustomerPostRouteOptions) {
 
 export const communityCustomerPostRoutes = createCustomerPostRoutes({
   isEnabled: (env) => isCommunitySocialEnabled(env, 'customer_posts'),
+  assertTermsCurrent: assertCommunityTermsCurrentForRequest,
   assertVerifiedPhone: async (c, customerId) => {
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try {
