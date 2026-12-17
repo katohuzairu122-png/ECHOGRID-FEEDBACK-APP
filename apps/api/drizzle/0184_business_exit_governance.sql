@@ -85,6 +85,72 @@ CREATE TRIGGER business_exit_policy_no_mutation BEFORE UPDATE OR DELETE ON busin
 --> statement-breakpoint
 CREATE TRIGGER business_exit_policy_no_truncate BEFORE TRUNCATE ON business_exit_policies FOR EACH STATEMENT EXECUTE FUNCTION business_exit_policy_guard();
 --> statement-breakpoint
+CREATE FUNCTION business_exit_evidence_scope_guard() RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM audit_log p JOIN audit_log r ON r.id=NEW.reviewed_receipt_id
+    WHERE p.id=NEW.prepared_receipt_id AND p.business_id=NEW.business_id AND r.business_id=NEW.business_id
+      AND p.actor_user_id=NEW.prepared_by AND r.actor_user_id=NEW.reviewed_by
+      AND p.entity_type='business_exit_assessment' AND r.entity_type='business_exit_assessment'
+      AND p.action='business.exit_assessment_prepared' AND r.action='business.exit_assessment_reviewed'
+      AND p.entity_id=NEW.business_id AND r.entity_id=p.id AND r.created_at>=p.created_at
+      AND p.metadata->>'nonbinding'='true' AND r.metadata->>'nonbinding'='true'
+      AND p.metadata->>'assessmentDigest' ~ '^[0-9a-f]{64} Only the policy authority can revoke a policy; the app runtime has no grants.
+CREATE FUNCTION business_exit_evidence_immutable() RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN RAISE EXCEPTION 'Exit evidence is immutable'; END; $fn$;
+--> statement-breakpoint
+CREATE TRIGGER business_exit_evidence_no_mutation BEFORE UPDATE OR DELETE ON business_exit_evidence FOR EACH ROW EXECUTE FUNCTION business_exit_evidence_immutable();
+--> statement-breakpoint
+CREATE TRIGGER business_exit_evidence_no_truncate BEFORE TRUNCATE ON business_exit_evidence FOR EACH STATEMENT EXECUTE FUNCTION business_exit_evidence_immutable();
+--> statement-breakpoint
+CREATE FUNCTION business_exit_occurrence_guard() RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN
+  IF TG_OP = 'DELETE' OR TG_OP = 'TRUNCATE' THEN RAISE EXCEPTION 'Exit occurrence history is immutable'; END IF;
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.revoked_at IS NOT NULL OR NOT EXISTS (
+      SELECT 1 FROM business_exit_evidence e JOIN business_exit_policies p ON p.version=e.policy_version
+      JOIN businesses b ON b.id=e.business_id
+      WHERE e.id=NEW.evidence_id AND e.business_id=NEW.business_id AND b.status='archived' AND NOT b.is_deleted
+        AND p.effective_at<=NEW.effective_at AND p.revoked_at IS NULL
+        AND e.recorded_at<=NEW.effective_at
+    ) THEN RAISE EXCEPTION 'Exit occurrence requires current authorized evidence and archived business'; END IF;
+    RETURN NEW;
+  END IF;
+  IF OLD.revoked_at IS NOT NULL OR NEW.revoked_at IS NULL OR
+     (to_jsonb(NEW)-ARRAY['revoked_at','revoked_by','reversal_digest']) IS DISTINCT FROM (to_jsonb(OLD)-ARRAY['revoked_at','revoked_by','reversal_digest'])
+  THEN RAISE EXCEPTION 'Only one-way exit reversal is permitted'; END IF;
+  RETURN NEW;
+END; $fn$;
+--> statement-breakpoint
+CREATE TRIGGER business_exit_occurrence_write_guard BEFORE INSERT OR UPDATE OR DELETE ON business_exit_occurrences FOR EACH ROW EXECUTE FUNCTION business_exit_occurrence_guard();
+--> statement-breakpoint
+CREATE TRIGGER business_exit_occurrence_no_truncate BEFORE TRUNCATE ON business_exit_occurrences FOR EACH STATEMENT EXECUTE FUNCTION business_exit_occurrence_guard();
+--> statement-breakpoint
+CREATE FUNCTION business_exit_cohort_guard() RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN
+  IF TG_OP = 'UPDATE' THEN RAISE EXCEPTION 'Cohort membership cannot be reassigned'; END IF;
+  IF NOT EXISTS (SELECT 1 FROM business_exit_occurrences e JOIN business_customer_memberships m ON m.business_id=e.business_id
+    JOIN customers c ON c.id=m.customer_id
+    WHERE e.id=NEW.occurrence_id AND e.revoked_at IS NULL AND m.id=NEW.membership_id
+      AND m.status IN ('active','suspended') AND NOT m.is_deleted AND m.joined_at<=e.effective_at
+      AND NOT c.is_deleted AND c.anonymized_at IS NULL AND c.status='active'
+      AND e.effective_at=date_trunc('milliseconds',transaction_timestamp()))
+  THEN RAISE EXCEPTION 'Cohort must be captured in the exit transaction from eligible origin memberships'; END IF;
+  RETURN NEW;
+END; $fn$;
+--> statement-breakpoint
+CREATE TRIGGER business_exit_cohort_write_guard BEFORE INSERT OR UPDATE ON business_exit_cohort FOR EACH ROW EXECUTE FUNCTION business_exit_cohort_guard();
+--> statement-breakpoint
+-- No authorization/evidence rows seeded. No runtime grants. No processing or notices.
+
+      AND r.metadata->>'assessmentDigest'=p.metadata->>'assessmentDigest'
+      AND r.metadata->>'decision'='acknowledged'
+  ) THEN RAISE EXCEPTION 'Exit evidence must reference a same-business independent assessment'; END IF;
+  RETURN NEW;
+END; $fn$;
+--> statement-breakpoint
+CREATE TRIGGER business_exit_evidence_scope_trg BEFORE INSERT ON business_exit_evidence FOR EACH ROW EXECUTE FUNCTION business_exit_evidence_scope_guard();
+--> statement-breakpoint
 -- Evidence is immutable. Only the policy authority can revoke a policy; the app runtime has no grants.
 CREATE FUNCTION business_exit_evidence_immutable() RETURNS trigger LANGUAGE plpgsql AS $fn$
 BEGIN RAISE EXCEPTION 'Exit evidence is immutable'; END; $fn$;
