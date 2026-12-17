@@ -95,3 +95,25 @@ await build({
     lib: { entry: path.join(here, 'translation-entry.tsx'), formats: ['iife'], name: 'TranslationEntry', fileName: () => 'translation-entry.js' },
   },
 });
+
+// NAV-UI-02: the workspace navigation and the compact language selector need the router, link and language action replaced by browser stand-ins. Its own output folder keeps the extracted CSS separate.
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: '@/lib/actions/language', replacement: path.join(here, 'stub-language.ts') },
+    { find: 'next/link', replacement: path.join(here, 'stub-link.tsx') },
+    { find: 'next/navigation', replacement: path.join(here, 'stub-navigation.ts') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures/nav'),
+    emptyOutDir: true,
+    minify: false,
+    rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'nav-entry.tsx'), formats: ['iife'], name: 'NavEntry', fileName: () => 'nav-entry.js' },
+  },
+});
