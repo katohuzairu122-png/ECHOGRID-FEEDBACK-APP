@@ -72,6 +72,19 @@ ALTER TABLE "business_exit_cohort" ADD CONSTRAINT "business_exit_cohort_membersh
 --> statement-breakpoint
 CREATE INDEX "business_exit_cohort_membership_idx" ON "business_exit_cohort" USING btree ("membership_id");
 --> statement-breakpoint
+CREATE FUNCTION business_exit_policy_guard() RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN
+  IF TG_OP <> 'UPDATE' THEN RAISE EXCEPTION 'Exit policy history is immutable'; END IF;
+  IF OLD.revoked_at IS NOT NULL OR NEW.revoked_at IS NULL OR
+     (to_jsonb(NEW)-'revoked_at') IS DISTINCT FROM (to_jsonb(OLD)-'revoked_at')
+  THEN RAISE EXCEPTION 'Only one-way exit policy revocation is permitted'; END IF;
+  RETURN NEW;
+END $fn$;
+--> statement-breakpoint
+CREATE TRIGGER business_exit_policy_no_mutation BEFORE UPDATE OR DELETE ON business_exit_policies FOR EACH ROW EXECUTE FUNCTION business_exit_policy_guard();
+--> statement-breakpoint
+CREATE TRIGGER business_exit_policy_no_truncate BEFORE TRUNCATE ON business_exit_policies FOR EACH STATEMENT EXECUTE FUNCTION business_exit_policy_guard();
+--> statement-breakpoint
 -- Evidence is immutable. Only the policy authority can revoke a policy; the app runtime has no grants.
 CREATE FUNCTION business_exit_evidence_immutable() RETURNS trigger LANGUAGE plpgsql AS $fn$
 BEGIN RAISE EXCEPTION 'Exit evidence is immutable'; END $fn$;
