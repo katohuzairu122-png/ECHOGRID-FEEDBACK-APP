@@ -195,7 +195,7 @@ describe.skipIf(!DATABASE_URL)('customer reward notifications (real HTTP and Pos
   });
 
   it('grants one explicit welcome bonus from a real first enrollment and notifies exactly once', async () => {
-    const newcomer = (await repos.customers.create({ fullName: 'Welcome fixture' })).id;
+    const newcomer = (await repos.customers.create({ fullName: 'Welcome fixture', phone: `+1586${Math.floor(Math.random() * 9_000_000 + 1_000_000)}` })).id;
     const branch = await repos.branches.create({ businessId: bizB, name: 'Welcome fixture', slug: `${tag}-welcome` });
     const reference = `qr-${tag}-welcome`;
     const joined = await new CustomerMembershipService(orm).join({
