@@ -1031,7 +1031,12 @@
           },
           "restore": "Zzaawo obwammemba mu Kibiina",
           "restoring": "Obwammemba buzzibwawo…",
-          "restored": "Obwammemba buzziddwaawo. Ebirabo ebisaanira ebyali birindirira ebifulumiziddwa: {count}."
+          "restored": "Obwammemba buzziddwaawo. Ebirabo ebisaanira ebyali birindirira ebifulumiziddwa: {count}.",
+          "reacceptTitle": "Amateeka g’Ekibiina gazziddwa obuggya",
+          "reacceptNotice": "Waliwo enkyusa empya ey’amateeka g’Ekibiina. Gasome era ogakkirize olyoke weeyongere okwenyigira. Okutuusa lw’ogakkiriza, osobola okusoma Ekibiina, okusigaza obwa memba bwo n’obubonero bwo, era n’ova mu Kibiina buli kiseera, naye ebikolebwa ebipya nga okuteekawo, okuwa endowooza, okwagala, okugabana, okwekenneenya n’okugoberera biyinza okuyimirizibwa.",
+          "reaccept": "Kkiriza amateeka agazziddwa obuggya",
+          "reaccepting": "Kitereka…",
+          "reaccepted": "Webale. Okkirizza amateeka g’Ekibiina agazziddwa obuggya."
         },
         "activity": {
           "title": "Ebikoleddwa gye buvuddeko",
@@ -1151,7 +1156,8 @@
             "off": "Kino tekiriwo kati.",
             "rate": "Ogezezzaako emirundi mingi nnyo. Linda katono.",
             "verify": "Sooka okakase ennamba yo ey’essimu.",
-            "closed": "Obudde bw'okukyusa bwa ssaawa 24 ku kiwandiiko kino bukomye."
+            "closed": "Obudde bw'okukyusa bwa ssaawa 24 ku kiwandiiko kino bukomye.",
+            "terms": "Soma era okkirize amateeka g’Ekibiina agazziddwa obuggya ku lupapula lw’Ekibiina okweyongerayo."
           },
           "compose": {
             "title": "Wandiika ekiwandiiko",

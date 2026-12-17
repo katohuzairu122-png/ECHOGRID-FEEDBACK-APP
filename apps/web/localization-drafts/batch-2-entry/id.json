@@ -1031,7 +1031,12 @@
           },
           "restore": "Pulihkan keanggotaan Komunitas",
           "restoring": "Memulihkan keanggotaan…",
-          "restored": "Keanggotaan dipulihkan. Hadiah tertunda yang memenuhi syarat dan telah tersedia: {count}."
+          "restored": "Keanggotaan dipulihkan. Hadiah tertunda yang memenuhi syarat dan telah tersedia: {count}.",
+          "reacceptTitle": "Ketentuan Komunitas diperbarui",
+          "reacceptNotice": "Tersedia versi baru ketentuan Komunitas. Tinjau dan setujui untuk terus berpartisipasi. Sampai Anda melakukannya, Anda tetap dapat membaca Komunitas, mempertahankan keanggotaan dan poin, serta keluar kapan saja, tetapi aktivitas baru seperti memposting, berkomentar, menyukai, membagikan, mengulas, dan mengikuti dapat dijeda.",
+          "reaccept": "Setujui ketentuan yang diperbarui",
+          "reaccepting": "Menyimpan…",
+          "reaccepted": "Terima kasih. Anda telah menyetujui ketentuan Komunitas yang diperbarui."
         },
         "activity": {
           "title": "Aktivitas terbaru",
@@ -1151,7 +1156,8 @@
             "off": "Ini tidak tersedia saat ini.",
             "rate": "Terlalu banyak percobaan. Tunggu sebentar.",
             "verify": "Verifikasi nomor telepon Anda terlebih dahulu.",
-            "closed": "Batas waktu pengeditan 24 jam untuk kiriman ini telah berakhir."
+            "closed": "Batas waktu pengeditan 24 jam untuk kiriman ini telah berakhir.",
+            "terms": "Tinjau dan setujui ketentuan Komunitas yang diperbarui di halaman Komunitas untuk melanjutkan."
           },
           "compose": {
             "title": "Tulis postingan",

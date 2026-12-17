@@ -1031,7 +1031,12 @@
           },
           "restore": "Topluluk üyeliğini geri yükle",
           "restoring": "Üyelik geri yükleniyor…",
-          "restored": "Üyelik geri yüklendi. Beklemedeyken kullanıma açılan uygun ödül: {count}."
+          "restored": "Üyelik geri yüklendi. Beklemedeyken kullanıma açılan uygun ödül: {count}.",
+          "reacceptTitle": "Topluluk koşulları güncellendi",
+          "reacceptNotice": "Topluluk koşullarının yeni bir sürümü yayında. Katılmaya devam etmek için okuyup kabul edin. Kabul edene kadar Topluluğu okuyabilir, üyeliğinizi ve puanlarınızı koruyabilir ve istediğiniz zaman ayrılabilirsiniz; ancak gönderi paylaşma, yorum yapma, beğenme, paylaşma, değerlendirme ve takip etme gibi yeni etkinlikler duraklatılabilir.",
+          "reaccept": "Güncellenen koşulları kabul et",
+          "reaccepting": "Kaydediliyor…",
+          "reaccepted": "Teşekkürler. Güncellenen Topluluk koşullarını kabul ettiniz."
         },
         "activity": {
           "title": "Son etkinlikler",
@@ -1151,7 +1156,8 @@
             "off": "Bu özellik şu anda kullanılamıyor.",
             "rate": "Çok fazla deneme yapıldı. Lütfen biraz bekleyin.",
             "verify": "Önce telefon numaranızı doğrulayın.",
-            "closed": "Bu gönderinin 24 saatlik düzenleme süresi doldu."
+            "closed": "Bu gönderinin 24 saatlik düzenleme süresi doldu.",
+            "terms": "Devam etmek için Topluluk sayfasında güncellenen Topluluk koşullarını okuyup kabul edin."
           },
           "compose": {
             "title": "Gönderi yaz",

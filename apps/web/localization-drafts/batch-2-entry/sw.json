@@ -1031,7 +1031,12 @@
           },
           "restore": "Rejesha uanachama wa Jumuiya",
           "restoring": "Uanachama unarejeshwa…",
-          "restored": "Uanachama umerejeshwa. Zawadi zinazostahili zilizokuwa zikisubiri zimetolewa: {count}."
+          "restored": "Uanachama umerejeshwa. Zawadi zinazostahili zilizokuwa zikisubiri zimetolewa: {count}.",
+          "reacceptTitle": "Masharti ya Jumuiya yamesasishwa",
+          "reacceptNotice": "Toleo jipya la masharti ya Jumuiya linapatikana. Lisome na ulikubali ili uendelee kushiriki. Hadi utakapofanya hivyo, bado unaweza kusoma Jumuiya, kuendelea kuwa mwanachama na kuhifadhi pointi zako, na kuondoka wakati wowote, lakini shughuli mpya kama kuchapisha, kutoa maoni, kupenda, kushiriki, kukagua na kufuata zinaweza kusitishwa.",
+          "reaccept": "Kubali masharti yaliyosasishwa",
+          "reaccepting": "Inahifadhi…",
+          "reaccepted": "Asante. Umekubali masharti yaliyosasishwa ya Jumuiya."
         },
         "activity": {
           "title": "Shughuli za hivi karibuni",
@@ -1151,7 +1156,8 @@
             "off": "Huduma hii haipatikani kwa sasa.",
             "rate": "Umejaribu mara nyingi sana. Tafadhali subiri kidogo.",
             "verify": "Thibitisha nambari yako ya simu kwanza.",
-            "closed": "Muda wa saa 24 wa kuhariri chapisho hili umeisha."
+            "closed": "Muda wa saa 24 wa kuhariri chapisho hili umeisha.",
+            "terms": "Tafadhali soma na ukubali masharti yaliyosasishwa ya Jumuiya kwenye ukurasa wa Jumuiya ili kuendelea."
           },
           "compose": {
             "title": "Andika chapisho",
