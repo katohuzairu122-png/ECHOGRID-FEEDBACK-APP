@@ -6,5 +6,5 @@ import { LanguageSelector } from './language-selector';
 
 /** Workspace selector changes only this browser, never a business or customer account. */
 export function PreviewLanguageSelector() {
-  return useLanguagePreview() || hasReleasedPriorityLocales() ? <LanguageSelector browserOnly className="w-full max-w-44" /> : null;
+  return useLanguagePreview() || hasReleasedPriorityLocales() ? <LanguageSelector browserOnly compact /> : null;
 }

@@ -107,7 +107,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           ]}
           utilities={
             <>
-              <LanguageSelector className="w-36" />
+              <LanguageSelector compact />
               <form action={customerLogoutAction}>
                 <Button type="submit" variant="ghost">
                   {t('logout')}

@@ -15,11 +15,19 @@ const clientHydrated = () => true;
 const serverHydrated = () => false;
 
 /**
+ * The short, uppercase code shown when the selector is collapsed in navigation (EN, AR, ZH...): the registry code's primary subtag, so
+ * `zh-Hans` reads ZH. Derived from the registry code, never typed by hand.
+ */
+export function localeShortCode(code: string): string {
+  return code.split('-')[0]!.toUpperCase();
+}
+
+/**
  * The single shared language selector for customer and public surfaces.
  * Each language is shown in its own name (not translated). Choosing one saves
  * it (cookie, plus the customer's account when signed in) and refreshes.
  */
-export function LanguageSelector({ className, browserOnly = false }: { className?: string; browserOnly?: boolean }) {
+export function LanguageSelector({ className, browserOnly = false, compact = false }: { className?: string; browserOnly?: boolean; /** Navigation placement: collapsed it shows the short code; the open list shows the native name with its code. */ compact?: boolean }) {
   const t = useTranslations('common.language');
   const preview = useLanguagePreview();
   const locale = selectRuntimeLocale(useLocale(), preview) ?? DEFAULT_LOCALE;
@@ -35,6 +43,42 @@ export function LanguageSelector({ className, browserOnly = false }: { className
   const matches = searchRuntimeLocales(available, query);
   // Keep the currently saved choice visible while the user searches.
   const choices = available.filter((code) => code === locale || matches.includes(code));
+
+  // One native <select> serves both layouts, so keyboard, screen-reader and mobile-picker behaviour is identical. In the compact layout it is
+  // laid transparently over the short code, which is what the eye sees while it is collapsed.
+  const select = (
+    <Select
+      id={id}
+      {...(compact ? { className: 'absolute inset-0 h-full w-full cursor-pointer border-0 bg-transparent px-0 opacity-0' } : {})}
+      value={locale}
+      disabled={disabled}
+      aria-busy={disabled}
+      onChange={(event) => {
+        const next = event.target.value;
+        setFailed(false);
+        startTransition(async () => {
+          try {
+            const result = browserOnly ? await setLanguageAction(next, true) : await setLanguageAction(next);
+            if (!result.ok) {
+              setFailed(true);
+              return;
+            }
+            setQuery('');
+            setSearching(false);
+            router.refresh();
+          } catch {
+            setFailed(true);
+          }
+        });
+      }}
+    >
+      {choices.map((code) => (
+        <option key={code} value={code} lang={code} dir={textDirection(code)}>
+          {compact ? `${LOCALE_REGISTRY[code].nativeName} · ${localeShortCode(code)}` : LOCALE_REGISTRY[code].nativeName}
+        </option>
+      ))}
+    </Select>
+  );
 
   return (
     <div className={className}>
@@ -68,36 +112,17 @@ export function LanguageSelector({ className, browserOnly = false }: { className
           {!matches.length && <p role="status" className="mt-1 text-xs">{t('noMatches')}</p>}
         </div>
       )}
-      <Select
-        id={id}
-        value={locale}
-        disabled={disabled}
-        aria-busy={disabled}
-        onChange={(event) => {
-          const next = event.target.value;
-          setFailed(false);
-          startTransition(async () => {
-            try {
-              const result = browserOnly ? await setLanguageAction(next, true) : await setLanguageAction(next);
-              if (!result.ok) {
-                setFailed(true);
-                return;
-              }
-              setQuery('');
-              setSearching(false);
-              router.refresh();
-            } catch {
-              setFailed(true);
-            }
-          });
-        }}
-      >
-        {choices.map((code) => (
-          <option key={code} value={code} lang={code} dir={textDirection(code)}>
-            {LOCALE_REGISTRY[code].nativeName}
-          </option>
-        ))}
-      </Select>
+      {compact ? (
+        <div className="relative mt-1 inline-flex h-8 min-w-[3.25rem] items-center justify-center rounded-md border border-neutral-300 bg-white text-sm font-semibold text-neutral-900 focus-within:ring-2 focus-within:ring-brand-600 has-[:disabled]:opacity-50">
+          <span aria-hidden="true" className="pointer-events-none flex items-center gap-1 px-2" data-language-code="">
+            {localeShortCode(locale)}
+            <svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </span>
+          {select}
+        </div>
+      ) : (
+        select
+      )}
       {failed && <p role="alert" className="mt-1 text-xs">{t('saveError')}</p>}
     </div>
   );

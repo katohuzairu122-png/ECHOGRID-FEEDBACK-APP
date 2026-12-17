@@ -198,7 +198,7 @@ export function WorkspaceNavigation({
     subset.map((item) => {
       const content = (
         <>
-          <LandingIcon name={item.icon} width={21} height={21} />
+          <LandingIcon name={item.icon} width={18} height={18} />
           <span>{item.label}</span>
           {item.badgeSource && <NavUnreadBadge source={item.badgeSource} />}
         </>
@@ -244,7 +244,7 @@ export function WorkspaceNavigation({
       </aside>
       <header className={styles.mobileHeader} {...chromeTheme}>
         <HomeLink href={home} aria-label={label}>
-          <Logo variant="dark" iconSize={30} />
+          <Logo variant="dark" iconSize={28} />
         </HomeLink>
       </header>
       <nav className={styles.bottomNav} aria-label={label} {...chromeTheme}>
@@ -259,7 +259,7 @@ export function WorkspaceNavigation({
           data-active={moreActive ? 'true' : undefined}
           onClick={() => (open ? close() : setOpen(true))}
         >
-          <LandingIcon name="more" width={21} height={21} />
+          <LandingIcon name="more" width={18} height={18} />
           <span>{more}</span>
           {overflowSources.length > 0 && <NavUnreadDot sources={overflowSources} />}
         </button>
