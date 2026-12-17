@@ -89,6 +89,7 @@
         "notAllowed": "Bu işlemi yapma yetkiniz yok.",
         "limitReached": "Planınızın ekip üyesi sınırına ulaşıldı.",
         "notFound": "İstenen rol, şube veya davet bulunamadı.",
+        "conflict": "Bu değişiklik mevcut erişimle çakışıyor veya işletmeyi sahipsiz bırakacak.",
         "failed": "İşlem tamamlanamadı. Tekrar deneyin."
       }
     },
