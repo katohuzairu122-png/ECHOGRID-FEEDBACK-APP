@@ -5,6 +5,8 @@ import { getCashierContext } from '@/lib/cashier/session';
 import { cashierLogoutAction } from '@/lib/cashier/actions';
 import { CashierInstall } from '@/components/cashier/cashier-install';
 import { Button } from '@/components/ui';
+import { CashierReportIssue } from '@/components/cashier/cashier-report-issue';
+import { isQualityReportsPanelEnabled } from '@/lib/quality-report';
 
 async function AccountScreen() {
   const ctx = await getCashierContext();
@@ -58,6 +60,7 @@ async function AccountScreen() {
             }}
           />
         </section>
+        {isQualityReportsPanelEnabled() ? <CashierReportIssue /> : null}
       </div>
     </section>
   );
