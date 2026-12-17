@@ -18,6 +18,7 @@ const ALLOWED = new Set([
   'POST /loyalty/redemptions/:p/confirm',
   'GET /businesses/me',
   'GET /auth/me',
+  'POST /staff-quality-reports',
 ]);
 
 const read = (rel: string) => readFileSync(resolve(__dirname, '..', '..', rel), 'utf8');
@@ -58,6 +59,12 @@ describe('cashier app stays inside the nine-route allow-list', () => {
     // The cashier actions make no direct API call at all; everything reuses the Serve Customers actions.
     expect(calls(read('lib/cashier/actions.ts'), 'apiFetch')).toEqual([]);
     expect(calls(read('lib/cashier/auth-api.ts'), 'apiFetch')).toEqual([]);
+  });
+
+  it('the cashier report action calls only the one approved report route', () => {
+    const found = calls(read('lib/cashier/quality-report-action.ts'), 'apiFetch');
+    expect(found).toEqual([{ method: 'POST', path: '/staff-quality-reports' }]);
+    for (const c of found) expect(ALLOWED, `${c.method} ${c.path}`).toContain(`${c.method} ${c.path}`);
   });
 
   it('the cashier sign-in endpoints are the C3 auth routes, which take no bearer token', () => {
