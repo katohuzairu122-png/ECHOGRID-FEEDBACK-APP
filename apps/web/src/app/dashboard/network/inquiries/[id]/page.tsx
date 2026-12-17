@@ -40,7 +40,7 @@ export default async function InquiryPage({ params, searchParams }: { params: Pr
       {thread.peerHandle && <CommercialContactCard businessId={business.id} handle={thread.peerHandle} />}
       <InquiryRead inquiryId={id} ids={thread.data.filter((m) => m.senderBusinessId !== business.id).map((m) => m.id)} />
       <ol className="grid gap-3">
-        {[...thread.data].reverse().map((row) => <li key={row.id} className="rounded-xl border p-4">
+        {[...thread.data].reverse().map((row) => <li key={row.id} className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
           <p className="text-xs text-neutral-600">{row.senderBusinessId === business.id ? t('you') : thread.peerName} · {fmt.dateTime(new Date(row.createdAt), 'shortDateTime')}</p>
           <p dir="auto" className="whitespace-pre-wrap break-words text-start">{row.body}</p>
         </li>)}
@@ -50,22 +50,22 @@ export default async function InquiryPage({ params, searchParams }: { params: Pr
         {thread.page.hasMore && <Link href={`${path}?offset=${offset + 50}`}>{t('next')}</Link>}
       </nav>
       {thread.status === 'open' && <form action={updateInquiry.bind(null, id, 'reply')} className="grid gap-3">
-        <label>{t('reply')}<textarea required name="body" maxLength={4000} className="block w-full rounded border p-3" /></label>
-        <button className="w-fit rounded border px-4 py-2">{t('send')}</button>
+        <label>{t('reply')}<textarea required name="body" maxLength={4000} className="block w-full rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900" /></label>
+        <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('send')}</button>
       </form>}
     </>}
-    {canManage && <section className="grid gap-3 rounded border p-4">
+    {canManage && <section className="grid gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
       <h2 className="font-semibold">{t('manage')}</h2>
       <div className="flex flex-wrap gap-3">
-        {(!thread || thread.status === 'open') && <form action={updateInquiry.bind(null, id, 'close')}><button className="rounded border px-3 py-2">{t('close')}</button></form>}
-        <form action={updateInquiry.bind(null, id, 'block')}><button className="rounded border px-3 py-2">{t('block')}</button></form>
+        {(!thread || thread.status === 'open') && <form action={updateInquiry.bind(null, id, 'close')}><button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('close')}</button></form>}
+        <form action={updateInquiry.bind(null, id, 'block')}><button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('block')}</button></form>
       </div>
       <details><summary>{t('report')}</summary><form action={updateInquiry.bind(null, id, 'report')} className="mt-2 grid gap-2">
-        <label>{t('reason')}<select name="reasonCode" className="block rounded border p-2">
+        <label>{t('reason')}<select name="reasonCode" className="block rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900">
           {(['spam', 'harassment', 'misrepresentation', 'unauthorized_content', 'other'] as const).map((item) => <option key={item} value={item}>{t(`reportReason.${item}`)}</option>)}
         </select></label>
-        <textarea aria-label={t('details')} name="details" maxLength={1000} className="w-full rounded border p-2" />
-        <button className="w-fit rounded border px-3 py-2">{t('report')}</button>
+        <textarea aria-label={t('details')} name="details" maxLength={1000} className="w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" />
+        <button className="w-fit rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('report')}</button>
       </form></details>
     </section>}
   </main>;

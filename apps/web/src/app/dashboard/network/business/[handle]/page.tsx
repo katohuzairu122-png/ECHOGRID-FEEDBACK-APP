@@ -61,7 +61,7 @@ export default async function BusinessNetworkProfilePage({
       <Link href="/dashboard/network" className="inline-flex items-center gap-1 self-start text-sm underline">
         <span aria-hidden="true" className="rtl:rotate-180">←</span>{catalogueT('back')}
       </Link>
-      <article className="rounded-xl border p-6">
+      <article className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
         <h1 className="text-3xl font-semibold">{profile.displayName}</h1>
         {catalogue && <Link className="mt-3 inline-block underline" href={`/dashboard/network/catalogue/discover?handle=${encodeURIComponent(profile.handle)}`}>{catalogueT('discover')}</Link>}
         {profile.category && <p className="mt-2 text-neutral-600">{profile.category}</p>}
@@ -105,9 +105,9 @@ export default async function BusinessNetworkProfilePage({
             name="reason"
             required
             maxLength={1000}
-            className="min-h-24 rounded border p-3"
+            className="min-h-24 rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
           />
-          <button className="justify-self-start rounded bg-slate-900 px-4 py-2 text-white">
+          <button className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
             {t('sendRequest')}
           </button>
         </form>}
@@ -130,7 +130,7 @@ export default async function BusinessNetworkProfilePage({
             id="report-reason"
             name="reasonCode"
             defaultValue="other"
-            className="rounded border p-2"
+            className="rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900"
           >
             <option value="spam">{reasons('reportReason.spam')}</option>
             <option value="harassment">{reasons('reportReason.harassment')}</option>
@@ -138,7 +138,7 @@ export default async function BusinessNetworkProfilePage({
             <option value="unauthorized_content">{reasons('reportReason.unauthorized_content')}</option>
             <option value="other">{reasons('reportReason.other')}</option>
           </select>
-          <button className="rounded border px-4 py-2">{t('report')}</button>
+          <button className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('report')}</button>
         </form>
       </article>
       {plan?.allowed && catalogue && <CommercialContactCard businessId={business.id} handle={handle} />}

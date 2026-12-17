@@ -81,7 +81,7 @@ export default async function BusinessVerificationPage() {
       {data.history.length > 0 ? (
         <section aria-labelledby="bv-history">
           <h2 id="bv-history" className="mb-2 text-lg font-semibold">{t('historyTitle')}</h2>
-          <ol className="divide-y rounded-lg border bg-white">
+          <ol className="divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white">
             {data.history.map((h, i) => (
               <li key={i} className="p-3 text-sm">{t(`state.${h.previousState}`)} → {t(`state.${h.newState}`)} <span className="text-neutral-500">· {h.createdAt.slice(0, 10)}</span></li>
             ))}
