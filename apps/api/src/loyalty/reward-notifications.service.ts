@@ -1,4 +1,5 @@
 import { sql } from 'drizzle-orm';
+import { welcomeGiftLedgerId, WELCOME_GIFT_NOTE } from './welcome-gift-ledger';
 import { z } from 'zod';
 import type { Db } from '../db/client';
 import { AppError } from '../lib/errors';
@@ -29,7 +30,8 @@ export async function syncRewardNotifications(
         select 'points_received' as kind, 'tx:' || t.id as dedupe_key, la.business_id, null::text as reward_name, t.points as points, t.created_at as occurred_at
           from loyalty_transactions t join loyalty_accounts la on la.id = t.loyalty_account_id
          where la.customer_id = ${input.customerId}::uuid ${biz}
-           and t.type in ('checkin','purchase','referral_bonus','birthday_bonus') and t.points > 0
+           and (t.type in ('checkin','purchase','referral_bonus','birthday_bonus')
+             or (t.type = 'adjustment' and t.notes = ${WELCOME_GIFT_NOTE} and t.id = ${welcomeGiftLedgerId(sql`la.id`)})) and t.points > 0
            and t.created_at >= now() - make_interval(hours => ${hours})
         union all
         select 'stamp_received', 'pe:' || pe.id, la.business_id, null::text, null::int, pe.created_at

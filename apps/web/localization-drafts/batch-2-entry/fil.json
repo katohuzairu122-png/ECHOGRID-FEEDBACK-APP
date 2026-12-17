@@ -4565,6 +4565,21 @@
           "failed": "nabigo"
         }
       },
+      "welcomeGift": {
+        "title": "Regalo sa pagsalubong",
+        "points": "Mga bonus na puntos",
+        "help": "Isang regalo bawat loyalty account. Idaragdag ang mga puntos sa balanse ng customer.",
+        "confirm": "Kinukumpirma ko ang minsanang regalong ito.",
+        "send": "Ibigay ang mga puntos sa pagsalubong",
+        "sending": "Ipinapadala…",
+        "given": "Naibigay ang regalo sa pagsalubong: {points} puntos",
+        "errors": {
+          "invalid": "Maglagay ng wastong halaga at kumpirmahin ang regalo.",
+          "unavailable": "Hindi available ang regalong ito sa pagsalubong.",
+          "alreadyGiven": "Naibigay na ang regalo sa pagsalubong.",
+          "failed": "Hindi makumpirma ang status ng regalo. Subukang muli ang parehong halaga para masuri."
+        }
+      },
       "operationalInbox": {
         "title": "Mga abiso",
         "recentActivity": "Kamakailang aktibidad ng pagiging miyembro",

@@ -4565,6 +4565,21 @@
           "failed": "imeshindwa"
         }
       },
+      "welcomeGift": {
+        "title": "Zawadi ya kukaribisha",
+        "points": "Pointi za ziada",
+        "help": "Zawadi moja kwa kila akaunti ya uaminifu. Pointi zitaongezwa kwenye salio la mteja.",
+        "confirm": "Ninathibitisha zawadi hii ya mara moja.",
+        "send": "Toa pointi za kukaribisha",
+        "sending": "Inatuma…",
+        "given": "Zawadi ya kukaribisha imetolewa: pointi {points}",
+        "errors": {
+          "invalid": "Weka kiasi sahihi na uthibitishe zawadi.",
+          "unavailable": "Zawadi hii ya kukaribisha haipatikani.",
+          "alreadyGiven": "Zawadi ya kukaribisha imeshatolewa.",
+          "failed": "Hali ya zawadi haikuweza kuthibitishwa. Jaribu tena kiasi kilekile ili kukagua."
+        }
+      },
       "operationalInbox": {
         "title": "Arifa",
         "recentActivity": "Shughuli za hivi karibuni za uanachama",
