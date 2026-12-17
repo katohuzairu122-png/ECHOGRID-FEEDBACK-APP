@@ -12,6 +12,7 @@ import { getCurrentUser } from '@/lib/platform';
 import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { COMMUNITY_HOME, OVERVIEW_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
 import { ConsoleButton } from '@/components/workspace/console-button';
+import { MemberEnrollmentAttention } from './notifications/member-enrollment-attention';
 
 /**
  * Defense-in-depth: middleware.ts already redirects unauthenticated
@@ -55,6 +56,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <PreviewLanguageSelector />
           <p className="text-sm font-semibold">{business?.name ?? t('business')}</p>
           {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
+          {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
+            <MemberEnrollmentAttention businessId={business.id} compact />
+          )}
           {kind === 'management' && (
             <ConsoleButton
               href={platformConsole ? '/platform' : OVERVIEW_HOME}
