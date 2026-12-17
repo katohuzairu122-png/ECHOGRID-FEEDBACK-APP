@@ -7,8 +7,9 @@ import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
-import { Card, CardContent } from '@/components/ui';
-import { AccountDialog } from '../../account-dialog';
+import { buttonVariants } from '@/components/ui';
+import { AccountOperations } from './account-operations';
+import styles from './account-workspace.module.css';
 
 type Workspace = {
   account: Pick<LoyaltyAccountDto, 'id' | 'businessId' | 'customerId' | 'points' | 'visitCount' | 'lastVisitAt' | 'status'>;
@@ -64,77 +65,102 @@ export default async function CustomerAccountWorkspace({ params, searchParams }:
   const canPurchase = access.permissions.has('loyalty:serve') && membershipStatus === 'active' && account.status === 'active';
   const canAdjust = access.permissions.has('loyalty:adjust');
 
+  const initials = customerName?.trim().split(/\s+/u).filter(Boolean).slice(0, 2).map(word => Array.from(word)[0]).join('').toLocaleUpperCase() || '•';
+  const hasOperations = canPurchase || canAdjust;
+  const joined = workspace.membershipDates?.joined;
+
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4">
-      <Link className="text-sm underline" href="/dashboard/loyalty">{t('staff.subnav.accounts')}</Link>
-      <header>
-        <p className="text-sm">{business.name}</p>
-        <h1 className="break-words text-2xl font-semibold">{label}</h1>
-      </header>
-      <Card>
-        <CardContent className="flex flex-col gap-3 p-4">
-          <h2 className="text-lg font-semibold">{t('staff.serve.card.title')}</h2>
-          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div><dt>{t('directory.columns.status')}</dt><dd className="font-semibold">{t('directory.status.' + membershipStatus)}</dd></div>
-            <div><dt>{t('staff.accounts.pointsLabel')}</dt><dd className="text-2xl font-semibold">{format.number(account.points)}</dd></div>
-            <div><dt>{t('staff.serve.card.visits')}</dt><dd>{format.number(account.visitCount)}</dd></div>
-            <div><dt>{account.lastVisitAt ? t('staff.serve.card.lastVisit', { date: format.dateTime(new Date(account.lastVisitAt), 'short') }) : t('staff.accounts.noVisits')}</dt></div>
-          </dl>
-          {account.status === 'suspended' && <p>{t('staff.accounts.suspended')}</p>}
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent className="flex flex-col gap-3 p-4">
-          <h2 className="text-lg font-semibold">{t('directory.columns.status')}</h2>
-          <dl className="grid gap-3 sm:grid-cols-2">
-            {(['joined', 'left', 'suspended', 'business_exited', 'closed'] as const).map((event) => {
+    <div className={styles.page}>
+      <Link className={styles.breadcrumb} href="/dashboard/loyalty">
+        <span aria-hidden="true" className="rtl:rotate-180">←</span>{t('staff.subnav.accounts')}
+      </Link>
+      <section className={styles.hero} aria-labelledby="customer-account-name">
+        <div className={styles.heroTop}>
+          <div className={styles.identity}>
+            <div className={styles.avatar} aria-hidden="true"><bdi>{initials}</bdi></div>
+            <div className="min-w-0">
+              <p className={styles.eyebrow}><bdi>{business.name}</bdi> · {t('staff.accounts.sectionLabel')}</p>
+              <h1 id="customer-account-name" className={styles.name}><bdi>{label}</bdi></h1>
+              <span className={styles.badge} data-active={membershipStatus === 'active' && account.status === 'active'}>
+                <span className={styles.dot} aria-hidden="true" />
+                {t('directory.status.' + membershipStatus)}
+              </span>
+              {account.status === 'suspended' && <span className={styles.badge}>{t('staff.accounts.suspended')}</span>}
+            </div>
+          </div>
+          <div className={styles.quickLinks}>
+            <Link href={href + '/rewards'} className={buttonVariants({ variant: 'outline' })}>{t('customer.rewardWallet.businessRewards')}</Link>
+          </div>
+        </div>
+        <dl className={styles.metrics}>
+          <div className={styles.metric + ' ' + styles.balance}>
+            <dt>{t('staff.accounts.pointsLabel')}</dt><dd>{format.number(account.points)}</dd>
+          </div>
+          <div className={styles.metric}>
+            <dt>{t('staff.serve.card.visits')}</dt><dd>{format.number(account.visitCount)}</dd>
+          </div>
+          <div className={styles.metric}>
+            <dt>{t('directory.columns.joined')}</dt>
+            <dd className={styles.date}>{joined ? <time dateTime={joined}>{format.dateTime(new Date(joined), 'short')}</time> : '—'}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div className={hasOperations ? styles.columns : undefined}>
+        {hasOperations && (
+          <section className={styles.panel} aria-labelledby="customer-account-actions">
+            <h2 id="customer-account-actions">{t('staff.accountDialog.manageTrigger')}</h2>
+            <p className={styles.description}>{t('staff.accountDialog.description')}</p>
+            <AccountOperations key={accountId + ':' + canPurchase + ':' + canAdjust} accountId={accountId} canPurchase={canPurchase} canAdjust={canAdjust} />
+          </section>
+        )}
+        <section className={styles.panel + ' ' + styles.membership} aria-labelledby="customer-membership-details">
+          <h2 id="customer-membership-details">{t('directory.columns.status')}</h2>
+          <p className={styles.eyebrow}>
+            {account.lastVisitAt ? t('staff.serve.card.lastVisit', { date: format.dateTime(new Date(account.lastVisitAt), 'short') }) : t('staff.accounts.noVisits')}
+          </p>
+          <dl>
+            {(['left', 'suspended', 'business_exited', 'closed'] as const).map(event => {
               const at = workspace.membershipDates?.[event];
-              return at ? (
-                <div key={event}>
-                  <dt>{event === 'joined' ? t('directory.columns.joined') : t('directory.status.' + event)}</dt>
-                  <dd><time dateTime={at}>{format.dateTime(new Date(at), 'short')}</time></dd>
-                </div>
-              ) : null;
+              return at ? <div key={event}>
+                <dt>{t('directory.status.' + event)}</dt>
+                <dd><time dateTime={at}>{format.dateTime(new Date(at), 'short')}</time></dd>
+              </div> : null;
             })}
           </dl>
-          {membershipStatus !== 'active' && <p role="status">{t('customer.rewardWallet.membershipUnavailable')}</p>}
-        </CardContent>
-      </Card>
-      <Link className="underline" href={href + '/rewards'}>{t('customer.rewardWallet.businessRewards')}</Link>
-      {(canPurchase || canAdjust) && (
-        <Card>
-          <CardContent className="flex flex-col items-start gap-3 p-4">
-            <h2 className="text-lg font-semibold">{t('staff.title')}</h2>
-            <AccountDialog key={accountId + ':' + canPurchase + ':' + canAdjust} accountId={accountId} customerLabel={label} canPurchase={canPurchase} canAdjust={canAdjust} />
-          </CardContent>
-        </Card>
-      )}
-      <Card>
-        <CardContent className="flex flex-col gap-3 p-4">
-          <h2 className="text-lg font-semibold">{t('customer.businessDashboard.recentActivityHeading')}</h2>
-          {history.length === 0 ? <p>{t('customer.qrActivity.empty')}</p> : (
-            <ul className="divide-y">
-              {history.slice(0, PAGE_SIZE).map((entry) => (
-                <li key={entry.id} className="flex flex-wrap items-start justify-between gap-2 py-3">
-                  <div className="min-w-0 break-words">
-                    <p className="font-medium">{typeLabels[entry.type] ?? entry.type}</p>
-                    <time dateTime={entry.createdAt} className="text-sm">{format.dateTime(new Date(entry.createdAt), 'short')}</time>
-                    {entry.notes && <p className="text-sm">{entry.notes}</p>}
-                  </div>
-                  <div className="text-end">
-                    <p className="font-semibold">{format.number(entry.points, { signDisplay: 'exceptZero' })} {t('directory.columns.points')}</p>
-                    {entry.purchaseAmount !== null && <p className="text-sm">{t('staff.accountDialog.purchaseAmountLabel')}: {entry.purchaseAmount}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-          <nav aria-label={t('directory.paging')} className="flex flex-wrap gap-4">
-            {offset > 0 && <Link className="underline" href={href + '?offset=' + (offset - PAGE_SIZE)}>{t('directory.previous')}</Link>}
-            {history.length > PAGE_SIZE && offset < 100000 && <Link className="underline" href={href + '?offset=' + (offset + PAGE_SIZE)}>{t('directory.next')}</Link>}
+          {membershipStatus !== 'active' && <p role="status" className={styles.notice}>{t('customer.rewardWallet.membershipUnavailable')}</p>}
+          <Link href={href + '/rewards'} className={buttonVariants({ variant: 'outline' }) + ' min-h-11 text-center whitespace-normal'}>
+            {t('staff.subnav.rewards')}
+          </Link>
+        </section>
+      </div>
+
+      <section className={styles.panel + ' ' + styles.history} aria-labelledby="customer-account-history">
+        <h2 id="customer-account-history">{t('customer.businessDashboard.recentActivityHeading')}</h2>
+        {history.length === 0 ? <p className={styles.description}>{t('customer.qrActivity.empty')}</p> : (
+          <ul>
+            {history.slice(0, PAGE_SIZE).map(entry => (
+              <li key={entry.id} className={styles.entry}>
+                <div className="min-w-0">
+                  <p className={styles.entryName}>{typeLabels[entry.type] ?? entry.type}</p>
+                  <time dateTime={entry.createdAt} className={styles.entryMeta}>{format.dateTime(new Date(entry.createdAt), 'short')}</time>
+                  {entry.notes && <p dir="auto" className={styles.entryMeta}>{entry.notes}</p>}
+                  {entry.purchaseAmount !== null && <p className={styles.entryMeta}>{t('staff.accountDialog.purchaseAmountLabel')}: <bdi>{entry.purchaseAmount}</bdi></p>}
+                </div>
+                <div className={styles.entryAmount} data-positive={entry.points > 0}>
+                  <bdi>{format.number(entry.points, { signDisplay: 'exceptZero' })}</bdi> {t('directory.columns.points')}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {(offset > 0 || (history.length > PAGE_SIZE && offset < 100000)) && (
+          <nav aria-label={t('directory.paging')} className={styles.pagination}>
+            {offset > 0 && <Link className={buttonVariants({ variant: 'outline' })} href={href + '?offset=' + (offset - PAGE_SIZE)}>{t('directory.previous')}</Link>}
+            {history.length > PAGE_SIZE && offset < 100000 && <Link className={buttonVariants({ variant: 'outline' })} href={href + '?offset=' + (offset + PAGE_SIZE)}>{t('directory.next')}</Link>}
           </nav>
-        </CardContent>
-      </Card>
+        )}
+      </section>
     </div>
   );
 }
