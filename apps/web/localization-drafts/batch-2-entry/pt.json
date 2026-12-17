@@ -1031,7 +1031,12 @@
           },
           "restore": "Restaurar participação na Comunidade",
           "restoring": "Restaurando participação…",
-          "restored": "Participação restaurada. Recompensas pendentes elegíveis liberadas: {count}."
+          "restored": "Participação restaurada. Recompensas pendentes elegíveis liberadas: {count}.",
+          "reacceptTitle": "Termos da Comunidade atualizados",
+          "reacceptNotice": "Está disponível uma nova versão dos termos da Comunidade. Leia e aceite para continuar a participar. Até lá, pode continuar a ler a Comunidade, manter a sua adesão e os seus pontos e sair quando quiser, mas novas atividades como publicar, comentar, curtir, compartilhar, avaliar e seguir podem ficar em pausa.",
+          "reaccept": "Aceitar os termos atualizados",
+          "reaccepting": "Salvando…",
+          "reaccepted": "Obrigado. Você aceitou os termos atualizados da Comunidade."
         },
         "activity": {
           "title": "Atividade recente",
@@ -1151,7 +1156,8 @@
             "off": "Isto não está disponível no momento.",
             "rate": "Muitas tentativas. Aguarde um pouco.",
             "verify": "Verifique primeiro seu número de telefone.",
-            "closed": "O prazo de edição de 24 horas desta publicação terminou."
+            "closed": "O prazo de edição de 24 horas desta publicação terminou.",
+            "terms": "Leia e aceite os termos atualizados da Comunidade na página da Comunidade para continuar."
           },
           "compose": {
             "title": "Escrever uma publicação",

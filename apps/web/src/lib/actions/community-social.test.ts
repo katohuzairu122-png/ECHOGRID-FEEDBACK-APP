@@ -126,4 +126,15 @@ describe('social Server Actions never trust the client', () => {
     fetcher.mockRejectedValueOnce(new ApiError('nf', 404, 'NOT_FOUND'));
     expect(await editPostAction({}, form({ handle: HANDLE, body: 'not mine' }))).toEqual({ error: 'off' });
   });
+
+  it('D5: a member who has not accepted updated terms gets a distinct error for every new activity, not a generic failure', async () => {
+    const paused = () => new ApiError('Accept the updated terms.', 403, 'COMMUNITY_TERMS_ACCEPTANCE_REQUIRED');
+    fetcher.mockRejectedValue(paused());
+    expect(await likeAction({}, form({ handle: HANDLE, like: 'yes' }))).toEqual({ error: 'terms' });
+    expect(await followAction({}, form({ id: '11111111-1111-4111-8111-111111111111', follow: 'yes' }))).toEqual({ error: 'terms' });
+    expect(await editPostAction({}, form({ handle: HANDLE, body: 'text' }))).toEqual({ error: 'terms' });
+    expect(await createPostAction({}, form({ kind: 'status', body: 'hello', contentLocale: 'en' }))).toEqual({ error: 'terms' });
+    fetcher.mockRejectedValueOnce(new ApiError('other', 403, 'FORBIDDEN'));
+    expect(await editPostAction({}, form({ handle: HANDLE, body: 'text' }))).toEqual({ error: 'unavailable' });
+  });
 });

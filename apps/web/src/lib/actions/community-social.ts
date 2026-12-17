@@ -10,7 +10,7 @@ import { IMAGE_TYPES, POST_KINDS, REPORT_REASONS } from '@/lib/community-social-
  * COM-LIVE web writes. Every action accepts ONLY the fields it names (anything else, including a forged customer id, is refused before any request),
  * and the customer always comes from the session. The API owns every rule; a 404 means the control is off.
  */
-export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify' | 'closed'; handle?: string; published?: true };
+export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify' | 'closed' | 'terms'; handle?: string; published?: true };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 const BASE = '/loyalty/dashboard/community';
@@ -23,6 +23,8 @@ function only(form: FormData, allowed: string[]): boolean {
 function fail(error: unknown): SocialState {
   rethrowControlFlow(error);
   if (error instanceof ApiError) {
+    // D5: a member who has not accepted a material terms version must accept it on the Community page (nothing else is blocked).
+    if (error.code === 'COMMUNITY_TERMS_ACCEPTANCE_REQUIRED') return { error: 'terms' };
     if (error.status === 404) return { error: 'off' };
     if (error.status === 429) return { error: 'rate' };
     if (error.code === 'PHONE_VERIFICATION_REQUIRED') return { error: 'verify' };

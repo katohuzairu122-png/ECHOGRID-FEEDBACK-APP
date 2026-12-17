@@ -1031,7 +1031,12 @@
           },
           "restore": "Ibalik ang pagiging miyembro sa Komunidad",
           "restoring": "Ibinabalik ang pagiging miyembro…",
-          "restored": "Naibalik ang pagiging miyembro. Mga kuwalipikadong nakabinbing gantimpalang inilabas: {count}."
+          "restored": "Naibalik ang pagiging miyembro. Mga kuwalipikadong nakabinbing gantimpalang inilabas: {count}.",
+          "reacceptTitle": "Na-update ang mga tuntunin ng Komunidad",
+          "reacceptNotice": "May bagong bersyon ng mga tuntunin ng Komunidad. Basahin at tanggapin ito para magpatuloy sa pakikilahok. Hangga't hindi mo ito natatanggap, mababasa mo pa rin ang Komunidad, mananatili ang iyong membership at mga puntos, at maaari kang umalis anumang oras, pero maaaring ihinto muna ang mga bagong aktibidad tulad ng pag-post, pagkomento, pag-like, pag-share, pagrerepaso at pag-follow.",
+          "reaccept": "Tanggapin ang na-update na mga tuntunin",
+          "reaccepting": "Sine-save…",
+          "reaccepted": "Salamat. Tinanggap mo na ang na-update na mga tuntunin ng Komunidad."
         },
         "activity": {
           "title": "Kamakailang aktibidad",
@@ -1151,7 +1156,8 @@
             "off": "Hindi ito magagamit sa ngayon.",
             "rate": "Napakarami nang pagsubok. Sandali lang, pakihintay.",
             "verify": "Kumpirmahin muna ang numero ng iyong telepono.",
-            "closed": "Tapos na ang 24-oras na panahon ng pag-edit sa post na ito."
+            "closed": "Tapos na ang 24-oras na panahon ng pag-edit sa post na ito.",
+            "terms": "Basahin at tanggapin ang na-update na mga tuntunin ng Komunidad sa pahina ng Komunidad para magpatuloy."
           },
           "compose": {
             "title": "Sumulat ng post",
