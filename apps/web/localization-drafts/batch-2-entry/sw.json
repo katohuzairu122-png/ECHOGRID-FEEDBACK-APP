@@ -89,6 +89,7 @@
         "notAllowed": "Huna ruhusa ya kufanya kitendo hiki.",
         "limitReached": "Umefikia kikomo cha wanachama wa timu katika mpango wako.",
         "notFound": "Jukumu, tawi au mwaliko ulioombwa haukupatikana.",
+        "conflict": "Mabadiliko haya yanakinzana na ufikiaji uliopo, au yangeiacha biashara bila mmiliki.",
         "failed": "Kitendo hakikuweza kukamilika. Jaribu tena."
       }
     },

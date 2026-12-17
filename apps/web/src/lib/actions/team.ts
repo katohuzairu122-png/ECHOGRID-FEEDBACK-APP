@@ -7,7 +7,7 @@ import { apiFetch, ApiError } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { ACTIVE_BUSINESS_COOKIE } from '@/lib/cookies';
 
-type TeamError = 'noBusiness' | 'invalid' | 'notAllowed' | 'limitReached' | 'notFound' | 'failed';
+type TeamError = 'noBusiness' | 'invalid' | 'notAllowed' | 'limitReached' | 'notFound' | 'conflict' | 'failed';
 type TeamSuccess = 'invited' | 'resent' | 'cancelled' | 'revoked';
 export type TeamActionState = { error?: TeamError; success?: TeamSuccess };
 
@@ -16,6 +16,7 @@ function teamError(error: unknown): TeamError {
   if (error.code === 'TEAM_LIMIT_REACHED') return 'limitReached';
   if (error.status === 401 || error.status === 403) return 'notAllowed';
   if (error.status === 404) return 'notFound';
+  if (error.status === 409) return 'conflict';
   if (error.status === 400 || error.status === 422) return 'invalid';
   return 'failed';
 }
@@ -60,8 +61,13 @@ export async function cancelInvitationAction(id: string, _state: TeamActionState
 export async function revokeTeamAccessAction(id: string, _state: TeamActionState) {
   return mutateWithState(`/team/members/${id}`, 'DELETE', 'revoked');
 }
-export async function updateTeamAccessAction(id: string, formData: FormData) {
-  await mutate(`/team/members/${id}`, 'PATCH', { roleId: String(formData.get('roleId') ?? ''), branchId: String(formData.get('branchId') ?? '') || null });
+export async function updateTeamAccessAction(id: string, _state: TeamActionState, formData: FormData): Promise<TeamActionState> {
+  try {
+    await mutate(`/team/members/${id}`, 'PATCH', { roleId: String(formData.get('roleId') ?? ''), branchId: String(formData.get('branchId') ?? '') || null });
+    return {};
+  } catch (error) {
+    return { error: teamError(error) };
+  }
 }
 export type AcceptInvitationState = { errorCode?: 'emailMismatch' | 'invalid' | 'unavailable' };
 

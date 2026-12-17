@@ -89,6 +89,7 @@
         "notAllowed": "Sie sind zu dieser Aktion nicht berechtigt.",
         "limitReached": "Das Teamlimit Ihres Tarifs wurde erreicht.",
         "notFound": "Die angeforderte Rolle, Filiale oder Einladung wurde nicht gefunden.",
+        "conflict": "Diese Änderung kollidiert mit bestehendem Zugriff oder würde das Unternehmen ohne Inhaber lassen.",
         "failed": "Die Aktion konnte nicht abgeschlossen werden. Versuchen Sie es erneut."
       }
     },
