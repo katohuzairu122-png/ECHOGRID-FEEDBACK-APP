@@ -11,6 +11,7 @@ import { WorkspaceThemeRoot } from '@/components/workspace/workspace-theme';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
 import { PlatformNav } from './platform-nav';
 import { ConsoleButton } from '@/components/workspace/console-button';
+import { VerificationAttention } from './verification-attention';
 
 /**
  * Three layers of gating, same defense-in-depth reasoning as
@@ -51,6 +52,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   }
 
   const shell = await getTranslations('common.workspace');
+  const cc = await getTranslations('platform.console.cc');
   return (
     <WorkspaceShell
       navigation={<PlatformNav role={user.platformRole} />}
@@ -60,6 +62,9 @@ export default async function PlatformLayout({ children }: { children: React.Rea
         <>
           <p className="text-sm font-semibold">{shell('platform')}</p>
           <ConsoleButton href="/dashboard" label={shell('businessConsole')} />
+          {user.platformRole === 'admin' && user.impersonatedBy === null && (
+            <VerificationAttention label={cc('verifications')} unavailableLabel={cc('unavailable')} />
+          )}
         </>
       }
     >
