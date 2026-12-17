@@ -7,8 +7,8 @@ Status words (strict): **prepared**, not yet migrated, not yet deployed. Nothing
 | Item | Value |
 |---|---|
 | Last deployed (staging and production) | `2803a034` (migrations through 0182 applied on both) |
-| Candidate (re-pinned) | `126e9d9084486cc55b3aca92b0d1646c4ebbe4d4` (current tip of main, 19 merged commits since the baseline). First pinned at `ddd1e124`, which has since been superseded. |
-| CI on the candidate | **in progress when re-pinned, not yet green.** The nearest earlier commit with a green CI/CD run is `ddd1e124`, but it is no longer the tip. Do nothing until the CI/CD run on the exact commit you will dispatch is green. |
+| Candidate (re-pinned) | `3eac5bb3` is the tip of main at the last re-pin (the full 40-character SHA must be read from `git rev-parse origin/main` at dispatch time). It differs from `126e9d90` only by the documentation-only #959 (Community terms decision list). `126e9d90` completed a **green** CI/CD run. Earlier pins `ddd1e124` and `126e9d90` were each superseded by later merges. |
+| CI on the candidate | **`3eac5bb3` was in progress at the last check; `126e9d90` (one docs-only commit earlier) is green.** The nearest earlier commit with a green CI/CD run is `ddd1e124`, but it is no longer the tip. Do nothing until the CI/CD run on the exact commit you will dispatch is green. |
 | Re-pin rule | If any further pull request merges, the candidate changes. Use the newest main commit whose CI is green and re-read section 3. |
 
 The workflows below pin a full 40-character commit and require the same commit as the run's HEAD (production deployment also requires it to be the current tip of main), so a stale value fails safely. Re-pin again if #970 or #971 (below) or any other pull request merges before the run.
