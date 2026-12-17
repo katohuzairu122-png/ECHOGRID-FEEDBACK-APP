@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@/components/ui';
 import { parseMemberEnrollmentAttention, type MemberEnrollmentAttention as MemberEnrollmentAttentionData } from '@/lib/member-enrollment-attention';
 import { welcomeConversation } from './welcome-conversation';
+import { WelcomeGiftForm } from './welcome-gift-form';
 
 export function MemberEnrollmentAttention({ businessId, compact = false }: { businessId: string; compact?: boolean }) {
   const path = usePathname();
@@ -98,6 +99,9 @@ function MemberEnrollmentFeed({ businessId, compact }: { businessId: string; com
                 <li key={member.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div><p dir="auto" className="font-medium">{member.name ?? m('unnamedCustomer')}</p>
                     <time dateTime={member.occurredAt} className="text-xs text-neutral-500">{dateTime(member.occurredAt)}</time></div>
+                  {member.giftPoints !== undefined && (data.canGift || member.giftPoints !== null) && (
+                    <WelcomeGiftForm businessId={businessId} eventId={member.id} giftPoints={member.giftPoints} canGift={data.canGift === true} />
+                  )}
                   {data.canMessage && <form action={welcomeConversation.bind(null, businessId, member.customerId)}>
                     <Button type="submit" size="sm">{m('startCta')}</Button>
                   </form>}

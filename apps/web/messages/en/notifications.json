@@ -50,6 +50,21 @@
         "pending": "pending",
         "failed": "failed"
       }
+    },
+    "welcomeGift": {
+      "title": "Welcome gift",
+      "points": "Bonus points",
+      "help": "One gift per loyalty account. Points will be added to the customer's balance.",
+      "confirm": "I confirm this one-time gift.",
+      "send": "Give welcome points",
+      "sending": "Sending…",
+      "given": "Welcome gift given: {points} points",
+      "errors": {
+        "invalid": "Enter a valid amount and confirm the gift.",
+        "unavailable": "This welcome gift is not available.",
+        "alreadyGiven": "A welcome gift has already been given.",
+        "failed": "Gift status could not be confirmed. Retry the same amount to check."
+      }
     }
   },
   "customer": {

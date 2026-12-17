@@ -4564,6 +4564,21 @@
           "pending": "ausstehend",
           "failed": "fehlgeschlagen"
         }
+      },
+      "welcomeGift": {
+        "title": "Willkommensgeschenk",
+        "points": "Bonuspunkte",
+        "help": "Ein Geschenk pro Treuekonto. Die Punkte werden dem Guthaben des Kunden gutgeschrieben.",
+        "confirm": "Ich bestätige dieses einmalige Geschenk.",
+        "send": "Willkommenspunkte vergeben",
+        "sending": "Wird gesendet…",
+        "given": "Willkommensgeschenk vergeben: {points} Punkte",
+        "errors": {
+          "invalid": "Geben Sie einen gültigen Betrag ein und bestätigen Sie das Geschenk.",
+          "unavailable": "Dieses Willkommensgeschenk ist nicht verfügbar.",
+          "alreadyGiven": "Ein Willkommensgeschenk wurde bereits vergeben.",
+          "failed": "Der Status des Geschenks konnte nicht bestätigt werden. Versuchen Sie es zur Prüfung mit demselben Betrag erneut."
+        }
       }
     },
     "customer": {

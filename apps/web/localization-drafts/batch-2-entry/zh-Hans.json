@@ -4564,6 +4564,21 @@
           "pending": "待发送",
           "failed": "发送失败"
         }
+      },
+      "welcomeGift": {
+        "title": "欢迎礼",
+        "points": "奖励积分",
+        "help": "每个会员账户仅限一份礼物。积分将添加到顾客的余额中。",
+        "confirm": "我确认发放这份一次性礼物。",
+        "send": "发放欢迎积分",
+        "sending": "正在发送…",
+        "given": "已发放欢迎礼：{points} 积分",
+        "errors": {
+          "invalid": "请输入有效数量并确认礼物。",
+          "unavailable": "此欢迎礼不可用。",
+          "alreadyGiven": "欢迎礼已发放过。",
+          "failed": "无法确认礼物状态。请使用相同数量重试以进行核查。"
+        }
       }
     },
     "customer": {

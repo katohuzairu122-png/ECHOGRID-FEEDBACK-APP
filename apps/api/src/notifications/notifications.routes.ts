@@ -1,6 +1,12 @@
 import { Hono } from 'hono';
+import { z } from 'zod';
+import { MAX_POINTS_ADJUSTMENT } from '@echo-grid-feedback/shared-types';
+import { LoyaltyAccountService } from '../loyalty/loyalty-account.service';
+import { resolveActiveProgramme } from '../loyalty/programs/program.service';
+import { welcomeGiftLedgerId, WELCOME_GIFT_NOTE } from '../loyalty/welcome-gift-ledger';
+import { syncRewardNotifications } from '../loyalty/reward-notifications.service';
 import { and, desc, eq, gte, isNull, lte, sql } from 'drizzle-orm';
-import { businessCustomerMemberships, customerOnboardingEvents, customers } from '../db/schema';
+import { businessCustomerMemberships, customerOnboardingEvents, customers, loyaltyAccounts, loyaltyTransactions } from '../db/schema';
 import { AppError } from '../lib/errors';
 import {
   updateNotificationPreferencesSchema,
@@ -44,6 +50,42 @@ export const notificationsRoutes = new Hono<Env>();
 
 notificationsRoutes.use('*', authenticate, resolveTenantContext);
 
+async function assertCurrentOwner(repos: ReturnType<typeof createRepositories>, actorId: string, businessId: string) {
+  for (const grant of await repos.userBusinessRoles.listForUserAtBusiness(actorId, businessId)) {
+    if (grant.branchId === null && (await repos.roles.findById(grant.roleId, businessId))?.name === 'Owner') return;
+  }
+  throw new AppError('Business owner access required.', 403, 'OWNER_ACCESS_REQUIRED');
+}
+
+/** NOTIFY-01D: explicitly confirmed points gift, using the points service and the real first-join event. */
+notificationsRoutes.post('/member-enrollments/:eventId/welcome-gift', requireBusinessWideAccess,
+  requirePermission('notifications:view'), requirePermission('loyalty:accounts:view'),
+  requirePermission('loyalty:adjust'), requirePermission('rewards:manage'), async (c) => {
+    if (c.get('impersonatedBy') || c.get('cashier') || c.get('branchId')) {
+      throw new AppError('Business owner access required.', 403, 'OWNER_ACCESS_REQUIRED');
+    }
+    const parsed = z.uuid().safeParse(c.req.param('eventId'));
+    if (!parsed.success) throw new AppError('Enrollment not found.', 404, 'NOT_FOUND');
+    const body = await parseJsonBody(c.req.raw, z.strictObject({
+      points: z.number().int().min(1).max(MAX_POINTS_ADJUSTMENT), confirm: z.literal(true),
+    }));
+    const businessId = c.get('businessId');
+    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    try {
+      await assertCurrentOwner(createRepositories(db), c.get('userId'), businessId);
+      const gift = await new LoyaltyAccountService(db).grantWelcomePoints({
+        businessId, eventId: parsed.data, points: body.points, actorUserId: c.get('userId'),
+      });
+      await syncRewardNotifications(db, { customerId: gift.customerId, businessId });
+      if (!gift.replayed) c.set('auditMetadata', { action: 'loyalty.welcome_gift_granted',
+        entityType: 'loyalty_account', entityId: gift.accountId, details: { points: gift.points } });
+      c.header('Cache-Control', 'private, no-store');
+      return ok(c, { points: gift.points, replayed: gift.replayed });
+    } finally {
+      c.executionCtx.waitUntil(close());
+    }
+  });
+
 /** NOTIFY-01C.1: recent first joins, read from committed, non-erased onboarding history.
  * Only a current business-wide Owner with both viewing permissions may see this feed.
  * No recipient contact details, external deliveries, awards or personal copies of the history. */
@@ -55,33 +97,30 @@ notificationsRoutes.get('/member-enrollments', requireBusinessWideAccess, requir
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
     const repos = createRepositories(db);
-    const grants = await repos.userBusinessRoles.listForUserAtBusiness(c.get('userId'), businessId);
-    let owner = false;
-    for (const grant of grants) {
-      if (grant.branchId === null && (await repos.roles.findById(grant.roleId, businessId))?.name === 'Owner') {
-        owner = true;
-        break;
-      }
-    }
-    if (!owner) throw new AppError('Business owner access required.', 403, 'OWNER_ACCESS_REQUIRED');
+    await assertCurrentOwner(repos, c.get('userId'), businessId);
+    const canAdjust = c.get('permissions').has('loyalty:adjust') && c.get('permissions').has('rewards:manage');
+    const programme = canAdjust ? await resolveActiveProgramme(db, businessId) : null;
+    const canGift = programme?.kind === 'programme' && (programme.type === 'LP-02' || programme.type === 'LP-03');
     const until = new Date();
     const since = new Date(until.getTime() - 86_400_000);
     const e = customerOnboardingEvents;
     const m = businessCustomerMemberships;
     const rows = await db.select({
       id: e.id, customerId: customers.id, name: sql<string | null>`coalesce(${customers.displayName}, ${customers.fullName})`,
-      occurredAt: e.occurredAt, total: sql<number>`count(*) over()::int`,
+      occurredAt: e.occurredAt, giftPoints: loyaltyTransactions.points, total: sql<number>`count(*) over()::int`,
     }).from(e)
       .innerJoin(m, and(eq(m.id, e.membershipId), eq(m.businessId, e.businessId), eq(m.customerId, e.customerId)))
       .innerJoin(customers, eq(customers.id, m.customerId))
+      .leftJoin(loyaltyAccounts, and(eq(loyaltyAccounts.membershipId, m.id), eq(loyaltyAccounts.businessId, e.businessId), eq(loyaltyAccounts.customerId, m.customerId)))
+      .leftJoin(loyaltyTransactions, and(eq(loyaltyTransactions.id, welcomeGiftLedgerId(loyaltyAccounts.id)), eq(loyaltyTransactions.loyaltyAccountId, loyaltyAccounts.id), eq(loyaltyTransactions.type, 'adjustment'), eq(loyaltyTransactions.notes, WELCOME_GIFT_NOTE)))
       .where(and(eq(e.businessId, businessId), eq(e.isRejoin, false), isNull(e.erasedAt),
         eq(m.status, 'active'), eq(m.isDeleted, false), eq(customers.isDeleted, false),
         eq(customers.status, 'active'), gte(e.occurredAt, since), lte(e.occurredAt, until)))
       .orderBy(desc(e.occurredAt), desc(e.id)).limit(20);
     c.header('Cache-Control', 'private, no-store');
     return ok(c, { businessId, since: since.toISOString(), until: until.toISOString(),
-      total: rows[0]?.total ?? 0, canMessage: c.get('permissions').has('messages:send'),
-      members: rows.map(({ id, customerId, name, occurredAt }) => ({ id, customerId, name, occurredAt: occurredAt.toISOString() })) });
+      total: rows[0]?.total ?? 0, canGift, canMessage: c.get('permissions').has('messages:send'),
+      members: rows.map(({ id, customerId, name, occurredAt, giftPoints }) => ({ id, customerId, name, giftPoints, occurredAt: occurredAt.toISOString() })) });
   } finally {
     c.executionCtx.waitUntil(close());
   }
