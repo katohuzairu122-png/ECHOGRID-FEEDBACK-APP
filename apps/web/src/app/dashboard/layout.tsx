@@ -12,7 +12,7 @@ import { getCurrentUser } from '@/lib/platform';
 import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { COMMUNITY_HOME, OVERVIEW_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
 import { ConsoleButton } from '@/components/workspace/console-button';
-import { MemberEnrollmentAttention } from './notifications/member-enrollment-attention';
+import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
 
 /**
  * Defense-in-depth: middleware.ts already redirects unauthenticated
@@ -57,7 +57,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <p className="text-sm font-semibold">{business?.name ?? t('business')}</p>
           {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
-            <MemberEnrollmentAttention businessId={business.id} compact />
+            <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} />
           )}
           {kind === 'management' && (
             <ConsoleButton
