@@ -44,7 +44,7 @@ export class ExitActivationCandidateService {
       await independentAdmin(tx,businessId,e.reviewedBy);
       const [clock]= (await tx.execute<{now:Date|string}>(sql`SELECT date_trunc('milliseconds',transaction_timestamp()) AS now`)).rows;
       if(!clock)throw invalid();
-      const now=new Date(clock.now);
+      const now=clock.now instanceof Date ? clock.now : new Date(clock.now);
       if(p.revokedAt||p.effectiveAt>now||e.recordedAt>now)throw invalid();
 
       const [prior]=await tx.select().from(businessExitOccurrences).where(eq(businessExitOccurrences.evidenceId,evidenceId)).limit(1);
@@ -94,9 +94,9 @@ export class ExitActivationCandidateService {
     },{isolationLevel:'serializable'});
   }
 
-  /** Operator-only candidate lookup: the historical link alone never grants
-   * eligibility. Recheck present privacy/status and policy revocation. */
-  async eligibleCustomer(occurrenceId:string, customerId:string):Promise<boolean> {
+  /** Operator-only candidate lookup of current cohort membership. This is
+   * not acquisition consent, offer eligibility or permission to send a notice. */
+  async hasCurrentCohortLink(occurrenceId:string, customerId:string):Promise<boolean> {
     const r=await this.db.execute(sql`
       SELECT 1 FROM business_exit_occurrences o
       JOIN business_exit_evidence e ON e.id=o.evidence_id AND e.business_id=o.business_id
