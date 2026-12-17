@@ -185,8 +185,17 @@ teamRoutes.patch('/members/:grantId', authenticate, resolveTenantContext, requir
     await assertOwnerRoleAuthority(repos, businessId, c.get('userId'), [nextRole.name, currentRole?.name]);
     const members = await repos.userBusinessRoles.listForBusinessWithDetails(businessId);
     if (currentRole?.name === 'Owner' && current.branchId === null && (nextRole.name !== 'Owner' || body.branchId) && members.filter((m) => m.roleName === 'Owner' && m.branchId === null).length <= 1) throw new AppError('A business must keep at least one owner.', 409, 'LAST_OWNER');
-    await repos.userBusinessRoles.revoke(current.id, c.get('userId'));
-    const grant = await repos.userBusinessRoles.grant({ userId: current.userId, businessId, roleId: body.roleId, branchId: body.branchId ?? null, createdBy: c.get('userId') });
+    const nextBranchId = body.branchId ?? null;
+    if (current.roleId === body.roleId && current.branchId === nextBranchId) return ok(c, current); // nothing to change
+    if ((await repos.userBusinessRoles.listForUserAtBusiness(current.userId, businessId)).some((g) => g.id !== current.id && g.roleId === body.roleId && g.branchId === nextBranchId)) {
+      throw new AppError('This person already holds that role and branch access.', 409, 'TEAM_GRANT_EXISTS');
+    }
+    // Revoke and re-grant together: a failure between the two must never leave the member without access.
+    const grant = await db.transaction(async (tx) => {
+      const txRepos = createRepositories(tx);
+      await txRepos.userBusinessRoles.revoke(current.id, c.get('userId'));
+      return txRepos.userBusinessRoles.grant({ userId: current.userId, businessId, roleId: body.roleId, branchId: nextBranchId, createdBy: c.get('userId') });
+    });
     c.set('auditMetadata', { action: 'team.role_changed', entityType: 'user_business_role', entityId: grant.id, details: { userId: current.userId, previousGrantId: current.id, fromRole: currentRole?.name ?? null, toRole: nextRole.name, fromBranchId: current.branchId, toBranchId: body.branchId ?? null, ownerRoleChange: currentRole?.name === 'Owner' || nextRole.name === 'Owner' } });
     return ok(c, grant);
   } finally { c.executionCtx.waitUntil(close()); }

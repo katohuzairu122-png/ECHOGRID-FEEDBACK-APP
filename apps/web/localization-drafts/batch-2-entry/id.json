@@ -89,6 +89,7 @@
         "notAllowed": "Anda tidak memiliki izin untuk melakukan ini.",
         "limitReached": "Batas jumlah anggota tim pada paket Anda telah tercapai.",
         "notFound": "Peran, cabang, atau undangan yang diminta tidak ditemukan.",
+        "conflict": "Perubahan ini bertentangan dengan akses yang ada, atau akan membuat bisnis tanpa pemilik.",
         "failed": "Tindakan tidak dapat diselesaikan. Coba lagi."
       }
     },

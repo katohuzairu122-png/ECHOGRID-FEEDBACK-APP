@@ -89,6 +89,7 @@
         "notAllowed": "Não tem permissão para esta ação.",
         "limitReached": "O limite de membros no seu plano foi atingido.",
         "notFound": "Não foi possível encontrar a função, filial ou convite.",
+        "conflict": "Esta alteração entra em conflito com um acesso existente ou deixaria o negócio sem proprietário.",
         "failed": "Não foi possível concluir a ação. Tente novamente."
       }
     },

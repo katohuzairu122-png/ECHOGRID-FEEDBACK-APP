@@ -89,6 +89,7 @@
         "notAllowed": "Tolina lukusa kukola kino.",
         "limitReached": "Otuuse ku kkomo ly’abantu ba ttiimu mu nteekateeka yo.",
         "notFound": "Obuvunaanyizibwa, ettabi oba okuyitibwa kwe wasabye tebyazuuliddwa.",
+        "conflict": "Enkyukakyuka eno ekontana n’okuyingira okuliwo, oba yandirese bizinensi nga terina nnyini yo.",
         "failed": "Tetusobodde kumaliriza kikolwa kino. Gezaako nate."
       }
     },

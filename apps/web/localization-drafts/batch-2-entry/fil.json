@@ -89,6 +89,7 @@
         "notAllowed": "Wala kang pahintulot na gawin ito.",
         "limitReached": "Naabot na ang limitasyon ng team sa plano mo.",
         "notFound": "Hindi makita ang hiniling na tungkulin, sangay o imbitasyon.",
+        "conflict": "Sumasalungat ang pagbabagong ito sa kasalukuyang access, o mag-iiwan sa negosyo nang walang may-ari.",
         "failed": "Hindi natapos ang aksyon. Subukang muli."
       }
     },
