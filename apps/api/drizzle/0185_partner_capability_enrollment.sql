@@ -109,3 +109,8 @@ CREATE TRIGGER partner_cap_app_write_guard BEFORE INSERT OR UPDATE OR DELETE ON 
 CREATE TRIGGER partner_cap_app_no_truncate BEFORE TRUNCATE ON partner_capability_applications FOR EACH STATEMENT EXECUTE FUNCTION partner_cap_app_guard();
 --> statement-breakpoint
 -- No participation terms or applications seeded. No financial or legacy enrollment change.
+--> statement-breakpoint
+-- TRUNCATE denial must hold under session_replication_role = replica (0054/0055 convention): make both truncate triggers ENABLE ALWAYS. Additive; no row is touched.
+ALTER TABLE partner_capability_terms ENABLE ALWAYS TRIGGER partner_cap_terms_no_truncate;
+--> statement-breakpoint
+ALTER TABLE partner_capability_applications ENABLE ALWAYS TRIGGER partner_cap_app_no_truncate;
