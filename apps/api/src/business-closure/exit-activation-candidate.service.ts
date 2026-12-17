@@ -42,7 +42,7 @@ export class ExitActivationCandidateService {
         throw new AppError('Final authority must be the independent reviewer.',403,'EXIT_AUTHORITY_DENIED');
       await independentAdmin(tx,businessId,e.preparedBy);
       await independentAdmin(tx,businessId,e.reviewedBy);
-      const [clock]= (await tx.execute<{now:Date|string}>(sql`SELECT transaction_timestamp() AS now`)).rows;
+      const [clock]= (await tx.execute<{now:Date|string}>(sql`SELECT date_trunc('milliseconds',transaction_timestamp()) AS now`)).rows;
       if(!clock)throw invalid();
       const now=new Date(clock.now);
       if(p.revokedAt||p.effectiveAt>now||e.recordedAt>now)throw invalid();
