@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { SectionCard } from '@/components/network/section-card';
+import { StepCard } from '@/components/network/step-card';
 import type { Overview } from './commercial-overview';
 
 export type ReadinessStatus = 'done' | 'action' | 'waiting' | 'blocked';
@@ -55,38 +57,45 @@ export function readinessSteps(data: Overview, canManage: boolean): ReadinessSte
   return steps;
 }
 
-const BADGE: Record<ReadinessStatus, string> = {
-  done: 'border-green-300 text-green-800 dark:text-green-200',
-  action: 'border-blue-300 text-blue-800 dark:text-blue-200',
-  waiting: 'border-amber-300 text-amber-900 dark:text-amber-200',
-  blocked: 'border-neutral-300 text-neutral-700 dark:text-neutral-300',
-};
+/** The step to emphasise: the first required step the person can act on, otherwise the first required step still waiting on someone else. */
+export function currentStepKey(steps: ReadinessStep[]): ReadinessStep['key'] | null {
+  const required = steps.filter((step) => !step.optional && step.status !== 'done');
+  return (required.find((step) => step.status === 'action') ?? required.find((step) => step.status === 'waiting') ?? null)?.key ?? null;
+}
 
 export async function ParticipationReadiness({ data, canManage }: { data: Overview; canManage: boolean }) {
   const t = await getTranslations('b2b.readiness');
   const steps = readinessSteps(data, canManage);
+  const required = steps.filter((step) => !step.optional);
+  const done = required.filter((step) => step.status === 'done').length;
+  const current = currentStepKey(steps);
   return (
-    <section id="participation-readiness" aria-labelledby="participation-readiness-title" className="rounded-xl border p-5">
-      <h2 id="participation-readiness-title" className="text-xl font-semibold">{t('title')}</h2>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-300">{t('description')}</p>
-      <ol className="mt-4 grid gap-3">
+    <SectionCard id="participation-readiness" headingId="participation-readiness-title" title={t('title')} description={t('description')}>
+      <div
+        role="progressbar"
+        aria-label={t('title')}
+        aria-valuemin={0}
+        aria-valuemax={required.length}
+        aria-valuenow={done}
+        className="mb-4 h-2 w-full overflow-hidden rounded-full bg-neutral-100"
+      >
+        <div className="h-full rounded-full bg-brand-500 transition-[width]" style={{ width: `${(done / required.length) * 100}%` }} />
+      </div>
+      <ol className="grid gap-3">
         {steps.map((step, index) => (
-          <li key={step.key} className="grid gap-1 rounded-lg border p-3 sm:grid-cols-[2rem_1fr_auto] sm:items-start">
-            <span aria-hidden="true" className="font-semibold">{index + 1}</span>
-            <div>
-              <h3 className="font-medium">
-                {t(`${step.key}.title`)}
-                {step.optional ? <span className="ms-2 text-sm font-normal text-neutral-500">{t('optional')}</span> : null}
-              </h3>
-              <p className="text-sm">{t(`${step.key}.${step.detail}`)}</p>
-              {step.href && step.status !== 'done' && (
-                <Link href={step.href} className="mt-1 inline-block text-sm underline">{t(`${step.key}.cta`)}</Link>
-              )}
-            </div>
-            <span className={`w-fit rounded border px-2 py-1 text-xs ${BADGE[step.status]}`}>{t(`status.${step.status}`)}</span>
-          </li>
+          <StepCard
+            key={step.key}
+            index={index + 1}
+            status={step.status}
+            statusLabel={t(`status.${step.status}`)}
+            title={t(`${step.key}.title`)}
+            note={step.optional ? t('optional') : undefined}
+            detail={t(`${step.key}.${step.detail}`)}
+            current={step.key === current}
+            action={step.href && step.status !== 'done' ? <Link href={step.href} className="underline underline-offset-4">{t(`${step.key}.cta`)}</Link> : undefined}
+          />
         ))}
       </ol>
-    </section>
+    </SectionCard>
   );
 }

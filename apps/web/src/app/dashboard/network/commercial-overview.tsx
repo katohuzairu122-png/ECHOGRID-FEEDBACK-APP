@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { SectionCard } from '@/components/network/section-card';
 
 export type Overview = {
   participation: 'active' | 'suspended' | 'withdrawn' | 'not_enrolled';
@@ -32,13 +33,12 @@ export async function CommercialOverview({ data }: { data: Overview }) {
     [t('incoming'), fmt.number(data.communications.incoming)], [t('outgoing'), fmt.number(data.communications.outgoing)],
     [t('unread'), fmt.number(data.communications.unread)],
   );
-  return <section id="overview" aria-labelledby="overview-heading" className="grid gap-4 rounded-xl border p-4">
-    <h2 id="overview-heading" className="text-xl font-semibold">{t('title')}</h2>
+  return <SectionCard id="overview" headingId="overview-heading" title={t('title')}>
     <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {facts.map(([label, value]) => <div className="grid gap-1 rounded-lg border p-3" key={label}>
-        <dt className="text-sm text-neutral-600">{label}</dt><dd className="font-medium">{value}</dd>
+      {facts.map(([label, value]) => <div className="grid gap-1 rounded-lg bg-neutral-100 p-3" key={label}>
+        <dt className="text-sm text-neutral-600">{label}</dt><dd className="text-base font-semibold text-neutral-900">{value}</dd>
       </div>)}
     </dl>
-    <Link className="underline" href="#commercial-notifications">{t('recentActivity')}</Link>
-  </section>;
+    <Link className="mt-4 inline-block text-sm font-medium underline underline-offset-4" href="#commercial-notifications">{t('recentActivity')}</Link>
+  </SectionCard>;
 }

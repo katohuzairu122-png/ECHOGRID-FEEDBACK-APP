@@ -3453,7 +3453,12 @@
       "termsHeading": "भागीदारी की शर्तें, संस्करण {version}",
       "termsConsent": "मैंने भागीदारी की ये शर्तें पढ़ ली हैं और इनसे सहमत हूँ।",
       "acceptTerms": "शर्तें स्वीकार करें",
-      "withdrawn": "वापस लिया गया"
+      "withdrawn": "वापस लिया गया",
+      "navGroups": {
+        "discover": "खोजें",
+        "engage": "जुड़ें",
+        "manage": "प्रबंधित करें"
+      }
     },
     "conversation": {
       "self": "आप",
