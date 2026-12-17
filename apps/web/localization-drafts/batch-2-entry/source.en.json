@@ -4564,6 +4564,33 @@
           "pending": "pending",
           "failed": "failed"
         }
+      },
+      "operationalInbox": {
+        "title": "Notifications",
+        "recentActivity": "Recent membership activity",
+        "unavailable": "Notifications could not be loaded.",
+        "unread": "Unread",
+        "all": "All",
+        "empty": "No notifications.",
+        "unnamed": "Unnamed",
+        "read": "Read",
+        "open": "Open",
+        "markUnread": "Mark unread",
+        "markRead": "Mark read",
+        "failed": "Could not save. Try again.",
+        "previous": "Previous",
+        "next": "Next",
+        "preferences": "Inbox preferences",
+        "preferencesHelp": "Muted categories are hidden from your inbox and unread count. Re-enabling a category restores its available history.",
+        "enabled": "Enabled",
+        "muted": "Muted",
+        "mute": "Mute",
+        "enable": "Enable",
+        "kinds": {
+          "business_registered": "New business registered",
+          "verification_submitted": "Business verification submitted",
+          "member_joined": "New loyalty member joined"
+        }
       }
     },
     "customer": {
