@@ -33,7 +33,7 @@ partnerConsentRoutes.get('/terms', requirePermission('billing:manage'), async c 
 /** PCA-01: recorded own-business enrollment, not a live eligibility decision.
  * No credit balances, consent actor IDs, or pending applications are inferred or exposed. */
 partnerConsentRoutes.get('/status', requirePermission('billing:manage'), async c => {
-  if (c.get('impersonatedBy') || c.get('cashier')) {
+  if (c.get('impersonatedBy') || c.get('cashier') || c.get('branchId')) {
     throw new AppError('Partner enrollment status requires direct business authority.', 403, 'PARTNER_STATUS_DENIED');
   }
   const businessId = c.get('businessId');
