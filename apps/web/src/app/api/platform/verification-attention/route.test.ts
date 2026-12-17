@@ -7,7 +7,10 @@ vi.mock('@/lib/api-client', async () => ({ ...(await import('@/lib/api-error')),
 import { GET } from './route';
 
 describe('platform verification attention proxy', () => {
-  beforeEach(() => mocks.api.mockReset());
+  // Braces matter: a function returned from beforeEach is run as teardown, which would call the rejecting mock.
+  beforeEach(() => {
+    mocks.api.mockReset();
+  });
 
   it('returns only the authoritative count and forbids caching', async () => {
     mocks.api.mockResolvedValue({ pending: 247, ignored: 'private' });
