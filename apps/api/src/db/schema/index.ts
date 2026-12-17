@@ -149,3 +149,5 @@ export * from './translation-governance';
 export * from './operational-inbox';
 
 export * from './business-exit';
+
+export * from './partner-capability';
