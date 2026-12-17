@@ -50,7 +50,7 @@ describe('ThemeProvider and ThemeToggle', () => {
     renderWithIntl(<ThemeProvider initialPreference="dark"><ThemeToggle /></ThemeProvider>);
     expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#031824');
     fireEvent.click(screen.getByRole('button', { name: /day mode/i }));
-    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#f4f7fb');
+    expect(document.querySelector('meta[name="theme-color"]')?.getAttribute('content')).toBe('#e8edf3');
   });
 
   it('follows the device preference while on system, and stops following once a theme is chosen', () => {

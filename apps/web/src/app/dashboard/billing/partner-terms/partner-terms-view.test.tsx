@@ -17,11 +17,32 @@ describe('PartnerTermsView (read-only)', () => {
     expect(screen.getByTestId('terms-digest')).toHaveTextContent(data.termsDigest);
   });
 
-  it('exposes no accept or enroll control, and says enrollment status is not shown', () => {
-    renderWithIntl(<PartnerTermsView result={{ status: 'ready', data }} />);
+  it('exposes no accept or enroll control and distinguishes unavailable from absence', () => {
+    const { rerender } = renderWithIntl(<PartnerTermsView result={{ status: 'ready', data }} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
-    expect(screen.getByText(/Enrollment status is not shown here yet/)).toBeInTheDocument();
+    expect(screen.getByTestId('partner-status')).toHaveAttribute('data-state', 'unavailable');
+    rerender(<PartnerTermsView result={{ status: 'ready', data }} enrollment={{ status: 'ready', enrollment: null }} />);
+    expect(screen.getByTestId('partner-status')).toHaveAttribute('data-state', 'absent');
+    expect(screen.getByTestId('partner-status')).toHaveTextContent('Not a member');
+  });
+
+  it.each(['active', 'suspended', 'left'] as const)('shows only the actual recorded %s status', (status) => {
+    renderWithIntl(<PartnerTermsView result={{ status: 'ready', data }}
+      enrollment={{ status: 'ready', enrollment: {
+        status, policyVersion: 'PC-ECON/1', acceptedAt: '2026-12-01T00:00:00Z',
+        effectiveAt: '2026-12-02T00:00:00Z', suspendedAt: null,
+      } }} />);
+    expect(screen.getByTestId('partner-status')).toHaveAttribute('data-state', status);
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+  });
+
+  it('keeps digest collapsed and only exposes a settlement link with the existing permission', () => {
+    const { rerender } = renderWithIntl(<PartnerTermsView result={{ status: 'ready', data }} />);
+    expect(screen.getByTestId('terms-digest').closest('details')).not.toHaveAttribute('open');
+    expect(screen.queryByRole('link', { name: 'Orphan settlement' })).not.toBeInTheDocument();
+    rerender(<PartnerTermsView result={{ status: 'ready', data }} canViewSettlements />);
+    expect(screen.getByRole('link', { name: 'Orphan settlement' })).toHaveAttribute('href', '/dashboard/settlements');
   });
 
   it('a forbidden read is an explicit denial with no retry and no terms', () => {
