@@ -1747,6 +1747,26 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "partner_capability_applications": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "status",
+        "updated_at",
+        "updated_by"
+      ],
+      "reason": "PCA-03-FINAL: scoped consent and independent lifecycle transitions; original acceptance immutable; trigger and service enforcement"
+    },
+    "partner_capability_terms": {
+      "class": "RUNTIME",
+      "verbs": [
+        "SELECT"
+      ],
+      "reason": "PCA-03-FINAL: runtime reads exact operator-published immutable terms; no publication or retirement authority"
+    },
     "partner_credit_accounts": {
       "class": "RUNTIME",
       "verbs": [
