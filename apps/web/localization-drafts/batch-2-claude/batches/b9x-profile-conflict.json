@@ -1,0 +1,30 @@
+{
+  "dashboard.publicProfile.errors.REVIEW_PENDING": [
+    "आपके बदलाव ड्राफ़्ट के रूप में सहेज लिए गए हैं, लेकिन पहले का संस्करण अभी समीक्षा की प्रतीक्षा में है। उस समीक्षा के पूरा होने पर आप इसे भेज सकते हैं।",
+    "آپ کی تبدیلیاں مسودے کے طور پر محفوظ ہو گئی ہیں، لیکن پچھلا ورژن ابھی جائزے کا منتظر ہے۔ اس جائزے کے مکمل ہونے کے بعد آپ اسے بھیج سکتے ہیں۔",
+    "Nai-save bilang draft ang iyong mga pagbabago, pero naghihintay pa ng pagsusuri ang naunang bersyon. Maipapadala mo ito kapag tapos na ang pagsusuring iyon.",
+    "আপনার পরিবর্তনগুলি খসড়া হিসেবে সংরক্ষিত হয়েছে, কিন্তু আগের সংস্করণটি এখনও পর্যালোচনার অপেক্ষায় আছে। সেই পর্যালোচনা শেষ হলে আপনি এটি পাঠাতে পারবেন।",
+    "Mabadiliko yako yamehifadhiwa kama rasimu, lakini toleo la awali bado linasubiri ukaguzi. Utaweza kutuma hili baada ya ukaguzi huo kukamilika.",
+    "Enkyukakyuka zo ziterekeddwa nga kasasiro, naye ekyasooka kikyalindiridde okwekebejjebwa. Oyinza okuweereza kino okwekebejja okwo bwe kuggwa.",
+    "Değişiklikleriniz taslak olarak kaydedildi, ancak önceki sürüm hâlâ inceleme bekliyor. Bu inceleme bittiğinde bunu gönderebilirsiniz.",
+    "Ihre Änderungen wurden als Entwurf gespeichert, aber eine frühere Version wartet noch auf die Prüfung. Sie können diese senden, sobald die Prüfung abgeschlossen ist.",
+    "As suas alterações foram guardadas como rascunho, mas uma versão anterior ainda aguarda revisão. Poderá enviar esta quando essa revisão terminar.",
+    "Ваши изменения сохранены как черновик, но предыдущая версия всё ещё ожидает проверки. Вы сможете отправить эту версию после завершения проверки.",
+    "Perubahan Anda disimpan sebagai draf, tetapi versi sebelumnya masih menunggu peninjauan. Anda dapat mengirim versi ini setelah peninjauan tersebut selesai.",
+    "你的更改已保存为草稿，但之前的版本仍在等待审核。审核完成后，你就可以发送这一版。"
+  ],
+  "dashboard.publicProfile.errors.STATE_CONFLICT": [
+    "लिस्टिंग को उसकी मौजूदा स्थिति में बदला नहीं जा सकता। दोबारा कोशिश करने से पहले उसकी स्थिति देखें।",
+    "لسٹنگ کو اس کی موجودہ حالت میں تبدیل نہیں کیا جا سکتا۔ دوبارہ کوشش کرنے سے پہلے اس کی حیثیت دیکھ لیں۔",
+    "Hindi mababago ang listing sa kasalukuyan nitong kalagayan. Tingnan ang status nito bago subukang muli.",
+    "তালিকাটি তার বর্তমান অবস্থায় পরিবর্তন করা যাবে না। আবার চেষ্টা করার আগে এর অবস্থা দেখে নিন।",
+    "Orodha haiwezi kubadilishwa katika hali yake ya sasa. Angalia hali yake kabla ya kujaribu tena.",
+    "Lisiti teyinza kukyusibwa mu mbeera yaayo eriwo kati. Kebera embeera yaayo nga tonnaddamu kugezaako.",
+    "Liste mevcut durumunda değiştirilemez. Yeniden denemeden önce durumunu kontrol edin.",
+    "Der Eintrag kann in seinem aktuellen Zustand nicht geändert werden. Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
+    "A listagem não pode ser alterada no estado atual. Verifique o estado antes de tentar novamente.",
+    "Список нельзя изменить в его текущем состоянии. Проверьте его статус, прежде чем повторить попытку.",
+    "Listing tidak dapat diubah dalam kondisinya saat ini. Periksa statusnya sebelum mencoba lagi.",
+    "当前状态下无法更改该列表。请先查看其状态，再重试。"
+  ]
+}

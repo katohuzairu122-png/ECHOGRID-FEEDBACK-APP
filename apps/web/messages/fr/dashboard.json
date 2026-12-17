@@ -721,6 +721,8 @@
       "INVALID": "Certaines informations ne sont pas valides. Les noms et textes ne peuvent contenir ni liens, ni e-mails, ni numéros de téléphone, le site web doit commencer par https:// et chaque lieu nécessite une ville et un code pays à deux lettres.",
       "NOT_ALLOWED": "Vous n’avez pas l’autorisation de faire cela.",
       "CONFLICT": "La fiche a changé entre-temps. Rechargez la page et réessayez.",
+      "REVIEW_PENDING": "Vos modifications ont été enregistrées en brouillon, mais une version précédente est toujours en attente de validation. Vous pourrez envoyer celle-ci une fois cette validation terminée.",
+      "STATE_CONFLICT": "La fiche ne peut pas être modifiée dans son état actuel. Vérifiez son statut avant de réessayer.",
       "UNAVAILABLE": "La fiche publique n’est pas disponible pour le moment.",
       "FAILED": "Une erreur s’est produite. Veuillez réessayer."
     },

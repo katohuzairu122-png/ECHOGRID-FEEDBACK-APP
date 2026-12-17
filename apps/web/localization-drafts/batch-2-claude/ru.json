@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "Версия этого языка не менялась с момента предложения. Сначала выпустите управляемое изменение.",
   "platform.console.translation.back": "Назад к управлению переводами",
   "common.reportIssue.anonymousNote": "Вы не вошли в систему, поэтому мы не сможем ответить на это сообщение. Не указывайте имя, контактные данные и другую личную информацию.",
-  "platform.console.quality.roles.anonymous": "Анонимный посетитель"
+  "platform.console.quality.roles.anonymous": "Анонимный посетитель",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "Ваши изменения сохранены как черновик, но предыдущая версия всё ещё ожидает проверки. Вы сможете отправить эту версию после завершения проверки.",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "Список нельзя изменить в его текущем состоянии. Проверьте его статус, прежде чем повторить попытку."
 }

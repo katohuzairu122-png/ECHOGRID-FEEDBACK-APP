@@ -2246,5 +2246,7 @@
   "platform.console.translation.errRevision": "Hindi nagbago ang bersyon ng wikang ito mula sa mungkahi. Ilabas muna ang kinontrol na pagbabago.",
   "platform.console.translation.back": "Bumalik sa pamamahala ng salin",
   "common.reportIssue.anonymousNote": "Hindi ka naka-sign in, kaya hindi namin masasagot ang ulat na ito. Huwag isama ang iyong pangalan, detalye sa pakikipag-ugnayan o iba pang personal na impormasyon.",
-  "platform.console.quality.roles.anonymous": "Anonymous na bisita"
+  "platform.console.quality.roles.anonymous": "Anonymous na bisita",
+  "dashboard.publicProfile.errors.REVIEW_PENDING": "Nai-save bilang draft ang iyong mga pagbabago, pero naghihintay pa ng pagsusuri ang naunang bersyon. Maipapadala mo ito kapag tapos na ang pagsusuring iyon.",
+  "dashboard.publicProfile.errors.STATE_CONFLICT": "Hindi mababago ang listing sa kasalukuyan nitong kalagayan. Tingnan ang status nito bago subukang muli."
 }

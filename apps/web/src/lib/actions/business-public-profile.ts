@@ -9,7 +9,7 @@ import { readProfileFieldErrors, type ProfileFieldError } from '@/lib/public-pro
 
 export interface PublicProfileFormState {
   /** A stable code the screen translates; never raw server text. */
-  errorCode?: 'NO_BUSINESS' | 'INVALID' | 'NOT_ALLOWED' | 'CONFLICT' | 'UNAVAILABLE' | 'FAILED';
+  errorCode?: 'NO_BUSINESS' | 'INVALID' | 'NOT_ALLOWED' | 'CONFLICT' | 'REVIEW_PENDING' | 'STATE_CONFLICT' | 'UNAVAILABLE' | 'FAILED';
   /** BDPN-FIX-03C: the exact fields the API refused and why (rule codes only; the rejected text is never returned). */
   fieldErrors?: ProfileFieldError[];
   done?: 'saved' | 'submitted' | 'withdrawn' | 'republished';
@@ -26,7 +26,12 @@ function fail(error: unknown): PublicProfileFormState {
       return fieldErrors.length > 0 ? { errorCode: 'INVALID', fieldErrors } : { errorCode: 'INVALID' };
     }
     if (error.status === 403) return { errorCode: 'NOT_ALLOWED' };
-    if (error.status === 409) return { errorCode: 'CONFLICT' };
+    if (error.status === 409) {
+      // Only a stale version means "reload and try again"; the other refusals must not tell the person to retry what cannot succeed.
+      if (error.code === 'PROFILE_VERSION_CONFLICT') return { errorCode: 'CONFLICT' };
+      if (error.code === 'PROFILE_REVIEW_PENDING') return { errorCode: 'REVIEW_PENDING' };
+      return { errorCode: 'STATE_CONFLICT' };
+    }
   }
   return { errorCode: 'FAILED' };
 }
