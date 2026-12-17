@@ -3453,7 +3453,12 @@
       "termsHeading": "شرکت کی شرائط، ورژن {version}",
       "termsConsent": "میں نے شرکت کی یہ شرائط پڑھ لی ہیں اور ان سے اتفاق کرتا ہوں۔",
       "acceptTerms": "شرائط قبول کریں",
-      "withdrawn": "واپس لیا گیا"
+      "withdrawn": "واپس لیا گیا",
+      "navGroups": {
+        "discover": "دریافت کریں",
+        "engage": "رابطہ کریں",
+        "manage": "انتظام کریں"
+      }
     },
     "conversation": {
       "self": "آپ",

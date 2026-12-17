@@ -3453,7 +3453,12 @@
       "termsHeading": "Participation terms, version {version}",
       "termsConsent": "I have read and agree to these participation terms.",
       "acceptTerms": "Accept terms",
-      "withdrawn": "Withdrawn"
+      "withdrawn": "Withdrawn",
+      "navGroups": {
+        "discover": "Discover",
+        "engage": "Engage",
+        "manage": "Manage"
+      }
     },
     "conversation": {
       "self": "You",

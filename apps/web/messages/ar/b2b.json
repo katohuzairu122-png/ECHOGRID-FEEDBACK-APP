@@ -227,7 +227,12 @@
     "reload": "إعادة تحميل شبكة الأعمال",
     "previousPage": "الصفحة السابقة",
     "nextPage": "الصفحة التالية",
-    "directoryPagination": "صفحات دليل الأعمال"
+    "directoryPagination": "صفحات دليل الأعمال",
+    "navGroups": {
+      "discover": "اكتشاف",
+      "engage": "تواصل",
+      "manage": "إدارة"
+    }
   },
   "networkStatus": {
     "allCategories": "كل الفئات",

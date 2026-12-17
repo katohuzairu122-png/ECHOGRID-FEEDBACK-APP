@@ -4,7 +4,7 @@ vi.mock('next-intl/server', () => ({ getTranslations: vi.fn() }));
 vi.mock('next/link', () => ({ default: () => null }));
 
 import type { Overview } from './commercial-overview';
-import { readinessSteps, type ReadinessStep } from './participation-readiness';
+import { currentStepKey, readinessSteps, type ReadinessStep } from './participation-readiness';
 
 const base: Overview = {
   participation: 'not_enrolled',
@@ -49,5 +49,22 @@ describe('Business Network participation readiness (B2B-ACTIVATION-01)', () => {
     expect(steps.verification).toMatchObject({ status: 'waiting', detail: 'inReview' });
     expect(byKey({ ...base, participation: 'active', verification: 'verified' }).enrollment.status).toBe('done');
     expect(byKey({ ...base, participation: 'suspended' }).enrollment).toMatchObject({ status: 'blocked', detail: 'suspended' });
+  });
+});
+
+describe('BN-DESIGN-01: the step the person should act on next', () => {
+  it('emphasises the first required step the person can act on, never an optional one or a finished one', () => {
+    const keyOf = (overview: Overview, canManage = true) => currentStepKey(readinessSteps(overview, canManage));
+    // Terms are not published (waiting on the platform) but verification needs the person: act on verification.
+    expect(keyOf(base)).toBe('verification');
+    const verified: Overview = { ...base, verification: 'verified', profilePublished: true, terms: { active: true, version: 'v1', acceptedCurrent: false, awaitingEnrollment: false } };
+    expect(keyOf(verified)).toBe('acceptance');
+  });
+
+  it('falls back to a step waiting on someone else, and to none once every required step is done', () => {
+    const waiting: Overview = { ...base, verification: 'under_review', profilePublished: true };
+    expect(currentStepKey(readinessSteps(waiting, true))).toBe('terms');
+    const enrolled: Overview = { ...base, verification: 'verified', profilePublished: true, participation: 'active', fullCommercialAccess: false, terms: { active: true, version: 'v1', acceptedCurrent: true, awaitingEnrollment: false } };
+    expect(currentStepKey(readinessSteps(enrolled, true))).toBeNull();
   });
 });

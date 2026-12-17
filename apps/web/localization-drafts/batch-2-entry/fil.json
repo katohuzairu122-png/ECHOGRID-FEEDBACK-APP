@@ -3453,7 +3453,12 @@
       "termsHeading": "Mga tuntunin sa pakikilahok, bersyon {version}",
       "termsConsent": "Nabasa ko at sinasang-ayunan ang mga tuntuning ito sa pakikilahok.",
       "acceptTerms": "Tanggapin ang mga tuntunin",
-      "withdrawn": "Binawi"
+      "withdrawn": "Binawi",
+      "navGroups": {
+        "discover": "Tumuklas",
+        "engage": "Makipag-ugnayan",
+        "manage": "Pamahalaan"
+      }
     },
     "conversation": {
       "self": "Ikaw",

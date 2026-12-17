@@ -9,6 +9,8 @@ import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import { loadB2bTermsBridge } from '@/lib/legal/business-agreement-api';
 import { B2bTermsBridgeNote } from '@/components/legal-center/b2b-terms-bridge-note';
+import { SectionCard } from '@/components/network/section-card';
+import { NetworkNav, type NetworkNavGroup } from '@/components/network/network-nav';
 import { CommercialOverview, type Overview } from './commercial-overview';
 import { ParticipationReadiness } from './participation-readiness';
 import { countryOptions } from '@/lib/countries';
@@ -247,6 +249,51 @@ export default async function BusinessNetworkPage({
   const partnerships = partnershipsRead.data;
   const notifications = notificationsRead.data;
   const unread = unreadRead.data;
+  const planNote = hasCommercial ? '' : ` · ${overviewT('planLocked')}`;
+  const navGroups: NetworkNavGroup[] = [
+    {
+      id: 'discover',
+      label: t('navGroups.discover'),
+      items: [
+        { href: '#commercial-directory', label: t('directory') },
+        ...(catalogue.data
+          ? [
+              { href: '/dashboard/network/catalogue/discover', label: catalogueT('discover') },
+              { href: '/dashboard/network/catalogue/discover?kind=raw_material_supplied', label: overviewT('materials') },
+            ]
+          : []),
+      ],
+    },
+    {
+      id: 'engage',
+      label: t('navGroups.engage'),
+      items: [
+        ...(engagement.data
+          ? [
+              { href: '/dashboard/network/inquiries?direction=incoming', label: engagementT('inquiries') },
+              { href: '/dashboard/network/inquiries', label: `${engagementT('inbox')}${planNote}` },
+            ]
+          : []),
+        { href: '#commercial-partnerships', label: t('partnerships') },
+        { href: '#research-title', label: `${overviewT('research')}${planNote}` },
+        { href: '#commercial-notifications', label: t('notifications') },
+      ],
+    },
+    {
+      id: 'manage',
+      label: t('navGroups.manage'),
+      items: [
+        ...(overview.data ? [{ href: '#overview', label: overviewT('title') }] : []),
+        ...(catalogue.data
+          ? [
+              { href: '/dashboard/network/catalogue#commercial-profile', label: overviewT('commercialProfile') },
+              { href: '/dashboard/network/catalogue', label: overviewT('manageListings') },
+            ]
+          : []),
+        { href: '#participation-title', label: overviewT('settings') },
+      ],
+    },
+  ];
   return (
     <main className="mx-auto flex max-w-5xl flex-col gap-8 p-4 md:p-8">
       {/* LEGAL-CENTER-01G: an accurate status about B2B participation terms; the existing terms section below owns acceptance. */}
@@ -254,33 +301,16 @@ export default async function BusinessNetworkPage({
       <header>
         <h1 className="text-3xl font-semibold">{t('title')}</h1>
         <p className="mt-2 text-neutral-600">{t('description')}</p>
-        <nav className="mt-4 flex flex-wrap gap-2" aria-label={t('title')}>
-          {overview.data && <Link className="rounded border px-3 py-2 text-sm" href="#overview">{overviewT('title')}</Link>}
-          <Link className="rounded border px-3 py-2 text-sm" href="#commercial-directory">{t('directory')}</Link>
-          {catalogue.data && <>
-            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue#commercial-profile">{overviewT('commercialProfile')}</Link>
-            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue/discover">{catalogueT('discover')}</Link>
-            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue/discover?kind=raw_material_supplied">{overviewT('materials')}</Link>
-            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/catalogue">{overviewT('manageListings')}</Link>
-          </>}
-          {engagement.data && <>
-            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries?direction=incoming">{engagementT('inquiries')}</Link>
-            <Link className="rounded border px-3 py-2 text-sm" href="/dashboard/network/inquiries">{engagementT('inbox')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>
-          </>}
-          <Link className="rounded border px-3 py-2 text-sm" href="#commercial-partnerships">{t('partnerships')}</Link>
-          <Link className="rounded border px-3 py-2 text-sm" href="#research-title">{overviewT('research')} {hasCommercial ? '' : `· ${overviewT('planLocked')}`}</Link>
-          <Link className="rounded border px-3 py-2 text-sm" href="#commercial-notifications">{t('notifications')}</Link>
-          <Link className="rounded border px-3 py-2 text-sm" href="#participation-title">{overviewT('settings')}</Link>
-        </nav>
+        <NetworkNav label={t('title')} groups={navGroups} />
       </header>
       {overview.data && <CommercialOverview data={overview.data} />}
       {overview.data && overview.data.participation !== 'active' && (
         <ParticipationReadiness data={overview.data} canManage={canManage} />
       )}
       {commercial.data?.allowed === false && (
-        <aside className="rounded-xl border p-4">
+        <aside className="rounded-xl border border-brand-500 bg-brand-50/40 p-4">
           <p>{t('commercialLocked')}</p>
-          <Link href="/dashboard/billing" className="underline">{t('upgradeGrowth')}</Link>
+          <Link href="/dashboard/billing" className="font-medium underline underline-offset-4">{t('upgradeGrowth')}</Link>
         </aside>
       )}
       {filters?.error && (
@@ -301,10 +331,7 @@ export default async function BusinessNetworkPage({
           {t('updated')}
         </p>
       )}
-      <section aria-labelledby="participation-title" className="rounded-xl border p-5">
-        <h2 id="participation-title" className="text-xl font-semibold">
-          {t('participation')}
-        </h2>
+      <SectionCard headingId="participation-title" title={t('participation')}>
         {!participation || participation.status === 'not_enrolled' ? (
           <p className="mt-2 text-neutral-600">{t('notEnrolled')}</p>
         ) : (
@@ -347,11 +374,8 @@ export default async function BusinessNetworkPage({
               )}
           </div>
         )}
-      </section>
-      <section aria-labelledby="research-title" className="rounded-xl border p-5">
-        <h2 id="research-title" className="text-xl font-semibold">
-          {t('researchInvitations')}
-        </h2>
+      </SectionCard>
+      <SectionCard headingId="research-title" title={t('researchInvitations')}>
         <p className="mt-2 text-neutral-600">{t('researchInvitationDisclosure')}</p>
         <p className="mt-2">
           {researchPreference?.status === 'opted_in' ? t('researchOptedIn') : t('researchOptedOut')}
@@ -383,12 +407,9 @@ export default async function BusinessNetworkPage({
             </button>
           </form>
         )}
-      </section>
+      </SectionCard>
       {researchPreference?.status === 'opted_in' && researchRequests && (
-        <section aria-labelledby="research-requests-title" className="rounded-xl border p-5">
-          <h2 id="research-requests-title" className="text-xl font-semibold">
-            {t('researchStudies')}
-          </h2>
+        <SectionCard headingId="research-requests-title" title={t('researchStudies')}>
           {researchRequests.length === 0 ? (
             <p className="mt-2 text-neutral-600">{t('noResearchStudies')}</p>
           ) : (
@@ -480,12 +501,9 @@ export default async function BusinessNetworkPage({
               ))}
             </ul>
           )}
-        </section>
+        </SectionCard>
       )}
-      <section id="commercial-directory" aria-labelledby="directory-title" className="rounded-xl border p-5">
-        <h2 id="directory-title" className="text-xl font-semibold">
-          {t('directory')}
-        </h2>
+      <SectionCard id="commercial-directory" headingId="directory-title" title={t('directory')}>
         <form method="get" className="my-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <label className="grid gap-1 text-sm">
             {t('search')}
@@ -640,7 +658,7 @@ export default async function BusinessNetworkPage({
             )}
           </nav>
         )}
-      </section>
+      </SectionCard>
       <div className="grid gap-6 md:grid-cols-2">
         <RequestList
           title={t('incoming')}
@@ -669,8 +687,7 @@ export default async function BusinessNetworkPage({
           nextHref={pageHref(filters ?? {}, 'outgoingOffset', outgoingOffset + 20)}
         />
       </div>
-      <section id="commercial-partnerships" className="rounded-xl border p-5">
-        <h2 className="text-xl font-semibold">{t('partnerships')}</h2>
+      <SectionCard id="commercial-partnerships" headingId="partnerships-title" title={t('partnerships')}>
         {!partnerships ? (
           <SectionState read={partnershipsRead} labels={stateLabels} />
         ) : !partnerships.data.length ? (
@@ -716,9 +733,8 @@ export default async function BusinessNetworkPage({
             )}
           </nav>
         )}
-      </section>
-      <section id="commercial-notifications" className="rounded-xl border p-5">
-        <h2 className="text-xl font-semibold">{t('notifications')}</h2>
+      </SectionCard>
+      <SectionCard id="commercial-notifications" headingId="notifications-title" title={t('notifications')}>
         {!notifications ? (
           <SectionState read={notificationsRead} labels={stateLabels} />
         ) : !notifications.data.length ? (
@@ -756,7 +772,7 @@ export default async function BusinessNetworkPage({
           )}
           </>
         )}
-      </section>
+      </SectionCard>
     </main>
   );
 }
@@ -787,8 +803,7 @@ function RequestList({
   nextHref: string;
 }) {
   return (
-    <section className="rounded-xl border p-5">
-      <h2 className="text-xl font-semibold">{title}</h2>
+    <SectionCard headingId={`request-list-${direction}-title`} title={title}>
       {!requests.length ? (
         typeof empty === 'string' ? <p className="mt-3">{empty}</p> : empty
       ) : (
@@ -823,7 +838,7 @@ function RequestList({
           {hasMore && <Link href={nextHref}>{actionLabels('nextPage')}</Link>}
         </nav>
       )}
-    </section>
+    </SectionCard>
   );
 }
 
