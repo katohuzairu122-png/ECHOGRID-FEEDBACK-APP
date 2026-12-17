@@ -53,10 +53,10 @@ async function call<T=unknown>(method:string,path:string,token?:string,businessI
   const json=await res.json().catch(()=>({})) as {data?:T;error?:{code:string}};
   return {status:res.status,data:json.data,error:json.error,cache:res.headers.get('cache-control')};
 }
-function ok<T>(r:{status:number;data?:T;error?:{code:string}},status=200):T{
+function ok<T>(r:{status:number;data:T | undefined;error:{code:string} | undefined},status=200):T{
   expect(r.status,JSON.stringify(r.error)).toBe(status);
-  expect(r.data).toBeDefined();
-  return r.data!;
+  if (r.data === undefined) throw new Error('Expected a successful response with data.');
+  return r.data;
 }
 const platform='/platform/operational-inbox';
 const business='/operational-inbox';
