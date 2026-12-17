@@ -121,3 +121,20 @@ it('an older API offer without authoritative availability fails closed', () => {
   expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Join Community' })).toBeDisabled();
 });
+it('D5: an active member is asked to accept updated terms, with membership kept and Leave still available', async () => {
+  const user = userEvent.setup(); h.join.mockResolvedValue({ joined: true, released: 0 });
+  renderWithIntl(<CommunityMembershipControls status="active" phone="verified" offer={{ ...offer, operation: 'reaccept', transitionId: '33333333-3333-4333-8333-333333333333' }} />);
+  expect(screen.getByRole('heading', { name: 'Community terms updated' })).toBeVisible();
+  expect(screen.getByText(/keep your membership and points/)).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Accept updated terms' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Leave Community' })).toBeEnabled();
+  await user.click(screen.getByRole('checkbox')); await user.click(screen.getByRole('button', { name: 'Accept updated terms' }));
+  await waitFor(() => expect(h.join).toHaveBeenCalledTimes(1));
+  const sent = h.join.mock.calls[0]![1] as FormData; expect(sent.get('operation')).toBe('reaccept'); expect(sent.get('consentAccepted')).toBe('yes');
+  expect(await screen.findByText(/accepted the updated Community terms/)).toBeVisible();
+});
+it('D5: an active member with current terms sees no re-acceptance prompt', () => {
+  renderWithIntl(<CommunityMembershipControls status="active" phone="verified" offer={{ ...offer, operation: 'rejoin' }} />);
+  expect(screen.queryByText('Community terms updated')).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Accept updated terms' })).not.toBeInTheDocument();
+});

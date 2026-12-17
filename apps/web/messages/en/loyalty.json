@@ -635,7 +635,12 @@
         },
         "restore": "Restore Community membership",
         "restoring": "Restoring…",
-        "restored": "Membership restored. Eligible pending awards released: {count}."
+        "restored": "Membership restored. Eligible pending awards released: {count}.",
+        "reacceptTitle": "Community terms updated",
+        "reacceptNotice": "A new version of the Community terms is available. Review and accept it to keep taking part. Until you do, you can still read the Community, keep your membership and points, and leave at any time, but new activity such as posting, commenting, liking, sharing, reviewing and following may be paused.",
+        "reaccept": "Accept updated terms",
+        "reaccepting": "Saving…",
+        "reaccepted": "Thank you. You have accepted the updated Community terms."
       },
       "membership": {
         "title": "Membership",
@@ -744,7 +749,8 @@
           "off": "This is not available right now.",
           "rate": "Too many attempts. Please wait a moment.",
           "verify": "Verify your phone number first.",
-          "closed": "The 24-hour editing period for this post has ended."
+          "closed": "The 24-hour editing period for this post has ended.",
+          "terms": "Please review and accept the updated Community terms on the Community page to continue."
         },
         "profile": {
           "title": "Your Community profile",

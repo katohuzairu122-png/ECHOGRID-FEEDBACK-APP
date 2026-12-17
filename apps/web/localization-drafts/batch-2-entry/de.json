@@ -1031,7 +1031,12 @@
           },
           "restore": "Community-Mitgliedschaft wiederherstellen",
           "restoring": "Mitgliedschaft wird wiederhergestellt…",
-          "restored": "Mitgliedschaft wiederhergestellt. Berechtigte ausstehende Prämien freigegeben: {count}."
+          "restored": "Mitgliedschaft wiederhergestellt. Berechtigte ausstehende Prämien freigegeben: {count}.",
+          "reacceptTitle": "Community-Bedingungen aktualisiert",
+          "reacceptNotice": "Es gibt eine neue Version der Community-Bedingungen. Lesen und akzeptieren Sie sie, um weiter teilzunehmen. Bis dahin können Sie die Community weiterhin lesen, Ihre Mitgliedschaft und Ihre Punkte behalten und jederzeit austreten, neue Aktivitäten wie Beiträge, Kommentare, Likes, Teilen, Bewerten und Folgen können jedoch pausiert sein.",
+          "reaccept": "Aktualisierte Bedingungen akzeptieren",
+          "reaccepting": "Wird gespeichert…",
+          "reaccepted": "Danke. Sie haben die aktualisierten Community-Bedingungen akzeptiert."
         },
         "activity": {
           "title": "Letzte Aktivitäten",
@@ -1151,7 +1156,8 @@
             "off": "Das ist derzeit nicht verfügbar.",
             "rate": "Zu viele Versuche. Bitte warten Sie einen Moment.",
             "verify": "Bestätigen Sie zuerst Ihre Telefonnummer.",
-            "closed": "Die 24-stündige Bearbeitungsfrist für diesen Beitrag ist abgelaufen."
+            "closed": "Die 24-stündige Bearbeitungsfrist für diesen Beitrag ist abgelaufen.",
+            "terms": "Bitte lesen und akzeptieren Sie die aktualisierten Community-Bedingungen auf der Community-Seite, um fortzufahren."
           },
           "compose": {
             "title": "Beitrag schreiben",
