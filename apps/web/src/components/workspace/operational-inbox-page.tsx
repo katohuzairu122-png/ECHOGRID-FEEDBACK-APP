@@ -31,7 +31,7 @@ export async function OperationalInboxPage({scope,businessId,query}:{scope:'plat
               <p className="break-words"><bdi>{item.name??t('unnamed')}</bdi></p>
               <time className="text-sm" dateTime={item.occurredAt}>{format.dateTime(new Date(item.occurredAt),'short')}</time>
               <p className="text-xs">{item.read?t('read'):t('unread')}</p>
-              <Link className="text-sm underline" href={scope==='business'?'/dashboard/notifications#member-enrollment-attention':item.kind==='verification_submitted'?'/platform/business-verifications':'/platform/businesses/'+encodeURIComponent(item.businessId)}>{t('open')}</Link>
+              {(scope==='platform'||item.accountId) && <Link className="text-sm underline" href={scope==='business'?'/dashboard/loyalty/accounts/'+encodeURIComponent(item.accountId!):item.kind==='verification_submitted'?'/platform/business-verifications/'+encodeURIComponent(item.businessId):'/platform/businesses/'+encodeURIComponent(item.businessId)}>{t('open')}</Link>}
             </div>
             <InboxAction key={String(item.read)} action={updateInboxRead.bind(null,scope,businessId,item.kind,item.sourceId,!item.read)} label={item.read?t('markUnread'):t('markRead')} failedLabel={t('failed')}/>
           </li>)}</ul>}
