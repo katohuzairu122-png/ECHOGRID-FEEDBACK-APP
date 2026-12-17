@@ -50,6 +50,21 @@
         "pending": "en attente",
         "failed": "échoué"
       }
+    },
+    "welcomeGift": {
+      "title": "Cadeau de bienvenue",
+      "points": "Points bonus",
+      "help": "Un cadeau par compte de fidélité. Les points seront ajoutés au solde du client.",
+      "confirm": "Je confirme ce cadeau unique.",
+      "send": "Offrir des points de bienvenue",
+      "sending": "Envoi…",
+      "given": "Cadeau de bienvenue offert : {points} points",
+      "errors": {
+        "invalid": "Saisissez un montant valide et confirmez le cadeau.",
+        "unavailable": "Ce cadeau de bienvenue est indisponible.",
+        "alreadyGiven": "Un cadeau de bienvenue a déjà été offert.",
+        "failed": "Impossible de confirmer le statut du cadeau. Réessayez avec le même montant."
+      }
     }
   },
   "customer": {

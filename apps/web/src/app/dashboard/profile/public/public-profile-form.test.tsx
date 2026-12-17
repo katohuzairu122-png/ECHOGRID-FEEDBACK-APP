@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
@@ -117,7 +117,9 @@ describe('PublicProfileForm', () => {
     expect(messages3[0]).toMatch(/Remove web addresses/);
     expect(messages3.some((m) => /two-letter country code, for example GB/.test(m ?? ''))).toBe(true);
     expect(messages3.some((m) => /full https:\/\/ address/.test(m ?? ''))).toBe(true);
-    expect(document.activeElement).toBe(summary); // the first refused field is focused
+    // The first refused field is focused. Focus moves in an effect that runs after the error text is
+    // committed, so on a slow runner findByText can return before it; wait for the focus itself.
+    await waitFor(() => expect(document.activeElement).toBe(summary));
     // Nothing the person typed was lost, and fields that were accepted are not marked.
     expect(summary).toHaveValue('Call 0123 456 7890');
     expect(document.getElementById('pp-name-en')).not.toHaveAttribute('aria-invalid');

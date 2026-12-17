@@ -4565,6 +4565,21 @@
           "pending": "pendente",
           "failed": "falhou"
         }
+      },
+      "welcomeGift": {
+        "title": "Presente de boas-vindas",
+        "points": "Pontos bônus",
+        "help": "Um presente por conta de fidelidade. Os pontos serão adicionados ao saldo do cliente.",
+        "confirm": "Confirmo este presente único.",
+        "send": "Dar pontos de boas-vindas",
+        "sending": "Enviando…",
+        "given": "Presente de boas-vindas concedido: {points} pontos",
+        "errors": {
+          "invalid": "Insira um valor válido e confirme o presente.",
+          "unavailable": "Este presente de boas-vindas não está disponível.",
+          "alreadyGiven": "Um presente de boas-vindas já foi concedido.",
+          "failed": "Não foi possível confirmar o status do presente. Tente novamente com o mesmo valor para verificar."
+        }
       }
     },
     "customer": {

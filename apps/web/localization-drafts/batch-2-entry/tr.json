@@ -4565,6 +4565,21 @@
           "pending": "beklemede",
           "failed": "başarısız"
         }
+      },
+      "welcomeGift": {
+        "title": "Hoş geldin hediyesi",
+        "points": "Bonus puan",
+        "help": "Her sadakat hesabı için tek hediye. Puanlar müşterinin bakiyesine eklenecek.",
+        "confirm": "Bu tek seferlik hediyeyi onaylıyorum.",
+        "send": "Hoş geldin puanı ver",
+        "sending": "Gönderiliyor…",
+        "given": "Hoş geldin hediyesi verildi: {points} puan",
+        "errors": {
+          "invalid": "Geçerli bir miktar girin ve hediyeyi onaylayın.",
+          "unavailable": "Bu hoş geldin hediyesi kullanılamıyor.",
+          "alreadyGiven": "Hoş geldin hediyesi zaten verildi.",
+          "failed": "Hediye durumu doğrulanamadı. Kontrol etmek için aynı miktarı yeniden deneyin."
+        }
       }
     },
     "customer": {

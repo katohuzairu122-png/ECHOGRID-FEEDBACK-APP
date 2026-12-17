@@ -4565,6 +4565,21 @@
           "pending": "kirindirira",
           "failed": "kiremye"
         }
+      },
+      "welcomeGift": {
+        "title": "Ekirabo eky'okwaniriza",
+        "points": "Obubonero obw'enyongeza",
+        "help": "Ekirabo kimu ku buli akawunti y'obwesigwa. Obubonero bujja kwongerwa ku bbalansi ya kasitoma.",
+        "confirm": "Nkakasa ekirabo kino eky'omulundi gumu.",
+        "send": "Waayo obubonero obw'okwaniriza",
+        "sending": "Kisindikibwa…",
+        "given": "Ekirabo eky'okwaniriza kiweereddwa: obubonero {points}",
+        "errors": {
+          "invalid": "Yingiza omuwendo omutuufu era okakase ekirabo.",
+          "unavailable": "Ekirabo kino eky'okwaniriza tekiriiwo.",
+          "alreadyGiven": "Ekirabo eky'okwaniriza kyamala dda okuweebwa.",
+          "failed": "Embeera y'ekirabo tesobodde kukakasibwa. Ddamu omuwendo gwe gumu okukebera."
+        }
       }
     },
     "customer": {
