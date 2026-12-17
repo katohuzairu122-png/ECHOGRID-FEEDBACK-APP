@@ -1,73 +1,97 @@
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
+import { useFormatter, useTranslations } from 'next-intl';
+import { buttonVariants } from '@/components/ui';
+import styles from './partner-workspace.module.css';
 
 export interface PartnerTermsDto {
   policyVersion: string;
   terms: string;
   termsDigest: string;
 }
-
+export interface PartnerEnrollment {
+  status: 'active' | 'suspended' | 'left';
+  policyVersion: string;
+  acceptedAt: string;
+  effectiveAt: string;
+  suspendedAt: string | null;
+}
+export type PartnerStatusData =
+  | { status: 'ready'; enrollment: PartnerEnrollment | null }
+  | { status: 'forbidden' | 'unavailable' };
 export type PartnerTermsData =
   | { status: 'ready'; data: PartnerTermsDto }
   | { status: 'forbidden' }
   | { status: 'unavailable' };
 
-/**
- * Read-only Partner Program terms (P1). Shows exactly what GET /partner-credits/consent/terms returns.
- * There is deliberately no accept or enroll control here: acceptance and enrollment are separate, explicitly
- * authorized actions, and a failure is never rendered as empty terms.
- */
-export function PartnerTermsView({ result }: { result: PartnerTermsData }) {
-  const t = useTranslations('dashboard.billing.partner');
+/** Read-only workspace. The terms remain byte-for-byte as served.
+ * Recorded enrollment is separate from live eligibility, credits and future acquisition. */
+export function PartnerTermsView({ result, enrollment = { status: 'unavailable' }, canViewSettlements = false }: {
+  result: PartnerTermsData;
+  enrollment?: PartnerStatusData;
+  canViewSettlements?: boolean;
+}) {
+  const t = useTranslations('dashboard.billing');
+  const loyalty = useTranslations('loyalty');
+  const b2b = useTranslations('b2b');
+  const legal = useTranslations('platform.legalAdmin');
+  const format = useFormatter();
+  const date = (at: string) => format.dateTime(new Date(at), 'short');
+  const recorded = enrollment.status === 'ready' ? enrollment.enrollment : null;
+  const statusLabel = enrollment.status !== 'ready' ? t('entitlements.state.unavailable')
+    : recorded === null ? loyalty('customer.community.membership.status.absent')
+    : loyalty('directory.status.' + recorded.status);
   return (
-    <div className="flex flex-col gap-6">
-      <div>
-        <Link href="/dashboard/billing" className="text-sm font-medium text-brand-700 underline">
-          {t('back')}
-        </Link>
-        <h1 className="mt-2 text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{t('description')}</p>
-      </div>
-
+    <div className={styles.page}>
+      <Link href="/dashboard/billing" className={styles.back}>{t('partner.back')}</Link>
+      <header className={styles.hero}>
+        <p className={styles.eyebrow}>Tentaship</p>
+        <h1>{t('partner.linkTitle')}</h1>
+        <p className={styles.description}>{t('partner.description')}</p>
+      </header>
       {result.status !== 'ready' ? (
-        <Card>
-          <CardContent role="status" data-state={result.status} className="flex flex-col gap-2 py-5">
-            <p>{result.status === 'forbidden' ? t('forbidden') : t('unavailable')}</p>
-            {result.status === 'unavailable' && (
-              <Link href="/dashboard/billing/partner-terms" className="text-sm font-medium text-brand-700 underline">
-                {t('retry')}
-              </Link>
-            )}
-          </CardContent>
-        </Card>
+        <section role="status" data-state={result.status} className={styles.panel}>
+          <p>{result.status === 'forbidden' ? t('partner.forbidden') : t('partner.unavailable')}</p>
+          {result.status === 'unavailable' && <Link href="/dashboard/billing/partner-terms" className={styles.back}>{t('partner.retry')}</Link>}
+        </section>
       ) : (
         <>
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('termsHeading')}</CardTitle>
-              <CardDescription>
-                {t('versionLabel')}: <span data-testid="policy-version">{result.data.policyVersion}</span>
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-              <p data-testid="terms-text" className="text-sm leading-relaxed text-neutral-800">
-                {result.data.terms}
+          <div className={styles.columns}>
+            <section className={styles.panel} aria-labelledby="partner-enrollment-heading">
+              <h2 id="partner-enrollment-heading">{t('partner.statusHeading')}</h2>
+              <p data-testid="partner-status" data-state={enrollment.status === 'ready' ? recorded?.status ?? 'absent' : enrollment.status} className={styles.status}>
+                {statusLabel}
               </p>
-              <div>
-                <p className="text-xs font-medium text-neutral-500">{t('digestLabel')}</p>
-                <code data-testid="terms-digest" className="break-all text-xs text-neutral-700">
-                  {result.data.termsDigest}
-                </code>
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('statusHeading')}</CardTitle>
-              <CardDescription>{t('statusBody')}</CardDescription>
-            </CardHeader>
-          </Card>
+              {recorded && (
+                <dl className={styles.facts}>
+                  <div><dt>{t('partner.versionLabel')}</dt><dd><bdi>{recorded.policyVersion}</bdi></dd></div>
+                  <div><dt>{b2b('enrollmentQueue.acceptedAt')}</dt><dd><time dateTime={recorded.acceptedAt}>{date(recorded.acceptedAt)}</time></dd></div>
+                  <div><dt>{legal('effective')}</dt><dd><time dateTime={recorded.effectiveAt}>{date(recorded.effectiveAt)}</time></dd></div>
+                  {recorded.suspendedAt && <div><dt>{loyalty('directory.status.suspended')}</dt><dd><time dateTime={recorded.suspendedAt}>{date(recorded.suspendedAt)}</time></dd></div>}
+                </dl>
+              )}
+              {enrollment.status === 'unavailable' && <Link href="/dashboard/billing/partner-terms" className={styles.back}>{t('partner.retry')}</Link>}
+            </section>
+            <section className={styles.panel} aria-labelledby="partner-settlement-heading">
+              <h2 id="partner-settlement-heading">{loyalty('staff.subnav.settlements')}</h2>
+              {canViewSettlements ? <Link href="/dashboard/settlements" className={buttonVariants({ variant: 'outline' }) + ' ' + styles.action}>{loyalty('staff.subnav.settlements')}</Link>
+                : <p className={styles.description}>{t('entitlements.state.unavailable')}</p>}
+            </section>
+            <section className={styles.panel} aria-labelledby="partner-commercial-heading">
+              <h2 id="partner-commercial-heading">{t('activity.title')}</h2>
+              <p className={styles.description}>{t('activity.body')}</p>
+            </section>
+          </div>
+          <section className={styles.panel} aria-labelledby="partner-terms-heading">
+            <div className={styles.termsHeader}>
+              <h2 id="partner-terms-heading">{t('partner.termsHeading')}</h2>
+              <p className={styles.version}>{t('partner.versionLabel')}: <bdi data-testid="policy-version">{result.data.policyVersion}</bdi></p>
+            </div>
+            <p data-testid="terms-text" className={styles.terms} lang="en" dir="ltr">{result.data.terms}</p>
+            <details className={styles.details}>
+              <summary>{t('partner.digestLabel')}</summary>
+              <code data-testid="terms-digest" dir="ltr" className={styles.digest}>{result.data.termsDigest}</code>
+            </details>
+          </section>
         </>
       )}
     </div>
