@@ -120,6 +120,11 @@ platformBusinessVerificationRoutes.get('/queue', async (c) => {
   c.header('Cache-Control', 'no-store');
   return ok(c, await withService(c, (s) => s.reviewQueue()));
 });
+// Same administrator and verification:review middleware as the queue; counts only.
+platformBusinessVerificationRoutes.get('/queue/count', async (c) => {
+  c.header('Cache-Control', 'no-store');
+  return ok(c, { pending: await withService(c, (s) => s.reviewQueueCount()) });
+});
 platformBusinessVerificationRoutes.get('/:businessId', async (c) => {
   c.header('Cache-Control', 'no-store');
   return ok(c, await withService(c, (s) => s.detailForReview(idOf(c))));

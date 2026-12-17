@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
-import { sql } from 'drizzle-orm';
+import { and, desc, eq, gte, isNotNull, lte, sql } from 'drizzle-orm';
+import { businesses } from '../db/schema/businesses';
 import {
   updateBusinessStatusSchema,
   impersonateSchema,
@@ -88,6 +89,30 @@ platformBusinessRoutes.get('/', requirePlatformRole(['support', 'billing', 'admi
  * PCC-06: participation overview for one business. COUNTS and STATES only (no customer or staff identities, no content), the same data the other platform
  * routes already expose in aggregate. Open to every platform role, like the business read above; registered before '/:id' so it is not shadowed.
  */
+/** NOTIFY-01B.2: committed business registrations in the last rolling 24 hours. Admin-only, no owner/contact fields.
+ * The total and preview come from one statement/snapshot; registration replay does not create a second row. */
+platformBusinessRoutes.get('/registrations/recent', requirePlatformRole(['admin']), async (c) => {
+  const until = new Date();
+  const since = new Date(until.getTime() - 24 * 60 * 60 * 1000);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const rows = await db.select({
+      id: businesses.id, name: businesses.name, createdAt: businesses.createdAt,
+      total: sql<number>`count(*) over()::int`,
+    }).from(businesses).where(and(
+      eq(businesses.isDeleted, false), isNotNull(businesses.createdBy),
+      gte(businesses.createdAt, since), lte(businesses.createdAt, until),
+    )).orderBy(desc(businesses.createdAt), desc(businesses.id)).limit(20);
+    c.header('Cache-Control', 'no-store');
+    return ok(c, {
+      since: since.toISOString(), until: until.toISOString(), total: rows[0]?.total ?? 0,
+      businesses: rows.map(({ id, name, createdAt }) => ({ id, name, createdAt: createdAt.toISOString() })),
+    });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
+
 platformBusinessRoutes.get('/:id/overview', requirePlatformRole(['support', 'billing', 'admin']), async (c) => {
   const id = c.req.param('id');
   if (!UUID_RE.test(id)) throw new AppError('Business not found.', 404, 'BUSINESS_NOT_FOUND');

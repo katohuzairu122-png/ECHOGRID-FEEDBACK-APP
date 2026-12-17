@@ -62,9 +62,27 @@ describe('businessPublicProfileAction (A11)', () => {
   });
 
   it('maps API refusals to stable codes, never raw server text', async () => {
-    for (const [status, code] of [[403, 'NOT_ALLOWED'], [409, 'CONFLICT'], [404, 'UNAVAILABLE'], [500, 'FAILED']] as const) {
+    for (const [status, code] of [[403, 'NOT_ALLOWED'], [404, 'UNAVAILABLE'], [500, 'FAILED']] as const) {
       apiFetch.mockRejectedValueOnce(new ApiError('secret detail', status));
       expect(await businessPublicProfileAction({}, form({ intent: 'withdraw' }))).toEqual({ errorCode: code });
     }
+  });
+
+  it('tells the three kinds of 409 apart by the API code, so only a stale version says to reload', async () => {
+    for (const [apiCode, code] of [
+      ['PROFILE_VERSION_CONFLICT', 'CONFLICT'],
+      ['PROFILE_REVIEW_PENDING', 'REVIEW_PENDING'],
+      ['PROFILE_STATE_CONFLICT', 'STATE_CONFLICT'],
+      [undefined, 'STATE_CONFLICT'],
+    ] as const) {
+      apiFetch.mockRejectedValueOnce(new ApiError('secret detail', 409, apiCode));
+      expect(await businessPublicProfileAction({}, form({ intent: 'withdraw' }))).toEqual({ errorCode: code });
+    }
+  });
+
+  it('keeps the saved draft message path: a refused submit after a successful save still returns the review-pending code', async () => {
+    apiFetch.mockResolvedValueOnce({ revisionId: 'r' });
+    apiFetch.mockRejectedValueOnce(new ApiError('x', 409, 'PROFILE_REVIEW_PENDING'));
+    expect(await businessPublicProfileAction({}, form({ intent: 'saveSubmit', content }))).toEqual({ errorCode: 'REVIEW_PENDING' });
   });
 });

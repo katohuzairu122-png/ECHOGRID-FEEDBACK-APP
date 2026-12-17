@@ -125,6 +125,16 @@ describe.skipIf(!process.env.DATABASE_URL)('business profile transition service 
       expect(ok.version).toBe(first.version + 1);
     });
 
+    it('accepts the editor first save (version 0) for a business with no publication record yet, then enforces the version', async () => {
+      const biz = await business();
+      expect(await profileRow(biz)).toBeUndefined();
+      const first = await service.saveDraft(biz, owner(), content(), { expectedVersion: 0 });
+      expect(first.version).toBe(2);
+      // Once the record exists, version 0 is a stale write like any other.
+      await refused(service.saveDraft(biz, owner(), content(), { expectedVersion: 0 }), 'PROFILE_VERSION_CONFLICT', 409);
+      await refused(service.saveDraft(await business(), owner(), content(), { expectedVersion: 3 }), 'PROFILE_VERSION_CONFLICT', 409);
+    });
+
     it('refuses an unknown, suspended or archived business', async () => {
       await refused(service.saveDraft('00000000-0000-4000-8000-0000000000aa', owner(), content()), 'PROFILE_NOT_FOUND', 404);
       await refused(service.saveDraft(await business({ status: 'suspended' }), owner(), content()), 'PROFILE_STATE_CONFLICT', 409);
@@ -153,7 +163,7 @@ describe.skipIf(!process.env.DATABASE_URL)('business profile transition service 
       expect(next.revisionId).not.toBe(s.revisionId);
       expect(next.revisionNo).toBe(2);
       expect((await revisionRow(s.revisionId)).content_digest).toBe(s.digest);
-      await refused(service.submit(s.biz, owner(), next.revisionId!), 'PROFILE_STATE_CONFLICT', 409);
+      await refused(service.submit(s.biz, owner(), next.revisionId!), 'PROFILE_REVIEW_PENDING', 409);
     });
 
     it('treats another business revision as not found', async () => {

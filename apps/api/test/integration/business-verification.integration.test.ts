@@ -82,6 +82,18 @@ describe.skipIf(!process.env.DATABASE_URL)('business verification (integration)'
     expect(audit).toHaveLength(3);
   });
 
+  it('counts the outstanding verification workload without returning identities', async () => {
+    const expected = async () => Number((await q<{ count: number }>("select count(*)::int as count from business_verifications v inner join businesses b on b.id = v.business_id where v.state in ('pending','under_review')"))[0]!.count);
+    const b = await mkBiz('Queue Count');
+    expect(await service.reviewQueueCount()).toBe(await expected());
+    await submit(b, owner, await docs(b, owner));
+    expect(await service.reviewQueueCount()).toBe(await expected());
+    await service.decide(b, { userId: admin1 }, 'start_review', {});
+    expect(await service.reviewQueueCount()).toBe(await expected());
+    await service.decide(b, { userId: admin1 }, 'verify', { reasonCode: 'evidence_accepted' });
+    expect(await service.reviewQueueCount()).toBe(await expected());
+  });
+
   it('prevents self-verification: members of the business and the requester cannot review it', async () => {
     const b = await mkBiz('Self Review');
     await submit(b, owner, await docs(b, owner));

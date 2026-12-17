@@ -721,6 +721,8 @@
       "INVALID": "Some details are not valid. Names and text cannot contain links, emails or phone numbers, the website must start with https://, and each place needs a city and a two-letter country code.",
       "NOT_ALLOWED": "You do not have permission to do this.",
       "CONFLICT": "The listing changed in the meantime. Reload the page and try again.",
+      "REVIEW_PENDING": "Your changes were saved as a draft, but an earlier version is still waiting for review. You can send this one once that review is finished.",
+      "STATE_CONFLICT": "The listing cannot be changed in its current state. Check its status before trying again.",
       "UNAVAILABLE": "The public listing is not available right now.",
       "FAILED": "Something went wrong. Please try again."
     },

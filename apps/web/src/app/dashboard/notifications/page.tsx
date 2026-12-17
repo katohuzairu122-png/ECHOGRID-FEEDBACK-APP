@@ -12,6 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { PreferencesForm } from './preferences-form';
 import { SettingsForm } from './settings-form';
 import { NotificationLog } from './notification-log';
+import { MemberEnrollmentAttention } from './member-enrollment-attention';
 
 /**
  * Notifications module's staff dashboard (Block 5). One page, three
@@ -55,6 +56,8 @@ export default async function NotificationsPage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-500">{business.name}</p>
       </div>
+
+      <MemberEnrollmentAttention businessId={business.id} />
 
       <Card>
         <CardHeader>
