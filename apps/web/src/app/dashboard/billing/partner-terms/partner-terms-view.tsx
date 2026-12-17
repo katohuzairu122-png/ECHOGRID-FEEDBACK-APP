@@ -32,7 +32,7 @@ export function PartnerTermsView({ result, enrollment = { status: 'unavailable' 
 }) {
   const t = useTranslations('dashboard.billing');
   const loyalty = useTranslations('loyalty');
-  const b2b = useTranslations('b2b');
+  const common = useTranslations('common');
   const legal = useTranslations('platform.legalAdmin');
   const format = useFormatter();
   const date = (at: string) => format.dateTime(new Date(at), 'short');
@@ -64,7 +64,7 @@ export function PartnerTermsView({ result, enrollment = { status: 'unavailable' 
               {recorded && (
                 <dl className={styles.facts}>
                   <div><dt>{t('partner.versionLabel')}</dt><dd><bdi>{recorded.policyVersion}</bdi></dd></div>
-                  <div><dt>{b2b('enrollmentQueue.acceptedAt')}</dt><dd><time dateTime={recorded.acceptedAt}>{date(recorded.acceptedAt)}</time></dd></div>
+                  <div><dt>{common('tentashipCampaign.participation.accepted')}</dt><dd><time dateTime={recorded.acceptedAt}>{date(recorded.acceptedAt)}</time></dd></div>
                   <div><dt>{legal('effective')}</dt><dd><time dateTime={recorded.effectiveAt}>{date(recorded.effectiveAt)}</time></dd></div>
                   {recorded.suspendedAt && <div><dt>{loyalty('directory.status.suspended')}</dt><dd><time dateTime={recorded.suspendedAt}>{date(recorded.suspendedAt)}</time></dd></div>}
                 </dl>
