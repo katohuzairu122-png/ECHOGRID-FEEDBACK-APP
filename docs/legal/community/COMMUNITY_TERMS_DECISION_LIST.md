@@ -53,3 +53,14 @@ These are the Owner's product decisions, given in chat one question at a time. T
 Counsel scope (Owner answer): home country first. Counsel covers the home country, and the Community opens only in countries counsel has confirmed; any other country stays closed until it has its own review. The home country itself is not named in the repository and was not asked; Part B of `SQL_REQUEST_PROMPT.md` still lists jurisdiction and notices as open.
 
 Still open after these answers: the brand name in legal text, native-language legal review (fr, es, ar) or English-only publication, the approved version and effective date, counsel's wording and approval, the code block for the D5 acceptance step, publication, and activation.
+
+### Part 4b. Further Owner answers (2026-12-17)
+
+| Gate | Owner's answer | Still needed |
+|---|---|---|
+| Brand name in legal text | Tentaship now (the draft still says "Echo Grid"). | Counsel confirms the legal entity and existing contracts may be referred to as Tentaship. The draft text is changed only after that, in a separately authorised block. |
+| Languages | All four together (en, fr, es, ar). | A native-language legal review of each language; publication waits for the slowest. The other 12 locales are not supported terms languages. |
+| Version and effective date | Set by the Owner after counsel signs off on all four languages. | Nothing is dated beforehand. |
+
+Still open: jurisdiction and applicable Privacy Policy and notices, counsel's wording and approval, the D5 acceptance step, publication, and activation (each needs the Owner's explicit instruction).
+
