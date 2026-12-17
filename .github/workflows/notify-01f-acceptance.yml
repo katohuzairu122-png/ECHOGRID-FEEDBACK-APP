@@ -1,0 +1,80 @@
+name: NOTIFY-01F combined operational acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/api/**'
+      - 'apps/web/**'
+      - 'packages/shared-types/**'
+      - '.github/workflows/notify-01f-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: notify-01f-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    name: Combined notification lifecycle (disposable PG18)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: public.ecr.aws/docker/library/postgres:18
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_notify_acceptance
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_notify_acceptance
+      NOTIFY_01F_ACCEPTANCE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact candidate and require both implementations
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test -f apps/api/src/notifications/operational-inbox.routes.ts
+          test -f apps/api/src/loyalty/welcome-gift-ledger.ts
+          test -f apps/api/drizzle/0183_operational_inbox.sql
+          echo "Both implementations present; actual mounted routes will be verified by the test."
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check migrations and replay disposable database
+        run: |
+          pnpm --filter @echo-grid-feedback/api db:check
+          pnpm --filter @echo-grid-feedback/api db:migrate
+          pnpm --filter @echo-grid-feedback/api db:seed
+          pnpm --filter @echo-grid-feedback/api db:seed:plans
+      - name: Confirm runtime privilege artifacts match manifest
+        working-directory: apps/api
+        run: node scripts/runtime-role/generate.mjs --check
+      - name: Combined real API acceptance
+        working-directory: apps/api
+        run: |
+          mkdir -p ../../.artifacts/notify-01f
+          pnpm exec vitest run --config vitest.integration.config.ts test/integration/notification-system-acceptance.integration.test.ts --reporter=default --reporter=junit --outputFile.junit=../../.artifacts/notify-01f/lifecycle.xml
+      - name: Upload acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: notify-01f-lifecycle
+          path: .artifacts/notify-01f/
+          if-no-files-found: warn
